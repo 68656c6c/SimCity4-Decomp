@@ -1,0 +1,7 @@
+# COMDATs of src/o1/cChildVector/SUB12271510_0094C0AF_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cIChildContainer_0094C0AF@@6B@ .rdata$00AD51F0
+S ??_7cIChildNotify_0094C0AF@@6B@ .rdata$00AD5220
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_7cClass5A354595_0094C0AF@@6BcIChildNotify_0094C0AF@@@
+R ??_7cClass5A354595_0094C0AF@@6BcIChildContainer_0094C0AF@@@

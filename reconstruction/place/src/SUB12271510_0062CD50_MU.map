@@ -1,0 +1,22 @@
+# COMDATs of src/game/cSC4NetworkTool/SUB12271510_0062CD50_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??_7tGrid_0062CD50@@6B@
+R ??$__copy@PAUtPathStep_0062CD50@@PAU1@H@_STL@@YAPAUtPathStep_0062CD50@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@PAUtPlacedPoint_0062CD50@@PAU1@H@_STL@@YAPAUtPlacedPoint_0062CD50@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??1?$cRZAutoRefCount@UcIGZUnknown@@@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@ABV01@@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ??0?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@ABV?$allocator@H@1@@Z
+R ??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?clear@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@QAEXXZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ?_M_erase@?$_Rb_tree@V?$cRZAutoRefCount@UcIGZUnknown@@@@V1@U?$_Identity@V?$cRZAutoRefCount@UcIGZUnknown@@@@@_STL@@U?$less@V?$cRZAutoRefCount@UcIGZUnknown@@@@@3@V?$allocator@V?$cRZAutoRefCount@UcIGZUnknown@@@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@V?$cRZAutoRefCount@UcIGZUnknown@@@@@2@@Z
+R ??4?$vector@HV?$allocator@H@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?_M_insert_overflow@?$vector@UtCellPoint_0062CD50@@V?$allocator@UtCellPoint_0062CD50@@@_STL@@@_STL@@IAEXPAUtCellPoint_0062CD50@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@UtPathStep_0062CD50@@V?$allocator@UtPathStep_0062CD50@@@_STL@@@_STL@@IAEXPAUtPathStep_0062CD50@@ABU3@ABU__false_type@2@I_N@Z
+R ?erase@?$vector@UtPlacedPiece_0062CD50@@V?$allocator@UtPlacedPiece_0062CD50@@@_STL@@@_STL@@QAEPAUtPlacedPiece_0062CD50@@PAU3@0@Z
+R ?push_back@?$vector@UtPlacedPiece_0062CD50@@V?$allocator@UtPlacedPiece_0062CD50@@@_STL@@@_STL@@QAEXABUtPlacedPiece_0062CD50@@@Z
+R ??$__copy@PAUtPlacedPieceGroup_0062CD50@@PAU1@H@_STL@@YAPAUtPlacedPieceGroup_0062CD50@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__destroy_aux@PAUtPlacedPieceGroup_0062CD50@@@_STL@@YAXPAUtPlacedPieceGroup_0062CD50@@0ABU__false_type@0@@Z

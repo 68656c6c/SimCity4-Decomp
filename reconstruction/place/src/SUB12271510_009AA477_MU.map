@@ -1,0 +1,3 @@
+# COMDATs of src/o1/cGZWinGrid/SUB12271510_009AA477_MU.cpp placed at their original addresses (tools/check.py)
+R ?erase@?$list@UcGridCell_009AA477@@V?$allocator@UcGridCell_009AA477@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcGridCell_009AA477@@U?$_Nonconst_traits@UcGridCell_009AA477@@@_STL@@@2@U32@@Z
+R ?push_back@?$list@UcGridCell_009AA477@@V?$allocator@UcGridCell_009AA477@@@_STL@@@_STL@@QAEXABUcGridCell_009AA477@@@Z

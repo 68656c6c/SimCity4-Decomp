@@ -1,0 +1,45 @@
+# COMDATs of src/game/cSC4AdvisorHQ/SUB12271510_00414290_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0P@PJAHBNMF@g_num_colleges?$AA@ .rdata$00A82004
+S ??_C@_0BD@IIKEGCFC@g_num_high_schools?$AA@ .rdata$00A82014
+S ??_C@_0BD@OJGOAHLJ@g_num_elem_schools?$AA@ .rdata$00A82028
+S ??_C@_0BM@OCKOJJOE@g_num_educational_buildings?$AA@ .rdata$00A8203C
+S ??_C@_0BH@JOJOJDA@g_education_coverage_p?$AA@ .rdata$00A82058
+S ??_C@_0BB@KBOJLOGE@ga_library_grade?$AA@ .rdata$00A82070
+S ??_C@_0BF@NPBDFGCB@g_num_library_served?$AA@ .rdata$00A82084
+S ??_C@_0BC@OMOKAEFJ@l_library_grade_l?$AA@ .rdata$00A8209C
+S ??_C@_0BE@KMLNEBNP@l_library_funding_l?$AA@ .rdata$00A820B0
+S ??_C@_0BA@COHDPGCP@g_num_libraries?$AA@ .rdata$00A820C4
+S ??_C@_0BA@JOPENNKB@ga_museum_grade?$AA@ .rdata$00A820D4
+S ??_C@_0BE@HPMKEMEB@g_num_museum_served?$AA@ .rdata$00A820E4
+S ??_C@_0BB@FLHJKPMF@l_museum_grade_l?$AA@ .rdata$00A820F8
+S ??_C@_0BD@DAENEJDK@l_museum_funding_l?$AA@ .rdata$00A8210C
+S ??_C@_0O@BPGMOOAJ@g_num_museums?$AA@ .rdata$00A82120
+S ??_C@_0BA@FMIBCEOA@ga_school_grade?$AA@ .rdata$00A82130
+S ??_C@_0BB@HGHKFJEM@l_school_grade_l?$AA@ .rdata$00A82140
+S ??_C@_0BD@IONCBABC@l_school_funding_l?$AA@ .rdata$00A82154
+S ??_C@_0O@GPJEFDNB@g_num_schools?$AA@ .rdata$00A82168
+S ??_C@_0BA@NKNHMPKJ@ga_health_grade?$AA@ .rdata$00A82178
+S ??_C@_0BE@IFCLEGB@g_health_coverage_p?$AA@ .rdata$00A82188
+S ??_C@_0BB@DLABHGNB@l_clinic_grade_l?$AA@ .rdata$00A8219C
+S ??_C@_0BD@OBOMJEGH@l_clinic_funding_l?$AA@ .rdata$00A821B0
+S ??_C@_0O@DNGMPAOH@g_num_clinics?$AA@ .rdata$00A821C4
+S ??_C@_0BD@OGCAKDDP@l_hospital_grade_l?$AA@ .rdata$00A821D4
+S ??_C@_0BF@NHKILBHP@l_hospital_funding_l?$AA@ .rdata$00A821E8
+S ??_C@_0BA@NKHKGLOO@g_num_hospitals?$AA@ .rdata$00A82200
+R ??0cIGZUnknown@@QAE@XZ
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAPAXXZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_List_base@PAVcISC4Occupant_00414290@@V?$cRZListAllocator_00414290@PAVcISC4Occupant_00414290@@@@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R __real@41f0000000000000
+R __real@3f800000
+R __real@42c80000
+R __real@00000000
+R __real@4f800000

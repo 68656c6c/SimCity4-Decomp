@@ -1,1 +1,19 @@
 # COMDATs of src/game/_unsorted/GM903_007BFFC0_M.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??$min@M@_STL@@YAABMABM0@Z
+R ??$fill_n@PAKIK@_STL@@YAPAKPAKIABK@Z
+R ??$__gcd@H@_STL@@YAHHH@Z
+R ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@PAK@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV01@@Z
+R ??4?$vector@KV?$allocator@K@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@I@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@@Z
+R ?erase@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEPAKPAK0@Z
+R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ?_M_fill_insert@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXPAKIABK@Z
+R ??0?$vector@V?$vector@KV?$allocator@K@_STL@@@_STL@@V?$allocator@V?$vector@KV?$allocator@K@_STL@@@_STL@@@2@@_STL@@QAE@I@Z
+R ??$__rotate@PAV?$vector@KV?$allocator@K@_STL@@@_STL@@HV12@@_STL@@YAPAV?$vector@KV?$allocator@K@_STL@@@0@PAV10@00PAH0@Z
+R __real@47800000
+R __real@40800000
+R __real@3f800000

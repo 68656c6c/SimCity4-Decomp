@@ -1,2 +1,4 @@
 # COMDATs of src/game/cSTETerrainView3D/PRM_00751FF0_MU.cpp placed at their original addresses (tools/check.py)
 R __real@bf800000
+R __real@ff7fffff
+N __real@ff7fffff __real@ff7fffff$00AB4364

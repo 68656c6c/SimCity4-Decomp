@@ -126,3 +126,23 @@ __declspec(selectany) RZStr_00A80810_00A74440 g_00B4D7D8_00A74440("try_again_msg
 #pragma code_seg(".text$00A75920")
 __declspec(selectany) RZStr_00A80810_00A74440 g_00B4D7EC_00A74440("congratulation_msg");
 #pragma code_seg()
+// Static initialiser of a string constant: built as a temporary, then copied.
+// @place 00A74F40 _$E121
+// @place 00A7D4C0 _$E122
+extern void *vt_00A80810_00A74F40[];           // 0x00A80810, cRZString's vtable
+struct RZStr_00A80810_00A74F40
+{
+	void *vt;
+	std::string s;
+	unsigned refCount;
+
+	RZStr_00A80810_00A74F40(const char *text) : s(text) { vt = vt_00A80810_00A74F40; refCount = 0; }
+	// cRZString's copy constructor (0x00408BE0): a copy of a part of the source, all of it by default
+	RZStr_00A80810_00A74F40(const RZStr_00A80810_00A74F40 &src, unsigned position = 0, unsigned count = (unsigned)-1)
+		: s(src.s, position, count) { vt = vt_00A80810_00A74F40; refCount = 0; }
+	~RZStr_00A80810_00A74F40() { vt = vt_00A80810_00A74F40; }
+};
+
+#pragma code_seg(".text$00A74F40")
+__declspec(selectany) RZStr_00A80810_00A74F40 g_tropicalName = RZStr_00A80810_00A74F40("Tropical");
+#pragma code_seg()

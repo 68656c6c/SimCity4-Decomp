@@ -510,6 +510,101 @@ bool cSC4TrafficSimulator::WorkOnUpdateNeighborConnections(const cSC4LimitTimer 
 	return true;
 }
 #pragma code_seg()
+
+void RZSTLFree(void *);
+template <class T> class cGameVector_00714740 : public std::vector<T>
+{
+public:
+	// The resize of the game's vector, value by const reference, as in the matched 0x00721990 of this class.
+	void resize(size_t count, const T &value)
+	{
+		if (count < size())
+			erase(begin() + count, end());
+		else
+			insert(end(), count - size(), value);
+	}
+};
+bool __cdecl GetPropertyValues_00714740(Holder_0070DE70 *holder, unsigned int id, cGameVector_00714740<unsigned int> &out);
+void __cdecl SetPropertyValues_00714740(Holder_0070DE70 *holder, unsigned int id, const cGameVector_00714740<unsigned int> &in);
+struct SC4RectI { int x0, z0, x1, z1; };
+struct cISC4Lot_00714740 { virtual void s0(); virtual void s1(); virtual void s2(); virtual Holder_0070DE70 *AsPropertyHolder();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
+    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void GetBoundingRect(SC4RectI &r); };
+struct cISC4LotManager_00714740 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
+    virtual cISC4Lot_00714740 *GetLot_00714740(int x, int z, bool b); };
+extern cISC4LotManager_00714740 *gLotManager_00714740;
+struct cISC4NeighborConnection_00714740 { virtual void s0(); virtual void s1(); virtual void s2(); virtual Holder_0070DE70 *AsPropertyHolder(); };
+// row of the flag grid (one border cell), as in the integrated 0x00713AB0
+struct TripFlagRow { unsigned char *row; unsigned char *end; unsigned char *cap; };
+class cSC4TrafficSimulator_00714740 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19();
+    virtual unsigned int GetMaxTripCapacity(Holder_0070DE70 *holder, unsigned int type);
+    char pad4[0x4c - 4];
+    TripFlagRow *mTripFlags;
+    char pad50[0x18c - 0x50];
+    SC4RectI mCityRect;
+    char pad19c[0x1b0 - 0x19c];
+    int mConnectionCounts[3];
+    Holder_0070DE70 *GetNeighborPoolPropertyHolder(int type, int x, int z);
+    cISC4NeighborConnection_00714740 *GetNeighborConnection(int type, int x, int z);
+    unsigned int GetUsedTripCapacity(Holder_0070DE70 *holder, unsigned int type);
+    void ApplyTrafficToDestination(unsigned int count, short x, short z, unsigned char network, unsigned char tripType);
+};
+#pragma code_seg(".text$00714740")
+void cSC4TrafficSimulator_00714740::ApplyTrafficToDestination(unsigned int count, short x, short z, unsigned char network, unsigned char tripType)
+{
+    Holder_0070DE70 *dest;
+    Holder_0070DE70 *conn = 0;
+    SC4RectI r;
+    int ix = x;
+    int iz = z;
+    if (ix < mCityRect.x0 || iz < mCityRect.z0 || ix > mCityRect.x1 || iz > mCityRect.z1) {
+        dest = GetNeighborPoolPropertyHolder(network, ix, iz);
+        cISC4NeighborConnection_00714740 *nc = GetNeighborConnection(network, ix, z);
+        if (nc) {
+            conn = nc->AsPropertyHolder();
+            if (tripType < 3) {
+                cGameVector_00714740<unsigned int> volumes;
+                if (!GetPropertyValues_00714740(conn, 0xaa9ea81a + tripType, volumes)) {
+                    volumes.resize(9, 0);
+                }
+                volumes[network] += count;
+                SetPropertyValues_00714740(conn, 0xaa9ea81a + tripType, volumes);
+            }
+        }
+        r.x0 = ix;
+        r.z0 = z;
+        r.x1 = ix;
+        r.z1 = z;
+    } else {
+        cISC4Lot_00714740 *lot = gLotManager_00714740->GetLot_00714740(ix, iz, false);
+        if (!lot)
+            return;
+        dest = lot->AsPropertyHolder();
+        lot->GetBoundingRect(r);
+    }
+    if (!dest)
+        return;
+    unsigned int type = tripType;
+    unsigned int maximum = GetMaxTripCapacity(dest, type);
+    unsigned int used = GetUsedTripCapacity(dest, type) + count;
+    SetVal(dest, type + 4, used);
+    if (conn)
+        SetVal(conn, type + 4, used);
+    if (used < maximum)
+        return;
+    int bit = 1 << type;
+    for (int i = r.x0; i <= r.x1; i++)
+        for (int j = r.z0; j <= r.z1; j++)
+            mTripFlags[i + 1].row[j + 1] &= ~bit;
+    mConnectionCounts[type]--;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
 // merge-vas: 00714BE0

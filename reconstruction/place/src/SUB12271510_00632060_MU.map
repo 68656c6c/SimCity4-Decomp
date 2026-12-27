@@ -1,0 +1,7 @@
+# COMDATs of src/game/cNetworkTileBuilder/SUB12271510_00632060_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0?$_Vector_base@IV?$allocator@I@_STL@@@_STL@@QAE@IABV?$allocator@I@1@@Z
+R ??$__uninitialized_copy@PBIPAI@_STL@@YAPAIPBI0PAIABU__true_type@0@@Z
+R ??0?$vector@IV?$allocator@I@_STL@@@_STL@@QAE@ABV01@@Z
+R ??0tNetworkTile_00632060@@QAE@ABU0@@Z
+R ?_M_insert_overflow@?$vector@UtNetworkTile_00632060@@V?$allocator@UtNetworkTile_00632060@@@_STL@@@_STL@@IAEXPAUtNetworkTile_00632060@@ABU3@ABU__false_type@2@I_N@Z

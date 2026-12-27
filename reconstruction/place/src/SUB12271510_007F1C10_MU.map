@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4View3DWin/SUB12271510_007F1C10_MU.cpp placed at their original addresses (tools/check.py)
+R ??0?$cRZAutoRefCount@VcSC4ViewInputControlLabelTool_007F1C10@@@@QAE@PAVcSC4ViewInputControlLabelTool_007F1C10@@@Z
+R ??0?$cRZAutoRefCount@VcSC4ViewInputControlSignTool_007F1C10@@@@QAE@PAVcSC4ViewInputControlSignTool_007F1C10@@@Z
+R ??0?$cRZAutoRefCount@VcISC4ViewInputControl_007F1C10@@@@QAE@PAVcISC4ViewInputControl_007F1C10@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWinDialog_007F1C10@@@@QAEPAPAXXZ
+R ??0?$cRZAutoRefCount@VcSC4GamePreferencesWinProc_007F1C10@@@@QAE@PAVcSC4GamePreferencesWinProc_007F1C10@@@Z
+R ??0?$cRZAutoRefCount@VcSC4VideoPreferencesWinProc_007F1C10@@@@QAE@PAVcSC4VideoPreferencesWinProc_007F1C10@@@Z
+R ??0?$cRZAutoRefCount@VcSC4AudioPreferencesWinProc_007F1C10@@@@QAE@PAVcSC4AudioPreferencesWinProc_007F1C10@@@Z
+R ??0?$cRZAutoRefCount@VcSC4ViewInputControlSignLabelDemolish_007F1C10@@@@QAE@PAVcSC4ViewInputControlSignLabelDemolish_007F1C10@@@Z

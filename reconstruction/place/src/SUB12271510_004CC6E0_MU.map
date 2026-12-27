@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4ViewInputControlQuery/SUB12271510_004CC6E0_MU.cpp placed at their original addresses (tools/check.py)
+R ??_7cDialogCallback_004CC6E0@@6B@
+R ??1?$_List_base@UtQueryContext_004CC6E0@@V?$allocator@UtQueryContext_004CC6E0@@@_STL@@@_STL@@QAE@XZ
+R ?size@?$list@UtQueryContext_004CC6E0@@V?$allocator@UtQueryContext_004CC6E0@@@_STL@@@_STL@@QBEIXZ

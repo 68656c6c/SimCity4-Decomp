@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4TrafficSimulator/SUB12271510_00717EC0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_initialize_map@?$_Deque_base@UWalkKey_00717EC0@@V?$allocator@UWalkKey_00717EC0@@@_STL@@@_STL@@IAEXI@Z
+R ?GetNode_00717EC0@cSC4TrafficSimulator_00717EC0@@QAEPAUNetworkNode_00717EC0@@IHH@Z
+R ??1?$deque@UWalkKey_00717EC0@@V?$allocator@UWalkKey_00717EC0@@@_STL@@@_STL@@QAE@XZ
+R ?_M_push_back_aux_v@?$deque@UWalkKey_00717EC0@@V?$allocator@UWalkKey_00717EC0@@@_STL@@@_STL@@IAEXABUWalkKey_00717EC0@@@Z

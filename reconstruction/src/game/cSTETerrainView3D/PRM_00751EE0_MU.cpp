@@ -1,531 +1,140 @@
-//@@block 00751EE0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSTETerrainView3D_00ab4410_VT_00751EE0 {        // vtable 00ab4410, 22 slots (OpenSC4 ABI tables)
-    virtual int slot0_00751EE0(int, int);   // +0x0
-    virtual int slot1_00751EE0();   // +0x4
-    virtual int slot2_00751EE0();   // +0x8
-    virtual int Pick_00751EE0(int, int, int, int, int);   // +0xc
-    virtual int MarkSelected_00751EE0(int, int, int, int, int, int, int);   // +0x10
-    virtual int MarkSelected_5_00751EE0(int, int, int, int, int, int, int);   // +0x14
-    virtual int MarkSelected_6_00751EE0(int, int, int);   // +0x18
-    virtual int MarkSelected_7_00751EE0(int, int, int);   // +0x1c
-    virtual int MarkSelected_8_00751EE0(int, int, int);   // +0x20
-    virtual int ClearCurrentSelections_00751EE0();   // +0x24
-    virtual int SetAutomaticCellCursorUpdateStatus_00751EE0(int);   // +0x28
-    virtual int IsWaterGlareEnabled_00751EE0();   // +0x2c
-    virtual int SetWaterGlareStatus_00751EE0(int);   // +0x30
-    virtual int SetLightingUpdateRect_00751EE0(int);   // +0x34
-    virtual int DrawTerrainQuad_00751EE0(int, int, int);   // +0x38
-    virtual int DrawTexturedTerrainQuad_00751EE0(int, int, int, int, int, int);   // +0x3c
-    virtual int LevelCell_00751EE0(int, int, int);   // +0x40
-    virtual int RemoveCellLevelling_00751EE0(int, int);   // +0x44
-    virtual int GetOverlayManager_00751EE0(int);   // +0x48
-    virtual int HandleCheatCommand_00751EE0(int);   // +0x4c
-    virtual int GetDisplayGridFlag_00751EE0();   // +0x50
-    virtual int SetDisplayGridFlag_00751EE0(int);   // +0x54
+#include <stddef.h>
+// Row culling of the terrain view: which cell rows show terrain and which show water.
+template<class T> inline const T &Max(const T &a, const T &b) { return a < b ? b : a; }
+template<class T> inline const T &Min(const T &a, const T &b) { return b < a ? b : a; }
+#define SC4_ASSERT(c) typedef char sc4_assert_[(c) ? 1 : -1]
+struct sTerrainVertex_00751EE0 { float x, height, z; char pad_0x0C[0x14]; };
+SC4_ASSERT(sizeof(sTerrainVertex_00751EE0) == 0x20);
+struct cFrustum_00751EE0 {            // TODO(layout): only the plane used here is known
+    char pad_0x000[0x334];
+    float planeX, planeY, planeZ, planeD;   // +0x334
 };
-struct cSTETerrainView3D_00ab4480_VT_00751EE0 {        // vtable 00ab4480, 5 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int operator___00751EE0();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Update_00751EE0(int);   // +0xc
-    virtual int Pick_00751EE0(int, int, int, int);   // +0x10
+struct cDrawContext_00751EE0 { char pad_0x00[0x24]; cFrustum_00751EE0 *frustum; };   // +0x24
+extern int *DAT_00b4c6d4;             // end column of each row
+extern int *DAT_00b4c6d8;             // first column of each row
+extern bool *DAT_00b4c6d0;            // row shows terrain
+extern bool *DAT_00b4c6cc;            // row shows water
+extern int DAT_00b4c74c;               // vertices per row
+extern sTerrainVertex_00751EE0 *DAT_00b4c758;   // terrain
+extern sTerrainVertex_00751EE0 *DAT_00b4c75c;   // water
+extern float DAT_00ab4324;             // cell size
+struct cSTETerrainView3D_00751EE0 {
+    char pad_0x00[0x8c];
+    int firstRow, endRow, lastRow;                               // +0x8c
+    int firstTerrainRow, endTerrainRow, lastTerrainRow;
+    int firstWaterRow, endWaterRow, lastWaterRow;
+    void ComputeMinimumVisibleHtAtDrawRows(const cDrawContext_00751EE0 *context, float *heights);   // 0x00751EE0
+    void ComputeHeightBasedCullingInfoForDrawFrustum(const cDrawContext_00751EE0 *context);                   // 0x007535A0
 };
-struct cSTETerrainView3D_00ab4400_VT_00751EE0 {        // vtable 00ab4400, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface__thunk__00751EE0(int, int);   // +0x0
-    virtual int AddRef__thunk__00751EE0();   // +0x4
-    virtual int Release__thunk__00751EE0();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-    virtual int QueryInterface__thunk__4_00751EE0(int, int);   // +0x10
-    virtual int AddRef__thunk__5_00751EE0();   // +0x14
-    virtual int Release__thunk__6_00751EE0();   // +0x18
-    virtual int Pick_00751EE0(int, int, int, int, int);   // +0x1c
-};
-struct cSTETerrainView3D_00ab43e8_VT_00751EE0 {        // vtable 00ab43e8, 6 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface__thunk__00751EE0(int, int);   // +0x0
-    virtual int AddRef__thunk__00751EE0();   // +0x4
-    virtual int Release__thunk__00751EE0();   // +0x8
-    virtual int LoadGridFlag_00751EE0(int);   // +0xc
-    virtual int SaveGridFlag_00751EE0(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cIGZMessageTarget2_VT_00751EE0 {        // interface of cSTETerrainView3D, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage_cIGZMessage2___00751EE0(int);   // +0xc
-    virtual int slot4_00751EE0();   // +0x10
-    virtual int slot5_00751EE0();   // +0x14
-    virtual int slot6_00751EE0();   // +0x18
-    virtual int slot7_00751EE0(int, int, int, int, int);   // +0x1c
-};
-struct cISTETerrainView_VT_00751EE0 {        // interface of cSTETerrainView3D, 22 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int slot1_00751EE0();   // +0x4
-    virtual int slot2_00751EE0();   // +0x8
-    virtual int Pick_00751EE0(int, int, int, int, int);   // +0xc
-    virtual int MarkSelected__textured_cell__00751EE0(int, int, int, int, int, int, int);   // +0x10
-    virtual int MarkSelected__textured_rect__00751EE0(int, int, int, int, int, int, int);   // +0x14
-    virtual int MarkSelected__untextured_point__00751EE0(int, int, int);   // +0x18
-    virtual int MarkSelected__point_vector__00751EE0(int, int, int);   // +0x1c
-    virtual int MarkSelected__point_span__00751EE0(int, int, int);   // +0x20
-    virtual int ClearCurrentSelections_00751EE0();   // +0x24
-    virtual int SetAutomaticCellCursorUpdateStatus_00751EE0(int);   // +0x28
-    virtual int IsWaterGlareEnabled_00751EE0();   // +0x2c
-    virtual int SetWaterGlareStatus_00751EE0(int);   // +0x30
-    virtual int SetLightingUpdateRect_00751EE0(int);   // +0x34
-    virtual int DrawTerrainQuad_00751EE0(int, int, int);   // +0x38
-    virtual int DrawTexturedTerrainQuad_00751EE0(int, int, int, int, int, int);   // +0x3c
-    virtual int LevelCell_00751EE0(int, int, int);   // +0x40
-    virtual int RemoveCellLevelling_00751EE0(int, int);   // +0x44
-    virtual int GetOverlayManager_00751EE0(int);   // +0x48
-    virtual int HandleCheatCommand_00751EE0(int);   // +0x4c
-    virtual int GetDisplayGridFlag_00751EE0();   // +0x50
-    virtual int SetDisplayGridFlag_00751EE0(int);   // +0x54
-};
-struct cISTETerrainView3D_VT_00751EE0 {        // interface of cSTETerrainView3D, 22 slots (OpenSC4 ABI tables)
-    virtual int slot0_00751EE0(int, int);   // +0x0
-    virtual int slot1_00751EE0();   // +0x4
-    virtual int slot2_00751EE0();   // +0x8
-    virtual int Pick_00751EE0(int, int, int, int, int);   // +0xc
-    virtual int MarkSelected_00751EE0(int, int, int, int, int, int, int);   // +0x10
-    virtual int MarkSelected_5_00751EE0(int, int, int, int, int, int, int);   // +0x14
-    virtual int MarkSelected_6_00751EE0(int, int, int);   // +0x18
-    virtual int MarkSelected_7_00751EE0(int, int, int);   // +0x1c
-    virtual int MarkSelected_8_00751EE0(int, int, int);   // +0x20
-    virtual int ClearCurrentSelections_00751EE0();   // +0x24
-    virtual int SetAutomaticCellCursorUpdateStatus_00751EE0(int);   // +0x28
-    virtual int IsWaterGlareEnabled_00751EE0();   // +0x2c
-    virtual int SetWaterGlareStatus_00751EE0(int);   // +0x30
-    virtual int SetLightingUpdateRect_00751EE0(int);   // +0x34
-    virtual int DrawTerrainQuad_00751EE0(int, int, int);   // +0x38
-    virtual int DrawTexturedTerrainQuad_00751EE0(int, int, int, int, int, int);   // +0x3c
-    virtual int LevelCell_00751EE0(int, int, int);   // +0x40
-    virtual int RemoveCellLevelling_00751EE0(int, int);   // +0x44
-    virtual int GetOverlayManager_00751EE0(int);   // +0x48
-    virtual int HandleCheatCommand_00751EE0(int);   // +0x4c
-    virtual int GetDisplayGridFlag_00751EE0();   // +0x50
-    virtual int SetDisplayGridFlag_00751EE0(int);   // +0x54
-};
-struct cISTETerrainView3D2_VT_00751EE0 {        // interface of cSTETerrainView3D, 22 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Pick_00751EE0(int, int, int, int, int);   // +0xc
-    virtual int MarkSelected__textured_cell__00751EE0(int, int, int, int, int, int, int);   // +0x10
-    virtual int MarkSelected_00751EE0(int, int, int, int, int, int, int);   // +0x14
-    virtual int MarkSelected_6_00751EE0(int, int, int);   // +0x18
-    virtual int MarkSelected_7_00751EE0(int, int, int);   // +0x1c
-    virtual int MarkSelected_8_00751EE0(int, int, int);   // +0x20
-    virtual int ClearCurrentSelections_00751EE0();   // +0x24
-    virtual int SetAutomaticCellCursorUpdateStatus_00751EE0(int);   // +0x28
-    virtual int IsWaterGlareEnabled_00751EE0();   // +0x2c
-    virtual int SetWaterGlareStatus_00751EE0(int);   // +0x30
-    virtual int SetLightingUpdateRect_00751EE0(int);   // +0x34
-    virtual int DrawTerrainQuad_00751EE0(int, int, int);   // +0x38
-    virtual int DrawTexturedTerrainQuad_00751EE0(int, int, int, int, int, int);   // +0x3c
-    virtual int LevelCell_00751EE0(int, int, int);   // +0x40
-    virtual int RemoveCellLevelling_00751EE0(int, int);   // +0x44
-    virtual int GetOverlayManager_index__00751EE0(int);   // +0x48
-    virtual int HandleCheatCommand_00751EE0(int);   // +0x4c
-    virtual int GetDisplayGridFlag_00751EE0();   // +0x50
-    virtual int SetDisplayGridFlag_00751EE0(int);   // +0x54
-};
-struct cISTETerrainView3D3_VT_00751EE0 {        // interface of cSTETerrainView3D, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_00751EE0();   // +0x0
-    virtual int slot1_00751EE0();   // +0x4
-    virtual int slot2_00751EE0();   // +0x8
-    virtual int slot3_00751EE0(int);   // +0xc
-    virtual int slot4_00751EE0(int);   // +0x10
-    virtual int slot5_00751EE0();   // +0x14
-};
-struct cRZUnknown_VT_00751EE0 {        // interface of cSTETerrainView3D, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_00751EE0();   // +0x0
-    virtual int slot1_00751EE0();   // +0x4
-    virtual int slot2_00751EE0();   // +0x8
-    virtual int slot3_00751EE0();   // +0xc
-    virtual int RemoveRef();   // +0x10
-    virtual int slot5_00751EE0();   // +0x14
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong_00751EE0; typedef long long longlong;
-typedef unsigned int uint32_t; typedef int int32_t;
-typedef int code(...); typedef double float10_00751EE0;
-uint * __fastcall FUN_00750c30_00751EE0(int arg1, int _edx, uint *arg2);
-void  FUN_00750ca0_00751EE0();
-int FUN_00750fc0_00751EE0(...);
-undefined4 __fastcall FUN_007514f0_00751EE0(int arg1, int _edx, int arg2);
-undefined4 * __fastcall FUN_00751540_00751EE0(int arg1, int _edx, uint *arg2);
-int FUN_007515e0_00751EE0(...);
-int FUN_00751650_00751EE0(...);
-undefined4  FUN_007519a0_00751EE0(undefined4 *arg1, undefined4 *arg2, undefined1 arg3, undefined1 arg4, int arg5, undefined1 arg6, char arg7);
-/* WARNING: Removing unreachable block (ram,0x00751b23) */ /* WARNING: Removing unreachable block (ram,0x00751b47) */ /* WARNING: Removing unreachable block (ram,0x00751afc) */ undefined4  FUN_00751a70_00751EE0(undefined4 *arg1, undefined4 *arg2, undefined1 arg3, undefined1 arg4, uint arg5, int arg6, char arg7);
-int FUN_00751bc0_00751EE0(...);
-int FUN_00751c30_00751EE0(...);
-undefined4 __fastcall FUN_00751c40_00751EE0(undefined4 arg1, int _edx, byte arg2);
-int FUN_00751c80_00751EE0(...);
-void __fastcall FUN_00751ee0_00751EE0(int arg1, int _edx, int arg2, int arg3);
-void __fastcall FUN_00751ff0_00751EE0(int arg1, int _edx, int arg2, int arg3);
-undefined4 __fastcall FUN_00752100_00751EE0(int arg1);
-undefined4 __fastcall FUN_007521c0_00751EE0(int arg1);
-undefined4 __fastcall FUN_00752240_00751EE0(int arg1, int _edx, undefined4 arg2, int arg3);
-undefined4  FUN_007523e0_00751EE0();
-void  FUN_007523f0_00751EE0(int *arg1, uint *arg2);
-void  FUN_00752430_00751EE0();
-int FUN_00752520_00751EE0(...);
-undefined1 __fastcall FUN_00752660_00751EE0(int arg1);
-undefined1 __fastcall FUN_00752680_00751EE0(int arg1);
-undefined1 __fastcall FUN_007526a0_00751EE0(int arg1);
-int FUN_007526c0_00751EE0(...);
-int FUN_007526e0_00751EE0(...);
-void __fastcall FUN_00752700_00751EE0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-undefined4 __fastcall FUN_00752730_00751EE0(int *arg1, int _edx, uint arg2, int *arg3);
-uint __fastcall FUN_007527d0_00751EE0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_00752820_00751EE0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4, undefined4 *arg5);
-void __fastcall FUN_00752870_00751EE0(int arg1, int _edx, undefined4 arg2, uint arg3, uint arg4);
-void __fastcall FUN_00752940_00751EE0(int arg1, int _edx, undefined4 arg2, uint arg3, uint arg4, undefined4 *arg5, float arg6, char arg7);
-undefined1  FUN_00752ae0_00751EE0();
-void __fastcall FUN_00752af0_00751EE0(int arg1, int _edx, int arg2, int arg3);
-bool  FUN_00752cd0_00751EE0(int *arg1);
-void __fastcall FUN_00752d10_00751EE0(undefined4 *arg1, int _edx, undefined4 *arg2);
-int FUN_00752de0_00751EE0(...);
-int FUN_00752e30_00751EE0(...);
-void __fastcall FUN_00752e80_00751EE0(int arg1, int _edx, int arg2);
-void __fastcall FUN_00753210_00751EE0(int arg1, int _edx, int arg2);
-int FUN_007535a0_00751EE0(...);
-int FUN_007539d0_00751EE0(...);
-int FUN_00753e00_00751EE0(...);
-int FUN_007551c0_00751EE0(...);
-undefined4 __fastcall FUN_00755560_00751EE0(int arg1, int _edx, int arg2, int arg3, int arg4, int arg5, int arg6);
-undefined4 __fastcall FUN_00755700_00751EE0(int arg1, int _edx, int arg2, int arg3, int arg4, int arg5, int arg6);
-int FUN_007558b0_00751EE0(...);
-int FUN_00755b60_00751EE0(...);
-void __fastcall FUN_00755dd0_00751EE0(undefined4 *arg1);
-void __fastcall FUN_00755e80_00751EE0(int arg1, int _edx, char arg2);
-void  FUN_00755ed0_00751EE0(int arg1, int arg2);
-void __fastcall FUN_00755f30_00751EE0(int arg1, int _edx, undefined4 *arg2);
-void  FUN_00755fb0_00751EE0();
-void __fastcall FUN_00756000_00751EE0(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_00756080_00751EE0(int arg1, int _edx, char arg2);
-int FUN_007560f0_00751EE0(...);
-void  FUN_00756350_00751EE0(int arg1, int arg2, int arg3);
-void __fastcall FUN_007565f0_00751EE0(int arg1, int _edx, int arg2);
-int  FUN_00756650_00751EE0(int arg1, int arg2, int arg3);
-int FUN_0045d460_00751EE0(...);
-int FUN_004665c0_00751EE0(...);
-int FUN_0046b4c0_00751EE0(...);
-int FUN_004b0390_00751EE0(...);
-int FUN_004f0940_00751EE0(...);
-int FUN_0058f3a0_00751EE0(...);
-int FUN_005d7420_00751EE0(...);
-int FUN_005d9fa0_00751EE0(...);
-int FUN_005d9fd0_00751EE0(...);
-int FUN_005e5620_00751EE0(...);
-int FUN_0073ac90_00751EE0(...);
-int FUN_007505c0_00751EE0(...);
-int FUN_00750600_00751EE0(...);
-int FUN_00750820_00751EE0(...);
-int FUN_00750bc0_00751EE0(...);
-int FUN_00750cf0_00751EE0(...);
-int FUN_007516d0_00751EE0(...);
-int FUN_00751780_00751EE0(...);
-int FUN_00751910_00751EE0(...);
-int FUN_0075c9f0_00751EE0(...);
-int FUN_0075cab0_00751EE0(...);
-int FUN_0075cad0_00751EE0(...);
-int FUN_0075cb50_00751EE0(...);
-int FUN_0075fbb0_00751EE0(...);
-int FUN_00762300_00751EE0(...);
-int FUN_007d2850_00751EE0(...);
-int FUN_007d28a0_00751EE0(...);
-int FUN_007d28f0_00751EE0(...);
-int FUN_007d2970_00751EE0(...);
-int FUN_007d2980_00751EE0(...);
-int FUN_007d29c0_00751EE0(...);
-int FUN_007d29f0_00751EE0(...);
-int FUN_007d2a20_00751EE0(...);
-int FUN_007d2a30_00751EE0(...);
-int FUN_007d2d20_00751EE0(...);
-int FUN_007d31b0_00751EE0(...);
-int FUN_007d3290_00751EE0(...);
-int FUN_007d3ef0_00751EE0(...);
-int FUN_007d4010_00751EE0(...);
-int FUN_007d4070_00751EE0(...);
-int FUN_007d40b0_00751EE0(...);
-int FUN_007d4480_00751EE0(...);
-int FUN_007d4530_00751EE0(...);
-int FUN_008090e0_00751EE0(...);
-int FUN_00829bc0_00751EE0(...);
-int FUN_008eba60_00751EE0(...);
-int FUN_0090cf54_00751EE0(...);
-int FUN_0090da1e_00751EE0(...);
-int FUN_009457c6_00751EE0(...);
-int FUN_009eef04_00751EE0(...);
-extern undefined DAT_00ab4238_00751EE0;
-extern undefined DAT_00ab423c_00751EE0;
-extern undefined DAT_00ab4240_00751EE0;
-extern undefined DAT_00ab42cc_00751EE0;
-extern undefined DAT_00ab42d8_00751EE0;
-extern undefined DAT_00ab42e4_00751EE0;
-extern undefined DAT_00ab4330_00751EE0;
-extern undefined DAT_00b0d6a8_00751EE0;
-extern undefined DAT_00b0d6b4_00751EE0;
-extern undefined DAT_00b0d6b8_00751EE0;
-extern undefined DAT_00b0d6bc_00751EE0;
-extern undefined DAT_00b0d6c0_00751EE0;
-extern undefined DAT_00b0d6c4_00751EE0;
-extern undefined DAT_00b0d6c8_00751EE0;
-extern undefined DAT_00b0d6cc_00751EE0;
-extern undefined DAT_00b0d6d0_00751EE0;
-extern undefined DAT_00b0d6d4_00751EE0;
-extern undefined DAT_00b0d6d8_00751EE0;
-extern undefined DAT_00b0d6dc_00751EE0;
-extern undefined DAT_00b0d6e0_00751EE0;
-extern undefined DAT_00b0d700_00751EE0;
-extern undefined DAT_00b0d704_00751EE0;
-extern undefined DAT_00b0d72c_00751EE0;
-extern undefined DAT_00b43cc4_00751EE0;
-extern undefined DAT_00b43ccc_00751EE0;
-extern undefined DAT_00b43cd8_00751EE0;
-extern undefined DAT_00b43dd0_00751EE0;
-extern undefined DAT_00b43ddc_00751EE0;
-extern undefined DAT_00b4bd8d_00751EE0;
-extern undefined DAT_00b4bd90_00751EE0;
-extern undefined DAT_00b4bd94_00751EE0;
-extern undefined DAT_00b4bd98_00751EE0;
-extern undefined DAT_00b4bd9c_00751EE0;
-extern undefined DAT_00b4bda0_00751EE0;
-extern undefined DAT_00b4bda8_00751EE0;
-extern undefined DAT_00b4bdc0_00751EE0;
-extern undefined DAT_00b4bdc4_00751EE0;
-extern undefined DAT_00b4bdc8_00751EE0;
-extern undefined DAT_00b4bdfc_00751EE0;
-extern undefined DAT_00b4be10_00751EE0;
-extern undefined DAT_00b4c214_00751EE0;
-extern undefined DAT_00b4c670_00751EE0;
-extern undefined DAT_00b4c698_00751EE0;
-extern undefined DAT_00b4c6ac_00751EE0;
-extern undefined DAT_00b4c6b0_00751EE0;
-extern undefined DAT_00b4c6bc_00751EE0;
-extern undefined DAT_00b4c6c0_00751EE0;
-extern undefined DAT_00b4c6c4_00751EE0;
-extern undefined DAT_00b4c6c8_00751EE0;
-extern undefined DAT_00b4c6cc_00751EE0;
-extern undefined DAT_00b4c6d0_00751EE0;
-extern undefined DAT_00b4c6d4_00751EE0;
-extern undefined DAT_00b4c6d8_00751EE0;
-extern undefined DAT_00b4c6dc_00751EE0;
-extern undefined DAT_00b4c6e8_00751EE0;
-extern undefined DAT_00b4c6f4_00751EE0;
-extern undefined DAT_00b4c6f8_00751EE0;
-extern undefined DAT_00b4c6fc_00751EE0;
-extern undefined DAT_00b4c700_00751EE0;
-extern undefined DAT_00b4c70c_00751EE0;
-extern undefined DAT_00b4c730_00751EE0;
-extern undefined DAT_00b4c734_00751EE0;
-extern undefined DAT_00b4c738_00751EE0;
-extern undefined DAT_00b4c741_00751EE0;
-extern undefined DAT_00b4c744_00751EE0;
-extern undefined DAT_00b4c748_00751EE0;
-extern undefined DAT_00b4c74c_00751EE0;
-extern undefined DAT_00b4c750_00751EE0;
-extern undefined DAT_00b4c754_00751EE0;
-extern undefined DAT_00b4c758_00751EE0;
-extern undefined DAT_00b4c75c_00751EE0;
-extern undefined DAT_00b4c760_00751EE0;
-extern undefined DAT_00b4c764_00751EE0;
-extern undefined DAT_00b4c768_00751EE0;
-extern undefined DAT_00b4c76c_00751EE0;
-extern undefined DAT_00b4c778_00751EE0;
-extern undefined DAT_00b4c790_00751EE0;
-extern undefined DAT_00b4c794_00751EE0;
-extern undefined DAT_00b4c798_00751EE0;
-extern undefined DAT_00b4c7b8_00751EE0;
-extern undefined DAT_00b4c7c0_00751EE0;
-extern undefined DAT_00b4c7ec_00751EE0;
-extern undefined DAT_00b4c7f0_00751EE0;
-extern undefined DAT_00b4c818_00751EE0;
-extern undefined DAT_00b4c8b4_00751EE0;
-extern undefined PTR_FUN_00ab42f8_00751EE0;
-extern undefined PTR_FUN_00ab430c_00751EE0;
-extern undefined PTR_PTR_00a881c0_00751EE0;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-extern float DAT_00ab4324_00751EE0;
+SC4_ASSERT(offsetof(cSTETerrainView3D_00751EE0, firstRow) == 0x8c);
 #pragma code_seg(".text$00751EE0")
-void __fastcall FUN_00751ee0_00751EE0(int arg1, int _edx, int arg2, int arg3)
+void cSTETerrainView3D_00751EE0::ComputeMinimumVisibleHtAtDrawRows(const cDrawContext_00751EE0 *context, float *heights)
 {
-    float f1;
-    float f2;
-    float f3;
-    int i4;
-    float f5;
-    float f6;
-    int i8;
-    i8 = *(int *)(arg2 + 0x24);
-    f1 = *(float *)(i8 + 0x334);
-    f2 = *(float *)(i8 + 0x33c);
-    f3 = *(float *)(i8 + 0x340);
-    f5 = -1.0f / *(float *)(i8 + 0x338);
-    i8 = *(int *)(arg1 + 0x8c);
-    if (i8 < *(int *)(arg1 + 0x90))
+    const cFrustum_00751EE0 *frustum = context->frustum;
+    float planeX = frustum->planeX;
+    float planeZ = frustum->planeZ;
+    float planeD = frustum->planeD;
+    float scale = -1.0f / frustum->planeY;
+    for (int row = firstRow; row < endRow; ++row)
     {
-        float f7;
-        do
+        heights[row] = 3.4028235e38f;
+        int first = DAT_00b4c6d8[row];
+        if (first < DAT_00b4c6d4[row])
         {
-            *(undefined4 *)(arg3 + i8 * 4) = 0x7f7fffff;
-            i4 = (*(int **)&DAT_00b4c6d8_00751EE0)[i8];
-            if (i4 < (*(int **)&DAT_00b4c6d4_00751EE0)[i8])
+            float z = (float)row * DAT_00ab4324 * planeZ;
+            float height = ((float)first * DAT_00ab4324 * planeX + z + planeD) * scale;
+            heights[row] = height;
+            int end = DAT_00b4c6d4[row];
+            if (end > 0)
             {
-                f6 = (float)i8 * DAT_00ab4324_00751EE0 * f2;
-                f7 = ((float)i4 * DAT_00ab4324_00751EE0 * f1 + f6 + f3) * f5;
-                *(float *)(arg3 + i8 * 4) = f7;
-                i4 = (*(int **)&DAT_00b4c6d4_00751EE0)[i8];
-                if ((0 < i4))
-                {
-                    if ((f6 = ((float)(i4 + -1) * DAT_00ab4324_00751EE0 * f1 + f6 + f3) * f5, f6 < f7))
-                    {
-                        *(float *)(arg3 + i8 * 4) = f6;
-                    }
-                }
+                float lastHeight = ((float)(end - 1) * DAT_00ab4324 * planeX + z + planeD) * scale;
+                if (lastHeight < height)
+                    heights[row] = lastHeight;
             }
-            i8 = i8 + 1;
         }
-        while (i8 < *(int *)(arg1 + 0x90));
     }
-    return;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #pragma code_seg()
+#pragma code_seg(".text$007535A0")
+void cSTETerrainView3D_00751EE0::ComputeHeightBasedCullingInfoForDrawFrustum(const cDrawContext_00751EE0 *context)
+{
+    float minimumHeights[257];
+    ComputeMinimumVisibleHtAtDrawRows(context, minimumHeights);
+    bool seen = false, seenTerrain = false, seenWater = false;
+    int newFirstRow = endRow;
+    int newLastRow = lastRow;
+    firstTerrainRow = endRow;
+    endTerrainRow = endRow;
+    firstWaterRow = endRow;
+    endWaterRow = endRow;
+    for (int row = firstRow; row < endRow; ++row)
+    {
+        int endColumn = DAT_00b4c6d4[row];
+        int firstColumn = DAT_00b4c6d8[row];
+        if (firstColumn >= endColumn)
+        {
+            DAT_00b4c6d0[row] = false;
+            DAT_00b4c6cc[row] = false;
+        }
+        else
+        {
+            int index = DAT_00b4c74c * row + firstColumn;
+            float maxTerrain = -3.4028235e38f;
+            float minTerrain = 3.4028235e38f;
+            float maxWater = -3.4028235e38f;
+            for (int column = DAT_00b4c6d8[row]; column < endColumn; ++column, ++index)
+            {
+                if (maxTerrain < DAT_00b4c758[index].height)
+                    maxTerrain = DAT_00b4c758[index].height;
+                if (DAT_00b4c758[index].height < minTerrain)
+                    minTerrain = DAT_00b4c758[index].height;
+                if (DAT_00b4c75c[index].height > maxWater)
+                    maxWater = DAT_00b4c75c[index].height;
+            }
+            DAT_00b4c6d0[row] = maxTerrain >= minimumHeights[row];
+            DAT_00b4c6cc[row] = maxWater >= minimumHeights[row] && maxWater > minTerrain;
+            if (DAT_00b4c6d0[row] || DAT_00b4c6cc[row])
+            {
+                int previousRow = row - 1;
+                if (!seen)
+                {
+                    seen = true;
+                    newFirstRow = row > 0 ? previousRow : 0;
+                }
+                if (DAT_00b4c6d0[row])
+                {
+                    if (!seenTerrain)
+                    {
+                        seenTerrain = true;
+                        firstTerrainRow = row > 0 ? previousRow : 0;
+                    }
+                    endTerrainRow = previousRow + 3;
+                }
+                if (DAT_00b4c6cc[row])
+                {
+                    if (!seenWater)
+                    {
+                        seenWater = true;
+                        firstWaterRow = row > 0 ? previousRow : 0;
+                    }
+                    endWaterRow = previousRow + 3;
+                }
+                if (row < lastRow)
+                    newLastRow = previousRow + 2;
+            }
+        }
+    }
+    firstRow = Max(newFirstRow, firstRow);
+    lastRow = Min(newLastRow, lastRow);
+    endRow = lastRow + 1;
+    firstTerrainRow = Max(firstTerrainRow, firstRow);
+    endTerrainRow = Min(endTerrainRow, endRow);
+    firstWaterRow = Max(firstWaterRow, firstRow);
+    endWaterRow = Min(endWaterRow, endRow);
+    lastTerrainRow = endTerrainRow - 1;
+    lastWaterRow = endWaterRow - 1;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/cSTETerrainView3D/PRM_00751EE0_MU.cpp
+// merge-vas: 007535A0

@@ -1,0 +1,19 @@
+# COMDATs of src/game/cSC4BudgetUIWinProc/SUB12271510_00768750_MU.cpp placed at their original addresses (tools/check.py)
+R __real@4b400000
+R ??4?$cRZAutoRefCount@VcISC4BudgetSimulator_00768750@@@@QAEAAV0@PAVcISC4BudgetSimulator_00768750@@@Z
+R ??4?$cRZAutoRefCount@VcIGZWinTextEdit_00768750@@@@QAEAAV0@PAVcIGZWinTextEdit_00768750@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWinTextEdit_00768750@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWinSlider@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWinBtn_00768750@@@@QAEPAPAXXZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?push_back@?$vector@UcSC4BudgetLoan_00768750@@V?$allocator@UcSC4BudgetLoan_00768750@@@_STL@@@_STL@@QAEXABUcSC4BudgetLoan_00768750@@@Z
+R __real@4024000000000000
+R __real@41200000
+R __real@3dcccccd
+R __real@4f800000
+N ?Strlen@cRZString@@UBEIXZ ?Strlen@cRZString@@UBEIXZ$F
+N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F
+N __real@4b400000 __real@4b400000$00AB4A18

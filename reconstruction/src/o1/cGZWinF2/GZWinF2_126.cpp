@@ -1551,3 +1551,305 @@ void cGZWinF2::SetDrop(std::vector<cItemF2 *> *src, int32_t x, int32_t y, int32_
 	}
 }
 #pragma code_seg()
+
+// ---- cGZWinTreeView_009D3A7A (class and named slots from the class tables)
+// cIGZWinTreeView_009D3A7A at +0 (vtable 0xAE3240, 60 slots), cGZWin at +4.
+class cIGZWinTreeView_009D3A7A : public cIGZUnknown
+{
+public:
+	struct TV_NodeInsertInfo_009D3A7A
+	{
+		int32_t parentID;
+		int32_t position;   // -2 first child, -3 last child, -4 sorted by text, else the id of the node to insert before
+		cItemInfoF2 info;
+	};
+	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
+	virtual void SetFlagF(uint32_t mask, bool on) = 0;   // slot 3
+	virtual bool GetFlagF(uint32_t mask) = 0;
+	virtual void SetPair138(int32_t a, int32_t b) = 0;
+	virtual void GetPair138(int32_t *a, int32_t *b) = 0;
+	virtual void SetInt134(int32_t v) = 0;
+	virtual void S8() = 0;
+	virtual void SetPair16C(int32_t a, int32_t b) = 0;
+	virtual void GetPair16C(int32_t *a, int32_t *b) = 0;
+	virtual void SetInt128(int32_t v) = 0;
+	virtual void S12() = 0;
+	virtual void SetInt130(uint32_t v) = 0;
+	virtual uint32_t GetInt130() = 0;
+	virtual void SetInt124(uint32_t v) = 0;
+	virtual uint32_t GetColor124() = 0;
+	virtual void SetInt180(int32_t v) = 0;
+	virtual int32_t GetInt180() = 0;
+	virtual bool SetSlotObj(int32_t index, cIGZSizedF2 *obj, const cRZRect *rect) = 0;   // slot 19
+	virtual int32_t AddSlotObj(cIGZSizedF2 *obj, const cRZRect *rect) = 0;   // slot 20
+	virtual bool GetRecord(uint32_t idx, int32_t *a, cRZRect *r) = 0;   // slot 21
+	virtual void ClearExtraObjs() = 0;   // slot 22
+	virtual int32_t AddItemFull(int32_t a, int32_t b, const cIGZString &text, int32_t f04, int32_t f0C, int32_t f10, int32_t f14) = 0;   // slot 23
+	virtual int32_t AddItemText(int32_t a, int32_t b, const cIGZString &text, int32_t f04) = 0;   // slot 24
+	virtual int32_t InsertNode(TV_NodeInsertInfo_009D3A7A *insertInfo) = 0;   // slot 25
+	virtual void Reparent(int32_t id, int32_t newParent, int32_t pos) = 0;   // slot 26
+	virtual bool RemoveItem(int32_t id) = 0;   // slot 27
+	virtual void PullBack() = 0;
+	virtual bool GetItemInfo(int32_t id, cItemInfoF2 *info) = 0;   // slot 29
+	virtual bool SetItemInfo(int32_t id, const cItemInfoF2 *info) = 0;   // slot 30
+	virtual cIGZString *GetItemText(int32_t id) = 0;   // slot 31
+	virtual bool SetItemText(int32_t id, const cIGZString &v) = 0;
+	virtual int32_t GetItemInt1C(int32_t id) = 0;
+	virtual bool SetItemInt1C(int32_t id, int32_t value) = 0;
+	virtual int32_t GetItemField(int32_t id, int32_t which) = 0;
+	virtual bool SetItemField(int32_t id, int32_t which, int32_t v) = 0;   // slot 36
+	virtual void SetObj(cIGZObjF2 *obj) = 0;
+	virtual cIGZObjF2 *GetItemObj(int32_t id) = 0;
+	virtual bool SetItemObj(int32_t id, cIGZObjF2 *o) = 0;   // slot 39
+	virtual int32_t GetArr(int32_t index) = 0;
+	virtual void SetArr(int32_t index, int32_t value) = 0;
+	virtual int32_t GetItemField2(int32_t id, int32_t which) = 0;
+	virtual bool SetItemField2(int32_t id, int32_t which, int32_t v) = 0;   // slot 43
+	virtual bool GetItemFlag44(int32_t id) = 0;
+	virtual bool SetItemFlag44(int32_t id, bool v) = 0;
+	virtual bool GetNodeVisible(int32_t id) = 0;
+	virtual bool SetNodeVisible(int32_t id) = 0;
+	virtual int32_t GetItemInt88(int32_t id) = 0;
+	virtual bool GetChildIds(int32_t id, int32_t *out) = 0;   // slot 49
+	virtual bool GetItemFlag46(int32_t id) = 0;
+	virtual int32_t GetItemFirstChild(int32_t id) = 0;
+	virtual int32_t GetItemInt4(int32_t id) = 0;
+	virtual int32_t GetCount() = 0;
+	virtual int32_t GetFirstId() = 0;
+	virtual bool GetItemIds(int32_t *out) = 0;
+	virtual bool Select(int32_t id, bool force) = 0;   // slot 56
+	virtual bool Deselect(int32_t id) = 0;
+	virtual bool ClearFlags46() = 0;
+	virtual cGZWin *GetGZWin() = 0;   // slot 59 (0x009CFA36)
+};
+class cGZWinTreeView_009D3A7A : public cIGZWinTreeView_009D3A7A, public cGZWin
+{
+public:
+	virtual bool QueryInterface(uint32_t iid, void **outPtr);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual void SetFlagF(uint32_t mask, bool on);
+	virtual bool GetFlagF(uint32_t mask);
+	virtual void SetPair138(int32_t a, int32_t b);
+	virtual void GetPair138(int32_t *a, int32_t *b);
+	virtual void SetInt134(int32_t v);
+	virtual void S8();
+	virtual void SetPair16C(int32_t a, int32_t b);
+	virtual void GetPair16C(int32_t *a, int32_t *b);
+	virtual void SetInt128(int32_t v);
+	virtual void S12();
+	virtual void SetInt130(uint32_t v);
+	virtual uint32_t GetInt130();
+	virtual void SetInt124(uint32_t v);
+	virtual uint32_t GetColor124();
+	virtual void SetInt180(int32_t v);
+	virtual int32_t GetInt180();
+	virtual bool SetSlotObj(int32_t index, cIGZSizedF2 *obj, const cRZRect *rect);
+	virtual int32_t AddSlotObj(cIGZSizedF2 *obj, const cRZRect *rect);
+	virtual bool GetRecord(uint32_t idx, int32_t *a, cRZRect *r);
+	virtual void ClearExtraObjs();
+	virtual int32_t AddItemFull(int32_t a, int32_t b, const cIGZString &text, int32_t f04, int32_t f0C, int32_t f10, int32_t f14);
+	virtual int32_t AddItemText(int32_t a, int32_t b, const cIGZString &text, int32_t f04);
+	virtual int32_t InsertNode(TV_NodeInsertInfo_009D3A7A *insertInfo);   // 0x009D3A7A
+	virtual void Reparent(int32_t id, int32_t newParent, int32_t pos);
+	virtual bool RemoveItem(int32_t id);
+	virtual void PullBack();
+	virtual bool GetItemInfo(int32_t id, cItemInfoF2 *info);
+	virtual bool SetItemInfo(int32_t id, const cItemInfoF2 *info);
+	virtual cIGZString *GetItemText(int32_t id);
+	virtual bool SetItemText(int32_t id, const cIGZString &v);
+	virtual int32_t GetItemInt1C(int32_t id);
+	virtual bool SetItemInt1C(int32_t id, int32_t value);
+	virtual int32_t GetItemField(int32_t id, int32_t which);
+	virtual bool SetItemField(int32_t id, int32_t which, int32_t v);
+	virtual void SetObj(cIGZObjF2 *obj);
+	virtual cIGZObjF2 *GetItemObj(int32_t id);
+	virtual bool SetItemObj(int32_t id, cIGZObjF2 *o);
+	virtual int32_t GetArr(int32_t index);
+	virtual void SetArr(int32_t index, int32_t value);
+	virtual int32_t GetItemField2(int32_t id, int32_t which);
+	virtual bool SetItemField2(int32_t id, int32_t which, int32_t v);
+	virtual bool GetItemFlag44(int32_t id);
+	virtual bool SetItemFlag44(int32_t id, bool v);
+	virtual bool GetNodeVisible(int32_t id);
+	virtual bool SetNodeVisible(int32_t id);
+	virtual int32_t GetItemInt88(int32_t id);
+	virtual bool GetChildIds(int32_t id, int32_t *out);
+	virtual bool GetItemFlag46(int32_t id);
+	virtual int32_t GetItemFirstChild(int32_t id);
+	virtual int32_t GetItemInt4(int32_t id);
+	virtual int32_t GetCount();
+	virtual int32_t GetFirstId();
+	virtual bool GetItemIds(int32_t *out);
+	virtual bool Select(int32_t id, bool force);
+	virtual bool Deselect(int32_t id);
+	virtual bool ClearFlags46();
+	virtual cGZWin *GetGZWin();
+
+	// overrides of cGZWin virtuals the class declares itself
+	virtual bool DoMessage(cGZMessage &msg);   // 0x009CFD0B
+	virtual bool Shutdown();   // 0x009D320F
+	virtual bool GZPaint();   // 0x009D37C6
+	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);   // 0x009D14BF
+	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);   // 0x009CFF04
+	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);   // 0x009D1031
+	virtual bool GZOnMouseDownR(int32_t x, int32_t z, uint32_t flags);   // 0x009D135A
+	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);   // 0x009D2577
+	virtual bool Init();
+	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
+	virtual bool GZOnMouseWheel(int32_t x, int32_t z, uint32_t flags, int32_t delta);
+
+	cItemF2 *FindItem(int32_t id);   // 0x009D1EE1
+	void Layout354F();   // 0x009D354F
+	cItemF2 *ItemAtPoint(int32_t x, int32_t y);   // 0x009D0626
+	void SetDrop(std::vector<cItemF2 *> *src, int32_t x, int32_t y);   // 0x009D067F
+	void ClearFlag46Rec(cItemF2 *item, bool a, bool b);   // 0x009D0F85
+	void PruneSelection();   // 0x009D0FD1
+	void CreateSbA();   // 0x009D0112
+	void CreateSbB();   // 0x009D01C0
+	void DestroySbA();  // 0x009CFC7E
+	void DestroySbB();  // 0x009CFCB3
+	void PlaceBars();   // 0x009D026E
+	void UpdateBars();  // 0x009D0331
+	void SyncBars();    // 0x009D049B
+	void EnsureRoot();   // 0x009D3312
+	void Layout3956();   // 0x009D3956
+	void Setup0888();   // 0x009D0888
+	void UnlinkItem(cItemF2 *item);   // 0x009D1735
+	void LayoutItem(cItemF2 *item, uint32_t *count, int32_t depth, uint32_t *maxWidth);   // 0x009D2FD6
+	void DrawItem(cItemF2 *item, uint32_t *count, int32_t depth, std::vector<bool> *bits, int32_t flag);   // 0x009D17A8
+
+	cGZWinTreeView_009D3A7A();   // 0x009D2BD1... (ctor 0x009D2BF0)
+	virtual ~cGZWinTreeView_009D3A7A();   // 0x009D2D91 (body)
+
+protected:
+	uint32_t f0DC;                  // +0xDC
+	std::map<int32_t, cItemF2 *> items;   // +0xE0
+	std::vector<int32_t> vecEC;     // +0xEC
+	std::vector<cItemF2 *> vecF8;   // +0xF8
+	std::vector<cItemF2 *> vec;     // +0x104
+	cItemF2 *root;                  // +0x110
+	cIGZObjF2 *defObj;              // +0x114
+	uint32_t count;                 // +0x118
+	bool flag11C;                   // +0x11C
+	bool dirty;                     // +0x11D
+	bool b11E, b11F, b120, b121;
+	uint8_t pad122[2];
+	uint32_t int124;                // +0x124
+	uint32_t int128;                // +0x128
+	uint32_t int12C;                // +0x12C
+	uint32_t int130;                // +0x130
+	int32_t int134;                 // +0x134
+	int32_t pair138a, pair138b;     // +0x138
+	uint32_t f140, f144;
+	uint32_t flags;                 // +0x148
+	cIGZWinSurface *surf;           // +0x14C
+	cIGZWinScrollbarX *sbA, *sbB;   // +0x150, +0x154
+	uint32_t pos158, pad15C;
+	uint32_t limit160, pad164, base168;
+	int32_t pair16Ca, pair16Cb;     // +0x16C
+	uint32_t f174, f178, f17C;
+	int32_t int180;                 // +0x180
+	cRZRect rect184;                // +0x184
+	cRZRect rect194;                // +0x194
+	cLIText emptyText;              // +0x1A4
+	std::vector<cRecF2> recs;       // +0x1B8
+};
+#pragma code_seg(".text$009D3A7A")
+int32_t cGZWinTreeView_009D3A7A::InsertNode(TV_NodeInsertInfo_009D3A7A *insertInfo)
+{
+	if (!flag11C)
+		Layout3956();
+	if (items.size() != 0)
+	{
+		cItemF2 *parent = FindItem(insertInfo->parentID);
+		if (parent)
+		{
+			cItemF2 *item = new cItemF2;
+			item->f04 = insertInfo->position;
+			item->id = f0DC++;
+			item->text.Copy(*insertInfo->info.text);
+			item->f1C = insertInfo->info.f04;
+			item->b44 = insertInfo->info.b2C;
+			item->b45 = false;
+			item->b46 = false;
+			item->b4B = false;
+			item->f34 = insertInfo->info.f08;
+			item->f38 = insertInfo->info.f0C;
+			item->f3C = insertInfo->info.f10;
+			item->f40 = insertInfo->info.f14;
+			if (insertInfo->info.obj)
+				item->obj = insertInfo->info.obj;
+			else
+				item->obj = defObj;
+			if (int128 < item->obj->Measure(0, 0))
+				int128 = item->obj->Measure(0, 0);
+			item->f24 = insertInfo->info.f1C;
+			item->f28 = insertInfo->info.f20;
+			item->f2C = insertInfo->info.f24;
+			item->f30 = insertInfo->info.f28;
+			item->parent = parent;
+			int32_t pos = insertInfo->position;
+			if (pos == -2)
+			{
+				parent->kids.push_front(item);
+				parent->kidCount++;
+			}
+			else if (pos == -3)
+			{
+				parent->kids.push_back(item);
+				parent->kidCount++;
+			}
+			else if (pos == -4)
+			{
+				std::list<cItemF2 *>::iterator it = parent->kids.begin();
+				while (it != parent->kids.end())
+				{
+					if (F126TextCmp(&item->text, &(*it)->text))
+						break;
+					++it;
+				}
+				if (it == parent->kids.begin())
+					parent->kids.push_front(item);
+				else if (it == parent->kids.end())
+					parent->kids.push_back(item);
+				else
+					parent->kids.insert(it, item);
+				parent->kidCount++;
+			}
+			else
+			{
+				cItemF2 *sib = FindItem(pos);
+				if (!sib)
+					return -1;
+				std::list<cItemF2 *>::iterator it = parent->kids.begin();
+				while (it != parent->kids.end())
+				{
+					if (sib->id == (*it)->id)
+						break;
+					++it;
+				}
+				if (it == parent->kids.begin())
+					parent->kids.push_front(item);
+				else if (it == parent->kids.end())
+					parent->kids.push_back(item);
+				else
+					parent->kids.insert(it, item);
+				parent->kidCount++;
+			}
+			dirty = true;
+			InvalidateSelfAndParents();
+			int32_t key = item->id;
+			items[key] = item;
+			return item->id;
+		}
+	}
+	return -1;
+}
+#pragma code_seg()
+// needs-merge-with: src/o1/cGZWinF2/GZWinF2_126.cpp
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/o1/cGZWinF2/GZWinF2_126.cpp
+// merge-vas: 009D3A7A

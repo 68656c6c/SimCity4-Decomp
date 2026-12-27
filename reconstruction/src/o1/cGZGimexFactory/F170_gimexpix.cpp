@@ -56,7 +56,7 @@ public:
 	virtual unsigned Release();
 	virtual void P3(); virtual void P4(); virtual void P5();
 	virtual bool Begin(int kind, int one);          // 6 (+0x18)
-	virtual bool Write(void *desc, void *buf, unsigned rowBytes);   // 7 (+0x1C)
+	virtual bool Write(void *desc, void *buf, unsigned pitch);   // 7 (+0x1C)
 	virtual void End();                             // 8 (+0x20)
 };
 class cClass2A316C02
@@ -67,7 +67,7 @@ public:
 	virtual void P3(); virtual void P4(); virtual void P5();
 	virtual bool Begin(int kind, unsigned *count);  // 6 (+0x18)
 	virtual GImage *GetImage(unsigned index);       // 7 (+0x1C)
-	virtual bool Read(GImage *img, void *buf, unsigned rowBytes);   // 8 (+0x20)
+	virtual bool Read(GImage *img, void *buf, unsigned pitch);   // 8 (+0x20)
 	virtual void FreeImage(GImage *img);            // 9 (+0x24)
 	virtual void End();                             // 10 (+0x28)
 };
@@ -251,6 +251,16 @@ __forceinline void CopyArgb(unsigned count, unsigned *dst, const unsigned *src)
 class cClassA2FFB5D3
 {
 public:
+	char pad_0x00[0x18];
+	int bitDepth;        // +0x18
+	bool ditherEnabled;  // +0x1C
+
+	// member names inferred
+	bool CopyRows(const GImage *image, const char *pixels, cIGimexSurface *surf);        // 0x0090B448
+	bool ExpandTo16(const GImage *image, const char *pixels, cIGimexSurface *surf);      // 0x0090B49C
+	bool ExpandTo32(const GImage *image, const char *pixels, cIGimexSurface *surf);      // 0x0090B5F1
+	bool Dither(const GImage *image, const char *pixels, cIGimexSurface *surf);          // 0x0090BF3C
+	bool WriteSurface(const GImage *image, const char *pixels, cIGimexSurface *surf);    // 0x0090C1D4
 	bool ReadSurface(cIGimexSurface *surf, const GRect *rect, GBmpDesc *desc, void *buf);   // 0x0090BA37
 };
 
@@ -333,22 +343,107 @@ bool cClassA2FFB5D3::ReadSurface(cIGimexSurface *surf, const GRect *rect, GBmpDe
 }
 #pragma code_seg()
 
-// Anchor: keeps the register-convention converters referenced (the real caller of the ConvArgbTo* half, WriteSurface, is a near miss).
-template<int N> struct cF170PixAnchor
+// writes a decoded image into the surface, converting 32-bit pixels to the format of the surface
+#pragma code_seg(".text$0090C1D4")
+bool cClassA2FFB5D3::WriteSurface(const GImage *image, const char *pixels, cIGimexSurface *surf)
 {
-	static __declspec(noinline) void Run(unsigned width, unsigned *d32, const unsigned *s32, unsigned short *d16, const unsigned short *s16)
+	if (!surf || !image || !pixels)
+		return false;
+	if (image->bitCount == 32)
 	{
-		Conv1555ToArgb(width, s16, d32);
-		Conv565ToArgb(width, s16, d32);
-		Conv1555AToArgb(width, s16, d32);
-		Conv4444ToArgb(width, s16, d32);
-		ConvArgbTo1555(width, s32, d16);
-		ConvArgbTo565(width, s32, d16);
-		ConvArgbTo1555A(width, s32, d16);
-		ConvArgbTo4444(width, s32, d16);
+		int width = image->width;
+		const char *src = pixels;
+		int height = image->height;
+		int pitch = width * 4;
+		int stride = surf->GetStride();
+		GSurfInfo info;
+		info.format = 3;
+		info.bits = 16;
+		surf->SetInfo(&info);
+		unsigned format = info.format;
+		if (!surf->Lock(0x8040))
+			return false;
+		bool ok = true;
+		char *dst = surf->GetBits();
+		if (ditherEnabled && bitDepth == 1 && format == 7)
+		{
+			Dither(image, pixels, surf);
+		}
+		else
+		{
+			switch (format)
+			{
+			case 4:
+				for (int y = height; y; y--)
+				{
+					ConvArgbTo1555(width, (const unsigned *)src, (unsigned short *)dst);
+					src += pitch;
+					dst += stride;
+				}
+				break;
+			case 5:
+				for (int y = height; y; y--)
+				{
+					ConvArgbTo565(width, (const unsigned *)src, (unsigned short *)dst);
+					src += pitch;
+					dst += stride;
+				}
+				break;
+			case 6:
+				for (int y = height; y; y--)
+				{
+					ConvArgbTo1555A(width, (const unsigned *)src, (unsigned short *)dst);
+					src += pitch;
+					dst += stride;
+				}
+				break;
+			case 7:
+				for (int y = height; y; y--)
+				{
+					ConvArgbTo4444(width, (const unsigned *)src, (unsigned short *)dst);
+					src += pitch;
+					dst += stride;
+				}
+				break;
+			case 8:
+				for (int y = height; y; y--)
+				{
+					CopyArgb(width, (unsigned *)dst, (const unsigned *)src);
+					src += pitch;
+					dst += stride;
+				}
+				break;
+			case 9:
+				for (int y = height; y; y--)
+				{
+					CopyArgb(width, (unsigned *)dst, (const unsigned *)src);
+					src += pitch;
+					dst += stride;
+				}
+				break;
+			default:
+				ok = false;
+				break;
+			}
+		}
+		surf->Unlock(0x8040);
+		return ok;
 	}
-};
-template struct cF170PixAnchor<0>;
+	if (image->bitCount == 8)
+	{
+		switch (surf->GetBpp())
+		{
+		case 8:
+			return CopyRows(image, pixels, surf);
+		case 16:
+			return ExpandTo16(image, pixels, surf);
+		case 32:
+			return ExpandTo32(image, pixels, surf);
+		}
+	}
+	return false;
+}
+#pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/o1/cGZGimexFactory/F170_gimexpix.cpp
-// merge-vas: 0090BA37
+// merge-vas: 0090C1D4

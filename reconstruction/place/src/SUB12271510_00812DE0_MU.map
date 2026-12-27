@@ -1,0 +1,15 @@
+# COMDATs of src/game/_unsorted/SUB12271510_00812DE0_MU.cpp placed at their original addresses (tools/check.py)
+S __ehhandler$?ParseFtpListLine_00812DE0@@YG_NPADAAUFtpEntry_00812DE0@@H@Z .text$00A6F0C0
+S ??_C@_02DIMDPHP@?9f?$AA@ .rdata$00ABF600
+S ??_C@_03PNJEBBD@?5?9?$DO?$AA@ .rdata$00ABF604
+S ??_C@_02IGCIGBLK@dl?$AA@ .rdata$00ABF608
+S ??_C@_09GOJGNMAE@Disk?5size?$AA@ .rdata$00ABF60C
+S ??_C@_05PIECGMCI@?5DIR?5?$AA@ .rdata$00ABF618
+S ??_C@_04KEJMNPHE@?4DIR?$AA@ .rdata$00ABF620
+S ??_C@_05IFKLLJBC@?5?5?5?5?5?$AA@ .rdata$00ABF628
+S ??_C@_05BBGCPBGI@d?5?5?5?5?$AA@ .rdata$00ABF630
+S ??_C@_05BKJFHMN@?$DMdir?$DO?$AA@ .rdata$00ABF63C
+S ??_C@_05FIBHJBBH@?$DMDIR?$DO?$AA@ .rdata$00ABF644
+S .xdata$x~1 .rdata$00B02C18
+R ??_C@_02DJGKEECL@?4?4?$AA@
+R ??_C@_01LFCBOECM@?4?$AA@

@@ -3456,6 +3456,286 @@ void InterpretPropertiesGZWinGrid(cWinObj *win, PropBag *bag, bool apply)
 	}
 }
 #pragma code_seg()
+
+// codegen-only: cRZString with visible bodies where this reader expands them (the older readers call them)
+class cOptString : public cIGZString, public std::string
+{
+public:
+	cOptString() : refCount(0) {}
+	// (with its default arguments, also the copy constructor)
+	cOptString(const cOptString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1)
+		: std::string(src, position, count), refCount(0) {}
+	cOptString(const char *src) : std::string(src), refCount(0) {}
+	cOptString(const char *src, uint32_t length);
+	cOptString(const cIGZString &src);
+	cOptString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
+	cOptString(const std::string &src);
+	cOptString SplitToken(const char *delimiter);   // 0x0090E98C
+	cOptString &operator=(const cOptString &src) { std::string::operator=(src); return *this; }
+	virtual ~cOptString() {}
+
+	void MakeLower();
+
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+
+	virtual void FromChar(const char *otherStr);
+	virtual void FromChar(const char *otherStr, uint32_t length);
+	virtual const char *ToChar() const;
+	virtual const char *Data() const;
+	virtual uint32_t Strlen() const;
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual cIGZString &operator=(const cIGZString &other);
+	virtual void Copy(const cIGZString &src);
+	virtual void Resize(uint32_t newLength);
+	virtual cIGZString &Append(const char *src, uint32_t srcLen);
+	virtual cIGZString &Append(const cIGZString &src);
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Erase(uint32_t position, uint32_t length);
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual void Sprintf(const char *format, ...);
+
+protected:
+	uint32_t refCount;
+};
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+// one entry of an option group
+class cGroupOption
+{
+public:
+	virtual void vfn_0x00() = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
+	virtual cWinObj *GetWindow() = 0;   // 0x0C
+};
+// the option group interface 0xA1336CC0 (names inferred from what the reader passes)
+class cIGZWinOptGrp
+{
+public:
+	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
+	virtual cWinObj *AsIGZWin() = 0;                            // 0x0C
+	virtual void vfn_0x10() = 0;
+	virtual void SetOptGrpFlag(uint32_t mask, bool value) = 0;         // 0x14
+	virtual void SetGutters(int x, int y) = 0;                   // 0x18
+	virtual void vfn_0x1C() = 0;
+	virtual void SetLabelFont(void *text) = 0;                     // 0x20
+	virtual void SetBtnFont(void *text) = 0;                     // 0x24
+	virtual void SetFontColor(uint32_t which, uint32_t color) = 0;   // 0x28
+	virtual void vfn_0x2C() = 0;
+	virtual void vfn_0x30() = 0;
+	virtual void vfn_0x34() = 0;
+	virtual void SetValue(uint32_t index) = 0;               // 0x38
+	virtual void OptBtnAdd(uint32_t id, cOptString *name, uint32_t value, cImgObj *image, const int *rect) = 0;   // 0x3C
+	virtual void vfn_0x40() = 0;
+	virtual void OptBtnMoveTo(uint32_t id, int x, int y) = 0;    // 0x44
+	virtual void OptBtnSize(uint32_t id, int x, int y) = 0;  // 0x48
+	virtual bool GetOptBtn(uint32_t id, cGroupOption **out) = 0;      // 0x4C
+	virtual void SetBackBMP(cImgObj *image) = 0;                   // 0x50
+	virtual void SetOutlineColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 0x54
+	virtual void vfn_0x58() = 0;
+	virtual void vfn_0x5C() = 0;
+	virtual void vfn_0x60() = 0;
+	virtual void vfn_0x64() = 0;
+	virtual void vfn_0x68() = 0;
+	virtual void vfn_0x6C() = 0;
+	virtual void SetAutoFillType(uint32_t mode, uint32_t value) = 0;     // 0x70
+};
+#pragma code_seg(".text$00956C46")
+// (reads an option group's properties; without `apply` it reads only the list of options)
+void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
+{
+	cRZAutoRefCount<cIGZWinOptGrp> group;
+	if (win->QueryInterface(0xA1336CC0, group.AsPPVoid()))
+	{
+		if (apply)
+		{
+			{
+				uint32_t value;
+				if (GetPropUInt(bag, 0xF00, &value))
+					group->SetOptGrpFlag(1, value == 1);
+				if (GetPropUInt(bag, 0xF01, &value))
+					group->SetOptGrpFlag(2, value == 1);
+				if (GetPropUInt(bag, 0xF02, &value))
+					group->SetOptGrpFlag(4, value == 1);
+				if (GetPropUInt(bag, 0xF019, &value))
+					group->SetOptGrpFlag(8, value == 1);
+			}
+			int spacingX, spacingY;
+			if (GetPropInt2(bag, 0xF004, &spacingX, &spacingY))
+				group->SetGutters(spacingX, spacingY);
+			cOptString caption;
+			{
+				uint32_t value;
+				if (GetPropUInt(bag, 0xF03, &value))
+				{
+					group->SetLabelFont(RZGetBtnSvc()->GetText(value));
+					SetCaptionId(win, value, 0);
+				}
+				else if (GetPropString(bag, reinterpret_cast<cRZString *>(&caption), 0xF03))
+					SetCaptionString(win, reinterpret_cast<cRZString *>(&caption), 0);
+				if (GetPropUInt(bag, 0xF04, &value))
+				{
+					group->SetBtnFont(RZGetBtnSvc()->GetText(value));
+					SetCaptionId(win, value, 1);
+				}
+				else if (GetPropString(bag, reinterpret_cast<cRZString *>(&caption), 0xF04))
+					SetCaptionString(win, reinterpret_cast<cRZString *>(&caption), 1);
+			}
+			uint32_t red, green, blue;
+			if (GetPropColor(bag, 0xF05, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+				group->SetFontColor(0, RZGetGfxSys()->MakeColor(red, green, blue));
+			if (GetPropColor(bag, 0xF06, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+				group->SetFontColor(1, RZGetGfxSys()->MakeColor(red, green, blue));
+			if (GetPropColor(bag, 0xF07, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+				group->SetFontColor(2, RZGetGfxSys()->MakeColor(red, green, blue));
+			if (GetPropColor(bag, 0xF08, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+				group->SetFontColor(3, RZGetGfxSys()->MakeColor(red, green, blue));
+			if (GetPropColor(bag, 0xF09, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+				group->SetFontColor(4, RZGetGfxSys()->MakeColor(red, green, blue));
+			cOptString fontKey;
+			if (GetPropString(bag, reinterpret_cast<cRZString *>(&fontKey), 0xF0A))
+			{
+				uint32_t keyGroup, keyInstance;
+				sscanf(fontKey.c_str(), "{%x,%x}", &keyGroup, &keyInstance);
+				cOptString fontName;
+				if (NameOfImage(keyGroup, keyInstance, reinterpret_cast<cRZString *>(&fontName)))
+					group->AsIGZWin()->SetName(reinterpret_cast<cRZString *>(&fontName));
+				uint32_t key[2];
+				key[0] = keyGroup;
+				key[1] = keyInstance;
+				win->SetParam(0x4A4AF4AC, new cVarData(key, 8, 0x8000));
+			}
+			cOptString text;
+			if (GetPropString(bag, reinterpret_cast<cRZString *>(&text), 0xF0B))
+			{
+				uint32_t imageGroup, imageInstance;
+				if (sscanf(text.c_str(), "{%x,%x}", &imageGroup, &imageInstance) == 2)
+				{
+					cImgObj *image = LoadImg(imageGroup, imageInstance);
+					if (image)
+						group->SetBackBMP(image);
+					SetParamPair(win, imageGroup, imageInstance, 0);
+					if (image)
+						image->Release();
+				}
+			}
+			int red1, green1, blue1, red2, green2, blue2, red3, green3, blue3, red4, green4, blue4;
+			if (GetPropString(bag, reinterpret_cast<cRZString *>(&text), 0x40B))
+			{
+				if (sscanf(text.c_str(), "(%d,%d,%d)(%d,%d,%d)(%d,%d,%d)(%d,%d,%d)", &red1, &green1, &blue1,
+				                      &red2, &green2, &blue2, &red3, &green3, &blue3, &red4, &green4, &blue4) == 12)
+				{
+					group->SetOutlineColors(RZGetGfxSys()->MakeColor(red1, green1, blue1),
+					                      RZGetGfxSys()->MakeColor(red2, green2, blue2),
+					                      RZGetGfxSys()->MakeColor(red3, green3, blue3),
+					                      RZGetGfxSys()->MakeColor(red4, green4, blue4));
+				}
+			}
+			uint32_t fill;
+			if (GetPropUInt(bag, 0xF0C, &fill))
+			{
+				if (fill == 0xF0E)
+				{
+					if (GetPropUInt(bag, 0xF10, &fill))
+						group->SetAutoFillType(0, fill);
+				}
+				else
+					group->SetAutoFillType(1, 0);
+			}
+		}
+		else
+		{
+			cOptString token;
+			cOptString name;
+			cOptString line;
+			uint32_t i, count;
+			uint32_t id, value;
+			int left, top, right, bottom;
+			int x, y;
+			uint32_t imageGroup = 0, imageInstance = 0;
+			for (i = 0, count = bag->end - bag->begin; i < count; i++)
+			{
+				if (bag->begin[i].id == 0xF0D && bag->begin[i].value->GetType() == 0x800E)
+				{
+					bag->begin[i].value->GetString(reinterpret_cast<cRZString *>(&line));
+					token = line.SplitToken(":");
+					sscanf(token.c_str(), "%d", &id);
+					name = line.SplitToken(":");
+					token = line.SplitToken(":");
+					sscanf(token.c_str(), "%d", &value);
+					cImgObj *image = 0;
+					token = line.SplitToken(":");
+					if (sscanf(token.c_str(), "{%x,%x}", &imageGroup, &imageInstance) == 2)
+						image = LoadImg(imageGroup, imageInstance);
+					int rect[4] = { 0, 0, 1, 1 };
+					token = line;
+					if (sscanf(token.c_str(), "(%d,%d,%d,%d)", &left, &top, &right, &bottom) == 4)
+					{
+						rect[0] = left;
+						rect[1] = top;
+						rect[2] = right;
+						rect[3] = bottom;
+					}
+					group->OptBtnAdd(id, &name, value, image, rect);
+					cGroupOption *option = 0;
+					if (group->GetOptBtn(id, &option))
+					{
+						SetParamPair(option->GetWindow(), imageGroup, imageInstance, 0);
+						option->Release();
+						option = 0;
+					}
+					if (image)
+						image->Release();
+				}
+			}
+			for (i = 0, count = bag->end - bag->begin; i < count; i++)
+			{
+				if (bag->begin[i].id == 0xF11 && bag->begin[i].value->GetType() == 0x800E)
+				{
+					bag->begin[i].value->GetString(reinterpret_cast<cRZString *>(&line));
+					token = line.SplitToken(":");
+					sscanf(token.c_str(), "%d", &id);
+					if (sscanf(line.c_str(), "(%d,%d)", &x, &y) == 2)
+						group->OptBtnMoveTo(id, x, y);
+				}
+				if (bag->begin[i].id == 0xF12 && bag->begin[i].value->GetType() == 0x800E)
+				{
+					bag->begin[i].value->GetString(reinterpret_cast<cRZString *>(&line));
+					token = line.SplitToken(":");
+					sscanf(token.c_str(), "%d", &id);
+					if (sscanf(line.c_str(), "(%d,%d)", &x, &y) == 2)
+						group->OptBtnSize(id, x, y);
+				}
+			}
+			uint32_t selected;
+			if (GetPropUInt(bag, 0x501, &selected))
+				group->SetValue(selected);
+			if (HasProp(bag, 0x304))
+			{
+				win->SetParam(0xDACF8F9C, new cVarBool(true));
+				group->vfn_0x60();
+			}
+			else
+				win->SetParam(0xDACF8F9C, new cVarBool(false));
+		}
+	}
+}
+#pragma code_seg()
 // needs-merge-with: src/o1/cGZLegacyControl/GZWinPropReaders.cpp
 // fixes-bug: draft skipped sort mode 3 (0x1311 fell into 0x1310), swapped style codes 0xF007/0xF008 (4 and 3) and tested a null property value that the binary does not test
 // merge-vas: 00954212

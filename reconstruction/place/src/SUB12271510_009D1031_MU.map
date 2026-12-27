@@ -1,0 +1,3 @@
+# COMDATs of src/o1/cGZWinTreeView/SUB12271510_009D1031_MU.cpp placed at their original addresses (tools/check.py)
+S ?lastClickId@?7??GZOnMouseDownL@cGZWinTreeView_009D1031@@UAE_NHHI@Z@4HA .bss$00BAC0B0
+S ?lastClickTime@?7??GZOnMouseDownL@cGZWinTreeView_009D1031@@UAE_NHHI@Z@4IA .bss$00BAC0B4

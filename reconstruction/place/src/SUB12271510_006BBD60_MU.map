@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSC4LandfillZone/SUB12271510_006BBD60_MU.cpp placed at their original addresses (tools/check.py)
+R ??_7cGarbageHeap_006BBD60@@6B@
+R ?erase@?$vector@VcGarbageHeap_006BBD60@@V?$allocator@VcGarbageHeap_006BBD60@@@_STL@@@_STL@@QAEPAVcGarbageHeap_006BBD60@@PAV3@0@Z
+R ?_M_insert_overflow@?$vector@VcGarbageHeap_006BBD60@@V?$allocator@VcGarbageHeap_006BBD60@@@_STL@@@_STL@@IAEXPAVcGarbageHeap_006BBD60@@ABV3@ABU__false_type@2@I_N@Z
+R ??_7cSC4LandfillZone_006BBD60@@6B@
+R ??_GcSC4LandfillZone_006BBD60@@UAEPAXI@Z

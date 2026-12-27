@@ -130,13 +130,13 @@ public:
 	virtual void vfn_0x114_0065B290(); virtual void vfn_0x118_0065B290(); virtual void vfn_0x11c_0065B290(); virtual void vfn_0x120_0065B290(); virtual void vfn_0x124_0065B290();
 	virtual void vfn_0x128_0065B290(); virtual void vfn_0x12c_0065B290(); virtual void vfn_0x130_0065B290(); virtual void vfn_0x134_0065B290(); virtual void vfn_0x138_0065B290();
 	virtual void vfn_0x13c_0065B290(); virtual void vfn_0x140_0065B290(); virtual void vfn_0x144_0065B290(); virtual void vfn_0x148_0065B290(); virtual void vfn_0x14c_0065B290();
-	virtual void vfn_0x150_0065B290(); virtual void vfn_0x154_0065B290(); virtual void vfn_0x158_0065B290(); virtual void vfn_0x15C_0065B290(int rotation, bool value, int reserved);   // 0x15c
+	virtual void vfn_0x150_0065B290(); virtual void vfn_0x154_0065B290(); virtual void vfn_0x158_0065B290(); virtual void CreateUndergroundModel(int rotation, bool flip, int); // 0x15c
 	virtual void vfn_0x160_0065B290();
 	virtual void vfn_0x164_0065B290(); virtual void vfn_0x168_0065B290(); virtual void vfn_0x16c_0065B290(); virtual void vfn_0x170_0065B290(); virtual void vfn_0x174_0065B290();
 	virtual void vfn_0x178_0065B290(); virtual void vfn_0x17c_0065B290(); virtual void vfn_0x180_0065B290(); virtual void vfn_0x184_0065B290(); virtual void vfn_0x188_0065B290();
 	virtual void vfn_0x18c_0065B290(); virtual void vfn_0x190_0065B290(); virtual void vfn_0x194_0065B290(); virtual void vfn_0x198_0065B290();
-	virtual tShade_0065B290 GetShade();   // 0x19c
-	virtual void vfn_0x1A0_0065B290(tTextureHolder_0065B290 **first, tTextureHolder_0065B290 **second);   // 0x1a0
+	virtual tShade_0065B290 GetDrawColor(); // 0x19c
+	virtual void GetCurrentTextureBindings(tTextureHolder_0065B290 **first, tTextureHolder_0065B290 **second); // 0x1a0
 
 	char pad_0x04[0x5c - 0x04];
 };
@@ -180,7 +180,7 @@ int cSC4UndergroundOccupant_0065B290::Draw(SC4DrawContext_0065B290 *context, boo
 {
 	if (needsGeometry && DAT_00b43cec_0065B290->CellIsInBounds(cellX, cellZ))
 	{
-		vfn_0x15C_0065B290(vfn_0x60_0065B290(), vfn_0x64_0065B290(), 0);
+		CreateUndergroundModel(vfn_0x60_0065B290(), vfn_0x64_0065B290(), 0);
 		needsGeometry = false;
 	}
 	if (outline)
@@ -225,8 +225,8 @@ int cSC4UndergroundOccupant_0065B290::Draw(SC4DrawContext_0065B290 *context, boo
 	{
 		tTextureHolder_0065B290 *firstTexture = 0;
 		tTextureHolder_0065B290 *secondTexture = 0;
-		vfn_0x1A0_0065B290(&firstTexture, &secondTexture);
-		context->SetShade(GetShade());
+		GetCurrentTextureBindings(&firstTexture, &secondTexture);
+		context->SetShade(GetDrawColor());
 		if (firstTexture && !firstVertices.empty())
 		{
 			int texture = firstTexture->texture->handle;

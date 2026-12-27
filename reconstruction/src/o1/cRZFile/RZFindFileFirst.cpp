@@ -652,6 +652,7 @@ public:
 	~cRZDirectory();   // 0x0091B2F7
 
 	static bool DoesDirectoryExist(const cRZString &path);   // 0x0091B6CA
+	static bool MakeDirectoryTree(const cRZString &path);
 	static bool RemoveDirectoryTree(const cRZString &path, bool recursive);
 
 protected:
@@ -861,3 +862,74 @@ bool RZResolveShortcutName_0091AA3B(const cIGZString &src, cRZString *dest)
 }
 #pragma code_seg()
 // merge-vas: 0091AA3B
+
+#include <direct.h>
+// codegen-only: the body of 0x00408BE0 has to be visible (it is still called): the path string of MakeDirectoryTree is then
+// destroyed without the vptr store and keeps its buffer pointer in a register. Only declared: rel 0.42.
+inline cRZString::cRZString(const cRZString &src, uint32_t position, uint32_t count) : std::string(src, position, count), refCount(0) {}
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+#pragma code_seg()
+// ---- cRZDirectory::MakeDirectoryTree (same source file in the original: it calls the file-static ConvertToWide) ----
+typedef BOOL (WINAPI *CreateDirectoryWFn)(LPCWSTR, LPSECURITY_ATTRIBUTES);
+// (makes every missing directory of the path; if one cannot be made, the new ones are removed again)
+#pragma code_seg(".text$0091B738")
+bool cRZDirectory::MakeDirectoryTree(const cRZString &path)
+{
+	std::list<cRZString> created;
+	cRZString dirPath(path, 0, (uint32_t)-1);
+	cRZString current;
+	uint32_t i = 0;
+
+	if (dirPath.size() != 0)
+	{
+		if (!RZIsPathSeparator(dirPath[dirPath.size() - 1]))
+			dirPath.push_back('\\');
+		if (dirPath.size() >= 3 && dirPath[0] == '\\' && dirPath[1] == '\\' && dirPath[2] != '\\')
+		{
+			// (a network path: the server name is not a directory)
+			for (uint32_t separators = 0; i < dirPath.size() && separators < 3; ++i)
+			{
+				if (dirPath[i] == '\\')
+					++separators;
+				current += dirPath[i];
+			}
+		}
+		for (; i < dirPath.size(); ++i)
+		{
+			current += dirPath[i];
+			if (RZIsPathSeparator(dirPath[i]) && !DoesDirectoryExist(current))
+			{
+				if (gRZFileFunctionsW.pCreateDirectoryW && gRZFileFunctionsW.pRemoveDirectoryW)
+				{
+					BOOL ok = ((CreateDirectoryWFn)gRZFileFunctionsW.pCreateDirectoryW)(ConvertToWide(current).c_str(), NULL);
+					if (!ok)
+					{
+						for (std::list<cRZString>::iterator it = created.begin(); it != created.end(); ++it)
+							((RemoveDirectoryWFn)gRZFileFunctionsW.pRemoveDirectoryW)(ConvertToWide(*it).c_str());
+						return false;
+					}
+					created.push_back(current);
+				}
+				else
+				{
+					cRZString systemPath;
+					RZConvertToSystemEncoding(current, &systemPath, -1);
+					if (_mkdir(systemPath.c_str()) != 0)
+					{
+						for (std::list<cRZString>::iterator it = created.begin(); it != created.end(); ++it)
+							_rmdir(it->c_str());
+						return false;
+					}
+					created.push_back(systemPath);
+				}
+			}
+		}
+		return true;
+	}
+	return false;
+}
+#pragma code_seg()
+// merge-vas: 0091B738
+// merge-vas: 0091B738
