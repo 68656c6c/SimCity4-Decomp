@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4WinResizableOutline/SUB12270351_00794430_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4WinResizableOutline_00794430@@6B@ .rdata$00AB5DA8
+R ??_GcSC4WinResizableOutline_00794430@@UAEPAXI@Z
+N ?Release@cGZWin@@UAEIXZ ?Release@cGZWin@@UAEIXZ$D
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
+N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D

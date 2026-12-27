@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSTETerrain/SUB12270351_00744760_MU.cpp placed at their original addresses (tools/check.py)
+S ?diagonal@?1??GetNeighborWithLowestWaterLevel@cSTETerrain_00744760@@QAEHI@Z@4MA .bss$00B4BD74
+S ?$S1@?1??GetNeighborWithLowestWaterLevel@cSTETerrain_00744760@@QAEHI@Z@4IA .bss$00B4BD78
+R __real@4000000000000000
+R __real@00000000

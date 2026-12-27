@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4WinMapView/SUB12270351_007A49B0_MU.cpp placed at their original addresses (tools/check.py)
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ??_7cPlainMapFilter_007A49B0@@6BcISC4OccupantTypeFilter_007A49B0@@@
+R ??_7cPlainMapFilter_007A49B0@@6BcISC4OccupantFilter_007A49B0@@@
+R ?QueryInterface@cSC4OccupantFilter_007A49B0@@W3AE_NIPAPAX@Z
+R ?AddRef@cSC4OccupantFilter_007A49B0@@W3AEIXZ
+R ?Release@cSC4OccupantFilter_007A49B0@@W3AEIXZ
+R ?clear@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXXZ

@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4ResidentialSimulator/SUB12270351_006FD260_MU.cpp placed at their original addresses (tools/check.py)
+R ?GetOccupantEfficiencyRatings_006FD260@cSC4ResidentialSimulator_006FD260@@QAEXPAVcISC4Occupant_006FD260@@PAVSC4Percentage_006FD260@@1_N2@Z
+R __real@3c23d70a
+R __real@42c80000
+R ?GetOrdinanceModifiers_006FD260@cSC4ResidentialSimulator_006FD260@@QAEXPAVcISC4Occupant_006FD260@@AAV?$list@UOrdinanceEffect_006FD260@@V?$allocator@UOrdinanceEffect_006FD260@@@_STL@@@_STL@@AAM22@Z
+R ?clear@?$_List_base@UOrdinanceEffect_006FD260@@V?$allocator@UOrdinanceEffect_006FD260@@@_STL@@@_STL@@QAEXXZ
+R ?GetOrdinanceEffectListForOccupant_006FD260@cSC4ResidentialSimulator_006FD260@@QAEXPAVcISC4Occupant_006FD260@@IPAV?$list@UOrdinanceEffect_006FD260@@V?$allocator@UOrdinanceEffect_006FD260@@@_STL@@@_STL@@1@Z

@@ -1,0 +1,16 @@
+# COMDATs of src/o1/cGZPersistBinaryReader/SUB12270351_00983A4F_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0EM@EKHJLKKO@Null?5dependent?5resource?5with?5gro@ .rdata$00ADA3B8
+S ??_C@_0FD@LNNMIFEA@Cannot?5load?5dependent?5resource?5w@ .rdata$00ADA408
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ??0?$cRZAutoRefCount@VcIGZPersistSerializableReferent_00983A4F@@@@QAE@PAVcIGZPersistSerializableReferent_00983A4F@@@Z
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ?back@?$deque@UcResInfo139_00983A4F@@V?$allocator@UcResInfo139_00983A4F@@@_STL@@@_STL@@QAEAAUcResInfo139_00983A4F@@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??1cResInfo139_00983A4F@@QAE@XZ
+R ?push_back@?$vector@V?$cRZAutoRefCount@VcIGZPersistResource2_00983A4F@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistResource2_00983A4F@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZPersistResource2_00983A4F@@@@@Z
+R ?push_back@?$vector@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent_00983A4F@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent_00983A4F@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZPersistSerializableReferent_00983A4F@@@@@Z
+R ?push_back@?$deque@UcResInfo139_00983A4F@@V?$allocator@UcResInfo139_00983A4F@@@_STL@@@_STL@@QAEXABUcResInfo139_00983A4F@@@Z
+R ?pop_back@?$deque@UcResInfo139_00983A4F@@V?$allocator@UcResInfo139_00983A4F@@@_STL@@@_STL@@QAEXXZ

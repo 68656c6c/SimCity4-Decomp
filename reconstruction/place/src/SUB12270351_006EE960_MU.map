@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4PowerSimulator/SUB12270351_006EE960_MU.cpp placed at their original addresses (tools/check.py)
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal_006EE960@@@@V?$PowerListAlloc_006EE960@V?$cRZAutoRefCount@VcISC4NeighborDeal_006EE960@@@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection_006EE960@@@@V?$OccupantListAlloc_006EE960@V?$cRZAutoRefCount@VcISC4NeighborConnection_006EE960@@@@@@@_STL@@QAEXXZ
+R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal_006EE960@@@@V?$PowerListAlloc_006EE960@V?$cRZAutoRefCount@VcISC4NeighborDeal_006EE960@@@@@@@_STL@@QAE@XZ
+R ??0DealList_006EE960@@QAE@XZ
+R __real@4059000000000000
+R __real@3ff0000000000000

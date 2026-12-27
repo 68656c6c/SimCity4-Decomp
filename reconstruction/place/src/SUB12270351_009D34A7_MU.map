@@ -1,0 +1,8 @@
+# COMDATs of src/o1/cGZWinTreeView/SUB12270351_009D34A7_MU.cpp placed at their original addresses (tools/check.py)
+R ?IsEmpty@cRZRect@@QBE_NXZ
+R ?allocate@?$allocator@UcRecF2@@@_STL@@QAEPAUcRecF2@@IPBX@Z
+R ??$_Construct@UcRecF2@@U1@@_STL@@YAXPAUcRecF2@@ABU1@@Z
+R ??$__uninitialized_copy@PAUcRecF2@@PAU1@@_STL@@YAPAUcRecF2@@PAU1@00ABU__false_type@0@@Z
+R ??$__uninitialized_fill_n@PAUcRecF2@@IU1@@_STL@@YAPAUcRecF2@@PAU1@IABU1@ABU__false_type@0@@Z
+R ?_M_insert_overflow@?$vector@UcRecF2@@V?$allocator@UcRecF2@@@_STL@@@_STL@@IAEXPAUcRecF2@@ABU3@ABU__false_type@2@I_N@Z
+R ?push_back@?$vector@UcRecF2@@V?$allocator@UcRecF2@@@_STL@@@_STL@@QAEXABUcRecF2@@@Z

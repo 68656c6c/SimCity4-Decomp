@@ -1,0 +1,7 @@
+# COMDATs of src/o1/cHitMan/SUB12270351_009399CB_MU.cpp placed at their original addresses (tools/check.py)
+R ??_7cSndValue_009399CB@@6B@
+R ?AsPPVoid@?$cRZAutoRefCount@VcISndPropMap_009399CB@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISndObject28_009399CB@@@@QAEPAPAXXZ
+R ??_7?$tSndValue_009399CB@I$0OLGBOEPH@@@6B@
+R ??0?$_List_base@PAVcIGZUnknown@@V?$allocator@PAVcIGZUnknown@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcIGZUnknown@@@1@@Z
+R ??1?$_List_base@PAVcIGZUnknown@@V?$allocator@PAVcIGZUnknown@@@_STL@@@_STL@@QAE@XZ

@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSTESurfaceWater/SUB12270351_0073D850_MU.cpp placed at their original addresses (tools/check.py)
+R __real@00000000
+R __real@41f00000
+N __real@41f00000 __real@41f00000$00AA20C0

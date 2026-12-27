@@ -1,0 +1,25 @@
+# COMDATs of src/game/cSC4ConfigRuleManager/SUB12270351_007D10B0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BB@LNEHBOLI@?5?5option?5?$CFd?5?$DN?5?$CFd?$AA@ .rdata$00ABB384
+S ??_C@_0M@KLJKPLNG@applying?5?$CFs?$AA@ .rdata$00ABB398
+S ??_C@_05FLHPDFK@Rules?$AA@ .rdata$00ABB3A4
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@PAK@Z
+R ??$__copy_ptrs@PBJPAJ@_STL@@YAPAJPBJ0PAJABU__true_type@0@@Z
+R ??0?$_Vector_base@IV?$allocator@I@_STL@@@_STL@@QAE@IABV?$allocator@I@1@@Z
+R ??$__copy_aux@PBJPAJ@_STL@@YAPAJPBJ0PAJABU__true_type@0@@Z
+R ??$__uninitialized_copy@PBIPAI@_STL@@YAPAIPBI0PAIABU__true_type@0@@Z
+R ??$_M_allocate_and_copy@PBI@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEPAIIPBI0@Z
+R ??0?$vector@JV?$allocator@J@_STL@@@_STL@@QAE@ABV01@@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV01@@Z
+R ??0?$vector@IV?$allocator@I@_STL@@@_STL@@QAE@ABV01@@Z
+R ??4?$vector@KV?$allocator@K@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??4?$vector@IV?$allocator@I@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
+R ??$__destroy_aux@PAUtOptionChoice_007D10B0@@@_STL@@YAXPAUtOptionChoice_007D10B0@@0ABU__false_type@0@@Z
+R ??$__copy@PAUtOption_007D10B0@@PAU1@H@_STL@@YAPAUtOption_007D10B0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__destroy_aux@PAUtOption_007D10B0@@@_STL@@YAXPAUtOption_007D10B0@@0ABU__false_type@0@@Z
+R ?_M_fill_insert@?$vector@UtOption_007D10B0@@V?$allocator@UtOption_007D10B0@@@_STL@@@_STL@@QAEXPAUtOption_007D10B0@@IABU3@@Z
+R ??_C@_00CNPNBAHC@?$AA@
+R ??_C@_05IOLJFLLO@?9?9?9?9?9?$AA@

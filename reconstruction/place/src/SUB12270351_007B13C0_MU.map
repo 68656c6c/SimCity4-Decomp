@@ -1,0 +1,24 @@
+# COMDATs of src/game/cSC4WinRegionScreen/SUB12270351_007B13C0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??9@YA_NABUcRZSize_007B13C0@@0@Z
+R ??4?$cRZAutoRefCount@VcIGZBuffer@@@@QAEAAV0@PAVcIGZBuffer@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZBuffer@@@@QAEPAPAXXZ
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??0?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ?insert@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZUnknown@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@U32@ABV?$cRZAutoRefCount@VcIGZUnknown@@@@@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXXZ
+R ??0?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@ABV01@@Z
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ??1?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ
+R ??1sRegionCityInfo_007B13C0@@QAE@XZ
+R ??0sRegionCityInfo_007B13C0@@QAE@ABU0@@Z
+R ??$sort@PAUsCityTile_007B13C0@@UcCityTileOrder_007B13C0@@@_STL@@YAXPAUsCityTile_007B13C0@@0UcCityTileOrder_007B13C0@@@Z
+R ?_M_insert_overflow@?$vector@UsRegionCityInfo_007B13C0@@V?$allocator@UsRegionCityInfo_007B13C0@@@_STL@@@_STL@@IAEXPAUsRegionCityInfo_007B13C0@@ABU3@ABU__false_type@2@I_N@Z

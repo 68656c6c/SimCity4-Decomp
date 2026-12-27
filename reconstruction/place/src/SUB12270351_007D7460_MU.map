@@ -1,0 +1,10 @@
+# COMDATs of src/game/cSC4LightingManager/SUB12270351_007D7460_MU.cpp placed at their original addresses (tools/check.py)
+R __real@4b400000
+R __real@3f000000
+R __real@3f800000
+R __real@0000000000000000
+R __real@3b808081
+R __real@3fe0000000000000
+R __real@41f0000000000000
+R __real@3ff0000000000000
+N __real@4b400000 __real@4b400000$00ABB4F8

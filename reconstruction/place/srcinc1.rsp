@@ -56,6 +56,7 @@
 /INCLUDE:??0cElemB@@QAE@ABU0@@Z
 /INCLUDE:??0cElemC@@QAE@ABU0@@Z
 /INCLUDE:??0cFontColor@@QAE@XZ
+/INCLUDE:??0cFontEntry_00895564@@QAE@XZ
 /INCLUDE:??0cGZCOMLibrary@@QAE@ABV0@@Z
 /INCLUDE:??0cGZPersistTypeInfo@@QAE@ABU0@@Z
 /INCLUDE:??0cNode2@@QAE@XZ
@@ -259,6 +260,7 @@
 /INCLUDE:??A?$hash_map@IUT63@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUT63@@@_STL@@@3@@_STL@@QAEAAUT63@@ABI@Z
 /INCLUDE:??A?$hash_map@IUV0069E720@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUV0069E720@@@_STL@@@3@@_STL@@QAEAAUV0069E720@@ABI@Z
 /INCLUDE:??A?$hash_map@IUcSC4NetworkCellInfo@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUcSC4NetworkCellInfo@@@_STL@@@3@@_STL@@QAEAAUcSC4NetworkCellInfo@@ABI@Z
+/INCLUDE:??A?$hash_map@IUcSelectedCell@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUcSelectedCell@@@_STL@@@3@@_STL@@QAEAAUcSelectedCell@@ABI@Z
 /INCLUDE:??A?$hash_map@IUsBuildingRecord@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUsBuildingRecord@@@_STL@@@3@@_STL@@QAEAAUsBuildingRecord@@ABI@Z
 /INCLUDE:??A?$hash_map@KUG1519TED_006D7820@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUG1519TED_006D7820@@@_STL@@@3@@_STL@@QAEAAUG1519TED_006D7820@@ABK@Z
 /INCLUDE:??A?$hash_map@KUT_7D1@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUT_7D1@@@_STL@@@3@@_STL@@QAEAAUT_7D1@@ABK@Z
@@ -1162,6 +1164,7 @@
 /INCLUDE:??_7cChild005A8ED0_005A8ED0@@6BcBase0_005A8ED0@@@
 /INCLUDE:??_7cChild005A8ED0_005A8ED0@@6BcBase1_005A8ED0@@@
 /INCLUDE:??_7cClass00436EB4@@6B@
+/INCLUDE:??_7cClass00ABF478_00811BB0@@6B@
 /INCLUDE:??_7cClass02AE197F@@6B@
 /INCLUDE:??_7cClass08CDA30B@@6B@
 /INCLUDE:??_7cClass0A401BA0_A93FC4@@6B@
@@ -1688,9 +1691,3 @@
 /INCLUDE:??_7cKeyedTrack@@6B@
 /INCLUDE:??_7cKeyedTrack@@6BcI206077D2@@@
 /INCLUDE:??_7cKeyedTrack@@6BcI306077D2@@@
-/INCLUDE:??_7cKeyedTrack@@6BcI5B34F0AF@@@
-/INCLUDE:??_7cKeyedTrack@@6BcIAA11A64F@@@
-/INCLUDE:??_7cKeyedTrack@@6BcIDD583E2D@@@
-/INCLUDE:??_7cKeyedTrack@@6BcIE9D00A9A@@@
-/INCLUDE:??_7cKeyedTrack@@6BcIPropertyStore@@@
-/INCLUDE:??_7cKeyedTrack@@6BcITrack@@@

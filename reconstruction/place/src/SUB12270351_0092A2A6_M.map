@@ -1,0 +1,5 @@
+# COMDATs of src/o1/std/SUB12270351_0092A2A6_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@KV?$tServiceAllocator@K@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z .text$0092A2A6
+K ?_M_insert_overflow@?$vector@KV?$tServiceAllocator@K@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$fill_n@PAKIK@_STL@@YAPAKPAKIABK@Z

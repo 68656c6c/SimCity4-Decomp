@@ -1,0 +1,17 @@
+# COMDATs of src/game/cSC4BudgetUIIncomeWinProc/SUB12270351_00764030_MU.cpp placed at their original addresses (tools/check.py)
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWin@@@@QAEPAPAXXZ
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??_7cIGZWinProc_00764030@@6B@
+R ??_7cIGZMessageTarget_00764030@@6B@
+R ??_7cScriptWindowProc_00764030@@6BcIGZMessageTarget_00764030@@@
+R ??_7cScriptWindowProc_00764030@@6BcIGZWinProc_00764030@@@
+R ??_7cScriptWindowProc_00764030@@6BcRZUnknown@@@
+R ??_GcScriptWindowProc_00764030@@UAEPAXI@Z
+R ?QueryInterface@cScriptWindowProc_00764030@@W7AE_NIPAPAX@Z
+R ?AddRef@cScriptWindowProc_00764030@@W7AEIXZ
+R ?Release@cScriptWindowProc_00764030@@W7AEIXZ
+R ?QueryInterface@cScriptWindowProc_00764030@@WM@AE_NIPAPAX@Z
+R ?AddRef@cScriptWindowProc_00764030@@WM@AEIXZ
+R ?Release@cScriptWindowProc_00764030@@WM@AEIXZ

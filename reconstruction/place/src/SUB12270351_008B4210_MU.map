@@ -1,0 +1,7 @@
+# COMDATs of src/game/std/SUB12270351_008B4210_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_create_node@?$list@UsBreakpoint_008B4210@@V?$LuaAlloc_008B4210@UsBreakpoint_008B4210@@@@@_STL@@IAEPAU?$_List_node@UsBreakpoint_008B4210@@@2@ABUsBreakpoint_008B4210@@@Z
+R ?find@?$_Rb_tree@IU?$pair@$$CBIPAUcScriptInfo_008B4210@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcScriptInfo_008B4210@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcScriptInfo_008B4210@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIPAUcScriptInfo_008B4210@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAUcScriptInfo_008B4210@@@_STL@@@2@@2@ABI@Z
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ?clear@?$_List_base@UsBreakpoint_008B4210@@V?$LuaAlloc_008B4210@UsBreakpoint_008B4210@@@@@_STL@@QAEXXZ

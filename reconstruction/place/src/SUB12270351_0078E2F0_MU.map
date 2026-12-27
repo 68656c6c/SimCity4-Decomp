@@ -1,0 +1,7 @@
+# COMDATs of src/game/nSC4UI/SUB12270351_0078E2F0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cNotificationWinProc_0078E2F0@@6B@ .rdata$00AB55C0
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWin@@@@QAEPAPAXXZ
+R ??4?$cRZAutoRefCount@VcIGZWinProc_0078E2F0@@@@QAEAAV0@PAVcIGZWinProc_0078E2F0@@@Z
+R ??_GcNotificationWinProc_0078E2F0@@UAEPAXI@Z

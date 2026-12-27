@@ -1,0 +1,5 @@
+# COMDATs of src/o1/cGZWinFolders/SUB12270351_009D7858_MU.cpp placed at their original addresses (tools/check.py)
+R ?clear@?$_List_base@PAVcIGZTabsA152_009D7858@@V?$allocator@PAVcIGZTabsA152_009D7858@@@_STL@@@_STL@@QAEXXZ
+R ?push_back@?$list@PAVcIGZTabsA152_009D7858@@V?$allocator@PAVcIGZTabsA152_009D7858@@@_STL@@@_STL@@QAEXABQAVcIGZTabsA152_009D7858@@@Z
+R _kMinTabGap
+N _kMinTabGap _kMinTabGap$00AE3A80

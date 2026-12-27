@@ -1,0 +1,29 @@
+# COMDATs of src/game/_unsorted/SUB12270351_007FDCB0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cS3DModelInstanceAnimated_007FDCB0@@6BcIS3DModelInstance_007FDCB0@@@ .rdata$00ABD118
+S ??_7cS3DModelInstanceAnimated_007FDCB0@@6B0@@ .rdata$00ABD168
+S ??_8cS3DModelInstanceAnimatedSprite_007FDCB0@@7BcS3DModelInstanceBasic_007FDCB0@@@ .rdata$00ABD27C
+S ??_8cS3DModelInstanceAnimatedSprite_007FDCB0@@7BcS3DModelInstanceAnimated_007FDCB0@@@ .rdata$00ABD284
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??_7cIS3DModelInstance_007FDCB0@@6B@
+R ??_7cS3DModelInstanceAnimatedSprite_007FDCB0@@6BcIS3DModelInstance_007FDCB0@@@
+R ??_7cS3DModelInstanceAnimatedSprite_007FDCB0@@6BcS3DModelInstanceBasic_007FDCB0@@@
+R ??_7cS3DModelInstanceAnimatedSprite_007FDCB0@@6BcS3DModelInstanceAnimated_007FDCB0@@@
+R ?vfn_0x00_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x04_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x08_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x0c_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x10_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x14_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x18_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x1c_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x20_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x24_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x28_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x2c_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x30_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x34_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x38_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x3c_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x40_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x44_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ
+R ?vfn_0x48_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@$4PPPPPPPM@A@AEXXZ

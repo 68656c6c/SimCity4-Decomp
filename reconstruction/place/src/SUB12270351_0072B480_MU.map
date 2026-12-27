@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4TrafficSimulator/SUB12270351_0072B480_MU.cpp placed at their original addresses (tools/check.py)
+R ?RotateCellRect_0072B480@@YAXIHHPAUsCellRect_0072B480@@0@Z
+R __real@41000000
