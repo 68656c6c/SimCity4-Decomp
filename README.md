@@ -14,9 +14,9 @@ toolchain, and the progress data that the numbers below come from.
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 3,789.6 KB of 4,328.3 KB | **87.56%** | 19,079 of 19,561 |
 | Game code near or better | 4,172.4 KB | 96.40% | 19,422 |
-| Whole executable integrated | 5,469.5 KB of 6,449.9 KB | 84.80% | 34,198 of 35,647 |
+| Whole executable integrated | 5,477.6 KB of 6,449.9 KB | 84.93% | 34,218 of 35,648 |
 
-"Integrated" counts functions merged into the source tree plus 25.3 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
+"Integrated" counts functions merged into the source tree plus 25.2 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
 ### By region and status
 
@@ -25,8 +25,8 @@ toolchain, and the progress data that the numbers below come from.
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 87.56% | 96.40% | 5.7 | 382.8 | 140.3 | 15.4 | 0.1 | 0.0 |
-| Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 84.15% | 93.77% | 17.1 | 144.0 | 71.5 | 19.2 | 0.2 | 2.3 |
-| Libraries and runtime (elsewhere) | 3,740 | 626.2 | 67.31% | 73.43% | 2.5 | 38.3 | 25.8 | 124.4 | 16.1 | 0.0 |
+| Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 84.54% | 93.80% | 17.0 | 138.5 | 71.1 | 19.2 | 0.2 | 2.3 |
+| Libraries and runtime (elsewhere) | 3,741 | 626.2 | 67.67% | 74.26% | 2.5 | 41.3 | 24.0 | 121.0 | 16.1 | 0.0 |
 
 ### Map of the binary
 
@@ -66,7 +66,7 @@ Cells are functions / KB.
 
 ### Top classes by remaining bytes
 
-Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real class names in the Windows symbols; they cover 52.13% of all function bytes, so this is a partial view.
+Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real class names in the Windows symbols; they cover 52.14% of all function bytes, so this is a partial view.
 
 | Class | Functions | KB | Integrated | Remaining KB | Near KB | Draft KB | Rough or not started KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

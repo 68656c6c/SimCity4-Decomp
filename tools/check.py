@@ -523,9 +523,12 @@ def main():
     # EH handlers/tables dropped for another source's copy: the build compiles a file's handlers
     # (.text$x) and EH tables (.xdata$x) into ONE section each, so they can only be removed
     # together: every section of that name must be a dropped one
+    # (those of inline functions stay COMDATs of their own there and do not count: 009DD1D0)
+    def merged_eh(s2):
+        return not (s2.assoc and obj.sections[s2.assoc - 1].comdat_sel == 2) and s2.comdat_sel != 2
     for ename in sorted(set(t.name for t in eh_drops.values())):
-        total = sum(1 for s2 in obj.sections if s2.name == ename and s2.size)
-        dropped = sum(1 for t in eh_drops.values() if t.name == ename)
+        total = sum(1 for s2 in obj.sections if s2.name == ename and s2.size and merged_eh(s2))
+        dropped = sum(1 for t in eh_drops.values() if t.name == ename and merged_eh(t))
         if dropped != total:
             failed.append(ename)
             print('EHMIX %s: %d of %d sections are duplicates of another source\'s copy; the build merges them '
@@ -825,9 +828,14 @@ def main():
                 if key not in placements:
                     if t.label() != t.name:
                         f.write('R %s\n' % t.label())   # (the handler: removed, its name bound to the other copy)
-                    elif t.name not in eh_done:
-                        eh_done.add(t.name)
-                        f.write('R %s~1\n' % t.name)   # (one merged section in the build; all of them are dropped)
+                    elif not merged_eh(t) or t.name not in eh_done:
+                        if merged_eh(t):
+                            eh_done.add(t.name)
+                        # (one merged section in the build, all of it dropped; objplace counts the sections
+                        # that still have the name, so those the S lines renamed do not count)
+                        gone = set(t2.index for v2, t2 in placements.values())
+                        same = sorted(s2.index for s2 in obj.sections if s2.name == t.name and s2.index not in gone)
+                        f.write('R %s~%d\n' % (t.name, same.index(t.index) + 1))
             # (after R, which leaves the name undefined: N renames undefined symbols)
             for name, alias in kind_renames:
                 f.write('N %s %s\n' % (name, alias))

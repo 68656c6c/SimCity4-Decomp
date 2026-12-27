@@ -276,7 +276,10 @@ def write_place_batches(gc, other):
     one process per object took 13 minutes for a full placement, a batch takes seconds.
     place_batch.txt: the decompiled sources above; place_libs.txt: the library objects, which are
     placed on every build."""
-    drops = ['-drops', 'place\\drops.txt', '-hhdrops', 'place\\hhdrops.txt', '-noicf']
+    drops = ['-drops', 'place\\drops.txt', '-hhdrops', 'place\\hhdrops.txt', '-noicf',
+             # EH handlers and tables no code uses stay in .text$x/.xdata$x: the linker drops them, but pads the
+             # empty group to its alignment, which made .text and .rdata a few bytes longer (009DD0A0, 009E54C0)
+             '-align1', '.text$x', '-align1', '.xdata$x']
     maps = set(f.lower() for f in os.listdir(os.path.join(EP1, 'place', 'src')))
     lines = []
     for lst, extra in ((gc, ['-rename', 'place\\gamecopies_rename.txt']), (other, [])):
