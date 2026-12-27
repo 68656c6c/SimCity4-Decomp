@@ -134,6 +134,7 @@
 "/alternatename:?Flush@IObj_007F1320@@QAEIXZ=?Init@cDib@@UAE_NXZ"
 "/alternatename:?Flush@R3D@@QAEXH@Z=?F@G39P_007c7310@@QAEXH@Z"
 "/alternatename:?Flush@cAsm_008EDEE0@@QAEXXZ=?Flush@cAsm@@QAEXXZ"
+"/alternatename:?Flush@cAsm_008EDF70@@QAEXXZ=?Flush@cAsm@@QAEXXZ"
 "/alternatename:?Flush@cAsm_008EE0A0@@QAEXXZ=?Flush@cAsm@@QAEXXZ"
 "/alternatename:?Flush@cDirFiles@@UAE_NXZ=?Slot2@cHtmlContainer@@UAE_NXZ"
 "/alternatename:?Flush@cGDriver@nSGLDX7@@UAEXXZ=_sub_00884BA0"
@@ -874,4 +875,3 @@
 "/alternatename:?G113Z_005B9E20@@YAXPAXHH@Z=?RZMemSet@nSGLDX7@@YAXPAXEI@Z"
 "/alternatename:?G115F_004C3CA0@@YA_NHHH@Z=?SetPerformanceMeterValue@@YA_NPAUWin_4C3CA0@@IH@Z"
 "/alternatename:?G115F_004C3CA0@@YA_NHHM@Z=?SetPerformanceMeterValue@@YA_NPAUWin_4C3CA0@@IH@Z"
-"/alternatename:?G115F_004C6D50@@YA_NHH_J@Z=?F_004C6D50@@YA_NPAUQ_004C6D50@@HII@Z"

@@ -1002,6 +1002,7 @@ public:
 	bool IsMouseCaptured();   // 0x0099BE0A
 	bool ReleaseMouse();      // 0x0099BE1E
 	cIGZWin *Fn99BDF3();      // 0x0099BDF3
+	bool IsEditable() const { return flag139; }
 	void SetFillColorNativeCall(uint32_t color);   // 0x0099BF1F
 
 	uint32_t LenWithoutSelection()
@@ -1632,3 +1633,166 @@ cGZWinLineInput::~cGZWinLineInput()
 }
 
 #pragma code_seg()
+uint32_t RZCharLength(const char *s, uint32_t n, int enc);
+uint32_t RZPreviousCharLength(const char *s, uint32_t n, int enc);
+
+#pragma code_seg(".text$009C64B7")
+bool cGZWinLineInput::GZOnKeyDown(uint32_t key, uint32_t modifiers)
+{
+	uint8_t shift = (uint8_t)modifiers & 1;
+	char changed = false;
+	switch (key)
+	{
+	case 9:
+	case 0x1B:
+		return SendMsgData(notificationTarget, 5, key, modifiers, 0);
+	case 0xD:
+		if (flag139)
+			NotifyChanged();
+		if (selStart != selEnd)
+		{
+			selStart = caret;
+				selEnd = caret;
+			goto scrollAndInvalidate;
+		}
+		break;
+	case 8:
+		if (selStart == selEnd)
+		{
+			if (caret != 0 && flag139)
+			{
+				uint32_t n = RZPreviousCharLength(text.data(), caret, encoding);
+				EraseRange(caret - n, n);
+				caret -= n;
+				selStart = caret;
+				selEnd = caret;
+				changed = true;
+				if (scroll == caret)
+					scroll = std::max((int32_t)scroll - 10, 0);
+			}
+			if (selStart != selEnd)
+			{
+				selStart = caret;
+				selEnd = caret;
+				changed = true;
+			}
+		}
+		else
+			goto deleteSelection;
+		goto checkChanged;
+	case 0x2E:
+		if (selStart == selEnd)
+		{
+			if (flag139 && text.size() != 0)
+			{
+				EraseRange(caret + 1, RZCharLength(text.data() + caret, text.size() - caret, encoding));
+				changed = true;
+			}
+			if (selStart != selEnd)
+			{
+				selStart = caret;
+				selEnd = caret;
+				changed = true;
+			}
+		}
+		else
+		{
+		deleteSelection:
+			int32_t lo = std::min(selStart, selEnd);
+			int32_t hi = std::max(selStart, selEnd);
+			if (IsEditable())
+				EraseRange(lo + 1, hi - lo);
+			SetCaretPos(lo);
+			changed = true;
+		}
+	checkChanged:
+		if (!changed)
+			break;
+		goto scrollCheck;
+	case 0x23:
+		if (caret != text.size())
+		{
+			caret = text.size();
+			selStart = caret;
+			selEnd = caret;
+			goto scrollAndInvalidate;
+		}
+		break;
+	case 0x27:
+		if (caret < text.size())
+		{
+			uint32_t n = RZCharLength(text.data() + caret, text.size() - caret, encoding);
+			if (shift)
+			{
+				if (caret < text.size())
+					caret += n;
+				if (selEnd < (int32_t)text.size())
+					selEnd += n;
+			}
+			else
+			{
+				SetCaretPos(caret + n);
+				selStart = caret;
+				selEnd = caret;
+			}
+			goto scrollAndInvalidate;
+		}
+		else if (!shift)
+		{
+			SetCaretPos(text.size());
+			selStart = text.size();
+			selEnd = text.size();
+			goto scrollAndInvalidate;
+		}
+		break;
+	case 0x25:
+		if (caret > 0)
+		{
+			uint32_t n = RZPreviousCharLength(text.data(), caret, encoding);
+			if (shift)
+			{
+				if (caret > 0)
+					caret -= n;
+				if (selEnd > 0)
+					selEnd -= n;
+			}
+			else
+			{
+				SetCaretPos(caret - n);
+				selStart = caret;
+				selEnd = caret;
+			}
+			goto scrollAndInvalidate;
+		}
+		else if (!shift)
+		{
+			SetCaretPos(0);
+			selStart = 0;
+			selEnd = 0;
+			goto scrollAndInvalidate;
+		}
+		break;
+	case 0x24:
+		if (caret == 0)
+			break;
+		caret = 0;
+		selStart = caret;
+		selEnd = caret;
+		changed = true;
+		goto scrollCheck;
+	}
+	return true;
+scrollCheck:
+	UpdateScroll();
+	if (changed)
+		InvalidateSelfAndParents();
+	return true;
+scrollAndInvalidate:
+	UpdateScroll();
+	InvalidateSelfAndParents();
+	return true;
+}
+#pragma code_seg()
+// submitted: ploppable-llama; model claude-opus-5-5
+// fixes-bug: best draft sets selStart from an uninitialised local in the Delete (0x2E) collapse path; clean rewrite in GZWinLineInput.cpp context
+// improves: 009C64B7

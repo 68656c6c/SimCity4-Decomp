@@ -10,9 +10,17 @@ S ??_7cIGZWinBtn@@6B@ .rdata$00ADDA20
 S ??_7cGZWinBtn@@6BcGZWin@@@ .rdata$00ADDAF0
 S ??_7cGZWinBtn@@6BcIGZWinBtn@@@ .rdata$00ADDD50
 R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
 R ?_M_throw_out_of_range@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
 R ??_C@_0N@GOPDCEEB@basic_string?$AA@
 R ?AddRef@cGZWinBtn@@W3AEIXZ
 R ?Release@cGZWinBtn@@W3AEIXZ
 R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
 R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@II@Z
+N ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z$F
+N ?GetCaption@cGZWin@@UBEPAVcIGZString@@XZ ?GetCaption@cGZWin@@UBEPAVcIGZString@@XZ$F
+N ?SetID@cGZWin@@UAEXI@Z ?SetID@cGZWin@@UAEXI@Z$F
+N ?GetID@cGZWin@@UBEIXZ ?GetID@cGZWin@@UBEIXZ$F
+N ?SetKeyEquivalent@cGZWin@@UAEXI@Z ?SetKeyEquivalent@cGZWin@@UAEXI@Z$F
+N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?SetFlag@cGZWin@@UAEII_N@Z ?SetFlag@cGZWin@@UAEII_N@Z$F

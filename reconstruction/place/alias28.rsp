@@ -1,3 +1,5 @@
+"/alternatename:?Ins@G244T_00696480@@QAEPAUG244I_00696480@@PAU2@PAUG244N_00696480@@1PBIH@Z=?Ins@G178_006963B0@@QAEXPAPAUG178_N_006963B0@@PAU2@1PBUG178_V_006963B0@@H@Z"
+"/alternatename:?Ins@G244T_006967C0@@QAEPAUG244I_006967C0@@PAU2@PAUG244N_006967C0@@1PBHH@Z=?Ins@G162_006C03E0@@QAE?AUG162It_006C03E0@@PAUG162N_006C03E0@@0PBUG162V_006C03E0@@H@Z"
 "/alternatename:?Ins@G244T_0069A6E0@@QAEPAUG244I_0069A6E0@@PAU2@PAUG244N_0069A6E0@@1PBIH@Z=?Ins@Tree0069A610_0069A610@@QAEPAPAUNode0069A610_0069A610@@PAPAU2@PAU2@1PBUVal0069A610_0069A610@@H@Z"
 "/alternatename:?Ins@G244T_006A7980@@QAEPAUG244I_006A7980@@PAU2@PAUG244N_006A7980@@1PBIH@Z=?Ins@G176_006A78C0@@QAEXPAPAUG176_N_006A78C0@@PAU2@1PBUG176_V_006A78C0@@H@Z"
 "/alternatename:?Ins@G244T_006AA240@@QAEPAUG244I_006AA240@@PAU2@PAUG244N_006AA240@@1PBIH@Z=?Ins@T006AA170_006AA170@@QAEPAPAUN006AA170_006AA170@@PAPAU2@PAU2@1PBUV006AA170_006AA170@@H@Z"
@@ -647,6 +649,3 @@
 "/alternatename:?LUAExtension_dofile_from_resource@@YAHPAUlua_State@@@Z=?LuaSetText@@YAHPAUlua_State@@@Z"
 "/alternatename:?LUAExtension_mysim_closest_building@@YAHPAUlua_State@@@Z=?LUAExtension_mysim_closest_building_0040A410@@YAHPAUlua_State_0040A410@@@Z"
 "/alternatename:?LUAExtension_mysim_closest_special@@YAHPAUlua_State@@@Z=?LUAExtension_mysim_closest_special_0040A4F0@@YAHPAUlua_State_0040A4F0@@@Z"
-"/alternatename:?LUAExtension_mysim_local_hospital_grade@@YAHPAUlua_State@@@Z=?LUAExtension_mysim_local_hospital_grade_0040A6B0@@YAHPAUlua_State_0040A6B0@@@Z"
-"/alternatename:?LUAExtension_mysim_local_school_grade@@YAHPAUlua_State@@@Z=?LUAExtension_mysim_local_school_grade_0040A5D0@@YAHPAUlua_State_0040A5D0@@@Z"
-"/alternatename:?LUAExtension_nd_cancel@@YAHPAUlua_State@@@Z=_sub_0040AC10"

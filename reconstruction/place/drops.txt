@@ -46413,6 +46413,7 @@ $L6758
 ?Flush@R3D@@QAEXH@Z
 ?Flush@cAsm@@QAEXXZ
 ?Flush@cAsm_008EDEE0@@QAEXXZ
+?Flush@cAsm_008EDF70@@QAEXXZ
 ?Flush@cAsm_008EE0A0@@QAEXXZ
 ?Flush@cDX7View@@QAEXXZ
 ?Flush@cDirFiles@@UAE_NXZ
@@ -51292,6 +51293,7 @@ $L6758
 ?GetCaps@cNullDevice7@nSGLDX7@@UAGJI@Z
 ?GetCapsMin@V0@@QAE_NPAI@Z
 ?GetCaption@cGZWin@@UBEPAVcIGZString@@XZ
+?GetCaption@cGZWin@@UBEPAVcIGZString@@XZ$F
 ?GetCaption@cGZWinBtn@@UBEPAVcIGZString@@XZ
 ?GetCaption@cGZWinBtn@@W3BEPAVcIGZString@@XZ
 ?GetCaption@cGZWinTextEdit@@UBEPAVcIGZString@@XZ
@@ -52306,6 +52308,7 @@ $L6758
 ?GetHueSaturation@cGZWinColorPicker2@@QBE_NHHPAM_N@Z
 ?GetI@Q5f_005FBF50@@QAEPAUIfc5f_005FBF50@@XZ
 ?GetID@cGZWin@@UBEIXZ
+?GetID@cGZWin@@UBEIXZ$F
 ?GetID@cGZWinBtn@@UBEIXZ
 ?GetID@cGZWinBtn@@W3BEIXZ
 ?GetID@cGZWin_007BE4E0@@UBEIXZ
@@ -57097,6 +57100,7 @@ $L6758
 ?Iter_00495360_004959C0@MM842_004959C0@@QAEDPAX@Z
 ?IterateOccupantsThatNeedToBeTracked@cSC4AudioAmbienceManager_004EAAE0@@QAEXXZ
 ?JPG_Write_A0FAA0_00A0EB10_00A0EB10@@YGHPAUGINSTANCE_00A0EB10@@PBUGINFO_00A0EB10@@PBEH@Z
+?JccRel32@cAsm_008EDF70@@QAE?AUsForwardJump_008EDF70@@H@Z
 ?JccRel32To@cAsm@@QAEXHPAE@Z
 ?JccRel32To@cAsm_008EE0A0@@QAEXHPAE@Z
 ?JccRel8@cAsm_008EDEE0@@QAE?AUsForwardJump_008EDEE0@@H@Z
@@ -69720,6 +69724,7 @@ $L6758
 ?SetID@G20Sys@@QAE_NPAUG20Svc@@@Z
 ?SetID@cClip78@@UAEXH@Z
 ?SetID@cGZWin@@UAEXI@Z
+?SetID@cGZWin@@UAEXI@Z$F
 ?SetID@cGZWinBtn@@UAEXI@Z
 ?SetID@cGZWinBtn@@W3AEXI@Z
 ?SetID@cGZWin_007BE4E0@@UAEXI@Z
@@ -69835,6 +69840,7 @@ $L6758
 ?SetKey@cSLBuffer_00438390@@QAEXIII@Z
 ?SetKey@cSLBuffer_0044D810@@QAEXIII@Z
 ?SetKeyEquivalent@cGZWin@@UAEXI@Z
+?SetKeyEquivalent@cGZWin@@UAEXI@Z$F
 ?SetKeyEquivalent@cGZWinBtn@@UAEXI@Z
 ?SetKeyEquivalent@cGZWin_007BE4E0@@UAEXI@Z
 ?SetKeyFilter@cGZPersistCacheStrategyBasic@@UAEXPAVcIGZPersistResourceKeyFilter@@@Z
@@ -93599,6 +93605,7 @@ $L6758
 ?update_occupant_variables_004169E0@cSC4AdvisorSafety_004169E0@@QAEXXZ
 ?update_power_variables_00422770@cSC4AdvisorUtility_00422770@@QAEXXZ
 ?update_text_pos@cGZWinBtn@@QAEXPBUcRZRect@@@Z
+?update_text_size@cGZWinBtn@@QAEXXZ
 ?update_text_size@cGZWinBtn_009B09B7@@QAEXXZ
 ?update_text_size_009B14E4@cGZWinBtn_009B14E4@@QAEXXZ
 ?update_variables@AdvisorHQ_00415480@@QAEXXZ

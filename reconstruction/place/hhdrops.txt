@@ -36001,6 +36001,7 @@ $L6758
 ?Flush@R3D@@QAEXH@Z
 ?Flush@cAsm@@QAEXXZ
 ?Flush@cAsm_008EDEE0@@QAEXXZ
+?Flush@cAsm_008EDF70@@QAEXXZ
 ?Flush@cAsm_008EE0A0@@QAEXXZ
 ?Flush@cDirFiles@@UAE_NXZ
 ?Flush@cGDriver@nSGLDX7@@UAEXXZ
@@ -38965,6 +38966,7 @@ $L6758
 ?GetCapacityKey_0069B910@@YAHHH@Z
 ?GetCaps@cNullDevice7@nSGLDX7@@UAGJI@Z
 ?GetCaption@cGZWin@@UBEPAVcIGZString@@XZ
+?GetCaption@cGZWin@@UBEPAVcIGZString@@XZ$F
 ?GetCaption@cGZWinBtn@@W3BEPAVcIGZString@@XZ
 ?GetCaption@cGZWinTextEdit@@UBEPAVcIGZString@@XZ
 ?GetCaption@cGZWin_007BE4E0@@UBEPAVcIGZString_007BE4E0@@XZ
@@ -39616,6 +39618,7 @@ $L6758
 ?GetHour@cRZTime_007CEF40@@QBEHXZ
 ?GetI@Q5f_005FBF50@@QAEPAUIfc5f_005FBF50@@XZ
 ?GetID@cGZWin@@UBEIXZ
+?GetID@cGZWin@@UBEIXZ$F
 ?GetID@cGZWinBtn@@W3BEIXZ
 ?GetID@cGZWin_007BE4E0@@UBEIXZ
 ?GetID@cSC4Advisor@@UBEHXZ
@@ -46523,6 +46526,7 @@ $L6758
 ?RZByteLen_009BF162@@YAIPBDIH@Z
 ?RZCharCount_009BF162@@YAIPBDIH@Z
 ?RZCharCount_009BF5B7@@YAIPBDIH@Z
+?RZCharLength@@YAIPBDIH@Z
 ?RZCharLength_005D8570@@YAIPBDIH@Z
 ?RZCharLength_00896254@@YAIPBGI@Z
 ?RZCharLength_00910855@@YAIPBDIH@Z
@@ -50550,6 +50554,7 @@ $L6758
 ?SetHoverPylon_004BA320@cSC4ViewInputControlDispatch_004BA320@@QAEXPAUPylon_004BA320@@@Z
 ?SetI15C@cGZWinItems@@UAEXH@Z
 ?SetID@cGZWin@@UAEXI@Z
+?SetID@cGZWin@@UAEXI@Z$F
 ?SetID@cGZWinBtn@@W3AEXI@Z
 ?SetID@cGZWin_007BE4E0@@UAEXI@Z
 ?SetID@cIGZWin@@UAEXI@Z
@@ -50624,6 +50629,7 @@ $L6758
 ?SetKey@cSLBuffer_00438390@@QAEXIII@Z
 ?SetKey@cSLBuffer_0044D810@@QAEXIII@Z
 ?SetKeyEquivalent@cGZWin@@UAEXI@Z
+?SetKeyEquivalent@cGZWin@@UAEXI@Z$F
 ?SetKeyEquivalent@cGZWin_007BE4E0@@UAEXI@Z
 ?SetKeyFilter@cGZPersistCacheStrategyBasic@@UAEXPAVcIGZPersistResourceKeyFilter@@@Z
 ?SetKey_004178F0@C417_004178F0@@QAEXPAUK417_004178F0@@@Z
@@ -70794,6 +70800,7 @@ $L6758
 ?update_occupant_variables_00415960@cSC4AdvisorHQ_00415960@@QAEXXZ
 ?update_occupant_variables_004169E0@cSC4AdvisorSafety_004169E0@@QAEXXZ
 ?update_power_variables_00422770@cSC4AdvisorUtility_00422770@@QAEXXZ
+?update_text_size@cGZWinBtn@@QAEXXZ
 ?update_text_size_009B14E4@cGZWinBtn_009B14E4@@QAEXXZ
 ?update_variables@cSC4AdvisorBase@@UAEXXZ
 ?update_variables@cSC4AdvisorCityPlanning@@UAEXXZ

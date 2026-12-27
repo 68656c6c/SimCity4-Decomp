@@ -2086,3 +2086,165 @@ bool cGZWinBtn::GetBtnFlag(int32_t flag)
 	return (btnFlags & flag) != 0;
 }
 #pragma code_seg()
+
+#pragma code_seg(".text$009B0C08")
+bool cGZWinBtn::on_layout(int32_t width, int32_t height)
+{
+	InvalidateSelfAndParents();
+	update_text_size();
+	int32_t imageHeight = imageRect.Height();
+	int32_t imageWidth = imageRect.Width();
+	bool flashing = (flashCount & 1) != 0;
+	switch (state)
+	{
+	case 4:
+		drawX = imageRect.left;
+		if (GetFlag(2))
+		{
+			if (btnFlags & 0x1000)
+				drawX += imageWidth * 2;
+			else if (btnFlags & 1)
+				drawX += imageWidth * 3;
+			else
+				drawX += imageWidth;
+		}
+		switch (captionStyle)
+		{
+		case 0:
+		case 2:
+			drawY = 0;
+			drawZ = (height - imageHeight) / 2;
+			if (btnFlags & 4)
+			{
+				int32_t left = gutterL + imageWidth;
+				cRZRect area(left, gutterT, left + textW, gutterT + textH);
+				update_text_pos(&area);
+			}
+			break;
+		case 1:
+			drawY = width - imageWidth;
+			drawZ = (height - imageHeight) / 2;
+			if (btnFlags & 4)
+			{
+				int32_t left = gutterL;
+				cRZRect area(left, gutterT, left + textW, gutterT + textH);
+				update_text_pos(&area);
+			}
+			break;
+		default:
+			return false;
+		}
+		return true;
+	case 3:
+		drawX = imageRect.left;
+		if (GetFlag(2))
+		{
+			if (flashing)
+				drawX += imageWidth;
+			else if (btnFlags & 0x1000)
+				drawX += imageWidth * 2;
+			else if (btnFlags & 0x2000)   // (same result as below; the original keeps the test)
+				drawX += imageWidth;
+			else
+				drawX += imageWidth;
+		}
+		drawY = 0;
+		drawZ = (height - imageHeight) / 2;
+		// fall through
+	case 0:
+		if (btnFlags & 4)
+		{
+			cRZRect area(gutterL, gutterT, GetW() - gutterR, GetH() - gutterB);
+			update_text_pos(&area);
+		}
+		return true;
+	case 2:
+		drawX = imageRect.left;
+		if (!GetFlag(2))
+			drawX += (btnFlags & 1) ? imageWidth * 6 : imageWidth * 7;
+		else if (flashing)
+		{
+			if (btnFlags & 1)
+				drawX += imageWidth * 2;
+			else
+				drawX += imageWidth * 3;
+		}
+		else if (btnFlags & 0x1000)
+			drawX += (btnFlags & 1) ? imageWidth * 4 : imageWidth * 5;
+		else if (btnFlags & 0x2000)
+		{
+			if (btnFlags & 1)
+				drawX += imageWidth * 2;
+			else
+				drawX += imageWidth * 3;
+		}
+		else if (!(btnFlags & 1))
+			drawX += imageWidth;
+		switch (captionStyle)
+		{
+		case 0:
+		case 2:
+			drawY = 0;
+			drawZ = (height - imageHeight) / 2;
+			if (btnFlags & 4)
+			{
+				int32_t left = gutterL + imageWidth;
+				cRZRect area(left, gutterT, left + textW, gutterT + textH);
+				update_text_pos(&area);
+			}
+			break;
+		case 1:
+			drawY = width - imageWidth;
+			drawZ = (height - imageHeight) / 2;
+			if (btnFlags & 4)
+			{
+				int32_t left = gutterL;
+				cRZRect area(left, gutterT, left + textW, gutterT + textH);
+				update_text_pos(&area);
+			}
+			break;
+		default:
+			return false;
+		}
+		return true;
+	case 1:
+		drawX = imageRect.left;
+		if (style == 2)
+		{
+			if (GetFlag(2))
+			{
+				if (flashing)
+					drawX += imageWidth * 3;
+				else if (btnFlags & 0x1000)
+					drawX += imageWidth * 2;
+				else if (btnFlags & 0x2000)
+					drawX += imageWidth * 3;
+				else
+					drawX += imageWidth;
+			}
+		}
+		else if (GetFlag(2))
+		{
+			if (flashing)
+				drawX += imageWidth * 3;
+			else if ((btnFlags & 0x1000) || (btnFlags & 1))
+				drawX += imageWidth * 2;
+			else if (btnFlags & 0x2000)
+				drawX += imageWidth * 3;
+			else
+				drawX += imageWidth;
+		}
+		drawY = 0;
+		drawZ = 0;
+		if (btnFlags & 4)
+		{
+			cRZRect area(gutterL, gutterT, width - gutterR, height - gutterB);
+			update_text_pos(&area);
+		}
+		return true;
+	default:
+		return false;
+	}
+	return true;
+}
+#pragma code_seg()

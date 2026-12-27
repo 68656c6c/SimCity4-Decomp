@@ -1,3 +1,4 @@
+"/alternatename:?GetCell@cTileGrid_00991440@@QAEABUcTileCell_00991440@@I@Z=?Idx@G91I_00A6CD10_00A6CD10@@QBEAAUG91R_00A6CD10_00A6CD10@@H@Z"
 "/alternatename:?GetCell@tTileInfo_006340D0@@QAEXHHPAH0@Z=?FUN_00620da0@@YIXHHHHPAH0@Z"
 "/alternatename:?GetCellArea_00432F50@cSC4MySimDispatch_00432F50@@QAE?AUcCellRect_00432F50@@ABUcLocation_00432F50@@@Z=?G198_00431880_00431880@@YG?AUcRect_00431880@@PBUcOccupantRef_00431880@@@Z"
 "/alternatename:?GetCellCountX@cSC4SimGrid_006A15B0@@UAEHXZ=?d26G_004ED900@@YIIPAD@Z"
@@ -481,6 +482,7 @@
 "/alternatename:?GetHour@cRZTime_007CEF40@@QBEHXZ=?F@G47_00417870@@QAEIXZ"
 "/alternatename:?GetI@Q5f_005FBF50@@QAEPAUIfc5f_005FBF50@@XZ=?GetNameRaw@cRZPathParts@@QAEABVcRZString@@XZ"
 "/alternatename:?GetID@cGZWin@@UBEIXZ=?Key@cGZKeyMessage@@UBEIXZ"
+"/alternatename:?GetID@cGZWin@@UBEIXZ$F=?Key@cGZKeyMessage@@UBEIXZ"
 "/alternatename:?GetID@cGZWin_007BE4E0@@UBEIXZ=?Key@cGZKeyMessage@@UBEIXZ"
 "/alternatename:?GetIP@SockAddr_00815D30@@QAEIXZ=?FUN_0060ce80@@YIIH@Z"
 "/alternatename:?GetIconInstance_00438EA0@@YIIPAVcOccupant_00438EA0@@@Z=_sub_00438B50"
@@ -808,5 +810,3 @@
 "/alternatename:?GetOutputValue@cSC4ResponseCurve_006EE960@@QAEMM@Z=?F@G183_C_005F4250@@QAEMM@Z"
 "/alternatename:?GetOutputValue@cSC4ResponseCurve_006FA280@@QAEMM@Z=?F@G183_C_005F4250@@QAEMM@Z"
 "/alternatename:?GetOutputValue@cSC4ResponseCurve_00742F60@@QAEMM@Z=?F@G183_C_005F4250@@QAEMM@Z"
-"/alternatename:?GetOutputValue_005f4250@RespCurve_006DA700@@QAEMM@Z=?F@G183_C_005F4250@@QAEMM@Z"
-"/alternatename:?GetOwnPropertyList_005FECA0@cSCExemplarPropertyHolder_005FECA0_005FECA0@@QBE_NPAPAUcIGZUnknownList_005FECA0_005FECA0@@@Z=?M@G84S_005FD9F0@@QAE_NPAPAUG84S_L_005FD9F0@@@Z"
