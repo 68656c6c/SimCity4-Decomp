@@ -362,6 +362,7 @@
 /INCLUDE:??_C@_0L@PNFLEPPN@DebugLevel?$AA@
 /INCLUDE:??_C@_0M@A@NETSCAPE2?40?$AA@
 /INCLUDE:??_C@_0M@A@Windows?5BMP?$AA@
+/INCLUDE:??_C@_0M@A@jpeg?5buffer?$AA@
 /INCLUDE:??_C@_0M@BAFELOMM@textoffsets?$AA@
 /INCLUDE:??_C@_0M@BBCMAMFC@ET?3?5Initial?$AA@
 /INCLUDE:??_C@_0M@BEKCCEGI@aboveHeight?$AA@
@@ -1932,4 +1933,3 @@
 /INCLUDE:?QueryInterface@cGfxDriverDD@@WCM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cKeyedTrack@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cKeyedTrack@@W7AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cKeyedTrack@@WBA@AE_NIPAPAX@Z

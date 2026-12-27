@@ -1,24 +1,25 @@
 // flags: icl
-struct GimexColor {
+// Origin: Gimex, the EA image library that is linked into the game.
+struct GimexColor_00A0F730 {
 	unsigned char blue;
 	unsigned char green;
 	unsigned char red;
 	unsigned char alpha;
 };
 
-struct GimexInfo {
+struct GimexInfo_00A0F730 {
 	unsigned char pad_0x00[0x18];
 	int bpp;
 	int originalBpp;
 	int startColor;
 	int numColors;
-	GimexColor palette[256];
+	GimexColor_00A0F730 palette[256];
 };
 
 #pragma code_seg(".text$00A0F730")
 // Converts one row of pixels (palette indexes or 32-bit colours) to samples for libjpeg:
 // format 0 is CMYK (here alpha, red, green, blue), 1 is grey (the green channel), 2 is RGB.
-void lib_A0F730_00A0F730(unsigned char *src, unsigned char *dst, int width, int format, GimexInfo *info)
+void lib_A0F730_00A0F730_00A0F730(unsigned char *src, unsigned char *dst, int width, int format, GimexInfo_00A0F730 *info)
 {
 	int i;
 
@@ -26,9 +27,9 @@ void lib_A0F730_00A0F730(unsigned char *src, unsigned char *dst, int width, int 
 	case 2:
 		if (info->bpp == 32) {
 			for (i = 0; i < width; i++) {
-				dst[0] = reinterpret_cast<GimexColor *>(src)->red;
-				dst[1] = reinterpret_cast<GimexColor *>(src)->green;
-				dst[2] = reinterpret_cast<GimexColor *>(src)->blue;
+				dst[0] = reinterpret_cast<GimexColor_00A0F730 *>(src)->red;
+				dst[1] = reinterpret_cast<GimexColor_00A0F730 *>(src)->green;
+				dst[2] = reinterpret_cast<GimexColor_00A0F730 *>(src)->blue;
 				src += 4;
 				dst += 3;
 			}

@@ -1,4 +1,5 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game; the GIF file record follows giflib (gif_lib.h), which Gimex adapts.
 // GIF_write (cmn\gifwrite.cpp): appends one frame to a GIF stream opened by GIF_wopen.
 #include <string.h>
 typedef struct { unsigned char b, g, r, a; } ARGB;

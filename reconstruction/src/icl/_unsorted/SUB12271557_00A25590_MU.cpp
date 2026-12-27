@@ -1,12 +1,13 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game.
 
 // Scales a 5-bit colour value to 8 bits.
-#define SCALE_5_TO_8(value) ((unsigned char)(((value) * 255 + 16) / 31))
+#define SCALE_5_TO_8_00A25590(value) ((unsigned char)(((value) * 255 + 16) / 31))
 
 #pragma code_seg(".text$00A25590")
 // Unpacks a bottom-up image with rows padded to 4 bytes: up to 8 bits per pixel to one byte, more to BGRA. Returns 0 when
 // the destination rows are too short or the pixel size is not known.
-int lib_A25590_00A25590(unsigned char *dst, unsigned char *src, int width, int height, int bpp, int dstStride)
+int lib_A25590_00A25590_00A25590(unsigned char *dst, unsigned char *src, int width, int height, int bpp, int dstStride)
 {
 	int ok = 1;
 	int srcStride;
@@ -48,9 +49,9 @@ int lib_A25590_00A25590(unsigned char *dst, unsigned char *src, int width, int h
 			break;
 		case 16:
 			for (x = 0; x < width; x++) {
-				d[0] = SCALE_5_TO_8(s[0] & 0x1f);
-				d[1] = SCALE_5_TO_8(((s[1] & 3) << 3) | ((s[0] >> 5) & 7));
-				d[2] = SCALE_5_TO_8((s[1] >> 2) & 0x1f);
+				d[0] = SCALE_5_TO_8_00A25590(s[0] & 0x1f);
+				d[1] = SCALE_5_TO_8_00A25590(((s[1] & 3) << 3) | ((s[0] >> 5) & 7));
+				d[2] = SCALE_5_TO_8_00A25590((s[1] >> 2) & 0x1f);
 				d[3] = 0xff;
 				s += 2;
 				d += 4;

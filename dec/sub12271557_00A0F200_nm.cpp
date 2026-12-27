@@ -1,4 +1,5 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game; the property block follows ijl.h of the Intel JPEG Library.
 // Gimex cmn\ijlread.cpp: reads the frame information of a JPEG through the Intel JPEG library.
 #include <string.h>
 

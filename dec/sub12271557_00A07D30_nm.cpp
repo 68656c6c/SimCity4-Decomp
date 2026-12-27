@@ -1,4 +1,5 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game; the GIF file record follows giflib (gif_lib.h), which Gimex adapts.
 // GIFgetinfo (cmn\gifread.cpp): walks the records of a GIF stream and composes the frames up to the wanted one.
 #include <string.h>
 struct GifFile {
