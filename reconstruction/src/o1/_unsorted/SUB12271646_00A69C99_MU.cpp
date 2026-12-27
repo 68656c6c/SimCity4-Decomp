@@ -10,12 +10,12 @@
 // change history in this file but no copyright or licence notice. I did not
 // check the original dist10.tar.gz, so I cannot say whether it has a notice,
 // and none is reproduced here.
-class cMpegBitReader_00A69C99 {
-public:
+#include <stddef.h>
+struct MpegBitReservoir_00A69C99 {
     unsigned GetBits(unsigned count);
-    void RewindBits(int bits);
+    void RewindBits(unsigned bits);
     int Tell() { return pos * 8 - bitsLeft; }
-    int field_0x0;
+    unsigned writePos;
     unsigned pos;
     unsigned bitsLeft;
     unsigned cache;
@@ -46,31 +46,36 @@ struct SideInfo_00A69C99 {
     unsigned private_bits;
     ChannelSideInfo_00A69C99 ch[2];
 };
-struct SfBandIndex_00A69C99 {
+struct ScaleFactorBands_00A69C99 {
     short l[23];
     short s[14];
 };
-// TODO(layout): 40-byte Huffman table descriptor, contents not used here.
-struct HuffTable_00A69C99 {
-    char data[40];
+struct HuffTable_00A69C99 {                      // 40 bytes
+    char name[4];                      // 0x00
+    unsigned xlen;                     // 0x04
+    unsigned ylen;                     // 0x08
+    unsigned linbits;                  // 0x0c
+    char pad_0x10[0x20 - 0x10];
+    unsigned char (*val)[2];           // 0x20
+    unsigned treelen;                  // 0x24
 };
-extern SfBandIndex_00A69C99 g_sfBandIndex[];
-extern HuffTable_00A69C99 g_huffTables[];
-// TODO(layout): only the members this function touches are placed.
-class cMp3Decoder_00A69C99 {
+extern ScaleFactorBands_00A69C99 g_sfBandIndex_00A69C99[];   // 0x00AF5208
+extern HuffTable_00A69C99 g_huffTables_00A69C99[];             // 0x00AF4C80
+class MpegDecoder_00A69C99 {
 public:
     void HuffmanDecode(int ch, int gr, int *is, int part2Start);
-    int DecodePair(HuffTable_00A69C99 *h, int *x, int *y, int *v, int *w);
+    int DecodePair_00A69C99(HuffTable_00A69C99 *h, int *x, int *y, int *v, int *w);
     char pad_0x0[0x24bc];
-    cMpegBitReader_00A69C99 bits;
+    MpegBitReservoir_00A69C99 bits;
     SideInfo_00A69C99 si;
     char pad_0x3614[0x4a04 - 0x3614];
     short nonZero[2];
     char pad_0x4a08[0x4a0f - 0x4a08];
     unsigned char sfreqIndexLsf;
 };
+typedef char at_sfreqIndexLsf[offsetof(MpegDecoder_00A69C99, sfreqIndexLsf) == 0x4a0f ? 1 : -1];
 #pragma code_seg(".text$00A69C99")
-void cMp3Decoder_00A69C99::HuffmanDecode(int ch, int gr, int *is, int part2Start)
+void MpegDecoder_00A69C99::HuffmanDecode(int ch, int gr, int *is, int part2Start)
 {
     int x, y, v, w;
     unsigned region1Start, region2Start;
@@ -80,38 +85,41 @@ void cMp3Decoder_00A69C99::HuffmanDecode(int ch, int gr, int *is, int part2Start
         region1Start = 36;
         region2Start = 576;
     } else {
-        region1Start = g_sfBandIndex[sfreqIndexLsf].l[si.ch[ch].gr[gr].region0_count + 1];
-        region2Start = g_sfBandIndex[sfreqIndexLsf].l[si.ch[ch].gr[gr].region0_count + si.ch[ch].gr[gr].region1_count + 2];
+        region1Start = g_sfBandIndex_00A69C99[sfreqIndexLsf].l[si.ch[ch].gr[gr].region0_count + 1];
+        region2Start = g_sfBandIndex_00A69C99[sfreqIndexLsf].l[si.ch[ch].gr[gr].region0_count + si.ch[ch].gr[gr].region1_count + 2];
     }
     int pos = 0;
     unsigned i;
     for (i = 0; i < (si.ch[ch].gr[gr].big_values << 1); i += 2) {
         if (i < region1Start)
-            h = &g_huffTables[si.ch[ch].gr[gr].table_select[0]];
+            h = &g_huffTables_00A69C99[si.ch[ch].gr[gr].table_select[0]];
         else if (i < region2Start)
-            h = &g_huffTables[si.ch[ch].gr[gr].table_select[1]];
+            h = &g_huffTables_00A69C99[si.ch[ch].gr[gr].table_select[1]];
         else
-            h = &g_huffTables[si.ch[ch].gr[gr].table_select[2]];
-        DecodePair(h, &x, &y, &v, &w);
+            h = &g_huffTables_00A69C99[si.ch[ch].gr[gr].table_select[2]];
+        DecodePair_00A69C99(h, &x, &y, &v, &w);
         is[pos++] = x;
         is[pos++] = y;
     }
-    h = &g_huffTables[si.ch[ch].gr[gr].count1table_select + 32];
-    while (bits.Tell() < part2_3End) {
+    h = &g_huffTables_00A69C99[si.ch[ch].gr[gr].count1table_select + 32];
+    int bitPos = bits.Tell();
+    while (bitPos < part2_3End) {
         if (pos >= 576)
             break;
-        DecodePair(h, &x, &y, &v, &w);
+        DecodePair_00A69C99(h, &x, &y, &v, &w);
         is[pos++] = v;
         is[pos++] = w;
         is[pos++] = x;
         is[pos++] = y;
+        bitPos = bits.Tell();
     }
-    if (bits.Tell() > part2_3End) {
-        bits.RewindBits(bits.Tell() - part2_3End);
+    if (bitPos > part2_3End) {
+        bits.RewindBits(bitPos - part2_3End);
         pos -= 4;
     }
-    if (bits.Tell() < part2_3End)
-        bits.GetBits(part2_3End - bits.Tell());
+    bitPos = bits.Tell();
+    if (bitPos < part2_3End)
+        bits.GetBits(part2_3End - bitPos);
     if (pos < 576)
         nonZero[ch] = pos;
     else
@@ -120,5 +128,4 @@ void cMp3Decoder_00A69C99::HuffmanDecode(int ch, int gr, int *is, int part2Start
         is[pos] = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5
-// improves: 00A69C99
+// submitted: alfrothull; model claude-opus-5-6

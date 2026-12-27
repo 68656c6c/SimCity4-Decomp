@@ -1,4 +1,5 @@
 // flags: o1
+// Origin: follows III_stereo of the ISO dist10 MPEG audio decoder (licence unknown); written from the binary.
 #include <stddef.h>
 struct GranuleInfo {
     unsigned part2_3_length;

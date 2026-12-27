@@ -1,4 +1,5 @@
 // flags: o1
+// Origin: resembles the Layer III decode function of the maplay MP3 decoder (GPL-2.0-or-later); written from the binary, not compared with its source.
 #include <stddef.h>
 #include <stdlib.h>
 #include <mmintrin.h>

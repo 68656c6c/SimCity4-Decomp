@@ -40421,3 +40421,7 @@
 00AA0B24 4 rdata  # __real@47400000  src/game/cSC4GeometrySourcedParticlesEffect/SUB12271609_005A77F0_MU.cpp
 00AA0B2C 4 rdata  # __real@40c90fdb  src/game/cSC4GeometrySourcedParticlesEffect/SUB12271609_005A77F0_MU.cpp
 00AA0B30 C rdata  # .rdata  src/game/cSC4GeometrySourcedParticlesEffect/SUB12271609_005A77F0_MU.cpp
+00A6832D 586 text  # ?ReadScaleFactors@MpegDecoder_00A6832D@@QAEXHH@Z  src/o1/_unsorted/SUB12271646_00A6832D_MU.cpp
+00A69936 19A text  # ?Hybrid@MpegDecoder_00A69936@@QAEXHHPAM@Z  src/o1/_unsorted/SUB12271646_00A69936_MU.cpp
+00A69AD0 1C9 text  # ?DecodePair@MpegDecoder_00A69AD0@@QAEHPAUHuffTable_00A69AD0@@PAH111@Z  src/o1/_unsorted/SUB12271646_00A69AD0_MU.cpp
+00A69C99 1ED text  # ?HuffmanDecode@MpegDecoder_00A69C99@@QAEXHHPAHH@Z  src/o1/_unsorted/SUB12271646_00A69C99_MU.cpp

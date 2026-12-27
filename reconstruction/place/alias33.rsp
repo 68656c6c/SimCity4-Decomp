@@ -1,3 +1,6 @@
+"/alternatename:?Refresh@cRZDirectory_00456BA0@@QAEXXZ=?ToChar@cRZString@@UBEPBDXZ"
+"/alternatename:?Refresh@cSC4AdviceWin_00775BE0@@QAEXXZ=?SetScrollButtons@cSC4PickSimWinProc_00774690@@QAEXXZ"
+"/alternatename:?Refresh@cSC4AudioAmbienceLayer@@QAEXH@Z=?Update@Layer_004E5920@@QAEXH@Z"
 "/alternatename:?RefreshBase@cF173PieBase@@QAEXPAVcF173Canvas@@@Z=?Refresh@cGZWinPie@@UAEXPAVcIGZPieCanvas@@@Z"
 "/alternatename:?RefreshGraph@GV@@QAEXXZ=?RefreshGraph@cSC4GraphsViewWinProc_0076BE70@@QAEXXZ"
 "/alternatename:?RefreshGraph_0076D3D0@cSC4GraphsViewWinProc_0076D3D0@@QAEXXZ=?RefreshGraph@cSC4GraphsViewWinProc_0076BE70@@QAEXXZ"
@@ -1017,5 +1020,3 @@
 "/alternatename:?Resize_004F0940@G1262T_0063D9A0@@QAEXI@Z=?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z"
 "/alternatename:?Resize_004F0940@G1264T_00750BC0@@QAEXI@Z=?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z"
 "/alternatename:?Resize_004F0940@G257H_004A29B0@@QAEXI@Z=?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z"
-"/alternatename:?Resize_004F0940@G257H_006D6FD0@@QAEXI@Z=?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z"
-"/alternatename:?Resize_004F0940@G284T_0060E250@@QAEXI@Z=?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z"

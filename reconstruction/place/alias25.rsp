@@ -1,3 +1,6 @@
+"/alternatename:?GetCurrentPowerProduced_006EE110@cSC4PowerSimulator_006EE110@@AAEIPAVcISC4Occupant_006EE110@@@Z=?GetCurrentPowerProduced@cSC4PowerSimulator_006EB1C0@@QAEKPAVcISC4Occupant_006EB1C0@@@Z"
+"/alternatename:?GetCurrentStrength@C2Attr_00516530@@QAEMPAXH@Z=?F00515180@G170M_A_00515180@@QAEMPAUG170M_Key_00515180@@M@Z"
+"/alternatename:?GetCurrentSystemMillisecondTime_007A54D0@@YAHXZ=?F00932A45@tkS1@@QAEXXZ"
 "/alternatename:?GetCurrentTargetGroups_0052AD00@cSC4CitySituationManager_0052AD00@@QAEXAAV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z=?Get@G137M_00529AF0@@QAEXPAUG137Out_00529AF0@@@Z"
 "/alternatename:?GetCurrentTargetGroups_0052B200@cSC4CitySituationManager_0052B200@@QAEXAAVcGroupVector_0052B200@@@Z=?Get@G137M_00529AF0@@QAEXPAUG137Out_00529AF0@@@Z"
 "/alternatename:?GetCurrentThreadId@@YAXPAI@Z=?GetCurrentThreadId@cRZThread@@SAXPAI@Z"
@@ -798,5 +801,3 @@
 "/alternatename:?GetPropertyInt_0077DAB0@@YA_NPAVcISCPropertyHolder_0077DAB0@@IPAH@Z=?G96F_450@@YA_NPAUG96A_450_005FD450@@HH@Z"
 "/alternatename:?GetPropertyInts_0068D700@@YA_NPAUcISCPropertyHolder_0068D700@@IAAV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
 "/alternatename:?GetPropertyLocaleString_007EFF40_007EFF40@@YA_NAAVcRZString@@PAVcISCPropertyHolder_007EFF40_007EFF40@@IPAVcSCStringDetokenizer_007EFF40_007EFF40@@@Z=?G88F_00603220@@YA_NHHHH@Z"
-"/alternatename:?GetPropertyNameString_00684C90@@YAXIAAVcRZString@@@Z=?G78F_0066E3E0@@YAXHPAUG78S_0066E3E0@@@Z"
-"/alternatename:?GetPropertyPoints_006FBAB0@@YA_NPAUcISCPropertyHolder_006FBAB0@@IPAX@Z=?SP510_Get_005FF510@@YA_NPAUSP510Holder_005FF510@@KAAUVec338_005FF510@@@Z"

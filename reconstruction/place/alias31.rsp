@@ -1,3 +1,5 @@
+"/alternatename:?PushFrontAux_004A03B0@cNodePool_4a03_004A03B0@@QAEXABUNode_4a03_004A03B0@@@Z=?FUN_0049fa10@@YIXPAUB94@@HPAH@Z"
+"/alternatename:?PushFrontT@cPtrListT_009D74F5@@QAEXABQAUcChildQ_009D74F5@@@Z=?push_front@?$list@PAXU?$A@PAX$00@@@_STL@@QAEXABQAX@Z"
 "/alternatename:?PushGlobalKey@LuaB@@QAEXPAX@Z=?PushString@cSCLua@@UAEXPBD@Z"
 "/alternatename:?PushHeap521@@YAXPAUT521@@HHU1@UCmp521@@@Z=?F412a_005215A0@@YAXPAUE412a_005215A0@@HHU1@@Z"
 "/alternatename:?PushIndexed@LuaB@@QAEXH@Z=?RawGet@cSCLua@@UAEXH@Z"
@@ -929,6 +931,3 @@
 "/alternatename:?RZPathStem_00452360@@YA_NABVcIGZString@@AAV1@_N@Z=?RZPathStem@@YA_NABVcIGZString@@AAV1@_N@Z"
 "/alternatename:?RZPathStem_004DF0A0@@YA_NABUcIGZString@@AAU1@_N@Z=?RZPathStem@@YA_NABVcIGZString@@AAV1@_N@Z"
 "/alternatename:?RZPathStem_005C8830@@YA_NABVcIGZString@@AAV1@_N@Z=?RZPathStem@@YA_NABVcIGZString@@AAV1@_N@Z"
-"/alternatename:?RZPathStem_007B93C0@@YA_NABVcIGZString@@AAV1@_N@Z=?RZPathStem@@YA_NABVcIGZString@@AAV1@_N@Z"
-"/alternatename:?RZPathStem_008B32B0@@YA_NABVcIGZString@@AAV1@_N@Z=?RZPathStem@@YA_NABVcIGZString@@AAV1@_N@Z"
-"/alternatename:?RZPathStem_008FD76C@@YA_NABVcIGZString@@AAV1@_N@Z=?RZPathStem@@YA_NABVcIGZString@@AAV1@_N@Z"

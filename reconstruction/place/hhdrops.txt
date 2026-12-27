@@ -28008,6 +28008,7 @@ $L532
 ?DecodeLayer3_00A66B32@cMpegX_00A66B32@@QAEHH@Z
 ?DecodeMacroBlock_00810690@@YAXPAE0I@Z
 ?DecodeMono@cStmRaw63@@QAE_NPAX0@Z
+?DecodePair_00A69C99@MpegDecoder_00A69C99@@QAEHPAUHuffTable_00A69C99@@PAH111@Z
 ?DecodePathKey_00544950@@YAXIPAIPAE11@Z
 ?DecodeStereo@cStmRaw63@@QAE_NPAX000@Z
 ?DecodeStereo@cXADecoder810_00810EB0@@QAE_NPBE0I@Z
@@ -38679,6 +38680,10 @@ $L532
 ?GetBinary@cRZIniFile@@UAEIABVcRZString@@0PAXI@Z
 ?GetBinary@cRZIniFile_008F9E2B@@UAEIABVcRZString@@0PAXI@Z
 ?GetBirthDate@cSC4City@@UBEIXZ
+?GetBit@MpegBitReservoir_00A69AD0@@QAEIXZ
+?GetBits@MpegBitReservoir_00A6832D@@QAEII@Z
+?GetBits@MpegBitReservoir_00A69AD0@@QAEII@Z
+?GetBits@MpegBitReservoir_00A69C99@@QAEII@Z
 ?GetBits@cMpegBitReader_00A674CA_00A688B3@@QAEII@Z
 ?GetBoolProperty_00583B10@@YA_NPAVcISCPropertyHolder_00583B10@@KPA_N@Z
 ?GetBool_00522860@@YA_NPAUcIGZLua5Thread_00522860@@PBDAA_NH@Z
@@ -42116,6 +42121,7 @@ $L532
 ?InvalidateSurroundingHeaps_006BC150@cSC4LandfillZone_006BC150@@QAEXHH@Z
 ?InvalidateSurroundingHeaps_006BCAA0@cSC4LandfillZone_006BCAA0@@QAEXHH@Z
 ?InvalidateSurroundingHeaps_006BCD70@cSC4LandfillZone_006BCD70@@QAEXHH@Z
+?InverseMdct_00A69936@@YAXPAM0H@Z
 ?Invoke@View879@@QAEFHHHPAUCV879@@IH@Z
 ?InvokeCatalogItemCommand_007F1C10@cSC4View3DWin_007F1C10@@QAEXIIH@Z
 ?InvokeDisasterCommand_007E9DB0_007E9FA0@cSC4View3DWin_007E9FA0_007E9FA0@@QAEXI@Z
@@ -49007,6 +49013,7 @@ $L532
 ?Rewind@Sat_00644530@@QAEXXZ
 ?Rewind@cGZTicker@@QAEXXZ
 ?Rewind@cStmX@@UAE_NXZ
+?RewindBits@MpegBitReservoir_00A69C99@@QAEXI@Z
 ?Rewind_InputStream@@YAXPAUInputStream@@@Z
 ?Rgb24SwapRB@cBmpConv@@QAE_NPBUsBmpInfo@@PBE@Z
 ?Rgb24To16@cBmpConv@@QAE_NPBUsBmpInfo@@PBE@Z
@@ -62635,6 +62642,7 @@ $L532
 ?g_ht490_00698490@@3UHT_490_00698490@@A
 ?g_htab@@3PAY0CA@UHEnt@@A
 ?g_hterr_00537130@@3PAUHTerr_00537130@@A
+?g_huffTables_00A69C99@@3PAUHuffTable_00A69C99@@A
 ?g_i1a8_00575750@@3_JA
 ?g_ids_B48548_00699C50@@3V?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@A
 ?g_idx873_00620160@@3PADA
@@ -62891,6 +62899,7 @@ $L532
 ?g_s_00b50b14_0086D6B0@@3PAUS86_0086D6B0@@A
 ?g_sc4MmxRound@@3_KA
 ?g_scalefacBuffer_00BB46D0_00A68AFB@@3PAHA
+?g_scalefacLengths_00AF51E8@@3QAY0BA@$$CBDA
 ?g_sched6_b43d04_006F6BC0@@3PAUISched6_006F6BC0@@A
 ?g_sched_0057A7D0@@3PAUSched_0057A7D0@@A
 ?g_secondGroupEnd_00B22F5C_005CED80@@3HA
@@ -62904,6 +62913,7 @@ $L532
 ?g_set_B485B8_00698050@@3V?$hash_set@IU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@A
 ?g_set_B485CC_00698180@@3V?$hash_set@IU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@A
 ?g_set_b2162c_0046FB10@@3V?$set@KU?$less@K@_STL@@V?$allocator@K@2@@_STL@@A
+?g_sfBandIndex_00A69C99@@3PAUScaleFactorBands_00A69C99@@A
 ?g_sfx_004DF430_004DF430@@3PBDB
 ?g_shadowTypeFlags_00611D50@@3PAKA
 ?g_sim6_b43d5c_006F6BC0@@3PAUISim6_006F6BC0@@A

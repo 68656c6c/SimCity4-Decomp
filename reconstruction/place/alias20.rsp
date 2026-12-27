@@ -1,3 +1,4 @@
+"/alternatename:?FUN_0081da00_0081E0E0@@YAHH@Z=?CancelNameLookup_0081DA00@@YA_NI@Z"
 "/alternatename:?FUN_0081db70@Map_81_0081DCB0@@QAEXUIt_81_0081DCB0@@@Z=?erase@?$_Rb_tree@UcRZString_0081DB70@@U?$pair@$$CBUcRZString_0081DB70@@UCacheEntry_0081DB70@@@_STL@@U?$_Select1st@U?$pair@$$CBUcRZString_0081DB70@@UCacheEntry_0081DB70@@@_STL@@@3@U?$less@UcRZString_0081DB70@@@3@V?$allocator@U?$pair@$$CBUcRZString_0081DB70@@UCacheEntry_0081DB70@@@_STL@@@3@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBUcRZString_0081DB70@@UCacheEntry_0081DB70@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUcRZString_0081DB70@@UCacheEntry_0081DB70@@@_STL@@@2@@2@@Z"
 "/alternatename:?FUN_0081e020_0081E0E0@@YADPAURZStr830_0081E0E0@@HH@Z=?AddNameToCache@cRZNameLookup_0081E020@@SA_NPAVcRZString@@II@Z"
 "/alternatename:?FUN_0081f770@@YGJPAXIIJ@Z=?WndProc_0081F770_0081F770@@YGJPAXIIK@Z"
@@ -1151,4 +1152,3 @@
 "/alternatename:?F_005806d0@G235_00580A30@@QAEXH@Z=?Activate@G200_005806D0@@QAEX_N@Z"
 "/alternatename:?F_00580760@G235_00580A30@@QAEXXZ=?Update@KLTorch@@QAEXXZ"
 "/alternatename:?F_00580760_005808B0@C005808B0_005808B0@@QAEXXZ=?Update@KLTorch@@QAEXXZ"
-"/alternatename:?F_005807f0@G235_00580A30@@QAEXXZ=?Shutdown@G142_005807F0@@QAEXXZ"

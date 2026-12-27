@@ -1,4 +1,5 @@
 // flags: o1
+// Origin: follows III_get_side_info of the ISO dist10 MPEG audio decoder (licence unknown); written from the binary.
 #include <stddef.h>
 #include <stdlib.h>
 #pragma intrinsic(_byteswap_ulong)

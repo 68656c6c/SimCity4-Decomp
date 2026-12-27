@@ -1,4 +1,5 @@
 // flags: o1
+// Origin: resembles inv_mdct of the maplay MP3 decoder (GPL-2.0-or-later); written from the binary, not compared with its source.
 extern const float DAT_00AFF5C8[4][36];   // synthesis window per block type
 
 #pragma code_seg(".text$00A66CAC")

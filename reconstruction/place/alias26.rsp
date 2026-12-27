@@ -1,3 +1,5 @@
+"/alternatename:?GetPropertyNameString_00684C90@@YAXIAAVcRZString@@@Z=?G78F_0066E3E0@@YAXHPAUG78S_0066E3E0@@@Z"
+"/alternatename:?GetPropertyPoints_006FBAB0@@YA_NPAUcISCPropertyHolder_006FBAB0@@IPAX@Z=?SP510_Get_005FF510@@YA_NPAUSP510Holder_005FF510@@KAAUVec338_005FF510@@@Z"
 "/alternatename:?GetPropertyReadableName@cSCResExemplarCohortFactory@@QAE_NIPAVcRZString@@@Z=?GetPropertyReadableName@cSCResExemplarCohortFactory_00680320@@QAE_NIPAVcRZString@@@Z"
 "/alternatename:?GetPropertyReadableName@cSCResExemplarFactory@@QAE_NIPAVcRZString@@@Z=?GetPropertyReadableName@cSCResExemplarFactory_0067FE80_0067FE80@@QAE_NIPAVcRZString@@@Z"
 "/alternatename:?GetPropertyReadableName_0067C590@cSCResExemplarFactory_0067C590@@QAE_NIPAVcRZString@@@Z=?GetPropertyReadableName@cSCResExemplarFactory_0067FE80_0067FE80@@QAE_NIPAVcRZString@@@Z"
@@ -919,4 +921,3 @@
 "/alternatename:?HasPath_00572CF0@cSC4Automaton_00572CF0@@QAE_NXZ=?F@G118C_005698E0@@QAE_NXZ"
 "/alternatename:?HasSwitch@@YA_NPAV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDH@Z=?C3_FindArgs_0067A7D0@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDI@Z"
 "/alternatename:?HasSwitch@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDH@Z=?C3_FindArgs_0067A7D0@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDI@Z"
-"/alternatename:?HasSwitch_0059E600@@YA_NPAV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDH@Z=?C3_FindArgs_0067A7D0@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDI@Z"

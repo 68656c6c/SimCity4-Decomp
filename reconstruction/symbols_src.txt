@@ -38297,3 +38297,7 @@
 00000000 X ?CallbackDriverLoad_00990210@@YAXABVcRZString@@0PAV?$map@KPAVcIGZGDriver@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAVcIGZGDriver@@@_STL@@@3@@_STL@@@Z  # src/game/cGZGraphicSystem/SUB12192322_00990210_MU.cpp
 00000000 X ?LoadAllDrivers@cGZGraphicSystem@@QAE_NXZ  # src/game/cGZGraphicSystem/SUB12192322_00990210_MU.cpp
 00000000 X ?RenderActiveParticlesVB@cSC4GeometrySourcedParticlesEffect_005A77F0@@QAEXPAVSC4DrawContext_005A77F0@@@Z  # src/game/cSC4GeometrySourcedParticlesEffect/SUB12271609_005A77F0_MU.cpp
+00000000 X ?ReadScaleFactors@MpegDecoder_00A6832D@@QAEXHH@Z  # src/o1/_unsorted/SUB12271646_00A6832D_MU.cpp
+00000000 X ?Hybrid@MpegDecoder_00A69936@@QAEXHHPAM@Z  # src/o1/_unsorted/SUB12271646_00A69936_MU.cpp
+00000000 X ?DecodePair@MpegDecoder_00A69AD0@@QAEHPAUHuffTable_00A69AD0@@PAH111@Z  # src/o1/_unsorted/SUB12271646_00A69AD0_MU.cpp
+00000000 X ?HuffmanDecode@MpegDecoder_00A69C99@@QAEXHHPAHH@Z  # src/o1/_unsorted/SUB12271646_00A69C99_MU.cpp

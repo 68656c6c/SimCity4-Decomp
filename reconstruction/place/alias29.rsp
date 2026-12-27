@@ -1,3 +1,6 @@
+"/alternatename:?LoadEdgeAltitudes@G14f_Terrain@@QAEDHPAXPAUG14f_Vec@@@Z=?G144_0074BDE0@@YGEIHPAUG144V_0074BDE0@@@Z"
+"/alternatename:?LoadEffectTexture_0048F380@cSC4ModelMaker_0048F380@@QAEXH@Z=?RebuildDynamicTexture@cSC4ModelMaker_00492CC0@@QAEXK@Z"
+"/alternatename:?LoadEffects_00594A30@cSC4EffectsManager_00594A30@@QAEXXZ=?FUN_005945b0@@YIXH@Z"
 "/alternatename:?LoadExemplars@cSC4NetworkTypeInfo_00623310@@QAEXPAUcIGZPersistResourceManager_00623310@@PBDIH@Z=?Load@T643_006437A0@@QAEXPAUIni643_006437A0@@PBDPAXH@Z"
 "/alternatename:?LoadFile@cGZImageFactory2@@UAE_NIPAPAXIII@Z=?LoadFile5@@YG_NIPAPAXIII@Z"
 "/alternatename:?LoadFloraData_006B2F70@cSC4FloraSimulator_006B2F70@@QAEXXZ=?Load@G91_006B0760@@QAEXXZ"
@@ -956,6 +959,3 @@
 "/alternatename:?OnButtonB@cGZCanvasW32@@QAEXPAUHWND__@@HHHI@Z=?OnButtonB@f98Canvas@@QAEXPAUHWND__@@HHHE@Z"
 "/alternatename:?OnButtonC@cGZCanvasW32@@QAEXPAUHWND__@@HHI@Z=?OnButtonC@f98Canvas@@QAEXPAUHWND__@@HHE@Z"
 "/alternatename:?OnButtonD@cGZCanvasW32@@QAEXPAUHWND__@@HHI@Z=?OnButtonD@f98Canvas@@QAEXPAUHWND__@@HHE@Z"
-"/alternatename:?OnCityInit_007A8EA0@cSC4WinMiniMap_007A8EA0@@QAEXXZ=?F@G134C_007A8B40@@QAEXXZ"
-"/alternatename:?OnCityShutdown_007A8EA0@cSC4WinMiniMap_007A8EA0@@QAEXXZ=?OnCityShutdown@G24Mm_007A77E0@@QAEXXZ"
-"/alternatename:?OnClose@cGZCanvasW32@@QAEXPAUHWND__@@@Z=?Post98C590@cGZCanvasW32Post@@QAEXH@Z"

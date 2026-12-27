@@ -1,3 +1,6 @@
+"/alternatename:?OnCityInit_007A8EA0@cSC4WinMiniMap_007A8EA0@@QAEXXZ=?F@G134C_007A8B40@@QAEXXZ"
+"/alternatename:?OnCityShutdown_007A8EA0@cSC4WinMiniMap_007A8EA0@@QAEXXZ=?OnCityShutdown@G24Mm_007A77E0@@QAEXXZ"
+"/alternatename:?OnClose@cGZCanvasW32@@QAEXPAUHWND__@@@Z=?Post98C590@cGZCanvasW32Post@@QAEXH@Z"
 "/alternatename:?OnDesirabilityModeButtonSelected@cSC4WinMapView@@QAEXHH@Z=?OnDesirability@View_007A0F30_0079E540@@QAEXIH@Z"
 "/alternatename:?OnEditorClosed@cSC4LotConfigurationEditorOwner_0047C510@@QAEXPAVcSC4WinLotConfigurationEditor_0047C510@@@Z=?M@G85_0047C4B0@@QAEXPAUG85R_0047C4B0@@@Z"
 "/alternatename:?OnExitSizeMove@cGZCanvasW32@@QAEXPAUHWND__@@@Z=?Post98C5E0@cGZCanvasW32Post@@QAEXH@Z"
@@ -899,5 +902,3 @@
 "/alternatename:?PushField_00520DF0@@YA_NPAVcIGZLua5Thread_00520DF0@@PBDH@Z=?G88F_005FB6A0@@YA_NPAUG88L_005FB6A0@@HH@Z"
 "/alternatename:?PushField_00522860@@YA_NPAUcIGZLua5Thread_00522860@@PBDH@Z=?G88F_005FB6A0@@YA_NPAUG88L_005FB6A0@@HH@Z"
 "/alternatename:?PushFrontAux_004339e0@G127_Dq_00434BA0@@QAEXABUG127_El_00434BA0@@@Z=?PushFront@G132AB_004339E0@@QAEXABUG132AB_L_004339E0@@@Z"
-"/alternatename:?PushFrontAux_004A03B0@cNodePool_4a03_004A03B0@@QAEXABUNode_4a03_004A03B0@@@Z=?FUN_0049fa10@@YIXPAUB94@@HPAH@Z"
-"/alternatename:?PushFrontT@cPtrListT_009D74F5@@QAEXABQAUcChildQ_009D74F5@@@Z=?push_front@?$list@PAXU?$A@PAX$00@@@_STL@@QAEXABQAX@Z"

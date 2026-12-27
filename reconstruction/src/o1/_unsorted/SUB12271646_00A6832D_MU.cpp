@@ -1,6 +1,7 @@
 // flags: o1
+// Origin: follows III_get_scale_factors of the ISO dist10 MPEG audio decoder (licence unknown); written from the binary.
 #include <stddef.h>
-struct MpegBitReservoir {              // 0x1010 bytes
+struct MpegBitReservoir_00A6832D {              // 0x1010 bytes
     unsigned GetBits(unsigned count);  // 0x00A674CA
     unsigned writePos;
     unsigned pos;
@@ -8,7 +9,7 @@ struct MpegBitReservoir {              // 0x1010 bytes
     unsigned cache;
     unsigned char buf[0x1000];
 };
-struct GranuleInfo {                   // 0x48 bytes
+struct GranuleInfo_00A6832D {                   // 0x48 bytes
     unsigned part2_3_length;
     unsigned big_values;
     unsigned global_gain;
@@ -24,38 +25,38 @@ struct GranuleInfo {                   // 0x48 bytes
     unsigned scalefac_scale;
     unsigned count1table_select;
 };
-struct ChannelSideInfo {               // 0xa0 bytes
+struct ChannelSideInfo_00A6832D {               // 0xa0 bytes
     unsigned scfsi[4];
-    GranuleInfo gr[2];
+    GranuleInfo_00A6832D gr[2];
 };
-struct SideInfo {                      // 0x148 bytes
+struct SideInfo_00A6832D {                      // 0x148 bytes
     unsigned main_data_begin;
     unsigned private_bits;
-    ChannelSideInfo ch[2];
+    ChannelSideInfo_00A6832D ch[2];
 };
-struct ScaleFactors {                  // 0xf8 bytes
+struct ScaleFactors_00A6832D {                  // 0xf8 bytes
     int l[23];
     int s[3][13];                      // [window][band]
 };
-class MpegDecoder {
+class MpegDecoder_00A6832D {
 public:
     void ReadScaleFactors(int ch, int gr);
     char pad_0x0[0x24bc];
-    MpegBitReservoir bits;             // +0x24bc
-    SideInfo si;                       // +0x34cc
-    ScaleFactors scalefac[2];          // +0x3614
+    MpegBitReservoir_00A6832D bits;             // +0x24bc
+    SideInfo_00A6832D si;                       // +0x34cc
+    ScaleFactors_00A6832D scalefac[2];          // +0x3614
 };
-typedef char at_scalefac[offsetof(MpegDecoder, scalefac) == 0x3614 ? 1 : -1];
+typedef char at_scalefac[offsetof(MpegDecoder_00A6832D, scalefac) == 0x3614 ? 1 : -1];
 
 // Bits per scale factor, for the low [0] and high [1] bands, by scalefac_compress.
 extern const char g_scalefacLengths_00AF51E8[2][16];
 
 #pragma code_seg(".text$00A6832D")
-void MpegDecoder::ReadScaleFactors(int ch, int gr)
+void MpegDecoder_00A6832D::ReadScaleFactors(int ch, int gr)
 {
     int sfb;
     int window;
-    GranuleInfo *gi = &si.ch[ch].gr[gr];
+    GranuleInfo_00A6832D *gi = &si.ch[ch].gr[gr];
     int slen0 = g_scalefacLengths_00AF51E8[0][gi->scalefac_compress];
     int slen1 = g_scalefacLengths_00AF51E8[1][gi->scalefac_compress];
 

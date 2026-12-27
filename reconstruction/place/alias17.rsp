@@ -1,3 +1,4 @@
+"/alternatename:?FUN_00408a70@SStr_00562AC0@@QAEXPAD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?FUN_00408a70@Sb_00646710@@QAEXPAD00@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?FUN_00408a70@Std_007B7F90@@QAEXPAD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?FUN_00408a70@Str397_0067E3E0@@QAEXPAD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
@@ -897,5 +898,3 @@
 "/alternatename:?FUN_00593e10@@YIXPAH@Z=?DoRenderPropertiesChanged@cSC4EffectsManager_00593E10@@QAEXXZ"
 "/alternatename:?FUN_00595850@E16@@QAEXXZ=?FUN_00595850@@YIPAIPAI@Z"
 "/alternatename:?FUN_00595d20@Cmd@@QAEPAXXZ=?SetField@cThing_00595D20@@QAEIXZ"
-"/alternatename:?FUN_00595d30@Cmd@@QAEPAXXZ=??0cThing_00595D30@@QAE@XZ"
-"/alternatename:?FUN_00596f20@E17@@QAEPAXXZ=?FUN_00596f20@@YIPAIPAI@Z"

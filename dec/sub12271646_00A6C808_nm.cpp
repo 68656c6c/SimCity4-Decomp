@@ -1,4 +1,5 @@
 // flags: o1
+// Origin: resembles dct64 and synth_1to1 of mpg123 (LGPL-2.1); written from the binary, not compared with its source.
 #include <stddef.h>
 
 // Polyphase synthesis filter bank of the MP3 decoder: a 32-point DCT that fills

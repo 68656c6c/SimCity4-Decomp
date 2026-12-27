@@ -1,3 +1,6 @@
+"/alternatename:?RZPathStem_007B93C0@@YA_NABVcIGZString@@AAV1@_N@Z=?RZPathStem@@YA_NABVcIGZString@@AAV1@_N@Z"
+"/alternatename:?RZPathStem_008B32B0@@YA_NABVcIGZString@@AAV1@_N@Z=?RZPathStem@@YA_NABVcIGZString@@AAV1@_N@Z"
+"/alternatename:?RZPathStem_008FD76C@@YA_NABVcIGZString@@AAV1@_N@Z=?RZPathStem@@YA_NABVcIGZString@@AAV1@_N@Z"
 "/alternatename:?RZPoolAlloc_008038D0@@YAPAXI@Z=?G20NewArray_00800E80@@YAPAXI@Z"
 "/alternatename:?RZPoolFree_008038D0@@YAXPAXI@Z=?G110_00800EC0_00800EC0@@YAXPAXI@Z"
 "/alternatename:?RZPreviousCharLength_009C0A95@@YAIPBDIH@Z=?RZPreviousCharLength@@YAIPBDIH@Z"
@@ -893,6 +896,3 @@
 "/alternatename:?Refresh@cPieWinC3@@WBFE@AEXPAVcIGZPieCanvas@@@Z=?Refresh@cPieWinB2@@WBFE@AEXPAVcIGZPieCanvas@@@Z"
 "/alternatename:?Refresh@cPieWinD4@@UAEXPAVcIGZPieCanvas@@@Z=?RefreshF@cF173PieBase@@QAEXPAVcF173Canvas@@@Z"
 "/alternatename:?Refresh@cPieWinIface@@QAEXPAVcIGZPieCanvas@@@Z=?Refresh@cGZWinPie@@UAEXPAVcIGZPieCanvas@@@Z"
-"/alternatename:?Refresh@cRZDirectory_00456BA0@@QAEXXZ=?ToChar@cRZString@@UBEPBDXZ"
-"/alternatename:?Refresh@cSC4AdviceWin_00775BE0@@QAEXXZ=?SetScrollButtons@cSC4PickSimWinProc_00774690@@QAEXXZ"
-"/alternatename:?Refresh@cSC4AudioAmbienceLayer@@QAEXH@Z=?Update@Layer_004E5920@@QAEXH@Z"

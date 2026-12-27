@@ -11,7 +11,7 @@
 // check the original dist10.tar.gz, so I cannot say whether it has a notice,
 // and none is reproduced here.
 #include <stddef.h>
-struct MpegBitReservoir {
+struct MpegBitReservoir_00A69AD0 {
     unsigned GetBit();
     unsigned GetBits(unsigned count);
     unsigned writePos;
@@ -20,7 +20,7 @@ struct MpegBitReservoir {
     unsigned cache;
     unsigned char buf[0x1000];
 };
-struct HuffTable {                      // 40 bytes
+struct HuffTable_00A69AD0 {                      // 40 bytes
     char name[4];                      // 0x00
     unsigned xlen;                     // 0x04
     unsigned ylen;                     // 0x08
@@ -29,15 +29,15 @@ struct HuffTable {                      // 40 bytes
     unsigned char (*val)[2];           // 0x20
     unsigned treelen;                  // 0x24
 };
-class MpegDecoder {
+class MpegDecoder_00A69AD0 {
 public:
-    int DecodePair(HuffTable *h, int *x, int *y, int *v, int *w);
+    int DecodePair(HuffTable_00A69AD0 *h, int *x, int *y, int *v, int *w);
     char pad_0x0[0x24bc];
-    MpegBitReservoir bits;
+    MpegBitReservoir_00A69AD0 bits;
 };
-typedef char at_bits[offsetof(MpegDecoder, bits) == 0x24bc ? 1 : -1];
+typedef char at_bits[offsetof(MpegDecoder_00A69AD0, bits) == 0x24bc ? 1 : -1];
 #pragma code_seg(".text$00A69AD0")
-int MpegDecoder::DecodePair(HuffTable *h, int *x, int *y, int *v, int *w)
+int MpegDecoder_00A69AD0::DecodePair(HuffTable_00A69AD0 *h, int *x, int *y, int *v, int *w)
 {
     int error = 1;
     unsigned level = 0x80000000;

@@ -11,7 +11,7 @@
 // check the original dist10.tar.gz, so I cannot say whether it has a notice,
 // and none is reproduced here.
 #include <stddef.h>
-struct GranuleInfo {
+struct GranuleInfo_00A69936 {
     unsigned part2_3_length;
     unsigned big_values;
     unsigned global_gain;
@@ -21,36 +21,36 @@ struct GranuleInfo {
     unsigned mixed_block_flag;       // 0x18
     char pad_0x1c[0x48 - 0x1c];
 };
-struct ChannelSideInfo {
+struct ChannelSideInfo_00A69936 {
     unsigned scfsi[4];
-    GranuleInfo gr[2];
+    GranuleInfo_00A69936 gr[2];
 };
-struct SideInfo {
+struct SideInfo_00A69936 {
     unsigned main_data_begin;
     unsigned private_bits;
-    ChannelSideInfo ch[2];
+    ChannelSideInfo_00A69936 ch[2];
 };
-void InverseMdct(float *in, float *out, int blockType);
-class MpegDecoder {
+void InverseMdct_00A69936(float *in, float *out, int blockType);
+class MpegDecoder_00A69936 {
 public:
     void Hybrid(int ch, int gr, float *xr);
     char pad_0x0[0x34cc];
-    SideInfo si;
+    SideInfo_00A69936 si;
     char pad_0x3614[0x3804 - 0x3614];
     float prevBlock[2][576];          // +0x3804
 };
-typedef char at_prevBlock[offsetof(MpegDecoder, prevBlock) == 0x3804 ? 1 : -1];
+typedef char at_prevBlock[offsetof(MpegDecoder_00A69936, prevBlock) == 0x3804 ? 1 : -1];
 #pragma code_seg(".text$00A69936")
-void MpegDecoder::Hybrid(int ch, int gr, float *xr)
+void MpegDecoder_00A69936::Hybrid(int ch, int gr, float *xr)
 {
     float rawout[36];
-    GranuleInfo *gi = &si.ch[ch].gr[gr];
+    GranuleInfo_00A69936 *gi = &si.ch[ch].gr[gr];
     int sb;
     for (sb = 0; sb < 576; sb += 18) {
         int bt = (gi->window_switching_flag && gi->mixed_block_flag && sb < 36) ? 0 : gi->block_type;
         float *out = xr + sb;
         float *prev = prevBlock[ch] + sb;
-        InverseMdct(out, rawout, bt);
+        InverseMdct_00A69936(out, rawout, bt);
         out[0] = rawout[0] + prev[0];
         prev[0] = rawout[18];
         out[1] = rawout[1] + prev[1];
