@@ -1,11 +1,12 @@
 // flags: icl
-struct Pixel32 {
+// Origin: Gimex/codex, the EA image library that is linked into the game (S3TC/DXT block decoder).
+struct Pixel32_00A58BB0 {
 	unsigned char b, g, r, a;
 };
 #pragma code_seg(".text$00A58BB0")
-void lib_A58BB0(unsigned char *dst, int stride, unsigned char *src, int redInLowBits, int bigEndian)
+void lib_A58BB0_00A58BB0(unsigned char *dst, int stride, unsigned char *src, int redInLowBits, int bigEndian)
 {
-	Pixel32 color[4];
+	Pixel32_00A58BB0 color[4];
 	unsigned int c0, c1;
 	int y;
 
@@ -91,18 +92,18 @@ void lib_A58BB0(unsigned char *dst, int stride, unsigned char *src, int redInLow
 	}
 	if (!bigEndian) {
 		for (y = 0; y < 4; y++) {
-			((Pixel32 *)dst)[0] = color[src[4 + y] & 3];
-			((Pixel32 *)dst)[1] = color[(src[4 + y] >> 2) & 3];
-			((Pixel32 *)dst)[2] = color[(src[4 + y] >> 4) & 3];
-			((Pixel32 *)dst)[3] = color[(src[4 + y] >> 6) & 3];
+			((Pixel32_00A58BB0 *)dst)[0] = color[src[4 + y] & 3];
+			((Pixel32_00A58BB0 *)dst)[1] = color[(src[4 + y] >> 2) & 3];
+			((Pixel32_00A58BB0 *)dst)[2] = color[(src[4 + y] >> 4) & 3];
+			((Pixel32_00A58BB0 *)dst)[3] = color[(src[4 + y] >> 6) & 3];
 			dst += stride;
 		}
 	} else {
 		for (y = 0; y < 4; y++) {
-			((Pixel32 *)dst)[3] = color[src[4 + y] & 3];
-			((Pixel32 *)dst)[2] = color[(src[4 + y] >> 2) & 3];
-			((Pixel32 *)dst)[1] = color[(src[4 + y] >> 4) & 3];
-			((Pixel32 *)dst)[0] = color[(src[4 + y] >> 6) & 3];
+			((Pixel32_00A58BB0 *)dst)[3] = color[src[4 + y] & 3];
+			((Pixel32_00A58BB0 *)dst)[2] = color[(src[4 + y] >> 2) & 3];
+			((Pixel32_00A58BB0 *)dst)[1] = color[(src[4 + y] >> 4) & 3];
+			((Pixel32_00A58BB0 *)dst)[0] = color[(src[4 + y] >> 6) & 3];
 			dst += stride;
 		}
 	}

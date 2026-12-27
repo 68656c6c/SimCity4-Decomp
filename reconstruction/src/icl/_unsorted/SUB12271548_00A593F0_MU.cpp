@@ -1,6 +1,7 @@
 // flags: icl
+// Origin: Gimex/codex, the EA image library that is linked into the game (S3TC/DXT block decoder).
 #pragma code_seg(".text$00A593F0")
-void lib_A593F0(unsigned char *dst, int stride, unsigned char *src)
+void lib_A593F0_00A593F0(unsigned char *dst, int stride, unsigned char *src)
 {
 	int n = 0;
 	unsigned char a0 = src[0];

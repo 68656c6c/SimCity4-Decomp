@@ -1,1 +1,0 @@
-00A27820	alfrothull	MATCH. Same lever as 00A1F530 (0.072 -> match, found by a permuter): by = ty >> 1, oddRow = ty & 1, bx = tx >> 1 in that order, block = (tx & 1) + (bx + by * W) * 4, then block += oddRow * 2. Also needed: unsigned char *src with block * 64 (unsigned int *src with block * 16: 0.45) and tx = x >> 2, ty = y >> 2 as locals.

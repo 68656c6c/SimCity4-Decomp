@@ -1,8 +1,9 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game.
 #define max(a, b) (((a) > (b)) ? (a) : (b))
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 #pragma code_seg(".text$00A299B0")
-void lib_A299B0_00A299B0(const int *ycc, int *rgb)
+void lib_A299B0_00A299B0_00A299B0(const int *ycc, int *rgb)
 {
 	int y = ((ycc[0] - 16) * 255 + 109) / 219;
 	int cb = ycc[1] - 128;

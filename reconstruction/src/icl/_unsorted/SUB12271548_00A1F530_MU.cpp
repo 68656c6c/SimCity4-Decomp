@@ -1,7 +1,8 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game.
 #include <string.h>
 #pragma code_seg(".text$00A1F530")
-void tile8_A1F530(int w, int h, int srcW, int srcH, int pitch, unsigned char *src, unsigned char *dst)
+void tile8_A1F530_00A1F530(int w, int h, int srcW, int srcH, int pitch, unsigned char *src, unsigned char *dst)
 {
 	int x, y, j;
 	for (y = 0; y < h; y += 4) {

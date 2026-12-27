@@ -277,6 +277,7 @@
 "/alternatename:?Gimex_Free_90CD4A_00A1EDC0@@YG_NPAX@Z=?Gimex_Free@@YG_NPAX@Z"
 "/alternatename:?Gimex_Free_90CD4A_00A1F160@@YG_NPAX@Z=?Gimex_Free@@YG_NPAX@Z"
 "/alternatename:?Gimex_Free_90CD4A_00A27580@@YG_NPAX@Z=?Gimex_Free@@YG_NPAX@Z"
+"/alternatename:?Gimex_Free_90CD4A_00A2A380@@YG_NPAX@Z=?Gimex_Free@@YG_NPAX@Z"
 "/alternatename:?GlobalHeapAlloc_00544890@@YAPAXH@Z=?G77New_00544890@@YAPAXI@Z"
 "/alternatename:?GlobalHeapAlloc_005e55e0@@YAPAXH@Z=?G20NewArray@@YAPAXI@Z"
 "/alternatename:?GlobalHeapAlloc_009133da@@YAPAXH@Z=??2cRZMessage2Standard@@SAPAXI@Z"
@@ -982,4 +983,3 @@
 "/alternatename:?Init@cPropDesc3DD5@@QAEXXZ=??0cPropDesc3D@@QAE@XZ"
 "/alternatename:?Init@cPtrListD5@@QAEXABD@Z=??0?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@1@@Z"
 "/alternatename:?Init@cRW152@@UAE_NXZ=?InitR@cRW@@QAE_NXZ"
-"/alternatename:?Init@cRZCallbackTimer_7E9300_007E9300@@QAEXXZ=??0cRZCallbackTimer@@QAE@XZ"

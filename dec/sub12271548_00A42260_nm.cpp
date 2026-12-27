@@ -1,4 +1,5 @@
 // flags: icl
+// Origin: Gimex/codex, the EA image library that is linked into the game (macroblock codec).
 struct Pixel32_00A42260 { unsigned char blue, green, red, alpha; };
 struct MacroblockHeader_00A42260 {
 	unsigned int id;

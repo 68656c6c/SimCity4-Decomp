@@ -37,12 +37,12 @@
 <text x='742' y='126' fill='#8b949e' font-size='11'>integrated</text>
 <text x='16' y='157' fill='#8b949e' font-weight='600'>Libraries and runtime</text>
 <text x='16' y='173' fill='#8b949e' font-size='11'>626.2 KB</text>
-<rect x='190.00' y='148' width='339.17' height='26' rx='3' fill='#2f9e44'><title>Integrated: 395.6 KB (63.18%)</title></rect>
-<rect x='531.17' y='148' width='2.13' height='26' rx='0' fill='#8fce6b'><title>Matched, not integrated: 2.5 KB (0.39%)</title></rect>
-<rect x='533.30' y='148' width='16.07' height='26' rx='3' fill='#3b8eea'><title>Near: 21.0 KB (3.35%)</title></rect>
-<rect x='551.37' y='148' width='7.70' height='26' rx='3' fill='#8b7cf0'><title>Draft: 11.3 KB (1.80%)</title></rect>
-<rect x='561.07' y='148' width='151.36' height='26' rx='3' fill='#e8963a'><title>Rough: 177.8 KB (28.40%)</title></rect>
+<rect x='190.00' y='148' width='350.66' height='26' rx='3' fill='#2f9e44'><title>Integrated: 408.9 KB (65.31%)</title></rect>
+<rect x='542.66' y='148' width='2.13' height='26' rx='0' fill='#8fce6b'><title>Matched, not integrated: 2.5 KB (0.39%)</title></rect>
+<rect x='544.79' y='148' width='18.74' height='26' rx='3' fill='#3b8eea'><title>Near: 24.0 KB (3.84%)</title></rect>
+<rect x='565.53' y='148' width='11.53' height='26' rx='3' fill='#8b7cf0'><title>Draft: 15.7 KB (2.51%)</title></rect>
+<rect x='579.06' y='148' width='133.37' height='26' rx='3' fill='#e8963a'><title>Rough: 157.0 KB (25.07%)</title></rect>
 <rect x='714.43' y='148' width='13.57' height='26' rx='3' fill='#8a8f98'><title>Not started: 18.1 KB (2.88%)</title></rect>
-<text x='742' y='160' fill='#8b949e' font-weight='600'>63.57%</text>
+<text x='742' y='160' fill='#8b949e' font-weight='600'>65.70%</text>
 <text x='742' y='174' fill='#8b949e' font-size='11'>integrated</text>
 </svg>

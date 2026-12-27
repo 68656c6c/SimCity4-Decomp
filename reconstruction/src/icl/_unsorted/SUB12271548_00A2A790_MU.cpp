@@ -1,22 +1,23 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game.
 // Each one unpacks a 15, 16, 24 or 32 bit pixel to four 8-bit channels.
-unsigned int lib_A2AC50_00A2A790(unsigned int pixel);
-unsigned int lib_A2AD00_00A2A790(unsigned int pixel);
-unsigned int lib_A2ADA0_00A2A790(unsigned int pixel);
-unsigned int lib_A2AE40_00A2A790(unsigned int pixel);
-unsigned int lib_A2AF60_00A2A790(unsigned int pixel);
-unsigned int lib_A2B010_00A2A790(unsigned int pixel);
-unsigned int lib_A2B120_00A2A790(unsigned int pixel);
-unsigned int lib_A2B1B0_00A2A790(unsigned int pixel);
-unsigned int lib_A2B250_00A2A790(unsigned int pixel);
-unsigned int lib_A2DF90_00A2A790(unsigned int pixel);
+unsigned int lib_A2AC50_00A2A790_00A2A790(unsigned int pixel);
+unsigned int lib_A2AD00_00A2A790_00A2A790(unsigned int pixel);
+unsigned int lib_A2ADA0_00A2A790_00A2A790(unsigned int pixel);
+unsigned int lib_A2AE40_00A2A790_00A2A790(unsigned int pixel);
+unsigned int lib_A2AF60_00A2A790_00A2A790(unsigned int pixel);
+unsigned int lib_A2B010_00A2A790_00A2A790(unsigned int pixel);
+unsigned int lib_A2B120_00A2A790_00A2A790(unsigned int pixel);
+unsigned int lib_A2B1B0_00A2A790_00A2A790(unsigned int pixel);
+unsigned int lib_A2B250_00A2A790_00A2A790(unsigned int pixel);
+unsigned int lib_A2DF90_00A2A790_00A2A790(unsigned int pixel);
 
 #define PIXEL_CODE_MASK 0x7f
 
 #pragma code_seg(".text$00A2A790")
 // Reads one pixel with the given code from src and stores it as four 8-bit channels, or as one byte for a
 // palette index. Moves both byte positions; bitPos tells which part of a shared byte holds the pixel.
-void lib_A2A790_00A2A790(int code, int *dstPosPtr, int *srcPosPtr, unsigned char *dst, unsigned char *src,
+void lib_A2A790_00A2A790_00A2A790(int code, int *dstPosPtr, int *srcPosPtr, unsigned char *dst, unsigned char *src,
 	int *bitPosPtr)
 {
 	int dstPos = *dstPosPtr;
@@ -34,7 +35,7 @@ void lib_A2A790_00A2A790(int code, int *dstPosPtr, int *srcPosPtr, unsigned char
 		dstPos += 4;
 		break;
 	case 0x7e:
-		*(unsigned int *)(dst + dstPos) = lib_A2AC50_00A2A790(*(unsigned short *)(src + srcPos));
+		*(unsigned int *)(dst + dstPos) = lib_A2AC50_00A2A790_00A2A790(*(unsigned short *)(src + srcPos));
 		srcPos += 2;
 		dstPos += 4;
 		break;
@@ -47,27 +48,27 @@ void lib_A2A790_00A2A790(int code, int *dstPosPtr, int *srcPosPtr, unsigned char
 		dst[dstPos++] = index & 0x0f;
 		break;
 	case 0x78:
-		*(unsigned int *)(dst + dstPos) = lib_A2AD00_00A2A790(*(unsigned short *)(src + srcPos));
+		*(unsigned int *)(dst + dstPos) = lib_A2AD00_00A2A790_00A2A790(*(unsigned short *)(src + srcPos));
 		srcPos += 2;
 		dstPos += 4;
 		break;
 	case 0x6d:
-		*(unsigned int *)(dst + dstPos) = lib_A2B120_00A2A790(*(unsigned short *)(src + srcPos));
+		*(unsigned int *)(dst + dstPos) = lib_A2B120_00A2A790_00A2A790(*(unsigned short *)(src + srcPos));
 		srcPos += 2;
 		dstPos += 4;
 		break;
 	case 0x6a:
-		*(unsigned int *)(dst + dstPos) = lib_A2B250_00A2A790(src[srcPos + 2] << 16 | src[srcPos + 1] << 8 | src[srcPos]);
+		*(unsigned int *)(dst + dstPos) = lib_A2B250_00A2A790_00A2A790(src[srcPos + 2] << 16 | src[srcPos + 1] << 8 | src[srcPos]);
 		srcPos += 4;
 		dstPos += 4;
 		break;
 	case 0x67:
-		*(unsigned int *)(dst + dstPos) = lib_A2ADA0_00A2A790(*(unsigned short *)(src + srcPos));
+		*(unsigned int *)(dst + dstPos) = lib_A2ADA0_00A2A790_00A2A790(*(unsigned short *)(src + srcPos));
 		srcPos += 2;
 		dstPos += 4;
 		break;
 	case 0x66:
-		*(unsigned int *)(dst + dstPos) = lib_A2B1B0_00A2A790(src[srcPos + 2] << 16 | src[srcPos + 1] << 8 | src[srcPos]);
+		*(unsigned int *)(dst + dstPos) = lib_A2B1B0_00A2A790_00A2A790(src[srcPos + 2] << 16 | src[srcPos + 1] << 8 | src[srcPos]);
 		srcPos += 3;
 		dstPos += 4;
 		break;
@@ -99,12 +100,12 @@ void lib_A2A790_00A2A790(int code, int *dstPosPtr, int *srcPosPtr, unsigned char
 		dstPos += 4;
 		break;
 	case 0x5c:
-		*(unsigned int *)(dst + dstPos) = lib_A2B120_00A2A790(src[srcPos] << 8 | src[srcPos + 1]);
+		*(unsigned int *)(dst + dstPos) = lib_A2B120_00A2A790_00A2A790(src[srcPos] << 8 | src[srcPos + 1]);
 		srcPos += 2;
 		dstPos += 4;
 		break;
 	case 0x5a:
-		*(unsigned int *)(dst + dstPos) = lib_A2AC50_00A2A790(src[srcPos] << 8 | src[srcPos + 1]);
+		*(unsigned int *)(dst + dstPos) = lib_A2AC50_00A2A790_00A2A790(src[srcPos] << 8 | src[srcPos + 1]);
 		srcPos += 2;
 		dstPos += 4;
 		break;
@@ -117,7 +118,7 @@ void lib_A2A790_00A2A790(int code, int *dstPosPtr, int *srcPosPtr, unsigned char
 		dst[dstPos++] = index & 1;
 		break;
 	case 0x42:
-		*(unsigned int *)(dst + dstPos) = lib_A2AE40_00A2A790(*(unsigned short *)(src + srcPos));
+		*(unsigned int *)(dst + dstPos) = lib_A2AE40_00A2A790_00A2A790(*(unsigned short *)(src + srcPos));
 		srcPos += 2;
 		dstPos += 4;
 		break;
@@ -131,18 +132,18 @@ void lib_A2A790_00A2A790(int code, int *dstPosPtr, int *srcPosPtr, unsigned char
 		dstPos += 4;
 		break;
 	case 0x15:
-		*(unsigned int *)(dst + dstPos) = lib_A2B010_00A2A790(src[srcPos] << 8 | src[srcPos + 1]);
+		*(unsigned int *)(dst + dstPos) = lib_A2B010_00A2A790_00A2A790(src[srcPos] << 8 | src[srcPos + 1]);
 		srcPos += 2;
 		dstPos += 4;
 		break;
 	case 0x5b:
 	case 0x14:
-		*(unsigned int *)(dst + dstPos) = lib_A2AD00_00A2A790(src[srcPos] << 8 | src[srcPos + 1]);
+		*(unsigned int *)(dst + dstPos) = lib_A2AD00_00A2A790_00A2A790(src[srcPos] << 8 | src[srcPos + 1]);
 		srcPos += 2;
 		dstPos += 4;
 		break;
 	case 0x13:
-		*(unsigned int *)(dst + dstPos) = lib_A2DF90_00A2A790(src[srcPos] << 8 | src[srcPos + 1]);
+		*(unsigned int *)(dst + dstPos) = lib_A2DF90_00A2A790_00A2A790(src[srcPos] << 8 | src[srcPos + 1]);
 		srcPos += 2;
 		dstPos += 4;
 		break;
@@ -175,7 +176,7 @@ void lib_A2A790_00A2A790(int code, int *dstPosPtr, int *srcPosPtr, unsigned char
 		dstPos += 4;
 		break;
 	case 0x03:
-		*(unsigned int *)(dst + dstPos) = lib_A2AF60_00A2A790(*(unsigned short *)(src + srcPos));
+		*(unsigned int *)(dst + dstPos) = lib_A2AF60_00A2A790_00A2A790(*(unsigned short *)(src + srcPos));
 		srcPos += 2;
 		dstPos += 4;
 		break;
