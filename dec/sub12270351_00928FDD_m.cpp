@@ -63,43 +63,7 @@ protected:
 };
 
 
-struct sLangNode;
-struct sLangIt { sLangNode *node; };
-struct sLangInsRes { sLangIt it; bool inserted; };
-struct sLangSet {
-	sLangNode *header;
-	uint32_t count;
-	uint32_t pad;
-	~sLangSet();                                         // 0x0065E7C0
-	sLangNode *find(const uint32_t &key);                   // 0x0094C8F5
-	sLangInsRes insert_unique(const uint32_t &key);      // 0x0065E900
-	uint32_t erase(const uint32_t &key);                 // 0x00927FD8
-};
-
-void __cdecl RZSTLFree(void *p);   // 0x0090CF63
-struct sTmpStr158 {
-	void *vt;
-	char *buf;
-	uint32_t pad[3];
-	sTmpStr158(const char *s);   // 0x00408480
-	~sTmpStr158() { if (buf) RZSTLFree(buf); }
-};
-struct sStrQ158 {
-	void *vt;
-	char *buf;
-	uint32_t pad[3];
-	sStrQ158();   // 0x00578390
-	~sStrQ158() { if (buf) RZSTLFree(buf); }
-};
-struct sBStr158 {
-	void *vt;
-	char *buf;
-	uint32_t pad[4];
-	sBStr158 &Assign(const sTmpStr158 *src);   // 0x00424380
-};
-
 class cIGZLanguageUtility;
-void Fn923D58();   // 0x00923D58
 class cRZString;
 void Helper91152F(const cIGZString *src, cRZString *dst, int n);   // 0x0091152F
 void Helper911466(cRZString *src, int n, cIGZString *dst);   // 0x00911466
@@ -176,7 +140,7 @@ public:
 	virtual uint32_t GetMeasurementSystem() = 0;
 	virtual bool AreFirstAndLastNamesReversed() = 0;
 	virtual uint32_t DoesLanguageUseInputMethodEditing() = 0;
-	virtual bool DoesLanguageUseMultiByteCharacters() = 0;
+	virtual uint32_t DoesLanguageUseMultiByteCharacters() = 0;
 };
 
 class cIGZLanguageManager : public cIGZUnknown
@@ -273,7 +237,7 @@ public:
 	virtual uint32_t GetMeasurementSystem();
 	virtual bool AreFirstAndLastNamesReversed();
 	virtual uint32_t DoesLanguageUseInputMethodEditing();
-	virtual bool DoesLanguageUseMultiByteCharacters();
+	virtual uint32_t DoesLanguageUseMultiByteCharacters();
 	virtual void SetLanguage(uint32_t languageID);
 	virtual void SetCountry(uint32_t countryID);
 
@@ -282,7 +246,7 @@ protected:
 	uint32_t language;      // +0x08
 	uint32_t country;       // +0x0C
 	uint8_t initialized;    // +0x10
-	sBStr158 currencySymbol;   // +0x14
+	cRZString currencySymbol;   // +0x14
 };
 
 class cRZLanguageManager : public cIGZLanguageManager, public cRZSystemService
@@ -351,23 +315,48 @@ public:
 
 protected:
 	uint32_t pad20;                      // +0x20
-	sLangSet availableLanguages;   // +0x24
+	std::set<uint32_t> availableLanguages;   // +0x24
 	uint32_t currentLanguage;            // +0x30
 	uint32_t currentCountry;             // +0x34
 	cRZLanguageUtility utility;          // +0x38
 };
 
+int32_t RZGetEncoding();   // 0x00940DA8
+uint32_t __cdecl RZConvertText(const void *src, uint32_t n, int encoding, void *dst, uint32_t *outLen, int mode);   // 0x00910E18
+
+
+#pragma code_seg(".text$00923D58")
+static __declspec(noinline) void ConvertToSystemEncoding(cIGZString &text)
+{
+	char systemText[256];
+	char convertedText[256];
+	uint32_t systemLength;
+	uint32_t convertedLength;
+	int32_t encoding = RZGetEncoding();
+	switch (encoding)
+	{
+	case 0:
+		systemLength = 256;
+		RZConvertText(text.Data(), text.Strlen(), 8, systemText, &systemLength, 0);
+		text.FromChar(systemText, systemLength);
+		break;
+	case 8:
+	case 16:
+		break;
+	default:
+		convertedLength = 256;
+		RZConvertText(text.Data(), text.Strlen(), 8, convertedText, &convertedLength, encoding);
+		text.FromChar(convertedText, convertedLength);
+		break;
+	}
+}
 #pragma code_seg(".text$00928FDD")
 bool cRZLanguageUtility::Init()
 {
-    {
-        sTmpStr158 symbol(" ");
-        currencySymbol.Assign(&symbol);
-    }
-    Fn923D58();
-    return true;
+	currencySymbol = "\302\240";
+	ConvertToSystemEncoding(currencySymbol);
+	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: draft returned before the Fn923D58() call
-// improves: 00928FDD
+
+// submitted: noratheexplora; model Claude Opus 5.6

@@ -756,6 +756,7 @@
 "/alternatename:?CompareNames_006639A0@@YA_NPBUcStr_006639A0@@0@Z=?G1748Less_4B5CA0_004B5CA0@@YA_NPBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0@Z"
 "/alternatename:?CompareTo@cRZStringF@@UBEHABVcIGZString@@_N@Z=?CompareTo@cRZString@@UBEHABVcIGZString@@_N@Z"
 "/alternatename:?CompareTo@cRZStringF@@UBEHPBDI_N@Z=?CompareTo@cRZString@@UBEHPBDI_N@Z"
+"/alternatename:?CompareWithGetValue_005E3AC0@@YA_NHHHPAX@Z=?FUN_005e3a90@@YA_NIIHPAUG181_005E3A90_C_005E3A90@@@Z"
 "/alternatename:?Complex@NTool797_006359B0@@QAE_NPAUCell797_006359B0@@HPAV?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@_N@Z=?FixEdgeConditions@cSC4NetworkTool_00633C10@@QAE_NPAUtNetworkCellInfo_00633C10@@HABV?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@_N@Z"
 "/alternatename:?Compress@sCodec_00977E93@@QAE_NPBEIPAEPAI@Z=?Encode@sCodec@@QAE_NPBEHPAEPAI@Z"
 "/alternatename:?CompressData@cRZFastCompression3_0096E4DC@@UAE_NPBXIPAEAAI@Z=?CompressData@cRZFastCompression3@@UAE_NPBXIPAEAAI@Z"
@@ -831,4 +832,3 @@
 "/alternatename:?Contains@cCellRect_00444480@@QBE_NHH@Z=?Contains@G20Rect@@QAEHHH@Z"
 "/alternatename:?Contains@cCellRect_00544950@@QAE_NHH@Z=?Contains@G20Rect@@QAEHHH@Z"
 "/alternatename:?Contains@cCellRect_00723620@@QAE_NHH@Z=?Contains@G20Rect@@QAEHHH@Z"
-"/alternatename:?Contains@cRZRect@@QBEDHH@Z=?In@G58_00664C60@@QAE_NHH@Z"

@@ -474,7 +474,7 @@
 "/alternatename:?initFlag@Clouds_7A9@@QAE_NXZ=?IsInitialized@cGZWin@@QAE_NXZ"
 "/alternatename:?initFlag_0066C5F0@V593_0066C5F0@@QAEDXZ=?IsInitialized@cGZWin@@QAE_NXZ"
 "/alternatename:?init_balloons@G42_Sim@@QAEXXZ=_sub_0042C0E0"
-"/alternatename:?inner@cFoo@@QAEIII@Z=_sub_009313B0"
+"/alternatename:?inner@cFoo@@QAEIII@Z=?SetFormats@cRZRGBColorConverter@@QAEXPBUcRZPixelFormat@@0@Z"
 "/alternatename:?ins@GM55V_00800540@@QAEXPAFPBFPBQBFHH@Z=?_M_insert_overflow@?$vector@UG272S2_004658B0@@V?$allocator@UG272S2_004658B0@@@_STL@@@_STL@@IAEXPAUG272S2_004658B0@@ABU3@ABU__true_type@2@I_N@Z"
 "/alternatename:?ins@HashSet@@QAEXPAURes@@PBI@Z=?insert_unique_noresize@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@KU?$_Nonconst_traits@K@_STL@@KU?$hash@K@2@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@_N@2@ABK@Z"
 "/alternatename:?ins@LV_49C3@@QAEXPAULC_49C3@@PBU2@PADHH@Z=?Ovf@G176_V_00479910@@QAEXPAUG176_E_00479910@@ABU2@HI_N@Z"

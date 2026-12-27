@@ -7,7 +7,7 @@
 // (scale the CVT, reset the twilight zone, run the prep program).
 // Names inferred; TODO(layout): only the fields used here are known.
 
-struct ScaleRec           // filled by MakeScale
+struct ScaleRec_008A707C           // filled by MakeScale_008A707C
 {
 	short a;              // +0
 	short shift;          // +2
@@ -17,7 +17,7 @@ struct ScaleRec           // filled by MakeScale
 	short kind;           // +0x10 (0: shift, 1: divide, 2: 16.16 multiply)
 };
 
-struct Zone               // same layout as the interpreter's zone (0x008ABAB8)
+struct Zone_008A707C               // same layout as the interpreter's zone (0x008ABAB8)
 {
 	long *curX;           // +0
 	long *curY;           // +4
@@ -30,9 +30,9 @@ struct Zone               // same layout as the interpreter's zone (0x008ABAB8)
 	unsigned char *touch; // +0x28
 };
 
-struct GraphicsState { long words[13]; };   // 0x34 bytes
+struct GraphicsState_008A707C { long words[13]; };   // 0x34 bytes
 
-struct GlobalGS
+struct GlobalGS_008A707C
 {
 	char pad_0x0[0x8];
 	long *cvt;                    // +8 (scaled)
@@ -40,8 +40,8 @@ struct GlobalGS
 	short ppem2;                  // +0xE
 	long ppemFixed;               // +0x10
 	long zero14, zero18, zero1c, zero20;   // +0x14..+0x20
-	GraphicsState gs;             // +0x24
-	GraphicsState defaultGS;      // +0x58
+	GraphicsState_008A707C gs;             // +0x24
+	GraphicsState_008A707C defaultGS;      // +0x58
 	char pad_0x8c[0x98 - 0x8c];
 	int (*scale)(char *, int);    // +0x98
 	unsigned char *prep;          // +0x9C
@@ -62,7 +62,7 @@ struct GlobalGS
 	char pad_0xcc[0xd4 - 0xcc];
 };
 
-struct HintCtx
+struct HintCtx_008A707C
 {
 	void *mem;                    // +0
 	long xppem;                   // +4
@@ -70,32 +70,32 @@ struct HintCtx
 	short *cvtIn;                 // +0xC
 	long cvtCount;                // +0x10
 	char pad_0x14[4];
-	GlobalGS g;                   // +0x18
+	GlobalGS_008A707C g;                   // +0x18
 	unsigned short unitsPerEm;    // +0xEC
 	short numPoints;              // +0xEE
 	long prepLength;              // +0xF0
 	char pad_0xf4[0xfc - 0xf4];
-	Zone zone;                    // +0xFC
+	Zone_008A707C zone;                    // +0xFC
 };
 
 extern "C" {
-int FixMul16(int a, int b);       // 0x008A1C52
-int FixDiv16(int a, int b);       // 0x008A1D6C
-int d23DecodeEntry_008ABAB8(Zone *zones, unsigned char *ip, unsigned char *end, char *X, void *cb);   // 0x008ABAB8 (runs a program)
+int FixMul16_008A707C(int a, int b);       // 0x008A1C52
+int FixDiv16_008A707C(int a, int b);       // 0x008A1D6C
+int d23DecodeEntry_008ABAB8_008A707C(Zone_008A707C *zones, unsigned char *ip, unsigned char *end, char *X, void *cb);   // 0x008ABAB8 (runs a program)
 }
-void MakeScale(long ppem, long upem, ScaleRec *r);   // 0x0089AF4E
-int Scale_Shift(char *s, int v);    // 0x008A7006
-int Scale_Div(char *s, int v);      // 0x008A7024
-int Scale_Mul16(char *s, int v);    // 0x008A7066
+void MakeScale_008A707C(long ppem, long upem, ScaleRec_008A707C *r);   // 0x0089AF4E
+int Scale_Shift_008A707C(char *s, int v);    // 0x008A7006
+int Scale_Div_008A707C(char *s, int v);      // 0x008A7024
+int Scale_Mul16_008A707C(char *s, int v);    // 0x008A7066
 
 #pragma code_seg(".text$008A707C")
-void T2K_ApplyRes(HintCtx *hc, long xppem, long yppem)
+void T2K_ApplyRes_008A707C(HintCtx_008A707C *hc, long xppem, long yppem)
 {
 	if (hc == 0)
 		return;
 	if (hc->xppem == xppem && hc->yppem == yppem)
 		return;
-	GlobalGS *g = &hc->g;
+	GlobalGS_008A707C *g = &hc->g;
 	hc->xppem = xppem;
 	hc->yppem = yppem;
 	g->xStretch = 0x10000;
@@ -109,13 +109,13 @@ void T2K_ApplyRes(HintCtx *hc, long xppem, long yppem)
 	{
 		g->squarePixels = 0;
 		g->ppem = (unsigned short)xppem;
-		g->yStretch = FixDiv16(yppem, xppem);
+		g->yStretch = FixDiv16_008A707C(yppem, xppem);
 	}
 	else
 	{
 		g->squarePixels = 0;
 		g->ppem = (unsigned short)yppem;
-		g->xStretch = FixDiv16(xppem, yppem);
+		g->xStretch = FixDiv16_008A707C(xppem, yppem);
 	}
 	g->ppemFixed = g->ppem << 16;
 	g->ppem2 = g->ppem;
@@ -123,8 +123,8 @@ void T2K_ApplyRes(HintCtx *hc, long xppem, long yppem)
 	g->zero18 = 0;
 	g->zero1c = 0;
 	g->zero20 = 0;
-	ScaleRec sr;
-	MakeScale(g->ppem, hc->unitsPerEm, &sr);
+	ScaleRec_008A707C sr;
+	MakeScale_008A707C(g->ppem, hc->unitsPerEm, &sr);
 	short a = sr.a;
 	short shift = sr.shift;
 	long b = sr.b;
@@ -135,12 +135,12 @@ void T2K_ApplyRes(HintCtx *hc, long xppem, long yppem)
 	switch (sr.kind)
 	{
 	case 0:
-		g->scale = Scale_Shift;
+		g->scale = Scale_Shift_008A707C;
 		for (i = 0; i < count; i++)
 			g->cvt[i] = (hc->cvtIn[i] * a + half) >> shift;
 		break;
 	case 1:
-		g->scale = Scale_Div;
+		g->scale = Scale_Div_008A707C;
 		for (i = 0; i < count; i++)
 		{
 			long v = hc->cvtIn[i];
@@ -153,9 +153,9 @@ void T2K_ApplyRes(HintCtx *hc, long xppem, long yppem)
 		}
 		break;
 	case 2:
-		g->scale = Scale_Mul16;
+		g->scale = Scale_Mul16_008A707C;
 		for (i = 0; i < count; i++)
-			g->cvt[i] = FixMul16(hc->cvtIn[i], fix);
+			g->cvt[i] = FixMul16_008A707C(hc->cvtIn[i], fix);
 		break;
 	}
 	g->a = a;
@@ -163,7 +163,7 @@ void T2K_ApplyRes(HintCtx *hc, long xppem, long yppem)
 	g->b = b;
 	g->fix = fix;
 	g->half = half;
-	Zone *zone = &hc->zone;
+	Zone_008A707C *zone = &hc->zone;
 	long n = hc->numPoints;
 	for (i = 0; i < n; i++)
 	{
@@ -181,10 +181,10 @@ void T2K_ApplyRes(HintCtx *hc, long xppem, long yppem)
 		g->ca = 0;
 		g->c9 = 0;
 		g->initDone = 1;
-		GraphicsState *current = &g->gs;
-		GraphicsState *defaults = &g->defaultGS;
+		GraphicsState_008A707C *current = &g->gs;
+		GraphicsState_008A707C *defaults = &g->defaultGS;
 		*defaults = *current;
-		d23DecodeEntry_008ABAB8(zone, g->prep, g->prep + hc->prepLength, (char *)g, 0);
+		d23DecodeEntry_008ABAB8_008A707C(zone, g->prep, g->prep + hc->prepLength, (char *)g, 0);
 		*current = *defaults;
 	}
 }

@@ -1,3 +1,7 @@
+// Source: the game's thread wrapper around Lua 5.0. It calls the public lua_* and luaL_* functions; the internal field
+// names l_G, nCcalls and mainthread come from the integrated project file LuaThreads.cpp.
+// Licence: MIT for Lua 5.0 (lua.org/license.html, lua.org/versions.html, and COPYRIGHT in ThirdParty/lua-5.0:
+// "Copyright (C) 2003 Tecgraf, PUC-Rio"); its notice has to stay with substantial copies.
 #include <stddef.h>
 #include <string.h>
 #include "gzcom.h"
@@ -7,7 +11,7 @@
 #include "cRZAutoRefCount.h"
 
 struct sLuaGlobal;
-struct lua_State { char pad_0xad0[0x10]; sLuaGlobal *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
+struct lua_State { char pad0[0x10]; sLuaGlobal *l_G; char pad1[0x2e - 0x14]; unsigned short nCcalls; };
 struct sLuaGlobal { char pad[0x50]; lua_State *mainthread; };
 typedef int (*lua_CFunction)(lua_State *L);
 extern "C" {
@@ -117,15 +121,15 @@ public:
 	virtual ~cSCLua();
 	virtual unsigned V01();   // slot 1
 	virtual unsigned V02();   // slot 2
-	virtual cLuaHost * GetHost();   // slot 3
+	virtual cLuaHost * GetLua();   // slot 3
 	virtual void V04();   // slot 4
 	virtual void V05();   // slot 5
-	virtual void SetAux(int v);   // slot 6
-	virtual bool Attach(cLuaHost *host, lua_State *state, int t);   // slot 7
-	virtual bool Detach();   // slot 8
-	virtual void Yield(int n);   // slot 9
+	virtual void SetUserContext(int v);   // slot 6
+	virtual bool OnCreate(cLuaHost *host, lua_State *state, int t);   // slot 7
+	virtual bool OnDestroy();   // slot 8
+	virtual void Pause(int n);   // slot 9
 	virtual int V10();   // slot 10
-	virtual bool IsAttached();   // slot 11
+	virtual bool IsValid();   // slot 11
 	virtual bool V12();   // slot 12
 	virtual int V13();   // slot 13
 	virtual int GetTop();   // slot 14
@@ -135,8 +139,8 @@ public:
 	virtual void Insert(int idx);   // slot 18
 	virtual void Pop(int n);   // slot 19
 	virtual void Replace(int idx);   // slot 20
-	virtual void XMove(lua_State *to, int n);   // slot 21
-	virtual bool CheckStack(int n);   // slot 22
+	virtual void Move(lua_State *to, int n);   // slot 21
+	virtual bool GrowStack(int n);   // slot 22
 	virtual int Type(int idx);   // slot 23
 	virtual const char * TypeName(int tp);   // slot 24
 	virtual bool IsNumber(int idx);   // slot 25
@@ -169,19 +173,19 @@ public:
 	virtual void PushCClosure(lua_CFunction fn, int n);   // slot 52
 	virtual void PushBoolean(bool b);   // slot 53
 	virtual void PushLightUserData(void *p);   // slot 54
-	virtual void * NewUserData(size_t sz);   // slot 55
-	virtual void NewTable();   // slot 56
+	virtual void * PushNewUserData(size_t sz);   // slot 55
+	virtual void PushNewTable();   // slot 56
 	virtual void GetTable(int idx);   // slot 57
 	virtual void RawGet(int idx);   // slot 58
 	virtual void RawGetI(int idx, int n);   // slot 59
-	virtual void GetFenv(int idx);   // slot 60
+	virtual void GetFunctionEnvironment(int idx);   // slot 60
 	virtual int GetMetatable(int idx);   // slot 61
-	virtual void PushRegistry();   // slot 62
-	virtual void PushGlobals();   // slot 63
+	virtual void GetRegistryTable();   // slot 62
+	virtual void GetGlobalTable();   // slot 63
 	virtual void SetTable(int idx);   // slot 64
 	virtual void RawSet(int idx);   // slot 65
 	virtual void RawSetI(int idx, int n);   // slot 66
-	virtual void SetFenv(int idx);   // slot 67
+	virtual void SetFunctionEnvironment(int idx);   // slot 67
 	virtual void SetMetatable(int idx);   // slot 68
 	virtual void Call(int nargs, int nresults);   // slot 69
 	virtual int CallProtected(int nargs, int nresults, int errfunc, bool reset);   // slot 70
@@ -196,7 +200,7 @@ public:
 	virtual int Next(int idx);   // slot 79
 	virtual void Concat(int n);   // slot 80
 	virtual void Register(lua_CFunction fn, const char *name);   // slot 81
-	virtual int UpvalueIndex(int n);   // slot 82
+	virtual int GetUpValueIndex(int n);   // slot 82
 	virtual int Ref();   // slot 83
 	virtual void GetRef(int ref);   // slot 84
 	virtual void Unref(int ref);   // slot 85
@@ -442,7 +446,7 @@ bool cLuaThreads::Init(cLuaHost *h, lua_State *L)
 {
 	host = h;
 	cSCLua *s = host->CreateLua();
-	if (s->Attach(h, L, nextId))
+	if (s->OnCreate(h, L, nextId))
 	{
 		s->PushLightUserData(L);
 		s->PushLightUserData(this);
@@ -459,6 +463,40 @@ bool cLuaThreads::Init(cLuaHost *h, lua_State *L)
 		return true;
 	}
 	return false;
+}
+
+#pragma code_seg(".text$008BD040")
+int cLuaThreads::Resume(lua_State *L, int id, int nargs)
+{
+	std::hash_map<int, sLuaThread>::iterator it = map.find(id);
+	if (it != map.end())
+	{
+		sLuaThread &t = it->second;
+		lua_State *co = t.state;
+		bool canKill = !(t.flags & 1);
+		if (t.flags & 0x10000000)
+		{
+			lua_pushfstring(L, "Lua thread %d is already running.", id);
+			return 1;
+		}
+		if ((t.flags & 0x100) && L != t.parent)
+		{
+			lua_pushfstring(L, "Lua thread %d is only resumable by its parent.", id);
+			return 1;
+		}
+		lua_xmove(L, co, nargs);
+		t.flags |= 0x10000000;
+		int r = lua_resume(co, nargs);
+		if (map.find(id) != map.end())
+			t.flags &= ~0x10000000;
+		int resultCount = lua_gettop(co);
+		lua_xmove(co, L, resultCount);
+		if (canKill && Status(id) == 0)
+			Kill(co, id);
+		return r;
+	}
+	lua_pushfstring(L, "Resuming Lua thread with invalid ID: %d.", id);
+	return 1;
 }
 
 #pragma code_seg(".text$008BD600")
@@ -552,3 +590,6 @@ template class std::vector<lua_State *>;
 // @place 008BCA80 ?clear@?$hashtable@U?$pair@$$CBHUsLuaThread@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@@_STL@@QAEXXZ
 // @place 008BCAF0 ?_M_insert@?$hashtable@U?$pair@$$CBHUsLuaThread@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBHUsLuaThread@@@2@ABU32@@Z
 // @place 008BCB40 ??A?$hash_map@HUsLuaThread@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@3@@_STL@@QAEAAUsLuaThread@@ABH@Z
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+// merge-vas: 008BD040

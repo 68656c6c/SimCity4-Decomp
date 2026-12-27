@@ -5,32 +5,32 @@
 // are allowed without fee if the HP, SGI, Moscow Center for SPARC Technology and Boris Fomitchev notices are kept.
 #include <vector>
 #include "cRZAutoRefCount.h"
-typedef std::vector<unsigned long> cIndexVector;
+typedef std::vector<unsigned long> cIndexVector_00684A00;
 
 // Class and method names are inferred from the calls; slots and offsets from the binary.
-struct tTriangle
+struct tTriangle_00684A00
 {
-	tTriangle() : a(0), b(0), c(0) {}
+	tTriangle_00684A00() : a(0), b(0), c(0) {}
 	unsigned long a, b, c;
 };
 
-class cITriangleSource
+class cITriangleSource_00684A00
 {
 public:
-	virtual void vfn_0x00();
+	virtual void vfn_0x00_00684A00();
 	virtual unsigned long AddRef();
 	virtual unsigned long Release();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void GetTriangle(unsigned long index, tTriangle &triangle);
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
+	virtual void vfn_0x0c_00684A00();
+	virtual void vfn_0x10_00684A00();
+	virtual void vfn_0x14_00684A00();
+	virtual void GetTriangle(unsigned long index, tTriangle_00684A00 &triangle);
+	virtual void vfn_0x1c_00684A00();
+	virtual void vfn_0x20_00684A00();
+	virtual void vfn_0x24_00684A00();
+	virtual void vfn_0x28_00684A00();
+	virtual void vfn_0x2c_00684A00();
+	virtual void vfn_0x30_00684A00();
+	virtual void vfn_0x34_00684A00();
 	virtual unsigned long GetTriangleCount();
 };
 
@@ -39,47 +39,47 @@ public:
 #define VFN virtual void VFN_NAME(vfn_, __COUNTER__)();
 #define VFN4 VFN VFN VFN VFN
 #define VFN16 VFN4 VFN4 VFN4 VFN4
-class cIndexTarget
+class cIndexTarget_00684A00
 {
 public:
 	VFN16 VFN16 VFN16 VFN16 VFN16 VFN16 VFN4 VFN VFN
 	virtual void SetIndices(const unsigned long *indices, unsigned long count);   // +0x198
 };
-class cChildWindow
+class cChildWindow_00684A00
 {
 public:
 	VFN16 VFN16 VFN16 VFN16 VFN4
 	virtual void vfn_0x110(int a, int b);
 };
-class cWindowBase
+class cWindowBase_00684A00
 {
 public:
 	VFN16 VFN16 VFN VFN
-	virtual cChildWindow *GetChildWindow(unsigned long id);   // +0x88
+	virtual cChildWindow_00684A00 *GetChildWindow(unsigned long id);   // +0x88
 };
 
-class cTriangleOwner
+class cTriangleOwner_00684A00
 {
 public:
 	VFN4 VFN4 VFN4 VFN
-	virtual void vfn_0x34(bool update);
+	virtual void vfn_0x34_00684A00(bool update);
 	void UpdateIndices();
 
 	char pad_0x04[4];
-	cWindowBase mWindow;                 // +0x08
+	cWindowBase_00684A00 mWindow;                 // +0x08
 	char pad_0x0c[0xf8];
-	cRZAutoRefCount<cITriangleSource> mTriangles;        // +0x104, smart pointer: the count test stays at the loop top only
-	cIndexTarget mTarget;                // +0x108
+	cRZAutoRefCount<cITriangleSource_00684A00> mTriangles;        // +0x104, smart pointer: the count test stays at the loop top only
+	cIndexTarget_00684A00 mTarget;                // +0x108
 	char pad_0x10c[0x11];
 	bool mIndicesDirty;                  // +0x11d
 };
 
 #pragma code_seg(".text$00684A00")
-void cTriangleOwner::UpdateIndices()
+void cTriangleOwner_00684A00::UpdateIndices()
 {
-	cIndexVector indices;
+	cIndexVector_00684A00 indices;
 	unsigned long i = 0;
-	tTriangle triangle;
+	tTriangle_00684A00 triangle;
 	while (i < mTriangles->GetTriangleCount())
 	{
 		mTriangles->GetTriangle(i, triangle);
@@ -89,11 +89,11 @@ void cTriangleOwner::UpdateIndices()
 		++i;
 	}
 	mTarget.SetIndices(&*indices.begin(), indices.size());
-	cChildWindow *child = mWindow.GetChildWindow(0xda0adbaa);
+	cChildWindow_00684A00 *child = mWindow.GetChildWindow(0xda0adbaa);
 	mIndicesDirty = false;
 	if (child)
 		child->vfn_0x110(2, 0);
-	vfn_0x34(true);
+	vfn_0x34_00684A00(true);
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

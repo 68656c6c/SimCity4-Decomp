@@ -26257,3 +26257,7 @@ dec/sub12271210_004365C0_mu.cpp
 dec/sub12271210_00435840_mu.cpp
 dec/sub12271325_00971CC7_mu.cpp
 dec/sub12271325_008B5A40_mu.cpp
+dec/sub12271447_008A28F8_mu.cpp
+dec/sub12271447_005E3AC0_mu.cpp
+dec/sub12271447_00684A00_mu.cpp
+dec/sub12271447_008BD170_mu.cpp

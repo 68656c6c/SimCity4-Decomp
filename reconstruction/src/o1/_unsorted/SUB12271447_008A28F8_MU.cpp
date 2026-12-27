@@ -1,24 +1,24 @@
 // flags: o1
-// Source: T2K font scaler (Type Solutions / Bitstream). The names (tsiMemObject, tsi_AllocMem, MergeGlyphs) come from
+// Source: T2K font scaler (Type Solutions / Bitstream). The names (tsiMemObject, tsi_AllocMem, MergeGlyphs_008A28F8) come from
 // the older draft dec/prmb_008A28F8.cpp, which calls this T2K code; the body is written from the listing. No T2K
 // source was opened.
 // Licence: unknown. I found no licence text for T2K source code; the OpenJDK font scaler project page
 // (openjdk.org/projects/font-scaler) calls the t2k rasteriser proprietary. This may not suit the project.
-// MergeGlyphs: appends the points and contours of a component glyph to a glyph (names inferred).
+// MergeGlyphs_008A28F8: appends the points and contours of a component glyph to a glyph (names inferred).
 // The older draft in dec/ calls this T2K code (glyph.c / t1.c); this version is written from the listing.
 typedef unsigned char uchar;
 // TODO(layout): only the members used here
-struct tsiMemObject {
+struct tsiMemObject_008A28F8 {
 	char pad_0x0[0x54];
 	long *pointBuffer;        // +0x54 shared point storage
 	char pad_0x58[0x8c - 0x58];
 	long pointBufferFree;     // +0x8c
 };
-void *tsi_AllocMem(tsiMemObject *t, long size);   // 0x0089A670
-void tsi_FreeMem(tsiMemObject *t, void *p);   // 0x0089A7C6
+void *tsi_AllocMem_008A28F8(tsiMemObject_008A28F8 *t, long size);   // 0x0089A670
+void tsi_FreeMem_008A28F8(tsiMemObject_008A28F8 *t, void *p);   // 0x0089A7C6
 
-struct GlyphM {
-	tsiMemObject *mem;      // 0
+struct GlyphM_008A28F8 {
+	tsiMemObject_008A28F8 *mem;      // 0
 	short f4;
 	char pad6;
 	char pad7;
@@ -39,10 +39,10 @@ struct GlyphM {
 };
 
 #pragma code_seg(".text$008A28F8")
-void MergeGlyphs(GlyphM **gp, GlyphM *comp, unsigned long flags, long arg1, long arg2)
+void MergeGlyphs_008A28F8(GlyphM_008A28F8 **gp, GlyphM_008A28F8 *comp, unsigned long flags, long arg1, long arg2)
 {
     int i, n;
-    GlyphM *g = *gp;
+    GlyphM_008A28F8 *g = *gp;
     if (g == 0)
     {
         g = comp;
@@ -76,12 +76,12 @@ void MergeGlyphs(GlyphM **gp, GlyphM *comp, unsigned long flags, long arg1, long
         short *x, *y, *sp, *ep;
         uchar *on;
         long dx, dy;
-        oox = (long *)tsi_AllocMem(g->mem, n4 * 13);
+        oox = (long *)tsi_AllocMem_008A28F8(g->mem, n4 * 13);
         ooy = oox + n4;
         x = (short *)(ooy + n4);
         y = x + n4;
         on = (uchar *)(y + n4);
-        sp = (short *)tsi_AllocMem(g->mem, nc * 4);
+        sp = (short *)tsi_AllocMem_008A28F8(g->mem, nc * 4);
         ep = sp + nc;
         g->f8 = (short)np;
         g->f4 = nc;
@@ -137,11 +137,11 @@ void MergeGlyphs(GlyphM **gp, GlyphM *comp, unsigned long flags, long arg1, long
         }
         else
         {
-            tsi_FreeMem(g->mem, g->oox);
+            tsi_FreeMem_008A28F8(g->mem, g->oox);
         }
         if (g->sp != (short *)g->inl14)
         {
-            tsi_FreeMem(g->mem, g->sp);
+            tsi_FreeMem_008A28F8(g->mem, g->sp);
         }
         g->oox = oox;
         g->ooy = ooy;

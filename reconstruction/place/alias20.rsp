@@ -1,3 +1,6 @@
+"/alternatename:?FUN_00915159@Variant_00666D00@@QAEXPAXH@Z=?RefSint16@cRZVariant@@UAEXPBFI@Z"
+"/alternatename:?FUN_009151c7@Variant_00666D00@@QAEXPAXH@Z=?RefSint32@cRZVariant@@UAEXPBHI@Z"
+"/alternatename:?FUN_009152ab@Variant_00666D00@@QAEXPAXH@Z=?RefFloat32@cRZVariant@@UAEXPBMI@Z"
 "/alternatename:?FUN_00915eb5@@YIXPAUEx@@@Z=??1cRZVariant@@UAE@XZ"
 "/alternatename:?FUN_00915eb5@Tx@@QAEXXZ=??1cRZVariant@@UAE@XZ"
 "/alternatename:?FUN_00915eb5@Var_00684280@@QAEXXZ=??1cRZVariant@@UAE@XZ"
@@ -819,6 +822,3 @@
 "/alternatename:?FindFilter@@YA?AUIter@cFilterListW@@U12@0ABVcFilterRefW@@@Z=??$find@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZSystemService@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@PBVcIGZSystemService@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZSystemService@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@0@U10@0ABQBVcIGZSystemService@@@Z"
 "/alternatename:?FindFireNearLocation_00504590@cSC4Airplane_00504590@@QAE_NPAUVec3_00504590@@0@Z=?VisitFirstOccupant@cSC4Airplane_00503B50@@QAE_NPBUcS3DVector3_00503B50@@H@Z"
 "/alternatename:?FindFormat@nSGLDX7@@YA_NIIPAI@Z=?MapPixelFormat@nSGLDX7@@YA_NIIPAI@Z"
-"/alternatename:?FindHillShadows_007D6540@cSC4LightingManager_007D6540@@QAEXXZ=?FindHillShadows@cSC4LightingManager_007DAE70_007DAE70@@QAEXXZ"
-"/alternatename:?FindItem@cGZWinF@@QAEPAUcItemF@@H@Z=?FindItem@cGZWinF2@@QAEPAUcItemF2@@H@Z"
-"/alternatename:?FindKey_009ACED6@@YAPAIPAI0ABH@Z=?W8BC520@@YAXHHH@Z"

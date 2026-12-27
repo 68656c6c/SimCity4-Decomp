@@ -1,3 +1,9 @@
+/INCLUDE:?Release@cABA06EF4Impl@@W3AEIXZ
+/INCLUDE:?Release@cClass206077D2@@W3AEIXZ
+/INCLUDE:?Release@cClass206077D2@@W7AEIXZ
+/INCLUDE:?Release@cClass206077D2@@WBA@AEIXZ
+/INCLUDE:?Release@cClass206077D2@@WBE@AEIXZ
+/INCLUDE:?Release@cClass206077D2@@WM@AEIXZ
 /INCLUDE:?Release@cClass2B2E@@W3AEIXZ
 /INCLUDE:?Release@cClass2B2E@@W7AEIXZ
 /INCLUDE:?Release@cClass3BC9@@W3AEIXZ
@@ -649,4 +655,3 @@
 /INCLUDE:?_M_insert_overflow@?$vector@V?$vector@IV?$allocator@I@_STL@@@_STL@@V?$allocator@V?$vector@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@IAEXPAV?$vector@IV?$allocator@I@_STL@@@2@ABV32@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@VZRS_0044EDA0@@V?$allocator@VZRS_0044EDA0@@@_STL@@@_STL@@IAEXPAVZRS_0044EDA0@@ABV3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_lower_bound@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@ABEPAU?$_Rb_tree_node@H@2@ABH@Z
-/INCLUDE:?_M_lower_bound@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@ABEPAU?$_Rb_tree_node@I@2@ABI@Z

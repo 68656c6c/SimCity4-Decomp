@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_0CN@HJMNGEPC@?$CFs?$DN?$CI?$CFu?0?$CFu?0?$CFu?$CJ?$CI?$CFu?0?$CFu?0?$CFu?$CJ?$CI?$CFu?0?$CFu?0?$CFu@
+/INCLUDE:??_C@_0CN@HLBEMEFB@mysim_distance_to_closest_landma@
 /INCLUDE:??_C@_0CN@IGAOJEOA@Could?5not?5set?5local?5property?5at?5@
 /INCLUDE:??_C@_0CN@KPOCNHPG@TRACK?5ERROR?3?5kTrackCmdSeqGroupRe@
 /INCLUDE:??_C@_0CN@LNBBPGIJ@?$DMFONT?5COLOR?$DN?$CC?$CD8e9499?$CC?5FACE?$DN?$CCArta@
@@ -8,6 +10,7 @@
 /INCLUDE:??_C@_0CO@MDABBFII@Need?5at?5least?5?9name?5for?5anonymou@
 /INCLUDE:??_C@_0CP@BECGGIJN@FerryMaxDockingOrientationChange@
 /INCLUDE:??_C@_0CP@CCBJOHCH@cGZFrameWork?3?3AbortiveQuit?$CI?$CJ?3?5Ca@
+/INCLUDE:??_C@_0CP@COJEBHOK@Lua?5thread?5?$CFd?5is?5only?5resumable?5@
 /INCLUDE:??_C@_0CP@INEAJDPE@?$HM?5As?5calculated?5last?5cycle?5for?5t@
 /INCLUDE:??_C@_0CP@JIKGDBBO@Invalid?5Exemplar?5Res?5Key?3?5G?3?$CF08X@
 /INCLUDE:??_C@_0CP@NBPAKBNF@couldn?8t?5find?5segment?5for?5effect@
@@ -1947,9 +1950,3 @@
 /INCLUDE:?Refresh@cPieWinB2@@WBFE@AEXPAVcIGZPieCanvas@@@Z
 /INCLUDE:?Refresh@cPieWinBar@@WBFE@AEXPAVcIGZPieCanvas@@@Z
 /INCLUDE:?Refresh@cPieWinD4@@WBFE@AEXPAVcIGZPieCanvas@@@Z
-/INCLUDE:?Release@cABA06EF4Impl@@W3AEIXZ
-/INCLUDE:?Release@cClass206077D2@@W3AEIXZ
-/INCLUDE:?Release@cClass206077D2@@W7AEIXZ
-/INCLUDE:?Release@cClass206077D2@@WBA@AEIXZ
-/INCLUDE:?Release@cClass206077D2@@WBE@AEIXZ
-/INCLUDE:?Release@cClass206077D2@@WM@AEIXZ
