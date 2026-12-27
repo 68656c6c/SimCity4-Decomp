@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4TrafficSimulator/SUB12271609_0070F6E0_MU.cpp placed at their original addresses (tools/check.py)
+S ?history_0070F6E0@?1??UpdateTripSources@cSC4TrafficSimulator_0070F6E0@@QAE_NAB_J@Z@4UcSliceHistory_0070F6E0@@A .bss$00B4B318
+S ?$S1@?1??UpdateTripSources@cSC4TrafficSimulator_0070F6E0@@QAE_NAB_J@Z@4IA .bss$00B4B320
+R ?IsPastDeadline_0070F6E0@cTimeSlice_0070F6E0@@QAE_NXZ

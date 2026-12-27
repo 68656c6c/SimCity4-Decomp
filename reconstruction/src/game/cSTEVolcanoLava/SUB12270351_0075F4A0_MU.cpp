@@ -38,8 +38,8 @@ public:
 	virtual void vfn_0x13c();   // 0x13c
 
 	bool IsWaterVertex(int vertex);                          // 0x00745950
-	void Raise(int vertex, float amount);                    // 0x00744CA0
-	void SetDirtyRect(const tVertexRect_0075F4A0 *rect, int flags);   // 0x00741E30
+	void RaiseVertex(int vertex, float amount);                    // 0x00744CA0
+	void PadRectangle(tVertexRect_0075F4A0 *rect, int margin);   // 0x00741E30, stays inside the map
 	// on the outer edge of the map
 	bool IsEdgeVertex(uint32_t vertex) const
 	{
@@ -69,10 +69,10 @@ public:
 	void DoLavaFlow(uint32_t elapsed);
 
 private:
-	int GetFlowDirection_0075F4A0(int vertex);                                    // 0x0075DA90
+	int GetNeighborWithLowestLavaLevel_0075F4A0(int vertex);                                    // 0x0075DA90
 	void SetThingsOnFire_0075F4A0(int vertex, float depth, float amount);         // 0x0075DE60
-	void FUN_0075edc0_0075F4A0(int x, int z);                                     // 0x0075EDC0
-	void FUN_0075f090_0075F4A0();                                                 // 0x0075F090
+	void AddDecal_0075F4A0(int x, int z);                                     // 0x0075EDC0
+	void PrepareForDisplay_0075F4A0();                                                 // 0x0075F090
 
 	uint8_t pad_0x00[0x10];              // the vtables of the bases and the reference count
 	bool mbInitialized;                  // +0x10
@@ -150,7 +150,7 @@ void cSTEVolcanoLava_0075F4A0::DoLavaFlow(uint32_t elapsed)
 			}
 			else
 			{
-				int direction = GetFlowDirection_0075F4A0(vertex);
+				int direction = GetNeighborWithLowestLavaLevel_0075F4A0(vertex);
 				if (direction >= 0)
 				{
 					neighbour = mTerrain->mNeighbourOffsets[direction] + vertex;
@@ -193,8 +193,8 @@ void cSTEVolcanoLava_0075F4A0::DoLavaFlow(uint32_t elapsed)
 					else
 						cooled = landRate * mLavaDepths[vertex];
 					mLavaDepths[vertex] -= cooled;
-					FUN_0075edc0_0075F4A0(x, z);
-					mTerrain->Raise(vertex, DAT_00b0d764_0075F4A0 * cooled);
+					AddDecal_0075F4A0(x, z);
+					mTerrain->RaiseVertex(vertex, DAT_00b0d764_0075F4A0 * cooled);
 					if (x < changed.left)
 						changed.left = x;
 					if (x > changed.right)
@@ -207,8 +207,8 @@ void cSTEVolcanoLava_0075F4A0::DoLavaFlow(uint32_t elapsed)
 			}
 		}
 	}
-	mTerrain->SetDirtyRect(&mLavaRect, 1);
-	FUN_0075f090_0075F4A0();
+	mTerrain->PadRectangle(&mLavaRect, 1);
+	PrepareForDisplay_0075F4A0();
 	if (changed.left <= changed.right && changed.top <= changed.bottom)
 	{
 		mTerrain->RedisplayTerrain(1, 1, changed, 3);

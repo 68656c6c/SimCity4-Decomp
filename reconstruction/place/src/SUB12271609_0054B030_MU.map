@@ -1,0 +1,28 @@
+# COMDATs of src/game/cSC4Tank/SUB12271609_0054B030_MU.cpp placed at their original addresses (tools/check.py)
+S __real@00000000 .rdata$00A9B7A0
+L __real@00000000
+S __real@3ecccccd .rdata$00A9B7A4
+L __real@3ecccccd
+S __real@3ca3d70a .rdata$00A9B7B8
+L __real@3ca3d70a
+S __real@41f00000 .rdata$00A9B7C0
+L __real@41f00000
+S __real@42c80000 .rdata$00A9B7C4
+L __real@42c80000
+S __real@40490fdb .rdata$00A9B7DC
+L __real@40490fdb
+S __real@40c90fdb .rdata$00A9B7E0
+L __real@40c90fdb
+S __real@3983126f .rdata$00A9B7E8
+S _soundCheckInterval .data$00B0A074
+L _soundCheckInterval
+S ?turnRate@?BA@??TranslatePlayerDriveCommands@cSC4Tank_0054B030@@QAE_NPAUtAutomataStatePlayerDrive_0054B030@@M@Z@4MA .bss$00B22900
+S ?$S1@?BA@??TranslatePlayerDriveCommands@cSC4Tank_0054B030@@QAE_NPAUtAutomataStatePlayerDrive_0054B030@@M@Z@4IA .bss$00B22904
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@3b83126f
+R __real@3ae4c388
+R __real@3c23d70a
+R __real@40a00000
+R __real@437a0000
+N __real@3c23d70a __real@3c23d70a$00A9B7C8
+N __real@40a00000 __real@40a00000$00A84D28

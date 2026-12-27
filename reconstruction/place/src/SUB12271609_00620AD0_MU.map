@@ -1,0 +1,12 @@
+# COMDATs of src/game/cNetworkState620/SUB12271609_00620AD0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4NetworkPreview_00620AD0@@6BcRZUnknown@@@ .rdata$00AA82FC
+S ??_7cSC4NetworkPreview_00620AD0@@6BcISC4ViewObject3D_00620AD0@@@ .rdata$00AA8314
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??_7cISC4ViewObject3D_00620AD0@@6B@
+R ?QueryInterface@cSC4NetworkPreview_00620AD0@@W3AE_NIPAPAX@Z
+R ?AddRef@cSC4NetworkPreview_00620AD0@@W3AEIXZ
+R ?Release@cSC4NetworkPreview_00620AD0@@W3AEIXZ
+R ??_EcSC4NetworkPreview_00620AD0@@W3AEPAXI@Z

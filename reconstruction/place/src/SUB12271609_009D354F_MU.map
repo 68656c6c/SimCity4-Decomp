@@ -1,0 +1,4 @@
+# COMDATs of src/o1/cGZWinTreeView/SUB12271609_009D354F_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?erase@?$vector@PAUGZWinTreeView_TreeNode_009D354F@@V?$allocator@PAUGZWinTreeView_TreeNode_009D354F@@@_STL@@@_STL@@QAEPAPAUGZWinTreeView_TreeNode_009D354F@@PAPAU3@0@Z
+R __real@4f800000

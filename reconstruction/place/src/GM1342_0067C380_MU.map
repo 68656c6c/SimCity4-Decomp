@@ -1,4 +1,5 @@
 # COMDATs of src/game/cSCResExemplar/GM1342_0067C380_MU.cpp placed at their original addresses (tools/check.py)
+R ??$__copy@PAUtPropertyEntry_0067C7B0@@PAU1@H@_STL@@YAPAUtPropertyEntry_0067C7B0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 R ?erase@?$vector@UtPropertyEntry_0067C6C0@@V?$allocator@UtPropertyEntry_0067C6C0@@@_STL@@@_STL@@QAEPAUtPropertyEntry_0067C6C0@@PAU3@@Z
 R ??$__lower_bound@PAUPair5_0067DA00@@U1@ULess5_0067DA00@@H@_STL@@YAPAUPair5_0067DA00@@PAU1@0ABU1@ULess5_0067DA00@@PAH@Z
 R ??$__lower_bound@PAUtPropertyEntry_0067C6C0@@UtPropertyKey_0067C6C0@@UtPropertyLess_0067C6C0@@H@_STL@@YAPAUtPropertyEntry_0067C6C0@@PAU1@0ABUtPropertyKey_0067C6C0@@UtPropertyLess_0067C6C0@@PAH@Z

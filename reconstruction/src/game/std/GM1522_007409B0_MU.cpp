@@ -74,7 +74,7 @@ public:
 	bool CreateShoreCliffs(bool redisplay);
 
 	// In-class copy of 0x00749FA0 (not byte-verified here; the queue never escapes in the binary).
-	bool AnalyzeShoreAndCreateCliffs(const std::deque<long> &shore)
+	bool AnalyzeShoreAndCreateCliffs(const std::deque<unsigned long> &shore)
 	{
 		int count = shore.size();
 		if ((uint32_t)count < DAT_00b0d60c)
@@ -127,7 +127,7 @@ public:
 		return raised;
 	}
 	// In-class copies of 0x0074AB60 and 0x0074AD20 (not byte-verified here).
-	void TraceShoreBack(uint32_t idx, std::deque<long> *shore, uint16_t mask)
+	void TraceShoreBack(uint32_t idx, std::deque<unsigned long> *shore, uint16_t mask)
 	{
 		uint32_t x = idx % cellCountX;
 		uint32_t y = idx / cellCountX;
@@ -178,7 +178,7 @@ public:
 		}
 		while (found);
 	}
-	void TraceShoreFwd(uint32_t idx, std::deque<long> *shore, uint16_t mask)
+	void TraceShoreFwd(uint32_t idx, std::deque<unsigned long> *shore, uint16_t mask)
 	{
 		uint32_t x = idx % cellCountX;
 		uint32_t y = idx / cellCountX;
@@ -233,7 +233,7 @@ public:
 		SetFlagsWhere(&cSTETerrain::Test741B80, 0x10);
 	}
 	// 0x0074B570, expanded in CreateShoreCliffs.
-	void TraceShore(uint32_t cell, std::deque<long> *shore, uint16_t mask)
+	void GetShoreStartingAtVert(uint32_t cell, std::deque<unsigned long> *shore, uint16_t mask)
 	{
 		shore->clear();
 		shore->push_back(cell);
@@ -277,8 +277,8 @@ private:
 	char redisplayRegion[0x5c - 0x40];                  // +0x40
 	uint32_t cellCount;                                 // +0x5c
 	char pad_0x60[0x6c - 0x60];
-	std::vector<cTerrainCell> cells;                    // +0x6c
-	char pad_0x78[4];
+	cTerrainCell *cells;                                // +0x6c
+	char pad_0x70[0x7c - 0x70];
 	float seaLevel;                                     // +0x7c
 };
 // Integrated in GM1522_007409B0_MU.cpp. Its body is visible in the binary: the region of MarkShoreCells is built after
@@ -309,8 +309,8 @@ bool cSTETerrain::CreateShoreCliffs(bool redisplay)
 			uint16_t flags = cells[cell].flags;
 			if (!(flags & 1) && (flags & 0x10))
 			{
-				std::deque<long> shore;
-				TraceShore(cell, &shore, 1);
+				std::deque<unsigned long> shore;
+				GetShoreStartingAtVert(cell, &shore, 1);
 				if (AnalyzeShoreAndCreateCliffs(shore))
 					changed = true;
 			}

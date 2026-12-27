@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4TrafficAutomataManager/SUB12271609_005539A0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?push_back@?$vector@PAVcSC4TrafficAutomaton_005539A0@@V?$allocator@PAVcSC4TrafficAutomaton_005539A0@@@_STL@@@_STL@@QAEXABQAVcSC4TrafficAutomaton_005539A0@@@Z
+R __real@3f733333

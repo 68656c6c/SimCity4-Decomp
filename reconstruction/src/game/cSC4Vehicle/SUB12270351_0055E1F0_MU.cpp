@@ -16,7 +16,7 @@ struct cS3DVector3_0055E1F0
 	cS3DVector3_0055E1F0(const cS3DVector3_0055E1F0 &o) : x(o[0]), y(o[1]), z(o[2]) {}
 	cS3DVector3_0055E1F0 &operator=(const cS3DVector3_0055E1F0 &o) { x = o[0]; y = o[1]; z = o[2]; return *this; }
 	cS3DVector3_0055E1F0 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	float LengthSquared_0055E1F0() const { float sum = z * z; sum += y * y; sum += x * x; return sum; }
+	float LengthSquared_0055E1F0() const { return x * x + y * y + z * z; }
 	float Length() const { return (float)sqrt(LengthSquared_0055E1F0()); }
 };
 struct cS3DTransform_0055E1F0

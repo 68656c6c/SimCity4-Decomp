@@ -1,0 +1,11 @@
+# COMDATs of src/game/cSC4PathView/SUB12271609_007DD0D0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4012000000000000 .rdata$00ABB628
+R __real@3f800000
+R __real@00000000
+R ?CalcButtEnds@cSC4PathView_007DD0D0@@QAEXABUcS3DVector3_007DD0D0@@0AAU2@1@Z
+R ?CalcMiterJoint@cSC4PathView_007DD0D0@@QAEXABUcS3DVector3_007DD0D0@@00AAU2@1@Z
+R __real@3f1a36e2eb1c432d
+R __real@3f000000
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??$min@M@_STL@@YAABMABM0@Z
+N __real@3f800000 __real@3f800000$00B0DD1C

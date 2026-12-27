@@ -40,7 +40,7 @@ public:
 	virtual bool GetPropertyList(cIGZPropertyEnumerator_0067DAE0 **outList) = 0;   // +0x10
 };
 
-class cISCResExemplar_0067DAE0
+class cISCResExemplarCohort_0067DAE0
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
@@ -52,7 +52,7 @@ public:
 	virtual void vfn_0x18_0067DAE0() = 0;
 	virtual void vfn_0x1c_0067DAE0() = 0;
 	virtual void vfn_0x20_0067DAE0() = 0;
-	virtual cISCPropertyHolder_0067DAE0 *GetCohort() = 0;            // +0x24
+	virtual cISCPropertyHolder_0067DAE0 *AsISCPropertyHolder() = 0;            // +0x24
 };
 
 // smart pointer with a copy constructor and an assignment that tests for itself
@@ -106,21 +106,21 @@ struct tPropertyLess_0067DAE0
 	bool operator()(const tPropertyEntry_0067DAE0 &a, const tPropertyEntry_0067DAE0 &b) const { return a.id < b.id; }
 };
 
-// class and member names inferred from 0067C6C0
-class cSCResExemplar_0067DAE0
+// class and member names as in 0067C6C0
+class cSCResExemplarCohort_0067DAE0
 {
 public:
-	void CollectProperties(std::vector<tPropertyEntry_0067DAE0> *result);
+	void GenerateCachedMap(std::vector<tPropertyEntry_0067DAE0> *result);
 
 	char pad_0x00[0x24];
 	std::vector<tPropertyEntry_0067DAE0> ownProperties;                     // +0x24
-	cISCResExemplar_0067DAE0 *cohort;                                       // +0x30
+	cISCResExemplarCohort_0067DAE0 *cohort;                                       // +0x30
 	std::vector<tPropertyEntry_0067DAE0> properties;                        // +0x34
 };
 
 #pragma code_seg(".text$0067DAE0")
-// Fills the list with the properties of the cohort and puts the exemplar's own properties over them.
-void cSCResExemplar_0067DAE0::CollectProperties(std::vector<tPropertyEntry_0067DAE0> *result)
+// Fills the list with the properties of the parent cohort and puts the own properties over them.
+void cSCResExemplarCohort_0067DAE0::GenerateCachedMap(std::vector<tPropertyEntry_0067DAE0> *result)
 {
 	if (!result)
 		result = &properties;
@@ -130,7 +130,7 @@ void cSCResExemplar_0067DAE0::CollectProperties(std::vector<tPropertyEntry_0067D
 	if (cohort)
 	{
 		cIGZPropertyEnumerator_0067DAE0 *list = 0;
-		if (cohort->GetCohort()->GetPropertyList(&list))
+		if (cohort->AsISCPropertyHolder()->GetPropertyList(&list))
 		{
 			while (list->Count() > 0)
 			{

@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4TiledScrollingCanvas/SUB12271609_007B3E80_MU.cpp placed at their original addresses (tools/check.py)
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
+R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@ABV0@@Z
+R ??0?$vector@UtTile_007B3E80@@V?$allocator@UtTile_007B3E80@@@_STL@@@_STL@@QAE@I@Z

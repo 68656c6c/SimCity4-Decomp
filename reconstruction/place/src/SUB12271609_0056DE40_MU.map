@@ -1,0 +1,27 @@
+# COMDATs of src/game/cSC4Watercraft/SUB12271609_0056DE40_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_08NLEOMHEL@waterski?$AA@ .rdata$00A9DDBC
+S ??_C@_0BC@GNGNHOPA@tugropeconnection?$AA@ .rdata$00A9DDC8
+S ??_C@_0N@JAEKELFC@tugropethrow?$AA@ .rdata$00A9DDDC
+S ??_C@_0M@GOGKEPPP@boat_splash?$AA@ .rdata$00A9DDEC
+S ??_C@_0P@CNNAAGKC@boat_grounding?$AA@ .rdata$00A9DDF8
+S ??_C@_0BB@NCBIFLPO@SMLmushroomcloud?$AA@ .rdata$00A9DE08
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAPAXXZ
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ??$__copy@PAUsPathStep_0056DE40@@PAU1@H@_STL@@YAPAUsPathStep_0056DE40@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??_7cIGZString@@6B@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z
+N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F

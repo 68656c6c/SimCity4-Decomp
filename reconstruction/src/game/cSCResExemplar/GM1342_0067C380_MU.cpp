@@ -215,7 +215,7 @@ public:
 	virtual void vfn_0x20() = 0;
 	virtual cISCProperty_0067C6C0 *GetProperty(uint32_t id) = 0;            // +0x24
 };
-class cISCResExemplar_0067C6C0
+class cISCResExemplarCohort_0067C6C0
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
@@ -227,7 +227,7 @@ public:
 	virtual void vfn_0x18() = 0;
 	virtual void vfn_0x1c() = 0;
 	virtual void vfn_0x20() = 0;
-	virtual cISCPropertyHolder_0067C6C0 *GetCohort() = 0;            // +0x24
+	virtual cISCPropertyHolder_0067C6C0 *AsISCPropertyHolder() = 0;            // +0x24
 };
 // smart pointer whose assignment is not inlined
 class cPropertyRef_0067C6C0
@@ -262,7 +262,7 @@ public:
 	virtual bool RemoveProperty(uint32_t id, bool notify);         // 0x005FEBC0
 
 	char pad_0x04[0x10];
-	cISCResExemplar_0067C6C0 *cohort;                                       // +0x14
+	cISCResExemplarCohort_0067C6C0 *cohort;                                       // +0x14
 	std::vector<tPropertyEntry_0067C6C0> properties;                        // +0x18
 };
 class cGZPersistResource_0067C6C0
@@ -271,22 +271,22 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void vfn_0x2C(S67_0067C380 *key);                   // +0x2c
+	virtual void GetKey(S67_0067C380 *key);                   // +0x2c
 	char pad_0x04[0x18];
+};
+class cSCResExemplarCohort_0067C6C0 : public cGZPersistResource_0067C6C0, public cSCPropertyHolder_0067C6C0
+{
+public:
+	virtual bool RemoveProperty(uint32_t id, bool notify);
 };
 class cSCResExemplar_0067C6C0 : public cGZPersistResource_0067C6C0, public cSCPropertyHolder_0067C6C0
 {
 public:
 	virtual bool RemoveProperty(uint32_t id, bool notify);
 };
-class cSCCohort_0067C6C0 : public cGZPersistResource_0067C6C0, public cSCPropertyHolder_0067C6C0
-{
-public:
-	virtual bool RemoveProperty(uint32_t id, bool notify);
-};
 #pragma code_seg(".text$0067C6C0")
 // Removes a property. If the cohort has one with the same id, its property takes the place of the removed one.
-bool cSCResExemplar_0067C6C0::RemoveProperty(uint32_t id, bool notify)
+bool cSCResExemplarCohort_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 {
 	if (cSCPropertyHolder_0067C6C0::RemoveProperty(id, notify))
 	{
@@ -294,8 +294,8 @@ bool cSCResExemplar_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 		std::vector<tPropertyEntry_0067C6C0>::iterator entry = std::lower_bound(properties.begin(), last, tPropertyKey_0067C6C0(id), tPropertyLess_0067C6C0());
 		if (entry != last && entry->id == id)
 		{
-			if (cohort && cohort->GetCohort()->HasProperty(id))
-				entry->SetProperty(cohort->GetCohort()->GetProperty(id));
+			if (cohort && cohort->AsISCPropertyHolder()->HasProperty(id))
+				entry->SetProperty(cohort->AsISCPropertyHolder()->GetProperty(id));
 			else
 				properties.erase(entry);
 		}
@@ -305,7 +305,7 @@ bool cSCResExemplar_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 			key.m0 = 0;
 			key.m4 = 0;
 			key.m8 = 0;
-			vfn_0x2C(&key);
+			GetKey(&key);
 			FUN_0067c380_0067C380(0x853d11f1, &key, (int)this);
 		}
 		return true;
@@ -314,7 +314,7 @@ bool cSCResExemplar_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 }
 #pragma code_seg()
 #pragma code_seg(".text$0067C8C0")
-bool cSCCohort_0067C6C0::RemoveProperty(uint32_t id, bool notify)
+bool cSCResExemplar_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 {
 	if (cSCPropertyHolder_0067C6C0::RemoveProperty(id, notify))
 	{
@@ -322,8 +322,8 @@ bool cSCCohort_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 		std::vector<tPropertyEntry_0067C6C0>::iterator entry = std::lower_bound(properties.begin(), last, tPropertyKey_0067C6C0(id), tPropertyLess_0067C6C0());
 		if (entry != last && entry->id == id)
 		{
-			if (cohort && cohort->GetCohort()->HasProperty(id))
-				entry->SetProperty(cohort->GetCohort()->GetProperty(id));
+			if (cohort && cohort->AsISCPropertyHolder()->HasProperty(id))
+				entry->SetProperty(cohort->AsISCPropertyHolder()->GetProperty(id));
 			else
 				properties.erase(entry);
 		}
@@ -333,7 +333,7 @@ bool cSCCohort_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 			key.m0 = 0;
 			key.m4 = 0;
 			key.m8 = 0;
-			vfn_0x2C(&key);
+			GetKey(&key);
 			FUN_0067c380_0067C380(0xc53d10aa, &key, (int)this);
 		}
 		return true;
@@ -343,3 +343,180 @@ bool cSCCohort_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-vas: 0067C6C0 0067C8C0
+
+//@@block 0067C380
+#pragma code_seg()
+class cISCProperty_0067C7B0
+{
+public:
+	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
+	virtual uint32_t GetPropertyID() = 0;                          // +0x0c
+};
+class cISCPropertyHolder_0067C7B0
+{
+public:
+	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
+	virtual bool HasProperty(uint32_t id) = 0;                     // +0x0c
+	virtual void vfn_0x10() = 0;
+	virtual void vfn_0x14() = 0;
+	virtual void vfn_0x18() = 0;
+	virtual void vfn_0x1c() = 0;
+	virtual void vfn_0x20() = 0;
+	virtual cISCProperty_0067C7B0 *GetProperty(uint32_t id) = 0;            // +0x24
+};
+class cISCResExemplar_0067C7B0
+{
+public:
+	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
+	virtual void vfn_0x0c() = 0;
+	virtual void vfn_0x10() = 0;
+	virtual void vfn_0x14() = 0;
+	virtual void vfn_0x18() = 0;
+	virtual void vfn_0x1c() = 0;
+	virtual void vfn_0x20() = 0;
+	virtual void vfn_0x24() = 0;
+	virtual void vfn_0x28() = 0;
+	virtual void GetKey(S67_0067C380 *key) = 0;                   // +0x2c
+};
+class cISCResExemplarCohort_0067C7B0
+{
+public:
+	virtual bool QueryInterface(uint32_t iid, void **outInterface) = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
+	virtual void vfn_0x0c() = 0;
+	virtual void vfn_0x10() = 0;
+	virtual void vfn_0x14() = 0;
+	virtual void vfn_0x18() = 0;
+	virtual void vfn_0x1c() = 0;
+	virtual void vfn_0x20() = 0;
+	virtual cISCPropertyHolder_0067C7B0 *AsISCPropertyHolder() = 0;          // +0x24
+	virtual void vfn_0x28() = 0;
+	virtual void GetKey(S67_0067C380 *key) = 0;                    // +0x2c
+};
+// smart pointer with a copy constructor and an assignment that tests for itself
+class cPropertyRef_0067C7B0
+{
+public:
+	cPropertyRef_0067C7B0() : object(0) {}
+	cPropertyRef_0067C7B0(const cPropertyRef_0067C7B0 &other) : object(other.object)
+	{
+		if (object)
+			object->AddRef();
+	}
+	~cPropertyRef_0067C7B0()
+	{
+		if (object)
+			object->Release();
+	}
+	cPropertyRef_0067C7B0 &operator=(cISCProperty_0067C7B0 *property)
+	{
+		cISCProperty_0067C7B0 *old = object;
+		if (property != old)
+		{
+			if (property)
+				property->AddRef();
+			object = property;
+			if (old)
+				old->Release();
+		}
+		return *this;
+	}
+	cPropertyRef_0067C7B0 &operator=(const cPropertyRef_0067C7B0 &other)
+	{
+		if (&other != this)
+			*this = other.object;
+		return *this;
+	}
+
+	cISCProperty_0067C7B0 *object;
+};
+struct tPropertyEntry_0067C7B0
+{
+	uint32_t id;
+	cPropertyRef_0067C7B0 property;
+};
+class cSCPropertyHolder_0067C7B0
+{
+public:
+	virtual void RemoveAllProperties(bool notify);                 // 0x005FF3C0
+
+	char pad_0x04[4];
+	std::vector<tPropertyEntry_0067C7B0> ownProperties;                     // +0x08
+	cISCResExemplarCohort_0067C7B0 *cohort;                                 // +0x14
+	std::vector<tPropertyEntry_0067C7B0> properties;                        // +0x18
+};
+class cGZPersistResource_0067C7B0 { public: virtual void vfn_0x00(); char pad_0x04[0x14]; };   // vtable 0x00AD8BEC, not used here
+class cSCResExemplarCohort_0067C7B0 : public cISCResExemplarCohort_0067C7B0, public cGZPersistResource_0067C7B0, public cSCPropertyHolder_0067C7B0   // property holder at +0x1c
+{
+public:
+	virtual void RemoveAllProperties(bool notify);
+};
+// A property that the cohort has too gets the cohort's value, every other one is removed.
+// The loop goes on with a second iterator, "entry = next" in the for header as in the matched 0x006D2A20 (not exact without it) and
+// "next = erase(entry)" as in the matched 0x0050F2C0. With ++entry in the first arm cl keeps entry + 8 as a second loop variable,
+// which the original does not have.
+#pragma code_seg(".text$0067C7B0")
+void cSCResExemplarCohort_0067C7B0::RemoveAllProperties(bool notify)
+{
+	bool changed = !ownProperties.empty();
+	cSCPropertyHolder_0067C7B0::RemoveAllProperties(notify);
+	for (std::vector<tPropertyEntry_0067C7B0>::iterator entry = properties.begin(), next; entry != properties.end(); entry = next)
+	{
+		if (cohort && cohort->AsISCPropertyHolder()->HasProperty(entry->id))
+		{
+			entry->property = cohort->AsISCPropertyHolder()->GetProperty(entry->id);
+			next = entry + 1;
+		}
+		else
+			next = properties.erase(entry);
+	}
+	if (changed && notify)
+	{
+		S67_0067C380 key;     // type, group, instance
+		key.m0 = 0;
+		key.m4 = 0;
+		key.m8 = 0;
+		GetKey(&key);
+		FUN_0067c380_0067C380(0x853d11f1, &key, reinterpret_cast<int>(this));
+	}
+}
+#pragma code_seg()
+class cSCResExemplar_0067C7B0 : public cISCResExemplar_0067C7B0, public cGZPersistResource_0067C7B0, public cSCPropertyHolder_0067C7B0   // property holder at +0x1c
+{
+public:
+	virtual void RemoveAllProperties(bool notify);
+};
+#pragma code_seg(".text$0067C9B0")
+void cSCResExemplar_0067C7B0::RemoveAllProperties(bool notify)
+{
+	bool changed = !ownProperties.empty();
+	cSCPropertyHolder_0067C7B0::RemoveAllProperties(notify);
+	for (std::vector<tPropertyEntry_0067C7B0>::iterator entry = properties.begin(), next; entry != properties.end(); entry = next)
+	{
+		if (cohort && cohort->AsISCPropertyHolder()->HasProperty(entry->id))
+		{
+			entry->property = cohort->AsISCPropertyHolder()->GetProperty(entry->id);
+			next = entry + 1;
+		}
+		else
+			next = properties.erase(entry);
+	}
+	if (changed && notify)
+	{
+		S67_0067C380 key;     // type, group, instance
+		key.m0 = 0;
+		key.m4 = 0;
+		key.m8 = 0;
+		GetKey(&key);
+		FUN_0067c380_0067C380(0xc53d10aa, &key, reinterpret_cast<int>(this));
+	}
+}
+#pragma code_seg()
+// merge-vas: 0067C7B0 0067C9B0

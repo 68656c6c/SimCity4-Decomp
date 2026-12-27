@@ -1,0 +1,292 @@
+// cSC4TrafficSimulator_0071E2F0::DoLotDeactivated: takes a transit lot out of the simulator, the reverse of the matched 0x00723AF0: its entry in the lot map,
+// its junction, its budget items, its connections per side and its ferry route.
+#include <hash_map>
+#include <list>
+#include <map>
+#include <vector>
+typedef unsigned int uint32_t;
+typedef unsigned short uint16_t;
+typedef unsigned char uint8_t;
+
+void *RZSTLAlloc_0071E2F0(unsigned size);                    // 0x0090CF54
+void RZSTLFree_0071E2F0(void *p);                            // 0x0090CF63
+template <class T> struct RZSTLAllocator_0071E2F0
+{
+	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
+	typedef T &reference; typedef const T &const_reference;
+	typedef unsigned size_type; typedef int difference_type;
+	template <class U> struct rebind { typedef RZSTLAllocator_0071E2F0<U> other; };
+	RZSTLAllocator_0071E2F0() {}
+	template <class U> RZSTLAllocator_0071E2F0(const RZSTLAllocator_0071E2F0<U> &) {}
+	T *allocate(size_type n, const void * = 0) { return n ? (T *)RZSTLAlloc_0071E2F0(n * sizeof(T)) : 0; }
+	void deallocate(T *p, size_type) { if (p) RZSTLFree_0071E2F0(p); }
+	size_type max_size() const { return size_type(-1) / sizeof(T); }
+	void construct(T *p, const T &v) { new (p) T(v); }
+	void destroy(T *p) { p->~T(); }
+};
+struct SX006D6880_006D6880_0071E2F0 { char value[1]; };      // one path step, element of 0x00461210
+typedef SX006D6880_006D6880_0071E2F0 tPathStep_0071E2F0;
+namespace _STL
+{
+template <> struct __type_traits<tPathStep_0071E2F0>
+{
+	typedef __true_type has_trivial_default_constructor;
+	typedef __true_type has_trivial_copy_constructor;
+	typedef __true_type has_trivial_assignment_operator;
+	typedef __true_type has_trivial_destructor;
+	typedef __true_type is_POD_type;
+};
+}
+typedef std::vector<tPathStep_0071E2F0, RZSTLAllocator_0071E2F0<tPathStep_0071E2F0> > tPath_0071E2F0;
+namespace _STL
+{
+template <> tPath_0071E2F0 &tPath_0071E2F0::operator=(const tPath_0071E2F0 &);   // 0x00461210
+}
+
+struct cRouteLink_0071E2F0                                   // 0x20 bytes: the way to another terminal
+{
+	uint16_t terminal;                              // first cell of the other route
+	char pad_0x02[0x0c - 2];
+	tPath_0071E2F0 path;                                     // +0x0c
+	uint16_t cars;                                  // +0x18
+	char pad_0x1a[2];
+	uint16_t travellers;                            // +0x1c
+	char pad_0x1e[2];
+};
+struct cRoutePath_0071E2F0                                   // 0x2c bytes: the way to a cell at the city border
+{
+	short exitX, exitZ;
+	char pad_0x04[0x0c - 4];
+	tPath_0071E2F0 pathOut;                                  // +0x0c
+	tPath_0071E2F0 pathBack;                                 // +0x18
+	uint16_t cars;                                  // +0x24
+	char pad_0x26[2];
+	uint16_t travellers;                            // +0x28
+	char pad_0x2a[2];
+};
+struct cRoute_0071E2F0                                       // 0x20 bytes, same class as in 0x00723620
+{
+	uint8_t firstX, firstZ;
+	uint8_t secondX, secondZ;
+	uint8_t waterX, waterZ;
+	uint32_t type;                                  // +0x08
+	uint16_t capacity;
+	std::list<cRouteLink_0071E2F0> links;                    // +0x10
+	std::list<cRoutePath_0071E2F0> paths;                    // +0x14
+	uint16_t field_0x18, field_0x1a;
+	uint8_t lotX, lotZ;                             // +0x1c
+	bool field_0x1e;
+};
+typedef std::list<cRoute_0071E2F0> RouteList_0071E2F0;
+typedef std::hash_map<uint16_t, RouteList_0071E2F0::iterator> RouteCellMap_0071E2F0;
+
+
+struct cCellRect_0071E2F0
+{
+	int left, top, right, bottom;
+	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
+};
+class cISCPropertyHolder_0071E2F0;
+bool GetPropertyValue_0071E2F0(cISCPropertyHolder_0071E2F0 *holder, uint32_t id, uint32_t &value);   // 0x005FD480
+class cISC4Lot_0071E2F0
+{
+public:
+	virtual void vfn_0x00_0071E2F0(); virtual void vfn_0x04_0071E2F0(); virtual void vfn_0x08_0071E2F0();
+	virtual cISCPropertyHolder_0071E2F0 *AsPropertyHolder();                // +0x0c
+	virtual void vfn_0x10_0071E2F0(); virtual void vfn_0x14_0071E2F0(); virtual void vfn_0x18_0071E2F0(); virtual void vfn_0x1c_0071E2F0(); virtual void vfn_0x20_0071E2F0();
+	virtual void vfn_0x24_0071E2F0(); virtual void vfn_0x28_0071E2F0(); virtual void vfn_0x2c_0071E2F0(); virtual void vfn_0x30_0071E2F0(); virtual void vfn_0x34_0071E2F0();
+	virtual void GetBoundingRect(cCellRect_0071E2F0 &cells);               // +0x38
+	virtual void vfn_0x3c_0071E2F0(); virtual void vfn_0x40_0071E2F0(); virtual void vfn_0x44_0071E2F0(); virtual void vfn_0x48_0071E2F0(); virtual void vfn_0x4c_0071E2F0();
+	virtual void vfn_0x50_0071E2F0();
+	virtual void GetLocation(int &x, int &z);                          // +0x54
+};
+template <class T> class cSimGrid_0071E2F0
+{
+public:
+	virtual void vfn_0x00_0071E2F0(); virtual void vfn_0x04_0071E2F0(); virtual void vfn_0x08_0071E2F0(); virtual void vfn_0x0c_0071E2F0(); virtual void vfn_0x10_0071E2F0();
+	virtual void vfn_0x14_0071E2F0(); virtual void vfn_0x18_0071E2F0(); virtual void vfn_0x1c_0071E2F0(); virtual void vfn_0x20_0071E2F0(); virtual void vfn_0x24_0071E2F0();
+	virtual void vfn_0x28_0071E2F0(); virtual void vfn_0x2c_0071E2F0(); virtual void vfn_0x30_0071E2F0(); virtual void vfn_0x34_0071E2F0(); virtual void vfn_0x38_0071E2F0();
+	virtual void vfn_0x3c_0071E2F0(); virtual void vfn_0x40_0071E2F0(); virtual void vfn_0x44_0071E2F0(); virtual void vfn_0x48_0071E2F0(); virtual void vfn_0x4c_0071E2F0();
+	virtual void vfn_0x50_0071E2F0(); virtual void vfn_0x54_0071E2F0(); virtual void vfn_0x58_0071E2F0(); virtual void vfn_0x5c_0071E2F0();
+	virtual std::vector<std::vector<T> > &GetData();               // +0x60
+};
+struct tBudgetItem_0071E2F0                                                     // 0x20 bytes
+{
+	tBudgetItem_0071E2F0() : field_0x1c_0071E2F0(0) {}
+	int field_0x00, field_0x04, field_0x08, field_0x0c;
+	__int64 amount;                                                // +0x10
+	uint32_t id;                                                   // +0x18
+	int field_0x1c_0071E2F0;
+};
+class cISC4BudgetSimulator_0071E2F0                                                 // the global at 0xB43D64
+{
+public:
+	virtual void vfn_0x00_0071E2F0(); virtual void vfn_0x04_0071E2F0(); virtual void vfn_0x08_0071E2F0(); virtual void vfn_0x0c_0071E2F0(); virtual void vfn_0x10_0071E2F0();
+	virtual void vfn_0x14_0071E2F0(); virtual void vfn_0x18_0071E2F0(); virtual void vfn_0x1c_0071E2F0(); virtual void vfn_0x20_0071E2F0(); virtual void vfn_0x24_0071E2F0();
+	virtual void vfn_0x28_0071E2F0(); virtual void vfn_0x2c_0071E2F0(); virtual void vfn_0x30_0071E2F0(); virtual void vfn_0x34_0071E2F0(); virtual void vfn_0x38_0071E2F0();
+	virtual void vfn_0x3c_0071E2F0(); virtual void vfn_0x40_0071E2F0(); virtual void vfn_0x44_0071E2F0(); virtual void vfn_0x48_0071E2F0(); virtual void vfn_0x4c_0071E2F0();
+	virtual void vfn_0x50_0071E2F0(); virtual void vfn_0x54_0071E2F0(); virtual void vfn_0x58_0071E2F0(); virtual void vfn_0x5c_0071E2F0(); virtual void vfn_0x60_0071E2F0();
+	virtual void vfn_0x64_0071E2F0(); virtual void vfn_0x68_0071E2F0(); virtual void vfn_0x6c_0071E2F0(); virtual void vfn_0x70_0071E2F0(); virtual void vfn_0x74_0071E2F0();
+	virtual void vfn_0x78_0071E2F0(); virtual void vfn_0x7c_0071E2F0(); virtual void vfn_0x80_0071E2F0(); virtual void vfn_0x84_0071E2F0(); virtual void vfn_0x88_0071E2F0();
+	virtual void vfn_0x8c_0071E2F0(); virtual void vfn_0x90_0071E2F0(); virtual void vfn_0x94_0071E2F0(); virtual void vfn_0x98_0071E2F0(); virtual void vfn_0x9c_0071E2F0();
+	virtual void vfn_0xa0_0071E2F0(); virtual void vfn_0xa4_0071E2F0(); virtual void vfn_0xa8_0071E2F0(); virtual void vfn_0xac_0071E2F0(); virtual void vfn_0xb0_0071E2F0();
+	virtual void vfn_0xb4_0071E2F0(); virtual void vfn_0xb8_0071E2F0(); virtual void vfn_0xbc_0071E2F0(); virtual void vfn_0xc0_0071E2F0(); virtual void vfn_0xc4_0071E2F0();
+	virtual void vfn_0xc8_0071E2F0();
+	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_0071E2F0 *holder, uint32_t type, tBudgetItem_0071E2F0 &item);   // +0xcc
+	virtual void vfn_0xd0_0071E2F0(); virtual void vfn_0xd4_0071E2F0(); virtual void vfn_0xd8_0071E2F0(); virtual void vfn_0xdc_0071E2F0();
+	virtual void RemoveBudgetItemFromBudget(cISCPropertyHolder_0071E2F0 *holder, uint32_t id);                     // +0xe0
+};
+extern cISC4BudgetSimulator_0071E2F0 *DAT_00b43d64_0071E2F0;
+
+class cISC4Occupant_0071E2F0
+{
+public:
+	virtual void vfn_0x00_0071E2F0();
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();                                    // +0x08
+};
+struct tSwitchRule_0071E2F0 { uint8_t kind; uint8_t edges[5]; uint16_t from, to; };
+struct tTransitSwitch_0071E2F0                                                  // 0x34 bytes, value of the map of 0x007188A0, as in 0x00723AF0
+{
+	cISC4Occupant_0071E2F0 *building;
+	char pad_0x04[0x1c - 4];
+	std::vector<tSwitchRule_0071E2F0> rules;                                // +0x1c
+	char pad_0x28[0x34 - 0x28];
+};
+typedef std::hash_map<uint32_t, tTransitSwitch_0071E2F0> JunctionMap_0071E2F0;
+struct tCellPosition_0071E2F0
+{
+	uint8_t x, z;
+};
+typedef std::multimap<uint32_t, tCellPosition_0071E2F0> LotCellMap_0071E2F0;
+
+class cSC4TrafficSimulator_0071E2F0
+{
+public:
+	void DoLotDeactivated(cISC4Lot_0071E2F0 *lot);
+	void DoConnectionsChanged_0071E2F0(int left, int top, int right, int bottom);   // 0x0071A860
+private:
+	char pad_0x000[0x4c];
+	std::vector<std::vector<uint8_t> > connectionMap;  // +0x04c, with a border of one cell
+	char pad_0x058[0xdc - 0x58];
+	RouteCellMap_0071E2F0 mRoutesByFirstCell;                // +0x0dc
+	RouteCellMap_0071E2F0 mRoutesBySecondCell;               // +0x0f0
+	RouteList_0071E2F0 mRoutes;                              // +0x104
+	char pad_0x108[4];
+	RouteList_0071E2F0::iterator mCurrentRoute;              // +0x10c, valid in state 0x13
+	RouteList_0071E2F0::iterator mLastRoute;                 // +0x110
+	char pad_0x114[0x128 - 0x114];
+	int mRouteCounts[3];                            // +0x128, by route type
+	char pad_0x134[0x1a0 - 0x134];
+	LotCellMap_0071E2F0 mLotCells;                           // +0x1a0, by lot index
+	char pad_0x1ac[0x1b0 - 0x1a0 - sizeof(LotCellMap_0071E2F0)];
+	int connectionCounts[4];                        // +0x1b0
+	char pad_0x1c0[0x700 - 0x1c0];
+	cSimGrid_0071E2F0<uint8_t> *switchMasks;             // +0x700
+	cSimGrid_0071E2F0<uint32_t> *switchIds;              // +0x704, junction id per cell
+	char pad_0x708[4];
+	JunctionMap_0071E2F0 switches;                         // +0x70c
+	char pad_0x720[0x778 - 0x720];
+	__int64 mMonthlyCost;                           // +0x778
+	char pad_0x780[0x814 - 0x780];
+	int mState;                                     // +0x814
+};
+
+#pragma code_seg(".text$0071E2F0")
+void cSC4TrafficSimulator_0071E2F0::DoLotDeactivated(cISC4Lot_0071E2F0 *lot)
+{
+	if (!lot)
+		return;
+	uint32_t lotIndex;
+	if (GetPropertyValue_0071E2F0(lot->AsPropertyHolder(), 0x691c863c, lotIndex))
+	{
+		int x, z;
+		lot->GetLocation(x, z);
+		for (LotCellMap_0071E2F0::iterator it = mLotCells.lower_bound(lotIndex), end = mLotCells.end(); it != end && it->first == lotIndex; ++it)
+		{
+			if (it->second.x == x && it->second.z == z)
+			{
+				mLotCells.erase(it);
+				break;
+			}
+		}
+	}
+	cCellRect_0071E2F0 cells;
+	lot->GetBoundingRect(cells);
+	std::vector<std::vector<uint32_t> > &junctionIds = switchIds->GetData();
+	uint32_t junctionId = junctionIds[cells.left][cells.top];   // read once, before the table (0x0071E3CF)
+	JunctionMap_0071E2F0::iterator junction = switches.find(junctionId);
+	if (junction != switches.end())
+	{
+		std::vector<std::vector<uint8_t> > &junctionMasks = switchMasks->GetData();
+		junction->second.building->Release();
+		switches.erase(junction);
+		for (int x = cells.left; x <= cells.right; x++)
+		{
+			for (int z = cells.top; z <= cells.bottom; z++)
+			{
+				junctionIds[x][z] = 0;
+				junctionMasks[x][z] = 0;
+			}
+		}
+		DoConnectionsChanged_0071E2F0(cells.left - 1, cells.top - 1, cells.right + 1, cells.bottom + 1);
+	}
+	cISC4BudgetSimulator_0071E2F0 *budget = DAT_00b43d64_0071E2F0;
+	tBudgetItem_0071E2F0 item;
+	if (budget->GetBudgetItemForPurpose(lot->AsPropertyHolder(), 0xca550301, item))
+	{
+		budget->RemoveBudgetItemFromBudget(lot->AsPropertyHolder(), item.id);
+		mMonthlyCost -= item.amount;
+	}
+	if (budget->GetBudgetItemForPurpose(lot->AsPropertyHolder(), 0x0c3bf549, item))
+		budget->RemoveBudgetItemFromBudget(lot->AsPropertyHolder(), item.id);
+	if (mState != 10)
+	{
+		for (int i = 0; i < 4; i++)
+		{
+			if (connectionMap[cells.left + 1][cells.top + 1] & (1 << i))
+				connectionCounts[i]--;
+		}
+	}
+	int cellX, cellZ;
+	lot->GetLocation(cellX, cellZ);                 // the result is not read
+	for (RouteList_0071E2F0::iterator route = mRoutes.begin(); route != mRoutes.end(); ++route)
+	{
+		if (cells.Contains(route->lotX, route->lotZ))
+		{
+			cRoute_0071E2F0 &ended = *route;         // one reference, as for the added route in the matched 0x00723620
+			mRouteCounts[ended.type]--;
+			if (mRouteCounts[ended.type] < 0)
+				mRouteCounts[ended.type] = 0;
+			uint16_t firstCell = (ended.firstX << 8) | ended.firstZ;
+			for (std::list<cRouteLink_0071E2F0>::iterator link = ended.links.begin(), lastLink = ended.links.end(); link != lastLink; ++link)
+			{
+				cRoute_0071E2F0 &other = *mRoutesByFirstCell[link->terminal];
+				for (std::list<cRouteLink_0071E2F0>::iterator back = other.links.begin(), lastBack = other.links.end(); back != lastBack; )
+				{
+					if (back->terminal == firstCell)
+						back = other.links.erase(back);
+					else
+						++back;
+				}
+			}
+			if (mState == 0x13)
+			{
+				if (mCurrentRoute == route)
+					++mCurrentRoute;
+				if (mLastRoute == route)
+					++mLastRoute;
+			}
+			mRoutesByFirstCell.erase(firstCell);
+			uint16_t secondCell = (ended.secondX << 8) | ended.secondZ;
+			mRoutesBySecondCell.erase(secondCell);
+			mRoutes.erase(route);
+			break;
+		}
+	}
+	for (int x = cells.left; x <= cells.right; x++)
+		for (int z = cells.top; z <= cells.bottom; z++)
+			connectionMap[x + 1][z + 1] = 0;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,57 +1,193 @@
-// cell filter of the class at 0x4DA880, called five times from 0x4DAA77..0x4DAC1F for the neighbours of a cell
-#include <algorithm>
+// cSC4ViewInputControlZone_004DA880, flood fill: the cells of one kind that touch the start cell.
+// Zone type 0 is the dezone tool: it takes zoned cells, every other tool takes unzoned ones.
 #include <list>
+#include <algorithm>
 #include <stdlib.h>
-#pragma intrinsic(abs)
 
-struct K4DA_004DA880 { int a; int b; };   // cell x, z; name as in the integrated std::find of 0x4DA680
-inline bool operator==(const K4DA_004DA880 &x, const K4DA_004DA880 &y) { return x.a == y.a && x.b == y.b; }
-
-struct cIZoneManager_004DA880 {
-    virtual void vfn_0x00_004DA880(); virtual void vfn_0x04_004DA880(); virtual void vfn_0x08_004DA880(); virtual void vfn_0x0c_004DA880();
-    virtual void vfn_0x10_004DA880(); virtual void vfn_0x14_004DA880(); virtual void vfn_0x18_004DA880(); virtual void vfn_0x1c_004DA880();
-    virtual void vfn_0x20_004DA880(); virtual void vfn_0x24_004DA880(); virtual void vfn_0x28_004DA880(); virtual void vfn_0x2c_004DA880();
-    virtual int GetZoneType(int x, int z);
-};
-struct cIZoneDeveloper_004DA880 {
-    virtual void vfn_0x00_004DA880(); virtual void vfn_0x04_004DA880(); virtual void vfn_0x08_004DA880(); virtual void vfn_0x0c_004DA880();
-    virtual void vfn_0x10_004DA880(); virtual void vfn_0x14_004DA880(); virtual void vfn_0x18_004DA880(); virtual void vfn_0x1c_004DA880();
-    virtual void vfn_0x20_004DA880(); virtual void vfn_0x24_004DA880(); virtual void vfn_0x28_004DA880(); virtual void vfn_0x2c_004DA880();
-    virtual void vfn_0x30_004DA880(); virtual void vfn_0x34_004DA880(); virtual void vfn_0x38_004DA880(); virtual void vfn_0x3c_004DA880();
-    virtual void vfn_0x40_004DA880(); virtual void vfn_0x44_004DA880(); virtual void vfn_0x48_004DA880(); virtual void vfn_0x4c_004DA880();
-    virtual int TestArea(int x, int z, int width, int depth, int arg4, int arg5, int arg6);
-};
-struct cZoneFill_004DA880 {
-    char pad_0x0[0x30];
-    cIZoneManager_004DA880 *zoneManager;
-    cIZoneDeveloper_004DA880 *zoneDeveloper;
-    int field_0x38;
-    int zoneType;                    // +0x3c, 0 = remove zones
-    bool IsCellWanted(const K4DA_004DA880 &cell, const K4DA_004DA880 &center, int radius, const std::list<K4DA_004DA880> &visited);
-};
-
-#pragma code_seg(".text$004DA880")
-bool cZoneFill_004DA880::IsCellWanted(const K4DA_004DA880 &cell, const K4DA_004DA880 &center, int radius, const std::list<K4DA_004DA880> &visited)
+struct tCell_004DA880
 {
-    bool wanted = false;
-    int cellZone = zoneManager->GetZoneType(cell.a, cell.b);
-    if (zoneType == 0)
-    {
-        if (cellZone != 0 && cellZone != 15 && cellZone != 11 && cellZone != 12)
-        {
-            if (std::find(visited.begin(), visited.end(), cell) == visited.end()
-                && abs(center.a - cell.a) < radius && abs(center.b - cell.b) < radius)
-                wanted = true;
-        }
-    }
-    else if (cellZone == 0)
-    {
-        if (std::find(visited.begin(), visited.end(), cell) == visited.end()
-            && abs(center.a - cell.a) < radius && abs(center.b - cell.b) < radius
-            && zoneDeveloper->TestArea(cell.a, cell.b, 1, 1, 1, 0, 0) == 8)
-            wanted = true;
-    }
-    return wanted;
+	int x, z;
+	tCell_004DA880(int cellX, int cellZ) : x(cellX), z(cellZ) {}
+	bool operator==(const tCell_004DA880 &other) const { return x == other.x && z == other.z; }
+};
+typedef std::list<tCell_004DA880> tCellList_004DA880;
+
+struct tCellRect_004DA880
+{
+	int left, top, right, bottom;
+	tCellRect_004DA880(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
+	int Width() const { return right - left + 1; }
+	int Height() const { return bottom - top + 1; }
+};
+
+// One bit per cell, a column of 32-bit words for each x.
+class cRZCellMapBool_004DA880
+{
+public:
+	cRZCellMapBool_004DA880(unsigned int width, unsigned int height, const bool &fill);   // 0x4422A0
+	virtual ~cRZCellMapBool_004DA880();
+	void SetValue(unsigned int x, unsigned int z, const bool &value)
+	{
+		unsigned int index = z >> 5;
+		if (value)
+			mColumns[x][index] |= 1 << (z & 31);
+		else
+			mColumns[x][index] &= ~(1 << (z & 31));
+	}
+
+	unsigned int mWidth, mHeight, mWordsPerColumn;
+	unsigned int **mColumns;                          // +0x10
+};
+class cSC4CellRegion_004DA880
+{
+public:
+	cSC4CellRegion_004DA880(const tCellRect_004DA880 &bounds, bool fill) : mBounds_004DA880(bounds), mCells_004DA880(bounds.Width(), bounds.Height(), fill) {}
+	void SetCell(int x, int z, bool value)
+	{
+		unsigned int column = x - mBounds_004DA880.left, row = z - mBounds_004DA880.top;
+		mCells_004DA880.SetValue(column, row, value);
+	}
+
+	tCellRect_004DA880 mBounds_004DA880;
+	cRZCellMapBool_004DA880 mCells_004DA880;                            // +0x10
+};
+
+struct cISC4City_004DA880
+{
+	virtual void vfn_0x00_004DA880(); virtual void vfn_0x04_004DA880(); virtual void vfn_0x08_004DA880(); virtual void vfn_0x0c_004DA880(); virtual void vfn_0x10_004DA880();
+	virtual void vfn_0x14_004DA880(); virtual void vfn_0x18_004DA880(); virtual void vfn_0x1c_004DA880(); virtual void vfn_0x20_004DA880(); virtual void vfn_0x24_004DA880();
+	virtual void vfn_0x28_004DA880(); virtual void vfn_0x2c_004DA880(); virtual void vfn_0x30_004DA880(); virtual void vfn_0x34_004DA880(); virtual void vfn_0x38_004DA880();
+	virtual void vfn_0x3c_004DA880(); virtual void vfn_0x40_004DA880(); virtual void vfn_0x44_004DA880(); virtual void vfn_0x48_004DA880(); virtual void vfn_0x4c_004DA880();
+	virtual void vfn_0x50(); virtual void vfn_0x54_004DA880(); virtual void vfn_0x58_004DA880(); virtual void vfn_0x5c_004DA880(); virtual void vfn_0x60_004DA880();
+	virtual void vfn_0x64_004DA880(); virtual void vfn_0x68_004DA880(); virtual void vfn_0x6c_004DA880(); virtual void vfn_0x70_004DA880(); virtual void vfn_0x74_004DA880();
+	virtual void vfn_0x78_004DA880(); virtual void vfn_0x7c_004DA880(); virtual void vfn_0x80_004DA880(); virtual void vfn_0x84_004DA880(); virtual void vfn_0x88_004DA880();
+	virtual void vfn_0x8c_004DA880(); virtual void vfn_0x90_004DA880(); virtual void vfn_0x94_004DA880(); virtual void vfn_0x98_004DA880(); virtual void vfn_0x9c_004DA880();
+	virtual void vfn_0xa0_004DA880(); virtual void vfn_0xa4_004DA880(); virtual void vfn_0xa8_004DA880(); virtual void vfn_0xac_004DA880(); virtual void vfn_0xb0_004DA880();
+	virtual void vfn_0xb4_004DA880(); virtual void vfn_0xb8_004DA880(); virtual void vfn_0xbc_004DA880(); virtual void vfn_0xc0_004DA880(); virtual void vfn_0xc4_004DA880();
+	virtual void vfn_0xc8_004DA880(); virtual void vfn_0xcc_004DA880(); virtual void vfn_0xd0_004DA880(); virtual void vfn_0xd4_004DA880(); virtual void vfn_0xd8_004DA880();
+	virtual void vfn_0xdc_004DA880(); virtual void vfn_0xe0_004DA880(); virtual void vfn_0xe4_004DA880(); virtual void vfn_0xe8_004DA880(); virtual void vfn_0xec_004DA880();
+	virtual void vfn_0xf0_004DA880(); virtual void vfn_0xf4_004DA880(); virtual void vfn_0xf8_004DA880(); virtual void vfn_0xfc_004DA880(); virtual void vfn_0x100_004DA880();
+	virtual void vfn_0x104_004DA880(); virtual void vfn_0x108_004DA880(); virtual void vfn_0x10c_004DA880(); virtual void vfn_0x110_004DA880(); virtual void vfn_0x114_004DA880();
+	virtual void vfn_0x118_004DA880(); virtual void vfn_0x11c_004DA880(); virtual void vfn_0x120_004DA880(); virtual void vfn_0x124_004DA880(); virtual void vfn_0x128_004DA880();
+	virtual void vfn_0x12c_004DA880(); virtual void vfn_0x130_004DA880(); virtual void vfn_0x134_004DA880(); virtual void vfn_0x138_004DA880(); virtual void vfn_0x13c_004DA880();
+	virtual void vfn_0x140_004DA880(); virtual void vfn_0x144_004DA880(); virtual void vfn_0x148_004DA880(); virtual void vfn_0x14c_004DA880(); virtual void vfn_0x150_004DA880();
+	virtual void vfn_0x154_004DA880(); virtual void vfn_0x158_004DA880(); virtual void vfn_0x15c_004DA880(); virtual void vfn_0x160_004DA880(); virtual void vfn_0x164_004DA880();
+	virtual void vfn_0x168_004DA880(); virtual void vfn_0x16c_004DA880(); virtual void vfn_0x170_004DA880();
+	virtual int CellCountX();                      // +0x174
+	virtual int CellCountZ();                      // +0x178
+};
+extern cISC4City_004DA880 *gCity_004DA880;                        // 0xB43CEC
+
+struct cISC4ZoneManager_004DA880
+{
+	virtual void vfn_0x00_004DA880(); virtual void vfn_0x04_004DA880(); virtual void vfn_0x08_004DA880(); virtual void vfn_0x0c_004DA880(); virtual void vfn_0x10_004DA880();
+	virtual void vfn_0x14_004DA880(); virtual void vfn_0x18_004DA880(); virtual void vfn_0x1c_004DA880(); virtual void vfn_0x20_004DA880(); virtual void vfn_0x24_004DA880();
+	virtual void vfn_0x28_004DA880(); virtual void vfn_0x2c_004DA880();
+	virtual int GetZoneType(int x, int z);            // +0x30
+};
+struct cISC4LotManager_004DA880
+{
+	virtual void vfn_0x00_004DA880(); virtual void vfn_0x04_004DA880(); virtual void vfn_0x08_004DA880(); virtual void vfn_0x0c_004DA880(); virtual void vfn_0x10_004DA880();
+	virtual void vfn_0x14_004DA880(); virtual void vfn_0x18_004DA880(); virtual void vfn_0x1c_004DA880(); virtual void vfn_0x20_004DA880(); virtual void vfn_0x24_004DA880();
+	virtual void vfn_0x28_004DA880(); virtual void vfn_0x2c_004DA880(); virtual void vfn_0x30_004DA880(); virtual void vfn_0x34_004DA880(); virtual void vfn_0x38_004DA880();
+	virtual void vfn_0x3c_004DA880(); virtual void vfn_0x40_004DA880(); virtual void vfn_0x44_004DA880(); virtual void vfn_0x48_004DA880(); virtual void vfn_0x4c_004DA880();
+	virtual int vfn_0x50(int x, int z, int width, int depth, int a, int b, int c);   // +0x50
+};
+
+struct cSC4ViewInputControlZone_004DA880
+{
+	char pad_0x00[0x30];
+	cISC4ZoneManager_004DA880 *mZoneManager;                   // +0x30
+	cISC4LotManager_004DA880 *mLotManager;                     // +0x34
+	char pad_0x38[4];
+	int mZoneType;                                    // +0x3c
+	bool CanFillCell(const tCell_004DA880 &cell, const tCell_004DA880 &start, int maximumDistance, const tCellList_004DA880 &cells);
+	cSC4CellRegion_004DA880 *FloodFillRegion(tCell_004DA880 start);
+};
+
+// A cell can be filled when its zone suits the tool, it is not in the list yet and it is less than
+// maximumDistance cells from the start on both axes.
+#pragma code_seg(".text$004DA880")
+bool cSC4ViewInputControlZone_004DA880::CanFillCell(const tCell_004DA880 &cell, const tCell_004DA880 &start, int maximumDistance, const tCellList_004DA880 &cells)
+{
+	bool result = false;
+	int type = mZoneManager->GetZoneType(cell.x, cell.z);
+	if (mZoneType == 0)
+	{
+		if (type != 0 && type != 0xf && type != 0xb && type != 0xc)
+		{
+			if (std::find(cells.begin(), cells.end(), cell) == cells.end()
+				&& abs(start.x - cell.x) < maximumDistance && abs(start.z - cell.z) < maximumDistance)
+				result = true;
+		}
+	}
+	else if (type == 0)
+	{
+		if (std::find(cells.begin(), cells.end(), cell) == cells.end()
+			&& abs(start.x - cell.x) < maximumDistance && abs(start.z - cell.z) < maximumDistance
+			&& mLotManager->vfn_0x50(cell.x, cell.z, 1, 1, 1, 0, 0) == 8)
+			result = true;
+	}
+	return result;
+}
+#pragma code_seg()
+
+// Region of the cells connected with the start cell, or 0 when the start cell itself cannot be filled.
+// The caller owns the region.
+#pragma code_seg(".text$004DAA20")
+cSC4CellRegion_004DA880 *cSC4ViewInputControlZone_004DA880::FloodFillRegion(tCell_004DA880 start)
+{
+	cISC4City_004DA880 *city = gCity_004DA880;
+	int lastX = city->CellCountX() - 1;
+	int lastZ = city->CellCountZ() - 1;
+	tCellList_004DA880 cells;
+	if (CanFillCell(start, start, 8, cells))
+		cells.push_back(start);
+
+	tCellRect_004DA880 bounds(start.x, start.z, start.x, start.z);
+	for (tCellList_004DA880::iterator it = cells.begin(); it != cells.end(); ++it)
+	{
+		if ((*it).x < bounds.left)
+			bounds.left = (*it).x;
+		if ((*it).x > bounds.right)
+			bounds.right = (*it).x;
+		if ((*it).z < bounds.top)
+			bounds.top = (*it).z;
+		if ((*it).z > bounds.bottom)
+			bounds.bottom = (*it).z;
+		if ((*it).z > 0)
+		{
+			tCell_004DA880 next((*it).x, (*it).z - 1);
+			if (CanFillCell(next, start, 8, cells))
+				cells.push_back(next);
+		}
+		if ((*it).z < lastZ)
+		{
+			tCell_004DA880 next((*it).x, (*it).z + 1);
+			if (CanFillCell(next, start, 8, cells))
+				cells.push_back(next);
+		}
+		if ((*it).x > 0)
+		{
+			tCell_004DA880 next((*it).x - 1, (*it).z);
+			if (CanFillCell(next, start, 8, cells))
+				cells.push_back(next);
+		}
+		if ((*it).x < lastX)
+		{
+			tCell_004DA880 next((*it).x + 1, (*it).z);
+			if (CanFillCell(next, start, 8, cells))
+				cells.push_back(next);
+		}
+	}
+	if (!cells.empty())
+	{
+		cSC4CellRegion_004DA880 *region = new cSC4CellRegion_004DA880(bounds, false);
+		for (tCellList_004DA880::iterator it = cells.begin(); it != cells.end(); ++it)
+			region->SetCell((*it).x, (*it).z, true);
+		return region;
+	}
+	return 0;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

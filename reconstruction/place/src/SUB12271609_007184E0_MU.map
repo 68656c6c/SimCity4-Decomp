@@ -1,0 +1,11 @@
+# COMDATs of src/game/cSC4TrafficSimulator/SUB12271609_007184E0_MU.cpp placed at their original addresses (tools/check.py)
+R __real@4b400000
+R __real@3f000000
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R __real@447a0000
+R __real@0000000000000000
+R __real@3ff0000000000000
+R __real@3d800000
+N __real@3d800000 __real@3d800000$00A8E174
+N __real@447a0000 __real@447a0000$00A8FAF0
+N __real@4b400000 __real@4b400000$00AB32D8

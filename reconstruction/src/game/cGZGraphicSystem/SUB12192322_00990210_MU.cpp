@@ -8,7 +8,7 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include "gzcom.h"
 
-// (cIGZString.h, novtable: the original stores no interface vptr in the inline constructors)
+// codegen-only: cIGZString.h with novtable, as in the integrated 00990210; without it 00990210 has 10 and 009904D0 74 differing rows
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
 public:
@@ -100,7 +100,7 @@ class cIGZCOM : public cIGZUnknown
 public:
 	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);   // +0x0C
 	virtual void vfn_0x10_00990210();
-	virtual void AddLibraryPath(const cIGZString &path);                         // +0x14
+	virtual void AddLibrary(const cIGZString &path);                         // +0x14
 };
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
@@ -149,9 +149,9 @@ void CallbackDriverLoad_00990210(const cRZString &key, const cRZString &value, t
 		RZGetServiceE0203660String04_00990210(appDir);
 		path = appDir + dllName_00990210;
 		if (RZFileExists_00990210(path))
-			GZCOM()->AddLibraryPath(path);
+			GZCOM()->AddLibrary(path);
 		else if (RZFileExists_00990210(dllName_00990210))
-			GZCOM()->AddLibraryPath(dllName_00990210);
+			GZCOM()->AddLibrary(dllName_00990210);
 	}
 	if (drivers)
 	{
@@ -170,4 +170,139 @@ void CallbackDriverLoad_00990210(const cRZString &key, const cRZString &value, t
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5
+
+typedef void (*tIniEntryCallback)(const cRZString &key, const cRZString &value, void *context);
+
+class cIGZFile;
+class cRZIniFileSections
+{
+public:
+	~cRZIniFileSections();   // 0x00662B30
+	void *header;
+private:
+	void *data[2];
+};
+class cRZIniFileEntries
+{
+public:
+	~cRZIniFileEntries();   // 0x0081D1B0
+private:
+	void *data[3];
+};
+
+class cRZIniFile
+{
+public:
+	cRZIniFile(const cRZString &path);   // 0x0091CEE3
+	virtual ~cRZIniFile();               // 0x0091CDE3
+
+	virtual const cIGZString &GetPath() const;
+	virtual void SetPath(const cRZString &path);
+	virtual cIGZFile *GetFile() const;
+	virtual bool SetFile(cIGZFile *file);
+	virtual bool Close();
+	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
+	virtual bool vfn_0x1C(const cRZString &section, const cRZString &key, int *value);
+	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void **data);
+	virtual uint32_t GetBinary(const cRZString &section, const cRZString &key, void *data, uint32_t size);
+	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);
+	virtual bool WriteNumber(const cRZString &section, const cRZString &key, int value);
+	virtual bool WriteBinaryEntry(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
+	virtual bool EnumEntries(const cRZString &section, tIniEntryCallback callback, void *context);   // 0x0091D91C
+	virtual bool EnumSections(tIniEntryCallback callback, void *context);
+	virtual bool SectionExists(const cIGZString &section);   // 0x0091C95A
+	virtual bool SetLeaveFileOpenBetweenOperations(bool value);
+	virtual bool LoadSectionNames(bool create);
+	virtual bool GetFileLine(cRZString &line);
+	virtual bool Open(bool forWriting);
+
+protected:
+	cRZString path;
+	bool flag18;
+	bool dirty;
+	cRZIniFileSections sections;
+	cRZIniFileEntries entries;
+	cIGZFile *file;
+	bool flag38;
+};
+
+class cGZGraphicSystemBase   // TODO(layout): the system-service part
+{
+public:
+	virtual void vfn_0x0();
+	char pad_0x4[0x1c];
+};
+
+class cIGZGraphicSystem2 : public cIGZUnknown   // interface 0xc47b747c, at +0x20; TODO(layout): only the slots used here
+{
+public:
+	virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual cIGZGDriver *GetDriver(uint32_t id);   // +0x18
+	virtual void SetDriver(cIGZGDriver *driver);   // +0x1c
+};
+
+class cGZGraphicSystem : public cGZGraphicSystemBase, public cIGZGraphicSystem2
+{
+public:
+	bool LoadAllDrivers();
+
+	char pad_0x24[0x78 - 0x24];   // TODO(layout)
+	tDriverMap_00990210 drivers;           // +0x78
+	uint32_t currentDriverID;     // +0x84
+	cRZString iniPath;            // +0x88
+};
+
+// cGZGraphicSystem::LoadAllDrivers (Mac name): reads GZGraphic2.ini (next to the application unless a path is
+// set), loads the drivers listed in "Graphics Drivers" (or the three built-in ones) and selects the current
+// driver: the one stored, else "Current Graphics Driver"/"Driver" (hex id, default D3D7), else software.
+#pragma code_seg(".text$009904D0")
+bool cGZGraphicSystem::LoadAllDrivers()
+{
+	if (iniPath.empty() || !RZFileExists_00990210(iniPath))
+	{
+		RZGetServiceE0203660String04_00990210(iniPath);
+		iniPath.append("GZGraphic2.ini");
+	}
+	cRZIniFile ini(iniPath);
+
+	if (ini.SectionExists(cRZString("Graphics Drivers")))
+		ini.EnumEntries(cRZString("Graphics Drivers"), (tIniEntryCallback)CallbackDriverLoad_00990210, &drivers);
+	else
+	{
+		CallbackDriverLoad_00990210("OpenGL", "SimGLRef.dll,  C4554841", &drivers);
+		CallbackDriverLoad_00990210("Software", "SimGLSoft.dll, 7ACA35C6", &drivers);
+		CallbackDriverLoad_00990210("D3D7", "SimGLDx7.dll,  BADB6906", &drivers);
+	}
+
+	cIGZGDriver *driver = 0;
+	if (currentDriverID)
+		driver = GetDriver(currentDriverID);
+	if (!driver)
+	{
+		currentDriverID = 0xBADB6906;
+		cRZString value;
+		if (ini.SectionExists(cRZString("Current Graphics Driver")) &&
+		    ini.ReadEntry(cRZString("Current Graphics Driver"), cRZString("Driver"), value))
+		{
+			// (0x009907E5: the text is read before the other arguments are pushed)
+			const char *text = value.ToChar();
+			sscanf(text, "%X", &currentDriverID);
+		}
+		driver = GetDriver(currentDriverID);
+		if (!driver)
+		{
+			currentDriverID = 0x7ACA35C6;
+			driver = GetDriver(currentDriverID);
+		}
+	}
+	if (driver)
+	{
+		SetDriver(driver);
+		return true;
+	}
+	return false;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/cGZGraphicSystem/SUB12192322_00990210_MU.cpp
+// merge-vas: 009904D0

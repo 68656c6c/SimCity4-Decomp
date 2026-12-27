@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4MissingPluginPackOccupantFilter/SUB12271609_0048C300_MU.cpp placed at their original addresses (tools/check.py)
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ??$fill_n@PAKIK@_STL@@YAPAKPAKIABK@Z
+R ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@PAK@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@I@Z

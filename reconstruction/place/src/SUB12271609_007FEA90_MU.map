@@ -1,0 +1,4 @@
+# COMDATs of src/game/cS3DModelInstanceAnimatedSprite/SUB12271609_007FEA90_MU.cpp placed at their original addresses (tools/check.py)
+R _atan2f
+R ?atan2@@YAMMM@Z
+R __real@3fe0000000000000

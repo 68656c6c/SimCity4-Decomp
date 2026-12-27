@@ -163,12 +163,12 @@ class cSC4CitySituationManager_0052AD00
 {
 public:
 	cISC4Occupant_0052AD00 *FindTarget(bool notify);
-	void GetTargetGroups_0052AD00(std::vector<uint32_t> &groups);                               // 0x529AF0
+	void GetCurrentTargetGroups_0052AD00(std::vector<uint32_t> &groups);                               // 0x529AF0
 	cISC4Occupant_0052AD00 *FindOccupantByGroup_0052AD00(uint32_t group);                                // 0x528360
-	bool GetAutomata_0052AD00(const std::vector<uint32_t> &groups, AutomatonSet_0052AD00 &automata);     // 0x525640
+	bool GetInstancesOfGroup_0052AD00(const std::vector<uint32_t> &groups, AutomatonSet_0052AD00 &automata);     // 0x525640
 	bool CanPlayerDrive_0052AD00(cISC4Automaton_0052AD00 *automaton);                                    // 0x5245F0
 	cISC4Occupant_0052AD00 *ChooseRandomOccupant_0052AD00(OccupantList_0052AD00 *list);                           // 0x526380
-	cISC4Occupant_0052AD00 *FindByScript_0052AD00(int id, const std::vector<uint32_t> &groups);          // 0x524F00
+	cISC4Occupant_0052AD00 *CallTargetScriptFunction_0052AD00(int id, const std::vector<uint32_t> &groups);          // 0x524F00
 	void SetTarget_0052AD00(cISC4Occupant_0052AD00 *target);                                             // 0x528580
 	char pad_0x000[0x9f4];
 	cRZAutoRefCount<cISC4CitySituationAdvice_0052AD00> advice;                             // +0x9F4
@@ -188,7 +188,7 @@ cISC4Occupant_0052AD00 *cSC4CitySituationManager_0052AD00::FindTarget(bool notif
 		return 0;
 	cRZAutoRefCount<cISC4Occupant_0052AD00> result;
 	std::vector<uint32_t> groups;
-	GetTargetGroups_0052AD00(groups);
+	GetCurrentTargetGroups_0052AD00(groups);
 	cS3DVector3_0052AD00 center, position;
 	positionSource->GetPosition(&center);
 	if (advice->CheckSituationFlag(0x20) && std::find(groups.begin(), groups.end(), kPlayerVehicleGroup_0052AD00) != groups.end())
@@ -211,7 +211,7 @@ cISC4Occupant_0052AD00 *cSC4CitySituationManager_0052AD00::FindTarget(bool notif
 		case 3:
 		{
 			AutomatonSet_0052AD00 automata;
-			GetAutomata_0052AD00(groups, automata);
+			GetInstancesOfGroup_0052AD00(groups, automata);
 			AutomatonSet_0052AD00::iterator it;
 			for (it = automata.begin(); it != automata.end() && !result; ++it)
 			{
@@ -265,7 +265,7 @@ cISC4Occupant_0052AD00 *cSC4CitySituationManager_0052AD00::FindTarget(bool notif
 		}
 		case 4:
 			if (targetScript != -2)
-				result = FindByScript_0052AD00(targetScript, groups);
+				result = CallTargetScriptFunction_0052AD00(targetScript, groups);
 			break;
 		}
 	}

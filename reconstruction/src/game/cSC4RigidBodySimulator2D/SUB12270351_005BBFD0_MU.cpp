@@ -22,7 +22,13 @@ struct cVector2D_005BBFD0
 inline cVector2D_005BBFD0 operator+(const cVector2D_005BBFD0 &a, const cVector2D_005BBFD0 &b) { return cVector2D_005BBFD0(a.x + b.x, a.y + b.y); }
 inline cVector2D_005BBFD0 operator*(const cVector2D_005BBFD0 &v, float factor) { return cVector2D_005BBFD0(v.x * factor, v.y * factor); }
 inline cVector2D_005BBFD0 operator*(float factor, const cVector2D_005BBFD0 &v) { return cVector2D_005BBFD0(factor * v.x, factor * v.y); }
-inline float Dot_005BBFD0(const cVector2D_005BBFD0 &a, const cVector2D_005BBFD0 &b) { return a.x * b.x + a.y * b.y; }
+// A running sum. As one expression the extents_005BBFD0 of 0x005BBC10 come out in another order (11 rows differ).
+inline float Dot_005BBFD0(const cVector2D_005BBFD0 &a, const cVector2D_005BBFD0 &b)
+{
+	float sum = a.x * b.x;
+	sum += a.y * b.y;
+	return sum;
+}
 
 // copied as a whole where the binary goes through the integer registers
 struct cRotation2D_005BBFD0
@@ -57,7 +63,7 @@ struct cRigidBodyDescription_005BBFD0
 	float mVerticalSpeed;
 	float mAngle;
 	float mAngularSpeed;
-	cVector2D_005BBFD0 mSize;	// half extents
+	cVector2D_005BBFD0 mSize;	// half extents_005BBFD0
 	float field_0x28;
 	float mMass;
 	cVector2D_005BBFD0 mFriction;
@@ -72,7 +78,15 @@ struct cRigidBodyDescription_005BBFD0
 };
 struct cRigidBody_005BBFD0 : public cRigidBodyDescription_005BBFD0
 {
-	cVector2D_005BBFD0 mExtents;	// half extents of the axis aligned box around the rotated body
+	// The same text is exact in 0x005BBC10 and 0x005BBFD0.
+	void UpdateExtents()
+	{
+		float sine = fabsf(mRotation.sine);
+		float cosine = fabsf(mRotation.cosine);
+		cVector2D_005BBFD0 extents_005BBFD0(Dot_005BBFD0(cVector2D_005BBFD0(cosine, sine), mSize), Dot_005BBFD0(cVector2D_005BBFD0(sine, cosine), mSize));
+		mExtents = extents_005BBFD0;
+	}
+	cVector2D_005BBFD0 mExtents;	// half extents_005BBFD0 of the axis aligned box around the rotated body
 	float mInverseInertia;
 	cRotation2D_005BBFD0 mRotation;
 	bool mWeightless;
@@ -145,10 +159,11 @@ void cSC4RigidBodySimulator2D_005BBFD0::MoveObjects(BodyList_005BBFD0 &bodies, f
 		{
 			cVector2D_005BBFD0 forward(body->mRotation.cosine, body->mRotation.sine);
 			cVector2D_005BBFD0 sideways_005BBFD0(-body->mRotation.sine, body->mRotation.cosine);
-			float forwardSpeed = Dot_005BBFD0(forward, body->mVelocity) - time * body->mFriction.X();
+			// written out: through Dot_005BBFD0 these two products differ from the binary
+			float forwardSpeed = (forward.x * body->mVelocity.x + forward.y * body->mVelocity.y) - time * body->mFriction.X();
 			if (forwardSpeed < 0.0f)
 				forwardSpeed = 0.0f;
-			float sidewaysSpeed = Dot_005BBFD0(sideways_005BBFD0, body->mVelocity) - time * body->mFriction.Y();
+			float sidewaysSpeed = (sideways_005BBFD0.x * body->mVelocity.x + sideways_005BBFD0.y * body->mVelocity.y) - time * body->mFriction.Y();
 			if (sidewaysSpeed < 0.0f)
 				sidewaysSpeed = 0.0f;
 			body->mVelocity = forward * forwardSpeed + sideways_005BBFD0 * sidewaysSpeed;
@@ -156,12 +171,7 @@ void cSC4RigidBodySimulator2D_005BBFD0::MoveObjects(BodyList_005BBFD0 &bodies, f
 			if (body->mAngularSpeed < 0.0f)
 				body->mAngularSpeed = 0.0f;
 		}
-		float sine = fabsf(body->mRotation.sine);
-		float cosine = fabsf(body->mRotation.cosine);
-		cVector2D_005BBFD0 extents;
-		extents.x = cosine * body->mSize.X() + sine * body->mSize.Y();
-		extents.y = sine * body->mSize.X() + cosine * body->mSize.Y();
-		body->mExtents = extents;
+		body->UpdateExtents();
 		int sectorZ = FloorToInt_005BBFD0((body->mPosition.Y() - body->mExtents.Y()) * mInverseSectorSize);
 		int sectorX = FloorToInt_005BBFD0((body->mPosition.X() - body->mExtents.X()) * mInverseSectorSize);
 		int sectorKey = (sectorX << 16) + sectorZ + 0x40004000;

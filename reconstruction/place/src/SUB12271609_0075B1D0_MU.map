@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSTETerrainView3D/SUB12271609_0075B1D0_MU.cpp placed at their original addresses (tools/check.py)
+R ?_M_find@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@ABEPAU?$_Rb_tree_node@I@2@ABI@Z
+R ?find@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@QBE?AU?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@2@ABI@Z
+R ??$__copy@PAUcCellRow_0075B1D0@@PAU1@H@_STL@@YAPAUcCellRow_0075B1D0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__destroy_aux@PAUcCellRow_0075B1D0@@@_STL@@YAXPAUcCellRow_0075B1D0@@0ABU__false_type@0@@Z

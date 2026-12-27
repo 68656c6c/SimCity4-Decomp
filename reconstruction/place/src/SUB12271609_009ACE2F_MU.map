@@ -1,0 +1,3 @@
+# COMDATs of src/o1/cGZWinGrid/SUB12271609_009ACE2F_MU.cpp placed at their original addresses (tools/check.py)
+R ?GetCellPtr@?$cRZSparseMatrix_009ACE2F@PAUcGridCellEntry_009ACE2F@@@@QAE_NHHPAPAPAUcGridCellEntry_009ACE2F@@@Z
+R ?InsertCell@?$cRZSparseMatrix_009ACE2F@PAUcGridCellEntry_009ACE2F@@@@QAE_NHHPAPAUcGridCellEntry_009ACE2F@@0@Z

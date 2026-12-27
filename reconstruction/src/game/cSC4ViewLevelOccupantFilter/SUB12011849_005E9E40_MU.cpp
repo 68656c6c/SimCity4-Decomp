@@ -1,3 +1,4 @@
+#include <vector>
 //@@block 005E9CA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -96,4 +97,78 @@ bool Lvl_005E9E40_005E9CA0::Is(Occ_005E9CA0* o)
     return l == m0c;
 }
 #pragma code_seg()
-// submitted: wave7-d; model claude-opus-5-5
+
+// cSC4StringSpecificationOccupantFilter::IsOccupantIncluded: an occupant passes if its type, one of its groups and its view level are
+// in the three lists; an empty list lets every occupant pass.
+class cISC4Occupant_005E9F20
+{
+public:
+    virtual bool QueryInterface(unsigned iid, void **out);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned GetType();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual bool IsOccupantGroup(unsigned group);
+};
+class cSC4StringSpecificationOccupantFilter_005E9F20
+{
+public:
+    virtual bool IsOccupantIncluded(cISC4Occupant_005E9F20 *occupant);
+    char pad_0x04[0x20];
+    std::vector<unsigned> occupantTypes;   // +0x24
+    std::vector<unsigned> occupantGroups;   // +0x30
+    std::vector<int> levels;               // +0x3c
+};
+// The group is read into a local before the call, as the element of an id array in the matched 0x006BE110 ("int type = typeArray[i];",
+// used once, needed there too). Written as IsOccupantGroup(occupantGroups[i]) four instructions differ, in registers only.
+#pragma code_seg(".text$005E9F20")
+bool cSC4StringSpecificationOccupantFilter_005E9F20::IsOccupantIncluded(cISC4Occupant_005E9F20 *occupant)
+{
+    bool typeOk = occupantTypes.empty();
+    bool groupOk = occupantGroups.empty();
+    bool levelOk = levels.empty();
+    if (!occupantTypes.empty())
+    {
+        unsigned type = occupant->GetType();
+        for (unsigned i = 0, count = occupantTypes.size(); i < count; ++i)
+        {
+            if (type == occupantTypes[i])
+            {
+                typeOk = true;
+                break;
+            }
+        }
+    }
+    if (!occupantGroups.empty())
+    {
+        for (unsigned i = 0, count = occupantGroups.size(); i < count; ++i)
+        {
+            unsigned group = occupantGroups[i];
+            if (occupant->IsOccupantGroup(group))
+            {
+                groupOk = true;
+                break;
+            }
+        }
+    }
+    if (!levels.empty())
+    {
+        int level = FUN_005e9ca0_005E9CA0(reinterpret_cast<Occ_005E9CA0 *>(occupant));
+        for (unsigned i = 0, count = levels.size(); i < count; ++i)
+        {
+            if (level == levels[i])
+            {
+                levelOk = true;
+                break;
+            }
+        }
+    }
+    return typeOk && groupOk && levelOk;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/cSC4ViewLevelOccupantFilter/SUB12011849_005E9E40_MU.cpp
+// merge-vas: 005E9F20

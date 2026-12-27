@@ -1,0 +1,6 @@
+# COMDATs of src/game/cWinBMPView/SUB12271609_007C1670_MU.cpp placed at their original addresses (tools/check.py)
+R ?LoadBufferFromFile_007C1670@@YA_NPAPAVcIGZBuffer@@ABVcIGZString@@@Z
+R ??4?$cRZAutoRefCount@VcIGZBuffer@@@@QAEAAV0@PAVcIGZBuffer@@@Z
+R ??4?$cRZAutoRefCount@VcIGZBuffer@@@@QAEAAV0@ABV0@@Z
+R __real@3f800000
+R __real@4f800000

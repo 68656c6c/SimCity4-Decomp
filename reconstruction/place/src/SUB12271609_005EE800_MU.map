@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4PropOccupantVisualEffect/SUB12271609_005EE800_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3fc90fdb .rdata$00AA44BC
+L __real@3fc90fdb
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@0000000000000000

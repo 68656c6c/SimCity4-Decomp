@@ -1,0 +1,9 @@
+# COMDATs of src/game/cMeshClipper/SUB12271609_00617980_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?Interpolate_00617980@@YA?AUcColorVertex_00617980@@ABU1@0M@Z
+R ?ClipEdge_00617980@cColorMeshClipper_00617980@@AAE?AUcColorVertex_00617980@@EABU2@0@Z
+R __real@00000000
+R ?GetOutcode_00617980@cColorMeshClipper_00617980@@ABEHMMM@Z
+R ??$fill_n@PAGIG@_STL@@YAPAGPAGIABG@Z
+R ?_M_insert_overflow@?$vector@GU?$cPoolAllocator_00617980@G@@@_STL@@IAEXPAGABGABU__true_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@UcColorVertex_00617980@@U?$cPoolAllocator_00617980@UcColorVertex_00617980@@@@@_STL@@IAEXPAUcColorVertex_00617980@@ABU3@ABU__false_type@2@I_N@Z

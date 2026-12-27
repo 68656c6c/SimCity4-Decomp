@@ -775,7 +775,10 @@ def main():
                     # no symbol: name the section "<name>~<k>", the k-th section of
                     # that name (several EH tables are all called .xdata$x; their
                     # order is the same in the build's compile, their numbers not)
-                    same = sorted(s.index for s in obj.sections if s.name == t.name)
+                    # (objplace counts by the current names, one S line after the other, so a
+                    # named .rdata constant renamed by an earlier line no longer counts: 005A77F0)
+                    gone = set(t2.index for v2, t2 in placements.values() if v2 < tva and t2.label() != t2.name)
+                    same = sorted(s.index for s in obj.sections if s.name == t.name and s.index not in gone)
                     label = '%s~%d' % (t.name, same.index(t.index) + 1)
                 f.write('S %s %s$%08X\n' % (label, prefix[kind_at(t, tva)], tva))
                 if t.label() in localized or (not t.is_comdat and label == t.label()

@@ -1324,6 +1324,7 @@
 /INCLUDE:??_7cDemolitionFilter_0061F7C0@@6BcFilterBaseB_0061F7C0@@@
 /INCLUDE:??_7cDevState@nSGLDX7@@6BcIDevState@1@@
 /INCLUDE:??_7cDevState@nSGLDX7@@6BcRZRefCount@@@
+/INCLUDE:??_7cDeveloperFilter_00709650@@6B@
 /INCLUDE:??_7cDib@@6BcBackBufIf@@@
 /INCLUDE:??_7cDib@@6BcRZRefCount@@@
 /INCLUDE:??_7cDirFiles@@6BcGZPersistDBSegment@@@
@@ -1388,6 +1389,7 @@
 /INCLUDE:??_7cGZFileSystem@@6B@
 /INCLUDE:??_7cGZFileSystem@@6BcIGZSystemService@@@
 /INCLUDE:??_7cGZFileSystem@@6BcRZUnknown@@@
+/INCLUDE:??_7cGZFont_00899AAB@@6B@
 /INCLUDE:??_7cGZFramework@@6BcIGZFramework@@@
 /INCLUDE:??_7cGZFramework@@6BcIGZFrameworkW32@@@
 /INCLUDE:??_7cGZImageConv2@@6BcGZPersistResourceImpl@@@
@@ -1674,12 +1676,10 @@
 /INCLUDE:??_7cISC4Advice_004085D0@@6B@
 /INCLUDE:??_7cISC4Advisor@@6B@
 /INCLUDE:??_7cISC4AdvisorSystem_0041A990@@6B@
+/INCLUDE:??_7cISC4Automaton_005140A0@@6B@
 /INCLUDE:??_7cISC4City_00459F30@@6B@
 /INCLUDE:??_7cISC4ConstructionOccupant@@6B@
 /INCLUDE:??_7cISC4DisasterManagerFire_00579AE0@@6B@
 /INCLUDE:??_7cISC4Lot6C_006C2340@@6B@
 /INCLUDE:??_7cISC4LotRetainingWallModel_005E17C0@@6B@
 /INCLUDE:??_7cISC4LotX6C_006C2340@@6B@
-/INCLUDE:??_7cISC4MySim_00429890@@6B@
-/INCLUDE:??_7cISC4NetworkOccupant_0061BDD0@@6B@
-/INCLUDE:??_7cISC4PathInfo_005408B0@@6B@
