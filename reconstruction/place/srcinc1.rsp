@@ -1,3 +1,6 @@
+/INCLUDE:??0?$set@VcRZString@@U?$LR@$00@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
+/INCLUDE:??0?$vector@GV?$allocator@G@_STL@@@_STL@@QAE@I@Z
+/INCLUDE:??0?$vector@IV?$allocator@I@_STL@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@KU?$HA5F2_005F2DD0@K@@@_STL@@QAE@ABV01@@Z
 /INCLUDE:??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@I@Z
 /INCLUDE:??0?$vector@NV?$allocator@N@_STL@@@_STL@@QAE@IABNABV?$allocator@N@1@@Z
@@ -62,6 +65,7 @@
 /INCLUDE:??0cFontEntry_00895564@@QAE@XZ
 /INCLUDE:??0cGZCOMLibrary@@QAE@ABV0@@Z
 /INCLUDE:??0cGZPersistTypeInfo@@QAE@ABU0@@Z
+/INCLUDE:??0cLevelCellVertices_007565F0@@QAE@ABU0@@Z
 /INCLUDE:??0cNode2@@QAE@XZ
 /INCLUDE:??0cRZDirectoryEntry@@QAE@XZ
 /INCLUDE:??0cResInfo139@@QAE@ABU0@@Z
@@ -1661,11 +1665,3 @@
 /INCLUDE:??_7cIGZWinDnDMgr@@6B@
 /INCLUDE:??_7cIGZWinGrid_009ABC95@@6B@
 /INCLUDE:??_7cIGZWinH1@@6B@
-/INCLUDE:??_7cIGZWinH2@@6B@
-/INCLUDE:??_7cIGZWinHTML@@6B@
-/INCLUDE:??_7cIGZWinLineInput@@6B@
-/INCLUDE:??_7cIGZWinListBox@@6B@
-/INCLUDE:??_7cIGZWinMessageFilter@@6B@
-/INCLUDE:??_7cIGZWinMsgBox@@6B@
-/INCLUDE:??_7cIGZWinOptGrp@@6B@
-/INCLUDE:??_7cIGZWinPanel@@6B@

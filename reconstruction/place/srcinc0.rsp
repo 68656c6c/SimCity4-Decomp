@@ -273,6 +273,7 @@
 /INCLUDE:??$__introsort_loop@PAVcRZString@@V1@HU?$less@VcRZString@@@_STL@@@_STL@@YAXPAVcRZString@@00HU?$less@VcRZString@@@0@@Z
 /INCLUDE:??$__introsort_loop@PAVcRZString@@V1@HVcFileTimeCompare@@@_STL@@YAXPAVcRZString@@00HVcFileTimeCompare@@@Z
 /INCLUDE:??$__linear_insert@PAPAUElem@@PAU1@UCmp@@@_STL@@YAXPAPAUElem@@0PAU1@UCmp@@@Z
+/INCLUDE:??$__linear_insert@PAU?$pair@HU?$pair@MM@_STL@@@_STL@@U12@U?$less@U?$pair@HU?$pair@MM@_STL@@@_STL@@@2@@_STL@@YAXPAU?$pair@HU?$pair@MM@_STL@@@0@0U10@U?$less@U?$pair@HU?$pair@MM@_STL@@@_STL@@@0@@Z
 /INCLUDE:??$__linear_insert@PAURec_008054A0@@U1@U?$less@URec_008054A0@@@_STL@@@_STL@@YAXPAURec_008054A0@@0U1@U?$less@URec_008054A0@@@0@@Z
 /INCLUDE:??$__linear_insert@PAUcLBItem@@U1@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@0U1@UcLBCmp70@@@Z
 /INCLUDE:??$__linear_insert@PAVcRZString@@V1@VcFileTimeCompare@@@_STL@@YAXPAVcRZString@@0V1@VcFileTimeCompare@@@Z
@@ -671,6 +672,3 @@
 /INCLUDE:??0?$set@Uf151Ki2@@U?$less@Uf151Ki2@@@_STL@@V?$allocator@Uf151Ki2@@@3@@_STL@@QAE@XZ
 /INCLUDE:??0?$set@Uf151Ki5@@U?$less@Uf151Ki5@@@_STL@@V?$allocator@Uf151Ki5@@@3@@_STL@@QAE@XZ
 /INCLUDE:??0?$set@Uf151Ku0@@U?$less@Uf151Ku0@@@_STL@@V?$allocator@Uf151Ku0@@@3@@_STL@@QAE@XZ
-/INCLUDE:??0?$set@VcRZString@@U?$LR@$00@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
-/INCLUDE:??0?$vector@GV?$allocator@G@_STL@@@_STL@@QAE@I@Z
-/INCLUDE:??0?$vector@IV?$allocator@I@_STL@@@_STL@@QAE@ABV01@@Z

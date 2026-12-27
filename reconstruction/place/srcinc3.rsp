@@ -1,3 +1,19 @@
+/INCLUDE:??_C@_08GGHBHPFN@buffered?$AA@
+/INCLUDE:??_C@_08GHICHODP@fvscroll?$AA@
+/INCLUDE:??_C@_08GHNHFHA@Slovakia?$AA@
+/INCLUDE:??_C@_08GIAEHKAH@airplane?$AA@
+/INCLUDE:??_C@_08GKKIIJO@moveable?$AA@
+/INCLUDE:??_C@_08GMCGCGKO@FlapsMax?$AA@
+/INCLUDE:??_C@_08GNFFKELN@?5?5?5?5?5?5?$HN?6?$AA@
+/INCLUDE:??_C@_08GNJGEPFN@February?$AA@
+/INCLUDE:??_C@_08GOINNFB@children?$AA@
+/INCLUDE:??_C@_08GOJOFFID@Novembre?$AA@
+/INCLUDE:??_C@_08GPJFELCA@windBank?$AA@
+/INCLUDE:??_C@_08HACCIKIA@Thursday?$AA@
+/INCLUDE:??_C@_08HAELCBJP@3DEffect?$AA@
+/INCLUDE:??_C@_08HCHEGEOA@November?$AA@
+/INCLUDE:??_C@_08HCMOBAOP@demolish?$AA@
+/INCLUDE:??_C@_08HCOLHGBB@ParseMAP?$AA@
 /INCLUDE:??_C@_08HDMOOBHA@flipping?$AA@
 /INCLUDE:??_C@_08HHEAOGLL@Domenica?$AA@
 /INCLUDE:??_C@_08HHKIFBDJ@MKD?5?$CFs?$AN?6?$AA@
@@ -73,6 +89,7 @@
 /INCLUDE:??_C@_08LMCCGEHK@Military?$AA@
 /INCLUDE:??_C@_08LMFCAAAK@Vendredi?$AA@
 /INCLUDE:??_C@_08LOBJEACC@Mittwoch?$AA@
+/INCLUDE:??_C@_08LOGMHGHG@lodRange?$AA@
 /INCLUDE:??_C@_08MBINMDHM@december?$AA@
 /INCLUDE:??_C@_08MCLONFBO@RMD?5?$CFs?$AN?6?$AA@
 /INCLUDE:??_C@_08MCNOGLF@windings?$AA@
@@ -202,6 +219,7 @@
 /INCLUDE:??_C@_09ELHEHMEM@_children?$AA@
 /INCLUDE:??_C@_09EMENNEB@get_count?$AA@
 /INCLUDE:??_C@_09EMFOAEBC@?$CFu?1?$CFu?1?$CF4u?$AA@
+/INCLUDE:??_C@_09EMPJFFL@rotateZXY?$AA@
 /INCLUDE:??_C@_09EOBMNFKA@colorleft?$AA@
 /INCLUDE:??_C@_09EPBFIFGG@Aggregate?$AA@
 /INCLUDE:??_C@_09FBDFLIJM@?f?$JI?$JP?f?$JM?$JP?d?$LI?$IA?$AA@
@@ -253,6 +271,7 @@
 /INCLUDE:??_C@_09HPKLLIJF@direction?$AA@
 /INCLUDE:??_C@_09IAPHADNF@?f?$JI?$JP?f?$JM?$JP?d?$LI?$IJ?$AA@
 /INCLUDE:??_C@_09IBODDNBI@idle_time?$AA@
+/INCLUDE:??_C@_09IECJGECE@rotateXYZ?$AA@
 /INCLUDE:??_C@_09IGGPMEPP@ET?3?5Final?$AA@
 /INCLUDE:??_C@_09IHEHANNC@?$CF?42u?4?$CF?42u?$AA@
 /INCLUDE:??_C@_09IIKFNDPP@charlimit?$AA@
@@ -271,6 +290,7 @@
 /INCLUDE:??_C@_09JGNJPGI@?5?$CIpaused?$CJ?$AA@
 /INCLUDE:??_C@_09JJCOGPDJ@GZWinGrid?$AA@
 /INCLUDE:??_C@_09JKLHFAGP@trip_idle?$AA@
+/INCLUDE:??_C@_09JLIADKPD@sizeScale?$AA@
 /INCLUDE:??_C@_09JOKEHMLM@PowerLine?$AA@
 /INCLUDE:??_C@_09KACPEDIO@STOR?5?$CFs?$AN?6?$AA@
 /INCLUDE:??_C@_09KDGFPKMD@DDRAW?4DLL?$AA@
@@ -334,6 +354,7 @@
 /INCLUDE:??_C@_09NIEMDAFA@icelandic?$AA@
 /INCLUDE:??_C@_09NJIMCLDE@LargeWash?$AA@
 /INCLUDE:??_C@_09NMOFJIID@Diciembre?$AA@
+/INCLUDE:??_C@_09NPEBDLOC@emitScale?$AA@
 /INCLUDE:??_C@_09OAAPJCIE@OneWayDir?$AA@
 /INCLUDE:??_C@_09OBFNJHCP@user?5data?$AA@
 /INCLUDE:??_C@_09OCKHJFJJ@fcellwrap?$AA@
@@ -1216,6 +1237,7 @@
 /INCLUDE:??_C@_0BG@LEMIJFKB@Docking?5constraint?5on?$AA@
 /INCLUDE:??_C@_0BG@LHEJPIBE@all?5buildings?5too?5big?$AA@
 /INCLUDE:??_C@_0BG@LIOBKLLD@g_train_station_count?$AA@
+/INCLUDE:??_C@_0BG@LLHOEHD@SndDataSourceCreators?$AA@
 /INCLUDE:??_C@_0BG@LLJPPNNB@_dofile_from_resource?$AA@
 /INCLUDE:??_C@_0BG@LNIOEBLD@Uint64?3?$CFd?3?$HL0x?$CF08x?$CF08x?$AA@
 /INCLUDE:??_C@_0BG@MDEKDAFN@glMultiTexCoord2ivARB?$AA@
@@ -1593,6 +1615,7 @@
 /INCLUDE:??_C@_0BO@IELKJNJC@TRACK?5ERROR?3?5kTrackCmdCmp?5Src?$AA@
 /INCLUDE:??_C@_0BO@IFBOLHFC@AIMaxTurnChangePerMillisecond?$AA@
 /INCLUDE:??_C@_0BO@IPKGADA@kDoAutoZoomAndRotationChanges?$AA@
+/INCLUDE:??_C@_0BO@JCMHMBCK@Can?8t?5specify?5LOD?5in?5a?5select?$AA@
 /INCLUDE:??_C@_0BO@JMCIHEMD@g_nd_connection_present_water?$AA@
 /INCLUDE:??_C@_0BO@MCPPAKOG@Could?5not?5set?5global?5property?$AA@
 /INCLUDE:??_C@_0BO@NHGLBPBH@?$HM?5?5?5?$CL?5park?5effect?5?$CIdisabled?$CJ?6?$AA@
@@ -1774,17 +1797,3 @@
 /INCLUDE:??_C@_0CF@JGMNEPJ@Attempt?5to?5choose?5from?5empty?5hit@
 /INCLUDE:??_C@_0CF@JNBFAJFF@Attempt?5to?5play?5note?5with?5no?5cha@
 /INCLUDE:??_C@_0CF@KHKOEJGL@Set?5Prop?5Rotation?4?4?4?5?$CIPageUp?1Pag@
-/INCLUDE:??_C@_0CF@LJCJDKKD@TRACK?5ERROR?3?5kTrackCmdSmartIndex@
-/INCLUDE:??_C@_0CF@LNDEKNKD@?$HM?5?5?5?$CL?5trip?5length?5effect?5?$CIdisabl@
-/INCLUDE:??_C@_0CF@MAPBLMNF@?$CFs?$CFs?5?$CF04u?4?$CF02u?4?$CF02u?5?$CF02u?4?$CF02u?4?$CF0@
-/INCLUDE:??_C@_0CF@MHAJIEJA@TRACK?5ERROR?3?5kTrackCmdKillTrack?5@
-/INCLUDE:??_C@_0CF@MMLEHPJC@TRACK?5ERROR?3?5kTrackCmdGetVar?5lSr@
-/INCLUDE:??_C@_0CF@NOIIMAP@fileextensionbackgroundcolordisa@
-/INCLUDE:??_C@_0CF@ODIDLKIH@Waste?5to?5energy?5capacity?5used?3?5?$CF@
-/INCLUDE:??_C@_0CF@OEINABDN@fileextensionforegroundcolordisa@
-/INCLUDE:??_C@_0CF@OOOEPABJ@Unknown?5error?5trying?5to?5delete?5i@
-/INCLUDE:??_C@_0CF@PIMAHKNG@Recycling?5center?5?$CF?$CF?5reduction?3?5?$CF@
-/INCLUDE:??_C@_0CG@CAAMIMHI@?$HM?5?5?5?$CL?5?$CFs?5pollution?5effect?0?5f?$CI?$CFd?$CJ@
-/INCLUDE:??_C@_0CG@CCADPEMJ@?$HM?5?5?5?$CL?5R$?5proximity?5effect?5?$CIdisab@
-/INCLUDE:??_C@_0CG@FDFEHICA@LUAExtension_unlock_reward_build@
-/INCLUDE:??_C@_0CG@FLFMHCBP@AICrashSpeedAnimateCollisionThre@

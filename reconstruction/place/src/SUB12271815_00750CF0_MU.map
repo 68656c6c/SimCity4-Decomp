@@ -1,0 +1,6 @@
+# COMDATs of src/game/cSTESelectedTerrainArea/SUB12271815_00750CF0_MU.cpp placed at their original addresses (tools/check.py)
+R __real@38d1b717
+R ??9@YA_NABUcS3DVector4_00750CF0@@0@Z
+R ?begin@?$hashtable@U?$pair@$$CBKUcSelectedCell_00750CF0@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUcSelectedCell_00750CF0@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUcSelectedCell_00750CF0@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBKUcSelectedCell_00750CF0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUcSelectedCell_00750CF0@@@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUcSelectedCell_00750CF0@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUcSelectedCell_00750CF0@@@_STL@@@2@@2@XZ
+R __real@3f2b851f
+R __real@3b808081

@@ -1,0 +1,17 @@
+# COMDATs of src/game/cSC4WinMiniMap/SUB12271815_007A7FF0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3ecccccd .rdata$00AB836C
+L __real@3ecccccd
+S __real@3e4ccccd .rdata$00AB8370
+L __real@3e4ccccd
+S __real@437f0000 .rdata$00AB8374
+L __real@437f0000
+S __real@3f13cd3a .rdata$00AB8378
+S ?diffuse@?L@??UpdateTerrainAndZoneMap@cSC4WinMiniMap_007A7FF0@@QAEXXZ@4MA .bss$00B4E1AC
+S ?ambientBias@?L@??UpdateTerrainAndZoneMap@cSC4WinMiniMap_007A7FF0@@QAEXXZ@4MA .bss$00B4E1B0
+S ?ambient@?L@??UpdateTerrainAndZoneMap@cSC4WinMiniMap_007A7FF0@@QAEXXZ@4MA .bss$00B4E1B4
+S ?$S1@?L@??UpdateTerrainAndZoneMap@cSC4WinMiniMap_007A7FF0@@QAEXXZ@4IA .bss$00B4E1B8
+R __real@4b400000
+R __real@3f000000
+R __real@00000000
+R __real@3e800000
+N __real@4b400000 __real@4b400000$00AB82CC

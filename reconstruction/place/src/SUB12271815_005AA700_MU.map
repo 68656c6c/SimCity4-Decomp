@@ -1,0 +1,6 @@
+# COMDATs of src/game/cModelInstance/SUB12271815_005AA700_MU.cpp placed at their original addresses (tools/check.py)
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??$min@M@_STL@@YAABMABM0@Z
+R ??$__copy@PAUcS3DVector3_005AA700@@PAU1@H@_STL@@YAPAUcS3DVector3_005AA700@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?_M_fill_insert@?$vector@UcS3DVector3_005AA700@@V?$allocator@UcS3DVector3_005AA700@@@_STL@@@_STL@@QAEXPAUcS3DVector3_005AA700@@IABU3@@Z
+R __real@3fe0000000000000

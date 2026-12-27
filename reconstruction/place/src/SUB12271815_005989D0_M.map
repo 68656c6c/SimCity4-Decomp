@@ -1,0 +1,29 @@
+# COMDATs of src/game/cSC4EffectsParser/SUB12271815_005989D0_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0O@EEOINCAE@respectLength?$AA@ .rdata$00AA0154
+S ??_C@_0N@OEIKONFC@ignoreLength?$AA@ .rdata$00AA0164
+S ??_C@_0CH@MBHJJGAD@?9prob?5only?5valid?5inside?5a?5select@ .rdata$00AA0178
+S ??_C@_04BFHJAFAC@prob?$AA@ .rdata$00AA01A0
+S ??_C@_09JLIADKPD@sizeScale?$AA@ .rdata$00AA01A8
+S ??_C@_09NPEBDLOC@emitScale?$AA@ .rdata$00AA01B4
+S ??_C@_03ONFBEKOG@lod?$AA@ .rdata$00AA01C0
+S ??_C@_0BO@JCMHMBCK@Can?8t?5specify?5LOD?5in?5a?5select?$AA@ .rdata$00AA01C4
+S ??_C@_08LOGMHGHG@lodRange?$AA@ .rdata$00AA01E4
+S ??_C@_09EMPJFFL@rotateZXY?$AA@ .rdata$00AA01F0
+S ??_C@_09IECJGECE@rotateXYZ?$AA@ .rdata$00AA01FC
+S ??_C@_07NHKCBAID@rotateZ?$AA@ .rdata$00AA0208
+S ??_C@_07PMIPEDEA@rotateY?$AA@ .rdata$00AA0210
+S ??_C@_07OFJEHCAB@rotateX?$AA@ .rdata$00AA0218
+R __real@3f800000
+R __real@4b400000
+R ??_R0?AVcIGZExceptionBase@@@8
+R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R ??_R0?AVcParseError@nSCRes@@@8
+R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
+R __CTA2?AVcParseError@nSCRes@@
+R __real@477fff00
+R __TI2?AVcParseError@nSCRes@@
+R ??_C@_05MHMEBBGO@scale?$AA@
+R __real@40c90fdb
+R ??_C@_06KLHHMIGM@offset?$AA@
+N __real@40c90fdb __real@40c90fdb$00A9F384
+N __real@4b400000 __real@4b400000$00A9F378

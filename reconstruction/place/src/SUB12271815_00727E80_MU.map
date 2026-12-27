@@ -1,0 +1,5 @@
+# COMDATs of src/game/std/SUB12271815_00727E80_MU.cpp placed at their original addresses (tools/check.py)
+S ??$__linear_insert@PAU?$pair@HU?$pair@MM@_STL@@@_STL@@U12@U?$less@U?$pair@HU?$pair@MM@_STL@@@_STL@@@2@@_STL@@YAXPAU?$pair@HU?$pair@MM@_STL@@@0@0U10@U?$less@U?$pair@HU?$pair@MM@_STL@@@_STL@@@0@@Z .text$00727E80
+K ??$__linear_insert@PAU?$pair@HU?$pair@MM@_STL@@@_STL@@U12@U?$less@U?$pair@HU?$pair@MM@_STL@@@_STL@@@2@@_STL@@YAXPAU?$pair@HU?$pair@MM@_STL@@@0@0U10@U?$less@U?$pair@HU?$pair@MM@_STL@@@_STL@@@0@@Z
+R ??$__copy_backward@PAU?$pair@HU?$pair@MM@_STL@@@_STL@@PAU12@H@_STL@@YAPAU?$pair@HU?$pair@MM@_STL@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__unguarded_linear_insert@PAU?$pair@HU?$pair@MM@_STL@@@_STL@@U12@U?$less@U?$pair@HU?$pair@MM@_STL@@@_STL@@@2@@_STL@@YAXPAU?$pair@HU?$pair@MM@_STL@@@0@U10@U?$less@U?$pair@HU?$pair@MM@_STL@@@_STL@@@0@@Z
