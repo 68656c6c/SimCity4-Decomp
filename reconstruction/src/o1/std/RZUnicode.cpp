@@ -114,11 +114,9 @@ bool RZIsCJKCharacter(uint32_t c)
 
 
 #pragma code_seg(".text$009100DE")
-int RZIsThaiCharacter(uint32_t c)
+bool RZIsThaiCharacter(uint32_t c)
 {
-	if (c >= 0xE00 && c <= 0xE7F)
-		return 1;
-	return 0;
+	return c >= 0xE00 && c <= 0xE7F;
 }
 
 #pragma code_seg(".text$009100F9")
@@ -1044,7 +1042,37 @@ uint32_t RZGetUnbreakableLength_0091227B(const unsigned short *text, uint32_t le
     }
     return count;
 }
+uint32_t RZCharsToBytes(const char *text, uint32_t count, int encoding);   // 0x00910855
+
+// (the length in bytes of the character at text; a Thai base character and its marks count as one)
+#pragma code_seg(".text$00912588")
+uint32_t RZClusterCharLength(const char *text, uint32_t length, int encoding)
+{
+	if (length)
+	{
+		if (encoding == 8)
+		{
+			if ((uint8_t)text[0] <= 0x7F)
+				return 1;
+			uint16_t wc[3];
+			uint32_t n = 3;
+			if (RZConvertText(text, length, 8, wc, &n, 0x10) && RZIsThaiCharacter(wc[0]))
+			{
+				uint32_t clusterLength = RZThaiClusterLength(wc, n);
+				return RZCharsToBytes(text, clusterLength, 8);
+			}
+		}
+		else if (encoding == 0x10)
+		{
+			if (RZIsThaiCharacter(*(const uint16_t *)text))
+				return RZThaiClusterLength((const uint16_t *)text, length);
+			return 1;
+		}
+		return RZCharLength(text, length, encoding);
+	}
+	return 0;
+}
 #pragma code_seg()
-// submitted: noratheexplora; model GPT-6
+// submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/o1/std/RZUnicode.cpp
-// merge-vas: 0091227B
+// merge-vas: 00912588

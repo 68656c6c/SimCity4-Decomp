@@ -6,6 +6,7 @@
 #include <wchar.h>
 #include <string>
 #include <vector>
+#include <list>
 #include "gzcom.h"
 // codegen-only: the default constructor's body has to be visible (0x00578390 stays out of line, but a string that is
 // only constructed and destroyed loses its destructor's vptr store); plain cRZString.h tested, 0.147.
@@ -161,6 +162,8 @@ public:
 	uint32_t bufferedWriteFilePosition; // +0x78
 	int32_t writeBytesBuffered;         // +0x7C
 
+	friend class cRZDirectory;   // (RemoveDirectoryTree calls DeleteFileByName)
+
 protected:
 	static bool FileExists(const cIGZString &path);
 	static bool DeleteFileByName(const cIGZString &path);
@@ -186,29 +189,7 @@ typedef BOOL (WINAPI *CopyFileWFn)(LPCWSTR, LPCWSTR, BOOL);
 typedef HANDLE (WINAPI *CreateFileWFn)(LPCWSTR, DWORD, DWORD, LPSECURITY_ATTRIBUTES, DWORD, DWORD, HANDLE);
 
 // (file-static: the compiler passes the string in edi)
-#pragma code_seg(".text$0091AF61")
-static std::wstring ConvertToWide(const cIGZString &src)
-{
-	std::wstring result;
-	uint32_t size = src.Strlen() * 2;
-	uint32_t length;
-	if (size > 0x200)
-	{
-		std::vector<wchar_t> buffer(size);
-		length = size;
-		const wchar_t *data = &buffer[0];
-		RZStringToWide(src, &buffer[0], &length, 0x10);
-		result.assign(data, data + length);
-	}
-	else
-	{
-		wchar_t buffer[0x200];
-		length = 0x200;
-		RZStringToWide(src, buffer, &length, 0x10);
-		result.assign((const wchar_t *)buffer, (const wchar_t *)buffer + length);
-	}
-	return result;
-}
+static std::wstring ConvertToWide(const cIGZString &src);
 
 #pragma code_seg(".text$00919E96")
 bool cRZFile::FileExists(const cIGZString &path)
@@ -642,6 +623,241 @@ fail:
 	return false;
 }
 #pragma code_seg()
+
+// ---- cRZDirectory::RemoveDirectoryTree (same source file in the original:
+// it calls the file-static ConvertToWide with its register convention) ----
+
+bool RZIsPathSeparator(char c);   // 0x005F8FE0
+
+extern const char *gRZCurrentDirName;      // 0x00B16998 (".")
+extern const char *gRZParentDirName;       // 0x00B1699C ("..")
+extern const char *gRZAllEntriesPattern;   // 0x00B169A0
+void RZFileFindFinish(RZFileFindData *data);
+
+class cRZDirectory;
+
+struct cRZDirectoryEntry
+{
+	cRZDirectoryEntry() : parent(NULL), flags(0) {}
+
+	cRZDirectory *parent;   // +0x00
+	cRZString name;         // +0x04
+	uint32_t flags;         // +0x18
+};
+
+class cRZDirectory
+{
+public:
+	cRZDirectory(const cRZString &path, bool readDirEntriesImmediately, bool includeCurrentDotDir, bool includeParentDotDir);   // 0x0091BD31
+	~cRZDirectory();   // 0x0091B2F7
+
+	static bool DoesDirectoryExist(const cRZString &path);   // 0x0091B6CA
+	static bool RemoveDirectoryTree(const cRZString &path, bool recursive);
+
+protected:
+	bool ReadDirectorySpecificEntriesIntoStringList(std::list<cRZString> &list, uint32_t flags);   // 0x0091B36E
+
+	std::list<cRZDirectoryEntry> dirEntries;   // +0x00
+	uint32_t entryCount;                       // +0x04
+	cRZString path;                            // +0x08
+	cRZString entryFilter;                     // +0x1C
+	bool includeCurrentDotDir;                 // +0x30
+	bool includeParentDotDir;                  // +0x31
+};
+
+typedef BOOL (WINAPI *RemoveDirectoryWFn)(LPCWSTR);
+
+// codegen-only: a copy of the integrated 0x0091B36E with its body visible, because the original reads the end of the
+// two name lists once although their addresses are passed to it: the compiler knew that the lists do not escape.
+inline bool cRZDirectory::ReadDirectorySpecificEntriesIntoStringList(std::list<cRZString> &list, uint32_t flags)
+{
+	cRZString pattern(path + entryFilter);
+	cRZDirectoryEntry entry;   // (unused)
+	bool foundParent = false;
+	bool foundCurrent = false;
+
+	RZFileFindData *data = RZFileFindFirst(pattern);
+	if (!data)
+		return false;
+
+	if (data->isDirectory)
+	{
+		if (flags & 4)
+		{
+			if (!foundCurrent && data->name == gRZCurrentDirName)
+			{
+				foundCurrent = true;
+				if (flags & 1)
+					list.push_back(data->name);
+			}
+			else if (!foundParent && data->name == gRZParentDirName)
+			{
+				foundParent = true;
+				if (flags & 2)
+					list.push_back(data->name);
+			}
+			else
+				list.push_back(data->name);
+		}
+	}
+	else if (flags & 8)
+		list.push_back(data->name);
+	while (RZFileFindNext(data))
+	{
+		if (data->isDirectory)
+		{
+			if (flags & 4)
+			{
+				if (!foundCurrent && data->name == gRZCurrentDirName)
+				{
+					foundCurrent = true;
+					if (flags & 1)
+						list.push_back(data->name);
+				}
+				else if (!foundParent && data->name == gRZParentDirName)
+				{
+					foundParent = true;
+					if (flags & 2)
+						list.push_back(data->name);
+				}
+				else
+					list.push_back(data->name);
+			}
+		}
+		else if (flags & 8)
+			list.push_back(data->name);
+	}
+	RZFileFindFinish(data);
+
+	if ((flags & 2) && !foundParent && entryFilter == gRZAllEntriesPattern)
+		list.push_front(cRZString(gRZParentDirName));
+	if ((flags & 1) && !foundCurrent && entryFilter == gRZAllEntriesPattern)
+		list.push_front(cRZString(gRZCurrentDirName));
+	return true;
+}
+
+#pragma code_seg(".text$0091BF93")
+bool cRZDirectory::RemoveDirectoryTree(const cRZString &path, bool recursive)
+{
+	bool ok;
+	cRZString dirPath(path, 0, (uint32_t)-1);
+	if (dirPath.size() == 0 || !RZIsPathSeparator(dirPath[dirPath.size() - 1]))
+		dirPath.push_back('\\');
+	cRZString systemPath;
+	if (gRZFileFunctionsW.pRemoveDirectoryW)
+		ok = ((RemoveDirectoryWFn)gRZFileFunctionsW.pRemoveDirectoryW)(ConvertToWide(dirPath).c_str()) != FALSE;
+	else
+	{
+		RZConvertToSystemEncoding(dirPath, &systemPath, -1);
+		ok = RemoveDirectoryA(systemPath.c_str()) != FALSE;
+	}
+	if (!ok && recursive)
+	{
+		DWORD error = GetLastError();
+		if (error != ERROR_FILE_NOT_FOUND && error != ERROR_PATH_NOT_FOUND && DoesDirectoryExist(dirPath) && error != ERROR_WRITE_PROTECT)
+		{
+			cRZDirectory dir(dirPath, false, false, false);
+			ok = true;
+			{
+				std::list<cRZString> subdirs;
+				if (dir.ReadDirectorySpecificEntriesIntoStringList(subdirs, 4))
+				{
+					for (std::list<cRZString>::iterator it = subdirs.begin(); it != subdirs.end(); ++it)
+					{
+						cRZString subPath(dirPath + *it);
+						ok = RemoveDirectoryTree(subPath, true);
+						if (!ok)
+							break;
+					}
+				}
+			}
+			if (ok)
+			{
+				std::list<cRZString> files;
+				if (dir.ReadDirectorySpecificEntriesIntoStringList(files, 8))
+				{
+					for (std::list<cRZString>::iterator it = files.begin(); it != files.end(); ++it)
+					{
+						cRZString filePath(dirPath + *it);
+						ok = cRZFile::DeleteFileByName(filePath);
+						if (!ok)
+							break;
+					}
+				}
+			}
+			if (ok)
+			{
+				if (gRZFileFunctionsW.pRemoveDirectoryW)
+					ok = ((RemoveDirectoryWFn)gRZFileFunctionsW.pRemoveDirectoryW)(ConvertToWide(dirPath).c_str()) != FALSE;
+				else
+					ok = RemoveDirectoryA(systemPath.c_str()) != FALSE;
+			}
+		}
+	}
+	return ok;
+}
+#pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/o1/cRZFile/RZFindFileFirst.cpp
-// merge-vas: 0091A035
+// merge-vas: 0091BF93
+
+#pragma code_seg(".text$0091AF61")
+static std::wstring ConvertToWide(const cIGZString &src)
+{
+	std::wstring result;
+	uint32_t size = src.Strlen() * 2;
+	uint32_t length;
+	if (size > 0x200)
+	{
+		std::vector<wchar_t> buffer(size);
+		length = size;
+		const wchar_t *data = &buffer[0];
+		RZStringToWide(src, &buffer[0], &length, 0x10);
+		result.assign(data, data + length);
+	}
+	else
+	{
+		wchar_t buffer[0x200];
+		length = 0x200;
+		RZStringToWide(src, buffer, &length, 0x10);
+		result.assign((const wchar_t *)buffer, (const wchar_t *)buffer + length);
+	}
+	return result;
+}
+// (resolves a shortcut file to its target; dest gets the target path)
+// (The original builds the path string in its own slot before it pushes the address of the target, and frees
+// it and the converted text after the call: a by-value parameter of an expanded helper.)
+// codegen-only: __forceinline, cl does not expand it by itself at /O1 (plain inline tested, 0.211;
+// without the helper 0.042)
+__forceinline bool ResolveShortcut_0091AA3B(std::wstring path, std::wstring &target)
+{
+	return RZResolveShortcut(&path, &target);
+}
+#pragma code_seg(".text$0091AA3B")
+bool RZResolveShortcutName_0091AA3B(const cIGZString &src, cRZString *dest)
+{
+    if (gRZKernel32Functions.isWindowsNT)
+    {
+        std::wstring target;
+        if (ResolveShortcut_0091AA3B(std::wstring(ConvertToWide(src).c_str()), target))
+        {
+            RZWideToRZString(target.c_str(), target.size(), 0x10, dest);
+            return true;
+        }
+        return false;
+    }
+    else
+    {
+        cRZString systemPath;
+        RZConvertToSystemEncoding(src, &systemPath, -1);
+        char buffer[0x105];
+        if (FUN_0091814E(systemPath.c_str(), buffer, 0x104))
+        {
+            dest->FromChar(buffer);
+            return true;
+        }
+    }
+    return false;
+}
+#pragma code_seg()
+// merge-vas: 0091AA3B

@@ -1,142 +1,312 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4TrafficSimulator_00ab33a4_VT_0070DD30 {        // vtable 00ab33a4, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_0070DD30(int, int);   // +0x0
-    virtual int slot1_0070DD30();   // +0x4
-    virtual int slot2_0070DD30();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4TrafficSimulator_00ab33d0_VT_0070DD30 {        // vtable 00ab33d0, 44 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetSimulatorType_0070DD30();   // +0x14
-    virtual int CreatePathFinder_0070DD30(int);   // +0x18
-    virtual int SetupPathFinderForLot_0070DD30(int, int);   // +0x1c
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___0070DD30();   // +0x20
-    virtual int GetCommercialTrafficMap__folded_getter__ecx_38h___0070DD30();   // +0x24
-    virtual int GetCongestionMap__folded_getter__ecx_48h___0070DD30();   // +0x28
-    virtual int GetBackgroundTraffic_0070DD30(int, int);   // +0x2c
-    virtual int GetTrafficEdgeDensity_0070DD30(int, int, int, int);   // +0x30
-    virtual int GetTripLengthMap__folded_getter__ecx_44h___0070DD30();   // +0x34
-    virtual int GetTripScale_0070DD30();   // +0x38
-    virtual int GetTripScaleForDisplay_0070DD30();   // +0x3c
-    virtual int IsRoadDamaged_0070DD30(int, int);   // +0x40
-    virtual int CheckRailAccident_0070DD30(int, int);   // +0x44
-    virtual int GetLastMonthlyIncome_0070DD30();   // +0x48
-    virtual int SetMaxTripCapacity_0070DD30(int, int, int);   // +0x4c
-    virtual int GetMaxTripCapacity_0070DD30(int, int);   // +0x50
-    virtual int GetTrafficArrived_0070DD30(int, int);   // +0x54
-    virtual int GetDesiredLotInsertionPoint_0070DD30();   // +0x58
-    virtual int GetCapacity_0070DD30(int, int, int);   // +0x5c
-    virtual int GetTravelTimeRatio_0070DD30(int, int, int);   // +0x60
-    virtual int GetConnectionCount_0070DD30(int, int, int);   // +0x64
-    virtual int GetTravelStrategyPercentages_0070DD30(int, int);   // +0x68
-    virtual int GetFreightScalingFactor_0070DD30();   // +0x6c
-    virtual int GetTransitSwitches_0070DD30(int);   // +0x70
-    virtual int GetFerryRouteBetweenTiles_0070DD30(int, int, int, int);   // +0x74
-    virtual int GetAllFerryRoutes_0070DD30(int);   // +0x78
-    virtual int GetFerryRoutesInUse_0070DD30(int);   // +0x7c
-    virtual int GetFerryTerminalCount_0070DD30(int);   // +0x80
-    virtual int GetWaterRoute_0070DD30(int, int, int, int, int);   // +0x84
-    virtual int GetTrafficStats_0070DD30();   // +0x88
-    virtual int GetTransitSwitchQueryData_0070DD30(int, int, int);   // +0x8c
-    virtual int AreLotsConnected_0070DD30(int, int);   // +0x90
-    virtual int GetConnectedOccupantCount_0070DD30(int, int);   // +0x94
-    virtual int GetConnectedDestinationCount_0070DD30(int, int);   // +0x98
-    virtual int GetSubnetworksForLot_0070DD30(int, int);   // +0x9c
-    virtual int GetSubnetworksInRectangle_0070DD30(int, int);   // +0xa0
-    virtual int GetSubnetworksInRegion_0070DD30(int, int);   // +0xa4
-    virtual int GetOccupantCountForAllSubnetworks_0070DD30(int, int);   // +0xa8
-    virtual int slot43_0070DD30(int);   // +0xac
-};
-struct cISC4TrafficSimulator_VT_0070DD30 {        // interface of cSC4TrafficSimulator, 44 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetSimulatorType_0070DD30();   // +0x14
-    virtual int CreatePathFinder_0070DD30(int);   // +0x18
-    virtual int SetupPathFinderForLot_0070DD30(int, int);   // +0x1c
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___0070DD30();   // +0x20
-    virtual int GetCommercialTrafficMap__folded_getter__ecx_38h___0070DD30();   // +0x24
-    virtual int GetCongestionMap__folded_getter__ecx_48h___0070DD30();   // +0x28
-    virtual int GetBackgroundTraffic_0070DD30(int, int);   // +0x2c
-    virtual int GetTrafficEdgeDensity_0070DD30(int, int, int, int);   // +0x30
-    virtual int GetTripLengthMap__folded_getter__ecx_44h___0070DD30();   // +0x34
-    virtual int GetTripScale_0070DD30();   // +0x38
-    virtual int GetTripScaleForDisplay_0070DD30();   // +0x3c
-    virtual int IsRoadDamaged_0070DD30(int, int);   // +0x40
-    virtual int CheckRailAccident_0070DD30(int, int);   // +0x44
-    virtual int GetLastMonthlyIncome_0070DD30();   // +0x48
-    virtual int SetMaxTripCapacity_0070DD30(int, int, int);   // +0x4c
-    virtual int GetMaxTripCapacity_0070DD30(int, int);   // +0x50
-    virtual int GetTrafficArrived_0070DD30(int, int);   // +0x54
-    virtual int GetDesiredLotInsertionPoint_0070DD30();   // +0x58
-    virtual int GetCapacity_0070DD30(int, int, int);   // +0x5c
-    virtual int GetTravelTimeRatio_0070DD30(int, int, int);   // +0x60
-    virtual int GetConnectionCount_0070DD30(int, int, int);   // +0x64
-    virtual int GetTravelStrategyPercentages_0070DD30(int, int);   // +0x68
-    virtual int GetFreightScalingFactor_0070DD30();   // +0x6c
-    virtual int GetTransitSwitches_0070DD30(int);   // +0x70
-    virtual int GetFerryRouteBetweenTiles_0070DD30(int, int, int, int);   // +0x74
-    virtual int GetAllFerryRoutes_0070DD30(int);   // +0x78
-    virtual int GetFerryRoutesInUse_0070DD30(int);   // +0x7c
-    virtual int GetFerryTerminalCount_0070DD30(int);   // +0x80
-    virtual int GetWaterRoute_0070DD30(int, int, int, int, int);   // +0x84
-    virtual int GetTrafficStats_0070DD30();   // +0x88
-    virtual int GetTransitSwitchQueryData_0070DD30(int, int, int);   // +0x8c
-    virtual int AreLotsConnected_0070DD30(int, int);   // +0x90
-    virtual int GetConnectedOccupantCount_0070DD30(int, int);   // +0x94
-    virtual int GetConnectedDestinationCount_0070DD30(int, int);   // +0x98
-    virtual int GetSubnetworksForLot_0070DD30(int, int);   // +0x9c
-    virtual int GetSubnetworksInRectangle_0070DD30(int, int);   // +0xa0
-    virtual int GetSubnetworksInRegion_0070DD30(int, int);   // +0xa4
-    virtual int GetOccupantCountForAllSubnetworks_0070DD30(int, int);   // +0xa8
-    virtual int slot43_0070DD30(int);   // +0xac
-};
-// ---- end generated types ----
-//@@block 0070DD30
-struct G199T_0070DD30_0070DD30 { virtual void a0_0070DD30(); virtual void a1_0070DD30(); virtual void a2(); virtual void a3_0070DD30(); virtual void a4_0070DD30(); virtual void a5_0070DD30(); virtual void a6_0070DD30(); virtual void a7_0070DD30(); virtual void a8(); virtual void a9_0070DD30(); virtual void a10_0070DD30(); virtual void a11_0070DD30(); virtual void a12_0070DD30(); virtual void a13_0070DD30(); virtual void a14_0070DD30(); virtual void a15_0070DD30(); virtual void a16_0070DD30(); virtual void a17_0070DD30(); virtual void a18_0070DD30(); virtual void a19_0070DD30(); virtual void a20_0070DD30(); virtual void a21_0070DD30(); virtual void a22_0070DD30(); virtual void a23_0070DD30(); virtual void a24_0070DD30(); virtual bool V(); };
-struct G199S_0070DD30_0070DD30 { virtual void b0_0070DD30(); virtual void b1_0070DD30(); virtual void b2_0070DD30(); virtual void b3_0070DD30(); virtual void b4_0070DD30(); virtual void b5_0070DD30(); virtual void b6_0070DD30(); virtual void b7_0070DD30(); virtual void b8_0070DD30(); virtual void b9_0070DD30(); virtual void b10_0070DD30(); virtual void b11_0070DD30(); virtual void b12_0070DD30(); virtual void b13_0070DD30(); virtual void b14_0070DD30(); virtual void b15_0070DD30(); virtual void b16_0070DD30(); virtual void b17_0070DD30(); virtual void b18_0070DD30(); virtual void b19_0070DD30(); virtual void b20_0070DD30(); virtual void b21_0070DD30(); virtual void b22_0070DD30(); virtual void b23_0070DD30(); virtual void b24_0070DD30(); virtual void b25_0070DD30(); virtual void b26_0070DD30(); virtual void b27_0070DD30(); virtual void b28_0070DD30(); virtual void b29_0070DD30(); virtual void b30_0070DD30(); virtual void b31_0070DD30(); virtual void b32_0070DD30(); virtual void b33_0070DD30(); virtual void b34_0070DD30(); virtual void b35_0070DD30(); virtual void b36_0070DD30(); virtual void b37_0070DD30(); virtual G199T_0070DD30_0070DD30 *Get(int i); };
-G199S_0070DD30_0070DD30 *G199G_00913D7A_0070DD30();
-struct G199H_0070DD30_0070DD30 {
-  char pad_0xad[0x28]; int f28, f2c;
-  void F(int *px, int *py, bool flip);
-};
-#pragma code_seg(".text$0070DD30")
-void G199H_0070DD30_0070DD30::F(int *px, int *py, bool flip)
+// cSC4TrafficSimulator: runs the path search of one trip and applies the route it finds. When the search
+// asks for a way back as well, the second path finder is set up from the first one and run after it.
+// Returns the result of the path finder: 0 no path, 2 not finished yet.
+#include <vector>
+typedef unsigned int uint32_t;
+typedef unsigned short uint16_t;
+typedef unsigned char uint8_t;
+
+struct cSC4Rect
 {
-  bool ok = true;
-  G199T_0070DD30_0070DD30 *t = G199G_00913D7A_0070DD30()->Get(0);
-  if (t) ok = t->V() == 1;
-  if (flip) ok = !ok;
-  int x = *px;
-  if (ok) {
-    if (x < 0) ++*py;
-    else if (x > f28) --*py;
-    else if (*py < 0) *px = x - 1;
-    else if (*py > f2c) *px = x + 1;
-  } else {
-    if (x < 0) --*py;
-    else if (x > f28) ++*py;
-    else if (*py < 0) *px = x + 1;
-    else if (*py > f2c) *px = x - 1;
-  }
+	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }   // out-of-line copy at 0x43FDE0
+	int left, top, right, bottom;
+};
+
+struct tPathNode
+{
+	char pad_0x00[0x13];
+	uint8_t travelType;                             // +0x13
+};
+typedef std::vector<uint8_t> tCompressedRoute;
+
+class cSC4PathFinder
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void SetFlag(int flags);               // +0x14
+	virtual void vfn_0x18();
+	virtual void ClearAllFlags();                           // +0x1c
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+	virtual int FindPath();                         // +0x5c
+	virtual uint32_t GetTrafficArrived();               // +0x60
+	virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual void GetEndCell(int *x, int *z);    // +0x6c
+	virtual void vfn_0x70(); virtual void vfn_0x74();
+	virtual bool vfn_0x78();                        // true when no way back is needed
+	virtual void vfn_0x7c();
+	virtual void GetCompressedRoute(tCompressedRoute *route, uint32_t *travelTypes);   // +0x80
+
+	char pad_0x04[0xc];
+	tPathNode *path;                                // +0x10
+	char pad_0x14[4];
+	cSC4Rect goal;                                  // +0x18
+	cSC4Rect start;                                 // +0x28
+	char pad_0x38[0x58 - 0x38];
+	int startX, startZ;                             // +0x58, the cell where the path begins
+	char pad_0x60[4];
+	uint16_t field_0x64;
+	uint16_t startTravelTypes;                      // +0x66
+	uint32_t field_0x68;
+	uint32_t travellers;                            // +0x6c
+	char pad_0x70[0x80 - 0x70];
+	int destinationType;                            // +0x80
+	char pad_0x84[0x90 - 0x84];
+	int field_0x90;
+	char pad_0x94[0xee - 0x94];
+	short parkingX, parkingZ;                       // +0xee, -2 when the cars are not parked
+	uint8_t parkingDirection;                       // +0xf2
+};
+
+class cISC4Lot
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void GetBoundingRect(cSC4Rect &rect);   // +0x38
+};
+class cISC4LotManager
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual cISC4Lot *GetLot(int x, int z, bool unknown);   // +0x18
+};
+extern cISC4LotManager *gLotManager;                // 0xB43D08
+
+struct tTrip
+{
+	tCompressedRoute route;                         // +0x00
+	tCompressedRoute returnRoute;                   // +0x0c
+	int travellers;                                 // +0x18
+	uint8_t purpose;                                // +0x1c
+	uint8_t wealth;
+	bool isOneWay : 1;                              // +0x1e
+	bool isNotApplied : 1;
+	uint8_t state;
+	uint16_t destinationX, destinationZ;            // +0x20
+	int field_0x24;
+	uint32_t travelTypes;                           // +0x28, one bit for each
+};
+struct tTripSearch
+{
+	enum { kFindRoute = 0, kFindRouteAgain = 1, kFindReturnRoute = 2 };
+	char pad_0x00[0x48];
+	int state;                                      // +0x48
+	char field_0x4c;
+	bool needsReturnRoute;                          // +0x4d
+};
+struct tNeighborConnection
+{
+	uint16_t networkFlags;
+	uint16_t cityIndex;
+	float commuteCost;
+};
+const int kHighwayFlags = 0x1108;
+
+class cSC4TrafficSimulator
+{
+public:
+	int PerformPathSearch(tTripSearch *search, tTrip *trip);
+private:
+	void ApplyRoute(const tCompressedRoute *route, uint32_t travellers, cSC4Rect destination, short toX, short toZ, int tripDirection, uint8_t purpose);   // 0x719910
+	tNeighborConnection *GetTrafficNeighborConnection(int x, int z);   // 0x70F970
+	void FindHighwayReturnTile(int *x, int *z, bool unknown);          // 0x70DD30
+
+	char pad_0x000[0x28];
+	int lastCellX, lastCellZ;                       // +0x28
+	char pad_0x030[0x88 - 0x30];
+	tNeighborConnection *westConnections; char pad_0x8c[8];
+	tNeighborConnection *northConnections; char pad_0x98[8];
+	tNeighborConnection *eastConnections; char pad_0xa4[8];
+	tNeighborConnection *southConnections; char pad_0xb0[0x18c - 0xb0];
+	cSC4Rect cityRect;                              // +0x18c
+	char pad_0x19c[0x830 - 0x19c];
+	cSC4PathFinder *pathFinder;                     // +0x830
+	cSC4PathFinder *returnPathFinder;               // +0x834
+};
+
+class cISC4RegionalCity
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60();
+	virtual bool vfn_0x64();                        // +0x64
+};
+class cIGZFrameWork
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
+	virtual void vfn_0x90(); virtual void vfn_0x94();
+	virtual cISC4RegionalCity *vfn_0x98(int unknown);   // +0x98
+};
+cIGZFrameWork *GetFrameWork();                      // 0x913D7A
+// integrated (0x70DD30); its body has to be visible to the path search below
+#pragma code_seg(".text$0070DD30")
+void cSC4TrafficSimulator::FindHighwayReturnTile(int *cellX, int *cellZ, bool flip)
+{
+	bool rightHand = true;
+	cISC4RegionalCity *city = GetFrameWork()->vfn_0x98(0);
+	if (city)
+		rightHand = city->vfn_0x64() == 1;
+	if (flip)
+		rightHand = !rightHand;
+	int x = *cellX;
+	if (rightHand)
+	{
+		if (x < 0)
+			++*cellZ;
+		else if (x > lastCellX)
+			--*cellZ;
+		else if (*cellZ < 0)
+			*cellX = x - 1;
+		else if (*cellZ > lastCellZ)
+			*cellX = x + 1;
+	}
+	else
+	{
+		if (x < 0)
+			--*cellZ;
+		else if (x > lastCellX)
+			++*cellZ;
+		else if (*cellZ < 0)
+			*cellX = x + 1;
+		else if (*cellZ > lastCellZ)
+			*cellX = x - 1;
+	}
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
-
-
+#pragma code_seg(".text$0071C6C0")
+int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
+{
+	bool notApplied = trip->isNotApplied;
+	cSC4PathFinder *finder = pathFinder;
+	cSC4PathFinder *returnFinder = returnPathFinder;
+	int result;
+	if (search->state != tTripSearch::kFindReturnRoute)
+	{
+		result = finder->FindPath();
+		if (result == 2)
+		{
+			search->state = tTripSearch::kFindRouteAgain;
+			return 2;
+		}
+		if (result == 0)
+		{
+			search->state = tTripSearch::kFindRoute;
+			return 0;
+		}
+		int destinationX, destinationZ;
+		finder->GetEndCell(&destinationX, &destinationZ);
+		trip->destinationX = destinationX;
+		trip->destinationZ = destinationZ;
+		if (!search->needsReturnRoute)
+		{
+			finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
+			if (!notApplied)
+				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->purpose);
+			search->state = tTripSearch::kFindRoute;
+			return result;
+		}
+		if (finder->vfn_0x78())
+		{
+			trip->isOneWay = true;
+			finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
+			if (!notApplied)
+				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 2, trip->purpose);
+			search->state = tTripSearch::kFindRoute;
+			return result;
+		}
+		trip->isOneWay = false;
+		if (cityRect.Contains(finder->startX, finder->startZ))
+		{
+			cISC4LotManager *lotManager = gLotManager;
+			cISC4Lot *lot = lotManager->GetLot(finder->startX, finder->startZ, false);
+			if (lot)
+				lot->GetBoundingRect(returnFinder->goal);
+		}
+		else
+		{
+			int x = finder->startX;
+			int z = finder->startZ;
+			int travelType = finder->path->travelType;
+			if ((travelType == 1 || travelType == 2) && (GetTrafficNeighborConnection(x, z)->networkFlags & kHighwayFlags))
+				FindHighwayReturnTile(&x, &z, false);
+			returnFinder->goal.left = x;
+			returnFinder->goal.top = z;
+			returnFinder->goal.right = x;
+			returnFinder->goal.bottom = z;
+		}
+		if (cityRect.Contains(finder->goal.left, finder->goal.top))
+			returnFinder->start = finder->goal;
+		else
+		{
+			int x = finder->goal.left;
+			int z = finder->goal.top;
+			tNeighborConnection *connection = GetTrafficNeighborConnection(x, z);
+			if (connection && (connection->networkFlags & kHighwayFlags))
+			{
+				FindHighwayReturnTile(&x, &z, true);
+				returnFinder->start.left = x;
+				returnFinder->start.top = z;
+				returnFinder->start.right = x;
+				returnFinder->start.bottom = z;
+			}
+			else
+				returnFinder->start = finder->goal;
+		}
+		returnFinder->ClearAllFlags();
+		returnFinder->SetFlag(1);
+		returnFinder->field_0x68 = finder->travellers;
+		returnFinder->destinationType = 3;
+		returnFinder->field_0x64 = finder->field_0x64;
+		returnFinder->startTravelTypes = 1 << finder->path->travelType;
+		returnFinder->field_0x90 = finder->field_0x90;
+		if (finder->parkingX != -2)
+		{
+			returnFinder->parkingX = finder->parkingX;
+			returnFinder->parkingZ = finder->parkingZ;
+			returnFinder->parkingDirection = finder->parkingDirection;
+			returnFinder->SetFlag(8);
+		}
+		search->state = tTripSearch::kFindReturnRoute;
+	}
+	result = returnFinder->FindPath();
+	if (result == 2)
+		return 2;
+	search->state = tTripSearch::kFindRoute;
+	if (result == 0)
+		return 0;
+	finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
+	uint32_t returnTravelTypes;
+	returnFinder->GetCompressedRoute(&trip->returnRoute, &returnTravelTypes);
+	trip->travelTypes |= returnTravelTypes;
+	if (!notApplied)
+	{
+		ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->purpose);
+		ApplyRoute(&trip->returnRoute, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 1, trip->purpose);
+	}
+	return result;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/cSC4TrafficSimulator/GM1564_0070DD30_MU.cpp
+// merge-vas: 0071C6C0

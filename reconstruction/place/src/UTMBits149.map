@@ -1,7 +1,16 @@
 # COMDATs of src/o1/_unsorted/UTMBits149.cpp placed at their original addresses (tools/check.py)
 S __real@41000000 .rdata$00A8E178
+S __real@4b400000 .rdata$00AC2778
+L __real@4b400000
 S __real@3f851eb8 .rdata$00AC277C
+S __real@3d888889 .rdata$00AC2780
+L __real@3d888889
 R __real@c0000000
 R __real@40000000
 R __real@3a83126f
 R __real@4f800000
+R __real@3fe0000000000000
+R __real@3f18ee49
+R __real@3deaaefb
+R __real@3c93b945
+R __real@3e800000

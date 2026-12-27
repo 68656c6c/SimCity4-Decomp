@@ -1,4 +1,10 @@
 # COMDATs of src/game/std/SUB12171229_0074AB60_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?_M_advance@?$_Deque_iterator_base@I@_STL@@QAEXH@Z
+R __real@c020000000000000
+R __real@4020000000000000
+R __real@0000000000000000
+R __real@4000000000000000
 R ?_M_reallocate_map@?$deque@IV?$allocator@I@_STL@@@_STL@@IAEXI_N@Z
+R ?_M_insert_overflow@?$vector@UcShoreRec@@V?$allocator@UcShoreRec@@@_STL@@@_STL@@IAEXPAUcShoreRec@@ABU3@ABU__false_type@2@I_N@Z

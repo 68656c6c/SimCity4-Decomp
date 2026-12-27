@@ -1,2 +1,9 @@
 # COMDATs of src/game/cSTEWaterRipple/GM1753_00760EE0_MU.cpp placed at their original addresses (tools/check.py)
-R ??$__copy@PAUsVF_V3F_C4UB_T2F_00760EE0@@PAU1@H@_STL@@YAPAUsVF_V3F_C4UB_T2F_00760EE0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R __real@4b400000
+R __real@3f000000
+R ??$__copy@PAUtRippleVertex@@PAU1@H@_STL@@YAPAUtRippleVertex@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??0tRipple@@QAE@ABU0@@Z
+R ?push_back@?$vector@UtRippleVertex@@V?$allocator@UtRippleVertex@@@_STL@@@_STL@@QAEXABUtRippleVertex@@@Z
+R ?pop_back@?$list@UtRipple@@V?$allocator@UtRipple@@@_STL@@@_STL@@QAEXXZ
+R __real@3f800000
+N __real@4b400000 __real@4b400000$00AB45E8

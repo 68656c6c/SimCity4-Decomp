@@ -320,25 +320,6 @@ int __fastcall FUN_006ba3a0(int arg1)
   return i1;
 }
 
-#pragma code_seg(".text$006BA7B0")
-void __fastcall FUN_006ba7b0(int arg1, int _edx, int *arg2, int *arg3, int *arg4)
-{
-  int i1;
-  
-  *arg3 = 0;
-  *arg4 = 0;
-  *arg2 = 0;
-  i1 = *(int *)(arg1 + 0x1c);
-  if (i1 != *(int *)(arg1 + 0x20)) {
-    do {
-      *arg2 = *arg2 + (*(int *)(i1 + 0x14) - *(int *)(i1 + 0x18));
-      *arg4 = *arg4 + *(int *)(i1 + 0x14);
-      *arg3 = *arg3 + *(int *)(i1 + 0x18);
-      i1 = i1 + 0x20;
-    } while (i1 != *(int *)(arg1 + 0x20));
-  }
-  return;
-}
 
 #pragma code_seg(".text$006BA810")
 int __fastcall FUN_006ba810(int arg1)
@@ -353,3 +334,72 @@ int __fastcall FUN_006ba810(int arg1)
   return i1;
 }
 #pragma code_seg()
+
+#include <vector>
+#include <algorithm>
+// Class and member names are inferred.
+struct cGrowthShare_006BA7B0
+{
+	char pad_0x00[0xc];
+	bool active;                  // 0x0c
+	char pad_0x0d[7];
+	int capacity;                 // 0x14
+	int used;                     // 0x18
+	char pad_0x1c[4];
+};
+class cSC4GrowthDeveloper_006BA7B0
+{
+public:
+	void GetTotals(int *available, int *used, int *capacity);
+	void DistributeUsed();
+
+	char pad_0x00[0x10];
+	int shareCount;                     // 0x10
+	char pad_0x14[8];
+	std::vector<cGrowthShare_006BA7B0> shares;   // 0x1c
+};
+#pragma code_seg(".text$006BA7B0")
+void cSC4GrowthDeveloper_006BA7B0::GetTotals(int *available, int *used, int *capacity)
+{
+	*used = 0;
+	*capacity = 0;
+	*available = 0;
+	for (std::vector<cGrowthShare_006BA7B0>::iterator it = shares.begin(); it != shares.end(); ++it)
+	{
+		*available += it->capacity - it->used;
+		*capacity += it->capacity;
+		*used += it->used;
+	}
+}
+#pragma code_seg(".text$006BABC0")
+void cSC4GrowthDeveloper_006BA7B0::DistributeUsed()
+{
+	int used, capacity, available;
+	GetTotals(&available, &used, &capacity);
+	if (used > 0)
+	{
+		int activeCount = 0;
+		for (int i = 0; i < shareCount; i++)
+		{
+			if (shares[i].active)
+				activeCount++;
+		}
+		if (activeCount > 0)
+		{
+			int share = capacity / activeCount;
+			for (std::vector<cGrowthShare_006BA7B0>::iterator it = shares.begin(); it != shares.end(); ++it)
+			{
+				if (it->active)
+				{
+					int amount = std::min(used, share);
+					used -= amount;
+					it->used = amount;
+				}
+			}
+		}
+	}
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/cSC4GrowthDeveloper_006BA7B0/M27_006B7180.cpp
+// merge-vas: 006BABC0

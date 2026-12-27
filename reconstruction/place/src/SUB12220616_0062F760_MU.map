@@ -1,5 +1,10 @@
 # COMDATs of src/game/cSC4NetworkTool/SUB12220616_0062F760_MU.cpp placed at their original addresses (tools/check.py)
+S __real@41600000 .rdata$00A98F48
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ??1?$_List_base@PAVcISC4Occupant@@V?$ListAlloc@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
+R __real@3f847ae147ae147b
+R __real@00000000
+R __real@40800000
 R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
 R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z

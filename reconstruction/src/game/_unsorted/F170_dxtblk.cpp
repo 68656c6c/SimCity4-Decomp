@@ -38,12 +38,119 @@ static void __stdcall WriteBlock16(u16 *dst, const u16 *tab, u32 idx, int pitch)
 }
 #pragma code_seg()
 
-// Anchor: keeps the file-static WriteBlock16 referenced (its real callers are near misses).
-template<int N> struct cF170DxtAnchor
+// 565 to 1555, opaque
+inline u16 To1555(u16 color)
 {
-	static __declspec(noinline) void Run(u16 *dst, const u16 *tab, u32 idx, int pitch)
+	return (u16)(((color >> 1) & 0x7fe0) + (color & 0x1f) + 0x8000);
+}
+
+// 21/32 of a and 11/32 of b
+inline u16 Mix1555(u16 a, u16 b)
+{
+	u32 greenB = b & 0x83e0;
+	u32 greenA = a & 0x83e0;
+	u32 redBlueB = b & 0x7c1f;
+	u32 redBlueA = a & 0x7c1f;
+	return (u16)((((greenA * 21 + greenB * 11 + 0x80200) >> 5) & 0x83e0) + (((redBlueA * 21 + redBlueB * 11 + 0x4010) >> 5) & 0x7c1f));
+}
+
+// mean of a and b, per channel
+inline u16 Average1555(u32 a, u32 b)
+{
+	return (u16)((a | b) - (((a ^ b) >> 1) & 0x3def));
+}
+
+#pragma code_seg(".text$008D1F80")
+void BlockProc8D1F80(u16 *dstPixels, int pitch, const sBlk *blocks, int srcPitch, int blocksW, int blocksH)
+{
+	if (blocksW == 0 || blocksH == 0)
+		return;
+	u16 *dst = dstPixels;
+	const sBlk *src = blocks;
+	int srcSkip = srcPitch - blocksW;
+	int dstSkip = (pitch - blocksW * 2) * 4;
+	do
 	{
-		WriteBlock16(dst, tab, idx, pitch);
-	}
-};
-template struct cF170DxtAnchor<0>;
+		int n = blocksW;
+		do
+		{
+			u16 col[4];
+			col[0] = To1555(src->c0);
+			col[1] = To1555(src->c1);
+			if (src->c0 > src->c1)
+			{
+				col[2] = Mix1555(col[0], col[1]);
+				col[3] = Mix1555(col[1], col[0]);
+			}
+			else
+			{
+				col[2] = Average1555(col[0], col[1]);
+				col[3] = 0;
+			}
+			WriteBlock16(dst, col, src->idx, pitch);
+			dst += 4;
+			src++;
+		} while (--n);
+		src += srcSkip;
+		dst = (u16 *)((u8 *)dst + dstSkip);
+	} while (--blocksH);
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/_unsorted/F170_dxtblk.cpp
+// merge-vas: 008D1F80
+
+#pragma code_seg()
+inline u16 To4444_008D2140(u16 color)
+{
+	return (u16)(((color >> 4) & 0xf00) + ((color >> 3) & 0xf0) + ((color >> 1) & 0xf) + 0xf000);
+}
+inline u16 Mix4444_008D2140(u16 a, u16 b)
+{
+	u32 greenB = b & 0xf0f0;
+	u32 greenA = a & 0xf0f0;
+	u32 redBlueB = b & 0xf0f;
+	u32 redBlueA = a & 0xf0f;
+	return (u16)((((greenA * 11 + greenB * 5 + 0x8080) >> 4) & 0xf0f0) + (((redBlueA * 11 + redBlueB * 5 + 0x808) >> 4) & 0xf0f));
+}
+inline u16 Average4444_008D2140(u32 a, u32 b)
+{
+	return (u16)((a | b) - (((a ^ b) >> 1) & 0x7777));
+}
+#pragma code_seg(".text$008D2140")
+void BlockProc8D2140_008D2140(u16 *dstPixels, int pitch, const sBlk *blocks, int srcPitch, int blocksW, int blocksH)
+{
+	if (blocksW == 0 || blocksH == 0)
+		return;
+	u16 *dst = dstPixels;
+	const sBlk *src = blocks;
+	int srcSkip = srcPitch - blocksW;
+	int dstSkip = (pitch - blocksW * 2) * 4;
+	do
+	{
+		int n = blocksW;
+		do
+		{
+			u16 col[4];
+			col[0] = To4444_008D2140(src->c0);
+			col[1] = To4444_008D2140(src->c1);
+			if (src->c0 > src->c1)
+			{
+				col[2] = Mix4444_008D2140(col[0], col[1]);
+				col[3] = Mix4444_008D2140(col[1], col[0]);
+			}
+			else
+			{
+				col[2] = Average4444_008D2140(col[0], col[1]);
+				col[3] = 0;
+			}
+			WriteBlock16(dst, col, src->idx, pitch);
+			dst += 4;
+			src++;
+		} while (--n);
+		src += srcSkip;
+		dst = (u16 *)((u8 *)dst + dstSkip);
+	} while (--blocksH);
+}
+#pragma code_seg()
+// merge-vas: 008D2140

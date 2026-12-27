@@ -5,3 +5,4 @@ S __real@3f000000 .rdata$00A97C28
 L __real@3f000000
 S __real@3b83126f .rdata$00A97D78
 R __real@3e99999a
+R __real@3a83126f

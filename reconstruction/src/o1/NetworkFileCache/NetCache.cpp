@@ -339,3 +339,8 @@ bool cNetCache::HasName(const cRZString &key)
 }
 
 #pragma code_seg()
+
+// Bucket table growth of the cache map (0x008FC4F6): the insert instantiates it.
+template <int N> struct cUse { void Run(tCacheMap *map, const tCacheMap::value_type &v) { map->insert(v); } };
+template struct cUse<0>;
+// @place 008FC4F6 ?resize@?$hashtable@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@VcRZString@@UsCacheHash@@U?$_Select1st@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@@2@UsCacheEq@@V?$allocator@U?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@@2@@_STL@@QAEXI@Z

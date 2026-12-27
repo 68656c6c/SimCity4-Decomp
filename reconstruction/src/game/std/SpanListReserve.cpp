@@ -3,14 +3,8 @@
 #include <algorithm>
 typedef short int16_t;
 typedef int int32_t;
-struct cSpan
-{
-	cSpan() : y(0), left(0), right(0) {}
-	cSpan(int32_t row, int32_t l, int32_t r) : y(row), left((int16_t)l), right((int16_t)r) {}
-	cSpan(const cSpan &o) : y(o.y), left(o.left), right(o.right) {}
-	int32_t y;
-	int16_t left;
-	int16_t right;
-};
+// one horizontal run of a filled shape (as in Gfx930.cpp): the row, then its left and right end
+typedef std::pair<int16_t, int16_t> cSpanRange;
+typedef std::pair<int32_t, cSpanRange> cSpan;
 template class std::vector<cSpan>;
-// @place 009320D0 ?reserve@?$vector@UcSpan@@V?$allocator@UcSpan@@@_STL@@@_STL@@QAEXI@Z
+// @place 009320D0 ?reserve@?$vector@U?$pair@HU?$pair@FF@_STL@@@_STL@@V?$allocator@U?$pair@HU?$pair@FF@_STL@@@_STL@@@2@@_STL@@QAEXI@Z

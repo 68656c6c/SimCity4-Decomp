@@ -1,1 +1,12 @@
 # COMDATs of src/game/cSC4Airplane/GM945_004FCEF0_M.cpp placed at their original addresses (tools/check.py)
+S __real@41f00000 .rdata$00A94964
+L __real@41f00000
+R ??0cS3DVector3@@QAE@XZ
+R __real@00000000
+R __real@3f800000
+R __real@bf800000
+R __real@3dcccccd
+R __real@41200000
+R __real@3f000000
+R __real@38d1b717
+N __real@38d1b717 __real@38d1b717$00A94994

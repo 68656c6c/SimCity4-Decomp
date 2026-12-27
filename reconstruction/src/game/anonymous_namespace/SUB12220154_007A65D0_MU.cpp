@@ -37,6 +37,33 @@ void GetRotationSteps_007A65D0(int rotation, int pitch, int *stepX, int *stepY)
 		return;
 	}
 }
+// copies a square bitmap to dst, rotated by quarter turns, with full alpha
+#pragma code_seg(".text$007A66F0")
+void RotateBlt_007A65D0(cIGZBuffer *dst, const uint32_t *src, int srcPitch, uint32_t size, int rotation)
+{
+	int stepX, stepY;
+	GetRotationSteps_007A65D0(rotation, srcPitch, &stepX, &stepY);
+	int startX = stepX < 0 ? size - 1 : 0;
+	int startY = stepY < 0 ? size - 1 : 0;
+	src += -(startX * stepX + startY * stepY);
+	if (dst->Lock(0x8040))
+	{
+		uint32_t *dstRow = dst->GetPixels();
+		uint32_t dstPitch = dst->GetPitch();
+		for (uint32_t y = 0; y < size; ++y)
+		{
+			const uint32_t *srcPixel = src;
+			for (uint32_t x = 0; x < size; ++x)
+			{
+				dstRow[x] = *srcPixel | 0xff000000;
+				srcPixel += stepX;
+			}
+			src += stepY;
+			dstRow = (uint32_t *)((char *)dstRow + dstPitch);
+		}
+		dst->Unlock(0x8040);
+	}
+}
 #pragma code_seg(".text$007A67F0")
 void RotateBltDual_007A65D0(cIGZBuffer *dst, uint32_t *under, int underPitch, uint32_t size, cIGZBuffer *src, int rotation)
 {
@@ -87,3 +114,6 @@ void RotateBltDual_007A65D0(cIGZBuffer *dst, uint32_t *under, int underPitch, ui
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/anonymous_namespace/SUB12220154_007A65D0_MU.cpp
+// merge-vas: 007A66F0

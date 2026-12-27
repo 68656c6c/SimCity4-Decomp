@@ -1,1 +1,10 @@
 # COMDATs of src/game/_unsorted/GM243_0082CDF0_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@UcMeshVertex@@V?$allocator@UcMeshVertex@@@_STL@@@_STL@@IAEXPAUcMeshVertex@@ABU3@ABU__false_type@2@I_N@Z .text$0082CDF0
+R ??$__uninitialized_fill_n@PAUcMeshVertex@@IU1@@_STL@@YAPAUcMeshVertex@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$__copy@PAUcMeshVertex@@PAU1@H@_STL@@YAPAUcMeshVertex@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PAUcMeshVertex@@PAU1@@_STL@@YAPAUcMeshVertex@@PAU1@00ABU__false_type@0@@Z
+R __real@3f800000
+R __real@3d800000
+R __real@41000000
+R __real@00000000
+N __real@3d800000 __real@3d800000$00A8E174

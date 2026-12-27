@@ -1,4 +1,3 @@
-//@@block 004084E0
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
@@ -61,7 +60,7 @@ class cISC4Advisor_419D60
 {
 public:
     V1 V1 V1
-    virtual void Load(int row);                 // 0x0c
+    virtual void Init(int row);                 // 0x0c
 };
 class cSC4AdvisorSystem
 {
@@ -101,7 +100,7 @@ bool cSC4AdvisorSystem::UpdateAdvisors()
             {
                 cISC4Advisor_419D60 *advisor = GetAdvisor(id);
                 if (advisor)
-                    advisor->Load(row);
+                    advisor->Init(row);
                 else
                     CreateAdvisor(row);
             }
@@ -111,6 +110,45 @@ bool cSC4AdvisorSystem::UpdateAdvisors()
     return true;
 }
 #pragma code_seg()
+
+struct cIGZApp_004217C0
+{
+    V8 V1 V1
+    virtual cIGZPropTable_84E0 *vfn_0x28();   // +0x28
+};
+extern cIGZApp_004217C0 *DAT_00b207c0;
+extern const char *DAT_00b07d38;              // name of the advice table
+
+class cAdvice_004217C0
+{
+public:
+    bool ReadBase(uint32_t id);               // 0x00408C70
+    bool Read(uint32_t id);
+
+    uint8_t pad_0x00[0x88];
+    int mRow;                                 // +0x88
+    uint8_t pad_0x8C[0xC0 - 0x8C];
+    int mType;                                // +0xC0
+};
+
+#pragma code_seg(".text$004217C0")
+bool cAdvice_004217C0::Read(uint32_t id)
+{
+    bool result = ReadBase(id);
+    cIGZPropTable_84E0 *source = DAT_00b207c0->vfn_0x28();
+    cTablePropertyReader reader(source, DAT_00b07d38, mRow);
+    if (!reader.mValid)
+        return false;
+    cIGZPropTable_84E0 *table = reader.mState;
+    table->PushString("nd_type");
+    table->GetTable(-2);
+    int type = table->ToInteger(-1);
+    table->Pop(1);
+    mType = type;
+    table->SetTop(reader.mTop);
+    return result;
+}
+#pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cTablePropertyReader/GM1298_004084E0_M.cpp
-// merge-vas: 00419D60
+// merge-vas: 004217C0

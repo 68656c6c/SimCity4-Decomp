@@ -193,6 +193,180 @@ bool UOcc_0065E510::Read(Stream_006574A0 *s)
     return s->Failed() == 0;
 }
 #pragma code_seg()
+
+#include <list>
+#include <vector>
+#include "cRZAutoRefCount.h"
+
+extern float DAT_00b46778_0064A270;                  // the unset coordinate
+struct cWirePoint                                    // a cS3DVector3
+{
+    float x, y, z;
+    cWirePoint() : x(DAT_00b46778_0064A270), y(DAT_00b46778_0064A270), z(DAT_00b46778_0064A270) {}
+    cWirePoint(const cWirePoint &other) : x(other.x), y(other.y), z(other.z) {}
+    cWirePoint &operator=(const cWirePoint &other) { x = other.x; y = other.y; z = other.z; return *this; }
+};
+bool __cdecl ReadPoint(Stream_006574A0 *stream, cWirePoint *point);          // 0x5DA550
+struct tOccupantName { unsigned char length; };
+void __cdecl ReadOldName(Stream_006574A0 *stream, tOccupantName *name);      // 0x5DA930
+void __cdecl ReadName(Stream_006574A0 *stream, tOccupantName *name);         // 0x5DA710
+extern bool DAT_00b46764_0064CC20;
+void InitPowerPoleTables();                                                  // 0x64CC20
+
+class cIPowerPole
+{
+public:
+    virtual void vfn_0x00();
+    virtual unsigned AddRef();
+    virtual unsigned Release();
+};
+// the game's list::resize takes the value by reference (0x64BBA0)
+struct tWireOccupantList : std::list<cIPowerPole *>
+{
+    void resize(unsigned count, cIPowerPole *const &value = 0);
+};
+// the wires from this pole to one other pole
+struct tWireConnection
+{
+    cIPowerPole *pole;
+    tWireOccupantList occupants;
+    bool isConnected;
+    bool isVisible;
+    int cellX, cellZ;
+    std::vector<std::vector<cWirePoint> > wires;
+    std::vector<std::vector<cWirePoint> > shadows;
+};
+class cSC4PowerPoleBase                              // the interfaces before the occupant
+{
+public:
+    virtual void vfn_0x00();
+    char pad_0x04[8];
+};
+class cPowerPolePersist
+{
+public:
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual bool Read(Stream_006574A0 *stream);      // 0x10
+};
+class cSC4OccupantPart : public cPowerPolePersist    // 0x5E8D60 is its Read
+{
+public:
+    virtual bool Read(Stream_006574A0 *stream);
+    char pad_0x04[0x44];
+    unsigned char field_0x48, field_0x49;
+    char pad_0x4a[0xe];
+    float field_0x58;
+};
+class cSC4PowerPoleOccupant : public cSC4PowerPoleBase, public cSC4OccupantPart
+{
+public:
+    virtual bool Read(Stream_006574A0 *stream);
+    void InitConnectionPoints();                     // 0x649B30
+
+    // offsets from the occupant part at +0x0c, where Read is entered
+    tOccupantName name;                              // 0x5c
+    char pad_0x5d[0x37];
+    float position[3];                               // 0x94
+    std::vector<tWireConnection> connections;        // 0xa0
+    unsigned field_0xac;
+    cRZAutoRefCount<cIPowerPole> model;              // 0xb0
+    int bounds[4];                                   // 0xb4
+    char pad_0xc4[0x14];
+    cWirePoint *connectionPoints;                    // 0xd8
+    PtVec_006574A0 poleVertices;                     // 0xdc
+    PtVec_006574A0 wireVertices;                     // 0xe8
+    PtVec_006574A0 shadowVertices;                   // 0xf4
+    float field_0x100;
+    bool field_0x104, field_0x105;
+    unsigned char field_0x106;
+};
+#pragma code_seg(".text$0064EA00")
+bool cSC4PowerPoleOccupant::Read(Stream_006574A0 *stream)
+{
+    if (!DAT_00b46764_0064CC20)
+        InitPowerPoleTables();
+    unsigned short version;
+    stream->GetU16(&version);
+    if (version < 4)
+        return false;
+    if (cSC4OccupantPart::Read(stream))
+    {
+        if (version < 5)
+            ReadOldName(stream, &name);
+        else
+            ReadName(stream, &name);
+        stream->GetF32(&position[0]);
+        stream->GetF32(&position[1]);
+        stream->GetF32(&position[2]);
+        // count, j and k are shared by the loops below: the binary keeps each in one slot throughout
+        unsigned connectionCount, count, j, k;
+        stream->GetU32(&connectionCount);
+        connections.resize(connectionCount);
+        for (unsigned i = 0; i < connectionCount; i++)
+        {
+            ReadGZ_5D9730_006574A0(stream, 0x9c05c6a, &connections[i].pole, 0);
+            stream->GetU32(&count);
+            connections[i].occupants.resize(count);
+            for (std::list<cIPowerPole *>::iterator it = connections[i].occupants.begin(); it != connections[i].occupants.end(); ++it)
+                ReadGZ_5D9730_006574A0(stream, 0xc9c05c5d, &*it, 0);
+            ReadStr_5D9FA0_006574A0(stream, &connections[i].isConnected);
+            ReadStr_5D9FA0_006574A0(stream, &connections[i].isVisible);
+            int cell;
+            stream->GetI32(&cell);
+            connections[i].cellX = cell;
+            stream->GetI32(&cell);
+            connections[i].cellZ = cell;
+            stream->GetU32(&count);
+            connections[i].wires.resize(count);
+            for (j = 0; j < count; j++)
+            {
+                unsigned pointCount;
+                stream->GetU32(&pointCount);
+                connections[i].wires[j].resize(pointCount);
+                for (k = 0; k < pointCount; k++)
+                    ReadPoint(stream, &connections[i].wires[j][k]);
+            }
+            stream->GetU32(&count);
+            connections[i].shadows.resize(count);
+            for (j = 0; j < count; j++)
+            {
+                unsigned pointCount;
+                stream->GetU32(&pointCount);
+                connections[i].shadows[j].resize(pointCount);
+                for (k = 0; k < pointCount; k++)
+                    ReadPoint(stream, &connections[i].shadows[j][k]);
+            }
+        }
+        stream->GetU32(&field_0xac);
+        int bound;
+        stream->GetI32(&bound);
+        bounds[0] = bound;
+        stream->GetI32(&bound);
+        bounds[1] = bound;
+        stream->GetI32(&bound);
+        bounds[2] = bound;
+        stream->GetI32(&bound);
+        bounds[3] = bound;
+        InitConnectionPoints();
+        for (unsigned i = 0; i < 4; i++)
+            ReadPoint(stream, &connectionPoints[i]);
+        ReadPts_006574A0(stream, &poleVertices);
+        ReadPts_006574A0(stream, &wireVertices);
+        ReadPts_006574A0(stream, &shadowVertices);
+        stream->GetF32(&field_0x100);
+        ReadStr_5D9FA0_006574A0(stream, &field_0x104);
+        stream->GetU8(&field_0x48);
+        stream->GetU8(&field_0x49);
+        stream->GetF32(&field_0x58);
+        stream->GetU8(&field_0x106);
+        model = 0;
+    }
+    return !stream->Failed();
+}
+#pragma code_seg()
 // submitted: ploppable-llama; model claude-opus-5-5
 // merge-into: src/game/cSC4UndergroundConnectionOccupant/SUB12041511_006574A0_MU.cpp
 // merge-vas: 0065E510
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/cSC4UndergroundConnectionOccupant/SUB12041511_006574A0_MU.cpp
+// merge-vas: 0064EA00

@@ -1,1 +1,13 @@
 # COMDATs of src/game/cSTEOverlayManager/GM83_00738A10_M.cpp placed at their original addresses (tools/check.py)
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??0tOverlay@@QAE@XZ
+R ?UpdateDecal@cSTEOverlayManager@@QAEXAAUtDecal@@_N@Z
+R __real@3ff0000000000000
+R __real@40c90fdb
+R __real@00000000
+R __real@3f000000
+R __real@3f800000
+R ?Add@?$tSlotPool@UtDecal@@@@QAEHABUtDecal@@@Z
+R ?Add@?$tSlotPool@UtRingDecal@@@@QAEHABUtRingDecal@@@Z
+R ?Add@?$tSlotPool@UtOverlay@@@@QAEHABUtOverlay@@@Z
+R __real@4f800000

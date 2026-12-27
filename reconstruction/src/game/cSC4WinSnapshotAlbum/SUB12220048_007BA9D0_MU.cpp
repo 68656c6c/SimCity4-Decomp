@@ -2,7 +2,6 @@
 #include <vector>
 #include <algorithm>
 #include <string>
-//@@block 007BAEA0
 struct __declspec(novtable) cIGZString {
     virtual void vfn_0x0_007BA9D0(); virtual void vfn_0x4_007BA9D0(); virtual void vfn_0x8_007BA9D0(); virtual void vfn_0xc_007BA9D0();
     virtual void vfn_0x10_007BA9D0(); virtual void vfn_0x14_007BA9D0(); virtual void vfn_0x18_007BA9D0(); virtual void vfn_0x1c_007BA9D0();
@@ -40,7 +39,7 @@ struct cIAlbumList_007BA9D0 {
     virtual void vfn_0x20_007BA9D0(); virtual void vfn_0x24_007BA9D0();
     virtual void SetSelection_007BA9D0(int index, int notify);
     virtual void vfn_0x2c_007BA9D0();
-    virtual void vfn_0x30_007BA9D0(); virtual void vfn_0x34_007BA9D0(); virtual void vfn_0x38_007BA9D0(); virtual void vfn_0x3c_007BA9D0();
+    virtual int GetSelection(); virtual void vfn_0x34_007BA9D0(); virtual void vfn_0x38_007BA9D0(); virtual void vfn_0x3c_007BA9D0();
     virtual void vfn_0x40_007BA9D0(); virtual void vfn_0x44_007BA9D0(); virtual void vfn_0x48_007BA9D0(); virtual void vfn_0x4c_007BA9D0();
     virtual void vfn_0x50_007BA9D0(); virtual void vfn_0x54_007BA9D0(); virtual void vfn_0x58_007BA9D0(); virtual void vfn_0x5c_007BA9D0();
     virtual void vfn_0x60_007BA9D0(); virtual void vfn_0x64_007BA9D0(); virtual void vfn_0x68_007BA9D0();
@@ -53,7 +52,21 @@ struct cIAlbumList_007BA9D0 {
     virtual void vfn_0xc0_007BA9D0(); virtual void vfn_0xc4_007BA9D0();
     virtual void FindItem(int* index, cRZString* text);
 };
-struct cIGZWin;
+struct cIGZWinTextEdit {
+    virtual void vfn_0x0_007BA9D0(); virtual void vfn_0x4_007BA9D0(); virtual void vfn_0x8_007BA9D0(); virtual void vfn_0xc_007BA9D0();
+    virtual void vfn_0x10_007BA9D0(); virtual void vfn_0x14_007BA9D0(); virtual void vfn_0x18_007BA9D0(); virtual void vfn_0x1c_007BA9D0();
+    virtual void vfn_0x20_007BA9D0(); virtual void vfn_0x24_007BA9D0(); virtual void vfn_0x28_007BA9D0(); virtual void vfn_0x2c_007BA9D0();
+    virtual void vfn_0x30_007BA9D0(); virtual void vfn_0x34_007BA9D0(); virtual void vfn_0x38_007BA9D0(); virtual void vfn_0x3c_007BA9D0();
+    virtual void vfn_0x40_007BA9D0(); virtual void vfn_0x44_007BA9D0(); virtual void vfn_0x48_007BA9D0(); virtual void vfn_0x4c_007BA9D0();
+    virtual void vfn_0x50_007BA9D0(); virtual void vfn_0x54_007BA9D0(); virtual void vfn_0x58_007BA9D0(); virtual void vfn_0x5c_007BA9D0();
+    virtual void vfn_0x60_007BA9D0(); virtual void vfn_0x64_007BA9D0(); virtual void vfn_0x68_007BA9D0(); virtual void vfn_0x6c_007BA9D0();
+    virtual void vfn_0x70_007BA9D0(); virtual void vfn_0x74_007BA9D0(); virtual void vfn_0x78_007BA9D0(); virtual void vfn_0x7c_007BA9D0();
+    virtual void vfn_0x80_007BA9D0(); virtual void vfn_0x84_007BA9D0(); virtual void vfn_0x88_007BA9D0(); virtual void vfn_0x8c_007BA9D0();
+    virtual void vfn_0x90_007BA9D0(); virtual void vfn_0x94_007BA9D0(); virtual void vfn_0x98_007BA9D0(); virtual void vfn_0x9c_007BA9D0();
+    virtual void vfn_0xa0_007BA9D0(); virtual void vfn_0xa4_007BA9D0(); virtual void vfn_0xa8_007BA9D0(); virtual void vfn_0xac_007BA9D0();
+    virtual void vfn_0xb0_007BA9D0(); virtual void vfn_0xb4_007BA9D0(); virtual void vfn_0xb8_007BA9D0(); virtual void vfn_0xbc_007BA9D0();
+    virtual void SetText(cRZString* text, int notify);   // +0xc0
+};
 struct cIGZWin {
     virtual void vfn_0x0_007BA9D0(); virtual void vfn_0x4_007BA9D0(); virtual void vfn_0x8_007BA9D0(); virtual void vfn_0xc_007BA9D0();
     virtual void vfn_0x10_007BA9D0(); virtual void vfn_0x14_007BA9D0(); virtual void vfn_0x18_007BA9D0(); virtual void vfn_0x1c_007BA9D0();
@@ -69,7 +82,7 @@ struct cIGZWin {
     virtual void vfn_0x90_007BA9D0(); virtual void vfn_0x94_007BA9D0(); virtual void vfn_0x98_007BA9D0(); virtual void vfn_0x9c_007BA9D0();
     virtual void vfn_0xa0_007BA9D0(); virtual void vfn_0xa4_007BA9D0(); virtual void vfn_0xa8_007BA9D0(); virtual void vfn_0xac_007BA9D0();
     virtual void vfn_0xb0_007BA9D0(); virtual void vfn_0xb4_007BA9D0(); virtual void vfn_0xb8_007BA9D0(); virtual void vfn_0xbc_007BA9D0();
-    virtual void SetCaption(cRZString* text, int flags);
+    virtual void vfn_0xc0_007BA9D0();
     virtual void vfn_0xc4_007BA9D0(); virtual void vfn_0xc8_007BA9D0(); virtual void vfn_0xcc_007BA9D0();
     virtual void vfn_0xd0_007BA9D0(); virtual void vfn_0xd4_007BA9D0(); virtual void vfn_0xd8_007BA9D0(); virtual void vfn_0xdc_007BA9D0();
     virtual void vfn_0xe0_007BA9D0(); virtual void vfn_0xe4_007BA9D0(); virtual void vfn_0xe8_007BA9D0(); virtual void vfn_0xec_007BA9D0();
@@ -97,9 +110,9 @@ public:
     char pad_0x10[0x20 - 0x10];
     cImageWin_007BA9D0* mpImage;
     cIAlbumList_007BA9D0* mpList;
-    cIGZWin* mpCaption;
+    cIGZWinTextEdit* mpCaption;
     char pad_0x2c[0x30 - 0x2c];
-    cIGZWin* mpName;
+    cIGZWinTextEdit* mpName;
     char pad_0x34[0x3c - 0x34];
     bool mMultiple;
     char pad_0x3d[3];
@@ -120,6 +133,7 @@ public:
     bool FUN_007b93c0_007BA9D0(cRZString* path, cRZString* out);
     bool FUN_007ba180_007BA9D0(cRZString* path, cRZString* out);
     bool ShowGraphic(const cRZString* name, bool refresh);
+    bool SetInitialFile();
     int update_list_of_album_directories_007BA9D0(bool* changed, bool flag);
 };
 #pragma code_seg(".text$007BA9D0")
@@ -153,12 +167,12 @@ bool cSC4WinSnapshotAlbum_007BA9D0::ShowGraphic(const cRZString* name, bool refr
         {
             cRZString caption;
             FUN_007b93c0_007BA9D0(&path, &caption);
-            mpCaption->SetCaption(&caption, 0);
+            mpCaption->SetText(&caption, 0);
         }
         if (mpName)
         {
             FUN_007ba180_007BA9D0(&path, &mGraphicName);
-            mpName->SetCaption(&mGraphicName, 0);
+            mpName->SetText(&mGraphicName, 0);
         }
         refresh = !mImages.empty();
         cIGZWin* w = mpWin->GetChildWindowFromID(0xaa8cd139);
@@ -269,6 +283,36 @@ int cSC4WinSnapshotAlbum_007BA9D0::update_list_of_album_directories_007BA9D0(boo
     return mAlbums.size();
 }
 #pragma code_seg()
+// The visible body of ShowGraphic (above) lets cl drop the unused stores of the local file name, as in the original.
+#pragma code_seg(".text$007BC120")
+bool cSC4WinSnapshotAlbum_007BA9D0::SetInitialFile()
+{
+    if (mAlbumRoot.empty() || mAlbums.empty())
+        return true;
+    if (mCurrentAlbum.empty() && mpList)
+    {
+        int selection = mpList->GetSelection();
+        if (selection < 0 || (unsigned)selection >= mAlbums.size())
+            mpList->SetSelection_007BA9D0(0, 1);
+    }
+    cRZString path;
+    cRZString file;
+    path = mAlbumRoot;
+    path += mCurrentAlbum;
+    path += mCaptionPath;
+    if (mImages.empty() || mCaptionPath.empty() || !RZFileExists_007BA9D0(&path))
+    {
+        RefreshGraphicList_007BA9D0(0);
+        if (mImages.empty())
+            return false;
+        mCaptionPath = mImages.front();
+    }
+    file = mCaptionPath;
+    mCaptionPath.clear();
+    FUN_007b7230_007BA9D0(0, mImages.size());
+    return ShowGraphic(&file, false);
+}
+#pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSC4WinSnapshotAlbum/SUB12220048_007BA9D0_MU.cpp
-// merge-vas: 007BAEA0
+// merge-vas: 007BC120

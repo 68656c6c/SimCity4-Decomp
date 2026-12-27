@@ -435,12 +435,5 @@ cWaveStream::~cWaveStream()
 	Close();
 }
 
-#pragma code_seg(".text$0094A2AB")
-void cMp3Decoder::Reset()
-{
-	*(uint32_t *)(data + 0x4A48) = 0;
-	*(uint32_t *)(data + 0x4A50) = 0;
-	*(bool *)(data + 0x4A5C) = true;
-}
 
 #pragma code_seg()

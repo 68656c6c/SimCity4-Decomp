@@ -1,1 +1,5 @@
 # COMDATs of src/game/_unsorted/SUB12182206_005AC070_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BB@KIBLNMGM@camera_collision?$AA@ .rdata$00AA0CB0
+R ?AsPPVoid@?$cRZAutoRefCount@UcISC4VisualEffect_005AD890@@@@QAEPAPAXXZ
+R __real@3f800000
+R __real@00000000

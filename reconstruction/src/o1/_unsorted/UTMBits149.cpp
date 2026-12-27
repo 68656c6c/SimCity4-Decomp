@@ -162,6 +162,41 @@ static void LatticeResp(const float *k, float *out)
 	}
 }
 
+#pragma code_seg(".text$0096CD17")
+static void FilterPass(sUTM *s, int idx, int count)
+{
+	float a[12];
+	LatticeResp(s->k, a);
+	float *o = &s->out[idx];
+	for (; count > 0; count--, o += 12)
+	{
+		s->h[11] = a[0] * s->h[0] + a[1] * s->h[1] + a[2] * s->h[2] + a[3] * s->h[3] + a[4] * s->h[4] + a[5] * s->h[5] + a[6] * s->h[6] + a[7] * s->h[7] + a[8] * s->h[8] + a[9] * s->h[9] + a[10] * s->h[10] + a[11] * s->h[11] + o[0];
+		o[0] = s->h[11] + 12582912.0f;
+		s->h[10] = a[1] * s->h[0] + a[2] * s->h[1] + a[3] * s->h[2] + a[4] * s->h[3] + a[5] * s->h[4] + a[6] * s->h[5] + a[7] * s->h[6] + a[8] * s->h[7] + a[9] * s->h[8] + a[10] * s->h[9] + a[11] * s->h[10] + a[0] * s->h[11] + o[1];
+		o[1] = s->h[10] + 12582912.0f;
+		s->h[9] = a[2] * s->h[0] + a[3] * s->h[1] + a[4] * s->h[2] + a[5] * s->h[3] + a[6] * s->h[4] + a[7] * s->h[5] + a[8] * s->h[6] + a[9] * s->h[7] + a[10] * s->h[8] + a[11] * s->h[9] + a[0] * s->h[10] + a[1] * s->h[11] + o[2];
+		o[2] = s->h[9] + 12582912.0f;
+		s->h[8] = a[3] * s->h[0] + a[4] * s->h[1] + a[5] * s->h[2] + a[6] * s->h[3] + a[7] * s->h[4] + a[8] * s->h[5] + a[9] * s->h[6] + a[10] * s->h[7] + a[11] * s->h[8] + a[0] * s->h[9] + a[1] * s->h[10] + a[2] * s->h[11] + o[3];
+		o[3] = s->h[8] + 12582912.0f;
+		s->h[7] = a[4] * s->h[0] + a[5] * s->h[1] + a[6] * s->h[2] + a[7] * s->h[3] + a[8] * s->h[4] + a[9] * s->h[5] + a[10] * s->h[6] + a[11] * s->h[7] + a[0] * s->h[8] + a[1] * s->h[9] + a[2] * s->h[10] + a[3] * s->h[11] + o[4];
+		o[4] = s->h[7] + 12582912.0f;
+		s->h[6] = a[5] * s->h[0] + a[6] * s->h[1] + a[7] * s->h[2] + a[8] * s->h[3] + a[9] * s->h[4] + a[10] * s->h[5] + a[11] * s->h[6] + a[0] * s->h[7] + a[1] * s->h[8] + a[2] * s->h[9] + a[3] * s->h[10] + a[4] * s->h[11] + o[5];
+		o[5] = s->h[6] + 12582912.0f;
+		s->h[5] = a[6] * s->h[0] + a[7] * s->h[1] + a[8] * s->h[2] + a[9] * s->h[3] + a[10] * s->h[4] + a[11] * s->h[5] + a[0] * s->h[6] + a[1] * s->h[7] + a[2] * s->h[8] + a[3] * s->h[9] + a[4] * s->h[10] + a[5] * s->h[11] + o[6];
+		o[6] = s->h[5] + 12582912.0f;
+		s->h[4] = a[7] * s->h[0] + a[8] * s->h[1] + a[9] * s->h[2] + a[10] * s->h[3] + a[11] * s->h[4] + a[0] * s->h[5] + a[1] * s->h[6] + a[2] * s->h[7] + a[3] * s->h[8] + a[4] * s->h[9] + a[5] * s->h[10] + a[6] * s->h[11] + o[7];
+		o[7] = s->h[4] + 12582912.0f;
+		s->h[3] = a[8] * s->h[0] + a[9] * s->h[1] + a[10] * s->h[2] + a[11] * s->h[3] + a[0] * s->h[4] + a[1] * s->h[5] + a[2] * s->h[6] + a[3] * s->h[7] + a[4] * s->h[8] + a[5] * s->h[9] + a[6] * s->h[10] + a[7] * s->h[11] + o[8];
+		o[8] = s->h[3] + 12582912.0f;
+		s->h[2] = a[9] * s->h[0] + a[10] * s->h[1] + a[11] * s->h[2] + a[0] * s->h[3] + a[1] * s->h[4] + a[2] * s->h[5] + a[3] * s->h[6] + a[4] * s->h[7] + a[5] * s->h[8] + a[6] * s->h[9] + a[7] * s->h[10] + a[8] * s->h[11] + o[9];
+		o[9] = s->h[2] + 12582912.0f;
+		s->h[1] = a[10] * s->h[0] + a[11] * s->h[1] + a[0] * s->h[2] + a[1] * s->h[3] + a[2] * s->h[4] + a[3] * s->h[5] + a[4] * s->h[6] + a[5] * s->h[7] + a[6] * s->h[8] + a[7] * s->h[9] + a[8] * s->h[10] + a[9] * s->h[11] + o[10];
+		o[10] = s->h[1] + 12582912.0f;
+		s->h[0] = a[11] * s->h[0] + a[0] * s->h[1] + a[1] * s->h[2] + a[2] * s->h[3] + a[3] * s->h[4] + a[4] * s->h[5] + a[5] * s->h[6] + a[6] * s->h[7] + a[7] * s->h[8] + a[8] * s->h[9] + a[9] * s->h[10] + a[10] * s->h[11] + o[11];
+		o[11] = s->h[0] + 12582912.0f;
+	}
+}
+
 #pragma code_seg(".text$0096D461")
 void __cdecl DecodeUTM(const uint8_t *buf, void *table)
 {
@@ -184,16 +219,72 @@ void __cdecl DecodeUTM(const uint8_t *buf, void *table)
 		s->buf[i] = 0.0f;
 }
 
-#pragma code_seg()
-
-// Anchor: keeps the register-convention statics referenced (real callers FilterPass/DecodeFrame are near misses).
-template<int N> struct cF170UtmAnchor
+#pragma code_seg(".text$0096D51B")
+void __cdecl DecodeFrame(sUTM *s)
 {
-	static __declspec(noinline) void Run(sUTM *s, float *a, float *o)
+	float d[12];
+	float buf5[118];
+	float *tmp = buf5 + 5;
+	int i;
+	unsigned q = GetBits(s, 6);
+	int vflag = q < (unsigned)s->n10;
+	d[0] = (gUTab6[q] - s->k[0]) * 0.25f;
+	for (i = 1; i < 4; i++)
+		d[i] = (gUTab6[GetBits(s, 6)] - s->k[i]) * 0.25f;
+	for (i = 4; i < 12; i++)
+		d[i] = (gUTab5[GetBits(s, 5)] - s->k[i]) * 0.25f;
+	for (i = 216; i < 648; i += 108)
 	{
-		ReadResidual(s, 0, o, 1);
-		ReadResidual(s, 1, o, 2);
-		LatticeResp(s->k, a);
+		int lag = i - GetBits(s, 8);
+		float g = (float)GetBits(s, 4) * 0.06666667f;
+		float amp = s->pw[GetBits(s, 6)];
+		if (s->flag == 0)
+			ReadResidual(s, vflag, &tmp[0], 1);
+		else
+		{
+			int ph = GetBits(s, 1);
+			int ip = GetBits(s, 1);
+			ReadResidual(s, vflag, &tmp[ph], 2);
+			if (ip)
+			{
+				for (int j = 0; j < 54; j++)
+					tmp[1 - ph + 2 * j] = 0.0f;
+			}
+			else
+			{
+				for (int j = 0; j < 5; j++)
+					buf5[j] = 0.0f;
+				for (int j = 0; j < 5; j++)
+					buf5[113 + j] = 0.0f;
+				float *missing = &tmp[1 - ph];
+				for (int j = 0; j < 54; j++)
+				{
+					float *P = &missing[2 * j];
+					P[0] = (P[-5] + P[5]) * 0.01803268f - (P[-3] + P[3]) * 0.11459156f + (P[-1] + P[1]) * 0.59738594f;
+				}
+				amp *= 0.5;
+			}
+		}
+		for (int n = 0; n < 108; n++)
+			s->out[i - 216 + n] = amp * tmp[n] + g * s->buf[lag + n];
 	}
-};
-template struct cF170UtmAnchor<0>;
+	for (i = 0; i < 324; i++)
+		s->buf[i] = s->out[108 + i];
+	for (i = 0; i < 12; i++)
+		s->k[i] += d[i];
+	FilterPass(s, 0, 1);
+	for (i = 0; i < 12; i++)
+		s->k[i] += d[i];
+	FilterPass(s, 12, 1);
+	for (i = 0; i < 12; i++)
+		s->k[i] += d[i];
+	FilterPass(s, 24, 1);
+	for (i = 0; i < 12; i++)
+		s->k[i] += d[i];
+	FilterPass(s, 36, 33);
+}
+
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/o1/_unsorted/UTMBits149.cpp
+// merge-vas: 0096CD17 0096D51B

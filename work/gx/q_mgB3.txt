@@ -1,0 +1,10 @@
+dec/mgB_005CFC40u_m.cpp:!GM827_005CF610_M.cpp
+dec/mgB_00730A80u_m.cpp:!SUB12222137_0072D200_MU.cpp
+dec/mgB_006804D0u_m.cpp:!SUB12220154_00680030_MU.cpp
+dec/mgB_00737D40u_m.cpp:!GM83_00738A10_M.cpp
+dec/mgB_0042AA40u_m.cpp:!SUB12132125_0043E0E0_MU.cpp
+dec/mgB_0095A250u_m.cpp:!GZWinPropReaders.cpp
+dec/mgB_008FC4F6u_m.cpp:!NetCache.cpp
+dec/mgB_007393B0u_m.cpp:!GM168_0048ED90_M.cpp
+dec/mgB_005AD890w_m.cpp:!SUB12182206_005AC070_MU.cpp
+dec/mgB_00928FDD_m.cpp:SUB12270351_00928FDD_MU.cpp

@@ -25,6 +25,7 @@ struct G179_C_004D95D0 : G102W_004D8AC0 {
     bool F5FB190();
     void F9160(void* p, int n);
     bool OnKeyDown(unsigned key, unsigned flags);
+    bool OnKeyUp(unsigned key, unsigned flags);
 };
 #pragma code_seg(".text$004D95D0")
 bool G179_C_004D95D0::OnKeyDown(unsigned key, unsigned flags)
@@ -37,6 +38,18 @@ bool G179_C_004D95D0::OnKeyDown(unsigned key, unsigned flags)
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
+// The key-up counterpart of OnKeyDown: Shift and Ctrl change the light position.
+#pragma code_seg(".text$004D96E0")
+bool G179_C_004D95D0::OnKeyUp(unsigned key, unsigned flags)
+{
+	if ((key == 0x10 || key == 0x11) && fe8)
+	{
+		Apply(flags);
+		F9160(ff0, 1);
+	}
+	return false;
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/_unsorted/GM102_004D8AC0_M.cpp
-// merge-vas: 004D95D0
+// merge-vas: 004D96E0

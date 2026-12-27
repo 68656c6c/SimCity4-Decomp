@@ -41,6 +41,7 @@ struct cAttractor_004F8920 {
     char pad_0x0[0x10]; cProps_004F8920 *props; char pad_0x14[0xc]; Vec3_004F8920 pos; char pad_0x2c[8];
     float radius; char pad_0x38[0x14]; std::list<cAttractor_004F8920 *> others; char pad_0x50[4]; Vec3_004F8920 center;
     void Update(Vec3_004F8920 *dir, Vec3_004F8920 *pos);
+    void UpdateFromView();
 };
 #pragma code_seg(".text$004F8920")
 void cAttractor_004F8920::Update(Vec3_004F8920 *dir, Vec3_004F8920 *from)
@@ -87,3 +88,39 @@ void cAttractor_004F8920::Update(Vec3_004F8920 *dir, Vec3_004F8920 *from)
 }
 #pragma code_seg()
 // submitted: ploppable-llama; model claude-fable-5-2
+struct cISC4View_004F8F00
+{
+	virtual void vfn_0x00_004F8F00(); virtual void AddRef(); virtual void Release();
+	char pad_0x04[0xc - 4];
+	Vec3_004F8920 target;       // +0x0c
+	char pad_0x18[0x24 - 0x18];
+	Vec3_004F8920 position;     // +0x24
+};
+struct ViewRef_004F8F00
+{
+	cISC4View_004F8F00 *p;
+	ViewRef_004F8F00() : p(0) {}
+	~ViewRef_004F8F00() { if (p) p->Release(); }
+};
+struct cDirector_004F8F00 { char pad_0x00[0x64]; ViewRef_004F8F00 view; };
+cDirector_004F8F00 *GetCOMDirectorFDB5CA17();   // 0x4ECD60
+#pragma code_seg(".text$004F8F00")
+void cAttractor_004F8920::UpdateFromView()
+{
+	Vec3_004F8920 target(DAT_00b21af0_004F8920, DAT_00b21af0_004F8920, DAT_00b21af0_004F8920);
+	Vec3_004F8920 eye(DAT_00b21af0_004F8920, DAT_00b21af0_004F8920, DAT_00b21af0_004F8920);
+	cDirector_004F8F00 *director = GetCOMDirectorFDB5CA17();
+	cISC4View_004F8F00 *view = (director ? director->view : ViewRef_004F8F00()).p;
+	if (view)
+	{
+		eye = view->position;
+		target = view->target;
+	}
+	Vec3_004F8920 direction = eye - target;
+	Update(&direction, &target);
+}
+#pragma code_seg()
+
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/_unsorted/SUB12181310_004F8920_MU.cpp
+// merge-vas: 004F8F00

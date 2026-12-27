@@ -184,37 +184,63 @@ undefined4 * __fastcall FUN_00749040(undefined4 *arg1, int _edx, undefined4 *arg
 uint __fastcall FUN_00749130(int arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_00749540(int arg1);
 
-#pragma code_seg(".text$00744DE0")
-void __fastcall FUN_00744de0(int arg1, int _edx, int *arg2)
+// The part of the water simulation grid that 00744DE0 and 00747720 use (names inferred, offsets from the binary).
+struct sWaterCell { float level; char pad_0x04[0x20]; };
+struct sWaterCells { char pad_0x00[0x18]; sWaterCell *cells; };
+struct sWaterRect { int left, top, right, bottom; };
+
+class cWaterGrid
 {
-  int i1;
-  int i2;
-  int i3;
-  int i4;
-  int i5;
-  
-  i5 = arg2[1];
-  if (i5 <= arg2[3]) {
-    i3 = arg2[2];
-    do {
-      i1 = *arg2;
-      i2 = *(int *)(arg1 + 0x38) * i5 + i1;
-      if (i1 <= i3) {
-        i4 = i2 * 4;
-        i2 = i2 * 0x24;
-        do {
-          *(undefined4 *)(i4 + *(int *)(arg1 + 0xe0)) =
-               *(undefined4 *)(i2 + *(int *)(*(int *)(arg1 + 0x24) + 0x18));
-          i3 = arg2[2];
-          i1 = i1 + 1;
-          i2 = i2 + 0x24;
-          i4 = i4 + 4;
-        } while (i1 <= i3);
-      }
-      i5 = i5 + 1;
-    } while (i5 <= arg2[3]);
-  }
-  return;
+public:
+	void CopyLevels(const sWaterRect *area);   // 0x00744DE0
+	void Step();                               // 0x007467F0
+	void AddTestWater();                       // 0x00747720
+
+private:
+	char pad_0x00[0x24];
+	sWaterCells *mCells;          // +0x24
+	char pad_0x28[0x38 - 0x28];
+	int mWidth;                   // +0x38
+	char pad_0x3c[0x40 - 0x3c];
+	sWaterRect mArea;             // +0x40
+	char pad_0x50[0xd4 - 0x50];
+	bool mActive;                 // +0xd4
+	char pad_0xd5[0xe0 - 0xd5];
+	float *mLevels;               // +0xe0
+	char pad_0xe4[0x19c - 0xe4];
+	sWaterRect mSource;           // +0x19c
+	int mStep;                    // +0x1ac
+};
+
+#pragma code_seg(".text$00744DE0")
+void cWaterGrid::CopyLevels(const sWaterRect *area)
+{
+	for (int y = area->top; y <= area->bottom; y++)
+	{
+		int x = area->left;
+		int index = mWidth * y + x;
+		for (; x <= area->right; x++, index++)
+			mLevels[index] = mCells->cells[index].level;
+	}
+}
+
+#pragma code_seg(".text$00747720")
+void cWaterGrid::AddTestWater()
+{
+	CopyLevels(&mArea);
+	mStep = 0;
+	mSource.top = 20;
+	mSource.left = 20;
+	mSource.right = 40;
+	mSource.bottom = 40;
+	for (int y = 20; y < mSource.bottom; y++)
+	{
+		int index = mWidth * y + mSource.left;
+		for (int x = mSource.left; x < mSource.right; x++, index++)
+			mCells->cells[index].level += 500.0f;
+	}
+	mActive = true;
+	Step();
 }
 
 #pragma code_seg(".text$00747DA0")
@@ -285,3 +311,6 @@ void  FUN_00749f50(int arg1, int arg2)
   return;
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/cSTETerrain/M28_00744DE0.cpp
+// merge-vas: 00747720

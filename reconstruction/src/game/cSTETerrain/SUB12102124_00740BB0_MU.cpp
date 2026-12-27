@@ -1,11 +1,79 @@
-struct TPt_00740BB0 { float x, z; };
-struct cSTETerrain_00740BB0 {
-    char pad_0xad[0x28]; unsigned cellsX; unsigned cellsZ;
-    void ComputeSpans(TPt_00740BB0* pts, int* lo, int* hi, int* minZ, int* maxZ);
+// cSTETerrain: calls a member function for the cells below a rotated square and returns the bounds of the cells it accepted.
+#pragma pointers_to_members(full_generality, multiple_inheritance)
+#include <math.h>
+#pragma intrinsic(sin, cos)
+
+struct tPoint2 { float x, z; };
+struct tRotatedRect { tPoint2 corners[4]; };
+
+// 0x00740AB0 sets up the corners. Its body precedes the caller in the binary's file: the caller keeps
+// `this` in edx, a scratch register, over the call because this function does not use it.
+#pragma code_seg(".text$00740AB0")
+void ComputeRectAroundPoint(tPoint2 *corners, float centerX, float centerZ, float width, float depth, float angle)
+{
+	float cosine = (float)cos(angle);
+	float sine = (float)sin(angle);
+	corners[0].x = width * -0.5f;
+	corners[0].z = depth * -0.5f;
+	corners[1].x = corners[0].x;
+	corners[1].z = -corners[0].z;
+	corners[2].x = -corners[0].x;
+	corners[2].z = corners[1].z;
+	corners[3].x = corners[2].x;
+	corners[3].z = corners[0].z;
+	for (int i = 0; i < 4; i++)
+	{
+		float z = sine * corners[i].x + cosine * corners[i].z;
+		corners[i].x = cosine * corners[i].x - sine * corners[i].z + centerX;
+		corners[i].z = z + centerZ;
+	}
+}
+#pragma code_seg()
+
+struct tCellBounds
+{
+	int left, top, right, bottom;
+
+	void Clear()
+	{
+		left = top = 0x7fffffff;
+		right = bottom = 0x80000000;
+	}
+	void Include(int x, int z)
+	{
+		if (x < left)
+			left = x;
+		if (x > right)
+			right = x;
+		if (z < top)
+			top = z;
+		if (z > bottom)
+			bottom = z;
+	}
 };
-extern float kInvCell_00740BB0;
+
+class cSTETerrain
+{
+public:
+	typedef bool (cSTETerrain::*tCellFunction)(int cell, void *context);
+
+	void ApplyToCells(int x, int z, float size, float angle, tCellFunction function, unsigned int repeatCount, void *context, tCellBounds *bounds);
+
+private:
+	void ComputeSpans(tPoint2 *pts, int *lo, int *hi, int *minZ, int *maxZ);   // 0x00740BB0
+
+	unsigned char pad_0x00[0x28];
+	unsigned int cellsX, cellsZ;         // +0x28
+	unsigned char pad_0x30[8];
+	int mVertexCountX;                   // +0x38
+};
+
+extern float kInvCell_00740BB0;     // 0xB0D688, one cell / 16 m
+
+// 0x00740BB0, as integrated in SUB12102124_00740BB0_MU.cpp. Visible to the caller in the binary: lastRow is compared in
+// memory at the head of the row loop, so cl knows that its address does not escape (0.303 without this body).
 #pragma code_seg(".text$00740BB0")
-void cSTETerrain_00740BB0::ComputeSpans(TPt_00740BB0* pts, int* lo, int* hi, int* minZ, int* maxZ)
+void cSTETerrain::ComputeSpans(tPoint2 *pts, int* lo, int* hi, int* minZ, int* maxZ)
 {
     *minZ = 0x7fffffff;
     *maxZ = 0x80000000;
@@ -38,4 +106,44 @@ void cSTETerrain_00740BB0::ComputeSpans(TPt_00740BB0* pts, int* lo, int* hi, int
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5
+
+#pragma code_seg(".text$00742440")
+void cSTETerrain::ApplyToCells(int x, int z, float size, float angle, tCellFunction function, unsigned int repeatCount, void *context, tCellBounds *bounds)
+{
+	int lastRow;
+	int firstRow;
+	tRotatedRect rect;
+	int lastCells[257];
+	int firstCells[257];
+	ComputeRectAroundPoint(rect.corners, x * 16.0f, z * 16.0f, size, size, angle);
+	ComputeSpans(rect.corners, firstCells, lastCells, &firstRow, &lastRow);
+	bounds->bottom = 0x80000000;
+	bounds->right = 0x80000000;
+	bounds->top = 0x7fffffff;
+	bounds->left = 0x7fffffff;
+	for (unsigned int i = 0; i < repeatCount; ++i)
+	{
+		for (int row = firstRow; row <= lastRow; ++row)
+		{
+			int cell = row * mVertexCountX + firstCells[row];
+			for (int column = firstCells[row]; column <= lastCells[row]; ++column, ++cell)
+			{
+				if ((this->*function)(cell, context))
+				{
+					if (column < bounds->left)
+						bounds->left = column;
+					if (column > bounds->right)
+						bounds->right = column;
+					if (row < bounds->top)
+						bounds->top = row;
+					if (row > bounds->bottom)
+						bounds->bottom = row;
+				}
+			}
+		}
+	}
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/cSTETerrain/SUB12102124_00740BB0_MU.cpp
+// merge-vas: 00742440

@@ -7,8 +7,8 @@
 #define V4 V2 V2
 #define V16 V4 V4 V4 V4
 
-struct cRect_0074AB60 { int x0, y0, x1, y1; };
-struct cTerrainCell_0074AB60 {
+struct cRect { int x0, y0, x1, y1; };
+struct cTerrainCell {
     float h;
     char pad_0x4[0x1e];
     union {
@@ -16,11 +16,11 @@ struct cTerrainCell_0074AB60 {
         struct { unsigned short f0 : 2, b2 : 1, f3 : 13; };
     };
 };
-struct cShoreRec_0074AB60 { unsigned a; unsigned cell; unsigned nb[5]; };
-struct cShoreRecVec_0074AB60 : std::vector<cShoreRec_0074AB60> {
-    __forceinline void Push_0074AB60(const cShoreRec_0074AB60 &x)
+struct cShoreRec { unsigned a; unsigned cell; unsigned nb[5]; };
+struct cShoreRecVec : std::vector<cShoreRec> {
+    __forceinline void Push(const cShoreRec &x)
     {
-        cShoreRec_0074AB60 *e = _M_finish;
+        cShoreRec *e = _M_finish;
         if (e != _M_end_of_storage._M_data) {
             if (e)
                 *e = x;
@@ -29,8 +29,8 @@ struct cShoreRecVec_0074AB60 : std::vector<cShoreRec_0074AB60> {
             _M_insert_overflow(e, x, std::__false_type(), 1, true);
     }
 };
-typedef std::deque<unsigned> cCellQueue_0074AB60;
-struct cCellQueueX_0074AB60 : cCellQueue_0074AB60 {
+typedef std::deque<unsigned> cCellQueue;
+struct cCellQueueX : cCellQueue {
     __forceinline void PushFront(unsigned v)
     {
         if (_M_start._M_cur != _M_start._M_first) {
@@ -65,24 +65,24 @@ struct cCellQueueX_0074AB60 : cCellQueue_0074AB60 {
     }
 };
 
-struct cRandom_0074AB60 { double Uniform_0074AB60(double lo, double hi); double Gauss_0074AB60(double m, double s); };
-extern cRandom_0074AB60 g_rng4_0074AB60;
-extern float g_lo4_0074AB60;
-extern float g_hi4_0074AB60;
-extern unsigned g_max4_0074AB60;
-extern unsigned DAT_00b0d60c_0074AB60;
-extern float DAT_00b0d614_0074AB60;
-extern int DAT_00ab3b80_0074AB60[8];
-extern int DAT_00ab3ba4_0074AB60[8];
+struct cRandom { double Uniform(double lo, double hi); double Gauss(double m, double s); };
+extern cRandom g_rng4;
+extern float g_lo4;
+extern float g_hi4;
+extern unsigned g_max4;
+extern unsigned DAT_00b0d60c;
+extern float DAT_00b0d614;
+extern int DAT_00ab3b80[8];
+extern int DAT_00ab3ba4[8];
 
-struct cSTETerrainBase_0074AB60 {
+struct cSTETerrainBase {
     V16 V16 V16 V2
-    virtual void SetHeight_0074AB60(int cell, float h);   // 0xC8
+    virtual void SetHeight(int cell, float h);   // 0xC8
     V16 V1
-    virtual void RedisplayTerrain_0074AB60(int a, int b, void *r, int c);   // 0x110
+    virtual void RedisplayTerrain(int a, int b, void *r, int c);   // 0x110
 };
-struct cSTETerrainSer_0074AB60 { virtual void vfn_0x0_0074AB60(); };
-struct cSTETerrain_0074AB60 : cSTETerrainBase_0074AB60, cSTETerrainSer_0074AB60 {
+struct cSTETerrainSer { virtual void vfn_0x0(); };
+struct cSTETerrain : cSTETerrainBase, cSTETerrainSer {
     char pad_0x08[0x20];
     int w28, h2c;
     char pad_0x30[8];
@@ -90,44 +90,122 @@ struct cSTETerrain_0074AB60 : cSTETerrainBase_0074AB60, cSTETerrainSer_0074AB60 
     char f40[0x1c];
     unsigned ncells;
     char pad_0x60[0xc];
-    cTerrainCell_0074AB60 *cells;
+    cTerrainCell *cells;
     char pad_0x70[0xc];
     float seaLevel;
-    typedef char (cSTETerrain_0074AB60::*CellTest)(unsigned);
-    char Test741b80_0074AB60(unsigned);
-    char Test740550_0074AB60(unsigned);
-    char Test7405a0_0074AB60(unsigned);
-    unsigned FUN_00741680_0074AB60(unsigned);
-    void Init9b0_0074AB60(cRect_0074AB60 *r, int f);                 // 0x007409B0
-    void Each1de0_0074AB60(CellTest fn, unsigned short mask);           // 0x00741DE0
-    void RaiseShoreRun_0074AB60(cShoreRecVec_0074AB60 *v);       // 0x00744220
-    bool AnalyzeShoreAndCreateCliffs_0074AB60(cCellQueue_0074AB60 *q);      // 0x00749FA0
-    void TraceShoreBack(unsigned idx, cCellQueue_0074AB60 *q, unsigned short mask);   // 0x0074AB60
-    void TraceShoreFwd(unsigned idx, cCellQueue_0074AB60 *q, unsigned short mask);    // 0x0074AD20
-    void MarkRegion_0074AB60(int a, CellTest f1, CellTest f2, unsigned short d);   // 0x00743210
-    void ComputeBoundsOfMarkedRegion_0074AB60(cRect_0074AB60 *r, unsigned short f);   // 0x00740A20
-    static void __stdcall SmoothenMarkedRegion_0074AB60(cRect_0074AB60 *r, int n, unsigned short f);   // 0x00745020
-    bool CreateShoreCliffs_0074AB60(bool redraw);
+    typedef char (cSTETerrain::*CellTest)(unsigned);
+    char Test741b80(unsigned);
+    char Test740550(unsigned);
+    char Test7405a0(unsigned);
+    unsigned FUN_00741680(unsigned);
+    void Init9b0(cRect *r, int f);                 // 0x007409B0
+    void Each1de0(CellTest fn, unsigned short mask);           // 0x00741DE0
+    void RaiseShoreRun(cShoreRecVec *v);       // 0x00744220
+    bool AnalyzeShoreAndCreateCliffs(cCellQueue *q);      // 0x00749FA0
+    void TraceShoreBack(unsigned idx, cCellQueue *q, unsigned short mask);   // 0x0074AB60
+    void TraceShoreFwd(unsigned idx, cCellQueue *q, unsigned short mask);    // 0x0074AD20
+    void MarkRegion(int a, CellTest f1, CellTest f2, unsigned short d);   // 0x00743210
+    void ComputeBoundsOfMarkedRegion(cRect *r, unsigned short f);   // 0x00740A20
+    static void __stdcall SmoothenMarkedRegion(cRect *r, int n, unsigned short f);   // 0x00745020
+    bool CreateShoreCliffs(bool redraw);
 };
 
+#pragma code_seg(".text$00744220")
+void cSTETerrain::RaiseShoreRun(cShoreRecVec *edges)
+{
+	float limit = (float)g_rng4.Uniform(g_lo4, g_hi4) + seaLevel;
+	unsigned int count = edges->size();
+	if (count > g_max4)
+	{
+		count = g_max4;
+	}
+	for (int i = 0; i < (int)count; i++)
+	{
+		cShoreRec &edge = (*edges)[i];
+		cells[edge.a].b2 = 1;
+		cells[edge.cell].b2 = 1;
+		float offset = (float)g_rng4.Gauss(0.0, 2.0);
+		float height = limit;
+		if (cells[edge.cell].h > limit)
+		{
+			height += offset;
+			SetHeight(edge.cell, height);
+		}
+		else
+		{
+			height -= offset;
+			SetHeight(edge.cell, height);
+		}
+		for (int j = 0; j < 5; j++)
+		{
+			float neighbourHeight = (float)g_rng4.Uniform(-8.0, 8.0) + height;
+			SetHeight(edge.nb[j], neighbourHeight);
+		}
+	}
+}
 #pragma code_seg()
 
 
 
+#pragma code_seg(".text$00749FA0")
+bool cSTETerrain::AnalyzeShoreAndCreateCliffs(cCellQueue *q)
+{
+    int n = q->size();
+    if ((unsigned)n < DAT_00b0d60c)
+        return false;
+    cShoreRecVec out;
+    bool res = false;
+    for (int i = 0; i < n; i++) {
+        cShoreRec rec;
+        rec.cell = (*q)[i];
+        rec.a = FUN_00741680((*q)[i]);
+        int d = rec.cell - rec.a;
+        int k = 0;
+        float sum = cells[rec.cell].h - seaLevel;
+        int step = d;
+        do {
+            unsigned c = step + rec.cell;
+            rec.nb[k] = c;
+            unsigned x = c % nx, y = c / nx;
+            cTerrainCell *grid = cells;
+            if (x >= nx || y >= ny || grid[c].h < seaLevel)
+                goto fail;
+            sum += grid[c].h - seaLevel;
+            k++;
+            step += d;
+        } while (k < 5);
+        if (sum > DAT_00b0d614) {
+            out.Push(rec);
+            continue;
+        }
+fail:
+        cShoreRec *b = out.begin();
+        if ((unsigned)(out.end() - b) > DAT_00b0d60c) {
+            RaiseShoreRun(&out);
+            res = true;
+        }
+        out.erase(b, out.end());
+    }
+    if (out.size() > DAT_00b0d60c) {
+        RaiseShoreRun(&out);
+        res = true;
+    }
+    return res;
+}
 #pragma code_seg()
 
 
 
 #pragma code_seg(".text$0074AB60")
-void cSTETerrain_0074AB60::TraceShoreBack(unsigned idx, cCellQueue_0074AB60 *q, unsigned short mask)
+void cSTETerrain::TraceShoreBack(unsigned idx, cCellQueue *q, unsigned short mask)
 {
     unsigned x = idx % nx;
     unsigned y = idx / nx;
     int dir = 7;
     for (;;)
     {
-        unsigned cx = DAT_00ab3b80_0074AB60[dir] + x;
-        unsigned cy = DAT_00ab3ba4_0074AB60[dir] + y;
+        unsigned cx = DAT_00ab3b80[dir] + x;
+        unsigned cy = DAT_00ab3ba4[dir] + y;
         if (cx < nx && cy < ny && cells[nx * cy + cx].h < seaLevel)
             break;
         if (--dir < 0)
@@ -142,16 +220,16 @@ void cSTETerrain_0074AB60::TraceShoreBack(unsigned idx, cCellQueue_0074AB60 *q, 
         found = false;
         while (dir != start)
         {
-            unsigned cx = DAT_00ab3b80_0074AB60[dir] + x;
-            unsigned cy = DAT_00ab3ba4_0074AB60[dir] + y;
+            unsigned cx = DAT_00ab3b80[dir] + x;
+            unsigned cy = DAT_00ab3ba4[dir] + y;
             if (cx < nx && cy < ny)
             {
                 unsigned i = nx * cy + cx;
-                cTerrainCell_0074AB60 *c = &cells[i];
+                cTerrainCell *c = &cells[i];
                 if ((c->flags & 0x10) && !(c->flags & mask))
                 {
                     cells[i].flags |= mask;
-                    ((cCellQueueX_0074AB60 *)q)->PushFront(i);
+                    ((cCellQueueX *)q)->PushFront(i);
                     x = cx;
                     y = cy;
                     found = true;
@@ -173,15 +251,15 @@ void cSTETerrain_0074AB60::TraceShoreBack(unsigned idx, cCellQueue_0074AB60 *q, 
 #pragma code_seg()
 
 #pragma code_seg(".text$0074AD20")
-void cSTETerrain_0074AB60::TraceShoreFwd(unsigned idx, cCellQueue_0074AB60 *q, unsigned short mask)
+void cSTETerrain::TraceShoreFwd(unsigned idx, cCellQueue *q, unsigned short mask)
 {
     unsigned x = idx % nx;
     unsigned y = idx / nx;
     int dir = 0;
     for (;;)
     {
-        unsigned cx = DAT_00ab3b80_0074AB60[dir] + x;
-        unsigned cy = DAT_00ab3ba4_0074AB60[dir] + y;
+        unsigned cx = DAT_00ab3b80[dir] + x;
+        unsigned cy = DAT_00ab3ba4[dir] + y;
         if (cx < nx && cy < ny && cells[nx * cy + cx].h < seaLevel)
             break;
         if (++dir >= 8)
@@ -195,16 +273,16 @@ void cSTETerrain_0074AB60::TraceShoreFwd(unsigned idx, cCellQueue_0074AB60 *q, u
         found = false;
         while (dir != start)
         {
-            unsigned cx = DAT_00ab3b80_0074AB60[dir] + x;
-            unsigned cy = DAT_00ab3ba4_0074AB60[dir] + y;
+            unsigned cx = DAT_00ab3b80[dir] + x;
+            unsigned cy = DAT_00ab3ba4[dir] + y;
             if (cx < nx && cy < ny)
             {
                 unsigned i = nx * cy + cx;
-                cTerrainCell_0074AB60 *c = &cells[i];
+                cTerrainCell *c = &cells[i];
                 if ((c->flags & 0x10) && !(c->flags & mask))
                 {
                     cells[i].flags |= mask;
-                    ((cCellQueueX_0074AB60 *)q)->PushBack(i);
+                    ((cCellQueueX *)q)->PushBack(i);
                     x = cx;
                     y = cy;
                     found = true;
@@ -223,4 +301,6 @@ void cSTETerrain_0074AB60::TraceShoreFwd(unsigned idx, cCellQueue_0074AB60 *q, u
 #pragma code_seg()
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/std/SUB12171229_0074AB60_MU.cpp
+// merge-vas: 00749FA0

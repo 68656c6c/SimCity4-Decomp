@@ -2,6 +2,7 @@
 // cRZDirectory: a directory listing (entries read with FindFirstFile and kept
 // in a list). Method set follows Scion; the layout is the original's: the
 // entry list, the entry count, the path (+0x08) and the entry filter.
+#include <windows.h>
 #include <list>
 #include <string>
 #include "cIGZString.h"
@@ -89,6 +90,16 @@ struct cRZDirectoryEntry
 	uint32_t flags;         // +0x18
 };
 
+enum eRZDriveType
+{
+	kRZDriveOther,
+	kRZDriveFixed,
+	kRZDriveRemovable,
+	kRZDriveCDROM,
+	kRZDriveRAMDisk,
+	kRZDriveRemote
+};
+
 class cRZDirectory
 {
 public:
@@ -101,6 +112,7 @@ public:
 
 	static bool DoesAnyEntryExistThatMatchesPattern(const cRZString &pattern);
 	static bool DoesDirectoryExist(const cRZString &path);
+	static bool GetLogicalDrives(std::list<cRZString> &drives, std::list<eRZDriveType> &driveTypes);
 
 	static bool SplitDirectoryPath(const cRZString &path, cRZString &directory, cRZString &name);
 
@@ -254,6 +266,56 @@ bool cRZDirectory::ReadDirectorySpecificEntriesIntoStringList(std::list<cRZStrin
 	if ((flags & 1) && !foundCurrent && entryFilter == gRZAllEntriesPattern)
 		list.push_front(cRZString(gRZCurrentDirName));
 	return true;
+}
+
+// (name not known: the root paths of the logical drives, their first letter
+// lower-cased, and their types: 1 fixed, 2 removable, 3 CD-ROM, 4 RAM disk,
+// 5 remote, 0 other)
+#pragma code_seg(".text$0091B585")
+bool cRZDirectory::GetLogicalDrives(std::list<cRZString> &drives, std::list<eRZDriveType> &driveTypes)
+{
+	drives.erase(drives.begin(), drives.end());
+	driveTypes.erase(driveTypes.begin(), driveTypes.end());
+
+	uint32_t length = GetLogicalDriveStringsA(0, NULL);
+	if (length > 0)
+	{
+		bool result;
+		char *buffer = new char[length + 2];
+		if (!GetLogicalDriveStringsA(length + 1, buffer))
+			result = false;
+		else
+		{
+			for (uint32_t i = 0; i < length - 1; i++)
+			{
+				char *drive = buffer + i;
+				if (*drive < 'a')
+					*drive += 'a' - 'A';
+				drives.push_back(cRZString(drive));
+
+				UINT driveType = GetDriveTypeA(drive);
+				if (driveType == DRIVE_CDROM)
+					driveTypes.push_back(kRZDriveCDROM);
+				else if (driveType == DRIVE_FIXED)
+					driveTypes.push_back(kRZDriveFixed);
+				else if (driveType == DRIVE_REMOVABLE)
+					driveTypes.push_back(kRZDriveRemovable);
+				else if (driveType == DRIVE_RAMDISK)
+					driveTypes.push_back(kRZDriveRAMDisk);
+				else if (driveType == DRIVE_REMOTE)
+					driveTypes.push_back(kRZDriveRemote);
+				else
+					driveTypes.push_back(kRZDriveOther);
+
+				while (i < length - 1 && buffer[i] != 0)
+					i++;
+			}
+			result = true;
+		}
+		delete[] buffer;
+		return result;
+	}
+	return false;
 }
 
 #pragma code_seg(".text$0091B6CA")
@@ -421,4 +483,4 @@ template void std::list<cRZDirectoryEntry>::push_back(const cRZDirectoryEntry &)
 // @place 0091B2D6 ?_M_create_node@?$list@UcRZDirectoryEntry@@V?$allocator@UcRZDirectoryEntry@@@_STL@@@_STL@@IAEPAU?$_List_node@UcRZDirectoryEntry@@@2@ABUcRZDirectoryEntry@@@Z
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/o1/cRZDirectory/RZDirectory.cpp
-// merge-vas: 0091BA22
+// merge-vas: 0091B585

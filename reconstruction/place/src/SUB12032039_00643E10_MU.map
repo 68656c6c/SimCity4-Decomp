@@ -1,4 +1,18 @@
 # COMDATs of src/game/cSC4NetworkTool/SUB12032039_00643E10_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3fc00000 .rdata$00AA8ED0
+L __real@3fc00000
+S __real@40400000 .rdata$00AA8ED4
+L __real@40400000
+S __real@3c23d70a .rdata$00AA8EE0
+L __real@3c23d70a
 S __real@3fa66666 .rdata$00AA8F64
-R __real@3f000000
+L __real@3fa66666
+R ??0cS3DVector3@@QAE@XZ
+R __real@3e800000
 R __real@4f800000
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@3d800000
+R __real@3f000000
+R __real@3f847ae147ae147b
+R __real@4008000000000000
+N __real@3d800000 __real@3d800000$00AA8ED8

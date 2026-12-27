@@ -48,3 +48,110 @@ template std::_Rb_tree<K_678D80_00678D80, K_678D80_00678D80, std::_Identity<K_67
 std::_Rb_tree<K_678D80_00678D80, K_678D80_00678D80, std::_Identity<K_678D80_00678D80>, L_678D80_00678D80, std::allocator<K_678D80_00678D80> >::insert_unique(iterator, const K_678D80_00678D80 &);
 // submitted: ploppable-llama; model claude-opus-5-5
 // merge-vas: 00678D80
+struct cRZString_0081D050 : public std::string {
+  virtual void vfn_0x0();
+  unsigned refCount;
+  cRZString_0081D050(const cRZString_0081D050 &src, unsigned position = 0, unsigned count = (unsigned)-1) : std::string(src, position, count), refCount(0) {}
+  cRZString_0081D050(): refCount(0) {}
+  bool operator<(const cRZString_0081D050&o) const { return G1748Less_4B5CA0_004B5CA0(this, &o); }
+};
+
+#include <map>
+typedef std::map<cRZString_0081D050, unsigned long> StrULMap;
+// out of line in the game (0x0081D050, GM270_0081D050_M.cpp)
+namespace _STL { template <> StrULMap::_Rep_type::_Link_type StrULMap::_Rep_type::_M_lower_bound(const cRZString_0081D050&) const; }
+template unsigned long& std::map<cRZString_0081D050, unsigned long>::operator[](const cRZString_0081D050&);
+// @place 006638F0 ??A?$map@UcRZString_0081D050@@KU?$less@UcRZString_0081D050@@@_STL@@V?$allocator@U?$pair@$$CBUcRZString_0081D050@@K@_STL@@@3@@_STL@@QAEAAKABUcRZString_0081D050@@@Z
+// submitted: noratheexplora; model Claude Opus 5.6
+// merge-into: src/game/std/GM1748_004B5CA0_MU.cpp
+// merge-vas: 006638F0
+
+#include <string.h>
+typedef unsigned int uint32_t;
+class __declspec(novtable) cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
+class __declspec(novtable) cIGZString : public cIGZUnknown
+{
+public:
+	virtual void FromChar(const char *otherStr) = 0;
+	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
+	virtual const char *ToChar() const = 0;
+	virtual const char *Data() const = 0;
+	virtual uint32_t Strlen() const = 0;
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
+	virtual cIGZString &operator=(const cIGZString &other) = 0;
+	virtual void Copy(const cIGZString &src) = 0;
+	virtual void Resize(uint32_t newLength) = 0;
+	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
+	virtual cIGZString &Append(const cIGZString &src) = 0;
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
+	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
+	virtual void Sprintf(const char *format, ...) = 0;
+};
+class cRZString : public cIGZString, public std::string
+{
+public:
+	cRZString() : refCount(0) {}
+	cRZString(const char *src) : std::string(src), refCount(0) {}
+	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
+	cRZString(const std::string &src) : std::string(src), refCount(0) {}
+	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual void FromChar(const char *otherStr);
+	virtual void FromChar(const char *otherStr, uint32_t length);
+	virtual const char *ToChar() const;
+	virtual const char *Data() const;
+	virtual uint32_t Strlen() const;
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual cIGZString &operator=(const cIGZString &other);
+	virtual void Copy(const cIGZString &src);
+	virtual void Resize(uint32_t newLength);
+	virtual cIGZString &Append(const char *src, uint32_t srcLen);
+	virtual cIGZString &Append(const cIGZString &src);
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Erase(uint32_t position, uint32_t length);
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual void Sprintf(const char *format, ...);
+protected:
+	uint32_t refCount;
+};
+class cIGZThing_00681CE0 { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release(); };
+class cAutoRef_00681CE0
+{
+public:
+	cAutoRef_00681CE0() : object(0) {}
+	cAutoRef_00681CE0(const cAutoRef_00681CE0 &src) : object(src.object) { if (object) object->AddRef(); }
+	~cAutoRef_00681CE0() { if (object) object->Release(); }
+private:
+	cIGZThing_00681CE0 *object;
+};
+#pragma code_seg()
+struct cRZStringLess_00681CE0
+{
+	bool operator()(const cRZString &left, const cRZString &right) const { return G1748Less_4B5CA0_004B5CA0(&left, &right); }
+};
+// @place 00681CE0 ??A?$map@VcRZString@@VcAutoRef_00681CE0@@UcRZStringLess_00681CE0@@V?$allocator@U?$pair@$$CBVcRZString@@VcAutoRef_00681CE0@@@_STL@@@_STL@@@_STL@@QAEAAVcAutoRef_00681CE0@@ABVcRZString@@@Z
+template cAutoRef_00681CE0 &std::map<cRZString, cAutoRef_00681CE0, cRZStringLess_00681CE0>::operator[](const cRZString &);
+// merge-vas: 00681CE0
