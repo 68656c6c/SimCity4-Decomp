@@ -469,6 +469,7 @@
 "/alternatename:??0cDispatchMarker_0046F240@@QAE@XZ=??0gm1277_TI_46C@@QAE@XZ"
 "/alternatename:??0cDnDSvcPtr@@QAE@XZ=?Ctor_4177C0@d26Hld_004177C0@@QAEPAU1@XZ"
 "/alternatename:??0cDriveEntry_009A330C@@QAE@XZ=??0cBrowserEntryD@@QAE@XZ"
+"/alternatename:??0cDriverServicePtr_00875B2E@@QAE@XZ=?d26H_00449560_007CE170@@YIPAUd26G_007CE170_00411840@@PAU1@@Z"
 "/alternatename:??0cEaseSound_004E7290@@QAE@XZ=??0G153_004F81D0_004F81D0@@QAE@XZ"
 "/alternatename:??0cEffectBase94_005912B0@@QAE@XZ=??0Eff_0058C580_0058C580@@QAE@XZ"
 "/alternatename:??0cEffectBase_005B9F00_005B2B50@@QAE@XZ=??0gm1256_C5B9F00@@QAE@XZ"
@@ -1159,4 +1160,3 @@
 "/alternatename:??0cSC4Framework@@QAE@XZ=@FUN_00472e10@4"
 "/alternatename:??0cSC4FundingInfo_0077BC90@@QAE@XZ=??0Q_00414210@@QAE@XZ"
 "/alternatename:??0cSC4GamePreferencesWinProc_007AFAA0@@QAE@XZ=?m@V_0076AB30@@QAEHXZ"
-"/alternatename:??0cSC4GamePreferencesWinProc_007F1C10@@QAE@XZ=?m@V_0076AB30@@QAEHXZ"
