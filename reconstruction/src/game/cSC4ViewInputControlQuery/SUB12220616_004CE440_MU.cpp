@@ -179,6 +179,7 @@ public:
 	int field_0x28;
 	int constructionResources;                                   // +0x2C
 	std::list<sBuildAttempt_004CDF80> attempts;                           // +0x30
+	std::vector<unsigned int> *outcomeCounts;                    // +0x34, one vector per column, indexed by outcome
 };
 void DebugPrintf_004CDF80(const char *format, ...);                       // 0x4C3750
 void PrintCapEffects_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log);            // 0x4CE320
@@ -484,3 +485,32 @@ void PrintDevelopmentAttempts_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+
+#pragma code_seg()
+#pragma code_seg(".text$004CE320")
+void PrintCapEffects_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
+{
+	enum { kOutcomeCount = 28, kColumnCount = 13 };
+	cRZString prefix("|   ");
+	DebugPrintf_004CDF80("%s\n", prefix.c_str());
+	DebugPrintf_004CDF80("%s%33s _Grow_ _TOA__ _LPLC_ _LCLE_ _LCLA_ _LCLS_ _Bld__ _ILCS_ _ILS__ _IAL__ __PB__ _ILCC_ _IBC__\n", prefix.c_str(), "");
+	for (int outcome = 0; outcome < kOutcomeCount; ++outcome)
+	{
+		cRZString outcomeText;
+		GetOutcomeText_004CDF80(outcome, outcomeText);
+		DebugPrintf_004CDF80("%s%33s ", prefix.c_str(), outcomeText.c_str());
+		for (int column = 0; column < kColumnCount; ++column)
+		{
+			unsigned int count = log->outcomeCounts[column][outcome];
+			if (count > 0)
+				DebugPrintf_004CDF80("%6d ", count);
+			else
+				DebugPrintf_004CDF80("     . ");
+		}
+		DebugPrintf_004CDF80("\n");
+	}
+}
+#pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6
+// merge-into: src/game/cSC4ViewInputControlQuery/SUB12220616_004CE440_MU.cpp
+// merge-vas: 004CE320
