@@ -29,9 +29,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define HASH(cptr) ((((unsigned int)(cptr)[0] << 8) | (unsigned int)(cptr)[2]) ^ ((unsigned int)(cptr)[1] << 4))
+#define HASH(cptr) (int)((((unsigned int)(cptr)[0] << 8) | (unsigned int)(cptr)[2]) ^ ((unsigned int)(cptr)[1] << 4))
 
-__forceinline unsigned int MatchLen(const unsigned char *s, const unsigned char *d, unsigned int maxmatch)
+__forceinline unsigned int MatchLen_009330A5(const unsigned char *s, const unsigned char *d, unsigned int maxmatch)
 {
 	unsigned int current;
 	for (current = 0; current < maxmatch && *s++ == *d++; ++current)
@@ -60,7 +60,6 @@ long RefPackCompressCore(const unsigned char *from, int len, unsigned char *dest
 	int i;
 	int *link;
 	int *hashtbl;
-	int *hashptr;
 
 	hashtbl = (int *)malloc(0x10000 * sizeof(int));
 	if (!hashtbl)
@@ -80,14 +79,13 @@ long RefPackCompressCore(const unsigned char *from, int len, unsigned char *dest
 		boffset = 0;
 		blen = bcost = 2;
 		mlen = len < 1028 ? len : 1028;
-		hash = ((unsigned int)cptr[1] << 4) ^ (((unsigned int)cptr[0] << 8) | (unsigned int)cptr[2]);
-		hashptr = &hashtbl[hash];
-		hoffset = *hashptr;
+		hash = HASH(cptr);
+		hoffset = hashtbl[hash];
 		minhoffset = (cptr - from) - 131071 > 0 ? (cptr - from) - 131071 : 0;
 		while (hoffset >= minhoffset) {
 			tptr = from + hoffset;
 			if (cptr[blen] == tptr[blen]) {
-				tlen = MatchLen(cptr, tptr, mlen);
+				tlen = MatchLen_009330A5(cptr, tptr, mlen);
 				if (tlen > blen) {
 					toffset = (cptr - 1) - tptr;
 					if (toffset < 1024 && tlen <= 10)
@@ -110,8 +108,8 @@ long RefPackCompressCore(const unsigned char *from, int len, unsigned char *dest
 
 		if (bcost >= blen) {
 			hoffset = cptr - from;
-			link[hoffset & 131071] = *hashptr;
-			*hashptr = hoffset;
+			link[hoffset & 131071] = hashtbl[hash];
+			hashtbl[hash] = hoffset;
 			++run;
 			++cptr;
 			--len;
@@ -146,8 +144,8 @@ long RefPackCompressCore(const unsigned char *from, int len, unsigned char *dest
 			}
 			if (quick) {
 				hoffset = cptr - from;
-				link[hoffset & 131071] = *hashptr;
-				*hashptr = hoffset;
+				link[hoffset & 131071] = hashtbl[hash];
+				hashtbl[hash] = hoffset;
 				cptr += blen;
 			} else {
 				for (i = 0; i < (int)blen; ++i) {
@@ -184,3 +182,4 @@ long RefPackCompressCore(const unsigned char *from, int len, unsigned char *dest
 }
 // submitted: noratheexplora
 // improves: 009330A5
+#pragma code_seg()

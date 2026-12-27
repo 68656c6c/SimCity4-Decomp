@@ -3739,3 +3739,149 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 // needs-merge-with: src/o1/cGZLegacyControl/GZWinPropReaders.cpp
 // fixes-bug: draft skipped sort mode 3 (0x1311 fell into 0x1310), swapped style codes 0xF007/0xF008 (4 and 3) and tested a null property value that the binary does not test
 // merge-vas: 00954212
+
+// text edit window (interface 0x231A1C57)
+struct cRZRect
+{
+	cRZRect() {}
+	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
+	int left, top, right, bottom;
+};
+#pragma code_seg(".text$0094E7C8")
+void ApplyKProps(cWinObj *win, PropBag *bag, bool apply)
+{
+	cRZAutoRefCount<cTgtK_0094C1A4> t;
+	if (win->QueryInterface(0x231A1C57, t.AsPPVoid()))
+	{
+		if (apply)
+		{
+			t->SetFlags(ApplyFlagTable(gFlagTblK_0094C1A4, bag, t->GetFlags()));
+			int p, q;
+			cBrowserString text;
+			text.Construct();
+			{
+				uint32_t u;
+				if (GetPropUInt(bag, 0xF000, &u))
+				{
+					t->SetTextId(u);
+					SetCaptionId(win, u, 0);
+				}
+				else if (GetPropString(bag, (cRZString *)&text, 0xF000))
+					SetCaptionString(win, (cRZString *)&text, 0);
+			}
+			{
+				uint32_t r, g, b;
+				if (GetPropColor(bag, 0xF00F, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+					t->SetColor(0, RZGetGfxSys()->MakeColor(r, g, b));
+				if (GetPropColor(bag, 0xF010, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+					t->SetColor(2, RZGetGfxSys()->MakeColor(r, g, b));
+				if (GetPropColor(bag, 0xF011, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+					t->SetColor(4, RZGetGfxSys()->MakeColor(r, g, b));
+				if (GetPropColor(bag, 0xF012, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+					t->SetColor(1, RZGetGfxSys()->MakeColor(r, g, b));
+				if (GetPropColor(bag, 0xF013, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+					t->SetColor(3, RZGetGfxSys()->MakeColor(r, g, b));
+				if (GetPropColor(bag, 0xF014, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+					t->SetColor(5, RZGetGfxSys()->MakeColor(r, g, b));
+				if (GetPropColor(bag, 0x407, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+					t->SetA(RZGetGfxSys()->MakeColor(r, g, b));
+				if (GetPropColor(bag, 0x408, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+					t->SetB(RZGetGfxSys()->MakeColor(r, g, b));
+				if (GetPropColor(bag, 0x40B, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+				{
+					uint32_t w;
+					GetPropUInt(bag, 0xF019, &w);
+					bool enabled = w != 0;
+					t->SetD(enabled, RZGetGfxSys()->MakeColor(r, g, b));
+				}
+			}
+			{
+			uint32_t r, g;
+			{
+				uint32_t w;
+				if (GetPropUInt(bag, 0x409, &w))
+					t->SetC(w);
+			}
+			if (GetPropInt2(bag, 0xF004, &p, &q))
+			{
+				t->SetE(p);
+				t->SetF(q);
+			}
+			r = 0;
+			if (GetPropUInt(bag, 0x40C, &r))
+				t->SetG(r == 0);
+			{
+				uint32_t w;
+				if (GetPropUInt(bag, 0x40D, &w))
+					t->SetH(w);
+			}
+			if (GetPropInt2(bag, 0x40E, &p, &q))
+				t->SetI(p, q);
+			if (GetPropUInt(bag, 0x40F, &r))
+				t->SetJ(r);
+			if (GetPropUInt(bag, 0x410, &r))
+				t->SetK(r);
+			cBrowserString imageText;
+			imageText.Construct();
+			if (GetPropString(bag, (cRZString *)&imageText, 0x413) && sscanf(imageText.Str().c_str(), "{%x,%x}", &g, &r) == 2)
+			{
+				cImgObj *img = LoadImg(g, r);
+				if (img)
+				{
+					cRZRect rect;
+					if (GetPropInt4(bag, 0x414, (int *)&rect))
+						t->SetImage1(img, reinterpret_cast<const int *>(&rect));
+					else
+						t->SetImage1(img, reinterpret_cast<const int *>(&cRZRect(0, 0, 0, 0)));
+				}
+				{
+					cResKey3 key;
+					key.group = g;
+					key.instance = r;
+					key.type = 0x856DDBAC;
+					SetParamKey(win, 0x8B4BFEFC, &key);
+				}
+				SetParamPair(win, g, r, 0);
+				if (img)
+					img->Release();
+			}
+			if (GetPropString(bag, (cRZString *)&imageText, 0x411) && sscanf(imageText.Str().c_str(), "{%x,%x}", &g, &r) == 2)
+			{
+				cImgObj *img = LoadImg(g, r);
+				if (img)
+				{
+					cRZRect rect;
+					if (GetPropInt4(bag, 0x412, (int *)&rect))
+						t->SetImage2(img, reinterpret_cast<const int *>(&rect));
+					else
+						t->SetImage2(img, reinterpret_cast<const int *>(&cRZRect(0, 0, 0, 0)));
+				}
+				{
+					cResKey3 key;
+					key.group = g;
+					key.instance = r;
+					key.type = 0x856DDBAC;
+					SetParamKey(win, 0x8B4BFEFD, &key);
+				}
+				SetParamPair(win, g, r, 1);
+				if (img)
+					img->Release();
+			}
+
+			imageText.Destroy();
+			}
+			text.Destroy();
+		}
+		else
+		{
+			if (HasProp(bag, 0x304))
+			{
+				win->SetParam(0xDACF8F9C, new cVarBool(true));
+				t->Reset();
+			}
+			else
+				win->SetParam(0xDACF8F9C, new cVarBool(false));
+		}
+	}
+}
+#pragma code_seg()

@@ -15,28 +15,29 @@ namespace nSGLDX7
 using nSGLGL::sGDMode;
 
 // one video mode as the driver lists it (sGDMode plus a pixel-format word)
-struct sDXMode
+struct sDXMode_00888A30
 {
 	sGDMode mode;
 	uint32_t unknown34;
 };
 
 // DDDEVICEIDENTIFIER2
-struct sDDDeviceIdentifier
+struct sDDDeviceIdentifier_00888A30
 {
 	char driver[0x200];
 	char description[0x200];
-	uint32_t driverVersionLow;    // +0x400
-	uint32_t driverVersionHigh;   // +0x404
+	LARGE_INTEGER driverVersion;  // +0x400
 	uint32_t vendorId;            // +0x408
 	uint32_t deviceId;            // +0x40C
 	uint32_t subSysId;            // +0x410
 	uint32_t revision;            // +0x414
 	GUID deviceGuid;              // +0x418
 	uint32_t whqlLevel;           // +0x428
+	uint32_t pad_0x42C[3];        // (this frame and the one of the twin 0x008E2660 both keep 8 bytes more than
+	                              // the SDK structure needs, directly behind it)
 };
 
-class IDirectDraw7
+class IDirectDraw7_00888A30
 {
 public:
 	virtual long __stdcall QueryInterface(const void *, void **) = 0;
@@ -66,20 +67,20 @@ public:
 	virtual long __stdcall GetSurfaceFromDC(void *, void **) = 0;
 	virtual long __stdcall RestoreAllSurfaces() = 0;
 	virtual long __stdcall TestCooperativeLevel() = 0;
-	virtual long __stdcall GetDeviceIdentifier(sDDDeviceIdentifier *id, uint32_t flags) = 0;
+	virtual long __stdcall GetDeviceIdentifier(sDDDeviceIdentifier_00888A30 *id, uint32_t flags) = 0;
 };
 
-class cDXContext
+class cDXContext_00888A30
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual IDirectDraw7 *GetDirectDraw();
+	virtual IDirectDraw7_00888A30 *GetDirectDraw();
 };
 
-long CreateDXContext(cDXContext **out);   // 0x0088C5A0
-bool FindDriverVersion(sDDDeviceIdentifier *id);   // 0x00888820
+long CreateDXContext_00888A30(cDXContext_00888A30 **out);   // 0x0088C5A0
+bool FindDriverVersion_00888A30(sDDDeviceIdentifier_00888A30 *id);   // 0x00888820
 
 extern const char *gDriverClassName;   // 0x00B12288
 extern const char *gDriverName;        // 0x00B12290
@@ -92,7 +93,7 @@ public:
 	static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);   // 0x008877A0
 
 	char pad_0x0[0x10C];
-	std::vector<sDXMode> videoModes;   // +0x10C
+	std::vector<sDXMode_00888A30> videoModes;   // +0x10C
 	uint32_t window;                   // +0x118
 	uint32_t lastError;                // +0x11C
 	char pad_0x120[0xB4];
@@ -125,36 +126,30 @@ void cGDriver::InitDriver()
 			return;
 		}
 	}
-	cRZAutoRefCount<cDXContext> context;
-	if (CreateDXContext(&context.p) >= 0)
+	cRZAutoRefCount<cDXContext_00888A30> context;
+	if (CreateDXContext_00888A30(&context.p) >= 0)
 	{
 		{
 			cRZString name(gDriverName);
 			gDriverInfoLog = name;
 		}
-		sDDDeviceIdentifier id;
+		sDDDeviceIdentifier_00888A30 id;
 		if (context->GetDirectDraw()->GetDeviceIdentifier(&id, 0) == 0)
 		{
 			cRZString line;
-			{
-				cRZString text(id.driver);
-				line = text;
-			}
+			line = id.driver;
 			line += '\n';
 			gDriverInfoLog += line;
-			if (id.driverVersionHigh == 0 && id.driverVersionLow == 0)
-				FindDriverVersion(&id);
+			if (id.driverVersion.HighPart == 0 && id.driverVersion.LowPart == 0)
+				FindDriverVersion_00888A30(&id);
 			line.Sprintf("%u.%u.%u.%u, GUID: %X-%X-%X-%02X%02X-%02X%02X%02X%02X%02X%02X\n",
-				id.driverVersionHigh >> 16, (uint16_t)id.driverVersionHigh,
-				id.driverVersionLow >> 16, (uint16_t)id.driverVersionLow,
+				HIWORD(id.driverVersion.HighPart), LOWORD(id.driverVersion.HighPart),
+				HIWORD(id.driverVersion.LowPart), LOWORD(id.driverVersion.LowPart),
 				id.deviceGuid.Data1, id.deviceGuid.Data2, id.deviceGuid.Data3,
 				id.deviceGuid.Data4[0], id.deviceGuid.Data4[1], id.deviceGuid.Data4[2], id.deviceGuid.Data4[3],
 				id.deviceGuid.Data4[4], id.deviceGuid.Data4[5], id.deviceGuid.Data4[6], id.deviceGuid.Data4[7]);
 			gDriverInfoLog += line;
-			{
-				cRZString text(id.description);
-				line = text;
-			}
+			line = id.description;
 			line += '\n';
 			gDriverInfoLog += line;
 			line.Sprintf("Vendor: %04x, Device: %04x, Board: %04x, Chipset: %04x\n",
