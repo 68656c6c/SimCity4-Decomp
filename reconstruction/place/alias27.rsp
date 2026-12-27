@@ -1,3 +1,5 @@
+"/alternatename:?Init@cRZDiskRadioStation@@UAE_NXZ=?Slot2@cHtmlContainer@@UAE_NXZ"
+"/alternatename:?Init@cRZIStreamBase@@UAE_N_N@Z=?Init@cRZIStream@@UAE_N_N@Z"
 "/alternatename:?Init@cRZLanguageManager@@UAE_NXZ=?Slot2@cHtmlContainer@@UAE_NXZ"
 "/alternatename:?Init@cRZLanguageUtility@@UAE_NXZ=_sub_00928FDD"
 "/alternatename:?Init@cRZOStreamBase@@UAE_N_N@Z=?Init@cRZIStream@@UAE_N_N@Z"
@@ -613,4 +615,3 @@
 "/alternatename:?IsCityViewActive_00763450@@YA_NXZ=?F005F9090@@YA_NXZ"
 "/alternatename:?IsDST@G93Time_00470010@@QAEIXZ=?Test_417730@d26Date_00417730@@QAEJXZ"
 "/alternatename:?IsDebugQueryEnabled_004D4D70@cSC4ViewInputControlQuery_004D4D70@@QAE_NXZ=?G95Dbg_004C4700@@YA_NXZ"
-"/alternatename:?IsDebugQueryEnabled_004D5E30@cSC4ViewInputControlQuery_004D5E30@@QAE_NXZ=?G95Dbg_004C4700@@YA_NXZ"

@@ -26382,3 +26382,9 @@ dec/sub12271510_009D436D_mu.cpp
 dec/sub12271510_009D86D9_mu.cpp
 dec/sub12271510_00A72EC0_mu.cpp
 dec/sub12271510_00A72F70_mu.cpp
+dec/sub12271541_00A1F160_mu.cpp
+dec/sub12271541_00A1E680_mu.cpp
+dec/sub12271541_00A1D610_mu.cpp
+dec/sub12271541_00A27580_mu.cpp
+dec/sub12271541_00A2CC60_mu.cpp
+dec/sub12271541_00A2CEB0_mu.cpp

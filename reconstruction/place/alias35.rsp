@@ -1,3 +1,6 @@
+"/alternatename:?SetTitle_0047f0b0_00486080@LCE_00486080@@QAEDXZ=?SetTitle@W388s_0047F0B0@@QAEXXZ"
+"/alternatename:?SetTitle_00480910@Ed646_00480910@@QAEXXZ=?SetTitle@W388s_0047F0B0@@QAEXXZ"
+"/alternatename:?SetTitle_00483C80@Ed981o_00483C80@@QAEXXZ=?SetTitle@W388s_0047F0B0@@QAEXXZ"
 "/alternatename:?SetTitle_00484850@cSC4WinLotConfigurationEditor_00484850@@QAEXXZ=?SetTitle@W388s_0047F0B0@@QAEXXZ"
 "/alternatename:?SetTitle_00484D40@G125E_00484D40_00484D40@@QAEXXZ=?SetTitle@W388s_0047F0B0@@QAEXXZ"
 "/alternatename:?SetTitle_00484E10@cSC4WinLotConfigurationEditor_4E10_00484E10@@QAEXXZ=?SetTitle@W388s_0047F0B0@@QAEXXZ"
@@ -1038,6 +1041,3 @@
 "/alternatename:?StopAll_004F7510@cLayerSound_004F7510@@QAE_NXZ=?Clear@S_4F5B80_004F5B80@@QAE_NXZ"
 "/alternatename:?StopConstruction_00607920@NCC990_00607920@@QAEXPAUCrew990_00607920@@H@Z=?StopConstruction@Crew@@QAEXPAUJob@@_N@Z"
 "/alternatename:?StopDriving_00564450@cSC4ViewInputControlPlayerDrive_00564450@@IAEXXZ=?F@T_562_00562FD0@@QAEXXZ"
-"/alternatename:?StopRegularEffects@Watercraft@@QAEXXZ=?StopAll@Craft@@QAEXXZ"
-"/alternatename:?StopSequence_0086D5A0_008687D0@@YAXPAX@Z=?G77_Stop_0086D5A0_0086D5A0@@YAXPAUG77_P_0086D5A0_0086D5A0@@@Z"
-"/alternatename:?StopSound_004F98F0@A1Obj_004F98F0@@QAE_NKH@Z=?Stop@SM_004F94C0@@QAE_NI_N@Z"

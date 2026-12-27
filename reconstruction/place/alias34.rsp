@@ -1,3 +1,6 @@
+"/alternatename:?Set@Eff_005939B0@@QAEXPAUEffectDesc_005939B0@@@Z=?Start@cTransformedEffect_005BFF80@@QAEXPBUcEffectStart_005BFF80@@@Z"
+"/alternatename:?Set@Filt@@QAEXPAH@Z=?Set@G95C_0049C820@@QAEXPAUG95R_0049C820@@@Z"
+"/alternatename:?Set@G113F_004E14B0@@QAEMM@Z=?F@G183_C_005F4250@@QAEMM@Z"
 "/alternatename:?Set@G125H_007C2CE0@@QAEXH@Z=?Update@G166F_Cam_007CCF80@@QAE_NH@Z"
 "/alternatename:?Set@G144T_005F0930@@QAEXHHHHHHHHHHHHHH@Z=?FUN_007d2b50@cSC4PackedRenderState_007D2B50@@QAEPAU1@DDDDDHDHHHHMHH@Z"
 "/alternatename:?Set@G145E_005D5E90@@QAEXHHHHHHHHHHHMHH@Z=?FUN_007d2b50@cSC4PackedRenderState_007D2B50@@QAEPAU1@DDDDDHDHHHHMHH@Z"
@@ -882,6 +885,3 @@
 "/alternatename:?SetTipText@cSC4ViewInputControlQuery_004D5E30@@QAEXAAVcRZString@@0@Z=?UpdateTip@cSC4ViewInputControlQuery_004C5BA0@@QAEXPAVcQueryObject_004C5BA0@@0@Z"
 "/alternatename:?SetTitle@G125E_00486530@@QAEXXZ=?SetTitle@W388s_0047F0B0@@QAEXXZ"
 "/alternatename:?SetTitle@W48_00484700@@QAEXXZ=?SetTitle@W388s_0047F0B0@@QAEXXZ"
-"/alternatename:?SetTitle_0047f0b0_00486080@LCE_00486080@@QAEDXZ=?SetTitle@W388s_0047F0B0@@QAEXXZ"
-"/alternatename:?SetTitle_00480910@Ed646_00480910@@QAEXXZ=?SetTitle@W388s_0047F0B0@@QAEXXZ"
-"/alternatename:?SetTitle_00483C80@Ed981o_00483C80@@QAEXXZ=?SetTitle@W388s_0047F0B0@@QAEXXZ"

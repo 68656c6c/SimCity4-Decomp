@@ -1,8 +1,9 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game.
 #pragma code_seg(".text$00A2CC60")
 // Rearranges a 16-bit image stored in 64x64 pages into plain rows. In a page, a cell of 16x8 pixels holds
 // its left and right 8 columns in turns, 2 bytes apart. Images narrower than 16 pixels have no pages.
-int UnpagePixels16_00A2CC60(unsigned char *src, unsigned char *dst, int width, int height)
+int UnpagePixels16_00A2CC60_00A2CC60(unsigned char *src, unsigned char *dst, int width, int height)
 {
 	int x, y;
 	int rowStart, rowOffset;

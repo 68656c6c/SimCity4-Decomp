@@ -1,3 +1,4 @@
+"/alternatename:?RemoveCell@?$cRZSparseMatrix_009AB8FE@PAUcGridCellEntry_009AB8FE@@@@QAE_NHHPAPAUcGridCellEntry_009AB8FE@@@Z=?RemoveCell@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAX@Z"
 "/alternatename:?RemoveCell@?$cRZSparseMatrix_009ACED6@PAUcGridCell_009ACED6@@@@QAE_NHHPAPAUcGridCell_009ACED6@@@Z=?RemoveCell@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAX@Z"
 "/alternatename:?RemoveCell@?$cRZSparseMatrix_009AD1E8@PAUcGridCellEntry_009AD1E8@@@@QAE_NHHPAPAUcGridCellEntry_009AD1E8@@@Z=?RemoveCell@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAX@Z"
 "/alternatename:?RemoveCell@cGridCellMatrix_009AD512@@QAE_NHHPAPAUcGridCell_009AD512@@@Z=?RemoveCell@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAX@Z"
@@ -904,6 +905,3 @@
 "/alternatename:?Set@E00464AD0_00464AD0@@QAEXHPAN@Z=?Resize@G255V_00464BD0@@QAEXIABUG255E_00464BD0@@@Z"
 "/alternatename:?Set@E131_004728B0_004728B0@@QAEXH@Z=?Update@G196F_004710D0_004710D0_004710D0@@QAEXH@Z"
 "/alternatename:?Set@Edge63_006383A0@@QAEXHE@Z=?Set@G20Tile@@QAEXHE@Z"
-"/alternatename:?Set@Eff_005939B0@@QAEXPAUEffectDesc_005939B0@@@Z=?Start@cTransformedEffect_005BFF80@@QAEXPBUcEffectStart_005BFF80@@@Z"
-"/alternatename:?Set@Filt@@QAEXPAH@Z=?Set@G95C_0049C820@@QAEXPAUG95R_0049C820@@@Z"
-"/alternatename:?Set@G113F_004E14B0@@QAEMM@Z=?F@G183_C_005F4250@@QAEMM@Z"

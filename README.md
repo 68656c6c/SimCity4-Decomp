@@ -14,7 +14,7 @@ toolchain, and the progress data that the numbers below come from.
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 3,704.6 KB of 4,328.3 KB | **85.59%** | 18,987 of 19,562 |
 | Game code near or better | 4,147.6 KB | 95.83% | 19,393 |
-| Whole executable integrated | 5,338.4 KB of 6,449.9 KB | 82.77% | 34,037 of 35,647 |
+| Whole executable integrated | 5,342.1 KB of 6,449.9 KB | 82.82% | 34,044 of 35,647 |
 
 "Integrated" counts functions merged into the source tree plus 26.2 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -26,7 +26,7 @@ toolchain, and the progress data that the numbers below come from.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x864B60) | 19,562 | 4,328.3 | 85.59% | 95.83% | 6.5 | 443.0 | 155.2 | 19.9 | 5.6 | 0.0 |
 | Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 82.88% | 92.90% | 17.3 | 149.9 | 83.6 | 20.1 | 0.2 | 2.3 |
-| Libraries and runtime (elsewhere) | 3,739 | 626.2 | 62.98% | 65.93% | 2.5 | 18.5 | 10.7 | 184.5 | 18.1 | 0.0 |
+| Libraries and runtime (elsewhere) | 3,739 | 626.2 | 63.57% | 66.92% | 2.5 | 21.0 | 11.3 | 177.8 | 18.1 | 0.0 |
 
 ### Map of the binary
 

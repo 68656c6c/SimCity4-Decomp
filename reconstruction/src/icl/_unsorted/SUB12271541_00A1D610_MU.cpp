@@ -1,4 +1,5 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game.
 
 // Files of this platform use only the two 24-bit codes tested below; everything else is 8-bit.
 #define PLATFORM_3 3
@@ -9,7 +10,7 @@
 #pragma code_seg(".text$00A1D610")
 // Bits per pixel of the image or palette whose header starts at shape. The first header byte is its
 // pixel code; unknown codes count as 8 bits.
-int lib_A1D610_00A1D610(unsigned char *shape, int platform)
+int lib_A1D610_00A1D610_00A1D610(unsigned char *shape, int platform)
 {
 	int bpp;
 

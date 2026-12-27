@@ -1,8 +1,9 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game.
 // Byte offset of a pixel in an image stored as 32-byte tiles (64 bytes for 32 bit):
 // 4x4 pixels at 32/16/15 bit, 8x4 at 8 bit and 8x8 at 4 bit.
 #pragma code_seg(".text$00A2CEB0")
-int TiledPixelOffset_00A2CEB0(int x, int y, int width, int bitsPerPixel)
+int TiledPixelOffset_00A2CEB0_00A2CEB0(int x, int y, int width, int bitsPerPixel)
 {
 	int tilesPerRow, tileY, pixelX, pixelY;
 	int offset; // tile column first, then the byte offset

@@ -1,3 +1,5 @@
+"/alternatename:?Particles_00607AD0@NCC879_00607AD0@@QAEHPAUOcc879_00607AD0@@@Z=?CreateParticles@G994_NCC_00605940@@QAEPAUG994_Eff_00605940@@PAUG994_Obj_00605940@@@Z"
+"/alternatename:?PatFree005E5620@@YAXPAX@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"
 "/alternatename:?Path@cDirFiles@@UAEPAVcIGZString@@XZ=?Addr20@tC@@QAEPAHXZ"
 "/alternatename:?PathExists13_0097B813@@YA_NPBVcRZString@@@Z=?DoesDirectoryExist@cRZDirectory@@SA_NABVcRZString@@@Z"
 "/alternatename:?PathExists_0043B200@@YA_NPBUcRZString@@@Z=?DoesDirectoryExist@cRZDirectory@@SA_NABVcRZString@@@Z"
@@ -886,6 +888,3 @@
 "/alternatename:?R@G19V@@QAEXIPAI@Z=?Resize@G19UV@@QAEXIPBG@Z"
 "/alternatename:?R@G40It@@QAEXXZ=?FUN_005b1c80@@YIHH@Z"
 "/alternatename:?R@G40It_005A8E90@@QAEXXZ=?Release@gm12TB@@QAEHXZ"
-"/alternatename:?RFind@cRZStringF@@UBEIABVcIGZString@@I_N@Z=?RFind@cRZString@@UBEIABVcIGZString@@I_N@Z"
-"/alternatename:?RFind@cRZStringF@@UBEIPBDI_N@Z=?RFind@cRZString@@UBEIPBDI_N@Z"
-"/alternatename:?RGBtoHSV98A070@@YAXEEEPAM00@Z=?RgbToHsvF_0098A070@@YAXEEEPAM00@Z"

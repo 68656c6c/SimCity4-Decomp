@@ -1,4 +1,5 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game.
 
 #define PLATFORM_3 3
 
@@ -12,7 +13,7 @@
 
 #pragma code_seg(".text$00A25BA0")
 // Kind of the chunk whose header starts at shape, from the code in its first byte.
-int lib_A25BA0_00A25BA0(unsigned char *shape, int platform)
+int lib_A25BA0_00A25BA0_00A25BA0(unsigned char *shape, int platform)
 {
 	int kind;
 
