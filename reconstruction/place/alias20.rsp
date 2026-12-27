@@ -169,6 +169,8 @@
 "/alternatename:?FUN_00873570_00870470@@YAHPAUFlt_00870470@@H@Z=?MssSet1C_00872EE0@@YAXPAURD_00872EE0@@H@Z"
 "/alternatename:?FUN_00873790_00870470@@YAXPAUFlt_00870470@@HH@Z=_sub_00873790"
 "/alternatename:?FUN_00873880_008706E0@@YAHPAXHHH@Z=_sub_00873880"
+"/alternatename:?FUN_00873ca0_00872A30@@YAMM@Z=?MssPolyA@@YAXXZ"
+"/alternatename:?FUN_00873d20_00872A30@@YAMM@Z=?MssPolyB@@YAXXZ"
 "/alternatename:?FUN_008793ec@@YAHZZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?FUN_008793ec@@YAIXZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?FUN_008793ec@@YAIZZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
@@ -1151,4 +1153,3 @@
 "/alternatename:?F_0046efb0@M28_46A_0046ACE0@@QAEXHH@Z=?UntrackOccupant@cSC4DispatchVehicleView@@QAE_NH_N@Z"
 "/alternatename:?F_0046efb0@X34_562_00562FD0@@QAEXHH@Z=?UntrackOccupant@cSC4DispatchVehicleView@@QAE_NH_N@Z"
 "/alternatename:?F_0046fab0@G235K_00692BA0@@QAEXPAH@Z=?erase@?$_Rb_tree@KKU?$_Identity@K@_STL@@U?$less@K@2@V?$allocator@K@2@@_STL@@QAEIABK@Z"
-"/alternatename:?F_004710D0@G119_Elem_00471170@@QAEXH@Z=?Update@G196F_004710D0_004710D0_004710D0@@QAEXH@Z"

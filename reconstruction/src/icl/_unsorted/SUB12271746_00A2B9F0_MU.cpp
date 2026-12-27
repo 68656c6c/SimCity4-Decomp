@@ -1,7 +1,7 @@
 // flags: icl
 #include <string.h>
 #pragma code_seg(".text$00A2B9F0")
-int lib_A2B9F0(const char *s, int len)
+int lib_A2B9F0_00A2B9F0(const char *s, int len)
 {
 	int i;
 	if (s[0] == 'm' && s[1] == 'm' && s[2] >= '0' && s[2] <= '9')

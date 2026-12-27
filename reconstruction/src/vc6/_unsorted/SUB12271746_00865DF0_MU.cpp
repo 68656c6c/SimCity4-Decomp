@@ -1,18 +1,18 @@
 // flags: vc6 /Og /Oi /Ot /Oy /Ob1 /Gs /GF /MT /Zl
-struct LfoDef { int a, b, c; short wave; short unipolar; };
-struct LfoNode { LfoDef *def; unsigned char state; char p5[7]; int *args; int result; unsigned short inc; char p16[2]; unsigned int phase; };
-extern int g_rate_B5089C;
-int __cdecl Sine_869300(unsigned int i);
+struct LfoDef_00865DF0 { int a, b, c; short wave; short unipolar; };
+struct LfoNode_00865DF0 { LfoDef_00865DF0 *def; unsigned char state; char p5[7]; int *args; int result; unsigned short inc; char p16[2]; unsigned int phase; };
+extern int g_rate_B5089C_00865DF0;
+int __cdecl Sine_869300_00865DF0(unsigned int i);
 #pragma code_seg(".text$00865DF0")
-void __cdecl OpLfo_00865DF0(LfoNode *n)
+void __cdecl OpLfo_00865DF0_00865DF0(LfoNode_00865DF0 *n)
 {
-    LfoDef *d = n->def;
+    LfoDef_00865DF0 *d = n->def;
     if (n->state == 2) {
         unsigned short *inc = &n->inc;
         int step = n->args[0];      // samples per cycle, then the phase step per sample
         if (step <= 0)
             step = 1;
-        step = (g_rate_B5089C << 16) / step;
+        step = (g_rate_B5089C_00865DF0 << 16) / step;
         if (step > 0xffff)
             step = 0xffff;
         *inc = (unsigned short)step;
@@ -21,7 +21,7 @@ void __cdecl OpLfo_00865DF0(LfoNode *n)
     if (n->phase >= 0x10000)
         n->phase -= 0x10000;
     if (d->wave == 0) {
-        n->result = Sine_869300(n->phase >> 6) * n->args[1] >> 16;
+        n->result = Sine_869300_00865DF0(n->phase >> 6) * n->args[1] >> 16;
         if (d->unipolar == 1)
             n->result = (n->args[1] + n->result) >> 1;
     } else if (d->wave == 1) {

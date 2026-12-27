@@ -1,3 +1,6 @@
+"/alternatename:?Reset_656150_00656BF0@C_656BF0_00656BF0@@QAEXXZ=?Reset@C_656150_00656150@@QAEXXZ"
+"/alternatename:?Resize00464130@G132Y_Vec_0082F1B0@@QAEXIPAH@Z=?Resize@G82_00464130@@QAEXIABM@Z"
+"/alternatename:?Resize1@cFSV2@@QAEXI@Z=?insert@?$vector@V?$vector@IV?$allocator@I@_STL@@@_STL@@V?$allocator@V?$vector@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@IV?$allocator@I@_STL@@@2@PAV32@@Z"
 "/alternatename:?Resize1@cFSV2_009A5AAB@@QAEXI@Z=?insert@?$vector@V?$vector@IV?$allocator@I@_STL@@@_STL@@V?$allocator@V?$vector@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@IV?$allocator@I@_STL@@@2@PAV32@@Z"
 "/alternatename:?Resize1@cTEU32Vec_009BF3E0@@QAEXI@Z=?C@G19V@@QAEXI@Z"
 "/alternatename:?Resize478140@Vb876_00478200@@QAEXI_N@Z=?resize@?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAEXI_N@Z"
@@ -919,5 +922,3 @@
 "/alternatename:?SetData4C@cSndMessage129@@QAEXI@Z=?SetData4@cRZMessage2Standard@@UAEXI@Z"
 "/alternatename:?SetData@Curve684_006E5B10@@QAEXABV?$vector@UPt684_006E5B10@@V?$allocator@UPt684_006E5B10@@@_STL@@@_STL@@@Z=?SetResponseCurveData@g868i_Curve_005F4480@@QAE_NABV?$vector@Ug868i_Pt_005F4480@@V?$allocator@Ug868i_Pt_005F4480@@@_STL@@@_STL@@@Z"
 "/alternatename:?SetData@Curve6E_006E44B0@@QAEDPAUKey6E_006E44B0@@I@Z=?F@G129_C_005F4700_005F4700@@QAE_NHH@Z"
-"/alternatename:?SetData@Curve_004E7A90@@QAEXABV?$vector@UPt_004E7A90@@V?$allocator@UPt_004E7A90@@@_STL@@@_STL@@@Z=?SetResponseCurveData@g868i_Curve_005F4480@@QAE_NABV?$vector@Ug868i_Pt_005F4480@@V?$allocator@Ug868i_Pt_005F4480@@@_STL@@@_STL@@@Z"
-"/alternatename:?SetData@Curve_006D5990@@QAEDPAX@Z=?SetResponseCurveData@g868i_Curve_005F4480@@QAE_NPAVcPropertyHolder_005F4620@@@Z"

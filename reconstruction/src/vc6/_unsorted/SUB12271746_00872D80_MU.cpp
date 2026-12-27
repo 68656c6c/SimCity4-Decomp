@@ -1,8 +1,8 @@
-// flags: vc6 /O2 /MT /Zl
+// flags: vc6 /Og /Oi /Ot /Oy /Ob1 /Gs /GF /MT /Zl
 #include <string.h>
 #pragma intrinsic(memcpy)
 
-struct MssBandDecoder_00871290
+struct MssBandDecoder_00871290_00872D80
 {
     const unsigned char *ptr;
     unsigned int cur;
@@ -15,7 +15,7 @@ struct MssBandDecoder_00871290
 };
 
 // TODO(layout): codec stream reader (Miles), fields named from their use here
-struct MssCodecStream_00872D80
+struct MssCodecStream_00872D80_00872D80
 {
     char pad_0x0[0x1c];
     unsigned char *block;           // +0x1c current compressed block
@@ -24,45 +24,45 @@ struct MssCodecStream_00872D80
     int pending;                    // +0x28 samples produced / to release
     unsigned short blockPos;        // +0x2c
     unsigned short avail;           // +0x2e decoded samples left
-    MssBandDecoder_00871290 dec;    // +0x30
+    MssBandDecoder_00871290_00872D80 dec;    // +0x30
     int samples[0x1b0];             // +0x6b0
     unsigned char channel;          // +0xd70
 };
 
-void __cdecl MssRelease_0086E5D0(int handle, int channel, int count);
-unsigned char *__cdecl MssNextBlock_0086E430(int handle, int channel, int *len, int *info);
-void __cdecl MssInitDecoder_00871290(const unsigned char *hdr, MssBandDecoder_00871290 *d);
-void __cdecl MssDecodeBlock_00871350(MssBandDecoder_00871290 *d);
-void __cdecl MssFill_008688B0(void *p, int bytes);
+void __cdecl MssRelease_0086E5D0_00872D80(int handle, int channel, int count);
+unsigned char *__cdecl MssNextBlock_0086E430_00872D80(int handle, int channel, int *len, int *info);
+void __cdecl MssInitDecoder_00871290_00872D80(const unsigned char *hdr, MssBandDecoder_00871290_00872D80 *d);
+void __cdecl MssDecodeBlock_00871350_00872D80(MssBandDecoder_00871290_00872D80 *d);
+void __cdecl MssFill_008688B0_00872D80(void *p, int bytes);
 
 #pragma code_seg(".text$00872D80")
-int __cdecl MssCodecRead(MssCodecStream_00872D80 *s, int n, int unused, int *out)
+int __cdecl MssCodecRead_00872D80(MssCodecStream_00872D80_00872D80 *s, int n, int unused, int *out)
 {
     int *dst = out;
     int info;
     if (s->pending != 0)
     {
-        MssRelease_0086E5D0(s->handle, s->channel, s->pending);
+        MssRelease_0086E5D0_00872D80(s->handle, s->channel, s->pending);
         s->pending = 0;
     }
     while (n > 0)
     {
         if ((int)s->blockPos >= s->blockLen)
         {
-            unsigned char *block = MssNextBlock_0086E430(s->handle, s->channel, &s->blockLen, &info);
+            unsigned char *block = MssNextBlock_0086E430_00872D80(s->handle, s->channel, &s->blockLen, &info);
             s->block = block;
             s->blockPos = 0;
             if (block == 0)
             {
                 if (s->pending != 0)
-                    MssFill_008688B0(dst, n * 4);
+                    MssFill_008688B0_00872D80(dst, n * 4);
                 s->blockLen = 0;
                 return s->pending;
             }
             if (*block != 0)
             {
                 s->avail = 0;
-                MssInitDecoder_00871290(block + 1, &s->dec);
+                MssInitDecoder_00871290_00872D80(block + 1, &s->dec);
             }
             else
             {
@@ -73,7 +73,7 @@ int __cdecl MssCodecRead(MssCodecStream_00872D80 *s, int n, int unused, int *out
         }
         if (s->avail <= 0)
         {
-            MssDecodeBlock_00871350(&s->dec);
+            MssDecodeBlock_00871350_00872D80(&s->dec);
             s->avail = 0x1b0;
         }
         int count = s->blockLen - s->blockPos;

@@ -1,4 +1,5 @@
 // flags: vc6 /Og /Oi /Ot /Oy /Ob1 /Gs /GF /MT /Zl
+// Miles Sound System: resonance filter (names inferred).
 struct Reso { char pad[0x1c]; int rate; float freq; float bandwidth; float r; float c; float g; char p34[4]; float y1; float y2; };
 #pragma code_seg(".text$008728F0")
 void MssResonate(Reso *f, int n, float *in, float *out)

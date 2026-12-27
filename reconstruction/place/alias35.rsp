@@ -1,3 +1,5 @@
+"/alternatename:?SetData@Curve_004E7A90@@QAEXABV?$vector@UPt_004E7A90@@V?$allocator@UPt_004E7A90@@@_STL@@@_STL@@@Z=?SetResponseCurveData@g868i_Curve_005F4480@@QAE_NABV?$vector@Ug868i_Pt_005F4480@@V?$allocator@Ug868i_Pt_005F4480@@@_STL@@@_STL@@@Z"
+"/alternatename:?SetData@Curve_006D5990@@QAEDPAX@Z=?SetResponseCurveData@g868i_Curve_005F4480@@QAE_NPAVcPropertyHolder_005F4620@@@Z"
 "/alternatename:?SetData@Curve_0074F180@@QAEXPAX@Z=?SetResponseCurveData@g868i_Curve_005F4480@@QAE_NABV?$vector@Ug868i_Pt_005F4480@@V?$allocator@Ug868i_Pt_005F4480@@@_STL@@@_STL@@@Z"
 "/alternatename:?SetData@Curve_007ED0F0@@QAEEPAXI@Z=?F@G129_C_005F4700_005F4700@@QAE_NHH@Z"
 "/alternatename:?SetData@PCurve_006A07A0@@QAEDPAUPKey_006A07A0@@I@Z=?F@G129_C_005F4700_005F4700@@QAE_NHH@Z"
@@ -880,7 +882,3 @@
 "/alternatename:?SetupTexture_0046C8B0@@YAXPAVcIGZBuffer@@PAVcIGZGDriver@@PAIHHHH@Z=?FUN_006046d0_006046D0@@YA_NPAVcIGZBuffer@@PAVcIGZGDriver@@PAI_NPBUcRZRect@@PAH5@Z"
 "/alternatename:?SetupTrip_0071D020@cSC4TrafficSimulator_0071D020@@QAEXPAUTripSearch_0071D020@@PAUTrip_0071D020@@@Z=?SetupTrip@Sim_0070EC40@@QAEXPAUTrip_0070EC40@@PAUTInfo_0070EC40@@@Z"
 "/alternatename:?SetupVertices_005D5A90@Fm5D_005D5A90@@QAEXHHH@Z=_sub_005D55C0"
-"/alternatename:?SetupWindowIndiv_00786690@cSC4SubBudgetWindow_00786690@@QAEXPAVcIGZWin@@I@Z=?SetupWindowIndiv@cSC4SubBudgetWindow_0077A960@@QAEXPAVcIGZWin@@I@Z"
-"/alternatename:?SetupWindow_0077C660@cSC4SubBudgetWindow_0077C660@@QAEXPAVcIGZWin@@II@Z=?SetupWindow@cSC4SubBudgetWindow_0077A480@@QAEXPAVcIGZWin@@II@Z"
-"/alternatename:?Setup_0041E320@K41E_T_0041E320@@QAEXXZ=?FUN_0041de20@@YIXH@Z"
-"/alternatename:?Setup_00546f30@G219RP_00543C70@@QAEXXZ=?SetupRiotPolice@cSC4RiotPolice_00546F30@@QAEXXZ"
