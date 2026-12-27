@@ -202,3 +202,44 @@ bool RZIsValidFileName(cRZString *name, cRZString *fsName)
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/o1/cRZFile/RZPathUtil.cpp
 // merge-vas: 0091977C
+
+void RZConvertToSystemEncoding(const cIGZString *src, cRZString *dst, int n);   // 0x0091152F
+void RZConvertFromSystemEncoding(cRZString *src, int n, cIGZString *dst);       // 0x00911466
+bool __cdecl RZIsValidText(const void *text, uint32_t length, int encoding);    // 0x00910928
+extern bool gRZNativeText;                                                      // 0x00B62910
+
+// copies a file name without the characters a file name cannot have, cut to
+// 0x100 bytes at a whole character
+#pragma code_seg(".text$0091917D")
+bool __cdecl RZMakeValidFileName(const cRZString *fileName, cIGZString *validName)
+{
+	cRZString systemText;
+	cRZString name;
+	cRZString result;
+	if (gRZNativeText)
+		name.assign(*fileName);
+	else
+	{
+		RZConvertToSystemEncoding(fileName, &systemText, -1);
+		RZConvertFromSystemEncoding(&systemText, -1, &name);
+	}
+	for (uint32_t i = 0, len = name.size(); i < len; i++)
+	{
+		char character = name.cRZString::ToChar()[i];
+		if (RZIsValidFileNameChar(character, false))
+			result.push_back(character);
+	}
+	if (result.size() > 0x100)
+	{
+		result.resize(0x100);
+		while (!result.empty())
+		{
+			if (RZIsValidText(result.begin(), result.size(), -2))
+				break;
+			result.erase(result.size() - 1, 1);
+		}
+	}
+	validName->FromChar(result.data(), result.size());
+	return true;
+}
+#pragma code_seg()

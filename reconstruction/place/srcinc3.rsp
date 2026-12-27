@@ -1,3 +1,11 @@
+/INCLUDE:??_C@_08HDMOOBHA@flipping?$AA@
+/INCLUDE:??_C@_08HHEAOGLL@Domenica?$AA@
+/INCLUDE:??_C@_08HHKIFBDJ@MKD?5?$CFs?$AN?6?$AA@
+/INCLUDE:??_C@_08HIIJFCM@play_sfx?$AA@
+/INCLUDE:??_C@_08HLIMPJGH@GZWinBMP?$AA@
+/INCLUDE:??_C@_08HLJHDHDL@hein?dkuu?$AA@
+/INCLUDE:??_C@_08HMKBFHBJ@Ordering?$AA@
+/INCLUDE:??_C@_08HNMPPGEH@Backend?5?$AA@
 /INCLUDE:??_C@_08HOLEBFPO@Kwiecie?q?$AA@
 /INCLUDE:??_C@_08HPJMBHAK@Lauantai?$AA@
 /INCLUDE:??_C@_08ICEJNDOI@velocity?$AA@
@@ -152,6 +160,7 @@
 /INCLUDE:??_C@_09BMKAKJNF@IGZWinBMP?$AA@
 /INCLUDE:??_C@_09BNCFBEAN@hardStart?$AA@
 /INCLUDE:??_C@_09BOBBMBCL@ParseAREA?$AA@
+/INCLUDE:??_C@_09BODIMOEC@semicolon?$AA@
 /INCLUDE:??_C@_09BOKNGNCK@Maxis?4ini?$AA@
 /INCLUDE:??_C@_09BOLCLCBK@Not?5Gimex?$AA@
 /INCLUDE:??_C@_09BPAAENFP@?$CF?42u?3?$CF?42u?$AA@
@@ -455,7 +464,6 @@
 /INCLUDE:??_C@_0BA@KDJCHKHJ@Accept?9Encoding?$AA@
 /INCLUDE:??_C@_0BA@KENMMJFK@enableclipboard?$AA@
 /INCLUDE:??_C@_0BA@KICANKLL@pursuit_mission?$AA@
-/INCLUDE:??_C@_0BA@KIJKEGLC@?$CFDataDirectory?$CF?$AA@
 /INCLUDE:??_C@_0BA@KKMBHNMC@RelativeDensity?$AA@
 /INCLUDE:??_C@_0BA@LBNNHHN@tool_plop_flora?$AA@
 /INCLUDE:??_C@_0BA@LCKELIIH@kRenderSnapshot?$AA@
@@ -1549,6 +1557,7 @@
 /INCLUDE:??_C@_0BN@HNAEMPJL@Application?1module?5version?3?5?$AA@
 /INCLUDE:??_C@_0BN@ICKCDHF@kNoPartialBackingStoreCopies?$AA@
 /INCLUDE:??_C@_0BN@IEAJJIMA@ga_bus_station_utilization_p?$AA@
+/INCLUDE:??_C@_0BN@IJHHHNIC@?$CFs?3?$HL?$CF08x?0?$CF08x?$HN?3?$CI?$CFd?0?$CFd?0?$CFd?0?$CFd?$CJ?$AA@
 /INCLUDE:??_C@_0BN@IPHGENDC@l_bus_station_utilization_pl?$AA@
 /INCLUDE:??_C@_0BN@JDLINCEI@g_road_congestion_tile_count?$AA@
 /INCLUDE:??_C@_0BN@JGDCAMPC@g_disasters_fire_cause_arson?$AA@
@@ -1779,8 +1788,3 @@
 /INCLUDE:??_C@_0CG@CCADPEMJ@?$HM?5?5?5?$CL?5R$?5proximity?5effect?5?$CIdisab@
 /INCLUDE:??_C@_0CG@FDFEHICA@LUAExtension_unlock_reward_build@
 /INCLUDE:??_C@_0CG@FLFMHCBP@AICrashSpeedAnimateCollisionThre@
-/INCLUDE:??_C@_0CG@GNCLIBFK@CrashSpeedInanimateCollisionThre@
-/INCLUDE:??_C@_0CG@HBNOAFO@TRACK?5ERROR?3?5kTrackCmdSmartIndex@
-/INCLUDE:??_C@_0CG@IJCLOEJA@?$HM?5?5?5?$CL?5R$?5proximity?5effect?0?5f?$CI?$CFd?$CJ@
-/INCLUDE:??_C@_0CG@ILCEJMCB@?$HM?5?5?5?$CL?5?$CFs?5pollution?5effect?5?$CIdisab@
-/INCLUDE:??_C@_0CG@JAMDNHNC@Exception?5about?5to?5be?5thrown?0?5ac@

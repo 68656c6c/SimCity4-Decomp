@@ -4,9 +4,12 @@
 // GZWin window property dump family (names inferred): dumpers, helpers and the real dispatcher in one file.
 // Real callers instead of a dummy: the dispatcher DumpWindow (0x965F73) calls the register-convention dumpers; it needs every callee matched.
 // Check against the integrated predecessor: tools/dec.sh dec/f105_dump.cpp --src src/o1/GZWinPropDump1.cpp (this file supersedes GZWinPropDump1.cpp).
-// Subset: only the matched functions; the dispatcher is stood in for by an anchor (DumpWindow itself is not matched yet).
+// DumpNumber 0x96017E and DumpTree 0x963688 added (the font map must be cRZString to int: its find is 0x94CA22).
+// Subset: only the matched functions; the dispatcher is stood in for by an anchor (DumpWindow 0x965F73 needs DumpFile 0x9613EE, which is not matched yet).
 #include <string.h>
 #include <string>
+#include <map>
+#include <utility>
 #include "gzcom.h"
 #include "cIGZString.h"
 class cRZString : public cIGZString, public std::string
@@ -721,7 +724,7 @@ struct cNW_4 : Pad<2, cNW_3> { virtual void GetMinMax(int *a, int *b) = 0; };   
 struct cNW_5 : Pad<1, cNW_4> { virtual void GetStep(int *v) = 0; };   // 13 (0x34)
 struct cNW_6 : Pad<11, cNW_5> { virtual bool GetFontColor(int idx, uint32_t *id) = 0; };   // 25 (0x64)
 struct cNW_7 : Pad<2, cNW_6> { virtual bool GetAlign(int *v) = 0; };   // 28 (0x70)
-struct cNW_8 : Pad<1, cNW_7> { virtual void GetGutters(int8_t *a, int8_t *b) = 0; };   // 30 (0x78)
+struct cNW_8 : Pad<1, cNW_7> { virtual void GetGutters(uint8_t *a, uint8_t *b) = 0; };   // 30 (0x78)
 struct cNW_9 : Pad<1, cNW_8> { virtual void GetOutlineColors(int *l, int *t, int *r, int *b) = 0; };   // 32 (0x80)
 typedef cNW_9 cNumWin;
 
@@ -1464,6 +1467,416 @@ static __declspec(noinline) void DumpTextIn(cTextInWin *win, cTextBuf *dst)
 }
 #pragma code_seg()
 
+#pragma code_seg(".text$0096017E")
+static __declspec(noinline) void DumpNumber(cTextBuf *dst0, cNumWin *win0)
+{
+	cNumWin *win = win0;
+	cTextBuf *dst = dst0;
+	int v[3];
+	cBrowserString fontName;
+	int step, mn, mx;
+	int cl, ct, cr, cb;
+	int digits, align;
+	uint32_t fid;
+	int b, g, r;
+	uint8_t o1, o2;
+	v[0] = 0;
+	v[1] = 0;
+	v[2] = 0;
+	if (GetVec3(win->GetProps(), 0x8BD1333A, v))
+		WPHex2(dst, cRZString("image"), v[1], v[2]);
+	fontName.Construct();
+	if (GetText(win->GetProps(), 0, (cRZString *)&fontName))
+		WPStr(dst, cRZString("font"), *(cRZString *)&fontName);
+	if (win->IsFlag(1))
+		WPStr(dst, cRZString("outline"), cRZString("yes"));
+	else
+		WPStr(dst, cRZString("outline"), cRZString("no"));
+	if (win->IsFlag(2))
+		WPStr(dst, cRZString("fill"), cRZString("yes"));
+	else
+		WPStr(dst, cRZString("fill"), cRZString("no"));
+	if (win->IsFlag(0x1000))
+		WPStr(dst, cRZString("autonumber"), cRZString("yes"));
+	else
+		WPStr(dst, cRZString("autonumber"), cRZString("no"));
+	if (win->IsFlag(0x2000))
+		WPStr(dst, cRZString("autonumbercomma"), cRZString("yes"));
+	else
+		WPStr(dst, cRZString("autonumbercomma"), cRZString("no"));
+	if (win->IsFlag(0x4000))
+		WPStr(dst, cRZString("autonumbercurrency"), cRZString("yes"));
+	else
+		WPStr(dst, cRZString("autonumbercurrency"), cRZString("yes"));
+	step = win->GetInit();
+	WPInt(dst, cRZString("initvalue"), step);
+	win->GetMinMax(&mn, &mx);
+	WPInt2(dst, cRZString("minmax"), mn, mx);
+	win->GetStep(&step);
+	WPInt(dst, cRZString("stepsize"), step);
+	win->GetOutlineColors(&cl, &ct, &cr, &cb);
+	GetColorTable()->GetRGB(cl, &r, &g, &b);
+	WP3(dst, cRZString("coloroutlinel"), r, g, b);
+	GetColorTable()->GetRGB(ct, &r, &g, &b);
+	WP3(dst, cRZString("coloroutlinet"), r, g, b);
+	GetColorTable()->GetRGB(cr, &r, &g, &b);
+	WP3(dst, cRZString("coloroutliner"), r, g, b);
+	GetColorTable()->GetRGB(cb, &r, &g, &b);
+	WP3(dst, cRZString("coloroutlineb"), r, g, b);
+	if (win->GetDigitsAlign(&digits))
+	{
+		switch (digits)
+		{
+		case 0: WPStr(dst, cRZString("digits"), cRZString("no")); break;
+		case 1: WPStr(dst, cRZString("digits"), cRZString("left")); break;
+		case 2: WPStr(dst, cRZString("digits"), cRZString("right")); break;
+		}
+	}
+	if (win->GetAlign(&align))
+	{
+		switch (align)
+		{
+		case 0: WPStr(dst, cRZString("align"), cRZString("left")); break;
+		case 1: WPStr(dst, cRZString("align"), cRZString("center")); break;
+		case 2: WPStr(dst, cRZString("align"), cRZString("right")); break;
+		}
+	}
+	if (win->GetFontColor(0, &fid))
+	{
+		GetColorTable()->GetRGB(fid, &r, &g, &b);
+		WP3(dst, cRZString("colorfontnormal"), r, g, b);
+	}
+	if (win->GetFontColor(2, &fid))
+	{
+		GetColorTable()->GetRGB(fid, &r, &g, &b);
+		WP3(dst, cRZString("colorfontdisabled"), r, g, b);
+	}
+	if (win->GetFontColor(1, &fid))
+	{
+		GetColorTable()->GetRGB(fid, &r, &g, &b);
+		WP3(dst, cRZString("colorfonthilited"), r, g, b);
+	}
+	win->GetGutters(&o1, &o2);
+	WPInt2(dst, cRZString("gutters"), o1, o2);
+	fontName.Destroy();
+}
+#pragma code_seg()
+
+struct cGZRect { int left, top, right, bottom; };
+
+// the value the property reader stored: here the address of one of its maps
+class cPointerProperty
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04();
+	virtual void Release();   // +0x08
+	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+	virtual void vfn_0x5C(); virtual void vfn_0x60();
+	virtual bool GetValue(uint32_t *value);   // +0x64
+};
+
+class cPropertyWindow
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
+	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
+	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C();
+	virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC();
+	virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
+	virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8(); virtual void vfn_0xCC();
+	virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC();
+	virtual void vfn_0xE0(); virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC();
+	virtual void vfn_0xF0(); virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC();
+	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10C();
+	virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11C();
+	virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12C();
+	virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13C();
+	virtual void vfn_0x140(); virtual void vfn_0x144(); virtual void vfn_0x148(); virtual void vfn_0x14C();
+	virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15C();
+	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16C();
+	virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178(); virtual void vfn_0x17C();
+	virtual void vfn_0x180(); virtual void vfn_0x184(); virtual void vfn_0x188(); virtual void vfn_0x18C();
+	virtual void vfn_0x190(); virtual void vfn_0x194(); virtual void vfn_0x198(); virtual void vfn_0x19C();
+	virtual void vfn_0x1A0(); virtual void vfn_0x1A4(); virtual void vfn_0x1A8(); virtual void vfn_0x1AC();
+	virtual void vfn_0x1B0(); virtual void vfn_0x1B4(); virtual void vfn_0x1B8(); virtual void vfn_0x1BC();
+	virtual void vfn_0x1C0();
+	virtual bool GetProperty(uint32_t id, cPointerProperty **property);   // +0x1C4
+};
+
+// interface 0x3AE8BAD2 of the tree list window (names inferred from the property names)
+class cTreeWin
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04();
+	virtual void Release();   // +0x08
+	virtual void vfn_0x0C();
+	virtual bool IsFlag(uint32_t mask);   // +0x10
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
+	virtual int GetIconGutter();   // +0x20
+	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
+	virtual int GetRowHeight();   // +0x30
+	virtual void vfn_0x34();
+	virtual int GetMinMaxBoxSize();   // +0x38
+	virtual void vfn_0x3C();
+	virtual uint32_t GetBackgroundColor();   // +0x40
+	virtual void vfn_0x44();
+	virtual uint32_t GetHighlightColor();   // +0x48
+	virtual void vfn_0x4C(); virtual void vfn_0x50();
+	virtual bool GetImage(int imageId, void **image, cGZRect *area);   // +0x54
+	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64();
+	virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74();
+	virtual void vfn_0x78();
+	virtual const cIGZString *GetItemText(int itemId);   // +0x7C
+	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
+	virtual int GetItemImage(int itemId, int state);   // +0x8C
+	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C();
+	virtual void vfn_0xA0(); virtual void vfn_0xA4();
+	virtual uint32_t GetItemColor(int itemId, int state);   // +0xA8
+	virtual void vfn_0xAC();
+	virtual bool IsItemExpanded(int itemId);   // +0xB0
+	virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0();
+	virtual void vfn_0xC4();
+	virtual bool IsItemSelected(int itemId);   // +0xC8
+	virtual int GetItemParent(int itemId);   // +0xCC
+	virtual int GetItemPosition(int itemId);   // +0xD0
+	virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC(); virtual void vfn_0xE0();
+	virtual void vfn_0xE4(); virtual void vfn_0xE8();
+	virtual cPropertyWindow *GetWindow();   // +0xEC
+};
+
+class cRGBTable
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
+	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
+	virtual void GetRGB(uint32_t color, uint8_t *red, uint8_t *green, uint8_t *blue);   // +0x90
+};
+cRGBTable *GetRGBTable();   // 0x00913C1A (same function as GetColorTable, colours as bytes)
+void WP3Bytes(cTextBuf *dst, const cRZString &name, uint8_t a, uint8_t b, uint8_t c);   // 0x0095BC92 (same function as WP3)
+
+typedef std::pair<uint32_t, uint32_t> cImageKey;   // group, instance
+typedef std::map<cRZString, int> cNameToIdMap;
+typedef std::map<int, cRZString> cIdToNameMap;
+typedef std::map<cRZString, int> cNameToFontMap;
+typedef std::map<cRZString, cImageKey> cNameToImageKeyMap;
+
+// (dumps the properties, images and items of a tree list window)
+#pragma code_seg(".text$00963688")
+static __declspec(noinline) void DumpTree(cTreeWin *tree, cTextBuf *dst)
+{
+	WPStr(dst, cRZString("displayroot"), tree->IsFlag(2) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("displaynodeicons"), tree->IsFlag(4) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("displaytreelines"), tree->IsFlag(8) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("multiselect"), tree->IsFlag(0x10) ? cRZString("yes") : cRZString("no"));
+	WPInt(dst, cRZString("icongutter"), tree->GetIconGutter());
+	WPInt(dst, cRZString("rowheight"), tree->GetRowHeight());
+	WPInt(dst, cRZString("minmaxboxsize"), tree->GetMinMaxBoxSize());
+	uint8_t red, green, blue;
+	GetRGBTable()->GetRGB(tree->GetBackgroundColor(), &red, &green, &blue);
+	WP3Bytes(dst, cRZString("backgroundcolor"), red, green, blue);
+	GetRGBTable()->GetRGB(tree->GetHighlightColor(), &red, &green, &blue);
+	WP3Bytes(dst, cRZString("highlightcolor"), red, green, blue);
+
+	cNameToIdMap *imageIds = 0;
+	cIdToNameMap *imageNames = 0;
+	cNameToImageKeyMap *imageKeys = 0;
+	cPointerProperty *property = 0;
+	uint32_t address;
+	if (tree->GetWindow()->GetProperty(0x46C207A5, &property))
+	{
+		if (property->GetValue(&address))
+			imageIds = reinterpret_cast<cNameToIdMap *>(address);
+		property->Release();
+		property = 0;
+	}
+	if (tree->GetWindow()->GetProperty(0xC6C207C8, &property))
+	{
+		if (property->GetValue(&address))
+			imageNames = reinterpret_cast<cIdToNameMap *>(address);
+		property->Release();
+		property = 0;
+	}
+	if (tree->GetWindow()->GetProperty(0x66C20802, &property))
+	{
+		if (property->GetValue(&address))
+			imageKeys = reinterpret_cast<cNameToImageKeyMap *>(address);
+		property->Release();
+		property = 0;
+	}
+	if (imageIds)
+	{
+		cNameToIdMap::iterator it = imageIds->begin();
+		while (it != imageIds->end())
+		{
+			cRZString name(it->first);
+			uint32_t group = 0;
+			uint32_t instance = 0;
+			cNameToImageKeyMap::iterator key = imageKeys->find(name);
+			if (key != imageKeys->end())
+			{
+				group = key->second.first;
+				instance = key->second.second;
+			}
+			void *image;
+			cGZRect area = { 0, 0, 0, 0 };
+			tree->GetImage(it->second, &image, &area);
+			cRZString text;
+			RZStringSprintf(&text, "%s:{%08x,%08x}:(%d,%d,%d,%d)", name.c_str(), group, instance,
+			                area.left, area.top, area.right, area.bottom);
+			WPQuoted(dst, cRZString("image"), text);
+			++it;
+		}
+	}
+
+	// item 0 is the root
+	// (this text is a cStrCopy as in DumpOption and DumpEdit: its destructor frees the buffer but stores no vptr,
+	// while every cRZString here stores one)
+	WPQuotedC(dst, cRZString("roottext"), *tree->GetItemText(0));
+	if (imageNames)
+	{
+		cIdToNameMap::iterator found = imageNames->find(tree->GetItemImage(0, 0));
+		if (found != imageNames->end())
+			WPQuoted(dst, cRZString("rooticon"), found->second);
+		found = imageNames->find(tree->GetItemImage(0, 1));
+		if (found != imageNames->end())
+			WPQuoted(dst, cRZString("rooticonselected"), found->second);
+		found = imageNames->find(tree->GetItemImage(0, 2));
+		if (found != imageNames->end())
+			WPQuoted(dst, cRZString("rooticonexpanded"), found->second);
+		found = imageNames->find(tree->GetItemImage(0, 3));
+		if (found != imageNames->end())
+			WPQuoted(dst, cRZString("rooticonexpandedselected"), found->second);
+	}
+	GetRGBTable()->GetRGB(tree->GetItemColor(0, 0), &red, &green, &blue);
+	WP3Bytes(dst, cRZString("rootcolorforeground"), red, green, blue);
+	GetRGBTable()->GetRGB(tree->GetItemColor(0, 1), &red, &green, &blue);
+	WP3Bytes(dst, cRZString("rootcolorbackground"), red, green, blue);
+	GetRGBTable()->GetRGB(tree->GetItemColor(0, 2), &red, &green, &blue);
+	WP3Bytes(dst, cRZString("rootcolorforegroundhilited"), red, green, blue);
+	GetRGBTable()->GetRGB(tree->GetItemColor(0, 3), &red, &green, &blue);
+	WP3Bytes(dst, cRZString("rootcolorbackgroundhilited"), red, green, blue);
+	cRZString rootFont;
+	if (GetText(reinterpret_cast<cDumpProps *>(tree->GetWindow()), 0, &rootFont))
+		WPStr(dst, cRZString("rootfont"), rootFont);
+	WPStr(dst, cRZString("rootexpanded"), tree->IsItemExpanded(0) == 1 ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("rootselected"), tree->IsItemSelected(0) == 1 ? cRZString("yes") : cRZString("no"));
+
+	cNameToFontMap *itemFonts = 0;
+	cNameToIdMap *itemIds = 0;
+	cIdToNameMap *itemNames = 0;
+	if (tree->GetWindow()->GetProperty(0x86C21DA0, &property))
+	{
+		if (property->GetValue(&address))
+			itemFonts = reinterpret_cast<cNameToFontMap *>(address);
+		property->Release();
+		property = 0;
+	}
+	if (tree->GetWindow()->GetProperty(0xE6C21D83, &property))
+	{
+		if (property->GetValue(&address))
+			itemIds = reinterpret_cast<cNameToIdMap *>(address);
+		property->Release();
+		property = 0;
+	}
+	if (tree->GetWindow()->GetProperty(0x26C21E35, &property))
+	{
+		if (property->GetValue(&address))
+			itemNames = reinterpret_cast<cIdToNameMap *>(address);
+		property->Release();
+		property = 0;
+	}
+	if (itemIds)
+	{
+		cNameToIdMap::iterator it = itemIds->begin();
+		while (it != itemIds->end())
+		{
+			int itemId = it->second;
+			cRZString name(it->first);
+			cRZString text(*tree->GetItemText(itemId));
+			cRZString parentName(cRZString("Root"));
+			cIdToNameMap::iterator parent = itemNames->find(tree->GetItemParent(itemId));
+			if (parent != itemNames->end())
+				parentName = parent->second;
+			cRZString icon("Default");
+			cRZString iconSelected("Default");
+			cRZString iconExpanded("Default");
+			cRZString iconExpandedSelected("Default");
+			if (imageNames)
+			{
+				cIdToNameMap::iterator found = imageNames->find(tree->GetItemImage(itemId, 0));
+				if (found != imageNames->end())
+					icon = found->second;
+				found = imageNames->find(tree->GetItemImage(itemId, 1));
+				if (found != imageNames->end())
+					iconSelected = found->second;
+				found = imageNames->find(tree->GetItemImage(itemId, 2));
+				if (found != imageNames->end())
+					iconExpanded = found->second;
+				found = imageNames->find(tree->GetItemImage(itemId, 3));
+				if (found != imageNames->end())
+					iconExpandedSelected = found->second;
+			}
+			uint8_t foreRed, foreGreen, foreBlue, backRed, backGreen, backBlue;
+			uint8_t foreHiliteRed, foreHiliteGreen, foreHiliteBlue, backHiliteRed, backHiliteGreen, backHiliteBlue;
+			GetRGBTable()->GetRGB(tree->GetItemColor(itemId, 0), &foreRed, &foreGreen, &foreBlue);
+			GetRGBTable()->GetRGB(tree->GetItemColor(itemId, 1), &backRed, &backGreen, &backBlue);
+			GetRGBTable()->GetRGB(tree->GetItemColor(itemId, 2), &foreHiliteRed, &foreHiliteGreen, &foreHiliteBlue);
+			GetRGBTable()->GetRGB(tree->GetItemColor(itemId, 3), &backHiliteRed, &backHiliteGreen, &backHiliteBlue);
+			cRZString fontName("main9");
+			if (itemFonts)
+			{
+				cNameToFontMap::iterator fontId = itemFonts->find(name);
+				if (fontId != itemFonts->end())
+				{
+					cNamed *font = GetNameTable()->Lookup(fontId->second);
+					if (font)
+					{
+						fontName.clear();
+						RZStringSprintf(&fontName, "%s", font->GetName());
+					}
+				}
+			}
+			cRZString expanded(tree->IsItemExpanded(itemId) == 1 ? cRZString("yes") : cRZString("no"));
+			cRZString selected(tree->IsItemSelected(itemId) == 1 ? cRZString("yes") : cRZString("no"));
+			cRZString position("Last");
+			switch (tree->GetItemPosition(itemId))
+			{
+			case -2: position = cRZString("first"); break;
+			case -3: position = cRZString("last"); break;
+			case -4: position = cRZString("sorted"); break;
+			}
+			cRZString line;
+			RZStringSprintf(&line, "%s:%s:%s:%s:%s:%s:%s:%s:(%d,%d,%d):(%d,%d,%d):(%d,%d,%d):(%d,%d,%d):%s:%s:%s",
+			                name.c_str(), text.c_str(), parentName.c_str(), position.c_str(), icon.c_str(),
+			                iconSelected.c_str(), iconExpanded.c_str(), iconExpandedSelected.c_str(),
+			                foreRed, foreGreen, foreBlue, backRed, backGreen, backBlue,
+			                foreHiliteRed, foreHiliteGreen, foreHiliteBlue, backHiliteRed, backHiliteGreen, backHiliteBlue,
+			                fontName.c_str(), expanded.c_str(), selected.c_str());
+			WPQuoted(dst, cRZString("node"), line);
+			++it;
+		}
+	}
+}
+#pragma code_seg()
+
 /// Anchor: keeps the register-convention statics referenced (their real caller DumpWindow is not matched yet).
 template<int N> struct cDumpAnchor
 {
@@ -1488,11 +1901,11 @@ template<int N> struct cDumpAnchor
 		DISPATCH(0x8810, cBtnWin *, DumpButton(p, dst))
 		DISPATCH(0xA1336CC0, cTabWin *, DumpTab(p, dst))
 		DISPATCH(0x231A1C57, cEditWin *, DumpEdit(p, dst))
+		DISPATCH(0x612CE0C3, cNumWin *, DumpNumber(dst, p))
+		DISPATCH(0x3AE8BAD2, cTreeWin *, DumpTree(p, dst))
 		}
 		return true;
 	}
 };
 template struct cDumpAnchor<0>;
 // submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/cNode2/GZWinPropDump1.cpp
-// merge-vas: 0095DB1A

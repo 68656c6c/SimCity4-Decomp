@@ -1,3 +1,8 @@
+/INCLUDE:??_C@_0CG@GNCLIBFK@CrashSpeedInanimateCollisionThre@
+/INCLUDE:??_C@_0CG@HBNOAFO@TRACK?5ERROR?3?5kTrackCmdSmartIndex@
+/INCLUDE:??_C@_0CG@IJCLOEJA@?$HM?5?5?5?$CL?5R$?5proximity?5effect?0?5f?$CI?$CFd?$CJ@
+/INCLUDE:??_C@_0CG@ILCEJMCB@?$HM?5?5?5?$CL?5?$CFs?5pollution?5effect?5?$CIdisab@
+/INCLUDE:??_C@_0CG@JAMDNHNC@Exception?5about?5to?5be?5thrown?0?5ac@
 /INCLUDE:??_C@_0CG@JPAKIPAD@?5?$CF64?$FL?$FO?0?5?$FN?5?0?5?$CFlx?5?0?5?$CFlx?5?0?5?$CFlx?5?0?5?$CFd@
 /INCLUDE:??_C@_0CG@KPMOCDOO@Missing?5Res?5Key?3?5G?3?$CF08X?5T?3?$CF08X?5I@
 /INCLUDE:??_C@_0CG@LKBNBBHL@TRACK?5ERROR?3?5kTrackCmdAssert?5lDe@
@@ -201,6 +206,7 @@
 /INCLUDE:??_C@_0EM@EKHJLKKO@Null?5dependent?5resource?5with?5gro@
 /INCLUDE:??_C@_0EM@JFHPBADK@cGZCOMLibrary?3?3Load?3?5GZCOM?5Direc@
 /INCLUDE:??_C@_0EM@PKAEOEAL@?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld@
+/INCLUDE:??_C@_0EN@EDPJPAHE@?$CFs?3?$CFs?3?$CFs?3?$CFs?3?$CFs?3?$CFs?3?$CFs?3?$CFs?3?$CI?$CFd?0?$CFd?0?$CF@
 /INCLUDE:??_C@_0EP@NJLNJDK@Error?5cSC4AudioSoundManager?3?3_Re@
 /INCLUDE:??_C@_0FA@KBDFMCHC@To?5set?5the?5elevation?0?5hold?5the?5s@
 /INCLUDE:??_C@_0FB@FCLFJNOI@Error?5cSC4AudioAmbienceLayer?3?3_R@
@@ -1914,12 +1920,3 @@
 /INCLUDE:?QueryInterface@cGDriver@nSGLDX7@@W7AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGDriver@nSGLDX7@@WM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGDriver@nSGLGL@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGDriver@nSGLGL@@W7AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGDriver@nSGLGL@@WBA@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGDriver@nSGLGL@@WM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZAlphaBlt@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZApp@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZApp@@WBM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZCanvasW32@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZCanvasW32@@W7AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZCanvasW32@@WBA@AE_NIPAPAX@Z

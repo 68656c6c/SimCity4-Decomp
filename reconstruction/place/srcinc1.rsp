@@ -1550,6 +1550,8 @@
 /INCLUDE:??_7cHTMLDocument@@6BcIGZMessageTarget2@@@
 /INCLUDE:??_7cHTMLDocument@@6BcIHTMLDocument@@@
 /INCLUDE:??_7cHtmlContainer@@6B@
+/INCLUDE:??_7cHtmlExtent@@6B@
+/INCLUDE:??_7cHtmlImageClient@@6B@
 /INCLUDE:??_7cHtmlItem02@@6B@
 /INCLUDE:??_7cHtmlItem04@@6B@
 /INCLUDE:??_7cHtmlItem05@@6B@
@@ -1576,6 +1578,9 @@
 /INCLUDE:??_7cHtmlItem22@@6B@
 /INCLUDE:??_7cHtmlItem23@@6B@
 /INCLUDE:??_7cHtmlItem@@6B@
+/INCLUDE:??_7cHtmlItemImage@@6BcHtmlExtent@@@
+/INCLUDE:??_7cHtmlItemImage@@6BcHtmlImageClient@@@
+/INCLUDE:??_7cHtmlItemImage@@6BcHtmlItem@@@
 /INCLUDE:??_7cHtmlItemLine@@6B@
 /INCLUDE:??_7cI09D002D2@@6B@
 /INCLUDE:??_7cI206077D2@@6B@
@@ -1664,9 +1669,3 @@
 /INCLUDE:??_7cIGZWinMsgBox@@6B@
 /INCLUDE:??_7cIGZWinOptGrp@@6B@
 /INCLUDE:??_7cIGZWinPanel@@6B@
-/INCLUDE:??_7cIGZWinPie@@6B@
-/INCLUDE:??_7cIGZWinScrollbarX@@6B@
-/INCLUDE:??_7cIGZWinSlider@@6B@
-/INCLUDE:??_7cIGZWinSpinner@@6B@
-/INCLUDE:??_7cIGZWinText@@6B@
-/INCLUDE:??_7cIGZWinTextEditY@@6B@

@@ -1,3 +1,4 @@
+"/alternatename:?Clear@K11Grp_004E4CE0@@QAEXH@Z=?Purge@G1305G_4F0DE0@@QAEXD@Z"
 "/alternatename:?Clear@L876_0075ABA0@@QAEXXZ=?Clear_007598A0@G1278B_007598A0@@QAEXXZ"
 "/alternatename:?Clear@L_00474580_00474580@@QAEXXZ=?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZWinProcFilterW32@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWinProcFilterW32@@@@@_STL@@@_STL@@QAEXXZ"
 "/alternatename:?Clear@L_00A784B0@@QAEXXZ=?FUN_0081d9b0@@YIXPAH@Z"
@@ -548,6 +549,7 @@
 "/alternatename:?CopyCellBits_006EE110@@YAXPAIPBIHPBUcCellRect_006EE110@@@Z=?OrBitRect@@YAXPAIPBIHPBUcBitRect@@@Z"
 "/alternatename:?CopyCellData_009ADE44@cGZWinGrid_009ADE44@@QAE_NHHHH_N@Z=?CopyCellData@cGZWinGrid_009AD512@@QAE_NHHHH_N@Z"
 "/alternatename:?CopyCtor@LStr_00812AA0@@QAEXABUStr_00812AA0@@@Z=??0G1329S_00408B90_00408B90@@QAE@ABUG1329SS_00408B90_00408B90@@@Z"
+"/alternatename:?CopyCtorCall@cTEElem@@QAEPAU1@ABU1@@Z=??0cTEElem@@QAE@ABU0@@Z"
 "/alternatename:?CopyE15_005AA3A0@@YAPAUE15_005AA3A0@@PAU1@00ABURandomTag_005AA3A0@@PAH@Z=?F_005A6480_005A6480@@YAPAUE15_005A6480_005A6480@@PAU1@00@Z"
 "/alternatename:?CopyFileRZ_00498270@@YA_NABVcRZString@@0_N@Z=?Copy@cRZFile@@SA_NABVcIGZString@@0_N@Z"
 "/alternatename:?CopyFrom@?$tSndValue@H$0MCGEHBC@@@UAE_NPBVcSndValue@@@Z=?CopyFrom@?$tSndVal2@H$0MCGEHBC@@@UAE_NPBVcSndVal2@@@Z"
@@ -791,5 +793,3 @@
 "/alternatename:?CreateAutomata_00607890@G1519NCC_00607890_00607890@@QAEXPAUG1519Cr_00607890_00607890@@@Z=_sub_006072E0"
 "/alternatename:?CreateAutomatonForPlayerDrive_0052A8B0@cSC4CitySituationManager_0052A8B0@@AAEPAVcISC4Automaton_0052A8B0@@AAV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z=?CreateAutomatonForPlayerDrive@Mgr529_005292F0@@QAEPAUAuto529_005292F0@@AAV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z"
 "/alternatename:?CreateAutomatonForPlayerDrive_0052AB00@cSC4CitySituationManager_0052AB00@@AAEPAVcISC4Automaton_0052AB00@@AAV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z=?CreateAutomatonForPlayerDrive@Mgr529_005292F0@@QAEPAUAuto529_005292F0@@AAV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z"
-"/alternatename:?CreateB@TreeB@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@UsValB@@@_STL@@@_STL@@ABU?$pair@$$CBVcRZString@@UsValB@@@3@@Z=?CreateB@sTreeFactory@@QAEPAUsNodeB@@ABUsPairB@@@Z"
-"/alternatename:?CreateBack_008F3A90@cDDraw_008F3A90@@QAE_NXZ=?CreateBack@cDDraw@@QAE_NXZ"

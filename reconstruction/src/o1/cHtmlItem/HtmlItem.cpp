@@ -1,4 +1,5 @@
 // flags: o1
+// @place 008FE861 ??_GcHtmlItem@@UAEPAXI@Z
 // The HTML renderer's item classes (names inferred). cHtmlItem is the base of
 // the layout tree (vtable 0x00ACD504): an item id, two flags and the area it
 // occupies; the derived classes here own a few window objects each.
@@ -74,6 +75,55 @@ protected:
 	cHtmlWin *win24;
 };
 
+struct cHtmlCtx;
+
+// what an image-like item lays out: its extent and its placement (vtable 0x00ACE15C, all pure)
+class cHtmlExtent
+{
+public:
+	virtual int GetValue() = 0;
+	virtual void GetAscentDescent(int *above, int *below) = 0;
+	virtual bool Fits(uint32_t limit, uint32_t *size, bool force) = 0;
+	virtual bool Layout(cHtmlCtx *context) = 0;
+	virtual bool vfn_0x10() = 0;
+};
+
+// receives the image an item shows (vtable 0x00ACE158, pure)
+class cHtmlImageClient
+{
+public:
+	virtual int SetOwner(void *newOwner) = 0;
+};
+
+// the image shown and its size
+struct sHtmlImageInfo
+{
+	sHtmlImageInfo() : owner(0), image(0), width(0), height(0) {}
+	void *owner;
+	void *image;
+	int width;
+	int height;
+};
+
+// image item (id 3, vtables 0x00ACE188, 0x00ACE174 at +0x1C and 0x00ACE170 at +0x20)
+class cHtmlItemImage : public cHtmlItem, public cHtmlExtent, public cHtmlImageClient, public sHtmlImageInfo
+{
+public:
+	cHtmlItemImage();
+	virtual ~cHtmlItemImage();
+	virtual void Slot3(int);
+	virtual void Slot5(int);
+	virtual int GetValue();
+	virtual void GetAscentDescent(int *above, int *below);
+	virtual bool Fits(uint32_t limit, uint32_t *size, bool force);
+	virtual bool Layout(cHtmlCtx *context);
+	virtual bool vfn_0x10();
+	virtual int SetOwner(void *newOwner);
+
+protected:
+	int align;       // +0x34
+};
+
 #pragma code_seg(".text$0090834F")
 cHtmlItem0B::~cHtmlItem0B()
 {
@@ -108,6 +158,11 @@ int cHtmlItem::HitTest(cHtmlItem **hit, int x, int y)
 		return 1;
 	}
 	return 0;
+}
+
+#pragma code_seg(".text$0090850E")
+cHtmlItemImage::cHtmlItemImage() : cHtmlItem(3), align(4)
+{
 }
 
 #pragma code_seg(".text$0090856D")

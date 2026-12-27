@@ -1,34 +1,30 @@
-// flags: o1
-// Temporary file names: a unique name is created as an empty file.
-#include <windows.h>
-#include <time.h>
-#include <vector>
+// flags: o1 eh
+// cWaveStream::SetName (class name inferred; 0x1104 bytes, vtable 0x00AD4ED8, see WaveStreamDtor.cpp):
+// a wave file stream. A new name closes the old file's state and opens the new one.
+#include <string.h>
 #include <string>
+#include "gzcom.h"
 #include "cIGZString.h"
 
-// codegen-only: a copy of cRZString.h with every constructor used here inline (they stay out of line at
-// 0x00578390, 0x0040AE00 and 0x00408480), because cl then drops the vptr store in the destructors of strings
-// that never leave this file. Plain header tested: 0.280.
 class cRZString : public cIGZString, public std::string
 {
 public:
-	cRZString() : refCount(0) {}
+	cRZString();
 	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1)
-		: std::string(src, position, count), refCount(0) {}   // inline (ix1, 26 Nov): out-of-line COMDAT copy at 0x408BE0
-	// (inline, with an inline operator=: the original's temporaries built
-	// from const char * drop the destructor's vptr store, which only an
-	// inline body lets cl do; the game-code copies at 0x408480 and
-	// 0x4D7ED0 are out-of-line copies of these)
+	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count, std::allocator<char>()), refCount(0) {}
 	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src) : std::string(src), refCount(0) {}   // out-of-line copy at 0x00408B90
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
 	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src) : std::string(src.Data(), src.Strlen()), refCount(0) {}   // out-of-line copy at 0x0040AE00
+	cRZString(const cIGZString &src);
+	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
+	cRZString(const std::string &src);
+	__forceinline cRZString(const std::string &src, uint32_t position, uint32_t count) : std::string(src, position, count, std::allocator<char>()), refCount(0) {}
+	cRZString &operator=(const cRZString &src);   // 0x00424380
 	virtual ~cRZString() {}
 
 	void MakeLower();
+	void Trim();     // 0x0090E8A6
+	void CopyCall(const cIGZString &src);   // 0x0090E20A (Copy's code, called directly)
+	cRZString Right(uint32_t count) const;   // 0x0090F4B3
 
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -98,19 +94,15 @@ public:
 	virtual bool SetBuffering(uint32_t readBufferSize, uint32_t writeBufferSize) = 0;
 };
 
-
-
 class cRZFile : public cIGZFile
 {
 public:
-	cRZFile();
-	cRZFile(const cIGZString &pathStr);
-	cRZFile(const char *pathCStr);
+	cRZFile();   // 0x00918B96
+	virtual ~cRZFile();   // 0x00918C70
 
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-
 	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags);
 	virtual bool IsOpen() const;
 	virtual bool Close();
@@ -140,94 +132,82 @@ public:
 	virtual bool GetOpenModes(uint32_t &accessFlags, uint32_t &createMode, uint32_t &shareFlags);
 	virtual void GetBuffering(uint32_t &readBufferSize, uint32_t &writeBufferSize);
 	virtual bool SetBuffering(uint32_t readBufferSize, uint32_t writeBufferSize);
-	virtual ~cRZFile();
 
-	bool OpenFile(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags);   // 0x00919B00
-
-protected:
-	static bool FileExists(const cIGZString &name);
-	static bool Rename(const cIGZString &oldName, const cIGZString &newName);
-	static bool Copy(const cIGZString &srcName, const cIGZString &destName, bool overwrite);
-
-protected:
-	void UpdateErrorCode();
-	bool FillReadBuffer();
-	bool FillWriteBuffer(const uint8_t *data, int size);
-	bool FlushWriteBuffer();
-
-	cRZString path;                     // +0x04
-	bool isOpen;                        // +0x18
-	HANDLE fileHandle;                  // +0x1C
-	uint32_t accessFlags;               // +0x20
-	uint32_t createMode;                // +0x24
-	uint32_t shareFlags;                // +0x28
-	uint32_t refCount;                  // +0x2C
-	uint32_t lastError;                 // +0x30
-	cRZString unknown34;                // +0x34
-	int32_t position;                   // +0x48 (as the caller sees it)
-	uint32_t filePointer;               // +0x4C (the handle's)
-	uint32_t readBufferSize;            // +0x50
-	std::vector<uint8_t> readBuffer;           // +0x54
-	int32_t bufferedReadFilePosition;   // +0x60
-	int32_t readBytesBuffered;          // +0x64
-	uint32_t writeBufferSize;           // +0x68
-	std::vector<uint8_t> writeBuffer;          // +0x6C
-	uint32_t bufferedWriteFilePosition; // +0x78
-	int32_t writeBytesBuffered;         // +0x7C
+private:
+	uint8_t data[0x80 - 4];
 };
 
-uint32_t __cdecl NextCharLenB(const char *text, uint32_t length, int mode);   // 0x009106A9
-extern int gRZMaxNameBytes;                      // 0x00B16994
+class cMp3Decoder_0094AEAE;
 
-// (cut a name to at most maxBytes, on a character boundary; takes the string in a register)
-#pragma code_seg(".text$00918852")
-static __declspec(noinline) void TruncateName(cRZString &name, uint32_t maxBytes)
+class cWaveStream_0094AEAE : public cIGZUnknown
 {
-	uint32_t i = 0;
-	uint32_t size = name.length();
-	const char *data = name.c_str();
-	while (i < size)
+public:
+	cWaveStream_0094AEAE();   // 0x0094A4D8
+	virtual bool QueryInterface(uint32_t iid, void **outPtr);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual bool SetName(const char *name);
+	virtual void Slot4();
+	virtual bool Slot5(const cIGZString &name);
+	virtual void Slot6();
+	virtual bool Open();
+	virtual bool Close();
+	virtual bool Slot9();
+	virtual uint32_t Slot10();
+	virtual void Slot11();
+	virtual bool Slot12();
+	virtual bool Slot13();
+	virtual uint32_t Slot14(void *dest, int32_t size);
+	virtual bool Slot15();
+	virtual void *Slot16();
+	virtual bool Slot17();
+	virtual bool Slot18(bool v);
+	virtual int32_t Slot19();
+	virtual bool Slot20(uint32_t v);
+	virtual ~cWaveStream_0094AEAE();
+	virtual void ClearFlag();
+
+protected:
+	uint32_t refCount;           // +0x04
+	int32_t frame[6];           // +0x08: parsed header (valid, size, ?, channels, sample rate, bitrate)
+	cRZFile file;                // +0x20
+	cMp3Decoder_0094AEAE *decoder;        // +0xA0
+	void *buffer1;               // +0xA4
+	void *buffer2;               // +0xA8
+	void *ptrAC;
+	void *ptrB0;
+	uint8_t header[0x1000];      // +0xB4
+	uint32_t field10B4;
+	uint32_t field10B8;
+	uint32_t field10BC;
+	uint32_t field10C0;
+	uint8_t pad10C4[4];
+	uint16_t *field10C8;
+	uint16_t *field10CC;
+	bool opened;                 // +0x10D0
+	cRZString name;              // +0x10D4
+	bool flag10E8;
+	bool flag10E9;
+	uint8_t pad10EA[2];
+	struct Format_0094AEAE
 	{
-		uint32_t n = NextCharLenB(data + i, size - i, -2);
-		if (n == 0 || n + i > maxBytes)
-			break;
-		i += n;
-	}
-	if (i < size)
-		name.erase(i);
+		uint16_t formatTag;          // +0x10EC
+		uint16_t channels;           // +0x10EE
+		uint32_t sampleRate;         // +0x10F0
+		uint32_t avgBytesPerSec;     // +0x10F4
+		uint16_t blockAlign;         // +0x10F8
+		uint16_t bitsPerSample;      // +0x10FA
+	} format;
+	uint32_t field10FC;
+	uint32_t field1100;
+};
+
+#pragma code_seg(".text$0094AEAE")
+bool cWaveStream_0094AEAE::SetName(const char *n)
+{
+	ClearFlag();
+	name.std::string::operator=(cRZString(n));
+	return Open();
 }
 
-// (creates an empty file <directory><name><time><suffix>, counting the time down until the name is free)
-#pragma code_seg(".text$0091A686")
-bool __cdecl MakeTempFileName(const cIGZString &directory, cIGZString &name, const cIGZString *suffix)
-{
-	time_t seed = time(0);
-	cRZString tempName;
-	cRZString prefix(name);
-	cRZString suffixString;
-	if (suffix)
-		suffixString = *suffix;
-	else
-		suffixString = ".tmp";
-	TruncateName(prefix, gRZMaxNameBytes);
-	if (prefix.empty())
-		prefix = "RZ_";
-	for (int i = 0; i < 10000; i++)
-	{
-		cRZString unused;   // (constructed and destroyed by the original, never read)
-		tempName.Sprintf("%s%s%d%s", directory.ToChar(), prefix.c_str(), seed, suffixString.c_str());
-		cRZFile file(tempName);
-		if (file.OpenFile(3, 0, 0))
-		{
-			file.Close();
-			name.FromChar(tempName.c_str(), tempName.size());
-			return true;
-		}
-		seed--;
-	}
-	return false;
-}
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/std/F170_tmpname.cpp
-// merge-vas: 0091A686

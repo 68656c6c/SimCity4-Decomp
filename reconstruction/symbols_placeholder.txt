@@ -5602,3 +5602,4 @@
 00000000 D ??_Gout_of_range@_STL@@UAEPAXI@Z
 00000000 D ??_G__Named_exception@_STL@@UAEPAXI@Z
 00000000 D ??_Glength_error@_STL@@UAEPAXI@Z
+00000000 D ??1cHtmlItemImage@@UAE@XZ

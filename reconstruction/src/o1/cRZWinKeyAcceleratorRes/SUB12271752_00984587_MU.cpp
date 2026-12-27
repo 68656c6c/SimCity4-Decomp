@@ -67,10 +67,10 @@ protected:
 
 uint32_t RZHexToULong(const char *text);   // 0x0090FCEF
 
-class cSerialStream;
+class cSerialStream_00984587;
 
 // (the reader's view of the line: the string's three pointers)
-struct sLineStr
+struct sLineStr_00984587
 {
 	char *start, *finish, *endOfStorage;
 };
@@ -85,27 +85,27 @@ struct cGZMessage
 	uint32_t data3;
 };
 
-class cRZWinKeyAcceleratorRes
+class cRZWinKeyAcceleratorRes_00984587
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual void ForEach(void *visitor, void *context);
-	virtual bool SerialRead(cSerialStream *stream);
+	virtual bool SerialRead(cSerialStream_00984587 *stream);
 
 private:
-	bool ReadLine(cSerialStream *stream, sLineStr *line);   // 0x0098452F
+	bool ReadLine(cSerialStream_00984587 *stream, sLineStr_00984587 *line);   // 0x0098452F
 
 	uint8_t pad_0x04[0x18];
 	std::map<uint32_t, cGZMessage> accelerators;   // 0x1C, by key code and modifier bits
 };
 
 #pragma code_seg(".text$00984587")
-bool cRZWinKeyAcceleratorRes::SerialRead(cSerialStream *stream)
+bool cRZWinKeyAcceleratorRes_00984587::SerialRead(cSerialStream_00984587 *stream)
 {
 	cRZString line, work, keyText, token;
-	while (ReadLine(stream, reinterpret_cast<sLineStr *>(static_cast<std::string *>(&line))))
+	while (ReadLine(stream, reinterpret_cast<sLineStr_00984587 *>(static_cast<std::string *>(&line))))
 	{
 		line.Trim();
 		work = line;
@@ -306,4 +306,3 @@ bool cRZWinKeyAcceleratorRes::SerialRead(cSerialStream *stream)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

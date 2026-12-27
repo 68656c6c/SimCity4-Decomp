@@ -327,4 +327,142 @@ bool cClassBA2E7953_00944D45::NextToken(cIGZString **out, int32_t *kind, bool te
     return true;
 }
 #pragma code_seg()
+
+// runs the tokenizer over the text buffer; false if it stops in the error state (10)
+#pragma code_seg(".text$00944FB6")
+bool cClassBA2E7953_00944D45::Parse_00944D45()
+{
+	cIGZString *tok;
+	int32_t kind;
+	if (state != 0)
+		return false;
+	cursor = buffer;
+	state = 1;
+	ResetDirty_00944D45();
+	tok = 0;
+	while (NextToken(&tok, &kind, state == 1))
+	{
+		if (state == 10 || state == 9)
+			break;
+		cIGZString *s = tok;
+		switch (state)
+		{
+		case 1:
+			if (kind < 0)
+				goto bad;
+			if (kind > 1)
+			{
+				if (kind != 2)
+					goto bad;
+				state = 2;
+			}
+			else
+				NotifyToken_00944D45((uint32_t)s);
+			break;
+		case 2:
+			switch (kind)
+			{
+			case 1:
+				state = BeginNumber_00944D45((const cIName_00944D45 *)s) ? 3 : 6;
+				break;
+			case 3:
+				state = 1;
+				break;
+			default:
+				state = 10;
+			}
+			break;
+		case 3:
+			switch (kind)
+			{
+			case 1:
+				FlushPending_00944D45();
+				state = SetNumber_00944D45((const cIName_00944D45 *)s) ? 4 : 7;
+				break;
+			case 3:
+				FlushPending_00944D45();
+				FlushNumber_00944D45();
+				state = 1;
+				break;
+			default:
+				state = 10;
+			}
+			break;
+		case 4:
+			switch (kind)
+			{
+			case 1:
+				FlushPending_00944D45();
+				state = SetNumber_00944D45((const cIName_00944D45 *)s) ? 4 : 7;
+				break;
+			case 3:
+				FlushPending_00944D45();
+				FlushNumber_00944D45();
+				state = 1;
+				break;
+			case 4:
+				state = 5;
+				break;
+			default:
+				state = 10;
+			}
+			break;
+		case 5:
+			switch (kind)
+			{
+			case 0:
+				SetVar_00944D45((uint32_t)s);
+				state = 3;
+				break;
+			case 1:
+				EnsureVar_00944D45((const cIName_00944D45 *)s);
+				state = 3;
+				break;
+			default:
+				state = 10;
+			}
+			break;
+		case 6:
+			if (kind == 3)
+				state = 1;
+			break;
+		case 7:
+			switch (kind)
+			{
+			case 1:
+				state = SetNumber_00944D45((const cIName_00944D45 *)s) ? 4 : 7;
+				break;
+			case 3:
+				FlushNumber_00944D45();
+				state = 1;
+				break;
+			case 4:
+				state = 8;
+				break;
+			default:
+			bad:
+				state = 10;
+				break;
+			}
+			break;
+		case 8:
+			if (kind == 1 || kind == 0)
+				state = 3;
+			else
+				state = 10;
+			break;
+		}
+		s->Release();
+		tok = 0;
+	}
+	cursor = 0;
+	if (state == 10)
+		EndScope0_00944D45();
+	else
+		EndScope1_00944D45();
+	bool ok = state != 10;
+	state = 0;
+	return ok;
+}
+#pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

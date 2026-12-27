@@ -258,3 +258,27 @@ void cHtmlLabel::SetColor38Raw(unsigned color)
 }
 
 #pragma code_seg()
+
+// (cRZString built from a part of a text; here its destructor only frees the buffer)
+struct cStrTmp2_0090A9EE
+{
+	cStrTmp2_0090A9EE(const char *p, unsigned n);   // 0x0044ABE0 (the cRZString(const char *, uint32_t) constructor)
+	void *vt;
+	std::string str;
+	unsigned rc;
+};
+#pragma code_seg(".text$0090A9EE")
+void ParseSizeSpec_0090A9EE(const cRZString &s, GSizeSpec *out)
+{
+	out->isPercent = 0;
+	out->value = 0;
+	if (EndsWithChar(s, '%'))
+	{
+		out->isPercent = 1;
+		cStrTmp2_0090A9EE digits(s.begin(), s.size() - 1);
+		out->value = Fn0090FE93(digits.str.c_str());
+	}
+	else
+		out->value = Fn0090FE93(s.begin());
+}
+#pragma code_seg()

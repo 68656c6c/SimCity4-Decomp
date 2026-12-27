@@ -234,3 +234,35 @@ bool __cdecl MakeTempPathName(cIGZString &name, const cIGZString *suffix)
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/o1/std/F170_tmpname.cpp
 // merge-vas: 0091A497
+
+// creates an empty file with an unused name in a directory; the name gets the given or the ".tmp" suffix
+#pragma code_seg(".text$0091A686")
+bool __cdecl MakeTempFileName(const cIGZString &directory, cIGZString &name, const cIGZString *suffix)
+{
+	time_t seed = time(0);
+	cRZString tempName;
+	cRZString prefix(name);
+	cRZString suffixString;
+	if (suffix)
+		suffixString = *suffix;
+	else
+		suffixString = ".tmp";
+	TruncateName(prefix, gRZMaxNameBytes);
+	if (prefix.empty())
+		prefix = "RZ_";
+	for (int i = 0; i < 10000; i++)
+	{
+		cRZString unused;   // (constructed and destroyed by the original, never read)
+		tempName.Sprintf("%s%s%d%s", directory.ToChar(), prefix.c_str(), seed, suffixString.c_str());
+		cRZFile file(tempName);
+		if (file.OpenFile(3, 0, 0))
+		{
+			file.Close();
+			name.FromChar(tempName.c_str(), tempName.size());
+			return true;
+		}
+		seed--;
+	}
+	return false;
+}
+#pragma code_seg()

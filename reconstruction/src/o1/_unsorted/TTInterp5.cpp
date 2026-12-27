@@ -758,5 +758,75 @@ void Ins_IDEF(Exec *exc)
 	}
 	d->len = (unsigned short)exc->IP - (unsigned short)ip0 - 1;
 }
+// The DELTAP/DELTAC argument is a list of (exception, point) pairs sorted by ppem: a coarse binary search
+// finds the start, then every pair for the current ppem moves its point by (magnitude << 6) >> deltaShift.
+#pragma code_seg(".text$008ADF69")
+static void Delta_Common(Exec *exc, MoveFn mv, short deltaBase, unsigned short deltaShift)
+{
+	int ppem, level, lo, mid, step, count;
+	exc->args--;
+	count = *exc->args << 1;
+	exc->args -= count;
+	ppem = M(unsigned short, exc->X, 0xc);
+	if (!M(char, exc->X, 0xb6))
+		ppem = (FixMul16(ppem * 2, Current_Ratio(exc)) + 1) >> 1;
+	level = ppem - deltaBase;
+	if (level >= 0x10 || level < 0)
+		return;
+	level <<= 4;
+	lo = 0;
+	step = count;
+	while ((step = (step >> 1) & ~1) > 2) {
+		mid = step + lo;
+		if ((exc->args[mid] & ~0xf) < level)
+			lo = mid;
+	}
+	for (; lo < count; lo += 2) {
+		int arg = exc->args[lo];
+		int key = arg & ~0xf;
+		if (key == level) {
+			int mag = arg & 0xf;
+			mag -= (mag < 8 ? 8 : 7);
+			mv(exc, exc->zp0, exc->args[lo + 1], (mag << 6) >> deltaShift);
+		} else if (key > level)
+			break;
+	}
+}
+#pragma code_seg(".text$008AE036")
+void Ins_DELTAP1(Exec *exc)
+{
+	char *gs = exc->X + 0x58;
+	Delta_Common(exc, exc->move, M(short, gs, 0x2a), M(unsigned short, gs, 0x2c));
+}
+#pragma code_seg(".text$008AE05A")
+void Ins_DELTAP2(Exec *exc)
+{
+	char *gs = exc->X + 0x58;
+	Delta_Common(exc, exc->move, (short)(M(short, gs, 0x2a) + 0x10), M(unsigned short, gs, 0x2c));
+}
+#pragma code_seg(".text$008AE082")
+void Ins_DELTAP3(Exec *exc)
+{
+	char *gs = exc->X + 0x58;
+	Delta_Common(exc, exc->move, (short)(M(short, gs, 0x2a) + 0x20), M(unsigned short, gs, 0x2c));
+}
+#pragma code_seg(".text$008AE0AA")
+void Ins_DELTAC1(Exec *exc)
+{
+	char *gs = exc->X + 0x58;
+	Delta_Common(exc, Move_CVT, M(short, gs, 0x2a), M(unsigned short, gs, 0x2c));
+}
+#pragma code_seg(".text$008AE0D0")
+void Ins_DELTAC2(Exec *exc)
+{
+	char *gs = exc->X + 0x58;
+	Delta_Common(exc, Move_CVT, (short)(M(short, gs, 0x2a) + 0x10), M(unsigned short, gs, 0x2c));
+}
+#pragma code_seg(".text$008AE0FA")
+void Ins_DELTAC3(Exec *exc)
+{
+	char *gs = exc->X + 0x58;
+	Delta_Common(exc, Move_CVT, (short)(M(short, gs, 0x2a) + 0x20), M(unsigned short, gs, 0x2c));
+}
 #pragma code_seg()
 }

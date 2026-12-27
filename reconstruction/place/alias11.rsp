@@ -106,6 +106,7 @@
 "/alternatename:?BeginDispatch_0046A630@DM981j_0046A630@@QAEDPAURec981j_0046A630@@@Z=?BeginDispatch@cSC4DispatchManager_004698F0@@QAE_NPAUReq_004698F0@@@Z"
 "/alternatename:?BeginDrag@cGZWinPanel@@QAEXHH@Z=?SetMemberA0@cGZWin@@QAEXII@Z"
 "/alternatename:?BeginDraw@cSTETerrainTextureLayer_00754910@@QAEXI_N@Z=?Set@G15T@@QAEXHD@Z"
+"/alternatename:?BeginNumber_00944D45@cClassBA2E7953_00944D45@@QAE_NPBUcIName_00944D45@@@Z=?BeginNumber@cClassBA2E7953@@QAE_NPBUcIName@@@Z"
 "/alternatename:?BeginScene@cNullDevice7@nSGLDX7@@UAGJXZ=?V3@cDevState@nSGLDX7@@UAEII@Z"
 "/alternatename:?BeginStateBlock@cNullDevice7@nSGLDX7@@UAGJXZ=?V3@cDevState@nSGLDX7@@UAEII@Z"
 "/alternatename:?Begin_004B0390@G98_0048CC30H_0048CC30@@QAEXPAUG98_0048CC30I_0048CC30@@@Z=?begin@?$hashtable@HHU?$hash@H@_STL@@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Ht_iterator@HU?$_Const_traits@H@_STL@@HU?$hash@H@2@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@2@XZ"
@@ -889,4 +890,3 @@
 "/alternatename:?Clear@IObj_007F1320@@QAEXXZ=?F@G144_00777760@@QAEXXZ"
 "/alternatename:?Clear@Inner_00829DB0@@QAEXXZ=?clear@?$hashtable@U?$pair@$$CBKV?$hash_map@KUcGlyphPos_0082A2F0@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUcGlyphPos_0082A2F0@@@_STL@@@3@@_STL@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKV?$hash_map@KUcGlyphPos_0082A2F0@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUcGlyphPos_0082A2F0@@@_STL@@@3@@_STL@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKV?$hash_map@KUcGlyphPos_0082A2F0@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUcGlyphPos_0082A2F0@@@_STL@@@3@@_STL@@@_STL@@@2@@_STL@@QAEXXZ"
 "/alternatename:?Clear@ItemSet_007C7070@@QAEXXZ=?F@G144_005F30A0@@QAEXXZ"
-"/alternatename:?Clear@K11Grp_004E4CE0@@QAEXH@Z=?Purge@G1305G_4F0DE0@@QAEXD@Z"

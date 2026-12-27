@@ -1248,5 +1248,39 @@ cGZWinTextEdit::~cGZWinTextEdit()
 }
 
 #pragma code_seg()
+// (a copy of L_009BFABB.cpp's function: InsertOverflow only gets the original stack layout when this body is visible)
+inline __declspec(noinline) cTEElem * __cdecl TEUFill(cTEElem *dest, uint32_t n, const cTEElem &value, const cTETag &tag)
+{
+	cTEElem *cur = dest;
+	for (; n > 0; --n, ++cur)
+		if (cur)
+			new (cur) cTEElem(value);
+	return cur;
+}
+
+#pragma code_seg(".text$009BFE4B")
+void cTEVec::InsertOverflow(cTEElem *pos, const cTEElem &x, const cTETag &tag, uint32_t n, bool atEnd)
+{
+	cTETag t;
+	uint32_t oldSize = finish - start;
+	uint32_t len = oldSize + std::max(oldSize, n);
+	cTEElem *newStart = ((cTEAlloc *)&endOfStorage)->allocate(len);
+	cTEElem *newFinish = TEUCopy(start, pos, newStart, t);
+	if (n == 1)
+	{
+		if (newFinish)
+			newFinish->CopyCtorCall(x);
+		newFinish++;
+	}
+	else
+		newFinish = TEUFill(newFinish, n, x, t);
+	if (!atEnd)
+		newFinish = TEUCopy(pos, finish, newFinish, t);
+	Free();
+	start = newStart;
+	finish = newFinish;
+	endOfStorage = newStart + len;
+}
+#pragma code_seg()
 // submitted: ploppable-llama; model claude-opus-5-5
 // replaces: src/o1/cTEElem/D19_TEElem.cpp

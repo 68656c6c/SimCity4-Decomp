@@ -19,7 +19,7 @@ public:
 	cRZString(const char *src, uint32_t length);
 	cRZString(const cIGZString &src);
 	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
+	cRZString(const std::string &src) : std::string(src), refCount(0) {}
 	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
 	virtual ~cRZString() {}
 
@@ -693,6 +693,55 @@ bool cSndConfig::LoadPackedDbSegments()
 		uint32_t key = it->first;
 		cRZString value(it->second, 0, (uint32_t)-1);
 		AddPackedDbSegment(key, value);
+	}
+	return true;
+}
+
+#pragma code_seg()
+
+// one packed database segment: "class ID;list section;path"; loads the segment, registers it with
+// the sound services and collects the ids that the list section names
+#pragma code_seg(".text$00936E6D")
+bool cSndConfig::AddPackedDbSegment(uint32_t key, const cRZString &text)
+{
+	uint32_t clsid = RZStringToULong(text.ToChar());
+	cRZString section(text, 0, (uint32_t)-1);
+	section.SplitToken(";");
+	section = section.SplitToken(";");
+	cRZString path(text, 0, (uint32_t)-1);
+	path.SplitToken(";");
+	path.SplitToken(";");
+	path.Trim();
+	if (path.BeginsWith("%DataDirectory%", 15))
+	{
+		path = cRZString(path, 15, (uint32_t)-1);
+		path = name + path;
+	}
+	if (RZFileExists(path))
+	{
+		cRZAutoRefCount<cIGZUnknown> object;
+		if (GZCOM()->GetClassObject(clsid, 0x286D4A6A, object.AsPPVoid()))
+		{
+			cRZAutoRefCount<cISndSegmentLoader> loader;
+			object->QueryInterface(0x656B8F0C, loader.AsPPVoid());
+			loader->Slot3(key, path, 0);
+			loader->Slot6(1, 0);
+			cSoundLogServicePtr logService;
+			if (logService)
+				logService->Slot43(key, loader.p);
+			cResFactoryServicePtr resService;
+			if (resService)
+				resService->Slot27(loader.p);
+			tSndEntryMap entries;
+			EnumEntries(section, CollectEntry, &entries);
+			for (tSndEntryMap::iterator it = entries.begin(); it != entries.end(); ++it)
+			{
+				int id = it->first;
+				ids.insert(id);
+			}
+		}
+		else
+			return false;
 	}
 	return true;
 }

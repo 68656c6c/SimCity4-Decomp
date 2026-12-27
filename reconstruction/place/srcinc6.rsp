@@ -1,3 +1,6 @@
+/INCLUDE:?_M_insert_overflow@?$vector@UG272S1_0045BB20@@V?$allocator@UG272S1_0045BB20@@@_STL@@@_STL@@IAEXPAUG272S1_0045BB20@@ABU3@ABU__true_type@2@I_N@Z
+/INCLUDE:?_M_insert_overflow@?$vector@UG272S2_004658B0@@V?$allocator@UG272S2_004658B0@@@_STL@@@_STL@@IAEXPAUG272S2_004658B0@@ABU3@ABU__true_type@2@I_N@Z
+/INCLUDE:?_M_insert_overflow@?$vector@UG315R@@V?$allocator@UG315R@@@_STL@@@_STL@@IAEXPAUG315R@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UG315_005A8C30@@V?$allocator@UG315_005A8C30@@@_STL@@@_STL@@IAEXPAUG315_005A8C30@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UGh267_006BBC10@@V?$allocator@UGh267_006BBC10@@@_STL@@@_STL@@IAEXPAUGh267_006BBC10@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@UK267_0050C3B0@@V?$allocator@UK267_0050C3B0@@@_STL@@@_STL@@IAEXPAUK267_0050C3B0@@ABU3@ABU__false_type@2@I_N@Z

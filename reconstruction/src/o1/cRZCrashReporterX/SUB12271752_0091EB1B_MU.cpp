@@ -1,9 +1,6 @@
 // flags: o1
+// cRZCrashReporter: writes the stack around the exception's ESP (see also WriteInstructionData, 0x0091EC61).
 #include <vector>
-#include <list>
-#include <map>
-#include <utility>
-#include <deque>
 #include <string.h>
 #include <string>
 #include "cIGZString.h"
@@ -57,42 +54,22 @@ protected:
 	uint32_t refCount;
 };
 
-typedef unsigned int u32;
-template class std::vector<cRZString>;
-
 #include <windows.h>
 #include <algorithm>
 #undef min
 #undef max
 #include <new>
 
-class cRZTime
-{
-public:
-	cRZTime();   // 0x00470B50
-	uint32_t Hour() const;     // 0x00417870
-	uint32_t Minute() const;   // 0x004178B0
-	uint32_t mTime;
-};
-
-class cRZDate
-{
-public:
-	cRZDate();   // 0x0091307C
-	uint32_t Year() const;
-	uint32_t Month() const;
-	uint32_t DayOfMonth() const;
-	virtual void NameOfDayString(cRZString &out, uint32_t format) const;
-	virtual void NameOfMonthString(cRZString &out, uint32_t format) const;
-	uint32_t dateCode;
-};
+// reads the thread information block: +4 is the stack base, +8 the stack limit
+extern "C" unsigned long __readfsdword(unsigned long offset);
+#pragma intrinsic(__readfsdword)
 
 // (a text file the reporter writes: the object at +0x64 of the reporter, 0xB4 bytes)
-class cRZTextFileX
+class cRZTextFileX_0091EB1B
 {
 public:
-	cRZTextFileX(const char *path);                       // 0x009307B5
-	~cRZTextFileX();                                      // 0x00472DC0
+	cRZTextFileX_0091EB1B(const char *path);                       // 0x009307B5
+	~cRZTextFileX_0091EB1B();                                      // 0x00472DC0
 	bool Open(int access, int create, int share);         // 0x0093066E
 	bool Close();                                         // 0x009188A5
 	bool ReadLine(char *buffer, uint32_t *length);        // 0x00930A23
@@ -102,7 +79,7 @@ public:
 	uint8_t pad1[0xB4 - 0x19];
 };
 
-class cRZCrashReporterX
+class cRZCrashReporterX_0091EB1B
 {
 public:
 	void WriteHexDump(uint32_t address, const uint8_t *data, uint32_t length, int groupsPerLine, int bytesPerGroup, int align);   // 0x0091EA04
@@ -113,34 +90,34 @@ public:
 	cRZString name2;             // +0x28
 	cRZString name3;             // +0x3C
 	cRZString dumpFileName;      // +0x50
-	cRZTextFileX sub;            // +0x64
+	cRZTextFileX_0091EB1B sub;            // +0x64
 };
 
 // (the byte buffer: a vector of bytes, built and destroyed out of line)
-class tGZDBWriteBuffer : public std::vector<unsigned char>
+class tGZDBWriteBuffer_0091EB1B : public std::vector<unsigned char>
 {
 public:
-	tGZDBWriteBuffer(const std::allocator<unsigned char> &a = std::allocator<unsigned char>());   // 0x0045BB10
-	~tGZDBWriteBuffer();                                        // 0x00676DA0
+	tGZDBWriteBuffer_0091EB1B(const std::allocator<unsigned char> &a = std::allocator<unsigned char>());   // 0x0045BB10
+	~tGZDBWriteBuffer_0091EB1B();                                        // 0x00676DA0
 	void PushBackNotInline(const unsigned char &value);         // 0x00478890
 };
 
+// extern, not literals: with its own string sections in the file, tools/objplace.c does not find the SEH scope table
+extern const char kStackDataHeader_0091EB1B[];         // 0x00ACF548, Stack data: (ESP is 0x%08x)
+extern const char kStackDataInvalidRange_0091EB1B[];   // 0x00ACF518, Stack data is not readable -- invalid range.
+extern const char kStackDataException_0091EB1B[];      // 0x00ACF4E0, Stack data is not readable -- exception during read.
+
 #pragma code_seg(".text$0091EB1B")
-void cRZCrashReporterX::WriteStackData(CONTEXT *context)
+void cRZCrashReporterX_0091EB1B::WriteStackData(CONTEXT *context)
 {
 	DWORD limit = 0;
 	DWORD base = 0;
 	DWORD esp = context->Esp;
-	tGZDBWriteBuffer data;
+	tGZDBWriteBuffer_0091EB1B data;
 	cRZString line;
-	__asm
-	{
-		mov eax, fs:[4]
-		mov base, eax
-		mov eax, fs:[8]
-		mov limit, eax
-	}
-	line.Sprintf("\r\nStack data: (ESP is 0x%08x)", esp);
+	base = __readfsdword(4);
+	limit = __readfsdword(8);
+	line.Sprintf(kStackDataHeader_0091EB1B, esp);
 	sub.Write(line.c_str(), line.size());
 	__try
 	{
@@ -154,13 +131,13 @@ void cRZCrashReporterX::WriteStackData(CONTEXT *context)
 		}
 		else
 		{
-			line.Sprintf("   Stack data is not readable -- invalid range.");
+			line.Sprintf(kStackDataInvalidRange_0091EB1B);
 			sub.Write(line.c_str(), line.size());
 		}
 	}
 	__except (EXCEPTION_EXECUTE_HANDLER)
 	{
-		line.Sprintf("   Stack data is not readable -- exception during read.");
+		line.Sprintf(kStackDataException_0091EB1B);
 		sub.Write(line.c_str(), line.size());
 	}
 }
