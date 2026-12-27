@@ -1,3 +1,7 @@
+"/alternatename:?GetCurrentLanguage@cRZLanguageManager@@UAEIXZ=?GZGetCapture@cGZWinMgrBase@@UAEPAVcIGZWin@@XZ"
+"/alternatename:?GetCurrentLine@cGZWinScrollbar@@UAEHXZ=_sub_009C3BBF"
+"/alternatename:?GetCurrentLocation@cSC4MySimDispatch_00427120@@QAEAAUcLocation_00427120@@XZ=?GetAC@cObj431_00431180@@QAEPADXZ"
+"/alternatename:?GetCurrentPage@cGZWinScrollbar@@UAEHXZ=_sub_009C3C7D"
 "/alternatename:?GetCurrentPowerProduced_006EE110@cSC4PowerSimulator_006EE110@@AAEIPAVcISC4Occupant_006EE110@@@Z=?GetCurrentPowerProduced@cSC4PowerSimulator_006EB1C0@@QAEKPAVcISC4Occupant_006EB1C0@@@Z"
 "/alternatename:?GetCurrentStrength@C2Attr_00516530@@QAEMPAXH@Z=?F00515180@G170M_A_00515180@@QAEMPAUG170M_Key_00515180@@M@Z"
 "/alternatename:?GetCurrentSystemMillisecondTime_007A54D0@@YAHXZ=?F00932A45@tkS1@@QAEXXZ"
@@ -799,5 +803,3 @@
 "/alternatename:?GetPropertyInt_0068D700@@YA_NPAUcISCPropertyHolder_0068D700@@IPAH@Z=?G96F_450@@YA_NPAUG96A_450_005FD450@@HH@Z"
 "/alternatename:?GetPropertyInt_006FBAB0@@YA_NPAUcISCPropertyHolder_006FBAB0@@IAAH@Z=?G96F_450@@YA_NPAUG96A_450_005FD450@@HH@Z"
 "/alternatename:?GetPropertyInt_0077DAB0@@YA_NPAVcISCPropertyHolder_0077DAB0@@IPAH@Z=?G96F_450@@YA_NPAUG96A_450_005FD450@@HH@Z"
-"/alternatename:?GetPropertyInts_0068D700@@YA_NPAUcISCPropertyHolder_0068D700@@IAAV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
-"/alternatename:?GetPropertyLocaleString_007EFF40_007EFF40@@YA_NAAVcRZString@@PAVcISCPropertyHolder_007EFF40_007EFF40@@IPAVcSCStringDetokenizer_007EFF40_007EFF40@@@Z=?G88F_00603220@@YA_NHHHH@Z"

@@ -1,3 +1,8 @@
+/INCLUDE:??_C@_0CH@IIKBEEBB@TRACK?5ERROR?3?5kTrackCmdSeqGroupKi@
+/INCLUDE:??_C@_0CH@JCDDCAGB@TRACK?5ERROR?3?5kTrackCmdCallback?5l@
+/INCLUDE:??_C@_0CH@KBENDLOO@Enable?5in?5High?5City?5Detail?5?$DM?9?9?5C@
+/INCLUDE:??_C@_0CH@KLLGBBCK@TRACK?5ERROR?3?5kTrackCmdSmartAdd?5l@
+/INCLUDE:??_C@_0CH@LJBOHDKC@TRACK?5ERROR?3?5kTrackCmdCallback?5l@
 /INCLUDE:??_C@_0CH@NECBFHOE@?$HM?5?5?5?$CL?5R$$?5proximity?5effect?0?5f?$CI?$CFd@
 /INCLUDE:??_C@_0CH@NFCELNLK@?$CFu?5Megabytes?5total?0?5?$CFu?5Megabytes@
 /INCLUDE:??_C@_0CH@NGHKLPMC@Building?5?$CFs?5has?5a?5bad?5wealth?5pro@
@@ -219,6 +224,7 @@
 /INCLUDE:??_C@_0HL@MEJMJCI@Firing?3?5?$CFd?0?5Mouse?$CI?$CF3?40f?0?$CF3?40f?$CJ?0?5@
 /INCLUDE:??_C@_0ID@MPIMDDJN@I?5Demand?5mc$?3?$CFd?0?5c$?3?$CFd?0?5d$?3?$CFd?6I?5@
 /INCLUDE:??_C@_0IF@HIPEFNKK@Tow?3?5?$CFd?0?5?$CIFT?0MT?$CJ?3?5?$CI?$CFd?0?$CFd?$CJ?0?5?$CIQ?0D?$CJ@
+/INCLUDE:??_C@_0JK@MBGAHACL@Driver?5does?5not?5support?5DirectX?4@
 /INCLUDE:??_C@_0L@A@F?5Barchard?$AA@
 /INCLUDE:??_C@_0L@A@Intel?5JPeg?$AA@
 /INCLUDE:??_C@_0L@A@jp2dec?4exe?$AA@
@@ -1920,8 +1926,3 @@
 /INCLUDE:?QueryInterface@cGZMessageServer2@@W7AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZMessageServer@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cGZMessageServer@@WBM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZPersistBinaryResource@@WBI@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZPersistDBSerialRecordBase@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZPersistDBSerialRecordBase@@WBM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZPersistDBSerialRecordBase@@WCM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cGZPersistIndexTable@@W3AE_NIPAPAX@Z

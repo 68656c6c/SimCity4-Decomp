@@ -1,0 +1,8 @@
+# COMDATs of src/game/cGDriver/SUB12271656_00887A10_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BA@PEDIIOAK@Internal?5Error?4?$AA@ .rdata$00AC4AF4
+S ??_C@_0JK@MBGAHACL@Driver?5does?5not?5support?5DirectX?4@ .rdata$00AC4B48
+S ??_C@_0CE@KIFEDFPL@Could?5not?5initialize?5graphics?5ca@ .rdata$00AC4BE4
+S ??_C@_0BG@HGFKAIAO@Hardware?5Driver?5Error?$AA@ .rdata$00AC4C08
+R __real@c0000000
+R __real@40000000
+R __real@4f800000

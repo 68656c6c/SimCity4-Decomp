@@ -4562,3 +4562,11 @@
 00A6C808	dec/gx_00A66A5F_nm.c	dec/sub12271646_00A6C808_nm.cpp
 00A6CF00	dec/gx_00A66A5F_nm.c	dec/sub12271646_00A6CF00_nm.cpp
 00A6B918	dec/gx_00A66A5F_nm.c	dec/sub12271646_00A6C808_nm.cpp
+008270C0	dec/prmb_008270C0.cpp	dec/sub12271656_008270C0_nm.cpp
+00827130	dec/prmb_00827130.cpp	dec/sub12271656_008270C0_nm.cpp
+008271C0	dec/ff1_0082B560.c	dec/sub12271656_008270C0_nm.cpp
+00827260	dec/prmb_00827260.cpp	dec/sub12271656_008270C0_nm.cpp
+00827380	dec/prmb_00827380.cpp	dec/sub12271656_008270C0_nm.cpp
+0082A7D0	dec/sub12170155_0082A7D0_nm.cpp	dec/sub12271656_0082A7D0_nm.cpp
+00886750	dec/w13_bufreg_nm.cpp	dec/sub12271656_00886750_nm.cpp
+00889450	dec/d17_submit_nm.cpp	dec/sub12271656_00889450_nm.cpp

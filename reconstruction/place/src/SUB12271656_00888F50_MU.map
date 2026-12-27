@@ -1,0 +1,5 @@
+# COMDATs of src/game/cGDriver/SUB12271656_00888F50_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BH@EFDDFOBP@GDriverWindow?9?9DirectX?$AA@ .rdata$00AC4AC4
+S ??_C@_0BG@EJAJGNOA@GDriverClass?9?9DirectX?$AA@ .rdata$00AC4ADC
+S _gWindowTitle .data$00B12288
+L _gWindowTitle

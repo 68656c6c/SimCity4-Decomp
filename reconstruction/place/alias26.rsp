@@ -1,3 +1,5 @@
+"/alternatename:?GetPropertyInts_0068D700@@YA_NPAUcISCPropertyHolder_0068D700@@IAAV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
+"/alternatename:?GetPropertyLocaleString_007EFF40_007EFF40@@YA_NAAVcRZString@@PAVcISCPropertyHolder_007EFF40_007EFF40@@IPAVcSCStringDetokenizer_007EFF40_007EFF40@@@Z=?G88F_00603220@@YA_NHHHH@Z"
 "/alternatename:?GetPropertyNameString_00684C90@@YAXIAAVcRZString@@@Z=?G78F_0066E3E0@@YAXHPAUG78S_0066E3E0@@@Z"
 "/alternatename:?GetPropertyPoints_006FBAB0@@YA_NPAUcISCPropertyHolder_006FBAB0@@IPAX@Z=?SP510_Get_005FF510@@YA_NPAUSP510Holder_005FF510@@KAAUVec338_005FF510@@@Z"
 "/alternatename:?GetPropertyReadableName@cSCResExemplarCohortFactory@@QAE_NIPAVcRZString@@@Z=?GetPropertyReadableName@cSCResExemplarCohortFactory_00680320@@QAE_NIPAVcRZString@@@Z"
@@ -919,5 +921,3 @@
 "/alternatename:?HasOccupantModelClass_496ac0_00445FA0@@YA_NPAUOcc_445FA0_00445FA0@@PBIH@Z=_FUN_00496ac0_00496AC0"
 "/alternatename:?HasOccupantModelClass_496ac0_00446000_00446000@@YA_NPAUOcc_445FA0_00446000_00446000@@PBIH@Z=_FUN_00496ac0_00496AC0"
 "/alternatename:?HasPath_00572CF0@cSC4Automaton_00572CF0@@QAE_NXZ=?F@G118C_005698E0@@QAE_NXZ"
-"/alternatename:?HasSwitch@@YA_NPAV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDH@Z=?C3_FindArgs_0067A7D0@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDI@Z"
-"/alternatename:?HasSwitch@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDH@Z=?C3_FindArgs_0067A7D0@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDI@Z"

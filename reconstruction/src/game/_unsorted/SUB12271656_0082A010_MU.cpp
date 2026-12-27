@@ -1,36 +1,36 @@
 #include <hash_map>
 
-struct cGlyphPos_0082A2F0 { int x; int y; };
-typedef std::hash_map<unsigned long, cGlyphPos_0082A2F0> cGlyphPosMap_0082A2F0;
-typedef std::hash_map<unsigned long, cGlyphPosMap_0082A2F0> cFontGlyphMap_0082A2F0;
+struct cGlyphPos_0082A2F0_0082A010 { int x; int y; };
+typedef std::hash_map<unsigned long, cGlyphPos_0082A2F0_0082A010> cGlyphPosMap_0082A2F0_0082A010;
+typedef std::hash_map<unsigned long, cGlyphPosMap_0082A2F0_0082A010> cFontGlyphMap_0082A2F0_0082A010;
 
-struct PixelFormat_0082A010 {
+struct PixelFormat_0082A010_0082A010 {
     unsigned long format;
     unsigned long bits;
-    PixelFormat_0082A010(unsigned long f, unsigned long b) : format(f), bits(b) {}
-    PixelFormat_0082A010(const PixelFormat_0082A010& o) : format(o.format), bits(o.bits) {}
+    PixelFormat_0082A010_0082A010(unsigned long f, unsigned long b) : format(f), bits(b) {}
+    PixelFormat_0082A010_0082A010(const PixelFormat_0082A010_0082A010& o) : format(o.format), bits(o.bits) {}
 };
 
-struct cIGZSurface_0082A010 {
+struct cIGZSurface_0082A010_0082A010 {
     virtual bool QueryInterface(unsigned long, void**);
     virtual unsigned long AddRef();
     virtual unsigned long Release();
-    virtual bool Init(unsigned long width, unsigned long height, PixelFormat_0082A010 format);
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual PixelFormat_0082A010 GetPixelFormat();   // +0x3c
+    virtual bool Init(unsigned long width, unsigned long height, PixelFormat_0082A010_0082A010 format);
+    virtual void vfn_0x10_0082A010(); virtual void vfn_0x14_0082A010(); virtual void vfn_0x18_0082A010(); virtual void vfn_0x1c_0082A010();
+    virtual void vfn_0x20_0082A010(); virtual void vfn_0x24_0082A010(); virtual void vfn_0x28_0082A010(); virtual void vfn_0x2c_0082A010();
+    virtual void vfn_0x30_0082A010(); virtual void vfn_0x34_0082A010(); virtual void vfn_0x38_0082A010();
+    virtual PixelFormat_0082A010_0082A010 GetPixelFormat();   // +0x3c
 };
 
-struct cIGZCOM_0082A010 {
+struct cIGZCOM_0082A010_0082A010 {
     virtual bool QueryInterface(unsigned long, void**);
     virtual unsigned long AddRef();
     virtual unsigned long Release();
     virtual bool GetClassObject(unsigned long clsid, unsigned long iid, void** out);
 };
-cIGZCOM_0082A010* GZCOM();   // 0x0090DDF1
+cIGZCOM_0082A010_0082A010* GZCOM();   // 0x0090DDF1
 
-template <class T> class cRZAutoRefCount_0082A010
+template <class T> class cRZAutoRefCount_0082A010_0082A010
 {
 public:
     T *operator->() const { return mpObject; }
@@ -47,27 +47,27 @@ private:
     T *mpObject;
 };
 
-struct cGlyphCache_0082A010 {
+struct cGlyphCache_0082A010_0082A010 {
     void *vtbl;
     int pad_0x04;
     unsigned long mSurfaceWidth;            // +0x08
     unsigned long mSurfaceHeight;           // +0x0c
-    cRZAutoRefCount_0082A010<cIGZSurface_0082A010> mSurface;  // +0x10
+    cRZAutoRefCount_0082A010_0082A010<cIGZSurface_0082A010_0082A010> mSurface;  // +0x10
     int mX;                                 // +0x14
     int mY;                                 // +0x18
     int mRowHeight;                         // +0x1c
-    cFontGlyphMap_0082A2F0 mFonts;          // +0x20
-    cFontGlyphMap_0082A2F0::iterator mCur;  // +0x34
+    cFontGlyphMap_0082A2F0_0082A010 mFonts;          // +0x20
+    cFontGlyphMap_0082A2F0_0082A010::iterator mCur;  // +0x34
     unsigned long mPalette[256];            // +0x3c
     void Reset();
 };
 
 #pragma code_seg(".text$0082A010")
-void cGlyphCache_0082A010::Reset()
+void cGlyphCache_0082A010_0082A010::Reset()
 {
-    cIGZCOM_0082A010* com = GZCOM();
+    cIGZCOM_0082A010_0082A010* com = GZCOM();
     if (com->GetClassObject(0xc470d325, 0x20732180, mSurface.AsPPVoid())) {
-        mSurface->Init(mSurfaceWidth, mSurfaceHeight, PixelFormat_0082A010(7, 0x10));
+        mSurface->Init(mSurfaceWidth, mSurfaceHeight, PixelFormat_0082A010_0082A010(7, 0x10));
         unsigned long aBits, rBits, gBits, bBits;
         switch (mSurface->GetPixelFormat().format) {
         case 6: aBits = 1; rBits = 5; gBits = 5; bBits = 5; break;

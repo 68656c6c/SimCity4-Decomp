@@ -4,7 +4,7 @@
 namespace nSGLGL
 {
 // STLport 4.5.3's resize: the value goes by reference
-class cIndexVector : public std::vector<int>
+class cIndexVector_0087DCA0 : public std::vector<int>
 {
 public:
 	void resize(size_type newSize, const int &value)
@@ -25,7 +25,7 @@ void cGDriver::SwapVertexColors(int32_t count, uint32_t gdType, const void *indi
 		if (VertexFormatNumElements(vertexFormat, 5))
 		{
 			uint8_t colorOffset = (uint8_t)VertexFormatElementOffset(vertexFormat, 5, 0);
-			cIndexVector vertices;
+			cIndexVector_0087DCA0 vertices;
 			vertices.resize(count);
 			int i;
 			switch (gdType)

@@ -475,6 +475,7 @@
 /INCLUDE:??_C@_0BA@PAMPDHCF@unemployed_days?$AA@
 /INCLUDE:??_C@_0BA@PBCOKHD@Set?5Lot?5Size?4?4?4?$AA@
 /INCLUDE:??_C@_0BA@PDGNNABK@bottomascending?$AA@
+/INCLUDE:??_C@_0BA@PEDIIOAK@Internal?5Error?4?$AA@
 /INCLUDE:??_C@_0BA@PFEGNK@?5?$FLno?5resources?$FN?$AA@
 /INCLUDE:??_C@_0BA@PHFPBEPG@packedexemplars?$AA@
 /INCLUDE:??_C@_0BA@PJAGHJDG@Mexican?5Spanish?$AA@
@@ -1129,6 +1130,7 @@
 /INCLUDE:??_C@_0BG@EAEOABHH@kDirtyRectMergeFrames?$AA@
 /INCLUDE:??_C@_0BG@ECDFHMJE@g_tax_rate_i_resource?$AA@
 /INCLUDE:??_C@_0BG@EGANMLA@RestoreTurnsPerSecond?$AA@
+/INCLUDE:??_C@_0BG@EJAJGNOA@GDriverClass?9?9DirectX?$AA@
 /INCLUDE:??_C@_0BG@EJFABIKJ@ga_seaport_efficiency?$AA@
 /INCLUDE:??_C@_0BG@EKANJBDB@GZDllGetGZCOMDirector?$AA@
 /INCLUDE:??_C@_0BG@EKGAJADM@g_pollution_funding_p?$AA@
@@ -1146,6 +1148,7 @@
 /INCLUDE:??_C@_0BG@GIELLBDF@g_garbage_to_landfill?$AA@
 /INCLUDE:??_C@_0BG@GMLALGAO@g_city_cs2_population?$AA@
 /INCLUDE:??_C@_0BG@HGBGFHAM@g_monorail_tile_count?$AA@
+/INCLUDE:??_C@_0BG@HGFKAIAO@Hardware?5Driver?5Error?$AA@
 /INCLUDE:??_C@_0BG@HGJEJOKB@ga_airport_efficiency?$AA@
 /INCLUDE:??_C@_0BG@HIDEODGC@g_small_airport_count?$AA@
 /INCLUDE:??_C@_0BG@HKGGGOGP@tutorial_registry?4lua?$AA@
@@ -1226,6 +1229,7 @@
 /INCLUDE:??_C@_0BH@CELLLDHG@kDrawLotOpaqueTextures?$AA@
 /INCLUDE:??_C@_0BH@CHBDFFBO@Edit?5Selected?5Property?$AA@
 /INCLUDE:??_C@_0BH@CHCBODB@l_water_building_age_h?$AA@
+/INCLUDE:??_C@_0BH@EFDDFOBP@GDriverWindow?9?9DirectX?$AA@
 /INCLUDE:??_C@_0BH@EJIACAMA@g_disasters_riot_ended?$AA@
 /INCLUDE:??_C@_0BH@EPLHAPOA@too?5many?5syntax?5levels?$AA@
 /INCLUDE:??_C@_0BH@FLACFMGB@RasGetEntryDialParamsA?$AA@
@@ -1722,6 +1726,7 @@
 /INCLUDE:??_C@_0CE@JABFKPDI@CrashSpeedAnimateCollisionThresh@
 /INCLUDE:??_C@_0CE@JEDCHBPD@TRACK?5ERROR?3?5kTrackCmdNand?5lDest@
 /INCLUDE:??_C@_0CE@KAJPOCJC@TRACK?5ERROR?3?5kTrackCmdLess?5lDest@
+/INCLUDE:??_C@_0CE@KIFEDFPL@Could?5not?5initialize?5graphics?5ca@
 /INCLUDE:??_C@_0CE@KKLDJCIN@?$HM?5?5?5?$CL?5land?5value?5effect?5?$CIdisable@
 /INCLUDE:??_C@_0CE@KLCDNDHK@Unable?5to?5open?5the?5lot?5for?5editi@
 /INCLUDE:??_C@_0CE@LCCDKIEJ@TRACK?5ERROR?3?5kTrackCmdKillTrack?5@
@@ -1771,8 +1776,3 @@
 /INCLUDE:??_C@_0CH@ECBACJAD@TRACK?5ERROR?3?5kTrackCmdPrintReg?5l@
 /INCLUDE:??_C@_0CH@FOHCFPHJ@ADVICE_POPUP_PRIORITIES_BY_SKILL@
 /INCLUDE:??_C@_0CH@HPAJEHLN@?$HM?5?5?5?$CL?5R$$?5proximity?5effect?5?$CIdisa@
-/INCLUDE:??_C@_0CH@IIKBEEBB@TRACK?5ERROR?3?5kTrackCmdSeqGroupKi@
-/INCLUDE:??_C@_0CH@JCDDCAGB@TRACK?5ERROR?3?5kTrackCmdCallback?5l@
-/INCLUDE:??_C@_0CH@KBENDLOO@Enable?5in?5High?5City?5Detail?5?$DM?9?9?5C@
-/INCLUDE:??_C@_0CH@KLLGBBCK@TRACK?5ERROR?3?5kTrackCmdSmartAdd?5l@
-/INCLUDE:??_C@_0CH@LJBOHDKC@TRACK?5ERROR?3?5kTrackCmdCallback?5l@

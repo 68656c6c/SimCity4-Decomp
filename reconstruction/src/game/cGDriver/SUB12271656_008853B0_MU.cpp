@@ -38,138 +38,138 @@ using nSGLGL::eGDTextureStageCombineSourceParam;
 using nSGLGL::eGDTextureStageCombineParamType;
 using nSGLGL::eGDTextureStageCombineModeParam;
 
-struct D3DMATERIAL7 { float diffuse[4], ambient[4], specular[4], emissive[4]; float power; };
-struct D3DVIEWPORT7 { uint32_t x, y, width, height; float minZ, maxZ; };
+struct D3DMATERIAL7_008853B0 { float diffuse[4], ambient[4], specular[4], emissive[4]; float power; };
+struct D3DVIEWPORT7_008853B0 { uint32_t x, y, width, height; float minZ, maxZ; };
 
-// IDirect3DDevice7 (slots as in the DirectX 7 SDK; stdcall with explicit this)
-class IDirect3DDevice7
+// IDirect3DDevice7_008853B0 (slots as in the DirectX 7 SDK; stdcall with explicit this)
+class IDirect3DDevice7_008853B0
 {
 public:
 	virtual long __stdcall QueryInterface(void *, void **) = 0;
 	virtual uint32_t __stdcall AddRef() = 0;
 	virtual uint32_t __stdcall Release() = 0;
-	virtual long __stdcall GetCaps(void *) = 0;
-	virtual long __stdcall EnumTextureFormats(void *, void *) = 0;
-	virtual long __stdcall BeginScene() = 0;
-	virtual long __stdcall EndScene() = 0;
-	virtual long __stdcall GetDirect3D(void **) = 0;
-	virtual long __stdcall SetRenderTarget(void *, uint32_t) = 0;
-	virtual long __stdcall GetRenderTarget(void **) = 0;
+	virtual long __stdcall GetCaps_008853B0(void *) = 0;
+	virtual long __stdcall EnumTextureFormats_008853B0(void *, void *) = 0;
+	virtual long __stdcall BeginScene_008853B0() = 0;
+	virtual long __stdcall EndScene_008853B0() = 0;
+	virtual long __stdcall GetDirect3D_008853B0(void **) = 0;
+	virtual long __stdcall SetRenderTarget_008853B0(void *, uint32_t) = 0;
+	virtual long __stdcall GetRenderTarget_008853B0(void **) = 0;
 	virtual long __stdcall Clear(uint32_t count, void *rects, uint32_t flags, uint32_t color, float z, uint32_t stencil) = 0;
-	virtual long __stdcall SetTransform(uint32_t type, const float *m) = 0;
-	virtual long __stdcall GetTransform(uint32_t type, float *m) = 0;
-	virtual long __stdcall SetViewport(const D3DVIEWPORT7 *vp) = 0;
-	virtual long __stdcall MultiplyTransform(uint32_t type, const float *m) = 0;
-	virtual long __stdcall GetViewport(D3DVIEWPORT7 *vp) = 0;
-	virtual long __stdcall SetMaterial(const float *material) = 0;
-	virtual long __stdcall GetMaterial(float *material) = 0;
-	virtual long __stdcall SetLight(uint32_t index, const void *light) = 0;
-	virtual long __stdcall GetLight(uint32_t index, void *light) = 0;
-	virtual long __stdcall SetRenderState(uint32_t state, uint32_t value) = 0;
-	virtual long __stdcall GetRenderState(uint32_t state, uint32_t *value) = 0;
-	virtual long __stdcall BeginStateBlock() = 0;
-	virtual long __stdcall EndStateBlock(uint32_t *) = 0;
-	virtual long __stdcall PreLoad(void *) = 0;
-	virtual long __stdcall DrawPrimitive(uint32_t type, uint32_t fvf, void *v, uint32_t count, uint32_t flags) = 0;
-	virtual long __stdcall DrawIndexedPrimitive(uint32_t type, uint32_t fvf, void *v, uint32_t count, uint16_t *idx, uint32_t idxCount, uint32_t flags) = 0;
-	virtual long __stdcall SetClipStatus(void *) = 0;
-	virtual long __stdcall GetClipStatus(void *) = 0;
-	virtual long __stdcall DrawPrimitiveStrided(uint32_t, uint32_t, void *, uint32_t, uint32_t) = 0;
-	virtual long __stdcall DrawIndexedPrimitiveStrided(uint32_t, uint32_t, void *, uint32_t, uint16_t *, uint32_t, uint32_t) = 0;
-	virtual long __stdcall DrawPrimitiveVB(uint32_t, void *, uint32_t, uint32_t, uint32_t) = 0;
-	virtual long __stdcall DrawIndexedPrimitiveVB(uint32_t, void *, uint32_t, uint32_t, uint16_t *, uint32_t, uint32_t) = 0;
-	virtual long __stdcall ComputeSphereVisibility(void *, float *, uint32_t, uint32_t, uint32_t *) = 0;
+	virtual long __stdcall SetTransform_008853B0(uint32_t type, const float *m) = 0;
+	virtual long __stdcall GetTransform_008853B0(uint32_t type, float *m) = 0;
+	virtual long __stdcall SetViewport(const D3DVIEWPORT7_008853B0 *vp) = 0;
+	virtual long __stdcall MultiplyTransform_008853B0(uint32_t type, const float *m) = 0;
+	virtual long __stdcall GetViewport(D3DVIEWPORT7_008853B0 *vp) = 0;
+	virtual long __stdcall SetMaterial_008853B0(const float *material) = 0;
+	virtual long __stdcall GetMaterial_008853B0(float *material) = 0;
+	virtual long __stdcall SetLight_008853B0(uint32_t index, const void *light) = 0;
+	virtual long __stdcall GetLight_008853B0(uint32_t index, void *light) = 0;
+	virtual long __stdcall SetRenderState_008853B0(uint32_t state, uint32_t value) = 0;
+	virtual long __stdcall GetRenderState_008853B0(uint32_t state, uint32_t *value) = 0;
+	virtual long __stdcall BeginStateBlock_008853B0() = 0;
+	virtual long __stdcall EndStateBlock_008853B0(uint32_t *) = 0;
+	virtual long __stdcall PreLoad_008853B0(void *) = 0;
+	virtual long __stdcall DrawPrimitive_008853B0(uint32_t type, uint32_t fvf, void *v, uint32_t count, uint32_t flags) = 0;
+	virtual long __stdcall DrawIndexedPrimitive_008853B0(uint32_t type, uint32_t fvf, void *v, uint32_t count, uint16_t *idx, uint32_t idxCount, uint32_t flags) = 0;
+	virtual long __stdcall SetClipStatus_008853B0(void *) = 0;
+	virtual long __stdcall GetClipStatus_008853B0(void *) = 0;
+	virtual long __stdcall DrawPrimitiveStrided_008853B0(uint32_t, uint32_t, void *, uint32_t, uint32_t) = 0;
+	virtual long __stdcall DrawIndexedPrimitiveStrided_008853B0(uint32_t, uint32_t, void *, uint32_t, uint16_t *, uint32_t, uint32_t) = 0;
+	virtual long __stdcall DrawPrimitiveVB_008853B0(uint32_t, void *, uint32_t, uint32_t, uint32_t) = 0;
+	virtual long __stdcall DrawIndexedPrimitiveVB_008853B0(uint32_t, void *, uint32_t, uint32_t, uint16_t *, uint32_t, uint32_t) = 0;
+	virtual long __stdcall ComputeSphereVisibility_008853B0(void *, float *, uint32_t, uint32_t, uint32_t *) = 0;
 	virtual long __stdcall GetTexture(uint32_t stage, void **tex) = 0;
 	virtual long __stdcall SetTexture(uint32_t stage, void *tex) = 0;
-	virtual long __stdcall GetTextureStageState(uint32_t stage, uint32_t type, uint32_t *value) = 0;
-	virtual long __stdcall SetTextureStageState(uint32_t stage, uint32_t type, uint32_t value) = 0;
-	virtual long __stdcall ValidateDevice(uint32_t *) = 0;
-	virtual long __stdcall ApplyStateBlock(uint32_t) = 0;
-	virtual long __stdcall CaptureStateBlock(uint32_t) = 0;
-	virtual long __stdcall DeleteStateBlock(uint32_t) = 0;
-	virtual long __stdcall CreateStateBlock(uint32_t, uint32_t *) = 0;
+	virtual long __stdcall GetTextureStageState_008853B0(uint32_t stage, uint32_t type, uint32_t *value) = 0;
+	virtual long __stdcall SetTextureStageState_008853B0(uint32_t stage, uint32_t type, uint32_t value) = 0;
+	virtual long __stdcall ValidateDevice_008853B0(uint32_t *) = 0;
+	virtual long __stdcall ApplyStateBlock_008853B0(uint32_t) = 0;
+	virtual long __stdcall CaptureStateBlock_008853B0(uint32_t) = 0;
+	virtual long __stdcall DeleteStateBlock_008853B0(uint32_t) = 0;
+	virtual long __stdcall CreateStateBlock_008853B0(uint32_t, uint32_t *) = 0;
 	virtual long __stdcall Load(void *, void *, void *, void *, uint32_t) = 0;
-	virtual long __stdcall LightEnable(uint32_t index, int enable) = 0;
+	virtual long __stdcall LightEnable_008853B0(uint32_t index, int enable) = 0;
 };
 
-struct sTexParams { uint32_t wrapS, wrapT, minFilter, magFilter; };
+struct sTexParams_008853B0 { uint32_t wrapS, wrapT, minFilter, magFilter; };
 
-// IDirectDraw7 (only as far as used here)
-class IDirectDraw7
+// IDirectDraw7_008853B0 (only as far as used here)
+class IDirectDraw7_008853B0
 {
 public:
 	virtual long __stdcall QueryInterface(const void *, void **) = 0;
 	virtual uint32_t __stdcall AddRef() = 0;
 	virtual uint32_t __stdcall Release() = 0;
-	virtual long __stdcall Compact() = 0;
-	virtual long __stdcall CreateClipper(uint32_t, void **, void *) = 0;
-	virtual long __stdcall CreatePalette(uint32_t, void *, void **, void *) = 0;
+	virtual long __stdcall Compact_008853B0() = 0;
+	virtual long __stdcall CreateClipper_008853B0(uint32_t, void **, void *) = 0;
+	virtual long __stdcall CreatePalette_008853B0(uint32_t, void *, void **, void *) = 0;
 	virtual long __stdcall CreateSurface(void *, void **, void *) = 0;
-	virtual long __stdcall DuplicateSurface(void *, void **) = 0;
-	virtual long __stdcall EnumDisplayModes(uint32_t flags, void *desc, void *context, long (__stdcall *callback)(void *, void *)) = 0;
-	virtual long __stdcall EnumSurfaces(uint32_t, void *, void *, void *) = 0;
-	virtual long __stdcall FlipToGDISurface() = 0;
-	virtual long __stdcall GetCaps(void *, void *) = 0;
-	virtual long __stdcall GetDisplayMode(void *) = 0;
-	virtual long __stdcall GetFourCCCodes(uint32_t *, uint32_t *) = 0;
-	virtual long __stdcall GetGDISurface(void **) = 0;
-	virtual long __stdcall GetMonitorFrequency(uint32_t *) = 0;
-	virtual long __stdcall GetScanLine(uint32_t *) = 0;
-	virtual long __stdcall GetVerticalBlankStatus(int *) = 0;
+	virtual long __stdcall DuplicateSurface_008853B0(void *, void **) = 0;
+	virtual long __stdcall EnumDisplayModes_008853B0(uint32_t flags, void *desc, void *context, long (__stdcall *callback)(void *, void *)) = 0;
+	virtual long __stdcall EnumSurfaces_008853B0(uint32_t, void *, void *, void *) = 0;
+	virtual long __stdcall FlipToGDISurface_008853B0() = 0;
+	virtual long __stdcall GetCaps_008853B0(void *, void *) = 0;
+	virtual long __stdcall GetDisplayMode_008853B0(void *) = 0;
+	virtual long __stdcall GetFourCCCodes_008853B0(uint32_t *, uint32_t *) = 0;
+	virtual long __stdcall GetGDISurface_008853B0(void **) = 0;
+	virtual long __stdcall GetMonitorFrequency_008853B0(uint32_t *) = 0;
+	virtual long __stdcall GetScanLine_008853B0(uint32_t *) = 0;
+	virtual long __stdcall GetVerticalBlankStatus_008853B0(int *) = 0;
 	virtual long __stdcall Initialize(void *) = 0;
-	virtual long __stdcall RestoreDisplayMode() = 0;
-	virtual long __stdcall SetCooperativeLevel(void *, uint32_t) = 0;
-	virtual long __stdcall SetDisplayMode(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
-	virtual long __stdcall WaitForVerticalBlank(uint32_t, void *) = 0;
-	virtual long __stdcall GetAvailableVidMem(void *, uint32_t *, uint32_t *) = 0;
-	virtual long __stdcall GetSurfaceFromDC(void *, void **) = 0;
-	virtual long __stdcall RestoreAllSurfaces() = 0;
+	virtual long __stdcall RestoreDisplayMode_008853B0() = 0;
+	virtual long __stdcall SetCooperativeLevel_008853B0(void *, uint32_t) = 0;
+	virtual long __stdcall SetDisplayMode_008853B0(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
+	virtual long __stdcall WaitForVerticalBlank_008853B0(uint32_t, void *) = 0;
+	virtual long __stdcall GetAvailableVidMem_008853B0(void *, uint32_t *, uint32_t *) = 0;
+	virtual long __stdcall GetSurfaceFromDC_008853B0(void *, void **) = 0;
+	virtual long __stdcall RestoreAllSurfaces_008853B0() = 0;
 };
 // COM interface pointer released on destruction (stdcall Release in slot 2)
-class IUnk7
+class IUnk7_008853B0
 {
 public:
 	virtual long __stdcall QueryInterface(const void *, void **) = 0;
 	virtual uint32_t __stdcall AddRef() = 0;
 	virtual uint32_t __stdcall Release() = 0;
 };
-template <class T> class cComPtr
+template <class T> class cComPtr_008853B0
 {
 public:
-	cComPtr() : p(0) {}
-	~cComPtr() { if (p) p->Release(); }
+	cComPtr_008853B0() : p(0) {}
+	~cComPtr_008853B0() { if (p) p->Release(); }
 	T *operator->() const { return p; }
 	operator T *() const { return p; }
-	cComPtr &operator=(T *q) { p = q; return *this; }
+	cComPtr_008853B0 &operator=(T *q) { p = q; return *this; }
 	T *p;
 };
 
 // helper objects owned by the driver
-class cDevState
+class cDevState_008853B0
 {
 public:
-	cDevState();                                     // 0x00889D80
-	virtual long QueryInterfaceDS(uint32_t, void **);
+	cDevState_008853B0();                                     // 0x00889D80
+	virtual long QueryInterfaceDS_008853B0(uint32_t, void **);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual uint32_t V3(); virtual uint32_t V4(); virtual uint32_t V5(); virtual uint32_t V6();
-	virtual uint32_t V7(); virtual uint32_t V8(); virtual uint32_t V9(); virtual uint32_t V10();
+	virtual uint32_t V3_008853B0(); virtual uint32_t V4_008853B0(); virtual uint32_t V5_008853B0(); virtual uint32_t V6_008853B0();
+	virtual uint32_t V7_008853B0(); virtual uint32_t V8_008853B0(); virtual uint32_t V9_008853B0(); virtual uint32_t V10_008853B0();
 	virtual long Method11();
 	long Prepare();                                  // 0x00889DE0
 private:
 	char body[0x3C];
 };
-class cTexMgr : public cRZRefCount
+class cTexMgr_008853B0 : public cRZRefCount
 {
 public:
-	cTexMgr();                                       // 0x0088AF30
+	cTexMgr_008853B0();                                       // 0x0088AF30
 	uint32_t Create();                               // 0x0088B160
 	void Delete(uint32_t texture);                   // 0x0088ADF0
-	bool SetParameter(uint32_t texture, uint32_t paramType, int32_t param);   // 0x0088A610
-	bool HasAlpha(uint32_t texture);                 // 0x0088A4F0
-	bool GetParams(uint32_t texture, sTexParams *out);   // 0x0088A6B0
+	bool SetParameter_008853B0(uint32_t texture, uint32_t paramType, int32_t param);   // 0x0088A610
+	bool HasAlpha_008853B0(uint32_t texture);                 // 0x0088A4F0
+	bool GetParams_008853B0(uint32_t texture, sTexParams_008853B0 *out);   // 0x0088A6B0
 	bool IsTexture(uint32_t texture);                // 0x0088A450
-	void SetPriority(uint32_t texture, float priority);   // 0x0088A5A0
+	void SetPriority_008853B0(uint32_t texture, float priority);   // 0x0088A5A0
 	bool Init(uint32_t texture, uint32_t hints, uint32_t format, uint32_t width, uint32_t height, uint32_t levels);   // 0x0088A900
 	bool Load(uint32_t texture, int32_t level, uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint32_t format, uint32_t type, uint32_t stride, const void *pixels);   // 0x0088ACD0
 private:
@@ -177,86 +177,86 @@ private:
 };
 
 // one video mode as the driver lists it (sGDMode plus a pixel-format word)
-struct sDXMode
+struct sDXMode_008853B0
 {
 	sGDMode mode;
 	uint32_t unknown34;
 };
 
-struct sRect4i { int32_t left, top, right, bottom; };
-struct sDDPixelFormat { uint32_t data[8]; };
-struct sDDSurfaceDesc2
+struct sRect4i_008853B0 { int32_t left, top, right, bottom; };
+struct sDDPixelFormat_008853B0 { uint32_t data[8]; };
+struct sDDSurfaceDesc2_008853B0
 {
 	uint32_t size, flags, height, width;   // +0x00
 	uint32_t data10[14];                   // +0x10
-	sDDPixelFormat pixelFormat;            // +0x48
+	sDDPixelFormat_008853B0 pixelFormat;            // +0x48
 	uint32_t caps, caps2, caps3, caps4;    // +0x68
 	uint32_t textureStage;                 // +0x78
 };
 // IDirectDrawSurface7 (slots as in the DirectX 7 SDK)
-class IDDSurface7
+class IDDSurface7_008853B0
 {
 public:
 	virtual long __stdcall QueryInterface(const void *, void **) = 0;
 	virtual uint32_t __stdcall AddRef() = 0;
 	virtual uint32_t __stdcall Release() = 0;
-	virtual long __stdcall AddAttachedSurface(void *) = 0;
-	virtual long __stdcall AddOverlayDirtyRect(void *) = 0;
-	virtual long __stdcall Blt(const sRect4i *dest, IDDSurface7 *src, const sRect4i *srcRect, uint32_t flags, void *fx) = 0;   // 5
-	virtual long __stdcall BltBatch(void *, uint32_t, uint32_t) = 0;
-	virtual long __stdcall BltFast(uint32_t, uint32_t, void *, void *, uint32_t) = 0;
-	virtual long __stdcall DeleteAttachedSurface(uint32_t, void *) = 0;
-	virtual long __stdcall EnumAttachedSurfaces(void *, void *) = 0;
-	virtual long __stdcall EnumOverlayZOrders(uint32_t, void *, void *) = 0;
-	virtual long __stdcall Flip(void *, uint32_t) = 0;
-	virtual long __stdcall GetAttachedSurface(void *, void **) = 0;
-	virtual long __stdcall GetBltStatus(uint32_t) = 0;
-	virtual long __stdcall GetCaps(void *) = 0;
-	virtual long __stdcall GetClipper(void **) = 0;
-	virtual long __stdcall GetColorKey(uint32_t, void *) = 0;
-	virtual long __stdcall GetDC(void **) = 0;
-	virtual long __stdcall GetFlipStatus(uint32_t) = 0;
-	virtual long __stdcall GetOverlayPosition(long *, long *) = 0;
-	virtual long __stdcall GetPalette(void **) = 0;
-	virtual long __stdcall GetPixelFormat(sDDPixelFormat *) = 0;   // 21
-	virtual long __stdcall GetSurfaceDesc(sDDSurfaceDesc2 *) = 0;  // 22
+	virtual long __stdcall AddAttachedSurface_008853B0(void *) = 0;
+	virtual long __stdcall AddOverlayDirtyRect_008853B0(void *) = 0;
+	virtual long __stdcall Blt(const sRect4i_008853B0 *dest, IDDSurface7_008853B0 *src, const sRect4i_008853B0 *srcRect, uint32_t flags, void *fx) = 0;   // 5
+	virtual long __stdcall BltBatch_008853B0(void *, uint32_t, uint32_t) = 0;
+	virtual long __stdcall BltFast_008853B0(uint32_t, uint32_t, void *, void *, uint32_t) = 0;
+	virtual long __stdcall DeleteAttachedSurface_008853B0(uint32_t, void *) = 0;
+	virtual long __stdcall EnumAttachedSurfaces_008853B0(void *, void *) = 0;
+	virtual long __stdcall EnumOverlayZOrders_008853B0(uint32_t, void *, void *) = 0;
+	virtual long __stdcall Flip_008853B0(void *, uint32_t) = 0;
+	virtual long __stdcall GetAttachedSurface_008853B0(void *, void **) = 0;
+	virtual long __stdcall GetBltStatus_008853B0(uint32_t) = 0;
+	virtual long __stdcall GetCaps_008853B0(void *) = 0;
+	virtual long __stdcall GetClipper_008853B0(void **) = 0;
+	virtual long __stdcall GetColorKey_008853B0(uint32_t, void *) = 0;
+	virtual long __stdcall GetDC_008853B0(void **) = 0;
+	virtual long __stdcall GetFlipStatus_008853B0(uint32_t) = 0;
+	virtual long __stdcall GetOverlayPosition_008853B0(long *, long *) = 0;
+	virtual long __stdcall GetPalette_008853B0(void **) = 0;
+	virtual long __stdcall GetPixelFormat_008853B0(sDDPixelFormat_008853B0 *) = 0;   // 21
+	virtual long __stdcall GetSurfaceDesc_008853B0(sDDSurfaceDesc2_008853B0 *) = 0;  // 22
 	virtual long __stdcall Initialize(void *, void *) = 0;
 	virtual long __stdcall IsLost() = 0;                          // 24
 	virtual long __stdcall Lock(void *, void *, uint32_t, void *) = 0;
-	virtual long __stdcall ReleaseDC(void *) = 0;
+	virtual long __stdcall ReleaseDC_008853B0(void *) = 0;
 	virtual long __stdcall Restore() = 0;                         // 27
-	virtual long __stdcall SetClipper(void *) = 0;
+	virtual long __stdcall SetClipper_008853B0(void *) = 0;
 };
-// IDirect3D7 (only as far as used here)
-class IDirect3D7
+// IDirect3D7_008853B0 (only as far as used here)
+class IDirect3D7_008853B0
 {
 public:
 	virtual long __stdcall QueryInterface(const void *, void **) = 0;
 	virtual uint32_t __stdcall AddRef() = 0;
 	virtual uint32_t __stdcall Release() = 0;
-	virtual long __stdcall EnumDevices(void *, void *) = 0;
-	virtual long __stdcall CreateDevice(const void *, void *, void **) = 0;
-	virtual long __stdcall CreateVertexBuffer(void *, void **, uint32_t) = 0;
-	virtual long __stdcall EnumZBufferFormats(const void *, void *, void *) = 0;
-	virtual long __stdcall EvictManagedTextures() = 0;
+	virtual long __stdcall EnumDevices_008853B0(void *, void *) = 0;
+	virtual long __stdcall CreateDevice_008853B0(const void *, void *, void **) = 0;
+	virtual long __stdcall CreateVertexBuffer_008853B0(void *, void **, uint32_t) = 0;
+	virtual long __stdcall EnumZBufferFormats_008853B0(const void *, void *, void *) = 0;
+	virtual long __stdcall EvictManagedTextures_008853B0() = 0;
 };
-uint32_t MapHRSlow(long hr);   // 0x00881A90
+uint32_t MapHRSlow_008853B0(long hr);   // 0x00881A90
 
 // one buffer region (0x1C bytes; id -1 = free slot)
-struct sRegion
+struct sRegion_008853B0
 {
 	int32_t id;
 	uint32_t type;
-	IDDSurface7 *surface;
+	IDDSurface7_008853B0 *surface;
 	uint32_t u0C, u10;
 	int32_t width, height;
 };
 
 // a Direct3D 7 light (D3DLIGHT7, 0x68 bytes); the default is what the
 // out-of-line constructor at 0x00883EC0 sets up
-struct sLight7
+struct sLight7_008853B0
 {
-	sLight7();
+	sLight7_008853B0();
 	uint32_t type;
 	float diffuse[4];      // +0x04
 	float specular[4];     // +0x14
@@ -270,10 +270,10 @@ struct sLight7
 	float phi;             // +0x64
 };
 // the driver's lights; the game's resize takes the value by reference
-class cLightVector : public std::vector<sLight7>
+class cLightVector_008853B0 : public std::vector<sLight7_008853B0>
 {
 public:
-	void resize(size_type newSize, const sLight7 &value)
+	void resize(size_type newSize, const sLight7_008853B0 &value)
 	{
 		if (newSize < size())
 			erase(begin() + newSize, end());
@@ -282,20 +282,20 @@ public:
 	}
 };
 
-class IUnkT
+class IUnkT_008853B0
 {
 public:
-	virtual uint32_t QueryInterfaceT(uint32_t, void **);
+	virtual uint32_t QueryInterfaceT_008853B0(uint32_t, void **);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual uint32_t V3(); virtual uint32_t V4(); virtual uint32_t V5(); virtual uint32_t V6();
-	virtual uint32_t V7(); virtual uint32_t V8(); virtual uint32_t V9(); virtual uint32_t V10();
+	virtual uint32_t V3_008853B0(); virtual uint32_t V4_008853B0(); virtual uint32_t V5_008853B0(); virtual uint32_t V6_008853B0();
+	virtual uint32_t V7_008853B0(); virtual uint32_t V8_008853B0(); virtual uint32_t V9_008853B0(); virtual uint32_t V10_008853B0();
 	virtual long Method11();
 };
-typedef const void *voidcp;
+typedef const void *voidcp_008853B0;
 
 // one texture stage's cached state (0x80 bytes)
-struct sStage
+struct sStage_008853B0
 {
 	uint8_t dirty;           // +0x00
 	uint8_t enabled;         // +0x01
@@ -426,19 +426,19 @@ public:
 	cGDriver();
 	virtual ~cGDriver();
 	virtual uint32_t Destroy();
-	virtual bool ClearBufferRegions();
+	virtual bool ClearBufferRegions_008853B0();
 	bool InitDriver();       // 0x00888A30
-	bool ShutdownDriver();   // 0x008880F0
+	bool ShutdownDriver_008853B0();   // 0x008880F0
 protected:
-	cRZAutoRefCount<cTexMgr> texMgr;   // +0xC
-	cRZAutoRefCount<cDevState> devState;   // +0x10
+	cRZAutoRefCount<cTexMgr_008853B0> texMgr;   // +0xC
+	cRZAutoRefCount<cDevState_008853B0> devState;   // +0x10
 	char zeroBlock[0xEC];   // +0x14
-	std::vector<sDXMode> videoModes;   // +0x100
+	std::vector<sDXMode_008853B0> videoModes;   // +0x100
 	uint32_t unknown10C;   // +0x10C
 	uint32_t lastError;   // +0x110
 	uint32_t curStage;   // +0x114
 	uint32_t stageCount;   // +0x118
-	std::vector<sStage> stages;   // +0x11C
+	std::vector<sStage_008853B0> stages;   // +0x11C
 	bool stagesDirty;   // +0x128
 	char pad_0xad129[0x3];
 	uint32_t unknown12C;   // +0x12C
@@ -462,7 +462,7 @@ protected:
 	bool unknown1C1;   // +0x1C1
 	bool unknown1C2;   // +0x1C2
 	char pad_0xad1c3[0x1];
-	voidcp vertexPointer;   // +0x1C4
+	voidcp_008853B0 vertexPointer;   // +0x1C4
 	uint32_t modeCount;   // +0x1C8
 	uint32_t unknown1CC;   // +0x1CC
 	bool unknown1D0;   // +0x1D0
@@ -470,17 +470,17 @@ protected:
 	sGDMode mode;   // +0x1D4
 	uint32_t matrixMode;   // +0x208
 	uint32_t unknown20C;   // +0x20C
-	cComPtr<IDirectDraw7> dd;   // +0x210
-	cComPtr<IDirect3D7> d3d;   // +0x214
-	cComPtr<IDirect3DDevice7> dev;   // +0x218
-	cComPtr<IDirect3DDevice7> dev2;   // +0x21C
-	cComPtr<IDDSurface7> surfA;   // +0x220
-	cComPtr<IDDSurface7> surfB;   // +0x224
-	cComPtr<IDDSurface7> surfC;   // +0x228
-	D3DVIEWPORT7 viewport;   // +0x22C
+	cComPtr_008853B0<IDirectDraw7_008853B0> dd;   // +0x210
+	cComPtr_008853B0<IDirect3D7_008853B0> d3d;   // +0x214
+	cComPtr_008853B0<IDirect3DDevice7_008853B0> dev;   // +0x218
+	cComPtr_008853B0<IDirect3DDevice7_008853B0> dev2;   // +0x21C
+	cComPtr_008853B0<IDDSurface7_008853B0> surfA;   // +0x220
+	cComPtr_008853B0<IDDSurface7_008853B0> surfB;   // +0x224
+	cComPtr_008853B0<IDDSurface7_008853B0> surfC;   // +0x228
+	D3DVIEWPORT7_008853B0 viewport;   // +0x22C
 	uint32_t unknown244;   // +0x244
 	uint32_t unknown248;   // +0x248
-	cRZAutoRefCount<IUnkT> thisPtr;   // +0x24C
+	cRZAutoRefCount<IUnkT_008853B0> thisPtr;   // +0x24C
 	bool b250;   // +0x250
 	bool b251;   // +0x251
 	bool b252;   // +0x252
@@ -494,12 +494,12 @@ protected:
 	bool b26C;   // +0x26C
 	bool b26D;   // +0x26D
 	char pad_0xad26e[0x2];
-	std::vector<sRegion> regions;   // +0x270
+	std::vector<sRegion_008853B0> regions;   // +0x270
 	bool b27C;   // +0x27C
 	bool b27D;   // +0x27D
 	char pad_0xad27e[0x2];
-	D3DMATERIAL7 material;   // +0x280
-	cLightVector lights;   // +0x2C4
+	D3DMATERIAL7_008853B0 material;   // +0x280
+	cLightVector_008853B0 lights;   // +0x2C4
 	bool lightingOn;   // +0x2D0
 	char pad_0xad2d1[0x1];
 	bool vertexColorAmbient;   // +0x2D2
@@ -524,11 +524,11 @@ bool cGDriver::ReadBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t w
 		return false;
 	long hr = devState->Prepare();
 	if (hr)
-		lastError = MapHRSlow(hr);
-	sRegion *r = &regions[index];
+		lastError = MapHRSlow_008853B0(hr);
+	sRegion_008853B0 *r = &regions[index];
 	if (!r->surface)
 		return false;
-	IDDSurface7 *src;
+	IDDSurface7_008853B0 *src;
 	if (r->type == 0)
 		src = surfA;
 	else if (r->type == 1)
@@ -539,8 +539,8 @@ bool cGDriver::ReadBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t w
 		return false;
 	if (!src)
 		return false;
-	sRect4i rectA = { srcX, srcY, width + srcX, height + srcY };
-	sRect4i rectB = { x, y, right, bottom };
+	sRect4i_008853B0 rectA = { srcX, srcY, width + srcX, height + srcY };
+	sRect4i_008853B0 rectB = { x, y, right, bottom };
 	bool ok = true;
 	while (true)
 	{

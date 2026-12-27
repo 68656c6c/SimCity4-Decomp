@@ -5,9 +5,9 @@
 #include "cRZAutoRefCount.h"
 #include <windows.h>
 
-#define SC4_ASSERT(name, c) typedef char sc4_assert_##name[(c) ? 1 : -1]
+#define SC4_ASSERT_00887A10(name, c) typedef char sc4_assert_##name[(c) ? 1 : -1]
 
-struct IUnknownStd
+struct IUnknownStd_00887A10
 {
 	virtual long __stdcall QueryInterface(const void *iid, void **out) = 0;
 	virtual uint32_t __stdcall AddRef() = 0;
@@ -21,54 +21,54 @@ using nSGLGL::cIGZGBufferRegionExtension;
 using nSGLGL::cIGZGSnapshotExtension;
 using nSGLGL::cIGZGLightingExtension;
 
-struct D3DVIEWPORT7 { uint32_t x, y, width, height; float minZ, maxZ; };
-struct D3DMATRIX { float m[4][4]; };
-extern const D3DMATRIX kIdentityMatrix;   // 0x00AC4B08
+struct D3DVIEWPORT7_00887A10 { uint32_t x, y, width, height; float minZ, maxZ; };
+struct D3DMATRIX_00887A10 { float m[4][4]; };
+extern const D3DMATRIX_00887A10 kIdentityMatrix_00887A10;   // 0x00AC4B08
 
-class IDirectDraw7 : public IUnknownStd {};
-class IDirect3D7 : public IUnknownStd {};
-class IDirectDrawSurface7 : public IUnknownStd {};
-// IDirect3DDevice7 (slots as in the DirectX 7 SDK, as far as used here)
-class IDirect3DDevice7 : public IUnknownStd
+class IDirectDraw7_00887A10 : public IUnknownStd_00887A10 {};
+class IDirect3D7_00887A10 : public IUnknownStd_00887A10 {};
+class IDirectDrawSurface7_00887A10 : public IUnknownStd_00887A10 {};
+// IDirect3DDevice7_00887A10 (slots as in the DirectX 7 SDK, as far as used here)
+class IDirect3DDevice7_00887A10 : public IUnknownStd_00887A10
 {
 public:
-	virtual long __stdcall GetCaps(void *) = 0;
-	virtual long __stdcall EnumTextureFormats(void *, void *) = 0;
-	virtual long __stdcall BeginScene() = 0;
-	virtual long __stdcall EndScene() = 0;
-	virtual long __stdcall GetDirect3D(void **) = 0;
-	virtual long __stdcall SetRenderTarget(void *, uint32_t) = 0;
+	virtual long __stdcall GetCaps_00887A10(void *) = 0;
+	virtual long __stdcall EnumTextureFormats_00887A10(void *, void *) = 0;
+	virtual long __stdcall BeginScene_00887A10() = 0;
+	virtual long __stdcall EndScene_00887A10() = 0;
+	virtual long __stdcall GetDirect3D_00887A10(void **) = 0;
+	virtual long __stdcall SetRenderTarget_00887A10(void *, uint32_t) = 0;
 	virtual long __stdcall GetRenderTarget(void **surface) = 0;
 	virtual long __stdcall Clear(uint32_t count, void *rects, uint32_t flags, uint32_t color, float z, uint32_t stencil) = 0;
-	virtual long __stdcall SetTransform(uint32_t type, const D3DMATRIX *matrix) = 0;
-	virtual long __stdcall GetTransform(uint32_t type, D3DMATRIX *matrix) = 0;
-	virtual long __stdcall SetViewport(const D3DVIEWPORT7 *viewport) = 0;
-	virtual long __stdcall MultiplyTransform(uint32_t type, const D3DMATRIX *matrix) = 0;
-	virtual long __stdcall GetViewport(D3DVIEWPORT7 *viewport) = 0;
+	virtual long __stdcall SetTransform(uint32_t type, const D3DMATRIX_00887A10 *matrix) = 0;
+	virtual long __stdcall GetTransform_00887A10(uint32_t type, D3DMATRIX_00887A10 *matrix) = 0;
+	virtual long __stdcall SetViewport(const D3DVIEWPORT7_00887A10 *viewport) = 0;
+	virtual long __stdcall MultiplyTransform_00887A10(uint32_t type, const D3DMATRIX_00887A10 *matrix) = 0;
+	virtual long __stdcall GetViewport(D3DVIEWPORT7_00887A10 *viewport) = 0;
 };
 
 // the D3DX context that owns the DirectX objects (thiscall; slots 3..7 return them)
-class cDXContext
+class cDXContext_00887A10
 {
 public:
 	virtual long QueryInterface(uint32_t iid, void **out) = 0;
 	virtual uint32_t AddRef() = 0;
 	virtual uint32_t Release() = 0;
-	virtual IDirectDraw7 *GetDD() = 0;
-	virtual IDirect3D7 *GetD3D() = 0;
-	virtual IDirect3DDevice7 *GetD3DDevice() = 0;
-	virtual IDirectDrawSurface7 *GetPrimary() = 0;
-	virtual IDirectDrawSurface7 *GetZBuffer() = 0;
+	virtual IDirectDraw7_00887A10 *GetDD() = 0;
+	virtual IDirect3D7_00887A10 *GetD3D() = 0;
+	virtual IDirect3DDevice7_00887A10 *GetD3DDevice() = 0;
+	virtual IDirectDrawSurface7_00887A10 *GetPrimary() = 0;
+	virtual IDirectDrawSurface7_00887A10 *GetZBuffer() = 0;
 };
 
 // COM reference; the typed pointers share one out-of-line assignment
-class cComPtr
+class cComPtr_00887A10
 {
 public:
-	cComPtr &Assign(IUnknownStd *other);   // 0x00886EF0
-	IUnknownStd *ptr;
+	cComPtr_00887A10 &Assign(IUnknownStd_00887A10 *other);   // 0x00886EF0
+	IUnknownStd_00887A10 *ptr;
 };
-template <class T> class cComRef : public cComPtr
+template <class T> class cComRef_00887A10 : public cComPtr_00887A10
 {
 public:
 	T *operator->() const { return static_cast<T *>(ptr); }
@@ -78,7 +78,7 @@ public:
 	{
 		if (ptr)
 		{
-			IUnknownStd *old = ptr;
+			IUnknownStd_00887A10 *old = ptr;
 			ptr = 0;
 			old->Release();
 		}
@@ -92,7 +92,7 @@ class cGDriver : public cIGZGBufferRegionExtension, public cIGZGSnapshotExtensio
 {
 public:
 	bool CreateDevice();    // 0x00887A10
-	long CreateContext();   // 0x008876C0
+	long CreateContext_00887A10();   // 0x008876C0
 private:
 	uint8_t pad_0x0C[0x08];
 	uint32_t deviceCaps;                      // +0x14 (D3DDEVICEDESC7::dwDevCaps)
@@ -101,30 +101,30 @@ private:
 	uint8_t pad_0x114[0x7C];
 	RECT viewportRect;                        // +0x190
 	uint8_t pad_0x1A0[0x70];
-	cComRef<IDirectDraw7> directDraw;         // +0x210
-	cComRef<IDirect3D7> direct3D;             // +0x214
-	cComRef<IDirect3DDevice7> device;         // +0x218
-	cComRef<IDirectDrawSurface7> primary;     // +0x21C
-	cComRef<IDirectDrawSurface7> renderTarget;   // +0x220
-	cComRef<IDirectDrawSurface7> depthBuffer;    // +0x224
-	cComRef<IDirectDrawSurface7> surface228;     // +0x228
-	D3DVIEWPORT7 viewport;                    // +0x22C
+	cComRef_00887A10<IDirectDraw7_00887A10> directDraw;         // +0x210
+	cComRef_00887A10<IDirect3D7_00887A10> direct3D;             // +0x214
+	cComRef_00887A10<IDirect3DDevice7_00887A10> device;         // +0x218
+	cComRef_00887A10<IDirectDrawSurface7_00887A10> primary;     // +0x21C
+	cComRef_00887A10<IDirectDrawSurface7_00887A10> renderTarget;   // +0x220
+	cComRef_00887A10<IDirectDrawSurface7_00887A10> depthBuffer;    // +0x224
+	cComRef_00887A10<IDirectDrawSurface7_00887A10> surface228;     // +0x228
+	D3DVIEWPORT7_00887A10 viewport;                    // +0x22C
 	uint8_t pad_0x244[0x08];
-	cDXContext *context;                      // +0x24C
+	cDXContext_00887A10 *context;                      // +0x24C
 };
-SC4_ASSERT(cGDriver, sizeof(cGDriver) == 0x25C);
+SC4_ASSERT_00887A10(cGDriver, sizeof(cGDriver) == 0x25C);
 
 // 0x887601C2 is DDERR_SURFACELOST, which is not an error for the caller
-inline uint32_t MapHR(long hr) { return (hr == (long)0x887601C2 || hr == 0) ? 0 : 1; }
+inline uint32_t MapHR_00887A10(long hr) { return (hr == (long)0x887601C2 || hr == 0) ? 0 : 1; }
 
 #pragma code_seg(".text$00887A10")
 bool cGDriver::CreateDevice()
 {
-	long hr = CreateContext();
+	long hr = CreateContext_00887A10();
 	if (hr)
 	{
 		MessageBoxA(NULL, "Could not initialize graphics card.", "Hardware Driver Error", MB_OK);
-		lastError = MapHR(hr);
+		lastError = MapHR_00887A10(hr);
 		return false;
 	}
 	if (!(deviceCaps & 0x80000))   // D3DDEVCAPS_HWRASTERIZATION
@@ -148,11 +148,11 @@ bool cGDriver::CreateDevice()
 		viewportRect.bottom = viewport.y + viewport.height;
 		float width = (float)viewport.width;
 		float height = (float)viewport.height;
-		D3DMATRIX view = kIdentityMatrix;
-		D3DMATRIX projection = kIdentityMatrix;
+		D3DMATRIX_00887A10 view = kIdentityMatrix_00887A10;
+		D3DMATRIX_00887A10 projection = kIdentityMatrix_00887A10;
 		device->SetTransform(2, &view);   // D3DTRANSFORMSTATE_VIEW
 		MatrixMode(0);
-		LoadMatrix(&kIdentityMatrix.m[0][0]);
+		LoadMatrix(&kIdentityMatrix_00887A10.m[0][0]);
 		projection.m[0][0] = 2.0f / width;
 		projection.m[1][1] = -2.0f / height;
 		projection.m[3][0] = -1.0f;

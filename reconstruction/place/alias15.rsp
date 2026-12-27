@@ -1,4 +1,3 @@
-"/alternatename:?Enable@Proc_00769B30@@QAEXXZ=?EnableStyleButtons@G153_007696D0@@QAEXXZ"
 "/alternatename:?EnableBlend@SC4DrawContext_007C3F80@@QAEX_N@Z=?M@G85_007D3E90@@QAEX_N@Z"
 "/alternatename:?EnableBlendStateFlag@Ctx_005EEC00@@QAEXH@Z=?M@C86_007D4010@@QAEX_N@Z"
 "/alternatename:?EnableBlendStateFlag@DC_00752240_00752240@@QAEXH@Z=?M@C86_007D4010@@QAEX_N@Z"
@@ -739,3 +738,4 @@
 "/alternatename:?F0067a660_007E4180_007E4180@@YAXPAUVec_007E4180_007E4180@@PAUA_007E4180_007E4180@@H@Z=?FindNonSwitchIndices@@YAIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z"
 "/alternatename:?F0067a660_007E43B0@@YAXPAUVec_007E43B0@@PAUA_007E43B0@@H@Z=?FindNonSwitchIndices@@YAIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z"
 "/alternatename:?F0067a660_153_007E4300@@YAXPAUG153Vec_007E4300_007E4300@@PAUG153A_007E4300_007E4300@@H@Z=?FindNonSwitchIndices@@YAIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z"
+"/alternatename:?F0067aaf0_007E43B0@@YAHPAHPADH@Z=?ParseEnum14_0067AAF0@@YAHPAUN14_0067AAF0@@PAUEnt14_0067AAF0@@1@Z"

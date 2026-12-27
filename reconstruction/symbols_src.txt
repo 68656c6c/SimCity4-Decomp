@@ -38301,3 +38301,17 @@
 00000000 X ?Hybrid@MpegDecoder_00A69936@@QAEXHHPAM@Z  # src/o1/_unsorted/SUB12271646_00A69936_MU.cpp
 00000000 X ?DecodePair@MpegDecoder_00A69AD0@@QAEHPAUHuffTable_00A69AD0@@PAH111@Z  # src/o1/_unsorted/SUB12271646_00A69AD0_MU.cpp
 00000000 X ?HuffmanDecode@MpegDecoder_00A69C99@@QAEXHHPAHH@Z  # src/o1/_unsorted/SUB12271646_00A69C99_MU.cpp
+00000000 X ?Reset@cGlyphCache_0082A010_0082A010@@QAEXXZ  # src/game/_unsorted/SUB12271656_0082A010_MU.cpp
+00000000 X ?SwapVertexColors@cGDriver@nSGLGL@@QAEXHIPBX@Z  # src/game/cGDriver/SUB12271656_0087DCA0_MU.cpp
+00000000 X ?ParseExtensions@cGDriver@nSGLGL@@QAEXXZ  # src/game/cGDriver/SUB12271656_0087EB70_MU.cpp
+00000000 X ?ReadBufferRegion@cGDriver@nSGLDX7@@UAE_NIHHHHHH@Z  # src/game/cGDriver/SUB12271656_008853B0_MU.cpp
+00000000 X ?DrawArrays@cGDriver@nSGLDX7@@UAEXIHH@Z  # src/game/nSGLDX7/SUB12271656_008857E0_MU.cpp
+00000000 X ?DrawElements@cGDriver@nSGLDX7@@UAEXIHIPBX@Z  # src/game/nSGLDX7/SUB12271656_00885A00_MU.cpp
+00000000 X ??_C@_0BA@PEDIIOAK@Internal?5Error?4?$AA@  # src/game/cGDriver/SUB12271656_00887A10_MU.cpp
+00000000 X ??_C@_0BG@HGFKAIAO@Hardware?5Driver?5Error?$AA@  # src/game/cGDriver/SUB12271656_00887A10_MU.cpp
+00000000 X ??_C@_0CE@KIFEDFPL@Could?5not?5initialize?5graphics?5ca@  # src/game/cGDriver/SUB12271656_00887A10_MU.cpp
+00000000 X ??_C@_0JK@MBGAHACL@Driver?5does?5not?5support?5DirectX?4@  # src/game/cGDriver/SUB12271656_00887A10_MU.cpp
+00000000 X ?CreateDevice@cGDriver@nSGLDX7@@QAE_NXZ  # src/game/cGDriver/SUB12271656_00887A10_MU.cpp
+00000000 X ??_C@_0BG@EJAJGNOA@GDriverClass?9?9DirectX?$AA@  # src/game/cGDriver/SUB12271656_00888F50_MU.cpp
+00000000 X ??_C@_0BH@EFDDFOBP@GDriverWindow?9?9DirectX?$AA@  # src/game/cGDriver/SUB12271656_00888F50_MU.cpp
+00000000 X ?SetVideoMode@cGDriver@nSGLDX7@@UAEXHPAX_N1@Z  # src/game/cGDriver/SUB12271656_00888F50_MU.cpp

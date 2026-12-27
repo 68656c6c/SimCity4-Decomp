@@ -5,7 +5,7 @@
 #include "cRZAutoRefCount.h"
 #include <vector>
 
-#define SC4_ASSERT(name, c) typedef char sc4_assert_##name[(c) ? 1 : -1]
+#define SC4_ASSERT_008857E0(name, c) typedef char sc4_assert_##name[(c) ? 1 : -1]
 
 namespace nSGLDX7
 {
@@ -14,12 +14,12 @@ using nSGLGL::cIGZGBufferRegionExtension;
 using nSGLGL::cIGZGSnapshotExtension;
 using nSGLGL::cIGZGLightingExtension;
 
-class IDirect3D7;
-class IDirect3DDevice7;
-class cTexMgr;
+class IDirect3D7_008857E0;
+class IDirect3DDevice7_008857E0;
+class cTexMgr_008857E0;
 
 // queues draws into the driver's vertex buffers (cPrimitiveManager in the Mac build)
-class cDevState
+class cDevState_008857E0
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
@@ -32,21 +32,21 @@ public:
 	uint16_t *IndexSpace(uint32_t count);   // 0x0088A240
 private:
 	uint32_t pad_0x04[3];
-	IDirect3D7 *d3d;   // +0x10
+	IDirect3D7_008857E0 *d3d;   // +0x10
 };
 
 // one texture stage's cached state
-struct sStage
+struct sStage_008857E0
 {
 	bool dirty;                // +0x00
 	uint8_t pad_0x01[0x1B];
 	uint32_t texEnvParam;      // +0x1C
 	uint32_t appliedEnvParam;  // +0x20
 	uint8_t pad_0x24[0x5C];
-	bool Update(uint32_t index, IDirect3DDevice7 *device, cTexMgr *textures);   // 0x00884320
-	void Apply(uint32_t index, IDirect3DDevice7 *device);                       // 0x00884500
+	bool Update(uint32_t index, IDirect3DDevice7_008857E0 *device, cTexMgr_008857E0 *textures);   // 0x00884320
+	void Apply(uint32_t index, IDirect3DDevice7_008857E0 *device);                       // 0x00884500
 };
-SC4_ASSERT(sStage, sizeof(sStage) == 0x80);
+SC4_ASSERT_008857E0(sStage_008857E0, sizeof(sStage_008857E0) == 0x80);
 
 // Member offsets are relative to the cIGZGDriver base (object +0x0C), the
 // `this` of its virtuals.
@@ -56,13 +56,13 @@ class cGDriver : public cIGZGBufferRegionExtension, public cIGZGSnapshotExtensio
 public:
 	virtual void DrawArrays(uint32_t gdPrimType, int32_t first, int32_t count);
 private:
-	cRZAutoRefCount<cTexMgr> texMgr;       // +0x0C
-	cRZAutoRefCount<cDevState> devState;   // +0x10
+	cRZAutoRefCount<cTexMgr_008857E0> texMgr;       // +0x0C
+	cRZAutoRefCount<cDevState_008857E0> devState;   // +0x10
 	uint8_t pad_0x14[0xFC];
 	uint32_t lastError;                    // +0x110
 	uint32_t curStage;                     // +0x114
 	uint32_t stageCount;                   // +0x118
-	std::vector<sStage> stages;            // +0x11C
+	std::vector<sStage_008857E0> stages;            // +0x11C
 	bool stagesDirty;                      // +0x128
 	uint8_t pad_0x129[0x87];
 	uint32_t vertexFormat;                 // +0x1B0
@@ -70,19 +70,19 @@ private:
 	uint8_t pad_0x1B8[0xC];
 	const void *vertexPointer;             // +0x1C4
 	uint8_t pad_0x1C8[0x50];
-	IDirect3DDevice7 *device;              // +0x218
+	IDirect3DDevice7_008857E0 *device;              // +0x218
 };
 
 // 0x887601C2 is DDERR_SURFACELOST, which is not an error for the caller
-inline uint32_t MapHR(long hr) { return (hr == (long)0x887601C2 || hr == 0) ? 0 : 1; }
+inline uint32_t MapHR_008857E0(long hr) { return (hr == (long)0x887601C2 || hr == 0) ? 0 : 1; }
 
 extern const uint32_t kPrimType[];   // 0x00AC44CC, D3DPRIMITIVETYPE by eGDPrimType
 
 // index builders: triangle lists over consecutive vertices
-void BuildQuadListIndices(int vertexCount, uint16_t *out);              // 0x0088B460
-void QuadStripToTriangles(int vertexCount, uint16_t *out);              // 0x0088B4C0
-void TriangleStripToTriangles_0088B510(int indexCount, uint16_t *out);  // 0x0088B510
-void BuildTriangleFanIndices_0088B570(int indexCount, uint16_t *out);   // 0x0088B570
+void BuildQuadListIndices_008857E0(int vertexCount, uint16_t *out);              // 0x0088B460
+void QuadStripToTriangles_008857E0(int vertexCount, uint16_t *out);              // 0x0088B4C0
+void TriangleStripToTriangles_0088B510_008857E0(int indexCount, uint16_t *out);  // 0x0088B510
+void BuildTriangleFanIndices_0088B570_008857E0(int indexCount, uint16_t *out);   // 0x0088B570
 
 #pragma code_seg(".text$008857E0")
 void cGDriver::DrawArrays(uint32_t gdPrimType, int32_t first, int32_t count)
@@ -97,9 +97,9 @@ void cGDriver::DrawArrays(uint32_t gdPrimType, int32_t first, int32_t count)
 		{
 			if (stages[i].dirty)
 			{
-				IDirect3DDevice7 *d3dDevice = device;
-				cTexMgr *textures = texMgr;
-				sStage *stage = &stages[i];
+				IDirect3DDevice7_008857E0 *d3dDevice = device;
+				cTexMgr_008857E0 *textures = texMgr;
+				sStage_008857E0 *stage = &stages[i];
 				stage->dirty = false;
 				if (stage->Update(i, d3dDevice, textures) && stage->appliedEnvParam != stage->texEnvParam)
 				{
@@ -128,30 +128,30 @@ void cGDriver::DrawArrays(uint32_t gdPrimType, int32_t first, int32_t count)
 	case 6:   // quads
 		indexCount = (uint16_t)(count / 2 * 3);
 		indices = devState->IndexSpace(indexCount);
-		BuildQuadListIndices(count, indices);
+		BuildQuadListIndices_008857E0(count, indices);
 		hr = devState->QueueVersionA(vertexFormat, 4, vertexStride, 0, count, vertices, indexCount, indices);
 		break;
 	case 7:   // quad strip
 		indexCount = (uint16_t)(count * 3 - 6);
 		indices = devState->IndexSpace(indexCount);
-		QuadStripToTriangles(count, indices);
+		QuadStripToTriangles_008857E0(count, indices);
 		hr = devState->QueueVersionA(vertexFormat, 4, vertexStride, 0, count, vertices, indexCount, indices);
 		break;
 	case 1:   // triangle strip
 		indexCount = (uint16_t)(count * 3 - 6);
 		indices = devState->IndexSpace(indexCount);
-		TriangleStripToTriangles_0088B510(indexCount, indices);
+		TriangleStripToTriangles_0088B510_008857E0(indexCount, indices);
 		hr = devState->QueueVersionA(vertexFormat, 4, vertexStride, 0, count, vertices, indexCount, indices);
 		break;
 	case 2:   // triangle fan
 		indexCount = (uint16_t)(count * 3 - 6);
 		indices = devState->IndexSpace(indexCount);
-		BuildTriangleFanIndices_0088B570(indexCount, indices);
+		BuildTriangleFanIndices_0088B570_008857E0(indexCount, indices);
 		hr = devState->QueueVersionA(vertexFormat, 4, vertexStride, 0, count, vertices, indexCount, indices);
 		break;
 	}
 	if (hr)
-		lastError = MapHR(hr);
+		lastError = MapHR_008857E0(hr);
 }
 }  // namespace nSGLDX7
 #pragma code_seg()
