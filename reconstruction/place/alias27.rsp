@@ -1,3 +1,4 @@
+"/alternatename:?Ins_006AA170@T_006AA7B0@@QAE?AUI_006AA7B0@@PAUN_006AA7B0@@0PBKH@Z=?Ins@T006AA170_006AA170@@QAEPAPAUN006AA170_006AA170@@PAPAU2@PAU2@1PBUV006AA170_006AA170@@H@Z"
 "/alternatename:?Ins_006C03E0@T_00697260@@QAE?AUI_00697260@@PAUN_00697260@@0PBJH@Z=?Ins@G162_006C03E0@@QAE?AUG162It_006C03E0@@PAUG162N_006C03E0@@0PBUG162V_006C03E0@@H@Z"
 "/alternatename:?Ins_006DB400_0064BBA0@G212_L_0064BBA0_0064BBA0@@QAEXUG212_It_0064BBA0_0064BBA0@@IPBX@Z=?Fill@G191_006DB400_006DB400@@QAEXU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@_STL@@IABH@Z"
 "/alternatename:?Ins_006E4270@G218L_006E5660@@QAEXUG218I_006E5660@@PAUG218N_006E5660@@1PAH@Z=??$_M_insert_dispatch@U?$_List_iterator@HU?$_Const_traits@H@_STL@@@_STL@@@?$list@HV?$A6E4_006E4270@H@@@_STL@@QAEXU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@1@U?$_List_iterator@HU?$_Const_traits@H@_STL@@@1@1ABU__false_type@1@@Z"
@@ -714,4 +715,3 @@
 "/alternatename:?LoadResourcesForOccupant@cSC4ModelLoader_0048D800@@QAEXPAUcISC4Occupant_0048D800@@HH@Z=?UpdateResourcesForOccupant@cSC4ModelMaker_00495430@@QAEXPAVcISC4Occupant_00495430@@HH@Z"
 "/alternatename:?LoadResourcesForOccupant_0048DCD0@cSC4ModelBackgroundLoader_0048DCD0@@QAEXPAUcISC4Occupant_0048DCD0@@HH@Z=?LoadResourcesForOccupant@cSC4ModelBackgroundLoader_0048D630@@QAEXPAUcISC4Occupant_0048D630@@HH@Z"
 "/alternatename:?LoadResponseCurveData@cSC4ResponseCurve_006FC0C0@@QAE_NABUcGZPersistResourceKey@@I@Z=?F@G129_C_005F4700_005F4700@@QAE_NHH@Z"
-"/alternatename:?LoadSerializedObject_0045CB10@@YA_NPAVcIGZIStream_0045CB10@@IPAPAVcIGZUnknown@@H@Z=?F_005D9730@@YA_NPAUS_005D9730@@HPAPAXH@Z"

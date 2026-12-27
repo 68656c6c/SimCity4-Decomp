@@ -1,4 +1,5 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game.
 #include <string.h>
 
 #define PAGE8_PITCH        128
@@ -11,16 +12,16 @@
 #define PAGE32_BLOCKS_HIGH 4
 #define PAGE32_BLOCKS_WIDE 8
 
-extern int lib_blockTable8_B1C620[PAGE32_BLOCKS_HIGH * PAGE32_BLOCKS_WIDE];
-extern int lib_blockTable32_B1C6A0[PAGE32_BLOCKS_HIGH * PAGE32_BLOCKS_WIDE];
+extern int lib_blockTable8_B1C620_00A2CFF0[PAGE32_BLOCKS_HIGH * PAGE32_BLOCKS_WIDE];
+extern int lib_blockTable32_B1C6A0_00A2CFF0[PAGE32_BLOCKS_HIGH * PAGE32_BLOCKS_WIDE];
 
-void *__stdcall lib_Alloc_90CD3D(int size);
-unsigned char __stdcall lib_Free_90CD4A(void *memory);
-int lib_A2CF90_00A2CFF0(unsigned char *src, unsigned char *dst);
+void *__stdcall lib_Alloc_90CD3D_00A2CFF0(int size);
+unsigned char __stdcall lib_Free_90CD4A_00A2CFF0(void *memory);
+int lib_A2CF90_00A2CFF0_00A2CFF0(unsigned char *src, unsigned char *dst);
 
 #pragma code_seg(".text$00A2CFF0")
 // Converts one page of the 32-bit page layout, block by block, back to 8-bit pixels.
-int lib_A2CFF0_00A2CFF0(int width, int height, unsigned char *src, unsigned char *dst)
+int lib_A2CFF0_00A2CFF0_00A2CFF0(int width, int height, unsigned char *src, unsigned char *dst)
 {
 	unsigned char srcBlock[BLOCK_BYTES];
 	unsigned char dstBlock[BLOCK_BYTES];
@@ -30,12 +31,12 @@ int lib_A2CFF0_00A2CFF0(int width, int height, unsigned char *src, unsigned char
 	unsigned char *from, *to;
 
 	// Position in the 32-bit page of each block number.
-	blockColumn = (int *)lib_Alloc_90CD3D(PAGE32_BLOCKS_HIGH * PAGE32_BLOCKS_WIDE * sizeof(int));
-	blockRow = (int *)lib_Alloc_90CD3D(PAGE32_BLOCKS_HIGH * PAGE32_BLOCKS_WIDE * sizeof(int));
+	blockColumn = (int *)lib_Alloc_90CD3D_00A2CFF0(PAGE32_BLOCKS_HIGH * PAGE32_BLOCKS_WIDE * sizeof(int));
+	blockRow = (int *)lib_Alloc_90CD3D_00A2CFF0(PAGE32_BLOCKS_HIGH * PAGE32_BLOCKS_WIDE * sizeof(int));
 	entry = 0;
 	for (blockY = 0; blockY < PAGE32_BLOCKS_HIGH; blockY++) {
 		for (blockX = 0; blockX < PAGE32_BLOCKS_WIDE; blockX++) {
-			block = lib_blockTable32_B1C6A0[entry++];
+			block = lib_blockTable32_B1C6A0_00A2CFF0[entry++];
 			blockColumn[block] = blockX;
 			blockRow[block] = blockY;
 		}
@@ -49,7 +50,7 @@ int lib_A2CFF0_00A2CFF0(int width, int height, unsigned char *src, unsigned char
 
 	for (blockY = 0; blockY < blocksHigh; blockY++) {
 		for (blockX = 0; blockX < blocksWide; blockX++) {
-			block = lib_blockTable8_B1C620[blockY * blocksWide + blockX];
+			block = lib_blockTable8_B1C620_00A2CFF0[blockY * blocksWide + blockX];
 			to = srcBlock;
 			from = src + PAGE32_PITCH * BLOCK32_HEIGHT * blockRow[block] + BLOCK32_ROW_BYTES * blockColumn[block];
 			for (row = 0; row < BLOCK32_HEIGHT; row++) {
@@ -58,7 +59,7 @@ int lib_A2CFF0_00A2CFF0(int width, int height, unsigned char *src, unsigned char
 				from += PAGE32_PITCH;
 			}
 
-			lib_A2CF90_00A2CFF0(srcBlock, dstBlock);
+			lib_A2CF90_00A2CFF0_00A2CFF0(srcBlock, dstBlock);
 
 			from = dstBlock;
 			to = dst + PAGE8_PITCH * BLOCK8_SIZE * blockY + BLOCK8_SIZE * blockX;
@@ -70,8 +71,8 @@ int lib_A2CFF0_00A2CFF0(int width, int height, unsigned char *src, unsigned char
 		}
 	}
 
-	lib_Free_90CD4A(blockColumn);
-	lib_Free_90CD4A(blockRow);
+	lib_Free_90CD4A_00A2CFF0(blockColumn);
+	lib_Free_90CD4A_00A2CFF0(blockRow);
 	return 0;
 }
 #pragma code_seg()

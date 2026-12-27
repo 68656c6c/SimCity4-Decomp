@@ -1,4 +1,5 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game.
 #include <string.h>
 
 // One page holds 128x128 4-bit pixels, or 32 rows of 256 bytes on the 32-bit side.
@@ -9,11 +10,11 @@
 #define PAGE32_HEIGHT 32
 #define PAGE_BYTES    0x2000
 
-int lib_A2D770_00A2DA20(int width, int height, unsigned char *src, unsigned char *dst);
+int lib_A2D770_00A2DA20_00A2DA20(int width, int height, unsigned char *src, unsigned char *dst);
 
 #pragma code_seg(".text$00A2DA20")
 // Rearranges an image in the 32-bit page layout page by page back to 4-bit pixels.
-int lib_A2DA20_00A2DA20(unsigned char *src, unsigned char *dst, int width, int height)
+int lib_A2DA20_00A2DA20_00A2DA20(unsigned char *src, unsigned char *dst, int width, int height)
 {
 	unsigned char srcPage[PAGE_BYTES];
 	unsigned char dstPage[PAGE_BYTES];
@@ -56,7 +57,7 @@ int lib_A2DA20_00A2DA20(unsigned char *src, unsigned char *dst, int width, int h
 				to += PAGE32_PITCH;
 			}
 
-			lib_A2D770_00A2DA20(PAGE4_WIDTH, PAGE4_HEIGHT, srcPage, dstPage);
+			lib_A2D770_00A2DA20_00A2DA20(PAGE4_WIDTH, PAGE4_HEIGHT, srcPage, dstPage);
 
 			to = dst + dstRows * pagesWide * dstRowBytes * pageY + dstRowBytes * pageX;
 			from = dstPage;

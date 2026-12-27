@@ -1,3 +1,5 @@
+"/alternatename:?OperatorDelete_0048F380@@YAXPAX@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"
+"/alternatename:?OperatorNew_0048F380@@YAPAXI@Z=?G20NewArray@@YAPAXI@Z"
 "/alternatename:?OperatorNew_005E55E0_0061F7C0@@YAPAXI@Z=?G20NewArray@@YAPAXI@Z"
 "/alternatename:?OrderCells_0049D8B0@cSC4OccupantManager_0049D8B0@@QAEXPAH000@Z=?FUN_0049df00@@YGXPAH000@Z"
 "/alternatename:?Other@G13E@@QAEEXZ=_sub_00516850"
@@ -903,4 +905,3 @@
 "/alternatename:?QueryAcceptCallback_004D3C30@@YA_NIIPAX0@Z=?G105_EnumFunc_004D3BD0@@YA_NHIPAUG105_O_004D3BD0@@H@Z"
 "/alternatename:?QueryBase@G5@@QAE_NIPAPAX@Z=?QI99B774@Q@@QAE_NIPAPAX@Z"
 "/alternatename:?QueryBuffer@cGZCursorConv@@UAE_NIPAPAX@Z=?QueryTargetIID@tBmpMem@@QAEIIPAPAX@Z"
-"/alternatename:?QueryBuffer@cGZImageConv2@@UAE_NIPAPAX@Z=?QueryTargetIID@tBmpMem@@QAEIIPAPAX@Z"

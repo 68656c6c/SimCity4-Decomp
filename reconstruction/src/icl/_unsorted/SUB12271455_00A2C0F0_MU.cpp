@@ -1,19 +1,19 @@
 // flags: icl
+// Origin: Gimex, the EA image library that is linked into the game.
 #include <string.h>
 
-// One page holds 128x128 4-bit pixels, or 32 rows of 256 bytes on the 32-bit side.
-#define PAGE4_WIDTH   128
-#define PAGE4_HEIGHT  128
-#define PAGE4_PITCH   64
+// One page holds 128x64 8-bit pixels, or 32 rows of 256 bytes on the 32-bit side.
+#define PAGE8_WIDTH   128
+#define PAGE8_HEIGHT  64
 #define PAGE32_PITCH  256
 #define PAGE32_HEIGHT 32
 #define PAGE_BYTES    0x2000
 
-int lib_A2C5C0_00A2C880(int width, int height, unsigned char *src, unsigned char *dst);
+int lib_A2BE20_00A2C0F0_00A2C0F0(int width, int height, unsigned char *src, unsigned char *dst);
 
-#pragma code_seg(".text$00A2C880")
-// Rearranges a 4-bit image page by page into the 32-bit page layout.
-int lib_A2C880_00A2C880(unsigned char *src, unsigned char *dst, int width, int height)
+#pragma code_seg(".text$00A2C0F0")
+// Rearranges an 8-bit image page by page into the 32-bit page layout.
+int lib_A2C0F0_00A2C0F0_00A2C0F0(unsigned char *src, unsigned char *dst, int width, int height)
 {
 	unsigned char srcPage[PAGE_BYTES];
 	unsigned char dstPage[PAGE_BYTES];
@@ -26,24 +26,23 @@ int lib_A2C880_00A2C880(unsigned char *src, unsigned char *dst, int width, int h
 	memset(srcPage, 0, PAGE_BYTES);
 	memset(dstPage, 0, PAGE_BYTES);
 
-	pagesWide = (width - 1) / PAGE4_WIDTH + 1;
-	pagesHigh = (height - 1) / PAGE4_HEIGHT + 1;
+	pagesWide = (width - 1) / PAGE8_WIDTH + 1;
+	pagesHigh = (height - 1) / PAGE8_HEIGHT + 1;
 
-	// An image of a single page may be smaller than the page. The output is
-	// turned: its row count follows the width and its row size the height.
+	// An image of a single page may be smaller than the page.
 	if (pagesWide == 1) {
-		srcRowBytes = width / 2;
-		dstRows = width / 4;
+		srcRowBytes = width;
+		dstRowBytes = width * 2;
 	} else {
-		srcRowBytes = PAGE4_PITCH;
-		dstRows = PAGE32_HEIGHT;
+		srcRowBytes = PAGE8_WIDTH;
+		dstRowBytes = PAGE32_PITCH;
 	}
 	if (pagesHigh == 1) {
 		srcRows = height;
-		dstRowBytes = height * 2;
+		dstRows = height / 2;
 	} else {
-		srcRows = PAGE4_HEIGHT;
-		dstRowBytes = PAGE32_PITCH;
+		srcRows = PAGE8_HEIGHT;
+		dstRows = PAGE32_HEIGHT;
 	}
 
 	for (pageY = 0; pageY < pagesHigh; pageY++) {
@@ -53,12 +52,12 @@ int lib_A2C880_00A2C880(unsigned char *src, unsigned char *dst, int width, int h
 			for (row = 0; row < srcRows; row++) {
 				memcpy(to, from, srcRowBytes);
 				from += srcRowBytes * pagesWide;
-				to += PAGE4_PITCH;
+				to += PAGE8_WIDTH;
 			}
 
-			lib_A2C5C0_00A2C880(PAGE4_WIDTH, PAGE4_HEIGHT, srcPage, dstPage);
+			lib_A2BE20_00A2C0F0_00A2C0F0(PAGE8_WIDTH, PAGE8_HEIGHT, srcPage, dstPage);
 
-			to = dst + dstRows * pagesWide * dstRowBytes * pageY + dstRowBytes * pageX;
+			to = dst + dstRowBytes * pagesWide * dstRows * pageY + dstRowBytes * pageX;
 			from = dstPage;
 			for (row = 0; row < dstRows; row++) {
 				memcpy(to, from, dstRowBytes);

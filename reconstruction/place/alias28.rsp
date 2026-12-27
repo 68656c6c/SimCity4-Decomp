@@ -1,3 +1,4 @@
+"/alternatename:?LoadSerializedObject_0045CB10@@YA_NPAVcIGZIStream_0045CB10@@IPAPAVcIGZUnknown@@H@Z=?F_005D9730@@YA_NPAUS_005D9730@@HPAPAXH@Z"
 "/alternatename:?LoadSndCreators_0093756A@cSndConfig_0093756A@@QAE_NXZ=?LoadSndCreators@cSndConfig_00936BCC@@QAE_NXZ"
 "/alternatename:?LoadSndDataSourceCreators_0093756A@cSndConfig_0093756A@@QAE_NXZ=_sub_00936B57"
 "/alternatename:?LoadStr@@YADPAUStr@@HIPAUReg@@@Z=?G88F_00603220@@YA_NHHHH@Z"
@@ -979,5 +980,3 @@
 "/alternatename:?OpenRecordInternal@cDirFiles@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@I@Z=?OpenRecordInternal@cDirFiles_0097BC17@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord_0097BC17@@I@Z"
 "/alternatename:?OpenTableField_00424450@@YA_NPAVcIGZLua_00424450@@PBDH@Z=?G88F_005FB6A0@@YA_NPAUG88L_005FB6A0@@HH@Z"
 "/alternatename:?Open_005D9670@G136R_007456D0@@QAE_NXZ=?FUN_005d9670@@YIIH@Z"
-"/alternatename:?OperatorDelete_0048F380@@YAXPAX@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"
-"/alternatename:?OperatorNew_0048F380@@YAPAXI@Z=?G20NewArray@@YAPAXI@Z"
