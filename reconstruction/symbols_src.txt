@@ -38629,3 +38629,6 @@
 00000000 X ?Flood@cSTESurfaceWater_0073E350@@QAEXJMMAAV?$list@JV?$allocator@J@_STL@@@_STL@@00@Z  # src/game/std/SUB12270125_0073DFF0_MU.cpp
 00000000 X ?DoPlayerDriveOffRoadTick@cSC4Vehicle_0055ED10@@QAE_NMPAUtAutomataStatePlayerDrive_0055ED10@@MPAUtAutomataPlayerDriveParams_0055ED10@@PAUcISC4NetworkOccupant_0055ED10@@@Z  # src/game/cSC4Vehicle/SUB12271609_0055C030_MU.cpp
 00000000 X ?PlayerDriveGetNetwork@cSC4Vehicle_0055ED10@@QAEPAUcISC4NetworkOccupant_0055ED10@@PAUtAutomataStatePlayerDrive_0055ED10@@PA_NABUcS3DVector3_0055ED10@@PAU4@@Z  # src/game/cSC4Vehicle/SUB12271609_0055C030_MU.cpp
+00000000 X ?_M_find@?$hashtable@U?$pair@$$CBVcRZString@@UtStringEntry_0063C0F0@@@_STL@@VcRZString@@UtStringHash_0063C0F0@@U?$_Select1st@U?$pair@$$CBVcRZString@@UtStringEntry_0063C0F0@@@_STL@@@2@U?$equal_to@VcRZString@@@2@V?$allocator@U?$pair@$$CBVcRZString@@UtStringEntry_0063C0F0@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBVcRZString@@UtStringEntry_0063C0F0@@@_STL@@@2@ABVcRZString@@@Z  # src/game/cStringTable/SUB12281345_0063C0F0_MU.cpp
+00000000 X ?OnOpened@cWinDrv77_008DCD80@@QAEXXZ  # src/game/cWinDrv77/SUB12281345_008DCD80_MU.cpp
+00000000 X ?AddTriangle@cTriangleQueue_008E05D0@@QAEXPBUcRasterVertex_008E05D0@@00@Z  # src/game/cTriQueue/SUB12281345_008E05D0_MU.cpp

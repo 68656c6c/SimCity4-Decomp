@@ -904,6 +904,7 @@
 "/alternatename:?AllocateBlock_009EC1A0@WideString_009EC1A0@@QAEXI@Z=?F@G45K@@QAEXI@Z"
 "/alternatename:?AllocateBlock_009EC620@CharStringBase_009EC620@@QAEXI@Z=?F@S376a_00407E50@@QAEXI@Z"
 "/alternatename:?AllocateBlock_009EC6A0@D12StrR_009EC6A0@@QAEXI@Z=?F@G45K@@QAEXI@Z"
+"/alternatename:?AllocateDepth_008DCD80@@YAPAX_NPAIHH@Z=?SetupScratch@@YAPAX_NPAPAIII@Z"
 "/alternatename:?AllocateHead@cRingListOwner_00A7E990_00A77070@@QAEPAUcRingNode_00A7E990_00A77070@@XZ=?F238_007C2E10@@YAPAUP238_007C2E10@@XZ"
 "/alternatename:?AllocateItem_006BE110@@YAPAXI@Z=?G20NewArray@@YAPAXI@Z"
 "/alternatename:?AllocateItem_0076FDB0@@YAPAXI@Z=?G20NewArray@@YAPAXI@Z"

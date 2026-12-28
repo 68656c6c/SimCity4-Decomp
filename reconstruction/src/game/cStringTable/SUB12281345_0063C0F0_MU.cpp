@@ -6,7 +6,7 @@
 #include <hash_map>
 #include <vector>
 #include "cRZString.h"
-struct tStringHash
+struct tStringHash_0063C0F0
 {
 	size_t operator()(const cRZString &text) const
 	{
@@ -16,14 +16,14 @@ struct tStringHash
 		return 0;
 	}
 };
-struct tStringEntry
+struct tStringEntry_0063C0F0
 {
 	std::vector<int> field_0x0;
 	std::vector<int> field_0xc;
 };
-typedef std::pair<const cRZString, tStringEntry> tStringPair;
-typedef std::hashtable<tStringPair, cRZString, tStringHash, std::_Select1st<tStringPair>, std::equal_to<cRZString>,
-                       std::allocator<tStringPair> > tStringTable;
-template std::_Hashtable_node<tStringPair> *tStringTable::_M_find(const cRZString &) const;
-// @place 0063C0F0 ?_M_find@?$hashtable@U?$pair@$$CBVcRZString@@UtStringEntry@@@_STL@@VcRZString@@UtStringHash@@U?$_Select1st@U?$pair@$$CBVcRZString@@UtStringEntry@@@_STL@@@2@U?$equal_to@VcRZString@@@2@V?$allocator@U?$pair@$$CBVcRZString@@UtStringEntry@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBVcRZString@@UtStringEntry@@@_STL@@@2@ABVcRZString@@@Z
+typedef std::pair<const cRZString, tStringEntry_0063C0F0> tStringPair_0063C0F0;
+typedef std::hashtable<tStringPair_0063C0F0, cRZString, tStringHash_0063C0F0, std::_Select1st<tStringPair_0063C0F0>, std::equal_to<cRZString>,
+                       std::allocator<tStringPair_0063C0F0> > tStringTable_0063C0F0;
+template std::_Hashtable_node<tStringPair_0063C0F0> *tStringTable_0063C0F0::_M_find(const cRZString &) const;
+// @place 0063C0F0 ?_M_find@?$hashtable@U?$pair@$$CBVcRZString@@UtStringEntry_0063C0F0@@@_STL@@VcRZString@@UtStringHash_0063C0F0@@U?$_Select1st@U?$pair@$$CBVcRZString@@UtStringEntry_0063C0F0@@@_STL@@@2@U?$equal_to@VcRZString@@@2@V?$allocator@U?$pair@$$CBVcRZString@@UtStringEntry_0063C0F0@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBVcRZString@@UtStringEntry_0063C0F0@@@_STL@@@2@ABVcRZString@@@Z
 // submitted: noratheexplora; model Claude Opus 5.6
