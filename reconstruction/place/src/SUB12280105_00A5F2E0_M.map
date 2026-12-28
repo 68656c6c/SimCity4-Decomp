@@ -1,0 +1,5 @@
+# COMDATs of src/icl/_unsorted/SUB12280105_00A5F2E0_M.cpp placed at their original addresses (tools/check.py)
+S remap_4 .data$00B20480
+L remap_4
+S tryEnds_4 .bss$00BB3B20
+L tryEnds_4

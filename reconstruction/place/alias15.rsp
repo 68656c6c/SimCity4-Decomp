@@ -1,3 +1,5 @@
+"/alternatename:?Dtor_00504D90@G211_S3_00504E70@@QAEXXZ=??1?$deque@UEC_00504D90@@V?$allocator@UEC_00504D90@@@_STL@@@_STL@@QAE@XZ"
+"/alternatename:?Dtor_00504E30@d26D005552F0@@QAEXXZ=??1G105_Ped_00504E30@@QAE@XZ"
 "/alternatename:?Dtor_00504EF0@d26D00532270@@QAEXXZ=?Shutdown@G269F_00504EF0@@QAEXXZ"
 "/alternatename:?Dtor_00504d90@G105_B_00504E30@@QAEXXZ=??1?$deque@UEC_00504D90@@V?$allocator@UEC_00504D90@@@_STL@@@_STL@@QAE@XZ"
 "/alternatename:?Dtor_00512780@d26D00512CD0@@QAEXXZ=??1X_00512780_00512780@@QAE@XZ"
@@ -743,6 +745,3 @@
 "/alternatename:?F00553300@@YGXHH@Z=?DoAnimationTick@G24Ta@@QAEXHH@Z"
 "/alternatename:?F005535D0@gthkS2@@QAEXXZ=?HandleExitState@TAuto@@QAE_NPAUTState@@@Z"
 "/alternatename:?F00554040@gthkS2@@QAEXXZ=?FUN_00554040_00554040@@YIPAUAcc55_00554040@@PAUMgr55_00554040@@HPAUOcc55_00554040@@HH@Z"
-"/alternatename:?F00554640@G20Traf@@QAEXXZ=?ClearLookahead@Auto_554@@QAEXXZ"
-"/alternatename:?F00557A20@gthkS2@@QAEXXZ=?FUN_00557a20@Train_00557A20@@QAEDXZ"
-"/alternatename:?F00559E70@gthkS2@@QAEXXZ=?Shutdown@cSC4Train_00559E70@@QAE_NXZ"

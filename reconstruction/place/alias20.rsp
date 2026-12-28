@@ -1,3 +1,4 @@
+"/alternatename:?FUN_007d2b50@PackRS_0064CC20@@QAEHHHHHHHHHHHHMHH@Z=?FUN_007d2b50@cSC4PackedRenderState_007D2B50@@QAEPAU1@DDDDDHDHHHHMHH@Z"
 "/alternatename:?FUN_007d2b50@RS712@@QAEHHHHHHHHHHHHMHH@Z=?FUN_007d2b50@cSC4PackedRenderState_007D2B50@@QAEPAU1@DDDDDHDHHHHMHH@Z"
 "/alternatename:?FUN_007d2b50@RS_005F73A0@@QAEXDDDDDHDHHHHMHH@Z=?FUN_007d2b50@cSC4PackedRenderState_007D2B50@@QAEPAU1@DDDDDHDHHHHMHH@Z"
 "/alternatename:?FUN_007d2d20@Ctx_005E0200@@QAEXXZ=?ResetModelViewTransform@G995l_DC_007D2D20@@QAEXXZ"
@@ -1138,5 +1139,3 @@
 "/alternatename:?FUN_009afcfe_0076F450@@YADHIHH@Z=?nsGZWinUtils_SetWindowVisible@@YA_NPAVcIGZWin@@I_N1@Z"
 "/alternatename:?FUN_009afcfe_00771660@@YADPAUWin2_00771660@@IHH@Z=?nsGZWinUtils_SetWindowVisible@@YA_NPAVcIGZWin@@I_N1@Z"
 "/alternatename:?FUN_009afcfe_0079E5A0@@YADPAUIW878_0079E5A0@@I_NH@Z=?nsGZWinUtils_SetWindowVisible@@YA_NPAVcIGZWin@@I_N1@Z"
-"/alternatename:?FUN_009afd4f_0079E5A0@@YADPAUIW878_0079E5A0@@I@Z=?nsGZWinUtils_GetWindowVisible@@YA_NPAVcIGZWin@@I@Z"
-"/alternatename:?FUN_009afd73@@YADPAUIWin@@IH@Z=?nsGZWinUtils_SetWindowEnabled@@YA_NPAVcIGZWin@@I_N@Z"

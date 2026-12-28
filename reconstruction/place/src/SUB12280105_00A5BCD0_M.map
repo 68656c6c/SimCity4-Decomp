@@ -1,0 +1,5 @@
+# COMDATs of src/icl/_unsorted/SUB12280105_00A5BCD0_M.cpp placed at their original addresses (tools/check.py)
+S distSq_153 .bss$00BB0098
+L distSq_153
+S _2il0floatpacket.3 .data1$00BBE9D8
+L _2il0floatpacket.3

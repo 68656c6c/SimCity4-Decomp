@@ -1,3 +1,5 @@
+"/alternatename:?AsBool@cRZVariant@@UAEAA_NXZ=?FUN_0060fb50@@YIHH@Z"
+"/alternatename:?AsBool@cRZVariant@@UBE_NXZ=?HasLocation@cSC4AdviceSubject@@UAE_NXZ"
 "/alternatename:?AsBuffer_00991DA0@cGfxScreenBuffer_00991DA0@@UAEPAVcGZBuffer_00991DA0@@XZ=?Base991970@GZWinPart@@QAEPAXXZ"
 "/alternatename:?AsChar@cRZVariant@@UAEAADXZ=?FUN_0060fb50@@YIHH@Z"
 "/alternatename:?AsChar@cRZVariant@@UBEDXZ=?HasLocation@cSC4AdviceSubject@@UAE_NXZ"
@@ -848,4 +850,3 @@
 "/alternatename:?BaseTick_00555B50@Veh_555_00555B50@@QAE_NHM@Z=?DoAnimationTick@cSC4Vehicle@@QAE_NHM@Z"
 "/alternatename:?BaseTick_00573340@g868h_W_00573340@@QAE_NM@Z=?DoStateTick@cSC4Automaton_00508AA0@@QAE_NM@Z"
 "/alternatename:?BaseWrite@SS@@QAE_NPAUOStrmI@@@Z=?Write@cSC4MySim_004251A0@@QAE_NAAVcIGZOStream_004251A0@@@Z"
-"/alternatename:?BaseWrite_00509D90@Base_509D90_00509D90@@QAE_NPAUOS_509D90_00509D90@@@Z=?Write@cSC4LotRecord@@QAE_NPAUcIGZOStream@@@Z"
