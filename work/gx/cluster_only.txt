@@ -23,3 +23,5 @@
 008AA1DF
 008AA716
 008AA8F0
+# 008698D0 (sound library): dec/sub12282035_008698D0_nm.cpp has the same code bytes, but cl 13.00.9466 calls __ftol2 where the original calls __ftol (009F17B4); not integrable with the flags allowed today
+008698D0
