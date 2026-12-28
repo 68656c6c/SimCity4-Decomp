@@ -81,6 +81,17 @@ if not exist %OBJ%\libsrc\stlport453.done (
   copy /y C:\SimCity4\ThirdParty\stlport453\*.obj %OBJ%\libsrc\ >nul || goto fail
   echo.>%OBJ%\libsrc\stlport453.done
 )
+rem  The STLport library in the original (0x9DD000-0x9EF000) was built with cl 13.00: the same sources from
+rem  that compiler (vc70_*.obj, tools/build_stlport.py) supply it, with the original's own copies of templates
+rem  there (tools/placeown.py). The cl 13.10 objects above supply the copies outside the library
+if not exist %OBJ%\libsrc\stlport453_vc70.done (
+  if not exist C:\SimCity4\ThirdParty\stlport453_vc70\vc70_locale_impl.obj (
+    echo error: buildroot\ThirdParty\stlport453_vc70 is missing: run ./sc4 setup
+    goto fail
+  )
+  copy /y C:\SimCity4\ThirdParty\stlport453_vc70\vc70_*.obj %OBJ%\libsrc\ >nul || goto fail
+  echo.>%OBJ%\libsrc\stlport453_vc70.done
+)
 if not exist %OBJ%\libsrc\scion.done (
   cl /nologo /c /O1 /GF /MT /W3 /I%SCION%\include /I%SCION%\framework\include /I%SCION%\gzresource\include ^
     /I%STLP%\stlport /DWIN32 /DNDEBUG /Fo%OBJ%\libsrc\ %SCION%\framework\src\*.cpp %SCION%\gzresource\src\*.cpp >nul || goto fail

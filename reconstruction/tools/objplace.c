@@ -25,6 +25,15 @@
  *                  makes <symbol> static (and the section an ordinary one),
  *                  for a placed COMDAT whose name the original also uses for
  *                  a different copy that library code calls.
+ *                  "P <section number> <new name>"  like the first form, and makes the
+ *                  section an ordinary one: a placed copy the linker may neither
+ *                  fold (/OPT:ICF) nor drop (/OPT:REF).
+ *                  "D <symbol> <new symbol>"  renames an external symbol, defined
+ *                  here or not (the original has several copies under one name).
+ *                  "E <symbol> <new symbol>"  makes any symbol an undefined
+ *                  external called <new symbol>: what it names is supplied by
+ *                  another object or the original bytes.
+ *                  (P, D, E: libraries the original compiled apart, tools/placeown.py)
  *                  "R <symbol>"  removes the section that defines <symbol>
  *                  and makes <symbol> undefined, so that another object's
  *                  definition (a placed library's) is used instead.
@@ -221,6 +230,47 @@ static int rename_undefined(const char *old, const char *nw)
 		g_newstr = (char *)realloc(g_newstr, g_newstr_len + len + 1);
 		memcpy(g_newstr + g_newstr_len, nw, len + 1);
 		g_newstr_len += len + 1;
+		return 1;
+	}
+	return 0;
+}
+
+/* "D" and "E" lines: call the symbol old nw; undef: also make it an undefined external */
+static int rename_symbol(const char *old, const char *nw, int undef)
+{
+	IMAGE_FILE_HEADER *fh = (IMAGE_FILE_HEADER *)g_obj;
+	IMAGE_SYMBOL *sym = (IMAGE_SYMBOL *)(g_obj + fh->PointerToSymbolTable);
+	DWORD strtab = fh->PointerToSymbolTable + fh->NumberOfSymbols * IMAGE_SIZEOF_SYMBOL;
+	DWORD old_len = *(DWORD *)(g_obj + strtab);
+	DWORD i, len = (DWORD)strlen(nw);
+	char shortname[9];
+
+	for (i = 0; i < fh->NumberOfSymbols; i += 1 + sym[i].NumberOfAuxSymbols) {
+		const char *n;
+		if (sym[i].N.Name.Short == 0) {
+			if (sym[i].N.Name.Long >= old_len)
+				continue;       /* renamed already */
+			n = (const char *)g_obj + strtab + sym[i].N.Name.Long;
+		} else {
+			memcpy(shortname, sym[i].N.ShortName, 8);
+			shortname[8] = 0;
+			n = shortname;
+		}
+		if (strcmp(n, old) != 0)
+			continue;
+		sym[i].N.Name.Short = 0;
+		sym[i].N.Name.Long = old_len + g_newstr_len;
+		g_newstr = (char *)realloc(g_newstr, g_newstr_len + len + 1);
+		memcpy(g_newstr + g_newstr_len, nw, len + 1);
+		g_newstr_len += len + 1;
+		if (undef) {
+			/* (a weak external's auxiliary record names its default: void now) */
+			if (sym[i].NumberOfAuxSymbols)
+				memset(&sym[i + 1], 0, sym[i].NumberOfAuxSymbols * IMAGE_SIZEOF_SYMBOL);
+			sym[i].SectionNumber = IMAGE_SYM_UNDEFINED;
+			sym[i].StorageClass = IMAGE_SYM_CLASS_EXTERNAL;
+			sym[i].Value = 0;
+		}
 		return 1;
 	}
 	return 0;
@@ -439,6 +489,14 @@ static int place(int argc, char **argv)
 				renamed++;
 				continue;
 			}
+			if (sscanf(line, "D %2047s %2047s", symname, name) == 2 ||
+			    sscanf(line, "E %2047s %2047s", symname, name) == 2) {
+				if (!rename_symbol(symname, name, line[0] == 'E')) {
+					fprintf(stderr, "objplace: %s: no symbol %s\n", argv[1], symname);
+					return 1;
+				}
+				continue;
+			}
 			if (sscanf(line, "N %2047s %2047s", symname, name) == 2) {
 				if (!rename_undefined(symname, name)) {
 					fprintf(stderr, "objplace: %s: no undefined symbol %s\n", argv[1], symname);
@@ -487,7 +545,7 @@ static int place(int argc, char **argv)
 				}
 				continue;
 			}
-			if (sscanf(line, "%d %2047s", &num, name) != 2)
+			if (sscanf(line, line[0] == 'P' ? "P %d %2047s" : "%d %2047s", &num, name) != 2)
 				continue;
 			if (num < 1 || num > fh->NumberOfSections) {
 				fprintf(stderr, "objplace: %s: no section %d\n", argv[1], num);
@@ -499,6 +557,8 @@ static int place(int argc, char **argv)
 				continue;
 			}
 			set_name(&secs[num - 1], name);
+			if (line[0] == 'P')
+				clear_comdat(num);
 			/* data the original keeps in .rdata, compiled as writable data
 			   (Intel C++ puts string literals in .data): read-only, else the
 			   linker makes it a section of its own */

@@ -112,7 +112,8 @@ asm); `[0xA80514]`-style calls are imports (`__declspec(dllimport)`,
   reservations); read before library externs.
 - `reconstruction/symbols_placeholder.txt`: address-0 placeholder externs.
 - `reconstruction/place/`: placement control: `libs/` (library placement ranges,
-  externs, defined.txt), `src/<Name>.map` (per-source placement map written by
+  externs, defined.txt, written by `tools/sync_place.sh`; the cl 13.00 STLport objects
+  `vc70_*` are placed by `tools/placeown.py`, map lines P, D, E), `src/<Name>.map` (per-source placement map written by
   check.py; consumed by objplace: S place, L localize, K clear-COMDAT,
   N rename, R drop+bind, U undefine), `exclude.txt` (wrong library matches),
   `hints.txt` (library roots), `gamecopies.txt` (names with separate /O2 game

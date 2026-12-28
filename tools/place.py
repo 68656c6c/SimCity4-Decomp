@@ -20,6 +20,11 @@ derives a placement that is safe to link:
 Objects from all libraries should be placed in one run, so that symbols one
 library defines are not also stood in for by absolute symbols for another.
 
+    -own <dir> <first VA> <end VA>   a library the original compiled apart (tools/placeown.py):
+                     placed after the others, and preferred to them where both have the bytes
+    -rec <dir>       the reconstruction folder (what sources supply and bind), needed by -own
+    -f <tsv>         known function starts (work/functions_all.tsv), needed by -own
+
 Writes into <outdir>:
   <obj>.map        section renames for tools/objplace.c
   ranges.txt       "VA SIZE kind # label" for every placed section
@@ -129,6 +134,7 @@ class Placer:
         self.reasons = {}
         self.renames = {}       # (obj index, symbol) -> alias bound to a second address
         self.banned = {}        # code sections found to call a mismatching copy
+        self.other = {}         # name -> VA of what -own libraries define
 
     def ename(self, key, sym):
         return self.renames.get((key[0], sym.name), sym.name)
@@ -359,7 +365,8 @@ class Placer:
                 for sym, target, typ in self.targets(key, va):
                     if self.placed_def(key, sym) is None and (not sym.defined or sym.external):
                         ext_va[(self.ename(key, sym), typ)].add(target)
-            defined = {}
+            defined = dict(self.other)
+            supplied = set(self.other.values())
             for key, va in self.va.items():
                 for s in self.key_sec(key).symbols:
                     if s.external:
@@ -383,7 +390,8 @@ class Placer:
                         pass    # (other references to it are dropped as placed elsewhere)
                     elif len(ext_va[(self.ename(key, sym), typ)]) > 1:
                         why = 'external %s has several addresses' % sym.name
-                    elif (self.ename(key, sym), coff.REL_DIR32 if typ == coff.REL_REL32 else coff.REL_REL32) in ext_va:
+                    elif (self.ename(key, sym), coff.REL_DIR32 if typ == coff.REL_REL32 else coff.REL_REL32) in ext_va \
+                            and target not in supplied:     # (tools/mkalias.py: a defined address serves both)
                         why = 'external %s used as both code and data' % sym.name
                     if why:
                         del self.va[key]
@@ -418,7 +426,7 @@ class Placer:
                 del self.va[k]
                 self.reasons.setdefault(k, 'not reachable from an external placed function')
         # externals of what remains (minus symbols another placed object defines)
-        defined = set()
+        defined = set(self.other)
         for key in self.va:
             defined.update(s.name for s in self.key_sec(key).symbols if s.external)
         for key, va in self.va.items():
@@ -465,10 +473,88 @@ class Placer:
         return renamed
 
 
+def placement(img, obj, sec, va):
+    """(kind, map line, ranges.txt entry) of a section placed at va."""
+    kind = sec.kind
+    if kind in ('rdata', 'data', 'bss'):
+        # the section the original has at va (Intel C++ puts string
+        # literals in .data where the original image has them in .rdata)
+        for n, sva, vsize, raw, rsize in img.secs:
+            if sva <= va < sva + vsize:
+                # (.data1: Intel C++ float-literal packets and zlib message tables)
+                kind = {'.rdata': 'rdata', '.data': 'data' if va < sva + rsize else 'bss', '.data1': 'data1'}.get(n, kind)
+    prefix = {'text': '.text', 'rdata': '.rdata', 'data': '.data', 'bss': '.bss', 'data1': '.data1'}[kind]
+    base = os.path.splitext(os.path.basename(obj.path))[0]
+    return kind, '%d %s$%08X  # %s\n' % (sec.index, prefix, va, sec.label()), \
+        (va, sec.size, kind, '%s %s:%s' % (os.path.basename(os.path.dirname(os.path.abspath(obj.path))), base, sec.label()))
+
+
+def obj_files(d):
+    return sorted(os.path.join(d, f) for f in os.listdir(d) if f.lower().endswith('.obj'))
+
+
+def place_own(img, placer, externs, own, rec, starts, exclude):
+    """Place the -own libraries and take what they supply away from the others."""
+    import placeown
+    out, before, bound = [], dict(placer.va), dict(externs)
+    sources = placeown.source_ranges(rec)
+    for path, lo, hi in own:
+        owners = placeown.bound_names(rec)
+        owners.update({n: va for n, (va, _k) in externs.items() if va})
+        owners.update(placer.other)
+        for key, va in placer.va.items():
+            owners.update({s.name: va + s.value for s in placer.key_sec(key).symbols if s.external})
+        o = placeown.OwnPlacer(img, [coff.Obj(p) for p in obj_files(path)], lo, hi, sources, owners, starts, exclude)
+        o.locate()
+        o.choose()
+        # (a section of the other libraries that reaches beyond what replaces it stays theirs;
+        # cl 13.00 pads its functions to 16 bytes, so its sections are often a little longer)
+        while True:
+            spans = placeown.Spans([(va, o.key_sec(k).size) for k, va in o.live.items()])
+            keep = []
+            for k, va in placer.va.items():
+                size = placer.key_sec(k).size
+                hit = spans.hit(va, size)
+                if hit and not hit[0] <= va <= va + size <= hit[0] + hit[1]:
+                    keep.append((va, size))
+            if not keep:
+                break
+            sources = sources + keep
+            o.taken = placeown.Spans(sources)
+            o.choose()
+        o.name()
+        spans = placeown.Spans([(va, o.key_sec(k).size) for k, va in o.live.items()])
+        for k, va in list(placer.va.items()):
+            if spans.hit(va, placer.key_sec(k).size):
+                del placer.va[k]
+                placer.reasons[k] = 'supplied by %s' % os.path.basename(path)
+        placer.other.update(o.defined)
+        out.append(o)
+    externs.clear()
+    placer.validate(externs)
+    placer.resolve_overlaps(externs)
+    defined = {s.name for k in placer.va for s in placer.key_sec(k).symbols if s.external}
+    for o in out:
+        for n, v in o.externs.items():
+            if n not in defined and n not in placer.other:
+                externs.setdefault(n, v)
+    # names the others no longer define or refer to (cl 13.00 mangles function templates
+    # differently) stay bound: sources may use them
+    for n, v in bound.items():
+        if n not in defined and n not in placer.other:
+            externs.setdefault(n, v)
+    for k, va in before.items():
+        if k not in placer.va:
+            for s in placer.key_sec(k).symbols:
+                if s.external and s.name not in defined and s.name not in placer.other:
+                    externs.setdefault(s.name, (va + s.value, 'F' if placer.key_sec(k).is_code else 'D'))
+    return out
+
+
 def main():
     img_path, outdir, tag = sys.argv[1:4]
     paths, exclude, args = [], set(), sys.argv[4:]
-    hints = {}
+    hints, own, rec, starts = {}, [], None, set()
     while args:  # objects, or directories of objects; -x <file> lists symbols never to place
         p = args.pop(0)
         if p == '-x':
@@ -479,8 +565,14 @@ def main():
                 w = l.split('#')[0].split()
                 if len(w) == 2:
                     hints[w[0]] = int(w[1], 16)
+        elif p == '-own':
+            own.append((args.pop(0), int(args.pop(0), 16), int(args.pop(0), 16)))
+        elif p == '-rec':
+            rec = args.pop(0)
+        elif p == '-f':
+            starts = {int(l.split('\t')[0], 16) for l in open(args.pop(0)) if re.match('[0-9A-Fa-f]{8}\t', l)}
         elif os.path.isdir(p):
-            paths.extend(sorted(os.path.join(p, f) for f in os.listdir(p) if f.lower().endswith('.obj')))
+            paths.extend(obj_files(p))
         else:
             paths.append(p)
     img = Image(img_path)
@@ -490,16 +582,17 @@ def main():
     externs = {}
     placer.validate(externs)
     placer.resolve_overlaps(externs)
+    owned = place_own(img, placer, externs, own, rec, starts, exclude) if own else []
 
     rejected = set()
 
     # The linker resolves every undefined external in an object's symbol table,
     # referenced or not. Ones that kept code does not use (e.g. __fltused, or
     # functions only removed code called) get a placeholder value.
-    defined = set()
+    defined = set(placer.other)
     for key in placer.va:
         defined.update(s.name for s in placer.key_sec(key).symbols if s.external)
-    unused = set()
+    unused = {'__pl_unused'} if owned else set()
     for obj in objs:
         for sym in obj.symbols.values():
             if sym.external and not sym.defined and sym.name not in externs and sym.name not in defined:
@@ -534,17 +627,9 @@ def main():
                 lines.append('%d -  # %s\n' % (sec.index, sec.label()))
                 continue
             placed += 1
-            kind = sec.kind
-            if kind in ('rdata', 'data', 'bss'):
-                # the section the original has at va (Intel C++ puts string
-                # literals in .data where the original image has them in .rdata)
-                for n, sva, vsize, raw, rsize in img.secs:
-                    if sva <= va < sva + vsize:
-                        # (.data1: Intel C++ float-literal packets and zlib message tables)
-                        kind = {'.rdata': 'rdata', '.data': 'data' if va < sva + rsize else 'bss', '.data1': 'data1'}.get(n, kind)
-            prefix = {'text': '.text', 'rdata': '.rdata', 'data': '.data', 'bss': '.bss', 'data1': '.data1'}[kind]
-            lines.append('%d %s$%08X  # %s\n' % (sec.index, prefix, va, sec.label()))
-            ranges.append((va, sec.size, kind,'%s %s:%s' % (os.path.basename(os.path.dirname(os.path.abspath(obj.path))), base, sec.label())))
+            kind, line, rng = placement(img, obj, sec, va)
+            lines.append(line)
+            ranges.append(rng)
             if sec.is_code:
                 ext = [s.name for s in sec.symbols if s.external]
                 if ext:
@@ -576,6 +661,29 @@ def main():
             with open(os.path.join(outdir, base + '.map'), 'w', newline='\n') as f:
                 f.write('# generated by tools/place.py\n')
                 f.writelines(lines)
+    for o in owned:
+        for oi, obj in enumerate(o.objs):
+            base, lines, placed, total = o.obj_name(oi), [], 0, 0
+            for sec in obj.sections:
+                if sec.is_meta or not sec.size:
+                    continue
+                total += 1
+                va = o.live.get((oi, sec.index))
+                if va is None:
+                    lines.append('%d -  # %s\n' % (sec.index, sec.label()))
+                    continue
+                placed += 1
+                kind, line, rng = placement(img, obj, sec, va)
+                lines.append('P ' + line)
+                ranges.append(rng)
+            report.append('%-24s ok %d/%d sections placed\n' % (base, placed, total))
+            for sec in obj.sections:
+                if (oi, sec.index) in o.reasons and (oi, sec.index) not in o.live:
+                    report.append('    %-40s %s\n' % (sec.label()[:40], o.reasons[(oi, sec.index)]))
+            if placed:
+                with open(os.path.join(outdir, base + '.map'), 'w', newline='\n') as f:
+                    f.write('# generated by tools/place.py\n')
+                    f.writelines(lines + o.map_lines(oi))
     # Same-named COMDATs from several objects are one section after linking, and
     # identical COMDATs at one address were folded by the original link
     # (/OPT:ICF); the build links with /OPT:ICF too, so both collapse again.
@@ -596,6 +704,8 @@ def main():
             for s in placer.key_sec(key).symbols:
                 if s.external:
                     f.write('%08X %s\n' % (va + s.value, s.name))
+        for n, va in sorted(placer.other.items(), key=lambda x: (x[1], x[0])):
+            f.write('%08X %s\n' % (va, n))
     with open(os.path.join(outdir, 'includes.txt'), 'w', newline='\n') as f:
         for name in sorted(includes):
             f.write('/INCLUDE:%s\n' % name)

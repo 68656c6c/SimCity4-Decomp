@@ -13,7 +13,7 @@
 25 .text$008B9990  # _funcinfo
 26 .rdata$00AC9298  # ??_C@_03CBKFDHDL@Lua?$AA@
 27 .rdata$00AC929C  # ??_C@_04GHJNJNPO@main?$AA@
-28 .rdata$00AC7020  # ??_C@_01GFHCPBMG@C?$AA@
+28 -  # ??_C@_01GFHCPBMG@C?$AA@
 29 .rdata$00AC735C  # ??_C@_04BKJOMPG@?$DN?$FLC?$FN?$AA@
 31 .text$008B9A00  # _travglobals
 33 .text$008B9A60  # _info_tailcall
@@ -51,3 +51,4 @@
 83 .text$008BA4F0  # _luaG_ordererror
 84 .rdata$00AC9368  # ??_C@_0BO@DNBGDDFP@attempt?5to?5compare?5?$CFs?5with?5?$CFs?$AA@
 85 .rdata$00AC9388  # ??_C@_0CB@DEJMKNMB@attempt?5to?5compare?5two?5?$CFs?5values@
+U ??_C@_01GFHCPBMG@C?$AA@

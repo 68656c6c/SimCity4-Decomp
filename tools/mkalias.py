@@ -12,7 +12,8 @@ decompiled source or the library placement defines under another name (a
 stand-in declaration, a folded copy) resolves to that definition. Writes:
   place/alias.rsp          /alternatename:<name>=_sub_<VA>, one per line (link)
   place/alias_reserve.txt  "00000000 X <name>" lines, read by mksyms first,
-                           so those names get no absolute symbol
+                           so those names get no absolute symbol (also names
+                           symbols.txt binds that the library placement now defines)
 Names that decompiled sources or the library placement define themselves are
 left alone (they never reach the absolute symbols anyway).
 """
@@ -29,6 +30,7 @@ for fname in os.listdir(tdir):
             chunks.add(int(m.group(1), 16))
 
 reserved = set()
+libnames = set()
 for line in open(os.path.join(ep1, 'symbols_src.txt')):
     w = line.split()
     if len(w) > 2 and not w[0].startswith('#'):
@@ -37,6 +39,7 @@ for line in open(os.path.join(ep1, 'place', 'libs', 'defined.txt')):
     w = line.split()
     if len(w) > 1:
         reserved.add(w[1])
+        libnames.add(w[1])
 
 # code that sources and the library placement define, by address (not the
 # copies a source keeps local, "L" in its map: no other object can name them)
@@ -56,6 +59,7 @@ for line in open(os.path.join(ep1, 'place', 'libs', 'defined.txt')):
         defs.setdefault(int(w[0], 16), w[1])
 
 alias = {}
+bound = set()          # library names with an absolute binding from before the library supplied them
 for path in ('symbols.txt', os.path.join('place', 'libs', 'externs.txt'), 'symbols_placeholder.txt'):
     full = os.path.join(ep1, path)
     if not os.path.exists(full):
@@ -68,6 +72,9 @@ for path in ('symbols.txt', os.path.join('place', 'libs', 'externs.txt'), 'symbo
         # (vector deleting destructors are weak externals defaulting to
         # ??_G in every object that emits a vtable: only an absolute symbol
         # overrides that, an alternate name would lose to it)
+        if w[2] in libnames:
+            bound.add(w[2])
+            continue
         if w[2].startswith('??_E'):
             continue
         if w[2] in reserved or w[2] in alias:
@@ -107,6 +114,6 @@ if os.path.exists(os.path.join(ep1, 'place', 'alias.rsp')):
     os.remove(os.path.join(ep1, 'place', 'alias.rsp'))
 with open(os.path.join(ep1, 'place', 'alias_reserve.txt'), 'w', newline='\r\n') as f:
     f.write('# names aliased to the code at their address (place/alias.rsp, tools/mkalias.py)\n')
-    for name in sorted(alias):
+    for name in sorted(set(alias) | bound):
         f.write('00000000 X %s\n' % name)
 print('%d names aliased (%d to scaffold chunks)' % (len(alias), sum(1 for t in alias.values() if t.startswith('_sub_'))))

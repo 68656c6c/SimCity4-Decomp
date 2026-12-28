@@ -1,6 +1,6 @@
-"""Build the two STLport artifacts the project links, in the build container.
+"""Build the three STLport artifacts the project links, in the build container.
 
-    python tools/build_stlport.py [--check] [--only 453|460]
+    python tools/build_stlport.py [--check] [--only 453|453_vc70|460]
 
   buildroot/ThirdParty/STLport-4.6.0/lib/stlport_vc7_static.lib
       STLport 4.6.0's stock static release library: `nmake /f vc7.mak release_static`
@@ -12,12 +12,16 @@
       /D_STLP_NO_FORCE_INSTANTIATE /FI vc_warning_disable.h /D_MBCS /MT) plus /Gy, through a
       small config overlay: _STLP_USE_STATIC_LIB, _STLP_NO_EXTENSIONS, and the cl 7.1 fix in
       config/stl_msvc.h (4.5.x only knows MSVC up to 1300).
+  buildroot/ThirdParty/stlport453_vc70/vc70_*.obj
+      the same sources and options with Visual C++ .NET 2002 (cl 13.00.9466, ThirdParty/VC70):
+      the compiler the original's STLport library (0x9DD000-0x9EF000) was built with. These
+      supply the library; the cl 13.10 objects only supply copies of its templates elsewhere.
 
 The 4.5.3 build runs in a scratch copy under buildroot/try/; the 4.6.0 library is built in
 place (only its untracked lib/ folder is written), because cl records each object's output
 path and the shipped objects were built there. Sources are never modified. Without --check the results are installed in place; with --check they are only
 compared with what is installed (COFF and archive timestamps ignored, everything else
-byte for byte) and nothing is written. `./sc4 setup` runs this when either artifact is
+byte for byte) and nothing is written. `./sc4 setup` runs this for each artifact that is
 missing.
 """
 import os
@@ -33,6 +37,11 @@ ROOT, BR = layout.ROOT, layout.BUILDROOT
 TP = os.path.join(BR, 'ThirdParty')
 TRY = os.path.join(BR, 'try')
 VSVARS = r'call "C:\Program Files\Microsoft Visual Studio .NET 2003\Common7\Tools\vsvars32.bat" >nul'
+VC70 = r'C:\SimCity4\ThirdParty\VC70'
+# (cl also needs Common7\IDE: mspdb70.dll, msvcr70.dll; as build.bat's :vc70src)
+VC70_ENV = [r'set PATH=%s\Vc7\bin;%s\Common7\IDE;%%PATH%%' % (VC70, VC70),
+            r'set INCLUDE=%s\Vc7\include;%s\Vc7\PlatformSDK\include' % (VC70, VC70),
+            r'set LIB=%s\Vc7\lib;%s\Vc7\PlatformSDK\lib' % (VC70, VC70)]
 CFLAGS_453 = ('/nologo /c /W3 /GR /GX /DWIN32 /D_WINDOWS /D_STLP_NO_FORCE_INSTANTIATE '
               '/FI vc_warning_disable.h /D_MBCS /MT /O2 /DNDEBUG /Gy')
 
@@ -191,34 +200,41 @@ def overlay_453(S, O):
     put('config/stl_msvc.h', t)
 
 
-def build_453(check):
+def build_453_vc70(check):
+    if not os.path.exists(os.path.join(TP, 'VC70', 'Vc7', 'bin', 'cl.exe')):
+        return False, 'STLport 4.5.3 (cl 13.00): buildroot/ThirdParty/VC70 is missing: run ./sc4 setup'
+    return build_453(check, '_vc70', VC70_ENV, 'vc70_')
+
+
+def build_453(check, suffix='', env=(), prefix=''):
+    name = 'STLport 4.5.3' + (' (cl 13.00)' if suffix else '')
     S = os.path.join(TP, 'STLport-4.5.3')
-    work = os.path.join(TRY, 'stl453_build')
+    work = os.path.join(TRY, 'stl453_build' + suffix)
     fresh_copy(S, work, ['src', 'stlport'])
     overlay_453(S, os.path.join(work, 'ovl'))
     # objects go to the folder the shipped set was compiled into: cl records the object's path in
     # .debug$S, so the same path makes the objects identical byte for byte (timestamps aside)
-    out = os.path.join(TRY, 'stl1_4.5.3_o2')
+    out = os.path.join(TRY, 'stl1_4.5.3_o2' + suffix)
     if os.path.exists(out):
         shutil.rmtree(out)
     os.makedirs(out)
     stems = sorted(f[:-4] for f in os.listdir(os.path.join(S, 'src')) if f.endswith('.cpp'))
-    W = r'C:\SimCity4\try\stl453_build'
-    lines = [r'cd /d %s\src' % W]
-    O = W.replace('stl453_build', 'stl1_4.5.3_o2')
+    W = r'C:\SimCity4\try\stl453_build' + suffix
+    lines = list(env) + [r'cd /d %s\src' % W]
+    O = r'C:\SimCity4\try\stl1_4.5.3_o2' + suffix
     lines += [r'cl %s /I %s\ovl /I %s\stlport /Fo%s\%s.obj %s.cpp >%s\%s.log 2>&1 || echo FAIL %s'
-              % (CFLAGS_453, W, W, O, b, b, O, b, b) for b in stems]
-    rc, log = in_container('job_stl453.bat', lines)
+              % (CFLAGS_453, W, W, O, prefix + b, b, O, b, b) for b in stems]
+    rc, log = in_container('job_stl453%s.bat' % suffix, lines)
     built = {f: open(os.path.join(out, f), 'rb').read() for f in os.listdir(out) if f.endswith('.obj')}
     if len(built) != len(stems):
-        return False, 'STLport 4.5.3: %d of %d objects built\n%s' % (len(built), len(stems), log[-1500:])
-    dst = os.path.join(TP, 'stlport453')
+        return False, '%s: %d of %d objects built\n%s' % (name, len(built), len(stems), log[-1500:])
+    dst = os.path.join(TP, 'stlport453' + suffix)
     if check:
         if not os.path.isdir(dst):
             return False, 'nothing installed to compare with (%s)' % dst
         have = {f: open(os.path.join(dst, f), 'rb').read() for f in os.listdir(dst) if f.endswith('.obj')}
         ok, rep = same_objects(have, built)
-        return ok, 'STLport 4.5.3 objects vs installed: ' + rep
+        return ok, name + ' objects vs installed: ' + rep
     os.makedirs(dst, exist_ok=True)
     for f, data in built.items():
         open(os.path.join(dst, f), 'wb').write(data)
@@ -230,7 +246,7 @@ def main():
     check = '--check' in a
     only = a[a.index('--only') + 1] if '--only' in a else None
     ok_all = True
-    for name, fn in (('460', build_460), ('453', build_453)):
+    for name, fn in (('460', build_460), ('453', build_453), ('453_vc70', build_453_vc70)):
         if only and only != name:
             continue
         ok, msg = fn(check)

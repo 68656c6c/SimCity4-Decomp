@@ -28,7 +28,7 @@
 47 .text$008CD460  # _LoadHeader
 48 .rdata$00ACBD84  # ??_C@_0BM@HNBDABI@unknown?5number?5format?5in?5?$CFs?$AA@
 49 .rdata$00AB2F04  # ??_C@_06EBGNBFIA@number?$AA@
-50 .rdata$00AC7020  # ??_C@_01GFHCPBMG@C?$AA@
+50 -  # ??_C@_01GFHCPBMG@C?$AA@
 51 .rdata$00AC7024  # ??_C@_01HMGJMAIH@B?$AA@
 52 .rdata$00AC7028  # ??_C@_01FHEEJDEE@A?$AA@
 53 .rdata$00ACBDA0  # ??_C@_02MBMDLBEE@OP?$AA@
@@ -40,3 +40,4 @@
 60 -  # _LoadChunk
 62 .text$008CD610  # _luaU_undump
 63 .rdata$00ACBE2C  # ??_C@_0O@CNJIDMJE@binary?5string?$AA@
+U ??_C@_01GFHCPBMG@C?$AA@

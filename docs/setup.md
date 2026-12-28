@@ -100,7 +100,10 @@ line when you report it.
 the game installed). STLport is built, not carried:
 `tools/build_stlport.py` (run by `./sc4 setup`) builds STLport 4.6.0's static
 library with its stock `vc7.mak` and the 32 STLport 4.5.3 library objects
-from `buildroot/ThirdParty/STLport-4.5.3`; `--check` compares a fresh build
+from `buildroot/ThirdParty/STLport-4.5.3` twice: with Visual C++ .NET 2002 (cl 13.00,
+`buildroot/ThirdParty/stlport453_vc70`), the compiler the original's library at
+0x9DD000-0x9EF000 was built with, and with cl 13.10 (`stlport453`), which supplies the
+copies of its templates outside that range; `--check` compares a fresh build
 with the installed one (code, data, relocations and symbols; debug records
 such as the compiler's install path are ignored). Add `--caches` to also carry the slow-to-rebuild
 analysis caches under `work` (fndb scan, similarity, types, facts).
@@ -149,9 +152,20 @@ When a toolchain zip was added (Visual C++ .NET 2002, 28 Dec 2026), a clone made
 
     git pull
     git submodule update --init --recursive   # ./sc4 also does this at every start
-    ./sc4 setup                               # unpacks what is missing; the Docker image stays as it is
+    ./sc4 setup                               # unpacks and builds what is missing; the Docker image stays as it is
 
-`./sc4 doctor` then shows `buildroot/ThirdParty/VC70` as ok.
+`./sc4 doctor` then shows `buildroot/ThirdParty/VC70` and `buildroot/ThirdParty/stlport453_vc70`
+(the STLport library objects built with it) as ok.
+
+## Library placement (integrator)
+
+`sh tools/sync_place.sh` places the library objects of the last build again (needed after a
+change to `place/exclude.txt`, `place/hints.txt` or the library objects). `tools/place.py`
+gives one address to each name; the STLport library was compiled apart from the rest, and the
+original holds several copies of some templates under one name, so `tools/placeown.py`
+places its cl 13.00 objects in a second pass, one object at a time: a copy whose name is
+taken by another address is called `<name>__pl<VA>` in the definition and in the library's
+references to it (`P`, `D` and `E` lines in `place/libs/vc70_*.map`, see `objplace.c`).
 
 ## Check one decompiled file
 
