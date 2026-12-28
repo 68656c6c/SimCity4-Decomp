@@ -1015,6 +1015,10 @@ def cmd_asm(a):
 LINE = re.compile(r'(MATCH|DIFF|TAKEN|SHORT|WRONG|DUPLICATE|UNPLACED|EXTRA)\s+([0-9A-F]{8})\s+(\d+)\s+diffs\s+(\d+)\s+(\S+)')
 
 
+def vc70_ready():
+    return os.path.isfile(os.path.join(ROOT, 'buildroot', 'ThirdParty', 'VC70', 'Vc7', 'bin', 'cl.exe'))
+
+
 def grade(path):
     """Compile `path` in the container and grade each function: list of dicts."""
     import fndb as F
@@ -1023,6 +1027,9 @@ def grade(path):
     why = flagcheck.problem(path) if os.path.exists(path) else None
     if why:     # tools/dec.sh refuses it too; say why instead of "no output from the checker"
         return [], ['error: refused %s: %s' % (path, why)], ''
+    import layout
+    if os.path.exists(path) and layout.set_for_file(path) == 'vc70' and not vc70_ready():
+        return [], ['error: buildroot/ThirdParty/VC70 (Visual C++ .NET 2002) is missing: run ./sc4 setup'], ''
     p = run([PY, os.path.join(TOOLS, 'var.py'), 'status', path])
     text = p.stdout + p.stderr
     res = []
@@ -1573,6 +1580,9 @@ def checks():
         'WARNING (not blocking): ' + '; '.join(zp)[:300] + ' -> git submodule update --init --recursive', required=False)
     add('buildroot/ThirdParty/VC6 (Visual C++ 6 for the Miles code)',
         os.path.exists(os.path.join(ROOT, 'buildroot', 'ThirdParty', 'VC6')), './sc4 setup unpacks vc6.zip')
+    add('buildroot/ThirdParty/VC70 (Visual C++ .NET 2002 for part of the sound code)',
+        vc70_ready(),
+        './sc4 setup unpacks vs2002_vc70.zip')
     for p, what in [('buildroot/ThirdParty/stlport453', 'STLport 4.5.3 objects'),
                     ('buildroot/ThirdParty/STLport-4.6.0/lib/stlport_vc7_static.lib', 'STLport 4.6.0 static library')]:
         add('%s (%s)' % (p, what), os.path.exists(os.path.join(ROOT, p)),
@@ -1750,7 +1760,7 @@ ZIP_DIRS = ['prereq/buildenv']
 
 
 def toolchain_zip(name):
-    """Path of a prepared toolchain zip (icl60_ia32.zip, vs2003_vc71.zip, vc6.zip) or None."""
+    """Path of a prepared toolchain zip (icl60_ia32.zip, vs2003_vc71.zip, vc6.zip, vs2002_vc70.zip) or None."""
     for d in ZIP_DIRS:
         p = os.path.join(ROOT, d, name)
         if os.path.isfile(p):
@@ -1847,18 +1857,61 @@ TOOLCHAIN = [
     ('icl60_ia32.zip', 'Intel C++ 6.0, in the prerequisites submodule'),
     ('vs2003_vc71.zip', 'VS .NET 2003 C++, in the prerequisites submodule'),
     ('vc6.zip', 'Visual C++ 6, in the prerequisites submodule'),
+    ('vs2002_vc70.zip', 'Visual C++ .NET 2002, in the prerequisites submodule'),
 ]
 
 
-def unpack_vc6():
-    dst = os.path.join(ROOT, 'buildroot', 'ThirdParty')
-    z = toolchain_zip('vc6.zip')
-    if os.path.isdir(os.path.join(dst, 'VC6')) or not z:
-        return
+# compilers the container runs from the mounted buildroot/ThirdParty (not part of the image)
+MOUNTED_COMPILERS = [('vc6.zip', 'VC6'), ('vs2002_vc70.zip', 'VC70')]
+
+
+def unpack_compiler(name, folder):
+    """Unpack prereq/buildenv/<name> as buildroot/ThirdParty/<folder>, without the zip's single top
+    folder. It is extracted under a temporary name and renamed when complete, so an interrupted run
+    is not taken for a finished one. Returns True when the folder is there."""
+    third = os.path.join(ROOT, 'buildroot', 'ThirdParty')
+    dst = os.path.join(third, folder)
+    if os.path.isdir(dst):
+        return True
+    z = toolchain_zip(name)
+    if not z:
+        print('%s/%s is missing, so buildroot/ThirdParty/%s was not unpacked: run '
+              'git submodule update --init --recursive, then ./sc4 setup' % (ZIP_DIRS[0], name, folder))
+        return False
+    import time
     import zipfile
-    print('unpacking %s into buildroot/ThirdParty/VC6 ...' % os.path.relpath(z, ROOT).replace(os.sep, '/'))
-    with zipfile.ZipFile(z) as f:
-        f.extractall(dst)
+    print('unpacking %s into buildroot/ThirdParty/%s ...' % (os.path.relpath(z, ROOT).replace(os.sep, '/'), folder))
+    tmp = dst + '.unpacking'
+    try:
+        if os.path.isdir(tmp):
+            shutil.rmtree(tmp)
+        with zipfile.ZipFile(z) as f:
+            infos = f.infolist()
+            tops = {i.filename.split('/', 1)[0] for i in infos}
+            if len(tops) != 1:
+                raise ValueError('expected one top folder, found %s' % sorted(tops)[:5])
+            for i in infos:
+                i.filename = i.filename.split('/', 1)[1] if '/' in i.filename else ''
+                if i.filename:
+                    f.extract(i, tmp)
+        for attempt in range(5):
+            try:
+                os.rename(tmp, dst)
+                break
+            except PermissionError:     # (a virus scanner can still hold a new file open)
+                if attempt == 4:
+                    raise
+                time.sleep(2)
+    except (OSError, ValueError, zipfile.BadZipFile) as e:
+        shutil.rmtree(tmp, ignore_errors=True)
+        print('unpacking %s failed: %s' % (name, e))
+        return False
+    return True
+
+
+def unpack_compilers():
+    for name, folder in MOUNTED_COMPILERS:
+        unpack_compiler(name, folder)
 
 
 # ----------------------------------------------------------------- docker
@@ -1945,7 +1998,7 @@ def cmd_setup(a):
     derive_from_game(a)
     offer_docker()
     warn_zips()
-    unpack_vc6()
+    unpack_compilers()
     c = {x['check'].split(' (')[0]: x['ok'] for x in checks()}
     if c.get('docker') and not c.get('build image icl-vs2003:latest') and \
             toolchain_zip('vs2003_vc71.zip') and toolchain_zip('icl60_ia32.zip'):
