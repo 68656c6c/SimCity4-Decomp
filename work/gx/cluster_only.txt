@@ -10,3 +10,10 @@
 00827130
 008271C0
 00827260
+# file-static helpers of 0089CD4B (not matching): dec/sub12280903_0089CBC4_nm.cpp matches them only with that caller in the same file
+0089CBC4
+0089CCD0
+# file-static helper of 008A1834 (not matching): dec/sub12280903_008A0F8F_nm.cpp matches it only with a caller in the same file
+008A0F8F
+# file-static helper of 008A9DD3 and 008AA8F0 (not matching): dec/sub12280903_008A9A8B_nm.cpp matches it only with a caller in the same file
+008A9A8B

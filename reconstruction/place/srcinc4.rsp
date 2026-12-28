@@ -1,3 +1,4 @@
+/INCLUDE:??_C@_0CF@GJCHEOKH@TRACK?5ERROR?3?5kTrackCmdGetVar?5lMa@
 /INCLUDE:??_C@_0CF@JGMNEPJ@Attempt?5to?5choose?5from?5empty?5hit@
 /INCLUDE:??_C@_0CF@JNBFAJFF@Attempt?5to?5play?5note?5with?5no?5cha@
 /INCLUDE:??_C@_0CF@KHKOEJGL@Set?5Prop?5Rotation?4?4?4?5?$CIPageUp?1Pag@
@@ -146,6 +147,7 @@
 /INCLUDE:??_C@_0DC@CKNDHMOF@Would?5you?5like?5to?5write?5out?5the?5@
 /INCLUDE:??_C@_0DC@DJANJCKJ@need?5at?5least?5?9name?5for?5an?5anony@
 /INCLUDE:??_C@_0DC@HKEMMHBO@argument?5out?5of?5range?3?5expecting@
+/INCLUDE:??_C@_0DC@JGDOMGIB@Destruction?5of?5the?5main?5Lua?5thre@
 /INCLUDE:??_C@_0DC@NJPOJIKF@argument?5out?5of?5range?3?5expecting@
 /INCLUDE:??_C@_0DC@ODJFECKL@Could?5not?5set?5register?5at?5kTrack@
 /INCLUDE:??_C@_0DD@BKKKGFPP@Cursor?5?5?5?5?5?5?5?5?5?5?5?5?5?5?5current?3?5?$CF3@
@@ -190,6 +192,7 @@
 /INCLUDE:??_C@_0DK@JHAHDGFJ@Region?5bitmap?5size?5is?5incorrect?5@
 /INCLUDE:??_C@_0DK@MIHFAJCM@?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld@
 /INCLUDE:??_C@_0DL@BLKAMCLL@warning?3?3?5AC?5value?5out?5of?5range?5@
+/INCLUDE:??_C@_0DL@ECDGOAOJ@Lua?5thread?5?$CFd?5can?5only?5be?5killed@
 /INCLUDE:??_C@_0DL@KJEEMOEI@Could?5not?5create?5a?5attractor?5lis@
 /INCLUDE:??_C@_0DL@MDEGHLG@Attempt?5to?5set?5target?5to?5object?5@
 /INCLUDE:??_C@_0DL@NJJBDMIJ@EAGL64?5metal?5bin?5attachment?5for?5@
@@ -1911,7 +1914,3 @@
 /INCLUDE:?PutWFloat_009E61A0@@YA?AUWOStreambufIter_009E6230@@U1@AAUIosBase_009E6230@@G_J@Z
 /INCLUDE:?PutWFloat_009E6530@@YA?AUWOStreambufIter_009E6230@@U1@AAUIosBase_009E6230@@G_J@Z
 /INCLUDE:?QueryInterface@cABA06EF4Impl@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClass206077D2@@W3AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClass206077D2@@W7AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClass206077D2@@WBA@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClass206077D2@@WBE@AE_NIPAPAX@Z

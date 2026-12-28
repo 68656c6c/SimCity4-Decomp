@@ -1,3 +1,7 @@
+"/alternatename:??0cSC4FloraOccupant_006B1EA0@@QAE@XZ=??0G1271_F472@@QAE@XZ"
+"/alternatename:??0cSC4Framework@@QAE@XZ=@FUN_00472e10@4"
+"/alternatename:??0cSC4FundingInfo_0077BC90@@QAE@XZ=??0Q_00414210@@QAE@XZ"
+"/alternatename:??0cSC4GamePreferencesWinProc_007AFAA0@@QAE@XZ=?m@V_0076AB30@@QAEHXZ"
 "/alternatename:??0cSC4GamePreferencesWinProc_007F1C10@@QAE@XZ=?m@V_0076AB30@@QAEHXZ"
 "/alternatename:??0cSC4ImageHolder_0076D3D0@@QAE@IIIHH@Z=??0gm1277_SLB60b@@QAE@HHHHD@Z"
 "/alternatename:??0cSC4LandfillOccupant_006BC760@@QAE@HH@Z=?Ctor@LO4_00477270@@QAEPAU1@HH@Z"
@@ -887,4 +891,3 @@
 "/alternatename:??1?$vector@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@V?$allocator@V?$cRZAutoRefCount@UcISC4Occupant_004691F0@@@@@_STL@@@_STL@@QAE@XZ=?M@C_006C6E90@@QAEXXZ"
 "/alternatename:??1?$vector@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@_STL@@QAE@XZ=?M@C_006C6E90@@QAEXXZ"
 "/alternatename:??1?$vector@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistResource2@@@@@_STL@@@_STL@@QAE@XZ=??1?$vector@V?$cSndRef@VcIPropMap@@@@V?$allocator@V?$cSndRef@VcIPropMap@@@@@_STL@@@_STL@@QAE@XZ"
-"/alternatename:??1?$vector@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSerializableReferent@@@@@_STL@@@_STL@@QAE@XZ=??1?$vector@V?$cSndRef@VcIPropMap@@@@V?$allocator@V?$cSndRef@VcIPropMap@@@@@_STL@@@_STL@@QAE@XZ"

@@ -1,3 +1,7 @@
+/INCLUDE:?QueryInterface@cClass206077D2@@W3AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClass206077D2@@W7AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClass206077D2@@WBA@AE_NIPAPAX@Z
+/INCLUDE:?QueryInterface@cClass206077D2@@WBE@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClass206077D2@@WM@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClass2B2E@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClass2B2E@@W7AE_NIPAPAX@Z
@@ -764,5 +768,3 @@
 /INCLUDE:?_M_insert_aux@?$deque@PAUBOcc_6CCE30_006CCE30@@V?$allocator@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@IAEXU?$_Deque_iterator@PAUBOcc_6CCE30_006CCE30@@U?$_Nonconst_traits@PAUBOcc_6CCE30_006CCE30@@@_STL@@@2@IABQAUBOcc_6CCE30_006CCE30@@@Z
 /INCLUDE:?_M_insert_aux@?$vector@_NV?$allocator@_N@_STL@@@_STL@@IAEXU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@2@_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@GU?$A1316_00614D00_00614D00@G@@@_STL@@IAEXPAGABGABU__true_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@IU?$A1325_006151B0_006151B0@I@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
-/INCLUDE:?_M_insert_overflow@?$vector@IU?$gm1276_A_5F2F50@I@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z

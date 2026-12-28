@@ -200,9 +200,6 @@ static float GetLowestCorner(cISTETerrain *terrain, int x, int z)
 }
 #pragma code_seg()
 
-// The bodies of 0062ECD0, 0062FED0 and 00630570 are near drafts (not byte-verified). They stand here because
-// cl must see that no callee keeps the addresses of firstRow, lastRow and piece (all in one file originally).
-#pragma code_seg()
 
 #pragma code_seg(".text$0062F760")
 int cSC4NetworkTool::PickPiece(int &first, int &last, bool useSetA, float slope, int step)
@@ -406,3 +403,48 @@ bool cSC4NetworkTool::FindBridgeExtent(int &firstRow, int &lastRow, float &water
 // submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSC4NetworkTool/SUB12220616_0062F760_MU.cpp
 // merge-vas: 0062FDB0 0062FED0 0062E630
+
+#pragma code_seg(".text$00630570")
+bool cSC4NetworkTool::FindBridge(int row, int &firstRow, int &lastRow, int &piece, float &height, int networkType)
+{
+	firstRow = row - 1;
+	if (firstRow < 0 || mSegments[firstRow].field_0x08 || !IsStraightRow(firstRow, networkType))
+		return false;
+	lastRow = row + 1;
+	if (lastRow >= mRowCount - 1)
+		return false;
+	do
+	{
+		if (mSegments[lastRow].field_0x08
+			|| !IsAreaFree(mOccupantManager, mBlockingNetworks, mCells[mSegments[lastRow].first].x, mCells[mSegments[lastRow].first].z,
+				mCells[mSegments[lastRow].last].x, mCells[mSegments[lastRow].last].z)
+			|| !IsStraightRow(lastRow, networkType))
+			return false;
+		bool underWater = false;
+		for (uint32_t cell = mSegments[lastRow].first; cell <= mSegments[lastRow].last; ++cell)
+		{
+			if (mTerrain->CellHasWater(mCells[cell].x, mCells[cell].z))
+			{
+				underWater = true;
+				break;
+			}
+		}
+		if (underWater)
+		{
+			++lastRow;
+		}
+		else
+		{
+			if (lastRow >= mLastUsableRow)
+				return false;
+			float waterDepth;
+			FindBridgeExtent(firstRow, lastRow, waterDepth, height, networkType);
+			piece = PickPiece(firstRow, lastRow, true, waterDepth, networkType);
+			if (piece < 0)
+				return false;
+			return true;
+		}
+	} while (lastRow < mRowCount - 1);
+	return false;
+}
+#pragma code_seg()
