@@ -60,7 +60,6 @@
 /INCLUDE:?insert_unique_noresize@?$hashtable@UPt5260@@U1@UPtHash5260@@U?$_Identity@UPt5260@@@_STL@@U?$equal_to@UPt5260@@@4@V?$allocator@UPt5260@@@4@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@UPt5260@@U?$_Nonconst_traits@UPt5260@@@_STL@@U1@UPtHash5260@@U?$_Identity@UPt5260@@@3@U?$equal_to@UPt5260@@@3@V?$allocator@UPt5260@@@3@@_STL@@_N@2@ABUPt5260@@@Z
 /INCLUDE:?kEditFlags@@3QBUFlagEntry@@B
 /INCLUDE:?kGetProcAddressScope@@3QBIB
-/INCLUDE:?kLoadLibraryScope@@3QBIB
 /INCLUDE:?kLoadLibraryWScope@@3QBIB
 /INCLUDE:?kMinPadP@@3HB
 /INCLUDE:?m00407990@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ

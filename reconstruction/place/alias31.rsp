@@ -1,3 +1,6 @@
+"/alternatename:?PackRGB555_0090B49C@@YAIEEE@Z=?PackRGB555@@YAIEEE@Z"
+"/alternatename:?PackRGB565_0090B49C@@YAIEEE@Z=?PackRGB565@@YAIEEE@Z"
+"/alternatename:?PackRenderState@cPackedRS_005633C0@@QAEXHHHHHHHHHHHHHH@Z=?FUN_007d2b50@cSC4PackedRenderState_007D2B50@@QAEPAU1@DDDDDHDHHHHMHH@Z"
 "/alternatename:?Pack_007D2B50@G205_PRS_005B2260@@QAEX_N0000H0HHHHMHH@Z=?FUN_007d2b50@cSC4PackedRenderState_007D2B50@@QAEPAU1@DDDDDHDHHHHMHH@Z"
 "/alternatename:?Pack_007D2B50@G80Pk_00542EE0@@QAEX_N0000H0HHHHHHH@Z=?FUN_007d2b50@cSC4PackedRenderState_007D2B50@@QAEPAU1@DDDDDHDHHHHMHH@Z"
 "/alternatename:?Pack_008F9E2B@cJar_008F9E2B@@QAE_NPBXPAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z=?F7752@@YG_NABUsStr30@@PAU1@@Z"
@@ -860,6 +863,3 @@
 "/alternatename:?QueryInterface@cGZWWWSystem_008F9BED@@W7AE_NIPAPAX@Z=?m008F687D@?$tkD8@$0A@@@W7AEXXZ"
 "/alternatename:?QueryInterface@cGZWWWSystem_008F9BED@@WM@AE_NIPAPAX@Z=?m008F687D@?$tkDC@$0A@@@WM@AEXXZ"
 "/alternatename:?QueryInterface@cGZWin@@UAE_NIPAPAX@Z=?QI99B774@Q@@QAE_NIPAPAX@Z"
-"/alternatename:?QueryInterface@cGZWin@@UAE_NIPAPAX@Z$F=?QI99B774@Q@@QAE_NIPAPAX@Z"
-"/alternatename:?QueryInterface@cGZWinCombo@@UAE_NIPAPAX@Z=?QueryInterface@cGZWinE@@UAE_NIPAPAX@Z"
-"/alternatename:?QueryInterface@cGZWinF2@@UAE_NIPAPAX@Z=?QueryInterface@cGZWinF@@UAE_NIPAPAX@Z"
