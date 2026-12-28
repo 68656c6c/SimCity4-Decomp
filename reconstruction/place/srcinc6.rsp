@@ -1,3 +1,4 @@
+/INCLUDE:?_M_insert_overflow@?$vector@KV?$tServiceAllocator@K@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@NV?$allocator@N@_STL@@@_STL@@IAEXPANABNABU__true_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@U?$S@$08@@U?$A@U?$S@$08@@$00@@@_STL@@IAEXPAU?$S@$08@@ABU3@ABU__false_type@2@I_N@Z
 /INCLUDE:?_M_insert_overflow@?$vector@U?$pair@HU?$pair@FF@_STL@@@_STL@@V?$allocator@U?$pair@HU?$pair@FF@_STL@@@_STL@@@2@@_STL@@IAEXPAU?$pair@HU?$pair@FF@_STL@@@2@ABU32@ABU__false_type@2@I_N@Z

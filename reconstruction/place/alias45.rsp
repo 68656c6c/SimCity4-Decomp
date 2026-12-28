@@ -62,6 +62,7 @@
 "/alternatename:?deallocate@?$cLuaDbgAllocator_008B3550@H@@QAEXPAHI@Z=?Free8B0160@@YGXPAXH@Z"
 "/alternatename:?deallocate@?$cS3DPoolAllocator_008038D0@D@@QAEXPADI@Z=?G126Fn_00614380_00614380@@YGXPADH@Z"
 "/alternatename:?deallocate@EOS_CB0@@QAEXPAEI@Z=?G126Fn_00614380_00614380@@YGXPADH@Z"
+"/alternatename:?decodeMacroblock_A41F30_00A42260@@YAXHHH@Z=_sub_00A41F30"
 "/alternatename:?del_005E5620@@YAXPAX@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"
 "/alternatename:?delete990_00607920@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
 "/alternatename:?deleteProperty@V66@@QAEXXZ=?removeProperty@cSCExemplarResourceView_006697D0@@QAEXXZ"
@@ -289,4 +290,3 @@
 "/alternatename:?erase@?$hashtable@UcCellKey_00529B80@@U1@UcCellKeyHash_00529B80@@U?$_Identity@UcCellKey_00529B80@@@_STL@@U?$equal_to@UcCellKey_00529B80@@@4@V?$allocator@UcCellKey_00529B80@@@4@@_STL@@QAEIABUcCellKey_00529B80@@@Z=?erase@?$hashtable@UK526@@U1@UH526@@U?$_Identity@UK526@@@_STL@@UE526@@V?$allocator@UK526@@@4@@_STL@@QAEIABUK526@@@Z"
 "/alternatename:?erase@?$list@HV?$allocator@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@0@Z=?erase@?$list@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcIGZMessageTarget@@U?$_Nonconst_traits@PAVcIGZMessageTarget@@@_STL@@@2@U32@0@Z"
 "/alternatename:?erase@?$list@IU?$A@I$00@@@_STL@@QAE?AU?$_List_iterator@IU?$_Nonconst_traits@I@_STL@@@2@U32@@Z=?erase@?$list@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAE?AU?$_List_iterator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$_Nonconst_traits@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@2@U32@@Z"
-"/alternatename:?erase@?$list@IV?$allocator@I@_STL@@@_STL@@QAE?AU?$_List_iterator@IU?$_Nonconst_traits@I@_STL@@@2@U32@@Z=?F@F49EAA0@@QAEXPAPAUNd@@PAU2@@Z"

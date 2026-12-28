@@ -156,6 +156,12 @@ Format: id, status, what, where, next step. Update in place; move done items to 
   (0xB0D1DC), 005D4A20 (.bss static 0xB23020), 00537130 (.rdata kMaxDrop 0xA98F9C; compare written
   against the literal, address of the static): all CMP-IDENTICAL, fullverify IDENTICAL. Maps of
   00753210/004593B0/005D4A20/00695610 were written before the L line (harmless for .data/.bss).
+  I-18c (28 Dec, fixed) unreferenced icl constant pool: icl keeps a plain .data1 pool even when every use was
+  folded into an immediate, and the section is always linked, so it shifted .data1 (00A63EE0: 0.4f, 0.3f at
+  00BBEE80). tools/check.py now places such a section (non-COMDAT, no relocations, no external symbol, at least
+  8 bytes, not all zero, file fully matched) where its bytes occur exactly once in the original's .data1. Old
+  and new check.py gave the same output, map and registration on 66 integrated icl sources; 00A63EE0 integrated
+  alone, CMP-IDENTICAL. A 4-byte pool is still not placed: change the source (00A08270: float instead of double).
 - I-13 (12 Dec) Merge submissions: `./sc4 integrate` could merge none of the 6 (all "needs a manual merge").
   Causes and what was done (all 5 integrable ones integrated by hand, queue work/gx/q_i05mg.txt, CMP-IDENTICAL):
   (a) tools/tumerge.py renamed colliding class names but not the mangled names in `// @place` lines (the code

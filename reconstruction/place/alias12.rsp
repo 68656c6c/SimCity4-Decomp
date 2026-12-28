@@ -722,6 +722,7 @@
 "/alternatename:?Count@cDirIt@@QAEIXZ=?ToChar@cRZString@@UBEPBDXZ"
 "/alternatename:?Count@cF121Map@@QAEHHHHH@Z=?Count@cH8Set@@QAEHHHHH@Z"
 "/alternatename:?Count@cPersistMgr@@UAEHXZ=?Count@tF@@QAEHXZ"
+"/alternatename:?CountRun_A0B1D0_00A0B270@@YAHPAEH@Z=?gen1_A0B1D0_00A0B1D0@@YAHPADH@Z"
 "/alternatename:?CountSpans_00747510@cSTETerrain_00747510@@QAE_NABUcQuad_00747510@@P81@AE_NH@ZM@Z=?CountSpans@K11Terr@@QAE_NABUK11Rect@@P81@AE_NH@ZM@Z"
 "/alternatename:?CountVideoModes@cGDriver@nSGLGL@@UBEIXZ=?FUN_007fb1d0@@YIIH@Z"
 "/alternatename:?Count_00525E80@HT121_0052A830@@QAEIPAPAUR121_0052A830@@@Z=?count@G89U_H_00525E80@@QAEIPBI@Z"
@@ -781,4 +782,3 @@
 "/alternatename:?Cp_00624D60@G239E_00441230@@QAEXABU1@@Z=??0?$vector@UE12_00624D60@@V?$allocator@UE12_00624D60@@@_STL@@@_STL@@QAE@ABV01@@Z"
 "/alternatename:?Cp_00626750@T006272A0_006272A0@@QAEXPAU1@@Z=?Assign@G43T3@@QAEPAU1@PBU1@@Z"
 "/alternatename:?Cp_006267D0@G239E_006310F0@@QAEXABU1@@Z=?Assign@T_6267D0_006267D0@@QAEPAU1@PBU1@@Z"
-"/alternatename:?Cp_0062A1D0@G_286_0062A1D0@@QAEXPBU1@@Z=?Init@Sub_63FB_00626430_00626430@@QAEXABU1@@Z"

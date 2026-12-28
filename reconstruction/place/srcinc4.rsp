@@ -1,3 +1,4 @@
+/INCLUDE:??_C@_0CF@JGMNEPJ@Attempt?5to?5choose?5from?5empty?5hit@
 /INCLUDE:??_C@_0CF@JNBFAJFF@Attempt?5to?5play?5note?5with?5no?5cha@
 /INCLUDE:??_C@_0CF@KHKOEJGL@Set?5Prop?5Rotation?4?4?4?5?$CIPageUp?1Pag@
 /INCLUDE:??_C@_0CF@LJCJDKKD@TRACK?5ERROR?3?5kTrackCmdSmartIndex@
@@ -27,6 +28,7 @@
 /INCLUDE:??_C@_0CG@OFELOLFK@g_water_pollution_pump_shutdown_@
 /INCLUDE:??_C@_0CG@PDAANHAK@TRACK?5ERROR?3?5kTrackCmdGreater?5lS@
 /INCLUDE:??_C@_0CG@PKNFBOKN@?5?5?5DS?3?$CF04x?5?5ES?3?$CF04x?5?5FS?3?$CF04x?5?5GS@
+/INCLUDE:??_C@_0CG@PNJCGANP@warning?3?3?5DC?5value?5out?5of?5range?5@
 /INCLUDE:??_C@_0CH@DNLCECJC@TRACK?5ERROR?3?5kTrackCmdGreater?5lD@
 /INCLUDE:??_C@_0CH@ECBACJAD@TRACK?5ERROR?3?5kTrackCmdPrintReg?5l@
 /INCLUDE:??_C@_0CH@FOHCFPHJ@ADVICE_POPUP_PRIORITIES_BY_SKILL@
@@ -1913,5 +1915,3 @@
 /INCLUDE:?QueryInterface@cClass206077D2@@W7AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClass206077D2@@WBA@AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClass206077D2@@WBE@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClass206077D2@@WM@AE_NIPAPAX@Z
-/INCLUDE:?QueryInterface@cClass2B2E@@W3AE_NIPAPAX@Z

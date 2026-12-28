@@ -31,7 +31,7 @@ import capstone
 sys.path.insert(0, os.path.dirname(__file__))
 import coff  # noqa: E402
 import layout  # noqa: E402
-from place import Image, data_matches, reloc_mask  # noqa: E402
+from place import Image, data_matches, reloc_mask, pattern as data_pattern  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(HERE, '..', 'work', 'reference.exe')
@@ -630,6 +630,16 @@ def main():
         if b and b[0] != tva:
             failed.append(t.label())
             print('CONFLICT %s: placed at 0x%08X, but code here calls it at 0x%08X' % (t.label(), tva, b[0]))
+    # (28 Dec, I-18c) Intel C++ keeps a plain .data1 constant pool even when every use was folded into an
+    # immediate operand: no reference gives its address, but the section is always linked. Placed where the
+    # original has the same bytes, if that is in one place only
+    if matched and not failed:
+        for s in obj.sections:
+            if s.name == '.data1' and s.size >= 8 and not s.is_comdat and not s.is_code and not s.relocs \
+                    and s.index not in placements and any(s.data) and not any(s2.external for s2 in s.symbols):
+                hits = img.search('.data1', data_pattern(s), 2)
+                if len(hits) == 1:
+                    placements[s.index] = (hits[0], s)
     print('== %d matched, %d different' % (len(matched) + n_hinted, len(failed)))
     for key, (tva, t) in sorted(placements.items(), key=lambda x: x[1][0]):
         print('PLACE %08X %4d %-5s %s' % (tva, t.size, 'data1' if kind_at(t, tva) == 'data1' else t.kind, t.label()))
