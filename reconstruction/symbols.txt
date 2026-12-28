@@ -61261,3 +61261,14 @@
 00B5C5A4 D ?gScratchStrideB_008DCD80@@3IA
 008E0100 F ?Flush@cTriangleQueue_008E05D0@@QAEXXZ
 00B5CA9C D ?gRasterStateChanged_008E05D0@@3IA
+00B0A83C D ?gTicksPerMillisecond@@3MA
+00B0A840 D ?gMillisecondsPerTick@@3MA
+00A8009C D __imp__SetPriorityClass@8
+00A802E4 D __imp__GetPriorityClass@4
+00A802F4 D __imp__QueryPerformanceFrequency@4
+00B13420 D ?gCounterFrequency@@3_JA
+00B13428 D ?gProcessorFrequency@@3_JA
+00B54358 D ?gCounterClock@@3UcTickClock@@A
+00B54388 D ?gProcessorClock@@3UcTickClock@@A
+008E0100 F ?Flush@cTriangleQueue@nSGLDX7@@QAEXXZ
+00B5CA9C D ?gRasterStateChanged@nSGLDX7@@3IA

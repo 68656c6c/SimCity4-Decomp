@@ -493,7 +493,7 @@
 "/alternatename:?B3@cCmdF101@@UAEXXZ=_sub_00942D87"
 "/alternatename:?B4@cCmdF101@@UAEXXZ=?B4@cHandlerF113@@UAE_NPBD@Z"
 "/alternatename:?B5@cCmdF101@@UAEXXZ=?Characters@cTextFilter@@QAE_NPBDI@Z"
-"/alternatename:?B68bf50@G338_0068CC20@@QAEXPAH@Z=_sub_0068BF50"
+"/alternatename:?B68bf50@G338_0068CC20@@QAEXPAH@Z=?Start@cSC4LimitTimer_0068BF50@@QAEXH@Z"
 "/alternatename:?B6@cCmdF101@@UAEXXZ=?Slot2@cHtmlItem@@UAE_NXZ"
 "/alternatename:?B7@cCmdF101@@UAEXXZ=?Slot2@cHtmlItem@@UAE_NXZ"
 "/alternatename:?B7ADE50@@YAXPAUE7ADE50_007ADE50@@HHU1@H@Z=?Adj_7ac4d0@@YAXPAUE_7AC4D0@@HHU1@H@Z"
@@ -831,4 +831,3 @@
 "/alternatename:?BaseCtor_90da1e@@YIXPAUObj_004C5620@@@Z=??0cRZUnknown@@QAE@XZ"
 "/alternatename:?BaseDoMessage@D4Ch@@QAE_NPAUD4Msg@@@Z=?BaseDoMessage99A276@WinM_0099A276@@QAE_NPAUMsgP_0099A276@@@Z"
 "/alternatename:?BaseDoMessage@G991_Screen@@QAE_NPAUG991_Msg@@@Z=?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z"
-"/alternatename:?BaseDoMessage@Obj3@@QAE_NPAUcGZMessage@@@Z=?BaseDoMessage99A276@WinM_0099A276@@QAE_NPAUMsgP_0099A276@@@Z"

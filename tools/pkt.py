@@ -501,8 +501,10 @@ def one(row, outdir):
         parts.append('notes: ' + notes[:400] + (' ...' if len(notes) > 400 else ''))
     if va in asm_ok_vas():
         parts.append('asm policy: %s is on work/gx/asmok.txt: inline asm is allowed only as `#ifdef SC4_SUPPORTS_MMX` '
-                     '(or _SSE/_3DNOW) exact __asm `#else` portable C/C++ with the same logic `#endif`, or through '
-                     'reconstruction/include/sc4_mmx.h (MulColor, SC4_EMMS); see AGENTS.md hard rules.' % va)
+                     '(or _SSE/_3DNOW; _RDTSC for the cpuid/rdtsc entries, only those two instructions and mov) exact '
+                     '__asm `#else` portable C/C++ with the same logic `#endif`, or through '
+                     'reconstruction/include/sc4_mmx.h (MulColor, SC4_EMMS) or sc4_rdtsc.h (ReadTimeStampCounter, '
+                     'QueryTimeStampCounter); see AGENTS.md hard rules.' % va)
     tried = [t.strip() for t in (row.get('tried') or '').split(' | ') if t.strip()]
     pend = pending_notes(va)
     if tried or pend:

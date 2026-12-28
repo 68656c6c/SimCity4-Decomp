@@ -12,9 +12,9 @@ toolchain, and the progress data that the numbers below come from.
 
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
-| **Game code integrated** | 3,849.2 KB of 4,328.3 KB | **88.93%** | 19,138 of 19,561 |
-| Game code near or better | 4,223.5 KB | 97.58% | 19,453 |
-| Whole executable integrated | 5,629.8 KB of 6,449.9 KB | 87.28% | 34,392 of 35,648 |
+| **Game code integrated** | 3,849.3 KB of 4,328.3 KB | **88.93%** | 19,141 of 19,561 |
+| Game code near or better | 4,223.6 KB | 97.58% | 19,456 |
+| Whole executable integrated | 5,631.1 KB of 6,449.9 KB | 87.31% | 34,399 of 35,648 |
 
 "Integrated" counts functions merged into the source tree plus 9.0 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -24,8 +24,8 @@ toolchain, and the progress data that the numbers below come from.
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 88.93% | 97.58% | 4.7 | 374.3 | 93.5 | 11.2 | 0.1 | 0.0 |
-| Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 86.69% | 95.34% | 1.9 | 129.3 | 54.6 | 12.6 | 0.2 | 2.3 |
+| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 88.93% | 97.58% | 4.7 | 374.3 | 93.5 | 11.1 | 0.1 | 0.0 |
+| Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 86.78% | 95.41% | 1.9 | 129.1 | 53.7 | 12.5 | 0.2 | 2.3 |
 | Libraries and runtime (elsewhere) | 3,741 | 626.2 | 77.30% | 87.16% | 2.5 | 61.7 | 29.0 | 35.2 | 16.1 | 0.0 |
 
 ### Map of the binary
@@ -38,18 +38,18 @@ Every function of `.text` in address order, as wide as its code and coloured as 
 
 ![Integrated game code bytes over time](docs/img/progress_trend.svg)
 
-Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 3,849.2 KB (88.93%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
+Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 3,849.3 KB (88.93%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
 
 ### Where the work is
 
-Game code that is not integrated yet, by status (483.7 KB in all):
+Game code that is not integrated yet, by status (483.6 KB in all):
 
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Matched, not integrated | exact match found; only needs merging | 39 | 1 | 4.7 | 0.96% |
-| Near | a few bytes off; usually the cheapest wins | 315 | 114 | 374.3 | 77.37% |
-| Draft | compiles, larger differences | 81 | 27 | 93.5 | 19.33% |
-| Rough | first pass, structure only | 22 | 3 | 11.2 | 2.31% |
+| Near | a few bytes off; usually the cheapest wins | 315 | 114 | 374.3 | 77.39% |
+| Draft | compiles, larger differences | 80 | 27 | 93.5 | 19.33% |
+| Rough | first pass, structure only | 20 | 3 | 11.1 | 2.30% |
 | Not started | no attempt yet | 5 | 0 | 0.1 | 0.02% |
 
 ### By function size (game code)
@@ -58,7 +58,7 @@ Cells are functions / KB.
 
 | Size | Functions | KB | Integrated % | Integrated | Matched, not integrated | Near | Draft | Rough | Not started |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| < 64 B | 7,458 | 188.1 | 99.72% | 7,409 / 187.3 | 29 / 0.3 | 3 / 0.0 | 3 / 0.1 | 9 / 0.2 | 5 / 0.1 |
+| < 64 B | 7,458 | 188.1 | 99.79% | 7,412 / 187.4 | 29 / 0.3 | 3 / 0.0 | 2 / 0.1 | 7 / 0.2 | 5 / 0.1 |
 | 64-255 B | 7,626 | 1,015.6 | 98.26% | 7,513 / 997.1 | 5 / 0.9 | 76 / 13.0 | 28 / 4.1 | 4 / 0.5 |  |
 | 256-1023 B | 3,721 | 1,666.0 | 95.48% | 3,566 / 1,589.1 | 4 / 1.6 | 122 / 60.5 | 23 / 12.0 | 6 / 2.8 |  |
 | 1-4 KB | 713 | 1,216.8 | 77.63% | 587 / 942.7 | 1 / 1.9 | 98 / 203.6 | 24 / 60.9 | 3 / 7.6 |  |

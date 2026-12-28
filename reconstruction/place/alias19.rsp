@@ -1,3 +1,5 @@
+"/alternatename:?FUN_005ffb40_0060F5F0@@YA_NPAUPropertyHolder_0060F5F0@@IPAV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z=?F9_005FFB40@@YA_NPAUHolder9_005FFB40@@IPAUVC9_005FFB40@@@Z"
+"/alternatename:?FUN_005ffcc0@@YAIZZ=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
 "/alternatename:?FUN_005ffcc0@@YAXPAUCfg_00758990@@IPAX@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
 "/alternatename:?FUN_005ffcc0@@YAXPAUG196O_00692D50@@IPAUG196Vec_00692D50@@@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
 "/alternatename:?FUN_005ffcc0@@YAXPAUObj@@IPAX@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
@@ -911,4 +913,3 @@
 "/alternatename:?FUN_007c5e20_007C5F40@@YADPAXIH0@Z=?GetS3DPropertyValue_007C5E20_007C5E20@@YADPAXIHPAM@Z"
 "/alternatename:?FUN_007c5f40_007C6410@Render_007C6410@@QAEXXZ=?ReadProperties@Render3D_007C5F40@@QAEXXZ"
 "/alternatename:?FUN_007c61a0@PtVec@@QAEXPAUPt@@0PADHH@Z=?_M_insert_overflow@?$vector@UQ267_007C61A0@@V?$allocator@UQ267_007C61A0@@@_STL@@@_STL@@IAEXPAUQ267_007C61A0@@ABU3@ABU__false_type@2@I_N@Z"
-"/alternatename:?FUN_007c61a0@PtVec_004CB740@@QAEXPAUPt_004CB740@@ABU2@ABUTT_004CB740@@I_N@Z=?_M_insert_overflow@?$vector@UQ267_007C61A0@@V?$allocator@UQ267_007C61A0@@@_STL@@@_STL@@IAEXPAUQ267_007C61A0@@ABU3@ABU__false_type@2@I_N@Z"

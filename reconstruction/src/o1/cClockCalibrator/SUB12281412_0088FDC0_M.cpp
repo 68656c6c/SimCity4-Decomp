@@ -1,9 +1,8 @@
 // flags: o1
 // Tick rates of the performance counter and of the processor's time stamp counter, and the tables built from them.
 #include <windows.h>
+#include "sc4_rdtsc.h"
 
-// The original reads the counter with cpuid; rdtsc expanded in line (not expressible in C++); here it is a call.
-void QueryTimeStamp(__int64 *ticks);
 inline void QueryCounter(__int64 *ticks) { QueryPerformanceCounter((LARGE_INTEGER *)ticks); }
 
 // one clock: the smallest measured cost of a reading and the factors from ticks to units and back
@@ -17,11 +16,11 @@ struct cTickClock
 	__forceinline void SetFrequency(__int64 frequency)   // codegen-only mark: expanded twice in the binary, a call without it
 	{
 		double period = 1.0f / (float)frequency;
-		unitsPerTick[kMinutes] = period * (1.0f / 60.0f);
-		unitsPerTick[kSeconds] = period;
-		unitsPerTick[kMilliseconds] = period * 1000.0f;
-		unitsPerTick[kMicroseconds] = period * 1000000.0f;
-		unitsPerTick[kNanoseconds] = period * 1000000000.0f;
+		unitsPerTick[kMinutes] = (float)period * (1.0f / 60.0f);
+		unitsPerTick[kSeconds] = (float)period;
+		unitsPerTick[kMilliseconds] = (float)period * 1000.0f;
+		unitsPerTick[kMicroseconds] = (float)period * 1000000.0f;
+		unitsPerTick[kNanoseconds] = (float)period * 1000000000.0f;
 		ticksPerUnit[kNanoseconds] = 1.0f / unitsPerTick[kNanoseconds];
 		ticksPerUnit[kMicroseconds] = 1.0f / unitsPerTick[kMicroseconds];
 		ticksPerUnit[kMilliseconds] = 1.0f / unitsPerTick[kMilliseconds];
@@ -43,7 +42,7 @@ void __cdecl MeasureFrequencies(__int64 *counterFrequency, __int64 *processorFre
 		// some systems use the time stamp counter as performance counter
 		__int64 counter, ticks;
 		QueryCounter(&counter);
-		QueryTimeStamp(&ticks);
+		QueryTimeStampCounter(&ticks);
 		double ratio = (double)ticks / (double)counter;
 		if (ratio > 0.98 && ratio < 1.02)
 		{
@@ -56,13 +55,13 @@ void __cdecl MeasureFrequencies(__int64 *counterFrequency, __int64 *processorFre
 		__int64 frequency, startCounter, endCounter, startTicks, endTicks;
 		QueryPerformanceFrequency((LARGE_INTEGER *)&frequency);
 		QueryCounter(&startCounter);
-		QueryTimeStamp(&startTicks);
+		QueryTimeStampCounter(&startTicks);
 		double seconds;
 		do
 		{
 			SleepEx(100, TRUE);
 			QueryCounter(&endCounter);
-			QueryTimeStamp(&endTicks);
+			QueryTimeStampCounter(&endTicks);
 			seconds = (double)(endCounter - startCounter) / (double)frequency;
 		} while (seconds < 0.33);
 		*processorFrequency = (__int64)((double)(endTicks - startTicks) / seconds);
@@ -79,6 +78,7 @@ public:
 #pragma code_seg(".text$0088FF4E")
 cClockCalibrator::cClockCalibrator()
 {
+	__int64 counterFirst, counterSecond;     // here, not in the loop: the stack slots of the original
 	HANDLE process = GetCurrentProcess();
 	DWORD processPriority = GetPriorityClass(process);
 	HANDLE thread = GetCurrentThread();
@@ -94,11 +94,10 @@ cClockCalibrator::cClockCalibrator()
 		unsigned __int64 least = (unsigned __int64)-1;
 		for (int i = 0; i < 8; i++)
 		{
-			__int64 first, second;
-			QueryCounter(&first);
-			QueryCounter(&second);
-			if (least > (unsigned __int64)(second - first))
-				least = second - first;
+			QueryCounter(&counterFirst);
+			QueryCounter(&counterSecond);
+			if (least > (unsigned __int64)(counterSecond - counterFirst))
+				least = counterSecond - counterFirst;
 		}
 		gCounterClock.overhead = least;
 	}
@@ -107,16 +106,13 @@ cClockCalibrator::cClockCalibrator()
 		unsigned __int64 least = (unsigned __int64)-1;
 		for (int i = 0; i < 8; i++)
 		{
-			__int64 first, second;
-			QueryTimeStamp(&first);
-			QueryTimeStamp(&second);
-			if (least > (unsigned __int64)(second - first))
-				least = second - first;
+			__int64 ticksFirst, ticksSecond;
+			QueryTimeStampCounter(&ticksFirst);
+			QueryTimeStampCounter(&ticksSecond);
+			if (least > (unsigned __int64)(ticksSecond - ticksFirst))
+				least = ticksSecond - ticksFirst;
 		}
 		gProcessorClock.overhead = least;
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: 0088FDC0: the recorded draft (dec/prmb_0088FDC0.cpp) skips every ratio (ratio > 0.98 || ratio < 1.02 is always true) and measures only inside the loop, so the processor frequency stays 0; the binary stops at a ratio between 0.98 and 1.02 and measures when none of the five is in that range
-// improves: 0088FDC0 0088FF4E

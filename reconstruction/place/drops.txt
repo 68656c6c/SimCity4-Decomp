@@ -4188,6 +4188,7 @@ $L6758
 ??0cClass_00517D40_00517D40@@QAE@XZ
 ??0cClass_757470@@QAE@XZ
 ??0cClip78_00923367@@QAE@XZ
+??0cClockCalibrator@@QAE@XZ
 ??0cCmdF101@@QAE@XZ
 ??0cCmdF101_009408A5@@QAE@XZ
 ??0cCursorMgrObjW@@QAE@XZ
@@ -24858,7 +24859,7 @@ $L6758
 ?ConvertTokens@cSLString_00424760@@QAE_N_N0@Z
 ?ConvertTypes@cRZVariant@@SA_NABV1@AAV1@@Z
 ?ConvertURLFromEncodedForm_00409300@@YA_NABVcRZString@@AAV1@@Z
-?ConvertVertex8DFE70@nSGLDX7@@YAXXZ
+?ConvertVertex@cTriangleQueue@nSGLDX7@@QAEXPAUcRasterVertex@2@PBUcSourceVertex@2@@Z
 ?ConvertVertices@cDevState_00889280@nSGLDX7@@QAE_NHHIPBIPAI@Z
 ?ConvertWideToRZString_00930833@@YAXABV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@AAVcRZString@@@Z
 ?ConvertX4R4G4B4ToA8R8G8B8_008291B0@@YAXHHUBlitSurface_008291B0@@0HHHHHHI@Z
@@ -46620,6 +46621,7 @@ $L6758
 ?Flush@cSTEVertBufExtn_0075BA90@@QAEXXZ
 ?Flush@cSTEVertBufExtn_0075CB50@@QAEXXZ
 ?Flush@cSTEVertBufExtn_0075D050@@QAEXXZ
+?Flush@cTriangleQueue@nSGLDX7@@QAEXXZ
 ?Flush@cTriangleQueue_008E05D0@@QAEXXZ
 ?Flush@cWinDrv77_008E1F00@@QAEXXZ
 ?Flush@f104FileRd@@UAEXXZ
@@ -52023,6 +52025,7 @@ $L6758
 ?GetElapsedTime@Tm5C@@QAEIXZ
 ?GetElapsedTime@cRZTimer8_00703E70@@QAEIXZ
 ?GetElapsedTime@cRZTimer@@QAEIXZ
+?GetElapsedTime@cRZTimer@@QAEXPAM@Z
 ?GetElapsedTime@cRZTimer@@QAEXPA_K@Z
 ?GetElapsedTime@cRZTimer_00439C90@@QAEIXZ
 ?GetElapsedTime@cRZTimer_00449C70@@QAEIXZ
@@ -52822,6 +52825,7 @@ $L6758
 ?GetMessageText@cGZWinMsgBox@@UAEPAVcIGZWin@@XZ
 ?GetMetatable@cSCLua@@UAEHH@Z
 ?GetMicrosecondsPerTick_005C8830@@YANXZ
+?GetMillisecondsLeft@cSC4LimitTimer_0068BF50@@QBEHXZ
 ?GetMillisecondsPerTick_005C8830@@YANXZ
 ?GetMin@SVd@@QAEXPAM@Z
 ?GetMin@cPieWinPoints@@QAEMH@Z
@@ -56950,6 +56954,7 @@ $L6758
 ?IsExceptionObjectToBeDestroyed@@YAHPAX@Z
 ?IsExpired@G103M_00518350@@QAEHXZ
 ?IsExpired@G24Ac@@QAE_NXZ
+?IsExpired@cSC4LimitTimer_0068BF50@@QBE_NXZ
 ?IsFileNameValid859_00778470@@YA_NPAVZRS_00778470_00778470@@H@Z
 ?IsFileNameValid@cDirFiles@@UAE_NABVcIGZString@@@Z
 ?IsFileOpen@cStmFile@@QAE_NXZ
@@ -59180,6 +59185,7 @@ $L6758
 ?Mdy@cRZDate@@QBEXAAI00@Z
 ?Measure@cHtmlLayout_00909BE1@@QAE_NHPAH_N@Z
 ?Measure@cTextFont@@QAEXPBDIPAUsRect@@_N2@Z
+?MeasureFrequencies@@YAXPA_J0@Z
 ?MeasureLine@cTextFont@@QAEXPBDIPAUsRect@@@Z
 ?Med_704790@@YAABIABI00P6A_NII@Z@Z
 ?Median920_007AA920@@YAABUK920_007AA920@@ABU1@00UC920_007AA920@@@Z
@@ -63627,6 +63633,7 @@ $L6758
 ?Queue@cDevState_00889E00@nSGLDX7@@QAEJIIHIIPBXIPAG@Z
 ?QueueLarge_00889E00@cDevState_00889E00@nSGLDX7@@QAEJIIIHIPBXIPAG@Z
 ?QueueName_006639A0@@YAXPAUcSC4Thing_006639A0@@UcRZString@@H@Z
+?QueueTriangle@cTriangleQueue@nSGLDX7@@QAEXPBUcSourceVertex@2@00@Z
 ?QueueVersionA@cDevState_008857E0@nSGLDX7@@QAEJIIIIIPBXIPBG@Z
 ?QueueVersionA@cDevState_00885A00@nSGLDX7@@QAEJIIIIIPBXIPBG@Z
 ?QuickBurnCell@cSC4DisasterManagerFire_0057B980@@UAE_NKK@Z
@@ -72852,6 +72859,7 @@ $L6758
 ?Start@cRZTimer_009D1031@@QAEXXZ
 ?Start@cRZTimer_7AC830_007AC830@@QAEXXZ
 ?Start@cSC4DynamicParticleEffect_00585190@@UAEXH@Z
+?Start@cSC4LimitTimer_0068BF50@@QAEXH@Z
 ?Start@cSC4ModelBackgroundLoader_00495D90@@QAEHHHPAUcCellRect_00495D90@@PAUcCellPoint_00495D90@@@Z
 ?Start@cSC4ParticlesEffect_005B3000@@UAEXH@Z
 ?Start@cSC4SimTimer_0071E7E0@@QAEXXZ
@@ -82327,6 +82335,8 @@ $L6758
 ?gCornerUsesHighZ_006C4BD0@@3QBHB
 ?gCostSource_0069B910@@3PAUcISC4BuildingCostSource_0069B910@@A
 ?gCount7B@@3HA
+?gCounterClock@@3UcTickClock@@A
+?gCounterFrequency@@3_JA
 ?gCpuNo486@@3HA
 ?gCreatingDriver@nSGLGL@@3PAVcGDriver@1@A
 ?gCrimeSimulator_004C9520@@3PAVcISC4CrimeSimulator_004C9520@@A
@@ -82905,6 +82915,7 @@ $L6758
 ?gMgr845_00480460@@3PAUMgr845d_00480460@@A
 ?gMgr_00440220@@3PAVcIMgr_00440220@@A
 ?gMgr_006ADDA0@@3PAUMgr_006ADDA0@@A
+?gMillisecondsPerTick@@3MA
 ?gMinErosionRate_00746AD0@@3MA
 ?gMinErosionSlope_00746AD0@@3MA
 ?gMinMusicVolume_004F2140@@3IA
@@ -83097,6 +83108,8 @@ $L6758
 ?gPrefixD5_0093657D@@3QBDB
 ?gPrefix_005E8320_005E8320@@3VcRZString@@A
 ?gPrimes@@3QBFB
+?gProcessorClock@@3UcTickClock@@A
+?gProcessorFrequency@@3_JA
 ?gProducerLength_0074BAD0@@3MA
 ?gProducerSpacing_0074BAD0@@3MA
 ?gProgressTextInitialized_00424450@@3IA
@@ -83187,6 +83200,7 @@ $L6758
 ?gRastMode@@3IA
 ?gRastPitch16_008F2CA0@@3HA
 ?gRastPitch32_008F2CA0@@3HA
+?gRasterStateChanged@nSGLDX7@@3IA
 ?gRasterStateChanged_008E05D0@@3IA
 ?gReadHeaderRecursing@@3_NA
 ?gRecPool_009712D7@@3VtRecPool_009712D7@@A
@@ -83544,6 +83558,7 @@ $L6758
 ?gTextureStageCount_00754910@@3IA
 ?gTexturesByDetail_0075B790@@3PAPAPAPAPAXA
 ?gThumbnailDepth_00B2304C_005DCAD0@@3HA
+?gTicksPerMillisecond@@3MA
 ?gTileInfoPool_004B4120@@3UPagePool_004B4120@@A
 ?gTileXToScreenX_007B1900@@3MA
 ?gTileXToScreenY_007B1900@@3MA
@@ -98500,6 +98515,7 @@ __imp__GetModuleHandleA_008E2470@4
 __imp__GetNumberOfConsoleInputEvents@8
 __imp__GetOEMCP@0
 __imp__GetObjectA@12
+__imp__GetPriorityClass@4
 __imp__GetProcAddress@8
 __imp__GetProcAddress_005D49A0@8
 __imp__GetProcAddress_0081F4A0@8
@@ -98633,6 +98649,7 @@ __imp__PostMessageA_009DA84F@16
 __imp__PostQuitMessage@4
 __imp__PulseEvent@4
 __imp__QueryPerformanceCounter@4
+__imp__QueryPerformanceFrequency@4
 __imp__QueueUserAPC@12
 __imp__RaiseException@16
 __imp__ReadConsoleA@20
@@ -98700,6 +98717,7 @@ __imp__SetHandleCount@4
 __imp__SetLastError@4
 __imp__SetLocalTime@4
 __imp__SetPixelFormat@12
+__imp__SetPriorityClass@8
 __imp__SetPriorityClass_0044EED0@8
 __imp__SetProcessAffinityMask_005F8CD0@8
 __imp__SetRect_00886E90@20
@@ -99212,6 +99230,7 @@ __real@3fc999999999999a
 __real@3fc99999a0000000
 __real@3fd0000000000000
 __real@3fd3333333333333
+__real@3fd51eb851eb851f
 __real@3fd5555555555555
 __real@3fdccccccccccccd
 __real@3fddb3d7
@@ -99226,8 +99245,10 @@ __real@3fe999999999999a
 __real@3feb333333333333
 __real@3fed7628782d3949
 __real@3fee666666666666
+__real@3fef5c28f5c28f5c
 __real@3fefff2e40000000
 __real@3ff0000000000000
+__real@3ff051eb851eb852
 __real@3ff0d79435e50d79
 __real@3ff0f38f92d97963
 __real@3ff3333340000000
@@ -99483,6 +99504,7 @@ __real@4b400000$00AB82CC
 __real@4b400000$00AB8BE0
 __real@4b400000$00ABAA28
 __real@4b400000$00ABB4F8
+__real@4e6e6b28
 __real@4f800000
 __real@7effffff
 __real@7f7fffff

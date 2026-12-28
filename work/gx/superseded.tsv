@@ -4745,3 +4745,6 @@
 008B9360	dec/sub12211835_008B9360_nm.cpp	dec/sub12281300_008B9360_nm.cpp
 00A6CF00	dec/sub12271646_00A6CF00_nm.cpp	dec/sub12281300_00A6CF00_nm.cpp
 008E06E0	dec/sub12220154_008E06E0_nm.cpp	dec/sub12281345_008E06E0_nm.cpp
+00892C50	dec/f131_cpufeat_nm.cpp	dec/sub12281412_00892C50_nm.cpp
+00892DB0	dec/f29_cpu_nm.cpp	dec/sub12281412_00892C50_nm.cpp
+00893060	dec/f131_cpuspeed_nm.cpp	dec/sub12281412_00893060_nm.cpp
