@@ -1,3 +1,5 @@
+"/alternatename:?Get238_0090D8E0_005D53D0@@YAPAUP238_005D53D0@@H@Z=?PoolAlloc@@YAPAXI@Z"
+"/alternatename:?Get238_0090D8E0_005DEB50@@YAPAUP238_005DEB50@@H@Z=?PoolAlloc@@YAPAXI@Z"
 "/alternatename:?Get238_0090D8E0_005E1300@@YAPAUP238_005E1300@@H@Z=?PoolAlloc@@YAPAXI@Z"
 "/alternatename:?Get238_0090D8E0_005E2950@@YAPAUP238_005E2950@@H@Z=?PoolAlloc@@YAPAXI@Z"
 "/alternatename:?Get238_0090D8E0_005E5670@@YAPAUP238_005E5670@@H@Z=?PoolAlloc@@YAPAXI@Z"
@@ -318,6 +320,7 @@
 "/alternatename:?GetCellPtr@?$cRZSparseMatrix_009ADE44@PAX@@QAE_NHHPAPAPAX@Z=?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z"
 "/alternatename:?GetCellPtr@cGridCellMap_009AF168@@QAE_NHHPAPAPAUcGridCellEntry_009AF168@@@Z=?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z"
 "/alternatename:?GetCellPtr@cGridCellMatrix_009AD512@@QAE_NHHPAPAPAUcGridCell_009AD512@@@Z=?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z"
+"/alternatename:?GetCellRange@SC4QuadGrid@@QAEXABUcScreenRect@@PAH111@Z=?Get@G_5f2@@QAEXPBMPAH111@Z"
 "/alternatename:?GetCellRange@SC4QuadGrid_007C7370@@QAEXABUcScreenRect_007C7370@@PAH111@Z=?Get@G_5f2@@QAEXPBMPAH111@Z"
 "/alternatename:?GetCellRange@cF121Map@@QAEHHHHHPAX@Z=?GetCellRange@?$cRZSparseMatrix@PAX@@QAEHHHHHPAUUserCell@1@@Z"
 "/alternatename:?GetCellRange@cGridCellMap@@QAEHHHHHPAX@Z=?GetCellRange@?$cRZSparseMatrix@PAX@@QAEHHHHHPAUUserCell@1@@Z"

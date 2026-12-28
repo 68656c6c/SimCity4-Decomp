@@ -867,7 +867,7 @@
 "/alternatename:?DrawConnections_00654710@@YAXXZ=?G97E_00653DA0@@YA_NXZ"
 "/alternatename:?DrawDebugInfo_00593120@cSC4EffectsManager_00593120@@AAEXPAUSC4DrawContext_00593120@@M@Z=?DrawScreenAnimation@cSC4EffectsManager_0058E870@@QAEXPAVSC4DrawContext_0058E870@@M@Z"
 "/alternatename:?DrawDebug_0075BEE0@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@H@Z=?FUN_0075bd10@TV@@QAE_NPAUDC@@PAUExt@@@Z"
-"/alternatename:?DrawDynamicView_007CA4D0@cSC43DRender_007CA4D0@@QAEHXZ=_sub_007C7830"
+"/alternatename:?DrawDynamicView_007CA4D0@cSC43DRender_007CA4D0@@QAEHXZ=?DrawModels@cSC43DRender@@QAEXXZ"
 "/alternatename:?DrawEllipse_009B6AE5@@YAXPAVcIGZBuffer@@HHHHII@Z=_sub_008D6CF0"
 "/alternatename:?DrawFilledEllipse_0099EF11@@YAXPAVcISurface_0099EF11@@HHHHH@Z=?DrawFilledEllipse_00930BE0@@YAXPAVcISurface_00930BE0@@HHHHH@Z"
 "/alternatename:?DrawFilledEllipse_009B6AE5@@YA_NPAVcIGZBuffer@@HHHHI@Z=?DrawFilledEllipse_00930BE0@@YAXPAVcISurface_00930BE0@@HHHHH@Z"

@@ -13,38 +13,39 @@ public:
 	uint32_t type, group, instance;
 };
 
-struct tCurvePoint
+struct tCurvePoint_00716AE0
 {
 	float x, y;
-	tCurvePoint(float px, float py) : x(px), y(py) {}
-	tCurvePoint(const tCurvePoint &other) : x(other.x), y(other.y) {}      // as in the matched 00512940
+	// by reference, like the constructor of std::pair; the matched 0051BDF0, 00512940 and 006FC0C0 accept this text too
+	tCurvePoint_00716AE0(const float &px, const float &py) : x(px), y(py) {}
+	tCurvePoint_00716AE0(const tCurvePoint_00716AE0 &other) : x(other.x), y(other.y) {}      // as in the matched 00512940
 };
-typedef std::vector<tCurvePoint> tCurvePoints;
+typedef std::vector<tCurvePoint_00716AE0> tCurvePoints_00716AE0;
 
-class cISCProperty;
-class cISCPropertyHolder : public cIGZUnknown
+class cISCProperty_00716AE0;
+class cISCPropertyHolder_00716AE0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual cISCProperty *GetProperty(uint32_t id);                        // +0x24
+	virtual cISCProperty_00716AE0 *GetProperty(uint32_t id);                        // +0x24
 };
 
-class cISCResExemplar : public cIGZUnknown
+class cISCResExemplar_00716AE0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISCPropertyHolder *AsISCPropertyHolder();                     // +0x1c
+	virtual cISCPropertyHolder_00716AE0 *AsISCPropertyHolder();                     // +0x1c
 };
 
-class cIGZPersistResourceManager : public cIGZUnknown
+class cIGZPersistResourceManager_00716AE0 : public cIGZUnknown
 {
 public:
 	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **object, uint32_t, void *);   // +0x0c
 };
-extern cIGZPersistResourceManager *gResourceManager;                       // 0x00B43CA8
+extern cIGZPersistResourceManager_00716AE0 *gResourceManager_00716AE0;                       // 0x00B43CA8
 
-class cISC4City : public cIGZUnknown
+class cISC4City_00716AE0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -67,31 +68,31 @@ public:
 	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168();
 	virtual float CellWidthX() const;                                      // +0x16c
 };
-extern cISC4City *gCity;                                                   // 0x00B43CEC
+extern cISC4City_00716AE0 *gCity_00716AE0;                                                   // 0x00B43CEC
 
-class cSC4ResponseCurve
+class cSC4ResponseCurve_00716AE0
 {
 public:
-	uint32_t SetResponseCurveData(const tCurvePoints &points);             // 0x005F4480
-	bool SetResponseCurveData(cISCProperty *property);                     // 0x005F4620
+	uint32_t SetResponseCurveData(const tCurvePoints_00716AE0 &points);             // 0x005F4480
+	bool SetResponseCurveData(cISCProperty_00716AE0 *property);                     // 0x005F4620
 	bool LoadFromExemplar(const cGZPersistResourceKey &key, uint32_t id);  // 0x005F4700
-	void GetResponseCurveData(tCurvePoints &points);                       // 0x005F4760
+	void GetResponseCurveData(tCurvePoints_00716AE0 &points);                       // 0x005F4760
 private:
-	tCurvePoints mPoints;
+	tCurvePoints_00716AE0 mPoints;
 	int mType;
 };
 
-bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, float &value);                // 0x005FD4F0
-bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, uint32_t &value);             // 0x005FD480
-bool GetPropertyPercent(cISCPropertyHolder *properties, uint32_t id, float &value);              // 0x005FDAC0, any number type, stored times 0.01f
-bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, std::vector<float> &values);  // 0x005FFCC0
-bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, std::vector<bool> &values);   // 0x005FF000
+bool GetPropertyValue_00716AE0(cISCPropertyHolder_00716AE0 *properties, uint32_t id, float &value);                // 0x005FD4F0
+bool GetPropertyValue_00716AE0(cISCPropertyHolder_00716AE0 *properties, uint32_t id, uint32_t &value);             // 0x005FD480
+bool GetPropertyPercent_00716AE0(cISCPropertyHolder_00716AE0 *properties, uint32_t id, float &value);              // 0x005FDAC0, any number type, stored times 0.01f
+bool GetPropertyValue_00716AE0(cISCPropertyHolder_00716AE0 *properties, uint32_t id, std::vector<float> &values);  // 0x005FFCC0
+bool GetPropertyValue_00716AE0(cISCPropertyHolder_00716AE0 *properties, uint32_t id, std::vector<bool> &values);   // 0x005FF000
 
 extern float gInverseTravelSpeed[9][13];                                   // 0x00B4B110, per travel type and network
-extern bool gFlags_00B4B100[9];
-extern cSC4ResponseCurve gTripCostCurve;                                   // 0x00B4B2F0
+extern bool gFlags_00B4B100_00716AE0[9];
+extern cSC4ResponseCurve_00716AE0 gTripCostCurve_00716AE0;                                   // 0x00B4B2F0
 
-class cSC4TrafficSimulator
+class cSC4TrafficSimulator_00716AE0
 {
 public:
 	void ReadSimulatorTunableValues();
@@ -134,31 +135,31 @@ public:
 	float mTunable_0xd04;                                  // +0xd04
 	float mCostPerStop;                                  // +0xd08
 	float mNoiseScale;                                  // +0xd0c
-	cSC4ResponseCurve mCurve_0xd10;                        // +0xd10
-	cSC4ResponseCurve mCurve_0xd20;                        // +0xd20
-	cSC4ResponseCurve mLoadToRisk;                        // +0xd30
-	cSC4ResponseCurve mSpeedToRisk;                        // +0xd40
+	cSC4ResponseCurve_00716AE0 mCurve_0xd10;                        // +0xd10
+	cSC4ResponseCurve_00716AE0 mCurve_0xd20;                        // +0xd20
+	cSC4ResponseCurve_00716AE0 mLoadToRisk;                        // +0xd30
+	cSC4ResponseCurve_00716AE0 mSpeedToRisk;                        // +0xd40
 	float mAccidentDuration;                               // +0xd50
 	float mAccidentInterval;                               // +0xd54
 };
-#define SC4_OFFSET_CHECK(m, o) typedef char check_##m[(offsetof(cSC4TrafficSimulator, m) == (o)) ? 1 : -1]
-SC4_OFFSET_CHECK(mTravelSpeed, 0x980);
-SC4_OFFSET_CHECK(mInverseValues, 0xc6c);
-SC4_OFFSET_CHECK(mAccidentInterval, 0xd54);
+#define SC4_OFFSET_CHECK_00716AE0(m, o) typedef char check_##m[(offsetof(cSC4TrafficSimulator_00716AE0, m) == (o)) ? 1 : -1]
+SC4_OFFSET_CHECK_00716AE0(mTravelSpeed, 0x980);
+SC4_OFFSET_CHECK_00716AE0(mInverseValues, 0xc6c);
+SC4_OFFSET_CHECK_00716AE0(mAccidentInterval, 0xd54);
 
 #pragma code_seg(".text$00716AE0")
-void cSC4TrafficSimulator::ReadSimulatorTunableValues()
+void cSC4TrafficSimulator_00716AE0::ReadSimulatorTunableValues()
 {
-	cISCResExemplar *exemplar;
+	cISCResExemplar_00716AE0 *exemplar;
 	cGZPersistResourceKey key(0x6534284a, 0xe7e2c2db, 0xc9133286);
-	if (!gResourceManager->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0))
+	if (!gResourceManager_00716AE0->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0))
 		return;
-	cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
-	GetPropertyValue(properties, 0x491332e6, mTunable_0x974);
+	cISCPropertyHolder_00716AE0 *properties = exemplar->AsISCPropertyHolder();
+	GetPropertyValue_00716AE0(properties, 0x491332e6, mTunable_0x974);
 	std::vector<float> speeds;
 	for (int i = 0; i < 9; ++i)
 	{
-		if (GetPropertyValue(properties, i + 0x491332e7, speeds))
+		if (GetPropertyValue_00716AE0(properties, i + 0x491332e7, speeds))
 		{
 			int n = std::min((int)speeds.size(), 13);
 			for (int j = 0; j < n; ++j)
@@ -167,7 +168,7 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 				{
 					// km/h to cells per minute
 					// the city as a local, as in the matched 007A79B0
-					cISC4City *city = gCity;
+					cISC4City_00716AE0 *city = gCity_00716AE0;
 					float speed = speeds[j] * 16.666666f / city->CellWidthX();
 					mTravelSpeed[i][j] = speed;
 					gInverseTravelSpeed[i][j] = 1.0f / speed;
@@ -193,26 +194,26 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 			}
 		}
 	}
-	GetPropertyValue(properties, 0x29136788, mVolumeDecay);
-	GetPropertyValue(properties, 0x29136789, mTunable_0x978);
+	GetPropertyValue_00716AE0(properties, 0x29136788, mVolumeDecay);
+	GetPropertyValue_00716AE0(properties, 0x29136789, mTunable_0x978);
 	std::vector<float> values_0x6a84493e;
-	GetPropertyValue(properties, 0x6a84493e, values_0x6a84493e);
+	GetPropertyValue_00716AE0(properties, 0x6a84493e, values_0x6a84493e);
 	for (int k = 0; k < 13; ++k)
 		mTunables_0xb54[k] = k < values_0x6a84493e.size() ? values_0x6a84493e[k] : 0.0f;
-	GetPropertyPercent(properties, 0xa92356ae, mTunable_0xb88);
-	GetPropertyPercent(properties, 0xa92356af, mTunable_0xb8c);
-	GetPropertyValue(properties, 0xa92356b0, mBridgeCost);
-	GetPropertyValue(properties, 0xa92356b6, mDaysPerCycle);
-	GetPropertyValue(properties, 0xa92356b7, mIndexLimit);
-	GetPropertyValue(properties, 0xa92356b8, mMaxStartDistance);
+	GetPropertyPercent_00716AE0(properties, 0xa92356ae, mTunable_0xb88);
+	GetPropertyPercent_00716AE0(properties, 0xa92356af, mTunable_0xb8c);
+	GetPropertyValue_00716AE0(properties, 0xa92356b0, mBridgeCost);
+	GetPropertyValue_00716AE0(properties, 0xa92356b6, mDaysPerCycle);
+	GetPropertyValue_00716AE0(properties, 0xa92356b7, mIndexLimit);
+	GetPropertyValue_00716AE0(properties, 0xa92356b8, mMaxStartDistance);
 	std::vector<float> values_0xa92356b1;
-	if (GetPropertyValue(properties, 0xa92356b1, values_0xa92356b1))
+	if (GetPropertyValue_00716AE0(properties, 0xa92356b1, values_0xa92356b1))
 	{
 		for (int k = 0; k < 9; ++k)
 			mCostPerCell[k] = values_0xa92356b1[k];
 	}
 	std::vector<float> networkSpeeds;
-	if (GetPropertyValue(properties, 0xa92356b3, networkSpeeds))
+	if (GetPropertyValue_00716AE0(properties, 0xa92356b3, networkSpeeds))
 	{
 		for (int k = 0; k < 13; ++k)
 		{
@@ -221,31 +222,31 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 		}
 	}
 	std::vector<bool> flags;
-	if (GetPropertyValue(properties, 0xa92356b4, flags))
+	if (GetPropertyValue_00716AE0(properties, 0xa92356b4, flags))
 	{
 		for (int k = 0; k < 9; ++k)
 			mCountsTraffic[k] = k < flags.size() ? flags[k] : true;
 	}
-	if (GetPropertyValue(properties, 0xa92356bf, flags))
+	if (GetPropertyValue_00716AE0(properties, 0xa92356bf, flags))
 	{
 		for (int k = 0; k < 9; ++k)
-			gFlags_00B4B100[k] = k < flags.size() ? flags[k] : true;
+			gFlags_00B4B100_00716AE0[k] = k < flags.size() ? flags[k] : true;
 	}
-	if (GetPropertyValue(properties, 0xa92356b5, flags))
+	if (GetPropertyValue_00716AE0(properties, 0xa92356b5, flags))
 	{
 		for (int k = 0; k < 9; ++k)
 			mCanReachGoal[k] = k < flags.size() ? flags[k] : true;
 	}
-	tCurvePoints tripCosts;
-	gTripCostCurve.LoadFromExemplar(key, 0xa92356b9);
-	gTripCostCurve.GetResponseCurveData(tripCosts);
+	tCurvePoints_00716AE0 tripCosts;
+	gTripCostCurve_00716AE0.LoadFromExemplar(key, 0xa92356b9);
+	gTripCostCurve_00716AE0.GetResponseCurveData(tripCosts);
 	for (int k = 0; k < tripCosts.size(); ++k)
 		tripCosts[k].y = 1.0f / tripCosts[k].y;
-	gTripCostCurve.SetResponseCurveData(tripCosts);
+	gTripCostCurve_00716AE0.SetResponseCurveData(tripCosts);
 	mCongestionScale = 255.0f / (tripCosts[tripCosts.size() - 1].y - 1.0f);
-	GetPropertyValue(properties, 0xa92356ba, mMaxTripCost);
+	GetPropertyValue_00716AE0(properties, 0xa92356ba, mMaxTripCost);
 	std::vector<float> costs;
-	if (GetPropertyValue(properties, 0xa92356bb, costs))
+	if (GetPropertyValue_00716AE0(properties, 0xa92356bb, costs))
 	{
 		mValueCount = costs.size();
 		mInverseValues.resize(mValueCount, 0.0f);
@@ -253,7 +254,7 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 			mInverseValues[k] = 1.0f / costs[k];
 	}
 	std::vector<float> values;
-	if (GetPropertyValue(properties, 0xa92356bc, values))
+	if (GetPropertyValue_00716AE0(properties, 0xa92356bc, values))
 	{
 		for (int k = 0; k < 9; ++k)
 		{
@@ -263,7 +264,7 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 				mStartingCosts[k] = 0.0f;
 		}
 	}
-	if (GetPropertyValue(properties, 0xea8c3cdb, values))
+	if (GetPropertyValue_00716AE0(properties, 0xea8c3cdb, values))
 	{
 		for (int k = 0; k < 9; ++k)
 		{
@@ -273,7 +274,7 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 				mTunables_0xc9c[k] = 0.0f;
 		}
 	}
-	if (GetPropertyValue(properties, 0xcad64136, values))
+	if (GetPropertyValue_00716AE0(properties, 0xcad64136, values))
 	{
 		for (int k = 0; k < 9; ++k)
 		{
@@ -283,13 +284,13 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 				mTunables_0xcc0[k] = 0.0f;
 		}
 	}
-	GetPropertyValue(properties, 0xa92356bd, mTunable_0xce4);
-	GetPropertyValue(properties, 0x49a2e8be, mTunable_0xcf4);
-	GetPropertyValue(properties, 0x4a678060, mHeuristicWeight);
-	GetPropertyValue(properties, 0xca76013b, mTunable_0xcfc);
-	GetPropertyValue(properties, 0xea7b5f06, mTunable_0xd00);
+	GetPropertyValue_00716AE0(properties, 0xa92356bd, mTunable_0xce4);
+	GetPropertyValue_00716AE0(properties, 0x49a2e8be, mTunable_0xcf4);
+	GetPropertyValue_00716AE0(properties, 0x4a678060, mHeuristicWeight);
+	GetPropertyValue_00716AE0(properties, 0xca76013b, mTunable_0xcfc);
+	GetPropertyValue_00716AE0(properties, 0xea7b5f06, mTunable_0xd00);
 	std::vector<float> limits;
-	if (GetPropertyValue(properties, 0xa92356be, limits))
+	if (GetPropertyValue_00716AE0(properties, 0xa92356be, limits))
 	{
 		int n = std::min((int)limits.size(), 3);
 		int k;
@@ -298,16 +299,16 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 		for (; k < 3; ++k)
 			mTunables_0xce8[k] = 1.0f;
 	}
-	cISCProperty *property = properties->GetProperty(0xca5f7821);
+	cISCProperty_00716AE0 *property = properties->GetProperty(0xca5f7821);
 	if (property)
 	{
 		mCurve_0xd10.SetResponseCurveData(property);
 	}
 	else
 	{
-		tCurvePoints points;
-		points.push_back(tCurvePoint(0.0f, 0.0f));
-		points.push_back(tCurvePoint(1.0f, 1.0f));
+		tCurvePoints_00716AE0 points;
+		points.push_back(tCurvePoint_00716AE0(0.0f, 0.0f));
+		points.push_back(tCurvePoint_00716AE0(1.0f, 1.0f));
 		mCurve_0xd10.SetResponseCurveData(points);
 	}
 	property = properties->GetProperty(0x4be09ec9);
@@ -317,11 +318,11 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 	}
 	else
 	{
-		tCurvePoints points;
-		points.push_back(tCurvePoint(0.0f, 0.0f));
-		points.push_back(tCurvePoint(0.25f, 0.0f));
-		points.push_back(tCurvePoint(1.0f, 0.05f));
-		points.push_back(tCurvePoint(2.0f, 0.25f));
+		tCurvePoints_00716AE0 points;
+		points.push_back(tCurvePoint_00716AE0(0.0f, 0.0f));
+		points.push_back(tCurvePoint_00716AE0(0.25f, 0.0f));
+		points.push_back(tCurvePoint_00716AE0(1.0f, 0.05f));
+		points.push_back(tCurvePoint_00716AE0(2.0f, 0.25f));
 		mLoadToRisk.SetResponseCurveData(points);
 	}
 	property = properties->GetProperty(0x4be09eca);
@@ -331,15 +332,15 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 	}
 	else
 	{
-		tCurvePoints points;
-		points.push_back(tCurvePoint(0.0f, 1.0f));
-		points.push_back(tCurvePoint(1000.0f, 1.0f));
+		tCurvePoints_00716AE0 points;
+		points.push_back(tCurvePoint_00716AE0(0.0f, 1.0f));
+		points.push_back(tCurvePoint_00716AE0(1000.0f, 1.0f));
 		mSpeedToRisk.SetResponseCurveData(points);
 	}
 	mAccidentDuration = 10.0f;
-	GetPropertyValue(properties, 0x4be09ecb, mAccidentDuration);
+	GetPropertyValue_00716AE0(properties, 0x4be09ecb, mAccidentDuration);
 	mAccidentInterval = 60.0f;
-	GetPropertyValue(properties, 0x4be09ecc, mAccidentInterval);
+	GetPropertyValue_00716AE0(properties, 0x4be09ecc, mAccidentInterval);
 	property = properties->GetProperty(0xbd86fd4);
 	if (property)
 	{
@@ -347,19 +348,18 @@ void cSC4TrafficSimulator::ReadSimulatorTunableValues()
 	}
 	else
 	{
-		tCurvePoints points;
-		points.push_back(tCurvePoint(0.0f, 0.02f));
-		points.push_back(tCurvePoint(100.0f, -0.01f));
-		points.push_back(tCurvePoint(120.0f, -0.04f));
+		tCurvePoints_00716AE0 points;
+		points.push_back(tCurvePoint_00716AE0(0.0f, 0.02f));
+		points.push_back(tCurvePoint_00716AE0(100.0f, -0.01f));
+		points.push_back(tCurvePoint_00716AE0(120.0f, -0.04f));
 		mCurve_0xd20.SetResponseCurveData(points);
 	}
 	mTunable_0xd04 = 1.0f;
-	GetPropertyValue(properties, 0xbd86fd5, mTunable_0xd04);
-	GetPropertyValue(properties, 0x8c3caef5, mCostPerStop);
-	GetPropertyValue(properties, 0xcaaaeb8, mNoiseScale);
+	GetPropertyValue_00716AE0(properties, 0xbd86fd5, mTunable_0xd04);
+	GetPropertyValue_00716AE0(properties, 0x8c3caef5, mCostPerStop);
+	GetPropertyValue_00716AE0(properties, 0xcaaaeb8, mNoiseScale);
 	exemplar->Release();
 	UpdateTravelStrategies();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00716AE0

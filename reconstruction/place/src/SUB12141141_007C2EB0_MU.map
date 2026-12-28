@@ -1,5 +1,10 @@
 # COMDATs of src/game/cSC43DRender/SUB12141141_007C2EB0_MU.cpp placed at their original addresses (tools/check.py)
 S __real@477fff00 .rdata$00AA0174
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@4b400000
 R __real@3f000000
+R ?_M_insert_overflow@?$vector@PAUSC4QuadGridElement@@V?$allocator@PAUSC4QuadGridElement@@@_STL@@@_STL@@IAEXPAPAUSC4QuadGridElement@@ABQAU3@ABU__true_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@UcModelDrawKey@@V?$allocator@UcModelDrawKey@@@_STL@@@_STL@@IAEXPAUcModelDrawKey@@ABU3@ABU__false_type@2@I_N@Z
 N __real@4b400000 __real@4b400000$00ABAA28

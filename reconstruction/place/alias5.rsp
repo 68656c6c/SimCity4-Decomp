@@ -1,3 +1,4 @@
+"/alternatename:??0cRZRandom_0075E820@@QAE@I@Z=??0cRZRandom@@QAE@I@Z"
 "/alternatename:??0cRZRandom_007A9AE0@@QAE@H@Z=??0cRZRandom@@QAE@I@Z"
 "/alternatename:??0cRZRandom_6EF_006EF7B0@@QAE@I@Z=??0cRZRandom@@QAE@I@Z"
 "/alternatename:??0cRZRandom_DA80_0053DA80@@QAE@H@Z=??0cRZRandom@@QAE@I@Z"
@@ -12,6 +13,7 @@
 "/alternatename:??0cRZSocketAddress_8201E0@@QAE@XZ=?Clear@cThing_0081E6C0@@QAEIXZ"
 "/alternatename:??0cRZStopwatch_00720F00@@QAE@H@Z=??0cSpinTimer@@QAE@H@Z"
 "/alternatename:??0cRZStr2_833@@QAE@XZ=??0gm1269_578390@@QAE@XZ"
+"/alternatename:??0cRZStr_0069E010@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0cRZString2_0047ED90@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0cRZString6490@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0cRZString785_00818490@@QAE@ABV0@II@Z=??0cRZString_ToChar@@QAE@PAUQ@@HH@Z"
@@ -976,4 +978,3 @@
 "/alternatename:??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ=??1?$cRZAutoRefCount@VcIGZPersistDBSegment@@@@QAE@XZ"
 "/alternatename:??1?$cRZAutoRefCount@VcISC4Simulator_007E9FA0_007E9FA0@@@@QAE@XZ=??1?$cRZAutoRefCount@VcIGZPersistDBSegment@@@@QAE@XZ"
 "/alternatename:??1?$cRZSysServPtr@UcIGZPersistResourceManager_00492CC0@@$0FGLJAGO@$0GFGLIOPM@@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"
-"/alternatename:??1?$cRZSysServPtr@UcIGZTextureFactory_00492CC0@@$0BKMAOBBK@$0PKMAOCBJ@@@QAE@XZ=?F@G118_S_004495C0@@QAEXXZ"

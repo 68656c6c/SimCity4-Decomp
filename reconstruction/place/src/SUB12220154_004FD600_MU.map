@@ -2,9 +2,28 @@
 S __real@c0a00000 .rdata$00A94D40
 S __real@40a00000 .rdata$00A94D44
 L __real@40a00000
+S __real@c1a00000 .rdata$00A98F90
+S __real@3ecccccd .rdata$00A98F98
+L __real@3ecccccd
 R __real@3f800000
 R __real@bf800000
 R __real@00000000
 R __real@3dcccccd
 R __real@3f000000
 R __real@bf000000
+R __real@3ae4c388
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@3ccccccd
+R __real@c2c80000
+R __real@3e4ccccd
+R __real@42480000
+R __real@41a00000
+R __real@c1200000
+R __real@41200000
+R __real@42c80000
+R __real@40000000
+R __real@3e99999a
+N __real@3e4ccccd __real@3e4ccccd$00A94D54
+N __real@41a00000 __real@41a00000$00A98F94
+N __real@42480000 __real@42480000$00A98F8C
+N __real@42c80000 __real@42c80000$00A98E8C

@@ -4,11 +4,11 @@
 #include <string>
 #include "cIGZString.h"
 
-class cRZStr : public cIGZString, public std::string
+class cRZStr_0069E010 : public cIGZString, public std::string
 {
 public:
-	cRZStr(const char *src);   // 0x00408480
-	virtual ~cRZStr() {}
+	cRZStr_0069E010(const char *src);   // 0x00408480
+	virtual ~cRZStr_0069E010() {}
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -40,10 +40,10 @@ public:
 	uint32_t refCount;
 };
 
-class cRZRandom
+class cRZRandom_0069E010
 {
 public:
-	cRZRandom(uint32_t seed);
+	cRZRandom_0069E010(uint32_t seed);
 	double RandomDoubleUniform();
 	uint32_t RandomUint32Uniform(uint32_t range);
 	uint32_t state[8];
@@ -56,86 +56,86 @@ public:
 #define V16 V4 V4 V4 V4
 
 // Starts at zero, as in the matched 0x006AD950. The binary stores the zero as an immediate (0x0069E0FA) while ebx, edi and esi are in use.
-struct SC4Percentage
+struct SC4Percentage_0069E010
 {
 	float value;
-	SC4Percentage() : value(0) {}
+	SC4Percentage_0069E010() : value(0) {}
 };
-struct tBudgetItem
+struct tBudgetItem_0069E010
 {
 	uint32_t department;
 	char pad_0x04[0x18];
-	SC4Percentage strength;     // +0x1C
+	SC4Percentage_0069E010 strength;     // +0x1C
 };
-class cISCPropertyHolder;
-class cISC4Occupant
+class cISCPropertyHolder_0069E010;
+class cISC4Occupant_0069E010
 {
 public:
 	V4 V1 V1
-	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
+	virtual cISCPropertyHolder_0069E010 *AsPropertyHolder();   // +0x18
 };
-class cISC4AutomataControllerManager
+class cISC4AutomataControllerManager_0069E010
 {
 public:
 	V4 V4 V1 V1
-	virtual void vfn_0x28(cIGZString &name, cISC4Occupant *occupant, int);
+	virtual void vfn_0x28(cIGZString &name, cISC4Occupant_0069E010 *occupant, int);
 };
-class cISC4City
+class cISC4City_0069E010
 {
 public:
 	V16 V16 V4 V4 V4 V1 V1 V1
-	virtual cISC4AutomataControllerManager *GetAutomataControllerManager();   // +0xBC
+	virtual cISC4AutomataControllerManager_0069E010 *GetAutomataControllerManager();   // +0xBC
 };
-class cISC4DepartmentBudget
+class cISC4DepartmentBudget_0069E010
 {
 public:
 	V4 V4 V1 V1
-	virtual const SC4Percentage &GetFundingPercentage();   // +0x28
+	virtual const SC4Percentage_0069E010 &GetFundingPercentage();   // +0x28
 };
-class cISC4BudgetSimulator
+class cISC4BudgetSimulator_0069E010
 {
 public:
 	V16 V4 V4 V4
-	virtual cISC4DepartmentBudget *GetDepartmentBudget(uint32_t department);   // +0x70
+	virtual cISC4DepartmentBudget_0069E010 *GetDepartmentBudget(uint32_t department);   // +0x70
 	V16 V4 V1 V1
-	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder *properties, uint32_t purpose, tBudgetItem &item);   // +0xCC
+	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_0069E010 *properties, uint32_t purpose, tBudgetItem_0069E010 &item);   // +0xCC
 };
-class cISC4Lot
+class cISC4Lot_0069E010
 {
 public:
 	V16 V16 V1 V1 V1
 	virtual int GetCondition();                // +0x8C
 	virtual void SetCondition(int condition);  // +0x90
 };
-class cISC4LotManager
+class cISC4LotManager_0069E010
 {
 public:
 	V4 V4 V4 V1 V1
-	virtual cISC4Lot *GetOccupantLot(cISC4Occupant *occupant);   // +0x38
+	virtual cISC4Lot_0069E010 *GetOccupantLot(cISC4Occupant_0069E010 *occupant);   // +0x38
 };
-extern cISC4City *gCity;                         // 0x00B43CEC
-extern cISC4BudgetSimulator *gBudgetSimulator;   // 0x00B43D64
-extern cISC4LotManager *gLotManager;             // 0x00B43D08
-extern const char *gApeEscapeController;         // 0x00B0D1E8, "ape_escape"
+extern cISC4City_0069E010 *gCity_0069E010;                         // 0x00B43CEC
+extern cISC4BudgetSimulator_0069E010 *gBudgetSimulator_0069E010;   // 0x00B43D64
+extern cISC4LotManager_0069E010 *gLotManager_0069E010;             // 0x00B43D08
+extern const char *gApeEscapeController_0069E010;         // 0x00B0D1E8, "ape_escape"
 
-class cSC4CivicBuildingSimulator
+class cSC4CivicBuildingSimulator_0069E010
 {
 public:
 	void UpdateBuildings();
 	char pad_0x00[0x40];
-	std::list<cISC4Occupant *> mEffectBuildings;   // +0x40
-	std::list<cISC4Occupant *> mFundedBuildings;   // +0x44
+	std::list<cISC4Occupant_0069E010 *> mEffectBuildings;   // +0x40
+	std::list<cISC4Occupant_0069E010 *> mFundedBuildings;   // +0x44
 };
 #pragma code_seg(".text$0069E010")
-void cSC4CivicBuildingSimulator::UpdateBuildings()
+void cSC4CivicBuildingSimulator_0069E010::UpdateBuildings()
 {
 	if (!mEffectBuildings.empty())
 	{
-		cRZRandom random((uint32_t)-1);
+		cRZRandom_0069E010 random((uint32_t)-1);
 		if (random.RandomDoubleUniform() <= 0.01f)
 		{
 			uint32_t index = random.RandomUint32Uniform(mEffectBuildings.size());
-			std::list<cISC4Occupant *>::iterator it = mEffectBuildings.begin();
+			std::list<cISC4Occupant_0069E010 *>::iterator it = mEffectBuildings.begin();
 			while (it != mEffectBuildings.end() && index != 0)
 			{
 				++it;
@@ -143,11 +143,11 @@ void cSC4CivicBuildingSimulator::UpdateBuildings()
 			}
 			if (it != mEffectBuildings.end())
 			{
-				cISC4Occupant *building = *it;
-				cISC4AutomataControllerManager *controllers = gCity->GetAutomataControllerManager();
+				cISC4Occupant_0069E010 *building = *it;
+				cISC4AutomataControllerManager_0069E010 *controllers = gCity_0069E010->GetAutomataControllerManager();
 				if (controllers)
 				{
-					cRZStr name(gApeEscapeController);
+					cRZStr_0069E010 name(gApeEscapeController_0069E010);
 					controllers->vfn_0x28(name, building, 0);
 				}
 			}
@@ -155,18 +155,18 @@ void cSC4CivicBuildingSimulator::UpdateBuildings()
 	}
 	if (!mFundedBuildings.empty())
 	{
-		cISC4BudgetSimulator *budgetSimulator = gBudgetSimulator;
-		std::list<cISC4Occupant *>::iterator end = mFundedBuildings.end();
-		for (std::list<cISC4Occupant *>::iterator it = mFundedBuildings.begin(); it != end; ++it)
+		cISC4BudgetSimulator_0069E010 *budgetSimulator = gBudgetSimulator_0069E010;
+		std::list<cISC4Occupant_0069E010 *>::iterator end = mFundedBuildings.end();
+		for (std::list<cISC4Occupant_0069E010 *>::iterator it = mFundedBuildings.begin(); it != end; ++it)
 		{
-			cISC4Occupant *building = *it;
-			tBudgetItem item;
+			cISC4Occupant_0069E010 *building = *it;
+			tBudgetItem_0069E010 item;
 			if (budgetSimulator->GetBudgetItemForPurpose(building->AsPropertyHolder(), 0xaa59670c, item))
 			{
-				cISC4DepartmentBudget *budget = budgetSimulator->GetDepartmentBudget(item.department);
+				cISC4DepartmentBudget_0069E010 *budget = budgetSimulator->GetDepartmentBudget(item.department);
 				if (budget)
 				{
-					cISC4Lot *lot = gLotManager->GetOccupantLot(building);
+					cISC4Lot_0069E010 *lot = gLotManager_0069E010->GetOccupantLot(building);
 					if (lot)
 					{
 						if (budget->GetFundingPercentage().value < 0.5f)

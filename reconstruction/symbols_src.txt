@@ -31530,8 +31530,6 @@
 00000000 X ?FUN_0079e130_0079E130@@YAXPAUOb79_0079E130@@MMMH@Z  # src/game/cSC4WinMapView/SUB12141141_0079E130_MU.cpp
 00000000 X ?FUN_007b7f90@G_007B7F90@@QAEDPAURZS_007B7F90@@0@Z  # src/game/cSC4WinSnapshotAlbum/SUB12141141_007B7F90_MU.cpp
 00000000 X ?FUN_007c27a0_007C27A0@@YA_NXZ  # src/game/cSC43DRender/SUB12141141_007C27A0_MU.cpp
-00000000 X ?F@Out7C_007C2EB0@@QAEXPAUBox7C_007C2EB0@@PAM@Z  # src/game/cSC43DRender/SUB12141141_007C2EB0_MU.cpp
-00000000 X __real@477fff00  # src/game/cSC43DRender/SUB12141141_007C2EB0_MU.cpp
 00000000 X ?UFill_007C57E0_007C57E0@@YAPAUE_7C57E0_007C57E0@@PAU1@IABU1@@Z  # src/game/cSC43DRender/SUB12141141_007C57E0_MU.cpp
 00000000 X ?Copy_007C5870_007C5870@@YAPAUE_7C5870_007C5870@@PAU1@00@Z  # src/game/cSC43DRender/SUB12141141_007C5870_MU.cpp
 00000000 X ?F@Cam_007CD540@@QAEDH@Z  # src/game/cSC4CameraControl/SUB12141141_007CD540_MU.cpp
@@ -33942,9 +33940,6 @@
 00000000 X ?GZPaint@cGZWinB_009CB57C@@UAE_NXZ  # src/o1/cGZWinB/SUB12262113_009CB57C_MU.cpp
 00000000 X ?ClampCell@cSC4OccupantManager@@QAEXPAH0@Z  # src/game/_unsorted/GM381_0049DEC0_M.cpp
 00000000 X ?GetOccupantsInTiles@cSC4OccupantManager@@QAE_NAAV?$list@PAVcISC4Occupant@@V?$ListAlloc@PAVcISC4Occupant@@@@@_STL@@PBUcTilePoint@@1PAVcISC4OccupantFilter@@I@Z  # src/game/_unsorted/GM381_0049DEC0_M.cpp
-00000000 X ?AI_ApproachAltitude@cSC4Airplane@@QAEHM_NM@Z  # src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
-00000000 X ?AI_FollowVectorAndTurn@cSC4Airplane_004FD600@@QAE_NABUcS3DVector3_004FD600@@00M@Z  # src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
-00000000 X __real@c0a00000  # src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
 00000000 X ?AddNetworkSegment@cSC4NetworkConstructionCrew@@QAEXPAV?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@PAV?$vector@UsNetworkSegment@@V?$allocator@UsNetworkSegment@@@_STL@@@3@PAV?$vector@UsNetworkPoint@@V?$allocator@UsNetworkPoint@@@_STL@@@3@@Z  # src/game/cSC4NetworkConstructionCrew/GM133_00605C60_M.cpp
 00000000 X ?FindOccupant@cSC4NetworkConstructionCrew@@QAE?AU?$_List_iterator@PAVcISC4NetworkOccupant@@U?$_Nonconst_traits@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@PAV?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@3@HH@Z  # src/game/cSC4NetworkConstructionCrew/GM133_00605C60_M.cpp
 00000000 X ?initNeighborBudget@cSC4SubBudgetWindow@@QAEXPAVcIGZWin@@@Z  # src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
@@ -38682,3 +38677,15 @@
 00000000 X _Mss_872C00  # src/vc70/_unsorted/SUB12281540_00872C00_MU.cpp
 00000000 X ?MssRingRead_00873440@@YAHPAUMssRing_00873440@@HHPAH@Z  # src/vc70/_unsorted/SUB12281540_00873440_MU.cpp
 00000000 X ?SNDPKTPLAYI_voicetopackethandle_00873520@@YAHH@Z  # src/vc70/_unsorted/SUB12281540_00873520_MU.cpp
+00000000 X ?SetTarget@cSC4ParticlesEffect_005B3870@@UAEXABUVec3_005B3870@@@Z  # src/game/cSC4ParticlesEffect/SUB12281730_005B3870_MU.cpp
+00000000 X ?UpdateBuildings@cSC4CivicBuildingSimulator_0069E010@@QAEXXZ  # src/game/cSC4CivicBuildingSimulator/SUB12281730_0069E010_MU.cpp
+00000000 X ?ReadSimulatorTunableValues@cSC4TrafficSimulator_00716AE0@@QAEXXZ  # src/game/cSC4TrafficSimulator/SUB12281730_00716AE0_MU.cpp
+00000000 X __real@41855555  # src/game/cSC4TrafficSimulator/SUB12281730_00716AE0_MU.cpp
+00000000 X ?DrawModels@cSC43DRender@@QAEXXZ  # src/game/cSC43DRender/SUB12141141_007C2EB0_MU.cpp
+00000000 X ?Set@cModelDrawKey@@QAEXPAUSC4QuadGridElement@@ABUcDepthPlane@@@Z  # src/game/cSC43DRender/SUB12141141_007C2EB0_MU.cpp
+00000000 X __real@477fff00  # src/game/cSC43DRender/SUB12141141_007C2EB0_MU.cpp
+00000000 X ?AI_ApproachAltitude@cSC4Airplane@@QAEHM_NM@Z  # src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
+00000000 X ?AI_FollowVector@cSC4Helicopter_005368B0@@QAEXABUcS3DVector3_005368B0@@MM@Z  # src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
+00000000 X ?AI_FollowVectorAndTurn@cSC4Airplane_004FD600@@QAE_NABUcS3DVector3_004FD600@@00M@Z  # src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
+00000000 X __real@c0a00000  # src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
+00000000 X __real@c1a00000  # src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
