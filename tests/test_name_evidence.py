@@ -8,7 +8,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
-from nameproof import model, records, sources                     # noqa: E402
+from nameproof import choices, model, records, sources                     # noqa: E402
 
 VA = '00401000'
 FOO, BAR = ('cFoo', 'Init'), ('cFoo', 'Shutdown')
@@ -108,6 +108,57 @@ class Readers(unittest.TestCase):
         self.assertEqual(m.state(VA, cs), 'disputed')
 
 
+class Choices(unittest.TestCase):
+    """A choice stays open: problem() compares it with the evidence of today"""
+    BOTH = [(FOO, 'A', 'anchor'), (FOO, 'W', 'fp')]
+
+    def line(self, m, name=FOO):
+        return choices.row(m, VA, 'F_00401000', name[1], name, m.candidates(VA), '2026-01-01', '1')
+
+    def problem(self, r, m, have=(FOO,), name=FOO):
+        return choices.problem(m, VA, r, list(have), name, m.candidates(VA))
+
+    def test_line(self):
+        r = self.line(data(self.BOTH))
+        self.assertEqual((r['original'], r['situation'], r['grade'], r['rate']), ('cFoo::Init', 'both Mac pairings', 'certain', '0.980'))
+
+    def test_reasons(self):
+        r = self.line(data(self.BOTH))
+        self.assertEqual(self.problem(r, data(self.BOTH)), '')
+        self.assertEqual(self.problem(r, data(self.BOTH[:1])), '')                                             # certain -> likely
+        self.assertEqual(self.problem(r, data(self.BOTH), [BAR]), 'gone')
+        self.assertEqual(self.problem(r, data([])), 'fell')
+        self.assertEqual(self.problem(r, data(self.BOTH, pops=0, args={FOO: {8}})), 'fell')
+        self.assertEqual(self.problem(r, data([(BAR, 'A', 'anchor'), (BAR, 'W', 'fp')])), 'better')
+        said = [dict(op=o, s='fn:' + VA, name='cFoo::Init', why='x', read='x', hard='args', by='x', id='1') for o in ('support', 'dispute')]
+        m = data(self.BOTH)
+        m.candidates = lambda va, f=m.candidates: f(va, said)
+        self.assertEqual(self.problem(r, m), 'disputed')
+
+    def test_what_was_known_is_not_repeated(self):
+        m = data(self.BOTH)
+        self.assertEqual(self.problem(self.line(m, BAR), m, [BAR], BAR), '')                                   # we kept our name knowingly
+
+    def test_files_only_grow(self):
+        with tempfile.TemporaryDirectory() as d:
+            f, r = os.path.join(d, 'x.tsv'), self.line(data(self.BOTH))
+            choices.append(f, choices.COLUMNS, [r])
+            with open(f, 'rb') as g:
+                before = g.read()
+            choices.append(f, choices.COLUMNS, [r])
+            with open(f, 'rb') as g:
+                self.assertTrue(g.read().startswith(before))
+            self.assertEqual(choices.read(f, choices.COLUMNS), [r, r])
+            with open(f, 'a') as g:
+                g.write('broken\n')
+            with self.assertRaises(ValueError):
+                choices.read(f, choices.COLUMNS)
+
+    def test_the_project_files(self):
+        self.assertTrue(choices.read(choices.CHOSEN, choices.COLUMNS))
+        self.assertTrue(choices.read(choices.IN_USE, choices.SEEN))
+
+
 class Fake:
     def hash(self, va):
         return 'aaaaaaaaaaaa' if va == VA else ''
@@ -169,7 +220,7 @@ class Table(unittest.TestCase):
         app.d, app.bad = type('D', (), {'exe': True})(), []
         keep = n.figures, n.rules
         self.addCleanup(lambda: (setattr(n, 'figures', keep[0]), setattr(n, 'rules', keep[1])))
-        f = dict.fromkeys(('functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated'), 1)
+        f = dict.fromkeys(('functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated', 'recheck'), 1)
         n.figures, n.rules = lambda a: dict(f, states={}), type('R', (), {'VERSION': 1})
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)

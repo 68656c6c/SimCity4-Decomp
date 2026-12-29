@@ -73,11 +73,23 @@ Rarer situations have a grade with a stated reason instead of a rate (`NOTE` in 
 - The reader test was small (40 functions, wrong names picked at random), and all readers were models.
 - "Our source uses it" compares the method, not the class.
 
+## A choice is never final
+
+Choosing a name closes nothing: `show` keeps listing every candidate, for and against, and the earlier choices. Two files, which only grow, hold what was known then:
+
+- `names/chosen.tsv`: one line per rename (date, function, old and new name, best original name, situation, grade, rate, evidence version). The last line of a function counts.
+- `names/in_use.tsv`: functions that had the original name without a rename, when that was first seen (`update` adds them).
+
+`recheck` compares both with today's evidence and lists a function when another name is now best, ours is no longer good enough, it is now disputed, or our
+source no longer has the recorded name. It never renames, and exits with 1 when it lists something. After a rename run `choose --since <git revision>`;
+`choose <symbol>` records that you looked again and the name stays, which takes it off the list until the evidence changes again.
+
 ## Commands
 
     python tools/name_evidence.py show 0046AEC0            also Class::method or slot:cIGZWin:55
     python tools/name_evidence.py stats
     python tools/name_evidence.py worst --generated        original name available, ours is generated; without the option: ours is another
+    python tools/name_evidence.py recheck                  chosen names that need another look
     python tools/name_evidence.py review-queue             one more piece of evidence would decide; most called first
     python tools/name_evidence.py support 0046AEC0 <Class::method> --why TEXT --cites TEXT
     python tools/name_evidence.py record --by <handle>     writes the statements of this session

@@ -3,6 +3,8 @@
     show <symbol>                       fn:0046AEC0, an address, Class::method, or slot:cIGZWin:55
     worst [--measured] [--generated]    functions whose original name is available while our source has another (or a generated) one
     review-queue                        functions where one more piece of evidence would decide, most called first
+    recheck                             chosen and original names that today's evidence no longer supports; it only reports
+    choose --since REV | <symbol>       record the renames since a git revision, or that a name was looked at and stays (names/chosen.tsv)
     stats                               the figures
     propose|support <symbol> <name> --why TEXT --cites TEXT           say that a name fits what the original code does
     dispute <symbol> <name> --why TEXT --hard REASON --cites TEXT     REASON: args, type, opposite, other-symbol
@@ -29,7 +31,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from nameproof import model, records, sources                     # noqa: E402
+from nameproof import choices, model, records, sources            # noqa: E402
 from nameproof.model import AVAILABLE                             # noqa: E402
 try:
     from semnames import rules
@@ -45,17 +47,19 @@ SAY = {'original': 'an original name is available', 'shared': 'one body behind s
 MADE = re.compile(r'(?:\$E\d+|static_initialization_and_destruction_0|GLOBAL__\w+|tcf_\d+)\Z')       # by the compiler, nobody named them
 JUNK = re.compile(r'(?:FUN|sub|thunk|LAB|SUB|icf)_|[0-9A-Fa-f]{6}|(?:Fn|fn|[Ff]unc|[Mm]ethod|Sub|[A-Za-z]{1,2})\d+[A-Z]?\Z|(?:Fn|fn|[Ff]unc|[Mm]ethod|Sub)\Z|(?:Slot|vfn|vf|Ext|Unk|Unknown)_?(?:0x)?\d')
 HISTORY = sources.path('work/name_evidence_history.tsv')
-COLUMNS = ['date', 'commit', 'functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated', 'candidate', 'disputed', 'lua_words', 'described', 'none', 'version']
+COLUMNS = ['date', 'commit', 'functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated', 'candidate', 'disputed', 'lua_words', 'described', 'none', 'version', 'recheck']
 SESSION = sources.path('.local/names/session.jsonl')
 
 
 def category(name):
     """generated (by a tool or by counting), weak (F, tmp) or other. The rules of the symbol database decide when it is installed."""
-    method = own(name)[1]
+    method = sources.split(name)[1]
     if rules:
         c = rules.classify(method, 'function')[0]
         return c if c in ('generated', 'weak') else 'other'
-    return 'weak' if len(method) < 3 and method not in '~=' else 'generated' if JUNK.match(method) else 'other'
+    stem = sources.vnames.plain(method)
+    weak = len(stem) < 3 and stem not in '~='
+    return 'generated' if JUNK.match(stem) or weak and stem != method else 'weak' if weak else 'other'
 
 
 def own(name):
@@ -84,6 +88,24 @@ class App:
 
     def candidates(self, va):
         return self.m.candidates(va, self.said.get(va, ()))
+
+    def choices(self):
+        """({function: its lines in chosen.tsv}, {function: its line in in_use.tsv})"""
+        out = {}
+        for r in choices.read(choices.CHOSEN, choices.COLUMNS):
+            out.setdefault(r['function'], []).append(r)
+        return out, {r['function']: r for r in choices.read(choices.IN_USE, choices.SEEN)}
+
+    def recheck(self):
+        """[(function, reason, recorded line, candidates)]"""
+        chosen, seen = self.choices()
+        out = []
+        for va in sorted(set(chosen) | set(seen)):
+            r, cs = chosen[va][-1] if va in chosen else seen[va], self.candidates(va)
+            p = choices.problem(self.m, va, r, [own(x[0]) for x in self.d.ours.get(va, ())], own(r['new']), cs)
+            if p:
+                out.append((va, p, r, cs))
+        return out
 
     def resolve(self, text):
         m = re.match(r'(?:fn:|0x)?([0-9A-Fa-f]{6,8})\Z', text)
@@ -133,7 +155,7 @@ def function(app, va):
     cs = app.candidates(va)
     state = app.m.state(va, cs)
     return dict(id='fn:' + va, bytes=app.d.size[va][0], region=app.d.size[va][1], ours=[dict(name=n, file=f) for n, f in app.d.ours.get(va, ())], state=state, says=SAY[state],
-                lua=[c[3] for c in app.d.claims.get(va, ()) if c[1] == 'L'], candidates=[public(c) for c in cs])
+                choices=app.choices()[0].get(va, []), lua=[c[3] for c in app.d.claims.get(va, ()) if c[1] == 'L'], candidates=[public(c) for c in cs])
 
 
 def print_function(s, head=True):
@@ -144,10 +166,14 @@ def print_function(s, head=True):
         if not s['ours']:
             print('  our source: not integrated')
     print('  original name: %s%s' % (s['says'], ': ' + s['candidates'][0]['name'] if s['state'] in ('original', 'estimated', 'described') else ''))
+    for r in s['choices']:
+        what = 'renamed %s -> %s' % (r['old'], r['new']) if r['old'] != r['new'] else 'looked at again, %s stays' % r['new']
+        print('  %s  %s   (%s%s, %s; best original name then: %s)' % (r['date'], what, r['grade'], ' %.0f%%' % min(99, 100 * float(r['rate'])) if r['rate'] else '', r['situation'], r['original'] or 'none'))
     if s['lua']:
         print('  known to Lua as: ' + ', '.join(s['lua']))
     for c in s['candidates']:
-        print('\n  %-9s %4s  %s' % (c['grade'], '%.0f%%' % min(99, 100 * c['rate']) if c['rate'] is not None else '', c['name']))
+        used = any(sources.same(own(o['name']), sources.split(c['name'])) for o in s['ours'])
+        print('\n  %-9s %4s  %s%s' % (c['grade'], '%.0f%%' % min(99, 100 * c['rate']) if c['rate'] is not None else '', c['name'], '   <- used in our source' if used else ''))
         print('                   %s (%s)' % (c['situation'], c['basis']))
         for sign, l in (('+', c['evidence_for']), ('-', c['evidence_against'])):
             for kind, raw, where in l:
@@ -253,7 +279,7 @@ def figures(app):
     size = collections.Counter()
     for va, r in rows.items():
         size[r['state']] += app.d.size[va][0]
-    return dict(functions=len(rows), available=state['original'] + state['shared'], estimated=state['estimated'],
+    return dict(functions=len(rows), recheck=len(app.recheck()), available=state['original'] + state['shared'], estimated=state['estimated'],
                 bytes_available=round(100 * (size['original'] + size['shared']) / sum(size.values()), 1), used=use['original'], other=use['other'], generated=use['generated'], weak=use['weak'],
                 missing=use['missing'], measured=sum(r['state'] == 'original' and is_measured(r['best']) for r in rows.values()), states=dict(state),
                 situations=dict(collections.Counter(r['best']['situation'] if r['best'] else 'nothing' for r in rows.values())), executable=app.d.exe)
@@ -269,10 +295,54 @@ def stats(app, a):
     print('  original name available: %s (%s, %.0f%% of the code bytes)' % (n(f['available']), p(f['available']), f['bytes_available']))
     print('    our source uses it in %s, has another name in %s, a generated one in %s and a weak one (F, tmp) in %s; %s are not integrated' % tuple(n(f[k]) for k in ('used', 'other', 'generated', 'weak', 'missing')))
     print('  estimated only, not used for renaming: %s (%s)' % (n(f['estimated']), p(f['estimated'])))
+    print('  chosen or used names to look at again (`recheck`): %s' % n(f['recheck']))
     print('  ' + ', '.join('%s %s' % (k, n(f['states'].get(k, 0))) for k in ('candidate', 'disputed', 'lua', 'described', 'nothing')))
     for k, v in sorted(f['situations'].items(), key=lambda x: -x[1]):
         print('  %7s  %s' % (n(v), k))
     return OK
+
+
+def recheck(app, a):
+    rows = app.recheck()
+    out = [dict(id='fn:' + va, reason=p, says=choices.WHY[p], recorded=r['new'], recorded_grade=r['grade'], on=r['date'], ours=[x[0] for x in app.d.ours.get(va, ())],
+                candidates=[public(c) for c in cs[:3]]) for va, p, r, cs in rows]
+    if a.json:
+        print(json.dumps({'total': len(out), 'functions': out[:a.limit or 50], 'next': ''}))
+    else:
+        for x in out[:a.limit or 50]:
+            print('%s  %s  %s: %s (%s on %s); now %s' % (x['id'], x['recorded'], x['reason'], x['says'], x['recorded_grade'], x['on'],
+                                                       ', '.join('%s %s' % (c['name'], c['grade']) for c in x['candidates']) or 'no candidate'))
+        print('%d of the recorded names should be looked at again; nothing was changed' % len(out))
+    return FAILED if out else OK
+
+
+def choose(app, a):
+    """Lines for names/chosen.tsv: the functions whose name differs from a git revision, or one function whose name stays"""
+    chosen, _ = app.choices()
+    rows, v = [], version()
+    if a.since:
+        p = subprocess.run(['git', 'show', a.since + ':reconstruction/decompiled.txt'], cwd=sources.ROOT, capture_output=True, text=True, encoding='utf-8')
+        if p.returncode:
+            print(p.stderr.strip(), file=sys.stderr)
+            return USAGE
+        for va, l in sorted(sources.ours(p.stdout.splitlines()).items()):
+            old, new = [x[0] for x in l], [x[0] for x in app.d.ours.get(va, ())]
+            if new and set(old) != set(new):
+                x, y = [n for n in old if n not in new] or old, [n for n in new if n not in old] or new
+                if own(x[0]) != own(y[0]) and sources.same(own(x[0]), own(y[0])):
+                    continue                                   # only the class has another name
+                if not chosen.get(va) or (chosen[va][-1]['old'], chosen[va][-1]['new']) != (x[0], y[0]):
+                    rows.append(choices.row(app.m, va, x[0], y[0], own(y[0]), app.candidates(va), now(), v))
+    else:
+        ids = [i[3:] for i in app.resolve(a.words[0]) if i.startswith('fn:')] if a.words else []
+        if len(ids) != 1 or not app.d.ours.get(ids[0]):
+            print('one integrated function, or --since REV', file=sys.stderr)
+            return USAGE
+        n = app.d.ours[ids[0]][0][0]
+        rows = [choices.row(app.m, ids[0], n, n, own(n), app.candidates(ids[0]), now(), v)]
+    choices.append(choices.CHOSEN, choices.COLUMNS, rows)
+    print(json.dumps({'added': rows, 'next': 'recheck'}) if a.json else '%d lines added to names/chosen.tsv' % len(rows))
+    return OK if rows else NOTHING
 
 
 def version():
@@ -282,23 +352,44 @@ def version():
     return '%d.%s.%s' % (model.VERSION, rates, rules.VERSION if rules else '-')
 
 
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+
+
+def see(app):
+    """Remember the functions that use an available original name and are in neither list yet; how many are new"""
+    chosen, seen = app.choices()
+    rows = []
+    for va, x in app.survey().items():
+        if x['use'] == 'original' and va not in chosen and va not in seen:
+            cs = app.candidates(va)
+            good = [c['name'] for c in cs if c['grade'] in AVAILABLE]
+            name = next(o[0] for o in app.d.ours[va] if any(sources.same(own(o[0]), g) for g in good))
+            rows.append(choices.row(app.m, va, '', name, own(name), cs, now(), ''))
+    choices.append(choices.IN_USE, choices.SEEN, rows)
+    return len(rows)
+
+
 def update(app, a, file=None):
     """One row per day. The row of today is replaced; older rows stay as they are. Without all inputs nothing is written."""
-    file = file or HISTORY
+    file_given, file = file, file or HISTORY
     if not app.d.exe or not rules or app.bad:
         print('figures about original names not refreshed: %s' % (
             'work/reference.exe or capstone is missing' if not app.d.exe else 'tools/semnames is missing' if not rules else 'names/records/ has errors, see `check`'))
         return FAILED
+    if not file_given:
+        see(app)
     f = figures(app)
     s = f['states'].get
     git = subprocess.run(['git', 'rev-parse', '--short=9', 'HEAD'], cwd=sources.ROOT, capture_output=True, text=True).stdout.strip()
-    row = [datetime.datetime.now(datetime.timezone.utc).date().isoformat(), git, f['functions'], f['available'], f['used'], f['other'], f['generated'], f['weak'], f['missing'], f['estimated'],
-           s('candidate', 0), s('disputed', 0), s('lua', 0), s('described', 0), s('nothing', 0), version()]
+    row = [now(), git, f['functions'], f['available'], f['used'], f['other'], f['generated'], f['weak'], f['missing'], f['estimated'],
+           s('candidate', 0), s('disputed', 0), s('lua', 0), s('described', 0), s('nothing', 0), version(), f['recheck']]
     row = '\t'.join(map(str, row))
     old = []
     if os.path.exists(file):
         with open(file, encoding='utf-8') as g:
             old = [l.rstrip('\n') for l in g if re.match(r'\d{4}-\d\d-\d\d\t', l)]
+    old = [l + '\t' * (len(COLUMNS) - 1 - l.count('\t')) for l in old]      # columns that came later are empty in older rows
     if old and old[-1].split('\t')[2:] == row.split('\t')[2:]:
         print('work/name_evidence_history.tsv is up to date')
         return OK
@@ -395,14 +486,14 @@ def measure(app, a):
 
 
 COMMANDS = {'show': show, 'worst': worst, 'review-queue': queue, 'stats': stats, 'propose': state, 'support': state, 'dispute': state, 'retract': state, 'record': record,
-            'check': check, 'update': update, 'measure': measure}
+            'check': check, 'recheck': recheck, 'choose': choose, 'update': update, 'measure': measure}
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog='name_evidence', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('cmd', choices=list(COMMANDS) + ['drop'])
     p.add_argument('words', nargs='*')
-    for x in ('why', 'cites', 'by'):
+    for x in ('why', 'cites', 'by', 'since'):
         p.add_argument('--' + x)
     p.add_argument('--hard', choices=list(records.HARD))
     p.add_argument('--reader', choices=('person', 'model'), default='person')

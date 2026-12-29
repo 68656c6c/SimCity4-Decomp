@@ -8,12 +8,13 @@ Which names are the developers' own, and how sure that is: [`name-evidence.md`](
 
 | Category | Meaning | Examples |
 |---|---|---|
-| generated | a tool, an address, an offset or a counter made it | `FUN_00412345`, `iVar3`, `field_0x34`, `arg1`, `G107R` |
+| generated | a tool, an address, an offset or a counter made it | `FUN_00412345`, `F_00412345`, `iVar3`, `field_0x34`, `arg1`, `G107R` |
 | weak | someone typed it, but it says little | `p`, `tmp`, `Obj`, `qx` |
 | chosen | everything else, and short names that are conventional where they stand | `HasSection`, `count`, `i` as a loop index, `x` next to `y` |
 | excluded | not a free choice, or nothing to name | operators, constructors, `uint32_t`, padding nobody reads |
 
-An address suffix does not count: `Foo_00412345` is `Foo`, `F_00412345` is `F` (weak). `./sc4 names rules` lists all rules;
+An address suffix does not count: `Init_00412345` is `Init` (chosen). A weak word with an address, such as `F_00412345` or `Obj_00412345`, is
+generated: only the address tells it apart. `./sc4 names rules` lists all rules;
 `./sc4 names classify <name> --kind local` shows which one applies. They are in `tools/semnames/rules.py`.
 
 ## What counts as one symbol
@@ -65,7 +66,7 @@ Random samples, the same number from each kind and category, labelled by hand be
 | 4 | 322 | 23 (7.1%) |
 | 5 | 322 | 13 (4.0%) |
 
-The rules were corrected after each sample, also after the last one, so no sample measures the present rules exactly. In sample 5, precision and recall were
+The rules were corrected after each sample, also after the last one, so no sample measures the present rules exactly. Rules version 2 (weak word plus address is generated) came later still. In sample 5, precision and recall were
 97% and 95% for generated, 91% and 99% for weak, 99% and 94% for chosen. Helpers and globals were worst (5 of 35 and 5 of 33 wrong); the other kinds
 had at most one error. A sample of about 33 names per kind cannot prove an error rate below 3%. The border between weak and chosen is a matter of taste.
 

@@ -255,6 +255,7 @@ def load_original():
     r = {k: int(rows[-1][k]) for k in ('functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated')}
     if not 0 < r['available'] <= r['functions'] or sum(r[k] for k in ('used', 'other', 'generated', 'weak', 'missing')) != r['available']:
         raise ValueError('the figures do not add up')
+    r['recheck'] = int(rows[-1].get('recheck') or 0)
     return r
 
 
@@ -597,6 +598,8 @@ def sec_names(names, original, img):
                      row('Our source has a weak name', 'weak'), row('Not integrated yet', 'missing')], right_from=1),
               'For another %s functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. '
               'How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).' % n(r['estimated'])]
+        if r['recheck']:
+            o.append('%s names chosen or confirmed earlier should be looked at again: the evidence or the source has changed since.' % n(r['recheck']))
     return '\n\n'.join(['### Names'] + o) if o else ''
 
 

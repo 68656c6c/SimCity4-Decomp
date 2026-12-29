@@ -2,7 +2,7 @@
 
 classify(name, kind, type, place, siblings) -> (category, rule)
 
-  generated   made by a tool or by counting: it repeats an address, an offset, a number or a pattern
+  generated   made by a tool or by counting: it repeats an address, an offset, a number or a pattern, or is a weak word plus an address
   weak        a letter or a word that fits almost anything: a, p, tmp, data, sub
   chosen      not recognised as generated or weak. That is all it says: the name may be wrong
   excluded    nobody had a choice (operators, constructors, main), there is no name, or it marks a gap
@@ -11,7 +11,7 @@ VERSION goes up with every change that can alter an answer; figures of different
 """
 import re
 
-VERSION = 1
+VERSION = 2                    # 2: a weak stem with an address (F_00412345) is generated, not weak
 
 # --- what is not part of the name
 
@@ -140,6 +140,13 @@ def letter(c, typ, sibs, kind='local'):
 
 
 def classify(name, kind, typ='', place=None, sibs=(), flags=''):
+    cat, rule = by_word(name, kind, typ, place, sibs, flags)
+    if cat == 'weak' and kind not in ('member', 'parameter', 'local') and (plain(name) != name or GLUED.search(name)):
+        return 'generated', 'address'                          # F_00412345, Obj_00412345: only the address tells it apart
+    return cat, rule
+
+
+def by_word(name, kind, typ, place, sibs, flags):
     if not name:
         return 'excluded', 'unnamed'
     fun = kind in FUNCTIONS
@@ -242,7 +249,7 @@ def simple(n, kind, typ, sibs, had):
 
 
 REASON = {
-    ('generated', 'address'): 'only an address tells it apart: FUN_00412345, DAT_x, Fn8DDFB0',
+    ('generated', 'address'): 'only an address tells it apart: FUN_00412345, F_00412345, Obj_00412345, Fn8DDFB0',
     ('generated', 'decompiler'): 'made by the decompiler: iVar3, param_1, local_8, undefined4',
     ('generated', 'register'): 'a processor register: _edx',
     ('generated', 'scaffold'): 'made by our tools or macros to fill slots or steer the compiler: Fill, V4, W_prmw',

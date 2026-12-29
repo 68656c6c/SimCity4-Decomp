@@ -206,6 +206,15 @@ def ancestors():
     return {c: up(c, set()) for c in list(bases)}
 
 
+def ours(lines):
+    """{function: [(name in our source, file)]} of decompiled.txt"""
+    out = collections.defaultdict(list)
+    for m in map(PLACED.match, lines):
+        if m:
+            out[m.group(1)].append((undecorate(m.group(3)), m.group(4)))
+    return dict(out)
+
+
 def was(row):
     """What the archive said before we corrected the row (column `fix`), else ''"""
     old = (row.get('fix') or '').partition('was ')[2]
@@ -257,11 +266,8 @@ def build(exe_file):
         n = re.sub(r'_\d+$', '', r['method'])
         d.header[r['interface'], int(r['slot'])] = n, r['args'] or '', stack(vnames.split_signature('x(%s)' % (r['args'] or ''))[2])
         d.places[r['interface'], n].add(int(r['slot']))
-    d.ours = collections.defaultdict(list)
-    for l in open(path('reconstruction/decompiled.txt'), encoding='utf-8'):
-        m = PLACED.match(l)
-        if m:
-            d.ours[m.group(1)].append((undecorate(m.group(3)), m.group(4)))
+    with open(path('reconstruction/decompiled.txt'), encoding='utf-8') as f:
+        d.ours = ours(f)
     d.exe, d.pops, d.callers = False, {}, collections.Counter()
     if exe_file:
         d.pops, d.callers, texts, lua = scan(Exe(exe_file), {va: s for va, (s, _) in d.size.items()})
@@ -270,7 +276,7 @@ def build(exe_file):
             claim(va, 'X', 'text', '::'.join(SELF.match(s).groups()), '"%s"' % s.strip()[:70])
         for name, va, where in lua:
             claim(va, 'L', 'lua', name, 'at ' + where)
-    for k in ('claims', 'slots', 'args', 'pure', 'places', 'ours'):
+    for k in ('claims', 'slots', 'args', 'pure', 'places'):
         setattr(d, k, dict(getattr(d, k)))
     return d
 

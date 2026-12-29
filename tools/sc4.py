@@ -20,7 +20,7 @@
                  [--replaces-volatile WHY] [--with-caller VA] [--dry-run]
                                         file a match (or an improved near miss) under submissions/
     ./sc4 names <command>               generated, weak and chosen names: status, show, list, worst, check, history (docs/semantic-names.md)
-    ./sc4 names evidence <command>      evidence for original names: show, worst, stats, propose, dispute, record (docs/name-evidence.md)
+    ./sc4 names evidence <command>      evidence for original names: show, worst, recheck, choose, stats, propose, dispute, record (docs/name-evidence.md)
     ./sc4 review <command>              structural review: next, record, status, list, progress, history (docs/structural-review.md)
     ./sc4 status                        headline progress numbers
     ./sc4 readme                        regenerate README.md and its charts

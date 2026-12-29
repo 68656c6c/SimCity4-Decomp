@@ -33,14 +33,15 @@ class Rules(unittest.TestCase):
                 self.assertEqual(rules.classify(n, kind)[0], cat, (kind, n, rules.classify(n, kind)))
 
     def test_functions(self):
-        self.check('function', generated='FUN_00412345 Fn8DDFB0 G107R', weak='F_00412345 Do', chosen='HasSection_00936707 HasSection GetU16',
+        self.check('function', generated='FUN_00412345 Fn8DDFB0 G107R F_00412345 M_005066B0 Do_00412345', weak='F Do',
+                   chosen='HasSection_00936707 Init_005066B0 HasSection GetU16',
                    excluded='operator== ~cLot main')
 
     def test_locals(self):
         self.check('local', generated='iVar3 param_1 local_8 v12 arg1 _edx', weak='p tmp q', chosen='count node dst it srcStride')
 
     def test_types_and_globals(self):
-        self.check('type', generated='G107R_00401000 V4 undefined4', weak='Obj', chosen='cSC4Lot_00401000 cS3DVector3 cTV3D', excluded='uint32_t iterator')
+        self.check('type', generated='G107R_00401000 V4 undefined4 Obj_00401000 T_00401000', weak='Obj T', chosen='cSC4Lot_00401000 cS3DVector3 cTV3D', excluded='uint32_t iterator')
         self.check('global', generated='DAT_00b4685c PTR_FUN_00a80810', chosen='gClipMask_00B16130')
 
     def test_members_use_their_offset(self):
@@ -190,6 +191,11 @@ class Original(unittest.TestCase):
         text = mkreadme.sec_names({}, self.load(self.HEAD, self.ROW), 'img')
         for part in ('40 of the 100 functions', '| Our source uses it | 10 |', 'another 7 functions', 'not proof'):
             self.assertIn(part, text)
+
+    def test_names_to_look_at_again_only_when_there_are_some(self):
+        for k, there in (('', False), ('0', False), ('3', True)):
+            text = mkreadme.sec_names({}, self.load(self.HEAD + ' recheck', self.ROW + ' ' + k), 'img')
+            self.assertEqual('should be looked at again' in text, there, k)
 
     def test_bad_figures_are_refused(self):
         with self.assertRaises(ValueError):
