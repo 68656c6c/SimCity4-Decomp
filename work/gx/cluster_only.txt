@@ -14,7 +14,7 @@
 008A3E03
 008A3F3A
 008A69F9
-# file-static helper of 00819800 (not matching; its other helper 00818ED0 is in the same position but still recorded as match): dec/sub12282100_00818F00_nm.cpp matches it only with that caller in the same file
+# file-static helper of 00819800 (integrated in SUB12291748_00819800_MU.cpp): put into that file, dec/sub12282100_00818F00_nm.cpp still differs (.007), so it cannot be integrated yet
 00818F00
 # 005EBA70: dec/sub12290459_005EBA70_nm.cpp matches it only below the visible body of 005EA610 (not matching with the default STLport settings) in the same file
 005EBA70

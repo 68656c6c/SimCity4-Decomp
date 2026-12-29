@@ -1200,6 +1200,7 @@
 /INCLUDE:??_C@_0BF@OCLFCNKN@GetModuleInformation?$AA@
 /INCLUDE:??_C@_0BF@ODPGPGFO@glMultiTexCoord1fARB?$AA@
 /INCLUDE:??_C@_0BF@OFAHHCBJ@GetModuleFileNameExA?$AA@
+/INCLUDE:??_C@_0BF@OFOONNN@GDriverClass?9?9OpenGL?$AA@
 /INCLUDE:??_C@_0BF@OHDCBDCB@glMultiTexCoord2iARB?$AA@
 /INCLUDE:??_C@_0BF@OLHNOCHB@kLightingUpdateDelta?$AA@
 /INCLUDE:??_C@_0BF@OMJOLIDD@g_num_rzone_md_tiles?$AA@
@@ -1273,6 +1274,7 @@
 /INCLUDE:??_C@_0BG@IAHBNGGK@Unknown?5function?5?8?$CFs?8?$AA@
 /INCLUDE:??_C@_0BG@IBCNBGGM@reward_instance_count?$AA@
 /INCLUDE:??_C@_0BG@ICGKJPMB@g_num_cities_adjacent?$AA@
+/INCLUDE:??_C@_0BG@ICHGCKBG@GDriverWindow?9?9OpenGL?$AA@
 /INCLUDE:??_C@_0BG@IGNCNAJM@g_power_strike_chance?$AA@
 /INCLUDE:??_C@_0BG@IHGNKCIK@pop_select_car_dialog?$AA@
 /INCLUDE:??_C@_0BG@IJAFMDOF@?$DMFONT?5COLOR?$DN?$CC?$CD095a22?$CC?$AA@
@@ -1818,5 +1820,3 @@
 /INCLUDE:??_C@_0CD@BGEFNDLM@Could?5not?5initialize?5Direct?5Draw@
 /INCLUDE:??_C@_0CD@BLNIHJKD@current_resource_group_id_ca636e@
 /INCLUDE:??_C@_0CD@CDBANJKD@TRACK?5ERROR?3?5kTrackCmdMin?5lDestR@
-/INCLUDE:??_C@_0CD@CPJNNBFD@TRACK?5ERROR?3?5kTrackCmdAnd?5lDestR@
-/INCLUDE:??_C@_0CD@DAIKBJOJ@Status?3?5Recording?4?6Frame?5count?3?5@

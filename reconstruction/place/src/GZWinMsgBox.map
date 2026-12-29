@@ -1,4 +1,5 @@
 # COMDATs of src/o1/cGZWinMsgBox/GZWinMsgBox.cpp placed at their original addresses (tools/check.py)
+S ?DestroyDlg@cGZWinMsgBox@@UAE_NXZ .text$009CDB21
 S ?QueryInterface@cGZWinMsgBox@@WNI@AE_NIPAPAX@Z .text$009CDC2B
 S ?AddRef@cGZWinMsgBox@@WNI@AEIXZ .text$009CDC36
 S ?Release@cGZWinMsgBox@@WNI@AEIXZ .text$009CDC41
@@ -10,9 +11,10 @@ S ??_7cIGZWinMsgBox@@6B@ .rdata$00AE2360
 S ??_7cGZWinMsgBox@@6B@ .rdata$00AE2604
 S ??_7cGZWinMsgBox@@6BcIGZWinY@@@ .rdata$00AE2638
 S ??_7cGZWinMsgBox@@6BcGZWin@@@ .rdata$00AE2648
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+N ?MakeFillColor@cGZWin@@UAEIEEE@Z ?MakeFillColor@cGZWin@@UAEIEEE@Z$F
 N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
 N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
 N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
 N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D
-R ??0cIGZUnknown@@QAE@XZ
-R ??_7cIGZUnknown@@6B@

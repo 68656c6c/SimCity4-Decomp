@@ -1006,8 +1006,9 @@ bool cGZWinMsgBox::CreateDlgText(cIGZString *text, uint32_t flags)
 	return true;
 }
 
+// (inline: the destructor below expands it)
 #pragma code_seg(".text$009CDB21")
-bool cGZWinMsgBox::DestroyDlg()
+inline bool cGZWinMsgBox::DestroyDlg()
 {
 	return Shutdown();
 }
@@ -1049,4 +1050,12 @@ cIGZWin *cGZWinMsgBox::GetMessageText()
 	return messageText;
 }
 
+// closes the dialog; the text and the window base clean up after themselves
+#pragma code_seg(".text$009CDC6D")
+cGZWinMsgBox::~cGZWinMsgBox()
+{
+	DestroyDlg();
+}
+
 #pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6

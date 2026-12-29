@@ -139,3 +139,71 @@ int cHost8B1A80::RunScriptFile(cIGZString *src, int extra)
 	return r;
 }
 #pragma code_seg()
+
+// --- cGZWinLuaScriptView::CreateScriptView (0x008B45C0): reads a script file and opens a view for it: a grid, a folder and an entry in the list
+#include <list>
+#include "cRZAutoRefCount.h"
+class cIGZWinGrid_008B45C0 : public cIGZUnknown {};
+struct ScriptViewInfo_008B45C0                               // sScriptSource in the file of 0x008B4720
+{
+	ScriptViewInfo_008B45C0();                               // 0x008B0600
+	ScriptViewInfo_008B45C0(const ScriptViewInfo_008B45C0 &other);     // 0x008B1840
+	~ScriptViewInfo_008B45C0();                              // 0x008B0CD0
+	cRZString name;                                // +0x00
+	cRZString title;                               // +0x14
+	cRZString script;                              // +0x28
+	cRZAutoRefCount<cIGZWinGrid_008B45C0> grid;       // +0x3c
+	int field_0x40;
+};
+class cIGZWinFolders_008B45C0 : public cIGZUnknown      // iid 0xa13351b8
+{
+public:
+	virtual void AsIGZWin() = 0;
+	virtual bool AddFolder(const cIGZString &name, uint32_t id) = 0;   // +0x10
+	virtual void SetSelectedFolder(const cIGZString &name) = 0;
+	virtual void SetSelectedFolder(uint32_t id) = 0;
+	virtual void DeleteAllFolders() = 0;
+	virtual void GetSelectedFolderName(cIGZString &name) = 0;
+	virtual void GetSelectedFolderID(uint32_t &id) = 0;
+	virtual void SetFont(void *font) = 0;
+	virtual void SetOutlineBmp(void *bitmap) = 0;
+	virtual void RecalcTabs() = 0;
+	virtual void GetCount(uint32_t &count) = 0;                        // +0x34
+};
+void SanitizeScriptName_008B45C0(cRZString *name);           // 0x008B28B0
+
+class cGZWinLuaScriptView_008B45C0
+{
+public:
+	ScriptViewInfo_008B45C0 *CreateScriptView(cRZString *path);
+	void CreateAndSetupGrid(void **grid, cRZString *script);   // 0x008B2E70
+private:
+	char pad_0x000[0x130];
+	cIGZWinFolders_008B45C0 *mFolders;                 // +0x130
+	char pad_0x134[0x150 - 0x134];
+	std::list<ScriptViewInfo_008B45C0> mScriptViews;             // +0x150
+};
+
+#pragma code_seg(".text$008B45C0")
+ScriptViewInfo_008B45C0 *cGZWinLuaScriptView_008B45C0::CreateScriptView(cRZString *path)
+{
+	ScriptViewInfo_008B45C0 source;
+	source.name = *path;
+	bool loaded = false;
+	if (source.name != "=[C]")
+		loaded = ReadFile8B19D0((const cIName *)&source.name, (cStrBuf *)&source.script, 1000000);
+	if (loaded)
+	{
+		source.title = source.name;
+		SanitizeScriptName_008B45C0(&source.title);
+		CreateAndSetupGrid(source.grid.AsPPVoid(), &source.script);
+		uint32_t folderCount = 0;
+		mFolders->GetCount(folderCount);
+		mFolders->AddFolder(source.title, folderCount);
+		mScriptViews.push_back(source);
+		return &mScriptViews.back();
+	}
+	return 0;
+}
+#pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6

@@ -259,6 +259,24 @@ private:
 	int32_t unknown38, unknown3C, width, height;   // +0x38..+0x44
 };
 
+#pragma code_seg(".text$0088BD70")
+bool cDXContext::QueryInterface(uint32_t iid, void **out)
+{
+	switch (iid)
+	{
+	case 0x49D3D984:
+		*out = this;
+		break;
+	case 1:
+		*out = this;
+		break;
+	default:
+		return false;
+	}
+	AddRef();
+	return true;
+}
+
 #pragma code_seg(".text$0088C4E0")
 cDXContext::cDXContext()
 	: dd(NULL), d3d(NULL), device(NULL), front(NULL), back(NULL), depth(NULL), ddrawModule(NULL),
@@ -604,3 +622,4 @@ selected:
 
 }  // namespace nSGLDX7
 #pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6

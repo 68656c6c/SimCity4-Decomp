@@ -99,6 +99,7 @@
 "/alternatename:??$__destroy_aux@PAUcCellRow_0075B1D0@@@_STL@@YAXPAUcCellRow_0075B1D0@@0ABU__false_type@0@@Z=?G190_F_007599B0@@YAXPAUG190L_007599B0@@0@Z"
 "/alternatename:??$__destroy_aux@PAUcEffectDescription_00595060@@@_STL@@YAXPAUcEffectDescription_00595060@@0ABU__false_type@0@@Z=?FUN_0058be50@@YAXHH@Z"
 "/alternatename:??$__destroy_aux@PAUcPathEntry_005749E0@@@_STL@@YAXPAUcPathEntry_005749E0@@0ABU__false_type@0@@Z=??$__destroy_aux@PAUT_0056F740@@@_STL@@YAXPAUT_0056F740@@0ABU__false_type@0@@Z"
+"/alternatename:??$__destroy_aux@PAUcRowSpans_0075B460@@@_STL@@YAXPAUcRowSpans_0075B460@@0ABU__false_type@0@@Z=?G190_F_007599B0@@YAXPAUG190L_007599B0@@0@Z"
 "/alternatename:??$__destroy_aux@PAUcRowSpans_0075B790@@@_STL@@YAXPAUcRowSpans_0075B790@@0ABU__false_type@0@@Z=?G190_F_007599B0@@YAXPAUG190L_007599B0@@0@Z"
 "/alternatename:??$__destroy_aux@PAUcSC4DecalDescription_00595060@@@_STL@@YAXPAUcSC4DecalDescription_00595060@@0ABU__false_type@0@@Z=?FUN_00588760@@YAXHH@Z"
 "/alternatename:??$__destroy_aux@PAUcSC4NamedValue@@@_STL@@YAXPAUcSC4NamedValue@@0ABU__false_type@0@@Z=?Destroy_805150_00805150@@YAXPAUE_805150_00805150@@0@Z"
@@ -442,4 +443,3 @@
 "/alternatename:??$__uninitialized_copy_copy@U?$_Deque_iterator@UG259E3_00531B50@@U?$_Nonconst_traits@UG259E3_00531B50@@@_STL@@@_STL@@U12@U12@@_STL@@YA?AU?$_Deque_iterator@UG259E3_00531B50@@U?$_Nonconst_traits@UG259E3_00531B50@@@_STL@@@0@U10@0000U__false_type@0@@Z=??$__uninitialized_copy_copy@U?$_Deque_iterator@UG259E3_00530630@@U?$_Const_traits@UG259E3_00530630@@@_STL@@@_STL@@U?$_Deque_iterator@UG259E3_00530630@@U?$_Nonconst_traits@UG259E3_00530630@@@_STL@@@2@U32@@_STL@@YA?AU?$_Deque_iterator@UG259E3_00530630@@U?$_Nonconst_traits@UG259E3_00530630@@@_STL@@@0@U?$_Deque_iterator@UG259E3_00530630@@U?$_Const_traits@UG259E3_00530630@@@_STL@@@0@0U10@11U__false_type@0@@Z"
 "/alternatename:??$__uninitialized_fill_n@PAU?$S@$01@@IU1@@_STL@@YAPAU?$S@$01@@PAU1@IABU1@ABU__false_type@0@@Z=?h6FillN@@YAPAUh6E36@@PAU1@IPBU1@@Z"
 "/alternatename:??$__uninitialized_fill_n@PAU?$S@$08@@IU1@@_STL@@YAPAU?$S@$08@@PAU1@IABU1@ABU__false_type@0@@Z=?h6FillN@@YAPAUh6E36@@PAU1@IPBU1@@Z"
-"/alternatename:??$__uninitialized_fill_n@PAU?$pair@IV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@IU12@@_STL@@YAPAU?$pair@IV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@0@PAU10@IABU10@ABU__false_type@0@@Z=??$__copy_ptrs@PAU?$pair@II@_STL@@PAU12@@_STL@@YAPAU?$pair@II@0@PAU10@00ABU__false_type@0@@Z"

@@ -458,6 +458,21 @@ void cGDriver::PolygonOffset(int32_t units)
 	CHECK(dev->SetRenderState(0x2F, units));
 }
 
+#pragma code_seg(".text$00884810")
+void cGDriver::SetTexture(uint32_t texture, uint32_t stage)
+{
+	if (texture != stages[stage].texture)
+	{
+		sStage &s = stages[stage];
+		flag130 = false;
+		stagesDirty = true;
+		s.dirty = 1;
+		s.combineChanged = 0xFFFFFFFF;
+		s.texture = texture;
+		s.flag02 = texMgr->HasAlpha(texture);
+	}
+}
+
 #pragma code_seg(".text$00884860")
 intptr_t cGDriver::GetTexture(uint32_t stage)
 {
@@ -499,3 +514,4 @@ const char *cGDriver::GetDriverInfo() const
 
 }  // namespace nSGLDX7
 #pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6

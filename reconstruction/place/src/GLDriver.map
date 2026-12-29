@@ -29,6 +29,15 @@ S ??_7cGDriver@nSGLGL@@6BcIGZGLightingExtension@1@@ .rdata$00AC381C
 S ??_7cGDriver@nSGLGL@@6BcIGZGSnapshotExtension@1@@ .rdata$00AC384C
 S ??_7cGDriver@nSGLGL@@6BcIGZGBufferRegionExtension@1@@ .rdata$00AC385C
 S ??_7cGDriver@nSGLGL@@6BcRZRefCount@@@ .rdata$00AC388C
+S ??_C@_0BG@ICHGCKBG@GDriverWindow?9?9OpenGL?$AA@ .rdata$00AC3F14
+S ??_C@_0BF@OFOONNN@GDriverClass?9?9OpenGL?$AA@ .rdata$00AC3F2C
+S _sWindowTitle .data$00B12260
+L _sWindowTitle
+S _sCreatingDriver .bss$00B541F0
+L _sCreatingDriver
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
 R __real@4f800000
@@ -47,7 +56,9 @@ R ??_7cIGZGBufferRegionExtension@nSGLGL@@6B@
 R ??_7cIGZGSnapshotExtension@nSGLGL@@6B@
 R ??_7cIGZGLightingExtension@nSGLGL@@6B@
 R ??_7cIGZGDriver@nSGLGL@@6B@
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
 R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
 R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??_G?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPAXI@Z

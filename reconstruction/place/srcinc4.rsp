@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_0CD@CPJNNBFD@TRACK?5ERROR?3?5kTrackCmdAnd?5lDestR@
+/INCLUDE:??_C@_0CD@DAIKBJOJ@Status?3?5Recording?4?6Frame?5count?3?5@
 /INCLUDE:??_C@_0CD@DEAMJFIA@?$HM?5?5?5desirability?5?$DN?5base?5value?3?5?$CF@
 /INCLUDE:??_C@_0CD@DEICCGP@?$HM?5?5?5?$CL?5Transient?5effect?5?$CIdisabled@
 /INCLUDE:??_C@_0CD@DNLOIMMC@TRACK?5ERROR?3?5kTrackCmdNot?5lDestR@
@@ -1777,6 +1779,7 @@
 /INCLUDE:?CopyFrom@?$tSndVal2@H$0MCGEHBC@@@UAE_NPBVcSndVal2@@@Z
 /INCLUDE:?CopyFrom@?$tSndVal2@_N$0MLKJAIOB@@@UAE_NPBVcSndVal2@@@Z
 /INCLUDE:?CreateNode@?$f155MN@V?$_Rb_tree@IUf155PV0@@U?$_Select1st@Uf155PV0@@@_STL@@U?$less@I@3@V?$allocator@Uf155PV0@@@3@@_STL@@@@QAEPAU?$_Rb_tree_node@Uf155PV0@@@_STL@@ABUf155PV0@@@Z
+/INCLUDE:?DestroyDlg@cGZWinMsgBox@@UAE_NXZ
 /INCLUDE:?Distance_00638AE0@@YAHABU?$_Ht_iterator@IU?$_Const_traits@I@_STL@@IU?$hash@I@2@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@0@Z
 /INCLUDE:?DoAutoComplete@Rule@@QAE_NHHPAUTool@@@Z
 /INCLUDE:?DoBuffer@cSC4LuaHost@@WDI@AEHPBDI0@Z
@@ -1957,6 +1960,3 @@
 /INCLUDE:?GetTop@cSC4LuaHost@@WDI@AEHXZ
 /INCLUDE:?GetType@?$tSndValue@H$0MCGEHBC@@@UBEIXZ
 /INCLUDE:?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
-/INCLUDE:?GetType@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ
-/INCLUDE:?GetType@?$tSndValue@_N$0MLKJAIOB@@@UBEIXZ
-/INCLUDE:?GetValue@cGZWinScrollbar@@WEM@AEHXZ

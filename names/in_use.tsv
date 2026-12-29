@@ -4079,3 +4079,7 @@ date	function	new	original	grade
 2026-12-29	0099DE2A	cGZWin::ChildExists	Class_00ABA190::ChildExists	likely
 2026-12-29	0099EA70	cGZWin::PrivateBuffer	cGZWin::PrivateBuffer	certain
 2026-12-29	009CEA4B	cGZWinCombo::SetFillColor	cGZWinCombo::SetFillColor	certain
+2026-12-29	005F4BA0	cSC4SignpostOccupant_005F4BA0::SetDynamic	cSC4SignpostOccupant::SetDynamic	certain
+2026-12-29	007103B0	cSC4TrafficSimulator_007103B0::GetTravelTimeRatio	cSC4TrafficSimulator::GetTravelTimeRatio	likely
+2026-12-29	00884810	cGDriver::SetTexture	cGDriver::SetTexture	likely
+2026-12-29	00913F1A	cRZCmdLine_00913F1A::GetIndexOfSwitch	cRZCmdLine::GetIndexOfSwitch	certain

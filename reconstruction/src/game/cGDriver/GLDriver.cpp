@@ -52,6 +52,11 @@ IFACE96(G3v, 3, void, (void **));
 
 namespace nSGLGL
 {
+// the class and title of the driver's window, and the driver whose window is being created: file-statics here,
+// because the member loads of SetVideoMode stand before the store to 0x00B541F0 (GLDriver.h declares the first and the last as externs)
+static const char *sWindowClassName = "GDriverClass--OpenGL";   // 0x00B12260
+static const char *sWindowTitle = "GDriverWindow--OpenGL";   // 0x00B12264
+static cGDriver *sCreatingDriver;     // 0x00B541F0
 
 // (on the whole object) client arrays back to just the vertex array; ATI's
 // drivers get 32-bit textures
@@ -638,7 +643,7 @@ bool cGDriver::Shutdown()
 		if (mode.index != (uint32_t)-1)
 			SetVideoMode(-1, NULL, false, false);
 		modeCount = 0;
-		UnregisterClassA(gWindowClassName, GetModuleHandleA(NULL));
+		UnregisterClassA(sWindowClassName, GetModuleHandleA(NULL));
 	}
 }
 
@@ -977,7 +982,7 @@ static bool HandleMessage(cGDriver *driver, UINT message)
 #pragma code_seg(".text$0087EE10")
 static LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
 {
-	cGDriver *driver = gCreatingDriver;
+	cGDriver *driver = sCreatingDriver;
 	if (driver == NULL)
 		driver = (cGDriver *)GetWindowLongA(window, GWL_USERDATA);
 	else
@@ -994,7 +999,7 @@ static LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPA
 #pragma code_seg(".text$0087F120")
 BOOL cGDriver::PreRegisterClass(WNDCLASSA &wc)
 {
-	const char *className = gWindowClassName;
+	const char *className = sWindowClassName;
 	wc.style = CS_OWNDC | CS_HREDRAW | CS_VREDRAW;
 	wc.lpfnWndProc = WindowProc;
 	wc.lpszClassName = className;
@@ -1055,7 +1060,7 @@ static bool InitPixelFormat(cGDriver *driver, HWND window)
 	if (maxSize[0] >= client.right - client.left && maxSize[1] >= client.bottom - client.top)
 	{
 		driver->ResetClientState();
-		gCreatingDriver = NULL;
+		sCreatingDriver = NULL;
 		return true;
 	}
 	wglMakeCurrent(dc, NULL);
@@ -1241,7 +1246,7 @@ bool cGDriver::Init()
 	operator delete(modes);
 	HINSTANCE instance = GetModuleHandleA(NULL);
 	WNDCLASSA wc;
-	if (GetClassInfoA(instance, gWindowClassName, &wc))
+	if (GetClassInfoA(instance, sWindowClassName, &wc))
 		pendingError = GL_OUT_OF_MEMORY;
 	else
 	{
@@ -1254,7 +1259,7 @@ bool cGDriver::Init()
 		wc.hCursor = LoadCursorA(NULL, IDC_ARROW);
 		wc.hbrBackground = NULL;
 		wc.lpszMenuName = NULL;
-		wc.lpszClassName = gWindowClassName;
+		wc.lpszClassName = sWindowClassName;
 		if (!RegisterClassA(&wc))
 		{
 			modeCount = 0;
@@ -1266,5 +1271,110 @@ done:
 }
 #pragma code_seg()
 
+// the driver's window and the display mode saved before going full screen
+extern HWND gDriverWindow;           // 0x00B54294
+extern DEVMODEA gSavedDisplayMode;   // 0x00B541F8
+
+// index -1 destroys the window and restores the display mode
+#pragma code_seg(".text$0087FC90")
+void cGDriver::SetVideoMode(int32_t index, void *windowProc, bool showWindow, bool)
+{
+	if (index == -1)
+	{
+		if (mode.index != (uint32_t)-1 && gDriverWindow)
+		{
+			ResetExtensions();
+			ReleaseContext(this, gDriverWindow);
+			DestroyWindow(gDriverWindow);
+			gDriverWindow = NULL;
+			mode.index = index;
+		}
+		if (unknownBC)
+		{
+			gSavedDisplayMode.dmFields = DM_BITSPERPEL | DM_PELSWIDTH | DM_PELSHEIGHT | DM_DISPLAYFLAGS | DM_DISPLAYFREQUENCY;
+			ChangeDisplaySettingsA(&gSavedDisplayMode, CDS_RESET);
+			unknownBC = false;
+		}
+		return;
+	}
+	int frameWidth;
+	int frameHeight;
+	HINSTANCE instance = GetModuleHandleA(NULL);
+	if (index >= (int32_t)CountVideoModes())
+	{
+		pendingError = GL_INVALID_VALUE;
+		return;
+	}
+	if (mode.index != (uint32_t)-1)
+		SetVideoMode(-1, NULL, false, false);
+	if (windowProc)
+		prevWindowProc = (WNDPROC)windowProc;
+	else
+		prevWindowProc = DefWindowProcA;
+	GetVideoModeInfo(index, mode);
+	if (mode.isFullscreen)
+	{
+		gSavedDisplayMode.dmSize = sizeof(DEVMODEA);
+		EnumDisplaySettingsA(NULL, ENUM_CURRENT_SETTINGS, &gSavedDisplayMode);
+		DEVMODEA display = gSavedDisplayMode;
+		display.dmPelsWidth = mode.width;
+		display.dmPelsHeight = mode.height;
+		display.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+		if (ChangeDisplaySettingsA(&display, CDS_FULLSCREEN) == DISP_CHANGE_SUCCESSFUL)
+		{
+			unknownBC = true;
+			sCreatingDriver = this;
+			gDriverWindow = CreateWindowExA(0, sWindowClassName, sWindowTitle, WS_POPUP | WS_MAXIMIZE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN,
+				0, 0, mode.width, mode.height, NULL, NULL, instance, NULL);
+			if (!InitPixelFormat(this, gDriverWindow))
+			{
+				ResetExtensions();
+				ReleaseContext(this, gDriverWindow);
+				DestroyWindow(gDriverWindow);
+				gDriverWindow = NULL;
+			}
+			if (!gDriverWindow)
+			{
+				gSavedDisplayMode.dmFields = DM_BITSPERPEL | DM_PELSWIDTH | DM_PELSHEIGHT | DM_DISPLAYFLAGS | DM_DISPLAYFREQUENCY;
+				ChangeDisplaySettingsA(&gSavedDisplayMode, CDS_RESET);
+				unknownBC = false;
+			}
+		}
+		else
+			gDriverWindow = NULL;
+	}
+	else
+	{
+		frameWidth = GetSystemMetrics(SM_CXBORDER) * 2;
+		frameWidth += GetSystemMetrics(SM_CXEDGE) * 2;
+		frameHeight = GetSystemMetrics(SM_CYBORDER) * 2;
+		frameHeight += GetSystemMetrics(SM_CYEDGE) * 2;
+		frameHeight += GetSystemMetrics(SM_CYCAPTION);
+		sCreatingDriver = this;
+		gDriverWindow = CreateWindowExA(0, sWindowClassName, sWindowTitle, WS_CLIPSIBLINGS | WS_CLIPCHILDREN | WS_SYSMENU,
+			0, 0, mode.width + frameWidth, mode.height + frameHeight, NULL, NULL, instance, NULL);
+		if (!InitPixelFormat(this, gDriverWindow))
+		{
+			ResetExtensions();
+			ReleaseContext(this, gDriverWindow);
+			DestroyWindow(gDriverWindow);
+			gDriverWindow = NULL;
+		}
+	}
+	if (!gDriverWindow)
+	{
+		pendingError = GL_OUT_OF_MEMORY;
+		mode.index = (uint32_t)-1;
+		return;
+	}
+	if (showWindow)
+	{
+		ShowWindow(gDriverWindow, SW_SHOW);
+		UpdateWindow(gDriverWindow);
+	}
+	InitDriver(index);
+}
+
+#pragma code_seg()
 }  // namespace nSGLGL
 // submitted: alfrothull; model claude-opus-5-6
