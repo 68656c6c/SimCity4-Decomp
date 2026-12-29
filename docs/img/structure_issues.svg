@@ -24,25 +24,25 @@
 <polygon points='70.0,296.0 70.0,193.1 179.2,189.6 206.5,188.4 261.2,187.3 288.5,185.2 315.8,183.8 343.1,180.8 370.4,176.4 397.7,174.9 425.0,173.7 452.3,171.7 479.6,171.1 506.9,170.9 534.2,170.7 588.8,167.4 616.2,164.6 698.1,161.4 725.4,146.2 752.7,144.7 780.0,153.0 780.0,296.0' fill='#3b8eea' fill-opacity='0.2'/>
 <polyline points='70.0,193.1 179.2,189.6 206.5,188.4 261.2,187.3 288.5,185.2 315.8,183.8 343.1,180.8 370.4,176.4 397.7,174.9 425.0,173.7 452.3,171.7 479.6,171.1 506.9,170.9 534.2,170.7 588.8,167.4 616.2,164.6 698.1,161.4 725.4,146.2 752.7,144.7 780.0,153.0' fill='none' stroke='#3b8eea' stroke-width='2' stroke-linejoin='round'/>
 <circle cx='70.0' cy='193.1' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-03: 61,231 issues in 20,968 functions</title></circle>
-<circle cx='179.2' cy='189.6' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-07: 63,326 issues in 21,312 functions</title></circle>
-<circle cx='206.5' cy='188.4' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-08: 64,034 issues in 21,525 functions</title></circle>
-<circle cx='261.2' cy='187.3' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-10: 64,721 issues in 21,720 functions</title></circle>
-<circle cx='288.5' cy='185.2' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-11: 65,965 issues in 21,978 functions</title></circle>
-<circle cx='315.8' cy='183.8' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-12: 66,783 issues in 22,322 functions</title></circle>
-<circle cx='343.1' cy='180.8' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-13: 68,543 issues in 22,803 functions</title></circle>
-<circle cx='370.4' cy='176.4' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-14: 71,202 issues in 22,973 functions</title></circle>
-<circle cx='397.7' cy='174.9' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-15: 72,086 issues in 23,097 functions</title></circle>
-<circle cx='425.0' cy='173.7' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-16: 72,791 issues in 23,274 functions</title></circle>
-<circle cx='452.3' cy='171.7' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-17: 73,981 issues in 23,512 functions</title></circle>
-<circle cx='479.6' cy='171.1' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-18: 74,352 issues in 23,584 functions</title></circle>
-<circle cx='506.9' cy='170.9' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-19: 74,490 issues in 23,625 functions</title></circle>
-<circle cx='534.2' cy='170.7' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-20: 74,600 issues in 23,662 functions</title></circle>
-<circle cx='588.8' cy='167.4' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-22: 76,565 issues in 23,966 functions</title></circle>
-<circle cx='616.2' cy='164.6' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-23: 78,214 issues in 24,252 functions</title></circle>
-<circle cx='698.1' cy='161.4' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-26: 80,098 issues in 24,511 functions</title></circle>
-<circle cx='725.4' cy='146.2' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-27: 89,189 issues in 25,867 functions</title></circle>
-<circle cx='752.7' cy='144.7' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-28: 90,050 issues in 26,012 functions</title></circle>
-<circle cx='780.0' cy='153.0' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-29: 85,148 issues in 26,116 functions</title></circle>
+<circle cx='179.2' cy='189.6' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-07: 63,327 issues in 21,312 functions</title></circle>
+<circle cx='206.5' cy='188.4' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-08: 64,035 issues in 21,525 functions</title></circle>
+<circle cx='261.2' cy='187.3' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-10: 64,722 issues in 21,720 functions</title></circle>
+<circle cx='288.5' cy='185.2' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-11: 65,966 issues in 21,978 functions</title></circle>
+<circle cx='315.8' cy='183.8' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-12: 66,786 issues in 22,323 functions</title></circle>
+<circle cx='343.1' cy='180.8' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-13: 68,546 issues in 22,804 functions</title></circle>
+<circle cx='370.4' cy='176.4' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-14: 71,206 issues in 22,975 functions</title></circle>
+<circle cx='397.7' cy='174.9' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-15: 72,090 issues in 23,099 functions</title></circle>
+<circle cx='425.0' cy='173.7' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-16: 72,795 issues in 23,276 functions</title></circle>
+<circle cx='452.3' cy='171.7' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-17: 73,985 issues in 23,514 functions</title></circle>
+<circle cx='479.6' cy='171.1' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-18: 74,356 issues in 23,586 functions</title></circle>
+<circle cx='506.9' cy='170.9' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-19: 74,494 issues in 23,627 functions</title></circle>
+<circle cx='534.2' cy='170.7' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-20: 74,604 issues in 23,664 functions</title></circle>
+<circle cx='588.8' cy='167.4' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-22: 76,570 issues in 23,968 functions</title></circle>
+<circle cx='616.2' cy='164.6' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-23: 78,219 issues in 24,254 functions</title></circle>
+<circle cx='698.1' cy='161.4' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-26: 80,103 issues in 24,513 functions</title></circle>
+<circle cx='725.4' cy='146.2' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-27: 89,194 issues in 25,869 functions</title></circle>
+<circle cx='752.7' cy='144.7' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-28: 90,055 issues in 26,014 functions</title></circle>
+<circle cx='780.0' cy='153.0' r='7' fill='#3b8eea' fill-opacity='0'><title>2026-12-29: 85,148 issues in 26,117 functions</title></circle>
 <circle cx='780.0' cy='153.0' r='4' fill='#3b8eea'/>
 <text x='770.0' y='181.4' fill='#8b949e' text-anchor='end' font-weight='600'>85,148 counted</text>
 <path d='M752.7 86.6 V68.6 M746.7 86.6 h12 M746.7 68.6 h12' stroke='#e07b39' stroke-width='2' fill='none'/>

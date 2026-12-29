@@ -25,7 +25,7 @@ toolchain, and the progress data that the numbers below come from.
 | Stage | What it means | Progress | State |
 | --- | --- | --- | --- |
 | **Matching** | the source compiles to the original bytes | 92.02% of game code, 90.93% of the executable (bytes) | being finished |
-| **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 78.90% of functions (82.47% of bytes), and in 20.87% when their types count too | rules and tools exist; systematic repair is under way |
+| **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 78.90% of functions (82.46% of bytes), and in 20.86% when their types count too | rules and tools exist; systematic repair is under way |
 | **Semantic** | names and comments say what things mean | 51% of names are chosen rather than generated or weak; whether they are right is not measured | names are counted; giving the rest good names has not started systematically |
 
 ### By region and status
@@ -56,13 +56,13 @@ Cumulative game-code bytes integrated, by the day each source file last changed 
 
 An issue is a place that breaks one of the [structural rules](docs/structural-rules.md).
 
-- **Counted by scripts: 85,148** in 26,116 functions (third-party code left out), 3,260 per 1,000 functions; on 2026-12-03 it was 2,920. The total grows because newly matched functions bring their issues with them.
+- **Counted by scripts: 85,148** in 26,117 functions (third-party code left out), 3,260 per 1,000 functions; on 2026-12-03 it was 2,920. The total grows because newly matched functions bring their issues with them.
 - **Seen only by a reader: about 39,000** (95% range 35,000 to 45,000). This is an estimate from a random 10% of the functions, read by a language model on 2026-12-28 and corrected by an audit. It overlaps a little with the scripts' count.
 - **Nothing found is not proof:** such a function may still have problems. New rules raise the count without the code getting worse; the script counts of all dates are then computed again.
 
 ![Structural issues added and resolved](docs/img/structure_changes.svg)
 
-Since 2026-12-03: 25,604 issues came with new functions, 9,149 appeared in existing ones and 10,836 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
+Since 2026-12-03: 25,608 issues came with new functions, 9,150 appeared in existing ones and 10,841 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 ### Names
 
