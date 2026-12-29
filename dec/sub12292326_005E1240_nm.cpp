@@ -14,7 +14,7 @@ struct cISC4Lot : cIGZUnknown {
     virtual void vfn_0x24();
     virtual void vfn_0x28();
     virtual void vfn_0x2c();
-    virtual unsigned int GetFlags() const;
+    virtual unsigned int GetFlags() const;    // +0x30, bit 0: flat foundation
 };
 
 struct cS3DVector3;
@@ -47,7 +47,7 @@ bool cSC4LotRetainingWallModel::SegmentIsAdjacentToFlatLot(
 {
     int cellZ = z, cellX = x;
     int width = terrain->CellCountX();
-    z = terrain->CellCountZ();
+    z = terrain->CellCountZ();   // z is reused for the cell count; the original keeps z and reads it again for side 0
 
     if (mSide != 0) {
         if (mSide == 3)
@@ -60,12 +60,11 @@ bool cSC4LotRetainingWallModel::SegmentIsAdjacentToFlatLot(
         return false;
 
     cISC4Lot *lot = lots->GetLot(cellX, cellZ, false);
-    if (!lot)
-        return false;
-
-    return (lot->GetFlags() & 1) != 0;
+    if (lot)
+        return (lot->GetFlags() & 1) ? true : false;
+    return false;
 }
 #pragma code_seg()
 // submitted: hatingusernames; model GPT-6
-// fixes-bug: The old slot 0x30 declaration returns bool, which cannot represent the lot flag mask. Use unsigned int GetFlags() const and test bit zero so other flags alone do not mark a flat lot.
+// cleaner: Real class and method names, slot 0x30 of cISC4Lot is a flag mask (was bool).
 // improves: 005E1240
