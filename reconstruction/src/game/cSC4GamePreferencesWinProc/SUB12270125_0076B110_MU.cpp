@@ -1,6 +1,7 @@
 // cSC4GamePreferencesWinProc_0076B110::HandleControlMessage (0076B110)
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
 
 class cIGZWinBtn_0076B110 : public cIGZUnknown
 {
@@ -8,30 +9,6 @@ public:
 	virtual void vfn_0x0c_0076B110(); virtual void vfn_0x10_0076B110(); virtual void vfn_0x14_0076B110(); virtual void vfn_0x18_0076B110();
 	virtual void vfn_0x1c_0076B110();
 	virtual bool IsOn();   // 0x20
-};
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0076B110(); virtual void vfn_0x10_0076B110(); virtual void vfn_0x14_0076B110(); virtual void vfn_0x18_0076B110();
-	virtual void vfn_0x1c_0076B110(); virtual void vfn_0x20_0076B110(); virtual void vfn_0x24_0076B110(); virtual void vfn_0x28_0076B110();
-	virtual void vfn_0x2c_0076B110(); virtual void vfn_0x30_0076B110(); virtual void vfn_0x34_0076B110(); virtual void vfn_0x38_0076B110();
-	virtual void vfn_0x3c_0076B110(); virtual void vfn_0x40_0076B110(); virtual void vfn_0x44(); virtual void vfn_0x48_0076B110();
-	virtual void vfn_0x4c_0076B110(); virtual void vfn_0x50_0076B110(); virtual void vfn_0x54_0076B110(); virtual void vfn_0x58_0076B110();
-	virtual void vfn_0x5c_0076B110(); virtual void vfn_0x60(); virtual void vfn_0x64_0076B110(); virtual void vfn_0x68_0076B110();
-	virtual void vfn_0x6c_0076B110(); virtual void vfn_0x70_0076B110(); virtual void vfn_0x74_0076B110(); virtual void vfn_0x78_0076B110();
-	virtual void vfn_0x7c_0076B110(); virtual void vfn_0x80_0076B110(); virtual void vfn_0x84_0076B110(); virtual void vfn_0x88_0076B110();
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
-	virtual void vfn_0x90();
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **object);   // 0x94
-	virtual void vfn_0x98_0076B110(); virtual void vfn_0x9c_0076B110(); virtual void vfn_0xa0_0076B110(); virtual void vfn_0xa4_0076B110();
-	virtual void vfn_0xa8_0076B110(); virtual void vfn_0xac_0076B110(); virtual void vfn_0xb0_0076B110(); virtual void vfn_0xb4_0076B110();
-	virtual void vfn_0xb8_0076B110(); virtual void vfn_0xbc_0076B110(); virtual void vfn_0xc0_0076B110(); virtual void vfn_0xc4_0076B110();
-	virtual void vfn_0xc8_0076B110(); virtual void vfn_0xcc_0076B110(); virtual void vfn_0xd0_0076B110(); virtual void vfn_0xd4_0076B110();
-	virtual void vfn_0xd8_0076B110(); virtual void vfn_0xdc_0076B110(); virtual void vfn_0xe0_0076B110(); virtual void vfn_0xe4_0076B110();
-	virtual void vfn_0xe8_0076B110(); virtual void vfn_0xec_0076B110(); virtual void vfn_0xf0_0076B110(); virtual void vfn_0xf4_0076B110();
-	virtual void vfn_0xf8_0076B110(); virtual void vfn_0xfc_0076B110(); virtual void vfn_0x100_0076B110(); virtual void vfn_0x104_0076B110();
-	virtual void vfn_0x108_0076B110(); virtual void vfn_0x10c_0076B110();
-	virtual uint32_t SetFlag(uint32_t flag, bool value);   // 0x110
 };
 // the dialog of this window procedure
 class cIGZDialog_0076B110 : public cIGZUnknown

@@ -1,5 +1,7 @@
 #include <set>
 #include "cRZString.h"
+#include "cIGZWin.h"
+#include "cIGZWinMgr.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_00486D30(n) virtual void vfn_0x##n();
@@ -10,22 +12,6 @@ struct cGZPersistResourceKey
 	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
 	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
 	uint32_t type, group, instance;
-};
-class cIGZWin : public cIGZUnknown
-{
-public:
-	SLOT_00486D30(c) SLOT_00486D30(10)
-	virtual bool Shutdown();                                                  // +0x14
-	SLOT_00486D30(18) SLOT_00486D30(1c) SLOT4_00486D30(2) SLOT_00486D30(30) SLOT_00486D30(34) SLOT_00486D30(38)
-	virtual bool ChildRemove(cIGZWin *window);                                // +0x3c
-};
-class cIGZWinMgr : public cIGZUnknown
-{
-public:
-	SLOT_00486D30(c) SLOT4_00486D30(1) SLOT4_00486D30(2) SLOT4_00486D30(3) SLOT4_00486D30(4) SLOT4_00486D30(5) SLOT4_00486D30(6) SLOT4_00486D30(7) SLOT4_00486D30(8) SLOT_00486D30(90)
-	virtual cIGZWin *GZSetFocus(cIGZWin *window);                             // +0x94
-	SLOT_00486D30(98) SLOT_00486D30(9c) SLOT4_00486D30(a)
-	virtual int32_t GZMsgBox(const cIGZString &text, const cIGZString &caption, uint32_t flags, bool, uint32_t);   // +0xb0
 };
 extern cIGZWin *DAT_00b43dc8_00486D30;
 cIGZWin *FUN_005f9390_00486D30(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // creates a window from a UI resource

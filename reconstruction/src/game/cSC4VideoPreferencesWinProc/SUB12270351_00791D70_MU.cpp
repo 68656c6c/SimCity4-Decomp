@@ -2,6 +2,7 @@
 // button switches itself on and the others of its group off; the rest closes, resets or applies.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
 
 class cIGZWinBtn_00791D70 : public cIGZUnknown
 {
@@ -11,76 +12,6 @@ public:
 	virtual void vfn_0x14_00791D70();
 	virtual void ToggleOn();   // 0x18
 	virtual void ToggleOff();   // 0x1c
-};
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00791D70();
-	virtual void vfn_0x10_00791D70();
-	virtual void vfn_0x14_00791D70();
-	virtual void vfn_0x18_00791D70();
-	virtual void vfn_0x1c_00791D70();
-	virtual void vfn_0x20_00791D70();
-	virtual void vfn_0x24_00791D70();
-	virtual void vfn_0x28_00791D70();
-	virtual cIGZWin *GetParentWin();   // 0x2c
-	virtual void vfn_0x30_00791D70();
-	virtual void vfn_0x34_00791D70();
-	virtual void vfn_0x38_00791D70();
-	virtual void vfn_0x3c_00791D70();
-	virtual void vfn_0x40_00791D70();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48_00791D70();
-	virtual void vfn_0x4c_00791D70();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54_00791D70();
-	virtual void vfn_0x58_00791D70();
-	virtual void vfn_0x5c_00791D70();
-	virtual void vfn_0x60_00791D70();
-	virtual void vfn_0x64_00791D70();
-	virtual void vfn_0x68_00791D70();
-	virtual void vfn_0x6c_00791D70();
-	virtual void vfn_0x70_00791D70();
-	virtual void vfn_0x74_00791D70();
-	virtual void vfn_0x78_00791D70();
-	virtual void vfn_0x7c_00791D70();
-	virtual void vfn_0x80_00791D70();
-	virtual void vfn_0x84_00791D70();
-	virtual void vfn_0x88_00791D70();
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
-	virtual void vfn_0x90_00791D70();
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **object);   // 0x94
-	virtual void vfn_0x98_00791D70();
-	virtual void vfn_0x9c_00791D70();
-	virtual void vfn_0xa0_00791D70();
-	virtual void vfn_0xa4_00791D70();
-	virtual void vfn_0xa8_00791D70();
-	virtual void vfn_0xac_00791D70();
-	virtual void vfn_0xb0_00791D70();
-	virtual void vfn_0xb4_00791D70();
-	virtual void vfn_0xb8_00791D70();
-	virtual void vfn_0xbc_00791D70();
-	virtual void vfn_0xc0_00791D70();
-	virtual void vfn_0xc4_00791D70();
-	virtual void vfn_0xc8_00791D70();
-	virtual void vfn_0xcc_00791D70();
-	virtual void vfn_0xd0_00791D70();
-	virtual void vfn_0xd4_00791D70();
-	virtual void vfn_0xd8_00791D70();
-	virtual void vfn_0xdc_00791D70();
-	virtual void vfn_0xe0_00791D70();
-	virtual void vfn_0xe4_00791D70();
-	virtual void vfn_0xe8_00791D70();
-	virtual void vfn_0xec_00791D70();
-	virtual void vfn_0xf0_00791D70();
-	virtual void vfn_0xf4_00791D70();
-	virtual void vfn_0xf8_00791D70();
-	virtual void vfn_0xfc_00791D70();
-	virtual void vfn_0x100_00791D70();
-	virtual void vfn_0x104_00791D70();
-	virtual void vfn_0x108_00791D70();
-	virtual void vfn_0x10c_00791D70();
-	virtual void SetFlag(uint32_t flag, bool on);   // 0x110
 };
 class cISC4Dialog_00791D70 : public cIGZUnknown
 {

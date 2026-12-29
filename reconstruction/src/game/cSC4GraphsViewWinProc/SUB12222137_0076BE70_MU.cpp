@@ -4,6 +4,8 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZGraphicSystem.h"
+#include "cIGZWin.h"
 
 class cIGZDate_0076BE70 : public cIGZUnknown
 {
@@ -113,21 +115,7 @@ public:
 	virtual bool GetBtnFlag(int state);   // +0x10
 };
 
-// The graph window: the axis settings are its second interface.
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0076BE70(); virtual void vfn_0x10_0076BE70(); virtual void vfn_0x14_0076BE70(); virtual void vfn_0x18_0076BE70();
-	virtual void vfn_0x1C_0076BE70(); virtual void vfn_0x20_0076BE70(); virtual void vfn_0x24_0076BE70(); virtual void vfn_0x28_0076BE70();
-	virtual void vfn_0x2C_0076BE70(); virtual void vfn_0x30_0076BE70(); virtual void vfn_0x34_0076BE70(); virtual void vfn_0x38_0076BE70();
-	virtual void vfn_0x3C_0076BE70(); virtual void vfn_0x40_0076BE70(); virtual void vfn_0x44_0076BE70(); virtual void vfn_0x48_0076BE70();
-	virtual void vfn_0x4C_0076BE70(); virtual void vfn_0x50_0076BE70(); virtual void vfn_0x54_0076BE70(); virtual void vfn_0x58_0076BE70();
-	virtual void vfn_0x5C_0076BE70(); virtual void vfn_0x60_0076BE70(); virtual void vfn_0x64_0076BE70(); virtual void vfn_0x68_0076BE70();
-	virtual void vfn_0x6C_0076BE70(); virtual void vfn_0x70_0076BE70(); virtual void vfn_0x74_0076BE70(); virtual void vfn_0x78_0076BE70();
-	virtual void vfn_0x7C_0076BE70(); virtual void vfn_0x80_0076BE70(); virtual void vfn_0x84_0076BE70(); virtual void vfn_0x88_0076BE70();
-	virtual void vfn_0x8C_0076BE70();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **child);   // +0x90
-};
+// (the axis settings are the second interface of the graph window)
 class cIGZGraphAxes_0076BE70
 {
 public:
@@ -180,22 +168,8 @@ public:
 	virtual void vfn_0x7C_0076BE70();
 	virtual cISC4DataHistory_0076BE70 *GetHistoryWarehouse();   // +0x80
 };
-class cIGZGraphicSystem : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_0076BE70(); virtual void vfn_0x10_0076BE70(); virtual void vfn_0x14_0076BE70(); virtual void vfn_0x18_0076BE70();
-	virtual void vfn_0x1C_0076BE70(); virtual void vfn_0x20_0076BE70(); virtual void vfn_0x24_0076BE70(); virtual void vfn_0x28_0076BE70();
-	virtual void vfn_0x2C_0076BE70(); virtual void vfn_0x30_0076BE70(); virtual void vfn_0x34_0076BE70(); virtual void vfn_0x38_0076BE70();
-	virtual void vfn_0x3C_0076BE70(); virtual void vfn_0x40_0076BE70(); virtual void vfn_0x44_0076BE70(); virtual void vfn_0x48_0076BE70();
-	virtual void vfn_0x4C_0076BE70(); virtual void vfn_0x50_0076BE70(); virtual void vfn_0x54_0076BE70(); virtual void vfn_0x58_0076BE70();
-	virtual void vfn_0x5C_0076BE70(); virtual void vfn_0x60_0076BE70(); virtual void vfn_0x64_0076BE70(); virtual void vfn_0x68_0076BE70();
-	virtual void vfn_0x6C_0076BE70(); virtual void vfn_0x70_0076BE70(); virtual void vfn_0x74_0076BE70(); virtual void vfn_0x78_0076BE70();
-	virtual void vfn_0x7C_0076BE70(); virtual void vfn_0x80_0076BE70(); virtual void vfn_0x84_0076BE70();
-	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue);   // +0x88
-};
 extern cISC4Simulator_0076BE70 *gSimulator_0076BE70;          // 0x00B43D5C
 extern cISC4City_0076BE70 *gCity_0076BE70;                    // 0x00B43CEC
-cIGZGraphicSystem *RZGetGraphicSystem();    // 0x00913C1A
 
 struct sTimeScale_0076BE70
 {

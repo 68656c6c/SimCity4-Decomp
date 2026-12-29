@@ -1,3 +1,4 @@
+#include "cIGZWin.h"
 #include <hash_map>
 #include <list>
 #include <vector>
@@ -88,7 +89,6 @@ struct cISC4View3DWin_006F3B70
 	virtual void vfn_0xb4_006F3B70();
 	virtual bool GetGlobalEffectTriggerState(unsigned id);   // +0xb8
 };
-struct cIGZWin { virtual bool QueryInterface(unsigned iid, void **object); };
 struct cISC4ZoneGrid_006F3B70
 {
 	virtual void vfn_0x00_006F3B70(); virtual void vfn_0x04_006F3B70(); virtual void vfn_0x08_006F3B70(); virtual void vfn_0x0c_006F3B70(); virtual void vfn_0x10_006F3B70(); virtual void vfn_0x14_006F3B70();

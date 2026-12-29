@@ -8,6 +8,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
 
 struct cIGZFramework {
 	virtual void vfn_0x00_004C38D0(); virtual void vfn_0x04_004C38D0(); virtual void vfn_0x08_004C38D0(); virtual void vfn_0x0c_004C38D0(); virtual void vfn_0x10_004C38D0();
@@ -282,7 +283,6 @@ public:
 };
 extern cSC4Camera_004C38D0 *gCamera_004C38D0;                               // 0x00B43DD8
 
-class cIGZWin : public cIGZUnknown {};
 bool GetButtonToggleState_004C38D0(cIGZWin *window, uint32_t id);  // 0x009AFEBC
 
 // how a path of one travel type is drawn

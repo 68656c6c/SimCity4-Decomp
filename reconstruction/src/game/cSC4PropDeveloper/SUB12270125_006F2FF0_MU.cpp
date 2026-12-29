@@ -5,6 +5,7 @@
 #include <list>
 #include <vector>
 #include "gzcom.h"
+#include "cIGZWin.h"
 
 class cISCPropertyHolder_006F2FF0 : public cIGZUnknown
 {
@@ -36,9 +37,6 @@ class cISC4View3DWin_006F2FF0 : public cIGZUnknown
 {
 };
 
-class cIGZWin : public cIGZUnknown
-{
-};
 extern cIGZWin *DAT_00b43dc8_006F2FF0;
 
 bool GetPropertyValue_006F2FF0(cISCPropertyHolder_006F2FF0 *properties, uint32_t id, uint8_t &value);         // 0x005FD3C0

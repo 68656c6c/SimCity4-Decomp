@@ -4084,3 +4084,5 @@ date	function	new	original	grade
 2026-12-29	00884810	cGDriver::SetTexture	cGDriver::SetTexture	likely
 2026-12-29	00913F1A	cRZCmdLine_00913F1A::GetIndexOfSwitch	cRZCmdLine::GetIndexOfSwitch	certain
 2026-12-29	00670300	convertStringToFloatValue_00670300	convertStringToFloatValue	likely
+2026-12-29	009A62CF	cGZWinGrid::SetFillColor	cGZWinGrid::SetFillColor	likely
+2026-12-29	009C16A9	cGZWinText::SetFillColor	Class_00ABA190::SetFillColor	likely

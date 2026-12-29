@@ -5,7 +5,7 @@ S ??$_Destroy@PAUcItem@@@_STL@@YAXPAUcItem@@0@Z .text$009CBAE2
 S ??1?$vector@UcItem@@V?$allocator@UcItem@@@_STL@@@_STL@@QAE@XZ .text$009CBAFB
 S ?erase@?$vector@UcItem@@V?$allocator@UcItem@@@_STL@@@_STL@@QAEPAUcItem@@PAU3@0@Z .text$009CBB19
 S ?QueryInterface@cGZWinB@@W3AE_NIPAPAX@Z .text$009CBD0E
-S ?SetFillColorNative@cGZWinB@@W3AEXI@Z .text$009CBD16
+S ?SetFillColor@cGZWinB@@W3AEXI@Z .text$009CBD16
 S ??_EcGZWinB@@W3AEPAXI@Z .text$009CBD1E
 S ??_GcGZWinB@@UAEPAXI@Z .text$009CBEA4
 S ?AddRef@cGZWinB@@W3AEIXZ .text$009D6608

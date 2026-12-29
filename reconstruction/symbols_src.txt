@@ -1625,7 +1625,7 @@
 00000000 X ?SetBackgroundOpaque@cGZWinText@@UAE_N_N@Z  # src/o1/cGZWinText/GZWinText.cpp
 00000000 X ?SetCaption@cGZWinText@@UAEAAVcIGZString@@ABV2@@Z  # src/o1/cGZWinText/GZWinText.cpp
 00000000 X ?SetCaption@cGZWinText@@WNI@AEAAVcIGZString@@ABV2@@Z  # src/o1/cGZWinText/GZWinText.cpp
-00000000 X ?SetFillColorNative@cGZWinText@@UAEXI@Z  # src/o1/cGZWinText/GZWinText.cpp
+00000000 X ?SetFillColor@cGZWinText@@UAEXI@Z  # src/o1/cGZWinText/GZWinText.cpp
 00000000 X ?SetFont@cGZWinText@@UAE_NPAVcIGZFont@@@Z  # src/o1/cGZWinText/GZWinText.cpp
 00000000 X ?SetFontStyle@cGZWinText@@UAE_NI@Z  # src/o1/cGZWinText/GZWinText.cpp
 00000000 X ?SetGutters@cGZWinText@@UAE_NCC@Z  # src/o1/cGZWinText/GZWinText.cpp
@@ -2516,7 +2516,7 @@
 00000000 X ?QueryInterface@cGZWinBMP@@UAE_NIPAPAX@Z  # src/o1/cGZWinBMP/GZWinBMP.cpp
 00000000 X ?QueryInterface@cGZWinBMP@@WNI@AE_NIPAPAX@Z  # src/o1/cGZWinBMP/GZWinBMP.cpp
 00000000 X ?SetAlphaBlending@cGZWinBMP@@UAEX_NM@Z  # src/o1/cGZWinBMP/GZWinBMP.cpp
-00000000 X ?SetBMP@cGZWinBMP@@UAEXPAVcIGZBitmap@@@Z  # src/o1/cGZWinBMP/GZWinBMP.cpp
+00000000 X ?SetBMP@cGZWinBMP@@UAEXPAVcIGZBuffer@@@Z  # src/o1/cGZWinBMP/GZWinBMP.cpp
 00000000 X ?SetImageArea@cGZWinBMP@@UAEXPBUcRZRect@@@Z  # src/o1/cGZWinBMP/GZWinBMP.cpp
 00000000 X ?SetSourceBufferAreaFromWindowArea@cGZWinBMP@@QAEXPBUcRZRect@@@Z  # src/o1/cGZWinBMP/GZWinBMP.cpp
 00000000 X ?SetWinBMPFlag@cGZWinBMP@@UAEXI_N@Z  # src/o1/cGZWinBMP/GZWinBMP.cpp
@@ -2576,8 +2576,8 @@
 00000000 X ?SetColor1Native@cGZWinB@@UAEXI@Z  # src/o1/cGZWinB/GZWinClassB.cpp
 00000000 X ?SetColor2Native@cGZWinB@@UAEXI@Z  # src/o1/cGZWinB/GZWinClassB.cpp
 00000000 X ?SetColor@cGZWinB@@UAEXHEEE@Z  # src/o1/cGZWinB/GZWinClassB.cpp
-00000000 X ?SetFillColorNative@cGZWinB@@UAEXI@Z  # src/o1/cGZWinB/GZWinClassB.cpp
-00000000 X ?SetFillColorNative@cGZWinB@@W3AEXI@Z  # src/o1/cGZWinB/GZWinClassB.cpp
+00000000 X ?SetFillColor@cGZWinB@@UAEXI@Z  # src/o1/cGZWinB/GZWinClassB.cpp
+00000000 X ?SetFillColor@cGZWinB@@W3AEXI@Z  # src/o1/cGZWinB/GZWinClassB.cpp
 00000000 X ?SetStyle@cGZWinB@@UAEXI@Z  # src/o1/cGZWinB/GZWinClassB.cpp
 00000000 X ?erase@?$vector@UcItem@@V?$allocator@UcItem@@@_STL@@@_STL@@QAEPAUcItem@@PAU3@0@Z  # src/o1/cGZWinB/GZWinClassB.cpp
 00000000 X ??$__copy@U?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@U12@H@_STL@@YA?AU?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z  # src/o1/cGZPersistResourceManager/GZPersistResourceManager.cpp
@@ -6723,7 +6723,7 @@
 00000000 X ?GZMsgBox@cGZWinMgrBase@@UAEHABVcIGZString@@0I_NI@Z  # src/o1/cGZWinMgrBase/GZWinMgrBase2.cpp
 00000000 X ?GZReleaseCapture@cGZWinMgrBase@@UAE_NPAVcIGZWin@@@Z  # src/o1/cGZWinMgrBase/GZWinMgrBase2.cpp
 00000000 X ?GZSetFocus@cGZWinMgrBase@@UAEPAVcIGZWin@@PAV2@@Z  # src/o1/cGZWinMgrBase/GZWinMgrBase2.cpp
-00000000 X ?GZShowCursor@cGZWinMgrBase@@UAEII@Z  # src/o1/cGZWinMgrBase/GZWinMgrBase2.cpp
+00000000 X ?GZShowCursor@cGZWinMgrBase@@UAEI_N@Z  # src/o1/cGZWinMgrBase/GZWinMgrBase2.cpp
 00000000 X ?GetMainWinAs@cGZWinMgrBase@@UAE_NIPAPAX@Z  # src/o1/cGZWinMgrBase/GZWinMgrBase2.cpp
 00000000 X ?GetWindowFromPoint@cGZWinMgrBase@@UAEPAVcIGZWin@@HH@Z  # src/o1/cGZWinMgrBase/GZWinMgrBase2.cpp
 00000000 X ?Init@cGZWinMgrBase@@UAE_NXZ  # src/o1/cGZWinMgrBase/GZWinMgrBase2.cpp
@@ -7908,7 +7908,7 @@
 00000000 X ?AddRef@cGZWinDnDMgr@@WM@AEIXZ  # src/o1/cGZWinDnDMgr/GZWinDnDMgr.cpp
 00000000 X ?CancelDrag@cGZWinDnDMgr@@UAE_NXZ  # src/o1/cGZWinDnDMgr/GZWinDnDMgr.cpp
 00000000 X ?ClearDragState@cGZWinDnDMgr@@QAEXXZ  # src/o1/cGZWinDnDMgr/GZWinDnDMgr.cpp
-00000000 X ?CreateDragData@cGZWinDnDMgr@@UAEXPAUcDragData@@IAAVcVarMem@@PAVcIGZWin@@IHHPAVcIGZDragBuf@@3@Z  # src/o1/cGZWinDnDMgr/GZWinDnDMgr.cpp
+00000000 X ?CreateDragData@cGZWinDnDMgr@@UAEXPAUcDragData@@IAAVcVarMem@@PAVcIGZWin@@IHHPAVcIGZBuffer@@3@Z  # src/o1/cGZWinDnDMgr/GZWinDnDMgr.cpp
 00000000 X ?DetachFromParent@cGZWinDnDMgr@@QAEXXZ  # src/o1/cGZWinDnDMgr/GZWinDnDMgr.cpp
 00000000 X ?DnDEnumCb@@YA_NPAVcIGZWin@@IPAX1@Z  # src/o1/cGZWinDnDMgr/GZWinDnDMgr.cpp
 00000000 X ?Drop@cGZWinDnDMgr@@UAE_NXZ  # src/o1/cGZWinDnDMgr/GZWinDnDMgr.cpp
@@ -10944,16 +10944,16 @@
 00000000 X ?GetEdgeColor@cGZWinFlatRect@@UAEXIAAE00@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
 00000000 X ?GetEdgeColorsNative@cGZWinFlatRect@@UAEXAAI000@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
 00000000 X ?GetEdgeFlags@cGZWinFlatRect@@UAEIXZ  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
-00000000 X ?GetFillColorNative@cGZWinFlatRect@@UAEIXZ  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
-00000000 X ?GetFillColorRGB@cGZWinFlatRect@@UAEXAAE00@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
+00000000 X ?GetFillColor@cGZWinFlatRect@@UAEIXZ  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
+00000000 X ?GetFillColor@cGZWinFlatRect@@UAEXAAE00@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
 00000000 X ?QueryInterface@cGZWinFlatRect@@UAE_NIPAPAX@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
 00000000 X ?SetEdgeColor@cGZWinFlatRect@@UAEXIEEE@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
 00000000 X ?SetEdgeColorNative@cGZWinFlatRect@@UAEXI@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
 00000000 X ?SetEdgeColorRGB@cGZWinFlatRect@@UAEXEEE@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
 00000000 X ?SetEdgeColorsNative@cGZWinFlatRect@@UAEXIIII@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
 00000000 X ?SetEdgeFlags@cGZWinFlatRect@@UAE_NE@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
-00000000 X ?SetFillColorNative@cGZWinFlatRect@@UAEXI@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
-00000000 X ?SetFillColorRGB@cGZWinFlatRect@@UAEXEEE@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
+00000000 X ?SetFillColor@cGZWinFlatRect@@UAEXI@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
+00000000 X ?SetFillColor@cGZWinFlatRect@@UAEXEEE@Z  # src/o1/cGZWinFlatRect/HV1_WinFlatRect.cpp
 00000000 X ?ColumnAtX@cTEI2@@QAEXIPAIH@Z  # src/o1/cGZWinTextEdit/HV1_TextEdit82.cpp
 00000000 X ?LayoutScrollbars@cTEOuter@@QAE_NXZ  # src/o1/cGZWinTextEdit/HV1_TextEdit82.cpp
 00000000 X ?PointAt@cTEI2@@QAEXIIPAH0@Z  # src/o1/cGZWinTextEdit/HV1_TextEdit82.cpp
@@ -30448,7 +30448,7 @@
 00000000 X ?ChooseRandomExemplarByFilter@AM_50C_0050C0D0@@QAEPAUEnt_50C_0050C0D0@@KIIII@Z  # src/game/cSC4AutomataManager/SUB12131230_0050C0D0_MU.cpp
 00000000 X ?AddToRenderer@P_5CA960_005CA960@@QAEXXZ  # src/game/cSC4ConstructionOccupant/SUB12131230_005CA960_MU.cpp
 00000000 X ?SetPos@Occ_005F4E90@@UAEXPAUV3_005F4E90@@@Z  # src/game/_unsorted/SUB12131230_005F4E90_MU.cpp
-00000000 X ?GetWindowRestoreLocation@cSLWinLocationSaver_006036D0@@UAE_NPAUcIGZWin@@AAJ1_N@Z  # src/game/_unsorted/SUB12131230_006036D0_MU.cpp
+00000000 X ?GetWindowRestoreLocation@cSLWinLocationSaver_006036D0@@UAE_NPAVcIGZWin@@AAJ1_N@Z  # src/game/_unsorted/SUB12131230_006036D0_MU.cpp
 00000000 X ?SetStationFunding@cSC4PoliceSimulator_006AD530@@QAE_NPAUcISC4Occupant_006AD530@@ABUSC4Percentage_006AD530@@@Z  # src/game/cSC4FireProtectionSimulator/SUB12131230_006AD530_MU.cpp
 00000000 X ?GetStationFunding@cSC4PoliceSimulator_006E08D0@@QBE_NPAUcISC4Occupant_006E08D0@@PAJPAUSC4Percentage_006E08D0@@@Z  # src/game/cSC4PoliceSimulator/SUB12131230_006E08D0_MU.cpp
 00000000 X ?GetJailCurrentUpkeepCost@cSC4PoliceSimulator_006E0A40@@QAEJPAUcISC4Occupant_006E0A40@@@Z  # src/game/cSC4PoliceSimulator/SUB12131230_006E0A40_MU.cpp
@@ -31867,7 +31867,7 @@
 00000000 X ?Layout@cRunB_0090962B@@QAE_NPAUcHtmlCtx_0090962B@@@Z  # src/o1/cHTMLIMG/SUB12181843_0090962B_MU.cpp
 00000000 X ?FillPolygon@cSpanList_00932700@@QAEXPBMH@Z  # src/game/cRZSpanList/SUB12181843_00932700_MU.cpp
 00000000 X ?LoadResourceSpec@cSndIniD5_0093657D@@QAE_NHPBVcRZString@@@Z  # src/o1/cHitIniFile/SUB12181843_0093657D_MU.cpp
-00000000 X ?DrawItem@cGZWinF2@@QAEXPAVcIGZWinSurface@@PAUcItemF2@@HH@Z  # src/o1/cGZWinTreeView/SUB12181843_009D0CB1_MU.cpp
+00000000 X ?DrawItem@cGZWinF2@@QAEXPAVcIGZBuffer@@PAUcItemF2@@HH@Z  # src/o1/cGZWinTreeView/SUB12181843_009D0CB1_MU.cpp
 00000000 X ?gen2_A076B0_00A076B0@@YAHPAUGifFile_00A076B0@@PAEH@Z  # src/icl/_unsorted/SUB12181843_00A076B0_MU.cpp
 00000000 X ?Update@G995c_Obj_0065AB50@@QAEXXZ  # src/game/cSC4UndergroundOccupant/SUB12182122_0065AB50_MU.cpp
 00000000 X ?FUN_006ceba0_006CEBA0@@YA_NPAUCity_EBA0_006CEBA0@@HHPAH1@Z  # src/game/_unsorted/SUB12182122_006CEBA0_MU.cpp
@@ -32256,7 +32256,7 @@
 00000000 X ?Fill24@cGZImageConv2_0097C995@@QAE_NPBUtBih_0097C995@@PBE@Z  # src/o1/_unsorted/SUB12220154_0097C995_MU.cpp
 00000000 X ?ShutdownCache@cGZBufferSimGLCache_009913B0@@QAEXXZ  # src/game/_unsorted/SUB12220154_009913B0_MU.cpp
 00000000 X ?PlotPresent@cGZWin@@UAE_NXZ  # src/o1/cGZWin/SUB12220154_0099C498_MU.cpp
-00000000 X ?MakeButtonImage@cGZWinFileBrowser_009A0FEE@@QAE_NPAPAVcIGZWinSurface@@@Z  # src/o1/cGZWinFileBrowser/SUB12220154_009A0FEE_MU.cpp
+00000000 X ?MakeButtonImage@cGZWinFileBrowser_009A0FEE@@QAE_NPAPAVcIGZBuffer@@@Z  # src/o1/cGZWinFileBrowser/SUB12220154_009A0FEE_MU.cpp
 00000000 X ?Slot93@cGZWinFileBrowser_009A330C@@UAE_NXZ  # src/o1/cGZWinFileBrowser/SUB12220154_009A330C_MU.cpp
 00000000 X ?FitStringIntoWidth_009A3B67@@YAXAAVcRZString@@HPAVcIGZFont_009A3B67@@@Z  # src/o1/cGZWinFileBrowser/SUB12220154_009A3B67_MU.cpp
 00000000 X ?Method9A7405@cGZWinGrid_009A7405@@QAE_NXZ  # src/o1/cGZWinGrid/SUB12220154_009A7405_MU.cpp
@@ -35972,7 +35972,7 @@
 00000000 X ?SetDefaultTextWrapping@cGZWinGrid@@UAE_N_N@Z  # src/o1/cGZWinGrid/GZWinGrid.cpp
 00000000 X ?SetExtraData@cGZWinGrid@@UAE_NPAX@Z  # src/o1/cGZWinGrid/GZWinGrid.cpp
 00000000 X ?SetExtraDataObject@cGZWinGrid@@UAE_NPAVcIGZUnknown@@@Z  # src/o1/cGZWinGrid/GZWinGrid.cpp
-00000000 X ?SetFillColorNative@cGZWinGrid@@UAEXI@Z  # src/o1/cGZWinGrid/GZWinGrid.cpp
+00000000 X ?SetFillColor@cGZWinGrid@@UAEXI@Z  # src/o1/cGZWinGrid/GZWinGrid.cpp
 00000000 X ?SetFirstVisibleCell@cGZWinGrid@@UAE_NHH@Z  # src/o1/cGZWinGrid/GZWinGrid.cpp
 00000000 X ?SetFlag@cGZWinGrid@@UAEII_N@Z  # src/o1/cGZWinGrid/GZWinGrid.cpp
 00000000 X ?SetFlagBits@cGZWinGrid@@UAEXI@Z  # src/o1/cGZWinGrid/GZWinGrid.cpp

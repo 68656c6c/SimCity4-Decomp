@@ -1,5 +1,4 @@
 # COMDATs of src/o1/cGZWinGrid/GZWinGrid.cpp placed at their original addresses (tools/check.py)
-R ??0cGZMessage@@QAE@XZ
 N ?GZOnKillFocus@cGZWin@@UAE_NPAVcIGZWin@@@Z ?GZOnKillFocus@cGZWin@@UAE_NPAVcIGZWin@@@Z$F
 N ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z$F
 N ?GZOnSetFocus@cGZWin@@UAE_NPAVcIGZWin@@@Z ?GZOnSetFocus@cGZWin@@UAE_NPAVcIGZWin@@@Z$F

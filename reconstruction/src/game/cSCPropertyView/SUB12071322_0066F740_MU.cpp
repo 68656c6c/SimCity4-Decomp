@@ -1,3 +1,5 @@
+#include "cIGZWin.h"
+#include "cRZString.h"
 #include <map>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -8,14 +10,11 @@
 #define V16 V8 V8
 #define V32 V16 V16
 #define V64 V32 V32
-struct cIGZUnknown { virtual bool QueryInterface(unsigned long iid, void** out); virtual int AddRef(); virtual int Release(); };
 struct cIGZString;
-struct cRZString { void* vt; char body[0x10]; cRZString(); ~cRZString(); };
 struct cIListCtrl_0066F740 : cIGZUnknown { V16 V8 V2 V1 virtual unsigned GetSelection(); };
 struct cITextCtrl_0066F740 : cIGZUnknown { V1 virtual void SetText(cRZString* s); };
 struct cIViewImpl_0066F740 { V64 V4 V1 virtual void Activate(); virtual void Deactivate(); };
 struct cIValueEditView_0066F740 { V2 V1 virtual cIViewImpl_0066F740* GetImpl(); };
-struct cIGZWin : cIGZUnknown { };
 template<class T> struct cRZAutoRefCount_0080E810_0066F740 { T* p; cRZAutoRefCount_0080E810_0066F740() : p(0) {} };
 class cISCValueEditView_0080E810_0066F740;
 void FUN_0066e430_0066F740(unsigned long key, cRZString* s);

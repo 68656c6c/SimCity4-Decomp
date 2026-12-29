@@ -1,5 +1,8 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZBuffer.h"
+#include "cIGZWin.h"
+#include "cIGZWinMgr.h"
 
 class cISC4App_00438860 : public cIGZUnknown
 {
@@ -137,130 +140,17 @@ public:
 	virtual void vfn_0x118_00438860();
 	virtual cIGZUnknown *vfn_0x11c();   // 0x11c
 };
-class cIGZBuffer : public cIGZUnknown
-{
-};
 class cIGZWinBMP_00438860 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_00438860();
 	virtual void SetBMP(cIGZBuffer *image);   // 0x10
 };
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00438860();
-	virtual void vfn_0x10_00438860();
-	virtual void vfn_0x14_00438860();
-	virtual void vfn_0x18_00438860();
-	virtual void vfn_0x1c_00438860();
-	virtual void vfn_0x20_00438860();
-	virtual void vfn_0x24_00438860();
-	virtual void vfn_0x28_00438860();
-	virtual cIGZWin *GetParentWin();   // 0x2c
-	virtual void vfn_0x30_00438860();
-	virtual void vfn_0x34_00438860();
-	virtual void vfn_0x38_00438860();
-	virtual void vfn_0x3c_00438860();
-	virtual void vfn_0x40_00438860();
-	virtual void vfn_0x44_00438860();
-	virtual void vfn_0x48_00438860();
-	virtual void vfn_0x4c_00438860();
-	virtual void vfn_0x50_00438860();
-	virtual void vfn_0x54_00438860();
-	virtual void vfn_0x58_00438860();
-	virtual void vfn_0x5c_00438860();
-	virtual void vfn_0x60_00438860();
-	virtual void vfn_0x64_00438860();
-	virtual void vfn_0x68_00438860();
-	virtual void vfn_0x6c_00438860();
-	virtual void vfn_0x70_00438860();
-	virtual void vfn_0x74_00438860();
-	virtual void vfn_0x78_00438860();
-	virtual void vfn_0x7c_00438860();
-	virtual void vfn_0x80_00438860();
-	virtual void vfn_0x84_00438860();
-	virtual void vfn_0x88_00438860();
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
-	virtual void vfn_0x90_00438860();
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **object);   // 0x94
-	virtual void vfn_0x98_00438860();
-	virtual void vfn_0x9c_00438860();
-	virtual void vfn_0xa0_00438860();
-	virtual int GetW();   // 0xa4
-	virtual int GetH();   // 0xa8
-	virtual void vfn_0xac_00438860();
-	virtual void vfn_0xb0_00438860();
-	virtual void vfn_0xb4_00438860();
-	virtual void vfn_0xb8_00438860();
-	virtual void vfn_0xbc_00438860();
-	virtual void vfn_0xc0_00438860();
-	virtual void vfn_0xc4_00438860();
-	virtual void vfn_0xc8_00438860();
-	virtual void vfn_0xcc_00438860();
-	virtual void vfn_0xd0_00438860();
-	virtual void vfn_0xd4_00438860();
-	virtual void vfn_0xd8_00438860();
-	virtual void vfn_0xdc_00438860();
-	virtual void vfn_0xe0_00438860();
-	virtual void vfn_0xe4_00438860();
-	virtual void vfn_0xe8_00438860();
-	virtual void vfn_0xec_00438860();
-	virtual void vfn_0xf0_00438860();
-	virtual void vfn_0xf4_00438860();
-	virtual void vfn_0xf8_00438860();
-	virtual void vfn_0xfc_00438860();
-	virtual void vfn_0x100_00438860();
-	virtual void vfn_0x104_00438860();
-	virtual void vfn_0x108_00438860();
-	virtual void vfn_0x10c_00438860();
-	virtual void SetFlag(uint32_t flag, bool value);   // 0x110
-};
 class cIGZWinOwner_00438860 : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsWin();   // 0x0c
 };
-class cIGZWinMgr : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00438860();
-	virtual void vfn_0x10_00438860();
-	virtual void vfn_0x14_00438860();
-	virtual void vfn_0x18_00438860();
-	virtual void vfn_0x1c_00438860();
-	virtual void vfn_0x20_00438860();
-	virtual void vfn_0x24_00438860();
-	virtual void vfn_0x28_00438860();
-	virtual void vfn_0x2c_00438860();
-	virtual void vfn_0x30_00438860();
-	virtual void vfn_0x34_00438860();
-	virtual void vfn_0x38_00438860();
-	virtual void vfn_0x3c_00438860();
-	virtual void vfn_0x40_00438860();
-	virtual void vfn_0x44_00438860();
-	virtual void vfn_0x48_00438860();
-	virtual void vfn_0x4c_00438860();
-	virtual void vfn_0x50_00438860();
-	virtual void vfn_0x54_00438860();
-	virtual void vfn_0x58_00438860();
-	virtual void vfn_0x5c_00438860();
-	virtual void vfn_0x60_00438860();
-	virtual void vfn_0x64_00438860();
-	virtual void vfn_0x68_00438860();
-	virtual void vfn_0x6c_00438860();
-	virtual void vfn_0x70_00438860();
-	virtual void vfn_0x74_00438860();
-	virtual void vfn_0x78_00438860();
-	virtual void vfn_0x7c_00438860();
-	virtual void vfn_0x80_00438860();
-	virtual void vfn_0x84_00438860();
-	virtual void vfn_0x88_00438860();
-	virtual void vfn_0x8c_00438860();
-	virtual void vfn_0x90_00438860();
-	virtual void GZSetFocus(cIGZWin *window);   // 0x94
-};
-cIGZWinMgr *RZGetWinMgr();   // 0x00913C46
 
 struct cGZPersistResourceKey
 {

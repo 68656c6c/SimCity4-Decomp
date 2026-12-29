@@ -451,7 +451,7 @@
 /INCLUDE:?SetFieldVoid@cGZDBWriteRecordPackedFile@@W3AE_NPBXI@Z
 /INCLUDE:?SetFieldVoid@f104FileRd@@W3AE_NPBXI@Z
 /INCLUDE:?SetFieldVoid@f104FileRd@@W7AE_NPBXI@Z
-/INCLUDE:?SetFillColorNative@cGZWinB@@W3AEXI@Z
+/INCLUDE:?SetFillColor@cGZWinB@@W3AEXI@Z
 /INCLUDE:?SetFormat@cMpegBase@@QAEXABUFmt@@@Z
 /INCLUDE:?SetGCThreshold@cSC4LuaHost@@WCE@AEXH@Z
 /INCLUDE:?SetGlobal@cSC4LuaHost@@WDI@AEXPBD@Z

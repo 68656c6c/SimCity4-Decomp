@@ -32,7 +32,7 @@ S ??_7cGZWinDnDMgr@@6BcIGZWinMessageFilter@@@ .rdata$00AE2008
 S ??_7cGZWinDnDMgr@@6BcIGZWinDnDMgr@@@ .rdata$00AE2018
 N ?AddRef@cRZSystemService@@UAEIXZ ?AddRef@cRZSystemService@@UAEIXZ$F
 N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
-N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?SetFillColor@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
 N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
 N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D
 R ??0cIGZUnknown@@QAE@XZ

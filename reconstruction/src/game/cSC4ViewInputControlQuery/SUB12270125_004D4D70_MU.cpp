@@ -1,5 +1,6 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include "gzcom.h"
+#include "cIGZWin.h"
 struct cS3DVector3_004D4D70 { float x, y, z; };
 
 #define VSLOT_(a, b) a##b
@@ -33,12 +34,6 @@ class cIGZMessageServer2_004D4D70
 public:
 	V2 V1
 	virtual bool MessageSend(cRZMessage2Standard_004D4D70 *message);   // +0x0c
-};
-class cIGZWin : public cIGZUnknown
-{
-public:
-	V64 V2 V1
-	virtual void HideWindow();                         // +0x118
 };
 class cQueryTip_004D4D70   // TODO(layout): slot names
 {
