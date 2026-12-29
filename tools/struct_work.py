@@ -90,7 +90,22 @@ def paths(args):
 
 
 def slim(r):
-    return {k: r[k] for k in ('path', 'verdict', 'diff', 'unsure', 'note', 'functions', 'extra', 'ren', 'bind', 'unbound', 'accepted') if k in r}
+    return {k: r[k] for k in ('path', 'verdict', 'diff', 'unsure', 'note', 'functions', 'unplaced', 'extra', 'ren', 'bind', 'unbound', 'accepted') if k in r}
+
+
+def accept(res, shard, rows):
+    """Write the reasons of `shard` and of the rows of --accept, {path: reason}, into the UNDECIDED results they stand for. At least one
+    function must have been compared. A source of which the build places nothing has none: there only a row of --accept counts."""
+    for r in res:
+        if r['verdict'] != 'UNDECIDED':
+            continue
+        why = rows.get(r['path'], '').strip() or (shard.get(r['path'], '').strip() if not r.get('unplaced') else '')
+        if r.get('unplaced') and not why:
+            r['unsure'].insert(0, 'nothing of this object is placed, so nothing could be compared: only a row with a reason in the file of --accept takes it')
+        elif why and (r.get('functions') or r.get('unplaced')):
+            r['accepted'] = why
+        elif r['path'] in rows or r['path'] in shard:
+            r['unsure'].append('cannot be accepted: ' + ('no function of it was compared' if why else 'the reason is missing'))
 
 
 def main(argv):
@@ -152,15 +167,11 @@ def main(argv):
             named = {os.path.relpath(os.path.abspath(f), trees.ROOT).replace(os.sep, '/') for f in a.files}
             same = named - {p for _, p in ch}
             out += ['%d of the files do not differ from %s and were not compared: %s' % (len(same), a.base[:12], ' '.join(sorted(same)[:3]))] * bool(same)
-        fine = dict(shard.get('accepted', {}))
+        rows = {}
         if a.accept:
             with open(a.accept) as f:
-                fine.update(x.rstrip('\n').split('\t', 1) for x in f if x.strip())
-        for r in res:
-            if r['verdict'] == 'UNDECIDED' and r.get('functions') and r['path'] in fine:
-                r['accepted'] = fine[r['path']]
-            elif r['verdict'] == 'UNDECIDED' and r['path'] in fine:
-                r['unsure'].append('cannot be accepted: no function of it was compared')
+                rows = {p: why for p, _, why in (x.rstrip('\n').partition('\t') for x in f if x.strip())}
+        accept(res, shard.get('accepted', {}), rows)
         ok = all(r['verdict'] == 'EQUAL' or r.get('accepted') for r in res)
         d['accepted'] = {r['path']: r['accepted'] for r in res if r.get('accepted')}
         d['check'] = [slim(r) for r in res]

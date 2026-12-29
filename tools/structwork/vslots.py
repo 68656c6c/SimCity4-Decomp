@@ -51,7 +51,7 @@ def kind(arg):
     arg = arg.split('=')[0]
     if '(' in arg:
         return '(*)'
-    w = [cxx.bare(x) for x in re.findall(r'\w+|[*&\[]|<[^()]*>', arg) if x not in ('const', 'struct', 'class', 'enum', 'register')]
+    w = [cxx.bare(x.rsplit('::', 1)[-1]) for x in re.findall(r'\w+(?:::\w+)*|[*&\[]|<[^()]*>', arg) if x not in ('const', 'struct', 'class', 'enum', 'register')]
     base, rest = [], []
     for x in w:
         if x in '*&[':

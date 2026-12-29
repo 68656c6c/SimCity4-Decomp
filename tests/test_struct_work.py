@@ -294,6 +294,22 @@ class Report(unittest.TestCase):
         self.assertIn('an unused inline copy', text)
         self.assertNotIn('UNDECIDED', text)
 
+    def test_a_source_of_which_nothing_is_placed(self):
+        def judge(rows, shard={}, **k):
+            r = dict({'path': P, 'verdict': 'UNDECIDED', 'diff': [], 'unsure': ['no function to compare'], 'functions': 0, 'unplaced': True}, **k)
+            struct_work.accept([r], shard, rows)
+            return r.get('accepted'), ' '.join(r['unsure'])
+        self.assertEqual(judge({P: 'read by hand'})[0], 'read by hand')
+        for rows, shard in (({}, {}), ({P: ' '}, {}), ({}, {P: 'read by hand'})):     # no reason in --accept: refused, and it says why
+            got = judge(rows, shard)
+            self.assertIsNone(got[0])
+            self.assertIn('nothing of this object is placed', got[1])
+        got = judge({P: 'read by hand'}, unplaced=False)                              # something is placed, but was not compared
+        self.assertIsNone(got[0])
+        self.assertIn('cannot be accepted: no function of it was compared', got[1])
+        self.assertEqual(judge({P: 'x'}, unplaced=False, functions=1)[0], 'x')
+        self.assertEqual(judge({}, {P: 'y'}, unplaced=False, functions=1)[0], 'y')
+
     def test_undecided_is_shown(self):
         r = {'path': P, 'verdict': 'UNDECIDED', 'diff': [], 'unsure': ['x'], 'functions': 1}
         self.assertIn('1 UNDECIDED', struct_work.show_check([r])[0])
@@ -486,6 +502,25 @@ class Reports(unittest.TestCase):
         self.assertEqual((c.verdict, c.functions), ('EQUAL', 1))
 
 
+class Unplaced(unittest.TestCase):
+    def unplaced(self, files, sections):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'place', 'src'))
+            for n, t in files.items():
+                with open(os.path.join(d, *n.split('/')), 'w') as f:
+                    f.write(t)
+            for n, code in (('a', b'\x90\xc3'), ('b', b'\x40\xc3')):
+                coff_object(os.path.join(d, n), [('.text', 0x60001020, code, [], 2)] + sections, [('?g@@YAXXZ', 0, 1, 0x20, 2)])
+            c = objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'b'), objeq.Names(d), 'Foo', True)
+            return c.verdict, c.unplaced
+
+    def test_nothing_or_something_is_placed(self):
+        self.assertEqual(self.unplaced({'place/src/Foo.map': 'R ?g@@YAXXZ\n'}, []), ('UNDECIDED', True))
+        for files, sections in (({'decompiled.txt': '00401000 2 text # ?h@@YAXXZ src/game/Foo.cpp\n'}, []),
+                                ({'place/src/Foo.map': 'S ?h@@YAXXZ .text$00401000\n'}, []), ({}, [('.data', 0xC0000040, b'\1\0\0\0', [], 0)])):
+            self.assertFalse(self.unplaced(files, sections)[1], (files, sections))
+
+
 class Copies(unittest.TestCase):
     def compare(self, old, new):
         """old, new: ([(name, code)] of inline copies, a function of the file is linked?)"""
@@ -568,6 +603,17 @@ class Slots(unittest.TestCase):
     def test_right(self):
         found, d = self.scan(FACE, '')
         self.assertEqual((found, d['slots'], d['compared']), ([], 6, 6))
+
+    def test_nested_enum_is_no_structure(self):
+        prog = vslots.Program('no such folder')
+        nested = 'struct tagKind { enum Type { A = 0, B = 1 }; };\nclass cThing : public cUnknown   // vtable 0x00A90000\n{\npublic:\n\tvirtual tagKind::Type Get() const = 0;   // slot 3\n\tvirtual void Set(tagKind::Type kind) = 0;   // slot 4\n};\n'
+        self.assertEqual([vslots.kind(x) for x in ('tagKind::Type', 'tagKind::Type kind', 'const tagKind::Type &kind')], ['Type', 'Type', 'Type &'])
+        prog.md, prog.tables, prog.entry = True, {0xA90000: (5, 'cThing', 0)}, {(0xA90000, i): 0x401000 + i for i in range(5)}
+        prog.names[0xA90000] = {i: (n, None) for i, n in enumerate('QueryInterface AddRef Release Get Set'.split())}
+        prog.pops = lambda va: [8, 0, 0, 0, 4][va - 0x401000] if va else None
+        read = lambda p: {self.H: HEAD + nested}.get(p)
+        d = vslots.scan({self.H: HEAD.encode()}, {self.H: (HEAD + nested).encode()}, {self.H: HEAD}.get, read, prog)
+        self.assertEqual((d['found'], d['compared']), ([], 2))
 
     def test_wrong(self):
         lines = FACE.split('\n')

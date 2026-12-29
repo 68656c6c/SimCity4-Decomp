@@ -112,7 +112,7 @@ class Compare:
         self.note = []                                       # differences that change nothing
         self.bind, self.kind = {}, {}                        # new name -> address; name -> F (called) or D
         self.ab, self.ba, self.todo = {}, {}, []
-        self.functions, self.told = 0, set()
+        self.functions, self.told, self.unplaced = 0, set(), False
         self.names, self.stem = names, stem
         self.now = {s.name for s in self.b.o.symbols.values()}
         self.run()
@@ -321,6 +321,8 @@ class Compare:
         for va, n in self.names.rows.get(path, ()):
             if va not in have and n not in names:
                 self.unsure.append('%08X %s is in decompiled.txt but was not found in the old object' % (va, n[:60]))
+        # nothing that is always linked, no function in decompiled.txt, nothing in the map: other sources supply what it has
+        self.unplaced = not (self.functions or self.ab or self.names.rows.get(path) or self.a.placed)
         if not self.functions and not self.names.rows.get(path):
             if self.whole(self.a) == self.whole(self.b):
                 self.note.append('no function of it is linked; the whole object is the same')
@@ -388,6 +390,6 @@ def job(args):
     except Exception as e:                                   # never let a reading error pass as equal
         return dict(path=path, verdict='UNDECIDED', diff=[], unsure=['cannot read the objects: %r' % e], extra=[], ren={},
                     bind={}, kind={}, static=[], weak=[], functions=0, unbound={}, undefined=[], defined=[], was_defined=[])
-    return dict(path=path, verdict=c.verdict, diff=c.diff, unsure=c.unsure, note=c.note, extra=c.extra, functions=c.functions,
+    return dict(path=path, verdict=c.verdict, diff=c.diff, unsure=c.unsure, note=c.note, extra=c.extra, functions=c.functions, unplaced=c.unplaced,
                 ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, static=c.static, weak=c.weak, undefined=c.undefined, defined=c.defined, had=c.had, unbound=c.unbound,
                 was_defined=c.was_defined)
