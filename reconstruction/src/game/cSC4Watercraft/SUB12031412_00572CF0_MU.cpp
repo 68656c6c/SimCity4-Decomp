@@ -57,9 +57,9 @@ class cSC4Automaton_00572CF0
 {
 public:
 	V8 V4
-	virtual void SetTransform(cS3DTransform_00572CF0* t);  // +0x30
+	virtual void GetTransform(cS3DTransform_00572CF0* t);  // +0x30
 	V16 V1
-	virtual void Notify(int a, int b);            // +0x78
+	virtual void SetAutomataFlag(int a, int b);            // +0x78
 	V16 V4 V1
 	virtual void Kill_00572CF0(int reason, int a, float b, int c, int d, int e, int f); // +0xd0
 	V4
@@ -69,11 +69,11 @@ public:
 	V16 V2
 	virtual void SetSpeed_00572CF0(float dt);              // +0x138
 	V16 V8 V1
-	virtual void UpdatePath_00572CF0();                    // +0x1a0
+	virtual void UpdateEffects_00572CF0();                    // +0x1a0
 	V2
-	virtual void UpdatePosition_00572CF0();                // +0x1ac
+	virtual void UpdateLighting_00572CF0();                // +0x1ac
 	V16 V1
-	virtual float GetSpeed_00572CF0();                     // +0x1f4
+	virtual float GetSpeedModifier_00572CF0();                     // +0x1f4
 
 	bool Simulate(int a, float dt);
 	void ResetStuck_00572CF0();
@@ -116,7 +116,7 @@ public:
 #pragma code_seg(".text$00572CF0")
 bool cSC4Automaton_00572CF0::Simulate(int a, float dt)
 {
-	if (GetSpeed_00572CF0() < 1e-05f)
+	if (GetSpeedModifier_00572CF0() < 1e-05f)
 		return true;
 
 	if (mCounting)
@@ -145,7 +145,7 @@ bool cSC4Automaton_00572CF0::Simulate(int a, float dt)
 		xf.v[2] = 0.0f;
 		xf.b = false;
 		xf.a = false;
-		SetTransform(&xf);
+		GetTransform(&xf);
 		if (mController)
 		{
 			mController->SetTransform(&xf);
@@ -202,7 +202,7 @@ bool cSC4Automaton_00572CF0::Simulate(int a, float dt)
 		cISC4AutoManager_00572CF0* mgr = gCity_00572CF0->GetWatercraftManager();
 		if (mgr && mgr->Contains(this) && !HasFlag_00572CF0(0x4c))
 		{
-			Notify(0x10000, 0);
+			SetAutomataFlag(0x10000, 0);
 			mLifeLimit = 0;
 		}
 		else
@@ -233,8 +233,8 @@ bool cSC4Automaton_00572CF0::Simulate(int a, float dt)
 		Kill_00572CF0(0x48, 0, -1.0f, 0, 0, 0, 0);
 
 done:
-	UpdatePath_00572CF0();
-	UpdatePosition_00572CF0();
+	UpdateEffects_00572CF0();
+	UpdateLighting_00572CF0();
 	return result;
 }
 #pragma code_seg()

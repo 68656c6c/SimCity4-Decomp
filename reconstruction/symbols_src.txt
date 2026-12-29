@@ -1186,7 +1186,7 @@
 00000000 X ?GetChildWindowFromID@cGZWin@@UAEPAVcIGZWin@@I@Z  # src/o1/cGZWin/GZWin.cpp
 00000000 X ?GetChildWindowFromIDRecursive@cGZWin@@UAEPAVcIGZWin@@I@Z  # src/o1/cGZWin/GZWin.cpp
 00000000 X ?GetChildWindowFromPoint@cGZWin@@UAEPAVcIGZWin@@HH@Z  # src/o1/cGZWin/GZWin.cpp
-00000000 X ?GetChildWithKeyEquivalent@cGZWin@@UAEPAVcIGZWin@@II@Z  # src/o1/cGZWin/GZWin.cpp
+00000000 X ?IsChildKeyEquivalent@cGZWin@@UAEPAVcIGZWin@@II@Z  # src/o1/cGZWin/GZWin.cpp
 00000000 X ?GetCursorManager@cGZWin@@QAEPAVcIGZCursorManager@@XZ  # src/o1/cGZWin/GZWin.cpp
 00000000 X ?GetFadeEffectPeriod@cGZWin@@UAEXAAH0@Z  # src/o1/cGZWin/GZWin.cpp
 00000000 X ?GetFillColor@cGZWin@@UAE_NAAI@Z  # src/o1/cGZWin/GZWin.cpp
@@ -1200,8 +1200,8 @@
 00000000 X ?GetKeyboardAccelerator@cGZWin@@UAEPAVcIGZWinKeyAccelerator@@XZ  # src/o1/cGZWin/GZWin.cpp
 00000000 X ?GetL@cGZWin@@UBEHXZ  # src/o1/cGZWin/GZWin.cpp
 00000000 X ?GetMainWindow@cGZWin@@UAEPAVcIGZWin@@XZ  # src/o1/cGZWin/GZWin.cpp
-00000000 X ?GetMember68@cGZWin@@UAEPAXXZ  # src/o1/cGZWin/GZWin.cpp
-00000000 X ?GetMember6C@cGZWin@@UAEPAVcIGZWinDraw@@XZ  # src/o1/cGZWin/GZWin.cpp
+00000000 X ?GetBufferToDrawTo@cGZWin@@UAEPAVcIGZBuffer@@XZ  # src/o1/cGZWin/GZWin.cpp
+00000000 X ?GetDrawContext@cGZWin@@UAEPAVcIGZWinDraw@@XZ  # src/o1/cGZWin/GZWin.cpp
 00000000 X ?GetNotificationTarget@cGZWin@@UAEPAVcIGZWin@@XZ  # src/o1/cGZWin/GZWin.cpp
 00000000 X ?ConvertNativeToPackedRGB@cGZWin@@UAEII@Z  # src/o1/cGZWin/GZWin.cpp
 00000000 X ?GetParam@cGZWin@@UAE_NIPAPAVcIGZVariant@@@Z  # src/o1/cGZWin/GZWin.cpp

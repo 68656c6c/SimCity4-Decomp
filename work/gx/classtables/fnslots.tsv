@@ -19486,17 +19486,17 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 009C32F3	00AE049C	0	cGZWinSlider	216		cGZWinSlider::QueryInterface(unsigned long, void**)	anchor
 0095BA81	00AE049C	1	cGZWinSlider	216			
 0095BA8C	00AE049C	2	cGZWinSlider	216			
-0095BA6F	00AE049C	3	cGZWinSlider	216			
-009C312D	00AE049C	4	cGZWinSlider	216			
-009C3153	00AE049C	5	cGZWinSlider	216			
-009C3286	00AE049C	6	cGZWinSlider	216			
-009C32AC	00AE049C	7	cGZWinSlider	216			
-009C32B0	00AE049C	8	cGZWinSlider	216			
-009CEDE1	00AE049C	9	cGZWinSlider	216			
-009B2C1C	00AE049C	10	cGZWinSlider	216			
-009C2E3B	00AE049C	11	cGZWinSlider	216			
-009C36E7	00AE049C	12	cGZWinSlider	216			
-009C32D6	00AE049C	13	cGZWinSlider	216			
+0095BA6F	00AE049C	3	cGZWinSlider	216		cGZWinSlider::AsIGZWin()	aligned	order; was empty
+009C312D	00AE049C	4	cGZWinSlider	216		cGZWinSlider::GetValue() const	aligned	order; was empty
+009C3153	00AE049C	5	cGZWinSlider	216		cGZWinSlider::SetValue(long)	aligned	order; was empty
+009C3286	00AE049C	6	cGZWinSlider	216		cGZWinSlider::SetMinimumValue(long)	aligned	order; was empty
+009C32AC	00AE049C	7	cGZWinSlider	216		cGZWinSlider::GetMinimumValue() const	aligned	order; was empty
+009C32B0	00AE049C	8	cGZWinSlider	216		cGZWinSlider::SetMaximumValue(long)	aligned	order; was empty
+009CEDE1	00AE049C	9	cGZWinSlider	216		cGZWinSlider::GetMaximumValue() const	aligned	order; was empty
+009B2C1C	00AE049C	10	cGZWinSlider	216		cGZWinSlider::SetDirection(cIGZWinSlider::tSliderWindowDirection)	aligned	order; was empty
+009C2E3B	00AE049C	11	cGZWinSlider	216		cGZWinSlider::GetDirection(cIGZWinSlider::tSliderWindowDirection&) const	aligned	order; was empty
+009C36E7	00AE049C	12	cGZWinSlider	216		cGZWinSlider::SetImage(cIGZBuffer*, cRZRect const*)	aligned	order; was empty
+009C32D6	00AE049C	13	cGZWinSlider	216		cGZWinSlider::GetImage(cIGZBuffer*&, cRZRect&) const	aligned	order; was empty
 009C2E0E	00AE04D8	0	cGZWinSlider	0	cIGZWin::QueryInterface	cGZWinSlider::QueryInterface(unsigned long, void**)	anchor
 008FB729	00AE04D8	1	cGZWinSlider	0	cIGZWin::AddRef	cGZWinSlider::AddRef()	aligned
 008FB72E	00AE04D8	2	cGZWinSlider	0	cIGZWin::Release	cGZWinSlider::Release()	aligned
@@ -19510,12 +19510,12 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 009C2EC9	00AE04D8	136	cGZWinSlider	0	cIGZWin::GZOnMouseUpL	cGZWinSlider::GZOnMouseUpL(long, long, unsigned long)	anchor
 009C2F35	00AE04D8	138	cGZWinSlider	0	cIGZWin::GZOnMouseMove	cGZWinSlider::GZOnMouseMove(long, long, unsigned long)	anchor
 009C32FE	00AE04D8	148	cGZWinSlider	0			
-009C363B	00AE04D8	151	cGZWinSlider	0			anchor	misfit; was cGZWinSlider::AsIGZWin()
-009C2FF9	00AE04D8	152	cGZWinSlider	0		cGZWinSlider::GetValue() const	anchor
-009C2F78	00AE04D8	153	cGZWinSlider	0		cGZWinSlider::SetValue(long)	anchor
-009C37DA	00AE04D8	154	cGZWinSlider	0			anchor	misfit; was cGZWinSlider::SetMinimumValue(long)
-009C3809	00AE04D8	155	cGZWinSlider	0		cGZWinSlider::GetMinimumValue() const	anchor
-009C31E7	00AE04D8	156	cGZWinSlider	0		cGZWinSlider::SetMaximumValue(long)	anchor
+009C363B	00AE04D8	151	cGZWinSlider	0		cGZWinSlider::ConvertCursorPositionToPercentage(float&, long, long)	anchor	order; was cGZWinSlider::AsIGZWin()
+009C2FF9	00AE04D8	152	cGZWinSlider	0		cGZWinSlider::CalculateThumbPosition()	anchor	order; was cGZWinSlider::GetValue() const
+009C2F78	00AE04D8	153	cGZWinSlider	0		cGZWinSlider::CalculateAllMetrics()	anchor	order; was cGZWinSlider::SetValue(long)
+009C37DA	00AE04D8	154	cGZWinSlider	0		cGZWinSlider::GetThumbWidth() const	anchor	order; was cGZWinSlider::SetMinimumValue(long)
+009C3809	00AE04D8	155	cGZWinSlider	0		cGZWinSlider::GetThumbHeight() const	anchor	order; was cGZWinSlider::GetMinimumValue() const
+009C31E7	00AE04D8	156	cGZWinSlider	0		cGZWinSlider::SetPercentage(float)	anchor	order; was cGZWinSlider::SetMaximumValue(long)
 009C409F	00AE0788	0	cGZWinScrollbar	292		cGZWinScrollbar::QueryInterface(unsigned long, void**)	anchor
 009C40AA	00AE0788	1	cGZWinScrollbar	292			
 009C40B5	00AE0788	2	cGZWinScrollbar	292			
@@ -19537,27 +19537,27 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 009C3FD9	00AE0788	18	cGZWinScrollbar	292			
 009C4004	00AE0788	19	cGZWinScrollbar	292			
 009C4094	00AE07D8	0	cGZWinScrollbar	216		cGZWinScrollbar::QueryInterface(unsigned long, void**)	anchor
-009C3EB2	00AE07D8	4	cGZWinScrollbar	216			
-009C3EAD	00AE07D8	5	cGZWinScrollbar	216			
-009C45F0	00AE07D8	12	cGZWinScrollbar	216			
+009C3EB2	00AE07D8	4	cGZWinScrollbar	216		cGZWinScrollbar::GetValue() const	aligned	order; was empty
+009C3EAD	00AE07D8	5	cGZWinScrollbar	216		cGZWinScrollbar::SetValue(long)	aligned	order; was empty
+009C45F0	00AE07D8	12	cGZWinScrollbar	216		cGZWinScrollbar::SetImage(cIGZBuffer*, cRZRect const*)	aligned	order; was empty
 009C38FD	00AE0810	0	cGZWinScrollbar	0	cIGZWin::QueryInterface	cGZWinScrollbar::QueryInterface(unsigned long, void**)	anchor
 009C453D	00AE0810	88	cGZWinScrollbar	0	cIGZWin::GZPaint	cGZWinScrollbar::GZPaint()	anchor
 009C392A	00AE0810	134	cGZWinScrollbar	0	cIGZWin::GZOnMouseDownL	cGZWinScrollbar::GZOnMouseDownL(long, long, unsigned long)	anchor
 009C39BB	00AE0810	136	cGZWinScrollbar	0	cIGZWin::GZOnMouseUpL	cGZWinScrollbar::GZOnMouseUpL(long, long, unsigned long)	anchor
 009C3A1C	00AE0810	138	cGZWinScrollbar	0	cIGZWin::GZOnMouseMove	cGZWinScrollbar::GZOnMouseMove(long, long, unsigned long)	anchor
 009C40D8	00AE0810	148	cGZWinScrollbar	0			
-009C3E16	00AE0810	153	cGZWinScrollbar	0		cGZWinScrollbar::SetValue(long)	anchor
-009C3A92	00AE0810	157	cGZWinScrollbar	0		cGZWinSlider::GetMaximumValue() const	anchor
+009C3E16	00AE0810	153	cGZWinScrollbar	0		cGZWinScrollbar::CalculateAllMetrics()	anchor	order; was cGZWinScrollbar::SetValue(long)
+009C3A92	00AE0810	157	cGZWinScrollbar	0			anchor	misfit; was cGZWinSlider::GetMaximumValue() const
 009C3ACA	00AE0810	158	cGZWinScrollbar	0			anchor	misfit; was cGZWinSlider::SetDirection(cIGZWinSlider::tSliderWindowDirection)
 009C3B02	00AE0810	159	cGZWinScrollbar	0			anchor	misfit; was cGZWinSlider::GetDirection(cIGZWinSlider::tSliderWindowDirection&) const
 009C3B3B	00AE0810	160	cGZWinScrollbar	0			anchor	misfit; was cGZWinScrollbar::SetImage(cIGZBuffer*, cRZRect const*)
-009C3D3B	00AE0810	161	cGZWinScrollbar	0		cGZWinSlider::GetImage(cIGZBuffer*&, cRZRect&) const	anchor
-009C3E9D	00AE0810	162	cGZWinScrollbar	0		cGZWinSlider::ConvertCursorPositionToPercentage(float&, long, long)	anchor
-009C3EA5	00AE0810	163	cGZWinScrollbar	0		cGZWinSlider::CalculateThumbPosition()	anchor
-009C3BBF	00AE0810	164	cGZWinScrollbar	0		cGZWinScrollbar::CalculateAllMetrics()	anchor
-009C3C20	00AE0810	165	cGZWinScrollbar	0		cGZWinSlider::GetThumbWidth() const	anchor
-009C3C7D	00AE0810	166	cGZWinScrollbar	0		cGZWinSlider::GetThumbHeight() const	anchor
-009C3CDE	00AE0810	167	cGZWinScrollbar	0		cGZWinSlider::SetPercentage(float)	anchor
+009C3D3B	00AE0810	161	cGZWinScrollbar	0			anchor	misfit; was cGZWinSlider::GetImage(cIGZBuffer*&, cRZRect&) const
+009C3E9D	00AE0810	162	cGZWinScrollbar	0			anchor	misfit; was cGZWinSlider::ConvertCursorPositionToPercentage(float&, long, long)
+009C3EA5	00AE0810	163	cGZWinScrollbar	0			anchor	misfit; was cGZWinSlider::CalculateThumbPosition()
+009C3BBF	00AE0810	164	cGZWinScrollbar	0			anchor	misfit; was cGZWinScrollbar::CalculateAllMetrics()
+009C3C20	00AE0810	165	cGZWinScrollbar	0			anchor	misfit; was cGZWinSlider::GetThumbWidth() const
+009C3C7D	00AE0810	166	cGZWinScrollbar	0			anchor	misfit; was cGZWinSlider::GetThumbHeight() const
+009C3CDE	00AE0810	167	cGZWinScrollbar	0			anchor	misfit; was cGZWinSlider::SetPercentage(float)
 009C4745	00AE0B90	0	cGZWinSpinner	0		cGZWinSpinner::QueryInterface(unsigned long, void**)	anchor
 008FB729	00AE0B90	1	cGZWinSpinner	0		cGZWinSpinner::AddRef()	aligned
 008FB72E	00AE0B90	2	cGZWinSpinner	0		cGZWinSpinner::Release()	aligned

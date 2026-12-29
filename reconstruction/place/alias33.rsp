@@ -1,3 +1,5 @@
+"/alternatename:?RZPathDirectory_005C8830@@YA_NABVcIGZString@@AAV1@@Z=?RZPathDirectory@@YA_NABVcIGZString@@AAV1@@Z"
+"/alternatename:?RZPathDirectory_00890FC4@@YA_NABVcIGZString@@AAV1@@Z=?RZPathDirectory@@YA_NABVcIGZString@@AAV1@@Z"
 "/alternatename:?RZPathDirectory_008D64E3@@YAXPAVcRZString@@0@Z=?RZPathDirectory@@YA_NABVcIGZString@@AAV1@@Z"
 "/alternatename:?RZPathDirectory_008FD76C@@YA_NABVcIGZString@@AAV1@@Z=?RZPathDirectory@@YA_NABVcIGZString@@AAV1@@Z"
 "/alternatename:?RZPathExists@@YA_NPAVcRZString@@@Z=?DoesDirectoryExist@cRZDirectory@@SA_NABVcRZString@@@Z"
@@ -892,5 +894,3 @@
 "/alternatename:?Refill_0090CF9A@G106H_00653560@@QAEPAPAXXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?Refill_0090CF9A@G106H_00801B00@@QAEPAPAXXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?Refill_0090CF9A@G214_PF_007FED50@@QAEPAUG214_N_007FED50@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
-"/alternatename:?Refill_0090CF9A@G67H_00458A60@@QAEPAUG67N_00458A60@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
-"/alternatename:?Refill_0090CF9A@G67H_005DECF0@@QAEPAUG67N_005DECF0@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"

@@ -5201,18 +5201,15 @@ va	name	source	evidence	fix
 009C2E65	cGZWinSlider::Shutdown	classtables:ppc	anchor
 009C2E86	cGZWinSlider::GZOnMouseDownL	classtables:ppc	anchor
 009C2F35	cGZWinSlider::GZOnMouseMove	classtables:ppc	anchor
-009C2F78	cGZWinSlider::SetValue	classtables:ppc	anchor
-009C2FF9	cGZWinSlider::GetValue	classtables:ppc	anchor
-009C31E7	cGZWinSlider::SetMaximumValue	classtables:ppc	anchor
+009C2F78	cGZWinSlider::CalculateAllMetrics	classtables:ppc	anchor	order; was cGZWinSlider::SetValue
+009C2FF9	cGZWinSlider::CalculateThumbPosition	classtables:ppc	anchor	order; was cGZWinSlider::GetValue
+009C31E7	cGZWinSlider::SetPercentage	classtables:ppc	anchor	order; was cGZWinSlider::SetMaximumValue
 009C32F3	cGZWinSlider::QueryInterface	classtables:ppc	anchor
 009C3623	cGZWinSlider::GZPaint	classtables:ppc	anchor
-009C3809	cGZWinSlider::GetMinimumValue	classtables:ppc	anchor
+009C3809	cGZWinSlider::GetThumbHeight	classtables:ppc	anchor	order; was cGZWinSlider::GetMinimumValue
 009C38FD	cGZWinScrollbar::QueryInterface	classtables:ppc	anchor
 009C3A1C	cGZWinScrollbar::GZOnMouseMove	classtables:ppc	anchor
-009C3A92	cGZWinSlider::GetMaximumValue	classtables:ppc	anchor
-009C3E16	cGZWinScrollbar::SetValue	classtables:ppc	anchor
-009C3E9D	cGZWinSlider::ConvertCursorPositionToPercentage	classtables:ppc	anchor
-009C3EA5	cGZWinSlider::CalculateThumbPosition	classtables:ppc	anchor
+009C3E16	cGZWinScrollbar::CalculateAllMetrics	classtables:ppc	anchor	order; was cGZWinScrollbar::SetValue
 009C4094	cGZWinScrollbar::QueryInterface	classtables:ppc	anchor
 009C409F	cGZWinScrollbar::QueryInterface	classtables:ppc	anchor
 009C4772	cGZWinSpinner::GetButtonImageArea	classtables:ppc	anchor

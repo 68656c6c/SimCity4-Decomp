@@ -1,3 +1,5 @@
+"/alternatename:?Sub@G11D5@@QAEXH@Z=?FUN_007e8ca0@@YIXPAHHH@Z"
+"/alternatename:?Sub@G124_006FAE50@@QAEXPAXHH@Z=?FUN_006face0_006FACE0@@YGXPAV?$list@PAUO_6FA_006FACE0@@V?$A6FA_006FACE0@PAUO_6FA_006FACE0@@@@@_STL@@0PAV?$vector@IV?$allocator@I@_STL@@@2@@Z"
 "/alternatename:?Sub@G127_MM_00495970@@QAEXXZ=?EnableDeferredOccupantOperations@cSC4ModelMaker_00494B30@@QAEXXZ"
 "/alternatename:?Sub@G127_PM_004A20C0@@QAEXPAUG127_Obj_004A20C0@@H@Z=?SetOccupantUsage@cOccupantGroupHandler@@AAEXPAVcISC4Occupant@@H@Z"
 "/alternatename:?Sub@G158_0046AEC0@@QAE_NPAUG158It_0046AEC0@@@Z=?Remove@C_46A_0046ACE0@@QAE_NPAUE_46A_0046ACE0@@@Z"
@@ -989,5 +991,3 @@
 "/alternatename:?UpdateHighlights_007A54D0@cSC4WinMapView_007A54D0@@QAE_NXZ=?UpdateHighlights@cSC4WinMapView_007A1A00@@QAE_NXZ"
 "/alternatename:?UpdateIndicators_006468B0@NT854_006468B0@@QAEX_N@Z=?Do@G234_00645980@@QAEXH@Z"
 "/alternatename:?UpdateJails@cSC4PoliceSimulator_006E1DB0@@QAEXXZ=?F@P@@QAEXXZ"
-"/alternatename:?UpdateJails_006E1570@cSC4PoliceSimulator_006E1570_006E1570@@QAEXXZ=?F@P@@QAEXXZ"
-"/alternatename:?UpdateJobTitle@Ow42E_0042E020@@QAEXXZ=?UpdateJobTitle@cSC4MySim@@QAEXXZ"

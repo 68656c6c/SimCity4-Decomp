@@ -538,7 +538,7 @@ public:
 	virtual void SetKeyEquivalent(uint32_t value) = 0;
 	virtual bool CheckKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
 	virtual uint32_t MakeKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
-	virtual cIGZWin *GetChildWithKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
+	virtual cIGZWin *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
 	virtual void Slot083() = 0;
 	virtual void UpdateCursor() = 0;
 	virtual void SetCursor(cIGZCursor *cursor, bool update) = 0;
@@ -549,15 +549,15 @@ public:
 	virtual void Slot090() = 0;
 	virtual void InvalidateSelf() = 0;
 	virtual void InvalidateSelfAndParents() = 0;
-	virtual cIGZWinDraw *GetMember6C() = 0;
-	virtual void *GetMember68() = 0;
+	virtual cIGZWinDraw *GetDrawContext() = 0;
+	virtual cIGZBuffer *GetBufferToDrawTo() = 0;
 	virtual void Slot095() = 0;
 	virtual void Slot095Recursive() = 0;
 	virtual void Slot097() = 0;
 	virtual void Slot097Recursive() = 0;
 	virtual void Slot099() = 0;
 	virtual bool Slot100(bool value) = 0;
-	virtual cIGZBuffer *GetDrawBuffer() = 0;
+	virtual cIGZBuffer *GetPrivateBuffer() = 0;
 	virtual bool GetFillColor(uint32_t &color) = 0;
 	virtual uint32_t GetFillColorNative() = 0;
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue) = 0;
@@ -701,7 +701,7 @@ public:
 	virtual void SetKeyEquivalent(uint32_t value);
 	virtual bool CheckKeyEquivalent(uint32_t key, uint32_t modifiers);
 	virtual uint32_t MakeKeyEquivalent(uint32_t key, uint32_t modifiers);
-	virtual cIGZWin *GetChildWithKeyEquivalent(uint32_t key, uint32_t modifiers);
+	virtual cIGZWin *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers);
 	virtual void Slot083();
 	virtual void UpdateCursor();
 	virtual void SetCursor(cIGZCursor *cursor, bool update);
@@ -712,15 +712,15 @@ public:
 	virtual void Slot090();
 	virtual void InvalidateSelf();
 	virtual void InvalidateSelfAndParents();
-	virtual cIGZWinDraw *GetMember6C();
-	virtual void *GetMember68();
+	virtual cIGZWinDraw *GetDrawContext();
+	virtual cIGZBuffer *GetBufferToDrawTo();
 	virtual void Slot095();
 	virtual void Slot095Recursive();
 	virtual void Slot097();
 	virtual void Slot097Recursive();
 	virtual void Slot099();
 	virtual bool Slot100(bool value);
-	virtual cIGZBuffer *GetDrawBuffer();
+	virtual cIGZBuffer *GetPrivateBuffer();
 	virtual bool GetFillColor(uint32_t &color);
 	virtual uint32_t GetFillColorNative();
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue);
@@ -1139,7 +1139,7 @@ void cGZWinItems::DrawItem(uint32_t a0, int32_t idx, uint32_t a2, cIGZStyleI *st
 		else
 			((cIMeasureI *)obj188)->S9((cIGZItemsI *)this, &Items()[idx], &ow, &oh);
 	}
-	style->Draw((cIGZBuffer *)GetMember68(), rect24.left + ow + x, rect24.top + oh + y, a0, a2, 0x8000000, 0x8000000, 0, 0);
+	style->Draw(GetBufferToDrawTo(), rect24.left + ow + x, rect24.top + oh + y, a0, a2, 0x8000000, 0x8000000, 0, 0);
 	style->SetCol(old, 0x8000000);
 }
 #pragma code_seg()

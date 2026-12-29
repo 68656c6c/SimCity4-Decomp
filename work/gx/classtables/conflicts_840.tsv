@@ -733,8 +733,6 @@ va	ours_source	ours	archive	archive_field	evidence	size	status	ours_kind
 0099BCE8	decompiled	cGZWin::GetAreaAbsolutePtr	cIGZWin::GetAreaAbsolute_2	method	added	4	covered	known-class
 0099BE4C	decompiled	cGZWin::GetNotificationTarget	cGZFont::GetAntialiasing;cGZWWWSystem::GetHTTPClient	mac	aligned	4	covered	known-class
 0099BE66	symbols	cGZWin::GetID	cGZKeyMessage::Key;cGZPersistResource::GetGroup;cHitControlGroup::GetVolume;cRZSystemService::GetServicePriority	mac	aligned	4	covered	known-class
-0099BEF9	decompiled	cGZWin::GetMember6C	cIGZWin::GetDrawContext	method	added	4	covered	known-class
-0099BEFD	decompiled	cGZWin::GetMember68	cIGZWin::GetBufferToDrawTo	method	added	4	covered	known-class
 0099BF1F	decompiled	cGZWin::SetFillColorNative	cIGZWin::SetFillColor_2	method		63	covered	known-class
 0099BF6D	decompiled	cGZWin::SetFillColorPacked	cIGZWin::SetFillColorRGB	method	added	13	covered	known-class
 0099BF7A	decompiled	cGZWin::GetFillColorNative	cIGZWin::GetFillColor_2	method	added	43	covered	known-class
@@ -749,7 +747,6 @@ va	ours_source	ours	archive	archive_field	evidence	size	status	ours_kind
 0099CA60	decompiled	cGZWin::PostMsgData	cIGZWin::PostMsg	method	added	49	covered	known-class
 0099D57E	decompiled	cGZWin::Slot095Recursive	cIGZWin::SetBufferToDrawToRecursive	method	added	57	covered	known-class
 0099D5B7	decompiled	cGZWin::Slot097Recursive	cIGZWin::SetAreaToDrawToRecursive	method	added	57	covered	known-class
-0099D5F0	decompiled	cGZWin::GetChildWithKeyEquivalent	cIGZWin::IsChildKeyEquivalent	method	added	85	covered	known-class
 0099DDD5	decompiled	cGZWin::ChildExists	cIGZWin::ChildExists_2	method	added	85	covered	known-class
 0099DE2A	decompiled	cGZWin::ChildExistsByID	cIGZWin::ChildExists	method	added	74	covered	known-class
 0099E3A8	decompiled	cGZWin::ChildToFront	cIGZWin::ChildToFront_2	method	added	175	covered	known-class
@@ -808,7 +805,7 @@ va	ours_source	ours	archive	archive_field	evidence	size	status	ours_kind
 009B29D0	decompiled	cPieIfaceB::Scale30Half	cGZBarGraph::GetCenterOfBar	mac	anchor (paired in a round)	44	covered	own-class
 009B2A0A	decompiled	cPieWinIface::RefreshD1	cGZBarGraph::CompleteRedraw	mac	anchor	46	covered	own-class
 009B2A65	decompiled	cPieIfaceX::SetObject20	cGZScatterGraph::SetSymbolFont	mac	anchor (paired in a round)	58	covered	own-class
-009B2C1C	decompiled	cPieIfaceX::SetInt04	cGZBarGraph::SetBarGraphType;cGZLineGraph::SetGraphOrientation;cGZPieGraph::SetViewType;cHitControlGroup::SetID	mac	aligned	10	covered	own-class
+009B2C1C	decompiled	cPieIfaceX::SetInt04	cGZBarGraph::SetBarGraphType;cGZLineGraph::SetGraphOrientation;cGZPieGraph::SetViewType;cGZWinSlider::SetDirection;cHitControlGroup::SetID	mac	aligned	10	covered	own-class
 009B2C26	decompiled	cPieIfaceX::SetLimited18	cGZPieGraph::SetPercentageTextDecimalPlaces	mac	anchor	18	covered	own-class
 009B2C38	decompiled	cPieIfaceX::SetUnitFloat28	cGZPieGraph::SetMinPercentageToDisplay	mac	anchor	63	covered	own-class
 009B2C77	decompiled	cPieIfaceR::SetSources	cGZPieGraph::Set3DViewMaskBuffers	mac	anchor	372	covered	own-class
@@ -982,20 +979,6 @@ va	ours_source	ours	archive	archive_field	evidence	size	status	ours_kind
 009C2A97	decompiled	cGZWinPanel::AddA	cGZWinGenDlg::AddLineGraph	mac	anchor	76	covered	own-class
 009C2AE3	decompiled	cGZWinPanel::AddB	cGZWinGenDlg::AddBarGraph	mac	anchor	76	covered	own-class
 009C2B2F	decompiled	cGZWinPanel::AddC	cGZWinGenDlg::AddScatterGraph	mac	anchor	76	covered	own-class
-009C2F78	decompiled	cGZWinSlider::CalculateAllMetrics	cGZWinSlider::SetValue	mac	anchor	129	covered	known-class
-009C2FF9	decompiled	cGZWinSlider::CalculateThumbPosition	cGZWinSlider::GetValue	mac	anchor	308	covered	known-class
-009C31E7	decompiled	cGZWinSlider::SetPercentage	cGZWinSlider::SetMaximumValue	mac	anchor	159	covered	known-class
-009C32AC	decompiled	cGZWinSlider::GetMinimumValue	cGZApp::ModuleName;cGZKeyMessage::GetType;cHitPropertySetTrackResource::GetGroup;cHitTrackDataBlock::DataStartAddress;cRZCOMDllDirector::RefCount	mac	aligned	4	covered	known-class
-009C3809	decompiled	cGZWinSlider::GetThumbHeight	cGZWinSlider::GetMinimumValue	mac	anchor	45	covered	known-class
-009C3A92	decompiled	cGZWinScrollbar::MoveLinePrevious	cGZWinSlider::GetMaximumValue	mac	anchor	56	covered	known-class
-009C3BBF	fndb	cGZWinScrollbar::GetCurrentLine	cGZWinScrollbar::CalculateAllMetrics	mac	anchor	97	near	known-class
-009C3C20	decompiled	cGZWinScrollbar::GetValueOfGivenLine	cGZWinSlider::GetThumbWidth	mac	anchor	93	covered	known-class
-009C3C7D	fndb	cGZWinScrollbar::GetCurrentPage	cGZWinSlider::GetThumbHeight	mac	anchor	97	near	known-class
-009C3CDE	decompiled	cGZWinScrollbar::GetValueOfGivenPage	cGZWinSlider::SetPercentage	mac	anchor	93	covered	known-class
-009C3D3B	fndb	cGZWinScrollbar::DoCursorPositionHitTest	cGZWinSlider::GetImage	mac	anchor	219	covered	known-class
-009C3E16	decompiled	cGZWinScrollbar::CalculateAllMetrics	cGZWinScrollbar::SetValue	mac	anchor	135	covered	known-class
-009C3E9D	decompiled	cGZWinScrollbar::GetPrevNextButtonWidth	cGZWinSlider::ConvertCursorPositionToPercentage	mac	anchor	8	covered	known-class
-009C3EA5	decompiled	cGZWinScrollbar::GetPrevNextButtonHeight	cGZWinSlider::CalculateThumbPosition	mac	anchor	8	covered	known-class
 009C495E	decompiled	cGZWinSpinner::SetFontColorRef	cIGZWinSpinner::SetFontColor	method	anchor (paired in a round)	55	covered	known-class
 009C4995	decompiled	cGZWinSpinner::GetFontColorRef	cGZWinSpinner::GetFontColor	mac	anchor (paired in a round)	45	covered	known-class
 009C49C2	decompiled	cGZWinSpinner::GetFontColorRaw	cIGZWinSpinner::GetFontColor	method	anchor (paired in a round)	30	covered	known-class

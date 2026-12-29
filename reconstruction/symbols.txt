@@ -1982,7 +1982,7 @@
 009CC8E2 F ??$__find@U?$_List_iterator@PAVcIGZWin@@U?$_Const_traits@PAVcIGZWin@@@_STL@@@_STL@@PAVcIGZWin@@@_STL@@YA?AU?$_List_iterator@PAVcIGZWin@@U?$_Const_traits@PAVcIGZWin@@@_STL@@@0@U10@0ABQAVcIGZWin@@ABUinput_iterator_tag@0@@Z
 009D07A0 F ??$find@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@@_STL@@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@@0@U10@0ABV?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@Z
 009D07A0 F ??$find@U?$_List_iterator@PAVcIGZWin@@U?$_Nonconst_traits@PAVcIGZWin@@@_STL@@@_STL@@PAVcIGZWin@@@_STL@@YA?AU?$_List_iterator@PAVcIGZWin@@U?$_Nonconst_traits@PAVcIGZWin@@@_STL@@@0@U10@0ABQAVcIGZWin@@@Z
-009D419D D ?GetDrawBuffer@cGZWin@@UAEPAVcIGZBuffer@@XZ
+009D419D D ?GetPrivateBuffer@cGZWin@@UAEPAVcIGZBuffer@@XZ
 009D7D97 D ?Slot054@cGZWin@@UAEXXZ
 009D7E63 D ?Slot006@cGZWin@@UAEXXZ
 0092B25B D ?Init@cRZIStreamBase@@UAE_N_N@Z
@@ -2398,8 +2398,8 @@
 0099BEB6 D ?MakeKeyEquivalent@cGZWin@@UAEIII@Z
 0099BECC D ?InvalidateSelf@cGZWin@@UAEXXZ
 0099BED1 D ?InvalidateSelfAndParents@cGZWin@@UAEXXZ
-0099BEF9 D ?GetMember6C@cGZWin@@UAEPAVcIGZWinDraw@@XZ
-0099BEFD D ?GetMember68@cGZWin@@UAEPAXXZ
+0099BEF9 D ?GetDrawContext@cGZWin@@UAEPAVcIGZWinDraw@@XZ
+0099BEFD D ?GetBufferToDrawTo@cGZWin@@UAEPAVcIGZBuffer@@XZ
 0099BF01 D ?SetKeyboard@cGZWin@@UAE_NPAVcIGZKeyboard@@@Z
 0099BF1F F ?SetFillColorNative@cGZWin@@UAEXI@Z
 0099BF5E D ?SetFillColor@cGZWin@@UAE_NI@Z
@@ -2440,7 +2440,7 @@
 0099D388 D ?GetParam@cGZWin@@UAE_NIPAPAVcIGZVariant@@@Z
 0099D57E D ?Slot095Recursive@cGZWin@@UAEXXZ
 0099D5B7 D ?Slot097Recursive@cGZWin@@UAEXXZ
-0099D5F0 D ?GetChildWithKeyEquivalent@cGZWin@@UAEPAVcIGZWin@@II@Z
+0099D5F0 D ?IsChildKeyEquivalent@cGZWin@@UAEPAVcIGZWin@@II@Z
 0099D708 D ?EnumChildren@cGZWin@@UAE_NIP6A_NPAVcIGZWin@@IPAX1@Z1@Z
 0099D7C8 D ?SetParam@cGZWin@@UAE_NIPAVcIGZVariant@@@Z
 0099D832 D ?AddMessageFilter@cGZWin@@UAE_NPAVcIGZWinMessageFilter@@@Z
@@ -19949,8 +19949,8 @@
 0099BEB6 D ?MakeKeyEquivalent@cGZWin_007BE4E0@@UAEIII@Z
 0099BECC D ?InvalidateSelf@cGZWin_007BE4E0@@UAEXXZ
 0099BED1 D ?InvalidateSelfAndParents@cGZWin_007BE4E0@@UAEXXZ
-0099BEF9 D ?GetMember6C@cGZWin_007BE4E0@@UAEPAVcIGZWinDraw_007BE4E0@@XZ
-0099BEFD D ?GetMember68@cGZWin_007BE4E0@@UAEPAXXZ
+0099BEF9 D ?GetDrawContext@cGZWin_007BE4E0@@UAEPAVcIGZWinDraw_007BE4E0@@XZ
+0099BEFD D ?GetBufferToDrawTo@cGZWin_007BE4E0@@UAEPAVcIGZBuffer_007BE4E0@@XZ
 0099BF01 D ?SetKeyboard@cGZWin_007BE4E0@@UAE_NPAVcIGZKeyboard_007BE4E0@@@Z
 0099BF1F D ?SetFillColorNative@cGZWin_007BE4E0@@UAEXI@Z
 0099BF5E D ?SetFillColor@cGZWin_007BE4E0@@UAE_NI@Z
@@ -19993,7 +19993,7 @@
 0099D40B D ?Slot083@cGZWin_007BE4E0@@UAEXXZ
 0099D57E D ?Slot095Recursive@cGZWin_007BE4E0@@UAEXXZ
 0099D5B7 D ?Slot097Recursive@cGZWin_007BE4E0@@UAEXXZ
-0099D5F0 D ?GetChildWithKeyEquivalent@cGZWin_007BE4E0@@UAEPAVcIGZWin_007BE4E0@@II@Z
+0099D5F0 D ?IsChildKeyEquivalent@cGZWin_007BE4E0@@UAEPAVcIGZWin_007BE4E0@@II@Z
 0099D708 D ?EnumChildren@cGZWin_007BE4E0@@UAE_NIP6A_NPAVcIGZWin_007BE4E0@@IPAX1@Z1@Z
 0099D7C8 D ?SetParam@cGZWin_007BE4E0@@UAE_NIPAVcIGZVariant_007BE4E0@@@Z
 0099D832 D ?AddMessageFilter@cGZWin_007BE4E0@@UAE_NPAVcIGZWinMessageFilter_007BE4E0@@@Z
@@ -20022,7 +20022,7 @@
 0099EA6B D ?ChildRemove@cGZWin_007BE4E0@@UAE_NPAVcIGZWin_007BE4E0@@@Z
 0099EA70 D ?Slot100@cGZWin_007BE4E0@@UAE_N_N@Z
 009C32AC D ?Slot008@cGZWin_007BE4E0@@UAEXXZ
-009D419D D ?GetDrawBuffer@cGZWin_007BE4E0@@UAEPAVcIGZBuffer_007BE4E0@@XZ
+009D419D D ?GetPrivateBuffer@cGZWin_007BE4E0@@UAEPAVcIGZBuffer_007BE4E0@@XZ
 009D7D97 D ?Slot054@cGZWin_007BE4E0@@UAEXXZ
 009D7E63 D ?GetWindowManager@cGZWin_007BE4E0@@UAEPAVcIGZWinMgr_007BE4E0@@XZ
 00A81174 D ??_7cIGZUnknown@@6B@

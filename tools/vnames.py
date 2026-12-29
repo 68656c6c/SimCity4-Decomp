@@ -15,6 +15,12 @@ MSVC order) and looks the slot up in the tables, by class name without its addre
     ambiguous   the tables of this class (it has several, or base and class differ) give different names
     kept        reviewed by hand and left as it is, with the reason: work/gx/classtables/kept_names.tsv
     doubtful    too little else of the class agrees with the tables: its name is probably a guess
+    layout      the method has this name in the tables, and its function is there, but at another slot: the class is
+                declared with slots left out
+
+A class with several vtables (one per base) is compared with the one its declaration describes: Tables.describes decides it
+by the addresses of the functions our sources place, the base classes, the subobject offset and the slot count, never by the
+names. When that leaves more than one table the differences are ambiguous.
 
 Placeholders (Slot14, vfn_0x30, Unused07, ...) are never reported. A name counts as right when any source names the
 slot so: gzcom-dll (interfaces.tsv), the Mac names (fnslots.tsv, pureslots.tsv) or work/gx/winmac.tsv.
@@ -334,7 +340,7 @@ class Cls:
         self.bases = []
         self.funcs = []       # every member function: (Slot, is_virtual, order)
         self.tables = []      # [(path of base names, [Slot])] ; [0] is the primary table
-        self.novt = False
+        self.origin = []      # per table: [(base Cls, index of the table in that base)], parallel to its path
         self.tmpl = False
 
 
@@ -346,6 +352,7 @@ class Parser:
         self.t = tokens
         self.classes = {}
         self.order = []
+        self.made = {}        # 'Fill<4>' -> its Cls, or None
         self.parse(0, len(tokens), '')
 
     def close(self, i, a='{', b='}'):
@@ -376,7 +383,7 @@ class Parser:
         nm = t[j]
         j += 1
         if j < n and t[j][0] == '<':
-            d = 0
+            k, d = j, 0
             while j < n:
                 if t[j][0] == '<':
                     d += 1
@@ -386,6 +393,7 @@ class Parser:
                         break
                 j += 1
             j += 1
+            nm = (nm[0] + ''.join(x[0] for x in t[k:j]),) + nm[1:]      # (a specialisation: Fill<0>)
         while j + 1 < n and t[j][0] == '::' and ID.match(t[j + 1][0]):
             nm = t[j + 1]
             j += 2
@@ -422,7 +430,7 @@ class Parser:
                 h = self.head(i, n)
                 if h:
                     e = self.close(h[2])
-                    self.cls(h, e, scope, c, self.is_tmpl(i))
+                    self.cls(h, e, scope, c, self.is_tmpl(i), self.tparam(i))
                     i = e + 1
                     continue
             i += 1
@@ -430,12 +438,45 @@ class Parser:
     def is_tmpl(self, i):
         return i > 0 and self.t[i - 1][0] == '>'
 
-    def cls(self, h, end, scope, kind, tmpl):
+    def tparam(self, i):
+        """N of the 'template <int N>' in front of i, or None"""
+        w = [x[0] for x in self.t[max(0, i - 5):i]]
+        return w[3] if len(w) == 5 and w[:2] == ['template', '<'] and w[2] in ('int', 'unsigned') and w[4] == '>' else None
+
+    def base(self, b):
+        """The class a base name means. A template with one int parameter (struct Fill : Fill<N - 1>, the usual way to
+        skip slots) is made for its argument; anything else that is unknown is None."""
+        if '<' not in b:
+            return self.classes.get(b)
+        if b in self.made:
+            return self.made[b]
+        self.made[b] = None                               # (also ends a recursion)
+        m = re.match(r'(\w+)<([-+*/()\s0-9a-fA-FxX]+)>$', b)
+        if not m:
+            return None
+        try:
+            v = int(eval(m.group(2).replace('/', '//'), {'__builtins__': {}}))
+        except Exception:
+            return None
+        if not 0 <= v < 400:
+            return None
+        c = self.classes.get('%s<%d>' % (m.group(1), v))
+        q = self.classes.get(m.group(1))
+        if c is None and q is not None and q.tmpl:
+            c = Cls('%s<%d>' % (m.group(1), v), q.tok, q.kind)
+            c.bases = [re.sub(r'\b%s\b' % q.tmpl, str(v), x) for x in q.bases]
+            c.funcs = [(Slot('Slot' if s.name != '~' else '~', ['%s<%d>' % (s.name, v)] + s.args, s.const, s.ret, s.pure, s.decls[0]), w, k)
+                       for s, w, k in q.funcs]
+            self.layout(c)
+        self.made[b] = c
+        return c
+
+    def cls(self, h, end, scope, kind, tmpl, param=None):
         t = self.t
         nm, bases, i = h
         c = Cls(nm[0], nm, kind)
         c.bases = bases
-        c.tmpl = tmpl
+        c.tmpl = tmpl and param
         i += 1
         k = 0
         while i < end:
@@ -522,12 +563,13 @@ class Parser:
         return s, virt, k
 
     def layout(self, c):
-        tabs = []
+        tabs, c.origin = [], []
         for b in c.bases:
-            bc = self.classes.get(b)
+            bc = self.base(b)
             if bc and bc.tables:
-                for p, sl in bc.tables:
+                for j, (p, sl) in enumerate(bc.tables):
                     tabs.append(((b,) + p, [s.copy() for s in sl]))
+                    c.origin.append([(bc, j)] + bc.origin[j])
         new = []
         for s, virt, k in c.funcs:
             hit = False
@@ -553,6 +595,7 @@ class Parser:
                 tabs[0] = (tabs[0][0], tabs[0][1] + flat)
             else:
                 tabs = [((), flat)]
+                c.origin = [[]]
         c.tables = tabs
 
 
@@ -574,6 +617,8 @@ PLACEHOLDER = re.compile(
     r'|\w*(?:slot|vfn|unknown|unused)_?(?:0x)?[0-9A-F]+(?:recursive)?)$', re.I)
 SCALAR = re.compile(r'^(?:void|bool|int|unsigned int|long|unsigned long|float|double|char|short|unsigned short|unsigned char|signed char|'
                     r'\w*int\d*(?:_t)?|__int64|unsigned __int64|intptr_t|)$')
+ROOTS = {'cIGZUnknown', 'cRZUnknown', 'cRZRefCount', 'cRZBaseUnknown'}
+PLACED = re.compile(r'^([0-9A-F]{8}) [^\n?]*\?(\w+)@(\w+)@@', re.M)
 WIDE = {'double', '__int64', 'unsigned __int64', 'long long', 'unsigned long long'}
 FLOATS = {'float', 'double'}
 
@@ -662,6 +707,8 @@ class Tables:
         self.kept = {(r['class'], r['slot'], r['ours']) for r in rows('kept_names.tsv')}
         self.known = collections.defaultdict(set)
         self.link = {}                                    # vftable -> the interface it implements
+        self.text = None
+        self.places = {}
 
     def table(self, va, seen=()):
         """[Ref or None] of a vftable, inherited slots from its base table"""
@@ -680,6 +727,8 @@ class Tables:
             if t:
                 c, nm, a = split_signature(t)
                 x = self.iface.get(c, {}).get(i) if o['method'] else None
+                if nm == 'op_' and x is not None:
+                    nm = x.name                           # (operator==, which the tables cannot spell)
                 if x is not None and x.name == nm:
                     a = x.args if a is None else a
                 out.append(Ref(nm, a, x.ret if x is not None and x.name == nm else None, src, o.get('function', '')))
@@ -729,20 +778,104 @@ class Tables:
         return any((slot >= n) == (i >= n) and abs(i - slot) < 12 and (o.get('fix') or '').startswith('misfit')
                    for i, o in self.own[va].items())
 
-    def candidates(self, cls):
-        """the slot lists a class name can mean: [(where, {slot: Ref})]"""
-        if cls in self.memo:
-            return self.memo[cls]
+    def candidates(self, cls, only=None):
+        """the slot lists a class name can mean: [(where, {slot: Ref})]; `only`: the vftable its declaration describes"""
+        if (cls, only) in self.memo:
+            return self.memo[cls, only]
         out = []
         if cls in self.iface:
             out.append(('gzcom-dll', self.iface[cls]))
         for va in self.by.get(cls, ()):
             t = {i: x for i, x in enumerate(self.table(va)) if x}
-            if t:
+            if t and only in (None, va):
                 out.append((va, t))
                 self.link[va] = self.interface(va)
-        self.memo[cls] = out
+        self.memo[cls, only] = out
         return out
+
+    def functions(self, va, slot):
+        """addresses of the functions in a slot of a vftable and of the tables it derives from"""
+        out, seen = set(), set()
+        while va in self.vt and va not in seen:
+            if slot in self.own[va]:
+                out.add(self.own[va][slot].get('function') or '')
+            seen.add(va)
+            va = self.vt[va]['base_vftable']
+        return out - {''}
+
+    def ancestors(self, va):
+        """names of the classes a vftable derives from, with the interface it implements"""
+        out, seen, g = set(), set(), self.interface(va)
+        out.update(c for c, sl in self.iface.items() if sl is g)
+        while va in self.vt and va not in seen:
+            seen.add(va)
+            out.add(self.vt[va]['class'])
+            va = self.vt[va]['base_vftable']
+        return out
+
+    def bound(self, cls):
+        """{method: {addresses}} of the functions our sources place under this class name (any address suffix)"""
+        if self.text is None:
+            self.text = ''
+            for f in ('decompiled.txt', 'symbols.txt'):
+                p = os.path.join(ROOT, 'reconstruction', f)
+                if os.path.exists(p):
+                    with open(p, 'rb') as h:
+                        self.text += h.read().decode('latin-1') + '\n'
+        if cls in self.places:
+            return self.places[cls]
+        if len(self.places) == 12:                        # many classes: one pass over the text for all of them
+            self.places = collections.defaultdict(dict)
+            for m in PLACED.finditer(self.text):
+                self.places[plain(m.group(3))].setdefault(plain(m.group(2)), set()).add(m.group(1))
+        if len(self.places) > 12 or isinstance(self.places, collections.defaultdict):
+            return self.places[cls]
+        out, t, i = {}, self.text, self.text.find('@' + cls)
+        while i >= 0:
+            a = t.rfind('\n', 0, i) + 1
+            m = PLACED.match(t, a)
+            if m and plain(m.group(3)) == cls:
+                out.setdefault(plain(m.group(2)), set()).add(m.group(1))
+            i = t.find('@' + cls, i + 1)
+        self.places[cls] = out
+        return out
+
+    def describes(self, cls, slots, bases, index):
+        """Which vftable a declaration describes: (vftable, why), or (None, '') when that cannot be told.
+        cls: the plain class name; slots, bases: the declared table and the names of the classes it comes from; index: 0 for the
+        first table of the class. The names of the methods are no evidence here: they are what is being checked."""
+        vas = self.by.get(cls, ())
+        if len(vas) < 2:
+            return (vas[0], 'only one') if vas else (None, '')
+        # 1. the functions our sources place under these names are in one table, at these slots
+        placed, score = self.bound(cls), []
+        for va in vas:
+            hit = miss = 0
+            for i, s in enumerate(slots):
+                f = None if placeholder(plain(s.name)) else placed.get(plain(s.name))      # (vfn_0x10 is in every table)
+                if f:
+                    if self.functions(va, i) & f:
+                        hit += 1
+                    else:
+                        miss += 1
+            score.append((hit, miss, va))
+        score.sort(key=lambda x: -x[0])
+        if score[0][0] > max(score[0][1], score[1][0]):
+            return score[0][2], 'function addresses'
+        # 2. a table that has room for the declared slots and derives from the declared bases
+        room = [va for va in vas if int(self.vt[va]['slots']) >= len(slots)]
+        named = {plain(b) for b in bases if '<' not in b} - ROOTS
+        hit = [va for va in room if (self.ancestors(va) - ROOTS - {cls}) & named]
+        if len(hit) == 1:
+            return hit[0], 'base class'
+        # 3. the only table with room; the first table of a class with bases is the one at offset 0 (a class without
+        # them may be a copy of any part of the object: cSCLua in most of our sources is its cIGZLua5Thread part at 8)
+        zero = [va for va in room if self.vt[va]['offset'] == '0']
+        if len(room) == 1 and (zero or not (bases and index == 0)):
+            return room[0], 'slot count'
+        if index == 0 and named and len(zero) == 1 and (not hit or zero[0] in hit):
+            return zero[0], 'offset'
+        return None, ''
 
 
 # ---------------------------------------------------------------- the comparison
@@ -823,6 +956,13 @@ def choose(slots, cands):
     return best
 
 
+def place(T, cls, refs, slot, name):
+    """Does our function of this name sit at another slot of the table, and is it called so there?"""
+    at = [i for i, r in refs.items() if r.name == name and i != slot]
+    vas = T.bound(cls).get(name, ()) if at else ()
+    return any(T.functions(va, i) & set(vas) for va in T.by.get(cls, ()) for i in at)
+
+
 class Finding:
     __slots__ = ('kind', 'cls', 'slot', 'name', 'target', 'source', 'args', 'decl', 'where', 'fit', 'agree', 'bad', 'other')
 
@@ -833,18 +973,24 @@ class Finding:
 
 def compare(parser, T, kinds=None):
     """Findings for every named slot of every class of a parsed file (all kinds, also 'ok')"""
-    out = []
+    out, memo = [], {}
     for c in parser.order:
         for k, (path, slots) in enumerate(c.tables):
-            names = ([c.name] if k == 0 else []) + list(path)
-            views = []
-            for n in names:
-                b = plain(n)
-                q = T.candidates(b)
-                if not q:
+            views, unsure = [], set()
+            for d, j in ([(c, 0)] if k == 0 else []) + c.origin[k]:
+                b = plain(d.name)
+                if b not in T.by and b not in T.iface:
                     continue
-                views.append((b, choose(slots, q)))
-            if not views:
+                if (d, j) not in memo:
+                    memo[d, j] = T.describes(b, d.tables[j][1], d.tables[j][0] or d.bases[:1], j)[0]
+                va = memo[d, j]
+                q = T.candidates(b, va)
+                if va is None and len(T.by.get(b, ())) > 1:
+                    unsure.add(b)                         # its table is not known: all of them count
+                    views.append((b, [x + (0, 0, 0) for x in q]))
+                elif q:
+                    views.append((b, choose(slots, q)))
+            if not any(v for _, v in views):
                 continue
             for i, s in enumerate(slots):
                 n = plain(s.name)
@@ -883,8 +1029,12 @@ def compare(parser, T, kinds=None):
                     f.kind = 'args'
                 elif over and (n.startswith(r.name) or r.name.startswith(n)):
                     f.kind = 'overload'
+                elif place(T, f.cls, use[0][6], i, n):
+                    f.kind = 'layout'
                 elif use[0][4] and 3 * use[0][4] > use[0][3] + use[0][5]:
                     f.kind = 'doubtful'
+                elif use[0][0] in unsure:
+                    f.kind = 'ambiguous'
                 elif f.fit is not True:
                     f.kind = 'args'
                 elif not gz and (re.match(r'(?:GetService|SetService|IsService|OnTick|OnIdle)', r.name) or n in T.methods(use[0][0]) or T.unsafe(use[0][1], i) or

@@ -52140,7 +52140,9 @@ $L6758
 ?GetBuffer@cGZWinBtn@@UAE_NPAPAVcIGZBuffer@@@Z
 ?GetBuffer@cStmFile@@QAEPADXZ
 ?GetBuffer@tBufHolder@@QAEPAVcIGZUnknown@@XZ
+?GetBufferToDrawTo@cGZWin@@UAEPAVcIGZBuffer@@XZ
 ?GetBufferToDrawTo@cGZWinGrid@@UAE_NPAPAVcIGZBuffer@@PAUcRZRect@@@Z
+?GetBufferToDrawTo@cGZWin_007BE4E0@@UAEPAVcIGZBuffer_007BE4E0@@XZ
 ?GetBufferToDrawTo_00794430@cGZWin@@UAEPAXXZ
 ?GetBuffering@cRZFile@@UAEXAAI0@Z
 ?GetBuildingDevelopmentSimulator@cSC4City@@UBEPAXXZ
@@ -52348,8 +52350,6 @@ $L6758
 ?GetChildWindowFromIDRecursive@cGZWin_007BE4E0@@UAEPAVcIGZWin_007BE4E0@@I@Z
 ?GetChildWindowFromPoint@cGZWin@@UAEPAVcIGZWin@@HH@Z
 ?GetChildWindowFromPoint@cGZWin_007BE4E0@@UAEPAVcIGZWin_007BE4E0@@HH@Z
-?GetChildWithKeyEquivalent@cGZWin@@UAEPAVcIGZWin@@II@Z
-?GetChildWithKeyEquivalent@cGZWin_007BE4E0@@UAEPAVcIGZWin_007BE4E0@@II@Z
 ?GetCities@cSC4TutorialRegistry_00498CF0@@QAE_NPAV?$list@UtTutorialCity_00498CF0@@V?$allocator@UtTutorialCity_00498CF0@@@_STL@@@_STL@@PAUcISC4Region_00498CF0@@@Z
 ?GetCity@G80X_004A4930@@QAEPAXHH@Z
 ?GetCityDescription@cSC4City@@UBEXAAVcIGZString@@@Z
@@ -52704,8 +52704,8 @@ $L6758
 ?GetDrawAttributes_005D5D70_005D5D70@D_5D5D70_005D5D70_005D5D70@@$4PPPPPPPM@A@AEHH@Z
 ?GetDrawAttributes_005DF880_005DF880@D_5DF880_005DF880_005DF880@@$4PPPPPPPM@A@AEHH@Z
 ?GetDrawAttributes_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHH@Z
-?GetDrawBuffer@cGZWin@@UAEPAVcIGZBuffer@@XZ
-?GetDrawBuffer@cGZWin_007BE4E0@@UAEPAVcIGZBuffer_007BE4E0@@XZ
+?GetDrawContext@cGZWin@@UAEPAVcIGZWinDraw@@XZ
+?GetDrawContext@cGZWin_007BE4E0@@UAEPAVcIGZWinDraw_007BE4E0@@XZ
 ?GetDrawContext_00794430@cGZWin@@UAEPAVcIGZWinDraw@@XZ
 ?GetDrawFrustumContainerRect@cSC43DRender_007C1FD0@@AAEXAAUcScreenRect_007C1FD0@@@Z
 ?GetDrawRows@G98_00752820@@QAEXPAH000@Z
@@ -53554,10 +53554,6 @@ $L6758
 ?GetMeanWaveOrientation@G105_W_007623B0@@QAE_NPAH@Z
 ?GetMeanWaveOrientation@cWaveSimulator_00749C40@@QAE_NAAM@Z
 ?GetMeasurementSystem@cRZLanguageUtility@@UAEIXZ
-?GetMember68@cGZWin@@UAEPAXXZ
-?GetMember68@cGZWin_007BE4E0@@UAEPAXXZ
-?GetMember6C@cGZWin@@UAEPAVcIGZWinDraw@@XZ
-?GetMember6C@cGZWin_007BE4E0@@UAEPAVcIGZWinDraw_007BE4E0@@XZ
 ?GetMergedType@cSC4FloraSimulator_006B1EA0@@QAEIII@Z
 ?GetMeshSet@@YA?AV?$cRZAutoRefCount@VcS3DMeshSet@@@@PAVcISC4Model@@IPAX@Z
 ?GetMessageCellRect_00757560@@YAXPAVcIGZMessage2Standard_00757560@@PAUtCellRect_00757560@@@Z
@@ -54096,6 +54092,8 @@ $L6758
 ?GetPrimaryLanguageForCountry@cRZLanguageManager@@UAEII@Z
 ?GetPriority@cRZThread@@UAEIXZ
 ?GetPriority@cSC4Advice@@UAEHXZ
+?GetPrivateBuffer@cGZWin@@UAEPAVcIGZBuffer@@XZ
+?GetPrivateBuffer@cGZWin_007BE4E0@@UAEPAVcIGZBuffer_007BE4E0@@XZ
 ?GetPrivateBuffer_00794430@cGZWin@@UAEPAVcIGZBuffer@@XZ
 ?GetPrivateResource@cGZPersistResourceManager@@UAE_NABUcGZPersistResourceKey@@IPAPAXIPAVcIGZUnknown@@@Z
 ?GetProcessorFeatures@cFileVersionInfo_007CF780@@QAEIXZ
@@ -57700,6 +57698,8 @@ $L6758
 ?IsCharAvailable_00899AAB@cGZFont_00899AAB@@UAE_NPAXK@Z
 ?IsCharEncodingAvailable_00899AAB@cGZFont_00899AAB@@UAE_NJ@Z
 ?IsChecked@cGZWinBtn@@UAEHXZ
+?IsChildKeyEquivalent@cGZWin@@UAEPAVcIGZWin@@II@Z
+?IsChildKeyEquivalent@cGZWin_007BE4E0@@UAEPAVcIGZWin_007BE4E0@@II@Z
 ?IsChildKeyEquivalent_00794430@cGZWin@@UAEPAVcIGZWin@@II@Z
 ?IsCityViewActive_00763450@@YA_NXZ
 ?IsCodePageAvailable@cGZFont_00898A5A@@UAE_NJ@Z

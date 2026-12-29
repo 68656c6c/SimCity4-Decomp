@@ -1,3 +1,5 @@
+"/alternatename:?Refill_0090CF9A@G67H_00458A60@@QAEPAUG67N_00458A60@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
+"/alternatename:?Refill_0090CF9A@G67H_005DECF0@@QAEPAUG67N_005DECF0@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?Refill_0090CF9A@G68H_00477320@@QAEPAUG68N_00477320@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?Refill_0090CF9A@G68H_005ED6E0@@QAEPAUG68N_005ED6E0@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?Refill_0090CF9A@G74K_PF_004776B0@@QAEPAUG74K_N_004776B0@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
@@ -1015,5 +1017,3 @@
 "/alternatename:?Reset_656150_00656BF0@C_656BF0_00656BF0@@QAEXXZ=?Reset@C_656150_00656150@@QAEXXZ"
 "/alternatename:?Resize00464130@G132Y_Vec_0082F1B0@@QAEXIPAH@Z=?Resize@G82_00464130@@QAEXIABM@Z"
 "/alternatename:?Resize1@cFSV2@@QAEXI@Z=?insert@?$vector@V?$vector@IV?$allocator@I@_STL@@@_STL@@V?$allocator@V?$vector@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@IV?$allocator@I@_STL@@@2@PAV32@@Z"
-"/alternatename:?Resize1@cFSV2_009A5AAB@@QAEXI@Z=?insert@?$vector@V?$vector@IV?$allocator@I@_STL@@@_STL@@V?$allocator@V?$vector@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@IV?$allocator@I@_STL@@@2@PAV32@@Z"
-"/alternatename:?Resize1@cTEU32Vec_009BF3E0@@QAEXI@Z=?C@G19V@@QAEXI@Z"

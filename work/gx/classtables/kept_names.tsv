@@ -52,3 +52,5 @@ cSC4Vehicle	148	GetTrafficType	FindLeader	returns a type, not a vehicle
 cSCLua	76	LoadString	LoadStringA	LoadStringA is LoadString through a windows.h macro
 cSC4PowerPoleOccupant	5	GetConnectionPath	GetWireCells	two slots have this name: the plain one would move a slot
 cSC4PowerPoleOccupant	16	GetPathToPole	GetWireCells	two slots have this name: the plain one would move a slot
+cRZMessage2Standard	6	OpEq	operator==	the operator spelt as a name
+cRZMessage2Standard	7	OpLess	operator<	the operator spelt as a name

@@ -1447,8 +1447,8 @@
 0099BEB6 16 text  # ?MakeKeyEquivalent@cGZWin@@UAEIII@Z  src/o1/cGZWin/GZWin.cpp
 0099BECC 5 text  # ?InvalidateSelf@cGZWin@@UAEXXZ  src/o1/cGZWin/GZWin.cpp
 0099BED1 28 text  # ?InvalidateSelfAndParents@cGZWin@@UAEXXZ  src/o1/cGZWin/GZWin.cpp
-0099BEF9 4 text  # ?GetMember6C@cGZWin@@UAEPAVcIGZWinDraw@@XZ  src/o1/cGZWin/GZWin.cpp
-0099BEFD 4 text  # ?GetMember68@cGZWin@@UAEPAXXZ  src/o1/cGZWin/GZWin.cpp
+0099BEF9 4 text  # ?GetDrawContext@cGZWin@@UAEPAVcIGZWinDraw@@XZ  src/o1/cGZWin/GZWin.cpp
+0099BEFD 4 text  # ?GetBufferToDrawTo@cGZWin@@UAEPAVcIGZBuffer@@XZ  src/o1/cGZWin/GZWin.cpp
 0099BF01 13 text  # ?SetKeyboard@cGZWin@@UAE_NPAVcIGZKeyboard@@@Z  src/o1/cGZWin/GZWin.cpp
 0099BF14 B text  # ?GetCursorManager@cGZWin@@QAEPAVcIGZCursorManager@@XZ  src/o1/cGZWin/GZWin.cpp
 0099BF1F 3F text  # ?SetFillColorNative@cGZWin@@UAEXI@Z  src/o1/cGZWin/GZWin.cpp
@@ -1508,7 +1508,7 @@
 0099D3D2 39 text  # ?UnlockChildren@cGZWin@@QAEXPAUcGZWinChildList@@@Z  src/o1/cGZWin/GZWin.cpp
 0099D57E 39 text  # ?Slot095Recursive@cGZWin@@UAEXXZ  src/o1/cGZWin/GZWin.cpp
 0099D5B7 39 text  # ?Slot097Recursive@cGZWin@@UAEXXZ  src/o1/cGZWin/GZWin.cpp
-0099D5F0 55 text  # ?GetChildWithKeyEquivalent@cGZWin@@UAEPAVcIGZWin@@II@Z  src/o1/cGZWin/GZWin.cpp
+0099D5F0 55 text  # ?IsChildKeyEquivalent@cGZWin@@UAEPAVcIGZWin@@II@Z  src/o1/cGZWin/GZWin.cpp
 0099D645 C3 text  # ?UpdateChildVisibility@cGZWin@@QAE_N_N@Z  src/o1/cGZWin/GZWin.cpp
 0099D708 C0 text  # ?EnumChildren@cGZWin@@UAE_NIP6A_NPAVcIGZWin@@IPAX1@Z1@Z  src/o1/cGZWin/GZWin.cpp
 0099DB6B 179 text  # ?SetFlag@cGZWin@@UAEII_N@Z  src/o1/cGZWin/GZWin.cpp

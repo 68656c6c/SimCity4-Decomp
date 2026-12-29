@@ -40,7 +40,7 @@ contributors; they never reach the build (placements bind the mangled names in `
 - `pureslots.tsv` (5,571 rows): `vftable slot method mac_name fix`: every `_purecall` slot (0x5D4A10), with the
   interface/Mac name where known (3,809). Every other slot not in `fnslots.tsv` is inherited: the base
   table's function in the same slot.
-- `names.tsv` (5,476 rows): `va name source evidence fix`: Mac/PPC names for slot functions whose fndb name is
+- `names.tsv` (5,473 rows): `va name source evidence fix`: Mac/PPC names for slot functions whose fndb name is
   missing or generator junk and that winmac.tsv does not name. Hints only; `evidence` `aligned` is the weaker
   kind (archive's own held-out test: 4,126/4,262 right).
 - `fix` in these three files (29 Dec 2026) marks a corrected row and keeps the old name; the column is left
@@ -48,14 +48,16 @@ contributors; they never reach the build (placements bind the mangled names in `
   fit the arguments of its name (11,683 rows fit, 124 could not), then the public gzcom-dll header of the
   interface decides. `gzcom; was X`: the header names the slot otherwise. `order; was X`: overloads or
   neighbours of the same names in the header's order. `misfit; was X`: the name cannot be right and nothing
-  else names the slot, so it is empty. 321 rows in 106 tables, e.g. cSC4App 50-58 and cSC4PropManager 23-25.
+  else names the slot, so it is empty. 348 rows in 106 tables, e.g. cSC4App 50-58 and cSC4PropManager 23-25. (The Mac
+  names of cGZWinSlider and cGZWinScrollbar were 11 slots off: the 11 overrides of cIGZWinSlider belong to the
+  secondary table, at offset 216.)
   `archive/` keeps the original rows.
 - `interfaces.tsv` (6,599 rows): `interface slot method args ret`: the virtual methods of the gzcom-dll
   headers (https://github.com/nsgomez/gzcom-dll, LGPL-2.1; read 29 Dec 2026) in MSVC slot order. 93 slots
   whose arguments do not fit the exe are left out. Read by `tools/vnames.py`.
 - `kept_names.tsv`: `class slot ours tables reason`: names of our sources that differ from the tables and were
   left on purpose after a review; `tools/vnames.py` does not report them.
-- `conflicts_840.tsv` (1,090 rows; the first validation counted about 840 before integrated sources' names
+- `conflicts_840.tsv` (1,073 rows; the first validation counted about 840 before integrated sources' names
   were counted): functions where our real name (integrated source, symbols.txt, fndb, winmac, OpenSC4) and
   the archive's disagree in the method (destructor vs scalar deleting destructor is not a conflict; invented
   slot names such as `Slot43` are junk, not ours). `ours_kind` own-class = only our sources know that class
