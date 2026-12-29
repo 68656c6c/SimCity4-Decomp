@@ -15,7 +15,8 @@ EA SNDSYS/AEMS and the Miles Sound System, 0x864B60-0x874340, counts with the
 framework), library elsewhere
 (next --region picks one):
 
-  status      covered  placed by source or library (reconstruction/decompiled.txt, ranges.txt)
+  status      covered  placed by source or library (reconstruction/decompiled.txt, ranges.txt), or
+                       wholly inside a function placed that way (the notes name it)
               match    some dec file compiles it to MATCH but it is not integrated
               near     best attempt: rel <= 0.15 (or strict <= 8), see status_of
               draft    instruction sequence right (shape <= 0.10), registers,
@@ -320,6 +321,32 @@ def notes_by_va():
     return notes, nosrc
 
 
+PART = 'part of the placed function '      # (how the note of such a row starts)
+
+
+def placed_text():
+    """[(start, size, label)] of the code placed by source or library, sorted by start."""
+    return sorted((va, sz or 0, label) for va, sz, kind, label in read_ranges(
+        [os.path.join(D, 'reconstruction', 'decompiled.txt'), os.path.join(D, 'reconstruction', 'place', 'libs', 'ranges.txt')])
+        if kind == 'text')
+
+
+def inside_placed(ranges, ext):
+    """{row start: (start, label) of the placed function around it}, for the rows (ext: start -> size) that
+    are no function of their own: Ghidra starts rows at exception fragments and at some jump targets. Such
+    a row counts as covered when all of it lies in one placed function that starts earlier; a row that
+    only overlaps the end of one, or that is placed itself, is not in the result."""
+    starts = {va for va, sz, label in ranges}
+    out, i, top = {}, 0, (0, 0, '')           # top: (end, start, label) of the range so far that reaches furthest
+    for va in sorted(ext):
+        while i < len(ranges) and ranges[i][0] < va:
+            top = max(top, (ranges[i][0] + ranges[i][1], ranges[i][0], ranges[i][2]))
+            i += 1
+        if va not in starts and ext[va] and va + ext[va] <= top[0]:
+            out[va] = (top[1], ' '.join(top[2].split()))
+    return out
+
+
 def scan(jobs=4, only_new=False, slow=False):
     """Run tools/var.py status over every dec file that defines an uncovered
     VA in FW (asm-transcription h3_ files excluded), into work/fndb_scan/.
@@ -327,9 +354,9 @@ def scan(jobs=4, only_new=False, slow=False):
     and not modified since."""
     import concurrent.futures
     import subprocess
-    covered = set(va for va, sz, kind, label in read_ranges(
-        [os.path.join(D, 'reconstruction', 'decompiled.txt'), os.path.join(D, 'reconstruction', 'place', 'libs', 'ranges.txt')])
-        if kind == 'text')
+    ranges = placed_text()
+    covered = set(va for va, sz, label in ranges)
+    covered |= set(inside_placed(ranges, extents(load_pe(os.path.join(D, 'work', 'reference.exe')))[1]))
     # (code_seg pragmas, or @place hints for files that place template/COMDAT
     # instances by name)
     seg = re.compile(r'#pragma\s+code_seg\("\.text\$([0-9A-Fa-f]{8})"\)|^// @place ([0-9A-Fa-f]{8}) ', re.M)
@@ -402,11 +429,9 @@ def _build():
     old = load()
     secs = load_pe(os.path.join(D, 'work', 'reference.exe'))
     starts, ext, names = extents(secs)
-    covered = set()
-    for va, sz, kind, label in read_ranges([os.path.join(D, 'reconstruction', 'decompiled.txt'),
-                                           os.path.join(D, 'reconstruction', 'place', 'libs', 'ranges.txt')]):
-        if kind == 'text':
-            covered.add(va)
+    ranges = placed_text()
+    covered = set(va for va, sz, label in ranges)
+    parts = inside_placed(ranges, ext)
     callers, callees = calls(secs, ext, starts)
     tva, _, text = secs['.text']
     scans = scan_results()
@@ -440,7 +465,7 @@ def _build():
             att.sort(key=lambda x: x[0] != pref or x[1] != 'DIFF')     # stable: the rest keeps its order
         best = att[0] if att else None
         name = best[4] if best and best[4] else nm(va)
-        if va in covered:
+        if va in covered or va in parts:
             status = 'covered'
         elif best and best[1] == 'MATCH':
             status = 'match'
@@ -467,7 +492,7 @@ def _build():
             'attempts': '; '.join(('%s:%s:%d:%d:rel %.2f' % (a[:4] + (a[5],))) if a[1] == 'DIFF'
                                   else '%s:%s' % a[:2] for a in att),
             'tried': prev.get('tried', ''),
-            'notes': ' | '.join(dict.fromkeys(notes.get(va, []))),
+            'notes': ' | '.join(dict.fromkeys(notes.get(va, []) + (['%s%08X (%s)' % ((PART,) + parts[va])] if va in parts else []))),
             'callers': ' '.join('%08X' % c for c in sorted(callers.get(va, ()))[:12]),
             'callees': ' '.join('%08X' % c for c in sorted(callees.get(va, ()))[:12]),
             'claimed_by': prev.get('claimed_by', ''),

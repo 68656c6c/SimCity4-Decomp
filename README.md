@@ -10,7 +10,7 @@ goal is idiomatic, well-structured C++ with meaningful names, which people can r
 
 ![Share of the executable that matches](docs/img/overview_matching.svg)
 
-5,880.7 KB of 6,449.9 KB of code. The target is all of it.
+5,899.5 KB of 6,449.9 KB of code. The target is all of it.
 
 **2. Structural: is it built the way a C++ programmer would build it?**
 
@@ -98,19 +98,19 @@ For another 2,189 functions there is only an estimate; they are not in the table
 
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
-| **Game code integrated** | 3,990.5 KB of 4,328.3 KB | **92.20%** | 19,320 of 19,561 |
-| Game code near or better | 4,245.8 KB | 98.09% | 19,492 |
-| Whole executable integrated | 5,880.7 KB of 6,449.9 KB | 91.17% | 34,876 of 35,648 |
+| **Game code integrated** | 3,991.7 KB of 4,328.3 KB | **92.23%** | 19,338 of 19,561 |
+| Game code near or better | 4,247.0 KB | 98.12% | 19,507 |
+| Whole executable integrated | 5,899.5 KB of 6,449.9 KB | 91.47% | 35,229 of 35,648 |
 
-"Integrated" counts functions merged into the source tree plus 7.6 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
+"Integrated" counts functions merged into the source tree plus 7.3 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
 ![Function bytes by region and status](docs/img/progress_regions.svg)
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 92.20% | 98.09% | 4.2 | 255.3 | 74.4 | 8.0 | 0.1 | 0.0 |
-| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 91.37% | 98.39% | 1.4 | 105.0 | 18.1 | 3.7 | 0.0 | 2.3 |
-| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 83.64% | 91.21% | 2.0 | 47.4 | 13.2 | 27.2 | 14.6 | 0.0 |
+| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 92.23% | 98.12% | 4.1 | 255.3 | 73.9 | 7.3 | 0.0 | 0.0 |
+| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 91.52% | 98.54% | 1.4 | 105.0 | 18.1 | 3.7 | 0.0 | 0.0 |
+| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 86.09% | 93.40% | 1.8 | 45.8 | 13.2 | 18.2 | 10.0 | 0.0 |
 
 <details>
 <summary>Map of the binary, progress over time and what is left to match</summary>
@@ -125,19 +125,19 @@ Every function of `.text` in address order, as wide as its code and coloured by 
 
 ![Integrated game code bytes over time](docs/img/progress_trend.svg)
 
-Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 3,990.5 KB (92.20%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
+Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 3,991.7 KB (92.23%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
 
 #### Where the work is
 
-Game code that is not integrated yet, by status (342.0 KB in all):
+Game code that is not integrated yet, by status (340.6 KB in all):
 
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Matched, not integrated | exact match found; only needs merging | 35 | 1 | 4.2 | 1.22% |
-| Near | a few bytes off; usually the cheapest wins | 172 | 76 | 255.3 | 74.66% |
-| Draft | compiles, larger differences | 45 | 22 | 74.4 | 21.74% |
-| Rough | first pass, structure only | 19 | 2 | 8.0 | 2.34% |
-| Not started | no attempt yet | 5 | 0 | 0.1 | 0.03% |
+| Matched, not integrated | exact match found; only needs merging | 13 | 1 | 4.1 | 1.19% |
+| Near | a few bytes off; usually the cheapest wins | 169 | 76 | 255.3 | 74.95% |
+| Draft | compiles, larger differences | 43 | 22 | 73.9 | 21.70% |
+| Rough | first pass, structure only | 10 | 2 | 7.3 | 2.15% |
+| Not started | no attempt yet | 1 | 0 | 0.0 | 0.00% |
 
 #### By function size (game code)
 
@@ -145,9 +145,9 @@ Cells are functions / KB.
 
 | Size | Functions | KB | Integrated % | Integrated | Matched, not integrated | Near | Draft | Rough | Not started |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| < 64 B | 7,458 | 188.1 | 99.79% | 7,415 / 187.5 | 26 / 0.2 | 3 / 0.0 | 2 / 0.1 | 7 / 0.2 | 5 / 0.1 |
-| 64-255 B | 7,626 | 1,015.6 | 99.09% | 7,564 / 1,005.4 | 5 / 0.9 | 42 / 7.1 | 11 / 1.6 | 4 / 0.5 |  |
-| 256-1023 B | 3,721 | 1,666.0 | 97.66% | 3,651 / 1,625.8 | 3 / 1.2 | 51 / 30.9 | 10 / 5.2 | 6 / 2.8 |  |
+| < 64 B | 7,458 | 188.1 | 99.96% | 7,451 / 188.0 | 4 / 0.0 |  | 2 / 0.1 |  | 1 / 0.0 |
+| 64-255 B | 7,626 | 1,015.6 | 99.10% | 7,566 / 1,005.6 | 5 / 0.9 | 42 / 7.1 | 10 / 1.6 | 3 / 0.4 |  |
+| 256-1023 B | 3,721 | 1,666.0 | 97.71% | 3,653 / 1,626.6 | 3 / 1.2 | 51 / 30.9 | 9 / 4.8 | 5 / 2.4 |  |
 | 1-4 KB | 713 | 1,216.8 | 83.62% | 626 / 1,015.6 | 1 / 1.9 | 65 / 143.6 | 19 / 51.1 | 2 / 4.5 |  |
 | > 4 KB | 43 | 241.9 | 62.81% | 29 / 151.9 |  | 11 / 73.6 | 3 / 16.4 |  |  |
 
