@@ -72,7 +72,7 @@ public:
 	virtual void vfn_0x9c();
 	virtual void EndDrawing();   // +0xa0
 };
-class cIGZBufferDrawTarget : public cIGZUnknown   // TODO(layout): only the slots used here
+class cIGZBufferDrawTarget_008D9020 : public cIGZUnknown   // TODO(layout): only the slots used here
 {
 public:
 	virtual void vfn_0x0c();
@@ -83,7 +83,7 @@ public:
 #pragma code_seg(".text$008D9020")
 bool RZDrawBltStretch_008D9020(cIGZBuffer *target, cIGZBuffer *image, const cRZRect *src, const cRZRect *dst, const cRZRect *clip)
 {
-	cRZAutoRefCount<cIGZBufferDrawTarget> source;
+	cRZAutoRefCount<cIGZBufferDrawTarget_008D9020> source;
 	if (target->QueryInterface(0xab300b2b, source.AsPPVoid()))
 	{
 		cTiledDraw_008D9020 *tiled = source->GetDraw();

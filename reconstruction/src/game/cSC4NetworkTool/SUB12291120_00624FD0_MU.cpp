@@ -2,7 +2,7 @@
 #include <string.h>
 typedef unsigned int uint32_t;
 
-class cISC4NetworkOccupant
+class cISC4NetworkOccupant_00624FD0
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04();
@@ -14,22 +14,22 @@ public:
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void SetUsable(bool usable);   // +0x50
 };
-struct cCornerHeights
+struct cCornerHeights_00624FD0
 {
 	void Clear() { memset(height, 0, sizeof(height)); }
 	float &operator[](int corner) { return height[corner]; }
 	float height[4];
 };
-struct cHeightRange
+struct cHeightRange_00624FD0
 {
 	float minimum;
 	float maximum;
 };
-class cSC4NetworkCellInfo
+class cSC4NetworkCellInfo_00624FD0
 {
 public:
-	cSC4NetworkCellInfo();   // 0x00647850
-	~cSC4NetworkCellInfo()
+	cSC4NetworkCellInfo_00624FD0();   // 0x00647850
+	~cSC4NetworkCellInfo_00624FD0()
 	{
 		if (occupant)
 			occupant->Release();
@@ -37,17 +37,17 @@ public:
 	int cellX;
 	int cellZ;
 	int networkFlag;                  // +0x08
-	cISC4NetworkOccupant *occupant;   // +0x0c
+	cISC4NetworkOccupant_00624FD0 *occupant;   // +0x0c
 	bool isNew;                      // +0x10
 	char pad_0x11[0x58 - 0x11];
-	cCornerHeights cornerHeight;      // +0x58
-	cHeightRange cornerRange[4];      // +0x68
+	cCornerHeights_00624FD0 cornerHeight;      // +0x58
+	cHeightRange_00624FD0 cornerRange[4];      // +0x68
 	char pad_0x88[0xa8 - 0x88];
 	int cornerVertex[4];              // +0xa8
 	int field_0xb8;
 };
-struct tSolvedCell { uint32_t pieceId; unsigned char rotation; uint32_t cellKey; };
-class cISTETerrain
+struct tSolvedCell_00624FD0 { uint32_t pieceId; unsigned char rotation; uint32_t cellKey; };
+class cISTETerrain_00624FD0
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -55,9 +55,9 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual float GetAltitude(int vertex);   // +0x30
 };
-extern int gNetworkFlags[];   // 0x00AA835C
+extern int gNetworkFlags_00624FD0[];   // 0x00AA835C
 
-class cSC4NetworkTool
+class cSC4NetworkTool_00624FD0
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -78,7 +78,7 @@ public:
 	virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc();
 	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
 	virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c();
-	virtual void InsertNetworkOccupant(cSC4NetworkCellInfo &cell, const tSolvedCell &solved, std::list<cISC4NetworkOccupant *> *occupants);   // +0x120
+	virtual void InsertNetworkOccupant(cSC4NetworkCellInfo_00624FD0 &cell, const tSolvedCell_00624FD0 &solved, std::list<cISC4NetworkOccupant_00624FD0 *> *occupants);   // +0x120
 	virtual void vfn_0x124();
 	virtual float GetNetworkHeightForTerrainHeight(float altitude);   // +0x128
 	void PlaceNetworkOccupantById(int cellX, int cellZ, uint32_t networkId, bool usable, int networkType);
@@ -91,7 +91,7 @@ public:
 		corner3 = corner0 + 1;
 	}
 	char pad_0x04[0x44 - 0x04];
-	cISTETerrain *terrain;       // +0x44
+	cISTETerrain_00624FD0 *terrain;       // +0x44
 	char pad_0x48[0x50 - 0x48];
 	bool placing;                // +0x50
 	char pad_0x51[0x248 - 0x51];
@@ -102,12 +102,12 @@ public:
 
 // Places one cell of a network with corners that follow the terrain, and releases the occupants this created.
 #pragma code_seg(".text$00624FD0")
-void cSC4NetworkTool::PlaceNetworkOccupantById(int cellX, int cellZ, uint32_t networkId, bool usable, int networkType)
+void cSC4NetworkTool_00624FD0::PlaceNetworkOccupantById(int cellX, int cellZ, uint32_t networkId, bool usable, int networkType)
 {
-	cSC4NetworkCellInfo cell;
+	cSC4NetworkCellInfo_00624FD0 cell;
 	cell.cellX = cellX;
 	cell.cellZ = cellZ;
-	cell.networkFlag = gNetworkFlags[networkType];
+	cell.networkFlag = gNetworkFlags_00624FD0[networkType];
 	cell.isNew = false;
 	cell.cornerHeight.Clear();
 	GetCornerVertices(cellX, cellZ, cell.cornerVertex[0], cell.cornerVertex[1], cell.cornerVertex[2], cell.cornerVertex[3]);
@@ -117,18 +117,18 @@ void cSC4NetworkTool::PlaceNetworkOccupantById(int cellX, int cellZ, uint32_t ne
 		cell.cornerRange[i].minimum = cell.cornerHeight[i] - heightTolerance;
 		cell.cornerRange[i].maximum = cell.cornerHeight[i] + heightTolerance;
 	}
-	tSolvedCell solved;
+	tSolvedCell_00624FD0 solved;
 	solved.pieceId = networkId;
 	solved.rotation = 2;
 	solved.cellKey = 0;
 	bool wasPlacing = placing;
 	placing = true;
-	std::list<cISC4NetworkOccupant *> occupants;
+	std::list<cISC4NetworkOccupant_00624FD0 *> occupants;
 	InsertNetworkOccupant(cell, solved, &occupants);
-	std::list<cISC4NetworkOccupant *>::iterator end = occupants.end();
-	for (std::list<cISC4NetworkOccupant *>::iterator it = occupants.begin(); it != end; ++it)
+	std::list<cISC4NetworkOccupant_00624FD0 *>::iterator end = occupants.end();
+	for (std::list<cISC4NetworkOccupant_00624FD0 *>::iterator it = occupants.begin(); it != end; ++it)
 	{
-		cISC4NetworkOccupant *occupant = *it;
+		cISC4NetworkOccupant_00624FD0 *occupant = *it;
 		if (usable)
 		{
 			occupant->SetUsable(true);
