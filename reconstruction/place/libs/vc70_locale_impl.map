@@ -26,7 +26,7 @@ P 37 .rdata$00B00B20  # ??_R1A@?0A@A@__Named_exception@_STL@@8
 41 -  # ??_R0?AVruntime_error@_STL@@@8
 42 -  # ??_R4runtime_error@_STL@@6B@
 43 -  # ??_7runtime_error@_STL@@6B@
-45 -  # ??_Gruntime_error@_STL@@UAEPAXI@Z
+P 45 .text$009E8A70  # ??_Gruntime_error@_STL@@UAEPAXI@Z
 47 -  # ??0facet@locale@_STL@@IAE@I@Z
 P 48 .data$00B17DD8  # ??_R0?AU_Refcount_Base@_STL@@@8
 P 49 .rdata$00B00C54  # ??_R13?0A@8_Refcount_Base@_STL@@8
@@ -673,7 +673,6 @@ E ?_M_release_lock@_STLP_mutex_base@_STL@@QAEXXZ ?_M_release_lock@_STLP_mutex_ba
 D __imp__InterlockedExchange@8 __pl_unused
 D ??_Gruntime_error@_STL@@UAEPAXI@Z __pl_unused
 D ??0__Named_exception@_STL@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z __pl_unused
-D ??1runtime_error@_STL@@UAE@XZ __pl_unused
 D ??_Gfacet@locale@_STL@@MAEPAXI@Z __pl_unused
 D ??0exception@@QAE@ABV0@@Z __pl_unused
 D ??0bad_cast@@QAE@ABV0@@Z __pl_unused

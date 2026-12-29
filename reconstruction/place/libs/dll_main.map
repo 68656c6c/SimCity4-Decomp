@@ -586,15 +586,15 @@
 587 -  # ?radix@?$_Numeric_limits_base@_N@_STL@@2HB
 588 -  # ?digits10@?$_Numeric_limits_base@_N@_STL@@2HB
 589 -  # ?digits@?$_Numeric_limits_base@_N@_STL@@2HB
-590 .text$009F5BDF  # ??0bad_alloc@std@@QAE@PBD@Z
+590 -  # ??0bad_alloc@std@@QAE@PBD@Z
 591 -  # ??_R0?AVexception@@@8
 592 -  # ??_R1A@?0A@A@exception@@8
-593 .rdata$00B01AF4  # ??_R1A@?0A@A@bad_alloc@std@@8
-594 .rdata$00B01B0C  # ??_R2bad_alloc@std@@8
-595 .rdata$00B01B18  # ??_R3bad_alloc@std@@8
+593 -  # ??_R1A@?0A@A@bad_alloc@std@@8
+594 -  # ??_R2bad_alloc@std@@8
+595 -  # ??_R3bad_alloc@std@@8
 596 -  # ??_R0?AVbad_alloc@std@@@8
-597 .rdata$00B01B28  # ??_R4bad_alloc@std@@6B@
-598 .rdata$00AE67DC  # ??_7bad_alloc@std@@6B@
+597 -  # ??_R4bad_alloc@std@@6B@
+598 -  # ??_7bad_alloc@std@@6B@
 600 -  # ??_Gbad_alloc@std@@UAEPAXI@Z
 602 -  # ??1bad_alloc@std@@UAE@XZ
 604 -  # ??2@YAPAXIPAX@Z
@@ -1226,7 +1226,6 @@
 U ??_7__Named_exception@_STL@@6B@
 U ??_7length_error@_STL@@6B@
 U ??_7logic_error@_STL@@6B@
-U ??_R0?AVbad_alloc@std@@@8
 U ??_R1A@?0A@A@__Named_exception@_STL@@8
 U ??_R1A@?0A@A@exception@@8
 U ??_R1A@?0A@A@logic_error@_STL@@8

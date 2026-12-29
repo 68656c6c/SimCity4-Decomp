@@ -1,3 +1,6 @@
+"/alternatename:?UninitializedCopy@@YAPAUsLuaReg@@PBU1@0PAU1@ABU__false_type@@@Z=??$__uninitialized_copy@PAUsLuaReg@@PAU1@@_STL@@YAPAUsLuaReg@@PAU1@00ABU__false_type@0@@Z"
+"/alternatename:?UninitializedCopyG@@YAPAGPBG0PAG@Z=?__copy_trivial@_STL@@YAPAXPBX0PAX@Z"
+"/alternatename:?UninitializedCopy_00464C20@@YAPANPAN00ABUTrueTypeTag_00464C20@@@Z=?G43AB@@YAXHHH@Z"
 "/alternatename:?UninitializedFillN_00464C20@@YAPANPANIABN@Z=?F464d70_00464D70@@YAXPANIPBN@Z"
 "/alternatename:?Union@G173_R_007566C0_007566C0@@QAEXPBU1@0@Z=?Comb@G151_R_004665C0@@QAEXPBU1@0@Z"
 "/alternatename:?Union@R86_006EB230_006EB230@@QAEXPBU1@0@Z=?Comb@G151_R_004665C0@@QAEXPBU1@0@Z"
@@ -935,6 +938,3 @@
 "/alternatename:?WriteKey_0056FA70@@YA_NPAVcIGZOStream_0056FA70@@I@Z=?G172W_005D99A0_005D99A0@@YA_NPAUG172St_005D99A0_005D99A0@@PAUG172U_005D99A0_005D99A0@@@Z"
 "/alternatename:?WriteLine@cRZTextFile_007CEF40@@QAE_NPBDI@Z=?WriteLine@cRZTextFile@@QAE_NPBXI@Z"
 "/alternatename:?WriteLine@cRZTextFile_007D10B0@@QAE_NPBXI@Z=?WriteLine@cRZTextFile@@QAE_NPBXI@Z"
-"/alternatename:?WriteLine@cRZTextFile_007D13C0@@QAE_NPBDI@Z=?WriteLine@cRZTextFile@@QAE_NPBXI@Z"
-"/alternatename:?WriteLine_007CE260@cRZTextFile_007CE260@@QAE_NPBXI@Z=?WriteLine@cRZTextFile@@QAE_NPBXI@Z"
-"/alternatename:?WriteList_004251A0@@YAXPAVcIGZOStream_004251A0@@ABUcSC4Vec2List_004251A0@@@Z=?G161_op_005DA240@@YAPAUG161_S_005DA240@@PAU1@PAUG161_O_005DA240@@@Z"

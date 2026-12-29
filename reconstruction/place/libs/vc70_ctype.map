@@ -62,7 +62,7 @@ P 84 .text$009EB4C0  # ?do_widen@?$ctype@G@_STL@@MBEPBDPBD0PAG@Z
 P 100 .text$009EB550  # ?__find_if@_STL@@YAPBGPBG0U_Ctype_w_is_mask@1@ABUrandom_access_iterator_tag@1@@Z
 102 -  # ??R?$unary_negate@U_Ctype_w_is_mask@_STL@@@_STL@@QBE_NABG@Z
 104 -  # ??_G?$ctype@G@_STL@@MAEPAXI@Z
-106 -  # ??_G?$ctype@D@_STL@@MAEPAXI@Z
+P 106 .text$009EB680  # ??_G?$ctype@D@_STL@@MAEPAXI@Z
 108 -  # ?find_if@_STL@@YAPBDPBD0U_Ctype_is_mask@1@@Z
 110 -  # ?find_if@_STL@@YAPBDPBD0U_Ctype_not_mask@1@@Z
 112 -  # ?find_if@_STL@@YAPBGPBG0U_Ctype_w_is_mask@1@@Z
@@ -76,9 +76,7 @@ P 126 .text$009EB880  # ?do_scan_not@?$ctype@G@_STL@@MBEPBGW4mask@ctype_base@2@P
 D ??_Gfacet@locale@_STL@@MAEPAXI@Z __pl_unused
 E ??_R13?0A@8_Refcount_Base@_STL@@8 ??_R13?0A@8_Refcount_Base@_STL@@8
 E ??_R1A@?0A@A@facet@locale@_STL@@8 ??_R1A@?0A@A@facet@locale@_STL@@8
-D ??3@YAXPAX@Z __pl_unused
 D ??_G?$ctype@D@_STL@@MAEPAXI@Z __pl_unused
-E ??_E?$ctype@D@_STL@@MAEPAXI@Z pl??_E?$ctype@D@_STL@@MAEPAXI@Z__pl009EB680
 E ??_R1M@?0A@A@ctype_base@_STL@@8 ??_R1M@?0A@A@ctype_base@_STL@@8
 E ?do_widen@?$ctype@D@_STL@@MBEDD@Z ?do_widen@?$ctype@D@_STL@@MBEDD@Z
 D ??_G?$ctype@G@_STL@@MAEPAXI@Z __pl_unused

@@ -3979,7 +3979,6 @@ $L6758
 ??0__Named_exception@_STL@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z
 ??0__non_rtti_object@@QAE@ABV0@@Z
 ??0__non_rtti_object@@QAE@PBD@Z
-??0bad_alloc@std@@QAE@PBD@Z
 ??0bad_cast@@QAE@ABV0@@Z
 ??0bad_cast@@QAE@PBD@Z
 ??0bad_typeid@@QAE@ABV0@@Z
@@ -6474,6 +6473,7 @@ $L6758
 ??1?$allocator@D@_STL@@QAE@XZ
 ??1?$allocator@G@_STL@@QAE@XZ
 ??1?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@UAE@XZ
+??1?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@UAE@XZ
 ??1?$basic_ios@GV?$char_traits@G@_STL@@@_STL@@UAE@XZ
 ??1?$basic_ofstream@DV?$char_traits@D@_STL@@@_STL@@UAE@XZ
 ??1?$basic_streambuf@DV?$char_traits@D@_STL@@@_STL@@UAE@XZ
@@ -9632,6 +9632,10 @@ $L6758
 ??_7?$money_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@6B@
 ??_7?$money_put@DV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@6B@
 ??_7?$money_put@GV?$ostreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@6B@
+??_7?$moneypunct@D$00@_STL@@6B@
+??_7?$moneypunct@D$0A@@_STL@@6B@
+??_7?$moneypunct@G$00@_STL@@6B@
+??_7?$moneypunct@G$0A@@_STL@@6B@
 ??_7?$num_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@6B@
 ??_7?$num_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@6B@
 ??_7?$num_put@DV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@6B@
@@ -10889,8 +10893,9 @@ $L6758
 ??_7Z_49A110_0049A110@@6BB2_49A110_0049A110@@@
 ??_7Zs267_005C85C0@@6B@
 ??_7_Locale_impl@_STL@@6B@
+??_7_Messages@_STL@@6B@
 ??_7__Named_exception@_STL@@6B@
-??_7bad_alloc@std@@6B@
+??_7bad_cast@@6B@
 ??_7cABA06EF4Impl@@6BcIFaceB@@@
 ??_7cABA06EF4Impl@@6BcIPrimA@@@
 ??_7cAccelItemF@@6B@
@@ -18301,7 +18306,6 @@ $L6758
 ??_ETimePutWChar_009E0E10@@UAEPAXI@Z
 ??_EX_009EDF30@@UAEPAXI@Z
 ??_E__Named_exception@_STL@@UAEPAXI@Z
-??_Ebad_alloc@std@@UAEPAXI@Z
 ??_EcABA06EF4Impl@@UAEPAXI@Z
 ??_EcAccelItemF@@UAEPAXI@Z
 ??_EcAdBase@@UAEPAXI@Z
@@ -19384,7 +19388,6 @@ $L6758
 ??_R0?AV_Locale_impl@_STL@@@8
 ??_R0?AV_Messages@_STL@@@8
 ??_R0?AV__Named_exception@_STL@@@8
-??_R0?AVbad_alloc@std@@@8
 ??_R0?AVbad_cast@@@8
 ??_R0?AVcIGZExceptionBase@@@8
 ??_R0?AVcParseError@nSCRes@@@8
@@ -19440,7 +19443,6 @@ $L6758
 ??_R1A@?0A@A@_Locale_impl@_STL@@8
 ??_R1A@?0A@A@_Messages@_STL@@8
 ??_R1A@?0A@A@__Named_exception@_STL@@8
-??_R1A@?0A@A@bad_alloc@std@@8
 ??_R1A@?0A@A@exception@@8
 ??_R1A@?0A@A@facet@locale@_STL@@8
 ??_R1A@?0A@A@failure@ios_base@_STL@@8
@@ -19495,7 +19497,6 @@ $L6758
 ??_R2_Locale_impl@_STL@@8
 ??_R2_Messages@_STL@@8
 ??_R2__Named_exception@_STL@@8
-??_R2bad_alloc@std@@8
 ??_R2exception@@8
 ??_R2failure@ios_base@_STL@@8
 ??_R2ios_base@_STL@@8
@@ -19541,7 +19542,6 @@ $L6758
 ??_R3_Locale_impl@_STL@@8
 ??_R3_Messages@_STL@@8
 ??_R3__Named_exception@_STL@@8
-??_R3bad_alloc@std@@8
 ??_R3exception@@8
 ??_R3failure@ios_base@_STL@@8
 ??_R3ios_base@_STL@@8
@@ -19587,7 +19587,6 @@ $L6758
 ??_R4_Locale_impl@_STL@@6B@
 ??_R4_Messages@_STL@@6B@
 ??_R4__Named_exception@_STL@@6B@
-??_R4bad_alloc@std@@6B@
 ??_R4exception@@6B@
 ??_R4failure@ios_base@_STL@@6B@
 ??_R4ios_base@_STL@@6B@
@@ -94360,10 +94359,8 @@ $L6758
 ?make_heap58_0058F0F0@@YAXPAUP58_0058F0F0@@0UC58_0058F0F0@@0PAH@Z
 ?matchlen@@YAIPBE0I@Z
 ?max@?$_Integer_limits@G$0A@$0PPPP@$0?0$00@_STL@@SAGXZ
-?max@?$_Integer_limits@H$0?IAAAAAAA@$0HPPPPPPP@$0?0$00@_STL@@SAHXZ
 ?max@?$_Integer_limits@J$0?IAAAAAAA@$0HPPPPPPP@$0?0$00@_STL@@SAJXZ
 ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
-?max_size@?$allocator@G@_STL@@QBEIXZ
 ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
 ?mb8@G43D_StreetSim@@UAEXXZ
 ?mc@G43D_StreetSim@@UAEXXZ
@@ -101094,6 +101091,7 @@ __itoa
 __itoa_00774690
 __ld12cvt
 __ld12tod
+__ld12tof
 __ld12told
 __ldused
 __length_code
@@ -102783,6 +102781,7 @@ _vc70_locale_impl_L52933__pl00A6F618
 _vc70_locale_impl_L52988__pl00A6F66E
 _vc70_locale_impl_L56960__pl00A6F5E8
 _vc70_locale_impl_L57150__pl00A6F5E8
+_vc70_messages_L16997__pl00A6FED8
 _vc70_numpunct_L17002__pl00A6FE78
 _vsprintf
 _wWinMain@16
@@ -102804,17 +102803,11 @@ _wmain
 _z_errmsg
 _zcalloc
 _zcfree
-pl??_E?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z__pl009EA850
 pl??_E?$basic_ios@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z__pl009E8D60
-pl??_E?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z__pl009E9EF0
 pl??_E?$basic_streambuf@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z__pl0092B4D2
-pl??_E?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z__pl009E9580
-pl??_E?$ctype@D@_STL@@MAEPAXI@Z__pl009EB680
-pl??_E?$messages@G@_STL@@MAEPAXI@Z__pl009EE0E0
 pl??_E__Named_exception@_STL@@UAEPAXI@Z__pl009DCAC0
 pl??_Efailure@ios_base@_STL@@UAEPAXI@Z__pl009E8A70
 pl??_Elength_error@_STL@@UAEPAXI@Z__pl009DCA80
 pl??_Elogic_error@_STL@@UAEPAXI@Z__pl009DCA60
-pl??_Estdio_istreambuf@_SgI@@UAEPAXI@Z__pl009EE910
 pl??_Estdio_ostreambuf@_SgI@@UAEPAXI@Z__pl009EE910
 pl??_Estdio_streambuf_base@_SgI@@UAEPAXI@Z__pl009EE910

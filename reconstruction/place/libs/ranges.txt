@@ -921,12 +921,14 @@
 009E8810 190 text  # stlport453_vc70 vc70_locale_impl:?append@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@AAEAAV12@PAG0ABUforward_iterator_tag@2@@Z
 009E89D0 10 text  # stlport453_vc70 vc70_ios:??1failure@ios_base@_STL@@UAE@XZ
 009E89E0 90 text  # stlport453_vc70 vc70_fstream:?pubimbue@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@QAE?AVlocale@2@ABV32@@Z
+009E8A70 20 text  # stlport453_vc70 vc70_locale_impl:??_Gruntime_error@_STL@@UAEPAXI@Z
 009E8A90 B0 text  # stlport453_vc70 vc70_ios:?imbue@ios_base@_STL@@QAE?AVlocale@2@ABV32@@Z
 009E8B40 20 text  # stlport453_vc70 vc70_locale_impl:?grouping@?$moneypunct@D$00@_STL@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@XZ
 009E8B60 60 text  # stlport453_vc70 vc70_ios:?_M_throw_failure@ios_base@_STL@@IAEXXZ
 009E8BC0 30 text  # stlport453_vc70 vc70_ios:??0failure@ios_base@_STL@@QAE@ABV012@@Z
 009E8BF0 80 text  # stlport453_vc70 vc70_ios:??0ios_base@_STL@@IAE@XZ
 009E8D50 10 text  # stlport453_vc70 vc70_fstream:??1?$basic_ios@GV?$char_traits@G@_STL@@@_STL@@UAE@XZ
+009E8D60 20 text  # stlport453_vc70 vc70_fstream:??_G?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z
 009E8DA0 130 text  # stlport453_vc70 vc70_fstream:?imbue@?$basic_ios@GV?$char_traits@G@_STL@@@_STL@@QAE?AVlocale@2@ABV32@@Z
 009E8ED0 C0 text  # stlport453_vc70 vc70_fstream:?init@?$basic_ios@GV?$char_traits@G@_STL@@@_STL@@IAEXPAV?$basic_streambuf@GV?$char_traits@G@_STL@@@2@@Z
 009E8F90 30 text  # stlport453_vc70 vc70_fstream:?in@?$codecvt@GDH@_STL@@QBE?AW4result@codecvt_base@2@HPBD0AAPBDPAG2AAPAG@Z
@@ -943,6 +945,7 @@
 009E9550 10 text  # stlport453_vc70 vc70_fstream:??1?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@UAE@XZ
 009E9560 10 text  # stlport453_vc70 vc70_fstream:?setbuf@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@MAEPAV12@PAGH@Z
 009E9570 10 text  # stlport453_vc70 vc70_fstream:?imbue@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@MAEXABVlocale@2@@Z
+009E9580 20 text  # stlport453_vc70 vc70_fstream:??_G?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z
 009E95A0 30 text  # stlport453_vc70 vc70_fstream:??0?$_Filebuf_Tmp_Buf@G@_STL@@QAE@H@Z
 009E95D0 10 text  # stlport453_vc70 vc70_fstream:??1?$_Filebuf_Tmp_Buf@D@_STL@@QAE@XZ
 009E95E0 210 text  # stlport453_vc70 vc70_fstream:?_M_write@_Filebuf_base@_STL@@QAE_NPADH@Z
@@ -974,6 +977,7 @@
 009EA330 400 text  # stlport453_vc70 vc70_fstream:?seekoff@?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@MAE?AV?$fpos@H@2@JHH@Z
 009EA7A0 50 text  # stlport453_vc70 vc70_fstream:?_M_switch_to_input_mode@?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@AAE_NXZ
 009EA7F0 60 text  # stlport453_vc70 vc70_fstream:?_M_switch_to_output_mode@?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@AAE_NXZ
+009EA850 20 text  # stlport453_vc70 vc70_fstream:??_G?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z
 009EAA00 150 text  # stlport453_vc70 vc70_fstream:?overflow@?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@MAEGG@Z
 009EACC0 190 text  # stlport453_vc70 vc70_fstream:?_M_doit@?$_Underflow@DV?$char_traits@D@_STL@@@_STL@@SAHPAV?$basic_filebuf@DV?$char_traits@D@_STL@@@2@@Z
 009EAE50 50 text  # stlport453_vc70 vc70_fstream:?underflow@?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@MAEGXZ
@@ -1000,6 +1004,7 @@
 009EB4C0 30 text  # stlport453_vc70 vc70_ctype:?do_widen@?$ctype@G@_STL@@MBEPBDPBD0PAG@Z
 009EB550 E0 text  # stlport453_vc70 vc70_ctype:?__find_if@_STL@@YAPBGPBG0U_Ctype_w_is_mask@1@ABUrandom_access_iterator_tag@1@@Z
 009EB630 50 text  # stlport453_vc70 vc70_ctype:??0?$ctype@D@_STL@@QAE@PBW4mask@ctype_base@1@_NI@Z
+009EB680 20 text  # stlport453_vc70 vc70_ctype:??_G?$ctype@D@_STL@@MAEPAXI@Z
 009EB6A0 30 text  # stlport453_vc70 vc70_ctype:?do_widen@?$ctype@D@_STL@@MBEPBDPBD0PAD@Z
 009EB6D0 30 text  # stlport453_vc70 vc70_ctype:?do_narrow@?$ctype@D@_STL@@MBEPBDPBD0DPAD@Z
 009EB700 30 text  # stlport453_vc70 vc70_ctype:?do_is@?$ctype@G@_STL@@MBE_NW4mask@ctype_base@2@G@Z
@@ -1042,14 +1047,21 @@
 009ED970 160 text  # stlport453_vc70 vc70_num_get_float:?_Stl_string_to_double@_STL@@YANPBD@Z
 009EDAD0 170 text  # stlport453_vc70 vc70_num_get_float:?_Stl_string_to_long_double@_STL@@YAOPBD@Z
 009EDC40 20 text  # stlport453_vc70 vc70_num_get_float:?__string_to_float@_STL@@YAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@AAM@Z
+009EDCA0 10 text  # stlport453_vc70 vc70_monetary:??1?$moneypunct@D$00@_STL@@MAE@XZ
 009EDCB0 10 text  # stlport453_vc70 vc70_monetary:?do_decimal_point@?$moneypunct@D$00@_STL@@MBEDXZ
 009EDCC0 10 text  # stlport453_vc70 vc70_monetary:?do_pos_format@?$moneypunct@D$00@_STL@@MBE?AUpattern@money_base@2@XZ
 009EDCD0 10 text  # stlport453_vc70 vc70_monetary:?do_neg_format@?$moneypunct@D$00@_STL@@MBE?AUpattern@money_base@2@XZ
+009EDCE0 10 text  # stlport453_vc70 vc70_monetary:??1?$moneypunct@D$0A@@_STL@@MAE@XZ
+009EDCF0 10 text  # stlport453_vc70 vc70_monetary:??1?$moneypunct@G$00@_STL@@MAE@XZ
 009EDD00 10 text  # stlport453_vc70 vc70_monetary:?do_decimal_point@?$moneypunct@G$00@_STL@@MBEGXZ
+009EDD10 10 text  # stlport453_vc70 vc70_monetary:??1?$moneypunct@G$0A@@_STL@@MAE@XZ
 009EDED0 60 text  # stlport453_vc70 vc70_monetary:?do_curr_symbol@?$moneypunct@G$00@_STL@@MBE?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@XZ
+009EDFC0 60 text  # stlport453_vc70 vc70_messages:??1?$messages@G@_STL@@MAE@XZ
 009EE030 10 text  # stlport453_vc70 vc70_messages:?do_close@?$messages@D@_STL@@MBEXH@Z
 009EE040 30 text  # stlport453_vc70 vc70_messages:??0?$messages@D@_STL@@QAE@PAV_Messages@1@@Z
+009EE090 20 text  # stlport453_vc70 vc70_messages:??_G_Messages@_STL@@UAEPAXI@Z
 009EE0B0 30 text  # stlport453_vc70 vc70_messages:??0?$messages@G@_STL@@QAE@PAV_Messages@1@@Z
+009EE0E0 20 text  # stlport453_vc70 vc70_messages:??_G?$messages@G@_STL@@MAEPAXI@Z
 009EE100 40 text  # stlport453_vc70 vc70_messages:?do_get@?$messages@D@_STL@@MBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@HHHABV32@@Z
 009EE140 40 text  # stlport453_vc70 vc70_messages:?do_get@?$messages@G@_STL@@MBE?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@HHHABV32@@Z
 009EE1E0 F0 text  # stlport453_vc70 vc70_num_put_float:?__format_float_scientific@_STL@@YAXPADPBDHH_NHH2@Z
@@ -1065,6 +1077,7 @@
 009EE8C0 20 text  # stlport453_vc70 vc70_stdio_streambuf:?sync@stdio_streambuf_base@_SgI@@MAEHXZ
 009EE8E0 20 text  # stlport453_vc70 vc70_stdio_streambuf:??1stdio_streambuf_base@_SgI@@UAE@XZ
 009EE900 10 text  # stlport453_vc70 vc70_streambuf:?underflow@?$basic_streambuf@DV?$char_traits@D@_STL@@@_STL@@MAEHXZ
+009EE910 20 text  # stlport453_vc70 vc70_iostream:??_Gstdio_istreambuf@_SgI@@UAEPAXI@Z
 009EE930 80 text  # stlport453_vc70 vc70_stdio_streambuf:?showmanyc@stdio_istreambuf@_SgI@@MAEHXZ
 009EE9B0 30 text  # stlport453_vc70 vc70_stdio_streambuf:?underflow@stdio_istreambuf@_SgI@@MAEHXZ
 009EE9E0 20 text  # stlport453_vc70 vc70_stdio_streambuf:?uflow@stdio_istreambuf@_SgI@@MAEHXZ
@@ -1105,6 +1118,7 @@
 009EF749 3F text  # libcmt m722__ctype:_isprint
 009EF788 3A text  # libcmt m722__ctype:_iscntrl
 009EF7C2 88 text  # libcmt m717_atox:_atol
+009EF84A 5 text  # libcmt m717_atox:_atoi
 009EF84F 3A text  # libcmt m645_throw:__CxxThrowException@8
 009EF890 3D text  # libcmt m335_chkstk:__alloca_probe
 009EF8D0 109 text  # libcmt m444_exsup3:__except_handler3
@@ -1124,6 +1138,7 @@
 009F047B C8 text  # libcmt m705_tolower:___tolower_mt
 009F0543 22 text  # libcmt m705_tolower:_tolower
 009F0565 46 text  # libcmt m642_typinfo:??1type_info@@UAE@XZ
+009F05AB 1C text  # libcmt m642_typinfo:??_Gtype_info@@UAEPAXI@Z
 009F05C7 7B text  # libcmt m578_malloc:__heap_alloc
 009F0642 2C text  # libcmt m578_malloc:__nh_malloc
 009F066E 12 text  # libcmt m578_malloc:_malloc
@@ -1219,8 +1234,10 @@
 009F3309 2E text  # libcmt m278_fflush:__fflush_lk
 009F3337 D5 text  # libcmt m278_fflush:_flsall
 009F340C 50 text  # libcmt m278_fflush:_fflush
+009F345C 9 text  # libcmt m278_fflush:__flushall
 009F3465 A2 text  # libcmt m611_system:_system
 009F3507 2A text  # libcmt m665_unlink:_remove
+009F3531 2E text  # libcmt m670_rename:_rename
 009F355F 81 text  # libcmt m409_getenv:__getenv_lk
 009F35E0 3F text  # libcmt m409_getenv:_getenv
 009F361F 43 text  # libcmt m105_clock:_clock
@@ -1245,7 +1262,7 @@
 009F4709 1D9 text  # libcmt m378_setlocal:__setlocale_lk
 009F48E2 15A text  # libcmt m378_setlocal:_setlocale
 009F4A40 135 text  # libcmt m196_strncat:_strncat
-009F4BCA 6 text  # stlport453 string_w:?max_size@?$allocator@G@_STL@@QBEIXZ
+009F4B75 5F text  # libcmt m184_strcoll:_strcoll
 009F4BD4 61 text  # libcmt m703_towlower:___towlower_mt
 009F4C35 4B text  # libcmt m703_towlower:_towlower
 009F4C80 61 text  # libcmt m702_towupper:___towupper_mt
@@ -1259,6 +1276,8 @@
 009F5078 46 text  # libcmt m674_getcwd:__getcwd
 009F50BE 47 text  # libcmt m674_getcwd:__getdcwd
 009F5105 E5 text  # libcmt m676_drive:__getdrive
+009F51EA 2A text  # libcmt m669_rmdir:__rmdir
+009F5214 2C text  # libcmt m672_mkdir:__mkdir
 009F5240 31 text  # libcmt m323_threadex:__endthreadex
 009F5271 95 text  # libcmt m323_threadex:__threadstartex@4
 009F5306 8B text  # libcmt m323_threadex:__beginthreadex
@@ -1279,7 +1298,11 @@
 009F5B72 4A text  # libcmt m643_stdexcpt:??0exception@@QAE@ABV0@@Z
 009F5BBC 16 text  # libcmt m643_stdexcpt:??1exception@@UAE@XZ
 009F5BD2 D text  # libcmt m643_stdexcpt:?what@exception@@UBEPBDXZ
-009F5BDF 19 text  # stlport453 dll_main:??0bad_alloc@std@@QAE@PBD@Z
+009F5BDF 19 text  # libcmt m643_stdexcpt:??0bad_cast@@QAE@PBD@Z
+009F5BF8 18 text  # libcmt m643_stdexcpt:??0bad_cast@@QAE@ABV0@@Z
+009F5C10 B text  # libcmt m643_stdexcpt:??1bad_cast@@UAE@XZ
+009F5C1B 1C text  # libcmt m643_stdexcpt:??_Gexception@@UAEPAXI@Z
+009F5C37 1C text  # libcmt m643_stdexcpt:??_Gbad_cast@@UAEPAXI@Z
 009F5C53 18 text  # libcmt m427_abort:_abort
 009F5C70 95 text  # libcmt m554_ulldvrm:__aulldvrm
 009F5D10 DF text  # libcmt m560_lldvrm:__alldvrm
@@ -1433,8 +1456,10 @@
 009FF2D7 C text  # libcmt m42_fpctrl:__clrfp
 009FF2E3 24 text  # libcmt m42_fpctrl:__ctrlfp
 009FF307 56 text  # libcmt m42_fpctrl:__set_statfp
+009FF35D 6 text  # libcmt m673_getpid:__getpid
 009FF363 6B text  # libcmt m462_mbsrchr:__mbsrchr
 009FF3CE A2 text  # libcmt m252_rmtmp:__rmtmp
+009FF470 46 text  # libcmt m680_access:__access
 009FF4B6 2B text  # libcmt m200_strdup:__strdup
 009FF4E1 2E7 text  # libcmt m532_open:__tsopen_lk
 009FF7C8 55 text  # libcmt m532_open:__sopen
@@ -1502,6 +1527,10 @@
 00A02BAE 19 text  # libcmt m67_intrncvt:__IsZeroMan
 00A02BC7 7B text  # libcmt m67_intrncvt:__ShrMan
 00A02C42 158 text  # libcmt m67_intrncvt:__ld12cvt
+00A02D9A 16 text  # libcmt m67_intrncvt:__ld12tod
+00A02DB0 16 text  # libcmt m67_intrncvt:__ld12tof
+00A02DC6 3D text  # libcmt m67_intrncvt:__atodbl
+00A02E03 3D text  # libcmt m67_intrncvt:__atoflt
 00A02E40 9 text  # libcmt m332_crt0fp:__fptrap
 00A02E49 92 text  # libcmt m34_ieee87:__abstract_cw
 00A02EDB 8E text  # libcmt m34_ieee87:__hw_cw
@@ -2757,7 +2786,6 @@
 00AE67B0 C rdata  # libcmt m493_mbctype:.rdata
 00AE67BC C rdata  # libcmt m643_stdexcpt:??_7exception@@6B@
 00AE67C8 12 rdata  # libcmt m643_stdexcpt:??_C@_0BC@EOODALEL@Unknown?5exception?$AA@
-00AE67DC C rdata  # stlport453 dll_main:??_7bad_alloc@std@@6B@
 00AE67E8 C rdata  # libcmt m648_ehvecdtr:.rdata
 00AE67F8 C rdata  # libcmt m648_ehvecdtr:.rdata
 00AE6808 C rdata  # libcmt m650_ehvecctr:.rdata
@@ -3401,10 +3429,6 @@
 00B01AC8 5 rdata  # libcmt m643_stdexcpt:??_R2exception@@8
 00B01AD0 10 rdata  # libcmt m643_stdexcpt:??_R3exception@@8
 00B01AE0 14 rdata  # libcmt m643_stdexcpt:??_R4exception@@6B@
-00B01AF4 18 rdata  # stlport453 dll_main:??_R1A@?0A@A@bad_alloc@std@@8
-00B01B0C 9 rdata  # stlport453 dll_main:??_R2bad_alloc@std@@8
-00B01B18 10 rdata  # stlport453 dll_main:??_R3bad_alloc@std@@8
-00B01B28 14 rdata  # stlport453 dll_main:??_R4bad_alloc@std@@6B@
 00B035BC 24 rdata  # stlport453 dll_main:.xdata$x
 00B035E0 24 rdata  # stlport453 dll_main:.xdata$x
 00B03724 84 rdata  # stlport453_vc70 vc70_dll_main:.xdata$x

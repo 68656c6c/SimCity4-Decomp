@@ -131,7 +131,7 @@ P 221 .rdata$00AE4CC8  # ??_7?$basic_ios@GV?$char_traits@G@_STL@@@_STL@@6B@
 225 -  # ?is_open@?$basic_ofstream@GV?$char_traits@G@_STL@@@_STL@@QAE_NXZ
 227 -  # ?rdbuf@?$basic_fstream@GV?$char_traits@G@_STL@@@_STL@@QBEPAV?$basic_filebuf@GV?$char_traits@G@_STL@@@2@XZ
 229 -  # ?is_open@?$basic_fstream@GV?$char_traits@G@_STL@@@_STL@@QAE_NXZ
-231 -  # ??_G?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z
+P 231 .text$009E8D60  # ??_G?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z
 233 -  # ??_G?$basic_ios@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z
 235 -  # ?to_int_type@?$__char_traits_base@GG@_STL@@SAGABG@Z
 237 -  # ?state@?$fpos@H@_STL@@QAEXH@Z
@@ -192,7 +192,7 @@ P 308 .rdata$00AE4D60  # ??_7?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@6B@
 316 -  # ??_R4?$basic_iostream@GV?$char_traits@G@_STL@@@_STL@@6B@
 317 -  # ??_7?$basic_iostream@GV?$char_traits@G@_STL@@@_STL@@6B@
 319 -  # ?__stl_alloc_rebind@_STL@@YAAAV?$allocator@D@1@AAV21@PBD@Z
-321 -  # ??_G?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z
+P 321 .text$009E9580  # ??_G?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z
 323 -  # ?eq@?$__char_traits_base@DH@_STL@@SA_NABD0@Z
 325 -  # ?eq_int_type@?$__char_traits_base@DH@_STL@@SA_NABH0@Z
 327 -  # ?eq@?$__char_traits_base@GG@_STL@@SA_NABG0@Z
@@ -389,7 +389,7 @@ P 671 .text$009EA7A0  # ?_M_switch_to_input_mode@?$basic_filebuf@GV?$char_traits
 P 673 .text$009EA7F0  # ?_M_switch_to_output_mode@?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@AAE_NXZ
 675 -  # ?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z
 677 -  # ??_G?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z
-679 -  # ??_G?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z
+P 679 .text$009EA850  # ??_G?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z
 681 -  # ?copy@_STL@@YAPADPAD00@Z
 683 -  # ?allocate@?$__node_alloc@$00$0A@@_STL@@SAPAXI@Z
 685 -  # ?uninitialized_copy@_STL@@YAPADPAD00@Z
@@ -589,6 +589,7 @@ D ??_G?$basic_streambuf@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z __pl_unused
 D ??1?$basic_streambuf@DV?$char_traits@D@_STL@@@_STL@@UAE@XZ __pl_unused
 E ?_M_file_size@_Filebuf_base@_STL@@QAEJXZ ?_M_file_size@_Filebuf_base@_STL@@QAEJXZ
 D __get_osfhandle __pl_unused
+E ??1?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@UAE@XZ ??1?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@UAE@XZ
 D ??_G?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z __pl_unused
 D ??_G?$basic_istream@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z __pl_unused
 E ??_R1A@A@3BA@?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@8 ??_R1A@A@3BA@?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@8
@@ -600,11 +601,9 @@ E ??_E?$basic_ios@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z pl??_E?$basic_ios@GV?
 D ??_G?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z __pl_unused
 D ??_G?$basic_iostream@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z __pl_unused
 D ??_G?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z __pl_unused
-E ??_E?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z pl??_E?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z__pl009E9580
 E ?sync@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@MAEHXZ ?sync@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@MAEHXZ
 E ?showmanyc@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@MAEHXZ ?showmanyc@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@MAEHXZ
 D ??_G?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z __pl_unused
-E ??_E?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z pl??_E?$basic_ostream@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z__pl009E9EF0
 D ??_G?$basic_iostream@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z __pl_unused
 E ??1?$_Filebuf_Tmp_Buf@G@_STL@@QAE@XZ ??1?$_Filebuf_Tmp_Buf@G@_STL@@QAE@XZ
 E ?_S_lock@?$_Node_Alloc_Lock@$00$0A@@_STL@@2U_STLP_mutex_base@2@A ?_S_lock@?$_Node_Alloc_Lock@$00$0A@@_STL@@2U_STLP_mutex_base@2@A
@@ -623,7 +622,6 @@ E ?_M_acquire_lock@_STLP_mutex_base@_STL@@QAEXXZ ?_M_acquire_lock@_STLP_mutex_ba
 D ??_G?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z __pl_unused
 E ?seekpos@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@MAE?AV?$fpos@H@2@V32@H@Z ?seekpos@?$basic_streambuf@GV?$char_traits@G@_STL@@@_STL@@MAE?AV?$fpos@H@2@V32@H@Z
 D ??_G?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z __pl_unused
-E ??_E?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z pl??_E?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@UAEPAXI@Z__pl009EA850
 E ?seekpos@?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@MAE?AV?$fpos@H@2@V32@H@Z ?seekpos@?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@MAE?AV?$fpos@H@2@V32@H@Z
 D ??_G?$basic_ifstream@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z __pl_unused
 D ??_G?$basic_ofstream@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z __pl_unused

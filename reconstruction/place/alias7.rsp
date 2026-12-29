@@ -1,3 +1,5 @@
+"/alternatename:??1cRZFile@@QAE@XZ=??1cRZFile@@UAE@XZ"
+"/alternatename:??1cRZFileD4@@QAE@XZ=??1cRZFile@@UAE@XZ"
 "/alternatename:??1cRZFileL_0091AC34@@UAE@XZ=??1cRZFile@@UAE@XZ"
 "/alternatename:??1cRZFileLocal@@QAE@XZ=??1cRZFile@@UAE@XZ"
 "/alternatename:??1cRZFileLocalN@@QAE@XZ=??1cRZFile@@UAE@XZ"
@@ -288,6 +290,7 @@
 "/alternatename:??1h6VX@@QAE@XZ=?Dtor@I1@@QAEXXZ"
 "/alternatename:??1ios_base@_STL@@UAE@XZ=??1StreamBase_009E8C70@@UAE@XZ"
 "/alternatename:??1locale@_STL@@QAE@XZ=?Forward@cHolder@@QAEXXZ"
+"/alternatename:??1runtime_error@_STL@@UAE@XZ=??1failure@ios_base@_STL@@UAE@XZ"
 "/alternatename:??1sBrushDescription_0074FC70@@QAE@XZ=?F74DBB0@Z32@@QAEXXZ"
 "/alternatename:??1sCrashRec@@QAE@XZ=??1?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@QAE@XZ"
 "/alternatename:??1sDevRec91@@QAE@XZ=??1sDevRec@@QAE@XZ"
@@ -972,4 +975,3 @@
 "/alternatename:??A?$hash_map@KUtCellTraffic@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUtCellTraffic@@@_STL@@@3@@_STL@@QAEAAUtCellTraffic@@ABK@Z=??A?$hash_map@KUG1519TED_006D7820@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUG1519TED_006D7820@@@_STL@@@3@@_STL@@QAEAAUG1519TED_006D7820@@ABK@Z"
 "/alternatename:??A?$hash_map@KUtCellTraffic_0071A860@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUtCellTraffic_0071A860@@@_STL@@@3@@_STL@@QAEAAUtCellTraffic_0071A860@@ABK@Z=??A?$hash_map@KUG1519TED_006D7820@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUG1519TED_006D7820@@@_STL@@@3@@_STL@@QAEAAUG1519TED_006D7820@@ABK@Z"
 "/alternatename:??A?$hash_map@KUtEdgeCounts_00721990@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUtEdgeCounts_00721990@@@_STL@@@3@@_STL@@QAEAAUtEdgeCounts_00721990@@ABK@Z=??A?$hash_map@KUG1519TED_006D7820@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUG1519TED_006D7820@@@_STL@@@3@@_STL@@QAEAAUG1519TED_006D7820@@ABK@Z"
-"/alternatename:??A?$hash_map@KUtJunctionTraffic@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUtJunctionTraffic@@@_STL@@@3@@_STL@@QAEAAUtJunctionTraffic@@ABK@Z=??A?$hash_map@KUV_6D90F0@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUV_6D90F0@@@_STL@@@3@@_STL@@QAEAAUV_6D90F0@@ABK@Z"

@@ -1,3 +1,8 @@
+"/alternatename:?H@G169_004E0D40@@QAEXPAUG169R_004E0D40@@@Z=?FocusWindow@cGZWin@@QAE_NPAVcIGZWin@@@Z"
+"/alternatename:?H@G174_R_004B8620@@QAEXHH@Z=?LockIndicator@gm12DV@@QAEXPAUgm12Ind@@_N@Z"
+"/alternatename:?H@G175_P_0069EEB0@@QAEXH@Z=?Step@cSC4SimStepper_0069ED30@@QAEXH@Z"
+"/alternatename:?H@G22D@@QAEXXZ=?ClearSelectedRegion@Demolish_4B8ED0@@QAEXXZ"
+"/alternatename:?H@G30O@@QAEXXZ=?F@G144_005F30A0@@QAEXXZ"
 "/alternatename:?H@G66F_1_005DA170@@QAEPAXPAX@Z=?SetInt04@cPieIfaceX@@QAEXH@Z"
 "/alternatename:?H@M58_005A62B0@@QAEXXZ=?FUN_005b1c80@@YIHH@Z"
 "/alternatename:?H@Sys@@QAEXXZ=?ImportDriveCommandKeyMap@Asys845k@@QAE_NXZ"
@@ -865,4 +870,3 @@
 "/alternatename:?Ins@Vec_0059D060_0059D060@@QAEXPAUV3_0059D060_0059D060@@0PAHHH@Z=?_M_insert_overflow@?$vector@UK267_0050C3B0@@V?$allocator@UK267_0050C3B0@@@_STL@@@_STL@@IAEXPAUK267_0050C3B0@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?InsA_0041bfd0@Set844_007F39D0@@QAEXPAURes844_007F39D0@@PBI@Z=?insert@?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@_STL@@_N@2@ABI@Z"
 "/alternatename:?InsB_0049a050@Set844_007F39D0@@QAEXPAURes844_007F39D0@@PBI@Z=?insert_unique@G192T_0049A050@@QAE?AUG192P_0049A050@@PBI@Z"
-"/alternatename:?InsNo_00525FB0@G87_H_005278A0@@QAEXPAUG87_P_005278A0@@PAH@Z=?insert_unique_noresize@?$hashtable@UAP_00525FB0@@U1@UH_00525FB0@@U?$_Identity@UAP_00525FB0@@@_STL@@U?$equal_to@UAP_00525FB0@@@4@V?$allocator@UAP_00525FB0@@@4@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@UAP_00525FB0@@U?$_Nonconst_traits@UAP_00525FB0@@@_STL@@U1@UH_00525FB0@@U?$_Identity@UAP_00525FB0@@@3@U?$equal_to@UAP_00525FB0@@@3@V?$allocator@UAP_00525FB0@@@3@@_STL@@_N@2@ABUAP_00525FB0@@@Z"

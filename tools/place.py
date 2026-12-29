@@ -127,6 +127,7 @@ class Placer:
         self.objs = objs
         self.exclude = set(exclude)   # section labels never to place (known false matches)
         self.hints = hints or {}      # section label -> VA, for byte-ambiguous roots
+        self.hinted = {}        # sections with a hint whose bytes match -> its VA
         self.va = {}            # (obj index, secnum) -> VA
         self.cands = {}         # code sections -> candidate VAs
         self.bad = set()
@@ -178,6 +179,7 @@ class Placer:
                         if data is not None and pattern(sec).fullmatch(data):
                             self.cands[key].add(hint)
                             self.va[key] = hint
+                            self.hinted[key] = hint
                     elif len(hits) == 1:
                         self.va[key] = hits[0]
                     text.append(key)
@@ -291,6 +293,10 @@ class Placer:
                     for k in self.va:
                         count[k[0]] += 1
                     drop.add(ak if count[ak[0]] < count[bk[0]] else bk)
+                    continue
+                known = [self.hinted.get(k) == va for k, va in ((ak, a), (bk, b))]
+                if known[0] != known[1]:
+                    drop.add(bk if known[0] else ak)            # (a known address beats a byte match)
                     continue
                 if a == b and asz == bsz and sa.data == sb.data and sa.is_code and sb.is_code:
                     sc_a, sc_b = self.agreement(ak), self.agreement(bk)

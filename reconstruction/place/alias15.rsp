@@ -1,3 +1,6 @@
+"/alternatename:?DoMessage@cSC4ViewInputControlPlaceLot_004C0430@@UAE_NPAVcIGZMessage2_004C0430@@@Z=?Do@Pl818_004C2F20@@QAEDPAUMsg818_004C2F20@@@Z"
+"/alternatename:?DoMessage@cSC4ViewInputControlPlayerDrive_00565480@@UAE_NPAX@Z=?DoMessage@DriveMsg@@QAEDPAUIMsg@@@Z"
+"/alternatename:?DoMessage@cSC4WeatherSimulator_00728C40@@UAE_NPAX@Z=?DoMessage@cSC4WeatherSimulator_00729720@@UAE_NPAVcIGZMessage2Standard_00729720@@@Z"
 "/alternatename:?DoMessage@cSTEVolcanoLava_0075E820@@UAE_NPAX@Z=?DoMessage@G153_0075FA70@@QAE_NPAUG153Msg_0075FA70@@@Z"
 "/alternatename:?DoMessage@cScriptWindowProc_007638E0@@UAE_NPAX@Z=?f@A1@@QAE_NH@Z"
 "/alternatename:?DoMessage@cScriptWindowProc_00764030@@UAE_NPAX@Z=?f@A1@@QAE_NH@Z"
@@ -876,4 +879,3 @@
 "/alternatename:?Erase@Map7@@QAEXH@Z=?Erase_00704A50@RbTree_00704A50_006BD9F0@@QAEXPAURbNode_00704A50_006BD9F0@@@Z"
 "/alternatename:?Erase@Map833g@@QAEXPAUNode833g@@@Z=?Erase_007439D0@RbTree_007439D0_006BD9F0@@QAEXPAURbNode_007439D0_006BD9F0@@@Z"
 "/alternatename:?Erase@Map879@@QAEDPAUNd879@@@Z=?Erase_0078DD40@RbTree_0078DD40_006BD9F0@@QAEXPAURbNode_0078DD40_006BD9F0@@@Z"
-"/alternatename:?Erase@MapP@@QAEXUTIter@@@Z=?erase@?$_Rb_tree@HU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@2@@Z"

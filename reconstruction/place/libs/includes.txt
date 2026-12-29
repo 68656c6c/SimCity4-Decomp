@@ -151,7 +151,8 @@
 /INCLUDE:??0_Catalog_locale_map@_STL@@QAE@XZ
 /INCLUDE:??0_STLP_mutex@_STL@@QAE@XZ
 /INCLUDE:??0__Named_exception@_STL@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z
-/INCLUDE:??0bad_alloc@std@@QAE@PBD@Z
+/INCLUDE:??0bad_cast@@QAE@ABV0@@Z
+/INCLUDE:??0bad_cast@@QAE@PBD@Z
 /INCLUDE:??0cGZDBSerialRecordAsIGZFile@@QAE@PAVcIGZPersistDBSerialRecord@@@Z
 /INCLUDE:??0cGZKeyMessage@@QAE@XZ
 /INCLUDE:??0cGZPersistResource@@QAE@XZ
@@ -187,6 +188,7 @@
 /INCLUDE:??1?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@XZ
 /INCLUDE:??1?$cRZSysServPtr@VcIGZMessageServer2@@$0GFCCJEMH@$0EPKIEFL@@@QAE@XZ
 /INCLUDE:??1__Named_exception@_STL@@UAE@XZ
+/INCLUDE:??1bad_cast@@UAE@XZ
 /INCLUDE:??1cGZDate@@UAE@XZ
 /INCLUDE:??1cGZPersistDBRecord@@UAE@XZ
 /INCLUDE:??1cGZPersistDBSerialRecord@@UAE@XZ
@@ -228,7 +230,10 @@
 /INCLUDE:??_G?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@QAEPAXI@Z
 /INCLUDE:??_G?$cRZAutoRefCount@VcIGZMessage2@@@@QAEPAXI@Z
 /INCLUDE:??_G?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAEPAXI@Z
+/INCLUDE:??_Gbad_cast@@UAEPAXI@Z
 /INCLUDE:??_GcGZDate@@UAEPAXI@Z
+/INCLUDE:??_Gexception@@UAEPAXI@Z
+/INCLUDE:??_Gtype_info@@UAEPAXI@Z
 /INCLUDE:??_L@YGXPAXIHP6EX0@Z1@Z
 /INCLUDE:??_M@YGXPAXIHP6EX0@Z@Z
 /INCLUDE:?AbortRecord@cGZPersistDBSegment@@UAE_NPAPAVcIGZPersistDBRecord@@@Z
@@ -519,8 +524,6 @@
 /INCLUDE:?imbue@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@MAEXABVlocale@2@@Z
 /INCLUDE:?insert_equal@?$_Rb_tree@HU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@2@ABU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@2@@Z
 /INCLUDE:?length@?$__char_traits_base@GG@_STL@@SAIPBG@Z
-/INCLUDE:?max@?$_Integer_limits@H$0?IAAAAAAA@$0HPPPPPPP@$0?0$00@_STL@@SAHXZ
-/INCLUDE:?max_size@?$allocator@G@_STL@@QBEIXZ
 /INCLUDE:?min@?$_Integer_limits@J$0?IAAAAAAA@$0HPPPPPPP@$0?0$00@_STL@@SAJXZ
 /INCLUDE:?open@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@QAEPAV12@PBDH@Z
 /INCLUDE:?pbackfail@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@MAEHH@Z
@@ -648,6 +651,7 @@
 /INCLUDE:___updatetmbcinfo
 /INCLUDE:___wctomb_mt
 /INCLUDE:___wtomb_environ
+/INCLUDE:__access
 /INCLUDE:__alldiv
 /INCLUDE:__alldvrm
 /INCLUDE:__allmul
@@ -656,6 +660,8 @@
 /INCLUDE:__allshl
 /INCLUDE:__allshr
 /INCLUDE:__amsg_exit
+/INCLUDE:__atodbl
+/INCLUDE:__atoflt
 /INCLUDE:__aulldiv
 /INCLUDE:__aulldvrm
 /INCLUDE:__aullshr
@@ -707,6 +713,7 @@
 /INCLUDE:__fltin2
 /INCLUDE:__fltout2
 /INCLUDE:__flush
+/INCLUDE:__flushall
 /INCLUDE:__forcdecpt
 /INCLUDE:__fpclass
 /INCLUDE:__fpcvt
@@ -740,6 +747,7 @@
 /INCLUDE:__getdrive
 /INCLUDE:__getenv_lk
 /INCLUDE:__getpath
+/INCLUDE:__getpid
 /INCLUDE:__getptd
 /INCLUDE:__getstream
 /INCLUDE:__handle_exc
@@ -756,6 +764,8 @@
 /INCLUDE:__isnan
 /INCLUDE:__itoa
 /INCLUDE:__ld12cvt
+/INCLUDE:__ld12tod
+/INCLUDE:__ld12tof
 /INCLUDE:__lock
 /INCLUDE:__lock_fhandle
 /INCLUDE:__lock_file
@@ -775,6 +785,7 @@
 /INCLUDE:__mbsnbicoll
 /INCLUDE:__mbspbrk
 /INCLUDE:__mbsrchr
+/INCLUDE:__mkdir
 /INCLUDE:__ms_p5_mp_test_fdiv
 /INCLUDE:__ms_p5_test_fdiv
 /INCLUDE:__msize
@@ -795,6 +806,7 @@
 /INCLUDE:__read
 /INCLUDE:__read_lk
 /INCLUDE:__resetstkoflw
+/INCLUDE:__rmdir
 /INCLUDE:__rmtmp
 /INCLUDE:__rt_probe_read4@4
 /INCLUDE:__rtindfpop
@@ -853,6 +865,7 @@
 /INCLUDE:_atan2
 /INCLUDE:_atexit
 /INCLUDE:_atof
+/INCLUDE:_atoi
 /INCLUDE:_atol
 /INCLUDE:_calloc
 /INCLUDE:_ceil
@@ -1386,6 +1399,7 @@
 /INCLUDE:_rand
 /INCLUDE:_realloc
 /INCLUDE:_remove
+/INCLUDE:_rename
 /INCLUDE:_setlocale
 /INCLUDE:_setvbuf
 /INCLUDE:_signal
@@ -1395,6 +1409,7 @@
 /INCLUDE:_srand
 /INCLUDE:_sscanf
 /INCLUDE:_strcmp
+/INCLUDE:_strcoll
 /INCLUDE:_strcpy
 /INCLUDE:_strcspn
 /INCLUDE:_strerror

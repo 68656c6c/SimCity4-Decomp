@@ -48,7 +48,7 @@ P 66 .rdata$00B01A30  # ??_R3?$messages@G@_STL@@8
 P 67 .data$00B1886C  # ??_R0?AV?$messages@G@_STL@@@8
 P 68 .rdata$00B01A40  # ??_R4?$messages@G@_STL@@6B@
 P 69 .rdata$00AE5CD0  # ??_7?$messages@G@_STL@@6B@
-71 -  # ??1?$messages@G@_STL@@MAE@XZ
+P 71 .text$009EDFC0  # ??1?$messages@G@_STL@@MAE@XZ
 72 -  # .text$x
 73 -  # .xdata$x
 75 -  # ?do_open@?$messages@G@_STL@@MBEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@ABVlocale@2@@Z
@@ -96,8 +96,8 @@ P 69 .rdata$00AE5CD0  # ??_7?$messages@G@_STL@@6B@
 153 -  # ?distance_type@_STL@@YAPAHPBG@Z
 155 -  # ?__copy@_STL@@YAPAGPAG00ABUrandom_access_iterator_tag@1@PAH@Z
 157 -  # ??_G?$messages@D@_STL@@MAEPAXI@Z
-159 -  # ??_G_Messages@_STL@@UAEPAXI@Z
-161 -  # ??_G?$messages@G@_STL@@MAEPAXI@Z
+P 159 .text$009EE090  # ??_G_Messages@_STL@@UAEPAXI@Z
+P 161 .text$009EE0E0  # ??_G?$messages@G@_STL@@MAEPAXI@Z
 163 -  # ??1?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@XZ
 165 -  # ??1?$_STLP_alloc_proxy@PAGGV?$allocator@G@_STL@@@_STL@@QAE@XZ
 167 -  # ?_M_do_lock@?$_STLP_mutex_spin@$0A@@_STL@@SAXPCJ@Z
@@ -161,19 +161,17 @@ P 265 .text$009EE140  # ?do_get@?$messages@G@_STL@@MBE?AV?$basic_string@GV?$char
 275 -  # ?do_get@_Messages@_STL@@UBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@HHHABV32@@Z
 277 -  # ?do_get@_Messages@_STL@@UBE?AV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@2@HHHABV32@@Z
 D ??2@YAPAXI@Z __pl_unused
-D ??3@YAXPAX@Z __pl_unused
 D __imp__InterlockedExchange@8 __pl_unused
 D ??_Gfacet@locale@_STL@@MAEPAXI@Z __pl_unused
 E ??_R13?0A@8_Refcount_Base@_STL@@8 ??_R13?0A@8_Refcount_Base@_STL@@8
 E ??_R1A@?0A@A@facet@locale@_STL@@8 ??_R1A@?0A@A@facet@locale@_STL@@8
-D ??1facet@locale@_STL@@MAE@XZ __pl_unused
 D ??_G?$messages@D@_STL@@MAEPAXI@Z __pl_unused
 E ??_7?$messages@D@_STL@@6B@ ??_7?$messages@D@_STL@@6B@
 D ___CxxFrameHandler __pl_unused
-D __except_list __pl_unused
 D ??_G_Messages@_STL@@UAEPAXI@Z __pl_unused
+E ??_7_Messages@_STL@@6B@ ??_7_Messages@_STL@@6B@
 D ??_G?$messages@G@_STL@@MAEPAXI@Z __pl_unused
-E ??_E?$messages@G@_STL@@MAEPAXI@Z pl??_E?$messages@G@_STL@@MAEPAXI@Z__pl009EE0E0
+E $L16997 _vc70_messages_L16997__pl00A6FED8
 E ?do_open@?$messages@G@_STL@@MBEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@ABVlocale@2@@Z ?do_open@?$messages@G@_STL@@MBEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@ABVlocale@2@@Z
 E ?do_close@?$messages@G@_STL@@MBEXH@Z ?do_close@?$messages@G@_STL@@MBEXH@Z
 D __imp__Sleep@4 __pl_unused

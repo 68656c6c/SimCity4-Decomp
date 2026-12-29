@@ -1,3 +1,5 @@
+"/alternatename:?GetDecalOccupantAt_004BD5A0@cSC4ViewInputControlLabelTool_004BD5A0@@QAEPAVcISC4TextDecalOccupant_004BD5A0@@ABUcS3DVector3_004BD5A0@@@Z=?FUN_004bcdc0@F_BC_004BCDC0@@QAEPAUIU_BC_004BCDC0@@PAUP_BC_004BCDC0@@@Z"
+"/alternatename:?GetDefDir@cSC4TutorialRegistry_00498750@@QAE?AVcRZString@@J@Z=?GetDefDir@S_4B6_004B6F60@@QAEPAURZS_4B6_004B6F60@@PAU2@J@Z"
 "/alternatename:?GetDefaultButton@cGZWinMsgBox@@UAEPAVcIGZWin@@XZ=?GetScheduler@cRZSchedulerService@@UAEPAVcIGZScheduler@@XZ"
 "/alternatename:?GetDefaultLibraryDirectory_00451A10@@YAXAAVcRZString@@@Z=?RZGetServiceE0203660String04@@YAXAAVcRZString@@@Z"
 "/alternatename:?GetDemolitionEffects@@YAPAVcISC4DemolitionEffects@@XZ=?F00602680@@YAHXZ"
@@ -790,6 +792,3 @@
 "/alternatename:?GetPropertyFloat_006FBAB0@@YA_NPAUcISCPropertyHolder_006FBAB0@@IAAM@Z=?G95P_005FD4F0@@YADPAUG95M_005FD4F0@@HH@Z"
 "/alternatename:?GetPropertyFloat_0077DAB0@@YA_NPAVcISCPropertyHolder_0077DAB0@@IPAM@Z=?G95P_005FD4F0@@YADPAUG95M_005FD4F0@@HH@Z"
 "/alternatename:?GetPropertyFloats_006FBAB0@@YA_NPAUcISCPropertyHolder_006FBAB0@@IAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
-"/alternatename:?GetPropertyID_005FF770@cSCBaseProperty_005FF770@@UAEIXZ=?GetObject@cSC4AdviceSubject@@UAEPAVcIGZUnknown@@XZ"
-"/alternatename:?GetPropertyID_005FF860@cSCBaseProperty_005FF860@@UAEIXZ=?GetObject@cSC4AdviceSubject@@UAEPAVcIGZUnknown@@XZ"
-"/alternatename:?GetPropertyID_005FF950@cSCBaseProperty_005FF950@@UAEIXZ=?GetObject@cSC4AdviceSubject@@UAEPAVcIGZUnknown@@XZ"

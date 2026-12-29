@@ -1,3 +1,4 @@
+"/alternatename:?ReadBytes_00723AF0@@YA_NPAUcISCPropertyHolder_00723AF0@@IPAV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z=?F9_005FFB40@@YA_NPAUHolder9_005FFB40@@IPAUVC9_005FFB40@@@Z"
 "/alternatename:?ReadBytes_008A6CF5@@YAXPAUInputStream_008A6CF5@@PAXJ@Z=?ReadSegment_0089AA77@@YAXPAUInputStream_0089AA77@@PAEJ@Z"
 "/alternatename:?ReadBytes_InputStream_0089AFD4@@YAXPAUInputStream_0089AFD4@@PAXJ@Z=?ReadSegment_0089AA77@@YAXPAUInputStream_0089AA77@@PAEJ@Z"
 "/alternatename:?ReadC733_005B1DC0@@YAXPAUStream733_005B1DC0@@PAX@Z=?G78Rd_005DA550@@YAPAUG78S_005DA550@@PAU1@PAH@Z"
@@ -958,6 +959,3 @@
 "/alternatename:?Release@cStmUTM@@UAEIXZ=?Release@cStmShared@@UAEIXZ"
 "/alternatename:?Release@cStmX@@UAEIXZ=?Release@cStmShared@@UAEIXZ"
 "/alternatename:?Release@cStmXA@@UAEIXZ=?Release@cStmShared@@UAEIXZ"
-"/alternatename:?Release@cSvcPtr_00565A10@@QAEXXZ=?F_00562DD0@G119_S_00456A60_00562DD0@@QAEXXZ"
-"/alternatename:?Release@cTabStrip152@@UAEIXZ=?Release@cGZWinB@@UAEIXZ"
-"/alternatename:?Release@cTabStrip152@@W3AEIXZ=?Release@cGZWinB@@W3AEIXZ"

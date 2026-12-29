@@ -1,3 +1,8 @@
+"/alternatename:?PixelProc80A6A0@nSGLDX7@@YAXPAEPBEHHHH@Z=?FUN_0080a6a0@@YAXIIIIHH@Z"
+"/alternatename:?PixelProc80A6D0@nSGLDX7@@YAXPAEPBEHHHH@Z=?FUN_0080a6d0@@YAXIIIIHH@Z"
+"/alternatename:?PixelProcCF90@nSGLDX7@@YAXPAEPBEHHHH@Z=?BlockWrap1@nSGLDX7@@YAXPAX00HHH@Z"
+"/alternatename:?PixelProcCFC0@nSGLDX7@@YAXPAEPBEHHHH@Z=?BlockWrap2@nSGLDX7@@YAXPAX00HHH@Z"
+"/alternatename:?PixelProcCFF0@nSGLDX7@@YAXPAEPBEHHHH@Z=?BlockWrap3@nSGLDX7@@YAXPAX00HHH@Z"
 "/alternatename:?PixelProcD020@nSGLDX7@@YAXPAEPBEHHHH@Z=?BlockWrap4@nSGLDX7@@YAXPAX00HHH@Z"
 "/alternatename:?PlaceAutomataRepulsor_00576580@cSC4DisasterInstanceEarthquake_00576580@@AAEXPAUcS3DVector2_00576580@@@Z=?PlaceAutomataRepulsor@cSC4DisasterInstanceEarthquake@@QAEXPAUPt@@@Z"
 "/alternatename:?PlaceByHeight_005B7580@cSC4ParticlesEffect_005B7580@@QAE_NPAUtParticle_005B7580@@@Z=?PlaceParticle@cSC4ParticlesEffect_005B71E0@@QAE_NPAUsParticle_005B71E0@@@Z"
@@ -882,4 +887,3 @@
 "/alternatename:?RZCharLength_00896254@@YAIPBGI@Z=?RZGetUnbreakableLength_0091227B@@YAIPBGI@Z"
 "/alternatename:?RZCharLength_00910855@@YAIPBDIH@Z=?RZCharLength@@YAIPBDIH@Z"
 "/alternatename:?RZCharLength_00994B5B@@YAIPBDIH@Z=?RZCharLength@@YAIPBDIH@Z"
-"/alternatename:?RZCharStringToRZString@@YAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAVcRZString@@@Z=?RZCharStringToRZString@@YAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAUsStr78@@@Z"

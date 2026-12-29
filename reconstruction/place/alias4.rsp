@@ -532,8 +532,6 @@
 "/alternatename:??0ZRS_004C70C0_004C70C0@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0Zoom@@QAE@XZ=@FUN_00496790@4"
 "/alternatename:??0_Time_Info@_STL@@QAE@XZ=??0TimeInfo_009E0E10@@QAE@XZ"
-"/alternatename:??0bad_cast@@QAE@ABV0@@Z=_sub_009F5BF8"
-"/alternatename:??0bad_cast@@QAE@PBD@Z=??0bad_alloc@std@@QAE@PBD@Z"
 "/alternatename:??0cADVString_0043EC30@@QAE@PBD@Z=?Ctor@C417A30_00417A30@@QAEPAU1@PBD@Z"
 "/alternatename:??0cAdTree@@QAE@XZ=??0?$set@IUcIdLessB@@V?$allocator@I@_STL@@@_STL@@QAE@XZ"
 "/alternatename:??0cAllocPtr@@QAE@XZ=?d26H_00449560_00411840@@YIPAUd26G_00411840@@PAU1@@Z"
@@ -1164,3 +1162,4 @@
 "/alternatename:??0cRZIniFileSections@@QAE@XZ=?FUN_00671890@@YIPAHPAH@Z"
 "/alternatename:??0cRZIniFile_0043BC40@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
 "/alternatename:??0cRZIniFile_0044D810@@QAE@ABVcIGZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
+"/alternatename:??0cRZIniFile_0044EAF0@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"

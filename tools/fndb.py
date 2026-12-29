@@ -16,7 +16,7 @@ framework), library elsewhere
 (next --region picks one):
 
   status      covered  placed by source or library (reconstruction/decompiled.txt, ranges.txt), or
-                       wholly inside a function placed that way (the notes name it)
+                       wholly inside functions placed that way (the notes name them)
               match    some dec file compiles it to MATCH but it is not integrated
               near     best attempt: rel <= 0.15 (or strict <= 8), see status_of
               draft    instruction sequence right (shape <= 0.10), registers,
@@ -331,19 +331,44 @@ def placed_text():
         if kind == 'text')
 
 
-def inside_placed(ranges, ext):
+# What fills the gap up to the next 16-byte boundary: int3, nop, zero, and the longer no-operations of
+# cl, ml and icl (mov edi,edi; mov eax,eax; lea of a register to itself; add eax,0).
+FILL = re.compile(rb'(?:[\xcc\x90\x00]|\x8b[\xff\xc0]|\x8d(?:[\x49\x76\x7f]\x00|\x64\x24\x00|\x74\x26\x00|\xa4\x24\0{4}|[\x9b\xb6\xbf]\0{4}'
+                  rb'|\xb4\x26\0{4}|\xbc\x27\0{4})|\x05\0{4})*')
+
+
+def is_fill(text_section):
+    """filler(start, end): are the original's bytes there nothing but padding? (text_section: of load_pe)"""
+    tva, _, text = text_section
+    return lambda a, b: FILL.fullmatch(text[a - tva:b - tva]) is not None
+
+
+def inside_placed(ranges, ext, filler=lambda a, b: False):
     """{row start: (start, label) of the placed function around it}, for the rows (ext: start -> size) that
     are no function of their own: Ghidra starts rows at exception fragments and at some jump targets. Such
-    a row counts as covered when all of it lies in one placed function that starts earlier; a row that
-    only overlaps the end of one, or that is placed itself, is not in the result."""
+    a row counts as covered when it starts in a placed function that starts earlier and all of it is placed:
+    it may run on through the placed functions that follow (the label names them too) if only padding of
+    less than 16 bytes lies between them (filler: see is_fill). A row with bytes that nobody places, where
+    a small unsolved function could hide, or that is placed itself is not in the result."""
     starts = {va for va, sz, label in ranges}
     out, i, top = {}, 0, (0, 0, '')           # top: (end, start, label) of the range so far that reaches furthest
     for va in sorted(ext):
         while i < len(ranges) and ranges[i][0] < va:
             top = max(top, (ranges[i][0] + ranges[i][1], ranges[i][0], ranges[i][2]))
             i += 1
-        if va not in starts and ext[va] and va + ext[va] <= top[0]:
-            out[va] = (top[1], ' '.join(top[2].split()))
+        if va in starts or not ext[va] or va >= top[0]:
+            continue
+        end, k, names = top[0], i, [top[2]]
+        while end < va + ext[va] and k < len(ranges):
+            a, size, label = ranges[k]
+            if a > end and (a > (end + 15 & ~15) or not filler(end, a)):
+                break
+            if a + size > end:
+                end = a + size
+                names.append(label)
+            k += 1
+        if va + ext[va] <= end:
+            out[va] = (top[1], ' + '.join(' '.join(n.split()) for n in names))
     return out
 
 
@@ -354,9 +379,10 @@ def scan(jobs=4, only_new=False, slow=False):
     and not modified since."""
     import concurrent.futures
     import subprocess
+    secs = load_pe(os.path.join(D, 'work', 'reference.exe'))
     ranges = placed_text()
     covered = set(va for va, sz, label in ranges)
-    covered |= set(inside_placed(ranges, extents(load_pe(os.path.join(D, 'work', 'reference.exe')))[1]))
+    covered |= set(inside_placed(ranges, extents(secs)[1], is_fill(secs['.text'])))
     # (code_seg pragmas, or @place hints for files that place template/COMDAT
     # instances by name)
     seg = re.compile(r'#pragma\s+code_seg\("\.text\$([0-9A-Fa-f]{8})"\)|^// @place ([0-9A-Fa-f]{8}) ', re.M)
@@ -431,7 +457,7 @@ def _build():
     starts, ext, names = extents(secs)
     ranges = placed_text()
     covered = set(va for va, sz, label in ranges)
-    parts = inside_placed(ranges, ext)
+    parts = inside_placed(ranges, ext, is_fill(secs['.text']))
     callers, callees = calls(secs, ext, starts)
     tva, _, text = secs['.text']
     scans = scan_results()

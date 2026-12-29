@@ -32026,7 +32026,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009E89A0	_FUN_009e89a0	47	code	covered	2	0.056	0.056	dec/gx_009E87A0_nm.c	47	dec/gx_009E87A0_nm.c:DIFF:2:47:rel 0.06			009E8810			2026-11-01		library
 009E89D0	FUN_009e89d0	11	code	covered									009E8A70			2026-11-01		library
 009E89E0	@FUN_009e89e0@16	132	code	covered	38	0.576	0.273	dec/gx_009E87A0_nm.c	87	dec/gx_009E87A0_nm.c:DIFF:38:87:rel 0.58	2026-12-11 c2-a: c2-a: basic_ios::imbue (Cb(l); locale tmp(loc); loc=l; return tmp) code bytes identical (.local file 009E89E0_b.cpp) but UNPLACED: our EH funclet for the return value adds 'and [ebp-0x10],0xfffffffe' that the original lacks; vc6 /O2 /GX worse | 2026-12-15 noratheexplora: Code bytes MATCH (pubimbue: virtual 0x34, copy member locale at +0x1c into the param slot, assign, copy-construct return, dtor). UNPLACED: original return-object unwind funclet is 'mov eax,[ebp-10h]; and eax,1; test eax,eax; je; mov ecx,[ebp+4]; jmp dtor' without clearing the flag; ours clears it (and [ebp-10h],-2). Tried throw() on dtor/copy/assign, return Locale(previous), template inline + @place: no change. Source in .local/work/009E89E0/009E89E0_s.cpp style. | 2026-12-15 noratheexplora: Re-checked: code bytes still identical with the basic_streambuf<wchar_t>::pubimbue form (virtual imbue slot 0x34; locale tmp(_M_locale); _M_locale = loc; return tmp). Original unwind funclet at 0xA6FB58 is 'mov eax,[ebp-0x10]; and eax,1; test eax,eax; je; mov ecx,[ebp+4]; jmp ~locale; ret' with no flag clear; ours adds 'and [ebp-0x10],~1'. The char twin 009EAFD0 (_M_locale at +0x4c) has the same shape and the same blocker. Not a source-level difference found; left. | 2026-12-27 alfrothull: Code bytes identical (132/132) with the real std::basic_streambuf<wchar_t>::pubimbue: #include <stl/_locale.h> and <stl/_streambuf.h>, template <class B> std::locale Imbue(B& b, const std::locale& l) { return b.pubimbue(l); } instantiated for it. Still UNPLACED: only the unwind funclet of the returned locale differs. The library in the exe is STLport 4.5.3 and shows code cl 13.10 never makes (36 unwind funclets `and eax,1; test eax,eax; je`, /12 as `mov eax,edx; sar eax,1; mov edx,eax; shr edx,1fh`), so it was very likely built with cl 13.00 (VS .NET 2002). Nothing left to do with cl 13.10.		009E8DA0	009DD850 009DD870 009DD880		2026-12-27		library
-009E8A70	@FUN_009e8a70@12	30	code	match	0	0		dec/gx_009E87A0_nm.c	30	dec/gx_009E87A0_nm.c:MATCH				005E5620 009E89D0		2026-11-01		library
+009E8A70	@FUN_009e8a70@12	30	code	covered	0	0		dec/gx_009E87A0_nm.c	30	dec/gx_009E87A0_nm.c:MATCH				005E5620 009E89D0		2026-11-01		library
 009E8A90	?Imbue@StreamBase@@QAE?AULocale@@ABU2@@Z	163	code	covered	14	0.140	0.020	dec/sub12151922_009E8A90_nm.cpp	164	dec/sub12151922_009E8A90_nm.cpp:DIFF:14:164:rel 0.14	2026-12-15 noratheexplora: Batch 102: code bytes MATCH when the loop body reads both fields into locals first (StreamCallbackFn fn = callbacks[i-1].fn; int index = callbacks[i-1].index; fn(1, this, index);), see .local copy; it stays UNPLACED only because cl 7.1 /EHsc emits 'and [flag],~1' in the return-value unwind funclet while the original's funclet is 'and eax,1; test eax,eax; je' without clearing the flag. The same funclet shape appears 11 times in the exe, all in 0x9E1F28-0x9E8DA2 (STLport library): likely a different compiler build for that library. Submitted the rel 0.140 variant (fn local, index read in the call) because UNPLACED has no rel. | 2026-12-27 alfrothull: This is std::ios_base::imbue (STLport src/ios.cpp). The real source gives identical code bytes (163/163, flags eh, _M_invoke_callbacks inline in front of it), but it is UNPLACED: only the unwind funclet of the returned locale differs. The library in the exe is STLport 4.5.3 and shows code cl 13.10 never makes (36 unwind funclets `and eax,1; test eax,eax; je`, /12 as `mov eax,edx; sar eax,1; mov edx,eax; shr edx,1fh`), so it was very likely built with cl 13.00 (VS .NET 2002). Nothing left to do with cl 13.10.		0092CC14 009E8DA0	009DD850 009DD870 009DD880		2026-12-27		library
 009E8B40	FUN_009e8b40	27	code	covered									009E1F20 009E3B00 009E6AEA 009E784A 009E8DA0			2026-11-01		library
 009E8B60	?FUN_009e8b60@@YAXXZ	94	code	covered	31	0.508	0.344	dec/sub12151742_009E8B60_nm.cpp	91	dec/sub12151742_009E8B60_nm.cpp:DIFF:31:91:rel 0.51	"2026-12-15 noratheexplora: ios failure throw: named string local + throw failure(msg) gives SHORT (all 95 B identical); recorded extent 144 B wrongly includes int3 pad + implicit failure copy ctor 009E8BC0 -> needs functions.tsv split. Source: .local/keep/batch100/agentA/009E8B60_short.cpp (classes: exception w/ out-of-line copy ctor 9F5B72, named exc char[256], allocator with user ctor so no zero store). | 2026-12-27 alfrothull: This is std::ios_base::_M_throw_failure (STLport src/ios.cpp), and it is only 95 B (009E8B60-009E8BBE, then one nop): 009E8BC0 is the implicit copy constructor of ios_base::failure, which reconstruction/place/libs/ranges.txt already lists, but work/functions_all.tsv has no entry for it. All 95 bytes and the exception tables agree with the real source: #include <stl/_config.h>, #undef _STLP_USE_NEWALLOC, <stl/_ios_base.h>, failure::failure(const string&) defined inline, `throw failure(""ios failure"");`. check says SHORT (95 of 144 B) until 009E8BC0 is added to functions_all.tsv and functions.tsv; with it added in memory check.py says MATCH."		0092B498 009E8ED0 009EBA10	00408000 009DCB10 009EF84F		2026-12-27		library
@@ -32034,7 +32034,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009E8BF0	??0ios_base@_STL@@IAE@XZ	125	code	covered	0	0	0.147	dec/sub12151742_009E8BF0_m.cpp	125	dec/sub12151742_009E8BF0_m.cpp:MATCH; dec/gx_009E87A0_nm.c:DIFF:19:106:rel 0.25			0092BDB5 009EAEA0 009EAF30	00408050 009DD830		2026-11-01		library
 009E8C70	@FUN_009e8c70@4	210	code	covered	77	0.588	0.252	dec/gx_009E87A0_nm.c	189	dec/gx_009E87A0_nm.c:DIFF:77:189:rel 0.59			0092B60B 009E8D80	005E5620 009DC730 009DCDB0 009DD870 009F015B		2026-11-01		library
 009E8D50	FUN_009e8d50	11	code	covered									009E8D60 009E98B0 009E9EF0			2026-11-01		library
-009E8D60	@FUN_009e8d60@12	30	code	match	0	0		dec/gx_009E87A0_nm.c	30	dec/gx_009E87A0_nm.c:MATCH				005E5620 009E8D50		2026-11-01		library
+009E8D60	@FUN_009e8d60@12	30	code	covered	0	0		dec/gx_009E87A0_nm.c	30	dec/gx_009E87A0_nm.c:MATCH				005E5620 009E8D50		2026-11-01		library
 009E8D80	FUN_009e8d80	30	code	covered										005E5620 009E8C70		2026-11-01		library
 009E8DA0	?imbue@?$basic_ios@GV?$char_traits@G@_STL@@@_STL@@QAE?AVlocale@2@ABV32@@Z	294	code	covered	13	0.075	0.029	dec/sub12271706_009E8DA0_nm.cpp	294	dec/sub12271706_009E8DA0_nm.cpp:DIFF:13:294:rel 0.08	2026-12-15 noratheexplora: Batch 102 (rel 0.207, written from the binary): left are (1) slot choice: the original puts the returned old locale in the dead loc parameter slot (+0x30) and the discarded PubImbue result in the frame; cl 7.1 does the reverse (tried Locale old(...), const Locale& old, helper for the buffer call, named grouping temp: no change); (2) tag address computed after loading start/finish; (3) pool free esi/edi swap. Even when the code matches, expect UNPLACED like 009E8A90: the original return-value unwind funclet does not clear the flag bit. | 2026-12-27 alfrothull: Real template instantiated implicitly from the project's STLport headers (submitted here), std::basic_ios<wchar_t>::imbue with the stock allocator setting: 0.207 -> 0.075. Left: order around one pushed argument. The library in the exe is STLport 4.5.3 and shows code cl 13.10 never makes (36 unwind funclets `and eax,1; test eax,eax; je`, /12 as `mov eax,edx; sar eax,1; mov edx,eax; shr edx,1fh`), so it was very likely built with cl 13.00 (VS .NET 2002).		009E8ED0	005E5620 009DC730 009DCDB0 009DD650 009DD850 009DD870 009DD8B0 009E89E0 009E8A90 009E8B40		2026-12-27		library
 009E8ED0	@FUN_009e8ed0@12	179	code	covered	69	0.683	0.287	dec/gx_009E87A0_nm.c	156	dec/gx_009E87A0_nm.c:DIFF:69:156:rel 0.68			009EAEA0 009EAF30 009EBDB0	009DD830 009DD870 009E8B60 009E8DA0		2026-11-01		library
@@ -32054,7 +32054,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009E9550	@FUN_009e9550@4	14	code	covered	1	0.200	0.200	dec/gx_009E87A0_nm.c	11	dec/gx_009E87A0_nm.c:DIFF:1:11:rel 0.20			009E9580			2026-11-01		library
 009E9560	FUN_009e9560	5	code	covered												2026-11-01		library
 009E9570	_FUN_009e9570	3	code	covered	2	1.000	0.000	dec/gx_009E87A0_nm.c	1	dec/gx_009E87A0_nm.c:DIFF:2:1:rel 1.00						2026-11-01		library
-009E9580	@FUN_009e9580@12	30	code	match	0	0		dec/gx_009E87A0_nm.c	30	dec/gx_009E87A0_nm.c:MATCH				005E5620 009E9550		2026-11-01		library
+009E9580	@FUN_009e9580@12	30	code	covered	0	0		dec/gx_009E87A0_nm.c	30	dec/gx_009E87A0_nm.c:MATCH				005E5620 009E9550		2026-11-01		library
 009E95A0	FUN_009e95a0	33	code	covered									009EA330	005E55E0		2026-11-01		library
 009E95D0	FUN_009e95d0	10	code	covered										005E5620		2026-11-01		library
 009E95E0	FUN_009e95e0	524	code	covered									0092B58F 0092C218 009E9CA0 009EAA00	009EF890 009F0B40		2026-11-01		library
@@ -32089,7 +32089,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009EA730	@FUN_009ea730@20	97	code	covered	31	0.413	0.120	dec/gx_009E87A0_nm.c	101	dec/gx_009E87A0_nm.c:DIFF:31:101:rel 0.41				009E9420 009E9E00 009EA1E0		2026-11-01		library
 009EA7A0	FUN_009ea7a0	72	code	covered									009EAE50	009EA1C0		2026-11-01		library
 009EA7F0	FUN_009ea7f0	89	code	covered									009EAA00	009EA1C0		2026-11-01		library
-009EA850	@FUN_009ea850@12	30	code	match	0	0		dec/gx_009E87A0_nm.c	30	dec/gx_009E87A0_nm.c:MATCH				005E5620 009EA2B0		2026-11-01		library
+009EA850	@FUN_009ea850@12	30	code	covered	0	0		dec/gx_009E87A0_nm.c	30	dec/gx_009E87A0_nm.c:MATCH				005E5620 009EA2B0		2026-11-01		library
 009EA870	?_M_underflow_aux@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAEHXZ	398	code	covered	0	0	0.096	dec/sub12271706_009EA870_m.cpp	398	dec/sub12271706_009EA870_m.cpp:MATCH; dec/sub12271706_009EA870_mu.cpp:MATCH; dec/sub12151922_009EA870_nm.cpp:DIFF:62:385:rel 0.21	2026-12-15 noratheexplora: Batch 102 (rel 0.212, written from the binary; narrow filebuf underflow helper, get area via the +4 block {next,count,base}): left: cl 7.1 hoists &file (+0x54) into edi across the loop where the original recomputes lea ecx,[esi+0x54] at each Read and uses edi/ebp for the DoIn arguments; the input-error tail is placed before the success tail (original: eof, noconv, success, error). Tried while/for/do shapes (no change).		009EACC0	009E9330 009E9500		2026-12-15		library
 009EAA00	?overflow@?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@MAEGG@Z	326	code	covered	14	0.055	0.024	dec/sub12270125_009EAA00_nm.cpp	326	dec/sub12270125_009EAA00_nm.cpp:DIFF:14:326:rel 0.06	2026-12-15 noratheexplora: Batch 102 (rel 0.202, written from the binary): left: the original keeps two copies of the output-error tail (status 3 with eax = 0; status 2 / failed width test / failed write with ebx = 0, ebx zeroed at the constantWidth byte compare) where cl 7.1 merges them into one; push ebx happens right after the early return in the original. Tried: one combined if with ||, the && form with else, break + final test (0.245), bool==false / char==0 compare, codecvt local. Return as c == 0xffff ? (unsigned short)0 : c gives the sete/dec/and idiom. | 2026-12-27 noratheexplora: batch128: it is std::basic_filebuf<wchar_t>::overflow of the project's STLport headers (explicit instantiation of the class, 4.6.0 and 4.5.3 have the same source): 48 -> 12 lines, same size 326 B. Left: ebx is pushed at the start in the original, inside the non-empty branch in ours; the object in ThirdParty/stlport453/fstream.obj has the same difference. /G6, /G7, /Ob1, /Ox, eh and single-member instantiation: no change. 0092C218 is probably the char version (sFilebuf191). | 2026-12-27 alfrothull: std::basic_filebuf<wchar_t>::overflow: the recorded draft already is the real template (0.055); no setting (stock allocator, partial specialization off) changes it. The library in the exe is STLport 4.5.3 and shows code cl 13.10 never makes (36 unwind funclets `and eax,1; test eax,eax; je`, /12 as `mov eax,edx; sar eax,1; mov edx,eax; shr edx,1fh`), so it was very likely built with cl 13.00 (VS .NET 2002).			009E95E0 009EA7F0		2026-12-27		library
 009EAB50	?_M_underflow_aux@?$basic_filebuf@GV?$char_traits@G@_STL@@@_STL@@AAEGXZ	357	code	covered	0	0	0.070	dec/sub12271706_009EAB50_m.cpp	357	dec/sub12271706_009EAB50_m.cpp:MATCH; dec/sub12271706_009EAB50_mu.cpp:MATCH; dec/sub12262213_009EAB50_nm.cpp:DIFF:53:358:rel 0.18				009E9330		2026-11-01		library
@@ -32123,7 +32123,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009EB510	?Narrow@WideCtypeFacet@@QBEPBGPBG0DPAD@Z	60	code	covered	3	0.055	0.055	dec/sub12151922_009EB510_nm.cpp	66	dec/sub12151922_009EB510_nm.cpp:DIFF:3:66:rel 0.05; dec/varq_d23592.cpp:NOCOMPILE; dec/varq_d25752.cpp:NOCOMPILE	2026-12-15 noratheexplora: Submitted 0.055 (16-bit ctype narrow range: while(first!=last){ch=*first++; if((char)ch!=ch) ch=dfault; *dst++=(char)ch;} return last). Left: original has xor ecx,ecx before the 16-bit load at the loop top and no aligned loop entry (ours: jmp + lea padding). Tried for/while/ternary/int ch/forceinline helper and o1/vc6 flags (o1 0.654, vc6 0.111).					2026-12-15		library
 009EB550	FUN_009eb550	213	code	covered									009EB850			2026-11-01		library
 009EB630	FUN_009eb630	76	code	covered									009E54C0			2026-11-01		library
-009EB680	@FUN_009eb680@12	30	code	match	0	0		dec/gx_009EAF51_nm.c	30	dec/gx_009EAF51_nm.c:MATCH; dec/varq_d23592.cpp:NOCOMPILE; dec/varq_d25752.cpp:NOCOMPILE				005E5620 009EB310		2026-11-01		library
+009EB680	@FUN_009eb680@12	30	code	covered	0	0		dec/gx_009EAF51_nm.c	30	dec/gx_009EAF51_nm.c:MATCH; dec/varq_d23592.cpp:NOCOMPILE; dec/varq_d25752.cpp:NOCOMPILE				005E5620 009EB310		2026-11-01		library
 009EB6A0	FUN_009eb6a0	38	code	covered										009EEB70		2026-11-01		library
 009EB6D0	FUN_009eb6d0	38	code	covered										009EEB70		2026-11-01		library
 009EB700	FUN_009eb700	40	code	covered												2026-11-01		library
@@ -32198,14 +32198,14 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009EDC40	FUN_009edc40	22	code	covered									009E3030 009E4C70	009ED970		2026-11-01		library
 009EDC60	_FUN_009edc60	22	code	covered	18	0.818	0.273	dec/gx_009EC750_nm.c	41	dec/gx_009EC750_nm.c:DIFF:18:41:rel 0.82			009E2F30 009E4B70	009ED970		2026-11-01		library
 009EDC80	_FUN_009edc80	22	code	covered	18	0.818	0.273	dec/gx_009EC750_nm.c	41	dec/gx_009EC750_nm.c:DIFF:18:41:rel 0.82			009E29D0 009E4610	009EDAD0		2026-11-01		library
-009EDCA0	@FUN_009edca0@4	11	code	match	0	0		dec/gx_009EC750_nm.c	11	dec/gx_009EC750_nm.c:MATCH			009EDD60			2026-11-01		library
+009EDCA0	@FUN_009edca0@4	11	code	covered	0	0		dec/gx_009EC750_nm.c	11	dec/gx_009EC750_nm.c:MATCH			009EDD60			2026-11-01		library
 009EDCB0	FUN_009edcb0	3	code	covered												2026-11-01		library
 009EDCC0	FUN_009edcc0	12	code	covered												2026-11-01		library
 009EDCD0	FUN_009edcd0	12	code	covered												2026-11-01		library
-009EDCE0	@FUN_009edce0@4	11	code	match	0	0		dec/gx_009EC750_nm.c	11	dec/gx_009EC750_nm.c:MATCH			009EDDC0			2026-11-01		library
-009EDCF0	@FUN_009edcf0@4	11	code	match	0	0		dec/gx_009EC750_nm.c	11	dec/gx_009EC750_nm.c:MATCH			009EDE20			2026-11-01		library
+009EDCE0	@FUN_009edce0@4	11	code	covered	0	0		dec/gx_009EC750_nm.c	11	dec/gx_009EC750_nm.c:MATCH			009EDDC0			2026-11-01		library
+009EDCF0	@FUN_009edcf0@4	11	code	covered	0	0		dec/gx_009EC750_nm.c	11	dec/gx_009EC750_nm.c:MATCH			009EDE20			2026-11-01		library
 009EDD00	FUN_009edd00	5	code	covered												2026-11-01		library
-009EDD10	@FUN_009edd10@4	11	code	match	0	0		dec/gx_009EC750_nm.c	11	dec/gx_009EC750_nm.c:MATCH			009EDE80			2026-11-01		library
+009EDD10	@FUN_009edd10@4	11	code	covered	0	0		dec/gx_009EC750_nm.c	11	dec/gx_009EC750_nm.c:MATCH			009EDE80			2026-11-01		library
 009EDD20	@FUN_009edd20@12	62	code	covered	32	0.889	0.167	dec/gx_009EC750_nm.c	62	dec/gx_009EC750_nm.c:DIFF:32:62:rel 0.89			009E54C0			2026-11-01		library
 009EDD60	FUN_009edd60	30	code	covered										005E5620 009EDCA0		2026-11-01		library
 009EDD80	@FUN_009edd80@12	62	code	covered	32	0.889	0.167	dec/gx_009EC750_nm.c	62	dec/gx_009EC750_nm.c:DIFF:32:62:rel 0.89			009E54C0			2026-11-01		library
@@ -32220,14 +32220,14 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009EDF90	@FUN_009edf90@4	9	code	covered	2	0.500	0.200	dec/prmb_009EDF90.c	1	dec/prmb_009EDF90.c:DIFF:2:1:rel 0.50; dec/gx_009EC750_nm.c:DIFF:3:7:rel 0.60			00A795F0			2026-11-01		library
 009EDFA0	@FUN_009edfa0@4	7	code	match	0	0		dec/gx_009EC750_nm.c	7	dec/gx_009EC750_nm.c:MATCH						2026-11-01		library
 009EDFB0	_FUN_009edfb0	6	code	covered	2	0.500	0.000	dec/gx_009EC750_nm.c	4	dec/gx_009EC750_nm.c:DIFF:2:4:rel 0.50						2026-11-01		library
-009EDFC0	??1X_009EDFC0@@UAE@XZ	95	code	match	0	0	0.265	dec/sub12110211_009EDFC0_m.cpp	95	dec/sub12110211_009EDFC0_m.cpp:MATCH; dec/gx_009EC750_nm.c:DIFF:27:64:rel 0.55			009EE0E0	009DD7F0		2026-11-01		library
+009EDFC0	??1X_009EDFC0@@UAE@XZ	95	code	covered	0	0	0.265	dec/sub12110211_009EDFC0_m.cpp	95	dec/sub12110211_009EDFC0_m.cpp:MATCH; dec/gx_009EC750_nm.c:DIFF:27:64:rel 0.55			009EE0E0	009DD7F0		2026-11-01		library
 009EE020	@FUN_009ee020@4	7	code	covered	4	0.667	0.000	dec/gx_009EC750_nm.c	7	dec/gx_009EC750_nm.c:DIFF:4:7:rel 0.67						2026-11-01		library
 009EE030	FUN_009ee030	8	code	covered												2026-11-01		library
 009EE040	??0CharMessages@@QAE@PAUMessagesImpl@@@Z	33	code	covered	2	0.111	0.111	dec/sub12230331_009EE040_nm.cpp	33	dec/sub12230331_009EE040_nm.cpp:DIFF:2:33:rel 0.11			009E54C0			2026-11-01		library
 009EE070	FUN_009ee070	30	code	covered										005E5620 009EDF30		2026-11-01		library
-009EE090	@FUN_009ee090@12	31	code	match	0	0		dec/gx_009EC750_nm.c	31	dec/gx_009EC750_nm.c:MATCH				005E5620		2026-11-01		library
+009EE090	@FUN_009ee090@12	31	code	covered	0	0		dec/gx_009EC750_nm.c	31	dec/gx_009EC750_nm.c:MATCH				005E5620		2026-11-01		library
 009EE0B0	??0WideMessages@@QAE@PAUMessagesImpl@@@Z	33	code	covered	2	0.111	0.111	dec/sub12230331_009EE0B0_nm.cpp	33	dec/sub12230331_009EE0B0_nm.cpp:DIFF:2:33:rel 0.11			009E54C0			2026-11-01		library
-009EE0E0	@FUN_009ee0e0@12	30	code	match	0	0		dec/gx_009EC750_nm.c	30	dec/gx_009EC750_nm.c:MATCH				005E5620 009EDFC0		2026-11-01		library
+009EE0E0	@FUN_009ee0e0@12	30	code	covered	0	0		dec/gx_009EC750_nm.c	30	dec/gx_009EC750_nm.c:MATCH				005E5620 009EDFC0		2026-11-01		library
 009EE100	FUN_009ee100	50	code	covered												2026-11-01		library
 009EE140	FUN_009ee140	50	code	covered												2026-11-01		library
 009EE180	_FUN_009ee180	33	code	covered	14	0.778	0.444	dec/gx_009EC750_nm.c	18	dec/gx_009EC750_nm.c:DIFF:14:18:rel 0.78				00408A20		2026-11-01		library
@@ -32245,7 +32245,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009EE8C0	FUN_009ee8c0	17	code	covered										009F340C		2026-11-01		library
 009EE8E0	@FUN_009ee8e0@4	29	code	covered	8	0.500	0.250	dec/gxr_009EE4E0_nm.c	23	dec/gxr_009EE4E0_nm.c:DIFF:8:23:rel 0.50; dec/gx_009EE4E0_nm.c:DIFF:8:23:rel 0.50; dec/prmb_009EE8E0.c:DIFF:8:27:rel 1.00			009EE910	009F340C		2026-11-01		library
 009EE900	FUN_009ee900	4	code	covered												2026-11-01		library
-009EE910	@FUN_009ee910@12	30	code	match	0	0		dec/gxr_009EE4E0_nm.c	30	dec/gxr_009EE4E0_nm.c:MATCH; dec/gx_009EE4E0_nm.c:MATCH				005E5620 009EE8E0		2026-11-01		library
+009EE910	@FUN_009ee910@12	30	code	covered	0	0		dec/gxr_009EE4E0_nm.c	30	dec/gxr_009EE4E0_nm.c:MATCH; dec/gx_009EE4E0_nm.c:MATCH				005E5620 009EE8E0		2026-11-01		library
 009EE930	FUN_009ee930	121	code	covered										009F326B 009F6794 00A6E6FB		2026-11-01		library
 009EE9B0	FUN_009ee9b0	47	code	covered										009F2729 009F276E		2026-11-01		library
 009EE9E0	FUN_009ee9e0	20	code	covered										009F276E		2026-11-01		library
@@ -32292,7 +32292,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009EF749	_isprint	63	code	covered									008BE310	009F4224 009F7604 009F871E		2026-11-01		library
 009EF788	_iscntrl	58	code	covered									008C1090 008CE500	009F4224 009F7604 009F871E		2026-11-01		library
 009EF7C2	_atol	136	code	covered									00688370 006889C0 00689020 009F8A2C 009F8C47 00A00D6F 00A0321F	009F4224 009F7604 009F871E		2026-11-01		library
-009EF84A	_atol	5	jmp	scaffold									00445CC0 0044EED0 004DEAB0 004DFE90 0050DD30 00592A10 005C11B0 005C66B0 005C6E80 005EA610 005FAE50 00622790			2026-11-01		library
+009EF84A	_atol	5	jmp	covered									00445CC0 0044EED0 004DEAB0 004DFE90 0050DD30 00592A10 005C11B0 005C66B0 005C6E80 005EA610 005FAE50 00622790			2026-11-01		library
 009EF84F	__CxxThrowException@8	58	code	covered									004487F0 00473320 004737E0 00596630 00596750 00596810 00596970 00596AB0 00596E70 00596F50 005970E0 00597BF0			2026-11-01		library
 009EF890	__chkstk	72	code	covered									0044BC50 00453A30 007283D0 007C1500 007DC3A0 00818E10 008D2320 008D6CF0 0090BD07 00978A69 0097CB63 0097D0C5			2026-11-01		library
 009EF8D8	__except_handler3	230	code	covered								part of the placed function 009EF8D0 (libcmt m444_exsup3:__except_handler3)		009EF448 009EF48A 009EF51E 009F8803		2026-11-01		library
@@ -32319,7 +32319,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009F0543	_FUN_009f0543	34	code	covered	12	0.500	0.250	dec/gxr2_009EF5E3_nm.c	40	dec/gxr2_009EF5E3_nm.c:DIFF:12:40:rel 0.50			0058B630 0058D560 0059A640 0059A730 0059F890 0059FE50 0059FF40 005A0030 005A10B0 005A1340 005A1C50 005A1E80	009F047B 009F4224 009F7604		2026-11-01		library
 009F0565	type_info::~type_info	61	code	covered									009F05AB	009F015B 009F05A2 009F1F74 009F1FAF 009FB38B		2026-11-01		library
 009F05A2	_FUN_009f05a2	9	code	covered	0	0		dec/gx_009F05A2_nm.c	9	dec/gx_009F05A2_nm.c:MATCH		part of the placed function 009F0565 (libcmt m642_typinfo:??1type_info@@UAE@XZ)	009F0565	009FB2D6		2026-11-01		library
-009F05AB	type_info::`scalar_deleting_destructor'	28	code	scaffold										005E5620 009F0565		2026-11-01		library
+009F05AB	type_info::`scalar_deleting_destructor'	28	code	covered										005E5620 009F0565		2026-11-01		library
 009F05C7	__heap_alloc	114	code	covered									009F0642	009F0639 009F1F74 009F1FAF 009FB38B 009FBBE3		2026-11-01		library
 009F0639	_FUN_009f0639	9	code	covered	0	0		dec/gx_009F05A2_nm.c	9	dec/gx_009F05A2_nm.c:MATCH		part of the placed function 009F05C7 (libcmt m578_malloc:__heap_alloc)	009F05C7	009FB2D6		2026-11-01		library
 009F0642	__nh_malloc	44	code	covered									009F066E	009F05C7 009FC29B		2026-11-01		library
@@ -32440,10 +32440,10 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009F3403	_FUN_009f3403	9	code	covered	0	0		dec/gx_009F2F56_nm.c	9	dec/gx_009F2F56_nm.c:MATCH		part of the placed function 009F3337 (libcmt m278_fflush:_flsall)	009F33D7	009FB2D6		2026-11-01		library
 009F340C	_fflush	70	code	covered									008C31E0 008C32A0 009EE8C0 009EE8E0 009EEA40 00A13B40	009F1F74 009F1FAF 009F287B 009F3309 009F3337 009F3452		2026-11-01		library
 009F3452	_FUN_009f3452	10	fragment	covered	3	0.600	0.455	dec/prmb_009F3452.c	1	dec/prmb_009F3452.c:DIFF:3:1:rel 0.60; dec/gxr_009F2CF0_nm.c:DIFF:7:17:rel 0.64; dec/gx_009F2CF0_nm.c:DIFF:7:17:rel 0.64		part of the placed function 009F340C (libcmt m278_fflush:_fflush)	009F340C	009F28CD		2026-11-01		library
-009F345C	FUN_009f345c	9	code	scaffold									009F27BE	009F3337		2026-11-01		library
+009F345C	FUN_009f345c	9	code	covered									009F27BE	009F3337		2026-11-01		library
 009F3465	_FUN_009f3465	162	code	covered	77	0.616	0.296	dec/gx_009F2F56_nm.c	153	dec/gx_009F2F56_nm.c:DIFF:77:153:rel 0.62			008C3340 00A05810 00A05CF0	009F2638 009F35E0 009FF470 009FFB52 009FFD0E		2026-11-01		library
 009F3507	FUN_009f3507	42	code	covered									008C3380 00A05810 00A05E30	009F264A		2026-11-01		library
-009F3531	FUN_009f3531	46	code	scaffold									008C33B0	009F264A		2026-11-01		library
+009F3531	FUN_009f3531	46	code	covered									008C33B0	009F264A		2026-11-01		library
 009F355F	__getenv_lk	129	code	covered									009F35E0 009F8A2C	009F17E0 009FFE57 009FFEA5		2026-11-01		library
 009F35E0	_FUN_009f35e0	54	code	covered	21	0.724	0.310	dec/gx_009F2F56_nm.c	34	dec/gx_009F2F56_nm.c:DIFF:21:34:rel 0.72			008C3440 008C48F0 009F3465 009FFB52 00A37F50	009F1F74 009F1FAF 009F355F 009F3616 009FB38B		2026-11-01		library
 009F3616	_FUN_009f3616	9	code	covered	0	0		dec/gx_009F2F56_nm.c	9	dec/gx_009F2F56_nm.c:MATCH		part of the placed function 009F35E0 (libcmt m409_getenv:_getenv)	009F35E0	009FB2D6		2026-11-01		library
@@ -32472,8 +32472,8 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009F48E2	_setlocale	329	code	covered									008C3A10 00910014 00928021	009EF48A 009F015B 009F066E 009F1F74 009F3F45 009F4015 009F4709 009F4A2B 009FB38B		2026-11-01		library
 009F4A2B	_FUN_009f4a2b	17	code	covered	0			dec/gx_009F2F56_nm.c	9	dec/gx_009F2F56_nm.c:SHORT		part of the placed function 009F48E2 (libcmt m378_setlocal:_setlocale)	009F48E2	009F1FAF 009FB2D6		2026-11-01		library
 009F4A40	_strncat	309	code	covered									008C5B10			2026-11-01		library
-009F4B75	_strcoll	85	code	scaffold									008C62F0	009F2638 009F4224 009F7604 00A017FE		2026-11-01		library
-009F4BCA	FUN_009f4bca	10	code	covered												2026-11-25		library
+009F4B75	_strcoll	85	code	covered									008C62F0	009F2638 009F4224 009F7604 00A017FE		2026-11-01		library
+009F4BCA	FUN_009f4bca	10	code	covered								part of the placed function 009F4B75 (libcmt m184_strcoll:_strcoll)				2026-11-25		library
 009F4BD4	___towlower_mt	97	code	covered									009F4C35 00A6E64E	00A01B82 00A01DDB		2026-11-01		library
 009F4C35	_towlower	75	code	covered									0090EAC5	009F4224 009F4BD4 009F7604		2026-11-01		library
 009F4C80	___towupper_mt	97	code	covered									009F4CE1	00A01B82 00A01DDB		2026-11-01		library
@@ -32489,8 +32489,8 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009F50BE	_FUN_009f50be	62	code	covered	27	0.771	0.371	dec/gx_009F2F56_nm.c	44	dec/gx_009F2F56_nm.c:DIFF:27:44:rel 0.77			009185C4	009F1F74 009F1FAF 009F4F8D 009F50FC 009FB38B		2026-11-01		library
 009F50FC	_FUN_009f50fc	9	code	covered	0	0		dec/gx_009F2F56_nm.c	9	dec/gx_009F2F56_nm.c:MATCH		part of the placed function 009F50BE (libcmt m674_getcwd:__getdcwd)	009F50BE	009FB2D6		2026-11-01		library
 009F5105	__getdrive	229	code	covered									009185C4 00A6E307	009EF890 009F015B 009F066E 009F0CB6 009F1F74 009F1FAF 009FFF8E 00A0161A		2026-11-01		library
-009F51EA	FUN_009f51ea	42	code	scaffold									0091B738	009F264A		2026-11-01		library
-009F5214	FUN_009f5214	44	code	scaffold									0091B738	009F264A		2026-11-01		library
+009F51EA	FUN_009f51ea	42	code	covered									0091B738	009F264A		2026-11-01		library
+009F5214	FUN_009f5214	44	code	covered									0091B738	009F264A		2026-11-01		library
 009F5240	__endthreadex	49	code	covered									0092081F 0092083D 00920874 009F5271	009F1593 009F7604 009F77BC		2026-11-01		library
 009F5271	FUN_009f5271	148	code	covered										009F015B 009F1593 009F1F42 009F1F74 009F5240 009FDEEE		2026-11-01		library
 009F5306	__beginthreadex	139	code	covered									009208CB 0092093B	009F015B 009F2638 009F264A 009F75F1 009FE846		2026-11-01		library
@@ -32512,16 +32512,16 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009F59BD	_FUN_009f59bd	145	code	covered	96	0.857	0.732	dec/gxr_009F590D_nm.c	209	dec/gxr_009F590D_nm.c:DIFF:96:209:rel 0.86; dec/gx_009F590D_nm.c:DIFF:96:209:rel 0.86	2026-12-15 noratheexplora: CRT libm x87 transcendental entry (fnstcw/fprem1/fcos-style hand-written asm, register-arg _ctrlfp path): not expressible in C under the rules; belongs to libcmt placement, skip.	part of the placed function 009F59A0 (libcmt m27_sin:_sin)	009F59A0	009FAAC7 009FAB3C		2026-12-15		library
 009F5A50	FUN_009f5a50	20	code	covered										009F5A6D 009FAB98		2026-11-01		library
 009F5A64	FUN_009f5a64	9	code	covered								part of the placed function 009F5A50 (libcmt m25_tan:_tan)	009B27BD	009FAB55		2026-11-01		library
-009F5A6D	_FUN_009f5a6d	183	code	rough	116	0.879	0.758	dec/gxr_009F590D_nm.c	209	dec/gxr_009F590D_nm.c:DIFF:116:209:rel 0.88; dec/gx_009F590D_nm.c:DIFF:116:209:rel 0.88	2026-12-15 noratheexplora: CRT libm x87 transcendental entry (fnstcw/fprem1/fcos-style hand-written asm, register-arg _ctrlfp path): not expressible in C under the rules; belongs to libcmt placement, skip.		009F5A50	009FAAC7 009FAB3C		2026-12-15	usercall	library
+009F5A6D	_FUN_009f5a6d	183	code	covered	116	0.879	0.758	dec/gxr_009F590D_nm.c	209	dec/gxr_009F590D_nm.c:DIFF:116:209:rel 0.88; dec/gx_009F590D_nm.c:DIFF:116:209:rel 0.88	2026-12-15 noratheexplora: CRT libm x87 transcendental entry (fnstcw/fprem1/fcos-style hand-written asm, register-arg _ctrlfp path): not expressible in C under the rules; belongs to libcmt placement, skip.	part of the placed function 009F5A50 (libcmt m25_tan:_tan + libcmt m59_87ctriga:_atan2)	009F5A50	009FAAC7 009FAB3C		2026-12-15		library
 009F5B24	FUN_009f5b24	17	code	covered									009DCB10			2026-11-01		library
 009F5B35	exception::exception	61	code	covered									009F5BDF	009F066E 009F17E0 009F2010		2026-11-01		library
 009F5B72	exception::exception	74	code	covered									009DD060 009DD130 009DD180 009DD260 009E8BC0 009F5BF8	009F066E 009F17E0 009F2010		2026-11-01		library
 009F5BBC	exception::~exception	35	code	covered									009DC790 009F5C1B	009F015B		2026-11-01		library
 009F5BDF	FUN_009f5bdf	25	code	covered									009DD8D0	009F5B35		2026-11-01		library
-009F5BF8	FUN_009f5bf8	24	code	scaffold										009F5B72		2026-12-15		library
-009F5C10	FUN_009f5c10	11	code	scaffold									009F5C37			2026-11-01		library
-009F5C1B	FUN_009f5c1b	28	code	scaffold										005E5620 009F5BBC		2026-11-01		library
-009F5C37	FUN_009f5c37	28	code	scaffold										005E5620 009F5C10		2026-11-01		library
+009F5BF8	FUN_009f5bf8	24	code	covered										009F5B72		2026-12-15		library
+009F5C10	FUN_009f5c10	11	code	covered									009F5C37			2026-11-01		library
+009F5C1B	FUN_009f5c1b	28	code	covered										005E5620 009F5BBC		2026-11-01		library
+009F5C37	FUN_009f5c37	28	code	covered										005E5620 009F5C10		2026-11-01		library
 009F5C53	_abort	23	code	covered										009F1F42 009FDD3E 00A02436		2026-11-01		library
 009F5C70	__aulldvrm	149	code	covered									009DFF00 009F9279			2026-11-01		library
 009F5D10	__alldvrm	223	code	covered									009E0540 009E0830			2026-11-01		library
@@ -32620,7 +32620,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009F9A73	_FUN_009f9a73	53	code	covered	16	0.889	0.778	dec/gx_009F91EB_nm.c	6	dec/gx_009F91EB_nm.c:DIFF:16:6:rel 0.89			009F9AA8	009F1F74 009F1FAF		2026-11-01		library
 009F9AA8	___sse2_available_init	206	code	covered										009F1120 009F9A73 00A0161A		2026-11-01		library
 009F9B80	FUN_009f9b80	25	code	covered										009F9B99		2026-11-01		library
-009F9B99	FUN_009f9b99	3390	code	scaffold									009F9B80	009FAD0A 009FAE6C		2026-11-01		library
+009F9B99	FUN_009f9b99	3390	code	covered								part of the placed function 009F9B80 (libcmt m9_pow_pentium4:__pow_pentium4 + libcmt m53_87tran:__rtinfnpop)	009F9B80	009FAD0A 009FAE6C		2026-11-01		library
 009FA8E0	__trandisp1	103	code	covered									009FC2FE 009FC4D1			2026-11-01		library
 009FA947	__trandisp2	157	code	covered								part of the placed function 009FA8E0 (libcmt m57_87disp:__rtindfpop)	009FC2C0 009FC33B			2026-11-01		library
 009FA9E4	FUN_009fa9e4	57	code	covered								part of the placed function 009FA8E0 (libcmt m57_87disp:__rtindfpop)				2026-11-01		library
@@ -32629,7 +32629,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009FAA86	FUN_009faa86	29	code	covered								part of the placed function 009FA8E0 (libcmt m57_87disp:__rtindfpop)				2026-11-01		library
 009FAAA3	FUN_009faaa3	7	code	covered								part of the placed function 009FA8E0 (libcmt m57_87disp:__rtindfpop)				2026-11-01		library
 009FAAB0	FUN_009faab0	23	code	covered									009EFCBD 009FABBB			2026-11-01		library
-009FAAC7	__startOneArgErrorHandling	94	code	scaffold									009F00AD 009F03CD 009F1D0D 009F2160 009F4DF0 009F590D 009F59BD 009F5A6D 009FABBB	00A03116		2026-11-01		library
+009FAAC7	__startOneArgErrorHandling	94	code	covered								part of the placed function 009FAAB0 (libcmt m37_genexcep:__startTwoArgErrorHandling + libcmt m47_common:__twoToTOS)	009F00AD 009F03CD 009F1D0D 009F2160 009F4DF0 009F590D 009F59BD 009F5A6D 009FABBB	00A03116		2026-11-01		library
 009FAB25	FUN_009fab25	23	code	covered								part of the placed function 009FAB10 (libcmt m47_common:__twoToTOS)	009EFCBD 009F00AD 009F03CD 009F1D0D			2026-11-01		library
 009FAB3C	FUN_009fab3c	25	code	covered								part of the placed function 009FAB10 (libcmt m47_common:__twoToTOS)	009F00AD 009F03CD 009F1D0D 009F2160 009F4DF0 009F590D 009F59BD 009F5A6D			2026-11-01		library
 009FAB55	__fload_withFB	67	code	covered								part of the placed function 009FAB10 (libcmt m47_common:__twoToTOS)	009EFC60 009EFCBD 009F0090 009F03B0 009F1D04 009F2160 009F4DF0 009F5904 009F59B4 009F5A64			2026-11-01		library
@@ -32662,7 +32662,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009FC383	_FUN_009fc383	7	code	covered	130	1.000	0.985	dec/gxr2_009F5BDF_nm.c	474	dec/gxr2_009F5BDF_nm.c:DIFF:130:474:rel 1.00		part of the placed function 009FC2C0 (libcmt m61_87cdisp:__cintrindisp2)	009FC33B 009FC4D1			2026-11-01		library
 009FC38A	_FUN_009fc38a	327	code	covered	192	0.842	0.667	dec/gxr2_009F5BDF_nm.c	469	dec/gxr2_009F5BDF_nm.c:DIFF:192:469:rel 0.84	2026-12-15 noratheexplora: Hand-written CRT x87 math dispatch/exit code (uses the caller's ebp frame at [ebp-0x2d0]/[ebp-0x90], fldcw/fnstsw, ret into shared code): assembly-source CRT piece, not C; skipped in batch 102.	part of the placed function 009FC2C0 (libcmt m61_87cdisp:__cintrindisp2)	009FC2C0 009FC2FE	00A03116		2026-12-15		library
 009FC4D1	__ctrandisp1	51	code	covered								part of the placed function 009FC2C0 (libcmt m61_87cdisp:__cintrindisp2)		009FA8E0 009FC383 009FC504		2026-11-01		library
-009FC504	__fload	2114	code	scaffold									009FC33B 009FC4D1			2026-11-01		library
+009FC504	__fload	2114	code	covered								part of the placed function 009FC2C0 (libcmt m61_87cdisp:__cintrindisp2 + libcmt m49_adj_fdiv:_fdiv_main_routine)	009FC33B 009FC4D1			2026-11-01		library
 009FCD46	FUN_009fcd46	518	code	covered								part of the placed function 009FC540 (libcmt m49_adj_fdiv:_fdiv_main_routine)	009FCF4C			2026-11-01		library
 009FCF4C	FUN_009fcf4c	895	code	covered								part of the placed function 009FC540 (libcmt m49_adj_fdiv:_fdiv_main_routine)	009F0694 009FCF4C	009FCD46 009FCF4C		2026-11-01		library
 009FD2CB	__ceil_default	211	code	covered										009FE9C6 009FF099 009FF14B 009FF2E3 00A0320E		2026-11-01		library
@@ -32699,7 +32699,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009FE7C0	__rt_probe_read4@4	66	code	covered									009F22B0	009F1F74 009F1FAF		2026-11-01		library
 009FE802	__getbuf	68	code	covered									009F26BD 009F90D2 009FD9D7	009F066E		2026-11-01		library
 009FE846	_calloc	170	code	covered									009F27BE 009F5306 009F7604 009F77EB 00A003D8 00A00626 00A008CC 00A01628 00A03262 00A03D08 00A0471D 00A42860	009F1870 009F1F74 009FB38B 009FBBE3 009FC29B 009FE8F0		2026-11-01		library
-009FE8F0	_FUN_009fe8f0	172	code	rough	0			dec/gx_009F91EB_nm.c	9	dec/gx_009F91EB_nm.c:SHORT	2026-12-15 noratheexplora: Starts with the previous function's SEH __finally/continuation pieces (push 4; call unlock; ret / mov eax,edi; call SEH_epilog; ret); the real function begins at 009FE901 (CRT close-all-streams loop with _SEH_prolog, lock 1, stream table 00BBA0A0, count 00BBB0C0, DeleteCriticalSection + free for index >= 20). Fragment-mixed VA and a CRT body: skipped in batch 102 (fragment and outside-source rules).		009FE846	009F015B 009F0D90 009F1F74 009F1FAF 009FB2D6 009FB38B		2026-12-15		library
+009FE8F0	_FUN_009fe8f0	172	code	covered	0			dec/gx_009F91EB_nm.c	9	dec/gx_009F91EB_nm.c:SHORT	2026-12-15 noratheexplora: Starts with the previous function's SEH __finally/continuation pieces (push 4; call unlock; ret / mov eax,edi; call SEH_epilog; ret); the real function begins at 009FE901 (CRT close-all-streams loop with _SEH_prolog, lock 1, stream table 00BBA0A0, count 00BBB0C0, DeleteCriticalSection + free for index >= 20). Fragment-mixed VA and a CRT body: skipped in batch 102 (fragment and outside-source rules).	part of the placed function 009FE846 (libcmt m588_calloc:_calloc + libcmt m285_closeall:__fcloseall)	009FE846	009F015B 009F0D90 009F1F74 009F1FAF 009FB2D6 009FB38B		2026-12-15		library
 009FE99C	__set_exp	42	code	covered									009F2AC2 009FEA21			2026-11-01		library
 009FE9C6	__sptype	91	code	covered									009F2A16 009F2AC2 009F4D3B 009F6533 009FB0FA 009FD2CB			2026-11-01		library
 009FEA21	__decomp	188	code	covered									009F2A16 009F2AC2 009FED82	009FE99C		2026-11-01		library
@@ -32716,9 +32716,9 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 009FF2D7	__clrfp	12	code	covered									009FEADD			2026-11-01		library
 009FF2E3	__ctrlfp	36	code	covered									009F2A16 009F2AC2 009F4D3B 009FB0FA 009FD2CB 009FEFFB 009FF099 009FF0EC 009FF14B 009FF203 00A03116			2026-11-01		library
 009FF307	FUN_009ff307	86	code	covered									009FED82			2026-11-01		library
-009FF35D	KERNEL32.DLL::GetCurrentProcessId	6	code	scaffold									009F2CF0			2026-11-01		library
+009FF35D	KERNEL32.DLL::GetCurrentProcessId	6	code	covered									009F2CF0			2026-11-01		library
 009FF363	__mbsrchr	269	code	covered									009F2D51 009FFB52 009FFD0E 00A6E1DD	009F0D44 009F1F74 009F1FAF 009F28AA 009F28FC 009F5575 009F7604 009FB2D6 009FB38B		2026-11-01		library
-009FF470	__access	70	code	scaffold									009F2D98 009F3465 009FFD0E	009F2638 009F2641 009F264A		2026-11-01		library
+009FF470	__access	70	code	covered									009F2D98 009F3465 009FFD0E	009F2638 009F2641 009F264A		2026-11-01		library
 009FF4B6	__strdup	43	code	covered									009F2E52 00A0412A	009F066E 009F17E0 009F2010		2026-11-01		library
 009FF4E1	__tsopen_lk	743	code	covered									009FF7C8	009F2638 009F2641 009F264A 009F610D 009F630B 009FD433 009FD8B8 009FDAB8 00A0399C		2026-11-01		library
 009FF7C8	__sopen	69	code	covered									009F2E52 009FD62E	009F1F74 009F1FAF 009FF4E1 009FF80D		2026-11-01		library
@@ -32768,7 +32768,7 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 00A01E92	_wctomb	39	code	covered									009F9279	009F4224 009F7604 00A01E32		2026-11-01		library
 00A01EC0	FUN_00a01ec0	24	code	covered										00A01EDE		2026-11-01		library
 00A01ED8	FUN_00a01ed8	6	code	covered								part of the placed function 00A01EC0 (libcmt m11_log_pentium4:__log_pentium4)				2026-11-01		library
-00A01EDE	FUN_00a01ede	702	code	scaffold									00A01EC0	009FAE6C		2026-11-01		library
+00A01EDE	FUN_00a01ede	702	code	covered								part of the placed function 00A01EC0 (libcmt m11_log_pentium4:__log_pentium4 + libcmt m51_87triga:__rtpiby2)	00A01EC0	009FAE6C		2026-11-01		library
 00A0219C	FUN_00a0219c	9	code	covered								part of the placed function 00A02130 (libcmt m51_87triga:__rtpiby2)	00A021C8			2026-11-01		library
 00A021A5	FUN_00a021a5	35	code	covered								part of the placed function 00A02130 (libcmt m51_87triga:__rtpiby2)				2026-11-01		library
 00A021C8	FUN_00a021c8	16	code	covered								part of the placed function 00A02130 (libcmt m51_87triga:__rtpiby2)		00A0219C		2026-11-01		library
@@ -32797,10 +32797,10 @@ va	name	size	kind	status	score	rel	shape	best_file	best_size	attempts	tried	note
 00A02BAE	__IsZeroMan	25	code	covered									00A02C42			2026-11-01		library
 00A02BC7	__ShrMan	123	code	covered									00A02C42			2026-11-01		library
 00A02C42	__ld12cvt	344	code	covered									00A02D9A 00A02DB0	00A02B21 00A02B93 00A02BAE 00A02BC7		2026-11-01		library
-00A02D9A	__ld12tod	22	code	scaffold									009FD39E 00A02DC6	00A02C42		2026-11-01		library
-00A02DB0	__ld12tof	22	code	scaffold									00A02E03	00A02C42		2026-11-01		library
-00A02DC6	FID_conflict:__atodbl	61	code	scaffold									009F68D2	00A0161A 00A02D9A 00A0342B		2026-11-01		library
-00A02E03	FID_conflict:__atodbl	61	code	scaffold									009F68D2	00A0161A 00A02DB0 00A0342B		2026-11-01		library
+00A02D9A	__ld12tod	22	code	covered									009FD39E 00A02DC6	00A02C42		2026-11-01		library
+00A02DB0	__ld12tof	22	code	covered									00A02E03	00A02C42		2026-11-01		library
+00A02DC6	FID_conflict:__atodbl	61	code	covered									009F68D2	00A0161A 00A02D9A 00A0342B		2026-11-01		library
+00A02E03	FID_conflict:__atodbl	61	code	covered									009F68D2	00A0161A 00A02DB0 00A0342B		2026-11-01		library
 00A02E40	FUN_00a02e40	9	code	covered										009F1593		2026-11-01		library
 00A02E49	__abstract_cw	146	code	covered									00A02F69			2026-11-01		library
 00A02EDB	__hw_cw	142	code	covered									00A02F69			2026-11-01		library

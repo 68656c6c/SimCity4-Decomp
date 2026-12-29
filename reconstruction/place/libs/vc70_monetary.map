@@ -77,7 +77,7 @@ P 133 .rdata$00B01844  # ??_R3?$moneypunct@D$00@_STL@@8
 P 134 .data$00B18768  # ??_R0?AV?$moneypunct@D$00@_STL@@@8
 P 135 .rdata$00B01854  # ??_R4?$moneypunct@D$00@_STL@@6B@
 136 -  # ??_7?$moneypunct@D$00@_STL@@6B@
-138 -  # ??1?$moneypunct@D$00@_STL@@MAE@XZ
+P 138 .text$009EDCA0  # ??1?$moneypunct@D$00@_STL@@MAE@XZ
 P 140 .text$009EDCB0  # ?do_decimal_point@?$moneypunct@D$00@_STL@@MBEDXZ
 142 -  # ?do_thousands_sep@?$moneypunct@D$00@_STL@@MBEDXZ
 P 144 .text$009EDCC0  # ?do_pos_format@?$moneypunct@D$00@_STL@@MBE?AUpattern@money_base@2@XZ
@@ -90,7 +90,7 @@ P 153 .rdata$00B01894  # ??_R3?$moneypunct@D$0A@@_STL@@8
 P 154 .data$00B18790  # ??_R0?AV?$moneypunct@D$0A@@_STL@@@8
 P 155 .rdata$00B018A4  # ??_R4?$moneypunct@D$0A@@_STL@@6B@
 156 -  # ??_7?$moneypunct@D$0A@@_STL@@6B@
-158 -  # ??1?$moneypunct@D$0A@@_STL@@MAE@XZ
+P 158 .text$009EDCE0  # ??1?$moneypunct@D$0A@@_STL@@MAE@XZ
 160 -  # ?do_decimal_point@?$moneypunct@D$0A@@_STL@@MBEDXZ
 162 -  # ?do_thousands_sep@?$moneypunct@D$0A@@_STL@@MBEDXZ
 164 -  # ?do_pos_format@?$moneypunct@D$0A@@_STL@@MBE?AUpattern@money_base@2@XZ
@@ -103,7 +103,7 @@ P 173 .rdata$00B018E4  # ??_R3?$moneypunct@G$00@_STL@@8
 P 174 .data$00B187B8  # ??_R0?AV?$moneypunct@G$00@_STL@@@8
 P 175 .rdata$00B018F4  # ??_R4?$moneypunct@G$00@_STL@@6B@
 176 -  # ??_7?$moneypunct@G$00@_STL@@6B@
-178 -  # ??1?$moneypunct@G$00@_STL@@MAE@XZ
+P 178 .text$009EDCF0  # ??1?$moneypunct@G$00@_STL@@MAE@XZ
 P 180 .text$009EDD00  # ?do_decimal_point@?$moneypunct@G$00@_STL@@MBEGXZ
 182 -  # ?do_thousands_sep@?$moneypunct@G$00@_STL@@MBEGXZ
 184 -  # ?do_frac_digits@?$moneypunct@G$00@_STL@@MBEHXZ
@@ -116,7 +116,7 @@ P 193 .rdata$00B01934  # ??_R3?$moneypunct@G$0A@@_STL@@8
 P 194 .data$00B187E0  # ??_R0?AV?$moneypunct@G$0A@@_STL@@@8
 P 195 .rdata$00B01944  # ??_R4?$moneypunct@G$0A@@_STL@@6B@
 196 -  # ??_7?$moneypunct@G$0A@@_STL@@6B@
-198 -  # ??1?$moneypunct@G$0A@@_STL@@MAE@XZ
+P 198 .text$009EDD10  # ??1?$moneypunct@G$0A@@_STL@@MAE@XZ
 200 -  # ?do_decimal_point@?$moneypunct@G$0A@@_STL@@MBEGXZ
 202 -  # ?do_thousands_sep@?$moneypunct@G$0A@@_STL@@MBEGXZ
 204 -  # ?do_frac_digits@?$moneypunct@G$0A@@_STL@@MBEHXZ
@@ -525,13 +525,16 @@ D __fltused __pl_unused
 D ??_Gfacet@locale@_STL@@MAEPAXI@Z __pl_unused
 E ??_R13?0A@8_Refcount_Base@_STL@@8 ??_R13?0A@8_Refcount_Base@_STL@@8
 E ??_R1A@?0A@A@facet@locale@_STL@@8 ??_R1A@?0A@A@facet@locale@_STL@@8
-D ??1facet@locale@_STL@@MAE@XZ __pl_unused
 D ??0locale@_STL@@QAE@ABV01@@Z __pl_unused
 D ?__digit_val_table@_STL@@3QBEB __pl_unused
 D ??_G?$moneypunct@D$00@_STL@@MAEPAXI@Z __pl_unused
+E ??_7?$moneypunct@D$00@_STL@@6B@ ??_7?$moneypunct@D$00@_STL@@6B@
 D ??_G?$moneypunct@D$0A@@_STL@@MAEPAXI@Z __pl_unused
+E ??_7?$moneypunct@D$0A@@_STL@@6B@ ??_7?$moneypunct@D$0A@@_STL@@6B@
 D ??_G?$moneypunct@G$00@_STL@@MAEPAXI@Z __pl_unused
+E ??_7?$moneypunct@G$00@_STL@@6B@ ??_7?$moneypunct@G$00@_STL@@6B@
 D ??_G?$moneypunct@G$0A@@_STL@@MAEPAXI@Z __pl_unused
+E ??_7?$moneypunct@G$0A@@_STL@@6B@ ??_7?$moneypunct@G$0A@@_STL@@6B@
 D ??_G?$money_get@DV?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MAEPAXI@Z __pl_unused
 D ??_G?$money_put@DV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@MAEPAXI@Z __pl_unused
 D ??_G?$money_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@MAEPAXI@Z __pl_unused

@@ -1,3 +1,4 @@
+"/alternatename:?Erase@MapP@@QAEXUTIter@@@Z=?erase@?$_Rb_tree@HU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@2@@Z"
 "/alternatename:?Erase@MapQ@@QAEXUTIter@@@Z=?erase@?$_Rb_tree@IU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@2@@Z"
 "/alternatename:?Erase@Map_0046D810_0046D810@@QAEXPAUNodeA_0046D810_0046D810@@@Z=?Erase@G321T@@QAEXPAUG321N@@@Z"
 "/alternatename:?Erase@Map_00512780_00512780@@QAEXPAUNodeB_00512780_00512780@@@Z=?Erase@G102G_0050F1E0@@QAEXPAU1@@Z"
@@ -827,7 +828,3 @@
 "/alternatename:?F2790@Dev621_006F4E90@@QAEXPAUQ621_006F4E90@@@Z=?UpdateLotStateProps@PD_6F2790_006F2790@@QAEXPAULot_6F2790_006F2790@@@Z"
 "/alternatename:?F280@G196P_006D5C50@@QAEXPAUG196W_006D5C50@@@Z=?RemoveOccupant@cSC4ParkManager@@QAEXPAVcISC4Occupant@@@Z"
 "/alternatename:?F2@G142_007490B0@@QAEXPAUG142R_007490B0@@H@Z=?F@G135C_00741E30@@QAEXPAUG135R_00741E30@@H@Z"
-"/alternatename:?F2@G165_V_00756750@@QAEXPAUG165_P_00756750@@@Z=?ComputeHeightBasedCullingInfoForDrawFrustum@cSTETerrainView3D_00751EE0@@QAEXPBUcDrawContext_00751EE0@@@Z"
-"/alternatename:?F2@Sd_00672360@@QAEXXZ=?RTrim@cRZString@@QAEXXZ"
-"/alternatename:?F2D0@G179_C_0060F980@@QAEXPAUG179_Y_0060F980@@HHHH@Z=?UpdateLot@cSC4NetworkLotManager_E2D0_0060E2D0@@QAEXPAUcISC4Lot_E2D0_0060E2D0@@EHHH@Z"
-"/alternatename:?F2ff0@Dev621_006F4E90@@QAEXH@Z=?HandleRemoveOccupant@cSC4PropDeveloper_006F2FF0@@QAEXPAVcISC4Occupant_006F2FF0@@@Z"

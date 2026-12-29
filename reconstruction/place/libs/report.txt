@@ -198,8 +198,7 @@ m180_strnicol            ok 0/1 sections placed
 m181_strncoll            ok 0/1 sections placed
 m182_strlwr              ok 0/2 sections placed
 m183_stricoll            ok 0/1 sections placed
-m184_strcoll             ok 0/1 sections placed
-    _strcoll                                 overlaps another placement
+m184_strcoll             ok 1/1 sections placed
 m185_strstr              ok 1/1 sections placed
 m186_strspn              ok 0/1 sections placed
 m187_strset              ok 0/1 sections placed
@@ -314,7 +313,7 @@ m274_fread               ok 3/3 sections placed
 m275_fprintf             ok 2/2 sections placed
 m276_fopen               ok 3/3 sections placed
 m277_fgetpos             ok 1/1 sections placed
-m278_fflush              ok 6/7 sections placed
+m278_fflush              ok 7/7 sections placed
 m279_fdopen              ok 0/2 sections placed
 m27_sin                  ok 2/2 sections placed
 m280_fclose              ok 3/3 sections placed
@@ -751,11 +750,10 @@ m639_unhandld            ok 4/6 sections placed
 m63_x10fout              ok 5/5 sections placed
 m640_undname             ok 0/316 sections placed
 m641_typname             ok 0/2 sections placed
-m642_typinfo             ok 8/15 sections placed
-m643_stdexcpt            ok 10/44 sections placed
+m642_typinfo             ok 9/15 sections placed
+m643_stdexcpt            ok 15/44 sections placed
     ??_R1A@?0A@A@exception@@8                supplied by stlport453_vc70
     ??_R0?AVexception@@@8                    supplied by stlport453_vc70
-    ??0bad_cast@@QAE@PBD@Z                   overlaps another placement
     ??_R1A@?0A@A@bad_cast@@8                 overlaps another placement
     ??_R2bad_cast@@8                         overlaps another placement
     ??_R3bad_cast@@8                         overlaps another placement
@@ -805,23 +803,20 @@ m666_stati64             ok 0/4 sections placed
 m667_stat64              ok 0/4 sections placed
     _IsRootUNCName                           not reachable from an external placed function
 m668_stat                ok 9/9 sections placed
-m669_rmdir               ok 0/1 sections placed
+m669_rmdir               ok 1/1 sections placed
 m66_mantold              ok 5/5 sections placed
-m670_rename              ok 0/1 sections placed
-    _rename                                  overlaps another placement
+m670_rename              ok 1/1 sections placed
 m671_mterrno             ok 0/0 sections placed
-m672_mkdir               ok 0/1 sections placed
-    __mkdir                                  overlaps another placement
-m673_getpid              ok 0/1 sections placed
+m672_mkdir               ok 1/1 sections placed
+m673_getpid              ok 1/1 sections placed
 m674_getcwd              ok 6/6 sections placed
 m675_fullpath            ok 1/1 sections placed
 m676_drive               ok 2/4 sections placed
 m677_dosmap              ok 4/4 sections placed
 m678_chdir               ok 0/2 sections placed
 m679_chmod               ok 0/1 sections placed
-m67_intrncvt             ok 8/15 sections placed
-m680_access              ok 0/1 sections placed
-    __access                                 overlaps another placement
+m67_intrncvt             ok 12/15 sections placed
+m680_access              ok 1/1 sections placed
 m681_wfndfi64            ok 0/2 sections placed
 m682_wfndf64             ok 0/2 sections placed
 m683_wfindfil            ok 0/2 sections placed
@@ -872,7 +867,7 @@ m714_isctype             ok 1/2 sections placed
     __isctype                                calls ___isctype_mt at 0xA01E32, where its bytes do not match
 m715_gcvt                ok 0/1 sections placed
 m716_fcvt                ok 3/3 sections placed
-m717_atox                ok 1/3 sections placed
+m717_atox                ok 2/3 sections placed
 m718_atof                ok 1/1 sections placed
 m719__wctype             ok 0/13 sections placed
 m71_cfout                ok 2/2 sections placed
@@ -968,7 +963,7 @@ ctype                    ok 1/609 sections placed
     ??$__find_if@PBGV?$unary_negate@U_Ctype_ supplied by stlport453_vc70
     ?do_scan_is@?$ctype@G@_STL@@MBEPBGW4mask supplied by stlport453_vc70
     ?do_scan_not@?$ctype@G@_STL@@MBEPBGW4mas supplied by stlport453_vc70
-dll_main                 ok 40/1224 sections placed
+dll_main                 ok 34/1224 sections placed
     ?_S_heap_size@?$__node_alloc@$00$0A@@_ST not reachable from an external placed function
     ?_S_end_free@?$__node_alloc@$00$0A@@_STL not reachable from an external placed function
     ?_S_start_free@?$__node_alloc@$00$0A@@_S not reachable from an external placed function
@@ -977,9 +972,15 @@ dll_main                 ok 40/1224 sections placed
     ?_S_end_free@?$__node_alloc@$0A@$0A@@_ST not reachable from an external placed function
     ?_S_start_free@?$__node_alloc@$0A@$0A@@_ not reachable from an external placed function
     ?_S_free_list@?$__node_alloc@$0A@$0A@@_S not reachable from an external placed function
+    ??0bad_alloc@std@@QAE@PBD@Z              overlaps another placement
     ??_R0?AVexception@@@8                    supplied by stlport453_vc70
     ??_R1A@?0A@A@exception@@8                supplied by stlport453_vc70
+    ??_R1A@?0A@A@bad_alloc@std@@8            not reachable from an external placed function
+    ??_R2bad_alloc@std@@8                    not reachable from an external placed function
+    ??_R3bad_alloc@std@@8                    not reachable from an external placed function
     ??_R0?AVbad_alloc@std@@@8                data at 0xB17E1C does not match
+    ??_R4bad_alloc@std@@6B@                  not reachable from an external placed function
+    ??_7bad_alloc@std@@6B@                   not reachable from an external placed function
     ??_R1A@?0A@A@__Named_exception@_STL@@8   supplied by stlport453_vc70
     ??_R2__Named_exception@_STL@@8           supplied by stlport453_vc70
     ??_R3__Named_exception@_STL@@8           supplied by stlport453_vc70
@@ -2225,7 +2226,8 @@ streambuf                ok 2/652 sections placed
     ?seekpos@?$basic_streambuf@GV?$char_trai supplied by stlport453_vc70
     ?seekoff@?$basic_streambuf@DV?$char_trai supplied by stlport453_vc70
     ?seekpos@?$basic_streambuf@DV?$char_trai supplied by stlport453_vc70
-string_w                 ok 16/820 sections placed
+string_w                 ok 15/820 sections placed
+    ?max_size@?$allocator@G@_STL@@QBEIXZ     overlaps another placement
     __ehhandler$?_M_allocate@?$__node_alloc@ external ??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ placed elsewhere
     .xdata$x                                 references unplaced static $L18441
     ?insert@?$basic_string@GV?$char_traits@G supplied by stlport453_vc70
@@ -2265,11 +2267,12 @@ strstream                ok 13/820 sections placed
     ?grouping@?$numpunct@D@_STL@@QBE?AV?$bas supplied by stlport453_vc70
     __ehhandler$?init@?$basic_ios@DV?$char_t not reachable from an external placed function
     .xdata$x                                 not reachable from an external placed function
-time_facets              ok 14/833 sections placed
+time_facets              ok 13/833 sections placed
     ?_Atomic_swap@_STL@@YAJPCJJ@Z            overlaps another placement
     ?sputc@?$basic_streambuf@DV?$char_traits supplied by stlport453_vc70
     ?eof@?$__char_traits_base@GG@_STL@@SAGXZ supplied by stlport453_vc70
     ?sbumpc@?$basic_streambuf@GV?$char_trait supplied by stlport453_vc70
+    ?max@?$_Integer_limits@H$0?IAAAAAAA@$0HP overlaps another placement
     ?sputc@?$basic_streambuf@GV?$char_traits supplied by stlport453_vc70
     ?_M_getc@?$istreambuf_iterator@GV?$char_ supplied by stlport453_vc70
     ??$__copy@PADV?$ostreambuf_iterator@DV?$ supplied by stlport453_vc70
@@ -2659,18 +2662,18 @@ vc70_complex_exp         ok 0/61 sections placed
 vc70_complex_io          ok 0/129 sections placed
 vc70_complex_io_w        ok 0/0 sections placed
 vc70_complex_trig        ok 0/40 sections placed
-vc70_ctype               ok 28/74 sections placed
+vc70_ctype               ok 29/74 sections placed
 vc70_dll_main            ok 19/680 sections placed
 vc70_facets_byname       ok 0/724 sections placed
-vc70_fstream             ok 107/570 sections placed
+vc70_fstream             ok 110/570 sections placed
 vc70_ios                 ok 24/281 sections placed
-vc70_iostream            ok 30/379 sections placed
+vc70_iostream            ok 31/379 sections placed
 vc70_istream             ok 0/693 sections placed
 vc70_locale              ok 0/182 sections placed
 vc70_locale_catalog      ok 0/804 sections placed
-vc70_locale_impl         ok 276/669 sections placed
-vc70_messages            ok 23/161 sections placed
-vc70_monetary            ok 29/518 sections placed
+vc70_locale_impl         ok 277/669 sections placed
+vc70_messages            ok 26/161 sections placed
+vc70_monetary            ok 33/518 sections placed
 vc70_num_get             ok 4/287 sections placed
 vc70_num_get_float       ok 12/24 sections placed
 vc70_num_put             ok 1/298 sections placed

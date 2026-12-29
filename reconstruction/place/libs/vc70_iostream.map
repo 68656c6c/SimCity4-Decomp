@@ -52,7 +52,7 @@ P 88 .rdata$00B01790  # ??_R3stdio_istreambuf@_SgI@@8
 P 89 .data$00B186E4  # ??_R0?AVstdio_istreambuf@_SgI@@@8
 P 90 .rdata$00B017A0  # ??_R4stdio_istreambuf@_SgI@@6B@
 P 91 .rdata$00AE5428  # ??_7stdio_istreambuf@_SgI@@6B@
-93 -  # ??_Gstdio_istreambuf@_SgI@@UAEPAXI@Z
+P 93 .text$009EE910  # ??_Gstdio_istreambuf@_SgI@@UAEPAXI@Z
 95 -  # ??0stdio_ostreambuf@_SgI@@QAE@PAU_iobuf@@@Z
 P 96 .rdata$00B017B4  # ??_R1A@?0A@A@stdio_ostreambuf@_SgI@@8
 P 97 .rdata$00B017CC  # ??_R2stdio_ostreambuf@_SgI@@8
@@ -389,8 +389,6 @@ D ??_G?$basic_streambuf@DV?$char_traits@D@_STL@@@_STL@@UAEPAXI@Z __pl_unused
 D ??0locale@_STL@@QAE@XZ __pl_unused
 D ??1?$basic_streambuf@DV?$char_traits@D@_STL@@@_STL@@UAE@XZ __pl_unused
 D ??_Gstdio_istreambuf@_SgI@@UAEPAXI@Z __pl_unused
-E ??_Estdio_istreambuf@_SgI@@UAEPAXI@Z pl??_Estdio_istreambuf@_SgI@@UAEPAXI@Z__pl009EE910
-D ??1stdio_istreambuf@_SgI@@UAE@XZ __pl_unused
 D ??_Gstdio_ostreambuf@_SgI@@UAEPAXI@Z __pl_unused
 E ??_Estdio_ostreambuf@_SgI@@UAEPAXI@Z pl??_Estdio_ostreambuf@_SgI@@UAEPAXI@Z__pl009EE910
 D ??1stdio_ostreambuf@_SgI@@UAE@XZ __pl_unused

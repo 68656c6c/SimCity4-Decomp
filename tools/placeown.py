@@ -94,6 +94,14 @@ class OwnPlacer(Placer):
     def named(self, key):
         return any(s.external for s in self.key_sec(key).symbols)
 
+    def default_of(self, oi, sym):
+        """The default symbol of a weak external. cl lists the scalar deleting destructor twice, first
+        undefined (the one ??_E points to), then with its section: the defined one of that name counts."""
+        d = self.objs[oi].symbols[sym.weak_default]
+        if d.defined:
+            return d
+        return next((s for s in self.objs[oi].symbols.values() if s.defined and s.external and s.name == d.name), d)
+
     def fits(self, key, va):
         sec = self.key_sec(key)
         if not sec.is_code:
@@ -137,7 +145,7 @@ class OwnPlacer(Placer):
                 if sym.defined:
                     dests = [((key[0], sym.secnum), sym.value)]
                 elif sym.weak_default is not None:
-                    d = self.objs[key[0]].symbols[sym.weak_default]
+                    d = self.default_of(key[0], sym)
                     dests = [((key[0], d.secnum), d.value)] if d.defined else []
                 else:       # another object of the library defines it
                     dests = [d for d in defs.get(sym.name, ()) if d[0] not in self.va]
@@ -215,7 +223,7 @@ class OwnPlacer(Placer):
                 if tk in live:
                     return {k: 'references %s at a different address' % sym.name}
                 if sym.weak_default is not None:
-                    d = obj.symbols[sym.weak_default]
+                    d = self.default_of(k[0], sym)
                     if d.defined and live.get((k[0], d.secnum), -1) + d.value == target:
                         self.weak[(k[0], sym.index)] = target
                         continue

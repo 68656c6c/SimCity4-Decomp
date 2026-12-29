@@ -52,3 +52,24 @@ _png_chunk_error 00A12570   # pngerror.obj 48 B; scores A12570:2 A125A0:-2
 _png_chunk_warning 00A125A0   # pngerror.obj 48 B; scores A125A0:2 A12570:-2
 _png_write_oFFs 00A2F810   # pngwutil.obj 96 B; scores A2F810:10 A2FA30:6
 _png_write_pHYs 00A2FA30   # pngwutil.obj 96 B; scores A2FA30:10 A2F810:6
+# CRT functions with a twin of the same bytes in libcmt (rename/wrename, mkdir/wmkdir, access/waccess,
+# ld12tod/ld12tof, atodbl/atoflt, scalar deleting destructors) or bytes too common to search for: the callers decide
+__flushall 009F345C          # called by ___endstdio (_file)
+_atoi 009EF84A                 # a jump to _atol
+_rename 009F3531             # KERNEL32!MoveFileA
+_strcoll 009F4B75            # 0x5F bytes; its last 6 are not STLport's max_size
+__rmdir 009F51EA             # KERNEL32!RemoveDirectoryA
+__mkdir 009F5214             # KERNEL32!CreateDirectoryA
+__getpid 009FF35D
+__access 009FF470            # KERNEL32!GetFileAttributesA
+__ld12tod 00A02D9A
+__ld12tof 00A02DB0
+__atodbl 00A02DC6            # calls __ld12tod
+__atoflt 00A02E03            # calls __ld12tof
+??_Gtype_info@@UAEPAXI@Z 009F05AB   # vtable 0xAE6370 (RTTI type_info)
+# bad_cast (vtable 0xAE67E0, RTTI .?AVbad_cast@@), all from stdexcpt
+??0bad_cast@@QAE@PBD@Z 009F5BDF
+??0bad_cast@@QAE@ABV0@@Z 009F5BF8
+??1bad_cast@@UAE@XZ 009F5C10
+??_Gexception@@UAEPAXI@Z 009F5C1B
+??_Gbad_cast@@UAEPAXI@Z 009F5C37
