@@ -8,7 +8,7 @@ typedef int code(...); typedef double float10;
 /* WARNING: Removing unreachable block (ram,0x00483a47) */ void __fastcall FUN_00483a20(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 /* WARNING: Removing unreachable block (ram,0x00483ac7) */ void __fastcall FUN_00483aa0(int *arg1);
 undefined4 __fastcall FUN_00483b20(int arg1);
-int FUN_00483c80(...);
+int ReadLotConfigurationExemplar_00483C80(...);
 int __fastcall FUN_00484330(int arg1);
 void __fastcall FUN_00484530(int arg1, int _edx, int arg2, char arg3);
 /* WARNING: Removing unreachable block (ram,0x00484d57) */ void __fastcall FUN_00484d40(int *arg1, int _edx, int arg2);

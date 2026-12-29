@@ -14,7 +14,7 @@ void __fastcall FUN_0051b350(int *arg1, int _edx, uint arg2, undefined4 arg3);
 undefined4 * __fastcall FUN_0051b9d0(int arg1, int _edx, int *arg2, char arg3);
 int FUN_0051bab0(...);
 int FUN_0051bca0(...);
-int FUN_0051bce0(...);
+int HandleExitState_0051BCE0(...);
 int FUN_0051bdf0(...);
 int FUN_0051bfb0(...);
 int HandleExitState_0051C030(...);

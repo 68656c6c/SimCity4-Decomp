@@ -57,7 +57,7 @@ void  FUN_008091c0();
 undefined4 __fastcall FUN_008091d0(int arg1);
 undefined4 __fastcall FUN_00809240(int arg1);
 undefined4 __fastcall FUN_00809250(int arg1);
-void __fastcall FUN_00809260(int arg1, int _edx, int *arg2);
+void __fastcall GetStatsString_00809260(int arg1, int _edx, int *arg2);
 undefined4 __fastcall SetGDriver_008092F0(int *arg1, int _edx, int *arg2);
 char __fastcall FUN_00809330(int arg1, int _edx, int arg2, int arg3);
 char Init_008093A0(...);

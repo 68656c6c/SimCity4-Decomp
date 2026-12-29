@@ -1092,9 +1092,9 @@ extern "C" int __stdcall select(int n, fd_set_008205E0 *r, fd_set_008205E0 *w, f
 extern "C" int __stdcall WSAGetLastError_008205E0(void);
 extern "C" int __stdcall ioctlsocket_008205E0(SOCKET_008205E0 s, long cmd, unsigned long *arg);
 struct Sock_008205E0 { char pad_u1[8]; SOCKET_008205E0 s; char pad_0xc[0x38]; int code; int native;
-  bool Avail(unsigned long *out, unsigned ms); };
+  bool GetWaitingDataSize(unsigned long *out, unsigned ms); };
 #pragma code_seg(".text$008205E0")
-bool Sock_008205E0::Avail(unsigned long *out, unsigned ms)
+bool Sock_008205E0::GetWaitingDataSize(unsigned long *out, unsigned ms)
 {
     if (ms) {
         timeval_008205E0 tv;

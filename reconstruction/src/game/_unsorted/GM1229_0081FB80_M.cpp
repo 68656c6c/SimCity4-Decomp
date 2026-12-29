@@ -18,7 +18,7 @@ int FUN_0081e720(...);
 undefined2 __fastcall FUN_0081e760(int arg1);
 int FUN_0081e7b0(...);
 void __fastcall FUN_0081e7d0(undefined2 *arg1, int _edx, undefined2 arg2, undefined4 arg3);
-int FUN_0081e800(...);
+int QueryInterface_0081E800(...);
 int __fastcall Release_0081E860(int *arg1);
 void __fastcall FinalRelease_0081E880(int *arg1);
 int FUN_0081e8a0(...);

@@ -32,7 +32,7 @@ int __fastcall FUN_004a4760(int arg1, int _edx, uint *arg2);
 int FUN_004a4830(...);
 int FUN_004a4930(...);
 int FUN_004a4ad0(...);
-void __fastcall FUN_004a4c20(int arg1);
+void __fastcall GetCityLocations_004A4C20(int arg1);
 int FUN_004a4c30(...);
 void __fastcall GetWaterPrefs_004A4CC0(int arg1, int _edx, undefined1 *arg2, undefined1 *arg3);
 int FUN_004a4ce0(...);
@@ -138,7 +138,7 @@ void __fastcall FUN_004a45a0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_004a46a0(int arg1, int _edx, uint *arg2);
 void __fastcall FUN_004a46f0(int *arg1, int _edx, uint arg2);
 int __fastcall FUN_004a4760(int arg1, int _edx, uint *arg2);
-void __fastcall FUN_004a4c20(int arg1);
+void __fastcall GetCityLocations_004A4C20(int arg1);
 void __fastcall FUN_004a5640(int arg1, int _edx, int *arg2);
 
 #pragma code_seg(".text$004A4530")

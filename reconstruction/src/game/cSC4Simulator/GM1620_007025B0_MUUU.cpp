@@ -120,7 +120,7 @@ undefined1  FUN_007024c0_007025B0_007025B0_007025B0(undefined4 *arg1, undefined4
 void __fastcall FUN_00702540_007025B0_007025B0_007025B0(int *arg1);
 void __fastcall EmergencyResume_00702580_007025B0_007025B0_007025B0(int *arg1);
 void __fastcall ReadSimulatorTunableValues_007025B0(int arg1);
-undefined4 __fastcall FUN_007026d0_007025B0_007025B0_007025B0(int arg1, int _edx, int arg2);
+undefined4 __fastcall SetSimSpeed_007026D0_007025B0_007025B0_007025B0(int arg1, int _edx, int arg2);
 float10_007025B0_007025B0_007025B0 __fastcall GetAnimationTimeDilation_007026F0_007025B0_007025B0_007025B0(int *arg1);
 int  FUN_00702760_007025B0_007025B0_007025B0(int arg1, int arg2, int arg3);
 void __fastcall FUN_00702a80_007025B0_007025B0_007025B0(int arg1);

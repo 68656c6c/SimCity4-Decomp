@@ -264,7 +264,7 @@ undefined4 __fastcall FUN_00762ba0(int *arg1, int _edx, int arg2, undefined4 *ar
 undefined4 __fastcall Init_00762BF0(int arg1);
 undefined4 __fastcall FUN_00762c80(int arg1);
 void __fastcall FUN_00762cd0(int arg1);
-char  FUN_00762d30(int *arg1);
+char  DoWinProcMessage_00762D30(int *arg1);
 undefined4 * __fastcall FUN_00762e70(undefined4 *arg1);
 void  FUN_00762ec0(...);
 undefined4 * __fastcall FUN_00762ed0(undefined4 *arg1, int _edx, byte arg2);
@@ -301,7 +301,7 @@ uint FUN_0090da1e(...);
 uint FUN_009133da(...);
 uint FUN_009134d6(...);
 uint FUN_00913c46(...);
-uint FUN_0099b774(...);
+uint QueryInterface_0099B774(...);
 uint FUN_0099bc31(...);
 uint FUN_0099d2fe(...);
 uint FUN_0099d938(...);

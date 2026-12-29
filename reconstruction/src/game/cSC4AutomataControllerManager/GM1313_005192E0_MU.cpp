@@ -266,7 +266,7 @@ bool __fastcall FUN_0051b520_005192E0(int arg1, int _edx, int *arg2);
 int * __fastcall FUN_0051bab0_005192E0(int arg1, int _edx, float arg2, float *arg3);
 undefined4 __fastcall FUN_0051bb60_005192E0(int arg1, int _edx, int *arg2, int arg3);
 uint __fastcall FUN_0051bca0_005192E0(int arg1, int _edx, undefined4 arg2, int arg3);
-uint __fastcall FUN_0051bce0_005192E0(int arg1, int _edx, undefined4 arg2, int arg3);
+uint __fastcall HandleExitState_0051BCE0_005192E0(int arg1, int _edx, undefined4 arg2, int arg3);
 int  FUN_0051bdf0_005192E0(int arg1, int arg2);
 uint __fastcall FUN_0051bfb0_005192E0(int arg1, int _edx, int *arg2, int arg3);
 void __fastcall HandleExitState_0051C030_005192E0(int arg1, int _edx, int *arg2, undefined4 arg3);

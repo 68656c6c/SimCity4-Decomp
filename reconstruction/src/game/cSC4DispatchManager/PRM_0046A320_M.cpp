@@ -320,7 +320,7 @@ undefined4 __fastcall FUN_00469e50(int *arg1, bool _edx, int *arg2);
 undefined4 __stdcall FUN_0046a050(int *arg1);
 undefined4 __fastcall FUN_0046a1a0(int arg1);
 char __fastcall DoMessage_0046A320(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_0046a4e0(int arg1, int _edx, int arg2);
+undefined4 __fastcall EndDispatchTool_0046A4E0(int arg1, int _edx, int arg2);
 undefined4 * __fastcall FUN_0046a510(undefined4 *arg1);
 int __cdecl FUN_0046a630(int *arg1, int _edx, int arg2, undefined4 arg3);
 undefined4  FUN_0046a7b0(...);

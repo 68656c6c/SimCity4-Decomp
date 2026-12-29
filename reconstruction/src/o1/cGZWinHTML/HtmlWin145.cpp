@@ -10,7 +10,7 @@ struct cGZWinS
 };
 struct B99b774
 {
-	bool QI(uint32_t iid, void **ppv);   // 0x0099B774
+	bool QueryInterface(uint32_t iid, void **ppv);   // 0x0099B774
 };
 
 struct IfWinS
@@ -607,7 +607,7 @@ struct cSubS : SV, cSlow
 };
 struct cHW : cPre, cSubA, cSubB, cHWm
 {
-	bool QI(uint32_t iid, void **ppv);
+	bool QueryInterface(uint32_t iid, void **ppv);
 	void SetFillColor(unsigned char a, unsigned char b, unsigned char c);
 	void F776(bool a);
 	void F88A();
@@ -626,7 +626,7 @@ struct cHW : cPre, cSubA, cSubB, cHWm
 };
 
 #pragma code_seg(".text$008FA40C")
-bool cHW::QI(uint32_t iid, void **ppv)
+bool cHW::QueryInterface(uint32_t iid, void **ppv)
 {
 	switch (iid)
 	{
@@ -643,7 +643,7 @@ bool cHW::QI(uint32_t iid, void **ppv)
 		*ppv = (cSubA *)this;
 		break;
 	default:
-		return ((B99b774 *)this)->QI(iid, ppv);
+		return ((B99b774 *)this)->QueryInterface(iid, ppv);
 	}
 	AddRef();
 	return true;

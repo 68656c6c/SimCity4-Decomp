@@ -9,7 +9,7 @@ undefined1  FUN_007024c0(undefined4 *arg1, undefined4 arg2);
 void __fastcall FUN_00702540(int *arg1);
 void __fastcall EmergencyResume_00702580(int *arg1);
 void __fastcall ReadSimulatorTunableValues_007025B0(int arg1);
-undefined4 __fastcall FUN_007026d0(int arg1, int _edx, int arg2);
+undefined4 __fastcall SetSimSpeed_007026D0(int arg1, int _edx, int arg2);
 float10 __fastcall GetAnimationTimeDilation_007026F0(int *arg1);
 int  FUN_00702760(int arg1, int arg2, int arg3);
 void __fastcall FUN_00702a80(int arg1);

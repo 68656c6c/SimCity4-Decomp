@@ -28,7 +28,7 @@ int FUN_0082b7d0(...);
 int FUN_0082b820(...);
 undefined4  FUN_0082b840();
 int FUN_0082b850(...);
-int FUN_0082b890(...);
+int QueryInterface_0082B890(...);
 undefined4 __fastcall FUN_0082b8c0(uint arg1);
 undefined4 __fastcall FUN_0082b8e0(int arg1);
 undefined4 __fastcall CreateEngine_0082BAB0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);

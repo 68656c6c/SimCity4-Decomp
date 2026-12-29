@@ -41,7 +41,7 @@ int FUN_0070ce60(...);
 void __fastcall FUN_0070cfa0(int arg1);
 undefined4  FUN_0070d780(short arg1, short arg2, short arg3, short arg4);
 undefined4  FUN_0070d7d0();
-undefined4 __fastcall FUN_0070d7e0(int *arg1, int _edx, uint arg2, int *arg3);
+undefined4 __fastcall QueryInterface_0070D7E0(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_0070da40(int arg1);
 undefined4 __fastcall FUN_0070ddd0(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
 void  SetMaxTripCapacity_0070DF70(undefined4 arg1, undefined4 arg2);

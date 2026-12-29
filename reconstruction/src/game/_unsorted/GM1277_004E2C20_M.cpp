@@ -267,7 +267,7 @@ uint FUN_00430310(...);
 uint FUN_004618e0(...);
 uint FUN_00462c10(...);
 uint FUN_004777e0(...);
-uint FUN_004e0970(...);
+uint Shutdown_004E0970(...);
 uint FUN_004e0c20(...);
 uint FUN_004e0cb0(...);
 uint FUN_004e1320(...);

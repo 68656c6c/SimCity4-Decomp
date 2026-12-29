@@ -31,7 +31,7 @@ int FUN_0050da70(...);
 int FUN_0050db90(...);
 void __fastcall FUN_0050dcf0(int *arg1);
 int FUN_0050dd30(...);
-int FUN_0050e3f0(...);
+int HandleExitState_0050E3F0(...);
 undefined4 __fastcall LoadAuxiliaryModel_0050EB20(int arg1, int _edx, int arg2, int *arg3);
 void __fastcall FUN_0050ebb0(int arg1);
 int FUN_0050f0a0(...);

@@ -251,7 +251,7 @@ void __fastcall FUN_005f4040(int *param_1, int _edx, uint param_2, undefined4 pa
 void  FUN_005f4230(undefined4 *param_1);
 undefined4 * __fastcall FUN_005f4430(undefined4 *param_1, int _edx, int param_2);
 undefined1  FUN_005f4700(int param_1);
-undefined4 __fastcall FUN_005f47c0(int *param_1, int _edx, int param_2, undefined4 *param_3);
+undefined4 __fastcall QueryInterface_005F47C0(int *param_1, int _edx, int param_2, undefined4 *param_3);
 undefined4 * __fastcall FUN_005f4820(undefined4 *param_1, int _edx, byte param_2);
 void __fastcall FUN_005f4860(undefined4 *param_1);
 void __fastcall SetAllFlags_005F4A90(int param_1, int _edx, uint param_2);
@@ -281,7 +281,7 @@ uint FUN_005da4f0();
 uint FUN_005da550();
 uint FUN_005da580();
 uint FUN_005e5620();
-uint FUN_005e8b90();
+uint SetAllFlags_005E8B90();
 uint FUN_005e8c40();
 uint FUN_005ec940();
 uint FUN_005ece90();

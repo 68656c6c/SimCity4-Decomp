@@ -40,7 +40,7 @@ undefined4 __fastcall FUN_004a1fd0(int *arg1, int _edx, undefined4 arg2, undefin
 undefined4 __fastcall FUN_004a20c0(int arg1, int _edx, undefined4 arg2, int *arg3);
 void  AddStreetProp_004A2120(undefined4 arg1, undefined4 arg2, undefined4 arg3);
 int FUN_004a2310(...);
-int __fastcall FUN_004a2340(int *arg1);
+int __fastcall Release_004A2340(int *arg1);
 bool __fastcall Write_004A2430(int arg1, int _edx, int *arg2);
 int FUN_004a24d0(...);
 int FUN_00411870(...);
@@ -105,7 +105,7 @@ uint __fastcall FUN_004a1f90(uint arg1, int _edx, undefined4 arg2, int arg3);
 undefined4 __fastcall FUN_004a1fd0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 undefined4 __fastcall FUN_004a20c0(int arg1, int _edx, undefined4 arg2, int *arg3);
 void  AddStreetProp_004A2120(undefined4 arg1, undefined4 arg2, undefined4 arg3);
-int __fastcall FUN_004a2340(int *arg1);
+int __fastcall Release_004A2340(int *arg1);
 bool __fastcall Write_004A2430(int arg1, int _edx, int *arg2);
 
 #pragma code_seg(".text$0049EC50")

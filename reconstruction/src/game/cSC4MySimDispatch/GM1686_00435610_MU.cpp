@@ -48,7 +48,7 @@ int FUN_0043af80_00435610(...);
 int FUN_0043aff0_00435610(...);
 int FUN_0043b100_00435610(...);
 void  FUN_0043b180_00435610(int arg1, int arg2);
-undefined4 __fastcall FUN_0043b200_00435610(int arg1);
+undefined4 __fastcall FindTheSimsInstallation_0043B200_00435610(int arg1);
 int FUN_0043b290_00435610(...);
 undefined4 * __fastcall FUN_0043b2f0_00435610(undefined4 *arg1, int _edx, undefined4 *arg2);
 int FUN_0043b3b0_00435610(...);

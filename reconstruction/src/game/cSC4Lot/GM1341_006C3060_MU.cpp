@@ -22,7 +22,7 @@ void __fastcall FUN_006c22d0_006C3060(int arg1, int _edx, uint *arg2);
 int FUN_006c2340_006C3060(...);
 int FUN_006c2450_006C3060(...);
 int FUN_006c25d0_006C3060(...);
-void __fastcall FUN_006c26d0_006C3060(int arg1, int _edx, uint arg2);
+void __fastcall SetCondition_006C26D0_006C3060(int arg1, int _edx, uint arg2);
 int FUN_006c2e30_006C3060(...);
 void __fastcall FUN_006c2e70_006C3060(int arg1, int _edx, int arg2, uint arg3, undefined4 arg4);
 int FUN_006c2fc0_006C3060(...);

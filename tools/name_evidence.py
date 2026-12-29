@@ -40,6 +40,7 @@ except ImportError:
 
 OK, FAILED, USAGE, NOTHING = 0, 1, 2, 6
 SAY = {'original': 'an original name is available', 'shared': 'one body behind several functions, each with its own original name',
+       'one user': 'right for one user of this body: the linker kept one body for equal functions, and it also stands elsewhere under another method',
        'estimated': 'probably the original name, but this kind of evidence could not be measured: not used for renaming',
        'disputed': 'DISPUTED: several names have support of similar strength', 'candidate': 'only candidates, none good enough to be called the original name',
        'lua': 'the words of the original are known from Lua, its spelling is not', 'described': 'no original name available; a reader says that this one fits',
@@ -180,8 +181,9 @@ def public(c):
 def function(app, va):
     cs = app.candidates(va)
     state = app.m.state(va, cs)
-    return dict(id='fn:' + va, bytes=app.d.size[va][0], region=app.d.size[va][1], ours=[dict(name=n, file=f) for n, f in app.d.ours.get(va, ())], state=state, says=SAY[state],
-                choices=app.choices()[0].get(va, []), classes=[r for l in app.classes().values() for r in l if va in r['functions'].split()], lua=[c[3] for c in app.d.claims.get(va, ()) if c[1] == 'L'], candidates=[public(c) for c in cs])
+    users = app.m.users(va, cs[0]['name']) if state == 'shared' else []
+    return dict(id='fn:' + va, bytes=app.d.size[va][0], region=app.d.size[va][1], ours=[dict(name=n, file=f) for n, f in app.d.ours.get(va, ())], state=state, says=SAY['one user' if users else state],
+                also=[dict(zip(('class', 'slot', 'method'), u)) for u in users],                 choices=app.choices()[0].get(va, []), classes=[r for l in app.classes().values() for r in l if va in r['functions'].split()], lua=[c[3] for c in app.d.claims.get(va, ()) if c[1] == 'L'], candidates=[public(c) for c in cs])
 
 
 def print_function(s, head=True):
@@ -192,11 +194,15 @@ def print_function(s, head=True):
         if not s['ours']:
             print('  our source: not integrated')
     print('  original name: %s%s' % (s['says'], ': ' + s['candidates'][0]['name'] if s['state'] in ('original', 'estimated', 'described') else ''))
+    for u in s['also'][:5]:
+        print('      also in %s, slot %d%s' % (u['class'], u['slot'], ': ' + u['method'] if u['method'] else ''))
+    if len(s['also']) > 5:
+        print('      and %d more' % (len(s['also']) - 5))
     for r in s['choices']:
         what = 'renamed %s -> %s' % (r['old'], r['new']) if r['old'] != r['new'] else 'looked at again, %s stays' % r['new']
         print('  %s  %s   (%s%s, %s; best original name then: %s)' % (r['date'], what, r['grade'], ' %.0f%%' % min(99, 100 * float(r['rate'])) if r['rate'] else '', r['situation'], r['original'] or 'none'))
     for r in s['classes']:
-        print('  %s  class renamed %s -> %s   (%s; original class %s)' % (r['date'], r['old'], r['new'], r['grade'], r['original']))
+        print('  %s  class renamed %s -> %s   (%s; original class %s)' % (r['date'], r['old'], r['new'], r['grade'], r['original'] or 'not proven'))
     if s['lua']:
         print('  known to Lua as: ' + ', '.join(s['lua']))
     for c in s['candidates']:
@@ -368,7 +374,7 @@ def choose(app, a):
                     rows.append(choices.row(app.m, va, x[0], y[0], own(y[0]), app.candidates(va), now(), v))
         have = app.classes()
         for (_, x, y), vas in sorted(moved.items(), key=lambda i: i[1]):
-            r = choices.class_row(app.m, vas, x, y, app.candidates, now(), v)
+            r = choices.class_row(app.m, vas, x, y, app.candidates, now(), v, ' '.join(sorted(vas)) in have)
             if r and (r['functions'] not in have or have[r['functions']][-1]['new'] != y):
                 classes.append(r)
     else:

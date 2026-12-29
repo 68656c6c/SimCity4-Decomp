@@ -302,7 +302,7 @@ uint FUN_005fd3c0();
 uint FUN_005fd480();
 uint FUN_00602600();
 uint FUN_006a2600();
-uint FUN_006f0e30();
+uint QueryInterface_006F0E30();
 uint FUN_006f1530();
 uint FUN_006f1570();
 uint FUN_006f15c0();

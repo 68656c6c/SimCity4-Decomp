@@ -745,7 +745,7 @@
 "/alternatename:?AttachWindow@cGDriver@nSGLGL@@UAE_NPAUHWND__@@HI@Z=?AttachWindow@cGDriver@nSGLGL@@UAE_NPAUHWND__@@IP6GJ0IIJ@Z@Z"
 "/alternatename:?Attempt@R684_007CB530@@QAEDHH@Z=?AttemptTranslatedViewUpdate@R4@@QAE_NHH@Z"
 "/alternatename:?AttemptDisasterStart_00579AE0@cSC4DisasterManagerFire_00579AE0@@UAE_NHH@Z=?AttemptDisasterStart@G57_00579150@@QAEHHH@Z"
-"/alternatename:?AutoUpdateEffects_004FF3F0@Airplane_004FF3F0@@QAEXXZ=?Update@G82_00505940@@QAEXXZ"
+"/alternatename:?AutoUpdateEffects_004FF3F0@Airplane_004FF3F0@@QAEXXZ=?UpdateEffects@G82_00505940@@QAEXXZ"
 "/alternatename:?Auto_004FBE70@AM_004FBE70@@QAE_NPAUS@@@Z=?Read@Sc79_005108E0@@QAEXPAUSt79_005108E0@@@Z"
 "/alternatename:?Automata_00607AD0@NCC879_00607AD0@@QAEXPAUCrew879_00607AD0@@@Z=_sub_006072E0"
 "/alternatename:?Automaton2@Mgr879@@QAE_NPAUMsg879@@@Z=?HandleAutomatonMessage@G153_004E8CF0@@QAE_NPAUG153Msg_004E8CF0@@@Z"

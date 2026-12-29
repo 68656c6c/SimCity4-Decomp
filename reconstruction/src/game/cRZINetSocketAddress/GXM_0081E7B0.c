@@ -250,7 +250,7 @@ uint  FUN_0081e6d0(char *param_1);
 bool  FUN_0081e720(char *param_1);
 undefined2 __fastcall FUN_0081e770(int param_1, int _edx, int param_2);
 void __fastcall FUN_0081e7b0(int param_1, int _edx, undefined4 param_2);
-undefined4 __fastcall FUN_0081e800(int *param_1, int _edx, uint param_2, int *param_3);
+undefined4 __fastcall QueryInterface_0081E800(int *param_1, int _edx, uint param_2, int *param_3);
 void  FUN_0081e8a0();
 void  FUN_0081e8b0();
 void __fastcall FUN_0081e930(int param_1);

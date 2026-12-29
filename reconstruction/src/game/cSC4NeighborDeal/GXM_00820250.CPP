@@ -48,7 +48,7 @@ int FUN_008204a0(...);
 int FUN_008204e0(...);
 int GetSocketAddress_00820540(...);
 int FUN_00820590(...);
-int FUN_008205e0(...);
+int GetWaitingDataSize_008205E0(...);
 int FUN_008206d0(...);
 int FUN_00820760(...);
 int FUN_008207f0(...);

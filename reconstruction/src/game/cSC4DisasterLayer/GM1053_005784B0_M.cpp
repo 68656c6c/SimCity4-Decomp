@@ -88,7 +88,7 @@ int FUN_00579570(...);
 undefined4 __fastcall DoMessage_00579600(int arg1, int _edx, int *arg2);
 int __fastcall FUN_005796b0(int arg1, int _edx, uint arg2);
 int * __fastcall FUN_00579a20(int arg1, int _edx, int arg2);
-int FUN_00579a60(...);
+int GetFireCountInCellRect_00579A60(...);
 int FUN_00579ae0(...);
 int FUN_00579b40(...);
 undefined4 __fastcall FUN_00579ba0(int arg1);

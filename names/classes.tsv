@@ -374,3 +374,4 @@ date	functions	old	new	original	grade	version
 2026-12-29	0082BAF0	G184T_0082BAF0	cGZDrawSystem_0082BAF0	cGZDrawSystem	certain	1.f1a7.3
 2026-12-29	0082BB40	S_0082BB40_0082BB40	cGZDrawSystem_0082BB40	cGZDrawSystem	certain	1.f1a7.3
 2026-12-29	008302A0	G49B_008302A0	cGZDrawContextRenderToBuffer_008302A0	cGZDrawContextRenderToBuffer	likely	1.f1a7.3
+2026-12-29	0066B160	cSCEditValueDlg_0066B160	OneCommandWindow_0066B160		none	1.f1a7.3

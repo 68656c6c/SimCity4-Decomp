@@ -100,7 +100,7 @@ int FUN_005e37f0(...);
 int FUN_005e4c50(...);
 int FUN_005e5620(...);
 int FUN_005e8980(...);
-int FUN_005e89c0(...);
+int QueryInterface_005E89C0(...);
 int FUN_005e8c40(...);
 int FUN_005e8cd0(...);
 int FUN_005e9220(...);

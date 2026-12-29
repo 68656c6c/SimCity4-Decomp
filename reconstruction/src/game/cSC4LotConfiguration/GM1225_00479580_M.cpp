@@ -334,7 +334,7 @@ undefined4 * __fastcall FUN_004776f0(undefined4 *arg1, int _edx, byte arg2);
 void  FUN_004777f0(int *arg1);
 void  FUN_00477950(undefined4 *arg1, int arg2, int arg3, uint *arg4, int arg5, uint *arg6, int arg7);
 void  FUN_004779e0(undefined4 *arg1, uint *arg2, int arg3, int arg4, char *arg5);
-int __fastcall FUN_00477a90(int arg1, int _edx, int arg2);
+int __fastcall BelongsToFamily_00477A90(int arg1, int _edx, int arg2);
 int __fastcall HasObjectsOfType_00477B60(int arg1, int _edx, uint arg2);
 void __fastcall FUN_00477e70(uint *arg1, int _edx, uint *arg2, uint *arg3, int **arg4);
 void __fastcall FUN_00478140(int *arg1, int _edx, uint arg2, undefined4 arg3);

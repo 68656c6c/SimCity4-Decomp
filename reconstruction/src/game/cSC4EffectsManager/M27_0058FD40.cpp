@@ -11,7 +11,7 @@ typedef unsigned int u32;
 extern "C" { void* FUN_0090cf54(u32); void FUN_0090cf63(void*); }
 extern int* DAT_00b43ccc;
 void FUN_008eba60();
-void FUN_0058bef0();
+void BeginCollection_0058BEF0();
 void FUN_0058f4b0(u32*,u32*,u32,u32,u32);
 void FUN_0058f0f0(u32*,u32*,u32,int,int);
 void FUN_0058e1d0(u32*,int,int,u32,u32,u32);

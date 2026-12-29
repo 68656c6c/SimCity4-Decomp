@@ -242,7 +242,7 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define POPCOUNT(x) (0)
 void __fastcall DoAnimationTick_00514D90(int *arg1);
 bool __fastcall FUN_00514e70(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_00514f60(int *arg1, int _edx, int arg2, int *arg3);
+undefined4 __fastcall QueryInterface_00514F60(int *arg1, int _edx, int arg2, int *arg3);
 void  FUN_00515200(undefined4 arg1, undefined4 *arg2);
 ushort  FUN_00515250(float *arg1, float *arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ int __fastcall FUN_00515660(int *arg1, int _edx, float arg2, float arg3);

@@ -242,7 +242,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_006a96c0(int *param_1, int _edx, uint param_2, int *param_3);
+undefined4 __fastcall QueryInterface_006A96C0(int *param_1, int _edx, uint param_2, int *param_3);
 undefined4 __fastcall FUN_006a97d0(int *param_1, int _edx, int param_2, int *param_3);
 void __fastcall FUN_006a9860(int *param_1, int _edx, uint param_2, int param_3);
 void __fastcall FUN_006a98d0(int param_1, int _edx, int param_2);

@@ -267,7 +267,7 @@ undefined4 __fastcall FUN_00469e50(int *param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_0046a050(int *param_1);
 undefined4 __fastcall FUN_0046a1a0(int param_1);
 undefined4 __fastcall DoMessage_0046A320(int param_1, int _edx, int *param_2);
-undefined4 __fastcall FUN_0046a4e0(int param_1, int _edx, int param_2);
+undefined4 __fastcall EndDispatchTool_0046A4E0(int param_1, int _edx, int param_2);
 undefined4 * __fastcall FUN_0046a510(undefined4 *param_1);
 int __fastcall FUN_0046a630(int *param_1, int _edx, int param_2, undefined4 param_3);
 undefined4  FUN_0046a7b0();

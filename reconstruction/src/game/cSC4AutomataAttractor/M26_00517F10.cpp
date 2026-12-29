@@ -5,7 +5,7 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 bool __fastcall IsFull_00517ED0(int arg1);
 int __fastcall Release_00517F10(int *arg1);
-void __fastcall FUN_00517f40(int arg1, int _edx, int *arg2);
+void __fastcall SetOccupant_00517F40(int arg1, int _edx, int *arg2);
 int FUN_005180e0(...);
 int FUN_005181f0(...);
 bool __fastcall FUN_00518230(int arg1, int _edx, int *arg2);
@@ -94,7 +94,7 @@ extern undefined PTR_thunk_FUN_00514f60_00a95e48;
 extern undefined PTR_thunk_FUN_00514f60_00a95f00;
 
 bool __fastcall IsFull_00517ED0(int arg1);
-void __fastcall FUN_00517f40(int arg1, int _edx, int *arg2);
+void __fastcall SetOccupant_00517F40(int arg1, int _edx, int *arg2);
 bool __fastcall FUN_00518230(int arg1, int _edx, int *arg2);
 bool __fastcall FUN_00518270(int arg1, int _edx, int *arg2);
 float10 __fastcall GetRadius_00518310(int arg1);

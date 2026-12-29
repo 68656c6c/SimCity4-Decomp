@@ -42,7 +42,7 @@ void  FUN_00505730(int arg1);
 void __fastcall SetSpeedFromBehaviorTemplate_00505780(int *arg1, int _edx, int arg2);
 void __fastcall HandleReachedRouteDestination_00505820(int *arg1);
 void __fastcall FUN_00505880(int *arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_00505940(int arg1);
+void __fastcall UpdateEffects_00505940(int arg1);
 int FUN_004334b0(...);
 int FUN_004fb180(...);
 int FUN_004fd8a0(...);
@@ -88,7 +88,7 @@ void  FUN_00505730(int arg1);
 void __fastcall SetSpeedFromBehaviorTemplate_00505780(int *arg1, int _edx, int arg2);
 void __fastcall HandleReachedRouteDestination_00505820(int *arg1);
 void __fastcall FUN_00505880(int *arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_00505940(int arg1);
+void __fastcall UpdateEffects_00505940(int arg1);
 
 #pragma code_seg(".text$00505040")
 void __fastcall SetCallNumber_00505040(int arg1, int _edx, undefined2 arg2)

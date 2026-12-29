@@ -64,7 +64,7 @@ struct LuaIface40
 	int Ref(int unused);                         // 0x00880480
 	int CallProtected(int a, int b);                   // 0x00880490
 	int GetN(int idx);                             // 0x00880570
-	void *ToTypedUserData(LuaObjIfaceB *o, int idx);   // 0x00880760
+	void *ToDataRegistryEntryID(LuaObjIfaceB *o, int idx);   // 0x00880760
 };
 
 #pragma code_seg(".text$00880480")
@@ -80,7 +80,7 @@ int LuaIface40::CallProtected(int a, int b)
 }
 
 #pragma code_seg(".text$00880760")
-void *LuaIface40::ToTypedUserData(LuaObjIfaceB *o, int idx)
+void *LuaIface40::ToDataRegistryEntryID(LuaObjIfaceB *o, int idx)
 {
 	LuaB *b = (LuaB *)((char *)this - 0x38);
 	void *result = 0;

@@ -4,13 +4,13 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-uint __fastcall FUN_00562c10(int arg1, int _edx, int arg2);
+uint __fastcall AddAutomaton_00562C10(int arg1, int _edx, int arg2);
 undefined4  FUN_00562c90(int *arg1);
 void __fastcall FUN_00562ce0(int arg1, int _edx, int arg2);
 void __fastcall FUN_00562d60(int arg1);
 int FUN_00562d90(...);
 int FUN_00562dd0(...);
-undefined4  FUN_00562e20(undefined4 arg1, int *arg2);
+undefined4  DoWinProcMessage_00562E20(undefined4 arg1, int *arg2);
 undefined4 __fastcall FUN_00562ed0(int arg1);
 void __fastcall FUN_00562f00(int arg1, int _edx, char arg2);
 int FUN_005630c0(...);

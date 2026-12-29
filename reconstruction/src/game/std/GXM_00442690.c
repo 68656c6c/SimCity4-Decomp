@@ -277,7 +277,7 @@ undefined4 __fastcall FUN_00443090(int param_1);
 void __fastcall FUN_00443410(int param_1, int _edx, int param_2);
 undefined4 __fastcall FUN_00443970(int *param_1, int _edx, int param_2);
 undefined4 __fastcall FUN_004439f0(int *param_1);
-int __fastcall FUN_00443b40(int *param_1, int _edx, undefined4 param_2, int param_3);
+int __fastcall ResetTutorialNumAndIndex_00443B40(int *param_1, int _edx, undefined4 param_2, int param_3);
 uint FUN_00407fa0();
 uint FUN_00408420();
 uint FUN_00408a70();

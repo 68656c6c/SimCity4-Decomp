@@ -165,11 +165,11 @@ typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef 
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 int FUN_006e0220(...);
-void  FUN_006e02d0(int *arg1, undefined4 arg2);
-void  FUN_006e02f0(int *arg1, undefined4 arg2);
+void  ProtectionSetStationBaseCallNumber_006E02D0(int *arg1, undefined4 arg2);
+void  ProtectionSetStationAvailabilityFlags_006E02F0(int *arg1, undefined4 arg2);
 bool __fastcall Write_006E03F0(int arg1, int _edx, int *arg2);
-int FUN_006e0610(...);
-undefined4 __fastcall FUN_006e0830(int arg1);
+int ProtectionEndOfCycle_006E0610(...);
+undefined4 __fastcall EndStrike_006E0830(int arg1);
 undefined4 __fastcall GetJailbreakBuildings_006E08A0(int arg1, int _edx, undefined4 arg2);
 undefined1 __fastcall GetOccupantCoverage_006E0940(int arg1, int _edx, float *arg2, float *arg3);
 undefined4 __fastcall FUN_006e09ba(int arg1, int arg2, undefined4 arg3, float arg4);

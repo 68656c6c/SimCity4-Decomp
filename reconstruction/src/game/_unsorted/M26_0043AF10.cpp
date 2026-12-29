@@ -37,7 +37,7 @@ int FUN_0043af80(...);
 int FUN_0043aff0(...);
 int FUN_0043b100(...);
 void  FUN_0043b180(int arg1, int arg2);
-undefined4 __fastcall FUN_0043b200(int arg1);
+undefined4 __fastcall FindTheSimsInstallation_0043B200(int arg1);
 int FUN_0043b290(...);
 undefined4 * __fastcall FUN_0043b2f0(undefined4 *arg1, int _edx, undefined4 *arg2);
 int FUN_0043b3b0(...);
@@ -141,7 +141,7 @@ undefined1  FUN_0043aa84();
 void __fastcall FUN_0043aba0(int *arg1);
 int * __fastcall FUN_0043aef0(int *arg1);
 void  FUN_0043b180(int arg1, int arg2);
-undefined4 __fastcall FUN_0043b200(int arg1);
+undefined4 __fastcall FindTheSimsInstallation_0043B200(int arg1);
 undefined4 * __fastcall FUN_0043b2f0(undefined4 *arg1, int _edx, undefined4 *arg2);
 
 #pragma code_seg(".text$0043AF10")

@@ -56,13 +56,13 @@ Cumulative game-code bytes integrated, by the day each source file last changed 
 
 An issue is a place that breaks one of the [structural rules](docs/structural-rules.md).
 
-- **Counted by scripts: 90,614** in 25,992 functions (third-party code left out), 3,486 per 1,000 functions; on 2026-12-03 it was 2,926. The total grows because newly matched functions bring their issues with them.
+- **Counted by scripts: 90,613** in 25,992 functions (third-party code left out), 3,486 per 1,000 functions; on 2026-12-03 it was 2,926. The total grows because newly matched functions bring their issues with them.
 - **Seen only by a reader: about 39,000** (95% range 35,000 to 45,000). This is an estimate from a random 10% of the functions, read by a language model on 2026-12-28 and corrected by an audit. It overlaps a little with the scripts' count.
 - **Nothing found is not proof:** such a function may still have problems. New rules raise the count without the code getting worse; the script counts of all dates are then computed again.
 
 ![Structural issues added and resolved](docs/img/structure_changes.svg)
 
-Since 2026-12-03: 25,573 issues came with new functions, 8,738 appeared in existing ones and 4,803 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
+Since 2026-12-03: 25,573 issues came with new functions, 8,737 appeared in existing ones and 4,803 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 ### Names
 
@@ -73,14 +73,14 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
 | Functions | 5,153 | 1,819 | 17,153 | 71% |
-| Types | 28,521 | 2,189 | 15,244 | 33% |
+| Types | 28,521 | 2,189 | 15,245 | 33% |
 | Members | 20,589 | 17,971 | 33,963 | 47% |
-| Virtual methods | 16,219 | 2,040 | 20,772 | 53% |
+| Virtual methods | 16,219 | 2,040 | 20,787 | 53% |
 | Parameters | 5,282 | 19,589 | 25,317 | 50% |
 | Locals | 4,751 | 30,954 | 48,046 | 57% |
 | Globals | 3,833 | 13 | 1,216 | 24% |
 | Other | 481 | 192 | 4,925 | 88% |
-| **All** | 84,829 | 74,767 | 166,636 | 51% |
+| **All** | 84,829 | 74,767 | 166,652 | 51% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -88,8 +88,8 @@ A type or function that many files declare counts once. How it is counted: [docs
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 5,626 | 49.93% |
-| Our source has another name | 2,147 | 19.05% |
+| Our source uses it | 6,210 | 55.11% |
+| Our source has another name | 1,563 | 13.87% |
 | Our source has a generated name | 560 | 4.97% |
 | Our source has a weak name | 120 | 1.06% |
 | Only passes a call on, made by a tool, gets no name | 1,079 | 9.58% |

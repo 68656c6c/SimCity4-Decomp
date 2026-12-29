@@ -278,7 +278,7 @@ int __fastcall FUN_0048b1a0(int param_1, int _edx, int *param_2, int *param_3);
 int __fastcall FUN_0048b3b0(int *param_1, int _edx, int *param_2);
 void  GetMaxFootprintForFloraFamilies_0048B860(int *param_1, float *param_2);
 /* WARNING: Removing unreachable block (ram,0x0048ba27) */ void  FUN_0048ba10(char *param_1, undefined4 *param_2);
-/* WARNING: Removing unreachable block (ram,0x0048beff) */ /* WARNING: Removing unreachable block (ram,0x0048bdf5) */ /* WARNING: Removing unreachable block (ram,0x0048bed4) */ /* WARNING: Removing unreachable block (ram,0x0048bf2d) */ /* WARNING: Removing unreachable block (ram,0x0048bf30) */ undefined4 __fastcall FUN_0048bcf0(int *param_1, int _edx, undefined4 *param_2, undefined4 param_3);
+/* WARNING: Removing unreachable block (ram,0x0048beff) */ /* WARNING: Removing unreachable block (ram,0x0048bdf5) */ /* WARNING: Removing unreachable block (ram,0x0048bed4) */ /* WARNING: Removing unreachable block (ram,0x0048bf2d) */ /* WARNING: Removing unreachable block (ram,0x0048bf30) */ undefined4 __fastcall CreateGenericLotConfiguration_0048BCF0(int *param_1, int _edx, undefined4 *param_2, undefined4 param_3);
 uint FUN_00407fa0();
 uint FUN_00408480();
 uint FUN_0040daf0();

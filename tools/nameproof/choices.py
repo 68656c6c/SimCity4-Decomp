@@ -82,17 +82,20 @@ def class_today(model, vas, candidates):
         cs = candidates(va)
         state = model.state(va, cs)
         disputed |= state == 'disputed'
-        if state == 'original':
+        if state == 'original' and model.proves_class(va, cs[0]['name']):
             k, g = cs[0]['name'][0], cs[0]['grade']
             out[k] = min(g, out.get(k, g), key=AVAILABLE.index)
     return out, disputed
 
 
-def class_row(model, vas, old, new, candidates, date, version):
-    """The line for a class renamed to an original class that a method proves, else None"""
+def class_row(model, vas, old, new, candidates, date, version, known_before=False):
+    """The line for a class renamed to an original class that a method proves, else None. known_before: it had a line, so it gets one
+    when it goes back to a name that claims no original class (`original` is then empty)"""
     name, (known, _) = split(new + '::x')[0], class_today(model, vas, candidates)
     name = sources.vnames.plain(name)
-    return dict(date=date, functions=' '.join(sorted(vas)), old=old, new=new, original=name, grade=known[name], version=version) if name in known else None
+    if name not in known and not known_before:
+        return None
+    return dict(date=date, functions=' '.join(sorted(vas)), old=old, new=new, original=name if name in known else '', grade=known.get(name, 'none'), version=version)
 
 
 def class_problem(model, r, have, candidates):
@@ -100,4 +103,4 @@ def class_problem(model, r, have, candidates):
     if r['new'] not in have:
         return 'gone'
     known, disputed = class_today(model, r['functions'].split(), candidates)
-    return '' if set(known) == {r['original']} else 'better' if known else 'disputed' if disputed else 'fell'
+    return '' if set(known) == ({r['original']} if r['original'] else set()) else 'better' if known else 'disputed' if disputed else 'fell'

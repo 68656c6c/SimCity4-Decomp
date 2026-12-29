@@ -20,7 +20,7 @@ int FUN_006aed20_006AE590(...);
 undefined4  FUN_006afbd0_006AE590();
 undefined4 __fastcall FUN_006afbe0_006AE590(int arg1, int _edx, float arg2);
 undefined4 __fastcall AddNewFloraOccupant_006AFC40_006AE590(int arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_006afc60_006AE590(int arg1, int _edx, undefined4 arg2);
+void __fastcall DemolishFloraOccupant_006AFC60_006AE590(int arg1, int _edx, undefined4 arg2);
 undefined8  FUN_006afc80_006AE590();
 undefined4 __fastcall FUN_006afc90_006AE590(int *arg1, int _edx, uint arg2, int *arg3);
 int FUN_006afda0_006AE590(...);

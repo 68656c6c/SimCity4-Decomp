@@ -404,12 +404,12 @@ typedef unsigned int dword_00527320; typedef unsigned short word; typedef unsign
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined1 __fastcall FUN_00525dc0_00527320(int *arg1, int _edx, undefined4 *arg2);
+undefined1 __fastcall InitiateSituationForOccupant_00525DC0_00527320(int *arg1, int _edx, undefined4 *arg2);
 undefined4 * __fastcall FUN_00525f10_00527320(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 void __fastcall FUN_00525fb0_00527320(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 undefined4 * __fastcall FUN_005260c0_00527320(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 void __fastcall FUN_00526250_00527320(int arg1, int _edx, undefined4 *arg2, uint *arg3);
-int __fastcall FUN_00526320_00527320(int arg1, int _edx, uint arg2);
+int __fastcall GetMissionSuccessCount_00526320_00527320(int arg1, int _edx, uint arg2);
 void __fastcall FUN_005263d0_00527320(int arg1);
 void __fastcall FUN_00526510_00527320(int arg1, int _edx, undefined *arg2);
 undefined4 * __fastcall FUN_00526610_00527320(undefined4 *arg1);

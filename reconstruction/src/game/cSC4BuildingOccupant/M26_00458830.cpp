@@ -36,7 +36,7 @@ int FUN_00454c10(...);
 undefined4 *  FUN_00455540(undefined4 *arg1, char *arg2, int *arg3);
 int DoMessage_004559E0(...);
 int DoLoadCityUI_00456860(...);
-int FUN_00456910(...);
+int RequestLoadCity_00456910(...);
 int FUN_00456a60(...);
 void  FUN_00457250(int *arg1, int arg2, int arg3);
 int FUN_004580e0(...);

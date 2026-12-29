@@ -347,7 +347,7 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned unsign
 void __fastcall FUN_00425b80(undefined4 arg1);
 /* WARNING: Removing unreachable block (ram,0x00425bff) */ void __stdcall FUN_00425bd0(undefined4 arg1);
 undefined1 __fastcall FUN_00425ca0(int arg1, int _edx, int *arg2, char arg3);
-undefined1  FUN_00425d70(int *arg1);
+undefined1  ChangeJob_00425D70(int *arg1);
 void __fastcall FUN_00425ea0(int arg1);
 void __fastcall FUN_00426330(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_004265d0(int arg1, int _edx, undefined4 *arg2);

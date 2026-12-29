@@ -248,7 +248,7 @@ void __fastcall FUN_0043b450(uint *arg1, int _edx, uint arg2, undefined4 arg3, u
 void  EnumKeysCallback_0043B710(int arg1);
 void __fastcall FUN_0043b860(int arg1);
 void __fastcall FUN_0043bb90(undefined4 *arg1);
-void __fastcall FUN_0043bbd0(int *arg1);
+void __fastcall GetMySimTemplates_0043BBD0(int *arg1);
 undefined4 __fastcall FUN_0043bc40(undefined **arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_0043d1f0(undefined4 arg1);
 undefined4 __fastcall CreateMyStreetSimTool_0043D520(int arg1);

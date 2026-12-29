@@ -8,7 +8,7 @@ undefined4 *  FUN_00588680_00589AF0(int arg1, int arg2, undefined4 *arg3);
 int  FUN_00588700_00589AF0(int arg1, int arg2, int arg3);
 void  FUN_00588760_00589AF0(int arg1, int arg2);
 void  FUN_005887d0_00589AF0(int *arg1, int *arg2);
-void __fastcall FUN_00588810_00589AF0(int arg1, int _edx, int arg2);
+void __fastcall SetCameraParams_00588810_00589AF0(int arg1, int _edx, int arg2);
 void __fastcall FUN_00588850_00589AF0(int arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_005888a0_00589AF0(undefined4 *arg1, int _edx, undefined4 *arg2);
 undefined4 * __fastcall FUN_00588a00_00589AF0(undefined4 *arg1, int _edx, undefined4 *arg2);

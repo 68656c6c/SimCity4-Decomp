@@ -39,7 +39,7 @@ int FUN_00758e20(...);
 int FUN_00758ea0(...);
 int FUN_007595a0(...);
 int FUN_00759680(...);
-void __fastcall FUN_00759750(int arg1, int _edx, uint arg2, uint arg3, undefined4 arg4);
+void __fastcall LevelCell_00759750(int arg1, int _edx, uint arg2, uint arg3, undefined4 arg4);
 void __fastcall FUN_007598a0(int *arg1);
 int FUN_00759910(...);
 int FUN_00759960(...);
