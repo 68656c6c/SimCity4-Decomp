@@ -26,7 +26,7 @@ toolchain, and the progress data that the numbers below come from.
 | --- | --- | --- | --- |
 | **Matching** | the source compiles to the original bytes | 91.30% of game code, 90.18% of the executable (bytes) | being finished |
 | **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 77.82% of functions (82.22% of bytes), and in 20.74% when their types count too | rules, tools and a first survey exist; systematic repair has not started |
-| **Semantic** | names and comments say what things mean | not measured | not started |
+| **Semantic** | names and comments say what things mean | 50% of names are chosen rather than generated or weak; whether they are right is not measured | names are counted; giving the rest good names has not started systematically |
 
 ### By region and status
 
@@ -63,6 +63,38 @@ An issue is a place that breaks one of the [structural rules](docs/structural-ru
 ![Structural issues added and resolved](docs/img/structure_changes.svg)
 
 Since 2026-12-03: 25,452 issues came with new functions, 8,357 appeared in existing ones and 4,513 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
+
+### Names
+
+![Names over time](docs/img/semantic_names.svg)
+
+A name is *generated* when a tool, an address or a counter made it (`FUN_00412345`, `iVar3`, `field_0x34`), *weak* when it says little (`p`, `tmp`), and *chosen* otherwise. **Chosen does not mean right.** On 2026-12-03, 40% of the names were chosen.
+
+| Names in our own code | Generated | Weak | Chosen | Share chosen |
+| --- | ---: | ---: | ---: | ---: |
+| Functions | 5,840 | 2,945 | 15,549 | 64% |
+| Types | 20,582 | 10,831 | 15,231 | 33% |
+| Members | 20,723 | 18,075 | 34,082 | 47% |
+| Virtual methods | 16,227 | 2,047 | 20,671 | 53% |
+| Parameters | 5,282 | 19,586 | 25,188 | 50% |
+| Locals | 4,742 | 30,940 | 47,674 | 57% |
+| Globals | 3,809 | 34 | 1,196 | 24% |
+| Other | 375 | 294 | 4,867 | 88% |
+| **All** | 77,580 | 84,752 | 164,458 | 50% |
+
+A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
+
+**Original names.** For 11,268 of the 34,352 functions in the executable (32.80%) a name the developers used is available: at least 90% likely by measured evidence such as the Mac versions of the game, library code, or a few kinds of case judged by hand. That is not certainty.
+
+| Functions with an original name available | Functions | Share |
+| --- | ---: | ---: |
+| Our source uses it | 4,035 | 35.81% |
+| Our source has another name | 2,147 | 19.05% |
+| Our source has a generated name | 2,482 | 22.03% |
+| Our source has a weak name | 859 | 7.62% |
+| Not integrated yet | 1,745 | 15.49% |
+
+For another 2,189 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
 
 ### Where the work is
 
