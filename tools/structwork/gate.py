@@ -11,7 +11,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import struct_history  # noqa: E402
 from structnotes import cxx, index, rules as rulefiles, status  # noqa: E402
-from structwork import lost, original, trees  # noqa: E402
+from structwork import lost, original, trees, vslots  # noqa: E402
 
 SRC, INC = trees.SRC, trees.INC
 LIMIT = {
@@ -142,6 +142,16 @@ def taken(ref, head, paths, shard, jobs=2):
             heads[n] = t.decode('latin-1')
     d = lost.scan(old, new, set(shard.get('may_lose', ())), everything, heads, jobs)
     d['names'] = original.compare(original.rows(old, new))
+    seen = {}
+
+    def reader(ref, texts):
+        def read(p):
+            if (ref, p) not in seen:
+                t = texts[p] if p in texts else None if p.startswith('..') else trees.old_texts(ref, [p])[p] if ref else trees.new_text(p)
+                seen[ref, p] = None if t is None else t.decode('latin-1')
+            return seen[ref, p]
+        return read
+    d['slots'] = vslots.scan(old, {p: new.get(p) for p in use}, reader(ref, old), reader(head, new), lambda: vslots.Program(trees.ROOT))
     return d
 
 
@@ -194,7 +204,7 @@ def before(quote, text):
 
 def ratchet(ref, paths, shard):
     """([(path, rule, before, after, refused?, reason or None, [(new quote, the statement it was before)])] for what counts higher,
-    {rule: (before, after)}, (issues before, after)) for the touched files. A person may accept a rise that comes from the linter
+    {rule: (before, after)}, (issues before, after), [(path, why)] that the scanner cannot read) for the touched files. A person may accept a rise that comes from the linter
     seeing more in a better source: `accepted_rises` of the shard, [{file, rule, to, reason}]."""
     ix = index.Index(trees.ROOT)
     ix.refresh(jobs=2)
@@ -221,6 +231,7 @@ def ratchet(ref, paths, shard):
     (a, i, qa), (b, j, qb) = issue_table(old, ho, common, ledger), issue_table(new, hn, common, ledger)
     gates = {i for i, g in counting().values() if g}
     fine = {(x['file'], x['rule']): x for x in shard.get('accepted_rises', ()) if str(x.get('reason', '')).strip()}
+    unread = [(p, cxx.Source(new[p].decode('latin-1')).unread) for p in sorted(new)]
     allow, worse, total = shard.get('may_rise', {}), [], collections.defaultdict(lambda: [0, 0])
     for p in b:
         x = a.get(p, collections.Counter())
@@ -232,7 +243,7 @@ def ratchet(ref, paths, shard):
                 why = y['reason'] if y and b[p][r] <= y.get('to', 0) else None
                 more = [(q, before(q, old.get(p))) for q in (qb[p, r] - qa[p, r])][:3]
                 worse.append((p, r, x[r], b[p][r], r in gates and not why, why, more))
-    return worse, {r: tuple(v) for r, v in total.items()}, (i, j)
+    return worse, {r: tuple(v) for r, v in total.items()}, (i, j), [x for x in unread if x[1]]
 
 
 # --- no function lost

@@ -29,7 +29,7 @@ def _uses(name):
         o = coff.Obj(os.path.join(RAW, name))
     except Exception:
         return name, None
-    return name, [s.name for s in o.symbols.values() if s.name in _want]
+    return name, [s.name for s in o.symbols.values() if s.cls != 3 and s.name in _want]      # a static name is no one else's
 
 
 def outside(old, stems, jobs=2):
@@ -91,10 +91,12 @@ def plan(res, jobs=2):
         for r in res:                                        # or that files of the batch keep
             for x in set(r['undefined']) & set(new):
                 used[x].add(r['path'])
-    out = {}
+    out, placed = {}, {src: set(names.map(os.path.splitext(src.rsplit('/', 1)[-1])[0])[0]) for src in per}
 
     def ren(src, name):
         b = per[src]['ren'].get(name) if src in per else None
+        if b and len(b) > 1 and name in placed[src]:
+            bad.append('%s: %s would get two names' % (src, name))
         return b[0] if b else name
     # rows that belong to one source
     lines = read('decompiled.txt').split('\n')

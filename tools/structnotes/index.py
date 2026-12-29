@@ -170,6 +170,8 @@ def scan(job):
         t = cxx.type_tokens(name, bases, body)
         r['types'].append((cxx.bare(name), path, int(header), len(t), cxx.digest(cxx.anonymise(t)),
                            cxx.digest([cxx.bare(x) for x in t])))
+    if src.unread:
+        print('NOT SCANNED %s: %s' % (path, src.unread), file=sys.stderr)
     if not third:
         found = detectors.hits(detectors.FILE, detectors.FILE, src.mask, src.code)
         found.update(detectors.hits(detectors.FILE_RAW, detectors.FILE_RAW, raw.replace('\r', ''), raw.replace('\r', '')))

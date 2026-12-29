@@ -109,6 +109,7 @@ class Compare:
     def __init__(self, a, b, names, stem, game):
         self.a, self.b = Side(a, names, stem, game), Side(b, names, stem, game)
         self.diff, self.unsure, self.extra, self.ren = [], [], [], collections.defaultdict(set)
+        self.note = []                                       # differences that change nothing
         self.bind, self.kind = {}, {}                        # new name -> address; name -> F (called) or D
         self.ab, self.ba, self.todo = {}, {}, []
         self.functions, self.told = 0, set()
@@ -154,6 +155,13 @@ class Compare:
                     va = self.a.address(next(z for z in s.symbols if z.name == p[2] and z.value == p[0]))
                     if p[1] and va:
                         self.name(q[2], va, w)
+        # static data and handlers: their names hold the name of the function, and rows and maps know them by it
+        x, y = [sorted((q for q in z.symbols if q.cls == 3 and not (z.is_code and q.type == 0x20)), key=lambda q: q.value) for z in (s, t)]
+        if [q.value for q in x] != [q.value for q in y]:
+            self.unsure.append('%s: static %s, before %s' % (w, [q.name[:50] for q in y], [q.name[:50] for q in x]))
+        else:
+            for p, q in zip(x, y):
+                self.rename(p.name, q.name)
         for r, q in zip(s.relocs, t.relocs):
             y = self.b.o.symbols[q[1]]
             if y.external:
@@ -172,6 +180,13 @@ class Compare:
             self.diff.append('%s: %s now names %08X, but it is %08X' % (where, new[:60], va, at or int(m.group(1), 16)))
         elif self.bind.setdefault(new, va) != va:
             self.diff.append('%s: %s stands for %08X and %08X' % (where, new[:60], self.bind[new], va))
+
+    def same_callee(self, x, y):
+        """in code that is not linked: does symbol y of the new object stand for what x stood for?"""
+        if bare(x.name) == bare(y.name) or y.name in self.ren.get(x.name, ()):
+            return True
+        p, q = self.a.address(x), self.b.address(y) or self.bind.get(y.name)
+        return bool(p) and p == q
 
     def target(self, x, y, where):
         s, t = self.a.section(x), self.b.section(y)
@@ -288,18 +303,22 @@ class Compare:
         if not self.functions and not self.names.rows.get(path):
             self.unsure.append('no function to compare')
         x, y = [sorted(w for s in o.sections if s.name == '.drectve' for w in s.data.decode('latin-1').split()) for o in (a, b)]
+        lib = set(x) ^ set(y)
+        x, y = [[w for w in z if not re.match(r'(?i)[-/]defaultlib:', w)] for z in (x, y)]
+        if x == y and lib:                                   # build.bat links with /NODEFAULTLIB
+            self.note.append('other /DEFAULTLIB directives, which the link ignores: %s' % ' '.join(sorted(lib))[:120])
         if x != y:
             self.diff.append('other linker directives: %s' % ' '.join(sorted(set(x) ^ set(y)))[:120])
         # what is left is not linked, or the build drops it for the original's copy: a change there shows in no byte
-        def text(o, s):
-            return s.size, s.data, [(r[0], r[2], bare(o.symbols[r[1]].name)) for r in s.relocs]
+        def text(s):
+            return s.size, s.data, [(r[0], r[2]) for r in s.relocs]
         left = {bare(s.label()): s for s in a.sections if s.is_comdat and not s.is_meta and s.size and s.comdat_sel == 2 and s.index not in self.ab}
         for t in b.sections:
             if t.is_comdat and not t.is_meta and t.size and t.comdat_sel == 2 and t.index not in self.ba:
                 s = left.pop(bare(t.label()), None)
                 if s is None:
                     self.extra.append(t.label())
-                elif text(a, s) != text(b, t):
+                elif text(s) != text(t) or not all(self.same_callee(a.symbols[r[1]], b.symbols[q[1]]) for r, q in zip(s.relocs, t.relocs)):
                     if t.label().startswith('??_7'):
                         self.unsure.append('vtable %s has other slots than before; nothing linked uses this copy' % t.label()[4:60])
                     else:
@@ -334,6 +353,6 @@ def job(args):
     except Exception as e:                                   # never let a reading error pass as equal
         return dict(path=path, verdict='UNDECIDED', diff=[], unsure=['cannot read the objects: %r' % e], extra=[], ren={},
                     bind={}, kind={}, functions=0, unbound={}, undefined=[], defined=[], was_defined=[])
-    return dict(path=path, verdict=c.verdict, diff=c.diff, unsure=c.unsure, extra=c.extra, functions=c.functions,
+    return dict(path=path, verdict=c.verdict, diff=c.diff, unsure=c.unsure, note=c.note, extra=c.extra, functions=c.functions,
                 ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, undefined=c.undefined, defined=c.defined, had=c.had, unbound=c.unbound,
                 was_defined=c.was_defined)

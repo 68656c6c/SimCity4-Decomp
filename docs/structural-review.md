@@ -113,9 +113,9 @@ About one reader finding in six quotes the same code as a script issue, so the t
 | `register` | maintainers: put the changed linker names into the name files and build once |
 
 `check` compares code, relocations, what they point to, constants, vtables, exception tables and static data. **EQUAL** means that the linker gets
-the same thing. A new name for an address is accepted if nothing contradicts it, and listed: the bytes cannot tell whether it is right.
+the same thing (other `/DEFAULTLIB` directives are only noted: the link ignores them). A new name for an address is accepted if nothing contradicts it, and listed: the bytes cannot tell whether it is right.
 **UNDECIDED** says what could not be compared, for example an inline copy that the build does not use. After somebody has looked,
-`register --accept FILE` takes it. `check` does not prove that the program links: a virtual function renamed in one file while its base class is
+`register --accept FILE` takes it. A new name of a called function in such a copy is no difference when both names stand for one address. `check` does not prove that the program links: a virtual function renamed in one file while its base class is
 in another gives equal objects and fails in the linker. It warns when a replaced name is used by files outside the set; the full build decides. A function whose code has to change goes the normal way (`tools/intq2.py`).
 
 **What the patch takes away** shows in no byte, so `gate` and `verify` list it for the reader: bases, pragmas and comments gone from what stays,
@@ -123,9 +123,17 @@ members that a shared type lacks compared with the private one it replaces, comm
 no table has the address in it now; decompiler warnings are only counted), and method names that differ from the original name of their address where the patch
 brought the difference. These are questions, not refusals: a base may be wrong, a comment untrue.
 
+**Declarations of virtual functions** that no compiled code uses can be wrong with equal bytes. `gate` and `verify` lay out the vtable of every class that the
+patch changes and list what the program contradicts: a `slot` comment or an address that belongs to another slot, a name or overload that the class tables have
+elsewhere, a function that pops other bytes than its declared arguments take (a structure returned by value takes 4 more for the hidden pointer), and a function that
+has the name but not the arguments of a virtual one of its base. They say how many slots could not be compared. Arguments of the same size are not told apart.
+
 A new declaration can give a **called function or a global another linker name** without a change in the bytes. `check` compares the address with
 the name files: another address is DIFFERENT; a name that no file knows and nothing linked uses is UNDECIDED; a name that no file knows but whose address the
 bytes prove is listed under `LINK:`. `register` writes these names; a build without `register` does not find them.
+
+A source that the scanner cannot read, because a macro holds more opening than closing braces, is listed as `NOT SCANNED` and refused by `ratchet`.
+The form `#define HEAD int f() { ...` with `HEAD` directly below it is read.
 
 A count may **rise because the linter sees better**, for example when a field that receives a vtable gets the name `vtable`. `ratchet` shows the new finding and the
 statement it was before. A person who agrees writes it into the shard, `"accepted_rises": [{"file": "...", "rule": "...", "to": 1, "reason": "..."}]`; an UNDECIDED
@@ -133,6 +141,10 @@ file likewise with `"accepted": {"file": "reason"}`. The reasons stay with the s
 
 `register` takes over the object check of `verify` when the hashes of everything it depends on are the same (sources and headers before and after, options,
 compilers, name files, maps, the tools, the container image). Otherwise it compares again.
+While you try forms of a **shared header**, `check --quick 12` compiles 12 of the sources that it reaches (the edited ones first, then some of every
+folder), and `check --quick 1 FILES` only the named ones. That is a sample: it never says GOOD, and its exit code is 3 when it saw no difference.
+`verify` and `register` always compare all of them.
+
 For files that are committed already, name the commit before them: `check --base COMMIT FILES`.
 
 `tests/struct_objects.py` puts deliberate errors into real sources and checks that `check` sees them.

@@ -120,7 +120,7 @@ def pairs(a, b):
 
 def types(a, b, may=()):
     """[(refused?, what)] about types that stay"""
-    out = []
+    out, may = [], {z for y in may for z in (y, cxx.bare(y))}       # with the address in the name or without
     for x, y in pairs(a, b).items():
         (bases, body, _, _), (now, text, _, _) = a.types[x], b.types[y]
         if (bases, body) == (now, text):

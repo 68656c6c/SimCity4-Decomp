@@ -182,6 +182,15 @@ class Scanner(unittest.TestCase):
         s = cxx.Source('\xef\xbb\xbf#include "a.h"\n_STLP_BEGIN_NAMESPACE\nstruct A { int a; };\n_STLP_END_NAMESPACE\nstruct B { int b; };')
         self.assertEqual((s.includes, list(s.types)), (['a.h'], ['A', 'B']))
 
+    def test_macro_that_opens_a_function_body(self):
+        s = cxx.Source('#pragma code_seg(".text$00401000")\n#define HEAD int A::Get(int x) \\\n{ \\\n    if (x) { x = 1; }\n#define TWO 2\nHEAD\n'
+                       '    for (;;) { x++; }\n    return x;\n}\nstruct After { int a; };')
+        self.assertEqual(([f['qual'] for f in s.funcs], list(s.types), s.unread), (['A::Get'], ['After'], ''))
+        self.assertIn('return x;', s.text(s.placed['00401000']))
+        for text in ('#define HEAD int f() {\nint a;\nHEAD\n    return 1;\n}\n', '#define HEAD(n) int n() {\nHEAD(f)\n    return 1;\n}\n'):
+            self.assertIn('brace', cxx.Source(text).unread)
+        self.assertEqual(cxx.Source('#define B do {\n#define E } while (0)\nint f() { B; g(); E; }').unread, '')
+
     def test_unused_declarations(self):
         def dead(text):
             return sorted(detectors.unused_declarations(cxx.Source(text)))

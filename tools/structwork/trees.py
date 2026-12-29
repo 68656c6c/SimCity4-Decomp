@@ -189,6 +189,24 @@ def scope(ref, files=None):
     return ch, sorted(todo)
 
 
+def sample(ref, files, n):
+    """(changed files, sources to compile, how many a full check compiles), for trying a form: the named sources, else n of all, edited ones
+    first, then in turn from every folder of src/ (they have different compilers and options). Headers are taken as they are now."""
+    ch, todo = scope(ref)
+    if files:
+        want = {os.path.relpath(os.path.abspath(f), ROOT).replace(os.sep, '/') for f in files}
+        no = sorted(want - set(todo) - {p for _, p in ch})
+        if no:
+            raise Fail('%s does not depend on the change' % ' '.join(no)[:300])
+        if want & set(todo):
+            return ch, sorted(want & set(todo)), len(todo)
+    edited, by = [p for _, p in ch if p in todo], collections.defaultdict(list)
+    for p in sorted(set(todo) - set(edited), key=lambda p: hashlib.sha256(p.encode()).hexdigest()):
+        by[p[len(SRC):].split('/')[0]].append(p)
+    rest = [p for _, p in sorted((i, p) for l in by.values() for i, p in enumerate(l))]
+    return ch, sorted((edited + rest)[:n]), len(todo)
+
+
 def side(top, sources, texts, inc_ref):
     """lay out one side like the build tree"""
     os.makedirs(os.path.join(top, 'srcraw'))
@@ -301,23 +319,23 @@ def store(key, res):
         os.remove(f)
 
 
-def check(ref, files=None, jobs=2, keep=False, say=lambda s: None, proof=None):
+def check(ref, files=None, jobs=2, keep=False, say=lambda s: None, proof=None, only=None):
     """(changes, [result of objeq.job]) for every source the change reaches; compile errors as verdict ERROR. proof: 'keep' stores the
-    result under the hash of its inputs, 'use' takes a stored one when every input is still the same."""
+    result under the hash of its inputs, 'use' takes a stored one when every input is still the same. only: a result of `sample`."""
     key = fingerprint(ref, files) if proof else None
     if proof == 'use' and key:
         res = stored(key)
         if res is not None:
             say('objects: the check of these %d sources is taken from verify, every input has the same hash' % len(res))
             return scope(ref, files)[0], res
-    ch, res = compare(ref, files, jobs, keep, say)
+    ch, res = compare(ref, files, jobs, keep, say, only)
     if key and not any(r['verdict'] == 'ERROR' for r in res) and fingerprint(ref, files) == key:
         store(key, res)
     return ch, res
 
 
-def compare(ref, files, jobs, keep, say):
-    ch, todo = scope(ref, files)
+def compare(ref, files, jobs, keep, say, only=None):
+    ch, todo = only[:2] if only else scope(ref, files)
     gone = [p for s, p in ch if s == 'D' and is_source(p)]
     old = old_texts(ref, todo)
     res = [dict(path=p, verdict='DIFFERENT', diff=['the file was removed'], unsure=[]) for p in gone]

@@ -157,6 +157,12 @@ class Source:
         self.types, self.funcs, self.decls = {}, [], {}
         self.macros = {m.group(1): self.code[m.start(2):m.end(2)] for m in DEFINE.finditer(self.mask)}
         self.includes = INCLUDE.findall(self.code)
+        for m in DEFINE.finditer(self.mask):                   # #define HEAD int f(int a) { ...   HEAD   ... }: read the body where it stands
+            use = [u for u in re.finditer(r'\b%s\b' % m.group(1), nopp)] if m.group(2).count('{') > m.group(2).count('}') else ()
+            if len(use) == 1 and m.group(2)[:1] != '(' and use[0].start() > m.end() and not nopp[m.end():use[0].start()].strip():
+                nopp = nopp[:m.start(2)] + m.group(2) + nopp[m.end(2):use[0].start()] + ' ' * len(m.group(1)) + nopp[use[0].end():]
+        n = nopp.count('{') - nopp.count('}')                  # why the items below cannot be trusted, '' if they can
+        self.unread = '%d more braces %s than %s, a macro may hold them' % ((abs(n),) + (('open', 'close') if n > 0 else ('close', 'open'))) if n else ''
         segs = [(m.start(), (m.group(1) or '').upper()) for m in SEG.finditer(self.mask)]
         k = 0
         for kind, a, b, e in items(nopp):

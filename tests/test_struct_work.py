@@ -1,6 +1,9 @@
 """Tests of the patch gate and the ledger check (tools/structwork). `python tests/test_struct_work.py`
 The object check is tested by tests/struct_objects.py, which needs the build container."""
+import contextlib
+import io
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -12,7 +15,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools'))
 import struct_work  # noqa: E402
 from structnotes import cxx  # noqa: E402
-from structwork import gate, lost, objeq, original, trees  # noqa: E402
+from structwork import gate, lost, objeq, original, register, trees, vslots  # noqa: E402
 
 P = 'reconstruction/src/game/cFoo/Foo.cpp'
 OLD = ('// flags: o1\n#include "gzcom.h"\n#pragma intrinsic(memcpy)\nstruct T { int a; };\n#pragma code_seg(".text$00401000")\n'
@@ -174,6 +177,45 @@ class Patch(unittest.TestCase):
             self.assertEqual(w[2:6], (0, 1, refused, why))
             self.assertEqual(w[6], [('vtable = &PTR_FUN_00abcb60', '*a = &PTR_FUN_00abcb60')])
 
+    def test_not_scanned(self):
+        self.write(P, OLD + '#define HEAD(n) int n() {\nHEAD(f)\n    return 1;\n}\n')
+        self.assertEqual([p for p, _ in gate.ratchet(self.base, [P], {})[3]], [P])
+
+    def test_sample(self):
+        h, folders = 'reconstruction/include/a.h', ('game', 'o1', 'vc6pp')
+        fs = ['reconstruction/src/%s/cFoo/F%d_%s.cpp' % (s, i, s) for s in folders for i in range(10)]
+        for f in fs:
+            self.write(f, '#include "a.h"\n')
+        self.write(h, 'int a;\n')
+        self.base = self.commit()
+        self.write(h, 'int b;\n')
+        self.write(fs[7], '#include "a.h"\nint c;\n')
+        ch, todo, n = trees.sample(self.base, None, 6)
+        self.assertEqual((len(ch), len(todo), n), (2, 6, 30))
+        self.assertIn(fs[7], todo)                                     # what was edited comes first
+        self.assertEqual({f.split('/')[2] for f in todo}, set(folders))
+        full = lambda *f: [os.path.join(self.root, x) for x in f]
+        self.assertEqual(trees.sample(self.base, full(fs[2]), 6)[1:], ([fs[2]], 30))
+        self.assertEqual(trees.sample(self.base, full(h, fs[2]), 6)[1:], ([fs[2]], 30))
+        with self.assertRaisesRegex(trees.Fail, 'does not depend'):
+            trees.sample(self.base, full(P), 6)
+
+    def test_a_sample_is_never_good(self):
+        real, res = (trees.compare, sys.stdout), [{'path': P, 'verdict': 'EQUAL', 'diff': [], 'unsure': [], 'functions': 1}]
+        self.write(P, OLD.replace('->a;', '->a + 1;'))
+        try:
+            for verdict, code in (('EQUAL', 3), ('DIFFERENT', 1), ('UNDECIDED', 1)):
+                res[0]['verdict'], sys.stdout = verdict, io.StringIO()
+                trees.compare = lambda *a: ([('M', P)], res)
+                self.assertEqual(struct_work.main(['check', '--quick', '5', '--base', self.base]), code)
+                text = sys.stdout.getvalue()
+                self.assertIn('SAMPLE', text.splitlines()[-1])
+                self.assertNotIn('GOOD', text.replace('NOT GOOD', ''))
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                struct_work.main(['register', '--quick', '5'])
+        finally:
+            trees.compare, sys.stdout = real
+
     def test_mode(self):
         self.git('update-index', '--chmod=+x', P)
         self.git('commit', '-qm', 'x')
@@ -198,6 +240,11 @@ class Lost(unittest.TestCase):
                 self.assertIn(w, g)
         self.assertEqual([x for x, _ in self.types('struct T { int a; int b; };', 'struct T { int a; };', ['T'])], [False])
         self.assertEqual(self.types('struct T : A { int a; };', 'struct T { int a; };'), [(False, 'type T: base none, before A')])
+
+    def test_may_lose_with_and_without_the_address(self):
+        a, b = 'struct TTerr_00749540 { int a; int GetX(); };', 'struct TTerr_00749540 { int a; };'
+        for may, refused in (((), True), (('TTerr',), False), (('TTerr_00749540',), False), (('TOther_00749540',), True)):
+            self.assertEqual([bad for bad, _ in self.types(a, b, may)], [refused], may)
 
     def test_edits_that_lose_nothing(self):
         for a, b in (('struct T { int f1; char pad_0x04[4]; };', 'struct T { int count; };'), ('struct T { int a, b; };', 'struct T { int b; int a; };'),
@@ -280,6 +327,162 @@ def obj(path, callee, more=()):
     syms = b''.join(struct.pack('<IIIhHBB', 0, a, 0, int(i == 0), 0x20, 2, 0) for i, a in enumerate(at))
     with open(path, 'wb') as f:
         f.write(struct.pack('<HHIIIHH', 0x14C, 1, 0, raw + len(body), len(names), 0, 0) + sec + body + syms + struct.pack('<I', 4 + len(strings)) + strings)
+
+
+def coff_object(path, sections, symbols):
+    """sections: (name, characteristics, data or size, [(offset, symbol index, type)], COMDAT selection); symbols: (name, value, section, type, class).
+    The section symbols come after the given ones"""
+    strings, heads, body, at = b'', b'', b'', 20 + 40 * len(sections)
+
+    def text(s):
+        nonlocal strings
+        strings += s.encode() + b'\0'
+        return 4 + len(strings) - len(s) - 1
+    syms = b''.join(struct.pack('<IIIhHBB', 0, text(n), v, s, t, c, 0) for n, v, s, t, c in symbols)
+    for i, (name, chars, data, relocs, sel) in enumerate(sections):
+        size, data = (data, b'') if isinstance(data, int) else (len(data), data)
+        raw = at + len(body)
+        body += data + b''.join(struct.pack('<IIH', *r) for r in relocs)
+        n = text(name)
+        heads += b'/%-7d' % n + struct.pack('<IIIIIIHHI', 0, 0, size, raw if data else 0, raw + len(data), 0, len(relocs), 0, chars)
+        syms += struct.pack('<IIIhHBB', 0, n, 0, i + 1, 0, 3, 1) + struct.pack('<IHHIHB3x', size, len(relocs), 0, 0, 0, sel)
+    with open(path, 'wb') as f:
+        f.write(struct.pack('<HHIIIHH', 0x14C, len(sections), 0, at + len(body), len(syms) // 18, 0, 0) + heads + body + syms + struct.pack('<I', 4 + len(strings)) + strings)
+
+
+class Static(unittest.TestCase):
+    """what carries the name of a function: its static variables, their guard and its exception handler"""
+    OLD, NEW = '?Slot097@cGZWin@@UAEXXZ', '?SetAreaToDrawTo@cGZWin@@UAEXXZ'
+
+    def compile(self, d, name):
+        path = os.path.join(d, 'x.obj')
+        coff_object(path, [('.text$00401000', 0x60000020, b'\xa1\0\0\0\0\xa1\0\0\0\0\xc3', [(1, 1, 6), (6, 2, 6)], 0), ('.bss', 0xC0000080, 1, [], 0), ('.bss', 0xC0000080, 4, [], 0),
+                           ('.text$x', 0x60001020, b'\xc3', [], 2)],
+                    [(name, 0, 1, 0x20, 2), ('?has@?P@?%s@4_NA' % name, 0, 2, 0, 3), ('?$S1@?P@?%s@4IA' % name, 0, 3, 0, 3), ('__ehhandler$' + name, 0, 4, 0, 3)])
+        return path
+
+    def test_renamed_with_the_function(self):
+        with tempfile.TemporaryDirectory() as d:
+            row = '%s bss  # %s  src/game/cFoo/Foo.cpp\n'
+            texts = {'decompiled.txt': '00401000 B text  # %s  src/game/cFoo/Foo.cpp\n' % self.OLD + row % ('00BAC05C 1', '?has@?P@?%s@4_NA' % self.OLD) + row % ('00BAC060 4', '?$S1@?P@?%s@4IA' % self.OLD),
+                     'symbols_src.txt': '', 'symbols.txt': '', 'symbols_placeholder.txt': '',
+                     'place/src/Foo.map': 'S ?has@?P@?%s@4_NA .bss$00BAC05C\nL ?has@?P@?%s@4_NA\nS ?$S1@?P@?%s@4IA .bss$00BAC060\n' % ((self.OLD,) * 3)}
+            for p, t in texts.items():
+                os.makedirs(os.path.dirname(os.path.join(d, p)), exist_ok=True)
+                with open(os.path.join(d, p), 'w', newline='') as f:
+                    f.write(t)
+            os.mkdir(os.path.join(d, 'new'))
+            c = objeq.Compare(self.compile(d, self.OLD), self.compile(os.path.join(d, 'new'), self.NEW), objeq.Names(d), 'Foo', True)
+            self.assertEqual(c.verdict, 'EQUAL')
+            r = dict(path=P, verdict='EQUAL', ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, undefined=c.undefined, was_defined=c.was_defined)
+            real, register.EP = register.EP, d
+            names, objeq.Names = objeq.Names, lambda real=objeq.Names: real(d)
+            try:
+                new, bad, _ = register.plan([r], 1)
+            finally:
+                register.EP, objeq.Names = real, names
+            self.assertEqual(bad, [])
+            for p in ('decompiled.txt', 'place/src/Foo.map'):
+                self.assertEqual(new[p], texts[p].replace(self.OLD, self.NEW))
+
+
+class UnusedCopy(unittest.TestCase):
+    """an inline copy that the build does not use, and the name of a function it calls"""
+    def verdict(self, new, linked=True):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'symbols.txt'), 'w') as f:
+                f.write('0048ED90 F ?Intersect@@YAXPAH@Z\n0048ED90 F ?Intersect2@@YAXPAH@Z\n00401100 F ?Other@@YAXXZ\n')
+            for n, callee in (('a', '?Intersect@@YAXPAH@Z'), ('b', new)):
+                coff_object(os.path.join(d, n), [('.text$00401000', 0x60000020, b'\xe8\0\0\0\0\xc3', [(1, 2 if linked else 3, 20)], 0), ('.text', 0x60001020, b'\xe8\0\0\0\0\x90\xc3', [(1, 2, 20)], 2)],
+                            [('?f@@YAXXZ', 0, 1, 0x20, 2), ('?Draw@@YAXXZ', 0, 2, 0x20, 2), (callee, 0, 0, 0x20, 2), ('?Other@@YAXXZ', 0, 0, 0x20, 2)])
+            c = objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'b'), objeq.Names(d), 'Foo', True)
+            return c.verdict
+
+    def test_same_address(self):
+        self.assertEqual(self.verdict('?Intersect@@YAXAAH@Z'), 'EQUAL')               # the linked code proves the new name
+        self.assertEqual(self.verdict('?Intersect2@@YAXPAH@Z', False), 'EQUAL')       # the name files do
+        self.assertEqual(self.verdict('?Intersect@@YAXAAH@Z', False), 'UNDECIDED')    # nobody does
+        self.assertEqual(self.verdict('?Other@@YAXXZ', False), 'UNDECIDED')           # another function
+
+
+class Directives(unittest.TestCase):
+    def verdict(self, old, new):
+        with tempfile.TemporaryDirectory() as d:
+            for n, s in (('a', old), ('b', new)):
+                coff_object(os.path.join(d, n), [('.text$00401000', 0x60000020, b'\xc3', [], 0), ('.drectve', 0x100A00, s, [], 0)], [('?f@@YAXXZ', 0, 1, 0x20, 2)])
+            c = objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'b'), objeq.Names(d), 'Foo', True)
+            return c.verdict, len(c.note)
+
+    def test_default_libraries_are_a_note(self):
+        lib = b'-defaultlib:LIBC /DEFAULTLIB:"libcpmt" '
+        self.assertEqual(self.verdict(lib, lib), ('EQUAL', 0))
+        self.assertEqual(self.verdict(b'-defaultlib:LIBC ', lib), ('EQUAL', 1))
+        for w in (b'/EXPORT:_f ', b'/INCLUDE:_f ', b'/MERGE:.a=.b ', b'/NODEFAULTLIB:libc ', b'/ALTERNATENAME:_a=_b '):
+            self.assertEqual(self.verdict(lib, lib + w)[0], 'DIFFERENT', w)
+            self.assertEqual(self.verdict(lib + w, b'')[0], 'DIFFERENT', w)
+
+    def test_the_build_links_without_default_libraries(self):
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'reconstruction', 'build.bat')) as f:
+            links = [x for x in f if re.match(r'\s*link\s', x, re.I)]
+        self.assertTrue(links and all('/NODEFAULTLIB ' in x for x in links), links)
+
+
+HEAD = '''struct cBig { int a, b, c; };
+struct cPoint { cPoint() {} int x, y; };
+struct cUnknown { virtual int QueryInterface(int, void **) = 0; virtual int AddRef() = 0; virtual int Release() = 0; };
+'''
+FACE = '''class cThing : public cUnknown   // vtable 0x00A90000
+{
+public:
+	virtual void Start(int a) = 0;   // slot 3, 0x00401030
+	virtual void Stop(int a) = 0;   // +0x10
+	virtual cPoint Where() const = 0;
+	virtual void Fill(int color, const cBig *area) = 0;   // slot 7
+	virtual void Fill(int color) = 0;   // slot 6
+	virtual void Take(cBig big, bool all) = 0;   // slot 8; calls slot 9
+};
+'''
+
+
+class Slots(unittest.TestCase):
+    """declarations of virtual functions against the class tables and the bytes that the functions pop"""
+    H = 'reconstruction/include/cThing.h'
+
+    def scan(self, new, old=FACE):
+        pops, names = [8, 0, 0, 4, 4, 4, 4, 8, 16], 'QueryInterface AddRef Release Start Stop Where Fill Fill Take'.split()
+        prog = vslots.Program('no such folder')
+        prog.md, prog.tables = True, {0xA90000: (9, 'cThing', 0)}
+        prog.entry = {(0xA90000, i): 0x401000 + 16 * i for i in range(9)}
+        prog.names[0xA90000] = {i: (n, None) for i, n in enumerate(names)}
+        prog.pops = lambda va: pops[(va - 0x401000) // 16] if va else None
+        read = lambda t: lambda p: {self.H: HEAD + t}.get(p)
+        d = vslots.scan({self.H: (HEAD + old).encode()}, {self.H: (HEAD + new).encode()}, read(old), read(new), prog)
+        return [(k, w.split('(')[0].split()[-1]) for _, _, k, w in d['found']], d
+
+    def test_right(self):
+        found, d = self.scan(FACE, '')
+        self.assertEqual((found, d['slots'], d['compared']), ([], 6, 6))
+
+    def test_wrong(self):
+        lines = FACE.split('\n')
+        swap = lambda i, j: '\n'.join(lines[:i] + [lines[j], lines[i]] + lines[j + 1:])
+        self.assertIn(('slot', 'Start'), self.scan(swap(3, 4))[0])
+        self.assertIn(('address', 'Start'), self.scan(swap(3, 4))[0])
+        bare = lambda t: re.sub(r' *//(?! vtable).*', '', t)
+        self.assertEqual(self.scan(bare(swap(3, 4)))[0], [('name', 'Stop'), ('name', 'Start')])
+        self.assertEqual(self.scan(bare(swap(6, 7)))[0], [('ret', 'Fill')] * 2)
+        self.assertEqual(self.scan(FACE.replace('cBig big, bool all', 'cBig big'))[0], [('ret', 'Take')])
+        self.assertEqual(self.scan(FACE.replace('cPoint Where', 'const cPoint *Where'))[0], [('ret', '*Where')])
+
+    def test_what_was_there_before_is_counted_only(self):
+        wrong = FACE.replace('cBig big, bool all', 'cBig big')
+        found, d = self.scan(wrong.replace('int a) = 0;   // +0x10', 'int now) = 0;   // +0x10'), wrong)
+        self.assertEqual((found, d['before']), ([], 1))
+
+    def test_not_an_override(self):
+        found, d = self.scan(FACE + 'class cMine : public cThing { virtual void Start(); };\nclass cOther : public cNobody { virtual void Go(); };\n')
+        self.assertEqual(found, [('base', 'Start')])
+        self.assertIn('cOther: a base is not known', d['open'])
 
 
 class Undefined(unittest.TestCase):
