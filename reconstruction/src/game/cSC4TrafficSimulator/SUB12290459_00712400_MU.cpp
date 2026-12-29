@@ -13,7 +13,7 @@ typedef unsigned int uint32_t;
 typedef int int32_t;
 typedef __int64 int64_t;
 
-class cIGZOStream
+class cIGZOStream_00712400
 {
 public:
     virtual bool QueryInterface(uint32_t iid, void** out);
@@ -37,23 +37,23 @@ public:
     virtual bool GetError();
 };
 
-class cIGZSerializable
+class cIGZSerializable_00712400
 {
 public:
     virtual bool QueryInterface(uint32_t iid, void** out);
     virtual uint32_t AddRef();
     virtual uint32_t Release();
-    virtual bool Write(cIGZOStream& stream) const;   // 0x0c
+    virtual bool Write(cIGZOStream_00712400& stream) const;   // 0x0c
 };
-class cS3DVector3 { public: float x, y, z; };
+class cS3DVector3_00712400 { public: float x, y, z; };
 
-bool __cdecl SC4WriteGZSerializable(cIGZOStream& stream, const cIGZSerializable* object);
-cIGZOStream& __cdecl WriteBool(cIGZOStream& stream, bool value);
-cIGZOStream& __cdecl WriteRecordA(cIGZOStream& stream, const void* record);
-cIGZOStream& __cdecl WriteRecordB(cIGZOStream& stream, const void* record);
-cIGZOStream& __cdecl operator<<(cIGZOStream& stream, const cS3DVector3& v);
+bool __cdecl SC4WriteGZSerializable_00712400(cIGZOStream_00712400& stream, const cIGZSerializable_00712400* object);
+cIGZOStream_00712400& __cdecl WriteBool_00712400(cIGZOStream_00712400& stream, bool value);
+cIGZOStream_00712400& __cdecl WriteRecordA_00712400(cIGZOStream_00712400& stream, const void* record);
+cIGZOStream_00712400& __cdecl WriteRecordB_00712400(cIGZOStream_00712400& stream, const void* record);
+cIGZOStream_00712400& __cdecl operator<<(cIGZOStream_00712400& stream, const cS3DVector3_00712400& v);
 
-class cTrafficMapEntry
+class cTrafficMapEntry_00712400
 {
 public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -62,17 +62,17 @@ public:
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-    virtual bool Write(cIGZOStream& stream);
+    virtual bool Write(cIGZOStream_00712400& stream);
 };
 
-struct TileTrafficBlock
+struct TileTrafficBlock_00712400
 {
     uint16_t inbound[4][4];
     uint16_t total;
     uint16_t outbound[4][4];
 };
 
-struct ConnectionSlot
+struct ConnectionSlot_00712400
 {
     bool direction;
     bool lanes[4];
@@ -80,9 +80,9 @@ struct ConnectionSlot
     uint16_t to;
 };
 
-struct ConnectionRecord
+struct ConnectionRecord_00712400
 {
-    cIGZSerializable* occupant;
+    cIGZSerializable_00712400* occupant;
     float x;
     float y;
     float z;
@@ -92,13 +92,13 @@ struct ConnectionRecord
     uint8_t flags;
     float length;
     float capacity;
-    std::vector<ConnectionSlot> slots;
+    std::vector<ConnectionSlot_00712400> slots;
     uint8_t pad_0x28[4];
     float load;
     bool dirty;
 };
 
-struct StationInfo
+struct StationInfo_00712400
 {
     uint8_t type;
     uint8_t mode;
@@ -107,7 +107,7 @@ struct StationInfo
     uint16_t capacity;
 };
 
-struct RouteEntry
+struct RouteEntry_00712400
 {
     float weight;
     uint32_t trips;
@@ -116,7 +116,7 @@ struct RouteEntry
     float average;
 };
 
-struct RouteStep
+struct RouteStep_00712400
 {
     uint16_t id;
     float weight;
@@ -125,14 +125,14 @@ struct RouteStep
     float average;
 };
 
-struct TripStatistics
+struct TripStatistics_00712400
 {
-    RouteEntry routes[13];
-    RouteEntry total;
+    RouteEntry_00712400 routes[13];
+    RouteEntry_00712400 total;
     uint16_t counts[13];
     uint16_t countTotal;
     uint16_t countMax;
-    RouteStep steps[12];
+    RouteStep_00712400 steps[12];
     float averageTime;
     float averageLength;
     bool valid;
@@ -140,35 +140,35 @@ struct TripStatistics
     uint8_t level;
 };
 
-struct FerryLeg
+struct FerryLeg_00712400
 {
     uint16_t id;
     int16_t x;
     int16_t z;
     float time;
-    cS3DVector3 position;
+    cS3DVector3_00712400 position;
     uint16_t a;
     uint16_t b;
     uint16_t c;
     uint16_t d;
 };
 
-struct FerryDock
+struct FerryDock_00712400
 {
     int16_t x0;
     int16_t z0;
     int16_t x1;
     int16_t z1;
     float time;
-    cS3DVector3 start;
-    cS3DVector3 end;
+    cS3DVector3_00712400 start;
+    cS3DVector3_00712400 end;
     uint16_t a;
     uint16_t b;
     uint16_t c;
     uint16_t d;
 };
 
-struct FerryRoute
+struct FerryRoute_00712400
 {
     uint8_t startX;
     uint8_t startZ;
@@ -180,71 +180,71 @@ struct FerryRoute
     uint8_t type;
     uint8_t pad_0x9[3];
     uint16_t id;
-    std::list<FerryLeg> legs;
-    std::list<FerryDock> docks;
+    std::list<FerryLeg_00712400> legs;
+    std::list<FerryDock_00712400> docks;
     uint16_t startTerminal;
     uint16_t endTerminal;
     uint8_t inUse;
     uint8_t enabled;
 };
 
-class cSC4TrafficSimulatorBase
+class cSC4TrafficSimulatorBase_00712400
 {
 public:
     virtual void vfn_0x00();
     int32_t field_0x004;
 };
 // Offsets are those of the complete object; Write() is entered with "this" at the second base (+8).
-class cSC4TrafficSimulator : public cSC4TrafficSimulatorBase, public cIGZSerializable
+class cSC4TrafficSimulator_00712400 : public cSC4TrafficSimulatorBase_00712400, public cIGZSerializable_00712400
 {
 public:
-    virtual bool Write(cIGZOStream& stream) const;
+    virtual bool Write(cIGZOStream_00712400& stream) const;
 
 private:
     uint8_t pad_0x0c[0x30 - 0x0c];
-    cIGZSerializable* pathFinder; // +0x30
-    cIGZSerializable* trafficMap; // +0x34
-    cIGZSerializable* congestionMap; // +0x38
-    cIGZSerializable* tripLengthMap; // +0x3c
+    cIGZSerializable_00712400* pathFinder; // +0x30
+    cIGZSerializable_00712400* trafficMap; // +0x34
+    cIGZSerializable_00712400* congestionMap; // +0x38
+    cIGZSerializable_00712400* tripLengthMap; // +0x3c
     uint8_t pad_0x40[4];
-    cIGZSerializable* commuteMap; // +0x44
-    cIGZSerializable* freightMap; // +0x48
+    cIGZSerializable_00712400* commuteMap; // +0x44
+    cIGZSerializable_00712400* freightMap; // +0x48
     std::vector< std::vector<uint8_t> > grid; // +0x4c
     uint8_t pad_0x58[0xb8 - 0x58];
-    std::map<uint16_t, cTrafficMapEntry*> entries; // +0xb8
+    std::map<uint16_t, cTrafficMapEntry_00712400*> entries; // +0xb8
     uint8_t pad_0xc4[4];
-    std::hash_map<uint16_t, StationInfo> stations; // +0xc8
+    std::hash_map<uint16_t, StationInfo_00712400> stations; // +0xc8
     uint8_t pad_0xdc[0x104 - 0xdc];
-    std::list<FerryRoute> ferryRoutes; // +0x104
+    std::list<FerryRoute_00712400> ferryRoutes; // +0x104
     uint8_t pad_0x108[0x164 - 0x108];
-    std::vector<cIGZSerializable*> networks; // +0x164
-    cIGZSerializable* network1; // +0x170
-    cIGZSerializable* network2; // +0x174
-    std::hash_map<uint32_t, TileTrafficBlock> tileTraffic; // +0x178
+    std::vector<cIGZSerializable_00712400*> networks; // +0x164
+    cIGZSerializable_00712400* network1; // +0x170
+    cIGZSerializable_00712400* network2; // +0x174
+    std::hash_map<uint32_t, TileTrafficBlock_00712400> tileTraffic; // +0x178
     uint8_t pad_0x18c[0x1b0 - 0x18c];
     uint32_t modeCounts[4]; // +0x1b0
     uint32_t sumA[3]; // +0x1c0
     uint32_t sumB[3]; // +0x1cc
     uint32_t sumC[3]; // +0x1d8
-    TripStatistics tripStats; // +0x1e4
+    TripStatistics_00712400 tripStats; // +0x1e4
     float tripScale; // +0x420
     std::vector<uint32_t> histogramA; // +0x424
     std::vector<uint32_t> histogramB; // +0x430
     uint32_t histogramTotal; // +0x43c
-    TripStatistics freightStats; // +0x440
+    TripStatistics_00712400 freightStats; // +0x440
     uint8_t pad_0x67c[0x6ec - 0x67c];
     float freightScale; // +0x6ec
     uint32_t freightTrips; // +0x6f0
     float freightLength; // +0x6f4
     uint32_t freightCount; // +0x6f8
     uint8_t pad_0x6fc[4];
-    cIGZSerializable* transitMap1; // +0x700
-    cIGZSerializable* transitMap2; // +0x704
+    cIGZSerializable_00712400* transitMap1; // +0x700
+    cIGZSerializable_00712400* transitMap2; // +0x704
     uint32_t connectionVersion; // +0x708
-    std::hash_map<uint32_t, ConnectionRecord> connections; // +0x70c
+    std::hash_map<uint32_t, ConnectionRecord_00712400> connections; // +0x70c
     uint8_t pad_0x720[4];
-    cIGZSerializable* stationMap1; // +0x724
-    cIGZSerializable* stationMap2; // +0x728
+    cIGZSerializable_00712400* stationMap1; // +0x724
+    cIGZSerializable_00712400* stationMap2; // +0x728
     uint8_t pad_0x72c[0x740 - 0x72c];
     uint32_t strategyCounts[13]; // +0x740
     uint8_t pad_0x774[4];
@@ -312,70 +312,70 @@ private:
     uint32_t totals[10]; // +0x948
 };
 
-#define SC4_OFFSET_CHECK(T, m, o) typedef char check_##T##_##m[(offsetof(T, m) == (o)) ? 1 : -1]
-SC4_OFFSET_CHECK(ConnectionRecord, slots, 0x1c);
-SC4_OFFSET_CHECK(ConnectionRecord, dirty, 0x30);
-SC4_OFFSET_CHECK(StationInfo, capacity, 0x28);
-SC4_OFFSET_CHECK(TripStatistics, level, 0x238);
-SC4_OFFSET_CHECK(FerryRoute, legs, 0x10);
-SC4_OFFSET_CHECK(FerryRoute, inUse, 0x1c);
-SC4_OFFSET_CHECK(FerryDock, a, 0x24);
+#define SC4_OFFSET_CHECK_00712400(T, m, o) typedef char check_##T##_##m[(offsetof(T, m) == (o)) ? 1 : -1]
+SC4_OFFSET_CHECK_00712400(ConnectionRecord_00712400, slots, 0x1c);
+SC4_OFFSET_CHECK_00712400(ConnectionRecord_00712400, dirty, 0x30);
+SC4_OFFSET_CHECK_00712400(StationInfo_00712400, capacity, 0x28);
+SC4_OFFSET_CHECK_00712400(TripStatistics_00712400, level, 0x238);
+SC4_OFFSET_CHECK_00712400(FerryRoute_00712400, legs, 0x10);
+SC4_OFFSET_CHECK_00712400(FerryRoute_00712400, inUse, 0x1c);
+SC4_OFFSET_CHECK_00712400(FerryDock_00712400, a, 0x24);
 
 // The simple types go to the stream through inline operators, as the larger ones do through functions.
-inline cIGZOStream& operator<<(cIGZOStream& stream, uint8_t value)
+inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, uint8_t value)
 {
     stream.SetUint8(value);
     return stream;
 }
-inline cIGZOStream& operator<<(cIGZOStream& stream, uint16_t value)
+inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, uint16_t value)
 {
     stream.SetUint16(value);
     return stream;
 }
-inline cIGZOStream& operator<<(cIGZOStream& stream, int16_t value)
+inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, int16_t value)
 {
     stream.SetSint16(value);
     return stream;
 }
-inline cIGZOStream& operator<<(cIGZOStream& stream, uint32_t value)
+inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, uint32_t value)
 {
     stream.SetUint32(value);
     return stream;
 }
-inline cIGZOStream& operator<<(cIGZOStream& stream, int32_t value)
+inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, int32_t value)
 {
     stream.SetSint32(value);
     return stream;
 }
-inline cIGZOStream& operator<<(cIGZOStream& stream, float value)
+inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, float value)
 {
     stream.SetFloat32(value);
     return stream;
 }
-inline cIGZOStream& operator<<(cIGZOStream& stream, double value)
+inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, double value)
 {
     stream.SetFloat64(value);
     return stream;
 }
-inline cIGZOStream& operator<<(cIGZOStream& stream, int64_t value)
+inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, int64_t value)
 {
     stream.SetSint64(value);
     return stream;
 }
 #pragma code_seg(".text$00712400")
-bool cSC4TrafficSimulator::Write(cIGZOStream& stream) const
+bool cSC4TrafficSimulator_00712400::Write(cIGZOStream_00712400& stream) const
 {
     stream << static_cast<uint16_t>(0x29);
     stream << static_cast<int32_t>(0xd);
     stream << static_cast<int32_t>(1);
     stream << static_cast<int32_t>(0xd);
     stream << static_cast<int32_t>(9);
-    SC4WriteGZSerializable(stream, pathFinder);
-    SC4WriteGZSerializable(stream, trafficMap);
-    SC4WriteGZSerializable(stream, congestionMap);
-    SC4WriteGZSerializable(stream, tripLengthMap);
-    SC4WriteGZSerializable(stream, commuteMap);
-    SC4WriteGZSerializable(stream, freightMap);
+    SC4WriteGZSerializable_00712400(stream, pathFinder);
+    SC4WriteGZSerializable_00712400(stream, trafficMap);
+    SC4WriteGZSerializable_00712400(stream, congestionMap);
+    SC4WriteGZSerializable_00712400(stream, tripLengthMap);
+    SC4WriteGZSerializable_00712400(stream, commuteMap);
+    SC4WriteGZSerializable_00712400(stream, freightMap);
 
     uint32_t rows = grid.size();
     uint32_t cols = grid[0].size();
@@ -393,16 +393,16 @@ bool cSC4TrafficSimulator::Write(cIGZOStream& stream) const
     stream << networkCount;
     for (uint32_t n = 0; n < networkCount; n++)
     {
-        SC4WriteGZSerializable(stream, networks[n]);
+        SC4WriteGZSerializable_00712400(stream, networks[n]);
     }
-    SC4WriteGZSerializable(stream, network1);
-    SC4WriteGZSerializable(stream, network2);
+    SC4WriteGZSerializable_00712400(stream, network1);
+    SC4WriteGZSerializable_00712400(stream, network2);
 
     stream << tileTraffic.size();
-    for (std::hash_map<uint32_t, TileTrafficBlock>::const_iterator it = tileTraffic.begin(); it != tileTraffic.end(); ++it)
+    for (std::hash_map<uint32_t, TileTrafficBlock_00712400>::const_iterator it = tileTraffic.begin(); it != tileTraffic.end(); ++it)
     {
         stream << (*it).first;
-        const TileTrafficBlock& block = (*it).second;
+        const TileTrafficBlock_00712400& block = (*it).second;
         int a, b;
         for (a = 0; a < 4; a++)
             for (b = 0; b < 4; b++)
@@ -420,19 +420,19 @@ bool cSC4TrafficSimulator::Write(cIGZOStream& stream) const
         stream << sumC[k];
     }
 
-    SC4WriteGZSerializable(stream, transitMap1);
-    SC4WriteGZSerializable(stream, transitMap2);
+    SC4WriteGZSerializable_00712400(stream, transitMap1);
+    SC4WriteGZSerializable_00712400(stream, transitMap2);
     stream << connectionVersion;
     stream << connections.size();
-    for (std::hash_map<uint32_t, ConnectionRecord>::const_iterator ci = connections.begin(); ci != connections.end(); ++ci)
+    for (std::hash_map<uint32_t, ConnectionRecord_00712400>::const_iterator ci = connections.begin(); ci != connections.end(); ++ci)
     {
         stream << (*ci).first;
-        const ConnectionRecord& rec = (*ci).second;
-        SC4WriteGZSerializable(stream, rec.occupant);
+        const ConnectionRecord_00712400& rec = (*ci).second;
+        SC4WriteGZSerializable_00712400(stream, rec.occupant);
         stream << rec.x;
         stream << rec.y;
         stream << rec.z;
-        WriteBool(stream, rec.active);
+        WriteBool_00712400(stream, rec.active);
         stream << rec.kind;
         stream << rec.flags;
         stream << rec.length;
@@ -441,19 +441,19 @@ bool cSC4TrafficSimulator::Write(cIGZOStream& stream) const
         stream << slotCount;
         for (uint32_t s = 0; s < slotCount; s++)
         {
-            const ConnectionSlot& slot = rec.slots[s];
-            WriteBool(stream, slot.direction);
+            const ConnectionSlot_00712400& slot = rec.slots[s];
+            WriteBool_00712400(stream, slot.direction);
             for (int lane = 0; lane < 4; lane++)
-                WriteBool(stream, slot.lanes[lane]);
+                WriteBool_00712400(stream, slot.lanes[lane]);
             stream << slot.from;
             stream << slot.to;
         }
         stream << rec.load;
-        WriteBool(stream, rec.dirty);
+        WriteBool_00712400(stream, rec.dirty);
     }
 
-    SC4WriteGZSerializable(stream, stationMap1);
-    SC4WriteGZSerializable(stream, stationMap2);
+    SC4WriteGZSerializable_00712400(stream, stationMap1);
+    SC4WriteGZSerializable_00712400(stream, stationMap2);
     stream << lastIncome;
     stream << incomeA;
     stream << incomeB;
@@ -492,20 +492,20 @@ bool cSC4TrafficSimulator::Write(cIGZOStream& stream) const
         stream << *ab;
 
     stream << accidentFlags;
-    WriteRecordA(stream, rectangle);
-    WriteBool(stream, haveRectangle);
+    WriteRecordA_00712400(stream, rectangle);
+    WriteBool_00712400(stream, haveRectangle);
     stream << rectX0;
     stream << rectZ0;
     stream << rectX1;
     stream << rectZ1;
-    WriteBool(stream, recordValid);
+    WriteBool_00712400(stream, recordValid);
     stream << recordA;
     stream << recordB;
     stream << originX;
     stream << originZ;
-    WriteRecordB(stream, record);
-    WriteBool(stream, pendingDirty);
-    WriteBool(stream, pendingActive);
+    WriteRecordB_00712400(stream, record);
+    WriteBool_00712400(stream, pendingDirty);
+    WriteBool_00712400(stream, pendingActive);
     stream << pendingScale;
     stream << cellX;
     stream << cellZ;
@@ -546,7 +546,7 @@ bool cSC4TrafficSimulator::Write(cIGZOStream& stream) const
 
     for (int t = 0; t < 2; t++)
     {
-        const TripStatistics& st = !t ? tripStats : freightStats;
+        const TripStatistics_00712400& st = !t ? tripStats : freightStats;
         int r;
         for (r = 0; r < 13; r++)
         {
@@ -568,7 +568,7 @@ bool cSC4TrafficSimulator::Write(cIGZOStream& stream) const
         stream << static_cast<int32_t>(12);
         for (r = 0; r < 12; r++)
         {
-            const RouteStep& step = st.steps[r];
+            const RouteStep_00712400& step = st.steps[r];
             stream << step.id;
             stream << step.weight;
             stream << step.minimum;
@@ -577,16 +577,16 @@ bool cSC4TrafficSimulator::Write(cIGZOStream& stream) const
         }
         stream << st.averageTime;
         stream << st.averageLength;
-        WriteBool(stream, st.valid);
+        WriteBool_00712400(stream, st.valid);
         stream << st.score;
         stream << st.level;
     }
 
     stream << stations.size();
-    for (std::hash_map<uint16_t, StationInfo>::const_iterator si = stations.begin(); si != stations.end(); ++si)
+    for (std::hash_map<uint16_t, StationInfo_00712400>::const_iterator si = stations.begin(); si != stations.end(); ++si)
     {
         stream << (*si).first;
-        const StationInfo& info = (*si).second;
+        const StationInfo_00712400& info = (*si).second;
         stream << info.type;
         stream << info.mode;
         stream << info.count;
@@ -608,8 +608,8 @@ bool cSC4TrafficSimulator::Write(cIGZOStream& stream) const
         stream << modeCounts[m];
 
     stream << entries.size();
-    std::map<uint16_t, cTrafficMapEntry*>::const_iterator entriesEnd = entries.end();
-    for (std::map<uint16_t, cTrafficMapEntry*>::const_iterator ei = entries.begin(); ei != entriesEnd; ++ei)
+    std::map<uint16_t, cTrafficMapEntry_00712400*>::const_iterator entriesEnd = entries.end();
+    for (std::map<uint16_t, cTrafficMapEntry_00712400*>::const_iterator ei = entries.begin(); ei != entriesEnd; ++ei)
     {
         stream << (*ei).first;
         (*ei).second->Write(stream);
@@ -623,10 +623,10 @@ bool cSC4TrafficSimulator::Write(cIGZOStream& stream) const
     stream << histogramTotal;
 
     stream << ferryRoutes.size();
-    std::list<FerryRoute>::const_iterator routesEnd = ferryRoutes.end();
-    for (std::list<FerryRoute>::const_iterator fr = ferryRoutes.begin(); fr != routesEnd; ++fr)
+    std::list<FerryRoute_00712400>::const_iterator routesEnd = ferryRoutes.end();
+    for (std::list<FerryRoute_00712400>::const_iterator fr = ferryRoutes.begin(); fr != routesEnd; ++fr)
     {
-        const FerryRoute& route = *fr;
+        const FerryRoute_00712400& route = *fr;
         stream << route.startX;
         stream << route.startZ;
         stream << route.endX;
@@ -640,8 +640,8 @@ bool cSC4TrafficSimulator::Write(cIGZOStream& stream) const
         stream << route.inUse;
         stream << route.enabled;
         stream << route.legs.size();
-        std::list<FerryLeg>::const_iterator legsEnd = route.legs.end();
-        for (std::list<FerryLeg>::const_iterator leg = route.legs.begin(); leg != legsEnd; ++leg)
+        std::list<FerryLeg_00712400>::const_iterator legsEnd = route.legs.end();
+        for (std::list<FerryLeg_00712400>::const_iterator leg = route.legs.begin(); leg != legsEnd; ++leg)
         {
             stream << (*leg).time;
             stream << (*leg).x;
@@ -654,8 +654,8 @@ bool cSC4TrafficSimulator::Write(cIGZOStream& stream) const
             stream << (*leg).d;
         }
         stream << route.docks.size();
-        std::list<FerryDock>::const_iterator docksEnd = route.docks.end();
-        for (std::list<FerryDock>::const_iterator dock = route.docks.begin(); dock != docksEnd; ++dock)
+        std::list<FerryDock_00712400>::const_iterator docksEnd = route.docks.end();
+        for (std::list<FerryDock_00712400>::const_iterator dock = route.docks.begin(); dock != docksEnd; ++dock)
         {
             stream << (*dock).time;
             stream << (*dock).x0;

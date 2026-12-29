@@ -155,7 +155,7 @@ public:
 
 typedef bool (*EnumChildrenCallback)(cIGZWin *parent, uint32_t id, void *object, void *context);
 typedef bool (*SortChildrenCallback)(cIGZWin *a, cIGZWin *b, void *context);
-bool InvalidateChildCallback(cIGZWin *parent, uint32_t id, void *object, void *context);   // 0x0099B9AC
+bool InvalidateChildCallback_0099E62D(cIGZWin *parent, uint32_t id, void *object, void *context);   // 0x0099B9AC
 typedef bool (*EnumParamsCallback)(cIGZWin *win, uint32_t key, cIGZVariant *value, void *context);
 
 // the children, with a count of walks in progress: a list replaced while it
@@ -169,9 +169,6 @@ struct cGZWinChildList
 	int32_t lockCount;
 };
 
-//@DEF_BEGIN
-#pragma code_seg()
-//@DEF_END
 
 class cIGZWinMessageFilter : public cIGZUnknown
 {
@@ -796,158 +793,14 @@ protected:
 	uint32_t fillColor;                       // +0xD4
 };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #pragma code_seg()
 
 
 // a filter reference taken by copy (the out-of-line copy constructor AddRefs)
-struct cGZWinFilterRef
+struct cGZWinFilterRef_0099E62D
 {
-	cGZWinFilterRef(const cRZAutoRefCount<cIGZWinMessageFilter> &other);   // 0x00966956
-	~cGZWinFilterRef()
+	cGZWinFilterRef_0099E62D(const cRZAutoRefCount<cIGZWinMessageFilter> &other);   // 0x00966956
+	~cGZWinFilterRef_0099E62D()
 	{
 		if (p)
 			p->Release();
@@ -985,7 +838,7 @@ bool cGZWin::PlotComposite()
 	{
 		for (FilterList::iterator pending = pendingFilters.begin(); pending != pendingFilters.end(); ++pending)
 		{
-			cGZWinFilterRef ref(*pending);
+			cGZWinFilterRef_0099E62D ref(*pending);
 			FilterList::iterator found = std::find(filters.begin(), filters.end(), ref.p);
 			if (pending != filters.end())
 				filters.erase(found);
@@ -1093,7 +946,7 @@ bool cGZWin::PlotComposite()
 		UnlockChildren(list);
 	}
 	else
-		EnumChildren(0x22BA0121, InvalidateChildCallback, winMgr);
+		EnumChildren(0x22BA0121, InvalidateChildCallback_0099E62D, winMgr);
 	return true;
 }
 #pragma code_seg()

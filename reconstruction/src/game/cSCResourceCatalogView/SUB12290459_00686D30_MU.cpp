@@ -171,7 +171,7 @@ protected:
 private:
 	char pad_0x08[0xD8 - 0x08];
 };
-class cIGZWinText
+class cIGZWinText_00686D30
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // +0x00
@@ -186,7 +186,7 @@ public:
 	virtual void vfn_0x44();
 	virtual void vfn_0x48(uint32_t value);   // +0x48
 };
-class cIGZWinBtn
+class cIGZWinBtn_00686D30
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // +0x00
@@ -195,7 +195,7 @@ public:
 	virtual cIGZWin *AsIGZWin();   // +0x0C
 };
 // The list of resources (class 0x59B).
-class cIGZWinItemList
+class cIGZWinItemList_00686D30
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // +0x00
@@ -215,7 +215,7 @@ public:
 	virtual void Select(int32_t index, bool notify);   // +0x70
 };
 // Shows the resources of one type.
-class cISCResourceView
+class cISCResourceView_00686D30
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // +0x00
@@ -234,14 +234,14 @@ public:
 cIGZCOM *GZCOM();                                   // 0x0090DDF1
 // Creates an object of a registered class; the caller owns the reference.
 // codegen-only: the helper is inferred, and its two returns set the operand order of addresses further down (one plain return does not)
-template <class T> inline bool CreateObject(uint32_t clsid, uint32_t iid, T *&object)
+template <class T> inline bool CreateObject_00686D30(uint32_t clsid, uint32_t iid, T *&object)
 {
 	if (GZCOM()->GetClassObject(clsid, iid, reinterpret_cast<void **>(&object)))
 		return true;
 	return false;
 }
 
-class cIGZWinGridBase
+class cIGZWinGridBase_00686D30
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // +0x00
@@ -271,10 +271,10 @@ public:
 	virtual bool SetColumnWidth(int32_t first, int32_t count, int32_t width);   // +0x104
 	virtual bool SetRowHeight(int32_t height);   // +0x108
 };
-class cGZWinGrid : public cIGZWinGridBase
+class cGZWinGrid_00686D30 : public cIGZWinGridBase_00686D30
 {
 public:
-	cGZWinGrid(uint32_t style);                     // 0x009ABC95
+	cGZWinGrid_00686D30(uint32_t style);                     // 0x009ABC95
 private:
 	char pad_0x04[0x2E8 - 0x04];
 };
@@ -284,27 +284,27 @@ struct cGZPersistResourceKey
 	uint32_t type, group, instance;
 	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
 };
-struct cSCResourceType                              // 0x20 bytes
+struct cSCResourceType_00686D30                              // 0x20 bytes
 {
 	uint32_t type;
 	uint32_t group;
 	cRZString name;                                 // +0x08
-	cISCResourceView *view;                         // +0x1C
+	cISCResourceView_00686D30 *view;                         // +0x1C
 };
 
-class cISCResourceCatalog
+class cISCResourceCatalog_00686D30
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // +0x00
 };
 // Init() overrides the slot of the window base, so `this` arrives at +4.
-class cSCResourceCatalogView : public cISCResourceCatalog, public cGZWin
+class cSCResourceCatalogView_00686D30 : public cISCResourceCatalog_00686D30, public cGZWin
 {
 public:
 	virtual bool Init();
 private:
-	void CreateButton(cIGZWinBtn **button, uint32_t id, uint32_t group, uint32_t instance, const cRZString &caption);   // 0x006859B0
-	void CreateLabel(cIGZWinText **label, const cRZString &text, uint32_t color);   // 0x006856C0
+	void CreateButton(cIGZWinBtn_00686D30 **button, uint32_t id, uint32_t group, uint32_t instance, const cRZString &caption);   // 0x006859B0
+	void CreateLabel(cIGZWinText_00686D30 **label, const cRZString &text, uint32_t color);   // 0x006856C0
 	void RegisterResourceTypes();                                                   // 0x00686B90
 	void UpdateKeyList(const cGZPersistResourceKey &selected);                      // 0x00685AE0
 
@@ -315,13 +315,13 @@ private:
 	std::map<unsigned long, unsigned long> mListedTypes;   // +0xE8, list row -> index into mResourceTypes
 	uint32_t mSelectedType;                         // +0xF4
 	char pad_0xf8[8];
-	std::vector<cSCResourceType> mResourceTypes;    // +0x100
+	std::vector<cSCResourceType_00686D30> mResourceTypes;    // +0x100
 	char pad_0x10c[4];
-	cGZWinGrid *mGrid;                              // +0x110
+	cGZWinGrid_00686D30 *mGrid;                              // +0x110
 };
 
 #pragma code_seg(".text$00686D30")
-bool cSCResourceCatalogView::Init()
+bool cSCResourceCatalogView_00686D30::Init()
 {
 	const uint32_t textColor = MakeColor(0, 0, 0);
 	const uint32_t selectionColor = MakeColor(0, 0, 0x80);
@@ -336,8 +336,8 @@ bool cSCResourceCatalogView::Init()
 		SetFlag(0x10000, true);
 		cGZWin::Init();
 		{
-			cIGZWinText *title = 0;
-			if (CreateObject(0xc2afa76e, 0xc2afa76f, title))
+			cIGZWinText_00686D30 *title = 0;
+			if (CreateObject_00686D30(0xc2afa76e, 0xc2afa76f, title))
 			{
 				cIGZWin *win = title->AsIGZWin();
 				win->SetArea(0, 0, GetW(), GetH());
@@ -353,7 +353,7 @@ bool cSCResourceCatalogView::Init()
 		int32_t x = GetW();
 		int32_t y = GetH();
 		{
-			cIGZWinBtn *button;
+			cIGZWinBtn_00686D30 *button;
 			cIGZWin *win;
 			if (mIsDialog)
 			{
@@ -390,7 +390,7 @@ bool cSCResourceCatalogView::Init()
 			}
 		}
 		int32_t bottom = y - 5;
-		cIGZWinText *label;
+		cIGZWinText_00686D30 *label;
 		CreateLabel(&label, cRZString("Resource Type:"), textColor);
 		ChildAdd(label->AsIGZWin());
 		label->AsIGZWin()->GZWinMoveTo(5, 5);
@@ -400,8 +400,8 @@ bool cSCResourceCatalogView::Init()
 		mSelectedType = 0;
 		RegisterResourceTypes();
 		{
-			cIGZWinItemList *list = 0;
-			if (CreateObject(0x59b, 0x412ce496, list))
+			cIGZWinItemList_00686D30 *list = 0;
+			if (CreateObject_00686D30(0x59b, 0x412ce496, list))
 			{
 				cIGZWin *win = list->AsIGZWin();
 				win->SetID(0x4c9303e);
@@ -418,7 +418,7 @@ bool cSCResourceCatalogView::Init()
 						|| (mTypeFilter == mResourceTypes[i].type && mGroupFilter == mResourceTypes[i].group)
 						|| (mTypeFilter == 0 && mGroupFilter == 0))
 					{
-						cISCResourceView *view = mResourceTypes[i].view;
+						cISCResourceView_00686D30 *view = mResourceTypes[i].view;
 						view->vfn_0x18(field_0xDC);
 						view->AsIGZWin()->SetArea(0, 0, viewWidth, viewHeight);
 						view->AsIGZWin()->GZWinMoveTo(viewLeft, 5);
@@ -448,7 +448,7 @@ bool cSCResourceCatalogView::Init()
 		label = 0;
 		if (!mGrid)
 		{
-			mGrid = new cGZWinGrid(0x19bff);
+			mGrid = new cGZWinGrid_00686D30(0x19bff);
 			mGrid->AddRef();
 			mGrid->SetSize(1, 1, false);
 			mGrid->SetRowHeight(0xf);

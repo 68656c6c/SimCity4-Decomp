@@ -1,3 +1,6 @@
+/INCLUDE:??_C@_0CD@GOPJEBHD@TRACK?5ERROR?3?5kTrackCmdSub?5lDestR@
+/INCLUDE:??_C@_0CD@HCGOMABP@TRACK?5ERROR?3?5kTrackCmdMul?5lDestR@
+/INCLUDE:??_C@_0CD@HOIACOHN@?$HM?5?5?5?$CL?5transient?5effect?0?5f?$CI?$CFd?$CJ?3?5?$CF@
 /INCLUDE:??_C@_0CD@KPLPGJON@kBackingStoreMaxZoomBuildingsPro@
 /INCLUDE:??_C@_0CD@LALAPGMF@TRACK?5ERROR?3?5kTrackCmdDiv?5lDestR@
 /INCLUDE:??_C@_0CD@MBOJDPIG@TRACK?5ERROR?3?5kTrackCmdXor?5lDestR@
@@ -415,6 +418,7 @@
 /INCLUDE:??_C@_0L@KEPOFJDA@Add?1Update?$AA@
 /INCLUDE:??_C@_0L@KFAOFODH@Population?$AA@
 /INCLUDE:??_C@_0L@KIKHMMBE@MySims?4dat?$AA@
+/INCLUDE:??_C@_0L@KJCMBGGH@Instances?3?$AA@
 /INCLUDE:??_C@_0L@KJFOPCOE@Set?9Cookie?$AA@
 /INCLUDE:??_C@_0L@KJGBOFMC@HTTP?9EQUIV?$AA@
 /INCLUDE:??_C@_0L@KKLFLEPJ@vietnamese?$AA@
@@ -1080,6 +1084,7 @@
 /INCLUDE:??_C@_0P@HCDOMLCO@ET?3?5Post?9solve?$AA@
 /INCLUDE:??_C@_0P@HDAGMFOA@combodowncolor?$AA@
 /INCLUDE:??_C@_0P@HEDNJGJP@evade_distance?$AA@
+/INCLUDE:??_C@_0P@HHHDJFIL@Resource?5Type?3?$AA@
 /INCLUDE:??_C@_0P@HIHHGDKO@?1isFixedPitch?5?$AA@
 /INCLUDE:??_C@_0P@HILEJHGE@glFogCoordfEXT?$AA@
 /INCLUDE:??_C@_0P@HJCNBNOJ@ScrollLeftStop?$AA@
@@ -1968,4 +1973,3 @@
 /INCLUDE:?Insert@cSC4LuaHost@@WDI@AEXH@Z
 /INCLUDE:?InsertCell@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAX0@Z
 /INCLUDE:?InsertCell@?$cRZSparseMatrix@UCellFormat40@@@@QAE_NHHPAUCellFormat40@@0@Z
-/INCLUDE:?InsertU@?$f151IU2@V?$_Rb_tree@Uf151PP@@U1@U?$_Identity@Uf151PP@@@_STL@@U?$less@Uf151PP@@@3@V?$allocator@Uf151PP@@@3@@_STL@@U?$_Identity@Uf151PP@@@2@@@QAE?AU?$pair@U?$_Rb_tree_iterator@Uf151PP@@U?$_Nonconst_traits@Uf151PP@@@_STL@@@_STL@@_N@_STL@@ABUf151PP@@@Z

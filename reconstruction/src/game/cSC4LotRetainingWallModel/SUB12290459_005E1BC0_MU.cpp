@@ -4,95 +4,95 @@
 #include <vector>
 #include "gzcom.h"
 
-extern float DAT_00b230b0;                           // start value of the vectors
+extern float DAT_00b230b0_005E1BC0;                           // start value of the vectors
 
-struct cS3DVector3
+struct cS3DVector3_005E1BC0
 {
 	float x, y, z;
 	float &operator[](int i) { return (&x)[i]; }
 	const float &operator[](int i) const { return (&x)[i]; }
-	cS3DVector3() : x(DAT_00b230b0), y(DAT_00b230b0), z(DAT_00b230b0) {}
-	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
+	cS3DVector3_005E1BC0() : x(DAT_00b230b0_005E1BC0), y(DAT_00b230b0_005E1BC0), z(DAT_00b230b0_005E1BC0) {}
+	cS3DVector3_005E1BC0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+	cS3DVector3_005E1BC0 &operator=(const cS3DVector3_005E1BC0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
+	cS3DVector3_005E1BC0(const cS3DVector3_005E1BC0 &o) : x(o.x), y(o.y), z(o.z) {}
 	void Negate() { x = -x; y = -y; z = -z; }
-	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
+	cS3DVector3_005E1BC0 &operator+=(const cS3DVector3_005E1BC0 &o) { x += o.x; y += o.y; z += o.z; return *this; }
 };
 // widen one bound so that it includes a value
-inline void RaiseTo(float &limit, const float &value) { if (limit < value) limit = value; }
-inline void LowerTo(float &limit, const float &value) { if (limit > value) limit = value; }
-struct tBounds
+inline void RaiseTo_005E1BC0(float &limit, const float &value) { if (limit < value) limit = value; }
+inline void LowerTo_005E1BC0(float &limit, const float &value) { if (limit > value) limit = value; }
+struct tBounds_005E1BC0
 {
-	cS3DVector3 min, max;
-	tBounds &operator=(const tBounds &other) { max = other.max; min = other.min; return *this; }
-	bool Differs(const tBounds &other) const;        // 0x005E1400
+	cS3DVector3_005E1BC0 min, max;
+	tBounds_005E1BC0 &operator=(const tBounds_005E1BC0 &other) { max = other.max; min = other.min; return *this; }
+	bool Differs(const tBounds_005E1BC0 &other) const;        // 0x005E1400
 	// adds the cell that starts at x or z along the wall
 	// codegen-only: __forceinline, with plain inline cl leaves three calls, the binary has none
 	__forceinline void ExtendAlong(bool alongX, float x, float z)
 	{
 		if (alongX)
 		{
-			LowerTo(min[0], x);
-			RaiseTo(max[0], x + 16.0f);
+			LowerTo_005E1BC0(min[0], x);
+			RaiseTo_005E1BC0(max[0], x + 16.0f);
 		}
 		else
 		{
-			LowerTo(min[2], z);
-			RaiseTo(max[2], z + 16.0f);
+			LowerTo_005E1BC0(min[2], z);
+			RaiseTo_005E1BC0(max[2], z + 16.0f);
 		}
 	}
 };
-struct tWallVertex                                   // 0x18 bytes
+struct tWallVertex_005E1BC0                                   // 0x18 bytes
 {
-	cS3DVector3 position;
+	cS3DVector3_005E1BC0 position;
 	uint8_t blue, green, red, alpha;                 // +0x0c
 	float u, v;                                      // +0x10
-	tWallVertex() : position(0.0f, 0.0f, 0.0f), blue(0), green(0), red(0), alpha(0), u(0.0f), v(0.0f) {}
+	tWallVertex_005E1BC0() : position(0.0f, 0.0f, 0.0f), blue(0), green(0), red(0), alpha(0), u(0.0f), v(0.0f) {}
 };
 #define SLOTS4(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
-class cISC4Lot
+class cISC4Lot_005E1BC0
 {
 public:
 	SLOTS4(0) SLOTS4(1) SLOTS4(2) SLOTS4(3)
 	virtual float GetAltitude();                   // +0x40
 };
-class cISC4LotManager
+class cISC4LotManager_005E1BC0
 {
 public:
 	SLOTS4(0)
 	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4Lot *GetLot(int x, int z, int);     // +0x18
+	virtual cISC4Lot_005E1BC0 *GetLot(int x, int z, int);     // +0x18
 };
-class cISTETerrain
+class cISTETerrain_005E1BC0
 {
 public:
 	SLOTS4(0) SLOTS4(1) SLOTS4(2)
 	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual float GetAltitudeAtVertex(int x, int z);  // +0x38
 };
-class cISC4LightingManager
+class cISC4LightingManager_005E1BC0
 {
 public:
 	SLOTS4(0) SLOTS4(1) SLOTS4(2) SLOTS4(3)
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void GetColor(const cS3DVector3 &position, const cS3DVector3 &normal, uint8_t &red, uint8_t &green, uint8_t &blue);   // +0x4c
+	virtual void GetColor(const cS3DVector3_005E1BC0 &position, const cS3DVector3_005E1BC0 &normal, uint8_t &red, uint8_t &green, uint8_t &blue);   // +0x4c
 };
-extern cISC4LotManager *DAT_00b43d08;
-extern cISTETerrain *DAT_00b43cf4;
-extern cISC4LightingManager *DAT_00b43ddc;
-void GetSideDirection(cS3DVector3 &direction, int side);   // 0x007F6D10
+extern cISC4LotManager_005E1BC0 *DAT_00b43d08_005E1BC0;
+extern cISTETerrain_005E1BC0 *DAT_00b43cf4_005E1BC0;
+extern cISC4LightingManager_005E1BC0 *DAT_00b43ddc_005E1BC0;
+void GetSideDirection_005E1BC0(cS3DVector3_005E1BC0 &direction, int side);   // 0x007F6D10
 
-class cSC4LotRetainingWallModel
+class cSC4LotRetainingWallModel_005E1BC0
 {
 public:
-	bool SetupVertices(bool updateShape, bool updateLight, bool *visible, cISC4LotManager *lots, cISTETerrain *terrain,
-	            cISC4LightingManager *lighting);
+	bool SetupVertices(bool updateShape, bool updateLight, bool *visible, cISC4LotManager_005E1BC0 *lots, cISTETerrain_005E1BC0 *terrain,
+	            cISC4LightingManager_005E1BC0 *lighting);
 private:
-	bool SegmentIsAdjacentToFlatLot(int x, int z, cISC4LotManager *lots, cISTETerrain *terrain);   // 0x005E1240
+	bool SegmentIsAdjacentToFlatLot(int x, int z, cISC4LotManager_005E1BC0 *lots, cISTETerrain_005E1BC0 *terrain);   // 0x005E1240
 
 	char pad_0x00[0x34];                             // TODO(layout): the two bases of the class
-	tBounds mBounds;                                 // +0x34
-	tBounds mWorldBounds;                            // +0x4c
+	tBounds_005E1BC0 mBounds;                                 // +0x34
+	tBounds_005E1BC0 mWorldBounds;                            // +0x4c
 	uint8_t mAlpha, mPreviousAlpha;                  // +0x64
 	uint8_t mWallCount;                              // +0x66
 	int mLeft, mTop, mRight, mBottom;                // +0x68
@@ -100,19 +100,19 @@ private:
 	float mCellSize;                                 // +0x7c
 	float mInverseCellSize;                          // +0x80
 	char pad_0x84[0x9c - 0x84];
-	std::vector<tWallVertex> mVertices;              // +0x9c
+	std::vector<tWallVertex_005E1BC0> mVertices;              // +0x9c
 };
 
 #pragma code_seg(".text$005E1BC0")
-bool cSC4LotRetainingWallModel::SetupVertices(bool updateShape, bool updateLight, bool *visible, cISC4LotManager *lots,
-                                       cISTETerrain *terrain, cISC4LightingManager *lighting)
+bool cSC4LotRetainingWallModel_005E1BC0::SetupVertices(bool updateShape, bool updateLight, bool *visible, cISC4LotManager_005E1BC0 *lots,
+                                       cISTETerrain_005E1BC0 *terrain, cISC4LightingManager_005E1BC0 *lighting)
 {
 	bool changed = false;
 	if (updateShape)
 	{
 		mWallCount = 0;
 		if (!lots)
-			lots = DAT_00b43d08;
+			lots = DAT_00b43d08_005E1BC0;
 		int lotX = mLeft;
 		int lotZ = mTop;
 		switch (mSide)
@@ -124,11 +124,11 @@ bool cSC4LotRetainingWallModel::SetupVertices(bool updateShape, bool updateLight
 			lotZ--;
 			break;
 		}
-		cISC4Lot *lot = lots->GetLot(lotX, lotZ, 0);
+		cISC4Lot_005E1BC0 *lot = lots->GetLot(lotX, lotZ, 0);
 		if (lot)
 		{
 			if (!terrain)
-				terrain = DAT_00b43cf4;
+				terrain = DAT_00b43cf4_005E1BC0;
 			float base = lot->GetAltitude();
 			unsigned int count = 0;
 			bool alongX = mSide == 0 || mSide == 2;
@@ -138,7 +138,7 @@ bool cSC4LotRetainingWallModel::SetupVertices(bool updateShape, bool updateLight
 			int start = alongX ? mLeft : mTop;
 			int end = alongX ? mRight : mBottom;
 			int line = alongX ? mTop : mLeft;
-			tBounds bounds;
+			tBounds_005E1BC0 bounds;
 			bounds.min[1] = base;
 			bounds.max[1] = base;
 			if (alongX)
@@ -204,8 +204,8 @@ bool cSC4LotRetainingWallModel::SetupVertices(bool updateShape, bool updateLight
 							mVertices[count + 2].u = (alongX ? mVertices[count + 2].position[0] : mVertices[count + 2].position[2]) * mInverseCellSize;
 							mVertices[count + 2].v = mVertices[count + 2].position[1] * mInverseCellSize;
 							count += 3;
-							RaiseTo(bounds.max[1], first);
-							RaiseTo(bounds.max[1], next);
+							RaiseTo_005E1BC0(bounds.max[1], first);
+							RaiseTo_005E1BC0(bounds.max[1], next);
 							bounds.ExtendAlong(alongX, x, z);
 						}
 						else
@@ -229,8 +229,8 @@ bool cSC4LotRetainingWallModel::SetupVertices(bool updateShape, bool updateLight
 							mVertices[count + 2].u = (alongX ? mVertices[count + 2].position[0] : mVertices[count + 2].position[2]) * mInverseCellSize;
 							mVertices[count + 2].v = mVertices[count + 2].position[1] * mInverseCellSize;
 							count += 3;
-							RaiseTo(bounds.max[1], first);
-							LowerTo(bounds.min[1], next);
+							RaiseTo_005E1BC0(bounds.max[1], first);
+							LowerTo_005E1BC0(bounds.min[1], next);
 							bounds.ExtendAlong(alongX, x, z);
 						}
 					}
@@ -255,8 +255,8 @@ bool cSC4LotRetainingWallModel::SetupVertices(bool updateShape, bool updateLight
 						mVertices[count + 2].u = (alongX ? mVertices[count + 2].position[0] : mVertices[count + 2].position[2]) * mInverseCellSize;
 						mVertices[count + 2].v = mVertices[count + 2].position[1] * mInverseCellSize;
 						count += 3;
-						LowerTo(bounds.min[1], first);
-						RaiseTo(bounds.max[1], next);
+						LowerTo_005E1BC0(bounds.min[1], first);
+						RaiseTo_005E1BC0(bounds.max[1], next);
 						bounds.ExtendAlong(alongX, x, z);
 					}
 				}
@@ -301,15 +301,15 @@ bool cSC4LotRetainingWallModel::SetupVertices(bool updateShape, bool updateLight
 	}
 	if (updateLight && !mVertices.empty())
 	{
-		cS3DVector3 normal;
-		GetSideDirection(normal, mSide);
+		cS3DVector3_005E1BC0 normal;
+		GetSideDirection_005E1BC0(normal, mSide);
 		normal.Negate();
 		if (!lighting)
-			lighting = DAT_00b43ddc;
+			lighting = DAT_00b43ddc_005E1BC0;
 		int vertexCount = mVertices.size();
 		for (int i = 0; i < vertexCount; i++)
 		{
-			cS3DVector3 position(mVertices[i].position[0], mVertices[i].position[1], mVertices[i].position[2]);
+			cS3DVector3_005E1BC0 position(mVertices[i].position[0], mVertices[i].position[1], mVertices[i].position[2]);
 			uint8_t red, green, blue;
 			lighting->GetColor(position, normal, red, green, blue);
 			mVertices[i].red = red;

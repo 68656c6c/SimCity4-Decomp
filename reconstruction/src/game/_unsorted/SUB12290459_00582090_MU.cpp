@@ -1,13 +1,12 @@
 #include <vector>
-struct Vec3
+struct Vec3_00582090
 {
     float x, y, z;
-    Vec3() {}
-    Vec3(float px, float py, float pz) : x(px), y(py), z(pz) {}
+    Vec3_00582090(float px, float py, float pz) : x(px), y(py), z(pz) {}
 };
-inline Vec3 operator+(const Vec3 &a, const Vec3 &b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline Vec3 operator*(const Vec3 &a, float s) { return Vec3(a.x * s, a.y * s, a.z * s); }
-inline int RoundDown(float value)
+inline Vec3_00582090 operator+(const Vec3_00582090 &a, const Vec3_00582090 &b) { return Vec3_00582090(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline Vec3_00582090 operator*(const Vec3_00582090 &a, float s) { return Vec3_00582090(a.x * s, a.y * s, a.z * s); }
+inline int RoundDown_00582090(float value)
 {
     float biased = (value - 0.5f) + 12582912.0f;
     int index = *reinterpret_cast<int *>(&biased) - 0x4b400000;
@@ -17,7 +16,8 @@ inline int RoundDown(float value)
     }
     return index;
 }
-__forceinline float SampleCurve(const std::vector<float> &curve, float t)
+// codegen-only: both SampleCurve are __forceinline, the original expands them at every use (plain inline: rel 0.359 or more)
+__forceinline float SampleCurve_00582090(const std::vector<float> &curve, float t)
 {
     unsigned int last = curve.size() - 1;
     if (last == 0)
@@ -25,7 +25,7 @@ __forceinline float SampleCurve(const std::vector<float> &curve, float t)
         return curve[0];
     }
     float position = (float)last * t;
-    int index = RoundDown(position);
+    int index = RoundDown_00582090(position);
     float fraction = position - (float)(unsigned int)index;
     if (fraction > 0.0f)
     {
@@ -33,7 +33,7 @@ __forceinline float SampleCurve(const std::vector<float> &curve, float t)
     }
     return curve[index];
 }
-__forceinline Vec3 SampleCurve(const std::vector<Vec3> &curve, float t)
+__forceinline Vec3_00582090 SampleCurve_00582090(const std::vector<Vec3_00582090> &curve, float t)
 {
     unsigned int last = curve.size() - 1;
     if (last == 0)
@@ -41,45 +41,46 @@ __forceinline Vec3 SampleCurve(const std::vector<Vec3> &curve, float t)
         return curve[0];
     }
     float position = (float)last * t;
-    int index = RoundDown(position);
+    int index = RoundDown_00582090(position);
     float fraction = position - (float)(unsigned int)index;
     if (fraction > 0.0f)
     {
-        Vec3 next = curve[index + 1] * fraction;
+        Vec3_00582090 next = curve[index + 1] * fraction;
         return curve[index] * (1.0f - fraction) + next;
     }
     return curve[index];
 }
-struct Vec2 { float x, z; };
-struct DecalInfo
+struct Vec2_00582090 { float x, z; };
+struct cDecalTexture_00582090;
+struct DecalInfo_00582090
 {
-    Vec2 center;
+    Vec2_00582090 center;
     float scale;
     float rotation;
-    float alpha;
+    float aspectRatio;
     float field_0x14, field_0x18;
     int field_0x1c, field_0x20;
-    DecalInfo() { center.x = 0.0f; center.z = 0.0f; }
+    DecalInfo_00582090() { center.x = 0.0f; center.z = 0.0f; }
 };
-class cDecalManager   // TODO(layout): slot names
+class cDecalManager_00582090   // TODO(layout): slot names
 {
 public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual int AddModelDecal(int model, const Vec2 &center, float scale, float rotation);      // +0x10
+    virtual int AddTextureObjectDecal(cDecalTexture_00582090 *texture, const Vec2_00582090 &center, float scale, float rotation);      // +0x10
     virtual void vfn_0x14();
-    virtual int AddDecal(int texture, const Vec2 &center, float scale, float rotation);         // +0x18
-    virtual int AddAlternateDecal(int texture, const Vec2 &center, float scale, float rotation); // +0x1c
+    virtual int AddDecal(int texture, const Vec2_00582090 &center, float scale, float rotation);         // +0x18
+    virtual int AddAlternateDecal(int texture, const Vec2_00582090 &center, float scale, float rotation); // +0x1c
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30();
-    virtual void SetDecalInfo(int id, const DecalInfo &info);   // +0x34
-    virtual void GetDecalInfo(int id, DecalInfo &info);         // +0x38
+    virtual void SetDecalInfo(int id, const DecalInfo_00582090 &info);   // +0x34
+    virtual void GetDecalInfo(int id, DecalInfo_00582090 &info);         // +0x38
     virtual void vfn_0x3c(); virtual void vfn_0x40();
     virtual void SetOpacity(int id, float opacity);             // +0x44
-    virtual void SetColor(int id, const Vec3 &color);           // +0x48
+    virtual void SetColor(int id, const Vec3_00582090 &color);           // +0x48
     virtual void SetDrawMode(int id, int mode);                 // +0x4c
     virtual void vfn_0x50(int id, int enable);                  // +0x50
 };
-class cTerrainView   // TODO(layout): only the decal manager slot is known
+class cTerrainView_00582090   // TODO(layout): only the decal manager slot is known
 {
 public:
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -87,16 +88,16 @@ public:
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void vfn_0x40(); virtual void vfn_0x44();
-    virtual cDecalManager *GetDecalManager(int kind);           // +0x48
+    virtual cDecalManager_00582090 *GetDecalManager(int kind);           // +0x48
 };
-cTerrainView *GetTerrainView();   // 00602160
-struct cDecalManagerRef
+cTerrainView_00582090 *GetTerrainView_00582090();   // 00602160
+struct cDecalManagerRef_00582090
 {
-    cDecalManager *p;
-    cDecalManagerRef &operator=(cDecalManager *manager);        // 005447B0
-    cDecalManager *operator->() const { return p; }
+    cDecalManager_00582090 *p;
+    cDecalManagerRef_00582090 &operator=(cDecalManager_00582090 *manager);        // 005447B0
+    cDecalManager_00582090 *operator->() const { return p; }
 };
-struct DecalDescription
+struct DecalDescription_00582090
 {
     unsigned int flags;                  // +0x0
     int texture;                         // +0x4
@@ -106,23 +107,23 @@ struct DecalDescription
     std::vector<float> rotationCurve;    // +0x10
     std::vector<float> scaleCurve;       // +0x1c
     std::vector<float> opacityCurve;     // +0x28
-    std::vector<Vec3> colorCurve;        // +0x34
+    std::vector<Vec3_00582090> colorCurve;        // +0x34
     std::vector<float> aspectCurve;      // +0x40
     char pad_0x4c[0xc];
     float field_0x58;
     int field_0x5c, field_0x60;
     bool Flag(int bit) const { return (flags >> bit) & 1; }
 };
-class cSC4DecalEffect
+class cSC4DecalEffect_00582090
 {
 public:
     virtual void Start(int transition);
     char pad_0x4[4];
     bool started;                   // +0x8
-    DecalDescription description;   // +0xc
+    DecalDescription_00582090 description;   // +0xc
     int decal;                      // +0x70
     char pad_0x74[0x70];
-    Vec2 center;                    // +0xe4
+    Vec2_00582090 position;                  // +0xe4
     float scale;                    // +0xec
     float rotation;                 // +0xf0
     float opacity;                  // +0xf4
@@ -135,11 +136,12 @@ public:
     bool screenSpace;               // +0x110
     float time;                     // +0x114
     float rate;                     // +0x118
-    int model;                      // +0x11c
-    cDecalManagerRef decalManager;  // +0x120
+    cDecalTexture_00582090 *textureObject;   // +0x11c, reference-counted, released in 0x00583480
+    cDecalManagerRef_00582090 decalManager;  // +0x120
 };
 #pragma code_seg(".text$00582090")
-void cSC4DecalEffect::Start(int transition)
+// Creates the decal in the manager its flags select and sets it up with the curves at the start (or, held, at the end).
+void cSC4DecalEffect_00582090::Start(int transition)
 {
     if (!started)
     {
@@ -155,17 +157,35 @@ void cSC4DecalEffect::Start(int transition)
                 t = 1.0f;
             }
         }
-        cTerrainView *view = GetTerrainView();
+        cTerrainView_00582090 *view = GetTerrainView_00582090();
         if (!view)
         {
             return;
         }
         if (!decalManager.p)
         {
-            int kind = description.Flag(2);
-            if (!description.Flag(6))
+            int kind;
+            if (description.Flag(6))
             {
-                kind |= 2;
+                if (description.Flag(2))
+                {
+                    kind = 1;
+                }
+                else
+                {
+                    kind = 0;
+                }
+            }
+            else
+            {
+                if (description.Flag(2))
+                {
+                    kind = 3;
+                }
+                else
+                {
+                    kind = 2;
+                }
             }
             decalManager = view->GetDecalManager(kind);
             if (!decalManager.p)
@@ -173,31 +193,31 @@ void cSC4DecalEffect::Start(int transition)
                 return;
             }
         }
-        float decalScale = SampleCurve(description.scaleCurve, t) * scale;
-        float decalRotation = SampleCurve(description.rotationCurve, t) * rotationFactor + rotation;
+        float decalScale = SampleCurve_00582090(description.scaleCurve, t) * scale;
+        float decalRotation = SampleCurve_00582090(description.rotationCurve, t) * rotationFactor + rotation;
         if (description.Flag(5))
         {
-            decal = decalManager->AddAlternateDecal(description.texture, center, decalScale, decalRotation);
+            decal = decalManager->AddAlternateDecal(description.texture, position, decalScale, decalRotation);
         }
-        else if (model)
+        else if (textureObject)
         {
-            decal = decalManager->AddModelDecal(model, center, decalScale, decalRotation);
+            decal = decalManager->AddTextureObjectDecal(textureObject, position, decalScale, decalRotation);
         }
         else
         {
-            decal = decalManager->AddDecal(description.texture, center, decalScale, decalRotation);
+            decal = decalManager->AddDecal(description.texture, position, decalScale, decalRotation);
         }
         if (decal == -1)
         {
             return;
         }
-        DecalInfo info;
+        DecalInfo_00582090 info;
         decalManager->GetDecalInfo(decal, info);
-        info.alpha = SampleCurve(description.aspectCurve, t) * aspectFactor;
+        info.aspectRatio = SampleCurve_00582090(description.aspectCurve, t) * aspectFactor;
         if (description.Flag(3))
         {
             info.field_0x14 = field_0x100 * description.field_0x58;
-            info.field_0x18 = info.field_0x14 * info.alpha;
+            info.field_0x18 = info.field_0x14 * info.aspectRatio;
         }
         else
         {
@@ -211,13 +231,12 @@ void cSC4DecalEffect::Start(int transition)
         {
             decalManager->vfn_0x50(decal, 1);
         }
-        decalManager->SetOpacity(decal, opacityFactor * opacity * SampleCurve(description.opacityCurve, t));
-        decalManager->SetColor(decal, SampleCurve(description.colorCurve, t));
+        decalManager->SetOpacity(decal, opacityFactor * opacity * SampleCurve_00582090(description.opacityCurve, t));
+        decalManager->SetColor(decal, SampleCurve_00582090(description.colorCurve, t));
         decalManager->SetDrawMode(decal, description.drawMode);
         time = t;
         started = true;
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00582090
+// submitted: alfrothull; model claude-opus-5-6

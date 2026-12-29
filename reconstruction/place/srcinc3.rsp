@@ -1,3 +1,4 @@
+/INCLUDE:??_C@_08EPJLHIJG@bad?5cast?$AA@
 /INCLUDE:??_C@_08EPLPLIE@writeLog?$AA@
 /INCLUDE:??_C@_08FAMEJMP@Japanese?$AA@
 /INCLUDE:??_C@_08FBANCDLK@Czerwiec?$AA@
@@ -195,6 +196,7 @@
 /INCLUDE:??_C@_09BDFOLJKH@underline?$AA@
 /INCLUDE:??_C@_09BEKCHEFH@rowheight?$AA@
 /INCLUDE:??_C@_09BEKDKGEC@Hungarian?$AA@
+/INCLUDE:??_C@_09BFIOMJJM@Filename?3?$AA@
 /INCLUDE:??_C@_09BGFMKPIE@HTTPCache?$AA@
 /INCLUDE:??_C@_09BHEINPBN@?$CF08lx?3?5?$CFs?$AA@
 /INCLUDE:??_C@_09BHHEALKD@September?$AA@
@@ -584,6 +586,7 @@
 /INCLUDE:??_C@_0BB@CFEKDBCP@aircraftindicate?$AA@
 /INCLUDE:??_C@_0BB@CHLOFLMH@Sint8?3?$CFd?3?$HL0x?$CF02x?$AA@
 /INCLUDE:??_C@_0BB@CJLJHGME@use_lot_boundary?$AA@
+/INCLUDE:??_C@_0BB@CJOKKGCL@Add?5New?5Resource?$AA@
 /INCLUDE:??_C@_0BB@CNCBAHGO@RegionBitmapLoad?$AA@
 /INCLUDE:??_C@_0BB@COIAJAEO@trip_wait_length?$AA@
 /INCLUDE:??_C@_0BB@CPGPMPMK@bottomdescending?$AA@
@@ -1473,6 +1476,7 @@
 /INCLUDE:??_C@_0BJ@FJLKMNPA@PORT?5?$CFd?0?$CFd?0?$CFd?0?$CFd?0?$CFd?0?$CFd?$AN?6?$AA@
 /INCLUDE:??_C@_0BJ@GGEADBMA@g_small_airport_s1_count?$AA@
 /INCLUDE:??_C@_0BJ@GKDOEIND@g_large_airport_s3_count?$AA@
+/INCLUDE:??_C@_0BJ@GKLGPKJN@Remove?5Selected?5Resource?$AA@
 /INCLUDE:??_C@_0BJ@GOFKGFEI@drivenameforegroundcolor?$AA@
 /INCLUDE:??_C@_0BJ@GPDJMKN@High?5Density?5Residential?$AA@
 /INCLUDE:??_C@_0BJ@HGMLIBJK@l_airport_no_road_access?$AA@
@@ -1812,6 +1816,3 @@
 /INCLUDE:??_C@_0CD@EHEACLLN@TRACK?5ERROR?3?5kTrackCmdRand?5lMinR@
 /INCLUDE:??_C@_0CD@GDFPKBNF@TRACK?5ERROR?3?5kTrackCmdMax?5lDestR@
 /INCLUDE:??_C@_0CD@GJLIHAPG@Effects?5resource?50x?$CF08x?5not?5foun@
-/INCLUDE:??_C@_0CD@GOPJEBHD@TRACK?5ERROR?3?5kTrackCmdSub?5lDestR@
-/INCLUDE:??_C@_0CD@HCGOMABP@TRACK?5ERROR?3?5kTrackCmdMul?5lDestR@
-/INCLUDE:??_C@_0CD@HOIACOHN@?$HM?5?5?5?$CL?5transient?5effect?0?5f?$CI?$CFd?$CJ?3?5?$CF@
