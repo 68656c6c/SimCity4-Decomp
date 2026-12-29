@@ -6,7 +6,6 @@
 #include "cRZRefCount.h"
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
 
 uint32_t GDVertexFormatStride(int format);         // 0x008D0370
 namespace nSGLDX7
@@ -117,9 +116,6 @@ public:
 };
 
 class cDrvView { public: void FlushStages(); };    // 0x00885DD0
-uint32_t VertexFormatToFVF(uint32_t format);
-extern const uint32_t kPrimTable[];                // 0x00AC4D74
-uint32_t GDVertexFormatNumElements(uint32_t format, uint32_t elementType);   // 0x008D04F0
 
 class cIDevState
 {

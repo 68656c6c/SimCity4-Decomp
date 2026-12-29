@@ -8,19 +8,12 @@
 
 class cIGZString;
 class cIGZVariant;
-class cIGZSerializable;
-class cIGZOStream;
-class cIGZIStream;
 
 struct cGZPersistResourceKey
 {
 	uint32_t type;
 	uint32_t group;
 	uint32_t instance;
-};
-
-class cIGZPersistDBSegment : public cIGZUnknown
-{
 };
 
 class cIGZPersistDBRecord : public cIGZUnknown
@@ -165,25 +158,6 @@ public:
 	virtual cIGZUnknown *GetApp();
 };
 cGZCOMFwk *GZCOM();   // 0x0090DDF1
-
-// the surface factory (0x00913C1A); slot 3 creates a surface
-class tSurfFactory
-{
-public:
-	virtual void s0(); virtual void s1(); virtual void s2();
-	virtual void CreateSurface(tSurf **out);   // +0x0C
-};
-tSurfFactory *SurfFactory();   // 0x00913C1A
-
-// the app service that knows the module handle (interface 23EA70A1)
-class tInstSvc : public cIGZUnknown
-{
-public:
-	virtual void s3();
-	virtual void *GetHInstance();   // +0x10
-};
-
-extern "C" __declspec(dllimport) void *__stdcall CreateCursor(void *hInst, int xHot, int yHot, int w, int h, const void *andPlane, const void *xorPlane);
 
 // the converter interface at +0x18 (all slots pure in the original vtable 0x00AD97FC)
 class cIGZImgConv3 : public cIGZUnknown

@@ -76,13 +76,6 @@ private:
 };
 
 extern "C" long __cdecl time(long *t);
-bool RZStringsDiffer_008FA054(const cRZString *a, const cRZString *b);   // 0x00454BB0
-bool RZFileExists_008FA054(const cIGZString &path);                      // 0x00919E96
-class cRZFile
-{
-public:
-	static bool Remove(const cIGZString &path);                 // 0x0091A1A6
-};
 
 struct sPair2_008FA054
 {
@@ -131,7 +124,6 @@ struct cURL_008FA054
 };
 void RZCopyToStd_008FA054(const cRZString *src, std::string *dst);   // 0x0090F31B
 
-extern const char *gCookieFilePath_008FA054;   // 0x00B16134
 class cB_008FA054
 {
 public:

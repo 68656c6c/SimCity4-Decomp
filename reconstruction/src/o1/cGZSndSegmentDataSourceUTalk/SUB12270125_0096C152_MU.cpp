@@ -57,28 +57,6 @@ template <class T> struct cRefHand2_0096C152
 	T *p;
 };
 
-class cIResManU_0096C152 : public cIGZUnknown
-{
-public:
-	virtual void u3_0096C152(); virtual void u4_0096C152(); virtual void u5_0096C152(); virtual void u6_0096C152(); virtual void u7_0096C152(); virtual void u8_0096C152();
-	virtual void u9_0096C152(); virtual void u10_0096C152(); virtual void u11_0096C152(); virtual void u12_0096C152(); virtual void u13_0096C152(); virtual void u14_0096C152();
-	virtual void u15_0096C152(); virtual void u16_0096C152(); virtual void u17_0096C152(); virtual void u18_0096C152(); virtual void u19_0096C152(); virtual void u20_0096C152();
-	virtual void u21_0096C152(); virtual void u22_0096C152(); virtual void u23_0096C152(); virtual void u24_0096C152(); virtual void u25_0096C152(); virtual void u26_0096C152();
-	virtual void u27_0096C152(); virtual void u28_0096C152(); virtual void u29_0096C152(); virtual void u30_0096C152(); virtual void u31_0096C152(); virtual void u32_0096C152();
-	virtual void u33_0096C152(); virtual void u34_0096C152(); virtual void u35_0096C152(); virtual void u36_0096C152();
-	virtual bool OpenStream_0096C152(const void *key, void **out, uint32_t flags);   // +0x94
-};
-struct cResPtrU_0096C152
-{
-	cResPtrU_0096C152();    // 0x004496C0
-	~cResPtrU_0096C152();   // 0x004495C0
-	cIResManU_0096C152 *operator->() const { return p; }
-	cIResManU_0096C152 *p;
-};
-
-// decodes the packed body at buf into the table (0x0096D461)
-void __cdecl DecodeUTM_0096C152(const uint8_t *buf, void *table);
-
 struct cGZPersistResourceKey
 {
 	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}

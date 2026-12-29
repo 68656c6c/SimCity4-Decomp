@@ -40,49 +40,8 @@ class cIGZGraphicSystem : public cIGZUnknown
 public:
 	virtual bool CreateBuffer_00991DA0(cIGZDrawContext_00991DA0 **context);   // 0x0c
 };
-cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
-
-class cIGZWinSurfaceFactory : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00991DA0(cIGZUnknown *object);   // 0x0c
-};
 
 class cGZBuffer_00991DA0;
-class cIGZDrawable2D_00991DA0 : public cIGZUnknown
-{
-public:
-	virtual cIGZUnknown *GetTarget_00991DA0();   // 0x0c
-	virtual void vfn_0x10_00991DA0();
-	virtual void vfn_0x14_00991DA0();
-	virtual void vfn_0x18_00991DA0();
-	virtual void SetBuffers_00991DA0(cIGZUnknown *source, cGZBuffer_00991DA0 *target);   // 0x1c
-};
-class cIGZDrawState_00991DA0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00991DA0();
-	virtual void vfn_0x10_00991DA0();
-	virtual void vfn_0x14_00991DA0();
-	virtual void vfn_0x18_00991DA0();
-	virtual void vfn_0x1c_00991DA0();
-	virtual void vfn_0x20_00991DA0();
-	virtual void vfn_0x24_00991DA0();
-	virtual void vfn_0x28_00991DA0();
-	virtual void vfn_0x2c_00991DA0();
-	virtual void vfn_0x30_00991DA0();
-	virtual void vfn_0x34_00991DA0();
-	virtual void vfn_0x38_00991DA0();
-	virtual void vfn_0x3c_00991DA0();
-	virtual void vfn_0x40_00991DA0();
-	virtual void vfn_0x44_00991DA0();
-	virtual void vfn_0x48_00991DA0();
-	virtual void vfn_0x4c_00991DA0();
-	virtual void vfn_0x50_00991DA0();
-	virtual void vfn_0x54_00991DA0();
-	virtual void vfn_0x58_00991DA0(int32_t value);   // 0x58
-	virtual void vfn_0x5c_00991DA0(int32_t value);   // 0x5c
-};
 
 class cIGZBuffer : public cIGZUnknown
 {

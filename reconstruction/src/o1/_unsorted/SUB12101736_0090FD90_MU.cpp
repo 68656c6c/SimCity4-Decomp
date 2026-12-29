@@ -5,7 +5,6 @@
 #include <stdlib.h>
 
 extern "C" int __cdecl isspace(int);
-extern "C" __declspec(dllimport) int __stdcall SetEnvironmentVariableA_0090FD90(const char *, const char *);
 
 
 #pragma code_seg(".text$0090FD90")

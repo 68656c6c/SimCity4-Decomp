@@ -43,31 +43,6 @@ class cIGZString : public cIGZUnknown
 {
 };
 
-class cRZString : public cIGZString
-{
-public:
-	cRZString();   // 0x00578390
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-private:
-	uint8_t data[0x14 - 4];
-};
-
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-
-cIGZCOM *GZCOM();   // 0x0090DDF1
-
-class cIGZPersistSerializable2 : public cIGZUnknown
-{
-public:
-	virtual bool Read(cIGZPersistReader *reader) = 0;
-};
-
 class cIGZIStream : public cIGZUnknown
 {
 public:

@@ -1,13 +1,5 @@
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_0077E440 { T v; W_prmw_0077E440() {} W_prmw_0077E440(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0077E440 &operator=(T x) { v = x; return *this; } };
-struct cSC4SubBudgetWindow_VT_0077E440 {        // vtable 00ab5494, 6 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int operator__0077E440();   // +0x8
-    virtual int DoWinProcMessage_0077E440(int, int);   // +0xc
-    virtual int DoWinMsg_0077E440(int, int, int, int, int);   // +0x10
-    virtual int slot5_0077E440(int);   // +0x14
-};
 // ---- end generated types ----
 //@@block 0077E440
 #include <vector>
@@ -17,26 +9,6 @@ struct G991_SI_0077E440 { int a[4]; };
 struct G991_VecS_0077E440 { G991_SI_0077E440* f; G991_SI_0077E440* l; G991_SI_0077E440* e; G991_SI_0077E440* erase(G991_SI_0077E440* a, G991_SI_0077E440* b); __forceinline void clear() { erase(f, l); } };
 struct G991_VecR_0077E440 { int* f; int* l; int* e; int* erase(int* a, int* b); __forceinline void clear() { erase(f, l); } };
 struct G991_VecQ_0077E440 { short* f; short* l; short* e; short* erase(short* a, short* b); __forceinline void clear() { erase(f, l); } };
-struct G991_P8_0077E440 { int a; int b; };
-struct G991_VecP_0077E440 {
-    G991_P8_0077E440* f; G991_P8_0077E440* l; G991_P8_0077E440* e;
-    __forceinline G991_P8_0077E440* erase(G991_P8_0077E440* a, G991_P8_0077E440* b) {
-        G991_P8_0077E440* s = b; G991_P8_0077E440* d = a;
-        for (int n = l - b; n > 0; --n) { *d = *s; ++d; ++s; }
-        l = d; return a;
-    }
-    __forceinline void clear() { erase(f, l); }
-};
-struct G991_VecU_0077E440 {
-    unsigned* f; unsigned* l; unsigned* e;
-    __forceinline unsigned* erase(unsigned* a, unsigned* b) {
-        unsigned* r;
-        if (b == l) r = a;
-        else { int n = (char*)l - (char*)b; r = (unsigned*)((char*)memmove(a, b, n) + n); }
-        l = r; return a;
-    }
-    __forceinline void clear() { erase(f, l); }
-};
 struct G991_Win_0077E440 {
     virtual void v0_0077E440(); virtual void v1_0077E440(); virtual void v2_0077E440();
     int m4; W_prmw_0077E440<bool> m8; G991_IUnk_0077E440* m0c; G991_IUnk_0077E440* m10; char pad_0xad14[0x18];

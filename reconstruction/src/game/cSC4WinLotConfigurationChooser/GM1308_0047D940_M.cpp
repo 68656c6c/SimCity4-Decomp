@@ -7,7 +7,6 @@ struct G180_Nd_0047D940
 	G180_Nd_0047D940 *right;
 	char *val;
 };
-struct G180_K_0047D940 { int KeyOf(); };
 struct G180_O_0047D940
 {
 	char pad_0xad[0x140];

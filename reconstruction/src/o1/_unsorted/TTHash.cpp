@@ -1,7 +1,6 @@
 // flags: o1
 // Hash table pieces of the Type 1 font parser (names inferred).
 extern "C" {
-void *Alloc_89a670(void *pool, int size);   // 89A670
 int strcmp(const char *, const char *);     // 9F2560
 struct HashEnt { unsigned short a, b; };
 struct NameEnt { const char *name; unsigned short val; short pad; };

@@ -118,7 +118,6 @@ typedef tSndValue<float, 0xABC78708> cSndFloatValue;
 uint32_t SndPropertyIdFromIndex(uint32_t index);   // 0x009377C9
 double SndPow(double x, int n);                    // 0x0093AA7E
 cIGZServiceBB1BD9A8 *RZGetServiceBB1BD9A8();       // 0x00913CF6
-cIGZService3AF85BB7 *RZGetService3AF85BB7();       // 0x00913CCA
 
 // A smart pointer with a real copy constructor (the property map slots are copied
 // out of the vector with AddRef).

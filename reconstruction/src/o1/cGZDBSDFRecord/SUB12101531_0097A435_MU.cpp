@@ -33,8 +33,6 @@ public:
 };
 
 
-uint64_t __stdcall RZSwap64_0097A435(uint64_t value);
-
 class cIGZOStream_0097A435 : public cIGZUnknown
 {
 public:
@@ -471,10 +469,7 @@ public:
 	char data[0x7C];
 };
 
-extern uint32_t gSeekModes_0097A435[];   // 0x00AD8F84
 bool __cdecl f104MakeTemp_0097A435(cIGZString &name, const cIGZString *suffix);   // 0x0091A497
-int __cdecl f104PathA_0097A435(cRZString &path, cIGZString *dest, bool flag);   // 0x0091A93D
-int __cdecl f104PathB_0097A435(cRZString &path, cIGZString *dest);              // 0x00918417
 
 // the file-record interface at +0 (vtable 0x00AD9270 in the reader); the
 // methods shared with the record interfaces carry their names

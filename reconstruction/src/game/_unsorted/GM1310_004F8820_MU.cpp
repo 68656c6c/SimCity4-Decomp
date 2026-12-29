@@ -1,19 +1,4 @@
 //@@block 004F8820
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4AudioSoundManager_00a943f8_VT_004F8820 {        // vtable 00a943f8, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0_004F8820(int, int);   // +0x0
-    virtual int slot1_004F8820();   // +0x4
-    virtual int slot2_004F8820();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-};
-struct cSC4AudioSoundManager_00a94428_VT_004F8820 {        // vtable 00a94428, 4 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoEvent_004F8820(int);   // +0xc
-};
-// ---- end generated types ----
-extern unsigned char PTR_FUN_00a94428, PTR_FUN_00a94418, PTR_FUN_00a94408, PTR_FUN_00a943f8_004F8820;
 void __cdecl FUN_0090cf63_004F8820(void *);
 struct R_4F8820_004F8820 { virtual void v0_004F8820(); virtual void v1_004F8820(); virtual void Rel(); };
 struct RP_4F8820_004F8820 { R_4F8820_004F8820 *p; ~RP_4F8820_004F8820() { if (p) p->Rel(); } };

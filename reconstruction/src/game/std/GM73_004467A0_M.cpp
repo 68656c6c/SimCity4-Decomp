@@ -1,5 +1,4 @@
 struct G73E_004467A0 { int a; int b; };
-struct G73Tag_004467A0 {};
 struct G73V_004467A0 {
 	G73E_004467A0 *start;
 	G73E_004467A0 *finish;

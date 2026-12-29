@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <string.h>
+#include "cRZRect.h"
 #pragma intrinsic(memcpy)
 
 typedef unsigned int uint32_t;
@@ -33,7 +34,6 @@ public:
 	void DrawRowSpan(int row, int first, int last);   // 0x0075CB50
 };
 
-struct cRZRect { int left, top, right, bottom; };
 struct tTerrainRow_00754910 { const char *vertices; int pad_0x04[2]; };
 
 extern bool *gRowIsVisible_00754910;          // 0x00B4C6C0

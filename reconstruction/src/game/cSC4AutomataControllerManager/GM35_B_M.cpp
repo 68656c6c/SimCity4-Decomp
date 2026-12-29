@@ -7,8 +7,6 @@ struct G35C { char pad_0xad[0x10]; G35Obj* o; void M(int a); };
 struct G35Sub { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); };
 struct G35El { char pad_0xad[0x14]; G35Sub s; char pad_0x18[0x2c-0x18]; };
 struct G35D { char pad_0xad[0x14]; G35El* a; void M(int i); };
-struct G35E { char pad_0xad[0x20]; G35Itf* p; int M(); };
-struct G35E2 { char pad_0xad[0x20]; G35Itf* p; };
 struct G35S { char pad_0xad[4]; short s; };
 void G35g(int);
 #pragma code_seg(".text$00470230")

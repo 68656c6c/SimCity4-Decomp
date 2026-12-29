@@ -27,8 +27,6 @@ bool C805::M(unsigned id, void **out)
     }
 }
 
-struct C430 { virtual void a0(); virtual void AddRef(); int sub; int sub2; bool M(unsigned id, void **out); };
-bool __stdcall F9457c6(void *t, unsigned id, void **out);
 #pragma code_seg()
 
 

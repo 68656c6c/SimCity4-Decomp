@@ -68,9 +68,6 @@ template <class T, class U> bool operator==(const cAllocC<T> &, const cAllocC<U>
 template <class T, class U> bool operator!=(const cAllocC<T> &, const cAllocC<U> &) { return false; }
 
 struct cIdLessA { bool operator()(const u32 &a, const u32 &b) const { return a < b; } };
-struct cIdLessB { bool operator()(const u32 &a, const u32 &b) const { return a < b; } };
-struct cIdLessC { bool operator()(const u32 &a, const u32 &b) const { return a < b; } };
-struct cIdLessD { bool operator()(const u32 &a, const u32 &b) const { return a < b; } };
 
 template class std::set<u32, cIdLessA, cAllocC<u32> >;
 // @place 0093C064 ?erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@QAEXU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@2@@Z

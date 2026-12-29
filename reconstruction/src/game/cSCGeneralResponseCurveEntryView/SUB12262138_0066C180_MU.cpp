@@ -6,7 +6,6 @@
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
 
-class cIGZWinMgr;
 class cIGZGraphicSystem;
 
 // cIGZWin and cGZWin: slots as in models/GZWinCore.h; only the ones used here are named
@@ -89,57 +88,6 @@ private:
 	uint8_t pad_0x04[0xd8 - 4];
 };
 
-// the edit window (iid 0x231A1C57), as in the integrated 0x0066DF60
-class cIGZWinTextEdit_0066C180 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0066C180();
-	virtual void vfn_0x10_0066C180();
-	virtual cIGZWin *AsIGZWin();   // 0x14
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20_0066C180();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28_0066C180();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30_0066C180();
-	virtual void vfn_0x34_0066C180();
-	virtual void vfn_0x38_0066C180();
-	virtual void vfn_0x3c_0066C180();
-	virtual void vfn_0x40_0066C180();
-	virtual void vfn_0x44_0066C180();
-	virtual void vfn_0x48_0066C180();
-	virtual void vfn_0x4c_0066C180();
-	virtual void vfn_0x50_0066C180();
-	virtual void vfn_0x54_0066C180();
-	virtual void vfn_0x58_0066C180();
-	virtual void vfn_0x5c_0066C180();
-	virtual void vfn_0x60_0066C180();
-	virtual void vfn_0x64_0066C180();
-	virtual void vfn_0x68_0066C180();
-	virtual void vfn_0x6c();
-	virtual void vfn_0x70_0066C180();
-	virtual void vfn_0x74_0066C180();
-	virtual void vfn_0x78_0066C180();
-	virtual void vfn_0x7c_0066C180();
-	virtual void vfn_0x80_0066C180();
-	virtual void vfn_0x84_0066C180();
-	virtual void vfn_0x88_0066C180();
-	virtual void vfn_0x8c_0066C180();
-	virtual void vfn_0x90_0066C180();
-	virtual void vfn_0x94_0066C180();
-	virtual void vfn_0x98_0066C180();
-	virtual void vfn_0x9c_0066C180();
-	virtual void vfn_0xa0_0066C180();
-	virtual void vfn_0xa4_0066C180();
-	virtual void vfn_0xa8_0066C180();
-	virtual void vfn_0xac_0066C180();
-	virtual void vfn_0xb0_0066C180();
-	virtual void GetText_0066C180(cIGZString &text);   // 0xb4
-	virtual void vfn_0xb8_0066C180();
-	virtual void vfn_0xbc_0066C180();
-	virtual void SetText_0066C180(const cIGZString &text, bool notify);   // 0xc0
-};
 // the text window (iid 0x212CDC1F)
 class cIGZWinText_0066C180 : public cIGZUnknown
 {

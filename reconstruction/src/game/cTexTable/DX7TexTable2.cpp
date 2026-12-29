@@ -4,7 +4,6 @@
 #include <string.h>
 #pragma intrinsic(memcpy)
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int i32;
 
@@ -46,7 +45,6 @@ struct sSlotMap
 void *operator new(unsigned int n);
 
 
-void BlitRows(void *dst, i32 dstPitch, const void *src, i32 srcPitch, i32 w, i32 h, i32 fmt, i32 flag);   // 0x008EA800 (cdecl)
 template<class T> inline const T &maxref(const T &a, const T &b) { return a < b ? b : a; }
 
 struct cTexTable

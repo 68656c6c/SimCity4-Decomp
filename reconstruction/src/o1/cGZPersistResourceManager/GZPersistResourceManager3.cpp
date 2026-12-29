@@ -114,22 +114,6 @@ private:
 	void *data;
 };
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();   // 0x0090DDF1
-
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
-};
-
 class cIGZString;
 
 class cIGZPersistDBRecord : public cIGZUnknown
@@ -212,65 +196,6 @@ public:
 	virtual uint32_t ReadRecord(const cGZPersistResourceKey &key, void *data, uint32_t &length) = 0;
 	virtual bool WriteRecord(const cGZPersistResourceKey &key, void *data, uint32_t length) = 0;
 };
-
-class cGZPersistResourceKeyFilter : public cIGZPersistResourceKeyFilter
-{
-public:
-	cGZPersistResourceKeyFilter() : refCount(0) {}
-	virtual ~cGZPersistResourceKeyFilter() {}
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool IsKeyIncluded(cGZPersistResourceKey const &key);
-
-protected:
-	uint32_t refCount;
-};
-
-class cGZPersistResourceKeyFilterByType : public cGZPersistResourceKeyFilter
-{
-public:
-	cGZPersistResourceKeyFilterByType(uint32_t type) : type(type) {}
-	virtual ~cGZPersistResourceKeyFilterByType() {}
-
-	virtual bool IsKeyIncluded(cGZPersistResourceKey const &key);
-
-protected:
-	uint32_t type;
-};
-
-class cGZPersistResourceKeyList : public cIGZPersistResourceKeyList
-{
-public:
-	cGZPersistResourceKeyList();
-	virtual ~cGZPersistResourceKeyList() {}
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Insert(const cGZPersistResourceKey &key);
-	virtual bool Insert(const cIGZPersistResourceKeyList &list);
-	virtual bool Erase(const cGZPersistResourceKey &key);
-	virtual bool EraseAll();
-	virtual void EnumKeys(tKeyListIterator fn, void *context) const;
-	virtual bool IsPresent(const cGZPersistResourceKey &key);
-	virtual uint32_t Size() const;
-	virtual const cGZPersistResourceKey &GetKey(uint32_t index) const;
-
-protected:
-	static void InsertKeyCallback(const cGZPersistResourceKey &key, void *context);
-
-	typedef std::deque<cGZPersistResourceKey> ResourceKeyDeque;
-	uint32_t unknown04;      // +0x04
-	uint32_t unknown08;
-	uint32_t unknown0C;
-	uint32_t unknown10;
-	uint32_t refCount;       // +0x14
-	ResourceKeyDeque keys;   // +0x18
-};
-
 
 class cIGZPersistCacheStrategy : public cIGZUnknown
 {

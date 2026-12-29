@@ -4,7 +4,6 @@ struct G102O_Grow_005EF180 { int x; G102O_N_005EF180* Grow(); };
 extern G102O_Grow_005EF180 DAT_00b0a8f0;
 extern G102O_Pool_005EF180* DAT_00b0a8f4;
 struct G102O_Obj2_005EF180 { int y; };
-struct G102O_Obj_005EF180 : G102O_Obj2_005EF180 { };
 struct G102O_Obj1_005EF180 { int x; };
 struct G102O_Dec_005EF180 : G102O_Obj1_005EF180, G102O_Obj2_005EF180 { };
 struct G102O_Raw_005EF180 { G102O_Dec_005EF180* Init(); };

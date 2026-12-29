@@ -1,5 +1,4 @@
 //@@block 00517A90
-void *__cdecl Alloc_0090CF54_00517A90(unsigned n);
 struct Bounds_517A90_00517A90 { unsigned char x0, y0, x1, y1; };
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

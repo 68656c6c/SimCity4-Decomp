@@ -14,7 +14,6 @@ struct cHWTop5_008FB3F5 { virtual void p0_008FB3F5(); virtual void p1(); virtual
 #define mRect FLD_008FB3F5(cRect_008FB3F5, 0x24)
 #define mCtx FLD_008FB3F5(cHtmlCtx_008FB3F5, 0xe0)
 inline void AssignRef_008FB3F5(cCanvas_008FB3F5 *&d, cCanvas_008FB3F5 *c) { if (d != c) d = c; }
-struct CanvasRef_008FB3F5 { void Set2_008FB3F5(cCanvas_008FB3F5 *const &c) { if (p != c) p = c; }  cCanvas_008FB3F5 *p; void Set(cCanvas_008FB3F5 *c) { if (p != c) p = c; } };
 #define mView FLD_008FB3F5(cView_008FB3F5 *, 0x148)
 #define mFlags FLD_008FB3F5(unsigned, 0x180)
 #pragma code_seg(".text$008FB3F5")

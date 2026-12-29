@@ -1,5 +1,4 @@
 //@@block 00677B10
-struct G321El { int a; const char* s; int c, d, e; };
 struct G321W { char pad_0xad[0x18]; const char* s; };
 struct G321Vec { G321W* b; G321W* e; };
 struct G321E { char b[0x1c]; };

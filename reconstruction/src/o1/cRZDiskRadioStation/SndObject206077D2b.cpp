@@ -189,26 +189,6 @@ public:
 	virtual uint32_t GetPosition() = 0;             // +0x70
 };
 
-class cISndPlayerEffect : public cIGZUnknown
-{
-public:
-	virtual bool SetA(float value) = 0;             // +0x0C
-	virtual bool SetB(float value) = 0;             // +0x10
-	virtual bool SetC(uint32_t value) = 0;          // +0x14
-	virtual bool SetD(uint32_t value) = 0;          // +0x18
-	virtual bool SetE(float value) = 0;             // +0x1C
-};
-
-class cISndPlayerParams : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void SetRate(float value) = 0;          // +0x18
-	virtual void SetMode(uint32_t value) = 0;       // +0x1C
-};
-
 class cISndObject28 : public cIGZUnknown
 {
 public:

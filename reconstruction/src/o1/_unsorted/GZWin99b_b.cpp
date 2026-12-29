@@ -7,19 +7,12 @@ template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-struct RectL { int l, t, r, b; RectL &operator=(const RectL &o) { l = o.l; t = o.t; r = o.r; b = o.b; return *this; } };
-
 struct BaseW : Fill<0x9c / 4> { virtual bool m9c() = 0; };
 struct Painter : Fill<0x34 / 4>
 {
 	virtual void m34(void *a, void *b, void *c);
 	virtual void s38(); virtual void s3c();
 	virtual void m40();
-};
-struct IQ : cIGZUnknown
-{
-	virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-	virtual void m20();
 };
 struct Ref
 {
@@ -30,18 +23,6 @@ struct Ref
 	operator cIGZUnknown *() const { return p; }
 };
 
-// layout seen from the primary object; the methods below are called on the sub-object at +0x4C
-struct FullW
-{
-	virtual bool vfn_0x0();
-	char pad_0x4[0x14 - 4];
-	RectL r14;
-	char pad_0x24[0x54 - 0x24];
-	RectL r54;
-	RectL r64;
-	char pad_0x74[0x7c - 0x74];
-	cIGZUnknown *p84;
-};
 struct SubW
 {
 	char pad_0xad[0x2c];

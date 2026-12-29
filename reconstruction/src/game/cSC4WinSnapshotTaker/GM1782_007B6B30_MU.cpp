@@ -2,13 +2,6 @@ template<int N> struct Idx_007B6B30 {};
 template<int N> struct Fill : Fill<N-1> { virtual void f(Idx_007B6B30<N>); };
 template<> struct Fill<0> { virtual void f(Idx_007B6B30<0>); };
 struct R7B_007B6B30 { int x0, y0, x1, y1; };
-struct Pen7B_007B6B30 : Fill<5> {
-    virtual bool Lock(int);       // 0x18
-    virtual void Unlock(int);     // 0x1c
-    void pad20_007B6B30(); 
-};
-struct Pen7Bx_007B6B30 : Pen7B_007B6B30 {
-};
 struct PenL_007B6B30 : Fill<27> { virtual void Line(int, int, int, int, int, int); };  // 0x70
 struct LockP_007B6B30 : Fill<5> { virtual bool Lock(int); virtual void Unlock(int); };
 struct Blt7B_007B6B30 : Fill<51> { virtual void FillR(LockP_007B6B30*, R7B_007B6B30*, int, int, int, int, int, int, int); }; // 0xd0

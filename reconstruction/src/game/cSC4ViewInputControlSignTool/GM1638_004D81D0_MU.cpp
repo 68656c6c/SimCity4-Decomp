@@ -1,37 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4ViewInputControlSignTool_VT_004D81D0 {        // vtable 00a92968, 30 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetLua_004D81D0();   // +0x14
-    virtual int Initialize(int);   // +0x18
-    virtual int GetInstanceID();   // +0x1c
-    virtual int SetCursor(int);   // +0x20
-    virtual int SetCursor_9_004D81D0(int);   // +0x24
-    virtual int SetWindow_004D81D0(int);   // +0x28
-    virtual int OnMouseExit_004D81D0();   // +0x2c
-    virtual int operator_new_004D81D0();   // +0x30
-    virtual int OnCharacter_004D81D0(int);   // +0x34
-    virtual int OnKeyDown_004D81D0(int, int);   // +0x38
-    virtual int DoWinProcMessage_004D81D0(int, int);   // +0x3c
-    virtual int OnMouseDownL(int, int, int);   // +0x40
-    virtual int CreateMaterialVariant_004D81D0(int, int, int);   // +0x44
-    virtual int OnMouseUpL_004D81D0(int, int, int);   // +0x48
-    virtual int CreateMaterialVariant_19_004D81D0(int, int, int);   // +0x4c
-    virtual int OnMouseMove_004D81D0(int, int, int);   // +0x50
-    virtual int Pick(int, int, int, int);   // +0x54
-    virtual int OnMouseExit_22_004D81D0();   // +0x58
-    virtual int slot23_004D81D0();   // +0x5c
-    virtual int slot24_004D81D0();   // +0x60
-    virtual int AmCapturing_004D81D0();   // +0x64
-    virtual int slot26_004D81D0(int);   // +0x68
-    virtual int EndInput_004D81D0();   // +0x6c
-    virtual int PlayResultSound_004D81D0(int);   // +0x70
-    virtual int FinalRelease_004D81D0();   // +0x74
-};
-// ---- end generated types ----
 //@@block 004D81D0
 #define P4_004D81D0(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define P16_004D81D0(a) P4_004D81D0(a##0) P4_004D81D0(a##1) P4_004D81D0(a##2) P4_004D81D0(a##3)

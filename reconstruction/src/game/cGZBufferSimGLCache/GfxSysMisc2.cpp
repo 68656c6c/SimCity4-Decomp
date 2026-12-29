@@ -1,6 +1,5 @@
 // f13: batch g, the /O2 part of the range (0x990000-0x9935xx, 16-byte aligned functions).
 typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -25,7 +24,6 @@ struct E12 { int a, b, c, d, e, f; };
 struct Tn { E12 *b; E12 *e; int pad8; int c; int d; };
 struct Hh { Tn *get(uint32_t); };
 struct V6 : Fill<6> { virtual void s6() = 0; };
-class IQI { public: virtual bool QI(uint32_t, void **) = 0; virtual void AddRef() = 0; virtual uint32_t Release() = 0; };
 
 struct Obj
 {

@@ -16,11 +16,8 @@ struct Zone_008ACDAE {
 	unsigned char *touch; // +0x28
 };
 struct Exec_008ACDAE;
-typedef int (*RoundFn)(Exec_008ACDAE *, int, int);
 typedef void (*MoveFn)(Exec_008ACDAE *, Zone_008ACDAE *, int, int);
 typedef int (*ProjFn)(Exec_008ACDAE *, int, int);
-typedef int (*ScaleFn)(char *, int);
-struct FDef_008ACDAE { int start; unsigned short len; unsigned short range; };
 typedef void (*ProcFn)(Exec_008ACDAE *, int, int);
 typedef void (*InsFn)(Exec_008ACDAE *);
 struct Vec_008ACDAE { unsigned short x, y; };
@@ -54,27 +51,6 @@ struct Exec_008ACDAE {
 #define dualY dual_.y
 extern "C" {
 int FixMul14(int a, unsigned short b);   // 8A1D20
-int FixMul16(int a, int b);              // 8A1C52
-int FixDiv16(int a, int b);              // 8A1D6C
-void Move_X(Exec_008ACDAE *, Zone_008ACDAE *, int, int);   // 8AB7C3
-void Move_Y(Exec_008ACDAE *, Zone_008ACDAE *, int, int);   // 8AB7E1
-int Project(Exec_008ACDAE *, int, int);           // 8AB800
-int Dual_Project(Exec_008ACDAE *, int, int);      // 8AB830
-int Round_None(Exec_008ACDAE *, int, int);        // 8AB860
-int Project_Y(Exec_008ACDAE *, int, int);         // 8AB865
-void Direct_Move(Exec_008ACDAE *, Zone_008ACDAE *, int, int); // 8AB6E6
-int Round_To_Grid(Exec_008ACDAE *, int, int);
-int Round_To_Half_Grid(Exec_008ACDAE *, int, int);
-int Round_To_Double_Grid(Exec_008ACDAE *, int, int);
-int Round_Down_To_Grid(Exec_008ACDAE *, int, int);
-int Round_Up_To_Grid(Exec_008ACDAE *, int, int);
-int Round_Super(Exec_008ACDAE *, int, int);
-int Round_Super_45(Exec_008ACDAE *, int, int);
-void __fastcall Compute_Funcs(Exec_008ACDAE *exc);   // 8ABC45
-void __fastcall Compute_Funcs2(Exec_008ACDAE *exc);  // 8ABC6F
-int FixMul6(int, int);                 // 8A1CB8
-int Hypot_8a1e46(int, int);              // 8A1E46
-void Raise_8ab4bc(char *, int);          // 8AB4BC
 #pragma code_seg(".text$008ACDAE")
 void Ins_MSIRP(Exec_008ACDAE *exc)
 {

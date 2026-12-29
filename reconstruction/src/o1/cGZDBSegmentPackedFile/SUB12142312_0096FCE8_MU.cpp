@@ -229,16 +229,6 @@ private:
 	void *data;
 };
 
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
-};
-
-
 struct cGZPersistResourceKey
 {
 	bool IsEqual(const cGZPersistResourceKey &other) const;   // 0x00431180
@@ -340,35 +330,6 @@ struct KeyTGI_0096FCE8
 	uint32_t instance;
 };
 
-struct tAllocD_0096FCE8
-{
-	tAllocD_0096FCE8() {}
-};
-
-// std::string as STLport 4.6 lays it out (start, finish, end of storage)
-void RZSTLFree_0096FCE8(void *p);   // 0x0090CF63 (cdecl)
-class tStr_0096FCE8
-{
-public:
-	tStr_0096FCE8(uint32_t n, char c, const bool &a);                  // 0x004D7E50
-	tStr_0096FCE8(const char *s, uint32_t n, const bool &a);           // 0x0040ADD0
-	~tStr_0096FCE8() { if (start) RZSTLFree_0096FCE8(start); }
-	void Resize(uint32_t n, char c);                             // 0x00442E90
-	uint32_t Find(const char *s, uint32_t pos, uint32_t n) const;   // 0x004427F0
-	char *start;
-	char *finish;
-	char *eos;
-};
-class tStrRaw_0096FCE8
-{
-public:
-	tStrRaw_0096FCE8(const char *s, uint32_t n, const bool &a);           // 0x0040ADD0
-	char *start;
-	char *finish;
-	char *eos;
-};
-extern const char gDBPFSearchString_0096FCE8[16];   // 0x00AD7BE0
-
 struct tMapInsRes_0096FCE8
 {
 	tMapInsRes_0096FCE8();
@@ -406,12 +367,6 @@ public:
 	uint32_t unknown4C;  // +0x4C
 };
 
-struct tOpenPair_0096FCE8
-{
-	cGZPersistResourceKey first;
-	tOpenRec_0096FCE8 *second;
-};
-
 struct tOpenPairIns_0096FCE8
 {
 	tOpenPairIns_0096FCE8() {}
@@ -419,12 +374,6 @@ struct tOpenPairIns_0096FCE8
 	void Set(const cGZPersistResourceKey &k, tOpenRec_0096FCE8 *r) { first.type = k.type; first.group = k.group; first.instance = k.instance; second = r; }
 	KeyTGI_0096FCE8 first;
 	tOpenRec_0096FCE8 *second;
-};
-
-struct tOpenRecordNode_0096FCE8
-{
-	uint8_t unknown[0x1C];
-	tOpenRec_0096FCE8 *record;
 };
 
 struct tPairResult_0096FCE8
@@ -523,13 +472,6 @@ struct tCompressedValueTable_0096FCE8
 	uint32_t storage[5];
 };
 
-struct tU32Node_0096FCE8
-{
-	void *next;
-	uint32_t key;
-	int32_t count;
-};
-
 struct tU32Pair_0096FCE8
 {
 	uint32_t key;
@@ -558,19 +500,6 @@ struct tHoleSetD_0096FCE8
 };
 
 class cIGZPersistResourceKeyFilter_0096FCE8;
-
-// the list of keys a segment fills in (a deque at +0x18)
-class cGZPersistResourceKeyList_0096FCE8 : public cIGZPersistResourceKeyList_0096FCE8
-{
-public:
-	cGZPersistResourceKeyList_0096FCE8();   // 0x00974E7A
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint32_t unknown04[4];
-	uint32_t refCount;           // +0x14
-	std::deque<cGZPersistResourceKey> keys;   // +0x18
-};
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
 class cIGZDBSegmentPackedFile_0096FCE8 : public cIGZUnknown
@@ -624,8 +553,6 @@ struct tDBPFHeader_0096FCE8
 	uint32_t indexMinorVersion, indexTableOffset;
 	char reserved1[28];
 };
-extern uint32_t gDBPFSignature_0096FCE8;   // 0x00B6363C
-extern "C" long __cdecl time(long *);   // 0x009EFB59
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile_0096FCE8, public cGZPersistDBSegment_0096FCE8
 {
@@ -768,101 +695,12 @@ protected:
 	tCompressedValueTable_0096FCE8 compressedRecords;   // +0x1B0
 	void *buffer1C4;                      // +0x1C4
 };
-// pools the record objects come from (the globals at 0x00B17A14, 0x00B17A04
-// and 0x00B179F4)
-class tRecPool_0096FCE8
-{
-public:
-	void *Allocate();   // 0x005A6290
-};
-extern tRecPool_0096FCE8 gRecPool_0096FCE8;    // 0x00B17A14
-extern tRecPool_0096FCE8 gRamPool_0096FCE8;    // 0x00B17A04
-extern tRecPool_0096FCE8 gFilePool_0096FCE8;   // 0x00B179F4
-
-// non-abstract stand-ins for the record classes (only their constructors are
-// called; the objects are used through the first base's vtable)
-class tRecShellA_0096FCE8
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-
-class tRecShell_0096FCE8 : public tRecShellA_0096FCE8, public cIGZPersistDBRecord_0096FCE8
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void GetKey_0096FCE8(cGZPersistResourceKey &key);
-	virtual uint32_t GetAccessFlags_0096FCE8();
-	virtual bool Close();
-	static void *operator new(size_t) { return gRecPool_0096FCE8.Allocate(); }
-};
-
-class tWriteRecFile_0096FCE8 : public tRecShell_0096FCE8
-{
-public:
-	tWriteRecFile_0096FCE8(uint32_t position, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x00970C4D
-};
-
-class tWriteRecRAM_0096FCE8 : public tRecShell_0096FCE8
-{
-public:
-	tWriteRecRAM_0096FCE8(uint8_t *data, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x00970E67
-};
-
-class tReadRecRAM_0096FCE8 : public tRecShell_0096FCE8
-{
-public:
-	tReadRecRAM_0096FCE8(void *shared, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x0096D9D1
-	tReadRecRAM_0096FCE8(uint8_t *data, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x0096DA30
-	static void *operator new(size_t) { return gRamPool_0096FCE8.Allocate(); }
-};
-
-class tReadRecFile_0096FCE8 : public tRecShell_0096FCE8
-{
-public:
-	tReadRecFile_0096FCE8(uint32_t offset, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x0096D8D0
-	static void *operator new(size_t) { return gFilePool_0096FCE8.Allocate(); }
-};
-
-struct tHoleNode_0096FCE8
-{
-	uint32_t unknown00;
-	uint32_t unknown04;
-	tHoleNode_0096FCE8 *left;      // +0x08
-	uint32_t unknown0C;
-	uint32_t position;    // +0x10
-	uint32_t size;        // +0x14
-};
-void *NextNodeD_0096FCE8(void *node);   // 0x0040D4C0 (cdecl)
 
 struct tHoleRec_0096FCE8
 {
 	uint32_t position, size;
 	tHoleRec_0096FCE8() {}   // 0x0096D8B9 (empty)
 };
-
-class tSerialRecW_0096FCE8 : public cIGZPersistDBSerialRecord_0096FCE8
-{
-public:
-	virtual void f57_0096FCE8();
-	virtual void f58();
-	virtual void f59_0096FCE8();
-	virtual void f60_0096FCE8();
-	virtual void f61_0096FCE8();
-	virtual void DoPostClose_0096FCE8();
-	virtual bool WriteRecordToParent_0096FCE8(uint32_t offset, uint32_t size);
-	uint8_t unknown08[0x38];
-	uint32_t mode;       // +0x40
-};
-
-
-
-
-
 
 #pragma code_seg()
 // records are stored little-endian: converting to host order is a no-op on x86,

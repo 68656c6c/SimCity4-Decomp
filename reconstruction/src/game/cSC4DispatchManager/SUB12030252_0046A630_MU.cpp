@@ -7,9 +7,7 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-void *Alloc981_0046A630(unsigned n);
 struct Rec981j_0046A630 { int a1; int id; int z8; int zc; char b10; float a2; float f; float a3; int z20; int z24; int key; };
-struct LN981j_0046A630 { LN981j_0046A630 *next, *prev; Rec981j_0046A630 d; };
 struct H981j_0046A630 { V4 virtual char Check(float a2, float a3, char *abort); };
 struct Ev981j_0046A630 { V4 V4 V4 V1 virtual float Cost(float a2, float a3); };
 struct Sim981j_0046A630 { V64 V16 V4 virtual Ev981j_0046A630 *Get(); };

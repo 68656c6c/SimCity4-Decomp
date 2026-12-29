@@ -56,11 +56,6 @@ public:
 protected:
 	uint32_t refCount;
 };
-bool RZIsPathSeparator(char c);                     // 0x005F8FE0
-bool RZIsValidDirectory(const cRZString &dir);      // 0x0091B6CA
-bool MakeDirectory91B738(const cRZString &dir);     // 0x0091B738
-
-extern "C" long __cdecl time(long *t);
 
 struct cBrowserStr
 {
@@ -70,24 +65,10 @@ struct cBrowserStr
 	void Construct();   // 0x00578390
 };
 
-extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);
 extern "C" const char *G_B16148;
 extern "C" const char *G_B1614C;
 extern "C" const char *G_B16150;
 extern "C" const char *G_B16144;
-void RZGetDefaultCacheDir(cRZString *out);   // 0x00918D35 (cdecl)
-void CacheEnumCB(cRZString *key, cRZString *value, void *ctx);   // 0x008FDB0D
-class cRZIniFile
-{
-public:
-	cRZIniFile(const cRZString &path);      // 0x0091CEE3
-	virtual ~cRZIniFile();                  // 0x0091CDE3
-	virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
-	virtual bool EnumEntries(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // 0x0091D91C
-private:
-	uint8_t data[0x3c - 4];
-};
 
 struct sCacheBuf
 {
@@ -107,26 +88,6 @@ struct sCacheEq
 	bool operator()(const cRZString &a, const cRZString &b) const;   // 0x0063C020
 };
 
-class cRZFile
-{
-public:
-	cRZFile(const cIGZString &path);                   // 0x00918C00
-	cRZFile();                                         // 0x00918B96
-	void SetPath(const cIGZString &path);              // 0x00919474
-	virtual ~cRZFile();                                // 0x00918C70
-	virtual bool Open(uint32_t access, uint32_t create, uint32_t share);   // 0x00919B00
-	virtual int32_t Length();                          // 0x009186F5
-	virtual bool Read(void *data, uint32_t size);      // 0x00918382
-	virtual bool Write(const void *data, uint32_t size);   // 0x009183AD
-	virtual bool Close();                              // 0x009188A5
-	static bool Remove(const cIGZString &path);     // 0x0091A1A6
-protected:
-	static bool FileExists(const cIGZString &path); // 0x00919E96
-	friend class cNetCache;
-private:
-	uint8_t data[0x80 - 4];
-};
-
 // value of the cache's hash table (0x30 bytes; names inferred)
 struct sCacheEntry
 {
@@ -135,22 +96,6 @@ struct sCacheEntry
 	sCacheEntry &operator=(const sCacheEntry &o);  // 0x008FCD0A
 
 	cRZString name;
-	sCacheBuf *buf;
-	int a18, a1c, a20, a24, a28, a2c;
-};
-
-// a cRZString-sized string local whose destructor has no vptr store (layout copy)
-struct sRawName
-{
-	void *vt;
-	std::string s;
-	unsigned rc;
-	__forceinline sRawName() { Construct(); }
-	void Construct();   // 0x00578390
-};
-struct sEntryRaw
-{
-	sRawName name;
 	sCacheBuf *buf;
 	int a18, a1c, a20, a24, a28, a2c;
 };

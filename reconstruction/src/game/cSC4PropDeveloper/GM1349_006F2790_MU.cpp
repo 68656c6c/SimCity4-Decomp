@@ -1,14 +1,9 @@
 //@@block 006F2790
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_006F2790; typedef unsigned int undefined4; typedef unsigned long long undefined5_006F2790;
-typedef unsigned long long undefined6_006F2790; typedef unsigned long long undefined7_006F2790; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_006F2790; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_006F2790; typedef unsigned int uint3_006F2790;
-typedef int code(...); typedef long double float10_006F2790; typedef unsigned short wchar16_006F2790; typedef int bool32_006F2790;
-typedef unsigned int dword_006F2790; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_006F2790;
-typedef struct _iobuf_006F2790 FILE; typedef int BOOL; typedef struct _tiddata_006F2790 *_ptiddata_006F2790; void int3_006F2790(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong_006F2790; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_006F2790;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -241,103 +236,6 @@ typedef struct _iobuf_006F2790 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void  FUN_006f0e90_006F2790(...);
-int __fastcall FUN_006f1040_006F2790(undefined4 *arg1);
-void  FUN_006f1070_006F2790(...);
-void __fastcall RemovePropRequester_006F1080_006F2790(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006f10e0_006F2790(int arg1, int _edx, char arg2);
-void __fastcall FUN_006f1360_006F2790(int arg1, int _edx, int *arg2);
-undefined4 *  FUN_006f1500_006F2790(...);
-/* WARNING: Removing unreachable block (ram,0x006f1df6) */ /* WARNING: Removing unreachable block (ram,0x006f1dd7) */ undefined4  FUN_006f1cb0_006F2790(undefined4 arg1, undefined4 arg2, undefined4 arg3);
-int * __fastcall FUN_006f1e10_006F2790(int *arg1, int _edx, int *arg2);
-unsigned  FUN_006f1ef0_006F2790(int arg1, int arg2, int arg3);
-undefined4 __fastcall FUN_006f1f30_006F2790(int *arg1);
-void __fastcall FUN_006f21c0_006F2790(int arg1, int _edx, int *arg2);
-undefined4 * __fastcall FUN_006f2220_006F2790(undefined4 *arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-undefined4 *  FUN_006f22d0_006F2790(undefined4 *arg1, int arg2, undefined4 *arg3);
-void __fastcall FUN_006f2330_006F2790(int *arg1, int _edx, int *arg2);
-void __fastcall FUN_006f2480_006F2790(int arg1);
-void __fastcall FUN_006f2790_006F2790(int arg1, int _edx, int *arg2);
-void  FUN_006f2a60_006F2790(undefined4 arg1, undefined4 arg2);
-void __fastcall FUN_006f2a90_006F2790(int arg1, int _edx, undefined4 *arg2, uint *arg3);
-void __fastcall FUN_006f2b60_006F2790(undefined4 *arg1);
-/* WARNING: Removing unreachable block (ram,0x006f2e0c) */ /* WARNING: Removing unreachable block (ram,0x006f2fb7) */ undefined4 __fastcall FUN_006f2c60_006F2790(int arg1);
-void __fastcall FUN_006f2ff0_006F2790(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006f3330_006F2790(int *arg1, int _edx, uint arg2, undefined4 arg3);
-undefined4 * __fastcall FUN_006f3410_006F2790(undefined4 *arg1);
-undefined4 __fastcall FUN_006f35b0_006F2790(undefined4 arg1, int _edx, byte arg2);
-undefined4 __fastcall FUN_006f35d0_006F2790(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4  FUN_006f3600_006F2790(...);
-/* WARNING: Removing unreachable block (ram,0x006f378b) */ /* WARNING: Removing unreachable block (ram,0x006f3800) */ /* WARNING: Removing unreachable block (ram,0x006f3845) */ /* WARNING: Removing unreachable block (ram,0x006f3856) */ /* WARNING: Removing unreachable block (ram,0x006f385b) */ /* WARNING: Removing unreachable block (ram,0x006f386f) */ /* WARNING: Removing unreachable block (ram,0x006f38a4) */ /* WARNING: Removing unreachable block (ram,0x006f38b5) */ /* WARNING: Removing unreachable block (ram,0x006f38ca) */ /* WARNING: Removing unreachable block (ram,0x006f38d0) */ /* WARNING: Removing unreachable block (ram,0x006f38e1) */ /* WARNING: Removing unreachable block (ram,0x006f3908) */ /* WARNING: Removing unreachable block (ram,0x006f38f7) */ /* WARNING: Removing unreachable block (ram,0x006f390c) */ /* WARNING: Removing unreachable block (ram,0x006f3926) */ /* WARNING: Removing unreachable block (ram,0x006f3942) */ /* WARNING: Removing unreachable block (ram,0x006f3948) */ /* WARNING: Removing unreachable block (ram,0x006f395b) */ /* WARNING: Removing unreachable block (ram,0x006f3961) */ /* WARNING: Removing unreachable block (ram,0x006f396e) */ /* WARNING: Removing unreachable block (ram,0x006f397f) */ /* WARNING: Removing unreachable block (ram,0x006f3994) */ uint __fastcall FUN_006f3620_006F2790(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_006f5570_006F2790(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_006f5620_006F2790(int *arg1, int _edx, undefined4 arg2);
-uint __fastcall FUN_006f5920_006F2790(int arg1, int _edx, int *arg2);
-void  FUN_006f5a40_006F2790(undefined4 arg1);
-void __fastcall FUN_006f5c30_006F2790(int *arg1);
-void __fastcall FUN_006f6110_006F2790(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-uint FUN_00408480_006F2790(...);
-uint FUN_00411870_006F2790(...);
-uint FUN_00413e60_006F2790(...);
-uint FUN_00413fe0_006F2790(...);
-uint FUN_00470b50_006F2790(...);
-uint FUN_0049eaa0_006F2790(...);
-uint FUN_0049fc70_006F2790(...);
-uint FUN_004b0390_006F2790(...);
-uint FUN_004dc710_006F2790(...);
-uint FUN_004f0940_006F2790(...);
-uint FUN_004fba20_006F2790(...);
-uint FUN_0050c4c0_006F2790(...);
-uint FUN_0051ca60_006F2790(...);
-uint FUN_005650a0_006F2790(...);
-uint FUN_005d9730_006F2790(...);
-uint FUN_005d9fa0_006F2790(...);
-uint FUN_005da410_006F2790(...);
-uint FUN_005db280_006F2790(...);
-uint FUN_005db3c0_006F2790(...);
-uint FUN_005e4500_006F2790(...);
-uint FUN_005e55e0_006F2790(...);
-uint FUN_005e5620_006F2790(...);
-uint FUN_005fd3c0_006F2790(...);
-uint FUN_005fd480_006F2790(...);
-uint FUN_00602600_006F2790(...);
-uint FUN_006a2600_006F2790(...);
-uint QueryInterface_006F0E30_006F2790(...);
-uint FUN_006f1530_006F2790(...);
-uint FUN_006f1570_006F2790(...);
-uint FUN_006f15c0_006F2790(...);
-uint FUN_006f1ea0_006F2790(...);
-uint FUN_006f2270_006F2790(...);
-uint FUN_006f22a0_006F2790(...);
-uint FUN_006f28f0_006F2790(...);
-uint FUN_006f2970_006F2790(...);
-uint FUN_006f2a20_006F2790(...);
-uint FUN_006f5eb0_006F2790(...);
-uint FUN_00809580_006F2790(...);
-uint FUN_00829bc0_006F2790(...);
-uint FUN_008793ec_006F2790(...);
-uint FUN_0090cf54_006F2790(...);
-uint FUN_0090cf63_006F2790(...);
-uint FUN_00913a06_006F2790(...);
-uint FUN_00913b74_006F2790(...);
-uint FUN_009eef04_006F2790(...);
-extern undefined DAT_00b207e4_006F2790;
-extern undefined DAT_00b43ccc_006F2790;
-extern undefined DAT_00b43cec_006F2790;
-extern undefined DAT_00b43d04_006F2790;
-extern undefined DAT_00b43d08_006F2790;
-extern undefined DAT_00b43d10_006F2790;
-extern undefined DAT_00b43d14_006F2790;
-extern undefined DAT_00b43d5c_006F2790;
-extern undefined DAT_00b43da0_006F2790;
-extern undefined DAT_00b43dc8_006F2790;
-extern undefined DAT_00b4a5b8_006F2790;
-extern undefined PTR_FUN_00ab2998_006F2790;
-extern undefined PTR_FUN_00ab29b0_006F2790;
-extern undefined PTR_FUN_00ab29d0_006F2790;
-extern undefined PTR_FUN_00ab29e8_006F2790;
-extern undefined PTR_FUN_00ab29f8_006F2790;
-extern undefined PTR_PTR_00a80784_006F2790;
-extern undefined PTR_PTR_00a81174_006F2790;
 
 /* mac: __ZThn4_N19cSC4WealthRequester14QueryInterfaceEmPPv (mac 006444b8, fp) */
 

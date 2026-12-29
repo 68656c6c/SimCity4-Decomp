@@ -30,13 +30,10 @@ int FUN_005eb9c0(...);
 void  FUN_005eba70(int *arg1);
 int FUN_005ebb10(...);
 int FUN_005ebbd0(...);
-int __fastcall GetModelCount_005EBBF0(int arg1);
 uint __fastcall FUN_005ebc00(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 void __fastcall FUN_005ebc60(int arg1, int _edx, int arg2);
 void __fastcall FUN_005ebcd0(int *arg1);
 int QueryInterface_005EBD20(...);
-void __fastcall SetZoomLevelsCreatedFor_005EBD60(int arg1, int _edx, int arg2);
-void __fastcall SetRotationsCreatedFor_005EBD90(int arg1, int _edx, int arg2);
 void  FUN_005ebdb0();
 void  FUN_005ebdf0();
 undefined4 __fastcall FUN_005ebe80(int arg1, int _edx, int *arg2);
@@ -66,7 +63,6 @@ int __fastcall FUN_005ec8c0(int arg1, int _edx, uint arg2);
 undefined4  FUN_005ec930();
 undefined4 __fastcall FUN_005ec940(int *arg1);
 int QueryInterface_005EC960(...);
-int __fastcall GetOrientation_005EC9D0(int arg1);
 undefined4 __fastcall SetOrientation_005EC9E0(int arg1, int _edx, int arg2);
 void __fastcall GetTimeOfDayRange_005ECA10(int arg1, int _edx, float *arg2, float *arg3);
 void __fastcall SetPropTimerState_005ECA50(int *arg1, int _edx, byte arg2, char arg3);
@@ -213,10 +209,23 @@ undefined4  FUN_005eb8f0()
   return 0xbceb6c2;
 }
 
-#pragma code_seg(".text$005EBBF0")
-int __fastcall GetModelCount_005EBBF0(int arg1)
+class cSC43DPlaceableObject_005EBBF0
 {
-  return (int)*(short *)(arg1 + 6);
+public:
+  int GetModelCount();
+  void SetZoomLevelsCreatedFor(int zoomLevels);
+  void SetRotationsCreatedFor(int rotations);
+
+  char unknown_0x00[0x6];
+  short modelCount;
+  char unknown_0x08[0x24];
+  uint createdFor;
+};
+
+#pragma code_seg(".text$005EBBF0")
+int cSC43DPlaceableObject_005EBBF0::GetModelCount()
+{
+  return modelCount;
 }
 
 #pragma code_seg(".text$005EBC60")
@@ -243,17 +252,15 @@ void __fastcall FUN_005ebc60(int arg1, int _edx, int arg2)
 }
 
 #pragma code_seg(".text$005EBD60")
-void __fastcall SetZoomLevelsCreatedFor_005EBD60(int arg1, int _edx, int arg2)
+void cSC43DPlaceableObject_005EBBF0::SetZoomLevelsCreatedFor(int zoomLevels)
 {
-  *(uint *)(arg1 + 0x2c) = *(uint *)(arg1 + 0x2c) & 0xffffff83 | arg2 << 2;
-  return;
+  createdFor = createdFor & 0xffffff83 | zoomLevels << 2;
 }
 
 #pragma code_seg(".text$005EBD90")
-void __fastcall SetRotationsCreatedFor_005EBD90(int arg1, int _edx, int arg2)
+void cSC43DPlaceableObject_005EBBF0::SetRotationsCreatedFor(int rotations)
 {
-  *(uint *)(arg1 + 0x2c) = *(uint *)(arg1 + 0x2c) & 0xfffff87f | arg2 << 7;
-  return;
+  createdFor = createdFor & 0xfffff87f | rotations << 7;
 }
 
 #pragma code_seg(".text$005EC930")
@@ -262,10 +269,19 @@ undefined4  FUN_005ec930()
   return 0xa83479ea;
 }
 
-#pragma code_seg(".text$005EC9D0")
-int __fastcall GetOrientation_005EC9D0(int arg1)
+class cSC4PropOccupant_005EC9D0
 {
-  return (int)*(char *)(arg1 + 0x61);
+public:
+  int GetOrientation();
+
+  char unknown_0x00[0x61];
+  signed char orientation;
+};
+
+#pragma code_seg(".text$005EC9D0")
+int cSC4PropOccupant_005EC9D0::GetOrientation()
+{
+  return orientation;
 }
 
 #pragma code_seg(".text$005ECE40")

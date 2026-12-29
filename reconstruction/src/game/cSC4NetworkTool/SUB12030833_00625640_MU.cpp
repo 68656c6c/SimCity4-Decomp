@@ -7,17 +7,12 @@ struct Cell_00625640 { char pad_u1[8]; unsigned mask; char pc[4]; char b10; char
 struct Ed8_00625640 { int a; int b; int c; int d; char pad_0x10[0x18]; };
 struct Ee4_00625640 { int a; int b; int x; int y; };
 struct Ecc_00625640 { unsigned key; char p[0x24]; };
-struct HN_00625640 { HN_00625640* next; unsigned key; char val[0xb4]; int x; };
-struct HIt_00625640 { HN_00625640* n; void* t; };
 struct NetDef_00625640 { char pad_u2[0x150]; int x150; int x154; char pad_0x158[0x20]; };
 struct NetType_00625640 { NetDef_00625640* defs; };
 extern unsigned DAT_00b453a4_00625640[];
 extern unsigned DAT_00aa835c_00625640[];
 extern unsigned DAT_00aa8390_00625640[];
 extern char DAT_00b452f8_00625640[];
-extern char DAT_00b452b0_00625640[];
-extern HN_00625640** DAT_00b452b4_00625640;
-extern HN_00625640** DAT_00b452b8_00625640;
 struct Tool_00625640 {
     char pad_u3[0x44]; Ter_00625640* ter; char pad_0x48[0x50]; E98_00625640* eb; E98_00625640* ee; char pad_0xa0[0x2c];
     Ecc_00625640* cb; Ecc_00625640* ce; char pad_0xd4[4]; Ed8_00625640* db; Ed8_00625640* de; char pad_0xe0[4]; Ee4_00625640* fb; Ee4_00625640* fe;

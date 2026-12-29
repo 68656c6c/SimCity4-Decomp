@@ -73,8 +73,6 @@ struct sStr78   // a string temporary whose destructor is the plain one
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-void RZSTLFree(void *p);   // 0x0090CF63
-
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> { };
@@ -124,11 +122,6 @@ class cRadioSound : public FillOn<cSnd1, 12>
 public:
 	virtual void SetSong(const cRZString *song, int flag) = 0;
 };
-class cRadioQI : public cIGZUnknown
-{
-public:
-	virtual void Set(u32 a, u32 b) = 0;
-};
 
 // the message server (+0x68): slot 7 posts, slot 16 removes a target
 class cMsgServer : public cIGZUnknown
@@ -152,24 +145,6 @@ public:
 
 // the framework (0x008793EC): slots 9-12
 class cIGZSystemService;
-class cIGZFramework2
-{
-public:
-	virtual void s00() {}
-	virtual void s01() {}
-	virtual void s02() {}
-	virtual void s03() {}
-	virtual void s04() {}
-	virtual void s05() {}
-	virtual void s06() {}
-	virtual void s07() {}
-	virtual void s08() {}
-	virtual void AddToTick(cIGZSystemService *service) {}
-	virtual void RemoveFromTick(cIGZSystemService *service) {}
-	virtual void AddToOnIdle(cIGZSystemService *service) {}
-	virtual void RemoveFromOnIdle(cIGZSystemService *service) {}
-};
-cIGZFramework2 *RZGetFramework();  // 0x008793EC
 
 class cIGZSystemService : public cIGZUnknown
 {
@@ -275,7 +250,6 @@ public:
 };
 
 bool RZDirectoryExists(const cRZString &path);   // 0x0091B312 (cdecl)
-extern const char *gRadioDirName;     // 0x00B16064
 
 // message data (slots 9, 14, 28, 29 used) and the message itself
 class cMD0 : public cIGZUnknown
@@ -313,12 +287,6 @@ public:
 	virtual void S5() = 0;
 	virtual cMsgData *GetData() = 0;
 };
-// a station seen through slot 23 (start playing a selection of a kind)
-class cStationX : public FillOn<cIGZRadioStation, 9>
-{
-public:
-	virtual void PlayKind(u32 kind) = 0;
-};
 
 class cIGZMessageTarget : public cIGZUnknown
 {
@@ -326,54 +294,7 @@ public:
 	virtual bool DoMessage(cGZMessage &message) = 0;
 };
 
-// smart pointers to services (game code instantiations, bound by address)
-struct cSvcPtr91
-{
-	cSvcPtr91();    // 0x004302E0
-	~cSvcPtr91();   // 0x00430310
-	cMsgServer *p;
-};
-class cIFinder : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0;
-	virtual void S4() = 0;
-	virtual void S5() = 0;
-	virtual void S6() = 0;
-	virtual void S7() = 0;
-	virtual void S8() = 0;
-	virtual bool GetClassId(u32 *out) = 0;
-};
-struct cFinderPtr
-{
-	cFinderPtr();    // 0x004EDFD0
-	~cFinderPtr();   // 0x004EDF00
-	cIFinder *p;
-};
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();   // 0x0090DDF1
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T *() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 class cIGZService0054B7D5;
-class cIServiceE0203660 : public Fill<7>
-{
-public:
-	virtual const char *GetPath() = 0;
-};
-class cIMsgFramework2;
 
 // the radio as the station sees it (slots 6, 7, 15, 26, 34 used)
 class cRadA : public Fill<6>
@@ -409,12 +330,9 @@ struct cSpinTimer
 	void RestartTimer();
 	char b[0x18];
 };
-struct cLIText { cLIText(); virtual ~cLIText(); u32 b[4]; };       // 0x00578390, 0x00414250
 struct cAlloc { char c; cAlloc() {} };
 struct cListBase { u32 node; cListBase(const cAlloc &a); ~cListBase(); };   // 0x0043AEF0, 0x0043AF20
 struct cStrList { cListBase base; u32 it; cStrList(const cAlloc &a) : base(a) {} };
-struct cHtmlItem;
-void ShuffleRange(cHtmlItem **a, cHtmlItem **b);    // 0x008D3442
 
 struct cPool
 {
@@ -424,8 +342,6 @@ struct cPool
 	cPool();
 	~cPool();
 };
-
-extern const char *gCallSignExt;      // 0x00B16040
 
 class __declspec(novtable) cIRadioStation : public cIGZUnknown
 {

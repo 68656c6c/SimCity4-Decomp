@@ -4,15 +4,8 @@
 // children and keeps the union of their areas.
 #include <vector>
 #include "gzcom.h"
+#include "cRZRect.h"
 
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	char Contains(int32_t x, int32_t y) const;   // 0x00664C60
-	bool IsEmptyRect() const;                    // 0x007C1870
-	int32_t left, top, right, bottom;
-};
 void __stdcall UnionRect(cRZRect *dst, const cRZRect *src);   // 0x005DC980
 
 class cHtmlItem;

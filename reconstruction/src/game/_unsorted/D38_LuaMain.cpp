@@ -1,26 +1,8 @@
 typedef unsigned int uint32_t;
 #define VF(t, o) (*(volatile t *)((char *)this + (o)))
-int FPUGetPrecision();       // 0x00892A0A
-void FPUSetPrecision(int p); // 0x008929E0
-struct cFPUGuard
-{
-	cFPUGuard() : prev(FPUGetPrecision()), changed(prev == 0)
-	{
-		if (changed)
-			FPUSetPrecision(1);
-	}
-	~cFPUGuard()
-	{
-		if (changed)
-			FPUSetPrecision(prev);
-	}
-	int prev;
-	bool changed;
-};
 void *__cdecl operator new[](unsigned int);
 void __cdecl operator delete[](void *);
 void __cdecl operator delete(void *);
-struct cIRel { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct cLuaThreadsR { void Dtor8BCC20(); cLuaThreadsR *Ctor8BD600(); };
 struct LuaMainRaw
 { uint32_t f_0x0; char pad_0x4[0x4]; uint32_t f_0x8; char pad_0xc[0x4]; int f_0x10; char pad_0x14[0x8]; uint32_t f_0x1c; char pad_0x20[0x1c]; void * f_0x3c; 

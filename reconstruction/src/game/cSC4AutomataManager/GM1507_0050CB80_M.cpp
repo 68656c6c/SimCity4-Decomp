@@ -20,7 +20,6 @@ struct VF { virtual float s0(); virtual float s1(); virtual float s2(); virtual 
 struct AmNode { AmNode *next; AmNode *prev; void *val; };
 // std::map node: left,parent,right at +0,+4,+8 (header), color +0xc, key +0x10, val +0x14
 struct AmMapNode { AmMapNode *left; AmMapNode *parent; AmMapNode *right; int color; int key; void *val; };
-struct AmMapIt { AmMapNode *n; };
 // Automaton object: vptr0 at +0, secondary vptr at +4 (calls through piVar[1])
 struct AmHN { AmHN *next; unsigned key; int val; };      // hash map node
 struct AmHIt { AmHN *n; int x; };

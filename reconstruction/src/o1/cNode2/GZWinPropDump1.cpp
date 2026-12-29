@@ -862,13 +862,6 @@ static __declspec(noinline) uint32_t LookupClass(cWinObj *win, cTextBuf *dst)
 }
 #pragma code_seg()
 
-// stack-convention dumpers outside this file (bound by address)
-void Dump95E6F0(void *win, cTextBuf *dst);   // 0x0095E6F0
-void Dump95F9B0(void *win, cTextBuf *dst);   // 0x0095F9B0
-void Dump9647FB(void *win, cTextBuf *dst);   // 0x009647FB
-// register-convention dumpers not matched yet (declared; conventions differ from the original's)
-void Dump9613EE(void *win, cTextBuf *dst);   // 0x009613EE
-
 #define DISPATCH(ID, TYPE, CALL) case ID: { TYPE p = 0; if (obj->QI(ID, (void **)&p)) { CALL; ((cUnkW *)p)->Release(); } break; }
 
 #pragma code_seg()

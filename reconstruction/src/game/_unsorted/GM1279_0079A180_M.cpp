@@ -1,14 +1,10 @@
 //@@block 0079A180
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3(...);
+typedef int code(...);
+ typedef unsigned short wchar_t;
+void int3(...);
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -241,108 +237,6 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_007980d0(int *arg1);
-undefined4 * __fastcall FUN_00799dd0(undefined4 *arg1);
-void  FUN_00799f40(...);
-void __fastcall FUN_00799f50(undefined4 *arg1);
-undefined4 __fastcall FUN_0079a020(undefined4 arg1, int _edx, byte arg2);
-undefined4 __fastcall QueryInterface_0079A040(int *arg1, int _edx, int arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_0079a080(int *arg1, int _edx, int arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_0079a110(int *arg1, int _edx, int arg2, undefined4 *arg3);
-void __fastcall IsPointInWindowScreenCoordinates_0079A180(int *arg1);
-void __fastcall FUN_0079a660(int arg1, int _edx, int arg2);
-void __fastcall FUN_0079a710(int *arg1, int _edx, int arg2);
-undefined4 __fastcall FUN_0079a820(int arg1);
-undefined4 __fastcall FUN_0079a940(int *arg1);
-void __fastcall FUN_0079a9f0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, int arg5);
-undefined4 __fastcall FUN_0079aa70(int arg1);
-void __fastcall FUN_0079ad00(int arg1, int _edx, undefined4 arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
-undefined4 __fastcall FUN_0079b0e0(int arg1);
-undefined4 * __fastcall FUN_0079b6b0(undefined4 *arg1);
-void __fastcall FUN_0079b750(undefined4 *arg1);
-void __fastcall FUN_0079b7b0(int arg1, int _edx, int *arg2);
-int __fastcall FUN_0079b820(int arg1);
-void __fastcall FUN_0079b850(int arg1, int _edx, int arg2);
-undefined4 __fastcall QueryInterface_0079BAB0(int *arg1, int _edx, int arg2, int *arg3);
-void  FUN_0079bc30(...);
-void  FUN_0079bc40(...);
-void  FUN_0079bc50(...);
-void  FUN_0079bc60(...);
-void __fastcall FUN_0079bcd0(int arg1, int _edx, undefined4 arg2);
-undefined4 * __fastcall FUN_0079bd00(undefined4 *arg1);
-undefined4 * __fastcall FUN_0079bd80(undefined4 *arg1, int _edx, byte arg2);
-undefined4 __fastcall Init_0079BDC0(int *arg1);
-undefined4 __fastcall FUN_0079bfc0(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_0079c1d0(int *arg1);
-undefined1 __fastcall IsPointInWindowWindowCoordinates_0079C5C0(int *arg1, int _edx, int arg2, int arg3);
-undefined4 * __fastcall FUN_0079c6a0(undefined4 *arg1);
-void  FUN_0079c730(...);
-undefined4 * __fastcall FUN_0079c780(undefined4 *arg1, int _edx, byte arg2);
-undefined4 __fastcall Init_0079C800(int arg1);
-void __fastcall FUN_0079c9d0(int *arg1, int _edx, void *arg2, void *arg3);
-uint FUN_00407fa0(...);
-uint FUN_00408c20(...);
-uint FUN_0040ae00(...);
-uint FUN_00410f00(...);
-uint FUN_00414250(...);
-uint FUN_004522f0(...);
-uint FUN_0051ca60(...);
-uint FUN_00578390(...);
-uint FUN_005e55e0(...);
-uint FUN_005e5620(...);
-uint FUN_005f9ab0(...);
-uint FUN_005f9f10(...);
-uint FUN_00602b70(...);
-uint FUN_00602be0(...);
-uint FUN_00663f80(...);
-uint FUN_00798220(...);
-uint FUN_0079baf0(...);
-uint FUN_0079bb70(...);
-uint FUN_008d8bc0(...);
-uint FUN_0090cf54(...);
-uint FUN_0090cf63(...);
-uint FUN_00913c1a(...);
-uint FUN_00913c72(...);
-uint FUN_00913d7a(...);
-uint FUN_009944f9(...);
-uint FUN_00994554(...);
-uint FUN_00994d12(...);
-uint QueryInterface_0099B774(...);
-uint FUN_0099b94a(...);
-uint FUN_0099ba3e(...);
-uint FUN_0099ba92(...);
-uint FUN_0099bc31(...);
-uint FUN_0099c2c3(...);
-uint FUN_0099ccf0(...);
-uint FUN_0099d3d2(...);
-uint FUN_0099d938(...);
-uint FUN_0099e1a2(...);
-uint FUN_009c218f(...);
-uint FUN_009c21c5(...);
-uint FUN_009c2b7b(...);
-uint FUN_009c2cec(...);
-uint FUN_009dd1d0(...);
-extern undefined DAT_00a83968;
-extern undefined DAT_00b43c94;
-extern undefined DAT_00b43cac;
-extern undefined DAT_00b43cb0;
-extern undefined DAT_00b43cb8;
-extern undefined DAT_00b43dc8;
-extern undefined DAT_00b4dfdc;
-extern undefined DAT_00b4dfe0;
-extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00ab6770;
-extern undefined PTR_FUN_00ab69d0;
-extern undefined PTR_FUN_00ab6fe4;
-extern undefined PTR_FUN_00ab7010;
-extern undefined PTR_FUN_00ab7020;
-extern undefined PTR_FUN_00ab7078;
-extern undefined PTR_FUN_00ab75c0;
-extern undefined PTR_FUN_00ab7640;
-extern undefined PTR_FUN_00ab78a0;
-extern undefined PTR_PTR_00a86864;
-extern undefined PTR_PTR_00ab6718;
-extern uint iRam00000000;
 
 /* mac: cSC4WinCalloutBox::Init (mac 002dd88a, const) */
 

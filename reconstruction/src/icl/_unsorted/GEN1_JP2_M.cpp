@@ -17,20 +17,6 @@ typedef struct {
 	float dpi, fps;
 	int reserved[3];
 } GINFO;
-typedef struct {
-	int signature, size, version;
-	unsigned int canimport : 1, canexport : 1, importpacked : 2, exportpacked : 2, import8 : 1, export8 : 1,
-		import32 : 1, export32 : 1, multiframe : 1, multifile : 1, multisize : 1, framebuffer : 1, external : 1,
-		usesfile : 1, globalpalette : 1, greyscale : 1, startcolour : 1, dotsubtype : 1, resizable : 1,
-		reserved2 : 1, reserved3 : 1, importstream : 1, exportstream : 1, movie : 1, mipmap : 1, font : 1,
-		obsolete : 1, file64 : 1, firstextension : 1, pad : 1;
-	int maxcolours, maxframename, defaultquality;
-	int mactype[8];
-	char extensions[8][8];
-	char authorstr[32], versionstr[8], shorttypestr[8], wordtypestr[16], longtypestr[32];
-	unsigned int maxalphabits : 8, maxredbits : 8, maxgreenbits : 8, maxbluebits : 8;
-	unsigned int maxwidth, maxheight, alignwidth, alignheight, pad2[4];
-} GABOUT;
 typedef struct { int signature, size, frames, framenum; void *gstream; void *gref; } GINSTANCE;
 static __inline unsigned int ggetm(const void *src, int bytes)
 {
@@ -49,22 +35,10 @@ void *__stdcall gen1_Alloc_90CD3D(int n);
 unsigned char __stdcall gen1_Free_90CD4A(void *p);
 void __stdcall gen1_Close_90CD59(void *h);
 int __stdcall gen1_Rd_90CD65(void *h, void *buf, int n);
-int __stdcall gen1_Wr_90CD8C(void *h, void *buf, int n);
 int __stdcall gen1_Seek_90CDB3(void *h, int lo, int hi);
-int __stdcall gen1_Len_90CDCC(void *h);
-void *__stdcall gen1_Open_90CE9E(const char *name);
 void gen1_Unlink_9F3507(const char *name);
-GINFO *gen1_BmpInfo_A0CE00(GINSTANCE *gx, int frame);
-int gen1_BmpOpen_A0CD90(GINSTANCE *gx, void *h, const char *name, int flag);
 int __stdcall gen1_BmpRead_A0D4F0(GINSTANCE *gx, GINFO *gi, void *dst, int rb);
 }
-extern int gen1_jp2state;      // 0xBAE260
-extern char *gen1_jp2enc;      // 0xB1AF98
-extern char *gen1_jp2dec;      // 0xB1AF94
-extern char gen1_jp2encbuf[];  // 0xBADE60
-extern char gen1_jp2decbuf[];  // 0xBAE060
-extern int gen1_quiet;         // 0xB18EC8
-extern FILE gen1_stdio[];      // 0xB18EB8
 #pragma code_seg(".text$00A053A0")
 int gen1_stricmp_A053A0(const char *a, const char *b)
 {

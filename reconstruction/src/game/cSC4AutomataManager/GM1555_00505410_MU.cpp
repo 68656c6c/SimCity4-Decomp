@@ -18,7 +18,6 @@ struct VF_00505410 { virtual float s0_00505410(); virtual float s1(); virtual fl
 struct AmNode_00505410 { AmNode_00505410 *next; AmNode_00505410 *prev; void *val; };
 // std::map node: left,parent,right at +0,+4,+8 (header), color +0xc, key +0x10, val +0x14
 struct AmMapNode_00505410 { AmMapNode_00505410 *left; AmMapNode_00505410 *parent; AmMapNode_00505410 *right; int color; int key; void *val; };
-struct AmMapIt_00505410 { AmMapNode_00505410 *n; };
 // Automaton object: vptr0 at +0, secondary vptr at +4 (calls through piVar[1])
 struct AmHN_00505410 { AmHN_00505410 *next; unsigned key; int val; };      // hash map node
 struct AmHIt_00505410 { AmHN_00505410 *n; int x; };

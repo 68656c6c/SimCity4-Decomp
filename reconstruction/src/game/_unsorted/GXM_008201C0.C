@@ -1,16 +1,11 @@
 #include <windows.h>
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
-typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf_008201C0 FILE; typedef int BOOL; typedef struct _tiddata_008201C0 *_ptiddata;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code();
+typedef int bool; typedef unsigned short wchar_t;
 #define int3() do{}while(0)
-typedef unsigned long long uint5; typedef unsigned long long uint6; typedef unsigned long long uint7; typedef int int3; typedef long long int5; typedef long long int6; typedef long long int7; typedef unsigned long long ulonglong2; typedef unsigned char undefined9;
+typedef int int3;
 #define true 1
 #define false 0
 #define swi(x) ((code*)0)
@@ -245,16 +240,7 @@ typedef unsigned long long uint5; typedef unsigned long long uint6; typedef unsi
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_0081e740(int param_1, int _edx, int param_2);
-LRESULT  FUN_0081f770(HWND param_1, UINT param_2, WPARAM param_3, uint param_4);
-undefined4 __fastcall FUN_0081f7d0(int param_1);
-undefined4 __fastcall FUN_0081f8d0(int param_1);
 void  FUN_008201c0(SOCKET param_1);
-uint FUN_005e55e0();
-uint FUN_005e5620();
-extern undefined DAT_00007f00;
-extern undefined DAT_00007f03;
-typedef uint tagWNDCLASSA;
 
 
 

@@ -1,3 +1,7 @@
+"/alternatename:?RZGetFramework@@YAPAUcIGZFrameWork_0082C830@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
+"/alternatename:?RZGetFramework@@YAPAUcIGZFramework2_0042EC30@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
+"/alternatename:?RZGetFramework@@YAPAUcIGZFramework60_00602290@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
+"/alternatename:?RZGetFramework@@YAPAUcIGZFramework@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?RZGetFramework@@YAPAUcIGZFrameworkLike@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?RZGetFramework@@YAPAUcIGZFrameworkX_008B1BF0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?RZGetFramework@@YAPAUcIGZFramework_0049FCD0_0049FCD0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
@@ -904,5 +908,3 @@
 "/alternatename:?ReadStrings_00424450@@YA_NPAVcIGZLua_00424450@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z=?ReadTableAsArray_005FCE90@@YA_NPAUIScriptStack_005FCE90@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z"
 "/alternatename:?ReadSubject_004082F0@@YAXPAVcIGZIStream_004082F0@@IPAXH@Z=?F_005D9730@@YA_NPAUS_005D9730@@HPAPAXH@Z"
 "/alternatename:?ReadSurface@cClassA2FFB5D3_0090BD07@@QAE_NPAVcIGimexSurface_0090BD07@@PBUGRect_0090BD07@@PAUGBmpDesc_0090BD07@@PAX@Z=?ReadSurface@cClassA2FFB5D3@@QAE_NPAVcIGimexSurface@@PBUGRect@@PAUGBmpDesc@@PAX@Z"
-"/alternatename:?ReadTableAsArray19@@YA_NPAULua19@@AAUFV19@@H@Z=?F_005FC100_005FC100@@YAEPAUL_005FC100_005FC100@@PAUFV_005FC100_005FC100@@H@Z"
-"/alternatename:?ReadTableAsArray_0051F2A0@@YA_NPAVcIGZLuaState_0051F2A0@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z=?ReadTableAsArray_005FCE90@@YA_NPAUIScriptStack_005FCE90@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z"

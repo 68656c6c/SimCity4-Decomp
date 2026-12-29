@@ -1,4 +1,6 @@
 // cSCExemplarResourceView_006697D0: removes the selected property (class and interfaces as in the matched 0066A590 and 00669990)
+#include "cRZRect.h"
+
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 typedef int int32_t;
@@ -8,7 +10,6 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 };
-struct cRZRect { int left, top, right, bottom; };
 struct cGZPersistResourceKey { uint32_t type, group, instance; };
 class cIGZWinGrid_006697D0 : public cIGZUnknown {      // iid 0xDAA6B9BE, slots as in the integrated cGZWinGrid
 public:

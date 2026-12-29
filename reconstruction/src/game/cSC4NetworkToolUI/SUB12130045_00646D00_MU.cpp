@@ -1,31 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4NetworkToolUI_00aa9128_VT_00646D00 {        // vtable 00aa9128, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0_00646D00(int, int);   // +0x0
-    virtual int slot1_00646D00();   // +0x4
-    virtual int slot2_00646D00();   // +0x8
-    virtual int DoWinProcMessage_00646D00(int, int);   // +0xc
-    virtual int DoWinMsg_00646D00(int, int, int, int, int);   // +0x10
-};
-struct cSC4NetworkToolUI_00aa9140_VT_00646D00 {        // vtable 00aa9140, 17 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Shutdown();   // +0xc
-    virtual int ViewInputControlId_00646D00();   // +0x10
-    virtual int CursorId_00646D00();   // +0x14
-    virtual int PenWidth_00646D00();   // +0x18
-    virtual int EnterUI_00646D00();   // +0x1c
-    virtual int LeaveUI_00646D00();   // +0x20
-    virtual int OnMouseDownL_00646D00(int, int, int);   // +0x24
-    virtual int OnMouseUpL_00646D00(int, int, int);   // +0x28
-    virtual int OnMouseMove_00646D00(int, int, int);   // +0x2c
-    virtual int CancelInput_00646D00();   // +0x30
-    virtual int IsActive_00646D00();   // +0x34
-    virtual int DirectionalCursorBase_00646D00();   // +0x38
-    virtual int LastDragDirection_00646D00();   // +0x3c
-    virtual int AttachToView_00646D00(int);   // +0x40
-};
-// ---- end generated types ----
 //@@block 00646D00
 #include <vector>
 #include <algorithm>
@@ -36,7 +8,6 @@ struct cSC4NetworkToolUI_00aa9140_VT_00646D00 {        // vtable 00aa9140, 17 sl
 #define V16 V4 V4 V4 V4
 void __cdecl FUN_0090cf63_00646D00(void *);
 struct G696Vec_00646D00 { int *b, *e, *c; void FUN_00606870(); void FUN_00645a60_00646D00(int *); void FUN_00645ca0_00646D00(int *, int *); };
-int *__cdecl FUN_008bc520_00646D00(int *, int *, int *);
 struct G696S_00646D00 { int vt; char *p; int x8[3]; void FUN_00578390(); };
 struct G696R4_00646D00 { int a, b, c, d; };
 struct G696W_00646D00 {

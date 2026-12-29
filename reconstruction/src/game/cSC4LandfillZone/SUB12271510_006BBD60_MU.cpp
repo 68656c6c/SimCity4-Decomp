@@ -2,11 +2,8 @@
 // Classes as in the matched 006BC150 (AddRegionToZone).
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
-struct cRZRect
-{
-	int left, top, right, bottom;
-};
 void *GameNew_006BBD60(uint32_t size);   // 0x005E55E0
 void GameDelete_006BBD60(void *p);       // 0x005E5620
 // one bit for each cell

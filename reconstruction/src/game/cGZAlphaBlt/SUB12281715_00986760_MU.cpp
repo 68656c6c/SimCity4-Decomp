@@ -2,11 +2,11 @@
 // Blends one colour over a rectangle of a 16 or 32 bit surface (names inferred).
 // Pixel formats: 4 and 6 use the 555 blender, 5 the 565, 7 the 4444, 9 the 8888 blender.
 #include "sc4_asm.h"
+#include "cRZRect.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 
-struct cRZRect { int left, top, right, bottom; };
 struct cGZPixelFormat { int type; int bitsPerPixel; };
 class cIGZBuffer
 {

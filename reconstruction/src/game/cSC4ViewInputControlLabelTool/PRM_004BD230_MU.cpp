@@ -1,13 +1,5 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned bool undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_004BD230; typedef unsigned int undefined4; typedef unsigned long long undefined5_004BD230;
-typedef unsigned long long undefined6_004BD230; typedef unsigned long long undefined7_004BD230; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_004BD230; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_004BD230; typedef unsigned int uint3_004BD230;
-typedef int code(...); typedef long double float10_004BD230; typedef unsigned short wchar16_004BD230; typedef int bool32_004BD230;
-typedef unsigned int dword_004BD230; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_004BD230;
-typedef struct _iobuf_004BD230 FILE; typedef long BOOL; typedef struct _tiddata_004BD230 *_ptiddata_004BD230; void int3_004BD230(...);
+typedef unsigned int undefined4;
+ typedef unsigned short wchar_t;
 #define true 1
 #define false 0
 extern undefined4 DAT_00b21830_004BD230;

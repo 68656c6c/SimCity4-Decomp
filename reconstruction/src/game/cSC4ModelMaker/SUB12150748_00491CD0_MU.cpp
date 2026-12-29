@@ -6,8 +6,6 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-void *__cdecl FUN_0090cf54_00491CD0(unsigned);
-void __stdcall FUN_0090cf63_00491CD0(void *);
 
 struct G603Rc_00491CD0 { int x0, y0, x1, y1; };
 struct G603Pt_00491CD0 { int x, y; };

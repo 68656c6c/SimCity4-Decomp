@@ -25,7 +25,6 @@ struct cHost
 	void SetR10(cIGZUnknown *p);          // 0x0094C375
 	void SetR8(cIGZUnknown *p);           // 0x0094C3A1
 };
-struct cIProv : public cIGZUnknown { virtual cIGZUnknown *Get() = 0; };   // slot 3
 __forceinline void **ZeroOut(cIGZUnknown **pp) { *pp = 0; return (void **)pp; }
 
 SLOTU(cIFwd63, 0xfc, uint32_t, ())

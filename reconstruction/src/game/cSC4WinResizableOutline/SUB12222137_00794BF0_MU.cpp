@@ -5,6 +5,7 @@
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
 #include "gzcom.h"
+#include "cRZRect.h"
 
 // codegen-only: a copy of cIGZString.h with novtable added, because the original constructors store only
 // the cRZString vtable (no interface vtable store before it).
@@ -97,19 +98,6 @@ protected:
 };
 
 
-
-struct cRZRect
-{
-	int left;
-	int top;
-	int right;
-	int bottom;
-
-	cRZRect(int newLeft, int newTop, int newRight, int newBottom)
-		: left(newLeft), top(newTop), right(newRight), bottom(newBottom) {}
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-};
 
 class cIGZBuffer
 {

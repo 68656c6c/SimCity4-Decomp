@@ -153,76 +153,9 @@ public:
 	virtual void GeneralMessagePostToTarget(cRZMessage2Standard *msg, cIGZUnknown *target) = 0;
 };
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
-// the first message server (0xB43CC8): slots 9 and 10 used by the pumps
-class cIGZMessageServer1 : public cIGZUnknown
-{
-public:
-	virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8();
-	virtual void Process(int arg);   // +0x24
-	virtual int HasMessages();      // +0x28
-};
-extern cIGZMessageServer1 *gMessageServer1;   // 0x00B43CC8
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual bool AddSystemService(class cIGZSystemService *s) = 0;
-	virtual bool RemoveSystemService(class cIGZSystemService *s) = 0;
-	virtual bool GetSystemService(uint32_t srvid, uint32_t riid, void **ppService) = 0;
-};
-cIGZFramework *RZGetFramework();  // 0x008793EC
-
-class cRZTimer
-{
-public:
-	cRZTimer(int mode);
-	~cRZTimer();
-	void Restart();
-	uint32_t GetElapsedTime();
-	void Sub(uint32_t a, uint32_t b);   // 0x0089045A (name unknown)
-	void Stop();    // 0x008905F0
-	void Reset();   // 0x0088FF0A
-private:
-	uint32_t data[6];
-};
-class cSpinTimer : public cRZTimer
-{
-public:
-	cSpinTimer(int mode);   // 0x0088FEDF
-	~cSpinTimer();          // 0x00A6D837
-	void Start();           // 0x0089058F
-};
-class cRZThread { public: static void SleepCurrentThread(uint32_t microseconds); };
-
-// service pointer (game-code copy; its destructor is out of line)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame()
-	{
-		srv = 0;
-		if (cIGZFramework *fw = RZGetFramework())
-			fw->GetSystemService(srvid, iid, (void **)&srv);
-	}
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
-typedef cRZSysServPtrGame<cIGZMessageServer2, 0x652294C7, 0x04FA845B> cMessageServer2Ptr;
-class cGlobalCA8 : public cIGZUnknown { public: virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42();  virtual void Slot43(); };
-extern cGlobalCA8 *gGlobalCA8;   // 0x00B43CA8
 class cIGZIStream;
 class cIGZOStream;
-
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();
 
 class cIGZOStream : public cIGZUnknown
 {
@@ -275,7 +208,6 @@ public:
 };
 
 struct RetainedRecordData { uint32_t type, group, instance; std::vector<char> data; };
-extern float gCellsPerUnit;
 class cIGZMessageTarget2 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2 *msg) = 0; };
 class cGZPersistResource   // framework base (+0xC, vtable 0xA87590); 0x14 bytes
 {
@@ -424,7 +356,6 @@ public:
 
 #define AT(T, off) (*(T *)((char *)this + (off)))
 extern const float gFloatMin;   // 0xA81054
-extern float gCellsPerUnit;     // 0xB07F28 (name inferred)
 
 class cSC4City : public cISC4City, public cIGZMessageTarget2, public cIGZSerializable, public cGZPersistResource
 {
@@ -854,17 +785,7 @@ void cSC4City::ToggleSimulationMode()
 			AT(cISimulatorTime *, 0x158)->SetInCityTime(false);
 	}
 }
-uint32_t FUN_005DBD40();
-void __cdecl FUN_00601C10(cSC4City *city);
 void __cdecl FUN_00602100(cSC4City *city);
-class cIService913D7A : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetValue1();   // +0x1C
-	virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27();
-	virtual uint32_t GetValue2();   // +0x70
-};
-cIService913D7A *RZGetService913D7A();   // 0x00913D7A
 #pragma code_seg(".text$0045A440")
 cSC4City::~cSC4City()
 {

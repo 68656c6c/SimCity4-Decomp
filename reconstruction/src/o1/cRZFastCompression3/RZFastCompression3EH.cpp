@@ -42,15 +42,11 @@ protected:
 	bool quickCompression;   // +0x08
 };
 
-uint32_t refpack(const uint8_t *from, int len, uint8_t *dest, uint32_t maxback, int quick);
-uint32_t matchlen(const uint8_t *s, const uint8_t *d, uint32_t maxmatch);
-
 // (0x8359908E: GZIID_cIGZCompression)
 
 uint32_t refpackencode(const uint8_t *src, uint32_t length, uint8_t *dest, int *options);
 uint32_t decoderef(const uint8_t *compresseddata, uint32_t *compressedsize, uint8_t *dest);
 uint32_t refpackunpackedsize(const uint8_t *data);
-uint32_t ggetm(const void *src, int bytes);
 
 // (the original packs the destination and value into a small block
 

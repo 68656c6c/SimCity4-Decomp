@@ -44,28 +44,6 @@ class cIGZIStream : public cIGZUnknown
 {
 };
 
-class cRZNullOStream : public cIGZOStream
-{
-public:
-	cRZNullOStream();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-private:
-	uint8_t data[0x10 - 4];
-};
-
-class cRZNullIStream : public cIGZIStream
-{
-public:
-	cRZNullIStream();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-private:
-	uint8_t data[0x14 - 4];
-};
-
 class cRZCriticalSection
 {
 public:
@@ -75,22 +53,6 @@ public:
 private:
 	void *platformData;
 };
-
-// Locks a critical section for its lifetime (constructor at 0x0048C9F0; see
-// RZMessage2Standard.cpp for why the vtable slot is a plain member).
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
-
-// SetEnvironmentVariable() wrapper (0x0090FF9C)
-bool RZSetEnvironmentVariable(const char *name, const char *value);
 
 enum FrameworkState
 {
@@ -235,12 +197,6 @@ protected:
 };
 
 #include <vector>
-class tServicePointerVector : public std::vector<cIGZSystemService *>
-{
-public:
-	void PushBackNotInline(cIGZSystemService *const &service);
-	iterator EraseNotInline(iterator first, iterator last);
-};
 #pragma code_seg(".text$0087A74B")
 void cGZFramework::OnTick(uint32_t totalTickFrames)
 {

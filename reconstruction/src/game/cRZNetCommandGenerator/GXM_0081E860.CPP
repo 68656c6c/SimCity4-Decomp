@@ -18,7 +18,6 @@ undefined2 __fastcall FUN_0081e760(int param_1);
 int FUN_0081e7b0(...);
 void __fastcall FUN_0081e7d0(undefined2 *param_1, int _edx, undefined2 param_2, undefined4 param_3);
 int QueryInterface_0081E800(...);
-int __fastcall Release_0081E860(int *param_1);
 void __fastcall FinalRelease_0081E880(int *param_1);
 int FUN_0081e8a0(...);
 int FUN_0081e8b0(...);
@@ -135,17 +134,28 @@ extern undefined PTR_PTR_00a81174;
 
 
 
-#pragma code_seg(".text$0081E860")
-int __fastcall Release_0081E860(int *param_1)
+class cRZNetCommandGenerator_0081E860
 {
-  int iVar1;
-  
-  if (1 < (uint)param_1[3]) {
-    iVar1 = param_1[3] - 1;
-    param_1[3] = iVar1;
-    return iVar1;
+public:
+  virtual int vfn_0x00();
+  virtual int vfn_0x04();
+  virtual int Release();
+  virtual int vfn_0x0c();
+  virtual int vfn_0x10();
+  virtual int vfn_0x14();
+  virtual int vfn_0x18();
+
+  char unknown_0x04[0x8];
+  uint refCount;
+};
+
+#pragma code_seg(".text$0081E860")
+int cRZNetCommandGenerator_0081E860::Release()
+{
+  if (refCount > 1) {
+    return --refCount;
   }
-  (**(code **)(*param_1 + 0x18))();
+  vfn_0x18();
   return 0;
 }
 

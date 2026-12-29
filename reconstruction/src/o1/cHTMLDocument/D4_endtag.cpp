@@ -62,14 +62,8 @@ protected:
 	uint32_t refCount;
 };
 
-// string temporary whose destructor drops the vptr store (ctor 0x00408480)
-struct sStrCD5 { virtual void V0(); std::string s; uint32_t rc; sStrCD5(const char *p); };
-
 // ---- cHtmlParserView model (names inferred) ----
 #define FLD(t, o) (*(t *)((char *)this + (o)))
-struct sTagSetD4 { char pad_0xad[12]; };
-extern sTagSetD4 gTS_B624A4, gTS_B624B8, gTS_B624C4, gTS_B624D0, gTS_B624DC, gTS_B624E8, gTS_B624F4, gTS_B62500, gTS_B6250C, gTS_B62518;
-bool IsInTagSet(int tag, const sTagSetD4 &set);   // 0x008FEE4A (cdecl)
 
 class cHtmlItem
 {
@@ -83,29 +77,10 @@ public:
 	virtual ~cHtmlSink();
 	virtual void Add(cHtmlItem *item);
 };
-struct cHtmlItemBlk : public cHtmlItem { cHtmlItemBlk(int kind, int idx); char pad_0xad[4]; };   // 0x908704, size 0x2c
-struct cHtmlItemY : public cHtmlItem { cHtmlItemY(); };   // 0x8FED34, size 0x28
-struct cHtmlItemZ : public cHtmlItem { cHtmlItemZ(); void SetStr(cRZString *s); char pad_0xad[0x14]; };   // SetStr 0x8FE68F   // 0x8FEE14, size 0x3c
-struct cTagEntry { char pad_0xad[0x18]; int id; };
-struct cTagMap { cTagEntry *Find(const sStrCD5 *key); };   // 0x8FEAD9
-extern cTagMap gTagMap;   // 0xB624A4
 
 template <int N> struct Idx4 {};
 template <int N> struct Fill4 : Fill4<N - 1> { virtual void f(Idx4<N>) = 0; };
 template <> struct Fill4<0> {};
-template <int O> struct VCall0b : Fill4<O / 4> { virtual bool s() = 0; };
-struct cColorSvc : Fill4<0x88 / 4> { virtual unsigned MakeColor(long r, long g, long b) = 0; };
-cColorSvc *GetColorSvc();   // 0x913C1A
-struct cHtmlItemTd : public cHtmlItem { cHtmlItemTd(); void F9083C5(cRZString *s); void F8FE64E(cRZString *s); char pad_0xad[0x6c]; };   // ctor 0x908723, size 0x94
-struct cURL2
-{
-	cURL2();   // 0x8216E0
-	~cURL2();   // 0x8128A0
-	void Resolve(cRZString *rel, void *base);   // 0x823A90
-	cRZString *Get();   // 0x8216C0
-	char pad_0xad[0xc0];
-};
-struct cDocBg { char pad_0xad[0x40]; char flag; void F8FE5D1(unsigned *c); void F9081D2(cRZString *s); void F90820F(cRZString *s); void F90824C(cRZString *s); };
 class cHtmlParserView : public Fill4<0x40 / 4>
 {
 public:
@@ -152,13 +127,8 @@ public:
 	void F9056DA();
 	bool TryAttr(const void *name, cRZString *out, int flag);   // 0x90072C
 };
-void __stdcall HtmlAssign(void *dst, cHtmlItem *item);   // 0x8FE6E2
-struct sIntVec { int *b; int *e; void PushBack(const int *p); };   // 0x8FF7B6
-struct sItemVec { void PushBack(cHtmlItem *const *p); };   // 0x8FF785
 
 // ---- vcall helpers (work/d7/prelude.txt) ----
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define VF(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -178,10 +148,6 @@ template <int O, class R, class A, class B, class C> __forceinline R vcall(void 
 template <int O, class R, class A, class B, class C, class D> __forceinline R vcall(void *o, A a, B b, C c, D d) { return ((VT4<O, R, A, B, C, D> *)o)->s(a, b, c, d); }
 template <int O, class R, class A, class B, class C, class D, class E> __forceinline R vcall(void *o, A a, B b, C c, D d, E e) { return ((VT5<O, R, A, B, C, D, E> *)o)->s(a, b, c, d, e); }
 template <int O, class R, class A, class B, class C, class D, class E, class F> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f) { return ((VT6<O, R, A, B, C, D, E, F> *)o)->s(a, b, c, d, e, f); }
-struct Rect { int l, t, r, b; };
-void RZFree(void *);   // 0x005E5620
-void *RZSTLAlloc(unsigned int);   // 0x0090CF54
-void RZSTLFree(void *);   // 0x0090CF63
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G> struct VT7 : Fill<O / 4> { virtual R s(A, B, C, D, E, F, G) = 0; };
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H> struct VT8 : Fill<O / 4> { virtual R s(A, B, C, D, E, F, G, H) = 0; };
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H, class I> struct VT9 : Fill<O / 4> { virtual R s(A, B, C, D, E, F, G, H, I) = 0; };

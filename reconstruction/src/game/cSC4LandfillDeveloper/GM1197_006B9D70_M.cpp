@@ -1,35 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4LandfillDeveloper_VT {        // vtable 00ab157c, 13 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetEfficiency(int);   // +0x14
-    virtual int GetSimulatorType();   // +0x18
-    virtual int GetTotalBorrowed();   // +0x1c
-    virtual int GetCurrentBudget();   // +0x20
-    virtual int GetZoningCost(int);   // +0x24
-    virtual int GetLandfillUsage(int, int);   // +0x28
-    virtual int GetLandfillTileCount();   // +0x2c
-    virtual int GetLandfillZoneFromCell(int, int);   // +0x30
-};
-struct cISC4LandfillDeveloper_VT {        // interface of cSC4LandfillDeveloper, 13 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetEfficiency(int);   // +0x14
-    virtual int GetSimulatorType();   // +0x18
-    virtual int GetTotalBorrowed();   // +0x1c
-    virtual int GetCurrentBudget();   // +0x20
-    virtual int GetZoningCost(int);   // +0x24
-    virtual int GetLandfillUsage(int, int);   // +0x28
-    virtual int GetLandfillTileCount();   // +0x2c
-    virtual int GetLandfillZoneFromCell(int, int);   // +0x30
-};
-// ---- end generated types ----
 //@@block 006B9D70
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

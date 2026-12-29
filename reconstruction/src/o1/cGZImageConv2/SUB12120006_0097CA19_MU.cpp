@@ -8,19 +8,12 @@
 
 class cIGZString;
 class cIGZVariant;
-class cIGZSerializable_0097CA19;
-class cIGZOStream_0097CA19;
-class cIGZIStream_0097CA19;
 
 struct cGZPersistResourceKey
 {
 	uint32_t type;
 	uint32_t group;
 	uint32_t instance;
-};
-
-class cIGZPersistDBSegment_0097CA19 : public cIGZUnknown
-{
 };
 
 class cIGZPersistDBRecord_0097CA19 : public cIGZUnknown
@@ -146,21 +139,7 @@ struct tBih_0097CA19          // BITMAPINFOHEADER
 	uint32_t clrImportant;
 };
 
-struct tBmi_0097CA19          // BITMAPINFO with 256 colors
-{
-	tBih_0097CA19 h;
-	uint32_t pal[256];
-};
-
 #pragma pack(push, 2)
-struct tBfh_0097CA19          // BITMAPFILEHEADER
-{
-	uint16_t type;
-	uint32_t size;
-	uint16_t reserved1;
-	uint16_t reserved2;
-	uint32_t offBits;
-};
 #pragma pack(pop)
 
 struct tHdr5_0097CA19         // the game's own 0x14 byte image header
@@ -177,12 +156,6 @@ struct tHdr3_0097CA19
 	uint32_t type;
 	uint32_t width;
 	uint32_t height;
-};
-
-struct sCodec_0097CA19
-{
-	bool Decode_0097CA19(const unsigned char *src, unsigned int len, unsigned char *dst, unsigned int *outLen);   // 0x00920B55
-	bool Encode_0097CA19(const unsigned char *src, int len, unsigned char *dst, unsigned int *outLen);            // 0x00920C9F
 };
 
 class cGZPersistResourceImpl_0097CA19 : public cIGZUnknown
@@ -208,14 +181,6 @@ public:
 	cGZPersistResourceKey key;       // +0xC
 };
 
-class cGZCOMFwk_0097CA19
-{
-public:
-	virtual bool v0_0097CA19(); virtual bool v1_0097CA19(); virtual bool v2_0097CA19();
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);
-};
-cGZCOMFwk_0097CA19 *GZCOM();   // 0x0090DDF1
-
 // the converter interface at +0x18 (all slots pure in the original vtable 0x00AD96EC)
 class cIGZImgConv_0097CA19 : public cIGZUnknown
 {
@@ -226,8 +191,6 @@ public:
 	virtual bool Load(cIGZPersistDBSerialRecord_0097CA19 *rec, const tFmt_0097CA19 *fmt) = 0;  // +0x18
 	virtual bool Save(cIGZPersistDBSerialRecord_0097CA19 *rec, uint32_t type) = 0;    // +0x1C
 };
-
-bool __cdecl Fn931CF0_0097CA19(tBuf_0097CA19 *buf, uint32_t a);   // 0x00931CF0
 
 class cGZImageConv2_0097CA19 : public cGZPersistResourceImpl_0097CA19, public cIGZImgConv_0097CA19
 {

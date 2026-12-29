@@ -8,9 +8,7 @@
 #include "cIGZString.h"
 
 extern "C" int __cdecl isupper(int);
-extern "C" int __cdecl islower(int);
 extern "C" int __cdecl tolower(int);
-extern "C" int __cdecl toupper(int);
 
 class cRZString : public cIGZString, public std::string
 {

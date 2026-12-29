@@ -1,37 +1,4 @@
 #include <hash_map>
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4CivicBuildingSimulator_00ab0c54_VT_0069D920 {        // vtable 00ab0c54, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_0069D920(int, int);   // +0x0
-    virtual int slot1_0069D920();   // +0x4
-    virtual int slot2_0069D920();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4CivicBuildingSimulator_00ab0c7c_VT_0069D920 {        // vtable 00ab0c7c, 10 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int IsBuildingExcluded_0069D920(int);   // +0x14
-    virtual int GetConditionalBuildingStatus_0069D920(int);   // +0x18
-    virtual int UpdateConditionalBuildingStatus_0069D920(int, int);   // +0x1c
-    virtual int GetLandmarkCount_0069D920();   // +0x20
-    virtual int slot9_0069D920(int);   // +0x24
-};
-struct cISC4CivicBuildingSimulator_VT_0069D920 {        // interface of cSC4CivicBuildingSimulator, 9 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef__shared_code__0069D920();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int IsBuildingExcluded_0069D920(int);   // +0x14
-    virtual int GetConditionalBuildingStatus_0069D920(int);   // +0x18
-    virtual int UpdateConditionalBuildingStatus_0069D920(int, int);   // +0x1c
-    virtual int GetLandmarkCount_0069D920();   // +0x20
-};
-// ---- end generated types ----
 //@@block 0069D920
 #include <hash_set>
 #include <hash_map>

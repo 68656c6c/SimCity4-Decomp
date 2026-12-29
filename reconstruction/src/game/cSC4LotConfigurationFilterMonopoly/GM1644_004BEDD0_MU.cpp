@@ -1,26 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4LotConfigurationFilterMonopoly_00a906c0_VT_004BEDD0 {        // vtable 00a906c0, 5 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int IsLotConfigurationIncluded_004BEDD0(int);   // +0xc
-    virtual int slot4_004BEDD0(int);   // +0x10
-};
-struct cSC4LotConfigurationFilterMonopoly_00a906d4_VT_004BEDD0 {        // vtable 00a906d4, 5 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int slot3_004BEDD0(int);   // +0xc
-    virtual int slot4_004BEDD0(int);   // +0x10
-};
-struct cSC4LotConfigurationFilterMonopoly_00ab36fc_VT_004BEDD0 {        // vtable 00ab36fc, 5 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int slot3_004BEDD0(int);   // +0xc
-    virtual int slot4_004BEDD0(int);   // +0x10
-};
-// ---- end generated types ----
 //@@block 004BEDD0
 #ifndef VP
 #define VP_(a,b) a##b

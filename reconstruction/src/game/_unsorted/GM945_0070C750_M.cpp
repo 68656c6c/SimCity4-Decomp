@@ -4,8 +4,6 @@ extern "C" void __cdecl FUN_0090cf63(void *);
 void __fastcall FUN_004638b0(void *p);
 void __fastcall FUN_007075c0(void *p);
 void __fastcall FUN_00706430(void *p);
-void __fastcall E_70c3f0(M94 *m, int _edx, int *n);
-void __fastcall E_704a50(M94 *m, int _edx, int *n);
 #define CLR(E, off) { M94 *m = (M94 *)((char *)t + off); \
     if (m->cnt) { m->E((int *)m->head[1]); m->head[2] = (int)m->head; m->head[1] = 0; m->head[3] = (int)m->head; m->cnt = 0; } \
     if (m->head) FUN_0090cf63(m->head); }

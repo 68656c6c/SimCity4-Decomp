@@ -14,7 +14,6 @@
 
 class cIGZSerializable;
 class cIGZPersistResource2;
-class cIGZVariant;
 
 template <class T> class cRZAutoRefCount
 {
@@ -84,11 +83,6 @@ public:
 private:
 	uint8_t data[0x10 - 4];
 };
-
-// cIGZOStream's float and double setters are called through these free
-// functions (operator<<-style, returning the stream).
-cIGZOStream &WriteFloatToStream(cIGZOStream &stream, float value);    // 0x0040CEF0
-cIGZOStream &WriteDoubleToStream(cIGZOStream &stream, double value);  // 0x004A7560
 
 struct cGZPersistTypeInfo
 {

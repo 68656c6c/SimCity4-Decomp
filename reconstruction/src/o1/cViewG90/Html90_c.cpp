@@ -1,7 +1,5 @@
 // flags: o1
 #include <new>
-void RZSTLFree(void *p);   // 0x90CF63
-void *RZSTLAlloc(unsigned n);   // 0x90CF54
 struct TagF90 {};
 struct cElemG90
 {

@@ -27,7 +27,6 @@ void __fastcall FUN_00577460(int arg1);
 int FUN_00577470(...);
 int FUN_005774c0(...);
 undefined4 __fastcall GetMostRecentDisasterLocation_005775E0(int arg1, int _edx, int arg2, undefined4 *arg3, undefined4 *arg4);
-int __fastcall GetDisasterLocationCount_00577680(int arg1);
 void  FUN_00577730(int arg1);
 undefined4 __fastcall FUN_00577770(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
 undefined4 __fastcall FUN_00577920(int arg1, int _edx, int arg2, int *arg3, undefined4 *arg4, undefined4 *arg5);
@@ -125,9 +124,25 @@ int __fastcall FUN_00576ef0(int arg1)
   return 0;
 }
 
-#pragma code_seg(".text$00577680")
-int __fastcall GetDisasterLocationCount_00577680(int arg1)
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4DisasterLayer_00577680
 {
-  return (*(int *)(arg1 + 200) - *(int *)(arg1 + 0xc4)) / 0x14;
+public:
+  struct DisasterLocation
+  {
+    char unknown_0x00[0x14];
+  };
+
+  int GetDisasterLocationCount();
+
+  char unknown_0x00[0xc4];
+  DisasterLocation *locations;
+  DisasterLocation *locationsEnd;
+};
+
+#pragma code_seg(".text$00577680")
+int cSC4DisasterLayer_00577680::GetDisasterLocationCount()
+{
+  return locationsEnd - locations;
 }
 #pragma code_seg()

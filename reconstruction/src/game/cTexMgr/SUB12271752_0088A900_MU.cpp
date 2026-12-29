@@ -4,7 +4,6 @@
 #include <string.h>
 #include "cRZRefCount.h"
 typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 
 namespace nSGLDX7
 {
@@ -88,43 +87,7 @@ struct sPixFmt_0088A900
 	uint32_t pad[3];
 };
 
-// the part of a DDSURFACEDESC2 the texture creation fills (0x7C bytes)
-struct sSurfDesc_0088A900
-{
-	uint32_t size;          // +0x00
-	uint32_t flags;         // +0x04
-	uint32_t height;        // +0x08
-	uint32_t width;         // +0x0C
-	uint32_t pitch;         // +0x10
-	uint32_t u14;
-	uint32_t mipCount;      // +0x18
-	uint32_t u1C[(0x48 - 0x1C) / 4];
-	uint32_t pfSize;        // +0x48
-	uint32_t pfFlags;       // +0x4C
-	uint32_t pfFourCC;      // +0x50
-	uint32_t pfBits;        // +0x54
-	uint32_t pfMaskR;       // +0x58
-	uint32_t pfMaskG;       // +0x5C
-	uint32_t pfMaskB;       // +0x60
-	uint32_t pfMaskA;       // +0x64
-	uint32_t caps;          // +0x68
-	uint32_t caps2;         // +0x6C
-	uint32_t caps3, caps4, u78;
-};
-
 struct sFmtSlot_0088A900 { uint32_t v[8]; };
-
-class IDD7_0088A900
-{
-public:
-	virtual long __stdcall QueryInterface(const void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-	virtual long __stdcall Compact() = 0;
-	virtual long __stdcall CreateClipper(uint32_t, void **, void *) = 0;
-	virtual long __stdcall CreatePalette(uint32_t, void *, void **, void *) = 0;
-	virtual long __stdcall CreateSurface(sSurfDesc_0088A900 *, IUnk7_0088A900 **, void *) = 0;
-};
 
 class cTexMgr_0088A900 : public cRZRefCount
 {

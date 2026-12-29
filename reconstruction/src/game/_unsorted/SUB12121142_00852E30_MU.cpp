@@ -1,6 +1,5 @@
 struct Surf_00852E30_00852E30 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
 struct Par_00852E30_00852E30 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; };
-struct ARGB_00852E30_00852E30 { unsigned a, r, g, b; };
 struct RGB_00852E30_00852E30 { unsigned r, g, b; };
 inline unsigned Conv_00852E30_00852E30(unsigned c) { RGB_00852E30_00852E30 p; p.r = (c >> 12) & 0xf00; p.g = (c >> 8) & 0xf0; p.b = (c >> 4) & 0xf; return (p.r & 0xf00) + (p.g & 0xf0) + (p.b & 0xf) - 0x1000; }
 #pragma code_seg(".text$00852E30")

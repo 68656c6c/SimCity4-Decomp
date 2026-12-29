@@ -104,13 +104,6 @@ protected:
 class cIGZIStream_00411570;
 class cIGZOStream_00411570;
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();
-
 class cIGZOStream_00411570 : public cIGZUnknown
 {
 public:
@@ -188,9 +181,6 @@ public:
 	cTextRef_00411570(const char *s);     // 0x00417A30
 	virtual cIGZString &operator=(const cIGZString &other) { return CopyAssign_00411570(other); }
 };
-
-extern const char *gTitleKey_00411570;    // 0x00B07C68
-extern const char *gMessageKey_00411570;  // 0x00B07C64
 
 class cISC4AdviceSubject_00411570;
 // interface cISC4Advice_00411570 (0x8A09F5F5), method order as in the vtable at 0x00A808B8
@@ -338,19 +328,6 @@ public:
 	virtual void SetIGZUnknown_00411570(cIGZUnknown *unknown);    // +0x84
 };
 
-class cIGZMessageServer2_00411570 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend_00411570(cRZMessage2Standard_00411570 *msg) = 0;
-	virtual bool MessagePost_00411570(cRZMessage2Standard_00411570 *msg, bool pushFront) = 0;
-	virtual bool AddNotification_00411570(cIGZMessageTarget_00411570 *target, uint32_t msgType) = 0;
-	virtual bool RemoveNotification_00411570(cIGZMessageTarget_00411570 *target, uint32_t msgType) = 0;
-	virtual void GeneralMessagePostToTarget_00411570(cRZMessage2Standard_00411570 *msg, cIGZMessageTarget_00411570 *target) = 0;
-};
-extern cIGZMessageServer2_00411570 *gMessageServer_00411570;   // 0x00B43CCC
-void __cdecl WriteObjectRef_00411570(cIGZOStream_00411570 *out, cIGZUnknown *object);   // 0x005D99A0
-
-class cISC4AdvisorSubjectI_00411570;
 class cISC4Advisor_00411570 : public cIGZUnknown
 {
 public:
@@ -383,46 +360,6 @@ struct sAdviceEntry_00411570
 	cAdvRef_00411570<cISC4Advice_00411570> advice;
 	int32_t f4, f8, fc;
 };
-
-class cDateService_00411570 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_00411570() = 0; virtual void S06_00411570() = 0;
-	virtual class cICalendar_00411570 *GetCalendar_00411570() = 0;         // +0x1C
-};
-class cICalendar_00411570 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_00411570() = 0; virtual void S06_00411570() = 0;
-	virtual void S07_00411570() = 0; virtual void S08() = 0; virtual void S09_00411570() = 0; virtual void S10_00411570() = 0;
-	virtual void S11_00411570() = 0; virtual void S12() = 0; virtual void S13_00411570() = 0; virtual void S14_00411570() = 0;
-	virtual void S15_00411570() = 0; virtual void S16() = 0; virtual void S17_00411570() = 0; virtual void S18() = 0;
-	virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0;
-	virtual int32_t GetDay_00411570() = 0;                   // +0x68
-};
-extern cDateService_00411570 *gDateService_00411570;   // 0x00B43D5C
-class cISC4AdviceSubjectX_00411570;
-class cAdvSysI_00411570 : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool AddAdvisor_00411570(cISC4Advisor_00411570 *a) = 0;
-	virtual bool RemoveAdvisor_00411570(int32_t id) = 0;
-	virtual cISC4Advisor_00411570 *GetAdvisor_00411570(int32_t id) = 0;
-	virtual void *GetAdvisors_00411570() = 0;
-	virtual intptr_t GetRandom_00411570() = 0;
-	virtual void *GetScriptingContext_00411570() = 0;
-	virtual bool DoLink_00411570(const cIGZString &s) = 0;
-	virtual bool SetGlobalValue_00411570(const char *name, double value) = 0;                      // +0x34
-	virtual bool SetGlobalValue_00411570(const char *name, cIGZString *value) = 0;
-	virtual bool SetLocalValue_00411570(const char *name, double value, void *subject) = 0;
-	virtual bool PushEvent_00411570(int32_t evt, void *subject) = 0;
-	virtual bool SubscribeToEvent_00411570(int32_t evt, cISC4Advisor_00411570 *advisor) = 0;
-	virtual bool UnsubscribeFromEvent_00411570(int32_t evt, cISC4Advisor_00411570 *advisor) = 0;   // +0x44
-};
-extern cAdvSysI_00411570 *gAdvisorSys_00411570;   // 0x00B207C0
 
 struct cAdviceLess_00411570
 {
@@ -490,14 +427,6 @@ protected:
 };
 
 
-
-// (stand-in for the cISC4Advisor_00411570 sub-object, to call cSC4Advisor_00411570's secondary-vtable
-// functions with the adjusted this pointer, as the original's qualified calls do)
-struct sAdvisorIface_00411570
-{
-	bool InitBase_00411570(int32_t id);               // 0x00410100
-	bool ShutdownBase_00411570();                     // 0x0040ED30
-};
 
 // the derived advisor class (Mac name: cSC4AdvisorBase_00411570; vtable 0xA812CC)
 class cSC4AdvisorBase_00411570 : public cSC4Advisor_00411570

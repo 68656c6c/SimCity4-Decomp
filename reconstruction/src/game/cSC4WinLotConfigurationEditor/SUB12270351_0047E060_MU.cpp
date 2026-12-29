@@ -1,15 +1,10 @@
 #include <vector>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_0047E060(n) virtual void vfn_0x##n();
 #define SLOT4_0047E060(n) SLOT_0047E060(n##0) SLOT_0047E060(n##4) SLOT_0047E060(n##8) SLOT_0047E060(n##c)
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-};
 struct cRZFloatRect_0047E060
 {
 	float left, top, right, bottom;

@@ -10,7 +10,6 @@ struct G13K { char pad_0xad[0xa2c]; G13F_b *f; void SetMaxCSI(unsigned char); };
 void G13K::SetMaxCSI(unsigned char c) { DAT_00b21d34 = c; if (f) f->Notify(4, c); }
 
 struct G13VL : Fill<144> { virtual void s144(int, int, int, int, int) = 0; };
-struct G13L { char pad_0xad[0x4c]; int h; void GZOnKeyUp(int, int); };
 struct G13LL : G13VL { char pad_0x4[0x4c - 4]; int h; void GZOnKeyUp(int, int); };
 #pragma code_seg(".text$00682120")
 void G13LL::GZOnKeyUp(int a, int b) { s144(h, 6, a, b, 0); }

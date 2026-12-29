@@ -67,7 +67,6 @@ void __fastcall FUN_005d4cc0(int arg1, int _edx, float arg2);
 undefined1 __fastcall EndOfCycle_005D4CF0(int *arg1);
 int FUN_005d4d60(...);
 int __fastcall FUN_005d4d90(int *arg1);
-void __fastcall CalculateActiveDemand_005D4E60(int arg1, int _edx, char arg2);
 char __fastcall FUN_005d5080(int arg1, int _edx, int *arg2);
 int FUN_005d5280(...);
 int FUN_005d52e0(...);
@@ -167,8 +166,29 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 struct M5D4 { int *FUN_009134d6(); };
+class cSC4Demand_005D4E60
+{
+public:
+  void CalculateActiveDemand(char arg2);
+
+  char unknown_0x00[0x10];
+  undefined4 unknown_0x10;
+  float unknown_0x14;
+  float unknown_0x18;
+  char unknown_0x1c[0x10];
+  float upperLimit;
+  float lowerLimit;
+  float activeDemand;
+  char unknown_0x38[0x4];
+  float unknown_0x3c;
+  float unknown_0x40;
+  float unknown_0x44;
+  char unknown_0x48[0x8];
+  int *unknown_0x50;
+};
+
 #pragma code_seg(".text$005D4E60")
-void __fastcall CalculateActiveDemand_005D4E60(int arg1, int _edx, char arg2)
+void cSC4Demand_005D4E60::CalculateActiveDemand(char arg2)
 {
     float th;
     float f1;
@@ -176,100 +196,100 @@ void __fastcall CalculateActiveDemand_005D4E60(int arg1, int _edx, char arg2)
     float f3;
     int i4;
     int *pi5;
-    f1 = *(float *)(arg1 + 0x18) - *(float *)(arg1 + 0x14);
-    if (f1 > *(float *)(arg1 + 0x2c))
+    f1 = unknown_0x18 - unknown_0x14;
+    if (f1 > upperLimit)
     {
-        f1 = *(float *)(arg1 + 0x2c);
+        f1 = upperLimit;
     }
     else
     {
-        if (f1 < *(float *)(arg1 + 0x30))
+        if (f1 < lowerLimit)
         {
-            f1 = *(float *)(arg1 + 0x30);
+            f1 = lowerLimit;
         }
     }
-    f3 = *(float *)(arg1 + 0x40) + *(float *)(arg1 + 0x3c);
-    f2 = f3 * *(float *)(arg1 + 0x2c);
-    f3 = f3 * *(float *)(arg1 + 0x18);
+    f3 = unknown_0x40 + unknown_0x3c;
+    f2 = f3 * upperLimit;
+    f3 = f3 * unknown_0x18;
     if (f2 > f3)
     {
         f2 = f3;
     }
     f2 = f2 + f1;
-    if (f2 > *(float *)(arg1 + 0x2c))
+    if (f2 > upperLimit)
     {
-        f2 = *(float *)(arg1 + 0x2c);
+        f2 = upperLimit;
     }
     else
     {
-        if (f2 < *(float *)(arg1 + 0x30))
+        if (f2 < lowerLimit)
         {
-            f2 = *(float *)(arg1 + 0x30);
+            f2 = lowerLimit;
         }
     }
-    float mx = *(float *)(arg1 + 0x2c);
-    f1 = mx - mx * *(float *)(arg1 + 0x44);
+    float mx = upperLimit;
+    f1 = mx - mx * unknown_0x44;
     if (f2 > f1)
     {
         f2 = f1;
     }
-    if (f2 < *(float *)(arg1 + 0x30))
+    if (f2 < lowerLimit)
     {
-        f2 = *(float *)(arg1 + 0x30);
+        f2 = lowerLimit;
     }
     if (arg2 != 0)
     {
-        th = (*(float *)(arg1 + 0x2c) - *(float *)(arg1 + 0x30)) * 0.07f;
-        f1 = f2 - *(float *)(arg1 + 0x34);
+        th = (upperLimit - lowerLimit) * 0.07f;
+        f1 = f2 - activeDemand;
         if (f1 < th && f1 > -th)
         {
-            *(float *)(arg1 + 0x34) = f2;
+            activeDemand = f2;
         }
         else if (f1 > 0.0f)
         {
-            if (f2 > 0.0f && *(float *)(arg1 + 0x34) < 0.0f &&
-                th + *(float *)(arg1 + 0x34) < 0.0f)
+            if (f2 > 0.0f && activeDemand < 0.0f &&
+                th + activeDemand < 0.0f)
             {
-                *(undefined4 *)(arg1 + 0x34) = 0;
+                activeDemand = 0;
             }
             else
             {
-                *(float *)(arg1 + 0x34) = th + *(float *)(arg1 + 0x34);
+                activeDemand = th + activeDemand;
             }
         }
         else
         {
-            if (f2 < 0.0f && *(float *)(arg1 + 0x34) > 0.0f &&
-                *(float *)(arg1 + 0x34) - th > 0.0f)
+            if (f2 < 0.0f && activeDemand > 0.0f &&
+                activeDemand - th > 0.0f)
             {
-                *(undefined4 *)(arg1 + 0x34) = 0;
+                activeDemand = 0;
             }
             else
             {
-                *(float *)(arg1 + 0x34) = *(float *)(arg1 + 0x34) - th;
+                activeDemand = activeDemand - th;
             }
         }
     }
     else
     {
-        *(float *)(arg1 + 0x34) = f2;
+        activeDemand = f2;
     }
-    if (*(float *)(arg1 + 0x34) < 0.0f)
+    if (activeDemand < 0.0f)
     {
-        th = 12582912.0f - *(float *)(arg1 + 0x34) / *(float *)(arg1 + 0x30) * 1000.0f;
+        th = 12582912.0f - activeDemand / lowerLimit * 1000.0f;
     }
     else
     {
-        th = *(float *)(arg1 + 0x34) / *(float *)(arg1 + 0x2c) * 1000.0f + 12582912.0f;
+        th = activeDemand / upperLimit * 1000.0f + 12582912.0f;
     }
     int iv = *(int *)&th - 0x4b400000;
     i4 = FUN_009133da(0x2c);
     pi5 = i4 != 0 ? ((M5D4 *)i4)->FUN_009134d6() : (int *)0x0;
     VC0(pi5,1);
     VC1(pi5,5,0x426840a0);
-    VC1(pi5,11,*(undefined4 *)(arg1 + 0x10));
+    VC1(pi5,11,unknown_0x10);
     VC1(pi5,16,iv);
-    VC2(*(int **)(arg1 + 0x50),4,pi5,0);
+    VC2(unknown_0x50,4,pi5,0);
     VC0(pi5,2);
     return;
 }

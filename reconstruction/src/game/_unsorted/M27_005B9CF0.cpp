@@ -18,12 +18,9 @@ int FUN_005b8b50(...);
 void __fastcall FUN_005b96e0(int arg1);
 int FUN_005b9790(...);
 void __fastcall Shutdown_005B9CC0(int *arg1);
-undefined1 __fastcall Start_005B9CF0(int arg1);
-undefined1 __fastcall IsStarted_005B9D20(int arg1);
 undefined1 __fastcall FUN_005b9d30(int arg1);
 undefined4 __fastcall FUN_005b9d40(int *arg1);
 int FUN_005b9d90(...);
-int __fastcall Release_005B9DB0(int *arg1);
 void __fastcall FinalRelease_005B9DD0(int *arg1);
 int __fastcall FUN_005b9df0(int arg1);
 int CreateParticle_005B9E20(...);
@@ -105,23 +102,47 @@ void  FUN_005ba210(float *arg1, float *arg2, float *arg3, float *arg4);
 void __fastcall FUN_005bad50(undefined4 *arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_005bada0(undefined4 *arg1, int _edx, undefined4 *arg2);
 
-#pragma code_seg(".text$005B9CF0")
-undefined1 __fastcall Start_005B9CF0(int arg1)
+class cSCParticleSimulatorBase_005B9CF0
 {
-  if (((*(char *)(arg1 + 5) == '\0') || (*(char *)(arg1 + 0xc) != '\0')) &&
-     (*(char *)(arg1 + 0xd) == '\0')) {
-    *(undefined1 *)(arg1 + 0xc) = 0;
-    *(undefined1 *)(arg1 + 0xd) = 0;
-    *(undefined1 *)(arg1 + 5) = 1;
-    return 1;
+public:
+  virtual int vfn_0x00();
+  virtual int vfn_0x04();
+  bool Start();
+  bool IsStarted();
+  virtual int Release();
+  virtual int vfn_0x0c();
+  virtual int vfn_0x10();
+  virtual int vfn_0x14();
+  virtual int vfn_0x18();
+  virtual int vfn_0x1c();
+  virtual int vfn_0x20();
+  virtual int vfn_0x24();
+  virtual int vfn_0x28();
+
+  char unknown_0x04[0x1];
+  bool started;
+  char unknown_0x06[0x2];
+  uint refCount;
+  bool unknown_0x0c;
+  bool unknown_0x0d;
+};
+
+#pragma code_seg(".text$005B9CF0")
+bool cSCParticleSimulatorBase_005B9CF0::Start()
+{
+  if ((!started || unknown_0x0c) && !unknown_0x0d) {
+    unknown_0x0c = false;
+    unknown_0x0d = false;
+    started = true;
+    return true;
   }
-  return 0;
+  return false;
 }
 
 #pragma code_seg(".text$005B9D20")
-undefined1 __fastcall IsStarted_005B9D20(int arg1)
+bool cSCParticleSimulatorBase_005B9CF0::IsStarted()
 {
-  return *(undefined1 *)(arg1 + 5);
+  return started;
 }
 
 #pragma code_seg(".text$005B9D30")
@@ -131,16 +152,12 @@ undefined1 __fastcall FUN_005b9d30(int arg1)
 }
 
 #pragma code_seg(".text$005B9DB0")
-int __fastcall Release_005B9DB0(int *arg1)
+int cSCParticleSimulatorBase_005B9CF0::Release()
 {
-  int i1;
-  
-  if (1 < (uint)arg1[2]) {
-    i1 = arg1[2] - 1;
-    arg1[2] = i1;
-    return i1;
+  if (refCount > 1) {
+    return --refCount;
   }
-  (**(code **)(*arg1 + 0x28))();
+  vfn_0x28();
   return 0;
 }
 #pragma code_seg()

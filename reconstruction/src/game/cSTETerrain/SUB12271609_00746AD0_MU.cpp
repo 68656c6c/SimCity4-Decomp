@@ -1,7 +1,6 @@
 #include <math.h>
+#include "cRZRect.h"
 #pragma intrinsic(sqrt)
-
-struct cRZRect { int left, top, right, bottom; };
 
 struct cSTETerrainVertex_00746AD0
 {

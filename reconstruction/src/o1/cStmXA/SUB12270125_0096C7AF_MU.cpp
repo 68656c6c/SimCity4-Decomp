@@ -56,28 +56,6 @@ template <class T> struct cRefHand2_0096C7AF
 	T *p;
 };
 
-class cIResManU_0096C7AF : public cIGZUnknown
-{
-public:
-	virtual void u3_0096C7AF(); virtual void u4_0096C7AF(); virtual void u5_0096C7AF(); virtual void u6_0096C7AF(); virtual void u7_0096C7AF(); virtual void u8_0096C7AF();
-	virtual void u9_0096C7AF(); virtual void u10_0096C7AF(); virtual void u11_0096C7AF(); virtual void u12_0096C7AF(); virtual void u13_0096C7AF(); virtual void u14_0096C7AF();
-	virtual void u15_0096C7AF(); virtual void u16_0096C7AF(); virtual void u17_0096C7AF(); virtual void u18_0096C7AF(); virtual void u19_0096C7AF(); virtual void u20_0096C7AF();
-	virtual void u21_0096C7AF(); virtual void u22_0096C7AF(); virtual void u23_0096C7AF(); virtual void u24_0096C7AF(); virtual void u25_0096C7AF(); virtual void u26_0096C7AF();
-	virtual void u27_0096C7AF(); virtual void u28_0096C7AF(); virtual void u29_0096C7AF(); virtual void u30_0096C7AF(); virtual void u31_0096C7AF(); virtual void u32_0096C7AF();
-	virtual void u33_0096C7AF(); virtual void u34_0096C7AF(); virtual void u35_0096C7AF(); virtual void u36_0096C7AF();
-	virtual bool OpenStream_0096C7AF(const void *key, void **out, uint32_t flags);   // +0x94
-};
-struct cResPtrU_0096C7AF
-{
-	cResPtrU_0096C7AF();    // 0x004496C0
-	~cResPtrU_0096C7AF();   // 0x004495C0
-	cIResManU_0096C7AF *operator->() const { return p; }
-	cIResManU_0096C7AF *p;
-};
-
-extern "C" void *__cdecl memcpy(void *, const void *, unsigned int);
-
-
 extern float gXAFiltA_0096C7AF[4];
 extern float gXAFiltB_0096C7AF[4];
 extern float gXATab[16][16];

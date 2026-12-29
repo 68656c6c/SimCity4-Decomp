@@ -104,13 +104,6 @@ protected:
 class cIGZIStream;
 class cIGZOStream;
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();
-
 class cIGZOStream : public cIGZUnknown
 {
 public:
@@ -188,9 +181,6 @@ public:
 	cTextRef(const char *s);     // 0x00417A30
 	virtual cIGZString &operator=(const cIGZString &other) { return CopyAssign(other); }
 };
-
-extern const char *gTitleKey;    // 0x00B07C68
-extern const char *gMessageKey;  // 0x00B07C64
 
 class cISC4AdviceSubject;
 // interface cISC4Advice (0x8A09F5F5), method order as in the vtable at 0x00A808B8
@@ -294,62 +284,6 @@ public:
 	virtual bool DoMessage(cIGZMessage2 *msg) = 0;
 };
 
-class cRZMessage2Standard : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard();                    // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	char pad_0x4[0x2c - 4];
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq(const cRZMessage2Standard &other) const;
-	virtual bool OpLess(const cRZMessage2Standard &other) const;
-	virtual bool GetHasData1() const;
-	virtual uint32_t GetData1() const;
-	virtual void *GetVoid1() const;
-	virtual void SetData1(uint32_t data);                // +0x2C
-	virtual void SetVoid1(void *data);
-	virtual bool GetHasData2() const;
-	virtual uint32_t GetData2() const;
-	virtual void *GetVoid2() const;
-	virtual void SetData2(uint32_t data);                // +0x40
-	virtual void SetVoid2(void *data);
-	virtual bool GetHasData3() const;
-	virtual uint32_t GetData3() const;
-	virtual void *GetVoid3() const;
-	virtual void SetData3(uint32_t data);
-	virtual void SetVoid3(void *data);
-	virtual bool GetHasData4() const;
-	virtual uint32_t GetData4() const;
-	virtual void *GetVoid4() const;
-	virtual void SetData4(uint32_t data);
-	virtual void SetVoid4(void *data);
-	virtual bool GetHasString() const;
-	virtual bool GetString(uint32_t iid, void **outPtr);
-	virtual void SetString(cIGZString *str);
-	virtual bool GetHasIGZUnknown() const;
-	virtual cIGZUnknown *GetIGZUnknown();
-	virtual void SetIGZUnknown(cIGZUnknown *unknown);    // +0x84
-};
-
-class cIGZMessageServer2 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard *msg) = 0;
-	virtual bool MessagePost(cRZMessage2Standard *msg, bool pushFront) = 0;
-	virtual bool AddNotification(cIGZMessageTarget *target, uint32_t msgType) = 0;
-	virtual bool RemoveNotification(cIGZMessageTarget *target, uint32_t msgType) = 0;
-	virtual void GeneralMessagePostToTarget(cRZMessage2Standard *msg, cIGZMessageTarget *target) = 0;
-};
-extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
-void __cdecl WriteObjectRef(cIGZOStream *out, cIGZUnknown *object);   // 0x005D99A0
-
-class cISC4AdvisorSubjectI;
 class cISC4Advisor : public cIGZUnknown
 {
 public:
@@ -382,46 +316,6 @@ struct sAdviceEntry
 	cAdvRef<cISC4Advice> advice;
 	int32_t f4, f8, fc;
 };
-
-class cDateService : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual class cICalendar *GetCalendar() = 0;         // +0x1C
-};
-class cICalendar : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
-	virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0;
-	virtual int32_t GetDay() = 0;                   // +0x68
-};
-extern cDateService *gDateService;   // 0x00B43D5C
-class cISC4AdviceSubjectX;
-class cAdvSysI : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool AddAdvisor(cISC4Advisor *a) = 0;
-	virtual bool RemoveAdvisor(int32_t id) = 0;
-	virtual cISC4Advisor *GetAdvisor(int32_t id) = 0;
-	virtual void *GetAdvisors() = 0;
-	virtual intptr_t GetRandom() = 0;
-	virtual void *GetScriptingContext() = 0;
-	virtual bool DoLink(const cIGZString &s) = 0;
-	virtual bool SetGlobalValue(const char *name, double value) = 0;                      // +0x34
-	virtual bool SetGlobalValue(const char *name, cIGZString *value) = 0;
-	virtual bool SetLocalValue(const char *name, double value, void *subject) = 0;
-	virtual bool PushEvent(int32_t evt, void *subject) = 0;
-	virtual bool SubscribeToEvent(int32_t evt, cISC4Advisor *advisor) = 0;
-	virtual bool UnsubscribeFromEvent(int32_t evt, cISC4Advisor *advisor) = 0;   // +0x44
-};
-extern cAdvSysI *gAdvisorSys;   // 0x00B207C0
 
 struct cAdviceLess
 {
@@ -490,14 +384,6 @@ protected:
 
 
 
-// (stand-in for the cISC4Advisor sub-object, to call cSC4Advisor's secondary-vtable
-// functions with the adjusted this pointer, as the original's qualified calls do)
-struct sAdvisorIface
-{
-	bool InitBase(int32_t id);               // 0x00410100
-	bool ShutdownBase();                     // 0x0040ED30
-};
-
 // the derived advisor class (Mac name: cSC4AdvisorBase; vtable 0xA812CC)
 class cSC4AdvisorBase : public cSC4Advisor
 {
@@ -518,100 +404,12 @@ protected:
 	int32_t mBC;                              // +0xBC
 };
 
-// ---- stand-in service interfaces (only the used slots)
-class cIGZMessage2Std : public cRZMessage2Standard {};
-class cISC4SimpleOccupant : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void *AsPropertyHolder() = 0;
-	virtual int32_t GetType() = 0;                      // +0x1C
-	virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0; virtual void S11() = 0;
-	virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0; virtual void S15() = 0;
-	virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0; virtual void S19() = 0;
-	virtual void S20() = 0; virtual void S21() = 0;
-	virtual bool IsOccupantGroup(uint32_t group) = 0;   // +0x58
-};
-struct sBuf3
-{
-	int32_t a, b, c;
-};
-class cISC4BuildingOccS : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void *M4(sBuf3 *b) = 0;   // +0x10
-};
-class cISC4DeptBudget : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0;
-	virtual float *GetFundingPercentage() = 0;          // +0x28
-};
-class cISC4BudgetSimS : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
-	virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0;
-	virtual void S27() = 0;
-	virtual cISC4DeptBudget *GetDepartmentBudget(uint32_t id) = 0;   // +0x70
-};
-extern cISC4BudgetSimS *gBudgetSim;   // 0x00B43D64
-class cSvcB43D68 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0;
-	virtual bool M14(void *x) = 0;   // +0x38
-};
-extern cSvcB43D68 *gSvcB43D68;   // 0x00B43D68
-class cISC4CivicSimI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
-	virtual const unsigned char *GetStatus(int guid) = 0;   // +0x18
-};
-extern cISC4CivicSimI *gCivicSim;       // 0x00B43DB4
-// property-holder bool getter (0x005FD390)
-bool __cdecl GetPropBool(void *holder, uint32_t id, bool *out);
-// reference-counted pointer whose AsPPVoid is the shared out-of-line function at 0x004F20A0
-template <class T> class cAutoRefX
-{
-public:
-	cAutoRefX() : p(0) {}
-	~cAutoRefX()
-	{
-		if (p)
-			p->Release();
-	}
-	void **AsPPVoid();                       // 0x004F20A0
-	T *operator->() const { return p; }
-	T *p;
-};
-class cIMySimQ : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0;
-	virtual uint32_t GetFlagsX() = 0;    // +0x38
-};
-
 // raw red-black tree node/header (STLport _Rb_tree layout), for iteration the original inlined
 struct sRbNode
 {
 	char color;
 	sRbNode *parent, *left, *right;
 	int32_t key, value;
-};
-struct sRbMap
-{
-	sRbNode *head;
-	uint32_t count;
 };
 inline sRbNode *RbInc(sRbNode *x)
 {
@@ -654,164 +452,6 @@ inline const cAdvRef<cISC4Advice> &AdvKey(const cAdvKeyRef<cISC4Advice> &k)
 {
 	return *(const cAdvRef<cISC4Advice> *)&k;
 }
-class cSimSubB : public cIGZUnknown
-{
-public:
-	virtual void R03() = 0;
-	virtual void R04() = 0;
-	virtual void R05() = 0;
-	virtual void R06() = 0;
-	virtual void R07() = 0;
-	virtual void R08() = 0;
-	virtual void R09() = 0;
-	virtual void R10() = 0;
-	virtual void R11() = 0;
-	virtual void R12() = 0;
-	virtual void R13() = 0;
-	virtual void R14() = 0;
-	virtual void R15() = 0;
-	virtual void R16() = 0;
-	virtual void R17() = 0;
-	virtual void R18() = 0;
-	virtual void R19() = 0;
-	virtual void R20() = 0;
-	virtual void R21() = 0;
-	virtual void R22() = 0;
-	virtual void R23() = 0;
-	virtual void R24() = 0;
-	virtual void R25() = 0;
-	virtual void R26() = 0;
-	virtual void R27() = 0;
-	virtual void R28() = 0;
-	virtual void R29() = 0;
-	virtual void R30() = 0;
-	virtual void R31() = 0;
-	virtual void R32() = 0;
-	virtual void R33() = 0;
-	virtual void R34() = 0;
-	virtual void R35() = 0;
-	virtual void R36() = 0;
-	virtual void R37() = 0;
-	virtual void R38() = 0;
-	virtual void R39() = 0;
-	virtual void R40() = 0;
-	virtual void R41() = 0;
-	virtual void R42() = 0;
-	virtual void R43() = 0;
-	virtual void R44() = 0;
-	virtual void R45() = 0;
-	virtual void R46() = 0;
-	virtual void R47() = 0;
-	virtual void R48() = 0;
-	virtual void R49() = 0;
-	virtual void R50() = 0;
-	virtual void R51() = 0;
-	virtual void R52() = 0;
-	virtual void R53() = 0;
-	virtual void R54() = 0;
-	virtual void R55() = 0;
-	virtual void R56() = 0;
-	virtual void R57() = 0;
-	virtual void R58() = 0;
-	virtual void R59() = 0;
-	virtual void R60() = 0;
-	virtual void R61() = 0;
-	virtual void R62() = 0;
-	virtual void R63() = 0;
-	virtual void R64() = 0;
-	virtual void R65() = 0;
-	virtual void R66() = 0;
-	virtual void R67() = 0;
-	virtual void Q68() = 0;   // +0x110
-};
-class cSimSubA : public cIGZUnknown
-{
-public:
-	virtual void R03() = 0;
-	virtual void R04() = 0;
-	virtual void R05() = 0;
-	virtual void R06() = 0;
-	virtual void R07() = 0;
-	virtual void R08() = 0;
-	virtual void R09() = 0;
-	virtual void R10() = 0;
-	virtual void R11() = 0;
-	virtual cSimSubB *M12(void *out) = 0;   // +0x30
-};
-class cSimMgrS : public cIGZUnknown
-{
-public:
-	virtual void P03() = 0;
-	virtual void P04() = 0;
-	virtual void P05() = 0;
-	virtual void P06() = 0;
-	virtual void P07() = 0;
-	virtual void P08() = 0;
-	virtual void P09() = 0;
-	virtual void P10() = 0;
-	virtual void P11() = 0;
-	virtual void P12() = 0;
-	virtual void P13() = 0;
-	virtual void P14() = 0;
-	virtual void P15() = 0;
-	virtual void P16() = 0;
-	virtual void P17() = 0;
-	virtual void P18() = 0;
-	virtual void P19() = 0;
-	virtual void P20() = 0;
-	virtual void P21() = 0;
-	virtual void P22() = 0;
-	virtual void P23() = 0;
-	virtual void P24() = 0;
-	virtual void P25() = 0;
-	virtual void P26() = 0;
-	virtual void P27() = 0;
-	virtual void P28() = 0;
-	virtual void P29() = 0;
-	virtual void P30() = 0;
-	virtual void P31() = 0;
-	virtual void P32() = 0;
-	virtual void P33() = 0;
-	virtual void P34() = 0;
-	virtual void P35() = 0;
-	virtual void P36() = 0;
-	virtual void P37() = 0;
-	virtual void P38() = 0;
-	virtual void P39() = 0;
-	virtual void P40() = 0;
-	virtual void P41() = 0;
-	virtual void P42() = 0;
-	virtual void P43() = 0;
-	virtual void P44() = 0;
-	virtual void P45() = 0;
-	virtual void P46() = 0;
-	virtual void P47() = 0;
-	virtual void P48() = 0;
-	virtual void P49() = 0;
-	virtual void P50() = 0;
-	virtual void P51() = 0;
-	virtual void P52() = 0;
-	virtual void P53() = 0;
-	virtual void P54() = 0;
-	virtual void P55() = 0;
-	virtual void P56() = 0;
-	virtual void P57() = 0;
-	virtual void P58() = 0;
-	virtual void P59() = 0;
-	virtual void P60() = 0;
-	virtual void P61() = 0;
-	virtual void P62() = 0;
-	virtual void P63() = 0;
-	virtual void P64() = 0;
-	virtual void P65() = 0;
-	virtual void P66() = 0;
-	virtual void P67() = 0;
-	virtual void P68() = 0;
-	virtual void P69() = 0;
-	virtual void P70() = 0;
-	virtual cSimSubA *P71() = 0;   // +0x11C
-};
-extern cSimMgrS *gSimMgrS;   // 0x00B43CEC
 
 // ---- cSC4AdvisorCitySituations (Mac: cSC4AdvisorCitySituations); vtable 0xA81C9C, no members
 class cSC4AdvisorCitySituations : public cSC4AdvisorBase

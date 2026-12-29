@@ -1,3 +1,4 @@
+"/alternatename:?LoadFromExemplar@cSC4ResponseCurve_00716AE0@@QAE_NABVcGZPersistResourceKey@@I@Z=?F@G129_C_005F4700_005F4700@@QAE_NHH@Z"
 "/alternatename:?LoadFromProperty@cSC4ResponseCurve_006FBAB0@@QAE_NABUcGZPersistResourceKey@@I@Z=?F@G129_C_005F4700_005F4700@@QAE_NHH@Z"
 "/alternatename:?LoadGUI_007B1900@cSC4WinRegionScreen_007B1900@@AAEXXZ=?LoadGUI@cSC4WinRegionScreen_007B0470@@QAEXXZ"
 "/alternatename:?LoadHeads@cSC4Advisor@@QAE_NXZ=?LoadHeads@cSC4Advisor_0040FA10@@QAE_NXZ"
@@ -933,5 +934,3 @@
 "/alternatename:?Next_0068fe10@G116_00690450@@QAEXXZ=?Reset@G119_B_0068FE10@@QAEXXZ"
 "/alternatename:?Next_008B2C80@cLuaScriptLineReader_008B2C80@@QAE_NPBVcRZString@@PAI1@Z=?Next@cLuaScriptLineReader_008AEB10@@QAE_NPBVcRZString@@PAI1@Z"
 "/alternatename:?Next_00913696@G120R_006B3820@@QAEIXZ=?RandomUint32Uniform@cRZRandom@@QAEIXZ"
-"/alternatename:?Next_009136CA@G154_R_00420900@@QAEHHH@Z=?RandomSint32RangeUniform@cRZRandom@@QAEHHH@Z"
-"/alternatename:?Next_0091372E@G226_Rng_006E1190@@QAEMXZ=?RandomDoubleUniform@cRZRandom@@QAENXZ"

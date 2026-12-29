@@ -1,3 +1,5 @@
+"/alternatename:?SetSize@cSC4City@@UAE_NMM@Z=?SetSize@cSC4City_00459F30@@UAE_NMM@Z"
+"/alternatename:?SetSize@cSC4PropOccupant_005EF5D0@@QAEXABUcS3DVector3_005EF5D0@@@Z=?SetSize@G149Prop_005ED220@@QAEXPBM@Z"
 "/alternatename:?SetSize@cSC4PropOccupant_005EFF60@@QAEXABUcS3DVector3_005EFF60@@@Z=?SetSize@G149Prop_005ED220@@QAEXPBM@Z"
 "/alternatename:?SetSize@f104FileRd@@UAE_NI@Z=?False1@cStubs@@QAE_NI@Z"
 "/alternatename:?SetSize@f104FileRd@@W3AE_NI@Z=?SetSize@cGZDBReadRecordRAM@@W3AE_NI@Z"
@@ -1009,5 +1011,3 @@
 "/alternatename:?SplitExtension_0097B9DF@@YAXPBVcIGZString@@PAV1@@Z=?RZGetFileExtension@@YA_NABVcIGZString@@AAV1@@Z"
 "/alternatename:?SplitFileName_0097B9DF@@YAXPBVcIGZString@@PAV1@1@Z=?RZPathStem@@YA_NABVcIGZString@@AAV1@_N@Z"
 "/alternatename:?SplitFirstWord_00905CF0@@YAXAAVcRZString@@0@Z=?SplitAtDelimiter@@YAXPAVcRZString@@0@Z"
-"/alternatename:?SplitHTTPField_008F7A50@@YAIPAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0IHDH@Z=?SplitString_00819290@@YAIABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PAV12@I_ND2@Z"
-"/alternatename:?SplitLine@cTextReader_0067E780@@QAE_NAAVcRZString@@0@Z=?Parse@G218Lex_0067E0B0@@QAE_NPAUG218Out_0067E0B0@@0@Z"

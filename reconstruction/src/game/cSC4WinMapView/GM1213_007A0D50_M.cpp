@@ -4,7 +4,6 @@
 #include <string>
 struct gm1213_T20 { int a[5]; };
 typedef std::map<int, gm1213_T20> gm1213_Map;
-struct gm1213_GW { void Ctor(); };
 extern "C" int __cdecl FUN_00932a45();
 extern char PTR_PTR_00ab7e14[], PTR_PTR_00a81174[], PTR_FUN_00ab8150[], PTR_FUN_00ab8140[];
 extern char PTR_FUN_00ab7ee0[], PTR_FUN_00ab7e60[], PTR_FUN_00a80810[];

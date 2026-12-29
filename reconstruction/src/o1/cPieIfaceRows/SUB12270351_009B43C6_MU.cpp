@@ -2,14 +2,7 @@
 #include <stddef.h>
 #include <vector>
 #include "gzcom.h"
-
-struct cRZRect
-{
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 // The line chart window (vtable 0x00ADF2E8) and its second interface at +0x22c; class, member and method names inferred.
 class cPieWindow_009B43C6

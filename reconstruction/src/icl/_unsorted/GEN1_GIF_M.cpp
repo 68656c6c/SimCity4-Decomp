@@ -17,23 +17,16 @@ void *__stdcall gen1_Alloc_90CD3D(int n);
 unsigned char __stdcall gen1_Free_90CD4A(void *p);
 int __stdcall gen1_Wr_90CD8C(void *h, const void *buf, int n);
 u32 gen1_Hash_A06FE0(u32 x);
-int gen1_Put2_A06660(int v, void *h);
 void *gen1_Memset_A586C0(void *p, int c, unsigned n);
-int gen1_PutLineCore_A067B0(GifFile_00A05EF0 *g, unsigned char *line, int n);
-int gen1_Compress_A06950(GifPriv_00A05EF0 *p, int code);
 int gen1_A06A60(void *h, unsigned char *buf, int c);
 int gen1_A06A60(void *h, unsigned char *buf, int c);
-int gen1_Setup_A066F0(GifFile_00A05EF0 *g);
 }
-extern const char gen1_Gif87a[];
 GifFile_00A05EF0 *gen1_A05FA0(void *h);
 int gen1_A07580(void *h, int *out);
 int gen1_A07610(GifFile_00A05EF0 *f);
-int gen1_A076B0(GifFile_00A05EF0 *f, unsigned char *line, int n);
 int gen1_A075B0(GifFile_00A05EF0 *f, unsigned char **cb);
 int gen1_A067B0(GifFile_00A05EF0 *f, unsigned char *line, int len);
 int gen1_A066F0(GifFile_00A05EF0 *f);
-extern unsigned char gen1_GifTerm[];
 #pragma code_seg(".text$00A05EF0")
 void gen1_A05EF0(u32 *table, int key, u32 code)
 {
@@ -55,7 +48,6 @@ u32 gen1_A05F50(u32 *table, u32 key)
 	return 0xffffffff;
 }
 #pragma pack(push, 1)
-struct gen1_NsBlk_00A05EF0 { unsigned char a, b; unsigned char c; unsigned char d; unsigned char e; };
 struct gen1_GCE_00A05EF0 { unsigned char flags; unsigned short delay; unsigned char trans; };
 #pragma pack(pop)
 #pragma code_seg(".text$00A060B0")
@@ -247,7 +239,6 @@ int __stdcall gen1_Tell_90CDDA(void *h);
 long long __stdcall gen1_Tell64_90CDDA(void *h);
 unsigned char __stdcall gen1_Seek64_90CDB3(void *h, long long pos);
 }
-int gen1_A05FA0_p(void *h);
 #pragma code_seg(".text$00A06AE0")
 bool __stdcall gen1_A06AE0(GIns **out, void *g, const char *path, int n)
 {

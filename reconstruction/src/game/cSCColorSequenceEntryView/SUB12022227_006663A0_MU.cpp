@@ -43,7 +43,6 @@ struct TblRef_006663A0 {
     void** AsPPVoid() { if (p) { ITbl_006663A0* t = p; p = 0; t->Release(); } return (void**)&p; }
 };
 struct SvcPtr_006663A0 { Svc_006663A0* p; void FUN_004495c0(); };
-struct Vec8_006663A0 { char* b; char* e; };
 ICom_006663A0* FUN_0090ddf1_006663A0();
 ISys_006663A0* FUN_008793ec_006663A0();
 struct Seq_006663A0 : IWin_006663A0 {

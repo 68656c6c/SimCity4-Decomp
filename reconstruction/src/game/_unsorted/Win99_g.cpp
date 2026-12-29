@@ -1,6 +1,5 @@
 // f36: ctors/dtors in the /O2 part of the range (vptr stores as raw stores).
 typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 #define VF(t, o) (*(t *)((char *)this + (o)))
 
@@ -17,8 +16,6 @@ public:
 	virtual uint32_t Release() = 0;
 };
 void __cdecl operator delete[](void *);
-struct cIGZFramework;
-cIGZFramework *RZGetFramework();
 VS(5, bool, (uint32_t, uint32_t, void *))
 
 struct Obj

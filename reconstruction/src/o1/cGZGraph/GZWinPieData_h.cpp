@@ -4,14 +4,13 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZRect.h"
 
 extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);
 
 template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template<> struct Fill<0> {};
-
-struct cRZRect { int32_t left, top, right, bottom; };
 
 class cPieMeasureObj : public cIGZUnknown
 {

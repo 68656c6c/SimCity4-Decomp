@@ -1,14 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSCExemplarResourceView_00aada9c_VT_0066A7C0 {        // vtable 00aada9c, 7 slots (OpenSC4 ABI tables)
-    virtual int slot0_0066A7C0(int, int);   // +0x0
-    virtual int slot1_0066A7C0();   // +0x4
-    virtual int slot2_0066A7C0();   // +0x8
-    virtual int AsIGZWin();   // +0xc
-    virtual int SetKeyToView_0066A7C0();   // +0x10
-    virtual int PromptToSave_0066A7C0();   // +0x14
-    virtual int SetReadOnly_0066A7C0(int);   // +0x18
-};
-// ---- end generated types ----
 //@@block 0066A7C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

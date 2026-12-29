@@ -1,19 +1,5 @@
 //@@block 0046C5A0
 #include <string>
-extern char V_a80810;
-extern unsigned g_B21600;
-void *__cdecl Alloc_90CF54(unsigned n);
-struct Str {
-    void *vp; char *a, *b, *c; int d;
-    void Init() {
-        a = 0; b = 0; c = 0;
-        char *p = (char *)Alloc_90CF54(8);
-        a = p; b = p; c = p + 8;
-        *p = 0;
-        d = 0;
-        vp = &V_a80810;
-    }
-};
 struct __declspec(novtable) gm1277_IS_46C { virtual void f0() = 0; };
 struct gm1277_RZS_46C : gm1277_IS_46C, std::string
 {

@@ -159,13 +159,6 @@ public:
 	virtual cIGZString *GetTextTitle_0040AF90() = 0;                // +0x48
 };
 
-class cISC4AdvisorI_0040AF90 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040AF90() = 0;
-	virtual cIGZString *GetName_0040AF90() = 0;                     // +0x18
-};
-
 class cSC4AdvisorSystemI_0040AF90 : public cIGZUnknown
 {
 public:
@@ -177,13 +170,6 @@ public:
 	virtual cISC4AdviceI_0040AF90 *GetContextAdvice() = 0;          // +0x50
 	virtual void S21() = 0;
 	virtual int S22(int index) = 0;                        // +0x58
-};
-// (the Mac build has GetAdvisor_0040AF90(id) at +0x1C; modelled below as a second view)
-class cSC4AdvisorSystemJ_0040AF90 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040AF90() = 0; virtual void S06_0040AF90() = 0;
-	virtual cISC4AdvisorI_0040AF90 *GetAdvisor_0040AF90(int id) = 0;          // +0x1C
 };
 extern cSC4AdvisorSystemI_0040AF90 *gAdvisorSystem_0040AF90;   // 0x00B207C0
 
@@ -224,27 +210,6 @@ public:
 };
 extern cISC4TerrainI_0040AF90 *gTerrain_0040AF90;       // 0x00B43CF4
 
-class cISC4OrdinanceI_0040AF90 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040AF90() = 0;
-	virtual void S06_0040AF90() = 0;
-	virtual cIGZString *GetName_0040AF90() = 0;                      // +0x1C
-	virtual cIGZString *GetDescription_0040AF90() = 0;               // +0x20
-};
-class cISC4OrdinanceSimI_0040AF90 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040AF90() = 0; virtual void S06_0040AF90() = 0;
-	virtual void S07_0040AF90() = 0; virtual void S08() = 0; virtual void S09_0040AF90() = 0; virtual void S10_0040AF90() = 0;
-	virtual void S11_0040AF90() = 0; virtual void S12() = 0; virtual void S13_0040AF90() = 0; virtual void S14_0040AF90() = 0;
-	virtual void S15_0040AF90() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
-	virtual void S19() = 0;
-	virtual cISC4OrdinanceI_0040AF90 *GetOrdinance_0040AF90(int guid) = 0;    // +0x50
-};
-extern cISC4OrdinanceSimI_0040AF90 *gOrdinanceSim_0040AF90;   // 0x00B43D90
-
-class cIGZSetter3_0040AF90 { };
 class cISC4Location_0040AF90 : public cIGZUnknown
 {
 public:
@@ -254,25 +219,6 @@ public:
 };
 
 void __cdecl gAdviceMessageBox_0040AF90(cIGZString *where, cIGZString *message);   // 0x004179A0
-extern "C" void __cdecl RZStringSprintf_0040AF90(cRZString *string, const char *format, ...);   // 0x0090F574
-
-// civic building simulator's per-building status record (Mac: ConditionalBuildingStatus)
-struct sCondStatus_0040AF90
-{
-	uint8_t status;
-	uint16_t flags;
-	cRZString name;
-	sCondStatus_0040AF90();                                  // 0x0040B6E0
-	sCondStatus_0040AF90 &operator=(const sCondStatus_0040AF90 &o);   // 0x0040B720
-};
-class cISC4CivicSimI_0040AF90 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040AF90() = 0;
-	virtual const sCondStatus_0040AF90 *GetStatus_0040AF90(int guid) = 0;                  // +0x18
-	virtual void SetStatus_0040AF90(int guid, const sCondStatus_0040AF90 &s) = 0;          // +0x1C
-};
-extern cISC4CivicSimI_0040AF90 *gCivicSim_0040AF90;       // 0x00B43DB4
 
 struct sLuaRef_0040AF90
 {

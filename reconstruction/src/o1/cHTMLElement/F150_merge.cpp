@@ -4,16 +4,7 @@
 // children and keeps the union of their areas.
 #include <vector>
 #include "gzcom.h"
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	char Contains(int32_t x, int32_t y) const;   // 0x00664C60
-	bool IsEmptyRect() const;                    // 0x007C1870
-	void Unite(const cRZRect *a, const cRZRect *b);   // 0x005DC980
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 class cHtmlItem;
 
@@ -93,7 +84,7 @@ protected:
 #pragma code_seg(".text$009084A0")
 void cHtmlItem::Merge(const cRZRect *r)
 {
-	if (!r->IsEmptyRect())
+	if (!r->IsEmpty())
 	{
 		if (flag8)
 			area.Unite(&area, r);

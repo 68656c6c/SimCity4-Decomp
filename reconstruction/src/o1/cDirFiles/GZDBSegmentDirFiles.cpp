@@ -78,15 +78,6 @@ protected:
 	uint32_t refCount;
 };
 
-class cIExtMap
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-};
-
 bool __cdecl IsPathSeparator(int c);   // 0x005F8FE0
 
 class cIGZPersistDBRecord : public cIGZUnknown
@@ -148,8 +139,6 @@ public:
 	tIter erase(tIter pos);   // 0x00968C53
 	void clear();             // 0x009677E6
 };
-
-class tRecDataAsString : public cRZString {};   // (RecordData derives from cRZString)
 
 // value of the record map
 class tRecData
@@ -261,7 +250,6 @@ __forceinline uint32_t HexAt(const char *p)
 }
 
 uint32_t __cdecl FileSize(void *path);       // 0x0091A3E2
-bool __cdecl FileDelete(void *path);         // 0x0091A1A6
 
 bool __cdecl PathStem(cIGZString const &fileName, cIGZString *out, int flags);   // 0x0091A93D
 bool __cdecl PathExtension(cIGZString const &fileName, cIGZString *out);          // 0x00918417
@@ -322,16 +310,6 @@ public:
 	virtual uint32_t Unlock();
 private:
 	void *data;
-};
-
-// (no vptr is written when a local holder is destroyed)
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);   // 0x0048C9F0
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
 };
 
 class cGZPersistDBSegment : public cIGZPersistDBSegment

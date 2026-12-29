@@ -79,59 +79,14 @@ struct sCheat
 
 struct sLessU { bool operator()(uint32_t a, uint32_t b) const { return a < b; } };
 inline const uint32_t &MinU(const uint32_t &a, const uint32_t &b) { return a < b ? a : b; }
-struct cTgtF71
-{
-	virtual void t0();
-	virtual void t1();
-	virtual void t2();
-	virtual bool DoMessage(void *m);
-};
-struct sMsgF71 { uint32_t type, data1; const void *data2; uint32_t data3; };
-class cMsg2F71
-{
-public:
-	virtual void m0();
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void m3();
-	virtual void m4();
-	virtual void SetType(uint32_t t);
-	virtual void m6(); virtual void m7(); virtual void m8(); virtual void m9(); virtual void m10();
-	virtual void SetData1(uint32_t v);
-	virtual void m12(); virtual void m13(); virtual void m14(); virtual void m15(); virtual void m16();
-	virtual void SetPtr2(const void *p);
-	static void *operator new(size_t size);   // 0x009133DA
-	cMsg2F71();                               // 0x009134D6
-	uint8_t data[0x2C - 4];
-};
 struct sSvcF71 { void Ctor(uint32_t id, int prio); void Dtor(); };   // 0x0091DE0F, 0x0091DD53
 struct sListCtorA { void C(const char *a); void D(); };   // 0x0091ADA7, dtor 0x009D7712
 struct sListCtorB { void C(const char *a); void D(); };   // 0x009A88C4, dtor 0x0096EDBC
 struct sMapCtor { void C(); void D(); };                  // 0x0065E8C0, dtor 0x0046F9D0
-struct sStrDtor { void D(); };                            // 0x00414250
 struct sStrCtor { void C(); };                            // 0x00578390
-void __cdecl RZSTLFree(void *p);                          // 0x0090CF63
 extern const char *gCheatStrA;                            // 0x00B169A8
 extern const char *gCheatStrB;                            // 0x00B169AC
-struct sCodec
-{
-	unsigned int v;
-	bool Decode(const unsigned char *src, unsigned int len, unsigned char *dst, unsigned int *outLen);   // 0x00920B55
-	unsigned int DecodedSize(const unsigned char *src);                                          // 0x00920BAB
-	bool Encode(const unsigned char *src, int len, unsigned char *dst, unsigned int *outLen);    // 0x00920C9F
-	unsigned int ReadWord(const unsigned int *p);                                                // 0x00920D15
-};
-struct sDate8 { sDate8(); uint32_t a, b; };   // cRZDate (0x0091307C)
 struct sRec { uint32_t id, b, c, d; };
-
-struct cSub8
-{
-	virtual void d0();
-	virtual void d1();
-	virtual void d2();
-	virtual void Del(int flags);
-};
-struct cSysSvc { bool QI(uint32_t iid, void **out); };   // 0x0091DD67
 
 class cCheatMgr
 {

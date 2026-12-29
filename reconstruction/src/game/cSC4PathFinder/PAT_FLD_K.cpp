@@ -124,7 +124,5 @@ struct PatS007C9FA0 { char pad_0xad[612]; int f; void M(int x); };
 #pragma code_seg(".text$007C9FA0")
 void PatS007C9FA0::M(int x) { f = x; }
 #pragma code_seg()
-struct PatS0081F910 { char pad_0xad[80]; int f; int M(); };
 #pragma code_seg()
-struct PatS00820250 { char pad_0xad[68]; int f; int M(); };
 #pragma code_seg()

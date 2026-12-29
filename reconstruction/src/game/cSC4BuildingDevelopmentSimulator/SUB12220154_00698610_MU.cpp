@@ -1,5 +1,6 @@
 #include <list>
 #include <math.h>
+#include "cRZRect.h"
 #pragma intrinsic(atan)
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,7 +8,6 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct cRZRect { int left, top, right, bottom; };
 struct cS3DVector3_00698610 { float x, y, z; };
 // Interfaces: slot numbers from the asm, names after how this function uses them.
 struct cISC4Occupant_00698610

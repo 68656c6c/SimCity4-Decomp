@@ -1,82 +1,10 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4Advice_VT {        // vtable 00a808b8, 31 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int operator__();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init(int);   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int Clone(int);   // +0x14
-    virtual int GetMood();   // +0x18
-    virtual int GetPriority();   // +0x1c
-    virtual int GetTrigger();   // +0x20
-    virtual int GetTriggerString();   // +0x24
-    virtual int GetCameraControl();   // +0x28
-    virtual int GetVisualTimeMode();   // +0x2c
-    virtual int SetRouteInfo__folded_generic_setter__ecx_74h__(int);   // +0x30
-    virtual int GetSessionID();   // +0x34
-    virtual int SetFlags(int, int);   // +0x38
-    virtual int CheckFlags(int);   // +0x3c
-    virtual int GetGDriver();   // +0x40
-    virtual int GetPoweredGrid();   // +0x44
-    virtual int GetTextTitle();   // +0x48
-    virtual int GetTextTitleGUID();   // +0x4c
-    virtual int GetTextMessage();   // +0x50
-    virtual int GetTextMessageGUID();   // +0x54
-    virtual int DoLink(int);   // +0x58
-    virtual int NotifyGlobalEffectTriggerChanged();   // +0x5c
-    virtual int SetEventSubject(int);   // +0x60
-    virtual int GetEventSubject();   // +0x64
-    virtual int GetEventID();   // +0x68
-    virtual int GetCommandID();   // +0x6c
-    virtual int UpdateText();   // +0x70
-    virtual int slot29();   // +0x74
-    virtual int refresh_text();   // +0x78
-};
-struct cISC4Advice_VT {        // interface of cSC4Advice, 31 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int operator__();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init(int);   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int Clone(int);   // +0x14
-    virtual int GetMood();   // +0x18
-    virtual int GetPriority();   // +0x1c
-    virtual int GetTrigger();   // +0x20
-    virtual int GetTriggerString();   // +0x24
-    virtual int GetCameraControl();   // +0x28
-    virtual int GetVisualTimeMode();   // +0x2c
-    virtual int SetRouteInfo__folded_generic_setter__ecx_74h__(int);   // +0x30
-    virtual int GetSessionID();   // +0x34
-    virtual int SetFlags(int, int);   // +0x38
-    virtual int CheckFlags(int);   // +0x3c
-    virtual int GetGDriver();   // +0x40
-    virtual int GetPoweredGrid();   // +0x44
-    virtual int GetTextTitle();   // +0x48
-    virtual int GetTextTitleGUID();   // +0x4c
-    virtual int GetTextMessage();   // +0x50
-    virtual int GetTextMessageGUID();   // +0x54
-    virtual int DoLink(int);   // +0x58
-    virtual int NotifyGlobalEffectTriggerChanged();   // +0x5c
-    virtual int SetEventSubject(int);   // +0x60
-    virtual int GetEventSubject();   // +0x64
-    virtual int GetEventID();   // +0x68
-    virtual int GetCommandID();   // +0x6c
-    virtual int UpdateText();   // +0x70
-    virtual int slot29();   // +0x74
-    virtual int refresh_text();   // +0x78
-};
-// ---- end generated types ----
 //@@block 00408C70
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned char undefined;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...); typedef long double float10;
+ typedef unsigned short wchar_t;
 #define halt_baddata() do{}while(0)
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
@@ -374,197 +302,37 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall Init_00408C70(int *param_1, int _edx, int param_2);
-/* WARNING: Removing unreachable block (ram,0x0040fa70) */ /* WARNING: Removing unreachable block (ram,0x0040fa98) */ uint __fastcall FUN_0040fa10(int param_1);
-/* WARNING: Removing unreachable block (ram,0x00410a45) */ undefined4 __fastcall FUN_00410100(int *param_1, int _edx, int param_2);
-void  FUN_00415480(...);
-void  FUN_00416030(...);
-void  FUN_004166b0(...);
-/* WARNING: Removing unreachable block (ram,0x00416e2f) */ /* WARNING: Removing unreachable block (ram,0x00416ca1) */ undefined4 __fastcall FUN_004169e0(int param_1, int _edx, int *param_2);
-char  FUN_00417af0(int *param_1, int *param_2);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ void  update_occupant_variables_00421030(...);
-/* WARNING: Removing unreachable block (ram,0x00423f58) */ /* WARNING: Removing unreachable block (ram,0x00423f31) */ /* WARNING: Removing unreachable block (ram,0x00423f7f) */ /* WARNING: Removing unreachable block (ram,0x00423fa6) */ void __fastcall UpdateSituationFields_00423E20(int param_1);
-/* WARNING: Removing unreachable block (ram,0x00428470) */ /* WARNING: Removing unreachable block (ram,0x004282fd) */ /* WARNING: Removing unreachable block (ram,0x00428314) */ /* WARNING: Removing unreachable block (ram,0x00428303) */ /* WARNING: Removing unreachable block (ram,0x00428316) */ /* WARNING: Removing unreachable block (ram,0x00428490) */ void __fastcall FUN_00427770(int param_1, int _edx, int param_2, uint param_3, uint param_4, char param_5);
-void __fastcall FUN_0042aa40(int param_1);
-/* WARNING: Removing unreachable block (ram,0x0042beab) */ /* WARNING: Removing unreachable block (ram,0x0042beb7) */ /* WARNING: Removing unreachable block (ram,0x0042bec0) */ undefined4 __fastcall FUN_0042bdb0(int *param_1);
-undefined4 __fastcall FUN_004352b0(int param_1, int _edx, int *param_2, int *param_3);
 uint FUN_004079a0(...);
 uint FUN_004079f0(...);
-uint FUN_00407fa0(...);
 uint FUN_004081d0(...);
 uint FUN_00408480(...);
 uint FUN_004084e0(...);
 uint FUN_004085a0(...);
 uint FUN_004089b0(...);
 uint FUN_00408a70(...);
-uint FUN_00408ae0(...);
 uint FUN_00408b90(...);
-uint FUN_00408c20(...);
-uint FUN_0040ae00(...);
-uint FUN_0040d910(...);
-uint FUN_0040d9d0(...);
-uint FUN_0040da10(...);
-uint FUN_0040dab0(...);
-uint FUN_0040daf0(...);
-uint FUN_0040e260(...);
-uint FUN_0040e960(...);
-uint FUN_0040fd10(...);
-uint FUN_0040fd90(...);
-uint FUN_00411570(...);
-uint FUN_00411870(...);
-uint FUN_00413e60(...);
-uint FUN_00413fe0(...);
-uint FUN_00414250(...);
-uint FUN_00414290(...);
-uint FUN_004177b0(...);
-uint FUN_00417870(...);
-uint FUN_004178b0(...);
 uint FUN_00417a00(...);
-uint FUN_00423430(...);
-uint FUN_00423db0(...);
 uint FUN_00424380(...);
-uint FUN_00424b80(...);
-uint FUN_00424f00(...);
-uint FUN_00425890(...);
-uint FUN_004259e0(...);
-uint FUN_00425a80(...);
-uint FUN_00425b80(...);
-uint FUN_00426ea0(...);
 uint FUN_00427640(...);
-uint FUN_00429080(...);
-uint FUN_0042a420(...);
-uint FUN_004311b0(...);
-uint FUN_00431260(...);
-uint FUN_00431290(...);
-uint FUN_004312a0(...);
-uint FUN_004312b0(...);
-uint FUN_004312c0(...);
-uint FUN_00431400(...);
-uint FUN_00431640(...);
-uint FUN_00432030(...);
-uint FUN_00432960(...);
-uint FUN_004329a0(...);
-uint FUN_00432ba0(...);
-uint FUN_00435170(...);
-uint FUN_0043d1f0(...);
-uint FUN_0043fde0(...);
 uint FUN_004467a0(...);
-uint FUN_00473ec0(...);
-uint FUN_004f20a0(...);
-uint FUN_004f5a00(...);
-uint FUN_0050a2a0(...);
-uint FUN_0051ca60(...);
-uint FUN_005447b0(...);
 uint FUN_00578390(...);
-uint FUN_005e55e0(...);
-uint FUN_005f98c0(...);
-uint FUN_005f9ab0(...);
-uint FUN_005fb4e0(...);
-uint FUN_005fb550(...);
-uint FUN_005fb5c0(...);
-uint FUN_005fb630(...);
-uint FUN_005fb6a0(...);
-uint FUN_005fb730(...);
-uint FUN_005fb770(...);
 uint FUN_005fb900(...);
-uint FUN_005fb9c0(...);
-uint FUN_005fbe40(...);
-uint FUN_005fc9b0(...);
-uint FUN_00603040(...);
-uint FUN_00603300(...);
-uint FUN_00603580(...);
 uint FUN_00606870(...);
-uint FUN_0068d1b0(...);
-uint FUN_00698cd0(...);
-uint FUN_007478f0(...);
-uint FUN_0081f910(...);
-uint FUN_008793ec(...);
-uint FUN_0089058f(...);
-uint FUN_0090cf54(...);
-uint FUN_0090cf63(...);
-uint FUN_0090ddf1(...);
-uint FUN_0090e20a(...);
-uint FUN_0090e4b6(...);
-uint FUN_0090e8a6(...);
-uint FUN_0090ec57(...);
-uint FUN_0090f06c(...);
-uint FUN_0090f45f(...);
-uint FUN_0090f4b3(...);
 uint FUN_0090f50f(...);
 uint FUN_0090f574(...);
-uint FUN_00911466(...);
-uint FUN_0091286f(...);
-uint FUN_009128a3(...);
-uint FUN_00912beb(...);
-uint FUN_00913c72(...);
-uint FUN_00913d7a(...);
 uint FUN_009d7e63(...);
 uint FUN_009eef04(...);
-extern undefined DAT_00000008;
-extern undefined DAT_0000000c;
-extern undefined DAT_00000040;
 extern undefined DAT_00a809ec;
 extern undefined DAT_00a809f4;
 extern undefined DAT_00a80a1c;
 extern undefined DAT_00a80a28;
 extern undefined DAT_00a80a40;
 extern undefined DAT_00a80a54;
-extern undefined DAT_00a8136c;
-extern undefined DAT_00a81380;
-extern undefined DAT_00a81388;
-extern undefined DAT_00a81394;
-extern undefined DAT_00a82800;
-extern undefined DAT_00a82804;
-extern undefined DAT_00a82810;
-extern undefined DAT_00a85450;
-extern undefined DAT_00a8546c;
-extern undefined DAT_00a85470;
-extern undefined DAT_00b07d3c;
 extern undefined DAT_00b207c0;
-extern undefined DAT_00b207e4;
-extern undefined DAT_00b20860;
-extern undefined DAT_00b20874;
-extern undefined DAT_00b20888;
-extern undefined DAT_00b2089c;
-extern undefined DAT_00b208b0;
-extern undefined DAT_00b208c4;
-extern undefined DAT_00b208d8;
-extern undefined DAT_00b208ec;
-extern undefined DAT_00b20900;
-extern undefined DAT_00b20914;
-extern undefined DAT_00b20928;
-extern undefined DAT_00b2093c;
-extern undefined DAT_00b20950;
-extern undefined DAT_00b20e04;
 extern undefined DAT_00b43c94;
-extern undefined DAT_00b43ca8;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43ce8;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43d08;
-extern undefined DAT_00b43d3c;
-extern undefined DAT_00b43d60;
-extern undefined DAT_00b43d64;
-extern undefined DAT_00b43d68;
-extern undefined DAT_00b43d70;
-extern undefined DAT_00b43d78;
-extern undefined DAT_00b43d7c;
-extern undefined DAT_00b43d94;
-extern undefined DAT_00b43d98;
-extern undefined DAT_00b43d9c;
-extern undefined DAT_00b43da0;
-extern undefined DAT_00b43da4;
-extern undefined DAT_00b43da8;
-extern undefined DAT_00b43db0;
-extern undefined DAT_00b43dc0;
 extern undefined PTR_FUN_00a80810;
 extern undefined PTR_s__atrg__00b07c6c;
 extern undefined PTR_s_advices_00b07c60;
-extern undefined PTR_s_advices_00b07c90;
-extern undefined PTR_s_advisor_heads_00b07c98;
-extern undefined PTR_s_sc4___advice__08x_08x_00b07ce0;
-extern uint iRam00000000;
-extern code *pcRam0574c34b;
 
 /* mac: cSC4Advice::Init (mac 0032ca64, fp) */
 
@@ -586,9 +354,6 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 int __cdecl ABI_00408ae0(int,int,int);
 __int64 __cdecl ABI_0090cf63(int);
 char __cdecl ABI_005fb6a0(int,int,int);
-struct TC_00427640_1 { void FUN_00427640(int); };
-struct TC_00408a70_3 { __int64 FUN_00408a70(int,int,int); };
-struct TC_004467a0_1 { void FUN_004467a0(int); };
 struct cSC4Advice_00408C70 { char Init(int param_2); };
 #define param_1 ((int *)this)
 #pragma code_seg(".text$00408C70")

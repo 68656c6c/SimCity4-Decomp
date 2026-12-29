@@ -1,4 +1,3 @@
-struct G68E_00761870 { int x; };
 char *__cdecl G68A_00761630(char *a, char *b, char *c, char *t, int z);
 void __cdecl G68B_00761710(char *a, char *b, char *t);
 struct G68_00761870 {

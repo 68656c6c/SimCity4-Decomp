@@ -1,30 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4BudgetUIWinProc_00ab4a1c_VT {        // vtable 00ab4a1c, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-};
-struct cSC4BudgetUIWinProc_00ab4a2c_VT {        // vtable 00ab4a2c, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int DoWinProcMessage(int, int);   // +0xc
-    virtual int DoWinMsg(int, int, int, int, int);   // +0x10
-};
-struct cSC4BudgetUIWinProc_00ab4a40_VT {        // vtable 00ab4a40, 10 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int slot3(int);   // +0xc
-    virtual int RemoveRef();   // +0x10
-    virtual int ToChar();   // +0x14
-    virtual int ShowWindow();   // +0x18
-    virtual int HideWindow();   // +0x1c
-    virtual int Update();   // +0x20
-    virtual int IsVisible();   // +0x24
-};
-// ---- end generated types ----
 //@@block 00768130
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

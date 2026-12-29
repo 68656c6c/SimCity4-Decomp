@@ -11,21 +11,10 @@ extern "C"
 	__declspec(dllimport) u32 __stdcall SetTimer(void *hwnd, u32 id, u32 ms, void *proc);
 	__declspec(dllimport) void *__stdcall CreateWindowExA(u32 ex, const char *cls, const char *title, u32 style, int x, int y, int w, int h, void *parent, void *menu, void *inst, void *param);
 	__declspec(dllimport) void *__stdcall GetModuleHandleA(const char *name);
-	__declspec(dllimport) int __stdcall KillTimer(void *hwnd, u32 id);
-	__declspec(dllimport) int __stdcall DestroyWindow(void *hwnd);
-	__declspec(dllimport) int __stdcall ShowWindow(void *hwnd, int cmd);
-	__declspec(dllimport) int __stdcall UpdateWindow(void *hwnd);
-	__declspec(dllimport) int __stdcall GetSystemMetrics(int index);
-	__declspec(dllimport) int __stdcall AdjustWindowRect(void *rc, u32 style, int menu);
-	__declspec(dllimport) long __stdcall DefWindowProcA(void *hwnd, u32 msg, u32 wparam, long lparam);
 }
-extern const char *gWndClassName77;   // 0x00B16108
-extern const char *gWndTitleName77;   // 0x00B1610C
-struct sRect77 { i32 l, t, r, b; };
 extern const char gWndClass77[];   // 0x00ACC784
 extern const char gWndTitle77[];   // 0x00ACC78C
 
-struct sIntVec { int *begin; int *end; int *cap; };
 struct sMode77 { u32 index, w, h, bpp, d4, d5, d6, d7, d8, d9, d10, d11, d12; };   // 0x34 bytes
 
 // The DIB back buffer interface (see f33_dib.cpp); only the slots used here.
@@ -69,7 +58,6 @@ template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template<> struct Fill<0> { virtual void f(Idx<0>) = 0; };
 struct cModeSrc : Fill<63> { virtual void GetMode(sMode77 *out) = 0; };   // slot 64 (+0x100)
 
-class cWinSec77;
 class cWinDrv77
 {
 public:

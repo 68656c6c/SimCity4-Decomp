@@ -115,7 +115,6 @@ __declspec(selectany) C_00713620_00713660_00A72780_00A72780 g_00B63598;
 #pragma code_seg(".text$00A79464")
 __declspec(selectany) C_00930B91_00930B02_00A72780_00A72780 g_00B63618;
 #pragma code_seg()
-struct C_005A6170_005A6140_00A72780_00A72780 { char c; C_005A6170_005A6140_00A72780_00A72780(int); ~C_005A6170_005A6140_00A72780_00A72780(); };
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg()

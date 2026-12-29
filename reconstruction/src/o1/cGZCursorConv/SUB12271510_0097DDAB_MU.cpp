@@ -8,19 +8,12 @@
 
 class cIGZString;
 class cIGZVariant;
-class cIGZSerializable_0097DDAB;
-class cIGZOStream_0097DDAB;
-class cIGZIStream_0097DDAB;
 
 struct cGZPersistResourceKey
 {
 	uint32_t type;
 	uint32_t group;
 	uint32_t instance;
-};
-
-class cIGZPersistDBSegment_0097DDAB : public cIGZUnknown
-{
 };
 
 class cIGZPersistDBRecord_0097DDAB : public cIGZUnknown

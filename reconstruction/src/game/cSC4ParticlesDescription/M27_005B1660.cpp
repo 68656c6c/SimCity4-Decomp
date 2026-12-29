@@ -8,34 +8,15 @@ typedef unsigned int u32;
 #define V4(o,off,a,b,c,d) ((int(__fastcall*)(void*,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d))
 #define V5(o,off,a,b,c,d,e) ((int(__fastcall*)(void*,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e))
 #define V6(o,off,a,b,c,d,e,f) ((int(__fastcall*)(void*,int,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e),(int)(f))
-extern "C" { void* FUN_0090cf54(u32); void FUN_0090cf63(void*); }
-extern u32 DAT_00b0a688;
 extern u32 DAT_00b22d70;
 extern u32 PTR_FUN_00aa0da0[], PTR_FUN_00aa0d84[], PTR_FUN_00aa0d20[], PTR_FUN_00aa0d08[];
 void FUN_005b0fe0();
-int FUN_005b0f80(int,int,u32,void*,int);
 void FUN_0059ecb0();
 void FUN_005e5620(u32);
-void FUN_005b17f0(u32);
-void FUN_005b9e70(int,int);
-void Shutdown_005B9CC0();
 int __fastcall FUN_005b1c80(int);
 void FUN_005e9220();
 void FUN_005e8c40();
 void FUN_005a62b0();
-void FUN_005811f0(int*, int);
-void FUN_005b1530(int,int,void*);
-
-u32 __fastcall FUN_005b1790(int,int,u32,u32);
-u32 __fastcall FUN_005b1790(int t, int dummy, u32 p2, u32 p3);
-u32 __fastcall FUN_005b1cb0(u32 t, int dummy, u32 p2);
-void __fastcall FUN_005b1cd0(int *t, int dummy, u32 p2);
-void __fastcall Stop_005B21E0(int t, int dummy, int p2);
-u32 __fastcall SetVoidParams_005B2200(int *t, int dummy, int p2, u32 *p3);
-void DestroyParticle_005B2240(u32 *p);
-void __fastcall FUN_005b2440(int t);
-void __fastcall FUN_005b26b0(int t, int dummy, int *p2);
-void __fastcall SetModel_005B3820(int t, int dummy, int *p2);
 
 #pragma code_seg(".text$005B1660")
 int __fastcall FUN_005b1660(int t)

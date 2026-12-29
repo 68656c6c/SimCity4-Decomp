@@ -1,21 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4AdvisorPopupTracker_00ab4954_VT_00762D30 {        // vtable 00ab4954, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0_00762D30(int, int);   // +0x0
-    virtual int slot1_00762D30();   // +0x4
-    virtual int slot2_00762D30();   // +0x8
-    virtual int DoWinProcMessage_00762D30(int, int);   // +0xc
-    virtual int DoWinMsg_00762D30(int, int, int, int, int);   // +0x10
-};
-struct cSC4AdvisorPopupTracker_00ab4968_VT_00762D30 {        // vtable 00ab4968, 7 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-    virtual int slot4_00762D30(int);   // +0x10
-    virtual int Init();   // +0x14
-    virtual int Shutdown();   // +0x18
-};
-// ---- end generated types ----
 //@@block 00762D30
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

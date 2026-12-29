@@ -161,7 +161,6 @@ void  FUN_007c9ff0();
 void  FUN_007ca000();
 void  FUN_007ca010();
 int FUN_007ca020(...);
-undefined4 __fastcall IsModelInserted_007CA180(int arg1, int _edx, int *arg2);
 char __fastcall FUN_007ca3d0(int arg1, int _edx, int *arg2);
 int FUN_00407990(...);
 int FUN_00464760(...);
@@ -346,22 +345,31 @@ extern undefined PTR_PTR_00a81174;
 
 #pragma code_seg(".text$007CA180")
 struct M_180 { virtual int s0(); virtual int s1(); virtual int s2(); virtual int s3(); virtual int s4(); virtual unsigned char *s5(); };
-struct E_180 { M_180 *p; char flag; char pad_0xad[0x2b]; };
-struct R_180 { char pad_0xad[0x1c4]; std::vector<E_180> q; void Process(); };
-bool __fastcall IsModelInserted_007CA180(R_180 *arg1, int _edx, M_180 *arg2)
+struct E_180 { M_180 *p; char flag; char unknown_0x05[0x2b]; };
+class cSC43DRender_007CA180
+{
+public:
+  bool IsModelInserted(M_180 *arg2);
+  void Process();
+
+  char unknown_0x000[0x1c4];
+  std::vector<E_180> q;
+};
+
+bool cSC43DRender_007CA180::IsModelInserted(M_180 *arg2)
 {
   unsigned char *r = arg2->s5();
   if (r == 0) {
     return false;
   }
   if ((r[6] & 0x10) != 0) {
-    for (std::vector<E_180>::iterator it = arg1->q.begin(); it != arg1->q.end(); ++it) {
+    for (std::vector<E_180>::iterator it = q.begin(); it != q.end(); ++it) {
       if (it->p == arg2 && it->flag == 1) {
         return false;
       }
     }
-    if (arg1->q.size() > 8) {
-      arg1->Process();
+    if (q.size() > 8) {
+      Process();
     }
   }
   return true;

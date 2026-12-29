@@ -7,21 +7,6 @@
 typedef unsigned int uint32_t;
 #define H11_AT(T, off) (*reinterpret_cast<T *>(reinterpret_cast<char *>(this) + (off)))
 
-class IH11PadBool9
-{
-public:
-	virtual void p0();
-	virtual void p1();
-	virtual void p2();
-	virtual void p3();
-	virtual void p4();
-	virtual void p5();
-	virtual void p6();
-	virtual void p7();
-	virtual void p8();
-	virtual bool F(uint32_t a);
-};
-
 class IH11Pad55
 {
 public:

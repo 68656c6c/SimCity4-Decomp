@@ -132,29 +132,11 @@ public:
 	virtual void SetPluginDirectoryName_00890D3A(const cIGZString &) = 0;
 };
 
-bool __cdecl RZIsValidDirectory_00890D3A(const cRZString &path);   // 0x0091B6CA
-
 class cGZFileSystem_00890D3A;
-bool __cdecl RZMakeFullPath_00890D3A(cRZString *out, const cRZString *path, const char *base);   // 0x00919738
 
-class cRZIniFile_00890D3A
-{
-public:
-	cRZIniFile_00890D3A(const cRZString &path);   // 0x0091CEE3
-	virtual ~cRZIniFile_00890D3A();               // 0x0091CDE3
-	virtual const cIGZString &GetPath() const;
-	virtual void SetPath(const cRZString &path);
-	virtual void *GetFile_00890D3A() const;
-	virtual bool SetFile_00890D3A(void *file);
-	virtual bool Close();
-	virtual bool ReadEntry_00890D3A(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
-private:
-	char data[0x3c - 4];
-};
 void RZGetAppPath_00890D3A(char *buf, uint32_t size);   // 0x00912513
 void RZSplitFileName_00890D3A(const char *path, char *drive, char *dir, char *name, char *ext);   // 0x00917BCB
 bool RZIsPathSeparator_00890D3A(char c);   // 0x005F8FE0
-extern const char *gDefaultPlugName_00890D3A;   // 0x00B13430
 
 
 class cGZFileSystem_00890D3A : public cRZSystemService_00890D3A, public cIGZFileSystem_00890D3A

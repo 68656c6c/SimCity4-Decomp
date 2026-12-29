@@ -23,19 +23,6 @@ struct G127_T_0076FCE0 {
     virtual void v10(); virtual void v14(); virtual void v18();
     virtual void v1c(int a);
 };
-struct G127_Tdead_0076FCE0 {
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0c();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1c();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-};
 void __cdecl G127_Set_0076FCE0_9afcfe(void *o, unsigned id, int a, int b);
 struct G127_W_0076FCE0 {
     char pad_0xad[0x10];

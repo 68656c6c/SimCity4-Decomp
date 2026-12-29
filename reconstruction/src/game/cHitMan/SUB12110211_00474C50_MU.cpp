@@ -6,7 +6,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 typedef unsigned int u32_00474C50_00474C50;
-void* RZAlloc_474_00474C50_00474C50(u32_00474C50_00474C50);
 void RZFree_474_00474C50_00474C50(void*);
 struct Str474_00474C50_00474C50 { u32_00474C50_00474C50 vt; char* p; char* e; char* c; u32_00474C50_00474C50 rc; Str474_00474C50_00474C50(const char*); __forceinline ~Str474_00474C50_00474C50() { vt = 0xa80810; if (p) RZFree_474_00474C50_00474C50(p); } };
 struct Entry474_00474C50_00474C50;

@@ -1,18 +1,9 @@
 // d26 draft batch: rb-tree helpers 0x40ADD0-0x40DE40
-typedef unsigned int uint32_t;
-void __cdecl RZFree_90CF63(void *p);            // 0x90CF63
 
-struct d26Str2_0040D590 {
-    char *b, *e, *cap;
-    void Range_407FA0(void *first, void *last);   // 0x407FA0
-    d26Str2_0040D590 *Ctor_40ADD0(char *s, int n);
-};
 struct d26Node_0040D590 {
     char color;
     d26Node_0040D590 *parent, *left, *right;
 };
-struct d26Obj_0040D590 { virtual void f0(); virtual void AddRef(); };
-struct d26Elem_0040D590 { d26Obj_0040D590 *p; int a, b, c; };
 
 #pragma code_seg()
 

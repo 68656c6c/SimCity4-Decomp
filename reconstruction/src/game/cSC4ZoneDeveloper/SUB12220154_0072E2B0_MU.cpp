@@ -1,6 +1,7 @@
 //@@block 0072E2B0
 #include <list>
 #include <algorithm>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 
 template <class T> struct cRZAutoRefCount {
@@ -10,11 +11,6 @@ template <class T> struct cRZAutoRefCount {
 	~cRZAutoRefCount() { if (object) object->Release(); }
 	operator T *() const { return object; }
 	bool operator==(const cRZAutoRefCount &other) const { return object == other.object; }
-};
-struct cRZRect {
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
 };
 struct cISC4Lot_0072E2B0 {
 	virtual void vfn_0x00_0072E2B0();

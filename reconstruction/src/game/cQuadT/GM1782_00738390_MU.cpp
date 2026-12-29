@@ -4,8 +4,6 @@ struct NodeT_00738390 { NodeT_00738390* next; unsigned id; };
 struct ElemT_00738390 { char pad_0xad[0xa]; short stamp; char pad_0xc[0xb4 - 0xc]; };
 typedef std::vector<unsigned> UVecT_00738390;
 void* FUN_009eeb70_00738390(void*, const void*, unsigned);
-void* FUN_0090cf54_00738390(unsigned);
-void FUN_0090cf63_00738390(void*);
 inline void* CopyTr_00738390(const void* f, const void* l, void* d)
 {
     return (l == f) ? d : ((char*)FUN_009eeb70_00738390(d, f, ((const char*)l - (const char*)f))) + ((const char*)l - (const char*)f);

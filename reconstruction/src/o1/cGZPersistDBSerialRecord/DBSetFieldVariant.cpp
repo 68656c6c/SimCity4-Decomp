@@ -215,8 +215,6 @@ public:
 	virtual bool Read(cIGZIStream &stream) = 0;
 };
 
-uint64_t __stdcall RZSwap64(uint64_t value);
-
 class cIGZOStream : public cIGZUnknown
 {
 public:

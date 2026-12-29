@@ -1,101 +1,10 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4DisasterInstanceRiot_00a9e7f0_VT {        // vtable 00a9e7f0, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-};
-struct cSC4DisasterInstanceRiot_00a9e800_VT {        // vtable 00a9e800, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4DisasterInstanceRiot_00a9e838_VT {        // vtable 00a9e838, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int slot3(int);   // +0xc
-    virtual int RemoveRef();   // +0x10
-    virtual int ToChar();   // +0x14
-    virtual int AsIGZPersistDBSegment();   // +0x18
-    virtual int GetProjectionMatrixEntries();   // +0x1c
-};
-struct cIGZMessageTarget2_VT {        // interface of cSC4DisasterInstanceRiot, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage_cIGZMessage2__(int);   // +0xc
-    virtual int slot4();   // +0x10
-    virtual int slot5();   // +0x14
-    virtual int slot6();   // +0x18
-    virtual int slot7(int, int, int, int, int);   // +0x1c
-};
-struct cISC4DisasterInstance_VT {        // interface of cSC4DisasterInstanceRiot, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Shutdown__thunk_to_0x0057A540_();   // +0xc
-    virtual int GetManager__();   // +0x10
-    virtual int GetID_____0x621CDA33();   // +0x14
-    virtual int GetLocation_int32__x__int32__z___fire__returns_false__folded_body_(int, int);   // +0x18
-    virtual int GetPhase_____0xC0_();   // +0x1c
-};
-struct cSC4DisasterManagerPipeBurst_VT {        // vtable 00a9e66c, 12 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetID();   // +0x14
-    virtual int AttemptDisasterStart(int, int);   // +0x18
-    virtual int AttemptDisasterStart_7();   // +0x1c
-    virtual int AddInstanceToList(int);   // +0x20
-    virtual int RemoveInstanceFromList(int);   // +0x24
-    virtual int GetActiveInstanceCount();   // +0x28
-    virtual int GetInstances();   // +0x2c
-};
-struct cISC4DisasterManager_PipeBurst__VT {        // interface of cSC4DisasterManagerPipeBurst, 12 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetID();   // +0x14
-    virtual int AttemptDisasterStart(int, int);   // +0x18
-    virtual int AttemptDisasterStart_7();   // +0x1c
-    virtual int AddInstanceToList(int);   // +0x20
-    virtual int RemoveInstanceFromList(int);   // +0x24
-    virtual int GetActiveInstanceCount();   // +0x28
-    virtual int GetInstances();   // +0x2c
-};
-struct cSC4DisasterManager_VT {        // vtable 00a9e334, 12 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int slot5();   // +0x14
-    virtual int slot6();   // +0x18
-    virtual int slot7();   // +0x1c
-    virtual int AddInstanceToList(int);   // +0x20
-    virtual int RemoveInstanceFromList(int);   // +0x24
-    virtual int GetActiveInstanceCount();   // +0x28
-    virtual int GetInstances();   // +0x2c
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned char undefined;
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -328,111 +237,16 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-int *  FUN_0057cf90(undefined4 *arg1);
-int  FUN_0057d000(...);
-undefined4 __fastcall AttemptDisasterStart_0057D040(int arg1);
-undefined4 __fastcall FUN_0057d200(int *arg1, int _edx, int arg2, int *arg3);
-void __fastcall UpdatePhase_0057D390(int arg1);
-undefined4 __fastcall FUN_0057d420(uint arg1);
-int *  FUN_0057d4c0(undefined4 *arg1, undefined4 *arg2);
-void  FUN_0057d660(undefined4 *arg1, int *arg2, int *arg3);
-void __fastcall FUN_0057d6b0(undefined4 *arg1);
-undefined1 __fastcall FUN_0057d7e0(int arg1, int _edx, undefined4 arg2);
-undefined4 * __fastcall FUN_0057d9a0(undefined4 *arg1);
-void __fastcall FUN_0057da20(int arg1);
-void __fastcall FUN_0057da40(int arg1, int _edx, int *arg2);
-int  FUN_0057daa0(...);
-undefined4 * __fastcall FUN_0057dac0(undefined4 *arg1);
-void __fastcall FUN_0057dba0(undefined4 *arg1);
-void __fastcall UpdateRiotEffects_0057DC20(int arg1, int _edx, int *arg2, uint arg3);
-void __fastcall FUN_0057df50(int *arg1, int _edx, uint arg2, undefined4 arg3);
-int  FUN_0057dfa0(...);
 undefined4 __fastcall FUN_0057e770(int arg1);
-/* WARNING: Removing unreachable block (ram,0x0057e96b) */ uint __fastcall FUN_0057e870(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_0057ea10(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_0057eaa0(int *arg1, int _edx, int arg2, int *arg3);
-undefined4 __fastcall FUN_0057eb10(int *arg1, int _edx, int arg2, int *arg3);
-undefined4 __fastcall FUN_0057eb80(uint arg1);
-undefined4 * __fastcall FUN_0057ec40(undefined4 *arg1, int _edx, byte arg2);
-undefined4 __fastcall FUN_0057ed10(int arg1);
-undefined4 *  FUN_0057edf0(...);
-void __fastcall FUN_0057ee40(int arg1);
-undefined4 * __fastcall FUN_0057ef20(undefined4 *arg1);
-int * __fastcall FUN_0057efd0(int arg1);
-undefined4 * __fastcall FUN_0057f030(undefined4 *arg1, int _edx, byte arg2);
-undefined4 __fastcall FUN_0057f090(int arg1, int _edx, int arg2, int arg3, int arg4);
-undefined4 __fastcall FUN_0057f180(int arg1, int _edx, undefined4 arg2);
-int __fastcall FUN_0057f1d0(int arg1);
-undefined4  AttemptDisasterStart_0057F220(undefined4 arg1, undefined4 arg2);
-undefined4  OnStandardMessage_0057F260(int *arg1);
-uint FUN_0043fe10(...);
-uint FUN_00440850(...);
-uint FUN_00497520(...);
-uint FUN_0049a050(...);
-uint FUN_004adc20(...);
-uint FUN_004ade10(...);
-uint FUN_004afad0(...);
-uint FUN_005650a0(...);
-uint FUN_00577470(...);
-uint FUN_00577a70(...);
-uint FUN_00578160(...);
-uint FUN_005781e0(...);
-uint FUN_00578310(...);
-uint FUN_0057c880(...);
-uint FUN_0057ced0(...);
 uint FUN_0057d270(...);
 uint FUN_0057d300(...);
-uint FUN_0057d620(...);
-uint FUN_0057d720(...);
-uint FUN_0057d930(...);
-uint FUN_0057dd00(...);
 uint FUN_0057e3d0(...);
-uint FUN_0057eda0(...);
-uint FUN_005d9730(...);
-uint FUN_005da1c0(...);
-uint FUN_005e55e0(...);
-uint FUN_005e5620(...);
 uint FUN_00602600(...);
-uint FUN_007d0410(...);
-uint FUN_0088fedf(...);
 uint FUN_00890181(...);
-uint FUN_00890198(...);
 uint FUN_008905c4(...);
-uint FUN_0090cf54(...);
-uint FUN_0090cf63(...);
-uint FUN_0090d990(...);
-uint FUN_0090da1e(...);
-uint FUN_0090f574(...);
-uint FUN_009136b1(...);
-uint FUN_00913a5c(...);
-uint FUN_009457c6(...);
-uint FUN_00a6d837(...);
-extern undefined DAT_00b0a1e8;
 extern undefined DAT_00b22b78;
 extern undefined DAT_00b43c94;
 extern undefined DAT_00b43cec;
-extern undefined DAT_00b43d0c;
-extern undefined DAT_00b43dc0;
-extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00a9e788;
-extern undefined PTR_FUN_00a9e798;
-extern undefined PTR_FUN_00a9e7c8;
-extern undefined PTR_FUN_00a9e7f0;
-extern undefined PTR_FUN_00a9e800;
-extern undefined PTR_FUN_00a9e818;
-extern undefined PTR_FUN_00a9e838;
-extern undefined PTR_FUN_00a9e874;
-extern undefined PTR_FUN_00a9e88c;
-extern undefined PTR_FUN_00a9e89c;
-extern undefined PTR_FUN_00a9e8cc;
-extern undefined PTR_FUN_00a9e910;
-extern undefined PTR_FUN_00a9e920;
-extern undefined PTR_FUN_00a9e940;
-extern undefined PTR_PTR_00a80784;
-extern undefined PTR_PTR_00a81174;
-extern undefined PTR_PTR_00a9e0e4;
-extern undefined PTR_PTR_00a9e8ec;
-extern uint iRam00000000;
 
 /* mac: cSC4DisasterManagerPipeBurst::CreateDisasterInstance (mac 00341af4, fp) */
 

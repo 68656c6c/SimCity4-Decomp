@@ -1,8 +1,4 @@
 //@@block 005F0210
-typedef unsigned char undefined;
-extern undefined PTR_PTR_00aa47ac, PTR_FUN_00aa4ed8, PTR_FUN_00aa4e78, PTR_FUN_00aa4e68, PTR_FUN_00aa4de0, PTR_FUN_00aa4dc4, PTR_FUN_00aa4d60, PTR_FUN_00aa4d4c, PTR_FUN_00a80810;
-void __fastcall FUN_005ee050(unsigned*);
-void* FUN_0090cf54(unsigned);
 #include <string>
 #include <vector>
 struct cRZStr_5F0210 : public std::string {

@@ -1,7 +1,5 @@
 //@@block 006647F0
 #include <map>
-void *__cdecl FUN_0090cf54(unsigned int n);
-struct N6647 { char color; char pad_u1[3]; N6647 *parent; N6647 *left; N6647 *right; };
 struct P0_6647 { virtual void a0(); char pad_0x4[0xd8 - 4]; };
 struct Pd8_6647 { virtual void b0(); char pad_0x4[0x28 - 4]; };
 struct B6647 : P0_6647, Pd8_6647 { B6647(); };

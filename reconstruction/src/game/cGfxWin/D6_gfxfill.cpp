@@ -10,25 +10,6 @@ template<class B> struct FillOn<0, B> : B {};
 
 struct sRectF { int l, t, r, b; };
 struct sSize2 { int w, h; };
-struct cUnkF { virtual bool QI(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-
-// the renderer object (slots by offset)
-struct cRendF : Fill<0x2c / 4>
-{
-	virtual void Clear(uint32_t mask) = 0;                         // +0x2C
-	virtual void SetClearColor(float r, float g, float b, float a) = 0;   // +0x30
-	virtual void s34() = 0; virtual void s38() = 0; virtual void s3c() = 0; virtual void s40() = 0;
-};
-struct cRendF2 : FillOn<0x128 / 4 - 17, cRendF>
-{
-	virtual void SetViewport(int x, int y, int w, int h) = 0;      // +0x128
-	virtual void s12c() = 0;
-	virtual void GetViewport(int *out) = 0;                        // +0x130
-};
-struct cQIF : cUnkF { virtual cRendF2 *GetRenderer() = 0; };
-struct cCoreF { virtual bool QI(uint32_t iid, void **out) = 0; };
-cCoreF *GetCoreF();   // 0x00913C1A
-extern const float kInv255F;   // 0x00A90BBC
 
 struct cTargetF : Fill<0x34 / 4>
 {

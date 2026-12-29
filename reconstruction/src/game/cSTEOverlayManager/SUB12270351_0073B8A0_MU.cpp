@@ -1,3 +1,5 @@
+#include "cRZRect.h"
+
 //@@block 0073B8A0 0073C9A0
 // cSTEOverlayManager_0073B8A0: AddStaticOverlay adds one overlay record; AddTerrainOverlay covers the whole terrain with one
 // overlay (flags 0x12) of the given texture. Class names from sibling functions, member names inferred.
@@ -38,12 +40,6 @@ class cOverlayTexture_0073B8A0
 public:
 	void AddRef();                                   // 0x004664A0
 	void Release();                                  // 0x008090E0
-};
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
 };
 struct cS3DVector4_0073B8A0
 {

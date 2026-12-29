@@ -61,12 +61,6 @@ template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template<> struct Fill<2> { virtual void f(Idx<2>) = 0; virtual void g(Idx<3>) = 0; };
 
-// slots 3.. : see the offsets noted at the callers
-struct tBuf30 : Fill<30>
-{
-	virtual uint32_t MakeColor(uint8_t r, uint8_t g, uint8_t b) = 0;   // +0x78
-};
-
 struct tRdStream : Fill<5>
 {
 	virtual bool ReadU8(uint8_t *p) = 0;     // +0x14
@@ -75,25 +69,6 @@ struct tRdStream : Fill<5>
 };
 
 int __cdecl ReadTgaHeader(uint8_t *h, tRdStream *s);
-
-struct tBufFull : Fill<34>
-{
-	virtual uint8_t *Bits() = 0;    // +0x88
-	virtual int32_t Pitch() = 0;    // +0x8C
-};
-
-struct tDib
-{
-	uint32_t pad0;
-	int32_t width;     // +4
-	int32_t height;    // +8
-};
-
-struct tConv
-{
-	char pad[0x1C];
-	tBufFull *buf;     // +0x1C
-};
 
 // the buffer holder interface at +0x18 of the converter (vtable 0x00AD8F10)
 struct tBufHolder

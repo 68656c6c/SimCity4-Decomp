@@ -1,29 +1,9 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4CatalogItem_VT_0079B750 {        // vtable 00ab6fe4, 11 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int AsBool_0079B750();   // +0xc
-    virtual int GetDescription_0079B750();   // +0x10
-    virtual int GetCost_0079B750();   // +0x14
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___0079B750();   // +0x18
-    virtual int GetLua_0079B750();   // +0x1c
-    virtual int GetCommercialTrafficMap__folded_getter__ecx_38h___0079B750();   // +0x20
-    virtual int GetEnabled_0079B750();   // +0x24
-    virtual int SetEnabled_0079B750(int);   // +0x28
-};
-// ---- end generated types ----
 //@@block 0079B750
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_0079B750; typedef unsigned int undefined4; typedef unsigned long long undefined5_0079B750;
-typedef unsigned long long undefined6_0079B750; typedef unsigned long long undefined7_0079B750; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_0079B750; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_0079B750; typedef unsigned int uint3_0079B750;
-typedef int code(...); typedef long double float10_0079B750; typedef unsigned short wchar16_0079B750; typedef int bool32_0079B750;
-typedef unsigned int dword_0079B750; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_0079B750;
-typedef struct _iobuf_0079B750 FILE; typedef int BOOL; typedef struct _tiddata_0079B750 *_ptiddata_0079B750; void int3_0079B750(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong_0079B750; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_0079B750;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -256,108 +236,6 @@ typedef struct _iobuf_0079B750 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_007980d0_0079B750(int *arg1);
-undefined4 * __fastcall FUN_00799dd0_0079B750(undefined4 *arg1);
-void  FUN_00799f40_0079B750(...);
-void __fastcall FUN_00799f50_0079B750(undefined4 *arg1);
-undefined4 __fastcall FUN_0079a020_0079B750(undefined4 arg1, int _edx, byte arg2);
-undefined4 __fastcall QueryInterface_0079A040_0079B750(int *arg1, int _edx, int arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_0079a080_0079B750(int *arg1, int _edx, int arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_0079a110_0079B750(int *arg1, int _edx, int arg2, undefined4 *arg3);
-void __fastcall IsPointInWindowScreenCoordinates_0079A180_0079B750(int *arg1);
-void __fastcall FUN_0079a660_0079B750(int arg1, int _edx, int arg2);
-void __fastcall FUN_0079a710_0079B750(int *arg1, int _edx, int arg2);
-undefined4 __fastcall FUN_0079a820_0079B750(int arg1);
-undefined4 __fastcall FUN_0079a940_0079B750(int *arg1);
-void __fastcall FUN_0079a9f0_0079B750(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, int arg5);
-undefined4 __fastcall FUN_0079aa70_0079B750(int arg1);
-void __fastcall FUN_0079ad00_0079B750(int arg1, int _edx, undefined4 arg2, int arg3, int arg4, int arg5, int arg6, int arg7);
-undefined4 __fastcall FUN_0079b0e0_0079B750(int arg1);
-undefined4 * __fastcall FUN_0079b6b0_0079B750(undefined4 *arg1);
-void __fastcall FUN_0079b750_0079B750(undefined4 *arg1);
-void __fastcall FUN_0079b7b0_0079B750(int arg1, int _edx, int *arg2);
-int __fastcall FUN_0079b820_0079B750(int arg1);
-void __fastcall FUN_0079b850_0079B750(int arg1, int _edx, int arg2);
-undefined4 __fastcall QueryInterface_0079BAB0_0079B750(int *arg1, int _edx, int arg2, int *arg3);
-void  FUN_0079bc30_0079B750(...);
-void  FUN_0079bc40_0079B750(...);
-void  FUN_0079bc50_0079B750(...);
-void  FUN_0079bc60_0079B750(...);
-void __fastcall FUN_0079bcd0_0079B750(int arg1, int _edx, undefined4 arg2);
-undefined4 * __fastcall FUN_0079bd00_0079B750(undefined4 *arg1);
-undefined4 * __fastcall FUN_0079bd80_0079B750(undefined4 *arg1, int _edx, byte arg2);
-undefined4 __fastcall Init_0079BDC0_0079B750(int *arg1);
-undefined4 __fastcall FUN_0079bfc0_0079B750(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_0079c1d0_0079B750(int *arg1);
-undefined1 __fastcall IsPointInWindowWindowCoordinates_0079C5C0_0079B750(int *arg1, int _edx, int arg2, int arg3);
-undefined4 * __fastcall FUN_0079c6a0_0079B750(undefined4 *arg1);
-void  FUN_0079c730_0079B750(...);
-undefined4 * __fastcall FUN_0079c780_0079B750(undefined4 *arg1, int _edx, byte arg2);
-undefined4 __fastcall Init_0079C800_0079B750(int arg1);
-void __fastcall FUN_0079c9d0_0079B750(int *arg1, int _edx, void *arg2, void *arg3);
-uint FUN_00407fa0_0079B750(...);
-uint FUN_00408c20_0079B750(...);
-uint FUN_0040ae00_0079B750(...);
-uint FUN_00410f00_0079B750(...);
-uint FUN_00414250_0079B750(...);
-uint FUN_004522f0_0079B750(...);
-uint FUN_0051ca60_0079B750(...);
-uint FUN_00578390_0079B750(...);
-uint FUN_005e55e0_0079B750(...);
-uint FUN_005e5620_0079B750(...);
-uint FUN_005f9ab0_0079B750(...);
-uint FUN_005f9f10_0079B750(...);
-uint FUN_00602b70_0079B750(...);
-uint FUN_00602be0_0079B750(...);
-uint FUN_00663f80_0079B750(...);
-uint FUN_00798220_0079B750(...);
-uint FUN_0079baf0_0079B750(...);
-uint FUN_0079bb70_0079B750(...);
-uint FUN_008d8bc0_0079B750(...);
-uint FUN_0090cf54_0079B750(...);
-uint FUN_0090cf63_0079B750(...);
-uint FUN_00913c1a_0079B750(...);
-uint FUN_00913c72_0079B750(...);
-uint FUN_00913d7a_0079B750(...);
-uint FUN_009944f9_0079B750(...);
-uint FUN_00994554_0079B750(...);
-uint FUN_00994d12_0079B750(...);
-uint QueryInterface_0099B774_0079B750(...);
-uint FUN_0099b94a_0079B750(...);
-uint FUN_0099ba3e_0079B750(...);
-uint FUN_0099ba92_0079B750(...);
-uint FUN_0099bc31_0079B750(...);
-uint FUN_0099c2c3_0079B750(...);
-uint FUN_0099ccf0_0079B750(...);
-uint FUN_0099d3d2_0079B750(...);
-uint FUN_0099d938_0079B750(...);
-uint FUN_0099e1a2_0079B750(...);
-uint FUN_009c218f_0079B750(...);
-uint FUN_009c21c5_0079B750(...);
-uint FUN_009c2b7b_0079B750(...);
-uint FUN_009c2cec_0079B750(...);
-uint FUN_009dd1d0_0079B750(...);
-extern undefined DAT_00a83968_0079B750;
-extern undefined DAT_00b43c94_0079B750;
-extern undefined DAT_00b43cac_0079B750;
-extern undefined DAT_00b43cb0_0079B750;
-extern undefined DAT_00b43cb8_0079B750;
-extern undefined DAT_00b43dc8_0079B750;
-extern undefined DAT_00b4dfdc_0079B750;
-extern undefined DAT_00b4dfe0_0079B750;
-extern undefined PTR_FUN_00a80810_0079B750;
-extern undefined PTR_FUN_00ab6770_0079B750;
-extern undefined PTR_FUN_00ab69d0_0079B750;
-extern undefined PTR_FUN_00ab6fe4_0079B750;
-extern undefined PTR_FUN_00ab7010_0079B750;
-extern undefined PTR_FUN_00ab7020_0079B750;
-extern undefined PTR_FUN_00ab7078_0079B750;
-extern undefined PTR_FUN_00ab75c0_0079B750;
-extern undefined PTR_FUN_00ab7640_0079B750;
-extern undefined PTR_FUN_00ab78a0_0079B750;
-extern undefined PTR_PTR_00a86864_0079B750;
-extern undefined PTR_PTR_00ab6718_0079B750;
-extern uint iRam00000000_0079B750;
 
 /* mac: cSC4WinCalloutBox::Init (mac 002dd88a, const) */
 

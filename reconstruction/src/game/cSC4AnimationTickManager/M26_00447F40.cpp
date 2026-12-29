@@ -5,7 +5,6 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 undefined4 __fastcall FUN_00447e60(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall PauseAnimationSystem_00447EE0(int arg1, int _edx, char arg2);
-void __fastcall SetMinAndMaxTickTimeDeltas_00447F40(int arg1, int _edx, int arg2, uint arg3);
 void __fastcall StepAnimationSystem_00447F70(int *arg1);
 void __fastcall FUN_00447f90(int arg1, int _edx, char arg2, undefined4 arg3);
 undefined4 __fastcall Init_00448010(int arg1);
@@ -37,7 +36,6 @@ int FUN_0044a520(...);
 int __fastcall FUN_0044aa00(int *arg1, int _edx, undefined4 arg2, uint arg3);
 int FUN_0044aa50(...);
 int FUN_0044abe0(...);
-int __fastcall AsIGZSystemService_0044B490(int arg1);
 /* WARNING: Removing unreachable block (ram,0x0044b64b) */ undefined4 __fastcall GetRegionalCity_0044B620(int arg1);
 int FUN_0044b690(...);
 int FUN_0044b990(...);
@@ -145,18 +143,27 @@ undefined4 * __fastcall FUN_0044a490(undefined4 *arg1, int _edx, undefined4 arg2
 int __fastcall FUN_0044aa00(int *arg1, int _edx, undefined4 arg2, uint arg3);
 /* WARNING: Removing unreachable block (ram,0x0044b64b) */ undefined4 __fastcall GetRegionalCity_0044B620(int arg1);
 
-#pragma code_seg(".text$00447F40")
-void __fastcall SetMinAndMaxTickTimeDeltas_00447F40(int arg1, int _edx, int arg2, uint arg3)
+class cSC4AnimationTickManager_00447F40
 {
-  *(int *)(arg1 + 0x50) = arg2;
-  *(uint *)(arg1 + 0x54) = arg3;
-  if (arg2 == 0) {
-    *(undefined4 *)(arg1 + 0x50) = 1;
+public:
+  void SetMinAndMaxTickTimeDeltas(uint minDelta, uint maxDelta);
+
+  char unknown_0x00[0x50];
+  uint minTickTimeDelta;
+  uint maxTickTimeDelta;
+};
+
+#pragma code_seg(".text$00447F40")
+void cSC4AnimationTickManager_00447F40::SetMinAndMaxTickTimeDeltas(uint minDelta, uint maxDelta)
+{
+  minTickTimeDelta = minDelta;
+  maxTickTimeDelta = maxDelta;
+  if (minDelta == 0) {
+    minTickTimeDelta = 1;
   }
-  if (arg3 < *(uint *)(arg1 + 0x50)) {
-    *(uint *)(arg1 + 0x54) = *(uint *)(arg1 + 0x50);
+  if (maxDelta < minTickTimeDelta) {
+    maxTickTimeDelta = minTickTimeDelta;
   }
-  return;
 }
 
 #pragma code_seg(".text$00448230")
@@ -178,9 +185,32 @@ bool __fastcall FUN_00449550(int arg1)
   return *(int *)(arg1 + 8) != 0;
 }
 
-#pragma code_seg(".text$0044B490")
-int __fastcall AsIGZSystemService_0044B490(int arg1)
+class SystemServiceBase_0044B490
 {
-  return arg1 + -0x1c;
+public:
+  virtual int vfn_0x00();
+
+  char unknown_0x04[0x18];
+};
+
+class cIGZApp_0044B490
+{
+public:
+  virtual int vfn_0x00();
+  virtual int vfn_0x04();
+  virtual int vfn_0x08();
+  virtual SystemServiceBase_0044B490 *AsIGZSystemService();
+};
+
+class cGZApp_0044B490 : public SystemServiceBase_0044B490, public cIGZApp_0044B490
+{
+public:
+  virtual SystemServiceBase_0044B490 *AsIGZSystemService();
+};
+
+#pragma code_seg(".text$0044B490")
+SystemServiceBase_0044B490 *cGZApp_0044B490::AsIGZSystemService()
+{
+  return this;
 }
 #pragma code_seg()

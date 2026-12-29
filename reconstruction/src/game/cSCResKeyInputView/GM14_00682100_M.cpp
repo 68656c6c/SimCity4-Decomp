@@ -145,7 +145,6 @@ struct G14Win {
   virtual void pa143(){}
   virtual void Cmd(int a,int b,int c,int d,int e)=0;
 };
-struct G14Kv { void* x; };
 struct G14Kv2 : G14Win { char pad_0x4[0x4c-4]; int w;
  void GZOnKeyDown(int a,int b); };
 #pragma code_seg(".text$00682100")

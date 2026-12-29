@@ -1,6 +1,3 @@
-void FreeMem(void *p);          // 0x0090CF63
-void DeleteObj(void *p);        // 0x005E5620
-
 struct tTimer { void Start(); void Stop(); };    // 0x0089058F, 0x0088FF0A
 struct cSC4AnimationTickManager {
 	char pad_0xad[0x8d]; bool autoStep; char pad_0xad2[2]; int stepInterval; char pad_0xad3[4]; tTimer timer;

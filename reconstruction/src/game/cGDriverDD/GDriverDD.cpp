@@ -36,15 +36,6 @@ class IF_x0
 public:
 	virtual bool m(int a, int b);
 };
-class IF_4
-{
-public:
-	virtual void p0();
-	virtual void p1();
-	virtual void p2();
-	virtual void p3();
-	virtual void m();
-};
 class IF_13
 {
 public:

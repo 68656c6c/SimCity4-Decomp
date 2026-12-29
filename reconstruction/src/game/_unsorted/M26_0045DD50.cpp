@@ -31,7 +31,6 @@ void __fastcall FUN_0045eef0(int arg1, int _edx, int arg2, int arg3, undefined4 
 float10 __fastcall GetAverageValueInCellRect_0045EF50(int arg1, int _edx, int arg2, int arg3, int arg4, int arg5);
 float10  FUN_0045f050(int arg1, int arg2, int arg3, int arg4);
 void __fastcall FUN_0045f0f0(int arg1, int _edx, undefined4 arg2);
-float10 __fastcall GetTractValue_0045F210(int arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_0045f230(int arg1, int _edx, int arg2, int arg3, undefined4 arg4);
 float10 __fastcall FUN_0045f250(int arg1, int _edx, int arg2, int arg3);
 float10 __fastcall FUN_0045f280(int arg1, int _edx, int arg2, int arg3, int arg4, int arg5);
@@ -263,10 +262,26 @@ void __fastcall FUN_0045ece0(int arg1, int _edx, int arg2, int arg3, float *arg4
   return;
 }
 
-#pragma code_seg(".text$0045F210")
-float10 __fastcall GetTractValue_0045F210(int arg1, int _edx, int arg2, int arg3)
+class cSC4SimGrid_0045F210
 {
-  return (float10)*(float *)(*(int *)(*(int *)(arg1 + 0x38) + arg2 * 0xc) + arg3 * 4);
+public:
+  struct Column
+  {
+    float *cells;
+    float *cellsEnd;
+    float *cellsLimit;
+  };
+
+  double GetTractValue(int x, int z);
+
+  char unknown_0x00[0x38];
+  Column *columns;
+};
+
+#pragma code_seg(".text$0045F210")
+double cSC4SimGrid_0045F210::GetTractValue(int x, int z)
+{
+  return columns[x].cells[z];
 }
 
 #pragma code_seg(".text$0045F570")

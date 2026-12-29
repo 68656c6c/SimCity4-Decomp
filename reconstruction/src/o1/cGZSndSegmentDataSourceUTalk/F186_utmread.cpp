@@ -57,27 +57,6 @@ template <class T> struct cRefHand2
 	T *p;
 };
 
-class cIResManU : public cIGZUnknown
-{
-public:
-	virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8();
-	virtual void u9(); virtual void u10(); virtual void u11(); virtual void u12(); virtual void u13(); virtual void u14();
-	virtual void u15(); virtual void u16(); virtual void u17(); virtual void u18(); virtual void u19(); virtual void u20();
-	virtual void u21(); virtual void u22(); virtual void u23(); virtual void u24(); virtual void u25(); virtual void u26();
-	virtual void u27(); virtual void u28(); virtual void u29(); virtual void u30(); virtual void u31(); virtual void u32();
-	virtual void u33(); virtual void u34(); virtual void u35(); virtual void u36();
-	virtual bool OpenStream(const void *key, void **out, uint32_t flags);   // +0x94
-};
-struct cResPtrU
-{
-	cResPtrU();    // 0x004496C0
-	~cResPtrU();   // 0x004495C0
-	cIResManU *operator->() const { return p; }
-	cIResManU *p;
-};
-
-// decodes the packed body at buf into the table (0x0096D461)
-void __cdecl DecodeUTM(const uint8_t *buf, void *table);
 void __cdecl UTMDecodeFrame(void *table);   // 0x0096D51B
 
 class cStmUTM

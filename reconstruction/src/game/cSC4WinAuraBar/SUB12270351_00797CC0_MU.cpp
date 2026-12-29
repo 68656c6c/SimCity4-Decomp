@@ -1,10 +1,5 @@
 #include "cRZAutoRefCount.h"
-struct cRZRect
-{
-    int left, top, right, bottom;
-    int Width() const { return right - left; }
-    int Height() const { return bottom - top; }
-};
+#include "cRZRect.h"
 class cIGZBuffer
 {
 public:

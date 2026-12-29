@@ -39,37 +39,14 @@ protected:
 	std::list<cIGZWin *> windows;    // +0x08
 };
 
-// the wave file stream (name inferred)
-class cWaveStream : public cIGZUnknown
-{
-public:
-	cWaveStream();   // 0x0094A4D8
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void SetName(const char *name);
-private:
-	uint8_t data[0x1104 - 4];
-};
-
-class cCOMDirector1CEC20BE : public cRZCOMDllDirector
-{
-public:
-	cCOMDirector1CEC20BE();
-	virtual ~cCOMDirector1CEC20BE() {}
-	virtual uint32_t GetDirectorID() const;
-};
-
 #pragma code_seg(".text$0094A4A6")
 cIGZUnknown *CreateWinList()
 {
 	return new cRZWinList;
 }
 
-// (CreateWaveStream, 0x0094AB94 "return new cWaveStream;", is only declared:
-// its EH handler stub is the same code as CreateWinList's, which the original's
-// linker folded into one stub at 0x00A6F162; two such file-local stubs can't
-// both be placed there, so this function stays in the scaffold for now)
-cIGZUnknown *CreateWaveStream();   // 0x0094AB94
+// CreateWaveStream (0x0094AB94, "return new cWaveStream;") is not in this file: its EH handler stub is the same
+// code as CreateWinList's, and the original's linker folded both into one stub at 0x00A6F162. Two such
+// file-local stubs can't both be placed there.
 
 #pragma code_seg()

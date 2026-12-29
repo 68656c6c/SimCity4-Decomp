@@ -1,37 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4ViewInputControlQuery_VT_004CAF80 {        // vtable 00a90a88, 30 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetLua_004CAF80();   // +0x14
-    virtual int Initialize(int);   // +0x18
-    virtual int GetInstanceID();   // +0x1c
-    virtual int SetCursor(int);   // +0x20
-    virtual int SetCursor_9_004CAF80(int);   // +0x24
-    virtual int SetWindow_004CAF80(int);   // +0x28
-    virtual int OnMouseExit_004CAF80();   // +0x2c
-    virtual int OnMouseExit_12_004CAF80();   // +0x30
-    virtual int CanHandleOccupant_004CAF80(int);   // +0x34
-    virtual int DoWinProcMessage_004CAF80(int, int);   // +0x38
-    virtual int DoWinProcMessage_15_004CAF80(int, int);   // +0x3c
-    virtual int OnMouseDownL_004CAF80(int, int, int);   // +0x40
-    virtual int CreateMaterialVariant_004CAF80(int, int, int);   // +0x44
-    virtual int OnMouseUpL_004CAF80(int, int, int);   // +0x48
-    virtual int CreateMaterialVariant_19_004CAF80(int, int, int);   // +0x4c
-    virtual int OnMouseMove_004CAF80(int, int, int);   // +0x50
-    virtual int Pick_004CAF80(int, int, int, int);   // +0x54
-    virtual int OnMouseExit_22_004CAF80();   // +0x58
-    virtual int slot23_004CAF80();   // +0x5c
-    virtual int slot24_004CAF80();   // +0x60
-    virtual int AmCapturing_004CAF80();   // +0x64
-    virtual int slot26_004CAF80(int);   // +0x68
-    virtual int EndInput_004CAF80();   // +0x6c
-    virtual int PlayResultSound_004CAF80(int);   // +0x70
-    virtual int FinalRelease_004CAF80();   // +0x74
-};
-// ---- end generated types ----
 //@@block 004CAF80
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

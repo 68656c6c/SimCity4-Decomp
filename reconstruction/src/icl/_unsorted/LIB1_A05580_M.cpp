@@ -4,10 +4,6 @@ extern int lib1DrvCur;
 int __stdcall lib1_A05770(void);
 extern void *__stdcall lib1_Alloc(int n);       // 0x0090CD3D
 extern int __stdcall lib1_Free(void *p);        // 0x0090CD4A
-extern int __stdcall lib1_Read(void *h, void *buf, int n);   // 0x0090CD8C
-extern int __stdcall lib1_Write(void *h, void *buf, int n);  // 0x0090CD65
-extern void __stdcall lib1_A0D4F0(int a, int b, int c, int d);
-extern void __stdcall lib1_A065F0(int a);
 extern void lib1_A25F00(int a);
 typedef unsigned int u32;
 #pragma code_seg(".text$00A05580")

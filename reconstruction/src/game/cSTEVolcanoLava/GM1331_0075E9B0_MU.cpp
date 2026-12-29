@@ -1,11 +1,6 @@
 //@@block 0075E9B0
 #include <map>
 #include <vector>
-typedef unsigned char undefined;
-
-void __cdecl FUN_0090cf63_0075E9B0(void*);
-void __fastcall FUN_0090d990_0075E9B0(void*);
-struct T75_0075E9B0 { void E230_0075E9B0(void*); void E1F0_0075E9B0(void*); };
 
 typedef std::map<unsigned long, long> M75a_0075E9B0;
 typedef std::map<unsigned long, unsigned long> M75b_0075E9B0;

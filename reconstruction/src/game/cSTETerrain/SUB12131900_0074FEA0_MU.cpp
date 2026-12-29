@@ -22,7 +22,6 @@ struct V3c_0074FEA0 { float x, y, z; V3c_0074FEA0() : x(DAT_00b4bc60_0074FEA0), 
 void* FUN_005e55e0_0074FEA0(int);
 struct Cell_0074FEA0 { int a; V3c_0074FEA0 p; char pad_0x10[0x22 - 0x10]; short s22;
     static void *operator new[](unsigned n) { return FUN_005e55e0_0074FEA0(n); } };
-struct V3i_0074FEA0 { int x, y, z; };
 __forceinline void* copy_trivial_0074FEA0(const void* first, const void* last, void* result) {
     return last == first ? result : (char*)memmove(result, first, (const char*)last - (const char*)first) + ((const char*)last - (const char*)first);
 }

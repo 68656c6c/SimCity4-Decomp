@@ -27,10 +27,6 @@ struct G161C_007EBEA0_007EBEA0 {
 	virtual void v22_007EBEA0();
 	virtual void Added();
 };
-struct G161V_007EBEA0_007EBEA0 {
-	G161C_007EBEA0_007EBEA0 **begin, **finish, **eos;
-	void F0051ca60_007EBEA0(G161C_007EBEA0_007EBEA0 **pos, G161C_007EBEA0_007EBEA0 **val, G161C_007EBEA0_007EBEA0 **tag, int n, int m);
-};
 struct G161P_007EBEA0_007EBEA0 { virtual void p0_007EBEA0(); int a, b; };
 struct G161_007EBEA0_007EBEA0 : G161P_007EBEA0_007EBEA0, G161B2_007EBEA0_007EBEA0 {
 	char pad_0x10[0x140 - 0x10];

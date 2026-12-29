@@ -109,12 +109,6 @@ template void std::stable_sort<int *, SortCmp>(int *, int *, SortCmp);
 template void std::inplace_merge<int *, SortCmp>(int *, int *, int *, SortCmp);
 template int *std::merge<int *, int *, int *, SortCmp>(int *, int *, int *, int *, int *, SortCmp);
 
-void *f155CopyFwd(const void *first, const void *last, void *result);   // 0x00462D10
-void *f155CopyBwd(const void *first, const void *last, void *result);   // 0x009A96E2
-int *f155Merge(int *first1, int *last1, int *first2, int *last2, int *result, SortCmp comp);
-int *f155MergeBackward(int *first1, int *last1, int *first2, int *last2, int *result, SortCmp comp);
-int *f155RotateAdaptive(int *first, int *middle, int *last, int len1, int len2, int *buffer, int bufferSize);
-
 #pragma code_seg(".text$009A8888")
 bool SortCmp::operator()(const int &a, const int &b) const
 {

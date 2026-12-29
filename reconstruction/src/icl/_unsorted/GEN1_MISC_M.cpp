@@ -32,7 +32,6 @@ static __inline unsigned int ggetm(const void *src, int bytes)
 }
 extern "C" {
 void *__stdcall gen1_Alloc_90CD3D(int n);
-unsigned char __stdcall gen1_Free_90CD4A(void *p);
 int __stdcall gen1_Rd_90CD65(void *h, void *buf, int n);
 int __stdcall gen1_Seek_90CDB3(void *h, int lo, int hi);
 }
@@ -145,7 +144,6 @@ int __stdcall gen1_A101D0(void *g)
 	}
 	return r;
 }
-extern "C" int gen1_PngSig_A121C0(void *sig, int n);
 #pragma code_seg(".text$00A10AC0")
 int __stdcall gen1_A10AC0(void *g)
 {
@@ -353,5 +351,3 @@ GABOUT *__stdcall gen1_A10970(void)
 	}
 	return a;
 }
-extern int gen1_ijlstate;   // 0xBAE280
-int gen1_LoadIjl_A0EE50(void);

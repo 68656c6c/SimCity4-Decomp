@@ -2,7 +2,6 @@
 #include <string>
 void __cdecl RZSTLFree_006436D0(void *);
 #include <vector>
-struct E_6436_006436D0 { int a[5]; };
 struct L_6436_006436D0 { void *h; void Clear(); __forceinline ~L_6436_006436D0() { Clear(); if (h) RZSTLFree_006436D0(h); } };
 struct B_6436_006436D0 {
     virtual void f0_006436D0();

@@ -19,12 +19,7 @@ inline void Destroy_c90_004C0090(RP_c90_004C0090 *f, RP_c90_004C0090 *l) { for (
 struct VecP_c90_004C0090 { RP_c90_004C0090 *b, *e, *c; unsigned size() const { return e - b; }
     RP_c90_004C0090 *erase(RP_c90_004C0090 *f, RP_c90_004C0090 *l) { RP_c90_004C0090 *i = MoveP_c90_004C0090(l, e, f, TA_c90_004C0090(), 0); Destroy_c90_004C0090(i, e); e = i; return f; }
     void clear() { erase(b, e); } };
-Rec_c90_004C0090 *__cdecl MoveR2_c90_004C0090(Rec_c90_004C0090 *, Rec_c90_004C0090 *, Rec_c90_004C0090 *, const TA_c90_004C0090 &, int *);
-struct VecR_c90_004C0090 { Rec_c90_004C0090 *b, *e, *c;
-    Rec_c90_004C0090 *erase(Rec_c90_004C0090 *f, Rec_c90_004C0090 *l) { Rec_c90_004C0090 *i = MoveR2_c90_004C0090(l, e, f, TA_c90_004C0090(), 0); e = i; return f; }
-    void clear() { erase(b, e); } };
 struct VecL_c90_004C0090 { Lot_c90_004C0090 **b, **e, **c; Lot_c90_004C0090 **erase(Lot_c90_004C0090 **, Lot_c90_004C0090 **); void clear() { erase(b, e); } unsigned size() const { return e - b; } };
-Lot_c90_004C0090 **__cdecl Move_c90_004C0090(Lot_c90_004C0090 **, Lot_c90_004C0090 **, Lot_c90_004C0090 **, char *, int);
 Rec_c90_004C0090 *__cdecl MoveR_c90_004C0090(Rec_c90_004C0090 *, Rec_c90_004C0090 *, Rec_c90_004C0090 *, char *, int);
 extern Mgr_c90_004C0090 *g_mgr_c90_004C0090;
 struct PL_c90_004C0090 {

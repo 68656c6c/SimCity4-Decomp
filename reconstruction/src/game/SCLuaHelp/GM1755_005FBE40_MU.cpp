@@ -7,8 +7,6 @@ typedef std::vector<unsigned long> G994_VecUL_005FBE40;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
-struct G994_Tag_005FBE40 { __forceinline G994_Tag_005FBE40() {} };
 struct G994_Lua_005FBE40 {
     V4 V4 V1 V1 V1 virtual void Pop(int);
     V4 V4 V1 V1 V1 virtual double ToNumber(int);

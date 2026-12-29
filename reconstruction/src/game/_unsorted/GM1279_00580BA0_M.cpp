@@ -1,8 +1,6 @@
 //@@block 00580BA0
 typedef unsigned int uint;
-extern char PTR_PTR_00a9ebe4, PTR_FUN_00a9ec1c, PTR_FUN_00a9ec08;
 extern uint DAT_00b22bdc;
-struct N { void G(); };
 struct I { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void AddRef(); };
 #define A(x) ((uint)&x)
 struct G1279I_00580BA0 { virtual void a0() = 0; };

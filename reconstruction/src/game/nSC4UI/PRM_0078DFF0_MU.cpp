@@ -5,7 +5,6 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct Ct_0078DFF0 { V1 V1 virtual void s2(); V1 virtual void s4(void *); V1 V1 virtual void s7(void *); V16 V16 V4 V4 V1 virtual void s49(void *); };
-struct MW_0078DFF0 { V4 V16 V16 V4 V1 virtual int dummy_guard_0078DFF0(); };
 struct Wnd_0078DFF0 {
     virtual char s0(unsigned, void *); V1 virtual void s2(); V16 V4 virtual void s23();
     V4 V4 V4 V1 virtual char s37(unsigned, unsigned, void *); V1 V1 V1 virtual int s41(); virtual int s42();

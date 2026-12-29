@@ -6,11 +6,7 @@ template <int N> struct FillC : FillC<N - 1> { virtual void f(Idx<N>); };
 template <> struct FillC<0> {};
 void __cdecl gzFree5e5620(void *p);
 void __cdecl gzFree90cf63(void *p);
-void __cdecl G13f7be480(void *p);
-void __cdecl G13f5d99a0(void *, void *);
 
-struct G13VT : FillC<7> { virtual void s7(); };
-struct G13W { char pad_0xad[0xe8]; G13VT sub; bool GZOnMouseDownL(int, int, int); };
 extern char PTR_FUN_00a80810[];
 struct G13Buf { void *b; __forceinline ~G13Buf() { if (b) gzFree90cf63(b); } };
 struct G13Mem { void *vt; G13Buf buf; __forceinline ~G13Mem() { vt = PTR_FUN_00a80810; } };

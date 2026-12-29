@@ -1,29 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4CheatCodeEntryDialog_00ab7020_VT {        // vtable 00ab7020, 22 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int SetBackground(int);   // +0xc
-    virtual int AddListBox(int);   // +0x10
-    virtual int AddBMP(int, int);   // +0x14
-    virtual int AddBtn(int, int);   // +0x18
-    virtual int AddCombo(int, int);   // +0x1c
-    virtual int AddLineInput(int);   // +0x20
-    virtual int AddSlider(int, int, int, int, int);   // +0x24
-    virtual int Scrollbar(int, int, int, int, int);   // +0x28
-    virtual int AddSpinner(int, int, int, int);   // +0x2c
-    virtual int AddText(int, int, int, int);   // +0x30
-    virtual int AddTextEdit(int, int);   // +0x34
-    virtual int AddCheck(int, int);   // +0x38
-    virtual int AddOptionGroup(int, int);   // +0x3c
-    virtual int AddLineGraph(int);   // +0x40
-    virtual int AddBarGraph(int);   // +0x44
-    virtual int AddScatterGraph(int);   // +0x48
-    virtual int GetBorderWidths(int);   // +0x4c
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h__();   // +0x50
-    virtual int SetCommandCallback(int, int);   // +0x54
-};
-// ---- end generated types ----
 //@@block 0079BDC0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

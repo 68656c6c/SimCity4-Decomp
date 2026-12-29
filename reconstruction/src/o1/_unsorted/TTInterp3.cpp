@@ -15,8 +15,6 @@ struct Exec;
 typedef int (*RoundFn)(Exec *, int, int);
 typedef void (*MoveFn)(Exec *, Zone *, int, int);
 typedef int (*ProjFn)(Exec *, int, int);
-typedef int (*ScaleFn)(char *, int);
-struct FDef { int start; unsigned short len; unsigned short range; };
 typedef void (*ProcFn)(Exec *, int, int);
 struct Exec {
 	unsigned char *IP;    // +0
@@ -41,7 +39,6 @@ struct Exec {
 	int (*readCVT)(Exec *, int); // +0x54
 };
 extern "C" {
-int FixMul14(int a, unsigned short b);   // 8A1D20
 #pragma code_seg(".text$008AC583")
 void Ins_MDAP(Exec *exc)
 {

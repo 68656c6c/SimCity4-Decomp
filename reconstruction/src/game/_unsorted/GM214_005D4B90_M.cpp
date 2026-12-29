@@ -10,7 +10,6 @@ struct G214_L_005D4B90 { virtual void a0(); virtual void a1(); virtual void a2()
     virtual void M4(G214_O_005D4B90 *o, int x); };
 struct G214_M_005D4B90 { G214_O_005D4B90 *Ctor_009134D6(); };
 void *__cdecl G214_New_009133DA(unsigned n);
-extern "C" int __cdecl G214_ftol_unused();
 struct G214_C_005D4B90 {
     virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6();
     virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13();

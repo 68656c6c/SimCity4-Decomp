@@ -3,18 +3,13 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include <algorithm>
+#include "cRZRect.h"
 
 template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template<> struct Fill<0> {};
 
 extern float gScaleDeg;         // 0x00ADDE38
-
-struct cRZRect
-{
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b) { left = l; top = t; right = r; bottom = b; }
-	int32_t left, top, right, bottom;
-};
 
 // the interface at +0xD8 of the 0xADEDE0 class (members named by offset from it)
 class cPieIfaceR

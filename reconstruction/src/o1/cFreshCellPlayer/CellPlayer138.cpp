@@ -10,9 +10,6 @@
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
 
-class cClass3C1CF59E;
-class cClass7DD9C9F2;
-
 // (only the parts of the owner and the cell data used here)
 class cRZRandom
 {
@@ -112,90 +109,6 @@ public:
 	virtual int32_t GetValueC() = 0;
 };
 
-
-// the voice's other face (used by Stop): slot 0x50 takes three arguments there
-class cIBDD9D7A5VoiceB : public cIGZUnknown
-{
-public:
-	virtual void U03() = 0;
-	virtual void U04() = 0;
-	virtual void U05() = 0;
-	virtual void U06() = 0;
-	virtual void U07() = 0;
-	virtual void U08() = 0;
-	virtual void U09() = 0;
-	virtual void U10() = 0;
-	virtual void U11() = 0;
-	virtual void U12() = 0;
-	virtual void U13() = 0;
-	virtual void U14() = 0;
-	virtual void U15() = 0;
-	virtual void U16() = 0;
-	virtual void U17() = 0;
-	virtual void U18() = 0;
-	virtual void U19() = 0;
-	virtual int32_t Fade(int32_t a, int32_t loops, int32_t b) = 0;   // +0x50
-	virtual void U21() = 0;
-	virtual void Apply(int32_t v) = 0;   // +0x58
-};
-
-// the voice's position interface (0x306077D2)
-class cI306077D2B : public cIGZUnknown
-{
-public:
-	virtual void U03() = 0;
-	virtual void U04() = 0;
-	virtual void SetPosition(float x, float y, float z) = 0;   // +0x14
-};
-
-// a service whose slot +0x7C removes a target (constructor 0x004302E0, destructor 0x00430310)
-class cIServiceRT : public cIGZUnknown
-{
-public:
-	virtual void U03() = 0;
-	virtual void U04() = 0;
-	virtual void U05() = 0;
-	virtual void U06() = 0;
-	virtual void U07() = 0;
-	virtual void U08() = 0;
-	virtual void U09() = 0;
-	virtual void U10() = 0;
-	virtual void U11() = 0;
-	virtual void U12() = 0;
-	virtual void U13() = 0;
-	virtual void U14() = 0;
-	virtual void U15() = 0;
-	virtual void U16() = 0;
-	virtual void U17() = 0;
-	virtual void U18() = 0;
-	virtual void U19() = 0;
-	virtual void U20() = 0;
-	virtual void U21() = 0;
-	virtual void U22() = 0;
-	virtual void U23() = 0;
-	virtual void U24() = 0;
-	virtual void U25() = 0;
-	virtual void U26() = 0;
-	virtual void U27() = 0;
-	virtual void U28() = 0;
-	virtual void U29() = 0;
-	virtual void U30() = 0;
-	virtual void RemoveTarget(cIGZUnknown *target) = 0;   // +0x7C
-};
-
-class cServiceRTPtr
-{
-public:
-	cServiceRTPtr();
-	~cServiceRTPtr();
-	cIServiceRT *operator->() const { return p; }
-	operator cIServiceRT *() const { return p; }
-	cIServiceRT *p;
-};
-
-extern bool gForceRandomPosition;   // 0x00B6349D
-extern bool gForcePositionCase;     // 0x00B6349C
-extern int gPositionCase;           // 0x00B634A0
 
 class cBDD9D7A5Base
 {

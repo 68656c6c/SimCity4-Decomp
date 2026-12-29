@@ -3,8 +3,6 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 template <int N> struct FillC : FillC<N - 1> { virtual void f(Idx<N>); };
 template <> struct FillC<0> {};
-void __cdecl gzFree5e5620(void *p);
-void __cdecl gzFree90cf63(void *p);
 void __cdecl G13f7be480(void *p);
 void __cdecl G13f5d99a0(void *, void *);
 
@@ -23,7 +21,4 @@ struct G13Rec { int a; int b; short c; char pad_0xad[2]; G13Rec(int, int, int, i
 #pragma code_seg(".text$005D9B20")
 G13Rec::G13Rec(int a1, int a2, int a3, int a4, int a5) { a = 0; b = 0; c = -1; Init(a1, a2, a3, a4, a5); }
 
-struct G13Base { G13Base(); virtual ~G13Base(); char pad_0xad[0x24]; };
-struct G13Sec { virtual void sv(); };
-struct G13Ctl : G13Base, G13Sec { int a, b, c, d; G13Ctl(); virtual void sv(); virtual ~G13Ctl(); };
 #pragma code_seg()

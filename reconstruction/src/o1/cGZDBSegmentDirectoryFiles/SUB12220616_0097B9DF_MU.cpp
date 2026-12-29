@@ -86,17 +86,6 @@ protected:
 	uint32_t refCount;
 };
 
-class cIExtMap_0097B9DF
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-};
-
-bool __cdecl IsPathSeparator_0097B9DF(int c);   // 0x005F8FE0
-
 class cIGZPersistDBRecord_0097B9DF : public cIGZUnknown
 {
 public:
@@ -152,63 +141,12 @@ public:
 };
 typedef std::map<cGZPersistResourceKey, tRecData_0097B9DF> tOpenRecordMap_0097B9DF;
 
-struct CNode_0097B9DF;
-CNode_0097B9DF *TreeInc_0097B9DF(CNode_0097B9DF *node);   // 0x0040D4C0
-
-class cIExtMap2_0097B9DF
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension_0097B9DF(cIGZString const &extension, uint32_t *outType);
-};
-
-class cIExtMap3_0097B9DF
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension_0097B9DF(cIGZString const &extension, uint32_t *outType);
-	virtual bool GetExtension_0097B9DF(cGZPersistResourceKey const *key, cIGZString *outExt);
-};
-
-class cIFilter_0097B9DF
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool IsKeyIncluded_0097B9DF(cGZPersistResourceKey const &key);
-};
-
-class cIKeyList_0097B9DF
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool InsertList_0097B9DF(cIKeyList_0097B9DF const &list);
-	virtual bool Insert(cGZPersistResourceKey const &key);
-};
-
-uint32_t __cdecl StringHashKey_0097B9DF(const char *str, bool flag);   // 0x00932F76
-
 // (the original expands this at five sites)
 inline uint32_t HexAt_0097B9DF(const char *p)
 {
 	cRZString t(p, 8);
 	return strtoul(t.ToChar(), 0, 16);
 }
-
-uint32_t __cdecl FileSize_0097B9DF(void *path);       // 0x0091A3E2
-bool __cdecl FileDelete_0097B9DF(void *path);         // 0x0091A1A6
-
-bool __cdecl PathStem_0097B9DF(cIGZString const &fileName, cIGZString *out, int flags);   // 0x0091A93D
-bool __cdecl PathExtension_0097B9DF(cIGZString const &fileName, cIGZString *out);          // 0x00918417
 
 class cRZSyncObj_0097B9DF
 {
@@ -268,16 +206,6 @@ public:
 	virtual uint32_t Unlock();
 private:
 	void *data;
-};
-
-// (no vptr is written when a local holder is destroyed)
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);   // 0x0048C9F0
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
 };
 
 class cGZPersistDBSegment_0097B9DF : public cIGZPersistDBSegment_0097B9DF

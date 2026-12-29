@@ -7,7 +7,6 @@ struct V3_649_00649BA0 {
     V3_649_00649BA0& operator=(const V3_649_00649BA0& o) { x = o.x; y = o.y; z = o.z; return *this; }
     V3_649_00649BA0& operator+=(const V3_649_00649BA0& o) { x += o.x; y += o.y; z += o.z; return *this; }
 };
-struct Quad_649_00649BA0 { V3_649_00649BA0 v[4]; };
 struct Obj_649_00649BA0 {
     char pad_0xad[0xa0]; V3_649_00649BA0 pos; char pad_0xac[0xe4 - 0xac]; V3_649_00649BA0 *quads;
     V3_649_00649BA0 GetPos_00649BA0() const { return pos; }

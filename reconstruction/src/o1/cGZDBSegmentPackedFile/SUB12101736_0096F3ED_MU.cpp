@@ -234,16 +234,6 @@ private:
 	void *data;
 };
 
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
-};
-
-
 struct cGZPersistResourceKey
 {
 	bool IsEqual(const cGZPersistResourceKey &other) const;   // 0x00431180
@@ -345,35 +335,6 @@ struct KeyTGI_0096F3ED
 	uint32_t instance;
 };
 
-struct tAllocD_0096F3ED
-{
-	tAllocD_0096F3ED() {}
-};
-
-// std::string as STLport 4.6 lays it out (start, finish, end of storage)
-void RZSTLFree_0096F3ED(void *p);   // 0x0090CF63 (cdecl)
-class tStr_0096F3ED
-{
-public:
-	tStr_0096F3ED(uint32_t n, char c, const bool &a);                  // 0x004D7E50
-	tStr_0096F3ED(const char *s, uint32_t n, const bool &a);           // 0x0040ADD0
-	~tStr_0096F3ED() { if (start) RZSTLFree_0096F3ED(start); }
-	void Resize(uint32_t n, char c);                             // 0x00442E90
-	uint32_t Find(const char *s, uint32_t pos, uint32_t n) const;   // 0x004427F0
-	char *start;
-	char *finish;
-	char *eos;
-};
-class tStrRaw_0096F3ED
-{
-public:
-	tStrRaw_0096F3ED(const char *s, uint32_t n, const bool &a);           // 0x0040ADD0
-	char *start;
-	char *finish;
-	char *eos;
-};
-extern const char gDBPFSearchString_0096F3ED[16];   // 0x00AD7BE0
-
 struct tMapInsRes_0096F3ED
 {
 	tMapInsRes_0096F3ED();
@@ -424,12 +385,6 @@ struct tOpenPairIns_0096F3ED
 	void Set(const cGZPersistResourceKey &k, tOpenRec_0096F3ED *r) { first.type = k.type; first.group = k.group; first.instance = k.instance; second = r; }
 	KeyTGI_0096F3ED first;
 	tOpenRec_0096F3ED *second;
-};
-
-struct tOpenRecordNode_0096F3ED
-{
-	uint8_t unknown[0x1C];
-	tOpenRec_0096F3ED *record;
 };
 
 struct tPairResult_0096F3ED
@@ -530,13 +485,6 @@ struct tCompressedValueTable_0096F3ED
 	uint32_t storage[5];
 };
 
-struct tU32Node_0096F3ED
-{
-	void *next;
-	uint32_t key;
-	int32_t count;
-};
-
 struct tU32Pair_0096F3ED
 {
 	uint32_t key;
@@ -565,19 +513,6 @@ struct tHoleSetD_0096F3ED
 };
 
 class cIGZPersistResourceKeyFilter_0096F3ED;
-
-// the list of keys a segment fills in (a deque at +0x18)
-class cGZPersistResourceKeyList_0096F3ED : public cIGZPersistResourceKeyList_0096F3ED
-{
-public:
-	cGZPersistResourceKeyList_0096F3ED();   // 0x00974E7A
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint32_t unknown04[4];
-	uint32_t refCount;           // +0x14
-	std::deque<cGZPersistResourceKey> keys;   // +0x18
-};
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
 class cIGZDBSegmentPackedFile_0096F3ED : public cIGZUnknown
@@ -631,8 +566,6 @@ struct tDBPFHeader_0096F3ED
 	uint32_t indexMinorVersion, indexTableOffset;
 	char reserved1[28];
 };
-extern uint32_t gDBPFSignature_0096F3ED;   // 0x00B6363C
-extern "C" long __cdecl time(long *);   // 0x009EFB59
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile_0096F3ED, public cGZPersistDBSegment_0096F3ED
 {
@@ -775,34 +708,6 @@ protected:
 	tCompressedValueTable_0096F3ED compressedRecords;   // +0x1B0
 	void *buffer1C4;                      // +0x1C4
 };
-struct tHoleNode_0096F3ED
-{
-	uint32_t unknown00;
-	uint32_t unknown04;
-	tHoleNode_0096F3ED *left;      // +0x08
-	uint32_t unknown0C;
-	uint32_t position;    // +0x10
-	uint32_t size;        // +0x14
-};
-void *NextNodeD_0096F3ED(void *node);   // 0x0040D4C0 (cdecl)
-
-struct tIndexRec_0096F3ED
-{
-	uint32_t type, group, instance, position, size;
-	tIndexRec_0096F3ED() {}   // 0x0096D8B9 (empty)
-};
-
-struct tCompEntry_0096F3ED
-{
-	uint32_t type, group, instance, size;
-};
-
-bool __cdecl RZIsFullPathString_0096F3ED(const cRZString *path);                     // 0x009186E7
-bool __cdecl RZGetFullPath_0096F3ED(cRZString *out, const cRZString *path);          // 0x00919672
-bool __cdecl RZIsValidDirectory_0096F3ED(const cRZString &path);                     // 0x0091B6CA
-bool __cdecl MakeDirectory91B738_0096F3ED(const cRZString &path);                    // 0x0091B738
-void __cdecl RZNormalizePath91A847_0096F3ED(const cIGZString &src, cRZString &dest); // 0x0091A847
-
 
 void *__cdecl TreeIncD6_0096F3ED(void *node);   // 0x0040D4C0
 
@@ -836,31 +741,6 @@ bool cGZDBSegmentPackedFile::DoCloseRecord(cIGZPersistDBRecord_0096F3ED *record)
 }
 
 
-
-
-// string temporaries as the original builds them: out-of-line constructors
-class cStrD6_0096F3ED : public cRZString
-{
-public:
-	cStrD6_0096F3ED();                 // 0x00578390
-	cStrD6_0096F3ED(const char *s);    // 0x00408480
-};
-extern const char kEmptyD6_0096F3ED[];   // 0x00AD889C
-
-struct sSegIface_0096F3ED : public cIGZUnknown
-{
-	virtual void i3_0096F3ED(); virtual void i4_0096F3ED(); virtual void i5_0096F3ED();
-	virtual bool Open(bool readable, bool writable);   // slot 6
-	virtual bool IsOpen();
-	virtual bool Close();
-};
-
-bool __cdecl PathSplitD6_0096F3ED(const cRZString *path, cStrD6_0096F3ED *out);           // 0x0091A847 (inferred)
-bool __cdecl MakeTempD6_0096F3ED(cStrD6_0096F3ED *base, cStrD6_0096F3ED *out, int flag);            // 0x0091A686 (inferred)
-bool __cdecl FileExistsD6_0096F3ED(const cStrD6_0096F3ED *name);                           // 0x00919E96
-bool __cdecl RemoveFileD6_0096F3ED(const cStrD6_0096F3ED *name);                           // 0x0091A1A6
-bool __cdecl RenameD6_0096F3ED(const cRZString *from, const cRZString *to);       // 0x0091A225
-bool __cdecl RenameD6b_0096F3ED(const cRZString *from, const cRZString *to);      // 0x0091A225
 
 
 #pragma code_seg()

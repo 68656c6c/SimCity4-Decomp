@@ -1,25 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cS3DModelInstanceAnimated_VT_007FDB80 {        // interface, 18 slots (OpenSC4 ABI tables)
-    virtual int slot0_007FDB80();   // +0x0
-    virtual int slot1_007FDB80();   // +0x4
-    virtual int slot2_007FDB80();   // +0x8
-    virtual int slot3_007FDB80();   // +0xc
-    virtual int slot4_007FDB80();   // +0x10
-    virtual int slot5_007FDB80();   // +0x14
-    virtual int slot6_007FDB80();   // +0x18
-    virtual int slot7_007FDB80();   // +0x1c
-    virtual int slot8_007FDB80();   // +0x20
-    virtual int SetSubRange_uint32__007FDB80(int);   // +0x24
-    virtual int SetFrame_uint16_f__007FDB80(int);   // +0x28
-    virtual int GetCurrentFrame_007FDB80();   // +0x2c
-    virtual int GetFrameCount_007FDB80();   // +0x30
-    virtual int Step_007FDB80();   // +0x34
-    virtual int SetSpeed_float_s__007FDB80(int);   // +0x38
-    virtual int Advance_float_ms__007FDB80(int);   // +0x3c
-    virtual int SetAnimMode_uint8_m__007FDB80(int);   // +0x40
-    virtual int GetModelAnimHeader_007FDB80();   // +0x44
-};
-// ---- end generated types ----
 //@@block 007FDB80
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

@@ -9,7 +9,6 @@ template <> struct Fill<0> {};
 
 struct RectL_00991B10 { int l, t, r, b; };
 
-struct BaseW_00991B10 : Fill<0x9c / 4> { virtual bool m9c_00991B10() = 0; };
 struct Painter_00991B10 : Fill<0x34 / 4>
 {
 	virtual void m34_00991B10(void *a, void *b, void *c);

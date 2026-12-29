@@ -1,49 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4WinMapView_00ab7e60_VT_007A54D0 {        // vtable 00ab7e60, 32 slots (OpenSC4 ABI tables)
-    virtual int slot0_007A54D0(int, int);   // +0x0
-    virtual int slot1_007A54D0();   // +0x4
-    virtual int slot2_007A54D0();   // +0x8
-    virtual int AsIGZWin();   // +0xc
-    virtual int GetCLSID_007A54D0();   // +0x10
-    virtual int IsFlagSet_007A54D0(int);   // +0x14
-    virtual int SetWinGenFlag_007A54D0(int, int);   // +0x18
-    virtual int SetWinProc_007A54D0(int);   // +0x1c
-    virtual int GetZoom_007A54D0();   // +0x20
-    virtual int GetWinProcAs_007A54D0(int, int);   // +0x24
-    virtual int GetUserArea_007A54D0(int);   // +0x28
-    virtual int SetUserArea_007A54D0(int);   // +0x2c
-    virtual int SetBackgroundBitmap_007A54D0(int);   // +0x30
-    virtual int GetBackgroundBitmap_007A54D0(int, int);   // +0x34
-    virtual int SetBackgroundBitmap_14_007A54D0(int);   // +0x38
-    virtual int GetBackgroundBitmap_15_007A54D0(int, int);   // +0x3c
-    virtual int SetBackgroundBlitType_007A54D0(int);   // +0x40
-    virtual int GetBackgroundBlitType_007A54D0(int);   // +0x44
-    virtual int SetUserData_007A54D0(int, int);   // +0x48
-    virtual int GetUserData_007A54D0(int);   // +0x4c
-    virtual int SetUserData_20_007A54D0(int, int);   // +0x50
-    virtual int GetUserData_21_007A54D0(int, int, int);   // +0x54
-    virtual int SetSegmentID_007A54D0();   // +0x58
-    virtual int GetUserData_23_007A54D0(int, int);   // +0x5c
-    virtual int RemoveUserData_007A54D0(int);   // +0x60
-    virtual int SetGutters_007A54D0(int, int, int, int);   // +0x64
-    virtual int GetGutters_007A54D0(int, int);   // +0x68
-    virtual int SetGutters_27_007A54D0(int, int, int, int);   // +0x6c
-    virtual int GetGutters_28_007A54D0(int, int);   // +0x70
-    virtual int AddColorBar_007A54D0(int, int, int, int);   // +0x74
-    virtual int AddDividerH_007A54D0(int, int);   // +0x78
-    virtual int RemoveColorBar_007A54D0(int);   // +0x7c
-};
-struct cIGZMessageTarget2_VT_007A54D0 {        // interface, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage_cIGZMessage2___007A54D0(int);   // +0xc
-    virtual int slot4_007A54D0();   // +0x10
-    virtual int slot5_007A54D0();   // +0x14
-    virtual int slot6_007A54D0();   // +0x18
-    virtual int slot7_007A54D0(int, int, int, int, int);   // +0x1c
-};
-// ---- end generated types ----
 //@@block 007A54D0
 #include <vector>
 #include <algorithm>
@@ -67,8 +21,6 @@ struct cIGZMessageTarget2_007A54D0 { virtual void t0_007A54D0(); virtual void t1
 struct ATMObj_007A54D0 { V4 V1 virtual void Add(cIGZMessageTarget2_007A54D0*, int); virtual void Remove(cIGZMessageTarget2_007A54D0*, int); };
 ATMObj_007A54D0* ATM_007A54D0();
 int GetCurrentSystemMillisecondTime_007A54D0();
-struct LessU_007A54D0 {};
-unsigned* lower_bound_u_007A54D0(unsigned* f, unsigned* l, const unsigned& v, LessU_007A54D0 c, int* d);
 struct WinBase_007A54D0 { virtual void w0_007A54D0(); };
 struct cSC4WinMapView_007A54D0 : WinBase_007A54D0, cIGZMessageTarget2_007A54D0 {
     char pad_0x8[0x142 - 8];

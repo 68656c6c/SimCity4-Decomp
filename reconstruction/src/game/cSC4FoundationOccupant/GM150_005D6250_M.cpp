@@ -19,7 +19,6 @@ struct G150S_005D6250 {
     virtual void vfn_0x44();
     virtual bool Fail();
 };
-struct G150V_005D6250 { int a, b, c; };
 void __cdecl FUN_005da580(G150S_005D6250* s, void* v);
 struct G150T_005D6250 {
     char pad_0xad[0x30]; int f30, f34; char f38[12]; char f44[12]; unsigned char f50, f51;

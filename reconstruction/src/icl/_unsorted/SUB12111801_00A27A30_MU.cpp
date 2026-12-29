@@ -1,7 +1,6 @@
 // flags: icl
 #include <string.h>
 #pragma code_seg(".text$00A27A30")
-struct Hdr16_A27A30_00A27A30 { int a, b, c, d; };
 extern "C" int lib_A26540_00A27A30(unsigned char *p, int x);
 extern "C" unsigned char __stdcall lib_A59B20_00A27A30(unsigned char *p);
 extern "C" void __stdcall lib_A59B60_00A27A30(unsigned char *dst, unsigned char *src, int z);

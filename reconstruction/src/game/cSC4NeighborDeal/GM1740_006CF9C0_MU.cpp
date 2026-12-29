@@ -116,31 +116,12 @@ bool cSC4NeighborDeal_006CF960::SetFlags(uint32_t mask, bool on)
 #include <stddef.h>
 #include <list>
 #include "cRZAutoRefCount.h"
-struct G1232Msg_006CF5C0_006D0E50 {
-    virtual void m0_006CF5C0(); virtual uint32_t AddRef(); virtual uint32_t Release(); virtual void m3_006CF5C0(); virtual void m4_006CF5C0();
-    virtual void SetType(uint32_t); virtual void m6_006CF5C0(); virtual void m7_006CF5C0(); virtual void m8_006CF5C0(); virtual void m9_006CF5C0(); virtual void m10_006CF5C0();
-    virtual void SetData1(uint32_t);
-    virtual void n12_006CF5C0(); virtual void n13_006CF5C0(); virtual void n14_006CF5C0(); virtual void n15_006CF5C0(); virtual void n16_006CF5C0(); virtual void n17_006CF5C0(); virtual void n18_006CF5C0(); virtual void n19_006CF5C0();
-    virtual void n20_006CF5C0(); virtual void n21_006CF5C0(); virtual void n22_006CF5C0(); virtual void n23_006CF5C0(); virtual void n24_006CF5C0(); virtual void n25_006CF5C0(); virtual void n26_006CF5C0(); virtual void n27_006CF5C0();
-    virtual void n28_006CF5C0(); virtual void n29_006CF5C0(); virtual void n30_006CF5C0(); virtual void n31_006CF5C0(); virtual void n32_006CF5C0();
-    virtual void SetIGZUnknown(G1232U_006CF5C0 *);
-    char pad[0x28];
-    G1232Msg_006CF5C0_006D0E50();
-    static void *operator new(unsigned n);
-};
-struct G91_006CF9C0_006CF5C0_006D0E50 : G1232U_006CF5C0 {
-    virtual void v3(); virtual void v4(); virtual void v5_006CF5C0(); virtual void v6_006CF5C0(); virtual int Get1c_006CF5C0();
-    virtual void p8_006CF5C0(); virtual void p9_006CF5C0(); virtual void p10_006CF5C0(); virtual void p11_006CF5C0(); virtual void p12_006CF5C0(); virtual void p13_006CF5C0(); virtual void p14_006CF5C0(); virtual void p15_006CF5C0(); virtual void p16_006CF5C0(); virtual void p17_006CF5C0(); virtual void p18_006CF5C0(); virtual void p19_006CF5C0(); virtual void p20_006CF5C0(); virtual void p21_006CF5C0(); virtual void p22_006CF5C0(); virtual void p23_006CF5C0(); virtual void p24_006CF5C0(); virtual void p25_006CF5C0(); virtual void p26_006CF5C0(); virtual void p27_006CF5C0(); virtual void p28_006CF5C0(); virtual void p29_006CF5C0(); virtual void p30_006CF5C0(); virtual void p31_006CF5C0(); virtual void p32_006CF5C0(); virtual void p33_006CF5C0(); virtual void p34_006CF5C0(); virtual void p35_006CF5C0(); virtual void p36_006CF5C0(); virtual void p37_006CF5C0(); virtual void p38_006CF5C0(); virtual bool Has_006CF5C0(int f);
-    char pad[0x20 - 4]; int a20; char pad2[0x34 - 0x24]; int a34; char pad3[0x50 - 0x38]; long long cost;
-    void UpdateCost();
-};
 #pragma code_seg()
 #pragma code_seg()
 // cSC4NeighborsSimulator_006D0E50::SimulateDeals: once a simulated day, moves every neighbor deal on through its states (proposed,
 // accepted, delayed, renewed, cancelled), reports each change and removes the deals that ended.
 //@@block 006D0E50
 typedef int int32_t;
-typedef unsigned char uint8_t;
 typedef G1232U_006CF5C0 cIGZUnknown;
 class cRZString;
 class cIGZString;

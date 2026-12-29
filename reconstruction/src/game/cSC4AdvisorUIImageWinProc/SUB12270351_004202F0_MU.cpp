@@ -1,6 +1,7 @@
 // cSC4AdvisorUIImageWinProc_004202F0::Init: keeps the image window, builds an orthographic camera for its area and stores the
 // transposed projection matrix.
 #include <math.h>
+#include "cRZRect.h"
 #pragma intrinsic(sin, cos)
 
 typedef unsigned int uint32_t;
@@ -8,7 +9,6 @@ typedef unsigned int uint32_t;
 #define SLOT_004202F0(n) virtual void vfn_0x##n();
 #define SLOT4_004202F0(n) SLOT_004202F0(n##0) SLOT_004202F0(n##4) SLOT_004202F0(n##8) SLOT_004202F0(n##c)
 
-struct cRZRect { int left, top, right, bottom; };
 struct cS3DVector3_004202F0
 {
 	float x, y, z;

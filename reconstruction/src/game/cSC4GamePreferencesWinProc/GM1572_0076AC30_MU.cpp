@@ -1,14 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4GamePreferencesWinProc_VT_0076AC30 {        // vtable 00ab4b64, 7 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoWinProcMessage_0076AC30(int, int);   // +0xc
-    virtual int DoWinMsg_0076AC30(int, int, int, int, int);   // +0x10
-    virtual int ShowDialog(int);   // +0x14
-    virtual int Shutdown();   // +0x18
-};
-// ---- end generated types ----
 //@@block 0076AC30
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

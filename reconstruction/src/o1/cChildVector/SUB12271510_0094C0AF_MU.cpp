@@ -6,11 +6,6 @@
 #include "gzcom.h"
 
 struct cPoint_0094C0AF { int x; int y; };
-struct cRect4_0094C0AF
-{
-	int left; int top; int right; int bottom;
-	bool Contains(const cPoint_0094C0AF *p) const;   // 0x0094BD38
-};
 
 class cIChildAllocator_0094C0AF : public cIGZUnknown
 {
@@ -18,47 +13,6 @@ public:
 	virtual void *Alloc(uint32_t bytes) = 0;
 	virtual void Free(void *p) = 0;
 	virtual void *Realloc_0094C0AF(void *p, uint32_t bytes) = 0;
-};
-
-// (the pool allocator, defined in RZPoolAllocator.cpp)
-class cRZPoolAllocator_0094C0AF : public cIChildAllocator_0094C0AF
-{
-public:
-	cRZPoolAllocator_0094C0AF() : refCount(0) {}
-	virtual ~cRZPoolAllocator_0094C0AF() {}
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void *Alloc(uint32_t size);
-	virtual void Free(void *p);
-	virtual void *Realloc_0094C0AF(void *p, uint32_t size);
-protected:
-	uint32_t refCount;
-};
-
-// (the child objects, by the slots used here)
-class cIChild_0094C0AF : public cIGZUnknown
-{
-public:
-	virtual void s3_0094C0AF() = 0;
-	virtual void s4_0094C0AF() = 0;
-	virtual uint32_t GetId_0094C0AF() = 0;
-	virtual void s6_0094C0AF() = 0;
-	virtual void ForEach_0094C0AF(uint32_t arg) = 0;
-	virtual bool Notify(void *owner, uint32_t index, uint32_t iid, uint32_t arg) = 0;
-};
-class cIChildValue_0094C0AF : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetValue() = 0;
-};
-class cIChildInput_0094C0AF : public cIGZUnknown
-{
-public:
-	virtual void Handle_0094C0AF(uint32_t arg) = 0;
-	virtual void s4_0094C0AF() = 0;
-	virtual bool GetRect_0094C0AF(cRect4_0094C0AF *rect) = 0;
-	virtual bool Hit_0094C0AF(const cPoint_0094C0AF *p, uint32_t arg) = 0;
 };
 
 struct cChildVector_0094C0AF

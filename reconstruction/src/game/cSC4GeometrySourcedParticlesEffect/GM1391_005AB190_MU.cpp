@@ -1,24 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4GeometrySourcedParticlesEffect_VT_005AB190 {        // vtable 00aa0b40, 17 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int slot1_005AB190();   // +0x4
-    virtual int slot2_005AB190();   // +0x8
-    virtual int slot3_005AB190(int);   // +0xc
-    virtual int Init();   // +0x10
-    virtual int Shutdown();   // +0x14
-    virtual int Start();   // +0x18
-    virtual int slot7_005AB190();   // +0x1c
-    virtual int Stop_005AB190(int, int);   // +0x20
-    virtual int IsInDelayedStop_005AB190();   // +0x24
-    virtual int FinalRelease_005AB190();   // +0x28
-    virtual int AddParticle_005AB190(int);   // +0x2c
-    virtual int RemoveParticle_005AB190(int);   // +0x30
-    virtual int GetName_005AB190();   // +0x34
-    virtual int GetContext_005AB190();   // +0x38
-    virtual int CreateParticle_005AB190();   // +0x3c
-    virtual int DestroyParticle_005AB190(int);   // +0x40
-};
-// ---- end generated types ----
 //@@block 005AB190
 extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(memset)

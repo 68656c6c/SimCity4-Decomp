@@ -47,13 +47,6 @@ void cDX7View::SetVertexFormat(u32 format, u32 stride, u32 extra)
 		W(0x248) = 0;
 }
 
-struct sBits90
-{
-	u32 pad0 : 21;
-	u32 a : 3;
-	u32 b : 3;
-};
-
 struct sBits94
 {
 	u32 pad0 : 8;

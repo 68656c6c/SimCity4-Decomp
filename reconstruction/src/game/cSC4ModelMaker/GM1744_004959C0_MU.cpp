@@ -1,12 +1,8 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_004959C0; typedef unsigned int undefined4; typedef unsigned long long undefined5_004959C0;
-typedef unsigned long long undefined6_004959C0; typedef unsigned long long undefined7_004959C0; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_004959C0; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_004959C0; typedef unsigned int uint3_004959C0;
-typedef int code(...); typedef long double float10_004959C0; typedef unsigned short wchar16_004959C0; typedef int bool32_004959C0;
-typedef unsigned int dword_004959C0; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_004959C0;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong_004959C0; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_004959C0;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -239,120 +235,6 @@ typedef unsigned int dword_004959C0; typedef unsigned short word; typedef unsign
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-byte  FUN_00490820_004959C0(int arg1, undefined1 arg2, char arg3);
-undefined4 * __fastcall FUN_00490b80_004959C0(undefined4 *arg1, int _edx, int arg2);
-undefined4 * __fastcall FUN_00490c10_004959C0(undefined4 *arg1, int _edx, int arg2);
-/* WARNING: Removing unreachable block (ram,0x00490fc2) */ undefined1 __fastcall FUN_00490c70_004959C0(int arg1, int _edx, int *arg2, int arg3);
-undefined4  LoadFoundationModels_00491040_004959C0(int *arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-undefined4  FUN_00491a30_004959C0(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-void __fastcall FUN_00491ad0_004959C0(undefined4 *arg1);
-void __fastcall FUN_00491c90_004959C0(undefined4 *arg1);
-undefined1 __fastcall FUN_00492440_004959C0(int arg1, int _edx, int *arg2, int *arg3);
-void __fastcall FUN_00492530_004959C0(int arg1);
-void __fastcall FUN_00492780_004959C0(int arg1);
-undefined4  FUN_004929b0_004959C0(...);
-undefined4 __fastcall FUN_004929f0_004959C0(int arg1);
-void __fastcall FUN_004930f0_004959C0(int arg1);
-void __fastcall FUN_004936a0_004959C0(int arg1, int _edx, int *arg2);
-char  FUN_00493700_004959C0(...);
-void __fastcall FUN_00493750_004959C0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-void __fastcall FUN_004937d0_004959C0(int arg1, int _edx, int *arg2, undefined4 arg3, int arg4);
-void __fastcall FUN_00493a00_004959C0(int arg1, int _edx, int *arg2, uint arg3, int arg4);
-void __fastcall FUN_00493b90_004959C0(int arg1, int _edx, char arg2, undefined4 arg3, undefined4 arg4);
-undefined1  FUN_00493c80_004959C0(undefined4 *arg1, uint arg2, undefined4 arg3, undefined4 arg4);
-void __fastcall FUN_00493d60_004959C0(int arg1);
-void __fastcall FUN_00493ef0_004959C0(int arg1);
-void __fastcall FUN_00494290_004959C0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-void __fastcall FUN_00494310_004959C0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-uint __fastcall FUN_00494390_004959C0(int arg1, int _edx, int *arg2, int *arg3, uint arg4, char arg5);
-undefined4 __fastcall FUN_00494800_004959C0(int arg1);
-void __fastcall FUN_00494900_004959C0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_00494970_004959C0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-void __fastcall FUN_00494a30_004959C0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-void __fastcall FUN_00494b30_004959C0(int arg1);
-undefined4 __fastcall FUN_00495360_004959C0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_00495970_004959C0(int arg1, int _edx, char arg2);
-void __fastcall FUN_004959c0_004959C0(int arg1, int _edx, int arg2, int *arg3);
-uint FUN_00411870_004959C0(...);
-uint FUN_00413e60_004959C0(...);
-uint FUN_00413fe0_004959C0(...);
-uint FUN_00446890_004959C0(...);
-uint FUN_00447900_004959C0(...);
-uint FUN_004495c0_004959C0(...);
-uint FUN_0048cc90_004959C0(...);
-uint FUN_0048eb50_004959C0(...);
-uint FUN_0048ed20_004959C0(...);
-uint FUN_0048ed90_004959C0(...);
-uint FUN_0048ee10_004959C0(...);
-uint FUN_0048ee50_004959C0(...);
-uint FUN_0048eea0_004959C0(...);
-uint FUN_0048ef20_004959C0(...);
-uint FUN_0048f200_004959C0(...);
-uint FUN_0048f290_004959C0(...);
-uint FUN_0048f490_004959C0(...);
-uint FUN_0048f4d0_004959C0(...);
-uint FUN_0048f5b0_004959C0(...);
-uint FUN_0048fff0_004959C0(...);
-uint FUN_004902e0_004959C0(...);
-uint FUN_00490b00_004959C0(...);
-uint FUN_00491230_004959C0(...);
-uint FUN_004919f0_004959C0(...);
-uint FUN_00491a80_004959C0(...);
-uint FUN_00491cd0_004959C0(...);
-uint FUN_004928c0_004959C0(...);
-uint FUN_00492cc0_004959C0(...);
-uint FUN_00493340_004959C0(...);
-uint FUN_004933a0_004959C0(...);
-uint FUN_004965b0_004959C0(...);
-uint FUN_004965f0_004959C0(...);
-uint FUN_00496670_004959C0(...);
-uint FUN_00496790_004959C0(...);
-uint FUN_00497120_004959C0(...);
-uint FUN_004f0940_004959C0(...);
-uint FUN_004f20a0_004959C0(...);
-uint FUN_0051ca60_004959C0(...);
-uint FUN_0058efe0_004959C0(...);
-uint FUN_005d5360_004959C0(...);
-uint FUN_005d53b0_004959C0(...);
-uint FUN_005d5500_004959C0(...);
-uint FUN_005d5a60_004959C0(...);
-uint FUN_005d5a90_004959C0(...);
-uint FUN_005d5d70_004959C0(...);
-uint FUN_005e3750_004959C0(...);
-uint FUN_005e55e0_004959C0(...);
-uint FUN_005e5620_004959C0(...);
-uint FUN_005ea080_004959C0(...);
-uint FUN_005fd3c0_004959C0(...);
-uint FUN_005fd4f0_004959C0(...);
-uint FUN_00602600_004959C0(...);
-uint FUN_00624dd0_004959C0(...);
-uint FUN_007b3bd0_004959C0(...);
-uint FUN_008090e0_004959C0(...);
-uint FUN_00829bc0_004959C0(...);
-uint FUN_008793ec_004959C0(...);
-uint FUN_0089157c_004959C0(...);
-uint FUN_008915c1_004959C0(...);
-uint FUN_008915ec_004959C0(...);
-uint FUN_0090cf54_004959C0(...);
-uint FUN_0090cf63_004959C0(...);
-extern undefined DAT_0000000c_004959C0;
-extern undefined DAT_00b207e4_004959C0;
-extern undefined DAT_00b216f8_004959C0;
-extern undefined DAT_00b216fc_004959C0;
-extern undefined DAT_00b43ca8_004959C0;
-extern undefined DAT_00b43cc4_004959C0;
-extern undefined DAT_00b43ccc_004959C0;
-extern undefined DAT_00b43dc4_004959C0;
-extern undefined DAT_00b43ddc_004959C0;
-extern undefined PTR_FUN_00a8eda4_004959C0;
-extern undefined PTR_FUN_00a8edbc_004959C0;
-extern undefined PTR_FUN_00a8ede0_004959C0;
-extern undefined PTR_FUN_00a8edf8_004959C0;
-extern undefined PTR_FUN_00a8ee20_004959C0;
-extern undefined PTR_FUN_00a8ee38_004959C0;
-extern undefined PTR_PTR_00a80784_004959C0;
-extern uint iRam00000000_004959C0;
-extern uint * puRam68fd0c69_004959C0;
 
 /* mac: cRZAutoRefCount<cS3DTextureBinding>::operator= (mac 0062b7c2, calls) */
 
@@ -369,10 +251,6 @@ struct V5_004959C0 { virtual int s0_004959C0(int,int,int,int,int); virtual int s
 #define VC4(o,n,a0,a1,a2,a3) ((V4_004959C0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_004959C0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-struct TC_00495360_0_004959C0 { int FUN_00495360_004959C0(); };
-
-
-struct TC_00491cd0_2_004959C0 { int FUN_00491cd0_004959C0(int,int); };
 //@@block 004959C0
 #define QP_(a,b) a##b
 #define QP(a,b) QP_(a,b)

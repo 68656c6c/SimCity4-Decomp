@@ -1,13 +1,8 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf_0078FFC0 FILE; typedef int BOOL; typedef struct _tiddata_0078FFC0 *_ptiddata; void int3(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -240,7 +235,6 @@ typedef struct _iobuf_0078FFC0 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_0078ffc0(int arg1, undefined4 arg2);
 uint FUN_009afe69(...);
 
 /* mac: cSC4VideoPreferencesWinProc::HandleControlMessage (mac 002c24b8, fp) */

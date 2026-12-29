@@ -1,12 +1,8 @@
 //@@block 005812F0
 typedef unsigned int uint;
-extern char PTR_PTR_00a9ebcc, PTR_FUN_00a9eda4, PTR_FUN_00a9ed90;
-struct N { void G(); };
 #define A(x) ((uint)&x)
 struct gm1277_I581 { virtual void x0() = 0; };
 struct gm1277_RC581 { gm1277_RC581(); virtual ~gm1277_RC581(); int rc; };
-struct gm1277_Wi581 { int v; gm1277_Wi581(int x) : v(x) {} };
-struct gm1277_Wc581 { char v; gm1277_Wc581() : v(0) {} };
 struct gm1277_Wf581 { float v; gm1277_Wf581(float x) : v(x) {} };
 struct gm1277_BD581 : gm1277_I581, gm1277_RC581 {
   int c;

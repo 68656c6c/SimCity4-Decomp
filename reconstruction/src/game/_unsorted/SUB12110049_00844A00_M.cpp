@@ -2,7 +2,6 @@
 struct Surf_00844A00 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
 struct Par_00844A00 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; unsigned char t; char p[3]; };
 struct RGB_00844A00 { unsigned r, g, b; };
-struct ARGB_00844A00 { unsigned a, r, g, b; };
 
 inline unsigned Conv_00844A00(unsigned c) { RGB_00844A00 p; p.r = (c >> 8) & 0xf800; p.g = (c >> 5) & 0x7e0; p.b = (c >> 3) & 0x1f; return (p.r & 0xfffff800) + (p.g & 0x7e0) + (p.b & 0x1f); }
 void __cdecl Blit_00844A00(unsigned* spans, int n, Surf_00844A00 dst, Surf_00844A00 src, Par_00844A00 p)

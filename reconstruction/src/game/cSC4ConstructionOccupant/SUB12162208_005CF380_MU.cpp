@@ -35,7 +35,6 @@ struct cISC4LotTexture_005CF380 {
     V4
     virtual void SetCells(cSC4LotTextureCell_005CF380 *cells, int count, int flags); // +0x20
 };
-struct TexRef_005CF380 { cISC4LotTexture_005CF380 *p; __forceinline cISC4LotTexture_005CF380 **AsPP_005CF380() { return &p; } };
 struct cISC4LotTextureManager_005CF380 {
     V16 V16 V4 V4 V1
     virtual bool CreateTexture(cISC4Occupant_005CF380 *occupant, cISC4LotTexture_005CF380 **texture, int flags); // +0xa4

@@ -32,13 +32,11 @@ public:
 	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
 	virtual void Sprintf(const char *format, ...) = 0;
 };
-typedef unsigned char uint8_t; typedef unsigned short uint16_t; typedef int int32_t;
 template <int N> struct Idx_008B30B0 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B30B0<N>) = 0; };
 template <> struct Fill<0> {};
 #include <new>
 void RZSTLFree_008B30B0(void *);
-void *RZSTLAlloc_008B30B0(uint32_t);
 class cRZString : public cIGZString, public std::string
 {
 public:

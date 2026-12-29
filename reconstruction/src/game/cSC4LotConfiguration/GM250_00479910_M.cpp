@@ -1,6 +1,5 @@
 struct G176_E_00479910 { char d[0x34]; void Cc_004788D0(const G176_E_00479910 *s); };
 void *__cdecl G176_Alloc_0090CF54(unsigned n);
-void __cdecl G250_Free_0090CF63(void *p);
 G176_E_00479910 *__cdecl G176_Copy_004789C0(G176_E_00479910 *f, G176_E_00479910 *l, G176_E_00479910 *d, const bool *tag);
 struct G176_V_00479910 {
     G176_E_00479910 *start, *finish, *eos;

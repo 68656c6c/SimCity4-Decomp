@@ -2,7 +2,6 @@
 // Software surface blits using the blend helpers of 0x985470 (names inferred).
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
 
 struct sPixFmt_009885D0 { int type; int bpp; };
 struct sRect_009885D0 { int left, top, right, bottom; };
@@ -18,28 +17,6 @@ struct SurfBase_009885D0
 	virtual bool Unlock(uint32_t flags) = 0;   // 7
 };
 struct SurfB_009885D0 : SF_009885D0<7, SurfBase_009885D0> { virtual sPixFmt_009885D0 *GetFormat_009885D0(sPixFmt_009885D0 *out) = 0; };   // 15
-struct SurfC_009885D0 : SF_009885D0<19, SurfB_009885D0> { virtual bool HasAlpha_009885D0() = 0; };   //
-struct cSurf_009885D0 : SF_009885D0<12, SurfB_009885D0>   // slots 16..
-{
-};
-
-extern uint32_t __cdecl Blend4444_009885D0(uint32_t src, uint32_t dst, uint32_t alpha);   // 0x985470
-extern uint32_t __cdecl Blend555_009885D0(uint32_t src, uint32_t dst, uint32_t alpha);    // 0x9854F0
-extern uint32_t __cdecl Blend565_009885D0(uint32_t src, uint32_t dst, uint32_t alpha);    // 0x985560
-extern uint32_t __cdecl Scale565_009885D0(uint32_t px, uint32_t m);   // 0x985640
-extern uint8_t gScaleTable_009885D0[0x400];   // 0x00B63AE8
-extern uint8_t gLevelTable_009885D0[0x400];   // 0x00B636E8
-extern uint32_t __cdecl Blend8888_009885D0(uint32_t src, uint32_t dst, uint32_t alpha);   // 0x9855D0
-
-// surface with pitch (slot 35) and data (slot 34)
-struct SurfD_009885D0 : SurfB_009885D0
-{
-	virtual void s16_009885D0() = 0; virtual void s17_009885D0() = 0; virtual void s18_009885D0() = 0; virtual void s19_009885D0() = 0; virtual void s20_009885D0() = 0; virtual void s21_009885D0() = 0; virtual void s22_009885D0() = 0; virtual void s23_009885D0() = 0; virtual void s24_009885D0() = 0; virtual void s25_009885D0() = 0; virtual void s26_009885D0() = 0; virtual void s27_009885D0() = 0; virtual void s28_009885D0() = 0; virtual void s29_009885D0() = 0; virtual void s30_009885D0() = 0; virtual void s31_009885D0() = 0; virtual void s32_009885D0() = 0; virtual void s33_009885D0() = 0;
-	virtual void *GetData() = 0;      // 34
-	virtual uint32_t GetPitch() = 0;  // 35
-	__forceinline int Bpp() { sPixFmt_009885D0 f; return GetFormat_009885D0(&f)->bpp; }
-	__forceinline bool Is(int t) { sPixFmt_009885D0 f; return GetFormat_009885D0(&f)->type == t; }
-};
 
 struct sPoint_009885D0 { int x, y; };
 

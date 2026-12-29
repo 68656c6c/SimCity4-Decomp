@@ -2,9 +2,6 @@
 // NM 009A85B6 cGZWinGrid::KeyNav: orig 550 B; arrow-key cell navigation with scroll update
 // NM 009A9A89 LangSet lookup A: orig 81 B; map find returning min/max keys
 // NM 009A9ADA LangSet lookup B: orig 163 B; iterates outer tree, inner find (control flow approximate)
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 #define VF(t, o) (*(t *)((char *)this + (o)))
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
@@ -26,21 +23,8 @@ template <int O, class R, class A, class B, class C> __forceinline R vcall(void 
 template <int O, class R, class A, class B, class C, class D> __forceinline R vcall(void *o, A a, B b, C c, D d) { return ((VT4<O, R, A, B, C, D> *)o)->s(a, b, c, d); }
 template <int O, class R, class A, class B, class C, class D, class E> __forceinline R vcall(void *o, A a, B b, C c, D d, E e) { return ((VT5<O, R, A, B, C, D, E> *)o)->s(a, b, c, d, e); }
 template <int O, class R, class A, class B, class C, class D, class E, class F> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f) { return ((VT6<O, R, A, B, C, D, E, F> *)o)->s(a, b, c, d, e, f); }
-struct Rect { int l, t, r, b; };
-void RZFree(void *);   // 0x005E5620
-void *RZSTLAlloc(unsigned int);   // 0x0090CF54
-void RZSTLFree(void *);   // 0x0090CF63
-struct Msg { uint32_t id; void *p; void *q; int r; };
-struct ListNode { ListNode *next; ListNode *prev; void *val; };
 struct RbNode { char pad_0xad[8]; RbNode *left; char pad_0xad2[0xc]; int key; };
 
-struct Grid
-{
-	void f9A85B6(int key, bool keep);
-	void ListClear();   // 0x009A841F
-	void F9A71FD();   // 0x009A71FD
-	void RequestRedraw();   // 0x009A5FAA
-};
 struct LangSet
 {
 	RbNode *header;

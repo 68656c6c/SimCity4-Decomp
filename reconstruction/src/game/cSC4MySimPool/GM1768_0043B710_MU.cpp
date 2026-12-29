@@ -1,20 +1,5 @@
 //@@block 0043B710
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4MySimPool_VT_0043B710 {        // vtable 00a85b14, 9 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int slot3_0043B710(int);   // +0xc
-    virtual int RemoveRef();   // +0x10
-    virtual int ToChar();   // +0x14
-    virtual int GetMySimTemplates_0043B710(int);   // +0x18
-    virtual int Import(int);   // +0x1c
-    virtual int FindTheSimsInstallation_0043B710();   // +0x20
-};
-// ---- end generated types ----
-extern char DAT_00a80810_0043B710[];
 void __cdecl G202F_0090CF63_0043B710(void *);
-struct G202B_0043B710_0043B710 { char *b; char *e; int cap; };
 struct G202SB_0043B710_0043B710 {
     char *b; char *e; char *c;
     ~G202SB_0043B710_0043B710() { if (b) G202F_0090CF63_0043B710(b); }

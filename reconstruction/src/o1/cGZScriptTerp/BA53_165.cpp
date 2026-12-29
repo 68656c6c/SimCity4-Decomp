@@ -17,95 +17,10 @@ template <class B, int N> struct FillB : FillB<B, N - 1> { virtual void f(Idx<N>
 template <class B> struct FillB<B, 0> : B {};
 
 #define SLOTU(name, off, ret, args) struct name : FillB<cIGZUnknown, (off) / 4 - 3> { virtual ret m args = 0; };
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
 
-	void MakeLower();
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
-
-// the resource service pointer (cResPtr48: constructor 0x004496C0, destructor 0x004495C0)
-struct cIResSvc : public FillB<cIGZUnknown, 0x94 / 4 - 3>
-{
-	virtual bool GetResource(uint32_t id, cIGZUnknown **out, uint32_t flag) = 0;   // slot 37
-	virtual void ReleaseResource(uint32_t id, cIGZUnknown **res) = 0;               // slot 38
-};
-struct cResPtr48
-{
-	cIResSvc *p;
-	cResPtr48();
-	~cResPtr48();
-	cIResSvc *operator->() const { return p; }
-};
-// a readable resource (interface 0xC56B8F08)
-struct cIResData : public FillB<cIGZUnknown, 0x6c / 4 - 3>
-{
-	virtual bool Read(void *buf, uint32_t n) = 0;   // slot 27
-	virtual void pad28() = 0; virtual void pad29() = 0; virtual void pad30() = 0; virtual void pad31() = 0;
-	virtual void pad32() = 0; virtual void pad33() = 0; virtual void pad34() = 0; virtual void pad35() = 0;
-	virtual void pad36() = 0; virtual void pad37() = 0; virtual void pad38() = 0; virtual void pad39() = 0;
-	virtual void pad40() = 0; virtual void pad41() = 0; virtual void pad42() = 0; virtual void pad43() = 0;
-	virtual void pad44() = 0; virtual void pad45() = 0; virtual void pad46() = 0; virtual void pad47() = 0;
-	virtual void pad48() = 0; virtual void pad49() = 0; virtual void pad50() = 0; virtual void pad51() = 0;
-	virtual uint32_t Size() = 0;                    // slot 52
-};
 // a name string (the cIGZString slots used here)
 struct cIName : FillB<cIGZUnknown, 0x18 / 4 - 3> { virtual const char *Data() const = 0; };
 
-// stand-in for cRZFile (0x80 bytes); its methods are called directly
-struct cRZFileLocal
-{
-	char body[0x80];
-	cRZFileLocal(const cIName *path);   // 0x00918C00
-	~cRZFileLocal();                    // 0x00918C70
-	bool Exists();                      // 0x0091AB92
-	bool Open(uint32_t access, uint32_t create, uint32_t share);   // 0x00919B00
-	int32_t Length();                   // 0x009186F5
-	bool ReadWithCount(void *data, uint32_t &count);   // 0x009192A9
-};
 // a scope object on the stack (class 0xBA2E7954)
 struct cIScope : public cIGZUnknown
 {
@@ -115,9 +30,6 @@ struct cIScope : public cIGZUnknown
 	virtual bool Lookup(const cIName *name, cIGZUnknown **out);
 	virtual bool S7();
 };
-// a variable object
-struct cIVarBase : public cIGZUnknown { virtual uint32_t GetType() = 0; };
-struct cIVarVal : FillB<cIVarBase, 0x124 / 4 - 4> { virtual uint32_t *Ptr() = 0; };
 struct cIListenerE : public cIGZUnknown
 {
 	virtual void OnNumberBegin(void *src, uint32_t value);   // slot 3
@@ -134,10 +46,6 @@ struct cIViewF : public cIGZUnknown
 {
 	virtual void Pairs(void *self, uint32_t value, void *pairs);   // slot 3
 };
-
-struct cVarUIntRaw { cVarUIntRaw(uint32_t v); char pad_0xad[0x14]; };   // 0x00915D6D
-struct cVarStrRaw { cVarStrRaw(const cIName *s); char pad_0xad[0x14]; };   // 0x00915CDE
-struct cScope54 { cScope54(); char pad_0xad[0x14]; };   // 0x009453D4
 
 struct cScopeVec
 {
@@ -161,10 +69,6 @@ struct cChildVector
 	void EraseRange(cPair *first, cPair *last);   // 0x00944B4E
 	int size() const { return finish - start; }
 };
-extern "C" int __cdecl isdigit(int c);
-uint32_t RZStringToULong(const char *s);   // 0x0090FE93
-void RZSTLFree(void *p);                   // 0x0090CF63
-struct cVarRaw { cVarRaw(); char pad_0xad[0x14]; };   // 0x009166D4
 SLOTU(cIVarSet, 0xe0, void, (uint32_t))
 
 class cClassBA2E7953

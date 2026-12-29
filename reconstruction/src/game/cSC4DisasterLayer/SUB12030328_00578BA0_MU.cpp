@@ -8,7 +8,6 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-void rzfree_00578BA0(void*);
 struct Info { char pad_u1[0x1c]; unsigned flags; };
 struct Occ_00578BA0 { virtual char QI(unsigned, Occ_00578BA0**); V1 virtual void Release(); V1 V1 V1 virtual int f6(); virtual int f7(); V1 V1 virtual Occ_00578BA0* f10(); virtual Info* f11(); virtual cIGZString* f12(); };
 struct BI_00578BA0 { cRZString name; __int64 val; BI_00578BA0(); };

@@ -49,7 +49,6 @@ inline UHashIt_00718F90 HBegin_00718F90(UHashSet_00718F90* h) {
         if (h->b[n]) return UHashIt_00718F90(h->b[n], h);
     return UHashIt_00718F90(0, h);
 }
-struct Grid_00718F90 { Cell_00718F90** col; };
 struct SM_00718F90 {
     char pad_u2[0x7c]; std::vector<std::vector<Cell_00718F90*> > cells; char pad_0x88[0x18c - 0x88];
     int minX, minZ, maxX, maxZ;

@@ -8,29 +8,9 @@ typedef unsigned int u32;
 #define V4(o,off,a,b,c,d) ((int(__fastcall*)(void*,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d))
 #define V5(o,off,a,b,c,d,e) ((int(__fastcall*)(void*,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e))
 #define V6(o,off,a,b,c,d,e,f) ((int(__fastcall*)(void*,int,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e),(int)(f))
-extern "C" { void* FUN_0090cf54(u32); void FUN_0090cf63(void*); }
-extern int* DAT_00b22d2c;
-extern int DAT_00b22d30;
-extern u32 DAT_00b22cc0;
-void FUN_0067a660(void*, int*, int);
-void FUN_00464180(u32,u32);
-void FUN_00676cc0(float*, float*, float*, int, int);
-float ParseFloat_0067BBA0(int);
-void FUN_0067a250(void*, const char*, ...);
-void THROW_8(void*, void*);
-extern char DAT_00b024f4[];
-void FUN_00408420(u32,u32,void*);
-void FUN_0059b530(int);
-void FUN_00407990();
+extern "C" { void FUN_0090cf63(void*); }
 void FUN_005998c0();
 extern u32 PTR_FUN_00a80810[];
-void FUN_00599e50(int *a, int b);
-void FUN_0059a060(int *a, int b);
-void FUN_0059a120(int *a, int b);
-void FUN_0059a1e0(int *a, int b);
-u32 * __fastcall FUN_005997b0(u32 *p);
-void __fastcall FUN_0059b450(u32 *p);
-int __fastcall FUN_0059b490(int t, int dummy, int p2, int p3);
 
 #pragma code_seg(".text$005998C0")
 void __fastcall FUN_005998c0(int t)

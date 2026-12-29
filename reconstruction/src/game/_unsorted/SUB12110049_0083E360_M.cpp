@@ -14,7 +14,6 @@ inline unsigned Blend565_0083E360(unsigned d, unsigned s, int a)
     return (((s & 0x7e0) - (d & 0x7e0)) * a + ((d & 0xffffffe0) + 0x10) * 0x20 & 0xfc00) +
            (((s & 0xf81f) - (d & 0xf81f)) * a + (d & 0xfffff81f) * 0x20 + 0x8010 & 0x1f03e0) >> 5;
 }
-struct RGB_C70_0083E360 { unsigned r, g, b; };
 inline unsigned Conv_0083E360(unsigned c) { return (c + ((c >> 4) & 0x20) + (c & 0xffffffe0)) & 0xffff; }
 
 

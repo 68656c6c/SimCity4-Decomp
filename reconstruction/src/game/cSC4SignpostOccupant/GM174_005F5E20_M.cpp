@@ -1,5 +1,3 @@
-struct G174_A0_005F5E20 { virtual void vfn_0x0(); };
-struct G174_A1_005F5E20 { virtual void a1(); };
 struct G174_A2_005F5E20 { virtual void a2(); };
 struct G174_MS_005F5E20 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual void Unreg(G174_A2_005F5E20* o, unsigned id); };

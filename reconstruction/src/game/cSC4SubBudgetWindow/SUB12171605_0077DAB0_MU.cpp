@@ -60,29 +60,6 @@ public:
 	operator T*() const { return p; }
 	T* operator->() const { return p; }
 };
-class cIGZWinText
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void SetCaptionColor(uint32_t color);   // 0x48
-};
 class cIGZWin
 {
 public:
@@ -173,16 +150,6 @@ public:
 	virtual void vfn_0x150();
 	virtual void vfn_0x154();
 	virtual void SetNotificationTarget(cIGZWin* target);   // 0x158
-};
-class cIGZWinManager
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual uint32_t GetColor(uint32_t id);   // 0x14
 };
 class cISC4NeighborDeal
 {
@@ -541,7 +508,6 @@ struct BudgetRow      // control id of a table row and what it stands for
 	cRZAutoRefCount<cISC4LineItem> item;
 };
 
-cIGZWinManager* RZGetWinManager();                  // 0x00913C72
 void FormatMoney(__int64 value, cRZString& out);    // 0x005F9AB0
 bool GetPropertyFloat(cISCPropertyHolder* props, uint32_t id, float* out);   // 0x005FD4F0
 bool GetPropertyInt(cISCPropertyHolder* props, uint32_t id, int* out);       // 0x005FD450

@@ -8,19 +8,12 @@
 
 class cIGZString;
 class cIGZVariant;
-class cIGZSerializable_0097D4A8_0097D4A8;
-class cIGZOStream_0097D4A8_0097D4A8;
-class cIGZIStream_0097D4A8_0097D4A8;
 
 struct cGZPersistResourceKey
 {
 	uint32_t type;
 	uint32_t group;
 	uint32_t instance;
-};
-
-class cIGZPersistDBSegment_0097D4A8_0097D4A8 : public cIGZUnknown
-{
 };
 
 class cIGZPersistDBRecord_0097D4A8_0097D4A8 : public cIGZUnknown
@@ -146,21 +139,7 @@ struct tBih_0097D4A8_0097D4A8          // BITMAPINFOHEADER
 	uint32_t clrImportant;
 };
 
-struct tBmi_0097D4A8_0097D4A8          // BITMAPINFO with 256 colors
-{
-	tBih_0097D4A8_0097D4A8 h;
-	uint32_t pal[256];
-};
-
 #pragma pack(push, 2)
-struct tBfh_0097D4A8_0097D4A8          // BITMAPFILEHEADER
-{
-	uint16_t type;
-	uint32_t size;
-	uint16_t reserved1;
-	uint16_t reserved2;
-	uint32_t offBits;
-};
 #pragma pack(pop)
 
 struct tHdr5_0097D4A8_0097D4A8         // the game's own 0x14 byte image header
@@ -233,14 +212,6 @@ public:
 	cGZPersistResourceKey key;       // +0xC
 };
 
-class cGZCOMFwk_0097D4A8_0097D4A8
-{
-public:
-	virtual bool v0_0097D4A8_0097D4A8(); virtual bool v1_0097D4A8_0097D4A8(); virtual bool v2_0097D4A8_0097D4A8();
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);
-};
-cGZCOMFwk_0097D4A8_0097D4A8 *GZCOM();   // 0x0090DDF1
-
 // the converter interface at +0x18 (all slots pure in the original vtable 0x00AD96EC)
 class cIGZImgConv_0097D4A8_0097D4A8 : public cIGZUnknown
 {
@@ -251,8 +222,6 @@ public:
 	virtual bool Load(cIGZPersistDBSerialRecord_0097D4A8_0097D4A8 *rec, const tFmt_0097D4A8_0097D4A8 *fmt) = 0;  // +0x18
 	virtual bool Save(cIGZPersistDBSerialRecord_0097D4A8_0097D4A8 *rec, uint32_t type) = 0;    // +0x1C
 };
-
-bool __cdecl Fn931CF0_0097D4A8_0097D4A8(tBuf_0097D4A8_0097D4A8 *buf, uint32_t a);   // 0x00931CF0
 
 class cGZImageConv2_0097D4A8_0097D4A8 : public cGZPersistResourceImpl_0097D4A8_0097D4A8, public cIGZImgConv_0097D4A8_0097D4A8
 {

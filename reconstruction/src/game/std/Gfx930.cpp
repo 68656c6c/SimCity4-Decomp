@@ -199,18 +199,6 @@ bool DrawRectOutline_00930BE0(cILineTarget_00930BE0 *target, const cRectI_00930B
 		&& target->DrawLine(rc->right - thickness, rc->top, rc->right - thickness, rc->bottom - 1, color, thickness)
 		&& target->DrawLine(rc->left, rc->top, rc->left, rc->bottom - 1, color, thickness);
 }
-struct cEdgeVertex_00930BE0
-{
-	float x, y, z;
-};
-struct cEdge_00930BE0
-{
-	int32_t x;    // +0x00
-	int32_t dx;   // +0x04
-	int32_t z;    // +0x08
-
-	void Init(const cEdgeVertex_00930BE0 *a, const cEdgeVertex_00930BE0 *b, double y);
-};
 class cISurface_00930BE0
 {
 public:

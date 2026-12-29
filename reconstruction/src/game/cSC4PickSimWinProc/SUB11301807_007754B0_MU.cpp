@@ -1,49 +1,4 @@
 template<class T> inline void Swap54_007754B0(T &a, T &b) { T t = a; a = b; b = t; }
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4PickSimWinProc_00ab5260_VT_007754B0 {        // vtable 00ab5260, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0_007754B0(int, int);   // +0x0
-    virtual int slot1_007754B0();   // +0x4
-    virtual int slot2_007754B0();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-};
-struct cSC4PickSimWinProc_00ab5270_VT_007754B0 {        // vtable 00ab5270, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0_007754B0(int, int);   // +0x0
-    virtual int slot1_007754B0();   // +0x4
-    virtual int slot2_007754B0();   // +0x8
-    virtual int DoWinProcMessage_007754B0(int, int);   // +0xc
-    virtual int DoWinMsg_007754B0(int, int, int, int, int);   // +0x10
-};
-struct cIGZString_VT_007754B0 {        // interface, 28 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int slot2_007754B0();   // +0x8
-    virtual int FromChar(int, int);   // +0xc
-    virtual int FromChar_4_007754B0(int);   // +0x10
-    virtual int ToChar();   // +0x14
-    virtual int ToChar_6_007754B0();   // +0x18
-    virtual int Strlen();   // +0x1c
-    virtual int IsEqual(int, int, int);   // +0x20
-    virtual int Release();   // +0x24
-    virtual int IsEqual_10_007754B0(int, int);   // +0x28
-    virtual int CompareTo(int, int, int);   // +0x2c
-    virtual int CompareTo_12_007754B0(int, int);   // +0x30
-    virtual int slot13_007754B0(int);   // +0x34
-    virtual int Copy(int);   // +0x38
-    virtual int Resize(int);   // +0x3c
-    virtual int Append(int);   // +0x40
-    virtual int Append_17_007754B0(int, int);   // +0x44
-    virtual int Insert(int, int);   // +0x48
-    virtual int Insert_19_007754B0(int, int, int);   // +0x4c
-    virtual int Replace(int, int);   // +0x50
-    virtual int Replace_21_007754B0(int, int, int);   // +0x54
-    virtual int Erase(int, int);   // +0x58
-    virtual int Find(int, int, int);   // +0x5c
-    virtual int Find_24_007754B0(int, int, int);   // +0x60
-    virtual int RFind(int, int, int);   // +0x64
-    virtual int RFind_26_007754B0(int, int, int);   // +0x68
-    virtual int Sprintf();   // +0x6c
-};
-// ---- end generated types ----
 //@@block 007754B0
 #define WP_(a,b) a##b
 #define WP(a,b) WP_(a,b)

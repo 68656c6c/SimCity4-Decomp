@@ -1,13 +1,11 @@
 //@@block 00535970
 template <class T> struct W_prmw_00535970 { T v; W_prmw_00535970() {} W_prmw_00535970(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00535970 &operator=(T x) { v = x; return *this; } };
-typedef unsigned int u32_00535970;
 extern float gDef833d_00535970;   // 0x00B22898
 __forceinline W_prmw_00535970<float> &Wf_00535970(float &f) { return *(W_prmw_00535970<float> *)&f; }
 struct Vec3_833d_00535970 {
     W_prmw_00535970<float> x, y, z;
     __forceinline Vec3_833d_00535970() { x = gDef833d_00535970; y = gDef833d_00535970; z = gDef833d_00535970; }
 };
-struct PV3_833d_00535970 { float x, y, z; };
 struct Mat3_833d_00535970 {
     Vec3_833d_00535970 r[3];
     __forceinline Mat3_833d_00535970() {}
@@ -29,7 +27,6 @@ struct Vec3_833e_00535970 {
     float x, y, z;
     __forceinline Vec3_833e_00535970() { x = gDef833d_00535970; y = gDef833d_00535970; z = gDef833d_00535970; }
 };
-struct PV3_833e_00535970 { float x, y, z; };
 struct Mat3_833e_00535970 {
     Vec3_833e_00535970 r[3];
     __forceinline Mat3_833e_00535970() {}

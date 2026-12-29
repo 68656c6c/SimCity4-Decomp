@@ -1,7 +1,6 @@
 #include <algorithm>
 #include <vector>
-
-struct cRZRect { int left, top, right, bottom; };
+#include "cRZRect.h"
 
 class cISC4NetworkOccupant_00628390
 {

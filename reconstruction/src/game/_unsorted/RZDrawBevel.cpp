@@ -1,15 +1,10 @@
 // Bevel drawing helpers of the framework's window code (names inferred): a colour offset helper,
 // a four-line frame in two colours, a filled rectangle with a light/dark frame, and its wrapper.
+#include "cRZRect.h"
+
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 typedef int int32_t;
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	int32_t left, top, right, bottom;
-};
 
 class cIGZWinDraw
 {

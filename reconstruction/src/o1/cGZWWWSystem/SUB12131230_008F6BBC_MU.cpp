@@ -68,15 +68,6 @@ public:
 private:
 	void *platformData;
 };
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
 
 struct cBrowserString_008F6BBC
 {
@@ -87,16 +78,6 @@ struct cBrowserString_008F6BBC
 	__forceinline cBrowserString_008F6BBC(const cBrowserString_008F6BBC &o) { CopyFrom_008F6BBC(o, 0, (uint32_t)-1); }
 	~cBrowserString_008F6BBC();  // 0x00414250 (cRZString's)
 	cBrowserString_008F6BBC &operator=(const cBrowserString_008F6BBC &o);   // 0x00424380 (cRZString's)
-};
-struct cURL_008F6BBC { char data[0xc0]; cURL_008F6BBC(int a); ~cURL_008F6BBC(); };   // 0x00821C60, 0x008128A0
-class cIGZWin
-{
-public:
-	virtual void v0_008F6BBC();
-	virtual void v1_008F6BBC();
-	virtual void v2_008F6BBC();
-	virtual bool v3();
-	virtual void v4();
 };
 // std::string whose copy constructor is the game-code copy (0x00408A20)
 struct sStr30_008F6BBC : public std::string
@@ -123,86 +104,7 @@ struct sElem_008F6BBC
 
 class cHtmlCell_008F6BBC;
 typedef std::list<cHtmlCell_008F6BBC *> L2_008F6BBC;
-struct cIfA_008F6BBC
-{
-	virtual void v0_008F6BBC();
-	virtual void v1_008F6BBC();
-	virtual void v2_008F6BBC();
-	virtual void v3();
-	virtual void v4();
-	virtual int v5_008F6BBC();
-	virtual void v6_008F6BBC();
-	virtual void v7_008F6BBC();
-	virtual void v8_008F6BBC();
-	virtual void v9_008F6BBC();
-	virtual void v10_008F6BBC();
-	virtual void v11();
-	virtual bool v12_008F6BBC(int a);
-};
 struct cObjB_008F6BBC { char pad_0xad[0xe8]; cObjB_008F6BBC(); void F81cc10_008F6BBC(int a); virtual void v0_008F6BBC(); virtual void v1_008F6BBC(); virtual void v2_008F6BBC(); virtual void v3(); virtual void v4(); void F817a40_008F6BBC(int a); };   // 0x00817A40
-struct cObjC_008F6BBC { void F8120b0_008F6BBC(int a); void F81cc10_008F6BBC(int a); };   // 0x008120B0
-struct cObjD_008F6BBC { void F45e110_008F6BBC(); };        // 0x0045E110
-
-class cA_008F6BBC
-{
-public:
-	virtual void s0_008F6BBC();
-	virtual void s1();
-	virtual void s2();
-	virtual bool s3_008F6BBC();
-	virtual bool s4_008F6BBC();
-	virtual bool s5_008F6BBC();
-	virtual void s6_008F6BBC(cIfA_008F6BBC *p);
-	virtual void s7_008F6BBC();
-	virtual void s8_008F6BBC();
-	virtual void s9_008F6BBC();
-	virtual int s10_008F6BBC();
-	virtual void s11_008F6BBC();
-	virtual void s12_008F6BBC();
-	virtual void s13_008F6BBC();
-	virtual void s14_008F6BBC();
-	virtual void s15_008F6BBC();
-	virtual int s16_008F6BBC(cURL_008F6BBC *u, int a, int b, int c, int d);
-	virtual int s17_008F6BBC(int a, int b, int c, int d, int e);
-	virtual int s18_008F6BBC(int x);
-	virtual sElem_008F6BBC *s19_008F6BBC(int x);
-	virtual int s20_008F6BBC(int x);
-	virtual int s21_008F6BBC(int x);
-	virtual bool s22_008F6BBC(int id);
-	virtual int s23_008F6BBC();
-	virtual void s24_008F6BBC();
-	virtual bool s25_008F6BBC(cIGZWin *w);
-	virtual void s26_008F6BBC(cIGZWin *w);
-	virtual void s27_008F6BBC();
-
-	bool Init3_008F6BBC();
-	bool Shutdown4_008F6BBC();
-	bool S5_008F6BBC();
-	void Set34_008F6BBC(cIfA_008F6BBC *p);
-	int S10_008F6BBC();
-	void SetB44_008F6BBC(bool b);
-	bool GetB45_008F6BBC();
-	void SetB45_008F6BBC(bool b);
-	bool S24(int a);
-
-	uint32_t pad4[0x20 / 4 - 1];  // +4 .. +0x1f
-	bool flag20;
-	char pad_0x21[0x2c - 0x21];
-	cRZCriticalSection cs2c;
-	cIfA_008F6BBC *m34;
-	char pad_0x38[0x3c - 0x38];
-	std::list<sElem_008F6BBC> l3c;
-	std::list<sElem_008F6BBC> l40;
-	bool b44;
-	bool b45;
-	char pad_0x46[0x48 - 0x46];
-	cIfA_008F6BBC *m48;
-	cObjB_008F6BBC *m4c;
-	cObjC_008F6BBC *m50;
-	cIfA_008F6BBC *m54;
-	L2_008F6BBC l58;
-};
-
 
 // ---- f56 additions: the service object itself (this = the +0 subobject) ----
 class cIGZMessage2Std_008F6BBC
@@ -219,27 +121,11 @@ public:
 	virtual void SetVoid3_008F6BBC(void *p);          // 22 (+0x58)
 	virtual void v23_008F6BBC(); virtual void v24_008F6BBC(); virtual void v25_008F6BBC();
 };
-class cRZMessage2Standard_008F6BBC : public cIGZMessage2Std_008F6BBC
-{
-public:
-	static void *operator new(size_t size);   // 0x009133DA
-	cRZMessage2Standard_008F6BBC();                    // 0x009134D6
-	uint8_t data[0x2C - 4];
-};
 class cIGZMessageServer2_008F6BBC
 {
 public:
 	virtual void v0_008F6BBC(); virtual void v1_008F6BBC(); virtual void v2_008F6BBC();
 	virtual bool MessageSend_008F6BBC(cIGZMessage2Std_008F6BBC *m);   // 3
-};
-template <class T> class cRefB_008F6BBC
-{
-public:
-	cRefB_008F6BBC(T *q);   // 0x004F20C0
-
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	T *p;
 };
 
 struct sR3_008F6BBC { int a, b, c; };
@@ -251,7 +137,6 @@ struct cIfB_008F6BBC
 	virtual void w9_008F6BBC(std::string *s, void *p);
 };
 struct cObjP_008F6BBC { cRZString &F8238D0_008F6BBC(); };   // 0x008238D0
-bool F918417_008F6BBC(const cRZString &in, cRZString &out);   // 0x00918417
 struct cEIf4_008F6BBC { virtual void i4_0_008F6BBC(); };
 struct cEIf8_008F6BBC { virtual void i8_0_008F6BBC(); };
 struct cEPrimary_008F6BBC
@@ -269,10 +154,6 @@ struct cEPrimary_008F6BBC
 struct cObjC2_008F6BBC { char pad_0xad[0x48]; cObjC2_008F6BBC(); virtual void c0_008F6BBC(); virtual void c1_008F6BBC(); virtual void c2_008F6BBC(); void F8120b0_008F6BBC(int a); };
 struct cNetCacheX_008F6BBC { cNetCacheX_008F6BBC(); virtual void c0_008F6BBC(); virtual void c1_008F6BBC(); virtual void c2_008F6BBC(); virtual void c3_008F6BBC(); virtual void c4_008F6BBC(); char pad_0xad[0x58]; };   // 0x008FD389
 struct cJarX_008F6BBC { cJarX_008F6BBC(); virtual void c0_008F6BBC(); virtual void c1_008F6BBC(); virtual void c2_008F6BBC(); virtual void c3_008F6BBC(); virtual void c4_008F6BBC(); virtual void c5_008F6BBC(); virtual void c6_008F6BBC(); virtual void c7_008F6BBC(); virtual void c8_008F6BBC(); virtual void c9_008F6BBC(std::string *s, void *p); char pad_0xad[0x38]; };   // 0x008F9BAD
-struct sCtorCS_008F6BBC { void C(); };   // 0x00930B91
-struct sCtorL_008F6BBC { void C(const void *a); };   // 0x008F6D78
-struct sCtorL2_008F6BBC { void C(const void *a); };   // 0x0093F7EB
-struct cSysSvcBase_008F6BBC { uint32_t AddRef(); void Dtor_008F6BBC(); void Ctor_008F6BBC(uint32_t id, int prio); };   // 0x009297A0, 0x0091DD53   // cRZSystemService::AddRef, 0x009297A0
 class cE_008F6BBC : public cEPrimary_008F6BBC, public cEIf4_008F6BBC, public cEIf8_008F6BBC
 {
 public:

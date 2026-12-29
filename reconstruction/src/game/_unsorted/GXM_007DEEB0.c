@@ -1,13 +1,9 @@
 typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
-typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3();
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code();
+typedef int bool; typedef unsigned short wchar_t;
 #define true 1
 #define false 0
 #define swi(x) ((code*)0)
@@ -242,92 +238,9 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_007ddc50(int param_1, int _edx, undefined4 param_2, float param_3, undefined4 param_4);
-undefined4 * __fastcall FUN_007ddd50(undefined4 *param_1);
-void  FUN_007dddb0();
-undefined4 * __fastcall FUN_007dddc0(undefined4 *param_1, int _edx, byte param_2);
-void  FUN_007ddf80(int *param_1, int *param_2);
-int  FUN_007de110(int param_1, int param_2, undefined4 param_3);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ uint __fastcall FUN_007de1f0(int param_1, int _edx, char *param_2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ uint __fastcall FUN_007de320(int param_1, int _edx, char *param_2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ uint __fastcall FUN_007de470(int param_1, int _edx, char *param_2);
 void __fastcall FUN_007de960(undefined4 *param_1);
-void  FUN_007de9f0();
-void __fastcall FUN_007dea00(uint *param_1, int _edx, uint param_2, undefined4 param_3, undefined4 param_4, uint param_5, char param_6);
-void __fastcall FUN_007deb10(uint *param_1, int _edx, uint param_2, undefined4 param_3, undefined4 param_4, uint param_5, char param_6);
-void __fastcall FUN_007dec40(int param_1, int _edx, int param_2, uint param_3, undefined4 param_4);
-void __fastcall FUN_007ded60(int param_1, int _edx, int param_2, uint param_3, undefined4 param_4);
 undefined4 __fastcall FUN_007deeb0(undefined4 param_1, int _edx, byte param_2);
-undefined4 __fastcall FUN_007deed0(undefined4 param_1);
-undefined4 __fastcall FUN_007defa0(undefined4 param_1);
-undefined4 __fastcall FUN_007df080(undefined4 param_1);
-undefined4 __fastcall FUN_007df160(undefined4 param_1);
-undefined4 __fastcall FUN_007df240(undefined4 param_1);
-undefined4 __fastcall FUN_007df320(undefined4 param_1);
-undefined4 __fastcall FUN_007df400(undefined4 param_1);
-undefined4 __fastcall FUN_007df4e0(undefined4 param_1);
-undefined4 __fastcall FUN_007df5c0(undefined4 param_1);
-undefined4 __fastcall FUN_007df6a0(undefined4 param_1);
-undefined4 __fastcall FUN_007df780(undefined4 param_1);
-undefined4 __fastcall FUN_007df860(undefined4 param_1);
-undefined4 __fastcall FUN_007df940(undefined4 param_1);
-undefined4 __fastcall FUN_007dfa20(undefined4 param_1);
-undefined4 __fastcall FUN_007dfb00(undefined4 param_1);
-undefined4 __fastcall FUN_007dfbe0(undefined4 param_1);
-undefined4 __fastcall FUN_007dfcc0(undefined4 param_1);
-undefined4 __fastcall FUN_007dfda0(undefined4 param_1);
-undefined4 __fastcall FUN_007dfe80(undefined4 param_1);
-undefined4 __fastcall FUN_007dff60(undefined4 param_1);
-undefined4 __fastcall FUN_007e0040(undefined4 param_1);
-undefined4 __fastcall FUN_007e0120(undefined4 param_1);
-undefined4 __fastcall FUN_007e0200(undefined4 param_1);
-uint FUN_0040f1b0();
-uint FUN_0044d3a0();
-uint FUN_004664a0();
-uint FUN_00586ac0();
 uint FUN_005e5620();
-uint FUN_007dd8c0();
-uint FUN_007ddbe0();
-uint FUN_007de030();
-uint FUN_007de0a0();
-uint FUN_007de140();
-uint FUN_007de170();
-uint FUN_007de1b0();
-uint FUN_007de5c0();
-uint FUN_007de660();
-uint FUN_007de710();
-uint FUN_007de790();
-uint FUN_007efee0();
-uint FUN_007eff10();
-uint FUN_008090e0();
-uint FUN_008eb800();
-uint FUN_008ebcd0();
-uint FUN_0090cf54();
-uint FUN_0090cf63();
-uint FUN_0090d990();
-uint FUN_0090da1e();
-uint FUN_00a7eb50();
-uint FUN_00a7eb70();
-uint FUN_00a7eb90();
-extern undefined DAT_00b4e374;
-extern undefined DAT_00b4e378;
-extern undefined DAT_00b4e380;
-extern undefined DAT_00b4e384;
-extern undefined DAT_00b4e388;
-extern undefined DAT_00b4e390;
-extern undefined DAT_00b4e394;
-extern undefined DAT_00b4e398;
-extern undefined DAT_00b4e3a0;
-extern undefined DAT_00b4e3a8;
-extern undefined DAT_00b4e3ac;
-extern undefined PTR_FUN_00abb630;
-extern undefined PTR_FUN_00abb648;
-extern undefined PTR_FUN_00abb6a8;
-extern undefined PTR_FUN_00abb6c0;
-extern undefined PTR_PTR_00a881c0;
-extern undefined _DAT_00b4e37c;
-extern undefined _DAT_00b4e38c;
-extern undefined _DAT_00b4e39c;
 
 /* mac: cSC4PathView::NewPath (mac 0051bf62, calls) */
 

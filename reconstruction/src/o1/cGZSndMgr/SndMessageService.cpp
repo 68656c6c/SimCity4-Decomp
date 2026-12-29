@@ -129,15 +129,6 @@ template <class T> struct cRefHand
 	T *p;
 };
 
-cISndSvc *GetSndSvc();   // 0x00913C9E
-
-struct cResPtr
-{
-	cResPtr();    // 0x004496C0
-	~cResPtr();   // 0x004495C0
-	cISndTarget *p;
-};
-
 class cIDisp
 {
 public:
@@ -347,12 +338,6 @@ struct PairA
 	cRefC<cIGZUnknown> value;
 };
 __forceinline const PairA *AddrOf(const PairA &p) { return &p; }
-struct PairB
-{
-	__forceinline PairB(uint32_t k, const cRefC<cIGZUnknown> &v) : key(k), value(v) {}
-	uint32_t key;
-	cRefC<cIGZUnknown> value;
-};
 
 class cClass7AF85B98 : public cRZSystemService, public cIDisp, public cITickTarget
 {

@@ -9,13 +9,6 @@
 #include "gzcom.h"
 #include "cIGZString.h"
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();   // 0x0090DDF1
-
 struct GRect { int left, top, right, bottom; };
 
 // a pixel surface
@@ -64,22 +57,6 @@ public:
 	virtual bool Close();
 };
 
-class cRZFile : public cIGimexFile
-{
-public:
-	cRZFile(const cIGZString &pathStr);
-protected:
-	uint8_t data[0x80 - 4];
-};
-
-// reference to the file being worked on (constructor at 0x0096E773 adds a reference)
-struct cGimexFileRef
-{
-	cGimexFileRef(cIGimexFile *file);
-	~cGimexFileRef() { p->Release(); }
-	cIGimexFile *p;
-};
-
 // a directory-like object that can open files by name (vtable slot 21)
 class cIGimexDir : public cIGZUnknown
 {
@@ -115,20 +92,6 @@ public:
 	virtual bool CreateSurface(cIGimexSurface **out);
 };
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
-
-extern cIGimexFileService *gGimexFileService;         // 0x00B62594
-extern cIGimexSurfaceService *gGimexSurfaceService;   // 0x00B62598
-
 // the two Gimex wrapper classes (see w8_img.cpp)
 class cClass2A316C02 : public cIGZUnknown
 {
@@ -161,7 +124,6 @@ public:
 	char pad_0xad2[0x24 - 0x18 - 4];
 	unsigned f24, f28;
 };
-struct cImgOtherX : public cImgOther {};
 // the shared base at +4
 class cBase97564D : public cIGZUnknown
 {

@@ -69,10 +69,7 @@ struct sStr78   // a string temporary whose destructor is the plain one
 	sStr78(const std::string &src);   // 0x00408B90
 };
 
-typedef unsigned char u8;
 typedef unsigned int u32;
-
-void RZSTLFree(void *p);   // 0x0090CF63
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -312,12 +309,6 @@ public:
 	virtual void S5() = 0;
 	virtual cMsgData *GetData() = 0;
 };
-// a station seen through slot 23 (start playing a selection of a kind)
-class cStationX : public FillOn<cIGZRadioStation, 9>
-{
-public:
-	virtual void PlayKind(u32 kind) = 0;
-};
 
 class cIGZMessageTarget : public cIGZUnknown
 {
@@ -325,54 +316,7 @@ public:
 	virtual bool DoMessage(cGZMessage &message) = 0;
 };
 
-// smart pointers to services (game code instantiations, bound by address)
-struct cSvcPtr91
-{
-	cSvcPtr91();    // 0x004302E0
-	~cSvcPtr91();   // 0x00430310
-	cMsgServer *p;
-};
-class cIFinder : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0;
-	virtual void S4() = 0;
-	virtual void S5() = 0;
-	virtual void S6() = 0;
-	virtual void S7() = 0;
-	virtual void S8() = 0;
-	virtual bool GetClassId(u32 *out) = 0;
-};
-struct cFinderPtr
-{
-	cFinderPtr();    // 0x004EDFD0
-	~cFinderPtr();   // 0x004EDF00
-	cIFinder *p;
-};
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();   // 0x0090DDF1
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T *() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 class cIGZService0054B7D5;
-class cIServiceE0203660 : public Fill<7>
-{
-public:
-	virtual const char *GetPath() = 0;
-};
-class cIMsgFramework2;
 
 class cRZRadio : public cRZSystemService, public cIGZRadio, public cIGZMessageTarget
 {

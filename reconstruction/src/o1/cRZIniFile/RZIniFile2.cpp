@@ -67,11 +67,8 @@ protected:
 	uint32_t refCount;
 };
 
-extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);
 // (copies a plain string into a cRZString)
 void RZCharStringToRZString(const std::string &text, cRZString &result);   // 0x0090FBE5
-void RZBinaryToHex(const void *data, uint32_t size, char *hex);        // 0x0090FEF4
-bool RZHexToBinary(const char *hex, uint32_t length, void *data);      // 0x0090FF33
 
 class cIGZFile : public cIGZUnknown
 {
@@ -99,15 +96,6 @@ class cRZThread
 {
 public:
 	static void SleepCurrentThread(uint32_t microseconds);   // 0x009205A0
-};
-
-class cRZFile
-{
-public:
-	cRZFile();                            // 0x00918B96
-	cRZFile(const cIGZString &path);      // 0x00918C00
-private:
-	uint8_t data[0x80];
 };
 
 // +0x1C: the sections (12 bytes)

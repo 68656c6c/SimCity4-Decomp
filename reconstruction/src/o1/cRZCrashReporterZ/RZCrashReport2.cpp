@@ -64,27 +64,6 @@ template class std::vector<cRZString>;
 #include <windows.h>
 #include <new>
 
-class cRZTime
-{
-public:
-	cRZTime();   // 0x00470B50
-	uint32_t Hour() const;     // 0x00417870
-	uint32_t Minute() const;   // 0x004178B0
-	uint32_t mTime;
-};
-
-class cRZDate
-{
-public:
-	cRZDate();   // 0x0091307C
-	uint32_t Year() const;
-	uint32_t Month() const;
-	uint32_t DayOfMonth() const;
-	virtual void NameOfDayString(cRZString &out, uint32_t format) const;
-	virtual void NameOfMonthString(cRZString &out, uint32_t format) const;
-	uint32_t dateCode;
-};
-
 // (a text file the reporter writes: the object at +0x64 of the reporter, 0xB4 bytes)
 class cRZTextFileX
 {
@@ -142,23 +121,6 @@ public:
 	cRZString name3;             // +0x3C
 	cRZString dumpFileName;      // +0x50
 	cRZTextFileX sub;            // +0x64
-};
-
-bool __cdecl RZIsValidDirectory(const cRZString &path);   // 0x0091B6CA
-bool __cdecl MakeDirectory91B738(const cRZString &path);  // 0x0091B738
-void RZGetModulePath(cRZString &path);                   // 0x00912467
-void __cdecl CombinePath91A847(cRZString &base, cRZString &sub);   // 0x0091A847
-
-
-class cRZDirectoryX
-{
-public:
-	cRZDirectoryX(const cRZString &path, bool readDirEntriesImmediately, bool includeCurrentDotDir, bool includeParentDotDir);   // 0x0091BD31
-	~cRZDirectoryX();                                                              // 0x0091B2F7
-	bool ChangeDirectory(const cRZString &path, bool readDirEntriesImmediately);   // 0x0091BCAD
-	void SetNewDirectoryEntryFilter(const cRZString &filter, bool readDirEntriesImmediately);   // 0x0091BCD7
-	bool ReadDirectorySpecificEntriesIntoStringList(std::list<cRZString> &list, uint32_t flags);   // 0x0091B36E
-	uint8_t data[0x34];
 };
 
 class cRZCrashReporterY : public cRZCrashReporterX

@@ -72,8 +72,6 @@ struct sStr78_008D319B   // a string temporary whose destructor is the plain one
 typedef unsigned char u8_008D319B;
 typedef unsigned int u32_008D319B;
 
-void RZSTLFree_008D319B(void *p);   // 0x0090CF63
-
 template <int N> struct Idx_008D319B {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008D319B<N>) = 0; };
 template <> struct Fill<0> { };
@@ -123,11 +121,6 @@ class cRadioSound_008D319B : public FillOn_008D319B<cSnd1_008D319B, 12>
 public:
 	virtual void SetSong_008D319B(const cRZString *song, int flag) = 0;
 };
-class cRadioQI_008D319B : public cIGZUnknown
-{
-public:
-	virtual void Set(u32_008D319B a, u32_008D319B b) = 0;
-};
 
 // the message server (+0x68): slot 7 posts, slot 16 removes a target
 class cMsgServer_008D319B : public cIGZUnknown
@@ -151,24 +144,6 @@ public:
 
 // the framework (0x008793EC): slots 9-12
 class cIGZSystemService;
-class cIGZFramework2_008D319B
-{
-public:
-	virtual void s00_008D319B() {}
-	virtual void s01_008D319B() {}
-	virtual void s02_008D319B() {}
-	virtual void s03_008D319B() {}
-	virtual void s04_008D319B() {}
-	virtual void s05_008D319B() {}
-	virtual void s06_008D319B() {}
-	virtual void s07_008D319B() {}
-	virtual void s08_008D319B() {}
-	virtual void AddToTick_008D319B(cIGZSystemService *service) {}
-	virtual void RemoveFromTick_008D319B(cIGZSystemService *service) {}
-	virtual void AddToOnIdle_008D319B(cIGZSystemService *service) {}
-	virtual void RemoveFromOnIdle_008D319B(cIGZSystemService *service) {}
-};
-cIGZFramework2_008D319B *RZGetFramework();  // 0x008793EC
 
 class cIGZSystemService : public cIGZUnknown
 {
@@ -273,9 +248,6 @@ public:
 	virtual bool GetLanguageDirectoryName_008D319B(cRZString *out, u32_008D319B lang) = 0;
 };
 
-bool RZDirectoryExists_008D319B(const cRZString &path);   // 0x0091B312 (cdecl)
-extern const char *gRadioDirName_008D319B;     // 0x00B16064
-
 // message data (slots 9, 14, 28, 29 used) and the message itself
 class cMD0_008D319B : public cIGZUnknown
 {
@@ -326,54 +298,7 @@ public:
 	virtual bool DoMessage(cGZMessage &message) = 0;
 };
 
-// smart pointers to services (game code instantiations, bound by address)
-struct cSvcPtr91_008D319B
-{
-	cSvcPtr91_008D319B();    // 0x004302E0
-	~cSvcPtr91_008D319B();   // 0x00430310
-	cMsgServer_008D319B *p;
-};
-class cIFinder_008D319B : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0;
-	virtual void S4() = 0;
-	virtual void S5_008D319B() = 0;
-	virtual void S6_008D319B() = 0;
-	virtual void S7_008D319B() = 0;
-	virtual void S8() = 0;
-	virtual bool GetClassId_008D319B(u32_008D319B *out) = 0;
-};
-struct cFinderPtr_008D319B
-{
-	cFinderPtr_008D319B();    // 0x004EDFD0
-	~cFinderPtr_008D319B();   // 0x004EDF00
-	cIFinder_008D319B *p;
-};
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();   // 0x0090DDF1
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T *() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
 class cIGZService0054B7D5_008D319B;
-class cIServiceE0203660_008D319B : public Fill<7>
-{
-public:
-	virtual const char *GetPath() = 0;
-};
-class cIMsgFramework2_008D319B;
 
 class cRZRadio_008D319B : public cRZSystemService_008D319B, public cIGZRadio_008D319B, public cIGZMessageTarget_008D319B
 {
@@ -464,22 +389,6 @@ protected:
 	bool playing;                      // +0x88
 	bool b89;                          // +0x89
 	u32_008D319B savedVolume;                   // +0x8C
-};
-
-
-
-struct sStrP_008D319B   // a cRZString whose destructor was never run as a virtual one
-{
-	u32_008D319B vp;
-	std::string s;
-	u32_008D319B rc;
-	sStrP_008D319B();   // 0x00578390
-};
-
-
-struct sFadeOptions_008D319B
-{
-	u32_008D319B a, b;
 };
 
 

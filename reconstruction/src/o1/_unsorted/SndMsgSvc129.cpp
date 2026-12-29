@@ -278,39 +278,6 @@ struct HashTblB
 	uint8_t data[0x14];
 };
 
-class cISndHandler : public cIGZUnknown
-{
-public:
-	virtual bool H3(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;
-	virtual bool H4() = 0;
-};
-
-class cICallback
-{
-public:
-	virtual bool Call(uint32_t a, uint32_t b) = 0;
-};
-
-class cIColorSrc : public cIGZUnknown
-{
-public:
-	virtual void U3() = 0;
-	virtual void U4() = 0;
-	virtual uint32_t GetColor() = 0;
-};
-
-uint32_t ConvertColor(uint32_t value, bool flag);   // 0x00932F76
-
-class cITickEntry : public cIGZUnknown
-{
-public:
-	virtual void U3() = 0;
-	virtual void U4() = 0;
-	virtual void U5() = 0;
-	virtual void U6() = 0;
-	virtual bool Poll() = 0;   // +0x1C
-};
-
 struct TNode
 {
 	void *p0;
@@ -326,7 +293,6 @@ struct TIter
 	TIter(const TIter &o) : n(o.n) {}
 	TNode *n;
 };
-TNode *TreeInc(TNode *n);   // 0x0040D4C0
 struct Tree
 {
 	Tree();                             // 0x0092E6C9
@@ -358,12 +324,6 @@ struct PairA
 	cRefC<cIGZUnknown> value;
 };
 __forceinline const PairA *AddrOf(const PairA &p) { return &p; }
-struct PairB
-{
-	__forceinline PairB(uint32_t k, const cRefC<cIGZUnknown> &v) : key(k), value(v) {}
-	uint32_t key;
-	cRefC<cIGZUnknown> value;
-};
 
 struct MapZ
 {
@@ -439,11 +399,6 @@ public:
 	MapZ map5;                         // +0x94
 	uint32_t valA;                     // +0xA0
 	uint32_t valB;                     // +0xA4
-};
-
-struct cListAPush
-{
-	void PushBack(const cRefA<cIGZUnknown> &v);   // 0x009690F4 (the original has its own copy of push_back)
 };
 
 class cISndObjX : public cIGZUnknown

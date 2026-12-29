@@ -7,8 +7,8 @@
 #include <stddef.h>
 #include <vector>
 #include "gzcom.h"
+#include "cRZRect.h"
 
-struct cRZRect { int32_t left, top, right, bottom; };
 struct cRZFloatRect_009B8872 { float left, top, right, bottom; };   // TODO(layout): name guessed
 
 class cIGZBuffer;

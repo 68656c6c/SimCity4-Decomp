@@ -35,33 +35,7 @@ public:
 	virtual uint32_t Pitch() = 0;                               // +0x8C
 };
 
-struct tDib_0097723F
-{
-	uint32_t size;
-	int32_t width;
-	int32_t height;
-	uint8_t pad[0x28 - 12];
-	uint8_t pal[256][4];
-};
-
 bool __stdcall f135Rows24to16_0097723F(tBuf_0097723F *b, const uint8_t *src, int w, int h);
-
-struct cF135Conv_0097723F
-{
-	char pad[0x1C];
-	tBuf_0097723F *buf;
-	bool Conv24b_0097723F(const tDib_0097723F *dib, const uint8_t *src);
-	bool Conv24c_0097723F(const tDib_0097723F *dib, const uint8_t *src);
-	bool Conv24d_0097723F(const tDib_0097723F *dib, const uint8_t *src);
-	bool Conv24e_0097723F(const tDib_0097723F *dib, const uint8_t *src);
-	bool Conv8a_0097723F(const tDib_0097723F *dib, const uint8_t *src);
-	bool Conv8b_0097723F(const tDib_0097723F *dib, const uint8_t *src);
-	bool Conv8c_0097723F(const tDib_0097723F *dib, const uint8_t *src);
-	bool Conv4_0097723F(const tDib_0097723F *dib, const uint8_t *src);
-};
-
-
-
 
 #pragma code_seg(".text$0097723F")
 bool __stdcall f135Rows24to16_0097723F(tBuf_0097723F *b, const uint8_t *src, int w, int h)

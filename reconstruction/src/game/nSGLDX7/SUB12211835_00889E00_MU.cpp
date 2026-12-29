@@ -31,12 +31,6 @@ public:
 	virtual long __stdcall DrawPrimitiveVB_00889E00(uint32_t type, void *vb, uint32_t start, uint32_t count, uint32_t flags) = 0;
 	virtual long __stdcall DrawIndexedPrimitiveVB_00889E00(uint32_t type, void *vb, uint32_t start, uint32_t count, uint16_t *idx, uint32_t idxCount, uint32_t flags) = 0;
 };
-class IVB7_00889E00 : public Fill<3>
-{
-public:
-	virtual long __stdcall Lock(uint32_t flags, void **data, uint32_t *size) = 0;
-	virtual long __stdcall Unlock() = 0;
-};
 
 class cSurfPtr_00889E00
 {
@@ -117,8 +111,6 @@ public:
 };
 
 class cDrvView_00889E00 { public: void FlushStages_00889E00(); };    // 0x00885DD0
-extern const uint32_t kPrimTable_00889E00[];                // 0x00AC4D74
-uint32_t GDVertexFormatNumElements_00889E00(uint32_t format, uint32_t elementType);   // 0x008D04F0
 uint32_t VertexFormatToFVF_00889E00(uint32_t format);   // 0x008891C0
 
 class cIDevState_00889E00

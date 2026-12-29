@@ -1,15 +1,10 @@
 #include <vector>
 #include <new>
 #include <stdlib.h>
+#include "cRZRect.h"
 #define SLOT_00709200(n) virtual void vfn_0x##n();
 #define SLOT4_00709200(n) SLOT_00709200(n##0) SLOT_00709200(n##4) SLOT_00709200(n##8) SLOT_00709200(n##c)
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-};
 // visits the cells of an area in random order
 class cRandomIterator_00709200
 {

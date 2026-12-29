@@ -1,25 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4AudioEventHandler_00a94130_VT_004EFCC0 {        // vtable 00a94130, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0_004EFCC0(int, int);   // +0x0
-    virtual int slot1_004EFCC0();   // +0x4
-    virtual int slot2_004EFCC0();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-};
-struct cSC4AudioEventHandler_00a94164_VT_004EFCC0 {        // vtable 00a94164, 5 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoEvent_004EFCC0(int);   // +0xc
-    virtual int slot4_004EFCC0(int);   // +0x10
-};
-struct cIGZMessageTarget_AudioEventHandler__VT_004EFCC0 {        // interface of cSC4AudioEventHandler, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0_004EFCC0(int, int);   // +0x0
-    virtual int slot1_004EFCC0();   // +0x4
-    virtual int slot2_004EFCC0();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-};
-// ---- end generated types ----
 //@@block 004EFCC0
 #include <list>
 #include <stddef.h>

@@ -14,7 +14,6 @@ extern char DAT_00abbdc0_007E4300[];
 void __cdecl F0067a660_153_007E4300(G153Vec_007E4300_007E4300 *v, G153A_007E4300_007E4300 *a, int n);
 int __cdecl F0067aaf0_153_007E4300(G153E_007E4300_007E4300 *e, char *s, int z);
 float __cdecl F0067bba0_153_007E4300(G153E_007E4300_007E4300 *e);
-int __cdecl G132R_F9eef04_007E4300();
 void __cdecl F0090cf63_153_007E4300(void *p);
 #pragma code_seg(".text$007E4300")
 void __stdcall DoAtLeast_153_007E4300(G153A_007E4300_007E4300 *a, G153Obj_007E4300_007E4300 *o)

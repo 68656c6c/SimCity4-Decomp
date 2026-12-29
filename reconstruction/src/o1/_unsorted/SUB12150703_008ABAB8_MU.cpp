@@ -17,11 +17,9 @@ struct Zone_008ABAB8 {
 	unsigned char *touch; // +0x28
 };
 struct Exec_008ABAB8;
-typedef int (*RoundFn)(Exec_008ABAB8 *, int, int);
 typedef void (*MoveFn)(Exec_008ABAB8 *, Zone_008ABAB8 *, int, int);
 typedef int (*ProjFn)(Exec_008ABAB8 *, int, int);
 typedef int (*ScaleFn)(char *, int);
-struct FDef_008ABAB8 { int start; unsigned short len; unsigned short range; };
 typedef void (*ProcFn)(Exec_008ABAB8 *, int, int);
 typedef void (*InsFn)(Exec_008ABAB8 *);
 struct Vec_008ABAB8 { unsigned short x, y; };
@@ -64,28 +62,9 @@ void Run_Ins_008ABAB8(Exec_008ABAB8 *, unsigned char *, unsigned char *);  // 8A
 void Run_Ins2_008ABAB8(Exec_008ABAB8 *, unsigned char *, unsigned char *); // 8ABA75
 __declspec(noreturn) void Raise_008ABAB8(Exec_008ABAB8 *, int);                // 8AB4BC
 typedef void (*RunFn)(Exec_008ABAB8 *, unsigned char *, unsigned char *);
-int FixMul14_008ABAB8(int a, unsigned short b);   // 8A1D20
 int FixMul16_008ABAB8(int a, int b);              // 8A1C52
-int FixDiv16_008ABAB8(int a, int b);              // 8A1D6C
 void Move_X_008ABAB8(Exec_008ABAB8 *, Zone_008ABAB8 *, int, int);   // 8AB7C3
-void Move_Y_008ABAB8(Exec_008ABAB8 *, Zone_008ABAB8 *, int, int);   // 8AB7E1
-int Project_008ABAB8(Exec_008ABAB8 *, int, int);           // 8AB800
-int Dual_Project_008ABAB8(Exec_008ABAB8 *, int, int);      // 8AB830
 int Round_None_008ABAB8(Exec_008ABAB8 *, int, int);        // 8AB860
-int Project_Y_008ABAB8(Exec_008ABAB8 *, int, int);         // 8AB865
-void Direct_Move_008ABAB8(Exec_008ABAB8 *, Zone_008ABAB8 *, int, int); // 8AB6E6
-int Round_To_Grid_008ABAB8(Exec_008ABAB8 *, int, int);
-int Round_To_Half_Grid_008ABAB8(Exec_008ABAB8 *, int, int);
-int Round_To_Double_Grid_008ABAB8(Exec_008ABAB8 *, int, int);
-int Round_Down_To_Grid_008ABAB8(Exec_008ABAB8 *, int, int);
-int Round_Up_To_Grid_008ABAB8(Exec_008ABAB8 *, int, int);
-int Round_Super_008ABAB8(Exec_008ABAB8 *, int, int);
-int Round_Super_45_008ABAB8(Exec_008ABAB8 *, int, int);
-void __fastcall Compute_Funcs_008ABAB8(Exec_008ABAB8 *exc);   // 8ABC45
-void __fastcall Compute_Funcs2_008ABAB8(Exec_008ABAB8 *exc);  // 8ABC6F
-int FixMul6_008ABAB8(int, int);                 // 8A1CB8
-int Hypot_8a1e46_008ABAB8(int, int);              // 8A1E46
-void Raise_8ab4bc_008ABAB8(char *, int);          // 8AB4BC
 #pragma code_seg(".text$008ABAB8")
 int d23DecodeEntry_008ABAB8(Zone_008ABAB8 *zones, unsigned char *ip, unsigned char *end, char *X, InsFn cb)
 {

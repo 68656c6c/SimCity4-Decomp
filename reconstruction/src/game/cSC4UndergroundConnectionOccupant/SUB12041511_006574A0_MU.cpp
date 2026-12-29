@@ -121,7 +121,6 @@ bool S_00657590_006574A0::F(Stream_006574A0 *s)
 
 #pragma code_seg()
 struct Pos_0065E510 { float v[4]; };
-struct Str_0065E510 { char c; };
 void __cdecl ReadPos_0065E510(Stream_006574A0 *s, Pos_0065E510 *p);
 void __cdecl ReadBool_0065E510(Stream_006574A0 *s, bool *p);
 struct UOcc_0065E510 {

@@ -2,7 +2,6 @@
 // Gimex codec: expands an 8-bit palette image to a 16-bit surface (names inferred).
 #include <string.h>
 
-struct GRect_0090B49C { int left, top, right, bottom; };
 struct GSurfInfo_0090B49C
 {
 	int format;

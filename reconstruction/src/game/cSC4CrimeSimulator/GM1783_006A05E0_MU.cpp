@@ -39,8 +39,6 @@ public:
 	virtual void Sprintf(const char *format, ...) = 0;
 };
 typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 class cRZString : public cIGZString, public std::string
 {
@@ -83,8 +81,6 @@ protected:
 	uint32_t refCount;
 };
 #include <new>
-void RZSTLFree_006A05E0(void *);
-void *RZSTLAlloc_006A05E0(uint32_t);
 #define VF(t, o) (*(t *)((char *)this + (o)))
 
 struct IS_006A05E0 {

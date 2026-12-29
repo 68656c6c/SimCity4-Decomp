@@ -8,19 +8,12 @@
 
 class cIGZString;
 class cIGZVariant;
-class cIGZSerializable_0097CB63;
-class cIGZOStream_0097CB63;
-class cIGZIStream_0097CB63;
 
 struct cGZPersistResourceKey
 {
 	uint32_t type;
 	uint32_t group;
 	uint32_t instance;
-};
-
-class cIGZPersistDBSegment_0097CB63 : public cIGZUnknown
-{
 };
 
 class cIGZPersistDBRecord_0097CB63 : public cIGZUnknown
@@ -146,12 +139,6 @@ struct tBih_0097CB63          // BITMAPINFOHEADER
 	uint32_t clrImportant;
 };
 
-struct tBmi_0097CB63          // BITMAPINFO with 256 colors
-{
-	tBih_0097CB63 h;
-	uint32_t pal[256];
-};
-
 #pragma pack(push, 2)
 struct tBfh_0097CB63          // BITMAPFILEHEADER
 {
@@ -179,12 +166,6 @@ struct tHdr3_0097CB63
 	uint32_t height;
 };
 
-struct sCodec_0097CB63
-{
-	bool Decode_0097CB63(const unsigned char *src, unsigned int len, unsigned char *dst, unsigned int *outLen);   // 0x00920B55
-	bool Encode_0097CB63(const unsigned char *src, int len, unsigned char *dst, unsigned int *outLen);            // 0x00920C9F
-};
-
 class cGZPersistResourceImpl_0097CB63 : public cIGZUnknown
 {
 public:
@@ -208,14 +189,6 @@ public:
 	cGZPersistResourceKey key;       // +0xC
 };
 
-class cGZCOMFwk_0097CB63
-{
-public:
-	virtual bool v0_0097CB63(); virtual bool v1_0097CB63(); virtual bool v2_0097CB63();
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);
-};
-cGZCOMFwk_0097CB63 *GZCOM();   // 0x0090DDF1
-
 // the converter interface at +0x18 (all slots pure in the original vtable 0x00AD96EC)
 class cIGZImgConv_0097CB63 : public cIGZUnknown
 {
@@ -226,8 +199,6 @@ public:
 	virtual bool Load(cIGZPersistDBSerialRecord_0097CB63 *rec, const tFmt_0097CB63 *fmt) = 0;  // +0x18
 	virtual bool Save(cIGZPersistDBSerialRecord_0097CB63 *rec, uint32_t type) = 0;    // +0x1C
 };
-
-bool __cdecl Fn931CF0_0097CB63(tBuf_0097CB63 *buf, uint32_t a);   // 0x00931CF0
 
 class cGZImageConv2_0097CB63 : public cGZPersistResourceImpl_0097CB63, public cIGZImgConv_0097CB63
 {

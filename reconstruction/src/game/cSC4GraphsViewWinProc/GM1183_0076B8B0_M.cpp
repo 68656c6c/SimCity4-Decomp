@@ -1,12 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4GraphsViewWinProc_VT {        // vtable 00ab4fe0, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int DoWinProcMessage(int, int);   // +0xc
-    virtual int DoWinMsg(int, int, int, int, int);   // +0x10
-};
-// ---- end generated types ----
 //@@block 0076B8B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

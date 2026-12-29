@@ -11,25 +11,6 @@ template <> struct Fill<0> {};
 #define IFACE_0087856A(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
 #define FLD_0087856A(T, off) (*(T *)((char *)this + (off)))
 
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs->Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection *cs;
-};
-
 struct IComBase_0087856A
 {
 	virtual long __stdcall QI(const void *, void **) = 0;
@@ -47,12 +28,8 @@ CIFACE_0087856A(DSSetCurPos, 13, long, (uint32_t));
 CIFACE_0087856A(DSSetVol, 15, long, (long));
 CIFACE_0087856A(DSSetPan, 16, long, (long));
 CIFACE_0087856A(DSSetFreq, 17, long, (uint32_t));
-extern "C" double __cdecl sqrt(double);
-int SndVolToDb_0087856A(int v);   // 0x00875FFF
 IFACE_0087856A(S18b, 18, bool, ());
 IFACE_0087856A(S28i, 28, int, ());
-
-extern uint32_t gSndB11DD8_0087856A;   // 0x00B11DD8
 
 IFACE_0087856A(S4v, 4, void, ());
 IFACE_0087856A(S37d, 37, void, (int));
@@ -60,43 +37,7 @@ IFACE_0087856A(S6r, 6, uint32_t, ());
 IFACE_0087856A(S7r, 7, uint32_t, ());
 IFACE_0087856A(S35v, 35, void, (uint32_t, uint32_t, uint32_t));
 
-struct sZero44_0087856A
-{
-	uint32_t a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16;
-	sZero44_0087856A();
-};
-
-struct sRC_0087856A { uint32_t n; };
-struct sWaveFmt_0087856A { uint16_t tag, channels; uint32_t rate, avgBytes; uint16_t align, bits; uint16_t cb; };
 IFACE_0087856A(S16b, 16, bool, ());
-class cRZTimer_0087856A
-{
-public:
-	cRZTimer_0087856A(int mode);
-	~cRZTimer_0087856A();
-	void Restart_0087856A();
-	uint32_t GetElapsedTime_0087856A();
-private:
-	uint32_t data[6];
-};
-class cSpinTimer : public cRZTimer_0087856A
-{
-public:
-	cSpinTimer(int mode);   // 0x0088FEDF
-	~cSpinTimer();          // 0x00A6D837
-	void Start();           // 0x0089058F
-};
-class cRZThread_0087856A
-{
-public:
-	static void SleepCurrentThread_0087856A(uint32_t microseconds);
-};
-template <class T> struct cRefHand2_0087856A
-{
-	cRefHand2_0087856A &Assign(T *q);   // 0x0094909A
-	T *p;
-};
-struct cISrcV_0087856A : cIGZUnknown {};
 
 IFACE_0087856A(S23b, 23, bool, ());
 IFACE_0087856A(S21i, 21, void, (int));
@@ -106,18 +47,6 @@ IFACE_0087856A(S45b, 45, bool, ());
 IFACE_0087856A(S7v, 7, bool, ());
 IFACE_0087856A(S8v, 8, void, ());
 IFACE_0087856A(S42v, 42, void, ());
-
-struct SV_0087856A
-{
-	int M6118_0087856A();
-	void UpdateState_0087856A();   // 0x008760C3
-	bool M630C_0087856A(int a, int b, int c, bool flag);
-	long M64B6_0087856A();
-};
-struct SVB_0087856A
-{
-	bool M6424_0087856A(cISrcV_0087856A *a, int mode);
-};
 
 IFACE_0087856A(S4p, 4, void *, ());
 IFACE_0087856A(S47b, 47, bool, ());
@@ -129,30 +58,12 @@ CIFACE_0087856A(DSSetFormat2, 14, long, (void *));
 CIFACE_0087856A(DSPlay, 12, long, (uint32_t, uint32_t, uint32_t));
 CIFACE_0087856A(DSStop, 18, long, ());
 extern void *gSndDS_0087856A;   // 0x00B54088
-extern "C" double __cdecl sqrt(double);
 
 struct sDSDesc_0087856A
 {
 	uint32_t size, flags, bytes, reserved;
 	void *fmt;
 	uint32_t guid[4];
-};
-struct sBufState_0087856A
-{
-	uint32_t pad[0xC];
-	uint32_t f30, f34;
-};
-
-struct SV3b_0087856A
-{
-	void UpdateState_0087856A();   // 0x008760C3
-	bool M6603_0087856A(void *src);
-	bool M66D8_0087856A(sDSDesc_0087856A *d);
-	bool M6894_0087856A(int v);
-	bool M6A11_0087856A(void **out);
-	bool M6A7B_0087856A();
-	bool M6B22_0087856A();
-	bool M6BB1_0087856A(bool f, int vol);
 };
 
 extern void __cdecl SndCheck_0087856A(long hr);   // 0x00949ADE

@@ -4,7 +4,6 @@
 // A window-surface object (names inferred): base 0x4C bytes (ctor 0x8272E0), a second
 // base at +0x4C (vtable 0xADB388) carrying the "initialised" flag at +0x50.
 typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 #define VF(t, o) (*(volatile t *)((char *)this + (o)))
 
@@ -13,11 +12,6 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 #define SLOT(NAME, N, R, ARGS) struct NAME : Fill<N> { virtual R s ARGS = 0; };
 
-struct cIGZCOM;
-cIGZCOM *GZCOM();   // 0x0090DDF1
-struct cColorTbl;
-cColorTbl *GetColorTable();   // 0x00913C1A
-void *newSvc(unsigned int);   // 0x005E55E0
 void RZFree(void *);   // 0x005E5620
 
 SLOT(CT_Rel, 1, void, ())
@@ -39,8 +33,6 @@ SLOT(Rel2, 2, void, ())
 SLOT(Main_s45, 45, void, ())
 
 struct cSvcPtrW { void *p; cSvcPtrW(); ~cSvcPtrW(); };   // 0x00449720 / 0x004495C0
-struct cRefHandR { void Assign(void *);   // 0x005447B0
-};
 
 struct Obj
 {
@@ -67,11 +59,5 @@ Obj *Obj::f991E00(uint32_t flags)
 		RZFree(this);
 	return this;
 }
-
-// this = sub-object at +0x4C of the window object
-struct Sub
-{
-	bool f991EC0(int w, int h, int u, int x, int y);
-};
 
 #pragma code_seg()

@@ -2,8 +2,8 @@
 // zot on them or takes it away (class not known; names of slots and helpers inferred).
 #include <list>
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
-struct cRZRect { int left, top, right, bottom; };
 struct cS3DVector3
 {
 	float x, y, z;

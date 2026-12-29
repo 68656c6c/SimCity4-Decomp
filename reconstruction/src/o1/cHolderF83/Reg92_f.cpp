@@ -2,7 +2,6 @@
 // Raw-vtable objects 0xAD1708 / 0xAD1638 (0x929C2B-0x929C58, 0x92A514-0x92A71D).
 #include "gzcom.h"
 
-struct Base4F83 { void Ctor(); void Dtor(); };   // 0x009134D6, 0x009133AB
 void __cdecl RZFree913409(void *p);               // 0x00913409
 void __cdecl RZFreeF83(void *p);                  // 0x005E5620
 
@@ -24,9 +23,6 @@ cPairF83 *cPairF83::Del(unsigned f)
 	return this;
 }
 
-struct ListF83 { void Dtor(); };            // 0x00419140
-struct AssignF83 { void Assign(void *p); }; // 0x004F20C0
-struct cNode2F83 { cNode2F83 *Ctor(); };    // 0x0092A5B0
 struct cHolderF83
 {
 	void *vt;

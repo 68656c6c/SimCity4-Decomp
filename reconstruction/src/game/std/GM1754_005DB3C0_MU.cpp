@@ -2,7 +2,6 @@
 #include <stddef.h>
 #include <new>
 typedef unsigned int u32_005DB3C0;
-struct G6DCO_6DC_005DB3C0 { virtual void a0_005DB3C0(); virtual void AddRef(); };
 struct G6DCSa_6DC_005DB3C0 { virtual void s0_005DB3C0(); virtual void s1(); virtual void s2(); virtual void s3_005DB3C0(); virtual void s4_005DB3C0();
     virtual int Create(u32_005DB3C0 clsid, u32_005DB3C0 iid, void *out); };
 struct G6DCSb_6DC_005DB3C0 { virtual void s0_005DB3C0(); virtual void s1(); virtual void s2(); virtual void *Alloc(int n); virtual void Free(void *p); };

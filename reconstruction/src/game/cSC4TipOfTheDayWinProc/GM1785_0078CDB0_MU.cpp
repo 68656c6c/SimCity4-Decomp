@@ -1,12 +1,6 @@
 #include <vector>
 #define D(n) virtual void d##n();
 struct K78_Rect_0078CDB0 { int a, b, c, d; };
-struct K78_Wb_0078CDB0 { D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13)
-    virtual void M38(void *p);                 // +0x38
-};
-struct K78_Wa_0078CDB0 { D(0) D(1) D(2)
-    virtual K78_Wb_0078CDB0 *M0C();                     // +0x0c
-};
 struct K78_Wc_0078CDB0 {
     D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
     D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28) D(29) D(30) D(31) D(32) D(33) D(34) D(35) D(36) D(37) D(38) D(39)

@@ -1,4 +1,5 @@
-struct cRZRect { int left, top, right, bottom; };
+#include "cRZRect.h"
+
 class cISC4WinTertiaryMenuFrame_0079AE90 { public: virtual void vfn_0x00_0079AE90(); };
 class cGZWin {
 public:

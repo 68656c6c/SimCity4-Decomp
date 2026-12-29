@@ -8,7 +8,6 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
 struct RbNode { uint32_t color; RbNode *parent; RbNode *left; RbNode *right; uint32_t key; uint32_t val; };
-void *__cdecl F99RbInc(void *);   // 0x0040D4C0
 struct SetIt { RbNode *n; SetIt(RbNode *x) : n(x) {} SetIt(const SetIt &o) : n(o.n) {} };
 struct cMapRec
 {

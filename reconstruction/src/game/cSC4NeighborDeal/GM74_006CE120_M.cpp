@@ -1,4 +1,3 @@
-struct G74A_Dummy_006CE120 { virtual void vfn_0x0(); };
 struct G74A_Date_006CE120 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();

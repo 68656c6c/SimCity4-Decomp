@@ -1,6 +1,5 @@
 //@@block 0046D5E0
 struct G321I { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
-struct G321V { virtual void a(); };
 struct G321VB : virtual G321I { virtual void x0(); };
 extern void __cdecl G321Free(void *);
 struct G321SB { void *buf; ~G321SB() { if (buf) G321Free(buf); } };

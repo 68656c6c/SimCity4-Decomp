@@ -1,49 +1,4 @@
 //@@block 0057BAF0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4DisasterManagerFire_00a9e4dc_VT {        // vtable 00a9e4dc, 12 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int AsISC4DisasterManager();   // +0xc
-    virtual int IgniteOccupant(int);   // +0x10
-    virtual int IgniteCell(int, int, int, int, int);   // +0x14
-    virtual int ExtinguishCell(int, int, int);   // +0x18
-    virtual int QuickBurnCell(int, int);   // +0x1c
-    virtual int IgniteCellRadius(int, int, int, int);   // +0x20
-    virtual int SetCause(int);   // +0x24
-    virtual int GetCause();   // +0x28
-    virtual int GetFireInstance();   // +0x2c
-};
-struct cSC4DisasterManagerFire_00a9e51c_VT {        // vtable 00a9e51c, 12 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetID();   // +0x14
-    virtual int AttemptDisasterStart(int, int);   // +0x18
-    virtual int GetProjectionMatrixEntries();   // +0x1c
-    virtual int AddInstanceToList(int);   // +0x20
-    virtual int RemoveInstanceFromList(int);   // +0x24
-    virtual int GetActiveInstanceCount();   // +0x28
-    virtual int GetInstances();   // +0x2c
-};
-struct cISC4DisasterManagerFire_VT {        // interface of cSC4DisasterManagerFire, 12 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int AsISC4DisasterManager();   // +0xc
-    virtual int IgniteOccupant(int);   // +0x10
-    virtual int IgniteCell(int, int, int, int, int);   // +0x14
-    virtual int ExtinguishCell(int, int, int);   // +0x18
-    virtual int QuickBurnCell(int, int);   // +0x1c
-    virtual int IgniteCellRadius(int, int, int, int);   // +0x20
-    virtual int SetCause(int);   // +0x24
-    virtual int GetCause();   // +0x28
-    virtual int GetFireInstance();   // +0x2c
-};
-// ---- end generated types ----
-struct Sub { virtual void s0(); virtual void s1(); virtual void Rel2(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); };
 struct Sub2 { virtual void s0(); virtual void s1(); virtual void Rel2(); virtual void Do3(); };
 struct W { virtual void v0(); virtual void Done(); int f4; Sub2 sub; W *Ctor_0057ad90(); };
 struct Q { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual Sub2 *Get(); };

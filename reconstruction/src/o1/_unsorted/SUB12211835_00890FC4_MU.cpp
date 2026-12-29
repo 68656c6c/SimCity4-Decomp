@@ -131,10 +131,7 @@ public:
 	virtual void SetPluginDirectoryName_00890FC4(const cIGZString &) = 0;
 };
 
-bool __cdecl RZIsValidDirectory_00890FC4(const cRZString &path);   // 0x0091B6CA
-
 class cGZFileSystem_00890FC4;
-bool __cdecl RZMakeFullPath_00890FC4(cRZString *out, const cRZString *path, const char *base);   // 0x00919738
 
 class cRZIniFile_00890FC4
 {
@@ -150,10 +147,6 @@ public:
 private:
 	char data[0x3c - 4];
 };
-void RZGetAppPath_00890FC4(char *buf, uint32_t size);   // 0x00912513
-void RZSplitFileName_00890FC4(const char *path, char *drive, char *dir, char *name, char *ext);   // 0x00917BCB
-bool RZIsPathSeparator_00890FC4(char c);   // 0x005F8FE0
-extern const char *gDefaultPlugName_00890FC4;   // 0x00B13430
 
 
 

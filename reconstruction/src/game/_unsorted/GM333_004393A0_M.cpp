@@ -1,5 +1,4 @@
 struct U_004393A0 { virtual void v0(); virtual void v1(); virtual void Rel(); };
-struct V_004393A0 : U_004393A0 { virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); };
 struct X_004393A0 { U_004393A0 *p; unsigned F(); };
 struct Y_004393A0 { virtual char S0(unsigned, unsigned); };
 template <int N> struct Idx_004393A0 {};

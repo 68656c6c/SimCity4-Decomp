@@ -27,12 +27,7 @@ struct InputStream {
 	unsigned char f238;
 };
 void tsi_Assert(tsiMemObject *t, int err);
-void *tsi_AllocMem(tsiMemObject *t, size_t size);
 int PRIVATE_Refill(InputStream *in);
-long ReadInt32(InputStream *in);
-short ReadInt16(InputStream *in);
-long Tell_InputStream(InputStream *in);
-void Seek_InputStream(InputStream *in, long offset);
 
 __forceinline int RUB(InputStream *in)
 {
@@ -50,11 +45,8 @@ __forceinline int RUB(InputStream *in)
 	return v;
 }
 #define ReadUnsignedByteMacro(in, dst) dst = RUB(in)
-void tsi_EmergencyShutDown(tsiMemObject *t);   // 0x0089A632
-long Size_InputStream(InputStream *in);   // 0x0089AB40
 struct T1Rec { char pad_0xad[0x214]; long f214; short f218; short f21a; };
 struct sfntClass;
-typedef void (*GlyphProcA)(void *a);
 struct sfntClass {
 	void *f00;                      // +0
 	void *f04;                      // +4  glyph callback
@@ -92,15 +84,6 @@ struct sfntClass {
 	long numGlyphs;                 // +0xD0
 	long fd4;                       // +0xD4
 };
-void sfnt_InitDefaults(sfntClass *t);   // 0x0089C808 (register argument in the original)
-int sfnt_ReadTables(sfntClass *t, InputStream *in, long arg);   // 0x0089CF9E
-T1Rec *New_T1Font(tsiMemObject *mem, InputStream *in, long size);   // 0x008A1834
-void *sfnt_T1Name(sfntClass *t);   // 0x0089C1FF
-void *New_T1Cache(tsiMemObject *mem, void *p);   // 0x008A3343
-long sfnt_CountGlyphs(sfntClass *t);   // 0x0089C567
-void T1GlyphProc(void *);   // 0x008A1267
-void sfntGlyphProcA(void *);   // 0x0089C848
-void sfntGlyphProcB(void *);   // 0x0089C859
 
 void sfnt_LoadCmap(sfntClass *t);   // 0x0089D56A
 

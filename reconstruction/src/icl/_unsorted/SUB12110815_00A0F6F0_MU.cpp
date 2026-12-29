@@ -1,5 +1,4 @@
 // flags: icl
-int lib_A1D560_00A0F6F0(int, int, int);
 #pragma code_seg(".text$00A0F6F0")
 int lib_A0F6F0_00A0F6F0(unsigned char *p, int n)
 {

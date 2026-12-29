@@ -1,12 +1,7 @@
 #include <math.h>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-};
 // A struct of its own: the binary reads value again in every arm after the test, and converts the size argument
 // once to double for both of its uses.
 struct cDemandValue_007A9500

@@ -214,17 +214,6 @@ public:
 };
 extern cISC4RendererI *gRenderer;     // 0x00B43DD0
 
-class cISC4TerrainI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
-	virtual float CellSize() = 0;                           // +0x18
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0;
-	virtual float GetAltitude(float x, float z) = 0;        // +0x34
-};
-extern cISC4TerrainI *gTerrain;       // 0x00B43CF4
-
 class cISC4OrdinanceI : public cIGZUnknown
 {
 public:
@@ -245,7 +234,6 @@ public:
 };
 extern cISC4OrdinanceSimI *gOrdinanceSim;   // 0x00B43D90
 
-class cIGZSetter3 { };
 class cISC4Location : public cIGZUnknown
 {
 public:

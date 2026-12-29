@@ -75,42 +75,6 @@ protected:
 class cIDC1CF595_00947F58;
 
 
-class cIService913C9E_00947F58 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Unused25() = 0;
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual void Unused28() = 0;
-	virtual void Unused29() = 0;
-	virtual bool AddTarget_00947F58(cIGZUnknown *target, uint32_t priority) = 0;   // +0x78
-	virtual bool RemoveTarget_00947F58(cIGZUnknown *target) = 0;                   // +0x7C
-};
-
-cIService913C9E_00947F58 *GetService913C9E_00947F58();  // 0x00913C9E (the cached 0x23CECBA0 service)
-
 template <class T> class cRZAutoRefCountW3_00947F58
 {
 public:
@@ -228,8 +192,6 @@ struct cBDDA72DDCellData_00947F58
 	std::list<cBDDA72DDPos_00947F58> linked;   // +0x64
 };
 
-extern int32_t gBDDA72DDChanceTable_00947F58[21];   // 0x00B16F30
-
 // the data record (constructor 0x0094585F, 0x4048 bytes)
 class cIGZFile;
 
@@ -342,116 +304,10 @@ struct cBDDA72DDTriple_00947F58
 	int32_t a, b, c;
 };
 
-class cIGZPersistDBRecord_00947F58;
-
-class cIGZPersistDBSerialRecord_00947F58 : public cIGZUnknown
-{
-};
-
 class cIGZFile : public cIGZUnknown
 {
 public:
 	virtual bool Open() = 0;
-};
-
-class cIGZDBSerialRecordAsIGZFile_00947F58 : public cIGZUnknown
-{
-public:
-	virtual bool SetDBSerialRecord_00947F58(cIGZPersistDBSerialRecord_00947F58 *record) = 0;
-	virtual cIGZPersistDBSerialRecord_00947F58 *GetDBSerialRecord_00947F58() = 0;
-	virtual cIGZFile *AsIGZFile_00947F58() = 0;
-};
-
-class cGZDBSerialRecordAsIGZFile_00947F58 : public cIGZDBSerialRecordAsIGZFile_00947F58, public cIGZFile
-{
-public:
-	cGZDBSerialRecordAsIGZFile_00947F58(cIGZPersistDBSerialRecord_00947F58 *record);   // 0x0096EC7C
-	~cGZDBSerialRecordAsIGZFile_00947F58();                                    // 0x0096E93A
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool SetDBSerialRecord_00947F58(cIGZPersistDBSerialRecord_00947F58 *record);
-	virtual cIGZPersistDBSerialRecord_00947F58 *GetDBSerialRecord_00947F58();
-	virtual cIGZFile *AsIGZFile_00947F58();
-	virtual bool Open();                                             // 0x0096DCBC
-protected:
-	uint32_t refCount;
-	cIGZPersistDBSerialRecord_00947F58 *record;
-};
-
-class cIGZPersistDBRecord_00947F58 : public cIGZUnknown
-{
-};
-
-class cIGZPersistDBSegment_00947F58 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual bool OpenRecord_00947F58(const cBDDA72DDTriple_00947F58 &key, cIGZPersistDBRecord_00947F58 **record, uint32_t mode) = 0;   // +0x54
-};
-
-class cIGZPersistResourceManager_00947F58 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Unused25() = 0;
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual void Unused28() = 0;
-	virtual void Unused29() = 0;
-	virtual void Unused30() = 0;
-	virtual void Unused31() = 0;
-	virtual bool FindDBSegment_00947F58(const cBDDA72DDTriple_00947F58 &key, cIGZPersistDBSegment_00947F58 **segment) = 0;   // +0x80
-};
-
-// the resource manager service pointer (constructor 0x004496C0, destructor 0x004495C0)
-class cResManPtrW3_00947F58
-{
-public:
-	cResManPtrW3_00947F58();
-	~cResManPtrW3_00947F58();
-	cIGZPersistResourceManager_00947F58 *operator->() const { return p; }
-	operator cIGZPersistResourceManager_00947F58 *() const { return p; }
-private:
-	cIGZPersistResourceManager_00947F58 *p;
 };
 
 class cIDC1CF595_00947F58 : public cIGZUnknown

@@ -1,8 +1,4 @@
 //@@block 007B5300
-struct R309 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); };
-struct B309 { void Base(); };
-void __cdecl Free_0090CF63(void*);
-void __cdecl Del_005E5620(void*);
 extern char PTR_00ab9630;
 extern char PTR_00ab9618;
 int __cdecl F1241_005e5620(int);

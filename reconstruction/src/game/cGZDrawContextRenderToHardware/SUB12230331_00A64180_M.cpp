@@ -1,7 +1,5 @@
 #include <stddef.h>
-struct cRZRect {
-    int left, top, right, bottom;
-};
+#include "cRZRect.h"
 struct cGZDrawContextRenderToHardware {
     char pad_0x00[0x40];
     cRZRect tile;

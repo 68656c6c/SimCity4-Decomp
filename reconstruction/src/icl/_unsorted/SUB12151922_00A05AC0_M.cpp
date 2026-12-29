@@ -5,18 +5,6 @@
 #include <string.h>
 #include <windows.h>
 #define GMAKEID(a,b,c,d) (((int)(a)<<24)|((int)(b)<<16)|((int)(c)<<8)|(int)(d))
-typedef struct { unsigned char b, g, r, a; } ARGB;
-typedef struct {
-	int signature, size, version, framenum, width, height, bpp, originalbpp, startcolour, numcolours;
-	ARGB colourtbl[256];
-	int subtype, packed, quality, framesize, alphabits, redbits, greenbits, bluebits;
-	int centerx, centery, defaultx, defaulty, numhotspots;
-	char framename[512];
-	char comment[1024];
-	int hotspottbl[1024][2];
-	float dpi, fps;
-	int reserved[3];
-} GINFO;
 typedef struct {
 	int signature, size, version;
 	unsigned int canimport : 1, canexport : 1, importpacked : 2, exportpacked : 2, import8 : 1, export8 : 1,
@@ -31,7 +19,6 @@ typedef struct {
 	unsigned int maxalphabits : 8, maxredbits : 8, maxgreenbits : 8, maxbluebits : 8;
 	unsigned int maxwidth, maxheight, alignwidth, alignheight, pad2[4];
 } GABOUT;
-typedef struct { int signature, size, frames, framenum; void *gstream; void *gref; } GINSTANCE;
 static __inline unsigned int ggetm(const void *src, int bytes)
 {
 	if (bytes == 1)
@@ -46,25 +33,12 @@ static __inline unsigned int ggetm(const void *src, int bytes)
 }
 extern "C" {
 void *__stdcall gen1_Alloc_90CD3D(int n);
-unsigned char __stdcall gen1_Free_90CD4A(void *p);
-void __stdcall gen1_Close_90CD59(void *h);
-int __stdcall gen1_Rd_90CD65(void *h, void *buf, int n);
-int __stdcall gen1_Wr_90CD8C(void *h, void *buf, int n);
-int __stdcall gen1_Seek_90CDB3(void *h, int lo, int hi);
-int __stdcall gen1_Len_90CDCC(void *h);
-void *__stdcall gen1_Open_90CE9E(const char *name);
-void gen1_Unlink_9F3507(const char *name);
-GINFO *gen1_BmpInfo_A0CE00(GINSTANCE *gx, int frame);
-int gen1_BmpOpen_A0CD90(GINSTANCE *gx, void *h, const char *name, int flag);
-int __stdcall gen1_BmpRead_A0D4F0(GINSTANCE *gx, GINFO *gi, void *dst, int rb);
 }
 extern int gen1_jp2state;      // 0xBAE260
 extern char *gen1_jp2enc;      // 0xB1AF98
 extern char *gen1_jp2dec;      // 0xB1AF94
 extern char gen1_jp2encbuf[];  // 0xBADE60
 extern char gen1_jp2decbuf[];  // 0xBAE060
-extern int gen1_quiet;         // 0xB18EC8
-extern FILE gen1_stdio[];      // 0xB18EB8
 #pragma code_seg(".text$00A05AC0")
 GABOUT *__stdcall gen1_A05AC0(void)
 {

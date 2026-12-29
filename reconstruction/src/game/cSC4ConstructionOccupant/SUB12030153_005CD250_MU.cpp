@@ -1,8 +1,6 @@
 #include <list>
 #include <vector>
 
-class cIGZPersistDBSerialRecord_005CD250;
-class cISC4DBSerialized_005CD250 { public: virtual void Dummy(); };
 class cIGZOStream_005CD250 {
 public:
     virtual bool QueryInterface(unsigned long, void**);

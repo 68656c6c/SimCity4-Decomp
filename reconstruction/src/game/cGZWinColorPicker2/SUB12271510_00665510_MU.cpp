@@ -1,17 +1,10 @@
 #include <math.h>
 #include "gzcom.h"
+#include "cRZRect.h"
 #pragma intrinsic(sqrt)
 #define SLOT_00665510(n) virtual void vfn_##n() = 0;
 #define SLOT4_00665510(n) SLOT_00665510(n##0) SLOT_00665510(n##4) SLOT_00665510(n##8) SLOT_00665510(n##c)
 template <class T> inline const T &Max(const T &a, const T &b) { return a < b ? b : a; }
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-};
 struct cColorARGB_00665510 { float a, r, g, b; };
 class cIGZBuffer : public cIGZUnknown                 // slot names are guesses
 {

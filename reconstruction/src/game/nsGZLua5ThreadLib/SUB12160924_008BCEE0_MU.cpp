@@ -11,84 +11,10 @@ struct lua_State_008BCEE0 { char pad0[0x10]; sLuaGlobal_008BCEE0 *l_G; char pad1
 struct sLuaGlobal_008BCEE0 { char pad[0x50]; lua_State_008BCEE0 *mainthread; };
 typedef int (*lua_CFunction)(lua_State_008BCEE0 *L);
 extern "C" {
-int lua_gettop_008BCEE0(lua_State_008BCEE0 *L);
-void lua_settop_008BCEE0(lua_State_008BCEE0 *L, int idx);
-void lua_pushvalue_008BCEE0(lua_State_008BCEE0 *L, int idx);
-void lua_remove_008BCEE0(lua_State_008BCEE0 *L, int idx);
-void lua_insert_008BCEE0(lua_State_008BCEE0 *L, int idx);
-void lua_replace_008BCEE0(lua_State_008BCEE0 *L, int idx);
-int lua_checkstack_008BCEE0(lua_State_008BCEE0 *L, int sz);
-void lua_xmove_008BCEE0(lua_State_008BCEE0 *from, lua_State_008BCEE0 *to, int n);
-int lua_type_008BCEE0(lua_State_008BCEE0 *L, int idx);
-const char *lua_typename_008BCEE0(lua_State_008BCEE0 *L, int tp);
-int lua_isnumber_008BCEE0(lua_State_008BCEE0 *L, int idx);
-int lua_isstring_008BCEE0(lua_State_008BCEE0 *L, int idx);
-int lua_iscfunction_008BCEE0(lua_State_008BCEE0 *L, int idx);
-int lua_isuserdata_008BCEE0(lua_State_008BCEE0 *L, int idx);
-int lua_equal_008BCEE0(lua_State_008BCEE0 *L, int a, int b);
-int lua_rawequal_008BCEE0(lua_State_008BCEE0 *L, int a, int b);
-int lua_lessthan_008BCEE0(lua_State_008BCEE0 *L, int a, int b);
-double lua_tonumber_008BCEE0(lua_State_008BCEE0 *L, int idx);
-int lua_toboolean_008BCEE0(lua_State_008BCEE0 *L, int idx);
-const char *lua_tostring_008BCEE0(lua_State_008BCEE0 *L, int idx);
-size_t lua_strlen_008BCEE0(lua_State_008BCEE0 *L, int idx);
-lua_CFunction lua_tocfunction_008BCEE0(lua_State_008BCEE0 *L, int idx);
-void *lua_touserdata_008BCEE0(lua_State_008BCEE0 *L, int idx);
-lua_State_008BCEE0 *lua_tothread_008BCEE0(lua_State_008BCEE0 *L, int idx);
 void lua_pushnil_008BCEE0(lua_State_008BCEE0 *L);
-void lua_pushnumber_008BCEE0(lua_State_008BCEE0 *L, double n);
-void lua_pushlstring_008BCEE0(lua_State_008BCEE0 *L, const char *s, size_t l);
-void lua_pushstring_008BCEE0(lua_State_008BCEE0 *L, const char *s);
-void lua_pushcclosure_008BCEE0(lua_State_008BCEE0 *L, lua_CFunction fn, int n);
-void lua_pushboolean_008BCEE0(lua_State_008BCEE0 *L, int b);
 void lua_pushlightuserdata_008BCEE0(lua_State_008BCEE0 *L, void *p);
-void lua_gettable_008BCEE0(lua_State_008BCEE0 *L, int idx);
-void lua_rawget_008BCEE0(lua_State_008BCEE0 *L, int idx);
-void lua_rawgeti_008BCEE0(lua_State_008BCEE0 *L, int idx, int n);
-void lua_newtable_008BCEE0(lua_State_008BCEE0 *L);
-int lua_getmetatable_008BCEE0(lua_State_008BCEE0 *L, int objindex);
-void lua_getfenv_008BCEE0(lua_State_008BCEE0 *L, int idx);
-void lua_settable_008BCEE0(lua_State_008BCEE0 *L, int idx);
 void lua_rawset_008BCEE0(lua_State_008BCEE0 *L, int idx);
-void lua_rawseti_008BCEE0(lua_State_008BCEE0 *L, int idx, int n);
-int lua_setmetatable_008BCEE0(lua_State_008BCEE0 *L, int objindex);
-int lua_setfenv_008BCEE0(lua_State_008BCEE0 *L, int idx);
-void lua_call_008BCEE0(lua_State_008BCEE0 *L, int nargs, int nresults);
-int lua_dofile_008BCEE0(lua_State_008BCEE0 *L, const char *filename);
-int lua_dostring_008BCEE0(lua_State_008BCEE0 *L, const char *str);
-int lua_dobuffer_008BCEE0(lua_State_008BCEE0 *L, const char *buff, size_t sz, const char *name);
-int lua_load_008BCEE0(lua_State_008BCEE0 *L, void *reader, void *data, const char *chunkname);
-int lua_error_008BCEE0(lua_State_008BCEE0 *L);
-int lua_next_008BCEE0(lua_State_008BCEE0 *L, int idx);
-void lua_concat_008BCEE0(lua_State_008BCEE0 *L, int n);
-void *lua_newuserdata_008BCEE0(lua_State_008BCEE0 *L, size_t sz);
-int lua_yield_008BCEE0(lua_State_008BCEE0 *L, int nresults);
-int lua_getgccount_008BCEE0(lua_State_008BCEE0 *L);
-int lua_getgcthreshold_008BCEE0(lua_State_008BCEE0 *L);
-void lua_setgcthreshold_008BCEE0(lua_State_008BCEE0 *L, int newthreshold);
-int luaL_ref_008BCEE0(lua_State_008BCEE0 *L, int t);
-void luaL_unref_008BCEE0(lua_State_008BCEE0 *L, int t, int ref);
 }
-
-int FPUGetPrecision_008BCEE0();       // 0x00892A0A
-void FPUSetPrecision_008BCEE0(int p); // 0x008929E0
-
-// scoped switch of the x87 precision control (name inferred)
-struct cFPUGuard_008BCEE0
-{
-	cFPUGuard_008BCEE0() : prev(FPUGetPrecision_008BCEE0()), changed(prev == 0)
-	{
-		if (changed)
-			FPUSetPrecision_008BCEE0(1);
-	}
-	~cFPUGuard_008BCEE0()
-	{
-		if (changed)
-			FPUSetPrecision_008BCEE0(prev);
-	}
-	int prev;
-	bool changed;
-};
 
 class cSCLua_008BCEE0;
 typedef void (*LuaErrFn)(cSCLua_008BCEE0 *self, int status, const char *msg);
@@ -105,11 +31,6 @@ public:
 	virtual void H13_008BCEE0();
 	virtual LuaErrFn GetErrorHandler_008BCEE0();   // slot 14
 };
-extern "C" {
-int lua_pcall_008BCEE0(lua_State_008BCEE0 *L, int nargs, int nresults, int errfunc);
-int luaL_loadfile_008BCEE0(lua_State_008BCEE0 *L, const char *filename);
-int luaL_loadbuffer_008BCEE0(lua_State_008BCEE0 *L, const char *buff, size_t sz, const char *name);
-}
 
 class cSCLua_008BCEE0
 {
@@ -222,15 +143,6 @@ public:
 	cRZAutoRefCount<cLuaHost_008BCEE0> obj;
 	int aux;
 };
-
-extern "C" {
-const char *lua_pushfstring_008BCEE0(lua_State_008BCEE0 *L, const char *fmt, ...);
-int lua_getstack_008BCEE0(lua_State_008BCEE0 *L, int level, void *ar);
-int luaL_typerror_008BCEE0(lua_State_008BCEE0 *L, int narg, const char *tname);
-int luaL_error_008BCEE0(lua_State_008BCEE0 *L, const char *fmt, ...);
-lua_State_008BCEE0 *lua_newthread_008BCEE0(lua_State_008BCEE0 *L);
-int lua_resume_008BCEE0(lua_State_008BCEE0 *L, int narg);
-}
 
 struct sLuaThread_008BCEE0
 {

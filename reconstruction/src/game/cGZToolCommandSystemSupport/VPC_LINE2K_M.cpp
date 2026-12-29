@@ -511,9 +511,7 @@ void V_00602CC0::m()
     }
 }
 #pragma code_seg()
-struct V_006104D0 { int m(int a0); };
 #pragma code_seg()
-struct V_00610500 { int m(int a0); };
 #pragma code_seg()
 struct V_00610590 { int m(); };
 #pragma code_seg(".text$00610590")

@@ -97,7 +97,6 @@ struct VF { virtual float s0(); virtual float s1(); virtual float s2(); virtual 
 struct AmNode { AmNode *next; AmNode *prev; void *val; };
 // std::map node: left,parent,right at +0,+4,+8 (header), color +0xc, key +0x10, val +0x14
 struct AmMapNode { AmMapNode *left; AmMapNode *parent; AmMapNode *right; int color; int key; void *val; };
-struct AmMapIt { AmMapNode *n; };
 // Automaton object: vptr0 at +0, secondary vptr at +4 (calls through piVar[1])
 struct AmHN { AmHN *next; unsigned key; int val; };      // hash map node
 struct AmHIt { AmHN *n; int x; };
@@ -165,10 +164,6 @@ struct cSC4AutomataManager {
 };
 
 extern void **DAT_00b43cec;
-extern void *AmAlloc(unsigned n);
-extern void AmFree(void *p);
-extern void AmFmt(void *s, const char *fmt, unsigned a);   // 0090F574
-struct AmStr { virtual void v0(); char *b, *e, *c; int pad; };
 #pragma code_seg(".text$0050CCA0")
 cSC4AutomataManager *cSC4AutomataManager::GetAutomataManagerForGroup(unsigned group)
 {

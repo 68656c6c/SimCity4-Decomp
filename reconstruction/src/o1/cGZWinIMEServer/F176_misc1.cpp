@@ -1,13 +1,6 @@
 // flags: o1
 // Small framework methods near 0x994A40 / 0x995F92 (class names inferred).
-typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
-typedef void *HIMC;
-extern "C" {
-HIMC __stdcall ImmGetContext(void *hwnd);
-int __stdcall ImmNotifyIME(HIMC, uint32_t, uint32_t, uint32_t);
-int __stdcall ImmReleaseContext(void *hwnd, HIMC);
-}
 
 struct Span16
 {

@@ -111,12 +111,10 @@ struct G178_O3_00437B80 {
 	virtual void v69();
 	virtual void M118();
 };
-struct G178_H_00437B80 : G178_R_00437B80 { virtual void M0C_(); };
 struct G178_A_00437B80 : G178_R_00437B80 { virtual G178_O2_00437B80 *M0C(); };
 struct G178_B_00437B80 : G178_R_00437B80 { virtual G178_O3_00437B80 *M0C(); };
 struct G178_W_00437B80 : G178_R_00437B80 { virtual G178_R_00437B80 *M0C(); };
 struct G178_Mgr_00437B80 { virtual void v0(); virtual void v1(); virtual void v2(); virtual G178_S_00437B80 *M0C(); };
-union G178_U_00437B80 { void *p; void (G178_S_00437B80::*pmf)(void *); };
 struct G178_C_00437B80 {
 	char pad_0xad0[0x1c];
 	G178_Mgr_00437B80 *m1C;

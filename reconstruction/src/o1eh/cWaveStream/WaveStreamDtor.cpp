@@ -206,21 +206,6 @@ public:
 	int Synth(void **buffers, uint32_t channels);   // 0x0094A0E4
 };
 
-// a file path split into parts (constructor 0x0091C2C5, destructor 0x0043AF80)
-class cFilePathParts
-{
-public:
-	cFilePathParts(const cRZString &path);
-	~cFilePathParts();
-	cRZString *GetExtension();   // 0x0091C31F
-	cRZString parts[5];
-};
-
-extern std::string gMp3Extension;   // 0x00B63528
-
-// 0x0094A2C1: parse an MP3 frame header (4 bytes) into the frame description at out
-void ParseMp3Header(const uint8_t *header, int32_t *out);
-
 class cWaveStream : public cIGZUnknown
 {
 public:

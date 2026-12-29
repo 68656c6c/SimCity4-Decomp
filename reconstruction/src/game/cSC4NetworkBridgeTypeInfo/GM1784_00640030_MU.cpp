@@ -4,7 +4,6 @@
 extern unsigned g_b466cc_00640030; // 0xB466CC
 extern char PTR_FUN_00a80810_00640030[];
 struct V3_40_00640030 { unsigned x, y, z; V3_40_00640030() { x = g_b466cc_00640030; y = g_b466cc_00640030; z = g_b466cc_00640030; } };
-struct Box_40_00640030 { V3_40_00640030 a, b;  };
 struct RZS_40_00640030 { void *vt; std::string s; int rc; RZS_40_00640030() { vt = PTR_FUN_00a80810_00640030; rc = 0; } };
 struct Val_40_00640030 { int d[6]; };
 struct S {

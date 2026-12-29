@@ -6,7 +6,6 @@ struct G165_Dst_00588FD0 { char pad_0xad0[0xc]; G165_Sub_00588FD0 x; int f18; vo
 struct G165_Str_00588FD0 { char *b, *e; void Assign(const char *s, const char *e); };
 struct G165_Map_00588FD0 { int *Find(G165_Str_00588FD0 *k); };
 void __cdecl G165_Xform_00588FD0(char *b, char *e, char *b2, int (__cdecl *f)(int));
-struct G165_Obj_00588FD0 { void Assign(void *src); };
 struct G165_Eff_00588FD0 {
     char pad_0xad0[0xa4];
     G165_Map_00588FD0 map;

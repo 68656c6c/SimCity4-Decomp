@@ -5,11 +5,8 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-extern "C" void *__cdecl FNew_00424600(unsigned);
 extern "C" void __cdecl FFree_00424600(void *);
 extern "C" int __cdecl atexit(void(__cdecl *)(void));
-struct FalseT_00424600 {};
-struct SStr_00424600 { char *b, *e, *c; void Assign(const char *, const char *, const FalseT_00424600 &); };
 struct SLStr_00424600 { void *vt; std::string s; char rest[0x10]; void Ctor(); void FromScriptText(const char *, unsigned); bool Load(int, int); void ChangeDir(void *); bool ConvertTokens(int, int); };
 struct RZStr_00424600 { void *vt; char *p; char rest[0xc]; void Ctor(); unsigned Len(); const char *Data(); };
 struct ILua_00424600 { V4 V1 V1 virtual int GetTop(); virtual void SetTop(int); V16 V16 V1 V1 V1 virtual void Push43(int); };

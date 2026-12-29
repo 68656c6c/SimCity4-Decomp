@@ -2,14 +2,8 @@
 // HTML item destructor bodies / hit tests (vtable pointers written raw so no vtables are needed).
 #include <new>
 #include <vector>
+#include "cRZRect.h"
 typedef unsigned int u32;
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	char Contains(int x, int y) const;   // 0x00664C60
-	int left, top, right, bottom;
-};
 void RZSTLFree(void *p);   // 0x90CF63
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 class cHtmlItem

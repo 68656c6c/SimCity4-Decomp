@@ -11,14 +11,11 @@
 #include "gzcom.h"
 class cIGZServiceBB1BD9A8_0093C229;
 class cISndSync_0093C229;
-class cISndIdSource_0093C229;
-class cISndObj28_0093C229;
 class cIGZService3AF85BB7_0093C229;
 class cIResBlock_0093C229;
 class cISndInfoA_0093C229;
 class cI5B34F0AF_0093C229;
 class cI206077D2_0093C229;
-class cIGZMessageTarget_0093C229;
 // (inferred: a "hit list" of ids with a current choice; slots by use in Interpret)
 class cIPersistSeg_0093C229 : public cIGZUnknown
 {
@@ -308,26 +305,10 @@ public:
 	virtual bool CreateSound_0093C229(uint32_t id, uint32_t, uint32_t, uint32_t iid, void **out) = 0;   // +0x48
 };
 
-class cISndIdSource_0093C229 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual uint32_t GetId_0093C229() = 0;   // +0x1C
-};
-
 class cIResBlock_0093C229 : public cIGZUnknown
 {
 public:
 	virtual uint32_t GetBase_0093C229() = 0;
-};
-
-class cIParentObj_0093C229 : public cIGZUnknown
-{
-public:
-	virtual void Notify(cI206077D2_0093C229 *child) = 0;
 };
 
 // (inferred: an object that is attached to the property store and the sound object)
@@ -359,39 +340,6 @@ class cI206077D2_0093C229;
 class cI306077D2_0093C229;
 class cIPropertyStore_0093C229;
 class cIDD583E2D_0093C229;
-
-struct cSndLength_0093C229
-{
-	uint32_t unknown0;
-	uint32_t unknown4;
-	uint32_t length;   // +8
-};
-
-class cISndObj28_0093C229 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual uint32_t GetPosition_0093C229() = 0;   // +0x28
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual cSndLength_0093C229 *GetLength_0093C229() = 0;   // +0x40
-};
-
-class cI09D002D2_0093C229 : public cIGZUnknown
-{
-public:
-	virtual bool SetObject2C_0093C229(cIGZUnknown *object, uint32_t) = 0;
-	virtual cISndObj28_0093C229 *GetObject28_0093C229() = 0;
-};
 
 // +0xC interface (same layout as the sound object's primary)
 class cI206077D2_0093C229 : public cIGZUnknown

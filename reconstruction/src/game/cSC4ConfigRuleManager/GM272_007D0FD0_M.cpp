@@ -1,5 +1,4 @@
 struct G272_T_007D0FD0 { int d[4]; };
-struct G272_Fill_007D0FD0 { int x; };
 G272_T_007D0FD0 *__cdecl G272_F_007D0750(G272_T_007D0FD0 *a, G272_T_007D0FD0 *b, G272_T_007D0FD0 *c, unsigned *v, int z);
 void __cdecl G272_F_007D07A0(G272_T_007D0FD0 *a, G272_T_007D0FD0 *b, unsigned *v);
 struct G272_007D0FD0 {

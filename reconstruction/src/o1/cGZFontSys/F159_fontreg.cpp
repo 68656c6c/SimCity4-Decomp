@@ -15,7 +15,6 @@ struct sPairUS
 	sPairUS(const uint32_t &k, const sCRZ &v);   // 0x004CCF20
 };
 struct sMapRes { void *it; bool inserted; };
-struct sMapHdr { char pad_0xad[8]; };
 struct M34x
 {
 	void *header; uint32_t size;

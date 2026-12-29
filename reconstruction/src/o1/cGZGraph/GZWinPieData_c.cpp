@@ -2,11 +2,7 @@
 // Loose members of the cGZWinPie family: slot 45 and the draw of a shape kind.
 #include <stddef.h>
 #include "gzcom.h"
-
-struct cRZRect
-{
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 class cIGZPieCanvas : public cIGZUnknown
 {

@@ -1,14 +1,11 @@
 //@@block 005DBE20
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_005DBE20; typedef unsigned int undefined4; typedef unsigned long long undefined5_005DBE20;
-typedef unsigned long long undefined6_005DBE20; typedef unsigned long long undefined7_005DBE20; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_005DBE20; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_005DBE20; typedef unsigned int uint3_005DBE20;
-typedef int code(...); typedef long double float10_005DBE20; typedef unsigned short wchar16_005DBE20; typedef int bool32_005DBE20;
-typedef unsigned int dword_005DBE20; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_005DBE20;
-typedef struct _iobuf_005DBE20 FILE; typedef int BOOL; typedef struct _tiddata_005DBE20 *_ptiddata_005DBE20; void int3_005DBE20(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned char undefined1;
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong_005DBE20; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_005DBE20;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -241,88 +238,7 @@ typedef struct _iobuf_005DBE20 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined4 * __fastcall FUN_005d9e70_005DBE20(undefined4 *arg1, int _edx, undefined4 *arg2, undefined4 arg3);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined4 * __fastcall FUN_005d9f00_005DBE20(undefined4 *arg1, int _edx, undefined4 *arg2, undefined4 arg3, undefined4 arg4);
-int *  FUN_005d9fa0_005DBE20(int *arg1);
-int *  FUN_005da170_005DBE20(int *arg1);
-int *  FUN_005da1c0_005DBE20(int *arg1);
-int *  FUN_005da240_005DBE20(int *arg1);
-int *  FUN_005da2a0_005DBE20(int *arg1, int arg2);
-int *  FUN_005da710_005DBE20(int *arg1);
-int *  FUN_005da8c0_005DBE20(int *arg1, int arg2);
-void  FUN_005da930_005DBE20(float *arg1, char *arg2);
-void  FUN_005daa80_005DBE20(int *arg1, undefined1 *arg2);
-void  FUN_005daae0_005DBE20(undefined4 *arg1, uint *arg2, int arg3, int arg4, int arg5, uint *arg6, int arg7);
-int * __fastcall FUN_005daef0_005DBE20(int *arg1, int _edx, int *arg2);
-void  FUN_005db040_005DBE20(int arg1, int arg2, undefined4 arg3);
-int  FUN_005db070_005DBE20(int arg1, int arg2, int arg3);
-int  FUN_005db0c0_005DBE20(int arg1, int arg2, int arg3);
-undefined4 * __fastcall FUN_005db110_005DBE20(undefined4 *arg1, int _edx, int *arg2);
-int *  FUN_005db190_005DBE20(int *arg1);
-int  FUN_005db220_005DBE20(int arg1, int arg2, int arg3);
-int  FUN_005db250_005DBE20(int arg1, int arg2, undefined4 arg3);
-int *  FUN_005db350_005DBE20(int *arg1);
-int *  FUN_005db3c0_005DBE20(int *arg1, int *arg2);
-int *  FUN_005db4b0_005DBE20(int *arg1);
-int *  FUN_005db520_005DBE20(int *arg1);
-int *  FUN_005db5d0_005DBE20(int *arg1);
-undefined4 __fastcall FUN_005db690_005DBE20(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_005db6f0_005DBE20(uint *arg1, int _edx, uint arg2, undefined4 arg3, undefined4 arg4, uint arg5, char arg6);
-void __fastcall FUN_005db800_005DBE20(int arg1, int _edx, int arg2, uint arg3, undefined4 arg4);
-/* WARNING: Removing unreachable block (ram,0x005dba49) */ int *  FUN_005db9b0_005DBE20(int *arg1);
-int *  FUN_005dbae0_005DBE20(int *arg1);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined4  FUN_005dbdc0_005DBE20(undefined4 arg1);
 undefined1  FUN_005dbe20_005DBE20(int *arg1, int *arg2, undefined4 *arg3);
-undefined1  FUN_005dbea0_005DBE20(int *arg1, int *arg2, undefined4 *arg3);
-undefined4 *  FUN_005dbf30_005DBE20(int *arg1);
-int *  FUN_005dbfe0_005DBE20(undefined4 arg1);
-char  FUN_005dc070_005DBE20(undefined4 arg1, undefined4 *arg2);
-uint FUN_00411870_005DBE20(...);
-uint FUN_00413e60_005DBE20(...);
-uint FUN_004610a0_005DBE20(...);
-uint FUN_00461120_005DBE20(...);
-uint FUN_004618e0_005DBE20(...);
-uint FUN_00464130_005DBE20(...);
-uint FUN_00478140_005DBE20(...);
-uint FUN_004a46f0_005DBE20(...);
-uint FUN_004ac040_005DBE20(...);
-uint FUN_005d3740_005DBE20(...);
-uint FUN_005d9670_005DBE20(...);
-uint FUN_005d9730_005DBE20(...);
-uint FUN_005d9c30_005DBE20(...);
-uint FUN_005d9c90_005DBE20(...);
-uint FUN_005d9db0_005DBE20(...);
-uint FUN_005da650_005DBE20(...);
-uint FUN_005da680_005DBE20(...);
-uint FUN_005db590_005DBE20(...);
-uint FUN_005db940_005DBE20(...);
-uint FUN_005dbc40_005DBE20(...);
-uint FUN_005e55e0_005DBE20(...);
-uint FUN_005f4480_005DBE20(...);
-uint FUN_005f4760_005DBE20(...);
-uint FUN_00638e80_005DBE20(...);
-uint FUN_006bdf10_005DBE20(...);
-uint FUN_00710b40_005DBE20(...);
-uint FUN_008793ec_005DBE20(...);
-uint FUN_0088fef8_005DBE20(...);
-uint FUN_0088fefb_005DBE20(...);
-uint FUN_0088ff0a_005DBE20(...);
-uint FUN_00890181_005DBE20(...);
-uint FUN_00890279_005DBE20(...);
-uint FUN_0089045a_005DBE20(...);
-uint FUN_008905c4_005DBE20(...);
-uint FUN_008905f0_005DBE20(...);
-uint FUN_0090cf54_005DBE20(...);
-uint FUN_0090cf63_005DBE20(...);
-uint FUN_0090ddf1_005DBE20(...);
-uint FUN_009b2c1c_005DBE20(...);
-extern undefined DAT_00000004_005DBE20;
-extern undefined DAT_00989680_005DBE20;
-extern undefined DAT_00b207e4_005DBE20;
-extern undefined DAT_00b23044_005DBE20;
-extern undefined DAT_00b43ca8_005DBE20;
-extern undefined PTR_FUN_00aa2b0c_005DBE20;
-extern undefined PTR_FUN_00aa2b10_005DBE20;
 
 /* mac: cSC4AutoLoadStream::cSC4AutoLoadStream (mac 0002bcc8, fp) */
 

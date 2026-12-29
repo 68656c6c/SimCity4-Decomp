@@ -226,14 +226,6 @@ public:
 	virtual bool SetValueC(float v) = 0;   // +0x30
 };
 
-// a child implementing 0xAB79E31C
-class cISndAB79E31C : public cIGZUnknown
-{
-public:
-	virtual bool Unused03() = 0;
-	virtual bool SetE(float value, uint32_t arg) = 0;
-};
-
 // Smart pointers with an out-of-line constructor that adds a reference: A has
 // it at 0x0096E773, B at 0x004F20C0 (identical code in two modules).
 template <class T> class cRefA
@@ -311,15 +303,6 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	char tail[8];
-};
-
-// a reference to a new object (constructor at 0x004F20C0), released at the end
-struct cObjRef
-{
-	cObjRef(cIGZUnknown *obj);
-
-
-	cIGZUnknown *p;
 };
 
 // the configuration table (a cRZIniFileSections): lower-case names to values
@@ -1574,8 +1557,6 @@ void cSndSystem::StopAll()
 	InterlockedDecrement(&soundsBusy);
 }
 
-
-void *RbIncrement(void *node);   // 0x0040D4C0 (_Rb_global<bool>::_M_increment)
 
 #pragma code_seg(".text$009689E9")
 bool cSndSystem::SetConfig(cIGZString const &name, uint32_t value)

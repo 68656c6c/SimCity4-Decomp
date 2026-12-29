@@ -95,6 +95,7 @@ protected:
 	uint32_t refCount;
 };
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 // codegen-only: cRZAutoRefCount under another name. Its operator= for a cIGZString is called at 0x005447B0 here; the name
 // cRZAutoRefCount<cIGZString>::operator= belongs to the copy at 0x0094909A.
 template <class T> class cRZTextRefCount
@@ -202,11 +203,6 @@ struct cS3DVector3
 struct sCellRect
 {
 	int left, top, right, bottom;
-};
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
 };
 class cSLString : public cRZString
 {

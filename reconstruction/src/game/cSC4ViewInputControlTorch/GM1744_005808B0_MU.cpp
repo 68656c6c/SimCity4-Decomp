@@ -1,38 +1,4 @@
 //@@block 005808B0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4ViewInputControlTorch_VT_005808B0 {        // vtable 00a9eb40, 30 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetLua_005808B0();   // +0x14
-    virtual int Initialize(int);   // +0x18
-    virtual int GetInstanceID();   // +0x1c
-    virtual int SetCursor(int);   // +0x20
-    virtual int SetCursor_9_005808B0(int);   // +0x24
-    virtual int SetWindow_005808B0(int);   // +0x28
-    virtual int OnMouseExit_005808B0();   // +0x2c
-    virtual int OnMouseExit_12_005808B0();   // +0x30
-    virtual int CanHandleOccupant_005808B0(int);   // +0x34
-    virtual int OnKeyDown_005808B0(int, int);   // +0x38
-    virtual int DoWinProcMessage_005808B0(int, int);   // +0x3c
-    virtual int OnMouseDownL_005808B0(int, int, int);   // +0x40
-    virtual int CreateMaterialVariant_005808B0(int, int, int);   // +0x44
-    virtual int OnMouseUpL_005808B0(int, int, int);   // +0x48
-    virtual int CreateMaterialVariant_19_005808B0(int, int, int);   // +0x4c
-    virtual int OnMouseMove_005808B0(int, int, int);   // +0x50
-    virtual int Pick_005808B0(int, int, int, int);   // +0x54
-    virtual int OnMouseExit_22_005808B0();   // +0x58
-    virtual int slot23_005808B0();   // +0x5c
-    virtual int slot24_005808B0();   // +0x60
-    virtual int AmCapturing_005808B0();   // +0x64
-    virtual int slot26_005808B0(int);   // +0x68
-    virtual int EndInput_005808B0();   // +0x6c
-    virtual int PlayResultSound_005808B0(int);   // +0x70
-    virtual int FinalRelease_005808B0();   // +0x74
-};
-// ---- end generated types ----
 struct A005808B0_005808B0 { virtual void d0_005808B0(); virtual void d1_005808B0(); virtual void Release(); virtual void V0c(int a); virtual void V10(int a);  };
 struct B005808B0_005808B0 { virtual void d0_005808B0(); virtual void d1_005808B0(); virtual void d2_005808B0(); virtual void d3_005808B0(); virtual void d4_005808B0(); virtual void d5_005808B0(); virtual void d6_005808B0(); virtual void d7_005808B0(); virtual void d8_005808B0(); virtual void d9_005808B0(); virtual void d10_005808B0(); virtual void d11_005808B0(); virtual void d12_005808B0(); virtual void d13_005808B0(); virtual void d14_005808B0(); virtual void d15(); virtual void d16(); virtual void d17_005808B0(); virtual void d18_005808B0(); virtual void d19_005808B0(); virtual void d20_005808B0(); virtual void d21_005808B0(); virtual void d22_005808B0(); virtual void d23_005808B0(); virtual void d24_005808B0(); virtual void d25_005808B0(); virtual void d26_005808B0(); virtual void d27_005808B0(); virtual void d28_005808B0(); virtual void d29_005808B0(); virtual void d30_005808B0(); virtual void d31_005808B0(); virtual void d32_005808B0(); virtual void d33_005808B0(); virtual void d34_005808B0(); virtual void d35_005808B0(); virtual bool Q(int a, int b, int *c, int d);  };
 struct G005808B0_005808B0 { virtual void d0_005808B0(); virtual void d1_005808B0(); virtual void d2_005808B0(); virtual void d3_005808B0(); virtual void d4_005808B0(); virtual void d5_005808B0(); virtual void d6_005808B0(); virtual void L(const char *s, A005808B0_005808B0 **o);  };

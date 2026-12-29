@@ -1,91 +1,5 @@
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_005D0890 { T v; W_prmw_005D0890() {} W_prmw_005D0890(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005D0890 &operator=(T x) { v = x; return *this; } };
-struct cSC4ConstructionOccupant_00aa2138_VT_005D0890 {        // vtable 00aa2138, 25 slots (OpenSC4 ABI tables)
-    virtual int slot0_005D0890(int, int);   // +0x0
-    virtual int slot1_005D0890();   // +0x4
-    virtual int slot2_005D0890();   // +0x8
-    virtual int HasProperty_005D0890(int);   // +0xc
-    virtual int GetPropertyList_005D0890(int);   // +0x10
-    virtual int GetProperty_005D0890(int, int, int);   // +0x14
-    virtual int GetProperty_6_005D0890(int, int, int);   // +0x18
-    virtual int GetProperty_7_005D0890(int, int);   // +0x1c
-    virtual int GetProperty_8_005D0890(int, int);   // +0x20
-    virtual int GetProperty_9_005D0890(int);   // +0x24
-    virtual int AddProperty_005D0890(int, int, int, int);   // +0x28
-    virtual int AddProperty_11_005D0890(int, int, int);   // +0x2c
-    virtual int AddProperty_12_005D0890(int, int, int);   // +0x30
-    virtual int AddProperty_13_005D0890(int, int, int);   // +0x34
-    virtual int AddProperty_14_005D0890(int, int, int);   // +0x38
-    virtual int AddProperty_15_005D0890(int, int);   // +0x3c
-    virtual int CopyAddProperty_005D0890(int, int);   // +0x40
-    virtual int RemoveProperty_005D0890(int, int);   // +0x44
-    virtual int RemoveAllProperties_005D0890(int);   // +0x48
-    virtual int EnumProperties_005D0890(int, int, int);   // +0x4c
-    virtual int EnumProperties_20_005D0890(int, int);   // +0x50
-    virtual int CompactProperties_005D0890();   // +0x54
-    virtual int slot22_005D0890(int);   // +0x58
-    virtual int slot23_005D0890(int);   // +0x5c
-    virtual int slot24_005D0890(int);   // +0x60
-};
-struct cSC4ConstructionOccupant_00aa219c_VT_005D0890 {        // vtable 00aa219c, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_005D0890(int, int);   // +0x0
-    virtual int slot1_005D0890();   // +0x4
-    virtual int slot2_005D0890();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4ConstructionOccupant_00aa21b8_VT_005D0890 {        // vtable 00aa21b8, 34 slots (OpenSC4 ABI tables)
-    virtual int slot0_005D0890(int, int);   // +0x0
-    virtual int slot1_005D0890();   // +0x4
-    virtual int slot2_005D0890();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int IsInitialized();   // +0x14
-    virtual int AsIGZPersistDBSegment_005D0890();   // +0x18
-    virtual int GetTractCountZ_005D0890();   // +0x1c
-    virtual int GetPosition_005D0890(int);   // +0x20
-    virtual int DebugDumpEdgeTypes_005D0890(int);   // +0x24
-    virtual int GetBoundingBox_005D0890(int, int);   // +0x28
-    virtual int GetBoundingCityCells_005D0890(int);   // +0x2c
-    virtual int SetRemovalFlags_005D0890(int);   // +0x30
-    virtual int UnsetRemovalFlags_005D0890(int);   // +0x34
-    virtual int CanRemove_005D0890(int);   // +0x38
-    virtual int slot15_005D0890(int, int);   // +0x3c
-    virtual int GetHighlight_005D0890();   // +0x40
-    virtual int SetHighlight_005D0890(int, int);   // +0x44
-    virtual int SetVisibility_005D0890(int, int);   // +0x48
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___005D0890();   // +0x4c
-    virtual int GetOrCreatePlaceableObject_005D0890();   // +0x50
-    virtual int SetPlaceableObject_005D0890(int);   // +0x54
-    virtual int IsOccupantGroup_005D0890(int);   // +0x58
-    virtual int AddOccupantGroup_005D0890(int);   // +0x5c
-    virtual int GetOccupantGroups_005D0890(int);   // +0x60
-    virtual int GetOccupantManagerBBox_005D0890(int);   // +0x64
-    virtual int SetOccupantManagerBBox_005D0890(int);   // +0x68
-    virtual int CanHandleOccupant_005D0890(int);   // +0x6c
-    virtual int DebugDumpEdgeTypes_28_005D0890(int);   // +0x70
-    virtual int SetFlag(int);   // +0x74
-    virtual int SetAllFlags_005D0890(int);   // +0x78
-    virtual int ClearFlag_005D0890(int);   // +0x7c
-    virtual int IsFlagSet_005D0890(int);   // +0x80
-    virtual int GetFlags_005D0890();   // +0x84
-};
-struct cSC4ConstructionOccupant_00aa2250_VT_005D0890 {        // vtable 00aa2250, 5 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int AsIGZPersistDBSegment_005D0890();   // +0xc
-    virtual int SetLot(int);   // +0x10
-};
-struct cIGZSerializable_ConstructionOccupant__VT_005D0890 {        // interface of cSC4ConstructionOccupant, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_005D0890(int, int);   // +0x0
-    virtual int slot1_005D0890();   // +0x4
-    virtual int slot2_005D0890();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
 // ---- end generated types ----
 //@@block 005D0890
 #define VP_(a,b) a##b
@@ -100,7 +14,6 @@ extern "C" float DAT_00b0a7c8_005D0890;
 extern "C" float DAT_00b0a7d8_005D0890;
 extern "C" float DAT_00b0a7dc_005D0890;
 extern "C" float DAT_00b22f94_005D0890;
-struct Timer_005D0890 { V4 V1 virtual char IsActive_005D0890(); };
 struct TimerB_005D0890 { V1 V1 V1 virtual void Start(); V1 virtual char IsRunning(); };
 struct BldInfo_005D0890 { char pad_u1[0xa]; unsigned char stages; };
 struct Bld_005D0890 { V1 virtual void AddRef(); virtual void Release(); V4 V4 virtual BldInfo_005D0890 *Info(); };

@@ -1,16 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4FeatureManager_VT {        // vtable 00a88274, 9 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int IsFeatureEnabled(int);   // +0x14
-    virtual int IsExpansionPackInstalled(int);   // +0x18
-    virtual int GetCurrentExpansionPack();   // +0x1c
-    virtual int slot8(int);   // +0x20
-};
-// ---- end generated types ----
 //@@block 0046FBF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

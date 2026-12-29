@@ -1,76 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4Tank_00a9b8b0_VT_0054C880 {        // vtable 00a9b8b0, 25 slots (OpenSC4 ABI tables)
-    virtual int slot0_0054C880(int, int);   // +0x0
-    virtual int slot1_0054C880();   // +0x4
-    virtual int slot2_0054C880();   // +0x8
-    virtual int HasProperty_0054C880(int);   // +0xc
-    virtual int GetPropertyList_0054C880(int);   // +0x10
-    virtual int GetProperty_0054C880(int, int, int);   // +0x14
-    virtual int GetProperty_6_0054C880(int, int, int);   // +0x18
-    virtual int GetProperty_7_0054C880(int, int);   // +0x1c
-    virtual int GetProperty_8_0054C880(int, int);   // +0x20
-    virtual int GetProperty_9_0054C880(int);   // +0x24
-    virtual int AddProperty_0054C880(int, int, int, int);   // +0x28
-    virtual int AddProperty_11_0054C880(int, int, int);   // +0x2c
-    virtual int AddProperty_12_0054C880(int, int, int);   // +0x30
-    virtual int AddProperty_13_0054C880(int, int, int);   // +0x34
-    virtual int AddProperty_14_0054C880(int, int, int);   // +0x38
-    virtual int AddProperty_15_0054C880(int, int);   // +0x3c
-    virtual int CopyAddProperty_0054C880(int, int);   // +0x40
-    virtual int RemoveProperty_0054C880(int, int);   // +0x44
-    virtual int RemoveAllProperties_0054C880(int);   // +0x48
-    virtual int EnumProperties_0054C880(int, int, int);   // +0x4c
-    virtual int EnumProperties_20_0054C880(int, int);   // +0x50
-    virtual int CompactProperties_0054C880();   // +0x54
-    virtual int slot22_0054C880(int);   // +0x58
-    virtual int slot23_0054C880(int);   // +0x5c
-    virtual int slot24_0054C880(int);   // +0x60
-};
-struct cSC4Tank_00a9b914_VT_0054C880 {        // vtable 00a9b914, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_0054C880(int, int);   // +0x0
-    virtual int slot1_0054C880();   // +0x4
-    virtual int slot2_0054C880();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4Tank_00a9b930_VT_0054C880 {        // vtable 00a9b930, 34 slots (OpenSC4 ABI tables)
-    virtual int slot0_0054C880(int, int);   // +0x0
-    virtual int slot1_0054C880();   // +0x4
-    virtual int slot2_0054C880();   // +0x8
-    virtual int slot3_0054C880();   // +0xc
-    virtual int slot4_0054C880();   // +0x10
-    virtual int IsInitialized();   // +0x14
-    virtual int AsIGZPersistDBSegment_0054C880();   // +0x18
-    virtual int GetTractCountZ_0054C880();   // +0x1c
-    virtual int slot8_0054C880(int);   // +0x20
-    virtual int slot9_0054C880(int);   // +0x24
-    virtual int GetBoundingBox_0054C880(int, int);   // +0x28
-    virtual int GetBoundingCityCells_0054C880(int);   // +0x2c
-    virtual int SetRemovalFlags_0054C880(int);   // +0x30
-    virtual int UnsetRemovalFlags_0054C880(int);   // +0x34
-    virtual int CanRemove_0054C880(int);   // +0x38
-    virtual int slot15_0054C880(int, int);   // +0x3c
-    virtual int GetHighlight_0054C880();   // +0x40
-    virtual int SetHighlight_0054C880(int, int);   // +0x44
-    virtual int SetVisibility_0054C880(int, int);   // +0x48
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___0054C880();   // +0x4c
-    virtual int GetOrCreatePlaceableObject_0054C880();   // +0x50
-    virtual int SetPlaceableObject_0054C880(int);   // +0x54
-    virtual int IsOccupantGroup_0054C880(int);   // +0x58
-    virtual int AddOccupantGroup_0054C880(int);   // +0x5c
-    virtual int GetOccupantGroups_0054C880(int);   // +0x60
-    virtual int GetOccupantManagerBBox_0054C880(int);   // +0x64
-    virtual int SetOccupantManagerBBox_0054C880(int);   // +0x68
-    virtual int CanHandleOccupant_0054C880(int);   // +0x6c
-    virtual int DebugDumpEdgeTypes_0054C880(int);   // +0x70
-    virtual int SetFlag(int);   // +0x74
-    virtual int SetAllFlags_0054C880(int);   // +0x78
-    virtual int ClearFlag_0054C880(int);   // +0x7c
-    virtual int IsFlagSet_0054C880(int);   // +0x80
-    virtual int GetFlags_0054C880();   // +0x84
-};
-// ---- end generated types ----
 //@@block 0054C880
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -107,7 +34,6 @@ struct TankB_0054C880 { void Init_0055B9B0(); };
 struct VBq_0054C880 { int x; };
 struct VDq_0054C880 : virtual VBq_0054C880 { virtual void f(); };
 #pragma code_seg(".text$0054C880")
-typedef void (Tank_0054C880::*TankFn)();
 struct TankV_0054C880 { V64 V16 V16 V1 V1 V1 virtual void V99(int, void**);  V64 V16 V4 V4 V4 virtual void V192(); V1 V1 virtual void V195(); };
 char Tank_0054C880::Init()
 {

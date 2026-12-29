@@ -1,10 +1,6 @@
 #include <list>
 #include "gzcom.h"
-
-struct cRZRect
-{
-	int left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 class cRZCellMapBool_006E9D70
 {

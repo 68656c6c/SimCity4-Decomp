@@ -19,65 +19,6 @@ public:
 	virtual bool Close() = 0;
 };
 
-class cIGZPersistDBSerialRecord : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord *AsIGZPersistDBRecord() = 0;
-	virtual void GetFields04() = 0;
-	virtual void GetFields05() = 0;
-	virtual void GetFields06() = 0;
-	virtual void GetFields07() = 0;
-	virtual void GetFields08() = 0;
-	virtual void GetFields09() = 0;
-	virtual void GetFields10() = 0;
-	virtual void GetFields11() = 0;
-	virtual void GetFields12() = 0;
-	virtual void GetFields13() = 0;
-	virtual void GetFields14() = 0;
-	virtual void GetFields15() = 0;
-	virtual void GetFields16() = 0;
-	virtual void GetFields17() = 0;
-	virtual void GetFields18() = 0;
-	virtual void GetFields19() = 0;
-	virtual void GetFields20() = 0;
-	virtual void GetFields21() = 0;
-	virtual void GetFields22() = 0;
-	virtual void GetFields23() = 0;
-	virtual void GetFieldString() = 0;
-	virtual void GetFieldResKey() = 0;
-	virtual void GetFieldVariant() = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t length) = 0;
-	virtual void SetFields28() = 0;
-	virtual void SetFields29() = 0;
-	virtual void SetFields30() = 0;
-	virtual void SetFields31() = 0;
-	virtual void SetFields32() = 0;
-	virtual void SetFields33() = 0;
-	virtual void SetFields34() = 0;
-	virtual void SetFields35() = 0;
-	virtual void SetFields36() = 0;
-	virtual void SetFields37() = 0;
-	virtual void SetFields38() = 0;
-	virtual void SetFields39() = 0;
-	virtual void SetFields40() = 0;
-	virtual void SetFields41() = 0;
-	virtual void SetFields42() = 0;
-	virtual void SetFields43() = 0;
-	virtual void SetFields44() = 0;
-	virtual void SetFields45() = 0;
-	virtual void SetFields46() = 0;
-	virtual void SetFields47() = 0;
-	virtual void SetFieldString() = 0;
-	virtual void SetFieldResKey() = 0;
-	virtual void SetFieldVariant() = 0;
-	virtual bool SetFieldVoid(const void *data, uint32_t length) = 0;
-	virtual uint32_t GetSize() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
-};
-
 class cIGZFile : public cIGZUnknown
 {
 public:
@@ -335,34 +276,11 @@ struct KeyTGI
 	uint32_t instance;
 };
 
-struct tSpan
-{
-	uint32_t position;
-	uint32_t size;
-};
-
 struct tRecordDataInfo
 {
 	uint32_t unknown[4];
 	uint32_t position;   // +0x10
 	uint32_t size;       // +0x14
-};
-
-// the record's entry in the table of open records (cGZDBSerialRecord based)
-class tOpenRec : public cIGZPersistDBSerialRecord, public cIGZPersistDBRecord
-{
-public:
-	uint8_t unknown08[0x38];
-	uint32_t mode;       // +0x40
-	uint32_t unknown44;  // +0x44
-	uint32_t unknown48;
-	uint32_t unknown4C;  // +0x4C
-};
-
-struct tOpenRecordNode
-{
-	uint8_t unknown[0x1C];
-	tOpenRec *record;
 };
 
 struct tPairResult
@@ -521,8 +439,6 @@ struct tDBPFHeader
 	uint32_t indexMinorVersion, indexTableOffset;
 	char reserved1[28];
 };
-extern uint32_t gDBPFSignature;   // 0x00B6363C
-extern "C" long __cdecl time(long *);   // 0x009EFB59
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile, public cGZPersistDBSegment
 {

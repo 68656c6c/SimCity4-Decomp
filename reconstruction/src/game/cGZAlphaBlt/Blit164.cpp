@@ -17,18 +17,12 @@ struct SurfBase
 	virtual bool Unlock(uint32_t flags) = 0;   // 7
 };
 struct SurfB : SF<7, SurfBase> { virtual sPixFmt *GetFormat(sPixFmt *out) = 0; };   // 15
-struct SurfC : SF<19, SurfB> { virtual bool HasAlpha() = 0; };   //
-struct cSurf : SF<12, SurfB>   // slots 16..
-{
-};
 
-extern uint32_t __cdecl Blend4444(uint32_t src, uint32_t dst, uint32_t alpha);   // 0x985470
 extern uint32_t __cdecl Blend555(uint32_t src, uint32_t dst, uint32_t alpha);    // 0x9854F0
 extern uint32_t __cdecl Blend565(uint32_t src, uint32_t dst, uint32_t alpha);    // 0x985560
 extern uint32_t __cdecl Scale565(uint32_t px, uint32_t m);   // 0x985640
 extern uint8_t gScaleTable[0x400];   // 0x00B63AE8
 extern uint8_t gLevelTable[0x400];   // 0x00B636E8
-extern uint32_t __cdecl Blend8888(uint32_t src, uint32_t dst, uint32_t alpha);   // 0x9855D0
 
 // surface with pitch (slot 35) and data (slot 34)
 struct SurfD : SurfB

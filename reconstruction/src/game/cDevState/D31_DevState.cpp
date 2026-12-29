@@ -6,7 +6,6 @@
 #include "cRZRefCount.h"
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
 
 uint32_t GDVertexFormatStride(int format);         // 0x008D0370
 namespace nSGLDX7
@@ -30,12 +29,6 @@ class ID3DDev7 : public Fill<31>
 public:
 	virtual long __stdcall DrawPrimitiveVB(uint32_t type, void *vb, uint32_t start, uint32_t count, uint32_t flags) = 0;
 	virtual long __stdcall DrawIndexedPrimitiveVB(uint32_t type, void *vb, uint32_t start, uint32_t count, uint16_t *idx, uint32_t idxCount, uint32_t flags) = 0;
-};
-class IVB7 : public Fill<3>
-{
-public:
-	virtual long __stdcall Lock(uint32_t flags, void **data, uint32_t *size) = 0;
-	virtual long __stdcall Unlock() = 0;
 };
 
 class cSurfPtr
@@ -117,9 +110,6 @@ public:
 };
 
 class cDrvView { public: void FlushStages(); };    // 0x00885DD0
-uint32_t VertexFormatToFVF(uint32_t format);
-extern const uint32_t kPrimTable[];                // 0x00AC4D74
-uint32_t GDVertexFormatNumElements(uint32_t format, uint32_t elementType);   // 0x008D04F0
 
 class cIDevState
 {

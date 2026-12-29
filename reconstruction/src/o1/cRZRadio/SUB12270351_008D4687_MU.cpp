@@ -62,10 +62,7 @@ protected:
 };
 
 
-typedef unsigned char u8_008D4687;
 typedef unsigned int u32_008D4687;
-
-void RZSTLFree_008D4687(void *p);   // 0x0090CF63
 
 template <int N> struct Idx_008D4687 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008D4687<N>) = 0; };
@@ -115,11 +112,6 @@ class cRadioSound_008D4687 : public FillOn_008D4687<cSnd1_008D4687, 12>
 {
 public:
 	virtual void SetSong_008D4687(const cRZString *song, int flag) = 0;
-};
-class cRadioQI_008D4687 : public cIGZUnknown
-{
-public:
-	virtual void Set(u32_008D4687 a, u32_008D4687 b) = 0;
 };
 
 // the message server (+0x68): slot 7 posts, slot 16 removes a target
@@ -266,9 +258,6 @@ public:
 	virtual bool GetLanguageDirectoryName_008D4687(cRZString *out, u32_008D4687 lang) = 0;
 };
 
-bool RZDirectoryExists_008D4687(const cRZString &path);   // 0x0091B312 (cdecl)
-extern const char *gRadioDirName_008D4687;     // 0x00B16064
-
 // message data (slots 9, 14, 28, 29 used) and the message itself
 class cMD0_008D4687 : public cIGZUnknown
 {
@@ -304,12 +293,6 @@ public:
 	virtual u32_008D4687 GetType_008D4687() = 0;
 	virtual void S5_008D4687() = 0;
 	virtual cMsgData_008D4687 *GetData_008D4687() = 0;
-};
-// a station seen through slot 23 (start playing a selection of a kind)
-class cStationX_008D4687 : public FillOn_008D4687<cIGZRadioStation_008D4687, 9>
-{
-public:
-	virtual void PlayKind_008D4687(u32_008D4687 kind) = 0;
 };
 
 class cIGZMessageTarget_008D4687 : public cIGZUnknown
@@ -365,7 +348,6 @@ class cIServiceE0203660_008D4687 : public Fill<7>
 public:
 	virtual const char *GetPath() = 0;
 };
-class cIMsgFramework2_008D4687;
 
 class cRZRadio_008D4687 : public cRZSystemService_008D4687, public cIGZRadio_008D4687, public cIGZMessageTarget_008D4687
 {
@@ -462,20 +444,7 @@ protected:
 
 #pragma code_seg()
 
-struct sStrP_008D4687   // a cRZString whose destructor was never run as a virtual one
-{
-	u32_008D4687 vp;
-	std::string s;
-	u32_008D4687 rc;
-	sStrP_008D4687();   // 0x00578390
-};
-
-
 #pragma code_seg()
-struct sFadeOptions_008D4687
-{
-	u32_008D4687 a, b;
-};
 
 
 #pragma code_seg()

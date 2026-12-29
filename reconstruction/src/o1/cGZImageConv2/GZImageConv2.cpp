@@ -8,19 +8,12 @@
 
 class cIGZString;
 class cIGZVariant;
-class cIGZSerializable;
-class cIGZOStream;
-class cIGZIStream;
 
 struct cGZPersistResourceKey
 {
 	uint32_t type;
 	uint32_t group;
 	uint32_t instance;
-};
-
-class cIGZPersistDBSegment : public cIGZUnknown
-{
 };
 
 class cIGZPersistDBRecord : public cIGZUnknown
@@ -146,21 +139,7 @@ struct tBih          // BITMAPINFOHEADER
 	uint32_t clrImportant;
 };
 
-struct tBmi          // BITMAPINFO with 256 colors
-{
-	tBih h;
-	uint32_t pal[256];
-};
-
 #pragma pack(push, 2)
-struct tBfh          // BITMAPFILEHEADER
-{
-	uint16_t type;
-	uint32_t size;
-	uint16_t reserved1;
-	uint16_t reserved2;
-	uint32_t offBits;
-};
 #pragma pack(pop)
 
 struct tHdr5         // the game's own 0x14 byte image header
@@ -177,12 +156,6 @@ struct tHdr3
 	uint32_t type;
 	uint32_t width;
 	uint32_t height;
-};
-
-struct sCodec
-{
-	bool Decode(const unsigned char *src, unsigned int len, unsigned char *dst, unsigned int *outLen);   // 0x00920B55
-	bool Encode(const unsigned char *src, int len, unsigned char *dst, unsigned int *outLen);            // 0x00920C9F
 };
 
 class cGZPersistResourceImpl : public cIGZUnknown

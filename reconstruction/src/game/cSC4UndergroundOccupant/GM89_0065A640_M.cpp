@@ -1,5 +1,4 @@
 struct G89R_O_0065A640 { virtual void s0(); virtual void s1(); virtual void Release(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual int V30(); };
-struct G89R_P_0065A640 { int x, y; };
 extern int DAT_00b0cfe8[];
 extern int DAT_00b0cfec[];
 bool __cdecl F006584d0_89R(int, int, void *, int);

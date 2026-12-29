@@ -1,49 +1,11 @@
 //@@block 00459250
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cGZWinLuaScriptView_00ac8820_VT {        // vtable 00ac8820, 32 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int AsIGZWin();   // +0xc
-    virtual int GetCLSID();   // +0x10
-    virtual int IsFlagSet(int);   // +0x14
-    virtual int SetWinGenFlag(int, int);   // +0x18
-    virtual int SetWinProc(int);   // +0x1c
-    virtual int GetZoom();   // +0x20
-    virtual int GetWinProcAs(int, int);   // +0x24
-    virtual int GetUserArea(int);   // +0x28
-    virtual int SetUserArea(int);   // +0x2c
-    virtual int SetBackgroundBitmap(int);   // +0x30
-    virtual int GetBackgroundBitmap(int, int);   // +0x34
-    virtual int SetBackgroundBitmap_14(int);   // +0x38
-    virtual int GetBackgroundBitmap_15(int, int);   // +0x3c
-    virtual int SetBackgroundBlitType(int);   // +0x40
-    virtual int GetBackgroundBlitType(int);   // +0x44
-    virtual int SetUserData(int, int);   // +0x48
-    virtual int GetUserData(int);   // +0x4c
-    virtual int SetUserData_20(int, int);   // +0x50
-    virtual int GetUserData_21(int, int, int);   // +0x54
-    virtual int SetSegmentID();   // +0x58
-    virtual int GetUserData_23(int, int);   // +0x5c
-    virtual int RemoveUserData(int);   // +0x60
-    virtual int SetGutters(int, int, int, int);   // +0x64
-    virtual int GetGutters(int, int);   // +0x68
-    virtual int SetGutters_27(int, int, int, int);   // +0x6c
-    virtual int GetGutters_28(int, int);   // +0x70
-    virtual int AddColorBar(int, int, int, int);   // +0x74
-    virtual int AddDividerH(int, int);   // +0x78
-    virtual int RemoveColorBar(int);   // +0x7c
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned bool undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned bool undefined;
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -276,183 +238,15 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_004580e0(undefined4 *arg1, int _edx, undefined4 arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  FUN_00458100(int arg1, int arg2);
-undefined4  FUN_004584a0(...);
-void __fastcall FUN_00458880(int arg1);
-uint __fastcall FUN_00458b10(int arg1, int _edx, int *arg2);
-void __fastcall FUN_00458d10(int *arg1, int _edx, int arg2, undefined4 arg3);
-undefined4 * __fastcall FUN_00458e90(undefined4 *arg1);
-void  FUN_00458f40(...);
-undefined4 * __fastcall FUN_00458f80(undefined4 *arg1, int _edx, byte arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall FUN_00459050(int arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall FUN_004590e0(int arg1);
-void __fastcall FUN_00459220(int arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall FUN_00459250(int arg1);
-void __fastcall FUN_00459b20(int arg1, int _edx, int *arg2, int arg3, int arg4);
-undefined4 * __fastcall FUN_00459e80(undefined4 *arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_0045a850(int arg1, int _edx, int *arg2);
-void __fastcall FUN_0045aa10(int arg1);
-undefined4 __fastcall FUN_0045b1d0(int arg1);
-void __fastcall FUN_0045bb20(int *arg1, int _edx, void *arg2, undefined1 *arg3, undefined4 arg4, undefined1 *arg5, char arg6);
-void __fastcall FUN_0045bbf0(int arg1, int _edx, undefined4 *arg2, uint arg3, undefined1 *arg4);
-undefined4 __fastcall FUN_0045bd20(int arg1);
-undefined4 __fastcall FUN_0045c1a0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_0045c590(uint3 arg1, int _edx, undefined4 arg2);
-char __fastcall FUN_0045c5b0(int arg1, int _edx, int *arg2);
-undefined1 __fastcall FUN_0045cb10(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_0045d280(int *arg1, int _edx, int arg2, int *arg3);
-undefined4 * __fastcall FUN_0045d350(undefined4 *arg1, int _edx, byte arg2);
-undefined4 __fastcall FUN_0045d3b0(int arg1, int _edx, int *arg2);
-undefined4 *  FUN_0045d420(...);
-void __fastcall FUN_0045d4f0(int *arg1, int _edx, uint arg2);
-undefined4  FUN_0045d5e0(int *arg1);
-short  FUN_0045d690(...);
-void __fastcall FUN_0045ddb0(undefined4 *arg1);
-uint FUN_00407fa0(...);
-uint FUN_00408420(...);
-uint FUN_00408480(...);
-uint FUN_004089b0(...);
-uint FUN_00411870(...);
-uint FUN_00413e60(...);
-uint FUN_00414250(...);
-uint FUN_00418a40(...);
-uint FUN_00419490(...);
-uint FUN_0041e270(...);
-uint FUN_0044d440(...);
-uint FUN_00456a60(...);
-uint FUN_00456ae0(...);
-uint FUN_00457250(...);
-uint FUN_00459170(...);
-uint FUN_00459e40(...);
-uint FUN_00459ef0(...);
-uint FUN_0045ba70(...);
-uint FUN_0045bac0(...);
-uint FUN_0045c530(...);
-uint FUN_0045d310(...);
-uint FUN_0045d460(...);
-uint FUN_004f0940(...);
-uint FUN_00578390(...);
-uint FUN_005d9490(...);
-uint FUN_005d9580(...);
-uint FUN_005d9730(...);
-uint FUN_005d99a0(...);
-uint FUN_005d9aa0(...);
-uint FUN_005d9ba0(...);
-uint FUN_005da550(...);
-uint FUN_005dbc10(...);
-uint FUN_005dbe20(...);
-uint FUN_005dbfe0(...);
-uint FUN_005dc3a0(...);
-uint FUN_005dddc0(...);
-uint FUN_005ddec0(...);
-uint FUN_005e55e0(...);
-uint FUN_005e5620(...);
-uint FUN_005e8c40(...);
-uint FUN_005e8d60(...);
-uint PostOccupantMessage_005E9010(...);
-uint FUN_005e9220(...);
-uint Write_005FD990(...);
-uint FUN_005ff280(...);
-uint FUN_00601c20(...);
-uint FUN_00601ff0(...);
-uint FUN_00603040(...);
-uint FUN_00624dd0(...);
-uint FUN_006f1530(...);
-uint FUN_00809580(...);
-uint FUN_00829bc0(...);
-uint FUN_008793ec(...);
-uint FUN_008eba60(...);
-uint FUN_0090cf54(...);
-uint FUN_0090cf63(...);
-uint FUN_0090cf9a(...);
-uint FUN_0090cff9(...);
-uint FUN_0090d031(...);
-uint FUN_0090ddf1(...);
-uint FUN_0090eac5(...);
-uint FUN_009133da(...);
-uint FUN_009134d6(...);
-uint FUN_00913d4e(...);
-uint FUN_00913d7a(...);
-uint FUN_00913e8a(...);
-uint FUN_00914e14(...);
-uint FUN_00915cde(...);
-uint FUN_00915d94(...);
-uint FUN_00915e8e(...);
-uint FUN_00915eb5(...);
-uint FUN_00919e96(...);
-uint FUN_0091cde3(...);
-uint FUN_0091cee3(...);
-uint FUN_0091d91c(...);
-uint FUN_00974e7a(...);
-uint FUN_00a7ad10(...);
-uint FUN_00a7ad30(...);
-uint FUN_00a7ad50(...);
-uint FUN_00a7ada0(...);
-uint FUN_00a7adc0(...);
 uint FUN_00a7ade0(...);
-extern undefined DAT_00000004;
-extern undefined DAT_00989680;
-extern undefined DAT_00a82b94;
-extern undefined DAT_00a82b98;
-extern undefined DAT_00b07efc;
-extern undefined DAT_00b07efd;
-extern undefined DAT_00b07f18;
-extern undefined DAT_00b07f20;
-extern undefined DAT_00b207e4;
-extern undefined DAT_00b21450;
-extern undefined DAT_00b21454;
-extern undefined DAT_00b21464;
-extern undefined DAT_00b21468;
-extern undefined DAT_00b21474;
-extern undefined DAT_00b21478;
-extern undefined DAT_00b2147c;
-extern undefined DAT_00b21480;
-extern undefined DAT_00b21490;
-extern undefined DAT_00b21494;
-extern undefined DAT_00b21498;
-extern undefined DAT_00b214a8;
 extern undefined DAT_00b214b0;
 extern undefined DAT_00b214ba;
 extern undefined DAT_00b214bc;
 extern undefined DAT_00b214c0;
 extern undefined DAT_00b214c8;
 extern undefined DAT_00b214f0;
-extern undefined DAT_00b23194;
-extern undefined DAT_00b43c94;
-extern undefined DAT_00b43cac;
-extern undefined DAT_00b43cb0;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43d58;
 extern undefined DAT_00b43d68;
-extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00a871a0;
-extern undefined PTR_FUN_00a871b8;
-extern undefined PTR_FUN_00a8721c;
-extern undefined PTR_FUN_00a87238;
-extern undefined PTR_FUN_00a872c0;
-extern undefined PTR_FUN_00a87578;
-extern undefined PTR_FUN_00a87870;
-extern undefined PTR_FUN_00a87888;
-extern undefined PTR_FUN_00a878a4;
-extern undefined PTR_FUN_00a878c0;
-extern undefined PTR_LAB_00a8718c;
-extern undefined PTR_PTR_00a80784;
-extern undefined PTR_PTR_00a87320;
-extern undefined PTR_s_CN_PDBS_00b07f00;
-extern undefined PTR_s_HelloMyNameIs_00a877e3_1_00b07f34;
-extern undefined PTR_s_PACKED_EXEMPLARS_00b07f08;
-extern undefined PTR_s_WhereRUFrom_00b07f30;
-extern undefined _DAT_00b21448;
-extern undefined _DAT_00b2147c;
-extern undefined _DAT_00b21484;
-extern undefined _DAT_00b21488;
-extern undefined _DAT_00b2148c;
-extern undefined _DAT_00b21494;
-extern undefined _DAT_00b2149c;
-extern undefined _DAT_00b214a0;
-extern undefined _DAT_00b214a4;
 extern undefined _DAT_00b214b0;
 extern undefined _DAT_00b214b4;
 extern undefined _DAT_00b214b8;
@@ -465,7 +259,6 @@ extern undefined _DAT_00b214e0;
 extern undefined _DAT_00b214e4;
 extern undefined _DAT_00b214e8;
 extern undefined _DAT_00b214ec;
-extern uint iRam00000000;
 
 /* mac: cGZWinLuaScriptView::GetScriptNameList (mac 00455524, fp) */
 

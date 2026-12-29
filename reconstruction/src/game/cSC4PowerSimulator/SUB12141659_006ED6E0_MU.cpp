@@ -6,8 +6,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 typedef unsigned int u32_006ED6E0;
-void __cdecl FUN_0090cf63_006ED6E0(void*);
-void* __cdecl FUN_006ead70_006ED6E0(unsigned);
 struct Node_s006ED6E0_006ED6E0 { Node_s006ED6E0_006ED6E0* next; Node_s006ED6E0_006ED6E0* prev; void* val; };
 struct IAlloc_s006ED6E0_006ED6E0 { V1 V1 V1 virtual Node_s006ED6E0_006ED6E0* Alloc(unsigned n); virtual void Free(void* p); };
 struct ISys_s006ED6E0_006ED6E0 { V4 V1 virtual void Get(u32_006ED6E0, u32_006ED6E0, IAlloc_s006ED6E0_006ED6E0**); };

@@ -8,9 +8,7 @@ struct G213O_00454800 {
 struct G213M_00454800 { G213O_00454800 *Ctor_009134D6(); };
 struct G213S_00454800 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void V7(G213O_00454800 *o, G213Q_00454800 *q); };
 extern G213S_00454800 *DAT_00b43ccc;
-struct G213A_00454800 { virtual void a0(); };
 struct G213R_00454800 { virtual void a0(); bool RequestQuitFromRegion(bool skip); };
-struct G213P_00454800 : G213A_00454800, G213Q_00454800, G213R_00454800 { };
 #pragma code_seg(".text$00454800")
 bool G213R_00454800::RequestQuitFromRegion(bool skip)
 {

@@ -93,10 +93,7 @@ inline const char *RZToChar(const cRZString &s)
 }
 
 void RZWideToRZString(const wchar_t *src, uint32_t length, uint32_t encoding, cRZString *dest);   // 0x00911358
-void RZConvertToSystemEncoding(const cIGZString &src, cRZString *dest, int32_t length);            // 0x0091152F
 void RZConvertFromSystemEncoding(cRZString *src, int32_t length, cIGZString *dest);                // 0x00911466
-bool RZGetFileDrive(const cIGZString &path, cIGZString &driveOut);   // 0x009184C2
-bool RZWildcardMatch(const char *name, const char *pattern);          // 0x00918103
 
 typedef DWORD (WINAPI *GetTempPathWFn)(DWORD, LPWSTR);
 typedef DWORD (WINAPI *GetLongPathNameWFn)(LPCWSTR, LPWSTR, DWORD);

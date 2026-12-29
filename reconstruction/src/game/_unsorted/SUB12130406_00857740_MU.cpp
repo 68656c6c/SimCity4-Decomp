@@ -1,7 +1,6 @@
 #include "sc4_mmx.h"
 struct Surf_00857740_00857740 { int p; int pitch; unsigned w, h; int e, f; };
 struct Fl_00857740_00857740 { unsigned u0, v0, du, dv; int e; unsigned col, key; };
-unsigned BlendPixel8888_00857740(unsigned d, unsigned s, unsigned a);
 __forceinline unsigned Expand_00857740(unsigned v) { unsigned t = (-(int)((v >> 15) & 1) & 0xff000000) + (((v & 0x1f) + ((v & 0x3e0) + (v & 0x7c00) * 8) * 8) * 8); return t + ((t >> 5) & 0x70707); }
 
 #pragma code_seg(".text$00857740")

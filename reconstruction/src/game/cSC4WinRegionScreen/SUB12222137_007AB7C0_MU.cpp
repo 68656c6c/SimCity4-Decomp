@@ -1,24 +1,7 @@
 #include <math.h>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-
-struct cRZRect
-{
-	int left;
-	int top;
-	int right;
-	int bottom;
-
-	void Set(int newLeft, int newTop, int newRight, int newBottom)
-	{
-		left = newLeft;
-		top = newTop;
-		right = newRight;
-		bottom = newBottom;
-	}
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-};
 
 class cISC4RegionalCity_007AB7C0
 {

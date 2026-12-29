@@ -30,7 +30,6 @@ uint * __fastcall FUN_0048ee50(uint *param_1, int _edx, uint param_2);
 void  FUN_0048eea0(int *param_1, int *param_2, int *param_3);
 void __fastcall FUN_0048eef0(undefined1 *param_1);
 int FUN_0048ef20(...);
-bool __fastcall Write_0048EF60(int param_1, int _edx, int *param_2);
 int FUN_0048f290(...);
 undefined4  FUN_0048f490(undefined4 *param_1);
 int FUN_0048f4d0(...);
@@ -119,35 +118,70 @@ struct V5_0048EF60 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 #define VC4(o,n,a0,a1,a2,a3) ((V4_0048EF60*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0048EF60*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+// Offsets are counted from the interface part at +4 of the object, where "this" points.
+class cSC4ModelMaker_0048EF60
+{
+public:
+  bool Write(int *param_2);
+
+  char unknown_0x000[0x10];
+  undefined4 unknown_0x10;
+  char unknown_0x014[0x8];
+  undefined4 unknown_0x1c;
+  undefined4 unknown_0x20;
+  undefined4 unknown_0x24;
+  undefined4 unknown_0x28;
+  undefined4 unknown_0x2c;
+  undefined4 unknown_0x30;
+  undefined4 unknown_0x34;
+  undefined4 unknown_0x38;
+  undefined4 unknown_0x3c;
+  char unknown_0x040[0x10];
+  undefined4 unknown_0x50;
+  char unknown_0x054[0x10];
+  undefined4 unknown_0x64;
+  undefined4 unknown_0x68;
+  undefined4 unknown_0x6c;
+  char unknown_0x070[0x80];
+  undefined4 unknown_0xf0;
+  undefined4 unknown_0xf4;
+  undefined4 unknown_0xf8;
+  undefined4 unknown_0xfc;
+  undefined4 unknown_0x100;
+  undefined4 unknown_0x104;
+  undefined4 unknown_0x108;
+  undefined4 unknown_0x10c;
+};
+
 #pragma code_seg(".text$0048EF60")
-bool __fastcall Write_0048EF60(int param_1, int _edx, int *param_2)
+bool cSC4ModelMaker_0048EF60::Write(int *param_2)
 {
 
   char cVar1;
   
   VC1(param_2,7,2);
-  FUN_005d99a0(param_2,*(undefined4 *)(param_1 + 0x10));
-  VC1(param_2,8,*(undefined4 *)(param_1 + 0x1c));
-  VC1(param_2,8,*(undefined4 *)(param_1 + 0x20));
-  VC1(param_2,8,*(undefined4 *)(param_1 + 0x24));
-  VC1(param_2,8,*(undefined4 *)(param_1 + 0x28));
-  VC1(param_2,8,*(undefined4 *)(param_1 + 0x2c));
-  VC1(param_2,8,*(undefined4 *)(param_1 + 0x30));
-  VC1(param_2,8,*(undefined4 *)(param_1 + 0x34));
-  VC1(param_2,8,*(undefined4 *)(param_1 + 0x38));
-  VC1(param_2,9,*(undefined4 *)(param_1 + 0x3c));
-  FUN_005d99a0(param_2,*(undefined4 *)(param_1 + 0x50));
-  FUN_005d99a0(param_2,*(undefined4 *)(param_1 + 100));
-  FUN_005d99a0(param_2,*(undefined4 *)(param_1 + 0x68));
-  FUN_005d99a0(param_2,*(undefined4 *)(param_1 + 0x6c));
-  VC1(param_2,12,*(undefined4 *)(param_1 + 0xf0));
-  VC1(param_2,12,*(undefined4 *)(param_1 + 0xf4));
-  VC1(param_2,12,*(undefined4 *)(param_1 + 0xf8));
-  VC1(param_2,12,*(undefined4 *)(param_1 + 0xfc));
-  VC1(param_2,8,*(undefined4 *)(param_1 + 0x100));
-  VC1(param_2,8,*(undefined4 *)(param_1 + 0x104));
-  VC1(param_2,8,*(undefined4 *)(param_1 + 0x108));
-  VC1(param_2,8,*(undefined4 *)(param_1 + 0x10c));
+  FUN_005d99a0(param_2,unknown_0x10);
+  VC1(param_2,8,unknown_0x1c);
+  VC1(param_2,8,unknown_0x20);
+  VC1(param_2,8,unknown_0x24);
+  VC1(param_2,8,unknown_0x28);
+  VC1(param_2,8,unknown_0x2c);
+  VC1(param_2,8,unknown_0x30);
+  VC1(param_2,8,unknown_0x34);
+  VC1(param_2,8,unknown_0x38);
+  VC1(param_2,9,unknown_0x3c);
+  FUN_005d99a0(param_2,unknown_0x50);
+  FUN_005d99a0(param_2,unknown_0x64);
+  FUN_005d99a0(param_2,unknown_0x68);
+  FUN_005d99a0(param_2,unknown_0x6c);
+  VC1(param_2,12,unknown_0xf0);
+  VC1(param_2,12,unknown_0xf4);
+  VC1(param_2,12,unknown_0xf8);
+  VC1(param_2,12,unknown_0xfc);
+  VC1(param_2,8,unknown_0x100);
+  VC1(param_2,8,unknown_0x104);
+  VC1(param_2,8,unknown_0x108);
+  VC1(param_2,8,unknown_0x10c);
   cVar1 = VC0(param_2,18);
   return cVar1 == '\0';
 }

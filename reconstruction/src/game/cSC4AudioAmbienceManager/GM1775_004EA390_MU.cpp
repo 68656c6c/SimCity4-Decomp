@@ -1,29 +1,4 @@
 #include <list>
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4AudioAmbienceManager_00a93768_VT_004EA390 {        // vtable 00a93768, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0_004EA390(int, int);   // +0x0
-    virtual int slot1_004EA390();   // +0x4
-    virtual int slot2_004EA390();   // +0x8
-    virtual int slot3_004EA390();   // +0xc
-    virtual int slot4_004EA390();   // +0x10
-};
-struct cSC4AudioAmbienceManager_00a9378c_VT_004EA390 {        // vtable 00a9378c, 14 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int GetInstanceID();   // +0xc
-    virtual int SetInstanceID(int);   // +0x10
-    virtual int GetProjectionMatrixEntries_004EA390();   // +0x14
-    virtual int IsServiceRunning_004EA390();   // +0x18
-    virtual int SetReadOnly_004EA390(int);   // +0x1c
-    virtual int Init();   // +0x20
-    virtual int Shutdown();   // +0x24
-    virtual int OnTick_004EA390(int);   // +0x28
-    virtual int DoMessage(int);   // +0x2c
-    virtual int GetServiceTickPriority_004EA390();   // +0x30
-    virtual int slot13_004EA390(int);   // +0x34
-};
-// ---- end generated types ----
 //@@block 004EA390
 struct __declspec(novtable) G14j_I0_004EA390 { virtual void a0_004EA390(); };
 struct G14j_I1_004EA390 { virtual void a1_004EA390(); };

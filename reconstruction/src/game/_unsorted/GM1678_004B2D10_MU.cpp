@@ -1,13 +1,9 @@
 //@@block 004B2D10
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_004B2D10; typedef unsigned int undefined4; typedef unsigned long long undefined5_004B2D10;
-typedef unsigned long long undefined6_004B2D10; typedef unsigned long long undefined7_004B2D10; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_004B2D10; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_004B2D10; typedef unsigned int uint3_004B2D10;
-typedef int code(...); typedef long double float10_004B2D10; typedef unsigned short wchar16_004B2D10; typedef int bool32_004B2D10;
-typedef unsigned int dword_004B2D10; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_004B2D10;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong_004B2D10; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_004B2D10;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -240,91 +236,6 @@ typedef unsigned int dword_004B2D10; typedef unsigned short word; typedef unsign
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Type propagation algorithm not settling */ /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_004afe50_004B2D10(int *arg1, int _edx, undefined4 arg2, int arg3);
-undefined4 *  FUN_004b0110_004B2D10(undefined4 *arg1, int arg2, int *arg3);
-void __fastcall FUN_004b01c0_004B2D10(int *arg1, int _edx, undefined4 arg2, float arg3);
-uint __fastcall FUN_004b02a0_004B2D10(int *arg1, int _edx, int arg2, uint arg3);
-undefined4 *  FUN_004b0440_004B2D10(int *arg1, int *arg2, undefined4 *arg3);
-/* WARNING: Removing unreachable block (ram,0x004b07ac) */ uint __fastcall CheckIntersection_004B06F0_004B2D10(int *arg1, int _edx, int *arg2, undefined4 arg3, undefined4 arg4, undefined4 *arg5);
-void __fastcall UnmarkTrainInCell_004B0840_004B2D10(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-undefined4 __fastcall GetTrainJunctionPath_004B0930_004B2D10(int arg1, int _edx, uint arg2, byte arg3);
-void __fastcall SwitchStoplightStates_004B0A00_004B2D10(int *arg1, int _edx, int *arg2);
-int * __fastcall FindNetworkTile_004B0B20_004B2D10(int *arg1, int _edx, int arg2, uint arg3);
-void __fastcall FUN_004b0be0_004B2D10(undefined4 *arg1, int _edx, int *arg2);
-undefined4  FUN_004b1090_004B2D10(...);
-void __fastcall FUN_004b19f0_004B2D10(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-/* WARNING: Removing unreachable block (ram,0x004b1b76) */ int __fastcall FUN_004b1b60_004B2D10(int arg1, int _edx, uint arg2, byte arg3, int *arg4, undefined2 *arg5);
-undefined4 __fastcall FUN_004b1c00_004B2D10(int *arg1, int _edx, int *arg2, int arg3);
-undefined4 * __fastcall FUN_004b2450_004B2D10(undefined4 *arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_004b2510_004B2D10(int arg1, int _edx, undefined4 *arg2, uint *arg3);
-void __fastcall FUN_004b2640_004B2D10(int arg1);
-void  FUN_004b2830_004B2D10(...);
-int * __fastcall FUN_004b28c0_004B2D10(int *arg1, int _edx, int arg2);
-int * __fastcall FUN_004b2970_004B2D10(int *arg1, int _edx, int arg2);
-undefined1 __fastcall FUN_004b2d10_004B2D10(int *arg1, int _edx, int *arg2, undefined4 arg3);
-void __fastcall FUN_004b2de0_004B2D10(int arg1, int _edx, int *arg2);
-void __fastcall FUN_004b2f70_004B2D10(int *arg1, int _edx, float arg2);
-void __fastcall FUN_004b3180_004B2D10(int arg1, int _edx, int *arg2);
-int __fastcall FUN_004b3200_004B2D10(int arg1, int _edx, uint *arg2);
-void __fastcall FUN_004b32e0_004B2D10(int arg1);
-/* WARNING: Removing unreachable block (ram,0x004b3445) */ undefined4 __fastcall FUN_004b3380_004B2D10(int arg1, int _edx, int *arg2);
-void __fastcall FUN_004b34a0_004B2D10(int arg1, int _edx, int *arg2, int *arg3);
-void  FUN_004b3580_004B2D10(...);
-void __fastcall FUN_004b3810_004B2D10(int arg1, int _edx, undefined4 *arg2, uint *arg3);
-void __fastcall FUN_004b38b0_004B2D10(int arg1, int _edx, undefined4 *arg2, uint *arg3);
-void __fastcall FUN_004b3a30_004B2D10(undefined4 *arg1);
-void __fastcall FUN_004b3d60_004B2D10(int arg1, int _edx, int arg2, uint arg3, undefined4 arg4);
-uint FUN_00411870_004B2D10(...);
-uint FUN_00413e60_004B2D10(...);
-uint FUN_00413fe0_004B2D10(...);
-uint FUN_00462c10_004B2D10(...);
-uint FUN_004696c0_004B2D10(...);
-uint FUN_004ae6d0_004B2D10(...);
-uint FUN_004ae850_004B2D10(...);
-uint FUN_004aee70_004B2D10(...);
-uint FUN_004afb80_004B2D10(...);
-uint FUN_004afc20_004B2D10(...);
-uint FUN_004afce0_004B2D10(...);
-uint FUN_004b00b0_004B2D10(...);
-uint FUN_004b0390_004B2D10(...);
-uint FUN_004b03e0_004B2D10(...);
-uint FUN_004b1110_004B2D10(...);
-uint FUN_004b19a0_004B2D10(...);
-uint FUN_004b2330_004B2D10(...);
-uint FUN_004b23b0_004B2D10(...);
-uint FUN_004b24c0_004B2D10(...);
-uint FUN_004b2610_004B2D10(...);
-uint FUN_004b2e70_004B2D10(...);
-uint FUN_004b2f30_004B2D10(...);
-uint FUN_004b3150_004B2D10(...);
-uint FUN_004b3950_004B2D10(...);
-uint FUN_004dc710_004B2D10(...);
-uint FUN_004f0940_004B2D10(...);
-uint FUN_0051ca60_004B2D10(...);
-uint FUN_005650a0_004B2D10(...);
-uint FUN_00584660_004B2D10(...);
-uint FUN_00626240_004B2D10(...);
-uint FUN_00645a60_004B2D10(...);
-uint FUN_006f1530_004B2D10(...);
-uint FUN_006f1570_004B2D10(...);
-uint FUN_007ebd30_004B2D10(...);
-uint FUN_008793ec_004B2D10(...);
-uint FUN_0090cf54_004B2D10(...);
-uint FUN_0090cf63_004B2D10(...);
-uint FUN_00913a46_004B2D10(...);
-uint FUN_009eef04_004B2D10(...);
-extern undefined DAT_00b207e4_004B2D10;
-extern undefined DAT_00b217f0_004B2D10;
-extern undefined DAT_00b21c7c_004B2D10;
-extern undefined DAT_00b21c80_004B2D10;
-extern undefined DAT_00b21c98_004B2D10;
-extern undefined DAT_00b43cec_004B2D10;
-extern undefined PTR_FUN_00a8fea0_004B2D10;
-extern undefined PTR_FUN_00a8feb8_004B2D10;
-extern undefined PTR_FUN_00a8fec8_004B2D10;
-extern undefined PTR_FUN_00a8fed8_004B2D10;
-extern undefined _DAT_00b21c90_004B2D10;
-extern undefined _DAT_00b21c94_004B2D10;
 
 /* mac: cSC4TrafficNetworkMap::UpdateNetworkOccupancyInfo (mac 001e882c, fp) */
 

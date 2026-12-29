@@ -9,57 +9,18 @@ template<> struct Fill<0> {};
 
 extern "C"
 {
-	__declspec(dllimport) int __stdcall GetVersionExA_008F37E0(void *v);
 	__declspec(dllimport) void *__stdcall GetDC_008F37E0(void *hwnd);
 	__declspec(dllimport) int __stdcall ReleaseDC_008F37E0(void *hwnd, void *hdc);
-	__declspec(dllimport) int __stdcall GetDeviceCaps_008F37E0(void *hdc, int index);
-	__declspec(dllimport) int __stdcall GetSystemMetrics_008F37E0(int index);
-	__declspec(dllimport) int __stdcall EnumDisplaySettingsA_008F37E0(const char *dev, uint32_t mode, void *dm);
-	__declspec(dllimport) long __stdcall ChangeDisplaySettingsA_008F37E0(void *dm, uint32_t flags);
-	__declspec(dllimport) void *__stdcall CreateCompatibleDC_008F37E0(void *hdc);
-	__declspec(dllimport) void *__stdcall CreateDIBSection_008F37E0(void *hdc, const void *bmi, uint32_t usage, void **bits, void *section, uint32_t offset);
-	__declspec(dllimport) void *__stdcall SelectObject_008F37E0(void *hdc, void *obj);
-	__declspec(dllimport) int __stdcall DeleteObject_008F37E0(void *obj);
-	__declspec(dllimport) int __stdcall DeleteDC_008F37E0(void *hdc);
-	__declspec(dllimport) int __stdcall GdiFlush_008F37E0();
-	__declspec(dllimport) int __stdcall SetStretchBltMode_008F37E0(void *hdc, int mode);
-	__declspec(dllimport) int __stdcall BitBlt(void *hdc, int x, int y, int w, int h, void *src, int sx, int sy, uint32_t rop);
 	__declspec(dllimport) void *__stdcall LoadLibraryA_008F37E0(const char *name);
-	__declspec(dllimport) int __stdcall FreeLibrary_008F37E0(void *mod);
 	__declspec(dllimport) void *__stdcall GetProcAddress_008F37E0(void *mod, const char *name);
-	__declspec(dllimport) int __stdcall GetClientRect_008F37E0(void *hwnd, void *rc);
-	__declspec(dllimport) int __stdcall ClientToScreen_008F37E0(void *hwnd, void *pt);
 }
 
-struct sOSVersion_008F37E0   // OSVERSIONINFOA
-{
-	uint32_t size, major, minor, build, platform;
-	char text[128];
-};
-struct sBmi_008F37E0
-{
-	uint32_t biSize, biWidth, biHeight;
-	uint16_t biPlanes, biBitCount;
-	uint32_t biCompression, biSizeImage, biXPels, biYPels, biClrUsed, biClrImportant;
-};
-struct sDevMode_008F37E0
-{
-	char name[0x24];
-	uint16_t dmSize, dmDriverExtra;
-	uint32_t dmFields;
-	char pad[0x68 - 0x2c];
-	uint32_t bpp, pelsW, pelsH;
-	char pad2[0x28];
-};
 struct sSurf_008F37E0
 {
 	char *bits;
 	int pitch, w, h, bpp;
 	uint32_t rmask, gmask, bmask, amask;
 };
-
-bool IsWin95Dib_008F37E0();
-extern int gDibIsWin95_008F37E0;   // 0x00B623EC (0 unknown, 1 yes, 2 no)
 
 struct sMode_008F37E0 { uint32_t index; uint32_t w, h, bpp, d4, d5, d6, d7, d8, d9, d10, d11, d12; };   // 0x34 bytes
 
@@ -90,68 +51,6 @@ public:
 	virtual bool Draw_008F37E0(int x, int y, int cw, int ch) = 0;
 	virtual bool DrawAll_008F37E0() = 0;
 };
-
-class cDib_008F37E0 : public cBackBufIf_008F37E0, public cRZRefCount
-{
-public:
-	cDib_008F37E0();
-	~cDib_008F37E0();
-	virtual bool QueryInterface(uint32_t iid, void **ppv);
-	virtual uint32_t AddRef() { return cRZRefCount::AddRef(); }
-	virtual uint32_t Release() { return cRZRefCount::Release(); }
-	virtual bool Init() { return true; }
-	virtual void Shutdown();
-	virtual void Reset() {}
-	virtual bool EnumModes_008F37E0();
-	virtual int GetModeCount_008F37E0();
-	virtual void GetMode_008F37E0(int idx, sMode_008F37E0 *out);
-	virtual int v9_008F37E0() { return 0; }
-	virtual int Open(void *hwndA, int wA, int hA, int unused, bool fullscreen);
-	virtual void Close();
-	virtual int IsOpen();
-	virtual bool v13_008F37E0() { return false; }
-	virtual int v14_008F37E0() { return 1; }
-	virtual bool Lock(sSurf_008F37E0 *out);
-	virtual void v16_008F37E0() {}
-	virtual int v17_008F37E0() { return (int)hdcMem; }
-	virtual void v18_008F37E0(int a) {}
-	virtual bool Realize_008F37E0(bool a);
-	virtual bool v20_008F37E0() { return true; }
-	virtual bool Draw_008F37E0(int x, int y, int cw, int ch);
-	virtual bool DrawAll_008F37E0() { return Draw_008F37E0(0, 0, w, h); }
-	void* hwnd;
-	void* hdc;
-	void* hdcMem;
-	void* hbm;
-	void* hold;
-	char* bits;
-	int w;
-	int h;
-	bool modeChanged;
-	bool ddLoaded;
-	char pad2E[0x2];
-	void* hmod;
-	void* hdd;
-	void* pOpen;
-	void* pDraw;
-	void* pClose;
-	void* pReal;
-	sBmi_008F37E0 bmi;
-	sDevMode_008F37E0 dm;
-	std::vector<sMode_008F37E0> modes;
-};
-
-
-
-
-
-
-
-
-
-
-
-
 
 #pragma code_seg()
 
@@ -230,16 +129,6 @@ struct IDD_008F37E0
 	virtual long __stdcall SetCooperativeLevel_008F37E0(void*,unsigned long);
 	virtual long __stdcall SetDisplayMode_008F37E0(unsigned long,unsigned long,unsigned long,unsigned long,unsigned long);
 };
-struct sDDSD_008F37E0
-{
-	uint32_t dwSize, dwFlags, dwHeight, dwWidth, lPitch, dwBackBufferCount, dwRefresh, dwAlphaBitDepth, dwReserved;
-	void *lpSurface;
-	uint32_t ck[8];
-	uint32_t pfSize, pfFlags, pfFourCC, pfBpp, pfR, pfG, pfB, pfA;
-	uint32_t caps;
-};
-struct sRect_008F37E0 { int l, t, r, b; };
-struct sDDCaps_008F37E0 { uint32_t dwSize, dwCaps; char pad[0x17c - 8]; };
 struct sDDPF_008F37E0 { uint32_t size, flags, fourcc, bpp, r, g, b, a; };
 
 class cDDraw_008F37E0 : public cBackBufIf_008F37E0, public cRZRefCount

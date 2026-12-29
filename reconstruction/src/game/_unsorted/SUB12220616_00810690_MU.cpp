@@ -2,14 +2,9 @@
 #include <vector>
 #include <algorithm>
 #include "gzcom.h"
+#include "cRZRect.h"
 #define SLOT_00810690(n) virtual void vfn_##n();
 #define SLOT4_00810690(n) SLOT_00810690(n##0) SLOT_00810690(n##4) SLOT_00810690(n##8) SLOT_00810690(n##c)
-struct cRZRect
-{
-	cRZRect() {}
-	void Set(int l, int t, int r, int b) { left = l; top = t; right = r; bottom = b; }
-	int left, top, right, bottom;
-};
 class cIGZIStream_00810690
 {
 public:

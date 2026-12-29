@@ -1,31 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4NetworkToolUI_00aa9128_VT_00647000 {        // vtable 00aa9128, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0_00647000(int, int);   // +0x0
-    virtual int slot1_00647000();   // +0x4
-    virtual int slot2_00647000();   // +0x8
-    virtual int DoWinProcMessage_00647000(int, int);   // +0xc
-    virtual int DoWinMsg_00647000(int, int, int, int, int);   // +0x10
-};
-struct cSC4NetworkToolUI_00aa9140_VT_00647000 {        // vtable 00aa9140, 17 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Shutdown();   // +0xc
-    virtual int ViewInputControlId_00647000();   // +0x10
-    virtual int CursorId_00647000();   // +0x14
-    virtual int PenWidth_00647000();   // +0x18
-    virtual int EnterUI_00647000();   // +0x1c
-    virtual int LeaveUI_00647000();   // +0x20
-    virtual int OnMouseDownL_00647000(int, int, int);   // +0x24
-    virtual int OnMouseUpL_00647000(int, int, int);   // +0x28
-    virtual int OnMouseMove_00647000(int, int, int);   // +0x2c
-    virtual int CancelInput_00647000();   // +0x30
-    virtual int IsActive_00647000();   // +0x34
-    virtual int DirectionalCursorBase_00647000();   // +0x38
-    virtual int LastDragDirection_00647000();   // +0x3c
-    virtual int AttachToView_00647000(int);   // +0x40
-};
-// ---- end generated types ----
 //@@block 00647000
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

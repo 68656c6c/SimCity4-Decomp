@@ -1,8 +1,6 @@
 // flags: o1
 // f36: IME text edit window class family 0x995043-0x9960ED (raw vptr stores, stand-in structs).
 typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 #define VF(t, o) (*(t *)((char *)this + (o)))
 
@@ -11,13 +9,6 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 #define VS(N, R, ARGS) struct VS##N : Fill<N> { virtual R s##N ARGS = 0; };
 
-class IQI
-{
-public:
-	virtual bool QI(uint32_t, void **) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 void __cdecl operator delete[](void *);
 void RZSTLFree(void *);
 extern "C" void *__stdcall ImmGetContext(void *);

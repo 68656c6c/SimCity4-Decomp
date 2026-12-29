@@ -1,174 +1,11 @@
 //@@block 007C0EF0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cWinBMPView_VT {        // vtable 00aba770, 156 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-    virtual int Init();   // +0x10
-    virtual int Shutdown();   // +0x14
-    virtual int ToChar();   // +0x18
-    virtual int SetWindowManager(int);   // +0x1c
-    virtual int ModuleName();   // +0x20
-    virtual int SetKeyboard(int);   // +0x24
-    virtual int GetMainWindow();   // +0x28
-    virtual int Get3DPosZ();   // +0x2c
-    virtual int SetParentWin(int);   // +0x30
-    virtual int GetChildCount();   // +0x34
-    virtual int ChildAdd(int);   // +0x38
-    virtual int ChildRemove(int);   // +0x3c
-    virtual int ChildDelete();   // +0x40
-    virtual int ChildDeleteAbsolute(int);   // +0x44
-    virtual int ChildDeleteAll();   // +0x48
-    virtual int ChildExists(int);   // +0x4c
-    virtual int ChildExists_20(int);   // +0x50
-    virtual int IsWinInParentChain(int);   // +0x54
-    virtual int IsWinInChildChain(int);   // +0x58
-    virtual int PullToFront();   // +0x5c
-    virtual int SendToBack();   // +0x60
-    virtual int ChildToFront(int);   // +0x64
-    virtual int ChildToFront_26(int);   // +0x68
-    virtual int ChildToBack(int);   // +0x6c
-    virtual int ChildStepFront(int);   // +0x70
-    virtual int ChildStepBack(int);   // +0x74
-    virtual int MoveRelativeTo(int, int);   // +0x78
-    virtual int ChildMoveRelative(int, int, int);   // +0x7c
-    virtual int EnumChildren(int, int, int);   // +0x80
-    virtual int SortChildren(int, int, int);   // +0x84
-    virtual int GetChildWindowFromID(int);   // +0x88
-    virtual int GetChildWindowFromIDRecursive(int);   // +0x8c
-    virtual int GetChildAs(int, int, int);   // +0x90
-    virtual int GetChildAsRecursive(int, int, int);   // +0x94
-    virtual int GetWindowFromPoint();   // +0x98
-    virtual int GetChildWindowFromPoint(int, int);   // +0x9c
-    virtual int GetChildWindowFromCursorPoint(int, int);   // +0xa0
-    virtual int GetW();   // +0xa4
-    virtual int GetH();   // +0xa8
-    virtual int GetL();   // +0xac
-    virtual int GetT();   // +0xb0
-    virtual int GetR();   // +0xb4
-    virtual int GetB();   // +0xb8
-    virtual int GetArea(int);   // +0xbc
-    virtual int GetArea_48();   // +0xc0
-    virtual int GetAreaAbsolute(int);   // +0xc4
-    virtual int GetAreaAbsolute_50();   // +0xc8
-    virtual int SetW(int);   // +0xcc
-    virtual int SetH(int);   // +0xd0
-    virtual int SetSize(int, int);   // +0xd4
-    virtual int SetArea(int);   // +0xd8
-    virtual int slot55(int, int, int, int);   // +0xdc
-    virtual int GZWinMoveTo(int, int);   // +0xe0
-    virtual int GZWinOffset(int, int);   // +0xe4
-    virtual int FitRectToWindow(int, int);   // +0xe8
-    virtual int ScreenToWindowCoordinates(int, int);   // +0xec
-    virtual int WindowToScreenCoordinates(int, int);   // +0xf0
-    virtual int WindowToWindowCoordinates(int, int, int);   // +0xf4
-    virtual int IsPointInWindowScreenCoordinates(int, int);   // +0xf8
-    virtual int GetID();   // +0xfc
-    virtual int SetID(int);   // +0x100
-    virtual int GetInstanceID();   // +0x104
-    virtual int SetInstanceID(int);   // +0x108
-    virtual int GetFlag(int);   // +0x10c
-    virtual int SetFlag(int, int);   // +0x110
-    virtual int ShowWindow();   // +0x114
-    virtual int HideWindow();   // +0x118
-    virtual int IsVisible();   // +0x11c
-    virtual int IsEnabled();   // +0x120
-    virtual int GetCaption();   // +0x124
-    virtual int SetCaption();   // +0x128
-    virtual int GetKeyboardAccelerator();   // +0x12c
-    virtual int SetKeyboardAccelerator(int);   // +0x130
-    virtual int AccelerateKeyboardMsg(int);   // +0x134
-    virtual int GetKeyEquivalent();   // +0x138
-    virtual int SetKeyEquivalent(int);   // +0x13c
-    virtual int CheckKeyEquivalent(int, int);   // +0x140
-    virtual int MakeKeyEquivalent(int, int);   // +0x144
-    virtual int IsChildKeyEquivalent(int, int);   // +0x148
-    virtual int ProcessCursorMessage(int);   // +0x14c
-    virtual int UpdateCursor();   // +0x150
-    virtual int SetCursor(int, int);   // +0x154
-    virtual int SetNotificationTarget(int);   // +0x158
-    virtual int GetAntialiasing();   // +0x15c
-    virtual int GZPaint();   // +0x160
-    virtual int Plot();   // +0x164
-    virtual int CalcAbsoluteArea();   // +0x168
-    virtual int InvalidateSelf();   // +0x16c
-    virtual int InvalidateSelfAndParents();   // +0x170
-    virtual int GetDrawContext();   // +0x174
-    virtual int GetBufferToDrawTo();   // +0x178
-    virtual int SetBufferToDrawTo();   // +0x17c
-    virtual int SetBufferToDrawToRecursive();   // +0x180
-    virtual int SetAreaToDrawTo();   // +0x184
-    virtual int SetAreaToDrawToRecursive();   // +0x188
-    virtual int GetAreaToDrawTo();   // +0x18c
-    virtual int PrivateBuffer(int);   // +0x190
-    virtual int GetPrivateBuffer();   // +0x194
-    virtual int GetFillColor(int);   // +0x198
-    virtual int SetFillColor();   // +0x19c
-    virtual int GetFillColor_104(int, int, int);   // +0x1a0
-    virtual int SetFillColor_105(int);   // +0x1a4
-    virtual int SetFillColor_106(int);   // +0x1a8
-    virtual int SetFillColor_107(int, int, int);   // +0x1ac
-    virtual int MakeFillColor(int, int, int);   // +0x1b0
-    virtual int SetFadeEffectPeriod(int, int);   // +0x1b4
-    virtual int GetFadeEffectPeriod(int, int);   // +0x1b8
-    virtual int SetShadeColor(int);   // +0x1bc
-    virtual int GetShadeColor(int);   // +0x1c0
-    virtual int GetParam(int, int);   // +0x1c4
-    virtual int SetParam(int, int);   // +0x1c8
-    virtual int EnumParams(int, int);   // +0x1cc
-    virtual int AddMessageFilter(int);   // +0x1d0
-    virtual int RemoveMessageFilter(int);   // +0x1d4
-    virtual int SetSize_118(int);   // +0x1d8
-    virtual int CenterWindowInRect(int);   // +0x1dc
-    virtual int CenterWindowInRect_120(int);   // +0x1e0
-    virtual int IsPointInWindowWindowCoordinates(int, int);   // +0x1e4
-    virtual int IsPointInWindowParentCoordinates(int, int);   // +0x1e8
-    virtual int PlotComposite();   // +0x1ec
-    virtual int PlotPresent();   // +0x1f0
-    virtual int SetFillColorRGB(int);   // +0x1f4
-    virtual int GetFillColorRGB();   // +0x1f8
-    virtual int ConvertPackedRGBToNative(int);   // +0x1fc
-    virtual int ConvertNativeToPackedRGB(int);   // +0x200
-    virtual int DebugInstanceTag(int);   // +0x204
-    virtual int GZOnKeyDown(int, int);   // +0x208
-    virtual int IsKeyToBePassed(int, int);   // +0x20c
-    virtual int GZOnSetFocus(int);   // +0x210
-    virtual int DebugInstanceTag_133(int);   // +0x214
-    virtual int GZOnMouseDownL(int, int, int);   // +0x218
-    virtual int GZOnMouseDownR(int, int, int);   // +0x21c
-    virtual int GZOnMouseUpL(int, int, int);   // +0x220
-    virtual int GZOnMouseUpR(int, int, int);   // +0x224
-    virtual int OnMouseDownL(int, int, int);   // +0x228
-    virtual int GZOnMouseWheel(int, int, int, int);   // +0x22c
-    virtual int KeyToFileName(int, int);   // +0x230
-    virtual int DebugInstanceTag_141(int);   // +0x234
-    virtual int DebugInstanceTag_142(int);   // +0x238
-    virtual int KeyToFileName_143(int, int);   // +0x23c
-    virtual int SendMsg(int, int, int, int, int);   // +0x240
-    virtual int SendMsg_145(int, int);   // +0x244
-    virtual int PostMsg(int, int, int, int, int);   // +0x248
-    virtual int PostMsg_147(int, int);   // +0x24c
-    virtual int slot148(int);   // +0x250
-    virtual int is_point_transparent(int, int);   // +0x254
-    virtual int create_private_buffer(int, int);   // +0x258
-    virtual int AsIGZWin(int);   // +0x25c
-    virtual int slot152(int);   // +0x260
-    virtual int GetBMP(int);   // +0x264
-    virtual int SetAlphaBlending(int);   // +0x268
-    virtual int GetAlphaBlending();   // +0x26c
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned char undefined;
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -401,122 +238,19 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-uint __fastcall DoMessage_007BF490(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007bf530(undefined4 *arg1);
-void  FUN_007bf590(...);
-void  FUN_007bf5a0(...);
-void  FUN_007bf5b0(...);
-undefined4 * __fastcall FUN_007bf5e0(undefined4 *arg1);
-undefined4 __fastcall FUN_007bf650(undefined4 arg1, int _edx, byte arg2);
-void __fastcall SetDataSource_007BF670(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-float10  FUN_007bf7b0(double arg1);
-void  FUN_007bf9d0(...);
-undefined4 __fastcall GZOnMouseDownL_007BFB30(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-ushort __fastcall FUN_007bfc50(undefined4 *arg1, int _edx, float arg2);
-bool  FUN_007bfd60(int *arg1, undefined4 arg2);
-undefined4 __fastcall DoMessage_007BFDE0(int arg1, int _edx, uint *arg2);
-undefined4 __fastcall QueryInterface_007BFEE0(int *arg1, int _edx, int arg2, int *arg3);
-undefined4 * __fastcall FUN_007c0120(undefined4 *arg1);
-void __fastcall FUN_007c01d0(undefined4 *arg1);
-undefined4 __fastcall FUN_007c0220(int *arg1);
-/* WARNING: Removing unreachable block (ram,0x007c04ce) */ /* WARNING: Removing unreachable block (ram,0x007c05bb) */ void __fastcall FUN_007c0390(int *arg1);
-undefined4 * __cdecl FUN_007c0730(undefined4 *arg1, int _edx, byte arg2);
-void  FUN_007c07d0(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-undefined4 __fastcall FUN_007c0830(int *arg1, int _edx, float arg2);
-void  FUN_007c0b80(int arg1, float arg2, float arg3, int arg4, undefined4 arg5);
 uint  FUN_007c0ef0(undefined4 arg1, int arg2, int *arg3);
-/* WARNING: Removing unreachable block (ram,0x007c1394) */ void  FUN_007c10f0(int arg1, int arg2, int arg3, int arg4, float arg5, float arg6, int arg7, int arg8);
-/* WARNING: Function: __chkstk replaced with injection: alloca_probe */ bool  FUN_007c1500(undefined4 arg1, int *arg2);
-undefined4 * __fastcall FUN_007c1850(undefined4 *arg1, int _edx, byte arg2);
-bool __fastcall FUN_007c2530(int arg1);
-bool  FUN_007c27a0(...);
-undefined4  FUN_007c2910(...);
-undefined1 __fastcall FUN_007c2960(int arg1, int _edx, int arg2, int arg3, int arg4, int arg5);
-undefined4  FUN_007c2ac0(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
-void  FUN_007c2b40(int *arg1, int arg2);
-undefined4 __fastcall FUN_007c2c10(int *arg1, int _edx, char arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall GetStatsString1_007C2D50(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007c2eb0(undefined4 *arg1, int _edx, int arg2, float *arg3);
-undefined4  FUN_007c3090(...);
-uint __fastcall Read_007C3180(int arg1, int _edx, int *arg2);
-void __fastcall ClearViewportWithSolidColor_007C3350(int arg1, int _edx, undefined4 *arg2);
-uint FUN_00407fa0(...);
-uint FUN_0040ebc0(...);
-uint FUN_00410f00(...);
-uint FUN_00423320(...);
 uint FUN_00454bb0(...);
-uint FUN_0048c290(...);
-uint FUN_005d9730(...);
 uint FUN_005e55e0(...);
-uint FUN_005e5620(...);
-uint FUN_005f4230(...);
-uint FUN_005f4480(...);
-uint FUN_007aa860(...);
-uint FUN_007bec90(...);
-uint FUN_007bed10(...);
-uint FUN_007beff0(...);
-uint FUN_007bf3c0(...);
-uint FUN_007bf820(...);
-uint FUN_007bff20(...);
-uint FUN_007bffc0(...);
-uint FUN_007c0cb0(...);
-uint FUN_007c0e70(...);
-uint FUN_007c61a0(...);
-uint FUN_007d0410(...);
-uint FUN_007d2760(...);
-uint FUN_007d2800(...);
-uint FUN_008d9020(...);
-uint FUN_0090bc54(...);
 uint FUN_0090cf63(...);
-uint FUN_0090ddf1(...);
-uint FUN_0090e478(...);
-uint FUN_009128bf(...);
-uint FUN_00912e7b(...);
 uint FUN_00919e96(...);
 uint FUN_0091a1a6(...);
-uint FUN_009312c0(...);
-uint FUN_009317f0(...);
-uint FUN_00931fd0(...);
-uint FUN_0099be0a(...);
-uint FUN_0099ccf0(...);
-uint FUN_0099d938(...);
-uint FUN_0099e1a2(...);
-uint FUN_009bc06a(...);
-uint FUN_009bc097(...);
-uint FUN_009bc199(...);
-uint FUN_009bc2fa(...);
-uint FUN_009bc4ba(...);
-uint FUN_009d7e63(...);
-uint FUN_009eef04(...);
-uint FUN_009f0a20(...);
 extern undefined DAT_00a85b38;
 extern undefined DAT_00a85c04;
 extern undefined DAT_00a85c08;
 extern undefined DAT_00aa2b54;
 extern undefined DAT_00aa2b58;
 extern undefined DAT_00ab9e80;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43d5c;
-extern undefined DAT_00b4e1dc;
-extern undefined DAT_00b4e1e0;
-extern undefined DAT_00b4e1e4;
-extern undefined DAT_00b4e1e8;
-extern undefined DAT_00b4e1ec;
-extern undefined DAT_00b4e1f0;
-extern undefined DAT_00b4e1f4;
 extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00aba420;
-extern undefined PTR_FUN_00aba430;
-extern undefined PTR_FUN_00aba68c;
-extern undefined PTR_FUN_00aba700;
-extern undefined PTR_FUN_00aba740;
-extern undefined PTR_FUN_00aba770;
-extern undefined PTR_FUN_00abaa38;
-extern undefined PTR_PTR_00a81174;
-extern undefined PTR_PTR_00aba3f8;
-extern undefined PTR_PTR_00aba6c0;
-extern undefined _DAT_00b4e218;
-extern uint iRam00000000;
 
 /* mac: cSC4WinTrendBar::DoMessage (mac 0034ceb0, fp) */
 

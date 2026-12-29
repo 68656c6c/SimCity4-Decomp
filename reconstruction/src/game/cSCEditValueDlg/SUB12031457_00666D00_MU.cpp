@@ -9,15 +9,8 @@ extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-extern char PTR_FUN_00a80810_00666D00;
 void* __cdecl ABI_005e55e0_00666D00(int);
-void* __cdecl FUN_0090cf54_00666D00(int);
-void __cdecl FUN_0090cf63_00666D00(void*);
 char __cdecl ABI_00672d60_00666D00(int, int, int, int);
-char __cdecl FUN_0066e470_00666D00(int);
-void __cdecl FUN_0066e430_00666D00(int, int);
-void __cdecl FUN_0066e9f0_00666D00(void*, int, int, int, void*);
-void __cdecl FUN_0066ddb0_00666D00(void*, void*, int, int);
 
 struct Variant_00666D00 {
     void* vp; void* data; int pad8; short padc; ushort type; uint count;
@@ -36,23 +29,9 @@ struct Variant_00666D00 {
     __forceinline ~Variant_00666D00() { FUN_00915eb5_00666D00(); }
 };
 
-struct Str_00666D00 {
-    void* vp; char* b; char* e; char* c; int f;
-    void FUN_00408480_00666D00(const char*);
-    __forceinline Str_00666D00(const char* s) { FUN_00408480_00666D00(s); }
-    __forceinline Str_00666D00() {
-        b = 0; e = 0; c = 0;
-        char* p = (char*)FUN_0090cf54_00666D00(8);
-        c = p + 8; b = p; e = p; *p = 0;
-        vp = &PTR_FUN_00a80810_00666D00; f = 0;
-    }
-    __forceinline ~Str_00666D00() { vp = &PTR_FUN_00a80810_00666D00; if (b) FUN_0090cf63_00666D00(b); }
-};
-
 struct Win;
 struct IParent_00666D00 { V4 V4 V1 virtual char Notify(int, void*, int); };
 struct IEdit_00666D00 { V1 V1 virtual void Release(); virtual Win* GetWin(); V1 virtual void* Value(); V1 virtual void GetValue(Variant_00666D00*); };
-struct ILabel_00666D00 { V1 V1 virtual void Release(); virtual Win* GetWin(); V1 V1 V1 virtual void Style_00666D00(int, int); };
 
 struct Win {
     V4 V1 V1

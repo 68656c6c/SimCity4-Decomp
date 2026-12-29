@@ -49,20 +49,6 @@ struct cElemC
 	cElemC &operator=(const cElemC &o);   // 0x009B97C6
 };
 
-struct cElemD
-{
-	int32_t i0, i4;
-	cRZString s;   // +8
-	cElemD &operator=(const cElemD &o);   // 0x009B97FB
-};
-
-
-// (cRZString's destructor, called on the member of the local element)
-struct cStrDtor
-{
-	void Destroy();   // 0x00414250
-};
-
 struct cVecPod { float *a, *b, *c; };
 
 // the data interface at +0x2xx of the 0xADF2E8 class: rows of values and their elements

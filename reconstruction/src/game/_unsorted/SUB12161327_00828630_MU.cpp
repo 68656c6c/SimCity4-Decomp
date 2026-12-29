@@ -1,6 +1,5 @@
 typedef unsigned short u16_00828630;
 struct SS_00828630_00828630 { int a; unsigned *p; int pitch; };
-struct RGB_00828630_00828630 { unsigned a, r, g, b; };
 struct ARGB_F00828630_00828630 { unsigned a, r, g, b; };
 __forceinline void Unpack_00828630_00828630(ARGB_F00828630_00828630 &p, unsigned c) { p.a = (c >> 16) & 0x8000; p.r = (c >> 9) & 0x7c00; p.g = (c >> 6) & 0x3e0; p.b = (c >> 3) & 0x1f; }
 inline unsigned Conv_00828630_00828630(unsigned c) { ARGB_F00828630_00828630 p; Unpack_00828630_00828630(p, c); p.g &= 0x3e0; p.g += p.b & 0x1f; p.g += p.a & 0x8000; p.g += p.r & 0x7c00; return p.g | 0xffff0000; }

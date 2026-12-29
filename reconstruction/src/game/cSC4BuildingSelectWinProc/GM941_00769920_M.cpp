@@ -1,13 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4BuildingSelectWinProc_VT {        // vtable 00ab4a78, 6 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int operator_();   // +0x8
-    virtual int DoWinProcMessage(int, int);   // +0xc
-    virtual int DoWinMsg(int, int, int, int, int);   // +0x10
-    virtual int slot5(int);   // +0x14
-};
-// ---- end generated types ----
 //@@block 00769920
 typedef unsigned int uint;
 #define VP_(a,b) a##b
@@ -17,7 +7,6 @@ typedef unsigned int uint;
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Str { void* vt; char* b; char* e; char* c; int x; Str* FUN_00578390(); };
-extern char DAT_00a80810;
 void FUN_0090cf63(void*);
 int FUN_0090f574(Str*, const char*, ...);
 struct Msg { uint type; uint a; uint b; uint c; };

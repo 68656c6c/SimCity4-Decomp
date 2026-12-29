@@ -3,9 +3,6 @@
 // NM 009DC5E8 f151CC20_0 ctor: orig 299 B, ours 299 B, 7 diff lines; vptr stores and member inits
 // NM 009DAE9F cClass84174448 ctor: orig 105 B, ours 105 B, 8 diff lines; base ctor, vptrs, tree member, own fields
 // NM 009DD8D0 bad_cast checked get: orig 64 B, ours 59 B, 25 diff lines; vector element or throw "bad cast"
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 
@@ -26,10 +23,6 @@ template <int O, class R, class A, class B, class C> __forceinline R vcall(void 
 template <int O, class R, class A, class B, class C, class D> __forceinline R vcall(void *o, A a, B b, C c, D d) { return ((VT4<O, R, A, B, C, D> *)o)->s(a, b, c, d); }
 template <int O, class R, class A, class B, class C, class D, class E> __forceinline R vcall(void *o, A a, B b, C c, D d, E e) { return ((VT5<O, R, A, B, C, D, E> *)o)->s(a, b, c, d, e); }
 template <int O, class R, class A, class B, class C, class D, class E, class F> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f) { return ((VT6<O, R, A, B, C, D, E, F> *)o)->s(a, b, c, d, e, f); }
-struct Rect { int l, t, r, b; };
-void RZFree(void *);   // 0x005E5620
-void *RZSTLAlloc(unsigned int);   // 0x0090CF54
-void RZSTLFree(void *);   // 0x0090CF63
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G> struct VT7 : Fill<O / 4> { virtual R s(A, B, C, D, E, F, G) = 0; };
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H> struct VT8 : Fill<O / 4> { virtual R s(A, B, C, D, E, F, G, H) = 0; };
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H, class I> struct VT9 : Fill<O / 4> { virtual R s(A, B, C, D, E, F, G, H, I) = 0; };
@@ -41,19 +34,6 @@ template <int O, class R, class A, class B, class C, class D, class E, class F, 
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H, class I, class J> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f, G g, H h, I i, J j) { return ((VT10<O, R, A, B, C, D, E, F, G, H, I, J> *)o)->s(a, b, c, d, e, f, g, h, i, j); }
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H, class I, class J, class K> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f, G g, H h, I i, J j, K k) { return ((VT11<O, R, A, B, C, D, E, F, G, H, I, J, K> *)o)->s(a, b, c, d, e, f, g, h, i, j, k); }
 
-extern const char hex_lo[];   // 0x00AE5540
-extern const char hex_hi[];   // 0x00AE5554
-
-struct SubF
-{
-	void F93BAEF();   // 0x0093BAEF
-	void F9DBC16();   // 0x009DBC16
-	void F5650A0();   // 0x005650A0
-	void F99784E();   // 0x0099784E
-	void F930B02();   // 0x00930B02
-	void F96EDBC();   // 0x0096EDBC
-	void F91DD53();   // 0x0091DD53
-};
 struct SvcBase
 { unsigned f_0x0; unsigned f_0x4; unsigned f_0x8; char pad_0xc[0x20]; char f_0x2c; char pad_0x2d[0x3]; int f_0x30; int f_0x34; int f_0x38; int f_0x3c; int f_0x40; char pad_0x44[0x14]; int f_0x58; char pad_0x5c[0x108]; int f_0x164; int f_0x168; int f_0x16c; int f_0x170; int f_0x174; int f_0x178; int f_0x17c; char f_0x180; char pad_0x181[0x7]; char f_0x188; char pad_0x189[0x3]; int f_0x18c; char pad_0x190[0x4]; int f_0x194; char pad_0x198[0x10]; char f_0x1a8; char f_0x1a9; char f_0x1aa; char f_0x1ab; char f_0x1ac; char f_0x1ad; char f_0x1ae; 
 	void Dtor9DC172();
@@ -156,8 +136,6 @@ StrmX *StrmX::Ctor9DAE9F()
 	return this;
 }
 
-struct ExcB { char d[12]; ExcB(const char *m); ExcB(const ExcB &o) { *(__int64 *)d = *(const __int64 *)o.d; *(int *)(d + 8) = *(const int *)(o.d + 8); } };   // 0x009F5BDF
-struct CastX { void *at(const unsigned *idx); };
 #pragma code_seg()
 // submitted: ploppable-llama; model claude-opus-5-5
 // replaces: src/o1/cGZWinMgrBase/D37_SvcBase.cpp

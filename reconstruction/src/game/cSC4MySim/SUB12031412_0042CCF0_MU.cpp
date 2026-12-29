@@ -18,8 +18,6 @@ inline void* operator new(unsigned, void* p) { return p; }
 struct Obj578_0042CCF0 : IUnk_0042CCF0 { int a, b, c, d; Obj578_0042CCF0(); };
 void Set603_42CC_0042CCF0(Obj578_0042CCF0* o, unsigned a, unsigned b, int c);
 struct IThing_0042CCF0 : IUnk_0042CCF0 {};
-struct IWin_0042CCF0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual IThing_0042CCF0* GetThing(); };
-struct ISrc1_0042CCF0 { char pad_0xad[0x28]; };
 struct IApp_0042CCF0 {
     virtual void v00_0042CCF0(); virtual void v01_0042CCF0(); virtual void v02_0042CCF0(); virtual void v03_0042CCF0(); virtual void v04_0042CCF0(); virtual void v05_0042CCF0(); virtual void v06_0042CCF0(); virtual void v07_0042CCF0();
     virtual void vfn_0x20(); virtual void v09_0042CCF0(); virtual IThing_0042CCF0* GetThing();

@@ -128,7 +128,6 @@ public:
 };
 typedef void (__cdecl *PFNROWS)(uint8_t *dst, uint32_t a, int pitch, uint32_t b, uint32_t c, uint32_t d);
 void FillFormats(const void *caps, sPixFmt *formats);                 // 0x0088F8D0
-uint32_t FormatCaps(uint32_t index, uint32_t value);                  // 0x0088F770
 void FillTable(uint32_t index, const sPixFmt *formats, uint32_t *out);   // 0x0088F890
 
 class IDD7

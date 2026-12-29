@@ -62,9 +62,6 @@ protected:
 	uint32_t refCount;
 };
 
-// string temporary whose destructor drops the vptr store (ctor 0x00408480)
-struct sStrCD5 { virtual void V0(); std::string s; uint32_t rc; sStrCD5(const char *p); };
-
 // ---- cHtmlParserView model (names inferred) ----
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 struct sTagSetD4 { char pad_0xad[12]; };
@@ -86,14 +83,10 @@ public:
 struct cHtmlItemBlk : public cHtmlItem { cHtmlItemBlk(int kind, int idx); char pad_0xad[4]; };   // 0x908704, size 0x2c
 struct cHtmlItemY : public cHtmlItem { cHtmlItemY(); };   // 0x8FED34, size 0x28
 struct cHtmlItemZ : public cHtmlItem { cHtmlItemZ(); void SetStr(cRZString *s); char pad_0xad[0x14]; };   // SetStr 0x8FE68F   // 0x8FEE14, size 0x3c
-struct cTagEntry { char pad_0xad[0x18]; int id; };
-struct cTagMap { cTagEntry *Find(const sStrCD5 *key); };   // 0x8FEAD9
-extern cTagMap gTagMap;   // 0xB624A4
 
 template <int N> struct Idx4 {};
 template <int N> struct Fill4 : Fill4<N - 1> { virtual void f(Idx4<N>) = 0; };
 template <> struct Fill4<0> {};
-template <int O> struct VCall0b : Fill4<O / 4> { virtual bool s() = 0; };
 struct cColorSvc : Fill4<0x88 / 4> { virtual unsigned MakeColor(long r, long g, long b) = 0; };
 cColorSvc *GetColorSvc();   // 0x913C1A
 struct cHtmlItemTd : public cHtmlItem { cHtmlItemTd(); void F9083C5(cRZString *s); void F8FE64E(cRZString *s); char pad_0xad[0x6c]; };   // ctor 0x908723, size 0x94
@@ -152,13 +145,10 @@ public:
 	void F9056DA();
 	bool TryAttr(const void *name, cRZString *out, int flag);   // 0x90072C
 };
-void __stdcall HtmlAssign(void *dst, cHtmlItem *item);   // 0x8FE6E2
 struct sIntVec { int *b; int *e; void PushBack(const int *p); };   // 0x8FF7B6
 struct sItemVec { void PushBack(cHtmlItem *const *p); };   // 0x8FF785
 
 // ---- vcall helpers (work/d7/prelude.txt) ----
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define VF(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -178,10 +168,6 @@ template <int O, class R, class A, class B, class C> __forceinline R vcall(void 
 template <int O, class R, class A, class B, class C, class D> __forceinline R vcall(void *o, A a, B b, C c, D d) { return ((VT4<O, R, A, B, C, D> *)o)->s(a, b, c, d); }
 template <int O, class R, class A, class B, class C, class D, class E> __forceinline R vcall(void *o, A a, B b, C c, D d, E e) { return ((VT5<O, R, A, B, C, D, E> *)o)->s(a, b, c, d, e); }
 template <int O, class R, class A, class B, class C, class D, class E, class F> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f) { return ((VT6<O, R, A, B, C, D, E, F> *)o)->s(a, b, c, d, e, f); }
-struct Rect { int l, t, r, b; };
-void RZFree(void *);   // 0x005E5620
-void *RZSTLAlloc(unsigned int);   // 0x0090CF54
-void RZSTLFree(void *);   // 0x0090CF63
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G> struct VT7 : Fill<O / 4> { virtual R s(A, B, C, D, E, F, G) = 0; };
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H> struct VT8 : Fill<O / 4> { virtual R s(A, B, C, D, E, F, G, H) = 0; };
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H, class I> struct VT9 : Fill<O / 4> { virtual R s(A, B, C, D, E, F, G, H, I) = 0; };
@@ -197,8 +183,6 @@ template <int O, class R, class A, class B, class C, class D, class E, class F, 
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 #define HAS(i) ((unsigned)(AT(int *, i, 0x20) - AT(int *, i, 0x1c)) > 0)
 extern int gStrACE038[], gStrACDF70[], gStrACE080[], gStrACE094[], gStrACE08C[], gStrACD9DC[];
-size_t Skip90A947(cRZString *t, size_t pos);   // 0x90A947 (cdecl)
-void Parse900138(void *a, void *b);            // cdecl
 
 
 #pragma code_seg(".text$009064B0")
@@ -270,60 +254,6 @@ void ParseColor90AA54(cRZString *s, unsigned *col);   // cdecl
 
 
 
-
-bool IsSpace90A929(cRZString *t, unsigned i);   // cdecl
-unsigned Next90A947(cRZString *t, unsigned i);  // cdecl (shadow of Skip90A947)
-bool IsNameChar8FE5B5(unsigned c);              // cdecl
-void Trim8FEB74(cRZString *s);                  // cdecl
-struct sStrOol { void *vt; std::string s; unsigned rc; ~sStrOol(); };   // dtor 0x414250
-struct sPairSS { cRZString a; sStrOol b; sPairSS(const cRZString &x, const cRZString &y); };   // ctor 0x6004B0
-struct sAttrMap { void Clear(); void Insert(void *out, const sPairSS *p); };   // 0x8FFDC8, 0x901149
-
-
-struct sBuf104 { void Append(const std::string *s, unsigned pos, unsigned n); };   // 0x600450
-
-
-struct sIter { void *node; void *ht; void Next(); };   // 0x8FF7E7
-struct sAttrMapIt { void Begin(sIter *out); };   // 0x97C081
-cRZString *F90F45F(cRZString *self, cRZString *out, unsigned n, unsigned pos, unsigned cnt);   // thiscall-like helper (0x90F45F)
-extern int gStrACD920[], gStrACD914[];
-
-
-struct sTag16 { int w; int key; int col; void *surf; };
-struct sTagVec { sTag16 *b; sTag16 *e; sTag16 *eos; void PushBack(const sTag16 *r); };   // 0x9214A4
-extern sTagVec gTags;   // 0xB62524
-struct sStrB4 { void *vt; std::string s; unsigned rc; sStrB4(); };   // ctor 0x578390, dtor inline (vptr store 0xA80810)
-struct cFmt { cFmt(int k); char b[8]; };   // 0x44A490
-struct cHtmlImageItem : public cHtmlItem { cHtmlImageItem(); char pad_0xad[0x14]; };   // 0x90850E, size 0x3c
-void RefSet(void *r, void *s);
-void ColorBox8D6CF0(void *surf, int a, int b, int c, int d, int col, int e);   // cdecl 0x8D6CF0
-
-
-struct sStrRaw { char b[0x14]; void Ctor(); void Assign(const sStrCD5 &o); };   // 0x578390, 0x424380
-struct sM34r { char b[0xc]; void Ctor(); };        // 0x671890
-struct cSInitr { char b[8]; void Ctor(); };        // 0x930B91
-struct sCVTr { char b[0x14]; void Ctor(); };       // 0x969AD5
-struct sBlkr { char b[0xc]; void Ctor(); };        // 0x87B904
-extern char gHtmlInit6249A0;
-extern int gHtml62494, gHtml62498, gHtml62490, gHtml6249c;
-void F902D4F();
-void F8FF1B9();
-extern int gStrACD4A0[], gStrACE018[], gStrACE00C[];
-struct sV3 { int a, b, c; void Z() { a = 0; b = 0; c = 0; } };
-struct cHtmlParserViewC
-{
-	cHtmlParserViewC();
-	void F8FEEB8(const void *p, int n);
-	void *vt0, *vt1;
-	sM34r m8;
-	int f14; char f18; int f1c; int f20; int f24; char f28, f29, f2a; int f2c, f30;
-	cSInitr s34; void *f3c;
-	sStrRaw s40; int f54; sStrRaw s58; int f6c; sStrRaw s70; sStrRaw s84; sStrRaw s98;
-	sV3 va; int fb8; sV3 vb; sV3 vc;
-	sStrRaw sd4; int fe8; sStrRaw sec; sStrRaw s100; sCVTr s114; int f128, f12c;
-	sStrRaw s130; int f144, f148, f14c, f150, f154; int f158; sV3 vd; sV3 ve; sV3 vf;
-	sStrRaw s180; int f194; sBlkr s198; int f1a4; int f1a8, f1ac, f1b0, f1b4;
-};
 
 #pragma code_seg()
 

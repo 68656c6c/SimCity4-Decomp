@@ -1,42 +1,5 @@
 // 0055C8C0: FP1 V3 returned by value (hidden ptr) * 0.5f, pos += ..., pos.Normalize() (FP5, FP11)
 //@@block 0055C8C0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4Vehicle_00a9d380_VT_0055C8C0 {        // vtable 00a9d380, 25 slots (OpenSC4 ABI tables)
-    virtual int slot0_0055C8C0(int, int);   // +0x0
-    virtual int slot1_0055C8C0();   // +0x4
-    virtual int slot2_0055C8C0();   // +0x8
-    virtual int HasProperty_0055C8C0(int);   // +0xc
-    virtual int GetPropertyList_0055C8C0(int);   // +0x10
-    virtual int GetProperty_0055C8C0(int, int, int);   // +0x14
-    virtual int GetProperty_6_0055C8C0(int, int, int);   // +0x18
-    virtual int GetProperty_7_0055C8C0(int, int);   // +0x1c
-    virtual int GetProperty_8_0055C8C0(int, int);   // +0x20
-    virtual int GetProperty_9_0055C8C0(int);   // +0x24
-    virtual int AddProperty_0055C8C0(int, int, int, int);   // +0x28
-    virtual int AddProperty_11_0055C8C0(int, int, int);   // +0x2c
-    virtual int AddProperty_12_0055C8C0(int, int, int);   // +0x30
-    virtual int AddProperty_13_0055C8C0(int, int, int);   // +0x34
-    virtual int AddProperty_14_0055C8C0(int, int, int);   // +0x38
-    virtual int AddProperty_15_0055C8C0(int, int);   // +0x3c
-    virtual int CopyAddProperty_0055C8C0(int, int);   // +0x40
-    virtual int RemoveProperty_0055C8C0(int, int);   // +0x44
-    virtual int RemoveAllProperties_0055C8C0(int);   // +0x48
-    virtual int EnumProperties_0055C8C0(int, int, int);   // +0x4c
-    virtual int EnumProperties_20_0055C8C0(int, int);   // +0x50
-    virtual int CompactProperties_0055C8C0();   // +0x54
-    virtual int slot22_0055C8C0(int);   // +0x58
-    virtual int slot23_0055C8C0(int);   // +0x5c
-    virtual int slot24_0055C8C0(int);   // +0x60
-};
-struct cSC4Vehicle_00a9d3e4_VT_0055C8C0 {        // vtable 00a9d3e4, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_0055C8C0(int, int);   // +0x0
-    virtual int slot1_0055C8C0();   // +0x4
-    virtual int slot2_0055C8C0();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-// ---- end generated types ----
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 extern const float DAT_00b0a0e8_0055C8C0;

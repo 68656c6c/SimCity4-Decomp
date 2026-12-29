@@ -1,4 +1,3 @@
-struct G108B_005D1520 { virtual void v0(); virtual void v1(); };
 struct G108S_005D1520 { virtual void s0(); };
 struct G108Base_005D1520 { virtual void v0(); virtual void AddRef(); int pad; bool QueryInterface(unsigned id, void **ppv); };
 struct G108A_005D1520 : G108Base_005D1520, G108S_005D1520 { bool QueryInterface(unsigned id, void **ppv); };

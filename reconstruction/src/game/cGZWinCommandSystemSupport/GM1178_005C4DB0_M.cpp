@@ -1,16 +1,4 @@
 //@@block 005C4DB0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cGZWinCommandSystemSupport_VT {        // vtable 00aa1660, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-    virtual int slot4(int);   // +0x10
-    virtual int FinalRelease();   // +0x14
-    virtual int Init();   // +0x18
-    virtual int Shutdown();   // +0x1c
-};
-// ---- end generated types ----
 struct Sub0c { char b[0xc]; void Ctor_00913603(); void Add_0091360F(unsigned id); };
 struct Sub28 { char b[0x18]; void Ctor_0088FEDF(int n); };
 struct C {

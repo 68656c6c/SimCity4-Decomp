@@ -10,25 +10,6 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
 template <> struct Fill<0> {};
 #define IFACE(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
 
-class cRZCriticalSection
-{
-public:
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs->Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection *cs;
-};
-
 struct IComBase
 {
 	virtual long __stdcall QI(const void *, void **) = 0;
@@ -46,12 +27,8 @@ CIFACE(DSSetCurPos, 13, long, (uint32_t));
 CIFACE(DSSetVol, 15, long, (long));
 CIFACE(DSSetPan, 16, long, (long));
 CIFACE(DSSetFreq, 17, long, (uint32_t));
-extern "C" double __cdecl sqrt(double);
-int SndVolToDb(int v);   // 0x00875FFF
 IFACE(S18b, 18, bool, ());
 IFACE(S28i, 28, int, ());
-
-extern uint32_t gSndB11DD8;   // 0x00B11DD8
 
 IFACE(S4v, 4, void, ());
 IFACE(S37d, 37, void, (int));
@@ -59,14 +36,6 @@ IFACE(S6r, 6, uint32_t, ());
 IFACE(S7r, 7, uint32_t, ());
 IFACE(S35v, 35, void, (uint32_t, uint32_t, uint32_t));
 
-struct sZero44
-{
-	uint32_t a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16;
-	sZero44();
-};
-
-struct sRC { uint32_t n; };
-struct sWaveFmt { uint16_t tag, channels; uint32_t rate, avgBytes; uint16_t align, bits; uint16_t cb; };
 IFACE(S16b, 16, bool, ());
 IFACE(S8v, 8, void, ());
 IFACE(S7b, 7, bool, ());

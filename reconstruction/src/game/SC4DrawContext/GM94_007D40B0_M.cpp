@@ -53,7 +53,6 @@ struct G94D_007D40B0 {
   virtual void m51(int);
 };
 struct G94E_007D40B0 { char pad_u1[0x22]; short w; char q[0x68-0x24]; };
-struct G94I_007D40B0 { char pad_u2[0xc]; char *g; };
 struct G94X_007D40B0 { char pad_u3[0x17c]; char f; };
 struct G94T_007D40B0 {
   char pad_u4[0x30]; G94D_007D40B0 *dev; char pad_u5[4]; struct { char pad_u6[0xc]; G94X_007D40B0 *c; } *x38; char pad_0x3c[0x80 - 0x3c];

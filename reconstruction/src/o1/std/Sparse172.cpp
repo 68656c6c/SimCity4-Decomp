@@ -486,7 +486,6 @@ template<class T> typename cRZSparseMatrix<T>::CellIter &cRZSparseMatrix<T>::Cel
 	cell = 0;
 	return *this;
 }
-struct CellFormat40 { int d[10]; };
 template bool cRZSparseMatrix<CellData>::RemoveCol(int, int);
 template int cRZSparseMatrix<CellData>::GetMinUsedCol(int *);
 template cRZSparseMatrix<CellData>::CellIter &cRZSparseMatrix<CellData>::CellIter::operator++();

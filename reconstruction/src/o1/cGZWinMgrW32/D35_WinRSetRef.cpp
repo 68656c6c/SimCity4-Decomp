@@ -1,8 +1,5 @@
 // flags: o1
 // NM 009DAB04 window::SetRef (name inferred): orig 166 B, ours 164 B, 17 diff lines; swaps the ref at +0x40 and relays out the new child
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define VF(t, o) (*(volatile t *)((char *)this + (o)))
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 
@@ -23,10 +20,6 @@ template <int O, class R, class A, class B, class C> __forceinline R vcall(void 
 template <int O, class R, class A, class B, class C, class D> __forceinline R vcall(void *o, A a, B b, C c, D d) { return ((VT4<O, R, A, B, C, D> *)o)->s(a, b, c, d); }
 template <int O, class R, class A, class B, class C, class D, class E> __forceinline R vcall(void *o, A a, B b, C c, D d, E e) { return ((VT5<O, R, A, B, C, D, E> *)o)->s(a, b, c, d, e); }
 template <int O, class R, class A, class B, class C, class D, class E, class F> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f) { return ((VT6<O, R, A, B, C, D, E, F> *)o)->s(a, b, c, d, e, f); }
-struct Rect { int l, t, r, b; };
-void RZFree(void *);   // 0x005E5620
-void *RZSTLAlloc(unsigned int);   // 0x0090CF54
-void RZSTLFree(void *);   // 0x0090CF63
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G> struct VT7 : Fill<O / 4> { virtual R s(A, B, C, D, E, F, G) = 0; };
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H> struct VT8 : Fill<O / 4> { virtual R s(A, B, C, D, E, F, G, H) = 0; };
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H, class I> struct VT9 : Fill<O / 4> { virtual R s(A, B, C, D, E, F, G, H, I) = 0; };
@@ -42,31 +35,7 @@ struct R4
 {
 	int l, t, r, b;
 };
-struct CObj { void Fn9D067F(int a, int x, int y, int z); };   // 0x009D067F
-struct WinC { bool GZOnMouseMove(int x, int z, unsigned flags); };
 
-
-struct RecF2 { int a; R4 r; };
-struct VecF2
-{
-	char *b;
-	char *volatile e;
-	char *c;
-	void resize2(unsigned n, const RecF2 *v);
-	void resize(unsigned n);
-	void erase(char *first, char *last);   // 0x009D1F65
-	void insert_n(char *pos, unsigned count, const RecF2 *v);   // 0x009D2A50
-};
-
-
-
-struct cF172Str { char d[0x14]; cF172Str(const cF172Str &o, unsigned pos, unsigned n); };   // 0x00408BE0
-struct F151 : cF172Str
-{
-	R4 r;
-	int e;
-	F151(const F151 &o);
-};
 
 struct RefHZ { void *p; void Assign(void *np); };   // 0x005447B0
 struct RefI { void *p; RefI(const RefHZ &o); ~RefI() { if (p) vcall<8, void>(p); } };   // 0x004E4BB0

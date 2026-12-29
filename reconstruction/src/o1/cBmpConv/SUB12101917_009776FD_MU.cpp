@@ -16,7 +16,6 @@
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
-extern "C" void *__cdecl memset(void *, int, unsigned int);   // 0x009F1870
 
 template<int N> struct Idx_009776FD {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009776FD<N>) = 0; };
@@ -67,39 +66,6 @@ struct cStreamR_009776FD : cUnkB_009776FD
 	virtual bool SetMode_009776FD(uint32_t m) = 0;   // +0xDC
 	virtual bool Skip(uint32_t n) = 0;      // +0xE0
 };
-struct sTgaHdr_009776FD
-{
-	uint8_t idLen, cmType, imgType, pad3;
-	uint16_t cmFirst, cmLen;
-	uint8_t cmBits, pad9;
-	uint16_t xOrg, yOrg;   // +0xA, +0xC
-	uint16_t width, height;
-	uint8_t bpp, desc;
-};
-bool ReadTgaHeader_009776FD(sTgaHdr_009776FD *h, cStreamR_009776FD *s);   // 0x009778F8 (cdecl)
-struct sPixDesc_009776FD { uint32_t bits, alphaMask, rMask, gMask, bMask; };
-struct sFmtObj_009776FD { char b[20]; sFmtObj_009776FD(void *fmt); };   // 0x009312C0
-struct sBlitter_009776FD
-{
-	char work[0x1000];
-	void Setup_009776FD(sPixDesc_009776FD *src, uint8_t *dstBits, uint32_t dstPitch, uint8_t *srcBits, int srcStride, uint32_t w, uint32_t h, sFmtObj_009776FD *dstFmt);   // 0x00931FD0
-	void Run();   // 0x009317F0
-};
-struct sVec8_009776FD
-{
-	uint8_t *b, *e, *c;
-	sVec8_009776FD(uint32_t n);   // 0x00608EC0
-	~sVec8_009776FD();            // (inline: frees b)
-};
-
-struct sBmpInfoW_009776FD
-{
-	uint32_t size;
-	int width, height;
-	uint16_t planes, bitCount;
-	uint32_t compression, sizeImage, xppm, yppm, clrUsed, clrImportant;
-	uint8_t palette[256][4];
-};
 
 struct sBmpInfo_009776FD
 {
@@ -139,10 +105,6 @@ public:
 	uint32_t *errCap;
 	void ResizeErr_009776FD(uint32_t n, const uint32_t *fill);   // 0x006BDF10
 };
-void *RZNew428_009776FD();   // 0x005E55E0
-void *RZNewN_009776FD(uint32_t n);   // 0x005E55E0
-void RZDelete_009776FD(void *p);   // 0x005E5620
-extern "C" void *__cdecl memset0_009776FD(void *, int, unsigned int);   // 0x00910003
 
 
 

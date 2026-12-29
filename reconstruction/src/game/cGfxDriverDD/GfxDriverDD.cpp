@@ -54,27 +54,9 @@ protected:
 
 struct cGfxMode { int32_t width, height, bits; };
 struct cGfxModeDesc { uint32_t d0, d1, d2, bits, r0, r1, r2, r3; uint8_t pad[0x2d - 0x20]; uint8_t b2d, b2e, b2f; uint32_t d30; };
-// (the cRZString-shaped member at +0x88; only slot 13 is used)
-class cGfxName
-{
-public:
-	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-	virtual void v10(); virtual void v11(); virtual void v12();
-	virtual void Slot13();
-	uint8_t data[0x14 - 4];
-};
 #include <string>
 #include "cRZAutoRefCount.h"
 
-struct cGfxPixFmt
-{
-	int32_t type;
-	uint32_t bits;
-	uint32_t Calc(int32_t t);   // 0x00449500
-	cGfxPixFmt(int32_t t) { type = t; bits = Calc(t); }
-	cGfxPixFmt(const cGfxPixFmt &o) : type(o.type), bits(o.bits) {}
-};
 struct cGfxRect
 {
 	cGfxRect() {}
@@ -82,7 +64,6 @@ struct cGfxRect
 	void Set(int32_t l, int32_t t, int32_t r, int32_t b) { left = l; top = t; right = r; bottom = b; }
 	int32_t left, top, right, bottom;
 };
-struct cGfxDDSCaps2 { uint32_t caps, caps2, caps3, caps4; };
 
 class cIGZFramework : public cIGZUnknown
 {
@@ -111,11 +92,9 @@ protected:
 	T *srv;
 };
 
-extern bool g_b17add;   // 0x00B17ADD
 extern int32_t g_b17ae4;   // 0x00B17AE4
 extern int32_t g_b17ae8;   // 0x00B17AE8
 extern "C" const GUID IID_GfxDD7;   // 0x00AED0C0
-struct cGfxDevice { uint8_t pad[0x4c]; };
 #define protected public
 #define private public
 #include <map>
@@ -210,14 +189,6 @@ struct cGfxState
 	}
 	uint32_t flags;
 	uint32_t w0, w1, w2, w3, w4, w5, w6;
-};
-
-// (the elements of the vector at +0x158)
-struct cGfxSlot
-{
-	cGfxSlot() : v(0) {}
-	cGfxSlot(const cGfxSlot &o) : v(o.v) {}
-	uint32_t v;
 };
 
 class cIGfxDevice : public cIGZUnknown
@@ -330,12 +301,6 @@ public:
 	virtual void cIGfxX_s4() = 0;
 	virtual bool V5() = 0;   // slot 5
 };
-class cIGfxP1 : public cIGZUnknown
-{
-public:
-	virtual void cIGfxP1_s3() = 0;
-	virtual int Slot4() = 0;   // slot 4
-};
 class cIGfxSvcP : public cIGZUnknown
 {
 public:
@@ -354,37 +319,6 @@ public:
 	virtual void cIGfxFactory9_s7() = 0;
 	virtual void cIGfxFactory9_s8() = 0;
 	virtual void Slot9() = 0;   // slot 9
-};
-class cGfxDD7 : public cIGZUnknown
-{
-public:
-	virtual void cGfxDD7_s3() = 0;
-	virtual void cGfxDD7_s4() = 0;
-	virtual void cGfxDD7_s5() = 0;
-	virtual void cGfxDD7_s6() = 0;
-	virtual void cGfxDD7_s7() = 0;
-	virtual void cGfxDD7_s8() = 0;
-	virtual void cGfxDD7_s9() = 0;
-	virtual void cGfxDD7_s10() = 0;
-	virtual void cGfxDD7_s11() = 0;
-	virtual void cGfxDD7_s12() = 0;
-	virtual void cGfxDD7_s13() = 0;
-	virtual void cGfxDD7_s14() = 0;
-	virtual void cGfxDD7_s15() = 0;
-	virtual void cGfxDD7_s16() = 0;
-	virtual void cGfxDD7_s17() = 0;
-	virtual void cGfxDD7_s18() = 0;
-	virtual void cGfxDD7_s19() = 0;
-	virtual void cGfxDD7_s20() = 0;
-	virtual void cGfxDD7_s21() = 0;
-	virtual void cGfxDD7_s22() = 0;
-	virtual long GetAvailableVidMem(cGfxDDSCaps2 *caps, uint32_t *total, uint32_t *free) = 0;   // slot 23
-};
-class cIGfxSurf4 : public cIGZUnknown
-{
-public:
-	virtual void cIGfxSurf4_s3() = 0;
-	virtual void Create(int32_t w, int32_t h, uint32_t flag, cGfxPixFmt fmt) = 0;   // slot 4
 };
 class cIGfxA : public cIGZUnknown
 {

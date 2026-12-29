@@ -1,5 +1,4 @@
 struct Ref_004C5620 { virtual void v0(); virtual void AddRef(); virtual void Release(); };
-void __stdcall B_90da1e();
 struct Obj_004C5620 {
     void *volatile vt0; int p4; void *volatile vt8; void *volatile vtc; Ref_004C5620 *volatile r; int volatile f14;
     Obj_004C5620 *Ctor(Ref_004C5620 *x);

@@ -82,17 +82,6 @@ private:
 	void *platformData;
 };
 
-// Locks a critical section for its lifetime (constructor 0x0048C9F0)
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
-
 class cRZTimer
 {
 public:
@@ -197,44 +186,6 @@ public:
 	virtual uint32_t GetId() = 0;           // +0x30 (used by the 0x206077D2 look-up)
 };
 
-// a child backend implementing 0x406077D2 (listener)
-class cISnd406077D2 : public cIGZUnknown
-{
-public:
-	virtual bool Unused03() = 0;
-	virtual bool Unused04() = 0;
-	virtual void NotifyChildren() = 0;
-	virtual bool Unused06() = 0;
-	virtual bool SetPosition(float x, float y, float z) = 0;                           // +0x1C
-	virtual bool Unused08() = 0;
-	virtual bool SetOrientation(float a, float b, float c, float d, float e, float f) = 0;   // +0x24
-	virtual bool Unused10() = 0;
-};
-
-// a child implementing 0x5B30E7B3 (environment)
-class cISnd5B30E7B3 : public cIGZUnknown
-{
-public:
-	virtual bool Unused03() = 0;
-	virtual bool SetVelocity(float x, float y, float z) = 0;   // +0x10
-	virtual bool Unused05() = 0;
-	virtual bool Unused06() = 0;
-	virtual bool Unused07() = 0;
-	virtual bool SetValueA(float v) = 0;   // +0x20
-	virtual bool Unused09() = 0;
-	virtual bool SetValueB(float v) = 0;   // +0x28
-	virtual bool Unused11() = 0;
-	virtual bool SetValueC(float v) = 0;   // +0x30
-};
-
-// a child implementing 0xAB79E31C
-class cISndAB79E31C : public cIGZUnknown
-{
-public:
-	virtual bool Unused03() = 0;
-	virtual bool SetE(float value, uint32_t arg) = 0;
-};
-
 // Smart pointers with an out-of-line constructor that adds a reference: A has
 // it at 0x0096E773, B at 0x004F20C0 (identical code in two modules).
 template <class T> class cRefA
@@ -336,22 +287,6 @@ typedef std::list<cRefB<cISndHandler> > tHandlerList;
 typedef std::list<cRefB<cIGZUnknown> > tSinkList;
 
 
-// a sound object (interface 0x206077D2)
-class cISnd206077D2 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Stop() = 0;             // +0x24
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual uint32_t GetSoundId() = 0;   // +0x30
-};
-
 // a smart pointer member that releases its object when the owner dies
 template <class T> struct cMemberRef
 {
@@ -364,29 +299,6 @@ template <class T> struct cMemberRef
 	operator T *() const { return p; }
 	T *operator->() const { return p; }
 	T *p;
-};
-
-// the service 0xE0203660 (its slot 7 gives a name)
-class cIServiceE0203660 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual const char *GetName() = 0;   // +0x1C
-};
-
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T *() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
 };
 
 class cISndFaderThread
@@ -676,9 +588,6 @@ protected:
 //  0x0096818B NextConfigName, 0x0096B9CC SetPath: the original leaves out the cRZString destructor's vptr store (dead
 //    store removed); here it is kept, everything else matches.
 
-
-bool UpdateCallback(cIGZUnknown *target, uint32_t tick);   // 0x0096692E (w12_snd.cpp)
-void *RbIncrement(void *node);   // 0x0040D4C0 (_Rb_global<bool>::_M_increment)
 
 #pragma code_seg(".text$00966E8C")
 bool cSndSystem::CreateSound2(uint32_t iid, void **out)

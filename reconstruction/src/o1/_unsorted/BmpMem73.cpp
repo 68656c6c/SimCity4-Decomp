@@ -18,17 +18,6 @@ struct tSizeSrc : Fill<52>
 	virtual uint32_t vSize() = 0;      // +0xD0
 };
 
-struct tObjA : Fill<5>
-{
-	virtual uint32_t TypeId() = 0;     // +0x14
-	virtual bool Put(uint32_t a, void *b) = 0;   // +0x18
-};
-
-struct tObjB : Fill<7>
-{
-	virtual bool Put(uint32_t a, uint32_t b) = 0;   // +0x1C
-};
-
 struct tHelper : Fill<12>
 {
 	virtual uint32_t Value() = 0;      // +0x30

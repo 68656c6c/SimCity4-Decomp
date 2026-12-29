@@ -1,13 +1,11 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
+typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_00512CF0; typedef unsigned int undefined4; typedef unsigned long long undefined5_00512CF0;
-typedef unsigned long long undefined6_00512CF0; typedef unsigned long long undefined7_00512CF0; typedef unsigned long long undefined8;
+typedef unsigned int undefined4;
+typedef unsigned long long undefined8;
 typedef unsigned long long ulonglong_00512CF0; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_00512CF0; typedef unsigned int uint3_00512CF0;
-typedef int code(...); typedef long double float10_00512CF0; typedef unsigned short wchar16_00512CF0; typedef int bool32_00512CF0;
-typedef unsigned int dword_00512CF0; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_00512CF0;
-typedef struct _iobuf_00512CF0 FILE; typedef int BOOL; typedef struct _tiddata_00512CF0 *_ptiddata_00512CF0; bool int3_00512CF0(...);
+typedef unsigned char uchar; typedef signed char sbyte_00512CF0;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -240,66 +238,9 @@ typedef struct _iobuf_00512CF0 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_0050f9c0_00512CF0(int arg1, int _edx, uint *arg2, int *arg3);
-undefined4 __fastcall FUN_00511990_00512CF0(int *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ /* WARNING: Restarted to delay deadcode elimination for space: stack */ void  ReadTuningParameters_00512CF0(...);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00515290_00512CF0(int arg1, int _edx, int *arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00515400_00512CF0(int arg1, int _edx, float *arg2, float arg3, undefined1 *arg4);
-undefined1 __fastcall FUN_00515a80_00512CF0(int *arg1);
-undefined4 __fastcall FUN_005179c0_00512CF0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, int arg4, int *arg5);
-void __fastcall FUN_00518dc0_00512CF0(int *arg1);
-undefined4 __fastcall HandleRemoveAutomaton_0051BD50_00512CF0(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_0051c090_00512CF0(int arg1);
-undefined4 __fastcall ImportLotFlags_0051C5D0_00512CF0(int arg1, int _edx, uint arg2, uint arg3);
-undefined4  FUN_0051d970_00512CF0(int arg1, undefined4 *arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00524180_00512CF0(int *arg1);
-uint  FUN_00526960_00512CF0(int *arg1, int *arg2);
-/* WARNING: Removing unreachable block (ram,0x00529945) */ /* WARNING: Removing unreachable block (ram,0x0052998c) */ void __fastcall FUN_00529680_00512CF0(int arg1);
-uint FUN_00411870_00512CF0(...);
-uint FUN_00413fe0_00512CF0(...);
 uint FUN_004641b0(...);
-uint FUN_004b0390_00512CF0(...);
-uint FUN_004f0940_00512CF0(...);
-uint FUN_00505330_00512CF0(...);
-uint FUN_00512860_00512CF0(...);
-uint FUN_00512940_00512CF0(...);
-uint FUN_00514e70_00512CF0(...);
-uint FUN_00515660_00512CF0(...);
-uint FUN_005172d0_00512CF0(...);
-uint FUN_0051b350_00512CF0(...);
-uint FUN_0051c380_00512CF0(...);
-uint FUN_0051c9f0_00512CF0(...);
-uint FUN_00525a50_00512CF0(...);
-uint FUN_00525aa0_00512CF0(...);
-uint FUN_00526380_00512CF0(...);
-uint FUN_005278e0_00512CF0(...);
-uint FUN_00527d30_00512CF0(...);
-uint DoStopAtStationTick_0054E3D0_00512CF0(...);
-uint FUN_005650a0_00512CF0(...);
-uint FUN_005d76a0_00512CF0(...);
-uint FUN_005e04a0_00512CF0(...);
-uint FUN_005e55e0_00512CF0(...);
-uint FUN_005ea080_00512CF0(...);
 uint FUN_005f4620_00512CF0(...);
-uint FUN_005fb630_00512CF0(...);
-uint FUN_005fd390_00512CF0(...);
-uint FUN_005fd3c0_00512CF0(...);
-uint FUN_005fd480_00512CF0(...);
-uint FUN_005fd4f0_00512CF0(...);
-uint FUN_005fd570_00512CF0(...);
-uint FUN_007c61a0_00512CF0(...);
-uint FUN_00829d20_00512CF0(...);
-uint FUN_008793ec_00512CF0(...);
-uint FUN_0090cf54_00512CF0(...);
-uint FUN_0090cf63_00512CF0(...);
-uint FUN_009139b9_00512CF0(...);
-uint FUN_00913a06_00512CF0(...);
-uint FUN_00913a14_00512CF0(...);
-extern undefined DAT_00000008_00512CF0;
-extern undefined DAT_0000000c_00512CF0;
-extern undefined DAT_00000032_00512CF0;
-extern undefined DAT_00b207e4_00512CF0;
-extern undefined DAT_00b21b8c_00512CF0;
 extern undefined DAT_00b21bc8_00512CF0;
 extern undefined DAT_00b21bcc_00512CF0;
 extern undefined DAT_00b21bd0_00512CF0;
@@ -329,7 +270,6 @@ extern undefined DAT_00b21ca0_00512CF0;
 extern undefined DAT_00b21ca4_00512CF0;
 extern undefined DAT_00b21ca5_00512CF0;
 extern undefined DAT_00b21ca8_00512CF0;
-extern undefined DAT_00b21cac_00512CF0;
 extern undefined DAT_00b21cb4_00512CF0;
 extern undefined DAT_00b21cb8_00512CF0;
 extern undefined DAT_00b21cb9_00512CF0;
@@ -364,16 +304,7 @@ extern undefined DAT_00b21d38_00512CF0;
 extern undefined DAT_00b21d3c_00512CF0;
 extern undefined DAT_00b21d58_00512CF0;
 extern undefined DAT_00b21d5c_00512CF0;
-extern undefined DAT_00b227e0_00512CF0;
 extern undefined DAT_00b43ca8_00512CF0;
-extern undefined DAT_00b43cec_00512CF0;
-extern undefined DAT_00b43cf4_00512CF0;
-extern undefined DAT_00b43d0c_00512CF0;
-extern undefined DAT_00b43d54_00512CF0;
-extern undefined PTR_FUN_00a97d7c_00512CF0;
-extern undefined PTR_FUN_00a97d94_00512CF0;
-extern undefined _DAT_00b09a20_00512CF0;
-extern undefined _DAT_00b09aa4_00512CF0;
 extern undefined _DAT_00b21be8_00512CF0;
 extern undefined _DAT_00b21bec_00512CF0;
 extern undefined _DAT_00b21c8c_00512CF0;
@@ -385,13 +316,7 @@ extern undefined _DAT_00b21ce8_00512CF0;
 extern undefined _DAT_00b21cec_00512CF0;
 extern undefined _DAT_00b21cf0_00512CF0;
 extern undefined _DAT_00b21cf4_00512CF0;
-extern undefined _DAT_00b21cf8_00512CF0;
-extern undefined _DAT_00b21cfc_00512CF0;
-extern undefined _DAT_00b21d00_00512CF0;
 extern undefined _DAT_00b21d40_00512CF0;
-extern uint iRam00000000_00512CF0;
-extern code *pcRam65342866_00512CF0;
-extern uint _bStack_4_00512CF0;
 
 /* mac: cSC4AutomataManager::InitExemplarData (mac 000c8334, const) */
 
@@ -415,7 +340,6 @@ __int64 __cdecl ABI_005fd480_00512CF0(int,int,int);
 char __cdecl ABI_005fd3c0_00512CF0(int,int,int);
 void __cdecl ABI_00512860_00512CF0(int,int,int);
 char __cdecl ABI_005fd390_00512CF0(int,int,int);
-struct TC_004641b0_3_00512CF0 { void FUN_004641b0(int,int,int); };
 void __cdecl ABI_00512940_00512CF0(int,int,int);
 //@@block 00512CF0
 #define VZP_(a,b) a##b

@@ -45,28 +45,6 @@ class cIGZIStream_0087A812 : public cIGZUnknown
 {
 };
 
-class cRZNullOStream_0087A812 : public cIGZOStream_0087A812
-{
-public:
-	cRZNullOStream_0087A812();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-private:
-	uint8_t data[0x10 - 4];
-};
-
-class cRZNullIStream_0087A812 : public cIGZIStream_0087A812
-{
-public:
-	cRZNullIStream_0087A812();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-private:
-	uint8_t data[0x14 - 4];
-};
-
 class cRZCriticalSection
 {
 public:
@@ -76,22 +54,6 @@ public:
 private:
 	void *platformData;
 };
-
-// Locks a critical section for its lifetime (constructor at 0x0048C9F0; see
-// RZMessage2Standard.cpp for why the vtable slot is a plain member).
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
-
-// SetEnvironmentVariable() wrapper (0x0090FF9C)
-bool RZSetEnvironmentVariable_0087A812(const char *name, const char *value);
 
 enum FrameworkState_0087A812
 {

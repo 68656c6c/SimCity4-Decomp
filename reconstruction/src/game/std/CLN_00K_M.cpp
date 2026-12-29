@@ -6,9 +6,6 @@ struct d26Sa_00411840 { virtual void s0_00411840(); virtual void s1_00411840(); 
     virtual int Create_00411840(uint32_t clsid_00411840, uint32_t iid_00411840, void *out_00411840); };
 d26Sa_00411840 *__cdecl d26GetSrv_8793EC_00411840();   
 struct d26G_00411840 { void *p_00411840; };
-unsigned char __fastcall d26G_00472BA0_00411840(char *p_00411840);
-uint32_t d26C_005053E0_00411840();
-uint32_t d26C_005053F0_00411840();
 
 
 
@@ -577,9 +574,6 @@ struct d26Sa_004302E0_00411840 { virtual void s0_004302E0(); virtual void s1_004
     virtual int Create_004302E0(uint32_t clsid_004302E0, uint32_t iid_004302E0, void *out_004302E0); };
 d26Sa_004302E0_00411840 *__cdecl d26GetSrv_8793EC_004302E0();   
 struct d26G_004302E0_00411840 { void *p_004302E0; };
-unsigned char __fastcall d26G_00472BA0_004302E0(char *p_004302E0);
-uint32_t d26C_005053E0_004302E0();
-uint32_t d26C_005053F0_004302E0();
 
 
 
@@ -1148,9 +1142,6 @@ struct d26Sa_005C3EB0_00411840 { virtual void s0_005C3EB0(); virtual void s1_005
     virtual int Create_005C3EB0(uint32_t clsid_005C3EB0, uint32_t iid_005C3EB0, void *out_005C3EB0); };
 d26Sa_005C3EB0_00411840 *__cdecl d26GetSrv_8793EC_005C3EB0();   
 struct d26G_005C3EB0_00411840 { void *p_005C3EB0; };
-unsigned char __fastcall d26G_00472BA0_005C3EB0(char *p_005C3EB0);
-uint32_t d26C_005053E0_005C3EB0();
-uint32_t d26C_005053F0_005C3EB0();
 
 
 
@@ -1719,9 +1710,6 @@ struct d26Sa_00602190_00411840 { virtual void s0_00602190(); virtual void s1_006
     virtual int Create_00602190(uint32_t clsid_00602190, uint32_t iid_00602190, void *out_00602190); };
 d26Sa_00602190_00411840 *__cdecl d26GetSrv_8793EC_00602190();   
 struct d26G_00602190_00411840 { void *p_00602190; };
-unsigned char __fastcall d26G_00472BA0_00602190(char *p_00602190);
-uint32_t d26C_005053E0_00602190();
-uint32_t d26C_005053F0_00602190();
 
 
 
@@ -2290,9 +2278,6 @@ struct d26Sa_007CE170_00411840 { virtual void s0_007CE170(); virtual void s1_007
     virtual int Create_007CE170(uint32_t clsid_007CE170, uint32_t iid_007CE170, void *out_007CE170); };
 d26Sa_007CE170_00411840 *__cdecl d26GetSrv_8793EC_007CE170();   
 struct d26G_007CE170_00411840 { void *p_007CE170; };
-unsigned char __fastcall d26G_00472BA0_007CE170(char *p_007CE170);
-uint32_t d26C_005053E0_007CE170();
-uint32_t d26C_005053F0_007CE170();
 
 
 
@@ -2927,21 +2912,8 @@ void *AlC_00611240_00411840::Alloc_00611240(int n_00611240, int)
 }
 
 
-struct G11Out_00412510_00411840 { void Copy_00412510(const void*); };
-struct G11E1_00412510_00411840 { char p_00412510[0x44]; int loc_00412510; void Get_00412510(G11Out_00412510_00411840* o_00412510); };
 struct G11Nd_00412510_00411840 { G11Nd_00412510_00411840* a_00412510; G11Nd_00412510_00411840* b_00412510; };
 struct G11E2_00412510_00411840 { G11Nd_00412510_00411840* head_00412510; G11Nd_00412510_00411840* Alloc_00412510(int, int); G11E2_00412510_00411840* ctor_00412510(); };
-struct G11E3b_00412510_00411840 { void H_00412510(void*); };
-struct G11E3_00412510_00411840 : G11E3b_00412510_00411840 { char p_00412510[0x1e8 - 0]; char f_00412510; void Exit_00412510(int* o_00412510); };
-struct G11E4_00412510_00411840 { unsigned v_00412510; bool Has_00412510(unsigned e_00412510); };
-struct G11E5_00412510_00411840 { void A_00412510(); void B_00412510(unsigned); void Send_00412510(int); };
-extern bool G11gflag_00412510;
-unsigned __cdecl G11bs_00412510(unsigned, unsigned, unsigned);
-struct G11E6_00412510_00411840 { int p_00412510; unsigned v_00412510; unsigned set_00412510(unsigned a_00412510, unsigned b_00412510); };
-struct G11E7b_00412510_00411840 { bool Close_00412510(int, int); };
-struct G11E7c_00412510_00411840 { void N_00412510(void*); };
-struct G11E7_00412510_00411840 : G11E7b_00412510_00411840 { char p_00412510[0x1e8 - 1]; G11E7c_00412510_00411840* c_00412510; bool Close2_00412510(int, int); };
-struct G11E8_00412510_00411840 { virtual void vfn_0x0(); virtual void AddRef_00412510(); bool QI_00412510(unsigned iid_00412510, void** out_00412510); };
 
 #pragma code_seg(".text$00412510")
 G11E2_00412510_00411840* G11E2_00412510_00411840::ctor_00412510() { head_00412510 = 0; G11Nd_00412510_00411840* n_00412510 = Alloc_00412510(1, 0); n_00412510->a_00412510 = n_00412510; n_00412510->b_00412510 = n_00412510; head_00412510 = n_00412510; return this; }
@@ -2953,21 +2925,8 @@ G11E2_00412510_00411840* G11E2_00412510_00411840::ctor_00412510() { head_0041251
 
 
 
-struct G11Out_00414270_00411840 { void Copy_00414270(const void*); };
-struct G11E1_00414270_00411840 { char p_00414270[0x44]; int loc_00414270; void Get_00414270(G11Out_00414270_00411840* o_00414270); };
 struct G11Nd_00414270_00411840 { G11Nd_00414270_00411840* a_00414270; G11Nd_00414270_00411840* b_00414270; };
 struct G11E2_00414270_00411840 { G11Nd_00414270_00411840* head_00414270; G11Nd_00414270_00411840* Alloc_00414270(int, int); G11E2_00414270_00411840* ctor_00414270(); };
-struct G11E3b_00414270_00411840 { void H_00414270(void*); };
-struct G11E3_00414270_00411840 : G11E3b_00414270_00411840 { char p_00414270[0x1e8 - 0]; char f_00414270; void Exit_00414270(int* o_00414270); };
-struct G11E4_00414270_00411840 { unsigned v_00414270; bool Has_00414270(unsigned e_00414270); };
-struct G11E5_00414270_00411840 { void A_00414270(); void B_00414270(unsigned); void Send_00414270(int); };
-extern bool G11gflag_00414270;
-unsigned __cdecl G11bs_00414270(unsigned, unsigned, unsigned);
-struct G11E6_00414270_00411840 { int p_00414270; unsigned v_00414270; unsigned set_00414270(unsigned a_00414270, unsigned b_00414270); };
-struct G11E7b_00414270_00411840 { bool Close_00414270(int, int); };
-struct G11E7c_00414270_00411840 { void N_00414270(void*); };
-struct G11E7_00414270_00411840 : G11E7b_00414270_00411840 { char p_00414270[0x1e8 - 1]; G11E7c_00414270_00411840* c_00414270; bool Close2_00414270(int, int); };
-struct G11E8_00414270_00411840 { virtual void vfn_0x0(); virtual void AddRef_00414270(); bool QI_00414270(unsigned iid_00414270, void** out_00414270); };
 
 #pragma code_seg(".text$00414270")
 G11E2_00414270_00411840* G11E2_00414270_00411840::ctor_00414270() { head_00414270 = 0; G11Nd_00414270_00411840* n_00414270 = Alloc_00414270(1, 0); n_00414270->a_00414270 = n_00414270; n_00414270->b_00414270 = n_00414270; head_00414270 = n_00414270; return this; }
@@ -3157,10 +3116,6 @@ struct G19V_005DB490_00411840 { void R_005DB490(unsigned n_005DB490, unsigned* v
  void A_005DB490(unsigned n_005DB490); void B_005DB490(unsigned n_005DB490); void C_005DB490(unsigned n_005DB490); };
 #pragma code_seg(".text$005DB490")
 void G19V_005DB490_00411840::C_005DB490(unsigned n_005DB490) { unsigned z_005DB490 = 0; Q_005DB490(n_005DB490, &z_005DB490); }
-
-
-struct G19Vec_00496C50_00411840 { unsigned pad_00496C50; unsigned** last_00496C50; unsigned** end_00496C50;
-  void PB_00496C50(unsigned** v_00496C50); void Ins_00496C50(unsigned** pos_00496C50, unsigned** v_00496C50, unsigned*** pv_00496C50, unsigned n_00496C50, unsigned m_00496C50); };
 
 
 struct G19Vec_0049FC30_00411840 { unsigned pad_0049FC30; unsigned** last_0049FC30; unsigned** end_0049FC30;

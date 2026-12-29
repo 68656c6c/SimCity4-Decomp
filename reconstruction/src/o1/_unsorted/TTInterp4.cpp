@@ -16,8 +16,6 @@ struct Exec;
 typedef int (*RoundFn)(Exec *, int, int);
 typedef void (*MoveFn)(Exec *, Zone *, int, int);
 typedef int (*ProjFn)(Exec *, int, int);
-typedef int (*ScaleFn)(char *, int);
-struct FDef { int start; unsigned short len; unsigned short range; };
 typedef void (*ProcFn)(Exec *, int, int);
 typedef void (*InsFn)(Exec *);
 struct Vec { unsigned short x, y; };
@@ -54,7 +52,6 @@ int FixDiv16(int a, int b);              // 8A1D6C
 void Move_X(Exec *, Zone *, int, int);   // 8AB7C3
 void Move_Y(Exec *, Zone *, int, int);   // 8AB7E1
 int Project(Exec *, int, int);           // 8AB800
-int Dual_Project(Exec *, int, int);      // 8AB830
 int Round_None(Exec *, int, int);        // 8AB860
 int Project_Y(Exec *, int, int);         // 8AB865
 void Direct_Move(Exec *, Zone *, int, int); // 8AB6E6

@@ -1,5 +1,6 @@
 #include <string>
 #include <vector>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 
 // codegen-only: novtable, the binary has no vtable store for the interface bases
@@ -53,7 +54,6 @@ public:
 	operator T*() const { return p; }
 	T* operator->() const { return p; }
 };
-struct cRZRect { int left, top, right, bottom; };
 class cIGZFont_007898A0;
 
 class cIGZWin

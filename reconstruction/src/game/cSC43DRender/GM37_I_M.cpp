@@ -1,6 +1,4 @@
 struct G37K1 { char pad_0xad[0xe0]; int * volatile b; int *e; int F(); };
-struct G37It { int *p; int Get() { return *p; } };
-struct G37K2 { char pad_0xad[0x110]; G37It b; int *e; int F(); };
 struct G37Vt { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
   virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
   virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();

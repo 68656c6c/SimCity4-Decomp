@@ -1,36 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4AudioAmbienceLayer_VT_004E4F60 {        // vtable 00a934a8, 29 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-    virtual int Init();   // +0x10
-    virtual int Shutdown();   // +0x14
-    virtual int GetName_004E4F60();   // +0x18
-    virtual int SetName_004E4F60(int);   // +0x1c
-    virtual int SetLayerId_004E4F60(int);   // +0x20
-    virtual int GetLayerId_004E4F60();   // +0x24
-    virtual int GetAveragePosition_004E4F60(int);   // +0x28
-    virtual int Enable(int);   // +0x2c
-    virtual int AddAmbienceLoop_004E4F60(int);   // +0x30
-    virtual int RemoveAmbienceLoop_004E4F60(int);   // +0x34
-    virtual int LoadFreshnessScore_004E4F60();   // +0x38
-    virtual int AddFreshnessScore_004E4F60(int);   // +0x3c
-    virtual int RemoveFreshnessScore_004E4F60(int);   // +0x40
-    virtual int SetScoreMasterVolume_004E4F60(int);   // +0x44
-    virtual int CanHandleOccupant_004E4F60(int);   // +0x48
-    virtual int CanHandle_004E4F60();   // +0x4c
-    virtual int HandleCell_004E4F60(int, int);   // +0x50
-    virtual int HandleOccupant_004E4F60(int);   // +0x54
-    virtual int InsertOccupant_004E4F60(int);   // +0x58
-    virtual int MoveOccupant_004E4F60(int);   // +0x5c
-    virtual int RemoveOccupant_004E4F60(int);   // +0x60
-    virtual int BeginUpdate_004E4F60(int);   // +0x64
-    virtual int Update_004E4F60(int, int, int);   // +0x68
-    virtual int EndUpdate_004E4F60();   // +0x6c
-    virtual int Pause_004E4F60(int);   // +0x70
-};
-// ---- end generated types ----
 //@@block 004E4F60
 struct G230S_T_004E4F60 {
     virtual void vfn_0x0(); virtual void AddRef(); virtual void Release();

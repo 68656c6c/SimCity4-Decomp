@@ -77,7 +77,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 void *RZSTLAlloc(u32 n);   // 0x0090CF54
-void RZSTLFree(void *p);   // 0x0090CF63
 
 
 template <int N> struct Idx {};
@@ -121,7 +120,6 @@ struct cSpinTimer
 	void RestartTimer();
 	char b[0x18];
 };
-struct cLIText { cLIText(); virtual ~cLIText(); u32 b[4]; };       // 0x00578390, 0x00414250
 struct cAlloc { char c; cAlloc() {} };
 struct cListBase { u32 node; cListBase(const cAlloc &a); ~cListBase(); };   // 0x0043AEF0, 0x0043AF20
 struct cStrList { cListBase base; u32 it; cStrList(const cAlloc &a) : base(a) {} };

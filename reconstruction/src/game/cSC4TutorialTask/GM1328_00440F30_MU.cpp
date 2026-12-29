@@ -1,9 +1,6 @@
 //@@block 00440F30
 typedef unsigned int uint;
 extern char PTR_PTR_00a8623c, PTR_FUN_00a86344, PTR_FUN_00a862d8, PTR_FUN_00a86258, PTR_FUN_00a80810_00440F30;
-void __fastcall FUN_0090da1e_00440F30(void *);
-void __fastcall FUN_00603000_00440F30(void *);
-char * __cdecl FUN_0090cf54_00440F30(uint);
 #define A(x) ((uint)&x)
 #include <string>
 struct RZS_00440F30_00440F30 {

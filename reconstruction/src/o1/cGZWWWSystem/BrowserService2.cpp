@@ -145,7 +145,6 @@ struct cIfA
 };
 struct cObjB { char pad_0xad[0xe8]; cObjB(); void F819650(cRZString *s); void F8196B0(cRZString *s); void F81cc10(int a); virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); void F817a40(int a); };   // 0x00817A40
 struct cObjC { void F813C50(cRZString *s); void F8120b0(int a); void F81cc10(int a); };   // 0x008120B0
-struct cObjD { void F45e110(); };        // 0x0045E110
 
 class cA
 {
@@ -223,30 +222,13 @@ public:
 	virtual void SetVoid3(void *p);          // 22 (+0x58)
 	virtual void v23(); virtual void v24(); virtual void v25();
 };
-class cRZMessage2Standard : public cIGZMessage2Std
-{
-public:
-	static void *operator new(size_t size);   // 0x009133DA
-	cRZMessage2Standard();                    // 0x009134D6
-	uint8_t data[0x2C - 4];
-};
 class cIGZMessageServer2
 {
 public:
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual bool MessageSend(cIGZMessage2Std *m);   // 3
 };
-template <class T> class cRefB
-{
-public:
-	cRefB(T *q);   // 0x004F20C0
 
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	T *p;
-};
-
-struct sR3 { int a, b, c; };
 struct cObjQ { char pad_0xad[0x1c]; int f1c; bool F819170(int id, std::string *s, unsigned idx); };   // 0x00819170
 struct cIfB
 {
@@ -255,7 +237,6 @@ struct cIfB
 	virtual void w9(std::string *s, void *p);
 };
 struct cObjP { cRZString &F8238D0(); };   // 0x008238D0
-bool F918417(const cRZString &in, cRZString &out);   // 0x00918417
 struct cEIf4 { virtual void i4_0(); };
 struct cEIf8 { virtual void i8_0(); };
 struct cEPrimary
@@ -273,9 +254,6 @@ struct cEPrimary
 struct cObjC2 { char pad_0xad[0x48]; cObjC2(); int F817600(cRZString *s, int a, int b); virtual void c0(); virtual void c1(); virtual void c2(); void F8120b0(int a); };
 struct cNetCacheX { cNetCacheX(); virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); char pad_0xad[0x58]; };   // 0x008FD389
 struct cJarX { cJarX(); virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual void c9(std::string *s, void *p); char pad_0xad[0x38]; };   // 0x008F9BAD
-struct sCtorCS { void C(); };   // 0x00930B91
-struct sCtorL { void C(const void *a); };   // 0x008F6D78
-struct sCtorL2 { void C(const void *a); };   // 0x0093F7EB
 struct cSysSvcBase { uint32_t AddRef(); void Dtor(); void Ctor(uint32_t id, int prio); };   // 0x009297A0, 0x0091DD53   // cRZSystemService::AddRef, 0x009297A0
 class cE : public cEPrimary, public cEIf4, public cEIf8
 {

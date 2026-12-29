@@ -1,4 +1,3 @@
-struct G127_E_00462130 { int a, b, c; };
 struct G127_V_00462130 {
     short *b;
     short *e;

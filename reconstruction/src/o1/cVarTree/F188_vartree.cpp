@@ -12,7 +12,6 @@ SLOTU(cIDelete, 0x1fc, void, (uint32_t))
 // a name string (the cIGZString slots used here)
 struct cIName : FillB<cIGZUnknown, 0x18 / 4 - 3> { virtual const char *Data() const = 0; };
 
-extern "C" int __cdecl _stricmp(const char *a, const char *b);
 void RZSTLFree(void *p);   // 0x0090CF63
 
 struct cStrRef { void *vptr; const char *chars; };
@@ -45,8 +44,6 @@ struct cVarPair
 	__forceinline cVarPair(const cLBItem &k, cIGZUnknown *v) : first(k, 0, (uint32_t)-1), second(v) {}
 };
 struct cInsertResult { RbNode *it; bool inserted; };
-struct cVarUIntRaw { cVarUIntRaw(uint32_t v); char pad_0xad[0x14]; };   // 0x00915D6D
-RbNode *TreeNext(RbNode *n);   // 0x0040D4C0
 
 struct cVarTree
 {

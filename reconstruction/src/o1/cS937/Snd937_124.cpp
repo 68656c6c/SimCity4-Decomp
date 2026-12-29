@@ -217,7 +217,6 @@ struct RefPF83
 	cIGZUnknown *p;
 };
 struct cIObs124 : Fill<5> { virtual bool Q(uint32_t a, uint32_t *b) = 0; };
-struct cLstPush { LNode *head; void PushBack(const RefPF83 &r); };   // 0x009690F4
 struct cLst60 { LNode *head; bool Remove(RefPF83 *r); };   // 0x00937C54
 
 

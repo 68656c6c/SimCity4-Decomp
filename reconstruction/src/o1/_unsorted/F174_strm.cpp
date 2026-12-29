@@ -29,17 +29,11 @@ struct InputStream {
 };
 void tsi_Assert(tsiMemObject *t, int err);
 void *tsi_AllocMem(tsiMemObject *t, size_t size);
-void *tsi_AllocCache(tsiMemObject *t, unsigned long size, int which);
-void tsi_DeAllocMem(tsiMemObject *t, void *p);
 void tsi_EmergencyShutDown(tsiMemObject *t);
-void tsi_DeleteMemhandler(tsiMemObject *t);
 void PRIVATE_FillCache(InputStream *in, long size);
 int PRIVATE_Refill(InputStream *in);
 
-long Tell_InputStream(InputStream *in);
-void Seek_InputStream(InputStream *in, long offset);
 int PRIVATE_Refill(InputStream *in);
-extern "C" int FixDiv16(int a, int b);
 extern "C" void *AllocZ_89a822(tsiMemObject *t, size_t size, int flag);
 
 __forceinline unsigned char RUB(InputStream *in)
@@ -104,5 +98,4 @@ unsigned long ReadVarInt(InputStream *in)
 	} while (b & 0x80);
 	return v;
 }
-struct FixRec { short a, n; int b, half, q; short mode; };
 #pragma code_seg()

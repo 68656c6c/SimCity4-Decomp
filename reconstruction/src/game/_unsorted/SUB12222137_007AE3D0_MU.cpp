@@ -1,11 +1,6 @@
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-};
 struct cGZPoint_007AE3D0
 {
 	int x, y;

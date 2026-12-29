@@ -2,7 +2,6 @@
 // f36: small window-class methods 0x999832-0x999EB9 (stand-in structs).
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -19,15 +18,6 @@ public:
 };
 struct R16 { int a, b, c, d; };
 struct cRect { int l, t, r, b; bool PointIn(int, int); };
-struct Msg { uint32_t id; uint32_t v; void *p; int z; };
-struct Mgr
-{
-	virtual bool m0() = 0;
-	virtual bool m1() = 0;
-	virtual bool m2() = 0;
-	virtual bool m3(void *, Msg *) = 0;
-	virtual bool m4(void *, uint32_t, uint32_t, void *, int) = 0;
-};
 
 VS(67, bool, (int))
 VS(144, bool, (int, int, int, int, int))

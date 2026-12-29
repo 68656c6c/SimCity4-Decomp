@@ -1,19 +1,4 @@
 //@@block 007766A0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4PickSimWinProc_00ab5260_VT_007766A0 {        // vtable 00ab5260, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0_007766A0(int, int);   // +0x0
-    virtual int slot1_007766A0();   // +0x4
-    virtual int slot2_007766A0();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-};
-struct cSC4PickSimWinProc_00ab5270_VT_007766A0 {        // vtable 00ab5270, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0_007766A0(int, int);   // +0x0
-    virtual int slot1_007766A0();   // +0x4
-    virtual int slot2_007766A0();   // +0x8
-    virtual int DoWinProcMessage_007766A0(int, int);   // +0xc
-    virtual int DoWinMsg_007766A0(int, int, int, int, int);   // +0x10
-};
-// ---- end generated types ----
 struct G175_C_007766A0_007766A0 { virtual void d(); };
 struct G175_B_007766A0_007766A0 {
 	virtual void d0_007766A0(); virtual void d1_007766A0(); virtual void d2_007766A0(); virtual void d3_007766A0(); virtual void d4_007766A0(); virtual void d5_007766A0();

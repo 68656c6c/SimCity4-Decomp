@@ -54,7 +54,6 @@ template <class T, class U> inline bool operator!=(const ListAlloc_0048D800<T> &
 struct cISC4Occupant_0048D800 { virtual void vfn_0x00_0048D800(); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 typedef std::list<cISC4Occupant_0048D800 *, ListAlloc_0048D800<cISC4Occupant_0048D800 *> > OccupantList_0048D800;
 struct cResponseCurve_0048D800 { std::vector<float> points; int field_0xc; float Evaluate(int value); };   // 0x5F4250
-struct cSpiralIterator_0048D800 { char pad_0x00[0x30]; bool GetNext_0048D800(int *x, int *z); };   // 0x440850
 struct Cell_0048D800 { int x, z; Cell_0048D800() {} Cell_0048D800(int x_, int z_) : x(x_), z(z_) {} };
 struct cISC4OccupantManager_0048D800
 {

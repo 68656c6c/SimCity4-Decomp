@@ -24,7 +24,6 @@ typedef int (*RoundFn)(Exec *, int, int);
 typedef void (*MoveFn)(Exec *, Zone *, int, int);
 typedef int (*ProjFn)(Exec *, int, int);
 typedef int (*ScaleFn)(char *, int);
-struct FDef { int start; unsigned short len; unsigned short range; };
 typedef void (*ProcFn)(Exec *, int, int);
 typedef void (*InsFn)(Exec *);
 struct Vec { unsigned short x, y; };
@@ -59,27 +58,8 @@ struct Exec {
 #define dualY dual_.y
 extern "C" {
 int FixMul14(int a, unsigned short b);   // 8A1D20
-int FixMul16(int a, int b);              // 8A1C52
-int FixDiv16(int a, int b);              // 8A1D6C
-void Move_X(Exec *, Zone *, int, int);   // 8AB7C3
-void Move_Y(Exec *, Zone *, int, int);   // 8AB7E1
-int Project(Exec *, int, int);           // 8AB800
-int Dual_Project(Exec *, int, int);      // 8AB830
 int Round_None(Exec *, int, int);        // 8AB860
 int Project_Y(Exec *, int, int);         // 8AB865
-void Direct_Move(Exec *, Zone *, int, int); // 8AB6E6
-int Round_To_Grid(Exec *, int, int);
-int Round_To_Half_Grid(Exec *, int, int);
-int Round_To_Double_Grid(Exec *, int, int);
-int Round_Down_To_Grid(Exec *, int, int);
-int Round_Up_To_Grid(Exec *, int, int);
-int Round_Super(Exec *, int, int);
-int Round_Super_45(Exec *, int, int);
-void __fastcall Compute_Funcs(Exec *exc);   // 8ABC45
-void __fastcall Compute_Funcs2(Exec *exc);  // 8ABC6F
-int FixMul6(int, int);                 // 8A1CB8
-int Hypot_8a1e46(int, int);              // 8A1E46
-void Raise_8ab4bc(char *, int);          // 8AB4BC
 #pragma code_seg(".text$008AD9B0")
 static int Single_Width(Exec *exc, int dist)
 {

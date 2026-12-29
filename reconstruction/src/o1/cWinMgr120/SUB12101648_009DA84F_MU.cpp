@@ -23,48 +23,7 @@ public:
 	virtual void p15_009DA84F(); virtual void p16_009DA84F(); virtual void p17_009DA84F(); virtual void p18_009DA84F();
 	virtual bool Send_009DA84F(cWmVar120_009DA84F *v);   // slot 19
 };
-class cWmQ120_009DA84F : public cIGZUnknown
-{
-public:
-	virtual cWmSink120_009DA84F *GetSink_009DA84F();   // slot 3
-};
-class cWmGfx120_009DA84F : public cIGZUnknown
-{
-public:
-	virtual void g3_009DA84F(); virtual void g4_009DA84F(); virtual void g5_009DA84F(); virtual void g6_009DA84F();
-	virtual void g7_009DA84F(); virtual void g8_009DA84F(); virtual void g9_009DA84F(); virtual void g10_009DA84F();
-	virtual void g11_009DA84F(); virtual void g12_009DA84F(); virtual void g13_009DA84F();
-	virtual cIGZUnknown *GetOwner_009DA84F();   // slot 14
-};
-class cWmOwner120_009DA84F : public cIGZUnknown
-{
-public:
-	virtual void s3_009DA84F(); virtual void s4_009DA84F();
-	virtual void *GetWnd_009DA84F();   // slot 5
-};
 
-class cIGZGraphicSystem;
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
-// (the graphic system pointer: constructor 0x00449560, destructor 0x004495C0)
-typedef cRZSysServPtrGame<cWmGfx120_009DA84F, 0x0073283C, 0xC416025C> cWmGfxPtr120_009DA84F;
-
-class cIGZFramework120_009DA84F : public cIGZUnknown {};
-cIGZFramework120_009DA84F *RZGetFramework120_009DA84F();   // 0x008793EC
-
-struct cWmPoint120_009DA84F { int32_t x, y; };
-extern "C" __declspec(dllimport) int __stdcall ClientToScreen_009DA84F(void *hwnd, cWmPoint120_009DA84F *pt);   // 0x00A80518
-extern "C" __declspec(dllimport) int __stdcall SetCursorPos_009DA84F(int x, int y);   // 0x00A8051C
-
-uint32_t __cdecl Fn9DA6EB_009DA84F(uint32_t v);   // 0x009DA6EB
 uint32_t __cdecl Fn9DA71A_009DA84F(uint32_t v);   // 0x009DA71A
 
 template <int K, int N> struct WIdx_009DA84F {};

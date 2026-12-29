@@ -4,8 +4,6 @@ struct G11C1 { char pad_u1[4]; char init; char pad_u2[7]; unsigned a; unsigned b
 struct G11C2v { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void Shutdown(); };
 struct G11C2 : G11C2v { char pad_u4[0xc]; int cnt; void Fin(); int Release(); };
 void __cdecl G11f5e5620(G11C2*);
-void* __cdecl G11new(unsigned);
-struct G11C3 { char *a, *b, *c; G11C3(); };
 struct G11N { int pad; G11N* par; G11N* l; G11N* r; };
 struct G11C4 { G11N* hdr; int cnt; void Erase(G11N*); void clear(); };
 struct G11C5 { unsigned char *b, *e; float Min(); };

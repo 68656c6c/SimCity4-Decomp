@@ -1,6 +1,5 @@
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -60,9 +59,6 @@ public:
 };
 
 inline cSCLua *LuaHostOf(lua_State *L) { return ((cSCLua **)L)[-1]; }
-
-struct cLuaHolder : Fill<3> { virtual cSCLua *GetLua() = 0; };
-
 
 class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cRZRect; struct cRZPoint;
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
@@ -277,22 +273,6 @@ class cIGZFramework : public Fill<5> { public: virtual bool GetSystemService(uin
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
-
-class cIGZService000005A4;
-template <class T, uint32_t iid, uint32_t srv>
-class cRZSysServPtrGame
-{
-public:
-	T *p;
-	cRZSysServPtrGame() : p(0)
-	{
-		cIGZFramework *f = RZGetFramework();
-		if (f)
-			f->GetSystemService(srv, iid, (void **)&p);
-	}
-	~cRZSysServPtrGame();
-	operator T *() const { return p; }
-};
 
 template <class T, uint32_t iid, uint32_t srv>
 struct cSvcP

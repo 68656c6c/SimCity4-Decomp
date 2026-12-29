@@ -25,38 +25,8 @@ IFACE(S11p, 11, void, (float *));
 IFACE(S45b, 45, bool, ());
 IFACE(S38b, 38, bool, ());
 
-class cRZCriticalSection_00878D11
-{
-public:
-	virtual ~cRZCriticalSection_00878D11();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-class cRZCriticalSectionHolder_00878D11
-{
-public:
-	cRZCriticalSectionHolder_00878D11(cRZCriticalSection_00878D11 &cs);   // 0x0048C9F0
-	~cRZCriticalSectionHolder_00878D11() { cs->Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection_00878D11 *cs;
-};
-struct sStr91_00878D11 { sStr91_00878D11 &assign(const char *first, const char *last); };   // 0x0044D3A0
-extern float gSndTab91[];   // 0x00B11DE0 (index 1..10)
-extern cIGZUnknownLike91_00878D11 *gSnd91A0;   // 0x00B540A0
-
 IFACE(S2v, 2, void, ());
 
-struct SvcA91_00878D11
-{
-	void *CtorArgs(uint32_t a, uint32_t b);   // 0x008778A2
-	void Dtor();                              // 0x00877A12
-	void *Ctor();                             // 0x00877672
-	bool QIBase(uint32_t iid, void **out);    // 0x00876028
-	void *DelDtor(uint32_t flags);
-};
 struct cSvcPtr0b91_00878D11
 {
 	void *p;
@@ -78,29 +48,11 @@ struct IComBase91_00878D11
 	virtual uint32_t __stdcall Release() = 0;
 };
 
-struct SvcB91_00878D11
-{
-	SvcB91_00878D11(uint32_t a, uint32_t b, uint8_t c);   // 0x00878B87
-	SvcB91_00878D11();                                    // 0x00878D9F
-	void Dtor();                                 // 0x00878C79
-	void *DelDtor(uint32_t flags);               // 0x00878E03
-	bool QI(uint32_t iid, void **out);           // 0x008781B7
-};
-
 struct SvcD91_00878D11
 { char pad_0x0[0xc]; float f_0xc; void * f_0x10; 
 	bool M8142(const char *p, int len, int mode);   // 0x00878142
 	void M845D(uint32_t n);                          // 0x0087845D
 	bool M8D11();                                    // 0x00878D11
-};
-struct SvcE91_00878D11
-{
-	SvcE91_00878D11();                                        // 0x00878E1F
-};
-
-struct SvcC91_00878D11
-{
-	bool QI(uint32_t iid, void **out);           // 0x00878796
 };
 
 // NEAR MISS 0x00878D11: same instructions, but cl moves the "return true" cleanup

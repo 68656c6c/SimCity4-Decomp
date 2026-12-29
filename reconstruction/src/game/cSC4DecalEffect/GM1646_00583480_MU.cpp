@@ -1,31 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4DecalEffect_VT_00583480 {        // vtable 00a9ee78, 10 slots (OpenSC4 ABI tables)
-    virtual int Start(int);   // +0x0
-    virtual int Stop_00583480(int);   // +0x4
-    virtual int IsStarted_00583480();   // +0x8
-    virtual int SetTransforms_00583480(int, int);   // +0xc
-    virtual int DebugDumpEdgeTypes_00583480(int);   // +0x10
-    virtual int SetFloatParams_00583480(int, int, int);   // +0x14
-    virtual int SetVoidParams_00583480(int, int, int);   // +0x18
-    virtual int AddRef();   // +0x1c
-    virtual int Release();   // +0x20
-    virtual int Update_00583480(int);   // +0x24
-};
-struct cSC4EffectComponent_VT_00583480 {        // interface of cSC4DecalEffect, 12 slots (OpenSC4 ABI tables)
-    virtual int Start_uint32_mode__00583480(int);   // +0x0
-    virtual int Stop_uint32_mode__00583480(int);   // +0x4
-    virtual int IsActive__AL__00583480();   // +0x8
-    virtual int SetTransform_cS3DTransform_const__local__cS3DTransform_const__parent__00583480(int, int);   // +0xc
-    virtual int Update_float_dtSeconds__00583480(int);   // +0x10
-    virtual int SetParameter_uint32__float_const___uint32__00583480(int, int, int);   // +0x14
-    virtual int SetParameter2_uint32__void_const___uint32__00583480(int, int, int);   // +0x18
-    virtual int AddRef();   // +0x1c
-    virtual int Release();   // +0x20
-    virtual int Update_float_dt__SC4DrawContext___00583480(int, int);   // +0x24
-    virtual int SetDescription();   // +0x28
-    virtual int slot11_00583480();   // +0x2c
-};
-// ---- end generated types ----
 //@@block 00583480
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

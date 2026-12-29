@@ -1,16 +1,6 @@
 //@@block 005C4240
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_005C4240 { T v; W_prmw_005C4240() {} W_prmw_005C4240(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005C4240 &operator=(T x) { v = x; return *this; } };
-struct cGZWinCommandSystemSupport_VT_005C4240 {        // vtable 00aa1660, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-    virtual int slot4_005C4240(int);   // +0x10
-    virtual int FinalRelease_005C4240();   // +0x14
-    virtual int Init();   // +0x18
-    virtual int Shutdown();   // +0x1c
-};
 // ---- end generated types ----
 struct Rel_005C4240 { virtual void v0_005C4240(); virtual void v1_005C4240(); virtual void Release(); };
 struct Obj2_005C4240 {

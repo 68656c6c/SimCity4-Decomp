@@ -11,7 +11,6 @@ template<int N, class B> struct FillOn_00991C00 : FillOn_00991C00<N - 1, B> { vi
 template<class B> struct FillOn_00991C00<0, B> : B {};
 
 struct sRectF_00991C00 { int l, t, r, b; };
-struct sSize2_00991C00 { int w, h; };
 struct cUnkF_00991C00 { virtual bool QI(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 
 // the renderer object (slots by offset)

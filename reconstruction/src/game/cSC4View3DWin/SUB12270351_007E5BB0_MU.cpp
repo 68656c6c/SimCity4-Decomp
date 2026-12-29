@@ -1,4 +1,5 @@
-struct cRZRect { int left, top, right, bottom; };
+#include "cRZRect.h"
+
 void *__cdecl G20NewArray_007E5BB0(unsigned size);   // 0x005E55E0
 class cSC4ProgressScreen_007E5BB0
 {

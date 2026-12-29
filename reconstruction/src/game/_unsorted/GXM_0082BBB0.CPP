@@ -276,7 +276,6 @@ int  FUN_0082b820(...);
 undefined4 __fastcall FUN_0082b850(int *param_1, int _edx, int param_2, undefined4 *param_3);
 undefined4 __fastcall QueryInterface_0082B890(int *param_1, int _edx, int param_2, undefined4 *param_3);
 undefined4  CreatePrivateBuffer_0082B980(undefined4 param_1, undefined4 *param_2, int *param_3);
-void __fastcall FlushBufferCaches_0082BBB0(int param_1);
 undefined4 * __fastcall FUN_0082bbf0(undefined4 *param_1);
 void  FUN_0082bc60(...);
 uint FUN_00449500(...);
@@ -337,21 +336,32 @@ struct V5_0082BBB0 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 #define VC4(o,n,a0,a1,a2,a3) ((V4_0082BBB0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0082BBB0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cGZDrawSystem_0082BBB0
+{
+public:
+  void FlushBufferCaches();
+
+  char unknown_0x00[0x24];
+  undefined4 *bufferCaches;
+  char unknown_0x28[0x4];
+  int lock;
+};
+
 #pragma code_seg(".text$0082BBB0")
-void __fastcall FlushBufferCaches_0082BBB0(int param_1)
+void cGZDrawSystem_0082BBB0::FlushBufferCaches()
 {
 
   undefined4 *puVar1;
   undefined4 *puVar2;
   
-  VC0((int *)(param_1 + 0x2c),1);
-  puVar1 = *(undefined4 **)(param_1 + 0x24);
+  VC0(&lock,1);
+  puVar1 = bufferCaches;
   for (puVar2 = (undefined4 *)*puVar1; puVar2 != puVar1; puVar2 = (undefined4 *)*puVar2) {
     VC0((int *)puVar2[2],6);
   }
                      
                      
-  VC0((int *)(param_1 + 0x2c),2);
+  VC0(&lock,2);
   return;
 }
 #pragma code_seg()

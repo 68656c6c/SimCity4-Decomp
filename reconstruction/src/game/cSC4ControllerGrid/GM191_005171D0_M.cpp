@@ -1,5 +1,4 @@
 struct G191N_005171D0 { G191N_005171D0 *next, *prev; int *val; };
-struct G191C_005171D0 { virtual void vfn_0x0(); };
 struct G191Q_005171D0 {
 	char a, b, c, d;
 };

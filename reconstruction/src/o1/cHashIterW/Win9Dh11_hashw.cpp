@@ -3,9 +3,6 @@
 // bucketed chain table. Buckets are a vector at +4, the element count at +0x10.
 #include <stddef.h>
 
-typedef int int32_t;
-typedef unsigned int uint32_t;
-
 class cIGZWin;
 
 struct cHashNodeW
@@ -14,8 +11,6 @@ struct cHashNodeW
 	cIGZWin *value;     // +4
 };
 
-extern "C" void H11StlFreeHW(void *p);   // 0x009 0CF63 (RZSTLFree)
-
 class cHashIterW
 {
 public:
@@ -23,20 +18,6 @@ public:
 	cHashIterW &Next();            // 0x009DBC2D
 
 	cHashNodeW *cur;   // +0
-};
-
-class cWinHashW
-{
-public:
-	cHashNodeW *Find(cIGZWin *const *key);   // 0x009DB9B1
-	uint32_t Erase(cIGZWin *const *key);     // 0x009DBCDB
-
-protected:
-	void *vdummy;                 // +0
-	cHashNodeW **bBegin;          // +4
-	cHashNodeW **bEnd;            // +8
-	char pad_0xad0c[4];
-	int32_t count;                // +0x10
 };
 
 #pragma code_seg(".text$009DBC2D")

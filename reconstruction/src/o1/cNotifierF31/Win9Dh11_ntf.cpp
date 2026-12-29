@@ -84,14 +84,6 @@ public:
 	virtual bool QI3(uint32_t a, uint32_t b, void **out);   // slot 36
 };
 
-class IH11L
-{
-public:
-	virtual void p0(); virtual void p1();
-	virtual uint32_t Release2();   // slot 2
-	virtual uint32_t Get();        // slot 3
-};
-
 class IH11H
 {
 public:

@@ -66,7 +66,6 @@ undefined4  FUN_006a96b0();
 int QueryInterface_006A96C0(...);
 int __fastcall Release_006A9730(int *arg1);
 int __fastcall FUN_006a9750(int arg1);
-void __fastcall SetTotalSpending_006A9770(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int * __fastcall FUN_006a9790(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4  FUN_006a97c0();
 int FUN_006a97d0(...);
@@ -185,12 +184,19 @@ int __fastcall FUN_006a9750(int arg1)
   return arg1 + 0x38;
 }
 
-#pragma code_seg(".text$006A9770")
-void __fastcall SetTotalSpending_006A9770(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+class cSC4DepartmentBudget_006A9770
 {
-  *(undefined4 *)(arg1 + 0x40) = arg2;
-  *(undefined4 *)(arg1 + 0x44) = arg3;
-  return;
+public:
+  void SetTotalSpending(long long value);
+
+  char unknown_0x00[0x40];
+  long long totalSpending;
+};
+
+#pragma code_seg(".text$006A9770")
+void cSC4DepartmentBudget_006A9770::SetTotalSpending(long long value)
+{
+  totalSpending = value;
 }
 
 #pragma code_seg(".text$006A97C0")

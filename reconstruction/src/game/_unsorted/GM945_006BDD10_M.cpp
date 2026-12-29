@@ -1,46 +1,9 @@
 //@@block 006BDD10
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4LandfillDeveloper_VT {        // vtable 00ab157c, 13 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetEfficiency(int);   // +0x14
-    virtual int GetSimulatorType();   // +0x18
-    virtual int GetTotalBorrowed();   // +0x1c
-    virtual int GetCurrentBudget();   // +0x20
-    virtual int GetZoningCost(int);   // +0x24
-    virtual int GetLandfillUsage(int, int);   // +0x28
-    virtual int GetLandfillTileCount();   // +0x2c
-    virtual int GetLandfillZoneFromCell(int, int);   // +0x30
-};
-struct cISC4LandfillDeveloper_VT {        // interface of cSC4LandfillDeveloper, 13 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetEfficiency(int);   // +0x14
-    virtual int GetSimulatorType();   // +0x18
-    virtual int GetTotalBorrowed();   // +0x1c
-    virtual int GetCurrentBudget();   // +0x20
-    virtual int GetZoningCost(int);   // +0x24
-    virtual int GetLandfillUsage(int, int);   // +0x28
-    virtual int GetLandfillTileCount();   // +0x2c
-    virtual int GetLandfillZoneFromCell(int, int);   // +0x30
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
-typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3();
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code();
+typedef unsigned short wchar_t;
 #define true 1
 #define false 0
 #define swi(x) ((code*)0)
@@ -275,107 +238,6 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_006b9d70(int arg1);
-undefined4 __fastcall FUN_006b9ea0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006ba190(int arg1);
-undefined4 * __fastcall FUN_006ba280(undefined4 *arg1, int _edx, byte arg2);
-undefined4 __fastcall FUN_006ba2a0(int arg1, int _edx, int *arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ uint __fastcall FUN_006ba330(int arg1);
-undefined8  FUN_006ba3c0(undefined4 arg1, undefined4 arg2);
-void __fastcall FUN_006ba6b0(int arg1, int _edx, uint *arg2, undefined4 arg3, char arg4);
-void  FUN_006babc0();
-void  FUN_006bb120(undefined4 *arg1, int arg2, int arg3);
-int  FUN_006bb180(int arg1);
-void __fastcall FUN_006bb3b0(int arg1);
-undefined4 * __fastcall FUN_006bb570(undefined4 *arg1, int _edx, undefined4 *arg2);
-void  FUN_006bb5c0(int arg1, int arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_006bb620(int arg1);
-undefined4 __fastcall FUN_006bb750(int arg1);
-undefined4 __fastcall FUN_006bb8f0(int arg1);
-int * __fastcall FUN_006bbab0(int *arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_006bbb10(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_006bbb60(undefined4 *arg1);
-void __fastcall FUN_006bbbc0(undefined4 *arg1);
-void __fastcall FUN_006bbc10(uint *arg1, int _edx, undefined4 arg2, int arg3, undefined4 arg4, uint arg5, char arg6);
-undefined4 __fastcall FUN_006bbd40(undefined4 arg1, int _edx, byte arg2);
-undefined4 * __fastcall FUN_006bbd60(undefined4 *arg1, int _edx, undefined4 arg2);
-char __fastcall FUN_006bbef0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006bc150(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006bc630(int arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_006bc930(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006bcd70(int arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_006bcfc0(int arg1, int _edx, int arg2);
-void __fastcall FUN_006bd6b0(int arg1);
-ushort __fastcall FUN_006bd810(int arg1, int _edx, float arg2);
-uint __fastcall FUN_006bd950(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006bdd10(undefined4 *arg1);
-uint FUN_00408480();
-uint FUN_00411870();
-uint FUN_00413e60();
-uint FUN_0043fe10();
-uint FUN_00440850();
-uint FUN_00441a60();
-uint FUN_004422a0();
-uint FUN_004c3730();
-uint FUN_005d9730();
-uint FUN_005d9fa0();
-uint FUN_005e55e0();
-uint FUN_005e5620();
-uint FUN_005f4250();
-uint FUN_005fd4b0();
-uint ReadTuningParams_006B8C70();
-uint FUN_006b8f20();
-uint FUN_006b8fb0();
-uint FUN_006b91d0();
-uint FUN_006b99f0();
-uint FUN_006b9ac0();
-uint FUN_006ba120();
-uint FUN_006ba220();
-uint FUN_006ba470();
-uint FUN_006ba5c0();
-uint FUN_006ba7b0();
-uint FUN_006ba840();
-uint FUN_006bab30();
-uint FUN_006baee0();
-uint FUN_006bb1d0();
-uint FUN_006bc760();
-uint FUN_006bd9f0();
-uint FUN_008793ec();
-uint FUN_0090cf54();
-uint FUN_0090cf63();
-uint FUN_009133da();
-uint FUN_009134d6();
-uint FUN_009eef04();
-extern undefined DAT_00ab15e0;
-extern undefined DAT_00b0d2b4;
-extern undefined DAT_00b0d2d4;
-extern undefined DAT_00b0d2d8;
-extern undefined DAT_00b207e4;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43cf4;
-extern undefined DAT_00b43d0c;
-extern undefined DAT_00b43d10;
-extern undefined DAT_00b43d1c;
-extern undefined DAT_00b43d5c;
-extern undefined DAT_00b43d64;
-extern undefined DAT_00b43d68;
-extern undefined DAT_00b43d9c;
-extern undefined DAT_00b43da8;
-extern undefined DAT_00b43dc4;
-extern undefined DAT_00b43dd8;
-extern undefined DAT_00b490a8;
-extern undefined DAT_00b490ac;
-extern undefined DAT_00b490b0;
-extern undefined PTR_FUN_00a86364;
-extern undefined PTR_FUN_00ab15dc;
-extern undefined PTR_FUN_00ab1610;
-extern undefined PTR_FUN_00ab1648;
-extern undefined PTR_FUN_00ab1660;
-extern undefined PTR_FUN_00ab1670;
-extern undefined _DAT_00b0d2a4;
-extern undefined _DAT_00b0d2d8;
-extern uint iRam6a11bd2b;
 
 /* mac: cSC4LandfillDeveloper::Init (mac 000409b2, string) */
 extern char G318a, G318b, G318c;

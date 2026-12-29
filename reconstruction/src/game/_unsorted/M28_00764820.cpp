@@ -20,8 +20,6 @@ int FUN_00764100(...);
 int FUN_007641f0(...);
 int FUN_00764600(...);
 int FUN_00764700(...);
-undefined1 __fastcall IsVisible_00764820(int arg1);
-void __fastcall Update_00764830(int arg1);
 void __fastcall FUN_00764850(int arg1);
 int FUN_007648d0(...);
 void __fastcall HideWindow_00764AD0(int arg1);
@@ -167,18 +165,28 @@ undefined4 __fastcall DoWinProcMessage_0076A0C0(int arg1, int _edx, int *arg2, i
 int __fastcall FUN_0076a370(int *arg1);
 uint __fastcall FUN_0076a390(int arg1, int _edx, undefined4 arg2, int *arg3);
 
-#pragma code_seg(".text$00764820")
-undefined1 __fastcall IsVisible_00764820(int arg1)
+class cSC4BudgetUIWinProc_00764820
 {
-  return *(undefined1 *)(arg1 + 0x19d);
+public:
+  bool IsVisible();
+  void Update();
+
+  char unknown_0x000[0x19d];
+  bool visible;
+  bool needsUpdate;
+};
+
+#pragma code_seg(".text$00764820")
+bool cSC4BudgetUIWinProc_00764820::IsVisible()
+{
+  return visible;
 }
 
 #pragma code_seg(".text$00764830")
-void __fastcall Update_00764830(int arg1)
+void cSC4BudgetUIWinProc_00764820::Update()
 {
-  if (*(char *)(arg1 + 0x19d) != '\0') {
-    *(undefined1 *)(arg1 + 0x19e) = 1;
+  if (visible) {
+    needsUpdate = true;
   }
-  return;
 }
 #pragma code_seg()

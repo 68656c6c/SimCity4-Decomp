@@ -15,7 +15,6 @@ int FUN_004e6d20(...);
 int FUN_004e6fd0(...);
 int FUN_004e7290(...);
 void __fastcall FUN_004e7660(int arg1, int _edx, undefined4 arg2);
-void __fastcall GetAveragePosition_004E76B0(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_004e78e0(int arg1);
 int __fastcall FUN_004e7a60(int arg1);
 int DoMessage_004E8230(...);
@@ -129,12 +128,20 @@ undefined4 __fastcall FUN_004ea150(int arg1);
 undefined4  FUN_004eaaa0(int arg1, int *arg2);
 void __fastcall FUN_004eaae0(int arg1);
 
-#pragma code_seg(".text$004E76B0")
-void __fastcall GetAveragePosition_004E76B0(int arg1, int _edx, undefined4 *arg2)
+class cSC4AudioAmbienceLayer_004E76B0
 {
-  *arg2 = *(undefined4 *)(arg1 + 200);
-  arg2[1] = *(undefined4 *)(arg1 + 0xcc);
-  arg2[2] = *(undefined4 *)(arg1 + 0xd0);
-  return;
+public:
+  void GetAveragePosition(float *position);
+
+  char unknown_0x00[0xc8];
+  float averagePosition[3];
+};
+
+#pragma code_seg(".text$004E76B0")
+void cSC4AudioAmbienceLayer_004E76B0::GetAveragePosition(float *position)
+{
+  position[0] = averagePosition[0];
+  position[1] = averagePosition[1];
+  position[2] = averagePosition[2];
 }
 #pragma code_seg()

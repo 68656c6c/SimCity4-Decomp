@@ -1,9 +1,5 @@
 #include <algorithm>
-struct cRZRect
-{
-	int left, top, right, bottom;
-	int Width() const { return right - left; }
-};
+#include "cRZRect.h"
 class ScanningIterator_0060CEE0
 {
 public:

@@ -1,8 +1,6 @@
 // flags: icl
 // gen1: Gimex handler leaf functions (BMP/TGA/PNG/JPG/SHP open/is, pixel helpers), typed with EAC gimex.h structs.
 #include <string.h>
-typedef unsigned int u32_00A0EF50;
-typedef struct { int signature, size, frames, framenum; void *gstream; void *gref; } GINSTANCE;
 typedef struct {
 	int signature, size, version;
 	unsigned int canimport : 1, canexport : 1, importpacked : 2, exportpacked : 2, import8 : 1, export8 : 1,
@@ -32,13 +30,8 @@ static __inline unsigned int ggetm_00A0EF50(const void *src, int bytes)
 }
 extern "C" {
 void *__stdcall gen1_Alloc_90CD3D_00A0EF50(int n);
-unsigned char __stdcall gen1_Free_90CD4A_00A0EF50(void *p);
-int __stdcall gen1_Rd_90CD65_00A0EF50(void *h, void *buf, int n);
-int __stdcall gen1_Seek_90CDB3_00A0EF50(void *h, int lo, int hi);
 }
-extern "C" int gen1_PngSig_A121C0_00A0EF50(void *sig, int n);
 #include <stdio.h>
-extern double gen1_shpver_00A0EF50;   // 0xBBD2E0
 extern int gen1_ijlstate_00A0EF50;   // 0xBAE280
 int gen1_LoadIjl_A0EE50_00A0EF50(void);
 #pragma code_seg(".text$00A0EF50")

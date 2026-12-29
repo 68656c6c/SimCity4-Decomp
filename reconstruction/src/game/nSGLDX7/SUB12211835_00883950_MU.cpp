@@ -78,7 +78,6 @@ struct d17Dd_00883950 {
 struct d17Gfx_00883950 { virtual int Q_00883950(unsigned, void *) = 0; virtual int A() = 0; virtual int R_00883950() = 0; virtual bool CreateSurf(d17Surf_00883950 ***) = 0; /* slot 3 = 0xc */ };
 d17Gfx_00883950 *d17GetGfx_00883950();                  // 0x913C1A
 int __fastcall d17Fn9de0_00883950(void *);     // 0x889DE0
-void __fastcall d17Fn4a490_00883950(void *, int);   // 0x44A490
 typedef void (__fastcall *d17Conv)(void *dst, void *src, int n);
 struct d17Dsc_00883950 {   // DDSURFACEDESC2 (0x7c)
 	uint32_t size, flags, h, w, pitch, bb, mip, rd, res; void *surf; uint32_t ck[8];

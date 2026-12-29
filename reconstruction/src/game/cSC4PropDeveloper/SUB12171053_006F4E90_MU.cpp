@@ -35,14 +35,10 @@ struct List621_006F4E90 { Node621_006F4E90* head; void pop_back();
   __forceinline LIt621_006F4E90 begin() { LIt621_006F4E90 r; r.n = head->next; return r; }
   __forceinline LIt621_006F4E90 end() { LIt621_006F4E90 r; r.n = head; return r; }
   __forceinline Prop621_006F4E90*& back() { return head->prev->val; } };
-struct Entry621_006F4E90 { int k0; int k1; Node621_006F4E90* head; };
-struct It621_006F4E90 { Entry621_006F4E90* e; int _pad_prm[1]; };
-struct Map621_006F4E90 { void find(It621_006F4E90*, int*); };
 typedef std::hash_map<int, std::list<Prop621b_006F4E90*> > PMap621_006F4E90;
 struct Key621_006F4E90 { int a, b, c, d; __forceinline Key621_006F4E90(int A, int B, int C, int D) { a = A; b = B; c = C; d = D; } };
 struct Std621_006F4E90 { Msg621_006F4E90* ctor(); };
 void* xnew621_006F4E90(u32_006F4E90);
-void xdel621_006F4E90(void*);
 void shuffle621_006F4E90(u32_006F4E90*, u32_006F4E90*);
 struct Dev621_006F4E90 {
   bool F10e0(int); void F1270(int*); void F4e10(int); void F0ec0(u32_006F4E90); void F2ff0(int); void F1360(int);

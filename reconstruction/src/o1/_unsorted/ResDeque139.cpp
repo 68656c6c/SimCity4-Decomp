@@ -7,7 +7,6 @@
 unsigned **__cdecl UCopy407A50(unsigned **first, unsigned **last, unsigned **result);
 unsigned **__cdecl UCopyBack413D00(unsigned **first, unsigned **last, unsigned **result);
 void __cdecl RZSTLFree(void *p);   // 0x0090CF63
-void *__cdecl RZSTLAlloc(unsigned n);   // 0x0090CF54
 
 struct MapAlloc139 { unsigned **Allocate9DB998(unsigned n); };
 struct E28_139 { unsigned a, b, c, d, e, f, g; };

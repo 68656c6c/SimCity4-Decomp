@@ -8,10 +8,7 @@ template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template<> struct Fill<0> {};
 template<int N, class R> struct V0 : Fill<N> { virtual R m() = 0; };
-template<int N, class R, class A> struct V1 : Fill<N> { virtual R m(A) = 0; };
 template<int N, class R, class A, class B> struct V2 : Fill<N> { virtual R m(A, B) = 0; };
-template<int N, class R, class A, class B, class C> struct V3 : Fill<N> { virtual R m(A, B, C) = 0; };
-template<int N, class R, class A, class B, class C, class D> struct V4 : Fill<N> { virtual R m(A, B, C, D) = 0; };
 
 __forceinline void RelPtr(void *&p)
 {

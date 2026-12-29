@@ -5,18 +5,9 @@
 #include <string>
 #include <algorithm>
 #include "gzcom.h"
+#include "cRZRect.h"
 
 #define FLD(T, off) (*(T *)((char *)this + (off)))
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	void Offset(int dx, int dy) { left += dx; top += dy; right += dx; bottom += dy; }
-	bool F79DD60_00909BE1(const cRZRect *a, const cRZRect *b);   // 0x0079DD60 (intersect into this)
-	bool F5DC950_00909BE1(const cRZRect *a);                     // 0x005DC950
-	int32_t left, top, right, bottom;
-};
 
 // a cell on the current line (name inferred)
 class cHtmlCell_00909BE1

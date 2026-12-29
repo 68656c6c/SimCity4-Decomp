@@ -198,44 +198,6 @@ public:
 	virtual uint32_t GetId() = 0;           // +0x30 (used by the 0x206077D2 look-up)
 };
 
-// a child backend implementing 0x406077D2 (listener)
-class cISnd406077D2 : public cIGZUnknown
-{
-public:
-	virtual bool Unused03() = 0;
-	virtual bool Unused04() = 0;
-	virtual void NotifyChildren() = 0;
-	virtual bool Unused06() = 0;
-	virtual bool SetPosition(float x, float y, float z) = 0;                           // +0x1C
-	virtual bool Unused08() = 0;
-	virtual bool SetOrientation(float a, float b, float c, float d, float e, float f) = 0;   // +0x24
-	virtual bool Unused10() = 0;
-};
-
-// a child implementing 0x5B30E7B3 (environment)
-class cISnd5B30E7B3 : public cIGZUnknown
-{
-public:
-	virtual bool Unused03() = 0;
-	virtual bool SetVelocity(float x, float y, float z) = 0;   // +0x10
-	virtual bool Unused05() = 0;
-	virtual bool Unused06() = 0;
-	virtual bool Unused07() = 0;
-	virtual bool SetValueA(float v) = 0;   // +0x20
-	virtual bool Unused09() = 0;
-	virtual bool SetValueB(float v) = 0;   // +0x28
-	virtual bool Unused11() = 0;
-	virtual bool SetValueC(float v) = 0;   // +0x30
-};
-
-// a child implementing 0xAB79E31C
-class cISndAB79E31C : public cIGZUnknown
-{
-public:
-	virtual bool Unused03() = 0;
-	virtual bool SetE(float value, uint32_t arg) = 0;
-};
-
 // Smart pointers with an out-of-line constructor that adds a reference: A has
 // it at 0x0096E773, B at 0x004F20C0 (identical code in two modules).
 template <class T> class cRefA
@@ -290,38 +252,6 @@ class cISndHandler : public cIGZUnknown
 {
 public:
 	virtual bool Offer(cIGZUnknown *sound) = 0;    // +0x0C
-};
-
-// a sound object (0x38 bytes; constructors 0x0096BA6D and 0x0096BB0E, allocator
-// 0x0096BAD1) with two interfaces: the sound at +0 and another at +0x2C
-class cSndObjA : public cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);   // 0x00913292
-	char data[0x28];
-};
-class cSndObjB : public cIGZUnknown
-{
-};
-class cSndObj : public cSndObjA, public cSndObjB
-{
-public:
-	cSndObj();
-	cSndObj(uint32_t id, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-	static void *operator new(size_t size);
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	char tail[8];
-};
-
-// a reference to a new object (constructor at 0x004F20C0), released at the end
-struct cObjRef
-{
-	cObjRef(cIGZUnknown *obj);
-
-
-	cIGZUnknown *p;
 };
 
 // the configuration table (a cRZIniFileSections): lower-case names to values

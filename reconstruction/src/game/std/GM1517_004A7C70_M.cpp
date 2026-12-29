@@ -1,5 +1,3 @@
-struct E16_004A7C70 { int a, b, c, d; };
-void __cdecl FUN_004a7a70(E16_004A7C70 *, int, int, E16_004A7C70, int);
 //@@block 004A7C70
 #include <algorithm>
 struct E16_7C70 { int a, b, c, d; };

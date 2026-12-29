@@ -229,16 +229,6 @@ private:
 	void *data;
 };
 
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
-};
-
-
 struct cGZPersistResourceKey
 {
 	// (the comparisons are bodies cl sees and does not inline: the key structs of
@@ -420,18 +410,6 @@ public:
 
 class cGZDBSegmentPackedFile;
 
-class tWriteRecFile_00971617 : public tRecShell_00971617
-{
-public:
-	tWriteRecFile_00971617(uint32_t position, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x00970C4D
-};
-
-class tWriteRecRAM_00971617 : public tRecShell_00971617
-{
-public:
-	tWriteRecRAM_00971617(uint8_t *data, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x00970E67
-};
-
 // (buckets by instance)
 struct ResourceKeyHash_00971617
 {
@@ -463,19 +441,6 @@ struct tHoleSetD_00971617
 };
 
 class cIGZPersistResourceKeyFilter_00971617;
-
-// the list of keys a segment fills in (a deque at +0x18)
-class cGZPersistResourceKeyList_00971617 : public cIGZPersistResourceKeyList_00971617
-{
-public:
-	cGZPersistResourceKeyList_00971617();   // 0x00974E7A
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint32_t unknown04[4];
-	uint32_t refCount;           // +0x14
-	std::deque<cGZPersistResourceKey> keys;   // +0x18
-};
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
 class cIGZDBSegmentPackedFile_00971617 : public cIGZUnknown
@@ -529,8 +494,6 @@ struct tDBPFHeader_00971617
 	uint32_t indexMinorVersion, indexTableOffset;
 	char reserved1[28];
 };
-extern uint32_t gDBPFSignature_00971617;   // 0x00B6363C
-extern "C" long __cdecl time(long *);   // 0x009EFB59
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile_00971617, public cGZPersistDBSegment_00971617
 {

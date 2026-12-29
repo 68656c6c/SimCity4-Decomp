@@ -1,7 +1,6 @@
 //@@block 00679450
 #include <string.h>
 #pragma intrinsic(strlen)
-void *G232_Alloc_0090CF54_00679450(unsigned n);
 void G232_Free_0090CF63_00679450(void *p);
 struct G232E_00679450_00679450 {
     char pad_0xad[0x10];

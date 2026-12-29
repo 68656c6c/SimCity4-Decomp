@@ -1,6 +1,7 @@
 // cSC4CrewMember::Setup: the crew leaves its vehicle: chooses the place of this member and of its second model from the state of the vehicle.
 // Twin of cSC4RiotPolice::SetupRiotPolice (0x00546F30).
 #include <math.h>
+#include "cRZRect.h"
 #pragma intrinsic(sin, cos, sqrt)
 
 extern float DAT_00b228f0_00547EF0;          // fill value of an unset vector component
@@ -112,7 +113,6 @@ void __cdecl DirectionToMatrix_00547EF0(const cS3DVector3_00547EF0 &direction, c
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-struct cRZRect { int left, top, right, bottom; };
 class cISC4Occupant_00547EF0
 {
 public:

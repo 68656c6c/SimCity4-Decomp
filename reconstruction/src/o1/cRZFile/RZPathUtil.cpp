@@ -8,7 +8,6 @@
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #include "models/RZString.h"
 
-bool RZIsPathSeparator(char c);   // 0x005F8FE0
 void RZSplitFileName(const char *path, char *drive, char *dir, char *name, char *ext);   // 0x00917BCB
 
 // (true for ASCII letters)

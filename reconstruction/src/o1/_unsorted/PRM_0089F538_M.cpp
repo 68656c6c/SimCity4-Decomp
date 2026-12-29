@@ -8,31 +8,7 @@ struct tsiMemObject_0089F538 {
 	uint32 stamp1; long numPointers; long maxPointers; void **base; jmp_buf env;
 	void *cache[7]; unsigned long cacheSize[7]; int cacheInUse[7]; long nextSlot; uint32 stamp2; uint32 stamp3;
 };
-typedef int (*ReadDataProc)(void *id, unsigned char *dst, unsigned long pos, unsigned long n);
-struct InputStream_0089F538 {
-	unsigned char *privateBase;     // +0
-	ReadDataProc ReadToRamFunc;     // +4
-	void *nonRamID;                 // +8
-	unsigned char byteBuf;          // +0xC
-	unsigned char cache[512];       // +0xD
-	unsigned char pad_0xad20d[3];
-	unsigned long cacheRemaining;   // +0x210
-	unsigned long cacheCount;       // +0x214
-	unsigned long cachePos;         // +0x218
-	unsigned long pos;              // +0x21C
-	unsigned long maxPos;           // +0x220
-	unsigned long baseAddr;         // +0x224
-	unsigned char flag;             // +0x228
-	tsiMemObject_0089F538 *mem;              // +0x22C
-	unsigned long f230, f234;
-	unsigned char f238;
-};
-void tsi_Assert(tsiMemObject_0089F538 *t, int err);
-void *tsi_AllocMem(tsiMemObject_0089F538 *t, size_t size);
-void *tsi_AllocCache(tsiMemObject_0089F538 *t, unsigned long size, int which);
-void tsi_DeAllocMem(tsiMemObject_0089F538 *t, void *p);
 void tsi_EmergencyShutDown(tsiMemObject_0089F538 *t);
-void tsi_DeleteMemhandler(tsiMemObject_0089F538 *t);
 struct T1Fnt_0089F538 { char pad_0xad[0x220]; long f220; };
 struct sfntClass_0089F538 {
 	void *dir;                      // +0
@@ -76,12 +52,6 @@ struct T2K_0089F538 {
 	unsigned long stamp2;           // +0x188
 };
 unsigned short sfnt_CharToGlyph(sfntClass_0089F538 *t, unsigned short ch);
-unsigned short sfnt_T1Func(sfntClass_0089F538 *t, unsigned short x);
-void *T1_8A0F13(void *t1, long a, long b);
-void sfnt_C267(sfntClass_0089F538 *f, long a, long b, void **p, void **q);
-void T2K_E1F5(int x);
-int T2K_EFD1(long code, unsigned char grey, unsigned long cmd);
-void T2K_E2DA(T2K_0089F538 *t, long code, int a, char x, char y, unsigned char grey, unsigned long cmd);
 #pragma code_seg(".text$0089F538")
 int T2K_HasGlyph(T2K_0089F538 *t, long code, unsigned long flags, int *errCode)
 {

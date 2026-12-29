@@ -22,7 +22,6 @@ __declspec(dllimport) void * __stdcall GlobalLock_00A25A40(void *);
 __declspec(dllimport) int __stdcall GlobalUnlock_00A25A40(void *);
 __declspec(dllimport) void * __stdcall GlobalFree_00A25A40(void *);
 }
-extern "C" void *memcpy(void *, const void *, unsigned int);
 int store_A25590_00A25A40(void *dst, void *src, int w, int h, int bpp, int x);
 #pragma code_seg(".text$00A25A40")
 int decomp_A25A40_00A25A40(void *dst, unsigned long *data)

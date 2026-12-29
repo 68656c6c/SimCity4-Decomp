@@ -3,7 +3,6 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-undefined8 __fastcall GetTotalFunds_0068FD10(int arg1);
 undefined8  FUN_0068fd40();
 float10 __fastcall FUN_0068fd50(int arg1, int _edx, int arg2);
 void __fastcall SetTaxRate_0068FD70(int arg1, int _edx, int arg2, undefined4 arg3);
@@ -60,11 +59,6 @@ int FUN_00693fb0(...);
 int FUN_00694080(...);
 int FUN_00694140(...);
 undefined4  FUN_00694240();
-undefined4 __fastcall GetLoanTimeInMonths_00694250(int arg1);
-void __fastcall SetTotalMonthlyExpense_00694280(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall SetTotalYearlyExpense_006942A0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall SetTotalMonthlyIncome_006942C0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall SetTotalYearlyIncome_006942E0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_00694340(...);
 int FUN_00694440(...);
 int FUN_00694650(...);
@@ -176,10 +170,31 @@ void __fastcall FUN_00695610(int arg1, int _edx, undefined4 arg2, int *arg3);
 void __fastcall FUN_006956a0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 undefined4 __fastcall FUN_00695740(int arg1, int _edx, int *arg2);
 
-#pragma code_seg(".text$0068FD10")
-undefined8 __fastcall GetTotalFunds_0068FD10(int arg1)
+class cSC4BudgetSimulator_0068FD10
 {
-  return *(undefined8 *)(arg1 + 0x28);
+public:
+  long long GetTotalFunds();
+  int GetLoanTimeInMonths();
+  void SetTotalMonthlyExpense(long long value);
+  void SetTotalYearlyExpense(long long value);
+  void SetTotalMonthlyIncome(long long value);
+  void SetTotalYearlyIncome(long long value);
+
+  char unknown_0x000[0x28];
+  long long totalFunds;
+  char unknown_0x030[0x794];
+  int loanTimeInMonths;
+  char unknown_0x7c8[0x68];
+  long long totalMonthlyIncome;
+  long long totalYearlyIncome;
+  long long totalMonthlyExpense;
+  long long totalYearlyExpense;
+};
+
+#pragma code_seg(".text$0068FD10")
+long long cSC4BudgetSimulator_0068FD10::GetTotalFunds()
+{
+  return totalFunds;
 }
 
 #pragma code_seg(".text$00694240")
@@ -189,41 +204,33 @@ undefined4  FUN_00694240()
 }
 
 #pragma code_seg(".text$00694250")
-undefined4 __fastcall GetLoanTimeInMonths_00694250(int arg1)
+int cSC4BudgetSimulator_0068FD10::GetLoanTimeInMonths()
 {
-  return *(undefined4 *)(arg1 + 0x7c4);
+  return loanTimeInMonths;
 }
 
 #pragma code_seg(".text$00694280")
-void __fastcall SetTotalMonthlyExpense_00694280(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void cSC4BudgetSimulator_0068FD10::SetTotalMonthlyExpense(long long value)
 {
-  *(undefined4 *)(arg1 + 0x840) = arg2;
-  *(undefined4 *)(arg1 + 0x844) = arg3;
-  return;
+  totalMonthlyExpense = value;
 }
 
 #pragma code_seg(".text$006942A0")
-void __fastcall SetTotalYearlyExpense_006942A0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void cSC4BudgetSimulator_0068FD10::SetTotalYearlyExpense(long long value)
 {
-  *(undefined4 *)(arg1 + 0x848) = arg2;
-  *(undefined4 *)(arg1 + 0x84c) = arg3;
-  return;
+  totalYearlyExpense = value;
 }
 
 #pragma code_seg(".text$006942C0")
-void __fastcall SetTotalMonthlyIncome_006942C0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void cSC4BudgetSimulator_0068FD10::SetTotalMonthlyIncome(long long value)
 {
-  *(undefined4 *)(arg1 + 0x830) = arg2;
-  *(undefined4 *)(arg1 + 0x834) = arg3;
-  return;
+  totalMonthlyIncome = value;
 }
 
 #pragma code_seg(".text$006942E0")
-void __fastcall SetTotalYearlyIncome_006942E0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void cSC4BudgetSimulator_0068FD10::SetTotalYearlyIncome(long long value)
 {
-  *(undefined4 *)(arg1 + 0x838) = arg2;
-  *(undefined4 *)(arg1 + 0x83c) = arg3;
-  return;
+  totalYearlyIncome = value;
 }
 
 #pragma code_seg(".text$00695280")

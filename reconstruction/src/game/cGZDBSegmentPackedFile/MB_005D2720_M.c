@@ -1,13 +1,9 @@
 typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
-typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3();
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code();
+typedef int bool; typedef unsigned short wchar_t;
 #define true 1
 #define false 0
 #define swi(x) ((code*)0)
@@ -242,98 +238,9 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-uint __fastcall FUN_005d2080(int param_1);
-uint __fastcall FUN_005d20a0(int param_1);
-void __fastcall SetPercentageCompletion_005D21C0(int param_1);
-undefined4 * __fastcall FUN_005d2290(undefined4 *param_1, int _edx, byte param_2);
-void __fastcall FUN_005d22f0(int *param_1, int _edx, int *param_2, undefined4 param_3);
-undefined4 * __fastcall FUN_005d23b0(undefined4 *param_1, int _edx, byte param_2);
-uint __fastcall FUN_005d2410(int *param_1, int _edx, int *param_2, undefined4 param_3);
-uint  FUN_005d2420(undefined4 param_1, int *param_2, undefined4 param_3);
 void __fastcall FUN_005d2550(undefined4 *param_1);
-void  FUN_005d2670();
 undefined4 __fastcall FUN_005d2720(undefined4 param_1, int _edx, byte param_2);
-undefined1 *  FUN_005d2990(undefined1 *param_1, undefined4 param_2);
-undefined1 __fastcall FUN_005d2c70(int param_1, int _edx, char *param_2, char *param_3);
-undefined1 __fastcall FUN_005d2d50(int *param_1, int _edx, char *param_2);
-undefined4 __fastcall FUN_005d2dd0(int param_1, int _edx, undefined4 *param_2, undefined4 param_3, undefined4 param_4);
-int * __fastcall FUN_005d2eb0(int *param_1, int _edx, int *param_2);
-bool __fastcall FUN_005d2f60(int param_1, int _edx, int *param_2, uint param_3);
-undefined1 *  FUN_005d3060(undefined1 *param_1);
-void __fastcall FUN_005d30b0(int *param_1, int _edx, int *param_2, int param_3, int param_4, uint *param_5, int param_6);
-undefined1 *  FUN_005d31a0(int param_1, undefined4 param_2);
-void __fastcall FUN_005d3250(int param_1);
-int * __fastcall FUN_005d32d0(int *param_1, int _edx, int *param_2);
-void __fastcall FUN_005d3390(int *param_1, int _edx, int *param_2, uint *param_3);
-undefined4 * __fastcall FUN_005d3450(undefined4 *param_1);
-int * __fastcall FUN_005d3530(int *param_1, int _edx, int *param_2, int param_3, uint *param_4);
-undefined4 * __fastcall FUN_005d3740(undefined4 *param_1);
-void __fastcall FUN_005d3800(undefined4 *param_1);
-char __fastcall FUN_005d38d0(int param_1);
-undefined1  FUN_005d3b70();
-undefined *  FUN_005d3c8b();
-undefined4 __fastcall FUN_005d3de0(int param_1);
-undefined *  FUN_005d3fb3();
-undefined4  FUN_005d3fd9();
-undefined4 __fastcall FUN_005d4290(undefined4 param_1, int _edx, byte param_2);
-uint * __fastcall FUN_005d42b0(int *param_1, int _edx, uint *param_2);
-undefined4 __fastcall FUN_005d43f0(int param_1, int _edx, int *param_2, int param_3, int param_4);
-char __fastcall FUN_005d4600(int param_1, int _edx, int *param_2, int param_3, undefined4 param_4);
-undefined *  FUN_005d4778();
-void __fastcall FUN_005d4950(int *param_1);
-undefined4  FUN_005d499a();
-uint FUN_00407fa0();
-uint FUN_0040d5e0();
-uint FUN_0040daf0();
-uint FUN_004610a0();
-uint FUN_00497520();
-uint FUN_005447b0();
-uint FUN_0054db10();
-uint FUN_005d17c0();
-uint FUN_005d2880();
-uint FUN_005d2fe0();
-uint FUN_005e55e0();
 uint FUN_005e5620();
-uint FUN_006809e0();
-uint FUN_0080e070();
-uint FUN_0080e810();
-uint FUN_0090cf54();
-uint FUN_0090cf63();
-uint FUN_0090d990();
-uint FUN_0090da1e();
-uint FUN_0090ddf1();
-uint FUN_009133da();
-uint FUN_009134d6();
-uint FUN_00932fcf();
-uint FUN_009700e5();
-uint FUN_009710f2();
-uint FUN_0097212d();
-uint FUN_009d7e63();
-uint FUN_009eef04();
-uint FUN_00a6efc0();
-uint FUN_00a6efd0();
-uint FUN_00a6efe0();
-uint FUN_00a6eff0();
-extern undefined DAT_005d3cac;
-extern undefined DAT_005d3fd0;
-extern undefined DAT_005d47c5;
-extern undefined DAT_00989680;
-extern undefined DAT_00aa2278;
-extern undefined DAT_00b43ccc;
-extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00aa2280;
-extern undefined PTR_FUN_00aa22f4;
-extern undefined PTR_FUN_00aa2310;
-extern undefined PTR_FUN_00aa2384;
-extern undefined PTR_FUN_00aa24f0;
-extern undefined PTR_FUN_00aa2598;
-extern undefined PTR_FUN_00aa2654;
-extern undefined PTR_FUN_00aa268c;
-extern undefined PTR_FUN_00aa26b4;
-extern undefined PTR_PTR_00aa239c;
-extern undefined PTR_PTR_00aa23d4;
-extern uint iRam00000002;
-extern uint UNK_0098967f;
 
 /* mac: cGZDBSegmentPackedFile::DoCreateNewRecord (mac 0029550a, vtable) */
 

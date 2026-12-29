@@ -1,17 +1,7 @@
 //@@block 0078E610
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_0078E610; typedef unsigned int undefined4; typedef unsigned long long undefined5_0078E610;
-typedef unsigned long long undefined6_0078E610; typedef unsigned long long undefined7_0078E610; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_0078E610; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_0078E610; typedef unsigned int uint3_0078E610;
-typedef int code(...); typedef long double float10_0078E610; typedef unsigned short wchar16_0078E610; typedef int bool32_0078E610;
-typedef unsigned int dword_0078E610; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_0078E610;
-typedef struct _iobuf_0078E610 FILE; typedef long BOOL; typedef struct _tiddata_0078E610 *_ptiddata_0078E610; void int3_0078E610(...);
+ typedef unsigned short wchar_t;
 #define true 1
 #define false 0
-struct VO_0078E610 { virtual int s0_0078E610(); };
 #define S4(n) virtual int s##n();
 struct Obj_0078E610 {
   virtual int s0_0078E610(); virtual int s1(); virtual int s2(); virtual int s3_0078E610(); virtual int s4_0078E610(); virtual int s5_0078E610(); virtual int s6_0078E610(); virtual int s7_0078E610(); virtual int s8_0078E610(); virtual int s9_0078E610();

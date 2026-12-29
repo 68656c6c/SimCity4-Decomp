@@ -1,37 +1,4 @@
 //@@block 005D8A00
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4GlyphTextureManager_00aa2a88_VT_005D8A00 {        // vtable 00aa2a88, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_005D8A00(int, int);   // +0x0
-    virtual int slot1_005D8A00();   // +0x4
-    virtual int slot2_005D8A00();   // +0x8
-    virtual int slot3_005D8A00(int);   // +0xc
-    virtual int RemoveRef();   // +0x10
-    virtual int ToChar();   // +0x14
-};
-struct cSC4GlyphTextureManager_00aa2aa0_VT_005D8A00 {        // vtable 00aa2aa0, 13 slots (OpenSC4 ABI tables)
-    virtual int slot0_005D8A00(int, int);   // +0x0
-    virtual int slot1_005D8A00();   // +0x4
-    virtual int slot2_005D8A00();   // +0x8
-    virtual int GetParameterCount_005D8A00();   // +0xc
-    virtual int SetCountry_005D8A00(int);   // +0x10
-    virtual int GetID();   // +0x14
-    virtual int IsServiceRunning_005D8A00();   // +0x18
-    virtual int SetServiceRunning_005D8A00(int);   // +0x1c
-    virtual int Init();   // +0x20
-    virtual int Shutdown();   // +0x24
-    virtual int OnTick_005D8A00(int);   // +0x28
-    virtual int SetVolumeNoLock_005D8A00(int);   // +0x2c
-    virtual int SetSegmentID_005D8A00();   // +0x30
-};
-struct cSC4GlyphTextureManager_00aa2ad4_VT_005D8A00 {        // vtable 00aa2ad4, 6 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int GetGlyphTexture_005D8A00(int, int);   // +0xc
-    virtual int StringToGlyphTextureArray_005D8A00(int, int, int);   // +0x10
-    virtual int GetCachedStringTexture_005D8A00(int, int, int);   // +0x14
-};
-// ---- end generated types ----
 struct Rel5_005D8A00 { virtual void a0_005D8A00(); virtual void a1_005D8A00(); virtual void Release(); };
 struct Ob5b_005D8A00 { virtual void a0_005D8A00(); virtual void a1_005D8A00(); virtual void Release(); char pad_0x4[0x38 - 4]; Rel5_005D8A00 *f38; };
 struct N5_005D8A00 { int c; N5_005D8A00 *parent, *left, *right; int key[6]; Ob5b_005D8A00 *o; };

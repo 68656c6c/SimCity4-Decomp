@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <vector>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 extern "C" double __cdecl sqrt(double);
@@ -22,8 +23,6 @@ struct cS3DVector3
 	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
 	void Normalize() { *this *= DAT_00b0d684 / Length(); }
 };
-
-struct cRZRect { int left, top, right, bottom; };
 
 struct cSTETerrainVertex                                  // 0x24 bytes
 {

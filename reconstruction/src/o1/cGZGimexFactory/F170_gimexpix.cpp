@@ -49,37 +49,6 @@ struct GImage
 	unsigned char palette[256][4];   // +0x28
 };
 
-class cClassCA316C55
-{
-public:
-	virtual void P0(); virtual void P1();
-	virtual unsigned Release();
-	virtual void P3(); virtual void P4(); virtual void P5();
-	virtual bool Begin(int kind, int one);          // 6 (+0x18)
-	virtual bool Write(void *desc, void *buf, unsigned pitch);   // 7 (+0x1C)
-	virtual void End();                             // 8 (+0x20)
-};
-class cClass2A316C02
-{
-public:
-	virtual void P0(); virtual void P1();
-	virtual unsigned Release();
-	virtual void P3(); virtual void P4(); virtual void P5();
-	virtual bool Begin(int kind, unsigned *count);  // 6 (+0x18)
-	virtual GImage *GetImage(unsigned index);       // 7 (+0x1C)
-	virtual bool Read(GImage *img, void *buf, unsigned pitch);   // 8 (+0x20)
-	virtual void FreeImage(GImage *img);            // 9 (+0x24)
-	virtual void End();                             // 10 (+0x28)
-};
-
-struct tRZFileBuffer
-{
-	char *b;
-	char *e;
-	char *c;
-	void ResizeNotInline(unsigned n);   // 0x00478AA0
-};
-
 struct GBmpDesc
 {
 	int f0;
@@ -103,11 +72,6 @@ struct GBmpDesc
 	int bBits;
 	char tail[0x2a70 - 0x448];
 };
-
-unsigned PackRGB565(unsigned char r, unsigned char g, unsigned char b);     // 0x0090AE0E
-unsigned PackRGB555(unsigned char r, unsigned char g, unsigned char b);     // 0x0090AE31
-unsigned PackARGB4444(unsigned char r, unsigned char g, unsigned char b);   // 0x0090AE54
-unsigned PackRGB555B(unsigned char r, unsigned char g, unsigned char b);    // 0x0090AE31 (the same code under another name)
 
 #define R5(s) ((((s) >> 10) & 0x1f) * 255 / 31)
 

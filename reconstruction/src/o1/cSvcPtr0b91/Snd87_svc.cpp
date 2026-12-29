@@ -64,20 +64,7 @@ struct cSvcPtr0b91
 	cSvcPtr0b91();      // 0x00878B28
 	~cSvcPtr0b91();     // 0x00878B4D (EH)
 };
-struct cSndSvcPtr91
-{
-	cIGZUnknownLike91 *p;
-	cSndSvcPtr91();     // 0x007CE170
-	~cSndSvcPtr91();    // 0x007CE1A0
-};
-extern const uint8_t kGuidAED050[16];   // 0x00AED050
 IFACE(S5r, 5, cIGZUnknownLike91 *, ());
-struct IComBase91
-{
-	virtual long __stdcall QI(const void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-};
 
 struct SvcB91
 {
@@ -93,10 +80,6 @@ struct SvcD91
 	bool M8142(const char *p, int len, int mode);   // 0x00878142
 	void M845D(uint32_t n);                          // 0x0087845D
 	bool M8D11();                                    // 0x00878D11
-};
-struct SvcE91
-{
-	SvcE91();                                        // 0x00878E1F
 };
 
 struct SvcC91

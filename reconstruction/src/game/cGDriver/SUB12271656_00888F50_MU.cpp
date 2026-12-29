@@ -124,14 +124,6 @@ public:
 	virtual long __stdcall GetSurfaceFromDC_00888F50(void *, void **) = 0;
 	virtual long __stdcall RestoreAllSurfaces_00888F50() = 0;
 };
-// COM interface pointer released on destruction (stdcall Release in slot 2)
-class IUnk7_00888F50
-{
-public:
-	virtual long __stdcall QueryInterface(const void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-};
 template <class T> class cComPtr_00888F50
 {
 public:
@@ -250,7 +242,6 @@ public:
 	virtual long __stdcall EnumZBufferFormats_00888F50(const void *, void *, void *) = 0;
 	virtual long __stdcall EvictManagedTextures_00888F50() = 0;
 };
-uint32_t MapHRSlow_00888F50(long hr);   // 0x00881A90
 
 // one buffer region (0x1C bytes; id -1 = free slot)
 struct sRegion_00888F50
@@ -303,7 +294,6 @@ public:
 	virtual long Method11_00888F50();
 };
 typedef const void *voidcp_00888F50;
-void RZMemSet_00888F50(void *dest, uint8_t value, uint32_t size);   // 0x0090FFB1
 
 // one texture stage's cached state (0x80 bytes)
 struct sStage_00888F50
@@ -333,9 +323,6 @@ struct sStage_00888F50
 	long ApplyRgb_00888F50(uint32_t stage, IDirect3DDevice7_00888F50 *dev);     // 0x00882100
 	long ApplyAlpha_00888F50(uint32_t stage, IDirect3DDevice7_00888F50 *dev);   // 0x00882300
 };
-
-uint32_t GDVertexFormatNumElements_00888F50(uint32_t format, uint32_t elementType);   // 0x008D04F0
-uint32_t GDVertexFormatStride_00888F50(uint32_t format);                          // 0x008D0370
 
 inline uint32_t MapHR_00888F50(long hr) { if (hr == (long)0x887601C2 || hr == 0) return 0; return 1; }
 

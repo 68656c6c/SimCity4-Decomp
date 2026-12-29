@@ -44,7 +44,6 @@ struct cISC4OccupantGrid_0058E260 { virtual void vfn_0x0(); virtual void v04_005
     virtual void v14_0058E260(); virtual void v18_0058E260(); virtual void v1c_0058E260(); virtual void v20_0058E260(); virtual void v24_0058E260();
     virtual void Mark(int a, int* rect, float h, int b); };
 struct BBox_0058E260 { cS3DVector3_0058E260 mn, mx; BBox_0058E260() : mn(1.0f, 1.0f, 1.0f), mx(0.0f, 0.0f, 0.0f) {} };
-struct Rect_0058E260 { int x, y, w, h; };
 struct cSC4View_0058E260 {
     char pad_0xad0[0x1ae];
     bool m1ae;

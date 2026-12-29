@@ -261,8 +261,7 @@ undefined4 __fastcall FUN_005c4240(int *arg1);
 undefined4 __fastcall Init_005C45A0(int *arg1);
 undefined4 __fastcall FUN_005c4680(int arg1);
 void  FUN_005c4740(...);
-bool __fastcall Init_005C48E0(int arg1);
-struct T913 { void FUN_00913556(int, int); };
+struct T913 { char unknown_0x00[0xc]; void FUN_00913556(int, int); };
 struct TSP48 { void FUN_00562dd0(); void FUN_004495c0(); };
 undefined4 * __fastcall FUN_005c4db0(undefined4 *arg1);
 undefined4 __fastcall FUN_005c4ea0(undefined4 arg1, int _edx, byte arg2);
@@ -435,8 +434,21 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cGZMiscCommandSystemSupport_005C48E0
+{
+public:
+  bool Init();
+
+  char unknown_0x00[0x8];
+  char initialized;
+  char unknown_0x09[0x3];
+  T913 unknown_0x0c;
+  int *unknown_0x18;
+  int *unknown_0x1c;
+};
+
 #pragma code_seg(".text$005C48E0")
-bool __fastcall Init_005C48E0(int arg1)
+bool cGZMiscCommandSystemSupport_005C48E0::Init()
 {
     int *pi1;
     undefined3 u3;
@@ -444,10 +456,10 @@ bool __fastcall Init_005C48E0(int arg1)
     undefined3 extraout_var;
     int *piStack_8;
     int *loc_4;
-    if (*(char *)(arg1 + 8) == '\0')
+    if (initialized == '\0')
     {
-        *(undefined1 *)(arg1 + 8) = 1;
-        ((T913*)(arg1 + 0xc))->FUN_00913556(arg1,0);
+        initialized = 1;
+        unknown_0x0c.FUN_00913556((int)this,0);
         loc_4 = (int *)0x0;
         pi2 = (int *)FUN_008793ec();
         if (pi2 != (int *)0x0)
@@ -456,52 +468,52 @@ bool __fastcall Init_005C48E0(int arg1)
         }
         if (loc_4 != (int *)0x0)
         {
-            pi1 = *(int **)(arg1 + 0x18);
+            pi1 = unknown_0x18;
             pi2 = loc_4;
             if (pi2 != pi1)
             {
                 VC0(pi2,1);
-                *(int **)(arg1 + 0x18) = pi2;
+                unknown_0x18 = pi2;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);
                 }
             }
-            VC3(*(int **)(arg1 + 0x18),6,0xabac4ee4,"ListCommands",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x2bb40833,"SetDebugLevel",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x6bbc0dad,"CreateGZLog",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x8ba12d18,"GZLog",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x4bc4581c,"SetGZLogLevel",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x8bbd797f,"Assert",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xba12d1b,"RZCheckHeap",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xabac067c,"ExecuteScript",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x4c149310,"GetDateAndTime",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xebac13fa,"GetTimerTime",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x2bac2385,"GetFrameCount",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xbbef8a5,"GetFrameRate",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xabac26b5,"ExecuteCheat",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xcbac32f4,"WaitForMessage2",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xebac3957,"CancelWaitForMessage2",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xbbc1580,"GetPathDirectory",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xebbc158b,"GetPathFileName",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xcbb14bdc,"GetDirectory",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x8bb14dcb,"GetRandomNumber",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x8bb14dd6,"GetRandomInteger",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x2bb17574,"TakeSnapshot",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xcbb17c11,"GameDelay",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xcbb17c12,"GamePause",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x4bb17c4d,"ReadRegistry",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x2bb17c4e,"WriteRegistry",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xbb17c64,"ViewWebBrowser",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xabb17c74,"SendMessage",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xbb5c013,"GetAppState",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x6bb9bbe3,"SetScriptAutoYield",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xbc24f90,"CreateException",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xbce8aa5,"GetPopupModalDialogsSafe",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xabce8aa7,"GetPopupModalDialogsEnabled",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x6bce8ae6,"SetPopupModalDialogsEnabled",0);
-            VC3(*(int **)(arg1 + 0x18),6,0x6bcecfce,"GetOccupantCount",0);
-            VC3(*(int **)(arg1 + 0x18),6,0xcc363667,"GetMemInfo",0);
+            VC3(unknown_0x18,6,0xabac4ee4,"ListCommands",0);
+            VC3(unknown_0x18,6,0x2bb40833,"SetDebugLevel",0);
+            VC3(unknown_0x18,6,0x6bbc0dad,"CreateGZLog",0);
+            VC3(unknown_0x18,6,0x8ba12d18,"GZLog",0);
+            VC3(unknown_0x18,6,0x4bc4581c,"SetGZLogLevel",0);
+            VC3(unknown_0x18,6,0x8bbd797f,"Assert",0);
+            VC3(unknown_0x18,6,0xba12d1b,"RZCheckHeap",0);
+            VC3(unknown_0x18,6,0xabac067c,"ExecuteScript",0);
+            VC3(unknown_0x18,6,0x4c149310,"GetDateAndTime",0);
+            VC3(unknown_0x18,6,0xebac13fa,"GetTimerTime",0);
+            VC3(unknown_0x18,6,0x2bac2385,"GetFrameCount",0);
+            VC3(unknown_0x18,6,0xbbef8a5,"GetFrameRate",0);
+            VC3(unknown_0x18,6,0xabac26b5,"ExecuteCheat",0);
+            VC3(unknown_0x18,6,0xcbac32f4,"WaitForMessage2",0);
+            VC3(unknown_0x18,6,0xebac3957,"CancelWaitForMessage2",0);
+            VC3(unknown_0x18,6,0xbbc1580,"GetPathDirectory",0);
+            VC3(unknown_0x18,6,0xebbc158b,"GetPathFileName",0);
+            VC3(unknown_0x18,6,0xcbb14bdc,"GetDirectory",0);
+            VC3(unknown_0x18,6,0x8bb14dcb,"GetRandomNumber",0);
+            VC3(unknown_0x18,6,0x8bb14dd6,"GetRandomInteger",0);
+            VC3(unknown_0x18,6,0x2bb17574,"TakeSnapshot",0);
+            VC3(unknown_0x18,6,0xcbb17c11,"GameDelay",0);
+            VC3(unknown_0x18,6,0xcbb17c12,"GamePause",0);
+            VC3(unknown_0x18,6,0x4bb17c4d,"ReadRegistry",0);
+            VC3(unknown_0x18,6,0x2bb17c4e,"WriteRegistry",0);
+            VC3(unknown_0x18,6,0xbb17c64,"ViewWebBrowser",0);
+            VC3(unknown_0x18,6,0xabb17c74,"SendMessage",0);
+            VC3(unknown_0x18,6,0xbb5c013,"GetAppState",0);
+            VC3(unknown_0x18,6,0x6bb9bbe3,"SetScriptAutoYield",0);
+            VC3(unknown_0x18,6,0xbc24f90,"CreateException",0);
+            VC3(unknown_0x18,6,0xbce8aa5,"GetPopupModalDialogsSafe",0);
+            VC3(unknown_0x18,6,0xabce8aa7,"GetPopupModalDialogsEnabled",0);
+            VC3(unknown_0x18,6,0x6bce8ae6,"SetPopupModalDialogsEnabled",0);
+            VC3(unknown_0x18,6,0x6bcecfce,"GetOccupantCount",0);
+            VC3(unknown_0x18,6,0xcc363667,"GetMemInfo",0);
         }
         piStack_8 = (int *)0x0;
         pi2 = (int *)FUN_008793ec();
@@ -510,14 +522,14 @@ bool __fastcall Init_005C48E0(int arg1)
             VC3(pi2,5,0x4fa845b,0x652294c7,&piStack_8);
         }
         pi1 = piStack_8;
-        pi2 = *(int **)(arg1 + 0x1c);
+        pi2 = unknown_0x1c;
         if (piStack_8 != pi2)
         {
             if (piStack_8 != (int *)0x0)
             {
                 VC0(piStack_8,1);
             }
-            *(int **)(arg1 + 0x1c) = pi1;
+            unknown_0x1c = pi1;
             if (pi2 != (int *)0x0)
             {
                 VC0(pi2,2);

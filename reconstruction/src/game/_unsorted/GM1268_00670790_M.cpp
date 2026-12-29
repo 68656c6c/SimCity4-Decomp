@@ -26,7 +26,6 @@ struct G279RZ_00670790 {
   void RTrim();
   G279RZ_00670790 *SplitToken(G279RZ_00670790 *out, const char *delim);
 };
-int __cdecl G279Atoi_9ef84a(const char *s);
 int __cdecl G279Nz_90fe93(const char *s);
 
 #pragma code_seg(".text$00670790")

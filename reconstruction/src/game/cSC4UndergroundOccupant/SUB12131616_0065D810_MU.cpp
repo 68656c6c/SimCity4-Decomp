@@ -16,10 +16,8 @@ struct Fw_0065D810 { V4 V1 virtual void QI(int a, int b, TexFactory_0065D810** o
 struct Obj_0065D810 { V1 V1 virtual void Rel(); V1 virtual void Init(void* a); virtual void Make(int a, Obj_0065D810** out); };
 struct Mgr_0065D810 { V1 V1 V1 virtual char Find(Key* k, int id, Obj_0065D810** out, int a, bool b); };
 struct Rec_0065D810 { int f[0x100]; };
-struct Vec_0065D810 { void* begin; void* end; void* cap; };
 
 extern "C" Fw_0065D810* FUN_008793ec_0065D810();
-extern "C" void* FUN_006240d0_0065D810(void* a, void* b, void* c, void* d, int e);
 extern Mgr_0065D810* DAT_00b45254_0065D810;
 
 struct cSC4UndergroundOccupant_0065D810 {

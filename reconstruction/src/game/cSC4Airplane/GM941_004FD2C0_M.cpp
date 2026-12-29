@@ -330,7 +330,6 @@ void __fastcall FUN_004fc6b0(int *arg1, int _edx, uint arg2, undefined4 arg3);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_004fc7b0(int arg1, int _edx, undefined4 arg2, int *arg3);
 void __fastcall FUN_004fc910(int *arg1);
 undefined4 * __fastcall FUN_004fcfe0(undefined4 *arg1);
-void __fastcall Shutdown_004FD2C0(int arg1);
 uint __fastcall FUN_004fd3c0(int arg1, int _edx, int *arg2);
 undefined1 __fastcall HandleEnterState_004FD640(int arg1, int _edx, int arg2);
 undefined1 __fastcall FUN_004fd700(int arg1, int _edx, int arg2);
@@ -442,50 +441,64 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 int __fastcall thunk_FUN_0050ba50(int);
+class cSC4Airplane_004FD2C0
+{
+public:
+  void Shutdown();
+
+  char unknown_0x000[0x208];
+  int *unknown_0x208;
+  int *unknown_0x20c;
+  int *unknown_0x210;
+  int *unknown_0x214;
+  char unknown_0x218[0x12c];
+  int *unknown_0x344;
+};
+
 #pragma code_seg(".text$004FD2C0")
-void __fastcall Shutdown_004FD2C0(int arg1)
+void cSC4Airplane_004FD2C0::Shutdown()
 {
 
   int *pi1;
   
-  pi1 = *(int **)(arg1 + 0x344);
+  pi1 = unknown_0x344;
   if (pi1 != (int *)0x0) {
-    *(undefined4 *)(arg1 + 0x344) = 0;
+    unknown_0x344 = 0;
     VC0(pi1,2);
   }
-  if (*(int **)(arg1 + 0x20c) != (int *)0x0) {
-    VC1(*(int **)(arg1 + 0x20c),4,1);
-    pi1 = *(int **)(arg1 + 0x20c);
+  if (unknown_0x20c != (int *)0x0) {
+    VC1(unknown_0x20c,4,1);
+    pi1 = unknown_0x20c;
     if (pi1 != (int *)0x0) {
-      *(undefined4 *)(arg1 + 0x20c) = 0;
+      unknown_0x20c = 0;
       VC0(pi1,2);
     }
   }
-  if (*(int **)(arg1 + 0x208) != (int *)0x0) {
-    VC1(*(int **)(arg1 + 0x208),4,1);
-    pi1 = *(int **)(arg1 + 0x208);
+  if (unknown_0x208 != (int *)0x0) {
+    VC1(unknown_0x208,4,1);
+    pi1 = unknown_0x208;
     if (pi1 != (int *)0x0) {
-      *(undefined4 *)(arg1 + 0x208) = 0;
+      unknown_0x208 = 0;
       VC0(pi1,2);
     }
   }
-  if (*(int **)(arg1 + 0x214) != (int *)0x0) {
-    VC1(*(int **)(arg1 + 0x214),4,1);
-    pi1 = *(int **)(arg1 + 0x214);
+  if (unknown_0x214 != (int *)0x0) {
+    VC1(unknown_0x214,4,1);
+    pi1 = unknown_0x214;
     if (pi1 != (int *)0x0) {
-      *(undefined4 *)(arg1 + 0x214) = 0;
+      unknown_0x214 = 0;
       VC0(pi1,2);
     }
   }
-  if (*(int **)(arg1 + 0x210) != (int *)0x0) {
-    VC1(*(int **)(arg1 + 0x210),4,1);
-    pi1 = *(int **)(arg1 + 0x210);
+  if (unknown_0x210 != (int *)0x0) {
+    VC1(unknown_0x210,4,1);
+    pi1 = unknown_0x210;
     if (pi1 != (int *)0x0) {
-      *(undefined4 *)(arg1 + 0x210) = 0;
+      unknown_0x210 = 0;
       VC0(pi1,2);
     }
   }
-  thunk_FUN_0050ba50(arg1);
+  thunk_FUN_0050ba50((int)this);
   return;
 }
 #pragma code_seg()

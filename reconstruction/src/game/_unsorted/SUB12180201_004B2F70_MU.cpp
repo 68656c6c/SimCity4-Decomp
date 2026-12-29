@@ -6,25 +6,6 @@ typedef unsigned int uint32_004B2F70;
 typedef unsigned short uint16_004B2F70;
 typedef int int32_004B2F70;
 
-// cPoolRing_004B2F70 block allocator (0x00B09588)
-struct cPoolNode_004B2F70 { cPoolNode_004B2F70 *next, *prev; void *data; unsigned count; };
-struct cPoolRing_004B2F70 {
-    void *vt;
-    cPoolNode_004B2F70 *current;
-    cPoolNode_004B2F70 *used;
-    void *TakeBlock_004B2F70();
-    __forceinline void *Alloc()
-    {
-        void *p = current->data;
-        if (!p)
-            p = TakeBlock_004B2F70();
-        current->data = *(void **)p;
-        current->count++;
-        return p;
-    }
-};
-
-
 struct LaneEntry_004B2F70 {
     uint32_004B2F70 id;
     float weight_004B2F70;
@@ -63,19 +44,6 @@ struct OccupantTraffic_004B2F70 {
     std::list<void *> vehicles;
     bool pending;
 };
-// vector<uint32_004B2F70> whose copy constructor the game keeps out of line (00462F00)
-struct TargetList_004B2F70 : std::vector<uint32_004B2F70> {
-    TargetList_004B2F70() {}
-    TargetList_004B2F70(const TargetList_004B2F70 &other);
-};
-struct TurnSlot_004B2F70 {
-    TargetList_004B2F70 targets;
-    uint16_004B2F70 weight_004B2F70;
-};
-struct OccupantTurns_004B2F70 {
-    TurnSlot_004B2F70 slots[4];
-};
-struct IdentityHash_004B2F70 { size_t operator()(unsigned long k) const { return k; } };
 
 
 extern float DAT_00b21c7c_004B2F70;   // speed toggle period

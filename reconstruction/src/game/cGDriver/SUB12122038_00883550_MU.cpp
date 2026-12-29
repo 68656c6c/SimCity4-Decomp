@@ -80,24 +80,6 @@ public:
 
 struct sTexParams_00883550 { uint32_t wrapS, wrapT, minFilter, magFilter; };
 
-// IDirectDraw7_00883550 (only as far as used here)
-class IDirectDraw7_00883550
-{
-public:
-	virtual long __stdcall QueryInterface(const void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-	virtual long __stdcall Compact_00883550() = 0;
-	virtual long __stdcall CreateClipper_00883550(uint32_t, void **, void *) = 0;
-	virtual long __stdcall CreatePalette_00883550(uint32_t, void *, void **, void *) = 0;
-	virtual long __stdcall CreateSurface(void *, void **, void *) = 0;
-	virtual long __stdcall DuplicateSurface_00883550(void *, void **) = 0;
-	virtual long __stdcall EnumDisplayModes_00883550(uint32_t flags, void *desc, void *context, long (__stdcall *callback)(void *, void *)) = 0;
-};
-typedef long (__stdcall *PFNDIRECTDRAWCREATEEX)(void *guid, void **dd, const void *iid, void *outer);
-extern const char kIIDDirectDraw7_00883550[16];   // 0x00AED0C0
-long __stdcall EnumModesCallback_00883550(void *desc, void *context);   // 0x008882F0
-
 // helper objects owned by the driver (stand-ins; other members not decompiled yet)
 class cDevState_00883550
 {
@@ -144,22 +126,8 @@ struct sStage_00883550
 	uint32_t rest[7];        // +0x64
 };
 
-extern const uint32_t kTestFunc[];       // 0x00AC44EC
-extern const uint32_t kStencilOp[];      // 0x00AC450C
-extern const uint32_t kBlend[];          // 0x00AC452C
-extern const uint32_t kShade_00883550[];          // 0x00AC4524
 extern const uint32_t kEnable_00883550[];         // 0x00AC45DC
-extern const uint32_t kPixelStoreMap_00883550[];  // 0x00AC45F4
-extern const uint32_t kFogMap_00883550[];         // 0x00AC45F8
-extern float gIdentityMatrix_00883550[16];        // 0x00B542F8
-extern const char *gDriverInfoDX7_00883550;       // 0x00B54340
 
-uint32_t GDMakeVertexFormat_00883550(uint32_t count, intptr_t gdElementTypes);   // 0x008D02C0
-uint32_t GDVertexFormatNumElements_00883550(uint32_t format, uint32_t elementType);   // 0x008D04F0
-uint32_t PackColor_00883550(float r, float g, float b, float a);                  // 0x00881AB0
-uint32_t GDVertexFormatStride_00883550(uint32_t format);                          // 0x008D0370
-
-uint32_t MapHRSlow_00883550(long hr);   // 0x00881A90
 inline uint32_t MapHR_00883550(long hr) { if (hr == (long)0x887601C2 || hr == 0) return 0; return 1; }
 #define CHECK(expr) do { long hr_ = (expr); if (hr_) lastError = MapHR_00883550(hr_); } while (0)
 

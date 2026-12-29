@@ -256,9 +256,6 @@ void Traffic_00714E60::Run()
 // merge-vas: 00714E60
 
 typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
-__int64 ReadTimeStamp();                            // rdtsc, expanded in the binary
 class cSC4LimitTimer
 {
 public:
@@ -271,100 +268,6 @@ private:
 // address of the same object (0x70E560, 0x70E746).
 // codegen-only: noinline, the binary calls it at 0x70E574.
 #pragma code_seg()
-
-struct cAdaptiveStep
-{
-	uint32_t step;
-	int bias;
-	cAdaptiveStep() : step(0x400), bias(0) {}
-	void Adjust(uint32_t count)
-	{
-		int rounds = count >> 10;
-		if (rounds != 0)
-		{
-			if (rounds > 20)
-			{
-				if (++bias >= 16)
-				{
-					bias = 0;
-					if (step > 1)
-						step >>= 1;
-				}
-			}
-			else if (rounds < 5)
-			{
-				if (--bias <= -4)
-				{
-					bias = 0;
-					if (step < 0x400)
-						step *= 2;
-				}
-			}
-		}
-	}
-};
-class cTimedWork
-{
-public:
-	cTimedWork(const cSC4LimitTimer &limit, cAdaptiveStep &adaptiveStep)
-		: mTimer(limit), mCount(0), mStep(adaptiveStep.step), mDone(false), mAdaptiveStep(&adaptiveStep) {}
-	bool IsExpired()
-	{
-		mCount += mStep;
-		return (mCount & 0x3ff) == 0 && mTimer.IsExpired();
-	}
-	void Finish() { mAdaptiveStep->Adjust(mCount); }
-private:
-	cSC4LimitTimer mTimer;
-	uint32_t mCount;
-	uint32_t mStep;
-	bool mDone;
-	cAdaptiveStep *mAdaptiveStep;
-};
-
-struct tCellIterator
-{
-	char state;                                     // 0 = new, 1 = running, 2 = finished
-	int x, z;
-	int step;
-	int firstX, firstZ;
-	int lastX, lastZ;
-	bool Next()
-	{
-		if (state == 0)
-			state = 1;
-		else
-		{
-			x += step;
-			if (x > lastX)
-			{
-				x = firstX;
-				z += step;
-				if (z > lastZ)
-				{
-					state = 2;
-					return false;
-				}
-			}
-		}
-		return true;
-	}
-};
-
-class cISC4Lot
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual Holder_0070DE70 *AsPropertyHolder();   // +0x0c
-};
-class cISC4LotManager
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4Lot *GetLot(int x, int z, bool flag);   // +0x18
-};
-extern cISC4LotManager *gLotManager;                // 0xB43D08
 
 // Counterpart of SetVal, one value of the traffic property 0x8a0b4100; the member at 0x0070DF90 has the same body. Both
 // callers that expand it, 0x00714BE0 and 0x0070E4F0, need the array pointers as locals, like the one in SetVal.
@@ -382,23 +285,6 @@ inline uint32_t GetVal(Holder_0070DE70 *holder, int index)
 	uint32_t *values = value->A19c();
 	return values[index];
 }
-
-class cSC4LotTrafficSimulator
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual int GetTraffic(Holder_0070DE70 *holder, int kind);   // +0x50
-	bool WorkOnLots(const cSC4LimitTimer &limit);
-private:
-	char pad_0x004[0x1c0 - 4];
-	int mTotals[3];                                 // +0x1c0
-	char pad_0x1cc[0x818 - 0x1cc];
-	tCellIterator *mCellIterator;                   // +0x818
-};
 
 #pragma code_seg()
 
@@ -511,7 +397,6 @@ bool cSC4TrafficSimulator::WorkOnUpdateNeighborConnections(const cSC4LimitTimer 
 }
 #pragma code_seg()
 
-void RZSTLFree(void *);
 template <class T> class cGameVector_00714740 : public std::vector<T>
 {
 public:

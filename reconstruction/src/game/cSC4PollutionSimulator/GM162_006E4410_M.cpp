@@ -4,7 +4,6 @@ struct G162PH_006E4410 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
     virtual void *Get14(unsigned id);
 };
-struct G162Prop_006E4410 { };
 struct G162Occ_006E4410 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual G162PH_006E4410 *Holder();

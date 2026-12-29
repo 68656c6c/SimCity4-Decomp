@@ -2,7 +2,6 @@
 struct N66BD70_0066BD70 { int color; N66BD70_0066BD70 *parent, *left, *right; short key; float val; };
 void *__cdecl G284Alloc_0090CF54_006D8940_0066BD70(unsigned int);
 void __cdecl RZSTLFree_0066BD70(void *);
-struct Tgt66BD70_0066BD70 { virtual void vfn_0x0(); };
 struct V66BD70_0066BD70 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();

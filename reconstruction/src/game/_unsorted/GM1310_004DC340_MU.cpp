@@ -43,7 +43,6 @@ int FUN_004db980_004DC340(...);
 int FUN_004dbd40_004DC340(...);
 undefined4 __fastcall FUN_004dc1b0_004DC340(int *arg1, int _edx, uint arg2, int *arg3);
 undefined4  FUN_004dc300_004DC340(undefined4 arg1);
-bool __fastcall GetTextureForZone_004DC340(int arg1, int _edx, uint arg2, undefined4 *arg3);
 int FUN_0040ebc0_004DC340(...);
 int FUN_00414250_004DC340(...);
 int FUN_00417ad0_004DC340(...);
@@ -177,13 +176,22 @@ extern undefined PTR_PTR_00a8298c_004DC340;
 
 
 
+class cSC4ZoneManager_004DC340
+{
+public:
+  bool GetTextureForZone(uint arg2, undefined4 *arg3);
+
+  char unknown_0x000[0x2e0];
+  undefined4 zoneTextures[16];
+};
+
 #pragma code_seg(".text$004DC340")
-bool __fastcall GetTextureForZone_004DC340(int arg1, int _edx, uint arg2, undefined4 *arg3)
+bool cSC4ZoneManager_004DC340::GetTextureForZone(uint arg2, undefined4 *arg3)
 {
   if (arg2 < 0x10) {
     *arg3 = 0x7ab50e44;
     arg3[1] = 0x1abe787d;
-    arg3[2] = *(undefined4 *)(arg1 + 0x2e0 + arg2 * 4);
+    arg3[2] = zoneTextures[arg2];
     return 1;
   }
   return 0;

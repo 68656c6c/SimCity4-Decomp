@@ -4,8 +4,6 @@
 // sources reproduce exactly are linked from Scion and only declared here.
 #include "gzcom.h"
 
-extern "C" int __cdecl _strnicmp(const char *a, const char *b, unsigned int n);
-
 class cRZString;
 class cIGZString;
 class cGZDate;
@@ -17,10 +15,6 @@ public:
 	uint32_t Seconds() const;
 	uint32_t mTime;
 };
-
-extern const uint8_t kDaysInMonth[13];      // index 1..12
-extern const uint32_t kFirstDayOfMonth[13]; // day of year before the 1st, index 1..12
-extern const char *gMonthAbbr[12];
 
 class cRZDate
 {

@@ -1,4 +1,5 @@
 #include <math.h>
+#include "cRZRect.h"
 #pragma intrinsic(sin, cos, sqrt)
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -71,7 +72,6 @@ struct cS3DTransform_00546F30
 	}
 	__forceinline cS3DVector3_00546F30 TransformDirection(const cS3DVector3_00546F30 &v) const { return rotation * v * scale; }
 };
-struct cRZRect { int left, top, right, bottom; };
 struct cISC4Occupant_00546F30 { V4 V4 V1 V1 V1 virtual void GetBoundingCityCells(cRZRect *cells); };                     // +0x2c
 struct cISC4Lot_00546F30 { V16 V16 V16 virtual cISC4Occupant_00546F30 *GetBuilding(); };                                          // +0xc0
 struct cISC4Automaton_00546F30

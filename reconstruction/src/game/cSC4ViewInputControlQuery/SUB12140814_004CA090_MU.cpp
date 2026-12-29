@@ -8,7 +8,6 @@ struct SL4CA_004CA090 : RZ4CA_004CA090 {
     int t, g, i, pad;
     SL4CA_004CA090(int a, int b, int c);
 };
-struct P4CA_004CA090 { unsigned w; unsigned a; void *c; };
 bool __cdecl G128F4CA_004CA090(unsigned w, unsigned a, void *c);
 struct App4CA_004CA090 {
     virtual void v00_004CA090(); virtual void v01_004CA090(); virtual void v02_004CA090(); virtual void v03_004CA090();

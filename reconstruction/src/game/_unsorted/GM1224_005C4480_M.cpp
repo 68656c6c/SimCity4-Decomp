@@ -1,16 +1,4 @@
 //@@block 005C4480
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cGZWinCommandSystemSupport_VT {        // vtable 00aa1660, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-    virtual int slot4(int);   // +0x10
-    virtual int FinalRelease();   // +0x14
-    virtual int Init();   // +0x18
-    virtual int Shutdown();   // +0x1c
-};
-// ---- end generated types ----
 struct G234Pt_005C4480 { int x, y; G234Pt_005C4480() {} G234Pt_005C4480(int ax, int ay) : x(ax), y(ay) {} };
 struct G234O_005C4480 { virtual void vfn_0x0(); virtual void AddRef(); virtual void Release(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void Send(int a, void* b, int c, int d); };
 struct G234L_005C4480 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void Post(G234O_005C4480* o); };
@@ -22,8 +10,6 @@ struct G234Pool_005C4480 { G234Pool_005C4480* next; };
 struct G234Grow_005C4480 { void Grow_005A61B0(); };
 struct G234Msg_005C4480 { G234O_005C4480* Ctor_00989B60(); };
 extern G234Pool_005C4480* DAT_00b17ac8; extern char DAT_00b17abc[];
-void __stdcall G234_Init_005A61B0();
-G234O_005C4480* __cdecl G234_New_00989B60();
 G234S_005C4480* __cdecl G234_Svc_008793EC();
 extern int (__stdcall *DAT_00a80518)(void*, void*);
 extern int (__stdcall *DAT_00a8051c)(int, int);

@@ -10,146 +10,6 @@
 #define FM(m, T, o) (*(T *)((char *)(m) + (o)))
 
 // --- stand-in interfaces (slot index in the name)
-struct VB1;
-struct VA1
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual VB1 *s03() = 0;
-};
-
-struct VB1
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual void pad06() = 0;
-	virtual void pad07() = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void pad0a() = 0;
-	virtual void pad0b() = 0;
-	virtual void pad0c() = 0;
-	virtual void pad0d() = 0;
-	virtual void pad0e() = 0;
-	virtual void pad0f() = 0;
-	virtual void pad10() = 0;
-	virtual void pad11() = 0;
-	virtual void pad12() = 0;
-	virtual void pad13() = 0;
-	virtual void pad14() = 0;
-	virtual void pad15() = 0;
-	virtual void pad16() = 0;
-	virtual void pad17() = 0;
-	virtual void pad18() = 0;
-	virtual void pad19() = 0;
-	virtual void pad1a() = 0;
-	virtual void pad1b() = 0;
-	virtual void pad1c() = 0;
-	virtual void pad1d() = 0;
-	virtual void pad1e() = 0;
-	virtual void pad1f() = 0;
-	virtual void pad20() = 0;
-	virtual void pad21() = 0;
-	virtual void pad22() = 0;
-	virtual void pad23() = 0;
-	virtual void pad24() = 0;
-	virtual void pad25() = 0;
-	virtual void pad26() = 0;
-	virtual void pad27() = 0;
-	virtual void pad28() = 0;
-	virtual void pad29() = 0;
-	virtual void pad2a() = 0;
-	virtual void pad2b() = 0;
-	virtual void pad2c() = 0;
-	virtual void pad2d() = 0;
-	virtual void pad2e() = 0;
-	virtual void pad2f() = 0;
-	virtual void pad30() = 0;
-	virtual void pad31() = 0;
-	virtual void pad32() = 0;
-	virtual void pad33() = 0;
-	virtual void pad34() = 0;
-	virtual void pad35() = 0;
-	virtual void pad36() = 0;
-	virtual void pad37() = 0;
-	virtual void pad38() = 0;
-	virtual void pad39() = 0;
-	virtual void pad3a() = 0;
-	virtual void pad3b() = 0;
-	virtual void pad3c() = 0;
-	virtual void pad3d() = 0;
-	virtual void pad3e() = 0;
-	virtual void pad3f() = 0;
-	virtual void pad40() = 0;
-	virtual void pad41() = 0;
-	virtual void pad42() = 0;
-	virtual void pad43() = 0;
-	virtual void pad44() = 0;
-	virtual void pad45() = 0;
-	virtual void s46() = 0;
-};
-
-struct VC1;
-struct VD1
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual VC1 *s03() = 0;
-};
-
-struct VC1
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual void pad06() = 0;
-	virtual void pad07() = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void pad0a() = 0;
-	virtual void pad0b() = 0;
-	virtual void pad0c() = 0;
-	virtual void pad0d() = 0;
-	virtual void pad0e() = 0;
-	virtual void pad0f() = 0;
-	virtual void pad10() = 0;
-	virtual void pad11() = 0;
-	virtual int s12(int a, int b) = 0;
-};
-
-struct VK : cIGZUnknown { virtual void s03() = 0; virtual void s04() = 0; virtual void s05() = 0; };
-struct VK2
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual int s03() = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual bool s06() = 0;
-	virtual void pad07() = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void pad0a() = 0;
-	virtual void pad0b() = 0;
-	virtual void pad0c() = 0;
-	virtual void pad0d() = 0;
-	virtual void pad0e() = 0;
-	virtual void pad0f() = 0;
-	virtual void pad10() = 0;
-	virtual void pad11() = 0;
-	virtual int s12() = 0;
-};
-
 struct SB
 {
 	virtual void pad00() = 0;
@@ -223,197 +83,8 @@ struct SB
 	virtual void v44() = 0;
 };
 
-struct VNext;
-struct VNa
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual VNext *s03() = 0;
-};
-
-struct VNext
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual void pad06() = 0;
-	virtual void pad07() = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void pad0a() = 0;
-	virtual void pad0b() = 0;
-	virtual void pad0c() = 0;
-	virtual void pad0d() = 0;
-	virtual void pad0e() = 0;
-	virtual void pad0f() = 0;
-	virtual void pad10() = 0;
-	virtual void pad11() = 0;
-	virtual void pad12() = 0;
-	virtual void pad13() = 0;
-	virtual void pad14() = 0;
-	virtual void pad15() = 0;
-	virtual void pad16() = 0;
-	virtual void pad17() = 0;
-	virtual void pad18() = 0;
-	virtual void pad19() = 0;
-	virtual void pad1a() = 0;
-	virtual void pad1b() = 0;
-	virtual void pad1c() = 0;
-	virtual void pad1d() = 0;
-	virtual void pad1e() = 0;
-	virtual void pad1f() = 0;
-	virtual bool s20(int a) = 0;
-};
-
-struct VNb
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual void pad06() = 0;
-	virtual void pad07() = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void pad0a() = 0;
-	virtual void pad0b() = 0;
-	virtual void pad0c() = 0;
-	virtual void pad0d() = 0;
-	virtual void pad0e() = 0;
-	virtual void pad0f() = 0;
-	virtual void pad10() = 0;
-	virtual void pad11() = 0;
-	virtual void pad12() = 0;
-	virtual void pad13() = 0;
-	virtual void pad14() = 0;
-	virtual void pad15() = 0;
-	virtual void pad16() = 0;
-	virtual void pad17() = 0;
-	virtual void pad18() = 0;
-	virtual void pad19() = 0;
-	virtual void pad1a() = 0;
-	virtual void pad1b() = 0;
-	virtual void pad1c() = 0;
-	virtual void s1d(VNext *o) = 0;
-};
-
-extern VNb *gNb;               // 0x00B43D10
-struct VT1
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual void pad06() = 0;
-	virtual void pad07() = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void pad0a() = 0;
-	virtual void pad0b() = 0;
-	virtual void pad0c() = 0;
-	virtual float s0d(int a, int b) = 0;
-	virtual void pad0e() = 0;
-	virtual void pad0f() = 0;
-	virtual void pad10() = 0;
-	virtual void pad11() = 0;
-	virtual void pad12() = 0;
-	virtual void pad13() = 0;
-	virtual void pad14() = 0;
-	virtual void pad15() = 0;
-	virtual void pad16() = 0;
-	virtual void pad17() = 0;
-	virtual void pad18() = 0;
-	virtual void pad19() = 0;
-	virtual void pad1a() = 0;
-	virtual void pad1b() = 0;
-	virtual void pad1c() = 0;
-	virtual float s1d() = 0;
-};
-
-extern VT1 *gTerrain;          // 0x00B43CF4
-struct VEff
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual void pad06() = 0;
-	virtual void pad07() = 0;
-	virtual void pad08() = 0;
-	virtual void pad09() = 0;
-	virtual void pad0a() = 0;
-	virtual void pad0b() = 0;
-	virtual void pad0c() = 0;
-	virtual void pad0d() = 0;
-	virtual void pad0e() = 0;
-	virtual void pad0f() = 0;
-	virtual void pad10() = 0;
-	virtual void pad11() = 0;
-	virtual void pad12() = 0;
-	virtual void pad13() = 0;
-	virtual void pad14() = 0;
-	virtual void pad15() = 0;
-	virtual void pad16() = 0;
-	virtual void pad17() = 0;
-	virtual void pad18() = 0;
-	virtual void s19(cIGZUnknown *tool, int mode) = 0;
-};
-
-extern VEff *gEffectsMgr;      // 0x00B43DC4
-
-struct Rec10 { char pad_0xad[0x10]; char b10; char pad_0xad2[0x2b]; int m3c; };
-struct Rec3c { char pad_0xad[0x3c]; int m3c; void Fn434670(); };
-
 // command tools created by the MySim (ChangeHouse, ChangeJob, Dispatch)
 struct M;
-struct cToolBase : cIGZUnknown { virtual bool QueryInterface(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); };
-struct cTool1 : cToolBase { char pad_0x4[0x90 - 4]; cTool1(M *owner); virtual bool Init(); };
-struct cTool2 : cToolBase { char pad_0x4[0x4c - 4]; cTool2(); bool Init(M *owner); };
-struct cTool3 : cToolBase { char pad_0x4[0x4c - 4]; cTool3(); bool Init(M *owner); };
-extern cRZAutoRefCount<cIGZUnknown> gActiveTool;   // 0x00B20E0C
-
-template <class T> struct ARC2
-{
-	T *p;
-	ARC2 &operator=(const ARC2 &o)
-	{
-		if (&o != this)
-		{
-			T *q = o.p;
-			T *old = p;
-			if (q != old)
-			{
-				if (q)
-					q->AddRef();
-				p = q;
-				if (old)
-					old->Release();
-			}
-		}
-		return *this;
-	}
-};
-
-struct X25F80
-{
-	ARC2<cIGZUnknown> m0;
-	int m4, m8, mC, m10, m14, m18;
-	bool m1c, m1d;
-	int m20, m24;
-	X25F80 &operator=(const X25F80 &o);
-};
-
-void __cdecl Fn424FE0();
 
 // the full object (this of the cSC4Advisor part)
 struct MV
@@ -435,13 +106,6 @@ struct MV
 	virtual void pad0e();
 	virtual void pad0f();
 	virtual int v10();
-};
-
-struct IMSS
-{
-	virtual void pad00();
-	virtual void pad01();
-	virtual void p2();
 };
 
 struct M : MV
@@ -479,22 +143,6 @@ struct S : SB
 	uint32_t GetModelButtonBitmapID(bool pedestrian);
 };
 
-
-// cSC4MyStreetSim: derives from the full MySim object, adds the cISC4MyStreetSim-like
-// interface at +0x2B8 (vtable 0xA85D20), total size 0x2C8; constructor at 0x0043D5F0.
-struct MSS : M, IMSS
-{
-	char padMSS[0x2c8 - 0x2bc];
-	MSS();
-	bool QueryInterface(uint32_t iid, void **out);
-	void simulate_day();
-	void simulate_day_events();
-	void simulate_month();
-	void HideLocation();
-	void Fn428590(int a);
-	void Fn4286C0();
-	void Fn42DDF0();
-};
 
 #include <string>
 #include <string.h>
@@ -642,27 +290,6 @@ struct LuaI : cIGZUnknown
 };
 
 struct Rec20c { void Fn432860(int a, int b, int c); };
-struct GhostMgr
-{
-	virtual void pad00() = 0;
-	virtual void pad01() = 0;
-	virtual void pad02() = 0;
-	virtual void pad03() = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual void pad06() = 0;
-	virtual bool CreateEffect(const char *name, void **out) = 0;
-};
-
-extern GhostMgr *gGhostMgr;      // 0x00B43D1C
-struct FxI : cIGZUnknown
-{
-	virtual void s03(int a) = 0;
-	virtual void pad04() = 0;
-	virtual void pad05() = 0;
-	virtual void pad06() = 0;
-	virtual void s07(void *xf) = 0;
-};
 
 struct SimMgr2
 {
@@ -745,14 +372,6 @@ struct MP : M
 struct SP : S
 {
 	bool ActivateLuaContext();
-};
-
-struct SFx
-{
-	bool a, b;
-	float m[9];
-	float pos[3];
-	float scale;
 };
 
 #pragma code_seg(".text$004258F0")

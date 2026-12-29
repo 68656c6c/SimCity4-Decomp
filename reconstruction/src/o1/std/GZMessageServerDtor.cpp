@@ -27,21 +27,6 @@ public:
 
 class cIGZSystemService;
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual bool AddToTick(cIGZSystemService *service) = 0;
-	virtual bool RemoveFromTick(cIGZSystemService *service) = 0;
-};
-
-cIGZFramework *RZGetFramework();   // 0x008793EC
-
 class cIGZCriticalSection
 {
 public:
@@ -71,22 +56,6 @@ protected:
 
 private:
 	void *data;
-};
-
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref) : criticalSection(ref)
-	{
-		criticalSection.Lock();
-	}
-	virtual ~cRZCriticalSectionHolder()
-	{
-		criticalSection.Unlock();
-	}
-
-private:
-	cRZCriticalSection &criticalSection;
 };
 
 // (only its size and the methods used here)

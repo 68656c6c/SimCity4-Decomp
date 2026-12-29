@@ -1,9 +1,6 @@
-typedef unsigned int uint32_t;
+#include "cRZRect.h"
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-};
+typedef unsigned int uint32_t;
 
 class cIGZBuffer
 {

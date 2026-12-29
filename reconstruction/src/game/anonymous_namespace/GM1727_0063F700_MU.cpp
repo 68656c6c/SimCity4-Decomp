@@ -1,6 +1,5 @@
 //@@block 0063F700
 
-void *__cdecl F005e55e0_0063F700(int n);
 void __cdecl F0063f400_0063F700(int a);
 struct G168R_0063F700_0063F700 { virtual void v0_0063F700(); virtual void AddRef(); virtual void Release();
     virtual void a3_0063F700(); virtual void a4_0063F700(); virtual void a5_0063F700(); virtual void a6_0063F700(); virtual void Reg(void (__cdecl *fn)(int), int arg); };

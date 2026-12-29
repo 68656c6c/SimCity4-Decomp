@@ -22,7 +22,6 @@ void  FUN_007fb110();
 void  FUN_007fb120();
 undefined4 __fastcall FUN_007fb130(int arg1, int _edx, int arg2, int *arg3);
 undefined4 __fastcall FUN_007fb180(int arg1, int _edx, uint arg2, uint arg3);
-undefined4 __fastcall GetEventSubject_007FB1D0(int arg1);
 undefined4 __fastcall FUN_007fb1e0(int *arg1);
 undefined4 __fastcall FUN_007fb310(int arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_007fb340(int arg1, int _edx, char arg2, float arg3);
@@ -189,10 +188,19 @@ undefined4 __fastcall FUN_007fb180(int arg1, int _edx, uint arg2, uint arg3)
   return 2;
 }
 
-#pragma code_seg(".text$007FB1D0")
-undefined4 __fastcall GetEventSubject_007FB1D0(int arg1)
+class cSC4Advice_007FB1D0
 {
-  return *(undefined4 *)(arg1 + 0xac);
+public:
+  uint GetEventSubject();
+
+  char unknown_0x00[0xac];
+  uint eventSubject;
+};
+
+#pragma code_seg(".text$007FB1D0")
+uint cSC4Advice_007FB1D0::GetEventSubject()
+{
+  return eventSubject;
 }
 
 #pragma code_seg(".text$007FB310")

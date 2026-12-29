@@ -4,11 +4,7 @@
 #include <math.h>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-
-struct cRZRect
-{
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 // the blit source image (interface 0x20732180)
 class cIGZBuffer : public cIGZUnknown

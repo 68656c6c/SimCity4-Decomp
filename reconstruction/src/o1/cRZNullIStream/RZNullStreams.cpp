@@ -6,24 +6,6 @@
 // declared virtual list here).
 #include "gzcom.h"
 
-struct cRZOStream
-{
-	void *vptr;
-	uint32_t f4;
-	bool f8;
-	char pad_0xad9[3];
-	uint32_t fc;
-	cRZOStream(bool b);   // 0x0092BBDE
-};
-struct cRZIStream
-{
-	void *vptr;
-	uint32_t f4;
-	bool f8;
-	char pad_0xad9[3];
-	uint32_t fc;
-	cRZIStream(bool b);   // 0x0092BC14
-};
 struct cRZNullOStream
 {
 	void *vptr;
@@ -46,12 +28,6 @@ struct cRZNullIStream
 	cRZNullIStream();     // 0x0092BC80
 	cRZNullIStream *SDel(unsigned flags);   // 0x0092BC97
 	void BaseDtor();      // 0x0092B79F
-};
-struct sStreamC
-{
-	void *vptr;
-	cRZNullOStream *SDel(unsigned flags);
-	void BaseDtor();      // 0x0092B62D
 };
 
 #pragma code_seg(".text$0092BC4A")

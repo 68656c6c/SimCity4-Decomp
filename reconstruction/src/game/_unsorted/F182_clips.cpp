@@ -9,8 +9,6 @@ struct cRectI
 	int32_t left, top, right, bottom;
 };
 
-struct cPtI { int32_t x, y; };
-
 class cISurfaceSz
 {
 public:

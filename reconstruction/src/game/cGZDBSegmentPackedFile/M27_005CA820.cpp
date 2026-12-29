@@ -14,7 +14,6 @@ int FUN_005c8a70(...);
 void __fastcall FUN_005ca770(undefined4 *arg1);
 int QueryInterface_005CA7A0(...);
 void __fastcall GetPosition_005CA7D0(int arg1, int _edx, float *arg2);
-void __fastcall GetBoundingBox_005CA820(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void  FUN_005ca860();
 void  FUN_005ca8a0();
 void __fastcall FUN_005ca8d0(int arg1, int _edx, float *arg2);
@@ -79,7 +78,6 @@ void __fastcall FUN_005d1b10(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_005d1b40(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_005d1b80(int arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_005d1bc0(int arg1);
-undefined4 __fastcall IsOpen_005D1C30(int arg1);
 void __fastcall FUN_005d1c50(uint arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_005d1ca0(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_005d1d80(int arg1, int _edx, undefined4 arg2);
@@ -261,16 +259,26 @@ void __fastcall FUN_005d1c50(uint arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_005d1ca0(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_005d1d80(int arg1, int _edx, undefined4 arg2);
 
-#pragma code_seg(".text$005CA820")
-void __fastcall GetBoundingBox_005CA820(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4ConstructionOccupant_005CA820
 {
-  *arg2 = *(undefined4 *)(arg1 + 0xa0);
-  arg2[1] = *(undefined4 *)(arg1 + 0xa4);
-  arg2[2] = *(undefined4 *)(arg1 + 0xa8);
-  *arg3 = *(undefined4 *)(arg1 + 0xac);
-  arg3[1] = *(undefined4 *)(arg1 + 0xb0);
-  arg3[2] = *(undefined4 *)(arg1 + 0xb4);
-  return;
+public:
+  void GetBoundingBox(float *minCorner, float *maxCorner);
+
+  char unknown_0x00[0xa0];
+  float boundsMin[3];
+  float boundsMax[3];
+};
+
+#pragma code_seg(".text$005CA820")
+void cSC4ConstructionOccupant_005CA820::GetBoundingBox(float *minCorner, float *maxCorner)
+{
+  minCorner[0] = boundsMin[0];
+  minCorner[1] = boundsMin[1];
+  minCorner[2] = boundsMin[2];
+  maxCorner[0] = boundsMax[0];
+  maxCorner[1] = boundsMax[1];
+  maxCorner[2] = boundsMax[2];
 }
 
 #pragma code_seg(".text$005CAC00")
@@ -339,10 +347,21 @@ float10 __fastcall FUN_005d1770(int arg1)
   return (float10)*(float *)(arg1 + 0x1d8);
 }
 
-#pragma code_seg(".text$005D1C30")
-undefined4 __fastcall IsOpen_005D1C30(int arg1)
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4DBSegmentIStream_005D1C30
 {
-  if ((*(int *)(arg1 + 8) != 0) && (*(int *)(arg1 + 0xc) != 0)) {
+public:
+  int IsOpen();
+
+  char unknown_0x00[0x8];
+  int unknown_0x08;
+  int unknown_0x0c;
+};
+
+#pragma code_seg(".text$005D1C30")
+int cSC4DBSegmentIStream_005D1C30::IsOpen()
+{
+  if (unknown_0x08 != 0 && unknown_0x0c != 0) {
     return 1;
   }
   return 0;

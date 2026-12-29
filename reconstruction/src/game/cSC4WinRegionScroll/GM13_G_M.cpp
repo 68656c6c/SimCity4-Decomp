@@ -14,11 +14,4 @@ G13Reg::G13Reg()
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
-void *__cdecl G13new90cf54(unsigned);
-extern char G13vt[];
-struct G13Lw : Fill<6> { virtual int s6() = 0; };
-struct G13Ref {
-	G13Lw *L; void *vp; char *b, *e, *cap; int f14; int f18; bool f1c;
-	G13Ref(G13Lw *, int);
-};
 #pragma code_seg()

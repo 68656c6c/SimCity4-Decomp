@@ -12,6 +12,7 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 class cIGZString : public cIGZUnknown
 {
@@ -67,41 +68,6 @@ struct cRZColor32
 	operator uint32_t() const { return value; }
 	cRZColor32 &operator=(uint32_t v) { value = v; return *this; }
 	uint32_t value;
-};
-
-struct cRZPoint
-{
-	int32_t x, y;
-};
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	void MoveTo(const cRZPoint &point);   // 0x0082AE40
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b)
-	{
-		left = l;
-		top = t;
-		right = r;
-		bottom = b;
-	}
-
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	void Offset(int32_t dx, int32_t dy)
-	{
-		left += dx;
-		right += dx;
-		top += dy;
-		bottom += dy;
-	}
-	char Contains(int32_t x, int32_t y) const;   // 0x00664C60
-	void Inset(int32_t dx, int32_t dy) { left += dx; right -= dx; top += dy; bottom -= dy; }
-	void Unknown776F50(int32_t a, int32_t b);   // 0x00776F50
-	cRZRect *Unknown798090(cRZRect *out, const cRZRect *origin) const;   // 0x00798090
-
-	int32_t left, top, right, bottom;
 };
 
 class cIGZKeyboard;
@@ -810,7 +776,7 @@ public:
 	virtual void TextArea(const char *buffer, uint32_t length, cRZRect &area) = 0;   // slot 47
 	virtual int32_t GetStringWidth(const char *buffer, uint32_t length) = 0;   // slot 48
 	virtual void Unused49() = 0; virtual void Unused50() = 0; virtual void Unused51() = 0;
-	virtual void DrawTextParagraph(void *surface, const cRZRect *rect, const char *buffer, uint32_t length,
+	virtual void DrawTextParagraph(void *surface, const cRZRect &rect, const char *buffer, uint32_t length,
 		uint32_t alignment, uint32_t color, uint32_t background, uint32_t a, uint32_t b) = 0;   // slot 52
 };
 
@@ -948,11 +914,10 @@ bool cGZWinText::GZPaint()
 	cIGZFont *drawFont = font;
 	if (drawFont && CaptionString().size())
 	{
-		cRZRect dst;
 		const std::string &str = CaptionString();
 		if (textFlags & 0x10000000)
 		{
-			drawFont->DrawTextParagraph(member68, textPos.Unknown798090(&dst, &rect24), (*(const char *const volatile *)&str), str.size(),
+			drawFont->DrawTextParagraph(member68, textPos.OffsetBy(rect24.TopLeft()), (*(const char *const volatile *)&str), str.size(),
 				horizontalAlign, 0x8000000, 0x8000000, 0, 0);
 		}
 		else
@@ -961,7 +926,7 @@ bool cGZWinText::GZPaint()
 			uint32_t first = colors[0].value;
 			const char *begin = (*(const char *const volatile *)&str);
 			uint32_t length = str.size();
-			drawFont->DrawTextParagraph(member68, textPos.Unknown798090(&dst, &rect24), begin, length,
+			drawFont->DrawTextParagraph(member68, textPos.OffsetBy(rect24.TopLeft()), begin, length,
 				horizontalAlign, ConvertPackedRGBToNative(first), ConvertPackedRGBToNative(second), 0, 0);
 		}
 	}

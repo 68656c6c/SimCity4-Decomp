@@ -46,19 +46,6 @@ class cIGZCOMx : public Fill<3> { public: virtual bool GetClassObject(uint32_t c
 cIGZCOMx *GZCOMx();   // 0x0090DDF1
 struct cIObjB : cIGZUnknown { virtual bool Set(cIGZUnknown *, int) = 0; };
 struct cIObjC : cIGZUnknown { virtual bool Set(uint32_t, uint32_t, uint32_t) = 0; };
-struct cMsgB { uint32_t id; uint32_t value; uint32_t a; void *p; cMsgB(uint32_t i, uint32_t v, uint32_t x, void *q) : id(i), value(v), a(x), p(q) {} };
-struct cIFindA : cIGZUnknown { virtual bool Find(cMsgB *m, uint32_t iid, void **out, uint32_t, uint32_t) = 0; };
-struct cIFinal : cIGZUnknown { virtual void S3() = 0; virtual void S4() = 0; virtual void S5() = 0; virtual void S6() = 0; virtual void S7(cIGZUnknown *) = 0; virtual void S8() = 0; virtual void S9() = 0; virtual void S10() = 0; virtual void S11() = 0; virtual void S12() = 0; };
-struct cISvcGet : Fill<15> { virtual bool Get(uint32_t id, cIGZUnknown **out) = 0; };
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGameS
-{
-public:
-	cRZSysServPtrGameS();
-	~cRZSysServPtrGameS();
-	T *operator->() const { return srv; }
-	T *srv;
-};
 
 class cClass2B2E : public cIPrim5, public cIFace1, public cIFace2
 {

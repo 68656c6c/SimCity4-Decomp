@@ -17,8 +17,6 @@
 #include "gzcom.h"
 class cIGZServiceBB1BD9A8;
 class cISndSync;
-class cISndIdSource;
-class cISndObj28;
 class cIGZService3AF85BB7;
 class cIResBlock;
 class cISndInfoA;
@@ -107,12 +105,9 @@ public:
 };
 
 typedef tSndValue<uint32_t, 0xEB61E4F7> cSndUint32Value;
-typedef tSndValue<float, 0xABC78708> cSndFloatValue;
 
-uint32_t SndPropertyIdFromIndex(uint32_t index);   // 0x009377C9
 double SndPow(double x, int n);                    // 0x0093AA7E
 cIGZServiceBB1BD9A8 *RZGetServiceBB1BD9A8();       // 0x00913CF6
-cIGZService3AF85BB7 *RZGetService3AF85BB7();       // 0x00913CCA
 
 // A smart pointer with a real copy constructor (the property map slots are copied
 // out of the vector with AddRef).
@@ -218,42 +213,6 @@ public:
 	virtual void Slot39(cI206077D2 *object, uint32_t) = 0;   // +0x9C
 };
 
-// the sound service 0x106077D2 (as GetService913C9E in w3_3c1cf59e.cpp)
-class cIService913C9E : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Unused25() = 0;
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual void Unused28() = 0;
-	virtual void Unused29() = 0;
-	virtual bool AddTarget(cI5B34F0AF *target, uint32_t priority) = 0;   // +0x78
-	virtual bool RemoveTarget(cI5B34F0AF *target) = 0;                   // +0x7C
-};
-cIService913C9E *GetService913C9E();  // 0x00913C9E
-
 class cISndInfoB : public cIGZUnknown
 {
 public:
@@ -305,26 +264,10 @@ public:
 	virtual bool CreateSound(uint32_t id, uint32_t, uint32_t, uint32_t iid, void **out) = 0;   // +0x48
 };
 
-class cISndIdSource : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual uint32_t GetId() = 0;   // +0x1C
-};
-
 class cIResBlock : public cIGZUnknown
 {
 public:
 	virtual uint32_t GetBase() = 0;
-};
-
-class cIParentObj : public cIGZUnknown
-{
-public:
-	virtual void Notify(cI206077D2 *child) = 0;
 };
 
 // (inferred: an object that is attached to the property store and the sound object)
@@ -337,18 +280,6 @@ public:
 	virtual void Bind(cIPropertyStore *store, cIGZUnknown *sound) = 0;     // +0x18
 };
 
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
-
 class cSndValue;
 class cIGZServiceBB1BD9A8;
 class cISndSync;
@@ -356,39 +287,6 @@ class cI206077D2;
 class cI306077D2;
 class cIPropertyStore;
 class cIDD583E2D;
-
-struct cSndLength
-{
-	uint32_t unknown0;
-	uint32_t unknown4;
-	uint32_t length;   // +8
-};
-
-class cISndObj28 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual uint32_t GetPosition() = 0;   // +0x28
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual cSndLength *GetLength() = 0;   // +0x40
-};
-
-class cI09D002D2 : public cIGZUnknown
-{
-public:
-	virtual bool SetObject2C(cIGZUnknown *object, uint32_t) = 0;
-	virtual cISndObj28 *GetObject28() = 0;
-};
 
 // +0xC interface (same layout as the sound object's primary)
 class cI206077D2 : public cIGZUnknown
@@ -555,10 +453,6 @@ public:
 	~cEmbeddedSound();
 	uint32_t data[14];
 };
-
-extern int gSndTrackCount;   // 0x00B633B4
-
-class cIGZService106077D2 : public cIService913C9E {};
 
 class cSndTrack : public cITrack, public cIPropertyStore, public cI306077D2,
 	public cI206077D2, public cIAA11A64F, public cI5B34F0AF, public cIDD583E2D,

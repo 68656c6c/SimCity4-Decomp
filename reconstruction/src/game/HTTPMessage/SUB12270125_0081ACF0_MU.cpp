@@ -103,42 +103,6 @@ protected:
 };
 
 
-// cIGZFile and cRZFile as in models/RZFile.h (that header needs the shared cRZString.h).
-class cIGZFile : public cIGZUnknown
-{
-public:
-	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags) = 0;
-	virtual bool IsOpen() const = 0;
-	virtual bool Close() = 0;
-	virtual int32_t Position() = 0;
-	virtual int32_t Length() = 0;
-	virtual bool SetLength(uint32_t length) = 0;
-	virtual int32_t SeekToBegin() = 0;
-	virtual int32_t SeekToEnd() = 0;
-	virtual int32_t SeekToRelativePosition(int32_t offset) = 0;
-	virtual int32_t SeekToPosition(int32_t position) = 0;
-	virtual int32_t Seek(int32_t offset, int32_t mode) = 0;
-	virtual bool Read(void *data, uint32_t byteCount) = 0;
-	virtual bool ReadWithCount(void *data, uint32_t &byteCount) = 0;
-	virtual bool Write(const void *data, uint32_t byteCount) = 0;
-	virtual bool WriteWithCount(const void *data, uint32_t &byteCount) = 0;
-	virtual bool Flush() = 0;
-	virtual bool Remove() = 0;
-	virtual bool Rename(const cIGZString &newName) = 0;
-	virtual bool Exists() = 0;
-	virtual bool Copy(const cIGZString &srcName, bool overwrite) = 0;
-	virtual bool Copy(const cIGZFile &srcFile, bool overwrite) = 0;
-	virtual void GetPath(cIGZString &path) const = 0;
-	virtual const cIGZString &GetPath() const = 0;
-	virtual const char *GetPathCStr() const = 0;
-	virtual void SetPath(const cIGZString &path) = 0;
-	virtual void SetPath(const char *path) = 0;
-	virtual bool GetOpenModes(uint32_t &accessFlags, uint32_t &createMode, uint32_t &shareFlags) = 0;
-	virtual void GetBuffering(uint32_t &readBufferSize, uint32_t &writeBufferSize) = 0;
-	virtual bool SetBuffering(uint32_t readBufferSize, uint32_t writeBufferSize) = 0;
-};
-
-
 class HTTPMessage_0081ACF0
 {
 public:

@@ -56,11 +56,6 @@ public:
 protected:
 	uint32_t refCount;
 };
-bool RZIsPathSeparator(char c);                     // 0x005F8FE0
-bool RZIsValidDirectory(const cRZString &dir);      // 0x0091B6CA
-bool MakeDirectory91B738(const cRZString &dir);     // 0x0091B738
-
-extern "C" long __cdecl time(long *t);
 
 struct cBrowserStr
 {
@@ -86,15 +81,6 @@ struct sCacheHash
 struct sCacheEq
 {
 	bool operator()(const cRZString &a, const cRZString &b) const;   // 0x0063C020
-};
-
-class cRZFile
-{
-public:
-	static bool Remove(const cIGZString &path);     // 0x0091A1A6
-protected:
-	static bool FileExists(const cIGZString &path); // 0x00919E96
-	friend class cNetCache;
 };
 
 // value of the cache's hash table (0x30 bytes; names inferred)

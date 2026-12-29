@@ -1,7 +1,8 @@
+#include "cRZRect.h"
+
 #define SLOT_0074A470(n) virtual void vfn_0x##n();
 #define SLOT4_0074A470(n) SLOT_0074A470(n##0) SLOT_0074A470(n##4) SLOT_0074A470(n##8) SLOT_0074A470(n##c)
 
-struct cRZRect { int left, top, right, bottom; };
 struct cVec2_0074A470
 {
 	float x, z;

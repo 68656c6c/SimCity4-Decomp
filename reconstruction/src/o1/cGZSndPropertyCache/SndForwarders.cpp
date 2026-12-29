@@ -215,51 +215,6 @@ void *cRegTable::Get(uint32_t key)
 	return n != tree.header ? n->value : 0;
 }
 
-template <class T> class cRefA
-{
-public:
-	cRefA() : p(0) {}
-	cRefA(T *q);   // 0x0096E773
-	cRefA(const cRefA &o) : p(o.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRefA()
-	{
-		if (p)
-			p->Release();
-	}
-	T *p;
-};
-struct cRefD
-{
-	cRefD &Assign(const cRefA<cIGZUnknown> &o);   // 0x00969FEA
-};
-struct TreeD
-{
-	TNode *header;
-	uint32_t count;
-	uint32_t pad;
-	cRefD &Index(const uint32_t &key);   // 0x0096982E
-};
-
-class cIFinder2 : public cIGZUnknown
-{
-public:
-	virtual bool f3(); virtual bool f4(); virtual bool f5();
-	virtual bool f6(const tKey *key, uint32_t iid, void **out, uint32_t a, uint32_t b);   // +0x18
-	virtual bool f7(cIGZUnknown *obj);                                                   // +0x1C
-};
-class cRegFinder
-{
-public:
-	virtual void r0();
-	cIFinder2 *finder;    // +4
-	cIFinder2 *finder2;   // +8
-	TreeD map;            // +0xC
-	bool Fetch(uint32_t key);
-};
 class cIListSrc
 {
 public:

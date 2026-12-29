@@ -1,5 +1,4 @@
 struct Vec3L_0075EF10 { float x, y, z; };
-struct Mat3L_0075EF10 { float m[3][3]; };
 struct XformL_0075EF10 {
     unsigned char n; unsigned char flags; short pad;
     float r[9];

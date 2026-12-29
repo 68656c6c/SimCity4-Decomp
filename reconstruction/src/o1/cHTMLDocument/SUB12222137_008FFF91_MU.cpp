@@ -61,8 +61,6 @@ protected:
 };
 
 bool IsSpaceAt_008FFF91(const cRZString &str, uint32_t position);                   // 0x0090A929
-uint32_t NextCharacterPosition_008FFF91(const cRZString &str, uint32_t position);   // 0x0090A947
-void SplitFirstWord_008FFF91(cRZString &first, cRZString &rest);                    // 0x00900138
 
 // (a node of the hash tables below; the list goes on over the buckets)
 struct cHtmlAttributeNode_008FFF91
@@ -116,19 +114,6 @@ inline cHtmlAttributeNode_008FFF91 *cHtmlAttributeIterator_008FFF91::FindNextBuc
 	}
 	return 0;
 }
-
-// (the tag names and what they stand for)
-struct cHtmlTagNode_008FFF91
-{
-	cHtmlTagNode_008FFF91 *next;
-	cRZString name;                  // +0x04
-	int32_t id;                      // +0x18
-};
-struct cHtmlTagTable_008FFF91
-{
-	cHtmlTagNode_008FFF91 *Find(const cRZString &name);   // 0x008FEAD9
-};
-extern cHtmlTagTable_008FFF91 gHtmlTagTable_008FFF91;   // 0x00B624A4
 
 class cHtmlParserView_008FFF91
 {

@@ -354,7 +354,6 @@ undefined4 __fastcall UnsubscribeFromEvent_00419EB0(int arg1, int _edx, int arg2
 void __fastcall FUN_00419f40(int *arg1, int _edx, int *arg2, int arg3, int arg4, int *arg5, int arg6);
 void __fastcall FUN_0041a010(int *arg1, int _edx, int *arg2, int *arg3);
 void __fastcall FUN_0041a0d0(undefined4 *arg1);
-void __fastcall kill_advisors_0041A2C0(int *arg1);
 undefined4 __fastcall Shutdown_0041A3B0(int *arg1);
 undefined4 __fastcall FUN_0041a4f0(int arg1);
 undefined4 * __fastcall FUN_0041a990(undefined4 *arg1);
@@ -474,10 +473,22 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct Msg938 { int *Ctor(); };
 struct I938 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32();  virtual void s33(int *a); };
-struct Msg938N { char pad_0xad[0x2c]; Msg938N(); static void *operator new(unsigned int n); };
+struct Msg938N { char unknown_0x00[0x2c]; Msg938N(); static void *operator new(unsigned int n); };
 struct Tr938 { int *head; int size; void Erase(int n); };
+class cSC4AdvisorSystem_0041A2C0
+{
+public:
+  void kill_advisors();
+
+  char unknown_0x00[0x4c];
+  int unknown_0x4c;
+  int advisorCount;
+  char unknown_0x54[0x14];
+  Tr938 unknown_0x68;
+};
+
 #pragma code_seg(".text$0041A2C0")
-void __fastcall kill_advisors_0041A2C0(int *arg1)
+void cSC4AdvisorSystem_0041A2C0::kill_advisors()
 {
   int i1;
   int *pi2;
@@ -496,18 +507,18 @@ void __fastcall kill_advisors_0041A2C0(int *arg1)
   if (l2 != (int *)0x0) {
     VC0(l2,2);
   }
-  if (arg1[0x14] != 0) {
+  if (advisorCount != 0) {
     do {
-      pi2 = *(int **)(*(int *)(arg1[0x13] + 8) + 0x14);
+      pi2 = *(int **)(*(int *)(unknown_0x4c + 8) + 0x14);
       if (pi2 != (int *)0x0) {
         VC0(pi2,1);
       }
-      VC1(arg1,6,VC0(pi2,5));
+      VC1(this,6,VC0(pi2,5));
       VC0(pi2,4);
       VC0(pi2,2);
-    } while (arg1[0x14] != 0);
+    } while (advisorCount != 0);
   }
-  Tr938 *t = (Tr938 *)(arg1 + 0x1a);
+  Tr938 *t = &unknown_0x68;
   if (t->size != 0) {
     t->Erase(t->head[1]);
     t->head[2] = (int)t->head;

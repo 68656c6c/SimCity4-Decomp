@@ -1,13 +1,9 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
-typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3();
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code();
+typedef int bool; typedef unsigned short wchar_t;
 #define true 1
 #define false 0
 #define swi(x) ((code*)0)
@@ -242,56 +238,8 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_005f8f20(int *param_1);
-undefined4  FUN_005f8f6a();
-undefined1  FUN_005f9000();
-undefined4  FUN_005f9090();
-void  FUN_005f90b0(undefined4 param_1);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined4 __fastcall FUN_005f9510(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined1 __fastcall FUN_005f9560(int param_1, int _edx, undefined4 param_2, int *param_3, undefined4 param_4);
-/* WARNING: Removing unreachable block (ram,0x005f965e) */ /* WARNING: Removing unreachable block (ram,0x005f964a) */ int  FUN_005f95e0(undefined4 param_1, undefined4 param_2);
 undefined4  FUN_005f9800(undefined4 param_1, undefined4 param_2);
-void  FUN_005f98c0(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6);
 void  FUN_005f98f0(undefined4 param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6);
-int __fastcall FUN_005f99b0(uint *param_1, int _edx, undefined4 param_2, uint param_3);
-void  FUN_005f9a20(undefined4 param_1, undefined4 param_2);
-void  FUN_005f9ab0(undefined4 param_1, int param_2);
-void  FUN_005f9b50(int param_1, undefined4 param_2);
-void  FUN_005f9bf0(int *param_1, int *param_2);
-uint FUN_00407fa0();
-uint FUN_0040ae00();
-uint FUN_004177f0();
-uint FUN_005e55e0();
-uint FUN_005f9920();
-uint FUN_008793ec();
-uint FUN_0090cf54();
-uint FUN_0090cf63();
-uint FUN_0090e8a6();
-uint FUN_0090f0db();
-uint FUN_0090f50f();
-uint FUN_009133da();
-uint FUN_009134d6();
-uint FUN_00913d7a();
-uint FUN_0091917d();
-uint FUN_009dd0a0();
-uint FUN_00a6f000();
-extern undefined DAT_00a90a6c;
-extern undefined DAT_00aa6494;
-extern undefined DAT_00b43c94;
-extern undefined DAT_00b43ca4;
-extern undefined DAT_00b43ca8;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cd0;
-extern undefined DAT_00b43cec;
-extern undefined PTR_FUN_00a80810;
-extern uint iRam00000000;
-typedef uint SHORT;
-extern uint _param_2;
-extern uint LPITEMIDLIST;
-extern uint local_11c;
-extern uint LPCITEMIDLIST;
-extern uint local_104;
-extern uint cStack_8;
 
 /* mac: cRZSysServPtr<cISC4AnimationTickManager,2259489005ul,2259489004ul>::~cRZSysServPtr (mac 005f61a8, calls) */
 

@@ -413,7 +413,6 @@ undefined4 __fastcall FUN_00668480(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00668530(int arg1);
 int * __fastcall FUN_006685d0(int *arg1, int _edx, int *arg2, int arg3, uint *arg4);
 void __fastcall FUN_006687e0(undefined4 *arg1);
-undefined1 __fastcall Shutdown_006689C0(int arg1);
 void __fastcall FUN_00668ab0(undefined4 *arg1);
 undefined4 * __fastcall FUN_00668b70(undefined4 *arg1, int _edx, byte arg2);
 undefined4 * __fastcall FUN_00668ba0(undefined4 *arg1);
@@ -542,9 +541,23 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 #pragma code_seg(".text$006689C0")
 struct T6689 { int *head; int size; void E667fc0(int); void E6679b0(int); };
-struct L6689 { void D473ec0(); };
+struct L6689 { int *p; void D473ec0(); };
 struct P6689 { int *p; void D4495c0(); };
-undefined1 __fastcall Shutdown_006689C0(int arg1)
+class cSCExemplarCache_006689C0
+{
+public:
+  undefined1 Shutdown();
+
+  char unknown_0x00[0x28];
+  char unknown_0x28[4];
+  L6689 unknown_0x2c;
+  T6689 unknown_0x30;
+  char unknown_0x38[0x4];
+  L6689 unknown_0x3c;
+  T6689 unknown_0x40;
+};
+
+undefined1 cSCExemplarCache_006689C0::Shutdown()
 {
     int *pi2;
     undefined1 u4;
@@ -556,8 +569,8 @@ undefined1 __fastcall Shutdown_006689C0(int arg1)
     {
         VC3(pi2,5,0x4fa845b,0x652294c7,&loc_4.p);
     }
-    if ((char)VC2(loc_4.p,6,arg1 ? arg1 + 0x28 : 0,0x2537d4ed) != '\0' &&
-        (char)VC2(loc_4.p,6,arg1 ? arg1 + 0x28 : 0,0x853d11f1) != '\0')
+    if ((char)VC2(loc_4.p,6,this ? (int)unknown_0x28 : 0,0x2537d4ed) != '\0' &&
+        (char)VC2(loc_4.p,6,this ? (int)unknown_0x28 : 0,0x853d11f1) != '\0')
     {
         u4 = 1;
     }
@@ -565,7 +578,7 @@ undefined1 __fastcall Shutdown_006689C0(int arg1)
     {
         u4 = 0;
     }
-    t = (T6689 *)(arg1 + 0x40);
+    t = &unknown_0x40;
     if (t->size != 0)
     {
         t->E667fc0(t->head[1]);
@@ -574,9 +587,9 @@ undefined1 __fastcall Shutdown_006689C0(int arg1)
         t->head[3] = (int)t->head;
         t->size = 0;
     }
-    ((L6689 *)(arg1 + 0x2c))->D473ec0();
-    ((L6689 *)(arg1 + 0x3c))->D473ec0();
-    t = (T6689 *)(arg1 + 0x30);
+    unknown_0x2c.D473ec0();
+    unknown_0x3c.D473ec0();
+    t = &unknown_0x30;
     if (t->size != 0)
     {
         t->E6679b0(t->head[1]);

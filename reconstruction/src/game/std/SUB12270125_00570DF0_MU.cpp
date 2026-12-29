@@ -90,27 +90,6 @@ public:
 	virtual uint32_t vfn_0x8C_00570DF0();   // +0x8C
 };
 
-class cISC4Model_00570DF0
-{
-public:
-	virtual void vfn_0x00_00570DF0(); virtual void vfn_0x04_00570DF0(); virtual void vfn_0x08_00570DF0(); virtual void vfn_0x0C_00570DF0();
-	virtual void vfn_0x10_00570DF0(); virtual void vfn_0x14_00570DF0(); virtual void vfn_0x18_00570DF0(); virtual void vfn_0x1C_00570DF0();
-	virtual void vfn_0x20_00570DF0(); virtual void vfn_0x24_00570DF0();
-	virtual void GetBoundingBox_00570DF0(cS3DVector3_00570DF0 *minimum, cS3DVector3_00570DF0 *maximum);   // +0x28
-};
-
-class cISC4BuildingOccupant_00570DF0
-{
-public:
-	virtual void vfn_0x00_00570DF0();
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual cISC4Model_00570DF0 *AsOccupant_00570DF0();   // +0x0C
-	virtual void vfn_0x10_00570DF0(); virtual void vfn_0x14_00570DF0(); virtual void vfn_0x18_00570DF0(); virtual void vfn_0x1C_00570DF0();
-	virtual void vfn_0x20_00570DF0();
-	virtual int GetCompletionPercent_00570DF0();   // +0x24
-};
-
 struct cRouteBytes_00570DF0 : public std::vector<uint8_t> {};
 
 // (one ferry route as the traffic simulator reports it: 0x34 bytes)

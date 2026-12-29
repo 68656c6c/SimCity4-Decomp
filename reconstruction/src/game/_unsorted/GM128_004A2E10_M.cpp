@@ -1,15 +1,4 @@
 struct G128N_004A2E10 { G128N_004A2E10 *next; unsigned key; };
-struct G128V_004A2E10 {
-  G128N_004A2E10 **b; G128N_004A2E10 **e;
-  unsigned size() const { return e - b; }
-  G128N_004A2E10 *Find(unsigned k) {
-    G128N_004A2E10 *x = b[k % size()];
-    G128N_004A2E10 *y = x;
-    while (y && y->key != k) y = y->next;
-    x = y;
-    return x;
-  }
-};
 extern G128N_004A2E10 **DAT_00b21778;
 extern G128N_004A2E10 **DAT_00b2177c;
 extern G128N_004A2E10 **DAT_00b21764;

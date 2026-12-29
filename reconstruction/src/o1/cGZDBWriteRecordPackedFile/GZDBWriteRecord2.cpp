@@ -12,7 +12,6 @@
 #include "cRZString.h"
 
 typedef void *HANDLE;
-extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);
 
 class cIGZString;
 class cIGZVariant;
@@ -354,57 +353,6 @@ public:
 
 class cGZDBSegmentPackedFile : public cGZDBSegmentPackedFileBase, public cIGZPersistDBSegment
 {
-};
-
-class cGZDBReadRecordPackedFile : public cGZDBRecordBase
-{
-public:
-	cGZDBReadRecordPackedFile(uint32_t recordOffset, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool useLittleEndian);
-
-	virtual bool GetFieldVoid(void *data, uint32_t size);
-	virtual bool SetFieldVoid(const void *data, uint32_t size);
-	virtual uint32_t GetSize();
-	virtual bool SetSize(uint32_t size);
-	virtual uint32_t GetPosition();
-	virtual bool SeekAbsolute(uint32_t position);
-	virtual bool SeekRelative(int32_t offset);
-	virtual void DoPostClose();
-
-protected:
-	uint32_t recordOffset;   // +0x44
-	uint32_t position;       // +0x48
-	uint32_t size;           // +0x4C
-};
-
-// the memory a RAM record reads, shared with the segment
-struct tGZDBSharedData
-{
-	tGZDBSharedData(uint8_t *data) : data(data), refCount(0) {}
-	uint8_t *data;
-	int32_t refCount;
-	void Release();   // 0x0096D835
-};
-
-class cGZDBReadRecordRAM : public cGZDBRecordBase
-{
-public:
-	cGZDBReadRecordRAM(tGZDBSharedData *shared, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool useLittleEndian);
-	cGZDBReadRecordRAM(uint8_t *data, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool useLittleEndian);
-	virtual ~cGZDBReadRecordRAM();
-
-	virtual bool GetFieldVoid(void *data, uint32_t size);
-	virtual bool SetFieldVoid(const void *data, uint32_t size);
-	virtual uint32_t GetSize();
-	virtual bool SetSize(uint32_t size);
-	virtual uint32_t GetPosition();
-	virtual bool SeekAbsolute(uint32_t position);
-	virtual bool SeekRelative(int32_t offset);
-	virtual void DoPostClose();
-
-protected:
-	tGZDBSharedData *shared;   // +0x44
-	int32_t position;          // +0x48
-	int32_t size;              // +0x4C
 };
 
 class cIGZFile : public cIGZUnknown

@@ -6,10 +6,8 @@ struct G201X_0057EE40_0057EE40 { virtual void d0_0057EE40(); virtual void d1_005
 struct G201In_0057EE40_0057EE40 { virtual void d0_0057EE40(); virtual void d1_0057EE40(); virtual void d2_0057EE40(); virtual void d3_0057EE40(); virtual void M10(); };
 struct G201Ob_0057EE40_0057EE40 { virtual void d0_0057EE40(); virtual void d1_0057EE40(); virtual void Release(); virtual void d3_0057EE40(); virtual unsigned M10();
     G201In_0057EE40_0057EE40 in4; char pad_0x8[0x38 - 8]; unsigned f38; };
-struct G201Nd_0057EE40_0057EE40 { G201Nd_0057EE40_0057EE40 *next, *prev; G201Ob_0057EE40_0057EE40 *val; };
 extern G201Svc_0057EE40_0057EE40 *DAT_00b43d0c_0057EE40;
 extern G201G_0057EE40_0057EE40 *DAT_00b43cec_0057EE40;
-void __cdecl G201Del_0090CF63_0057EE40(void *p);
 struct G201Tm_0057EE40_0057EE40 { unsigned Time_00890198(); char d[0x18]; };
 struct G201T_0057EE40_0057EE40 {
     char pad_u1[8]; G201Sub_0057EE40_0057EE40 sub; char pad_0xc[0x20 - 12]; G201Tm_0057EE40_0057EE40 tm; unsigned f38; std::list<G201Ob_0057EE40_0057EE40 *> lst;

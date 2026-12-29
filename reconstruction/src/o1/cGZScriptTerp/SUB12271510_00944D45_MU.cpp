@@ -67,45 +67,9 @@ protected:
 	uint32_t refCount;
 };
 
-// the resource service pointer (cResPtr48_00944D45: constructor 0x004496C0, destructor 0x004495C0)
-struct cIResSvc_00944D45 : public FillB_00944D45<cIGZUnknown, 0x94 / 4 - 3>
-{
-	virtual bool GetResource_00944D45(uint32_t id, cIGZUnknown **out, uint32_t flag) = 0;   // slot 37
-	virtual void ReleaseResource_00944D45(uint32_t id, cIGZUnknown **res) = 0;               // slot 38
-};
-struct cResPtr48_00944D45
-{
-	cIResSvc_00944D45 *p;
-	cResPtr48_00944D45();
-	~cResPtr48_00944D45();
-	cIResSvc_00944D45 *operator->() const { return p; }
-};
-// a readable resource (interface 0xC56B8F08)
-struct cIResData_00944D45 : public FillB_00944D45<cIGZUnknown, 0x6c / 4 - 3>
-{
-	virtual bool Read(void *buf, uint32_t n) = 0;   // slot 27
-	virtual void pad28_00944D45() = 0; virtual void pad29_00944D45() = 0; virtual void pad30_00944D45() = 0; virtual void pad31_00944D45() = 0;
-	virtual void pad32_00944D45() = 0; virtual void pad33_00944D45() = 0; virtual void pad34_00944D45() = 0; virtual void pad35_00944D45() = 0;
-	virtual void pad36_00944D45() = 0; virtual void pad37_00944D45() = 0; virtual void pad38_00944D45() = 0; virtual void pad39_00944D45() = 0;
-	virtual void pad40_00944D45() = 0; virtual void pad41_00944D45() = 0; virtual void pad42_00944D45() = 0; virtual void pad43_00944D45() = 0;
-	virtual void pad44_00944D45() = 0; virtual void pad45_00944D45() = 0; virtual void pad46_00944D45() = 0; virtual void pad47_00944D45() = 0;
-	virtual void pad48_00944D45() = 0; virtual void pad49_00944D45() = 0; virtual void pad50_00944D45() = 0; virtual void pad51_00944D45() = 0;
-	virtual uint32_t Size() = 0;                    // slot 52
-};
 // a name string (the cIGZString slots used here)
 struct cIName_00944D45 : FillB_00944D45<cIGZUnknown, 0x18 / 4 - 3> { virtual const char *Data() const = 0; };
 
-// stand-in for cRZFile (0x80 bytes); its methods are called directly
-struct cRZFileLocal_00944D45
-{
-	char body[0x80];
-	cRZFileLocal_00944D45(const cIName_00944D45 *path);   // 0x00918C00
-	~cRZFileLocal_00944D45();                    // 0x00918C70
-	bool Exists();                      // 0x0091AB92
-	bool Open(uint32_t access, uint32_t create, uint32_t share);   // 0x00919B00
-	int32_t Length();                   // 0x009186F5
-	bool ReadWithCount(void *data, uint32_t &count);   // 0x009192A9
-};
 // a scope object on the stack (class 0xBA2E7954)
 struct cIScope_00944D45 : public cIGZUnknown
 {
@@ -115,9 +79,6 @@ struct cIScope_00944D45 : public cIGZUnknown
 	virtual bool Lookup(const cIName_00944D45 *name, cIGZUnknown **out);
 	virtual bool S7_00944D45();
 };
-// a variable object
-struct cIVarBase_00944D45 : public cIGZUnknown { virtual uint32_t GetType_00944D45() = 0; };
-struct cIVarVal_00944D45 : FillB_00944D45<cIVarBase_00944D45, 0x124 / 4 - 4> { virtual uint32_t *Ptr_00944D45() = 0; };
 struct cIListenerE_00944D45 : public cIGZUnknown
 {
 	virtual void OnNumberBegin_00944D45(void *src, uint32_t value);   // slot 3
@@ -134,10 +95,6 @@ struct cIViewF_00944D45 : public cIGZUnknown
 {
 	virtual void Pairs_00944D45(void *self, uint32_t value, void *pairs);   // slot 3
 };
-
-struct cVarUIntRaw_00944D45 { cVarUIntRaw_00944D45(uint32_t v); char pad[0x14]; };   // 0x00915D6D
-struct cVarStrRaw_00944D45 { cVarStrRaw_00944D45(const cIName_00944D45 *s); char pad[0x14]; };   // 0x00915CDE
-struct cScope54_00944D45 { cScope54_00944D45(); char pad[0x14]; };   // 0x009453D4
 
 struct cScopeVec_00944D45
 {
@@ -161,10 +118,6 @@ struct cChildVector_00944D45
 	void EraseRange_00944D45(cPair_00944D45 *first, cPair_00944D45 *last);   // 0x00944B4E
 	int size() const { return finish - start; }
 };
-extern "C" int __cdecl isdigit(int c);
-uint32_t RZStringToULong_00944D45(const char *s);   // 0x0090FE93
-void RZSTLFree_00944D45(void *p);                   // 0x0090CF63
-struct cVarRaw_00944D45 { cVarRaw_00944D45(); char pad[0x14]; };   // 0x009166D4
 SLOTU_00944D45(cIVarSet, 0xe0, void, (uint32_t))
 
 class cClassBA2E7953_00944D45

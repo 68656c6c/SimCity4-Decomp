@@ -1,5 +1,4 @@
 struct G128S_005446C0 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6();  virtual void GetType(short *t); virtual void q8(); virtual void RdB(int *p); virtual void p10(); virtual void p11();  virtual void RdA(void *p); virtual void p13(); virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17();  virtual bool Err(); };
-struct G128A_005446C0 { union { G128S_005446C0 *s; short t; }; };
 void __cdecl Rd_005D9FA0(G128S_005446C0 *s, void *p);
 void __cdecl Rd_005DA550(G128S_005446C0 *s, void *p);
 struct G128P_005446C0 {

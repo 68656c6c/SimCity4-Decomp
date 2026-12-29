@@ -64,24 +64,6 @@ protected:
 };
 
 
-struct cRZKernel32Functions
-{
-	FARPROC pCreateFileW;           // +0x00
-	FARPROC pCopyFileW;             // +0x04
-	FARPROC pMoveFileExW;           // +0x08
-	FARPROC pFindFirstFileW;        // +0x0C
-	FARPROC pDeleteFileW;           // +0x10
-	FARPROC pGetFileAttributesW;    // +0x14
-	FARPROC pSetFileAttributesW;    // +0x18
-	FARPROC pGetLongPathNameA;      // +0x1C
-	FARPROC pGetLongPathNameW;      // +0x20
-	FARPROC pGetTempPathW;          // +0x24
-	FARPROC pGetDiskFreeSpaceExA;   // +0x28
-	FARPROC pGetDiskFreeSpaceExW;   // +0x2C
-	bool isWindowsNT;               // +0x30
-};
-extern cRZKernel32Functions gRZKernel32Functions;   // 0x00B628E0
-
 class cRZStringToCharCode
 {
 public:
@@ -92,10 +74,7 @@ inline const char *RZToChar(const cRZString &s)
 	return reinterpret_cast<const cRZStringToCharCode *>(&s)->ToCharCode();
 }
 
-void RZWideToRZString(const wchar_t *src, uint32_t length, uint32_t encoding, cRZString *dest);   // 0x00911358
 void RZConvertToSystemEncoding(const cIGZString &src, cRZString *dest, int32_t length);            // 0x0091152F
-void RZConvertFromSystemEncoding(cRZString *src, int32_t length, cIGZString *dest);                // 0x00911466
-bool RZGetFileDrive(const cIGZString &path, cIGZString &driveOut);   // 0x009184C2
 bool RZWildcardMatch(const char *name, const char *pattern);          // 0x00918103
 
 typedef DWORD (WINAPI *GetTempPathWFn)(DWORD, LPWSTR);

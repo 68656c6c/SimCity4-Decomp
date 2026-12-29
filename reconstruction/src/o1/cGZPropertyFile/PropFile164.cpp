@@ -169,38 +169,11 @@ public:
 	virtual bool Set(cGZPersistResourceKey const &value, uint32_t index);
 };
 
-class cGZPropertyArrayUint32 : public cGZPropertyArrayD
-{
-public:
-	cGZPropertyArrayUint32(cGZPropertyHeader const &header);   // 0x0097FB89
-	virtual ~cGZPropertyArrayUint32();                         // 0x0097FBE9
-	virtual bool Read(cIGZPropertyIO *io);
-	virtual bool Write(cIGZPropertyIO *io);                    // 0x0097F0CD
-	virtual bool Get(uint32_t &value, uint32_t index);
-	virtual bool Set(uint32_t const &value, uint32_t index);
-};
-
 // (the record the collection reads from / writes to: cIGZUnknown, slot 0x25 sets
 // the format)
 class cIGZPropertyRecord : public cIGZUnknown
 {
 };
-
-extern uint32_t g_formatText;     // 0x00B17A74
-extern uint32_t g_formatBinary;   // 0x00B17A78
-extern cGZPropertyHeader g_endHeader;   // 0x00AD9964 {1, type 3, count 1}
-extern char g_endName[];          // 0x00AD9FE4
-
-// the IO objects (16 bytes; constructors out of line)
-struct cIoBuf
-{
-	void *vptr;
-	char pad_0xad[12];
-	cIoBuf *InitText(cIGZPropertyRecord *record);     // 0x0097EE84 (cGZPropertyTextIO)
-	cIoBuf *InitRecord(cIGZPropertyRecord *record);   // 0x0097EB78 (cGZPropertyRecordIO)
-};
-
-bool __stdcall SetRecordFormat(cIGZPropertyRecord *record, uint32_t format);   // 0x0097F093
 
 struct cGZPropertyNode
 {

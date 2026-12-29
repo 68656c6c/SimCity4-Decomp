@@ -40,7 +40,6 @@ int __fastcall FUN_0068b570(int arg1, int _edx, byte arg2);
 void __fastcall FUN_0068b610(int *arg1);
 void __fastcall FUN_0068b960(int arg1);
 undefined4 __fastcall FUN_0068b9c0(int *arg1, int _edx, uint arg2, int *arg3);
-undefined1 __fastcall GetMayorRating_0068BAC0(int arg1);
 void __fastcall FUN_0068bad0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, int arg4);
 void  FUN_0068bbb0(char *arg1, byte arg2, int arg3);
 void  FUN_0068bc10(undefined2 *arg1, short arg2);
@@ -69,8 +68,6 @@ undefined4  FUN_0068d1a0();
 undefined4 __fastcall FUN_0068d1b0(int arg1);
 undefined4 __fastcall FUN_0068d1c0(int arg1);
 undefined4 __fastcall FUN_0068d1d0(int arg1);
-undefined1 __fastcall GetMaxMayorRating_0068D1E0(int arg1, int _edx, undefined4 *arg2);
-undefined1 __fastcall GetMinMayorRating_0068D200(int arg1, int _edx, undefined4 *arg2);
 int FUN_0068d280(...);
 int FUN_0068d490(...);
 int FUN_0068d4b0(...);
@@ -266,10 +263,27 @@ void __fastcall FUN_0068b610(int *arg1)
   return;
 }
 
-#pragma code_seg(".text$0068BAC0")
-undefined1 __fastcall GetMayorRating_0068BAC0(int arg1)
+class cSC4AuraSimulator_0068BAC0
 {
-  return *(undefined1 *)(arg1 + 0x84);
+public:
+  unsigned char GetMayorRating();
+  unsigned char GetMaxMayorRating(int *cell);
+  unsigned char GetMinMayorRating(int *cell);
+
+  char unknown_0x000[0x84];
+  unsigned char mayorRating;
+  char unknown_0x085[0xc3];
+  int maxMayorRatingCell[2];
+  unsigned char maxMayorRating;
+  char unknown_0x151[0x3];
+  int minMayorRatingCell[2];
+  unsigned char minMayorRating;
+};
+
+#pragma code_seg(".text$0068BAC0")
+unsigned char cSC4AuraSimulator_0068BAC0::GetMayorRating()
+{
+  return mayorRating;
 }
 
 #pragma code_seg(".text$0068D1A0")
@@ -297,19 +311,19 @@ undefined4 __fastcall FUN_0068d1d0(int arg1)
 }
 
 #pragma code_seg(".text$0068D1E0")
-undefined1 __fastcall GetMaxMayorRating_0068D1E0(int arg1, int _edx, undefined4 *arg2)
+unsigned char cSC4AuraSimulator_0068BAC0::GetMaxMayorRating(int *cell)
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x148);
-  arg2[1] = *(undefined4 *)(arg1 + 0x14c);
-  return *(undefined1 *)(arg1 + 0x150);
+  cell[0] = maxMayorRatingCell[0];
+  cell[1] = maxMayorRatingCell[1];
+  return maxMayorRating;
 }
 
 #pragma code_seg(".text$0068D200")
-undefined1 __fastcall GetMinMayorRating_0068D200(int arg1, int _edx, undefined4 *arg2)
+unsigned char cSC4AuraSimulator_0068BAC0::GetMinMayorRating(int *cell)
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x154);
-  arg2[1] = *(undefined4 *)(arg1 + 0x158);
-  return *(undefined1 *)(arg1 + 0x15c);
+  cell[0] = minMayorRatingCell[0];
+  cell[1] = minMayorRatingCell[1];
+  return minMayorRating;
 }
 
 #pragma code_seg(".text$0068FD00")

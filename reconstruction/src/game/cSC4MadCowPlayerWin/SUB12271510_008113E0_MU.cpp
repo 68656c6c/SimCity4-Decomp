@@ -4,11 +4,10 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 #define SLOT_008113E0(n) virtual void vfn_##n();
 #define SLOT4_008113E0(n) SLOT_008113E0(n##0) SLOT_008113E0(n##4) SLOT_008113E0(n##8) SLOT_008113E0(n##c)
-
-struct cRZRect { int left, top, right, bottom; };
 
 class cIGZBuffer : public cIGZUnknown
 {

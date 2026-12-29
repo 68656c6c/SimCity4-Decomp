@@ -79,10 +79,6 @@ struct sStr78   // a string temporary whose destructor is the plain one
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-void *RZSTLAlloc(u32 n);   // 0x0090CF54
-void RZSTLFree(void *p);   // 0x0090CF63
-
-
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> { };
@@ -124,12 +120,9 @@ struct cSpinTimer
 	void RestartTimer();
 	char b[0x18];
 };
-struct cLIText { cLIText(); virtual ~cLIText(); u32 b[4]; };       // 0x00578390, 0x00414250
 struct cAlloc { char c; cAlloc() {} };
 struct cListBase { u32 node; cListBase(const cAlloc &a); ~cListBase(); };   // 0x0043AEF0, 0x0043AF20
 struct cStrList { cListBase base; u32 it; cStrList(const cAlloc &a) : base(a) {} };
-struct cHtmlItem;
-void ShuffleRange(cHtmlItem **a, cHtmlItem **b);    // 0x008D3442
 
 struct cPool
 {
@@ -141,7 +134,6 @@ struct cPool
 };
 
 bool RZFileExists(const cIGZString &path);   // 0x00919E96 (cdecl)
-extern const char *gCallSignExt;      // 0x00B16040
 
 class __declspec(novtable) cIRadioStation : public cIGZUnknown
 {

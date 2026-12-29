@@ -32,8 +32,6 @@ class cIGZPersistResourceKeyFilter_0097BC17;
 class cIGZPersistResourceKeyList_0097BC17;
 class cIGZPersistRESIDtoExtensionMap_0097BC17;
 
-int __cdecl RZAtomicAdd_0097BC17(uint32_t *value, int delta);   // 0x00933015
-
 class cRZString : public cIGZString, public std::string
 {
 public:
@@ -84,17 +82,6 @@ public:
 protected:
 	uint32_t refCount;
 };
-
-class cIExtMap_0097BC17
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-};
-
-bool __cdecl IsPathSeparator_0097BC17(int c);   // 0x005F8FE0
 
 class cIGZPersistDBRecord_0097BC17 : public cIGZUnknown
 {
@@ -173,8 +160,6 @@ public:
 	void clear();             // 0x009677E6
 };
 
-class tRecDataAsString_0097BC17 : public cRZString {};   // (RecordData derives from cRZString)
-
 // value of the record map
 class tRecData_0097BC17
 {
@@ -201,24 +186,6 @@ struct tMapIter_0097BC17
 	tRecNode_0097BC17 *node;
 };
 
-void __cdecl RZSTLFree_0097BC17(void *p);   // 0x0090CF63
-
-// the pair<key, RecordData> inside a node: its (deleting) destructor
-struct tRecPair_0097BC17
-{
-	void Destroy(int flags);   // 0x0097A68D
-};
-
-struct tRbNode_0097BC17
-{
-	uint32_t color;
-	tRbNode_0097BC17 *parent;
-	tRbNode_0097BC17 *left;
-	tRbNode_0097BC17 *right;
-};
-
-tRbNode_0097BC17 *__cdecl RbRebalanceForErase_0097BC17(tRbNode_0097BC17 *node, tRbNode_0097BC17 **root, tRbNode_0097BC17 **leftmost, tRbNode_0097BC17 **rightmost);   // 0x0040DAF0
-
 class tOpenRecordMap_0097BC17
 {
 public:
@@ -235,63 +202,12 @@ public:
 	uint32_t pad;
 };
 
-struct CNode_0097BC17;
-CNode_0097BC17 *TreeInc_0097BC17(CNode_0097BC17 *node);   // 0x0040D4C0
-
-class cIExtMap2_0097BC17
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension_0097BC17(cIGZString const &extension, uint32_t *outType);
-};
-
-class cIExtMap3_0097BC17
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension_0097BC17(cIGZString const &extension, uint32_t *outType);
-	virtual bool GetExtension_0097BC17(cGZPersistResourceKey const *key, cIGZString *outExt);
-};
-
-class cIFilter_0097BC17
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool IsKeyIncluded_0097BC17(cGZPersistResourceKey const &key);
-};
-
-class cIKeyList_0097BC17
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool InsertList_0097BC17(cIKeyList_0097BC17 const &list);
-	virtual bool Insert(cGZPersistResourceKey const &key);
-};
-
-uint32_t __cdecl StringHashKey_0097BC17(const char *str, bool flag);   // 0x00932F76
-
 // (the original expands this at five sites)
 __forceinline uint32_t HexAt_0097BC17(const char *p)
 {
 	cRZString t(p, 8);
 	return strtoul(t.ToChar(), 0, 16);
 }
-
-uint32_t __cdecl FileSize_0097BC17(void *path);       // 0x0091A3E2
-bool __cdecl FileDelete_0097BC17(void *path);         // 0x0091A1A6
-
-bool __cdecl PathStem_0097BC17(cIGZString const &fileName, cIGZString *out, int flags);   // 0x0091A93D
-bool __cdecl PathExtension_0097BC17(cIGZString const &fileName, cIGZString *out);          // 0x00918417
 
 class cRZSyncObj_0097BC17
 {
@@ -351,16 +267,6 @@ public:
 	virtual uint32_t Unlock();
 private:
 	void *data;
-};
-
-// (no vptr is written when a local holder is destroyed)
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);   // 0x0048C9F0
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
 };
 
 class cGZPersistDBSegment_0097BC17 : public cIGZPersistDBSegment_0097BC17
@@ -572,14 +478,6 @@ private:
 	cRZSyncObj_0097BC17 sync;        // +0x68 (abs +0x6C)
 	tRandomObj_0097BC17 random;      // +0x94 (abs +0x98)
 };
-
-
-struct sStrTmpD6_0097BC17
-{
-	char *start, *finish, *eos;
-	~sStrTmpD6_0097BC17() { if (start) RZSTLFree_0097BC17(start); }
-};
-sStrTmpD6_0097BC17 *__cdecl StrConcatD6_0097BC17(sStrTmpD6_0097BC17 *out, const std::string *a, const std::string *b);   // 0x00408AE0
 
 
 // string temporary without a vptr store on destruction (plain layout copy of a cRZString)

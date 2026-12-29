@@ -26,20 +26,6 @@ struct cSvcPtr91
 	~cSvcPtr91();   // 0x00430310
 	cIGZUnknownLike *p;
 };
-struct cSndSvcPtr91
-{
-	cSndSvcPtr91();    // 0x007CE170
-	~cSndSvcPtr91();   // 0x007CE1A0
-	cIGZUnknownLike *p;
-};
-class cIGZCOM : public Fill<3>
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out) = 0;
-};
-cIGZCOM *GZCOM();   // 0x0090DDF1
-struct cTESvc91;
-cTESvc91 *RZGetTESvcB();   // 0x00913C9E
 
 IFACE(S36p, 36, void, (void *));
 IFACE(S21b, 21, bool, ());
@@ -47,9 +33,6 @@ IFACE(S4r, 4, void *, ());
 IFACE(S3p, 3, void, (void *));
 IFACE(S1v, 1, void, ());
 IFACE(S3v, 3, void, ());
-
-extern cIGZUnknownLike *gSnd91A0;   // 0x00B540A0
-extern cIGZUnknownLike *gSnd91A4;   // 0x00B540A4
 
 struct V4L91
 {

@@ -31,12 +31,6 @@ struct sDX7Mode   // one entry of the video mode list (52 bytes; the sGDMode of 
 	u32 f[13];
 };
 
-struct sDX7Rect
-{
-	i32 l, t, r, b;
-	void Set(i32 l_, i32 t_, i32 r_, i32 b_) { l = l_; t = t_; r = r_; b = b_; }
-};
-
 struct cDX7Slots
 {
 	virtual void v00() {}

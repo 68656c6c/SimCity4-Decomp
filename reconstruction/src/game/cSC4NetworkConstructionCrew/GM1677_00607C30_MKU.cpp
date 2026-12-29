@@ -1,39 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4NetworkConstructionCrew_VT_00607C30 {        // vtable 00aa74ac, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-    virtual int Init(int, int, int, int, int, int);   // +0x10
-    virtual int Shutdown();   // +0x14
-    virtual int StaticInit_00607C30();   // +0x18
-    virtual int StaticShutdown_00607C30();   // +0x1c
-};
-struct cISCPropertyHolder_VT_00607C30 {        // interface, 22 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int slot3_00607C30(int);   // +0xc
-    virtual int GetPropertyList_00607C30(int);   // +0x10
-    virtual int GetProperty_00607C30(int, int, int);   // +0x14
-    virtual int GetProperty_6_00607C30(int, int, int);   // +0x18
-    virtual int GetProperty_7_00607C30(int, int);   // +0x1c
-    virtual int GetProperty_8_00607C30(int, int);   // +0x20
-    virtual int GetProperty_9_00607C30(int);   // +0x24
-    virtual int AddProperty_00607C30(int, int, int, int);   // +0x28
-    virtual int AddProperty_11_00607C30(int, int, int);   // +0x2c
-    virtual int AddProperty_12_00607C30(int, int, int);   // +0x30
-    virtual int AddProperty_13_00607C30(int, int, int);   // +0x34
-    virtual int AddProperty_14_00607C30(int, int, int);   // +0x38
-    virtual int AddProperty_15_00607C30(int, int);   // +0x3c
-    virtual int CopyAddProperty_00607C30(int, int);   // +0x40
-    virtual int RemoveProperty_00607C30(int, int);   // +0x44
-    virtual int RemoveAllProperties_00607C30(int);   // +0x48
-    virtual int EnumProperties_00607C30(int, int, int);   // +0x4c
-    virtual int EnumProperties_20_00607C30(int, int);   // +0x50
-    virtual int CompactProperties_00607C30();   // +0x54
-};
-// ---- end generated types ----
 //@@block 00607C30
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

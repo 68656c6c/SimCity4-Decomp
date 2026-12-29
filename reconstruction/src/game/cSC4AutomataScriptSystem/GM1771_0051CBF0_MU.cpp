@@ -1,55 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4AutomataScriptSystem_00a96b70_VT_0051CBF0 {        // vtable 00a96b70, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_0051CBF0(int, int);   // +0x0
-    virtual int slot1_0051CBF0();   // +0x4
-    virtual int slot2_0051CBF0();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4AutomataScriptSystem_00a96ba8_VT_0051CBF0 {        // vtable 00a96ba8, 19 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetAutomataGroupMap_0051CBF0();   // +0x14
-    virtual int GetAutomataGroup_0051CBF0();   // +0x18
-    virtual int GetAutomataGroup_7_0051CBF0(int);   // +0x1c
-    virtual int GetAdvisors_0051CBF0();   // +0x20
-    virtual int GetOccupantGroupIDMap_0051CBF0();   // +0x24
-    virtual int GetSpecialFilterOccupantGroups_0051CBF0();   // +0x28
-    virtual int GetOccupantGroup_0051CBF0(int);   // +0x2c
-    virtual int GetOccupantGroup_12_0051CBF0(int);   // +0x30
-    virtual int CreateOccupantGroup_0051CBF0(int, int, int);   // +0x34
-    virtual int GetDriveCommand_0051CBF0(int);   // +0x38
-    virtual int GetControllerTemplateMap_0051CBF0();   // +0x3c
-    virtual int CreateControllerTemplate_0051CBF0(int, int);   // +0x40
-    virtual int GetControllerTemplate_0051CBF0(int);   // +0x44
-    virtual int GetTrackBuildingGroups_0051CBF0();   // +0x48
-};
-struct cISC4AutomataScriptSystem_VT_0051CBF0 {        // interface of cSC4AutomataScriptSystem, 19 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetAutomataGroupMap_0051CBF0();   // +0x14
-    virtual int GetAutomataGroup_0051CBF0(int, int);   // +0x18
-    virtual int GetAutomataGroup_7_0051CBF0(int);   // +0x1c
-    virtual int GetOccupantGroupNameMap_0051CBF0();   // +0x20
-    virtual int GetOccupantGroupIDMap_0051CBF0();   // +0x24
-    virtual int GetSpecialFilterOccupantGroups_0051CBF0();   // +0x28
-    virtual int GetOccupantGroup_0051CBF0(int);   // +0x2c
-    virtual int GetOccupantGroup_12_0051CBF0(int);   // +0x30
-    virtual int CreateOccupantGroup_0051CBF0(int, int, int);   // +0x34
-    virtual int GetDriveCommand_0051CBF0(int);   // +0x38
-    virtual int GetControllerTemplateMap_0051CBF0();   // +0x3c
-    virtual int CreateControllerTemplate_0051CBF0(int, int);   // +0x40
-    virtual int GetControllerTemplate_0051CBF0(int);   // +0x44
-    virtual int GetTrackBuildingGroups_0051CBF0();   // +0x48
-};
-// ---- end generated types ----
 #include <string.h>
 #include <string>
 #include <vector>
@@ -133,7 +81,6 @@ protected:
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #endif
-extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
 extern "C" unsigned long __cdecl strtoul(const char*, char**, int);
 void __cdecl operator delete(void*);
 struct A1Tgt_0051CBF0 { char pad_0xad[0x60]; std::vector<unsigned long> ids; };

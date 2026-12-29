@@ -63,7 +63,6 @@ struct TIter
 	TIter(const TIter &o) : n(o.n) {}
 	TNode *n;
 };
-TNode *TreeInc(TNode *n);   // 0x0040D4C0
 
 template <class T> class cRefA
 {

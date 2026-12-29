@@ -5,7 +5,6 @@ struct cSC4AudioPreferencesWinProc_004F2450 {
     cSC4AudioPreferencesWinProc_004F2450 *ctor();
 };
 extern char PTR_FUN_00a94264_004F2450;
-void __stdcall FUN_00449010_004F2450(void *p);
 #pragma code_seg(".text$004F2450")
 cSC4AudioPreferencesWinProc_004F2450 *cSC4AudioPreferencesWinProc_004F2450::ctor()
 {

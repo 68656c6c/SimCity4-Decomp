@@ -1,13 +1,9 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
+typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned unsigned short undefined2;
-typedef unsigned int undefined3_0041C1A0; typedef unsigned int undefined4; typedef unsigned long long undefined5_0041C1A0;
-typedef unsigned long long undefined6_0041C1A0; typedef unsigned long long undefined7_0041C1A0; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_0041C1A0; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_0041C1A0; typedef unsigned int uint3_0041C1A0;
-typedef int code(...); typedef long double float10_0041C1A0; typedef unsigned short wchar16_0041C1A0; typedef int bool32_0041C1A0;
-typedef unsigned int dword_0041C1A0; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_0041C1A0;
-typedef struct _iobuf_0041C1A0 FILE; typedef int BOOL; typedef struct _tiddata_0041C1A0 *_ptiddata_0041C1A0; void int3_0041C1A0(...);
+typedef unsigned long long ulonglong_0041C1A0; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_0041C1A0;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -240,14 +236,8 @@ typedef struct _iobuf_0041C1A0 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Heritage AFTER dead removal. Example location: s0xfffffc0c : 0x0041d1a8 */ /* WARNING: Restarted to delay deadcode elimination for space: stack */ void  update_variables_0041C1A0(...);
-uint FUN_00411870_0041C1A0(...);
-uint FUN_00411f80_0041C1A0(...);
-uint FUN_0041b8d0_0041C1A0(...);
 uint FUN_008793ec_0041C1A0(...);
-uint FUN_0090cf63_0041C1A0(...);
 uint FUN_0090ddf1_0041C1A0(...);
-uint FUN_009eef04_0041C1A0(...);
 extern undefined DAT_00b207c0_0041C1A0;
 extern undefined DAT_00b207dc_0041C1A0;
 extern undefined DAT_00b43cec_0041C1A0;
@@ -255,7 +245,6 @@ extern undefined DAT_00b43d2c_0041C1A0;
 extern undefined DAT_00b43d30_0041C1A0;
 extern undefined DAT_00b43d8c_0041C1A0;
 extern undefined DAT_00b43da8_0041C1A0;
-extern code *pcRam6a26d051_0041C1A0;
 
 /* mac: cSC4AdvisorTraffic::update_variables (mac 00335d98, string) */
 
@@ -320,10 +309,6 @@ struct gm513_Vec_0041C1A0 {
 struct gm513_PortMgr_0041C1A0 {
   GM513_V8_0041C1A0(a)
   virtual void Fill(gm513_Vec_0041C1A0*);
-};
-struct gm513_Obj_0041C1A0 {
-  GM513_V4_0041C1A0(a) GM513_V1_0041C1A0(b) GM513_V1_0041C1A0(c) GM513_V1_0041C1A0(d)
-  virtual char Pos(int*, int*);
 };
 struct gm513_Rel_0041C1A0 { virtual void u0_0041C1A0(); virtual void u1_0041C1A0(); virtual void Release(); GM513_V4_0041C1A0(a) virtual char Pos(int*, int*); };
 struct gm513_Node_0041C1A0 { gm513_Node_0041C1A0* next; gm513_Node_0041C1A0* prev; gm513_Rel_0041C1A0* data; };

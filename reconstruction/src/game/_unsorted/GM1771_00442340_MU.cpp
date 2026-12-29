@@ -12,7 +12,6 @@ struct P_442_00442340 : U_442_00442340 {
     virtual U_442_00442340 *V3() = 0;
 };
 struct P2_442_00442340 : Fill_442_00442340<17> { virtual void V20(int v) = 0; };
-struct PP_442_00442340 : P_442_00442340 {};
 struct L_442_00442340 : Fill_442_00442340<16> { virtual int V13() = 0; };
 struct M_442_00442340 : Fill_442_00442340<18> { virtual void V21(int a, int b, int c) = 0; };
 struct T_442_00442340 {

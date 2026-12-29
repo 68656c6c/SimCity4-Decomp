@@ -41,7 +41,6 @@ extern char VT_00abd4e0;
 extern char VT_00abd594;
 extern char VT_00abd6c8;
 extern char VT_00abd6fc;
-extern char VT_00abd714;
 extern char VT_00abd758;
 extern char VT_00abd940;
 extern char VT_00abd958;
@@ -153,7 +152,6 @@ struct T_0091de0f { int m(int, int); };
 struct T_00920811 { int m(); };
 struct T_00930b02 { int m(); };
 struct T_0097538e { int m(); };
-struct T_00975428 { int m(); };
 struct T_00975633 { int m(); };
 struct T_0097564d { int m(); };
 struct T_009944f9 { int m(); };
@@ -488,7 +486,6 @@ int V_00802920::m(int a0)
     return (int)this;
 }
 #pragma code_seg()
-struct V_00804020 { int m(int a0); };
 #pragma code_seg()
 struct V_00804050 { int m(); };
 #pragma code_seg(".text$00804050")
@@ -503,7 +500,6 @@ int V_00804050::m()
     return 0;
 }
 #pragma code_seg()
-struct V_00808900 { int m(); };
 #pragma code_seg()
 struct V_00808AD0 { char pad_0x0[0x4]; int f_0x4; char pad_0x8[0x14]; int f_0x1c;  int m(int a0); };
 #pragma code_seg(".text$00808AD0")

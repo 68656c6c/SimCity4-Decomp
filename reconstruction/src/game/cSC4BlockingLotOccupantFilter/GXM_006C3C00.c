@@ -1,13 +1,10 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
-typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3();
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned char undefined;
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code();
+typedef int bool; typedef unsigned short wchar_t;
 #define true 1
 #define false 0
 #define swi(x) ((code*)0)
@@ -242,92 +239,10 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_006c1e10(undefined4 *param_1, int _edx, undefined4 param_2);
-undefined4 * __fastcall FUN_006c1e50(undefined4 *param_1, int _edx, char param_2, char param_3, char param_4, char param_5, undefined1 param_6);
-undefined4 * __fastcall FUN_006c2340(undefined4 *param_1);
-undefined4 * __fastcall FUN_006c2450(undefined4 *param_1, int _edx, int param_2);
-void __fastcall FUN_006c25d0(undefined4 *param_1);
-void __fastcall FUN_006c2e30(undefined4 *param_1);
-void  FUN_006c2fc0();
-undefined4 * __fastcall FUN_006c3000(undefined4 *param_1, int _edx, byte param_2);
-void __fastcall FUN_006c3100(int *param_1, int _edx, uint param_2, int param_3, int param_4);
-void  FUN_006c3560(undefined4 param_1);
-char __fastcall FUN_006c35f0(int param_1, int _edx, int *param_2);
 undefined4 * __fastcall FUN_006c3c00(undefined4 *param_1);
-void __fastcall FUN_006c3c50(int *param_1, int _edx, int *param_2);
-void __fastcall FUN_006c3d50(int param_1, int _edx, int *param_2);
-void __fastcall GetFoundationByOccupant_006C3E10(int *param_1, int _edx, int *param_2);
-void __fastcall GetLotFoundation_006C3E70(int *param_1, int _edx, int *param_2);
-bool __fastcall RemoveLotFoundation_006C3EB0(int *param_1, int _edx, undefined4 param_2, undefined4 param_3);
-undefined1 __fastcall FUN_006c3f30(int *param_1, int _edx, int *param_2);
-void __fastcall FUN_006c4020(int param_1, int _edx, int *param_2);
-void __fastcall FUN_006c4150(int *param_1, int _edx, int *param_2);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ bool __fastcall FUN_006c41a0(int *param_1, int _edx, int *param_2, int *param_3);
-void __fastcall FUN_006c42d0(int param_1, int _edx, int *param_2);
-void __fastcall FUN_006c4360(int *param_1, int _edx, undefined4 *param_2, undefined4 param_3, undefined4 param_4);
-void __fastcall GetOccupantCellCoverage_006C4590(int param_1, int _edx, int *param_2);
-void __fastcall ReadSimulatorTunableValues_006C4A20(int param_1);
-float10 __fastcall FUN_006c5360(int param_1, int _edx, int *param_2, undefined4 param_3, undefined4 param_4, int param_5);
-undefined4 __fastcall IsLotObjectFoundationRequired_006C5590(int *param_1, int _edx, int *param_2);
-void __fastcall FUN_006c5c00(int *param_1, int _edx, int *param_2);
-undefined2 __fastcall FUN_006c5c30(int *param_1, int _edx, int *param_2);
-void __fastcall IsLotFlat_006C5CC0(int *param_1, int _edx, int *param_2);
-void __fastcall FUN_006c5d90(int *param_1, int _edx, int *param_2);
-uint FUN_00458e00();
-uint FUN_00459170();
-uint FUN_00459e80();
-uint FUN_004c9470();
-uint FUN_004cdf00();
-uint FUN_005d9730();
-uint FUN_005d9fa0();
-uint FUN_005decf0();
-uint FUN_005e05b0();
 uint FUN_005ea080();
-uint FUN_005f4620();
-uint FUN_005fd390();
-uint FUN_005fd420();
-uint FUN_005fd480();
-uint FUN_005fd4f0();
-uint FUN_005ff100();
-uint FUN_005ff120();
-uint FUN_005ff150();
-uint FUN_005ff280();
-uint FUN_00699030();
-uint FUN_0069a7c0();
-uint FUN_006bfd20();
-uint FUN_006bfe60();
-uint FUN_006c0ae0();
-uint FUN_006c0ff0();
-uint FUN_006c10a0();
-uint FUN_006c1430();
-uint FUN_006c34f0();
-uint FUN_0070e160();
-uint FUN_0090cf54();
-uint FUN_0090cf63();
-uint FUN_0090cf9a();
-uint FUN_0090cff9();
-uint FUN_0090d031();
-uint FUN_0090ddf1();
-uint FUN_009133da();
-uint FUN_009134d6();
-extern undefined DAT_00b0d3b0;
-extern undefined DAT_00b43ca8;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cf4;
-extern undefined DAT_00b43d14;
-extern undefined DAT_00b43d5c;
-extern undefined DAT_00b43d68;
-extern undefined PTR_FUN_00ab1914;
-extern undefined PTR_FUN_00ab1930;
-extern undefined PTR_FUN_00ab1994;
-extern undefined PTR_FUN_00ab19b0;
 extern undefined PTR_FUN_00ab1b10;
 extern undefined PTR_FUN_00ab1b28;
-extern undefined PTR_PTR_00a80784;
-extern undefined PTR_PTR_00ab16e8;
-extern undefined PTR_PTR_00ab1800;
-extern uint UNK_00ab1b54;
-extern uint UNK_00ab1b44;
 
 
 

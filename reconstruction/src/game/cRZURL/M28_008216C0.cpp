@@ -26,7 +26,6 @@ int FUN_008215d0(...);
 int FUN_00821630(...);
 int FUN_00821660(...);
 int __fastcall FUN_008216c0(int arg1);
-undefined4 __fastcall GetMonopolyUse_008216D0(int arg1);
 int FUN_008216e0(...);
 undefined4  FUN_00821890(int arg1);
 int * __fastcall FUN_00821c00(int *arg1, int _edx, uint arg2, int arg3, undefined4 arg4);
@@ -149,9 +148,18 @@ int __fastcall FUN_008216c0(int arg1)
   return arg1 + 8;
 }
 
-#pragma code_seg(".text$008216D0")
-undefined4 __fastcall GetMonopolyUse_008216D0(int arg1)
+class cSC4GrowthDeveloper_008216D0
 {
-  return *(undefined4 *)(arg1 + 0xbc);
+public:
+  int GetMonopolyUse();
+
+  char unknown_0x00[0xbc];
+  int monopolyUse;
+};
+
+#pragma code_seg(".text$008216D0")
+int cSC4GrowthDeveloper_008216D0::GetMonopolyUse()
+{
+  return monopolyUse;
 }
 #pragma code_seg()

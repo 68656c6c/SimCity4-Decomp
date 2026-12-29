@@ -14,23 +14,6 @@ public:
 	virtual void Free(void *p) = 0;
 	virtual void *Realloc(void *p, uint32_t bytes) = 0;
 };
-// (the pool allocator, defined in RZPoolAllocator.cpp)
-class cRZPoolAllocator : public cIChildAllocator
-{
-public:
-	cRZPoolAllocator() : refCount(0) {}
-	virtual ~cRZPoolAllocator() {}
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void *Alloc(uint32_t size);
-	virtual void Free(void *p);
-	virtual void *Realloc(void *p, uint32_t size);
-protected:
-	uint32_t refCount;
-};
-
-cPair *PairCopyRange(cPair *first, cPair *last, cPair *result);   // 0x00944B33
 
 struct cPairVector
 {

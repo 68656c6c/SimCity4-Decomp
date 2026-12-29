@@ -3,8 +3,6 @@ struct Ps227_00761FF0_00761FF0 { void Pack(int,int,int,int,int,int,int,int,int,i
 struct Fr227_00761FF0_00761FF0 { bool Test(void* a, void* b); };
 struct Ls227_00761FF0_00761FF0 { Ls227_00761FF0_00761FF0* next; };
 struct Sh227_00761FF0_00761FF0 { char pad_0xad[0xc]; Ls227_00761FF0_00761FF0* head; char pad_0x10[0x20 - 0x10]; char bx[0xc]; char bx2[0xc]; char pad_0x38[0x38 - 0x38]; };
-struct Rt227_00761FF0_00761FF0 { char pad_0xad[0xc]; char* base; };
-struct Pt227_00761FF0_00761FF0 { char pad_0xad[0xc]; char* base; };
 struct Sp227_00761FF0_00761FF0 { char pad_0xad[0x7c]; bool flag; };
 struct Cx227_00761FF0_00761FF0 {
     char pad_0xad0[0x14]; int f14; char pad_0x18[0x24 - 0x18]; Fr227_00761FF0_00761FF0* fr; char pad_0x28[0x38 - 0x28];

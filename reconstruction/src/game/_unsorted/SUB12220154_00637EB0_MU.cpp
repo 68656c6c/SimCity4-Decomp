@@ -1,8 +1,7 @@
 #include <algorithm>
 #include <stdlib.h>
+#include "cRZRect.h"
 #pragma intrinsic(abs)
-
-struct cRZPoint { int x, y; };
 
 class cSC4NetworkTool_00637EB0
 {

@@ -1,6 +1,5 @@
 // flags: o1
 extern "C" {
-int FixMul16(int a, int b);              // 8A1C52
 
 #pragma code_seg(".text$008A1D6C")
 int FixDiv16(int a0, int b0)

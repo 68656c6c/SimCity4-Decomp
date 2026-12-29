@@ -1,10 +1,6 @@
 // The DirectDraw driver's present step: the software mouse cursor is drawn over the back buffer first.
 #include "gzcom.h"
-
-struct cRZRect
-{
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 class cGDriverPage_0098E5C0
 {

@@ -84,7 +84,6 @@ struct G94A_005FD570 {
   virtual G94M_005FD570* m9(unsigned);
 };
 
-struct G94H_005FD570 : G94A_005FD570 { bool F2D0(unsigned a, unsigned b, unsigned c); };
 #pragma code_seg(".text$005FD570")
 bool F005FD570(G94A_005FD570 *o, unsigned k, unsigned v)
 {

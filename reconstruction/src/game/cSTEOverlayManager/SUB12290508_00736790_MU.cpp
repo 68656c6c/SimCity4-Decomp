@@ -1,5 +1,6 @@
 // cSTEOverlayManager::DrawDecals: draws the decal overlays in "visible" on the terrain.
 #include <vector>
+#include "cRZRect.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -142,7 +143,6 @@ public:
 	char pad_0x34[4];
 	tDriverHolder_00736790 *holder;                                 // +0x38
 };
-struct cRZRect { int left, top, right, bottom; };
 struct tOverlay_00736790                                      // 0xB4 bytes
 {
 	bool HasFlag(int bit) const { return ((flags >> bit) & 1) != 0; }

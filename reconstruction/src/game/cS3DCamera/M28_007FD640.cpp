@@ -57,8 +57,6 @@ void __fastcall FUN_007ff080(int arg1, int _edx, undefined4 arg2, undefined4 arg
 void __fastcall FUN_007ff0b0(int arg1);
 int __fastcall FUN_007ff0e0(int arg1);
 void __fastcall FUN_007ff0f0(int arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall GetIndustrialSimulator_007FF110(int arg1);
-undefined4 __fastcall GetFloraSimulator_007FF120(int arg1);
 int FUN_007ff130(...);
 void __fastcall FUN_007ff150(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_007ff190(int arg1);
@@ -212,16 +210,27 @@ void __fastcall FUN_007ff0f0(int arg1, int _edx, undefined4 arg2)
   return;
 }
 
-#pragma code_seg(".text$007FF110")
-undefined4 __fastcall GetIndustrialSimulator_007FF110(int arg1)
+class cSC4City_007FF110
 {
-  return *(undefined4 *)(arg1 + 0x180);
+public:
+  void *GetIndustrialSimulator();
+  void *GetFloraSimulator();
+
+  char unknown_0x000[0x17c];
+  void *floraSimulator;
+  void *industrialSimulator;
+};
+
+#pragma code_seg(".text$007FF110")
+void *cSC4City_007FF110::GetIndustrialSimulator()
+{
+  return industrialSimulator;
 }
 
 #pragma code_seg(".text$007FF120")
-undefined4 __fastcall GetFloraSimulator_007FF120(int arg1)
+void *cSC4City_007FF110::GetFloraSimulator()
 {
-  return *(undefined4 *)(arg1 + 0x17c);
+  return floraSimulator;
 }
 
 #pragma code_seg(".text$007FF230")

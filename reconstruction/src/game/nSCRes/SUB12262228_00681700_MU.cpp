@@ -72,8 +72,6 @@ protected:
 	uint32_t refCount;
 };
 #include <new>
-void RZSTLFree_00681700(void *);
-void *RZSTLAlloc_00681700(uint32_t);
 #include <vector>
 #include <map>
 struct G1724U_00681700_00681700 { virtual void u0_00681700(); unsigned rc; G1724U_00681700_00681700(); };

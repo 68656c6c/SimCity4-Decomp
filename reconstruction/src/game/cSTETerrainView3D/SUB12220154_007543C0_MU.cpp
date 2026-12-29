@@ -1,5 +1,6 @@
 //@@block 007543C0
 #include <algorithm>
+#include "cRZRect.h"
 struct SC4DrawContext_007543C0 {
     void SetVertexBuffer(int format, int vertexCount, int address);
     void SetIndices(int count, int address);
@@ -13,7 +14,6 @@ extern bool *DAT_00b4c6c0_007543C0;             // row is dirty
 extern int *DAT_00b4c6c4_007543C0;              // last visible column per row
 extern int *DAT_00b4c6c8_007543C0;              // first visible column per row
 extern int DAT_00b4c6f4, DAT_00b4c700, DAT_00b4c744, DAT_00b4c74c, DAT_00b4c750, DAT_00b4c758_007543C0;
-struct cRZRect { int left, top, right, bottom; };
 inline int MeshWidth_007543C0() { return DAT_00b4c74c; }
 inline int MeshHeight_007543C0() { return DAT_00b4c750; }
 inline int FirstColumn_007543C0(int row) { return DAT_00b4c6c8_007543C0[row]; }

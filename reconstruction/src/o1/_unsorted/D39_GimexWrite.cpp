@@ -7,12 +7,6 @@
 #include <stdlib.h>
 #include "gzcom.h"
 
-struct cRZSTLHeap
-{
-	void *Alloc(unsigned n);
-	void Free(void *p);
-};
-
 class cIGimexStream
 {
 public:

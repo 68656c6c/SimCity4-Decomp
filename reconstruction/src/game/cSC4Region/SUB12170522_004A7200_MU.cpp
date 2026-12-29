@@ -23,16 +23,6 @@ public:
     unsigned refCount;
 };
 
-struct City_004A7200 {
-    V1 V1
-    virtual void Release();
-    V1
-    virtual void f10();
-    V1
-    virtual void f18(int a, int b, int c);
-    V16 V4 V1 V1 V1 V1 V1 V1 V1 V1
-    virtual void Dummy_never_004A7200();
-};
 struct CityT_004A7200 {
     V1 V1
     virtual void Release();

@@ -1,6 +1,4 @@
 //@@block 00813D70
-extern void *__cdecl FUN_0090cf54(unsigned n);
-extern void *__cdecl FUN_005e55e0(unsigned n);
 #include <string>
 #include <list>
 struct cRZStr_00813D70 : public std::string {

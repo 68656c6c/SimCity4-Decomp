@@ -9,15 +9,6 @@ typedef unsigned int u32;
 #define V4(o,off,a,b,c,d) ((int(__fastcall*)(void*,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d))
 #define V5(o,off,a,b,c,d,e) ((int(__fastcall*)(void*,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e))
 #define V6(o,off,a,b,c,d,e,f) ((int(__fastcall*)(void*,int,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e),(int)(f))
-extern "C" { void* FUN_0090cf54(u32); void FUN_0090cf63(void*); }
-extern u32 DAT_00b22d54;
-void FUN_005da580(int*, int);
-void FUN_00408420(u32,u32,void*);
-void FUN_00408a70(u32,u32,void*);
-int FUN_005afe00(int,int,int,void*,int);
-void FUN_005b05a0(int,u32,u32);
-int FUN_00624990(int,int,int,void*,int);
-void FUN_005b0700(int,u32,void*);
 
 #pragma code_seg()
 

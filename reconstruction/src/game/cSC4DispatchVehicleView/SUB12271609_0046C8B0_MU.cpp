@@ -5,6 +5,7 @@
 #include <map>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 extern float DAT_00b21600_0046C8B0;                  // fill value of an unset vector component
 struct cS3DVector3_0046C8B0
@@ -176,13 +177,6 @@ extern cIGZPersistResourceManager_0046C8B0 *DAT_00b43ca8_0046C8B0;
 extern SC4ViewUtilities_0046C8B0 *DAT_00b43dd8_0046C8B0;
 extern float DAT_00a88170_0046C8B0[];                // height of the rectangle above the ground for each zoom
 
-struct cRZRect
-{
-    int left, top, right, bottom;
-    cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-    int Width() const { return right - left; }
-    int Height() const { return bottom - top; }
-};
 struct sIconVertex_0046C8B0
 {
     float x, y, z, u, v;

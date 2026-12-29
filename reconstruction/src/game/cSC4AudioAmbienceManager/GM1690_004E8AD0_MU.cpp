@@ -1,28 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4AudioAmbienceManager_00a93768_VT_004E8AD0 {        // vtable 00a93768, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0_004E8AD0(int, int);   // +0x0
-    virtual int slot1_004E8AD0();   // +0x4
-    virtual int slot2_004E8AD0();   // +0x8
-    virtual int slot3_004E8AD0();   // +0xc
-    virtual int slot4_004E8AD0();   // +0x10
-};
-struct cSC4AudioAmbienceManager_00a9378c_VT_004E8AD0 {        // vtable 00a9378c, 14 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int GetInstanceID();   // +0xc
-    virtual int SetInstanceID(int);   // +0x10
-    virtual int GetProjectionMatrixEntries_004E8AD0();   // +0x14
-    virtual int IsServiceRunning_004E8AD0();   // +0x18
-    virtual int SetReadOnly_004E8AD0(int);   // +0x1c
-    virtual int Init();   // +0x20
-    virtual int Shutdown();   // +0x24
-    virtual int OnTick_004E8AD0(int);   // +0x28
-    virtual int DoMessage(int);   // +0x2c
-    virtual int GetServiceTickPriority_004E8AD0();   // +0x30
-    virtual int slot13_004E8AD0(int);   // +0x34
-};
-// ---- end generated types ----
 //@@block 004E8AD0
 #undef VP_
 #undef VP
@@ -36,7 +11,6 @@ struct cSC4AudioAmbienceManager_00a9378c_VT_004E8AD0 {        // vtable 00a9378c
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-template <class T> struct W_prmw_004E8AD0 { T v; W_prmw_004E8AD0() {} W_prmw_004E8AD0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004E8AD0 &operator=(T x) { v = x; return *this; } };
 struct Occ4E_004E8AD0 { virtual bool QI(unsigned, void **); V1 V1 V1 V1 V1 virtual void *AsPH(); V1 virtual void GetPos(float *); V16 V4 V1 V1 V1 virtual bool F80(int); };
 struct Q4E_004E8AD0 { V1 V1 virtual void Release(); V16 V16 V4 virtual void F9c(void *); };
 struct Snd4E_004E8AD0 { V4 V4 V1 V1 V1 virtual void F2c(unsigned, int, int, int, int); };

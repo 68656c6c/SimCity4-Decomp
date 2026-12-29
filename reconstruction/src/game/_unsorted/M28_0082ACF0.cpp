@@ -4,7 +4,6 @@ typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef 
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 uint __fastcall FUN_0082abf0(int arg1, int _edx, uint arg2);
-int __fastcall GetDescription_0082ACF0(int arg1);
 void __fastcall FUN_0082ad00(int arg1, int _edx, undefined4 *arg2);
 int __fastcall FUN_0082ad20(int arg1);
 int __fastcall FUN_0082ad30(int arg1, int _edx, byte arg2, byte arg3, byte arg4);
@@ -47,8 +46,6 @@ undefined4  FUN_0082be70();
 void __fastcall FUN_0082be80(int arg1);
 int FUN_0082be90(...);
 void __fastcall FUN_0082bec0(int arg1);
-void __fastcall Offset_0082BEE0(int arg1, int _edx, int *arg2);
-void __fastcall OffsetAbsolute_0082BF00(int arg1, int _edx, int *arg2);
 void __fastcall FUN_0082bf20(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_0082bf50(int arg1, int _edx, undefined4 *arg2);
 void __fastcall SetColor_0082BFC0(int *arg1, int _edx, undefined4 arg2);
@@ -60,7 +57,6 @@ void __fastcall FUN_0082c100(int *arg1, int _edx, int arg2, int arg3, int arg4, 
 void  FUN_0082c140(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_0082c190(int arg1, int _edx, undefined4 arg2);
 void  FUN_0082c1c0(undefined4 *arg1);
-int __fastcall GetTransformStackDepth_0082C1F0(int arg1);
 void __fastcall SetColor_0082C220(int arg1, int _edx, int arg2, uint arg3);
 int FUN_0082c2d0(...);
 int FUN_00449500(...);
@@ -125,10 +121,19 @@ void __fastcall FUN_0082c190(int arg1, int _edx, undefined4 arg2);
 void  FUN_0082c1c0(undefined4 *arg1);
 void __fastcall SetColor_0082C220(int arg1, int _edx, int arg2, uint arg3);
 
-#pragma code_seg(".text$0082ACF0")
-int __fastcall GetDescription_0082ACF0(int arg1)
+class cSC4CatalogItem_0082ACF0
 {
-  return arg1 + 0x18;
+public:
+  void *GetDescription();
+
+  char unknown_0x00[0x18];
+  int description;
+};
+
+#pragma code_seg(".text$0082ACF0")
+void *cSC4CatalogItem_0082ACF0::GetDescription()
+{
+  return &description;
 }
 
 #pragma code_seg(".text$0082AD20")
@@ -183,25 +188,43 @@ undefined4  FUN_0082be70()
   return 0xae6320e;
 }
 
-#pragma code_seg(".text$0082BEE0")
-void __fastcall Offset_0082BEE0(int arg1, int _edx, int *arg2)
+class cGZDrawContext_0082BEE0
 {
-  *(float *)(arg1 + 0x2c) = (float)*arg2 + *(float *)(arg1 + 0x2c);
-  *(float *)(arg1 + 0x30) = (float)arg2[1] + *(float *)(arg1 + 0x30);
-  return;
+public:
+  struct Transform
+  {
+    char unknown_0x00[0x18];
+  };
+
+  void Offset(const int *offset);
+  void OffsetAbsolute(const int *offset);
+  int GetTransformStackDepth();
+
+  char unknown_0x00[0x2c];
+  float offsetX;
+  float offsetY;
+  char unknown_0x34[0x48];
+  Transform *transforms;
+  Transform *transformsEnd;
+};
+
+#pragma code_seg(".text$0082BEE0")
+void cGZDrawContext_0082BEE0::Offset(const int *offset)
+{
+  offsetX = (float)offset[0] + offsetX;
+  offsetY = (float)offset[1] + offsetY;
 }
 
 #pragma code_seg(".text$0082BF00")
-void __fastcall OffsetAbsolute_0082BF00(int arg1, int _edx, int *arg2)
+void cGZDrawContext_0082BEE0::OffsetAbsolute(const int *offset)
 {
-  *(float *)(arg1 + 0x2c) = (float)*arg2;
-  *(float *)(arg1 + 0x30) = (float)arg2[1];
-  return;
+  offsetX = (float)offset[0];
+  offsetY = (float)offset[1];
 }
 
 #pragma code_seg(".text$0082C1F0")
-int __fastcall GetTransformStackDepth_0082C1F0(int arg1)
+int cGZDrawContext_0082BEE0::GetTransformStackDepth()
 {
-  return (*(int *)(arg1 + 0x80) - *(int *)(arg1 + 0x7c)) / 0x18;
+  return transformsEnd - transforms;
 }
 #pragma code_seg()

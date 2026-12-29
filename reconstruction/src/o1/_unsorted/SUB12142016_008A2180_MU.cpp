@@ -28,10 +28,6 @@ struct InputStream_008A2180 {
 	unsigned char f238;
 };
 void tsi_Assert_008A2180(tsiMemObject_008A2180 *t, int err);
-void *tsi_AllocMem_008A2180(tsiMemObject_008A2180 *t, size_t size);
-void tsi_DeAllocMem_008A2180(tsiMemObject_008A2180 *t, void *p);
-long ReadInt32_008A2180(InputStream_008A2180 *in);
-short ReadInt16_008A2180(InputStream_008A2180 *in);
 int PRIVATE_Refill_008A2180(InputStream_008A2180 *in);
 #define M(T, p, off) (*(T *)((char *)(p) + (off)))
 __forceinline int RUB_008A2180(InputStream_008A2180 *in)

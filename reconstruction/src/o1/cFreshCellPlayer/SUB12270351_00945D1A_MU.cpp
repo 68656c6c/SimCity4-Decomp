@@ -10,9 +10,6 @@
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
 
-class cClass3C1CF59E_00945D1A;
-class cClass7DD9C9F2_00945D1A;
-
 // (only the parts of the owner and the cell data used here)
 class cRZRandom_00945D1A
 {
@@ -115,15 +112,6 @@ public:
 
 
 
-// the voice's position interface (0x306077D2)
-class cI306077D2B_00945D1A : public cIGZUnknown
-{
-public:
-	virtual void U03() = 0;
-	virtual void U04() = 0;
-	virtual void SetPosition_00945D1A(float x, float y, float z) = 0;   // +0x14
-};
-
 // a service whose slot +0x7C removes a target (constructor 0x004302E0, destructor 0x00430310)
 class cIServiceRT_00945D1A : public cIGZUnknown
 {
@@ -168,10 +156,6 @@ public:
 	operator cIServiceRT_00945D1A *() const { return p; }
 	cIServiceRT_00945D1A *p;
 };
-
-extern bool gForceRandomPosition_00945D1A;   // 0x00B6349D
-extern bool gForcePositionCase_00945D1A;     // 0x00B6349C
-extern int gPositionCase_00945D1A;           // 0x00B634A0
 
 class cBDD9D7A5Base_00945D1A
 {

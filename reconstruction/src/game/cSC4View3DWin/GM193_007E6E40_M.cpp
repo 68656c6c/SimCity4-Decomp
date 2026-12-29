@@ -19,10 +19,6 @@ struct G193S_007E6E40 {
 	virtual void v13(); virtual void v14();
 	virtual unsigned s15();
 };
-struct G193T_007E6E40 {
-	char pad_0xad[0x98];
-	virtual void v();
-};
 struct G193T2_007E6E40 {
 	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
 	virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();

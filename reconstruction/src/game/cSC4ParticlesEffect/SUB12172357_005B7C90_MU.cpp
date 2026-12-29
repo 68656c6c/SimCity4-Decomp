@@ -1,38 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4ParticlesEffect_VT_005B7C90 {        // vtable 00aa0e58, 17 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int slot1_005B7C90();   // +0x4
-    virtual int slot2_005B7C90();   // +0x8
-    virtual int slot3_005B7C90(int);   // +0xc
-    virtual int Init();   // +0x10
-    virtual int Shutdown();   // +0x14
-    virtual int Start();   // +0x18
-    virtual int slot7_005B7C90();   // +0x1c
-    virtual int Stop_005B7C90(int, int);   // +0x20
-    virtual int IsInDelayedStop_005B7C90();   // +0x24
-    virtual int FinalRelease_005B7C90();   // +0x28
-    virtual int AddParticle_005B7C90(int);   // +0x2c
-    virtual int RemoveParticle_005B7C90(int);   // +0x30
-    virtual int GetName_005B7C90();   // +0x34
-    virtual int GetContext_005B7C90();   // +0x38
-    virtual int CreateParticle_005B7C90();   // +0x3c
-    virtual int DestroyParticle_005B7C90(int);   // +0x40
-};
-struct cSC4EffectComponent_VT_005B7C90 {        // interface of cSC4ParticlesEffect, 12 slots (OpenSC4 ABI tables)
-    virtual int Start_uint32_mode__005B7C90(int);   // +0x0
-    virtual int Stop_uint32_mode__005B7C90(int);   // +0x4
-    virtual int IsActive__AL__005B7C90();   // +0x8
-    virtual int SetTransform_cS3DTransform_const__local__cS3DTransform_const__parent__005B7C90(int, int);   // +0xc
-    virtual int Update_float_dtSeconds__005B7C90(int);   // +0x10
-    virtual int SetParameter_uint32__float_const___uint32__005B7C90(int, int, int);   // +0x14
-    virtual int SetParameter2_uint32__void_const___uint32__005B7C90(int, int, int);   // +0x18
-    virtual int AddRef();   // +0x1c
-    virtual int Release();   // +0x20
-    virtual int Update_float_dt__SC4DrawContext___005B7C90(int, int);   // +0x24
-    virtual int SetDescription_005B7C90();   // +0x28
-    virtual int slot11_005B7C90();   // +0x2c
-};
-// ---- end generated types ----
 //@@block 005B7C90
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

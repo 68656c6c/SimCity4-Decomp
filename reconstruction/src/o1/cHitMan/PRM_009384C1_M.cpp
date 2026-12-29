@@ -23,70 +23,6 @@ public:
 	virtual int Compare2(const cSndValue_009384C1 &other) const = 0;
 };
 
-template <class T_009384C1, uint32_t kType> class tSndValue_009384C1 : public cSndValue_009384C1
-{
-public:
-	tSndValue_009384C1() : value(0) {}
-	tSndValue_009384C1(T_009384C1 v) : value(v) {}
-	virtual bool CopyFrom(const cSndValue_009384C1 *other)
-	{
-		if (other && other->GetType() == GetType())
-		{
-			value = static_cast<const tSndValue_009384C1 *>(other)->value;
-			return true;
-		}
-		return false;
-	}
-	virtual bool Assign(const cSndValue_009384C1 &other)
-	{
-		if (other.GetType() == GetType())
-		{
-			value = static_cast<const tSndValue_009384C1 &>(other).value;
-			return true;
-		}
-		return false;
-	}
-	virtual cSndValue_009384C1 *CloneInto(void *buffer) const
-	{
-		if (buffer)
-			new (buffer) tSndValue_009384C1(*this);
-		return (cSndValue_009384C1 *)buffer;
-	}
-	virtual uint32_t GetType() const { return kType; }
-	virtual uint32_t GetSize() const { return sizeof(*this); }
-	virtual uint32_t GetDataSize() const { return GetSize() - 4; }
-	virtual int Compare(const cSndValue_009384C1 &other) const
-	{
-		const char *p = (const char *)&value;
-		const char *end = p + 4;
-		const char *q = (const char *)&static_cast<const tSndValue_009384C1 &>(other).value;
-		for (; p < end; p++, q++)
-		{
-			if (*p < *q)
-				return -1;
-			if (*p > *q)
-				return 1;
-		}
-		return 0;
-	}
-	virtual int Compare2(const cSndValue_009384C1 &other) const
-	{
-		const char *p = (const char *)&value;
-		const char *end = p + 4;
-		const char *q = (const char *)&static_cast<const tSndValue_009384C1 &>(other).value;
-		for (; p < end; p++, q++)
-		{
-			if (*p < *q)
-				return -1;
-			if (*p > *q)
-				return 1;
-		}
-		return 0;
-	}
-	T_009384C1 value;
-};
-typedef tSndValue_009384C1<uint32_t, 0xEB61E4F7> cSndUint32Value;
-
 struct LNode_009384C1 { LNode_009384C1 *next; LNode_009384C1 *prev; uint32_t value; };
 struct LIter_009384C1 { LNode_009384C1 *p; LIter_009384C1(LNode_009384C1 *n) : p(n) {} LIter_009384C1(const LIter_009384C1 &o) : p(o.p) {} };
 struct cAlloc48_009384C1 { };
@@ -100,7 +36,6 @@ struct cLB_009384C1
 	void PushBack(const uint32_t &v);   // 0x00427640
 };
 struct RbNode_009384C1 { uint32_t color; RbNode_009384C1 *parent; RbNode_009384C1 *left; RbNode_009384C1 *right; uint32_t key; int val; };
-void *__cdecl F99RbInc(void *);   // 0x0040D4C0
 
 class cIPropMap_009384C1 : public Fill_009384C1<3>
 {
@@ -116,111 +51,26 @@ public:
 	virtual bool Enumerate(bool (__cdecl *cb)(cIGZUnknown *), void *, void *) = 0;   // +0x80
 };
 
-class cIA64_009384C1 : public cIGZUnknown
-{
-public:
-	virtual void Notify() = 0;
-};
-
 struct SetIt_009384C1 { RbNode_009384C1 *n; SetIt_009384C1(RbNode_009384C1 *x) : n(x) {} SetIt_009384C1(const SetIt_009384C1 &o) : n(o.n) {} };
 struct cSet_009384C1 { RbNode_009384C1 *header; uint32_t cnt; SetIt_009384C1 begin() { return SetIt_009384C1(header->left); } SetIt_009384C1 end() { return SetIt_009384C1(header); } void EraseRange(SetIt_009384C1 first, SetIt_009384C1 last); };   // 0x00938220
 struct cTreeFind_009384C1 { RbNode_009384C1 *header; uint32_t cnt; RbNode_009384C1 *Find(const uint32_t &k); };   // 0x0098129C
-class cEmbeddedSound_009384C1
-{
-public:
-	cEmbeddedSound_009384C1();   // 0x0093FE12
-	virtual bool QI(uint32_t iid, void **out);
-	char data[0x34];
-};
-struct cObj823a_009384C1 { void Fn(); };    // 0x0093823A
-struct cObj7c_009384C1 { void Clear(); };   // 0x009677E6
-struct cObj8263_009384C1 { void Fn(); };    // 0x00938263
-struct cObj828c_009384C1 { void Fn(); };    // 0x0093828C
-struct cSegRef_009384C1 { cIGZUnknown *p; cSegRef_009384C1 &operator=(cIGZUnknown *q); };   // 0x0094909A
-struct SetIt121_009384C1 { RbNode_009384C1 *n; SetIt121_009384C1(RbNode_009384C1 *x) : n(x) {} SetIt121_009384C1(const SetIt121_009384C1 &o) : n(o.n) {} };
-struct cSet121_009384C1 { RbNode_009384C1 *header; uint32_t cnt; void Erase(SetIt121_009384C1 it); };   // 0x00927CF8
-class cIObj9_009384C1 : public Fill_009384C1<9> { public: virtual void Fn9() = 0; };
-struct cMsg7B_009384C1 { uint32_t id; uint32_t item; uint32_t a; };
-class cIRes3_009384C1 : public Fill_009384C1<3> { public: virtual bool Post(const cMsg7B_009384C1 *m, uint32_t id, uint32_t c, uint32_t d, uint32_t e) = 0; };
-extern const uint32_t gKeyAD2518;   // 0x00AD2518
-struct cRefD_009384C1 { void Assign(cIGZUnknown *p); };   // 0x005447B0
-struct TreeD_009384C1 { cRefD_009384C1 &Index(const uint32_t &k); };   // 0x0096982E
-struct cMapP_009384C1 : cTreeFind_009384C1 { uint32_t &Index(const uint32_t &k); };   // 0x0096A7B0
 struct cItemF2_009384C1
 {
 	cItemF2_009384C1(int id);   // 0x0093873F
 	virtual bool QI(uint32_t iid, void **out);
 	char d[0x34];
 };
-struct cTreeH_009384C1 { RbNode_009384C1 *header; uint32_t cnt; RbNode_009384C1 *Find(const int &k); };   // 0x0094C8F5
-struct cMapH_009384C1 : cTreeH_009384C1 { cItemF2_009384C1 *&Index(const int &k); };   // 0x009389AA
-class cIDtor_009384C1 { public: virtual ~cIDtor_009384C1(); };
-struct cTreeClr_009384C1 { RbNode_009384C1 *header; uint32_t cnt; void Clear(); };   // 0x00938C27
 class cIGetId_009384C1 : public cIGZUnknown { public: virtual uint32_t GetId() = 0; };
-struct cRZRandom_009384C1 { uint32_t RandomUint32Uniform(uint32_t n); };   // 0x009136B1
 struct cIIY_009384C1 : cIGZUnknown { virtual void a3() = 0; virtual void a4() = 0; virtual void m5() = 0; };
-class cIResBlock124_009384C1 : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetBase() = 0;
-};
-class cIGZSvcBB1BD9A8_009384C1 : public Fill_009384C1<13>
-{
-public:
-	virtual bool GetResource(uint32_t id, cIResBlock124_009384C1 **outObject, uint32_t *outOffset) = 0;   // +0x34
-};
-template <class T_009384C1, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame_009384C1
-{
-public:
-	cRZSysServPtrGame_009384C1();
-	~cRZSysServPtrGame_009384C1();
-	T_009384C1 *operator->() const { return srv; }
-protected:
-	T_009384C1 *srv;
-};
-struct cResPtrU_009384C1;
-class cIResMan124_009384C1 : public Fill_009384C1<32>
-{
-public:
-	virtual bool Open(uint32_t id, void **out) = 0;   // +0x80
-};
-struct cResPtrU_009384C1
-{
-	cResPtrU_009384C1();    // 0x004496C0
-	~cResPtrU_009384C1();   // 0x004495C0
-	cIResMan124_009384C1 *p;
-};
-class cIBlkB_009384C1 : public cIGZUnknown {};
 template <int N> struct FillU_009384C1 : FillU_009384C1<N - 1> { virtual void g(Idx_009384C1<N>) = 0; };
 template <> struct FillU_009384C1<3> : cIGZUnknown {};
-class cIBlkA_009384C1 : public FillU_009384C1<21>
-{
-public:
-	virtual bool Get(uint32_t id, cIBlkB_009384C1 **out, int flag) = 0;   // +0x54
-};
-class cIDD124_009384C1 : public cIGZUnknown
-{
-public:
-	virtual void a3(cIGZUnknown *c) = 0;
-	virtual void a4() = 0;
-	virtual struct cIIY_009384C1 *a5() = 0;
-};
-class cIGZCOM124_009384C1 : public Fill_009384C1<3>
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out) = 0;
-};
-cIGZCOM124_009384C1 *GZCOM();   // 0x0090DDF1
 struct RefPF83_009384C1
 {
 	RefPF83_009384C1(cIGZUnknown *q);   // 0x0096E773
 	~RefPF83_009384C1() { if (p) p->Release(); }
 	cIGZUnknown *p;
 };
-struct cIObs124_009384C1 : Fill_009384C1<5> { virtual bool Q(uint32_t a, uint32_t *b) = 0; };
 struct cLstPush_009384C1 { LNode_009384C1 *head; void PushBack(const RefPF83_009384C1 &r); };   // 0x009690F4
-struct cLst60_009384C1 { LNode_009384C1 *head; bool Remove(RefPF83_009384C1 *r); };   // 0x00937C54
 
 
 struct cS937_009384C1

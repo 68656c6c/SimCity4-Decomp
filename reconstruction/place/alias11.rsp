@@ -1,3 +1,4 @@
+"/alternatename:?B@I3@@QAEXXZ=?LoadCities@cSC4Region@@QAEXXZ"
 "/alternatename:?B@M331_007C01D0@@QAEXXZ=??1cGZWinBMP@@UAE@XZ"
 "/alternatename:?B@M647E40_00647E40@@QAEXPBX@Z=?copy_from@HT_647C_00647CC0@@QAEXABU1@@Z"
 "/alternatename:?B@M94@@QAEXPAH@Z=?Erase_00704A50@RbTree_00704A50_006BD9F0@@QAEXPAURbNode_00704A50_006BD9F0@@@Z"
@@ -206,7 +207,7 @@
 "/alternatename:?Base99ccf0@G170H_W_0079A760@@QAE_NPAUG170H_Msg_0079A760@@@Z=?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z"
 "/alternatename:?Base99ccf0@cSC4WinLoadHeightField_0079D740@@QAE_NPAUG223Msg_0079D740@@@Z=?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z"
 "/alternatename:?Base@@YG_NIPAPAX@Z=?QueryInterface@cRZUnknown@@UAE_NIPAPAX@Z"
-"/alternatename:?Base@A_DF5_0055DF50@@QAEMXZ=?GetSpeedModifier_00505AB0@@YIMPAUS505AB0_00505AB0@@@Z"
+"/alternatename:?Base@A_DF5_0055DF50@@QAEMXZ=?GetSpeedModifier@cSC4Automaton_00505AB0@@QAEMXZ"
 "/alternatename:?Base@B309_004ADC90@@QAEXXZ=??1gm1282_D5E8@@QAE@XZ"
 "/alternatename:?Base@B309_004F0570@@QAEXXZ=@FUN_005e95c0@4"
 "/alternatename:?Base@B309_005817A0@@QAEXXZ=??1cRZRefCount@@UAE@XZ"

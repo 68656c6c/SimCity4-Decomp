@@ -7,8 +7,6 @@ struct IB_7B_007B0C00 { virtual void b0_007B0C00(); };
 struct Ref_7B_007B0C00 { void* p; Ref_7B_007B0C00() : p(0) {} };
 struct Vec_7B_007B0C00 { void* b; void* e; void* c; Vec_7B_007B0C00() : b(0), e(0), c(0) {} };
 #pragma code_seg(".text$007B0C00")
-struct Trio_007B0C00 { Ref_7B_007B0C00 r[3]; };
-struct Trio2_007B0C00 { void* p[3]; Trio2_007B0C00() { for (int i = 0; i < 3; i++) p[i] = 0; } };
 struct Trio3_007B0C00 { void* p[3]; Trio3_007B0C00() { void** q = p; for (int i = 3; i; --i) *q++ = 0; } };
 struct RegionScr_007B0C00 : Win_7B_007B0C00, IA_7B_007B0C00, IB_7B_007B0C00 {
     Ref_7B_007B0C00 r38, r39, r3a; Trio3_007B0C00 a3b, a3e; Ref_7B_007B0C00 r41, r42; Cmd_007B0C00 f10c; Vec_7B_007B0C00 v;

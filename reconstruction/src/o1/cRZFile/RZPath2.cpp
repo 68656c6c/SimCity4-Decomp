@@ -65,7 +65,6 @@ protected:
 bool RZIsFullPath(const char *path);                                                        // 0x00918080
 char *RZFullPath(char *dest, const char *path, int maxLength);                              // 0x009185C4
 char *RZJoinPath(char *dest, const char *path, int maxLength, const char *base);            // 0x00917E7C
-bool RZSplitPath(const char *path, char (*parts)[0x104], unsigned *count);                   // 0x00917D1A (near miss)
 void RZSplitFileName(const char *path, char *drive, char *dir, char *name, char *ext);      // 0x00917BCB
 
 #pragma code_seg(".text$009186E7")

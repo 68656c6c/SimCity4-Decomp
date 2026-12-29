@@ -4,14 +4,7 @@
 // the layout tree (vtable 0x00ACD504): an item id, two flags and the area it
 // occupies; the derived classes here own a few window objects each.
 #include "gzcom.h"
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	char Contains(int32_t x, int32_t y) const;   // 0x00664C60
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 // a window object; slot 28 is its (deleting) destructor
 class cHtmlWin

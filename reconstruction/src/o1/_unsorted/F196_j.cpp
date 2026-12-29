@@ -18,12 +18,8 @@ public:
 };
 void __cdecl operator delete[](void *);
 void *__cdecl operator new[](unsigned int);
-extern "C" void *__stdcall ImmGetContext(void *);
-extern "C" int __stdcall ImmNotifyIME(void *, uint32_t, uint32_t, uint32_t);
-extern "C" int __stdcall ImmReleaseContext(void *, void *);
 uint32_t ModifiersFromKeyState(uint32_t);
 uint32_t RZConvertText(const void *, uint32_t, int, void *, uint32_t *, int);
-int __cdecl Fn996040(const uint16_t *, const uint16_t *, uint32_t);
 VS(8, void, (int, uint32_t, uint32_t, uint32_t))
 VS(3, void, (void *))
 
@@ -38,7 +34,6 @@ struct Obj
 	void f9962D9(int, uint32_t, uint32_t, uint32_t);
 	void d995dfc();
 };
-int f99623C(WStr *a, WStr *b);
 
 #pragma code_seg(".text$009962D9")
 void Obj::f9962D9(int, uint32_t ch, uint32_t arg3, uint32_t n)

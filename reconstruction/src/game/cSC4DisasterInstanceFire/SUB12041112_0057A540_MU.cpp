@@ -77,8 +77,6 @@ struct Sim57A5_0057A540 { virtual void v00_0057A540(); virtual void v04_0057A540
     virtual void v48_0057A540(); virtual void v4c_0057A540(); virtual void RemoveSim(B10_57A5_0057A540 *s); };
 struct Win57A5_0057A540 { virtual void v00_0057A540(); virtual void v04_0057A540(); virtual void v08_0057A540(); virtual void v0c_0057A540(); virtual void v10_0057A540(); virtual void v14_0057A540();
     virtual void v18_0057A540(); virtual void v1c_0057A540(); virtual void v20_0057A540(); virtual void RemoveHandler(BC_57A5_0057A540 *h); };
-struct Root57A5_0057A540 { virtual void v00_0057A540(); virtual void v04_0057A540(); virtual void v08_0057A540(); virtual void v0c_0057A540(); virtual void v10_0057A540(); virtual void v14_0057A540();
-    virtual Win57A5_0057A540 *GetChildWindowFromID(u32_57A5_0057A540 id); };
 struct MsgServ57A5_0057A540 { virtual void v00_0057A540(); virtual void v04_0057A540(); virtual void v08_0057A540(); virtual void v0c_0057A540(); virtual void v10_0057A540(); virtual void v14_0057A540();
     virtual bool RemoveNotification(B10_57A5_0057A540 *t, u32_57A5_0057A540 msg); };
 struct App57A5_0057A540 {

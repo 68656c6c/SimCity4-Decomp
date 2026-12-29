@@ -2,11 +2,8 @@ struct G41X { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0
 struct G41Y : G41X { char pad_0xad[0x2c4]; int cur; int xx; int *b; int *e; void M(unsigned char a); };
 struct G41El { void *p; int a,b,c; };
 struct G41Z { char pad_0xad[4]; G41El arr[5]; void Dtor(); };
-struct G41W { int Get(int *a, int *b); };
 void __cdecl RZSTLFree(void*);
 void __stdcall G41_4a2690(int);
-void __cdecl G41_44d3a0(int, int);
-extern G41W *G41_gW;
 #pragma code_seg(".text$004A27B0")
 bool __stdcall G41_004A27B0(int a) { G41_4a2690(a); return true; }
 #pragma code_seg(".text$005577F0")

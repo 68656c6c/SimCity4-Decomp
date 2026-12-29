@@ -1,6 +1,5 @@
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -10,12 +9,6 @@ template <> struct Fill<0> {};
 struct cGZMessage { uint32_t type, data1, data2, data3; };
 
 struct lua_State { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
-struct lua_Debug { int event; const char *name; const char *namewhat; const char *what; const char *source; int currentline; char rest[0x60 - 0x18]; };
-extern "C" {
-int lua_getstack(lua_State *L, int level, lua_Debug *ar);
-int lua_getinfo(lua_State *L, const char *what, lua_Debug *ar);
-int lua_yield(lua_State *L, int nresults);
-}
 typedef int (*lua_CFunction)(lua_State *L);
 
 struct sDbgCtx { char pad_0xad[0x49]; char flag; char pad_0xad2[2]; int line; };
@@ -60,9 +53,6 @@ public:
 };
 
 inline cSCLua *LuaHostOf(lua_State *L) { return ((cSCLua **)L)[-1]; }
-
-struct cLuaHolder : Fill<3> { virtual cSCLua *GetLua() = 0; };
-
 
 class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cRZRect; struct cRZPoint;
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
@@ -277,22 +267,6 @@ class cIGZFramework : public Fill<5> { public: virtual bool GetSystemService(uin
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
-
-class cIGZService000005A4;
-template <class T, uint32_t iid, uint32_t srv>
-class cRZSysServPtrGame
-{
-public:
-	T *p;
-	cRZSysServPtrGame() : p(0)
-	{
-		cIGZFramework *f = RZGetFramework();
-		if (f)
-			f->GetSystemService(srv, iid, (void **)&p);
-	}
-	~cRZSysServPtrGame();
-	operator T *() const { return p; }
-};
 
 template <class T, uint32_t iid, uint32_t srv>
 struct cSvcP

@@ -88,14 +88,6 @@ class cIGZMessageTarget2_00437130 : public cIGZUnknown
 public:
 	virtual bool DoMessage(cIGZMessage2_00437130 *message) = 0;
 };
-class cIGZMessageServer2_00437130 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00437130() = 0;
-	virtual void vfn_0x10_00437130() = 0;
-	virtual bool AddNotification_00437130(cIGZMessageTarget2_00437130 *target, uint32_t type) = 0;      // 0x14
-	virtual bool RemoveNotification_00437130(cIGZMessageTarget2_00437130 *target, uint32_t type) = 0;   // 0x18
-};
 class cRZUnknown
 {
 public:
@@ -162,12 +154,6 @@ struct cLocation_00437130
 	}
 	bool Read(cIGZIStream_00437130 &in);                // 0x00431590
 };
-
-bool __cdecl ReadBool_00437130(cIGZIStream_00437130 &in, bool &value);                                           // 0x005D9FA0
-bool __cdecl ReadGZSerializable_00437130(cIGZIStream_00437130 &in, uint32_t iid, void **object, int32_t flags);  // 0x005D9730
-bool __cdecl ReadModelKey_00437130(cIGZIStream_00437130 &in, cModelKey_00437130 &key);                                    // 0x005DA070
-
-extern cIGZMessageServer2_00437130 *DAT_00b43ccc_00437130;
 
 class cISC4Automaton_00437130 : public cIGZUnknown   // interface 0xa9b40f05
 {

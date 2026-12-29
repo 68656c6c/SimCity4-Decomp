@@ -23,7 +23,6 @@ __forceinline Str_0059CE40_0059CE40_0059CE40_0059CE40 Substr_0059CE40_0059CE40_0
         FUN_009dd0a0_0059CE40_0059CE40_0059CE40("basic_string");
     return Str_0059CE40_0059CE40_0059CE40_0059CE40(t.begin() + pos, t.begin() + pos + (std::min)(n, t.size() - pos));
 }
-void __cdecl FUN_0090cf63_0059CE40_0059CE40_0059CE40(void *);
 #pragma code_seg(".text$0059CE40")
 void __stdcall FUN_0059ce40_0059CE40_0059CE40_0059CE40(Src_0059CE40_0059CE40_0059CE40_0059CE40 *s, Obj_0059CE40_0059CE40_0059CE40_0059CE40 *o)
 {

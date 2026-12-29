@@ -67,12 +67,6 @@ protected:
 	uint32_t refCount;
 };
 
-extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);
-// (copies a plain string into a cRZString)
-void RZCharStringToRZString(const std::string &text, cRZString &result);   // 0x0090FBE5
-void RZBinaryToHex(const void *data, uint32_t size, char *hex);        // 0x0090FEF4
-bool RZHexToBinary(const char *hex, uint32_t length, void *data);      // 0x0090FF33
-
 class cIGZFile : public cIGZUnknown
 {
 public:
@@ -95,21 +89,6 @@ public:
 	virtual void GetOpenModes(uint32_t *access, uint32_t *creation, uint32_t *sharing) = 0;
 };
 
-class cRZThread
-{
-public:
-	static void SleepCurrentThread(uint32_t microseconds);   // 0x009205A0
-};
-
-class cRZFile
-{
-public:
-	cRZFile();                            // 0x00918B96
-	cRZFile(const cIGZString &path);      // 0x00918C00
-private:
-	uint8_t data[0x80];
-};
-
 // +0x1C: the sections (12 bytes)
 class cRZIniFileSections
 {
@@ -120,16 +99,6 @@ public:
 	void *find(const cRZString &name);   // 0x00662840 (the node, or the header)
 	void *header;
 	void *data[2];   // (leftmost node is the header's +8)
-};
-
-// (the nodes of the red-black trees: STLport's _Rb_tree_node_base, then the key at +0x10)
-struct cRZIniTreeNode
-{
-	int color;
-	cRZIniTreeNode *parent, *left, *right;
-	cRZString key;       // +0x10
-	// the value follows at +0x24
-	static cRZIniTreeNode *Increment(cRZIniTreeNode *node);   // 0x0040D4C0
 };
 
 // +0x28: the entries, (key, value) string pairs (12 bytes)
@@ -226,9 +195,7 @@ public:
 	virtual cIGZString *GetSoundPath() = 0;   // +0x50
 };   // the sound service 0x106077D2
 
-class cISndRegistry;
 class cISndFactory;
-class cISndNamed;
 
 class cIGZServiceBB1BD9A8 : public cIGZUnknown
 {
@@ -559,30 +526,6 @@ public:
 };
 
 bool __cdecl RZFileExists(const cIGZString &path);   // 0x00919E96 (cRZFile::FileExists)
-
-class cISndTarget
-{
-public:
-	virtual void Unused00();
-	virtual void Unused01();
-	virtual void Unused02();
-	virtual void Slot3(uint32_t value, cRZString &text) = 0;
-};
-
-class cISndGroup : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual cISndTarget *Slot12() = 0;
-};
 
 class cISndPropertySet : public cIGZUnknown
 {

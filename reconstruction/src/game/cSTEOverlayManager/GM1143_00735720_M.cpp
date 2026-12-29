@@ -1,13 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSTEOverlayManager_VT {        // vtable 00ab39b8, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int slot3(int);   // +0xc
-    virtual int RemoveRef();   // +0x10
-    virtual int ToChar();   // +0x14
-};
-// ---- end generated types ----
 //@@block 00735720
 struct Rect20 { int x0, y0, x1, y1; };
 struct TerrainView3D20 {

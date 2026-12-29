@@ -2,12 +2,7 @@
 // cGZWinGen_009995E7::GZPaint: lets the message target paint the window (0xA2BF8ACD); otherwise draws the background image or
 // the fill colour and the bevel. Then tells the target before (0xA2BF8ACE) and after (0xA2BF8ACF) its overlay.
 #include "gzcom.h"
-
-struct cRZRect
-{
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 struct cGZMessage
 {

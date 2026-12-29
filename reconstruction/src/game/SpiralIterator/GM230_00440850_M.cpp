@@ -1,10 +1,5 @@
 // Distance in cells from a cell to the nearest water inside a square around it, walking outwards in a spiral.
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int newLeft, int newTop, int newRight, int newBottom) : left(newLeft), top(newTop), right(newRight), bottom(newBottom) {}
-	int left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 class SpiralIterator
 {

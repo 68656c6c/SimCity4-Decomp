@@ -5,6 +5,7 @@
 #include "gzcom.h"
 #include "cIGZString.h"
 #include "cRZString.h"
+#include "cRZRect.h"
 template <int N> struct Idx_009BFF6E {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009BFF6E<N>) = 0; };
 template <> struct Fill<1> { virtual void f(Idx_009BFF6E<1>) = 0; };
@@ -36,18 +37,6 @@ public:
 struct cIGZWinTextEditSlot77_009BFF6E : FillOn_009BFF6E<cIGZWinTextEdit_009BFF6E, 59>
 {
 	virtual bool SetEditFlags_009BFF6E(uint32_t flags) = 0;   // slot 77
-};
-
-struct cRZRect
-{
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b)
-	{
-		left = l;
-		top = t;
-		right = r;
-		bottom = b;
-	}
-	int32_t left, top, right, bottom;
 };
 
 // (a packed colour, as in the window sources)

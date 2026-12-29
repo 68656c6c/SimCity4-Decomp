@@ -4,7 +4,6 @@ struct En227_005B8410_005B8410 { char flag; char pad_0xad[3]; float f4; int f8; 
 struct Nd227_005B8410_005B8410 { Nd227_005B8410_005B8410* next; Nd227_005B8410_005B8410* prev; En227_005B8410_005B8410* e; };
 struct Vv227_005B8410_005B8410 { Vc227_005B8410_005B8410* beg; Vc227_005B8410_005B8410* end; };
 struct Vh227_005B8410_005B8410 { char pad_0xad[0x1cc]; Vv227_005B8410_005B8410 vec; };
-struct Ow227_005B8410_005B8410 { char pad_0xad[0x24]; Vh227_005B8410_005B8410* vh; };
 struct Z227_005B8410_005B8410 {
     char pad_0xad[0x14]; Nd227_005B8410_005B8410* head; char pad_0x18[0x24 - 0x18]; Vh227_005B8410_005B8410* vh; char pad_0x28[0x108 - 0x28]; float f108;
     void Hit_005B8410(int id, float* p);

@@ -34,7 +34,6 @@ public:
 };
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -44,12 +43,6 @@ template <> struct Fill<0> {};
 struct cGZMessage { uint32_t type, data1, data2, data3; };
 
 struct lua_State { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
-struct lua_Debug { int event; const char *name; const char *namewhat; const char *what; const char *source; int currentline; char rest[0x60 - 0x18]; };
-extern "C" {
-int lua_getstack(lua_State *L, int level, lua_Debug *ar);
-int lua_getinfo(lua_State *L, const char *what, lua_Debug *ar);
-int lua_yield(lua_State *L, int nresults);
-}
 typedef int (*lua_CFunction)(lua_State *L);
 
 struct sDbgCtx { char pad_0xad[0x49]; char flag; char pad_0xad2[2]; int line; };
@@ -94,9 +87,6 @@ public:
 };
 
 inline cSCLua *LuaHostOf(lua_State *L) { return ((cSCLua **)L)[-1]; }
-
-struct cLuaHolder : Fill<3> { virtual cSCLua *GetLua() = 0; };
-
 
 class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cRZRect; struct cRZPoint;
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
@@ -312,22 +302,6 @@ cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
 
-class cIGZService000005A4;
-template <class T, uint32_t iid, uint32_t srv>
-class cRZSysServPtrGame
-{
-public:
-	T *p;
-	cRZSysServPtrGame() : p(0)
-	{
-		cIGZFramework *f = RZGetFramework();
-		if (f)
-			f->GetSystemService(srv, iid, (void **)&p);
-	}
-	~cRZSysServPtrGame();
-	operator T *() const { return p; }
-};
-
 template <class T, uint32_t iid, uint32_t srv>
 struct cSvcP
 {
@@ -382,8 +356,6 @@ protected:
 	uint32_t refCount;
 };
 #include <new>
-void RZSTLFree(void *);
-void *RZSTLAlloc(uint32_t);
 #define VF(t, o) (*(volatile t *)((char *)this + (o)))
 struct cIMemSvc : Fill<3>
 {
@@ -392,7 +364,6 @@ struct cIMemSvc : Fill<3>
 };
 extern cIMemSvc *gMemSvc8B2;  // 0x00B5C42C (name inferred)
 typedef cSvcP<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP;
-struct cIUnk2 { virtual bool qi(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 
 __forceinline void FreeNode2(void *p)
 {
@@ -404,42 +375,6 @@ __forceinline void FreeNode2(void *p)
 	gMemSvc8B2->Free(p);
 }
 
-struct Obj20 { int f0; cRZString s4; int f18; char f1c; cRZString s20; Obj20(); Obj20(const Obj20 &o); };
-struct Obj21 { cRZString s0; int f14; cRZString s18; int f2c; Obj21(); Obj21(const Obj21 &o); };
-struct Obj22 { cRZString s0; cRZString s14; cRZString s28; cRZAutoRefCount<cIUnk2> f3c; int f40; Obj22(); Obj22(const Obj22 &o); ~Obj22(); };
-
-struct N20 { N20 *next, *prev; Obj20 d; };
-struct N21 { N21 *next, *prev; Obj21 d; };
-struct N22 { N22 *next, *prev; Obj22 d; };
-struct It20 { N20 *node; It20(N20 *n) : node(n) {} It20(const It20 &o) : node(o.node) {} };
-struct sAlloc { sAlloc() {} };
-struct L20 { N20 *head; L20(const sAlloc &a); It20 erase(It20 p); __declspec(noinline) void clear(); __declspec(noinline) ~L20(); __declspec(noinline) N20 *NewNode(const Obj20 &o); };
-struct L22 { N22 *head; __declspec(noinline) void clear(); };
-struct L21 { N21 *head; __declspec(noinline) void clear(); };
-class cVarMem
-{
-public:
-	cVarMem();   // 0x009166D4
-	cVarMem(const cVarMem &o);   // 0x00916712
-	~cVarMem();   // 0x00915EB5
-	cVarMem &operator=(const cVarMem &other);   // 0x00915EC0
-	unsigned char data[0x14];
-};
-struct Obj23 { int a; int b; cRZString s; cVarMem v; Obj23(const Obj23 &o); };
-struct N23 { N23 *next, *prev; Obj23 d; };
-struct L23 { N23 *head; __declspec(noinline) void clear(); };
-struct cIObjB : Fill<69> { virtual void v69() = 0; };
-struct cIObjA : Fill<5> { virtual cIObjB *v5() = 0; };
-struct cIObjC : Fill<4> { virtual void v4(const cIGZString &s) = 0; };
-struct WinX
-{
-	char pad_0xad[0x150];
-	L22 list;
-	int f154;
-	bool B8aff60();
-	bool Sel8B0260(int idx);
-	void SetText8B0C40(int v);
-};
 struct cIWO { virtual void s0()=0; virtual void s1()=0; virtual uint32_t Release()=0;
 virtual void s3()=0;
 virtual void s4()=0;
@@ -456,32 +391,6 @@ virtual void s14()=0;
 virtual void s15()=0;
 virtual void v16(int a)=0; };
 struct cIWSvc : Fill<11> { virtual cIWO *v11(const cIGZString &s, int a, int b, int c, int d) = 0; };
-struct cIWC { virtual void s0()=0; virtual void s1()=0; virtual uint32_t Release()=0;
-virtual void s3()=0;
-virtual void s4()=0;
-virtual void s5()=0;
-virtual void s6()=0;
-virtual void s7()=0;
-virtual void s8()=0;
-virtual void s9()=0;
-virtual void s10()=0;
-virtual void s11()=0;
-virtual void v12(int a)=0; virtual void s13()=0; virtual void s14()=0; virtual void v15(cIWO *w)=0;
-virtual void s16()=0;
-virtual void s17()=0;
-virtual void s18()=0;
-virtual void s19()=0;
-virtual void s20()=0;
-virtual void s21()=0;
-virtual void s22()=0;
-virtual void s23()=0;
-virtual void s24()=0;
-virtual void s25()=0;
-virtual void s26()=0;
-virtual void s27()=0;
-virtual void s28()=0;
-virtual void s29()=0;
-virtual void v30(int a, int b, int c)=0; };
 struct cIWC3 { virtual void s0()=0; virtual void s1()=0; virtual uint32_t Release()=0;
 virtual void s3()=0;
 virtual void s4()=0;

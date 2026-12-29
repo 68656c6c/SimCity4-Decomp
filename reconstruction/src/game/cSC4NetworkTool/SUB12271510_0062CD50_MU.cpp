@@ -38,7 +38,6 @@ struct tPlacedPoint_0062CD50 { int field_0x00[4]; };
 struct tHighwayCell_0062CD50 { int x, z; int field_0x08[3]; };                                      // 0x14 bytes
 struct tNetworkCellInfo_0062CD50 { char pad_0x00[0x56]; bool occupied; };
 struct cSC4NetworkWorldCache_0062CD50 { char pad_0x00[0x34]; void Clear(); };                       // 0x647B20
-struct tHashTable_0062CD50 { char pad_0x00[0x14]; void Clear(); };                                  // 0x8EBA60
 void FreeArray_0062CD50(void *memory);                         // 0x5E5620
 void operator delete[](void *memory);                 // 0x5E5620
 struct tGrid_0062CD50                                          // vtable 0xA86364

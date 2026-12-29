@@ -3,13 +3,7 @@
 // of the interface at +0x22C, derived getters, SetRect08 of the 0xADEDE0 class.
 #include <stddef.h>
 #include "gzcom.h"
-
-struct cRZPoint { int32_t x, y; };
-struct cRZRect
-{
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b) { left = l; top = t; right = r; bottom = b; }
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 extern "C" double __cdecl cos(double);
 extern "C" double __cdecl sin(double);

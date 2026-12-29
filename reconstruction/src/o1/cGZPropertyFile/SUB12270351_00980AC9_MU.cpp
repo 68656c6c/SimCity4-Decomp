@@ -142,63 +142,11 @@ public:
 	void *data;                 // +0x20
 };
 
-class cGZPropertyArrayD_00980AC9 : public cGZPropertyArray_00980AC9
-{
-public:
-	cGZPropertyArrayD_00980AC9(cGZPropertyHeader_00980AC9 const &h) : cGZPropertyArray_00980AC9(h) {}
-	virtual bool Get(uint8_t &value, uint32_t index);   // 0x0093877E
-	virtual bool Get(uint16_t &value, uint32_t index);
-	virtual bool Get(uint32_t &value, uint32_t index);
-	virtual bool Get(int32_t &value, uint32_t index);
-	virtual bool Get(int64_t &value, uint32_t index);
-	virtual bool Get(float &value, uint32_t index);
-	virtual bool Get(double &value, uint32_t index);
-	virtual bool Get(cIGZString &value, uint32_t index);
-	virtual bool Get(cGZPersistResourceKey &value, uint32_t index);
-
-	virtual bool Set(uint8_t const &value, uint32_t index);
-	virtual bool Set(uint16_t const &value, uint32_t index);
-	virtual bool Set(uint32_t const &value, uint32_t index);
-	virtual bool Set(int32_t const &value, uint32_t index);
-	virtual bool Set(int64_t const &value, uint32_t index);
-	virtual bool Set(float const &value, uint32_t index);
-	virtual bool Set(double const &value, uint32_t index);
-	virtual bool Set(cIGZString const &value, uint32_t index);
-	virtual bool Set(cGZPersistResourceKey const &value, uint32_t index);
-};
-
-class cGZPropertyArrayUint32_00980AC9 : public cGZPropertyArrayD_00980AC9
-{
-public:
-	cGZPropertyArrayUint32_00980AC9(cGZPropertyHeader_00980AC9 const &header);   // 0x0097FB89
-	virtual ~cGZPropertyArrayUint32_00980AC9();                         // 0x0097FBE9
-	virtual bool Read(cIGZPropertyIO_00980AC9 *io);
-	virtual bool Write(cIGZPropertyIO_00980AC9 *io);                    // 0x0097F0CD
-	virtual bool Get(uint32_t &value, uint32_t index);
-	virtual bool Set(uint32_t const &value, uint32_t index);
-};
-
 // (the record the collection reads from / writes to: cIGZUnknown, slot 0x25 sets
 // the format)
 class cIGZPropertyRecord_00980AC9 : public cIGZUnknown
 {
 };
-
-extern uint32_t g_formatText_00980AC9;     // 0x00B17A74
-extern uint32_t g_formatBinary_00980AC9;   // 0x00B17A78
-extern cGZPropertyHeader_00980AC9 g_endHeader_00980AC9;   // 0x00AD9964 {1, type 3, count 1}
-extern char g_endName_00980AC9[];          // 0x00AD9FE4
-
-// the IO objects (16 bytes; constructors out of line)
-struct cIoBuf_00980AC9
-{
-	void *vptr;
-	char pad[12];
-	cIoBuf_00980AC9 *InitText_00980AC9(cIGZPropertyRecord_00980AC9 *record);     // 0x0097EE84 (cGZPropertyTextIO)
-	cIoBuf_00980AC9 *InitRecord_00980AC9(cIGZPropertyRecord_00980AC9 *record);   // 0x0097EB78 (cGZPropertyRecordIO)
-};
-
-bool __stdcall SetRecordFormat_00980AC9(cIGZPropertyRecord_00980AC9 *record, uint32_t format);   // 0x0097F093
 
 struct cGZPropertyNode_00980AC9
 {

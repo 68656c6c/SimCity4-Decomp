@@ -179,10 +179,6 @@ protected:
 
 template <class T> inline const T &MinRef(const T &a, const T &b) { return a < b ? a : b; }
 
-// the conversions of the line buffers to a cRZString (shared template code)
-void ConvertWideToRZString(const std::basic_string<unsigned short> &src, cRZString &dest);   // 0x0090E901
-void ConvertToRZString(const std::string &src, cRZString &dest);                              // 0x0090FBE5
-
 // cRZTextFile (inferred name): a cRZFile that recognises a UTF-16 byte order
 // mark when opened and reads and writes whole lines.
 class cRZTextFile : public cRZFile

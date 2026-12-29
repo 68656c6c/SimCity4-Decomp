@@ -4,7 +4,6 @@
 #include <string.h>
 #pragma intrinsic(memcpy)
 typedef unsigned char u8_008DF870;
-typedef unsigned short u16_008DF870;
 typedef unsigned int u32_008DF870;
 typedef int i32_008DF870;
 
@@ -48,7 +47,6 @@ struct sSlotMap_008DF870
 void *operator new(unsigned int n);
 
 
-void BlitRows_008DF870(void *dst, i32_008DF870 dstPitch, const void *src, i32_008DF870 srcPitch, i32_008DF870 w, i32_008DF870 h, i32_008DF870 fmt, i32_008DF870 flag);   // 0x008EA800 (cdecl)
 template<class T> inline const T &maxref_008DF870(const T &a, const T &b) { return a < b ? b : a; }
 
 struct cTexTable_008DF870

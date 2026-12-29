@@ -103,9 +103,6 @@ bool cF99StrmV::QueryInterface(u32 iid, void **outPtr)
 	return false;
 }
 
-void QIImpl();   // 0x00937880
-void RelImpl();  // 0x009378A5
-
 // Secondary-interface methods (this = object + 4, string at +0x20 of it).
 struct cF99Idx14 { virtual void s0() = 0; virtual void s1() = 0; virtual void s2() = 0; virtual void s3() = 0;
 	virtual void s4() = 0; virtual void s5() = 0; virtual void s6() = 0; virtual void s7() = 0; virtual void s8() = 0;

@@ -1,139 +1,11 @@
 //@@block 006C25D0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4Lot_00ab1930_VT {        // vtable 00ab1930, 25 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int slot3(int);   // +0xc
-    virtual int GetPropertyList(int);   // +0x10
-    virtual int GetProperty(int, int, int);   // +0x14
-    virtual int GetProperty_6(int, int, int);   // +0x18
-    virtual int GetProperty_7(int, int);   // +0x1c
-    virtual int GetProperty_8(int, int);   // +0x20
-    virtual int GetProperty_9(int);   // +0x24
-    virtual int AddProperty(int, int, int, int);   // +0x28
-    virtual int AddProperty_11(int, int, int);   // +0x2c
-    virtual int AddProperty_12(int, int, int);   // +0x30
-    virtual int AddProperty_13(int, int, int);   // +0x34
-    virtual int AddProperty_14(int, int, int);   // +0x38
-    virtual int AddProperty_15(int, int);   // +0x3c
-    virtual int CopyAddProperty(int, int);   // +0x40
-    virtual int RemoveProperty(int, int);   // +0x44
-    virtual int RemoveAllProperties(int);   // +0x48
-    virtual int EnumProperties(int, int, int);   // +0x4c
-    virtual int EnumProperties_20(int, int);   // +0x50
-    virtual int CompactProperties();   // +0x54
-    virtual int slot22(int);   // +0x58
-    virtual int slot23(int);   // +0x5c
-    virtual int slot24(int);   // +0x60
-};
-struct cSC4Lot_00ab1994_VT {        // vtable 00ab1994, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4Lot_00ab19b0_VT {        // vtable 00ab19b0, 70 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int AsPropertyHolder();   // +0xc
-    virtual int AsTrafficSource();   // +0x10
-    virtual int Init();   // +0x14
-    virtual int IsInitialized();   // +0x18
-    virtual int Shutdown();   // +0x1c
-    virtual int PostCityInit();   // +0x20
-    virtual int GetLua();   // +0x24
-    virtual int SetLotConfiguration(int);   // +0x28
-    virtual int GetLotConfigurationObject(int);   // +0x2c
-    virtual int GetFlags();   // +0x30
-    virtual int SetFlags(int);   // +0x34
-    virtual int GetBoundingRect(int);   // +0x38
-    virtual int GetCenter(int);   // +0x3c
-    virtual int GetAltitude();   // +0x40
-    virtual int SetAltitude(int);   // +0x44
-    virtual int GetTractWidthX();   // +0x48
-    virtual int GetTractWidthZ();   // +0x4c
-    virtual int UpdateSlope();   // +0x50
-    virtual int GetLocation(int, int);   // +0x54
-    virtual int GetSize(int, int);   // +0x58
-    virtual int GetFacing();   // +0x5c
-    virtual int SetFacing(int);   // +0x60
-    virtual int GetTransientAuraGrid();   // +0x64
-    virtual int SetUnit(int);   // +0x68
-    virtual int HasJobAccess();   // +0x6c
-    virtual int HasRoadAccess();   // +0x70
-    virtual int HasOrganicRoadAccess(int);   // +0x74
-    virtual int UpdateRoadAccess();   // +0x78
-    virtual int GetZoneType();   // +0x7c
-    virtual int UpdateZoneType();   // +0x80
-    virtual int GetState();   // +0x84
-    virtual int SetState(int, int, int);   // +0x88
-    virtual int GetCondition();   // +0x8c
-    virtual int SetCondition(int);   // +0x90
-    virtual int IsInLivableState();   // +0x94
-    virtual int HasCapacity();   // +0x98
-    virtual int IsInDemolishableState();   // +0x9c
-    virtual int GetDaysSinceLastStateChange();   // +0xa0
-    virtual int GetOccupantWealth();   // +0xa4
-    virtual int GetLandValue();   // +0xa8
-    virtual int IsHistorical();   // +0xac
-    virtual int SetHistorical(int);   // +0xb0
-    virtual int GetVacateReason();   // +0xb4
-    virtual int GetBuildingType(int);   // +0xb8
-    virtual int SetBuildingType(int);   // +0xbc
-    virtual int GetBuilding();   // +0xc0
-    virtual int GetLotOccupants(int);   // +0xc4
-    virtual int GetCapacity(int, int);   // +0xc8
-    virtual int GetCapacity_51(int);   // +0xcc
-    virtual int GetAvailableCapacity(int, int);   // +0xd0
-    virtual int GetPopulation(int);   // +0xd4
-    virtual int GetPopulations();   // +0xd8
-    virtual int SetPopulation(int, int);   // +0xdc
-    virtual int GetTravelPopulation(int);   // +0xe0
-    virtual int ResetTravelPopulation();   // +0xe4
-    virtual int AddTravelPopulation(int);   // +0xe8
-    virtual int GetAsyncNotificationTarget();   // +0xec
-    virtual int SetTravelDesignate(int);   // +0xf0
-    virtual int GetOccupancy(int);   // +0xf4
-    virtual int GetOccupancyByType(int);   // +0xf8
-    virtual int GetTravelJobs(int);   // +0xfc
-    virtual int GetJobs(int);   // +0x100
-    virtual int GetNeedsPower();   // +0x104
-    virtual int GetHasPower();   // +0x108
-    virtual int SetHasPower(int);   // +0x10c
-    virtual int GetVerticesAreLocked();   // +0x110
-    virtual int SetVerticesAreLocked(int);   // +0x114
-};
-struct cIGZSerializable_Lot__VT {        // interface of cSC4Lot, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cISC4TrafficSource_VT {        // interface of cSC4Lot, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int GetChanceAvailability();   // +0xc
-    virtual int slot4();   // +0x10
-    virtual int slot5(int);   // +0x14
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned char undefined;
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -366,92 +238,13 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_006c1e10(undefined4 *arg1, int _edx, undefined4 arg2);
-undefined4 * __fastcall FUN_006c1e50(undefined4 *arg1, int _edx, char arg2, char arg3, char arg4, char arg5, undefined1 arg6);
-undefined4 * __fastcall FUN_006c2340(undefined4 *arg1);
-undefined4 * __fastcall FUN_006c2450(undefined4 *arg1, int _edx, int arg2);
 void __fastcall FUN_006c25d0(undefined4 *arg1);
-void __fastcall FUN_006c2e30(undefined4 *arg1);
-void  FUN_006c2fc0(...);
-undefined4 * __fastcall FUN_006c3000(undefined4 *arg1, int _edx, byte arg2);
-void __fastcall FUN_006c3100(int *arg1, int _edx, uint arg2, int arg3, int arg4);
-void  FUN_006c3560(undefined4 arg1);
-char __fastcall FUN_006c35f0(int arg1, int _edx, int *arg2);
-undefined4 * __fastcall FUN_006c3c00(undefined4 *arg1);
-void __fastcall FUN_006c3c50(int *arg1, int _edx, int *arg2);
-void __fastcall FUN_006c3d50(int arg1, int _edx, int *arg2);
-void __fastcall GetFoundationByOccupant_006C3E10(int *arg1, int _edx, int *arg2);
-void __fastcall GetLotFoundation_006C3E70(int *arg1, int _edx, int *arg2);
-bool __fastcall RemoveLotFoundation_006C3EB0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined1 __fastcall FUN_006c3f30(int *arg1, int _edx, int *arg2);
-void __fastcall FUN_006c4020(int arg1, int _edx, int *arg2);
-void __cdecl FUN_006c4150(int *arg1, int _edx, int *arg2);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ bool __fastcall FUN_006c41a0(int *arg1, int _edx, int *arg2, int *arg3);
-void __fastcall FUN_006c42d0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006c4360(int *arg1, int _edx, undefined4 *arg2, undefined4 arg3, undefined4 arg4);
-void __fastcall GetOccupantCellCoverage_006C4590(int arg1, int _edx, int *arg2);
-void __fastcall ReadSimulatorTunableValues_006C4A20(int arg1);
-float10 __fastcall FUN_006c5360(int arg1, int _edx, int *arg2, undefined4 arg3, undefined4 arg4, int arg5);
-undefined4 __fastcall IsLotObjectFoundationRequired_006C5590(int *arg1, int _edx, int *arg2);
-void __fastcall FUN_006c5c00(int *arg1, int _edx, int *arg2);
-undefined2 __fastcall FUN_006c5c30(int *arg1, int _edx, int *arg2);
-void __fastcall IsLotFlat_006C5CC0(int *arg1, int _edx, int *arg2);
-void __fastcall FUN_006c5d90(int *arg1, int _edx, int *arg2);
-uint FUN_00458e00(...);
 uint FUN_00459170(...);
-uint FUN_00459e80(...);
-uint FUN_004c9470(...);
-uint FUN_004cdf00(...);
-uint FUN_005d9730(...);
-uint FUN_005d9fa0(...);
-uint FUN_005decf0(...);
-uint FUN_005e05b0(...);
-uint FUN_005ea080(...);
-uint FUN_005f4620(...);
-uint FUN_005fd390(...);
-uint FUN_005fd420(...);
-uint FUN_005fd480(...);
-uint FUN_005fd4f0(...);
-uint FUN_005ff100(...);
-uint FUN_005ff120(...);
-uint FUN_005ff150(...);
-uint FUN_005ff280(...);
-uint FUN_00699030(...);
-uint FUN_0069a7c0(...);
-uint FUN_006bfd20(...);
-uint FUN_006bfe60(...);
-uint FUN_006c0ae0(...);
-uint FUN_006c0ff0(...);
-uint FUN_006c10a0(...);
-uint FUN_006c1430(...);
-uint FUN_006c34f0(...);
-uint FUN_0070e160(...);
-uint FUN_0090cf54(...);
 uint FUN_0090cf63(...);
-uint FUN_0090cf9a(...);
-uint FUN_0090cff9(...);
-uint FUN_0090d031(...);
-uint FUN_0090ddf1(...);
-uint FUN_009133da(...);
-uint FUN_009134d6(...);
-extern undefined DAT_00b0d3b0;
-extern undefined DAT_00b43ca8;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cf4;
-extern undefined DAT_00b43d14;
-extern undefined DAT_00b43d5c;
-extern undefined DAT_00b43d68;
 extern undefined PTR_FUN_00ab1914;
 extern undefined PTR_FUN_00ab1930;
 extern undefined PTR_FUN_00ab1994;
 extern undefined PTR_FUN_00ab19b0;
-extern undefined PTR_FUN_00ab1b10;
-extern undefined PTR_FUN_00ab1b28;
-extern undefined PTR_PTR_00a80784;
-extern undefined PTR_PTR_00ab16e8;
-extern undefined PTR_PTR_00ab1800;
-extern uint UNK_00ab1b54;
-extern uint UNK_00ab1b44;
 
 
 struct V0 { virtual int s0(); virtual int s1(); virtual int s2(); virtual int s3(); virtual int s4(); virtual int s5(); virtual int s6(); virtual int s7(); virtual int s8(); virtual int s9(); virtual int s10(); virtual int s11(); virtual int s12(); virtual int s13(); virtual int s14(); virtual int s15(); virtual int s16(); virtual int s17(); virtual int s18(); virtual int s19(); virtual int s20(); virtual int s21(); virtual int s22(); virtual int s23(); virtual int s24(); virtual int s25(); virtual int s26(); virtual int s27(); virtual int s28(); virtual int s29(); virtual int s30(); virtual int s31(); virtual int s32(); virtual int s33(); virtual int s34(); virtual int s35(); virtual int s36(); virtual int s37(); virtual int s38(); virtual int s39(); virtual int s40(); virtual int s41(); virtual int s42(); virtual int s43(); virtual int s44(); virtual int s45(); virtual int s46(); virtual int s47(); virtual int s48(); virtual int s49(); virtual int s50(); virtual int s51(); virtual int s52(); virtual int s53(); virtual int s54(); virtual int s55(); virtual int s56(); virtual int s57(); virtual int s58(); virtual int s59(); virtual int s60(); virtual int s61(); virtual int s62(); virtual int s63(); virtual int s64(); virtual int s65(); virtual int s66(); virtual int s67(); virtual int s68(); virtual int s69(); virtual int s70(); virtual int s71(); virtual int s72(); virtual int s73(); virtual int s74(); virtual int s75(); virtual int s76(); virtual int s77(); virtual int s78(); virtual int s79(); virtual int s80(); virtual int s81(); virtual int s82(); virtual int s83(); virtual int s84(); virtual int s85(); virtual int s86(); virtual int s87(); virtual int s88(); virtual int s89(); virtual int s90(); virtual int s91(); virtual int s92(); virtual int s93(); virtual int s94(); virtual int s95(); virtual int s96(); virtual int s97(); virtual int s98(); virtual int s99(); virtual int s100(); virtual int s101(); virtual int s102(); virtual int s103(); virtual int s104(); virtual int s105(); virtual int s106(); virtual int s107(); virtual int s108(); virtual int s109(); virtual int s110(); virtual int s111(); virtual int s112(); virtual int s113(); virtual int s114(); virtual int s115(); virtual int s116(); virtual int s117(); virtual int s118(); virtual int s119(); virtual int s120(); virtual int s121(); virtual int s122(); virtual int s123(); virtual int s124(); virtual int s125(); virtual int s126(); virtual int s127(); };

@@ -5,6 +5,7 @@
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
@@ -83,10 +84,6 @@ public:
 	virtual void GetPosition(float *position) = 0;        // +0x20
 };
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-};
 class cISC4Lot_004D5E30 : public cIGZUnknown
 {
 public:

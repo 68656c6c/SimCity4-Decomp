@@ -1,4 +1,3 @@
-struct G82V_0075FE70 { int *s, *e; };
 struct G82R_0075FE70 { int *base; };
 struct G82T_0075FE70 { int a, b, c, d, e, f; };
 struct G82Rip_0075FE70 { G82T_0075FE70 *first, *last; int pad; int idx; char pad_0xad2[0x24]; float p34[3]; float p40; };

@@ -29,20 +29,9 @@ struct InputStream {
 };
 void tsi_Assert(tsiMemObject *t, int err);
 void *tsi_AllocMem(tsiMemObject *t, size_t size);
-void *tsi_AllocCache(tsiMemObject *t, unsigned long size, int which);
 void tsi_DeAllocMem(tsiMemObject *t, void *p);
-void tsi_EmergencyShutDown(tsiMemObject *t);
 long ReadInt32(InputStream *in);
 short ReadInt16(InputStream *in);
-struct ScaleRec {
-	short a;        // +0
-	short shift;    // +2
-	long b;         // +4
-	long half;      // +8
-	long fix;       // +0xC
-	short flag;     // +0x10
-};
-long FixDiv_8A1D6C(long a, long b);
 struct Rec14 { tsiMemObject *mem; long v0, v1, v2, v3; };
 struct Tbl1 {
 	tsiMemObject *mem; long version; unsigned short n; short a, b, c; Rec14 **recs;

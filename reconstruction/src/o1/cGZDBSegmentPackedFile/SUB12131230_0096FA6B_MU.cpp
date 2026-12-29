@@ -234,16 +234,6 @@ private:
 	void *data;
 };
 
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
-};
-
-
 struct cGZPersistResourceKey
 {
 	bool IsEqual(const cGZPersistResourceKey &other) const;   // 0x00431180
@@ -345,35 +335,6 @@ struct KeyTGI_0096FA6B
 	uint32_t instance;
 };
 
-struct tAllocD_0096FA6B
-{
-	tAllocD_0096FA6B() {}
-};
-
-// std::string as STLport 4.6 lays it out (start, finish, end of storage)
-void RZSTLFree_0096FA6B(void *p);   // 0x0090CF63 (cdecl)
-class tStr_0096FA6B
-{
-public:
-	tStr_0096FA6B(uint32_t n, char c, const bool &a);                  // 0x004D7E50
-	tStr_0096FA6B(const char *s, uint32_t n, const bool &a);           // 0x0040ADD0
-	~tStr_0096FA6B() { if (start) RZSTLFree_0096FA6B(start); }
-	void Resize(uint32_t n, char c);                             // 0x00442E90
-	uint32_t Find(const char *s, uint32_t pos, uint32_t n) const;   // 0x004427F0
-	char *start;
-	char *finish;
-	char *eos;
-};
-class tStrRaw_0096FA6B
-{
-public:
-	tStrRaw_0096FA6B(const char *s, uint32_t n, const bool &a);           // 0x0040ADD0
-	char *start;
-	char *finish;
-	char *eos;
-};
-extern const char gDBPFSearchString_0096FA6B[16];   // 0x00AD7BE0
-
 struct tMapInsRes_0096FA6B
 {
 	tMapInsRes_0096FA6B();
@@ -409,12 +370,6 @@ public:
 	uint32_t unknown44;  // +0x44
 	uint32_t unknown48;
 	uint32_t unknown4C;  // +0x4C
-};
-
-struct tOpenPair_0096FA6B
-{
-	cGZPersistResourceKey first;
-	tOpenRec_0096FA6B *second;
 };
 
 struct tOpenPairIns_0096FA6B
@@ -528,13 +483,6 @@ struct tCompressedValueTable_0096FA6B
 	uint32_t storage[5];
 };
 
-struct tU32Node_0096FA6B
-{
-	void *next;
-	uint32_t key;
-	int32_t count;
-};
-
 struct tU32Pair_0096FA6B
 {
 	uint32_t key;
@@ -563,19 +511,6 @@ struct tHoleSetD_0096FA6B
 };
 
 class cIGZPersistResourceKeyFilter_0096FA6B;
-
-// the list of keys a segment fills in (a deque at +0x18)
-class cGZPersistResourceKeyList_0096FA6B : public cIGZPersistResourceKeyList_0096FA6B
-{
-public:
-	cGZPersistResourceKeyList_0096FA6B();   // 0x00974E7A
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint32_t unknown04[4];
-	uint32_t refCount;           // +0x14
-	std::deque<cGZPersistResourceKey> keys;   // +0x18
-};
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
 class cIGZDBSegmentPackedFile_0096FA6B : public cIGZUnknown
@@ -629,8 +564,6 @@ struct tDBPFHeader_0096FA6B
 	uint32_t indexMinorVersion, indexTableOffset;
 	char reserved1[28];
 };
-extern uint32_t gDBPFSignature_0096FA6B;   // 0x00B6363C
-extern "C" long __cdecl time(long *);   // 0x009EFB59
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile_0096FA6B, public cGZPersistDBSegment_0096FA6B
 {
@@ -773,34 +706,6 @@ protected:
 	tCompressedValueTable_0096FA6B compressedRecords;   // +0x1B0
 	void *buffer1C4;                      // +0x1C4
 };
-struct tHoleNode_0096FA6B
-{
-	uint32_t unknown00;
-	uint32_t unknown04;
-	tHoleNode_0096FA6B *left;      // +0x08
-	uint32_t unknown0C;
-	uint32_t position;    // +0x10
-	uint32_t size;        // +0x14
-};
-void *NextNodeD_0096FA6B(void *node);   // 0x0040D4C0 (cdecl)
-
-struct tIndexRec_0096FA6B
-{
-	uint32_t type, group, instance, position, size;
-	tIndexRec_0096FA6B() {}   // 0x0096D8B9 (empty)
-};
-
-struct tCompEntry_0096FA6B
-{
-	uint32_t type, group, instance, size;
-};
-
-bool __cdecl RZIsFullPathString_0096FA6B(const cRZString *path);                     // 0x009186E7
-bool __cdecl RZGetFullPath_0096FA6B(cRZString *out, const cRZString *path);          // 0x00919672
-bool __cdecl RZIsValidDirectory_0096FA6B(const cRZString &path);                     // 0x0091B6CA
-bool __cdecl MakeDirectory91B738_0096FA6B(const cRZString &path);                    // 0x0091B738
-void __cdecl RZNormalizePath91A847_0096FA6B(const cIGZString &src, cRZString &dest); // 0x0091A847
-
 
 void *__cdecl TreeIncD6_0096FA6B(void *node);   // 0x0040D4C0
 

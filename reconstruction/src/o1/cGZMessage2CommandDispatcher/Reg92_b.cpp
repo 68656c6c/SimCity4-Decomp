@@ -32,16 +32,7 @@ unsigned *AllocProxyF83::Allocate(unsigned n)
 	return (unsigned *)GetAllocF83()->Alloc(n * 4);
 }
 
-unsigned *__cdecl UCopy407A50(unsigned *first, unsigned *last, unsigned *result);
-unsigned *__cdecl FillN4186F0(unsigned *first, unsigned n, const unsigned &x);
-struct true_type_f83 {};
 inline void DeallocF83(unsigned *p) { GetAllocF83()->Free(p); }
-struct UVecF83
-{
-	unsigned *start, *finish;
-	AllocProxyF83 eos;
-	void InsertOverflow(unsigned *pos, const unsigned &x, const true_type_f83 &, unsigned n, bool atend);
-};
 // object of six words with five released interface pointers
 struct cSixF83
 {

@@ -1,13 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4TipOfTheDayWinProc_VT_0078C770 {        // vtable 00ab5500, 6 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int operator__0078C770();   // +0x8
-    virtual int DoWinProcMessage_0078C770(int, int);   // +0xc
-    virtual int DoWinMsg_0078C770(int, int, int, int, int);   // +0x10
-    virtual int slot5_0078C770(int);   // +0x14
-};
-// ---- end generated types ----
 #include <vector>
 //@@block 0078C770
 #define VP_(a,b) a##b

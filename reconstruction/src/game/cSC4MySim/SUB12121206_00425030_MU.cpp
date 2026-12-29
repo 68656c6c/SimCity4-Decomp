@@ -24,8 +24,6 @@ static void UpdateResidence_00425030(A1_Sim_00425030* sim, int* x, int* y)
 }
 #pragma code_seg()
 struct A1_Pt_00425030 { int x, y; A1_Pt_00425030() {} A1_Pt_00425030(int a, int b) : x(a), y(b) {} A1_Pt_00425030(int b, int a, int) { y = b; x = a; } };
-struct A1_Pt2_00425030 { int x, y; };
-struct A1_Pt3_00425030 { int x, y, z; };
 struct A1_Disp_00425030 { V4 V4 V4 V1 V1 V1 virtual void SetPos(void*); };
 struct A1_Ctl_00425030 {
     void* vt;

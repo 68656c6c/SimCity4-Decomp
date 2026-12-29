@@ -9,13 +9,6 @@
 #include "cIGZString.h"
 #include "gzcom.h"
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();   // 0x0090DDF1
-
 // the image object held by the classes
 class cIGimexImage : public cIGZUnknown
 {
@@ -32,14 +25,6 @@ public:
 	virtual void GetInfo(unsigned *flags, unsigned *a, unsigned *b);
 };
 
-class cIGimexLoader : public cIGZUnknown
-{
-public:
-	virtual void Load(cIGZUnknown *x);
-	virtual void M04();
-	virtual cIGimexImage *GetImage();
-};
-
 // cRZCriticalSection Lock/Unlock on the global lock, called directly
 struct cGimexLock
 {
@@ -49,17 +34,8 @@ struct cGimexLock
 extern cGimexLock GIMEX_LOCK;   // 0x00B625A4
 
 // Gimex library entry points (stdcall)
-void *__stdcall GimexOpen(void **slot, cIGimexImage *img, int a, int b);   // 0x00A05440
 void __stdcall GimexSelect(void *handle);                                  // 0x00A05580
-bool __stdcall GimexClose(void *aux);                                      // 0x00A054F0
-unsigned __stdcall GimexQuery(void *aux, unsigned x);                      // 0x00A054A0
-bool __stdcall GimexCall3(void *aux, unsigned a, unsigned b, unsigned c);  // 0x00A054C0
-unsigned char __stdcall GimexOpenInner(void **h, cIGimexImage *img, int z, unsigned x);  // 0x00A05470
-bool __stdcall GimexCloseH(void *h);                                       // 0x00A05520
-bool __stdcall GimexCall3H(void *h, unsigned a, unsigned b, unsigned c);   // 0x00A05550
 void *__stdcall GimexAttach(unsigned x, int z);                            // 0x00A055B0
-
-bool __stdcall Gimex_Free(void *p);   // 0x0090CD4A
 
 class cClass2A316C02 : public cIGZUnknown
 {

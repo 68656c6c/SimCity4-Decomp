@@ -149,21 +149,6 @@ public:
 	virtual void vfn_0x1b8_00680320();
 	virtual const float *RefFloat32_00680320();   // +0x1bc
 };
-class cISCProperty_00680320
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual uint32_t GetPropertyID();                                   // +0x0c
-	virtual void vfn_0x10_00680320();
-	virtual cIGZVariant *GetValue();                            // +0x14
-};
-class cISCKeyProperty_00680320                                           // interface 0xe52184ab of a property
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual void vfn_0x0c_00680320(); virtual void vfn_0x10_00680320(); virtual void vfn_0x14_00680320();
-	virtual sResourceKey_00680320 GetKey_00680320();                              // +0x18
-};
 class cIGZPersistDBSerialRecord_00680320
 {
 public:
@@ -176,31 +161,7 @@ public:
 	virtual bool SetFieldResKey_00680320(const sResourceKey_00680320 &key);          // +0xc4
 	virtual bool SetFieldVariant_00680320(cIGZVariant *value);           // +0xc8
 };
-class cISCCohort_00680320 { public: virtual void vfn_0x00_00680320(); virtual void vfn_0x04_00680320(); virtual void vfn_0x08_00680320(); virtual void vfn_0x0c_00680320(); virtual void vfn_0x10_00680320(); virtual void vfn_0x14_00680320(); virtual cISCCohort_00680320 *GetParent_00680320(); virtual void vfn_0x1c_00680320(); virtual void vfn_0x20_00680320(); virtual void vfn_0x24_00680320(); virtual void vfn_0x28_00680320(); virtual void GetKey_00680320(sResourceKey_00680320 &key); };   // +0x18, +0x2c
 class cIGZPersistResource_00680320 { public: virtual void vfn_0x00_00680320(); virtual void vfn_0x04_00680320(); virtual void vfn_0x08_00680320(); virtual void vfn_0x0c_00680320(); virtual void vfn_0x10_00680320(); virtual uint32_t GetType_00680320(); };   // +0x14
-class cISCPropertyHolder_00680320 { public: virtual void vfn_0x00_00680320(); virtual void vfn_0x04_00680320(); virtual void vfn_0x08_00680320(); virtual void vfn_0x0c_00680320(); virtual void vfn_0x10_00680320(); virtual void vfn_0x14_00680320(); virtual void vfn_0x18_00680320(); virtual void vfn_0x1c_00680320(); virtual void vfn_0x20_00680320(); virtual cISCCohort_00680320 *GetParentCohort_00680320(); };   // +0x24
-struct sPropertyEntry_00680320 { uint32_t id; cISCProperty_00680320 *property; };
-class cSCResExemplar_00680320 : public cISCPropertyHolder_00680320, public cIGZPersistResource_00680320
-{
-public:
-	char pad_0x08[0x1c];                                        // TODO(layout)
-	std::vector<sPropertyEntry_00680320> properties;                     // +0x24
-};
-class cSCResExemplarFactory_00680320
-{
-public:
-	void *vtable;
-	char pad_0x04[0xc];                                         // TODO(layout)
-	bool textMode;                                              // +0x10
-	bool GetPropertyReadableName(uint32_t id, cRZString *name); // 0x0067FE80
-	bool SerialWrite_00680320(cIGZPersistResource_00680320 &resource, cIGZPersistDBSerialRecord_00680320 &record);
-};
-class cSCResExemplarCohort_00680320 : public cISCCohort_00680320, public cIGZPersistResource_00680320
-{
-public:
-	char pad_0x08[0x1c];                                        // TODO(layout)
-	std::vector<sPropertyEntry_00680320> properties;                     // +0x24
-};
 class cSCResExemplarCohortFactory_00680320
 {
 public:
@@ -225,7 +186,6 @@ extern std::map<uint32_t, cRZString> gCohortPropertyNames_00680320;      // 0x00
 void CohortPropertyNameCallback_00680320(cRZString *key, cRZString *value, void *context);   // 0x0067FE00
 static const char kBinaryExemplarTag[8] = { 'E', 'Q', 'Z', 'B', '1', '#', '#', '#' };   // 0xAAF390, no terminator
 
-void TrimTrailingZeros_00680320(char *text);                             // 0x0067C2B0 (also takes the length, in eax)
 #pragma code_seg(".text$00680320")
 bool cSCResExemplarCohortFactory_00680320::GetPropertyReadableName(uint32_t id, cRZString *name)
 {

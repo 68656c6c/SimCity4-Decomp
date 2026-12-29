@@ -133,12 +133,6 @@ public:
 	virtual void vfn_0x18_0078E2F0();
 	virtual void SetWinProc(cIGZWinProc_0078E2F0 *winProc);   // 0x1c
 };
-class cIGZWinText_0078E2F0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0078E2F0();
-	virtual void SetCaption(const cIGZString &text);   // 0x10
-};
 class cIGZWinMgrOwner_0078E2F0 : public cIGZUnknown
 {
 public:

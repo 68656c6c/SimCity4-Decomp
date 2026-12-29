@@ -5,7 +5,6 @@
 #define D8(n) D4_00483AA0(n##a) D4_00483AA0(n##b)
 #define D16_00483AA0(n) D8(n##a) D8(n##b)
 #define D32_00483AA0(n) D16_00483AA0(n##a) D16_00483AA0(n##b)
-void *__cdecl Memmove_009eeb70_00483AA0(void *d, const void *s, unsigned n);
 #include <vector>
 typedef std::vector<unsigned long> Vec383j_00483AA0;
 struct W383j_00483AA0 {

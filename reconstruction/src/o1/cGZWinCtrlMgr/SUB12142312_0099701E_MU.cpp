@@ -31,12 +31,6 @@ public:
 	virtual void Unused0_0099701E();
 	uint8_t pad[0xd4];
 };
-class cBase1_0099701E
-{
-public:
-	virtual void Unused0_0099701E();
-	uint8_t pad[0x120];
-};
 class cIObjD_0099701E
 {
 public:

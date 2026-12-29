@@ -7,7 +7,6 @@ inline unsigned Blend4444_0084A6D0_0084A6D0(unsigned d, unsigned s, int a)
     return (((g & 0xf00) + (rb & 0xf0f0)) >> 4) | 0xf000;
 }
 struct ARGB_0084A6D0_0084A6D0 { unsigned a, r, g, b; };
-struct RGB_0084A6D0_0084A6D0 { unsigned r, g, b; };
 inline unsigned Conv_0084A6D0_0084A6D0(unsigned c) { ARGB_0084A6D0_0084A6D0 p; p.a = -((c >> 15) & 1) & 0xf000; p.r = (c >> 3) & 0xf00; p.g = (c >> 2) & 0xf0; p.b = (c >> 1) & 0xf; p.r &= 0xf00; p.b = (p.b & 0xf) + p.a; p.b += p.r; p.b += p.g & 0xf0; return p.b | 0xffff0000; }
 
 #pragma code_seg(".text$0084A6D0")

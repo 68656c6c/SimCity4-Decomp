@@ -3,6 +3,7 @@ typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 typedef int int32_t;
 #include <string>
+#include "cRZRect.h"
 class cIGZUnknown {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
@@ -95,7 +96,6 @@ protected:
 };
 
 
-struct cRZRect { int left, top, right, bottom; };
 struct cGZPersistResourceKey { uint32_t type, group, instance; };
 class cIGZWinGrid_0066A590 : public cIGZUnknown {      // iid 0xDAA6B9BE, slots as in the integrated cGZWinGrid
 public:

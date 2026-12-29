@@ -110,14 +110,6 @@ private:
 	void *data;
 };
 
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount(T *q);   // 0x0096E773 (out of line)
-	T *operator->() const { return p; }
-	T *p;
-};
-
 class cIGZPersistResourceFactory : public cIGZUnknown
 {
 public:
@@ -196,18 +188,6 @@ public:
 };
 
 typedef std::map<uint32_t, cGZMessage > tIndexMap;
-
-// (the game-code std::string, under a name of its own)
-class cStrF64
-{
-public:
-	char *start;
-	char *finish;
-	char *endOfStorage;
-	char *buffer;
-	void erase(uint32_t pos, uint32_t n);   // 0x004425C0
-	void push_back(char c);                 // 0x00417A70
-};
 
 class cGZPersistIndexTable : public cIGZUnknown, public cGZPersistResourceImpl
 {

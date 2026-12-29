@@ -1,5 +1,3 @@
-struct G89B_I_006F6F30 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); };
-struct G89B_O_006F6F30 { virtual void* Get(); };
 struct G89B_X_006F6F30 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void* vfn_0x18(); };
 char __cdecl F005fd480_89B(void *o, unsigned iid, unsigned *out);
 #pragma code_seg(".text$006F6F30")

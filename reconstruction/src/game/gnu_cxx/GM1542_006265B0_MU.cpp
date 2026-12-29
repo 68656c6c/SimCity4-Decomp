@@ -1,7 +1,6 @@
 //@@block 006265B0
 #include <vector>
 extern "C" void* FUN_0090cf54_006265B0_006265B0(unsigned);
-struct V3_63C_006265B0_006265B0 { int b, c, d; };
 typedef std::pair<const unsigned char, std::pair<int, int> > Val_63C_006265B0_006265B0;
 struct Node_63C_006265B0_006265B0 { Node_63C_006265B0_006265B0* next; Val_63C_006265B0_006265B0 val; };
 struct Sub_63FB_006265B0_006265B0 {

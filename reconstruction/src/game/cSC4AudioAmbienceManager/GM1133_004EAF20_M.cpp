@@ -1,28 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4AudioAmbienceManager_00a93768_VT {        // vtable 00a93768, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int slot3();   // +0xc
-    virtual int slot4();   // +0x10
-};
-struct cSC4AudioAmbienceManager_00a9378c_VT {        // vtable 00a9378c, 14 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int GetInstanceID();   // +0xc
-    virtual int SetInstanceID(int);   // +0x10
-    virtual int GetProjectionMatrixEntries();   // +0x14
-    virtual int IsServiceRunning();   // +0x18
-    virtual int SetReadOnly(int);   // +0x1c
-    virtual int Init();   // +0x20
-    virtual int Shutdown();   // +0x24
-    virtual int OnTick(int);   // +0x28
-    virtual int DoMessage(int);   // +0x2c
-    virtual int GetServiceTickPriority();   // +0x30
-    virtual int slot13(int);   // +0x34
-};
-// ---- end generated types ----
 //@@block 004EAF20
 struct Msg879 {
     virtual bool QI(unsigned, void**);

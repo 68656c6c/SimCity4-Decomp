@@ -106,12 +106,6 @@ template <int N> struct Idx {};
 template <class B, int N> struct FillB : FillB<B, N - 1> { virtual void f(Idx<N>) = 0; };
 template <class B> struct FillB<B, 0> : B {};
 
-struct cICOMLib : public cIGZUnknown
-{
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out);
-};
-cICOMLib *GZCOM();   // 0x0090DDF1
-
 struct cKey3 { uint32_t a; uint32_t b; uint32_t c; cKey3() {} cKey3(const cKey3 &k) : a(k.a), b(k.b), c(k.c) {} };
 struct cPropEntry { uint32_t id; void *value; };
 struct cPropBag { cPropEntry *begin; cPropEntry *end; };
@@ -131,44 +125,6 @@ struct cIDom : public cIGZUnknown
 // a value holder (interface 0x9A4527CB)
 struct cIT3 : public cIGZUnknown { virtual void Take(void *p) = 0; };
 struct cIVal4 : public cIGZUnknown { virtual void s3() = 0; virtual void Use(cIGZUnknown *p) = 0; };
-struct cIVal : public cIGZUnknown
-{
-	virtual cIGZUnknown *Get() = 0;      // slot 3
-	virtual void s4() = 0;
-	virtual void Set(uint32_t v) = 0;    // slot 5
-	virtual void Set2(uint32_t v) = 0;   // slot 6
-};
-// an item (slot 5 gives a child, slot 9 a flag)
-struct cIItem : public cIGZUnknown
-{
-	virtual void s3() = 0;
-	virtual cIGZUnknown *Get4() = 0;
-	virtual cIGZUnknown *Child(uint32_t a) = 0;   // slot 5
-	virtual void s6() = 0;
-	virtual void s7() = 0;
-	virtual void s8() = 0;
-	virtual void Flag(uint32_t v) = 0;   // slot 9
-};
-// the (resource) service pointers
-struct cResPtr { void *p; cResPtr(); ~cResPtr(); };   // 0x004496C0, 0x004495C0
-struct cSvcPtr { void *p; cSvcPtr(); ~cSvcPtr(); };   // 0x004177C0, 0x004177F0
-// a bound object (slot 14 takes the key)
-struct cIResMan : public cIGZUnknown
-{
-	virtual void s3() = 0; virtual void s4() = 0; virtual void s5() = 0; virtual void s6() = 0;
-	virtual void s7() = 0; virtual void s8() = 0; virtual void s9() = 0; virtual void s10() = 0;
-	virtual void s11() = 0; virtual void s12() = 0; virtual void s13() = 0;
-	virtual bool Lookup(cKey3 *key) = 0;   // slot 14
-};
-struct cISvc : public cIGZUnknown
-{
-	virtual cIGZUnknown *Sub() = 0;   // slot 3
-};
-struct cSvcObj { virtual void v0(); };
-struct cISvc41 : FillB<cIGZUnknown, 0xA4 / 4 - 3> { virtual uint32_t Get41() = 0; virtual uint32_t Get42() = 0; };
-
-extern "C" int __cdecl sprintf(char *buffer, const char *format, ...);   // 0x009F06B2
-unsigned long __cdecl RZHexToULong(const char *hex);   // 0x0090FCEF
 
 struct cTargetList
 {
@@ -182,8 +138,6 @@ struct cTargetList
 	void pop_front();                          // 0x009D6185
 	void remove(cIGZUnknown *const &p);        // 0x009D74D9
 };
-
-struct cStrInit { void Construct(); };   // 0x00578390 (a cRZString default constructor)
 
 class cIFA0 : public cIGZUnknown
 {

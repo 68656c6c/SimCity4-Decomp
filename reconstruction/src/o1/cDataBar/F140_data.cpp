@@ -84,8 +84,6 @@ struct cVecD
 	void resize(uint32_t n);   // 0x009BBDF1
 };
 
-void __stdcall DestroyStrs(cRZString *first, cRZString *last);   // 0x004863F0
-
 struct cStrVec
 {
 	cRZString *start, *finish, *eos;

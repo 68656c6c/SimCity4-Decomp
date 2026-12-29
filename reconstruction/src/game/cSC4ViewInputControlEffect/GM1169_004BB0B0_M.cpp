@@ -1,112 +1,11 @@
 //@@block 004BB0B0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4ViewInputControlEffect_VT {        // vtable 00a902e0, 31 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetLua();   // +0x14
-    virtual int Initialize(int);   // +0x18
-    virtual int GetInstanceID();   // +0x1c
-    virtual int SetCursor(int);   // +0x20
-    virtual int SetCursor_9(int);   // +0x24
-    virtual int SetWindow(int);   // +0x28
-    virtual int OnMouseExit();   // +0x2c
-    virtual int OnMouseExit_12();   // +0x30
-    virtual int CanHandleOccupant(int);   // +0x34
-    virtual int OnKeyDown(int, int);   // +0x38
-    virtual int DoWinProcMessage(int, int);   // +0x3c
-    virtual int OnMouseDownL(int, int, int);   // +0x40
-    virtual int CreateMaterialVariant(int, int, int);   // +0x44
-    virtual int OnMouseUpL(int, int, int);   // +0x48
-    virtual int CreateMaterialVariant_19(int, int, int);   // +0x4c
-    virtual int OnMouseMove(int, int, int);   // +0x50
-    virtual int Pick(int, int, int, int);   // +0x54
-    virtual int OnMouseExit_22();   // +0x58
-    virtual int slot23();   // +0x5c
-    virtual int slot24();   // +0x60
-    virtual int AmCapturing();   // +0x64
-    virtual int slot26(int);   // +0x68
-    virtual int EndInput();   // +0x6c
-    virtual int PlayResultSound(int);   // +0x70
-    virtual int FinalRelease();   // +0x74
-    virtual int SetTerrainControlledEffectState();   // +0x78
-};
-struct cSC4ViewInputControlCityScroll_VT {        // vtable 00a90040, 30 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetLua();   // +0x14
-    virtual int Initialize(int);   // +0x18
-    virtual int GetInstanceID();   // +0x1c
-    virtual int SetCursor(int);   // +0x20
-    virtual int SetCursor_9(int);   // +0x24
-    virtual int SetWindow(int);   // +0x28
-    virtual int operator_new();   // +0x2c
-    virtual int operator_new_12();   // +0x30
-    virtual int CanHandleOccupant(int);   // +0x34
-    virtual int DoWinProcMessage(int, int);   // +0x38
-    virtual int DoWinProcMessage_15(int, int);   // +0x3c
-    virtual int CreateMaterialVariant(int, int, int);   // +0x40
-    virtual int CreateMaterialVariant_17(int, int, int);   // +0x44
-    virtual int CreateMaterialVariant_18(int, int, int);   // +0x48
-    virtual int OnMouseUpR(int, int, int);   // +0x4c
-    virtual int OnMouseMove(int, int, int);   // +0x50
-    virtual int Pick(int, int, int, int);   // +0x54
-    virtual int OnMouseExit();   // +0x58
-    virtual int slot23();   // +0x5c
-    virtual int slot24();   // +0x60
-    virtual int AmCapturing();   // +0x64
-    virtual int slot26(int);   // +0x68
-    virtual int EndInput();   // +0x6c
-    virtual int PlayResultSound(int);   // +0x70
-    virtual int FinalRelease();   // +0x74
-};
-struct cSC4ViewInputControl_VT {        // vtable 00aa6658, 30 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetLua();   // +0x14
-    virtual int Initialize(int);   // +0x18
-    virtual int GetInstanceID();   // +0x1c
-    virtual int SetCursor(int);   // +0x20
-    virtual int SetCursor_9(int);   // +0x24
-    virtual int SetWindow(int);   // +0x28
-    virtual int OnMouseExit();   // +0x2c
-    virtual int operator_new();   // +0x30
-    virtual int CanHandleOccupant(int);   // +0x34
-    virtual int DoWinProcMessage(int, int);   // +0x38
-    virtual int DoWinProcMessage_15(int, int);   // +0x3c
-    virtual int CreateMaterialVariant(int, int, int);   // +0x40
-    virtual int CreateMaterialVariant_17(int, int, int);   // +0x44
-    virtual int CreateMaterialVariant_18(int, int, int);   // +0x48
-    virtual int CreateMaterialVariant_19(int, int, int);   // +0x4c
-    virtual int CreateMaterialVariant_20(int, int, int);   // +0x50
-    virtual int Pick(int, int, int, int);   // +0x54
-    virtual int OnMouseExit_22();   // +0x58
-    virtual int slot23();   // +0x5c
-    virtual int slot24();   // +0x60
-    virtual int AmCapturing();   // +0x64
-    virtual int slot26(int);   // +0x68
-    virtual int EndInput();   // +0x6c
-    virtual int PlayResultSound(int);   // +0x70
-    virtual int FinalRelease();   // +0x74
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned char undefined;
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -339,90 +238,12 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_004b7e00(int arg1);
-undefined4 __fastcall FUN_004b84b0(int arg1);
-undefined4 __fastcall Shutdown_004B8550(int arg1);
-undefined4 * __fastcall FUN_004b8690(undefined4 *arg1);
-undefined4 __fastcall OnMouseDownL_004B8720(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4 __fastcall FUN_004b8790(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4 __fastcall OnKeyDown_004B8830(int *arg1, int _edx, int arg2);
-undefined1  FUN_004b8880(int *arg1);
-undefined4 __fastcall FUN_004b8980(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-/* WARNING: Removing unreachable block (ram,0x004b8a8e) */ undefined1 __fastcall FUN_004b8a00(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined1 __fastcall FUN_004b8d10(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_004b8ed0(int arg1);
-undefined4 __fastcall Shutdown_004B8F30(int *arg1);
-uint __fastcall OnMouseExit_004B9020(int arg1);
-void __fastcall FUN_004b9040(int arg1);
-undefined4 * __fastcall FUN_004b9070(undefined4 *arg1);
-undefined4 __fastcall OnMouseMove_004B9B70(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4 __fastcall FUN_004b9c50(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_004b9d90(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_004b9de0(int *arg1, int _edx, int arg2, int *arg3);
-undefined1  FUN_004b9e40(int *arg1);
-undefined4 __fastcall Shutdown_004B9EF0(int arg1);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined1 __fastcall FUN_004b9ff0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, int *arg4);
-void __fastcall FUN_004ba070(int arg1, int _edx, int *arg2);
-undefined1  FUN_004ba0d0(int arg1, undefined4 *arg2, char arg3);
-undefined1 __fastcall FUN_004ba510(int *arg1, int _edx, int arg2, int arg3, byte arg4);
-undefined4 * __fastcall FUN_004ba7d0(undefined4 *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_004ba940(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_004baab0(int arg1);
-undefined4 __fastcall FUN_004babe0(int arg1);
 undefined4 __fastcall Shutdown_004BAC30(int arg1);
-void __fastcall SetTerrainControlledEffectState_004BAF20(int arg1, int _edx, char arg2);
-undefined4 * __fastcall FUN_004baf60(undefined4 *arg1);
 void __fastcall FUN_004bb0b0(undefined4 *arg1);
-uint FUN_00441a60(...);
-uint FUN_0046bf70(...);
-uint FUN_0046c4b0(...);
-uint FUN_0046d310(...);
-uint FUN_004b93b0(...);
-uint FUN_004ba120(...);
-uint FUN_004ba1b0(...);
-uint UpdateCursorText_004BA8B0(...);
-uint FUN_005e55e0(...);
-uint FUN_005e5620(...);
-uint FUN_005ea080(...);
 void __fastcall FUN_005fafc0(undefined4 *p);
-uint FUN_005fafd0(...);
-uint FUN_005fb150(...);
-uint FUN_005fb190(...);
-uint Init_005FB1D0(...);
-uint FUN_005fb320(...);
-uint FUN_007dcd00(...);
-uint FUN_007f78e0(...);
-uint FUN_0088fedf(...);
-uint FUN_0088fefb(...);
-uint FUN_0088ff0a(...);
-uint FUN_00890181(...);
-uint FUN_00890198(...);
-uint FUN_0089058f(...);
-uint FUN_0090cf54(...);
 uint FUN_0090cf63(...);
-uint FUN_009eef04(...);
-extern undefined DAT_00b217fc;
-extern undefined DAT_00b21800;
-extern undefined DAT_00b21804;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43cf4;
-extern undefined DAT_00b43d04;
-extern undefined DAT_00b43d1c;
-extern undefined DAT_00b43dc4;
-extern undefined DAT_00b43dd0;
 extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00a86364;
-extern undefined PTR_FUN_00a900c4;
-extern undefined PTR_FUN_00a900d8;
-extern undefined PTR_FUN_00a901a0;
-extern undefined PTR_FUN_00a90224;
-extern undefined PTR_FUN_00a9023c;
-extern undefined PTR_FUN_00a90258;
-extern undefined PTR_FUN_00a90268;
 extern undefined PTR_FUN_00a902e0;
-extern undefined PTR_PTR_00a81174;
-extern uint iRam00000000;
 
 /* mac: cSC4ViewInputControlCityScroll::Shutdown (mac 00206428, vtable) */
 

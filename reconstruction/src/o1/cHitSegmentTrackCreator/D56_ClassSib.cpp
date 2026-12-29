@@ -35,19 +35,11 @@ public:
 struct cAlloc48 { cAlloc48() {} };
 struct cLB { cLB(const cAlloc48 &); ~cLB(); void Clear(); void PushBack(const unsigned &); void *head; };
 template <class T> struct cSP { T *p; cSP() : p(0) {} ~cSP() { if (p) p->Release(); } void Assign(T *); };
-struct cSPDB { cIGZUnknown *p; cSPDB() : p(0) {} ~cSPDB() { if (p) p->Release(); } cSPDB &operator=(cIGZUnknown *); };
-struct cResPtr48 { cResPtr48(); ~cResPtr48(); cIGZUnknown *p; };
-struct cSvcPtr48 { cSvcPtr48(); ~cSvcPtr48(); cIGZUnknown *p; };
 
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
-struct cISvc24 : Fill<24> { virtual bool Make(uint32_t, uint32_t, uint32_t, uint32_t iid, cIGZUnknown **out) = 0; };   // +0x60
-class cIGZCOMx : public Fill<3> { public: virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out) = 0; };
-cIGZCOMx *GZCOMx();   // 0x0090DDF1
-struct cIObjB : cIGZUnknown { virtual bool Set(cIGZUnknown *, int) = 0; };
-struct cIObjC : cIGZUnknown { virtual bool Set(uint32_t, uint32_t, uint32_t) = 0; };
 struct cMsgB { uint32_t id; uint32_t value; uint32_t a; void *p; cMsgB(uint32_t i, uint32_t v, uint32_t x, void *q) : id(i), value(v), a(x), p(q) {} };
 struct cIFindA : cIGZUnknown { virtual bool Find(cMsgB *m, uint32_t iid, void **out, uint32_t, uint32_t) = 0; };
 struct cIFinal : cIGZUnknown { virtual void S3() = 0; virtual void S4() = 0; virtual void S5() = 0; virtual void S6() = 0; virtual void S7(cIGZUnknown *) = 0; virtual void S8() = 0; virtual void S9() = 0; virtual void S10() = 0; virtual void S11() = 0; virtual void S12() = 0; };
@@ -61,30 +53,6 @@ public:
 	T *operator->() const { return srv; }
 	T *srv;
 };
-
-class cClass2B2E : public cIPrim5, public cIFace1, public cIFace2
-{
-public:
-	cClass2B2E();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Slot3(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-	virtual bool Slot3(uint32_t, uint32_t, uint32_t, uint32_t);
-	virtual bool Slot3(cIGZUnknown *);
-	virtual ~cClass2B2E();
-protected:
-	int32_t refCount;
-	cLB list;
-	cSP<cIGZUnknown> resman;
-	cSPDB dbseg;
-	cSP<cIGZUnknown> svc;
-};
-
-
-
-
-
 
 // the sibling class: shares QueryInterface/Release/slot 3 of the second interface
 // with the class above (identical code folded by the linker; declared only)

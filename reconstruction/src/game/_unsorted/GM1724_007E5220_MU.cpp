@@ -75,8 +75,6 @@ protected:
 	uint32_t refCount;
 };
 #include <new>
-void RZSTLFree_007E5220(void *);
-void *RZSTLAlloc_007E5220(uint32_t);
 struct G1724P_007E5220_007E5220 { unsigned int first; cRZString second; __forceinline G1724P_007E5220_007E5220(const G1724P_007E5220_007E5220 &o) : first(o.first), second(o.second) {} };
 struct G1724_007E5220_007E5220 : std::vector<G1724P_007E5220_007E5220> {
 	void Ovf_007E5220(G1724P_007E5220_007E5220 *pos, const G1724P_007E5220_007E5220 &x, const std::__false_type &, unsigned n, bool atend); // 0x007E52A0

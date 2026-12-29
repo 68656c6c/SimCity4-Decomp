@@ -8,7 +8,6 @@ typedef std::basic_string<u16, std::char_traits<u16>, std::allocator<u16> > tWSt
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
-class cIGZUnknownL { public: virtual bool QueryInterface(unsigned, void **) = 0; virtual unsigned AddRef() = 0; virtual unsigned Release() = 0; };
 class cIGZService0054B7D5 : public Fill<0x1c / 4> { public: virtual unsigned Get1C() = 0; };
 template <class T, unsigned iid, unsigned srvid>
 class cRZSysServPtrGame

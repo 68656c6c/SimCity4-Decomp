@@ -27,12 +27,7 @@ struct InputStream {
 	unsigned char f238;
 };
 void tsi_Assert(tsiMemObject *t, int err);
-void *tsi_AllocMem(tsiMemObject *t, size_t size);
 int PRIVATE_Refill(InputStream *in);
-long ReadInt32(InputStream *in);
-short ReadInt16(InputStream *in);
-long Tell_InputStream(InputStream *in);
-void Seek_InputStream(InputStream *in, long offset);
 
 __forceinline int RUB(InputStream *in)
 {

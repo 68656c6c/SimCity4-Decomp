@@ -15,7 +15,6 @@ struct Item {
 };
 struct Rng { int r; unsigned Uniform(unsigned n); };
 struct IVec { Item** b; Item** e; Item** cap; };
-struct Pr { int a, b; };
 struct Tri { int a, b, c; };
 struct Entry {
     int f0;

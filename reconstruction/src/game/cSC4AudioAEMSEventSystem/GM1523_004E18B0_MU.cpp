@@ -49,7 +49,6 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10_004E18B0;
 undefined4 __fastcall FUN_004e1790(int arg1, int _edx, int arg2);
 void __fastcall FUN_004e1840_004E18B0(int arg1);
-void __fastcall UnloadSoundBank_004E18B0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_004e1920_004E18B0(...);
 int FUN_004e1bb0_004E18B0(...);
 int FUN_004e1c20_004E18B0(...);
@@ -127,24 +126,36 @@ extern undefined PTR_PTR_00a931d4_004E18B0;
 //@@block 004E18B0
 bool FUN_005fd480_h_004E18B0(void *, unsigned int, unsigned int *);
 struct A4e1_004E18B0 { virtual void a0_004E18B0(); };
-struct B4e1_004E18B0 { virtual bool Load(void *, unsigned int); };
-struct AE4e1_004E18B0 : A4e1_004E18B0, B4e1_004E18B0 {
-    char pad_0xad[0x20];
-    std::vector<unsigned long> v;
+struct B4e1_004E18B0
+{
+    virtual int vfn_0x00();
+    virtual int vfn_0x04();
+    virtual int vfn_0x08();
+    virtual bool LoadSoundBank(void *, unsigned int);
+    virtual bool UnloadSoundBank(void *, unsigned int);
+};
+
+class cSC4AudioAEMSEventSystem_004E18B0 : public A4e1_004E18B0, public B4e1_004E18B0
+{
+public:
+    virtual bool UnloadSoundBank(void *p, unsigned int k);
     void FUN_004e1320();
     bool FUN_004e1790(unsigned int id);
-    virtual bool Load(void *p, unsigned int k);
+
+    char unknown_0x08[0x20];
+    std::vector<unsigned long> v;
 };
+
 #pragma code_seg(".text$004E18B0")
-bool __fastcall UnloadSoundBank_004E18B0(char *self, int _edx, void *p, unsigned int k)
+bool cSC4AudioAEMSEventSystem_004E18B0::UnloadSoundBank(void *p, unsigned int k)
 {
     unsigned int id = 0xebf44df7;
     FUN_005fd480_h_004E18B0(p, k, &id);
-    AE4e1_004E18B0 *t = (AE4e1_004E18B0 *)(self - 4);
-    t->FUN_004e1320();
-    for (unsigned int i = 0; i < t->v.size(); i++)
-        t->v[i] = 0;
-    return t->FUN_004e1790(id);
+    cSC4AudioAEMSEventSystem_004E18B0 *self = this;
+    self->FUN_004e1320();
+    for (unsigned int i = 0; i < self->v.size(); i++)
+        self->v[i] = 0;
+    return self->FUN_004e1790(id);
 }
 #pragma code_seg()
 

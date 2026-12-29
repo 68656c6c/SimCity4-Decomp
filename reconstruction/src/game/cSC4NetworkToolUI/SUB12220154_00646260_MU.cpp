@@ -1,6 +1,7 @@
 //@@block 00646260
 #include <vector>
 #include <string>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 
 template <class T> struct cRZAutoRefCount {
@@ -31,11 +32,6 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	uint32_t refCount;
-};
-struct cRZRect {
-	int left, top, right, bottom;
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
 };
 struct cGZColor_00646260 {
 	unsigned char blue, green, red, alpha;

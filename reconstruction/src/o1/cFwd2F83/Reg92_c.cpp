@@ -12,8 +12,6 @@ struct RefBF83 { void *p; void Assign(void *q); };   // 0x0094909A
 struct HolderF83 { HolderF83(); ~HolderF83(); void *val; };   // 0x00562DA0, 0x00562DD0
 
 struct sNodeF83 { unsigned color; sNodeF83 *parent, *left, *right; unsigned key; void *value; };
-sNodeF83 *__cdecl TreeNextF83(sNodeF83 *n);   // 0x0040D4C0
-sNodeF83 *__cdecl TreePrevF83(sNodeF83 *n);   // 0x0040D500
 
 struct IFw5 : FillF83<5> { virtual int m(unsigned a, unsigned b, unsigned c) = 0; };
 struct IFw8 : FillF83<8> { virtual int m(unsigned a, unsigned b, unsigned c) = 0; };

@@ -1,7 +1,6 @@
 #include "sc4_mmx.h"
 struct Surf_00862700_00862700 { int p; int pitch; unsigned w, h; int e, f; };
 struct Fl_00862700_00862700 { unsigned u0, v0, du, dv; int e; unsigned col, key; };
-unsigned BlendPixel8888_00862700(unsigned d, unsigned s, unsigned a);
 // 8888 component struct: the alpha-only destination unpacks the coloured texel and stores its a
 struct ARGB8888_00862700_00862700 { unsigned a, r, g, b; };
 __forceinline void Unpack8888_00862700_00862700(ARGB8888_00862700_00862700 &p, unsigned c) { p.a = c >> 24; p.r = (c >> 16) & 0xff; p.g = (c >> 8) & 0xff; p.b = c & 0xff; }

@@ -106,12 +106,6 @@ template <int N> struct Idx_0094B210 {};
 template <class B, int N> struct FillB_0094B210 : FillB_0094B210<B, N - 1> { virtual void f(Idx_0094B210<N>) = 0; };
 template <class B> struct FillB_0094B210<B, 0> : B {};
 
-struct cICOMLib_0094B210 : public cIGZUnknown
-{
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out);
-};
-cICOMLib_0094B210 *GZCOM();   // 0x0090DDF1
-
 struct cKey3_0094B210 { uint32_t a; uint32_t b; uint32_t c; cKey3_0094B210() {} cKey3_0094B210(const cKey3_0094B210 &k) : a(k.a), b(k.b), c(k.c) {} };
 struct cPropEntry_0094B210 { uint32_t id; void *value; };
 struct cPropBag_0094B210 { cPropEntry_0094B210 *begin; cPropEntry_0094B210 *end; };
@@ -128,9 +122,6 @@ struct cIDom_0094B210 : public cIGZUnknown
 	virtual void Do8_0094B210(uint32_t a) = 0;
 	virtual void SetName_0094B210(const cRZString &name, uint32_t index) = 0;   // slot 9
 };
-// a value holder (interface 0x9A4527CB)
-struct cIT3_0094B210 : public cIGZUnknown { virtual void Take_0094B210(void *p) = 0; };
-struct cIVal4_0094B210 : public cIGZUnknown { virtual void s3_0094B210() = 0; virtual void Use(cIGZUnknown *p) = 0; };
 struct cIGZLegacyControl_0094B210 : public cIGZUnknown
 {
 	virtual cIGZUnknown *Get() = 0;      // slot 3

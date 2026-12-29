@@ -1,8 +1,6 @@
 //@@block 004B3EB0
 typedef unsigned int uint;
-extern char PTR_PTR_00a8298c, PTR_PTR_00a81174, PTR_PTR_00a80784, PTR_FUN_00a8fed8, PTR_FUN_00a8fec8, PTR_FUN_00a8feb8, PTR_FUN_00a8fea0;
 struct M { int pad; int a, b, c, d; void F(int); };
-struct N { void G(int); };
 #define A(x) ((uint)&x)
 #define MI(o) { M *m = (M *)(p + (o)); m->a = 0; m->b = 0; m->c = 0; m->d = 0; m->F(100); }
 struct __declspec(novtable) G4B_I0 { virtual void i0(); };

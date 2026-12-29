@@ -103,13 +103,6 @@ protected:
 class cIGZIStream;
 class cIGZOStream;
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();
-
 class cIGZOStream : public cIGZUnknown
 {
 public:
@@ -177,115 +170,8 @@ public:
 	virtual bool Clone(cISC4AdviceSubject **out) = 0;   // +0x34
 };
 
-// the Lua wrapper returned by the advisor system (only the slots used here)
-class cISCLua : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual int32_t S06() = 0;
-	virtual void S07(int32_t top) = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11(int32_t n) = 0; virtual void S12() = 0; virtual void S13() = 0; virtual bool S14(int32_t index) = 0;
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual bool S18(int32_t index) = 0;
-	virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual double S23(int32_t index) = 0; virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0;
-	virtual void S27() = 0; virtual void S28() = 0; virtual bool S29(int32_t index) = 0; virtual void S30() = 0;
-	virtual void S31() = 0; virtual void S32() = 0; virtual void S33() = 0; virtual void S34() = 0;
-	virtual void S35() = 0; virtual void S36() = 0; virtual void S37() = 0; virtual void S38() = 0;
-	virtual void S39() = 0; virtual void S40() = 0; virtual void S41() = 0; virtual void S42() = 0;
-	virtual void S43(int32_t ref) = 0; virtual void S44() = 0; virtual void S45() = 0; virtual void S46() = 0;
-	virtual void S47() = 0; virtual void S48() = 0; virtual void S49() = 0; virtual void S50() = 0;
-	virtual int32_t S51(int32_t nargs, int32_t nresults) = 0; virtual void S52() = 0; virtual void S53() = 0; virtual void S54() = 0;
-	virtual void S55(const char *text, uint32_t length, const char *name) = 0; virtual void S56() = 0; virtual void S57() = 0; virtual void S58() = 0;
-	virtual void S59() = 0; virtual void S60() = 0; virtual void S61() = 0; virtual void S62(int32_t id) = 0;
-	virtual void S63() = 0; virtual void S64() = 0; virtual void S65() = 0; virtual void S66() = 0;
-	virtual void S67() = 0; virtual void S68() = 0; virtual void S69() = 0; virtual void S70() = 0;
-	virtual bool S71(int32_t index) = 0; virtual void S72() = 0; virtual void S73() = 0; virtual void S74() = 0;
-	virtual void S75() = 0; virtual void S76() = 0; virtual void S77() = 0; virtual void S78() = 0;
-	virtual void S79() = 0; virtual void S80() = 0; virtual void S81() = 0; virtual void S82() = 0;
-	virtual void S83() = 0; virtual void S84() = 0; virtual void S85() = 0; virtual void S86() = 0;
-	virtual void S87() = 0; virtual void S88() = 0; virtual void S89() = 0; virtual void S90() = 0;
-	virtual void S91() = 0; virtual void S92() = 0; virtual void S93() = 0; virtual void S94() = 0;
-	virtual void S95() = 0; virtual void S96() = 0; virtual void S97() = 0; virtual void S98() = 0;
-	virtual void S99() = 0; virtual void S100() = 0; virtual void S101() = 0; virtual void S102() = 0;
-	virtual void S103() = 0; virtual void S104() = 0; virtual void S105() = 0; virtual void S106() = 0;
-	virtual void S107() = 0; virtual void S108() = 0; virtual void S109() = 0; virtual void S110() = 0;
-	virtual void S111() = 0; virtual void S112() = 0; virtual void S113() = 0; virtual void S114() = 0;
-	virtual void S115() = 0; virtual void S116() = 0; virtual void S117() = 0; virtual void S118() = 0;
-	virtual void S119() = 0; virtual void S120() = 0; virtual void S121() = 0; virtual void S122() = 0;
-	virtual void S123() = 0; virtual void S124() = 0; virtual void S125() = 0; virtual void S126() = 0;
-	virtual void S127() = 0; virtual void S128() = 0; virtual void S129() = 0; virtual void S130() = 0;
-	virtual void S131() = 0; virtual void S132() = 0; virtual void S133() = 0; virtual void S134() = 0;
-	virtual void S135() = 0; virtual void S136() = 0; virtual void S137() = 0; virtual void S138() = 0;
-	virtual void S139() = 0; virtual void S140() = 0; virtual void S141() = 0; virtual void S142() = 0;
-	virtual void S143() = 0; virtual void S144() = 0; virtual void S145() = 0; virtual void S146() = 0;
-	virtual void S147() = 0; virtual void S148() = 0; virtual void S149() = 0; virtual void S150() = 0;
-};
-
 class cISC4Advice;
-extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);   // 0x0090F574
 
-// the advisor system singleton (cISC4AdvisorSystem, global at 0x00B207C0)
-class cSC4AdvisorSystemI : public cIGZUnknown
-{
-public:
-	virtual bool S03() = 0; virtual bool S04() = 0; virtual bool S05() = 0; virtual bool S06() = 0;
-	virtual bool S07() = 0; virtual bool S08() = 0; virtual bool S09() = 0;
-	virtual cISCLua *GetScriptingContext() = 0;             // +0x28
-	virtual bool DoLink(const cIGZString &s) = 0;           // +0x2C
-	virtual bool S12() = 0; virtual bool S13() = 0; virtual bool S14() = 0; virtual bool S15() = 0;
-	virtual bool S16() = 0; virtual bool S17() = 0;
-	virtual bool PushContextAdvice(cISC4Advice *a) = 0;     // +0x48
-	virtual cISC4Advice *PopContextAdvice() = 0;            // +0x4C
-};
-
-// effects manager singleton (global at 0x00B43DC4), only the used slots
-class cSC4EffectsMgrI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
-	virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0;
-	virtual void S27() = 0; virtual void S28() = 0; virtual void S29() = 0; virtual void S30() = 0;
-	virtual void S31() = 0; virtual void S32() = 0; virtual void S33() = 0; virtual void S34() = 0;
-	virtual void S35() = 0; virtual void S36() = 0; virtual void S37() = 0; virtual void S38() = 0;
-	virtual void S39() = 0; virtual void S40() = 0; virtual void S41() = 0; virtual void S42() = 0;
-	virtual void S43() = 0; virtual void S44() = 0; virtual void S45() = 0; virtual void S46() = 0;
-	virtual void S47(int32_t id) = 0; virtual void S48(int32_t id) = 0; virtual void S49() = 0; virtual void S50() = 0;
-	virtual void S51() = 0; virtual void S52() = 0; virtual void S53() = 0; virtual void S54() = 0;
-	virtual void S55() = 0; virtual void S56() = 0; virtual void S57() = 0; virtual void S58() = 0;
-	virtual void S59() = 0; virtual void S60() = 0; virtual void S61() = 0; virtual void S62() = 0;
-	virtual void S63() = 0; virtual void S64() = 0; virtual void S65() = 0; virtual void S66() = 0;
-	virtual void S67() = 0; virtual void S68() = 0; virtual void S69() = 0; virtual void S70() = 0;
-	virtual void S71() = 0; virtual void S72() = 0; virtual void S73() = 0; virtual void S74() = 0;
-	virtual void S75() = 0; virtual void S76() = 0; virtual void S77() = 0; virtual void S78() = 0;
-	virtual void S79() = 0; virtual void S80() = 0; virtual void S81() = 0; virtual void S82() = 0;
-	virtual void S83() = 0; virtual void S84() = 0; virtual void S85() = 0; virtual void S86() = 0;
-	virtual void S87() = 0; virtual void S88() = 0; virtual void S89() = 0; virtual void S90() = 0;
-	virtual void S91() = 0; virtual void S92() = 0; virtual void S93() = 0; virtual void S94() = 0;
-	virtual void S95() = 0; virtual void S96() = 0; virtual void S97() = 0; virtual void S98() = 0;
-	virtual void S99() = 0; virtual void S100() = 0; virtual void S101() = 0; virtual void S102() = 0;
-	virtual void S103() = 0; virtual void S104() = 0; virtual void S105() = 0; virtual void S106() = 0;
-	virtual void S107() = 0; virtual void S108() = 0; virtual void S109() = 0; virtual void S110() = 0;
-	virtual void S111() = 0; virtual void S112() = 0; virtual void S113() = 0; virtual void S114() = 0;
-	virtual void S115() = 0; virtual void S116() = 0; virtual void S117() = 0; virtual void S118() = 0;
-	virtual void S119() = 0; virtual void S120() = 0; virtual void S121() = 0; virtual void S122() = 0;
-	virtual void S123() = 0; virtual void S124() = 0; virtual void S125() = 0; virtual void S126() = 0;
-	virtual void S127() = 0; virtual void S128() = 0; virtual void S129() = 0; virtual void S130() = 0;
-	virtual void S131() = 0; virtual void S132() = 0; virtual void S133() = 0; virtual void S134() = 0;
-	virtual void S135() = 0; virtual void S136() = 0; virtual void S137() = 0; virtual void S138() = 0;
-	virtual void S139() = 0; virtual void S140() = 0; virtual void S141() = 0; virtual void S142() = 0;
-	virtual void S143() = 0; virtual void S144() = 0; virtual void S145() = 0; virtual void S146() = 0;
-	virtual void S147() = 0; virtual void S148() = 0; virtual void S149() = 0; virtual void S150() = 0;
-};
-
-extern cSC4AdvisorSystemI *gAdvisorSystem;   // 0x00B207C0
-extern cSC4EffectsMgrI *gEffectsMgr;         // 0x00B43DC4
-extern int gAdviceCounter;
-void __cdecl WriteSubject(cIGZOStream *out, cISC4AdviceSubject *subject);        // 0x005D99A0
-void __cdecl ReadSubject(cIGZIStream *in, uint32_t iid, void *outPtr, int flags); // 0x005D9730
-                   // 0x00B207C4
 
 // text reference: a cRZString plus a three-word key (class derived from cRZString,
 // vtable 0x00A812F8; constructor at 0x00417A30)
@@ -303,9 +189,6 @@ public:
 	void GetKey(sTextKey *key) const;   // 0x00602F70
 	int32_t keyA, keyB, keyC;
 };
-
-extern const char *gTitleKey;    // 0x00B07C68
-extern const char *gMessageKey;  // 0x00B07C64
 
 // interface cISC4Advice (0x8A09F5F5), method order as in the vtable at 0x00A808B8
 class cISC4Advice : public cIGZUnknown

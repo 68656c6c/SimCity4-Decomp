@@ -133,25 +133,7 @@ public:
 bool __cdecl RZIsValidDirectory(const cRZString &path);   // 0x0091B6CA
 
 class cGZFileSystem;
-bool __cdecl RZMakeFullPath(cRZString *out, const cRZString *path, const char *base);   // 0x00919738
 
-class cRZIniFile
-{
-public:
-	cRZIniFile(const cRZString &path);   // 0x0091CEE3
-	virtual ~cRZIniFile();               // 0x0091CDE3
-	virtual const cIGZString &GetPath() const;
-	virtual void SetPath(const cRZString &path);
-	virtual void *GetFile() const;
-	virtual bool SetFile(void *file);
-	virtual bool Close();
-	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
-private:
-	char data[0x3c - 4];
-};
-void RZGetAppPath(char *buf, uint32_t size);   // 0x00912513
-void RZSplitFileName(const char *path, char *drive, char *dir, char *name, char *ext);   // 0x00917BCB
-bool RZIsPathSeparator(char c);   // 0x005F8FE0
 extern const char *gDefaultPlugName;   // 0x00B13430
 
 

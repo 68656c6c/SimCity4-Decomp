@@ -23,26 +23,6 @@ struct sRefPair191
 	sRefI191 b;
 };
 
-struct sBuf191
-{
-	char *ptr;
-	int cnt;
-};
-struct sStream191
-{
-	virtual void vfn_0x0();
-	virtual void vfn_0x4();
-	virtual void vfn_0x8();
-	virtual void vfn_0xc();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual int Underflow();
-	sBuf191 *buf;
-	int Peek();
-};
-
 struct sIos191
 {
 	int pad[2];
@@ -63,13 +43,6 @@ struct sLoc191
 	char pad[0x20];
 	_STL::locale loc;
 	_STL::locale GetLoc() const;
-};
-
-struct sInfo191
-{
-	void *target;
-	void *msg;
-	~sInfo191();   // 0x00473180
 };
 
 #pragma code_seg(".text$0092B418")

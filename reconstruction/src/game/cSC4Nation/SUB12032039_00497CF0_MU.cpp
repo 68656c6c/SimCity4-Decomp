@@ -33,7 +33,6 @@ struct Dir_00497CF0_00497CF0 {
     Entry_00497CF0_00497CF0* GetNthEntry(unsigned);
     char d[0x34];
 };
-Region_00497CF0_00497CF0* __cdecl NewRegion_00497CF0_00497CF0();
 extern char g_path_00497CF0_00497CF0;
 void* __cdecl Alloc_00497CF0_00497CF0(unsigned);
 struct cSC4Nation_00497CF0 {
@@ -41,7 +40,6 @@ struct cSC4Nation_00497CF0 {
     std::vector<ARef_00497CF0_00497CF0<Region_00497CF0_00497CF0> > regions;
     bool LoadRegions();
 };
-struct RegionObj_00497CF0_00497CF0;
 #pragma code_seg(".text$00497CF0")
 bool cSC4Nation_00497CF0::LoadRegions()
 {

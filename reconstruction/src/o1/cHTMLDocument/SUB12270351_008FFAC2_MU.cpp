@@ -54,7 +54,6 @@ public:
 	virtual void vfn_0x84_008FFAC2() = 0;
 	virtual uint32_t ConvertRGBValueToNative(uint32_t red, uint32_t green, uint32_t blue) = 0;   // +0x88
 };
-cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
 class cIHTMLDocument_008FFAC2 : public cIGZUnknown
 {

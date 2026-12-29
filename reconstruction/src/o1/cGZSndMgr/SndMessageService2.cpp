@@ -132,15 +132,6 @@ template <class T> struct cRefHand
 	T *p;
 };
 
-cISndSvc *GetSndSvc();   // 0x00913C9E
-
-struct cResPtr
-{
-	cResPtr();    // 0x004496C0
-	~cResPtr();   // 0x004495C0
-	cISndTarget *p;
-};
-
 class cIDisp
 {
 public:
@@ -291,26 +282,6 @@ public:
 	virtual bool Call(uint32_t a, uint32_t b) = 0;
 };
 
-class cIColorSrc : public cIGZUnknown
-{
-public:
-	virtual void U3() = 0;
-	virtual void U4() = 0;
-	virtual uint32_t GetColor() = 0;
-};
-
-uint32_t ConvertColor(uint32_t value, bool flag);   // 0x00932F76
-
-class cITickEntry : public cIGZUnknown
-{
-public:
-	virtual void U3() = 0;
-	virtual void U4() = 0;
-	virtual void U5() = 0;
-	virtual void U6() = 0;
-	virtual bool Poll() = 0;   // +0x1C
-};
-
 struct TNode
 {
 	void *p0;
@@ -444,13 +415,6 @@ public:
 struct cListAPush
 {
 	void PushBack(const cRefA<cIGZUnknown> &v);   // 0x009690F4 (the original has its own copy of push_back)
-};
-
-class cISndObjX : public cIGZUnknown
-{
-public:
-	virtual void X3(); virtual void X4(); virtual void X5();
-	virtual bool X6(uint32_t a, uint32_t b, uint32_t c);   // +0x18
 };
 
 #pragma code_seg(".text$00969335")

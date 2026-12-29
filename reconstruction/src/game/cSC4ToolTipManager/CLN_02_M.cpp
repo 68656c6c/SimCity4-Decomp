@@ -1,36 +1,6 @@
-typedef unsigned int uint32_t;
-
-struct gm12PD_007E6030 { char p_007E6030[0x204]; unsigned rc_007E6030; unsigned AddRef_007E6030(); };
-
-
-
-
-struct gm12OG_007E6030 { int p0_007E6030, p1_007E6030, p2_007E6030; gm12OG_007E6030 *parent_007E6030; int p4_007E6030; int id_007E6030; int GetClassID_007E6030(); };
-
-
-
-
-struct gm12S4_007E6030 { void Ex_007E6030(int); };
-struct gm12SD_007E6030 { int p0_007E6030; gm12S4_007E6030 sub_007E6030; int Fn_007E6030(int a_007E6030); };
-
-
 struct gm12AP_007E6030 { virtual bool QueryInterface_007E6030(unsigned, void **); virtual unsigned AddRef_007E6030(); };
 #pragma code_seg(".text$007E6030")
 bool gm12AP_007E6030::QueryInterface_007E6030(unsigned riid_007E6030, void **ppv_007E6030) { switch (riid_007E6030) { case 1: case 0x22c010cd: *ppv_007E6030 = this; AddRef_007E6030(); return true; } return false; }
-
-
-struct gm12PD_008016D0_007E6030 { char p_008016D0[0x204]; unsigned rc_008016D0; unsigned AddRef_008016D0(); };
-
-
-
-
-struct gm12OG_008016D0_007E6030 { int p0_008016D0, p1_008016D0, p2_008016D0; gm12OG_008016D0_007E6030 *parent_008016D0; int p4_008016D0; int id_008016D0; int GetClassID_008016D0(); };
-
-
-
-
-struct gm12S4_008016D0_007E6030 { void Ex_008016D0(int); };
-struct gm12SD_008016D0_007E6030 { int p0_008016D0; gm12S4_008016D0_007E6030 sub_008016D0; int Fn_008016D0(int a_008016D0); };
 
 
 struct gm12AP_008016D0_007E6030 { virtual bool QueryInterface_008016D0(unsigned, void **); virtual unsigned AddRef_008016D0(); };
@@ -38,56 +8,14 @@ struct gm12AP_008016D0_007E6030 { virtual bool QueryInterface_008016D0(unsigned,
 bool gm12AP_008016D0_007E6030::QueryInterface_008016D0(unsigned riid_008016D0, void **ppv_008016D0) { switch (riid_008016D0) { case 1: case 0x26a68448: *ppv_008016D0 = this; AddRef_008016D0(); return true; } return false; }
 
 
-struct gm12PD_00811570_007E6030 { char p_00811570[0x204]; unsigned rc_00811570; unsigned AddRef_00811570(); };
-
-
-
-
-struct gm12OG_00811570_007E6030 { int p0_00811570, p1_00811570, p2_00811570; gm12OG_00811570_007E6030 *parent_00811570; int p4_00811570; int id_00811570; int GetClassID_00811570(); };
-
-
-
-
-struct gm12S4_00811570_007E6030 { void Ex_00811570(int); };
-struct gm12SD_00811570_007E6030 { int p0_00811570; gm12S4_00811570_007E6030 sub_00811570; int Fn_00811570(int a_00811570); };
-
-
 struct gm12AP_00811570_007E6030 { virtual bool QueryInterface_00811570(unsigned, void **); virtual unsigned AddRef_00811570(); };
 #pragma code_seg(".text$00811570")
 bool gm12AP_00811570_007E6030::QueryInterface_00811570(unsigned riid_00811570, void **ppv_00811570) { switch (riid_00811570) { case 1: case 0x3afd825f: *ppv_00811570 = this; AddRef_00811570(); return true; } return false; }
 
 
-struct gm12PD_0082BE90_007E6030 { char p_0082BE90[0x204]; unsigned rc_0082BE90; unsigned AddRef_0082BE90(); };
-
-
-
-
-struct gm12OG_0082BE90_007E6030 { int p0_0082BE90, p1_0082BE90, p2_0082BE90; gm12OG_0082BE90_007E6030 *parent_0082BE90; int p4_0082BE90; int id_0082BE90; int GetClassID_0082BE90(); };
-
-
-
-
-struct gm12S4_0082BE90_007E6030 { void Ex_0082BE90(int); };
-struct gm12SD_0082BE90_007E6030 { int p0_0082BE90; gm12S4_0082BE90_007E6030 sub_0082BE90; int Fn_0082BE90(int a_0082BE90); };
-
-
 struct gm12AP_0082BE90_007E6030 { virtual bool QueryInterface_0082BE90(unsigned, void **); virtual unsigned AddRef_0082BE90(); };
 #pragma code_seg(".text$0082BE90")
 bool gm12AP_0082BE90_007E6030::QueryInterface_0082BE90(unsigned riid_0082BE90, void **ppv_0082BE90) { switch (riid_0082BE90) { case 1: case 0x2ae63219: *ppv_0082BE90 = this; AddRef_0082BE90(); return true; } return false; }
-
-
-struct gm12PD_0082FD60_007E6030 { char p_0082FD60[0x204]; unsigned rc_0082FD60; unsigned AddRef_0082FD60(); };
-
-
-
-
-struct gm12OG_0082FD60_007E6030 { int p0_0082FD60, p1_0082FD60, p2_0082FD60; gm12OG_0082FD60_007E6030 *parent_0082FD60; int p4_0082FD60; int id_0082FD60; int GetClassID_0082FD60(); };
-
-
-
-
-struct gm12S4_0082FD60_007E6030 { void Ex_0082FD60(int); };
-struct gm12SD_0082FD60_007E6030 { int p0_0082FD60; gm12S4_0082FD60_007E6030 sub_0082FD60; int Fn_0082FD60(int a_0082FD60); };
 
 
 struct gm12AP_0082FD60_007E6030 { virtual bool QueryInterface_0082FD60(unsigned, void **); virtual unsigned AddRef_0082FD60(); };

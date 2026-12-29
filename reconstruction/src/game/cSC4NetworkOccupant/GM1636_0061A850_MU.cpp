@@ -1,169 +1,10 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4NetworkOccupant_00aa7f78_VT_0061A850 {        // vtable 00aa7f78, 25 slots (OpenSC4 ABI tables)
-    virtual int slot0_0061A850(int, int);   // +0x0
-    virtual int slot1_0061A850();   // +0x4
-    virtual int slot2_0061A850();   // +0x8
-    virtual int HasProperty_0061A850(int);   // +0xc
-    virtual int GetPropertyList_0061A850(int);   // +0x10
-    virtual int GetProperty_0061A850(int, int, int);   // +0x14
-    virtual int GetProperty_6_0061A850(int, int, int);   // +0x18
-    virtual int GetProperty_7_0061A850(int, int);   // +0x1c
-    virtual int GetProperty_8_0061A850(int, int);   // +0x20
-    virtual int GetProperty_9_0061A850(int);   // +0x24
-    virtual int AddProperty_0061A850(int, int, int, int);   // +0x28
-    virtual int AddProperty_11_0061A850(int, int, int);   // +0x2c
-    virtual int AddProperty_12_0061A850(int, int, int);   // +0x30
-    virtual int AddProperty_13_0061A850(int, int, int);   // +0x34
-    virtual int AddProperty_14_0061A850(int, int, int);   // +0x38
-    virtual int AddProperty_15_0061A850(int, int);   // +0x3c
-    virtual int CopyAddProperty_0061A850(int, int);   // +0x40
-    virtual int RemoveProperty_0061A850(int, int);   // +0x44
-    virtual int RemoveAllProperties_0061A850(int);   // +0x48
-    virtual int EnumProperties_0061A850(int, int, int);   // +0x4c
-    virtual int EnumProperties_20_0061A850(int, int);   // +0x50
-    virtual int CompactProperties_0061A850();   // +0x54
-    virtual int slot22_0061A850(int);   // +0x58
-    virtual int slot23_0061A850(int);   // +0x5c
-    virtual int slot24_0061A850(int);   // +0x60
-};
-struct cSC4NetworkOccupant_00aa7fdc_VT_0061A850 {        // vtable 00aa7fdc, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_0061A850(int, int);   // +0x0
-    virtual int slot1_0061A850();   // +0x4
-    virtual int slot2_0061A850();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4NetworkOccupant_00aa7ff8_VT_0061A850 {        // vtable 00aa7ff8, 34 slots (OpenSC4 ABI tables)
-    virtual int slot0_0061A850(int, int);   // +0x0
-    virtual int slot1_0061A850();   // +0x4
-    virtual int slot2_0061A850();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int slot4_0061A850();   // +0x10
-    virtual int IsInitialized();   // +0x14
-    virtual int AsIGZPersistDBSegment_0061A850();   // +0x18
-    virtual int GetTractCountZ_0061A850();   // +0x1c
-    virtual int GetPosition_0061A850();   // +0x20
-    virtual int DebugDumpEdgeTypes_0061A850(int);   // +0x24
-    virtual int GetBoundingBox_0061A850(int, int);   // +0x28
-    virtual int GetBoundingCityCells_0061A850(int);   // +0x2c
-    virtual int SetRemovalFlags_0061A850(int);   // +0x30
-    virtual int UnsetRemovalFlags_0061A850(int);   // +0x34
-    virtual int CanRemove_0061A850(int);   // +0x38
-    virtual int slot15_0061A850(int, int);   // +0x3c
-    virtual int GetHighlight_0061A850();   // +0x40
-    virtual int SetHighlight_0061A850(int, int);   // +0x44
-    virtual int SetVisibility_0061A850(int, int);   // +0x48
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___0061A850();   // +0x4c
-    virtual int GetOrCreatePlaceableObject_0061A850();   // +0x50
-    virtual int SetPlaceableObject_0061A850(int);   // +0x54
-    virtual int IsOccupantGroup_0061A850(int);   // +0x58
-    virtual int AddOccupantGroup_0061A850(int);   // +0x5c
-    virtual int GetOccupantGroups_0061A850(int);   // +0x60
-    virtual int GetOccupantManagerBBox_0061A850(int);   // +0x64
-    virtual int SetOccupantManagerBBox_0061A850(int);   // +0x68
-    virtual int CanHandleOccupant_0061A850(int);   // +0x6c
-    virtual int DebugDumpEdgeTypes_28_0061A850(int);   // +0x70
-    virtual int SetFlag(int);   // +0x74
-    virtual int SetAllFlags_0061A850(int);   // +0x78
-    virtual int ClearFlag_0061A850(int);   // +0x7c
-    virtual int IsFlagSet_0061A850(int);   // +0x80
-    virtual int GetFlags_0061A850();   // +0x84
-};
-struct cISC4NetworkOccupant_VT_0061A850 {        // interface of cSC4NetworkOccupant, 81 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int slot3_0061A850(int);   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int IsManagedGlobally_0061A850();   // +0x14
-    virtual int CheckForRetrofit_0061A850();   // +0x18
-    virtual int SetRetrofitFlag_bool__0061A850(int);   // +0x1c
-    virtual int HasAllNetworkFlags_uint32_mask__0061A850(int);   // +0x20
-    virtual int HasAnyNetworkFlag_0061A850(int);   // +0x24
-    virtual int SetNetworkFlag_uint32__0061A850(int);   // +0x28
-    virtual int ClearNetworkFlag_uint32__0061A850(int);   // +0x2c
-    virtual int GetNetworkFlag_0061A850();   // +0x30
-    virtual int GetConnectionNodeEdgeTypes_uint32__a__uint32__b__0061A850(int, int);   // +0x34
-    virtual int slot14_0061A850(int, int);   // +0x38
-    virtual int slot15_0061A850();   // +0x3c
-    virtual int slot16_0061A850(int);   // +0x40
-    virtual int IsImmovable_0061A850();   // +0x44
-    virtual int SetImmovable_bool__0061A850(int);   // +0x48
-    virtual int IsUsable_0061A850();   // +0x4c
-    virtual int SetUsable_bool__0061A850(int);   // +0x50
-    virtual int IsPlaced_0061A850();   // +0x54
-    virtual int slot22_0061A850();   // +0x58
-    virtual int PieceId_0061A850();   // +0x5c
-    virtual int slot24_0061A850();   // +0x60
-    virtual int slot25_0061A850();   // +0x64
-    virtual int GetOrientation();   // +0x68
-    virtual int slot27_0061A850(int);   // +0x6c
-    virtual int slot28_0061A850();   // +0x70
-    virtual int slot29_0061A850(int);   // +0x74
-    virtual int SetQuadDraw_0061A850(int, int);   // +0x78
-    virtual int slot31_0061A850(int, int, int, int);   // +0x7c
-    virtual int OnMouseExit_0061A850();   // +0x80
-    virtual int GetModelInstances_0061A850(int, int, int, int, int);   // +0x84
-    virtual int slot34_0061A850(int);   // +0x88
-    virtual int slot35_0061A850(int);   // +0x8c
-    virtual int slot36_0061A850(int);   // +0x90
-    virtual int slot37_0061A850(int, int);   // +0x94
-    virtual int GetEdgeMaskForType_uint8_type__0061A850(int);   // +0x98
-    virtual int slot39_0061A850(int, int, int);   // +0x9c
-    virtual int slot40_0061A850();   // +0xa0
-    virtual int slot41_0061A850(int);   // +0xa4
-    virtual int slot42_0061A850(int);   // +0xa8
-    virtual int slot43_0061A850();   // +0xac
-    virtual int slot44_0061A850(int);   // +0xb0
-    virtual int slot45_0061A850();   // +0xb4
-    virtual int slot46_0061A850();   // +0xb8
-    virtual int slot47_0061A850(int, int);   // +0xbc
-    virtual int operator___0061A850();   // +0xc0
-    virtual int GetPathInfo_0061A850();   // +0xc4
-    virtual int ReleasePathInfo_0061A850();   // +0xc8
-    virtual int slot51_0061A850(int);   // +0xcc
-    virtual int GetBuildingDevelopmentSimulator_0061A850();   // +0xd0
-    virtual int slot53_0061A850(int, int, int);   // +0xd4
-    virtual int slot54_0061A850(int, int, int);   // +0xd8
-    virtual int slot55_0061A850();   // +0xdc
-    virtual int slot56_0061A850(int, int);   // +0xe0
-    virtual int slot57_0061A850(int, int, int);   // +0xe4
-    virtual int slot58_0061A850(int, int);   // +0xe8
-    virtual int slot59_0061A850(int, int);   // +0xec
-    virtual int slot60_0061A850();   // +0xf0
-    virtual int SetLit_0061A850(int);   // +0xf4
-    virtual int CanBeLit_0061A850();   // +0xf8
-    virtual int slot63_0061A850();   // +0xfc
-    virtual int slot64_0061A850(int, int);   // +0x100
-    virtual int DebugDumpEdgeTypes_0061A850(int);   // +0x104
-    virtual int slot66_0061A850(int);   // +0x108
-    virtual int GetPassageCeiling_float___0061A850(int);   // +0x10c
-    virtual int SetPassageCeiling_float__0061A850(int);   // +0x110
-    virtual int slot69_0061A850();   // +0x114
-    virtual int SetOneWayDirections_0061A850(int);   // +0x118
-    virtual int GetIntersectionAnchorCell_uint32__x__uint32__z__0061A850(int, int);   // +0x11c
-    virtual int slot72_0061A850(int, int);   // +0x120
-    virtual int slot73_0061A850();   // +0x124
-    virtual int slot74_0061A850(int);   // +0x128
-    virtual int slot75_0061A850(int);   // +0x12c
-    virtual int DrawOneWayArrow_0061A850(int, int, int, int);   // +0x130
-    virtual int slot77_0061A850(int, int);   // +0x134
-    virtual int slot78_0061A850(int);   // +0x138
-    virtual int UpdateLighting_0061A850(int);   // +0x13c
-    virtual int slot80_0061A850(int, int);   // +0x140
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
+typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_0061A850; typedef unsigned int undefined4; typedef unsigned long long undefined5_0061A850;
-typedef unsigned long long undefined6_0061A850; typedef unsigned long long undefined7_0061A850; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_0061A850; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_0061A850; typedef unsigned int uint3_0061A850;
-typedef int code(...); typedef long double float10_0061A850; typedef unsigned short wchar16_0061A850; typedef int bool32_0061A850;
-typedef unsigned int dword_0061A850; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_0061A850;
-typedef struct _iobuf_0061A850 FILE; typedef int BOOL; typedef struct _tiddata_0061A850 *_ptiddata_0061A850; void int3_0061A850(...);
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong_0061A850; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_0061A850;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -396,76 +237,6 @@ typedef struct _iobuf_0061A850 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_00615f80_0061A850(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_00615fe0_0061A850(int arg1, int _edx, undefined *arg2);
-short __fastcall FUN_006160d0_0061A850(int *arg1);
-void __fastcall FUN_006161b0_0061A850(int arg1, int _edx, int arg2, uint arg3, undefined4 *arg4);
-void __fastcall FUN_006162f0_0061A850(int arg1);
-void __fastcall FUN_00616360_0061A850(int arg1, int _edx, undefined4 arg2);
-/* WARNING: Removing unreachable block (ram,0x00616409) */ void __fastcall FUN_006163d0_0061A850(int arg1);
-/* WARNING: Removing unreachable block (ram,0x00616469) */ void __fastcall FUN_00616430_0061A850(int arg1);
-ushort __fastcall FUN_00616490_0061A850(ushort *arg1);
-void __fastcall FUN_006164e0_0061A850(int arg1);
-/* WARNING: Removing unreachable block (ram,0x006165cc) */ void __fastcall FUN_006165b0_0061A850(int arg1, int _edx, uint arg2);
-undefined1  FUN_006167a0_0061A850(...);
-undefined1  FUN_006167d0_0061A850(...);
-/* WARNING: Removing unreachable block (ram,0x0061689f) */ /* WARNING: Removing unreachable block (ram,0x00616a41) */ void __fastcall FUN_00616800_0061A850(int *arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_00616cc0_0061A850(int *arg1, int _edx, uint arg2, undefined4 arg3);
-int __fastcall FUN_00616d20_0061A850(uint arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-int __fastcall FUN_00616da0_0061A850(uint arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall FUN_006175c0_0061A850(int arg1, int _edx, int arg2, int arg3, int arg4);
-void __fastcall FUN_00618030_0061A850(int arg1, int _edx, int arg2, int arg3, int arg4);
-undefined4 * __fastcall FUN_006183c0_0061A850(undefined4 *arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_006185c0_0061A850(int arg1, int _edx, ushort *arg2, int arg3, int arg4);
-void __fastcall FUN_006187d0_0061A850(int arg1, int _edx, ushort *arg2, int arg3, int arg4);
-undefined4 __fastcall FUN_006192c0_0061A850(int *arg1, int _edx, int arg2, undefined4 *arg3);
-uint __fastcall ConnectsToNeighbor_00619320_0061A850(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_00619520_0061A850(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10_0061A850 __fastcall FUN_006197f0_0061A850(int arg1, int _edx, float arg2, float arg3);
-undefined4 __fastcall FUN_00619970_0061A850(int arg1, int _edx, uint *arg2);
-uint __fastcall FUN_00619c90_0061A850(byte *arg1, int _edx, int *arg2);
-void __fastcall FUN_00619ec0_0061A850(int *arg1, int _edx, uint arg2);
-void __fastcall FUN_00619f70_0061A850(int *arg1, int _edx, uint arg2);
-undefined4 __fastcall FUN_0061a850_0061A850(int arg1, int _edx, int arg2);
-void __fastcall FUN_0061af90_0061A850(int *arg1, int _edx, undefined4 arg2, int arg3, undefined4 arg4, int *arg5);
-void __fastcall FUN_0061b060_0061A850(int arg1);
-void __fastcall SetQuadDraw_0061B490_0061A850(int *arg1);
-uint FUN_005e55e0_0061A850(...);
-uint FUN_005e5620_0061A850(...);
-uint QueryInterface_005E89C0_0061A850(...);
-uint FUN_00614100_0061A850(...);
-uint FUN_00614170_0061A850(...);
-uint FUN_00614200_0061A850(...);
-uint FUN_00614380_0061A850(...);
-uint FUN_006143e0_0061A850(...);
-uint FUN_00614430_0061A850(...);
-uint FUN_00614490_0061A850(...);
-uint FUN_006145d0_0061A850(...);
-uint FUN_00614d00_0061A850(...);
-uint FUN_00614eb0_0061A850(...);
-uint FUN_00614f20_0061A850(...);
-uint FUN_00615040_0061A850(...);
-uint FUN_00615360_0061A850(...);
-uint FUN_00615490_0061A850(...);
-uint FUN_00615730_0061A850(...);
-uint FUN_006157b0_0061A850(...);
-uint FUN_00615970_0061A850(...);
-uint FUN_00615a90_0061A850(...);
-uint FUN_00615c40_0061A850(...);
-uint FUN_00615cb0_0061A850(...);
-uint FUN_00616550_0061A850(...);
-uint FUN_00616e20_0061A850(...);
-uint FUN_00616ec0_0061A850(...);
-uint FUN_00616f60_0061A850(...);
-uint FUN_00617980_0061A850(...);
-uint FUN_00619550_0061A850(...);
-uint FUN_00620ee0_0061A850(...);
-uint FUN_00623fa0_0061A850(...);
-uint FUN_00623fe0_0061A850(...);
-uint FUN_00624070_0061A850(...);
-uint FUN_006240d0_0061A850(...);
-uint FUN_00637e60_0061A850(...);
-uint FUN_0079fa90_0061A850(...);
 uint __fastcall FUN_007d2970_0061A850(int,int,int,int,int);
 uint __fastcall FUN_007d2990_0061A850(int,int,int,int,int,int);
 uint __fastcall FUN_007d29f0_0061A850(int,int,int,int,int);
@@ -476,29 +247,13 @@ uint __fastcall FUN_007d4070_0061A850(int,int,int,int);
 uint __fastcall FUN_007d41e0_0061A850(int,int,int,int,int);
 uint __fastcall FUN_007d4280_0061A850(int,int,int,int,int);
 uint __fastcall FUN_007d4530_0061A850(int,int,int);
-uint FUN_00800e80_0061A850(...);
-uint FUN_00800ec0_0061A850(...);
-uint FUN_00801940_0061A850(...);
-uint FUN_00802b30_0061A850(...);
-uint FUN_00803e10_0061A850(...);
-uint FUN_009133da_0061A850(...);
-uint FUN_009134d6_0061A850(...);
-extern undefined DAT_00a829b0_0061A850;
 extern undefined DAT_00aa7d28_0061A850;
 extern undefined DAT_00aa7d34_0061A850;
 extern undefined DAT_00b0b374_0061A850;
 extern undefined DAT_00b0b388_0061A850;
-extern undefined DAT_00b43ccc_0061A850;
 extern undefined DAT_00b43cf4_0061A850;
-extern undefined DAT_00b43ddc_0061A850;
-extern undefined DAT_00b45240_0061A850;
-extern undefined DAT_00b45244_0061A850;
 extern undefined DAT_00b45268_0061A850;
 extern undefined DAT_00b45270_0061A850;
-extern undefined DAT_00b62698_0061A850;
-extern undefined DAT_00b6270c_0061A850;
-extern undefined PTR_FUN_00a82a20_0061A850;
-extern undefined _DAT_00b0b384_0061A850;
 
 
 struct V0_0061A850 { virtual int s0_0061A850(); virtual int s1(); virtual int s2(); virtual int s3_0061A850(); virtual int s4_0061A850(); virtual int s5_0061A850(); virtual int s6_0061A850(); virtual int s7_0061A850(); virtual int s8_0061A850(); virtual int s9_0061A850(); virtual int s10_0061A850(); virtual int s11_0061A850(); virtual int s12_0061A850(); virtual int s13_0061A850(); virtual int s14_0061A850(); virtual int s15_0061A850(); virtual int s16_0061A850(); virtual int s17_0061A850(); virtual int s18_0061A850(); virtual int s19_0061A850(); virtual int s20_0061A850(); virtual int s21_0061A850(); virtual int s22_0061A850(); virtual int s23_0061A850(); virtual int s24_0061A850(); virtual int s25_0061A850(); virtual int s26_0061A850(); virtual int s27_0061A850(); virtual int s28_0061A850(); virtual int s29_0061A850(); virtual int s30_0061A850(); virtual int s31_0061A850(); virtual int s32_0061A850(); virtual int s33_0061A850(); virtual int s34_0061A850(); virtual int s35_0061A850(); virtual int s36_0061A850(); virtual int s37_0061A850(); virtual int s38_0061A850(); virtual int s39_0061A850(); virtual int s40_0061A850(); virtual int s41_0061A850(); virtual int s42_0061A850(); virtual int s43_0061A850(); virtual int s44_0061A850(); virtual int s45_0061A850(); virtual int s46_0061A850(); virtual int s47_0061A850(); virtual int s48_0061A850(); virtual int s49_0061A850(); virtual int s50_0061A850(); virtual int s51_0061A850(); virtual int s52_0061A850(); virtual int s53_0061A850(); virtual int s54_0061A850(); virtual int s55_0061A850(); virtual int s56_0061A850(); virtual int s57_0061A850(); virtual int s58_0061A850(); virtual int s59_0061A850(); virtual int s60_0061A850(); virtual int s61_0061A850(); virtual int s62_0061A850(); virtual int s63_0061A850(); virtual int s64_0061A850(); virtual int s65_0061A850(); virtual int s66_0061A850(); virtual int s67_0061A850(); virtual int s68_0061A850(); virtual int s69_0061A850(); virtual int s70_0061A850(); virtual int s71_0061A850(); virtual int s72_0061A850(); virtual int s73_0061A850(); virtual int s74_0061A850(); virtual int s75_0061A850(); virtual int s76_0061A850(); virtual int s77_0061A850(); virtual int s78_0061A850(); virtual int s79_0061A850(); virtual int s80_0061A850(); virtual int s81_0061A850(); virtual int s82_0061A850(); virtual int s83_0061A850(); virtual int s84_0061A850(); virtual int s85_0061A850(); virtual int s86_0061A850(); virtual int s87_0061A850(); virtual int s88_0061A850(); virtual int s89_0061A850(); virtual int s90_0061A850(); virtual int s91_0061A850(); virtual int s92_0061A850(); virtual int s93_0061A850(); virtual int s94_0061A850(); virtual int s95_0061A850(); virtual int s96_0061A850(); virtual int s97_0061A850(); virtual int s98_0061A850(); virtual int s99_0061A850(); virtual int s100_0061A850(); virtual int s101_0061A850(); virtual int s102_0061A850(); virtual int s103_0061A850(); virtual int s104_0061A850(); virtual int s105_0061A850(); virtual int s106_0061A850(); virtual int s107_0061A850(); virtual int s108_0061A850(); virtual int s109_0061A850(); virtual int s110_0061A850(); virtual int s111_0061A850(); virtual int s112_0061A850(); virtual int s113_0061A850(); virtual int s114_0061A850(); virtual int s115_0061A850(); virtual int s116_0061A850(); virtual int s117_0061A850(); virtual int s118_0061A850(); virtual int s119_0061A850(); virtual int s120_0061A850(); virtual int s121_0061A850(); virtual int s122_0061A850(); virtual int s123_0061A850(); virtual int s124_0061A850(); virtual int s125_0061A850(); virtual int s126_0061A850(); virtual int s127_0061A850(); };

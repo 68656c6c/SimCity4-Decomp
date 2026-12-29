@@ -1,7 +1,7 @@
 // flags: o1
 // cHtmlSubCtx: copy of a drawing context (0x68 bytes) for one item.
 #include <vector>
-struct cRZRect { int left, top, right, bottom; };
+#include "cRZRect.h"
 struct VecA { VecA(const VecA &o); int x; };   // 0x909CCC
 struct VecB { VecB(const VecB &o); int x; };   // 0x909AF9
 struct cSubCtxK

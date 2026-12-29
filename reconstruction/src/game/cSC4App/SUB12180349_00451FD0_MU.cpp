@@ -92,8 +92,6 @@ protected:
 };
 
 
-uint32_t RZHexToULong_00456BA0_00451FD0(const char *s);   // 0x0090FCEF
-
 class cIGZLanguageManager_00451FD0
 {
 public:

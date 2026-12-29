@@ -198,8 +198,6 @@ struct cIoBuf
 	cIoBuf *InitRecord(cIGZPropertyRecord *record);   // 0x0097EB78 (cGZPropertyRecordIO)
 };
 
-bool __stdcall SetRecordFormat(cIGZPropertyRecord *record, uint32_t format);   // 0x0097F093
-
 struct cGZPropertyNode
 {
 	int color;

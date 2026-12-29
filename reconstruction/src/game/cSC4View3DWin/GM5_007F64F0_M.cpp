@@ -1,9 +1,3 @@
-struct cSC4Occupant { virtual void q0(); bool QueryInterface(unsigned id, void **pp); };
-struct cISC4BuildingOccupant { virtual bool QueryInterface(unsigned id, void **pp); virtual unsigned AddRef(); };
-struct cSC4BuildingOccupant : public cISC4BuildingOccupant, public cSC4Occupant {
-	virtual bool QueryInterface(unsigned id, void **pp);
-	virtual unsigned AddRef();
-};
 struct cSC4View3DWin {
 	char pad_0xad[0x328]; float x0, x1; bool scrolling; char pad_0xad2[8]; bool f339;
 	void SetScrolling(bool, float, float);

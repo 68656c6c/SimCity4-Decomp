@@ -33,8 +33,6 @@ public:
 	virtual bool Read(cIGZIStream &stream) = 0;
 };
 
-uint64_t __stdcall RZSwap64(uint64_t value);
-
 class cIGZOStream : public cIGZUnknown
 {
 public:
@@ -472,7 +470,6 @@ public:
 };
 
 extern uint32_t gSeekModes[];   // 0x00AD8F84
-bool __cdecl f104MakeTemp(cIGZString &name, const cIGZString *suffix);   // 0x0091A497
 int __cdecl f104PathA(cRZString &path, cIGZString *dest, bool flag);   // 0x0091A93D
 int __cdecl f104PathB(cRZString &path, cIGZString *dest);              // 0x00918417
 

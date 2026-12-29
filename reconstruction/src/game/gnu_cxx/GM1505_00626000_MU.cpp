@@ -7,24 +7,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-struct HNode81_00626000 { HNode81_00626000* next; int val; };
-struct HT81_00626000 { int a; HNode81_00626000** bb; HNode81_00626000** be; };
-struct HIt81_00626000 {
-    HNode81_00626000* cur;
-    HT81_00626000* ht;
-    HIt81_00626000() {}
-    __forceinline void Inc()
-    {
-        HNode81_00626000* old = cur;
-        cur = cur->next;
-        if (!cur) {
-            unsigned bk = (unsigned)old->val % (unsigned)(ht->be - ht->bb);
-            while (!cur && ++bk < (unsigned)(ht->be - ht->bb))
-                cur = ht->bb[bk];
-        }
-    }
-};
-struct HSet81_00626000 { int d[4]; HIt81_00626000 begin(); };
 struct Pt81_00626000 { int a, b; };
 struct Cell81_00626000 {
     Pt81_00626000 pos;

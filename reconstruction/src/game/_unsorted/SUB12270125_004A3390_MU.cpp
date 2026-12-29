@@ -39,31 +39,6 @@ public:
 	virtual void vfn_0x7c_004A3390();
 	virtual bool IsFlagSet(int manager);   // 0x80
 };
-class cISC4OccupantUsage_004A3390 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_004A3390();
-	virtual void vfn_0x10_004A3390();
-	virtual void vfn_0x14_004A3390();
-	virtual void vfn_0x18_004A3390();
-	virtual void vfn_0x1c_004A3390();
-	virtual void vfn_0x20_004A3390();
-	virtual void vfn_0x24_004A3390();
-	virtual void vfn_0x28_004A3390();
-	virtual void vfn_0x2c_004A3390();
-	virtual void vfn_0x30_004A3390();
-	virtual void vfn_0x34_004A3390();
-	virtual void vfn_0x38_004A3390();
-	virtual void vfn_0x3c_004A3390();
-	virtual void vfn_0x40_004A3390();
-	virtual void vfn_0x44_004A3390();
-	virtual void vfn_0x48_004A3390();
-	virtual void vfn_0x4c_004A3390();
-	virtual void vfn_0x50_004A3390();
-	virtual void vfn_0x54_004A3390();
-	virtual void vfn_0x58_004A3390();
-	virtual void SetUsage_004A3390(int usage);   // 0x5c
-};
 class cISC4OccupantManager_004A3390 : public cIGZUnknown
 {
 public:

@@ -1,14 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4AudioPreferencesWinProc_VT_004F2A70 {        // vtable 00a94264, 7 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoWinProcMessage_004F2A70(int, int);   // +0xc
-    virtual int DoWinMsg_004F2A70(int, int, int, int, int);   // +0x10
-    virtual int ShowDialog_004F2A70();   // +0x14
-    virtual int Shutdown();   // +0x18
-};
-// ---- end generated types ----
 //@@block 004F2A70
 struct Alloc_4f2_004F2A70 { __forceinline Alloc_4f2_004F2A70() {} };
 void FUN_0090cf63_004F2A70(void*);

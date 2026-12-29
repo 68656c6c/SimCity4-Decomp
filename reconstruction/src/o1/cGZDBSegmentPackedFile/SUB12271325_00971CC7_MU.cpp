@@ -22,65 +22,6 @@ public:
 	virtual bool Close() = 0;
 };
 
-class cIGZPersistDBSerialRecord_00971CC7 : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord_00971CC7 *AsIGZPersistDBRecord_00971CC7() = 0;
-	virtual void vfn_0x10_00971CC7() = 0;
-	virtual void vfn_0x14_00971CC7() = 0;
-	virtual void vfn_0x18_00971CC7() = 0;
-	virtual void vfn_0x1C_00971CC7() = 0;
-	virtual void vfn_0x20_00971CC7() = 0;
-	virtual void vfn_0x24_00971CC7() = 0;
-	virtual void vfn_0x28_00971CC7() = 0;
-	virtual void vfn_0x2C_00971CC7() = 0;
-	virtual void vfn_0x30_00971CC7() = 0;
-	virtual void vfn_0x34_00971CC7() = 0;
-	virtual void vfn_0x38_00971CC7() = 0;
-	virtual void vfn_0x3C_00971CC7() = 0;
-	virtual void vfn_0x40_00971CC7() = 0;
-	virtual void vfn_0x44_00971CC7() = 0;
-	virtual void vfn_0x48_00971CC7() = 0;
-	virtual void vfn_0x4C_00971CC7() = 0;
-	virtual void vfn_0x50_00971CC7() = 0;
-	virtual void vfn_0x54_00971CC7() = 0;
-	virtual void GetFields22_00971CC7() = 0;
-	virtual void vfn_0x5C_00971CC7() = 0;
-	virtual void GetFieldString_00971CC7() = 0;
-	virtual void GetFieldResKey_00971CC7() = 0;
-	virtual void GetFieldVariant_00971CC7() = 0;
-	virtual bool GetFieldVoid_00971CC7(void *data, uint32_t length) = 0;
-	virtual void vfn_0x70_00971CC7() = 0;
-	virtual void vfn_0x74_00971CC7() = 0;
-	virtual void vfn_0x78_00971CC7() = 0;
-	virtual void vfn_0x7C_00971CC7() = 0;
-	virtual void vfn_0x80_00971CC7() = 0;
-	virtual void vfn_0x84_00971CC7() = 0;
-	virtual void vfn_0x88_00971CC7() = 0;
-	virtual void vfn_0x8C_00971CC7() = 0;
-	virtual void vfn_0x90_00971CC7() = 0;
-	virtual void vfn_0x94_00971CC7() = 0;
-	virtual void vfn_0x98_00971CC7() = 0;
-	virtual void vfn_0x9C_00971CC7() = 0;
-	virtual void vfn_0xA0_00971CC7() = 0;
-	virtual void vfn_0xA4_00971CC7() = 0;
-	virtual void vfn_0xA8_00971CC7() = 0;
-	virtual void vfn_0xAC_00971CC7() = 0;
-	virtual void vfn_0xB0_00971CC7() = 0;
-	virtual void vfn_0xB4_00971CC7() = 0;
-	virtual void SetFields46_00971CC7() = 0;
-	virtual void vfn_0xBC_00971CC7() = 0;
-	virtual void SetFieldString_00971CC7() = 0;
-	virtual void SetFieldResKey_00971CC7() = 0;
-	virtual void SetFieldVariant_00971CC7() = 0;
-	virtual bool SetFieldVoid_00971CC7(const void *data, uint32_t length) = 0;
-	virtual uint32_t GetSize_00971CC7() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition_00971CC7() = 0;
-	virtual bool SeekAbsolute_00971CC7(uint32_t position) = 0;
-	virtual bool SeekRelative_00971CC7(int32_t offset) = 0;
-};
-
 class cIGZFile : public cIGZUnknown
 {
 public:
@@ -401,18 +342,6 @@ public:
 
 class cGZDBSegmentPackedFile;
 
-class tWriteRecFile_00971CC7 : public tRecShell_00971CC7
-{
-public:
-	tWriteRecFile_00971CC7(uint32_t position, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x00970C4D
-};
-
-class tWriteRecRAM_00971CC7 : public tRecShell_00971CC7
-{
-public:
-	tWriteRecRAM_00971CC7(uint8_t *data, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x00970E67
-};
-
 // (buckets by instance)
 struct ResourceKeyHash_00971CC7
 {
@@ -444,19 +373,6 @@ struct tHoleSetD_00971CC7
 };
 
 class cIGZPersistResourceKeyFilter_00971CC7;
-
-// the list of keys a segment fills in (a deque at +0x18)
-class cGZPersistResourceKeyList_00971CC7 : public cIGZPersistResourceKeyList_00971CC7
-{
-public:
-	cGZPersistResourceKeyList_00971CC7();   // 0x00974E7A
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint32_t unknown04[4];
-	uint32_t refCount;           // +0x14
-	std::deque<cGZPersistResourceKey> keys;   // +0x18
-};
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
 class cIGZDBSegmentPackedFile_00971CC7 : public cIGZUnknown
@@ -510,8 +426,6 @@ struct tDBPFHeader_00971CC7
 	uint32_t indexMinorVersion, indexTableOffset;
 	char reserved1[28];
 };
-extern uint32_t gDBPFSignature_00971CC7;   // 0x00B6363C
-extern "C" long __cdecl time(long *);   // 0x009EFB59
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile_00971CC7, public cGZPersistDBSegment_00971CC7
 {

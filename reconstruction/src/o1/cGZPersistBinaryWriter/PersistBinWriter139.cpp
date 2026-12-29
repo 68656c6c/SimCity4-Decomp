@@ -11,7 +11,6 @@
 #include "gzcom.h"
 
 class cIGZSerializable;
-class cIGZVariant;
 
 template <class T> class cRZAutoRefCount
 {
@@ -60,11 +59,6 @@ public:
 	virtual bool SetGZSerializable(const cIGZSerializable &data) = 0;
 	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
 };
-
-// cIGZOStream's float and double setters are called through these free
-// functions (operator<<-style, returning the stream).
-cIGZOStream &WriteFloatToStream(cIGZOStream &stream, float value);    // 0x0040CEF0
-cIGZOStream &WriteDoubleToStream(cIGZOStream &stream, double value);  // 0x004A7560
 
 struct cGZPersistTypeInfo
 {

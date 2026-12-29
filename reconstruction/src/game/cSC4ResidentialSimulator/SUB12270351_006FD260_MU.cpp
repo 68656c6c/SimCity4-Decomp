@@ -33,13 +33,10 @@ struct OrdinanceEffect_006FD260
 	int field_0x2c[2];
 };
 typedef std::list<OrdinanceEffect_006FD260> OrdinanceEffectList_006FD260;
-typedef std::list<cSC4ResponseCurve_006FD260> ResponseCurveList_006FD260;
 
 class cISCPropertyHolder_006FD260;
 bool GetProperty_005FD4F0_006FD260(cISCPropertyHolder_006FD260 *holder, uint32_t id, float *value);
 bool GetProperty_005FD480_006FD260(cISCPropertyHolder_006FD260 *holder, uint32_t id, uint32_t *value);
-void SetProperty_005FE4F0_006FD260(cISCPropertyHolder_006FD260 *holder, uint32_t id, float value);
-void SetProperty_005FE3C0_006FD260(cISCPropertyHolder_006FD260 *holder, uint32_t id, uint32_t value);
 
 class cISC4Occupant_006FD260
 {
@@ -49,27 +46,6 @@ public:
 	virtual void vfn_0x1C_006FD260();
 	virtual void GetPosition_006FD260(cS3DVector3_006FD260 *position);  // +0x20
 };
-class cISC4Lot_006FD260
-{
-public:
-	SLOTS4_006FD260(vfn_a) SLOTS4_006FD260(vfn_b) SLOTS4_006FD260(vfn_c) virtual void vfn_0x30_006FD260(); virtual void vfn_0x34_006FD260(); virtual void vfn_0x38_006FD260();
-	virtual void GetCenter_006FD260(cS3DVector3_006FD260 *position);  // +0x3c
-};
-class cISC4LotManager_006FD260
-{
-public:
-	SLOTS4_006FD260(vfn_a) SLOTS4_006FD260(vfn_b) SLOTS4_006FD260(vfn_c) virtual void vfn_0x30_006FD260(); virtual void vfn_0x34_006FD260();
-	virtual cISC4Lot_006FD260 *GetOccupantLot_006FD260(cISC4Occupant_006FD260 *occupant);   // +0x38
-};
-class cISC4City_006FD260
-{
-public:
-	SLOTS16_006FD260(vfn_a) SLOTS16_006FD260(vfn_b) SLOTS16_006FD260(vfn_c) SLOTS16_006FD260(vfn_d) SLOTS16_006FD260(vfn_e) SLOTS4_006FD260(vfn_f) SLOTS4_006FD260(vfn_g) SLOTS4_006FD260(vfn_h)
-	virtual void vfn_0x170_006FD260(); virtual void vfn_0x174_006FD260(); virtual void vfn_0x178_006FD260();
-	virtual bool PositionToCell_006FD260(float x, float z, int *cellX, int *cellZ);   // +0x17c
-};
-extern cISC4LotManager_006FD260 *gLotManager_00B43D08_006FD260;
-extern cISC4City_006FD260 *gCity_00B43CEC_006FD260;
 
 template <class T> class cSC4SimGrid_006FD260
 {

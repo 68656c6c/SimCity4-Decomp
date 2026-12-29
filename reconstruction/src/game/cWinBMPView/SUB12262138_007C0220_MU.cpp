@@ -1,16 +1,8 @@
+#include "cRZRect.h"
+
 //@@block 007C0220
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
-
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-	void Offset(int x, int y) { left += x; right += x; top += y; bottom += y; }
-};
 
 class cIGZBitmap_007C0220
 {

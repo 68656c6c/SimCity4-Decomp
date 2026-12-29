@@ -1,5 +1,4 @@
 extern void *__cdecl FUN_0090cf54_004F2720(unsigned n);
-extern void *__cdecl FUN_007257c0_004F2720(void *, void *, void *, char *, int);
 template <class T> struct AP_004F2720 { T *c; AP_004F2720(T *x) : c(x) {} };
 struct N_004F2720_004F2720 { N_004F2720_004F2720 *a, *b; };
 struct Tg_004F2720 {}; extern void *__cdecl G7257_004F2720(void *, void *, void *, const Tg_004F2720 &, int *);

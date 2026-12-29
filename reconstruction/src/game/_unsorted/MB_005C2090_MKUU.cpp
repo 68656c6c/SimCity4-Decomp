@@ -1,13 +1,8 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_005C2090_005C2090; typedef unsigned int undefined4; typedef unsigned long long undefined5_005C2090_005C2090;
-typedef unsigned long long undefined6_005C2090_005C2090; typedef unsigned long long undefined7_005C2090_005C2090; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_005C2090_005C2090; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_005C2090_005C2090; typedef unsigned int uint3_005C2090_005C2090;
-typedef int code(...); typedef long double float10_005C2090_005C2090; typedef unsigned short wchar16_005C2090_005C2090; typedef int bool32_005C2090_005C2090;
-typedef unsigned int dword_005C2090_005C2090; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_005C2090_005C2090;
-typedef struct _iobuf_005C2090_005C2090 FILE; typedef int BOOL; typedef struct _tiddata_005C2090_005C2090 *_ptiddata_005C2090_005C2090; void int3_005C2090_005C2090(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong_005C2090_005C2090; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_005C2090_005C2090;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -240,90 +235,6 @@ typedef struct _iobuf_005C2090_005C2090 FILE; typedef int BOOL; typedef struct _
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 * __fastcall FUN_005c0eb0_005C2090_005C2090(undefined4 *arg1);
-void __fastcall FUN_005c0f40_005C2090_005C2090(undefined4 *arg1);
-undefined4 __fastcall FUN_005c1c10_005C2090_005C2090(int *arg1, int _edx, int arg2, undefined4 *arg3);
-undefined1 __fastcall FUN_005c1c60_005C2090_005C2090(int arg1, int _edx, int *arg2, int *arg3);
-bool __fastcall FUN_005c1d90_005C2090_005C2090(int arg1, int _edx, int *arg2, int *arg3, int *arg4);
-bool __fastcall FUN_005c1e50_005C2090_005C2090(int arg1);
-bool __fastcall FUN_005c1e80_005C2090_005C2090(int arg1);
-bool __fastcall FUN_005c1eb0_005C2090_005C2090(int arg1);
-undefined4 * __fastcall FUN_005c1ee0_005C2090_005C2090(undefined4 *arg1, int _edx, byte arg2);
-void __fastcall FUN_005c1f20_005C2090_005C2090(undefined4 *arg1, int _edx, undefined4 arg2, undefined1 arg3);
-undefined4 __fastcall FUN_005c1f40_005C2090_005C2090(int *arg1, int _edx, int arg2, int *arg3);
-bool __fastcall FUN_005c1fa0_005C2090_005C2090(int *arg1);
-undefined4 __fastcall FUN_005c1fe0_005C2090_005C2090(int arg1);
-undefined4  FUN_005c2010_005C2090_005C2090(int *arg1, int *arg2);
-undefined4 __fastcall FUN_005c2090_005C2090_005C2090(int arg1, int _edx, int *arg2, int *arg3);
-int * __fastcall FUN_005c2170_005C2090_005C2090(int arg1, int _edx, int *arg2, undefined4 arg3, undefined4 arg4);
-bool __fastcall FUN_005c21f0_005C2090_005C2090(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, char arg6);
-undefined4 * __fastcall FUN_005c22f0_005C2090_005C2090(undefined4 *arg1);
-undefined4 * __fastcall FUN_005c2330_005C2090_005C2090(undefined4 *arg1, int _edx, byte arg2);
-int __fastcall FUN_005c23e0_005C2090_005C2090(int *arg1, int _edx, int arg2, uint arg3, uint arg4);
-void __fastcall FUN_005c2470_005C2090_005C2090(int *arg1, int _edx, int *arg2, int *arg3, int *arg4);
-void  FUN_005c2620_005C2090_005C2090(char *arg1, undefined4 arg2);
-char  FUN_005c2650_005C2090_005C2090(int *arg1, int *arg2, int *arg3);
-char  FUN_005c2700_005C2090_005C2090(int *arg1, int *arg2, int *arg3, int *arg4);
-char  FUN_005c27c0_005C2090_005C2090(int *arg1, int *arg2);
-char  FUN_005c2860_005C2090_005C2090(int *arg1, int *arg2, int *arg3);
-void  FUN_005c2910_005C2090_005C2090(undefined4 arg1, undefined4 arg2, undefined4 arg3);
-int __fastcall FUN_005c29d0_005C2090_005C2090(int arg1, int _edx, undefined4 *arg2, undefined1 *arg3, undefined4 *arg4, int arg5);
-undefined4  FUN_005c2a70_005C2090_005C2090(undefined4 arg1, int *arg2, int *arg3);
-void  FUN_005c2e82_005C2090_005C2090(...);
-void __fastcall FUN_005c2eb0_005C2090_005C2090(int *arg1, int _edx, uint arg2, char *arg3, char *arg4);
-void __fastcall FUN_005c2f60_005C2090_005C2090(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, uint arg5, char arg6);
-void __fastcall FUN_005c3050_005C2090_005C2090(int arg1, int _edx, undefined4 *arg2);
-undefined4 __fastcall FUN_005c3e30_005C2090_005C2090(int *arg1, int _edx, int arg2, undefined4 *arg3);
-void __fastcall FUN_005c3ee0_005C2090_005C2090(int *arg1);
-undefined4  FUN_005c3f2a_005C2090_005C2090(...);
-void  FUN_005c3f30_005C2090_005C2090(...);
-uint FUN_00408420_005C2090_005C2090(...);
-uint FUN_00408480_005C2090_005C2090(...);
-uint FUN_0040f1b0_005C2090_005C2090(...);
-uint FUN_00417a70_005C2090_005C2090(...);
-uint FUN_0044a4b0_005C2090_005C2090(...);
-uint FUN_004638b0_005C2090_005C2090(...);
-uint FUN_005a61b0_005C2090_005C2090(...);
-uint FUN_005c0dc0_005C2090_005C2090(...);
-uint FUN_005c2380_005C2090_005C2090(...);
-uint FUN_005c2930_005C2090_005C2090(...);
-uint FUN_005c2980_005C2090_005C2090(...);
-uint FUN_005e55e0_005C2090_005C2090(...);
-uint FUN_005e5620_005C2090_005C2090(...);
-uint FUN_006d6880_005C2090_005C2090(...);
-uint FUN_0090cf54_005C2090_005C2090(...);
-uint FUN_0090cf63_005C2090_005C2090(...);
-uint FUN_0090e20a_005C2090_005C2090(...);
-uint FUN_0090f574_005C2090_005C2090(...);
-uint FUN_0091dd53_005C2090_005C2090(...);
-uint FUN_0091dd67_005C2090_005C2090(...);
-uint FUN_0091de0f_005C2090_005C2090(...);
-uint FUN_009207a4_005C2090_005C2090(...);
-uint FUN_00920811_005C2090_005C2090(...);
-uint FUN_00930b02_005C2090_005C2090(...);
-uint FUN_00930b91_005C2090_005C2090(...);
-uint FUN_009d7e63_005C2090_005C2090(...);
-uint FUN_009dd0a0_005C2090_005C2090(...);
-uint FUN_009dd1d0_005C2090_005C2090(...);
-uint FUN_00a6efb0_005C2090_005C2090(...);
-uint FUN_00a7ba10_005C2090_005C2090(...);
-extern undefined DAT_00a80bf0_005C2090_005C2090;
-extern undefined DAT_00aa1378_005C2090_005C2090;
-extern undefined DAT_00aa1454_005C2090_005C2090;
-extern undefined DAT_00b17ac8_005C2090_005C2090;
-extern undefined DAT_00b22f04_005C2090_005C2090;
-extern undefined DAT_00b22f08_005C2090_005C2090;
-extern undefined DAT_00b22f14_005C2090_005C2090;
-extern undefined PTR_FUN_00a80810_005C2090_005C2090;
-extern undefined PTR_FUN_00aa1344_005C2090_005C2090;
-extern undefined PTR_FUN_00aa1368_005C2090_005C2090;
-extern undefined PTR_FUN_00aa13bc_005C2090_005C2090;
-extern undefined PTR_FUN_00aa13f0_005C2090_005C2090;
-extern undefined PTR_FUN_00aa1408_005C2090_005C2090;
-extern undefined PTR_PTR_00aa1388_005C2090_005C2090;
-extern uint iRam00000000_005C2090_005C2090;
-typedef uint HKEY_005C2090_005C2090;
-extern uint LPDWORD_005C2090_005C2090;
 
 
 struct V0_005C2090_005C2090 { virtual int s0_005C2090_005C2090(); virtual int s1(); virtual int s2(); virtual int s3_005C2090_005C2090(); virtual int s4_005C2090_005C2090(); virtual int s5_005C2090_005C2090(); virtual int s6_005C2090_005C2090(); virtual int s7_005C2090_005C2090(); virtual int s8_005C2090_005C2090(); virtual int s9_005C2090_005C2090(); virtual int s10_005C2090_005C2090(); virtual int s11_005C2090_005C2090(); virtual int s12_005C2090_005C2090(); virtual int s13_005C2090_005C2090(); virtual int s14_005C2090_005C2090(); virtual int s15_005C2090_005C2090(); virtual int s16_005C2090_005C2090(); virtual int s17_005C2090_005C2090(); virtual int s18_005C2090_005C2090(); virtual int s19_005C2090_005C2090(); virtual int s20_005C2090_005C2090(); virtual int s21_005C2090_005C2090(); virtual int s22_005C2090_005C2090(); virtual int s23_005C2090_005C2090(); virtual int s24_005C2090_005C2090(); virtual int s25_005C2090_005C2090(); virtual int s26_005C2090_005C2090(); virtual int s27_005C2090_005C2090(); virtual int s28_005C2090_005C2090(); virtual int s29_005C2090_005C2090(); virtual int s30_005C2090_005C2090(); virtual int s31_005C2090_005C2090(); virtual int s32_005C2090_005C2090(); virtual int s33_005C2090_005C2090(); virtual int s34_005C2090_005C2090(); virtual int s35_005C2090_005C2090(); virtual int s36_005C2090_005C2090(); virtual int s37_005C2090_005C2090(); virtual int s38_005C2090_005C2090(); virtual int s39_005C2090_005C2090(); virtual int s40_005C2090_005C2090(); virtual int s41_005C2090_005C2090(); virtual int s42_005C2090_005C2090(); virtual int s43_005C2090_005C2090(); virtual int s44_005C2090_005C2090(); virtual int s45_005C2090_005C2090(); virtual int s46_005C2090_005C2090(); virtual int s47_005C2090_005C2090(); virtual int s48_005C2090_005C2090(); virtual int s49_005C2090_005C2090(); virtual int s50_005C2090_005C2090(); virtual int s51_005C2090_005C2090(); virtual int s52_005C2090_005C2090(); virtual int s53_005C2090_005C2090(); virtual int s54_005C2090_005C2090(); virtual int s55_005C2090_005C2090(); virtual int s56_005C2090_005C2090(); virtual int s57_005C2090_005C2090(); virtual int s58_005C2090_005C2090(); virtual int s59_005C2090_005C2090(); virtual int s60_005C2090_005C2090(); virtual int s61_005C2090_005C2090(); virtual int s62_005C2090_005C2090(); virtual int s63_005C2090_005C2090(); virtual int s64_005C2090_005C2090(); virtual int s65_005C2090_005C2090(); virtual int s66_005C2090_005C2090(); virtual int s67_005C2090_005C2090(); virtual int s68_005C2090_005C2090(); virtual int s69_005C2090_005C2090(); virtual int s70_005C2090_005C2090(); virtual int s71_005C2090_005C2090(); virtual int s72_005C2090_005C2090(); virtual int s73_005C2090_005C2090(); virtual int s74_005C2090_005C2090(); virtual int s75_005C2090_005C2090(); virtual int s76_005C2090_005C2090(); virtual int s77_005C2090_005C2090(); virtual int s78_005C2090_005C2090(); virtual int s79_005C2090_005C2090(); virtual int s80_005C2090_005C2090(); virtual int s81_005C2090_005C2090(); virtual int s82_005C2090_005C2090(); virtual int s83_005C2090_005C2090(); virtual int s84_005C2090_005C2090(); virtual int s85_005C2090_005C2090(); virtual int s86_005C2090_005C2090(); virtual int s87_005C2090_005C2090(); virtual int s88_005C2090_005C2090(); virtual int s89_005C2090_005C2090(); virtual int s90_005C2090_005C2090(); virtual int s91_005C2090_005C2090(); virtual int s92_005C2090_005C2090(); virtual int s93_005C2090_005C2090(); virtual int s94_005C2090_005C2090(); virtual int s95_005C2090_005C2090(); virtual int s96_005C2090_005C2090(); virtual int s97_005C2090_005C2090(); virtual int s98_005C2090_005C2090(); virtual int s99_005C2090_005C2090(); virtual int s100_005C2090_005C2090(); virtual int s101_005C2090_005C2090(); virtual int s102_005C2090_005C2090(); virtual int s103_005C2090_005C2090(); virtual int s104_005C2090_005C2090(); virtual int s105_005C2090_005C2090(); virtual int s106_005C2090_005C2090(); virtual int s107_005C2090_005C2090(); virtual int s108_005C2090_005C2090(); virtual int s109_005C2090_005C2090(); virtual int s110_005C2090_005C2090(); virtual int s111_005C2090_005C2090(); virtual int s112_005C2090_005C2090(); virtual int s113_005C2090_005C2090(); virtual int s114_005C2090_005C2090(); virtual int s115_005C2090_005C2090(); virtual int s116_005C2090_005C2090(); virtual int s117_005C2090_005C2090(); virtual int s118_005C2090_005C2090(); virtual int s119_005C2090_005C2090(); virtual int s120_005C2090_005C2090(); virtual int s121_005C2090_005C2090(); virtual int s122_005C2090_005C2090(); virtual int s123_005C2090_005C2090(); virtual int s124_005C2090_005C2090(); virtual int s125_005C2090_005C2090(); virtual int s126_005C2090_005C2090(); virtual int s127_005C2090_005C2090(); };
@@ -345,8 +256,6 @@ int InternetReadFile_005C2090_005C2090(...);
 int InternetCloseHandle_005C2090_005C2090(...);
 
 
-int __cdecl ABI_005e5620_005C2090_005C2090(int);
-__int64 __cdecl ABI_005e55e0_005C2090_005C2090(int);
 //@@block 005C2090
 extern "C" __declspec(dllimport) void *__stdcall InternetOpenUrlA_005C2090_005C2090(void *h, const char *url, const char *hdr, unsigned long hl, unsigned long fl, unsigned long ctx);
 extern "C" __declspec(dllimport) int __stdcall InternetQueryDataAvailable_005C2090_005C2090(void *h, unsigned long *n, unsigned long fl, unsigned long ctx);

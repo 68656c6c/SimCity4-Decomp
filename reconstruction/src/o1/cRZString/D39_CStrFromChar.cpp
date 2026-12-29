@@ -7,11 +7,6 @@
 #include <algorithm>
 #include "cIGZString.h"
 
-extern "C" int __cdecl isupper(int);
-extern "C" int __cdecl islower(int);
-extern "C" int __cdecl tolower(int);
-extern "C" int __cdecl toupper(int);
-
 class cRZString : public cIGZString, public std::string
 {
 public:
@@ -76,27 +71,6 @@ public:
 protected:
 	uint32_t refCount;
 };
-
-void RZSTLFree(void *p);  // 0x0090CF63
-// std::vector<wchar_t> as used by the original (resize(n) is the game-code copy at 0x0049D0C0)
-struct cWideBuf
-{
-	wchar_t *start;
-	wchar_t *finish;
-	wchar_t *end;
-	cWideBuf() : start(0), finish(0), end(0) {}
-	~cWideBuf()
-	{
-		if (start)
-			RZSTLFree(start);
-	}
-	void resize(uint32_t n);
-};
-
-void RZStringToWide(const cIGZString &src, wchar_t *dest, uint32_t *length, uint32_t encoding);  // 0x009113EF
-void RZWideToRZString(const wchar_t *src, uint32_t length, uint32_t encoding, cRZString *dest);  // 0x00911358
-
-
 
 #pragma code_seg(".text$0090F430")
 cRZString &cRZString::FromCharCall(const char *str, uint32_t count)

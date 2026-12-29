@@ -56,9 +56,6 @@ public:
 protected:
 	uint32_t refCount;
 };
-bool RZIsPathSeparator(char c);                     // 0x005F8FE0
-bool RZIsValidDirectory(const cRZString &dir);      // 0x0091B6CA
-bool MakeDirectory91B738(const cRZString &dir);     // 0x0091B738
 
 extern "C" long __cdecl time(long *t);
 
@@ -70,24 +67,10 @@ struct cBrowserStr
 	void Construct();   // 0x00578390
 };
 
-extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);
 extern "C" const char *G_B16148;
 extern "C" const char *G_B1614C;
 extern "C" const char *G_B16150;
 extern "C" const char *G_B16144;
-void RZGetDefaultCacheDir(cRZString *out);   // 0x00918D35 (cdecl)
-void CacheEnumCB(cRZString *key, cRZString *value, void *ctx);   // 0x008FDB0D
-class cRZIniFile
-{
-public:
-	cRZIniFile(const cRZString &path);      // 0x0091CEE3
-	virtual ~cRZIniFile();                  // 0x0091CDE3
-	virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
-	virtual bool EnumEntries(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // 0x0091D91C
-private:
-	uint8_t data[0x3c - 4];
-};
 
 struct sCacheBuf
 {
@@ -139,43 +122,6 @@ struct sCacheEntry
 	int a18, a1c, a20, a24, a28, a2c;
 };
 
-// a cRZString-sized string local whose destructor has no vptr store (layout copy)
-struct sRawName
-{
-	void *vt;
-	std::string s;
-	unsigned rc;
-	__forceinline sRawName() { Construct(); }
-	void Construct();   // 0x00578390
-};
-struct sEntryRaw
-{
-	sRawName name;
-	sCacheBuf *buf;
-	int a18, a1c, a20, a24, a28, a2c;
-};
-
-struct tAllocTmp { tAllocTmp() {} };
-struct tStrNode
-{
-	tStrNode *next;
-	tStrNode *prev;
-	cRZString str;
-};
-struct tFileList
-{
-	tFileList(const tAllocTmp &a = tAllocTmp());   // 0x0043AEF0
-	~tFileList();                                   // 0x0043AF20
-	tStrNode *header;
-};
-struct tWatcher
-{
-	tWatcher(const cRZString *dir, uint32_t a, uint32_t b, uint32_t c);   // 0x0091BD31
-	~tWatcher();                                                         // 0x0091B2F7
-	void SetPattern(const cRZString *pat, uint32_t a);                   // 0x0091BCD7
-	bool ReadEntries(tFileList *out);                                    // 0x0091B9C7
-	char d[0x34];
-};
 #include <hash_map>
 typedef std::hash_map<cRZString, sCacheEntry, sCacheHash, sCacheEq> tCacheMap;
 

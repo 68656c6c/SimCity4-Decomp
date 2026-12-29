@@ -1,7 +1,6 @@
 // 0x98E1F0 / 0x98E290: mode-list search and "fit to a supported mode" (names inferred)
 struct f98Key { int a, b; unsigned c; };
 struct f98Desc { int pad0; int a, b; unsigned c; int pad[4]; unsigned char flag; char pad_0xad2[3]; int pad3[4]; };
-template<int N> struct f98Fill { virtual void f() = 0; };
 struct f98List
 {
 	virtual void s0() = 0; virtual void s1() = 0; virtual void s2() = 0; virtual void s3() = 0; virtual void s4() = 0; virtual void s5() = 0; virtual void s6() = 0; virtual void s7() = 0;

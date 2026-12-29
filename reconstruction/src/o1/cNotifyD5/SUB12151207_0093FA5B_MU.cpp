@@ -142,9 +142,6 @@ public:
 
 
 typedef tSndValue_0093FA5B<uint32_t, 0xEB61E4F7> cSndUint32Value_0093FA5B;
-typedef tSndValue_0093FA5B<float, 0xABC78708> cSndFloatValue_0093FA5B;
-
-uint32_t SndPropertyIdFromIndex_0093FA5B(uint32_t index);   // 0x009377C9
 
 class cIPropMap_0093FA5B : public cIGZUnknown
 {
@@ -189,74 +186,11 @@ public:
 	virtual uint32_t GetPosition_0093FA5B() = 0;             // +0x70
 };
 
-class cISndPlayerEffect_0093FA5B : public cIGZUnknown
-{
-public:
-	virtual bool SetA_0093FA5B(float value) = 0;             // +0x0C
-	virtual bool SetB_0093FA5B(float value) = 0;             // +0x10
-	virtual bool SetC_0093FA5B(uint32_t value) = 0;          // +0x14
-	virtual bool SetD_0093FA5B(uint32_t value) = 0;          // +0x18
-	virtual bool SetE_0093FA5B(float value) = 0;             // +0x1C
-};
-
-class cISndPlayerParams_0093FA5B : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void SetRate_0093FA5B(float value) = 0;          // +0x18
-	virtual void SetMode_0093FA5B(uint32_t value) = 0;       // +0x1C
-};
-
 class cISndObject28_0093FA5B : public cIGZUnknown
 {
 public:
 	virtual uint32_t Get() = 0;                     // +0x0C
 	virtual uint32_t Get10_0093FA5B() = 0;                   // +0x10
-};
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGameB_0093FA5B
-{
-public:
-	cRZSysServPtrGameB_0093FA5B();
-	~cRZSysServPtrGameB_0093FA5B();
-	operator T*() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
-class cIGZService3AF85BB7_0093FA5B : public cIGZUnknown {};
-// the property map implementation (constructor 0x00939237, size 0x18)
-class cPropMapImpl_0093FA5B
-{
-public:
-	cPropMapImpl_0093FA5B();
-	uint32_t data[6];
-};
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();   // 0x0090DDF1
-class cISndIdSource2_0093FA5B : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void GetIdA_0093FA5B(uint32_t *id) = 0;   // +0x24
-	virtual void Unused10() = 0;
-	virtual void GetIdB_0093FA5B(uint32_t *id) = 0;   // +0x2C
-};
-class cISndObject28b_0093FA5B : public cIGZUnknown
-{
-public:
-	virtual bool Attach_0093FA5B(cIGZUnknown *object, uint32_t mode) = 0;   // +0x0C
 };
 
 class cIPropertyStore_0093FA5B : public cIGZUnknown

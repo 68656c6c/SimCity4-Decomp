@@ -1,49 +1,8 @@
 //@@block 0055F7B0
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_0055F7B0 { T v; W_prmw_0055F7B0() {} W_prmw_0055F7B0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0055F7B0 &operator=(T x) { v = x; return *this; } };
-struct cSC4Vehicle_00a9d380_VT_0055F7B0 {        // vtable 00a9d380, 25 slots (OpenSC4 ABI tables)
-    virtual int slot0_0055F7B0(int, int);   // +0x0
-    virtual int slot1_0055F7B0();   // +0x4
-    virtual int slot2_0055F7B0();   // +0x8
-    virtual int HasProperty_0055F7B0(int);   // +0xc
-    virtual int GetPropertyList_0055F7B0(int);   // +0x10
-    virtual int GetProperty_0055F7B0(int, int, int);   // +0x14
-    virtual int GetProperty_6_0055F7B0(int, int, int);   // +0x18
-    virtual int GetProperty_7_0055F7B0(int, int);   // +0x1c
-    virtual int GetProperty_8_0055F7B0(int, int);   // +0x20
-    virtual int GetProperty_9_0055F7B0(int);   // +0x24
-    virtual int AddProperty_0055F7B0(int, int, int, int);   // +0x28
-    virtual int AddProperty_11_0055F7B0(int, int, int);   // +0x2c
-    virtual int AddProperty_12_0055F7B0(int, int, int);   // +0x30
-    virtual int AddProperty_13_0055F7B0(int, int, int);   // +0x34
-    virtual int AddProperty_14_0055F7B0(int, int, int);   // +0x38
-    virtual int AddProperty_15_0055F7B0(int, int);   // +0x3c
-    virtual int CopyAddProperty_0055F7B0(int, int);   // +0x40
-    virtual int RemoveProperty_0055F7B0(int, int);   // +0x44
-    virtual int RemoveAllProperties_0055F7B0(int);   // +0x48
-    virtual int EnumProperties_0055F7B0(int, int, int);   // +0x4c
-    virtual int EnumProperties_20_0055F7B0(int, int);   // +0x50
-    virtual int CompactProperties_0055F7B0();   // +0x54
-    virtual int slot22_0055F7B0(int);   // +0x58
-    virtual int slot23_0055F7B0(int);   // +0x5c
-    virtual int slot24_0055F7B0(int);   // +0x60
-};
-struct cSC4Vehicle_00a9d3e4_VT_0055F7B0 {        // vtable 00a9d3e4, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_0055F7B0(int, int);   // +0x0
-    virtual int slot1_0055F7B0();   // +0x4
-    virtual int slot2_0055F7B0();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
 // ---- end generated types ----
-extern const float DAT_00b0a0b4_0055F7B0;
-extern const float DAT_00b0a0b8_0055F7B0;
-extern const float DAT_00a8825c_0055F7B0;
-extern const float DAT_00a9d170_0055F7B0;
-extern const float DAT_00a81054_0055F7B0;
 #include <math.h>
-int __cdecl G232Ftol_009EEF04_0055F7B0(float v);
 struct G232V_0055F7B0_0055F7B0 { float x, y, z; };
 struct G232Q_0055F7B0_0055F7B0 { char pad_0xad[0x47]; float f48; };
 struct G232P_0055F7B0_0055F7B0 { char pad_0xad0[0x28]; W_prmw_0055F7B0<float> f28; float f2c; char pad_0x30[0x60 - 0x30]; unsigned f60; };

@@ -1,5 +1,6 @@
 #include <list>
 #include <algorithm>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 // List allocator on the game's allocator service (allocate = 00413DD0, not inlined here).
 template <class T> struct ServiceAllocator_0069CCE0_0069CCE0 {
@@ -66,7 +67,6 @@ struct cIGZMessage2_0069CCE0_0069CCE0
 	virtual void vfn_0x64_0069CCE0(); virtual void vfn_0x68_0069CCE0(); virtual void vfn_0x6c_0069CCE0(); virtual void vfn_0x70_0069CCE0(); virtual void vfn_0x74_0069CCE0(); virtual void vfn_0x78_0069CCE0(); virtual void vfn_0x7c_0069CCE0();
 	virtual cISC4BuildingOccupant_0069CCE0_0069CCE0 *GetBuilding();   // +0x80
 };
-struct cRZRect { int left, top, right, bottom; };
 bool IsDeveloped_0069CCE0_0069CCE0(unsigned char zone);		 // 0x695260
 struct cISC4BuildingDevelopmentSimulator_0069CCE0_0069CCE0
 {

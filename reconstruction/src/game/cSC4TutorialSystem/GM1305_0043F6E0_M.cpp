@@ -1,8 +1,6 @@
 //@@block 0043F6E0
 void operator_delete_0090cf63(void *p);
 struct IR { virtual void v0(); virtual void v1(); virtual void Rel(); };
-struct Sub { void D_0090d990(); };
-extern char PTR_a861b8[], PTR_a861a4[], PTR_a86194[], PTR_a86190[], PTR_a86178[], PTR_a86160[], PTR_a8615c[];
 extern int DAT_00b20e88;
 struct G1305RP_43F6E0 { IR *p; __forceinline ~G1305RP_43F6E0() { if (p) p->Rel(); } };
 struct G1305BF_43F6E0 { void *p; __forceinline ~G1305BF_43F6E0() { if (p) operator_delete_0090cf63(p); } };

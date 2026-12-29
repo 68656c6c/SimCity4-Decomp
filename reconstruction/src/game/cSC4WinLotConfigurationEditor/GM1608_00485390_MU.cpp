@@ -28,7 +28,6 @@ struct Ident_00485390 {
   unsigned FUN_0047f050(Ident_00485390*);
 };
 struct Sel_00485390 { int kind; int _4; char* path; int _c[2]; };
-struct Win { V64 V16 V4 V4 V4 V4 V1 V1 V1 virtual void _d_00485390(); };
 struct WinC_00485390 {
   V16 V16 V16 V4 V4 virtual void s56(int,int);
   V4 V4 V1 V1 V1 virtual void s68(int,int);
@@ -45,7 +44,6 @@ struct Host {
   V1 V1 V1 virtual int s41(WinC_00485390*);
 };
 struct Cfg_00485390 { V1 V1 V1 virtual int s3(); W_prmw_00485390<int> _4_; W_prmw_00485390<long> f8; };
-struct Reg_00485390 { V4 V4 virtual int s8(int); };
 struct RegA_00485390 { V4 V1 V1 virtual void s6(Cfg_00485390*,int); V1 virtual int s8(int); };
 struct Chooser_00485390 { void FUN_0047ebb0(); };
 extern Mgr_00485390* g_b43ce0_00485390;

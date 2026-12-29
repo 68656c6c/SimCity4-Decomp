@@ -106,7 +106,6 @@ void  FUN_0046fe80(undefined4 *arg1, int arg2, undefined4 *arg3);
 void  FUN_0046fec0(int arg1, int arg2, undefined4 *arg3);
 void __fastcall FUN_0046ffc0(float *arg1, int _edx, float *arg2);
 int * __fastcall FUN_00470010(int *arg1, int _edx, int arg2, int arg3, int arg4, int arg5);
-bool __fastcall Write_00470130(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00470250(int arg1, int _edx, char arg2);
 undefined1 *  FUN_004702b0(undefined1 *arg1, undefined1 *arg2, undefined1 *arg3);
 void  FUN_00470330(char *arg1, char *arg2, int arg3);
@@ -192,8 +191,24 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct Occ470130 { char Write(int*); };
 int __cdecl Shl470130(int*, unsigned char);
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4FireOccupant_00470130 : public Occ470130
+{
+public:
+  bool Write(int *arg2);
+
+  char unknown_0x00[0x38];
+  undefined4 unknown_0x38;
+  undefined4 unknown_0x3c;
+  undefined4 unknown_0x40;
+  char unknown_0x44[0x8];
+  undefined4 unknown_0x4c;
+  int *unknown_0x50;
+  int *unknown_0x54;
+};
+
 #pragma code_seg(".text$00470130")
-bool __fastcall Write_00470130(int arg1, int _edx, int *arg2)
+bool cSC4FireOccupant_00470130::Write(int *arg2)
 {
 
   int i1;
@@ -201,15 +216,15 @@ bool __fastcall Write_00470130(int arg1, int _edx, int *arg2)
   int *pi4;
 
   VC1(arg2,7,3);
-  c2 = ((Occ470130*)arg1)->Write(arg2);
+  c2 = Occ470130::Write(arg2);
   if (c2 != '\0') {
-    VC1(arg2,9,*(undefined4 *)(arg1 + 0x38));
-    VC1(arg2,9,*(undefined4 *)(arg1 + 0x3c));
-    VC1(arg2,9,*(undefined4 *)(arg1 + 0x40));
-    FUN_005d99a0(arg2,*(undefined4 *)(arg1 + 0x4c));
-    VC1(arg2,9,*(int *)(arg1 + 0x54) - *(int *)(arg1 + 0x50) >> 2);
-    pi4 = *(int **)(arg1 + 0x50);
-    if (pi4 != *(int **)(arg1 + 0x54)) {
+    VC1(arg2,9,unknown_0x38);
+    VC1(arg2,9,unknown_0x3c);
+    VC1(arg2,9,unknown_0x40);
+    FUN_005d99a0(arg2,unknown_0x4c);
+    VC1(arg2,9,unknown_0x54 - unknown_0x50);
+    pi4 = unknown_0x50;
+    if (pi4 != unknown_0x54) {
       do {
         i1 = *pi4;
         pi4 = pi4 + 1;
@@ -221,7 +236,7 @@ bool __fastcall Write_00470130(int arg1, int _edx, int *arg2)
         if ((char)VC0(arg2,18) != '\0') {
           return false;
         }
-      } while (pi4 != *(int **)(arg1 + 0x54));
+      } while (pi4 != unknown_0x54);
     }
   }
   c2 = VC0(arg2,18);

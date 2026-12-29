@@ -27,74 +27,6 @@ public:
 	virtual int Compare2(const cSndValue &other) const = 0;
 };
 
-template <class T, uint32_t kType> class tSndValue : public cSndValue
-{
-public:
-	tSndValue() : value(0) {}
-	tSndValue(T v) : value(v) {}
-	virtual bool CopyFrom(const cSndValue *other)
-	{
-		if (other && other->GetType() == GetType())
-		{
-			value = static_cast<const tSndValue *>(other)->value;
-			return true;
-		}
-		return false;
-	}
-	virtual bool Assign(const cSndValue &other)
-	{
-		if (other.GetType() == GetType())
-		{
-			value = static_cast<const tSndValue &>(other).value;
-			return true;
-		}
-		return false;
-	}
-	virtual cSndValue *CloneInto(void *buffer) const
-	{
-		if (buffer)
-			new (buffer) tSndValue(*this);
-		return (cSndValue *)buffer;
-	}
-	virtual uint32_t GetType() const { return kType; }
-	virtual uint32_t GetSize() const { return sizeof(*this); }
-	virtual uint32_t GetDataSize() const { return GetSize() - 4; }
-	virtual int Compare(const cSndValue &other) const
-	{
-		const char *p = (const char *)&value;
-		const char *end = p + 4;
-		const char *q = (const char *)&static_cast<const tSndValue &>(other).value;
-		for (; p < end; p++, q++)
-		{
-			if (*p < *q)
-				return -1;
-			if (*p > *q)
-				return 1;
-		}
-		return 0;
-	}
-	virtual int Compare2(const cSndValue &other) const
-	{
-		const char *p = (const char *)&value;
-		const char *end = p + 4;
-		const char *q = (const char *)&static_cast<const tSndValue &>(other).value;
-		for (; p < end; p++, q++)
-		{
-			if (*p < *q)
-				return -1;
-			if (*p > *q)
-				return 1;
-		}
-		return 0;
-	}
-
-	T value;
-};
-
-
-typedef tSndValue<uint32_t, 0xEB61E4F7> cSndUint32Value;
-typedef tSndValue<float, 0xABC78708> cSndFloatValue;
-
 uint32_t SndPropertyIdFromIndex(uint32_t index);   // 0x009377C9
 
 class cIPropMap : public cIGZUnknown
@@ -138,26 +70,6 @@ public:
 	virtual void Unused26() = 0;
 	virtual void Unused27() = 0;
 	virtual uint32_t GetPosition() = 0;             // +0x70
-};
-
-class cISndPlayerEffect : public cIGZUnknown
-{
-public:
-	virtual bool SetA(float value) = 0;             // +0x0C
-	virtual bool SetB(float value) = 0;             // +0x10
-	virtual bool SetC(uint32_t value) = 0;          // +0x14
-	virtual bool SetD(uint32_t value) = 0;          // +0x18
-	virtual bool SetE(float value) = 0;             // +0x1C
-};
-
-class cISndPlayerParams : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void SetRate(float value) = 0;          // +0x18
-	virtual void SetMode(uint32_t value) = 0;       // +0x1C
 };
 
 class cISndObject28 : public cIGZUnknown

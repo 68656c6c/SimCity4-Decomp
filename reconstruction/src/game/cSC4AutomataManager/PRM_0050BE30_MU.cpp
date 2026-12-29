@@ -17,7 +17,6 @@ struct VF_0050BE30 { virtual float s0_0050BE30(); virtual float s1(); virtual fl
 struct AmNode_0050BE30 { AmNode_0050BE30 *next; AmNode_0050BE30 *prev; void *val; };
 // std::map node: left,parent,right at +0,+4,+8 (header), color +0xc, key +0x10, val +0x14
 struct AmMapNode_0050BE30 { AmMapNode_0050BE30 *left; AmMapNode_0050BE30 *parent; AmMapNode_0050BE30 *right; int color; int key; void *val; };
-struct AmMapIt_0050BE30 { AmMapNode_0050BE30 *n; };
 // Automaton object: vptr0 at +0, secondary vptr at +4 (calls through piVar[1])
 struct AmHN_0050BE30 { AmHN_0050BE30 *next; unsigned key; int val; };      // hash map node
 struct AmHIt_0050BE30 { AmHN_0050BE30 *n; int x; };
@@ -26,7 +25,6 @@ struct AmHash_0050BE30 {                                          // MSVC hash_m
     void Find(AmHIt_0050BE30 *out, const int *key);               // 006F1530
     AmHN_0050BE30 *FindN_0050BE30(unsigned key) { AmHN_0050BE30 *n = b[key % (e - b)]; while (n) { if (n->key == key) break; n = n->next; } return n; }
 };
-struct AmAuto_0050BE30 { void **vt0; void **vt1; };
 // Message object: virtual slot 2 = Release, 6 = QueryInterface-like
 struct cSC4AutomataManager_0050BE30 {
     void **vtbl;            // +0x00

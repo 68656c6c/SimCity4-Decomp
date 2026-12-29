@@ -1,14 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4RealisticOccupantFilter_VT {        // vtable 00a88084, 7 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int cSC4OccupantTypesFilter();   // +0x8
-    virtual int IsOccupantIncluded(int);   // +0xc
-    virtual int DoMessage(int);   // +0x10
-    virtual int IsPropertyHolderIncluded(int);   // +0x14
-    virtual int slot6(int);   // +0x18
-};
-// ---- end generated types ----
 //@@block 005E9990
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

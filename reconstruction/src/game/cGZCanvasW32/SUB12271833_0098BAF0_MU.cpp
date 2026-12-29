@@ -7,6 +7,7 @@
 #include <string>
 #include <list>
 #include <vector>
+#include "cRZRect.h"
 
 
 // Basic GZCOM types. Interface layouts follow the public gzcom-dll headers.
@@ -219,7 +220,6 @@ protected:
 };
 
 // ---- the message classes of dec MessagePool989960 (declared only) ----
-struct cRZPoint { int32_t x, y; };
 
 class cFixedSizeAllocator_0098BAF0
 {

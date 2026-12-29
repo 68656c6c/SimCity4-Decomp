@@ -60,9 +60,6 @@ public:
 	virtual ~cHtmlItem();
 	char body[0x24];
 };
-class cHtmlItemA : public cHtmlItem { public: cHtmlItemA(); };  // ctor 0x008FED20
-class cHtmlItemB : public cHtmlItem { public: cHtmlItemB(); };  // ctor 0x008FED48
-class cHtmlItemC : public cHtmlItem { public: cHtmlItemC(); };  // ctor 0x008FEDC4
 class cHtmlSink
 {
 public:
@@ -93,28 +90,9 @@ public:
 	int *Begin() { return *(int **)((char *)this + 0x1c); }
 	int *End() { return *(int **)((char *)this + 0x20); }
 };
-int RZStringToTagValue(cRZString *s);  // 0x008FE8D6 (cdecl, inferred name)
 extern std::set<int> gTagSet00B624E8;
 bool IsInTagSet(int tag, const std::set<int> &set);  // 0x008FEE4A (cdecl)
 
-struct cBrowserString
-{
-	char b[0x14];
-	cBrowserString &operator=(const cBrowserString &other);  // 0x00424380
-};
-class cHtmlDoc
-{
-public:
-	virtual ~cHtmlDoc();
-	char body[0x40];
-	cHtmlDoc(int a, int b, int c);  // 0x00908811
-};
-struct cRange
-{
-	int begin;
-	int end;
-};
-extern int gHtml62490, gHtml62498, gHtml6249c;
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
 class cHtmlParserView

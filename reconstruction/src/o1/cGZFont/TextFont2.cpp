@@ -1,16 +1,13 @@
 // flags: o1
 // Text measuring methods of the font class (inferred; slots are named by use).
 #include "gzcom.h"
+#include "cRZRect.h"
 
 int __cdecl Fn009106A9(const char *text, uint32_t length, int encoding);   // 0x009106A9: byte length of the next character
 
 struct sRect
 {
 	int left, top, right, bottom;
-};
-struct cRZPoint
-{
-	int x, y;
 };
 
 class cTextFont;

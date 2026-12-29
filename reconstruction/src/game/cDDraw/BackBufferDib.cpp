@@ -9,7 +9,6 @@ template<> struct Fill<0> {};
 
 extern "C"
 {
-	__declspec(dllimport) int __stdcall GetVersionExA(void *v);
 	__declspec(dllimport) void *__stdcall GetDC(void *hwnd);
 	__declspec(dllimport) int __stdcall ReleaseDC(void *hwnd, void *hdc);
 	__declspec(dllimport) int __stdcall GetDeviceCaps(void *hdc, int index);
@@ -22,20 +21,9 @@ extern "C"
 	__declspec(dllimport) int __stdcall DeleteObject(void *obj);
 	__declspec(dllimport) int __stdcall DeleteDC(void *hdc);
 	__declspec(dllimport) int __stdcall GdiFlush();
-	__declspec(dllimport) int __stdcall SetStretchBltMode(void *hdc, int mode);
-	__declspec(dllimport) int __stdcall BitBlt(void *hdc, int x, int y, int w, int h, void *src, int sx, int sy, uint32_t rop);
-	__declspec(dllimport) void *__stdcall LoadLibraryA(const char *name);
 	__declspec(dllimport) int __stdcall FreeLibrary(void *mod);
-	__declspec(dllimport) void *__stdcall GetProcAddress(void *mod, const char *name);
-	__declspec(dllimport) int __stdcall GetClientRect(void *hwnd, void *rc);
-	__declspec(dllimport) int __stdcall ClientToScreen(void *hwnd, void *pt);
 }
 
-struct sOSVersion   // OSVERSIONINFOA
-{
-	uint32_t size, major, minor, build, platform;
-	char text[128];
-};
 struct sBmi
 {
 	uint32_t biSize, biWidth, biHeight;
@@ -59,7 +47,6 @@ struct sSurf
 };
 
 bool IsWin95Dib();
-extern int gDibIsWin95;   // 0x00B623EC (0 unknown, 1 yes, 2 no)
 
 struct sMode { uint32_t index; uint32_t w, h, bpp, d4, d5, d6, d7, d8, d9, d10, d11, d12; };   // 0x34 bytes
 
@@ -391,8 +378,6 @@ struct sDDSD
 	uint32_t pfSize, pfFlags, pfFourCC, pfBpp, pfR, pfG, pfB, pfA;
 	uint32_t caps;
 };
-struct sRect { int l, t, r, b; };
-struct sDDCaps { uint32_t dwSize, dwCaps; char pad_0x8[0x17c - 8]; };
 struct sDDPF { uint32_t size, flags, fourcc, bpp, r, g, b, a; };
 
 class cDDraw : public cBackBufIf, public cRZRefCount

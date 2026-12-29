@@ -27,7 +27,6 @@
 typedef unsigned char uchar;
 typedef unsigned short ushort;
 struct tsiMemObject;
-struct InputStream { uchar *privateBase; int (*ReadToRamFunc)(void *, uchar *, unsigned long, unsigned long); char pad_0xad[0x230]; uchar f238; };
 struct GlyphClass { char pad_0xad[0x24]; long *f24; long f28; long f2c; char pad_0xad30[4]; short f34; short numPts; char pad_0xad3a[10]; short *y; short *x; };
 struct T1Font {
 	tsiMemObject *mem;      // 0
@@ -68,27 +67,9 @@ struct T1Font {
 	struct HashObj { char pad_0xad[0x24]; long *f24; long f28; long f2c; } *hash;   // +0x21c
 	long f220;
 };
-struct EncEntry { ushort code, a, b; char pad_0xad[6]; const char *name; };
-extern EncEntry g_encTable[0x120];   // 0x00AC56F8
 
-void *tsi_AllocMem(tsiMemObject *t, long size);   // 0x0089A670
-void *tsi_ReAllocMem(tsiMemObject *t, void *p, long size);   // 0x0089A714
-void tsi_Assert(tsiMemObject *t, int code);   // 0x0089A578
-uchar *ReadAllBytes(InputStream *in);   // 0x0089AB51
-GlyphClass *NewEmptyGlyph(tsiMemObject *mem, long a, long b, long c, long d);   // 0x008A2E14
-void GlyphPostA(GlyphClass *g);   // 0x008A2806
-void GlyphPostB();   // 0x0089F5C3
 void DeleteGlyph(GlyphClass *g);   // 0x008A2C7D
 GlyphClass *T1_GetGlyph(T1Font *t, ushort idx, short *outA, short *outB, long work, long limit);
-void *NewNameHash(tsiMemObject *mem, long n, void *cb, T1Font *t);   // 0x008A1F0E
-void HashAdd(void *h, long idx, long code, const char *name);   // 0x008A20FB
-int HashFind(void *h, long idx, long *out);   // 0x008A1FEA
-int T1_GetInt(T1Font *t, const char *key, int dflt);   // 0x008A0C86
-long T1_GetFixed(T1Font *t, const char *key, long dflt);   // 0x008A0D5D
-int T1_GetBool(T1Font *t, const char *key, int dflt);   // 0x008A0D30
-ushort T1_CharToGlyph(T1Font *t, ushort code);   // 0x008A0A72
-void T1Interp(T1Font *t, uchar *code, int len, int zero, long a, long b);   // 0x0089FCCE (/GL in the original)
-int T1NameMatch(T1Font *t, const char *name, ushort idx);
 
 
 

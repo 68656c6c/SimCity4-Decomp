@@ -10,73 +10,6 @@
 
 typedef void *HANDLE;
 
-class cIGZPersistDBRecord_0096F4CE : public cIGZUnknown
-{
-public:
-	virtual void Unknown03_0096F4CE() = 0;
-	virtual uint32_t GetAccessFlags_0096F4CE() = 0;
-	virtual bool Close() = 0;
-};
-
-class cIGZPersistDBSerialRecord_0096F4CE : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord_0096F4CE *AsIGZPersistDBRecord_0096F4CE() = 0;
-	virtual void GetFields04_0096F4CE() = 0;
-	virtual void GetFields05_0096F4CE() = 0;
-	virtual void GetFields06_0096F4CE() = 0;
-	virtual void GetFields07_0096F4CE() = 0;
-	virtual void GetFields08_0096F4CE() = 0;
-	virtual void GetFields09_0096F4CE() = 0;
-	virtual void GetFields10_0096F4CE() = 0;
-	virtual void GetFields11_0096F4CE() = 0;
-	virtual void GetFields12_0096F4CE() = 0;
-	virtual void GetFields13_0096F4CE() = 0;
-	virtual void GetFields14_0096F4CE() = 0;
-	virtual void GetFields15_0096F4CE() = 0;
-	virtual void GetFields16_0096F4CE() = 0;
-	virtual void GetFields17_0096F4CE() = 0;
-	virtual void GetFields18_0096F4CE() = 0;
-	virtual void GetFields19_0096F4CE() = 0;
-	virtual void GetFields20_0096F4CE() = 0;
-	virtual void GetFields21_0096F4CE() = 0;
-	virtual void GetFields22_0096F4CE() = 0;
-	virtual void GetFields23_0096F4CE() = 0;
-	virtual void GetFieldString_0096F4CE() = 0;
-	virtual void GetFieldResKey_0096F4CE() = 0;
-	virtual void GetFieldVariant_0096F4CE() = 0;
-	virtual bool GetFieldVoid_0096F4CE(void *data, uint32_t length) = 0;
-	virtual void SetFields28_0096F4CE() = 0;
-	virtual void SetFields29_0096F4CE() = 0;
-	virtual void SetFields30_0096F4CE() = 0;
-	virtual void SetFields31_0096F4CE() = 0;
-	virtual void SetFields32_0096F4CE() = 0;
-	virtual void SetFields33_0096F4CE() = 0;
-	virtual void SetFields34_0096F4CE() = 0;
-	virtual void SetFields35_0096F4CE() = 0;
-	virtual void SetFields36_0096F4CE() = 0;
-	virtual void SetFields37_0096F4CE() = 0;
-	virtual void SetFields38_0096F4CE() = 0;
-	virtual void SetFields39_0096F4CE() = 0;
-	virtual void SetFields40_0096F4CE() = 0;
-	virtual void SetFields41_0096F4CE() = 0;
-	virtual void SetFields42_0096F4CE() = 0;
-	virtual void SetFields43_0096F4CE() = 0;
-	virtual void SetFields44_0096F4CE() = 0;
-	virtual void SetFields45_0096F4CE() = 0;
-	virtual void SetFields46_0096F4CE() = 0;
-	virtual void SetFields47_0096F4CE() = 0;
-	virtual void SetFieldString_0096F4CE() = 0;
-	virtual void SetFieldResKey_0096F4CE() = 0;
-	virtual void SetFieldVariant_0096F4CE() = 0;
-	virtual bool SetFieldVoid_0096F4CE(const void *data, uint32_t length) = 0;
-	virtual uint32_t GetSize_0096F4CE() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition_0096F4CE() = 0;
-	virtual bool SeekAbsolute_0096F4CE(uint32_t position) = 0;
-	virtual bool SeekRelative_0096F4CE(int32_t offset) = 0;
-};
-
 class cIGZFile : public cIGZUnknown
 {
 public:
@@ -222,15 +155,6 @@ protected:
 	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
 private:
 	void *data;
-};
-
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
 };
 
 // the cGZPersistDBSegment base at +4 (only the slot used here)

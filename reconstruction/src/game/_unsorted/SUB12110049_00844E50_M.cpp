@@ -1,11 +1,7 @@
 // @place 00844E50 ?Blit_00844E50@@YAXPAIHUSurf_00844E50@@1UPar_00844E50@@@Z
 struct Surf_00844E50 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
 struct Par_00844E50 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; unsigned char t; char p[3]; };
-struct ARGB_00844E50 { unsigned a, r, g, b; };
 struct RGB_00844E50 { unsigned r, g, b; };
-unsigned __cdecl XB83c490_00844E50(unsigned d, unsigned s, int a);
-unsigned __cdecl XB845450_00844E50(unsigned d, unsigned s, int a);
-unsigned __cdecl XB84bd40_00844E50(unsigned d, unsigned s, int a);
 inline unsigned B555b_00844E50(unsigned d, unsigned s, int a)
 {
     return ((((s & 0x3e0) - (d & 0x3e0)) * a + ((d & 0xffffffe0) + 0x10) * 0x20 & 0x7c00) +

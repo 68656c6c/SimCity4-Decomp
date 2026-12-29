@@ -121,8 +121,6 @@ struct sDDSD_008F4530
 	uint32_t pfSize, pfFlags, pfFourCC, pfBpp, pfR, pfG, pfB, pfA;
 	uint32_t caps;
 };
-struct sRect_008F4530 { int l, t, r, b; };
-struct sDDCaps_008F4530 { uint32_t dwSize, dwCaps; char pad[0x17c - 8]; };
 struct sDDPF_008F4530 { uint32_t size, flags, fourcc, bpp, r, g, b, a; };
 
 class cDDraw_008F4530 : public cBackBufIf_008F4530, public cRZRefCount

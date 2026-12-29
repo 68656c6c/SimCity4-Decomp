@@ -69,6 +69,7 @@ struct cBrowserString
 
 #include <stdio.h>
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 struct cResKey3 { uint32_t type; uint32_t group; uint32_t instance; };
 class cPropVal;
 class cWinObj;
@@ -3741,12 +3742,6 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 // merge-vas: 00954212
 
 // text edit window (interface 0x231A1C57)
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int left, top, right, bottom;
-};
 #pragma code_seg(".text$0094E7C8")
 void ApplyKProps(cWinObj *win, PropBag *bag, bool apply)
 {

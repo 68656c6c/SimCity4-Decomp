@@ -6,6 +6,7 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
+#include "cRZRect.h"
 // cIGZString / cRZString copied from ep1/include (cIGZString made novtable: the original stores only the cRZString vptr)
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
@@ -128,13 +129,6 @@ public:
         return reinterpret_cast<void **>(&pointer);
     }
     T *pointer;
-};
-struct cRZPoint { int x, y; };
-struct cRZRect
-{
-	int left, top, right, bottom;
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
 };
 class cRZVariant
 {

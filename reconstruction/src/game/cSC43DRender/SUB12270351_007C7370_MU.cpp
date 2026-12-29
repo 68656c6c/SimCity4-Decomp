@@ -4,7 +4,6 @@
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 
-typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 
@@ -125,7 +124,6 @@ inline void cModelDrawKey_007C7370::Set(SC4QuadGridElement_007C7370 *element, co
 }
 
 void GetViewDepthPlane_007C7370(cDepthPlane_007C7370 &plane, cS3DViewUtilities_007C7370 *view);   // 0x007C2F80
-void SortBackToFront_007C7370(cModelDrawKey_007C7370 *keys, int count);                  // 0x007C5710
 void SortFrontToBack_007C7370(cModelDrawKey_007C7370 *keys, int count);                  // 0x007C56D0
 
 class cSC43DRender_007C7370

@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <vector>
 #include "gzcom.h"
+#include "cRZRect.h"
 
 // (the game's vector takes the resize value by reference and keeps the function out of line)
 template <class T> class cGameVector_0090A448 : public std::vector<T>
@@ -18,14 +19,6 @@ public:
 			insert(end(), n - size(), fill);
 	}
 	void resize(size_type n) { resize(n, T()); }
-};
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	int32_t left, top, right, bottom;
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b) { left = l; top = t; right = r; bottom = b; }
 };
 
 struct cHtmlCtx_0090A448

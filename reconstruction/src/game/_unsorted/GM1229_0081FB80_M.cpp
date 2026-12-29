@@ -46,7 +46,6 @@ void __fastcall GetMyAddress_0081F9C0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall GetMyPeerAddress_0081F9E0(int *arg1, int _edx, undefined4 arg2);
 int IsReadableAndOrWritable_0081FA60(...);
 void __fastcall Connect_0081FB50(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-bool __fastcall Accept_0081FB80(int *arg1, int _edx, int *arg2, char *arg3);
 char *  FUN_0081fc00();
 char *  FUN_0081fc06();
 char *  FUN_0081fc0c();
@@ -170,15 +169,26 @@ extern undefined PTR_PTR_00a81174;
 #define G9_16(p) G9_4(p##a) G9_4(p##b) G9_4(p##c) G9_4(p##d)
 struct I81FA { G9_16(a) G9_16(b) G9_16(c) G9_4(d) G9_4(e) G9_4(f) virtual void q0(); virtual void q1(); virtual void q2(); virtual bool s63(int *, int, char *); };
 struct I81FB { G9_4(a) G9_4(b) virtual void s8(int, int, int); };
+class cRZNetStreamSocket_0081FB80
+{
+public:
+  bool Accept(int *arg2, char *arg3);
+
+  char unknown_0x00[0x34];
+  int unknown_0x34;
+  int unknown_0x38;
+  int unknown_0x3c;
+};
+
 #pragma code_seg(".text$0081FB80")
-bool __fastcall Accept_0081FB80(int *arg1, int _edx, int *arg2, char *arg3)
+bool cRZNetStreamSocket_0081FB80::Accept(int *arg2, char *arg3)
 {
   bool c1;
 
-  c1 = ((I81FA *)arg1)->s63(arg2 + 2,(int)arg2 + 0x22,arg3);
+  c1 = reinterpret_cast<I81FA *>(this)->s63(arg2 + 2,(int)arg2 + 0x22,arg3);
   if ((c1) && (*arg3 != '\0')) {
     arg2[0x17] = 2;
-    ((I81FB *)arg2)->s8(arg1[0xd],arg1[0xe],arg1[0xf]);
+    ((I81FB *)arg2)->s8(unknown_0x34,unknown_0x38,unknown_0x3c);
   }
   return c1;
 }

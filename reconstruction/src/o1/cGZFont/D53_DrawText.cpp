@@ -6,9 +6,6 @@ typedef unsigned char uint8_t;
 #include <string.h>
 #pragma intrinsic(memset)
 
-void *newSvc(uint32_t size);   // 0x005E55E0
-void RZFree(void *p);          // 0x005E5620
-
 struct WBuf
 {
 	uint8_t *first, *last;
@@ -23,14 +20,7 @@ struct LList
 	void clear();   // 0x009A841F
 };
 struct cReset { void Reset(); };     // 0x008982BA
-void FreeHolder(void *p);            // 0x008976A4 (called with a member as the this pointer)
-struct cHolder { void Free(); };     // 0x008976A4
 template <class T> inline const T &Min(const T &a, const T &b) { return a < b ? a : b; }
-struct GrowBuf { void *mem; uint8_t *rows; uint32_t w, h, stride; };
-uint32_t NextCharLenA(const char *s, uint32_t n, int codepage);   // 0x00912588
-bool IsSpaceW(uint16_t c);   // 0x00896254
-uint32_t ConvertLen(const void *src, uint32_t cur, int codepage);   // 0x00910855
-int T2K_HasChar(void *t2k, uint16_t ch, uint32_t flags, int *err);   // 0x0089F538
 
 class cFontX
 {

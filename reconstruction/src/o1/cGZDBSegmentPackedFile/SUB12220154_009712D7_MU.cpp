@@ -22,65 +22,6 @@ public:
 	virtual bool Close() = 0;
 };
 
-class cIGZPersistDBSerialRecord_009712D7 : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord_009712D7 *AsIGZPersistDBRecord_009712D7() = 0;
-	virtual void GetFields04_009712D7() = 0;
-	virtual void GetFields05_009712D7() = 0;
-	virtual void GetFields06_009712D7() = 0;
-	virtual void GetFields07_009712D7() = 0;
-	virtual void GetFields08_009712D7() = 0;
-	virtual void GetFields09_009712D7() = 0;
-	virtual void GetFields10_009712D7() = 0;
-	virtual void GetFields11_009712D7() = 0;
-	virtual void GetFields12_009712D7() = 0;
-	virtual void GetFields13_009712D7() = 0;
-	virtual void GetFields14_009712D7() = 0;
-	virtual void GetFields15_009712D7() = 0;
-	virtual void GetFields16_009712D7() = 0;
-	virtual void GetFields17_009712D7() = 0;
-	virtual void GetFields18_009712D7() = 0;
-	virtual void GetFields19_009712D7() = 0;
-	virtual void GetFields20_009712D7() = 0;
-	virtual void GetFields21_009712D7() = 0;
-	virtual void GetFields22_009712D7() = 0;
-	virtual void GetFields23_009712D7() = 0;
-	virtual void GetFieldString_009712D7() = 0;
-	virtual void GetFieldResKey_009712D7() = 0;
-	virtual void GetFieldVariant_009712D7() = 0;
-	virtual bool GetFieldVoid_009712D7(void *data, uint32_t length) = 0;
-	virtual void SetFields28_009712D7() = 0;
-	virtual void SetFields29_009712D7() = 0;
-	virtual void SetFields30_009712D7() = 0;
-	virtual void SetFields31_009712D7() = 0;
-	virtual void SetFields32_009712D7() = 0;
-	virtual void SetFields33_009712D7() = 0;
-	virtual void SetFields34_009712D7() = 0;
-	virtual void SetFields35_009712D7() = 0;
-	virtual void SetFields36_009712D7() = 0;
-	virtual void SetFields37_009712D7() = 0;
-	virtual void SetFields38_009712D7() = 0;
-	virtual void SetFields39_009712D7() = 0;
-	virtual void SetFields40_009712D7() = 0;
-	virtual void SetFields41_009712D7() = 0;
-	virtual void SetFields42_009712D7() = 0;
-	virtual void SetFields43_009712D7() = 0;
-	virtual void SetFields44_009712D7() = 0;
-	virtual void SetFields45_009712D7() = 0;
-	virtual void SetFields46_009712D7() = 0;
-	virtual void SetFields47_009712D7() = 0;
-	virtual void SetFieldString_009712D7() = 0;
-	virtual void SetFieldResKey_009712D7() = 0;
-	virtual void SetFieldVariant_009712D7() = 0;
-	virtual bool SetFieldVoid_009712D7(const void *data, uint32_t length) = 0;
-	virtual uint32_t GetSize_009712D7() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition_009712D7() = 0;
-	virtual bool SeekAbsolute_009712D7(uint32_t position) = 0;
-	virtual bool SeekRelative_009712D7(int32_t offset) = 0;
-};
-
 class cIGZFile : public cIGZUnknown
 {
 public:
@@ -228,16 +169,6 @@ protected:
 private:
 	void *data;
 };
-
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
-};
-
 
 struct cGZPersistResourceKey
 {
@@ -389,12 +320,6 @@ public:
 	tWriteRecFile_009712D7(uint32_t position, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x00970C4D
 };
 
-class tWriteRecRAM_009712D7 : public tRecShell_009712D7
-{
-public:
-	tWriteRecRAM_009712D7(uint8_t *data, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x00970E67
-};
-
 // (buckets by instance)
 struct ResourceKeyHash_009712D7
 {
@@ -426,19 +351,6 @@ struct tHoleSetD_009712D7
 };
 
 class cIGZPersistResourceKeyFilter_009712D7;
-
-// the list of keys a segment fills in (a deque at +0x18)
-class cGZPersistResourceKeyList_009712D7 : public cIGZPersistResourceKeyList_009712D7
-{
-public:
-	cGZPersistResourceKeyList_009712D7();   // 0x00974E7A
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint32_t unknown04[4];
-	uint32_t refCount;           // +0x14
-	std::deque<cGZPersistResourceKey> keys;   // +0x18
-};
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
 class cIGZDBSegmentPackedFile_009712D7 : public cIGZUnknown
@@ -492,8 +404,6 @@ struct tDBPFHeader_009712D7
 	uint32_t indexMinorVersion, indexTableOffset;
 	char reserved1[28];
 };
-extern uint32_t gDBPFSignature_009712D7;   // 0x00B6363C
-extern "C" long __cdecl time(long *);   // 0x009EFB59
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile_009712D7, public cGZPersistDBSegment_009712D7
 {

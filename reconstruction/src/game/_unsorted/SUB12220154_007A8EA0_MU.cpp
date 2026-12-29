@@ -1,3 +1,5 @@
+#include "cRZRect.h"
+
 typedef unsigned int uint32_t;
 struct cIGZUnknown
 {
@@ -14,13 +16,6 @@ struct cISC4LotRef_007A8EA0
 	cISC4LotRef_007A8EA0() : object(0) {}
 	~cISC4LotRef_007A8EA0() { if (object) object->Release(); }
 	void **AsPPVoid();   // 0x4F20A0
-};
-class cRZRect
-{
-public:
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
 };
 struct cGZMessage
 {

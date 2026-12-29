@@ -1,13 +1,7 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cRZRect.h"
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-	void Offset(int dx, int dy) { left += dx; right += dx; top += dy; bottom += dy; }
-};
 #define SLOT_00776C30(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
 #define SLOT4_00776C30(n) SLOT_00776C30(n##0) SLOT_00776C30(n##4) SLOT_00776C30(n##8) SLOT_00776C30(n##c)
 class cIGZBuffer

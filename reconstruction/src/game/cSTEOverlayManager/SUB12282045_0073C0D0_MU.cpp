@@ -4,6 +4,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 
 class cOverlayTexture_0073C0D0
@@ -11,10 +12,6 @@ class cOverlayTexture_0073C0D0
 public:
 	void AddRef();                                   // 0x004664A0
 	void Release();                                  // 0x008090E0
-};
-struct cRZRect
-{
-	int left, top, right, bottom;
 };
 extern const float DAT_00b4b3c8_0073C0D0;                     // fill value of an unset vector component
 

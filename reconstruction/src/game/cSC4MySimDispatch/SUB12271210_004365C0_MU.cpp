@@ -1,15 +1,7 @@
 #include <deque>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-
-class cRZRect
-{
-public:
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 class cIGZMessageTarget2_004365C0;
 class cISC4Automaton_004365C0 : public cIGZUnknown

@@ -50,29 +50,6 @@ public:
 	virtual void Reset();   // slot 79
 };
 
-class cISel
-{
-public:
-	virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
-	virtual void p4(); virtual void p5();
-	virtual cISurf *Lookup(const void *key);   // slot 6
-};
-
-struct cKey3 { u32 k0, k1, k2; };
-
-class cPrimary
-{
-public:
-	virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
-	virtual void p4(); virtual void p5();
-	virtual cISurf *Lookup(const cKey3 *key);   // slot 6 (0x0098FCB0)
-	virtual void p7(); virtual void p8(); virtual void p9();
-	virtual bool Select(const cKey3 *key);      // slot 10 (0x0098E1F0)
-	char pad[0x7c - 4];
-	cISurf *cur;     // +0x7c
-	u8 b80, b81, b82;
-};
-
 class cSecondary
 {
 public:

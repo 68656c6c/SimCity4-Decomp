@@ -49,9 +49,7 @@ protected:
 template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template<> struct Fill<0> {};
-struct cSubF90 : Fill<19> { virtual void Do(const cRZString &s) = 0; };
 struct cObjF90 { virtual void v0(); virtual void AddRef(); virtual void Release(); };
-extern int gHtml62494;
 struct cElemF90
 {
 	cRZString s;
@@ -63,32 +61,6 @@ struct cElemF90
 struct VecF90 { cElemF90 *vb, *ve; };
 struct sStrF90 { void *vp; std::string s; unsigned rc; sStrF90(); sStrF90(const sStrF90 &o, unsigned pos = 0, unsigned cnt = (unsigned)-1); sStrF90 &operator=(const sStrF90 &o); };
 struct cSinkF90 { virtual void v0(); virtual void Add(void *item); };
-struct cAreaItemF90 { cAreaItemF90(); int pad[10]; int shape; };   // ctor 0x8FECE0
-struct cImgItemF90 { cImgItemF90(); int pad[7]; int align, size, width; char pct; };   // ctor 0x8FE60D
-struct cImageItemF90 { cImageItemF90(); int pad[8]; char sub[8]; cRZString *caption; int w, h, align, x; };   // ctor 0x90850E
-struct cLinkItemF90 { cLinkItemF90(); int pad[7]; cRZString *title; char rev; cRZString *href; cRZString *url; };   // ctor 0x90856D
-struct cMetaItemF90
-{
-	cMetaItemF90();   // ctor 0x9085A7
-	virtual ~cMetaItemF90();
-	char pad[0x18];
-	cRZString *s1c, *s20, *s24;
-	cRZString &Set1C(const sStrF90 &s);
-	cRZString &Set20(const sStrF90 &s);
-	cRZString &Set24(const sStrF90 &s);
-};
-struct cSetF90 { cRZString &Set28(const cRZString &s); };   // 0x900519
-struct cURLF90
-{
-	char b[0xc0];
-	cURLF90();   // 0x8216E0
-	~cURLF90();   // 0x8128A0
-	void Resolve(cRZString *s, cRZString *base);   // 0x823A90
-	cRZString *Get();   // 0x8216C0
-};
-struct cScopeVecF90 { void PushBack(void *const &p); };   // 0x8FF785
-int RZAlignValue(cRZString *s);   // 0x8FE92B (cdecl)
-unsigned int RZStringToULong(const char *s);   // 0x90FE93 (cdecl)
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 struct cViewF90 : Fill<16>
 {

@@ -1,13 +1,9 @@
 typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
-typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3();
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code();
+typedef int bool; typedef unsigned short wchar_t;
 #define true 1
 #define false 0
 #define swi(x) ((code*)0)
@@ -242,81 +238,9 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall QueryInterface_006A96C0(int *param_1, int _edx, uint param_2, int *param_3);
-undefined4 __fastcall FUN_006a97d0(int *param_1, int _edx, int param_2, int *param_3);
-void __fastcall FUN_006a9860(int *param_1, int _edx, uint param_2, int param_3);
-void __fastcall FUN_006a98d0(int param_1, int _edx, int param_2);
-void __fastcall FUN_006a9980(int param_1);
-void __fastcall FUN_006a9a70(int param_1, int _edx, uint param_2, int param_3);
-uint __fastcall Read_006A9B60(int param_1, int _edx, int *param_2);
-void __fastcall FUN_006aa240(int *param_1, int _edx, int *param_2, uint *param_3);
-void __fastcall FUN_006aa480(int param_1);
-undefined4 __fastcall FUN_006aa500(int param_1);
-undefined4 * __fastcall FUN_006aa610(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
-void __fastcall FUN_006aa700(int *param_1, int _edx, int *param_2, uint *param_3);
-int * __fastcall FUN_006aa7b0(int *param_1, int _edx, int *param_2, int param_3, uint *param_4);
-void __fastcall FUN_006aa9c0(int param_1, int _edx, int param_2, int *param_3);
-undefined4 * __fastcall FUN_006aab90(undefined4 *param_1);
 void __fastcall FUN_006aacb0(undefined4 *param_1);
-/* WARNING: Removing unreachable block (ram,0x006aad67) */ void __fastcall FUN_006aad50(int param_1, int _edx, int *param_2);
-undefined4 * __fastcall FUN_006aae20(undefined4 *param_1);
-uint * __fastcall FUN_006aaf80(int *param_1, int _edx, uint *param_2);
-undefined4  FUN_006ab000();
 undefined4 __fastcall FUN_006ab020(undefined4 param_1, int _edx, byte param_2);
-int * __fastcall FUN_006ab040(int *param_1, int _edx, int param_2, undefined1 param_3);
-void __fastcall FUN_006ab0c0(int *param_1, int _edx, int *param_2, undefined4 param_3);
-void __fastcall FUN_006ab1e0(int param_1, int _edx, int param_2);
-undefined4  FUN_006ab7a0();
-undefined4 * __fastcall FUN_006ab7c0(undefined4 *param_1, int _edx, byte param_2);
-void __fastcall FUN_006ab940(int *param_1, int _edx, int *param_2, float *param_3, undefined4 param_4);
-void __fastcall FUN_006abfd0(int *param_1, int _edx, float param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5);
-void  SetFundingPercentage_006AC1B0(undefined4 param_1, undefined4 param_2);
-undefined1  GetDispatchesAtStation_006AC710(int *param_1, uint *param_2, undefined4 *param_3, undefined4 *param_4);
-undefined4 __fastcall FUN_006ac7c0(int *param_1, int _edx, int *param_2);
-undefined4 __fastcall FUN_006ac860(int param_1);
-uint __fastcall Read_006AC970(int param_1, int _edx, int *param_2);
-undefined4 __fastcall CanDispatch_006AC9C0(int *param_1, int _edx, undefined4 param_2, char *param_3);
-undefined4 __fastcall FUN_006aca00(int *param_1, int _edx, int *param_2);
-uint FUN_0040daf0();
-uint FUN_0045d4f0();
-uint FUN_00497520();
-uint FUN_00497a00();
-uint FUN_0051ca60();
-uint FUN_005d17c0();
-uint FUN_005d9730();
-uint FUN_005d9fa0();
-uint FUN_005db3c0();
-uint FUN_005e55e0();
 uint FUN_005e5620();
-uint FUN_005fd480();
-uint FUN_005fe3c0();
-uint FUN_006809e0();
-uint FUN_006a98b0();
-uint FUN_006a9c50();
-uint FUN_006a9c90();
-uint FUN_006a9d10();
-uint FUN_006aa0a0();
-uint FUN_006aa170();
-uint FUN_006ab810();
-uint FUN_0090cf54();
-uint FUN_0090cf63();
-uint FUN_009133da();
-uint FUN_009134d6();
-uint FUN_009eef04();
-uint FUN_009eff60();
-extern undefined DAT_00b0d284;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43d04;
-extern undefined DAT_00b43d64;
-extern undefined DAT_00b49030;
-extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00ab0e94;
-extern undefined PTR_FUN_00ab0eb0;
-extern undefined PTR_FUN_00ab0f3c;
-extern undefined PTR_FUN_00ab0f58;
-extern undefined PTR_PTR_00a80784;
-extern uint iRam00000000;
 
 
 

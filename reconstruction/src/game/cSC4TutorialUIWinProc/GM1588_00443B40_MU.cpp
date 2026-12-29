@@ -1,13 +1,4 @@
 //@@block 00443B40
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4TutorialUIWinProc_VT_00443B40 {        // vtable 00a86378, 5 slots (OpenSC4 ABI tables)
-    virtual int slot0_00443B40(int, int);   // +0x0
-    virtual int slot1_00443B40();   // +0x4
-    virtual int slot2_00443B40();   // +0x8
-    virtual int DoWinProcMessage_00443B40(int, int);   // +0xc
-    virtual int DoWinMsg_00443B40(int, int, int, int, int);   // +0x10
-};
-// ---- end generated types ----
 template <class T> struct W_prmw_00443B40 { T v; W_prmw_00443B40() {} W_prmw_00443B40(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00443B40 &operator=(T x) { v = x; return *this; } };
 struct G147R_00443B40_00443B40 { char pad_0xad[8]; int a8; int ac; };
 struct G147Q_00443B40_00443B40 { G147R_00443B40_00443B40 *Look_004b5d10(int k); };

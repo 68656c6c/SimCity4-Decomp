@@ -1,14 +1,9 @@
 //@@block 006039C0
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
-typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3();
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code();
+typedef unsigned short wchar_t;
 #define true 1
 #define false 0
 #define swi(x) ((code*)0)
@@ -243,108 +238,11 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4  FUN_00602590();
-undefined4  FUN_00602640();
-undefined4  FUN_00602680();
-void __fastcall FUN_006026b0(int arg1);
-void  FUN_00602730(int *arg1, int *arg2);
-/* WARNING: Removing unreachable block (ram,0x00602a4f) */ /* WARNING: Removing unreachable block (ram,0x00602a27) */ /* WARNING: Removing unreachable block (ram,0x00602a72) */ bool __fastcall FUN_006027c0(int arg1);
-undefined4 * __fastcall FUN_00602aa0(undefined4 *arg1, int _edx, undefined1 arg2);
-undefined4 * __fastcall FUN_00602b00(undefined4 *arg1, int _edx, undefined4 *arg2, undefined4 arg3, undefined1 arg4);
-undefined4 * __fastcall FUN_00602b70(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined1 arg6);
-void __fastcall FUN_00602be0(undefined4 *arg1);
-undefined4 * __fastcall FUN_00602c30(undefined4 *arg1, int _edx, int arg2, undefined4 arg3, undefined1 arg4);
-void __fastcall FUN_00602cc0(undefined4 *arg1);
-bool __fastcall FUN_00602d00(int arg1);
-undefined4 * __fastcall FUN_00602e60(undefined4 *arg1, int _edx, byte arg2);
-undefined4 * __fastcall FUN_00602eb0(undefined4 *arg1, int _edx, undefined4 *arg2);
-undefined4 * __fastcall FUN_00602f10(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-uint __fastcall FUN_00602fb0(undefined4 arg1, int _edx, int *arg2, undefined4 arg3);
-undefined4 * __fastcall FUN_00603000(undefined4 *arg1);
-void  FUN_00603040(int *arg1, int arg2, undefined4 arg3, int *arg4);
-uint  FUN_00603220(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-undefined1  FUN_00603270(undefined4 arg1, undefined4 arg2, undefined4 arg3);
-char __fastcall FUN_00603300(int *arg1, int _edx, char arg2, undefined4 arg3);
-undefined4 * __fastcall FUN_00603520(undefined4 *arg1, int _edx, undefined4 *arg2, undefined4 arg3);
-undefined4 * __fastcall FUN_00603580(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-undefined4 __fastcall FUN_00603650(int *arg1, int _edx, int arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_00603710(int *arg1, int _edx, int *arg2, undefined4 arg3);
-void __fastcall FUN_006039c0(undefined4 *arg1);
-undefined4 * __fastcall FUN_00603c80(undefined4 *arg1);
-uint * __fastcall FUN_00603cf0(int *arg1, int _edx, uint *arg2);
-undefined4  FUN_00603d70(int arg1, undefined4 arg2, undefined4 arg3);
-void  FUN_00604690(int *arg1);
-undefined1  FUN_006046d0(int *arg1, undefined4 arg2, char arg3, int *arg4, int *arg5, int *arg6);
-uint  FUN_00604920(undefined4 arg1, int *arg2);
-bool  FUN_006049bf(int *arg1, undefined4 arg2, undefined4 arg3, int *arg4, undefined4 arg5, undefined4 arg6, int *arg7);
-bool  FUN_006049c6(int *arg1, undefined4 arg2, undefined4 arg3, int *arg4, undefined4 arg5, undefined4 arg6, int *arg7);
-undefined4 __fastcall FUN_00604bc0(int *arg1, int _edx, int arg2, undefined4 *arg3);
-uint FUN_00408480();
-uint FUN_004089b0();
-uint FUN_0044a490();
-uint FUN_0044d3a0();
-uint FUN_004e0960();
-uint FUN_004f20a0();
-uint FUN_005447b0();
-uint FUN_00578390();
-uint FUN_005dbdc0();
-uint FUN_005e55e0();
-uint FUN_005e5620();
-uint FUN_005fd5b0();
-uint FUN_006021c0();
-uint FUN_006038d0();
-uint FUN_00603a70();
-uint FUN_0061d060();
-uint FUN_008793ec();
-uint FUN_00892911();
-uint FUN_008d1030();
-uint FUN_008d1a30();
-uint FUN_0090cf54();
-uint FUN_0090cf63();
-uint FUN_0090ddf1();
-uint FUN_00913c1a();
-uint FUN_00913d7a();
-uint FUN_0091a1a6();
-uint FUN_0091a497();
-uint FUN_00a7bfa0();
-uint FUN_00a7bfc0();
-uint FUN_00a7bfe0();
-uint FUN_00a7c000();
-extern undefined DAT_00aa6e58;
-extern undefined DAT_00b43ca8;
-extern undefined DAT_00b43cbc;
-extern undefined DAT_00b43cc4;
-extern undefined DAT_00b43cd0;
-extern undefined DAT_00b43cdc;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43dc4;
-extern undefined DAT_00b43dc8;
-extern undefined DAT_00b43dd0;
-extern undefined DAT_00b43dd8;
-extern undefined DAT_00b43ddc;
-extern undefined DAT_00b43e00;
-extern undefined DAT_00b43e14;
-extern undefined DAT_00b43e28;
-extern undefined DAT_00b43e2c;
-extern undefined DAT_00b43e40;
-extern undefined DAT_00b43e54;
-extern undefined PTR_FUN_00604b8c;
-extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00a85478;
-extern undefined PTR_FUN_00a856cc;
-extern undefined PTR_FUN_00aa6e54;
-extern undefined PTR_FUN_00aa6e74;
-extern undefined PTR_LAB_00a280df_3_00aa6e70;
-extern undefined PTR_LAB_00aa6e6c;
-extern undefined _DAT_00b43dcc;
-extern uint iRam00000000;
-extern uint iRam00008040;
 
 /* mac: SL::OnView3DInit (mac 0002a0e0, calls) */
 struct G318V { virtual void a(); virtual void b(); virtual void Rel(); };
 extern char G318a_6039;
 void __cdecl G318Free(int p);
-void __fastcall G318L(int **t, int, int a);
 struct G318T_6039 { void L(int a); };
 #pragma code_seg(".text$006039C0")
 void __fastcall G318W_6039(int *t)

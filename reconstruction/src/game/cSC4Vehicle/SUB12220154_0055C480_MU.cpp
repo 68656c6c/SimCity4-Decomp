@@ -1,8 +1,8 @@
 #include <math.h>
+#include "cRZRect.h"
 #pragma intrinsic(sqrt)
 struct cS3DVector3_0055C480 { float x, y, z; };
 struct Vec2_0055C480 { float x, z; };
-struct cRZRect { int left, top, right, bottom; };
 class cISC4Lot_0055C480
 {
 public:

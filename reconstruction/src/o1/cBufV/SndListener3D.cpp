@@ -71,8 +71,6 @@ struct LV
 	LV *DeletingDtor(uint32_t flags);
 	bool QI(uint32_t iid, void **out);
 };
-struct sStr1C { void Init(); };   // 0x0087572D
-extern void *gB540A0;   // 0x00B540A0
 
 
 struct sInit1C
@@ -148,8 +146,6 @@ bool LV::QI(uint32_t iid, void **out)
 	return true;
 }
 
-
-struct sInit1CRaw { void Ctor(); };   // 0x0087572D
 
 #pragma code_seg(".text$0087574B")
 void LV::Dtor()

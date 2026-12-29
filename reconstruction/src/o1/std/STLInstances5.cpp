@@ -14,9 +14,6 @@
 
 typedef unsigned int u32;
 template <int K> struct L { bool operator()(u32 a, u32 b) const { return a < b; } };
-template <int K> struct LI { bool operator()(int a, int b) const { return a < b; } };
-template <int K> struct LS { bool operator()(const std::string &a, const std::string &b) const { return a < b; } };
-template <int K> struct H { size_t operator()(u32 a) const { return a; } };
 template <class T, int K> struct A : public std::allocator<T>
 {
 	template <class U> struct rebind { typedef A<U, K> other; };
@@ -28,7 +25,6 @@ template <class T, int K> struct A : public std::allocator<T>
 template <int N> struct S { u32 d[N]; };
 template <int N> inline bool operator==(const S<N> &a, const S<N> &b) { return a.d[0] == b.d[0]; }
 template <int N> inline bool operator<(const S<N> &a, const S<N> &b) { return a.d[0] < b.d[0]; }
-template <int K> struct LR { bool operator()(const cRZString &a, const cRZString &b) const { return a < b; } };
 template class std::vector<S<2>, A<S<2>, 1> >;
 template class std::vector<S<2>, A<S<2>, 2> >;
 template class std::vector<S<2>, A<S<2>, 3> >;

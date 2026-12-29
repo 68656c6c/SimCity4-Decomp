@@ -1,44 +1,4 @@
 //@@block 004D9970
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4ViewInputControlTerrainScrubber_00a92a00_VT_004D9970 {        // vtable 00a92a00, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0_004D9970(int, int);   // +0x0
-    virtual int slot1_004D9970();   // +0x4
-    virtual int slot2_004D9970();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-};
-struct cSC4ViewInputControlTerrainScrubber_00a92a10_VT_004D9970 {        // vtable 00a92a10, 30 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetLua_004D9970();   // +0x14
-    virtual int Initialize(int);   // +0x18
-    virtual int GetInstanceID();   // +0x1c
-    virtual int SetCursor(int);   // +0x20
-    virtual int SetCursor_9_004D9970(int);   // +0x24
-    virtual int SetWindow_004D9970(int);   // +0x28
-    virtual int OnMouseExit_004D9970();   // +0x2c
-    virtual int operator_new_004D9970();   // +0x30
-    virtual int CanHandleOccupant_004D9970(int);   // +0x34
-    virtual int OnKeyDown_004D9970(int, int);   // +0x38
-    virtual int OnKeyUp_004D9970(int, int);   // +0x3c
-    virtual int OnMouseDownL_004D9970(int, int, int);   // +0x40
-    virtual int CreateMaterialVariant_004D9970(int, int, int);   // +0x44
-    virtual int OnMouseUpL_004D9970(int, int, int);   // +0x48
-    virtual int CreateMaterialVariant_19_004D9970(int, int, int);   // +0x4c
-    virtual int OnMouseMove_004D9970(int, int, int);   // +0x50
-    virtual int Pick_004D9970(int, int, int, int);   // +0x54
-    virtual int OnMouseExit_22_004D9970();   // +0x58
-    virtual int slot23_004D9970();   // +0x5c
-    virtual int slot24_004D9970();   // +0x60
-    virtual int AmCapturing_004D9970();   // +0x64
-    virtual int slot26_004D9970(int);   // +0x68
-    virtual int EndInput_004D9970();   // +0x6c
-    virtual int PlayResultSound_004D9970(int);   // +0x70
-    virtual int FinalRelease_004D9970();   // +0x74
-};
-// ---- end generated types ----
 struct G171_K_004D9970_004D9970 { virtual void a0_004D9970(); virtual void a1_004D9970(); virtual void a2(); virtual void a3_004D9970(); virtual void a4_004D9970(); virtual void a5_004D9970(); virtual void a6_004D9970(); virtual void a7_004D9970(); virtual void a8(); virtual void a9_004D9970(); virtual void V28(unsigned char a); };
 struct G171_E_004D9970_004D9970 { virtual void a0_004D9970(); virtual void a1_004D9970(); virtual void a2(); virtual void a3_004D9970(); virtual void a4_004D9970(); virtual bool V14(); };
 struct G171_I_004D9970_004D9970 { virtual void a0_004D9970(); virtual void a1_004D9970(); virtual void a2(); virtual void a3_004D9970(); virtual void a4_004D9970(); virtual void a5_004D9970(); virtual void a6_004D9970(); virtual void a7_004D9970(); virtual void a8(); virtual void a9_004D9970(); virtual void a10_004D9970(); virtual void a11_004D9970(); virtual void a12_004D9970(); virtual void a13_004D9970(); virtual void a14_004D9970(); virtual void a15_004D9970(); virtual void a16_004D9970(); virtual void a17_004D9970(); virtual void a18_004D9970(); virtual void a19_004D9970(); virtual void a20_004D9970(); virtual void a21_004D9970(); virtual void a22_004D9970(); virtual void a23_004D9970(); virtual void a24_004D9970(); virtual void a25_004D9970(); virtual void a26_004D9970(); virtual void a27_004D9970(); virtual void a28_004D9970(); virtual void a29_004D9970(); virtual void a30_004D9970(); virtual void a31_004D9970(); virtual void a32_004D9970(); virtual void a33_004D9970(); virtual void a34_004D9970(); virtual void a35_004D9970(); virtual void a36_004D9970(); virtual void a37_004D9970(); virtual void a38_004D9970(); virtual void a39_004D9970(); virtual void a40_004D9970(); virtual void a41_004D9970(); virtual void a42_004D9970(); virtual void a43_004D9970(); virtual void Vb0(int a); };

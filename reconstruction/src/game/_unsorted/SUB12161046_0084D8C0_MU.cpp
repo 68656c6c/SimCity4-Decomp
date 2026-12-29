@@ -1,8 +1,6 @@
 #include "sc4_mmx.h"
 
 struct SpanSurface_0084D8C0 { int bits; int stride; unsigned w, h; int f4, f5; };
-struct Surf_0084D8C0 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
-struct Par_0084D8C0 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; };
 
 #define RGB4444X(v) ((((((v) & 0xfffff000) * 16 + ((v) & 0xf00)) * 16 + ((v) & 0xf0)) * 16 + ((v) & 0xf)) * 16)
 #define EXPAND4(t) ((((t) >> 4) & 0xf0f0f0f) + (t))
@@ -14,7 +12,6 @@ inline unsigned G8_0084D8C0(unsigned g) { return (g + (g >> 6)) & 0xff00; }
 #define EXPAND6(t) ((((t) >> 5) & 0x70007) + (t))
 
 struct ARGB_0084D8C0 { unsigned a, r, g, b; };
-unsigned FUN_008576b0_0084D8C0(unsigned d, unsigned s, int a);
 __forceinline unsigned To565_0084D8C0(unsigned m)
 {
     return ((m & 0xfc00) * 8 + (m & 0xf800f8) * 0x21) >> 8;

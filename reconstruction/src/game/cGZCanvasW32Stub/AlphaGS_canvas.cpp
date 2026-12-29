@@ -5,14 +5,6 @@
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
-class cIGZVariantStub
-{
-public:
-	virtual void S0(); virtual void S1(); virtual void S2();
-	virtual uint32_t GetType();   // slot 3
-	virtual uint32_t GetCount();   // slot 4
-};
-
 class cRZSystemService
 {
 public:

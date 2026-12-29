@@ -7,25 +7,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct O1 { V1 virtual void AddRef(); };
-struct Tag1 {};
-struct PV1 {
-    O1** b; O1** e; O1** c;
-    void reserve(unsigned n);
-    void insert_overflow(O1** pos, O1* const& x, const Tag1& t, unsigned n, bool atend);
-    static __forceinline O1** copy(O1** f, O1** l, O1** r)
-    {
-        if (f == l) return r;
-        int n = (char*)l - (char*)f;
-        return (O1**)((char*)memmove(r, f, n) + n);
-    }
-    __forceinline void erase(O1** f, O1** l) { e = copy(l, e, f); }
-    __forceinline void clear() { erase(b, e); }
-    __forceinline void push_back(O1* const& x)
-    {
-        if (e != c) { if (e) *e = x; ++e; }
-        else { Tag1 t; insert_overflow(e, x, t, 1, true); }
-    }
-};
 struct TN1 { int col; TN1* parent; TN1* left; TN1* right; int key; O1* val; };
 __forceinline TN1* inc1(TN1* n)
 {

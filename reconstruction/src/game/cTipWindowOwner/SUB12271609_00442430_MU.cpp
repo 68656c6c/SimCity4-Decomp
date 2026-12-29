@@ -1,5 +1,7 @@
 // cSC4TutorialUIWinProc_00442430::HighlightArea (00442430), declared so in the matched caller 00444480; interface names from the
 // class tables, member names inferred. The meaning of the task_00442430 types 4 and 0x10 is unknown.
+#include "cRZRect.h"
+
 #define V4_00442430(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 typedef unsigned int uint32_t;
 
@@ -26,8 +28,6 @@ public:
 private:
     T *mObject_00442430;
 };
-
-struct cRZRect { int left, top, right, bottom; };
 
 class cIGZUnknown
 {

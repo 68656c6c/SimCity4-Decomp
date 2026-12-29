@@ -2,7 +2,6 @@
 struct Surf_0083A240 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
 struct Par_0083A240 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; unsigned char t; char p[3]; };
 struct ARGB_0083A240 { unsigned a, r, g, b; };
-struct RGB_0083A240 { unsigned r, g, b; };
 inline unsigned B555b_0083A240(unsigned d, unsigned s, int a)
 {
     return ((((s & 0x3e0) - (d & 0x3e0)) * a + ((d & 0xffffffe0) + 0x10) * 0x20 & 0x7c00) +

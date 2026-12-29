@@ -124,8 +124,6 @@ public:
 
 struct sCommandEntry_008B5A40 { int key; cRZString a; cRZString b; sCommandEntry_008B5A40(); sCommandEntry_008B5A40(const sCommandEntry_008B5A40 &o); };
 typedef std::hash_map<unsigned, int> IndexMap_008B5A40;
-// 0x8B69A0: resize with a default entry
-struct cEntryVector_008B5A40 { void Resize(unsigned count); };
 struct cGZLua5CommandGenerator_008B5A40
 {
 	void *vtable; void *vtable2;

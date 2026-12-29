@@ -13,7 +13,6 @@ struct Str_004CA2C0_004CA2C0 : cRZString {
 struct Out_004CA2C0_004CA2C0 { D1_004CA2C0(a0) D1_004CA2C0(a1) virtual void V2(); D1_004CA2C0(a3) virtual void V4(Str_004CA2C0_004CA2C0 *); };
 struct Q_004CA2C0_004CA2C0 { D32_004CA2C0(a) D4_004CA2C0(b) D1_004CA2C0(c0) virtual bool V37(void *, unsigned, Out_004CA2C0_004CA2C0 **); };
 struct G_004CA2C0_004CA2C0 { D16_004CA2C0(a) D8_004CA2C0(b) D4_004CA2C0(c) D1_004CA2C0(d0) D1_004CA2C0(d1) D1_004CA2C0(d2) virtual bool V31(void *); };
-void __cdecl Free_0090cf63_004CA2C0(void *p);
 #pragma code_seg(".text$004CA2C0")
 char __cdecl F_004CA2C0_004CA2C0(Q_004CA2C0_004CA2C0 *p1, void *p2, char flag, void *p4)
 {

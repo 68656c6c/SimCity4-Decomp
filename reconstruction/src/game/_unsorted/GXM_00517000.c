@@ -1,12 +1,9 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
-typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned char undefined1;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code();
+typedef int bool; typedef unsigned short wchar_t;
 #define true 1
 #define false 0
 #define swi(x) ((code*)0)
@@ -241,90 +238,8 @@ typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; e
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall DoAnimationTick_00514D90(int *param_1);
-bool __fastcall FUN_00514e70(int *param_1, int _edx, undefined4 param_2);
-undefined4 __fastcall QueryInterface_00514F60(int *param_1, int _edx, int param_2, int *param_3);
-void  FUN_00515200(undefined4 param_1, undefined4 *param_2);
-ushort  FUN_00515250(float *param_1, float *param_2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ int __fastcall FUN_00515660(int *param_1, int _edx, float param_2, float param_3);
-void __fastcall FUN_00515770(int *param_1, int _edx, char param_2);
-undefined4 __fastcall FUN_00515870(int *param_1);
-void __fastcall FUN_00515a40(int *param_1, int _edx, int *param_2);
-void __fastcall FUN_00515bd0(int *param_1, int _edx, float *param_2, float *param_3);
-undefined1 __fastcall FUN_00515da0(int param_1, int _edx, int *param_2);
-void __fastcall FUN_00515e60(int *param_1, int _edx, float param_2, undefined4 param_3, undefined4 *param_4);
-int *  FUN_00516410(float param_1, float param_2, float param_3, int param_4, float param_5);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ int * __fastcall FUN_00516530(float param_1, int _edx, float *param_2, undefined4 *param_3, float *param_4);
-float10 __fastcall FUN_00516720(int param_1, int _edx, int *param_2);
-undefined4 __fastcall FUN_00516850(int *param_1);
-void __fastcall FUN_00516aa0(int *param_1);
-void __fastcall FUN_00516b40(int *param_1);
-void __fastcall FUN_00516c40(int param_1, int _edx, undefined4 *param_2);
-void __fastcall GetOccupantBoundingBox_00516EC0(int *param_1, int _edx, undefined4 *param_2);
 undefined1 __fastcall Shutdown_00517000(int param_1);
-undefined4 __fastcall AddControllers_00517060(int *param_1, int _edx, int *param_2);
-bool __fastcall FUN_005174d0(int param_1, int _edx, int *param_2);
-undefined1  FUN_00517880(int *param_1);
-void __fastcall FUN_00517a90(int *param_1, int _edx, int *param_2);
-void __fastcall FUN_00517b70(int *param_1, int _edx, int *param_2);
-undefined4 * __fastcall FUN_00517d40(undefined4 *param_1);
-void __fastcall FUN_00517f80(undefined4 *param_1);
-bool __fastcall FUN_00517fd0(int param_1, int _edx, int *param_2);
-bool __fastcall FUN_005180e0(int param_1, int _edx, int *param_2);
-undefined4 * __fastcall FUN_005181f0(undefined4 *param_1);
-undefined4 * __fastcall FUN_005182b0(undefined4 *param_1);
-uint __fastcall FUN_00518450(int param_1, int _edx, int *param_2);
-void __fastcall FUN_005184e0(int *param_1, int _edx, int *param_2);
-undefined4 *  FUN_005185c0(undefined4 *param_1, int param_2, undefined4 *param_3);
-void __fastcall HandlePostCityInit_00518660(int param_1);
-uint FUN_004b0390();
-uint FUN_00515080();
-uint FUN_00515180();
-uint FUN_00515220();
-uint FUN_00515290();
-uint FUN_00515d20();
-uint FUN_005163d0();
 uint Shutdown_005169F0();
-uint FUN_005171d0();
-uint FUN_0054dd00();
-uint FUN_005650a0();
-uint FUN_005d74d0();
-uint FUN_005d9730();
-uint FUN_005d99a0();
-uint FUN_005d9fd0();
-uint FUN_005da550();
-uint FUN_005da580();
-uint FUN_005f4250();
-uint FUN_006f1570();
-uint FUN_007d0410();
-uint FUN_007f7e50();
-uint FUN_0090cf54();
-uint FUN_0090cf63();
-uint FUN_0090f574();
-uint FUN_009133da();
-uint FUN_009134d6();
-uint FUN_009136b1();
-uint FUN_0091372e();
-uint FUN_00913a5c();
-uint FUN_009eef04();
-extern undefined DAT_00b227cc;
-extern undefined DAT_00b43cb8;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43cf4;
-extern undefined DAT_00b43dc8;
-extern undefined DAT_00b43dd8;
-extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00a95d74;
-extern undefined PTR_FUN_00a95d90;
-extern undefined PTR_FUN_00a95e30;
-extern undefined PTR_FUN_00a95ee8;
-extern undefined PTR_PTR_00a80784;
-extern undefined PTR_thunk_FUN_00514f60_00a95e48;
-extern undefined PTR_thunk_FUN_00514f60_00a95f00;
-extern undefined _DAT_00b09a14;
-extern undefined _DAT_00b09a20;
-extern uint iRam00000000;
 
 /* mac: cSC4AutomataController::DoAnimationTick (mac 000b4430, calls) */
 

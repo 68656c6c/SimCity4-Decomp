@@ -1,5 +1,4 @@
 //@@block 007862B0
-typedef unsigned int uint;
 extern void* PTR_FUN_00ab5494_007862B0[];
 template <class T> struct W_prmw_007862B0 { T v; W_prmw_007862B0() {} W_prmw_007862B0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_007862B0 &operator=(T x) { v = x; return *this; } };
 #include <string.h>
@@ -38,8 +37,6 @@ public:
 	virtual void Sprintf(const char *format, ...) = 0;
 };
 typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 class cRZString : public cIGZString, public std::string
 {
@@ -82,8 +79,6 @@ protected:
 	uint32_t refCount;
 };
 #include <new>
-void RZSTLFree_007862B0(void *);
-void *RZSTLAlloc_007862B0(uint32_t);
 #define VF(t, o) (*(t *)((char *)this + (o)))
 
 struct SubBudgetHdr_007862B0 {

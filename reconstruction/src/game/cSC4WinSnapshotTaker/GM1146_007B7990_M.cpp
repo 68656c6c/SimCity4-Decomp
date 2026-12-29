@@ -1,13 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4WinSnapshotAlbum_VT {        // vtable 00ab9e54, 6 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int operator_();   // +0x8
-    virtual int DoWinProcMessage(int, int);   // +0xc
-    virtual int DoWinMsg(int, int, int, int, int);   // +0x10
-    virtual int slot5(int);   // +0x14
-};
-// ---- end generated types ----
 //@@block 007B7990
 void* RZAlloc_90cf54(unsigned);
 void RZFree_90cf63(void*);

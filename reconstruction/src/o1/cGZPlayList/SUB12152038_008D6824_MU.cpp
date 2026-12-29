@@ -69,18 +69,6 @@ protected:
 	uint32_t refCount;
 };
 
-int RZGetFileTime_008D6824(const cRZString &path, int kind);   // 0x00918CB1 (cdecl)
-void RZConvertFromSystemEncoding_008D6824(cRZString *src, int32_t length, cRZString *dest);   // 0x00911466
-
-// comparator of the playlist sort: newest file first (holds the directory prefix)
-class cFileTimeCompare_008D6824
-{
-public:
-	cFileTimeCompare_008D6824(const cRZString &d);   // 0x008D3BE2
-	bool operator()(const cRZString &a, const cRZString &b) const;   // 0x008D3C67
-	cRZString dir;
-};
-
 // one playlist entry (Mac: cGZPlayListEntry_008D6824): title, path, length
 class cGZPlayListEntry_008D6824
 {
@@ -92,12 +80,6 @@ public:
 	cRZString title;
 	cRZString path;
 	uint32_t length;
-};
-
-class cDiskRadio_008D6824
-{
-public:
-	void ShufflePlayList_008D6824(cRZString &dir, std::list<cRZString> &items, int strategy);   // 0x008D5EC3
 };
 
 // playlist path / line helpers (the Mac names: cGZPlayList_008D6824::_FindNotOneOf ...)
@@ -126,28 +108,6 @@ public:
 };
 
 
-class cRZFile
-{
-public:
-	cRZFile(const cIGZString &path);                   // 0x00918C00
-	virtual ~cRZFile();                                // 0x00918C70
-	virtual bool Open(uint32_t access, uint32_t create, uint32_t share);   // 0x00919B00
-	virtual int32_t Length();                          // 0x009186F5
-	virtual bool Read(void *data, uint32_t size);      // 0x00918382
-	virtual bool Close();                              // 0x009188A5
-private:
-	uint8_t data[0x80 - 4];
-};
-
-bool RZPathAbsolute_008D6824(const cIGZString &src, cRZString *dst);   // 0x0091AA3B (cdecl)
-void RZPathDirectory_008D6824(cRZString *path, cRZString *dir);        // 0x0091A847 (cdecl)
-void RZPathFileName_008D6824(cRZString *path, cRZString *name, int flag);   // 0x0091A93D (cdecl)
-
-
-bool RZFileExists_008D6824(const cIGZString &path);   // 0x00919E96 (cRZFile::FileExists, static, cdecl)
-bool RZDirectoryExists_008D6824(const cRZString &path);   // 0x0091B312 (cdecl)
-extern const char *gRadioDirName_008D6824;     // 0x00B16064
-extern const char *gCallSignExt_008D6824;      // 0x00B16040
 // NM 008D6824 cGZPlayList_008D6824::ParsePLSFormat: [playlist] .ini style: FileN= / TitleN= / LengthN= triples until NumberOfEntries=; draft, flow approximate
 #pragma code_seg()
 

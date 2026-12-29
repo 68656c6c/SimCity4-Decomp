@@ -5,15 +5,7 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include "cRZString.h"
-
-struct cRZRect
-{
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b) { left = l; top = t; right = r; bottom = b; }
-
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 class cIGZFont_009B7B57 : public cIGZUnknown
 {

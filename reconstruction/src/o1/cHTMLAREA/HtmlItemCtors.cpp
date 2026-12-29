@@ -4,13 +4,7 @@
 // 0x00ACD614..0x00ACD8D4, plain items 0x00ACD530..0x00ACD588.
 #include <vector>
 #include "gzcom.h"
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 struct cHtmlCtx
 {

@@ -1,6 +1,5 @@
 // Methods of cSCLua's Lua-interface (this = object+0x40) that forward to the Lua
 // base object at +8 (this - 0x38); names inferred.
-typedef unsigned int uint32_t;
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -25,25 +24,11 @@ struct LuaB : Fill<0x74 / 4>
 	void *ToUserData(int idx);            // 0x008B7830
 };
 
-struct LuaObjIface : Fill<0x28 / 4>
-{
-	virtual int m28(int) = 0;
-	virtual int m2c(int) = 0;
-	virtual bool m30(int) = 0;
-	virtual bool m34(int) = 0;
-};
-
 struct LuaObjIfaceB : Fill<0x30 / 4>
 {
 	virtual bool m30(void *) = 0;
 };
 
-struct Factory2 : Fill<0x12C / 4>
-{
-	virtual int m12c(LuaObjIface *a, int b) = 0;
-	int Method7D0(LuaObjIface *o, int b);   // 0x008807D0
-	int Method820(LuaObjIface *o, int b);   // 0x00880820
-};
 struct LuaX : Fill<0xC0 / 4>
 {
 	virtual void m_c0() = 0;

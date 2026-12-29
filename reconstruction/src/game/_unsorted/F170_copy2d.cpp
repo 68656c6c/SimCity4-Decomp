@@ -9,8 +9,6 @@ void __cdecl RZMemSet(void *dst, u8 value, u32 size);   // 0x0090FFB1
 void __cdecl FastCopy(const void *src, void *dst, int n);   // 0x008DDFB0 (thunk through [0xB16104])
 void __cdecl FastCopyEnd();                                 // 0x008DDFC0 (thunk through [0xB5CA90])
 
-struct cDX7Obj { void Fn8E0100(); };   // 0x008E0100 (flush pending primitives)
-
 struct sSurf
 {
 	u8 *data;     // +0x00

@@ -6,7 +6,6 @@ struct G172St_00702290 {
     virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
     virtual bool vfn_0x48();
 };
-struct G172Date_00702290 { int x; };
 void FUN_005d9fd0(G172St_00702290* s, unsigned char v);
 void FUN_005da1a0(G172St_00702290* s, void* d);
 struct G172Sim_00702290 {

@@ -104,13 +104,6 @@ protected:
 class cIGZIStream_0040F710;
 class cIGZOStream_0040F710;
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();
-
 class cIGZOStream_0040F710 : public cIGZUnknown
 {
 public:
@@ -188,9 +181,6 @@ public:
 	cTextRef_0040F710(const char *s);     // 0x00417A30
 	virtual cIGZString &operator=(const cIGZString &other) { return CopyAssign_0040F710(other); }
 };
-
-extern const char *gTitleKey_0040F710;    // 0x00B07C68
-extern const char *gMessageKey_0040F710;  // 0x00B07C64
 
 class cISC4AdviceSubject_0040F710;
 // interface cISC4Advice_0040F710 (0x8A09F5F5), method order as in the vtable at 0x00A808B8
@@ -347,9 +337,7 @@ public:
 	virtual void GeneralMessagePostToTarget_0040F710(cRZMessage2Standard_0040F710 *msg, cIGZMessageTarget_0040F710 *target) = 0;
 };
 extern cIGZMessageServer2_0040F710 *gMessageServer_0040F710;   // 0x00B43CCC
-void __cdecl WriteObjectRef_0040F710(cIGZOStream_0040F710 *out, cIGZUnknown *object);   // 0x005D99A0
 
-class cISC4AdvisorSubjectI_0040F710;
 class cISC4Advisor_0040F710 : public cIGZUnknown
 {
 public:
@@ -382,36 +370,6 @@ struct sAdviceEntry_0040F710
 	cAdvRef_0040F710<cISC4Advice_0040F710> advice;
 	int32_t f4, f8, fc;
 };
-
-class cDateService_0040F710 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040F710() = 0; virtual void S06_0040F710() = 0;
-	virtual class cICalendar_0040F710 *GetCalendar_0040F710() = 0;         // +0x1C
-};
-class cICalendar_0040F710 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040F710() = 0; virtual void S06_0040F710() = 0;
-	virtual void S07_0040F710() = 0; virtual void S08() = 0; virtual void S09_0040F710() = 0; virtual void S10_0040F710() = 0;
-	virtual void S11_0040F710() = 0; virtual void S12() = 0; virtual void S13_0040F710() = 0; virtual void S14_0040F710() = 0;
-	virtual void S15_0040F710() = 0; virtual void S16() = 0; virtual void S17_0040F710() = 0; virtual void S18() = 0;
-	virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0;
-	virtual int32_t GetDay_0040F710() = 0;                   // +0x68
-};
-extern cDateService_0040F710 *gDateService_0040F710;   // 0x00B43D5C
-
-class cAdvSysI_0040F710 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040F710() = 0; virtual void S06_0040F710() = 0;
-	virtual void S07_0040F710() = 0; virtual void S08() = 0; virtual void S09_0040F710() = 0; virtual void S10_0040F710() = 0;
-	virtual void S11_0040F710() = 0; virtual void S12() = 0; virtual void S13_0040F710() = 0; virtual void S14_0040F710() = 0;
-	virtual void S15_0040F710() = 0; virtual void S16() = 0;
-	virtual void UnsubscribeFromEvent_0040F710(int32_t evt, cISC4Advisor_0040F710 *advisor) = 0;   // +0x44
-};
-extern cAdvSysI_0040F710 *gAdvisorSys_0040F710;   // 0x00B207C0
 
 struct cAdviceLess_0040F710
 {

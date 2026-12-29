@@ -103,13 +103,6 @@ protected:
 class cIGZIStream;
 class cIGZOStream;
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();
-
 class cIGZOStream : public cIGZUnknown
 {
 public:
@@ -282,10 +275,7 @@ public:
 
 extern cSC4AdvisorSystemI *gAdvisorSystem;   // 0x00B207C0
 extern cSC4EffectsMgrI *gEffectsMgr;         // 0x00B43DC4
-extern int gAdviceCounter;
 void __cdecl WriteSubject(cIGZOStream *out, cISC4AdviceSubject *subject);        // 0x005D99A0
-void __cdecl ReadSubject(cIGZIStream *in, uint32_t iid, void *outPtr, int flags); // 0x005D9730
-                   // 0x00B207C4
 
 // text reference: a cRZString plus a three-word key (class derived from cRZString,
 // vtable 0x00A812F8; constructor at 0x00417A30)
@@ -303,9 +293,6 @@ public:
 	void GetKey(sTextKey *key) const;   // 0x00602F70
 	int32_t keyA, keyB, keyC;
 };
-
-extern const char *gTitleKey;    // 0x00B07C68
-extern const char *gMessageKey;  // 0x00B07C64
 
 // interface cISC4Advice (0x8A09F5F5), method order as in the vtable at 0x00A808B8
 class cISC4Advice : public cIGZUnknown

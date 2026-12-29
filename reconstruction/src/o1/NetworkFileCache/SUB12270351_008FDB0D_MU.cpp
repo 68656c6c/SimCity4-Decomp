@@ -59,9 +59,6 @@ public:
 protected:
 	uint32_t refCount;
 };
-bool RZIsPathSeparator_008FDB0D(char c);                     // 0x005F8FE0
-bool RZIsValidDirectory_008FDB0D(const cRZString &dir);      // 0x0091B6CA
-bool MakeDirectory91B738_008FDB0D(const cRZString &dir);     // 0x0091B738
 
 extern "C" long __cdecl time(long *t);
 

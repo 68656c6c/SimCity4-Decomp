@@ -120,21 +120,10 @@ struct cF99Out : Fill<14> { virtual void WriteC(const char *s) = 0; virtual void
 struct cF99Be { virtual bool QueryInterface(u32 iid, void **out) = 0; virtual u32 AddRef() = 0; virtual u32 Release() = 0;
 	virtual void s3() = 0; virtual void s4() = 0; virtual void s5() = 0;
 	virtual void Dump(cF99Out *out) = 0; virtual void s7() = 0; virtual void s8() = 0; virtual const char *GetName() = 0; };
-struct cIFxAd;
-struct cF99BeD { unsigned char d[0x44]; cF99BeD(const char *name, cIFxAd *sink, bool flag); };   // 0x00935361
-
-template <class T> struct cF99Ref
-{
-	cF99Ref(T *q);   // 0x004F20C0
-	~cF99Ref() { if (p) p->Release(); }
-	T *p;
-};
 
 void *__cdecl F99RbInc(void *node);                                     // 0x0040D4C0
 struct cF99LogIfX;
 void __cdecl F99Fmt(cF99LogIfX *log, int value, cRZString *out);        // 0x00933BA6
-
-struct cF99LogBaseD { virtual void bv(); unsigned char data[0x18]; };
 
 struct cF99LogIfX
 {
@@ -151,7 +140,6 @@ struct cF99LogIfX
 	unsigned char pad_0x20[0x2C - 0x20];
 	cF99LockObj lock;          // +0x2C
 };
-struct cF99LogD : public cF99LogBaseD, public cF99LogIfX {};
 
 #pragma code_seg(".text$00933E24")
 void cF99LogIfX::ClearBackends()

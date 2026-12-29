@@ -1,11 +1,5 @@
 extern "C" unsigned strlen(const char *);
 #pragma intrinsic(strlen)
-void __cdecl FUN_0090cf63(void *);
-extern void *PTR_00a80810;
-struct Al0081E640 { char c; };
-struct Y0081E640 { char *a, *b, *c; void Range(const char *f, const char *l, const Al0081E640 &al); };
-struct SS0081E640 { void *vt; Y0081E640 y; int rc; };
-struct T0081E640 { int G(SS0081E640 *s, unsigned a, unsigned b, unsigned c); int F(const char *p, unsigned a, unsigned b, unsigned c); };
 //@@block 0081E640
 #include <string>
 extern char PTR_FUN_00a80810[];

@@ -35,10 +35,6 @@ struct d24Ios {
 	void InitB(d24Fb *sb);           // 0x0092B4EE
 	d24Loc Imbue9E8A90(const d24Loc &l);   // 0x009E8A90
 };
-struct d24Sub2 { char d[1]; void Init(); };                            // 0x0092BDB5
-struct d24Ostr { void *vptr; int gcount; char sub[1]; };
-struct d24Ostr2 { void *vptr; char sub[1]; int gcount; };
-struct d24StrOwner { char pad_0xad[0x10]; d24Delv *obj; void *vptr_; };
 
 #pragma code_seg(".text$0092B9C3")
 struct d24Owner { void *vptr; char pad_0xad[0xC]; char *held; void Dtor(); void Base(); };   // Base = 0x0092B62D

@@ -41,9 +41,6 @@ struct Exec {
 	int (*readCVT)(Exec *, int); // +0x54
 };
 extern "C" {
-int Round_To_Grid(Exec *, int, int); // 8AB5A6
-int FixMul6(int, int);                 // 8A1CB8
-int FixMul14(int a, unsigned short b);   // 8A1D20
 #pragma code_seg(".text$008ACF70")
 void Ins_Pop86(Exec *exc)
 {

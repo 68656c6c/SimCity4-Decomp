@@ -1,4 +1,5 @@
 #include <algorithm>
+#include "cRZRect.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
@@ -23,10 +24,6 @@ struct SC4DrawContext_007541C0
 	void SetIndexBuffer(int indexCount, const uint16_t *indices);                                // 0x007D2980
 	void DrawPrimsIndexed(int primType, int firstIndex, int indexCount);                         // 0x007D29C0
 	void DrawPrims(int primType, int format, int vertexCount, const cSurfaceVertex_007541C0 *vertices);   // 0x007D2990
-};
-struct cRZRect
-{
-	int left, top, right, bottom;
 };
 
 extern uint16_t *gRowIndices_007541C0;        // 0x00B4C6F4

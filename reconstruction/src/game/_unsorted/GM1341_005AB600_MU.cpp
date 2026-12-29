@@ -9,22 +9,6 @@ typedef unsigned long u32_005AB600;
 #define V4(o,off,a,b,c,d) ((int(__fastcall*)(void*,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d))
 #define V5(o,off,a,b,c,d,e) ((int(__fastcall*)(void*,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e))
 #define V6(o,off,a,b,c,d,e,f) ((int(__fastcall*)(void*,int,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e),(int)(f))
-extern "C" { void* FUN_0090cf54_005AB600(u32_005AB600); void FUN_0090cf63_005AB600(void*); }
-void FUN_005db4b0_005AB600(int*, int*);
-void FUN_005dad50_005AB600(int*, int*);
-void FUN_005a3cc0_005AB600(int*, int);
-void FUN_005daa80_005AB600(int*, u32_005AB600*);
-void FUN_005ab3f0_005AB600(int*, int);
-int* FUN_005ab4c0_005AB600(int*, int*);
-int* FUN_005ab510_005AB600(int*, int*);
-void FUN_00408420_005AB600(u32_005AB600,u32_005AB600,void*);
-void FUN_00408a70_005AB600(u32_005AB600,u32_005AB600,void*);
-void FUN_005888a0_005AB600(u32_005AB600);
-void FUN_005811f0_005AB600(int*, int);
-void FUN_00589af0_005AB600(int);
-void FUN_005a4ad0_005AB600(int*, int);
-int FUN_005ab920_005AB600(int,int,int);
-int FUN_005ab920_005AB600(int,int,int,void*,int);
 
 struct S408420_946_005AB600 { u32_005AB600 st, fi, en; void F(u32_005AB600,u32_005AB600,void*); void Z() { st = 0; fi = 0; en = 0; } };
 #pragma code_seg(".text$005AB600")

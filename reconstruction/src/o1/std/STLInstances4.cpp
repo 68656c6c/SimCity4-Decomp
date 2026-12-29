@@ -13,9 +13,6 @@
 #include <utility>
 
 typedef unsigned int u32;
-template <int K> struct L { bool operator()(u32 a, u32 b) const { return a < b; } };
-template <int K> struct LI { bool operator()(int a, int b) const { return a < b; } };
-template <int K> struct LS { bool operator()(const std::string &a, const std::string &b) const { return a < b; } };
 template <int K> struct H { size_t operator()(u32 a) const { return a; } };
 template <class T, int K> struct A : public std::allocator<T>
 {

@@ -1,3 +1,5 @@
+"/alternatename:?ReadTableAsArray19@@YA_NPAULua19@@AAUFV19@@H@Z=?F_005FC100_005FC100@@YAEPAUL_005FC100_005FC100@@PAUFV_005FC100_005FC100@@H@Z"
+"/alternatename:?ReadTableAsArray_0051F2A0@@YA_NPAVcIGZLuaState_0051F2A0@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z=?ReadTableAsArray_005FCE90@@YA_NPAUIScriptStack_005FCE90@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z"
 "/alternatename:?ReadTableAsArray_00522F30@@YA_NPAVcIGZLuaState_00522F30@@AAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z=?GetStringList_005FCB70@@YA_NPAUcIGZLua5Thread_005FCB70@@AAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z"
 "/alternatename:?ReadTableAsArray_00522F30@@YA_NPAVcIGZLuaState_00522F30@@AAV?$vector@MV?$allocator@M@_STL@@@_STL@@H@Z=?F_005FC100_005FC100@@YAEPAUL_005FC100_005FC100@@PAUFV_005FC100_005FC100@@H@Z"
 "/alternatename:?ReadTableAsArray_00523500@@YA_NPAVcIGZLuaState_00523500@@AAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z=?GetStringList_005FCB70@@YA_NPAUcIGZLua5Thread_005FCB70@@AAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z"
@@ -1003,5 +1005,3 @@
 "/alternatename:?RemoveRow@cF121Map@@QAEXHH@Z=?RemoveRow@?$cRZSparseMatrix@PAX@@QAE_NHH@Z"
 "/alternatename:?RemoveString@cGZWinCombo@@UAE_NH@Z=?RemoveString@cGZWinCombo_009CF6EC@@UAE_NH@Z"
 "/alternatename:?RemoveT@cPtrListT_009D74F5@@QAEXABQAUcChildQ_009D74F5@@@Z=?remove@?$list@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@_STL@@@_STL@@QAEXABQAVcIGZMessageTarget@@@Z"
-"/alternatename:?RemoveUnsupportedCharacters@cGZWinTextEdit_009BF5B7@@QAEIAAVcRZString@@@Z=?FilterStr@cTEOuter@@QAEIPAUcMsgStrX@@@Z"
-"/alternatename:?RemoveUnsupportedCharacters@cGZWinTextEdit_009C04FE@@QAEIAAVcRZString@@@Z=?FilterStr@cTEOuter@@QAEIPAUcMsgStrX@@@Z"

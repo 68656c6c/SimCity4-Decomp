@@ -1,5 +1,4 @@
 // flags: icl
-int lib1_A2DEA0i(void *p, int n, int e);
 extern unsigned char *lib1_tbl_B1C220[256];
 #pragma code_seg(".text$00A2CE50")
 void lib1_A2CE50(int *ow, int *oh, int w, int h, int bpp)

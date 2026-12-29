@@ -3,8 +3,6 @@
 // NM 0099C026 cGZWin::FadeStep: orig 443 B; time-based alpha ramp sent to the window draw sink
 // NM 0099C498 cGZWin::PlotPresent: orig 608 B; draws the window image through the draw object
 typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 
@@ -25,13 +23,6 @@ template <int O, class R, class A, class B, class C> __forceinline R vcall(void 
 template <int O, class R, class A, class B, class C, class D> __forceinline R vcall(void *o, A a, B b, C c, D d) { return ((VT4<O, R, A, B, C, D> *)o)->s(a, b, c, d); }
 template <int O, class R, class A, class B, class C, class D, class E> __forceinline R vcall(void *o, A a, B b, C c, D d, E e) { return ((VT5<O, R, A, B, C, D, E> *)o)->s(a, b, c, d, e); }
 template <int O, class R, class A, class B, class C, class D, class E, class F> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f) { return ((VT6<O, R, A, B, C, D, E, F> *)o)->s(a, b, c, d, e, f); }
-struct Rect { int l, t, r, b; };
-void RZFree(void *);   // 0x005E5620
-void *RZSTLAlloc(unsigned int);   // 0x0090CF54
-void RZSTLFree(void *);   // 0x0090CF63
-struct SvcG { void *p; SvcG(); ~SvcG(); };   // 0x00449560 / 0x004495C0
-extern "C" int __cdecl clock(void);   // 0x009F361F
-extern void *g_bac058;   // 0x00BAC058
 
 struct cIW
 {

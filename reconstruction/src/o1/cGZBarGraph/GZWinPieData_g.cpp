@@ -2,8 +2,7 @@
 // Element draw of a data interface of the cGZWinPie family (names inferred).
 #include <stddef.h>
 #include "gzcom.h"
-
-struct cRZRect { int32_t left, top, right, bottom; };
+#include "cRZRect.h"
 
 class cIGZPieCanvas : public cIGZUnknown
 {

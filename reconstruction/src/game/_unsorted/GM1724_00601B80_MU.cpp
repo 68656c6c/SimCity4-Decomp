@@ -72,8 +72,6 @@ protected:
 	uint32_t refCount;
 };
 #include <new>
-void RZSTLFree_00601B80(void *);
-void *RZSTLAlloc_00601B80(uint32_t);
 #include <map>
 #include <utility>
 typedef std::pair<uint32_t, uint32_t> G1724P_00601B80_00601B80;

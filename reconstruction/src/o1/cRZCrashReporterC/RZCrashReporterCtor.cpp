@@ -65,27 +65,6 @@ template class std::vector<cRZString>;
 #include <windows.h>
 #include <new>
 
-class cRZTime
-{
-public:
-	cRZTime();   // 0x00470B50
-	uint32_t Hour() const;     // 0x00417870
-	uint32_t Minute() const;   // 0x004178B0
-	uint32_t mTime;
-};
-
-class cRZDate
-{
-public:
-	cRZDate();   // 0x0091307C
-	uint32_t Year() const;
-	uint32_t Month() const;
-	uint32_t DayOfMonth() const;
-	virtual void NameOfDayString(cRZString &out, uint32_t format) const;
-	virtual void NameOfMonthString(cRZString &out, uint32_t format) const;
-	uint32_t dateCode;
-};
-
 // (a text file the reporter writes: the object at +0x64 of the reporter, 0xB4 bytes)
 class cRZTextFileX
 {
@@ -102,62 +81,10 @@ public:
 	uint8_t pad1[0xB4 - 0x19];
 };
 
-// (a 0x30-byte record of the crash reporter's stack walk; members inferred)
-struct sCrashRec
-{
-	cRZString a;      // +0x00
-	cRZString b;      // +0x14
-	uint32_t x;       // +0x28
-	uint32_t y;       // +0x2C
-	sCrashRec();
-	sCrashRec(const sCrashRec &o);
-	sCrashRec &operator=(const sCrashRec &o);
-};
-
-class cRZCrashReporterX
-{
-public:
-	void MakeFileNames();               // 0x0091E64D
-	cRZString name0;             // +0x00
-	cRZString name1;             // +0x14
-	cRZString name2;             // +0x28
-	cRZString name3;             // +0x3C
-	cRZString dumpFileName;      // +0x50
-	cRZTextFileX sub;            // +0x64
-};
-
-bool __cdecl RZIsValidDirectory(const cRZString &path);   // 0x0091B6CA
-bool __cdecl MakeDirectory91B738(const cRZString &path);  // 0x0091B738
 void RZGetModulePath(cRZString &path);                   // 0x00912467
 void __cdecl CombinePath91A847(cRZString &base, cRZString &sub);   // 0x0091A847
 
 
-class cRZDirectoryX
-{
-public:
-	cRZDirectoryX(const cRZString &path, bool readDirEntriesImmediately, bool includeCurrentDotDir, bool includeParentDotDir);   // 0x0091BD31
-	~cRZDirectoryX();                                                              // 0x0091B2F7
-	bool ChangeDirectory(const cRZString &path, bool readDirEntriesImmediately);   // 0x0091BCAD
-	void SetNewDirectoryEntryFilter(const cRZString &filter, bool readDirEntriesImmediately);   // 0x0091BCD7
-	bool ReadDirectorySpecificEntriesIntoStringList(std::list<cRZString> &list, uint32_t flags);   // 0x0091B36E
-	uint8_t data[0x34];
-};
-
-class cRZCrashReporterY : public cRZCrashReporterX
-{
-public:
-	void SetDirectory(const cRZString &dir);                          // 0x0091EFF9
-	void SetNames(const cRZString &n1, const cRZString &n2);          // 0x0091F02C
-	void ListFiles(std::list<cRZString> &files);                      // 0x0091F04B
-	bool HasFiles();                                                  // 0x0091F8B9
-};
-
-class cRZCrashReporterZ : public cRZCrashReporterY
-{
-public:
-	void WriteStackFallback(CONTEXT *context);   // 0x0091F6DC
-	void WriteHexDump(uint32_t address, const uint8_t *data, uint32_t length, int groupsPerLine, int bytesPerGroup, int align);   // 0x0091EA04
-};
 __forceinline void SetName(cRZString &out, const char *s)
 {
 	cRZString t(s);
@@ -184,7 +111,6 @@ struct cLBx
 	void *head;
 	cLBx &Init(const cAlloc48 &a);       // 0x004F5A00 (ctor)
 };
-extern cRZCrashReporterX *gRZCrashReporterX;   // 0x00B62940
 std::string operator+(const std::string &a, const char *b);   // (the library's, 0x0041E270)
 
 class cRZCrashReporterC

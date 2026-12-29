@@ -1,13 +1,10 @@
 //@@block 004F62C0
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_004F62C0; typedef unsigned int undefined4; typedef unsigned long long undefined5_004F62C0;
-typedef unsigned long long undefined6_004F62C0; typedef unsigned long long undefined7_004F62C0; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_004F62C0; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_004F62C0; typedef unsigned int uint3_004F62C0;
-typedef int code(...); typedef long double float10_004F62C0; typedef unsigned short wchar16_004F62C0; typedef int bool32_004F62C0;
-typedef unsigned int dword_004F62C0; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_004F62C0;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned char undefined;
+typedef unsigned long long ulonglong_004F62C0; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_004F62C0;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -240,78 +237,9 @@ typedef unsigned int dword_004F62C0; typedef unsigned short word; typedef unsign
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void  FUN_004f4442_004F62C0(...);
-undefined4 __fastcall FUN_004f53e0_004F62C0(int arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_004f5520_004F62C0(float *arg1, int _edx, float *arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_004f55a0_004F62C0(float *arg1, int _edx, float *arg2);
-undefined4  FUN_004f5610_004F62C0(undefined4 arg1, undefined4 arg2);
-undefined4 __fastcall FUN_004f56b0_004F62C0(int arg1, int _edx, int arg2, undefined4 arg3);
-undefined4 __fastcall Shutdown_004F5700_004F62C0(int *arg1);
-void __fastcall FUN_004f5900_004F62C0(int arg1);
-undefined4 __fastcall FUN_004f5ab0_004F62C0(int arg1);
-undefined4 __fastcall FUN_004f5af0_004F62C0(int arg1, int _edx, int arg2);
-undefined4 __fastcall FUN_004f5b80_004F62C0(int arg1);
-undefined4 __fastcall FUN_004f5bf0_004F62C0(int arg1);
-undefined4 __fastcall FUN_004f5e30_004F62C0(int arg1, int _edx, int arg2, int arg3, undefined1 arg4, undefined4 arg5, undefined4 arg6, undefined4 arg7);
-undefined4 __fastcall FUN_004f5f20_004F62C0(int arg1);
-undefined4 __fastcall FUN_004f6050_004F62C0(int arg1, int _edx, undefined4 *arg2);
-undefined4 * __fastcall FUN_004f6140_004F62C0(undefined4 *arg1);
-void __fastcall FUN_004f62c0_004F62C0(undefined4 *arg1);
-undefined4 * __fastcall FUN_004f6340_004F62C0(undefined4 *arg1);
-void __fastcall FUN_004f63b0_004F62C0(int arg1, int _edx, int arg2, uint arg3, undefined4 *arg4);
-undefined4 __fastcall FUN_004f64f0_004F62C0(int *arg1, int _edx, undefined4 arg2, int arg3, int arg4);
-undefined1 __fastcall ClearLayer_004F65C0_004F62C0(int arg1, int _edx, int arg2);
-undefined4 __fastcall ClearAllLayers_004F6620_004F62C0(int arg1, int _edx, uint arg2, char arg3);
-undefined4 __fastcall FUN_004f67c0_004F62C0(int arg1);
-undefined4 __fastcall DestroyLayer_004F6A00_004F62C0(int *arg1, int _edx, int arg2);
-void  FUN_004f6ab0_004F62C0(int arg1, uint *arg2, int arg3);
-undefined4 __fastcall RemoveInstance_004F6B30_004F62C0(int arg1, int _edx, int arg2, undefined4 arg3);
-undefined1 __fastcall GetDistributedGroupPositionsAvgIntersected_004F7850_004F62C0(int arg1, int _edx, int arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 *arg6, undefined4 arg7, undefined4 arg8);
-undefined1 __fastcall GetDistributedGroupPositionsAvg_004F7AF0_004F62C0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 *arg5, undefined4 arg6, undefined4 arg7);
-undefined4  FUN_004f7fd0_004F62C0(undefined4 *arg1);
-uint __fastcall FUN_004f8070_004F62C0(int arg1);
-uint FUN_00430310_004F62C0(...);
-uint FUN_004e8490_004F62C0(...);
-uint FUN_004edf00_004F62C0(...);
-uint FUN_004f5310_004F62C0(...);
-uint FUN_004f5670_004F62C0(...);
-uint FUN_004f58b0_004F62C0(...);
-uint FUN_004f5970_004F62C0(...);
-uint FUN_004f5c70_004F62C0(...);
-uint FUN_004f5cd0_004F62C0(...);
-uint FUN_004f5d50_004F62C0(...);
-uint FUN_004f6e60_004F62C0(...);
-uint FUN_004f8030_004F62C0(...);
-uint FUN_005447b0_004F62C0(...);
-uint FUN_005650a0_004F62C0(...);
-uint FUN_005e55e0_004F62C0(...);
-uint FUN_005e5620_004F62C0(...);
-uint FUN_007266f0_004F62C0(...);
-uint FUN_007d2a50_004F62C0(...);
-uint FUN_008793ec_004F62C0(...);
-uint FUN_0088fedf_004F62C0(...);
-uint FUN_00890198_004F62C0(...);
-uint FUN_008905c4_004F62C0(...);
-uint FUN_0090cf54_004F62C0(...);
-uint FUN_0090cf63_004F62C0(...);
-uint FUN_0090cf9a_004F62C0(...);
-uint FUN_0090cff9_004F62C0(...);
-uint FUN_0090d031_004F62C0(...);
-uint FUN_00930b02_004F62C0(...);
-uint FUN_00930b91_004F62C0(...);
-uint FUN_009eef04_004F62C0(...);
-uint FUN_00a6d837_004F62C0(...);
-extern undefined DAT_00b098ac_004F62C0;
-extern undefined DAT_00b21ae8_004F62C0;
-extern undefined DAT_00b21aec_004F62C0;
-extern undefined DAT_00b21af0_004F62C0;
-extern undefined PTR_FUN_00a80810_004F62C0;
 extern undefined PTR_FUN_00a942f8_004F62C0;
 extern undefined PTR_FUN_00a94308_004F62C0;
 extern undefined PTR_FUN_00a94340_004F62C0;
-extern undefined PTR_PTR_00a81174_004F62C0;
-extern undefined PTR_PTR_00a93658_004F62C0;
-extern undefined _DAT_00b0989c_004F62C0;
 
 
 struct V0_004F62C0 { virtual int s0_004F62C0(); virtual int s1(); virtual int s2(); virtual int s3_004F62C0(); virtual int s4_004F62C0(); virtual int s5_004F62C0(); virtual int s6_004F62C0(); virtual int s7_004F62C0(); virtual int s8_004F62C0(); virtual int s9_004F62C0(); virtual int s10_004F62C0(); virtual int s11_004F62C0(); virtual int s12_004F62C0(); virtual int s13_004F62C0(); virtual int s14_004F62C0(); virtual int s15_004F62C0(); virtual int s16_004F62C0(); virtual int s17_004F62C0(); virtual int s18_004F62C0(); virtual int s19_004F62C0(); virtual int s20_004F62C0(); virtual int s21_004F62C0(); virtual int s22_004F62C0(); virtual int s23_004F62C0(); virtual int s24_004F62C0(); virtual int s25_004F62C0(); virtual int s26_004F62C0(); virtual int s27_004F62C0(); virtual int s28_004F62C0(); virtual int s29_004F62C0(); virtual int s30_004F62C0(); virtual int s31_004F62C0(); virtual int s32_004F62C0(); virtual int s33_004F62C0(); virtual int s34_004F62C0(); virtual int s35_004F62C0(); virtual int s36_004F62C0(); virtual int s37_004F62C0(); virtual int s38_004F62C0(); virtual int s39_004F62C0(); virtual int s40_004F62C0(); virtual int s41_004F62C0(); virtual int s42_004F62C0(); virtual int s43_004F62C0(); virtual int s44_004F62C0(); virtual int s45_004F62C0(); virtual int s46_004F62C0(); virtual int s47_004F62C0(); virtual int s48_004F62C0(); virtual int s49_004F62C0(); virtual int s50_004F62C0(); virtual int s51_004F62C0(); virtual int s52_004F62C0(); virtual int s53_004F62C0(); virtual int s54_004F62C0(); virtual int s55_004F62C0(); virtual int s56_004F62C0(); virtual int s57_004F62C0(); virtual int s58_004F62C0(); virtual int s59_004F62C0(); virtual int s60_004F62C0(); virtual int s61_004F62C0(); virtual int s62_004F62C0(); virtual int s63_004F62C0(); virtual int s64_004F62C0(); virtual int s65_004F62C0(); virtual int s66_004F62C0(); virtual int s67_004F62C0(); virtual int s68_004F62C0(); virtual int s69_004F62C0(); virtual int s70_004F62C0(); virtual int s71_004F62C0(); virtual int s72_004F62C0(); virtual int s73_004F62C0(); virtual int s74_004F62C0(); virtual int s75_004F62C0(); virtual int s76_004F62C0(); virtual int s77_004F62C0(); virtual int s78_004F62C0(); virtual int s79_004F62C0(); virtual int s80_004F62C0(); virtual int s81_004F62C0(); virtual int s82_004F62C0(); virtual int s83_004F62C0(); virtual int s84_004F62C0(); virtual int s85_004F62C0(); virtual int s86_004F62C0(); virtual int s87_004F62C0(); virtual int s88_004F62C0(); virtual int s89_004F62C0(); virtual int s90_004F62C0(); virtual int s91_004F62C0(); virtual int s92_004F62C0(); virtual int s93_004F62C0(); virtual int s94_004F62C0(); virtual int s95_004F62C0(); virtual int s96_004F62C0(); virtual int s97_004F62C0(); virtual int s98_004F62C0(); virtual int s99_004F62C0(); virtual int s100_004F62C0(); virtual int s101_004F62C0(); virtual int s102_004F62C0(); virtual int s103_004F62C0(); virtual int s104_004F62C0(); virtual int s105_004F62C0(); virtual int s106_004F62C0(); virtual int s107_004F62C0(); virtual int s108_004F62C0(); virtual int s109_004F62C0(); virtual int s110_004F62C0(); virtual int s111_004F62C0(); virtual int s112_004F62C0(); virtual int s113_004F62C0(); virtual int s114_004F62C0(); virtual int s115_004F62C0(); virtual int s116_004F62C0(); virtual int s117_004F62C0(); virtual int s118_004F62C0(); virtual int s119_004F62C0(); virtual int s120_004F62C0(); virtual int s121_004F62C0(); virtual int s122_004F62C0(); virtual int s123_004F62C0(); virtual int s124_004F62C0(); virtual int s125_004F62C0(); virtual int s126_004F62C0(); virtual int s127_004F62C0(); };

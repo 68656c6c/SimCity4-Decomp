@@ -4,7 +4,6 @@
 #include "cIGZString.h"
 #include "cRZString.h"
 
-bool IsSpaceAt_00905CF0(const cRZString &str, uint32_t position);                   // 0x0090A929
 uint32_t NextCharacterPosition_00905CF0(const cRZString &str, uint32_t position);   // 0x0090A947
 void SplitFirstWord_00905CF0(cRZString &first, cRZString &rest);                    // 0x00900138
 

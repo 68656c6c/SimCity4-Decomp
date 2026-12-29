@@ -7,33 +7,13 @@
 
 extern "C"
 {
-	__declspec(dllimport) int __stdcall GetVersionExA_008F3640(void *v);
-	__declspec(dllimport) void *__stdcall GetDC_008F3640(void *hwnd);
-	__declspec(dllimport) int __stdcall ReleaseDC_008F3640(void *hwnd, void *hdc);
 	__declspec(dllimport) int __stdcall GetDeviceCaps_008F3640(void *hdc, int index);
-	__declspec(dllimport) int __stdcall GetSystemMetrics_008F3640(int index);
-	__declspec(dllimport) int __stdcall EnumDisplaySettingsA_008F3640(const char *dev, uint32_t mode, void *dm);
-	__declspec(dllimport) long __stdcall ChangeDisplaySettingsA_008F3640(void *dm, uint32_t flags);
-	__declspec(dllimport) void *__stdcall CreateCompatibleDC_008F3640(void *hdc);
-	__declspec(dllimport) void *__stdcall CreateDIBSection_008F3640(void *hdc, const void *bmi, uint32_t usage, void **bits, void *section, uint32_t offset);
-	__declspec(dllimport) void *__stdcall SelectObject_008F3640(void *hdc, void *obj);
-	__declspec(dllimport) int __stdcall DeleteObject_008F3640(void *obj);
-	__declspec(dllimport) int __stdcall DeleteDC_008F3640(void *hdc);
-	__declspec(dllimport) int __stdcall GdiFlush_008F3640();
 	__declspec(dllimport) int __stdcall SetStretchBltMode_008F3640(void *hdc, int mode);
 	__declspec(dllimport) int __stdcall BitBlt(void *hdc, int x, int y, int w, int h, void *src, int sx, int sy, uint32_t rop);
 	__declspec(dllimport) void *__stdcall LoadLibraryA_008F3640(const char *name);
-	__declspec(dllimport) int __stdcall FreeLibrary_008F3640(void *mod);
 	__declspec(dllimport) void *__stdcall GetProcAddress_008F3640(void *mod, const char *name);
-	__declspec(dllimport) int __stdcall GetClientRect_008F3640(void *hwnd, void *rc);
-	__declspec(dllimport) int __stdcall ClientToScreen_008F3640(void *hwnd, void *pt);
 }
 
-struct sOSVersion_008F3640   // OSVERSIONINFOA
-{
-	uint32_t size, major, minor, build, platform;
-	char text[128];
-};
 struct sBmi_008F3640
 {
 	uint32_t biSize, biWidth, biHeight;
@@ -55,9 +35,6 @@ struct sSurf_008F3640
 	int pitch, w, h, bpp;
 	uint32_t rmask, gmask, bmask, amask;
 };
-
-unsigned IsWin95Dib_008F3640();
-extern int gDibIsWin95_008F3640;   // 0x00B623EC (0 unknown, 1 yes, 2 no)
 
 struct sMode_008F3640 { uint32_t index; uint32_t w, h, bpp, d4, d5, d6, d7, d8, d9, d10, d11, d12; };   // 0x34 bytes
 

@@ -110,7 +110,6 @@ struct G230W_E_004AE6D0 {
 };
 extern G230W_G_004AE6D0* DAT_00b43cec_004AE6D0;
 struct G230W_Cell_004AE6D0 { G230W_E_004AE6D0* e; char pad_0x4[0x54 - 4]; G230W_Cell_004AE6D0* next; };
-struct G230W_Sb_004AE6D0 { void Get_00890377(float* out); };
 struct G230W_Tm_004AE6D0 {
     char d[0x18];
     void Get_00890377(float* out);

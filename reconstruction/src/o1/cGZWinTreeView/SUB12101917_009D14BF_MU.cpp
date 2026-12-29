@@ -1,7 +1,4 @@
 // flags: o1
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define FLD_009D14BF(t, o) (*(t *)((char *)this + (o)))
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 
@@ -22,10 +19,6 @@ template <int O, class R_009D14BF, class A, class B, class C> __forceinline R_00
 template <int O, class R_009D14BF, class A, class B, class C, class D> __forceinline R_009D14BF vcall_009D14BF(void *o, A a, B b, C c, D d) { return ((VT4_009D14BF<O, R_009D14BF, A, B, C, D> *)o)->s(a, b, c, d); }
 template <int O, class R_009D14BF, class A, class B, class C, class D, class E> __forceinline R_009D14BF vcall_009D14BF(void *o, A a, B b, C c, D d, E e) { return ((VT5_009D14BF<O, R_009D14BF, A, B, C, D, E> *)o)->s(a, b, c, d, e); }
 template <int O, class R_009D14BF, class A, class B, class C, class D, class E, class F_009D14BF> __forceinline R_009D14BF vcall_009D14BF(void *o, A a, B b, C c, D d, E e, F_009D14BF f) { return ((VT6_009D14BF<O, R_009D14BF, A, B, C, D, E, F_009D14BF> *)o)->s(a, b, c, d, e, f); }
-struct Rect_009D14BF { int l, t, r, b; };
-void RZFree_009D14BF(void *);   // 0x005E5620
-void *RZSTLAlloc_009D14BF(unsigned int);   // 0x0090CF54
-bool RZSTLFree_009D14BF(void *);   // 0x0090CF63
 template <int O, class R_009D14BF, class A, class B, class C, class D, class E, class F_009D14BF, class G_009D14BF> struct VT7_009D14BF : Fill<O / 4> { virtual R_009D14BF s(A, B, C, D, E, F_009D14BF, G_009D14BF) = 0; };
 template <int O, class R_009D14BF, class A, class B, class C, class D, class E, class F_009D14BF, class G_009D14BF, class H> struct VT8_009D14BF : Fill<O / 4> { virtual R_009D14BF s(A, B, C, D, E, F_009D14BF, G_009D14BF, H) = 0; };
 template <int O, class R_009D14BF, class A, class B, class C, class D, class E, class F_009D14BF, class G_009D14BF, class H, class I> struct VT9_009D14BF : Fill<O / 4> { virtual R_009D14BF s(A, B, C, D, E, F_009D14BF, G_009D14BF, H, I) = 0; };

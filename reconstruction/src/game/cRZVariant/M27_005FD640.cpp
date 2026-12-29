@@ -3,7 +3,6 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-float10 __fastcall AsFloat64_005FD640(int arg1);
 void  FUN_005fd650();
 int FUN_005fd690(...);
 void  FUN_005fd6b0();
@@ -16,7 +15,6 @@ void  FUN_005fd8f0();
 int * __fastcall FUN_005fd920(int *arg1);
 bool __fastcall Write_005FD990(int arg1, int _edx, int *arg2);
 int GetPropertyList_005FD9F0(...);
-void __fastcall EnumProperties_005FDA50(int arg1, int _edx, code *arg2, undefined4 arg3);
 void __fastcall FUN_005fda80(int arg1, int _edx, code *arg2, code *arg3, undefined4 arg4);
 int FUN_005fdcf0(...);
 int FUN_005fdd40(...);
@@ -63,7 +61,6 @@ int FUN_005ff5d0(...);
 int AddProperty_005FF6D0(...);
 int FUN_005ffe60(...);
 int __fastcall FUN_005ffe90(int *arg1);
-undefined1 __fastcall GetHTMLCleanMode_005FFED0(int arg1);
 void  FUN_006000b0(int arg1);
 int FUN_006000f0(...);
 void  FUN_00600150(undefined4 arg1, undefined4 arg2);
@@ -185,28 +182,60 @@ undefined4  FUN_00600370(undefined4 arg1);
 void __fastcall FUN_00600ff0(int *arg1, int _edx, int *arg2, int arg3, int arg4, undefined4 arg5, int arg6);
 void __fastcall FUN_006011a0(int *arg1, int _edx, int *arg2, int arg3, int arg4, undefined4 arg5, int arg6);
 
-#pragma code_seg(".text$005FD640")
-float10 __fastcall AsFloat64_005FD640(int arg1)
+class cRZVariant_005FD640
 {
-  return (float10)*(double *)(arg1 + 4);
+public:
+  double AsFloat64();
+
+  char unknown_0x00[0x4];
+  char value[8]; // not a double member: the compiler would align that to +8
+};
+
+#pragma code_seg(".text$005FD640")
+double cRZVariant_005FD640::AsFloat64()
+{
+  return *reinterpret_cast<double *>(value);
 }
+
+class cISCProperty;
+
+class cSCPropertyHolder_005FDA50
+{
+public:
+  struct Property
+  {
+    uint unknown_0x00;
+    cISCProperty *property;
+  };
+
+  void EnumProperties(void (*callback)(cISCProperty *, void *), void *context);
+
+  char unknown_0x00[0x8];
+  Property *properties;
+  Property *propertiesEnd;
+};
 
 #pragma code_seg(".text$005FDA50")
-void __fastcall EnumProperties_005FDA50(int arg1, int _edx, code *arg2, undefined4 arg3)
+void cSCPropertyHolder_005FDA50::EnumProperties(void (*callback)(cISCProperty *, void *), void *context)
 {
-  int i1;
-  int i2;
-  
-  i1 = *(int *)(arg1 + 0xc);
-  for (i2 = *(int *)(arg1 + 8); i2 != i1; i2 = i2 + 8) {
-    (*arg2)(*(undefined4 *)(i2 + 4),arg3);
+  Property *end = propertiesEnd;
+  for (Property *entry = properties; entry != end; ++entry) {
+    (*callback)(entry->property, context);
   }
-  return;
 }
 
-#pragma code_seg(".text$005FFED0")
-undefined1 __fastcall GetHTMLCleanMode_005FFED0(int arg1)
+class cSCStringDetokenizer_005FFED0
 {
-  return *(undefined1 *)(arg1 + 0x2c);
+public:
+  bool GetHTMLCleanMode();
+
+  char unknown_0x00[0x2c];
+  bool htmlCleanMode;
+};
+
+#pragma code_seg(".text$005FFED0")
+bool cSCStringDetokenizer_005FFED0::GetHTMLCleanMode()
+{
+  return htmlCleanMode;
 }
 #pragma code_seg()

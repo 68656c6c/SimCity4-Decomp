@@ -61,12 +61,6 @@ public:
 	virtual void SetOwner(void *owner) = 0;                      // +0x10
 };
 
-class cIGZServiceProvider : public cIGZUnknown
-{
-public:
-	virtual bool QueryIt(uint32_t iid, void **out);
-};
-
 // the buffer holder interface at +0x18 (pure vtable 0x00AD8EA4)
 class cIGZConvHolder
 {
@@ -124,8 +118,6 @@ bool cGZSCImageConv::QueryInterface(uint32_t iid, void **outPtr)
 	AddRef();
 	return true;
 }
-
-void __cdecl RZSTLFree(void *p);    // 0x0090CF63
 
 #pragma code_seg(".text$009780DC")
 cGZSCImageConv::cGZSCImageConv(tFmt f) : buf(0), owner(0), fmt(3)

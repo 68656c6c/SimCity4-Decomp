@@ -79,40 +79,6 @@ struct sCheat_0092131E
 
 struct sLessU_0092131E { bool operator()(uint32_t a, uint32_t b) const { return a < b; } };
 inline const uint32_t &MinU_0092131E(const uint32_t &a, const uint32_t &b) { return a < b ? a : b; }
-struct cTgtF71_0092131E
-{
-	virtual void t0_0092131E();
-	virtual void t1();
-	virtual void t2();
-	virtual bool DoMessage(void *m);
-};
-struct sMsgF71_0092131E { uint32_t type, data1; const void *data2; uint32_t data3; };
-class cMsg2F71_0092131E
-{
-public:
-	virtual void m0_0092131E();
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void m3_0092131E();
-	virtual void m4_0092131E();
-	virtual void SetType_0092131E(uint32_t t);
-	virtual void m6_0092131E(); virtual void m7_0092131E(); virtual void m8_0092131E(); virtual void m9_0092131E(); virtual void m10_0092131E();
-	virtual void SetData1_0092131E(uint32_t v);
-	virtual void m12_0092131E(); virtual void m13_0092131E(); virtual void m14_0092131E(); virtual void m15_0092131E(); virtual void m16_0092131E();
-	virtual void SetPtr2_0092131E(const void *p);
-	static void *operator new(size_t size);   // 0x009133DA
-	cMsg2F71_0092131E();                               // 0x009134D6
-	uint8_t data[0x2C - 4];
-};
-struct sSvcF71_0092131E { void Ctor_0092131E(uint32_t id, int prio); void Dtor_0092131E(); };   // 0x0091DE0F, 0x0091DD53
-struct sListCtorA_0092131E { void C(const char *a); void D(); };   // 0x0091ADA7, dtor 0x009D7712
-struct sListCtorB_0092131E { void C(const char *a); void D(); };   // 0x009A88C4, dtor 0x0096EDBC
-struct sMapCtor_0092131E { void C(); void D(); };                  // 0x0065E8C0, dtor 0x0046F9D0
-struct sStrDtor_0092131E { void D(); };                            // 0x00414250
-struct sStrCtor_0092131E { void C(); };                            // 0x00578390
-void __cdecl RZSTLFree_0092131E(void *p);                          // 0x0090CF63
-extern const char *gCheatStrA_0092131E;                            // 0x00B169A8
-extern const char *gCheatStrB_0092131E;                            // 0x00B169AC
 struct sCodec_0092131E
 {
 	unsigned int v;
@@ -121,17 +87,7 @@ struct sCodec_0092131E
 	bool Encode(const unsigned char *src, int len, unsigned char *dst, unsigned int *outLen);    // 0x00920C9F
 	unsigned int ReadWord(const unsigned int *p);                                                // 0x00920D15
 };
-struct sDate8_0092131E { sDate8_0092131E(); uint32_t a, b; };   // cRZDate (0x0091307C)
 struct sRec_0092131E { uint32_t id, b, c, d; };
-
-struct cSub8_0092131E
-{
-	virtual void d0_0092131E();
-	virtual void d1_0092131E();
-	virtual void d2_0092131E();
-	virtual void Del_0092131E(int flags);
-};
-struct cSysSvc_0092131E { bool QI_0092131E(uint32_t iid, void **out); };   // 0x0091DD67
 
 class cCheatMgr_0092131E
 {

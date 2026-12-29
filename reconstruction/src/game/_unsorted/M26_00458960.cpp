@@ -11,7 +11,6 @@ uint __fastcall FUN_00458a90(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00458ba0(int arg1, int _edx, float *arg2);
 void __fastcall FUN_00458bd0(int arg1, int _edx, float *arg2);
 void __fastcall FUN_00458c30(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall SetBoundingBox_00458C60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_00458c90(int *arg1, int _edx, byte arg2);
 int FUN_00458d10(...);
 void __fastcall FUN_00458e60(int arg1, int _edx, int *arg2);
@@ -168,15 +167,24 @@ void __fastcall FUN_00458c30(int arg1, int _edx, undefined4 *arg2, undefined4 *a
   return;
 }
 
-#pragma code_seg(".text$00458C60")
-void __fastcall SetBoundingBox_00458C60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+class cSC4PropOccupant_00458C60
 {
-  *(undefined4 *)(arg1 + 0x3c) = *arg2;
-  *(undefined4 *)(arg1 + 0x40) = arg2[1];
-  *(undefined4 *)(arg1 + 0x44) = arg2[2];
-  *(undefined4 *)(arg1 + 0x48) = *arg3;
-  *(undefined4 *)(arg1 + 0x4c) = arg3[1];
-  *(undefined4 *)(arg1 + 0x50) = arg3[2];
-  return;
+public:
+  void SetBoundingBox(const float *minCorner, const float *maxCorner);
+
+  char unknown_0x00[0x3c];
+  float boundsMin[3];
+  float boundsMax[3];
+};
+
+#pragma code_seg(".text$00458C60")
+void cSC4PropOccupant_00458C60::SetBoundingBox(const float *minCorner, const float *maxCorner)
+{
+  boundsMin[0] = minCorner[0];
+  boundsMin[1] = minCorner[1];
+  boundsMin[2] = minCorner[2];
+  boundsMax[0] = maxCorner[0];
+  boundsMax[1] = maxCorner[1];
+  boundsMax[2] = maxCorner[2];
 }
 #pragma code_seg()

@@ -1,6 +1,5 @@
 #include <list>
 #include <vector>
-void FUN_0090cf63_00642150(void *);
 struct Obj642_00642150 {
     int a; std::vector<char> v; int e;
     Obj642_00642150(int n) : e(0) { Init(n); }

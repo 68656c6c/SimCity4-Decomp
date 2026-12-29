@@ -10,8 +10,6 @@ struct OV_00479A10 { char* b; char* e; char* c; char* FUN_004796f0(char* f, char
 __forceinline char* cpyA_00479A10(char* f, char* l, char* d) { if (f != l) { uint k = l - f; d = (char*)FUN_009eeb70_00479A10(d, f, k) + k; } return d; }
 __forceinline char* cpyB_00479A10(char* f, char* l, char* d) { if (f == l) return d; uint k = l - f; return (char*)FUN_009eeb70_00479A10(d, f, k) + k; }
 __forceinline uint* cpyC_00479A10(uint* f, uint* l, uint* d) { for (int n = l - f; n > 0; --n) { *d = *f; ++f; ++d; } return d; }
-struct Str_00479A10_00479A10 { char* s; char* f; char* eos; __forceinline void clear() { if (s != f) { asg_00479A10(*s, char()); f = s; } } static __forceinline void asg_00479A10(char& a, const char& b) { a = b; } };
-struct VA_00479A10_00479A10 { char* b; char* e; char* c; __forceinline void clear() { e = cpyA_00479A10(e, e, b); } };
 struct VB_00479A10_00479A10 { char* b; char* e; char* c; __forceinline void clear() { e = cpyB_00479A10(e, e, b); } };
 struct VC_00479A10_00479A10 { uint* b; uint* e; uint* c; __forceinline void clear() { e = cpyC_00479A10(e, e, b); } };
 struct LC_00479A10 { char FUN_00479a10(); };

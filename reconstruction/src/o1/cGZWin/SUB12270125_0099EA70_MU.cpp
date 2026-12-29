@@ -13,6 +13,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 class cIGZString : public cIGZUnknown
 {
@@ -70,11 +71,6 @@ struct cRZColor32
 	uint32_t value;
 };
 
-struct cRZPoint
-{
-	int32_t x, y;
-};
-
 // a width and height
 struct cGZWinSize_0099EA70
 {
@@ -85,34 +81,6 @@ inline bool cGZWinSize_0099EA70::operator==(const cGZWinSize_0099EA70 &other) co
 {
 	return width == other.width && height == other.height;
 }
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	void MoveTo(const cRZPoint &point);   // 0x0082AE40
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b)
-	{
-		left = l;
-		top = t;
-		right = r;
-		bottom = b;
-	}
-
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	void Offset(int32_t dx, int32_t dy)
-	{
-		left += dx;
-		right += dx;
-		top += dy;
-		bottom += dy;
-	}
-	char Contains(int32_t x, int32_t y) const;   // 0x00664C60
-	bool Intersects_0099EA70(const cRZRect *other) const;   // 0x0099C1E1
-
-	int32_t left, top, right, bottom;
-};
 
 class cIGZKeyboard;
 class cIGZWin;

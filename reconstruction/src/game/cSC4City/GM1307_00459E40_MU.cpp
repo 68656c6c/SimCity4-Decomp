@@ -1,163 +1,4 @@
 //@@block 00459F30
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4City_00a87590_VT_00459E40 {        // vtable 00a87590, 25 slots (OpenSC4 ABI tables)
-    virtual int slot0_00459E40(int, int);   // +0x0
-    virtual int slot1_00459E40();   // +0x4
-    virtual int slot2_00459E40();   // +0x8
-    virtual int slot3_00459E40(int);   // +0xc
-    virtual int GetPropertyList_00459E40(int);   // +0x10
-    virtual int GetProperty_00459E40(int, int, int);   // +0x14
-    virtual int GetProperty_6_00459E40(int, int, int);   // +0x18
-    virtual int GetProperty_7_00459E40(int, int);   // +0x1c
-    virtual int GetProperty_8_00459E40(int, int);   // +0x20
-    virtual int GetProperty_9_00459E40(int);   // +0x24
-    virtual int AddProperty_00459E40(int, int, int, int);   // +0x28
-    virtual int AddProperty_11_00459E40(int, int, int);   // +0x2c
-    virtual int AddProperty_12_00459E40(int, int, int);   // +0x30
-    virtual int AddProperty_13_00459E40(int, int, int);   // +0x34
-    virtual int AddProperty_14_00459E40(int, int, int);   // +0x38
-    virtual int AddProperty_15_00459E40(int, int);   // +0x3c
-    virtual int CopyAddProperty_00459E40(int, int);   // +0x40
-    virtual int RemoveProperty_00459E40(int, int);   // +0x44
-    virtual int RemoveAllProperties_00459E40(int);   // +0x48
-    virtual int EnumProperties_00459E40(int, int, int);   // +0x4c
-    virtual int EnumProperties_20_00459E40(int, int);   // +0x50
-    virtual int CompactProperties_00459E40();   // +0x54
-    virtual int slot22_00459E40(int);   // +0x58
-    virtual int slot23_00459E40(int);   // +0x5c
-    virtual int slot24_00459E40(int);   // +0x60
-};
-struct cSC4City_00a875f4_VT_00459E40 {        // vtable 00a875f4, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_00459E40(int, int);   // +0x0
-    virtual int slot1_00459E40();   // +0x4
-    virtual int slot2_00459E40();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4City_00a87620_VT_00459E40 {        // vtable 00a87620, 110 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___00459E40();   // +0x14
-    virtual int SetCitySerialNumber_00459E40(int);   // +0x18
-    virtual int GetNewOccupantSerialNumber_00459E40();   // +0x1c
-    virtual int GetOriginalLanguageAndCountry_00459E40(int, int);   // +0x20
-    virtual int GetLastLanguageAndCountry_00459E40(int, int);   // +0x24
-    virtual int GetCitySaveFilePath_00459E40();   // +0x28
-    virtual int SetCitySaveFilePath_00459E40();   // +0x2c
-    virtual int GetCityName_00459E40(int);   // +0x30
-    virtual int SetCityName_00459E40(int);   // +0x34
-    virtual int GetCityNameChanged_00459E40();   // +0x38
-    virtual int SetCityNameChanged_00459E40(int);   // +0x3c
-    virtual int GetMayorName_00459E40(int);   // +0x40
-    virtual int SetMayorName_00459E40(int);   // +0x44
-    virtual int GetCityDescription_00459E40(int);   // +0x48
-    virtual int SetCityDescription_00459E40(int);   // +0x4c
-    virtual int GetCongestionMap__folded_getter__ecx_48h___00459E40();   // +0x50
-    virtual int SetBirthDate_00459E40(int);   // +0x54
-    virtual int GetEstablished_00459E40();   // +0x58
-    virtual int SetEstablished_00459E40(int);   // +0x5c
-    virtual int GetEngine_00459E40();   // +0x60
-    virtual int SetDifficultyLevel_00459E40(int);   // +0x64
-    virtual int GetWorldPosition_00459E40(int, int);   // +0x68
-    virtual int SetWorldPosition_00459E40(int, int);   // +0x6c
-    virtual int GetWorldBaseElevation_00459E40();   // +0x70
-    virtual int SetWorldBaseElevation_00459E40(int);   // +0x74
-    virtual int GetWorldHemisphere_00459E40();   // +0x78
-    virtual int GetDemolitionUtility_00459E40();   // +0x7c
-    virtual int GetWaterExported_00459E40();   // +0x80
-    virtual int GetLotManager_00459E40();   // +0x84
-    virtual int GetOccupantManager_00459E40();   // +0x88
-    virtual int GetPropManager_00459E40();   // +0x8c
-    virtual int GetZoneManager_00459E40();   // +0x90
-    virtual int GetHitTestResultData_00459E40();   // +0x94
-    virtual int GetNetworkManager_00459E40();   // +0x98
-    virtual int GetDispatchManager_00459E40();   // +0x9c
-    virtual int GetTrafficNetwork_00459E40();   // +0xa0
-    virtual int GetPropDeveloper_00459E40();   // +0xa4
-    virtual int GetNetworkLotManager_00459E40();   // +0xa8
-    virtual int GetVehicleManager_00459E40();   // +0xac
-    virtual int GetPedestrianManager_00459E40();   // +0xb0
-    virtual int GetAircraftManager_00459E40();   // +0xb4
-    virtual int GetWatercraftManager_00459E40();   // +0xb8
-    virtual int GetAutomataControllerManager_00459E40();   // +0xbc
-    virtual int GetAutomataScriptSystem_00459E40();   // +0xc0
-    virtual int GetCitySituationManager_00459E40();   // +0xc4
-    virtual int GetSimulator_00459E40();   // +0xc8
-    virtual int GetAuraSimulator_00459E40();   // +0xcc
-    virtual int GetBudgetSimulator_00459E40();   // +0xd0
-    virtual int GetBuildingDevelopmentSimulator_00459E40();   // +0xd4
-    virtual int GetCommercialSimulator_00459E40();   // +0xd8
-    virtual int GetCrimeSimulator_00459E40();   // +0xdc
-    virtual int GetDemandSimulator_00459E40();   // +0xe0
-    virtual int GetNumPipes_00459E40();   // +0xe4
-    virtual int GetNumDistressedPipes_00459E40();   // +0xe8
-    virtual int GetFloraSimulator_00459E40();   // +0xec
-    virtual int GetProjectionType_00459E40();   // +0xf0
-    virtual int GetLandValueSimulator_00459E40();   // +0xf4
-    virtual int GetNeighborsSimulator_00459E40();   // +0xf8
-    virtual int GetNumWateredBuildings_00459E40();   // +0xfc
-    virtual int GetPlumbingSimulator_00459E40();   // +0x100
-    virtual int GetPoliceSimulator_00459E40();   // +0x104
-    virtual int GetPollutionSimulator_00459E40();   // +0x108
-    virtual int GetPowerSimulator_00459E40();   // +0x10c
-    virtual int GetResidentialSimulator_00459E40();   // +0x110
-    virtual int GetTrafficSimulator_00459E40();   // +0x114
-    virtual int GetWeatherSimulator_00459E40();   // +0x118
-    virtual int GetMySimAgentSimulator_00459E40();   // +0x11c
-    virtual int GetDisasterLayer_00459E40();   // +0x120
-    virtual int GetCivicBuildingSimulator_00459E40();   // +0x124
-    virtual int GetParkManager_00459E40();   // +0x128
-    virtual int GetZoneDeveloper_00459E40();   // +0x12c
-    virtual int GetSeaportDeveloper_00459E40();   // +0x130
-    virtual int GetAirportDeveloper_00459E40();   // +0x134
-    virtual int GetLandfillDeveloper_00459E40();   // +0x138
-    virtual int GetTotalGarbageUncollected_00459E40();   // +0x13c
-    virtual int GetTractDeveloper_00459E40();   // +0x140
-    virtual int GetAdvisorSystem_00459E40();   // +0x144
-    virtual int GetTutorialSystem_00459E40();   // +0x148
-    virtual int GetSurfaceWater_00459E40();   // +0x14c
-    virtual int GetTerrain_00459E40();   // +0x150
-    virtual int GetLayerId_00459E40();   // +0x154
-    virtual int Get24HourClock_00459E40();   // +0x158
-    virtual int GetCitySizeType_00459E40();   // +0x15c
-    virtual int SetSize(int, int);   // +0x160
-    virtual int SizeX_00459E40();   // +0x164
-    virtual int SizeZ_00459E40();   // +0x168
-    virtual int CellWidthX_00459E40();   // +0x16c
-    virtual int CellWidthZ_00459E40();   // +0x170
-    virtual int GetLightingManager_00459E40();   // +0x174
-    virtual int GetDrawContext_00459E40();   // +0x178
-    virtual int PositionToCell_00459E40(int, int, int, int);   // +0x17c
-    virtual int CellCornerToPosition_00459E40(int, int, int, int);   // +0x180
-    virtual int CellCenterToPosition_00459E40(int, int, int, int);   // +0x184
-    virtual int LocationIsInBounds_00459E40(int, int);   // +0x188
-    virtual int CellIsInBounds_00459E40(int, int);   // +0x18c
-    virtual int CellCornerIsInBounds_00459E40(int, int);   // +0x190
-    virtual int ToggleSimulationMode_00459E40();   // +0x194
-    virtual int IsInCityTimeSimulationMode_00459E40();   // +0x198
-    virtual int EnableSave_00459E40();   // +0x19c
-    virtual int DisableSave_00459E40();   // +0x1a0
-    virtual int IsSaveDisabled_00459E40();   // +0x1a4
-    virtual int UIIncreaseLockCount_00459E40();   // +0x1a8
-    virtual int UIDecreaseLockCount_00459E40();   // +0x1ac
-    virtual int UIGetLockCount_00459E40();   // +0x1b0
-    virtual int SaveObliterated_00459E40(int);   // +0x1b4
-};
-struct cIGZMessageTarget2_VT_00459E40 {        // interface, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage_cIGZMessage2___00459E40(int);   // +0xc
-    virtual int slot4_00459E40();   // +0x10
-    virtual int slot5_00459E40();   // +0x14
-    virtual int slot6_00459E40();   // +0x18
-    virtual int slot7_00459E40(int, int, int, int, int);   // +0x1c
-};
-// ---- end generated types ----
 // near misses for cSC4City_00459E40 (see w26_city1.cpp for the class)
 #include <algorithm>
 #include <string>
@@ -259,127 +100,9 @@ protected:
 
 
 class cIGZMessage2_00459E40;
-class cRZMessage2Standard_00459E40 : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard_00459E40();                    // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	char pad[0x2c - 4];
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType_00459E40() const;
-	virtual void SetType_00459E40(uint32_t type);                 // +0x14
-	virtual bool OpEq_00459E40(const cRZMessage2Standard_00459E40 &other) const;
-	virtual bool OpLess_00459E40(const cRZMessage2Standard_00459E40 &other) const;
-	virtual bool GetHasData1_00459E40() const;
-	virtual uint32_t GetData1_00459E40() const;
-	virtual void *GetVoid1_00459E40() const;
-	virtual void SetData1_00459E40(uint32_t data);                // +0x2C
-	virtual void SetVoid1_00459E40(void *data);
-	virtual bool GetHasData2_00459E40() const;
-	virtual uint32_t GetData2_00459E40() const;
-	virtual void *GetVoid2_00459E40() const;
-	virtual void SetData2_00459E40(uint32_t data);                // +0x40
-	virtual void SetVoid2_00459E40(void *data);
-	virtual bool GetHasData3_00459E40() const;
-	virtual uint32_t GetData3_00459E40() const;
-	virtual void *GetVoid3_00459E40() const;
-	virtual void SetData3_00459E40(uint32_t data);                // +0x54
-	virtual void SetVoid3_00459E40(void *data);
-	virtual bool GetHasData4_00459E40() const;
-	virtual uint32_t GetData4_00459E40() const;
-	virtual void *GetVoid4_00459E40() const;
-	virtual void SetData4_00459E40(uint32_t data);
-	virtual void SetVoid4_00459E40(void *data);
-	virtual bool GetHasString_00459E40() const;
-	virtual bool GetString_00459E40(uint32_t iid, void **outPtr);
-	virtual void SetString_00459E40(cIGZString *str);
-	virtual bool GetHasIGZUnknown_00459E40() const;
-	virtual cIGZUnknown *GetIGZUnknown_00459E40();
-	virtual void SetIGZUnknown_00459E40(cIGZUnknown *unknown);    // +0x84
-};
-class cIGZMessageServer2_00459E40 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend_00459E40(cRZMessage2Standard_00459E40 *msg) = 0;
-	virtual bool MessagePost_00459E40(cRZMessage2Standard_00459E40 *msg, bool pushFront) = 0;
-	virtual bool AddNotification_00459E40(cIGZUnknown *target, uint32_t msgType) = 0;
-	virtual bool RemoveNotification_00459E40(cIGZUnknown *target, uint32_t msgType) = 0;
-	virtual void GeneralMessagePostToTarget_00459E40(cRZMessage2Standard_00459E40 *msg, cIGZUnknown *target) = 0;
-};
-extern cIGZMessageServer2_00459E40 *gMessageServer_00459E40;   // 0x00B43CCC
-// the first message server (0xB43CC8): slots 9 and 10 used by the pumps
-class cIGZMessageServer1_00459E40 : public cIGZUnknown
-{
-public:
-	virtual void S3(); virtual void S4(); virtual void S5_00459E40(); virtual void S6_00459E40(); virtual void S7_00459E40(); virtual void S8();
-	virtual void Process(int arg);   // +0x24
-	virtual int HasMessages_00459E40();      // +0x28
-};
-extern cIGZMessageServer1_00459E40 *gMessageServer1_00459E40;   // 0x00B43CC8
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual bool AddSystemService(class cIGZSystemService *s) = 0;
-	virtual bool RemoveSystemService_00459E40(class cIGZSystemService *s) = 0;
-	virtual bool GetSystemService(uint32_t srvid, uint32_t riid, void **ppService) = 0;
-};
-cIGZFramework *RZGetFramework();  // 0x008793EC
-
-class cRZTimer_00459E40
-{
-public:
-	cRZTimer_00459E40(int mode);
-	~cRZTimer_00459E40();
-	void Restart_00459E40();
-	uint32_t GetElapsedTime_00459E40();
-	void Sub_00459E40(uint32_t a, uint32_t b);   // 0x0089045A (name unknown)
-	void Stop_00459E40();    // 0x008905F0
-	void Reset();   // 0x0088FF0A
-private:
-	uint32_t data[6];
-};
-class cSpinTimer : public cRZTimer_00459E40
-{
-public:
-	cSpinTimer(int mode);   // 0x0088FEDF
-	~cSpinTimer();          // 0x00A6D837
-	void Start();           // 0x0089058F
-};
-class cRZThread_00459E40 { public: static void SleepCurrentThread_00459E40(uint32_t microseconds); };
-
-// service pointer (game-code copy; its destructor is out of line)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame()
-	{
-		srv = 0;
-		if (cIGZFramework *fw = RZGetFramework())
-			fw->GetSystemService(srvid, iid, (void **)&srv);
-	}
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
-};
-typedef cRZSysServPtrGame<cIGZMessageServer2_00459E40, 0x652294C7, 0x04FA845B> cMessageServer2Ptr_00459E40;
-class cGlobalCA8_00459E40 : public cIGZUnknown { public: virtual void S3(); virtual void S4(); virtual void S5_00459E40(); virtual void S6_00459E40(); virtual void S7_00459E40(); virtual void S8(); virtual void S9_00459E40(); virtual void S10_00459E40(); virtual void S11_00459E40(); virtual void S12(); virtual void S13_00459E40(); virtual void S14_00459E40(); virtual void S15_00459E40(); virtual void S16(); virtual void S17_00459E40(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30_00459E40(); virtual void S31_00459E40(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37_00459E40(); virtual void S38(); virtual void S39_00459E40(); virtual void S40(); virtual void S41_00459E40(); virtual void S42();  virtual void Slot43_00459E40(); };
-extern cGlobalCA8_00459E40 *gGlobalCA8_00459E40;   // 0x00B43CA8
 class cIGZIStream_00459E40;
 class cIGZOStream_00459E40;
-
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();
 
 class cIGZOStream_00459E40 : public cIGZUnknown
 {
@@ -432,7 +155,6 @@ public:
 };
 
 struct RetainedRecordData_00459E40 { uint32_t type, group, instance; std::vector<char> data; };
-extern float gCellsPerUnit_00459E40;
 class cIGZMessageTarget2_00459E40 : public cIGZUnknown { public: virtual bool DoMessage(cIGZMessage2_00459E40 *msg) = 0; };
 class cGZPersistResource_00459E40   // framework base (+0xC, vtable 0xA87590); 0x14 bytes
 {
@@ -580,8 +302,6 @@ public:
 
 
 #define AT(T, off) (*(T *)((char *)this + (off)))
-extern const float gFloatMin_00459E40;   // 0xA81054
-extern float gCellsPerUnit_00459E40;     // 0xB07F28 (name inferred)
 
 class cSC4City_00459E40 : public cISC4City_00459E40, public cIGZMessageTarget2_00459E40, public cIGZSerializable_00459E40, public cGZPersistResource_00459E40
 {
@@ -727,18 +447,6 @@ public:
 	virtual ~cSC4City_00459E40();
 	bool WriteRetainedRecords(class cISegWrite_00459E40 *seg);
 };
-uint32_t FUN_005DBD40_00459E40();
-void __cdecl FUN_00601C10_00459E40(cSC4City_00459E40 *city);
-void __cdecl FUN_00602100_00459E40(cSC4City_00459E40 *city);
-class cIService913D7A_00459E40 : public cIGZUnknown
-{
-public:
-	virtual void S3(); virtual void S4(); virtual void S5_00459E40(); virtual void S6_00459E40();
-	virtual uint32_t GetValue1_00459E40();   // +0x1C
-	virtual void S8(); virtual void S9_00459E40(); virtual void S10_00459E40(); virtual void S11_00459E40(); virtual void S12(); virtual void S13_00459E40(); virtual void S14_00459E40(); virtual void S15_00459E40(); virtual void S16(); virtual void S17_00459E40(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27();
-	virtual uint32_t GetValue2_00459E40();   // +0x70
-};
-cIService913D7A_00459E40 *RZGetService913D7A_00459E40();   // 0x00913D7A
 
 
 

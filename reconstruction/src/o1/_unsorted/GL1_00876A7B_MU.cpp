@@ -52,12 +52,8 @@ CIFACE_00876A7B(DSSetCurPos, 13, long, (uint32_t));
 CIFACE_00876A7B(DSSetVol, 15, long, (long));
 CIFACE_00876A7B(DSSetPan, 16, long, (long));
 CIFACE_00876A7B(DSSetFreq, 17, long, (uint32_t));
-extern "C" double __cdecl sqrt(double);
-int SndVolToDb_00876A7B(int v);   // 0x00875FFF
 IFACE_00876A7B(S18b, 18, bool, ());
 IFACE_00876A7B(S28i, 28, int, ());
-
-extern uint32_t gSndB11DD8_00876A7B;   // 0x00B11DD8
 
 IFACE_00876A7B(S4v, 4, void, ());
 IFACE_00876A7B(S37d, 37, void, (int));
@@ -65,14 +61,6 @@ IFACE_00876A7B(S6r, 6, uint32_t, ());
 IFACE_00876A7B(S7r, 7, uint32_t, ());
 IFACE_00876A7B(S35v, 35, void, (uint32_t, uint32_t, uint32_t));
 
-struct sZero44_00876A7B
-{
-	uint32_t a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16;
-	sZero44_00876A7B();
-};
-
-struct sRC_00876A7B { uint32_t n; };
-struct sWaveFmt_00876A7B { uint16_t tag, channels; uint32_t rate, avgBytes; uint16_t align, bits; uint16_t cb; };
 IFACE_00876A7B(S16b, 16, bool, ());
 #include <string.h>
 IFACE_00876A7B(S4p, 4, void *, ());
@@ -84,19 +72,12 @@ CIFACE_00876A7B(DSDup, 5, long, (void *, void **));
 CIFACE_00876A7B(DSSetFormat2, 14, long, (void *));
 CIFACE_00876A7B(DSPlay, 12, long, (uint32_t, uint32_t, uint32_t));
 CIFACE_00876A7B(DSStop, 18, long, ());
-extern void *gSndDS_00876A7B;   // 0x00B54088
-extern "C" double __cdecl sqrt(double);
 
 struct sDSDesc_00876A7B
 {
 	uint32_t size, flags, bytes, reserved;
 	void *fmt;
 	uint32_t guid[4];
-};
-struct sBufState_00876A7B
-{
-	uint32_t pad[0xC];
-	uint32_t f30, f34;
 };
 
 struct SV3b_00876A7B

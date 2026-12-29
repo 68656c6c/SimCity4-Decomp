@@ -1,37 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4MySimInputControlDispatch_VT_00439450 {        // vtable 00a85998, 30 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetLua_00439450();   // +0x14
-    virtual int Initialize(int);   // +0x18
-    virtual int GetInstanceID();   // +0x1c
-    virtual int SetCursor(int);   // +0x20
-    virtual int SetCursor_9_00439450(int);   // +0x24
-    virtual int SetWindow_00439450(int);   // +0x28
-    virtual int OnMouseExit_00439450();   // +0x2c
-    virtual int OnMouseExit_12_00439450();   // +0x30
-    virtual int CanHandleOccupant_00439450(int);   // +0x34
-    virtual int OnKeyDown_00439450(int, int);   // +0x38
-    virtual int DoWinProcMessage_00439450(int, int);   // +0x3c
-    virtual int OnMouseDownL_00439450(int, int, int);   // +0x40
-    virtual int CreateMaterialVariant_00439450(int, int, int);   // +0x44
-    virtual int CreateMaterialVariant_18_00439450(int, int, int);   // +0x48
-    virtual int CreateMaterialVariant_19_00439450(int, int, int);   // +0x4c
-    virtual int OnMouseMove_00439450(int, int, int);   // +0x50
-    virtual int Pick_00439450(int, int, int, int);   // +0x54
-    virtual int OnMouseExit_22_00439450();   // +0x58
-    virtual int slot23_00439450();   // +0x5c
-    virtual int slot24_00439450();   // +0x60
-    virtual int AmCapturing_00439450();   // +0x64
-    virtual int slot26_00439450(int);   // +0x68
-    virtual int EndInput_00439450();   // +0x6c
-    virtual int PlayResultSound_00439450(int);   // +0x70
-    virtual int FinalRelease_00439450();   // +0x74
-};
-// ---- end generated types ----
 //@@block 00439450
 struct Disp9450_00439450 { virtual void d0_00439450(); virtual void d1_00439450(); virtual void d2_00439450(); virtual void d3_00439450(); virtual void d4_00439450();
     virtual bool AddNotification(void* target, unsigned msg); };

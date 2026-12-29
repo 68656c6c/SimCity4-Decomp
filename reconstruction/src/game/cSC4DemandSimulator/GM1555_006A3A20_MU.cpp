@@ -17,7 +17,6 @@ struct I6A3_006A3A20 {
     virtual void s48_006A3A20(); virtual void s49_006A3A20(); virtual I6A3_006A3A20 *GetService();
 };
 extern I6A3_006A3A20 *g_6A3A20_b43cec_006A3A20;
-struct E6A3A_006A3A20 { int a; };
 struct E6A3B_006A3A20 { int a; };
 void __cdecl Delete_5E5620_006A3A20(void *p);
 struct Listener6A3_006A3A20 { void *vt; };

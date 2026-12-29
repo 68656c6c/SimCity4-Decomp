@@ -1,6 +1,5 @@
 // flags: o1
 // Two unoptimised helpers from the STLport/CRT part of the range (built without /O1).
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);   // 0x00A800C8
 
 #pragma optimize("sg", off)
 

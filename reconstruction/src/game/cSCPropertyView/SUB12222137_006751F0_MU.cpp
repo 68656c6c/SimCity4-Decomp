@@ -100,8 +100,7 @@ protected:
 #include <vector>
 #include <map>
 #include <algorithm>
-
-struct cRZRect { int32_t left, top, right, bottom; };
+#include "cRZRect.h"
 
 class cIGZWin
 {

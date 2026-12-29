@@ -1,5 +1,4 @@
 //@@block 00671080
-void __stdcall Fn_408a70_00671080(char *f, char *l, void *p);
 struct Vec_671080_00671080 { char *b, *e, *c, *d; void Assign(char *first, char *last, void *x); };
 struct Str_671080_00671080 { unsigned vt; Vec_671080_00671080 v; };
 struct V_671080_00671080 { void Copy_915ec0(V_671080_00671080 *s); };

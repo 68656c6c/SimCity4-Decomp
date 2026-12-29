@@ -67,7 +67,6 @@ typedef std::pair<cRZString, cRZString> Pair78;
 typedef std::multimap<cRZString, Pair78, LR78> Reg78;
 template class std::multimap<cRZString, Pair78, LR78>;
 
-void __cdecl RZSTLFree(void *p);   // 0x0090CF63
 struct sStr78
 {
 	void *vp;

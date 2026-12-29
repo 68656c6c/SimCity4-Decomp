@@ -107,18 +107,7 @@ struct sListCtorA { void C(const char *a); void D(); };   // 0x0091ADA7, dtor 0x
 struct sListCtorB { void C(const char *a); void D(); };   // 0x009A88C4, dtor 0x0096EDBC
 struct sMapCtor { void C(); void D(); };                  // 0x0065E8C0, dtor 0x0046F9D0
 struct sStrDtor { void D(); };                            // 0x00414250
-struct sStrCtor { void C(); };                            // 0x00578390
 void __cdecl RZSTLFree(void *p);                          // 0x0090CF63
-extern const char *gCheatStrA;                            // 0x00B169A8
-extern const char *gCheatStrB;                            // 0x00B169AC
-struct sCodec
-{
-	unsigned int v;
-	bool Decode(const unsigned char *src, unsigned int len, unsigned char *dst, unsigned int *outLen);   // 0x00920B55
-	unsigned int DecodedSize(const unsigned char *src);                                          // 0x00920BAB
-	bool Encode(const unsigned char *src, int len, unsigned char *dst, unsigned int *outLen);    // 0x00920C9F
-	unsigned int ReadWord(const unsigned int *p);                                                // 0x00920D15
-};
 struct sDate8 { sDate8(); uint32_t a, b; };   // cRZDate (0x0091307C)
 struct sRec { uint32_t id, b, c, d; };
 

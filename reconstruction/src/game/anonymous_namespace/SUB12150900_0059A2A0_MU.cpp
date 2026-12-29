@@ -22,7 +22,6 @@ void Construct(float* p, const float* v);
 void* RZSTLAlloc_0059A2A0(uint n);
 void RZSTLFree_0059A2A0(void* p);
 float* Fill(float* p, int n, const float* v);
-int ftol__0059A2A0(float);
 struct FV_0059A2A0 {
     float* b; float* e; float* c;
     long erase(float* f, float* l);

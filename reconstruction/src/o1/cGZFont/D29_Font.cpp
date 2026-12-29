@@ -4,8 +4,6 @@
 // 0x893021 is the catch-continuation fragment of 0x892EA0 (d17CpuRec) and is not drafted separately.
 #include <setjmp.h>
 #define F(T, p, o) (*(T *)((char *)(p) + (o)))
-typedef unsigned char u8;
-typedef unsigned short u16;
 
 void __cdecl F90CF63(void *p);
 // ---------------------------------------------------------------- 0x89893F
@@ -14,15 +12,6 @@ void __cdecl F5E5620(void *p);                    // operator delete
 void __stdcall F41D3C0(void *arr, int size, int count, void *dtor);
 void F676DA0();
 
-struct d23FontDtor
-{
-	void *vt;
-	char pad_0xad4[0x8];
-	char s0c[0x14];                               // std::string at +0x0C
-	char s20[0x38];                               // std::string at +0x20
-	int f5c_;
-	void Dtor();
-};
 struct d23Fnt
 {
 	void *vt;

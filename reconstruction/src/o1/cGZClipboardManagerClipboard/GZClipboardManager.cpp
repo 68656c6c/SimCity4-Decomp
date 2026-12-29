@@ -32,7 +32,6 @@ private:
 	cRZCriticalSection78 &criticalSection;
 };
 
-struct sPair78 { uint32_t key; void *val; sPair78(uint32_t k, void *v) : key(k), val(v) {} };
 struct sNode78
 {
 	uint32_t color;
@@ -87,13 +86,6 @@ struct cNameTmp78
 };
 struct sSvc78 { void Ctor(uint32_t id, int prio); void Dtor(); };   // 0x0091DE0F, 0x0091DD53
 struct cSysSvc78 { bool QI(uint32_t iid, void **out); };            // 0x0091DD67
-struct cSub78
-{
-	virtual void vfn_0x0();
-	virtual void vfn_0x4();
-	virtual void vfn_0x8();
-	virtual void Del(int flags);
-};
 
 struct cMsgSvc78
 {

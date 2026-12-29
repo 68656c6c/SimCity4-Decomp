@@ -22,65 +22,6 @@ public:
 	virtual bool Close() = 0;
 };
 
-class cIGZPersistDBSerialRecord_009718B9 : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord_009718B9 *AsIGZPersistDBRecord_009718B9() = 0;
-	virtual void vfn_0x10_009718B9() = 0;
-	virtual void vfn_0x14_009718B9() = 0;
-	virtual void vfn_0x18_009718B9() = 0;
-	virtual void vfn_0x1C_009718B9() = 0;
-	virtual void vfn_0x20_009718B9() = 0;
-	virtual void vfn_0x24_009718B9() = 0;
-	virtual void vfn_0x28_009718B9() = 0;
-	virtual void vfn_0x2C_009718B9() = 0;
-	virtual void vfn_0x30_009718B9() = 0;
-	virtual void vfn_0x34_009718B9() = 0;
-	virtual void vfn_0x38_009718B9() = 0;
-	virtual void vfn_0x3C_009718B9() = 0;
-	virtual void vfn_0x40_009718B9() = 0;
-	virtual void vfn_0x44_009718B9() = 0;
-	virtual void vfn_0x48_009718B9() = 0;
-	virtual void vfn_0x4C_009718B9() = 0;
-	virtual void vfn_0x50_009718B9() = 0;
-	virtual void vfn_0x54_009718B9() = 0;
-	virtual void GetFields22_009718B9() = 0;
-	virtual void vfn_0x5C_009718B9() = 0;
-	virtual void GetFieldString_009718B9() = 0;
-	virtual void GetFieldResKey_009718B9() = 0;
-	virtual void GetFieldVariant_009718B9() = 0;
-	virtual bool GetFieldVoid_009718B9(void *data, uint32_t length) = 0;
-	virtual void vfn_0x70_009718B9() = 0;
-	virtual void vfn_0x74_009718B9() = 0;
-	virtual void vfn_0x78_009718B9() = 0;
-	virtual void vfn_0x7C_009718B9() = 0;
-	virtual void vfn_0x80_009718B9() = 0;
-	virtual void vfn_0x84_009718B9() = 0;
-	virtual void vfn_0x88_009718B9() = 0;
-	virtual void vfn_0x8C_009718B9() = 0;
-	virtual void vfn_0x90_009718B9() = 0;
-	virtual void vfn_0x94_009718B9() = 0;
-	virtual void vfn_0x98_009718B9() = 0;
-	virtual void vfn_0x9C_009718B9() = 0;
-	virtual void vfn_0xA0_009718B9() = 0;
-	virtual void vfn_0xA4_009718B9() = 0;
-	virtual void vfn_0xA8_009718B9() = 0;
-	virtual void vfn_0xAC_009718B9() = 0;
-	virtual void vfn_0xB0_009718B9() = 0;
-	virtual void vfn_0xB4_009718B9() = 0;
-	virtual void SetFields46_009718B9() = 0;
-	virtual void vfn_0xBC_009718B9() = 0;
-	virtual void SetFieldString_009718B9() = 0;
-	virtual void SetFieldResKey_009718B9() = 0;
-	virtual void SetFieldVariant_009718B9() = 0;
-	virtual bool SetFieldVoid_009718B9(const void *data, uint32_t length) = 0;
-	virtual uint32_t GetSize_009718B9() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition_009718B9() = 0;
-	virtual bool SeekAbsolute_009718B9(uint32_t position) = 0;
-	virtual bool SeekRelative_009718B9(int32_t offset) = 0;
-};
-
 class cIGZFile : public cIGZUnknown
 {
 public:
@@ -229,16 +170,6 @@ private:
 	void *data;
 };
 
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
-};
-
-
 struct cGZPersistResourceKey
 {
 	bool operator==(const cGZPersistResourceKey &other) const   // 0x00431180
@@ -372,8 +303,6 @@ public:
 	void *Allocate();   // 0x005A6290
 };
 extern tRecPool_009718B9 gRecPool_009718B9;    // 0x00B17A14
-extern tRecPool_009718B9 gRamPool_009718B9;    // 0x00B17A04
-extern tRecPool_009718B9 gFilePool_009718B9;   // 0x00B179F4
 
 // non-abstract stand-ins for the record classes (only their constructors are
 // called; the objects are used through the first base's vtable)
@@ -403,33 +332,6 @@ public:
 };
 
 class cGZDBSegmentPackedFile;
-
-class tWriteRecFile_009718B9 : public tRecShell_009718B9
-{
-public:
-	tWriteRecFile_009718B9(uint32_t position, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x00970C4D
-};
-
-class tWriteRecRAM_009718B9 : public tRecShell_009718B9
-{
-public:
-	tWriteRecRAM_009718B9(uint8_t *data, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x00970E67
-};
-
-class tReadRecRAM_009718B9 : public tRecShell_009718B9
-{
-public:
-	tReadRecRAM_009718B9(void *shared, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x0096D9D1
-	tReadRecRAM_009718B9(uint8_t *data, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x0096DA30
-	static void *operator new(size_t) { return gRamPool_009718B9.Allocate(); }
-};
-
-class tReadRecFile_009718B9 : public tRecShell_009718B9
-{
-public:
-	tReadRecFile_009718B9(uint32_t position, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag);   // 0x0096D8D0
-	static void *operator new(size_t) { return gFilePool_009718B9.Allocate(); }
-};
 
 // (buckets by instance)
 struct ResourceKeyHash_009718B9
@@ -462,19 +364,6 @@ struct tHoleSetD_009718B9
 };
 
 class cIGZPersistResourceKeyFilter_009718B9;
-
-// the list of keys a segment fills in (a deque at +0x18)
-class cGZPersistResourceKeyList_009718B9 : public cIGZPersistResourceKeyList_009718B9
-{
-public:
-	cGZPersistResourceKeyList_009718B9();   // 0x00974E7A
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint32_t unknown04[4];
-	uint32_t refCount;           // +0x14
-	std::deque<cGZPersistResourceKey> keys;   // +0x18
-};
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
 class cIGZDBSegmentPackedFile_009718B9 : public cIGZUnknown
@@ -528,8 +417,6 @@ struct tDBPFHeader_009718B9
 	uint32_t indexMinorVersion, indexTableOffset;
 	char reserved1[28];
 };
-extern uint32_t gDBPFSignature_009718B9;   // 0x00B6363C
-extern "C" long __cdecl time(long *);   // 0x009EFB59
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile_009718B9, public cGZPersistDBSegment_009718B9
 {

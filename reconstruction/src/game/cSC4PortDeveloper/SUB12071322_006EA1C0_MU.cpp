@@ -8,8 +8,6 @@ struct IUnk_006EA1C0_006EA1C0 { virtual bool QueryInterface(unsigned, void **); 
 struct IChk_006EA1C0_006EA1C0 { VS1 VS1 VS1 virtual bool Is(unsigned); };
 struct IOcc_006EA1C0_006EA1C0 : IUnk_006EA1C0_006EA1C0 { VS1 VS1 VS1 virtual IChk_006EA1C0_006EA1C0 *Type(); };
 struct IMsg_006EA1C0_006EA1C0 : IUnk_006EA1C0_006EA1C0 { VS1 virtual unsigned GetType(); VS4 virtual int A24(); virtual IOcc_006EA1C0_006EA1C0 *Occ(); VS1 VS1 VS1 virtual int B38(); VS16 VS1 virtual IUnk_006EA1C0_006EA1C0 *Obj80(); };
-struct ILot_006EA1C0_006EA1C0 { VS16 VS4 VS4 VS4 VS4 VS4 VS4 VS4 VS4 VS4 VS4 VS4 VS4 VS4 VS1 VS1 virtual void *Get38(IOcc_006EA1C0_006EA1C0 *); };
-struct IPort_006EA1C0_006EA1C0;
 struct ILotMgr_006EA1C0_006EA1C0 { VS4 VS4 VS4 VS1 VS1 virtual void *Get38(IOcc_006EA1C0_006EA1C0 *); };
 struct Item_006EA1C0_006EA1C0 { void Upd(); };
 struct A_006EA1C0_006EA1C0 { VS16 virtual void S40(); };

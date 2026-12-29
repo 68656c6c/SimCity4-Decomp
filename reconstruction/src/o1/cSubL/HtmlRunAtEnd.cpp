@@ -1,11 +1,7 @@
 // flags: o1
 // Text run sub-object of an HTML text item (inferred names): Layout and AtEnd.
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int left, top, right, bottom;
-};
+#include "cRZRect.h"
+
 struct cHtmlCtx
 {
 	void ToScreen(const cRZRect *in, cRZRect *out);   // 0x008FDF8C

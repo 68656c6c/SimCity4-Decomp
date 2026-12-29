@@ -1,53 +1,8 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4DemandSimulator_00ab0e20_VT_006A9470 {        // vtable 00ab0e20, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_006A9470(int, int);   // +0x0
-    virtual int slot1_006A9470();   // +0x4
-    virtual int slot2_006A9470();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4DemandSimulator_00ab0e48_VT_006A9470 {        // vtable 00ab0e48, 14 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetSimulatorType_006A9470();   // +0x14
-    virtual int GetDemand_006A9470(int, int);   // +0x18
-    virtual int UpdateOccupantEffects_006A9470(int, int, int);   // +0x1c
-    virtual int CalculateJobsPerUnitOfDemand_006A9470(int, int, int);   // +0x20
-    virtual int GetJobsBySensus_006A9470(int);   // +0x24
-    virtual int GetNeutralTaxRate_006A9470();   // +0x28
-    virtual int GetLocalPopulationSummary_006A9470(int);   // +0x2c
-    virtual int slot12_006A9470(int);   // +0x30
-    virtual int slot13_006A9470(int);   // +0x34
-};
-struct cISC4DemandSimulator_VT_006A9470 {        // interface of cSC4DemandSimulator, 12 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetSimulatorType_006A9470();   // +0x14
-    virtual int GetDemand_006A9470(int, int);   // +0x18
-    virtual int UpdateOccupantEffects_006A9470(int, int, int);   // +0x1c
-    virtual int CalculateJobsPerUnitOfDemand_006A9470(int, int, int);   // +0x20
-    virtual int GetJobsBySensus_006A9470(int);   // +0x24
-    virtual int GetNeutralTaxRate_006A9470();   // +0x28
-    virtual int GetLocalPopulationSummary_006A9470(int);   // +0x2c
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_006A9470; typedef unsigned int undefined4; typedef unsigned long long undefined5_006A9470;
-typedef unsigned long long undefined6_006A9470; typedef unsigned long long undefined7_006A9470; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_006A9470; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_006A9470; typedef unsigned int uint3_006A9470;
-typedef int code(...); typedef long double float10_006A9470; typedef unsigned short wchar16_006A9470; typedef int bool32_006A9470;
-typedef unsigned int dword_006A9470; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_006A9470;
-typedef struct _iobuf_006A9470 FILE; typedef int BOOL; typedef struct _tiddata_006A9470 *_ptiddata_006A9470; void int3_006A9470(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong_006A9470; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_006A9470;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -280,113 +235,8 @@ typedef struct _iobuf_006A9470 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 * __fastcall FUN_006a35e0_006A9470(undefined4 *arg1);
-undefined4 __fastcall FUN_006a3780_006A9470(undefined4 arg1, int _edx, byte arg2);
-char __fastcall Read_006A3C50_006A9470(int arg1, int _edx, int *arg2);
-undefined4 __fastcall GetJobsBySensus_006A3E60_006A9470(int *arg1, int _edx, int arg2);
-void __fastcall FUN_006a4e70_006A9470(int arg1);
-undefined4 __fastcall FUN_006a5210_006A9470(int arg1);
-undefined4 __fastcall FUN_006a52d0_006A9470(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006a5a00_006A9470(int arg1, int _edx, float arg2, float arg3);
-void  FUN_006a68e0_006A9470(int *arg1, int arg2);
-void  UpdateOccupantEffects_006A6C90_006A9470(undefined4 arg1, float *arg2, float *arg3);
-void  FUN_006a6da0_006A9470(undefined4 *arg1, undefined4 *arg2, undefined4 arg3, int arg4, int arg5);
-void  FUN_006a6e40_006A9470(int arg1, int arg2, int arg3, undefined4 arg4, int arg5, int arg6);
-undefined4  FUN_006a6f30_006A9470(...);
-void  FUN_006a7600_006A9470(...);
-void  FUN_006a7840_006A9470(int arg1);
-void __fastcall FUN_006a7980_006A9470(int *arg1, int _edx, int *arg2, uint *arg3);
-void  FUN_006a7bf0_006A9470(int arg1, int arg2, int arg3, int arg4);
-undefined4  FUN_006a7ca0_006A9470(...);
-int * __fastcall FUN_006a7d80_006A9470(int *arg1, int _edx, int *arg2, int arg3, uint *arg4);
-void  FUN_006a7f90_006A9470(int arg1, int arg2, int arg3, int arg4);
-void  FUN_006a8030_006A9470(undefined4 arg1, undefined4 arg2, int arg3, int arg4);
-void  FUN_006a80a0_006A9470(int arg1, int arg2, int arg3, int arg4);
-uint * __fastcall FUN_006a8230_006A9470(int *arg1, int _edx, uint *arg2);
-void  FUN_006a8300_006A9470(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3, undefined4 arg4, int arg5, int arg6);
-void  AddToAgentEffectMap_006A8420_006A9470(undefined4 arg1, undefined4 arg2);
-void  FUN_006a8710_006A9470(undefined4 arg1, undefined4 arg2, undefined4 arg3, int arg4, int arg5);
-/* WARNING: Removing unreachable block (ram,0x006a8aa4) */ void __fastcall FUN_006a8790_006A9470(int arg1);
-void  FUN_006a8ae0_006A9470(int arg1, int arg2, undefined4 arg3, int arg4, int arg5, int arg6);
-undefined4 __fastcall FUN_006a8c20_006A9470(int arg1);
-void  FUN_006a8f40_006A9470(int arg1, int arg2, int arg3, int arg4);
-undefined4  FUN_006a9470_006A9470(int *arg1);
-uint FUN_00408480_006A9470(...);
-uint FUN_00411b60_006A9470(...);
-uint FUN_00464130_006A9470(...);
-uint FUN_00497520_006A9470(...);
-uint FUN_00497a00_006A9470(...);
-uint FUN_005650a0_006A9470(...);
-uint FUN_005d17c0_006A9470(...);
-uint FUN_005d9730_006A9470(...);
-uint FUN_005e55e0_006A9470(...);
-uint FUN_005e5620_006A9470(...);
-uint FUN_005f4620_006A9470(...);
 uint FUN_005fd390_006A9470(...);
-uint FUN_005fd480_006A9470(...);
-uint FUN_005fd4f0_006A9470(...);
-uint FUN_005ff510_006A9470(...);
-uint FUN_005ffcc0_006A9470(...);
-uint FUN_0060ce90_006A9470(...);
-uint FUN_006809e0_006A9470(...);
 uint FUN_00695260_006A9470(...);
-uint FUN_006a25c0_006A9470(...);
-uint FUN_006a27e0_006A9470(...);
-uint FUN_006a2910_006A9470(...);
-uint FUN_006a2c80_006A9470(...);
-uint FUN_006a2d60_006A9470(...);
-uint FUN_006a2db0_006A9470(...);
-uint FUN_006a2e60_006A9470(...);
-uint FUN_006a2ed0_006A9470(...);
-uint FUN_006a2f40_006A9470(...);
-uint FUN_006a3020_006A9470(...);
-uint FUN_006a3170_006A9470(...);
-uint FUN_006a31f0_006A9470(...);
-uint FUN_006a3370_006A9470(...);
-uint FUN_006a3470_006A9470(...);
-uint FUN_006a3510_006A9470(...);
-uint FUN_006a37a0_006A9470(...);
-uint FUN_006a5350_006A9470(...);
-uint FUN_006a5920_006A9470(...);
-uint FUN_006a5cb0_006A9470(...);
-uint FUN_006a6f50_006A9470(...);
-uint FUN_006a7020_006A9470(...);
-uint FUN_006a78c0_006A9470(...);
-uint FUN_006a7a40_006A9470(...);
-uint FUN_006a7af0_006A9470(...);
-uint FUN_006a7b60_006A9470(...);
-uint FUN_006a9450_006A9470(...);
-uint FUN_007d0410_006A9470(...);
-uint FUN_0090cf54_006A9470(...);
-uint FUN_0090cf63_006A9470(...);
-uint FUN_0090ddf1_006A9470(...);
-uint FUN_009eef04_006A9470(...);
-extern undefined DAT_00b0d278_006A9470;
-extern undefined DAT_00b43c94_006A9470;
-extern undefined DAT_00b43ca8_006A9470;
-extern undefined DAT_00b43ccc_006A9470;
-extern undefined DAT_00b43cec_006A9470;
-extern undefined DAT_00b43d08_006A9470;
-extern undefined DAT_00b43d5c_006A9470;
-extern undefined DAT_00b43d68_006A9470;
-extern undefined DAT_00b43d8c_006A9470;
-extern undefined DAT_00b43d90_006A9470;
-extern undefined DAT_00b43da4_006A9470;
-extern undefined DAT_00b43dc0_006A9470;
-extern undefined DAT_00b48ff8_006A9470;
-extern undefined DAT_00b48ffc_006A9470;
-extern undefined DAT_00b49000_006A9470;
-extern undefined DAT_00b49008_006A9470;
-extern undefined DAT_00b4900c_006A9470;
-extern undefined DAT_00b49014_006A9470;
-extern undefined DAT_00b49018_006A9470;
-extern undefined PTR_FUN_00ab0e20_006A9470;
-extern undefined PTR_FUN_00ab0e38_006A9470;
-extern undefined PTR_FUN_00ab0e48_006A9470;
-extern undefined PTR_PTR_00a80784_006A9470;
-extern undefined PTR_PTR_00a81174_006A9470;
-extern uint iRam00000000_006A9470;
-extern uint iRama52160f5_006A9470;
 
 /* mac: cSC4DemandSimulator::cSC4DemandSimulator (mac 00195454, fp) */
 
@@ -405,12 +255,6 @@ struct V5_006A9470 { virtual int s0_006A9470(int,int,int,int,int); virtual int s
 
 
 
-char __cdecl ABI_005fd390_006A9470(int,int,int);
-char __cdecl ABI_00695260_006A9470(int);
-struct TC_006a5920_3_006A9470 { void FUN_006a5920_006A9470(int,int,int); };
-struct TC_006a2c80_3_006A9470 { void FUN_006a2c80_006A9470(int,int,int); };
-struct TC_006a5cb0_1_006A9470 { void FUN_006a5cb0_006A9470(int); };
-struct TC_006a7020_1_006A9470 { int FUN_006a7020_006A9470(int); };
 //@@block 006A9470
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

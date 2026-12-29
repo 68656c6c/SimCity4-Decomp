@@ -1,50 +1,4 @@
 #include <vector>
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4DisasterInstanceRiot_00a9e7f0_VT_0057E3D0 {        // vtable 00a9e7f0, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0_0057E3D0(int, int);   // +0x0
-    virtual int slot1_0057E3D0();   // +0x4
-    virtual int slot2_0057E3D0();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-};
-struct cSC4DisasterInstanceRiot_00a9e800_VT_0057E3D0 {        // vtable 00a9e800, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_0057E3D0(int, int);   // +0x0
-    virtual int slot1_0057E3D0();   // +0x4
-    virtual int slot2_0057E3D0();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4DisasterInstanceRiot_00a9e838_VT_0057E3D0 {        // vtable 00a9e838, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int slot3_0057E3D0(int);   // +0xc
-    virtual int RemoveRef();   // +0x10
-    virtual int ToChar();   // +0x14
-    virtual int AsIGZPersistDBSegment_0057E3D0();   // +0x18
-    virtual int GetProjectionMatrixEntries_0057E3D0();   // +0x1c
-};
-struct cIGZMessageTarget2_VT_0057E3D0 {        // interface of cSC4DisasterInstanceRiot_0057E3D0, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage_cIGZMessage2___0057E3D0(int);   // +0xc
-    virtual int slot4_0057E3D0();   // +0x10
-    virtual int slot5_0057E3D0();   // +0x14
-    virtual int slot6_0057E3D0();   // +0x18
-    virtual int slot7_0057E3D0(int, int, int, int, int);   // +0x1c
-};
-struct cISC4DisasterInstance_VT_0057E3D0 {        // interface of cSC4DisasterInstanceRiot_0057E3D0, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Shutdown__thunk_to_0x0057A540__0057E3D0();   // +0xc
-    virtual int GetManager___0057E3D0();   // +0x10
-    virtual int GetID_____0x621CDA33_0057E3D0();   // +0x14
-    virtual int GetLocation_int32__x__int32__z___fire__returns_false__folded_body__0057E3D0(int, int);   // +0x18
-    virtual int GetPhase_____0xC0__0057E3D0();   // +0x1c
-};
-// ---- end generated types ----
 //@@block 0057E3D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -53,8 +7,6 @@ struct cISC4DisasterInstance_VT_0057E3D0 {        // interface of cSC4DisasterIn
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 typedef unsigned int u32_0057E3D0;
-extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
-void __cdecl FUN_0090cf63_0057E3D0(void*);
 int __cdecl FUN_005fd480_0057E3D0(void*, u32_0057E3D0, void*);
 char __cdecl FUN_005ff510_0057E3D0(void*, u32_0057E3D0, void*);
 char __cdecl FUN_005fd3c0_0057E3D0(void*, u32_0057E3D0, void*);

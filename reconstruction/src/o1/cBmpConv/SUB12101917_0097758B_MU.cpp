@@ -67,39 +67,6 @@ struct cStreamR_0097758B : cUnkB_0097758B
 	virtual bool SetMode_0097758B(uint32_t m) = 0;   // +0xDC
 	virtual bool Skip(uint32_t n) = 0;      // +0xE0
 };
-struct sTgaHdr_0097758B
-{
-	uint8_t idLen, cmType, imgType, pad3;
-	uint16_t cmFirst, cmLen;
-	uint8_t cmBits, pad9;
-	uint16_t xOrg, yOrg;   // +0xA, +0xC
-	uint16_t width, height;
-	uint8_t bpp, desc;
-};
-bool ReadTgaHeader_0097758B(sTgaHdr_0097758B *h, cStreamR_0097758B *s);   // 0x009778F8 (cdecl)
-struct sPixDesc_0097758B { uint32_t bits, alphaMask, rMask, gMask, bMask; };
-struct sFmtObj_0097758B { char b[20]; sFmtObj_0097758B(void *fmt); };   // 0x009312C0
-struct sBlitter_0097758B
-{
-	char work[0x1000];
-	void Setup_0097758B(sPixDesc_0097758B *src, uint8_t *dstBits, uint32_t dstPitch, uint8_t *srcBits, int srcStride, uint32_t w, uint32_t h, sFmtObj_0097758B *dstFmt);   // 0x00931FD0
-	void Run();   // 0x009317F0
-};
-struct sVec8_0097758B
-{
-	uint8_t *b, *e, *c;
-	sVec8_0097758B(uint32_t n);   // 0x00608EC0
-	~sVec8_0097758B();            // (inline: frees b)
-};
-
-struct sBmpInfoW_0097758B
-{
-	uint32_t size;
-	int width, height;
-	uint16_t planes, bitCount;
-	uint32_t compression, sizeImage, xppm, yppm, clrUsed, clrImportant;
-	uint8_t palette[256][4];
-};
 
 struct sBmpInfo_0097758B
 {
@@ -139,10 +106,6 @@ public:
 	uint32_t *errCap;
 	void ResizeErr_0097758B(uint32_t n, const uint32_t *fill);   // 0x006BDF10
 };
-void *RZNew428_0097758B();   // 0x005E55E0
-void *RZNewN_0097758B(uint32_t n);   // 0x005E55E0
-void RZDelete_0097758B(void *p);   // 0x005E5620
-extern "C" void *__cdecl memset0_0097758B(void *, int, unsigned int);   // 0x00910003
 
 
 #pragma code_seg(".text$0097758B")

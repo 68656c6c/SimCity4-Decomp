@@ -1,12 +1,8 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_00545160; typedef unsigned int undefined4; typedef unsigned long long undefined5_00545160;
-typedef unsigned long long undefined6_00545160; typedef unsigned long long undefined7_00545160; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_00545160; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_00545160; typedef unsigned int uint3_00545160;
-typedef int code(...); typedef long double float10_00545160; typedef unsigned short wchar16_00545160; typedef int bool32_00545160;
-typedef unsigned int dword_00545160; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_00545160;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong_00545160; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_00545160;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -239,129 +235,6 @@ typedef unsigned int dword_00545160; typedef unsigned short word; typedef unsign
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 * __fastcall FUN_00544240_00545160(undefined4 *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10_00545160  FUN_00544460_00545160(int arg1);
-void __fastcall FUN_00544547_00545160(undefined4 arg1, undefined3_00545160 arg2);
-undefined1 __fastcall DoAnimationTick_00544580_00545160(int *arg1, int _edx, undefined4 arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall RecalculatePathOffset_00544620_00545160(int arg1);
-uint __fastcall FUN_005446c0_00545160(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_00544780_00545160(int *arg1, int _edx, int arg2, undefined4 *arg3);
-undefined4 __fastcall Init_00544820_00545160(int *arg1);
-undefined4 __fastcall Shutdown_00544860_00545160(int arg1);
-undefined4 __fastcall FUN_00544c90_00545160(int *arg1, int _edx, float arg2);
-void  FUN_00544d90_00545160(...);
-undefined1 __fastcall FUN_00544e80_00545160(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4 __fastcall FUN_00544f30_00545160(int arg1, int _edx, int *arg2, int arg3);
-undefined4 __fastcall FUN_005450a0_00545160(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ char __fastcall FUN_00545160_00545160(int *arg1);
-undefined4 __fastcall FUN_00545280_00545160(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00545360_00545160(int arg1, int _edx, float *arg2, float *arg3);
-undefined1  DoMessage_00545450_00545160(int *arg1);
-undefined4 * __fastcall FUN_00545500_00545160(undefined4 *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00545690_00545160(int *arg1, int _edx, float arg2);
-undefined4 __fastcall FUN_005457c0_00545160(int *arg1);
-bool __fastcall FUN_00545d60_00545160(int *arg1, int _edx, float *arg2, float arg3);
-undefined4 * __fastcall FUN_00545f20_00545160(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00546150_00545160(int *arg1, int _edx, undefined4 arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00546220_00545160(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00546530_00545160(int *arg1, int _edx, undefined4 arg2);
-undefined4 * __fastcall FUN_00546860_00545160(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-uint __fastcall FUN_00546990_00545160(int arg1, int _edx, int arg2);
-/* WARNING: Removing unreachable block (ram,0x00546e88) */ uint __fastcall FUN_00546e20_00545160(int arg1, int _edx, int *arg2);
-void __fastcall Shutdown_00546EF0_00545160(int arg1);
-undefined1 __fastcall DoAnimationTick_00547530_00545160(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4 __fastcall FUN_00547630_00545160(int *arg1);
-undefined4 * __fastcall FUN_00547800_00545160(undefined4 *arg1, int _edx, int *arg2);
-void  FUN_00547930_00545160(float *arg1);
-void __fastcall FUN_00547a70_00545160(int arg1, int _edx, undefined4 arg2);
-/* WARNING: Removing unreachable block (ram,0x00547cec) */ uint __fastcall Read_00547C80_00545160(int arg1, int _edx, int *arg2);
-uint FUN_00407fa0_00545160(...);
-uint FUN_00408480_00545160(...);
-uint FUN_004fa960_00545160(...);
-uint FUN_00506970_00545160(...);
-uint FUN_005080c0_00545160(...);
-uint FUN_0050e390_00545160(...);
-uint FUN_0050e620_00545160(...);
-uint FUN_0050f790_00545160(...);
-uint FUN_00510360_00545160(...);
-uint FUN_00532190_00545160(...);
-uint Init_005444F0_00545160(...);
-uint FUN_005448d0_00545160(...);
-uint FUN_00545840_00545160(...);
-uint FUN_00546d20_00545160(...);
-uint FUN_0054d5c0_00545160(...);
-uint QueryInterface_0054D7F0_00545160(...);
-uint FUN_0054dba0_00545160(...);
-uint DoAnimationTick_0054E050_00545160(...);
-uint FUN_00550190_00545160(...);
-uint FUN_00552d00_00545160(...);
-uint FUN_00553aa0_00545160(...);
-uint FUN_00554360_00545160(...);
-uint FUN_005544d0_00545160(...);
-uint Read_00554D20_00545160(...);
-uint FUN_005d9730_00545160(...);
-uint FUN_005d9fa0_00545160(...);
-uint FUN_005da550_00545160(...);
-uint FUN_007f66a0_00545160(...);
-uint FUN_0090cf54_00545160(...);
-uint FUN_0090cf63_00545160(...);
-uint FUN_0090cf9a_00545160(...);
-uint FUN_009133da_00545160(...);
-uint FUN_009134d6_00545160(...);
-uint FUN_00913a06_00545160(...);
-uint FUN_00913a14_00545160(...);
-uint FUN_00913a46_00545160(...);
-uint FUN_009eef04_00545160(...);
-extern undefined DAT_00a9a9dc_00545160;
-extern undefined DAT_00a9a9ec_00545160;
-extern undefined DAT_00a9a9fc_00545160;
-extern undefined DAT_00a9ae80_00545160;
-extern undefined DAT_00b0a01c_00545160;
-extern undefined DAT_00b21bdc_00545160;
-extern undefined DAT_00b21be0_00545160;
-extern undefined DAT_00b21be4_00545160;
-extern undefined DAT_00b21cd0_00545160;
-extern undefined DAT_00b228dc_00545160;
-extern undefined DAT_00b228e0_00545160;
-extern undefined DAT_00b43cc4_00545160;
-extern undefined DAT_00b43ccc_00545160;
-extern undefined DAT_00b43cec_00545160;
-extern undefined DAT_00b43d54_00545160;
-extern undefined DAT_00b43d5c_00545160;
-extern undefined PTR_DAT_00b0a008_00545160;
-extern undefined PTR_FUN_00a80810_00545160;
-extern undefined PTR_FUN_00a99f90_00545160;
-extern undefined PTR_FUN_00a99fa0_00545160;
-extern undefined PTR_FUN_00a99fb8_00545160;
-extern undefined PTR_FUN_00a9a01c_00545160;
-extern undefined PTR_FUN_00a9a038_00545160;
-extern undefined PTR_FUN_00a9a0c0_00545160;
-extern undefined PTR_FUN_00a9a438_00545160;
-extern undefined PTR_FUN_00a9a448_00545160;
-extern undefined PTR_FUN_00a9a460_00545160;
-extern undefined PTR_FUN_00a9a470_00545160;
-extern undefined PTR_FUN_00a9a5e8_00545160;
-extern undefined PTR_FUN_00a9a5f8_00545160;
-extern undefined PTR_FUN_00a9a610_00545160;
-extern undefined PTR_FUN_00a9a674_00545160;
-extern undefined PTR_FUN_00a9a690_00545160;
-extern undefined PTR_FUN_00a9a718_00545160;
-extern undefined PTR_FUN_00a9aa20_00545160;
-extern undefined PTR_FUN_00a9aa30_00545160;
-extern undefined PTR_FUN_00a9aa48_00545160;
-extern undefined PTR_FUN_00a9aaac_00545160;
-extern undefined PTR_FUN_00a9aac8_00545160;
-extern undefined PTR_FUN_00a9ab50_00545160;
-extern undefined PTR_FUN_00a9ae98_00545160;
-extern undefined PTR_FUN_00a9aea8_00545160;
-extern undefined PTR_FUN_00a9aec0_00545160;
-extern undefined PTR_FUN_00a9af24_00545160;
-extern undefined PTR_FUN_00a9af40_00545160;
-extern undefined PTR_thunk_FUN_00544750_00a9afc8_00545160;
-extern undefined _DAT_00b0a00c_00545160;
-extern undefined _DAT_00b21c70_00545160;
-extern undefined _DAT_00b21ce8_00545160;
-extern undefined _DAT_00b21cec_00545160;
 
 
 struct V0_00545160 { virtual int s0_00545160(); virtual int s1(); virtual int s2(); virtual int s3_00545160(); virtual int s4_00545160(); virtual int s5_00545160(); virtual int s6_00545160(); virtual int s7_00545160(); virtual int s8_00545160(); virtual int s9_00545160(); virtual int s10_00545160(); virtual int s11_00545160(); virtual int s12_00545160(); virtual int s13_00545160(); virtual int s14_00545160(); virtual int s15_00545160(); virtual int s16_00545160(); virtual int s17_00545160(); virtual int s18_00545160(); virtual int s19_00545160(); virtual int s20_00545160(); virtual int s21_00545160(); virtual int s22_00545160(); virtual int s23_00545160(); virtual int s24_00545160(); virtual int s25_00545160(); virtual int s26_00545160(); virtual int s27_00545160(); virtual int s28_00545160(); virtual int s29_00545160(); virtual int s30_00545160(); virtual int s31_00545160(); virtual int s32_00545160(); virtual int s33_00545160(); virtual int s34_00545160(); virtual int s35_00545160(); virtual int s36_00545160(); virtual int s37_00545160(); virtual int s38_00545160(); virtual int s39_00545160(); virtual int s40_00545160(); virtual int s41_00545160(); virtual int s42_00545160(); virtual int s43_00545160(); virtual int s44_00545160(); virtual int s45_00545160(); virtual int s46_00545160(); virtual int s47_00545160(); virtual int s48_00545160(); virtual int s49_00545160(); virtual int s50_00545160(); virtual int s51_00545160(); virtual int s52_00545160(); virtual int s53_00545160(); virtual int s54_00545160(); virtual int s55_00545160(); virtual int s56_00545160(); virtual int s57_00545160(); virtual int s58_00545160(); virtual int s59_00545160(); virtual int s60_00545160(); virtual int s61_00545160(); virtual int s62_00545160(); virtual int s63_00545160(); virtual int s64_00545160(); virtual int s65_00545160(); virtual int s66_00545160(); virtual int s67_00545160(); virtual int s68_00545160(); virtual int s69_00545160(); virtual int s70_00545160(); virtual int s71_00545160(); virtual int s72_00545160(); virtual int s73_00545160(); virtual int s74_00545160(); virtual int s75_00545160(); virtual int s76_00545160(); virtual int s77_00545160(); virtual int s78_00545160(); virtual int s79_00545160(); virtual int s80_00545160(); virtual int s81_00545160(); virtual int s82_00545160(); virtual int s83_00545160(); virtual int s84_00545160(); virtual int s85_00545160(); virtual int s86_00545160(); virtual int s87_00545160(); virtual int s88_00545160(); virtual int s89_00545160(); virtual int s90_00545160(); virtual int s91_00545160(); virtual int s92_00545160(); virtual int s93_00545160(); virtual int s94_00545160(); virtual int s95_00545160(); virtual int s96_00545160(); virtual int s97_00545160(); virtual int s98_00545160(); virtual int s99_00545160(); virtual int s100_00545160(); virtual int s101_00545160(); virtual int s102_00545160(); virtual int s103_00545160(); virtual int s104_00545160(); virtual int s105_00545160(); virtual int s106_00545160(); virtual int s107_00545160(); virtual int s108_00545160(); virtual int s109_00545160(); virtual int s110_00545160(); virtual int s111_00545160(); virtual int s112_00545160(); virtual int s113_00545160(); virtual int s114_00545160(); virtual int s115_00545160(); virtual int s116_00545160(); virtual int s117_00545160(); virtual int s118_00545160(); virtual int s119_00545160(); virtual int s120_00545160(); virtual int s121_00545160(); virtual int s122_00545160(); virtual int s123_00545160(); virtual int s124_00545160(); virtual int s125_00545160(); virtual int s126_00545160(); virtual int s127_00545160(); };
@@ -377,7 +250,6 @@ struct V5_00545160 { virtual int s0_00545160(int,int,int,int,int); virtual int s
 #define VC4(o,n,a0,a1,a2,a3) ((V4_00545160*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_00545160*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-int ABS_00545160(...);
 //@@block 00545160
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);

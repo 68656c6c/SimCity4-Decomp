@@ -1,8 +1,6 @@
 //@@block 005E2F40
 typedef unsigned int uint;
 extern uint DAT_00b230c0_005E2F40;
-extern char P_aa2f30, P_aa3080, P_aa2ff8, P_aa2fdc, P_aa2f78, P_aa2f64_005E2F40;
-void __fastcall FUN_005e9220_005E2F40(void *p);
 template <class T> struct W_prmw_005E2F40 { T v; W_prmw_005E2F40() {} W_prmw_005E2F40(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005E2F40 &operator=(T x) { v = x; return *this; } };
 struct G1264IA_5E2F_005E2F40 { virtual void a0_005E2F40(); };
 struct G1264B1_5E2F_005E2F40 { virtual void b1_005E2F40(); };

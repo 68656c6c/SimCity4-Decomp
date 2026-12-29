@@ -58,9 +58,6 @@ int lua_next(lua_State *L, int idx);
 void lua_concat(lua_State *L, int n);
 void *lua_newuserdata(lua_State *L, size_t sz);
 int lua_yield(lua_State *L, int nresults);
-int lua_getgccount(lua_State *L);
-int lua_getgcthreshold(lua_State *L);
-void lua_setgcthreshold(lua_State *L, int newthreshold);
 int luaL_ref(lua_State *L, int t);
 void luaL_unref(lua_State *L, int t, int ref);
 }
@@ -101,7 +98,6 @@ public:
 	virtual LuaErrFn GetErrorHandler();   // slot 14
 };
 extern "C" {
-int lua_pcall(lua_State *L, int nargs, int nresults, int errfunc);
 int luaL_loadfile(lua_State *L, const char *filename);
 int luaL_loadbuffer(lua_State *L, const char *buff, size_t sz, const char *name);
 }

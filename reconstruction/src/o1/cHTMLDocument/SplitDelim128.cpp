@@ -56,8 +56,6 @@ protected:
 	uint32_t refCount;
 };
 
-extern "C" long __cdecl time(long *t);
-
 bool F90A929(const cRZString *s, unsigned idx);      // 0x0090A929
 unsigned F90A947(const cRZString *s, unsigned idx);  // 0x0090A947
 void TrimString(cRZString *s);   // 0x008FEB74

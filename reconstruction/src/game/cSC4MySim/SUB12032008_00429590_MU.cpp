@@ -5,8 +5,6 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-extern "C" void* FUN_0090cf54_00429590(unsigned);
-extern "C" void FUN_0090cf63_00429590(void*);
 extern "C" void* FUN_005e55e0_00429590(unsigned);
 extern "C" int FUN_0090f574_00429590(void*, const char*, ...);
 #include <string>

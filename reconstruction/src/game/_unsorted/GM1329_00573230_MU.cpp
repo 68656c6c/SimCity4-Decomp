@@ -1,6 +1,5 @@
 //@@block 00573230
 struct G321I_00573230 { virtual void d0_00573230(); virtual void d1_00573230(); virtual void Release(); };
-struct G321E_00573230 { G321I_00573230 *a, *b, *c; int pad[0x18 - 3 + 0]; };
 void __cdecl G321Free_00573230(void *p);
 struct G1329RP_00573230_00573230 { G321I_00573230 *p; ~G1329RP_00573230_00573230() { if (p) p->Release(); } };
 struct G1329Vec_00573230_00573230 { void *s, *f, *e; ~G1329Vec_00573230_00573230() { if (s) G321Free_00573230(s); } };

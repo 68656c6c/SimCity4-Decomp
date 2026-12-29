@@ -66,12 +66,6 @@ protected:
 	uint32_t refCount;
 };
 
-extern "C" void __cdecl RZStringSprintf_0091D91C(cRZString *string, const char *format, ...);
-// (copies a plain string into a cRZString)
-void RZCharStringToRZString_0091D91C(const std::string &text, cRZString &result);   // 0x0090FBE5
-void RZBinaryToHex_0091D91C(const void *data, uint32_t size, char *hex);        // 0x0090FEF4
-bool RZHexToBinary_0091D91C(const char *hex, uint32_t length, void *data);      // 0x0090FF33
-
 class cIGZFile : public cIGZUnknown
 {
 public:
@@ -94,21 +88,6 @@ public:
 	virtual void GetOpenModes(uint32_t *access, uint32_t *creation, uint32_t *sharing) = 0;
 };
 
-class cRZThread_0091D91C
-{
-public:
-	static void SleepCurrentThread_0091D91C(uint32_t microseconds);   // 0x009205A0
-};
-
-class cRZFile
-{
-public:
-	cRZFile();                            // 0x00918B96
-	cRZFile(const cIGZString &path);      // 0x00918C00
-private:
-	uint8_t data[0x80];
-};
-
 // +0x1C: the sections (12 bytes)
 class cRZIniFileSections_0091D91C
 {
@@ -119,16 +98,6 @@ public:
 	void *find(const cRZString &name);   // 0x00662840 (the node, or the header)
 	void *header;
 	void *data[2];   // (leftmost node is the header's +8)
-};
-
-// (the nodes of the red-black trees: STLport's _Rb_tree_node_base, then the key at +0x10)
-struct cRZIniTreeNode_0091D91C
-{
-	int color;
-	cRZIniTreeNode_0091D91C *parent, *left, *right;
-	cRZString key;       // +0x10
-	// the value follows at +0x24
-	static cRZIniTreeNode_0091D91C *Increment_0091D91C(cRZIniTreeNode_0091D91C *node);   // 0x0040D4C0
 };
 
 // +0x28: the entries, (key, value) string pairs (12 bytes)

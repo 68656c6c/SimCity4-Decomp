@@ -1,34 +1,7 @@
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_00583190 { T v; W_prmw_00583190() {} W_prmw_00583190(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00583190 &operator=(T x) { v = x; return *this; } };
-struct cSC4DecalEffect_VT_00583190 {        // vtable 00a9ee78, 10 slots (OpenSC4 ABI tables)
-    virtual int Start(int);   // +0x0
-    virtual int Stop_00583190(int);   // +0x4
-    virtual int IsStarted_00583190();   // +0x8
-    virtual int SetTransforms_00583190(int, int);   // +0xc
-    virtual int DebugDumpEdgeTypes_00583190(int);   // +0x10
-    virtual int SetFloatParams_00583190(int, int, int);   // +0x14
-    virtual int SetVoidParams_00583190(int, int, int);   // +0x18
-    virtual int AddRef();   // +0x1c
-    virtual int Release();   // +0x20
-    virtual int Update_00583190(int);   // +0x24
-};
-struct cSC4EffectComponent_VT_00583190 {        // interface of cSC4DecalEffect_00583190, 12 slots (OpenSC4 ABI tables)
-    virtual int Start_uint32_mode__00583190(int);   // +0x0
-    virtual int Stop_uint32_mode__00583190(int);   // +0x4
-    virtual int IsActive__AL__00583190();   // +0x8
-    virtual int SetTransform_cS3DTransform_const__local__cS3DTransform_const__parent__00583190(int, int);   // +0xc
-    virtual int Update_float_dtSeconds__00583190(int);   // +0x10
-    virtual int SetParameter_uint32__float_const___uint32__00583190(int, int, int);   // +0x14
-    virtual int SetParameter2_uint32__void_const___uint32__00583190(int, int, int);   // +0x18
-    virtual int AddRef();   // +0x1c
-    virtual int Release();   // +0x20
-    virtual int Update_float_dt__SC4DrawContext___00583190(int, int);   // +0x24
-    virtual int SetDescription_00583190();   // +0x28
-    virtual int slot11_00583190();   // +0x2c
-};
 // ---- end generated types ----
 //@@block 00583190
-typedef unsigned int uint;
 extern int DAT_00b22c08_00583190;
 struct Vec3_00583190 {
   W_prmw_00583190<float> x, y, z;

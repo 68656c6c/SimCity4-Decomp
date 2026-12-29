@@ -29,7 +29,6 @@ typedef struct GifDPriv {
 } GifDPriv;
 extern "C" {
 void *__stdcall gen2_Alloc_90CD3D(int n);
-unsigned char __stdcall gen2_Free_90CD4A(void *p);
 void __stdcall gen2_Close_90CD59(void *h);
 int __stdcall gen2_Rd_90CD65(void *h, void *buf, int n);
 int __stdcall gen2_Seek_90CDB3(void *h, int lo, int hi);

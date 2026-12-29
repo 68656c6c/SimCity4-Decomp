@@ -19,19 +19,9 @@ struct Node { void *next; uint32_t k; void *v; };
 struct NodeU { void *next; uint32_t k; uint32_t v; };
 struct HT { Node *find(uint32_t *); };
 struct HTU { NodeU *find(uint32_t *); uint32_t &at(uint32_t *); };
-struct HIt
-{
-	Node *n; void *t;
-	HIt() {}
-	HIt(const HIt &o) : n(o.n), t(o.t) {}
-	void Incr();
-};
-struct HTB { HIt beginD(); };
-struct LB { void push(IM *const &); };
 VS(34, uint32_t, (uint32_t, uint32_t, uint32_t))
 VS(25, void, (IM *))
 struct VS4o : Fill<4> { virtual bool s4() = 0; };
-struct VS10p : Fill<10> { virtual bool s10(void *, int) = 0; };
 
 struct Obj
 {

@@ -1,7 +1,6 @@
 // @place 0083C370 ?Blit_0083C370@@YAXPAIHUSurf_0083C370@@1UPar_0083C370@@@Z
 struct Surf_0083C370 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
 struct Par_0083C370 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; unsigned char t; char p[3]; };
-struct RGB_0083C370 { unsigned r, g, b; };
 struct ARGB_0083C370 { unsigned a, r, g, b; };
 
 inline unsigned Conv_0083C370(unsigned c) { ARGB_0083C370 p; p.a = (c & 0x80) << 8; p.r = 0x7c00; p.g = 0x3e0; p.b = 0x1f; return (p.a & 0x8000) + p.r + p.g + p.b; }

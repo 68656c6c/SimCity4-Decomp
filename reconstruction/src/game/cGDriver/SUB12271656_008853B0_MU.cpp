@@ -125,14 +125,6 @@ public:
 	virtual long __stdcall GetSurfaceFromDC_008853B0(void *, void **) = 0;
 	virtual long __stdcall RestoreAllSurfaces_008853B0() = 0;
 };
-// COM interface pointer released on destruction (stdcall Release in slot 2)
-class IUnk7_008853B0
-{
-public:
-	virtual long __stdcall QueryInterface(const void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-};
 template <class T> class cComPtr_008853B0
 {
 public:

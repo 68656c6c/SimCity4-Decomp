@@ -7,40 +7,6 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
 class cISvcA : public Fill<0x14 / 4> { public: virtual void m14(void *who, unsigned id) = 0; virtual void m18(void *who, unsigned id) = 0; };
-class cISvcB : public Fill<0x14 / 4> { public: virtual void *m14(unsigned id) = 0; };
-class cIPrimary
-{
-public:
-	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-	virtual void v6(); virtual void m1c(void *p);
-	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-	virtual void v14(); virtual void v15(); virtual void v16();
-	virtual void m44(unsigned a);
-	virtual void v19();
-	virtual void m4c(unsigned a);
-	virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26();
-	virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
-	virtual void m78(); virtual void m7c();
-};
-class cISubV : public Fill<0x100 / 4>
-{
-public:
-	virtual void m100(unsigned v);
-	virtual void s104(); virtual void s108(); virtual void s10c();
-	virtual void m110(unsigned a, unsigned b);
-	bool IsInit99BC31();
-	bool CaptureMouse99BDFE();
-	void Init9BFB9C();
-};
-class cIEObj : public Fill<0x130 / 4>
-{
-public:
-	virtual void m130(unsigned v);
-	virtual void s134();
-	virtual void m138(unsigned v);
-};
-class cIOwnerQ : public Fill<0x90 / 4> { public: virtual cIGZUnknown *m90() = 0; };
-struct RefQ { void *p; void **AsPPVoid4F20A0(); };
 
 class cISvcAOwner : public Fill<0x94 / 4> { public: virtual void m94(void *p) = 0; };
 template <class T, unsigned iid, unsigned srvid>
@@ -54,7 +20,6 @@ public:
 protected:
 	T *srv;
 };
-class cIGZServiceC1085722;
 struct RefH { cIGZUnknown *p; RefH &Assign5447B0(cIGZUnknown *q); };
 
 struct SubObj

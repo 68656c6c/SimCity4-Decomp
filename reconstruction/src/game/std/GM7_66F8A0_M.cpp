@@ -1,5 +1,4 @@
 struct RbNode { int color; RbNode *parent, *left, *right; };
-void __cdecl Free90cf63(void *p);
 struct RbTree {
 	RbNode *header; int count;
 	void Erase66f6f0(RbNode *n);

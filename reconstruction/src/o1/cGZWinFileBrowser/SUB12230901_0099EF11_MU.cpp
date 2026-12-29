@@ -4,12 +4,11 @@
 // with lines, filled rectangles and ellipses in a small palette, on a
 // magenta colour-keyed background.
 #include "gzcom.h"
+#include "cRZRect.h"
 
 template <int N> struct Idx_0099EF11 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_0099EF11<N>); };
 template <> struct Fill<0> {};
-
-struct cRZRect { int32_t left, top, right, bottom; };
 
 // the drawing surface (slots by offset)
 class cISurface_0099EF11

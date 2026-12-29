@@ -1,14 +1,9 @@
 //@@block 006AA480
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_006AA480; typedef unsigned int undefined4; typedef unsigned long long undefined5_006AA480;
-typedef unsigned long long undefined6_006AA480; typedef unsigned long long undefined7_006AA480; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_006AA480; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_006AA480; typedef unsigned int uint3_006AA480;
-typedef int code(...); typedef long double float10_006AA480; typedef unsigned short wchar16_006AA480; typedef int bool32_006AA480;
-typedef unsigned int dword_006AA480; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_006AA480;
-typedef struct _iobuf_006AA480 FILE; typedef int BOOL; typedef struct _tiddata_006AA480 *_ptiddata_006AA480; void int3_006AA480(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong_006AA480; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_006AA480;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -241,81 +236,6 @@ typedef struct _iobuf_006AA480 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall QueryInterface_006A96C0_006AA480(int *arg1, int _edx, uint arg2, int *arg3);
-undefined4 __fastcall FUN_006a97d0_006AA480(int *arg1, int _edx, int arg2, int *arg3);
-void __fastcall FUN_006a9860_006AA480(int *arg1, int _edx, uint arg2, int arg3);
-void __fastcall FUN_006a98d0_006AA480(int arg1, int _edx, int arg2);
-void __fastcall FUN_006a9980_006AA480(int arg1);
-void __fastcall FUN_006a9a70_006AA480(int arg1, int _edx, uint arg2, int arg3);
-uint __fastcall Read_006A9B60_006AA480(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006aa240_006AA480(int *arg1, int _edx, int *arg2, uint *arg3);
-void __fastcall FUN_006aa480_006AA480(int arg1);
-undefined4 __fastcall FUN_006aa500_006AA480(int arg1);
-undefined4 * __fastcall FUN_006aa610_006AA480(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_006aa700_006AA480(int *arg1, int _edx, int *arg2, uint *arg3);
-int * __fastcall FUN_006aa7b0_006AA480(int *arg1, int _edx, int *arg2, int arg3, uint *arg4);
-void __fastcall FUN_006aa9c0_006AA480(int arg1, int _edx, int arg2, int *arg3);
-undefined4 * __fastcall FUN_006aab90_006AA480(undefined4 *arg1);
-void __fastcall FUN_006aacb0_006AA480(undefined4 *arg1);
-/* WARNING: Removing unreachable block (ram,0x006aad67) */ void __fastcall FUN_006aad50_006AA480(int arg1, int _edx, int *arg2);
-undefined4 * __fastcall FUN_006aae20_006AA480(undefined4 *arg1);
-uint * __fastcall FUN_006aaf80_006AA480(int *arg1, int _edx, uint *arg2);
-undefined4  FUN_006ab000_006AA480(...);
-undefined4 __fastcall FUN_006ab020_006AA480(undefined4 arg1, int _edx, byte arg2);
-int * __fastcall FUN_006ab040_006AA480(int *arg1, int _edx, int arg2, undefined1 arg3);
-void __fastcall FUN_006ab0c0_006AA480(int *arg1, int _edx, int *arg2, undefined4 arg3);
-void __fastcall FUN_006ab1e0_006AA480(int arg1, int _edx, int arg2);
-undefined4  FUN_006ab7a0_006AA480(...);
-undefined4 * __fastcall FUN_006ab7c0_006AA480(undefined4 *arg1, int _edx, byte arg2);
-void __fastcall FUN_006ab940_006AA480(int *arg1, int _edx, int *arg2, float *arg3, undefined4 arg4);
-void __fastcall FUN_006abfd0_006AA480(int *arg1, int _edx, float arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-void  SetFundingPercentage_006AC1B0_006AA480(undefined4 arg1, undefined4 arg2);
-undefined1  GetDispatchesAtStation_006AC710_006AA480(int *arg1, uint *arg2, undefined4 *arg3, undefined4 *arg4);
-undefined4 __fastcall FUN_006ac7c0_006AA480(int *arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_006ac860_006AA480(int arg1);
-uint __fastcall Read_006AC970_006AA480(int arg1, int _edx, int *arg2);
-undefined4 __fastcall CanDispatch_006AC9C0_006AA480(int *arg1, int _edx, undefined4 arg2, char *arg3);
-undefined4 __fastcall FUN_006aca00_006AA480(int *arg1, int _edx, int *arg2);
-uint FUN_0040daf0_006AA480(...);
-uint FUN_0045d4f0_006AA480(...);
-uint FUN_00497520_006AA480(...);
-uint FUN_00497a00_006AA480(...);
-uint FUN_0051ca60_006AA480(...);
-uint FUN_005d17c0_006AA480(...);
-uint FUN_005d9730_006AA480(...);
-uint FUN_005d9fa0_006AA480(...);
-uint FUN_005db3c0_006AA480(...);
-uint FUN_005e55e0_006AA480(...);
-uint FUN_005e5620_006AA480(...);
-uint FUN_005fd480_006AA480(...);
-uint FUN_005fe3c0_006AA480(...);
-uint FUN_006809e0_006AA480(...);
-uint FUN_006a98b0_006AA480(...);
-uint FUN_006a9c50_006AA480(...);
-uint FUN_006a9c90_006AA480(...);
-uint FUN_006a9d10_006AA480(...);
-uint FUN_006aa0a0_006AA480(...);
-uint FUN_006aa170_006AA480(...);
-uint FUN_006ab810_006AA480(...);
-uint FUN_0090cf54_006AA480(...);
-uint FUN_0090cf63_006AA480(...);
-uint FUN_009133da_006AA480(...);
-uint FUN_009134d6_006AA480(...);
-uint FUN_009eef04_006AA480(...);
-uint FUN_009eff60_006AA480(...);
-extern undefined DAT_00b0d284_006AA480;
-extern undefined DAT_00b43ccc_006AA480;
-extern undefined DAT_00b43cec_006AA480;
-extern undefined DAT_00b43d04_006AA480;
-extern undefined DAT_00b43d64_006AA480;
-extern undefined DAT_00b49030_006AA480;
-extern undefined PTR_FUN_00a80810_006AA480;
-extern undefined PTR_FUN_00ab0e94_006AA480;
-extern undefined PTR_FUN_00ab0eb0_006AA480;
-extern undefined PTR_FUN_00ab0f3c_006AA480;
-extern undefined PTR_FUN_00ab0f58_006AA480;
-extern undefined PTR_PTR_00a80784_006AA480;
-extern uint iRam00000000_006AA480;
 
 
 template <class T> struct W_prmw_006AA480 { T v; W_prmw_006AA480() {} W_prmw_006AA480(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_006AA480 &operator=(T x) { v = x; return *this; } };

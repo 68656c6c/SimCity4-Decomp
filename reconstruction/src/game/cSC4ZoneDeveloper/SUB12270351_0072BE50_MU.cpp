@@ -1,12 +1,8 @@
 
 #include <vector>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 
-struct cRZRect
-{
-	cRZRect(int newLeft, int newTop, int newRight, int newBottom) : left(newLeft), top(newTop), right(newRight), bottom(newBottom) {}
-	int left, top, right, bottom;
-};
 class SpiralIterator_0072BE50
 {
 public:

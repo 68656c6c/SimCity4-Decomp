@@ -31,7 +31,6 @@ extern void FUN_0067a660_005A2A50(unsigned** g, Args_005A2A50* a, int n);
 extern char FUN_0067a7d0_005A2A50(unsigned** g, Args_005A2A50* a, const char* name, int n);
 extern void* FUN_005e55e0_005A2A50(unsigned n);
 extern int FUN_009f0543_005A2A50(int c);
-extern void FUN_0090cf63_005A2A50(void* p);
 extern float ParseFloat_0067BBA0_005A2A50(void* a);
 extern unsigned* DAT_00b22d2c_005A2A50;
 extern unsigned* DAT_00b22d30_005A2A50;

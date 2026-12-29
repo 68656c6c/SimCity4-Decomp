@@ -1,7 +1,6 @@
 // flags: o1
 // f36: BaseShutdown of the 0xADC678 window class (0x99A804).
 typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -27,20 +26,12 @@ struct Mgr
 };
 struct AR2 { IQI *p; AR2(void *); ~AR2() { if (p) p->Release(); } };
 struct SP { IQI *p; SP(); ~SP(); };
-struct SP2 { IQI *p; SP2(); ~SP2(); };
-void RZSTLFree(void *);
-struct cLIT { uint32_t vt; char *s; int a, b, c; cLIT(); ~cLIT() { vt = 0xa80810; if (s) RZSTLFree(s); } };
 VS(70, void, ())
 VS(15, void, (IQI *))
 VS(7, void, (int))
 struct VS6x : Fill<6> { virtual void s6(void *, uint32_t) = 0; };
 struct VS5x : Fill<5> { virtual void s5() = 0; };
 
-struct VSa : Fill<10> { virtual IQI *s10(int, int, cLIT *, int, int, int) = 0; };
-struct VSb : Fill<3> { virtual void *s3() = 0; };
-struct VSc : Fill<14> { virtual bool s14(void *) = 0; };
-struct VSd : Fill<86> { virtual void s86(int) = 0; };
-struct VSe : Fill<5> { virtual void s5(int, int) = 0; };
 struct Obj
 {
 	bool f99A70F(int, int, int, IQI **);

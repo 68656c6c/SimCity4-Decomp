@@ -1,13 +1,8 @@
 #include <math.h>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-};
 #define SLOT_007AD400(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
 #define SLOT4_007AD400(n) SLOT_007AD400(n##0) SLOT_007AD400(n##4) SLOT_007AD400(n##8) SLOT_007AD400(n##c)
 struct cGZBufferFormat_007AD400

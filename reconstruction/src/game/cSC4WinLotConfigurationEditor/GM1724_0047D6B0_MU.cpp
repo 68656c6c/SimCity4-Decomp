@@ -72,8 +72,6 @@ protected:
 	uint32_t refCount;
 };
 #include <new>
-void RZSTLFree_0047D6B0(void *);
-void *RZSTLAlloc_0047D6B0(uint32_t);
 #include <vector>
 struct G1724R_0047D6B0_0047D6B0 { unsigned char type; char pad_0xad[0x33]; };
 struct G1724L_0047D6B0_0047D6B0 { char pad_0xad[0x90]; std::vector<G1724R_0047D6B0_0047D6B0> objs; };

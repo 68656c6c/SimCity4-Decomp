@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <string>
 #include "gzcom.h"
+#include "cRZRect.h"
 
 // codegen-only: a copy of cIGZString.h with novtable added, because the original constructors store only
 // the cRZString vtable (no interface vtable store before it).
@@ -104,16 +105,6 @@ struct cSize_0079CA90
 {
 	int width, height;
 	cSize_0079CA90(int width_, int height_) : width(width_), height(height_) {}
-};
-
-struct cRZRect
-{
-	int left;
-	int top;
-	int right;
-	int bottom;
-
-	int Height() const { return bottom - top; }
 };
 
 class cIGZWin

@@ -12,8 +12,6 @@ public:
 	virtual void *Realloc(void *p, uint32_t bytes) = 0;
 };
 
-cIGZUnknown **PtrCopyRange(cIGZUnknown **first, cIGZUnknown **last, cIGZUnknown **result);   // 0x00407A50
-
 struct cChildVector
 {
 	cIGZUnknown **begin;

@@ -1,28 +1,9 @@
 //@@block 007B3110
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4WinRegionView_VT {        // vtable 00ab9644, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int RenderTile(int, int, int);   // +0xc
-};
-struct cSC4WinRegionScreen_00ab923c_VT {        // vtable 00ab923c, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -255,140 +236,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_007afaa0(int *arg1, int _edx, int arg2, uint arg3);
-undefined4 __fastcall FUN_007b0af0(int arg1, int _edx, int *arg2);
-undefined4 * __fastcall FUN_007b0c00(undefined4 *arg1);
-void  FUN_007b0e40(...);
-void  FUN_007b0e50(...);
-undefined4 __fastcall FUN_007b0f60(int *arg1);
-void __fastcall FUN_007b1200(undefined4 *arg1);
-undefined4 __fastcall FUN_007b2320(undefined4 arg1, int _edx, byte arg2);
-undefined4  FUN_007b2340(undefined4 arg1, undefined4 arg2, int *arg3);
-undefined4 __fastcall FUN_007b23a0(int *arg1, int _edx, int arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_007b23e0(int *arg1, int _edx, int arg2, undefined4 *arg3);
-bool __fastcall FUN_007b2440(int *arg1);
-void __fastcall FUN_007b24b0(int *arg1);
-undefined4  FUN_007b24fa(...);
-/* WARNING: Removing unreachable block (ram,0x007b25af) */ undefined4 __fastcall DoWinProcMessage_007B2500(int arg1, int _edx, int *arg2, int *arg3);
-undefined1 __fastcall FUN_007b2770(int arg1, int _edx, int *arg2, undefined4 arg3, int arg4);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined4 __fastcall FUN_007b28b0(undefined4 arg1, int _edx, int arg2);
-void __fastcall FUN_007b29e0(int arg1);
-void __fastcall FUN_007b2a30(uint *arg1, int _edx, int *arg2);
-void  FUN_007b2dd0(int *arg1);
 void __fastcall FUN_007b3110(int arg1, int _edx, int arg2, int *arg3);
-void  FUN_007b3300(int *arg1);
-undefined4 * __fastcall FUN_007b3560(undefined4 *arg1);
-void  FUN_007b3590(...);
-undefined4 __fastcall FUN_007b35a0(undefined4 arg1, int _edx, byte arg2);
-/* WARNING: Removing unreachable block (ram,0x007b36be) */ void  FUN_007b3670(int *arg1, int *arg2);
-int __fastcall FUN_007b3a80(int arg1, int _edx, int arg2, int arg3);
-int * __fastcall FUN_007b3b60(int *arg1, int _edx, int arg2);
-/* WARNING: Removing unreachable block (ram,0x007b3cc0) */ void __fastcall FUN_007b3c10(int arg1);
-undefined4 __fastcall FUN_007b3d30(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_007b3d80(int *arg1, int _edx, undefined4 arg2, int *arg3, undefined4 arg4, uint arg5, char arg6);
-void  FUN_007b3e60(...);
-void  FUN_007b3e70(...);
-undefined4 * __fastcall FUN_007b4090(undefined4 *arg1);
-void  FUN_007b4140(...);
-void __fastcall FUN_007b4a60(int arg1, int _edx, int arg2, int arg3);
-uint FUN_00414250(...);
-uint FUN_0046fe60(...);
-uint FUN_0048c290(...);
-uint FUN_004f20a0(...);
-uint FUN_004f20c0(...);
-uint FUN_004f2450(...);
-uint FUN_004f25f0(...);
-uint FUN_0051ca60(...);
-uint FUN_00578390(...);
-uint FUN_005dc220(...);
-uint FUN_005e55e0(...);
-uint FUN_005e5620(...);
-uint FUN_005fa810(...);
-uint FUN_00603580(...);
-uint FUN_0074c6e0(...);
-uint FUN_0076ab30(...);
-uint FUN_0076ab50(...);
-uint FUN_00777ff0(...);
-uint FUN_007780c0(...);
-uint FUN_00778130(...);
-uint FUN_00778220(...);
-uint FUN_00778d80(...);
-uint FUN_0078d6e0(...);
-uint GenericConfirmationDialog_0078DFF0(...);
-uint FUN_00791360(...);
-uint FUN_007913a0(...);
-uint FUN_007abb00(...);
-uint FUN_007abb80(...);
-uint FUN_007abdf0(...);
-uint FUN_007ac110(...);
-uint FUN_007ac270(...);
-uint FUN_007ac2d0(...);
-uint FUN_007ac380(...);
-uint FUN_007ada00(...);
-uint FUN_007adc20(...);
-uint FUN_007ae510(...);
-uint FUN_007aea00(...);
-uint FUN_007aec00(...);
-uint FUN_007af720(...);
-uint FUN_007b0bb0(...);
-uint FUN_007b3030(...);
-uint FUN_007b30d0(...);
-uint FUN_007b30f0(...);
-uint FUN_007b3220(...);
-uint FUN_007b35c0(...);
-uint FUN_007b35f0(...);
-uint FUN_007b3630(...);
-uint FUN_007b3bd0(...);
-uint FUN_007b3e80(...);
-uint FUN_007b5300(...);
-uint FUN_007b5430(...);
-uint FUN_007b69e0(...);
-uint FUN_007b7530(...);
-uint FUN_007bdc90(...);
-uint FUN_007bdd60(...);
-uint FUN_007cc5b0(...);
-uint FUN_007d5230(...);
-uint FUN_00808080(...);
-uint FUN_0088fedf(...);
-uint FUN_0090cf54(...);
-uint FUN_0090cf63(...);
-uint FUN_0090d957(...);
-uint FUN_009133da(...);
-uint FUN_009134d6(...);
-uint FUN_0091359f(...);
-uint FUN_00913603(...);
-uint FUN_00913628(...);
-uint FUN_00913c46(...);
-uint FUN_009457c6(...);
-uint FUN_0099bc31(...);
-uint FUN_0099d2fe(...);
-uint FUN_0099d938(...);
-uint FUN_0099db6b(...);
-uint FUN_0099e1a2(...);
-uint FUN_009afcfe(...);
-uint FUN_009eef04(...);
-uint FUN_00a6d837(...);
-uint FUN_00a6f080(...);
-extern undefined DAT_00ab8b70;
-extern undefined DAT_00ab8b88;
-extern undefined DAT_00ab9230;
-extern undefined DAT_00b43c94;
-extern undefined DAT_00b43ca8;
-extern undefined DAT_00b43cb0;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43dd0;
-extern undefined PTR_FUN_00ab923c;
-extern undefined PTR_FUN_00ab924c;
-extern undefined PTR_FUN_00ab9260;
-extern undefined PTR_FUN_00ab95f0;
-extern undefined PTR_FUN_00ab9604;
-extern undefined PTR_FUN_00ab9644;
-extern undefined PTR_PTR_00a81174;
-extern undefined PTR_PTR_00a83524;
-extern undefined PTR_PTR_00a86864;
-extern undefined PTR_PTR_00ab95e0;
-extern undefined PTR_thunk_FUN_0099b774_00ab9658;
-typedef uint clock_t;
 
 /* mac: cSC4WinRegionScreen::GZOnCommand (mac 001a5274, const) */
 

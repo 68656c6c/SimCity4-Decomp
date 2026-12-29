@@ -104,13 +104,6 @@ protected:
 class cIGZIStream_004085D0;
 class cIGZOStream_004085D0;
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();
-
 class cIGZOStream_004085D0 : public cIGZUnknown
 {
 public:

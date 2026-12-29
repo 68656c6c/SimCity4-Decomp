@@ -1,13 +1,9 @@
 //@@block 00505B10
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -240,107 +236,6 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_005004a0(int arg1, int _edx, float *arg2, float arg3);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00500980(int arg1, int _edx, float *arg2, float arg3);
-undefined4 __fastcall FUN_005017c0(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00502520(int *arg1, int _edx, int arg2, float *arg3, float *arg4, char arg5);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ bool __fastcall FUN_00502850(int arg1, int _edx, undefined4 arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined2 __fastcall FUN_00503030(int arg1, int _edx, float arg2);
-void __fastcall FUN_00504590(int *arg1, int _edx, undefined4 arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall DoAnimationTick_00504980(int *arg1, int _edx, undefined4 arg2, float arg3);
-undefined1 __fastcall FUN_00504af0(int *arg1, int _edx, float arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10  FUN_00504be0(...);
-uint  Read_00504C10(int *arg1);
-void __fastcall FUN_00504cf0(undefined4 *arg1);
-void __fastcall FUN_00504d90(undefined4 *arg1);
-void __fastcall FUN_00504e30(int arg1);
-void __fastcall FUN_00504e70(int arg1);
-void __fastcall FUN_00504ef0(int arg1);
-undefined4 * __fastcall FUN_00504f30(undefined4 *arg1);
-void __fastcall FUN_00505190(int arg1, int _edx, int arg2);
-void __fastcall FUN_005051c0(int *arg1, int _edx, int arg2);
-void __fastcall FUN_00505290(undefined4 *arg1);
-void __fastcall FUN_005052d0(undefined4 *arg1);
-int * __fastcall CreateAutomaton_00505370(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6, undefined4 arg7);
-undefined4 __fastcall FUN_00505410(int *arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_00505553(undefined4 arg1, undefined4 arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall DoPlopJumpTick_005055F0(int *arg1);
-undefined4 __fastcall HandlePlayerDriveCommand_005056A0(int *arg1, int _edx, char arg2);
-void __fastcall HandleDispatched_00505860(int *arg1);
-undefined4 __fastcall FUN_005058a0(int arg1);
-void __fastcall FUN_005059a0(int arg1);
-void __fastcall FUN_005059b0(int arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10 __fastcall GetSpeedModifier_00505AB0(int *arg1);
-void __fastcall FUN_00505b10(int *arg1, int _edx, undefined4 arg2);
-uint FUN_00408480(...);
-uint FUN_004334b0(...);
-uint FUN_00464bd0(...);
-uint FUN_004fa770(...);
-uint FUN_004fb180(...);
-uint FUN_004fc7b0(...);
-uint FUN_004fc910(...);
-uint FUN_004fcca0(...);
-uint FUN_004fcef0(...);
-uint FUN_004fd750(...);
-uint FUN_004fd790(...);
-uint FUN_004fd8a0(...);
-uint FUN_004fdcf0(...);
-uint FUN_004ff840(...);
-uint FUN_004ffae0(...);
-uint FUN_004ffd80(...);
-uint FUN_005000b0(...);
-uint FUN_00500680(...);
-uint FUN_00500d50(...);
-uint FUN_00502bc0(...);
-uint FUN_00503b50(...);
-uint FUN_00503cb0(...);
-uint FUN_00504c70(...);
-uint FUN_00504cb0(...);
-uint FUN_00505330(...);
-uint FUN_00508c50(...);
-uint FUN_00513e60(...);
-uint FUN_0051d970(...);
-uint FUN_0052fae0(...);
-uint FUN_00532190(...);
-uint FUN_005d71f0(...);
-uint FUN_005e55e0(...);
-uint FUN_005ea080(...);
-uint FUN_00662840(...);
-uint FUN_006da8d0(...);
-uint FUN_0090cf63(...);
-uint FUN_00913ad3(...);
-uint FUN_009f0090(...);
-extern undefined DAT_00b09904;
-extern undefined DAT_00b09a04;
-extern undefined DAT_00b09a08;
-extern undefined DAT_00b09a0c;
-extern undefined DAT_00b21b00;
-extern undefined DAT_00b21b0c;
-extern undefined DAT_00b21c84;
-extern undefined DAT_00b21d20;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43d08;
-extern undefined DAT_00b43d0c;
-extern undefined DAT_00b43d1c;
-extern undefined DAT_00b43d3c;
-extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00a949a0;
-extern undefined PTR_FUN_00a949b8;
-extern undefined PTR_FUN_00a94e80;
-extern undefined PTR_FUN_00a94e90;
-extern undefined PTR_FUN_00a94ea8;
-extern undefined PTR_FUN_00a94f0c;
-extern undefined PTR_FUN_00a94f28;
-extern undefined PTR_FUN_00a94fb0;
-extern undefined PTR_FUN_00a95390;
-extern undefined PTR_FUN_00a9539c;
-extern undefined _DAT_00b098f4;
-extern undefined _DAT_00b0992c;
-extern undefined _DAT_00b09930;
-extern undefined _DAT_00b09934;
-extern undefined _DAT_00b09964;
-extern undefined _DAT_00b22740;
-extern undefined _DAT_00b22744;
 
 /* mac: cSC4Airplane::AI_TurnToVector (mac 00498728, calls) */
 

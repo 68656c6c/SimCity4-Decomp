@@ -49,8 +49,6 @@ IFACE96(B6l, 6, bool, (uint32_t));
 IFACE96(B7u, 7, void, (uint32_t));
 IFACE96(B22p, 22, void, (int, int, uint32_t));
 IFACE96(G3v, 3, void, (void **));
-struct cGfxSys96;
-cGfxSys96 *RZGetGraphicSystem96();   // 0x00913C1A
 
 namespace nSGLGL
 {

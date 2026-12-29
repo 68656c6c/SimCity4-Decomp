@@ -17,7 +17,6 @@ __forceinline int Cmp66_00662840(const SStr66_00662840* x, const SStr66_00662840
 struct Node66_00662840 { W_prmw_00662840<int> color; Node66_00662840* parent; Node66_00662840* left; Node66_00662840* right; RZ66_00662840 val; };
 bool __cdecl FUN_004b5ca0_00662840(const SStr66_00662840* a, const SStr66_00662840* b);
 __forceinline bool Lt66_00662840(const RZ66_00662840* a, const RZ66_00662840* b) { return FUN_004b5ca0_00662840(a, b); }
-struct It66_00662840 { Node66_00662840* n; };
 struct Tree66_00662840 {
     Node66_00662840* head;
     Node66_00662840* FUN_00662840(const RZ66_00662840* k);

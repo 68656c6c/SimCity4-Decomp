@@ -3,13 +3,7 @@
 // w8_html3.cpp): a container laid out inside a drawing context.
 #include <vector>
 #include "gzcom.h"
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 // graphics helper of the context (called through its vtable)
 class cHtmlGfx

@@ -5,14 +5,7 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define M(T,o) (*(T*)((char*)this+(o)))
-void *rz_alloc_0070B440(int);
-void rz_free_0070B440(void*);
 struct IRef_0070B440 { V1 virtual void AddRef(); virtual void Release(); };
-struct ARef_0070B440 {
-    IRef_0070B440 *p;
-    __forceinline ARef_0070B440(IRef_0070B440 *x) { p = x; if (x) x->AddRef(); }
-    __forceinline ~ARef_0070B440() { if (p) p->Release(); }
-};
 struct It { int *n; __forceinline It() {} __forceinline It(const It &o) { n = o.n; } };
 struct Map_0070B440 {
     int *head;

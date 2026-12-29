@@ -1,24 +1,9 @@
 //@@block 0073AEC0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSTEOverlayManager_VT_0073AEC0 {        // vtable 00ab39b8, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_0073AEC0(int, int);   // +0x0
-    virtual int slot1_0073AEC0();   // +0x4
-    virtual int slot2_0073AEC0();   // +0x8
-    virtual int slot3_0073AEC0(int);   // +0xc
-    virtual int RemoveRef();   // +0x10
-    virtual int ToChar();   // +0x14
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_0073AEC0; typedef unsigned int undefined4; typedef unsigned long long undefined5_0073AEC0;
-typedef unsigned long long undefined6_0073AEC0; typedef unsigned long long undefined7_0073AEC0; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_0073AEC0; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_0073AEC0; typedef unsigned int uint3_0073AEC0;
-typedef int code(...); typedef long double float10_0073AEC0; typedef unsigned short wchar16_0073AEC0; typedef int bool32_0073AEC0;
-typedef unsigned int dword_0073AEC0; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_0073AEC0;
-typedef struct _iobuf_0073AEC0 FILE; typedef int BOOL; typedef struct _tiddata_0073AEC0 *_ptiddata_0073AEC0; void int3_0073AEC0(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong_0073AEC0; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_0073AEC0;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -251,127 +236,6 @@ typedef struct _iobuf_0073AEC0 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_0073a1b0_0073AEC0(int arg1, int _edx, int arg2, undefined4 arg3);
-void __fastcall FUN_0073ac90_0073AEC0(int arg1);
-int __fastcall FUN_0073aec0_0073AEC0(int *arg1, int _edx, undefined4 arg2);
-uint __fastcall FUN_0073af80_0073AEC0(int arg1, int _edx, int *arg2, int arg3, undefined4 *arg4, undefined4 arg5, undefined4 arg6);
-uint __fastcall FUN_0073b170_0073AEC0(int arg1, int _edx, int arg2, undefined4 arg3);
-uint __fastcall FUN_0073b3b0_0073AEC0(int arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, undefined4 arg5);
-int __fastcall FUN_0073b8a0_0073AEC0(int arg1, int _edx, int arg2, undefined4 *arg3, undefined4 *arg4, uint arg5);
-void __fastcall FUN_0073bb20_0073AEC0(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, uint arg5, char arg6);
-undefined4 * __fastcall FUN_0073bc20_0073AEC0(undefined4 *arg1);
-void __fastcall FUN_0073be00_0073AEC0(undefined4 *arg1);
-uint __fastcall FUN_0073bf10_0073AEC0(int arg1, int _edx, int arg2);
-void __fastcall FUN_0073c840_0073AEC0(int arg1, int _edx, int arg2, uint arg3, undefined4 *arg4);
-undefined4 __fastcall FUN_0073c9a0_0073AEC0(int arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_0073cb10_0073AEC0(int arg1);
-void __fastcall FUN_0073cb60_0073AEC0(int arg1, int _edx, int *arg2, int *arg3, undefined1 arg4);
-undefined4 __fastcall FUN_0073cd50_0073AEC0(int *arg1, int _edx, uint arg2, int *arg3);
-void __fastcall FUN_0073cef0_0073AEC0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-undefined4 __fastcall FUN_0073d090_0073AEC0(int arg1, int _edx, undefined4 arg2);
-float10_0073AEC0 __fastcall GetWaterDepthForCell_0073D210_0073AEC0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-float10_0073AEC0 __fastcall AltitudeAtWhichFloodingWillOccur_0073D4F0_0073AEC0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_0073d850_0073AEC0(int *arg1);
-void __fastcall Write_0073DD40_0073AEC0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_0073ddc0_0073AEC0(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, uint arg5, char arg6);
-undefined4 * __fastcall FUN_0073ded0_0073AEC0(undefined4 *arg1);
-void  FUN_0073df50_0073AEC0(...);
-void  FUN_0073df60_0073AEC0(...);
-void  FUN_0073df70_0073AEC0(...);
-void  FUN_0073df80_0073AEC0(...);
-void __fastcall FUN_0073df90_0073AEC0(undefined4 *arg1);
-void __fastcall FUN_0073dff0_0073AEC0(int arg1, int _edx, int arg2, undefined4 arg3, float arg4, int *arg5, int *arg6, int *arg7);
-void __fastcall FUN_0073e350_0073AEC0(int arg1, int _edx, float arg2, undefined4 arg3, int *arg4);
-void __fastcall FUN_0073e630_0073AEC0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-void __fastcall FUN_0073e7e0_0073AEC0(int arg1, int _edx, int arg2, uint arg3, undefined4 *arg4);
-undefined4  FUN_0073e950_0073AEC0(...);
-undefined4 __fastcall FUN_0073e990_0073AEC0(int arg1);
-/* WARNING: Removing unreachable block (ram,0x0073ebb1) */ void __fastcall FUN_0073eba0_0073AEC0(int arg1);
-void __fastcall FUN_0073ef00_0073AEC0(int arg1);
-void __fastcall FUN_0073fd70_0073AEC0(int *arg1, int _edx, uint arg2, undefined4 arg3);
-uint FUN_00441a60_0073AEC0(...);
-uint FUN_004495c0_0073AEC0(...);
-uint FUN_00464130_0073AEC0(...);
-uint FUN_004664a0_0073AEC0(...);
-uint FUN_0046c0e0_0073AEC0(...);
-uint FUN_0048ed90_0073AEC0(...);
-uint FUN_005650a0_0073AEC0(...);
-uint FUN_005d9670_0073AEC0(...);
-uint FUN_005d99a0_0073AEC0(...);
-uint FUN_005d9d50_0073AEC0(...);
-uint FUN_005d9f00_0073AEC0(...);
-uint FUN_005da580_0073AEC0(...);
-uint FUN_005e55e0_0073AEC0(...);
-uint FUN_005e5620_0073AEC0(...);
-uint FUN_00602600_0073AEC0(...);
-uint FUN_0065e740_0073AEC0(...);
-uint FUN_00735380_0073AEC0(...);
-uint FUN_00735820_0073AEC0(...);
-uint FUN_007359f0_0073AEC0(...);
-uint FUN_00735cb0_0073AEC0(...);
-uint FUN_00735d10_0073AEC0(...);
-uint FUN_00735f40_0073AEC0(...);
-uint FUN_00736440_0073AEC0(...);
-uint FUN_00737d40_0073AEC0(...);
-uint FUN_00737e10_0073AEC0(...);
-uint FUN_00738230_0073AEC0(...);
-uint FUN_00738590_0073AEC0(...);
-uint FUN_007387d0_0073AEC0(...);
-uint FUN_00738840_0073AEC0(...);
-uint FUN_00738880_0073AEC0(...);
-uint FUN_00738a10_0073AEC0(...);
-uint FUN_007393b0_0073AEC0(...);
-uint FUN_00739450_0073AEC0(...);
-uint FUN_007394b0_0073AEC0(...);
-uint FUN_00739ec0_0073AEC0(...);
-uint FUN_00739fc0_0073AEC0(...);
-uint FUN_0073a070_0073AEC0(...);
-uint FUN_0073a170_0073AEC0(...);
-uint FUN_0073ba10_0073AEC0(...);
-uint FUN_0073cab0_0073AEC0(...);
-uint FUN_0073cde0_0073AEC0(...);
-uint FUN_0073ce40_0073AEC0(...);
-uint FUN_0073cec0_0073AEC0(...);
-uint FUN_0073cf40_0073AEC0(...);
-uint FUN_0073cfb0_0073AEC0(...);
-uint FUN_0073d010_0073AEC0(...);
-uint FUN_0073d2b0_0073AEC0(...);
-uint FUN_0073eaf0_0073AEC0(...);
-uint FUN_00741710_0073AEC0(...);
-uint FUN_00743a10_0073AEC0(...);
-uint FUN_008090e0_0073AEC0(...);
-uint FUN_008793ec_0073AEC0(...);
-uint FUN_0088fedf_0073AEC0(...);
-uint FUN_008905c4_0073AEC0(...);
-uint FUN_0090cf54_0073AEC0(...);
-uint FUN_0090cf63_0073AEC0(...);
-uint FUN_0090d990_0073AEC0(...);
-uint FUN_0090da1e_0073AEC0(...);
-uint FUN_00a6d837_0073AEC0(...);
-extern undefined DAT_00ab3b44_0073AEC0;
-extern undefined DAT_00b0d5dc_0073AEC0;
-extern undefined DAT_00b43cc4_0073AEC0;
-extern undefined DAT_00b43ccc_0073AEC0;
-extern undefined DAT_00b43cec_0073AEC0;
-extern undefined DAT_00b43cf4_0073AEC0;
-extern undefined DAT_00b43d8c_0073AEC0;
-extern undefined DAT_00b4b3c8_0073AEC0;
-extern undefined PTR_FUN_00a86364_0073AEC0;
-extern undefined PTR_FUN_00a881d4_0073AEC0;
-extern undefined PTR_FUN_00a881e8_0073AEC0;
-extern undefined PTR_FUN_00ab39a8_0073AEC0;
-extern undefined PTR_FUN_00ab39b8_0073AEC0;
-extern undefined PTR_FUN_00ab39d0_0073AEC0;
-extern undefined PTR_FUN_00ab39e8_0073AEC0;
-extern undefined PTR_FUN_00ab3ad8_0073AEC0;
-extern undefined PTR_FUN_00ab3ae8_0073AEC0;
-extern undefined PTR_FUN_00ab3b00_0073AEC0;
-extern undefined PTR_PTR_00a80784_0073AEC0;
-extern undefined PTR_PTR_00a81174_0073AEC0;
-extern undefined PTR_PTR_00a881c0_0073AEC0;
-extern undefined PTR_PTR_00ab3930_0073AEC0;
-extern uint iRam00000000_0073AEC0;
-typedef uint BADSPACEBASE_0073AEC0;
 
 /* mac: cSTEOverlayManager::UpdateDecal (mac 004d97a0, calls) */
 

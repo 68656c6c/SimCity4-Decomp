@@ -6,7 +6,6 @@ inline unsigned Blend4444_0084DFC0_0084DFC0(unsigned d, unsigned s, int a)
     unsigned rb = ((s & 0xf0f) - (d & 0xf0f)) * a + ((d & 0xffffff0f) << 4) + 0x808;
     return (((g & 0xf00) + (rb & 0xf0f0)) >> 4) | 0xf000;
 }
-struct ARGB_0084DFC0_0084DFC0 { unsigned a, r, g, b; };
 struct RGB_0084DFC0_0084DFC0 { unsigned r, g, b; };
 __forceinline void Unpack_0084DFC0_0084DFC0(RGB_0084DFC0_0084DFC0& p, unsigned c) { p.r = (c >> 4) & 0xf00; p.g = (c >> 3) & 0xf0; p.b = (c >> 1) & 0xf; }
 __forceinline unsigned Pack_0084DFC0_0084DFC0(RGB_0084DFC0_0084DFC0& p) { p.r = (p.r & 0xf00) + (p.b & 0xf); p.r += (p.g & 0xf0) - 0x1000; return p.r | 0xffff0000; }

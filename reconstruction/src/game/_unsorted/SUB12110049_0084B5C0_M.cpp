@@ -2,10 +2,6 @@
 struct Surf_0084B5C0 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
 struct Par_0084B5C0 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; unsigned char t; char p[3]; };
 struct ARGB_0084B5C0 { unsigned a, r, g, b; };
-struct RGB_0084B5C0 { unsigned r, g, b; };
-unsigned __cdecl XB83c490_0084B5C0(unsigned d, unsigned s, int a);
-unsigned __cdecl XB845450_0084B5C0(unsigned d, unsigned s, int a);
-unsigned __cdecl XB84bd40_0084B5C0(unsigned d, unsigned s, int a);
 inline unsigned B555b_0084B5C0(unsigned d, unsigned s, int a)
 {
     return ((((s & 0x3e0) - (d & 0x3e0)) * a + ((d & 0xffffffe0) + 0x10) * 0x20 & 0x7c00) +

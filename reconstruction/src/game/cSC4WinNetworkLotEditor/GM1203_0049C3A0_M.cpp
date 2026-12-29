@@ -1,17 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4WinNetworkLotEditor_00a8d7f4_VT {        // vtable 00a8d7f4, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int DoMessage(int, int);   // +0xc
-};
-struct cSC4WinNetworkLotEditor_00a8ef98_VT {        // vtable 00a8ef98, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int DoMessage(int, int);   // +0xc
-};
-// ---- end generated types ----
 //@@block 0049C3A0
 #ifndef VP
 #define VP_(a,b) a##b

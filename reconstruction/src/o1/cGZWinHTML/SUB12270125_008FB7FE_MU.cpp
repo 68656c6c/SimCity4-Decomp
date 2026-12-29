@@ -5,6 +5,7 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include <string>
 #include "gzcom.h"
+#include "cRZRect.h"
 
 class cIGZString : public cIGZUnknown
 {
@@ -74,20 +75,6 @@ public:
 
 protected:
 	uint32_t refCount;
-};
-
-struct cRZRect
-{
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b)
-	{
-		left = l;
-		top = t;
-		right = r;
-		bottom = b;
-	}
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	int32_t left, top, right, bottom;
 };
 
 struct cHTMLLayout_008FB7FE   // TODO(layout)

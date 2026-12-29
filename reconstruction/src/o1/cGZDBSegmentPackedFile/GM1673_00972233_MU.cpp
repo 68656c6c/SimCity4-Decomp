@@ -1,61 +1,5 @@
 // flags: o1
 //@@block 00972233
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cGZPersistResourceKeyList_VT_00972233 {        // vtable 00aada64, 12 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Insert(int);   // +0xc
-    virtual int Insert_4_00972233(int);   // +0x10
-    virtual int Erase(int);   // +0x14
-    virtual int EraseAll_00972233();   // +0x18
-    virtual int EnumKeys_00972233(int, int);   // +0x1c
-    virtual int IsPresent_00972233(int);   // +0x20
-    virtual int Size();   // +0x24
-    virtual int slot10_00972233(int);   // +0x28
-    virtual int slot11_00972233(int);   // +0x2c
-};
-struct cIGZString_VT_00972233 {        // interface, 28 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int slot2_00972233();   // +0x8
-    virtual int FromChar(int, int);   // +0xc
-    virtual int FromChar_4_00972233(int);   // +0x10
-    virtual int ToChar();   // +0x14
-    virtual int ToChar_6_00972233();   // +0x18
-    virtual int Strlen();   // +0x1c
-    virtual int IsEqual(int, int, int);   // +0x20
-    virtual int Release();   // +0x24
-    virtual int IsEqual_10_00972233(int, int);   // +0x28
-    virtual int CompareTo(int, int, int);   // +0x2c
-    virtual int CompareTo_12_00972233(int, int);   // +0x30
-    virtual int slot13_00972233(int);   // +0x34
-    virtual int Copy(int);   // +0x38
-    virtual int Resize(int);   // +0x3c
-    virtual int Append(int);   // +0x40
-    virtual int Append_17_00972233(int, int);   // +0x44
-    virtual int Insert(int, int);   // +0x48
-    virtual int Insert_19_00972233(int, int, int);   // +0x4c
-    virtual int Replace(int, int);   // +0x50
-    virtual int Replace_21_00972233(int, int, int);   // +0x54
-    virtual int Erase(int, int);   // +0x58
-    virtual int Find(int, int, int);   // +0x5c
-    virtual int Find_24_00972233(int, int, int);   // +0x60
-    virtual int RFind(int, int, int);   // +0x64
-    virtual int RFind_26_00972233(int, int, int);   // +0x68
-    virtual int Sprintf();   // +0x6c
-};
-struct cRZCriticalSection_VT_00972233 {        // vtable 00ad1ef4, 8 slots (OpenSC4 ABI tables)
-    virtual int Release();   // +0x0
-    virtual int erase();   // +0x4
-    virtual int Unlock();   // +0x8
-    virtual int TryLock();   // +0xc
-    virtual int IsValid();   // +0x10
-    virtual int IsLocked();   // +0x14
-    virtual int slot6_00972233(int);   // +0x18
-    virtual int GetCriticalSectionHandle(int);   // +0x1c
-};
-// ---- end generated types ----
 // NM 00971CC7 cGZDBSegmentPackedFile_00972233::DoWriteRecordFile_00972233: orig 795 B, ours 792 B, 24 diff lines; register/slot order
 // NM 00972233 cGZDBSegmentPackedFile_00972233::CompactDatabase: orig 783 B, ours 783 B, 4 diff lines; push order of CopyDatabaseRecords_00972233 args
 // NM 0096F3ED cGZDBSegmentPackedFile_00972233::DoCloseRecord_00972233: orig 167 B, ours 152 B, 26 diff lines
@@ -402,35 +346,6 @@ struct KeyTGI_00972233
 	uint32_t instance;
 };
 
-struct tAllocD_00972233
-{
-	tAllocD_00972233() {}
-};
-
-// std::string as STLport 4.6 lays it out (start, finish, end of storage)
-void RZSTLFree_00972233(void *p);   // 0x0090CF63 (cdecl)
-class tStr_00972233
-{
-public:
-	tStr_00972233(uint32_t n, char c, const bool &a);                  // 0x004D7E50
-	tStr_00972233(const char *s, uint32_t n, const bool &a);           // 0x0040ADD0
-	~tStr_00972233() { if (start) RZSTLFree_00972233(start); }
-	void Resize(uint32_t n, char c);                             // 0x00442E90
-	uint32_t Find(const char *s, uint32_t pos, uint32_t n) const;   // 0x004427F0
-	char *start;
-	char *finish;
-	char *eos;
-};
-class tStrRaw_00972233
-{
-public:
-	tStrRaw_00972233(const char *s, uint32_t n, const bool &a);           // 0x0040ADD0
-	char *start;
-	char *finish;
-	char *eos;
-};
-extern const char gDBPFSearchString_00972233[16];   // 0x00AD7BE0
-
 struct tMapInsRes_00972233
 {
 	tMapInsRes_00972233();
@@ -468,12 +383,6 @@ public:
 	uint32_t unknown4C;  // +0x4C
 };
 
-struct tOpenPair_00972233
-{
-	cGZPersistResourceKey first;
-	tOpenRec_00972233 *second;
-};
-
 struct tOpenPairIns_00972233
 {
 	tOpenPairIns_00972233() {}
@@ -481,12 +390,6 @@ struct tOpenPairIns_00972233
 	void Set(const cGZPersistResourceKey &k, tOpenRec_00972233 *r) { first.type = k.type; first.group = k.group; first.instance = k.instance; second = r; }
 	KeyTGI_00972233 first;
 	tOpenRec_00972233 *second;
-};
-
-struct tOpenRecordNode_00972233
-{
-	uint8_t unknown[0x1C];
-	tOpenRec_00972233 *record;
 };
 
 struct tPairResult_00972233
@@ -585,13 +488,6 @@ struct tCompressedValueTable_00972233
 	uint32_t storage[5];
 };
 
-struct tU32Node_00972233
-{
-	void *next;
-	uint32_t key;
-	int32_t count;
-};
-
 struct tU32Pair_00972233
 {
 	uint32_t key;
@@ -620,19 +516,6 @@ struct tHoleSetD_00972233
 };
 
 class cIGZPersistResourceKeyFilter_00972233;
-
-// the list of keys a segment fills in (a deque at +0x18)
-class cGZPersistResourceKeyList_00972233 : public cIGZPersistResourceKeyList_00972233
-{
-public:
-	cGZPersistResourceKeyList_00972233();   // 0x00974E7A
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint32_t unknown04[4];
-	uint32_t refCount;           // +0x14
-	std::deque<cGZPersistResourceKey> keys;   // +0x18
-};
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
 class cIGZDBSegmentPackedFile_00972233 : public cIGZUnknown
@@ -686,8 +569,6 @@ struct tDBPFHeader_00972233
 	uint32_t indexMinorVersion, indexTableOffset;
 	char reserved1[28];
 };
-extern uint32_t gDBPFSignature_00972233;   // 0x00B6363C
-extern "C" long __cdecl time(long *);   // 0x009EFB59
 
 class cGZDBSegmentPackedFile_00972233 : public cIGZDBSegmentPackedFile_00972233, public cGZPersistDBSegment_00972233
 {
@@ -830,40 +711,6 @@ protected:
 	tCompressedValueTable_00972233 compressedRecords;   // +0x1B0
 	void *buffer1C4;                      // +0x1C4
 };
-struct tHoleNode_00972233
-{
-	uint32_t unknown00;
-	uint32_t unknown04;
-	tHoleNode_00972233 *left;      // +0x08
-	uint32_t unknown0C;
-	uint32_t position;    // +0x10
-	uint32_t size;        // +0x14
-};
-void *NextNodeD_00972233(void *node);   // 0x0040D4C0 (cdecl)
-
-struct tIndexRec_00972233
-{
-	uint32_t type, group, instance, position, size;
-	tIndexRec_00972233() {}   // 0x0096D8B9 (empty)
-};
-
-struct tCompEntry_00972233
-{
-	uint32_t type, group, instance, size;
-};
-
-bool __cdecl RZIsFullPathString_00972233(const cRZString *path);                     // 0x009186E7
-bool __cdecl RZGetFullPath_00972233(cRZString *out, const cRZString *path);          // 0x00919672
-bool __cdecl RZIsValidDirectory_00972233(const cRZString &path);                     // 0x0091B6CA
-bool __cdecl MakeDirectory91B738_00972233(const cRZString &path);                    // 0x0091B738
-void __cdecl RZNormalizePath91A847_00972233(const cIGZString &src, cRZString &dest); // 0x0091A847
-
-
-void *__cdecl TreeIncD6_00972233(void *node);   // 0x0040D4C0
-
-
-
-
 
 // string temporaries as the original builds them: out-of-line constructors
 class cStrD6_00972233 : public cRZString

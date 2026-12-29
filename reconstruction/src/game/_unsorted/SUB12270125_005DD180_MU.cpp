@@ -1,3 +1,5 @@
+#include "cRZRect.h"
+
 template <class T> class cRZAutoRefCount
 {
 public:
@@ -7,12 +9,6 @@ public:
     operator T *() const { return pointer; }
     T **AsPPObj() { return &pointer; }
     T *pointer;
-};
-struct cRZRect
-{
-    int left, top, right, bottom;
-    int Width() const { return right - left; }
-    int Height() const { return bottom - top; }
 };
 struct tBufferFormat_005DD180                                             // passed by value
 {

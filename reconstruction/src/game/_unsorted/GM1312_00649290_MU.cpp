@@ -53,7 +53,6 @@ bool __fastcall FUN_00649230_00649290(int arg1);
 undefined1 __fastcall IsPreview_00649240_00649290(int arg1);
 undefined4  FUN_00649260_00649290();
 void __fastcall Shutdown_00649270_00649290(int arg1);
-void __fastcall GetConnectedPoles_00649290(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined1 *arg4);
 void __fastcall FUN_006492d0_00649290(int arg1, int _edx, int *arg2, int *arg3, undefined1 arg4);
 void __fastcall GetCell_00649330_00649290(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 int QueryInterface_00649350_00649290(...);
@@ -240,17 +239,28 @@ extern undefined PTR_PTR_00aa9b40_00649290;
 
 #pragma code_seg(".text$00649290")
 struct I_00649290_00649290 { virtual void vfn_0x0(); virtual void AddRef(); };
-void __fastcall GetConnectedPoles_00649290(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined1 *arg4)
+class cSC4PowerLineOccupant_00649290
 {
-  if (*(I_00649290_00649290 **)(arg1 + 0x4c) != 0) {
-    (*(I_00649290_00649290 **)(arg1 + 0x4c))->AddRef();
+public:
+  void GetConnectedPoles(I_00649290_00649290 **arg2, I_00649290_00649290 **arg3, undefined1 *arg4);
+
+  char unknown_0x00[0x4c];
+  I_00649290_00649290 *firstPole;
+  I_00649290_00649290 *secondPole;
+  undefined1 unknown_0x54;
+};
+
+void cSC4PowerLineOccupant_00649290::GetConnectedPoles(I_00649290_00649290 **arg2, I_00649290_00649290 **arg3, undefined1 *arg4)
+{
+  if (firstPole != 0) {
+    (firstPole)->AddRef();
   }
-  *arg2 = *(undefined4 *)(arg1 + 0x4c);
-  if (*(I_00649290_00649290 **)(arg1 + 0x50) != 0) {
-    (*(I_00649290_00649290 **)(arg1 + 0x50))->AddRef();
+  *arg2 = firstPole;
+  if (secondPole != 0) {
+    (secondPole)->AddRef();
   }
-  *arg3 = *(undefined4 *)(arg1 + 0x50);
-  *arg4 = *(undefined1 *)(arg1 + 0x54);
+  *arg3 = secondPole;
+  *arg4 = unknown_0x54;
   return;
 }
 

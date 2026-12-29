@@ -7,11 +7,11 @@
 // upload block comes before the conversion block (rel 0.287).
 #include <algorithm>
 #include "gzcom.h"
+#include "cRZRect.h"
 
 #define SLOT_006046D0(n) virtual void vfn_0x##n();
 #define SLOT4_006046D0(n) SLOT_006046D0(n##0) SLOT_006046D0(n##4) SLOT_006046D0(n##8) SLOT_006046D0(n##c)
 
-struct cRZRect { int32_t left, top, right, bottom; };
 struct cGZBufferFormat_006046D0
 {
 	cGZBufferFormat_006046D0(uint32_t type_, uint32_t bitsPerPixel_) : type(type_), bitsPerPixel(bitsPerPixel_) {}

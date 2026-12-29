@@ -28,13 +28,6 @@ struct InputStream_0089AA77 {
 	unsigned char f238;
 };
 void tsi_Assert_0089AA77(tsiMemObject_0089AA77 *t, int err);
-void *tsi_AllocMem_0089AA77(tsiMemObject_0089AA77 *t, size_t size);
-void *tsi_AllocCache_0089AA77(tsiMemObject_0089AA77 *t, unsigned long size, int which);
-void tsi_DeAllocMem_0089AA77(tsiMemObject_0089AA77 *t, void *p);
-void tsi_EmergencyShutDown_0089AA77(tsiMemObject_0089AA77 *t);
-void tsi_DeleteMemhandler_0089AA77(tsiMemObject_0089AA77 *t);
-void PRIVATE_FillCache_0089AA77(InputStream_0089AA77 *in, long size);
-int PRIVATE_Refill_0089AA77(InputStream_0089AA77 *in);
 
 #pragma code_seg(".text$0089AA77")
 void ReadSegment_0089AA77(InputStream_0089AA77 *in, unsigned char *dest, long numBytes)

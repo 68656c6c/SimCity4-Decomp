@@ -179,41 +179,6 @@ private:
 	uint8_t data[0x80 - 4];
 };
 
-class cIGZPersistResMan : public cIGZUnknown
-{
-public:
-	virtual void U03() = 0; virtual void U04() = 0; virtual void U05() = 0; virtual void U06() = 0;
-	virtual void U07() = 0; virtual void U08() = 0; virtual void U09() = 0; virtual void U10() = 0;
-	virtual void U11() = 0; virtual void U12() = 0; virtual void U13() = 0; virtual void U14() = 0;
-	virtual void U15() = 0; virtual void U16() = 0; virtual void U17() = 0; virtual void U18() = 0;
-	virtual void U19() = 0; virtual void U20() = 0; virtual void U21() = 0; virtual void U22() = 0;
-	virtual void U23() = 0; virtual void U24() = 0; virtual void U25() = 0; virtual void U26() = 0;
-	virtual void U27() = 0; virtual void U28() = 0; virtual void U29() = 0; virtual void U30() = 0;
-	virtual void U31() = 0;
-	virtual bool FindFileSource(const cIGZString &name, cIGZUnknown **source) = 0;   // +0x80
-};
-
-class cIGZFileSource : public cIGZUnknown
-{
-public:
-	virtual void U03() = 0; virtual void U04() = 0; virtual void U05() = 0; virtual void U06() = 0;
-	virtual void U07() = 0; virtual void U08() = 0; virtual void U09() = 0; virtual void U10() = 0;
-	virtual void U11() = 0; virtual void U12() = 0; virtual void U13() = 0; virtual void U14() = 0;
-	virtual void U15() = 0; virtual void U16() = 0; virtual void U17() = 0;
-	virtual bool ResolvePath(const cIGZString &name, cRZString &path) = 0;   // +0x48
-};
-
-// the resource manager service pointer (constructor 0x004496C0, destructor 0x004495C0)
-class cResManPtrWS
-{
-public:
-	cResManPtrWS();
-	~cResManPtrWS();
-	cIGZPersistResMan *operator->() const { return p; }
-private:
-	cIGZPersistResMan *p;
-};
-
 extern "C" void __cdecl free(void *);
 extern "C" void *__cdecl malloc(unsigned int);
 
@@ -249,9 +214,6 @@ public:
 };
 
 extern std::string gMp3Extension;   // 0x00B63528
-
-// 0x0094A2C1: parse an MP3 frame header (4 bytes) into the frame description at out
-void ParseMp3Header(const uint8_t *header, int32_t *out);
 
 class cWaveStream : public cIGZUnknown
 {

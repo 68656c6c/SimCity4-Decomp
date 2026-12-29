@@ -19,7 +19,6 @@ struct G162Lot_0056D530 {
   virtual void d14();
   virtual void M15(G162V3_0056D530 *v);
 };
-struct G162City_0056D530 { virtual void a(); };
 struct G162Mgr_0056D530 { void Done_0056cfe0(G162Lot_0056D530 *l, void *w); };
 struct G162Cty_0056D530 {
   virtual void d0();

@@ -8,7 +8,6 @@ int FUN_004fb2b0(...);
 undefined4 __fastcall FUN_004fb340(int arg1);
 int FUN_004fb380(...);
 void __fastcall FUN_004fb570(int arg1, int _edx, float arg2, undefined4 arg3);
-bool __fastcall Write_004FB5B0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_004fb6c0(int *arg1, int _edx, int *arg2, uint *arg3);
 void __fastcall FUN_004fb780(int *arg1);
 undefined4 __fastcall FUN_004fb9f0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
@@ -128,13 +127,26 @@ struct G929_ST { virtual void s0(); virtual void s1(); virtual void s2(); virtua
     virtual void s5(unsigned char); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
     virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14();
     virtual void s15(); virtual void s16(); virtual void s17(); virtual char s18(); };
-bool __fastcall Write_004FB5B0(int arg1, int _edx, int *arg2)
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4AircraftManager_004FB5B0 : public G929_AM
+{
+public:
+  bool Write(int *arg2);
+
+  char unknown_0x000[0xa80];
+  G929_TN*unknown_0xa80;
+  undefined4 unknown_0xa84;
+  char unknown_0xa88[0x4];
+  G929_LN*unknown_0xa8c;
+};
+
+bool cSC4AircraftManager_004FB5B0::Write(int *arg2)
 {
     VC1(arg2,7,5);
-    if (((G929_AM*)arg1)->Write(arg2))
+    if (G929_AM::Write(arg2))
     {
-        VC1(arg2,9,*(undefined4 *)(arg1 + 0xa84));
-        G929_TN* hd = *(G929_TN**)(arg1 + 0xa80);
+        VC1(arg2,9,unknown_0xa84);
+        G929_TN* hd = unknown_0xa80;
         G929_TN* n = hd->left;
         if (n != hd)
         {
@@ -163,15 +175,15 @@ bool __fastcall Write_004FB5B0(int arg1, int _edx, int *arg2)
                 }
                 n = p;
             }
-            while (n != *(G929_TN**)(arg1 + 0xa80));
+            while (n != unknown_0xa80);
         }
         int cnt = 0;
-        G929_LN* lh = *(G929_LN**)(arg1 + 0xa8c);
+        G929_LN* lh = unknown_0xa8c;
         for (G929_LN* q = lh->next; q != lh; q = q->next)
             cnt++;
         VC1(arg2,9,cnt);
-        G929_LN* e = (*(G929_LN**)(arg1 + 0xa8c))->next;
-        if (e != *(G929_LN**)(arg1 + 0xa8c))
+        G929_LN* e = (unknown_0xa8c)->next;
+        if (e != unknown_0xa8c)
         {
             do
             {
@@ -180,7 +192,7 @@ bool __fastcall Write_004FB5B0(int arg1, int _edx, int *arg2)
                 ((G929_ST*)arg2)->s5(((unsigned char*)d)[0xc]);
                 e = e->next;
             }
-            while (e != *(G929_LN**)(arg1 + 0xa8c));
+            while (e != unknown_0xa8c);
         }
     }
     return ((G929_ST*)arg2)->s18() == 0;

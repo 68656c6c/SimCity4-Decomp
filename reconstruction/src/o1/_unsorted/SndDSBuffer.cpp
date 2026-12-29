@@ -46,8 +46,6 @@ CIFACE(DSSetCurPos, 13, long, (uint32_t));
 CIFACE(DSSetVol, 15, long, (long));
 CIFACE(DSSetPan, 16, long, (long));
 CIFACE(DSSetFreq, 17, long, (uint32_t));
-extern "C" double __cdecl sqrt(double);
-int SndVolToDb(int v);   // 0x00875FFF
 IFACE(S18b, 18, bool, ());
 IFACE(S28i, 28, int, ());
 

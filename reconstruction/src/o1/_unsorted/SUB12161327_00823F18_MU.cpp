@@ -7,8 +7,6 @@ extern "C" __declspec(dllimport) int __stdcall bind(unsigned int s, const void *
 extern "C" __declspec(dllimport) int __stdcall getsockname_00823EF4(unsigned int s, void *addr, int *len);
 extern "C" __declspec(dllimport) int __stdcall getpeername_00823EF4(unsigned int s, void *addr, int *len);
 extern "C" __declspec(dllimport) int __stdcall ioctlsocket_00823EF4(unsigned int s, long cmd, unsigned long *argp);
-extern "C" __declspec(dllimport) int __stdcall setsockopt_00823EF4(unsigned int s, int level, int opt, const char *val, int len);
-extern "C" __declspec(dllimport) int __stdcall getsockopt_00823EF4(unsigned int s, int level, int opt, char *val, int *len);
 extern "C" __declspec(dllimport) int __stdcall recv_00823EF4(unsigned int s, char *buf, int len, int flags);
 extern "C" __declspec(dllimport) int __stdcall send_00823EF4(unsigned int s, const char *buf, int len, int flags);
 extern "C" __declspec(dllimport) int __stdcall connect_00823EF4(unsigned int s, const void *addr, int len);

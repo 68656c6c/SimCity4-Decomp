@@ -128,39 +128,6 @@ public:
 	T *p;
 };
 
-// the high-resolution stopwatch (Scion's cRZTimer) and its spinning variant
-class cRZTimer
-{
-public:
-	cRZTimer(int mode);
-	~cRZTimer();
-	void Restart();
-	uint32_t GetElapsedTime();
-private:
-	uint32_t data[6];
-};
-
-class cSpinTimer : public cRZTimer
-{
-public:
-	cSpinTimer(int mode);   // 0x0088FEDF
-	~cSpinTimer();          // 0x00A6D837
-};
-
-class cRZThread
-{
-public:
-	static void SleepCurrentThread(uint32_t microseconds);
-};
-
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void *event);
-extern "C" __declspec(dllimport) void *__stdcall FindFirstChangeNotificationA(const char *path, int subtree, uint32_t filter);
-extern "C" __declspec(dllimport) int __stdcall FindNextChangeNotification(void *handle);
-extern "C" __declspec(dllimport) int __stdcall FindCloseChangeNotification(void *handle);
-extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *attributes, int manualReset, int initialState, const char *name);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
-extern "C" __declspec(dllimport) uint32_t __stdcall WaitForMultipleObjects(uint32_t count, void *const *handles, int waitAll, uint32_t milliseconds);
-
 class cIGZMessage2 : public cIGZUnknown
 {
 public:

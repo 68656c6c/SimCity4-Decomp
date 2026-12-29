@@ -1,7 +1,5 @@
 struct Surf_0083A140_0083A140 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
 struct Par_0083A140_0083A140 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; };
-struct ARGB_0083A140_0083A140 { unsigned a, r, g, b; };
-struct RGB_0083A140_0083A140 { unsigned r, g, b; };
 struct ARGB_F0083A140_0083A140 { unsigned a, r, g, b; };
 __forceinline void Unpack_0083A140_0083A140(ARGB_F0083A140_0083A140 &p, unsigned c) { p.a = (c >> 16) & 0x8000; p.r = (c >> 9) & 0x7c00; p.g = (c >> 6) & 0x3e0; p.b = (c >> 3) & 0x1f; }
 inline unsigned Conv_0083A140_0083A140(unsigned c) { ARGB_F0083A140_0083A140 p; Unpack_0083A140_0083A140(p, c); p.g &= 0x3e0; p.g += p.b & 0x1f; p.g += p.a & 0x8000; p.g += p.r & 0x7c00; return p.g; }

@@ -1,8 +1,5 @@
 // flags: o1
 // f36: window-class methods 0x999D43-0x99A361 (stand-in structs).
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
@@ -11,16 +8,6 @@ template <> struct Fill<0> {};
 #define VS(N, R, ARGS) struct VS##N : Fill<N> { virtual R s##N ARGS = 0; };
 
 struct R16 { int a, b, c, d; };
-struct Lim { int minw, minh, maxw, maxh; };
-struct Msg { uint32_t id; uint32_t v; void *p; int z; };
-struct Mgr
-{
-	virtual bool m0() = 0;
-	virtual bool m1() = 0;
-	virtual bool m2() = 0;
-	virtual bool m3(void *, Msg *) = 0;
-	virtual bool m4(void *, uint32_t, uint32_t, void *, int) = 0;
-};
 
 VS(41, int, ())
 VS(42, int, ())

@@ -1,86 +1,14 @@
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 #include <vector>
-struct cSC4Automaton_00a959b8_VT_0050E8B0 {        // vtable 00a959b8, 25 slots (OpenSC4 ABI tables)
-    virtual int slot0_0050E8B0(int, int);   // +0x0
-    virtual int slot1_0050E8B0();   // +0x4
-    virtual int slot2_0050E8B0();   // +0x8
-    virtual int HasProperty_0050E8B0(int);   // +0xc
-    virtual int GetPropertyList_0050E8B0(int);   // +0x10
-    virtual int GetProperty_0050E8B0(int, int, int);   // +0x14
-    virtual int GetProperty_6_0050E8B0(int, int, int);   // +0x18
-    virtual int GetProperty_7_0050E8B0(int, int);   // +0x1c
-    virtual int GetProperty_8_0050E8B0(int, int);   // +0x20
-    virtual int GetProperty_9_0050E8B0(int);   // +0x24
-    virtual int AddProperty_0050E8B0(int, int, int, int);   // +0x28
-    virtual int AddProperty_11_0050E8B0(int, int, int);   // +0x2c
-    virtual int AddProperty_12_0050E8B0(int, int, int);   // +0x30
-    virtual int AddProperty_13_0050E8B0(int, int, int);   // +0x34
-    virtual int AddProperty_14_0050E8B0(int, int, int);   // +0x38
-    virtual int AddProperty_15_0050E8B0(int, int);   // +0x3c
-    virtual int CopyAddProperty_0050E8B0(int, int);   // +0x40
-    virtual int RemoveProperty_0050E8B0(int, int);   // +0x44
-    virtual int RemoveAllProperties_0050E8B0(int);   // +0x48
-    virtual int EnumProperties_0050E8B0(int, int, int);   // +0x4c
-    virtual int EnumProperties_20_0050E8B0(int, int);   // +0x50
-    virtual int CompactProperties_0050E8B0();   // +0x54
-    virtual int slot22_0050E8B0(int);   // +0x58
-    virtual int slot23_0050E8B0(int);   // +0x5c
-    virtual int slot24_0050E8B0(int);   // +0x60
-};
-struct cSC4Automaton_00a95a1c_VT_0050E8B0 {        // vtable 00a95a1c, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_0050E8B0(int, int);   // +0x0
-    virtual int slot1_0050E8B0();   // +0x4
-    virtual int slot2_0050E8B0();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int slot5_0050E8B0();   // +0x14
-};
-struct cSC4Automaton_00a95a38_VT_0050E8B0 {        // vtable 00a95a38, 34 slots (OpenSC4 ABI tables)
-    virtual int slot0_0050E8B0(int, int);   // +0x0
-    virtual int slot1_0050E8B0();   // +0x4
-    virtual int slot2_0050E8B0();   // +0x8
-    virtual int slot3_0050E8B0();   // +0xc
-    virtual int slot4_0050E8B0();   // +0x10
-    virtual int IsInitialized();   // +0x14
-    virtual int AsIGZPersistDBSegment_0050E8B0();   // +0x18
-    virtual int GetTractCountZ_0050E8B0();   // +0x1c
-    virtual int slot8_0050E8B0(int);   // +0x20
-    virtual int slot9_0050E8B0(int);   // +0x24
-    virtual int GetBoundingBox_0050E8B0(int, int);   // +0x28
-    virtual int GetBoundingCityCells_0050E8B0(int);   // +0x2c
-    virtual int SetRemovalFlags_0050E8B0(int);   // +0x30
-    virtual int UnsetRemovalFlags_0050E8B0(int);   // +0x34
-    virtual int CanRemove_0050E8B0(int);   // +0x38
-    virtual int slot15_0050E8B0(int, int);   // +0x3c
-    virtual int GetHighlight_0050E8B0();   // +0x40
-    virtual int SetHighlight_0050E8B0(int, int);   // +0x44
-    virtual int SetVisibility_0050E8B0(int, int);   // +0x48
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___0050E8B0();   // +0x4c
-    virtual int GetOrCreatePlaceableObject_0050E8B0();   // +0x50
-    virtual int SetPlaceableObject_0050E8B0(int);   // +0x54
-    virtual int IsOccupantGroup_0050E8B0(int);   // +0x58
-    virtual int AddOccupantGroup_0050E8B0(int);   // +0x5c
-    virtual int GetOccupantGroups_0050E8B0(int);   // +0x60
-    virtual int GetOccupantManagerBBox_0050E8B0(int);   // +0x64
-    virtual int SetOccupantManagerBBox_0050E8B0(int);   // +0x68
-    virtual int CanHandleOccupant_0050E8B0(int);   // +0x6c
-    virtual int DebugDumpEdgeTypes_0050E8B0(int);   // +0x70
-    virtual int SetFlag(int);   // +0x74
-    virtual int SetAllFlags_0050E8B0(int);   // +0x78
-    virtual int ClearFlag_0050E8B0(int);   // +0x7c
-    virtual int IsFlagSet_0050E8B0(int);   // +0x80
-    virtual int GetFlags_0050E8B0();   // +0x84
-};
 // ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
+typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_0050E8B0; typedef unsigned int undefined4; typedef unsigned long long undefined5_0050E8B0;
-typedef unsigned long long undefined6_0050E8B0; typedef unsigned long long undefined7_0050E8B0; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_0050E8B0; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_0050E8B0; typedef unsigned int uint3_0050E8B0;
-typedef int code(...); typedef long double float10_0050E8B0; typedef unsigned short wchar16_0050E8B0; typedef int bool32_0050E8B0;
-typedef unsigned int dword_0050E8B0; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_0050E8B0;
+typedef unsigned int undefined4;
+typedef unsigned long long undefined8;
+typedef unsigned long long ulonglong_0050E8B0; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_0050E8B0;
+typedef int code(...); typedef long double float10_0050E8B0;
+ typedef unsigned short wchar_t;
 #define halt_baddata() do{}while(0)
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
@@ -378,138 +306,10 @@ typedef unsigned int dword_0050E8B0; typedef unsigned short word; typedef unsign
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_00509c40_0050E8B0(int *param_1, int _edx, undefined4 param_2, undefined4 param_3, undefined4 param_4, int *param_5);
-void __fastcall FUN_0050a7b0_0050E8B0(int *param_1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall SetCameraFollow_0050A930_0050E8B0(int *param_1, int _edx, int *param_2);
-int * __fastcall FUN_0050aaf0_0050E8B0(int param_1, int _edx, int *param_2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall SetOrientation_0050AF10_0050E8B0(int *param_1, int _edx, int *param_2);
-undefined4 __fastcall FUN_0050b290_0050E8B0(int *param_1, int _edx, int *param_2);
-uint __fastcall FUN_0050b400_0050E8B0(int *param_1, int _edx, int param_2);
-void __fastcall FUN_0050b540_0050E8B0(int param_1);
-void __fastcall FUN_0050b5e0_0050E8B0(int *param_1);
-undefined4 *  FUN_0050b7f0_0050E8B0(undefined4 param_1);
-undefined4 * __fastcall FUN_0050bcb0_0050E8B0(undefined4 *param_1, int _edx, int *param_2);
-undefined4  FUN_0050be30_0050E8B0(int param_1);
-int __fastcall FUN_0050be90_0050E8B0(int param_1, int _edx, int param_2, int param_3, int param_4, uint param_5);
-bool __fastcall CanCreateGroup_0050C300_0050E8B0(int param_1);
-void __fastcall FUN_0050c3b0_0050E8B0(int *param_1, int _edx, undefined4 *param_2, undefined4 *param_3, undefined4 param_4, undefined4 *param_5, char param_6);
-undefined4 __fastcall FUN_0050c990_0050E8B0(int *param_1, int _edx, int *param_2, char param_3);
-int __fastcall FUN_0050cb40_0050E8B0(int param_1);
-int *  FUN_0050cca0_0050E8B0(undefined4 param_1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_0050cf90_0050E8B0(int *param_1, int _edx, float param_2);
-void __fastcall FUN_0050d490_0050E8B0(int param_1, int _edx, int *param_2);
-void __fastcall FUN_0050d580_0050E8B0(int *param_1);
-void __fastcall FUN_0050d6a0_0050E8B0(int *param_1);
-/* WARNING: Type propagation algorithm not settling */ undefined4  sPlayAnim_0050D910_0050E8B0(int param_1, undefined4 param_2, undefined4 param_3, int *param_4);
 void __fastcall FUN_0050da30(int param_1, int _edx, undefined4 *param_2);
-/* WARNING: Removing unreachable block (ram,0x0050da8c) */ void __fastcall FUN_0050da70_0050E8B0(int param_1, int _edx, int param_2);
-int * __fastcall FUN_0050db90_0050E8B0(int *param_1, int _edx, int *param_2);
-/* WARNING: Removing unreachable block (ram,0x0050e284) */ /* WARNING: Removing unreachable block (ram,0x0050e1df) */ /* WARNING: Removing unreachable block (ram,0x0050e1e5) */ /* WARNING: Removing unreachable block (ram,0x0050e227) */ /* WARNING: Removing unreachable block (ram,0x0050e209) */ /* WARNING: Removing unreachable block (ram,0x0050e20d) */ /* WARNING: Removing unreachable block (ram,0x0050e221) */ /* WARNING: Removing unreachable block (ram,0x0050e23d) */ /* WARNING: Removing unreachable block (ram,0x0050e158) */ /* WARNING: Removing unreachable block (ram,0x0050e160) */ /* WARNING: Removing unreachable block (ram,0x0050e1a0) */ /* WARNING: Removing unreachable block (ram,0x0050e194) */ /* WARNING: Removing unreachable block (ram,0x0050e198) */ /* WARNING: Removing unreachable block (ram,0x0050e19a) */ /* WARNING: Removing unreachable block (ram,0x0050e1b6) */ /* WARNING: Removing unreachable block (ram,0x0050e1c7) */ /* WARNING: Removing unreachable block (ram,0x0050e13d) */ /* WARNING: Removing unreachable block (ram,0x0050e0bb) */ /* WARNING: Removing unreachable block (ram,0x0050e095) */ /* WARNING: Removing unreachable block (ram,0x0050e117) */ /* WARNING: Removing unreachable block (ram,0x0050e282) */ /* WARNING: Removing unreachable block (ram,0x0050e286) */ /* WARNING: Removing unreachable block (ram,0x0050e2b4) */ /* WARNING: Removing unreachable block (ram,0x0050e2c2) */ /* WARNING: Removing unreachable block (ram,0x0050e2c7) */ /* WARNING: Removing unreachable block (ram,0x0050e2dd) */ /* WARNING: Removing unreachable block (ram,0x0050e2e2) */ /* WARNING: Removing unreachable block (ram,0x0050e367) */ char __fastcall FUN_0050dfd0_0050E8B0(int param_1, int _edx, int *param_2);
-void __fastcall FUN_0050e390_0050E8B0(int *param_1, int _edx, undefined4 param_2);
-uint __fastcall HandleExitState_0050E3F0_0050E8B0(int *param_1, int _edx, undefined4 *param_2);
-undefined4 * __fastcall FUN_0050e4d0_0050E8B0(int *param_1, int _edx, int *param_2);
-void __fastcall FUN_0050e620_0050E8B0(int *param_1, int _edx, int param_2, int *param_3);
-uint __fastcall LoadModels_0050E8B0(int *param_1);
-void __fastcall RegisterInGameDataRegistry_0050EC10_0050E8B0(int *param_1);
-undefined4 __fastcall FUN_0050ef50_0050E8B0(int *param_1, int _edx, int param_2, int param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, undefined4 param_7, undefined4 param_8);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall FUN_0050f0a0_0050E8B0(int *param_1);
-uint FUN_00408480_0050E8B0(...);
-uint FUN_00424e70_0050E8B0(...);
-uint FUN_0045d460_0050E8B0(...);
-uint FUN_0045d4f0_0050E8B0(...);
-uint FUN_00462d10_0050E8B0(...);
-uint FUN_00497520_0050E8B0(...);
-uint FUN_004b0390_0050E8B0(...);
-uint FUN_004fa960_0050E8B0(...);
-uint FUN_004fba20_0050E8B0(...);
-uint FUN_00505210_0050E8B0(...);
-uint FUN_00505290_0050E8B0(...);
-uint FUN_005052d0_0050E8B0(...);
-uint FUN_00505bf0_0050E8B0(...);
-uint FUN_00505c40_0050E8B0(...);
-uint FUN_00505c70_0050E8B0(...);
-uint FUN_00505ca0_0050E8B0(...);
-uint FUN_00506200_0050E8B0(...);
-uint FUN_00506330_0050E8B0(...);
-uint FUN_00506370_0050E8B0(...);
-uint FUN_00506420_0050E8B0(...);
-uint FUN_00507bf0_0050E8B0(...);
 uint FUN_005094a0_0050E8B0(...);
-uint FUN_00509a20_0050E8B0(...);
-uint FUN_00509a50_0050E8B0(...);
-uint FUN_00509ab0_0050E8B0(...);
-uint sAttachAnim_00509B10_0050E8B0(...);
-uint FUN_00509bd0_0050E8B0(...);
-uint FUN_0050a2d0_0050E8B0(...);
-uint FUN_0050bbe0_0050E8B0(...);
-uint FUN_0050bc20_0050E8B0(...);
-uint FUN_0050d870_0050E8B0(...);
-uint FUN_0051ca60_0050E8B0(...);
-uint FUN_0051d120_0050E8B0(...);
-uint FUN_00524970_0050E8B0(...);
-uint FUN_0053dcf0_0050E8B0(...);
-uint FUN_00562d90_0050E8B0(...);
-uint FUN_00578390_0050E8B0(...);
-uint FUN_0058de80_0050E8B0(...);
-uint FUN_005d9730_0050E8B0(...);
-uint FUN_005da070_0050E8B0(...);
-uint FUN_005da550_0050E8B0(...);
-uint FUN_005e55e0_0050E8B0(...);
-uint FUN_005e5620_0050E8B0(...);
-uint FUN_005e8d60_0050E8B0(...);
 
-uint FUN_00645ca0_0050E8B0(...);
-uint FUN_0068c180_0050E8B0(...);
-uint FUN_006f1530_0050E8B0(...);
-uint FUN_007cd810_0050E8B0(...);
-uint FUN_007cdc50_0050E8B0(...);
-uint FUN_007ebd30_0050E8B0(...);
 uint FUN_007f66a0(...);
-
-uint FUN_008038d0_0050E8B0(...);
-uint FUN_008793ec_0050E8B0(...);
-uint FUN_0090cf54_0050E8B0(...);
-uint FUN_0090cf63_0050E8B0(...);
-uint FUN_0090f574_0050E8B0(...);
-uint FUN_009133da_0050E8B0(...);
-uint FUN_009134d6_0050E8B0(...);
-uint FUN_00913a06_0050E8B0(...);
-uint FUN_00913a46_0050E8B0(...);
-uint FUN_00a7b400_0050E8B0(...);
-extern undefined DAT_00a80bf0_0050E8B0;
-extern undefined DAT_00a86d50_0050E8B0;
-extern undefined DAT_00a956d8_0050E8B0;
-extern undefined DAT_00a956dc_0050E8B0;
-extern undefined DAT_00b09988_0050E8B0;
-extern undefined DAT_00b21b8c_0050E8B0;
-extern undefined DAT_00b21b90_0050E8B0;
-extern undefined DAT_00b21b94_0050E8B0;
-extern undefined DAT_00b21b98_0050E8B0;
-extern undefined DAT_00b21b9c_0050E8B0;
-extern undefined DAT_00b21ba4_0050E8B0;
-extern undefined DAT_00b21c84_0050E8B0;
-extern undefined DAT_00b22748_0050E8B0;
-extern undefined DAT_00b2274c_0050E8B0;
-extern undefined DAT_00b2275c_0050E8B0;
-extern undefined DAT_00b43cc4_0050E8B0;
-extern undefined DAT_00b43cec_0050E8B0;
-extern undefined DAT_00b43d28_0050E8B0;
-extern undefined DAT_00b43dc4_0050E8B0;
-extern undefined DAT_00b43dd0_0050E8B0;
-extern undefined PTR_FUN_00a80810_0050E8B0;
-extern undefined PTR_FUN_00a95384_0050E8B0;
-extern undefined _DAT_00b09978_0050E8B0;
-extern undefined _DAT_00b21ba8_0050E8B0;
-extern undefined _DAT_00b21bac_0050E8B0;
-extern undefined _DAT_00b21bb0_0050E8B0;
-extern undefined _DAT_00b21bb4_0050E8B0;
-extern undefined _DAT_00b21bb8_0050E8B0;
-extern undefined _DAT_00b21bbc_0050E8B0;
-extern undefined _DAT_00b22748_0050E8B0;
-extern undefined _DAT_00b22750_0050E8B0;
-extern undefined _DAT_00b22754_0050E8B0;
-extern undefined _DAT_00b22758_0050E8B0;
-
 
 struct V0_0050E8B0 { virtual int s0_0050E8B0(); virtual int s1(); virtual int s2(); virtual int s3_0050E8B0(); virtual int s4_0050E8B0(); virtual int s5_0050E8B0(); virtual int s6_0050E8B0(); virtual int s7_0050E8B0(); virtual int s8_0050E8B0(); virtual int s9_0050E8B0(); virtual int s10_0050E8B0(); virtual int s11_0050E8B0(); virtual int s12_0050E8B0(); virtual int s13_0050E8B0(); virtual int s14_0050E8B0(); virtual int s15_0050E8B0(); virtual int s16_0050E8B0(); virtual int s17_0050E8B0(); virtual int s18_0050E8B0(); virtual int s19_0050E8B0(); virtual int s20_0050E8B0(); virtual int s21_0050E8B0(); virtual int s22_0050E8B0(); virtual int s23_0050E8B0(); virtual int s24_0050E8B0(); virtual int s25_0050E8B0(); virtual int s26_0050E8B0(); virtual int s27_0050E8B0(); virtual int s28_0050E8B0(); virtual int s29_0050E8B0(); virtual int s30_0050E8B0(); virtual int s31_0050E8B0(); virtual int s32_0050E8B0(); virtual int s33_0050E8B0(); virtual int s34_0050E8B0(); virtual int s35_0050E8B0(); virtual int s36_0050E8B0(); virtual int s37_0050E8B0(); virtual int s38_0050E8B0(); virtual int s39_0050E8B0(); virtual int s40_0050E8B0(); virtual int s41_0050E8B0(); virtual int s42_0050E8B0(); virtual int s43_0050E8B0(); virtual int s44_0050E8B0(); virtual int s45_0050E8B0(); virtual int s46_0050E8B0(); virtual int s47_0050E8B0(); virtual int s48_0050E8B0(); virtual int s49_0050E8B0(); virtual int s50_0050E8B0(); virtual int s51_0050E8B0(); virtual int s52_0050E8B0(); virtual int s53_0050E8B0(); virtual int s54_0050E8B0(); virtual int s55_0050E8B0(); virtual int s56_0050E8B0(); virtual int s57_0050E8B0(); virtual int s58_0050E8B0(); virtual int s59_0050E8B0(); virtual int s60_0050E8B0(); virtual int s61_0050E8B0(); virtual int s62_0050E8B0(); virtual int s63_0050E8B0(); virtual int s64_0050E8B0(); virtual int s65_0050E8B0(); virtual int s66_0050E8B0(); virtual int s67_0050E8B0(); virtual int s68_0050E8B0(); virtual int s69_0050E8B0(); virtual int s70_0050E8B0(); virtual int s71_0050E8B0(); virtual int s72_0050E8B0(); virtual int s73_0050E8B0(); virtual int s74_0050E8B0(); virtual int s75_0050E8B0(); virtual int s76_0050E8B0(); virtual int s77_0050E8B0(); virtual int s78_0050E8B0(); virtual int s79_0050E8B0(); virtual int s80_0050E8B0(); virtual int s81_0050E8B0(); virtual int s82_0050E8B0(); virtual int s83_0050E8B0(); virtual int s84_0050E8B0(); virtual int s85_0050E8B0(); virtual int s86_0050E8B0(); virtual int s87_0050E8B0(); virtual int s88_0050E8B0(); virtual int s89_0050E8B0(); virtual int s90_0050E8B0(); virtual int s91_0050E8B0(); virtual int s92_0050E8B0(); virtual int s93_0050E8B0(); virtual int s94_0050E8B0(); virtual int s95_0050E8B0(); virtual int s96_0050E8B0(); virtual int s97_0050E8B0(); virtual int s98_0050E8B0(); virtual int s99_0050E8B0(); virtual int s100_0050E8B0(); virtual int s101_0050E8B0(); virtual int s102_0050E8B0(); virtual int s103_0050E8B0(); virtual int s104_0050E8B0(); virtual int s105_0050E8B0(); virtual int s106_0050E8B0(); virtual int s107_0050E8B0(); virtual int s108_0050E8B0(); virtual int s109_0050E8B0(); virtual int s110_0050E8B0(); virtual int s111_0050E8B0(); virtual int s112_0050E8B0(); virtual int s113_0050E8B0(); virtual int s114_0050E8B0(); virtual int s115_0050E8B0(); virtual int s116_0050E8B0(); virtual int s117_0050E8B0(); virtual int s118_0050E8B0(); virtual int s119_0050E8B0(); virtual int s120_0050E8B0(); virtual int s121_0050E8B0(); virtual int s122_0050E8B0(); virtual int s123_0050E8B0(); virtual int s124_0050E8B0(); virtual int s125_0050E8B0(); virtual int s126_0050E8B0(); virtual int s127_0050E8B0(); };
 struct V1_0050E8B0 { virtual int s0_0050E8B0(int); virtual int s1(int); virtual int s2(int); virtual int s3_0050E8B0(int); virtual int s4_0050E8B0(int); virtual int s5_0050E8B0(int); virtual int s6_0050E8B0(int); virtual int s7_0050E8B0(int); virtual int s8_0050E8B0(int); virtual int s9_0050E8B0(int); virtual int s10_0050E8B0(int); virtual int s11_0050E8B0(int); virtual int s12_0050E8B0(int); virtual int s13_0050E8B0(int); virtual int s14_0050E8B0(int); virtual int s15_0050E8B0(int); virtual int s16_0050E8B0(int); virtual int s17_0050E8B0(int); virtual int s18_0050E8B0(int); virtual int s19_0050E8B0(int); virtual int s20_0050E8B0(int); virtual int s21_0050E8B0(int); virtual int s22_0050E8B0(int); virtual int s23_0050E8B0(int); virtual int s24_0050E8B0(int); virtual int s25_0050E8B0(int); virtual int s26_0050E8B0(int); virtual int s27_0050E8B0(int); virtual int s28_0050E8B0(int); virtual int s29_0050E8B0(int); virtual int s30_0050E8B0(int); virtual int s31_0050E8B0(int); virtual int s32_0050E8B0(int); virtual int s33_0050E8B0(int); virtual int s34_0050E8B0(int); virtual int s35_0050E8B0(int); virtual int s36_0050E8B0(int); virtual int s37_0050E8B0(int); virtual int s38_0050E8B0(int); virtual int s39_0050E8B0(int); virtual int s40_0050E8B0(int); virtual int s41_0050E8B0(int); virtual int s42_0050E8B0(int); virtual int s43_0050E8B0(int); virtual int s44_0050E8B0(int); virtual int s45_0050E8B0(int); virtual int s46_0050E8B0(int); virtual int s47_0050E8B0(int); virtual int s48_0050E8B0(int); virtual int s49_0050E8B0(int); virtual int s50_0050E8B0(int); virtual int s51_0050E8B0(int); virtual int s52_0050E8B0(int); virtual int s53_0050E8B0(int); virtual int s54_0050E8B0(int); virtual int s55_0050E8B0(int); virtual int s56_0050E8B0(int); virtual int s57_0050E8B0(int); virtual int s58_0050E8B0(int); virtual int s59_0050E8B0(int); virtual int s60_0050E8B0(int); virtual int s61_0050E8B0(int); virtual int s62_0050E8B0(int); virtual int s63_0050E8B0(int); virtual int s64_0050E8B0(int); virtual int s65_0050E8B0(int); virtual int s66_0050E8B0(int); virtual int s67_0050E8B0(int); virtual int s68_0050E8B0(int); virtual int s69_0050E8B0(int); virtual int s70_0050E8B0(int); virtual int s71_0050E8B0(int); virtual int s72_0050E8B0(int); virtual int s73_0050E8B0(int); virtual int s74_0050E8B0(int); virtual int s75_0050E8B0(int); virtual int s76_0050E8B0(int); virtual int s77_0050E8B0(int); virtual int s78_0050E8B0(int); virtual int s79_0050E8B0(int); virtual int s80_0050E8B0(int); virtual int s81_0050E8B0(int); virtual int s82_0050E8B0(int); virtual int s83_0050E8B0(int); virtual int s84_0050E8B0(int); virtual int s85_0050E8B0(int); virtual int s86_0050E8B0(int); virtual int s87_0050E8B0(int); virtual int s88_0050E8B0(int); virtual int s89_0050E8B0(int); virtual int s90_0050E8B0(int); virtual int s91_0050E8B0(int); virtual int s92_0050E8B0(int); virtual int s93_0050E8B0(int); virtual int s94_0050E8B0(int); virtual int s95_0050E8B0(int); virtual int s96_0050E8B0(int); virtual int s97_0050E8B0(int); virtual int s98_0050E8B0(int); virtual int s99_0050E8B0(int); virtual int s100_0050E8B0(int); virtual int s101_0050E8B0(int); virtual int s102_0050E8B0(int); virtual int s103_0050E8B0(int); virtual int s104_0050E8B0(int); virtual int s105_0050E8B0(int); virtual int s106_0050E8B0(int); virtual int s107_0050E8B0(int); virtual int s108_0050E8B0(int); virtual int s109_0050E8B0(int); virtual int s110_0050E8B0(int); virtual int s111_0050E8B0(int); virtual int s112_0050E8B0(int); virtual int s113_0050E8B0(int); virtual int s114_0050E8B0(int); virtual int s115_0050E8B0(int); virtual int s116_0050E8B0(int); virtual int s117_0050E8B0(int); virtual int s118_0050E8B0(int); virtual int s119_0050E8B0(int); virtual int s120_0050E8B0(int); virtual int s121_0050E8B0(int); virtual int s122_0050E8B0(int); virtual int s123_0050E8B0(int); virtual int s124_0050E8B0(int); virtual int s125_0050E8B0(int); virtual int s126_0050E8B0(int); virtual int s127_0050E8B0(int); };
@@ -524,7 +324,6 @@ struct V5_0050E8B0 { virtual int s0_0050E8B0(int,int,int,int,int); virtual int s
 #define VC4(o,n,a0,a1,a2,a3) ((V4_0050E8B0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0050E8B0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-struct TC_0050da30_0_0050E8B0 { int FUN_0050da30(); };
 //@@block 0050E8B0
 #define VZP_(a,b) a##b
 #define VZP(a,b) VZP_(a,b)

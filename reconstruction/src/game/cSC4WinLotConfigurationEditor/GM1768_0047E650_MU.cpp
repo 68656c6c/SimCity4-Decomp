@@ -13,7 +13,6 @@ struct Str_0047E650 : cIGZString_47E_0047E650, std::string {
     ~Str_0047E650() {}
 };
 struct Str2_0047E650 : Str_0047E650 { Str2_0047E650(); };    // 0x578390
-int __cdecl FUN_0090cf63_0047E650(void*);
 unsigned __cdecl FUN_0090f574_0047E650(Str_0047E650*, const char*, ...);
 unsigned __cdecl FUN_0090fcef_0047E650(const char*);
 struct E { V1 V1 virtual void Release(); V16 V16 V4 V4 V1 V1 virtual void s45(Str_0047E650*); V1 V1 virtual void s48(Str_0047E650*, int); };

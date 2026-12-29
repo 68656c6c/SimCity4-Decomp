@@ -1,47 +1,9 @@
 //@@block 004CB4E0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4ViewInputControlQuery_VT {        // vtable 00a90a88, 30 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetLua();   // +0x14
-    virtual int Initialize(int);   // +0x18
-    virtual int GetInstanceID();   // +0x1c
-    virtual int SetCursor(int);   // +0x20
-    virtual int SetCursor_9(int);   // +0x24
-    virtual int SetWindow(int);   // +0x28
-    virtual int OnMouseExit();   // +0x2c
-    virtual int OnMouseExit_12();   // +0x30
-    virtual int CanHandleOccupant(int);   // +0x34
-    virtual int DoWinProcMessage(int, int);   // +0x38
-    virtual int DoWinProcMessage_15(int, int);   // +0x3c
-    virtual int OnMouseDownL(int, int, int);   // +0x40
-    virtual int CreateMaterialVariant(int, int, int);   // +0x44
-    virtual int OnMouseUpL(int, int, int);   // +0x48
-    virtual int CreateMaterialVariant_19(int, int, int);   // +0x4c
-    virtual int OnMouseMove(int, int, int);   // +0x50
-    virtual int Pick(int, int, int, int);   // +0x54
-    virtual int OnMouseExit_22();   // +0x58
-    virtual int slot23();   // +0x5c
-    virtual int slot24();   // +0x60
-    virtual int AmCapturing();   // +0x64
-    virtual int slot26(int);   // +0x68
-    virtual int EndInput();   // +0x6c
-    virtual int PlayResultSound(int);   // +0x70
-    virtual int FinalRelease();   // +0x74
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned bool undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned unsigned short word; typedef unsigned int uint32_t; typedef unsigned int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...); typedef long double float10;
+ typedef unsigned short wchar_t;
 #define halt_baddata() do{}while(0)
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
@@ -339,110 +301,6 @@ typedef unsigned int dword; typedef unsigned unsigned short word; typedef unsign
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4  FUN_004c8900(undefined4 param_1, undefined4 param_2, char param_3, undefined4 param_4);
-undefined4  FUN_004c8950(undefined4 param_1, undefined4 param_2, char param_3, undefined4 param_4);
-undefined4  FUN_004c8ce0(undefined4 param_1, undefined4 param_2, char param_3);
-undefined1  FUN_004c8e30(undefined4 param_1, undefined4 param_2, char param_3, undefined **param_4, undefined **param_5, undefined4 param_6);
-undefined4  FUN_004c8f20(undefined4 param_1, undefined4 param_2, int param_3, int param_4, int param_5);
-undefined4  FUN_004c8ff0(undefined4 param_1, undefined4 param_2, char param_3, int param_4);
-undefined4  FUN_004c90a0(undefined4 param_1, undefined4 param_2, char param_3, int param_4);
-undefined4  FUN_004c9120(undefined4 param_1, undefined4 param_2, char param_3, int param_4);
-undefined4  FUN_004c9200(undefined4 param_1, undefined4 param_2, char param_3, int param_4);
-undefined4  FUN_004c92a0(undefined4 param_1, undefined4 param_2, char param_3, int param_4);
-undefined1  FUN_004c9310(undefined4 param_1, undefined4 param_2, char param_3, int *param_4);
-undefined4 * __fastcall FUN_004c9430(undefined4 *param_1, int _edx, undefined4 *param_2);
-long  FUN_004c9520(undefined4 *param_1, undefined4 param_2, undefined4 param_3);
-uint  FUN_004c9e60(undefined4 param_1, undefined4 param_2, undefined4 param_3, int *param_4);
-uint  FUN_004c9ea0(undefined4 param_1, undefined4 param_2, undefined4 param_3, int *param_4);
-uint  FUN_004c9ee0(undefined4 param_1, undefined4 param_2, undefined4 param_3, int *param_4);
-uint  FUN_004c9f20(undefined4 param_1, undefined4 param_2, undefined4 param_3, int *param_4);
-uint  FUN_004c9f60(undefined4 param_1, undefined4 param_2, undefined4 param_3, int *param_4);
-uint  FUN_004c9fa0(undefined4 param_1, undefined4 param_2, undefined4 param_3, int *param_4);
-undefined4  FUN_004ca040(undefined4 param_1, undefined4 param_2, char param_3, undefined4 param_4);
-undefined1  FUN_004ca090(undefined4 param_1, undefined4 param_2, char param_3, undefined **param_4);
-undefined1  FUN_004ca1e0(int *param_1, int *param_2, int *param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6);
-undefined1  FUN_004ca2c0(int *param_1, int *param_2, char param_3, undefined **param_4);
-undefined1  FUN_004ca390(int *param_1, int *param_2, char param_3, undefined **param_4);
-undefined4 __fastcall FUN_004caae0(int param_1);
-uint __fastcall FUN_004cac50(int param_1);
-void __fastcall FUN_004cacc0(int param_1);
-undefined1  FUN_004cade0(undefined4 param_1, undefined4 param_2, char param_3, int *param_4, undefined4 param_5);
-undefined1  FUN_004caf80(undefined4 param_1, undefined4 param_2, char param_3, undefined4 param_4, int *param_5, undefined4 param_6);
-undefined1  FUN_004cb140(int *param_1, int *param_2, int *param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6);
-undefined1  FUN_004cb340(undefined4 param_1, int param_2, int *param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6);
-undefined1  FUN_004cb740(undefined4 param_1, undefined4 param_2, char param_3, int *param_4, undefined4 param_5);
-bool  FUN_004cb8b0(int param_1);
-uint __stdcall DoWinProcMessage_004CB900(int param_1, int _edx, int *param_2, int *param_3);
-/* WARNING: Removing unreachable block (ram,0x004cbb1e) */ /* WARNING: Removing unreachable block (ram,0x004cbb74) */ undefined4 __fastcall Shutdown_004CBA80(int param_1);
-uint FUN_00413fe0(...);
-uint FUN_004c3750(...);
-uint FUN_004c4160(...);
-uint FUN_004c4210(...);
-uint FUN_004c4260(...);
-uint FUN_004c4630(...);
-uint FUN_004c53a0(...);
-uint FUN_004c5490(...);
-uint FUN_004c6920(...);
-uint FUN_004c6bf0(...);
-uint FUN_004c6ca0(...);
-uint FUN_004c6d50(...);
-uint FUN_004c7690(...);
-uint FUN_004c76f0(...);
-uint FUN_004c7760(...);
-uint FUN_004c77d0(...);
-uint FUN_004c7840(...);
-uint FUN_004c78b0(...);
-uint FUN_004ca460(...);
-uint FUN_004caa60(...);
-uint FUN_004cac30(...);
-uint FUN_0053c940(...);
-uint FUN_00578390(...);
-uint FUN_005f4250(...);
-uint FUN_005f4480(...);
-uint FUN_005f4620(...);
-uint FUN_005fafd0(...);
-uint FUN_005fd390(...);
-uint FUN_005ff510(...);
-uint FUN_00603000(...);
-uint FUN_00603040(...);
-uint FUN_006035e0(...);
-uint FUN_006f1570(...);
-uint FUN_007c61a0(...);
-uint FUN_007d0410(...);
-uint FUN_007ddc30(...);
-uint FUN_0090cf54(...);
-uint FUN_0090f574(...);
-uint FUN_00912c79(...);
-uint FUN_009afe69(...);
-uint FUN_009eef04(...);
-uint FUN_00a7b120(...);
-extern undefined DAT_00a80bf0;
-extern undefined DAT_00a8281c;
-extern undefined DAT_00a90f0c;
-extern undefined DAT_00b207e4;
-extern undefined DAT_00b20d58;
-extern undefined DAT_00b2189c;
-extern undefined DAT_00b218e8;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43d08;
-extern undefined DAT_00b43d0c;
-extern undefined DAT_00b43d5c;
-extern undefined DAT_00b43d60;
-extern undefined DAT_00b43d64;
-extern undefined DAT_00b43d68;
-extern undefined DAT_00b43d6c;
-extern undefined DAT_00b43d70;
-extern undefined DAT_00b43d88;
-extern undefined DAT_00b43d8c;
-extern undefined DAT_00b43d94;
-extern undefined DAT_00b43d9c;
-extern undefined DAT_00b43da0;
-extern undefined DAT_00b43da4;
-extern undefined DAT_00b43da8;
-extern undefined DAT_00b43dd0;
-extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00a827d8;
 
 
 struct V0 { virtual int s0(); virtual int s1(); virtual int s2(); virtual int s3(); virtual int s4(); virtual int s5(); virtual int s6(); virtual int s7(); virtual int s8(); virtual int s9(); virtual int s10(); virtual int s11(); virtual int s12(); virtual int s13(); virtual int s14(); virtual int s15(); virtual int s16(); virtual int s17(); virtual int s18(); virtual int s19(); virtual int s20(); virtual int s21(); virtual int s22(); virtual int s23(); virtual int s24(); virtual int s25(); virtual int s26(); virtual int s27(); virtual int s28(); virtual int s29(); virtual int s30(); virtual int s31(); virtual int s32(); virtual int s33(); virtual int s34(); virtual int s35(); virtual int s36(); virtual int s37(); virtual int s38(); virtual int s39(); virtual int s40(); virtual int s41(); virtual int s42(); virtual int s43(); virtual int s44(); virtual int s45(); virtual int s46(); virtual int s47(); virtual int s48(); virtual int s49(); virtual int s50(); virtual int s51(); virtual int s52(); virtual int s53(); virtual int s54(); virtual int s55(); virtual int s56(); virtual int s57(); virtual int s58(); virtual int s59(); virtual int s60(); virtual int s61(); virtual int s62(); virtual int s63(); virtual int s64(); virtual int s65(); virtual int s66(); virtual int s67(); virtual int s68(); virtual int s69(); virtual int s70(); virtual int s71(); virtual int s72(); virtual int s73(); virtual int s74(); virtual int s75(); virtual int s76(); virtual int s77(); virtual int s78(); virtual int s79(); virtual int s80(); virtual int s81(); virtual int s82(); virtual int s83(); virtual int s84(); virtual int s85(); virtual int s86(); virtual int s87(); virtual int s88(); virtual int s89(); virtual int s90(); virtual int s91(); virtual int s92(); virtual int s93(); virtual int s94(); virtual int s95(); virtual int s96(); virtual int s97(); virtual int s98(); virtual int s99(); virtual int s100(); virtual int s101(); virtual int s102(); virtual int s103(); virtual int s104(); virtual int s105(); virtual int s106(); virtual int s107(); virtual int s108(); virtual int s109(); virtual int s110(); virtual int s111(); virtual int s112(); virtual int s113(); virtual int s114(); virtual int s115(); virtual int s116(); virtual int s117(); virtual int s118(); virtual int s119(); virtual int s120(); virtual int s121(); virtual int s122(); virtual int s123(); virtual int s124(); virtual int s125(); virtual int s126(); virtual int s127(); };

@@ -11,15 +11,10 @@ int Hash_LookupName(void *h, const char *name, unsigned short *out); // 8A203F
 int Chk_8a1986(void *);                  // 8A1986
 int Chk_8a1a4a(void *);                  // 8A1A4A
 int Chk_8a1b75(void *);                  // 8A1B75
-short Mis_8a1bd8(void *);                // 8A1BD8
 void Seek_89add0(void *stream, int pos);                 // 89ADD0
 void Read_89aa77(void *stream, void *buf, int n);        // 89AA77
 void Done_8a2c7d(void *);                                // 8A2C7D
 void Done_8a214f(void *);                                // 8A214F
-int F_89adfb(void *);                                    // 89ADFB
-int F_89a965(void *);                                    // 89A965
-int F_8a75e6(void *pool, int);                           // 8A75E6
-void *Alloc_89a670(void *pool, int size);                // 89A670
 #pragma code_seg(".text$008A7006")
 int Scale_Shift(char *s, int v)
 {

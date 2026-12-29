@@ -92,8 +92,6 @@ protected:
 };
 
 
-uint32_t RZHexToULong_00456BA0_00441360(const char *s);   // 0x0090FCEF
-
 bool RZStringFromEncoding_00441360(const cIGZString *src, int encoding, cIGZString *dst);   // 0x00911466
 class cILuaState_00441360
 {

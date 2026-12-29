@@ -3,8 +3,6 @@
 // a few reference-counted helper objects. Each is its own stand-in struct.
 #include "gzcom.h"
 
-void *__cdecl operator_delete_stub(void *p);
-
 // object with an int reference count at +4 and no virtual destructor
 struct cRef1
 {

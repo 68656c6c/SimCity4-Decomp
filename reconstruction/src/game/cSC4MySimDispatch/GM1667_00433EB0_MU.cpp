@@ -1,13 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4MySimDispatch_VT_00433EB0 {        // vtable 00a857a4, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_00433EB0(int, int);   // +0x0
-    virtual int slot1_00433EB0();   // +0x4
-    virtual int slot2_00433EB0();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-// ---- end generated types ----
 //@@block 00433EB0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -15,7 +5,6 @@ struct cSC4MySimDispatch_VT_00433EB0 {        // vtable 00a857a4, 6 slots (OpenS
 #define V4 V1 V1 V1 V1
 struct Ref_00433EB0 { V1 virtual void AddRef(); virtual void Release(); };
 struct ARef_00433EB0 { Ref_00433EB0* p; __forceinline ARef_00433EB0& operator=(Ref_00433EB0* o) { Ref_00433EB0* old = p; if (o != old) { if (o) o->AddRef(); p = o; if (old) old->Release(); } return *this; } };
-struct Listen_00433EB0;
 struct MsgS_00433EB0 { V4 V1 virtual void Add(void*, unsigned); };
 extern MsgS_00433EB0* DAT_00b43ccc_00433EB0;
 struct Fac_00433EB0 { V4 V1 V1 virtual void Create(Ref_00433EB0**); };

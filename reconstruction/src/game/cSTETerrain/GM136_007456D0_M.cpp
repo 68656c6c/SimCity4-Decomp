@@ -7,7 +7,6 @@ struct G136R_007456D0 {
     bool Open_005D9670();
     void Dtor_005D9D50();
 };
-struct G136E_007456D0 { char pad_u1[0x22]; unsigned short v; char q[0x24 - 0x24]; };
 struct G136C_007456D0 {
     char pad_u2[0x5c];
     unsigned cnt;

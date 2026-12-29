@@ -1,11 +1,9 @@
 // cSC4LandfillZone_006BCD70::PopulateZone: drops cells that are no longer landfill zone or hold a network, clears the others.
+#include "cRZRect.h"
+
 typedef unsigned int uint32_t;
 #define SLOT_006BCD70(n) virtual void vfn_0x##n();
 #define SLOT4_006BCD70(n) SLOT_006BCD70(n##0) SLOT_006BCD70(n##4) SLOT_006BCD70(n##8) SLOT_006BCD70(n##c)
-struct cRZRect
-{
-	int left, top, right, bottom;
-};
 // one bit for each cell
 class cRZCellMapBool_006BCD70
 {

@@ -1,4 +1,5 @@
-struct cRZRect { int left, top, right, bottom; };
+#include "cRZRect.h"
+
 struct cSTETerrainVertex_00746440
 {
 	float height;

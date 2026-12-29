@@ -14,7 +14,6 @@ struct ONode9B0_005329B0 { IOcc9B0_005329B0* occ; char pad_0xad[0x50]; ONode9B0_
 struct IGrid9B0_005329B0 { V4 V4 V4 V1 V1 virtual ONode9B0_005329B0* GetAt(u32_005329B0, u32_005329B0); };
 extern IGrid9B0_005329B0* g_grid9B0_005329B0;
 struct Cell9B0_005329B0 { unsigned char x, z, k; };
-struct DqIt9B0_005329B0 { Cell9B0_005329B0* cur; Cell9B0_005329B0* first; Cell9B0_005329B0* last; Cell9B0_005329B0** node; };
 struct Veh9B0_005329B0 {
   V16 V4 V4 V4 V1 V1
   virtual void A(u32_005329B0, int);

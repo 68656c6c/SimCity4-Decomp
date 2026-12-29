@@ -56,14 +56,6 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_006B1EA0<T> &, const ListAlloc_006B1EA0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_006B1EA0<T> &, const ListAlloc_006B1EA0<U> &) { return false; }
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-
 struct cStaticFloraData_006B1EA0;
 
 // interface 0xc83dd057 of the flora occupant

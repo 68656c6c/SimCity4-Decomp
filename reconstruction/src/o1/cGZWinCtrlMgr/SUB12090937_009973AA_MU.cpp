@@ -5,10 +5,8 @@
 // NM 00997A30 Shutdown: orig 293 B; releases four hash tables and the listener list
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 
-template <class T> struct W_prmw_009973AA { T v; W_prmw_009973AA() {} W_prmw_009973AA(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_009973AA &operator=(T x) { v = x; return *this; } };
 template <int N> struct Idx_009973AA {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009973AA<N>) = 0; };
 template <> struct Fill<0> {};
@@ -26,50 +24,9 @@ template <int O, class R_009973AA, class A, class B, class C> __forceinline R_00
 template <int O, class R_009973AA, class A, class B, class C, class D> __forceinline R_009973AA vcall_009973AA(void *o, A a, B b, C c, D d) { return ((VT4_009973AA<O, R_009973AA, A, B, C, D> *)o)->s(a, b, c, d); }
 template <int O, class R_009973AA, class A, class B, class C, class D, class E> __forceinline R_009973AA vcall_009973AA(void *o, A a, B b, C c, D d, E e) { return ((VT5_009973AA<O, R_009973AA, A, B, C, D, E> *)o)->s(a, b, c, d, e); }
 template <int O, class R_009973AA, class A, class B, class C, class D, class E, class F_009973AA> __forceinline R_009973AA vcall_009973AA(void *o, A a, B b, C c, D d, E e, F_009973AA f) { return ((VT6_009973AA<O, R_009973AA, A, B, C, D, E, F_009973AA> *)o)->s(a, b, c, d, e, f); }
-struct Rect_009973AA { int l, t, r, b; };
-void RZFree_009973AA(void *);   // 0x005E5620
-void *RZSTLAlloc_009973AA(unsigned int);   // 0x0090CF54
-void RZSTLFree_009973AA(void *);   // 0x0090CF63
-struct WS16_009973AA
-{
-	unsigned short *b, *e;
-	void resize(unsigned n, unsigned char c);   // 0x0090E7E6
-	WS16_009973AA(const WS16_009973AA &o);   // 0x00918EBA
-	~WS16_009973AA() { if (b) RZSTLFree_009973AA(b); }
-};
-struct ByteBuf_009973AA
-{
-	unsigned char *b, *e;
-	void ResizeNotInline(unsigned n);   // 0x00478AA0
-	void ResizeFill_009973AA(unsigned n, const unsigned char &c);   // 0x004610A0
-};
-struct Msg_009973AA { uint32_t id; void *p; W_prmw_009973AA<int> a; W_prmw_009973AA<int> b; };
-struct HashIterA_009973AA { void *node; void *tbl; short Increment_009973AA(); };   // 0x00969127
-struct HTable_009973AA
-{
-	void begin(HashIterA_009973AA *out);   // 0x0097C081
-	void Clear();   // 0x0097C1A2
-};
-struct cAutoRefI { void Assign(void *p); };   // 0x005447B0
 struct SvcG_009973AA { void *p; SvcG_009973AA(); ~SvcG_009973AA(); };   // 0x00449560 / 0x004495C0
 struct FinderPtr_009973AA { void *p; FinderPtr_009973AA(); ~FinderPtr_009973AA(); };   // 0x004EDFD0 / 0x004EDF00
-struct SvcH_009973AA { void *p; SvcH_009973AA(); ~SvcH_009973AA(); };   // 0x00610800 / 0x00610830
-struct RefTmp_009973AA { void *p; RefTmp_009973AA(void *q); };   // 0x004F20C0
-extern "C" void *__cdecl ImmGetContext_009973AA(void *hwnd);
-extern "C" int __stdcall ImmGetCompositionStringW_009973AA(void *himc, unsigned dw, void *buf, unsigned len);
-extern "C" int __fastcall ImmReleaseContext_009973AA(void *hwnd, void *himc);
-extern "C" int __stdcall DefWindowProcA_009973AA(void *hwnd, unsigned msg, unsigned wp, unsigned char lp);
 
-struct Ime_009973AA
-{
-	void f996453_009973AA(void *hwnd, unsigned msg, unsigned wp, unsigned lp);
-	bool CmpWS_009973AA(WS16_009973AA *a, WS16_009973AA *b);   // 0x0099623C
-	char Char_009973AA(void *hwnd, unsigned ch, int a, int b);   // 0x009962D9
-	long Cand_009973AA(void *hwnd, unsigned msg, unsigned wp, int lp);   // 0x009968A6
-	void Reset(void);   // 0x009952C1
-	void Cand2_009973AA(void);   // 0x00995D3D
-	long Init994A40_009973AA(void);   // 0x00994A40
-};
 struct ImeH_009973AA
 { char pad_0x0[0x20]; uint8_t f_0x20; 
 	bool f9969DD_009973AA(void *hwnd, unsigned msg, unsigned wp, int lp, bool *handled);

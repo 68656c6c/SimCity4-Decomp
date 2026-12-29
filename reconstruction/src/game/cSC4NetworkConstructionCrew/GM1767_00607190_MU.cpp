@@ -1,15 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4NetworkConstructionCrew_VT_00607190 {        // vtable 00aa74ac, 8 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-    virtual int Init(int, int, int, int, int, int);   // +0x10
-    virtual int Shutdown();   // +0x14
-    virtual int StaticInit_00607190();   // +0x18
-    virtual int StaticShutdown_00607190();   // +0x1c
-};
-// ---- end generated types ----
 //@@block 00607190
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

@@ -65,10 +65,7 @@ protected:
 
 
 class cIGZLanguageUtility;
-void Fn923D58();   // 0x00923D58
 class cRZString;
-void Helper91152F(const cIGZString *src, cRZString *dst, int n);   // 0x0091152F
-void Helper911466(cRZString *src, int n, cIGZString *dst);   // 0x00911466
 
 class cIGZSystemService : public cIGZUnknown
 {

@@ -8,10 +8,6 @@ void __cdecl G214_Exc_0067A250(void *ex, const char *msg);
 struct G214_S_00679080 { char *b, *e; };
 struct G214_E_00679080 { int vp; G214_S_00679080 s; };
 struct G214_V_00679080 { G214_E_00679080 *b, *e, *cap; };
-struct G214_VV_00679080 {
-    G214_V_00679080 *b, *e, *cap;
-    void Copy_0051FE90(G214_V_00679080 *dst, const G214_V_00679080 &src);
-};
 struct G214_M_00679080 {
     char pad_0xad[0x20]; G214_V_00679080 *pb; G214_V_00679080 *pe; G214_V_00679080 *pcap;
     void Add(const G214_V_00679080 *v);

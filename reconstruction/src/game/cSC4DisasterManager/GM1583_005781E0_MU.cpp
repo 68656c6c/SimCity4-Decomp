@@ -1,20 +1,4 @@
 //@@block 005781E0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4DisasterManager_VT_005781E0 {        // vtable 00a9e334, 12 slots (OpenSC4 ABI tables)
-    virtual int slot0_005781E0(int, int);   // +0x0
-    virtual int slot1_005781E0();   // +0x4
-    virtual int slot2_005781E0();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int slot5_005781E0();   // +0x14
-    virtual int slot6_005781E0();   // +0x18
-    virtual int slot7_005781E0();   // +0x1c
-    virtual int AddInstanceToList_005781E0(int);   // +0x20
-    virtual int RemoveInstanceFromList_005781E0(int);   // +0x24
-    virtual int GetActiveInstanceCount_005781E0();   // +0x28
-    virtual int GetInstances_005781E0();   // +0x2c
-};
-// ---- end generated types ----
 struct G334Sub_005781E0 { void Dtor_005650a0(); };
 struct G334Base_005781E0 { void Dtor_0090d990(); };
 struct G334B8_005781E0 { unsigned vp8; unsigned vpc; void Fn_00577a70(); };

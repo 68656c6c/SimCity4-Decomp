@@ -1,19 +1,3 @@
-struct G199P_004B8790_004B8790 {
-  virtual void v0_004B8790(); virtual void v1_004B8790(); virtual void v2_004B8790(); virtual void v3(); virtual void v4();
-  virtual void v5_004B8790(); virtual void v6_004B8790(); virtual void v7_004B8790(); virtual void v8_004B8790(); virtual void v9_004B8790();
-  virtual void v10_004B8790(); virtual void v11_004B8790(); virtual void v12_004B8790(); virtual void v13_004B8790(); virtual void v14_004B8790();
-  virtual void v15_004B8790(); virtual void v16_004B8790(); virtual void v17_004B8790(); virtual void v18_004B8790(); virtual void v19_004B8790();
-  virtual void v20_004B8790(); virtual void v21_004B8790();
-  virtual void *Op_004B8790(void *p, int f);
-};
-struct G199Q_004B8790_004B8790 {
-  virtual void v0_004B8790(); virtual void v1_004B8790(); virtual void v2_004B8790(); virtual void v3(); virtual void v4();
-  virtual void v5_004B8790(); virtual void v6_004B8790(); virtual void v7_004B8790(); virtual void v8_004B8790(); virtual void v9_004B8790();
-  virtual void v10_004B8790(); virtual void v11_004B8790(); virtual void v12_004B8790(); virtual void v13_004B8790(); virtual void v14_004B8790();
-  virtual void v15_004B8790(); virtual void v16_004B8790(); virtual void v17_004B8790(); virtual void v18_004B8790(); virtual void v19_004B8790();
-  virtual void v20_004B8790(); virtual void v21_004B8790();
-  virtual G199P_004B8790_004B8790 *Get();
-};
 struct G199E_004B8790_004B8790 {
   virtual void v0_004B8790(); virtual void v1_004B8790(); virtual void v2_004B8790(); virtual void v3(); virtual void v4();
   virtual void v5_004B8790(); virtual void v6_004B8790(); virtual void v7_004B8790(); virtual void v8_004B8790(); virtual void v9_004B8790();

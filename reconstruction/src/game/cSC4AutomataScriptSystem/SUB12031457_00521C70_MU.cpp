@@ -79,25 +79,7 @@ protected:
 #define V4 V1 V1 V1 V1
 extern "C" unsigned long __cdecl strtoul(const char*, char**, int);
 void __cdecl Free90_00521C70(void*);
-void* __cdecl New90_00521C70(unsigned);
-void __cdecl ThrowLen_00521C70(const char*);
-extern char gStrVt_00521C70;
 template <class T> struct W_prmw_00521C70 { T v; W_prmw_00521C70() {} W_prmw_00521C70(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00521C70 &operator=(T x) { v = x; return *this; } };
-struct Str_00521C70 {
-    void* vt; char* b; char* e; char* c; int x;
-    const char* c_str();
-    __forceinline void Dtor_00521C70() {
-        char* p = b;
-        vt = &gStrVt_00521C70;
-        if (p) Free90_00521C70(p);
-    }
-    __forceinline void Empty8_00521C70() {
-        b = 0; e = 0; c = 0;
-        char* p = (char*)New90_00521C70(8);
-        b = p; e = p; c = p + 8;
-        *p = 0;
-    }
-};
 struct Lua_00521C70 { V4 V4 V1 V1 V1 virtual void Pop(int); V4 V4 V4 virtual const char* ToString(int); };
 struct LuaRef_00521C70 {
     int f0; cRZString s; long idx; char done; char pad_0xad[3];

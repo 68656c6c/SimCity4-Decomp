@@ -6,9 +6,6 @@
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
 
-class cIGZWinMgr;
-class cIGZGraphicSystem;
-
 // cIGZWin and cGZWin: slots as in models/GZWinCore.h; only the ones used here are named
 class cIGZWin : public cIGZUnknown
 {
@@ -139,85 +136,6 @@ public:
 	virtual void vfn_0xb8_0066CE10();
 	virtual void vfn_0xbc_0066CE10();
 	virtual void SetText_0066CE10(const cIGZString &text, bool notify);   // 0xc0
-};
-// the text window (iid 0x212CDC1F)
-class cIGZWinText_0066CE10 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // 0x0c
-	virtual void SetCaption(const cIGZString &text);   // 0x10
-};
-// the axes of the line graph window (iid 0x02CF2351)
-class cIGZWinGraphAxes_0066CE10 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0066CE10();
-	virtual void vfn_0x10_0066CE10();
-	virtual void vfn_0x14_0066CE10();
-	virtual void vfn_0x18_0066CE10();
-	virtual void vfn_0x1c_0066CE10();
-	virtual void vfn_0x20_0066CE10();
-	virtual void vfn_0x24_0066CE10(uint32_t color);   // 0x24
-	virtual void vfn_0x28_0066CE10();
-	virtual void vfn_0x2c_0066CE10();
-	virtual void vfn_0x30_0066CE10();
-	virtual void vfn_0x34_0066CE10();
-	virtual void vfn_0x38_0066CE10();
-	virtual void SetMinimum_0066CE10(int axis, float value);   // 0x3c
-	virtual void SetMaximum_0066CE10(int axis, float value);   // 0x40
-	virtual void vfn_0x44_0066CE10();
-	virtual void vfn_0x48_0066CE10(uint32_t color);   // 0x48
-	virtual void SetAxisLabel_0066CE10(int axis, const cIGZString &label, int unused);   // 0x4c
-	virtual void vfn_0x50_0066CE10();
-	virtual void vfn_0x54_0066CE10(int axis, void *font, uint32_t color);   // 0x54
-	virtual void vfn_0x58_0066CE10(int axis, int value);   // 0x58
-	virtual void vfn_0x5c_0066CE10(int axis, int value);   // 0x5c
-	virtual void SetStep_0066CE10(int axis, float value);   // 0x60
-	virtual void vfn_0x64_0066CE10();
-	virtual void vfn_0x68_0066CE10(int axis, int value);   // 0x68
-	virtual void vfn_0x6c_0066CE10();
-	virtual void vfn_0x70_0066CE10();
-	virtual void vfn_0x74_0066CE10(int axis, void *font, uint32_t color);   // 0x74
-	virtual void vfn_0x78_0066CE10(int axis, int value);   // 0x78
-	virtual void vfn_0x7c_0066CE10(uint32_t color);   // 0x7c
-	virtual void vfn_0x80_0066CE10();
-	virtual void vfn_0x84_0066CE10();
-	virtual void vfn_0x88_0066CE10();
-	virtual void vfn_0x8c_0066CE10();
-	virtual void vfn_0x90_0066CE10();
-	virtual void vfn_0x94_0066CE10();
-	virtual void vfn_0x98_0066CE10();
-	virtual void vfn_0x9c_0066CE10(void *font, uint32_t flags);   // 0x9c
-};
-// the plotted points of the line graph window (iid 0x32CF2351)
-class cIGZWinGraphPlot_0066CE10 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0066CE10(void *font, uint32_t flags);   // 0x0c
-	virtual void vfn_0x10_0066CE10();
-	virtual void vfn_0x14_0066CE10(int value);   // 0x14
-	virtual void vfn_0x18_0066CE10(int value);   // 0x18
-	virtual void vfn_0x1c_0066CE10(int a, int b);   // 0x1c
-	virtual void vfn_0x20_0066CE10();
-	virtual void vfn_0x24_0066CE10(uint32_t color, int index);   // 0x24
-	virtual void vfn_0x28_0066CE10();
-	virtual void vfn_0x2c_0066CE10(int a, int b);   // 0x2c
-	virtual void vfn_0x30_0066CE10();
-	virtual void vfn_0x34_0066CE10();
-	virtual void vfn_0x38_0066CE10();
-	virtual void AddPoint_0066CE10(float x, float y, int a, int b);   // 0x3c
-	virtual void vfn_0x40_0066CE10();
-	virtual void vfn_0x44_0066CE10();
-	virtual void vfn_0x48_0066CE10();
-	virtual void vfn_0x4c_0066CE10();
-	virtual void vfn_0x50_0066CE10();
-	virtual void vfn_0x54_0066CE10();
-	virtual void vfn_0x58_0066CE10();
-	virtual void vfn_0x5c_0066CE10();
-	virtual void vfn_0x60_0066CE10();
-	virtual void vfn_0x64_0066CE10();
-	virtual void vfn_0x68_0066CE10();
-	virtual void vfn_0x6c_0066CE10(int value);   // 0x6c
 };
 // a property value; only the slots used here are named
 class cIGZVariant : public cIGZUnknown

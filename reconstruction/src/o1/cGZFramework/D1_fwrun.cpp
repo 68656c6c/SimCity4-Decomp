@@ -105,28 +105,6 @@ class cIGZIStream : public cIGZUnknown
 {
 };
 
-class cRZNullOStream : public cIGZOStream
-{
-public:
-	cRZNullOStream();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-private:
-	uint8_t data[0x10 - 4];
-};
-
-class cRZNullIStream : public cIGZIStream
-{
-public:
-	cRZNullIStream();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-private:
-	uint8_t data[0x14 - 4];
-};
-
 class cRZCriticalSection
 {
 public:
@@ -137,22 +115,6 @@ public:
 private:
 	void *platformData;
 };
-
-// Locks a critical section for its lifetime (constructor at 0x0048C9F0; see
-// RZMessage2Standard.cpp for why the vtable slot is a plain member).
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
-
-// SetEnvironmentVariable() wrapper (0x0090FF9C)
-bool RZSetEnvironmentVariable(const char *name, const char *value);
 
 enum FrameworkState
 {
@@ -386,16 +348,6 @@ public:
 	virtual bool LoadRegistry() = 0;
 };
 
-// (push_back and erase(first, last) are out-of-line STLport instantiations
-// in the original, 0x007EBD30 and 0x0040E490; called through non-inline
-// declarations with the same signatures)
-class tServicePointerVector : public std::vector<cIGZSystemService *>
-{
-public:
-	void PushBackNotInline(cIGZSystemService *const &service);
-	iterator EraseNotInline(iterator first, iterator last);
-};
-
 // (the copy assignment is the implicit one, out of line at 0x0087AEA8)
 class cIGZCmdLine : public cIGZUnknown
 {
@@ -424,10 +376,6 @@ public:
 	virtual void RealShutdown() = 0;
 	virtual void SetServiceRunning(bool running) = 0;
 };
-
-// puts the module's path into the command line as its first argument
-// (0x0091479D; name not known)
-void RZSetCommandLineModulePath(cIGZCmdLine &cmdLine, const cIGZString *modulePath);
 
 class cIGZUnknownEnumerator : public cIGZUnknown
 {

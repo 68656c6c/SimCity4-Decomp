@@ -9,13 +9,6 @@ typedef unsigned int u32_0058E3E0;
 #define V4(o,off,a,b,c,d) ((int(__fastcall*)(void*,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d))
 #define V5(o,off,a,b,c,d,e) ((int(__fastcall*)(void*,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e))
 #define V6(o,off,a,b,c,d,e,f) ((int(__fastcall*)(void*,int,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e),(int)(f))
-extern "C" { void* FUN_0090cf54_0058E3E0(u32_0058E3E0); void FUN_0090cf63_0058E3E0(void*); }
-extern int* DAT_00b43ccc_0058E3E0;
-extern int* DAT_00b43cf8_0058E3E0;
-extern u32_0058E3E0 DAT_00b22c5c_0058E3E0;
-int FUN_009133da_0058E3E0(u32_0058E3E0);
-int FUN_009134d6_0058E3E0();
-void FUN_0058d940_0058E3E0(int,int,int,float,u32_0058E3E0);
 
 extern float DAT_00b22c5c_f_0058E3E0;
 template <class T> struct W_prmw_0058E3E0 { T v; W_prmw_0058E3E0() {} W_prmw_0058E3E0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0058E3E0 &operator=(T x) { v = x; return *this; } };

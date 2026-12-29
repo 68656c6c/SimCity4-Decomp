@@ -6,8 +6,6 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct G68b_BitIt_00726890 { unsigned* p; int off; };
-struct G68b_BVec_00726890 { G68b_BitIt_00726890 s; G68b_BitIt_00726890 f; unsigned* eos; };
 struct G68b_Map_00726890 { V4 V4 V4 V1 V1 virtual float F38(int, int); };
 int FUN_007259b0_00726890(float);
 struct G68b_Sim_00726890 {

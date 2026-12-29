@@ -60,18 +60,9 @@ protected:
 #include <windows.h>
 #include <direct.h>
 bool RZIsPathSeparator_0091BD88(int c);   // 0x005F8FE0
-std::wstring ConvertToWide_0091BD88(const cIGZString &src);   // 0x0091AF61 (file-static, edi argument)
-void RZConvertToSystemEncoding_0091BD88(const cIGZString &src, cRZString *dest, int32_t length);   // 0x0091152F
-bool DirExistsD5_0091BD88(cRZString *path);   // 0x0091B6CA
 extern int gDepthD5_0091BD88;   // 0x00B62914
 extern const char *gRZAllEntriesPattern_0091BD88;   // 0x00B169A0
 typedef std::list<cRZString> tFileListD5_0091BD88;
-
-struct cFileFunctionsWD5_0091BD88
-{
-	FARPROC pMoveFileExW, pFindFirstFileW, pFindNextFileW, pCreateDirectoryW, pRemoveDirectoryW;
-};
-extern cFileFunctionsWD5_0091BD88 gRZFileFunctionsW_0091BD88;   // 0x00B62918
 
 typedef BOOL (WINAPI *CreateDirectoryWFnD5)(LPCWSTR, LPSECURITY_ATTRIBUTES);
 typedef BOOL (WINAPI *RemoveDirectoryWFnD5)(LPCWSTR);
@@ -79,12 +70,6 @@ typedef BOOL (WINAPI *RemoveDirectoryWFnD5)(LPCWSTR);
 struct cSinkD5_0091BD88
 {
 	void Add(const cRZString &s);   // 0x004580E0
-};
-
-class cFileD5_0091BD88
-{
-public:
-	static bool Remove(const cIGZString &path);   // 0x0091A1A6
 };
 
 class cDirItD5_0091BD88

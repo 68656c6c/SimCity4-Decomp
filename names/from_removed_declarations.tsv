@@ -1,0 +1,555 @@
+# Names and addresses read from declarations that were removed because nothing used them. Unproven: not evidence, and no tool reads this file.
+# class: chosen (by a person) or machine-made, judged by its form. named_now: a descriptive name the address already has (names/, matched source or symbols), "-" if none.
+address	name	kind	class	named_now	declaration	source
+00407A90	GetClassID407A90	function	machine-made	cSC4Advice::GetGZCLSID (matched source)	uint32_t GetClassID407A90_00460F40_00460F40(); // 0x00407A90	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:212
+00407FA0	Range_407FA0	function	machine-made	$_M_range_initialize (matched source)	void Range_407FA0(void *first, void *last); // 0x407FA0	reconstruction/src/game/_unsorted/GXM_0040D540.CPP:7
+00408750	~cSC4Advice	destructor	chosen	same: cSC4Advice::~cSC4Advice (matched source); still declared in another source	virtual ~cSC4Advice(); // 0x00408750	reconstruction/src/game/cSC4AdviceSubject/SC4AdviceSubject.cpp:346
+00408A50	Create408A50	function	machine-made	CreateAdvice (matched source)	cIGZUnknown *Create408A50_00460F40_00460F40(); // 0x00408A50	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:9
+00408AE0	StrConcatD6	function	chosen	$?HDV?$char_traits (symbols)	sStrTmpD6 *__cdecl StrConcatD6(sStrTmpD6 *out, const std::string *a, const std::string *b); // 0x00408AE0	reconstruction/src/o1/cGZDBSegmentDirectoryFiles/D6_dirfiles.cpp:557
+00408B90	sStrR1	constructor	chosen	G1329S::G1329S (matched source)	struct sStrR1_008FC0F6 { void *vt; std::string s; unsigned rc; sStrR1_008FC0F6(const std::string &x); }; // 0x408B90	reconstruction/src/o1/cGZWinHTML/SUB12220154_008FC0F6_MU.cpp:222
+0040ADD0	tStr	constructor	chosen	G46E::Ctor (matched source)	tStr(const char *s, uint32_t n, const bool &a); // 0x0040ADD0	reconstruction/src/o1/cGZDBSegmentPackedFile/D40_PackRec.cpp:356
+0040ADD0	tStrRaw	constructor	chosen	G46E::Ctor (matched source)	tStrRaw(const char *s, uint32_t n, const bool &a); // 0x0040ADD0	reconstruction/src/o1/cGZDBSegmentPackedFile/D40_PackRec.cpp:367
+0040AE00	cLBItemX	constructor	chosen	cRZString::cRZString (matched source)	struct cLBItemX : public cIGZUnk { cLBItemX(const cIGZString &s); char d[0x10]; }; // 0x0040AE00	reconstruction/src/o1/cGZWinHTML/HtmlWindow3.cpp:23
+0040CE00	GetClassID40CE00	function	machine-made	cSC4AdviceSubject::GetGZCLSID (matched source)	uint32_t GetClassID40CE00_00460F40_00460F40(); // 0x0040CE00	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:213
+0040D270	Create40D270	function	machine-made	CreateAdviceSubject (matched source)	cIGZUnknown *Create40D270_00460F40_00460F40(); // 0x0040D270	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:10
+0040D380	GetClassID40D380	function	machine-made	cSC4Advisor::GetGZCLSID (matched source)	uint32_t GetClassID40D380_00460F40_00460F40(); // 0x0040D380	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:214
+0040D4B0	GetClassID40D4B0	function	machine-made	GetAdvisorInterfaceID (matched source)	uint32_t GetClassID40D4B0_00460F40_00460F40(); // 0x0040D4B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:215
+0040D990	d26Less_40D990	function	machine-made	RcAdviceLess (matched source)	char __cdecl d26Less_40D990(d26Key **a, d26Key **b); // 0x40D990	reconstruction/src/game/_unsorted/PRM_0040E000_M.cpp:18
+0040DAB0	d26Erase_40DAB0	function	machine-made	d26A0040DAB0::Free (matched source)	void __cdecl d26Erase_40DAB0(d26KNode *n); // 0x40DAB0	reconstruction/src/game/_unsorted/PRM_0040E000_M.cpp:20
+0040DAF0	d26EraseNode_40DAF0	function	machine-made	RbRebalanceForErase (matched source)	char *__cdecl d26EraseNode_40DAF0_00418CE0(char *n, int *root, uint32_t *lo, uint32_t *hi); // 0x40DAF0	reconstruction/src/game/cSC4AdvisorSystem/GM1347_00418CE0_MU.cpp:9
+0040E050	d26Erase_40E050	function	machine-made	_M_erase (matched source)	void __cdecl d26Erase_40E050(d26KNode *n); // 0x40E050	reconstruction/src/game/_unsorted/PRM_0040E000_M.cpp:22
+0040F250	~cSC4Advisor	destructor	chosen	same: cSC4Advisor::~cSC4Advisor (matched source)	virtual ~cSC4Advisor_0040D330(); // 0x0040F250	reconstruction/src/game/cTablePropertyReader/GXM_0040D330.CPP:425
+004100D0	Create4100D0	function	machine-made	CreateAdvisor (matched source)	cIGZUnknown *Create4100D0_00460F40_00460F40(); // 0x004100D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:11
+00410DD0	Create410DD0	function	machine-made	CreateAdvisorBase (matched source)	cIGZUnknown *Create410DD0_00460F40_00460F40(); // 0x00410DD0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:12
+00411800	GetClassID411800	function	machine-made	cSC4AdvisorCityPlanning::GetGZCLSID (matched source)	uint32_t GetClassID411800_00460F40_00460F40(); // 0x00411800	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:216
+004121A0	Create4121A0	function	machine-made	CreateAdvisorCityPlanning (matched source)	cIGZUnknown *Create4121A0_00460F40_00460F40(); // 0x004121A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:13
+00413680	GetClassID413680	function	machine-made	cSC4AdvisorCitySituations::GetGZCLSID (matched source)	uint32_t GetClassID413680_00460F40_00460F40(); // 0x00413680	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:217
+004136B0	Create4136B0	function	machine-made	CreateAdvisorCitySituations (matched source)	cIGZUnknown *Create4136B0_00460F40_00460F40(); // 0x004136B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:14
+004138D0	GetClassID4138D0	function	machine-made	cSC4AdvisorFinance::GetGZCLSID (matched source)	uint32_t GetClassID4138D0_00460F40_00460F40(); // 0x004138D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:218
+00413980	Create413980	function	machine-made	CreateAdvisorFinance (matched source)	cIGZUnknown *Create413980_00460F40_00460F40(); // 0x00413980	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:15
+00413D30	GetClassID413D30	function	machine-made	cSC4AdvisorHQ::GetGZCLSID (matched source)	uint32_t GetClassID413D30_00460F40_00460F40(); // 0x00413D30	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:219
+00413D40	Create413D40	function	machine-made	-	cIGZUnknown *Create413D40_00460F40_00460F40(); // 0x00413D40	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:16
+00414250	Destroy	function	chosen	cRZString::~cRZString (matched source)	void Destroy(); // 0x00414250	reconstruction/src/o1/std/GZWinPieData_l.cpp:63
+00414250	~cBrowserString	destructor	chosen	same: cBrowserString::~cBrowserString (symbols)	~cBrowserString_008F94F9(); // 0x00414250	reconstruction/src/o1/cRZCookieManager/SUB12270351_008F94F9_MU.cpp:119
+00415B80	GetClassID415B80	function	machine-made	cSC4AdvisorSafety::GetGZCLSID (matched source)	uint32_t GetClassID415B80_00460F40_00460F40(); // 0x00415B80	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:220
+00415B90	Create415B90	function	machine-made	CreateAdvisorSafety (matched source)	cIGZUnknown *Create415B90_00460F40_00460F40(); // 0x00415B90	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:17
+004177F0	d26Rel_4177F0	function	machine-made	G120::~G120 (matched source)	void __cdecl d26Rel_4177F0_004176E0(); // 0x4177F0	reconstruction/src/game/_unsorted/GM1711_004176E0_MU.cpp:12
+004178F0	d26Parse_4178F0	function	machine-made	C417::Init (matched source)	void __cdecl d26Parse_4178F0_004176E0(const char *s, int n); // 0x4178F0	reconstruction/src/game/_unsorted/GM1711_004176E0_MU.cpp:13
+00417A70	d26Parse_417A70	function	machine-made	cTEStr::push_back (symbols)	void __cdecl d26Parse_417A70_004176E0(void *p); // 0x417A70	reconstruction/src/game/_unsorted/GM1711_004176E0_MU.cpp:14
+00418630	GetClassID418630	function	machine-made	cSC4AdvisorSystem::GetGZCLSID (symbols)	uint32_t GetClassID418630_00460F40_00460F40(); // 0x00418630	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:221
+00418B10	d26Free_418B10	function	machine-made	d26A00418B10::Free (matched source)	void __stdcall d26Free_418B10(d26Nd *n); // 0x418B10	reconstruction/src/game/std/GM1351_004196C0_M.cpp:14
+00418E00	d26Clone_418E00	function	machine-made	G176_T::Copy (matched source)	d26Nd *__cdecl d26Clone_418E00(d26Nd *src, d26Nd *parent); // 0x418E00	reconstruction/src/game/std/GM1351_004196C0_M.cpp:13
+00419230	d26Ins_419230	function	machine-made	T::insert_unique (matched source)	void __cdecl d26Ins_419230(d26MNode **out, d26MNode *pos, int *v); // 0x419230	reconstruction/src/game/std/GM1351_004196C0_M.cpp:16
+0041A990	d26Ctor_41A990	function	machine-made	cSC4AdvisorSystem::cSC4AdvisorSystem (matched source)	void *__cdecl d26Ctor_41A990(void *p); // 0x41A990	reconstruction/src/game/_unsorted/GXM_0041D480.CPP:13
+0041B220	Create41B220	function	machine-made	d26Make (matched source)	cIGZUnknown *Create41B220_00460F40_00460F40(); // 0x0041B220	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:18
+0041B7F0	GetClassID41B7F0	function	machine-made	cSC4AdvisorTraffic::GetGZCLSID (matched source)	uint32_t GetClassID41B7F0_00460F40_00460F40(); // 0x0041B7F0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:222
+0041B890	d26Free_41B890	function	machine-made	_M_erase (matched source)	void __cdecl d26Free_41B890(d26Nd *n); // 0x41B890	reconstruction/src/game/std/GM1351_004196C0_M.cpp:18
+0041C170	Create41C170	function	machine-made	CreateAdvisorTraffic (matched source)	cIGZUnknown *Create41C170_00460F40_00460F40(); // 0x0041C170	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:19
+00420D30	GetClassID420D30	function	machine-made	cSC4AdvisorUtility::GetGZCLSID (matched source)	uint32_t GetClassID420D30_00460F40_00460F40(); // 0x00420D30	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:223
+00420D40	GetClassID420D40	function	machine-made	cSC4AdviceNeghborDeal::GetGZCLSID (matched source)	uint32_t GetClassID420D40_00460F40_00460F40(); // 0x00420D40	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:224
+00420DD0	Create420DD0	function	machine-made	CreateAdvisorUtility (matched source)	cIGZUnknown *Create420DD0_00460F40_00460F40(); // 0x00420DD0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:20
+00420E60	Create420E60	function	machine-made	CreateAdviceNeghborDeal (matched source)	cIGZUnknown *Create420E60_00460F40_00460F40(); // 0x00420E60	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:21
+00423000	GetClassID423000	function	machine-made	cSC4CitySituationAdvice::GetGZCLSID (matched source)	uint32_t GetClassID423000_00460F40_00460F40(); // 0x00423000	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:225
+00423DD0	Create423DD0	function	machine-made	CreateCitySituationAdvice (matched source)	cIGZUnknown *Create423DD0_00460F40_00460F40(); // 0x00423DD0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:22
+00424AE0	GetClassID424AE0	function	machine-made	-	uint32_t GetClassID424AE0_00460F40_00460F40(); // 0x00424AE0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:226
+00424AF0	GetClassID424AF0	function	machine-made	-	uint32_t GetClassID424AF0_00460F40_00460F40(); // 0x00424AF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:227
+004250C0	Create4250C0	function	machine-made	-	cIGZUnknown *Create4250C0_00460F40_00460F40(); // 0x004250C0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:23
+0042A9F0	Create42A9F0	function	machine-made	CreateMySim (matched source)	cIGZUnknown *Create42A9F0_00460F40_00460F40(); // 0x0042A9F0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:24
+0042E300	GetClassID42E300	function	machine-made	AgentSim_GetGZCLSID (matched source)	uint32_t GetClassID42E300_00460F40_00460F40(); // 0x0042E300	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:228
+0042F6B0	Create42F6B0	function	machine-made	CreateAgentSim (matched source)	cIGZUnknown *Create42F6B0_00460F40_00460F40(); // 0x0042F6B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:25
+0042F6D0	GetClassID42F6D0	function	machine-made	BalloonAdvice_GetGZCLSID (matched source)	uint32_t GetClassID42F6D0_00460F40_00460F40(); // 0x0042F6D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:229
+0042FA70	d26Ctor_42FA70	function	machine-made	g1344_C_42F::g1344_C_42F (matched source)	void *__cdecl d26Ctor_42FA70(void *p); // 0x42FA70	reconstruction/src/game/_unsorted/GM1228_0042E3B0_M.cpp:16
+0042FB10	Create42FB10	function	machine-made	d26Make (matched source)	cIGZUnknown *Create42FB10_00460F40_00460F40(); // 0x0042FB10	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:26
+0042FB40	d26Elem_42FB40	function	machine-made	G47C::Ctor_43b100 (symbols)	void __cdecl d26Elem_42FB40(void *p); // 0x42FB40	reconstruction/src/game/_unsorted/GM1228_0042E3B0_M.cpp:17
+00430310	~cSvcPtr91	destructor	chosen	same: cSvcPtr91::~cSvcPtr91 (symbols); still declared in another source	~cSvcPtr91(); // 0x00430310	reconstruction/src/o1/cRZRadio/F197_setup.cpp:333
+00430A90	d26Grow_430A90	function	machine-made	G176_V::Ovf (matched source)	void __cdecl d26Grow_430A90(d26Rf **pos, d26Rf **a, d26Rf **b, int n, int c); // 0x430A90	reconstruction/src/game/std/GM1351_004196C0_M.cpp:17
+00433D40	GetClassID433D40	function	machine-made	cUnk00433D40::GetID (matched source)	uint32_t GetClassID433D40_00460F40_00460F40(); // 0x00433D40	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:230
+00434620	Create434620	function	machine-made	d26Make (matched source)	cIGZUnknown *Create434620_00460F40_00460F40(); // 0x00434620	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:27
+0043AB70	StrEq13	function	chosen	RZStringEqual (symbols)	bool __cdecl StrEq13_0097B813(const std::string *a, const std::string *b); // 0x0043AB70	reconstruction/src/o1/cGZDBSegmentDirectoryFiles/SUB12151742_0097B813_MU.cpp:652
+0043AF20	~tFileList	destructor	chosen	same: tFileList::~tFileList (symbols); still declared in another source	~tFileList(); // 0x0043AF20	reconstruction/src/o1/NetworkFileCache/D45_LoadIndex.cpp:168
+0043D220	GetClassID43D220	function	machine-made	MSS_GetGZCLSID (matched source)	uint32_t GetClassID43D220_00460F40_00460F40(); // 0x0043D220	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:231
+0043DFA0	Create43DFA0	function	machine-made	CreateMyStreetSim (matched source)	cIGZUnknown *Create43DFA0_00460F40_00460F40(); // 0x0043DFA0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:28
+0043EB90	GetClassID43EB90	function	machine-made	d26C (matched source)	uint32_t GetClassID43EB90_00460F40_00460F40(); // 0x0043EB90	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:232
+0043EBD0	Create43EBD0	function	machine-made	-	cIGZUnknown *Create43EBD0_00460F40_00460F40(); // 0x0043EBD0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:29
+0043F640	GetClassID43F640	function	machine-made	d26C (matched source)	uint32_t GetClassID43F640_00460F40_00460F40(); // 0x0043F640	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:233
+0043F760	Create43F760	function	machine-made	d26Make (matched source)	cIGZUnknown *Create43F760_00460F40_00460F40(); // 0x0043F760	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:30
+004427F0	Find	function	chosen	Str_4427F0::find (matched source)	uint32_t Find(const char *s, uint32_t pos, uint32_t n) const; // 0x004427F0	reconstruction/src/o1/cGZDBSegmentPackedFile/D40_PackRec.cpp:359
+00445A30	GetClassID445A30	function	machine-made	cSC424HourClock::GetGZCLSID (matched source)	uint32_t GetClassID445A30_00460F40_00460F40(); // 0x00445A30	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:234
+00445C80	Create445C80	function	machine-made	GZCOM_CreatecSC424HourClock (matched source)	cIGZUnknown *Create445C80_00460F40_00460F40(); // 0x00445C80	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:31
+004483E0	GetClassID4483E0	function	machine-made	d26C (matched source)	uint32_t GetClassID4483E0_00460F40_00460F40(); // 0x004483E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:235
+00448FF0	Create448FF0	function	machine-made	d26Make (matched source)	cIGZUnknown *Create448FF0_00460F40_00460F40(); // 0x00448FF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:32
+004495C0	~cResPtr	destructor	chosen	same: cResPtr::~cResPtr (symbols); still declared in another source	~cResPtr(); // 0x004495C0	reconstruction/src/o1/cGZSndMgr/SndMessageService.cpp:137
+004495C0	~cResPtrU	destructor	chosen	same: cResPtrU::~cResPtrU (symbols); still declared in another source	~cResPtrU(); // 0x004495C0	reconstruction/src/o1/cGZSndSegmentDataSourceUTalk/F186_utmread.cpp:74
+0044A490	d17Fn4a490	function	machine-made	G141::Set (matched source)	void __fastcall d17Fn4a490_00883950(void *, int); // 0x44A490	reconstruction/src/game/nSGLDX7/SUB12211835_00883950_MU.cpp:81
+004587C0	GetClassID4587C0	function	machine-made	d26C (matched source)	uint32_t GetClassID4587C0_00460F40_00460F40(); // 0x004587C0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:236
+00458F40	Create458F40	function	machine-made	G74K_Create (matched source)	cIGZUnknown *Create458F40_00460F40_00460F40(); // 0x00458F40	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:33
+0045A360	GetClassID45A360	function	machine-made	cSC4City::GetGZCLSID (in use)	uint32_t GetClassID45A360_00460F40_00460F40(); // 0x0045A360	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:237
+0045A560	Create45A560	function	machine-made	d26Make (matched source)	cIGZUnknown *Create45A560_00460F40_00460F40(); // 0x0045A560	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:34
+0045D300	GetClassID45D300	function	machine-made	d26C (matched source)	uint32_t GetClassID45D300_00460F40_00460F40(); // 0x0045D300	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:238
+0045D420	Create45D420	function	machine-made	-	cIGZUnknown *Create45D420_00460F40_00460F40(); // 0x0045D420	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:35
+0045F730	Create45F730	function	machine-made	FUN (matched source)	cIGZUnknown *Create45F730_00460F40_00460F40(); // 0x0045F730	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:36
+0045F780	Create45F780	function	machine-made	FUN (matched source)	cIGZUnknown *Create45F780_00460F40_00460F40(); // 0x0045F780	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:37
+0045F7D0	Create45F7D0	function	machine-made	FUN (matched source)	cIGZUnknown *Create45F7D0_00460F40_00460F40(); // 0x0045F7D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:38
+0045F820	Create45F820	function	machine-made	FUN (matched source)	cIGZUnknown *Create45F820_00460F40_00460F40(); // 0x0045F820	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:39
+0045F870	Create45F870	function	machine-made	FUN (matched source)	cIGZUnknown *Create45F870_00460F40_00460F40(); // 0x0045F870	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:40
+0045F8C0	Create45F8C0	function	machine-made	FUN (matched source)	cIGZUnknown *Create45F8C0_00460F40_00460F40(); // 0x0045F8C0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:41
+0045F910	Create45F910	function	machine-made	FUN (matched source)	cIGZUnknown *Create45F910_00460F40_00460F40(); // 0x0045F910	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:42
+0045F960	Create45F960	function	machine-made	FUN (matched source)	cIGZUnknown *Create45F960_00460F40_00460F40(); // 0x0045F960	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:43
+0045FFF0	Create45FFF0	function	machine-made	FUN (matched source)	cIGZUnknown *Create45FFF0_00460F40_00460F40(); // 0x0045FFF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:44
+00460040	Create460040	function	machine-made	FUN (matched source)	cIGZUnknown *Create460040_00460F40_00460F40(); // 0x00460040	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:45
+00466400	GetDirector466400	function	machine-made	GetCOMDirectorE8C5B006 (matched source)	cRZCOMDllDirector *GetDirector466400_00460F40_00460F40(); // 0x00466400	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:204
+00466440	GetDirector466440	function	machine-made	GetCOMDirector64B2A903 (matched source)	cRZCOMDllDirector *GetDirector466440_00460F40_00460F40(); // 0x00466440	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:205
+00466480	GetClassID466480	function	machine-made	d26C (matched source)	uint32_t GetClassID466480_00460F40_00460F40(); // 0x00466480	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:239
+00466490	GetClassID466490	function	machine-made	d26C (matched source)	uint32_t GetClassID466490_00460F40_00460F40(); // 0x00466490	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:240
+004666F0	GetClassID4666F0	function	machine-made	d26C (matched source)	uint32_t GetClassID4666F0_00460F40_00460F40(); // 0x004666F0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:241
+00466E40	Create466E40	function	machine-made	FUN (matched source)	cIGZUnknown *Create466E40_00460F40_00460F40(); // 0x00466E40	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:46
+004695A0	GetClassID4695A0	function	machine-made	d26C (matched source)	uint32_t GetClassID4695A0_00460F40_00460F40(); // 0x004695A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:242
+0046A7B0	Create46A7B0	function	machine-made	d26Make (matched source)	cIGZUnknown *Create46A7B0_00460F40_00460F40(); // 0x0046A7B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:47
+0046FDC0	GetClassID46FDC0	function	machine-made	d26C (matched source)	uint32_t GetClassID46FDC0_00460F40_00460F40(); // 0x0046FDC0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:243
+004715E0	Create4715E0	function	machine-made	d26Make (matched source)	cIGZUnknown *Create4715E0_00460F40_00460F40(); // 0x004715E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:48
+00472900	GetClassID472900	function	machine-made	d26C (matched source)	uint32_t GetClassID472900_00460F40_00460F40(); // 0x00472900	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:244
+00472C30	Create472C30	function	machine-made	-	cIGZUnknown *Create472C30_00460F40_00460F40(); // 0x00472C30	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:49
+00473180	~sInfo191	destructor	chosen	GeneralMessageTargetInfo::~GeneralMessageTargetInfo (symbols)	~sInfo191(); // 0x00473180	reconstruction/src/o1/cRZTextOStream/D36_Peek.cpp:73
+00475650	GetClassID475650	function	machine-made	d26C (matched source)	uint32_t GetClassID475650_00460F40_00460F40(); // 0x00475650	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:245
+00476BB0	Create476BB0	function	machine-made	d26Make (matched source)	cIGZUnknown *Create476BB0_00460F40_00460F40(); // 0x00476BB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:50
+00477100	GetClassID477100	function	machine-made	d26C (matched source)	uint32_t GetClassID477100_00460F40_00460F40(); // 0x00477100	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:246
+004776B0	Create4776B0	function	machine-made	G74K_Create (matched source)	cIGZUnknown *Create4776B0_00460F40_00460F40(); // 0x004776B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:51
+004863F0	DestroyStrs	function	chosen	erase (matched source)	void __stdcall DestroyStrs(cRZString *first, cRZString *last); // 0x004863F0	reconstruction/src/o1/cDataBar/F140_data.cpp:87
+00489650	GetClassID489650	function	machine-made	d26C (matched source)	uint32_t GetClassID489650_00460F40_00460F40(); // 0x00489650	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:247
+0048A520	Create48A520	function	machine-made	d26Make (matched source)	cIGZUnknown *Create48A520_00460F40_00460F40(); // 0x0048A520	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:52
+0048C9F0	cCSH	constructor	chosen	cRZCriticalSectionHolder::cRZCriticalSectionHolder (symbols)	struct cCSH_008FC0F6 { void *vt; void *cs; cCSH_008FC0F6(void *cs); ~cCSH_008FC0F6() { vcall_008FC0F6<8, void>(cs); } }; // 0x48C9F0	reconstruction/src/o1/cGZWinHTML/SUB12220154_008FC0F6_MU.cpp:241
+0048EA60	GetClassID48EA60	function	machine-made	d26C (matched source)	uint32_t GetClassID48EA60_00460F40_00460F40(); // 0x0048EA60	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:248
+004929B0	Create4929B0	function	machine-made	d26Make (matched source)	cIGZUnknown *Create4929B0_00460F40_00460F40(); // 0x004929B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:53
+004A05B0	GetClassID4A05B0	function	machine-made	d26C (matched source)	uint32_t GetClassID4A05B0_00460F40_00460F40(); // 0x004A05B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:249
+004A18A0	Create4A18A0	function	machine-made	d26Make (matched source)	cIGZUnknown *Create4A18A0_00460F40_00460F40(); // 0x004A18A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:54
+004A1D20	GetClassID4A1D20	function	machine-made	d26C (matched source)	uint32_t GetClassID4A1D20_00460F40_00460F40(); // 0x004A1D20	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:250
+004A28E0	Create4A28E0	function	machine-made	FUN (matched source)	cIGZUnknown *Create4A28E0_00460F40_00460F40(); // 0x004A28E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:55
+004ABA60	GetClassID4ABA60	function	machine-made	d26C (matched source)	uint32_t GetClassID4ABA60_00460F40_00460F40(); // 0x004ABA60	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:251
+004AD9A0	Create4AD9A0	function	machine-made	d26Make (matched source)	cIGZUnknown *Create4AD9A0_00460F40_00460F40(); // 0x004AD9A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:56
+004B3AB0	GetClassID4B3AB0	function	machine-made	d26C (matched source)	uint32_t GetClassID4B3AB0_00460F40_00460F40(); // 0x004B3AB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:252
+004B42E0	Create4B42E0	function	machine-made	d26Make (matched source)	cIGZUnknown *Create4B42E0_00460F40_00460F40(); // 0x004B42E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:57
+004C4F40	ShowOccupantSelected	function	chosen	PlayOccupantQuerySound (chosen)	void ShowOccupantSelected_004CF2B0(cISC4Occupant_004CF2B0 *occupant); // 0x004C4F40	reconstruction/src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp:407
+004CC6E0	ShowNetworkQuery	function	chosen	DoNeighborConnectionQueryDialog (in use)	void ShowNetworkQuery_004CF2B0(cISC4Occupant_004CF2B0 *occupant); // 0x004CC6E0	reconstruction/src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp:408
+004CCCB0	ShowZoneQuery	function	chosen	DoZoneBasedQueryDialog (in use)	void ShowZoneQuery_004CF2B0(uint32_t zone, int x, int z); // 0x004CCCB0	reconstruction/src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp:410
+004CCF60	DescribeOccupant	function	chosen	DescribeBuilding (chosen)	void DescribeOccupant_004CF2B0(cISC4Occupant_004CF2B0 *occupant, cRZString &description); // 0x004CCF60	reconstruction/src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp:412
+004D12A0	DumpCellInfo	function	chosen	-	void DumpCellInfo_004CF2B0(int x, int z); // 0x004D12A0	reconstruction/src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp:411
+004D3C30	ShowBuildingQuery	function	chosen	DoQueryDialog (matched source)	void ShowBuildingQuery_004CF2B0(cISC4Occupant_004CF2B0 *occupant); // 0x004D3C30	reconstruction/src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp:409
+004D7E50	tStr	constructor	chosen	S1735_7E50::S1735_7E50 (matched source)	tStr(uint32_t n, char c, const bool &a); // 0x004D7E50	reconstruction/src/o1/cGZDBSegmentPackedFile/D40_PackRec.cpp:355
+004D7ED0	TmpStr	constructor	chosen	FUN (matched source)	TmpStr(char c, unsigned n); // 0x004D7ED0	reconstruction/src/o1/cGZWinScrollbar/D82_ScrollX_PaintImageSB.cpp:53
+004DC1A0	GetClassID4DC1A0	function	machine-made	d26C (matched source)	uint32_t GetClassID4DC1A0_00460F40_00460F40(); // 0x004DC1A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:253
+004DD3E0	Create4DD3E0	function	machine-made	d26Make (matched source)	cIGZUnknown *Create4DD3E0_00460F40_00460F40(); // 0x004DD3E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:58
+004EDF00	~cFinderPtr	destructor	chosen	same: cFinderPtr::~cFinderPtr (symbols); still declared in another source	~cFinderPtr(); // 0x004EDF00	reconstruction/src/o1/cRZRadio/F197_setup.cpp:350
+004F20C0	RefTmp	constructor	chosen	cRZAutoRefCount<>::cRZAutoRefCount (symbols)	struct RefTmp { void *p; RefTmp(void *q); }; // 0x004F20C0	reconstruction/src/o1/_unsorted/D38_Ime.cpp:58
+004F20C0	cF99Ref	constructor	chosen	cRZAutoRefCount<>::cRZAutoRefCount (symbols)	cF99Ref(T *q); // 0x004F20C0	reconstruction/src/o1/cF99LogIfX/Snd93f_log4.cpp:128
+00514C30	GetDirector514C30	function	machine-made	GetCOMDirectorA9791441 (matched source)	cRZCOMDllDirector *GetDirector514C30_00460F40_00460F40(); // 0x00514C30	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:206
+0053CF90	GetClassID53CF90	function	machine-made	d26C (matched source)	uint32_t GetClassID53CF90_00460F40_00460F40(); // 0x0053CF90	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:254
+0053D130	Create53D130	function	machine-made	-	cIGZUnknown *Create53D130_00460F40_00460F40(); // 0x0053D130	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:59
+00575600	GetClassID575600	function	machine-made	d26C (matched source)	uint32_t GetClassID575600_00460F40_00460F40(); // 0x00575600	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:255
+00575620	GetClassID575620	function	machine-made	d26C (matched source)	uint32_t GetClassID575620_00460F40_00460F40(); // 0x00575620	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:256
+00575670	Create575670	function	machine-made	-	cIGZUnknown *Create575670_00460F40_00460F40(); // 0x00575670	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:60
+005763F0	Create5763F0	function	machine-made	-	cIGZUnknown *Create5763F0_00460F40_00460F40(); // 0x005763F0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:61
+00576E00	GetClassID576E00	function	machine-made	d26C (matched source)	uint32_t GetClassID576E00_00460F40_00460F40(); // 0x00576E00	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:257
+00577200	Create577200	function	machine-made	FUN (matched source)	cIGZUnknown *Create577200_00460F40_00460F40(); // 0x00577200	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:62
+005773A0	GetClassID5773A0	function	machine-made	d26C (matched source)	uint32_t GetClassID5773A0_00460F40_00460F40(); // 0x005773A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:258
+00578390	sStrB7	constructor	chosen	cRZString::cRZString (symbols)	struct sStrB7 { void *vt; std::string s; unsigned rc; sStrB7(); }; // 0x578390	reconstruction/src/o1/cGZWWWSystem/D4_reply.cpp:198
+00578B70	Create578B70	function	machine-made	-	cIGZUnknown *Create578B70_00460F40_00460F40(); // 0x00578B70	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:63
+005790B0	GetClassID5790B0	function	machine-made	d26C (matched source)	uint32_t GetClassID5790B0_00460F40_00460F40(); // 0x005790B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:259
+00579180	GetClassID579180	function	machine-made	d26C (matched source)	uint32_t GetClassID579180_00460F40_00460F40(); // 0x00579180	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:260
+00579AE0	Create579AE0	function	machine-made	CreateFireDisasterManager (matched source)	cIGZUnknown *Create579AE0_00460F40_00460F40(); // 0x00579AE0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:64
+0057BB60	Create57BB60	function	machine-made	-	cIGZUnknown *Create57BB60_00460F40_00460F40(); // 0x0057BB60	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:65
+0057C010	GetClassID57C010	function	machine-made	d26C (matched source)	uint32_t GetClassID57C010_00460F40_00460F40(); // 0x0057C010	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:261
+0057C030	GetClassID57C030	function	machine-made	d26C (matched source)	uint32_t GetClassID57C030_00460F40_00460F40(); // 0x0057C030	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:262
+0057C0E0	Create57C0E0	function	machine-made	-	cIGZUnknown *Create57C0E0_00460F40_00460F40(); // 0x0057C0E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:66
+0057D000	Create57D000	function	machine-made	-	cIGZUnknown *Create57D000_00460F40_00460F40(); // 0x0057D000	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:67
+0057D1D0	GetClassID57D1D0	function	machine-made	d26C (matched source)	uint32_t GetClassID57D1D0_00460F40_00460F40(); // 0x0057D1D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:263
+0057D1F0	GetClassID57D1F0	function	machine-made	d26C (matched source)	uint32_t GetClassID57D1F0_00460F40_00460F40(); // 0x0057D1F0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:264
+0057DAA0	Create57DAA0	function	machine-made	-	cIGZUnknown *Create57DAA0_00460F40_00460F40(); // 0x0057DAA0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:68
+0057DFA0	Create57DFA0	function	machine-made	-	cIGZUnknown *Create57DFA0_00460F40_00460F40(); // 0x0057DFA0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:69
+0057EA90	GetClassID57EA90	function	machine-made	d26C (matched source)	uint32_t GetClassID57EA90_00460F40_00460F40(); // 0x0057EA90	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:265
+0057EDF0	Create57EDF0	function	machine-made	-	cIGZUnknown *Create57EDF0_00460F40_00460F40(); // 0x0057EDF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:70
+0057F2F0	GetClassID57F2F0	function	machine-made	d26C (matched source)	uint32_t GetClassID57F2F0_00460F40_00460F40(); // 0x0057F2F0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:266
+0057F350	GetClassID57F350	function	machine-made	d26C (matched source)	uint32_t GetClassID57F350_00460F40_00460F40(); // 0x0057F350	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:267
+0057FE00	Create57FE00	function	machine-made	-	cIGZUnknown *Create57FE00_00460F40_00460F40(); // 0x0057FE00	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:71
+0057FF00	Create57FF00	function	machine-made	d26Make (matched source)	cIGZUnknown *Create57FF00_00460F40_00460F40(); // 0x0057FF00	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:72
+0058D830	GetClassID58D830	function	machine-made	FUN (matched source)	uint32_t GetClassID58D830_00460F40_00460F40(); // 0x0058D830	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:268
+005919B0	Create5919B0	function	machine-made	-	cIGZUnknown *Create5919B0_00460F40_00460F40(); // 0x005919B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:73
+00595840	GetClassID595840	function	machine-made	FUN (matched source)	uint32_t GetClassID595840_00460F40_00460F40(); // 0x00595840	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:269
+0059F860	Create59F860	function	machine-made	FUN (matched source)	cIGZUnknown *Create59F860_00460F40_00460F40(); // 0x0059F860	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:74
+005A3B30	GetClassID5A3B30	function	machine-made	FUN (matched source)	uint32_t GetClassID5A3B30_00460F40_00460F40(); // 0x005A3B30	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:270
+005A3BD0	Create5A3BD0	function	machine-made	-	cIGZUnknown *Create5A3BD0_00460F40_00460F40(); // 0x005A3BD0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:75
+005A4D50	GetClassID5A4D50	function	machine-made	FUN (matched source)	uint32_t GetClassID5A4D50_00460F40_00460F40(); // 0x005A4D50	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:271
+005A5110	Create5A5110	function	machine-made	-	cIGZUnknown *Create5A5110_00460F40_00460F40(); // 0x005A5110	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:76
+005D04A0	GetClassID5D04A0	function	machine-made	FUN (matched source)	uint32_t GetClassID5D04A0_00460F40_00460F40(); // 0x005D04A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:272
+005D0BC0	Create5D0BC0	function	machine-made	-	cIGZUnknown *Create5D0BC0_00460F40_00460F40(); // 0x005D0BC0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:77
+005D4AB0	GetClassID5D4AB0	function	machine-made	FUN (matched source)	uint32_t GetClassID5D4AB0_00460F40_00460F40(); // 0x005D4AB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:273
+005D52E0	Create5D52E0	function	machine-made	-	cIGZUnknown *Create5D52E0_00460F40_00460F40(); // 0x005D52E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:78
+005D6130	GetClassID5D6130	function	machine-made	FUN (matched source)	uint32_t GetClassID5D6130_00460F40_00460F40(); // 0x005D6130	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:274
+005D64C0	Create5D64C0	function	machine-made	-	cIGZUnknown *Create5D64C0_00460F40_00460F40(); // 0x005D64C0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:79
+005E0620	GetClassID5E0620	function	machine-made	FUN (matched source)	uint32_t GetClassID5E0620_00460F40_00460F40(); // 0x005E0620	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:275
+005E0820	Create5E0820	function	machine-made	G103N_Create (matched source)	cIGZUnknown *Create5E0820_00460F40_00460F40(); // 0x005E0820	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:80
+005E2990	GetClassID5E2990	function	machine-made	FUN (matched source)	uint32_t GetClassID5E2990_00460F40_00460F40(); // 0x005E2990	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:276
+005E3330	Create5E3330	function	machine-made	-	cIGZUnknown *Create5E3330_00460F40_00460F40(); // 0x005E3330	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:81
+005E55E0	RZNew428	function	chosen	G20NewArray (matched source)	void *RZNew428_0097758B(); // 0x005E55E0	reconstruction/src/o1/cBmpConv/SUB12101917_0097758B_MU.cpp:142
+005E55E0	RZNewN	function	chosen	G20NewArray (matched source)	void *RZNewN_0097758B(uint32_t n); // 0x005E55E0	reconstruction/src/o1/cBmpConv/SUB12101917_0097758B_MU.cpp:143
+005E5620	DeleteObj	function	chosen	G84L_DelArr (matched source)	void DeleteObj(void *p); // 0x005E5620	reconstruction/src/game/cSC4AnimationTickManager/GM9_F_M.cpp:2
+005E8970	GetClassID5E8970	function	machine-made	FUN (matched source)	uint32_t GetClassID5E8970_00460F40_00460F40(); // 0x005E8970	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:277
+005E9330	Create5E9330	function	machine-made	-	cIGZUnknown *Create5E9330_00460F40_00460F40(); // 0x005E9330	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:82
+005E95B0	GetClassID5E95B0	function	machine-made	FUN (matched source)	uint32_t GetClassID5E95B0_00460F40_00460F40(); // 0x005E95B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:278
+005E9730	GetClassID5E9730	function	machine-made	FUN (matched source)	uint32_t GetClassID5E9730_00460F40_00460F40(); // 0x005E9730	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:279
+005E9760	GetClassID5E9760	function	machine-made	FUN (matched source)	uint32_t GetClassID5E9760_00460F40_00460F40(); // 0x005E9760	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:280
+005E9770	GetClassID5E9770	function	machine-made	FUN (matched source)	uint32_t GetClassID5E9770_00460F40_00460F40(); // 0x005E9770	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:281
+005E9780	GetClassID5E9780	function	machine-made	FUN (matched source)	uint32_t GetClassID5E9780_00460F40_00460F40(); // 0x005E9780	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:282
+005EA120	GetClassID5EA120	function	machine-made	FUN (matched source)	uint32_t GetClassID5EA120_00460F40_00460F40(); // 0x005EA120	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:283
+005EA130	Create5EA130	function	machine-made	FUN (matched source)	cIGZUnknown *Create5EA130_00460F40_00460F40(); // 0x005EA130	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:83
+005EA160	Create5EA160	function	machine-made	FUN (matched source)	cIGZUnknown *Create5EA160_00460F40_00460F40(); // 0x005EA160	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:84
+005EA190	Create5EA190	function	machine-made	FUN (matched source)	cIGZUnknown *Create5EA190_00460F40_00460F40(); // 0x005EA190	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:85
+005EA1C0	Create5EA1C0	function	machine-made	-	cIGZUnknown *Create5EA1C0_00460F40_00460F40(); // 0x005EA1C0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:86
+005EA200	Create5EA200	function	machine-made	-	cIGZUnknown *Create5EA200_00460F40_00460F40(); // 0x005EA200	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:87
+005EA240	Create5EA240	function	machine-made	FUN (matched source)	cIGZUnknown *Create5EA240_00460F40_00460F40(); // 0x005EA240	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:88
+005EA330	Create5EA330	function	machine-made	FUN (matched source)	cIGZUnknown *Create5EA330_00460F40_00460F40(); // 0x005EA330	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:89
+005EB8F0	GetClassID5EB8F0	function	machine-made	FUN (matched source)	uint32_t GetClassID5EB8F0_00460F40_00460F40(); // 0x005EB8F0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:284
+005EB970	Create5EB970	function	machine-made	CreateOccupantTypesFilterHashed (matched source)	cIGZUnknown *Create5EB970_00460F40_00460F40(); // 0x005EB970	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:90
+005EBBD0	Create5EBBD0	function	machine-made	-	cIGZUnknown *Create5EBBD0_00460F40_00460F40(); // 0x005EBBD0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:91
+005EC930	GetClassID5EC930	function	machine-made	FUN (matched source)	uint32_t GetClassID5EC930_00460F40_00460F40(); // 0x005EC930	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:285
+005ECE10	Create5ECE10	function	machine-made	-	cIGZUnknown *Create5ECE10_00460F40_00460F40(); // 0x005ECE10	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:92
+005ED5A0	GetClassID5ED5A0	function	machine-made	FUN (matched source)	uint32_t GetClassID5ED5A0_00460F40_00460F40(); // 0x005ED5A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:286
+005EE0E0	GetClassID5EE0E0	function	machine-made	FUN (matched source)	uint32_t GetClassID5EE0E0_00460F40_00460F40(); // 0x005EE0E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:287
+005EEF50	Create5EEF50	function	machine-made	-	cIGZUnknown *Create5EEF50_00460F40_00460F40(); // 0x005EEF50	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:93
+005EF180	Create5EF180	function	machine-made	G102O (matched source)	cIGZUnknown *Create5EF180_00460F40_00460F40(); // 0x005EF180	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:94
+005EF950	GetClassID5EF950	function	machine-made	FUN (matched source)	uint32_t GetClassID5EF950_00460F40_00460F40(); // 0x005EF950	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:288
+005EFC80	Create5EFC80	function	machine-made	-	cIGZUnknown *Create5EFC80_00460F40_00460F40(); // 0x005EFC80	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:95
+005EFE40	GetClassID5EFE40	function	machine-made	FUN (matched source)	uint32_t GetClassID5EFE40_00460F40_00460F40(); // 0x005EFE40	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:289
+005F02B0	GetClassID5F02B0	function	machine-made	FUN (matched source)	uint32_t GetClassID5F02B0_00460F40_00460F40(); // 0x005F02B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:290
+005F0490	Create5F0490	function	machine-made	G103N_Create (matched source)	cIGZUnknown *Create5F0490_00460F40_00460F40(); // 0x005F0490	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:96
+005F0560	Create5F0560	function	machine-made	-	cIGZUnknown *Create5F0560_00460F40_00460F40(); // 0x005F0560	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:97
+005F1A10	GetClassID5F1A10	function	machine-made	FUN (matched source)	uint32_t GetClassID5F1A10_00460F40_00460F40(); // 0x005F1A10	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:291
+005F2060	Create5F2060	function	machine-made	-	cIGZUnknown *Create5F2060_00460F40_00460F40(); // 0x005F2060	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:98
+005F5940	GetClassID5F5940	function	machine-made	FUN (matched source)	uint32_t GetClassID5F5940_00460F40_00460F40(); // 0x005F5940	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:292
+005F5CE0	Create5F5CE0	function	machine-made	-	cIGZUnknown *Create5F5CE0_00460F40_00460F40(); // 0x005F5CE0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:99
+005F8430	GetClassID5F8430	function	machine-made	FUN (matched source)	uint32_t GetClassID5F8430_00460F40_00460F40(); // 0x005F8430	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:293
+005F84D0	Create5F84D0	function	machine-made	-	cIGZUnknown *Create5F84D0_00460F40_00460F40(); // 0x005F84D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:100
+005FD480	GetUint32Property	function	chosen	ReadUint32Prop (symbols)	bool GetUint32Property_004CF2B0(cISCPropertyHolder_004CF2B0 *properties, uint32_t id, uint32_t &value); // 0x005FD480	reconstruction/src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp:406
+00600450	Append	method	chosen	append (symbols)	struct sBuf104 { void Append(const std::string *s, unsigned pos, unsigned n); }; // 0x600450	reconstruction/src/o1/cHTMLDocument/D49_HtmlLookup.cpp:238
+00604BB0	GetClassID604BB0	function	machine-made	FUN (matched source)	uint32_t GetClassID604BB0_00460F40_00460F40(); // 0x00604BB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:294
+00604E50	GetClassID604E50	function	machine-made	FUN (matched source)	uint32_t GetClassID604E50_00460F40_00460F40(); // 0x00604E50	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:295
+00605450	Create605450	function	machine-made	-	cIGZUnknown *Create605450_00460F40_00460F40(); // 0x00605450	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:101
+00608EC0	sVec8	constructor	chosen	VecU8_608::VecU8_608 (matched source)	sVec8_0097758B(uint32_t n); // 0x00608EC0	reconstruction/src/o1/cBmpConv/SUB12101917_0097758B_MU.cpp:91
+0060A7C0	GetClassID60A7C0	function	machine-made	FUN (matched source)	uint32_t GetClassID60A7C0_00460F40_00460F40(); // 0x0060A7C0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:296
+0060AAA0	Create60AAA0	function	machine-made	gm1261_G_Create (matched source)	cIGZUnknown *Create60AAA0_00460F40_00460F40(); // 0x0060AAA0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:102
+0060C720	GetClassID60C720	function	machine-made	FUN (matched source)	uint32_t GetClassID60C720_00460F40_00460F40(); // 0x0060C720	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:297
+0060F4F0	Create60F4F0	function	machine-made	-	cIGZUnknown *Create60F4F0_00460F40_00460F40(); // 0x0060F4F0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:103
+00610530	GetClassID610530	function	machine-made	FUN (matched source)	uint32_t GetClassID610530_00460F40_00460F40(); // 0x00610530	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:298
+00613750	Create613750	function	machine-made	-	cIGZUnknown *Create613750_00460F40_00460F40(); // 0x00613750	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:104
+00619040	GetClassID619040	function	machine-made	FUN (matched source)	uint32_t GetClassID619040_00460F40_00460F40(); // 0x00619040	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:299
+0061C480	Create61C480	function	machine-made	-	cIGZUnknown *Create61C480_00460F40_00460F40(); // 0x0061C480	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:105
+0061E820	Create61E820	function	machine-made	-	cIGZUnknown *Create61E820_00460F40_00460F40(); // 0x0061E820	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:106
+006472D0	GetClassID6472D0	function	machine-made	FUN (matched source)	uint32_t GetClassID6472D0_00460F40_00460F40(); // 0x006472D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:300
+006477F0	Create6477F0	function	machine-made	-	cIGZUnknown *Create6477F0_00460F40_00460F40(); // 0x006477F0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:107
+00648040	GetClassID648040	function	machine-made	FUN (matched source)	uint32_t GetClassID648040_00460F40_00460F40(); // 0x00648040	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:301
+00648440	Create648440	function	machine-made	-	cIGZUnknown *Create648440_00460F40_00460F40(); // 0x00648440	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:108
+006489B0	Create6489B0	function	machine-made	G105_Create (matched source)	cIGZUnknown *Create6489B0_00460F40_00460F40(); // 0x006489B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:109
+00648F40	GetClassID648F40	function	machine-made	FUN (matched source)	uint32_t GetClassID648F40_00460F40_00460F40(); // 0x00648F40	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:302
+00649260	GetClassID649260	function	machine-made	FUN (matched source)	uint32_t GetClassID649260_00460F40_00460F40(); // 0x00649260	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:303
+0064AB70	Create64AB70	function	machine-made	G102P (matched source)	cIGZUnknown *Create64AB70_00460F40_00460F40(); // 0x0064AB70	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:110
+0064DD50	GetClassID64DD50	function	machine-made	FUN (matched source)	uint32_t GetClassID64DD50_00460F40_00460F40(); // 0x0064DD50	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:304
+0064E340	Create64E340	function	machine-made	-	cIGZUnknown *Create64E340_00460F40_00460F40(); // 0x0064E340	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:111
+00652A70	GetClassID652A70	function	machine-made	FUN (matched source)	uint32_t GetClassID652A70_00460F40_00460F40(); // 0x00652A70	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:305
+00652CB0	Create652CB0	function	machine-made	-	cIGZUnknown *Create652CB0_00460F40_00460F40(); // 0x00652CB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:112
+00653560	Create653560	function	machine-made	G106_Create (matched source)	cIGZUnknown *Create653560_00460F40_00460F40(); // 0x00653560	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:113
+00653D90	GetClassID653D90	function	machine-made	FUN (matched source)	uint32_t GetClassID653D90_00460F40_00460F40(); // 0x00653D90	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:306
+006577D0	GetClassID6577D0	function	machine-made	FUN (matched source)	uint32_t GetClassID6577D0_00460F40_00460F40(); // 0x006577D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:307
+006577E0	GetClassID6577E0	function	machine-made	FUN (matched source)	uint32_t GetClassID6577E0_00460F40_00460F40(); // 0x006577E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:308
+00658370	Create658370	function	machine-made	-	cIGZUnknown *Create658370_00460F40_00460F40(); // 0x00658370	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:114
+00658390	Create658390	function	machine-made	-	cIGZUnknown *Create658390_00460F40_00460F40(); // 0x00658390	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:115
+00664B60	GetDirector664B60	function	machine-made	GetCOMDirector84FE3294 (matched source)	cRZCOMDllDirector *GetDirector664B60_00460F40_00460F40(); // 0x00664B60	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:207
+00671890	Ctor	method	chosen	FUN (matched source)	struct sM34r { char b[0xc]; void Ctor(); }; // 0x671890	reconstruction/src/o1/cHTMLDocument/D49_HtmlLookup.cpp:309
+00676DA0	~cByteVecF101	destructor	chosen	same: cByteVecF101::~cByteVecF101 (symbols); still declared in another source	~cByteVecF101(); // 0x00676DA0	reconstruction/src/o1/cCmdF101/SndCmd101.cpp:77
+006809E0	d26Dec_6809E0	function	machine-made	F?$_Rb_tree_iterator (symbols)	void __cdecl d26Dec_6809E0(); // 0x6809E0	reconstruction/src/game/_unsorted/PRM_0040E000_M.cpp:21
+00680BB0	FLO	method	chosen	find_last_of (matched source)	struct sStrOps : public std::string { unsigned FLO(const char *set, unsigned pos); }; // 0x680BB0	reconstruction/src/o1/cGimexLoadD4/D56_GimexLoad.cpp:289
+0068AFD0	GetClassID68AFD0	function	machine-made	FUN (matched source)	uint32_t GetClassID68AFD0_00460F40_00460F40(); // 0x0068AFD0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:309
+0068B520	Create68B520	function	machine-made	-	cIGZUnknown *Create68B520_00460F40_00460F40(); // 0x0068B520	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:116
+0068D1A0	GetClassID68D1A0	function	machine-made	FUN (matched source)	uint32_t GetClassID68D1A0_00460F40_00460F40(); // 0x0068D1A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:310
+0068D6E0	Create68D6E0	function	machine-made	-	cIGZUnknown *Create68D6E0_00460F40_00460F40(); // 0x0068D6E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:117
+00694240	GetClassID694240	function	machine-made	FUN (matched source)	uint32_t GetClassID694240_00460F40_00460F40(); // 0x00694240	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:311
+00694970	Create694970	function	machine-made	-	cIGZUnknown *Create694970_00460F40_00460F40(); // 0x00694970	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:118
+00695280	GetClassID695280	function	machine-made	FUN (matched source)	uint32_t GetClassID695280_00460F40_00460F40(); // 0x00695280	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:312
+00697530	d26Ins_697530	function	machine-made	T::insert_unique (matched source)	void __cdecl d26Ins_697530(int **out, d26Nz_00424D00 *pos, int *v); // 0x697530	reconstruction/src/game/cSC4MySim/PRM_00424D00_M.cpp:9
+0069A7A0	Create69A7A0	function	machine-made	-	cIGZUnknown *Create69A7A0_00460F40_00460F40(); // 0x0069A7A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:119
+0069D6B0	GetClassID69D6B0	function	machine-made	FUN (matched source)	uint32_t GetClassID69D6B0_00460F40_00460F40(); // 0x0069D6B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:313
+0069E800	Create69E800	function	machine-made	-	cIGZUnknown *Create69E800_00460F40_00460F40(); // 0x0069E800	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:120
+0069EA40	GetClassID69EA40	function	machine-made	FUN (matched source)	uint32_t GetClassID69EA40_00460F40_00460F40(); // 0x0069EA40	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:314
+0069EF70	Create69EF70	function	machine-made	-	cIGZUnknown *Create69EF70_00460F40_00460F40(); // 0x0069EF70	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:121
+0069F1A0	GetClassID69F1A0	function	machine-made	FUN (matched source)	uint32_t GetClassID69F1A0_00460F40_00460F40(); // 0x0069F1A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:315
+006A05C0	Create6A05C0	function	machine-made	-	cIGZUnknown *Create6A05C0_00460F40_00460F40(); // 0x006A05C0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:122
+006A2300	GetClassID6A2300	function	machine-made	FUN (matched source)	uint32_t GetClassID6A2300_00460F40_00460F40(); // 0x006A2300	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:316
+006A6F30	Create6A6F30	function	machine-made	-	cIGZUnknown *Create6A6F30_00460F40_00460F40(); // 0x006A6F30	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:123
+006A96B0	GetClassID6A96B0	function	machine-made	FUN (matched source)	uint32_t GetClassID6A96B0_00460F40_00460F40(); // 0x006A96B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:317
+006A97C0	GetClassID6A97C0	function	machine-made	FUN (matched source)	uint32_t GetClassID6A97C0_00460F40_00460F40(); // 0x006A97C0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:318
+006AB000	Create6AB000	function	machine-made	-	cIGZUnknown *Create6AB000_00460F40_00460F40(); // 0x006AB000	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:124
+006AB7A0	Create6AB7A0	function	machine-made	-	cIGZUnknown *Create6AB7A0_00460F40_00460F40(); // 0x006AB7A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:125
+006AC540	GetClassID6AC540	function	machine-made	FUN (matched source)	uint32_t GetClassID6AC540_00460F40_00460F40(); // 0x006AC540	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:319
+006ACEA0	Create6ACEA0	function	machine-made	-	cIGZUnknown *Create6ACEA0_00460F40_00460F40(); // 0x006ACEA0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:126
+006ACEC0	GetClassID6ACEC0	function	machine-made	FUN (matched source)	uint32_t GetClassID6ACEC0_00460F40_00460F40(); // 0x006ACEC0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:320
+006ADB80	Create6ADB80	function	machine-made	-	cIGZUnknown *Create6ADB80_00460F40_00460F40(); // 0x006ADB80	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:127
+006AE380	GetClassID6AE380	function	machine-made	FUN (matched source)	uint32_t GetClassID6AE380_00460F40_00460F40(); // 0x006AE380	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:321
+006AEAD0	Create6AEAD0	function	machine-made	-	cIGZUnknown *Create6AEAD0_00460F40_00460F40(); // 0x006AEAD0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:128
+006AFBD0	GetClassID6AFBD0	function	machine-made	FUN (matched source)	uint32_t GetClassID6AFBD0_00460F40_00460F40(); // 0x006AFBD0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:322
+006B2940	Create6B2940	function	machine-made	-	cIGZUnknown *Create6B2940_00460F40_00460F40(); // 0x006B2940	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:129
+006B3790	GetClassID6B3790	function	machine-made	FUN (matched source)	uint32_t GetClassID6B3790_00460F40_00460F40(); // 0x006B3790	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:323
+006B7870	Create6B7870	function	machine-made	-	cIGZUnknown *Create6B7870_00460F40_00460F40(); // 0x006B7870	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:130
+006B8960	GetClassID6B8960	function	machine-made	FUN (matched source)	uint32_t GetClassID6B8960_00460F40_00460F40(); // 0x006B8960	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:324
+006B8AD0	Create6B8AD0	function	machine-made	FUN (matched source)	cIGZUnknown *Create6B8AD0_00460F40_00460F40(); // 0x006B8AD0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:131
+006B8B10	GetClassID6B8B10	function	machine-made	FUN (matched source)	uint32_t GetClassID6B8B10_00460F40_00460F40(); // 0x006B8B10	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:325
+006B98E0	Create6B98E0	function	machine-made	-	cIGZUnknown *Create6B98E0_00460F40_00460F40(); // 0x006B98E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:132
+006BD4B0	GetClassID6BD4B0	function	machine-made	FUN (matched source)	uint32_t GetClassID6BD4B0_00460F40_00460F40(); // 0x006BD4B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:326
+006BDEF0	Create6BDEF0	function	machine-made	-	cIGZUnknown *Create6BDEF0_00460F40_00460F40(); // 0x006BDEF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:133
+006BF180	GetClassID6BF180	function	machine-made	FUN (matched source)	uint32_t GetClassID6BF180_00460F40_00460F40(); // 0x006BF180	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:327
+006BF380	GetClassID6BF380	function	machine-made	FUN (matched source)	uint32_t GetClassID6BF380_00460F40_00460F40(); // 0x006BF380	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:328
+006C0EB0	Create6C0EB0	function	machine-made	-	cIGZUnknown *Create6C0EB0_00460F40_00460F40(); // 0x006C0EB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:134
+006C2FC0	Create6C2FC0	function	machine-made	G74K_Create (matched source)	cIGZUnknown *Create6C2FC0_00460F40_00460F40(); // 0x006C2FC0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:135
+006C3B00	GetClassID6C3B00	function	machine-made	FUN (matched source)	uint32_t GetClassID6C3B00_00460F40_00460F40(); // 0x006C3B00	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:329
+006C8DF0	Create6C8DF0	function	machine-made	-	cIGZUnknown *Create6C8DF0_00460F40_00460F40(); // 0x006C8DF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:136
+006CDEF0	GetClassID6CDEF0	function	machine-made	FUN (matched source)	uint32_t GetClassID6CDEF0_00460F40_00460F40(); // 0x006CDEF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:330
+006CDFF0	GetClassID6CDFF0	function	machine-made	FUN (matched source)	uint32_t GetClassID6CDFF0_00460F40_00460F40(); // 0x006CDFF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:331
+006CE080	GetClassID6CE080	function	machine-made	FUN (matched source)	uint32_t GetClassID6CE080_00460F40_00460F40(); // 0x006CE080	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:332
+006CF940	Create6CF940	function	machine-made	-	cIGZUnknown *Create6CF940_00460F40_00460F40(); // 0x006CF940	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:137
+006D38D0	Create6D38D0	function	machine-made	-	cIGZUnknown *Create6D38D0_00460F40_00460F40(); // 0x006D38D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:138
+006D4B90	Create6D4B90	function	machine-made	-	cIGZUnknown *Create6D4B90_00460F40_00460F40(); // 0x006D4B90	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:139
+006D5050	GetClassID6D5050	function	machine-made	FUN (matched source)	uint32_t GetClassID6D5050_00460F40_00460F40(); // 0x006D5050	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:333
+006D5AE0	Create6D5AE0	function	machine-made	-	cIGZUnknown *Create6D5AE0_00460F40_00460F40(); // 0x006D5AE0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:140
+006DA3B0	GetClassID6DA3B0	function	machine-made	FUN (matched source)	uint32_t GetClassID6DA3B0_00460F40_00460F40(); // 0x006DA3B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:334
+006DC9A0	Create6DC9A0	function	machine-made	-	cIGZUnknown *Create6DC9A0_00460F40_00460F40(); // 0x006DC9A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:141
+006DF750	GetClassID6DF750	function	machine-made	FUN (matched source)	uint32_t GetClassID6DF750_00460F40_00460F40(); // 0x006DF750	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:335
+006E0030	Create6E0030	function	machine-made	-	cIGZUnknown *Create6E0030_00460F40_00460F40(); // 0x006E0030	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:142
+006E0050	GetClassID6E0050	function	machine-made	FUN (matched source)	uint32_t GetClassID6E0050_00460F40_00460F40(); // 0x006E0050	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:336
+006E2720	Create6E2720	function	machine-made	-	cIGZUnknown *Create6E2720_00460F40_00460F40(); // 0x006E2720	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:143
+006E2CC0	GetClassID6E2CC0	function	machine-made	FUN (matched source)	uint32_t GetClassID6E2CC0_00460F40_00460F40(); // 0x006E2CC0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:337
+006E5F00	Create6E5F00	function	machine-made	-	cIGZUnknown *Create6E5F00_00460F40_00460F40(); // 0x006E5F00	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:144
+006EABB0	GetClassID6EABB0	function	machine-made	FUN (matched source)	uint32_t GetClassID6EABB0_00460F40_00460F40(); // 0x006EABB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:338
+006F00D0	Create6F00D0	function	machine-made	-	cIGZUnknown *Create6F00D0_00460F40_00460F40(); // 0x006F00D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:145
+006F0D70	GetClassID6F0D70	function	machine-made	FUN (matched source)	uint32_t GetClassID6F0D70_00460F40_00460F40(); // 0x006F0D70	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:339
+006F0E00	GetClassID6F0E00	function	machine-made	FUN (matched source)	uint32_t GetClassID6F0E00_00460F40_00460F40(); // 0x006F0E00	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:340
+006F1500	Create6F1500	function	machine-made	-	cIGZUnknown *Create6F1500_00460F40_00460F40(); // 0x006F1500	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:146
+006F3600	Create6F3600	function	machine-made	-	cIGZUnknown *Create6F3600_00460F40_00460F40(); // 0x006F3600	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:147
+006F6E50	GetClassID6F6E50	function	machine-made	FUN (matched source)	uint32_t GetClassID6F6E50_00460F40_00460F40(); // 0x006F6E50	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:341
+00700E60	Create700E60	function	machine-made	-	cIGZUnknown *Create700E60_00460F40_00460F40(); // 0x00700E60	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:148
+00700E80	GetClassID700E80	function	machine-made	FUN (matched source)	uint32_t GetClassID700E80_00460F40_00460F40(); // 0x00700E80	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:342
+007019F0	Create7019F0	function	machine-made	-	cIGZUnknown *Create7019F0_00460F40_00460F40(); // 0x007019F0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:149
+00702030	GetClassID702030	function	machine-made	FUN (matched source)	uint32_t GetClassID702030_00460F40_00460F40(); // 0x00702030	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:343
+00704340	Create704340	function	machine-made	-	cIGZUnknown *Create704340_00460F40_00460F40(); // 0x00704340	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:150
+007045A0	GetClassID7045A0	function	machine-made	FUN (matched source)	uint32_t GetClassID7045A0_00460F40_00460F40(); // 0x007045A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:344
+0070CAA0	Create70CAA0	function	machine-made	-	cIGZUnknown *Create70CAA0_00460F40_00460F40(); // 0x0070CAA0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:151
+0070D7D0	GetClassID70D7D0	function	machine-made	FUN (matched source)	uint32_t GetClassID70D7D0_00460F40_00460F40(); // 0x0070D7D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:345
+00721580	Create721580	function	machine-made	-	cIGZUnknown *Create721580_00460F40_00460F40(); // 0x00721580	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:152
+007255B0	GetClassID7255B0	function	machine-made	FUN (matched source)	uint32_t GetClassID7255B0_00460F40_00460F40(); // 0x007255B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:346
+00729310	Create729310	function	machine-made	-	cIGZUnknown *Create729310_00460F40_00460F40(); // 0x00729310	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:153
+00729EB0	GetClassID729EB0	function	machine-made	FUN (matched source)	uint32_t GetClassID729EB0_00460F40_00460F40(); // 0x00729EB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:347
+00734AF0	Create734AF0	function	machine-made	-	cIGZUnknown *Create734AF0_00460F40_00460F40(); // 0x00734AF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:154
+0073CD40	GetClassID73CD40	function	machine-made	FUN (matched source)	uint32_t GetClassID73CD40_00460F40_00460F40(); // 0x0073CD40	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:348
+0073E950	Create73E950	function	machine-made	-	cIGZUnknown *Create73E950_00460F40_00460F40(); // 0x0073E950	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:155
+007405D0	GetClassID7405D0	function	machine-made	FUN (matched source)	uint32_t GetClassID7405D0_00460F40_00460F40(); // 0x007405D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:349
+007478F0	d26Ins_7478F0	function	machine-made	G178::Ins (matched source)	void __cdecl d26Ins_7478F0(); // 0x7478F0	reconstruction/src/game/_unsorted/PRM_0040E000_M.cpp:23
+0074D580	Create74D580	function	machine-made	-	cIGZUnknown *Create74D580_00460F40_00460F40(); // 0x0074D580	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:156
+007523E0	GetClassID7523E0	function	machine-made	FUN (matched source)	uint32_t GetClassID7523E0_00460F40_00460F40(); // 0x007523E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:350
+00757470	Create757470	function	machine-made	-	cIGZUnknown *Create757470_00460F40_00460F40(); // 0x00757470	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:157
+0079FEA0	GetClassID79FEA0	function	machine-made	FUN (matched source)	uint32_t GetClassID79FEA0_00460F40_00460F40(); // 0x0079FEA0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:351
+007A0420	Create7A0420	function	machine-made	FUN (matched source)	cIGZUnknown *Create7A0420_00460F40_00460F40(); // 0x007A0420	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:158
+007C9F90	GetClassID7C9F90	function	machine-made	FUN (matched source)	uint32_t GetClassID7C9F90_00460F40_00460F40(); // 0x007C9F90	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:352
+007CB070	Create7CB070	function	machine-made	FUN_g (matched source)	cIGZUnknown *Create7CB070_00460F40_00460F40(); // 0x007CB070	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:159
+007CCBF0	GetClassID7CCBF0	function	machine-made	FUN (matched source)	uint32_t GetClassID7CCBF0_00460F40_00460F40(); // 0x007CCBF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:353
+007CCC00	Create7CCC00	function	machine-made	-	cIGZUnknown *Create7CCC00_00460F40_00460F40(); // 0x007CCC00	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:160
+007CE130	GetClassID7CE130	function	machine-made	FUN (matched source)	uint32_t GetClassID7CE130_00460F40_00460F40(); // 0x007CE130	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:354
+007CE1A0	~cSndSvcPtr91	destructor	chosen	same: cSndSvcPtr91::~cSndSvcPtr91 (symbols)	~cSndSvcPtr91(); // 0x007CE1A0	reconstruction/src/o1/_unsorted/Snd87_snd3.cpp:32
+007D1030	Create7D1030	function	machine-made	-	cIGZUnknown *Create7D1030_00460F40_00460F40(); // 0x007D1030	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:161
+007FF010	GetClassID7FF010	function	machine-made	FUN (matched source)	uint32_t GetClassID7FF010_00460F40_00460F40(); // 0x007FF010	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:355
+00800320	Create800320	function	machine-made	-	cIGZUnknown *Create800320_00460F40_00460F40(); // 0x00800320	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:162
+008005B0	Create8005B0	function	machine-made	-	cIGZUnknown *Create8005B0_00460F40_00460F40(); // 0x008005B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:163
+008005E0	GetClassID8005E0	function	machine-made	FUN (matched source)	uint32_t GetClassID8005E0_00460F40_00460F40(); // 0x008005E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:356
+00800BF0	GetClassID800BF0	function	machine-made	FUN (matched source)	uint32_t GetClassID800BF0_00460F40_00460F40(); // 0x00800BF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:357
+00800E30	Create800E30	function	machine-made	-	cIGZUnknown *Create800E30_00460F40_00460F40(); // 0x00800E30	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:164
+00804050	Create804050	function	machine-made	-	cIGZUnknown *Create804050_00460F40_00460F40(); // 0x00804050	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:165
+00804080	GetClassID804080	function	machine-made	FUN (matched source)	uint32_t GetClassID804080_00460F40_00460F40(); // 0x00804080	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:358
+00809120	GetClassID809120	function	machine-made	FUN (matched source)	uint32_t GetClassID809120_00460F40_00460F40(); // 0x00809120	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:359
+0080A680	Create80A680	function	machine-made	-	cIGZUnknown *Create80A680_00460F40_00460F40(); // 0x0080A680	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:166
+0080BCB0	GetClassID80BCB0	function	machine-made	FUN (matched source)	uint32_t GetClassID80BCB0_00460F40_00460F40(); // 0x0080BCB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:360
+0080BD70	Create80BD70	function	machine-made	-	cIGZUnknown *Create80BD70_00460F40_00460F40(); // 0x0080BD70	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:167
+0080BDB0	GetClassID80BDB0	function	machine-made	FUN (matched source)	uint32_t GetClassID80BDB0_00460F40_00460F40(); // 0x0080BDB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:361
+0080BDC0	Create80BDC0	function	machine-made	-	cIGZUnknown *Create80BDC0_00460F40_00460F40(); // 0x0080BDC0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:168
+0080BE00	GetClassID80BE00	function	machine-made	FUN (matched source)	uint32_t GetClassID80BE00_00460F40_00460F40(); // 0x0080BE00	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:362
+0080BE10	Create80BE10	function	machine-made	-	cIGZUnknown *Create80BE10_00460F40_00460F40(); // 0x0080BE10	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:169
+0080BE80	GetClassID80BE80	function	machine-made	FUN (matched source)	uint32_t GetClassID80BE80_00460F40_00460F40(); // 0x0080BE80	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:363
+0080BF30	Create80BF30	function	machine-made	-	cIGZUnknown *Create80BF30_00460F40_00460F40(); // 0x0080BF30	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:170
+0080BF80	GetClassID80BF80	function	machine-made	FUN (matched source)	uint32_t GetClassID80BF80_00460F40_00460F40(); // 0x0080BF80	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:364
+0080C0A0	Create80C0A0	function	machine-made	-	cIGZUnknown *Create80C0A0_00460F40_00460F40(); // 0x0080C0A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:171
+0080C110	GetClassID80C110	function	machine-made	FUN (matched source)	uint32_t GetClassID80C110_00460F40_00460F40(); // 0x0080C110	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:365
+0080C2C0	Create80C2C0	function	machine-made	-	cIGZUnknown *Create80C2C0_00460F40_00460F40(); // 0x0080C2C0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:172
+0080C340	GetClassID80C340	function	machine-made	FUN (matched source)	uint32_t GetClassID80C340_00460F40_00460F40(); // 0x0080C340	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:366
+0080C360	Create80C360	function	machine-made	-	cIGZUnknown *Create80C360_00460F40_00460F40(); // 0x0080C360	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:173
+0080C530	GetClassID80C530	function	machine-made	FUN (matched source)	uint32_t GetClassID80C530_00460F40_00460F40(); // 0x0080C530	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:367
+0080C540	Create80C540	function	machine-made	-	cIGZUnknown *Create80C540_00460F40_00460F40(); // 0x0080C540	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:174
+0080C580	GetClassID80C580	function	machine-made	FUN (matched source)	uint32_t GetClassID80C580_00460F40_00460F40(); // 0x0080C580	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:368
+0080C600	Create80C600	function	machine-made	-	cIGZUnknown *Create80C600_00460F40_00460F40(); // 0x0080C600	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:175
+0080C650	GetClassID80C650	function	machine-made	FUN (matched source)	uint32_t GetClassID80C650_00460F40_00460F40(); // 0x0080C650	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:369
+0080C660	Create80C660	function	machine-made	-	cIGZUnknown *Create80C660_00460F40_00460F40(); // 0x0080C660	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:176
+0080C6A0	GetClassID80C6A0	function	machine-made	FUN (matched source)	uint32_t GetClassID80C6A0_00460F40_00460F40(); // 0x0080C6A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:370
+0080C6B0	Create80C6B0	function	machine-made	-	cIGZUnknown *Create80C6B0_00460F40_00460F40(); // 0x0080C6B0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:177
+0080C6F0	GetClassID80C6F0	function	machine-made	FUN (matched source)	uint32_t GetClassID80C6F0_00460F40_00460F40(); // 0x0080C6F0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:371
+0080C700	Create80C700	function	machine-made	-	cIGZUnknown *Create80C700_00460F40_00460F40(); // 0x0080C700	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:178
+0080C740	GetClassID80C740	function	machine-made	FUN (matched source)	uint32_t GetClassID80C740_00460F40_00460F40(); // 0x0080C740	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:372
+0080C850	Create80C850	function	machine-made	-	cIGZUnknown *Create80C850_00460F40_00460F40(); // 0x0080C850	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:179
+0080C8D0	GetClassID80C8D0	function	machine-made	FUN (matched source)	uint32_t GetClassID80C8D0_00460F40_00460F40(); // 0x0080C8D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:373
+0080C8E0	Create80C8E0	function	machine-made	-	cIGZUnknown *Create80C8E0_00460F40_00460F40(); // 0x0080C8E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:180
+0080CA20	GetClassID80CA20	function	machine-made	FUN (matched source)	uint32_t GetClassID80CA20_00460F40_00460F40(); // 0x0080CA20	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:374
+0080CDC0	Create80CDC0	function	machine-made	-	cIGZUnknown *Create80CDC0_00460F40_00460F40(); // 0x0080CDC0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:181
+0080E230	GetClassID80E230	function	machine-made	FUN (matched source)	uint32_t GetClassID80E230_00460F40_00460F40(); // 0x0080E230	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:375
+0080E890	Create80E890	function	machine-made	-	cIGZUnknown *Create80E890_00460F40_00460F40(); // 0x0080E890	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:182
+0080EA20	GetClassID80EA20	function	machine-made	FUN (matched source)	uint32_t GetClassID80EA20_00460F40_00460F40(); // 0x0080EA20	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:376
+0080EA30	Create80EA30	function	machine-made	-	cIGZUnknown *Create80EA30_00460F40_00460F40(); // 0x0080EA30	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:183
+0080EA70	GetClassID80EA70	function	machine-made	FUN (matched source)	uint32_t GetClassID80EA70_00460F40_00460F40(); // 0x0080EA70	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:377
+0080EB30	Create80EB30	function	machine-made	-	cIGZUnknown *Create80EB30_00460F40_00460F40(); // 0x0080EB30	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:184
+0080EB80	GetClassID80EB80	function	machine-made	FUN (matched source)	uint32_t GetClassID80EB80_00460F40_00460F40(); // 0x0080EB80	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:378
+0080ED10	Create80ED10	function	machine-made	-	cIGZUnknown *Create80ED10_00460F40_00460F40(); // 0x0080ED10	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:185
+0080EDA0	GetClassID80EDA0	function	machine-made	FUN (matched source)	uint32_t GetClassID80EDA0_00460F40_00460F40(); // 0x0080EDA0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:379
+0080EDB0	Create80EDB0	function	machine-made	-	cIGZUnknown *Create80EDB0_00460F40_00460F40(); // 0x0080EDB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:186
+0080EDF0	GetClassID80EDF0	function	machine-made	FUN (matched source)	uint32_t GetClassID80EDF0_00460F40_00460F40(); // 0x0080EDF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:380
+0080EE00	Create80EE00	function	machine-made	-	cIGZUnknown *Create80EE00_00460F40_00460F40(); // 0x0080EE00	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:187
+0080EE40	GetClassID80EE40	function	machine-made	FUN (matched source)	uint32_t GetClassID80EE40_00460F40_00460F40(); // 0x0080EE40	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:381
+0080EE60	Create80EE60	function	machine-made	-	cIGZUnknown *Create80EE60_00460F40_00460F40(); // 0x0080EE60	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:188
+008128A0	~cURL	destructor	chosen	same: cURL::~cURL (symbols)	~cURL_008F94F9(); // 0x008128A0	reconstruction/src/o1/cRZCookieManager/SUB12270351_008F94F9_MU.cpp:126
+008128A0	~cURL2	destructor	chosen	same: cURL2::~cURL2 (symbols); still declared in another source	~cURL2(); // 0x8128A0	reconstruction/src/o1/cGZWWWSystem/D4_reply.cpp:103
+008128A0	~cURLF90	destructor	chosen	C83::Dtor (matched source)	~cURLF90(); // 0x8128A0	reconstruction/src/o1/cElemF90/Html90_b.cpp:85
+008216E0	Ctor	method	chosen	URL::URL (matched source)	struct cURL2r_008FC0F6 { char b[0xc0]; void Ctor_008FC0F6(); }; // 0x8216E0	reconstruction/src/o1/cGZWinHTML/SUB12220154_008FC0F6_MU.cpp:209
+008216E0	cURLF90	constructor	chosen	URL::URL (matched source)	cURLF90(); // 0x8216E0	reconstruction/src/o1/cElemF90/Html90_b.cpp:84
+00825C40	GetDirector825C40	function	machine-made	GetCOMDirector0B2EA939 (matched source)	cRZCOMDllDirector *GetDirector825C40_00460F40_00460F40(); // 0x00825C40	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:208
+0087572D	Ctor	method	chosen	sInit1C::sInit1C (matched source)	struct sInit1CRaw { void Ctor(); }; // 0x0087572D	reconstruction/src/o1/cBufV/SndListener3D.cpp:152
+0087572D	Init	method	chosen	sInit1C::sInit1C (matched source)	struct sStr1C { void Init(); }; // 0x0087572D	reconstruction/src/o1/cBufV/SndListener3D.cpp:74
+00878E1F	SvcE91	constructor	chosen	SVrel::M8E1F (matched source)	SvcE91_00878D11(); // 0x00878E1F	reconstruction/src/o1/_unsorted/PRM_00878D11_M.cpp:98
+008807D0	Method7D0	function	machine-made	Factory2::ToDataRegistryNode (chosen)	int Method7D0_00880570(LuaObjIface_00880570 *o, int b); // 0x008807D0	reconstruction/src/game/_unsorted/PRM_00880570_MU.cpp:48
+00880820	Method820	function	machine-made	Factory2::ToDataRegistryValue (chosen)	int Method820_00880570(LuaObjIface_00880570 *o, int b); // 0x00880820	reconstruction/src/game/_unsorted/PRM_00880570_MU.cpp:49
+0088F770	FormatCaps	function	chosen	nSGLDX7::GetPixelProcFor (matched source)	uint32_t FormatCaps(uint32_t index, uint32_t value); // 0x0088F770	reconstruction/src/game/cTexMgr/DX7TexMgr.cpp:131
+00890198	d26Tick_890198	function	machine-made	cRZTimer::GetElapsedTime (matched source)	int __cdecl d26Tick_890198(); // 0x890198	reconstruction/src/game/_unsorted/GXM_00424C80.CPP:5
+00896254	IsSpaceW	function	chosen	IsWideSpace (matched source)	bool IsSpaceW(uint16_t c); // 0x00896254	reconstruction/src/o1/cGZFont/D1_font.cpp:31
+0089801E	Fill	function	chosen	cGZFontFile::GetFamilyName (matched source)	void Fill(void *out, int n); // 0x89801E	reconstruction/src/game/_unsorted/D39_StrAllocB.cpp:86
+0089C1FF	sfnt_T1Name	function	chosen	sfnt_GetUnitsPerEm (matched source)	void *sfnt_T1Name(sfntClass *t); // 0x0089C1FF	reconstruction/src/o1/_unsorted/D1_t2kdigit.cpp:98
+0089C567	sfnt_CountGlyphs	function	chosen	sfnt_GetNumGlyphs (matched source)	long sfnt_CountGlyphs(sfntClass *t); // 0x0089C567	reconstruction/src/o1/_unsorted/D1_t2kdigit.cpp:100
+0089C848	sfntGlyphProcA	function	chosen	sfnt_LookupShort (matched source)	void sfntGlyphProcA(void *); // 0x0089C848	reconstruction/src/o1/_unsorted/D1_t2kdigit.cpp:102
+0089C859	sfntGlyphProcB	function	chosen	sfnt_CachedLookup (symbols)	void sfntGlyphProcB(void *); // 0x0089C859	reconstruction/src/o1/_unsorted/D1_t2kdigit.cpp:103
+0089CF9E	sfnt_ReadTables	function	chosen	sfnt_Reload (matched source)	int sfnt_ReadTables(sfntClass *t, InputStream *in, long arg); // 0x0089CF9E	reconstruction/src/o1/_unsorted/D1_t2kdigit.cpp:96
+0089F5C3	GlyphPostB	function	chosen	ReverseContours (matched source)	void GlyphPostB(); // 0x0089F5C3	reconstruction/src/o1/_unsorted/D50_T1GlyphProc.cpp:80
+008A1D6C	FixDiv_8A1D6C	function	machine-made	_FixDiv16 (matched source)	long FixDiv_8A1D6C_0089A92B(long a, long b); // 0x008A1D6C	reconstruction/src/o1/_unsorted/SUB12121952_0089A92B_MU.cpp:56
+008AE770	GetClassID8AE770	function	machine-made	-	uint32_t GetClassID8AE770_00460F40_00460F40(); // 0x008AE770	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:382
+008AE920	GetClassID8AE920	function	machine-made	-	uint32_t GetClassID8AE920_00460F40_00460F40(); // 0x008AE920	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:383
+008AE9A0	GetClassID8AE9A0	function	machine-made	-	uint32_t GetClassID8AE9A0_00460F40_00460F40(); // 0x008AE9A0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:384
+008AEAB0	GetClassID8AEAB0	function	machine-made	-	uint32_t GetClassID8AEAB0_00460F40_00460F40(); // 0x008AEAB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:385
+008AEAC0	GetClassID8AEAC0	function	machine-made	-	uint32_t GetClassID8AEAC0_00460F40_00460F40(); // 0x008AEAC0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:386
+008AEAF0	GetClassID8AEAF0	function	machine-made	-	uint32_t GetClassID8AEAF0_00460F40_00460F40(); // 0x008AEAF0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:387
+008AEBC0	Fn8AEBC0y	function	machine-made	cGZLuaScriptServer::PostMessage (symbols)	void Fn8AEBC0y(int id, uint32_t code, int z); // 0x008AEBC0	reconstruction/src/game/cGZLuaScriptServer/D58_DbgWin860.cpp:749
+008AFD80	Create8AFD80	function	machine-made	-	cIGZUnknown *Create8AFD80_00460F40_00460F40(); // 0x008AFD80	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:189
+008AFFB0	Create8AFFB0	function	machine-made	-	cIGZUnknown *Create8AFFB0_00460F40_00460F40(); // 0x008AFFB0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:190
+008B0040	Create8B0040	function	machine-made	-	cIGZUnknown *Create8B0040_00460F40_00460F40(); // 0x008B0040	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:191
+008B00D0	Create8B00D0	function	machine-made	-	cIGZUnknown *Create8B00D0_00460F40_00460F40(); // 0x008B00D0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:192
+008B2540	Fn8B2540y	function	machine-made	cGZLuaScriptServer::ScriptArgSetupThreadArguments (matched source)	void Fn8B2540y(void *s); // 0x008B2540	reconstruction/src/game/cGZLuaScriptServer/D58_DbgWin860.cpp:750
+008B5A10	Erase5A10	function	chosen	Map8B5A10::erase (matched source)	void Erase5A10(HIt it); // 0x008B5A10	reconstruction/src/game/_unsorted/D40_LuaCtor.cpp:425
+008D319B	OnMessage	function	chosen	cRZRadio::DoMessage (matched source)	bool OnMessage(cRadioMsg *msg); // 0x008D319B	reconstruction/src/o1/cFileTimeCompare/RZDiskRadioShuffle.cpp:419
+008D3DC6	PlayFile	function	chosen	cRZRadio::PlaySong (in use)	bool PlayFile(const cIGZString &file); // 0x008D3DC6	reconstruction/src/o1/cFileTimeCompare/RZDiskRadioShuffle.cpp:212
+008D56C8	~cGZPlayList	destructor	chosen	same: cGZPlayList::~cGZPlayList (matched source); still declared in another source	~cGZPlayList(); // 0x008D56C8	reconstruction/src/o1/cFileTimeCompare/RZDiskRadioShuffle.cpp:108
+008F6D78	C	method	machine-made	_List_base<>::_List_base (matched source)	struct sCtorL { void C(const void *a); }; // 0x008F6D78	reconstruction/src/o1/cGZWWWSystem/BrowserA145.cpp:277
+008FE2C6	Ctor	method	chosen	cHtmlCtx::cHtmlCtx (matched source)	struct sSub8FE2C6_008FC0F6 { void Ctor_008FC0F6(); }; // 0x8FE2C6	reconstruction/src/o1/cGZWinHTML/SUB12220154_008FC0F6_MU.cpp:210
+00900519	Set28	method	chosen	cHtmlImageItem::SetAlt (matched source)	struct cSetF90 { cRZString &Set28(const cRZString &s); }; // 0x900519	reconstruction/src/o1/cElemF90/Html90_b.cpp:80
+00901222	EntityLookup901222	function	machine-made	cHtmlEntities::Lookup (symbols)	cRZString *EntityLookup901222(void *view, cRZString *tmp, cRZString *ent); // 0x901222	reconstruction/src/o1/cGimexLoadD4/D56_GimexLoad.cpp:302
+0090CF54	d26Raw_90CF54	function	machine-made	RZSTLAlloc (matched source)	void *__cdecl d26Raw_90CF54(unsigned int n); // 0x90CF54	reconstruction/src/game/_unsorted/GM3_00421760_M.cpp:3
+0090DDF1	GZCOMD3	function	chosen	GZCOM (symbols)	cIGZCOMD3 *GZCOMD3(); // 0x0090DDF1	reconstruction/src/game/nsGZLua5ThreadLib/D3_luathr.cpp:310
+00910003	memset0	function	chosen	RZFillDwords (matched source)	extern "C" void *__cdecl memset0_0097758B(void *, int, unsigned int); // 0x00910003	reconstruction/src/o1/cBmpConv/SUB12101917_0097758B_MU.cpp:145
+00910855	ConvertLen	function	chosen	RZCharsToBytes (matched source)	uint32_t ConvertLen(const void *src, uint32_t cur, int codepage); // 0x00910855	reconstruction/src/o1/cGZFont/D1_font.cpp:32
+009115F0	DecodeCharB	function	chosen	RZDecodeChar (matched source)	unsigned __cdecl DecodeCharB(const char *p, unsigned *remaining, int mode); // 0x009115F0	reconstruction/src/o1/cGZWinTextEdit/D39_TEMouseDown.cpp:110
+0091163F	DecodeCharA	function	chosen	RZDecodePreviousChar (matched source)	unsigned __cdecl DecodeCharA(const char *p, unsigned *remaining, int mode); // 0x0091163F	reconstruction/src/o1/cGZWinTextEdit/D39_TEMouseDown.cpp:109
+00911A40	CharCheck	function	chosen	RZThaiBreakType (matched source)	int __cdecl CharCheck(unsigned a, unsigned b, int c); // 0x00911A40	reconstruction/src/o1/cGZWinTextEdit/D39_TEMouseDown.cpp:111
+009128A3	d26Tm_9128A3	function	machine-made	Tm8::Year (symbols)	uint32_t __cdecl d26Tm_9128A3_004176E0(); // 0x9128A3	reconstruction/src/game/_unsorted/GM1711_004176E0_MU.cpp:7
+00912C42	d26Tm_912C42	function	machine-made	cRZDate::Previous (matched source)	d26Tm_004176E0 *__cdecl d26Tm_912C42_004176E0(void *buf, int n); // 0x912C42	reconstruction/src/game/_unsorted/GM1711_004176E0_MU.cpp:5
+009130BE	d26Tm_9130BE	function	machine-made	G137D::Set (symbols)	d26Tm_004176E0 *__stdcall d26Tm_9130BE_004176E0(int a, unsigned char b, uint32_t year); // 0x9130BE	reconstruction/src/game/_unsorted/GM1711_004176E0_MU.cpp:4
+009131FA	d26Tm_9131FA	function	machine-made	cRZDate::cRZDate (matched source)	void __cdecl d26Tm_9131FA_004176E0(uint32_t days, int z); // 0x9131FA	reconstruction/src/game/_unsorted/GM1711_004176E0_MU.cpp:6
+0091328C	GetClassID91328C	function	machine-made	RZMessage2StandardClsid (matched source)	uint32_t GetClassID91328C_00460F40_00460F40(); // 0x0091328C	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:388
+009135E8	Create9135E8	function	machine-made	CreateMessage2Standard (matched source)	cIGZUnknown *Create9135E8_00460F40_00460F40(); // 0x009135E8	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:195
+00913C1A	GetGfxSvc	function	chosen	RZGetService0073283C (matched source)	cGfxSvc_00977E93 *GetGfxSvc_00977E93(); // 0x00913C1A	reconstruction/src/o1/_unsorted/SUB12090937_00977E93_MU.cpp:71
+00915EB5	~cVarMem	destructor	chosen	same: cVarMem::~cVarMem (symbols); still declared in another source	~cVarMem(); // 0x00915EB5	reconstruction/src/game/_unsorted/LuaDbg86_k.cpp:424
+00918417	SplitExt13	function	chosen	RZGetFileExtension (matched source)	void __cdecl SplitExt13_0097B813(cIGZString *name, cRZString *out); // 0x00918417	reconstruction/src/o1/cGZDBSegmentDirectoryFiles/SUB12151742_0097B813_MU.cpp:651
+00918C70	~cRZFile	destructor	chosen	same: cRZFile::~cRZFile (matched source); still declared in another source	virtual ~cRZFile(); // 0x00918C70	reconstruction/src/o1/NetworkFileCache/D37_NetScan.cpp:116
+00918C70	~cRZFileLocal	destructor	chosen	same: cRZFileLocal::~cRZFileLocal (symbols); still declared in another source	~cRZFileLocal(); // 0x00918C70	reconstruction/src/o1/cGZScriptTerp/BA53_165.cpp:103
+00918EBA	WS16	constructor	chosen	basic_string<>::basic_string (matched source)	WS16(const WS16 &o); // 0x00918EBA	reconstruction/src/o1/_unsorted/D38_Ime.cpp:38
+0091A93D	SplitStem13	function	chosen	RZPathStem (matched source)	void __cdecl SplitStem13_0097B813(cIGZString *name, cRZString *out, int flag); // 0x0091A93D	reconstruction/src/o1/cGZDBSegmentDirectoryFiles/SUB12151742_0097B813_MU.cpp:650
+0091B2F7	~cRZDirectoryX	destructor	chosen	same: cRZDirectoryX::~cRZDirectoryX (symbols); still declared in another source	~cRZDirectoryX(); // 0x0091B2F7	reconstruction/src/o1/cRZCrashReporterC/RZCrashReporterCtor.cpp:139
+0091B2F7	~tWatcher	destructor	chosen	same: tWatcher::~tWatcher (symbols); still declared in another source	~tWatcher(); // 0x0091B2F7	reconstruction/src/o1/NetworkFileCache/D45_LoadIndex.cpp:174
+0091B6CA	DirExistsD5	function	chosen	cRZDirectory::DoesDirectoryExist (matched source)	bool DirExistsD5_0091BD88(cRZString *path); // 0x0091B6CA	reconstruction/src/o1/cDirItD5/SUB12160924_0091BD88_MU.cpp:65
+0091C947	~cGZPlayListEntry	destructor	chosen	same: cGZPlayListEntry::~cGZPlayListEntry (symbols); still declared in another source	~cGZPlayListEntry(); // 0x0091C947	reconstruction/src/o1/cFileTimeCompare/RZDiskRadioShuffle.cpp:91
+0091CDE3	~cRZIniFile	destructor	chosen	same: cRZIniFile::~cRZIniFile (matched source); still declared in another source	virtual ~cRZIniFile(); // 0x0091CDE3	reconstruction/src/o1/NetworkFileCache/D37_NetScan.cpp:84
+0092BDB5	Init	method	chosen	d38Ios::d38Ios (symbols)	struct d24Sub2 { char d[1]; void Init(); }; // 0x0092BDB5	reconstruction/src/o1/cRZOFStream/D29_Ios.cpp:38
+009312C0	sFmtObj	constructor	chosen	cPixelMasks::cPixelMasks (matched source)	struct sFmtObj_0097758B { char b[20]; sFmtObj_0097758B(void *fmt); }; // 0x009312C0	reconstruction/src/o1/cBmpConv/SUB12101917_0097758B_MU.cpp:81
+00931FD0	Setup	function	chosen	cFoo::outer (matched source)	void Setup_0097758B(sPixDesc_0097758B *src, uint8_t *dstBits, uint32_t dstPitch, uint8_t *srcBits, int srcStride, uint32_t w, uint32_t h, sFmtObj_0097758B *dstFmt); // 0x00931FD0	reconstruction/src/o1/cBmpConv/SUB12101917_0097758B_MU.cpp:85
+00932C23	Ctor	method	chosen	cRZCallbackTimer::cRZCallbackTimer (matched source)	struct cFaderr_008FC0F6 { char b[0x44]; void Ctor_008FC0F6(); }; // 0x932C23	reconstruction/src/o1/cGZWinHTML/SUB12220154_008FC0F6_MU.cpp:208
+009330A5	F99Compress	function	chosen	RefPackCompressCore (matched source)	int __cdecl F99Compress(const unsigned char *src, u32 len, unsigned char *dst, int flag); // 0x009330A5	reconstruction/src/o1/_unsorted/Snd93f_qfs.cpp:13
+00935361	cF99BeD	constructor	chosen	cAdDerived::cAdDerived (matched source)	struct cF99BeD { unsigned char d[0x44]; cF99BeD(const char *name, cIFxAd *sink, bool flag); }; // 0x00935361	reconstruction/src/o1/cF99LogIfX/Snd93f_log4.cpp:124
+00937880	QIImpl	function	chosen	cF99StrmV::QueryInterface (matched source)	void QIImpl(); // 0x00937880	reconstruction/src/o1/cF99Strm/Snd93f_strm.cpp:106
+009378A5	RelImpl	function	chosen	cSndRefObject::Release (matched source)	void RelImpl(); // 0x009378A5	reconstruction/src/o1/cF99Strm/Snd93f_strm.cpp:107
+0093BAEF	~cF99ListD5	destructor	chosen	same: cF99ListD5::~cF99ListD5 (symbols); still declared in another source	~cF99ListD5(); // 0x0093BAEF	reconstruction/src/o1/cGZMessageQueueManager2/D39_QM158Ctor.cpp:126
+0093F7EB	C	method	machine-made	_List_base<>::_List_base (matched source)	struct sCtorL2 { void C(const void *a); }; // 0x0093F7EB	reconstruction/src/o1/cGZWWWSystem/BrowserA145.cpp:278
+00940DA8	GetCodePage	function	chosen	GetSize (matched source)	int GetCodePage(); // 0x00940DA8	reconstruction/src/o1/cGZWinScrollbar/D82_ScrollX_PaintImageSB.cpp:64
+0094C47C	AddRefX	function	chosen	cSib::AddRef (chosen)	uint32_t AddRefX(); // 0x0094C47C	reconstruction/src/o1/cHost/HostSetProv138.cpp:62
+0095E6F0	Dump95E6F0	function	machine-made	DumpButton (matched source)	void Dump95E6F0(void *win, cTextBuf *dst); // 0x0095E6F0	reconstruction/src/o1/cNode2/GZWinPropDump1.cpp:866
+0095F9B0	Dump95F9B0	function	machine-made	DumpTab (matched source)	void Dump95F9B0(void *win, cTextBuf *dst); // 0x0095F9B0	reconstruction/src/o1/cNode2/GZWinPropDump1.cpp:867
+009613EE	Dump9613EE	function	machine-made	-	void Dump9613EE(void *win, cTextBuf *dst); // 0x009613EE	reconstruction/src/o1/cNode2/GZWinPropDump1.cpp:870
+009647FB	Dump9647FB	function	machine-made	-	void Dump9647FB(void *win, cTextBuf *dst); // 0x009647FB	reconstruction/src/o1/cNode2/GZWinPropDump1.cpp:868
+00969AD5	Ctor	method	chosen	hash_map<>::hash_map (matched source)	struct sCVTr { char b[0x14]; void Ctor(); }; // 0x969AD5	reconstruction/src/o1/cHTMLDocument/D49_HtmlLookup.cpp:311
+0096D8D0	tReadRecFile	constructor	chosen	cGZDBReadRecordPackedFile::cGZDBReadRecordPackedFile (matched source)	tReadRecFile_0096EF83(uint32_t offset, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag); // 0x0096D8D0	reconstruction/src/o1/cGZDBSegmentPackedFile/SUB12101706_0096EF83_MU.cpp:827
+0096D9D1	tReadRecRAM	constructor	chosen	cGZDBReadRecordRAM::cGZDBReadRecordRAM (matched source)	tReadRecRAM_0096EF83(void *shared, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag); // 0x0096D9D1	reconstruction/src/o1/cGZDBSegmentPackedFile/SUB12101706_0096EF83_MU.cpp:819
+0096DA30	tReadRecRAM	constructor	chosen	cGZDBReadRecordRAM::cGZDBReadRecordRAM (matched source)	tReadRecRAM_0096EF83(uint8_t *data, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag); // 0x0096DA30	reconstruction/src/o1/cGZDBSegmentPackedFile/SUB12101706_0096EF83_MU.cpp:820
+0096DCBC	Open	function	chosen	cGZDBSerialRecordAsIGZFile::Close (matched source)	virtual bool Open(); // 0x0096DCBC	reconstruction/src/o1/cFreshPlayer/SUB12270351_00947F58_MU.cpp:376
+0096E93A	~cGZDBSerialRecordAsIGZFile	destructor	chosen	same: cGZDBSerialRecordAsIGZFile::~cGZDBSerialRecordAsIGZFile (matched source); still declared in another source	~cGZDBSerialRecordAsIGZFile(); // 0x0096E93A	reconstruction/src/o1/cFreshPlayer/LeafLoad138.cpp:368
+009700E5	~cGZDBWriteRecordPackedFile	destructor	chosen	cGZDBSegmentPackedFile::~cGZDBSegmentPackedFile (matched source); still declared in another source	virtual ~cGZDBWriteRecordPackedFile(); // 0x009700E5	reconstruction/src/o1/cGZDBRecordBase/GZDBRecDel96.cpp:567
+00970E67	tWriteRecRAM	constructor	chosen	cGZDBWriteRecordPackedFile::cGZDBWriteRecordPackedFile (matched source)	tWriteRecRAM(uint8_t *data, uint32_t size, const cGZPersistResourceKey &key, cGZDBSegmentPackedFile *segment, bool flag); // 0x00970E67	reconstruction/src/o1/cGZDBSegmentPackedFile/F196_f119.cpp:845
+00975363	GetDirector975363	function	machine-made	GetGZResManCOMDirector (in use)	cRZCOMDllDirector *GetDirector975363_00460F40_00460F40(); // 0x00975363	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:209
+00979648	Check12	function	chosen	tRec44::SeekPos (matched source)	bool Check12(uint32_t a); // 0x00979648	reconstruction/src/o1/_unsorted/PRM_009795CC_M.cpp:39
+00979670	Check11	function	chosen	tRec44::SeekRel (matched source)	bool Check11(uint32_t a); // 0x00979670	reconstruction/src/o1/_unsorted/PRM_009795CC_M.cpp:40
+0097FBE9	~cGZPropertyArrayUint32	destructor	chosen	same: cGZPropertyArrayUint32::~cGZPropertyArrayUint32 (matched source); still declared in another source	virtual ~cGZPropertyArrayUint32(); // 0x0097FBE9	reconstruction/src/o1/cGZPropertyFile/PropFile164.cpp:176
+009898E0	GetDirector9898E0	function	machine-made	GetCOMDirector246B917A (matched source)	cRZCOMDllDirector *GetDirector9898E0_00460F40_00460F40(); // 0x009898E0	reconstruction/src/game/cSC4COMDirector/MB_00460F40_MUU.cpp:210
+009952C1	Reset	function	chosen	-	void Reset(void); // 0x009952C1	reconstruction/src/o1/_unsorted/D38_Ime.cpp:70
+00995D3D	Cand2	function	chosen	-	void Cand2(void); // 0x00995D3D	reconstruction/src/o1/_unsorted/D38_Ime.cpp:71
+0099623C	CmpWS	function	chosen	-	bool CmpWS(WS16 *a, WS16 *b); // 0x0099623C	reconstruction/src/o1/_unsorted/D38_Ime.cpp:67
+009962D9	Char	function	chosen	-	void Char(void *hwnd, unsigned ch, int a, int b); // 0x009962D9	reconstruction/src/o1/_unsorted/D38_Ime.cpp:68
+009968A6	Cand	function	chosen	-	void Cand(void *hwnd, unsigned msg, unsigned wp, int lp); // 0x009968A6	reconstruction/src/o1/_unsorted/D38_Ime.cpp:69
+0099BFAC	SetFillRGB	function	chosen	cGZWin::SetFillColorRGB (matched source)	void SetFillRGB(unsigned char r, unsigned char g, unsigned char b); // 0x0099BFAC	reconstruction/src/o1/cGZWinScrollbar/D82_ScrollX_PaintImageSB.cpp:62
+009A841F	ListClear	function	chosen	clear (matched source)	void ListClear(); // 0x009A841F	reconstruction/src/o1/cGZWinGrid/D44_LangSetMinMax.cpp:40
+009BC5CC	IsSepCh	function	chosen	IsSpaceChar (matched source)	bool __cdecl IsSepCh(unsigned c); // 0x009BC5CC	reconstruction/src/o1/cGZWinTextEdit/D39_TEMouseDown.cpp:106
+009BCCAF	ScrollCB	function	chosen	PostTextEditMsg (matched source)	void __cdecl ScrollCB(void *w); // 0x009BCCAF	reconstruction/src/o1/cGZWinScrollbar/D82_ScrollX_PaintImageSB.cpp:66
+009BD16C	BlinkCB	function	chosen	cGZWinTextEdit::PostBlinkMsg (matched source)	void __cdecl BlinkCB(void *w); // 0x009BD16C	reconstruction/src/o1/cGZWinScrollbar/D82_ScrollX_PaintImageSB.cpp:65
+009DCCA0	NodeRefill181	function	chosen	Refill147 (matched source)	void *__cdecl NodeRefill181(unsigned n); // 0x009DCCA0	reconstruction/src/o1eh/std/F181_alloc.cpp:20
+009F0543	toupper	function	chosen	G162Lower (symbols)	extern "C" int __cdecl toupper(int c); // 0x009F0543	reconstruction/src/o1/_unsorted/Snd93f_qfs.cpp:8
+009F5BDF	ExcB	constructor	chosen	bad_cast::bad_cast (symbols)	struct ExcB { char d[12]; ExcB(const char *m); ExcB(const ExcB &o) { *(__int64 *)d = *(const __int64 *)o.d; *(int *)(d + 8) = *(const int *)(o.d + 8); } }; // 0x009F5BDF	reconstruction/src/o1/cGZWinMgrBase/D37_SvcBase.cpp:159
+00A6D837	~cSpinTimer	destructor	chosen	same: cSpinTimer::~cSpinTimer (symbols); still declared in another source	~cSpinTimer(); // 0x00A6D837	reconstruction/src/game/cSC4App/GM1308_00449340_M.cpp:367
+00A6D936	~cRZFastCompression3	destructor	chosen	same: cRZFastCompression3::~cRZFastCompression3 (symbols)	virtual ~cRZFastCompression3(); // 0x00A6D936	reconstruction/src/o1/cGZDBSegmentPackedFile/D40_PackRec.cpp:778
+00A80810	gVt_A80810	data	machine-made	cRZString::vtable (matched source)	extern void *gVt_A80810[]; // 0xA80810	reconstruction/src/game/_unsorted/D39_StrAllocB.cpp:77
+00AC450C	kStencilOp	data	chosen	-	extern const uint32_t kStencilOp[]; // 0x00AC450C	reconstruction/src/game/_unsorted/F183_enum.cpp:337
+00AE5540	hex_lo	data	chosen	-	extern const char hex_lo[]; // 0x00AE5540	reconstruction/src/o1/cGZWinMgrBase/D37_SvcBase.cpp:44
+00AE5554	hex_hi	data	chosen	-	extern const char hex_hi[]; // 0x00AE5554	reconstruction/src/o1/cGZWinMgrBase/D37_SvcBase.cpp:45
+00AED0A0	kIIDDirect3D7	data	chosen	IID_IDirect3D7 (symbols)	extern const char kIIDDirect3D7[16]; // 0x00AED0A0	reconstruction/src/game/cDXContext/DX7Context.cpp:543
+00B09708	gTravelTypeNames	data	chosen	-	extern const char *gTravelTypeNames_004CF2B0[9]; // 0x00B09708	reconstruction/src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp:475
+00B0972C	gNetworkNames	data	chosen	-	extern const char *gNetworkNames_004CF2B0[6]; // 0x00B0972C	reconstruction/src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp:474
+00B1341D	gB1341D	data	machine-made	-	extern u8 gB1341D; // 0xB1341D	reconstruction/src/game/_unsorted/D39_StrAllocB.cpp:11
+00B179F4	gFilePool	data	chosen	DAT (symbols)	extern tRecPool_0096EF83 gFilePool_0096EF83; // 0x00B179F4	reconstruction/src/o1/cGZDBSegmentPackedFile/SUB12101706_0096EF83_MU.cpp:780
+00B17A04	gRamPool	data	chosen	DAT (symbols)	extern tRecPool_0096EF83 gRamPool_0096EF83; // 0x00B17A04	reconstruction/src/o1/cGZDBSegmentPackedFile/SUB12101706_0096EF83_MU.cpp:779
+00B17A10	gDBReadRecordRAMFreeList	data	chosen	gPoolHeadA (symbols)	extern void *gDBReadRecordRAMFreeList; // 0x00B17A10	reconstruction/src/o1/cGZDBRecordBase/GZDBRecDel96.cpp:362
+00B17A20	gDBWriteRecordPFFreeList	data	chosen	gPoolHeadB (symbols)	extern void *gDBWriteRecordPFFreeList; // 0x00B17A20	reconstruction/src/o1/cGZDBRecordBase/GZDBRecDel96.cpp:363
+00B18EB8	gen1_stdio	data	chosen	gen2_stdio (symbols)	extern FILE gen1_stdio[]; // 0xB18EB8	reconstruction/src/icl/_unsorted/GEN1_JP2_M.cpp:67
+00B18EC8	gen1_quiet	data	chosen	gen2_quiet (symbols)	extern int gen1_quiet; // 0xB18EC8	reconstruction/src/icl/_unsorted/GEN1_JP2_M.cpp:66
+00B207DC	g_d26_B207DC	data	machine-made	DAT (symbols)	extern d26Sb *g_d26_B207DC; // 0xB207DC	reconstruction/src/game/_unsorted/GM3_00421760_M.cpp:11
+00B207E4	g_d26_B207E4	data	machine-made	gMemSvc (symbols)	extern d26Sb *g_d26_B207E4; // 0xB207E4	reconstruction/src/game/_unsorted/GM3_00421760_M.cpp:13
+00B43D28	gLandfillSimulator	data	chosen	DAT (symbols)	extern cISC4LandfillSimulator_004CF2B0 *gLandfillSimulator_004CF2B0; // 0x00B43D28	reconstruction/src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp:473
+00B43DA0	gPowerSimulator	data	chosen	DAT (symbols)	extern cISC4PowerSimulator_004CF2B0 *gPowerSimulator_004CF2B0; // 0x00B43DA0	reconstruction/src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp:470
+00B43DB4	gCivicBuildingSimulator	data	chosen	gCivicSim (symbols)	extern cISC4CivicBuildingSimulator_004121D0 *gCivicBuildingSimulator_004121D0; // 0x00B43DB4	reconstruction/src/game/cSC4AdvisorCityPlanning/SUB12270351_004121D0_MU.cpp:557
+00B540A0	gB540A0	data	machine-made	gSnd91A0 (symbols)	extern void *gB540A0; // 0x00B540A0	reconstruction/src/o1/cBufV/SndListener3D.cpp:75
+00B624A4	gTagMap	data	chosen	gHtmlTagTable (symbols)	extern cTagMap gTagMap; // 0xB624A4	reconstruction/src/o1/cGZWWWSystem/D4_reply.cpp:91
+00B62940	gRZCrashReporterX	data	chosen	gRZCrashReporter (symbols)	extern cRZCrashReporterX *gRZCrashReporterX; // 0x00B62940	reconstruction/src/o1/cRZCrashReporterC/RZCrashReporterCtor.cpp:187
+00B62B00	g_crc32	data	chosen	-	extern u32 g_crc32[256]; // 0x00B62B00	reconstruction/src/o1/_unsorted/Snd93f_qfs.cpp:10
+00B62F00	g_crc24	data	chosen	-	extern u32 g_crc24[256]; // 0x00B62F00	reconstruction/src/o1/_unsorted/Snd93f_qfs.cpp:9
+00B63300	g_crcReady	data	chosen	-	extern bool g_crcReady; // 0x00B63300	reconstruction/src/o1/_unsorted/Snd93f_qfs.cpp:11
+00BAC058	g_bac058	data	machine-made	gGraphicSystem (symbols)	extern void *g_bac058; // 0x00BAC058	reconstruction/src/o1/cGZWinGenTitleBar/D80_WinLayout.cpp:34
+00BAC064	g_gridDepth	data	chosen	gGridUpdateDepth (symbols)	extern int g_gridDepth_009AECB7; // 0x00BAC064	reconstruction/src/o1/cGZWinGrid/SUB12101917_009AECB7_MU.cpp:36

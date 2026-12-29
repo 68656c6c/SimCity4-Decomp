@@ -76,13 +76,6 @@ private:
 };
 
 extern "C" long __cdecl time(long *t);
-bool RZStringsDiffer_008F94F9(const cRZString *a, const cRZString *b);   // 0x00454BB0
-bool RZFileExists_008F94F9(const cIGZString &path);                      // 0x00919E96
-class cRZFile
-{
-public:
-	static bool Remove(const cIGZString &path);                 // 0x0091A1A6
-};
 
 struct sPair2_008F94F9
 {
@@ -110,20 +103,6 @@ struct sEntry94_008F94F9
 	uint32_t i4c;
 	sInts16_008F94F9 arr;
 	int i90;
-};
-
-struct cBrowserString_008F94F9
-{
-	uint8_t data[0x14];
-	cBrowserString_008F94F9(const char *s);   // 0x00408480 (cRZString's)
-	~cBrowserString_008F94F9();               // 0x00414250
-};
-
-struct cURL_008F94F9
-{
-	char data[0xC0];
-	cURL_008F94F9(int a);    // 0x00821C60
-	~cURL_008F94F9();        // 0x008128A0
 };
 
 // cRZCookieManager::ParseCookieText: splits the cookie text in e->s0 on ';' into name=value pairs, reads the known keywords into the entry and fills the default domain and path from the request URL

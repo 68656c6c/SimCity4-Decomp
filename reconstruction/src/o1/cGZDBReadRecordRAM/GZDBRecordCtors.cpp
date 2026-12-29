@@ -12,7 +12,6 @@
 #include "cRZString.h"
 
 typedef void *HANDLE;
-extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);
 
 class cIGZString;
 class cIGZVariant;

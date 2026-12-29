@@ -113,8 +113,6 @@ public:
 	virtual bool DoMessage(void *message) = 0;
 };
 
-void OnRefreshTimer(void *window);   // 0x008FA31D
-
 class cGZWinHTML : public cGZWin, public cIGZWinHTML, public cIGZMessageTarget2
 {
 public:

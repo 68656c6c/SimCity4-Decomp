@@ -147,41 +147,6 @@ private:
 };
 
 
-class cIGZPersistResMan_0094A4D8 : public cIGZUnknown
-{
-public:
-	virtual void U03() = 0; virtual void U04() = 0; virtual void U05() = 0; virtual void U06() = 0;
-	virtual void U07() = 0; virtual void U08() = 0; virtual void U09() = 0; virtual void U10() = 0;
-	virtual void U11() = 0; virtual void U12() = 0; virtual void U13() = 0; virtual void U14() = 0;
-	virtual void U15() = 0; virtual void U16() = 0; virtual void U17() = 0; virtual void U18() = 0;
-	virtual void U19() = 0; virtual void U20() = 0; virtual void U21() = 0; virtual void U22() = 0;
-	virtual void U23() = 0; virtual void U24() = 0; virtual void U25() = 0; virtual void U26() = 0;
-	virtual void U27() = 0; virtual void U28() = 0; virtual void U29() = 0; virtual void U30() = 0;
-	virtual void U31() = 0;
-	virtual bool FindFileSource_0094A4D8(const cIGZString &name, cIGZUnknown **source) = 0;   // +0x80
-};
-
-class cIGZFileSource_0094A4D8 : public cIGZUnknown
-{
-public:
-	virtual void U03() = 0; virtual void U04() = 0; virtual void U05() = 0; virtual void U06() = 0;
-	virtual void U07() = 0; virtual void U08() = 0; virtual void U09() = 0; virtual void U10() = 0;
-	virtual void U11() = 0; virtual void U12() = 0; virtual void U13() = 0; virtual void U14() = 0;
-	virtual void U15() = 0; virtual void U16() = 0; virtual void U17() = 0;
-	virtual bool ResolvePath_0094A4D8(const cIGZString &name, cRZString &path) = 0;   // +0x48
-};
-
-// the resource manager service pointer (constructor 0x004496C0, destructor 0x004495C0)
-class cResManPtrWS_0094A4D8
-{
-public:
-	cResManPtrWS_0094A4D8();
-	~cResManPtrWS_0094A4D8();
-	cIGZPersistResMan_0094A4D8 *operator->() const { return p; }
-private:
-	cIGZPersistResMan_0094A4D8 *p;
-};
-
 extern "C" void __cdecl free(void *);
 extern "C" void *__cdecl malloc(unsigned int);
 
@@ -205,21 +170,6 @@ public:
 	void Decode_0094A4D8(const uint8_t *frame, uint32_t size, int32_t flags);   // 0x0094A079
 	int Synth_0094A4D8(void **buffers, uint32_t channels);   // 0x0094A0E4
 };
-
-// a file path split into parts (constructor 0x0091C2C5, destructor 0x0043AF80)
-class cFilePathParts_0094A4D8
-{
-public:
-	cFilePathParts_0094A4D8(const cRZString &path);
-	~cFilePathParts_0094A4D8();
-	cRZString *GetExtension_0094A4D8();   // 0x0091C31F
-	cRZString parts[5];
-};
-
-extern std::string gMp3Extension_0094A4D8;   // 0x00B63528
-
-// 0x0094A2C1: parse an MP3 frame header (4 bytes) into the frame description at out
-void ParseMp3Header_0094A4D8(const uint8_t *header, int32_t *out);
 
 class cWaveStream_0094A4D8 : public cIGZUnknown
 {

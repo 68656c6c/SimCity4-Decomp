@@ -1,14 +1,10 @@
 //@@block 00779FE0
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned int undefined4;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -241,91 +237,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-int * __fastcall FUN_00777eb0(int arg1, int _edx, int *arg2);
-void  FUN_00777f10(...);
-undefined4 __fastcall FUN_00777f20(undefined4 arg1, int _edx, byte arg2);
-void __fastcall FUN_00778060(int arg1);
-void __fastcall FUN_007781a0(int arg1);
-void __fastcall FUN_00778290(int arg1, int _edx, int arg2);
-void __fastcall FUN_00778430(int arg1);
-void __fastcall FUN_00778470(int arg1);
-void __fastcall GZOnAttach_00778630(int arg1);
-void __fastcall FUN_00778810(int arg1);
-int * __fastcall FUN_007789c0(int *arg1, int _edx, int *arg2, undefined1 arg3);
-undefined4 * __fastcall FUN_00778b00(undefined4 *arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_00778bf0(int *arg1);
-undefined4 * __fastcall FUN_00778c10(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void  FUN_00778cc0(...);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall GZOnOK_00778CD0(int arg1);
-undefined4  FUN_00778d80(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
-undefined4 __fastcall FUN_00778df0(undefined4 arg1, int _edx, byte arg2);
-void __fastcall FUN_00778e20(int arg1, int _edx, int *arg2, undefined4 arg3, undefined **arg4);
-void __fastcall FUN_00779060(int arg1);
-undefined4  FUN_00779600(int *arg1, int *arg2);
-int  FUN_00779b80(int *arg1);
 undefined4 *  FUN_00779fe0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
-undefined4 *  FUN_0077a030(undefined4 *arg1, int arg2, undefined4 *arg3);
-undefined4 *  FUN_0077a080(undefined4 *arg1, int arg2, undefined4 *arg3);
-undefined4 *  FUN_0077a120(undefined4 *arg1, int arg2, undefined4 *arg3);
-undefined4 __fastcall FUN_0077a1a0(int arg1);
-void __fastcall FUN_0077a480(int arg1, int _edx, int *arg2, uint arg3, uint arg4);
-void __fastcall FUN_0077a6f0(int arg1, int _edx, int *arg2, uint arg3, uint arg4);
-void __fastcall FUN_0077a960(int arg1, int _edx, int *arg2, uint arg3);
-undefined4 *  FUN_0077ac20(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
-undefined4 *  FUN_0077ac60(undefined4 *arg1, int arg2, undefined4 *arg3);
-/* WARNING: Removing unreachable block (ram,0x0077ae21) */ void __fastcall FUN_0077ada0(int arg1);
-void  FUN_0077b7b0(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-void  add_image_button2_0077B960(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-uint FUN_00407fa0(...);
-uint FUN_004089b0(...);
-uint FUN_00411870(...);
-uint FUN_00411df0(...);
-uint FUN_004177f0(...);
-uint FUN_004425c0(...);
-uint FUN_0044d3a0(...);
-uint FUN_0048ff50(...);
-uint FUN_004a58d0(...);
-uint FUN_004f20a0(...);
-uint FUN_0051ca60(...);
-uint FUN_005e55e0(...);
-uint FUN_005e5620(...);
-uint FUN_005f9ab0(...);
-uint FUN_00602b70(...);
-uint FUN_00602be0(...);
-uint FUN_00603040(...);
-uint FUN_00603580(...);
-uint FUN_00777bb0(...);
-uint FUN_00777e50(...);
-uint FUN_00778390(...);
-uint FUN_00778ab0(...);
-uint FUN_00778b50(...);
-uint FUN_00778ba0(...);
-uint FUN_00779850(...);
-uint FUN_0077a390(...);
-uint FUN_0078dd80(...);
-uint FUN_008793ec(...);
-uint FUN_0090cf54(...);
-uint FUN_0090cf63(...);
-uint FUN_0090d957(...);
-uint FUN_0090ddf1(...);
-uint FUN_0090f574(...);
-uint FUN_00913c1a(...);
-uint FUN_00913c72(...);
-uint FUN_0091977c(...);
-uint FUN_009dd1d0(...);
-extern undefined DAT_00000010;
-extern undefined DAT_00b207e0;
-extern undefined DAT_00b43c94;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43d5c;
-extern undefined DAT_00b43d90;
-extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00ab5440;
-extern undefined PTR_FUN_00ab5454;
-extern undefined PTR_PTR_00a83524;
-extern undefined _DAT_00001000;
-extern uint iRam00000000;
-extern uint iRam00000001;
 
 /* mac: cSC4DialogWinProcBase::GetBtnControl (mac 002ebe0e, fp) */
 

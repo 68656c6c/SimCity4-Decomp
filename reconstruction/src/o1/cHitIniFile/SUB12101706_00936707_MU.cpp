@@ -67,12 +67,6 @@ protected:
 	uint32_t refCount;
 };
 
-extern "C" void __cdecl RZStringSprintf_00936707(cRZString *string, const char *format, ...);
-// (copies a plain string into a cRZString)
-void RZCharStringToRZString_00936707(const std::string &text, cRZString &result);   // 0x0090FBE5
-void RZBinaryToHex_00936707(const void *data, uint32_t size, char *hex);        // 0x0090FEF4
-bool RZHexToBinary_00936707(const char *hex, uint32_t length, void *data);      // 0x0090FF33
-
 class cIGZFile : public cIGZUnknown
 {
 public:
@@ -95,21 +89,6 @@ public:
 	virtual void GetOpenModes(uint32_t *access, uint32_t *creation, uint32_t *sharing) = 0;
 };
 
-class cRZThread_00936707
-{
-public:
-	static void SleepCurrentThread_00936707(uint32_t microseconds);   // 0x009205A0
-};
-
-class cRZFile
-{
-public:
-	cRZFile();                            // 0x00918B96
-	cRZFile(const cIGZString &path);      // 0x00918C00
-private:
-	uint8_t data[0x80];
-};
-
 // +0x1C: the sections (12 bytes)
 class cRZIniFileSections_00936707
 {
@@ -120,16 +99,6 @@ public:
 	void *find(const cRZString &name);   // 0x00662840 (the node, or the header)
 	void *header;
 	void *data[2];   // (leftmost node is the header's +8)
-};
-
-// (the nodes of the red-black trees: STLport's _Rb_tree_node_base, then the key at +0x10)
-struct cRZIniTreeNode_00936707
-{
-	int color;
-	cRZIniTreeNode_00936707 *parent, *left, *right;
-	cRZString key;       // +0x10
-	// the value follows at +0x24
-	static cRZIniTreeNode_00936707 *Increment_00936707(cRZIniTreeNode_00936707 *node);   // 0x0040D4C0
 };
 
 // +0x28: the entries, (key, value) string pairs (12 bytes)
@@ -194,41 +163,7 @@ protected:
 	T *srv;
 };
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();   // 0x0090DDF1
-
 unsigned long RZStringToULong_00936707(const char *text);   // 0x0090FE93
-
-class cIGZService106077D2_00936707 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual cIGZString *GetSoundPath_00936707() = 0;   // +0x50
-};   // the sound service 0x106077D2
-
-class cISndRegistry_00936707;
-class cISndFactory_00936707;
-class cISndNamed_00936707;
 
 class cIGZServiceBB1BD9A8_00936707 : public cIGZUnknown
 {
@@ -279,72 +214,7 @@ public:
 	virtual void Slot46(uint32_t id, uint32_t value) = 0;   // +0xB8
 };
 
-class cIGZService3AF85BB7_00936707 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Slot15(void *object) = 0;   // +0x3C
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Slot25(cIGZUnknown *object, uint32_t id) = 0;   // +0x64
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual bool Slot28(uint32_t id, uint32_t iid, void **outPtr) = 0;   // +0x70
-};
-
-typedef cRZSysServPtrGame<cIGZService106077D2_00936707, 0x106077D2, 0x23CECBA0> cSoundServicePtr_00936707;
 typedef cRZSysServPtrGame<cIGZServiceBB1BD9A8_00936707, 0xBB1BD9A8, 0x1B2CE671> cSoundLogServicePtr_00936707;
-typedef cRZSysServPtrGame<cIGZService3AF85BB7_00936707, 0x3AF85BB7, 0x1AF85BFB> cSoundCreateServicePtr_00936707;
-
-class cIGZService0073283C_00936707 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Slot19(uint32_t classId, uint32_t key, uint32_t flags) = 0;   // +0x4C
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Unused25() = 0;
-	virtual void Unused26() = 0;
-	virtual void Slot27(cIGZUnknown *object) = 0;   // +0x6C
-	virtual void Slot28(cIGZUnknown *object) = 0;   // +0x70
-};
-typedef cRZSysServPtrGame<cIGZService0073283C_00936707, 0x0073283C, 0xC416025C> cResFactoryServicePtr_00936707;
 
 #include <set>
 #include <map>
@@ -410,55 +280,10 @@ private:
 
 
 
-// ---- the section readers ----
-typedef std::map<uint32_t, cRZString> tSndEntryMap_00936707;
-
 // (the game's copy of this template function, 0x00408AE0, is used, not a new one)
 namespace std {
 template <> string operator+<char, char_traits<char>, allocator<char> >(const string &, const string &);
 }
-
-class cISndFactory_00936707 : public cIGZUnknown
-{
-public:
-	virtual void *Slot3() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Slot15(uint32_t a, uint32_t b) = 0;
-	virtual void Slot16(bool flag) = 0;
-};
-
-class cISndEntrySink_00936707 : public cIGZUnknown
-{
-public:
-	virtual void Slot3(uint32_t key, cRZString *value, uint32_t a, uint32_t b) = 0;
-};
-
-
-
-
-
-extern tSndEntryMap_00936707 gSndNames_00936707;   // 0x00B633A8
-
-class cISndSegmentLoader_00936707 : public cIGZUnknown
-{
-public:
-	virtual void Slot3(uint32_t key, const cRZString &path, uint32_t flags) = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Slot6_00936707(uint32_t a, uint32_t b) = 0;
-};
-
-bool __cdecl RZFileExists_00936707(const cIGZString &path);   // 0x00919E96 (cRZFile::FileExists)
 
 class cISndTarget_00936707
 {
@@ -483,19 +308,6 @@ public:
 	virtual void Unused11() = 0;
 	virtual cISndTarget_00936707 *Slot12() = 0;
 };
-
-class cISndPropertySet_00936707 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Slot4_00936707(uint32_t key, const cIGZString &text) = 0;
-};
-
-
-
-
-
-
 
 #pragma code_seg(".text$00936707")
 bool cSndConfig_00936707::AddGroupEntry(uint32_t id, cRZString &text)

@@ -128,9 +128,6 @@ struct cIDom : public cIGZUnknown
 	virtual void Do8(uint32_t a) = 0;
 	virtual void SetName(const cRZString &name, uint32_t index) = 0;   // slot 9
 };
-// a value holder (interface 0x9A4527CB)
-struct cIT3 : public cIGZUnknown { virtual void Take(void *p) = 0; };
-struct cIVal4 : public cIGZUnknown { virtual void s3() = 0; virtual void Use(cIGZUnknown *p) = 0; };
 struct cIVal : public cIGZUnknown
 {
 	virtual cIGZUnknown *Get() = 0;      // slot 3
@@ -149,25 +146,6 @@ struct cIItem : public cIGZUnknown
 	virtual void s8() = 0;
 	virtual void Flag(uint32_t v) = 0;   // slot 9
 };
-// the (resource) service pointers
-struct cResPtr { void *p; cResPtr(); ~cResPtr(); };   // 0x004496C0, 0x004495C0
-struct cSvcPtr { void *p; cSvcPtr(); ~cSvcPtr(); };   // 0x004177C0, 0x004177F0
-// a bound object (slot 14 takes the key)
-struct cIResMan : public cIGZUnknown
-{
-	virtual void s3() = 0; virtual void s4() = 0; virtual void s5() = 0; virtual void s6() = 0;
-	virtual void s7() = 0; virtual void s8() = 0; virtual void s9() = 0; virtual void s10() = 0;
-	virtual void s11() = 0; virtual void s12() = 0; virtual void s13() = 0;
-	virtual bool Lookup(cKey3 *key) = 0;   // slot 14
-};
-struct cISvc : public cIGZUnknown
-{
-	virtual cIGZUnknown *Sub() = 0;   // slot 3
-};
-struct cSvcObj { virtual void v0(); };
-
-extern "C" int __cdecl sprintf(char *buffer, const char *format, ...);   // 0x009F06B2
-unsigned long __cdecl RZHexToULong(const char *hex);   // 0x0090FCEF
 
 struct cTargetList
 {
@@ -181,8 +159,6 @@ struct cTargetList
 	void pop_front();                          // 0x009D6185
 	void remove(cIGZUnknown *const &p);        // 0x009D74D9
 };
-
-struct cStrInit { void Construct(); };   // 0x00578390 (a cRZString default constructor)
 
 class cIFA0 : public cIGZUnknown
 {
@@ -221,19 +197,6 @@ class cIFA4 : public cIGZUnknown
 public:
 	virtual bool Event(cIGZUnknown *target, uint32_t op, cPropBag *bag) = 0;
 };
-
-struct cITarget : public cIGZUnknown
-{
-	virtual void t3() = 0; virtual void t4() = 0; virtual void t5() = 0; virtual void t6() = 0;
-	virtual void t7() = 0; virtual void t8() = 0; virtual void t9() = 0;
-	virtual void SetText(cRZString *s, void *x) = 0;
-	virtual void SetTextOnly(cRZString *s) = 0;
-};
-struct cIType : public cIGZUnknown
-{
-	virtual uint32_t Type() = 0;   // slot 3
-};
-struct cIText : public FillB<cIType, 0xdc / 4 - 4> { virtual void GetText(cRZString *out) = 0; };   // slot 55
 
 class cClassFA3562FB : public cIFA0, public cIFA1, public cIFA2, public cIFA3, public cIFA4, public cRZSystemService
 {
@@ -406,7 +369,6 @@ bool cClassFA3562FB::Detach(cIGZUnknown *p, void *unused)
 	}
 	return true;
 }
-struct cIPair : public FillB<cIGZUnknown, 38> { virtual uint32_t A() = 0; virtual uint32_t B() = 0; };   // slots 41, 42
 #pragma code_seg(".text$0094B354")
 cIGZUnknown *cClassFA3562FB::Front()
 {

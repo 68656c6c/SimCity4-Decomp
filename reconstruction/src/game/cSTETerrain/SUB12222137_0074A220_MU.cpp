@@ -1,7 +1,8 @@
+#include "cRZRect.h"
+
 #define SLOT_0074A220(n) virtual void vfn_0x##n();
 #define SLOT4_0074A220(n) SLOT_0074A220(n##0) SLOT_0074A220(n##4) SLOT_0074A220(n##8) SLOT_0074A220(n##c)
 
-struct cRZRect { int left, top, right, bottom; };
 struct cTerrainCell_0074A220
 {
 	float altitude;

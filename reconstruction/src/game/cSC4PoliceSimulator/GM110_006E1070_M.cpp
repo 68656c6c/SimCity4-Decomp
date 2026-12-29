@@ -1,7 +1,4 @@
 struct G110N_006E1070 { G110N_006E1070 *next; int pad; int val; };
-struct G110I_006E1070 {
-    virtual void v0();
-};
 struct G110_006E1070 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

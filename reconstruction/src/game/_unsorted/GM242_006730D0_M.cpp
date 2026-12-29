@@ -1,4 +1,3 @@
-struct S006730D0_006730D0 { int q[4]; };
 struct Sub006730D0_006730D0 { int a,b,c,d,e,f,g; void Init_00672060(const Sub006730D0_006730D0* v); };
 struct Val006730D0_006730D0 { unsigned key; Sub006730D0_006730D0 s; };
 struct Node006730D0_006730D0 { int color; Node006730D0_006730D0* parent; Node006730D0_006730D0* left; Node006730D0_006730D0* right; Val006730D0_006730D0 val; };

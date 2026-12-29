@@ -1,4 +1,3 @@
-struct S00419F40_00419F40 { int q[4]; };
 struct Sub00419F40_00419F40 { int a,b,c,d,e,f,g; void Init_00419180(const Sub00419F40_00419F40* v); };
 struct Val00419F40_00419F40 { int key; Sub00419F40_00419F40 s; };
 struct Node00419F40_00419F40 { int color; Node00419F40_00419F40* parent; Node00419F40_00419F40* left; Node00419F40_00419F40* right; Val00419F40_00419F40 val; };

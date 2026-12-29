@@ -13,16 +13,12 @@ struct Win {
 struct Anim;
 struct Unk2 { V1 V1 virtual void f2(); V4 virtual void f7(Anim*); };
 struct WinQ { virtual char f0(unsigned, Unk2**); };
-struct Site { Win* w; int pad; };
 struct Sign { int pad[2]; int x; int y; int pad2[8]; Win* wnd; };
 struct Cell2 { V16 V16 V4 V4 V1 V1 V1 virtual char f43(); };
 struct Row { V4 V4 V1 V1 V1 virtual Cell2*** f11(int, int); };
 struct View { V4 V4 V1 V1 V1 virtual Row* f11(int); };
 struct Map { V4 V4 virtual int f8(); };
 struct Region { V4 V1 virtual void f5(int*, int*); };
-struct RegA {
-    V16 V16 V1 V1 virtual View* f34();
-};
 struct Reg2 { int* FUN_004b6140(int); Region* FUN_004b5e50(int); };
 struct App { V16 V16 V1 V1 virtual Map* f34(); V4 V4 V4 V1 V1 virtual Reg2* f49(); };
 struct WinMgr { V16 V4 V4 virtual char f24(int); V4 V4 V1 V1 V1 virtual int f36(); virtual void f37(int); };

@@ -5,7 +5,6 @@ typedef unsigned int u32;
 typedef int i32;
 
 extern "C" __declspec(dllimport) int __stdcall KillTimer(void *hwnd, u32 id);
-extern "C" __declspec(dllimport) u32 __stdcall SetTimer(void *hwnd, u32 id, u32 ms, void *proc);
 extern "C" __declspec(dllimport) void *__stdcall GetModuleHandleA(const char *name);
 extern "C" __declspec(dllimport) int __stdcall UnregisterClassA(const char *name, void *inst);
 

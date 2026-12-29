@@ -1,12 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4CreditsWinProc_VT_0076A2C0 {        // vtable 00ab4afc, 5 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoWinProcMessage_0076A2C0(int, int);   // +0xc
-    virtual int DoWinMsg_0076A2C0(int, int, int, int, int);   // +0x10
-};
-// ---- end generated types ----
 //@@block 0076A2C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

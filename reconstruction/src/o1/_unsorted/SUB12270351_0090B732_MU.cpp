@@ -10,13 +10,6 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZString.h"
 
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM *GZCOM();   // 0x0090DDF1
-
 struct GRect_0090B732 { int left, top, right, bottom; };
 
 // a pixel surface
@@ -107,20 +100,6 @@ class cIGimexSurfaceService_0090B732 : public cIGZUnknown
 public:
 	virtual bool CreateSurface(cIGimexSurface_0090B732 **out);
 };
-
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
-
-extern cIGimexFileService_0090B732 *gGimexFileService_0090B732;         // 0x00B62594
-extern cIGimexSurfaceService_0090B732 *gGimexSurfaceService_0090B732;   // 0x00B62598
 
 // the two Gimex wrapper classes (see w8_img.cpp)
 class cClass2A316C02_0090B732 : public cIGZUnknown
@@ -222,17 +201,6 @@ protected:
 	bool field1C;          // +0x1C
 	std::vector<char> bufA;   // +0x20
 	std::vector<char> bufB;   // +0x2C
-};
-
-// source image as the codec reads it: rows of bytes, a palette at +0x28
-struct GImage_0090B732
-{
-	int pad[4];
-	int rowBytes;      // +0x10
-	int rows;          // +0x14
-	int bitCount;      // +0x18
-	int pad2[3];
-	unsigned char palette[256][4];   // +0x28
 };
 
 #pragma code_seg(".text$0090B732")

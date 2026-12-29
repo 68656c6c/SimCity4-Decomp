@@ -1,15 +1,10 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
-typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf_00544520 FILE; typedef int BOOL; typedef struct _tiddata_00544520 *_ptiddata;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code();
+typedef int bool; typedef unsigned short wchar_t;
 #define int3() do{}while(0)
-typedef unsigned long long uint5; typedef unsigned long long uint6; typedef unsigned long long uint7; typedef int int3; typedef long long int5; typedef long long int6; typedef long long int7; typedef unsigned long long ulonglong2; typedef unsigned char undefined9;
+typedef int int3;
 #define true 1
 #define false 0
 #define swi(x) ((code*)0)
@@ -244,31 +239,8 @@ typedef unsigned long long uint5; typedef unsigned long long uint6; typedef unsi
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_00533fa0(int *param_1);
-void __fastcall FUN_00534e20(int *param_1);
-undefined4  FUN_00542900(int *param_1, int *param_2);
 void  Shutdown_00544520();
-uint FUN_00408480();
-uint FUN_00414250();
-uint FUN_00454bb0();
-uint FUN_0050da30();
-uint FUN_0053dc50();
-uint FUN_0053deb0();
-uint FUN_0053f8a0();
-uint FUN_00540610();
-uint FUN_005423d0();
-uint FUN_00542880();
-uint FUN_005428b0();
 uint FUN_00555310();
-uint FUN_00602640();
-uint FUN_0090cf54();
-uint FUN_0090cf63();
-uint FUN_00910991();
-uint FUN_00913d7a();
-uint FUN_009d7e63();
-extern undefined DAT_00b228c4;
-extern undefined PTR_FUN_00a80810;
-extern undefined PTR_s_SC4PATHS_00b09fe0;
 
 
 

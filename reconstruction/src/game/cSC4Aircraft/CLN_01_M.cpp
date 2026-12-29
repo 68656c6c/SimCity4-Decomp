@@ -429,20 +429,6 @@ bool cSC4ToxicOccupant_00800C00_005FFE60::QueryInterface_00800C00(unsigned int i
 }
 
 
-struct gm12PD_005FD200_005FFE60 { char p_005FD200[0x204]; unsigned rc_005FD200; unsigned AddRef_005FD200(); };
-
-
-
-
-struct gm12OG_005FD200_005FFE60 { int p0_005FD200, p1_005FD200, p2_005FD200; gm12OG_005FD200_005FFE60 *parent_005FD200; int p4_005FD200; int id_005FD200; int GetClassID_005FD200(); };
-
-
-
-
-struct gm12S4_005FD200_005FFE60 { void Ex_005FD200(int); };
-struct gm12SD_005FD200_005FFE60 { int p0_005FD200; gm12S4_005FD200_005FFE60 sub_005FD200; int Fn_005FD200(int a_005FD200); };
-
-
 struct gm12AP_005FD200_005FFE60 { virtual bool QueryInterface_005FD200(unsigned, void **); virtual unsigned AddRef_005FD200(); };
 #pragma code_seg(".text$005FD200")
 bool gm12AP_005FD200_005FFE60::QueryInterface_005FD200(unsigned riid_005FD200, void **ppv_005FD200) { switch (riid_005FD200) { case 1: case 0x25216283: *ppv_005FD200 = this; AddRef_005FD200(); return true; } return false; }

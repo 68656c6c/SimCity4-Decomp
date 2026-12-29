@@ -1,14 +1,5 @@
 //@@block 005BD670
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_005BD670; typedef unsigned int undefined4; typedef unsigned long long undefined5_005BD670;
-typedef unsigned long long undefined6_005BD670; typedef unsigned long long undefined7_005BD670; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_005BD670; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_005BD670; typedef unsigned int uint3_005BD670;
-typedef int code(...); typedef long double float10_005BD670; typedef unsigned short wchar16_005BD670; typedef int bool32_005BD670;
-typedef unsigned int dword_005BD670; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_005BD670;
-typedef struct _iobuf_005BD670 FILE; typedef int BOOL; typedef struct _tiddata_005BD670 *_ptiddata_005BD670; void int3_005BD670(...);
+ typedef unsigned short wchar_t;
 #define true 1
 #define false 0
 struct El_005BD670 { int a, b, c, d, e; };

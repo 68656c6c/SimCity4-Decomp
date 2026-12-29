@@ -1,7 +1,6 @@
 //@@block 005BE740
 struct R309_005BE740 { virtual void s0_005BE740(); virtual void s1(); virtual void s2(); virtual void s3_005BE740(); virtual void s4_005BE740(); virtual void s5(); };
 struct B309_005BE740 { void Base(); };
-void __cdecl Free_0090CF63_005BE740(void*);
 void __cdecl Del_005E5620_005BE740(void*);
 extern char PTR_00aa1118_005BE740;
 extern char PTR_00aa1104_005BE740;

@@ -1,7 +1,6 @@
 //@@block 005817A0
 struct R309_005817A0 { virtual void s0_005817A0(); virtual void s1(); virtual void s2(); virtual void s3_005817A0(); virtual void s4_005817A0(); virtual void s5(); };
 struct B309_005817A0 { void Base(); };
-void __cdecl Free_0090CF63_005817A0(void*);
 void __cdecl Del_005E5620_005817A0(void*);
 extern char PTR_00a9edd0_005817A0;
 extern char PTR_00a9edbc_005817A0;

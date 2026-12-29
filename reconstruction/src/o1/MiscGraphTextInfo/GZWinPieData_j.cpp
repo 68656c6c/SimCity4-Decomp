@@ -4,8 +4,7 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include "cRZString.h"
-
-struct cRZRect { int32_t left, top, right, bottom; };
+#include "cRZRect.h"
 
 class cIGZPieCanvas : public cIGZUnknown
 {

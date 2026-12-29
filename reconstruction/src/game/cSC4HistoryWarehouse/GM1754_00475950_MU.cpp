@@ -1,46 +1,4 @@
 //@@block 00475950
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4HistoryWarehouse_00a8cc8c_VT_00475950 {        // vtable 00a8cc8c, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_00475950(int, int);   // +0x0
-    virtual int slot1_00475950();   // +0x4
-    virtual int slot2_00475950();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4HistoryWarehouse_00a8ccb4_VT_00475950 {        // vtable 00a8ccb4, 14 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetCount(int, int, int, int);   // +0x14
-    virtual int GetTrend_00475950(int, int, int, int, int);   // +0x18
-    virtual int GetMinMaxAverage_00475950(int, int, int, int, int, int);   // +0x1c
-    virtual int GetPoint_00475950(int, int, int);   // +0x20
-    virtual int Coalesce_00475950(int, int, int, int);   // +0x24
-    virtual int Dispose_00475950(int);   // +0x28
-    virtual int Dispose_11_00475950(int, int, int);   // +0x2c
-    virtual int RecordHistoryData_00475950(int, int);   // +0x30
-    virtual int SetHistoryDataQueueLength_00475950(int, int);   // +0x34
-};
-struct cISC4HistoryWarehouse_VT_00475950 {        // interface of cSC4HistoryWarehouse, 14 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetCount(int, int, int, int);   // +0x14
-    virtual int GetTrend_00475950(int, int, int, int, int);   // +0x18
-    virtual int GetMinMaxAverage_00475950(int, int, int, int, int, int);   // +0x1c
-    virtual int GetPoint_00475950(int, int, int);   // +0x20
-    virtual int Coalesce_00475950(int, int, int, int);   // +0x24
-    virtual int Dispose_00475950(int);   // +0x28
-    virtual int Dispose_11_00475950(int, int, int);   // +0x2c
-    virtual int RecordHistoryData_00475950(int, int);   // +0x30
-    virtual int SetHistoryDataQueueLength_00475950(int, int);   // +0x34
-};
-// ---- end generated types ----
 struct In286_00475950 { int a, b; };
 struct K286_00475950 { int h0, h1; In286_00475950 in; void Init(int a, int b, int c); void Init2(int a); void Fin(); };
 struct P286_00475950 { virtual void d0_00475950(); virtual void d1_00475950(); virtual void d2_00475950(); virtual void d3_00475950(); virtual void d4_00475950(); virtual void d5_00475950(); virtual void d6_00475950(); virtual void d7_00475950(); virtual void d8_00475950(); virtual void vfn_0x24(); virtual void d10_00475950(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual int P34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual unsigned P5c(); };

@@ -5,7 +5,6 @@ struct G159_F_005E9BD0 {
     int pad[3]; unsigned f0c;
     bool IsOccupantIncluded(G159_Q_005E9BD0* o);
 };
-struct G159_X_005E9BD0 : G159_O_005E9BD0 { };
 #pragma code_seg(".text$005E9BD0")
 bool G159_F_005E9BD0::IsOccupantIncluded(G159_Q_005E9BD0* o)
 {

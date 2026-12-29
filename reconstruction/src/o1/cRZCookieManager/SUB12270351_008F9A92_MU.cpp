@@ -65,24 +65,8 @@ public:
 private:
 	void *platformData;
 };
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &cs);
-	~cRZCriticalSectionHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
 
 extern "C" long __cdecl time(long *t);
-bool RZStringsDiffer_008F9A92(const cRZString *a, const cRZString *b);   // 0x00454BB0
-bool RZFileExists_008F9A92(const cIGZString &path);                      // 0x00919E96
-class cRZFile
-{
-public:
-	static bool Remove(const cIGZString &path);                 // 0x0091A1A6
-};
 
 struct sPair2_008F9A92
 {
@@ -126,7 +110,6 @@ struct cURL_008F9A92
 	~cURL_008F9A92();        // 0x008128A0
 };
 
-extern const char *gCookieFilePath_008F9A92;   // 0x00B16134
 class cB_008F9A92
 {
 public:

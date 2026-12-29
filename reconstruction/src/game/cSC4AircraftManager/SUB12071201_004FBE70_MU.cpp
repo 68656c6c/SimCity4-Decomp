@@ -25,7 +25,6 @@ struct AM_004FBE70 {
     bool Auto_004FBE70(S*);
     bool Read(S*);
 };
-struct Full_004FBE70 : Base0_004FBE70, AM_004FBE70 {};
 #pragma code_seg(".text$004FBE70")
 bool AM_004FBE70::Read(S* s)
 {

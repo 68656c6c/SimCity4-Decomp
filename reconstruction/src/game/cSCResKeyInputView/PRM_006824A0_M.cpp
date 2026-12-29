@@ -2,11 +2,8 @@
 // codegen-only: string interfaces without a vtable store, the plain form (extra stores per string) was tested in this file
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
+#include "cRZRect.h"
 
-struct cRZRect
-{
-	int32_t left, top, right, bottom;
-};
 class cIGZWin;
 class cIGZWinMgr : public cIGZUnknown
 {

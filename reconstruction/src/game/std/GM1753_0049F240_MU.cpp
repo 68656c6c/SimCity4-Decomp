@@ -11,7 +11,6 @@ struct Ob_0049F240 { V1 virtual void AddRef(); virtual void Release(); V1 virtua
 struct Lk_0049F240 { V1 virtual void Lock(); virtual void Unlock(); };
 struct Cell_0049F240 : std::list<unsigned> { void Destroy(); };
 struct Row_0049F240 { Cell_0049F240** b; Cell_0049F240** e; Cell_0049F240** c; };
-void FUN_0090cf63_0049F240(void*);
 void FUN_005e5620_0049F240(void*);
 struct Pred_0049F240 { unsigned o; Pred_0049F240(unsigned x) : o(x) {} bool operator()(unsigned v) const { return o == (v & ~1u); } };
 struct C49_0049F240 { char pad_0x0[0x38]; Row_0049F240* f_0x38;  char Remove(Ob_0049F240* o, char flag, unsigned a); };

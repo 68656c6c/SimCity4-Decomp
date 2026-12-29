@@ -1,11 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4AudioListener_VT_004F1A80_004F1A80_004F1A80 {        // vtable 00a9421c, 4 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-};
-// ---- end generated types ----
 //@@block 004F1A80
 typedef unsigned int uint;
 struct I4F_004F1A80_004F1A80_004F1A80 { virtual void s0_004F1A80_004F1A80_004F1A80(); virtual void AddRef(); virtual void Release(); virtual char vfn_0xc(void*, uint, void*, int, int); };

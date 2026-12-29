@@ -62,38 +62,12 @@ public:
 	virtual ~cHtmlItem();
 	char body[0x24];
 };
-class cHtmlItemA : public cHtmlItem { public: cHtmlItemA(); };  // ctor 0x008FED20
-class cHtmlItemB : public cHtmlItem { public: cHtmlItemB(); };  // ctor 0x008FED48
-class cHtmlItemC : public cHtmlItem { public: cHtmlItemC(); };  // ctor 0x008FEDC4
 class cHtmlSink
 {
 public:
 	virtual ~cHtmlSink();
 	virtual void Add(cHtmlItem *item);
 };
-class cHtmlItemF : public cHtmlItem
-{
-public:
-	cHtmlItemF();  // ctor 0x008FED0C
-	int Count() { return (int)((*(char **)((char *)this + 0x20) - *(char **)((char *)this + 0x1c)) >> 2); }
-};
-class cHtmlItemG : public cHtmlItem
-{
-public:
-	cHtmlItemG();  // ctor 0x008FED5C
-	int Count() { return (int)((*(char **)((char *)this + 0x20) - *(char **)((char *)this + 0x1c)) >> 2); }
-};
-extern std::set<int> gTagSet00B6250C;
-class cHtmlItemE : public cHtmlItem
-{
-public:
-	cHtmlItemE();  // ctor 0x008FEDEC
-	int *Begin() { return *(int **)((char *)this + 0x1c); }
-	int *End() { return *(int **)((char *)this + 0x20); }
-};
-int RZStringToTagValue(cRZString *s);  // 0x008FE8D6 (cdecl, inferred name)
-extern std::set<int> gTagSet00B624E8;
-bool IsInTagSet(int tag, const std::set<int> &set);  // 0x008FEE4A (cdecl)
 
 struct cBrowserString
 {
@@ -101,18 +75,6 @@ struct cBrowserString
 	cBrowserString();   // 0x00578390
 	cBrowserString(const cBrowserString &src, unsigned pos = 0, unsigned count = (unsigned)-1);   // 0x00408BE0
 	cBrowserString &operator=(const cBrowserString &other);  // 0x00424380
-};
-class cHtmlDoc
-{
-public:
-	virtual ~cHtmlDoc();
-	char body[0x40];
-	cHtmlDoc(int a, int b, int c);  // 0x00908811
-};
-struct cRange
-{
-	int begin;
-	int end;
 };
 class cIGZUnknownLike
 {

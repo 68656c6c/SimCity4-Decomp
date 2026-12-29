@@ -3,18 +3,7 @@
 // window when they change its size; otherwise the target is told about the inner area (0xA2BF8AD3).
 #include <climits>
 #include "gzcom.h"
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	void SetWidth_00999D43(int32_t width) { right = left + width; }
-	void SetHeight_00999D43(int32_t height) { bottom = top + height; }
-
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 struct cGZMessage
 {

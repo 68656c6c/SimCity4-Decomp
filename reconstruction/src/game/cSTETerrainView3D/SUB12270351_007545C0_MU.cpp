@@ -2,6 +2,7 @@
 // first through the terrain's own vertex buffer, then the quads of the rows' second mesh through the driver's extension.
 #include <algorithm>
 #include <string.h>
+#include "cRZRect.h"
 #pragma intrinsic(memcpy)
 
 typedef unsigned int uint32_t;
@@ -55,11 +56,6 @@ public:
 	void SetIndices(unsigned short *indices, bool oneBlockPerRow);   // 0x0075CAB0
 	void Flush();                                                    // 0x0075CAD0
 	void DrawSpan(int row, int first, int last);                     // 0x0075CB50
-};
-
-struct cRZRect
-{
-	int left, top, right, bottom;
 };
 
 extern uint16_t *gRowIndices_007545C0;        // 0x00B4C6F4

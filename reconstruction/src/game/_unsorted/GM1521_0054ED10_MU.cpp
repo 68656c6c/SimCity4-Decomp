@@ -4,7 +4,6 @@ struct R54_0054ED10 {
     I54_0054ED10* p;
     R54_0054ED10(const R54_0054ED10& o) : p(o.p) { if (p) p->AddRef(); }
 };
-struct T54a_0054ED10 { int a, b, c; };
 struct Q54_0054ED10 { int a, b, c, d; };
 struct Acc55_0054ED10 {
     int a, b, c;

@@ -8,63 +8,6 @@
 #include <string.h>
 #include <string>
 #include "cIGZString.h"
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-
-	void MakeLower();
-
-
-
-
-
-
-
-
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
 #include <new>
 
 template <int N> struct Idx {};
@@ -207,25 +150,6 @@ public:
 	T value;
 };
 
-// the string value (0x0094002A destructor, 0x009407F4 constructor from a string)
-class cSndStringValue : public cSndValue
-{
-public:
-	cSndStringValue(const cIGZString &text);
-	cSndStringValue(const char *text);
-	~cSndStringValue();
-	virtual bool CopyFrom(const cSndValue *other);
-	virtual bool Assign(const cSndValue &other);
-	virtual cSndValue *CloneInto(void *buffer) const;
-	virtual uint32_t GetType() const;
-	virtual uint32_t GetSize() const;
-	virtual uint32_t GetDataSize() const;
-	virtual int Compare(const cSndValue &other) const;
-	virtual int Compare2(const cSndValue &other) const;
-private:
-	void *value;
-};
-
 // input stream and property destination of the reader
 struct cIIn : public cIGZUnknown
 {
@@ -250,23 +174,6 @@ struct cVB { void *vt; uint8_t value; uint8_t Get() const { return value; } };
 template <class T> struct cRefS { T *p; operator T *() const { return p; } };
 struct cVS { void *vt; cRefS<void> value; };
 
-// the property maps the factory creates (constructors only; 0x28 or 0x114 bytes)
-struct cMapA : public cIGZUnknown { cMapA(const cKey3 *key); virtual bool QueryInterface(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); char pad_0xad[0x24]; };   // 0x009396D8 (key 0xEBFEE345 / 0xEBFEE349)
-struct cMapB : public cIGZUnknown { cMapB(const cKey3 *key); virtual bool QueryInterface(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); char pad_0xad[0x110]; };   // 0x009402A1 (key 0xA3CD96CF)
-struct cMapC : public cIGZUnknown { cMapC(const cKey3 *key); virtual bool QueryInterface(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); char pad_0xad[0x24]; };   // 0x0094048B (key 0x7B1ACFCD)
-struct cMapD : public cIGZUnknown { cMapD(const cKey3 *key); virtual bool QueryInterface(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); char pad_0xad[0x24]; };   // 0x00939750 (keys 0x0B8D821A, 0x0B9EB87E)
-// counted reference (constructor 0x0096E773 adds a reference; no null check on release)
-template <class T> struct cH12Held
-{
-	T *p;
-	cH12Held(T *q);
-};
-// value holders (the stack copies the factory seeds the new map with)
-struct cIMapSet : public cIGZUnknown
-{
-	virtual bool Set(const uint32_t &key, const cSndValue &value) = 0;   // 3
-};
-
 // out-of-line smart pointer assignment (0x0094909A) with a plain pointer
 struct cH12Ptr
 {
@@ -274,8 +181,6 @@ struct cH12Ptr
 	cH12Ptr() : p(0) {}
 	cH12Ptr &operator=(cIGZUnknown *q);   // 0x0094909A
 };
-// a readable resource (interface 0xC56B8F08); slot 55 (+0xDC) rewinds it
-struct cIRd : public FillB<cIGZUnknown, 52> { virtual bool Rewind(uint32_t pos) = 0; };
 // the factory (vtable 0x00AD40D0; names inferred)
 class cHitResourceFactory
 {

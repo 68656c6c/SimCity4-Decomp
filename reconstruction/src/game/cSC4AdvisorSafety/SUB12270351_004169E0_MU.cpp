@@ -185,9 +185,6 @@ public:
 	virtual cIGZString &operator=(const cIGZString &other) { return CopyAssign_004169E0(other); }
 };
 
-extern const char *gTitleKey_004169E0;    // 0x00B07C68
-extern const char *gMessageKey_004169E0;  // 0x00B07C64
-
 class cISC4AdviceSubject_004169E0;
 // interface cISC4Advice_004169E0 (0x8A09F5F5), method order as in the vtable at 0x00A808B8
 class cISC4Advice_004169E0 : public cIGZUnknown
@@ -333,19 +330,6 @@ public:
 	virtual void SetIGZUnknown_004169E0(cIGZUnknown *unknown);    // +0x84
 };
 
-class cIGZMessageServer2_004169E0 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend_004169E0(cRZMessage2Standard_004169E0 *msg) = 0;
-	virtual bool MessagePost_004169E0(cRZMessage2Standard_004169E0 *msg, bool pushFront) = 0;
-	virtual bool AddNotification_004169E0(cIGZMessageTarget_004169E0 *target, uint32_t msgType) = 0;
-	virtual bool RemoveNotification_004169E0(cIGZMessageTarget_004169E0 *target, uint32_t msgType) = 0;
-	virtual void GeneralMessagePostToTarget_004169E0(cRZMessage2Standard_004169E0 *msg, cIGZMessageTarget_004169E0 *target) = 0;
-};
-extern cIGZMessageServer2_004169E0 *gMessageServer_004169E0;   // 0x00B43CCC
-void __cdecl WriteObjectRef_004169E0(cIGZOStream_004169E0 *out, cIGZUnknown *object);   // 0x005D99A0
-
-class cISC4AdvisorSubjectI_004169E0;
 class cISC4Advisor_004169E0 : public cIGZUnknown
 {
 public:
@@ -379,25 +363,6 @@ struct sAdviceEntry_004169E0
 	int32_t f4, f8, fc;
 };
 
-class cISC4Simulator_004169E0 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_004169E0() = 0; virtual void S06_004169E0() = 0;
-	virtual class cICalendar_004169E0 *GetSimDate_004169E0() = 0;         // +0x1C
-};
-class cICalendar_004169E0 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_004169E0() = 0; virtual void S06_004169E0() = 0;
-	virtual void S07_004169E0() = 0; virtual void S08() = 0; virtual void S09_004169E0() = 0; virtual void S10_004169E0() = 0;
-	virtual void S11_004169E0() = 0; virtual void S12() = 0; virtual void S13_004169E0() = 0; virtual void S14_004169E0() = 0;
-	virtual void S15_004169E0() = 0; virtual void S16() = 0; virtual void S17_004169E0() = 0; virtual void S18() = 0;
-	virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0;
-	virtual int32_t GetDay_004169E0() = 0;                   // +0x68
-};
-extern cISC4Simulator_004169E0 *gSimulator_004169E0;   // 0x00B43D5C
-class cISC4AdviceSubjectX_004169E0;
 class cAdvSysI_004169E0 : public cIGZUnknown
 {
 public:
@@ -485,14 +450,6 @@ protected:
 };
 
 
-
-// (stand-in for the cISC4Advisor_004169E0 sub-object, to call cSC4Advisor_004169E0's secondary-vtable
-// functions with the adjusted this pointer, as the original's qualified calls do)
-struct sAdvisorIface_004169E0
-{
-	bool InitBase_004169E0(int32_t id);               // 0x00410100
-	bool ShutdownBase_004169E0();                     // 0x0040ED30
-};
 
 // the derived advisor class (Mac name: cSC4AdvisorBase_004169E0; vtable 0xA812CC)
 class cSC4AdvisorBase_004169E0 : public cSC4Advisor_004169E0

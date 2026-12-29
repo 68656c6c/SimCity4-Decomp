@@ -1,11 +1,7 @@
 // flags: o1
 #include <vector>
 #include "gzcom.h"
-
-struct cRZRect
-{
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 // The bar chart window (vtable 0x00ADE648) and its second interface at +0x22c (vtable 0x00ADE910).
 class cPieWindow_009B4BFE

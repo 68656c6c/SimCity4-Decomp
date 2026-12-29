@@ -12,7 +12,6 @@
 
 class cIGZSerializable;
 class cIGZPersistResource2;
-class cIGZVariant;
 
 template <class T> class cRZAutoRefCount
 {
@@ -61,11 +60,6 @@ public:
 	virtual bool SetGZSerializable(const cIGZSerializable &data) = 0;
 	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
 };
-
-// cIGZOStream's float and double setters are called through these free
-// functions (operator<<-style, returning the stream).
-cIGZOStream &WriteFloatToStream(cIGZOStream &stream, float value);    // 0x0040CEF0
-cIGZOStream &WriteDoubleToStream(cIGZOStream &stream, double value);  // 0x004A7560
 
 struct cGZPersistTypeInfo
 {
@@ -216,8 +210,6 @@ protected:
 	int32_t refCount;                                                    // +0x04
 	cSurveyorStack surveyors;          // +0x08
 };
-
-extern "C" int __cdecl sprintf(char *buffer, const char *format, ...);   // 0x009F06B2
 
 #pragma code_seg(".text$0098329F")
 cGZPersistASCIIWriter::~cGZPersistASCIIWriter()

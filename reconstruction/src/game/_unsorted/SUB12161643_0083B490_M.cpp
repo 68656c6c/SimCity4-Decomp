@@ -2,7 +2,6 @@
 struct Surf_0083B490 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
 struct Par_0083B490 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; unsigned char t; char p[3]; };
 struct RGB_0083B490 { unsigned r, g, b; };
-struct ARGB_0083B490 { unsigned a, r, g, b; };
 
 struct Fmt_0083B490 { unsigned m[6]; };
 inline unsigned CV_0083B490(unsigned c, const Fmt_0083B490& f) { RGB_0083B490 p; p.r = (c >> 9) & f.m[0]; p.g = (c >> 6) & f.m[1]; p.b = (c >> 3) & f.m[2]; return (p.r & f.m[3]) + (p.g & f.m[4]) + (p.b & 0x1f) + 0x8000; }

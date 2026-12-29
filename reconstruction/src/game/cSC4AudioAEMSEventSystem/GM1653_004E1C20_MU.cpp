@@ -1,46 +1,5 @@
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_004E1C20 { T v; W_prmw_004E1C20() {} W_prmw_004E1C20(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004E1C20 &operator=(T x) { v = x; return *this; } };
-struct cSC4AudioAEMSEventSystem_00a93200_VT_004E1C20 {        // vtable 00a93200, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_004E1C20(int, int);   // +0x0
-    virtual int slot1_004E1C20();   // +0x4
-    virtual int slot2_004E1C20();   // +0x8
-    virtual int slot3_004E1C20(int);   // +0xc
-    virtual int RemoveRef();   // +0x10
-    virtual int ToChar();   // +0x14
-};
-struct cSC4AudioAEMSEventSystem_00a93218_VT_004E1C20 {        // vtable 00a93218, 13 slots (OpenSC4 ABI tables)
-    virtual int slot0_004E1C20(int, int);   // +0x0
-    virtual int slot1_004E1C20();   // +0x4
-    virtual int slot2_004E1C20();   // +0x8
-    virtual int GetParameterCount_004E1C20();   // +0xc
-    virtual int SetCountry_004E1C20(int);   // +0x10
-    virtual int GetID();   // +0x14
-    virtual int IsServiceRunning_004E1C20();   // +0x18
-    virtual int SetServiceRunning_004E1C20(int);   // +0x1c
-    virtual int Init();   // +0x20
-    virtual int Shutdown();   // +0x24
-    virtual int SetVolumeNoLock_004E1C20(int);   // +0x28
-    virtual int SetVolumeNoLock_11_004E1C20(int);   // +0x2c
-    virtual int SetSegmentID_004E1C20();   // +0x30
-};
-struct cSC4AudioAEMSEventSystem_00a9325c_VT_004E1C20 {        // vtable 00a9325c, 10 slots (OpenSC4 ABI tables)
-    virtual int slot0_004E1C20(int, int);   // +0x0
-    virtual int slot1_004E1C20();   // +0x4
-    virtual int slot2_004E1C20();   // +0x8
-    virtual int LoadSoundBank_004E1C20(int, int);   // +0xc
-    virtual int UnloadSoundBank_004E1C20(int, int);   // +0x10
-    virtual int StartSound_004E1C20(int);   // +0x14
-    virtual int EndSound_004E1C20(int);   // +0x18
-    virtual int SetParamVelocity_004E1C20(int);   // +0x1c
-    virtual int SetParamThrottle_004E1C20(int);   // +0x20
-    virtual int SetParamWobble_004E1C20(int);   // +0x24
-};
-struct cSC4AudioAEMSEventSystem_00a93284_VT_004E1C20 {        // vtable 00a93284, 4 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int DoEvent_004E1C20(int);   // +0xc
-};
 // ---- end generated types ----
 //@@block 004E1C20
 //@@block 004E1C20

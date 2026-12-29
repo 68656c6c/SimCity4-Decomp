@@ -11,7 +11,6 @@ extern Gv_0059D060_0059D060 g_b22d2c_0059D060_0059D060;
 extern "C" void __cdecl F67a660_0059D060_0059D060(Gv_0059D060_0059D060 *, Pp_0059D060_0059D060 *, int);
 extern "C" V3_0059D060_0059D060 *__cdecl F67bde0_0059D060_0059D060(V3_0059D060_0059D060 *, Pp_0059D060_0059D060 *);
 extern "C" void __cdecl F9dd0a0_0059D060_0059D060(const char *);
-extern "C" void __cdecl F9d90a0_0059D060_0059D060(void *);
 extern "C" void __cdecl FFree_0059D060_0059D060(void *);
 extern "C" void __cdecl F59bff0_0059D060_0059D060(int, void *);
 extern "C" int __stdcall memcmp(const void *, const void *, unsigned int);

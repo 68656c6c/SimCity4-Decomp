@@ -1,14 +1,6 @@
 //@@block 004320D0
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_004320D0 { T v; W_prmw_004320D0() {} W_prmw_004320D0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004320D0 &operator=(T x) { v = x; return *this; } };
-struct cSC4MySimDispatch_VT_004320D0 {        // vtable 00a857a4, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_004320D0(int, int);   // +0x0
-    virtual int slot1_004320D0();   // +0x4
-    virtual int slot2_004320D0();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
 // ---- end generated types ----
 struct G123_Dsp_004320D0_004320D0 {
     char pad_0xad0[0x34];

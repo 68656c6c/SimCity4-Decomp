@@ -124,7 +124,6 @@ sDevRec::sDevRec(const sDevRec &o)
 
 
 // ---- views ----
-struct IDSound;
 IFACE(IDSBufSetFormat, 14, long __stdcall, (void *));
 IFACE(IDSGetCaps, 4, long __stdcall, (void *));
 IFACE(Slot3Ptr, 3, bool, (void *));
@@ -203,17 +202,6 @@ struct cTmpStr
 	uint32_t ref;
 	cTmpStr(const char *p);   // 0x00408480
 };
-template <class T, uint32_t iid, uint32_t srv> class cRZSysServPtrGameB
-{
-public:
-	cRZSysServPtrGameB();
-	~cRZSysServPtrGameB();
-	T *srv;
-};
-class cIGZService106077D2;
-typedef cRZSysServPtrGameB<cIGZService106077D2, 0x106077D2, 0x23CECBA0> tSrv106;
-struct cSpinRaw { void Ctor(int n); };   // 0x0088FEDF
-struct cCSRaw { void Ctor(); };           // 0x00930B91
 struct cSpinTimer
 {
 	cSpinTimer(int n);   // 0x0088FEDF
@@ -233,11 +221,6 @@ struct V8
 { char pad_0x0[0x1c]; void * f_0x1c; 
 	int Fwd20();
 	bool Fwd21(bool a);
-};
-struct sPtrHolder
-{
-	cIGZUnknownLike *p;
-	sPtrHolder *Reset();
 };
 
 #pragma code_seg(".text$008749C4")
@@ -298,11 +281,6 @@ void V0::Dec78() { --FLD(uint32_t, 0x78); }
 
 
 IFACE(Slot3Int, 3, int, ());
-struct cIGZSndBufSvc : cIGZUnknownLike
-{
-	virtual void v3();
-};
-struct DSHdr { uint32_t size; };
 
 #pragma code_seg(".text$00874A26")
 int V0::GetBuf()

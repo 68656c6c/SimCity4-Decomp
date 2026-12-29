@@ -125,7 +125,7 @@
 "/alternatename:?getAutomaton@cSC4MySimDispatch_00435840@@AAE_NPAPAX@Z=?V1@cB_004317F0@@QAE_NPAPAX@Z"
 "/alternatename:?getLocationCellRect_00431900@G995d_Disp_00431900@@QAEXAAUG995d_Rect_00431900@@K@Z=?G198_00431880_00431880@@YG?AUcRect_00431880@@PBUcOccupantRef_00431880@@@Z"
 "/alternatename:?getLocationCellRect_004332F0@Sim_004332F0@@QAEXPAURect_004332F0@@PAUPos_004332F0@@@Z=?G198_00431880_00431880@@YG?AUcRect_00431880@@PBUcOccupantRef_00431880@@@Z"
-"/alternatename:?getLocationCellRect_004365C0@cSC4MySimDispatch_004365C0@@AAE?AVcRZRect@@ABVcLocation_004365C0@1@@Z=?G198_00431880_00431880@@YG?AUcRect_00431880@@PBUcOccupantRef_00431880@@@Z"
+"/alternatename:?getLocationCellRect_004365C0@cSC4MySimDispatch_004365C0@@AAE?AUcRZRect@@ABVcLocation_004365C0@1@@Z=?G198_00431880_00431880@@YG?AUcRect_00431880@@PBUcOccupantRef_00431880@@@Z"
 "/alternatename:?getModelOffset_00435840@cSC4MySimDispatch_00435840@@AAEHH@Z=?GetModelOffset@G81_00432960@@QAEHH@Z"
 "/alternatename:?getNextID@KeyView@@QAEHH@Z=?F@G154_Cls_00682290@@QAEHH@Z"
 "/alternatename:?getNextSwitchPathSegment_004365C0@cSC4MySimDispatch_004365C0@@AAE_NAAV?$deque@URouteData_004365C0@cISC4PathFinder_004365C0@@V?$allocator@URouteData_004365C0@cISC4PathFinder_004365C0@@@_STL@@@_STL@@_N@Z=?GetNextSwitchPathSegment@SimDispatch434_00434E30@@QAE_NPAV?$deque@USwitchSeg_00434E30@@V?$allocator@USwitchSeg_00434E30@@@_STL@@@_STL@@_N@Z"

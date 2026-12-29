@@ -1,5 +1,3 @@
-struct G159_I_00506D50 { virtual void vfn_0x0(); virtual int AddRef(); virtual int Release(); };
-struct G159_Q_00506D50 { virtual bool QI(unsigned iid, void** out); virtual int AddRef(); virtual int Release(); };
 struct G159_M_00506D50 {
     virtual bool QI(unsigned iid, void** out); virtual int AddRef(); virtual int Release(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual unsigned Type();
 };

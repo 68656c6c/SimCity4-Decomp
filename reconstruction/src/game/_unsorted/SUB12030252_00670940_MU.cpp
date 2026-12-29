@@ -29,9 +29,8 @@ struct Obj_00670940 {
   virtual void s100(void* p, int n); V1 virtual void s102(void* p, int n); V1 virtual void s104(void* p, int n);
   V1 V1 V1 virtual void s108(void* p, int n); V1 virtual void s110(void* p, int n);
 };
-extern char g_vt659_00670940[];
 u32_00670940 Conv659_00670940(const char* s); int Atoi659_00670940(const char* s); double Atof659_00670940(const char* s);
-void* New659_00670940(u32_00670940 n); void Del659_00670940(void* p); void Free659_00670940(char* p);
+void* New659_00670940(u32_00670940 n); void Del659_00670940(void* p);
 void c8_00670940(Str_00670940 s, void* p, int n); void c16_00670940(Str_00670940 s, void* p, int n); void c32_00670940(Str_00670940 s, void* p, int n);
 void i8_00670940(Str_00670940 s, void* p, int n); void i16_00670940(Str_00670940 s, void* p, int n); void i32__00670940(Str_00670940 s, void* p, int n);
 void c64_00670940(Str_00670940 s, void* p, int n); void cf_00670940(Str_00670940 s, void* p, int n); void cb_00670940(Str_00670940 s, void* p, int n);

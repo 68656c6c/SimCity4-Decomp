@@ -21,11 +21,6 @@ struct sTree
 struct cPoolA;
 struct cPoolB;
 
-struct cPoolBase
-{
-	uint32_t (*dummy);
-};
-
 #define POOL_DECL(NAME, FREEBITS) \
 struct NAME { \
 	void **vt; sTree t1; sTree t2; uint32_t cursor; RbNode *cur; \

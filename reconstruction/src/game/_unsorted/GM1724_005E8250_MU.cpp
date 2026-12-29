@@ -72,8 +72,6 @@ protected:
 	uint32_t refCount;
 };
 #include <new>
-void RZSTLFree_005E8250(void *);
-void *RZSTLAlloc_005E8250(uint32_t);
 struct G1724Q_005E8250_005E8250 { int x, y; cRZString s; G1724Q_005E8250_005E8250(const G1724Q_005E8250_005E8250 &o) : x(o.x), y(o.y), s(o.s) {} };
 struct G1724_005E8250_005E8250 {
 	cRZString first;

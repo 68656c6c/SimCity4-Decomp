@@ -33,20 +33,6 @@ private:
 	uint32_t state148;         // +0x148
 };
 
-class h13RdFamB_009795CC
-{
-public:
-	bool Check12(uint32_t a);      // 0x00979648
-	bool Check11(uint32_t a);      // 0x00979670
-private:
-	char pad_0xad00[0x40];
-	unsigned char flag40;      // +0x40
-	char pad_0xad41[3];
-	h13RdIfaceA_009795CC obj44;         // +0x44
-	char pad_0xad48[0xFC];
-	uint32_t state144;         // +0x144
-};
-
 #pragma code_seg(".text$009795CC")
 uint32_t h13RdFamA_009795CC::Pass15(uint32_t a, uint32_t b)
 {

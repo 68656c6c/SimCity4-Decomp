@@ -20,9 +20,7 @@ struct Occ_006276D0 {
 };
 struct M48_006276D0 { V16 V4 virtual char f20(Occ2_006276D0*,int); };
 struct Cell_006276D0 { int a; int b; char pad_u1[0x4c]; char m54; char pad_u2[3]; float m58; float m5c; float m60; float m64; };
-struct Node_006276D0 { Node_006276D0* next; Node_006276D0* prev; Occ_006276D0* val; };
 typedef std::list<Occ_006276D0*> List_006276D0;
-void* FUN_0090cf54_006276D0(int);
 struct Tool_006276D0 {
   V16 V16 V16 V4 V1 V1 virtual void f54(Cell_006276D0*,Occ_006276D0**,void*,uint);
   char pad_u3[0x44]; M48_006276D0* m48; char pad_u4[0x1bc]; int m208; char pad_u5[0x158]; int m364;

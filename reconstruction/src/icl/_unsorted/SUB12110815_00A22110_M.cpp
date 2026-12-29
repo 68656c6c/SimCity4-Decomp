@@ -27,7 +27,5 @@ void lib_A22110(S1 *s, unsigned char **out, int *size, int flag, int x)
 	*out = buf;
 }
 #pragma code_seg()
-struct Q4 { int r, g, b, a; };
-struct S2 { int magic; int ver; char pad_0x8[0x2a78 - 8]; int n; Q4 e[1]; };
 #pragma code_seg()
 // submitted: m3-a; model opus

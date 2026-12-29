@@ -1,5 +1,4 @@
 #define G199D_005058A0(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
-struct G199Q_005058A0_005058A0 { virtual void v0_005058A0(); };
 struct G199E_005058A0_005058A0 { bool Find_0051D970(int name, int *out); };
 struct G199R_005058A0_005058A0 {
   virtual void v0_005058A0(); virtual void v1_005058A0(); virtual void v2_005058A0(); virtual void v3();

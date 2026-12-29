@@ -1,12 +1,6 @@
 //@@block 00701A10
-struct R309_00701A10 { virtual void s0_00701A10(); virtual void s1(); virtual void s2(); virtual void s3_00701A10(); virtual void s4_00701A10(); virtual void s5_00701A10(); };
-struct B309_00701A10 { void Base(); };
 void __cdecl Free_0090CF63_00701A10(void*);
 void __cdecl Del_005E5620_00701A10(void*);
-extern char PTR_00ab2e10_00701A10;
-extern char PTR_00ab2dc0_00701A10;
-extern char PTR_00ab2dac_00701A10;
-extern char PTR_00ab2d94_00701A10;
 struct I0_701_00701A10 { virtual void a0_00701A10(); };
 struct B1_701_00701A10 { virtual void b0_00701A10(); };
 struct B2_701_00701A10 { virtual void c0_00701A10(); };

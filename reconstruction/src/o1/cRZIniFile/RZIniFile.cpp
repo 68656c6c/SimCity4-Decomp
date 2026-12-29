@@ -86,12 +86,6 @@ public:
 	virtual void GetOpenModes(uint32_t *access, uint32_t *creation, uint32_t *sharing) = 0;
 };
 
-class cRZThread
-{
-public:
-	static void SleepCurrentThread(uint32_t microseconds);   // 0x009205A0
-};
-
 class cRZFile
 {
 public:

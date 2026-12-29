@@ -104,13 +104,6 @@ protected:
 class cIGZIStream_0040F3A0;
 class cIGZOStream_0040F3A0;
 
-class cIGZCOM_0040F3A0 : public cIGZUnknown
-{
-public:
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-};
-cIGZCOM_0040F3A0 *GZCOM();
-
 class cIGZOStream_0040F3A0 : public cIGZUnknown
 {
 public:
@@ -188,9 +181,6 @@ public:
 	cTextRef_0040F3A0(const char *s);     // 0x00417A30
 	virtual cIGZString_0040F3A0 &operator=(const cIGZString_0040F3A0 &other) { return CopyAssign(other); }
 };
-
-extern const char *gTitleKey;    // 0x00B07C68
-extern const char *gMessageKey;  // 0x00B07C64
 
 class cISC4AdviceSubject_0040F3A0;
 // interface cISC4Advice_0040F3A0 (0x8A09F5F5), method order as in the vtable at 0x00A808B8
@@ -294,62 +284,6 @@ public:
 	virtual bool DoMessage(cIGZMessage2_0040F3A0 *msg) = 0;
 };
 
-class cRZMessage2Standard_0040F3A0 : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard_0040F3A0();                    // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	char pad_0x4[0x2c - 4];
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq(const cRZMessage2Standard_0040F3A0 &other) const;
-	virtual bool OpLess(const cRZMessage2Standard_0040F3A0 &other) const;
-	virtual bool GetHasData1() const;
-	virtual uint32_t GetData1() const;
-	virtual void *GetVoid1() const;
-	virtual void SetData1(uint32_t data);                // +0x2C
-	virtual void SetVoid1(void *data);
-	virtual bool GetHasData2() const;
-	virtual uint32_t GetData2() const;
-	virtual void *GetVoid2() const;
-	virtual void SetData2(uint32_t data);                // +0x40
-	virtual void SetVoid2(void *data);
-	virtual bool GetHasData3() const;
-	virtual uint32_t GetData3() const;
-	virtual void *GetVoid3() const;
-	virtual void SetData3(uint32_t data);
-	virtual void SetVoid3(void *data);
-	virtual bool GetHasData4() const;
-	virtual uint32_t GetData4() const;
-	virtual void *GetVoid4() const;
-	virtual void SetData4(uint32_t data);
-	virtual void SetVoid4(void *data);
-	virtual bool GetHasString() const;
-	virtual bool GetString(uint32_t iid, void **outPtr);
-	virtual void SetString(cIGZString_0040F3A0 *str);
-	virtual bool GetHasIGZUnknown() const;
-	virtual cIGZUnknown *GetIGZUnknown();
-	virtual void SetIGZUnknown(cIGZUnknown *unknown);    // +0x84
-};
-
-class cIGZMessageServer2_0040F3A0 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard_0040F3A0 *msg) = 0;
-	virtual bool MessagePost(cRZMessage2Standard_0040F3A0 *msg, bool pushFront) = 0;
-	virtual bool AddNotification(cIGZMessageTarget_0040F3A0 *target, uint32_t msgType) = 0;
-	virtual bool RemoveNotification(cIGZMessageTarget_0040F3A0 *target, uint32_t msgType) = 0;
-	virtual void GeneralMessagePostToTarget(cRZMessage2Standard_0040F3A0 *msg, cIGZMessageTarget_0040F3A0 *target) = 0;
-};
-extern cIGZMessageServer2_0040F3A0 *gMessageServer;   // 0x00B43CCC
-void __cdecl WriteObjectRef(cIGZOStream_0040F3A0 *out, cIGZUnknown *object);   // 0x005D99A0
-
-class cISC4AdvisorSubjectI_0040F3A0;
 class cISC4Advisor_0040F3A0 : public cIGZUnknown
 {
 public:
@@ -382,36 +316,6 @@ struct sAdviceEntry_0040F3A0
 	cAdvRef_0040F3A0<cISC4Advice_0040F3A0> advice;
 	int32_t f4, f8, fc;
 };
-
-class cDateService_0040F3A0 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual class cICalendar_0040F3A0 *GetCalendar() = 0;         // +0x1C
-};
-class cICalendar_0040F3A0 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
-	virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0;
-	virtual int32_t GetDay() = 0;                   // +0x68
-};
-extern cDateService_0040F3A0 *gDateService;   // 0x00B43D5C
-
-class cAdvSysI_0040F3A0 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0;
-	virtual void UnsubscribeFromEvent(int32_t evt, cISC4Advisor_0040F3A0 *advisor) = 0;   // +0x44
-};
-extern cAdvSysI_0040F3A0 *gAdvisorSys;   // 0x00B207C0
 
 struct cAdviceLess_0040F3A0
 {
@@ -565,7 +469,6 @@ public:
 	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0;
 	virtual cISCLua_0040F3A0 *GetScriptingContext() = 0;             // +0x28
 };
-void __cdecl ReadObjectRef(cIGZIStream_0040F3A0 *in, uint32_t iid, void *outPtr, int flags);   // 0x005D9730
 extern cISC4AdvisorSystemX_0040F3A0 *gAdvisorSystemX;   // 0x00B207C0
 extern const char *gHeadTableName;             // 0x00B07C98
 

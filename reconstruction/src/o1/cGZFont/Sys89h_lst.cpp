@@ -4,7 +4,6 @@
 // records in h6_rec.cpp.
 #include "gzcom.h"
 
-void *RZSTLAlloc(unsigned int size);     // 0x0090CF54
 void RZSTLFree(void *p);                  // 0x0090CF63
 
 struct h6Head

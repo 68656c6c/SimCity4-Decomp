@@ -1,13 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cRZUnknown_VT_00576150 {        // interface, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_00576150();   // +0x0
-    virtual int slot1_00576150();   // +0x4
-    virtual int slot2_00576150();   // +0x8
-    virtual int slot3_00576150();   // +0xc
-    virtual int RemoveRef();   // +0x10
-    virtual int slot5_00576150();   // +0x14
-};
-// ---- end generated types ----
 //@@block 00576150
 template <class T> struct W_prmw_00576150 { T v; W_prmw_00576150() {} W_prmw_00576150(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00576150 &operator=(T x) { v = x; return *this; } };
 struct cRZUnknownD3_00576150 { virtual void u0_00576150(); int rc; cRZUnknownD3_00576150(); };

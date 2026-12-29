@@ -8,20 +8,7 @@ typedef unsigned int uint32_t;
 template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template<> struct Fill<0> {};
-template<int N, class R> struct V0 : Fill<N> { virtual R m() = 0; };
-template<int N, class R, class A> struct V1 : Fill<N> { virtual R m(A) = 0; };
 template<int N, class R, class A, class B> struct V2 : Fill<N> { virtual R m(A, B) = 0; };
-
-class cIGZString;
-struct cIGZUnk { virtual bool QI(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); };
-template <class T> class cRefB
-{
-public:
-	void Init(T *q);   // 0x004F20C0 (the constructor)
-	T *p;
-};
-struct cLBItemX : public cIGZUnk { cLBItemX(const cIGZString &s); char d[0x10]; };   // 0x0040AE00
-struct sMsgBlk { uint32_t id; void *o; void *m; int z; };
 
 struct cURL { char data[0xc0]; cURL(int a); ~cURL(); };   // 0x00821C60, 0x008128A0
 struct cObj148 { void F821E20(cURL *u); };   // 0x00821E20

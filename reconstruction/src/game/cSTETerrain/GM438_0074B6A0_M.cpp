@@ -1,13 +1,9 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
-typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf_0074B6A0 FILE; typedef int BOOL; typedef struct _tiddata_0074B6A0 *_ptiddata; void int3();
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned char undefined;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+typedef unsigned short wchar_t;
 #define true 1
 #define false 0
 #define swi(x) ((code*)0)
@@ -242,60 +238,14 @@ typedef struct _iobuf_0074B6A0 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-uint __fastcall FUN_00741b80(int arg1, int _edx, uint arg2);
-uint  FUN_007438c0(int *arg1, int *arg2, int *arg3, int *arg4);
-uint  FUN_00743a10(undefined4 arg1, undefined4 arg2, int arg3);
-/* WARNING: Instruction at (ram,0x00746350) overlaps instruction at (ram,0x0074634f) */ /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ int __fastcall FUN_0074634f(int arg1, int arg2);
-uint __fastcall FUN_00749310(int *arg1, int _edx, uint arg2, int arg3);
-undefined4 __fastcall FUN_0074a470(uint arg1, int _edx, int *arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  ReadTuningParameters_0074B6A0();
-undefined4 __fastcall FUN_0074c0f0(int *arg1, int _edx, char arg2);
-undefined4 __fastcall FUN_00750aa0(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_00751780(int arg1, int _edx, int *arg2, undefined4 arg3, char arg4);
-void  FUN_00755c50();
-uint FUN_004495c0(...);
-uint FUN_0045d460(...);
-uint FUN_00497520(...);
-uint FUN_004d8b90(...);
-uint FUN_004f0940(...);
-uint FUN_004fb6c0(...);
 uint FUN_005f4620(...);
-uint FUN_005fd390(...);
 uint FUN_005fd3c0(...);
 uint FUN_005fd480(...);
 uint FUN_005fd4f0(...);
 uint FUN_005ff510(...);
 uint FUN_005ffcc0(...);
-uint FUN_006db440(...);
-uint FUN_006db4a0(...);
-uint FUN_007404e0(...);
-uint FUN_00740550(...);
-uint FUN_007405a0(...);
-uint FUN_007409b0(...);
-uint FUN_00740a20(...);
-uint FUN_00741660(...);
-uint FUN_00741de0(...);
-uint FUN_00743210(...);
-uint FUN_00743400(...);
-uint FUN_00745020(...);
-uint FUN_00745980(...);
-uint FUN_00747b20(...);
-uint FUN_007490b0(...);
-uint FUN_00749fa0(...);
-uint FUN_0074a390(...);
-uint FUN_0074ab60(...);
-uint FUN_0074ad20(...);
 uint FUN_0074b460(...);
-uint FUN_00750600(...);
-uint FUN_008793ec(...);
-uint FUN_008eba60(...);
-uint FUN_0090cf54(...);
-uint FUN_0090cf63(...);
-uint FUN_00913761(...);
-uint FUN_00913c46(...);
-uint FUN_00915e0b(...);
-uint FUN_00915eb5(...);
-uint FUN_009eef04(...);
 extern undefined DAT_00b0d57c;
 extern undefined DAT_00b0d580;
 extern undefined DAT_00b0d584;
@@ -324,7 +274,6 @@ extern undefined DAT_00b0d620;
 extern undefined DAT_00b0d67c;
 extern undefined DAT_00b0d680;
 extern undefined DAT_00b43ca8;
-extern undefined DAT_00b43cc4;
 extern undefined DAT_00b4b3f0;
 extern undefined DAT_00b4b3f4;
 extern undefined DAT_00b4b3f8;
@@ -341,17 +290,8 @@ extern undefined DAT_00b4bd28;
 extern undefined DAT_00b4bd34;
 extern undefined DAT_00b4bd40[];
 extern undefined DAT_00b4bd4c;
-extern undefined DAT_00b4bd8c;
-extern undefined DAT_00b4bd8d;
 extern undefined PTR_DAT_00b0d624;
 extern undefined PTR_DAT_00b0d628;
-extern undefined _DAT_00b0d614;
-extern undefined _DAT_00b4bcf0;
-typedef uint unkbyte10;
-
-float10 fcos(...); float10 fsin(...);
-
-
 
 /* mac: cSTETerrain::GetEdgeSharedWithNeighboringCity (mac 004df338, fp) */
 

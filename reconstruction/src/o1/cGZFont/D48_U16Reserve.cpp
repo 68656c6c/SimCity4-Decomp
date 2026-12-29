@@ -5,9 +5,6 @@
 
 void __cdecl RZSTLFree(void *p);   // 0x0090CF63
 
-struct cTag131 { };
-unsigned short *__cdecl UCopy4622A0(unsigned short *first, unsigned short *last, unsigned short *result, const cTag131 &tag);   // 0x004622A0
-
 struct cW16Alloc131
 {
 	unsigned short *Allocate(uint32_t n);   // 0x0049CAF0

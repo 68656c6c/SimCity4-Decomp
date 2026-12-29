@@ -10,7 +10,6 @@ struct Par10_004892B0 { D4_004892B0(a) D4_004892B0(b) D4_004892B0(c) virtual voi
 struct Font10_004892B0 { };
 struct FontF10_004892B0 { D4_004892B0(a) D4_004892B0(b) virtual void b4_004892B0(); virtual void b5_004892B0(); virtual void b6_004892B0(); virtual Font10_004892B0 *Create(Str10_004892B0 *s, int a, int b, int c, int d); };
 struct AR10_004892B0 { Ref10_004892B0 *p; AR10_004892B0 &operator=(Ref10_004892B0 *n) { Ref10_004892B0 *o = p; if (n != o) { if (n) n->AddRef(); p = n; if (o) o->Release(); } return *this; } };
-struct Fac10_004892B0 { virtual void a0_004892B0(); };
 struct Win10_004892B0 {
     D32_004892B0(a) D32_004892B0(b) D4_004892B0(c) virtual void V68_004892B0(unsigned a, int b);
     D16_004892B0(d) virtual void V85_004892B0(int a, int b);

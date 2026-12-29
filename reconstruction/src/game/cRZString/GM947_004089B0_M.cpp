@@ -1,11 +1,7 @@
 //@@block 004089B0
 // d26 draft batch: STL string pieces 0x407E50-0x408C20
 typedef unsigned int uint32_t;
-void *__cdecl RZAlloc_90CF54(unsigned int n);   // 0x90CF54
-void __cdecl RZFree_90CF63(void *p);            // 0x90CF63
-void __cdecl StrThrow_9DD1D0(const char *s);    // 0x9DD1D0
 void __cdecl StrThrow_9DD0A0(const char *s);    // 0x9DD0A0
-extern "C" void *memmove(void *, const void *, unsigned int);
 
 struct d26Str {
     char *b, *e, *cap;

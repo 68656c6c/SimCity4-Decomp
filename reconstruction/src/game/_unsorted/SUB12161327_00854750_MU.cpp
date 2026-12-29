@@ -1,6 +1,5 @@
 #include "sc4_mmx.h"
 
-struct SpanSurface_00854750 { int bits; int stride; unsigned w, h; int f4, f5; };
 struct Surf_00854750 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
 struct Par_00854750 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; };
 
@@ -14,7 +13,6 @@ inline unsigned G8_00854750(unsigned g) { return (g + (g >> 6)) & 0xff00; }
 #define EXPAND6(t) ((((t) >> 5) & 0x70007) + (t))
 
 struct ARGB_00854750 { unsigned a, r, g, b; };
-unsigned FUN_008576b0_00854750(unsigned d, unsigned s, int a);
 __forceinline unsigned To565_00854750(unsigned m)
 {
     return ((m & 0xfc00) * 8 + (m & 0xf800f8) * 0x21) >> 8;

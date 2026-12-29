@@ -18,7 +18,6 @@ struct __declspec(novtable) Sim_006AF540 : RefA_006AF540 {
     virtual int s12(); virtual int s13();
     V4 V4 V4 V1 virtual void s27(int);
 };
-struct SimM_006AF540 { void* vt; void* v4; char b8_006AF540; char p9[3]; int xc_006AF540; uint x10; int p14; int x18; char p1c[0x1c]; int x38; int x3c_006AF540; int x40; };
 struct Rc_006AF540 { int x0, y0, x1, y1;
     Rc_006AF540() {}
     Rc_006AF540(int a, int b, int c, int d) { x0 = a; y0 = b; x1 = c; y1 = d; } };
@@ -34,9 +33,6 @@ extern RefA_006AF540* DAT_00b43d0c_006AF540;
 extern RefA_006AF540* DAT_00b43d08_006AF540;
 extern char PTR_FUN_00a80810_006AF540;
 extern char DAT_00a898c0_006AF540[];
-extern char PTR_PTR_00a80784_006AF540;
-extern char PTR_FUN_00a878c0_006AF540;
-extern char PTR_FUN_00a878a4_006AF540;
 void FUN_0090cf63_006AF540(void*);
 void* FUN_005e55e0_006AF540(uint);
 struct SimAux_006AF540 { virtual void a0_006AF540(); __forceinline SimAux_006AF540() {} };

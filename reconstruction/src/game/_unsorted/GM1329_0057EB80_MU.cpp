@@ -1,16 +1,4 @@
 //@@block 0057EB80
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4DisasterInstanceToxic_VT_0057EB80 {        // vtable 00a9e940, 7 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int slot3_0057EB80(int);   // +0xc
-    virtual int RemoveRef();   // +0x10
-    virtual int ToChar();   // +0x14
-    virtual int AsIGZPersistDBSegment_0057EB80();   // +0x18
-};
-// ---- end generated types ----
-struct G195_Arg_0057EB80_0057EB80 { int z; };
 struct G195_A_0057EB80_0057EB80 { virtual void d0_0057EB80(); virtual void d1_0057EB80(); virtual void d2_0057EB80(); virtual void d3_0057EB80(); virtual void d4_0057EB80(); virtual void d5_0057EB80(); virtual void Notify(void *p, int v); };
 struct G195_C_0057EB80_0057EB80 { virtual void d0_0057EB80(); virtual void d1_0057EB80(); virtual void Release(); virtual void d3_0057EB80(); virtual void d4_0057EB80(); virtual void d5_0057EB80(); virtual void d6_0057EB80(); virtual void d7_0057EB80(); virtual void d8_0057EB80(); virtual void Stop(); virtual void d10_0057EB80(); virtual void d11_0057EB80(); virtual void d12_0057EB80(); virtual void d13_0057EB80(); virtual void Setp(void *p); };
 struct G195_D2_0057EB80_0057EB80 { virtual void d0_0057EB80(); virtual void d1_0057EB80(); virtual void d2_0057EB80(); virtual void d3_0057EB80(); virtual void d4_0057EB80(); virtual void d5_0057EB80(); virtual void d6_0057EB80(); virtual void d7_0057EB80(); virtual void d8_0057EB80(); virtual void Off(void *p); };

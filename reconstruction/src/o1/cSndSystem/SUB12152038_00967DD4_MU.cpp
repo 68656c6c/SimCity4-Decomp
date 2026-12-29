@@ -196,44 +196,6 @@ public:
 	virtual uint32_t GetId_00967DD4() = 0;           // +0x30 (used by the 0x206077D2 look-up)
 };
 
-// a child backend implementing 0x406077D2 (listener)
-class cISnd406077D2_00967DD4 : public cIGZUnknown
-{
-public:
-	virtual bool Unused03() = 0;
-	virtual bool Unused04() = 0;
-	virtual void NotifyChildren_00967DD4() = 0;
-	virtual bool Unused06() = 0;
-	virtual bool SetPosition_00967DD4(float x, float y, float z) = 0;                           // +0x1C
-	virtual bool Unused08() = 0;
-	virtual bool SetOrientation(float a, float b, float c, float d, float e, float f) = 0;   // +0x24
-	virtual bool Unused10() = 0;
-};
-
-// a child implementing 0x5B30E7B3 (environment)
-class cISnd5B30E7B3_00967DD4 : public cIGZUnknown
-{
-public:
-	virtual bool Unused03() = 0;
-	virtual bool SetVelocity_00967DD4(float x, float y, float z) = 0;   // +0x10
-	virtual bool Unused05() = 0;
-	virtual bool Unused06() = 0;
-	virtual bool Unused07() = 0;
-	virtual bool SetValueA_00967DD4(float v) = 0;   // +0x20
-	virtual bool Unused09() = 0;
-	virtual bool SetValueB_00967DD4(float v) = 0;   // +0x28
-	virtual bool Unused11() = 0;
-	virtual bool SetValueC_00967DD4(float v) = 0;   // +0x30
-};
-
-// a child implementing 0xAB79E31C
-class cISndAB79E31C_00967DD4 : public cIGZUnknown
-{
-public:
-	virtual bool Unused03() = 0;
-	virtual bool SetE_00967DD4(float value, uint32_t arg) = 0;
-};
-
 // Smart pointers with an out-of-line constructor that adds a reference: A has
 // it at 0x0096E773, B at 0x004F20C0 (identical code in two modules).
 template <class T> class cRefA_00967DD4
@@ -290,38 +252,6 @@ public:
 	virtual bool Offer_00967DD4(cIGZUnknown *sound) = 0;    // +0x0C
 };
 
-// a sound object (0x38 bytes; constructors 0x0096BA6D and 0x0096BB0E, allocator
-// 0x0096BAD1) with two interfaces: the sound at +0 and another at +0x2C
-class cSndObjA_00967DD4 : public cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);   // 0x00913292
-	char data[0x28];
-};
-class cSndObjB_00967DD4 : public cIGZUnknown
-{
-};
-class cSndObj_00967DD4 : public cSndObjA_00967DD4, public cSndObjB_00967DD4
-{
-public:
-	cSndObj_00967DD4();
-	cSndObj_00967DD4(uint32_t id, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-	static void *operator new(size_t size);
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	char tail[8];
-};
-
-// a reference to a new object (constructor at 0x004F20C0), released at the end
-struct cObjRef_00967DD4
-{
-	cObjRef_00967DD4(cIGZUnknown *obj);
-
-
-	cIGZUnknown *p;
-};
-
 // the configuration table (a cRZIniFileSections): lower-case names to values
 struct tSections_00967DD4 : public std::map<cRZString, uint32_t>
 {
@@ -335,22 +265,6 @@ typedef std::list<cRefB_00967DD4<cISndHandler_00967DD4> > tHandlerList_00967DD4;
 typedef std::list<cRefB_00967DD4<cIGZUnknown> > tSinkList_00967DD4;
 
 
-// a sound object (interface 0x206077D2)
-class cISnd206077D2_00967DD4 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Stop_00967DD4() = 0;             // +0x24
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual uint32_t GetSoundId_00967DD4() = 0;   // +0x30
-};
-
 // a smart pointer member that releases its object when the owner dies
 template <class T> struct cMemberRef_00967DD4
 {
@@ -363,29 +277,6 @@ template <class T> struct cMemberRef_00967DD4
 	operator T *() const { return p; }
 	T *operator->() const { return p; }
 	T *p;
-};
-
-// the service 0xE0203660 (its slot 7 gives a name)
-class cIServiceE0203660_00967DD4 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual const char *GetName_00967DD4() = 0;   // +0x1C
-};
-
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T *() const { return srv; }
-	T *operator->() const { return srv; }
-protected:
-	T *srv;
 };
 
 class cISndFaderThread_00967DD4
@@ -675,9 +566,6 @@ protected:
 //  0x0096818B NextConfigName_00967DD4, 0x0096B9CC SetPath: the original leaves out the cRZString destructor's vptr store (dead
 //    store removed); here it is kept, everything else matches.
 
-
-bool UpdateCallback_00967DD4(cIGZUnknown *target, uint32_t tick);   // 0x0096692E (w12_snd.cpp)
-void *RbIncrement_00967DD4(void *node);   // 0x0040D4C0 (_Rb_global<bool>::_M_increment)
 
 #pragma code_seg(".text$00967DD4")
 bool cSndSystem_00967DD4::AddTarget(cIGZUnknown *target, uint32_t priority)

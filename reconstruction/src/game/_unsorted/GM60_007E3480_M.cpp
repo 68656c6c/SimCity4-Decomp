@@ -1,5 +1,4 @@
 struct G60_T_007E3480 { int d[8]; };
-struct G60_Fill_007E3480 { int x; };
 G60_T_007E3480 *__cdecl G60_F_007DE810(G60_T_007E3480 *a, G60_T_007E3480 *b, G60_T_007E3480 *c, unsigned *v, int z);
 void __cdecl G60_F_007DE170(G60_T_007E3480 *a, G60_T_007E3480 *b, unsigned *v);
 struct G60_007E3480 {

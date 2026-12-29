@@ -81,17 +81,6 @@ protected:
 	uint32_t refCount;
 };
 
-class cIExtMap_0097AE9E
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-};
-
-bool __cdecl IsPathSeparator_0097AE9E(int c);   // 0x005F8FE0
-
 class cIGZPersistDBRecord_0097AE9E : public cIGZUnknown
 {
 public:
@@ -152,8 +141,6 @@ public:
 	void clear();             // 0x009677E6
 };
 
-class tRecDataAsString_0097AE9E : public cRZString {};   // (RecordData derives from cRZString)
-
 // value of the record map
 class tRecData_0097AE9E
 {
@@ -179,24 +166,6 @@ struct tMapIter_0097AE9E
 	tRecNode_0097AE9E *node;
 };
 
-void __cdecl RZSTLFree_0097AE9E(void *p);   // 0x0090CF63
-
-// the pair<key, RecordData> inside a node: its (deleting) destructor
-struct tRecPair_0097AE9E
-{
-	void Destroy(int flags);   // 0x0097A68D
-};
-
-struct tRbNode_0097AE9E
-{
-	uint32_t color;
-	tRbNode_0097AE9E *parent;
-	tRbNode_0097AE9E *left;
-	tRbNode_0097AE9E *right;
-};
-
-tRbNode_0097AE9E *__cdecl RbRebalanceForErase_0097AE9E(tRbNode_0097AE9E *node, tRbNode_0097AE9E **root, tRbNode_0097AE9E **leftmost, tRbNode_0097AE9E **rightmost);   // 0x0040DAF0
-
 class tOpenRecordMap_0097AE9E
 {
 public:
@@ -211,63 +180,12 @@ public:
 	uint32_t pad;
 };
 
-struct CNode_0097AE9E;
-CNode_0097AE9E *TreeInc_0097AE9E(CNode_0097AE9E *node);   // 0x0040D4C0
-
-class cIExtMap2_0097AE9E
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension_0097AE9E(cIGZString const &extension, uint32_t *outType);
-};
-
-class cIExtMap3_0097AE9E
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension_0097AE9E(cIGZString const &extension, uint32_t *outType);
-	virtual bool GetExtension_0097AE9E(cGZPersistResourceKey const *key, cIGZString *outExt);
-};
-
-class cIFilter_0097AE9E
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool IsKeyIncluded_0097AE9E(cGZPersistResourceKey const &key);
-};
-
-class cIKeyList_0097AE9E
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool InsertList_0097AE9E(cIKeyList_0097AE9E const &list);
-	virtual bool Insert(cGZPersistResourceKey const &key);
-};
-
-uint32_t __cdecl StringHashKey_0097AE9E(const char *str, bool flag);   // 0x00932F76
-
 // (the original expands this at five sites)
 __forceinline uint32_t HexAt_0097AE9E(const char *p)
 {
 	cRZString t(p, 8);
 	return strtoul(t.ToChar(), 0, 16);
 }
-
-uint32_t __cdecl FileSize_0097AE9E(void *path);       // 0x0091A3E2
-bool __cdecl FileDelete_0097AE9E(void *path);         // 0x0091A1A6
-
-bool __cdecl PathStem_0097AE9E(cIGZString const &fileName, cIGZString *out, int flags);   // 0x0091A93D
-bool __cdecl PathExtension_0097AE9E(cIGZString const &fileName, cIGZString *out);          // 0x00918417
 
 class cRZSyncObj_0097AE9E
 {
@@ -325,16 +243,6 @@ public:
 	virtual uint32_t Unlock();
 private:
 	void *data;
-};
-
-// (no vptr is written when a local holder is destroyed)
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);   // 0x0048C9F0
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
 };
 
 class cGZPersistDBSegment_0097AE9E : public cIGZPersistDBSegment_0097AE9E
@@ -480,7 +388,6 @@ struct cFileSvcRef_0097AE9E
 	~cFileSvcRef_0097AE9E();    // 0x00456A60
 };
 extern char gDirChangeId_0097AE9E[];                     // 0x00A870A8
-bool __cdecl DirCreate_0097AE9E(cRZString *path);        // 0x0091B6CA
 void __cdecl DirChangeCb_0097AE9E(void *a, uint32_t b, void *context);   // 0x0097AD40
 
 // Service pointers used by Init (names inferred): the data directory provider

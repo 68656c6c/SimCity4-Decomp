@@ -44,8 +44,6 @@ struct tDib_0097739E
 	uint8_t pal[256][4];
 };
 
-bool __stdcall f135Rows24to16_0097739E(tBuf_0097739E *b, const uint8_t *src, int w, int h);
-
 struct cF135Conv_0097739E
 {
 	char pad[0x1C];

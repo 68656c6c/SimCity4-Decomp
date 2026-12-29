@@ -1,7 +1,6 @@
 //@@block 005BCBB0
 struct R309_005BCBB0 { virtual void s0_005BCBB0(); virtual void s1(); virtual void s2(); virtual void s3_005BCBB0(); virtual void s4_005BCBB0(); virtual void s5(); };
 struct B309_005BCBB0 { void Base(); };
-void __cdecl Free_0090CF63_005BCBB0(void*);
 void __cdecl Del_005E5620_005BCBB0(void*);
 extern char PTR_00aa0ff8_005BCBB0;
 extern char PTR_00aa101c_005BCBB0;

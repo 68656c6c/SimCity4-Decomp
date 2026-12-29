@@ -10,18 +10,9 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 #define VS(N, R, ARGS) struct VS##N : Fill<N> { virtual R s##N ARGS = 0; };
 
-class IQI
-{
-public:
-	virtual bool QI(uint32_t, void **) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 void __cdecl operator delete[](void *);
-int __cdecl Fn9106A9(const char *, unsigned int, int);
 VS(66, void, (int))
 struct HM { void ctorD(); };
-struct LB { void ctorD(char &); };
 struct StrIn { int a, b, c; unsigned int len; };
 
 struct Obj

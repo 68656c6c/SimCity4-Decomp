@@ -1,20 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4ParkManager_VT {        // vtable 00ab20ac, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0();   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int slot3();   // +0xc
-    virtual int slot4();   // +0x10
-    virtual int deleting_destructor(int);   // +0x14
-};
-struct cISC4ParkManager_VT {        // interface of cSC4ParkManager, 5 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef__shared_code_();   // +0x4
-    virtual int Release__shared_with_the_industrial_simulator_();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-};
-// ---- end generated types ----
 //@@block 006D54F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

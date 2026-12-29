@@ -63,18 +63,6 @@ struct GColor
 	unsigned char b, g, r, a;
 };
 
-// (library helpers of the string parsing code, called by address)
-int Fn0090A820(const char *p, unsigned n);                 // 0x0090A820
-int Fn0090FE93(const char *p);                             // 0x0090FE93 (atoi with 0x prefix)
-int Fn0091073C(const char *p, unsigned n, int mode);       // 0x0091073C
-int Fn009106A9(const char *p, unsigned n, int mode);       // 0x009106A9
-
-struct GSizeSpec
-{
-	int isPercent;
-	int value;
-};
-
 void ParseHtmlColor(const cRZString &name, unsigned *out);   // 0x0090AA54
 class cIGZGraphicSystem
 {

@@ -2,14 +2,6 @@
 // +8..+0x14 (left, top, right, bottom) and a second rectangle at +0x64
 typedef unsigned int uint32_t;
 
-class GZWinBase
-{
-public:
-	virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5();
-	virtual void Slot6();
-	virtual void Slot7();
-};
-
 struct WRect { int l, t, r, b; };
 struct WPoint { int x, y; };
 

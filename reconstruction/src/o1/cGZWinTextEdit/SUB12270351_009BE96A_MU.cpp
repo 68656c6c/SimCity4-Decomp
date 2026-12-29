@@ -146,12 +146,6 @@ protected:
 	uint32_t maxLength;              // +0x1D0
 };
 
-uint32_t __cdecl RZCharCount_009BE96A(const char *p, uint32_t length, int32_t characterSet);   // 0x009107D8
-uint32_t __cdecl RZNextCharLength_009BE96A(const char *p, uint32_t remaining, int32_t characterSet);   // 0x009106A9
-uint16_t __cdecl RZDecodeChar_009BE96A(const char *p, uint32_t *length, int32_t characterSet);           // 0x009115F0
-uint16_t __cdecl RZDecodePreviousChar_009BE96A(const char *p, uint32_t *length, int32_t characterSet);   // 0x0091163F
-int __cdecl RZThaiBreakType_009BE96A(uint32_t c1, uint32_t c2, uint32_t c3);                             // 0x00911A40
-
 #pragma code_seg(".text$009BE96A")
 uint32_t cGZWinTextEdit_009BE96A::FindText(const char *needle, uint32_t length, uint32_t position, bool forward)
 {

@@ -2,9 +2,6 @@
 // NM 009AEB66 cGZWinGrid::SetCellObj(row,col,obj,mode): orig 337 B; wildcard row/col resolution then entry creation
 // NM 009AECB7 cGZWinGrid::SetCellObj2(row,col,obj,fa,fb,mode): orig 428 B
 // NM 009AEE63 cGZWinGrid::UpdateScrollExtents: orig 659 B; recursion-guarded visible row/col counting
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 
 template <int N> struct Idx_009AECB7 {};
@@ -24,17 +21,11 @@ template <int O, class R_009AECB7, class A, class B, class C> __forceinline R_00
 template <int O, class R_009AECB7, class A, class B, class C, class D> __forceinline R_009AECB7 vcall_009AECB7(void *o, A a, B b, C c, D d) { return ((VT4_009AECB7<O, R_009AECB7, A, B, C, D> *)o)->s(a, b, c, d); }
 template <int O, class R_009AECB7, class A, class B, class C, class D, class E> __forceinline R_009AECB7 vcall_009AECB7(void *o, A a, B b, C c, D d, E e) { return ((VT5_009AECB7<O, R_009AECB7, A, B, C, D, E> *)o)->s(a, b, c, d, e); }
 template <int O, class R_009AECB7, class A, class B, class C, class D, class E, class F_009AECB7> __forceinline R_009AECB7 vcall_009AECB7(void *o, A a, B b, C c, D d, E e, F_009AECB7 f) { return ((VT6_009AECB7<O, R_009AECB7, A, B, C, D, E, F_009AECB7> *)o)->s(a, b, c, d, e, f); }
-struct Rect_009AECB7 { int l, t, r, b; };
-void RZFree_009AECB7(void *);   // 0x005E5620
-void *RZSTLAlloc_009AECB7(unsigned int);   // 0x0090CF54
-void RZSTLFree_009AECB7(void *);   // 0x0090CF63
 struct Pool_009AECB7 { void *Allocate(); };
 inline void *operator new(unsigned int, Pool_009AECB7 &p) { return p.Allocate(); }
 inline void operator delete(void *, Pool_009AECB7 &) {}
 struct Entry_009AECB7 { int type; int row; int col; void *obj; int d0_009AECB7, d1_009AECB7; int flags; Entry_009AECB7() : type(0), row(0), col(0), obj(0), d0_009AECB7(0), d1_009AECB7(0), flags(0) {} };   // 0x005A6290
 extern Pool_009AECB7 g_entryPool_009AECB7;   // 0x00B17C0C
-extern int g_gridDepth_009AECB7;   // 0x00BAC064
-extern "C" double __cdecl fabs(double);   // 0x009F4D3B
 struct Mat
 {
 	int Method9A9225(void *const &p);   // 0x009A9225

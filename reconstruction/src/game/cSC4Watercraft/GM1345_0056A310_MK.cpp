@@ -1,14 +1,9 @@
 //@@block 0056A310
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -241,85 +236,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_00566cf0(int arg1, int _edx, undefined4 arg2);
-uint  FUN_00566f00(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10 __fastcall FUN_00567080(int arg1, int _edx, float *arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10 __fastcall FUN_005671d0(int arg1, int _edx, float *arg2);
-void __fastcall LoadDriveParameters_00567310(int *arg1);
-undefined4 __fastcall Init_00567B90(int *arg1);
-undefined4 __fastcall HandleTuningParametersChanged_00567BF0(int *arg1);
-uint  FUN_00567ce0(int *arg1);
-void __fastcall FUN_00567e80(int arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00567ed0(int arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00567fd0(int arg1);
-undefined4 __fastcall FUN_005681b0(int arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00568230(int arg1, int _edx, float arg2, char *arg3, float *arg4);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_005682f0(int arg1, int _edx, char *arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00568570(int *arg1);
-undefined4 __fastcall FUN_005687c0(int arg1);
-undefined1 __fastcall FUN_00568919(undefined1 arg1);
-undefined1 __fastcall FUN_005689b1(undefined1 arg1);
-undefined1 __fastcall FUN_00568a49(undefined1 arg1);
-undefined1 __fastcall FUN_00568ae1(undefined1 arg1);
-undefined1 __fastcall FUN_00568af7(undefined1 arg1);
-undefined4  CreateAutomaton_00568F30(undefined4 arg1, undefined4 *arg2);
-undefined4 __fastcall FUN_00568fd0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, int *arg4);
-int __fastcall FUN_005690d0(int arg1, int _edx, int arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
-undefined4 __fastcall FUN_00569230(int arg1, int _edx, int *arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00569940(int arg1, int _edx, float arg2, char *arg3, float *arg4, char *arg5);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00569e70(int arg1, int _edx, char *arg2);
 void __fastcall FUN_0056a310(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_0056a440(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined2 __fastcall FUN_0056af90(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_0056bd80(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_0056c090(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_0056c430(int *arg1);
-void __fastcall FUN_0056c850(int arg1, int _edx, undefined4 *arg2, uint *arg3);
-/* WARNING: Removing unreachable block (ram,0x0056cf31) */ undefined4 __fastcall FUN_0056cec0(int arg1, int _edx, int *arg2, int *arg3);
-uint FUN_004fc8e0(...);
-uint CreateAutomaton_00505370(...);
-uint FUN_00506450(...);
-uint Init_005066B0(...);
-uint FUN_00507cd0(...);
-uint FUN_0050a310(...);
-uint FUN_0050dfd0(...);
-uint FUN_005447b0(...);
-uint FUN_00564060(...);
-uint FUN_00566a70(...);
-uint FUN_00566d60(...);
-uint FUN_00567b10(...);
-uint FUN_00567df0(...);
-uint FUN_00568c10(...);
-uint FUN_005698e0(...);
-uint FUN_005fd3c0(...);
-uint FUN_00602640(...);
-uint FUN_0090cf54(...);
-uint FUN_009f0090(...);
-extern undefined DAT_00b21bf0;
-extern undefined DAT_00b22a78;
-extern undefined DAT_00b22a7c;
-extern undefined DAT_00b22a80;
-extern undefined DAT_00b22a90;
-extern undefined DAT_00b22aa0;
-extern undefined DAT_00b43ca8;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43cf0;
-extern undefined DAT_00b43cf4;
-extern undefined PTR_FUN_00568b20;
-extern undefined PTR_FUN_00568b40;
-extern undefined PTR_FUN_00568b60;
-extern undefined PTR_FUN_00568b80;
-extern undefined _DAT_00b0a14c;
-extern undefined _DAT_00b0a150;
-extern undefined _DAT_00b0a154;
-extern undefined _DAT_00b0a18c;
-extern undefined _DAT_00b22a84;
-extern undefined _DAT_00b22a88;
-extern undefined _DAT_00b22a8c;
-extern undefined _DAT_00b22a94;
-extern undefined _DAT_00b22a98;
-extern undefined _DAT_00b22a9c;
 extern uint NAN;
 
 

@@ -1,5 +1,3 @@
-typedef unsigned int uint32_t;
-
 #pragma code_seg(".text$006BD9F0")
 struct RbNode_006BD9F0 { int color; RbNode_006BD9F0 *parent; RbNode_006BD9F0 *left; RbNode_006BD9F0 *right; };
 struct RbTree_006BD9F0 { void Erase_006BD9F0(RbNode_006BD9F0 *x); };
@@ -360,7 +358,6 @@ ilistRC_00611AA0_006BD9F0::~ilistRC_00611AA0_006BD9F0()
 
 
 struct G20V12_00611BD0_006BD9F0 { char d_00611BD0[12]; void F0051fe90_00611BD0(const G20V12_00611BD0_006BD9F0 *s_00611BD0); };
-struct G20Cam_00611BD0_006BD9F0 { char pad_00611BD0[0x14]; unsigned char f_00611BD0; int a_00611BD0, b_00611BD0, c_00611BD0, d_00611BD0; char pad2_00611BD0[0x17c - 0x28]; int n_00611BD0; void SetSub_00611BD0(int a_00611BD0, int b_00611BD0, int c_00611BD0, int d_00611BD0); };
 #pragma code_seg(".text$00611BD0")
 G20V12_00611BD0_006BD9F0 *G20Construct_00611BD0(G20V12_00611BD0_006BD9F0 *first_00611BD0, G20V12_00611BD0_006BD9F0 *last_00611BD0, G20V12_00611BD0_006BD9F0 *dst_00611BD0)
 {
@@ -373,7 +370,6 @@ G20V12_00611BD0_006BD9F0 *G20Construct_00611BD0(G20V12_00611BD0_006BD9F0 *first_
 
 
 struct G20V12_0068D660_006BD9F0 { char d_0068D660[12]; void F0051fe90_0068D660(const G20V12_0068D660_006BD9F0 *s_0068D660); };
-struct G20Cam_0068D660_006BD9F0 { char pad_0068D660[0x14]; unsigned char f_0068D660; int a_0068D660, b_0068D660, c_0068D660, d_0068D660; char pad2_0068D660[0x17c - 0x28]; int n_0068D660; void SetSub_0068D660(int a_0068D660, int b_0068D660, int c_0068D660, int d_0068D660); };
 #pragma code_seg(".text$0068D660")
 G20V12_0068D660_006BD9F0 *G20Construct_0068D660(G20V12_0068D660_006BD9F0 *first_0068D660, G20V12_0068D660_006BD9F0 *last_0068D660, G20V12_0068D660_006BD9F0 *dst_0068D660)
 {
@@ -386,7 +382,6 @@ G20V12_0068D660_006BD9F0 *G20Construct_0068D660(G20V12_0068D660_006BD9F0 *first_
 
 
 struct G20V12_00699150_006BD9F0 { char d_00699150[12]; void F0051fe90_00699150(const G20V12_00699150_006BD9F0 *s_00699150); };
-struct G20Cam_00699150_006BD9F0 { char pad_00699150[0x14]; unsigned char f_00699150; int a_00699150, b_00699150, c_00699150, d_00699150; char pad2_00699150[0x17c - 0x28]; int n_00699150; void SetSub_00699150(int a_00699150, int b_00699150, int c_00699150, int d_00699150); };
 #pragma code_seg(".text$00699150")
 G20V12_00699150_006BD9F0 *G20Construct_00699150(G20V12_00699150_006BD9F0 *first_00699150, G20V12_00699150_006BD9F0 *last_00699150, G20V12_00699150_006BD9F0 *dst_00699150)
 {
@@ -399,7 +394,6 @@ G20V12_00699150_006BD9F0 *G20Construct_00699150(G20V12_00699150_006BD9F0 *first_
 
 
 struct G20V12_00706E10_006BD9F0 { char d_00706E10[12]; void F0051fe90_00706E10(const G20V12_00706E10_006BD9F0 *s_00706E10); };
-struct G20Cam_00706E10_006BD9F0 { char pad_00706E10[0x14]; unsigned char f_00706E10; int a_00706E10, b_00706E10, c_00706E10, d_00706E10; char pad2_00706E10[0x17c - 0x28]; int n_00706E10; void SetSub_00706E10(int a_00706E10, int b_00706E10, int c_00706E10, int d_00706E10); };
 #pragma code_seg(".text$00706E10")
 G20V12_00706E10_006BD9F0 *G20Construct_00706E10(G20V12_00706E10_006BD9F0 *first_00706E10, G20V12_00706E10_006BD9F0 *last_00706E10, G20V12_00706E10_006BD9F0 *dst_00706E10)
 {
@@ -433,20 +427,7 @@ void G16Bmp_006C4190_006BD9F0::UpdateLotRetainingWalls(void *p_006C4190)
 }
 
 
-struct G20Lot_006E2E10_006BD9F0 { virtual void d1_a_006E2E10(); virtual void d2_a_006E2E10(); virtual void d3_a_006E2E10(); virtual void d4_a_006E2E10(); virtual void d5_a_006E2E10(); virtual void d6_a_006E2E10(); virtual void d7_a_006E2E10(); virtual void d8_a_006E2E10(); virtual void d9_a_006E2E10(); virtual void d10_a_006E2E10(); virtual void d11_a_006E2E10(); virtual void d12_a_006E2E10(); virtual void d13_a_006E2E10();  virtual void SetFlag_006E2E10(int c_006E2E10); char pad_006E2E10[0x79 - 4]; signed char flag_006E2E10; void PostCityInit_006E2E10(); };
 struct G20Pol_006E2E10_006BD9F0 { virtual void d1_a_006E2E10(); virtual void d2_a_006E2E10(); virtual void d3_a_006E2E10(); virtual void d4_a_006E2E10(); virtual void d5_a_006E2E10(); virtual void d6_a_006E2E10(); virtual void d7_a_006E2E10(); virtual void d8_a_006E2E10(); virtual void d9_a_006E2E10(); virtual void d10_a_006E2E10(); virtual void d11_a_006E2E10(); virtual void d12_a_006E2E10(); virtual void d13_a_006E2E10(); virtual void d14_a_006E2E10(); virtual void d15_a_006E2E10(); virtual void d16_a_006E2E10(); virtual void d17_a_006E2E10(); virtual void d18_a_006E2E10(); virtual void d19_a_006E2E10(); virtual void d20_a_006E2E10(); virtual void d21_a_006E2E10(); virtual void d22_a_006E2E10(); virtual void d23_a_006E2E10(); virtual void d24_a_006E2E10(); virtual void d25_a_006E2E10(); virtual void d26_a_006E2E10(); virtual void d27_a_006E2E10(); virtual void d28_a_006E2E10(); virtual void d29_a_006E2E10(); virtual void d30_a_006E2E10(); virtual void d31_a_006E2E10(); virtual void d32_a_006E2E10(); virtual void d33_a_006E2E10(); virtual void d34_a_006E2E10(); virtual void d35_a_006E2E10(); virtual void d36_a_006E2E10(); virtual void d37_a_006E2E10(); virtual void d38_a_006E2E10(); virtual void d39_a_006E2E10(); virtual void d40_a_006E2E10(); virtual void d41_a_006E2E10(); virtual void d42_a_006E2E10(); virtual void d43_a_006E2E10(); virtual void d44_a_006E2E10(); virtual void d45_a_006E2E10(); virtual void d46_a_006E2E10(); virtual void d47_a_006E2E10(); virtual void d48_a_006E2E10(); virtual void d49_a_006E2E10(); virtual void d50_a_006E2E10(); virtual void d51_a_006E2E10(); virtual void d52_a_006E2E10();  virtual void Query_006E2E10(unsigned iid_006E2E10, void *a_006E2E10, int *b_006E2E10); void GetWaterTreatmentMaxCapacity(void *a_006E2E10, int *b_006E2E10); };
-struct G20Str_006E2E10_006BD9F0 { char pad_006E2E10[4]; int begin_006E2E10; int end_006E2E10; };
-struct G20Obj_006E2E10_006BD9F0 { char pad_006E2E10[8]; G20Str_006E2E10_006BD9F0 s_006E2E10; };
-struct G20Url_006E2E10_006BD9F0 { void F00823a90_006E2E10(int a_006E2E10, G20Str_006E2E10_006BD9F0 *s_006E2E10); void Change_006E2E10(int a_006E2E10, G20Obj_006E2E10_006BD9F0 *p_006E2E10); };
-struct G20Ctl_006E2E10_006BD9F0 { bool F005fb100_006E2E10(unsigned id_006E2E10, void **ppv_006E2E10); void F004bdf00_006E2E10(); bool QI_006E2E10(unsigned id_006E2E10, void **ppv_006E2E10); };
-struct G20Rc_006E2E10_006BD9F0 { int l_006E2E10, t_006E2E10, r_006E2E10, b_006E2E10; };
-struct G20Path_006E2E10_006BD9F0 { char pad_006E2E10[0x18]; G20Rc_006E2E10_006BD9F0 rc_006E2E10; void SetStartRect_006E2E10(int a_006E2E10, int b_006E2E10, int c_006E2E10, int d_006E2E10); };
-struct G20Sp_006E2E10_006BD9F0 { virtual void d1_a_006E2E10(); virtual void d2_a_006E2E10();  virtual void Rel_006E2E10(); };
-struct G20Scr_006E2E10_006BD9F0 { char pad_006E2E10[0x10c]; G20Sp_006E2E10_006BD9F0 *sp_006E2E10; bool F0099bc31_006E2E10(); void F0099d2fe_006E2E10(); bool Shutdown_006E2E10(); };
-struct G20Chan_006E2E10_006BD9F0 { char pad_006E2E10[0xc8]; int a_006E2E10; char pad2_006E2E10[0x30]; int (*fn_006E2E10)(int); char pad3_006E2E10[4]; };
-extern G20Chan_006E2E10_006BD9F0 *DAT_00b50900_006E2E10;
-struct G20Svc_006E2E10_006BD9F0 { virtual void d1_a_006E2E10(); virtual void d2_a_006E2E10(); virtual void d3_a_006E2E10(); virtual void d4_a_006E2E10(); virtual void d5_a_006E2E10(); virtual void d6_a_006E2E10(); virtual void d7_a_006E2E10();  virtual void vfn_0x1c(int x_006E2E10); virtual void d1_b_006E2E10(); virtual void d2_b_006E2E10(); virtual void d3_b_006E2E10(); virtual void d4_b_006E2E10(); virtual void d5_b_006E2E10(); virtual void d6_b_006E2E10(); virtual void d7_b_006E2E10(); virtual void d8_b_006E2E10(); virtual void d9_b_006E2E10(); virtual void d10_b_006E2E10();  virtual char vfn_0x48(); };
-struct G20Sys_006E2E10_006BD9F0 { bool SetID_006E2E10(G20Svc_006E2E10_006BD9F0 *s_006E2E10); };
 #pragma code_seg(".text$006E2E10")
 void G20Pol_006E2E10_006BD9F0::GetWaterTreatmentMaxCapacity(void *a_006E2E10, int *b_006E2E10)
 {

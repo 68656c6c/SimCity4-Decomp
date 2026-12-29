@@ -70,9 +70,6 @@ struct cISC4MySimPool_0042EC30 : cIGZUnknown2_0042EC30 {
     virtual void v0c_0042EC30(); virtual void v10_0042EC30(); virtual void v14_0042EC30(); virtual void v18_0042EC30(); virtual void v1c_0042EC30();
     virtual OccMap_0042EC30* GetMySims();
 };
-struct cISC4City2_0042EC30 : cIGZUnknown2_0042EC30 {
-    char pad_0xc[0x144 - 0xc];
-};
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();

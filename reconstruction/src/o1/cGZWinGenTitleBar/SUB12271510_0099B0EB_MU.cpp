@@ -4,6 +4,7 @@
 #include "gzcom.h"
 #include "cIGZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 class cRZString : public cIGZString, public std::string
 {
@@ -98,11 +99,6 @@ public:
 	virtual uint32_t CalculateCharsToFitInWidth(const char *text, uint32_t length, int width, int flags) = 0;   // +0xA8
 	virtual void sac_0099B0EB(); virtual void sb0_0099B0EB(); virtual void sb4_0099B0EB(); virtual void sb8_0099B0EB(); virtual void sbc_0099B0EB();
 	virtual int GetStringWidth(const char *text, uint32_t length) = 0;   // +0xC0
-};
-
-struct cRZRect
-{
-	int left, top, right, bottom;
 };
 
 class cGZWinGenTitleBar_0099B0EB : public Fill<0x124 / 4>

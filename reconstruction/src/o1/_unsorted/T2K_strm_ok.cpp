@@ -29,10 +29,8 @@ struct InputStream {
 };
 void tsi_Assert(tsiMemObject *t, int err);
 void *tsi_AllocMem(tsiMemObject *t, size_t size);
-void *tsi_AllocCache(tsiMemObject *t, unsigned long size, int which);
 void tsi_DeAllocMem(tsiMemObject *t, void *p);
 void tsi_EmergencyShutDown(tsiMemObject *t);
-void tsi_DeleteMemhandler(tsiMemObject *t);
 void PRIVATE_FillCache(InputStream *in, long size);
 int PRIVATE_Refill(InputStream *in);
 

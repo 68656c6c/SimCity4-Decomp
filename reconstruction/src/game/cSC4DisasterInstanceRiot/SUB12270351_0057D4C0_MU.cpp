@@ -1,3 +1,5 @@
+#include "cRZRect.h"
+
 //@@block 0057D4C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -25,11 +27,6 @@ public:
 extern cISC4City_0057D4C0 *gCity_0057D4C0;
 // called twice in one argument list, as in the matched 0x00610120: the binary reads the global once for both size calls
 inline cISC4City_0057D4C0 *City_0057D4C0() { return gCity_0057D4C0; }
-struct cRZRect
-{
-	cRZRect(int newLeft, int newTop, int newRight, int newBottom) : left(newLeft), top(newTop), right(newRight), bottom(newBottom) {}
-	int left, top, right, bottom;
-};
 // Walks the cells around a start cell in square rings; class as in the matched 0x006BB3B0.
 class SpiralIterator_0057D4C0
 {

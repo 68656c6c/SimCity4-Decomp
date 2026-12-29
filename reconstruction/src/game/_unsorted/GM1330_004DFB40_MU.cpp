@@ -1,14 +1,6 @@
 //@@block 004DFB40
 void FUN_0090cf63_004DFB40(void *);
 void FUN_005e5620_004DFB40(void *);
-struct Y1_004DFB40_004DFB40 { void FUN_00932ec8_004DFB40(); };
-struct Y2_004DFB40_004DFB40 { void FUN_00920811_004DFB40(); };
-struct Y3_004DFB40_004DFB40 { void FUN_004de9d0_004DFB40(); };
-struct Y4_004DFB40_004DFB40 { void FUN_00930b02_004DFB40(); };
-struct S_004DFB40_004DFB40 {
-    int f[0x20];
-    void F_004DFB40();
-};
 extern void* const gm1330_vt_a80810_DFB_004DFB40[];
 extern void* const gm1330_vt_a92ec0_DFB_004DFB40[];
 extern void* const gm1330_vt_a92eb8_DFB_004DFB40[];

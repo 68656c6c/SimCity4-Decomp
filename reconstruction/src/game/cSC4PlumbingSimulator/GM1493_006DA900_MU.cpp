@@ -7,7 +7,6 @@ struct Msg_DA_006DA900 { virtual void a0_006DA900(); virtual void a1_006DA900();
 struct Base2_DA_006DA900 { int pad; RC_DA_006DA900 rc; };
 struct LNodeA_DA_006DA900 { LNodeA_DA_006DA900 *next; LNodeA_DA_006DA900 *prev; char pad[0x2c]; RC_DA_006DA900 *val; };
 struct LNodeB_DA_006DA900 { LNodeB_DA_006DA900 *next; LNodeB_DA_006DA900 *prev; Base2_DA_006DA900 *val; };
-struct Sink_DA_006DA900 { virtual void a0_006DA900(); };
 struct Ext_DA_006DA900 { virtual void a0_006DA900(); virtual void a1_006DA900(); virtual void a2(); virtual void a3_006DA900(); virtual void a4_006DA900(); virtual void a5_006DA900(); virtual void a6_006DA900();
     virtual void a7_006DA900(); virtual void a8(); virtual void a9_006DA900(); virtual void a10_006DA900(); virtual void a11_006DA900(); virtual void a12_006DA900(); virtual void a13_006DA900();
     virtual void a14_006DA900(); virtual void a15_006DA900(); virtual void a16_006DA900(); virtual void a17_006DA900(); virtual void a18_006DA900(); virtual void a19_006DA900();

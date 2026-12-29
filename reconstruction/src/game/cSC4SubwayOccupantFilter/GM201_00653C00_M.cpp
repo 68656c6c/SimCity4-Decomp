@@ -1,5 +1,4 @@
 struct G201Q_00653C00 { virtual void d0(); virtual void d1(); virtual void Release(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void e6(); virtual void e7(); virtual void e8(); virtual void e9(); virtual void e10(); virtual void e11(); virtual unsigned M30(); };
-struct G201C_00653C00 {  };
 struct G201Obj_00653C00 {
     virtual bool QI(unsigned id, void **out); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual unsigned M18(); virtual unsigned M1C(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual bool M58(unsigned v);
 };

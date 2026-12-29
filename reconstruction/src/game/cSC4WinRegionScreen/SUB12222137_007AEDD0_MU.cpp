@@ -8,6 +8,7 @@
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
 #include "gzcom.h"
+#include "cRZRect.h"
 
 // codegen-only: a copy of cIGZString.h with novtable added, because the original constructors store only
 // the cRZString vtable (no interface vtable store before it).
@@ -99,12 +100,6 @@ protected:
 	uint32_t refCount;
 };
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-};
 struct cGZGraphicFormat_007AEDD0
 {
 	int type, bitsPerPixel;

@@ -4,7 +4,6 @@
 // Surface (de)serialiser helpers of the graphics system (names inferred).
 #include <string.h>
 typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
 
 template<int N> struct Idx_00977E93 {};
@@ -41,18 +40,6 @@ struct cSurface_00977E93 : cUnkS_00977E93
 	virtual int GetPitch() = 0;        // +0x8C
 };
 
-struct cStreamS_00977E93 : Fill<12>
-{
-	virtual bool ReadN_00977E93(void *buf, uint32_t n) = 0;       // +0x30
-	virtual bool GetU32_00977E93(uint32_t *v) = 0;                // +0x34
-	virtual void s38_00977E93() = 0;
-	virtual bool GetFmt_00977E93(uint32_t *v) = 0;                // +0x3C
-	virtual void s40_00977E93() = 0; virtual void s44_00977E93() = 0; virtual void s48_00977E93() = 0; virtual void s4c_00977E93() = 0;
-	virtual void s50_00977E93() = 0; virtual void s54_00977E93() = 0; virtual void s58_00977E93() = 0; virtual void s5c_00977E93() = 0;
-	virtual void s60_00977E93() = 0; virtual void s64_00977E93() = 0; virtual void s68_00977E93() = 0;
-	virtual bool ReadBytes_00977E93(void *buf, uint32_t n) = 0;   // +0x6C
-};
-
 struct cStreamW_00977E93 : Fill<0x94 / 4>
 {
 	virtual bool PutU32(uint32_t v) = 0;       // +0x94
@@ -64,18 +51,11 @@ struct cStreamW_00977E93 : Fill<0x94 / 4>
 	virtual bool PutBytes(const void *p, uint32_t n) = 0;   // +0xCC
 };
 
-struct cGfxSvc_00977E93 : cUnkS_00977E93
-{
-	virtual bool CreateSurface(cSurface_00977E93 **out) = 0;   // +0x0C
-};
-cGfxSvc_00977E93 *GetGfxSvc_00977E93();   // 0x00913C1A
-
 struct sCodec_00977E93
 {
 	bool Compress(const uint8_t *src, uint32_t srcSize, uint8_t *dst, uint32_t *dstSize);   // 0x00920C9F
 	bool Decompress_00977E93(const uint8_t *src, uint32_t srcSize, uint8_t *dst, uint32_t *dstSize);   // 0x00920B55
 };
-bool FinishSurface_00977E93(cSurface_00977E93 *s, uint32_t fmt);   // 0x00931CF0 (cdecl)
 
 #pragma code_seg(".text$00977E93")
 bool __stdcall SaveSurface_00977E93(cSurface_00977E93 *surf, cStreamW_00977E93 *s, bool compress)

@@ -1,10 +1,6 @@
 // @place 00831A10 ?Blit_00831A10@@YAXPAIHUSurf_00831A10@@1UPar_00831A10@@@Z
 struct Surf_00831A10 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
 struct Par_00831A10 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; unsigned char t; char p[3]; };
-struct RGB_00831A10 { unsigned r, g, b; };
-struct ARGB_00831A10 { unsigned a, r, g, b; };
-struct BGR_00831A10 { unsigned b, g, r; };
-struct GBR_00831A10 { unsigned g, b, r; };
 inline unsigned Blend_00831A10(unsigned d, unsigned s, int a)
 {
     return ((((s & 0x3e0) - (d & 0x3e0)) * a + ((d & 0xffffffe0) + 0x10) * 0x20 & 0x7c00) +

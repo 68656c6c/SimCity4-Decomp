@@ -52,7 +52,6 @@ struct Eff_005AF060 : IA, IB_005AF060 {
     void Walk(int a);
     void DoSpawn(Spawn_005AF060 *p);
 };
-void __cdecl Free_90cf63_005AF060(void *p);
 #pragma code_seg(".text$005AF060")
 void Eff_005AF060::DoSpawn(Spawn_005AF060 *p)
 {

@@ -25,8 +25,6 @@ class cIGZPersistResourceKeyFilter;
 class cIGZPersistResourceKeyList;
 class cIGZPersistRESIDtoExtensionMap;
 
-int __cdecl RZAtomicAdd(uint32_t *value, int delta);   // 0x00933015
-
 class cRZString : public cIGZString, public std::string
 {
 public:
@@ -76,17 +74,6 @@ public:
 protected:
 	uint32_t refCount;
 };
-
-class cIExtMap
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-};
-
-bool __cdecl IsPathSeparator(int c);   // 0x005F8FE0
 
 class cIGZPersistDBRecord : public cIGZUnknown
 {
@@ -148,8 +135,6 @@ public:
 	void clear();             // 0x009677E6
 };
 
-class tRecDataAsString : public cRZString {};   // (RecordData derives from cRZString)
-
 // value of the record map
 class tRecData
 {
@@ -191,60 +176,12 @@ public:
 struct CNode;
 CNode *TreeInc(CNode *node);   // 0x0040D4C0
 
-class cIExtMap2
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension(cIGZString const &extension, uint32_t *outType);
-};
-
-class cIExtMap3
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension(cIGZString const &extension, uint32_t *outType);
-	virtual bool GetExtension(cGZPersistResourceKey const *key, cIGZString *outExt);
-};
-
-class cIFilter
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool IsKeyIncluded(cGZPersistResourceKey const &key);
-};
-
-class cIKeyList
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool InsertList(cIKeyList const &list);
-	virtual bool Insert(cGZPersistResourceKey const &key);
-};
-
-uint32_t __cdecl StringHashKey(const char *str, bool flag);   // 0x00932F76
-
 // (the original expands this at five sites)
 __forceinline uint32_t HexAt(const char *p)
 {
 	cRZString t(p, 8);
 	return strtoul(t.ToChar(), 0, 16);
 }
-
-uint32_t __cdecl FileSize(void *path);       // 0x0091A3E2
-bool __cdecl FileDelete(void *path);         // 0x0091A1A6
-
-bool __cdecl PathStem(cIGZString const &fileName, cIGZString *out, int flags);   // 0x0091A93D
-bool __cdecl PathExtension(cIGZString const &fileName, cIGZString *out);          // 0x00918417
 
 class cRZSyncObj
 {

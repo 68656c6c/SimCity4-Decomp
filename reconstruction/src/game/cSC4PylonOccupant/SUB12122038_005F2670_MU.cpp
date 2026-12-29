@@ -16,7 +16,6 @@ struct G153S_005F2670_005F2670 {
     int pz;
     void SetPosition(const G153V_005F2670_005F2670 *p);
 };
-struct Q_005F2670_005F2670 { char pad_0xad[0x7c]; unsigned char c7c, c7d; void Dirty_005F2670(){ c7d |= 1; c7c++; } };
 #pragma code_seg(".text$005F2670")
 void G153S_005F2670_005F2670::SetPosition(const G153V_005F2670_005F2670 *p)
 {

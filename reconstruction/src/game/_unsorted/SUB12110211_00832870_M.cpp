@@ -1,10 +1,6 @@
 // @place 00832870 ?Blit_00832870@@YAXPAIHUSurf_00832870@@1UPar_00832870@@@Z
 struct Surf_00832870 { char* base; int pitch; unsigned w; unsigned h; int a4; int a5; };
 struct Par_00832870 { unsigned x; unsigned y; int a2; int a3; int k; unsigned alpha; unsigned c; unsigned char t; char p[3]; };
-struct RGB_00832870 { unsigned r, g, b; };
-struct ARGB_00832870 { unsigned a, r, g, b; };
-struct BGR_00832870 { unsigned b, g, r; };
-struct GBR_00832870 { unsigned g, b, r; };
 
 inline unsigned Conv_00832870(unsigned c) { unsigned t = ((c & 0xf00) << 3) + ((c & 0xf0) << 2) + ((c & 0xf) << 1) + (c & 0x8000); return t + ((t >> 4) & 0x421); }
 void __cdecl Blit_00832870(unsigned* spans, int n, Surf_00832870 dst, Surf_00832870 src, Par_00832870 p)

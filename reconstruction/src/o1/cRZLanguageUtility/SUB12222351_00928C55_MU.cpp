@@ -64,53 +64,7 @@ protected:
 
 
 class cIGZLanguageUtility_00928C55;
-void Fn923D58_00928C55();   // 0x00923D58
 class cRZString;
-void Helper91152F_00928C55(const cIGZString *src, cRZString *dst, int n);   // 0x0091152F
-void Helper911466_00928C55(cRZString *src, int n, cIGZString *dst);   // 0x00911466
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_00928C55() = 0;
-	virtual void SetServiceID_00928C55(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_00928C55() = 0;
-	virtual bool IsServiceRunning_00928C55() = 0;
-	virtual void SetServiceRunning_00928C55(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_00928C55(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle_00928C55(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_00928C55() = 0;
-};
-
-class cRZSystemService_00928C55 : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService_00928C55(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService_00928C55();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID_00928C55();
-	virtual void SetServiceID_00928C55(uint32_t id);
-	virtual int32_t GetServicePriority_00928C55();
-	virtual bool IsServiceRunning_00928C55();
-	virtual void SetServiceRunning_00928C55(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick_00928C55(int32_t totalTickFrames);
-	virtual bool OnIdle_00928C55(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority_00928C55();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
-};
 
 class cIGZLanguageUtility_00928C55 : public cIGZUnknown
 {
@@ -142,64 +96,6 @@ public:
 	virtual bool AreFirstAndLastNamesReversed_00928C55() = 0;
 	virtual uint32_t DoesLanguageUseInputMethodEditing_00928C55() = 0;
 	virtual uint32_t DoesLanguageUseMultiByteCharacters_00928C55() = 0;
-};
-
-class cIGZLanguageManager_00928C55 : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-
-	virtual void AddAvailableLanguage_00928C55(uint32_t languageID) = 0;
-	virtual uint32_t RemoveAvailableLanguage_00928C55(uint32_t languageID) = 0;
-
-	virtual uint32_t GetCurrentLanguage_00928C55() = 0;
-	virtual bool SetCurrentLanguage_00928C55(uint32_t languageID) = 0;
-	virtual bool CanSwitchToLanguage_00928C55(uint32_t languageID) = 0;
-
-	virtual uint32_t GetCurrentSystemLanguage_00928C55() = 0;
-	virtual uint32_t GetSystemLanguageFromLanguage_00928C55(uint32_t languageID) = 0;
-	virtual uint32_t GetLanguageFromSystemLanguage_00928C55(uint32_t systemLanguage) = 0;
-	virtual bool GetLanguageRuntimeLibraryName_00928C55(cIGZString& name, uint32_t languageID) = 0;
-	virtual bool GetNextAvailableLanguage_00928C55(uint32_t& languageID) = 0;
-
-	virtual bool GetLanguageDirectoryName_00928C55(cIGZString& name, uint32_t languageID) = 0;
-	virtual bool GetLanguageEnglishName_00928C55(cIGZString& name, uint32_t languageID) = 0;
-	virtual bool GetLanguageLocalName_00928C55(cIGZString& name, uint32_t languageID) = 0;
-	virtual bool GetLanguageIDFromLanguageEnglishName_00928C55(cIGZString& name, uint32_t& languageID) = 0;
-	virtual bool GetLanguageIDFromLanguageLocalName_00928C55(cIGZString& name, uint32_t& languageID) = 0;
-	virtual bool GetLanguageIDFromEitherEnglishOrLocalName_00928C55(cIGZString& name, uint32_t& languageID) = 0;
-	virtual bool GetLanguageEnglishNameFromLanguageID_00928C55(cIGZString& name, uint32_t languageID) = 0;
-	virtual bool GetLanguageLocalNameFromLanguageID_00928C55(cIGZString& name, uint32_t languageID) = 0;
-	virtual uint32_t GetLanguageIDAlias_00928C55(uint32_t languageID) = 0;
-
-	virtual bool GetISO639LanguageCodeFromLanguageID_00928C55(cIGZString& name, uint32_t languageCode) = 0;
-	virtual bool GetISO639LanguageIDFromLanguageCode_00928C55(cIGZString& name, uint32_t& languageID) = 0;
-	virtual bool GetISO3166CountryCodeFromCountryID_00928C55(cIGZString& name, uint32_t countryID) = 0;
-	virtual bool GetISO3166CountryIDFromCountryCode_00928C55(cIGZString& name, uint32_t& countryCode) = 0;
-
-	virtual uint32_t GetCurrentCountry_00928C55() = 0;
-	virtual bool SetCurrentCountry_00928C55(uint32_t countryID) = 0;
-	virtual uint32_t GetPrimaryLanguageForCountry_00928C55(uint32_t countryID) = 0;
-	virtual uint32_t GetDefaultCountryForLanguage_00928C55(uint32_t countryID) = 0;
-	virtual uint32_t GetCurrentSystemCountry_00928C55() = 0;
-
-	virtual bool CanSwitchToCountry_00928C55(uint32_t countryID) = 0;
-
-	virtual bool GetCountryEnglishName_00928C55(cIGZString& name, uint32_t countryID) = 0;
-	virtual bool GetCountryLocalName_00928C55(cIGZString& name, uint32_t countryID) = 0;
-	virtual bool GetCountryIDFromCountryEnglishName_00928C55(cIGZString& name, uint32_t& countryID) = 0;
-	virtual bool GetCountryIDFromCountryLocalName_00928C55(cIGZString& name, uint32_t& countryID) = 0;
-
-	virtual cIGZLanguageUtility_00928C55* GetLanguageUtility_00928C55(uint32_t languageID) = 0;
-	virtual cIGZLanguageUtility_00928C55* GetNewLanguageUtility_00928C55(uint32_t languageID) = 0;
-
-	virtual float GetExchangeRateForLocale_00928C55(uint32_t locale) = 0;
-	virtual bool SetExchangeRateForLocale_00928C55(float exchangeRate, uint32_t locale) = 0;
-	virtual bool ConvertMoneyFromBaseToLocale_00928C55(int32_t unknown1, int32_t* unknown2, uint32_t unknown3) = 0;
-	virtual bool ConvertMoneyFromBaseToLocale_00928C55(int64_t unknown1, int64_t* unknown2, uint32_t unknown3) = 0;
-	virtual bool ConvertMoneyFromLocaleToLocale_00928C55(int32_t value, uint32_t from, int32_t* out, uint32_t to) = 0;
-	virtual bool ConvertMoneyFromLocaleToLocale_00928C55(int64_t value, uint32_t from, int64_t* out, uint32_t to) = 0;
 };
 
 class cRZLanguageUtility_00928C55 : public cIGZLanguageUtility_00928C55

@@ -20,9 +20,6 @@ struct G183_P_004D8D10 {
     D16(a) D16(b)
     virtual bool Do(int a, int b, float *c, int d);
 };
-struct G183_N_004D8D10 {
-    void F_007F6AB0(float *a, float *b, float *c);
-};
 struct G183_T_004D8D10 {
     void Get_007F9080(int a, int b, float *x, float *y);
     void Set_007F7710(float *a);

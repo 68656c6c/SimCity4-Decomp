@@ -339,46 +339,11 @@ struct KeyTGI
 	uint32_t instance;
 };
 
-struct tAllocD
-{
-	tAllocD() {}
-};
-
-// std::string as STLport 4.6 lays it out (start, finish, end of storage)
-void RZSTLFree(void *p);   // 0x0090CF63 (cdecl)
-class tStr
-{
-public:
-	tStr(uint32_t n, char c, const bool &a);                  // 0x004D7E50
-	tStr(const char *s, uint32_t n, const bool &a);           // 0x0040ADD0
-	~tStr() { if (start) RZSTLFree(start); }
-	void Resize(uint32_t n, char c);                             // 0x00442E90
-	uint32_t Find(const char *s, uint32_t pos, uint32_t n) const;   // 0x004427F0
-	char *start;
-	char *finish;
-	char *eos;
-};
-class tStrRaw
-{
-public:
-	tStrRaw(const char *s, uint32_t n, const bool &a);           // 0x0040ADD0
-	char *start;
-	char *finish;
-	char *eos;
-};
-extern const char gDBPFSearchString[16];   // 0x00AD7BE0
-
 struct tInsertResult
 {
 	tInsertResult();
 	void *node;
 	bool inserted;
-};
-
-struct tSpan
-{
-	uint32_t position;
-	uint32_t size;
 };
 
 struct tRecordDataInfo
@@ -397,12 +362,6 @@ public:
 	uint32_t unknown44;  // +0x44
 	uint32_t unknown48;
 	uint32_t unknown4C;  // +0x4C
-};
-
-struct tOpenPair
-{
-	cGZPersistResourceKey first;
-	tOpenRec *second;
 };
 
 struct tOpenPairIns
@@ -547,19 +506,6 @@ struct tHoleSetD
 
 class cIGZPersistResourceKeyFilter;
 
-// the list of keys a segment fills in (a deque at +0x18)
-class cGZPersistResourceKeyList : public cIGZPersistResourceKeyList
-{
-public:
-	cGZPersistResourceKeyList();   // 0x00974E7A
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint32_t unknown04[4];
-	uint32_t refCount;           // +0x14
-	std::deque<cGZPersistResourceKey> keys;   // +0x18
-};
-
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
 class cIGZDBSegmentPackedFile : public cIGZUnknown
 {
@@ -612,8 +558,6 @@ struct tDBPFHeader
 	uint32_t indexMinorVersion, indexTableOffset;
 	char reserved1[28];
 };
-extern uint32_t gDBPFSignature;   // 0x00B6363C
-extern "C" long __cdecl time(long *);   // 0x009EFB59
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile, public cGZPersistDBSegment
 {

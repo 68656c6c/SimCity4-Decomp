@@ -1,43 +1,3 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4ViewInputControlPlaceLot_00a90728_VT_004BEEF0 {        // vtable 00a90728, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0_004BEEF0(int, int);   // +0x0
-    virtual int slot1_004BEEF0();   // +0x4
-    virtual int slot2_004BEEF0();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-};
-struct cSC4ViewInputControlPlaceLot_00a90738_VT_004BEEF0 {        // vtable 00a90738, 30 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
-    virtual int Shutdown();   // +0x10
-    virtual int GetLua_004BEEF0();   // +0x14
-    virtual int Initialize(int);   // +0x18
-    virtual int GetInstanceID();   // +0x1c
-    virtual int SetCursor(int);   // +0x20
-    virtual int SetCursor_9_004BEEF0(int);   // +0x24
-    virtual int SetWindow_004BEEF0(int);   // +0x28
-    virtual int OnMouseExit_004BEEF0();   // +0x2c
-    virtual int operator_new_004BEEF0();   // +0x30
-    virtual int CanHandleOccupant_004BEEF0(int);   // +0x34
-    virtual int OnKeyDown_004BEEF0(int, int);   // +0x38
-    virtual int DoWinProcMessage_004BEEF0(int, int);   // +0x3c
-    virtual int OnMouseDownL_004BEEF0(int, int, int);   // +0x40
-    virtual int CreateMaterialVariant_004BEEF0(int, int, int);   // +0x44
-    virtual int CreateMaterialVariant_18_004BEEF0(int, int, int);   // +0x48
-    virtual int CreateMaterialVariant_19_004BEEF0(int, int, int);   // +0x4c
-    virtual int OnMouseMove_004BEEF0(int, int, int);   // +0x50
-    virtual int Pick(int, int, int, int);   // +0x54
-    virtual int OnMouseExit_22_004BEEF0();   // +0x58
-    virtual int slot23_004BEEF0();   // +0x5c
-    virtual int slot24_004BEEF0();   // +0x60
-    virtual int AmCapturing_004BEEF0();   // +0x64
-    virtual int slot26_004BEEF0(int);   // +0x68
-    virtual int EndInput_004BEEF0();   // +0x6c
-    virtual int PlayResultSound_004BEEF0(int);   // +0x70
-    virtual int FinalRelease_004BEEF0();   // +0x74
-};
-// ---- end generated types ----
 //@@block 004BEEF0
 #include <hash_set>
 #define VP_(a,b) a##b
@@ -59,7 +19,6 @@ struct WinB4_004BEEF0 {
   V2
   virtual void Pos(int, int);
 };
-struct Pad4_004BEEF0 { V8 V4 V2 virtual void AddChild(WinB4_004BEEF0*); };
 struct Win4_004BEEF0 {
   V1
   virtual void AddRef();
@@ -105,12 +64,8 @@ struct Grid4_004BEEF0 {
   WinB4_004BEEF0 w;
   Grid4_004BEEF0* FUN_009abc95(int);
 };
-struct Node4_004BEEF0 { Node4_004BEEF0* next; unsigned id; };
-struct Ht4_004BEEF0 { int f0; Node4_004BEEF0** b; Node4_004BEEF0** e; };
-struct Iter4_004BEEF0 { Node4_004BEEF0* n; Ht4_004BEEF0* h; };
 struct Ent4_004BEEF0 { V4 virtual void Name(RZ4_004BEEF0*); };
 struct Reg4_004BEEF0 { V8 virtual Ent4_004BEEF0* Find(unsigned); };
-struct Set4_004BEEF0 { void FUN_004b0390_004BEEF0(Iter4_004BEEF0*); };
 struct Mgr4_004BEEF0 { V4 V1 V1 virtual void Hide(int); V3 virtual void Show(int, int); };
 struct Top4_004BEEF0 { V16 V4 V3 virtual void End(Win4_004BEEF0*); V16 V1 virtual void Modal(Win4_004BEEF0*); };
 Top4_004BEEF0* FUN_00913c46_004BEEF0();

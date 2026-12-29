@@ -1,7 +1,3 @@
-struct G36I { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void Go(); };
-struct G36Pad { char pad_0xad[0x20]; };
-struct G36P0 { virtual void p0(); char pad_0xad[0x1c]; };
-struct G36A1 : G36P0, G36I { void F(); };
 struct G36A2 { char pad_0xad[0x24]; bool f24; bool F(); };
 struct G36A3 { char pad_0xad[0x38]; int f38; bool F(int *out); };
 struct G36A4 { char pad_0xad[0x50]; int f50; bool F(int *out); };

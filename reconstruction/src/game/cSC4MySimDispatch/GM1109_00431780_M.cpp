@@ -1,14 +1,4 @@
 //@@block 00431780
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4MySimDispatch_VT {        // vtable 00a857a4, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-// ---- end generated types ----
 struct G134Q_00431780 { virtual bool QI(unsigned id, void **out); virtual void AddRef(); virtual void Release(); };
 struct G134C_00431780 {
     char pad_0xad0[0x40];

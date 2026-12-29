@@ -1,15 +1,10 @@
 //@@block 00590D40
 #include <vector>
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
-typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata; void int3(...);
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -242,146 +237,6 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 * __fastcall FUN_0058a930(undefined4 *arg1);
-void __fastcall FUN_0058a980(int arg1, int _edx, char *arg2, undefined4 arg3);
-void __fastcall FUN_0058ab10(int arg1, int _edx, int *arg2, undefined4 arg3);
-int __fastcall FUN_0058ac10(int arg1, int _edx, char *arg2, int *arg3);
-void __fastcall FUN_0058ad50(int arg1, int _edx, undefined4 *arg2);
-undefined4 __fastcall FUN_0058aea0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_0058af00(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, uint arg5, char arg6);
-undefined4 __fastcall FUN_0058aff0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-int * __fastcall FUN_0058b050(int *arg1, int _edx, int *arg2);
-int * __fastcall FUN_0058b180(int *arg1, int _edx, int *arg2);
-int  FUN_0058b300(int arg1, int arg2, undefined4 arg3);
-void __fastcall FUN_0058b3a0(int arg1, int _edx, char *arg2, undefined4 *arg3);
-undefined4 * __fastcall FUN_0058b4a0(undefined4 *arg1, int _edx, undefined4 *arg2);
-undefined4 __fastcall GetEffectDescription_0058B500(int arg1, int _edx, char *arg2, int arg3);
-/* WARNING: Removing unreachable block (ram,0x0058b614) */ void  FUN_0058b580(char *arg1, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_0058b8b0(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_0058ca50(int arg1, int _edx, char arg2);
-void __fastcall FUN_0058dd30(int arg1);
-undefined1  FUN_0058df10(undefined4 *arg1, int *arg2);
-undefined4  FUN_0058e260(...);
-void __fastcall FUN_0058e340(int *arg1, int _edx, int arg2);
-void __fastcall FUN_0058e4e0(int arg1);
-void __fastcall FUN_0058e580(int arg1, int _edx, int arg2);
-void __fastcall FUN_0058e720(int arg1, int _edx, int *arg2);
-void __fastcall FUN_0058e800(int arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_0058e870(int arg1, int _edx, int arg2, float arg3);
-void __fastcall FUN_0058ec40(int arg1, int _edx, float arg2);
-int __fastcall FUN_0058f2e0(int arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_0058f3c0(int arg1, int _edx, undefined *arg2);
-int __fastcall FUN_0058f5a0(int arg1, int _edx, int arg2);
-void __fastcall FUN_005900a0(int arg1);
-void __fastcall FUN_00590380(int arg1, int _edx, int *arg2);
-int * __fastcall FUN_005907a0(int *arg1, int _edx, int *arg2);
-void __fastcall FUN_005908a0(int arg1, int _edx, int arg2);
-int * __fastcall FUN_00590a60(int *arg1);
-int * __fastcall FUN_00590bc0(int arg1);
-int * __fastcall FUN_00590d40(int arg1);
-uint FUN_00407990(...);
-uint FUN_00407fa0(...);
-uint FUN_00408420(...);
-uint FUN_00408a70(...);
-uint FUN_00411870(...);
-uint FUN_00413fe0(...);
-uint FUN_004177f0(...);
-uint FUN_00430a90(...);
-uint FUN_0044d3a0(...);
-uint FUN_00464430(...);
-uint FUN_0048c290(...);
-uint FUN_0048ff50(...);
-uint FUN_004f8d30(...);
-uint FUN_0050c540(...);
-uint FUN_0051c950(...);
-uint FUN_0051c9f0(...);
-uint FUN_0051ca60(...);
-uint FUN_005836a0(...);
-uint FUN_00583750(...);
-uint FUN_00586ac0(...);
-uint FUN_00586b00(...);
-uint FUN_00586b70(...);
-uint FUN_00586bf0(...);
-uint FUN_00586ef0(...);
-uint FUN_00587010(...);
-uint FUN_00587140(...);
-uint FUN_00587810(...);
-uint FUN_00587850(...);
-uint FUN_00587a00(...);
-uint FUN_00587ba0(...);
-uint FUN_00587d40(...);
-uint FUN_005880c0(...);
-uint FUN_00588260(...);
-uint FUN_00588850(...);
-uint FUN_00588a70(...);
-uint FUN_00588bc0(...);
-uint FUN_00588c10(...);
-uint FUN_00589490(...);
-uint FUN_005894c0(...);
-uint FUN_00589520(...);
-uint FUN_00589710(...);
-uint FUN_00589900(...);
-uint FUN_00589e80(...);
-uint FUN_0058a2d0(...);
-uint FUN_0058a300(...);
-uint FUN_0058a420(...);
-uint FUN_0058a460(...);
-uint FUN_0058a4c0(...);
-uint FUN_0058a540(...);
-uint FUN_0058a5b0(...);
-uint FUN_0058a630(...);
-uint FUN_0058a670(...);
-uint FUN_0058a700(...);
-uint FUN_0058a770(...);
-uint FUN_0058a880(...);
-uint FUN_0058a8c0(...);
-uint FUN_0058bae0(...);
-uint FUN_0058bc70(...);
-uint FUN_0058c390(...);
-uint FUN_0058ee80(...);
-uint FUN_0058f230(...);
-uint FUN_0058fe70(...);
-uint FUN_0058ff70(...);
-uint FUN_00590540(...);
-uint FUN_005ab920(...);
-uint FUN_005ac510(...);
-uint FUN_005af940(...);
-uint FUN_005b1660(...);
-uint FUN_005b1c80(...);
-uint FUN_005b1cb0(...);
-uint FUN_005b26b0(...);
-uint FUN_005b2b50(...);
-uint FUN_005c0150(...);
-uint FUN_005e55e0(...);
-uint FUN_005fd390(...);
-uint FUN_00602160(...);
-uint FUN_0079fa90(...);
-uint FUN_007d4530(...);
-uint FUN_007f9080(...);
-uint FUN_008793ec(...);
-uint FUN_0090cf54(...);
-uint FUN_0090cf63(...);
-uint FUN_009133da(...);
-uint FUN_009134d6(...);
-uint FUN_009dd1d0(...);
-uint FUN_009eef04(...);
-extern undefined DAT_00a829b0;
-extern undefined DAT_00b207e4;
-extern undefined DAT_00b22c5c;
-extern undefined DAT_00b43cc4;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43d0c;
-extern undefined DAT_00b43d5c;
-extern undefined DAT_00b43dc4;
-extern undefined DAT_00b43dd0;
-extern undefined DAT_00b43dd8;
-extern undefined DAT_00b43ddc;
-extern undefined PTR_FUN_00a82a20;
-extern undefined _DAT_00b0a270;
-extern undefined _DAT_00b0a274;
-extern undefined _DAT_00b0a278;
-extern uint _tolower;
 
 /* mac: cSC4EffectDescription::cSC4EffectDescription (mac 0075cbfe, calls) */
 
@@ -398,9 +253,6 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-struct TC_0051ca60_5 { unsigned FUN_0051ca60(int,int,int,int,int); };
-__int64 __cdecl ABI_005e55e0(int);
-struct TC_0058ff70_5 { void FUN_0058ff70(int,int,int,int,int); };
 struct g88CB { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void Init(); };
 struct g88C {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6();

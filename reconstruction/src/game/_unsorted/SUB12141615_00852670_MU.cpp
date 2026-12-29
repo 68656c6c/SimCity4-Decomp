@@ -1,7 +1,6 @@
 #include "sc4_mmx.h"
 struct Surf_00852670_00852670 { int p; int pitch; unsigned w, h; int e, f; };
 struct Fl_00852670_00852670 { unsigned u0, v0, du, dv; int e; unsigned col, key; };
-unsigned BlendPixel8888_00852670(unsigned d, unsigned s, unsigned a);
 // 8888 -> 4444 through a component struct (unpack, then pack: both mask, as the original does).
 // Pack sums into the r field and masks a in place before adding it last: this keeps cl's add order r+g+b+a.
 struct ARGB4444_00852670_00852670 { unsigned a, r, g, b; };

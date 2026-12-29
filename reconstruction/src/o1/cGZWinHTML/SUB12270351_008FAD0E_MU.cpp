@@ -1,20 +1,8 @@
 // flags: o1
 // cGZWinHTML_008FAD0E::SetScrollPosition (class tables): clamps the scroll offset to the
 // document size, moves the visible area and tells the two scroll bars.
-struct cRZRect
-{
-	int left, top, right, bottom;
+#include "cRZRect.h"
 
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-	void Set(int l, int t, int r, int b)
-	{
-		left = l;
-		top = t;
-		right = r;
-		bottom = b;
-	}
-};
 struct cPoint_008FAD0E { int x, y; };
 
 class cIGZWinScrollbar_008FAD0E

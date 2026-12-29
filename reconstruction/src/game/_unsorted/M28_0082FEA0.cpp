@@ -50,7 +50,6 @@ int FUN_0082fd60(...);
 void __fastcall FUN_0082fd90(int arg1, int _edx, undefined4 *arg2);
 int FUN_0082fdb0(...);
 void __fastcall SetBltTiling_0082FE70(int arg1, int _edx, undefined4 *arg2);
-void __fastcall SetAlphaBlend_0082FEA0(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_0082fed0(int arg1, int _edx, undefined4 *arg2);
 int FUN_0082ff00(...);
 void __fastcall FUN_0082ff70(int arg1, int _edx, int arg2, int arg3, uint *arg4);
@@ -140,10 +139,18 @@ void  RenderGradient_00831100(uint *arg1, int arg2, int *arg3, int *arg4);
 void  FUN_00831200(uint *arg1, int arg2, int *arg3, uint arg4, uint arg5);
 void  FUN_008312d0(uint *arg1, int arg2, int *arg3, int *arg4);
 
-#pragma code_seg(".text$0082FEA0")
-void __fastcall SetAlphaBlend_0082FEA0(int arg1, int _edx, int arg2)
+class cGZDrawContextRenderToBuffer_0082FEA0
 {
-  *(bool *)(arg1 + 0x41) = 0 < arg2;
-  return;
+public:
+  void SetAlphaBlend(int value);
+
+  char unknown_0x00[0x41];
+  bool alphaBlend;
+};
+
+#pragma code_seg(".text$0082FEA0")
+void cGZDrawContextRenderToBuffer_0082FEA0::SetAlphaBlend(int value)
+{
+  alphaBlend = value > 0;
 }
 #pragma code_seg()

@@ -19,9 +19,6 @@ typedef struct FLTST { STAGE b; float h[8]; float c[5]; } FLTST;   // +0x1c
 
 extern void Mss_868b80(void *p);
 extern void Mss_873860(float *f);   // FIR clear (takes the filter at +0x1c)
-extern void Mss_873880(void *f, int n, void *src, void *dst);
-extern void Mss_873910(void *f, int mode);
-extern void Mss_8728F0(STAGE *s, int n, void *src, void *dst);
 extern void (*gMssFn_B53C30)(void);
 extern void (*gMssFn_B53C28)(void);
 

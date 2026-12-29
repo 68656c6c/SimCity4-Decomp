@@ -1,8 +1,6 @@
 //@@block 004ADC20
 typedef unsigned int uint;
 extern uint DAT_00b217e0;
-extern char P_a, P_b, P_c, P_d, P_e, P_f;
-void __fastcall FUN_005e9220(void *p);
 struct G1266I_004ADC20 { virtual void a0() = 0; };
 struct G1266B0_004ADC20 { virtual void b0(); };
 struct G1266B1_004ADC20 { virtual void b1(); };

@@ -27,12 +27,7 @@ struct InputStream_0089A92B {
 	unsigned char f238;
 };
 void tsi_Assert_0089A92B(tsiMemObject_0089A92B *t, int err);
-void *tsi_AllocMem_0089A92B(tsiMemObject_0089A92B *t, size_t size);
 int PRIVATE_Refill_0089A92B(InputStream_0089A92B *in);
-long ReadInt32_0089A92B(InputStream_0089A92B *in);
-short ReadInt16_0089A92B(InputStream_0089A92B *in);
-long Tell_InputStream_0089A92B(InputStream_0089A92B *in);
-void Seek_InputStream_0089A92B(InputStream_0089A92B *in, long offset);
 
 __forceinline int RUB_0089A92B(InputStream_0089A92B *in)
 {
@@ -53,15 +48,6 @@ __forceinline int RUB_0089A92B(InputStream_0089A92B *in)
 #include <stdlib.h>
 #pragma intrinsic(memset)
 void PRIVATE_FillCache_0089A92B(InputStream_0089A92B *in, long size);   // 0x0089A8C5
-long FixDiv_8A1D6C_0089A92B(long a, long b);   // 0x008A1D6C
-struct ScaleRec_0089A92B {
-	short a;        // +0
-	short shift;    // +2
-	long b;         // +4
-	long half;      // +8
-	long fix;       // +0xC
-	short flag;     // +0x10
-};
 #pragma code_seg(".text$0089A92B")
 int PRIVATE_Refill_0089A92B(InputStream_0089A92B *in)
 {

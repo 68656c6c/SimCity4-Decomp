@@ -5,6 +5,7 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
+#include "cRZRect.h"
 // codegen-only: copy of cIGZString.h / cRZString.h with novtable and inline constructors, because the original
 // stores only the cRZString vptr; plain headers tested (3668 B, rel 0.293).
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
@@ -128,13 +129,6 @@ public:
         return reinterpret_cast<void **>(&pointer);
     }
     T *pointer;
-};
-struct cRZPoint { int x, y; };
-struct cRZRect
-{
-	int left, top, right, bottom;
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
 };
 class cRZVariant
 {

@@ -1,86 +1,10 @@
 //@@block 00513910
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4TrailerVehicle_00a9c388_VT {        // vtable 00a9c388, 25 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int HasProperty(int);   // +0xc
-    virtual int GetPropertyList(int);   // +0x10
-    virtual int GetProperty(int, int, int);   // +0x14
-    virtual int GetProperty_6(int, int, int);   // +0x18
-    virtual int GetProperty_7(int, int);   // +0x1c
-    virtual int GetProperty_8(int, int);   // +0x20
-    virtual int GetProperty_9(int);   // +0x24
-    virtual int AddProperty(int, int, int, int);   // +0x28
-    virtual int AddProperty_11(int, int, int);   // +0x2c
-    virtual int AddProperty_12(int, int, int);   // +0x30
-    virtual int AddProperty_13(int, int, int);   // +0x34
-    virtual int AddProperty_14(int, int, int);   // +0x38
-    virtual int AddProperty_15(int, int);   // +0x3c
-    virtual int CopyAddProperty(int, int);   // +0x40
-    virtual int RemoveProperty(int, int);   // +0x44
-    virtual int RemoveAllProperties(int);   // +0x48
-    virtual int EnumProperties(int, int, int);   // +0x4c
-    virtual int EnumProperties_20(int, int);   // +0x50
-    virtual int CompactProperties();   // +0x54
-    virtual int slot22(int);   // +0x58
-    virtual int slot23(int);   // +0x5c
-    virtual int slot24(int);   // +0x60
-};
-struct cSC4TrailerVehicle_00a9c3ec_VT {        // vtable 00a9c3ec, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4TrailerVehicle_00a9c408_VT {        // vtable 00a9c408, 34 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int slot3();   // +0xc
-    virtual int slot4();   // +0x10
-    virtual int IsInitialized();   // +0x14
-    virtual int AsIGZPersistDBSegment();   // +0x18
-    virtual int GetTractCountZ();   // +0x1c
-    virtual int slot8(int);   // +0x20
-    virtual int slot9(int);   // +0x24
-    virtual int GetBoundingBox(int, int);   // +0x28
-    virtual int GetBoundingCityCells(int);   // +0x2c
-    virtual int SetRemovalFlags(int);   // +0x30
-    virtual int UnsetRemovalFlags(int);   // +0x34
-    virtual int CanRemove(int);   // +0x38
-    virtual int slot15(int, int);   // +0x3c
-    virtual int GetHighlight();   // +0x40
-    virtual int SetHighlight(int, int);   // +0x44
-    virtual int SetVisibility(int, int);   // +0x48
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h__();   // +0x4c
-    virtual int GetOrCreatePlaceableObject();   // +0x50
-    virtual int SetPlaceableObject(int);   // +0x54
-    virtual int IsOccupantGroup(int);   // +0x58
-    virtual int AddOccupantGroup(int);   // +0x5c
-    virtual int GetOccupantGroups(int);   // +0x60
-    virtual int GetOccupantManagerBBox(int);   // +0x64
-    virtual int SetOccupantManagerBBox(int);   // +0x68
-    virtual int CanHandleOccupant(int);   // +0x6c
-    virtual int DebugDumpEdgeTypes(int);   // +0x70
-    virtual int SetFlag(int);   // +0x74
-    virtual int SetAllFlags(int);   // +0x78
-    virtual int ClearFlag(int);   // +0x7c
-    virtual int IsFlagSet(int);   // +0x80
-    virtual int GetFlags();   // +0x84
-};
-// ---- end generated types ----
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3; typedef unsigned int undefined4; typedef unsigned long long undefined5;
-typedef unsigned long long undefined6; typedef unsigned long long undefined7; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte; typedef unsigned int uint3;
-typedef int code(...); typedef long double float10; typedef unsigned short wchar16; typedef int bool32;
-typedef unsigned int dword; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList;
+typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned char undefined;
+typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -313,173 +237,18 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall SetAutomataGroup_0050F140(int *arg1, int _edx, int arg2);
-undefined4 __fastcall FUN_0050f790(int *arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_0050feb0(int arg1, int _edx, int *arg2, ushort arg3);
-char __fastcall FUN_005101d0(int *arg1);
-void  FUN_00510650(int arg1, int arg2);
-int __fastcall CreateAutomatonInternal_00510690(int *arg1, int _edx, undefined4 arg2, char arg3, int arg4, int arg5, undefined4 arg6);
-void  FUN_005108e0(int *arg1);
-bool __fastcall FUN_00510910(int *arg1, int _edx, int arg2);
-void __fastcall FUN_00510c80(int arg1, int _edx, undefined4 *arg2, uint *arg3);
-void __fastcall FUN_00510d20(int arg1, int _edx, undefined4 *arg2, uint *arg3);
-void __fastcall FUN_00510e50(int *arg1, int _edx, int *arg2, uint *arg3);
-void __fastcall FUN_00510f10(int arg1, int _edx, int *arg2);
-undefined4 * __fastcall FUN_00510fa0(undefined4 *arg1, int _edx, undefined4 *arg2);
-undefined4 __fastcall Shutdown_005110A0(int *arg1);
-undefined1 __fastcall FUN_00511260(int *arg1, int _edx, undefined4 arg2, float arg3, int *arg4, char arg5);
-void  FUN_00511900(int arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall GetDebugFlagsText_00511A90(int *arg1);
-void __fastcall FUN_00512030(int arg1, int _edx, undefined4 *arg2, uint *arg3);
-void __fastcall FUN_005121a0(int arg1);
-undefined4 * __fastcall FUN_005125e0(undefined4 *arg1);
-void __fastcall FUN_00512780(undefined4 *arg1);
-void  FUN_00512860(int *arg1, undefined4 arg2, uint arg3);
-void  FUN_00512940(int *arg1, int arg2, uint arg3);
-void __fastcall FUN_00512b60(uint *arg1, int _edx, uint arg2, undefined4 arg3, undefined4 arg4, uint arg5, char arg6);
-void __fastcall FUN_005137d0(int arg1, int _edx, undefined4 arg2);
-int * __fastcall FUN_00513810(int *arg1, int _edx, int *arg2);
 char StaticInit_00513910();
-void  FUN_00513a60(undefined4 arg1);
-/* WARNING: Removing unreachable block (ram,0x00513d12) */ char __fastcall FUN_00513c40(int *arg1, int _edx, int *arg2);
-void __fastcall FUN_00513e00(int arg1);
-void __fastcall FUN_00513e60(undefined4 *arg1);
-undefined4 * __fastcall FUN_005140a0(undefined4 *arg1, int _edx);
-void __fastcall FUN_00514340(int arg1);
-void __fastcall FUN_00514520(int arg1);
-undefined4 __fastcall AddControllerFromTemplateName_00514CA0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4 __fastcall FUN_00514ce0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-uint FUN_00407fa0(...);
 uint FUN_00408480(...);
-uint FUN_004089b0(...);
-uint FUN_00408a70(...);
-uint FUN_0040ebc0(...);
-uint FUN_00410f00(...);
-uint FUN_0045d650(...);
-uint FUN_00462f00(...);
-uint FUN_00473ec0(...);
-uint FUN_00497520(...);
-uint FUN_004b0390(...);
-uint FUN_004f0940(...);
-uint FUN_00505300(...);
-uint FUN_0050ba20(...);
-uint FUN_0050bc60(...);
-uint FUN_0050cb40(...);
-uint FUN_0050d580(...);
-uint FUN_0050d870(...);
-uint FUN_0050da70(...);
-uint FUN_0050ebb0(...);
-uint FUN_0050f1e0(...);
-uint FUN_00510360(...);
-uint FUN_00510410(...);
-uint FUN_00510450(...);
-uint FUN_005104f0(...);
-uint FUN_005105c0(...);
-uint FUN_00510de0(...);
-uint FUN_00511040(...);
-uint FUN_00511960(...);
-uint FUN_00512c80(...);
 uint ReadTuningParameters_00512CF0(...);
-uint FUN_00513ff0(...);
-uint FUN_0051c3b0(...);
-uint FUN_0051ca60(...);
-uint FUN_0051cd90(...);
-uint FUN_0053dcf0(...);
-uint FUN_005650a0(...);
-uint FUN_00584660(...);
-uint FUN_005d6f90(...);
-uint FUN_005d9730(...);
-uint FUN_005d9fa0(...);
-uint FUN_005e04a0(...);
-uint FUN_005e7cd0(...);
-uint FUN_005e8670(...);
-uint FUN_005e8c40(...);
-uint FUN_005e8c90(...);
-uint FUN_005e9220(...);
-uint FUN_005f4430(...);
-uint FUN_005f4480(...);
-uint FUN_005f4620(...);
-uint FUN_005fd480(...);
-uint FUN_00602600(...);
-uint FUN_00624dd0(...);
-uint FUN_006809e0(...);
-uint FUN_006f1530(...);
-uint FUN_007c61a0(...);
-uint FUN_007d0410(...);
-uint FUN_007fede0(...);
-uint FUN_00803060(...);
-uint FUN_008030a0(...);
-uint FUN_008038d0(...);
-uint FUN_0080bad0(...);
-uint FUN_00829bc0(...);
-uint FUN_00829d20(...);
-uint FUN_008eba60(...);
-uint FUN_0090cf54(...);
 uint FUN_0090cf63(...);
-uint FUN_0090ddf1(...);
-uint FUN_00913a46(...);
-uint FUN_00913b74(...);
-uint FUN_00915014(...);
-uint FUN_00915eb5(...);
-uint FUN_009166d4(...);
-uint FUN_00a7b3e0(...);
-extern undefined DAT_00a80bf0;
-extern undefined DAT_00a957c8;
-extern undefined DAT_00a957cf;
-extern undefined DAT_00b09970;
-extern undefined DAT_00b09a04;
-extern undefined DAT_00b09a08;
-extern undefined DAT_00b09a0c;
 extern undefined DAT_00b21b88;
-extern undefined DAT_00b21ba4;
-extern undefined DAT_00b21c84;
-extern undefined DAT_00b21d44;
-extern undefined DAT_00b21d48;
-extern undefined DAT_00b21d4c;
-extern undefined DAT_00b21d54;
-extern undefined DAT_00b21d60;
-extern undefined DAT_00b21d64;
-extern undefined DAT_00b21d68;
-extern undefined DAT_00b21d70;
-extern undefined DAT_00b22760;
-extern undefined DAT_00b22764;
-extern undefined DAT_00b22774;
 extern undefined DAT_00b43c94;
-extern undefined DAT_00b43ca8;
 extern undefined DAT_00b43cac;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43d08;
-extern undefined DAT_00b43d1c;
-extern undefined DAT_00b43dc4;
-extern undefined DAT_00b43dd0;
-extern undefined PTR_FUN_00a80810;
-extern undefined PTR_FUN_00a95848;
-extern undefined PTR_FUN_00a95858;
-extern undefined PTR_FUN_00a95870;
-extern undefined PTR_FUN_00a95880;
-extern undefined PTR_FUN_00a95990;
-extern undefined PTR_FUN_00a959a0;
-extern undefined PTR_FUN_00a959b8;
-extern undefined PTR_FUN_00a95a1c;
-extern undefined PTR_FUN_00a95a38;
-extern undefined PTR_FUN_00a95ac0;
-extern undefined PTR_PTR_00a80784;
-extern undefined PTR_PTR_00a81174;
-extern undefined PTR_PTR_00a8298c;
-extern undefined PTR_PTR_00a953a8;
 extern undefined PTR_s_Casper_00b09950;
 extern undefined PTR_s_DrawPaths_00b09940;
 extern undefined PTR_s_HidePaths_00b09944;
 extern undefined PTR_s_NoCSI_00b0994c;
-extern undefined PTR_s_train_car_collide_fx_00a95303_1_00b09960;
-extern undefined PTR_s_train_engine_collide_fx_00b0995c;
 extern undefined PTR_s_udriveit_00b09948;
-extern undefined PTR_s_vehicle_collide_fx_00b09958;
-extern undefined _DAT_00b22760;
-extern undefined _DAT_00b22768;
-extern undefined _DAT_00b2276c;
-extern undefined _DAT_00b22770;
 
 /* mac: cSC4TrailerVehicle::SetAutomataGroup (mac 00391d80, fp) */
 

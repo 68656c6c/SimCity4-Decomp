@@ -1,11 +1,7 @@
 // flags: o1
 // HTML image-like items: draw helper and Slot5 variants.
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int left, top, right, bottom;
-};
+#include "cRZRect.h"
+
 template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template<> struct Fill<0> {};

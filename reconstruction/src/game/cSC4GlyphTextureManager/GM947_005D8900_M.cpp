@@ -1,37 +1,4 @@
 //@@block 005D8900
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4GlyphTextureManager_00aa2a88_VT {        // vtable 00aa2a88, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int slot3(int);   // +0xc
-    virtual int RemoveRef();   // +0x10
-    virtual int ToChar();   // +0x14
-};
-struct cSC4GlyphTextureManager_00aa2aa0_VT {        // vtable 00aa2aa0, 13 slots (OpenSC4 ABI tables)
-    virtual int slot0(int, int);   // +0x0
-    virtual int slot1();   // +0x4
-    virtual int slot2();   // +0x8
-    virtual int GetParameterCount();   // +0xc
-    virtual int SetCountry(int);   // +0x10
-    virtual int GetID();   // +0x14
-    virtual int IsServiceRunning();   // +0x18
-    virtual int SetServiceRunning(int);   // +0x1c
-    virtual int Init();   // +0x20
-    virtual int Shutdown();   // +0x24
-    virtual int OnTick(int);   // +0x28
-    virtual int SetVolumeNoLock(int);   // +0x2c
-    virtual int SetSegmentID();   // +0x30
-};
-struct cSC4GlyphTextureManager_00aa2ad4_VT {        // vtable 00aa2ad4, 6 slots (OpenSC4 ABI tables)
-    virtual int QueryInterface(int, int);   // +0x0
-    virtual int AddRef();   // +0x4
-    virtual int Release();   // +0x8
-    virtual int GetGlyphTexture(int, int);   // +0xc
-    virtual int StringToGlyphTextureArray(int, int, int);   // +0x10
-    virtual int GetCachedStringTexture(int, int, int);   // +0x14
-};
-// ---- end generated types ----
 struct N5D8900 { int c; N5D8900 *parent, *left, *right; };
 extern char PTR_00aa2ad4, PTR_00aa2aa0, PTR_00aa2a88, PTR_00aa2a78;
 void __cdecl RZFree_0090CF63(void *p);

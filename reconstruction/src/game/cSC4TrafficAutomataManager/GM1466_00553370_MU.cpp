@@ -1,86 +1,10 @@
 //@@block 00553370
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
-struct cSC4TrafficAutomaton_00a9bf60_VT_00553370 {        // vtable 00a9bf60, 25 slots (OpenSC4 ABI tables)
-    virtual int slot0_00553370(int, int);   // +0x0
-    virtual int slot1_00553370();   // +0x4
-    virtual int slot2_00553370();   // +0x8
-    virtual int HasProperty_00553370(int);   // +0xc
-    virtual int GetPropertyList_00553370(int);   // +0x10
-    virtual int GetProperty_00553370(int, int, int);   // +0x14
-    virtual int GetProperty_6_00553370(int, int, int);   // +0x18
-    virtual int GetProperty_7_00553370(int, int);   // +0x1c
-    virtual int GetProperty_8_00553370(int, int);   // +0x20
-    virtual int GetProperty_9_00553370(int);   // +0x24
-    virtual int AddProperty_00553370(int, int, int, int);   // +0x28
-    virtual int AddProperty_11_00553370(int, int, int);   // +0x2c
-    virtual int AddProperty_12_00553370(int, int, int);   // +0x30
-    virtual int AddProperty_13_00553370(int, int, int);   // +0x34
-    virtual int AddProperty_14_00553370(int, int, int);   // +0x38
-    virtual int AddProperty_15_00553370(int, int);   // +0x3c
-    virtual int CopyAddProperty_00553370(int, int);   // +0x40
-    virtual int RemoveProperty_00553370(int, int);   // +0x44
-    virtual int RemoveAllProperties_00553370(int);   // +0x48
-    virtual int EnumProperties_00553370(int, int, int);   // +0x4c
-    virtual int EnumProperties_20_00553370(int, int);   // +0x50
-    virtual int CompactProperties_00553370();   // +0x54
-    virtual int slot22_00553370(int);   // +0x58
-    virtual int slot23_00553370(int);   // +0x5c
-    virtual int slot24_00553370(int);   // +0x60
-};
-struct cSC4TrafficAutomaton_00a9bfc4_VT_00553370 {        // vtable 00a9bfc4, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_00553370(int, int);   // +0x0
-    virtual int slot1_00553370();   // +0x4
-    virtual int slot2_00553370();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int slot5_00553370();   // +0x14
-};
-struct cSC4TrafficAutomaton_00a9bfe0_VT_00553370 {        // vtable 00a9bfe0, 34 slots (OpenSC4 ABI tables)
-    virtual int slot0_00553370(int, int);   // +0x0
-    virtual int slot1_00553370();   // +0x4
-    virtual int slot2_00553370();   // +0x8
-    virtual int slot3_00553370();   // +0xc
-    virtual int slot4_00553370();   // +0x10
-    virtual int IsInitialized();   // +0x14
-    virtual int AsIGZPersistDBSegment_00553370();   // +0x18
-    virtual int GetTractCountZ_00553370();   // +0x1c
-    virtual int slot8_00553370(int);   // +0x20
-    virtual int slot9_00553370(int);   // +0x24
-    virtual int GetBoundingBox_00553370(int, int);   // +0x28
-    virtual int GetBoundingCityCells_00553370(int);   // +0x2c
-    virtual int SetRemovalFlags_00553370(int);   // +0x30
-    virtual int UnsetRemovalFlags_00553370(int);   // +0x34
-    virtual int CanRemove_00553370(int);   // +0x38
-    virtual int slot15_00553370(int, int);   // +0x3c
-    virtual int GetHighlight_00553370();   // +0x40
-    virtual int SetHighlight_00553370(int, int);   // +0x44
-    virtual int SetVisibility_00553370(int, int);   // +0x48
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___00553370();   // +0x4c
-    virtual int GetOrCreatePlaceableObject_00553370();   // +0x50
-    virtual int SetPlaceableObject_00553370(int);   // +0x54
-    virtual int IsOccupantGroup_00553370(int);   // +0x58
-    virtual int AddOccupantGroup_00553370(int);   // +0x5c
-    virtual int GetOccupantGroups_00553370(int);   // +0x60
-    virtual int GetOccupantManagerBBox_00553370(int);   // +0x64
-    virtual int SetOccupantManagerBBox_00553370(int);   // +0x68
-    virtual int CanHandleOccupant_00553370(int);   // +0x6c
-    virtual int DebugDumpEdgeTypes_00553370(int);   // +0x70
-    virtual int SetFlag(int);   // +0x74
-    virtual int SetAllFlags_00553370(int);   // +0x78
-    virtual int ClearFlag_00553370(int);   // +0x7c
-    virtual int IsFlagSet_00553370(int);   // +0x80
-    virtual int GetFlags_00553370();   // +0x84
-};
-// ---- end generated types ----
 typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined3_00553370; typedef unsigned int undefined4; typedef unsigned long long undefined5_00553370;
-typedef unsigned long long undefined6_00553370; typedef unsigned long long undefined7_00553370; typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_00553370; typedef long long longlong; typedef unsigned long ulong;
-typedef unsigned char uchar; typedef signed char sbyte_00553370; typedef unsigned int uint3_00553370;
-typedef int code(...); typedef long double float10_00553370; typedef unsigned short wchar16_00553370; typedef int bool32_00553370;
-typedef unsigned int dword_00553370; typedef unsigned short word; typedef unsigned int uint32_t; typedef int int32_t;
- typedef unsigned short wchar_t; typedef unsigned int size_t; extern uint ExceptionList_00553370;
+typedef unsigned char undefined;
+typedef unsigned long long ulonglong_00553370; typedef long long longlong;
+typedef unsigned char uchar; typedef signed char sbyte_00553370;
+typedef int code(...);
+ typedef unsigned short wchar_t;
 #define swi(x) ((code*)0)
 #define SQRT(x) (x)
 #define ROUND(x) ((longlong)(x))
@@ -313,97 +237,9 @@ typedef unsigned int dword_00553370; typedef unsigned short word; typedef unsign
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall StartTrip_0054E920_00553370(int *arg1, int _edx, int *arg2, uint arg3, char arg4);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_0054ea80_00553370(int arg1, int _edx, float *arg2, float *arg3);
-undefined4 * __fastcall FUN_0054ed10_00553370(undefined4 *arg1, int _edx, undefined4 *arg2);
-int * __fastcall FUN_0054f8a0_00553370(int *arg1, int _edx, int *arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_0054fa10_00553370(int *arg1, int _edx, int *arg2, float arg3, int arg4);
-int * __fastcall FUN_0054fc30_00553370(int *arg1, int _edx, uint arg2, uint arg3, uint arg4);
-undefined1 __fastcall FUN_0054fdc0_00553370(int *arg1, int _edx, float arg2);
-void __fastcall DoStateTick_00550090_00553370(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00550190_00553370(int *arg1, int _edx, float arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_005504e0_00553370(int *arg1, int _edx, float arg2, float *arg3, float *arg4, uint *arg5, int *arg6, float *arg7);
-float10_00553370 __fastcall FUN_00551300_00553370(int *arg1);
-void __fastcall FUN_00551a50_00553370(int *arg1, int _edx, int *arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6, undefined4 arg7, double arg8);
-/* WARNING: Removing unreachable block (ram,0x00551dab) */ int __fastcall FUN_00551c20_00553370(int arg1);
-uint __fastcall FUN_00552450_00553370(int *arg1, int _edx, int *arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined1 __fastcall FUN_00552520_00553370(int *arg1, int _edx, undefined4 *arg2, undefined4 arg3, undefined4 arg4, float *arg5);
-/* WARNING: Removing unreachable block (ram,0x0055299b) */ /* WARNING: Removing unreachable block (ram,0x00552815) */ /* WARNING: Removing unreachable block (ram,0x005529d7) */ undefined4 __fastcall FUN_005527e0_00553370(int arg1, int _edx, int arg2);
-void __fastcall FUN_00552a20_00553370(int *arg1);
-undefined4 __fastcall FUN_00552b80_00553370(int *arg1, int _edx, int *arg2);
-/* WARNING: Removing unreachable block (ram,0x00552d86) */ /* WARNING: Removing unreachable block (ram,0x00552d90) */ /* WARNING: Removing unreachable block (ram,0x00552da6) */ /* WARNING: Removing unreachable block (ram,0x00552da8) */ /* WARNING: Removing unreachable block (ram,0x00552dae) */ void __fastcall FUN_00552d00_00553370(int arg1);
-undefined4 __fastcall FUN_00552de0_00553370(int *arg1, int _edx, float arg2);
-uint __fastcall FUN_00553080_00553370(int *arg1, int _edx, undefined4 *arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6, uint arg7);
-void __fastcall FUN_00553300_00553370(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
-bool __fastcall PopulateCrimeLayer_00553370(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_005535d0_00553370(int *arg1, int _edx, int arg2);
-void __fastcall FUN_00553860_00553370(undefined4 *arg1);
-undefined1 __fastcall FUN_00553aa0_00553370(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall GetDebugExtraText_00553CF0_00553370(int *arg1);
-uint  FUN_00553e90_00553370(int *arg1);
-int * __fastcall FUN_00554040_00553370(int *arg1, int _edx, int *arg2, undefined4 arg3, undefined4 arg4);
-uint FUN_00504c40_00553370(...);
-uint FUN_00506dc0_00553370(...);
-uint FUN_00508aa0_00553370(...);
-uint FUN_0050a7b0_00553370(...);
-uint HandleExitState_0050E3F0_00553370(...);
-uint FUN_0050f0a0_00553370(...);
-uint Shutdown_005110A0_00553370(...);
-uint FUN_00512780_00553370(...);
-uint FUN_005447b0_00553370(...);
-uint FUN_0054d150_00553370(...);
-uint FUN_0054d1a0_00553370(...);
-uint FUN_0054d210_00553370(...);
-uint FUN_0054d230_00553370(...);
-uint FUN_0054dd50_00553370(...);
-uint FUN_0054e690_00553370(...);
-uint FUN_0054ec60_00553370(...);
-uint FUN_0054ecc0_00553370(...);
-uint FUN_00551630_00553370(...);
-uint FUN_00551fc0_00553370(...);
-uint FUN_00552bd0_00553370(...);
-uint FUN_00553720_00553370(...);
-uint FUN_005650a0_00553370(...);
-uint FUN_00583860_00553370(...);
-uint FUN_00584b30_00553370(...);
-uint FUN_005d9730_00553370(...);
-uint FUN_005d9fa0_00553370(...);
-uint FUN_006c5fe0_00553370(...);
-uint FUN_0088fedf_00553370(...);
-uint FUN_00890377_00553370(...);
-uint FUN_008905c4_00553370(...);
-uint FUN_0090cf54_00553370(...);
 void FUN_0090cf63_00553370(void*);
-uint FUN_0090f574_00553370(...);
-uint FUN_00913a06_00553370(...);
-uint FUN_009d7e63_00553370(...);
-uint FUN_009eef04_00553370(...);
-uint FUN_00a6d837_00553370(...);
-uint FUN_00a7b510_00553370(...);
 extern undefined DAT_00a9bd10_00553370;
-extern undefined DAT_00a9bd14_00553370;
-extern undefined DAT_00b21b9c_00553370;
-extern undefined DAT_00b22924_00553370;
-extern undefined DAT_00b22928_00553370;
-extern undefined DAT_00b22938_00553370;
-extern undefined DAT_00b2293c_00553370;
-extern undefined DAT_00b22940_00553370;
-extern undefined DAT_00b43cec_00553370;
-extern undefined DAT_00b43d08_00553370;
-extern undefined DAT_00b43d54_00553370;
 extern undefined DAT_00b43d70_00553370;
-extern undefined PTR_FUN_00a80810_00553370;
-extern undefined PTR_FUN_00a9bd50_00553370;
-extern undefined PTR_FUN_00a9bd60_00553370;
-extern undefined PTR_FUN_00a9bd78_00553370;
-extern undefined PTR_FUN_00a9bd88_00553370;
-extern undefined _DAT_00b0a07c_00553370;
-extern undefined _DAT_00b21d00_00553370;
-extern undefined _DAT_00b21d2c_00553370;
-extern undefined _DAT_00b22924_00553370;
-extern undefined _DAT_00b2292c_00553370;
-extern undefined _DAT_00b22930_00553370;
-extern undefined _DAT_00b22934_00553370;
 
 /* mac: cSC4TrafficAutomaton::StartTrip (mac 000cca74, fp) */
 

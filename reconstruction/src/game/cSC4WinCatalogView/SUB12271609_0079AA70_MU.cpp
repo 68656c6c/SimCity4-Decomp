@@ -1,8 +1,8 @@
 // cSC4WinCatalogView_0079AA70::GZPaint: draws the visible icons of the building catalogue column under each other. Every icon
 // image holds four frames side by side: disabled, normal, selected and highlighted (under the pointer or flashing).
 #include <vector>
+#include "cRZRect.h"
 
-struct cRZRect { int left, top, right, bottom; };
 #define SLOT_0079AA70(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
 #define SLOT4_0079AA70(n) SLOT_0079AA70(n##0) SLOT_0079AA70(n##4) SLOT_0079AA70(n##8) SLOT_0079AA70(n##c)
 

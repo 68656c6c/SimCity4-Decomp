@@ -1,11 +1,8 @@
 // flags: o1
 // cGZWinPanel_009C2BA6::GZPaint: background by style (edge bitmap, stretched bitmap, fill colour), then the caption of style 0
+#include "cRZRect.h"
+
 typedef unsigned int uint32_t;
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-};
 struct cIGZString
 {
 	virtual void s00_009C2BA6(); virtual void s04_009C2BA6(); virtual void s08_009C2BA6(); virtual void s0c_009C2BA6();

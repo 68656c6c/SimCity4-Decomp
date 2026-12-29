@@ -7,7 +7,6 @@ struct FVec_0082F5D0 {
     float* end() { return e; }
     unsigned size() const { return e - s; }
 };
-struct V2_0082F5D0 { float x, y; };
 struct Mesh82F_0082F5D0 {
     virtual void v00_0082F5D0(); virtual void v01_0082F5D0(); virtual void v02_0082F5D0(); virtual void v03_0082F5D0(); virtual void v04_0082F5D0(); virtual void v05_0082F5D0(); virtual void v06_0082F5D0(); virtual void v07_0082F5D0();
     virtual void v08_0082F5D0(); virtual void v09_0082F5D0(); virtual void v0a_0082F5D0(); virtual void v0b_0082F5D0(); virtual void v0c_0082F5D0(); virtual void v0d_0082F5D0(); virtual void v0e_0082F5D0(); virtual void v0f_0082F5D0();
