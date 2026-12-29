@@ -1,13 +1,19 @@
-struct Row_7AA_007AABB0 { unsigned int *pixels; unsigned int *p4; unsigned int *p8; };   // TODO(layout) 12-byte row source
+#include <vector>
+#include <algorithm>
+double TentFilter(double x);         // 0x7AA0E0
+void ComputeKernel(float x, float dx, float *first, float *last, double (*filter)(double), float norm);   // 0x7AA860
+void QuantizeKernel(float *first, float *last, int *out, int total);                                      // 0x7BFF20
+void ResampleRow(unsigned int *dst, unsigned int *src, int count, int srcWidth, int *kernel, int position);   // 0x7AA110
+void RZFillDwords(void *dst, unsigned int value, unsigned int count);
 #pragma code_seg(".text$007AABB0")
-void Blend_7AA_007AABB0(unsigned int *dst, Row_7AA_007AABB0 *rows, int n, int *weights)
+void Blend_7AA_007AABB0(unsigned int *dst, std::vector<unsigned long> *rows, int n, int *weights)
 {
     for (int i = 0; i < n; ++i)
     {
         int xa = 0, xr = 0, xg = 0, xb = 0;
         for (int k = 0; k < 2; k++)
         {
-            unsigned int px = rows[k].pixels[i];
+            unsigned long px = rows[k][i];
             int c = weights[k];
             xa += (px >> 24) * c;
             xr += ((px >> 16) & 0xff) * c;
@@ -30,4 +36,44 @@ void Blend_7AA_007AABB0(unsigned int *dst, Row_7AA_007AABB0 *rows, int n, int *w
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5
+#pragma code_seg(".text$007AE160")
+void ShiftImage(char *dst, int dstPitch, char *src, int srcPitch, unsigned int width, int height, int srcWidth, int srcHeight, double offsetX, double offsetY)
+{
+    const int tapCount = 2;
+    int line = -4;
+    std::vector<unsigned long> lines[tapCount];
+    int kernelX[tapCount];
+    int kernelY[tapCount];
+    {
+        float kernel[tapCount];
+        ComputeKernel((float)-offsetX, 1.0f, kernel, kernel + tapCount, TentFilter, 16384.0f);
+        QuantizeKernel(kernel, kernel + tapCount, kernelX, 0x4000);
+    }
+    {
+        float kernel[tapCount];
+        ComputeKernel((float)-offsetY, 1.0f, kernel, kernel + tapCount, TentFilter, 16384.0f);
+        QuantizeKernel(kernel, kernel + tapCount, kernelY, 0x4000);
+    }
+    int y = -0x10000;
+    for (int row = height; row > 0; --row)
+    {
+        int last = (y >> 16) + 2;
+        int count = std::min(tapCount, last - line);
+        line = last - count;
+        for (int i = count; i > 0; --i)
+        {
+            lines[0].swap(lines[1]);
+            lines[1].resize(width);
+            if (line >= 0 && line <= srcHeight - 1)
+                ResampleRow((unsigned int *)&lines[1][0], (unsigned int *)(src + std::max(0, std::min(srcHeight - 1, line)) * srcPitch), width, srcWidth, kernelX, -0x10000);
+            else
+                RZFillDwords(&lines[1][0], 0, width);
+            ++line;
+        }
+        Blend_7AA_007AABB0((unsigned int *)dst, lines, width, kernelY);
+        dst += dstPitch;
+        y += 0x10000;
+    }
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6

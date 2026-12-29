@@ -1,3 +1,6 @@
+"/alternatename:?C@G33Z_00518550@@QAEXPAH@Z=??4?$list@US274_0064B660@@V?$allocator@US274_0064B660@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"
+"/alternatename:?C@G93Ter_007477C0@@QAEXH@Z=?F@G136C_007456D0@@QAE_NH@Z"
+"/alternatename:?C@G95W_007AC110@@QAEXHH@Z=?Set@G88A_007B5E20@@QAEXHH@Z"
 "/alternatename:?C@G96C_006066E0@@QAEXPAXH0_N@Z=?PlaceLeadVehicle@cSC4NetworkConstructionCrew@@QAEXABV?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@PAVcISC4NetworkOccupant@@PAUsVehicleRecord@@_N@Z"
 "/alternatename:?C@I3@@QAEXXZ=?FUN_004a51c0@Rg@@QAEXXZ"
 "/alternatename:?C@M7FD@@QAEXH@Z=??0cS3DModelInstance_00802950@@QAE@XZ"
@@ -812,4 +815,3 @@
 "/alternatename:?CompareTo@cRZStringF@@UBEHPBDI_N@Z=?CompareTo@cRZString@@UBEHPBDI_N@Z"
 "/alternatename:?CompareWithGetValue_005E3AC0@@YA_NHHHPAX@Z=?FUN_005e3a90@@YA_NIIHPAUG181_005E3A90_C_005E3A90@@@Z"
 "/alternatename:?CompleteTripSourceCalculations@cSC4TrafficSimulator_0071D440@@QAEXPAUcTripSource_0071D440@@@Z=?AddFinishedTrips@cSC4TrafficSimulator_0070F0A0@@QAEXPAVcTripSource_0070F0A0@@@Z"
-"/alternatename:?Complex@NTool797_006359B0@@QAE_NPAUCell797_006359B0@@HPAV?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@_N@Z=?FixEdgeConditions@cSC4NetworkTool_00633C10@@QAE_NPAUtNetworkCellInfo_00633C10@@HABV?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@_N@Z"

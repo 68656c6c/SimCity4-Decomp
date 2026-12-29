@@ -11,3 +11,11 @@ void __cdecl FUN_00a7e690_00A7E690()
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.5
+// its initialiser: the vector needs no code, only the destructor is registered
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+#pragma code_seg(".text$00A76AE0")
+void __cdecl Init_00A76AE0()
+{
+	atexit(FUN_00a7e690_00A7E690);
+}
+#pragma code_seg()

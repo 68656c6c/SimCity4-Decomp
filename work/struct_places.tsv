@@ -1,5 +1,5 @@
 kind	key	bytes	issues
-rule	alloc-by-address		1933
+rule	alloc-by-address		1930
 rule	data-float-bits		30
 rule	data-image-address		230
 rule	decl-unused		490
@@ -11,15 +11,15 @@ rule	lib-open-private		48
 rule	mem-offset-cast		2539
 rule	mem-offset-index		72
 rule	mem-offset-macro		769
-rule	name-generated		1607
-rule	note-tool-marker		10066
+rule	name-generated		1602
+rule	note-tool-marker		10063
 rule	obj-deleting-dtor		350
 rule	obj-static-guard		28
 rule	obj-this-adjust		1040
 rule	obj-vtable-store		962
 rule	pad-false-offset		4928
-rule	steer-wrapper		1710
-rule	type-private-copy		49704
+rule	steer-wrapper		1704
+rule	type-private-copy		49712
 rule	virt-by-offset		948
 rule	virt-filler		4448
 cell	00407000	1192	62.0
@@ -53,7 +53,7 @@ cell	00422000	3895	42.0
 cell	00423000	4164	148.0
 cell	00424000	2886	90.3
 cell	00425000	3852	80.0
-cell	00426000	3888	140.5
+cell	00426000	3888	139.5
 cell	00427000	5314	78.0
 cell	00428000	2697	62.0
 cell	00429000	4145	73.6
@@ -95,7 +95,7 @@ cell	0044D000	4924	46.0
 cell	0044E000	5010	23.0
 cell	0044F000	644	5.0
 cell	00450000	4431	8.0
-cell	00451000	2244	21.0
+cell	00451000	4200	30.0
 cell	00452000	3903	20.0
 cell	00453000	2360	4.0
 cell	00454000	3172	99.0
@@ -925,11 +925,11 @@ cell	007A6000	3586	29.3
 cell	007A7000	5426	68.3
 cell	007A8000	2962	50.1
 cell	007A9000	3502	62.0
-cell	007AA000	3639	58.0
+cell	007AA000	3639	57.3
 cell	007AB000	3872	70.6
 cell	007AC000	4202	102.0
 cell	007AD000	3538	65.0
-cell	007AE000	4238	44.5
+cell	007AE000	4860	45.1
 cell	007AF000	4007	22.0
 cell	007B0000	3129	28.0
 cell	007B1000	4363	43.0
@@ -1469,11 +1469,11 @@ cell	009E9000	422	3.0
 cell	009EA000	852	3.0
 cell	009EB000	402	8.0
 cell	009EC000	963	26.0
-cell	009ED000	855	25.0
+cell	009ED000	862	26.0
 cell	009EE000	73	9.0
 cell	009FE000	136	2.0
 cell	00A02000	56	1.0
-cell	00A05000	1965	10.1
+cell	00A05000	1995	10.1
 cell	00A06000	1951	18.5
 cell	00A07000	2992	35.5
 cell	00A08000	608	5.0
@@ -1509,8 +1509,8 @@ cell	00A59000	2688	1.8
 cell	00A5A000	128	0.0
 cell	00A5B000	560	2.0
 cell	00A63000	480	1.0
-cell	00A64000	2254	31.0
-cell	00A66000	3078	17.0
+cell	00A64000	2461	36.0
+cell	00A66000	3123	17.0
 cell	00A67000	278	7.0
 cell	00A68000	1189	17.0
 cell	00A69000	1630	22.0
@@ -1518,18 +1518,19 @@ cell	00A6B000	3878	1.8
 cell	00A6C000	1055	7.2
 cell	00A6D000	1972	25.0
 cell	00A6E000	284	10.0
-cell	00A70000	12	0.0
+cell	00A70000	72	1.0
 cell	00A71000	11	1.0
 cell	00A72000	600	11.0
 cell	00A73000	146	7.0
-cell	00A74000	173	17.0
+cell	00A74000	195	17.0
 cell	00A75000	71	10.0
+cell	00A76000	12	0.2
 cell	00A77000	50	3.0
 cell	00A78000	10	2.0
-cell	00A79000	1035	68.0
-cell	00A7A000	1062	72.0
-cell	00A7B000	755	37.0
+cell	00A79000	1047	68.5
+cell	00A7A000	894	65.0
+cell	00A7B000	674	32.0
 cell	00A7C000	648	48.0
-cell	00A7D000	297	25.0
-cell	00A7E000	738	48.0
-cell	00A7F000	632	45.0
+cell	00A7D000	256	13.0
+cell	00A7E000	738	47.8
+cell	00A7F000	632	44.5

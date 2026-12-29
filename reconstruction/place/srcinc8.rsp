@@ -844,6 +844,7 @@
 /INCLUDE:?row_begin@?$cRZSparseMatrix@PAX@@QAE?AURowIter@1@H@Z
 /INCLUDE:?row_end@?$cRZSparseMatrix@PAX@@QAE?AURowIter@1@H@Z
 /INCLUDE:?setTravelType@cSC4MySimDispatch_004365C0@@AAE_NH@Z
+/INCLUDE:?size@?$deque@UcElement_00A6CBC0@@V?$allocator@UcElement_00A6CBC0@@@_STL@@@_STL@@QBEIXZ
 /INCLUDE:?v03@?$cWinT@$00@@UAEXXZ
 /INCLUDE:?v03@?$cWinT@$01@@UAEXXZ
 /INCLUDE:?v03@?$cWinT@$02@@UAEXXZ

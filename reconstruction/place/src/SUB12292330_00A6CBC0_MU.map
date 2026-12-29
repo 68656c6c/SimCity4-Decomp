@@ -1,0 +1,3 @@
+# COMDATs of src/game/std/SUB12292330_00A6CBC0_MU.cpp placed at their original addresses (tools/check.py)
+S ?size@?$deque@UcElement_00A6CBC0@@V?$allocator@UcElement_00A6CBC0@@@_STL@@@_STL@@QBEIXZ .text$00A6CBC0
+K ?size@?$deque@UcElement_00A6CBC0@@V?$allocator@UcElement_00A6CBC0@@@_STL@@@_STL@@QBEIXZ

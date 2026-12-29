@@ -1,0 +1,11 @@
+# COMDATs of src/game/_unsorted/SUB12292330_00A71BB0_MU.cpp placed at their original addresses (tools/check.py)
+S _$E2 .text$00A7A950
+L _$E2
+S _$E5 .text$00A7AE50
+L _$E5
+S ?gMap_00B2140C@@3V?$map@KIU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKI@_STL@@@2@@_STL@@A .bss$00B2140C
+S ?gSet_00B2162C@@3V?$set@KU?$less@K@_STL@@V?$allocator@K@2@@_STL@@A .bss$00B2162C
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKI@_STL@@U?$_Select1st@U?$pair@$$CBKI@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKI@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKI@_STL@@@2@@Z
+R ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@_STL@@U?$less@K@2@V?$allocator@K@2@@_STL@@AAEXPAU?$_Rb_tree_node@K@2@@Z
