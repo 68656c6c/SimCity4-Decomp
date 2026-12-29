@@ -41,7 +41,7 @@ char __fastcall FUN_0049c570(int arg1, int _edx, int arg2);
 void __fastcall FUN_0049c5e0(int arg1);
 int FUN_0049c610(...);
 undefined4 __fastcall CreateNewLotConfiguration_0049C760(int arg1);
-undefined4 __fastcall FUN_0049c790(int *arg1, int _edx, int arg2);
+undefined4 __fastcall OnKeyDown_0049C790(int *arg1, int _edx, int arg2);
 undefined1  FUN_0049c7b0();
 int FUN_00407fa0(...);
 int FUN_004081d0(...);
@@ -164,7 +164,7 @@ uint __fastcall FUN_0049bd40(uint *arg1, int _edx, uint arg2);
 char __fastcall FUN_0049c570(int arg1, int _edx, int arg2);
 void __fastcall FUN_0049c5e0(int arg1);
 undefined4 __fastcall CreateNewLotConfiguration_0049C760(int arg1);
-undefined4 __fastcall FUN_0049c790(int *arg1, int _edx, int arg2);
+undefined4 __fastcall OnKeyDown_0049C790(int *arg1, int _edx, int arg2);
 undefined1  FUN_0049c7b0();
 
 #pragma code_seg(".text$004976F0")

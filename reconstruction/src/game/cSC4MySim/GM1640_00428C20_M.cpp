@@ -359,7 +359,7 @@ undefined4 __fastcall FUN_004272b0(int arg1, int _edx, int *arg2);
 void __cdecl FUN_00427670(int *arg1);
 void __fastcall FUN_004286c0(int arg1);
 undefined4 __fastcall FUN_00428970(int arg1);
-void __fastcall FUN_00428c20(int arg1);
+void __fastcall Shutdown_00428C20(int arg1);
 void __fastcall FUN_00429080(int arg1);
 void __fastcall FUN_004293b0(int arg1);
 void __fastcall FUN_00429590(int *arg1);
@@ -560,7 +560,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 struct T1149 { void Rel(); };
 struct M426 { void FUN_00426000(); void FUN_00426a60(int); void FUN_0040ed30(); };
 #pragma code_seg(".text$00428C20")
-void __fastcall FUN_00428c20(int arg1)
+void __fastcall Shutdown_00428C20(int arg1)
 {
     undefined4 c_240;
     int *c_276;

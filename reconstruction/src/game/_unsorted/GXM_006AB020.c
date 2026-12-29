@@ -274,7 +274,7 @@ void  SetFundingPercentage_006AC1B0(undefined4 param_1, undefined4 param_2);
 undefined1  GetDispatchesAtStation_006AC710(int *param_1, uint *param_2, undefined4 *param_3, undefined4 *param_4);
 undefined4 __fastcall FUN_006ac7c0(int *param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_006ac860(int param_1);
-uint __fastcall FUN_006ac970(int param_1, int _edx, int *param_2);
+uint __fastcall Read_006AC970(int param_1, int _edx, int *param_2);
 undefined4 __fastcall CanDispatch_006AC9C0(int *param_1, int _edx, undefined4 param_2, char *param_3);
 undefined4 __fastcall FUN_006aca00(int *param_1, int _edx, int *param_2);
 uint FUN_0040daf0();

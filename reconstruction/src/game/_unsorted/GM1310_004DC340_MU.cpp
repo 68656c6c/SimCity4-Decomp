@@ -11,7 +11,7 @@ int FUN_004d7fc0_004DC340(...);
 int FUN_004d80c0_004DC340(...);
 void  FUN_004d8650_004DC340(int arg1, int arg2);
 void __fastcall FUN_004d8670_004DC340(int arg1, int _edx, int *arg2);
-int FUN_004d8830_004DC340(...);
+int OnCharacter_004D8830_004DC340(...);
 int FUN_004d89d0_004DC340(...);
 void __fastcall FUN_004d8ac0_004DC340(int arg1, int _edx, uint arg2);
 undefined1  FUN_004d8b70_004DC340();
@@ -43,7 +43,7 @@ int FUN_004db980_004DC340(...);
 int FUN_004dbd40_004DC340(...);
 undefined4 __fastcall FUN_004dc1b0_004DC340(int *arg1, int _edx, uint arg2, int *arg3);
 undefined4  FUN_004dc300_004DC340(undefined4 arg1);
-bool __fastcall FUN_004dc340_004DC340(int arg1, int _edx, uint arg2, undefined4 *arg3);
+bool __fastcall GetTextureForZone_004DC340(int arg1, int _edx, uint arg2, undefined4 *arg3);
 int FUN_0040ebc0_004DC340(...);
 int FUN_00414250_004DC340(...);
 int FUN_00417ad0_004DC340(...);
@@ -178,7 +178,7 @@ extern undefined PTR_PTR_00a8298c_004DC340;
 
 
 #pragma code_seg(".text$004DC340")
-bool __fastcall FUN_004dc340_004DC340(int arg1, int _edx, uint arg2, undefined4 *arg3)
+bool __fastcall GetTextureForZone_004DC340(int arg1, int _edx, uint arg2, undefined4 *arg3)
 {
   if (arg2 < 0x10) {
     *arg3 = 0x7ab50e44;

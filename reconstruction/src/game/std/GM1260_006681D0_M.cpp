@@ -25,7 +25,7 @@ int FUN_00668ba0(...);
 int FUN_00668c70(...);
 int FUN_00668f50(...);
 int FUN_00668ff0(...);
-int __fastcall FUN_00669250(int arg1);
+int __fastcall AsIGZWin_00669250(int arg1);
 int FUN_00669270(...);
 void  FUN_006692d0();
 int FUN_00669450(...);

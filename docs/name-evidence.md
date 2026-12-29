@@ -73,6 +73,11 @@ Rarer situations have a grade with a stated reason instead of a rate (`NOTE` in 
 - The reader test was small (40 functions, wrong names picked at random), and all readers were models.
 - "Our source uses it" compares the method, not the class.
 
+## Forwarding functions
+
+About 2,200 functions only pass a call on to the real method. The compiler made them, nobody wrote them, so they have no name of their own. Our tools
+`mkthunks.py` and `mkvtd.py` write them as templates; they keep the tool's names and are counted apart, not as generated names to be replaced.
+
 ## A choice is never final
 
 Choosing a name closes nothing: `show` keeps listing every candidate, for and against, and the earlier choices. Two files, which only grow, hold what was known then:

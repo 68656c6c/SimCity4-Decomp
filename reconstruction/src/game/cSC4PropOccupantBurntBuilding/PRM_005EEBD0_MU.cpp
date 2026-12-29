@@ -45,7 +45,7 @@ int FUN_005ee360_005EEBD0(...);
 undefined4 __fastcall FUN_005ee4b0_005EEBD0(int *arg1);
 undefined4 __fastcall FUN_005ee580_005EEBD0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005ee6d0_005EEBD0(int arg1, int _edx, float *arg2);
-undefined4 __fastcall FUN_005ee790_005EEBD0(int *arg1);
+undefined4 __fastcall Shutdown_005EE790_005EEBD0(int *arg1);
 int FUN_005eeb70_005EEBD0(...);
 void __fastcall FUN_005eebd0_005EEBD0(int arg1, int _edx, undefined4 *arg2);
 undefined4 __fastcall FUN_005eec00_005EEBD0(int arg1, int _edx, int arg2, char arg3);

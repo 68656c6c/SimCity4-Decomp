@@ -347,7 +347,7 @@ void __fastcall FUN_00513e60(undefined4 *arg1);
 undefined4 * __fastcall FUN_005140a0(undefined4 *arg1, int _edx);
 void __fastcall FUN_00514340(int arg1);
 void __fastcall FUN_00514520(int arg1);
-undefined4 __fastcall FUN_00514ca0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined4 __fastcall AddControllerFromTemplateName_00514CA0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_00514ce0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 uint FUN_00407fa0(...);
 uint FUN_00408480(...);

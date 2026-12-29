@@ -61,14 +61,14 @@ extern void *gLuaKey;   // 0x00B12270
 
 struct LuaIface40
 {
-	int Method480(int unused);                         // 0x00880480
+	int Ref(int unused);                         // 0x00880480
 	int CallProtected(int a, int b);                   // 0x00880490
 	int GetN(int idx);                             // 0x00880570
 	void *ToTypedUserData(LuaObjIfaceB *o, int idx);   // 0x00880760
 };
 
 #pragma code_seg(".text$00880480")
-int LuaIface40::Method480(int unused)
+int LuaIface40::Ref(int unused)
 {
 	return ((LuaB *)((char *)this - 0x38))->Yield();
 }

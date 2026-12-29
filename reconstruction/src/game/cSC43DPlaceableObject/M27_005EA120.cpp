@@ -3,7 +3,7 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-bool __fastcall FUN_005e9e60(int arg1, int _edx, int *arg2);
+bool __fastcall Write_005E9E60(int arg1, int _edx, int *arg2);
 int FUN_005e9ee0(...);
 undefined4 __fastcall FUN_005e9f20(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_005ea020(int arg1, int _edx, int *arg2);
@@ -30,7 +30,7 @@ int FUN_005eb9c0(...);
 void  FUN_005eba70(int *arg1);
 int FUN_005ebb10(...);
 int FUN_005ebbd0(...);
-int __fastcall FUN_005ebbf0(int arg1);
+int __fastcall GetModelCount_005EBBF0(int arg1);
 uint __fastcall FUN_005ebc00(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 void __fastcall FUN_005ebc60(int arg1, int _edx, int arg2);
 void __fastcall FUN_005ebcd0(int *arg1);
@@ -155,7 +155,7 @@ extern undefined PTR_FUN_00aa44ac;
 extern undefined PTR_FUN_00aa44c4;
 extern undefined PTR_PTR_00a80784;
 
-bool __fastcall FUN_005e9e60(int arg1, int _edx, int *arg2);
+bool __fastcall Write_005E9E60(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_005e9f20(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_005ea020(int arg1, int _edx, int *arg2);
 bool __fastcall FUN_005ea0a0(int arg1, int _edx, int *arg2);
@@ -214,7 +214,7 @@ undefined4  FUN_005eb8f0()
 }
 
 #pragma code_seg(".text$005EBBF0")
-int __fastcall FUN_005ebbf0(int arg1)
+int __fastcall GetModelCount_005EBBF0(int arg1)
 {
   return (int)*(short *)(arg1 + 6);
 }

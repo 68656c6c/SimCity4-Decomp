@@ -6,7 +6,7 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 int FUN_0079bc50(...);
 int FUN_0079bc60(...);
-uint __fastcall FUN_0079bc70(int arg1, int _edx, undefined4 arg2, int *arg3);
+uint __fastcall DoMessage_0079BC70(int arg1, int _edx, undefined4 arg2, int *arg3);
 int FUN_0079bd00(...);
 int FUN_0079bd80(...);
 undefined4 __fastcall FUN_0079c400(int arg1, int _edx, int arg2, byte arg3);

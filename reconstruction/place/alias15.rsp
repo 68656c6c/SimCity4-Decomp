@@ -1,4 +1,5 @@
-"/alternatename:?DoTestForRecord@cPersistMgr@@UAE_NABUcGZPersistResourceKey@@@Z=?F4C@tMgr@@QAE_NABUcGZPersistResourceKey@@@Z"
+"/alternatename:?DoTerrainHidingForOccupantCells_00494390@cSC4ModelMaker_00494390@@QAEXPAUcISC4Occupant_00494390@@IH@Z=?F@G222_00492440@@QAEDPAUG222O_00492440@@I_N@Z"
+"/alternatename:?DoTestForRecord@cPersistMgr@@UAE_NABUcGZPersistResourceKey@@@Z=?DoTestForRecord@tMgr@@QAE_NABUcGZPersistResourceKey@@@Z"
 "/alternatename:?DoTranslatedViewUpdate@R4@@QAEXHH@Z=?DoTranslatedViewUpdate@cSC43DRender_007CA4D0@@QAEXHH@Z"
 "/alternatename:?DoTransport_007F3C10_007F4690@cSC4View3DWin_007F4690_007F4690@@QAEXPAVcIGZWin_007F4690_007F4690@@PAUcGZMessage_007F4690_007F4690@@@Z=?DoTransportMenu@View3D712@@QAEXHPAUMsg712@@@Z"
 "/alternatename:?DoURL@Link_762_00762D30@@QAE_NIH@Z=?HandleUrl_0078D140@@YG_NPAUcIGZUrl_0078D140@@H@Z"
@@ -842,5 +843,3 @@
 "/alternatename:?Erase@cF121Set@@QAEXUcF121It@@@Z=?erase@?$_Rb_tree@IU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@@2@@2@@Z"
 "/alternatename:?Erase@cF99BeList@@QAE?AULIter@@U2@@Z=?erase@?$list@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@@_STL@@@2@U32@@Z"
 "/alternatename:?Erase@cFilterListW@@QAE?AUIter@1@U21@@Z=?erase@?$list@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@@_STL@@@2@U32@@Z"
-"/alternatename:?Erase@cGZPersistResourceKeyList_00974E7A@@UAE_NABUcGZPersistResourceKey@@@Z=?Erase@cGZPersistResourceKeyList@@UAE_NABUcGZPersistResourceKey@@@Z"
-"/alternatename:?Erase@cLB@@QAE?AULIter@@U2@@Z=?F@F49EAA0@@QAEXPAPAUNd@@PAU2@@Z"

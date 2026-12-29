@@ -71,7 +71,7 @@ int FUN_0061c800(...);
 int  FUN_0061c950(uint arg1, uint arg2);
 int FUN_0061caf0(...);
 undefined4 __fastcall FUN_0061cb50(int *arg1);
-undefined4 __fastcall FUN_0061d040(int arg1);
+undefined4 __fastcall IsSupportPylonPresent_0061D040(int arg1);
 int FUN_0061d060(...);
 void  FUN_0061d090();
 undefined4 __fastcall FUN_0061d0d0(int arg1);

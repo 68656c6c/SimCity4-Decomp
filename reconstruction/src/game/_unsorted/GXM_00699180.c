@@ -275,7 +275,7 @@ void __fastcall FUN_00699890(int param_1);
 void __fastcall FUN_00699ea0(int param_1);
 void __fastcall FUN_00699f70(int param_1, int _edx, int *param_2);
 undefined4 * __fastcall FUN_0069a000(undefined4 *param_1);
-undefined4 __fastcall FUN_0069a210(int param_1);
+undefined4 __fastcall Shutdown_0069A210(int param_1);
 void __fastcall FUN_0069a6e0(int *param_1, int _edx, int *param_2, uint *param_3);
 int * __fastcall FUN_0069a8f0(int *param_1, int _edx, int *param_2, int param_3, uint *param_4);
 void  FUN_0069ab00();

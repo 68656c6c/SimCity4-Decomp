@@ -430,7 +430,7 @@ void __fastcall FUN_00528140_00527320(int arg1, int _edx, uint *arg2, uint arg3,
 /* WARNING: Removing unreachable block (ram,0x0052855e) */ /* WARNING: Removing unreachable block (ram,0x00528569) */ /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00528360_00527320(int arg1, int _edx, int arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00528580_00527320(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00528ed0_00527320(int arg1, int _edx, int *arg2, int *arg3, char arg4);
-uint __fastcall FUN_00529010_00527320(int arg1, int _edx, int *arg2);
+uint __fastcall Read_00529010_00527320(int arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_005290f0_00527320(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_005291c0_00527320(int *arg1, int _edx, uint arg2);
 void __fastcall FUN_005294c0_00527320(int arg1);

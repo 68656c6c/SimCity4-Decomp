@@ -45,7 +45,7 @@ undefined4 __fastcall FUN_0070d7e0(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_0070da40(int arg1);
 undefined4 __fastcall FUN_0070ddd0(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
 void  SetMaxTripCapacity_0070DF70(undefined4 arg1, undefined4 arg2);
-uint  FUN_0070df90(int *arg1);
+uint  GetMaxTripCapacity_0070DF90(int *arg1);
 uint  FUN_0070dff0(int *arg1, int arg2);
 uint  FUN_0070e050(int *arg1, int arg2);
 bool __fastcall FUN_0070e0b0(int arg1, int _edx, int *arg2);

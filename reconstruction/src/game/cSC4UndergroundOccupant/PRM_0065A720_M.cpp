@@ -16,7 +16,7 @@ int FUN_00653560(...);
 int FUN_006535a0(...);
 int FUN_00653640(...);
 undefined4 __fastcall FUN_00653770(int *arg1);
-undefined4 __fastcall FUN_006537a0(int arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall Init_006537A0(int arg1, int _edx, undefined4 arg2);
 undefined4  FUN_00653b80(int *arg1);
 uint  IsPropertyHolderIncluded_00653CC0(uint arg1);
 int FUN_00653d60(...);
@@ -47,7 +47,7 @@ int FUN_00655520(...);
 int FUN_00655f10(...);
 void __fastcall FUN_00656150(int *arg1);
 void  FUN_00657730();
-void __fastcall FUN_00657740(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, undefined4 arg5);
+void __fastcall CreateNetworkOccupant_00657740(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, undefined4 arg5);
 undefined1 __fastcall Init_00657770(int arg1);
 float10 __fastcall GetNetworkVertexHt_00657790(int arg1, int _edx, float arg2);
 undefined4  FUN_006577d0();
@@ -82,7 +82,7 @@ int FUN_0065a080(...);
 void __fastcall FUN_0065a3f0(int *arg1);
 void __fastcall FUN_0065a6c0(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_0065a6f0(int arg1, int _edx, undefined1 *arg2, undefined1 *arg3, undefined1 *arg4);
-void __fastcall FUN_0065a720(int arg1, int _edx, float *arg2);
+void __fastcall GetPosition_0065A720(int arg1, int _edx, float *arg2);
 int FUN_00427640(...);
 int FUN_0048c290(...);
 int FUN_004b0390(...);
@@ -205,7 +205,7 @@ extern undefined PTR_PTR_00aa1f38;
 extern undefined PTR_PTR_00aa75b0;
 
 #pragma code_seg(".text$0065A720")
-void __fastcall FUN_0065a720(int arg1, int _edx, float *arg2)
+void __fastcall GetPosition_0065A720(int arg1, int _edx, float *arg2)
 {
     arg2[2] = 0.0f;
     *arg2 = 0.0;

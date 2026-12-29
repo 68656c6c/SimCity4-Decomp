@@ -8,7 +8,7 @@ int FUN_004fb2b0(...);
 undefined4 __fastcall FUN_004fb340(int arg1);
 int FUN_004fb380(...);
 void __fastcall FUN_004fb570(int arg1, int _edx, float arg2, undefined4 arg3);
-bool __fastcall FUN_004fb5b0(int arg1, int _edx, int *arg2);
+bool __fastcall Write_004FB5B0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_004fb6c0(int *arg1, int _edx, int *arg2, uint *arg3);
 void __fastcall FUN_004fb780(int *arg1);
 undefined4 __fastcall FUN_004fb9f0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
@@ -28,7 +28,7 @@ void __fastcall FUN_004fcef0(int arg1, int _edx, int arg2);
 void __fastcall FUN_004fcfc0(int *arg1, int _edx, int arg2);
 int FUN_004fcfe0(...);
 void __fastcall SetCallNumber_004FD2A0(int arg1, int _edx, undefined2 arg2);
-int FUN_004fd2c0(...);
+int Shutdown_004FD2C0(...);
 bool __fastcall Write_004FD380(int arg1, int _edx, int *arg2);
 int FUN_004fd420(...);
 void __fastcall FUN_004fd600(float *arg1, int _edx, float arg2, float arg3);
@@ -128,7 +128,7 @@ struct G929_ST { virtual void s0(); virtual void s1(); virtual void s2(); virtua
     virtual void s5(unsigned char); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
     virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14();
     virtual void s15(); virtual void s16(); virtual void s17(); virtual char s18(); };
-bool __fastcall FUN_004fb5b0(int arg1, int _edx, int *arg2)
+bool __fastcall Write_004FB5B0(int arg1, int _edx, int *arg2)
 {
     VC1(arg2,7,5);
     if (((G929_AM*)arg1)->Write(arg2))

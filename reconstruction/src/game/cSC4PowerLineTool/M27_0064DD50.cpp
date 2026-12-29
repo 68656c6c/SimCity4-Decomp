@@ -80,7 +80,7 @@ int FUN_00652b60(...);
 int FUN_00652c30(...);
 int FUN_00652cb0(...);
 int FUN_00652cd0(...);
-undefined4  FUN_00652ce0();
+undefined4  GetModelInstanceOffset_00652CE0();
 int FUN_00652d00(...);
 float10 __fastcall FUN_00652d70(int arg1, int _edx, float arg2, float arg3);
 int FUN_00408480(...);
@@ -289,7 +289,7 @@ undefined4  FUN_00652a70()
 }
 
 #pragma code_seg(".text$00652CE0")
-undefined4  FUN_00652ce0()
+undefined4  GetModelInstanceOffset_00652CE0()
 {
   return 0x7000000;
 }

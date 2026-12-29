@@ -80,7 +80,7 @@ int FUN_00652b60_00652A80(...);
 int FUN_00652c30_00652A80(...);
 int FUN_00652cb0_00652A80(...);
 int FUN_00652cd0_00652A80(...);
-undefined4  FUN_00652ce0_00652A80();
+undefined4  GetModelInstanceOffset_00652CE0_00652A80();
 int FUN_00652d00_00652A80(...);
 float10_00652A80 __fastcall FUN_00652d70_00652A80(int arg1, int _edx, float arg2, float arg3);
 int FUN_00408480_00652A80(...);

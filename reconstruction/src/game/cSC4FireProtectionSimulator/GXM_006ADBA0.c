@@ -248,7 +248,7 @@ void __fastcall DoOccupantInserted_006ACBB0(int *param_1, int _edx, int *param_2
 undefined4 * __fastcall FUN_006ace00(undefined4 *param_1);
 undefined4 * __fastcall FUN_006ace60(undefined4 *param_1, int _edx, byte param_2);
 undefined4  FUN_006acea0();
-void  FUN_006acf80(int *param_1);
+void  IsFireStation_006ACF80(int *param_1);
 undefined1  FUN_006acfb0(int *param_1, uint *param_2, undefined4 *param_3, undefined4 *param_4);
 undefined4 __fastcall FUN_006ad060(int param_1);
 undefined4 __fastcall FUN_006ad1e0(int param_1);

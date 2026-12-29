@@ -330,7 +330,7 @@ undefined1 __fastcall FUN_00556c30(int arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_00556db0(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 uint  FUN_00557010(int *arg1);
 undefined4 __fastcall FUN_00557220(int *arg1, int _edx, int arg2, undefined4 *arg3);
-void __fastcall FUN_005572d0(int *arg1, int _edx, undefined4 arg2);
+void __fastcall DoCollideTick_005572D0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_005573f0(int arg1);
 undefined1 __fastcall HandleEnterState_00557410(int *arg1, int _edx, int arg2);
 void __fastcall FUN_005574f0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);

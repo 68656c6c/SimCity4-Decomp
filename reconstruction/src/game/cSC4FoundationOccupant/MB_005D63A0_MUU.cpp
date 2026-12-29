@@ -50,7 +50,7 @@ void __fastcall FUN_005d7c40_005D63A0_005D63A0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005d7c70_005D63A0_005D63A0(int arg1, int _edx, undefined4 *arg2);
 uint __fastcall FUN_005d7c90_005D63A0_005D63A0(int *arg1);
 int __fastcall FUN_005d7dd0_005D63A0_005D63A0(int *arg1, int _edx, int arg2);
-int FUN_005d7e20_005D63A0_005D63A0(...);
+int OnTick_005D7E20_005D63A0_005D63A0(...);
 int FUN_005d8030_005D63A0_005D63A0(...);
 void __fastcall FUN_005d80a0_005D63A0_005D63A0(int arg1, int _edx, uint *arg2);
 void __fastcall FUN_005d80c0_005D63A0_005D63A0(int arg1, int _edx, uint *arg2);

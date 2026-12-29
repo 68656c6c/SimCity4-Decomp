@@ -42,7 +42,7 @@ char __fastcall FUN_0049c570_0049C570(int arg1, int _edx, int arg2);
 void __fastcall FUN_0049c5e0_0049C570(int arg1);
 int FUN_0049c610_0049C570(...);
 undefined4 __fastcall CreateNewLotConfiguration_0049C760_0049C570(int arg1);
-undefined4 __fastcall FUN_0049c790_0049C570(int *arg1, int _edx, int arg2);
+undefined4 __fastcall OnKeyDown_0049C790_0049C570(int *arg1, int _edx, int arg2);
 undefined1  FUN_0049c7b0_0049C570();
 int FUN_00407fa0_0049C570(...);
 int FUN_004081d0_0049C570(...);

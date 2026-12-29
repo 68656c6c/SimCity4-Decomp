@@ -278,8 +278,8 @@ undefined4 * __fastcall FUN_006dffd0(undefined4 *param_1, int _edx, byte param_2
 bool __fastcall GetStations_006E0010(int param_1, int _edx, undefined4 param_2);
 undefined4  FUN_006e0030();
 void __fastcall FUN_006e0180(int param_1, int _edx, undefined4 param_2);
-void __fastcall FUN_006e01a0(int param_1, int _edx, undefined4 param_2);
-void  FUN_006e01c0(int *param_1);
+void __fastcall GetJails_006E01A0(int param_1, int _edx, undefined4 param_2);
+void  IsPoliceStation_006E01C0(int *param_1);
 void  FUN_006e01e0(int *param_1);
 uint FUN_00408480();
 uint FUN_00411870();

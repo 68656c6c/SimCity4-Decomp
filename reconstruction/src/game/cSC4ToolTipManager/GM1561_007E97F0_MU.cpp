@@ -263,7 +263,7 @@ undefined4 __fastcall FUN_007e6030_007E97F0(int *arg1, int _edx, int arg2, undef
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  FUN_007e6060_007E97F0(...);
 undefined4 __fastcall SetCurrentViewFilterInfo_007E63F0_007E97F0(int arg1);
 void __fastcall FUN_007e6500_007E97F0(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_007e68d0_007E97F0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
+undefined4 __fastcall GZOnMouseDownL_007E68D0_007E97F0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 void  DoBudgetFailure_007E6E00_007E97F0(...);
 void __fastcall FUN_007e6e40_007E97F0(int arg1);
 void  FUN_007e70c0_007E97F0(...);
@@ -284,7 +284,7 @@ void  FUN_007e9360_007E97F0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3
 undefined4 __fastcall FUN_007e9460_007E97F0(int *arg1, int _edx, int arg2, int arg3, int arg4);
 undefined4 __fastcall FUN_007e96e0_007E97F0(int arg1);
 void __fastcall FUN_007e9780_007E97F0(int *arg1);
-int __fastcall Release_007E97F0_007E97F0(undefined4 *arg1);
+int __fastcall Release_007E97F0(undefined4 *arg1);
 void __fastcall FUN_007e98c0_007E97F0(int *arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_007e9900_007E97F0(int *arg1);
 void __fastcall FUN_007e9db0_007E97F0(int *arg1, int _edx, int arg2);
@@ -407,7 +407,7 @@ struct V5_007E97F0 { virtual int s0_007E97F0(int,int,int,int,int); virtual int s
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_007E97F0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$007E97F0")
-int __fastcall Release_007E97F0_007E97F0(undefined4 *arg1)
+int __fastcall Release_007E97F0(undefined4 *arg1)
 {
     int i1;
     if (1 < (int)arg1[1])

@@ -11,7 +11,7 @@ undefined4 __fastcall FUN_006bd4c0(int *arg1, int _edx, uint arg2, int *arg3);
 undefined4 __fastcall FUN_006bd540(int arg1, int _edx, int arg2, int arg3);
 undefined4 __fastcall FUN_006bd5c0(int arg1, int _edx, int arg2, int arg3);
 void  FUN_006bd640(undefined1 *arg1, short arg2, int arg3);
-int __fastcall FUN_006bd700(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+int __fastcall GetLandValueType_006BD700(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_006bd750(int arg1);
 int FUN_006bd810(...);
 int __fastcall FUN_006bd8a0(int *arg1);
@@ -20,8 +20,8 @@ void  FUN_006bd9f0(int arg1);
 void  FUN_006bda30(int *arg1, int *arg2, code *arg3, undefined4 arg4);
 int FUN_006bdd10(...);
 undefined4 __fastcall FUN_006bdd80(int arg1);
-undefined1 __fastcall FUN_006bdd90(int arg1);
-float10 __fastcall FUN_006bdda0(int arg1);
+undefined1 __fastcall GetAverageLandValue_006BDD90(int arg1);
+float10 __fastcall GetModeAltitude_006BDDA0(int arg1);
 int FUN_006bddf0(...);
 int FUN_006bded0(...);
 int FUN_006bdef0(...);
@@ -161,7 +161,7 @@ undefined4 __fastcall FUN_006bd4c0(int *arg1, int _edx, uint arg2, int *arg3);
 undefined4 __fastcall FUN_006bd540(int arg1, int _edx, int arg2, int arg3);
 undefined4 __fastcall FUN_006bd5c0(int arg1, int _edx, int arg2, int arg3);
 void  FUN_006bd640(undefined1 *arg1, short arg2, int arg3);
-int __fastcall FUN_006bd700(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+int __fastcall GetLandValueType_006BD700(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_006bd750(int arg1);
 int __fastcall FUN_006bd8a0(int *arg1);
 bool __fastcall FUN_006bd8d0(int arg1, int _edx, int *arg2);
@@ -217,13 +217,13 @@ undefined4 __fastcall FUN_006bdd80(int arg1)
 }
 
 #pragma code_seg(".text$006BDD90")
-undefined1 __fastcall FUN_006bdd90(int arg1)
+undefined1 __fastcall GetAverageLandValue_006BDD90(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x74);
 }
 
 #pragma code_seg(".text$006BDDA0")
-float10 __fastcall FUN_006bdda0(int arg1)
+float10 __fastcall GetModeAltitude_006BDDA0(int arg1)
 {
   return (float10)*(float *)(arg1 + 0xa0);
 }

@@ -600,10 +600,10 @@ struct cSlow
 struct cSubS : SV, cSlow
 {
 	void FAD0E(int w, int h);
-	bool FADE4(int y);
+	bool ScrollToAnchor(int y);
 	void GetDocumentSize(sPt *out);
 	bool SetScrollBarImageVertical(IfObjP *obj, cRZRect *r);
-	bool FAF21(IfObjP *obj, cRZRect *r);
+	bool SetScrollBarImageHorizontal(IfObjP *obj, cRZRect *r);
 };
 struct cHW : cPre, cSubA, cSubB, cHWm
 {
@@ -618,7 +618,7 @@ struct cHW : cPre, cSubA, cSubB, cHWm
 	bool FAC01();
 	bool FAFA2(bool a, bool b);
 	bool FB31A();
-	void F66F(void *p);
+	void SetTextSizeTable(void *p);
 	void SetArea(int a, int b, int c, int d);
 	void F559();   // 0x008FA559
 	void F6F3(bool a, bool b);   // 0x008FA6F3
@@ -801,7 +801,7 @@ void cSubA::SetGutters(int a, int b, int c, int d)
 
 
 #pragma code_seg(".text$008FADE4")
-bool cSubS::FADE4(int y)
+bool cSubS::ScrollToAnchor(int y)
 {
 	sObjR *o = m70->get34(y);
 	if (o && o->b9)
@@ -890,7 +890,7 @@ void cSubS::GetDocumentSize(sPt *out)
 }
 
 #pragma code_seg(".text$008FB66F")
-void cHW::F66F(void *p)
+void cHW::SetTextSizeTable(void *p)
 {
 	F8FB654(p, (char *)p + 0x1c, (char *)this + 0x12c);
 }

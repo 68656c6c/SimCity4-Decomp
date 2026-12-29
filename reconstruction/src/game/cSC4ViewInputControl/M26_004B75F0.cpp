@@ -27,7 +27,7 @@ undefined4 __fastcall FUN_004b85b0(int arg1, int _edx, int *arg2);
 uint __fastcall OnMouseMove_004B8620(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_004b8690(...);
 void __fastcall FUN_004b86f0(int arg1);
-int FUN_004b8720(...);
+int OnMouseDownL_004B8720(...);
 int FUN_004b8790(...);
 void __fastcall FUN_004b8860(undefined4 *arg1);
 int FUN_004b8ed0(...);

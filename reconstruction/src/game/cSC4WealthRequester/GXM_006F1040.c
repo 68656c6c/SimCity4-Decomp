@@ -245,7 +245,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 void  FUN_006f0e90();
 int __fastcall FUN_006f1040(undefined4 *param_1);
 void  FUN_006f1070();
-void __fastcall FUN_006f1080(int param_1, int _edx, int *param_2);
+void __fastcall RemovePropRequester_006F1080(int param_1, int _edx, int *param_2);
 void __fastcall FUN_006f10e0(int param_1, int _edx, char param_2);
 void __fastcall FUN_006f1360(int param_1, int _edx, int *param_2);
 undefined4 *  FUN_006f1500();

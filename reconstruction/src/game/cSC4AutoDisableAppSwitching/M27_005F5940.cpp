@@ -50,12 +50,12 @@ void __fastcall FUN_005f77c0(int arg1);
 void __fastcall FUN_005f7a50(int arg1);
 int SetPosition_005F7AA0(...);
 void __fastcall FUN_005f7b10(int arg1, int _edx, float arg2);
-int FUN_005f7b50(...);
+int SetTextColor_005F7B50(...);
 void __fastcall SetAlpha_005F7C00(int arg1, int _edx, float arg2);
 void __fastcall FUN_005f7c80(int arg1);
-void __fastcall FUN_005f7d60(int arg1, int _edx, int arg2);
+void __fastcall SetOrientation_005F7D60(int arg1, int _edx, int arg2);
 void  FUN_005f7d80();
-bool __fastcall FUN_005f7db0(int arg1, int _edx, int *arg2);
+bool __fastcall Write_005F7DB0(int arg1, int _edx, int *arg2);
 int SetDynamic_005F8170(...);
 int UpdateTexture_005F8190(...);
 int SetAllFlags_005F81F0(...);
@@ -217,7 +217,7 @@ void __fastcall FUN_005f7b10(int arg1, int _edx, float arg2);
 void __fastcall SetAlpha_005F7C00(int arg1, int _edx, float arg2);
 void __fastcall FUN_005f7c80(int arg1);
 void  FUN_005f7d80();
-bool __fastcall FUN_005f7db0(int arg1, int _edx, int *arg2);
+bool __fastcall Write_005F7DB0(int arg1, int _edx, int *arg2);
 void  FUN_005f82a0(undefined4 *arg1);
 undefined4 * __fastcall FUN_005f8630(undefined4 *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_005f8660(int arg1);
@@ -233,7 +233,7 @@ undefined4  FUN_005f5940()
 }
 
 #pragma code_seg(".text$005F7D60")
-void __fastcall FUN_005f7d60(int arg1, int _edx, int arg2)
+void __fastcall SetOrientation_005F7D60(int arg1, int _edx, int arg2)
 {
   if (arg2 != *(int *)(arg1 + 0xac)) {
     *(int *)(arg1 + 0xac) = arg2;

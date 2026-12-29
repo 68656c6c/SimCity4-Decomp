@@ -330,7 +330,7 @@ void __fastcall FUN_004fc6b0(int *arg1, int _edx, uint arg2, undefined4 arg3);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_004fc7b0(int arg1, int _edx, undefined4 arg2, int *arg3);
 void __fastcall FUN_004fc910(int *arg1);
 undefined4 * __fastcall FUN_004fcfe0(undefined4 *arg1);
-void __fastcall FUN_004fd2c0(int arg1);
+void __fastcall Shutdown_004FD2C0(int arg1);
 uint __fastcall FUN_004fd3c0(int arg1, int _edx, int *arg2);
 undefined1 __fastcall HandleEnterState_004FD640(int arg1, int _edx, int arg2);
 undefined1 __fastcall FUN_004fd700(int arg1, int _edx, int arg2);
@@ -443,7 +443,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 int __fastcall thunk_FUN_0050ba50(int);
 #pragma code_seg(".text$004FD2C0")
-void __fastcall FUN_004fd2c0(int arg1)
+void __fastcall Shutdown_004FD2C0(int arg1)
 {
 
   int *pi1;

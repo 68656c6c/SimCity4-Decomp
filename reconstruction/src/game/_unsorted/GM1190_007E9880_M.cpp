@@ -7,7 +7,7 @@ typedef int code(...); typedef double float10;
 undefined4 __fastcall FUN_007e6600(int arg1, int _edx, undefined4 arg2);
 undefined1 __fastcall FUN_007e66d0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined1 __fastcall FUN_007e67d0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-int FUN_007e68d0(...);
+int GZOnMouseDownL_007E68D0(...);
 undefined4 __fastcall FUN_007e6a00(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 undefined4 __fastcall FUN_007e6b50(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, int arg5);
 void __fastcall FUN_007e6c60(int *arg1);

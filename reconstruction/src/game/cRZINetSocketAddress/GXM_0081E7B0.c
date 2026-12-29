@@ -296,7 +296,7 @@ uint WorkerThreadFunction_0081E0E0();
 uint FUN_0081e400();
 uint FUN_0081e6c0();
 uint FUN_0081e7d0();
-uint FUN_0081e860();
+uint Release_0081E860();
 uint FUN_0081fed0();
 uint FUN_008215d0();
 uint FUN_00821630();

@@ -411,7 +411,7 @@ undefined4  ProtectionGetStationEffect_006E0D50(int *arg1, undefined4 *arg2);
 void __fastcall FUN_006e0e70(int *arg1, int _edx, undefined4 arg2, int *arg3);
 void __fastcall FUN_006e1570(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e16e0(undefined4 *arg1);
-int __fastcall FUN_006e1a00(int *arg1, int _edx, int *arg2);
+int __fastcall GetStrikingStations_006E1A00(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_006e1af0(int *arg1, int _edx, int *arg2);
 uint __fastcall FUN_006e1c90(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006e1db0(int arg1, int _edx, int *arg2);

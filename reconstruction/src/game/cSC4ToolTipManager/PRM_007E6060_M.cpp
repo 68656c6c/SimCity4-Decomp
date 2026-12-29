@@ -252,7 +252,7 @@ undefined4 __fastcall FUN_007e6030(int *arg1, int _edx, int arg2, undefined4 *ar
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  FUN_007e6060(...);
 undefined4 __fastcall SetCurrentViewFilterInfo_007E63F0(int arg1);
 void __fastcall FUN_007e6500(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_007e68d0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
+undefined4 __fastcall GZOnMouseDownL_007E68D0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 void  DoBudgetFailure_007E6E00(...);
 void __fastcall FUN_007e6e40(int arg1);
 void  FUN_007e70c0(...);

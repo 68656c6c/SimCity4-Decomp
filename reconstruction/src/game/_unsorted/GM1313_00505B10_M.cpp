@@ -266,7 +266,7 @@ undefined4 __fastcall FUN_00505410(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_00505553(undefined4 arg1, undefined4 arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall DoPlopJumpTick_005055F0(int *arg1);
 undefined4 __fastcall FUN_005056a0(int *arg1, int _edx, char arg2);
-void __fastcall FUN_00505860(int *arg1);
+void __fastcall HandleDispatched_00505860(int *arg1);
 undefined4 __fastcall FUN_005058a0(int arg1);
 void __fastcall FUN_005059a0(int arg1);
 void __fastcall FUN_005059b0(int arg1);

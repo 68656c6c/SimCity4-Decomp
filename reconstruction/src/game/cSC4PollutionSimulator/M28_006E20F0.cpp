@@ -9,7 +9,7 @@ void  FUN_006e1800();
 void  FUN_006e1810();
 void  FUN_006e1820();
 int FUN_006e1830(...);
-int FUN_006e1a00(...);
+int GetStrikingStations_006E1A00(...);
 int FUN_006e1f80(...);
 undefined4 __fastcall FUN_006e20f0(undefined4 arg1, int _edx, byte arg2);
 int FUN_006e2570(...);

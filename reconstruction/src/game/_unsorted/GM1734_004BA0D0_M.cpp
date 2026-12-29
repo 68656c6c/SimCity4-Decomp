@@ -243,7 +243,7 @@ undefined4 __fastcall FUN_004b7e00(int arg1);
 undefined4 __fastcall FUN_004b84b0(int arg1);
 undefined4 __fastcall Shutdown_004B8550(int arg1);
 undefined4 * __fastcall FUN_004b8690(undefined4 *arg1);
-undefined4 __fastcall FUN_004b8720(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined4 __fastcall OnMouseDownL_004B8720(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_004b8790(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall OnKeyDown_004B8830(int *arg1, int _edx, int arg2);
 undefined1  FUN_004b8880(int *arg1);

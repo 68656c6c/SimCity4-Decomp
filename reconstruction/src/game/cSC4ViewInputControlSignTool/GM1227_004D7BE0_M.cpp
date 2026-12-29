@@ -269,7 +269,7 @@ undefined4 __fastcall FUN_004d8130(int *arg1);
 undefined4 __fastcall FUN_004d81d0(int arg1, int _edx, int arg2, float arg3);
 undefined4 __fastcall FUN_004d84b0(int arg1, int _edx, int arg2, int arg3);
 undefined4 __fastcall FUN_004d8730(int arg1);
-undefined4 __fastcall FUN_004d8830(int arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall OnCharacter_004D8830(int arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_004d89d0(int arg1, int _edx, int arg2, uint arg3);
 void __fastcall FUN_004d8b20(int arg1);
 undefined1 __fastcall FUN_004d8cb0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);

@@ -33,7 +33,7 @@ int FUN_005806d0(...);
 void __fastcall FUN_00580760(int arg1);
 int FUN_005807f0(...);
 int OnMouseUpL_005809D0(...);
-int FUN_00580b00(...);
+int OnMouseExit_00580B00(...);
 void __fastcall FUN_00580b70(int arg1, int _edx, int *arg2);
 int FUN_00580ba0(...);
 int FUN_00580c20(...);

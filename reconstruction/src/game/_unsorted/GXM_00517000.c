@@ -261,7 +261,7 @@ void __fastcall FUN_00516aa0(int *param_1);
 void __fastcall FUN_00516b40(int *param_1);
 void __fastcall FUN_00516c40(int param_1, int _edx, undefined4 *param_2);
 void __fastcall GetOccupantBoundingBox_00516EC0(int *param_1, int _edx, undefined4 *param_2);
-undefined1 __fastcall FUN_00517000(int param_1);
+undefined1 __fastcall Shutdown_00517000(int param_1);
 undefined4 __fastcall AddControllers_00517060(int *param_1, int _edx, int *param_2);
 bool __fastcall FUN_005174d0(int param_1, int _edx, int *param_2);
 undefined1  FUN_00517880(int *param_1);
@@ -400,7 +400,7 @@ extern uint iRam00000000;
 
 
 #pragma code_seg(".text$00517000")
-undefined1 __fastcall FUN_00517000(int param_1)
+undefined1 __fastcall Shutdown_00517000(int param_1)
 {
   if (*(char *)(param_1 + 8) != '\0') {
     Shutdown_005169F0();

@@ -30,7 +30,7 @@ undefined1 __fastcall FUN_006e0120(int arg1);
 undefined4 __fastcall FUN_006e0130(int arg1);
 int __fastcall FUN_006e0140(int arg1);
 int FUN_006e0180(...);
-int FUN_006e01a0(...);
+int GetJails_006E01A0(...);
 float10 __fastcall FUN_006e0200(int arg1);
 bool  FUN_006e0210(int arg1);
 int FUN_00411870(...);

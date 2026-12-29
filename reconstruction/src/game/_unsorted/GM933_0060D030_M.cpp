@@ -68,7 +68,7 @@ undefined4 __fastcall FUN_0060ce80(int arg1);
 void __fastcall FUN_0060ce90(undefined1 *arg1);
 uint __fastcall FUN_0060cee0(char *arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 int *  CreateProp_0060CF80(int *arg1, int arg2, int arg3);
-int __stdcall FUN_0060d030(int arg1, int arg2);
+int __stdcall GetZoneTypeForNetwork_0060D030(int arg1, int arg2);
 int FUN_0060d130(...);
 int FUN_0060d170(...);
 int __fastcall FUN_0060d1b0(int arg1, int _edx, ushort *arg2);
@@ -233,7 +233,7 @@ struct S60D { virtual int vfn_0x0(); virtual int vfn_0x4(); virtual int vfn_0x8(
  virtual int vfn_0xcc(); virtual int vfn_0xd0(); virtual int vfn_0xd4(); virtual int vfn_0xd8(); virtual int vfn_0xdc(); virtual int vfn_0xe0(); virtual int vfn_0xe4(); virtual int vfn_0xe8(); virtual int vfn_0xec(); virtual int vfn_0xf0(); virtual int vfn_0xf4(); virtual int vfn_0xf8(); virtual int vfn_0xfc(); virtual int vfn_0x100(); virtual int vfn_0x104(); virtual int vfn_0x108(); virtual int vfn_0x10c(); virtual int vfn_0x110(); virtual int vfn_0x114(); virtual int vfn_0x118(); virtual int vfn_0x11c(); virtual int vfn_0x120(); virtual int vfn_0x124(); virtual int vfn_0x128(); virtual int vfn_0x12c();
  virtual int vfn_0x130(); virtual int vfn_0x134(); virtual int vfn_0x138(); virtual int vfn_0x13c(); virtual int vfn_0x140(); virtual int vfn_0x144(); virtual int vfn_0x148(); virtual int vfn_0x14c(); virtual int vfn_0x150(); virtual int vfn_0x154(); virtual int vfn_0x158(); virtual int vfn_0x15c(); virtual int vfn_0x160(); virtual int vfn_0x164(); virtual int vfn_0x168(); virtual int vfn_0x16c(); virtual int vfn_0x170(); virtual int vfn_0x174(); virtual int vfn_0x178(); };
 #pragma code_seg(".text$0060D030")
-int __stdcall FUN_0060d030(int arg1, int arg2)
+int __stdcall GetZoneTypeForNetwork_0060D030(int arg1, int arg2)
 {
     char c1;
     bool b2;

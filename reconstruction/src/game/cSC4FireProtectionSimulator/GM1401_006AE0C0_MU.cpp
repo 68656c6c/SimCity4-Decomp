@@ -68,7 +68,7 @@ void  FUN_006ad190_006AE0C0(int *arg1, undefined4 arg2);
 int __fastcall FUN_006ad1b0_006AE0C0(int *arg1);
 bool __fastcall FUN_006ad250_006AE0C0(int arg1, int _edx, int *arg2);
 int ProtectionEndOfCycle_006AD320_006AE0C0(...);
-undefined4  FUN_006ad5b0_006AE0C0(undefined4 arg1, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
+undefined4  GetDispatchAutomataProperties_006AD5B0_006AE0C0(undefined4 arg1, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
 undefined1 __fastcall FUN_006ad5e0_006AE0C0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, float *arg4, float *arg5);
 undefined1 __fastcall FUN_006ad6b0_006AE0C0(int arg1, int _edx, int *arg2, undefined4 *arg3);
 int ProtectionGetDispatchEffect_006AD720_006AE0C0(...);

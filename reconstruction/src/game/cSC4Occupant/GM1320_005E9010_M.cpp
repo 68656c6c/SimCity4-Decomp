@@ -247,7 +247,7 @@ void __fastcall FUN_005e7be0(int *arg1, int _edx, undefined4 arg2);
 undefined4 * __fastcall FUN_005e7c50(undefined4 *arg1, int _edx, int arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_005e7cd0(float arg1, int _edx, undefined4 *arg2);
 undefined4 * __fastcall FUN_005e8250(undefined4 *arg1, int _edx, int arg2, undefined4 *arg3);
-void __fastcall FUN_005e8320(int *arg1);
+void __fastcall InitEffectsList_005E8320(int *arg1);
 undefined4 * __fastcall FUN_005e8670(undefined4 *arg1);
 undefined4 __fastcall FUN_005e86b0(int arg1);
 void __fastcall FUN_005e86d0(int *arg1, int _edx, int *arg2, int arg3);

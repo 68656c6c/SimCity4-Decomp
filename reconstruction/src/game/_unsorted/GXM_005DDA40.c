@@ -256,7 +256,7 @@ char  FUN_005dda90(undefined4 param_1, undefined4 param_2, int param_3, int para
 undefined4 __fastcall FUN_005dea80(int *param_1, int _edx, int param_2, undefined4 *param_3);
 void __fastcall FUN_005deab0(undefined4 *param_1);
 undefined4 __fastcall FUN_005deb00(int *param_1, int _edx, int param_2, undefined4 *param_3);
-void __fastcall FUN_005dee00(int param_1);
+void __fastcall UnloadModels_005DEE00(int param_1);
 /* WARNING: Type propagation algorithm not settling */ bool __fastcall FUN_005df020(int param_1, int _edx, int param_2);
 void  FUN_005df100();
 bool __fastcall FUN_005df1e0(int param_1, int _edx, int *param_2);

@@ -20,8 +20,8 @@ int FUN_00764100(...);
 int FUN_007641f0(...);
 int FUN_00764600(...);
 int FUN_00764700(...);
-undefined1 __fastcall FUN_00764820(int arg1);
-void __fastcall FUN_00764830(int arg1);
+undefined1 __fastcall IsVisible_00764820(int arg1);
+void __fastcall Update_00764830(int arg1);
 void __fastcall FUN_00764850(int arg1);
 int FUN_007648d0(...);
 void __fastcall HideWindow_00764AD0(int arg1);
@@ -168,13 +168,13 @@ int __fastcall FUN_0076a370(int *arg1);
 uint __fastcall FUN_0076a390(int arg1, int _edx, undefined4 arg2, int *arg3);
 
 #pragma code_seg(".text$00764820")
-undefined1 __fastcall FUN_00764820(int arg1)
+undefined1 __fastcall IsVisible_00764820(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x19d);
 }
 
 #pragma code_seg(".text$00764830")
-void __fastcall FUN_00764830(int arg1)
+void __fastcall Update_00764830(int arg1)
 {
   if (*(char *)(arg1 + 0x19d) != '\0') {
     *(undefined1 *)(arg1 + 0x19e) = 1;

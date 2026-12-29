@@ -72,15 +72,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 5,710 | 2,044 | 16,592 | 68% |
-| Types | 29,126 | 2,228 | 15,265 | 33% |
+| Functions | 5,151 | 1,819 | 17,143 | 71% |
+| Types | 28,824 | 2,200 | 15,216 | 33% |
 | Members | 20,704 | 18,067 | 34,087 | 47% |
-| Virtual methods | 16,227 | 2,040 | 20,723 | 53% |
+| Virtual methods | 16,221 | 2,040 | 20,732 | 53% |
 | Parameters | 5,282 | 19,587 | 25,251 | 50% |
 | Locals | 4,750 | 30,946 | 47,767 | 57% |
 | Globals | 3,830 | 13 | 1,200 | 24% |
 | Other | 477 | 192 | 4,881 | 88% |
-| **All** | 86,106 | 75,117 | 165,766 | 51% |
+| **All** | 85,239 | 74,864 | 166,277 | 51% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -88,10 +88,11 @@ A type or function that many files declare counts once. How it is counted: [docs
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 5,068 | 44.98% |
+| Our source uses it | 5,619 | 49.87% |
 | Our source has another name | 2,147 | 19.05% |
-| Our source has a generated name | 1,965 | 17.44% |
-| Our source has a weak name | 345 | 3.06% |
+| Our source has a generated name | 560 | 4.97% |
+| Our source has a weak name | 120 | 1.06% |
+| Only passes a call on, made by a tool, gets no name | 1,079 | 9.58% |
 | Not integrated yet | 1,743 | 15.47% |
 
 For another 2,189 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).

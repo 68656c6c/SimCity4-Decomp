@@ -397,19 +397,19 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 void __fastcall FUN_00688370(int arg1);
 undefined1 __fastcall FUN_00688510(int *arg1);
-void __fastcall FUN_006886a0(int arg1);
+void __fastcall GetValue_006886A0(int arg1);
 undefined1 __fastcall FUN_00688830(int *arg1);
-void __fastcall FUN_006889c0(int arg1);
+void __fastcall GetValue_006889C0(int arg1);
 undefined1 __fastcall Init_00688B50(int *arg1);
 void __fastcall GetValue_00688CE0(int arg1);
 undefined1 __fastcall Init_00688E90(int *arg1);
-void __fastcall FUN_00689020(int arg1);
-undefined1 __fastcall FUN_006891d0(int *arg1);
-void __fastcall FUN_00689360(int arg1);
+void __fastcall GetValue_00689020(int arg1);
+undefined1 __fastcall Init_006891D0(int *arg1);
+void __fastcall GetValue_00689360(int arg1);
 undefined1 __fastcall FUN_00689510(int *arg1);
-void __fastcall FUN_006896a0(int arg1);
+void __fastcall GetValue_006896A0(int arg1);
 undefined1 __fastcall FUN_00689830(int *arg1);
-void __fastcall FUN_00689940(int arg1);
+void __fastcall GetValue_00689940(int arg1);
 void __fastcall FUN_00689a80(int *arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_00689c70(int *arg1, int _edx, undefined4 *arg2);
 /* WARNING (jumptable): Unable to track spacebase fully for stack */ undefined1 __fastcall FUN_00689e50(int *arg1);

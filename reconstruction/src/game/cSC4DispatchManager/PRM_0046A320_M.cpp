@@ -313,7 +313,7 @@ void  FUN_00467b80(undefined4 *arg1, undefined4 arg2);
 void __fastcall FUN_004681a0(undefined4 arg1);
 char __stdcall FUN_004691f0(char arg1, int _edx, int *arg2, int *arg3, uint arg4, undefined4 *arg5, int *arg6, int arg7);
 void __stdcall FUN_00469630(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_00469680(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined4 __fastcall CanDispatch_00469680(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_004698f0(int *arg1, bool _edx, undefined4 *arg2);
 undefined4 __cdecl FUN_00469c80(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00469e50(int *arg1, bool _edx, int *arg2);

@@ -397,7 +397,7 @@ int  FUN_00532120_005337E0(undefined4 arg1, undefined4 arg2, undefined4 arg3, un
 undefined4 * __fastcall FUN_00532190_005337E0(undefined4 *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall FUN_00532290_005337E0(int *arg1);
 int * __fastcall FUN_00532430_005337E0(int *arg1, int _edx, int *arg2);
-void __fastcall FUN_005329b0_005337E0(int *arg1, int _edx, int *arg2, int *arg3);
+void __fastcall HandleDispatched_005329B0_005337E0(int *arg1, int _edx, int *arg2, int *arg3);
 void __fastcall FUN_00532ae0_005337E0(int *arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_00532c40_005337E0(int arg1);
 void __fastcall FUN_00532d30_005337E0(int arg1);
@@ -423,7 +423,7 @@ uint FUN_00432d40_005337E0(...);
 uint FUN_004fa960_005337E0(...);
 uint Read_004FB080_005337E0(...);
 uint FUN_004fb0b0_005337E0(...);
-uint FUN_00505860_005337E0(...);
+uint HandleDispatched_00505860_005337E0(...);
 uint FUN_005059c0_005337E0(...);
 uint FUN_0050b400_005337E0(...);
 uint FUN_0050ce60_005337E0(...);

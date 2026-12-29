@@ -1843,10 +1843,10 @@ struct gm1273_Sock_00820540 {
 	virtual void v0(); virtual void v1(); virtual void v2();
 	virtual void S0C();
 	char pad[4]; unsigned sock; char pad2[0x44 - 12]; int code; int native;
-	bool F_00820540(void *addr, unsigned *s);
+	bool GetSocketAddress(void *addr, unsigned *s);
 };
 #pragma code_seg(".text$00820540")
-bool gm1273_Sock_00820540::F_00820540(void *addr, unsigned *s)
+bool gm1273_Sock_00820540::GetSocketAddress(void *addr, unsigned *s)
 {
 	int len = 0x10;
 	if (gm1273_getpeername_00823F3C_00820540(*s, addr, &len) != 0) {

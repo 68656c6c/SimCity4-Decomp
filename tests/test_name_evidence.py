@@ -139,6 +139,11 @@ class Choices(unittest.TestCase):
         m = data(self.BOTH)
         self.assertEqual(self.problem(self.line(m, BAR), m, [BAR], BAR), '')                                   # we kept our name knowingly
 
+    def test_exception_handlers_are_not_choices(self):
+        import name_evidence as n
+        self.assertTrue(n.HANDLER.match(sources.undecorate('__ehhandler$?Init@cFoo@@QAE_NXZ')))
+        self.assertFalse(n.HANDLER.match('cFoo::HandleInit'))
+
     def test_files_only_grow(self):
         with tempfile.TemporaryDirectory() as d:
             f, r = os.path.join(d, 'x.tsv'), self.line(data(self.BOTH))
@@ -220,7 +225,7 @@ class Table(unittest.TestCase):
         app.d, app.bad = type('D', (), {'exe': True})(), []
         keep = n.figures, n.rules
         self.addCleanup(lambda: (setattr(n, 'figures', keep[0]), setattr(n, 'rules', keep[1])))
-        f = dict.fromkeys(('functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated', 'recheck'), 1)
+        f = dict.fromkeys(('functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated', 'recheck', 'forwarding'), 1)
         n.figures, n.rules = lambda a: dict(f, states={}), type('R', (), {'VERSION': 1})
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)

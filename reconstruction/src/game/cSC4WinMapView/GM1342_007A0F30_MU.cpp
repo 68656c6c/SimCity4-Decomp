@@ -64,7 +64,7 @@ void  FUN_007a6e60_0079E540(undefined4 *arg1, int arg2, undefined4 *arg3, int ar
 void  FUN_007a6ee0_0079E540(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, uint arg6);
 void  FUN_007a6fb0_0079E540(short *arg1, int arg2, uint *arg3, int arg4, uint arg5, uint arg6);
 void __fastcall FUN_007a7080_0079E540(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007a70c0_0079E540(int arg1);
+void __fastcall SetDefaultZoneColorToTrans_007A70C0_0079E540(int arg1);
 void __fastcall FUN_007a70e0_0079E540(int arg1, int _edx, uint arg2);
 void __fastcall FUN_007a7120_0079E540(int arg1, int _edx, uint arg2, uint arg3);
 int FUN_007a7140_0079E540(...);

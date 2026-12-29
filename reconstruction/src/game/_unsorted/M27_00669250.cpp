@@ -24,7 +24,7 @@ int FUN_00668ba0(...);
 int FUN_00668c70(...);
 int FUN_00668f50(...);
 int FUN_00668ff0(...);
-int __fastcall FUN_00669250(int arg1);
+int __fastcall AsIGZWin_00669250(int arg1);
 int FUN_00669270(...);
 void  FUN_006692d0();
 int FUN_00669450(...);
@@ -202,7 +202,7 @@ void __fastcall FUN_0066e4b0(int *arg1, int _edx, int *arg2, int arg3, int arg4,
 /* WARNING: Removing unreachable block (ram,0x0066e8e0) */ void __fastcall FUN_0066e870(int *arg1);
 
 #pragma code_seg(".text$00669250")
-int __fastcall FUN_00669250(int arg1)
+int __fastcall AsIGZWin_00669250(int arg1)
 {
   return arg1 + -0xe4;
 }

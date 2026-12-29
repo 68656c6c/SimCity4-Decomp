@@ -45,9 +45,10 @@ SAY = {'original': 'an original name is available', 'shared': 'one body behind s
        'lua': 'the words of the original are known from Lua, its spelling is not', 'described': 'no original name available; a reader says that this one fits',
        'nothing': 'no evidence of an original name'}
 MADE = re.compile(r'(?:\$E\d+|static_initialization_and_destruction_0|GLOBAL__\w+|tcf_\d+)\Z')       # by the compiler, nobody named them
+HANDLER = re.compile(r'_*(?:ehhandler|unwindfunclet)\$')          # made for a function and named after it
 JUNK = re.compile(r'(?:FUN|sub|thunk|LAB|SUB|icf)_|[0-9A-Fa-f]{6}|(?:Fn|fn|[Ff]unc|[Mm]ethod|Sub|[A-Za-z]{1,2})\d+[A-Z]?\Z|(?:Fn|fn|[Ff]unc|[Mm]ethod|Sub)\Z|(?:Slot|vfn|vf|Ext|Unk|Unknown)_?(?:0x)?\d')
 HISTORY = sources.path('work/name_evidence_history.tsv')
-COLUMNS = ['date', 'commit', 'functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated', 'candidate', 'disputed', 'lua_words', 'described', 'none', 'version', 'recheck']
+COLUMNS = ['date', 'commit', 'functions', 'available', 'used', 'other', 'generated', 'weak', 'missing', 'estimated', 'candidate', 'disputed', 'lua_words', 'described', 'none', 'version', 'recheck', 'forwarding']
 SESSION = sources.path('.local/names/session.jsonl')
 
 
@@ -121,7 +122,8 @@ class App:
 
     def survey(self):
         """{function: dict(state, use, best)} without the functions the compiler makes.
-        use: original, other, generated, weak, unproven (a chosen name without proof) or missing (not integrated)"""
+        use: original, other, generated, weak, forwarding (made by our tool, needs no name),
+        unproven (a chosen name without proof) or missing (not integrated)"""
         out = {}
         for va in self.d.size:
             cs, o = self.candidates(va), [own(x[0]) for x in self.d.ours.get(va, ())]
@@ -133,6 +135,8 @@ class App:
                 use = 'missing'
             elif any(sources.same(x, g) for x in o for g in good):
                 use = 'original'
+            elif rules and all(rules.FORWARDING.search(x[1]) for x in self.d.ours[va]):
+                use = 'forwarding'
             else:
                 use = max((category(x[0]) for x in self.d.ours[va]), key=['generated', 'weak', 'other'].index)
                 if use == 'other' and not good:
@@ -253,7 +257,7 @@ def worst(app, a):
 
 def queue(app, a):
     weight = {'disputed': 1.5, 'estimated': 1.2, 'candidate': 1}
-    rows = [(app.d.callers[va] * weight[r['state']], va, r['best']) for va, r in app.survey().items() if r['state'] in weight and r['best']['grade'] != 'doubtful' and r['use'] != 'missing']
+    rows = [(app.d.callers[va] * weight[r['state']], va, r['best']) for va, r in app.survey().items() if r['state'] in weight and r['best']['grade'] != 'doubtful' and r['use'] not in ('missing', 'forwarding')]
     rows.sort(key=lambda x: (-x[0], x[1]))
     return listing(app, a, [x[1:] for x in rows], '%s functions wait for one more piece of evidence' % '{:,}'.format(len(rows)))
 
@@ -281,7 +285,7 @@ def figures(app):
         size[r['state']] += app.d.size[va][0]
     return dict(functions=len(rows), recheck=len(app.recheck()), available=state['original'] + state['shared'], estimated=state['estimated'],
                 bytes_available=round(100 * (size['original'] + size['shared']) / sum(size.values()), 1), used=use['original'], other=use['other'], generated=use['generated'], weak=use['weak'],
-                missing=use['missing'], measured=sum(r['state'] == 'original' and is_measured(r['best']) for r in rows.values()), states=dict(state),
+                missing=use['missing'], forwarding=use['forwarding'], all_forwarding=sum(r['use'] == 'forwarding' for r in rows.values()), measured=sum(r['state'] == 'original' and is_measured(r['best']) for r in rows.values()), states=dict(state),
                 situations=dict(collections.Counter(r['best']['situation'] if r['best'] else 'nothing' for r in rows.values())), executable=app.d.exe)
 
 
@@ -294,6 +298,7 @@ def stats(app, a):
     print('%s functions, without those the compiler makes' % n(f['functions']))
     print('  original name available: %s (%s, %.0f%% of the code bytes)' % (n(f['available']), p(f['available']), f['bytes_available']))
     print('    our source uses it in %s, has another name in %s, a generated one in %s and a weak one (F, tmp) in %s; %s are not integrated' % tuple(n(f[k]) for k in ('used', 'other', 'generated', 'weak', 'missing')))
+    print('    %s only pass a call on and get no name (of %s such functions, made by our tools)' % (n(f['forwarding']), n(f['all_forwarding'])))
     print('  estimated only, not used for renaming: %s (%s)' % (n(f['estimated']), p(f['estimated'])))
     print('  chosen or used names to look at again (`recheck`): %s' % n(f['recheck']))
     print('  ' + ', '.join('%s %s' % (k, n(f['states'].get(k, 0))) for k in ('candidate', 'disputed', 'lua', 'described', 'nothing')))
@@ -327,7 +332,7 @@ def choose(app, a):
             return USAGE
         for va, l in sorted(sources.ours(p.stdout.splitlines()).items()):
             old, new = [x[0] for x in l], [x[0] for x in app.d.ours.get(va, ())]
-            if new and set(old) != set(new):
+            if new and set(old) != set(new) and not HANDLER.match(new[0]):
                 x, y = [n for n in old if n not in new] or old, [n for n in new if n not in old] or new
                 if own(x[0]) != own(y[0]) and sources.same(own(x[0]), own(y[0])):
                     continue                                   # only the class has another name
@@ -383,7 +388,7 @@ def update(app, a, file=None):
     s = f['states'].get
     git = subprocess.run(['git', 'rev-parse', '--short=9', 'HEAD'], cwd=sources.ROOT, capture_output=True, text=True).stdout.strip()
     row = [now(), git, f['functions'], f['available'], f['used'], f['other'], f['generated'], f['weak'], f['missing'], f['estimated'],
-           s('candidate', 0), s('disputed', 0), s('lua', 0), s('described', 0), s('nothing', 0), version(), f['recheck']]
+           s('candidate', 0), s('disputed', 0), s('lua', 0), s('described', 0), s('nothing', 0), version(), f['recheck'], f['forwarding']]
     row = '\t'.join(map(str, row))
     old = []
     if os.path.exists(file):

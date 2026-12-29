@@ -20,7 +20,7 @@ undefined4 *  FUN_00588c10_00589AF0(undefined4 *arg1, int arg2, undefined4 *arg3
 void __fastcall FUN_00588c60_00589AF0(uint *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, uint arg5, char arg6);
 void  FUN_00588d90_00589AF0(undefined4 *arg1, undefined4 *arg2);
 int GetParticleDescription_00588DD0_00589AF0(...);
-int FUN_00588e50_00589AF0(...);
+int GetDynamicParticleDescription_00588E50_00589AF0(...);
 int FUN_00588ed0_00589AF0(...);
 int FUN_00588f50_00589AF0(...);
 int FUN_00588fd0_00589AF0(...);

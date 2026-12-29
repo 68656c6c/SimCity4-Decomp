@@ -92,7 +92,7 @@ undefined1 __fastcall FUN_00555b50(int *arg1, int _edx, undefined4 arg2, undefin
 uint __fastcall FUN_00556260(int arg1, int _edx, undefined4 arg2);
 undefined1 __fastcall Write_005562A0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00556380(int arg1, int _edx, undefined4 arg2);
-/* WARNING: Removing unreachable block (ram,0x00556437) */ undefined1 __fastcall FUN_005563c0(int arg1);
+/* WARNING: Removing unreachable block (ram,0x00556437) */ undefined1 __fastcall Shutdown_005563C0(int arg1);
 int FUN_00556db0(...);
 int __fastcall FUN_00556ed0(int arg1);
 int __fastcall FUN_00556ee0(int arg1);
@@ -103,7 +103,7 @@ undefined4 __fastcall HandleExitNetwork_00557170(int *arg1, int _edx, undefined4
 int FUN_00557220(...);
 void  FUN_00557250();
 void  FUN_00557290(int arg1);
-int FUN_005572d0(...);
+int DoCollideTick_005572D0(...);
 void __fastcall FUN_00557320(int *arg1, int _edx, int *arg2, undefined4 arg3, int arg4, undefined4 arg5);
 void __fastcall FUN_005573c0(undefined4 arg1, int _edx, undefined4 arg2);
 undefined1 __fastcall HandleEnterState_00557530(int *arg1, int _edx, int arg2);

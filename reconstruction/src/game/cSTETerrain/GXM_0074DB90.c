@@ -250,7 +250,7 @@ void  FUN_0074be80(undefined4 param_1, undefined4 param_2, int *param_3);
 void __fastcall FUN_0074bfb0(int param_1, int _edx, undefined4 *param_2, uint *param_3);
 void __fastcall FUN_0074c050(int param_1);
 undefined4 * __fastcall FUN_0074c380(undefined4 *param_1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10  FUN_0074c660();
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10  GetDefaultTerrainRaiseLowerAmount_0074C660();
 void __fastcall FUN_0074c740(undefined4 *param_1);
 void  FUN_0074c800(int *param_1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  FUN_0074d010(int *param_1, int param_2);

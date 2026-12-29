@@ -191,7 +191,7 @@ int FUN_007bf650(...);
 int FUN_007bf7b0(...);
 void  FUN_007bf820(int *arg1, undefined4 *arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, undefined4 *arg9);
 int FUN_007bf9d0(...);
-undefined4 __fastcall FUN_007bfa30(int arg1, int _edx, int arg2);
+undefined4 __fastcall GZOnKeyDown_007BFA30(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_007bfb60(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_007bfba0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined1  FUN_007bfbd0();

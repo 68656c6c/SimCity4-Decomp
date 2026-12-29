@@ -1444,9 +1444,9 @@ void __cdecl G63_00705550_0062EC70(int **first_0062EC70, int **last_0062EC70, vo
 }
 
 
-struct C70_00652AA0_00647170_005E06D0 { virtual void a0_00647170(); virtual void AddRef_00647170(); bool M_00647170(unsigned iid_00647170, void **out_00647170); bool B_00654030_00647170(unsigned iid_00647170, void **out_00647170); };
+struct C70_00652AA0_00647170_005E06D0 { virtual void a0_00647170(); virtual void AddRef_00647170(); bool QueryInterface(unsigned iid_00647170, void **out_00647170); bool B_00654030_00647170(unsigned iid_00647170, void **out_00647170); };
 #pragma code_seg(".text$00647170")
-bool C70_00652AA0_00647170_005E06D0::M_00647170(unsigned iid_00647170, void **out_00647170)
+bool C70_00652AA0_00647170_005E06D0::QueryInterface(unsigned iid_00647170, void **out_00647170)
 {
     if (iid_00647170 == 0x8a4bd52b) {
         *out_00647170 = this;

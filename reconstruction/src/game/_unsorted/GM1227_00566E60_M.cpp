@@ -31,7 +31,7 @@ undefined4 __fastcall FUN_005658d0(int arg1, int _edx, undefined1 arg2);
 void __fastcall FUN_00565930(int arg1);
 int FUN_00565fa0(...);
 int FUN_00566890(...);
-int FUN_00566c60(...);
+int OnKeyDown_00566C60(...);
 int FUN_00566cf0(...);
 char __fastcall FUN_00566d60(int *arg1);
 undefined4 __fastcall FUN_00566da0(int *arg1);

@@ -28,7 +28,7 @@ undefined4 __fastcall FUN_00437b80_00435610(int arg1);
 undefined4 __fastcall FUN_00437c90_00435610(int *arg1);
 int FUN_00438770_00435610(...);
 undefined4 __fastcall OnMouseDownL_004387D0_00435610(int *arg1);
-uint  FUN_00439380_00435610(undefined4 arg1, undefined4 arg2);
+uint  OnKeyDown_00439380_00435610(undefined4 arg1, undefined4 arg2);
 /* WARNING: Removing unreachable block (ram,0x0043942d) */ undefined1 __fastcall FUN_004393a0_00435610(int *arg1, int _edx, int *arg2);
 int FUN_00439450_00435610(...);
 undefined4 __fastcall FUN_004396e0_00435610(int arg1, int _edx, int *arg2);

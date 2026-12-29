@@ -259,7 +259,7 @@ void __fastcall FUN_00441e50(int *param_1);
 undefined4 __fastcall FUN_00442120(int *param_1, int _edx, undefined4 param_2, int param_3);
 void __fastcall FUN_00442200(int param_1);
 undefined4 * __fastcall FUN_004422a0(undefined4 *param_1, int _edx, int param_2, uint param_3, undefined4 param_4);
-void __fastcall FUN_00442340(int param_1, int _edx, int *param_2);
+void __fastcall HandleCatalogView_00442340(int param_1, int _edx, int *param_2);
 void __fastcall FUN_00442430(int *param_1, int _edx, int param_2, int param_3);
 int * __fastcall FUN_004425c0(int *param_1, int _edx, uint param_2, uint param_3);
 int * __fastcall FUN_00442640(int *param_1, int _edx, int *param_2);

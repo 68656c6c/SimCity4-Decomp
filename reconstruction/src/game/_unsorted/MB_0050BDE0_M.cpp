@@ -13,7 +13,7 @@ int FUN_0050c3b0(...);
 void __fastcall FUN_0050c4c0(int *arg1, int _edx, uint arg2);
 int * __fastcall FUN_0050c540(int *arg1, int _edx, int *arg2);
 short __fastcall FUN_0050c660(int arg1);
-undefined4 __fastcall FUN_0050c6a0(int arg1, int _edx, int *arg2);
+undefined4 __fastcall HandleNewBuilding_0050C6A0(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0050c7e0(int *arg1, int _edx, int *arg2);
 float10  FUN_0050c8b0(int arg1);
 int FUN_0050cb40(...);

@@ -30,10 +30,10 @@ void FUN_0058f9d0(float *a, float *b, float *c, u32 d, u32 e);
 void __fastcall FUN_0058fa60(u32 *p);
 
 #pragma code_seg(".text$0058FD40")
-u32 __fastcall FUN_0058fd40(int t) { return P(t,0xd98); }
+u32 __fastcall GetEffectMaps_0058FD40(int t) { return P(t,0xd98); }
 
 
 #pragma code_seg(".text$0058FD50")
-float __fastcall FUN_0058fd50(int t) { return *(float*)(t + 0xda0); }
+float __fastcall GetTallestBuildingAltitude_0058FD50(int t) { return *(float*)(t + 0xda0); }
 
 #pragma code_seg()

@@ -248,7 +248,7 @@ void __fastcall FUN_004e1920(undefined4 *arg1);
 undefined4 __fastcall FUN_004e1bb0(int arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_004e1c20(undefined4 *arg1);
 undefined1  FUN_004e1da0(undefined4 arg1);
-void __fastcall FUN_004e1e10(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall LoadSoundBank_004E1E10(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 /* WARNING: Removing unreachable block (ram,0x004e207f) */ /* WARNING: Removing unreachable block (ram,0x004e2103) */ /* WARNING: Removing unreachable block (ram,0x004e1f58) */ undefined4 __fastcall ReadTuningValues_004E1EA0(int arg1);
 /* WARNING: Removing unreachable block (ram,0x004e22dc) */ uint __fastcall FUN_004e2210(int *arg1);
 void __fastcall FUN_004e2420(undefined4 *arg1);

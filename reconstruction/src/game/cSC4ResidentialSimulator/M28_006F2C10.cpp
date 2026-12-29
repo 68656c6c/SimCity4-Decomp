@@ -12,8 +12,8 @@ undefined4 __fastcall FUN_006f2a20(int arg1, int _edx, undefined4 arg2, undefine
 int FUN_006f2a60(...);
 int FUN_006f2a90(...);
 int FUN_006f2b60(...);
-void __fastcall FUN_006f2bf0(int *arg1);
-undefined1 __fastcall FUN_006f2c10(int arg1);
+void __fastcall ToggleSignsAndLabels_006F2BF0(int *arg1);
+undefined1 __fastcall AreSignsAndLabelsVisible_006F2C10(int arg1);
 void  FUN_006f2c20();
 void  FUN_006f2c30();
 void  FUN_006f2c40();
@@ -31,7 +31,7 @@ void  FUN_006f56e0();
 undefined4 __fastcall FUN_006f56f0(int arg1);
 bool __fastcall Write_006F5850(int arg1, int _edx, int *arg2);
 int FUN_006f5a40(...);
-int FUN_006f5a80(...);
+int CanDispatch_006F5A80(...);
 int __fastcall FUN_006f5b00(int *arg1);
 int * __fastcall FUN_006f5b40(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 *arg4);
 void __fastcall FUN_006f5e40(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
@@ -112,7 +112,7 @@ int  FUN_006f22a0(int arg1, int arg2, undefined4 arg3);
 void __fastcall FUN_006f28f0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006f2970(int arg1);
 undefined4 __fastcall FUN_006f2a20(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_006f2bf0(int *arg1);
+void __fastcall ToggleSignsAndLabels_006F2BF0(int *arg1);
 void  FUN_006f2c20();
 void  FUN_006f2c30();
 void  FUN_006f2c40();
@@ -137,7 +137,7 @@ void __fastcall FUN_006f7340(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 void __fastcall GetCellEQ_006F79C0(int arg1, int _edx, uint arg2, uint arg3);
 
 #pragma code_seg(".text$006F2C10")
-undefined1 __fastcall FUN_006f2c10(int arg1)
+undefined1 __fastcall AreSignsAndLabelsVisible_006F2C10(int arg1)
 {
   return *(undefined1 *)(arg1 + 0xa68);
 }

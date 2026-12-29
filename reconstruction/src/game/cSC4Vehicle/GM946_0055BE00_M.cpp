@@ -261,7 +261,7 @@ undefined4 __fastcall FUN_0055c9d0(int *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4  FUN_0055cfd0(float *arg1, float *arg2, float *arg3, undefined4 arg4, float *arg5, float arg6);
 float10 __fastcall FUN_0055d9d0(int *arg1);
 undefined4 __fastcall FUN_0055dd10(int *arg1);
-/* WARNING: Removing unreachable block (ram,0x0055e0ae) */ /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10 __fastcall FUN_0055df50(int *arg1);
+/* WARNING: Removing unreachable block (ram,0x0055e0ae) */ /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10 __fastcall GetSpeedModifier_0055DF50(int *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_0055e1f0(int *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_0055e550(int *arg1);
 float10 __fastcall FUN_0055ea20(int arg1, int _edx, int arg2, float arg3, char arg4, char arg5, float arg6);

@@ -38,7 +38,7 @@ void __fastcall FUN_006823d0(int arg1);
 int FUN_006824a0(...);
 int FUN_006826e0(...);
 int FUN_00683220(...);
-undefined4  FUN_00683260();
+undefined4  GetGZCLSID_00683260();
 int FUN_00683270(...);
 void __fastcall FUN_006832a0(int arg1, int _edx, int arg2, undefined4 *arg3);
 void __fastcall FUN_006832d0(int *arg1, int _edx, uint arg2, undefined4 *arg3);

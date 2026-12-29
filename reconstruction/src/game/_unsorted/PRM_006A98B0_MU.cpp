@@ -37,7 +37,7 @@ int FUN_006a4e70_006A98B0(...);
 int FUN_006a52d0_006A98B0(...);
 void  FUN_006a5920_006A98B0(int *arg1, char arg2, float arg3);
 int FUN_006a5a00_006A98B0(...);
-void __fastcall FUN_006a5f80_006A98B0(int arg1, int _edx, int *arg2);
+void __fastcall GetLocalPopulationSummary_006A5F80_006A98B0(int arg1, int _edx, int *arg2);
 int UpdateOccupantEffects_006A6C90_006A98B0(...);
 int FUN_006a6cd0_006A98B0(...);
 int FUN_006a6da0_006A98B0(...);

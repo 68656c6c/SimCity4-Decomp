@@ -252,12 +252,12 @@ undefined4 * __fastcall FUN_0082be00(undefined4 *param_1, int _edx, byte param_2
 undefined4 __fastcall FUN_0082be90(int *param_1, int _edx, int param_2, undefined4 *param_3);
 void __fastcall FUN_0082bf80(int *param_1);
 void __fastcall FUN_0082c270(int param_1, int _edx, int param_2);
-void __fastcall FUN_0082c290(int param_1, int _edx, char param_2);
-void __fastcall FUN_0082c2b0(int param_1, int _edx, char param_2);
+void __fastcall SetBltModulate_0082C290(int param_1, int _edx, char param_2);
+void __fastcall SetAntialiasing_0082C2B0(int param_1, int _edx, char param_2);
 void __fastcall FUN_0082c2d0(int param_1, int _edx, float param_2);
 void __fastcall FUN_0082c480(int param_1, int _edx, undefined4 param_2);
 void __fastcall FUN_0082c4e0(int param_1);
-void __fastcall FUN_0082c500(int param_1);
+void __fastcall Resume_0082C500(int param_1);
 void __fastcall FUN_0082c9a0(undefined4 *param_1);
 void __fastcall FUN_0082ca40(undefined4 *param_1);
 void __fastcall FUN_0082cc60(int *param_1, int _edx, float *param_2, int param_3);

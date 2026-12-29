@@ -272,7 +272,7 @@ uint __fastcall FUN_0050e3f0(int *arg1, int _edx, undefined4 *arg2);
 undefined4 * __fastcall FUN_0050e4d0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_0050e620(int *arg1, int _edx, int arg2, int *arg3);
 uint __fastcall LoadModels_0050E8B0(int *arg1);
-void __fastcall FUN_0050ec10(int *arg1);
+void __fastcall RegisterInGameDataRegistry_0050EC10(int *arg1);
 undefined4 __fastcall FUN_0050ef50(int *arg1, int _edx, int arg2, int arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6, undefined4 arg7, undefined4 arg8);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined * __fastcall FUN_0050f0a0(int *arg1);
 uint FUN_00408480(...);

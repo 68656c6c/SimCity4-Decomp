@@ -66,7 +66,7 @@ void  FUN_005deb50_005DAB70();
 void  FUN_005deb90_005DAB70(undefined4 arg1);
 void  FUN_005debb0_005DAB70(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 void  FUN_005decf0_005DAB70();
-void __fastcall FUN_005ded20_005DAB70(int arg1, int _edx, float *arg2);
+void __fastcall GetPosition_005DED20_005DAB70(int arg1, int _edx, float *arg2);
 void __fastcall FUN_005ded60_005DAB70(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_005ded90_005DAB70(int *arg1, int _edx, uint arg2);
 void __fastcall FUN_005dee30_005DAB70(int arg1, int _edx, undefined4 *arg2);

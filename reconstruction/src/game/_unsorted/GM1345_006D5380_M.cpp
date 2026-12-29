@@ -243,7 +243,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 void __fastcall FUN_006d4c10(int arg1);
 void __fastcall FUN_006d50e0(int arg1, int _edx, int *arg2);
-uint __fastcall FUN_006d51b0(int arg1, int _edx, int *arg2);
+uint __fastcall Read_006D51B0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006d5200(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006d5280(int arg1, int _edx, int *arg2);
 void __stdcall FUN_006d5380(int *arg1);
