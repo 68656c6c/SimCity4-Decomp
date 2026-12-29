@@ -10,10 +10,11 @@ Inputs (relative to D, the folder that holds tools/):
     work/burn/daily.tsv  integrated game bytes per day (trend chart, date stamp)
     work/gx/winmac.tsv   Windows VA -> Mac class::method (per-class table)
     work/struct_history.tsv   structural issues per day (tools/struct_history.py; optional)
+    work/struct_places.tsv    structural issues of today by rule and by address (the same tool; optional)
     work/names_history.tsv    generated, weak and chosen names per day (tools/semnames/history.py; optional)
     work/name_evidence_history.tsv   functions with a known original name (tools/name_evidence.py; optional)
-Outputs: OUT, plus docs/img/progress_regions.svg, progress_trend.svg, progress_map.svg (map of .text),
-structure_issues.svg and structure_changes.svg.
+Outputs: OUT, plus in docs/img: overview_matching.svg, overview_structure.svg and overview_names.svg (the three charts at the top),
+structure_kinds.svg and structure_map.svg, progress_regions.svg, progress_trend.svg and progress_map.svg (map of .text).
 
 Definitions match work/gx/gstat.py: "integrated" = status covered + match
 (match means an exact dec file exists that has not been merged yet), and
@@ -33,6 +34,7 @@ IMG = os.path.join(D, 'docs', 'img')
 FNDB = os.path.join(D, 'work', 'fndb.tsv')
 DAILY = os.path.join(D, 'work', 'burn', 'daily.tsv')
 STRUCT = os.path.join(D, 'work', 'struct_history.tsv')
+PLACES = os.path.join(D, 'work', 'struct_places.tsv')
 NAMES = os.path.join(D, 'work', 'names_history.tsv')
 ORIGINAL = os.path.join(D, 'work', 'name_evidence_history.tsv')
 WINMAC = os.path.join(D, 'work', 'gx', 'winmac.tsv')
@@ -48,6 +50,7 @@ BUCKETS = [(0, 64, '< 64 B'), (64, 256, '64-255 B'), (256, 1024, '256-1023 B'),
            (1024, 4096, '1-4 KB'), (4096, 1 << 40, '> 4 KB')]
 TEXT = '#8b949e'   # mid grey: legible on white and on GitHub dark (#0d1117)
 GRID = '#8b949e'
+DONE, REST, GOAL = '#2f9e44', '#8a8f98', '#2f9e44'
 FONT = "font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'"
 
 
@@ -306,7 +309,7 @@ def chart_trend(pts, total):
 
 # ---- structural issues -----------------------------------------------------
 
-COUNTED, ESTIMATED = '#3b8eea', '#e07b39'
+TOTAL = '#8a8f98'
 NAMED = [('chosen', 'Chosen', '#3b8eea'), ('weak', 'Weak', '#e07b39'), ('generated', 'Generated', '#8b7cf0')]
 CHANGES = [('added_new', 'Added with new functions', '#3b8eea'), ('added_existing', 'Added in existing functions', '#d9508a'),
            ('resolved', 'Resolved', '#2f9e44')]
@@ -326,7 +329,7 @@ def load_struct():
 def thousands(v): return '%gK' % (v / 1000) if v else '0'
 
 
-def frame(W, H, L, R, T, B, d0, d1, lo, hi, step, ylab):
+def frame(W, H, L, R, T, B, d0, d1, lo, hi, step, ylab, form=None):
     """Axes of a chart over time. Returns (svg parts, x of a date, y of a value)."""
     span = max((d1 - d0).days, 1)
     px = lambda d: L + (W - L - R) * (d - d0).days / span
@@ -335,7 +338,7 @@ def frame(W, H, L, R, T, B, d0, d1, lo, hi, step, ylab):
     while v <= hi:
         body.append("<line x1='%d' x2='%d' y1='%.1f' y2='%.1f' stroke='%s' stroke-opacity='%s' stroke-width='1'/>"
                     % (L, W - R, py(v), py(v), GRID, '0.3' if v else '0.8'))
-        body.append("<text x='%d' y='%.1f' fill='%s' text-anchor='end' font-size='11'>%s</text>" % (L - 8, py(v) + 4, TEXT, thousands(abs(v))))
+        body.append("<text x='%d' y='%.1f' fill='%s' text-anchor='end' font-size='11'>%s</text>" % (L - 8, py(v) + 4, TEXT, form % v if form else thousands(abs(v))))
         v += step
     ticks = [d0 + datetime.timedelta(days=i) for i in range((d1 - d0).days + 1)]
     ticks = [d for d in ticks if (d.weekday() == 0 if span <= 70 else d.day == 1)]
@@ -348,99 +351,172 @@ def frame(W, H, L, R, T, B, d0, d1, lo, hi, step, ylab):
     return body, px, py
 
 
-def chart_issues(rows):
-    """Issues counted by scripts as an area; on days with a survey the estimated total as a point with its range."""
-    W, H, L, R, T, B = 820, 330, 70, 40, 44, 34
-    sv = [r for r in rows if r['reader_issues'] != '']
-    top = max([r['issues'] for r in rows] + [r['issues'] + r['reader_high'] for r in sv]) * 1.05
-    step = nice_step(top); top = step * math.ceil(top / step)
-    d0, d1 = rows[0]['date'], max(rows[-1]['date'], rows[0]['date'] + datetime.timedelta(days=1))
-    body, px, py = frame(W, H, L, R, T, B, d0, d1, 0, top, step, 'issues')
-    head, _ = legend(L, 10, [('Counted by scripts', COUNTED)] + ([('Counted plus estimated reader issues, 95% range', ESTIMATED)] if sv else []), W - L - R)
-    line = ' '.join('%.1f,%.1f' % (px(r['date']), py(r['issues'])) for r in rows)
-    body += head
-    body.append("<polygon points='%.1f,%.1f %s %.1f,%.1f' fill='%s' fill-opacity='0.2'/>" % (px(d0), py(0), line, px(rows[-1]['date']), py(0), COUNTED))
-    body.append("<polyline points='%s' fill='none' stroke='%s' stroke-width='2' stroke-linejoin='round'/>" % (line, COUNTED))
-    for r in rows:
-        body.append("<circle cx='%.1f' cy='%.1f' r='7' fill='%s' fill-opacity='0'><title>%s: %s issues in %s functions</title></circle>"
-                    % (px(r['date']), py(r['issues']), COUNTED, r['date'], '{:,}'.format(r['issues']), '{:,}'.format(r['functions'])))
-    e = rows[-1]
-    body.append("<circle cx='%.1f' cy='%.1f' r='4' fill='%s'/>" % (px(e['date']), py(e['issues']), COUNTED))
-    body.append("<text x='%.1f' y='%.1f' fill='%s' text-anchor='end' font-weight='600'>%s counted</text>"
-                % (px(e['date']) - 10, max(py(r['issues']) for r in rows if px(e['date']) - px(r['date']) < 140) + 20, TEXT, '{:,}'.format(e['issues'])))
-    for r in sv:
-        x, lo, mid, hi = px(r['date']), *(py(r['issues'] + r[k]) for k in ('reader_low', 'reader_issues', 'reader_high'))
-        body.append("<path d='M%.1f %.1f V%.1f M%.1f %.1f h12 M%.1f %.1f h12' stroke='%s' stroke-width='2' fill='none'/>" % (x, lo, hi, x - 6, lo, x - 6, hi, ESTIMATED))
-        body.append("<path d='M%.1f %.1f l6 6 l-6 6 l-6 -6 Z' fill='%s'><title>%s: about %s, of which %s estimated (%s-%s)</title></path>" % (
-            (x, mid - 6, ESTIMATED, r['date']) + tuple('{:,}'.format(round(v, -3)) for v in (
-                r['issues'] + r['reader_issues'], r['reader_issues'], r['reader_low'], r['reader_high']))))
-        if r is sv[-1]:
-            body.append("<text x='%.1f' y='%.1f' fill='%s' text-anchor='end' font-weight='600'>about %s in all (estimate)</text>"
-                        % (x - 14, mid + 4, TEXT, '{:,}'.format(round(r['issues'] + r['reader_issues'], -3))))
-    return svg(W, H, body, 'Structural issues over time')
+def periods(rows):
+    """[(label, counter of added_new, added_existing, resolved)] per week; per month once there are more than 12 weeks."""
+    monday = lambda d: d - datetime.timedelta(days=d.weekday())
+    month = (monday(rows[-1]['date']) - monday(rows[0]['date'])).days > 12 * 7
+    per = {}
+    for r in rows[1:]:
+        c = per.setdefault(r['date'].replace(day=1) if month else monday(r['date']), collections.Counter())
+        for k, _, _ in CHANGES: c[k] += r[k]
+    return [(d.strftime('%b %Y') if month else 'week of ' + day(d), c) for d, c in sorted(per.items())]
+
+
+def day(d): return d.strftime('%b ') + str(d.day)
+
+
+def target(x0, x1, y, text, ty):
+    """The goal of a chart: a dashed line with its name at the right end."""
+    return ["<line x1='%d' x2='%d' y1='%.1f' y2='%.1f' stroke='%s' stroke-width='2' stroke-dasharray='6 4'/>" % (x0, x1, y, y, GOAL),
+            "<text x='%d' y='%.1f' fill='%s' font-weight='600'>%s</text>" % (x1 + 8, ty, TEXT, text)]
+
+
+def chart_matching(done, total):
+    """The whole executable as one bar: matching or not."""
+    W, X0, BW, Y = 820, 16, 788, 40
+    w = BW * done / total
+    label = lambda x, anchor, col, text: [
+        "<rect x='%d' y='12' width='12' height='12' rx='3' fill='%s'/>" % (x, col),
+        "<text x='%d' y='23' fill='%s' font-weight='600'>%s</text>" % (x + 18, TEXT, text)]
+    left, right = 'Matching %s' % pct(done, total), 'Not matching yet %s' % pct(total - done, total)
+    body = label(X0, 'start', DONE, left) + label(X0 + BW - 18 - int(7.4 * len(right)), 'start', REST, right)
+    body.append("<rect x='%d' y='%d' width='%.1f' height='34' rx='4' fill='%s'/>" % (X0, Y, w - 2, DONE))
+    body.append("<rect x='%.1f' y='%d' width='%.1f' height='34' rx='4' fill='%s'/>" % (X0 + w, Y, BW - w, REST))
+    return svg(W, Y + 46, body, 'Matching: %s of the executable' % pct(done, total))
+
+
+def chart_waterfall(rows):
+    """From the first count of structural issues to the present one: added and resolved per period, with the target of 0."""
+    W, H, L, R, T, B = 820, 340, 60, 100, 48, 34
+    per = periods(rows)
+    top = level = rows[0]['issues']
+    for _, c in per:
+        top = max(top, level + c['added_new'] + c['added_existing']); level += c['added_new'] + c['added_existing'] - c['resolved']
+    step = nice_step(top * 1.08); hi = step * math.ceil(top * 1.08 / step)
+    py = lambda v: T + (H - T - B) * (hi - v) / hi
+    col = (W - L - R) / (len(per) + 2)
+    body, _ = legend(L, 10, [('Counted in all', TOTAL)] + [(l, c) for _, l, c in CHANGES], W - L - 16)
+    for v in range(step, hi + 1, step):
+        body.append("<line x1='%d' x2='%d' y1='%.1f' y2='%.1f' stroke='%s' stroke-opacity='0.3'/>" % (L, W - R, py(v), py(v), GRID))
+        body.append("<text x='%d' y='%.1f' fill='%s' text-anchor='end' font-size='11'>%s</text>" % (L - 8, py(v) + 4, TEXT, thousands(v)))
+    body.append("<text x='%d' y='%.1f' fill='%s' text-anchor='end' font-size='11'>0</text>" % (L - 8, py(0) + 4, TEXT))
+
+    def bar(x, w, a, b, colour, tip):
+        y0, y1 = sorted((py(a), py(b)))
+        body.append("<rect x='%.1f' y='%.1f' width='%.1f' height='%.1f' fill='%s'><title>%s</title></rect>" % (x, y0, w, max(y1 - y0, 1), colour, tip))
+
+    def text(x, y, s, weight=600, size=12):
+        body.append("<text x='%.1f' y='%.1f' fill='%s' text-anchor='middle' font-size='%d' font-weight='%d'>%s</text>" % (x, y, TEXT, size, weight, s))
+    short = lambda v: '{:,}'.format(v) if v < 1000 else '%.1fK' % (v / 1000)
+    bw = min(56, col * 0.6)
+    for i, (r, name) in ((0, (rows[0], day(rows[0]['date']))), (len(per) + 1, (rows[-1], 'Now'))):
+        x = L + col * (i + 0.5)
+        bar(x - bw / 2, bw, 0, r['issues'], TOTAL, '%s: %s issues' % (r['date'], '{:,}'.format(r['issues'])))
+        text(x, py(r['issues']) - 7, '{:,}'.format(r['issues']), 700, 13); text(x, H - B + 20, name, 400, 11)
+    level, half = rows[0]['issues'], min(26, col * 0.3)
+    for i, (name, c) in enumerate(per):
+        x, up = L + col * (i + 1.5), level + c['added_new'] + c['added_existing']
+        bar(x - half - 1, half, level, level + c['added_new'], CHANGES[0][2], '%s: %s added with new functions' % (name, '{:,}'.format(c['added_new'])))
+        if c['added_existing']:
+            bar(x - half - 1, half, level + c['added_new'], up, CHANGES[1][2], '%s: %s added in existing functions' % (name, '{:,}'.format(c['added_existing'])))
+        text(x - half / 2 - 1, py(up) - 6, '+' + short(up - level), size=11)
+        if c['resolved']:
+            bar(x + 1, half, up, up - c['resolved'], CHANGES[2][2], '%s: %s resolved' % (name, '{:,}'.format(c['resolved'])))
+            text(x + half / 2 + 1, py(up - c['resolved']) + 14, '\u2212' + short(c['resolved']), size=11)
+        level = up - c['resolved']; text(x, H - B + 20, name, 400, 11)
+    body += target(L, W - R, py(0), 'Target: 0', py(0) + 4)
+    return svg(W, H, body, 'Structural issues: %s now, target 0' % '{:,}'.format(rows[-1]['issues']))
 
 
 def chart_names(rows):
-    """Names of the project's own code by category, stacked: chosen at the bottom, weak, generated on top."""
-    W, H, L, R, T, B = 820, 300, 70, 130, 44, 34
-    top = max(sum(r[k] for k, _, _ in NAMED) for r in rows) * 1.05
-    step = nice_step(top); top = step * math.ceil(top / step)
+    """Share of the names of the project's own code by category, stacked: chosen at the bottom, weak, generated on top."""
+    W, H, L, R, T, B = 820, 300, 60, 140, 58, 34
     d0, d1 = rows[0]['date'], rows[-1]['date']
-    body, px, py = frame(W, H, L, R, T, B, d0, d1, 0, top, step, 'names')
+    body, px, py = frame(W, H, L, R, T, B, d0, d1, 0, 100, 25, '', '%d%%')
     head, _ = legend(L, 10, [(l, c) for _, l, c in NAMED], W - L - R)
     body += head
+    whole = [sum(r[c] for c, _, _ in NAMED) or 1 for r in rows]
     low = [0] * len(rows)
     for k, label, col in NAMED:
-        high = [a + r[k] for a, r in zip(low, rows)]
+        high = [a + 100.0 * r[k] / n for a, r, n in zip(low, rows, whole)]
         up = ['%.1f,%.1f' % (px(r['date']), py(v)) for r, v in zip(rows, high)]
         down = ['%.1f,%.1f' % (px(r['date']), py(v) - (2 if v else 0)) for r, v in zip(rows, low)]      # a gap of 2 px between the areas
         body.append("<polygon points='%s' fill='%s' fill-opacity='0.75'/>" % (' '.join(up + down[::-1]), col))
-        share = 100.0 * rows[-1][k] / sum(rows[-1][c] for c, _, _ in NAMED)
-        body.append("<text x='%d' y='%.1f' fill='%s' font-weight='600'>%s %.0f%%</text>" % (W - R + 10, (py(low[-1]) + py(high[-1])) / 2 + 4, TEXT, label, share))
+        body.append("<text x='%d' y='%.1f' fill='%s' font-weight='600'>%s %.0f%%</text>" % (W - R + 8, (py(low[-1]) + py(high[-1])) / 2 + 4, TEXT, label, high[-1] - low[-1]))
         low = high
     for a, r in enumerate(rows):                               # hover: the whole height around each day
         x0 = (px(rows[a - 1]['date']) + px(r['date'])) / 2 if a else px(r['date'])
         x1 = (px(rows[a + 1]['date']) + px(r['date'])) / 2 if a + 1 < len(rows) else px(r['date'])
         body.append("<rect x='%.1f' y='%d' width='%.1f' height='%d' fill-opacity='0'><title>%s: %s</title></rect>" % (
             x0, T, x1 - x0, H - T - B, r['date'], ', '.join('%s %s' % ('{:,}'.format(r[k]), k) for k, _, _ in NAMED)))
-    return svg(W, H, body, 'Names over time: chosen, weak, generated')
+    body += target(L, W - R, py(100), 'Target: 100% chosen', py(100) + 4)
+    return svg(W, H, body, 'Names over time: chosen, weak, generated; target 100% chosen')
 
 
-def chart_changes(rows):
-    """Issues added (up) and resolved (down) per row of the table; per week once the table spans more than 70 days."""
-    W, H, L, R, T, B = 820, 270, 70, 40, 44, 34
-    week = (rows[-1]['date'] - rows[0]['date']).days > 70
-    per = {}
-    for r in rows[1:]:
-        d = r['date'] - datetime.timedelta(days=r['date'].weekday() if week else 0)
-        c = per.setdefault(d, collections.Counter())
-        for k, _, _ in CHANGES: c[k] += r[k]
-    up = max(c['added_new'] + c['added_existing'] for c in per.values()); down = max(c['resolved'] for c in per.values())
-    step = nice_step((up + down) or 1); hi = step * math.ceil(up * 1.1 / step); lo = -step * math.ceil(down * 1.1 / step)
-    d0, d1 = min(rows[0]['date'], *per), rows[-1]['date']
-    body, px, py = frame(W, H, L, R, T, B, d0, d1, lo, hi, step, 'per %s' % ('week' if week else 'day with commits'))
-    head, _ = legend(L, 10, [(l, c) for _, l, c in CHANGES], W - L - R)
-    body += head
-    bw = min(20, max(3, (W - L - R) / max((d1 - d0).days, 1) * (7 if week else 1) - 4))
-    most = max(per, key=lambda d: (per[d]['added_new'] + per[d]['added_existing'], d))
-    for d, c in sorted(per.items()):
-        base = 0
-        for k, l, col in CHANGES:
-            v = c[k]
-            if not v: continue
-            a, b = (0, -v) if k == 'resolved' else (base, base + v)
-            y0, y1 = sorted((py(a), py(b)))
-            if k == 'added_existing' and base and y1 - y0 > 4: y1 -= 2                  # a gap between the two parts of one bar
-            body.append("<rect x='%.1f' y='%.1f' width='%.1f' height='%.1f' fill='%s'><title>%s: %s %s</title></rect>"
-                        % (px(d) - bw / 2, y0, bw, max(y1 - y0, 0.5), col, d, '{:,}'.format(v), l.lower()))
-            if k != 'resolved': base += v
-        if c['resolved'] and c['resolved'] == down:
-            body.append("<text x='%.1f' y='%.1f' fill='%s' font-size='11' font-weight='600'>-%s</text>"
-                        % (px(d) + bw / 2 + 4, py(-down) - 2, TEXT, '{:,}'.format(down)))
-        if d == most:
-            body.append("<text x='%.1f' y='%.1f' fill='%s' text-anchor='middle' font-size='11' font-weight='600'>+%s</text>"
-                        % (px(d), py(base) - 6, TEXT, '{:,}'.format(base)))
-    return svg(W, H, body, 'Structural issues added and resolved')
+# ---- where the structural issues are ----------------------------------------
+
+GROUPS = [('Types declared again instead of shared', ('type-private-copy',)),
+          ('Leftovers of our tools: notes, generated names', ('note-tool-marker', 'name-generated')),
+          ('Placeholder members and virtual functions', ('pad-false-offset', 'virt-filler')),
+          ('Memory reached by offset or address', ('mem-offset-cast', 'mem-offset-index', 'mem-offset-macro', 'alloc-by-address', 'data-image-address', 'data-float-bits')),
+          ('Objects and virtual calls built by hand', ('obj-this-adjust', 'obj-vtable-store', 'obj-deleting-dtor', 'obj-static-guard', 'virt-by-offset', 'fn-fastcall-member')),
+          ('Code that only steers the compiler', ('steer-wrapper', 'hard-asm', 'hard-volatile', 'header-shape-macro', 'lib-open-private')),
+          ('Unused declarations', ('decl-unused',))]
+HEAT = [('none found', DONE, 1), ('up to 10', '#e8963a', 0.3), ('10 to 25', '#e8963a', 0.6), ('more than 25', '#e8963a', 1)]
+HEAT_LIMITS = (0, 10, 25)
+CELL = 4096
+
+
+def load_places():
+    """({rule: issues}, {address of a 4 KB cell: (bytes, issues)}) of work/struct_places.tsv; two empty ones without it."""
+    if not os.path.exists(PLACES): return {}, {}
+    rows = tsv(PLACES)
+    return ({r['key']: int(r['issues']) for r in rows if r['kind'] == 'rule'},
+            {int(r['key'], 16): (int(r['bytes']), float(r['issues'])) for r in rows if r['kind'] == 'cell'})
+
+
+def chart_kinds(rules):
+    """Issues per group of rules, largest first."""
+    known = {r for _, g in GROUPS for r in g}
+    data = [(l, sum(rules.get(r, 0) for r in g)) for l, g in GROUPS] + [('Other', sum(n for r, n in rules.items() if r not in known))]
+    data = sorted((x for x in data if x[1]), key=lambda x: -x[1])
+    W, X0, BW, y = 820, 330, 380, 12
+    total, top, body = sum(n for _, n in data), data[0][1], []
+    for label, n in data:
+        body.append("<text x='%d' y='%d' fill='%s' text-anchor='end'>%s</text>" % (X0 - 12, y + 14, TEXT, label))
+        body.append("<rect x='%d' y='%d' width='%.1f' height='18' rx='3' fill='%s'/>" % (X0, y, max(BW * n / top, 1), '#e8963a'))
+        body.append("<text x='%.1f' y='%d' fill='%s' font-weight='600'>%s</text>" % (X0 + BW * n / top + 8, y + 14, TEXT, '{:,} ({:.0f}%)'.format(n, 100 * n / total)))
+        y += 28
+    return svg(W, y + 4, body, 'Structural issues by kind')
+
+
+def chart_heat(cells, fns):
+    """One square per 4 KB of code in address order, coloured by the density of structural issues."""
+    W, X0, PER, P = 820, 84, 90, 8
+    used = {}                                                  # square -> square whose figures it shows: a long function covers several
+    for a, s in sorted((int(va, 16), s) for va, _, s, _, _ in fns if s > 0):
+        used[a // CELL * CELL] = a // CELL * CELL
+        for b in range(a // CELL * CELL + CELL, a + s, CELL): used.setdefault(b, a // CELL * CELL)
+    end = max(used) + CELL
+    body, x = ["<text x='16' y='23' fill='%s'>Issues per KB of code:</text>" % TEXT], 166
+    for label, col, op in HEAT + [('not counted', GRID, 0.2)]:
+        body.append("<rect x='%d' y='12' width='12' height='12' rx='2' fill='%s' fill-opacity='%s'/>" % (x, col, op))
+        body.append("<text x='%d' y='23' fill='%s'>%s</text>" % (x + 18, TEXT, label)); x += 36 + int(7.2 * len(label))
+    y, squares = 40, collections.defaultdict(list)
+    for _, name, lo, hi in MAP_PARTS:
+        lo, hi = lo // CELL * CELL, (hi or end) // CELL * CELL
+        y += 16; body.append("<text x='16' y='%d' fill='%s' font-weight='600'>%s</text>" % (y, TEXT, name)); y += 8
+        for i, a in enumerate(range(lo, hi, CELL)):
+            r, c = divmod(i, PER)
+            if not c and r % 2 == 0:
+                body.append("<text x='%d' y='%d' fill='%s' font-size='9' text-anchor='end'>0x%06X</text>" % (X0 - 8, y + r * P + 7, TEXT, a))
+            if a not in used: continue
+            size, n = cells.get(used[a], (0, 0))
+            col, op = (GRID, 0.2) if not size else HEAT[sum(n * 1024 / size > v for v in HEAT_LIMITS)][1:]
+            squares[col, op].append('M%d %dh7v7h-7z' % (X0 + c * P, y + r * P))
+        y += ((hi - lo) // CELL + PER - 1) // PER * P + 8
+    body += ["<path fill='%s' fill-opacity='%s' d='%s'/>" % (col, op, ''.join(d)) for (col, op), d in sorted(squares.items())]
+    return svg(W, y + 4, body, 'Structural issues by address')
 
 
 # ---- markdown sections ---------------------------------------------------
@@ -479,7 +555,7 @@ def sec_regions(reg, regn, img):
 
 def sec_map(img):
     return ('![Map of the binary](%s/progress_map.svg)\n\n'
-            'Every function of `.text` in address order, as wide as its code and coloured as in the tables above '
+            'Every function of `.text` in address order, as wide as its code and coloured by status '
             '(green integrated, blue near, purple draft, orange rough, grey not started or set aside).' % img)
 
 
@@ -544,29 +620,6 @@ def sec_classes(fns, cls, N=25):
 def about(v): return '{:,}'.format(round(v, -3))
 
 
-def sec_stages(reg, struct, names):
-    g = reg['game']; a = collections.Counter()
-    for c in reg.values(): a.update(c)
-    if struct:
-        e = struct[-1]
-        how = 'scripts find no issue in the own code of %s of functions (%s of bytes), and in %s when their types count too' % (
-            pct(e['ok1_functions'], e['functions']), pct(e['ok1_bytes'], e['bytes']), pct(e['ok2_functions'], e['functions']))
-    else:
-        how = 'not measured'
-    mean = 'not measured'
-    if names:
-        n = names['all'][-1]
-        mean = '%s of names are chosen rather than generated or weak; whether they are right is not measured' % share_chosen(n)
-    return ('"Decompiled" can mean three things; [docs/decompilation-levels.md](docs/decompilation-levels.md) (a draft) defines them.\n\n'
-            + table(['Stage', 'What it means', 'Progress', 'State'], [
-                ['**Matching**', 'the source compiles to the original bytes',
-                 '%s of game code, %s of the executable (bytes)' % (pct(integ(g), sum(g.values())), pct(integ(a), sum(a.values()))), 'being finished'],
-                ['**Structural**', 'it is built like a C++ program: shared types, real classes, no tricks for the compiler', how,
-                 'rules and tools exist; systematic repair is under way'],
-                ['**Semantic**', 'names and comments say what things mean', mean,
-                 'names are counted; giving the rest good names has not started systematically']], right_from=4))
-
-
 def share_chosen(r): return '%.0f%%' % (100.0 * r['chosen'] / ((r['generated'] + r['weak'] + r['chosen']) or 1))
 
 
@@ -582,8 +635,7 @@ def sec_names(names, original, img):
         rows = names['all']; e, first = rows[-1], rows[0]
         line = lambda label, r: [label] + [n(r[k]) for k in ('generated', 'weak', 'chosen')] + [share_chosen(r)]
         rest = {k: e[k] - sum(names[q][-1][k] for q, _ in KINDS) for k in ('generated', 'weak', 'chosen')}
-        o += ['![Names over time](%s/semantic_names.svg)' % img,
-              'A name is *generated* when a tool, an address or a counter made it (`FUN_00412345`, `iVar3`, `field_0x34`), *weak* when it says little '
+        o += ['A name is *generated* when a tool, an address or a counter made it (`FUN_00412345`, `iVar3`, `field_0x34`), *weak* when it says little '
               '(`p`, `tmp`), and *chosen* otherwise. **Chosen does not mean right.** On %s, %s of the names were chosen.' % (first['date'], share_chosen(first)),
               table(['Names in our own code', 'Generated', 'Weak', 'Chosen', 'Share chosen'],
                     [line(label, names[k][-1]) for k, label in KINDS] + [line('Other', rest), line('**All**', e)], right_from=1),
@@ -604,29 +656,51 @@ def sec_names(names, original, img):
     return '\n\n'.join(['### Names'] + o) if o else ''
 
 
-def sec_structure(struct, img):
-    """Structural issues over time, from work/struct_history.tsv; '' while there is no table."""
+def sec_overview(reg, struct, names, img):
+    """The three stages: one chart and one or two sentences each."""
+    a = collections.Counter()
+    for c in reg.values(): a.update(c)
+    o = ['**1. Matching: does our source compile to the original bytes?**', '![Share of the executable that matches](%s/overview_matching.svg)' % img,
+         '%s KB of %s KB of code. The target is all of it.' % (kb(integ(a)), kb(sum(a.values())))]
+    if struct:
+        o += ['**2. Structural: is it built the way a C++ programmer would build it?**', '![Structural issues: added, resolved and left](%s/overview_structure.svg)' % img,
+              'An issue is a place that breaks one of our [structural rules](docs/structural-rules.md), counted by scripts. Newly matched functions bring '
+              'issues with them; clean-up removes them.']
+    if names:
+        o += ['**3. Semantic: do the names say what things mean?**', '![Names by category over time](%s/overview_names.svg)' % img,
+              'A generated name comes from a tool (`FUN_00412345`), a weak one says little (`tmp`), a chosen one was picked for its meaning or is the original. '
+              'Whether a chosen name is right is not measured.']
+    return '\n\n'.join(o)
+
+
+def sec_structure(struct, rules, cells, img):
+    """What kind of structural issues are left and where, from the two tables of tools/struct_history.py; '' without them."""
     if not struct: return ''
     e, first = struct[-1], struct[0]
+    n = '{:,}'.format
     rate = lambda r: '{:,.0f}'.format(1000 * r['issues'] / r['functions'])
     new, old, gone = (sum(r[k] for r in struct[1:]) for k in ('added_new', 'added_existing', 'resolved'))
-    sv = [r for r in struct if r['reader_issues'] != ''][-1:]
-    o = ['### Structural issues', '![Structural issues over time](%s/structure_issues.svg)' % img,
-         'An issue is a place that breaks one of the [structural rules](docs/structural-rules.md).',
-         '- **Counted by scripts: {:,}** in {:,} functions (third-party code left out), {} per 1,000 functions; on {} it was {}. '
-         'The total grows because newly matched functions bring their issues with them.'.format(
-             e['issues'], e['functions'], rate(e), first['date'], rate(first))]
-    if sv:
-        s = sv[0]
-        o[-1] += ('\n- **Seen only by a reader: about %s** (95%% range %s to %s). This is an estimate from a random 10%% of the functions, read by a language '
-                  'model on %s and corrected by an audit. It overlaps a little with the scripts\' count.' % (
-                      about(s['reader_issues']), about(s['reader_low']), about(s['reader_high']), s['date']))
-    o[-1] += ('\n- **Nothing found is not proof:** such a function may still have problems. New rules raise the count without the code getting worse; '
-              'the script counts of all dates are then computed again.')
-    o += ['![Structural issues added and resolved](%s/structure_changes.svg)' % img,
-          'Since {}: {:,} issues came with new functions, {:,} appeared in existing ones and {:,} were resolved (net changes from one day with commits to the next, '
-          '`work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).'.format(first['date'], new, old, gone)]
-    return '\n\n'.join(o)
+    kind = lambda k: pct(e[k], e['functions'])
+    only = '{:.2f}%'.format(100.0 * (e['ok1_functions'] - e['ok2_functions']) / e['functions'])
+    o = ['### Structure']
+    if rules:
+        o += ['**What is left, by kind**', '![Structural issues by kind](%s/structure_kinds.svg)' % img]
+    if cells:
+        o += ['**Where it is**', '![Structural issues by address](%s/structure_map.svg)' % img,
+              'Each square is 4 KB of the executable, in address order. Grey: not integrated yet or third-party code.']
+    o += ['**How far functions are**',
+          table(['Functions', 'Share'], [['No issue found', kind('ok2_functions')], ['Issues only in the types and declarations they use', only],
+                                         ['Issues in their own code', '{:.2f}%'.format(100.0 * (e['functions'] - e['ok1_functions']) / e['functions'])]])]
+    text = ['- **Counted by scripts:** %s issues in %s functions, %s per 1,000 functions (%s on %s). Third-party code is left out.' % (
+                n(e['issues']), n(e['functions']), rate(e), rate(first), first['date']),
+            '- **Since %s:** %s came with new functions, %s appeared in existing ones, %s were resolved.' % (first['date'], n(new), n(old), n(gone))]
+    for s in [r for r in struct if r['reader_issues'] != ''][-1:]:
+        text.append('- **Seen only by a reader:** about %s (95%% range %s to %s), estimated on %s from a random 10%% of the functions read by a language model. '
+                    'This overlaps a little with the count of the scripts.' % (
+            about(s['reader_issues']), about(s['reader_low']), about(s['reader_high']), s['date']))
+    text.append('- **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; '
+                'the counts of all dates are then computed again.')
+    return '\n\n'.join(o + ['\n'.join(text), 'How it is measured: [docs/structural-review.md](docs/structural-review.md).'])
 
 
 # ---- main ----------------------------------------------------------------
@@ -643,23 +717,31 @@ def main():
     for fn, text in (('progress_regions.svg', chart_regions(reg)), ('progress_trend.svg', chart_trend(pts, total)),
                      ('progress_map.svg', chart_map(fns, cls))):
         with open(os.path.join(IMG, fn), 'w', encoding='utf-8', newline='\n') as f: f.write(text)
-    struct = []
+    whole = collections.Counter()
+    for c in reg.values(): whole.update(c)
+    with open(os.path.join(IMG, 'overview_matching.svg'), 'w', encoding='utf-8', newline='\n') as f: f.write(chart_matching(integ(whole), sum(whole.values())))
+    struct, rules, cells = [], {}, {}
     try:                                  # an extra: trouble here must not stop the rest
         struct = load_struct()
         if len(struct) > 1:
-            charts = (('structure_issues.svg', chart_issues(struct)), ('structure_changes.svg', chart_changes(struct)))
+            charts = [('overview_structure.svg', chart_waterfall(struct))]
+            rules, cells = load_places()
+            if rules and sum(rules.values()) != struct[-1]['issues']:
+                print('WARNING: work/struct_places.tsv is of another day than work/struct_history.tsv; run `python tools/struct_history.py update`')
+            if rules: charts.append(('structure_kinds.svg', chart_kinds(rules)))
+            if cells: charts.append(('structure_map.svg', chart_heat(cells, fns)))
             for fn, text in charts:
                 with open(os.path.join(IMG, fn), 'w', encoding='utf-8', newline='\n') as f: f.write(text)
         else:
             struct = []
     except (ValueError, KeyError, TypeError, OSError, IndexError) as e:
-        struct = []
+        struct, rules, cells = [], {}, {}
         print('WARNING: structural figures left out, work/struct_history.tsv is not usable: %s' % e)
     names = {}
     try:
         names = load_names()
         if names and len(names['all']) > 1:
-            with open(os.path.join(IMG, 'semantic_names.svg'), 'w', encoding='utf-8', newline='\n') as f: f.write(chart_names(names['all']))
+            with open(os.path.join(IMG, 'overview_names.svg'), 'w', encoding='utf-8', newline='\n') as f: f.write(chart_names(names['all']))
             sec_names(names, None, '')
         else:
             names = {}
@@ -672,9 +754,9 @@ def main():
     except (ValueError, KeyError, TypeError, OSError) as e:
         print('WARNING: figures about original names left out, work/name_evidence_history.tsv is not usable: %s' % e)
     img = os.path.relpath(IMG, os.path.dirname(out)).replace(os.sep, '/')
-    parts = {'summary': sec_summary(reg, regn), 'regions': sec_regions(reg, regn, img), 'trend': sec_trend(pts, total, img),
+    parts = {'overview': sec_overview(reg, struct, names, img), 'summary': sec_summary(reg, regn), 'regions': sec_regions(reg, regn, img), 'trend': sec_trend(pts, total, img),
              'todo': sec_todo(fns), 'sizes': sec_sizes(fns), 'classes': sec_classes(fns, cls), 'map': sec_map(img),
-             'stages': sec_stages(reg, struct, names), 'structure': sec_structure(struct, img), 'names': sec_names(names, original, img),
+             'structure': sec_structure(struct, rules, cells, img), 'names': sec_names(names, original, img),
              'updated': '<sub>Last updated %s (newest date in the progress data).</sub>' % pts[-1][0].isoformat()}
     with open(TPL, encoding='utf-8') as f: md = f.read()
     for k, v in parts.items(): md = md.replace('<!-- progress:%s -->' % k, v)

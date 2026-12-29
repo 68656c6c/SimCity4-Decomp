@@ -1,72 +1,59 @@
 # SimCity 4 decompilation
 
-This project rebuilds `SimCity 4.exe` (version 1.1.641) byte-identically from
-decompiled C and C++ source. Every function is rewritten by hand (or by an
-agent) until the original compiler, Visual C++ .NET 2003 with the game's
-flags, emits the exact bytes of the shipped executable. Then the function is
-integrated into the source tree, and the whole executable is rebuilt and
-compared after every integration. The repository holds the sources, the
-toolchain, and the progress data that the numbers below come from.
+This project reconstructs the source code of SimCity 4 as it could have been written by its original developers. Compiled with the
+original tools, that source must produce exactly the program that was sold, byte for byte. Matching bytes is only the first step: the
+goal is idiomatic, well-structured C++ with meaningful names, which people can read, understand and build on.
 
 ## Progress
 
-|  | Bytes | Share | Functions |
-| --- | ---: | ---: | ---: |
-| **Game code integrated** | 3,982.9 KB of 4,328.3 KB | **92.02%** | 19,309 of 19,561 |
-| Game code near or better | 4,240.1 KB | 97.96% | 19,486 |
-| Whole executable integrated | 5,865.0 KB of 6,449.9 KB | 90.93% | 34,844 of 35,648 |
+**1. Matching: does our source compile to the original bytes?**
 
-"Integrated" counts functions merged into the source tree plus 7.7 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
+![Share of the executable that matches](docs/img/overview_matching.svg)
 
-### Stages of decompilation
+5,865.0 KB of 6,449.9 KB of code. The target is all of it.
 
-"Decompiled" can mean three things; [docs/decompilation-levels.md](docs/decompilation-levels.md) (a draft) defines them.
+**2. Structural: is it built the way a C++ programmer would build it?**
 
-| Stage | What it means | Progress | State |
-| --- | --- | --- | --- |
-| **Matching** | the source compiles to the original bytes | 92.02% of game code, 90.93% of the executable (bytes) | being finished |
-| **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 78.90% of functions (82.46% of bytes), and in 20.86% when their types count too | rules and tools exist; systematic repair is under way |
-| **Semantic** | names and comments say what things mean | 51% of names are chosen rather than generated or weak; whether they are right is not measured | names are counted; giving the rest good names has not started systematically |
+![Structural issues: added, resolved and left](docs/img/overview_structure.svg)
 
-### By region and status
+An issue is a place that breaks one of our [structural rules](docs/structural-rules.md), counted by scripts. Newly matched functions bring issues with them; clean-up removes them.
 
-![Function bytes by region and status](docs/img/progress_regions.svg)
+**3. Semantic: do the names say what things mean?**
 
-| Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 92.02% | 97.96% | 4.2 | 257.2 | 76.9 | 11.1 | 0.1 | 0.0 |
-| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 90.83% | 98.26% | 1.4 | 111.1 | 19.9 | 3.9 | 0.0 | 2.3 |
-| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 83.64% | 91.21% | 2.0 | 47.4 | 13.2 | 27.2 | 14.6 | 0.0 |
+![Names by category over time](docs/img/overview_names.svg)
 
-### Map of the binary
+A generated name comes from a tool (`FUN_00412345`), a weak one says little (`tmp`), a chosen one was picked for its meaning or is the original. Whether a chosen name is right is not measured.
 
-![Map of the binary](docs/img/progress_map.svg)
+## More details
 
-Every function of `.text` in address order, as wide as its code and coloured as in the tables above (green integrated, blue near, purple draft, orange rough, grey not started or set aside).
+### Structure
 
-### Game code over time
+**What is left, by kind**
 
-![Integrated game code bytes over time](docs/img/progress_trend.svg)
+![Structural issues by kind](docs/img/structure_kinds.svg)
 
-Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 3,982.9 KB (92.02%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
+**Where it is**
 
-### Structural issues
+![Structural issues by address](docs/img/structure_map.svg)
 
-![Structural issues over time](docs/img/structure_issues.svg)
+Each square is 4 KB of the executable, in address order. Grey: not integrated yet or third-party code.
 
-An issue is a place that breaks one of the [structural rules](docs/structural-rules.md).
+**How far functions are**
 
-- **Counted by scripts: 85,148** in 26,117 functions (third-party code left out), 3,260 per 1,000 functions; on 2026-12-03 it was 2,920. The total grows because newly matched functions bring their issues with them.
-- **Seen only by a reader: about 39,000** (95% range 35,000 to 45,000). This is an estimate from a random 10% of the functions, read by a language model on 2026-12-28 and corrected by an audit. It overlaps a little with the scripts' count.
-- **Nothing found is not proof:** such a function may still have problems. New rules raise the count without the code getting worse; the script counts of all dates are then computed again.
+| Functions | Share |
+| --- | ---: |
+| No issue found | 20.86% |
+| Issues only in the types and declarations they use | 58.03% |
+| Issues in their own code | 21.10% |
 
-![Structural issues added and resolved](docs/img/structure_changes.svg)
+- **Counted by scripts:** 85,148 issues in 26,117 functions, 3,260 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 25,608 came with new functions, 9,150 appeared in existing ones, 10,841 were resolved.
+- **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
+- **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
-Since 2026-12-03: 25,608 issues came with new functions, 9,150 appeared in existing ones and 10,841 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
+How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 ### Names
-
-![Names over time](docs/img/semantic_names.svg)
 
 A name is *generated* when a tool, an address or a counter made it (`FUN_00412345`, `iVar3`, `field_0x34`), *weak* when it says little (`p`, `tmp`), and *chosen* otherwise. **Chosen does not mean right.** On 2026-12-03, 40% of the names were chosen.
 
@@ -97,7 +84,40 @@ A type or function that many files declare counts once. How it is counted: [docs
 
 For another 2,189 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
 
-### Where the work is
+### Matching
+
+|  | Bytes | Share | Functions |
+| --- | ---: | ---: | ---: |
+| **Game code integrated** | 3,982.9 KB of 4,328.3 KB | **92.02%** | 19,309 of 19,561 |
+| Game code near or better | 4,240.1 KB | 97.96% | 19,486 |
+| Whole executable integrated | 5,865.0 KB of 6,449.9 KB | 90.93% | 34,844 of 35,648 |
+
+"Integrated" counts functions merged into the source tree plus 7.7 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
+
+![Function bytes by region and status](docs/img/progress_regions.svg)
+
+| Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 92.02% | 97.96% | 4.2 | 257.2 | 76.9 | 11.1 | 0.1 | 0.0 |
+| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 90.83% | 98.26% | 1.4 | 111.1 | 19.9 | 3.9 | 0.0 | 2.3 |
+| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 83.64% | 91.21% | 2.0 | 47.4 | 13.2 | 27.2 | 14.6 | 0.0 |
+
+<details>
+<summary>Map of the binary, progress over time and what is left to match</summary>
+
+#### Map of the binary
+
+![Map of the binary](docs/img/progress_map.svg)
+
+Every function of `.text` in address order, as wide as its code and coloured by status (green integrated, blue near, purple draft, orange rough, grey not started or set aside).
+
+#### Game code over time
+
+![Integrated game code bytes over time](docs/img/progress_trend.svg)
+
+Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 3,982.9 KB (92.02%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
+
+#### Where the work is
 
 Game code that is not integrated yet, by status (349.5 KB in all):
 
@@ -109,7 +129,7 @@ Game code that is not integrated yet, by status (349.5 KB in all):
 | Rough | first pass, structure only | 20 | 3 | 11.1 | 3.18% |
 | Not started | no attempt yet | 5 | 0 | 0.1 | 0.03% |
 
-### By function size (game code)
+#### By function size (game code)
 
 Cells are functions / KB.
 
@@ -121,7 +141,7 @@ Cells are functions / KB.
 | 1-4 KB | 713 | 1,216.8 | 83.37% | 625 / 1,012.5 | 1 / 1.9 | 65 / 143.6 | 19 / 51.1 | 3 / 7.6 |  |
 | > 4 KB | 43 | 241.9 | 62.81% | 29 / 151.9 |  | 11 / 73.6 | 3 / 16.4 |  |  |
 
-### Top classes by remaining bytes
+#### Top classes by remaining bytes
 
 Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real class names in the Windows symbols; they cover 52.09% of all function bytes, so this is a partial view.
 
@@ -153,6 +173,8 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cGZWin` | 165 | 18.0 | 70.74% | 5.3 | 5.3 | 0.0 | 0.0 |
 | `cSC4SignpostOccupant` | 12 | 7.2 | 27.51% | 5.2 | 5.2 | 0.0 | 0.0 |
 
+</details>
+
 <sub>Last updated 2026-12-29 (newest date in the progress data).</sub>
 
 ## Building
@@ -175,5 +197,4 @@ explains how work is shared (no claiming, separate submission files, one
 integrator). On Windows use `sc4.cmd`.
 
 <sub>The progress section is generated by `tools/mkreadme.py` from
-`work/fndb.tsv`, `work/burn/daily.tsv` and `work/struct_history.tsv` (`./sc4 readme`). Edit
-`docs/README.tpl.md`, not `README.md`.</sub>
+the data in `work/` (`./sc4 readme`). Edit `docs/README.tpl.md`, not `README.md`.</sub>

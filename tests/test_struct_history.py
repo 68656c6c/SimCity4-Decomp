@@ -66,9 +66,20 @@ class History(unittest.TestCase):
         for a, b in zip(rows, rows[1:]):
             self.assertEqual(int(b['issues']), int(a['issues']) + int(b['added_new']) + int(b['added_existing']) - int(b['resolved']))
         rows = mkreadme.load_struct()
-        for chart in (mkreadme.chart_issues, mkreadme.chart_changes):
-            self.assertTrue(chart(rows).startswith('<svg'))
-            self.assertTrue(chart(rows[:2]).startswith('<svg'))
+        self.assertIn('Target: 0', mkreadme.chart_waterfall(rows))
+        self.assertTrue(mkreadme.chart_waterfall(rows[:2]).startswith('<svg'))
+
+    def test_waterfall_ends_at_the_count_of_now(self):
+        rows = mkreadme.load_struct()
+        level = rows[0]['issues'] + sum(c['added_new'] + c['added_existing'] - c['resolved'] for _, c in mkreadme.periods(rows))
+        self.assertEqual(level, rows[-1]['issues'])
+
+    def test_places_add_up_to_the_history(self):
+        rules, cells = mkreadme.load_places()
+        self.assertEqual(sum(rules.values()), mkreadme.load_struct()[-1]['issues'])
+        self.assertLessEqual(sum(n for _, n in cells.values()), sum(rules.values()) + 0.05 * len(cells))
+        self.assertTrue(set(rules) <= {r for _, g in mkreadme.GROUPS for r in g}, 'a rule without a group in mkreadme.GROUPS')
+        self.assertIn('Types declared again', mkreadme.chart_kinds(rules))
 
 
 if __name__ == '__main__':

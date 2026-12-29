@@ -1,0 +1,24 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='820' height='212' viewBox='0 0 820 212' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' role='img' aria-label='Structural issues by kind'>
+<title>Structural issues by kind</title>
+<text x='318' y='26' fill='#8b949e' text-anchor='end'>Types declared again instead of shared</text>
+<rect x='330' y='12' width='380.0' height='18' rx='3' fill='#e8963a'/>
+<text x='718.0' y='26' fill='#8b949e' font-weight='600'>51,889 (61%)</text>
+<text x='318' y='54' fill='#8b949e' text-anchor='end'>Leftovers of our tools: notes, generated names</text>
+<rect x='330' y='40' width='85.3' height='18' rx='3' fill='#e8963a'/>
+<text x='423.3' y='54' fill='#8b949e' font-weight='600'>11,643 (14%)</text>
+<text x='318' y='82' fill='#8b949e' text-anchor='end'>Placeholder members and virtual functions</text>
+<rect x='330' y='68' width='68.6' height='18' rx='3' fill='#e8963a'/>
+<text x='406.6' y='82' fill='#8b949e' font-weight='600'>9,370 (11%)</text>
+<text x='318' y='110' fill='#8b949e' text-anchor='end'>Memory reached by offset or address</text>
+<rect x='330' y='96' width='40.8' height='18' rx='3' fill='#e8963a'/>
+<text x='378.8' y='110' fill='#8b949e' font-weight='600'>5,573 (7%)</text>
+<text x='318' y='138' fill='#8b949e' text-anchor='end'>Objects and virtual calls built by hand</text>
+<rect x='330' y='124' width='28.1' height='18' rx='3' fill='#e8963a'/>
+<text x='366.1' y='138' fill='#8b949e' font-weight='600'>3,839 (5%)</text>
+<text x='318' y='166' fill='#8b949e' text-anchor='end'>Code that only steers the compiler</text>
+<rect x='330' y='152' width='17.2' height='18' rx='3' fill='#e8963a'/>
+<text x='355.2' y='166' fill='#8b949e' font-weight='600'>2,343 (3%)</text>
+<text x='318' y='194' fill='#8b949e' text-anchor='end'>Unused declarations</text>
+<rect x='330' y='180' width='3.6' height='18' rx='3' fill='#e8963a'/>
+<text x='341.6' y='194' fill='#8b949e' font-weight='600'>491 (1%)</text>
+</svg>

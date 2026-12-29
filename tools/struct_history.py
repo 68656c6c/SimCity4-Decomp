@@ -19,6 +19,9 @@ An issue is the same one while its function (by address), rule and quote are the
 the variables in the quote are renamed. A row holds the net change since the row before: what came and went on one day is not seen. `rules` identifies the counting rules and the
 scanner: rows with different values cannot be compared, so `update` refuses to add to a table made with other rules
 until `rebuild` has run. `ids` is a hash of the issues, to check that a row can be reproduced.
+`update` and `rebuild` also write work/struct_places.tsv, the issues of today by rule and by address: a row `rule` per rule, and a row
+`cell` per 4 KB of the executable with the bytes of the functions there and their issues. The issues of a file are spread over its functions
+by size.
 A commit with `+` means: the tree that was committed next after this commit, together with the row.
 """
 import argparse
@@ -45,6 +48,8 @@ from structnotes import cxx, detectors, index, rules as rulefiles, status       
 ROOT = os.path.dirname(HERE)
 STORE = os.path.join(ROOT, 'structural')
 TABLE = os.path.join(ROOT, 'work', 'struct_history.tsv')
+PLACES = os.path.join(ROOT, 'work', 'struct_places.tsv')
+CELL = 4096
 CACHE = os.path.join(ROOT, '.local', 'structural', 'history')
 SOURCE = ['reconstruction/src', 'reconstruction/include', 'reconstruction/decompiled.txt']
 COLS = ['date', 'commit', 'rules', 'functions', 'bytes', 'issues', 'candidates', 'added_new', 'added_existing', 'resolved',
@@ -116,6 +121,43 @@ def snapshot(root, rules, db=None):
         return d, issues, fns
     finally:
         ix.db.close()
+
+
+def places():
+    """Write PLACES for the source as it is now."""
+    rules = rulefiles.load(STORE)
+    ix = index.Index(ROOT)
+    try:
+        ix.refresh()
+        st = status.Status(ix, STORE, rules, config())
+        count, per, own, files = counting(rules), collections.Counter(), collections.Counter(), collections.defaultdict(list)
+        shared = collections.Counter()
+        for s in st.subjects.values():
+            if s.kind == 'fn' and not s.third:
+                files[s.path].append(s)
+        for sid, hits in st.hits.items():
+            s = st.subjects[sid]
+            for rule, _, _, fid in hits:
+                if not s.third and rule in count and not st.script_state(fid):
+                    per[rule] += 1
+                    if s.kind == 'fn':
+                        own[sid] += 1
+                    else:
+                        shared[s.path] += 1
+        cells = collections.defaultdict(lambda: [0, 0.0])
+        for path, fns in files.items():
+            total = sum(s.size for s in fns) or 1
+            for s in fns:
+                c = cells[int(s.id[3:11], 16) // CELL * CELL]
+                c[0] += s.size
+                c[1] += own[s.id] + shared[path] * s.size / total
+    finally:
+        ix.db.close()
+    rows = [('kind', 'key', 'bytes', 'issues')] + [('rule', r, '', str(n)) for r, n in sorted(per.items())]
+    rows += [('cell', '%08X' % a, str(b), '%.1f' % n) for a, (b, n) in sorted(cells.items())]
+    with open(PLACES + '.new', 'w', encoding='utf-8', newline='\n') as f:
+        f.write(''.join('\t'.join(r) + '\n' for r in rows))
+    os.replace(PLACES + '.new', PLACES)
 
 
 def config():
@@ -315,7 +357,9 @@ def main(argv=None):
         if a.cmd == 'show':
             print('\n'.join('\t'.join(r[c] for c in COLS) for r in [dict(zip(COLS, COLS))] + read()))
         else:
-            print('structure history: %s' % ('written' if (update() if a.cmd == 'update' else rebuild(a.jobs, a.tmp)) else 'up to date'))
+            new = update() if a.cmd == 'update' else rebuild(a.jobs, a.tmp)
+            places()
+            print('structure history: %s' % ('written' if new else 'up to date'))
     except Refused as e:
         print('structure history not changed: %s' % e, file=sys.stderr)
         return 1

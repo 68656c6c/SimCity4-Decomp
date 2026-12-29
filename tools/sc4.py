@@ -2100,7 +2100,7 @@ def cmd_readme(a):
     (work/burn/daily.tsv, the trend chart's source: integrated bytes by the day each
     source file last changed) the structural issues of today (work/struct_history.tsv) and the names of today (work/names_history.tsv,
     work/name_evidence_history.tsv), then
-    regenerate README.md plus docs/img/progress_*.svg, structure_*.svg and semantic_names.svg."""
+    regenerate README.md plus the charts in docs/img."""
     q = subprocess.run([PY, os.path.join(WORK, 'burn', 'mk.py')], cwd=ROOT, capture_output=True, text=True)
     if q.returncode != 0:
         print('burndown data not refreshed (work/burn/mk.py failed): ' + (q.stdout + q.stderr).strip()[-300:])
