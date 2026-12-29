@@ -1,0 +1,4 @@
+# COMDATs of src/game/SC4TrainJunctionView/SUB12292043_005637E0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@41400000 .rdata$00A9D8F4
+L __real@41400000
+R __real@3f000000

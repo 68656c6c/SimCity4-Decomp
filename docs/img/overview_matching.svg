@@ -1,9 +1,9 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='820' height='86' viewBox='0 0 820 86' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' role='img' aria-label='Matching: 91.47% of the executable'>
-<title>Matching: 91.47% of the executable</title>
+<svg xmlns='http://www.w3.org/2000/svg' width='820' height='86' viewBox='0 0 820 86' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' role='img' aria-label='Matching: 91.53% of the executable'>
+<title>Matching: 91.53% of the executable</title>
 <rect x='16' y='12' width='12' height='12' rx='3' fill='#2f9e44'/>
-<text x='34' y='23' fill='#8b949e' font-weight='600'>Matching 91.47%</text>
+<text x='34' y='23' fill='#8b949e' font-weight='600'>Matching 91.53%</text>
 <rect x='624' y='12' width='12' height='12' rx='3' fill='#8a8f98'/>
-<text x='642' y='23' fill='#8b949e' font-weight='600'>Not matching yet 8.53%</text>
-<rect x='16' y='40' width='718.7' height='34' rx='4' fill='#2f9e44'/>
-<rect x='736.7' y='40' width='67.3' height='34' rx='4' fill='#8a8f98'/>
+<text x='642' y='23' fill='#8b949e' font-weight='600'>Not matching yet 8.47%</text>
+<rect x='16' y='40' width='719.2' height='34' rx='4' fill='#2f9e44'/>
+<rect x='737.2' y='40' width='66.8' height='34' rx='4' fill='#8a8f98'/>
 </svg>

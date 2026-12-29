@@ -5432,3 +5432,10 @@
 00000000 D ?gVisibleRowStart_0075B460@@3PAHA
 00000000 D ?gTextureSpansOfRow_0075B460@@3PAV?$list@UcTextureSpans_0075B460@@V?$allocator@UcTextureSpans_0075B460@@@_STL@@@_STL@@A
 00000000 D ??8KeyTGI_00971178@@QBE_NABU0@@Z
+00000000 D ??_GcRZFastCompression3@@UAEPAXI@Z
+00000000 D ?GetCompressionVersionString@cRZFastCompression3@@UAEXAAVcIGZString@@@Z
+00000000 D ?GetLengthOfDecompressedData@cRZFastCompression3@@UAEIPBE@Z
+00000000 D ?GetLengthOfCompressedData@cRZFastCompression3@@UAEIPBE@Z
+00000000 D ?DecompressData@cRZFastCompression3@@UAE_NPBEIPAXAAI@Z
+00000000 D ?CompressData@cRZFastCompression3@@UAE_NPBXIPAEAAI@Z
+00000000 D ?QueryInterface@cRZFastCompression3@@UAE_NIPAPAX@Z

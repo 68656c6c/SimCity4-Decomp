@@ -959,6 +959,7 @@
 "/alternatename:??0cItemF2@@QAE@H@Z=??0cF99Strm@@QAE@H@Z"
 "/alternatename:??0cKeyMessage_005C62B0@@QAE@XZ=??0cKeyMessage@@QAE@XZ"
 "/alternatename:??0cKeyStr@@QAE@ABVcIGZString@@@Z=??0cRZString@@QAE@ABVcIGZString@@@Z"
+"/alternatename:??0cKeyboardLayoutsPtr_009969DD@@QAE@XZ=?Ctor@G17P@@QAEPAU1@XZ"
 "/alternatename:??0cKeyedCopyAD5@@QAE@PBUTriple3D5@@@Z=??0cPropMapKeyed3A@@QAE@PBUTriple@@@Z"
 "/alternatename:??0cKeyedCopyD5@@QAE@PBUTriple3D5@@@Z=??0cPropMapKeyed3B@@QAE@PBUTriple@@@Z"
 "/alternatename:??0cLB3@@QAE@ABUcAlloc48@@@Z=??0?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@1@@Z"
@@ -1163,4 +1164,3 @@
 "/alternatename:??0cRZIniFile_004A5BE0@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
 "/alternatename:??0cRZIniFile_004A6CD0@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
 "/alternatename:??0cRZIniFile_0067FE80_0067FE80@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
-"/alternatename:??0cRZIniFile_00680320@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"

@@ -2,17 +2,9 @@
 // cGZFont::MakeSubstitutedString (Mac name): Thai shaping. SARA AM (U+0E33) is first split into
 // NIKHAHIT + SARA AA (the index map in +0xd8 tracks the source positions), then tone and vowel
 // marks are remapped by character-class context.
+#include <algorithm>
 #include <vector>
 typedef unsigned short uint16_t; typedef unsigned int uint32_t;
-namespace std {
-template <> void vector<uint16_t>::reserve(size_t n);
-template <> void vector<uint16_t>::resize(size_t n);
-template <> uint16_t *vector<uint16_t>::insert(uint16_t *pos, const uint16_t &value);
-template <> void vector<uint16_t>::push_back(const uint16_t &value);
-template <> uint32_t *vector<uint32_t>::insert(uint32_t *pos, const uint32_t &value);
-template <> void vector<uint32_t>::push_back(const uint32_t &value);
-}
-const uint16_t *FindChar_00899665(const uint16_t *first, const uint16_t *last, const int &value);   // 0x00897599
 int RZThaiCharClass(uint32_t c);   // 0x0091169F
 class cGZFont_00899665
 {
@@ -34,7 +26,7 @@ void cGZFont_00899665::MakeSubstitutedString(const uint16_t *text, uint32_t coun
 	do
 	{
 		const uint16_t *end = text + count;
-		if (FindChar_00899665(text, end, 0xe33) == end)
+		if (std::find(text, end, 0xe33) == end)
 		{
 			// No SARA AM left: pick the glyph variants of the marks, then stop.
 			uint16_t next = text[0];
@@ -120,5 +112,3 @@ void cGZFont_00899665::MakeSubstitutedString(const uint16_t *text, uint32_t coun
 	while (count != 0);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 00899665

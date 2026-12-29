@@ -1201,7 +1201,7 @@
 "/alternatename:_gimex_seek_90CDB3_00A09BE0@12=?Gimex_Seek@@YGHPAVcIGimexStream@@IH@Z"
 "/alternatename:_ioctlsocket_008205E0@12=?SKT_ioctlsocket_00823F48_00823EF4@@YGHIJPAK@Z"
 "/alternatename:_isspace_009EF696=_isspace"
-"/alternatename:_jpeg_mem_init=_sub_00A45F80"
+"/alternatename:_jpeg_mem_init=?jpeg_mem_init_00A45F80@@YAJPAUjpeg_common_struct_00A45F80@@@Z"
 "/alternatename:_lib_90CD3D@4=?Gimex_Alloc@@YGPAXI@Z"
 "/alternatename:_lib_90CD3D_00A1DA10@4=?Gimex_Alloc@@YGPAXI@Z"
 "/alternatename:_lib_90CD3D_00A26B00@4=?Gimex_Alloc@@YGPAXI@Z"

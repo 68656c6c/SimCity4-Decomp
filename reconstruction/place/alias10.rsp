@@ -1,3 +1,6 @@
+"/alternatename:?Alloc@Pool_005FE580@@QAEPAUNode_005FE580@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
+"/alternatename:?Alloc@Pool_005FE610@@QAEPAUNode_005FE610@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
+"/alternatename:?Alloc@Pool_005FE6B0@@QAEPAUNode_005FE6B0@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?Alloc@Pool_005FE750@@QAEPAUNode_005FE750@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?Alloc@Pool_005FE7F0@@QAEPAUNode_005FE7F0@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?Alloc@Pool_006157B0@@QAEPAXI@Z=?Allocate@Alloc_FC0@@QAEPAII@Z"
@@ -808,6 +811,3 @@
 "/alternatename:?AvailW_009BFB9C@cGZWinTextEdit_009BFB9C@@QAEIXZ=?AvailW@cGZWinTextEdit_009BCBC5@@QAEIXZ"
 "/alternatename:?Avg@RS938a@@QAEXHHPAUIGridA@@HH@Z=?FUN_006f70e0_006F70E0@@YGXPAUcWeightGrids_006F70E0_006F70E0@@PAUcCountGrids_006F70E0_006F70E0@@PAUcOutputGrid_006F70E0_006F70E0@@PAM3@Z"
 "/alternatename:?Avg@RS938b@@QAEXHHPAUIGridB@@HH@Z=?FUN_006f70e0_006F70E0@@YGXPAUcWeightGrids_006F70E0_006F70E0@@PAUcCountGrids_006F70E0_006F70E0@@PAUcOutputGrid_006F70E0_006F70E0@@PAM3@Z"
-"/alternatename:?B0eb@Obj@@QAEXXZ=?calc_display_caption@cGZWinGenTitleBar_0099B0EB@@QAE_NXZ"
-"/alternatename:?B0eb@WinN@@QAEXXZ=?calc_display_caption@cGZWinGenTitleBar_0099B0EB@@QAE_NXZ"
-"/alternatename:?B1@G90D_0079BAF0@@QAE_NXZ=?IsInitialized@cGZWin@@QAE_NXZ"

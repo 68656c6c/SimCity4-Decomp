@@ -825,6 +825,7 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 		bool dialogShown = false;
 		cRZAutoRefCount<cQueryOccupantFilter> filter(new cQueryOccupantFilter);
 		cS3DVector3 position;
+		cSC4Cell last;
 		if (PickOccupant(x, y, &occupant, filter))
 		{
 			cRZAutoRefCount<cISC4Lot> lot(DAT_00b43d08->GetOccupantLot(occupant));
@@ -856,6 +857,7 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 		}
 		if (occupant)
 		{
+			cS3DVector3 center;
 			uint32_t type = occupant->GetType();
 			ShowOccupantSelected(occupant);
 			cRZAutoRefCount<cISC4NetworkOccupant> piece;
@@ -883,7 +885,6 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 				}
 				else
 				{
-					cS3DVector3 center;
 					occupant->GetPosition(center);
 					int cellX, cellZ;
 					DAT_00b43cec->PositionToCell(center.x, center.z, cellX, cellZ);
@@ -986,7 +987,8 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 			if (dumpCell)
 				DumpCellInfo(cellX, cellZ);
 			cSC4Cell first = { cellX, cellZ };
-			cSC4Cell last = { cellX, cellZ };
+			last.x = cellX;
+			last.z = cellZ;
 			cRZString lotName("no lot template");
 			cISC4Lot *lot = DAT_00b43d08->GetLot(cellX, cellZ, false);
 			if (lot)
@@ -1059,6 +1061,5 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 		building->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 004D4140
 // needs-merge-with: src/game/cSC4ViewInputControlQuery/GM1239_004C4C90_M.cpp src/game/cSC4ViewInputControlQuery/SUB12220154_004CD820_MU.cpp src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp
+

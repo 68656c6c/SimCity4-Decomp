@@ -1447,6 +1447,7 @@
 /INCLUDE:??_GcRZDirectoryEntry@@QAEPAXI@Z
 /INCLUDE:??_GcRZDiskRadioStation@@UAEPAXI@Z
 /INCLUDE:??_GcRZExceptionNotification@@UAEPAXI@Z
+/INCLUDE:??_GcRZFastCompression3@@UAEPAXI@Z
 /INCLUDE:??_GcRZIStream@@UAEPAXI@Z
 /INCLUDE:??_GcRZIniFile@@UAEPAXI@Z
 /INCLUDE:??_GcRZLanguageManager@@UAEPAXI@Z
@@ -1958,4 +1959,3 @@
 /INCLUDE:?GetSize@cGZMemRecord79@@W3AEIXZ
 /INCLUDE:?GetSize@f104FileRd@@W3AEIXZ
 /INCLUDE:?GetSize@f104FileRd@@W7AEIXZ
-/INCLUDE:?GetTable@cSC4LuaHost@@WDI@AEXH@Z

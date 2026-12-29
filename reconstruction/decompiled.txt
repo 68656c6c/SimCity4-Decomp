@@ -16469,7 +16469,6 @@
 00A6EF30 A text  # __ehhandler$?F@G118_S_004E8440@@QAEXXZ  src/game/_unsorted/GM118_004E8440_M.cpp
 00B02230 50 rdata  # .xdata$x  src/game/_unsorted/GM118_004E8440_M.cpp
 00544820 3C text  # ?Init@cSC4PedestrianManager@@QAE_NXZ  src/game/cSC4PedestrianManager/GM118_00544820_M.cpp
-005698E0 58 text  # ?F@G118C_005698E0@@QAE_NXZ  src/game/cSC4Watercraft/GM118_005698E0_M.cpp
 00596750 79 text  # ?Parse@G118Cmd_00596750@@QAEXPAUG118Args_00596750@@PAUG118Ctx_00596750@@@Z  src/game/anonymous_namespace/GM118_00596750_M.cpp
 005C3EE0 50 text  # ?F@G118_S_005C3EE0@@QAEXXZ  src/game/_unsorted/GM118_005C3EE0_M.cpp
 00A6EFB0 A text  # __ehhandler$?F@G118_S_005C3EE0@@QAEXXZ  src/game/_unsorted/GM118_005C3EE0_M.cpp
@@ -22222,7 +22221,6 @@
 004E3D20 61 text  # ?FUN_004e3d20@@YIEHHHH@Z  src/game/_unsorted/PRM_004E3D20_M.cpp
 004F7D90 8A text  # ?F@G180_A_004F7D90@@QAE_NHMMM@Z  src/game/cSC4AudioSoundManager/PRM_004F7D90_M.cpp
 0051FD30 84 text  # ?Op@G156K_0051FD30@@QAEPAU1@PBU1@@Z  src/game/_unsorted/PRM_0051FD30_M.cpp
-005681B0 76 text  # ?OutOfBounds@G145_005681B0@@QAE_NXZ  src/game/cSC4Watercraft/PRM_005681B0_M.cpp
 00580070 1B0 text  # ?Init@Volc@@QAEDXZ  src/game/cSC4DisasterInstanceVolcano/PRM_00580070_M.cpp
 005B0B50 3ED text  # ?Read@D6@@QAEXPAUSt6@@@Z  src/game/_unsorted/PRM_005B0B50_M.cpp
 005DDA90 321 text  # ?FUN_005dda90@@YADHHHHH@Z  src/game/_unsorted/PRM_005DDA90_M.cpp
@@ -27923,7 +27921,6 @@
 00B0A154 4 data  # __real@40000000  src/game/cSC4Watercraft/GM1705_00567ED0_MU.cpp
 007C3230 6E text  # ?Chg@G142_007C3230_007C3230@@QAEXXZ  src/game/cSC43DRender/GM1707_007C3230_MU.cpp
 00ABAA28 4 rdata  # __real@4b400000  src/game/cSC43DRender/GM1707_007C3230_MU.cpp
-005D7420 AD text  # ?FUN_005d7420_005D7420@@YADPAM0000@Z  src/game/SC4GeometryUtilities/GM1707_005D7420_MU.cpp
 005E1520 F4 text  # ?FUN_005e1520_005E1520@@YGXPAMHPAH1@Z  src/game/cSC4LotRetainingWallModel/GM1707_005E1520_MU.cpp
 00AA2E64 4 rdata  # __real@3d800000  src/game/cSC4LotRetainingWallModel/GM1707_005E1520_MU.cpp
 00AA2E68 4 rdata  # __real@4b400000  src/game/cSC4LotRetainingWallModel/GM1707_005E1520_MU.cpp
@@ -41338,3 +41335,19 @@
 00873580 210 text  # ?MssRateRead_00873580@@YAHPAUMssRateReader_00873580@@HPAM1H@Z  src/vc6pp/_unsorted/SUB12292020_00873580_MU.cpp
 0086C390 30 text  # ?SndContains_0086C390@@YAIHH@Z  src/vc6pp/_unsorted/SUB12281540_0086C390_MU.cpp
 0086C3C0 310 text  # ?SNDVOICEI_alloc_0086C3C0@@YAHHHPAHHH@Z  src/vc6pp/_unsorted/SUB12281540_0086C390_MU.cpp
+009969DD 31E text  # ?FilterMessage@cGZWinIMEServer_009969DD@@UAEJPAXIIJPA_N@Z  src/o1/cGZIME/SUB12292043_009969DD_MU.cpp
+005637E0 189 text  # ?MakeArrow@SC4TrainJunctionView_005637E0@@QAEXPAUtPathVertex_005637E0@@ABUcS3DVector3_005637E0@@EEHHK@Z  src/game/SC4TrainJunctionView/SUB12292043_005637E0_MU.cpp
+00A9D8F4 4 rdata  # __real@41400000  src/game/SC4TrainJunctionView/SUB12292043_005637E0_MU.cpp
+008EA740 BA text  # ?FmtLookup_008EA950@@YAXHIPAP6AXPADHHHHHIHIIHII_N@ZPAP6AX0HHHHHIHIIHII1I@Z233PAHPAI@Z  src/game/cSurf/SUB12292043_008EA950_MU.cpp
+008EA800 14B text  # ?TexConvertRect_008EA950@@YAXPAXHHHHHHHHH@Z  src/game/cSurf/SUB12292043_008EA950_MU.cpp
+008EA950 49E text  # ?StretchBlit@cSurf_008EA950@@QAEXHHHHHHHIH_NPBXI00@Z  src/game/cSurf/SUB12292043_008EA950_MU.cpp
+00A6D8A9 49 text  # ?Clear@BucketTable@@QAEXXZ  src/o1/_unsorted/SUB12292043_00A6D8A9_MU.cpp
+00A6D936 7 text  # ??1cRZFastCompression3@@UAE@XZ  src/o1/cRZFastCompression3/SUB12292043_00A6DFCE_MU.cpp
+00A6DFCE 1D text  # ??_GcRZFastCompression3@@UAEPAXI@Z  src/o1/cRZFastCompression3/SUB12292043_00A6DFCE_MU.cpp
+00A1D130 10 text  # ?init_source_00A1D130@@YAXPAUjpeg_decompress_struct_00A1D130@@@Z  src/icl/_unsorted/SUB12292043_00A1D130_MU.cpp
+00A45F80 10 text  # ?jpeg_mem_init_00A45F80@@YAJPAUjpeg_common_struct_00A45F80@@@Z  src/icl/_unsorted/SUB12292043_00A45F80_MU.cpp
+005D7420 AD text  # ?FUN_005d7420_005D7420@@YADPAM0000@Z  src/game/SC4GeometryUtilities/GM1707_005D7420_MU.cpp
+005D7800 1C9 text  # ?ClipPolygonToEdge2D_005D7800@@YAXPBUtPoint2D_005D7800@@00HPAU1@HPAH@Z  src/game/SC4GeometryUtilities/GM1707_005D7420_MU.cpp
+005681B0 76 text  # ?OutOfBounds@cSC4Watercraft_0056C090@@QAE_NXZ  src/game/cSC4Watercraft/GM118_005698E0_M.cpp
+005698E0 58 text  # ?Engine_MovementPossible@cSC4Watercraft_0056C090@@QAE_NXZ  src/game/cSC4Watercraft/GM118_005698E0_M.cpp
+0056C090 392 text  # ?Engine_DetectCollision@cSC4Watercraft_0056C090@@QAE_NXZ  src/game/cSC4Watercraft/GM118_005698E0_M.cpp

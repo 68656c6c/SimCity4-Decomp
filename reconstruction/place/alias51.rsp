@@ -107,7 +107,7 @@
 "/alternatename:?jpeg_write_marker_A1C1A0_00A0FAA0_00A0FAA0@@YAXPAUjpeg_compress_struct_00A0FAA0@@HPBDI@Z=_jpeg_write_marker"
 "/alternatename:?jpeg_write_scanlines_A1CB70_00A0FAA0_00A0FAA0@@YAIPAUjpeg_compress_struct_00A0FAA0@@PAPAEI@Z=_jpeg_write_scanlines"
 "/alternatename:?js_Read_00A1D140@@YGIPAX0I@Z=?Gimex_Read_0090CD65@@YGHPAVcIGimexStream_0090CD65@@PAXH@Z"
-"/alternatename:?js_init_source_00A1D140@@YAXPAUjsCinfo_00A1D140@@@Z=_sub_00A1D130"
+"/alternatename:?js_init_source_00A1D140@@YAXPAUjsCinfo_00A1D140@@@Z=?init_source_00A1D130@@YAXPAUjpeg_decompress_struct_00A1D130@@@Z"
 "/alternatename:?js_resync_00A1D140@@YAHPAUjsCinfo_00A1D140@@H@Z=_jpeg_resync_to_restart"
 "/alternatename:?k0@Der_556@@UAEXXZ=?QueryInterface@Cls_00555A60_005FFE60@@QAE_NIPAPAX@Z"
 "/alternatename:?k0@Der_55B@@UAEXXZ=?QueryInterface@G24Tr@@QAE_NIPAPAX@Z"

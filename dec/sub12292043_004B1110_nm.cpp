@@ -92,8 +92,9 @@ void cSC4TrafficNetworkMap::SynchronizeSignals(cISC4NetworkOccupant *occupant, i
 				cISC4NetworkOccupant **link = GetTileInfoAtNeighborEdge(current, edge, true, true);
 				if (link)
 				{
-					if (mIntersections.count(*link) && connected.find(*link) == connected.end() && rejected.find(*link) == rejected.end())
-						pending.insert(*link);
+					cISC4NetworkOccupant *neighbor = *link;
+					if (mIntersections.count(neighbor) && connected.find(neighbor) == connected.end() && rejected.find(neighbor) == rejected.end())
+						pending.insert(neighbor);
 				}
 			}
 		}
@@ -175,8 +176,8 @@ void cSC4TrafficNetworkMap::SynchronizeSignals(cISC4NetworkOccupant *occupant, i
 				{
 					if (edge & 1)
 					{
-						info.edges[edge].redTime = alongTime;
 						info.edges[edge].greenTime = acrossTime;
+						info.edges[edge].redTime = alongTime;
 						info.edges[edge].yellowTime = yellowTime;
 						if (info.edges[edge].startsGreen != startsGreen)
 						{
@@ -191,8 +192,8 @@ void cSC4TrafficNetworkMap::SynchronizeSignals(cISC4NetworkOccupant *occupant, i
 						info.edges[edge].yellowTime = yellowTime;
 						if (info.edges[edge].startsGreen == startsGreen)
 						{
-							info.edges[edge].startsGreen = !startsGreen;
 							changed = true;
+							info.edges[edge].startsGreen = !startsGreen;
 						}
 					}
 				}
@@ -203,5 +204,5 @@ void cSC4TrafficNetworkMap::SynchronizeSignals(cISC4NetworkOccupant *occupant, i
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
+// earlier draft: noratheexplora; round mw1 group B: neighbour local, store order, changed before the store
 // improves: 004B1110
