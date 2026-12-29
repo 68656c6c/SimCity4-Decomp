@@ -412,7 +412,7 @@ protected:
 class cIDirFiles_0097B813 : public cIGZUnknown
 {
 public:
-	virtual cIGZPersistDBSegment_0097B813 *AsIGZPersistDBSegment_0097B813() = 0;
+	virtual cIGZPersistDBSegment_0097B813 *AsIDBSegment_0097B813() = 0;
 	virtual bool Init() = 0;
 	virtual bool Shutdown() = 0;
 	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen) = 0;
@@ -513,7 +513,7 @@ public:
 	virtual uint32_t Release();
 	virtual void FinalRelease_0097B813();
 	virtual ~cDirFiles_0097B813();
-	virtual cIGZPersistDBSegment_0097B813 *AsIGZPersistDBSegment_0097B813();
+	virtual cIGZPersistDBSegment_0097B813 *AsIDBSegment_0097B813();
 	virtual uint32_t GroupId_0097B813() const;
 	virtual bool GetRESIDtoExtensionMap_0097B813(cIGZPersistRESIDtoExtensionMap_0097B813 **ppMap);
 	virtual uint32_t DoReadRecord_0097B813(cGZPersistResourceKey const &key, void *data, uint32_t &length);

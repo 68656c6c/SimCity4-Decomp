@@ -1,3 +1,8 @@
+"/alternatename:_lib_90CD3D@4=?Gimex_Alloc@@YGPAXI@Z"
+"/alternatename:_lib_90CD3D_00A1DA10@4=?Gimex_Alloc@@YGPAXI@Z"
+"/alternatename:_lib_90CD3D_00A26B00@4=?Gimex_Alloc@@YGPAXI@Z"
+"/alternatename:_lib_90CD4A@4=?Gimex_Free@@YG_NPAX@Z"
+"/alternatename:_lib_90CD4A_00A1DA10@4=?Gimex_Free@@YG_NPAX@Z"
 "/alternatename:_lib_90CD4A_00A26B00@4=?Gimex_Free@@YG_NPAX@Z"
 "/alternatename:_lib_90CD8C@12=?Gimex_Write@@YGHPAVcIGimexStream@@PAXH@Z"
 "/alternatename:_lib_90CDB3@12=?Gimex_Seek@@YGHPAVcIGimexStream@@IH@Z"

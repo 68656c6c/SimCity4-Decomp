@@ -27,6 +27,11 @@ The project owner has confirmed the licence is compatible with this project (12 
 
 - Names are hints. Our own real names win; where ours are missing or generator junk the archive's name is
   shown. Disagreements are listed for the owner in `work/gx/classtables/conflicts_840.tsv`.
+- `python tools/vnames.py <file.cpp>` lists virtual methods a source declares under another name than the
+  tables (`--all`: every source and header). It works out the vtable slot itself and reports only names whose
+  arguments fit; when the evidence is not clear it says nothing. `./sc4 submit` prints the same as a warning.
+  A name with real evidence wins over the tables; an invented one does not. Names left on purpose are in
+  `kept_names.tsv`, corrected table rows are marked in the `fix` column.
 - Names never change the build: matched sources and the mangled names placements bind are untouched.
 - Slot order and table lengths are exact (every slot dword checked against the exe); use them for class
   layouts and vtable claims.

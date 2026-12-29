@@ -366,7 +366,7 @@ struct cGZWinGen {
     virtual cIGZWinChild *GetParentWin();
     DM_V20(c) DM_V20(d) DM_V4(e) DM_V4(f) DM_V4(g) DM_V4(h)
     virtual void w68(); virtual void w69();
-    virtual void Refresh();
+    virtual void HideWindow();
 
     char pad_0x4[0x48 - 0x4];
     void *win;
@@ -503,7 +503,7 @@ bool cSC4WinMapView::DoMessage(cIGZMessage2Standard *msg)
                 ShowLargeWindow();
                 return true;
             case 0xea2871d9: case 0xea2871e9:
-                Refresh();
+                HideWindow();
                 break;
             case 0x4a32ca92: case 0xea8b80a6:
             {

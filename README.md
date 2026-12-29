@@ -62,7 +62,7 @@ An issue is a place that breaks one of the [structural rules](docs/structural-ru
 
 ![Structural issues added and resolved](docs/img/structure_changes.svg)
 
-Since 2026-12-03: 25,452 issues came with new functions, 8,346 appeared in existing ones and 4,503 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
+Since 2026-12-03: 25,452 issues came with new functions, 8,355 appeared in existing ones and 4,512 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 ### Where the work is
 

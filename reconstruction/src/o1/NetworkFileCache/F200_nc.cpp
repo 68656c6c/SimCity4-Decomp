@@ -83,7 +83,7 @@ public:
 	cRZIniFile(const cRZString &path);      // 0x0091CEE3
 	virtual ~cRZIniFile();                  // 0x0091CDE3
 	virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-	virtual bool SetString(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
+	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
 	virtual bool EnumEntries(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // 0x0091D91C
 private:
 	uint8_t data[0x3c - 4];

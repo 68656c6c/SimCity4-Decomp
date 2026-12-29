@@ -43,9 +43,9 @@ class cISC4City_00572CF0
 {
 public:
 	V32 V8 V4 V2
-	virtual cISC4AutoManager_00572CF0* GetAutoManager();   // +0xb8
+	virtual cISC4AutoManager_00572CF0* GetWatercraftManager();   // +0xb8
 	V32 V8 V4
-	virtual float GetCellSize();                  // +0x16c
+	virtual float CellWidthX();                  // +0x16c
 };
 
 extern cISC4City_00572CF0* gCity_00572CF0;
@@ -166,7 +166,7 @@ bool cSC4Automaton_00572CF0::Simulate(int a, float dt)
 		mBackTime = 0;
 
 	{
-		static float sMinMove = gCity_00572CF0->GetCellSize() * 0.2f;
+		static float sMinMove = gCity_00572CF0->CellWidthX() * 0.2f;
 		float x = mPos1[0] - mPos0[0];
 		float y = mPos1[1] - mPos0[1];
 		float z = mPos1[2] - mPos0[2];
@@ -199,7 +199,7 @@ bool cSC4Automaton_00572CF0::Simulate(int a, float dt)
 
 	if (mLifeLimit != 0.0f && mLife > mLifeLimit)
 	{
-		cISC4AutoManager_00572CF0* mgr = gCity_00572CF0->GetAutoManager();
+		cISC4AutoManager_00572CF0* mgr = gCity_00572CF0->GetWatercraftManager();
 		if (mgr && mgr->Contains(this) && !HasFlag_00572CF0(0x4c))
 		{
 			Notify(0x10000, 0);

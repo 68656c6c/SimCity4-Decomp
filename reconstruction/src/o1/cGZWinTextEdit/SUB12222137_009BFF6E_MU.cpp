@@ -83,7 +83,7 @@ public:
 	virtual bool GetPeriod_009BFF6E(uint32_t *out);
 	virtual bool SetInterval_009BFF6E(uint32_t interval);
 	virtual bool GetInterval_009BFF6E(uint32_t *out);
-	virtual bool Start(uint32_t interval, cIGZUnknown *userObj);
+	virtual bool StartPeriodic(uint32_t interval, cIGZUnknown *userObj);
 	virtual bool StartOneShot_009BFF6E(uint32_t delay, cIGZUnknown *userObj);
 	virtual bool Stop_009BFF6E();
 	virtual bool IsRunning_009BFF6E();

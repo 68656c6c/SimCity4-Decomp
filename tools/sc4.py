@@ -1539,8 +1539,17 @@ def _cmd_submit(a):
         vas, kind = better, 'improved'
     hint = 'git add %s && git commit -m "%s %s" and open a pull request (one or many submissions per PR)' % (
         dst, kind, ' '.join(vas))
-    out({'submitted': dst, 'kind': kind, 'vas': vas, 'next': hint}, as_json,
-        'Filed %s (%s: %s)\nnext: %s' % (dst, kind, ' '.join(vas), hint))
+    # names of virtual methods that differ from the class tables: a hint only, never a reason to refuse
+    try:
+        import vnames
+        names = vnames.warnings(os.path.join(ROOT, dst))
+    except Exception:
+        names = []
+    text = 'Filed %s (%s: %s)' % (dst, kind, ' '.join(vas))
+    if names:
+        text += '\nwarning, method names (the submission is filed; bytes do not depend on names):\n  ' + '\n  '.join(names)
+    out(dict({'submitted': dst, 'kind': kind, 'vas': vas, 'next': hint}, **({'name_warnings': names} if names else {})), as_json,
+        text + '\nnext: ' + hint)
     return OK
 
 
