@@ -139,6 +139,17 @@ class Choices(unittest.TestCase):
         m = data(self.BOTH)
         self.assertEqual(self.problem(self.line(m, BAR), m, [BAR], BAR), '')                                   # we kept our name knowingly
 
+    def test_classes(self):
+        m = data(self.BOTH)
+        r = choices.class_row(m, [VA], 'G1_00401000', 'cFoo_00401000', m.candidates, '2026-01-01', '1')
+        self.assertEqual((r['functions'], r['original'], r['grade']), (VA, 'cFoo', 'certain'))
+        self.assertIsNone(choices.class_row(m, [VA], 'G1_00401000', 'cOther_00401000', m.candidates, '2026-01-01', '1'))
+        def problem(m, have='cFoo_00401000'):
+            return choices.class_problem(m, r, {have}, m.candidates)
+        self.assertEqual((problem(m), problem(m, 'G2')), ('', 'gone'))
+        self.assertEqual(problem(data([(('cBar', 'Init'), 'A', 'anchor'), (('cBar', 'Init'), 'W', 'fp')])), 'better')
+        self.assertEqual(problem(data([])), 'fell')
+
     def test_exception_handlers_are_not_choices(self):
         import name_evidence as n
         self.assertTrue(n.HANDLER.match(sources.undecorate('__ehhandler$?Init@cFoo@@QAE_NXZ')))
@@ -162,6 +173,7 @@ class Choices(unittest.TestCase):
     def test_the_project_files(self):
         self.assertTrue(choices.read(choices.CHOSEN, choices.COLUMNS))
         self.assertTrue(choices.read(choices.IN_USE, choices.SEEN))
+        self.assertTrue(choices.read(choices.CLASSES, choices.CLASS_COLUMNS))
 
 
 class Fake:

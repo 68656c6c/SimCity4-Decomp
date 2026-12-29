@@ -80,12 +80,14 @@ About 2,200 functions only pass a call on to the real method. The compiler made 
 
 ## A choice is never final
 
-Choosing a name closes nothing: `show` keeps listing every candidate, for and against, and the earlier choices. Two files, which only grow, hold what was known then:
+Choosing a name closes nothing: `show` keeps listing every candidate, for and against, and the earlier choices. Three files, which only grow, hold what was known then:
 
 - `names/chosen.tsv`: one line per rename (date, function, old and new name, best original name, situation, grade, rate, evidence version). The last line of a function counts.
+- `names/classes.tsv`: one line per class of our source that got the name of an original class (its functions, old and new name, grade). The class is as sure as the
+  method that proves it. A suffix such as `cFoo_00401000` marks a private copy next to other definitions of the same class.
 - `names/in_use.tsv`: functions that had the original name without a rename, when that was first seen (`update` adds them).
 
-`recheck` compares both with today's evidence and lists a function when another name is now best, ours is no longer good enough, it is now disputed, or our
+`recheck` compares all three with today's evidence and lists a function when another name is now best, ours is no longer good enough, it is now disputed, or our
 source no longer has the recorded name. It never renames, and exits with 1 when it lists something. After a rename run `choose --since <git revision>`;
 `choose <symbol>` records that you looked again and the name stays, which takes it off the list until the evidence changes again.
 

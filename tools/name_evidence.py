@@ -4,7 +4,7 @@
     worst [--measured] [--generated]    functions whose original name is available while our source has another (or a generated) one
     review-queue                        functions where one more piece of evidence would decide, most called first
     recheck                             chosen and original names that today's evidence no longer supports; it only reports
-    choose --since REV | <symbol>       record the renames since a git revision, or that a name was looked at and stays (names/chosen.tsv)
+    choose --since REV | <symbol>       record the renames since a git revision, or that a name was looked at and stays (names/chosen.tsv, names/classes.tsv)
     stats                               the figures
     propose|support <symbol> <name> --why TEXT --cites TEXT           say that a name fits what the original code does
     dispute <symbol> <name> --why TEXT --hard REASON --cites TEXT     REASON: args, type, opposite, other-symbol
@@ -63,6 +63,11 @@ def category(name):
     return 'generated' if JUNK.match(stem) or weak and stem != method else 'weak' if weak else 'other'
 
 
+def scope(name):
+    """The class of a name in our source, as written there"""
+    return name.rpartition('::')[0].rpartition('::')[2]
+
+
 def own(name):
     """A name of our source without the address suffixes: ('cFoo', 'Bar') for cFoo_00412345::Bar_00412345"""
     return tuple(sources.vnames.plain(x) for x in sources.split(name))
@@ -96,6 +101,23 @@ class App:
         for r in choices.read(choices.CHOSEN, choices.COLUMNS):
             out.setdefault(r['function'], []).append(r)
         return out, {r['function']: r for r in choices.read(choices.IN_USE, choices.SEEN)}
+
+    def classes(self):
+        """{functions: its lines in classes.tsv}"""
+        out = {}
+        for r in choices.read(choices.CLASSES, choices.CLASS_COLUMNS):
+            out.setdefault(r['functions'], []).append(r)
+        return out
+
+    def recheck_classes(self):
+        """[(reason, recorded line, candidates of its first function)]"""
+        out = []
+        for rows in self.classes().values():
+            r, vas = rows[-1], rows[-1]['functions'].split()
+            p = choices.class_problem(self.m, r, {scope(x[0]) for va in vas for x in self.d.ours.get(va, ())}, self.candidates)
+            if p:
+                out.append((p, r, self.candidates(vas[0])))
+        return out
 
     def recheck(self):
         """[(function, reason, recorded line, candidates)]"""
@@ -159,7 +181,7 @@ def function(app, va):
     cs = app.candidates(va)
     state = app.m.state(va, cs)
     return dict(id='fn:' + va, bytes=app.d.size[va][0], region=app.d.size[va][1], ours=[dict(name=n, file=f) for n, f in app.d.ours.get(va, ())], state=state, says=SAY[state],
-                choices=app.choices()[0].get(va, []), lua=[c[3] for c in app.d.claims.get(va, ()) if c[1] == 'L'], candidates=[public(c) for c in cs])
+                choices=app.choices()[0].get(va, []), classes=[r for l in app.classes().values() for r in l if va in r['functions'].split()], lua=[c[3] for c in app.d.claims.get(va, ()) if c[1] == 'L'], candidates=[public(c) for c in cs])
 
 
 def print_function(s, head=True):
@@ -173,6 +195,8 @@ def print_function(s, head=True):
     for r in s['choices']:
         what = 'renamed %s -> %s' % (r['old'], r['new']) if r['old'] != r['new'] else 'looked at again, %s stays' % r['new']
         print('  %s  %s   (%s%s, %s; best original name then: %s)' % (r['date'], what, r['grade'], ' %.0f%%' % min(99, 100 * float(r['rate'])) if r['rate'] else '', r['situation'], r['original'] or 'none'))
+    for r in s['classes']:
+        print('  %s  class renamed %s -> %s   (%s; original class %s)' % (r['date'], r['old'], r['new'], r['grade'], r['original']))
     if s['lua']:
         print('  known to Lua as: ' + ', '.join(s['lua']))
     for c in s['candidates']:
@@ -283,7 +307,7 @@ def figures(app):
     size = collections.Counter()
     for va, r in rows.items():
         size[r['state']] += app.d.size[va][0]
-    return dict(functions=len(rows), recheck=len(app.recheck()), available=state['original'] + state['shared'], estimated=state['estimated'],
+    return dict(functions=len(rows), recheck=len(app.recheck()) + len(app.recheck_classes()), available=state['original'] + state['shared'], estimated=state['estimated'],
                 bytes_available=round(100 * (size['original'] + size['shared']) / sum(size.values()), 1), used=use['original'], other=use['other'], generated=use['generated'], weak=use['weak'],
                 missing=use['missing'], forwarding=use['forwarding'], all_forwarding=sum(r['use'] == 'forwarding' for r in rows.values()), measured=sum(r['state'] == 'original' and is_measured(r['best']) for r in rows.values()), states=dict(state),
                 situations=dict(collections.Counter(r['best']['situation'] if r['best'] else 'nothing' for r in rows.values())), executable=app.d.exe)
@@ -311,6 +335,8 @@ def recheck(app, a):
     rows = app.recheck()
     out = [dict(id='fn:' + va, reason=p, says=choices.WHY[p], recorded=r['new'], recorded_grade=r['grade'], on=r['date'], ours=[x[0] for x in app.d.ours.get(va, ())],
                 candidates=[public(c) for c in cs[:3]]) for va, p, r, cs in rows]
+    out += [dict(id='class of fn:' + r['functions'].split()[0], reason=p, says=choices.WHY[p], recorded=r['new'], recorded_grade=r['grade'], on=r['date'],
+                 ours=sorted({x[0] for va in r['functions'].split() for x in app.d.ours.get(va, ())}), candidates=[public(c) for c in cs[:3]]) for p, r, cs in app.recheck_classes()]
     if a.json:
         print(json.dumps({'total': len(out), 'functions': out[:a.limit or 50], 'next': ''}))
     else:
@@ -322,9 +348,9 @@ def recheck(app, a):
 
 
 def choose(app, a):
-    """Lines for names/chosen.tsv: the functions whose name differs from a git revision, or one function whose name stays"""
+    """Lines for names/chosen.tsv and names/classes.tsv: what differs from a git revision, or one function whose name stays"""
     chosen, _ = app.choices()
-    rows, v = [], version()
+    rows, classes, moved, v = [], [], {}, version()
     if a.since:
         p = subprocess.run(['git', 'show', a.since + ':reconstruction/decompiled.txt'], cwd=sources.ROOT, capture_output=True, text=True, encoding='utf-8')
         if p.returncode:
@@ -334,10 +360,17 @@ def choose(app, a):
             old, new = [x[0] for x in l], [x[0] for x in app.d.ours.get(va, ())]
             if new and set(old) != set(new) and not HANDLER.match(new[0]):
                 x, y = [n for n in old if n not in new] or old, [n for n in new if n not in old] or new
+                if scope(x[0]) and scope(y[0]) and scope(x[0]) != scope(y[0]):
+                    moved.setdefault((app.d.ours[va][0][1], scope(x[0]), scope(y[0])), []).append(va)
                 if own(x[0]) != own(y[0]) and sources.same(own(x[0]), own(y[0])):
                     continue                                   # only the class has another name
                 if not chosen.get(va) or (chosen[va][-1]['old'], chosen[va][-1]['new']) != (x[0], y[0]):
                     rows.append(choices.row(app.m, va, x[0], y[0], own(y[0]), app.candidates(va), now(), v))
+        have = app.classes()
+        for (_, x, y), vas in sorted(moved.items(), key=lambda i: i[1]):
+            r = choices.class_row(app.m, vas, x, y, app.candidates, now(), v)
+            if r and (r['functions'] not in have or have[r['functions']][-1]['new'] != y):
+                classes.append(r)
     else:
         ids = [i[3:] for i in app.resolve(a.words[0]) if i.startswith('fn:')] if a.words else []
         if len(ids) != 1 or not app.d.ours.get(ids[0]):
@@ -346,8 +379,9 @@ def choose(app, a):
         n = app.d.ours[ids[0]][0][0]
         rows = [choices.row(app.m, ids[0], n, n, own(n), app.candidates(ids[0]), now(), v)]
     choices.append(choices.CHOSEN, choices.COLUMNS, rows)
-    print(json.dumps({'added': rows, 'next': 'recheck'}) if a.json else '%d lines added to names/chosen.tsv' % len(rows))
-    return OK if rows else NOTHING
+    choices.append(choices.CLASSES, choices.CLASS_COLUMNS, classes)
+    print(json.dumps({'added': rows, 'classes': classes, 'next': 'recheck'}) if a.json else '%d lines added to names/chosen.tsv, %d to names/classes.tsv' % (len(rows), len(classes)))
+    return OK if rows or classes else NOTHING
 
 
 def version():

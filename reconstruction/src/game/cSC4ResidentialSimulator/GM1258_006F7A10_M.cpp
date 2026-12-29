@@ -102,14 +102,14 @@ struct G1258I_006F7A10 {
     virtual void v8(); virtual void v9();
     virtual unsigned S28();
 };
-struct G1258_006F7A10 {
+struct cSC4ResidentialSimulator_006F7A10 {
     char pad_0xad[0x48];
     char f48[0x40];
     G1258I_006F7A10 *g;
     float GetCellHQ(unsigned a, unsigned b);
     float Q_006F6FC0(void *x, void *y, unsigned c, unsigned d);
 };
-float G1258_006F7A10::GetCellHQ(unsigned a, unsigned b)
+float cSC4ResidentialSimulator_006F7A10::GetCellHQ(unsigned a, unsigned b)
 {
     return Q_006F6FC0(&g, f48, a / g->S28(), b / g->S28());
 }
