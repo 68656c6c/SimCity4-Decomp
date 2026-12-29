@@ -53,18 +53,18 @@ extern cISC4TutorialSystem *DAT_00b43d38;
 
 struct cSC4ViewInputControlZone {
     char pad_0x00[0x30];
-    cISC4ZoneManager *zoneManager;
+    cISC4ZoneManager *mZoneManager;
     char pad_0x34[8];
-    int currentZoneType;
+    int mZoneType;
     char pad_0x40[4];
-    CellRegion savedRegion;
+    CellRegion savedRegion;   // +0x44, the 16 bytes that 004DB0D0 declares as mFirstCell and mLastCell
 
     bool PlaceZone(int, CellRegion &, bool, bool, __int64 *, int *);
 };
 
 #pragma code_seg(".text$004DA7A0")
 bool cSC4ViewInputControlZone::PlaceZone(int zoneType, CellRegion &region,
-    bool saveRegion, bool option, __int64 *cost, int *result)
+    bool saveRegion, bool isRegion, __int64 *cost, int *failureReason)
 {
     cISC4TutorialSystem *tutorial = DAT_00b43d38;
     cISC4TutorialTask *task;
@@ -83,9 +83,9 @@ bool cSC4ViewInputControlZone::PlaceZone(int zoneType, CellRegion &region,
         savedRegion.z2 = region.z2;
     }
 
-    int selectedType = currentZoneType;
-    return zoneManager->PlaceZone(region, zoneType, true, false, true, option,
-                                  selectedType != 0, cost, result, 0);
+    int selectedType = mZoneType;
+    return mZoneManager->PlaceZone(region, zoneType, true, false, true, isRegion,
+                                  selectedType != 0, cost, failureReason, 0);
 }
 #pragma code_seg()
 // submitted: hatingusernames; model GPT-6
