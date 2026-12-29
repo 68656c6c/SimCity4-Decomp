@@ -189,7 +189,7 @@ def scan(exe, sizes):
 
 class Data:
     """claims {function: [claim]}, slots {function: [row]}, tables {function: [(table, class, slot, {methods known for this slot})]},
-    base {table: table of the base class}, args {name: {bytes}}, pops, callers, ours {function: [(name, file)]} ..."""
+    base {table: table of the base class}, offset {table of an interface part: where the part begins in the object}, args {name: {bytes}}, pops, callers, ours {function: [(name, file)]} ..."""
 
 
 def ancestors():
@@ -225,7 +225,7 @@ def was(row):
 def build(exe_file):
     d = Data()
     d.claims, d.slots, d.args, seen = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(set), set()
-    d.tables, d.base = collections.defaultdict(list), {}
+    d.tables, d.base, d.offset = collections.defaultdict(list), {}, {}
     was_, is_ = collections.defaultdict(set), collections.defaultdict(set)   # methods of rows before and after we corrected them
     d.size = {r['va']: (int(r['size'] or 0), r['region']) for r in table('work/fndb.tsv')}
     d.above = ancestors()
@@ -270,6 +270,8 @@ def build(exe_file):
     cls = {}
     for r in table('work/gx/classtables/vtables.tsv'):
         cls[r['va']] = r['class']
+        if int(r['offset'] or 0):
+            d.offset[r['va']] = int(r['offset'])
         if r['base_vftable']:
             d.base[r['va']] = r['base_vftable']
     for r in table('work/gx/classtables/pureslots.tsv'):

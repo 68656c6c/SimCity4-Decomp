@@ -174,6 +174,7 @@ struct cVB { void *vt; uint8_t value; uint8_t Get() const { return value; } };
 template <class T> struct cRefS { T *p; operator T *() const { return p; } };
 struct cVS { void *vt; cRefS<void> value; };
 
+// the property maps the factory creates have 0x28 or 0x114 bytes
 // out-of-line smart pointer assignment (0x0094909A) with a plain pointer
 struct cH12Ptr
 {
@@ -181,6 +182,7 @@ struct cH12Ptr
 	cH12Ptr() : p(0) {}
 	cH12Ptr &operator=(cIGZUnknown *q);   // 0x0094909A
 };
+// a readable resource (interface 0xC56B8F08): slot 55 (+0xDC) rewinds it
 // the factory (vtable 0x00AD40D0; names inferred)
 class cHitResourceFactory
 {

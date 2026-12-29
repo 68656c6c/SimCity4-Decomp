@@ -100,6 +100,7 @@ __forceinline void FreeNode2(void *p)
 
 template <int N, class B> struct Pad : Pad<N - 1, B> { virtual void f(Idx<N>, B *) = 0; };
 template <class B> struct Pad<0, B> : B {};
+// Lua registry sub-object: full object + 8 of cSCLuaClass2BD13FB4
 
 #pragma code_seg()
 

@@ -11,7 +11,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import struct_history  # noqa: E402
 from structnotes import cxx, index, rules as rulefiles, status  # noqa: E402
-from structwork import trees  # noqa: E402
+from structwork import lost, original, trees  # noqa: E402
 
 SRC, INC = trees.SRC, trees.INC
 LIMIT = {
@@ -26,8 +26,12 @@ LIMIT = {
     'macro in #include': r'^[ \t]*#[ \t]*include[ \t]+[A-Za-z_]',
 }
 LIMIT = {k: re.compile(v, re.M) for k, v in LIMIT.items()}
+CXX = ('.cpp', '.cc', '.c', '.h', '.hpp', '.inl')
 PRAGMA = re.compile(r'^[ \t]*#[ \t]*pragma\b[^\n]*', re.M)
 KEEP = re.compile(r'^[ \t]*//[ \t]*(?:@place\b|flags:)[^\n]*|^[^\n]*\b(?:origin:|[Ll]icen[cs]e|[Cc]opyright)[^\n]*', re.M)
+
+
+TABLES = ['reconstruction/decompiled.txt', 'reconstruction/symbols.txt', 'work/fndb.tsv', 'work/gx/classtables/vtables.tsv', 'work/gx/classtables/names.tsv']
 
 
 def count(items):
@@ -43,6 +47,8 @@ def content(path, old, new, shard):
             return x in (t if len(x) == 2 else t.replace('\r\n', ''))
         if old is not None and has(b) and not has(a):
             out.append('line endings: %s is new in this file' % w)
+    if not path.lower().endswith(CXX):                         # a table or a document: the rest is about C++
+        return out
     if re.search(r'[^\t\n\r\x20-\x7e]', b) and not re.search(r'[^\t\n\r\x20-\x7e]', a):
         out.append('a character outside printable ASCII')
     a, b = a.replace('\r\n', '\n'), b.replace('\r\n', '\n')
@@ -85,7 +91,7 @@ def gate(ref, head, shard):
         ch += [('A', p, '', '') for p in trees.git('ls-files', '-o', '--exclude-standard', '-z').decode().split('\0') if p]
     good = []
     for s, p, m, n in ch:
-        if s == 'M' and p in files or s == 'A' and p in add:
+        if s == 'M' and p in files | add or s == 'A' and p in add:     # what the shard may add it may also change later
             if s == 'M' and m != n or n not in ('', '100644'):
                 bad.append((p, 'file mode %s, before %s' % (n, m)))
             elif not head and os.path.islink(os.path.join(trees.ROOT, p)):
@@ -101,6 +107,44 @@ def gate(ref, head, shard):
     return good, bad
 
 
+def taken(ref, head, paths, shard, jobs=2):
+    """What the patch takes away (lost.scan), and names that leave the original ones. `paths`: the changed files, or None for all below src and include."""
+    ch = trees.git('diff', '--name-only', '--no-renames', '-z', ref, *([head] if head else []), '--', SRC, INC).decode().split('\0')
+    ch = {p for p in ch if p and (p.startswith(INC) or trees.is_source(p))}
+    if not head:
+        ch |= {p for s, p in trees.changed(ref) if p.startswith((SRC, INC))}
+    use = sorted(ch if paths is None else ch & set(paths))
+    old, new = trees.old_texts(ref, use), trees.old_texts(head, ch) if head else {p: trees.new_text(p) for p in ch}
+
+    def everything():
+        rest = []
+        for base in (SRC, INC):
+            for d, _, fs in os.walk(os.path.join(trees.ROOT, base)):
+                rest += [os.path.join(d, f) for f in fs if f.lower().endswith(('.cpp', '.c', '.h', '.inl', '.cc')) and
+                         os.path.relpath(os.path.join(d, f), trees.ROOT).replace(os.sep, '/') not in ch]
+        c, a = lost.project(rest, jobs)
+        for t in new.values():
+            x, y = lost.words((t or b'').decode('latin-1').replace('\r\n', '\n'))
+            c |= x
+            a |= y
+        k = set()
+        for f in TABLES:
+            k |= lost.words((trees.new_text(f) or b'').decode('latin-1'))[1]
+        lists = trees.git('ls-tree', '-r', '--name-only', head or 'HEAD', '--', 'names').decode().split() + trees.git('ls-files', '-o', '--exclude-standard', '--', 'names').decode().split()
+        for f in lists:                                        # what is written down below names/ is not lost
+            k |= lost.words(((trees.old_texts(head, [f])[f] if head else trees.new_text(f)) or b'').decode('latin-1'))[1]
+        return c, a, k
+
+    heads = {}
+    for n in {q for t in new.values() if t for q in cxx.INCLUDE.findall(t.decode('latin-1'))}:
+        t = new[INC + n] if INC + n in new else trees.new_text(INC + n)
+        if t:
+            heads[n] = t.decode('latin-1')
+    d = lost.scan(old, new, set(shard.get('may_lose', ())), everything, heads, jobs)
+    d['names'] = original.compare(original.rows(old, new))
+    return d
+
+
 # --- issues per file
 
 def counting():
@@ -109,7 +153,8 @@ def counting():
 
 
 def issue_table(texts, headers_from, common, ledger):
-    """{path: Counter(rule)} for the given {path: bytes}, as the linter counts; `common`: types that several files define"""
+    """({path: Counter(rule)}, issues, {(path, rule): Counter(quote)}) for the given {path: bytes}, as the linter counts; `common`: types
+    that several files define. issues: rules that count and distinct quotes only, as in struct_history"""
     by, top = counting(), tempfile.mkdtemp(prefix='struct_')
     try:
         for p, t in dict(headers_from, **texts).items():
@@ -118,22 +163,39 @@ def issue_table(texts, headers_from, common, ledger):
             with open(d, 'wb') as f:
                 f.write(t)
         index._start(top)
-        out = {}
+        out, issues, said = {}, 0, collections.defaultdict(collections.Counter)
         for p in texts:
             c, r = collections.Counter(), index.scan((p, ledger.get(p, [])))
-            for _, _, _, d, _, n in r['hits']:
+            for _, _, _, d, q, n in r['hits']:
                 if d in by:
+                    said[p, by[d][0]][q] += n
                     c[by[d][0]] += n
+                    issues += by[d][1]
             if 'private-type' in by and not r['third']:
-                c[by['private-type'][0]] += sum(1 for k, _, _, n, local in r['uses'] if k == 'fn' and local and n in common)
+                n = sum(1 for k, _, _, n, local in r['uses'] if k == 'fn' and local and n in common)
+                c[by['private-type'][0]] += n
+                issues += n * by['private-type'][1]
             out[p] = c
-        return out
+        return out, issues, said
     finally:
         shutil.rmtree(top, ignore_errors=True)
 
 
+def before(quote, text):
+    """the statement of the old file that has most in common with a new finding, '' if none has a longer name in common"""
+    word = lambda s: {w for w in re.findall(r'\w+', s) if len(w) > 5}
+    want, best = word(quote), (0, '')
+    for s in re.split(r'[;{}]', cxx.clean((text or b'').decode('latin-1'))[0]) if want else ():
+        n = 0 if re.match(r'\s*(?:extern|typedef)\b', s) else len(want & word(s))
+        if n and (n, -len(s)) > (best[0], -len(best[1])):
+            best = (n, s)
+    return ' '.join(best[1].split())
+
+
 def ratchet(ref, paths, shard):
-    """(rows that count higher, {rule: (before, after)}) for the touched files"""
+    """([(path, rule, before, after, refused?, reason or None, [(new quote, the statement it was before)])] for what counts higher,
+    {rule: (before, after)}, (issues before, after)) for the touched files. A person may accept a rise that comes from the linter
+    seeing more in a better source: `accepted_rises` of the shard, [{file, rule, to, reason}]."""
     ix = index.Index(trees.ROOT)
     ix.refresh(jobs=2)
     n = collections.defaultdict(set)
@@ -156,8 +218,9 @@ def ratchet(ref, paths, shard):
             for name in cxx.Source(t.decode('latin-1')).types:
                 was[cxx.bare(name)].add(p)
     common = {k for k in set(n) | set(was) if len(n.get(k, set()) | was.get(k, set())) > 1}
-    a, b = issue_table(old, ho, common, ledger), issue_table(new, hn, common, ledger)
+    (a, i, qa), (b, j, qb) = issue_table(old, ho, common, ledger), issue_table(new, hn, common, ledger)
     gates = {i for i, g in counting().values() if g}
+    fine = {(x['file'], x['rule']): x for x in shard.get('accepted_rises', ()) if str(x.get('reason', '')).strip()}
     allow, worse, total = shard.get('may_rise', {}), [], collections.defaultdict(lambda: [0, 0])
     for p in b:
         x = a.get(p, collections.Counter())
@@ -165,8 +228,11 @@ def ratchet(ref, paths, shard):
             total[r][0] += x[r]
             total[r][1] += b[p][r]
             if b[p][r] > x[r] + (allow.get(r, 0) if isinstance(allow, dict) else 0):
-                worse.append((p, r, x[r], b[p][r], r in gates))
-    return worse, {r: tuple(v) for r, v in total.items()}
+                y = fine.get((p, r))
+                why = y['reason'] if y and b[p][r] <= y.get('to', 0) else None
+                more = [(q, before(q, old.get(p))) for q in (qb[p, r] - qa[p, r])][:3]
+                worse.append((p, r, x[r], b[p][r], r in gates and not why, why, more))
+    return worse, {r: tuple(v) for r, v in total.items()}, (i, j)
 
 
 # --- no function lost

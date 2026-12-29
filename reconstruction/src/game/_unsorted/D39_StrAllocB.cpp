@@ -30,4 +30,7 @@ void d23Str::Alloc(unsigned n, int d1, int d2)
 }
 
 
+// 0x897F04: vector<T> (sizeof(T) == 0x24) _M_insert_overflow(pos, x, __true_type, n, at_end)
+// 0x89893F: the font object has a std::string at +0x0C and one at +0x20
+// Shaper object (0x896425, 0x899665, 0x899A15): six (begin, end, cap) vectors at +0x90
 #pragma code_seg()

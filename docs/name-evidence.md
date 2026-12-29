@@ -107,7 +107,7 @@ source no longer has the recorded name. It never renames, and exits with 1 when 
 
 ## Commands
 
-    python tools/name_evidence.py show 0046AEC0            also Class::method or slot:cIGZWin:55
+    python tools/name_evidence.py show 0046AEC0            also Class::method or slot:cIGZWin:55; several at once
     python tools/name_evidence.py stats
     python tools/name_evidence.py worst --generated        original name available, ours is generated; without the option: ours is another
     python tools/name_evidence.py recheck                  chosen names that need another look

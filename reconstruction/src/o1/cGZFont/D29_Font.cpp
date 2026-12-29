@@ -12,6 +12,7 @@ void __cdecl F5E5620(void *p);                    // operator delete
 void __stdcall F41D3C0(void *arr, int size, int count, void *dtor);
 void F676DA0();
 
+// 0x89893F: the font object has a std::string at +0x0C and one at +0x20
 struct d23Fnt
 {
 	void *vt;

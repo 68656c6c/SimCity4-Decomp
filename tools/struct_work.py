@@ -3,7 +3,8 @@
     struct check [files] [--base REF]        do the changed sources (and all that include a changed header) still give the same
                                              objects? Compiles before and after; EQUAL, DIFFERENT, UNDECIDED or ERROR per file
     struct ratchet [files] [--base REF]      no rule may count higher in a touched file
-    struct gate --shard S [--head REF]       only the shard's files, no new pragma, asm, volatile, include, line ending ...
+    struct gate --shard S [--head REF]       only the shard's files, no new pragma, asm, volatile, include, line ending ...; no member
+                                             or virtual function lost; lists what else the patch takes away
     struct verify --shard S [--by NAME]      gate, ratchet, check and ledger together, for a finished shard; writes a report
     struct ledger [--base REF]               no function or data row of decompiled.txt lost
     struct register [--no-build] [--accept F] integrator only: rename in the name files what the sources renamed, build once
@@ -13,7 +14,9 @@
 
 --accept names a file with lines "<source> TAB <reason>": sources whose UNDECIDED a maintainer has looked at.
 --base is a commit, HEAD without it. --jobs 2 compiles at once. --json prints one object. Exit codes: 0 good, 1 not, 2 usage.
-A shard is a JSON file: files, headers, new (paths that may change or appear), includes, pragmas, may_rise {rule: number}.
+A shard is a JSON file: files, headers, new (paths that may change or appear), includes, pragmas, may_rise {rule: number},
+may_lose (types that may lose members or virtual functions; * for all), accepted_rises [{file, rule, to, reason}],
+accepted {source: reason} (as --accept).
 """
 import argparse
 import collections
@@ -23,9 +26,14 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from structwork import gate, register, trees  # noqa: E402
+from structwork import gate, lost, objeq, original, register, trees  # noqa: E402
 
-ORDER = ('ERROR', 'DIFFERENT', 'UNDECIDED', 'EQUAL')
+ORDER = ('ERROR', 'DIFFERENT', 'UNDECIDED', 'ACCEPTED', 'EQUAL')
+
+
+def judged(r):
+    """the verdict on one source; ACCEPTED: undecided, and a maintainer has said why it is harmless"""
+    return 'ACCEPTED' if r.get('accepted') else r['verdict']
 
 
 def say(s):
@@ -33,16 +41,18 @@ def say(s):
 
 
 def show_check(res, limit=30):
-    n = collections.Counter(r['verdict'] for r in res)
+    n = collections.Counter(judged(r) for r in res)
     out = ['objects: ' + ', '.join('%d %s' % (n[v], v) for v in ORDER if n[v]) if res else 'objects: no source to compare']
-    for r in sorted(res, key=lambda r: ORDER.index(r['verdict'])):
+    for r in sorted(res, key=lambda r: ORDER.index(judged(r))):
         if r['verdict'] == 'EQUAL':
             break
         if limit <= 0:
             out.append('  ... (--json lists all)')
             break
         limit -= 1
-        out.append('  %-9s %s' % (r['verdict'], r['path'][len('reconstruction/'):]))
+        out.append('  %-9s %s' % (judged(r), r['path'][len('reconstruction/'):]))
+        if r.get('accepted'):
+            out.append('            accepted because: ' + r['accepted'])
         out += ['            ' + x for x in (r['diff'] + r['unsure'])[:4]]
     bind = sum(len(r.get('bind', ())) for r in res)
     ren, extra = sum(len(r.get('ren', ())) for r in res), sum(len(r.get('extra', ())) for r in res)
@@ -52,6 +62,10 @@ def show_check(res, limit=30):
     if new:
         out.append('names that are new for their address (the bytes cannot tell whether they are right):')
         out += ['  %08X %s' % (va, n[:110]) for n, va in sorted(new, key=lambda x: (x[1], x[0]))[:40]] + ['  ... %d in all' % len(new)] * (len(new) > 40)
+    ask = sorted({(va, n) for r in res for n, va in r.get('unbound', {}).items()})
+    if ask:
+        out.append('LINK: %d names the linker has to find are in no name file. `struct register` writes them; without it the program does not link:' % len(ask))
+        out += ['  %08X %s' % (va, n[:110]) for va, n in ask[:40]] + ['  ... %d in all' % len(ask)] * (len(ask) > 40)
     return out
 
 
@@ -71,7 +85,7 @@ def paths(args):
 
 
 def slim(r):
-    return {k: r[k] for k in ('path', 'verdict', 'diff', 'unsure', 'functions', 'extra', 'ren', 'bind') if k in r}
+    return {k: r[k] for k in ('path', 'verdict', 'diff', 'unsure', 'functions', 'extra', 'ren', 'bind', 'unbound', 'accepted') if k in r}
 
 
 def main(argv):
@@ -101,30 +115,49 @@ def main(argv):
         p.error('%s always looks at every change' % c)
     if c in ('gate', 'verify'):
         good, bad = gate.gate(a.base, a.head, shard)
-        ok = not bad
         d['gate'] = {'files': len(good), 'refused': bad}
-        out += ['gate: %d files fine to look at, %d refusals' % (len(good), len(bad))] + ['  %s: %s' % x for x in bad[:40]]
+        d['lost'] = gate.taken(a.base, a.head, None, shard, a.jobs)
+        bad += [(p, w + ' (if that is wanted, name the type in `may_lose` of the shard)') for p, w in d['lost'].pop('refused')]
+        ok = not bad
+        out += ['gate: %d files fine to look at, %d refusals' % (len(good), len(bad))] + ['  %s: %s' % tuple(x) for x in bad[:40]]
+        out += lost.show(d['lost']) + original.show(d['lost']['names'])
     if c in ('ratchet', 'verify'):
         ch = [x for s, x in trees.scope(a.base, a.files)[0] if s != 'D']
-        worse, total = gate.ratchet(a.base, ch, shard)
+        worse, total, issues = gate.ratchet(a.base, ch, shard)
         ok = ok and not any(w[4] for w in worse)
         d['ratchet'] = {'worse': worse, 'rules': total}
-        out.append('ratchet: %d files, issues %d, before %d' % (len(ch), sum(v[1] for v in total.values()), sum(v[0] for v in total.values())))
+        d['issues'] = issues
+        out.append('ratchet: %d files; occurrences %d, before %d (each repeat counts, candidates too)' % (
+            len(ch), sum(v[1] for v in total.values()), sum(v[0] for v in total.values())))
+        out.append('  issues, as `review history` counts them: %d, before %d (a repeat in one function once, decl-unused once per file, no candidates)' % issues[::-1])
         out += ['  %-20s %5d -> %d' % (r, x, y) for r, (x, y) in sorted(total.items()) if x != y]
-        out += ['  %s %s: %d, before %d (%s)' % ('HIGHER' if w[4] else 'candidate', w[1], w[3], w[2], w[0]) for w in worse[:40]]
+        out += ['  %s %s: %d, before %d (%s)%s' % ('HIGHER' if w[4] else 'ACCEPTED' if w[5] else 'candidate', w[1], w[3], w[2], w[0], ''.join(
+            ['\n    accepted because: %s' % w[5]] * bool(w[5]) + ['\n    now:    %s\n    before: %s' % (q[:150], o[:150] or '(nothing like it)') for q, o in w[6] if w[4] or w[5]]))
+                for w in sorted(worse, key=lambda w: (not w[4], not w[5]))[:40]]
+        if any(w[4] for w in worse):
+            out.append('  If the code did the same before and the linter only sees it better now, a person may accept that: `accepted_rises` in the shard,')
+            out.append('  [{"file": ..., "rule": ..., "to": the new count, "reason": ...}]')
     if c in ('check', 'verify', 'register') and ok:
-        ch, res = trees.check(a.base, a.files, a.jobs, a.keep, say)
-        fine = {}
+        ch, res = trees.check(a.base, a.files, a.jobs, a.keep, say, {'verify': 'keep', 'register': 'use'}.get(c))
+        if a.files:
+            named = {os.path.relpath(os.path.abspath(f), trees.ROOT).replace(os.sep, '/') for f in a.files}
+            same = named - {p for _, p in ch}
+            out += ['%d of the files do not differ from %s and were not compared: %s' % (len(same), a.base[:12], ' '.join(sorted(same)[:3]))] * bool(same)
+        fine = dict(shard.get('accepted', {}))
         if a.accept:
             with open(a.accept) as f:
-                fine = dict(x.rstrip('\n').split('\t', 1) for x in f if x.strip())
+                fine.update(x.rstrip('\n').split('\t', 1) for x in f if x.strip())
         for r in res:
             if r['verdict'] == 'UNDECIDED' and r.get('functions') and r['path'] in fine:
                 r['accepted'] = fine[r['path']]
+            elif r['verdict'] == 'UNDECIDED' and r['path'] in fine:
+                r['unsure'].append('cannot be accepted: no function of it was compared')
         ok = all(r['verdict'] == 'EQUAL' or r.get('accepted') for r in res)
         d['accepted'] = {r['path']: r['accepted'] for r in res if r.get('accepted')}
         d['check'] = [slim(r) for r in res]
         out += show_check(res)
+        d['names'] = [x for x in original.compare(original.from_objects(res, objeq.Names())) if x[1] not in {y[1] for y in d.get('lost', {}).get('names', ())}]
+        out += original.show(d['names'])
         if c != 'register':                                  # which looks itself, and builds
             notes, d['used_elsewhere'] = register.link_notes(res, a.jobs)
             out += notes + ['EQUAL is about these objects. It does not prove that the program links: only the full build does (register).']
@@ -156,7 +189,7 @@ def main(argv):
             json.dump(dict(d, by=a.by), f, indent=1)
         with open(a.shard[:-5] + '.runs.tsv', 'a', newline='\n') as f:
             f.write('\t'.join(map(str, (time.strftime('%Y-%m-%d %H:%M:%S'), a.by, ok, d['seconds'], d['gate']['files'], len(d['gate']['refused']),
-                                        sum(w[4] for w in worse)) + tuple(sum(r['verdict'] == v for r in d.get('check', ())) for v in ORDER))) + '\n')
+                                        sum(w[4] for w in worse)) + tuple(sum(r['verdict'] == v for r in d.get('check', ())) for v in ORDER if v != 'ACCEPTED'))) + '\n')
         out.append('report: %s' % rep)
     print(json.dumps(d) if a.json else '\n'.join(out + ['%s (%.0f s)' % ('GOOD' if ok else 'NOT GOOD', d['seconds'])]))
     return 0 if ok else 1

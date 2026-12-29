@@ -13,7 +13,7 @@ New rules are added as cases turn up, so a function in which nothing was found i
 | `data-float-bits` | 1 | 4, 36 | script | S1 | yes | 14/14 |
 | `data-image-address` | 1 | 35 | script | S1 | yes | 20/20 |
 | `decl-untrue` | 2 | 22 | reviewer (use) | S2 | yes | see audits |
-| `decl-unused` | 1 | 43 | script | S2 | yes | high |
+| `decl-unused` | 2 | 43 | script | S2 | yes | high |
 | `flow-goto` | 1 | 26 | script | - | candidate for `flow-unstructured` | 12/12 |
 | `flow-unstructured` | 2 | 26 | reviewer (body) | S1 | yes | see audits |
 | `fn-fastcall-member` | 1 | 18, 25 | script | S1 | yes | 20/20 |

@@ -30,6 +30,9 @@ def bare(name):
     return SUFFIX.sub('', name)
 
 
+INPUTS = ['symbols.txt', 'place/libs/externs.txt', 'place/libs/defined.txt', 'decompiled.txt', 'place/gamecopies.txt', 'place/drops.txt', 'place/hhdrops.txt']
+
+
 class Names:
     """The address of every name the build knows, from the files registration writes."""
 
@@ -301,7 +304,18 @@ class Compare:
                         self.unsure.append('vtable %s has other slots than before; nothing linked uses this copy' % t.label()[4:60])
                     else:
                         self.unsure.append('the code of %s changed; the build does not use this copy, so nothing proves it' % t.label()[:70])
+        had = {s.name for s in a.symbols.values() if s.external}
+        self.had = sorted(n for n in self.bind if n in had)     # names that are new for an address, but not new in this file
         self.undefined = sorted({s.name for s in b.symbols.values() if s.external and s.secnum == 0 and not s.value})
+        # names the linker has to find that the old object did not ask for
+        was = {s.name for s in a.symbols.values() if s.external and s.secnum == 0 and not s.value}
+        self.unbound = {}                                    # name no file knows -> the address it has to have
+        for n in self.undefined:
+            if n not in was and not self.b.by_name(n):
+                if n in self.bind:
+                    self.unbound[n] = self.bind[n]
+                else:
+                    self.unsure.append('asks the linker for %s, which no name file knows and nothing linked uses' % n[:90])
         self.defined = sorted({s.name for t in b.sections for s in t.symbols if s.external})
         self.was_defined = sorted({s.name for t in a.sections for s in t.symbols if s.external})
 
@@ -319,7 +333,7 @@ def job(args):
         c = Compare(a, b, _names, os.path.splitext(os.path.basename(path))[0], game)
     except Exception as e:                                   # never let a reading error pass as equal
         return dict(path=path, verdict='UNDECIDED', diff=[], unsure=['cannot read the objects: %r' % e], extra=[], ren={},
-                    bind={}, kind={}, functions=0, undefined=[], defined=[], was_defined=[])
+                    bind={}, kind={}, functions=0, unbound={}, undefined=[], defined=[], was_defined=[])
     return dict(path=path, verdict=c.verdict, diff=c.diff, unsure=c.unsure, extra=c.extra, functions=c.functions,
-                ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, undefined=c.undefined, defined=c.defined,
+                ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, undefined=c.undefined, defined=c.defined, had=c.had, unbound=c.unbound,
                 was_defined=c.was_defined)

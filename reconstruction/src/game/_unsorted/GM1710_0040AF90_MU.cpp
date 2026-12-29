@@ -171,6 +171,7 @@ public:
 	virtual void S21() = 0;
 	virtual int S22(int index) = 0;                        // +0x58
 };
+// the Mac build has GetAdvisor(id) at +0x1C of the advisor system
 extern cSC4AdvisorSystemI_0040AF90 *gAdvisorSystem_0040AF90;   // 0x00B207C0
 
 extern float gInvalidFloat_0040AF90;             // 0x00B207C8

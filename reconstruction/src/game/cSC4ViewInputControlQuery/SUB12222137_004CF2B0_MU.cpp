@@ -209,6 +209,8 @@ extern cISC4LotManager_004CF2B0 *DAT_00b43d08_004CF2B0;
 // 0x004C4C90 (integrated, GM1239_004C4C90_M.cpp)
 #pragma code_seg()
 
+// DescribeQuery frees the strings that three functions (004CD820 and 004CE8A0 among them) fill without a vtable store,
+// so the bodies of these were visible there.
 class cISC4PopulationMap_004CF2B0
 {
 public:

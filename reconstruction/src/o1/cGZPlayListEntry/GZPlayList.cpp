@@ -108,10 +108,13 @@ public:
 };
 
 
+// the object at +0x40 of a disk station is its song
 #define B(o) (*(uint8_t *)((char *)this + (o)))
 #define W(o) (*(uint32_t *)((char *)this + (o)))
 #define STR(o) (*(cRZString *)((char *)this + (o)))
 
+// cRZRadio is also reached through its cIGZRadio part at +0x1C
+// and through its message sink at +0x20
 #pragma code_seg(".text$008D3C38")
 cGZPlayListEntry::cGZPlayListEntry(const cGZPlayListEntry &o) : title(o.title), path(o.path), length(o.length)
 {

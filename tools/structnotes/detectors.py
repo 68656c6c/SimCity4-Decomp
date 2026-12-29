@@ -65,13 +65,39 @@ FILE_RAW = {'tool-marker': rx(r'^//@@\w+.*|^// submitted:.*|^// merge-(?:into|va
 HEADER = {'shape-macro': rx(r'^[ \t]*#[ \t]*if(?:n?def)?[ \t]+[^\n]*SC4_MODEL_\w+')}
 
 
+OBJECT = re.compile(r'\bselectany\b|^(?:else|return|throw|delete|goto)\b|^[^(]*\w\s*\(\s*["\'\d&-]')     # defines data, or is a statement
+PASTE = re.compile(r'(\w*)\s*##\s*(\w*)')
+WORDS = re.compile(r'\w+')
+
+
 def unused_declarations(source):
-    """Prototypes and types whose name occurs once in the file."""
+    """Prototypes and types whose name occurs once in the file. Not: objects, specialisations of a template, types of which another
+    name or an enumerator is used, names a macro puts together with ##."""
     seen = {}
-    for w in re.findall(r'\w+', source.mask):
+    for w in WORDS.findall(source.mask):
         seen[w] = seen.get(w, 0) + 1
-    protos = [n for n, t in source.decls.items() if '(' in t and not t.startswith(('typedef', 'template', 'extern template'))]
-    return [n for n in protos + list(source.types) if seen.get(n) == 1]
+    ends = set()
+    for text in source.macros.values():
+        for x, y in PASTE.findall(text) if '##' in text else ():
+            ends |= {(x, ''), ('', y)}
+    ends.discard(('', ''))
+
+    def pasted(name):
+        return any(name.startswith(x) and name.endswith(y) and name[len(x):len(name) - len(y)] in seen for x, y in ends)
+
+    def lives_on(name):
+        _, body, a, e = source.types[name]
+        head = source.mask[a:source.mask.index('{', a)]
+        if re.match(r'\s*template\s*<\s*>', head) or re.search(r'\b%s\s*<' % name, head):
+            return True
+        tail = source.mask[a:e].rpartition('}')[2]
+        if not re.match(r'\s*typedef\b', head):
+            return bool(tail.strip(' \t\n;')) or \
+                bool(re.search(r'\benum\b', head)) and any(seen[w] > 1 for w in WORDS.findall(source.mask[a + len(head):e]) if w in seen)
+        return any(seen[w] > 1 for w in WORDS.findall(tail))
+    protos = [n for n, t in source.decls.items() if '(' in t and not t.startswith(('typedef', 'template', 'extern template')) and not OBJECT.search(t)]
+    return [n for n in protos if seen.get(n) == 1 and not pasted(n)] + \
+        [n for n in source.types if seen.get(n) == 1 and not pasted(n) and not lives_on(n)]
 
 
 def hits(table, names, text, shown, group=None):

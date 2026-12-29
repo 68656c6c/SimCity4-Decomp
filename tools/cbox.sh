@@ -14,48 +14,75 @@ IMG=${SC4_IMG:-icl-vs2003:latest}
 # one container per checkout: sc4b-<sha1 of the lower-cased buildroot path>[:8] (tools/layout.py box_name)
 BOX=${SC4_BOX:-sc4b-$(printf %s "$(cygpath -m "$D/buildroot" | tr A-Z a-z)" | sha1sum | cut -c1-8)}
 
+# lock NAME: one caller at a time (mkdir is atomic); a lock older than two minutes was left by a caller that died
+held=
+lock() {
+  l="$D/work/.$1.lock"
+  i=0
+  until mkdir "$l" 2>/dev/null; do
+    [ -n "$(find "$l" -maxdepth 0 -mmin +2 2>/dev/null)" ] && rmdir "$l" 2>/dev/null && continue
+    i=$((i + 1))
+    [ $i -gt 600 ] && { echo "cbox: cannot get $l" >&2; return 1; }
+    sleep 0.2
+  done
+  held="$held $1"
+}
+unlock() { rmdir "$D/work/.$1.lock" 2>/dev/null; held=${held% $1}; }
+trap 'for x in $held; do rmdir "$D/work/.$x.lock"; done' EXIT
+trap 'exit 130' INT TERM
+
 ensure() {
-  docker image inspect -f '{{.Id}}' "$IMG" >/dev/null 2>&1 || {
-    echo "cbox: docker image $IMG not found - build it from buildenv/ first" >&2
+  now=$(docker image inspect -f '{{.Id}}' "$IMG" 2>/dev/null) || {
+    echo "cbox: docker image $IMG not found (or docker does not answer) - build it from buildenv/ first" >&2
     exit 1
   }
+  [ "$(docker container inspect -f '{{.State.Running}} {{.Image}}' "$BOX" 2>/dev/null)" = "true $now" ] && return
+  lock cbox || exit 1                     # the first callers come together: one starts, the others wait for it
+  start_box || exit 1
+  unlock cbox
+}
+
+start_box() {
   cur=$(docker container inspect -f '{{.Image}}' "$BOX" 2>/dev/null) || cur=
-  if [ -n "$cur" ] && [ "$cur" != "$(docker image inspect -f '{{.Id}}' "$IMG")" ]; then
+  if [ -n "$cur" ] && [ "$cur" != "$now" ]; then
     docker rm -f "$BOX" >/dev/null        # stale: created from an older image
     cur=
   fi
   if [ -z "$cur" ]; then
-    # concurrent first callers race on the name; losing the race is fine.
     # The keep-alive loop is the container's main process: entry.cmd (the
     # ENTRYPOINT) still runs first, creating the junctions, and a bare cmd.exe
     # would exit on EOF stdin and take the container with it.
-    docker run -d --name "$BOX" --isolation=process \
+    say=$(docker run -d --name "$BOX" --isolation=process \
       -v "$(cygpath -w "$D/buildroot"):C:\SimCity4" "$IMG" \
-      powershell -NoProfile -Command 'while ($true) { Start-Sleep -Seconds 3600 }' \
-      >/dev/null 2>&1 ||
-      docker container inspect "$BOX" >/dev/null 2>&1 || {
-        echo "cbox: could not start $BOX" >&2
-        exit 1
-      }
+      powershell -NoProfile -Command 'while ($true) { Start-Sleep -Seconds 3600 }' 2>&1)
   elif [ "$(docker container inspect -f '{{.State.Running}}' "$BOX")" != true ]; then
-    docker start "$BOX" >/dev/null
+    say=$(docker start "$BOX" 2>&1)
+  else
+    return 0
   fi
+  [ "$(docker container inspect -f '{{.State.Running}}' "$BOX" 2>/dev/null)" = true ] && return 0
+  echo "cbox: could not start $BOX: $say" >&2
+  return 1
 }
+
+fresh() { [ -n "$(find "$D/buildroot/try/q/heartbeat" -mmin -1 2>/dev/null)" ]; }
 
 # start the job server once per container (one docker exec -d) when its heartbeat is stale
 serve() {
-  hb="$D/buildroot/try/q/heartbeat"
+  fresh && return
   # (23 Dec) if the heartbeat stays stale (file locked, server hung), start at most one server a minute:
   # a server per compile filled the memory with job servers.
   tried="$D/work/.cserve_try"
-  if [ -z "$(find "$hb" -mmin -1 2>/dev/null)" ] && [ -z "$(find "$tried" -mmin -1 2>/dev/null)" ]; then
+  lock cserve || return                   # whoever comes second waits here until the first has started it
+  if ! fresh && [ -z "$(find "$tried" -mmin -1 2>/dev/null)" ]; then
     touch "$tried"
     ensure
     mkdir -p "$D/buildroot/try/q"
     cp "$D/tools/cserve.ps1" "$D/buildroot/try/cserve.ps1"
     docker exec -d "$BOX" powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\SimCity4\try\cserve.ps1' >/dev/null 2>&1
-    for i in 1 2 3 4 5 6 7 8 9 10; do [ -n "$(find "$hb" -mmin -1 2>/dev/null)" ] && break; sleep 1; done
+    for i in 1 2 3 4 5 6 7 8 9 10; do fresh && break; sleep 1; done
   fi
+  unlock cserve
 }
 
 case "${1:-ensure}" in

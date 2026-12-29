@@ -14,7 +14,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import struct_notes                                            # noqa: E402
-from structnotes import cxx, index, packet, rules, store        # noqa: E402
+from structnotes import cxx, detectors, index, packet, rules, store        # noqa: E402
 from structnotes.status import Status                           # noqa: E402
 
 STORE = os.path.join(HERE, '..', 'structural')
@@ -158,6 +158,38 @@ class Base(unittest.TestCase):
     def cov(self, sid, rule='flow-unstructured'):
         st = self.r.st()
         return st.covered(st.subjects[sid], st.rules[rule])
+
+
+class Scanner(unittest.TestCase):
+    def kinds(self, text):
+        m = cxx.clean(text)[1]
+        return [(k, ' '.join(m[a:e].split())[-12:]) for k, a, _, e in cxx.items(m)]
+
+    def test_equals_sign_in_a_function_header(self):
+        after = '\nstruct After { int a; bool Get(int x); };'
+        for head in ('inline bool operator==(const T &a, const T &b) {', 'T &T::operator=(const T &o)\n{', 'bool operator<=(T a, T b) {',
+                     'T &operator [] (int i) {', 'template <class A = int> void f(A a) {', 'template <class A> bool operator!=(const X<A> &, int) {',
+                     'bool f(int a = 3) {', 'void T::operator()(int a) {'):
+            s = cxx.Source(head + ' return 1; }' + after)
+            self.assertEqual((len(s.funcs), list(s.types), s.decls), (1, ['After'], {}), head)
+
+    def test_initialised_data_goes_to_its_semicolon(self):
+        for head in ('int a[] = {', 'T x = {', '__declspec(selectany) T x = {', 'static const T *const names[2] = {', 'T x[f(2)] = {'):
+            s = cxx.Source(head + ' 1, 2 };\nvoid g(int);')
+            self.assertEqual((s.funcs, len(s.decls)), ([], 2), head)
+
+    def test_library_macros_and_byte_order_mark(self):
+        s = cxx.Source('\xef\xbb\xbf#include "a.h"\n_STLP_BEGIN_NAMESPACE\nstruct A { int a; };\n_STLP_END_NAMESPACE\nstruct B { int b; };')
+        self.assertEqual((s.includes, list(s.types)), (['a.h'], ['A', 'B']))
+
+    def test_unused_declarations(self):
+        def dead(text):
+            return sorted(detectors.unused_declarations(cxx.Source(text)))
+        self.assertEqual(dead('int f(int a);\nint g(...);\nstruct A { int a; };\nint h(u32, int (*)(int));\n__declspec(dllimport) int __stdcall w(int);\n'
+                              'enum E { kOne };'), ['A', 'E', 'f', 'g', 'h', 'w'])
+        self.assertEqual(dead('__declspec(selectany) T g(1);\nstatic const std::string s("-");\ntemplate <> struct Q<char> { int a; };\n'
+                              'struct R<int *> { int a; };\nenum E { kOne, kTwo };\nint x = kTwo;\ntypedef struct S { int a; } SS;\nSS *p;\n'
+                              'struct O { int a; } object;\n#define G(a) DAT_##a()\nint DAT_00b43d44();\nint y = G(00b43d44);\n'), [])
 
 
 class Refactors(Base):

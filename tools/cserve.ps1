@@ -6,6 +6,8 @@
 # in parallel as they did with one exec each.
 $q = 'C:\SimCity4\try\q'
 New-Item -ItemType Directory -Force $q | Out-Null
+# one server for one queue: the file stays open as long as this one lives, a second server cannot open it
+try { $own = [System.IO.File]::Open((Join-Path $q 'server.lock'), 'OpenOrCreate', 'ReadWrite', 'None') } catch { exit }
 $hb = Join-Path $q 'heartbeat'
 $n = 0
 while ($true) {

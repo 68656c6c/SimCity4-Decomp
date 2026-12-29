@@ -1,13 +1,17 @@
 """Tests of tools/name_evidence.py: python tests/test_name_evidence.py [-v]. Small made-up claims, no game files, a second."""
 import collections
+import contextlib
+import io
 import json
 import os
 import sys
 import tempfile
+import types
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import name_evidence                                                      # noqa: E402
 from nameproof import choices, model, records, sources                     # noqa: E402
 
 VA = '00401000'
@@ -40,6 +44,32 @@ class Names(unittest.TestCase):
         self.assertEqual(sources.was({'fix': 'gzcom; was cFoo::Init()'}), 'cFoo::Init()')
         self.assertEqual(sources.was({'fix': 'order; was blank'}), '')
         self.assertEqual(sources.was({}), '')
+
+
+class Show(unittest.TestCase):
+    def app(self):
+        d = types.SimpleNamespace(size={VA: (10, 'game'), '00402000': (10, 'game')}, claims={}, ours={}, offset={'T8': 8},
+                                  tables={VA: [('T8', 'cFoo', 3, set())], '00402000': [('T8', 'cFoo', 4, set()), ('T0', 'cFoo', 4, set())]})
+        a = name_evidence.App.__new__(name_evidence.App)
+        a.d, a.said, a.candidates = d, {}, lambda va: []
+        a.m = types.SimpleNamespace(state=lambda va, cs: 'nothing')
+        a.choices, a.classes = lambda: ({}, {}), dict
+        return a
+
+    def show(self, *words):
+        with contextlib.redirect_stdout(io.StringIO()) as o, contextlib.redirect_stderr(io.StringIO()) as e:
+            rc = name_evidence.show(self.app(), types.SimpleNamespace(words=list(words), limit=None, json=False))
+        return rc, o.getvalue(), e.getvalue()
+
+    def test_every_symbol_of_the_line(self):
+        rc, out, _ = self.show(VA, '00402000')
+        self.assertEqual((rc, 'fn:' + VA in out, 'fn:00402000' in out), (0, True, True))
+        rc, out, err = self.show(VA, '00403000')
+        self.assertEqual((rc, 'fn:' + VA in out, '00403000' in err), (1, True, True))
+
+    def test_interface_part(self):
+        self.assertIn('part at +8 of cFoo (table T8)', self.show(VA)[1])
+        self.assertNotIn('part at', self.show('00402000')[1])                              # also in a table of the object itself
 
 
 class Grades(unittest.TestCase):

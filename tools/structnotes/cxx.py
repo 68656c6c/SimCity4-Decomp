@@ -47,6 +47,8 @@ def bare_text(text):
 def clean(raw):
     """(code, mask), both as long as the text: comments blanked; in mask, string contents too."""
     raw = raw.replace('\r\n', '\n').replace('\r', '\n').replace('\\\n', '  ')
+    if raw.startswith('\xef\xbb\xbf'):                         # a byte order mark, read as latin-1
+        raw = '   ' + raw[3:]
 
     def blank(m):
         s = m.group(0)
@@ -66,6 +68,19 @@ def tokens(code):
 
 
 BRACE = re.compile(r'[{}]')
+# what may hold an = or a ( before an item says what it is: the name of an operator, default template arguments, __declspec(...)
+NOT_INIT = re.compile(r'\boperator\s*[^\s\w(]+|\btemplate\s*<[^()]*?>(?=\s*\w)|\b__declspec\s*\([^()]*\)')
+NO_CODE = re.compile(r'(?m)^[ \t]*#[^\n]*|\b_STLP_(?:TEMPLATE_NULL|(?:BEGIN|END)_NAMESPACE)\b')
+
+
+def initialised(head):
+    """Is there an = outside brackets?"""
+    if '=' not in head:
+        return False
+    head, n = NOT_INIT.sub(' ', head), 1
+    while n:
+        head, n = re.subn(r'\([^()]*\)', ' ', head)
+    return '=' in head
 
 
 def close(mask, i):
@@ -103,7 +118,7 @@ def items(mask, lo=0, hi=None):
             q = mask.find(';', end)
             end = hi if q < 0 else q + 1
             out.append(('type', start, m.start(), end))
-        elif '=' in h.split('(')[0]:
+        elif initialised(h):
             q = mask.find(';', end)
             end = hi if q < 0 else q + 1
             out.append(('data', start, m.start(), end))
@@ -138,7 +153,7 @@ class Source:
     def __init__(self, raw):
         self.raw = raw.replace('\r\n', '\n').replace('\r', '\n').replace('\\\n', '  ')     # same offsets as code and mask
         self.code, self.mask = clean(raw)
-        nopp = re.sub(r'(?m)^[ \t]*#[^\n]*', lambda m: ' ' * len(m.group(0)), self.mask)
+        nopp = NO_CODE.sub(lambda m: ' ' * len(m.group(0)), self.mask)     # directives, macros of the library that open an item
         self.types, self.funcs, self.decls = {}, [], {}
         self.macros = {m.group(1): self.code[m.start(2):m.end(2)] for m in DEFINE.finditer(self.mask)}
         self.includes = INCLUDE.findall(self.code)

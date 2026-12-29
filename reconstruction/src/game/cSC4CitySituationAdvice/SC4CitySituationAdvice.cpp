@@ -215,6 +215,7 @@ public:
 
 class cISC4Advice;
 
+// gAdviceCounter: 0x00B207C4
 
 // text reference: a cRZString plus a three-word key (class derived from cRZString,
 // vtable 0x00A812F8; constructor at 0x00417A30)

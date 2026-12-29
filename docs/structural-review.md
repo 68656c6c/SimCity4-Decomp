@@ -106,8 +106,8 @@ About one reader finding in six quotes the same code as a script issue, so the t
 |---|---|
 | `deal NAME --out DIR --type T` or `--rule R` | which files belong to whom? Writes disjoint shards with the linter's findings |
 | `check` | do the changed sources, and all that include a changed header, still give the same objects? |
-| `ratchet` | does no rule count higher in a touched file? |
-| `gate --shard S` | only the shard's files; no new pragma, assembly, `volatile`, include, define of a reserved name or other line ending? |
+| `ratchet` | does no rule count higher in a touched file? It prints two figures: *occurrences* (each repeat counts, candidates too) and *issues* as `review history` counts them (a repeat in one function once, unused declarations once per file, no candidates; a type that several files defined before the change still counts as such, so the history can fall by more) |
+| `gate --shard S` | only the shard's files; no new pragma, assembly, `volatile`, include, define of a reserved name or other line ending? No member or virtual function gone from a type that stays (unless `may_lose` in the shard names the type)? |
 | `verify --shard S` | all of these, with a report |
 | `ledger` | is every row of `decompiled.txt` still there? |
 | `register` | maintainers: put the changed linker names into the name files and build once |
@@ -117,6 +117,23 @@ the same thing. A new name for an address is accepted if nothing contradicts it,
 **UNDECIDED** says what could not be compared, for example an inline copy that the build does not use. After somebody has looked,
 `register --accept FILE` takes it. `check` does not prove that the program links: a virtual function renamed in one file while its base class is
 in another gives equal objects and fails in the linker. It warns when a replaced name is used by files outside the set; the full build decides. A function whose code has to change goes the normal way (`tools/intq2.py`).
+
+**What the patch takes away** shows in no byte, so `gate` and `verify` list it for the reader: bases, pragmas and comments gone from what stays,
+members that a shared type lacks compared with the private one it replaces, comments that are nowhere in the source any more (a warning when no source and
+no table has the address in it now; decompiler warnings are only counted), and method names that differ from the original name of their address where the patch
+brought the difference. These are questions, not refusals: a base may be wrong, a comment untrue.
+
+A new declaration can give a **called function or a global another linker name** without a change in the bytes. `check` compares the address with
+the name files: another address is DIFFERENT; a name that no file knows and nothing linked uses is UNDECIDED; a name that no file knows but whose address the
+bytes prove is listed under `LINK:`. `register` writes these names; a build without `register` does not find them.
+
+A count may **rise because the linter sees better**, for example when a field that receives a vtable gets the name `vtable`. `ratchet` shows the new finding and the
+statement it was before. A person who agrees writes it into the shard, `"accepted_rises": [{"file": "...", "rule": "...", "to": 1, "reason": "..."}]`; an UNDECIDED
+file likewise with `"accepted": {"file": "reason"}`. The reasons stay with the shard and appear in every report.
+
+`register` takes over the object check of `verify` when the hashes of everything it depends on are the same (sources and headers before and after, options,
+compilers, name files, maps, the tools, the container image). Otherwise it compares again.
+For files that are committed already, name the commit before them: `check --base COMMIT FILES`.
 
 `tests/struct_objects.py` puts deliberate errors into real sources and checks that `check` sees them.
 
@@ -162,3 +179,6 @@ seconds, or about 40 when the previous state has to be read from git. If that fa
 After a change: `rules lock` (it refuses a changed meaning without a new version; `--editorial <id>` for wording only), then
 `rules render --doc docs/decompilation-levels.md > docs/structural-rules.md` (`python tools/struct_notes.py rules ...`), then `struct_history.py rebuild`
 if a script rule or detector changed. Tests: `python tests/test_structnotes.py`.
+
+On 29 December 2026 the scanner learned that `operator==(...) {` starts a function (it had read on into the next class), and `decl-unused` (version 2) stopped
+counting objects, specialisations, enums with a used enumerator and names built with `##`. The table was computed again: 88 functions more, 39 issues fewer.

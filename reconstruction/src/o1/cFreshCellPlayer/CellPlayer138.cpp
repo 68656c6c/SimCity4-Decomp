@@ -109,6 +109,7 @@ public:
 	virtual int32_t GetValueC() = 0;
 };
 
+// the voice's other interface (used by Stop): slot 0x50 takes three arguments there
 
 class cBDD9D7A5Base
 {

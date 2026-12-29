@@ -65,7 +65,7 @@ fix = "Give the field, parameter or variable its pointer type."
 
 [[rule]]
 id = "decl-unused"
-version = 1
+version = 2
 title = "Declarations the file never uses"
 requirement = { 43 = "No dead declarations" }
 subjects = ["file"]

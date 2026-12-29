@@ -139,6 +139,7 @@ public:
 	tIter erase(tIter pos);   // 0x00968C53
 	void clear();             // 0x009677E6
 };
+// RecordData derives from cRZString
 
 // value of the record map
 class tRecData

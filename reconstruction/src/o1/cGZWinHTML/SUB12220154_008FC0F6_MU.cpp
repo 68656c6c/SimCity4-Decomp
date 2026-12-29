@@ -113,6 +113,7 @@ template <int O, class R_008FC0F6, class A, class B, class C, class D, class E, 
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 
 struct sRectN_008FC0F6 { int l, t, r, b; void Offset(int dx, int dy) { l += dx; r += dx; t += dy; b += dy; } };
+// OnMsg of the HTML window gets top + 0xdc as `this`
 
 struct sStrR2_008FC0F6 { void *vt; std::string s; unsigned rc; sStrR2_008FC0F6(); };   // 0x578390 (dtor: free only)
 

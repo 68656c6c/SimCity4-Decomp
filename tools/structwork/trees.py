@@ -1,7 +1,9 @@
 """The source before and after: which files changed, which files that reaches, and both compiled exactly as build.bat does,
 in a folder of their own (buildroot/try/struct/<pid>), so nothing the build uses is touched."""
 import collections
+import hashlib
 import io
+import json
 import os
 import re
 import shutil
@@ -14,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import flagcheck  # noqa: E402
 import layout  # noqa: E402
 from shell import SH  # noqa: E402
+from structnotes import cxx  # noqa: E402
 from structwork import objeq  # noqa: E402
 
 ROOT = layout.ROOT
@@ -23,6 +26,71 @@ RSP = {'game': '@flags.rsp', 'o1': '@flags_o1.rsp', 'eh': '@flags.rsp /EHsc', 'o
 INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*(?:["<]([^">\n]+)[">]|(\S+))', re.M)
 
 IDENT = re.compile(r'^(?:\?|_|@)?([A-Za-z_]\w*)')
+
+
+LINKER = re.compile(r'\?([A-Za-z_]\w*)@((?:[A-Za-z_]\w*@)*)@')
+
+
+def pasted(macro, name):
+    """can this macro, '(a, b) text', put the name together with ##?"""
+    params = re.match(r'\(([^()]*)\)', macro)
+    params = set(re.findall(r'\w+', params.group(1))) if params else set()
+    return any(re.fullmatch(''.join(r'\w*' if p in params else re.escape(p) for p in re.findall(r'\w+', c)), name)
+               for c in re.findall(r'\w*(?:\s*##\s*\w*)+', macro))
+
+
+def meant_before(name, text, heads):
+    """Could the source before the edit already have meant something by this linker name? False only when that is impossible: nothing in
+    the file or in the headers it includes (`heads`: their text) declares a function of this name in this class, or outside all classes."""
+    m = LINKER.match(name)
+    if not m:
+        return True
+    method, scope = m.group(1), m.group(2).split('@')[:-1]
+    s = cxx.Source(text)
+    word = re.compile(r'\b%s\b' % re.escape(method))
+    if any(word.search(t) or pasted(t, method) for t in s.macros.values()):
+        return True
+    if scope:
+        cls = scope[0]
+        if re.search(r'\b%s\b' % cls, heads) and word.search(heads):
+            return True
+        if len(re.findall(r'\b%s\b' % cls, s.mask)) == 0:
+            return False
+        if len(scope) > 1 or re.search(r'\b(?:typedef|using)\b[^;]*\b%s\s*;' % cls, s.mask) or re.search(r'\b%s\s*::\s*%s\b' % (cls, method), s.mask):
+            return True
+        bodies = re.findall(r'\b(?:class|struct|union)\s+(?:__declspec\s*\([^()]*\)\s*)?%s\b[^;{}()]*\{' % cls, s.mask)
+        return len(bodies) != (cls in s.types) or bool(bodies and word.search(clean_body(s, cls)))
+    if word.search(heads):
+        return True
+    inside = [(s.mask.index('{', a), e) for _, _, a, e in s.types.values()]
+    for m in word.finditer(s.mask):
+        if any(a < m.start() < e and 'friend' not in s.mask[a:e] for a, e in inside):
+            continue                                           # a member of some class
+        if not re.search(r'(?:\w\s*::|->|\.)\s*\Z', s.mask[max(0, m.start() - 40):m.start()]):
+            return True
+    return False
+
+
+def clean_body(source, name):
+    _, _, a, e = source.types[name]
+    return source.mask[a:e]
+
+
+def closure(text, folder):
+    """the text of all project headers a source includes, found by file name"""
+    out, todo, seen = [], [text], set()
+    while todo:
+        for a, _ in INCLUDE.findall(todo.pop()):
+            a = a.replace('\\', '/').lstrip('./')
+            if a and a not in seen:
+                seen.add(a)
+                for p in (os.path.join(folder, a), os.path.join(folder, 'stl', a)):
+                    if os.path.isfile(p):
+                        with open(p, encoding='latin-1') as f:
+                            out.append(f.read())
+                        todo.append(out[-1])
+                        break
+    return '\n'.join(out)
 
 
 class Fail(Exception):
@@ -79,8 +147,9 @@ def _names_in(path):
     return {(a.replace('\\', '/').rsplit('/', 1)[-1] if a else '*').lower() for a, _ in INCLUDE.findall(text)} if '#' in text else set()
 
 
-def includers(headers, root=ROOT):
+def includers(headers, root=None):
     """Sources that include one of the headers, directly or not. By file name only, so rather too many than too few."""
+    root = root or ROOT
     everything = any(h.startswith(INC + 'stl/') for h in headers)       # STLport's own headers include those
     want = {h.rsplit('/', 1)[-1].lower() for h in headers} | {'*'}
     heads, srcs = {}, {}
@@ -104,9 +173,11 @@ def scope(ref, files=None):
     ch = [(s, p) for s, p in changed(ref) if p.startswith((SRC, INC))]
     if files:
         want = {os.path.relpath(os.path.abspath(f), ROOT).replace(os.sep, '/') for f in files}
-        missing = want - {p for _, p in ch}
-        if missing:
-            raise Fail('not changed against %s: %s' % (ref, ' '.join(sorted(missing))[:300]))
+        nowhere = [p for p in want if not os.path.exists(os.path.join(ROOT, p)) and p not in {q for _, q in ch}]
+        if nowhere:
+            raise Fail('no such file: %s' % ' '.join(sorted(nowhere))[:300])
+        if not want & {p for _, p in ch}:
+            raise Fail('none of these files differs from %s. If the change is committed, name the commit before it: --base COMMIT, or --shard S for the base of the shard' % ref)
         left = [p for s, p in ch if p.startswith(INC) and p not in want]
         if left:
             raise Fail('headers changed too, name them or give no files: %s' % ' '.join(left)[:300])
@@ -161,7 +232,9 @@ def compile_side(top, sources, jobs):
         r = subprocess.run([SH, os.path.join(ROOT, 'tools', 'cbox.sh'), 'run', 'cmd', '/c', '%s\\j%d.bat' % (win, k)], capture_output=True)
         o = os.path.join(top, 'o%d.txt' % k)
         if not os.path.exists(o):
-            raise Fail('the build container did not run: %s' % (r.stdout + r.stderr).decode(errors='replace')[-300:])
+            raise Fail('the build container did not run (%s, exit code %d): %s' % (
+                layout.box_name(), r.returncode, (r.stdout + r.stderr).decode(errors='replace').strip()[-400:] or
+                'it gave no reason; look at `docker ps -a` and `./sc4 doctor`'))
         with open(o, encoding='latin-1') as f:
             return f.read()
     with ThreadPoolExecutor(jobs) as ex:
@@ -175,8 +248,75 @@ def compile_side(top, sources, jobs):
     return bad
 
 
-def check(ref, files=None, jobs=2, keep=False, say=lambda s: None):
-    """[result of objeq.job] for every source the change reaches; compile errors as verdict ERROR"""
+STORE = os.path.join('.local', 'structural', 'check')
+
+
+def fingerprint(ref, files=None):
+    """A hash of everything the object check depends on: both versions of the sources and of all headers, build script, options,
+    compilers and libraries, name files and maps, this code, the image of the build container. None when that cannot be told."""
+    r = subprocess.run(['docker', 'image', 'inspect', '-f', '{{.Id}}', os.environ.get('SC4_IMG', 'icl-vs2003:latest')], capture_output=True)
+    if r.returncode or not r.stdout.strip():
+        return None
+    ch, todo = scope(ref, files)
+    old, h = old_texts(ref, todo), hashlib.sha256()
+
+    def add(name, data):
+        h.update(('%s %s\n' % (name, 'none' if data is None else hashlib.sha256(data).hexdigest())).encode())
+    add('image', r.stdout)
+    add('headers before', git('rev-parse', '%s:%s' % (ref, INC.rstrip('/'))))
+    for s, p in ch:
+        add('%s %s' % (s, p), new_text(p))
+    for p in todo:
+        add('before ' + p, old[p])
+        add('after ' + p, new_text(p))
+    recon = 'reconstruction/'
+    fs = [recon + f for f in objeq.INPUTS + ['build.bat', 'flags.rsp', 'flags_o1.rsp', 'flags_od.rsp']]
+    fs += [recon + 'place/src/%s.map' % os.path.splitext(os.path.basename(p))[0] for p in todo]
+    fs += ['tools/' + f for f in ('coff.py', 'layout.py', 'flagcheck.py', 'cbox.sh', 'cjob.py', 'cserve.ps1', 'structnotes/cxx.py', 'structwork/objeq.py', 'structwork/trees.py')]
+    for f in fs:
+        add(f, new_text(f))
+    todo = [os.path.join(d, f) for top in (os.path.join(ROOT, INC), os.path.join(layout.BUILDROOT, 'ThirdParty')) for d, _, l in os.walk(top) for f in l]
+    with ThreadPoolExecutor(4) as ex:
+        for p, x in sorted(zip(todo, ex.map(new_text, todo))):
+            add(os.path.relpath(p, ROOT), x)
+    return h.hexdigest()
+
+
+def stored(key):
+    """what a check with exactly these inputs found, or None"""
+    try:
+        with open(os.path.join(ROOT, STORE, key + '.json'), encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def store(key, res):
+    d = os.path.join(ROOT, STORE)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, key + '.new'), 'w', encoding='utf-8') as f:
+        json.dump(res, f)
+    os.replace(os.path.join(d, key + '.new'), os.path.join(d, key + '.json'))
+    for f in sorted((os.path.join(d, f) for f in os.listdir(d)), key=os.path.getmtime)[:-4]:
+        os.remove(f)
+
+
+def check(ref, files=None, jobs=2, keep=False, say=lambda s: None, proof=None):
+    """(changes, [result of objeq.job]) for every source the change reaches; compile errors as verdict ERROR. proof: 'keep' stores the
+    result under the hash of its inputs, 'use' takes a stored one when every input is still the same."""
+    key = fingerprint(ref, files) if proof else None
+    if proof == 'use' and key:
+        res = stored(key)
+        if res is not None:
+            say('objects: the check of these %d sources is taken from verify, every input has the same hash' % len(res))
+            return scope(ref, files)[0], res
+    ch, res = compare(ref, files, jobs, keep, say)
+    if key and not any(r['verdict'] == 'ERROR' for r in res) and fingerprint(ref, files) == key:
+        store(key, res)
+    return ch, res
+
+
+def compare(ref, files, jobs, keep, say):
     ch, todo = scope(ref, files)
     gone = [p for s, p in ch if s == 'D' and is_source(p)]
     old = old_texts(ref, todo)
@@ -209,7 +349,7 @@ def check(ref, files=None, jobs=2, keep=False, say=lambda s: None):
         else:
             res += [objeq.job(w) for w in work]
         for r in res:                                        # a "new" name that the file already had for something else
-            words = None
+            words = heads = None
             for a, b in r.get('ren', {}).items():
                 for n in b:
                     x, y = [IDENT.search(z) for z in (a, n)]
@@ -219,7 +359,11 @@ def check(ref, files=None, jobs=2, keep=False, say=lambda s: None):
                             r['unsure'].append('%s names %08X, but carries another address' % (n[:60], r['bind'][n]))
                             r['verdict'] = 'UNDECIDED' if r['verdict'] == 'EQUAL' else r['verdict']
                         words = words or set(re.findall(r'\w+', old[r['path']].decode('latin-1')))
-                        if y.group(1) in words:
+                        if n in r.get('had', ()) or y.group(1) in words:
+                            text = old[r['path']].decode('latin-1').replace('\r\n', '\n')
+                            heads = closure(text, os.path.join(top, 'a', 'include')) if heads is None else heads
+                            if n not in r.get('had', ()) and not meant_before(n, text, heads):
+                                continue
                             r['unsure'].append('%s took the place of %s, and both names were in the file before' % (n[:60], a[:60]))
                             r['verdict'] = 'UNDECIDED' if r['verdict'] == 'EQUAL' else r['verdict']
         one = {}                                             # a new name has one address in the whole program

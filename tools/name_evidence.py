@@ -1,6 +1,6 @@
 """name_evidence: is a name the developers' own? Proposed names, the evidence for and against each (docs/name-evidence.md).
 
-    show <symbol>                       fn:0046AEC0, an address, Class::method, or slot:cIGZWin:55
+    show <symbol> ...                   fn:0046AEC0, an address, Class::method, or slot:cIGZWin:55
     worst [--measured] [--generated]    functions whose original name is available while our source has another (or a generated) one
     review-queue                        functions where one more piece of evidence would decide, most called first
     recheck                             chosen and original names that today's evidence no longer supports; it only reports
@@ -178,11 +178,17 @@ def public(c):
                 statements=[{k: r[k] for k in ('op', 'by', 'why', 'cites', 'hard', 'id') if k in r} for r in c['readers']])
 
 
+def parts(app, va):
+    """[dict(table, class, offset)] when every table with this function belongs to a part inside the object, else []"""
+    rows = app.d.tables.get(va, ())
+    return [dict(zip(('table', 'class', 'offset'), (t, c, app.d.offset[t]))) for t, c, _, _ in rows] if rows and all(t in app.d.offset for t, *_ in rows) else []
+
+
 def function(app, va):
     cs = app.candidates(va)
     state = app.m.state(va, cs)
     users = app.m.users(va, cs[0]['name']) if state == 'shared' else []
-    return dict(id='fn:' + va, bytes=app.d.size[va][0], region=app.d.size[va][1], ours=[dict(name=n, file=f) for n, f in app.d.ours.get(va, ())], state=state, says=SAY['one user' if users else state],
+    return dict(id='fn:' + va, bytes=app.d.size[va][0], region=app.d.size[va][1], ours=[dict(name=n, file=f) for n, f in app.d.ours.get(va, ())], parts=parts(app, va), state=state, says=SAY['one user' if users else state],
                 also=[dict(zip(('class', 'slot', 'method'), u)) for u in users],                 choices=app.choices()[0].get(va, []), classes=[r for l in app.classes().values() for r in l if va in r['functions'].split()], lua=[c[3] for c in app.d.claims.get(va, ()) if c[1] == 'L'], candidates=[public(c) for c in cs])
 
 
@@ -193,6 +199,9 @@ def print_function(s, head=True):
             print('  our source: %s   (%s)' % (o['name'], o['file']))
         if not s['ours']:
             print('  our source: not integrated')
+    for r in s['parts'][:3]:
+        print('  called through the interface part at +%d of %s (table %s): `this` points to that part, so offsets in the code are %d lower than in the object' % (
+            r['offset'], r['class'], r['table'], r['offset']))
     print('  original name: %s%s' % (s['says'], ': ' + s['candidates'][0]['name'] if s['state'] in ('original', 'estimated', 'described') else ''))
     for u in s['also'][:5]:
         print('      also in %s, slot %d%s' % (u['class'], u['slot'], ': ' + u['method'] if u['method'] else ''))
@@ -261,8 +270,10 @@ def print_evidence(s, head=True):
 
 
 def show(app, a):
-    ids = app.resolve(a.words[0]) if a.words else []
-    out = evidence(app, ids, a.limit or 5)
+    found = [app.resolve(w) for w in a.words]
+    ids = list(dict.fromkeys(i for l in found for i in l))
+    out = evidence(app, ids, a.limit or max(5, len(a.words)))
+    none = [w for w, l in zip(a.words, found) if not evidence(app, l, 1)]
     if a.json:
         print(json.dumps({'symbols': out, 'found': len(ids), 'next': ''}))
     else:
@@ -271,9 +282,9 @@ def show(app, a):
             print_evidence(s)
         if len(ids) > len(out):
             print('\n%d more (--limit)' % (len(ids) - len(out)))
-    if not out:
-        print('nothing found for %s' % ' '.join(a.words), file=sys.stderr)
-    return OK if out else FAILED
+    if none or not out:
+        print('nothing found for %s' % ' '.join(none), file=sys.stderr)
+    return FAILED if none or not out else OK
 
 
 def is_measured(b):

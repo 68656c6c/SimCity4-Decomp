@@ -54,6 +54,7 @@ protected:
 
 struct cGfxMode { int32_t width, height, bits; };
 struct cGfxModeDesc { uint32_t d0, d1, d2, bits, r0, r1, r2, r3; uint8_t b20; uint8_t pad[0x2d - 0x21]; uint8_t b2d, b2e, b2f; uint32_t d30; };
+// the driver has a member shaped like a cRZString at +0x88; only slot 13 of it is used
 #include <string>
 #include "cRZAutoRefCount.h"
 

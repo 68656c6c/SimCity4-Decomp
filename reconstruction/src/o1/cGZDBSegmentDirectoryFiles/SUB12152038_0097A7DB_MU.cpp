@@ -145,6 +145,7 @@ public:
 	void clear();             // 0x009677E6
 };
 
+// RecordData derives from cRZString
 // value of the record map
 class tRecData_0097A7DB : public cRZString
 {

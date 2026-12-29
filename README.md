@@ -25,7 +25,7 @@ toolchain, and the progress data that the numbers below come from.
 | Stage | What it means | Progress | State |
 | --- | --- | --- | --- |
 | **Matching** | the source compiles to the original bytes | 91.76% of game code, 90.75% of the executable (bytes) | being finished |
-| **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 78.06% of functions (82.37% of bytes), and in 20.97% when their types count too | rules, tools and a first survey exist; systematic repair has not started |
+| **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 78.07% of functions (82.33% of bytes), and in 20.94% when their types count too | rules, tools and a first survey exist; systematic repair has not started |
 | **Semantic** | names and comments say what things mean | 51% of names are chosen rather than generated or weak; whether they are right is not measured | names are counted; giving the rest good names has not started systematically |
 
 ### By region and status
@@ -56,13 +56,13 @@ Cumulative game-code bytes integrated, by the day each source file last changed 
 
 An issue is a place that breaks one of the [structural rules](docs/structural-rules.md).
 
-- **Counted by scripts: 85,959** in 26,011 functions (third-party code left out), 3,305 per 1,000 functions; on 2026-12-03 it was 2,926. The total grows because newly matched functions bring their issues with them.
+- **Counted by scripts: 85,912** in 26,099 functions (third-party code left out), 3,292 per 1,000 functions; on 2026-12-03 it was 2,920. The total grows because newly matched functions bring their issues with them.
 - **Seen only by a reader: about 39,000** (95% range 35,000 to 45,000). This is an estimate from a random 10% of the functions, read by a language model on 2026-12-28 and corrected by an audit. It overlaps a little with the scripts' count.
 - **Nothing found is not proof:** such a function may still have problems. New rules raise the count without the code getting worse; the script counts of all dates are then computed again.
 
 ![Structural issues added and resolved](docs/img/structure_changes.svg)
 
-Since 2026-12-03: 25,636 issues came with new functions, 8,824 appeared in existing ones and 9,607 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
+Since 2026-12-03: 25,483 issues came with new functions, 8,812 appeared in existing ones and 9,614 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 ### Names
 

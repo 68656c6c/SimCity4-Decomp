@@ -384,6 +384,8 @@ protected:
 };
 
 void __cdecl ReadObjectRef(cIGZIStream *in, uint32_t iid, void *outPtr, int flags);   // 0x005D9730
+// Table reader (no Mac name; names inferred): +0 Lua stack top, +4 stack index, +8 Lua wrapper,
+// +0xC valid flag, +0x10 a cRZString holding the last string read.
 
 #pragma code_seg(".text$00410AF0")
 bool cSC4Advisor::Read(cIGZIStream &in)

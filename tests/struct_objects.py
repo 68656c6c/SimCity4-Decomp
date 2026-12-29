@@ -1,6 +1,6 @@
 """Does `struct check` see an error? One deliberate error in each of N x 9 real sources, compiled in the build container.
 
-    python tests/struct_objects.py [N=20] [seed=1]        about 0.1 s per source
+    python tests/struct_objects.py [N=20] [seed=1] [vc6pp ...]    about 0.1 s per source; only sources of these sets
 
 Kinds: a constant, float, letter of a string, called function, called method or global changed; a function dropped; two
 members or two virtual functions swapped. Many are refused by the compiler, and some change nothing (an unused member). The
@@ -87,9 +87,9 @@ def dump(path):
              [(q.name, q.value, q.cls) for q in s.symbols]) for s in o.sections if not s.name.startswith('.debug')]
 
 
-def main(n=20, seed=1):
+def main(n=20, seed=1, *sets):
     rnd = random.Random(seed)
-    files = [p for p in trees.git('ls-files', trees.SRC).decode().split() if trees.is_source(p) and p.split('/')[2] in trees.RSP]
+    files = [p for p in trees.git('ls-files', trees.SRC).decode().split() if trees.is_source(p) and p.split('/')[2] in (sets or trees.RSP)]
     rnd.shuffle(files)
     done, new, kind = collections.Counter(), {}, {}
     for p in files:
@@ -129,4 +129,4 @@ def main(n=20, seed=1):
 
 
 if __name__ == '__main__':
-    sys.exit(main(*map(int, sys.argv[1:])))
+    sys.exit(main(*map(int, sys.argv[1:3]), *sys.argv[3:]))

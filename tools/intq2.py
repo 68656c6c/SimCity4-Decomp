@@ -1180,6 +1180,8 @@ def full_check(why):
             'Output: work/intq_fullcheck.log')
         state['stopped'] = True
         state['fullcheck_failed'] = True
+    if ok:                                                     # do not leave the error of an earlier run there
+        open(os.path.join(D, 'work', 'intq_fullcheck.log'), 'w').write('IDENTICAL, %s: %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), why))
     return ok
 
 

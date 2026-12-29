@@ -60,4 +60,5 @@ Obj *Obj::f991E00(uint32_t flags)
 	return this;
 }
 
+// Init (0x00991EC0) gets the sub-object at +0x4C of the window object as `this`.
 #pragma code_seg()

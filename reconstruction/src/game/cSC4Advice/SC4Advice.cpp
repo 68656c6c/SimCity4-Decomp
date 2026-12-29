@@ -276,6 +276,7 @@ public:
 extern cSC4AdvisorSystemI *gAdvisorSystem;   // 0x00B207C0
 extern cSC4EffectsMgrI *gEffectsMgr;         // 0x00B43DC4
 void __cdecl WriteSubject(cIGZOStream *out, cISC4AdviceSubject *subject);        // 0x005D99A0
+// gAdviceCounter: 0x00B207C4
 
 // text reference: a cRZString plus a three-word key (class derived from cRZString,
 // vtable 0x00A812F8; constructor at 0x00417A30)

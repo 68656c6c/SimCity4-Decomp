@@ -110,6 +110,7 @@ public:
 };
 
 
+// the voice's other interface (used by Stop): slot 0x50 takes three arguments there
 // the voice's position interface (0x306077D2)
 class cI306077D2B_00945AAF : public cIGZUnknown
 {
