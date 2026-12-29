@@ -1,0 +1,35 @@
+# COMDATs of src/o1/_unsorted/SUB12292122_00A66CAC_MU.cpp placed at their original addresses (tools/check.py)
+S __real@40b79454 .rdata$00AFF850
+S __real@3f976fd9 .rdata$00AFF854
+S __real@3f5f2944 .rdata$00AFF858
+S __real@3f1c4257 .rdata$00AFF85C
+S __real@3f0d3b7d .rdata$00AFF860
+S __real@3f007d2b .rdata$00AFF864
+S __real@3ffc1c5c .rdata$00AFF868
+S __real@3fa48dbb .rdata$00AFF86C
+S __real@3f2f1d44 .rdata$00AFF870
+S __real@3fddb3d7 .rdata$00AFF874
+L __real@3fddb3d7
+S __real@3fc41b7d .rdata$00AFF878
+S __real@3ff08fb2 .rdata$00AFF87C
+S __real@3eb1d0d4 .rdata$00AFF880
+S __real@3e05a8a8 .rdata$00AFF884
+S __real@3f1bd7ca .rdata$00AFF888
+S __real@3ec3ef15 .rdata$00AFF88C
+S __real@be05a8a8 .rdata$00AFF890
+S __real@bf7dcf55 .rdata$00AFF894
+S __real@bec3ef15 .rdata$00AFF898
+S __real@bf6c835e .rdata$00AFF89C
+S __real@bf1bd7ca .rdata$00AFF8A0
+S __real@bf4b1934 .rdata$00AFF8A4
+S __real@4075295a .rdata$00AFF8A8
+S __real@3fa73d75 .rdata$00AFF8AC
+S __real@3f524353 .rdata$00AFF8B0
+S __real@3f215729 .rdata$00AFF8B4
+S __real@3f0a8bd4 .rdata$00AFF8B8
+S __real@3f011ac1 .rdata$00AFF8BC
+S __real@3f0483ee .rdata$00AFF8C0
+S __real@3f3504f3 .rdata$00AFF8C4
+S __real@3ff746ea .rdata$00AFF8C8
+R __real@3f000000
+R __real@3f5db3d7

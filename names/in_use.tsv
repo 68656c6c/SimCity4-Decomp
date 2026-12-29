@@ -4090,3 +4090,5 @@ date	function	new	original	grade
 2026-12-29	0086C3C0	SNDVOICEI_alloc_0086C3C0	SNDVOICEI_alloc	likely
 2026-12-29	00870930	SNDBANKI_playtimbre_00870930	SNDBANKI_playtimbre	likely
 2026-12-29	00870EB0	SNDI_validrendermode_00870EB0	SNDI_validrendermode	likely
+2026-12-29	00425A80	SetTableOccupantSubject	SetTableOccupantSubject	likely
+2026-12-29	00427770	cSC4MySim_00427770::UpdateTripVariables	cSC4MySim::UpdateTripVariables	likely

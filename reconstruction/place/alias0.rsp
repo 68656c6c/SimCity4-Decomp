@@ -206,7 +206,7 @@
 "/alternatename:??$__copy@PAUElemB_613140_00613140@@PAU1@H@_STL@@YAPAUElemB_613140_00613140@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G159_F_007257C0@@YAPAUG159_T_007257C0@@PAU1@00@Z"
 "/alternatename:??$__copy@PAUElem_00574520@@PAU1@H@_STL@@YAPAUElem_00574520@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G269Copy_00570D60@@YAPAUG269E_00570D60@@PAU1@00@Z"
 "/alternatename:??$__copy@PAUEntry_007C9600@@PAU1@H@_STL@@YAPAUEntry_007C9600@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?Copy_007C5870_007C5870@@YAPAUE_7C5870_007C5870@@PAU1@00@Z"
-"/alternatename:??$__copy@PAUG1725El_5BFF50@@PAU1@H@_STL@@YAPAUG1725El_5BFF50@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?CopyFloats_0048C980_0048C980@@YAPAUFloat_0048C980_0048C980@@PAU1@00@Z"
+"/alternatename:??$__copy@PAUG1725El_5BFF50@@PAU1@H@_STL@@YAPAUG1725El_5BFF50@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?CopyFloats_0082CF40@@YAPAUtFloat_0082CF40@@PAU1@00ABUrandom_access_iterator_tag@_STL@@PAH@Z"
 "/alternatename:??$__copy@PAUG2CD_00608770@@PAU1@H@_STL@@YAPAUG2CD_00608770@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G123_Copy_007AE9B0_00606A90@@YAPAUG123_E_007AE9B0_00606A90@@PAU1@00@Z"
 "/alternatename:??$__copy@PAUInfo_1350_0073E990@@PAU1@H@_STL@@YAPAUInfo_1350_0073E990@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G120_Copy0073D010@@YAPAUG120W@@PAU1@00@Z"
 "/alternatename:??$__copy@PAULotBaseTextureSpecification_005E0B20@@PAU1@H@_STL@@YAPAULotBaseTextureSpecification_005E0B20@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G159_F_007257C0@@YAPAUG159_T_007257C0@@PAU1@00@Z"
@@ -376,4 +376,3 @@
 "/alternatename:??$__copy_backward@PAUW1316E_0058A170@@PAU1@H@_STL@@YAPAUW1316E_0058A170@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?F00588700@@YAPAUE00588700_00588700@@PAU1@00@Z"
 "/alternatename:??$__copy_backward@PAUW1336E_007DEC40@@PAU1@H@_STL@@YAPAUW1336E_007DEC40@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy_backward@PAUS1325_007DE5C0@@PAU1@H@_STL@@YAPAUS1325_007DE5C0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z"
 "/alternatename:??$__copy_backward@PAUW376j_006A02E0@@PAU1@H@_STL@@YAPAUW376j_006A02E0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?Fn1346_0069F550_0069F550@@YAPAUE1346_0069F550_0069F550@@PAU1@00@Z"
-"/alternatename:??$__copy_backward@PAUW376k_005B05A0@@PAU1@H@_STL@@YAPAUW376k_005B05A0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?CopyBack_5AF950_005AF950@@YAPAUE_5AF950_005AF950@@PAU1@00@Z"

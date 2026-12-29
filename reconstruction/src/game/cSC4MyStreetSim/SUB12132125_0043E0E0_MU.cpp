@@ -1337,7 +1337,6 @@ void cSC4MySimDispatch::PushTripTable()
 	mLua->vfn_0x2C(1);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSC4MyStreetSim/SUB12132125_0043E0E0_MU.cpp
 // merge-vas: 00425B80 0043D6C0
 
@@ -1508,7 +1507,524 @@ bool Sim_0043D1F0::AttachAutomaton(Auto_0043D1F0* a)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// submitted: noratheexplora; model Claude Opus 5.6
 // merge-into: src/game/cSC4MyStreetSim/SUB12132125_0043E0E0_MU.cpp
 // merge-vas: 0042AA40 00425B80
+
+template <class T> class cRZAutoRefCount_00427770
+{
+public:
+	cRZAutoRefCount_00427770() : p(0) {}
+	cRZAutoRefCount_00427770(T *other) : p(other)
+	{
+		if (p)
+			p->AddRef();
+	}
+	cRZAutoRefCount_00427770(const cRZAutoRefCount_00427770 &other) : p(other.p)
+	{
+		if (p)
+			p->AddRef();
+	}
+	~cRZAutoRefCount_00427770()
+	{
+		if (p)
+			p->Release();
+	}
+	cRZAutoRefCount_00427770 &operator=(T *q)
+	{
+		if (q != p)
+		{
+			T *old = p;
+			if (q)
+				q->AddRef();
+			p = q;
+			if (old)
+				old->Release();
+		}
+		return *this;
+	}
+	T *operator->() const { return p; }
+	operator T *() const { return p; }
+	T **AsPtrPtr() { return (T **)AsPPVoid(); }
+	// for QueryInterface(): releases the current object first
+	void **AsPPVoid()
+	{
+		if (p)
+		{
+			T *old = p;
+			p = 0;
+			old->Release();
+		}
+		return (void **)&p;
+	}
+	T *p;
+};
+class cIGZString_00427770;
+class cRZString_00427770
+{
+public:
+	cRZString_00427770();                          // 0x00578390
+	cRZString_00427770(const cIGZString_00427770 &other);   // 0x0040AE00
+	virtual bool QueryInterface(uint32_t riid, void **object);
+	virtual uint32_t AddRef();
+private:
+	char pad_0x04[0x10];
+};
+class cISC4Occupant_00425B80;
+class cISC4AdviceSubject : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void SetOccupant(cISC4Occupant_00425B80 *occupant);   // +0x1C
+};
+class cIGZLua_00427770 : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual int GetTop();   // +0x18
+	virtual void SetTop(int index);   // +0x1C
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void Pop(int count);   // +0x2C
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual int GetUserTag(int index);   // +0x6C
+	virtual cISC4AdviceSubject *GetUserObject(int index);   // +0x70
+	virtual void vfn_0x74(); virtual void vfn_0x78();
+	virtual void PushNumber(double value);   // +0x7C
+	virtual void vfn_0x80();
+	virtual void PushString(const char *text);   // +0x84
+	virtual void vfn_0x88();
+	virtual void PushObject(cIGZUnknown *object, int tag);   // +0x8C
+	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
+	virtual void GetTable(int index);   // +0x9C
+	virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8();
+	virtual void PushReference(int reference);   // +0xAC
+	virtual void vfn_0xB0(); virtual void vfn_0xB4();
+	virtual void SetTable(int index);   // +0xB8
+	virtual void SetTableRaw(int index);   // +0xBC
+	virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
+	virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8();
+	virtual void vfn_0xDC(); virtual void vfn_0xE0(); virtual void vfn_0xE4(); virtual void vfn_0xE8();
+	virtual void vfn_0xEC(); virtual void vfn_0xF0(); virtual void vfn_0xF4(); virtual void vfn_0xF8();
+	virtual void vfn_0xFC(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108();
+	virtual void vfn_0x10C(); virtual void vfn_0x110();
+	virtual void PushUserType(void *object, int tag);   // +0x114
+};
+class cISC4BuildingOccupant_00427770 : public cIGZUnknown
+{
+public:
+	virtual cISC4Occupant_00425B80 *AsOccupant();   // +0x0C
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
+	virtual const cIGZString_00427770 *GetName();   // +0x30
+};
+class cISC4Lot_00427770 : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
+	virtual int GetCondition();   // +0x8C
+	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C();
+	virtual void vfn_0xA0();
+	virtual int GetOccupantWealth();   // +0xA4
+	virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4();
+	virtual void vfn_0xB8(); virtual void vfn_0xBC();
+	virtual cISC4BuildingOccupant_00427770 *GetBuilding();   // +0xC0
+};
+typedef std::list<cRZAutoRefCount_00427770<cISC4Lot_00427770> > LotList_00427770;
+class cISC4LotManager_00427770 : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual bool GetLotsInRect(LotList_00427770 &lots, int left, int top, int right, int bottom, int flags);   // +0x1C
+};
+struct CellRect_00427770
+{
+	int left, top, right, bottom;
+	// 0x0043FDE0; cl calls it, but tests al only when it has seen the body
+	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
+};
+class cLocation_00427770
+{
+public:
+	cLocation_00427770(const cLocation_00427770 &other);          // 0x00425890
+	bool Equals(const cLocation_00427770 &other) const;  // 0x00431640
+	void SetCell(int cellX, int cellZ);         // 0x004311B0
+	cRZAutoRefCount_00427770<cISC4Occupant_00425B80> occupant;    // +0x00
+	float x;                                    // +0x04
+	float z;                                    // +0x08
+	CellRect_00427770 cells;                             // +0x0C
+	bool m1C;
+	bool m1D;
+	int m20;
+	int m24;
+};
+class cIGZCOM : public cIGZUnknown
+{
+public:
+	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **object);   // +0x0C
+};
+cIGZCOM *GZCOM_00427770();                                          // 0x0090DDF1
+extern cISC4AdvisorSystem_00425B80 *gpAdvisorSystem;                // 0x00B43D34
+// file-static: its arguments are in registers, so it stands with its caller
+#pragma code_seg(".text$00425A80")
+static __declspec(noinline) void SetTableOccupantSubject(const char *key, cIGZLua_00427770 *lua, cISC4Occupant_00425B80 *occupant)
+{
+	lua->PushString(key);
+	lua->GetTable(-2);
+	cRZAutoRefCount_00427770<cISC4AdviceSubject> location;
+	if (!lua->GetUserTag(-1))
+	{
+		lua->PushString(key);
+		GZCOM_00427770()->GetClassObject(0x6a26d049, 0x6a26d050, location.AsPPVoid());
+		location->AddRef();
+		lua->PushObject(location.p, gpAdvisorSystem->GetDataTag(0));
+		lua->SetTableRaw(-4);
+	}
+	else
+		location = lua->GetUserObject(-1);
+	lua->Pop(1);
+	if (location)
+		location->SetOccupant(occupant);
+}
+#pragma code_seg()
+// codegen-only: __forceinline; the plain inline form stays a call
+__forceinline void SetTableFlag_00427770(cIGZLua_00427770 *lua, const char *key, bool value)
+{
+	lua->PushString(key);
+	lua->PushNumber(value ? 1 : 0);
+	lua->SetTable(-3);
+}
+class cSC4MySimDispatch_00427770
+{
+public:
+	const cLocation_00427770 &GetTripLocation();         // 0x00431290
+	const cLocation_00427770 &GetWorkLocation();         // 0x004312A0
+	const cLocation_00427770 &GetHomeLocation();         // 0x004312B0
+	const cLocation_00427770 &GetLocation();             // 0x00698CD0
+	// the pointer to the dispatch is read once for each of these tests
+	// codegen-only: __forceinline; the plain inline forms stay calls
+	__forceinline bool IsAtWork() { return GetLocation().Equals(GetWorkLocation()); }
+	__forceinline bool IsAtHome() { return GetLocation().Equals(GetHomeLocation()); }
+	bool HasFlag(uint32_t mask) const;          // 0x00431260
+	int GetTripType();                          // 0x0081F910
+	int GetState();                             // 0x0068D1B0
+	int GetWaitLength();                        // 0x004312C0
+};
+class cIGZMySimSound : public cIGZUnknown
+{
+public:
+	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2C(int mode);   // +0x2C
+};
+class cRZTimer { public: uint32_t Restart(); };   // 0x0089058F
+void SC4PostMessage(uint32_t message, int, int, int, int, void *data);   // 0x005F98C0
+class cISC4Advisor
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
+	virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void PushEvent(uint32_t message, int);   // +0x48 (name inferred)
+};
+class cISC4MySim_00427770
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
+	virtual bool IsEnabled();   // +0x50 (name inferred)
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
+	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70();
+	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80();
+	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90();
+	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C();
+	virtual void vfn_0xA0();   // +0xA0
+};
+struct cAdvisorBase { virtual void vfn_0x00(); int field_0x04; };
+class cSC4Advisor_00427770 : public cAdvisorBase, public cISC4Advisor
+{
+public:
+	char pad_0x0C[0xAC];
+};
+class cSC4MySim_00427770 : public cSC4Advisor_00427770, public cISC4MySim_00427770
+{
+public:
+	void UpdateTripVariables(int newState, int oldState, uint32_t newFlags, uint32_t oldFlags, bool force);
+	bool IsAtLocation(const cLocation_00427770 &location);   // 0x004259E0
+	void FUN_00426ea0();
+	void UpdateQuickVariables();                // 0x00429080
+	int field_0xBC;
+	int mPlace;                                 // +0xC0: 1 none, 2 at work, 3 at home
+	char pad_0xC4[0xA0];
+	int mTable;                                 // +0x164
+	char pad_0x168[0x88];
+	cRZAutoRefCount_00427770<cIGZLua_00427770> mLua;              // +0x1F0
+	char pad_0x1F4[0x18];
+	cSC4MySimDispatch_00427770 *mDispatch;               // +0x20C
+	char pad_0x210[0x30];
+	int mNeighborhoodSize;                      // +0x240
+	char pad_0x244[1];
+	bool field_0x245;
+	cRZAutoRefCount_00427770<cIGZMySimSound> field_0x248;
+	char pad_0x24C[0x1C];
+	cRZTimer field_0x268;
+};
+// a new value of the trip type, and whether the dispatch has that type
+#define SET_TRIP_TYPE_FLAG(key, type) \
+	{ \
+		int matches;   /* chosen before the one call, as in the binary */ \
+		if (mDispatch->GetTripType() == type) \
+		{ \
+			tripType = type; \
+			matches = 1; \
+		} \
+		else \
+			matches = 0; \
+		SetTableNumber(key, reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), matches); \
+	}
+#pragma code_seg(".text$00427770")
+void cSC4MySim_00427770::UpdateTripVariables(int newState, int oldState, uint32_t newFlags, uint32_t oldFlags, bool force)
+{
+	if (mLua == 0 || mTable <= 0)
+		return;
+	if (!IsEnabled())
+		return;
+	int top = mLua->GetTop();
+	mLua->PushReference(mTable);
+	bool changed = newState != oldState;
+	if (newState != oldState || force)
+	{
+		SetTableFlag_00427770(mLua, "trip_in_transit", newState == 2);
+		SetTableFlag_00427770(mLua, "trip_at_location", newState == 3);
+		// a switch: the binary tests newState == 3 again below on the path that already failed it
+		switch (newState)
+		{
+		case 3:
+			if (mDispatch->IsAtWork())
+			{
+				if (mPlace == 1)
+				{
+					mPlace = 2;
+					vfn_0xA0();
+				}
+				else
+				{
+					mPlace = 2;
+					FUN_00426ea0();
+				}
+			}
+			else if (mDispatch->IsAtHome())
+				mPlace = 3;
+			else
+			{
+				if (field_0x248 != 0 && field_0x245 && IsAtLocation(mDispatch->GetTripLocation()))
+				{
+					SC4PostMessage(0x4bc42c48, 0, 0, 0, 0, static_cast<cISC4MySim_00427770 *>(this));
+					field_0x248->vfn_0x2C(4);
+					field_0x268.Restart();
+				}
+			}
+			UpdateQuickVariables();
+		}
+		if (newState == 2)
+			SetTableOccupantSubject("destination_subject", mLua, mDispatch->GetTripLocation().occupant);
+		else if (newState == 3)
+		{
+			cLocation_00427770 location(mDispatch->GetLocation());
+			if (location.Equals(mDispatch->GetHomeLocation()) || location.Equals(mDispatch->GetWorkLocation()))
+				SetTableOccupantSubject("destination_subject", mLua, 0);
+			else
+				SetTableOccupantSubject("destination_subject", mLua, mDispatch->GetLocation().occupant);
+		}
+	}
+	if ((newFlags != oldFlags && (newFlags ^ oldFlags) != 0x100) || force)
+	{
+		int tripType = 0xff;
+		SetTableNumber("trip_at_transit_switch", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), mDispatch->HasFlag(0x10) ? 1 : 0);
+		SetTableNumber("trip_idle", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), mDispatch->HasFlag(1) ? 1 : 0);
+		if (!(oldFlags & 0x8000) && (newFlags & 0x8000))
+			PushEvent(0xec107df9, 0);
+		SET_TRIP_TYPE_FLAG("trip_on_bus", 2)
+		SET_TRIP_TYPE_FLAG("trip_on_foot", 0)
+		SET_TRIP_TYPE_FLAG("trip_on_subway", 6)
+		SET_TRIP_TYPE_FLAG("trip_in_car", 1)
+		SET_TRIP_TYPE_FLAG("trip_on_train", 3)
+		SET_TRIP_TYPE_FLAG("trip_on_elevated_train", 7)
+		SET_TRIP_TYPE_FLAG("trip_on_monorail", 8)
+		SetTableNumber("last_trip_type", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), tripType);
+		changed = false;
+	}
+	cISC4TrafficSimulator_00425B80 *traffic = gpTrafficSimulator;
+	cLocation_00427770 location(mDispatch->GetLocation());
+	if (force)
+		location.SetCell(0, 0);
+	cISC4CrimeSimulator_00425B80 *crimeSim = gpCrimeSimulator_00425B80;
+	cISC4AuraSimulator *aura = gpAuraSimulator;
+	cISC4PollutionSimulator_00425B80 *pollution = gpPollutionSimulator_00425B80;
+	cISC4ResidentialSimulator_00425B80 *residential = gpResidentialSimulator_00425B80;
+	CellRect_00427770 area;
+	area.left = location.cells.left - (mNeighborhoodSize / 2);
+	area.top = location.cells.top - (mNeighborhoodSize / 2);
+	area.right = location.cells.left + (mNeighborhoodSize / 2);
+	area.bottom = location.cells.top + (mNeighborhoodSize / 2);
+	if (!traffic || !pollution || !crimeSim)
+		return;
+	int cellX, cellZ;
+	int value;   // the cell is read before the Lua state is loaded
+	if (mDispatch->GetState() == 2 || force)
+	{
+		if (!mDispatch->HasFlag(1) || force)
+		{
+			cISC4SimGridU8_00425B80 *congestion = traffic->GetCongestionMap();
+			congestion->WorldToCell(location.x, location.z, cellX, cellZ);
+			value = congestion->GetCellValue(cellX, cellZ);
+			SetTableNumber("trip_traffic_congestion", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), value);
+			float ratio = 1.0f;
+			int tripType = mDispatch->GetTripType();
+			if (tripType != 0xfe && tripType != 0xff)
+				ratio = traffic->GetTravelTimeRatio(location.cells.left, location.cells.top, tripType);
+			SetTableNumber("trip_time_ratio", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), (int)ratio);
+			SetTableNumber("trip_wait_length", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), mDispatch->GetWaitLength());
+		}
+		cISC4SimGridS16_00425B80 *pollutionGrid = pollution->GetPollutionGrid(0);
+		pollutionGrid->WorldToCell(location.x, location.z, cellX, cellZ);
+		value = pollutionGrid->GetCellValue(cellX, cellZ);
+		SetTableNumber("trip_pollution_air", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), value);
+		pollutionGrid = pollution->GetPollutionGrid(1);
+		pollutionGrid->WorldToCell(location.x, location.z, cellX, cellZ);
+		value = pollutionGrid->GetCellValue(cellX, cellZ);
+		SetTableNumber("trip_pollution_water", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), value);
+		pollutionGrid = pollution->GetPollutionGrid(2);
+		pollutionGrid->WorldToCell(location.x, location.z, cellX, cellZ);
+		value = pollutionGrid->GetCellValue(cellX, cellZ);
+		SetTableNumber("trip_pollution_garbage", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), value);
+		cISC4SimGridU8_00425B80 *crime = crimeSim->GetCrimeGrid();
+		crime->WorldToCell(location.x, location.z, cellX, cellZ);
+		value = crime->GetCellValue(cellX, cellZ);
+		SetTableNumber("trip_crime", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), value);
+		cISC4SimGridS8 *mayorRating = aura->GetAuraGrid();
+		mayorRating->WorldToCell(location.x, location.z, cellX, cellZ);
+		value = mayorRating->GetCellValue(cellX, cellZ);
+		SetTableNumber("trip_mayor_rating", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), value);
+		cRZAutoRefCount_00427770<cISC4SimGridF32> education;
+		residential->GetAverageEQGrid(education.AsPtrPtr(), 0, 0);
+		education->WorldToCell(location.x, location.z, cellX, cellZ);
+		value = (int)education->GetCellValue(cellX, cellZ);
+		SetTableNumber("trip_eq", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), value);
+		cRZAutoRefCount_00427770<cISC4SimGridF32> health;
+		residential->GetAverageHQGrid(health.AsPtrPtr(), 0, 0);
+		health->WorldToCell(location.x, location.z, cellX, cellZ);
+		value = (int)health->GetCellValue(cellX, cellZ);
+		SetTableNumber("trip_hq", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), value);
+	}
+	cRZAutoRefCount_00427770<cISC4LotManager_00427770> lotManager;
+	cIGZUnknown *lotManagerService = gpZoneDeveloper;   // the global is read once
+	lotManagerService->QueryInterface(0x681905bd, lotManager.AsPPVoid());
+	if (force || mDispatch->GetState() == 3 || mDispatch->GetTripType() == 0 || mDispatch->GetTripType() == 1 || mDispatch->HasFlag(1))
+	{
+		LotList_00427770 lots;
+		lotManager->GetLotsInRect(lots, area.left, area.top, area.right, area.bottom, 0);
+		int distress1 = 0;
+		int distress2 = 0;
+		int distress3 = 0;
+		int highWealth = 0;
+		int lowWealth = 0;
+		int mediumWealth = 0;
+		int buildingCount = 0;
+		cRZAutoRefCount_00427770<cISC4BuildingOccupant_00427770> landmark;
+		while (!lots.empty())
+		{
+			cISC4Lot_00427770 *lot = lots.back();
+			cISC4BuildingOccupant_00427770 *building = lot->GetBuilding();
+			if (building)
+			{
+				++buildingCount;
+				int distress = lot->GetCondition();
+				if (distress >= 4)
+					++distress3;
+				else if (distress >= 3)
+					++distress2;
+				else if (distress >= 2)
+					++distress1;
+				int wealth = lot->GetOccupantWealth();
+				if (wealth >= 3)
+					++highWealth;
+				else if (wealth >= 2)
+					++mediumWealth;
+				else if (wealth >= 1)
+					++lowWealth;
+				if (building->AsOccupant()->IsOccupantGroup(0x150a) && !landmark)
+					landmark = building;
+			}
+			lots.pop_back();
+		}
+		float share = (float)(1.0 / (buildingCount + 0.0001));
+		SetTableNumber("trip_distress1_p", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), (int)(distress1 * share * 100.0f));
+		SetTableNumber("trip_distress2_p", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), (int)(distress2 * share * 100.0f));
+		SetTableNumber("trip_distress3_p", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), (int)(distress3 * share * 100.0f));
+		SetTableNumber("trip_wealth_low_p", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), (int)(lowWealth * share * 100.0f));
+		SetTableNumber("trip_wealth_med_p", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), (int)(mediumWealth * share * 100.0f));
+		SetTableNumber("trip_wealth_high_p", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), (int)(highWealth * share * 100.0f));
+		SetTableNumber("trip_landmark_nearby", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), landmark != 0);
+		if (landmark)
+		{
+			SetTableString("trip_landmark_name", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), reinterpret_cast<cIGZString *>(new cRZString_00427770(*landmark->GetName())));
+			BuildingFunding funding;
+			cISC4Occupant_00425B80 *landmarkOccupant = landmark->AsOccupant();
+			cISC4BudgetSimulator *budget = gpBudgetSimulator;
+			budget->GetBudgetItemForPurpose(landmarkOccupant->vfn_0x18(), 0xaa59670c, funding);
+			SetTableNumber("trip_landmark_funding_p", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), (int)(funding.fraction * 100.0f));
+		}
+		else
+		{
+			SetTableString("trip_landmark_name", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), reinterpret_cast<cIGZString *>(new cRZString_00427770));
+			SetTableNumber("trip_landmark_funding_p", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), 0);
+		}
+		cISC4DisasterLayer *disasters = gpDisasterLayer;
+		int disasterCount = disasters->GetDisasterLocationCount();
+		bool fireNearby = false;
+		bool riotNearby = false;
+		bool disasterNearby = false;
+		if (disasterCount > 0)
+		{
+			for (int i = 0; i < disasterCount; ++i)
+			{
+				cRZAutoRefCount_00427770<cISC4DisasterInstance> disaster;
+				int disasterX, disasterZ;
+				disasters->GetDisasterLocationByIndex(i, disaster.AsPtrPtr(), disasterX, disasterZ);
+				if (area.Contains(disasterX, disasterZ))
+				{
+					disasterNearby = true;
+					if (!riotNearby)
+						riotNearby = disaster->GetID() == 0xca380b06;
+					if (!fireNearby)
+						fireNearby = disaster->GetID() == 0x621cda33;
+				}
+				if (disasterNearby && fireNearby && riotNearby)
+					break;
+			}
+		}
+		SetTableNumber("trip_fire_nearby", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), fireNearby ? 1 : 0);
+		SetTableNumber("trip_riot_nearby", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), riotNearby ? 1 : 0);
+		SetTableNumber("trip_any_disaster_nearby", reinterpret_cast<cIGZLua *>(static_cast<cIGZLua_00427770 *>(mLua)), disasterNearby ? 1 : 0);
+	}
+	mLua->SetTop(top);
+	if (changed)
+		SC4PostMessage(0x4bc42c48, 0, 0, 0, 0, static_cast<cISC4MySim_00427770 *>(this));
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// submitted: noratheexplora

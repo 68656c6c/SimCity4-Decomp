@@ -21,6 +21,7 @@ S ??_C@_0BD@IFOOKNKG@trip_pollution_air?$AA@ .rdata$00A84EC8
 S ??_C@_0BB@COIAJAEO@trip_wait_length?$AA@ .rdata$00A84EDC
 S ??_C@_0BA@EAGMPEBL@trip_time_ratio?$AA@ .rdata$00A84EF0
 S ??_C@_0BI@GJLAKPAH@trip_traffic_congestion?$AA@ .rdata$00A84F00
+S ??_C@_0P@FMPMLMOA@last_trip_type?$AA@ .rdata$00A84F18
 S ??_C@_0BB@JBMCEIJF@trip_on_monorail?$AA@ .rdata$00A84F28
 S ??_C@_0BH@PKLBKCKB@trip_on_elevated_train?$AA@ .rdata$00A84F3C
 S ??_C@_0O@LLIMBFDM@trip_on_train?$AA@ .rdata$00A84F54
@@ -30,6 +31,7 @@ S ??_C@_0N@GAPJHJFM@trip_on_foot?$AA@ .rdata$00A84F80
 S ??_C@_0M@GGDLNABG@trip_on_bus?$AA@ .rdata$00A84F90
 S ??_C@_09JKLHFAGP@trip_idle?$AA@ .rdata$00A84F9C
 S ??_C@_0BH@LOJJEGLA@trip_at_transit_switch?$AA@ .rdata$00A84FA8
+S ??_C@_0BE@MDGGIGFP@destination_subject?$AA@ .rdata$00A84FC0
 S ??_C@_0BB@EEDNAEI@trip_at_location?$AA@ .rdata$00A84FD4
 S ??_C@_0BA@OKJNPDNE@trip_in_transit?$AA@ .rdata$00A84FE8
 S ??_C@_0O@NFFJPCK@job_has_water?$AA@ .rdata$00A8525C
@@ -65,6 +67,9 @@ S ??_C@_08BDNDPMBF@delta_eq?$AA@ .rdata$00A85460
 S ??_C@_02HAFOPEMC@hq?$AA@ .rdata$00A8546C
 S ??_C@_02HIIGGHJB@eq?$AA@ .rdata$00A85470
 S ??_C@_0BK@GCCIFHON@trip_approaching_location?$AA@ .rdata$00A85F14
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ?GetCondition@cISC4BuildingOccupant@@QAEEXZ
 R ?GetDistance@cSC4MySim@@QAEIPAVcISC4Occupant@@@Z
@@ -74,14 +79,23 @@ R __real@0000000000000000
 R __real@3ff0000000000000
 R __real@4000000000000000
 R ??_C@_06DIBLGHKI@wealth?$AA@
+R ?Contains@CellRect_00427770@@QBE_NHH@Z
+R ??1?$allocator@D@_STL@@QAE@XZ
 R ??4?$cRZTextRefCount@VcIGZString@@@@QAEAAV0@PAVcIGZString@@@Z
 R ??4?$cRZAutoRefCount_00425B80@VcISC4BuildingOccupant_00425B80@@@@QAEAAV0@PAVcISC4BuildingOccupant_00425B80@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount_00427770@VcISC4LotManager_00427770@@@@QAEPAPAXXZ
+R ??4?$cRZAutoRefCount_00427770@VcISC4BuildingOccupant_00427770@@@@QAEAAV0@PAVcISC4BuildingOccupant_00427770@@@Z
+R ?AsPtrPtr@?$cRZAutoRefCount_00427770@VcISC4SimGridF32@@@@QAEPAPAVcISC4SimGridF32@@XZ
+R ?AsPtrPtr@?$cRZAutoRefCount_00427770@VcISC4DisasterInstance@@@@QAEPAPAVcISC4DisasterInstance@@XZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
 R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
 R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cListAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ?clear@?$_List_base@V?$cRZAutoRefCount_00425B80@VcISC4Lot_00425B80@@@@V?$allocator@V?$cRZAutoRefCount_00425B80@VcISC4Lot_00425B80@@@@@_STL@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount_00427770@VcISC4Lot_00427770@@@@V?$allocator@V?$cRZAutoRefCount_00427770@VcISC4Lot_00427770@@@@@_STL@@@_STL@@QAEXXZ
 R ??0cRZString@@QAE@XZ
 R ??_7cRZString@@6B@
 R ??1cRZString@@UAE@XZ
@@ -89,5 +103,6 @@ R ??_GcRZString@@UAEPAXI@Z
 R ??1cSLString@@UAE@XZ
 R __real@42c80000
 R ??_C@_02FJPJILEL@le?$AA@
+R ??0?$list@V?$cRZAutoRefCount_00427770@VcISC4Lot_00427770@@@@V?$allocator@V?$cRZAutoRefCount_00427770@VcISC4Lot_00427770@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount_00427770@VcISC4Lot_00427770@@@@@1@@Z
 R __real@3f1a36e2eb1c432d
 N ?Copy@cRZString@@UAEXABVcIGZString@@@Z ?Copy@cRZString@@UAEXABVcIGZString@@@Z$F

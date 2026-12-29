@@ -1,5 +1,7 @@
 // flags: o1
-// Origin: follows III_stereo of the ISO dist10 MPEG audio decoder (licence unknown); written from the binary.
+// Origin: III_stereo of the ISO dist10 MPEG audio decoder (licence unknown) in the form of the maplay MP3 decoder (GPL-2.0-or-later).
+// Written from the binary, but some guesses (names, loop forms, the order of steps) came from memory of published decoders of that
+// family. Not compared with their sources.
 #include <stddef.h>
 struct GranuleInfo {
     unsigned part2_3_length;
@@ -68,15 +70,15 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
 {
     int isPos[576];
     float isRatio[576];
-    int sb, ss, i, sfb, lines, last;
+    int sb, ss, i, sfb, lines, last;  // sb also counts lines down
     unsigned window;
 
     if (channels == 1) {
         for (sb = 0; sb < 32; sb++)
-            for (ss = 0; ss < 18; ss += 3) {
-                out[0][sb][ss] = in[0][sb][ss];
-                out[0][sb][ss + 1] = in[0][sb][ss + 1];
-                out[0][sb][ss + 2] = in[0][sb][ss + 2];
+            for (int slot = 0; slot < 18; slot += 3) {
+                out[0][sb][slot] = in[0][sb][slot];
+                out[0][sb][slot + 1] = in[0][sb][slot + 1];
+                out[0][sb][slot + 2] = in[0][sb][slot + 2];
             }
         return;
     }
@@ -114,9 +116,9 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                         maxBand = sfb;
                     for (; sfb < 12; sfb++) {
                         int start = DAT_00AF5208[sfreqIndexLsf].s[sfb];
-                        lines = DAT_00AF5208[sfreqIndexLsf].s[sfb + 1] - start;
-                        i = 3 * start + window * lines;
-                        for (; lines > 0; lines--) {
+                        sb = DAT_00AF5208[sfreqIndexLsf].s[sfb + 1] - start;
+                        i = 3 * start + window * sb;
+                        for (; sb > 0; sb--) {
                             isPos[i] = scalefac[1].s[window][sfb];
                             if (isPos[i] != kIllegalPosition) {
                                 if (lsf)
@@ -127,9 +129,13 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                             i++;
                         }
                     }
-                    int from = 3 * DAT_00AF5208[sfreqIndexLsf].s[10] + window * (DAT_00AF5208[sfreqIndexLsf].s[11] - DAT_00AF5208[sfreqIndexLsf].s[10]);
-                    i = 3 * DAT_00AF5208[sfreqIndexLsf].s[11] + window * (DAT_00AF5208[sfreqIndexLsf].s[12] - DAT_00AF5208[sfreqIndexLsf].s[11]);
-                    for (lines = DAT_00AF5208[sfreqIndexLsf].s[12] - DAT_00AF5208[sfreqIndexLsf].s[11]; lines > 0; lines--) {
+                    int from = DAT_00AF5208[sfreqIndexLsf].s[10];
+                    sb = DAT_00AF5208[sfreqIndexLsf].s[11] - from;
+                    from = 3 * from + window * sb;
+                    int start = DAT_00AF5208[sfreqIndexLsf].s[11];
+                    sb = DAT_00AF5208[sfreqIndexLsf].s[12] - start;
+                    i = 3 * start + window * sb;
+                    for (; sb > 0; sb--) {
                         isPos[i] = isPos[from];
                         if (lsf) {
                             gains[0][i] = gains[0][from];
@@ -161,7 +167,7 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                     sfb = i;
                     i = DAT_00AF5208[sfreqIndexLsf].l[i];
                     for (; sfb < 8; sfb++) {
-                        for (lines = DAT_00AF5208[sfreqIndexLsf].l[sfb + 1] - DAT_00AF5208[sfreqIndexLsf].l[sfb]; lines > 0; lines--) {
+                        for (sb = DAT_00AF5208[sfreqIndexLsf].l[sfb + 1] - DAT_00AF5208[sfreqIndexLsf].l[sfb]; sb > 0; sb--) {
                             isPos[i] = scalefac[1].l[sfb];
                             if (isPos[i] != kIllegalPosition) {
                                 if (lsf)
@@ -193,9 +199,9 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                     sfb = last + 1;
                     for (; sfb < 12; sfb++) {
                         int start = DAT_00AF5208[sfreqIndexLsf].s[sfb];
-                        lines = DAT_00AF5208[sfreqIndexLsf].s[sfb + 1] - start;
-                        i = 3 * start + window * lines;
-                        for (; lines > 0; lines--) {
+                        sb = DAT_00AF5208[sfreqIndexLsf].s[sfb + 1] - start;
+                        i = 3 * start + window * sb;
+                        for (; sb > 0; sb--) {
                             isPos[i] = scalefac[1].s[window][sfb];
                             if (isPos[i] != kIllegalPosition) {
                                 if (lsf)
@@ -206,9 +212,13 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                             i++;
                         }
                     }
-                    int from = 3 * DAT_00AF5208[sfreqIndexLsf].s[10] + window * (DAT_00AF5208[sfreqIndexLsf].s[11] - DAT_00AF5208[sfreqIndexLsf].s[10]);
-                    i = 3 * DAT_00AF5208[sfreqIndexLsf].s[11] + window * (DAT_00AF5208[sfreqIndexLsf].s[12] - DAT_00AF5208[sfreqIndexLsf].s[11]);
-                    for (lines = DAT_00AF5208[sfreqIndexLsf].s[12] - DAT_00AF5208[sfreqIndexLsf].s[11]; lines > 0; lines--) {
+                    int from = DAT_00AF5208[sfreqIndexLsf].s[10];
+                    sb = DAT_00AF5208[sfreqIndexLsf].s[11] - from;
+                    from = 3 * from + window * sb;
+                    int start = DAT_00AF5208[sfreqIndexLsf].s[11];
+                    sb = DAT_00AF5208[sfreqIndexLsf].s[12] - start;
+                    i = 3 * start + window * sb;
+                    for (; sb > 0; sb--) {
                         isPos[i] = isPos[from];
                         if (lsf) {
                             gains[0][i] = gains[0][from];
@@ -241,7 +251,7 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
             sfb = i;
             i = DAT_00AF5208[sfreqIndexLsf].l[i];
             for (; sfb < 21; sfb++) {
-                for (lines = DAT_00AF5208[sfreqIndexLsf].l[sfb + 1] - DAT_00AF5208[sfreqIndexLsf].l[sfb]; lines > 0; lines--) {
+                for (sb = DAT_00AF5208[sfreqIndexLsf].l[sfb + 1] - DAT_00AF5208[sfreqIndexLsf].l[sfb]; sb > 0; sb--) {
                     isPos[i] = scalefac[1].l[sfb];
                     if (isPos[i] != kIllegalPosition) {
                         if (lsf)
@@ -253,7 +263,7 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                 }
             }
             int from = DAT_00AF5208[sfreqIndexLsf].l[20];
-            for (lines = 576 - DAT_00AF5208[sfreqIndexLsf].l[21]; lines > 0 && i < 576; lines--) {
+            for (sb = 576 - DAT_00AF5208[sfreqIndexLsf].l[21]; sb > 0 && i < 576; sb--) {
                 isPos[i] = isPos[from];
                 if (lsf) {
                     gains[0][i] = gains[0][from];
@@ -265,10 +275,9 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
         }
     }
 
-    int line = 0;
-    for (sb = 0; sb < 32; sb++, line += 18)
+    i = 0;
+    for (sb = 0; sb < 32; sb++)
         for (ss = 0; ss < 18; ss++) {
-            i = line + ss;
             if (isPos[i] == kIllegalPosition) {
                 if (msStereo) {
                     out[0][sb][ss] = (in[0][sb][ss] + in[1][sb][ss]) * 0.707106781f;
@@ -286,8 +295,7 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                     out[0][sb][ss] = out[1][sb][ss] * isRatio[i];
                 }
             }
+            i++;
         }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 00A69065

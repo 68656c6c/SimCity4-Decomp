@@ -1,3 +1,4 @@
+/INCLUDE:??_C@_0CD@BGEFNDLM@Could?5not?5initialize?5Direct?5Draw@
 /INCLUDE:??_C@_0CD@BLNIHJKD@current_resource_group_id_ca636e@
 /INCLUDE:??_C@_0CD@CDBANJKD@TRACK?5ERROR?3?5kTrackCmdMin?5lDestR@
 /INCLUDE:??_C@_0CD@CPJNNBFD@TRACK?5ERROR?3?5kTrackCmdAnd?5lDestR@
@@ -1083,6 +1084,7 @@
 /INCLUDE:??_C@_0P@FIAOICHC@alphaAttractor?$AA@
 /INCLUDE:??_C@_0P@FLFCKAEI@kRenderTerrain?$AA@
 /INCLUDE:??_C@_0P@FLOAGGLA@GZWinLineInput?$AA@
+/INCLUDE:??_C@_0P@FMPMLMOA@last_trip_type?$AA@
 /INCLUDE:??_C@_0P@FOIBOHDA@kParticleScale?$AA@
 /INCLUDE:??_C@_0P@FOKFNGCC@STACK_OVERFLOW?$AA@
 /INCLUDE:??_C@_0P@GBCDIDHK@ordinance_name?$AA@
@@ -1956,6 +1958,3 @@
 /INCLUDE:?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
 /INCLUDE:?GetSize@cGZDBReadRecordRAM@@W3AEIXZ
 /INCLUDE:?GetSize@cGZDBWriteRecordPackedFile@@W3AEIXZ
-/INCLUDE:?GetSize@cGZMemRecord79@@W3AEIXZ
-/INCLUDE:?GetSize@f104FileRd@@W3AEIXZ
-/INCLUDE:?GetSize@f104FileRd@@W7AEIXZ

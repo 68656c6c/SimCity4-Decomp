@@ -5,7 +5,7 @@ extern const float DAT_00AFF5C8[4][36];   // synthesis window per block type
 #pragma code_seg(".text$00A66CAC")
 // Inverse MDCT of one subband: 18 lines in, 36 windowed samples out.
 // Block type 2 overlaps three 12-sample transforms inside the 36 samples.
-void InverseMdct(float *in, float *out, int blockType)
+void InverseMdct_00A66CAC(float *in, float *out, int blockType)
 {
     float tmp[18];
     float save;
@@ -23,8 +23,8 @@ void InverseMdct(float *in, float *out, int blockType)
             out[i + 1] = 0.0f;
             out[i] = 0.0f;
         }
-        for (i = 0; i < 3; i++) {
-            float *dst = out + i * 6;
+        float *dst = out;
+        for (i = 0; i < 3; i++, dst += 6) {
             in[i + 15] += in[i + 12];
             in[i + 12] += in[i + 9];
             in[i + 9] += in[i + 6];
@@ -33,14 +33,16 @@ void InverseMdct(float *in, float *out, int blockType)
             in[i + 15] += in[i + 9];
             in[i + 9] += in[i + 3];
 
+            float half = in[i + 12] * 0.5f;
             float even = in[i + 6] * 0.866025388f;
-            float sum = in[i] + in[i + 12] * 0.5f;
+            float sum = in[i] + half;
             tmp[1] = in[i] - in[i + 12];
             tmp[0] = sum + even;
             tmp[2] = sum - even;
 
+            half = in[i + 15] * 0.5f;
             float odd = in[i + 9] * 0.866025388f;
-            float oddSum = in[i + 3] + in[i + 15] * 0.5f;
+            float oddSum = in[i + 3] + half;
             tmp[4] = in[i + 3] - in[i + 15];
             tmp[5] = oddSum + odd;
             tmp[3] = oddSum - odd;
@@ -231,5 +233,3 @@ void InverseMdct(float *in, float *out, int blockType)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 00A66CAC
