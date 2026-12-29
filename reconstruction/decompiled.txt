@@ -41321,3 +41321,9 @@
 00AC5030 30 rdata  # ??_7cIDXContext@nSGLDX7@@6B@  src/game/cDXContext/DX7Context.cpp
 00AC5060 30 rdata  # ??_7cDXContext@nSGLDX7@@6BcIDXContext@1@@  src/game/cDXContext/DX7Context.cpp
 00AC5090 14 rdata  # ??_7cDXContext@nSGLDX7@@6BcRZRefCount@@@  src/game/cDXContext/DX7Context.cpp
+00670300 16E text  # ??$convertStringToFloatValue_00670300@M@@YAXVcRZString@@PAMI@Z  src/game/_unsorted/SUB12291805_00670300_MU.cpp
+00812390 339 text  # ??0cFTPConnection_00812390@@QAE@XZ  src/game/_unsorted/SUB12291805_00812390_MU.cpp
+00ABF594 5 rdata  # ??_C@_04CCHAHKJA@user?$AA@  src/game/_unsorted/SUB12291805_00812390_MU.cpp
+00ABF59C A rdata  # ??_C@_09BMFBKPHA@anonymous?$AA@  src/game/_unsorted/SUB12291805_00812390_MU.cpp
+008DE2E0 9E text  # ?Prepare8DE2E0_008DE2E0@@YAXXZ  src/game/_unsorted/SUB12291805_008DE2E0_MU.cpp
+00ACC6C0 C rdata  # .rdata  src/game/_unsorted/SUB12291805_008DE2E0_MU.cpp

@@ -39059,3 +39059,8 @@
 00000000 X ?Release@cDXContext@nSGLDX7@@W3AEIXZ  # src/game/cDXContext/DX7Context.cpp
 00000000 X ?ReleaseSurfaces@cDXContext@nSGLDX7@@UAEXXZ  # src/game/cDXContext/DX7Context.cpp
 00000000 X ?RestoreAll@cDXContext@nSGLDX7@@UAEJXZ  # src/game/cDXContext/DX7Context.cpp
+00000000 X ??$convertStringToFloatValue_00670300@M@@YAXVcRZString@@PAMI@Z  # src/game/_unsorted/SUB12291805_00670300_MU.cpp
+00000000 X ??0cFTPConnection_00812390@@QAE@XZ  # src/game/_unsorted/SUB12291805_00812390_MU.cpp
+00000000 X ??_C@_04CCHAHKJA@user?$AA@  # src/game/_unsorted/SUB12291805_00812390_MU.cpp
+00000000 X ??_C@_09BMFBKPHA@anonymous?$AA@  # src/game/_unsorted/SUB12291805_00812390_MU.cpp
+00000000 X ?Prepare8DE2E0_008DE2E0@@YAXXZ  # src/game/_unsorted/SUB12291805_008DE2E0_MU.cpp

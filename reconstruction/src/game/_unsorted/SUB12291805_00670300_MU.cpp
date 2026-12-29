@@ -1,9 +1,11 @@
+// The root interface has no vtable stores in this object (see gzcom.h).
+#define GZ_UNKNOWN_NOVTABLE
 #include <string>
 #include "gzcom.h"
 
-// codegen-only: novtable, no constructor or destructor of the string stores a base vtable in the binary (without it: 0.185)
-class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class __declspec(novtable) cIGZString : public cIGZUnknownNV
+// codegen-only: novtable, no constructor or destructor of the string stores a base vtable in the binary (without it: 0.017).
+// Private copy of the class: the shared cRZString.h has a plain cIGZString and no one-character constructor.
+class __declspec(novtable) cIGZString : public cIGZUnknown
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
@@ -32,7 +34,6 @@ public:
 	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
 	virtual void Sprintf(const char *format, ...) = 0;
 };
-
 
 class cRZString : public cIGZString, public std::string
 {
@@ -92,11 +93,11 @@ protected:
 	uint32_t refCount;
 };
 
-double RZAtof(const char *text);  // 0x00910991
+double RZAtof_00670300(const char *text);  // 0x00910991
 
 // Reads up to count numbers, separated by blanks, from the text.
 #pragma code_seg(".text$00670300")
-template <class T> void convertStringToFloatValue(cRZString text, T *values, unsigned int count)
+template <class T> void convertStringToFloatValue_00670300(cRZString text, T *values, unsigned int count)
 {
 	cRZString delimiter(' ');
 	cRZString token;
@@ -105,13 +106,13 @@ template <class T> void convertStringToFloatValue(cRZString text, T *values, uns
 	{
 		text.LTrim();
 		token = text.SplitToken(delimiter.ToChar());
-		values[i] = (T)RZAtof(token.ToChar());
+		values[i] = (T)RZAtof_00670300(token.ToChar());
 	}
 	text.LTrim();
 	text.RTrim();
-	values[i] = (T)RZAtof(text.ToChar());
+	values[i] = (T)RZAtof_00670300(text.ToChar());
 }
-template void convertStringToFloatValue<float>(cRZString text, float *values, unsigned int count);
+template void convertStringToFloatValue_00670300<float>(cRZString text, float *values, unsigned int count);
 #pragma code_seg()
-// @place 00670300 ??$convertStringToFloatValue@M@@YAXVcRZString@@PAMI@Z
+// @place 00670300 ??$convertStringToFloatValue_00670300@M@@YAXVcRZString@@PAMI@Z
 // submitted: noratheexplora; model Claude Opus 5.6

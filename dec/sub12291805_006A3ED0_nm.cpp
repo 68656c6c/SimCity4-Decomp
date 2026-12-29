@@ -1,5 +1,3 @@
-// STLport set-up: containers go through the allocator proxy (inferred from the number of expanded container functions).
-#define _STLP_DONT_USE_NESTED_TCLASS_THROUGHT_TPARAM 1
 #include <new>
 #include <list>
 #include <map>
@@ -60,12 +58,11 @@ public:
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
 };
-// (STLport asks an allocator of its own for this when it does not use nested rebind classes)
-template <class T, class Owner, class U> inline ListAlloc<U, Owner> &__stl_alloc_rebind(ListAlloc<T, Owner> &a, const U *) { return (ListAlloc<U, Owner> &)a; }
 template <class T, class U, class Owner> inline bool operator==(const ListAlloc<T, Owner> &, const ListAlloc<U, Owner> &) { return true; }
 template <class T, class U, class Owner> inline bool operator!=(const ListAlloc<T, Owner> &, const ListAlloc<U, Owner> &) { return false; }
 
 class cISCPropertyHolder;
+class cISC4RegionalCity : public cIGZUnknown {};
 class cISC4NeighborConnection : public cIGZUnknown
 {
 public:
@@ -73,9 +70,8 @@ public:
 	virtual void vfn_0x10();
 	virtual int GetType();   // +0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual uint32_t GetCityOnOtherSideOfConnection();   // +0x24
+	virtual cISC4RegionalCity *GetCityOnOtherSideOfConnection();   // +0x24
 };
-class cISC4RegionalCity : public cIGZUnknown {};
 extern cIGZAllocatorService *gConnectionListAllocator;
 struct cConnectionListOwner { static cIGZAllocatorService *&Get() { return gConnectionListAllocator; } };   // 0x00B207DC
 extern cIGZAllocatorService *gCityListAllocator;
@@ -149,7 +145,7 @@ public:
 
 // Member and method names are inferred from their use here: demand 0x3800 receives the first total,
 // demands 0x4800 and 0x4900 the second.
-inline bool Contains(const std::set<uint32_t> &cities, uint32_t cityID) { return cities.find(cityID) != cities.end(); }
+inline bool Contains(const std::set<cISC4RegionalCity *> &cities, cISC4RegionalCity *city) { return cities.find(city) != cities.end(); }
 class cSC4DemandSimulator
 {
 public:
@@ -198,7 +194,8 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 		case 12:
 		{
 			cISC4TrafficSimulator *trafficSimulator = DAT_00b43da8;
-			mIndustrialCap += trafficSimulator->GetTrafficArrived(connection->AsISCPropertyHolder(), 3);
+			uint32_t arrived = trafficSimulator->GetTrafficArrived(connection->AsISCPropertyHolder(), 3);
+			mIndustrialCap += arrived;
 			break;
 		}
 		}
@@ -211,96 +208,96 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 
 	// Network 8 skips the cities that networks 3 and 12 already reach.
 	tConnectionList connections3;
-	std::set<uint32_t> cities3;
+	std::set<cISC4RegionalCity *> cities3;
 	mNeighborsSimulator->GetConnectionsOfType(3, connections3);
 	for (tConnectionList::iterator it = connections3.begin(); it != connections3.end(); it++)
 	{
-		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
-		cities3.insert(cityID);
+		cISC4RegionalCity *city = (*it)->GetCityOnOtherSideOfConnection();
+		cities3.insert(city);
 	}
 	tConnectionList connections12;
 	mNeighborsSimulator->GetConnectionsOfType(12, connections12);
 	for (tConnectionList::iterator it = connections12.begin(); it != connections12.end(); it++)
 	{
-		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
-		cities3.insert(cityID);
+		cISC4RegionalCity *city = (*it)->GetCityOnOtherSideOfConnection();
+		cities3.insert(city);
 	}
 	int count3 = connections3.size() + cities3.size();
 	if (count3 < 1)
 		count3 = 1;
 
 	tConnectionList connections8;
-	std::set<uint32_t> cities8;
+	std::set<cISC4RegionalCity *> cities8;
 	mNeighborsSimulator->GetConnectionsOfType(8, connections8);
 	for (tConnectionList::iterator it = connections8.begin(); it != connections8.end(); it++)
 	{
-		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
-		if (!Contains(cities3, cityID))
-			cities8.insert(cityID);
+		cISC4RegionalCity *city = (*it)->GetCityOnOtherSideOfConnection();
+		if (!Contains(cities3, city))
+			cities8.insert(city);
 	}
 	int count8 = connections8.size() + cities8.size();
 	if (count8 < 1)
 		count8 = 1;
 
 	tConnectionList connections2;
-	std::set<uint32_t> cities2;
+	std::set<cISC4RegionalCity *> cities2;
 	mNeighborsSimulator->GetConnectionsOfType(2, connections2);
 	for (tConnectionList::iterator it = connections2.begin(); it != connections2.end(); it++)
 	{
-		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
-		if (!Contains(cities3, cityID) || !Contains(cities8, cityID))
-			cities2.insert(cityID);
+		cISC4RegionalCity *city = (*it)->GetCityOnOtherSideOfConnection();
+		if (!Contains(cities3, city) || !Contains(cities8, city))
+			cities2.insert(city);
 	}
 	int count2 = connections2.size() + cities2.size();
 	if (count2 < 1)
 		count2 = 1;
 
 	tConnectionList connections10;
-	std::set<uint32_t> cities10;
+	std::set<cISC4RegionalCity *> cities10;
 	mNeighborsSimulator->GetConnectionsOfType(10, connections10);
 	for (tConnectionList::iterator it = connections10.begin(); it != connections10.end(); it++)
 	{
-		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
-		if (!Contains(cities3, cityID) || !Contains(cities8, cityID) || !Contains(cities2, cityID))
-			cities10.insert(cityID);
+		cISC4RegionalCity *city = (*it)->GetCityOnOtherSideOfConnection();
+		if (!Contains(cities3, city) || !Contains(cities8, city) || !Contains(cities2, city))
+			cities10.insert(city);
 	}
 	int count10 = connections10.size() + cities10.size();
 	if (count10 < 1)
 		count10 = 1;
 
 	tConnectionList connections1;
-	std::set<uint32_t> cities1;
+	std::set<cISC4RegionalCity *> cities1;
 	mNeighborsSimulator->GetConnectionsOfType(1, connections1);
 	for (tConnectionList::iterator it = connections1.begin(); it != connections1.end(); it++)
 	{
-		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
-		cities1.insert(cityID);
+		cISC4RegionalCity *city = (*it)->GetCityOnOtherSideOfConnection();
+		cities1.insert(city);
 	}
 	int count1 = connections1.size() + cities1.size();
 	if (count1 < 1)
 		count1 = 1;
 
 	tConnectionList connections7;
-	std::set<uint32_t> cities7;
+	std::set<cISC4RegionalCity *> cities7;
 	mNeighborsSimulator->GetConnectionsOfType(7, connections7);
 	for (tConnectionList::iterator it = connections7.begin(); it != connections7.end(); it++)
 	{
-		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
-		cities7.insert(cityID);
+		cISC4RegionalCity *city = (*it)->GetCityOnOtherSideOfConnection();
+		cities7.insert(city);
 	}
 	tConnectionList connections11;
 	mNeighborsSimulator->GetConnectionsOfType(11, connections11);
 	for (tConnectionList::iterator it = connections11.begin(); it != connections11.end(); it++)
 	{
-		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
-		cities7.insert(cityID);
+		cISC4RegionalCity *city = (*it)->GetCityOnOtherSideOfConnection();
+		cities7.insert(city);
 	}
 	tConnectionList connections6;
 	mNeighborsSimulator->GetConnectionsOfType(6, connections6);
 	for (tConnectionList::iterator it = connections6.begin(); it != connections6.end(); it++)
 	{
-		uint32_t cityID = (*it)->GetCityOnOtherSideOfConnection();
-		cities7.insert(cityID);
+		cISC4RegionalCity *city = (*it)->GetCityOnOtherSideOfConnection();
+		cities7.insert(city);
 	}
 	int count7 = connections7.size() + connections6.size() + cities7.size();
 	if (count7 < 1)
@@ -325,5 +322,5 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 	mDemands[0x3800]->AddToSupplyValue(commercialChange);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
 // improves: 006A3ED0
+// submitted: noratheexplora; model Claude Opus 5.6

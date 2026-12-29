@@ -1,3 +1,5 @@
+"/alternatename:?_M_insert_overflow@?$vector@UtCellPoint_0062CD50@@V?$allocator@UtCellPoint_0062CD50@@@_STL@@@_STL@@IAEXPAUtCellPoint_0062CD50@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UQ267_007C61A0@@V?$allocator@UQ267_007C61A0@@@_STL@@@_STL@@IAEXPAUQ267_007C61A0@@ABU3@ABU__false_type@2@I_N@Z"
+"/alternatename:?_M_insert_overflow@?$vector@UtCell_006299A0@@V?$allocator@UtCell_006299A0@@@_STL@@@_STL@@IAEXPAUtCell_006299A0@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UQ267_007C61A0@@V?$allocator@UQ267_007C61A0@@@_STL@@@_STL@@IAEXPAUQ267_007C61A0@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@UtChangedCell_0063B340@@V?$allocator@UtChangedCell_0063B340@@@_STL@@@_STL@@IAEXPAUtChangedCell_0063B340@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UsLuaReg@@V?$allocator@UsLuaReg@@@_STL@@@_STL@@IAEXPAUsLuaReg@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@UtComponent_00591730@@V?$allocator@UtComponent_00591730@@@_STL@@@_STL@@IAEXPAUtComponent_00591730@@ABU3@ABU__false_type@2@I_N@Z=?Ovf@G176_V_005905C0@@QAEXPAUG176_E_005905C0@@ABU2@HI_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@UtConfigRule_007D13C0@@V?$allocator@UtConfigRule_007D13C0@@@_STL@@@_STL@@IAEXPAUtConfigRule_007D13C0@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UG315R@@V?$allocator@UG315R@@@_STL@@@_STL@@IAEXPAUG315R@@ABU3@ABU__false_type@2@I_N@Z"
@@ -601,6 +603,3 @@
 "/alternatename:?allocate@?$GA_006ACBB0@U?$_List_node@PAUObj_006ACBB0@@@_STL@@@@QAEPAU?$_List_node@PAUObj_006ACBB0@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"
 "/alternatename:?allocate@?$GA_006DFD20@U?$_List_node@PAUObj_006DFD20@@@_STL@@@@QAEPAU?$_List_node@PAUObj_006DFD20@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"
 "/alternatename:?allocate@?$GameAlloc56_006E56E0@U?$_List_node@PAUOccupant56_006E56E0@@@_STL@@@@QAEPAU?$_List_node@PAUOccupant56_006E56E0@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"
-"/alternatename:?allocate@?$ListAlloc_006FB120@U?$_List_node@PAVcISC4Occupant_006FB120@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant_006FB120@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"
-"/alternatename:?allocate@?$ListAlloc_006FF520@U?$_List_node@PAVcISC4Occupant_006FF520@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant_006FF520@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"
-"/alternatename:?allocate@?$RZAlloc_006ACE00@U?$_List_node@PAUcISC4Occupant@@@_STL@@@@QAEPAU?$_List_node@PAUcISC4Occupant@@@_STL@@IPBX@Z=?Alloc@AlC@@QAEPAXHH@Z"

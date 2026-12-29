@@ -1,3 +1,6 @@
+"/alternatename:?SetRS_007D4530@G200_007D5230@@QAEXPAI@Z=?SetRenderState@DC873_00620160@@QAEXPAX@Z"
+"/alternatename:?SetRZCharStr@cGZPersistDBSerialRecordBase@@UAE_NPBD@Z=?SetRZCharStr@cGZPersistDBSerialRecord@@UAE_NPBD@Z"
+"/alternatename:?SetRZCharStr_0092CE7B@cRZOFStream_0092CE7B@@UAE_NPBD@Z=?SetRZCharStr@cRZOFStream@@UAE_NPBD@Z"
 "/alternatename:?SetReady@cStmUTM@@UAE_N_N@Z=?SetFlag@cStmA@@UAE_N_N@Z"
 "/alternatename:?SetReady@cStmX@@UAE_N_N@Z=?SetReady@cStmX@@QAE_N_N@Z"
 "/alternatename:?SetReady@cStmXA@@UAE_N_N@Z=?SetFlag5C@cStmC@@QAE_N_N@Z"
@@ -975,6 +978,3 @@
 "/alternatename:?Slot3@cABA06EF4Impl@@W3AEXXZ=?Create@cGZKeyMessage@@UBE_NIPAPAX@Z"
 "/alternatename:?Slot3@cClass3BC9@@UAEXXZ=?Slot2@cHtmlContainer@@UAE_NXZ"
 "/alternatename:?Slot3@cClassSib@@UAE_NPAVcIGZUnknown@@@Z=?Slot3@cClass2B2E@@UAE_NPAVcIGZUnknown@@@Z"
-"/alternatename:?Slot3@cGZThreadService@@UAEXXZ=?GetScheduler@cRZSchedulerService@@UAEPAVcIGZScheduler@@XZ"
-"/alternatename:?Slot3@cH12Cls5B@@UAEXXZ=?CreateInstance@cHitResourceFactory@@UAE_NPAUcISrc@@IPAPAXII@Z"
-"/alternatename:?Slot3@cHtmlItem02@@UAEXPAUcHtmlCtx@@@Z=?LayoutPlain@cHtmlContainer@@QAEXPAUcHtmlCtx@@@Z"

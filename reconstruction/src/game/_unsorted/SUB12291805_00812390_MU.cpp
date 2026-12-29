@@ -3,6 +3,7 @@
 #include <string>
 #include <list>
 #include "gzcom.h"
+#include "sc4_asm.h"
 #include "cRZAutoRefCount.h"
 #include <stdlib.h>
 #include <string.h>
@@ -101,8 +102,8 @@ protected:
 // Expanded in the QUIT command of Disconnect().
 inline cRZString::cRZString(const std::string &src) : std::string(src), refCount(0) {}
 
-class cRZINetSocketAddress;
-class cRZINetSocket
+class cRZINetSocketAddress_00812390;
+class cRZINetSocket_00812390
 {
 public:
 #define SLOT(n) virtual void vfn_##n();
@@ -112,12 +113,12 @@ public:
 	SLOT(0x08)
 	virtual void Close();                                           // +0x0c
 	SLOT4(0x1) SLOT(0x20) SLOT(0x24) SLOT(0x28)
-	virtual void GetLocalAddress(cRZINetSocketAddress &address);    // +0x2c
+	virtual void GetLocalAddress(cRZINetSocketAddress_00812390 &address);    // +0x2c
 	SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT4(0x9) SLOT4(0xa) SLOT4(0xb)
 	SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf)
-	virtual bool Accept(cRZINetSocket &connection, bool &accepted);   // +0x100
+	virtual bool Accept(cRZINetSocket_00812390 &connection, bool &accepted);   // +0x100
 	SLOT(0x104) SLOT(0x108)
-	cRZINetSocket();
+	cRZINetSocket_00812390();
 	virtual bool Send(const char *data, uint32_t &count, int flags);  // +0x10c
 #undef SLOT4
 #undef SLOT
@@ -128,21 +129,18 @@ private:
 
 inline cRZString::cRZString() : refCount(0) {}
 
-extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long value);
-#pragma intrinsic(_byteswap_ulong)
-
-class cIGZMessageTarget;
-class cRZINetSocketAddress
+class cIGZMessageTarget_00812390;
+class cRZINetSocketAddress_00812390
 {
 public:
-	cRZINetSocketAddress(uint16_t port, uint32_t address);   // 0x0081E7D0
+	cRZINetSocketAddress_00812390(uint16_t port, uint32_t address);   // 0x0081E7D0
 private:
 	char mAddress[0x10];
 };
-class cFTPConnection
+class cFTPConnection_00812390
 {
 public:
-	cFTPConnection();   // 0x00812390
+	cFTPConnection_00812390();   // 0x00812390
 	virtual void vfn_00();
 	virtual void vfn_04();
 	virtual void vfn_08();
@@ -156,16 +154,16 @@ private:
 	int field_0x1c;
 	int mTimeout;                   // +0x20
 	int field_0x24;
-	cIGZMessageTarget *mListener;   // +0x28
+	cIGZMessageTarget_00812390 *mListener;   // +0x28
 	cRZString mUser;                // +0x2c
 	cRZString mPassword;            // +0x40
 	cRZString field_0x54;
 	uint16_t mDefaultPort;          // +0x68
 	cRZString mServerName;          // +0x6c
-	cRZINetSocketAddress mServerAddress;   // +0x80
-	cRZINetSocket mControlSocket;   // +0x90
-	cRZINetSocket mListenSocket;    // +0xf0
-	cRZINetSocket mDataSocket;      // +0x150
+	cRZINetSocketAddress_00812390 mServerAddress;   // +0x80
+	cRZINetSocket_00812390 mControlSocket;   // +0x90
+	cRZINetSocket_00812390 mListenSocket;    // +0xf0
+	cRZINetSocket_00812390 mDataSocket;      // +0x150
 	bool mOpen;
 	int field_0x1b4, mState, mOperation, field_0x1c0, field_0x1c4;
 	std::string mCommand;           // +0x1c8
@@ -180,13 +178,12 @@ private:
 	int field_0xa40, field_0xa44;
 };
 #pragma code_seg(".text$00812390")
-cFTPConnection::cFTPConnection()
+cFTPConnection_00812390::cFTPConnection_00812390()
 	: field_0x04(0), field_0x08(0), field_0x0c(0x136), mWantedMode(0xcb), field_0x14(0xc9), field_0x18(false), field_0x1c(0), mTimeout(15000), field_0x24(0), mListener(0),
-	  mUser("anonymous"), mPassword("user"), mDefaultPort((uint16_t)(_byteswap_ulong(21) >> 16)), mServerAddress(0, 0),
+	  mUser("anonymous"), mPassword("user"), mDefaultPort(RZSwap16(21)), mServerAddress(0, 0),
 	  mOpen(false), field_0x1b4(0), mState(0), mOperation(100), field_0x1c0(400), field_0x1c4(500),
 	  mLineBuffer(0x800, 0), field_0xa04(0), mThreaded(false), mThreadRunning(false), field_0xa40(0), field_0xa44(0)
 {
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00812390

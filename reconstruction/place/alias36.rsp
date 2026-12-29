@@ -1,3 +1,6 @@
+"/alternatename:?ScreenToWorldRay@cSC4View_004672E0@@QAEXHHPAUcS3DVector3_004672E0@@0@Z=?GetRay@cRayUtil_007F9080@@QAE_NHHPAUcVector3_007F9080@@0@Z"
+"/alternatename:?ScriptAgeField_0042C0E0@@YA_NHPAXDPAVcIGZLua5_0042C0E0@@@Z=?G33V@@YA_NPAEPAUG33U@@_N@Z"
+"/alternatename:?ScriptMoveValues_008BCD50@@YAXPAUsScriptState_008BCD50@@0H@Z=_lua_xmove"
 "/alternatename:?ScriptNameField_0042C0E0@@YA_NHPAXDPAVcIGZLua5_0042C0E0@@@Z=?FUN_00424e30_00424E30@@YA_NHPAUO_00424E30_00424E30@@DPAUS_00424E30_00424E30@@@Z"
 "/alternatename:?ScriptNewThread_008BCD50@@YAPAUsScriptState_008BCD50@@PAU1@@Z=_lua_newthread"
 "/alternatename:?ScriptPushCopy_008BCD50@@YAXPAUsScriptState_008BCD50@@H@Z=_lua_pushvalue"
@@ -871,6 +874,3 @@
 "/alternatename:?SetProperty_005FE4F0_006FD970@@YAXPAVcISCPropertyHolder_006FD970@@IM@Z=?F005FE4F0@@YAXPAUA_005FE4F0@@HH@Z"
 "/alternatename:?SetPts@Curve_006D5990@@QAEXPAUPV_006D5990@@@Z=?SetResponseCurveData@g868i_Curve_005F4480@@QAE_NABV?$vector@Ug868i_Pt_005F4480@@V?$allocator@Ug868i_Pt_005F4480@@@_STL@@@_STL@@@Z"
 "/alternatename:?SetQuery@cRZURL_00823A90@@QAEXABVcRZString@@@Z=?F@G53T_00822120@@QAEXPAUG53Q_00822120@@@Z"
-"/alternatename:?SetRS_007D4530@G200_007D5230@@QAEXPAI@Z=?SetRenderState@DC873_00620160@@QAEXPAX@Z"
-"/alternatename:?SetRZCharStr@cGZPersistDBSerialRecordBase@@UAE_NPBD@Z=?SetRZCharStr@cGZPersistDBSerialRecord@@UAE_NPBD@Z"
-"/alternatename:?SetRZCharStr_0092CE7B@cRZOFStream_0092CE7B@@UAE_NPBD@Z=?SetRZCharStr@cRZOFStream@@UAE_NPBD@Z"

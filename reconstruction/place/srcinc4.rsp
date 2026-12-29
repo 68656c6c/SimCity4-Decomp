@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_0CD@BLNIHJKD@current_resource_group_id_ca636e@
+/INCLUDE:??_C@_0CD@CDBANJKD@TRACK?5ERROR?3?5kTrackCmdMin?5lDestR@
 /INCLUDE:??_C@_0CD@CPJNNBFD@TRACK?5ERROR?3?5kTrackCmdAnd?5lDestR@
 /INCLUDE:??_C@_0CD@DAIKBJOJ@Status?3?5Recording?4?6Frame?5count?3?5@
 /INCLUDE:??_C@_0CD@DEAMJFIA@?$HM?5?5?5desirability?5?$DN?5base?5value?3?5?$CF@
@@ -1957,6 +1959,3 @@
 /INCLUDE:?GetSize@f104FileRd@@W3AEIXZ
 /INCLUDE:?GetSize@f104FileRd@@W7AEIXZ
 /INCLUDE:?GetTable@cSC4LuaHost@@WDI@AEXH@Z
-/INCLUDE:?GetTop@cSC4LuaHost@@WDI@AEHXZ
-/INCLUDE:?GetType@?$tSndValue@H$0MCGEHBC@@@UBEIXZ
-/INCLUDE:?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ

@@ -1,3 +1,4 @@
+/INCLUDE:??0?$set@Uf151Ku0@@U?$less@Uf151Ku0@@@_STL@@V?$allocator@Uf151Ku0@@@3@@_STL@@QAE@XZ
 /INCLUDE:??0?$set@VcRZString@@U?$LR@$00@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
 /INCLUDE:??0?$vector@GV?$allocator@G@_STL@@@_STL@@QAE@I@Z
 /INCLUDE:??0?$vector@IV?$allocator@I@_STL@@@_STL@@QAE@ABV01@@Z
@@ -1661,6 +1662,3 @@
 /INCLUDE:??_7cIGZWinB152@@6B@
 /INCLUDE:??_7cIGZWinB@@6B@
 /INCLUDE:??_7cIGZWinBMP@@6B@
-/INCLUDE:??_7cIGZWinBtn@@6B@
-/INCLUDE:??_7cIGZWinCombo@@6B@
-/INCLUDE:??_7cIGZWinDnDMgr@@6B@

@@ -7,6 +7,7 @@
 // Every helper has two forms:
 //     #ifdef SC4_SUPPORTS_<NAME>  ...the original instructions...  #else  ...portable C++, same meaning...  #endif
 //     SC4_SUPPORTS_X86    fld/fistp, bswap, ud2, bsf    SC4_SUPPORTS_RDTSC    cpuid, rdtsc
+//     SC4_SUPPORTS_SSE    pminsw (processor test)
 // The exact build (reconstruction/flags*.rsp and `./sc4 check`) defines the macros. A build without them gets the
 // portable forms (same results, other bytes).
 //
@@ -23,7 +24,7 @@
 
 #include "sc4_mmx.h"
 
-#if !defined(SC4_SUPPORTS_X86) || !defined(SC4_SUPPORTS_RDTSC)
+#if !defined(SC4_SUPPORTS_X86) || !defined(SC4_SUPPORTS_RDTSC) || !defined(SC4_SUPPORTS_SSE)
 #include <windows.h>        // for the portable forms
 #include <math.h>
 #endif
@@ -116,6 +117,21 @@ __forceinline void RunBitScans()
 inline unsigned short RZSwap16(unsigned short value)
 {
 	return (unsigned short)(RZSwap32(value) >> 16);
+}
+
+//------------------------------------------------------------------------------------------------------------------
+// SC4_SUPPORTS_SSE
+
+// Raises an illegal instruction exception on a processor without the SSE integer instructions; call it inside __try.
+// (The intrinsic _m_pminsw works on __m64 temporaries: it adds register copies, a store and an aligned stack frame.)
+inline void ProbeSSE()
+{
+#ifdef SC4_SUPPORTS_SSE
+	__asm pminsw mm0, mm0
+#else
+	if (!IsProcessorFeaturePresent(PF_XMMI_INSTRUCTIONS_AVAILABLE))
+		RaiseException(EXCEPTION_ILLEGAL_INSTRUCTION, 0, 0, 0);
+#endif
 }
 
 //------------------------------------------------------------------------------------------------------------------
