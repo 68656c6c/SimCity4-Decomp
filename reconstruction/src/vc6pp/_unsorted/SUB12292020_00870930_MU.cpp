@@ -1,6 +1,7 @@
-// flags: vc70
-struct Envelope { int time; int level; };       // the first segment
-struct SndVoice {
+// flags: vc6pp
+// Origin: EA sound library (SNDSYS/AEMS), inferred; written from the binary, names inferred unless noted.
+struct Envelope_00870930 { int time; int level; };       // the first segment
+struct SndVoice_00870930 {
     int handle;                 // 0x00
     short linked[4];               // 0x04  linked sub-voices, one per channel
     short f0c;                  // 0x0c
@@ -40,7 +41,7 @@ struct SndVoice {
     unsigned char lfoPhase;     // 0x5c
     unsigned char state;        // 0x5d
     unsigned short ratio;       // 0x5e
-    Envelope *envelope;         // 0x60
+    Envelope_00870930 *envelope;         // 0x60
     int f64;                    // 0x64
     int f68;                    // 0x68
     int f6c;                    // 0x6c
@@ -52,7 +53,7 @@ struct SndVoice {
     unsigned short f7c;         // 0x7c
     unsigned short playback;    // 0x7e
 };
-struct Timbre {
+struct Timbre_00870930 {
     short randomRange;                  // 0x00
     char b02;                   // 0x02
     char channels;              // 0x03
@@ -78,7 +79,7 @@ struct Timbre {
     char lfoRandom;             // 0x1e
     char b1f;                   // 0x1f
     int i20, i24;               // 0x20
-    Envelope *envelope;         // 0x28
+    Envelope_00870930 *envelope;         // 0x28
     int i2c, i30;               // 0x2c
     int layerData[4];         // 0x34
     int layerSize[4];          // 0x44
@@ -91,7 +92,7 @@ struct Timbre {
     short chanAzimuth[4];       // 0x94
     const char *tagData;         // 0x9c
 };
-struct NoteParams {
+struct NoteParams_00870930 {
     char volume;                // 0x00
     char wheel;                 // 0x01  pitch wheel, 64 = centre
     char key;                   // 0x02
@@ -106,22 +107,21 @@ struct NoteParams {
     char pad_0x10[2];
     unsigned short f12, f14, f16;   // 0x12
 };
-extern SndVoice *g_voices;      // 0xB50AE4
-int __cdecl MssNextMatch(int *iter, Timbre *patch);
-void __cdecl FUN_00868370(int flags, int *first, int *end);
-int __cdecl SNDVOICEI_alloc(int count, int priority, int *handle, int first, int end);
-void __cdecl SNDVOICEI_free(int index);
-int __cdecl MssRandScaled(int range);
-int __cdecl MssPanToAzimuth(int pan);
-unsigned int __cdecl MssRandom();
-void __cdecl FUN_00867e50(int index);
-void __cdecl FUN_00867c50(int index);
-void __cdecl FUN_0086d840(int param, int index);
-int __cdecl MssOpenVoice(Timbre *patch, int data, int index, int ratio, int f12, int f14, int f16);
+extern SndVoice_00870930 *g_voices_00870930;      // 0xB50AE4
+int __cdecl SNDI_validrendermode_00870930(int *iter, Timbre_00870930 *patch);
+void __cdecl FUN_00868370_00870930(int flags, int *first, int *end);
+int __cdecl SNDVOICEI_alloc_00870930(int count, int priority, int *handle, int first, int end);
+void __cdecl SNDVOICEI_free_00870930(int index);
+int __cdecl MssRandScaled_00870930(int range);
+int __cdecl MssPanToAzimuth_00870930(int pan);
+unsigned int __cdecl MssRandom_00870930();
+void __cdecl FUN_00867e50_00870930(int index);
+void __cdecl FUN_00867c50_00870930(int index);
+void __cdecl FUN_0086d840_00870930(int param, int index);
+int __cdecl MssOpenVoice_00870930(Timbre_00870930 *patch, int data, int index, int ratio, int f12, int f14, int f16);
 #pragma code_seg(".text$00870930")
-int __cdecl MssStartVoice(short p1, short p2, int data, NoteParams *note, Timbre *patchData, int key, int velocity, int detune)
+int __cdecl SNDBANKI_playtimbre_00870930(short p1, short p2, int data, NoteParams_00870930 *note, Timbre_00870930 *patch, int key, int velocity, int detune)
 {
-    Timbre *patch = patchData;
     int handle = -9;
     int first, end, flags, slot, i;
     int noteVolume = note->volume;
@@ -132,36 +132,36 @@ int __cdecl MssStartVoice(short p1, short p2, int data, NoteParams *note, Timbre
     {
         do
         {
-            flags = MssNextMatch(&iter, patch);
+            flags = SNDI_validrendermode_00870930(&iter, patch);
             if (flags == 0)
                 return handle;
-            FUN_00868370(flags, &first, &end);
-            slot = SNDVOICEI_alloc(patch->channels, patch->priority, &handle, first, end);
+            FUN_00868370_00870930(flags, &first, &end);
+            slot = SNDVOICEI_alloc_00870930(patch->channels, patch->priority, &handle, first, end);
         } while (slot < 0);
-        SndVoice *voice = &g_voices[slot];
+        SndVoice_00870930 *voice = &g_voices_00870930[slot];
         int value = patch->pan;
         if (patch->panRange != 0)
         {
-            value += MssRandScaled(patch->panRange);
+            value += MssRandScaled_00870930(patch->panRange);
             if (value < 0)
                 value = 0;
             else if (value > 0x7f)
                 value = 0x7f;
         }
-        voice->panAzimuth = MssPanToAzimuth(value);
+        voice->panAzimuth = MssPanToAzimuth_00870930(value);
         voice->pitch = patch->tune;
         voice->pitch += (key - patch->rootKey) * 100;
         if (detune != 0)
             voice->pitch += detune;
         if (patch->tuneRange != 0)
-            voice->pitch += MssRandScaled(patch->tuneRange);
+            voice->pitch += MssRandScaled_00870930(patch->tuneRange);
         voice->f64 = patch->i20;
         voice->f68 = patch->i24;
         voice->f2c = 0;
         voice->volume = noteVolume << 16;
         value = patch->volume;
         if (patch->volumeRange != 0)
-            value += MssRandScaled(patch->volumeRange);
+            value += MssRandScaled_00870930(patch->volumeRange);
         if (value > 0x7f)
             value = 0x7f;
         else if (value < 0)
@@ -184,17 +184,17 @@ int __cdecl MssStartVoice(short p1, short p2, int data, NoteParams *note, Timbre
         voice->lfoLength = patch->lfoLength;
         voice->f74 = patch->w54;
         if (patch->b1c != 0)
-            voice->f5b = MssRandom() % patch->b1c;
+            voice->f5b = MssRandom_00870930() % patch->b1c;
         else
             voice->f5b = 0;
         if (patch->lfoRandom != 0)
-            voice->lfoPhase = MssRandom() % patch->lfoLength;
+            voice->lfoPhase = MssRandom_00870930() % patch->lfoLength;
         else
             voice->lfoPhase = 0;
         voice->ratio = note->ratio;
         voice->f7c = note->f0c;
         voice->f7a = 0;
-        FUN_00867e50(slot);
+        FUN_00867e50_00870930(slot);
         voice->f0e = p1;
         voice->f0c = p2;
         voice->azimuth = note->azimuth + voice->panAzimuth;
@@ -210,17 +210,15 @@ int __cdecl MssStartVoice(short p1, short p2, int data, NoteParams *note, Timbre
         voice->f53 = note->f04;
         voice->f54 = patch->b16;
         voice->f55 = f05;
-        FUN_0086d840(0, slot);
-        FUN_00867c50(slot);
-        if (MssOpenVoice(patch, data, slot, note->ratio, note->f12, note->f14, note->f16) >= 0)
+        FUN_0086d840_00870930(0, slot);
+        FUN_00867c50_00870930(slot);
+        if (MssOpenVoice_00870930(patch, data, slot, note->ratio, note->f12, note->f14, note->f16) >= 0)
             break;
-        i = 0;
-        while (i < patch->channels)
-            SNDVOICEI_free(g_voices[slot].linked[i++]);
+        for (i = 0; i < patch->channels; i++)
+            SNDVOICEI_free_00870930(g_voices_00870930[slot].linked[i]);
         handle = -9;
     }
     return handle;
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
-// improves: 00870930

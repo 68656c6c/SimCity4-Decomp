@@ -1,7 +1,8 @@
 // flags: vc6pp
+// Origin: EA sound library (SNDSYS/AEMS), inferred; written from the binary, names inferred unless noted.
 // Processes a ramp node: new arguments set up a ramp from the current result to the target, later calls with the
 // same duration and target move the result along it. The current value is kept with 36 fraction bits.
-struct RampNode
+struct RampNode_00866910
 {
     void *def;            // 0x00
     int pad_0x04[2];
@@ -14,10 +15,10 @@ struct RampNode
     __int64 *step;        // 0x34  change of value for each unit of args[1]
     __int64 *value;       // 0x38
 };
-extern int g_rate_B5089C;
+extern int g_rate_B5089C_00866910;
 
 #pragma code_seg(".text$00866910")
-void __cdecl OpRamp_00866910(RampNode *n)
+void __cdecl OpRamp_00866910(RampNode_00866910 *n)
 {
     if (n->args[2] == n->result)
         return;
@@ -37,7 +38,7 @@ void __cdecl OpRamp_00866910(RampNode *n)
         n->result = n->target;
         return;
     }
-    *n->step = (__int64)(n->target - n->start) * g_rate_B5089C << 24;
+    *n->step = (__int64)(n->target - n->start) * g_rate_B5089C_00866910 << 24;
     *n->step /= n->duration;
 }
 #pragma code_seg()

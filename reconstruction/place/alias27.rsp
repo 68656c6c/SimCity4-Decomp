@@ -1,3 +1,6 @@
+"/alternatename:?GetPropertyValue@@YA_NPAUcISCPropertyHolder_006F3B70@@IAAE@Z=?G96F_3C0@@YA_NPAUG96A_3C0_005FD3C0@@HH@Z"
+"/alternatename:?GetPropertyValue@@YA_NPAUcISCPropertyHolder_006F3B70@@IAAK@Z=?F005FD480@@YA_NPAUG94A_005FD480@@II@Z"
+"/alternatename:?GetPropertyValue@@YA_NPAVcISCPropertyHolder_004A3DB0@@IAAI@Z=?F005FD480@@YA_NPAUG94A_005FD480@@II@Z"
 "/alternatename:?GetPropertyValue@@YA_NPAVcISCPropertyHolder_004A3DB0@@IAA_N@Z=?G96F_3C0@@YA_NPAUG96A_3C0_005FD3C0@@HH@Z"
 "/alternatename:?GetPropertyValue@@YA_NPAVcISCPropertyHolder_004DC460@@IAA_N@Z=?G96F_3C0@@YA_NPAUG96A_3C0_005FD3C0@@HH@Z"
 "/alternatename:?GetPropertyValue@@YA_NPAVcISCPropertyHolder_0050F9C0@@IAAI@Z=?F005FD480@@YA_NPAUG94A_005FD480@@II@Z"
@@ -917,5 +920,3 @@
 "/alternatename:?HandleInsertOccupant_004EA7D0@AM972d@@QAEXPAUOc972d@@@Z=?HandleInsertOccupant@cSC4AudioAmbienceManager_004EA7D0@@QAEXPAUOcc@@@Z"
 "/alternatename:?HandleJoyride_0052CAB0@g868k_Mgr_0052CAB0@@QAEXPAX@Z=?Handle@G90J_0052BFB0@@QAEXPAUG90S_0052BFB0@@@Z"
 "/alternatename:?HandleLink@cSC4HTMLLinkHandler_00444160@@QAE_NPAVcIGZString@@I@Z=?HandleUrl_0078D140@@YG_NPAUcIGZUrl_0078D140@@H@Z"
-"/alternatename:?HandleLink@cSC4HTMLLinkHandler_00793400@@QAE_NPAVcRZString@@I@Z=?HandleUrl_0078D140@@YG_NPAUcIGZUrl_0078D140@@H@Z"
-"/alternatename:?HandlePostCityInit_00518660_00519360@cSC4AutomataControllerManager_00519360@@QAEXXZ=?HandlePostCityInit@Self51_00518660@@QAEXXZ"

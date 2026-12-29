@@ -4086,3 +4086,7 @@ date	function	new	original	grade
 2026-12-29	00670300	convertStringToFloatValue_00670300	convertStringToFloatValue	likely
 2026-12-29	009A62CF	cGZWinGrid::SetFillColor	cGZWinGrid::SetFillColor	likely
 2026-12-29	009C16A9	cGZWinText::SetFillColor	Class_00ABA190::SetFillColor	likely
+2026-12-29	00864F60	SNDAEMSI_resolvemodulebank_00864F60	SNDAEMSI_resolvemodulebank	likely
+2026-12-29	0086C3C0	SNDVOICEI_alloc_0086C3C0	SNDVOICEI_alloc	likely
+2026-12-29	00870930	SNDBANKI_playtimbre_00870930	SNDBANKI_playtimbre	likely
+2026-12-29	00870EB0	SNDI_validrendermode_00870EB0	SNDI_validrendermode	likely

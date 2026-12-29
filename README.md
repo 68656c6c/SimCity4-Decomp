@@ -10,7 +10,7 @@ goal is idiomatic, well-structured C++ with meaningful names, which people can r
 
 ![Share of the executable that matches](docs/img/overview_matching.svg)
 
-5,875.4 KB of 6,449.9 KB of code. The target is all of it.
+5,880.7 KB of 6,449.9 KB of code. The target is all of it.
 
 **2. Structural: is it built the way a C++ programmer would build it?**
 
@@ -42,12 +42,12 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 
 | Functions | Share |
 | --- | ---: |
-| No issue found | 21.59% |
-| Issues only in the types and declarations they use | 57.32% |
+| No issue found | 21.58% |
+| Issues only in the types and declarations they use | 57.34% |
 | Issues in their own code | 21.08% |
 
-- **Counted by scripts:** 82,904 issues in 26,138 functions, 3,172 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 25,701 came with new functions, 9,160 appeared in existing ones, 13,188 were resolved.
+- **Counted by scripts:** 82,943 issues in 26,149 functions, 3,172 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 25,737 came with new functions, 9,163 appeared in existing ones, 13,188 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -57,11 +57,11 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
-| Original, 90%+ sure | the original name, at least 90% likely | 6,252 | 21.42% |
-| Probably original | some evidence for it, but weaker or not measured | 1,919 | 6.58% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 10,929 | 37.45% |
+| Original, 90%+ sure | the original name, at least 90% likely | 6,256 | 21.43% |
+| Probably original | some evidence for it, but weaker or not measured | 1,919 | 6.57% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 10,932 | 37.45% |
 | Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 1,765 | 6.05% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 8,316 | 28.50% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 8,320 | 28.50% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -69,15 +69,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 5,156 | 1,819 | 17,205 | 71% |
-| Types | 28,006 | 2,058 | 15,237 | 34% |
-| Members | 20,954 | 17,369 | 33,957 | 47% |
+| Functions | 5,160 | 1,819 | 17,212 | 71% |
+| Types | 28,006 | 2,058 | 15,245 | 34% |
+| Members | 20,988 | 17,369 | 34,030 | 47% |
 | Virtual methods | 16,112 | 2,014 | 20,386 | 53% |
-| Parameters | 4,589 | 19,413 | 25,601 | 52% |
-| Locals | 4,700 | 30,957 | 48,612 | 58% |
-| Globals | 3,841 | 13 | 1,239 | 24% |
-| Other | 477 | 188 | 4,948 | 88% |
-| **All** | 83,835 | 73,831 | 167,185 | 51% |
+| Parameters | 4,591 | 19,416 | 25,623 | 52% |
+| Locals | 4,701 | 30,957 | 48,695 | 58% |
+| Globals | 3,844 | 13 | 1,239 | 24% |
+| Other | 477 | 188 | 4,949 | 88% |
+| **All** | 83,879 | 73,834 | 167,379 | 51% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -85,12 +85,12 @@ A type or function that many files declare counts once. How it is counted: [docs
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 6,252 | 55.60% |
+| Our source uses it | 6,256 | 55.63% |
 | Our source has another name | 1,532 | 13.62% |
 | Our source has a generated name | 548 | 4.87% |
 | Our source has a weak name | 120 | 1.07% |
 | Only passes a call on, made by a tool, gets no name | 1,079 | 9.60% |
-| Not integrated yet | 1,714 | 15.24% |
+| Not integrated yet | 1,710 | 15.21% |
 
 For another 2,189 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
 
@@ -100,7 +100,7 @@ For another 2,189 functions there is only an estimate; they are not in the table
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 3,990.5 KB of 4,328.3 KB | **92.20%** | 19,320 of 19,561 |
 | Game code near or better | 4,245.8 KB | 98.09% | 19,492 |
-| Whole executable integrated | 5,875.4 KB of 6,449.9 KB | 91.09% | 34,865 of 35,648 |
+| Whole executable integrated | 5,880.7 KB of 6,449.9 KB | 91.17% | 34,876 of 35,648 |
 
 "Integrated" counts functions merged into the source tree plus 7.6 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -109,7 +109,7 @@ For another 2,189 functions there is only an estimate; they are not in the table
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 92.20% | 98.09% | 4.2 | 255.3 | 74.4 | 8.0 | 0.1 | 0.0 |
-| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 91.02% | 98.29% | 1.4 | 108.8 | 19.5 | 3.8 | 0.0 | 2.3 |
+| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 91.37% | 98.39% | 1.4 | 105.0 | 18.1 | 3.7 | 0.0 | 2.3 |
 | Libraries and runtime (elsewhere) | 3,742 | 626.2 | 83.64% | 91.21% | 2.0 | 47.4 | 13.2 | 27.2 | 14.6 | 0.0 |
 
 <details>

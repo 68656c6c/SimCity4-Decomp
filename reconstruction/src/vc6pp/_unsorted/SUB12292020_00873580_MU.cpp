@@ -1,14 +1,15 @@
 // flags: vc6pp
+// Origin: EA sound library (SNDSYS/AEMS), inferred; written from the binary, names inferred unless noted.
 // Sample-rate converting stream reader. Pulls samples from a source
 // stage, keeps the last four input samples as resampler history, then resamples.
-struct MssSource {
-	int (__cdecl *read)(MssSource *self, int count, float *scratch, float *dst, int flag);
+struct MssSource_00873580 {
+	int (__cdecl *read)(MssSource_00873580 *self, int count, float *scratch, float *dst, int flag);
 };
 typedef void (__cdecl *MssResampleFn)(int count, float *src, float *dst, int *pos, unsigned *frac,
 	int step, unsigned stepFrac);
-struct MssRateReader {
+struct MssRateReader_00873580 {
 	char pad_0x00[8];
-	MssSource *source;                 // 0x08
+	MssSource_00873580 *source;                 // 0x08
 	char pad_0x0c[0xe];
 	unsigned char sourceFlag;          // 0x1a
 	char pad_0x1b;
@@ -27,7 +28,7 @@ struct MssRateReader {
 };
 
 #pragma code_seg(".text$00873580")
-int __cdecl MssRateRead_00873580(MssRateReader *rd, int n, float *buf, float *out, int flag)
+int __cdecl MssRateRead_00873580(MssRateReader_00873580 *rd, int n, float *buf, float *out, int flag)
 {
 	float *src = buf;
 	float *dst = out;

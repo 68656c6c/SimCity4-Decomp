@@ -1,11 +1,12 @@
 // flags: vc6pp
+// Origin: EA sound library (SNDSYS/AEMS), inferred; written from the binary, names inferred unless noted.
 // Turns the offsets of a loaded module bank into pointers, creates the instance list and node offsets of every
 // graph, binds the project's events and controls that use this bank, and stores the bank's name and user value.
 #include <string.h>
 
-struct NodeType { char pad_0x00[4]; unsigned char descSize; unsigned char instSize; short kind; };
+struct NodeType_00864F60 { char pad_0x00[4]; unsigned char descSize; unsigned char instSize; short kind; };
 struct Port { char *conns; short count; };
-struct NodeDesc
+struct NodeDesc_00864F60
 {
     int id;                         // 0x00
     unsigned char type;             // 0x04
@@ -17,8 +18,8 @@ struct NodeDesc
     char *extra;                    // 0x10  type 0x19: offset in the file; type 4: set to the bank
     char *optional;                 // 0x14  type 8: offset in the file, 0 if none
 };
-struct InstanceList { void **slots; short count; int *nodeOffsets; };
-struct Graph
+struct InstanceList_00864F60 { void **slots; short count; int *nodeOffsets; };
+struct Graph_00864F60
 {
     short id;                       // 0x00
     short maxInstances;             // 0x02
@@ -26,12 +27,12 @@ struct Graph
     short pad_0x06;
     int event;                      // 0x08
     char *nodes;                    // 0x0c  offset in the file
-    InstanceList *instances;        // 0x10
+    InstanceList_00864F60 *instances;        // 0x10
 };
-struct GraphV8 : Graph { int linkCount; int rootCount; };
-struct BankInfo { int handles[2]; char *name; int user; };
-struct BankEntry { int loaded; int pad_0x04; char *data; };
-struct ModuleBank
+struct GraphV8_00864F60 : Graph_00864F60 { int linkCount; int rootCount; };
+struct BankInfo_00864F60 { int handles[2]; char *name; int user; };
+struct BankEntry_00864F60 { int loaded; int pad_0x04; char *data; };
+struct ModuleBank_00864F60
 {
     char pad_0x00[2];
     char version;                   // 0x02  8 and up: graphs are GraphV8
@@ -42,11 +43,11 @@ struct ModuleBank
     short pad_0x16;
     short entryCount;               // 0x18
     char pad_0x1a[0x12];
-    BankEntry *entries;             // 0x2c  offset in the file
-    BankInfo *info;                 // 0x30
+    BankEntry_00864F60 *entries;             // 0x2c  offset in the file
+    BankInfo_00864F60 *info;                 // 0x30
     char *extra;                    // 0x34  offset in the file, version 5 and up
 };
-struct ControlRef
+struct ControlRef_00864F60
 {
     int min, max;
     short sourceBankId, graphId;
@@ -54,33 +55,33 @@ struct ControlRef
     short bankId, pad_0x12;
     unsigned short graph, node;
 };
-struct TriggerRef
+struct TriggerRef_00864F60
 {
     short sourceBankId, graphId;
     int nodeId;
     short bankId, pad_0x0a;
     unsigned short graph, node;
 };
-struct Project { int pad_0x00[2]; short controlCount; short triggerCount; int pad_0x0c; ControlRef *controls; TriggerRef *triggers; };
-extern NodeType DAT_00b106d0[];
-extern Project *DAT_00b508a0;
-unsigned char SNDSYS_entercritical();
-void SNDSYS_leavecritical();
-void *SNDSYS_alloc(unsigned int size);
-void SNDSYS_clear(void *p, unsigned int size);
+struct Project_00864F60 { int pad_0x00[2]; short controlCount; short triggerCount; int pad_0x0c; ControlRef_00864F60 *controls; TriggerRef_00864F60 *triggers; };
+extern NodeType_00864F60 DAT_00b106d0_00864F60[];
+extern Project_00864F60 *DAT_00b508a0_00864F60;
+unsigned char SNDSYS_entercritical_00864F60();
+void SNDSYS_leavecritical_00864F60();
+void *SNDSYS_alloc_00864F60(unsigned int size);
+void SNDSYS_clear_00864F60(void *p, unsigned int size);
 
 #pragma code_seg(".text$00864F60")
-void SNDAEMSI_resolvemodulebank(ModuleBank *bank, const char *name, int user)
+void SNDAEMSI_resolvemodulebank_00864F60(ModuleBank_00864F60 *bank, const char *name, int user)
 {
     int i, j, k;
-    Graph *graph;
-    SNDSYS_entercritical();
-    bank->info = (BankInfo *)SNDSYS_alloc(sizeof(BankInfo));
-    SNDSYS_clear(bank->info, sizeof(BankInfo));
+    Graph_00864F60 *graph;
+    SNDSYS_entercritical_00864F60();
+    bank->info = (BankInfo_00864F60 *)SNDSYS_alloc_00864F60(sizeof(BankInfo_00864F60));
+    SNDSYS_clear_00864F60(bank->info, sizeof(BankInfo_00864F60));
 
     if (bank->entries > 0)
     {
-        bank->entries = (BankEntry *)((char *)bank->entries + (unsigned int)bank);
+        bank->entries = (BankEntry_00864F60 *)((char *)bank->entries + (unsigned int)bank);
         for (i = 0; i < bank->entryCount; i++)
         {
             bank->entries[i].data += (unsigned int)bank;
@@ -94,17 +95,17 @@ void SNDAEMSI_resolvemodulebank(ModuleBank *bank, const char *name, int user)
     for (i = 0; i < bank->graphCount; i++)
     {
         if (bank->version >= 8)
-            graph = &((GraphV8 *)bank->graphs)[i];
+            graph = &((GraphV8_00864F60 *)bank->graphs)[i];
         else
-            graph = &((Graph *)bank->graphs)[i];
-        graph->instances = (InstanceList *)SNDSYS_alloc(sizeof(InstanceList));
+            graph = &((Graph_00864F60 *)bank->graphs)[i];
+        graph->instances = (InstanceList_00864F60 *)SNDSYS_alloc_00864F60(sizeof(InstanceList_00864F60));
         graph->instances->count = 0;
-        graph->instances->slots = (void **)SNDSYS_alloc(graph->maxInstances * 4);
+        graph->instances->slots = (void **)SNDSYS_alloc_00864F60(graph->maxInstances * 4);
         for (j = 0; j < graph->maxInstances; j++)
             graph->instances->slots[j] = 0;
-        graph->instances->nodeOffsets = (int *)SNDSYS_alloc(graph->nodeCount * 4);
+        graph->instances->nodeOffsets = (int *)SNDSYS_alloc_00864F60(graph->nodeCount * 4);
         graph->nodes += (unsigned int)bank;
-        NodeDesc *node = (NodeDesc *)graph->nodes;
+        NodeDesc_00864F60 *node = (NodeDesc_00864F60 *)graph->nodes;
         int offset = 0;
         for (j = 0; j < graph->nodeCount; j++)
         {
@@ -129,25 +130,25 @@ void SNDAEMSI_resolvemodulebank(ModuleBank *bank, const char *name, int user)
             else if (node->type == 0x19)
                 node->extra += (unsigned int)bank;
             graph->instances->nodeOffsets[j] = offset;
-            offset += DAT_00b106d0[node->type].instSize;
-            node = (NodeDesc *)((char *)node + DAT_00b106d0[node->type].descSize);
+            offset += DAT_00b106d0_00864F60[node->type].instSize;
+            node = (NodeDesc_00864F60 *)((char *)node + DAT_00b106d0_00864F60[node->type].descSize);
         }
     }
 
-    for (i = 0; i < DAT_00b508a0->controlCount; i++)
+    for (i = 0; i < DAT_00b508a0_00864F60->controlCount; i++)
     {
-        ControlRef *ref = &DAT_00b508a0->controls[i];
+        ControlRef_00864F60 *ref = &DAT_00b508a0_00864F60->controls[i];
         if (ref->sourceBankId == bank->id)
         {
             for (j = 0; j < bank->graphCount; j++)
             {
                 if (bank->version >= 8)
-                    graph = &((GraphV8 *)bank->graphs)[j];
+                    graph = &((GraphV8_00864F60 *)bank->graphs)[j];
                 else
-                    graph = &((Graph *)bank->graphs)[j];
+                    graph = &((Graph_00864F60 *)bank->graphs)[j];
                 if (graph->id == ref->graphId)
                 {
-                    NodeDesc *node = (NodeDesc *)graph->nodes;
+                    NodeDesc_00864F60 *node = (NodeDesc_00864F60 *)graph->nodes;
                     for (k = 0; k < graph->nodeCount; k++)
                     {
                         if (node->id == ref->nodeId)
@@ -158,27 +159,27 @@ void SNDAEMSI_resolvemodulebank(ModuleBank *bank, const char *name, int user)
                             j = bank->graphCount;
                             break;
                         }
-                        node = (NodeDesc *)((char *)node + DAT_00b106d0[node->type].descSize);
+                        node = (NodeDesc_00864F60 *)((char *)node + DAT_00b106d0_00864F60[node->type].descSize);
                     }
                 }
             }
         }
     }
 
-    for (i = 0; i < DAT_00b508a0->triggerCount; i++)
+    for (i = 0; i < DAT_00b508a0_00864F60->triggerCount; i++)
     {
-        TriggerRef *ref = &DAT_00b508a0->triggers[i];
+        TriggerRef_00864F60 *ref = &DAT_00b508a0_00864F60->triggers[i];
         if (ref->sourceBankId == bank->id)
         {
             for (j = 0; j < bank->graphCount; j++)
             {
                 if (bank->version >= 8)
-                    graph = &((GraphV8 *)bank->graphs)[j];
+                    graph = &((GraphV8_00864F60 *)bank->graphs)[j];
                 else
-                    graph = &((Graph *)bank->graphs)[j];
+                    graph = &((Graph_00864F60 *)bank->graphs)[j];
                 if (graph->id == ref->graphId)
                 {
-                    NodeDesc *node = (NodeDesc *)graph->nodes;
+                    NodeDesc_00864F60 *node = (NodeDesc_00864F60 *)graph->nodes;
                     for (k = 0; k < graph->nodeCount; k++)
                     {
                         if (node->id == ref->nodeId)
@@ -189,7 +190,7 @@ void SNDAEMSI_resolvemodulebank(ModuleBank *bank, const char *name, int user)
                             j = bank->graphCount;
                             break;
                         }
-                        node = (NodeDesc *)((char *)node + DAT_00b106d0[node->type].descSize);
+                        node = (NodeDesc_00864F60 *)((char *)node + DAT_00b106d0_00864F60[node->type].descSize);
                     }
                 }
             }
@@ -198,13 +199,13 @@ void SNDAEMSI_resolvemodulebank(ModuleBank *bank, const char *name, int user)
 
     if (name && *name)
     {
-        bank->info->name = (char *)SNDSYS_alloc(strlen(name) + 1);
+        bank->info->name = (char *)SNDSYS_alloc_00864F60(strlen(name) + 1);
         strcpy(bank->info->name, name);
     }
     else
         bank->info->name = 0;
     bank->info->user = user;
-    SNDSYS_leavecritical();
+    SNDSYS_leavecritical_00864F60();
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6

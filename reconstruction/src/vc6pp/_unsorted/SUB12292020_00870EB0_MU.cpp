@@ -1,5 +1,6 @@
 // flags: vc6pp
-struct MssPatch
+// Origin: EA sound library (SNDSYS/AEMS), inferred; written from the binary, names inferred unless noted.
+struct MssPatch_00870EB0
 {
     char pad_0x00[3];
     char channels;          // 0x03
@@ -7,19 +8,19 @@ struct MssPatch
     unsigned short flags;   // 0x18  wanted capabilities, by group
 };
 extern "C" {
-extern unsigned char DAT_00b5095d;     // number of entries in DAT_00b50960
-extern unsigned short DAT_00b50960[];  // capability flags of each entry
+extern unsigned char DAT_00b5095d_00870EB0;     // number of entries in DAT_00b50960
+extern unsigned short DAT_00b50960_00870EB0[];  // capability flags of each entry
 }
 #pragma code_seg(".text$00870EB0")
 // Searches from entry *iter for one that supports the flags the patch asks for, moves *iter behind it and returns
 // the shared flags, 0 at the end. A group of flags the patch leaves empty accepts everything the entry has. The
 // lowest group counts only for entries with 0x10; entries that share 0x80 are for patches with one channel.
-int __cdecl MssNextMatch(int *iter, MssPatch *patch)
+int __cdecl SNDI_validrendermode_00870EB0(int *iter, MssPatch_00870EB0 *patch)
 {
     int matched = 0;
-    for (; *iter < DAT_00b5095d; (*iter)++)
+    for (; *iter < DAT_00b5095d_00870EB0; (*iter)++)
     {
-        int available = DAT_00b50960[*iter];
+        int available = DAT_00b50960_00870EB0[*iter];
         unsigned short wanted = patch->flags;
         int formats = available & 0x71c;
         int group, common;
