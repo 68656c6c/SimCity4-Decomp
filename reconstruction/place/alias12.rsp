@@ -1,3 +1,4 @@
+"/alternatename:?C@G33Z@@QAEXPAU1@@Z=??4?$vector@HV?$PA5F_005F2E30@H@@@_STL@@QAEAAV01@ABV01@@Z"
 "/alternatename:?C@G33Z_00518550@@QAEXPAH@Z=??4?$list@US274_0064B660@@V?$allocator@US274_0064B660@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z"
 "/alternatename:?C@G93Ter_007477C0@@QAEXH@Z=?F@G136C_007456D0@@QAE_NH@Z"
 "/alternatename:?C@G95W_007AC110@@QAEXHH@Z=?Set@G88A_007B5E20@@QAEXHH@Z"
@@ -557,6 +558,7 @@
 "/alternatename:?ClearLotBlockingObjects_006CC490@Dev_006CC490@@QAEXPAUOcc_006CC490@@PAUProp_006CC490@@H_N@Z=?F@S_006C9AD0_006C9AD0@@QAEXPAUA@@HHH@Z"
 "/alternatename:?ClearLotBuildings_006C5210@cSC4LotDeveloper_006C5210@@QAEXPAVcISC4Lot_006C5210@@H_NH@Z=?F@G136C_006C3C50@@QAEXPAUG136O_006C3C50@@H_NH@Z"
 "/alternatename:?ClearLotMap_007335A0@cSC4ZoneDeveloper_007335A0@@QAEXXZ=?Clr@G167Z_72B8D0_0072B8D0@@QAEXXZ"
+"/alternatename:?ClearMaps@cSC4EffectMaps@@QAEXXZ=?FUN_00586700@@YIXH@Z"
 "/alternatename:?ClearMarkedCells@SC4MarkedCellView_4B8ED0@@QAEXXZ=?M@G85_007DCD00@@QAEXXZ"
 "/alternatename:?ClearMarkedCells_004B93B0@SC4MarkedCellView_004B93B0@@QAEXXZ=?M@G85_007DCD00@@QAEXXZ"
 "/alternatename:?ClearMessages_0041F2D0@cSC4AdvisorUIAdvisorWinProc_0041F2D0@@QAEXXZ=?RemoveAll@G74M_Mgr_0041D530@@QAEXXZ"
@@ -814,4 +816,3 @@
 "/alternatename:?CompareTo@cRZStringF@@UBEHABVcIGZString@@_N@Z=?CompareTo@cRZString@@UBEHABVcIGZString@@_N@Z"
 "/alternatename:?CompareTo@cRZStringF@@UBEHPBDI_N@Z=?CompareTo@cRZString@@UBEHPBDI_N@Z"
 "/alternatename:?CompareWithGetValue_005E3AC0@@YA_NHHHPAX@Z=?FUN_005e3a90@@YA_NIIHPAUG181_005E3A90_C_005E3A90@@@Z"
-"/alternatename:?CompleteTripSourceCalculations@cSC4TrafficSimulator_0071D440@@QAEXPAUcTripSource_0071D440@@@Z=?AddFinishedTrips@cSC4TrafficSimulator_0070F0A0@@QAEXPAVcTripSource_0070F0A0@@@Z"

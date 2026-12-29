@@ -824,8 +824,8 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 		bool zoneShown = false;
 		bool dialogShown = false;
 		cRZAutoRefCount<cQueryOccupantFilter> filter(new cQueryOccupantFilter);
-		cS3DVector3 position;
 		cSC4Cell last;
+		cS3DVector3 position;
 		if (PickOccupant(x, y, &occupant, filter))
 		{
 			cRZAutoRefCount<cISC4Lot> lot(DAT_00b43d08->GetOccupantLot(occupant));
@@ -857,7 +857,7 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 		}
 		if (occupant)
 		{
-			cS3DVector3 center;
+			uint32_t value;
 			uint32_t type = occupant->GetType();
 			ShowOccupantSelected(occupant);
 			cRZAutoRefCount<cISC4NetworkOccupant> piece;
@@ -877,7 +877,6 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 			}
 			if (!dialogShown)
 			{
-				uint32_t value;
 				if (GetUint32Property(occupant->AsPropertyHolder(), 0x2a499f85, value))
 				{
 					ShowBuildingQuery(occupant);
@@ -885,6 +884,7 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 				}
 				else
 				{
+					cS3DVector3 center;
 					occupant->GetPosition(center);
 					int cellX, cellZ;
 					DAT_00b43cec->PositionToCell(center.x, center.z, cellX, cellZ);
@@ -1062,4 +1062,3 @@ void DescribeQuery(int x, int y, cRZString &query, cRZString &extra, cRZString &
 }
 #pragma code_seg()
 // needs-merge-with: src/game/cSC4ViewInputControlQuery/GM1239_004C4C90_M.cpp src/game/cSC4ViewInputControlQuery/SUB12220154_004CD820_MU.cpp src/game/cSC4ViewInputControlQuery/SUB12222137_004CF2B0_MU.cpp
-

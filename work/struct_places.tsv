@@ -19,9 +19,9 @@ rule	obj-this-adjust		1040
 rule	obj-vtable-store		962
 rule	pad-false-offset		4928
 rule	steer-wrapper		1704
-rule	type-private-copy		49712
+rule	type-private-copy		49729
 rule	virt-by-offset		948
-rule	virt-filler		4448
+rule	virt-filler		4449
 cell	00407000	1192	62.0
 cell	00408000	4153	72.1
 cell	00409000	3263	65.0
@@ -410,7 +410,7 @@ cell	0058E000	3678	47.5
 cell	0058F000	3087	53.0
 cell	00590000	3466	60.5
 cell	00591000	4472	31.0
-cell	00592000	2141	6.0
+cell	00592000	3942	20.0
 cell	00593000	4053	44.0
 cell	00594000	3774	47.0
 cell	00595000	4140	39.1
@@ -448,7 +448,7 @@ cell	005B6000	1614	12.0
 cell	005B7000	4013	54.0
 cell	005B8000	3455	38.0
 cell	005B9000	1908	48.0
-cell	005BA000	3432	34.2
+cell	005BA000	4869	38.2
 cell	005BB000	3400	38.0
 cell	005BC000	3346	66.1
 cell	005BD000	3390	76.1

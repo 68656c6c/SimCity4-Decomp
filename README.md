@@ -10,7 +10,7 @@ goal is idiomatic, well-structured C++ with meaningful names, which people can r
 
 ![Share of the executable that matches](docs/img/overview_matching.svg)
 
-5,917.0 KB of 6,449.9 KB of code. The target is all of it.
+5,920.2 KB of 6,449.9 KB of code. The target is all of it.
 
 **2. Structural: is it built the way a C++ programmer would build it?**
 
@@ -46,8 +46,8 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 | Issues only in the types and declarations they use | 57.31% |
 | Issues in their own code | 21.04% |
 
-- **Counted by scripts:** 82,991 issues in 26,187 functions, 3,169 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 25,812 came with new functions, 9,177 appeared in existing ones, 13,229 were resolved.
+- **Counted by scripts:** 83,009 issues in 26,189 functions, 3,170 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 25,829 came with new functions, 9,180 appeared in existing ones, 13,231 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -58,10 +58,10 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
 | Original, 90%+ sure | the original name, at least 90% likely | 6,258 | 21.41% |
-| Probably original | some evidence for it, but weaker or not measured | 1,927 | 6.59% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 10,968 | 37.52% |
-| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 1,765 | 6.04% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 8,315 | 28.44% |
+| Probably original | some evidence for it, but weaker or not measured | 1,928 | 6.59% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 10,969 | 37.52% |
+| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 1,766 | 6.04% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 8,314 | 28.44% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -69,15 +69,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 5,156 | 1,818 | 17,253 | 71% |
-| Types | 27,997 | 2,058 | 15,270 | 34% |
-| Members | 21,003 | 17,371 | 34,070 | 47% |
-| Virtual methods | 16,118 | 2,014 | 20,397 | 53% |
-| Parameters | 4,608 | 19,420 | 25,736 | 52% |
-| Locals | 4,697 | 30,955 | 48,910 | 58% |
+| Functions | 5,155 | 1,818 | 17,256 | 71% |
+| Types | 27,996 | 2,058 | 15,277 | 34% |
+| Members | 21,003 | 17,370 | 34,078 | 47% |
+| Virtual methods | 16,120 | 2,014 | 20,408 | 53% |
+| Parameters | 4,608 | 19,418 | 25,746 | 52% |
+| Locals | 4,697 | 30,951 | 48,948 | 58% |
 | Globals | 3,848 | 13 | 1,243 | 24% |
-| Other | 477 | 188 | 4,956 | 88% |
-| **All** | 83,904 | 73,837 | 167,835 | 52% |
+| Other | 477 | 188 | 4,961 | 88% |
+| **All** | 83,904 | 73,830 | 167,917 | 52% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -98,9 +98,9 @@ For another 2,189 functions there is only an estimate; they are not in the table
 
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
-| **Game code integrated** | 3,997.9 KB of 4,328.3 KB | **92.37%** | 19,344 of 19,561 |
+| **Game code integrated** | 4,001.0 KB of 4,328.3 KB | **92.44%** | 19,346 of 19,561 |
 | Game code near or better | 4,249.6 KB | 98.18% | 19,509 |
-| Whole executable integrated | 5,917.0 KB of 6,449.9 KB | 91.74% | 35,279 of 35,648 |
+| Whole executable integrated | 5,920.2 KB of 6,449.9 KB | 91.79% | 35,281 of 35,648 |
 
 "Integrated" counts functions merged into the source tree plus 2.4 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -108,9 +108,9 @@ For another 2,189 functions there is only an estimate; they are not in the table
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 92.37% | 98.18% | 1.3 | 251.7 | 73.9 | 4.8 | 0.0 | 0.0 |
+| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 92.44% | 98.18% | 1.3 | 248.5 | 73.9 | 4.8 | 0.0 | 0.0 |
 | Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 91.66% | 98.64% | 1.1 | 104.4 | 16.5 | 3.7 | 0.0 | 0.0 |
-| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 87.58% | 94.88% | 0.0 | 45.7 | 11.1 | 17.7 | 3.2 | 0.0 |
+| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 87.58% | 94.88% | 0.0 | 45.7 | 11.1 | 19.6 | 1.3 | 0.0 |
 
 <details>
 <summary>Map of the binary, progress over time and what is left to match</summary>
@@ -125,18 +125,18 @@ Every function of `.text` in address order, as wide as its code and coloured by 
 
 ![Integrated game code bytes over time](docs/img/progress_trend.svg)
 
-Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 3,997.9 KB (92.37%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
+Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 4,001.0 KB (92.44%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
 
 #### Where the work is
 
-Game code that is not integrated yet, by status (331.7 KB in all):
+Game code that is not integrated yet, by status (328.5 KB in all):
 
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Matched, not integrated | exact match found; only needs merging | 10 | 0 | 1.3 | 0.39% |
-| Near | a few bytes off; usually the cheapest wins | 165 | 76 | 251.7 | 75.88% |
-| Draft | compiles, larger differences | 43 | 22 | 73.9 | 22.29% |
-| Rough | first pass, structure only | 8 | 1 | 4.8 | 1.44% |
+| Matched, not integrated | exact match found; only needs merging | 10 | 0 | 1.3 | 0.40% |
+| Near | a few bytes off; usually the cheapest wins | 163 | 74 | 248.5 | 75.65% |
+| Draft | compiles, larger differences | 43 | 22 | 73.9 | 22.50% |
+| Rough | first pass, structure only | 8 | 1 | 4.8 | 1.45% |
 | Not started | no attempt yet | 1 | 0 | 0.0 | 0.00% |
 
 #### By function size (game code)
@@ -148,7 +148,7 @@ Cells are functions / KB.
 | < 64 B | 7,458 | 188.1 | 99.96% | 7,451 / 188.0 | 4 / 0.0 |  | 2 / 0.1 |  | 1 / 0.0 |
 | 64-255 B | 7,626 | 1,015.6 | 99.12% | 7,568 / 1,006.0 | 4 / 0.6 | 41 / 7.0 | 10 / 1.6 | 3 / 0.4 |  |
 | 256-1023 B | 3,721 | 1,666.0 | 97.86% | 3,658 / 1,629.7 | 2 / 0.6 | 48 / 28.9 | 9 / 4.8 | 4 / 1.9 |  |
-| 1-4 KB | 713 | 1,216.8 | 83.91% | 628 / 1,021.0 |  | 65 / 142.2 | 19 / 51.1 | 1 / 2.4 |  |
+| 1-4 KB | 713 | 1,216.8 | 84.17% | 630 / 1,024.2 |  | 63 / 139.1 | 19 / 51.1 | 1 / 2.4 |  |
 | > 4 KB | 43 | 241.9 | 62.81% | 29 / 151.9 |  | 11 / 73.6 | 3 / 16.4 |  |  |
 
 #### Top classes by remaining bytes
@@ -185,7 +185,7 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 
 </details>
 
-<sub>Last updated 2026-12-29 (newest date in the progress data).</sub>
+<sub>Last updated 2026-12-30 (newest date in the progress data).</sub>
 
 ## Building
 

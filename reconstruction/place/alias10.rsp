@@ -413,6 +413,7 @@
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@UcISC4Effect_007A1A00@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@UcISC4NetworkOccupant_0048F380@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@UcISC4Prop@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
+"/alternatename:?AsPPVoid@?$cRZAutoRefCount@UcISC4PropOccupantVisualEffect@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@UcISC4PropOccupant_0048F380@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@UcISC4VisualEffect_005AD890@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
 "/alternatename:?AsPPVoid@?$cRZAutoRefCount@UcStatusSprite_007F53C0@@@@QAEPAPAXXZ=?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ"
@@ -814,4 +815,3 @@
 "/alternatename:?Att_005840e0@G164E_00584170@@QAEXII@Z=?AttachSlaveEffect@cSC4DynamicParticleEffect@@QAEXPAUG194Q_005840E0_005840E0@@H@Z"
 "/alternatename:?Attach@Obj_590BC0_00590BC0@@QAEXH@Z=?Set@G47O_005B26B0@@QAEXPAUG47R_005B26B0@@@Z"
 "/alternatename:?AttachQueryListener_004D3C30@@YA_NIIPAX0@Z=?G60_004C4340@@YA_NHHPAUG60_O_004C4340@@H@Z"
-"/alternatename:?AttachWindow@cGDriver@nSGLGL@@UAE_NPAUHWND__@@HI@Z=?AttachWindow@cGDriver@nSGLGL@@UAE_NPAUHWND__@@IP6GJ0IIJ@Z@Z"

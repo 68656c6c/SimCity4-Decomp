@@ -1,3 +1,7 @@
+/INCLUDE:?GetPosition@f104FileRd@@W3AEIXZ
+/INCLUDE:?GetRef@cSC4LuaHost@@WDI@AEXH@Z
+/INCLUDE:?GetRowCountForCol@?$cRZSparseMatrix@PAX@@QAEHH@Z
+/INCLUDE:?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
 /INCLUDE:?GetSize@cGZDBReadRecordRAM@@W3AEIXZ
 /INCLUDE:?GetSize@cGZDBWriteRecordPackedFile@@W3AEIXZ
 /INCLUDE:?GetSize@cGZMemRecord79@@W3AEIXZ
@@ -862,4 +866,3 @@
 /INCLUDE:?_M_insert@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessB@@V?$allocator@I@2@@_STL@@AAE?AU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@2@PAU_Rb_tree_node_base@2@0ABI0@Z
 /INCLUDE:?_M_insert@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessC@@V?$allocator@I@2@@_STL@@AAE?AU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@2@PAU_Rb_tree_node_base@2@0ABI0@Z
 /INCLUDE:?_M_insert@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@U?$HA@U?$pair@$$CBII@_STL@@@@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBII@_STL@@U?$_Nonconst_traits@U?$pair@$$CBII@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBII@2@0@Z
-/INCLUDE:?_M_insert@?$_Rb_tree@IU?$pair@$$CBIPAUf15A3@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUf15A3@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUf15A3@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIPAUf15A3@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAUf15A3@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBIPAUf15A3@@@2@0@Z

@@ -28066,7 +28066,6 @@
 006A37A0 27B text  # ?F_006A37A0_006A37A0@@YGXPAV?$map@KMU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKM@_STL@@@2@@_STL@@@Z  src/game/cSC4DemandSimulator/GM1717_006A37A0_MU.cpp
 0054E5B0 D3 text  # ?F@C1a_0054E5B0@@QAEXPBUV3a_0054E5B0@@@Z  src/game/cSC4TrafficAutomaton/GM1720_0054E5B0_MU.cpp
 0058E170 55 text  # ?F_58E170_0058E170@@YAXPAUP_58E170_0058E170@@0ULess_58E170_0058E170@@@Z  src/game/_unsorted/GM1720_0058E170_MU.cpp
-005BA180 8E text  # ?FUN_005ba180_005BA180@@YAXPAUV2_005BA180@@PAUBody_005BA180@@10@Z  src/game/cSC4RigidBodySimulator2D/GM1720_005BA180_MU.cpp
 0064AC70 114 text  # ?SetModelPosition@G998_PP_0064AC70@@QAEXXZ  src/game/cSC4PowerPoleOccupant/GM1720_0064AC70_MU.cpp
 0080B530 14F text  # ?AlignYToDir_0080B530@@YAXPBUV3_0080B530@@PAUM3_0080B530@@@Z  src/game/nS3D/GM1720_0080B530_MU.cpp
 004EE000 261 text  # ?Shutdown@BC@@QAEDXZ  src/game/cSC4AudioEventHandler/PRM_004EE000_MU.cpp
@@ -41435,3 +41434,12 @@
 00451260 7A4 text  # ?AddCodePlugins@cSC4App@@QAEHABVcRZString_00451260@@@Z  src/game/cSC4App/SUB12292330_00451260_MU.cpp
 00A867C0 6 rdata  # ??_C@_05KKDKJPNC@?$CK?4dll?$AA@  src/game/cSC4App/SUB12292330_00451260_MU.cpp
 00B07EDC 4 data  # _gCodePluginPattern  src/game/cSC4App/SUB12292330_00451260_MU.cpp
+00592A10 709 text  # ?DoEffectCheat@cSC4EffectsManager@@QAE_NPAVcRZCmdLine@@@Z  src/game/cSC4EffectsManager/SUB12300008_00592A10_MU.cpp
+00A9F2A4 9 rdata  # ??_C@_08FGJMOHGF@softStop?$AA@  src/game/cSC4EffectsManager/SUB12300008_00592A10_MU.cpp
+00A9F2B8 A rdata  # ??_C@_09BMMIFBPF@clearMaps?$AA@  src/game/cSC4EffectsManager/SUB12300008_00592A10_MU.cpp
+00A9F2C4 9 rdata  # ??_C@_08MLBFOAMB@showMaps?$AA@  src/game/cSC4EffectsManager/SUB12300008_00592A10_MU.cpp
+00A9F2D0 5 rdata  # ??_C@_04EONOHKEP@load?$AA@  src/game/cSC4EffectsManager/SUB12300008_00592A10_MU.cpp
+00A9F2D8 5 rdata  # ??_C@_04BJJEOANI@kill?$AA@  src/game/cSC4EffectsManager/SUB12300008_00592A10_MU.cpp
+005BA180 8E text  # ?RelativeVelocity_005BA2F0@@YA?AUVec2_005BA2F0@@PBUBody2_005BA2F0@@0ABU1@@Z  src/game/cSC4RigidBodySimulator2D/GM1720_005BA180_MU.cpp
+005BA2F0 59D text  # ?TestForCollision_005BA2F0@@YA_NPBUBody2_005BA2F0@@0PAUVec2_005BA2F0@@1@Z  src/game/cSC4RigidBodySimulator2D/GM1720_005BA180_MU.cpp
+00AA0FA8 8 rdata  # __real@4733426172c74d82  src/game/cSC4RigidBodySimulator2D/GM1720_005BA180_MU.cpp

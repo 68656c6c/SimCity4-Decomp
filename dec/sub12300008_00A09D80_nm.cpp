@@ -124,8 +124,7 @@ GINFO *__stdcall TGA_info(GINSTANCE *instance, int framenum)
 			numcolours = cmaplength;
 		else if (imagetype == TGA_GREY)
 			numcolours = 256;
-		info = static_cast<GINFO *>(Gimex_Alloc_90CD3D(sizeof(GINFO)));
-		if (info) {
+		if ((info = static_cast<GINFO *>(Gimex_Alloc_90CD3D(sizeof(GINFO)))) != 0) {
 			memset(info, 0, sizeof(GINFO));
 			info->signature = GMAKEID('.', 'T', 'G', 'A');
 			info->size = sizeof(GINFO);
@@ -232,5 +231,3 @@ GINFO *__stdcall TGA_info(GINSTANCE *instance, int framenum)
 	return info;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 00A09D80

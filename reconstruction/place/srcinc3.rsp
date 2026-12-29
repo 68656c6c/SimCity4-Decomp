@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_08DPFEOLLB@Vietnmse?$AA@
+/INCLUDE:??_C@_08EBGGHLAO@optional?$AA@
 /INCLUDE:??_C@_08EBMHAGNE@Object?5?$CD?$AA@
 /INCLUDE:??_C@_08EDDDLKEL@Hngarian?$AA@
 /INCLUDE:??_C@_08EDDLJJH@logLevel?$AA@
@@ -18,6 +20,7 @@
 /INCLUDE:??_C@_08FCPPFJIK@0x?$CF08lx?0?$AA@
 /INCLUDE:??_C@_08FEOGBFBO@Portuges?$AA@
 /INCLUDE:??_C@_08FGAFNLNC@linesize?$AA@
+/INCLUDE:??_C@_08FGJMOHGF@softStop?$AA@
 /INCLUDE:??_C@_08FHDPEBCL@Dezembro?$AA@
 /INCLUDE:??_C@_08FHNEKIKJ@?5http?3?1?1?$AA@
 /INCLUDE:??_C@_08FIJNFNAN@?$DMFamily?$DO?$AA@
@@ -147,6 +150,7 @@
 /INCLUDE:??_C@_08MGKKNIOD@Ukranian?$AA@
 /INCLUDE:??_C@_08MHFFELDP@If?9Match?$AA@
 /INCLUDE:??_C@_08MJNACPJD@?5?$CFd?5?0?5?$CFd?$AA@
+/INCLUDE:??_C@_08MLBFOAMB@showMaps?$AA@
 /INCLUDE:??_C@_08MLJMAOLG@colortop?$AA@
 /INCLUDE:??_C@_08MNBINDCD@BASELINE?$AA@
 /INCLUDE:??_C@_08MNGBOMED@fade_out?$AA@
@@ -224,6 +228,7 @@
 /INCLUDE:??_C@_09BMFBKPHA@anonymous?$AA@
 /INCLUDE:??_C@_09BMJOJHBM@?l?$IL?$KN?l?$JN?$LE?l?$JL?$JE?$AA@
 /INCLUDE:??_C@_09BMKAKJNF@IGZWinBMP?$AA@
+/INCLUDE:??_C@_09BMMIFBPF@clearMaps?$AA@
 /INCLUDE:??_C@_09BNCFBEAN@hardStart?$AA@
 /INCLUDE:??_C@_09BOBBMBCL@ParseAREA?$AA@
 /INCLUDE:??_C@_09BODIMOEC@semicolon?$AA@
@@ -1820,6 +1825,3 @@
 /INCLUDE:??_C@_0CC@OGFEOIAI@g_num_cities_connected_indirectl@
 /INCLUDE:??_C@_0CC@OHFPMLAC@l_monorail_station_utilization_p@
 /INCLUDE:??_C@_0CC@OIAHOKBG@not?5enough?5construction?5resource@
-/INCLUDE:??_C@_0CC@PAHAAIKJ@TRACK?5ERROR?3?5kTrackCmdMul?5lSrcRe@
-/INCLUDE:??_C@_0CC@PCNAPHEN@TRACK?5ERROR?3?5kTrackCmdNor?5lSrcRe@
-/INCLUDE:??_C@_0CC@PJLJHFBF@TRACK?5ERROR?3?5kTrackCmdDiv?5lSrcRe@

@@ -1,3 +1,4 @@
+"/alternatename:?FUN_0067a660_00678780@@YAXPAV?$vector@HV?$allocator@H@_STL@@@_STL@@PAV?$vector@UG196Str_00678780_00678780@@V?$allocator@UG196Str_00678780_00678780@@@_STL@@@2@H@Z=?FindNonSwitchIndices@@YAIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z"
 "/alternatename:?FUN_0067a660_007E4730@@YAXPAUVec8_007E4730@@PAPADH@Z=?FindNonSwitchIndices@@YAIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z"
 "/alternatename:?FUN_0067a7d0@@YADPAUB2Idx@@PAUB2Args@@PBDH@Z=?C3_FindArgs_0067A7D0@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDI@Z"
 "/alternatename:?FUN_0067a7d0@@YADPAUIdxV@@PAUArgs@@PBDH@Z=?C3_FindArgs_0067A7D0@@YA_NPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@PBDI@Z"
@@ -977,7 +978,3 @@
 "/alternatename:?FUN_008793ec_007CDC50@@YAPAUIFW_007CDC50@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?FUN_008793ec_007CDE60@@YAPAUISvc_007CDE60@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?FUN_0088fedf@Timer_00552000@@QAEXH@Z=??0cSpinTimer@@QAE@H@Z"
-"/alternatename:?FUN_0088fefb@Timer@@QAEDXZ=?IsRunning@cSpinTimer@@QAEHXZ"
-"/alternatename:?FUN_0088ff0a@Timer@@QAEXXZ=?Reset@cRZTimer@@QAEXXZ"
-"/alternatename:?FUN_0088ff0a@Timer_004487F0@@QAEXXZ=?Reset@cRZTimer@@QAEXXZ"
-"/alternatename:?FUN_00890181@G9Tm@@QAEXH@Z=?Init@cPair5@@QAEXI@Z"

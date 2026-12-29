@@ -1015,10 +1015,11 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 	}
 	case 3:
 	{
+		int x;
 		mImportCapacity = 0;
 		if (mCurrentProducer == 0)
 		{
-			int x, z;
+			int z;
 			int supply;
 			bool found = false;
 			NeighborDealList importDeals;
@@ -1457,6 +1458,4 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
 // fixes-bug: State 8 zeroes the budget item's field +0x18 (the index); the original zeroes the funding at +0x1c (006DECD2) and never initialises +0x18, so the draft passes the budget simulator an item with an uninitialised funding. The cSC4ResponseCurve local is declared 0xc bytes, but its constructor (007D0410) writes 0x10.
-// improves: 006DD380

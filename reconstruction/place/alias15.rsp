@@ -1,3 +1,5 @@
+"/alternatename:?DoMessage@cSC4ModelMaker_00491AD0@@UAE_NPAX@Z=?DoMessage@cSC4ModelMaker@@QAE_NPAVcIGZMessage2Standard@@@Z"
+"/alternatename:?DoMessage@cSC4MySimWinProc_0076F160@@UAE_NPAVcIGZMessage2_0076F160@@@Z=?DoMessage@cSC4MySimWinProc_007721A0@@UAE_NPAVcIGZMessage2_007721A0@@@Z"
 "/alternatename:?DoMessage@cSC4PropDeveloper_006F3410@@UAE_NPAVcIGZMessage2_006F3410@@@Z=?DoMessage@Tgt621_006F4E90@@QAE_NPAUMsg621_006F4E90@@@Z"
 "/alternatename:?DoMessage@cSC4PropOccupant@@UAE_NPAUcIGZMessage2@@@Z=?DoMessage@Prop_005ECFB0@@QAE_NPAUMsg_005ECFB0@@@Z"
 "/alternatename:?DoMessage@cSC4PropOccupant_5F7@@UAE_NPAUSPMsg@@@Z=?DoMessage@Prop_005ECFB0@@QAE_NPAUMsg_005ECFB0@@@Z"
@@ -878,6 +880,3 @@
 "/alternatename:?Erase@M3_00673CF0@@QAEXPAUTN_00673CF0@@@Z=?F@O1257_00672260@@QAEXPAUT1257_00672260@@@Z"
 "/alternatename:?Erase@M4_00673CF0@@QAEXPAUTN_00673CF0@@@Z=?F@O6722@@QAEXPAUT6722@@@Z"
 "/alternatename:?Erase@M51_005110A0@@QAEXPAUMN51_005110A0@@@Z=?Erase@G102G_0050F1E0@@QAEXPAU1@@Z"
-"/alternatename:?Erase@M6A5F80@@QAEXPAUNd6A5F80@@@Z=?Free_004A79A0@d26A004A79A0@@QAEXPAUd26N@@@Z"
-"/alternatename:?Erase@M@@QAEXPAUN@@@Z=?Erase_00511900@G258T_00511900@@QAEXPAUG258N_00511900@@@Z"
-"/alternatename:?Erase@Map7@@QAEXH@Z=?Erase_00704A50@RbTree_00704A50_006BD9F0@@QAEXPAURbNode_00704A50_006BD9F0@@@Z"
