@@ -25789,7 +25789,7 @@
 00000000 X ??_C@_0BD@BPJHEOHN@Building?5Selection?$AA@  # src/game/cSC4ViewInputControlPlaceLot/GM1638_004BF2F0_MU.cpp
 00000000 X ?DoUserBuildingTypePick@Pick_004BF2F0@@QAEII@Z  # src/game/cSC4ViewInputControlPlaceLot/GM1638_004BF2F0_MU.cpp
 00000000 X ?OnMouseDownL@Tool81_004D81D0@@QAE_NHHI@Z  # src/game/cSC4ViewInputControlSignTool/GM1638_004D81D0_MU.cpp
-00000000 X ?GZPaint@cSC4WinRegionClouds_007A9D60@@QAEDXZ  # src/game/cSC4WinRegionClouds/GM1638_007A9D60_MU.cpp
+00000000 X ?GZPaint@cSC4WinRegionClouds_007A9D60@@UAE_NXZ  # src/game/cSC4WinRegionClouds/GM1638_007A9D60_MU.cpp
 00000000 X __real@3f689374c0000000  # src/game/cSC4WinRegionClouds/GM1638_007A9D60_MU.cpp
 00000000 X __real@43000000  # src/game/cSC4WinRegionClouds/GM1638_007A9D60_MU.cpp
 00000000 X ??0cSC4LightingManager_007DA0A0@@QAE@XZ  # src/game/cSC4LightingManager/GM1638_007DA0A0_MU.cpp
