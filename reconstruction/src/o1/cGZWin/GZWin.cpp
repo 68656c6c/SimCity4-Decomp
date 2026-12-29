@@ -1,10 +1,8 @@
 // flags: o1
 // cGZWin (name inferred): the framework's window base class behind the game's
-// windows (its constructor is 0x0099D938, its own vtable 0x00ADC8D8), over a
-// cIGZWin interface of 151 slots. Slot names follow gzcom-dll's cIGZWin where
-// the code confirms them, else what the code does; the rest are numbered.
-// Overloaded interface methods get distinct names here (MSVC would group
-// overloads, which the numbered layout must not do).
+// windows (its constructor is 0x0099D938, its own vtable 0x00ADC8D8), over the
+// 148 slots of cIGZWin. Slot names follow gzcom-dll's cIGZWin where
+// the code confirms them, else what the code does.
 #include <stddef.h>
 #include <time.h>
 #include <list>
@@ -13,65 +11,16 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "cGZWin.h"
+#include "cIGZBuffer.h"
+#include "cIGZCursor.h"
+#include "cIGZDrawContext.h"
+#include "cIGZDrawSystem.h"
+#include "cIGZGraphicSystem.h"
+#include "cIGZWinCtrlMgr.h"
+#include "cIGZWinKeyAccelerator.h"
+#include "cIGZWinMgr.h"
 
-class cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-};
-
-class cRZString : public cIGZString
-{
-public:
-	cRZString();
-	virtual ~cRZString();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual void FromChar(const char *otherStr);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual void Unused08();
-	virtual void Unused09();
-	virtual void Unused10();
-	virtual void Unused11();
-	virtual void Unused12();
-	virtual cIGZString &operator=(const cIGZString &other);
-private:
-	uint8_t data[0x14 - 4];
-};
-
-struct cGZMessage
-{
-	uint32_t type;
-	uint32_t data1;
-	uint32_t data2;
-	uint32_t data3;
-};
-
-// (a packed colour, opaque white unless set)
-struct cRZColor32
-{
-	cRZColor32() : value(0xFFFFFFFF) {}
-	operator uint32_t() const { return value; }
-	cRZColor32 &operator=(uint32_t v) { value = v; return *this; }
-	uint32_t value;
-};
-
-class cIGZKeyboard;
-class cIGZWin;
 // (the value slots used here; each type has GetVal(), GetVal(&) and SetVal)
 class cIGZVariant : public cIGZUnknown
 {
@@ -120,21 +69,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-typedef bool (*EnumChildrenCallback)(cIGZWin *parent, uint32_t id, void *object, void *context);
-typedef bool (*SortChildrenCallback)(cIGZWin *a, cIGZWin *b, void *context);
-typedef bool (*EnumParamsCallback)(cIGZWin *win, uint32_t key, cIGZVariant *value, void *context);
-
-// the children, with a count of walks in progress: a list replaced while it
-// is being walked is freed by the last UnlockChildren()
-struct cGZWinChildList
-{
-	cGZWinChildList();
-	cGZWinChildList(const cGZWinChildList &other);
-
-	std::list<cIGZWin *> children;
-	int32_t lockCount;
-};
-
 //@DEF_BEGIN
 #pragma code_seg(".text$0099D922")
 cGZWinChildList::cGZWinChildList(const cGZWinChildList &other)
@@ -144,147 +78,8 @@ cGZWinChildList::cGZWinChildList(const cGZWinChildList &other)
 #pragma code_seg()
 //@DEF_END
 
-class cIGZWinMessageFilter : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZWin *win, cGZMessage &msg) = 0;   // slot 3
-};
 
-struct cGZPixelFormat
-{
-	cGZPixelFormat(int32_t type);   // 0x0044A490
-	cGZPixelFormat(const cGZPixelFormat &other);
-	int32_t type;
-	uint32_t bitsPerPixel;
-};
 
-// (a drawing target at +0x64)
-class cIGZWinSurface : public cIGZUnknown
-{
-public:
-	virtual bool Create(int32_t width, int32_t height, cGZPixelFormat format) = 0;   // slot 3
-	virtual void Reset() = 0;                      // slot 4
-	virtual void Unused05() = 0;
-	virtual bool Lock(uint32_t flags) = 0;     // slot 6
-	virtual void Unlock(uint32_t flags) = 0;   // slot 7
-	virtual void Unused08() = 0; virtual void Unused09() = 0; virtual void Unused10() = 0;
-	virtual void Unused11() = 0; virtual void Unused12() = 0; virtual void Unused13() = 0;
-	virtual void Unused14() = 0; virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual void Unused17() = 0; virtual void Unused18() = 0; virtual void Unused19() = 0;
-	virtual void Unused20() = 0; virtual void Unused21() = 0; virtual void Unused22() = 0;
-	virtual void SetEffect(void *effect) = 0;     // slot 23
-	virtual bool IsValid() = 0;                    // slot 24
-	virtual bool Plot(int32_t a, int32_t b) = 0;   // slot 25
-	virtual void Unused26() = 0;
-	virtual void ClearEffect() = 0;                // slot 27
-};
-
-class cIGZCursor : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void SetCursor(bool show) = 0;   // slot 5
-};
-
-class cIGZCursorManager : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual cIGZCursor *GetCursor(uint32_t id) = 0;   // slot 9
-};
-
-// (only the slots used here)
-class cIGZWinMgr : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *GetMainWindow() = 0;   // slot 3
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void ExecutePlotStrategy() = 0;   // slot 8
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void PostMessage(cIGZWin *win, cGZMessage const &msg) = 0;   // slot 15
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void AddWindowToValidList(cIGZWin *win) = 0;     // slot 20
-	virtual void RemoveWindowFromValidList(cIGZWin *win) = 0;   // slot 21
-	virtual void Unknown22(cIGZWin *win) = 0;
-	virtual bool DestroyWindow(cIGZWin *win) = 0;   // slot 23
-	virtual bool IsWindowValid(cIGZWin *win) = 0;   // slot 24
-	virtual cIGZWin *GetWindowFromPoint(int32_t x, int32_t z) = 0;   // slot 25
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual cIGZWin *Unknown28() = 0;
-	virtual bool Unknown29(cIGZWin *win) = 0;
-	virtual bool Unknown30(cIGZWin *win) = 0;
-	virtual void Unused31() = 0;
-	virtual cIGZCursorManager *GetCursorManager() = 0;   // slot 32
-	virtual void Unused33() = 0;
-	virtual void Unused34() = 0;
-	virtual void Unused35() = 0;
-	virtual cIGZWin *Unknown36() = 0;
-	virtual bool GZSetFocus(cIGZWin *win) = 0;   // slot 37
-	virtual cIGZKeyboard *GetKeyboard() = 0;   // slot 38
-};
-
-cIGZWinMgr *RZGetWinMgr();   // 0x00913C46
-
-class cIGZWinKeyAccelerator : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual bool ProcessAccelerator(cGZMessage const &msg) = 0;   // slot 14
-};
-
-// (the graphics system and draw buffers make colours: slots 34 and 30)
-class cIGZBuffer;
-
-class cIGZGraphicSystem : public cIGZUnknown
-{
-public:
-	virtual void CreateBuffer(cIGZWinSurface **surface) = 0;   // slot 3
-	virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0;
-	virtual cIGZBuffer *ActiveDrawBuffer() = 0;   // slot 8
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
-	virtual void Unused33() = 0;
-	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 34
-	virtual void Unused35() = 0;
-	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 36
-};
-
-cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
 // (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
 // game-code copies of its constructors and of its destructor, 0x004495C0)
@@ -299,456 +94,19 @@ protected:
 	T *srv;
 };
 
-class cIGZWinSurfaceFactory : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual bool CreateSurface(cIGZWinSurface **surface, int32_t width, int32_t height, uint32_t flags) = 0;   // slot 5
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZWinSurfaceFactory, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
+typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
-// (a drawing context: the slots used here)
-class cIGZWinDraw : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void SetColor(uint32_t color) = 0;   // slot 21
-	virtual void Unused22() = 0; virtual void Unused23() = 0; virtual void Unused24() = 0;
-	virtual void Unused25() = 0; virtual void Unused26() = 0; virtual void Unused27() = 0;
-	virtual void Unused28() = 0; virtual void Unused29() = 0; virtual void Unused30() = 0;
-	virtual void Unused31() = 0; virtual void Unused32() = 0; virtual void Unused33() = 0;
-	virtual void DrawLine(int32_t x1, int32_t y1, int32_t x2, int32_t y2) = 0;   // slot 34
-	virtual void FillRect(const cRZRect *rect) = 0;   // slot 35
-};
 
 // (a buffer's drawing access: slot 4)
 class cIGZBufferPixels : public cIGZUnknown
 {
 public:
 	virtual void Unused03() = 0;
-	virtual cIGZWinDraw *GetPixels() = 0;   // slot 4
+	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
 };
 
-// (an unidentified framework service: slot 32 looks up an effect by ID)
-class cIGZDrawService : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0;
-	virtual void GetColor(uint32_t id, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
-	virtual void *GetEffect(uint32_t id) = 0;   // slot 32
-};
-
-cIGZDrawService *RZGetDrawService();   // 0x00913C72
-
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 30
-	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
-};
-
-class __declspec(novtable) cIGZWin : public cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual bool DoMessage(cGZMessage &msg) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual void Slot006() = 0;
-	virtual bool SetWindowManager(cIGZWinMgr *winMgr) = 0;
-	virtual void Slot008() = 0;
-	virtual bool SetKeyboard(cIGZKeyboard *keyboard) = 0;
-	virtual cIGZWin *GetMainWindow() = 0;
-	virtual cIGZWin *GetParentWin() = 0;
-	virtual bool SetParentWin(cIGZWin *win) = 0;
-	virtual int32_t GetChildCount() = 0;
-	virtual bool ChildAdd(cIGZWin *win) = 0;
-	virtual bool ChildRemove(cIGZWin *win) = 0;
-	virtual bool ChildDelete(cIGZWin *win) = 0;
-	virtual bool ChildDeleteAbsolute(cIGZWin *win) = 0;
-	virtual bool ChildDeleteAll() = 0;
-	virtual bool ChildExistsByID(uint32_t id) = 0;
-	virtual bool ChildExists(cIGZWin *win) = 0;
-	virtual bool IsWinInParentChain(cIGZWin *win) = 0;
-	virtual bool IsWinInChildChain(cIGZWin *win) = 0;
-	virtual bool PullToFront() = 0;
-	virtual bool SendToBack() = 0;
-	virtual bool ChildToFrontByID(uint32_t id) = 0;
-	virtual bool ChildToFront(cIGZWin *win) = 0;
-	virtual bool ChildToBack(cIGZWin *win) = 0;
-	virtual bool ChildStepFront(cIGZWin *win) = 0;
-	virtual bool ChildStepBack(cIGZWin *win) = 0;
-	virtual bool MoveRelativeTo(cIGZWin *win, bool above) = 0;
-	virtual bool ChildMoveRelative(cIGZWin *win, cIGZWin *relativeTo, bool above) = 0;
-	virtual bool EnumChildren(uint32_t iid, EnumChildrenCallback callback, void *context) = 0;
-	virtual bool SortChildren(SortChildrenCallback compare, void *context, bool all) = 0;
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id) = 0;
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id) = 0;
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **outPtr) = 0;
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **outPtr) = 0;
-	virtual cIGZWin *GetWindowFromPoint(int32_t x, int32_t z) = 0;
-	virtual cIGZWin *GetChildWindowFromPoint(int32_t x, int32_t z) = 0;
-	virtual cIGZWin *GetChildWindowFromCursorPoint(int32_t x, int32_t z) = 0;
-	virtual int32_t GetW() const = 0;
-	virtual int32_t GetH() const = 0;
-	virtual int32_t GetL() const = 0;
-	virtual int32_t GetT() const = 0;
-	virtual int32_t GetR() const = 0;
-	virtual int32_t GetB() const = 0;
-	virtual void GetArea(cRZRect &rect) const = 0;
-	virtual const cRZRect *GetAreaPtr() const = 0;
-	virtual void GetAreaAbsolute(cRZRect &rect) const = 0;
-	virtual const cRZRect *GetAreaAbsolutePtr() const = 0;
-	virtual void SetW(int32_t width) = 0;
-	virtual void SetH(int32_t height) = 0;
-	virtual void SetSize(int32_t width, int32_t height) = 0;
-	virtual void Slot054() = 0;
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom) = 0;
-	virtual void GZWinMoveTo(int32_t x, int32_t y) = 0;
-	virtual void GZWinOffset(int32_t dx, int32_t dy) = 0;
-	virtual void Slot058() = 0;
-	virtual void ScreenToWindowCoordinates(int32_t &x, int32_t &y) const = 0;
-	virtual void WindowToScreenCoordinates(int32_t &x, int32_t &y) const = 0;
-	virtual bool WindowToWindowCoordinates(cIGZWin *other, int32_t &x, int32_t &y) const = 0;
-	virtual bool IsPointInWindowScreenCoordinates(int32_t x, int32_t y) = 0;
-	virtual uint32_t GetID() const = 0;
-	virtual void SetID(uint32_t id) = 0;
-	virtual uint32_t GetInstanceID() const = 0;
-	virtual bool SetInstanceID(uint32_t id) = 0;
-	virtual bool GetFlag(uint32_t flag) const = 0;
-	virtual uint32_t SetFlag(uint32_t flag, bool value) = 0;
-	virtual void ShowWindow() = 0;
-	virtual void HideWindow() = 0;
-	virtual bool IsVisible() const = 0;
-	virtual bool IsEnabled() const = 0;
-	virtual cIGZString *GetCaption() const = 0;
-	virtual cIGZString &SetCaption(cIGZString const &text) = 0;
-	virtual cIGZWinKeyAccelerator *GetKeyboardAccelerator() = 0;
-	virtual void SetKeyboardAccelerator(cIGZWinKeyAccelerator *accelerator) = 0;
-	virtual bool AccelerateKeyboardMsg(cGZMessage const &msg) = 0;
-	virtual uint32_t GetKeyEquivalent() = 0;
-	virtual void SetKeyEquivalent(uint32_t value) = 0;
-	virtual bool CheckKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
-	virtual uint32_t MakeKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
-	virtual cIGZWin *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
-	virtual void Slot083() = 0;
-	virtual void UpdateCursor() = 0;
-	virtual void SetCursor(cIGZCursor *cursor, bool update) = 0;
-	virtual void SetNotificationTarget(cIGZWin *target) = 0;
-	virtual cIGZWin *GetNotificationTarget() = 0;
-	virtual bool GZPaint() = 0;
-	virtual bool Plot() = 0;
-	virtual void Slot090() = 0;
-	virtual void InvalidateSelf() = 0;
-	virtual void InvalidateSelfAndParents() = 0;
-	virtual cIGZWinDraw *GetDrawContext() = 0;
-	virtual cIGZBuffer *GetBufferToDrawTo() = 0;
-	virtual void Slot095() = 0;
-	virtual void Slot095Recursive() = 0;
-	virtual void Slot097() = 0;
-	virtual void Slot097Recursive() = 0;
-	virtual void Slot099() = 0;
-	virtual bool Slot100(bool value) = 0;
-	virtual cIGZBuffer *GetPrivateBuffer() = 0;
-	virtual bool GetFillColor(uint32_t &color) = 0;
-	virtual uint32_t GetFillColorNative() = 0;
-	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue) = 0;
-	virtual bool SetFillColor(uint32_t color) = 0;
-	virtual void SetFillColorNative(uint32_t color) = 0;
-	virtual void SetFillColorRGB(uint8_t red, uint8_t green, uint8_t blue) = 0;
-	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue) = 0;
-	virtual void SetFadeEffectPeriod(int32_t a, int32_t b) = 0;
-	virtual void GetFadeEffectPeriod(int32_t &a, int32_t &b) = 0;
-	virtual void SetShadeColor(uint32_t color) = 0;
-	virtual void GetShadeColor(uint32_t &color) = 0;
-	virtual bool GetParam(uint32_t key, cIGZVariant **variant) = 0;
-	virtual bool SetParam(uint32_t key, cIGZVariant *variant) = 0;
-	virtual bool EnumParams(EnumParamsCallback callback, void *context) = 0;
-	virtual bool AddMessageFilter(cIGZWinMessageFilter *filter) = 0;
-	virtual bool RemoveMessageFilter(cIGZWinMessageFilter *filter) = 0;
-	virtual void SetSizeFromPoint(cRZPoint const &size) = 0;
-	virtual void CenterWindowInRect(const cRZRect &rect) = 0;
-	virtual void CenterWindowInRectPtr(const cRZRect *rect) = 0;
-	virtual bool IsPointInWindowWindowCoordinates(int32_t x, int32_t y) = 0;
-	virtual uint32_t IsPointInWindowParentCoordinates(int32_t x, int32_t y) = 0;
-	virtual bool PlotComposite() = 0;
-	virtual bool PlotPresent() = 0;
-	virtual void SetFillColorPacked(uint32_t color) = 0;
-	virtual uint32_t GetFillColorPacked() = 0;
-	virtual uint32_t ConvertPackedRGBToNative(uint32_t packed) = 0;
-	virtual uint32_t ConvertNativeToPackedRGB(uint32_t color) = 0;
-	virtual bool GZOnCharacter(uint8_t character) = 0;
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers) = 0;
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers) = 0;
-	virtual bool GZOnSetFocus(cIGZWin *lostFocus) = 0;
-	virtual bool GZOnKillFocus(cIGZWin *gainedFocus) = 0;
-	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags) = 0;
-	virtual bool GZOnMouseDownR(int32_t x, int32_t z, uint32_t flags) = 0;
-	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags) = 0;
-	virtual bool GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags) = 0;
-	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags) = 0;
-	virtual bool GZOnMouseWheel(int32_t x, int32_t z, uint32_t flags, int32_t delta) = 0;
-	virtual bool GZOnCaptureChanged(cIGZWin *oldCapture, cIGZWin *newCapture) = 0;
-	virtual bool GZOnMouseEnter(cIGZWin *previous) = 0;
-	virtual bool GZOnMouseExit(uint32_t data) = 0;
-	virtual bool GZOnCommand(uint32_t command, uint32_t data) = 0;
-	virtual bool SendMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3) = 0;
-	virtual bool SendMsg(cIGZWin *win, cGZMessage const &msg) = 0;
-	virtual bool PostMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3) = 0;
-	virtual bool PostMsg(cIGZWin *win, cGZMessage const &msg) = 0;
-	virtual ~cIGZWin() {}   // (slot 148)
-	virtual bool IsTransparentAt(int32_t x, int32_t y) = 0;
-	virtual bool SetSurfaceSize(int32_t width, int32_t height) = 0;
-};
-
-class cGZWin : public cIGZWin
-{
-public:
-	cGZWin();
-
-	typedef std::list<cIGZWin *>::iterator ChildIterator;
-	typedef std::list<cIGZWin *>::const_iterator ChildConstIterator;
-	typedef std::map<uint32_t, cIGZVariant *> ParamMap;
-	typedef std::list<cRZAutoRefCount<cIGZWinMessageFilter> > FilterList;
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool DoMessage(cGZMessage &msg);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void Slot006();
-	virtual bool SetWindowManager(cIGZWinMgr *winMgr);
-	virtual void Slot008();
-	virtual bool SetKeyboard(cIGZKeyboard *keyboard);
-	virtual cIGZWin *GetMainWindow();
-	virtual cIGZWin *GetParentWin();
-	virtual bool SetParentWin(cIGZWin *win);
-	virtual int32_t GetChildCount();
-	virtual bool ChildAdd(cIGZWin *win);
-	virtual bool ChildRemove(cIGZWin *win);
-	virtual bool ChildDelete(cIGZWin *win);
-	virtual bool ChildDeleteAbsolute(cIGZWin *win);
-	virtual bool ChildDeleteAll();
-	virtual bool ChildExistsByID(uint32_t id);
-	virtual bool ChildExists(cIGZWin *win);
-	virtual bool IsWinInParentChain(cIGZWin *win);
-	virtual bool IsWinInChildChain(cIGZWin *win);
-	virtual bool PullToFront();
-	virtual bool SendToBack();
-	virtual bool ChildToFrontByID(uint32_t id);
-	virtual bool ChildToFront(cIGZWin *win);
-	virtual bool ChildToBack(cIGZWin *win);
-	virtual bool ChildStepFront(cIGZWin *win);
-	virtual bool ChildStepBack(cIGZWin *win);
-	virtual bool MoveRelativeTo(cIGZWin *win, bool above);
-	virtual bool ChildMoveRelative(cIGZWin *win, cIGZWin *relativeTo, bool above);
-	virtual bool EnumChildren(uint32_t iid, EnumChildrenCallback callback, void *context);
-	virtual bool SortChildren(SortChildrenCallback compare, void *context, bool all);
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void **outPtr);
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **outPtr);
-	virtual cIGZWin *GetWindowFromPoint(int32_t x, int32_t z);
-	virtual cIGZWin *GetChildWindowFromPoint(int32_t x, int32_t z);
-	virtual cIGZWin *GetChildWindowFromCursorPoint(int32_t x, int32_t z);
-	virtual int32_t GetW() const;
-	virtual int32_t GetH() const;
-	virtual int32_t GetL() const;
-	virtual int32_t GetT() const;
-	virtual int32_t GetR() const;
-	virtual int32_t GetB() const;
-	virtual void GetArea(cRZRect &rect) const;
-	virtual const cRZRect *GetAreaPtr() const;
-	virtual void GetAreaAbsolute(cRZRect &rect) const;
-	virtual const cRZRect *GetAreaAbsolutePtr() const;
-	virtual void SetW(int32_t width);
-	virtual void SetH(int32_t height);
-	virtual void SetSize(int32_t width, int32_t height);
-	virtual void Slot054();
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual void GZWinMoveTo(int32_t x, int32_t y);
-	virtual void GZWinOffset(int32_t dx, int32_t dy);
-	virtual void Slot058();
-	virtual void ScreenToWindowCoordinates(int32_t &x, int32_t &y) const;
-	virtual void WindowToScreenCoordinates(int32_t &x, int32_t &y) const;
-	virtual bool WindowToWindowCoordinates(cIGZWin *other, int32_t &x, int32_t &y) const;
-	virtual bool IsPointInWindowScreenCoordinates(int32_t x, int32_t y);
-	virtual uint32_t GetID() const;
-	virtual void SetID(uint32_t id);
-	virtual uint32_t GetInstanceID() const;
-	virtual bool SetInstanceID(uint32_t id);
-	virtual bool GetFlag(uint32_t flag) const;
-	virtual uint32_t SetFlag(uint32_t flag, bool value);
-	virtual void ShowWindow();
-	virtual void HideWindow();
-	virtual bool IsVisible() const;
-	virtual bool IsEnabled() const;
-	virtual cIGZString *GetCaption() const;
-	virtual cIGZString &SetCaption(cIGZString const &text);
-	virtual cIGZWinKeyAccelerator *GetKeyboardAccelerator();
-	virtual void SetKeyboardAccelerator(cIGZWinKeyAccelerator *accelerator);
-	virtual bool AccelerateKeyboardMsg(cGZMessage const &msg);
-	virtual uint32_t GetKeyEquivalent();
-	virtual void SetKeyEquivalent(uint32_t value);
-	virtual bool CheckKeyEquivalent(uint32_t key, uint32_t modifiers);
-	virtual uint32_t MakeKeyEquivalent(uint32_t key, uint32_t modifiers);
-	virtual cIGZWin *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers);
-	virtual void Slot083();
-	virtual void UpdateCursor();
-	virtual void SetCursor(cIGZCursor *cursor, bool update);
-	virtual void SetNotificationTarget(cIGZWin *target);
-	virtual cIGZWin *GetNotificationTarget();
-	virtual bool GZPaint();
-	virtual bool Plot();
-	virtual void Slot090();
-	virtual void InvalidateSelf();
-	virtual void InvalidateSelfAndParents();
-	virtual cIGZWinDraw *GetDrawContext();
-	virtual cIGZBuffer *GetBufferToDrawTo();
-	virtual void Slot095();
-	virtual void Slot095Recursive();
-	virtual void Slot097();
-	virtual void Slot097Recursive();
-	virtual void Slot099();
-	virtual bool Slot100(bool value);
-	virtual cIGZBuffer *GetPrivateBuffer();
-	virtual bool GetFillColor(uint32_t &color);
-	virtual uint32_t GetFillColorNative();
-	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue);
-	virtual bool SetFillColor(uint32_t color);
-	virtual void SetFillColorNative(uint32_t color);
-	virtual void SetFillColorRGB(uint8_t red, uint8_t green, uint8_t blue);
-	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue);
-	virtual void SetFadeEffectPeriod(int32_t a, int32_t b);
-	virtual void GetFadeEffectPeriod(int32_t &a, int32_t &b);
-	virtual void SetShadeColor(uint32_t color);
-	virtual void GetShadeColor(uint32_t &color);
-	virtual bool GetParam(uint32_t key, cIGZVariant **variant);
-	virtual bool SetParam(uint32_t key, cIGZVariant *variant);
-	virtual bool EnumParams(EnumParamsCallback callback, void *context);
-	virtual bool AddMessageFilter(cIGZWinMessageFilter *filter);
-	virtual bool RemoveMessageFilter(cIGZWinMessageFilter *filter);
-	virtual void SetSizeFromPoint(cRZPoint const &size);
-	virtual void CenterWindowInRect(const cRZRect &rect);
-	virtual void CenterWindowInRectPtr(const cRZRect *rect);
-	virtual bool IsPointInWindowWindowCoordinates(int32_t x, int32_t y);
-	virtual uint32_t IsPointInWindowParentCoordinates(int32_t x, int32_t y);
-	virtual bool PlotComposite();
-	virtual bool PlotPresent();
-	virtual void SetFillColorPacked(uint32_t color);
-	virtual uint32_t GetFillColorPacked();
-	virtual uint32_t ConvertPackedRGBToNative(uint32_t packed);
-	virtual uint32_t ConvertNativeToPackedRGB(uint32_t color);
-	virtual bool GZOnCharacter(uint8_t character);
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnSetFocus(cIGZWin *lostFocus);
-	virtual bool GZOnKillFocus(cIGZWin *gainedFocus);
-	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseDownR(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseWheel(int32_t x, int32_t z, uint32_t flags, int32_t delta);
-	virtual bool GZOnCaptureChanged(cIGZWin *oldCapture, cIGZWin *newCapture);
-	virtual bool GZOnMouseEnter(cIGZWin *previous);
-	virtual bool GZOnMouseExit(uint32_t data);
-	virtual bool GZOnCommand(uint32_t command, uint32_t data);
-	virtual bool SendMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3);
-	virtual bool SendMsg(cIGZWin *win, cGZMessage const &msg);
-	virtual bool PostMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3);
-	virtual bool PostMsg(cIGZWin *win, cGZMessage const &msg);
-	virtual ~cGZWin();
-	virtual bool IsTransparentAt(int32_t x, int32_t y);
-	virtual bool SetSurfaceSize(int32_t width, int32_t height);
-	bool UpdateDrawArea();
-	void Fade(uint32_t target, int32_t period);
-	bool SetSurfaceEffect(bool enable);
-	bool UpdateChildVisibility(bool visible);
-	cGZWinChildList *DetachChildList();
-	bool AddChild(cIGZWin *win);
-	bool RemoveChild(cIGZWin *win);
-	cGZWinChildList *LockChildren();
-	static bool CompareIDs(cIGZWin *a, cIGZWin *b, void *context);
-	bool IsInitialized();
-	uint32_t SetInitialized(bool value);
-	void SetMemberA0(uint32_t a, uint32_t b);
-	bool WinMgrCall37();
-	cIGZWin *WinMgrCall36();
-	bool WinMgrCall29();
-	bool WinMgrCall28();
-	bool WinMgrCall30();
-	bool IsWindowValid(cIGZWin *win);
-	cIGZCursorManager *GetCursorManager();
-	void UnlockChildren(cGZWinChildList *list);
-	void InvalidateParentChain();
-	bool FocusWindow(cIGZWin *win);
-
-protected:
-	cIGZWinMgr *winMgr;                       // +0x04
-	cIGZKeyboard *keyboard;                   // +0x08
-	uint32_t refCount;                        // +0x0C
-	uint32_t id;                              // +0x10
-	cRZRect areaAbsolute;                     // +0x14
-	cRZRect rect24;                           // +0x24
-	cRZRect rect34;                           // +0x34
-	cGZWinChildList *childList;               // +0x44
-	cIGZWin *parent;                          // +0x48
-	cIGZWin *notificationTarget;              // +0x4C
-	cRZString caption;                        // +0x50
-	cIGZWinSurface *surface;                  // +0x64
-	cIGZBuffer *member68;                     // +0x68
-	cIGZWinDraw *member6C;                    // +0x6C (the buffer's drawing context)
-	bool dirty;                               // +0x70
-	bool suppressPresent;                     // +0x71
-	uint8_t unknown72[2];
-	cIGZCursor *cursor;                       // +0x74
-	cIGZWinKeyAccelerator *keyAccelerator;    // +0x78
-	ParamMap params;                          // +0x7C
-	FilterList filters;                       // +0x88
-	FilterList pendingFilters;                // +0x8C (removed while the filters run)
-	bool iteratingFilters;                    // +0x90
-	uint8_t unknown91[3];
-	int32_t fadeA;                            // +0x94
-	int32_t fadeB;                            // +0x98
-	uint32_t keyEquivalent;                   // +0x9C
-	uint32_t unknownA0;
-	uint32_t unknownA4;
-	cRZRect area;                             // +0xA8
-	cRZRect rectB8;                           // +0xB8
-	uint32_t flags;                           // +0xC8
-	uint32_t instanceID;                      // +0xCC
-	cRZColor32 shadeColor;                    // +0xD0
-	uint32_t fillColor;                       // +0xD4
-};
 
 #pragma code_seg(".text$0099B7A3")
 uint32_t cGZWin::Release()
@@ -803,7 +161,7 @@ bool cGZWin::ChildDelete(cIGZWin *win)
 }
 
 #pragma code_seg(".text$0099B83B")
-bool cGZWin::ChildToFrontByID(uint32_t id)
+bool cGZWin::ChildToFront(uint32_t id)
 {
 	return ChildToFront(GetChildWindowFromID(id));
 }
@@ -932,13 +290,13 @@ bool cGZWin::SetSurfaceEffect(bool enable)
 		return false;
 	if (enable)
 	{
-		cIGZDrawService *service = RZGetDrawService();
+		cIGZWinCtrlMgr *service = RZGetWinCtrlMgr();
 		if (!service)
 			return false;
-		surface->SetEffect(service->GetEffect(0x08963F6C));
+		surface->SetTransparency(service->DefaultColor(0x08963F6C));
 	}
 	else
-		surface->ClearEffect();
+		surface->RemoveTransparency();
 	return true;
 }
 
@@ -984,9 +342,9 @@ uint32_t cGZWin::ConvertNativeToPackedRGB(uint32_t color)
 #pragma code_seg(".text$0099BBBE")
 bool cGZWin::IsTransparentAt(int32_t x, int32_t y)
 {
-	if (surface && surface->IsValid() && surface->Lock(0x800))
+	if (surface && surface->GetTransparency() && surface->Lock(0x800))
 	{
-		bool result = surface->Plot(x, y);
+		bool result = surface->IsPixelTransparent(x, y);
 		surface->Unlock(0x800);
 		return result;
 	}
@@ -1048,13 +406,13 @@ void cGZWin::SetSize(int32_t width, int32_t height)
 }
 
 #pragma code_seg(".text$0099BCE1")
-const cRZRect *cGZWin::GetAreaPtr() const
+const cRZRect *cGZWin::GetArea() const
 {
 	return &area;
 }
 
 #pragma code_seg(".text$0099BCE8")
-const cRZRect *cGZWin::GetAreaAbsolutePtr() const
+const cRZRect *cGZWin::GetAreaAbsolute() const
 {
 	return &areaAbsolute;
 }
@@ -1126,33 +484,33 @@ bool cGZWin::IsEnabled() const
 }
 
 #pragma code_seg(".text$0099BDE4")
-bool cGZWin::WinMgrCall37()
+bool cGZWin::SetFocusSelf()
 {
 	return winMgr->GZSetFocus(this);
 }
 
 #pragma code_seg(".text$0099BDF3")
-cIGZWin *cGZWin::WinMgrCall36()
+cIGZWin *cGZWin::GetFocusWindow()
 {
-	return winMgr->Unknown36();
+	return winMgr->GZGetFocus();
 }
 
 #pragma code_seg(".text$0099BDFE")
-bool cGZWin::WinMgrCall29()
+bool cGZWin::CaptureMouse()
 {
-	return winMgr->Unknown29(this);
+	return winMgr->GZSetCapture(this);
 }
 
 #pragma code_seg(".text$0099BE0A")
-bool cGZWin::WinMgrCall28()
+bool cGZWin::IsMouseCaptured()
 {
-	return winMgr->Unknown28() == this;
+	return winMgr->GZGetCapture() == this;
 }
 
 #pragma code_seg(".text$0099BE1E")
-bool cGZWin::WinMgrCall30()
+bool cGZWin::ReleaseMouse()
 {
-	return winMgr->Unknown30(this);
+	return winMgr->GZReleaseCapture(this);
 }
 
 #pragma code_seg(".text$0099BE2A")
@@ -1255,7 +613,7 @@ void cGZWin::InvalidateSelfAndParents()
 }
 
 #pragma code_seg(".text$0099BEF9")
-cIGZWinDraw *cGZWin::GetDrawContext()
+cIGZDrawContext *cGZWin::GetDrawContext()
 {
 	return member6C;
 }
@@ -1280,29 +638,29 @@ cIGZCursorManager *cGZWin::GetCursorManager()
 }
 
 #pragma code_seg(".text$0099BF1F")
-void cGZWin::SetFillColorNative(uint32_t color)
+void cGZWin::SetFillColor(uint32_t color)
 {
 	uint32_t red, green, blue;
 	cIGZGraphicSystem *graphics = RZGetGraphicSystem();
 	graphics->ConvertNativeValueToRGB(color, (uint8_t &)red, (uint8_t &)green, (uint8_t &)blue);
-	SetFillColorRGB((uint8_t)red, (uint8_t)green, (uint8_t)blue);
+	SetFillColor((uint8_t)red, (uint8_t)green, (uint8_t)blue);
 }
 
 #pragma code_seg(".text$0099BF5E")
-bool cGZWin::SetFillColor(uint32_t color)
+bool cGZWin::SetFillColor(cRZColor color)
 {
 	fillColor = color;
 	return true;
 }
 
 #pragma code_seg(".text$0099BF6D")
-void cGZWin::SetFillColorPacked(uint32_t color)
+void cGZWin::SetFillColorRGB(uint32_t color)
 {
 	fillColor = color;
 }
 
 #pragma code_seg(".text$0099BF7A")
-uint32_t cGZWin::GetFillColorNative()
+uint32_t cGZWin::GetFillColor()
 {
 	cIGZGraphicSystem *graphics = RZGetGraphicSystem();
 	const uint8_t *c = (const uint8_t *)&fillColor;
@@ -1310,19 +668,19 @@ uint32_t cGZWin::GetFillColorNative()
 }
 
 #pragma code_seg(".text$0099BFA5")
-uint32_t cGZWin::GetFillColorPacked()
+uint32_t cGZWin::GetFillColorRGB()
 {
 	return fillColor;
 }
 
 #pragma code_seg(".text$0099BFAC")
-void cGZWin::SetFillColorRGB(uint8_t red, uint8_t green, uint8_t blue)
+void cGZWin::SetFillColor(uint8_t red, uint8_t green, uint8_t blue)
 {
 	fillColor = (((red << 8) | green) << 8) | blue;
 }
 
 #pragma code_seg(".text$0099BFC9")
-void cGZWin::GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue)
+void cGZWin::GetFillColor(uint8_t &red, uint8_t &green, uint8_t &blue)
 {
 	const uint8_t *c = (const uint8_t *)&fillColor;
 	red = c[2];
@@ -1341,7 +699,7 @@ bool cGZWin::SendMsg(cIGZWin *win, cGZMessage const &msg)
 #pragma code_seg(".text$0099C011")
 bool cGZWin::PostMsg(cIGZWin *win, cGZMessage const &msg)
 {
-	winMgr->PostMessage(win, msg);
+	winMgr->PostMessageToTarget(win, msg);
 	return true;
 }
 
@@ -1366,14 +724,14 @@ bool cGZWin::Init()
 	{
 		SetInitialized(true);
 		if ((flags & 0x10000) && (flags & 1))
-			Slot100(true);
-		Slot095Recursive();
+			PrivateBuffer(true);
+		SetBufferToDrawToRecursive();
 	}
 	return true;
 }
 
 #pragma code_seg(".text$0099C303")
-void cGZWin::CenterWindowInRectPtr(const cRZRect *rect)
+void cGZWin::CenterWindowInRect(const cRZRect *rect)
 {
 	if (rect)
 	{
@@ -1401,7 +759,7 @@ void cGZWin::UpdateCursor()
 }
 
 #pragma code_seg(".text$0099C6F8")
-void cGZWin::Slot095()
+void cGZWin::SetBufferToDrawTo()
 {
 	member68 = GetPrivateBuffer();
 	suppressPresent = true;
@@ -1436,7 +794,7 @@ void cGZWin::Slot095()
 		if (pixels)
 			pixels->Release();
 	}
-	Slot097Recursive();
+	SetAreaToDrawToRecursive();
 }
 
 #pragma code_seg(".text$0099C7BA")
@@ -1476,9 +834,9 @@ void cGZWin::SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom)
 	area.right = left + width;
 	area.bottom = top + height;
 	if ((flags & 0x10000) && resized)
-		Slot100(true);
-	Slot090();
-	Slot097Recursive();
+		PrivateBuffer(true);
+	CalcAbsoluteArea();
+	SetAreaToDrawToRecursive();
 }
 
 #pragma code_seg(".text$0099C8C5")
@@ -1534,34 +892,34 @@ bool cGZWin::SetWindowManager(cIGZWinMgr *winMgr)
 }
 
 #pragma code_seg(".text$0099CA1E")
-bool cGZWin::GetFillColor(uint32_t &color)
+bool cGZWin::GetFillColor(cRZColor &color)
 {
 	color = fillColor;
 	return true;
 }
 
 #pragma code_seg(".text$0099CA2F")
-bool cGZWin::SendMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3)
+bool cGZWin::SendMsg(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3)
 {
 	cGZMessage msg = { type, data1, data2, data3 };
 	return SendMsg(win, msg);
 }
 
 #pragma code_seg(".text$0099CA60")
-bool cGZWin::PostMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3)
+bool cGZWin::PostMsg(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3)
 {
 	cGZMessage msg = { type, data1, data2, data3 };
 	return PostMsg(win, msg);
 }
 
 #pragma code_seg(".text$0099CA91")
-void cGZWin::SetShadeColor(uint32_t color)
+void cGZWin::SetShadeColor(cRZColor color)
 {
 	shadeColor = color;
 }
 
 #pragma code_seg(".text$0099CA9E")
-void cGZWin::GetShadeColor(uint32_t &color)
+void cGZWin::GetShadeColor(cRZColor &color)
 {
 	color = shadeColor;
 }
@@ -1667,7 +1025,7 @@ bool cGZWin::DoMessage(cGZMessage &msg)
 	case 20:
 	{
 		uint32_t data = msg.data1;
-		return GZOnMouseExit(data);
+		return GZOnMouseExit((cIGZWin *)data);
 	}
 	}
 	return false;
@@ -1682,7 +1040,7 @@ bool cGZWin::GZOnSetFocus(cIGZWin *lostFocus)
 }
 
 #pragma code_seg(".text$0099CF6A")
-void cGZWin::Slot097()
+void cGZWin::SetAreaToDrawTo()
 {
 	cRZRect &bounds = area;
 	if (surface)
@@ -1709,7 +1067,7 @@ void cGZWin::Slot097()
 			rect.Offset(parent->GetL(), parent->GetT());
 		}
 		rect24 = rect;
-		static bool sHasSurfaceFactory = static_cast<cIGZWinSurfaceFactory *>(cSurfaceFactoryPtr()) != NULL;
+		static bool sHasSurfaceFactory = static_cast<cIGZDrawSystem *>(cSurfaceFactoryPtr()) != NULL;
 		if (sHasSurfaceFactory)
 		{
 			cRZPoint origin;
@@ -1727,11 +1085,11 @@ void cGZWin::Slot097()
 			break;
 		if (win->GetFlag(0x8000000))
 		{
-			const cRZRect *absolute = win->GetAreaAbsolutePtr();
+			const cRZRect *absolute = win->GetAreaAbsolute();
 			drawArea.Offset(absolute->left, absolute->top);
 			break;
 		}
-		const cRZRect *relative = win->GetAreaPtr();
+		const cRZRect *relative = win->GetArea();
 		drawArea.Offset(relative->left, relative->top);
 		win = win->GetParentWin();
 	}
@@ -1787,7 +1145,7 @@ bool cGZWin::Shutdown()
 		pendingFilters.clear();
 		HideWindow();
 		ChildDeleteAll();
-		Slot100(false);
+		PrivateBuffer(false);
 		for (ParamMap::iterator it = params.begin(); it != params.end(); ++it)
 		{
 			if (it->second)
@@ -1822,26 +1180,26 @@ void cGZWin::UnlockChildren(cGZWinChildList *list)
 }
 
 #pragma code_seg(".text$0099D57E")
-void cGZWin::Slot095Recursive()
+void cGZWin::SetBufferToDrawToRecursive()
 {
-	Slot095();
+	SetBufferToDrawTo();
 	cGZWinChildList *list = childList;
 	list->lockCount++;
 	ChildIterator end = list->children.end();
 	for (ChildIterator it = list->children.begin(); it != end; ++it)
-		(*it)->Slot095Recursive();
+		(*it)->SetBufferToDrawToRecursive();
 	UnlockChildren(list);
 }
 
 #pragma code_seg(".text$0099D5B7")
-void cGZWin::Slot097Recursive()
+void cGZWin::SetAreaToDrawToRecursive()
 {
-	Slot097();
+	SetAreaToDrawTo();
 	cGZWinChildList *list = childList;
 	list->lockCount++;
 	ChildIterator end = list->children.end();
 	for (ChildIterator it = list->children.begin(); it != end; ++it)
-		(*it)->Slot097Recursive();
+		(*it)->SetAreaToDrawToRecursive();
 	UnlockChildren(list);
 }
 
@@ -1880,12 +1238,12 @@ bool cGZWin::UpdateChildVisibility(bool visible)
 			if (visible)
 			{
 				if (child->IsVisible())
-					failed |= !child->Slot100(true);
+					failed |= !child->PrivateBuffer(true);
 				else
 					static_cast<cGZWin *>(child)->UpdateChildVisibility(false);
 			}
 			else
-				failed |= !child->Slot100(false);
+				failed |= !child->PrivateBuffer(false);
 		}
 		else
 			static_cast<cGZWin *>(child)->UpdateChildVisibility(visible);
@@ -1985,10 +1343,10 @@ uint32_t cGZWin::SetFlag(uint32_t flag, bool value)
 	{
 	case 1:
 		if (GetFlag(0x10000))
-			Slot100(value);
+			PrivateBuffer(value);
 		else
 			UpdateChildVisibility(value);
-		if (!value && winMgr->Unknown36() == this)
+		if (!value && winMgr->GZGetFocus() == this)
 			FocusWindow(notificationTarget);
 		if (parent)
 			parent->InvalidateSelfAndParents();
@@ -1997,9 +1355,9 @@ uint32_t cGZWin::SetFlag(uint32_t flag, bool value)
 	case 2:
 		if (!value)
 		{
-			if (WinMgrCall28())
-				WinMgrCall30();
-			if (winMgr->Unknown36() == this)
+			if (IsMouseCaptured())
+				ReleaseMouse();
+			if (winMgr->GZGetFocus() == this)
 				FocusWindow(notificationTarget);
 		}
 		break;
@@ -2011,9 +1369,9 @@ uint32_t cGZWin::SetFlag(uint32_t flag, bool value)
 		break;
 	case 0x10000:
 		if (value && IsVisible())
-			Slot100(true);
+			PrivateBuffer(true);
 		else
-			Slot100(false);
+			PrivateBuffer(false);
 		break;
 	case 0x20000:
 		if (GetFlag(0x10000))
@@ -2023,17 +1381,17 @@ uint32_t cGZWin::SetFlag(uint32_t flag, bool value)
 		}
 		break;
 	case 0x8000000:
-		Slot095Recursive();
-		Slot097Recursive();
+		SetBufferToDrawToRecursive();
+		SetAreaToDrawToRecursive();
 		break;
 	}
 	return flags;
 }
 
 #pragma code_seg(".text$0099DCE4")
-void cGZWin::Slot090()
+void cGZWin::CalcAbsoluteArea()
 {
-	cRZRect rect = *GetAreaPtr();
+	cRZRect rect = *GetArea();
 	for (cIGZWin *win = GetParentWin(); win; win = win->GetParentWin())
 		rect.Offset(win->GetL(), win->GetT());
 	areaAbsolute = rect;
@@ -2041,7 +1399,7 @@ void cGZWin::Slot090()
 	list->lockCount++;
 	ChildIterator end = list->children.end();
 	for (ChildIterator it = list->children.begin(); it != end; ++it)
-		(*it)->Slot090();
+		(*it)->CalcAbsoluteArea();
 	UnlockChildren(list);
 }
 
@@ -2092,7 +1450,7 @@ bool cGZWin::ChildExists(cIGZWin *win)
 }
 
 #pragma code_seg(".text$0099DE2A")
-bool cGZWin::ChildExistsByID(uint32_t id)
+bool cGZWin::ChildExists(uint32_t id)
 {
 	bool found = false;
 	cGZWinChildList *list = childList;
@@ -2297,8 +1655,8 @@ bool cGZWin::AddChild(cIGZWin *win)
 	cGZWinChildList *list = DetachChildList();
 	list->children.push_back(win);
 	win->AddRef();
-	win->Slot090();
-	win->Slot095Recursive();
+	win->CalcAbsoluteArea();
+	win->SetBufferToDrawToRecursive();
 	return true;
 }
 
@@ -2312,7 +1670,7 @@ bool cGZWin::RemoveChild(cIGZWin *win)
 		return false;
 	if (valid)
 	{
-		winMgr->Unknown22(win);
+		winMgr->CleanUpWindowReferences(win);
 		win->SetParentWin(NULL);
 		win->Release();
 	}
@@ -2462,7 +1820,7 @@ cGZWin::~cGZWin()
 {
 	ChildDeleteAll();
 	Shutdown();
-	winMgr->Unknown22(this);
+	winMgr->CleanUpWindowReferences(this);
 	winMgr->RemoveWindowFromValidList(this);
 	delete childList;
 }

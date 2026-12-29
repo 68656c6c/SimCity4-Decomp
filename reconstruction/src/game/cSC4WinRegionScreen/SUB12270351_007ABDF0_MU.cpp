@@ -1,30 +1,5 @@
 #include "cRZAutoRefCount.h"
-class cIGZWin
-{
-public:
-    virtual bool QueryInterface(unsigned int riid, void **object);    // +0x0
-    virtual unsigned int AddRef();    // +0x4
-    virtual unsigned int Release();    // +0x8
-    virtual void vfn_0xc_007ABDF0(); virtual void vfn_0x10_007ABDF0(); virtual void vfn_0x14_007ABDF0(); virtual void vfn_0x18_007ABDF0(); virtual void vfn_0x1c_007ABDF0(); virtual void vfn_0x20_007ABDF0();
-    virtual void vfn_0x24_007ABDF0(); virtual void vfn_0x28_007ABDF0(); virtual void vfn_0x2c_007ABDF0(); virtual void vfn_0x30_007ABDF0(); virtual void vfn_0x34_007ABDF0(); virtual void vfn_0x38_007ABDF0();
-    virtual void vfn_0x3c_007ABDF0(); virtual void vfn_0x40_007ABDF0(); virtual void vfn_0x44_007ABDF0(); virtual void vfn_0x48_007ABDF0(); virtual void vfn_0x4c_007ABDF0(); virtual void vfn_0x50_007ABDF0();
-    virtual void vfn_0x54_007ABDF0(); virtual void vfn_0x58_007ABDF0(); virtual void vfn_0x5c_007ABDF0(); virtual void vfn_0x60_007ABDF0(); virtual void vfn_0x64_007ABDF0(); virtual void vfn_0x68_007ABDF0();
-    virtual void vfn_0x6c_007ABDF0(); virtual void vfn_0x70_007ABDF0(); virtual void vfn_0x74_007ABDF0();
-    virtual bool MoveRelativeTo(cIGZWin *other, int order);    // +0x78
-    virtual void vfn_0x7c_007ABDF0(); virtual void vfn_0x80_007ABDF0(); virtual void vfn_0x84_007ABDF0();
-    virtual cIGZWin *GetChildWindowFromID(unsigned int id);    // +0x88
-    virtual void vfn_0x8c_007ABDF0(); virtual void vfn_0x90_007ABDF0();
-    virtual bool GetChildAsRecursive(unsigned int id, unsigned int riid, void **object);    // +0x94
-    virtual void vfn_0x98_007ABDF0(); virtual void vfn_0x9c_007ABDF0(); virtual void vfn_0xa0_007ABDF0(); virtual void vfn_0xa4_007ABDF0(); virtual void vfn_0xa8_007ABDF0(); virtual void vfn_0xac_007ABDF0();
-    virtual void vfn_0xb0_007ABDF0(); virtual void vfn_0xb4_007ABDF0(); virtual void vfn_0xb8_007ABDF0(); virtual void vfn_0xbc_007ABDF0(); virtual void vfn_0xc0_007ABDF0(); virtual void vfn_0xc4_007ABDF0();
-    virtual void vfn_0xc8_007ABDF0(); virtual void vfn_0xcc_007ABDF0(); virtual void vfn_0xd0_007ABDF0(); virtual void vfn_0xd4_007ABDF0(); virtual void vfn_0xd8_007ABDF0(); virtual void vfn_0xdc_007ABDF0();
-    virtual void vfn_0xe0_007ABDF0(); virtual void vfn_0xe4_007ABDF0(); virtual void vfn_0xe8_007ABDF0(); virtual void vfn_0xec_007ABDF0(); virtual void vfn_0xf0_007ABDF0(); virtual void vfn_0xf4_007ABDF0();
-    virtual void vfn_0xf8_007ABDF0(); virtual void vfn_0xfc_007ABDF0(); virtual void vfn_0x100_007ABDF0(); virtual void vfn_0x104_007ABDF0(); virtual void vfn_0x108_007ABDF0(); virtual void vfn_0x10c_007ABDF0();
-    virtual unsigned int SetFlag(unsigned int flag, bool on);    // +0x110
-    virtual bool ShowWindow();    // +0x114
-    virtual bool HideWindow();    // +0x118
-    virtual bool IsVisible();    // +0x11c
-};
+#include "cIGZWin.h"
 class cIGZWinBtn_007ABDF0
 {
 public:

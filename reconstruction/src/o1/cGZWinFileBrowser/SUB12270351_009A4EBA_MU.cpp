@@ -5,59 +5,8 @@
 #include <string>
 #include <vector>
 #include "cIGZString.h"
-
-// (as cRZString.h, but with the const char * constructor and the copy
-// assignment inline (not expanded), as in the original: the compiler then
-// knows they leave the vptr alone and drops the store the destructor makes
-// on objects built with that constructor)
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const std::string &src);   // 0x00408B90
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	virtual ~cRZString() {}
-
-	void MakeLower();
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
+#include "cIGZWin.h"
+#include "cRZString.h"
 
 // (a directory listing; declarations as in cRZDirectory_009A4EBA/RZDirectory.cpp)
 struct cRZDirectoryEntry_009A4EBA;
@@ -101,31 +50,6 @@ extern const char *gRZAllFilesPattern_009A4EBA;   // 0x00B17B08
 
 class cIGZBuffer;
 class cIGZFont_009A4EBA;
-
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_009A4EBA(); virtual void vfn_0x10_009A4EBA(); virtual void vfn_0x14_009A4EBA(); virtual void vfn_0x18_009A4EBA();
-	virtual void vfn_0x1C_009A4EBA(); virtual void vfn_0x20_009A4EBA(); virtual void vfn_0x24_009A4EBA(); virtual void vfn_0x28_009A4EBA();
-	virtual void vfn_0x2C_009A4EBA(); virtual void vfn_0x30_009A4EBA(); virtual void vfn_0x34_009A4EBA(); virtual void vfn_0x38_009A4EBA();
-	virtual void vfn_0x3C_009A4EBA(); virtual void vfn_0x40_009A4EBA(); virtual void vfn_0x44_009A4EBA(); virtual void vfn_0x48_009A4EBA();
-	virtual void vfn_0x4C_009A4EBA(); virtual void vfn_0x50_009A4EBA(); virtual void vfn_0x54_009A4EBA(); virtual void vfn_0x58_009A4EBA();
-	virtual void vfn_0x5C_009A4EBA(); virtual void vfn_0x60_009A4EBA(); virtual void vfn_0x64_009A4EBA(); virtual void vfn_0x68_009A4EBA();
-	virtual void vfn_0x6C_009A4EBA(); virtual void vfn_0x70_009A4EBA(); virtual void vfn_0x74_009A4EBA(); virtual void vfn_0x78_009A4EBA();
-	virtual void vfn_0x7C_009A4EBA(); virtual void vfn_0x80_009A4EBA(); virtual void vfn_0x84_009A4EBA(); virtual void vfn_0x88_009A4EBA();
-	virtual void vfn_0x8C_009A4EBA(); virtual void vfn_0x90_009A4EBA(); virtual void vfn_0x94_009A4EBA(); virtual void vfn_0x98_009A4EBA();
-	virtual void vfn_0x9C_009A4EBA(); virtual void vfn_0xA0_009A4EBA();
-	virtual int32_t GetW();   // +0xA4
-	virtual uint32_t GetH();   // +0xA8
-	virtual void vfn_0xAC_009A4EBA(); virtual void vfn_0xB0_009A4EBA(); virtual void vfn_0xB4_009A4EBA(); virtual void vfn_0xB8_009A4EBA();
-	virtual void vfn_0xBC_009A4EBA(); virtual void vfn_0xC0_009A4EBA(); virtual void vfn_0xC4_009A4EBA(); virtual void vfn_0xC8_009A4EBA();
-	virtual void vfn_0xCC_009A4EBA(); virtual void vfn_0xD0_009A4EBA(); virtual void vfn_0xD4_009A4EBA(); virtual void vfn_0xD8_009A4EBA();
-	virtual void vfn_0xDC_009A4EBA(); virtual void vfn_0xE0_009A4EBA(); virtual void vfn_0xE4_009A4EBA(); virtual void vfn_0xE8_009A4EBA();
-	virtual void vfn_0xEC_009A4EBA(); virtual void vfn_0xF0_009A4EBA(); virtual void vfn_0xF4_009A4EBA(); virtual void vfn_0xF8_009A4EBA();
-	virtual void vfn_0xFC_009A4EBA(); virtual void vfn_0x100_009A4EBA(); virtual void vfn_0x104_009A4EBA(); virtual void vfn_0x108_009A4EBA();
-	virtual void vfn_0x10C_009A4EBA();
-	virtual uint32_t SetFlag(uint32_t flag, bool value);   // +0x110
-};
 
 class cIGZWinCombo_009A4EBA : public cIGZUnknown
 {

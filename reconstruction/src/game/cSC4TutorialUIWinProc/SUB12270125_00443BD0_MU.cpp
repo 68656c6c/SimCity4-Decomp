@@ -2,45 +2,9 @@
 #include <vector>
 #include "cIGZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
+#include "cRZString.h"   // its constructor from cIGZString is 0x0040AE00, its destructor 0x00414250
 
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString(const cIGZString &src);   // 0x0040AE00
-	virtual ~cRZString();               // 0x00414250
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
 class cSC4TutorialTask_00443BD0 : public cIGZUnknown
 {
 public:
@@ -89,20 +53,10 @@ public:
 	virtual void vfn_0x68(uint32_t id);   // +0x68
 };
 extern cISC4View3DWin_00443BD0 *gView3DWin_00443BD0;   // 0x00B43DC4
-class cIGZWin;
 class cIGZWinGen_00443BD0 : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsIGZWin();   // +0x0c
-};
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00443BD0();
-	virtual void vfn_0x10_00443BD0(); virtual void vfn_0x14_00443BD0(); virtual void vfn_0x18_00443BD0(); virtual void vfn_0x1c_00443BD0(); virtual void vfn_0x20(); virtual void vfn_0x24_00443BD0(); virtual void vfn_0x28_00443BD0(); virtual void vfn_0x2c_00443BD0(); virtual void vfn_0x30_00443BD0(); virtual void vfn_0x34_00443BD0(); virtual void vfn_0x38_00443BD0(); virtual void vfn_0x3c_00443BD0(); virtual void vfn_0x40_00443BD0(); virtual void vfn_0x44_00443BD0(); virtual void vfn_0x48_00443BD0(); virtual void vfn_0x4c_00443BD0(); virtual void vfn_0x50_00443BD0(); virtual void vfn_0x54_00443BD0(); virtual void vfn_0x58_00443BD0(); virtual void vfn_0x5c_00443BD0(); virtual void vfn_0x60_00443BD0(); virtual void vfn_0x64_00443BD0(); virtual void vfn_0x68(); virtual void vfn_0x6c_00443BD0(); virtual void vfn_0x70_00443BD0(); virtual void vfn_0x74_00443BD0(); virtual void vfn_0x78_00443BD0(); virtual void vfn_0x7c_00443BD0(); virtual void vfn_0x80_00443BD0(); virtual void vfn_0x84_00443BD0(); virtual void vfn_0x88_00443BD0(); virtual void vfn_0x8c_00443BD0(); virtual void vfn_0x90_00443BD0(); virtual void vfn_0x94_00443BD0(); virtual void vfn_0x98_00443BD0(); virtual void vfn_0x9c_00443BD0(); virtual void vfn_0xa0_00443BD0(); virtual void vfn_0xa4_00443BD0(); virtual void vfn_0xa8_00443BD0(); virtual void vfn_0xac_00443BD0(); virtual void vfn_0xb0_00443BD0(); virtual void vfn_0xb4_00443BD0(); virtual void vfn_0xb8_00443BD0(); virtual void vfn_0xbc_00443BD0(); virtual void vfn_0xc0_00443BD0(); virtual void vfn_0xc4_00443BD0(); virtual void vfn_0xc8_00443BD0(); virtual void vfn_0xcc_00443BD0(); virtual void vfn_0xd0_00443BD0(); virtual void vfn_0xd4_00443BD0(); virtual void vfn_0xd8_00443BD0(); virtual void vfn_0xdc_00443BD0();
-	virtual bool GZWinMoveTo(int x, int y);   // +0xe0
-	virtual void vfn_0xe4_00443BD0(); virtual void vfn_0xe8_00443BD0(); virtual void vfn_0xec_00443BD0(); virtual void vfn_0xf0_00443BD0(); virtual void vfn_0xf4_00443BD0(); virtual void vfn_0xf8_00443BD0(); virtual void vfn_0xfc_00443BD0(); virtual void vfn_0x100_00443BD0(); virtual void vfn_0x104_00443BD0(); virtual void vfn_0x108_00443BD0(); virtual void vfn_0x10c_00443BD0(); virtual void vfn_0x110_00443BD0(); virtual void vfn_0x114_00443BD0();
-	virtual void HideWindow();   // +0x118
 };
 class cISC4Sound_00443BD0 : public cIGZUnknown
 {

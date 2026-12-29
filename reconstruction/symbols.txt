@@ -2973,7 +2973,6 @@
 0092973B D ?GZOnMouseMove@cGZWinBtn@@UAE_NHHI@Z
 00932AFE F ??1cRZCallbackTimer@@UAE@XZ
 00932C23 F ??0cRZCallbackTimer@@QAE@XZ
-0099BF5E F ?SetFillColorCall@cGZWin@@QAE_NI@Z
 009B035D F ??0cTipRequest@@QAE@XZ
 009B048D D ?IsChecked@cGZWinBtn@@UAEHXZ
 009B0575 F ?btn_paint_bmp@cGZWinBtn@@QAE_NXZ
@@ -4211,7 +4210,6 @@
 009978AF F ?resize@?$hashtable@U?$pair@$$CBII@_STL@@IU?$H@$00@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@QAEXI@Z
 009A88C4 F ??0?$_List_base@IU?$A@I$00@@@_STL@@QAE@ABU?$A@I$00@@@Z
 009DC4E6 F ?insert_unique_noresize@?$hashtable@IIU?$H@$00@@U?$_Identity@I@_STL@@U?$equal_to@I@3@V?$allocator@I@3@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@IU?$_Nonconst_traits@I@_STL@@IU?$H@$00@@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@_N@2@ABI@Z
-0099BDF3 F ?Fn99BDF3@cGZWin@@QAEPAVcIGZWin@@XZ
 00408480 F ??0cPieFontKey@@QAE@PBD@Z
 00441A50 D ??0cPieRect@@QAE@XZ
 0076B620 D ?Slot42@cGZWinPie@@UAEXXZ
@@ -4890,11 +4888,8 @@
 0095BA6F D ?AsIGZWin@cGZWinLineInput@@UAEPAVcIGZWin@@XZ
 0095BA81 D ?AddRef@cGZWinLineInput@@WNI@AEIXZ
 0095BA8C D ?Release@cGZWinLineInput@@WNI@AEIXZ
-0099BDFE F ?CaptureMouse@cGZWinLineInput@@QAE_NXZ
 0099BE0A F ?IsMouseCaptured@cGZWinLineInput@@QAE_NXZ
-0099BE1E F ?ReleaseMouse@cGZWinLineInput@@QAE_NXZ
 0099BF14 F ?GetCursorManager@cGZWin@@QAEPAVcIGZCursorManager@@XZ
-0099BF1F F ?SetFillColorNativeCall@cGZWinLineInput@@QAEXI@Z
 009BCB20 D ?GetBackgroundType@cGZWinLineInput@@UAE_NPAH@Z
 009C48C0 D ?GetCursorLoc@cGZWinLineInput@@UAE_NPAI@Z
 009C5B55 D ?SetFlag@cGZWinLineInput@@UAEII_N@Z
@@ -4957,7 +4952,6 @@
 0095BA81 D ?AddRef@cGZWinListBox@@WNI@AEIXZ
 0095BA8C D ?Release@cGZWinListBox@@WNI@AEIXZ
 0099BE0A F ?IsMouseCaptured@cGZWinListBox@@QAE_NXZ
-0099BF1F F ?SetFillColorNativeCall@cGZWinListBox@@QAEXI@Z
 009C8415 D ?Init@cGZWinListBox@@UAE_NXZ
 009C870B D ?SetArea@cGZWinListBox@@UAEXHHHH@Z
 009C8909 D ?Ext2@cGZWinListBox@@UAE_NXZ
@@ -9886,7 +9880,6 @@
 008AEC60 F ?Post8AEC60@Obj15@@QAEXI@Z
 008B1B80 F ?Fn8B1B80@Obj15@@QAEXPAUsInfo@@IIPAD@Z
 008B42C0 F ?Fn8B42C0@Obj15@@QAEPAUsBp@@PAUsInfo@@II_NPAD@Z
-009A0FEE F ?MakeButtonImage@cGZWinFileBrowser@@QAE_NPAPAVcIGZWinSurface@@@Z
 009ABC95 F ??0cF160Grid@@QAE@I@Z
 009B1C27 F ??0cF160Btn@@QAE@XZ
 009C01AF F ??0cF160Edit@@QAE@I@Z
@@ -50208,7 +50201,6 @@
 0091B738 F ?RZCreateDirectory_009A451A@@YA_NABVcRZString@@@Z
 009A2CCF F ?FindRowByText_009A451A@cGZWinFileBrowser_009A451A@@QAEHPAVcRZString@@@Z
 00913C72 F ?RZGetCtlFactory_009A6FD7@@YAPAVcIGZCtlFactory_009A6FD7@@XZ
-0099BDF3 F ?WinMgrCall36@cGZWin@@QAEPAVcIGZWin@@XZ
 0099C9DF F ?FocusWindow@cGZWin@@QAE_NPAVcIGZWin@@@Z
 00671890 F ??0cGridMap2A8_009ABC95@@QAE@XZ
 0088FEDF F ??0cMember170_009ABC95@@QAE@I@Z
@@ -62047,11 +62039,9 @@
 005DA480 F ?WriteRecordA_00712400@@YAAAVcIGZOStream_00712400@@AAV1@PBX@Z
 005DADA0 F ??6@YAAAVcIGZOStream_00712400@@AAV0@ABVcS3DVector3_00712400@@@Z
 004B2400 F ?push_back@?$vector@UcRZRect@@V?$allocator@UcRZRect@@@_STL@@@_STL@@QAEXABUcRZRect@@@Z
-004F20C0 F ??0?$cRZAutoRefCount@VcIGZWinDraw@@@@QAE@PAVcIGZWinDraw@@@Z
 00966956 F ??0cGZWinFilterRef_0099E62D@@QAE@ABV?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@Z
 0099B9AC D ?InvalidateChildCallback_0099E62D@@YA_NPAVcIGZWin@@IPAX1@Z
 0099BA3E F ?RefreshSurface@cGZWin@@QAE_NXZ
-0099C026 F ?UpdateSurface@cGZWin@@QAE_NXZ
 0099C1E1 F ?Intersects@cRZRect@@QBE_NPBU1@@Z
 0099C20D F ?SurfaceNeedsUpdate@cGZWin@@QAE_NXZ
 009D07A0 F ??$find@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@@_STL@@PAVcIGZWinMessageFilter@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@@_STL@@@0@U10@0ABQAVcIGZWinMessageFilter@@@Z
@@ -62791,3 +62781,17 @@
 0099BD13 D ?SetSizeFromPoint@cGZWin_007BE4E0@@UAEXABUcRZPoint@@@Z
 0099C303 D ?CenterWindowInRectPtr@cGZWin_007BE4E0@@UAEXPBUcRZRect@@@Z
 0099C373 D ?CenterWindowInRect@cGZWin_007BE4E0@@UAEXABUcRZRect@@@Z
+004495C0 F ??1?$cRZSysServPtrGame@VcIGZDrawSystem@@$0ELCOKDLD@$0OLCOKDML@@@QAE@XZ
+00449720 F ??0?$cRZSysServPtrGame@VcIGZDrawSystem@@$0ELCOKDLD@$0OLCOKDML@@@QAE@XZ
+0044A490 F ??0cGZBufferColorType@@QAE@H@Z
+00477810 D ?GetAreaToDrawTo@cGZWin@@UAEPBUcRZRect@@XZ
+004F20C0 F ??0?$cRZAutoRefCount@VcIGZDrawContext@@@@QAE@PAVcIGZDrawContext@@@Z
+008D9360 F ?RZDrawRectangleOutline@@YAXPAVcIGZDrawContext@@PBUcRZRect@@IH@Z
+008D9470 F ?RZDrawBevel@@YAXPAVcIGZDrawContext@@PBUcRZRect@@II@Z
+008D9900 F ?RZDrawBevelRect@@YAXPAVcIGZDrawContext@@PBUcRZRect@@I_NH@Z
+0093878E D ?GZOnMouseExit@cGZWin@@UAE_NPAVcIGZWin@@@Z
+0099C3DF D ?FitRectToWindow@cGZWin@@UAE_NAAUcRZRect@@H@Z
+009C32AC D ?GetKeyboard@cGZWin@@UAEPAVcIGZKeyboard@@XZ
+009D7D97 D ?SetArea@cGZWin@@UAEXABUcRZRect@@@Z
+009A0FEE F ?MakeButtonImage@cGZWinFileBrowser@@QAE_NPAPAVcIGZBuffer@@@Z
+009A62CF D ?SetFillColor@cGZWinGrid@@UAEXI@Z

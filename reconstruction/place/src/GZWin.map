@@ -13,8 +13,8 @@ S ??$_M_insert_dispatch@U?$_List_iterator@PAVcIGZWin@@U?$_Const_traits@PAVcIGZWi
 S ??_GcGZWin@@UAEPAXI@Z .text$009D060A
 S ?insert@?$map@IPAVcIGZVariant@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@2@@2@U32@ABU?$pair@$$CBIPAVcIGZVariant@@@2@@Z .text$009DC50A
 S ??_7cGZWin@@6B@ .rdata$00ADC8D8
-S ?sHasSurfaceFactory@?P@??Slot097@cGZWin@@UAEXXZ@4_NA .bss$00BAC05C
-S ?$S1@?P@??Slot097@cGZWin@@UAEXXZ@4IA .bss$00BAC060
+S ?sHasSurfaceFactory@?P@??SetAreaToDrawTo@cGZWin@@UAEXXZ@4_NA .bss$00BAC05C
+S ?$S1@?P@??SetAreaToDrawTo@cGZWin@@UAEXXZ@4IA .bss$00BAC060
 R ??0cIGZUnknown@@QAE@XZ
 R ??0?$cRZAutoRefCount@VcIGZWinMessageFilter@@@@QAE@PAVcIGZWinMessageFilter@@@Z
 R ?erase@?$list@PAVcIGZWin@@V?$allocator@PAVcIGZWin@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcIGZWin@@U?$_Nonconst_traits@PAVcIGZWin@@@_STL@@@2@U32@@Z

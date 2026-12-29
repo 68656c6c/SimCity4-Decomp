@@ -22,5 +22,5 @@ N ?GetCaption@cGZWin@@UBEPAVcIGZString@@XZ ?GetCaption@cGZWin@@UBEPAVcIGZString@
 N ?SetID@cGZWin@@UAEXI@Z ?SetID@cGZWin@@UAEXI@Z$F
 N ?GetID@cGZWin@@UBEIXZ ?GetID@cGZWin@@UBEIXZ$F
 N ?SetKeyEquivalent@cGZWin@@UAEXI@Z ?SetKeyEquivalent@cGZWin@@UAEXI@Z$F
-N ?SetFillColorNative@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
+N ?SetFillColor@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
 N ?SetFlag@cGZWin@@UAEII_N@Z ?SetFlag@cGZWin@@UAEII_N@Z$F

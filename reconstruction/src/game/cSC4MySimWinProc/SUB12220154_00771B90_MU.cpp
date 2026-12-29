@@ -1,18 +1,11 @@
 // cSC4MySimWinProc_00771B90::DoWinProcMessage (00771B90)
 #include "cRZString.h"
+#include "cIGZWin.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_00771B90(n) virtual void vfn_0x##n();
 #define SLOT4_00771B90(n) SLOT_00771B90(n##0) SLOT_00771B90(n##4) SLOT_00771B90(n##8) SLOT_00771B90(n##c)
 
-struct cGZMessage { uint32_t type, data1, data2, data3; };
-
-class cIGZWin
-{
-public:
-	SLOT4_00771B90(0) SLOT4_00771B90(1) SLOT_00771B90(20) SLOT_00771B90(24) SLOT_00771B90(28)
-	virtual cIGZWin *GetParentWin();                // +0x2c
-};
 class cIMainWindowOwner_00771B90   // TODO(layout): only the slot used here
 {
 public:

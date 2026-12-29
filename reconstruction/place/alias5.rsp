@@ -1,3 +1,6 @@
+"/alternatename:??0cRZIniName_0091DB73@@QAE@ABVcRZString@@0@Z=?FUN_006004b0@@YIPAIPAIHHH@Z"
+"/alternatename:??0cRZLockedPool@@QAE@XZ=??0cRZFastAllocatorGeneralThreadSafe@@QAE@XZ"
+"/alternatename:??0cRZMessage2Standard_0040F710@@QAE@XZ=??0cRZMessage2Standard@@QAE@XZ"
 "/alternatename:??0cRZMessage2Standard_00418730@@QAE@XZ=??0cRZMessage2Standard@@QAE@XZ"
 "/alternatename:??0cRZMessage2Standard_0042DF50@@QAE@XZ=??0cRZMessage2Standard@@QAE@XZ"
 "/alternatename:??0cRZMessage2Standard_0042EFA0@@QAE@XZ=??0cRZMessage2Standard@@QAE@XZ"
@@ -1027,5 +1030,3 @@
 "/alternatename:??1?$_List_base@V?$cRZAutoRefCount@VcISC4RegionalCity_006D42B0@@@@V?$ServiceAllocator_006D42B0@V?$cRZAutoRefCount@VcISC4RegionalCity_006D42B0@@@@$E?DAT_00b207e0@@3PAVcIGZAllocatorService_006D42B0@@A@@@_STL@@QAE@XZ=??1ilistRC@@QAE@XZ"
 "/alternatename:??1?$_List_base@V?$cRefA@VcIGZUnknown@@@@V?$allocator@V?$cRefA@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ=??1?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ"
 "/alternatename:??1?$_List_base@V?$cRefA@VcISndChild@@@@V?$allocator@V?$cRefA@VcISndChild@@@@@_STL@@@_STL@@QAE@XZ=??1?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ"
-"/alternatename:??1?$_List_base@V?$cRefB@VcIGZUnknown@@@@V?$allocator@V?$cRefB@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ=??1?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ"
-"/alternatename:??1?$_List_base@V?$cRefB@VcISndHandler@@@@V?$allocator@V?$cRefB@VcISndHandler@@@@@_STL@@@_STL@@QAE@XZ=??1?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ"

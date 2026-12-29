@@ -1,33 +1,6 @@
+#include "cIGZWin.h"
 typedef unsigned int uint32_t;
 typedef int int32_t;
-
-// cIGZWin (window interface): slots by byte offset
-class cIGZWin
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();                                 // 0x04
-	virtual uint32_t Release();                                // 0x08
-	virtual void vfn_0x0c_0077A480(); virtual void vfn_0x10_0077A480(); virtual void vfn_0x14_0077A480(); virtual void vfn_0x18_0077A480();
-	virtual void vfn_0x1c_0077A480(); virtual void vfn_0x20_0077A480(); virtual void vfn_0x24_0077A480(); virtual void vfn_0x28_0077A480();
-	virtual cIGZWin* GetParentWin();                           // 0x2c
-	virtual void vfn_0x30_0077A480(); virtual void vfn_0x34_0077A480(); virtual void vfn_0x38_0077A480(); virtual void vfn_0x3c_0077A480();
-	virtual void vfn_0x40_0077A480(); virtual void vfn_0x44_0077A480(); virtual void vfn_0x48_0077A480(); virtual void vfn_0x4c_0077A480();
-	virtual void vfn_0x50_0077A480(); virtual void vfn_0x54_0077A480(); virtual void vfn_0x58_0077A480(); virtual void vfn_0x5c_0077A480();
-	virtual void vfn_0x60_0077A480(); virtual void vfn_0x64_0077A480(); virtual void vfn_0x68_0077A480(); virtual void vfn_0x6c_0077A480();
-	virtual void vfn_0x70_0077A480(); virtual void vfn_0x74_0077A480(); virtual void vfn_0x78_0077A480(); virtual void vfn_0x7c_0077A480();
-	virtual void vfn_0x80_0077A480(); virtual void vfn_0x84_0077A480(); virtual void vfn_0x88_0077A480(); virtual void vfn_0x8c_0077A480();
-	virtual void vfn_0x90_0077A480(); virtual void vfn_0x94_0077A480(); virtual void vfn_0x98_0077A480(); virtual void vfn_0x9c_0077A480();
-	virtual void vfn_0xa0_0077A480();
-	virtual int GetW();                                        // 0xa4
-	virtual int GetH();                                        // 0xa8
-	virtual void vfn_0xac_0077A480(); virtual void vfn_0xb0_0077A480(); virtual void vfn_0xb4_0077A480(); virtual void vfn_0xb8_0077A480();
-	virtual void vfn_0xbc_0077A480(); virtual void vfn_0xc0_0077A480(); virtual void vfn_0xc4_0077A480(); virtual void vfn_0xc8_0077A480();
-	virtual void vfn_0xcc_0077A480(); virtual void vfn_0xd0_0077A480();
-	virtual void SetSize(uint32_t w, uint32_t h);              // 0xd4
-	virtual void vfn_0xd8_0077A480(); virtual void vfn_0xdc_0077A480();
-	virtual void GZWinMoveTo(int x, int y);                         // 0xe0
-};
 
 // object fetched from the framework COM by class id 0x4386d516 / iid 0x5386d516
 class cIGZWinBudgetView_0077A480

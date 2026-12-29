@@ -1,6 +1,6 @@
 #pragma once
 
-// Basic GZCOM types. Interface layouts follow the public gzcom-dll headers.
+// Basic GZCOM types. Interface layouts follow the public headers of gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll).
 
 typedef unsigned int uint32_t;
 typedef int int32_t;
