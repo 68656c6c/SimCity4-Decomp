@@ -11,6 +11,7 @@ These are questions to a reader. Arguments of one size (int for a pointer, bool 
 no table are not told apart; what could not be compared is counted."""
 import collections
 import csv
+import functools
 import os
 import re
 import sys
@@ -44,6 +45,7 @@ def split_args(s):
     return [x.strip() for x in out + [cur] if x.strip() and x.strip() != 'void']
 
 
+@functools.lru_cache(maxsize=100000)
 def kind(arg):
     """an argument without const, parameter name and default value: 'cRZRect *', 'unsigned'"""
     arg = arg.split('=')[0]
@@ -67,6 +69,12 @@ def signature(v):
 
 def virtuals(src, name):
     """[V, or None for one that a macro writes] as declared in the body of class `name`"""
+    if name not in src.__dict__.setdefault('virtuals', {}):
+        src.virtuals[name] = _virtuals(src, name)
+    return src.virtuals[name]
+
+
+def _virtuals(src, name):
     _, _, a, e = src.types[name]
     b = src.mask.find('{', a)
     end, i, out = cxx.close(src.mask, b) - 1, b + 1, []
@@ -119,7 +127,7 @@ class View:
     """a file with everything it includes; read(path) -> text or None"""
 
     def __init__(self, path, read, cache):
-        self.path, self.files, todo = path, [], [path]
+        self.path, self.files, self.sizes, todo = path, [], {}, [path]
         while todo:
             p = todo.pop(0)
             if p not in cache:
@@ -138,49 +146,56 @@ class View:
         """([(source, class)] of the bases, False when one is not known)"""
         out, whole = [], True
         for b in split_args(src.types[name][0]):
+            if re.search(r'\bstd\s*::\s*(?!\w*stream|\w*error|\w*exception|locale)', b):
+                continue                                       # a container or a string has no virtual functions
             w = [x for x in re.findall(r'\w+', re.sub(r'<.*', '', b)) if x not in ('public', 'private', 'protected', 'virtual')]
             f = self.find(w[-1]) if w and '<' not in b else None
             out += [f] * bool(f)
             whole &= bool(f)
         return out, whole
 
-    def layout(self, src, name, seen=()):
-        """([V or None by slot], {slots declared here}, [(V, V of the base) that only look like an override], whole?)"""
+    def tables(self, src, name, seen=()):
+        """([[V or None by slot] for each vtable], [(V, [(table, slot)]) of what is declared here], [(V, V of the base) that only look like an override], whole?)"""
         bases, whole = self.primary(src, name)
-        table, hides, others = [], [], []
+        out = []
         for s, b in bases:
-            if (id(s), b) in seen:
-                continue
-            t, _, _, w = self.layout(s, b, tuple(seen) + ((id(s), b),))
-            whole &= w
-            if table:
-                others += t
-            else:
-                table = list(t)
-        own, groups = set(), collections.OrderedDict()
-        up = [v for v in table + others if v]
+            if (id(s), b) not in seen:
+                t, _, _, w = self.tables(s, b, tuple(seen) + ((id(s), b),))
+                whole &= w
+                out += [list(q) for q in t]
+        own, groups, hides, up = [], collections.OrderedDict(), [], [v for t in out for v in t if v]
         for k, v in enumerate(virtuals(src, name)):
+            hit = [(i, j) for i, t in enumerate(out) for j, u in enumerate(t) if v and u and (signature(u) == signature(v) or u.name[0] == v.name[0] == '~')]
             if v is None:
                 groups[k] = [None]
-                continue
-            hit = [i for i, u in enumerate(table) if u and (signature(u) == signature(v) or u.name[0] == v.name[0] == '~')]
-            if hit:
-                table[hit[0]] = v
-                own.add(hit[0])
-            elif any(signature(u) == signature(v) for u in others if u):
-                continue
+            elif hit:
+                for i, j in hit:
+                    out[i][j] = v
+                own.append((v, hit))
             else:
                 hides += [(v, u) for u in up if cxx.bare(u.name) == cxx.bare(v.name)][:1]
                 groups.setdefault(v.name, []).append(v)
+        if groups and not out:
+            out.append([])
         for g in groups.values():
             for v in reversed(g):
-                own.add(len(table))
-                table.append(v)
-        return table, own, hides, whole
+                own.append((v, [(0, len(out[0]))]))
+                out[0].append(v)
+        return out, own, hides, whole
+
+    def layout(self, src, name):
+        """the same for the first vtable: ([V or None by slot], {slots declared here}, hides, whole?)"""
+        out, own, hides, whole = self.tables(src, name)
+        return out[0] if out else [], {j for _, at in own for i, j in at if i == 0}, hides, whole
 
     def by_value(self, t):
         """(bytes, returned through a hidden pointer?) of a type by value, None when not known"""
         t = kind(t)
+        if t not in self.sizes:
+            self.sizes[t] = self._by_value(t)
+        return self.sizes[t]
+
+    def _by_value(self, t):
         if t[-1:] in ('*', '&', ')'):
             return 4, False
         w = t.split()
@@ -396,17 +411,61 @@ def judge(view, src, name, prog):
     return out, len(own), done, why
 
 
+def changes(a, b):
+    """The classes of a file before (a) and after (b), without any table: ([(function or class, what)], classes that could not be compared).
+    A function counts as the same by its signature, then by its arguments and the order of declaration, so a new name does not hide a new slot."""
+    from structwork import lost
+    x, out, blind = a.files[0], [], []
+    pair = {n: (b.files[0], m) for n, m in lost.pairs(x, b.files[0]).items()}
+    for n in x.types:
+        if n not in pair:                                      # a private copy that went for the shared type
+            f = next(((s, m) for s in b.files[1:] for m in s.types if cxx.bare(m) == cxx.bare(n)), None)
+            pair.update({n: f} if f else {})
+    where = lambda at: ' and '.join('%d%s' % (j, ' of vtable %d' % (i + 1) if i else '') for i, j in at)
+    for n, (s, m) in pair.items():
+        ta, pa, _, wa = a.tables(x, n)
+        tb, pb, _, wb = b.tables(s, m)
+        if not pa:
+            continue
+        short, shared = cxx.bare(m), s is not b.files[0]
+        if not wa or not wb:
+            blind.append(short)
+            continue
+        left, right, same = [q for q in pa if q[0]], [q for q in pb if q[0]], []
+        keys = [lambda v: signature(v)] + ([lambda v: v.name if not shared else ''] if shared else [lambda v: signature(v)[1:], lambda v: 0])
+        for key in keys:
+            for q in list(left):
+                r = [w for w in right if key(w[0]) == key(q[0])]
+                if r and (not shared or len(r) == 1):
+                    same.append((q, r[0]))
+                    left.remove(q)
+                    right.remove(r[0])
+        moved = [(q, r) for q, r in same if q[1] != r[1]]
+        text = ['%s(%s) in slot %s, before %s' % (r[0].name, ', '.join(map(kind, r[0].args)), where(r[1]), where(q[1]) + (' as ' + q[0].name if q[0].name != r[0].name else ''))
+                for q, r in sorted(moved, key=lambda z: z[0][1])]
+        if text:
+            out.append((short, '%s: %s%s' % (short, '; '.join(text[:6]), ' ... %d functions in all' % len(text) if len(text) > 6 else '')))
+        size = lambda t: [len(q) for q in t]
+        if len(tb) < len(ta) or any(j < i for i, j in zip(size(ta), size(tb))):
+            out.append((short, '%s: %s slots, before %s' % (short, ' + '.join(map(str, size(tb))) or 'no', ' + '.join(map(str, size(ta))))))
+    return out, blind
+
+
 def scan(old, new, read_old, read_new, prog):
     """old, new: {path: bytes or None} of the changed files; prog() -> Program. What is wrong now and was not before, in classes that the patch changes:
-    dict(found=[(path, line, kind, what)], before=how many stood there already, slots, compared, open=[why the rest was not])"""
-    d = dict(found=[], before=0, slots=0, compared=0, open=[])
+    dict(found=[(path, line, kind, what)], before=how many stood there already, slots, compared, open=[why the rest was not],
+    layout=[(path, class, what changed its slot)], blind=[classes whose layout before and after could not be compared])"""
+    d = dict(found=[], before=0, slots=0, compared=0, open=[], layout=[], blind=[])
     ca, cb = {}, {}
     heads = {p for p in new if p.startswith('reconstruction/include/')}
     for p in sorted(new):
-        if new[p] is None or not re.search(rb'\bvirtual\b', new[p]):
+        if new[p] is None or not re.search(rb'\bvirtual\b', new[p] + (old.get(p) or b'')):
             continue
         b = View(p, read_new, cb)
         a = View(p, read_old, ca) if old.get(p) is not None else None
+        rows, blind = changes(a, b) if a else ([], [])
+        d['layout'] += [(p,) + r for r in rows]
+        d['blind'] += [(p, n) for n in blind]
         for name, (bases, body, at, _) in b.files[0].types.items():
             if 'virtual' not in body and not any(m in b.files[0].macros for m in re.findall(r'\w+', body)):
                 continue
@@ -426,9 +485,18 @@ def scan(old, new, read_old, read_new, prog):
 
 
 def show(d, limit=40):
+    out = []
+    if d['layout'] or d['blind']:
+        out.append('LOOK, virtual functions that are not in the slot they had: %d classes%s' % (
+            len({r[:2] for r in d['layout']}), '; %d classes could not be compared, a base is not known' % len(d['blind']) if d['blind'] else ''))
+        by = collections.defaultdict(list)
+        for p, _, w in d['layout']:
+            by[w].append(p.rsplit('/', 1)[-1])
+        rows = ['  %s: %s' % (fs[0] if len(fs) < 2 else '%d files, %s ...' % (len(fs), fs[0]), w) for w, fs in sorted(by.items(), key=lambda x: len(x[1]))]
+        out += rows[:limit] + ['  ... the report lists all'] * (len(rows) > limit)
     if not d['slots']:
-        return []
-    out = ['virtual functions of changed classes: %d slots; arguments compared with the program: %d, not compared: %d%s' % (
+        return out
+    out += ['virtual functions of changed classes: %d slots; arguments compared with the program: %d, not compared: %d%s' % (
         d['slots'], d['compared'], d['slots'] - d['compared'], '; %d findings stood there before' % d['before'] if d['before'] else '')]
     if d['found']:
         out.append('LOOK, declarations that the program contradicts: %d' % len(d['found']))

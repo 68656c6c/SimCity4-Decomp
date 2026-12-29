@@ -66,13 +66,29 @@ def members(body, macros):
     return out, n
 
 
-def inherited(src, bases, seen=()):
-    """names of the members and number of the slots that the bases in this file have"""
+def home(src, name, heads):
+    """the source that defines the type: this one, or a header that it includes, directly or not"""
+    todo, seen = [src], set()
+    while todo:
+        s = todo.pop(0)
+        if name in s.types:
+            return s
+        for i in s.includes:
+            i = i.replace('\\', '/')
+            if i in heads and i not in seen:
+                seen.add(i)
+                todo.append(heads[i])
+    return None
+
+
+def inherited(src, bases, seen=(), heads={}):
+    """names of the members and number of the slots that the bases have, in this file or in the headers {name in #include: Source}"""
     names, n = set(), 0
     for b in re.findall(r'\w+', bases):
-        if b in src.types and b not in seen:
-            m, k = members(src.types[b][1], src.macros)
-            more, deep = inherited(src, src.types[b][0], tuple(seen) + (b,))
+        s = home(src, b, heads) if b not in seen and b not in ('public', 'private', 'protected', 'virtual', 'std') else None
+        if s:
+            m, k = members(s.types[b][1], s.macros)
+            more, deep = inherited(s, s.types[b][0], tuple(seen) + (b,), heads)
             names |= {x for x, _ in m} | more
             n += k + deep
     return names, n
@@ -118,8 +134,21 @@ def pairs(a, b):
     return out
 
 
-def types(a, b, may=()):
-    """[(refused?, what)] about types that stay"""
+def allowed(src, bases, may, heads, seen=()):
+    """(the bases whose loss the shard allows, number of slots that the other bases declare)"""
+    names, n = set(), 0
+    for b in re.findall(r'\w+', bases):
+        s = home(src, b, heads) if b not in seen else None
+        if s:
+            more, deep = allowed(s, s.types[b][0], may, heads, tuple(seen) + (b,))
+            mine = cxx.bare(b) in may
+            names |= more | ({cxx.bare(b)} if mine else set())
+            n += deep + (0 if mine else members(s.types[b][1], s.macros)[1])
+    return names, n
+
+
+def types(a, b, may=(), old={}, new={}):
+    """[(refused?, what)] about types that stay; old, new: {name in #include: Source} of the headers before and after"""
     out, may = [], {z for y in may for z in (y, cxx.bare(y))}       # with the address in the name or without
     for x, y in pairs(a, b).items():
         (bases, body, _, _), (now, text, _, _) = a.types[x], b.types[y]
@@ -128,13 +157,17 @@ def types(a, b, may=()):
         name = x if x == y else '%s, now %s' % (x, y)
         m, n = members(body, a.macros)
         k, l = members(text, b.macros)
-        up, more = inherited(b, now)
-        was, before = inherited(a, bases)
+        up, more = inherited(b, now, (), new)
+        was, before = inherited(a, bases, (), old)
         strict = cxx.bare(x) == cxx.bare(y) and cxx.bare(x) not in may and '*' not in may
         gone = missing(m, k, up)
         if gone:
             out.append((strict, 'type %s: member%s gone: %s' % (name, 's' * (len(gone) > 1), ', '.join(gone[:12]) + (' ... %d in all' % len(gone) if len(gone) > 12 else ''))))
-        if l + more < n + before and (l < n or cxx.bare_text(bases) == cxx.bare_text(now)):
+        less = l + more < n + before and (l < n or cxx.bare_text(bases) == cxx.bare_text(now))
+        if less and may:                                       # what a base may lose, its derived classes may lose with it
+            (p, i), (q, j) = allowed(b, now, may, new), allowed(a, bases, may, old)
+            less = p != q or l + i < n + j
+        if less:
             out.append((strict, 'type %s: %d virtual functions, before %d' % (name, l + more, n + before)))
         v, w = [[z for z, t in q if 'virtual' in t] for q in (m, k)]
         if sorted(v) == sorted(w) and v != w:
@@ -224,12 +257,22 @@ def project(files, jobs=2):
 
 # --- a patch
 
-_heads = {}
+_heads, _before = {}, {}
 
 
-def _start(heads):
-    global _heads
-    _heads = {n: cxx.Source(t) for n, t in heads.items()}
+def _start(heads, before=None):
+    global _heads, _before
+    from structwork import vslots
+    _heads = {n: cxx.Source(vslots.one_branch(t)) for n, t in heads.items()}
+    _before = _heads if before is None else {n: _heads[n] if heads.get(n) == t else cxx.Source(vslots.one_branch(t)) for n, t in before.items()}
+
+
+def grouped(rows):
+    """lines for [(path, what)], each different message once, with the number of its files"""
+    by = collections.OrderedDict()
+    for p, w in rows:
+        by.setdefault(w, []).append(p)
+    return ['%s: %s' % (fs[0], w) if len(fs) == 1 else '%d files, %s ...: %s' % (len(fs), fs[0], w) for w, fs in by.items()]
 
 
 def _one(job):
@@ -238,21 +281,21 @@ def _one(job):
     kinds, pragmas, gone, moved = [], [], [], []
     if stays:
         x, y = cxx.Source(a), cxx.Source(b)
-        kinds = types(x, y, may)
+        kinds = types(x, y, may, _before, _heads)
         for h in set(y.includes) - set(x.includes):
             s = _heads.get(h)
             for n, (_, body, _, _) in x.types.items() if s else ():
                 t = s.types.get(cxx.bare(n))
                 if t and not any(cxx.bare(n) == cxx.bare(k) for k in y.types):        # which of its members does the shared type not have?
-                    moved.append((cxx.bare(n), h, set(missing(members(body, x.macros)[0], members(t[1], s.macros)[0], inherited(s, t[0])[0]))))
+                    moved.append((cxx.bare(n), h, set(missing(members(body, x.macros)[0], members(t[1], s.macros)[0], inherited(s, t[0], (), _heads)[0]))))
         x, y = [collections.Counter(' '.join(q.split()) for q in PRAGMA.findall(cxx.clean(t)[0])) for t in (a, b)]
         pragmas = ['%s%s' % (q, ' (%d times)' % n if n > 1 else '') for q, n in (x - y).items() if 'code_seg' not in q]
     return kinds, pragmas, gone_comments(a, b), moved
 
 
-def scan(old, new, may=(), everything=None, heads={}, jobs=2):
+def scan(old, new, may=(), everything=None, heads={}, jobs=2, before=None):
     """old, new: {path: bytes or None}. everything() -> (comments, addresses) of the project after the patch and the addresses in its
-    tables; heads: {name in #include: text} of the project headers. Returns a dict: refused, types (reports about types that stay),
+    tables; heads, before: {name in #include: text} of the project headers after and before. Returns a dict: refused, types (reports about types that stay),
     pragmas, shared (private types that went for one in a header), comments (of things that stay), project (comments that are nowhere
     any more), reworded."""
     d = dict(refused=[], types=[], pragmas=[], comments=[], project=[], reworded=0)
@@ -261,10 +304,10 @@ def scan(old, new, may=(), everything=None, heads={}, jobs=2):
     todo = [p for p in sorted(old) if old[p] is not None and old[p] != new.get(p)]
     work = [(text(old[p]), text(new.get(p)), new.get(p) is not None, may) for p in todo]
     if len(work) > 300 and jobs > 1:
-        with ProcessPoolExecutor(jobs, initializer=_start, initargs=(heads,)) as ex:
+        with ProcessPoolExecutor(jobs, initializer=_start, initargs=(heads, before)) as ex:
             rows = list(ex.map(_one, work, chunksize=20))
     else:
-        _start(heads)
+        _start(heads, before)
         rows = list(map(_one, work))
     for p, (kinds, pragmas, gone, kin) in zip(todo, rows):
         for bad, w in kinds:

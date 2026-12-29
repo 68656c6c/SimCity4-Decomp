@@ -135,12 +135,17 @@ def taken(ref, head, paths, shard, jobs=2):
             k |= lost.words(((trees.old_texts(head, [f])[f] if head else trees.new_text(f)) or b'').decode('latin-1'))[1]
         return c, a, k
 
-    heads = {}
-    for n in {q for t in new.values() if t for q in cxx.INCLUDE.findall(t.decode('latin-1'))}:
-        t = new[INC + n] if INC + n in new else trees.new_text(INC + n)
-        if t:
-            heads[n] = t.decode('latin-1')
-    d = lost.scan(old, new, set(shard.get('may_lose', ())), everything, heads, jobs)
+    def headers(texts, get):
+        """{name in #include: text} of all project headers that these sources include, directly or not"""
+        out, todo = {}, [t for t in texts.values() if t]
+        while todo:
+            want = {q.replace('\\', '/') for t in todo for q in cxx.INCLUDE.findall(t.decode('latin-1'))} - set(out)
+            got = get(sorted(INC + n for n in want))
+            out.update({n: got[INC + n] for n in want})
+            todo = [got[INC + n] for n in want if got[INC + n]]
+        return {n: t.decode('latin-1') for n, t in out.items() if t}
+    heads = headers(new, lambda ps: trees.old_texts(head, ps) if head else {p: trees.new_text(p) for p in ps})
+    d = lost.scan(old, new, set(shard.get('may_lose', ())), everything, heads, jobs, headers(old, lambda ps: trees.old_texts(ref, ps)))
     d['names'] = original.compare(original.rows(old, new))
     seen = {}
 

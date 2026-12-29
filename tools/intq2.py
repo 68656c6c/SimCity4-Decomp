@@ -1149,6 +1149,12 @@ FULLCHECK_END = os.environ.get('INTQ_FULLCHECK', '1') != '0'
 PLACED = os.path.join(D, 'buildroot', 'SC4000Projects', 'Ep1', 'out', 'ReleaseSRT', 'obj', 'src')
 
 
+def build_errors(out, limit=5):
+    """what stopped a build, from its output: a row of a placement map that fits no object, a compiler or linker error"""
+    rows = re.findall(r'(?m)^.*(?:\bobjplace: |\b(?:fatal )?error [A-Z]+\d+|\bBUILD FAILED\b|^Traceback).*$', out)
+    return [x.strip()[:300] for x in dict.fromkeys(rows)][:limit]
+
+
 def full_check(why):
     snap_barrier()
     for p in glob.glob(os.path.join(PLACED, '*.obj')):
@@ -1175,9 +1181,10 @@ def full_check(why):
         return ok
     if not ok:
         open(os.path.join(D, 'work', 'intq_fullcheck.log'), 'w').write(out)
-        log('FULLCHECK FAILED: the incremental build said IDENTICAL but a full placement does not. '
-            'Incremental placement kept a stale object (tools/sync.py, tools/placecache.py); stopping. '
-            'Output: work/intq_fullcheck.log')
+        errs = build_errors(out)
+        log('FULLCHECK FAILED: %s; stopping. Output: work/intq_fullcheck.log' % (
+            'the build stopped: ' + ' | '.join(errs) if errs else 'the program differs. If the incremental build just before said IDENTICAL, '
+            'incremental placement kept a stale object (tools/sync.py, tools/placecache.py)'))
         state['stopped'] = True
         state['fullcheck_failed'] = True
     if ok:                                                     # do not leave the error of an earlier run there

@@ -115,7 +115,7 @@ About one reader finding in six quotes the same code as a script issue, so the t
 `check` compares code, relocations, what they point to, constants, vtables, exception tables and static data. **EQUAL** means that the linker gets
 the same thing (other `/DEFAULTLIB` directives are only noted: the link ignores them). A new name for an address is accepted if nothing contradicts it, and listed: the bytes cannot tell whether it is right.
 **UNDECIDED** says what could not be compared, for example an inline copy that the build does not use. After somebody has looked,
-`register --accept FILE` takes it. A new name of a called function in such a copy is no difference when both names stand for one address. `check` does not prove that the program links: a virtual function renamed in one file while its base class is
+`register --accept FILE` takes it, if functions of the file were compared; a file of templates counts by the copies that the build places. A new name of a called function in such a copy is no difference when both names stand for one address. `check` does not prove that the program links: a virtual function renamed in one file while its base class is
 in another gives equal objects and fails in the linker. It warns when a replaced name is used by files outside the set; the full build decides. A function whose code has to change goes the normal way (`tools/intq2.py`).
 
 **What the patch takes away** shows in no byte, so `gate` and `verify` list it for the reader: bases, pragmas and comments gone from what stays,
@@ -146,6 +146,15 @@ folder), and `check --quick 1 FILES` only the named ones. That is a sample: it n
 `verify` and `register` always compare all of them.
 
 For files that are committed already, name the commit before them: `check --base COMMIT FILES`.
+
+`gate` and `verify` also compare every class with virtual functions before and after, without needing a table: a function that stands in another slot
+than before (**LOOK**) is reported with both slots, also when it has a new name, and so is a class that has fewer slots. This finds what the bytes cannot
+show in an interface that a file only calls or only derives from. A class with an unknown base is counted, not compared. Correcting a wrong private copy
+moves slots too, so the report is a question, not a refusal.
+
+`register` also removes what no object needs any more: rows of `place/src/*.map` for copies that the new object lacks, and names without an address in
+`symbols_placeholder.txt`. It does the second only when the last build has an object of every source and was made
+from the sources of this checkout; otherwise it says which files differ.
 
 `tests/struct_objects.py` puts deliberate errors into real sources and checks that `check` sees them.
 

@@ -114,6 +114,7 @@ class Compare:
         self.ab, self.ba, self.todo = {}, {}, []
         self.functions, self.told = 0, set()
         self.names, self.stem = names, stem
+        self.now = {s.name for s in self.b.o.symbols.values()}
         self.run()
 
     @property
@@ -183,10 +184,18 @@ class Compare:
 
     def same_callee(self, x, y):
         """in code that is not linked: does symbol y of the new object stand for what x stood for?"""
-        if bare(x.name) == bare(y.name) or y.name in self.ren.get(x.name, ()):
+        if x.name == y.name or bare(x.name) == bare(y.name) and x.name not in self.now or y.name in self.ren.get(x.name, ()):
             return True
         p, q = self.a.address(x), self.b.address(y) or self.bind.get(y.name)
         return bool(p) and p == q
+
+    def slots(self, s, t):
+        """what stands where in two vtables"""
+        x, y = [{r[0] // 4: o.o.symbols[r[1]] for r in z.relocs} for z, o in ((s, self.a), (t, self.b))]
+        far = sorted(i for i in set(x) | set(y) if i not in x or i not in y or not self.same_callee(x[i], y[i]))
+        out = ['slot %d %s, before %s' % (i, y[i].name[:80] if i in y else 'nothing', x[i].name[:80] if i in x else 'nothing') for i in far[:12]]
+        size = ['%d slots, before %d' % (len(y), len(x))] * (len(x) != len(y))
+        return '; '.join(size + out) + (' ... %d slots in all' % len(far) if len(far) > 12 else '')
 
     def target(self, x, y, where):
         s, t = self.a.section(x), self.b.section(y)
@@ -226,6 +235,17 @@ class Compare:
         else:
             self.unsure.append('%s: %s%s, before %s%s, no address known' % (
                 where, y.name[:60], ' (defined here)' if t else '', x.name[:60], ' (defined there)' if s else ''))
+
+    def whole(self, side):
+        """everything of an object except debug information, in no order and without the numbers of the compiler's labels"""
+        o = side.o
+
+        def to(q):
+            s = side.section(q)
+            return (s.label(), q.value) if s else (q.name, q.value)
+        names = lambda s: sorted((q.name, q.value, q.cls) for q in s.symbols)
+        return (sorted((s.name, s.label(), s.chars, s.size, s.data, s.comdat_sel or 0, names(s), [(r[0], r[2]) + to(o.symbols[r[1]]) for r in s.relocs])
+                       for s in o.sections if not s.is_meta), sorted((q.name, q.value, q.cls) for q in o.symbols.values() if q.secnum <= 0 and q.name[:1] != '@' and q.cls != 103))
 
     def drain(self):
         while True:
@@ -290,6 +310,7 @@ class Compare:
                 if len(free) != 1 and s.label() != s.name:
                     self.diff.append('LOST placed %s' % s.label()[:90])
                 elif free:
+                    self.functions += s.is_code                # (a file of templates or inline functions has only such)
                     self.pair(s, free[0], s.label()[:60])
                     self.drain()
         have, names = {int(TEXT.match(n).group(1), 16) for n in A if TEXT.match(n)}, set()
@@ -301,7 +322,10 @@ class Compare:
             if va not in have and n not in names:
                 self.unsure.append('%08X %s is in decompiled.txt but was not found in the old object' % (va, n[:60]))
         if not self.functions and not self.names.rows.get(path):
-            self.unsure.append('no function to compare')
+            if self.whole(self.a) == self.whole(self.b):
+                self.note.append('no function of it is linked; the whole object is the same')
+            else:
+                self.unsure.append('no function to compare')
         x, y = [sorted(w for s in o.sections if s.name == '.drectve' for w in s.data.decode('latin-1').split()) for o in (a, b)]
         lib = set(x) ^ set(y)
         x, y = [[w for w in z if not re.match(r'(?i)[-/]defaultlib:', w)] for z in (x, y)]
@@ -312,17 +336,26 @@ class Compare:
         # what is left is not linked, or the build drops it for the original's copy: a change there shows in no byte
         def text(s):
             return s.size, s.data, [(r[0], r[2]) for r in s.relocs]
-        left = {bare(s.label()): s for s in a.sections if s.is_comdat and not s.is_meta and s.size and s.comdat_sel == 2 and s.index not in self.ab}
-        for t in b.sections:
-            if t.is_comdat and not t.is_meta and t.size and t.comdat_sel == 2 and t.index not in self.ba:
-                s = left.pop(bare(t.label()), None)
-                if s is None:
-                    self.extra.append(t.label())
-                elif text(s) != text(t) or not all(self.same_callee(a.symbols[r[1]], b.symbols[q[1]]) for r, q in zip(s.relocs, t.relocs)):
-                    if t.label().startswith('??_7'):
-                        self.unsure.append('vtable %s has other slots than before; nothing linked uses this copy' % t.label()[4:60])
-                    else:
-                        self.unsure.append('the code of %s changed; the build does not use this copy, so nothing proves it' % t.label()[:70])
+        rest = lambda o, done: [s for s in o.sections if s.is_comdat and not s.is_meta and s.size and s.comdat_sel == 2 and s.index not in done]
+        left, some = rest(a, self.ab), rest(b, self.ba)
+        now, was = {t.label() for t in some}, {s.label(): s for s in left}
+        free = collections.defaultdict(list)                 # by the name without address: instances of one template can share it
+        for s in left:
+            if s.label() not in now:
+                free[bare(s.label())].append(s)
+        same = lambda s, t: text(s) == text(t) and all(self.same_callee(a.symbols[r[1]], b.symbols[q[1]]) for r, q in zip(s.relocs, t.relocs))
+        for t in some:
+            s, l = was.get(t.label()), free[bare(t.label())]
+            if s is None and l:
+                s = next((x for x in l if same(x, t)), l[0])
+                l.remove(s)
+            if s is None:
+                self.extra.append(t.label())
+            elif text(s) != text(t) or not all(self.same_callee(a.symbols[r[1]], b.symbols[q[1]]) for r, q in zip(s.relocs, t.relocs)):
+                if t.label().startswith('??_7'):
+                    self.unsure.append('vtable %s has other slots than before; nothing linked uses this copy: %s' % (t.label()[4:60], self.slots(s, t)))
+                else:
+                    self.unsure.append('the code of %s changed; the build does not use this copy, so nothing proves it' % t.label()[:70])
         had = {s.name for s in a.symbols.values() if s.external}
         self.had = sorted(n for n in self.bind if n in had)     # names that are new for an address, but not new in this file
         self.undefined = sorted({s.name for s in b.symbols.values() if s.external and s.secnum == 0 and not s.value})
@@ -335,6 +368,8 @@ class Compare:
                     self.unbound[n] = self.bind[n]
                 else:
                     self.unsure.append('asks the linker for %s, which no name file knows and nothing linked uses' % n[:90])
+        self.static = sorted({q.name for t in b.sections for q in t.symbols if not q.external})
+        self.weak = sorted({q.name for q in b.symbols.values() if q.weak_default is not None})
         self.defined = sorted({s.name for t in b.sections for s in t.symbols if s.external})
         self.was_defined = sorted({s.name for t in a.sections for s in t.symbols if s.external})
 
@@ -352,7 +387,7 @@ def job(args):
         c = Compare(a, b, _names, os.path.splitext(os.path.basename(path))[0], game)
     except Exception as e:                                   # never let a reading error pass as equal
         return dict(path=path, verdict='UNDECIDED', diff=[], unsure=['cannot read the objects: %r' % e], extra=[], ren={},
-                    bind={}, kind={}, functions=0, unbound={}, undefined=[], defined=[], was_defined=[])
+                    bind={}, kind={}, static=[], weak=[], functions=0, unbound={}, undefined=[], defined=[], was_defined=[])
     return dict(path=path, verdict=c.verdict, diff=c.diff, unsure=c.unsure, note=c.note, extra=c.extra, functions=c.functions,
-                ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, undefined=c.undefined, defined=c.defined, had=c.had, unbound=c.unbound,
+                ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, static=c.static, weak=c.weak, undefined=c.undefined, defined=c.defined, had=c.had, unbound=c.unbound,
                 was_defined=c.was_defined)

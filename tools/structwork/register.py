@@ -2,6 +2,9 @@
 changed are linker names. Those are replaced in decompiled.txt, symbols*.txt and the placement maps, then everything is
 placed again and built once. What does not fit is refused: it needs the normal way (tools/intq2.py, `new.cpp:!Old.cpp`)."""
 import collections
+import glob
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -26,10 +29,52 @@ def _init(w):
 
 def _uses(name):
     try:
-        o = coff.Obj(os.path.join(RAW, name))
+        o = coff.Obj(name if os.path.isabs(name) else os.path.join(RAW, name))
     except Exception:
         return name, None
     return name, [s.name for s in o.symbols.values() if s.cls != 3 and s.name in _want]      # a static name is no one else's
+
+
+def complete(names):
+    """does the last build have an object of every registered source?"""
+    have = {os.path.splitext(f)[0].lower() for f in os.listdir(RAW) if f.lower().endswith('.obj')} if os.path.isdir(RAW) else set()
+    return bool(have) and {os.path.splitext(p.rsplit('/', 1)[-1])[0].lower() for p in names.rows} <= have
+
+
+def outdated(built, cache, changed, root):
+    """sources and headers that are not as in the last build: what their objects ask for is then not known. built, cache: the two tables of
+    tools/sync.py, {path: sha1} and {path: [size, mtime, sha1]}; changed: paths the edit itself touches"""
+    out = []
+    for rel, was in built.items():
+        if rel.startswith(('src/', 'include/')) and rel not in changed:
+            p = os.path.join(root, *rel.split('/'))
+            if not os.path.isfile(p):
+                out.append(rel)
+                continue
+            st, c = os.stat(p), cache.get(rel)
+            if c and c[0] == st.st_size and c[1] == st.st_mtime_ns:
+                now = c[2]
+            else:
+                with open(p, 'rb') as f:
+                    now = hashlib.sha1(f.read()).hexdigest()
+            if now != was:
+                out.append(rel)
+    return sorted(out)
+
+
+def last_build(ref):
+    """outdated() for this checkout; None when no build is recorded"""
+    got = []
+    for f in ('root_manifest.json', 'root_statcache.json'):
+        try:
+            with open(os.path.join(layout.WORK, f)) as h:
+                got.append(json.load(h))
+        except (OSError, ValueError):
+            got.append({})
+    if not got[0]:
+        return None
+    mine = trees.git('diff', '--name-only', '--no-renames', ref, '--', 'reconstruction').decode().split('\n')
+    return outdated(got[0], got[1], {p[len('reconstruction/'):] for p in mine}, EP)
 
 
 def outside(old, stems, jobs=2):
@@ -37,6 +82,8 @@ def outside(old, stems, jobs=2):
     used, bad = collections.defaultdict(set), []
     if old and os.path.isdir(RAW):
         fs = sorted(f for f in os.listdir(RAW) if f.lower().endswith('.obj') and os.path.splitext(f)[0].lower() not in stems)
+        top = os.path.dirname(RAW)                           # libraries and the scaffold ask for names too
+        fs += sorted(p for d in ('libs', 'libsrc', 'text', '.') for p in glob.glob(os.path.join(top, d, '*.obj')) if os.path.basename(p) != 'syms.obj')
         with ProcessPoolExecutor(jobs, initializer=_init, initargs=(set(old),)) as ex:
             for f, u in ex.map(_uses, fs, chunksize=200):
                 if u is None:
@@ -48,6 +95,12 @@ def outside(old, stems, jobs=2):
 
 def stems_of(res):
     return {os.path.splitext(os.path.basename(r['path']))[0].lower() for r in res}
+
+
+def short(used, limit=20):
+    """for a report: how often the replaced names are used elsewhere, with three files each"""
+    top = sorted(used, key=lambda a: (-len(used[a]), a))[:limit]
+    return {'names': len(used), 'files': {a: {'count': len(used[a]), 'first': sorted(used[a])[:3]} for a in top}}
 
 
 def link_notes(res, jobs=2):
@@ -71,7 +124,28 @@ def read(rel):
         return f.read()
 
 
-def plan(res, jobs=2):
+def without_void(text, r):
+    """(a placement map without the rows about what the new object no longer has, how many): objplace stops at them. R: a copy to drop;
+    N: another name for something the object asks for. A row about something placed (S, K, L) stays: its loss is an error."""
+    here, out, n = set(r['defined'] + r['static']), [], 0
+    asked = here | set(r['undefined'] + r['weak'])           # (a row R makes the name undefined, a row N can follow it)
+    placed = {l.split()[1] for l in text.splitlines() if l[:2] == 'S ' and len(l.split()) > 1}      # (an outdated row can get such a name)
+    for l in text.splitlines(True):
+        w = l.split()
+        if len(w) > 1 and (w[0] == 'R' and w[1][0] != '.' and (w[1] not in here or w[1] in placed) or w[0] == 'N' and w[1] not in asked):
+            n += 1
+        else:
+            out.append(l)
+    return ''.join(out), n
+
+
+def orphans(names, res, everywhere):
+    """names of symbols_placeholder.txt (address 0, for discarded code) that no object asks for or defines any more. everywhere: {name: objects}
+    of the last build without the sources of `res`"""
+    return {x for x in names if not everywhere.get(x)} - {x for r in res for x in r['undefined'] + r['defined'] + r['weak']}
+
+
+def plan(res, jobs=2, purge=True):
     """({file below reconstruction/: new text}, [problems], counts)"""
     bad, n = [], collections.Counter()
     names = objeq.Names()
@@ -85,7 +159,8 @@ def plan(res, jobs=2):
             if a in r['was_defined'] and len(b) > 1:
                 bad.append('%s: %s would get two names' % (src, a))
             new[a] |= set(b)
-    used, broken = outside(new, stems_of(res), jobs)         # old names that files outside the batch still use
+    zero = {w[2] for w in map(str.split, read('symbols_placeholder.txt').split('\n')) if len(w) > 2 and w[0] == '00000000'}
+    used, broken = outside(set(new) | zero, stems_of(res), jobs)      # old names that files outside the batch still use
     bad += ['unreadable object %s' % f for f in broken]
     if new:
         for r in res:                                        # or that files of the batch keep
@@ -175,6 +250,12 @@ def plan(res, jobs=2):
     out['symbols.txt'] = '\n'.join(keep + [x + cr for x in sorted(add)] + ([end] if end is not None else []))
     # names only discarded code mentions still need a value
     text = read('symbols_placeholder.txt')
+    if purge and complete(names) and not broken:
+        old = orphans(zero, res, used) - {w for f in glob.glob(os.path.join(EP, 'place', 'srcinc*.rsp')) + [os.path.join(EP, 'place', 'libs', 'includes.txt')]
+                                          for w in re.findall(r'(?i)/include:"?([^\s"]+)', open(f, encoding='latin-1').read() if os.path.exists(f) else '')}
+        if old:
+            text = ''.join(l for l in text.splitlines(True) if len(l.split()) < 3 or l.split()[2] not in old)
+            out['symbols_placeholder.txt'], n['symbols_placeholder.txt, removed'] = text, len(old)
     known = {l.split()[2] for l in text.split('\n') if len(l.split()) > 2} | set(sym) | set(names.at) | set(defs)
     more = sorted({x for r in res for x in r['undefined'] if x in {b for v in r['ren'].values() for b in v} or
                    x not in names.at} - known)
@@ -187,6 +268,8 @@ def plan(res, jobs=2):
         have = os.path.exists(os.path.join(EP, *p.split('/')))
         text = read(p) if have else ''
         t = re.sub(r'(?m)(?<=^[SLRNK] )\S+', lambda m: ren(src, m.group(0)), text)
+        t, void = without_void(t, r)
+        n['rows of maps, removed'] += void
         for x, y in sorted(alias[src].items()):
             if 'N %s ' % x not in t:
                 t += 'N %s %s\n' % (x, y)
@@ -229,7 +312,11 @@ def run(ref, res, jobs=2, build=True, say=print):
     os.write(fd, b'pid %d' % os.getpid())
     os.close(fd)
     try:
-        texts, bad, n = plan(res, jobs)
+        late = last_build(ref)
+        if late:
+            say('note, the last build here was made from other sources (%d files, %s ...): names that only they use can be missed, and the build then '
+                'reports them as unresolved. Build first to be sure. Names without an address are kept' % (len(late), ', '.join(late[:3])))
+        texts, bad, n = plan(res, jobs, late == [])
         say('names: %s' % (dict(n) or 'nothing to change'))
         if bad:
             say('REFUSED, nothing written:\n  ' + '\n  '.join(bad[:40]) + ('\n  ... %d in all' % len(bad) if len(bad) > 40 else ''))
@@ -253,6 +340,9 @@ def run(ref, res, jobs=2, build=True, say=print):
         if not same:
             undo(save)
             say('NOT IDENTICAL: names restored, the edited sources are still there (work/intq_fullcheck.log)')
+            with open(os.path.join(layout.WORK, 'intq_fullcheck.log'), encoding='utf-8', errors='replace') as f:
+                for x in intq2.build_errors(f.read()):
+                    say('  ' + x)
         else:
             say('IDENTICAL, %d sources; the old name files are in %s' % (len(res), save))
         return same

@@ -264,6 +264,22 @@ class Lost(unittest.TestCase):
         self.assertEqual({r['kind'] for r in d['project']} & {'address'}, set())
         self.assertTrue(lost.show(d))
 
+    def test_bases_from_headers(self):
+        base = 'class cBase { %s };\n' % ' '.join('virtual void F%d();' % i for i in range(9))
+        own = 'class cMine : public cBase { virtual void Go(); };\n'
+        new, up = cxx.Source('#include "b.h"\n' + own), {'a.h': cxx.Source(base), 'b.h': cxx.Source('#include "a.h"\n')}
+        self.assertEqual(lost.types(cxx.Source(base + own), cxx.Source('#include "b.h"\n' + own.replace('{', '{ int a;')), (), {}, up), [])
+        more = cxx.Source('#include "b.h"\n' + own.replace('{', '{ int a;'))                   # (a class with the same text is not looked at)
+        self.assertIn('1 virtual functions, before 10', lost.types(cxx.Source(base + own), more)[0][1])
+        small = dict(up, **{'a.h': cxx.Source(base.replace('virtual void F8();', ''))})
+        self.assertIn('9 virtual functions, before 10', lost.types(new, more, (), up, small)[0][1])
+        self.assertEqual(lost.types(new, more, (), up, up), [])
+        self.assertEqual(lost.types(new, more, ('cBase',), up, small), [])                       # allowed for the base: not refused again
+
+    def test_equal_messages_are_one_line(self):
+        rows = [('f%d.cpp' % i, 'type cGZWin: 1 virtual functions, before 303') for i in range(113)] + [('g.cpp', 'other')]
+        self.assertEqual(lost.grouped(rows), ['113 files, f0.cpp ...: type cGZWin: 1 virtual functions, before 303', 'g.cpp: other'])
+
     def test_type_from_a_header(self):
         a, b = 'struct R { int l; bool Meet(int); };\nR *f();\n', '#include "R.h"\nR *f();\n'
         d = lost.scan({P: a.encode()}, {P: b.encode()}, heads={'R.h': 'struct R { int l; };'})
@@ -374,7 +390,7 @@ class Static(unittest.TestCase):
             os.mkdir(os.path.join(d, 'new'))
             c = objeq.Compare(self.compile(d, self.OLD), self.compile(os.path.join(d, 'new'), self.NEW), objeq.Names(d), 'Foo', True)
             self.assertEqual(c.verdict, 'EQUAL')
-            r = dict(path=P, verdict='EQUAL', ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, undefined=c.undefined, was_defined=c.was_defined)
+            r = dict(path=P, verdict='EQUAL', ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, undefined=c.undefined, was_defined=c.was_defined, defined=c.defined, weak=c.weak, static=c.static)
             real, register.EP = register.EP, d
             names, objeq.Names = objeq.Names, lambda real=objeq.Names: real(d)
             try:
@@ -403,6 +419,96 @@ class UnusedCopy(unittest.TestCase):
         self.assertEqual(self.verdict('?Intersect2@@YAXPAH@Z', False), 'EQUAL')       # the name files do
         self.assertEqual(self.verdict('?Intersect@@YAXAAH@Z', False), 'UNDECIDED')    # nobody does
         self.assertEqual(self.verdict('?Other@@YAXXZ', False), 'UNDECIDED')           # another function
+
+
+class Rows(unittest.TestCase):
+    """rows of the name files about what no object has any more"""
+    def test_map(self):
+        r = {'static': ['__ehhandler$?Kept@@YAXXZ'], 'defined': ['?Kept@@YAXXZ'], 'undefined': ['?Asked@@YAXXZ'], 'weak': ['??_EcFoo@@UAEPAXI@Z']}
+        rows = ['# made by a tool', 'S ?Placed@@YAXXZ .text$00401000', 'R ?Kept@@YAXXZ', 'R ?Old@@YAXXZ', 'R ?Asked@@YAXXZ', 'R __ehhandler$?Kept@@YAXXZ', 'R .xdata$x~1',
+                'N __ehhandler$?Kept@@YAXXZ ?Asked@@YAXXZ$D', 'N ??_EcFoo@@UAEPAXI@Z x', 'N ?Nobody@@YAXXZ y']
+        text, n = register.without_void('\r\n'.join(rows) + '\r\n', r)
+        self.assertEqual((n, text), (3, '\r\n'.join(rows[:3] + rows[5:9]) + '\r\n'))
+        r['defined'].append('?Placed@@YAXXZ')                 # its old name stood for a copy that is gone, the new one for a placed function
+        self.assertEqual(register.without_void(rows[1] + '\nR ?Placed@@YAXXZ\n', r), (rows[1] + '\n', 1))
+
+    def test_placeholders(self):
+        r = {'defined': ['a'], 'undefined': ['b'], 'weak': ['c']}
+        self.assertEqual(register.orphans({'a', 'b', 'c', 'd', 'e'}, [r], {'d': {'x.obj'}}), {'e'})
+
+    def test_last_build_of_other_sources(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'src'))
+            for n in 'ab':
+                with open(os.path.join(d, 'src', n + '.cpp'), 'wb') as f:
+                    f.write(n.encode())
+            built = {'src/a.cpp': hashlib.sha1(b'a').hexdigest(), 'src/b.cpp': 'other', 'src/gone.cpp': 'x', 'place/src/a.map': 'x'}
+            self.assertEqual(register.outdated(built, {}, set(), d), ['src/b.cpp', 'src/gone.cpp'])
+            self.assertEqual(register.outdated(built, {}, {'src/b.cpp', 'src/gone.cpp'}, d), [])
+
+    def test_message_names_the_error(self):
+        argv, sys.argv = sys.argv, ['x']
+        try:
+            import intq2
+        finally:
+            sys.argv = argv
+        out = 'placing\nobjplace: srcraw\\F152_wb.obj: no section defines ?Slot008@cWinB152@@WNI@AEXXZ\nx.obj : error LNK2001: unresolved external symbol y\nBUILD FAILED\n'
+        got = intq2.build_errors(out)
+        self.assertIn('no section defines ?Slot008@cWinB152@@WNI@AEXXZ', got[0])
+        self.assertEqual(len(got), 3)
+        self.assertEqual(intq2.build_errors('DIFFERENT: 3 bytes\n'), [])
+
+
+class Reports(unittest.TestCase):
+    def test_other_slots_are_named(self):
+        with tempfile.TemporaryDirectory() as d:
+            for n, order in (('a', (1, 2)), ('b', (2, 1))):
+                coff_object(os.path.join(d, n), [('.text$00401000', 0x60000020, b'\xc3', [], 0), ('.rdata', 0x40001040, bytes(8), [(0, order[0], 6), (4, order[1], 6)], 2)],
+                            [('?f@@YAXXZ', 0, 1, 0x20, 2), ('?A@@YAXXZ', 0, 0, 0x20, 2), ('?B@@YAXXZ', 0, 0, 0x20, 2), ('??_7cFoo@@6B@', 0, 2, 0, 2)])
+            c = objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'b'), objeq.Names(d), 'Foo', True)
+        self.assertEqual(c.verdict, 'UNDECIDED')
+        self.assertTrue(c.unsure[0].endswith('slot 0 ?B@@YAXXZ, before ?A@@YAXXZ; slot 1 ?A@@YAXXZ, before ?B@@YAXXZ'), c.unsure)
+
+    def test_long_lists_stay_short(self):
+        used = {'name%d' % i: ['file%d.obj' % j for j in range(i)] for i in range(1, 99)}
+        d = register.short(used)
+        self.assertEqual((d['names'], len(d['files'])), (98, 20))
+        self.assertEqual(d['files']['name98'], {'count': 98, 'first': ['file0.obj', 'file1.obj', 'file10.obj']})
+
+    def test_a_file_of_templates_counts_its_functions(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'place', 'src'))
+            with open(os.path.join(d, 'place', 'src', 'Foo.map'), 'w') as f:
+                f.write('S ??$f@H@@YAXH@Z .text$00401000\n')
+            coff_object(os.path.join(d, 'a'), [('.text', 0x60001020, b'\xc3', [], 2)], [('??$f@H@@YAXH@Z', 0, 1, 0x20, 2)])
+            c = objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'a'), objeq.Names(d), 'Foo', True)
+        self.assertEqual((c.verdict, c.functions), ('EQUAL', 1))
+
+
+class Copies(unittest.TestCase):
+    def compare(self, old, new):
+        """old, new: ([(name, code)] of inline copies, a function of the file is linked?)"""
+        with tempfile.TemporaryDirectory() as d:
+            for n, (copies, linked) in (('a', old), ('b', new)):
+                coff_object(os.path.join(d, n), [('.text$00401000', 0x60000020, b'\xc3', [], 0)] * linked + [('.text', 0x60001020, c, [], 2) for _, c in copies],
+                            [('?f@@YAXXZ', 0, 1, 0x20, 2)] * linked + [(s, 0, i + 1 + linked, 0x20, 2) for i, (s, _) in enumerate(copies)])
+            c = objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'b'), objeq.Names(d), 'Foo', True)
+            return c.verdict, len(c.extra)
+
+    def test_instances_of_one_template(self):
+        x, y = ('??$g@URec_00401000@@@@YAXXZ', b'\x90\xc3'), ('??$g@URec_00402000@@@@YAXXZ', b'\x40\xc3')
+        self.assertEqual(self.compare(([x, y], 1), ([y, x], 1)), ('EQUAL', 0))
+        self.assertEqual(self.compare(([x, y], 1), ([(x[0], y[1]), (y[0], x[1])], 1))[0], 'UNDECIDED')
+        z = ('??$g@URec@@@@YAXXZ', y[1])                                      # one of them lost its address
+        self.assertEqual(self.compare(([x, y], 1), ([x, z], 1)), ('EQUAL', 0))
+        self.assertEqual(self.compare(([x, y], 1), ([z, x], 1)), ('EQUAL', 0))
+
+    def test_no_linked_function(self):
+        x, y = ('?g@@YAXXZ', b'\x90\xc3'), ('?h@@YAXXZ', b'\x40\xc3')
+        self.assertEqual(self.compare(([x, y], 0), ([y, x], 0)), ('EQUAL', 0))
+        self.assertEqual(self.compare(([x, y], 0), ([x, (y[0], x[1])], 0))[0], 'UNDECIDED')
+        self.assertEqual(self.compare(([x, y], 0), ([x], 0))[0], 'UNDECIDED')
 
 
 class Directives(unittest.TestCase):
@@ -478,6 +584,24 @@ class Slots(unittest.TestCase):
         wrong = FACE.replace('cBig big, bool all', 'cBig big')
         found, d = self.scan(wrong.replace('int a) = 0;   // +0x10', 'int now) = 0;   // +0x10'), wrong)
         self.assertEqual((found, d['before']), ([], 1))
+
+    def layout(self, old, new):
+        d = self.scan(new, old)[1]
+        return [w for _, _, w in d['layout']], d['blind']
+
+    def test_before_and_after_without_a_table(self):
+        a = 'class cOwn : public cUnknown {\n\tvirtual void SetNative(unsigned c) = 0;\n\tvirtual void SetRGB(char r, char g, char b) = 0;\n\tvirtual void Go() = 0;\n};\n'
+        same = a.replace('SetNative(unsigned c)', 'Set(char r, char g, char b)').replace('SetRGB(char r, char g, char b)', 'Set(unsigned c)')
+        self.assertEqual(self.layout(a, a.replace('SetNative', 'SetFill')), ([], []))
+        self.assertEqual(self.layout(a, same), ([], []))                                      # declared in reverse: every function keeps its slot
+        turned = a.replace('SetNative', 'Set').replace('SetRGB', 'Set')
+        self.assertEqual(self.layout(a, turned), (['cOwn: Set(unsigned) in slot 4, before 3 as SetNative; Set(char, char, char) in slot 3, before 4 as SetRGB'], []))
+        mine = 'class cBase : public cUnknown { virtual void One() = 0;%s };\nclass cMine : public cBase { virtual void Own(); };\n'
+        self.assertEqual(self.layout(mine % '', mine % ' virtual void Two() = 0;')[0], ['cMine: Own() in slot 5, before 4'])      # the class text is the same
+        self.assertEqual(self.layout(mine % ' virtual void Two() = 0;', mine % '')[0], ['cBase: 4 slots, before 5', 'cMine: Own() in slot 4, before 5', 'cMine: 5 slots, before 6'])
+        two = 'class cSide { virtual void Slot8(); };\nclass cTwo : public cUnknown, public cSide { virtual void Slot8(); };\n'
+        self.assertEqual(self.layout(two, two.replace('class cSide { virtual void Slot8()', 'class cSide { virtual void Other()'))[0], ['cTwo: Slot8() in slot 3, before 0 of vtable 2'])
+        self.assertEqual(self.layout('class cX : public cNobody { virtual void Go(); };', 'class cX : public cNobody { virtual void Go(int); };')[1], [(self.H, 'cX')])
 
     def test_not_an_override(self):
         found, d = self.scan(FACE + 'class cMine : public cThing { virtual void Start(); };\nclass cOther : public cNobody { virtual void Go(); };\n')

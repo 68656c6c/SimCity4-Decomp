@@ -126,7 +126,7 @@ def main(argv):
         d['lost'] = gate.taken(a.base, a.head, None, shard, a.jobs)
         bad += [(p, w + ' (if that is wanted, name the type in `may_lose` of the shard)') for p, w in d['lost'].pop('refused')]
         ok = not bad
-        out += ['gate: %d files fine to look at, %d refusals' % (len(good), len(bad))] + ['  %s: %s' % tuple(x) for x in bad[:40]]
+        out += ['gate: %d files fine to look at, %d refusals' % (len(good), len(bad))] + ['  ' + x for x in lost.grouped(bad)]
         out += lost.show(d['lost']) + original.show(d['lost']['names']) + vslots.show(d['lost']['slots'])
     if c in ('ratchet', 'verify'):
         ch = [x for s, x in trees.scope(a.base, a.files)[0] if s != 'D']
@@ -170,7 +170,8 @@ def main(argv):
         if only:
             d['sample'] = {'compared': len(only[1]), 'of': only[2]}
         elif c != 'register':                                # which looks itself, and builds
-            notes, d['used_elsewhere'] = register.link_notes(res, a.jobs)
+            notes, used = register.link_notes(res, a.jobs)
+            d['used_elsewhere'] = register.short(used)
             out += notes + ['EQUAL is about these objects. It does not prove that the program links: only the full build does (register).']
     elif c in ('verify', 'register'):
         out.append('objects: not compared, the above comes first')
