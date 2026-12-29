@@ -2109,7 +2109,7 @@ def cmd_readme(a):
     history_row('struct_history', 'structural figures')
     history_row('names', 'figures about names')
     if os.path.exists(os.path.join(TOOLS, 'name_evidence.py')):
-        history_row('name_evidence', 'figures about original names', 60)
+        history_row('name_evidence', 'figures about original names')
     p = run([PY, os.path.join(TOOLS, 'mkreadme.py')] + a)
     print((p.stdout + p.stderr).strip())
     return OK if p.returncode == 0 else FAILED

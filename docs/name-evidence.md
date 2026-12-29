@@ -119,6 +119,10 @@ source no longer has the recorded name. It never renames, and exits with 1 when 
 `propose`, `dispute`, `retract` and `drop` work alike; `--json` prints JSON. The figures of each day are in `work/name_evidence_history.tsv`
 (`update`, called by `./sc4 readme`). Rows with different `version` cannot be compared.
 
+`update` also writes `work/name_confidence_history.tsv`, the chart of the README: for each day, how many integrated functions have a name that is proven
+original, probably original, chosen without proof, contradicted by the evidence, or generated and weak. All days are judged with the evidence of today, so new
+evidence changes the past too. `weight` adds up the measured rates of our names; a name without a measured rate adds nothing.
+
 Needed: `work/reference.exe` and the package `capstone` (`./sc4 setup`). Without them the checks in the executable are left out and the tool says so;
 `update` and `measure` then write nothing. The cache in `.local/names/` (10 MB) can be deleted.
 

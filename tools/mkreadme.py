@@ -12,6 +12,7 @@ Inputs (relative to D, the folder that holds tools/):
     work/struct_history.tsv   structural issues per day (tools/struct_history.py; optional)
     work/struct_places.tsv    structural issues of today by rule and by address (the same tool; optional)
     work/names_history.tsv    generated, weak and chosen names per day (tools/semnames/history.py; optional)
+    work/name_confidence_history.tsv   how sure the function names are, per day (tools/name_evidence.py; optional)
     work/name_evidence_history.tsv   functions with a known original name (tools/name_evidence.py; optional)
 Outputs: OUT, plus in docs/img: overview_matching.svg, overview_structure.svg and overview_names.svg (the three charts at the top),
 structure_kinds.svg and structure_map.svg, progress_regions.svg, progress_trend.svg and progress_map.svg (map of .text).
@@ -36,6 +37,7 @@ DAILY = os.path.join(D, 'work', 'burn', 'daily.tsv')
 STRUCT = os.path.join(D, 'work', 'struct_history.tsv')
 PLACES = os.path.join(D, 'work', 'struct_places.tsv')
 NAMES = os.path.join(D, 'work', 'names_history.tsv')
+CONFIDENCE = os.path.join(D, 'work', 'name_confidence_history.tsv')
 ORIGINAL = os.path.join(D, 'work', 'name_evidence_history.tsv')
 WINMAC = os.path.join(D, 'work', 'gx', 'winmac.tsv')
 
@@ -310,7 +312,8 @@ def chart_trend(pts, total):
 # ---- structural issues -----------------------------------------------------
 
 TOTAL = '#8a8f98'
-NAMED = [('chosen', 'Chosen', '#3b8eea'), ('weak', 'Weak', '#e07b39'), ('generated', 'Generated', '#8b7cf0')]
+NAMED = [('proven', 'Original, 90%+ sure', '#2f9e44'), ('probable', 'Probably original', '#3b8eea'), ('open', 'Chosen, no proof', '#8a8f98'),
+         ('against', 'Evidence against', '#e8963a'), ('unnamed', 'No real name', '#d9508a')]
 CHANGES = [('added_new', 'Added with new functions', '#3b8eea'), ('added_existing', 'Added in existing functions', '#d9508a'),
            ('resolved', 'Resolved', '#2f9e44')]
 
@@ -428,9 +431,17 @@ def chart_waterfall(rows):
     return svg(W, H, body, 'Structural issues: %s now, target 0' % '{:,}'.format(rows[-1]['issues']))
 
 
+def load_confidence():
+    """Rows of work/name_confidence_history.tsv; [] without it."""
+    if not os.path.exists(CONFIDENCE): return []
+    rows = [dict({k: int(r[k]) for k in [n for n, _, _ in NAMED] + ['weight']}, date=datetime.date.fromisoformat(r['date']), version=r['version']) for r in tsv(CONFIDENCE)]
+    if len({r['version'] for r in rows}) > 1: raise ValueError('rows judged with different evidence')
+    return rows
+
+
 def chart_names(rows):
-    """Share of the names of the project's own code by category, stacked: chosen at the bottom, weak, generated on top."""
-    W, H, L, R, T, B = 820, 300, 60, 140, 58, 34
+    """Function names by how sure they are, stacked as shares: proven at the bottom, no real name on top."""
+    W, H, L, R, T, B = 820, 330, 60, 170, 58, 34
     d0, d1 = rows[0]['date'], rows[-1]['date']
     body, px, py = frame(W, H, L, R, T, B, d0, d1, 0, 100, 25, '', '%d%%')
     head, _ = legend(L, 10, [(l, c) for _, l, c in NAMED], W - L - R)
@@ -449,8 +460,8 @@ def chart_names(rows):
         x1 = (px(rows[a + 1]['date']) + px(r['date'])) / 2 if a + 1 < len(rows) else px(r['date'])
         body.append("<rect x='%.1f' y='%d' width='%.1f' height='%d' fill-opacity='0'><title>%s: %s</title></rect>" % (
             x0, T, x1 - x0, H - T - B, r['date'], ', '.join('%s %s' % ('{:,}'.format(r[k]), k) for k, _, _ in NAMED)))
-    body += target(L, W - R, py(100), 'Target: 100% chosen', py(100) + 4)
-    return svg(W, H, body, 'Names over time: chosen, weak, generated; target 100% chosen')
+    body += target(L, W - R, py(100), 'Target: 100%', py(100) + 4)
+    return svg(W, H, body, 'Function names by evidence; target 100% proven or checked')
 
 
 # ---- where the structural issues are ----------------------------------------
@@ -627,10 +638,18 @@ KINDS = [('function', 'Functions'), ('type', 'Types'), ('member', 'Members'), ('
          ('local', 'Locals'), ('global', 'Globals')]
 
 
-def sec_names(names, original, img):
+def sec_names(names, original, sure=()):
     """Names over time (work/names_history.tsv) and original names (work/name_evidence_history.tsv); each part only when its data exists."""
     n = '{:,}'.format
     o = []
+    if sure:
+        e = sure[-1]; total = sum(e[k] for k, _, _ in NAMED)
+        what = {'proven': 'the original name, at least 90% likely', 'probable': 'some evidence for it, but weaker or not measured',
+                'open': 'chosen by us or by a contributor; nothing proves or disproves it', 'against': 'another name is at least 90% likely, or the evidence speaks against ours',
+                'unnamed': 'made by a tool, or says little (`F`, `tmp`)'}
+        o += [table(['Function names', 'Meaning', 'Functions', 'Share'], [[l, what[k], n(e[k]), pct(e[k], total)] for k, l, _ in NAMED], right_from=2),
+              'The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call '
+              'on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.']
     if names:
         rows = names['all']; e, first = rows[-1], rows[0]
         line = lambda label, r: [label] + [n(r[k]) for k in ('generated', 'weak', 'chosen')] + [share_chosen(r)]
@@ -656,7 +675,7 @@ def sec_names(names, original, img):
     return '\n\n'.join(['### Names'] + o) if o else ''
 
 
-def sec_overview(reg, struct, names, img):
+def sec_overview(reg, struct, sure, img):
     """The three stages: one chart and one or two sentences each."""
     a = collections.Counter()
     for c in reg.values(): a.update(c)
@@ -666,10 +685,12 @@ def sec_overview(reg, struct, names, img):
         o += ['**2. Structural: is it built the way a C++ programmer would build it?**', '![Structural issues: added, resolved and left](%s/overview_structure.svg)' % img,
               'An issue is a place that breaks one of our [structural rules](docs/structural-rules.md), counted by scripts. Newly matched functions bring '
               'issues with them; clean-up removes them.']
-    if names:
-        o += ['**3. Semantic: do the names say what things mean?**', '![Names by category over time](%s/overview_names.svg)' % img,
-              'A generated name comes from a tool (`FUN_00412345`), a weak one says little (`tmp`), a chosen one was picked for its meaning or is the original. '
-              'Whether a chosen name is right is not measured.']
+    if sure:
+        e = sure[-1]; n = sum(e[k] for k, _, _ in NAMED)
+        o += ['**3. Semantic: do the names say what things mean?**', '![Function names by strength of the evidence](%s/overview_names.svg)' % img,
+              'How sure we are that a function has its original name, judged by evidence such as the Mac versions of the game. Weighted by how often '
+              'each kind of evidence is right, about %.0f%% of the function names are backed so far. For types, members and variables there is no such evidence yet.'
+              % (100.0 * e['weight'] / n)]
     return '\n\n'.join(o)
 
 
@@ -741,22 +762,31 @@ def main():
     try:
         names = load_names()
         if names and len(names['all']) > 1:
-            with open(os.path.join(IMG, 'overview_names.svg'), 'w', encoding='utf-8', newline='\n') as f: f.write(chart_names(names['all']))
-            sec_names(names, None, '')
+            sec_names(names, None)
         else:
             names = {}
     except (ValueError, KeyError, TypeError, OSError, IndexError, ZeroDivisionError) as e:
         names = {}
         print('WARNING: figures about names left out, work/names_history.tsv is not usable: %s' % e)
+    sure = []
+    try:
+        sure = load_confidence()
+        if len(sure) > 1:
+            with open(os.path.join(IMG, 'overview_names.svg'), 'w', encoding='utf-8', newline='\n') as f: f.write(chart_names(sure))
+        else:
+            sure = []
+    except (ValueError, KeyError, TypeError, OSError, IndexError, ZeroDivisionError) as e:
+        sure = []
+        print('WARNING: the chart of the names left out, work/name_confidence_history.tsv is not usable: %s' % e)
     original = None
     try:
         original = load_original()
     except (ValueError, KeyError, TypeError, OSError) as e:
         print('WARNING: figures about original names left out, work/name_evidence_history.tsv is not usable: %s' % e)
     img = os.path.relpath(IMG, os.path.dirname(out)).replace(os.sep, '/')
-    parts = {'overview': sec_overview(reg, struct, names, img), 'summary': sec_summary(reg, regn), 'regions': sec_regions(reg, regn, img), 'trend': sec_trend(pts, total, img),
+    parts = {'overview': sec_overview(reg, struct, sure, img), 'summary': sec_summary(reg, regn), 'regions': sec_regions(reg, regn, img), 'trend': sec_trend(pts, total, img),
              'todo': sec_todo(fns), 'sizes': sec_sizes(fns), 'classes': sec_classes(fns, cls), 'map': sec_map(img),
-             'structure': sec_structure(struct, rules, cells, img), 'names': sec_names(names, original, img),
+             'structure': sec_structure(struct, rules, cells, img), 'names': sec_names(names, original, sure),
              'updated': '<sub>Last updated %s (newest date in the progress data).</sub>' % pts[-1][0].isoformat()}
     with open(TPL, encoding='utf-8') as f: md = f.read()
     for k, v in parts.items(): md = md.replace('<!-- progress:%s -->' % k, v)

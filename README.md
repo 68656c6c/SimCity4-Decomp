@@ -20,9 +20,9 @@ An issue is a place that breaks one of our [structural rules](docs/structural-ru
 
 **3. Semantic: do the names say what things mean?**
 
-![Names by category over time](docs/img/overview_names.svg)
+![Function names by strength of the evidence](docs/img/overview_names.svg)
 
-A generated name comes from a tool (`FUN_00412345`), a weak one says little (`tmp`), a chosen one was picked for its meaning or is the original. Whether a chosen name is right is not measured.
+How sure we are that a function has its original name, judged by evidence such as the Mac versions of the game. Weighted by how often each kind of evidence is right, about 20% of the function names are backed so far. For types, members and variables there is no such evidence yet.
 
 ## More details
 
@@ -54,6 +54,16 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 ### Names
+
+| Function names | Meaning | Functions | Share |
+| --- | --- | ---: | ---: |
+| Original, 90%+ sure | the original name, at least 90% likely | 6,245 | 21.42% |
+| Probably original | some evidence for it, but weaker or not measured | 1,914 | 6.56% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 10,919 | 37.45% |
+| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 1,766 | 6.06% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 8,315 | 28.52% |
+
+The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
 A name is *generated* when a tool, an address or a counter made it (`FUN_00412345`, `iVar3`, `field_0x34`), *weak* when it says little (`p`, `tmp`), and *chosen* otherwise. **Chosen does not mean right.** On 2026-12-03, 40% of the names were chosen.
 

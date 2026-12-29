@@ -9,6 +9,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
+import name_evidence                                           # noqa: E402
 import mkreadme                                                # noqa: E402
 from semnames import history, rules, store                     # noqa: E402
 
@@ -164,8 +165,8 @@ class Repo(unittest.TestCase):
         old, mkreadme.NAMES = mkreadme.NAMES, os.path.join(self.dir, *history.TABLE.split('/'))
         try:
             names = mkreadme.load_names()
-            self.assertIn('Chosen 100%', mkreadme.chart_names(names['all']))
-            text = mkreadme.sec_names(names, None, 'img')
+            self.assertTrue(names['all'])
+            text = mkreadme.sec_names(names, None)
             self.assertIn('Chosen does not mean right', text)
             self.assertNotIn('Original names', text)
         finally:
@@ -189,28 +190,44 @@ class Original(unittest.TestCase):
     def test_no_data_no_text(self):
         self.assertIsNone(self.load())
         self.assertIsNone(self.load(self.HEAD))
-        self.assertEqual(mkreadme.sec_names({}, None, 'img'), '')
+        self.assertEqual(mkreadme.sec_names({}, None), '')
 
     def test_table(self):
-        text = mkreadme.sec_names({}, self.load(self.HEAD, self.ROW), 'img')
+        text = mkreadme.sec_names({}, self.load(self.HEAD, self.ROW))
         for part in ('40 of the 100 functions', '| Our source uses it | 10 |', 'another 7 functions', 'not proof'):
             self.assertIn(part, text)
 
     def test_names_to_look_at_again_only_when_there_are_some(self):
         for k, there in (('', False), ('0', False), ('3', True)):
-            text = mkreadme.sec_names({}, self.load(self.HEAD + ' recheck', self.ROW + ' ' + k), 'img')
+            text = mkreadme.sec_names({}, self.load(self.HEAD + ' recheck', self.ROW + ' ' + k))
             self.assertEqual('should be looked at again' in text, there, k)
 
     def test_forwarding_functions_have_their_own_row(self):
-        text = mkreadme.sec_names({}, self.load(self.HEAD + ' recheck forwarding', self.ROW.replace(' 15 4 ', ' 12 4 ') + ' 0 3'), 'img')
+        text = mkreadme.sec_names({}, self.load(self.HEAD + ' recheck forwarding', self.ROW.replace(' 15 4 ', ' 12 4 ') + ' 0 3'))
         self.assertIn('gets no name | 3 |', text)
-        self.assertNotIn('gets no name', mkreadme.sec_names({}, self.load(self.HEAD, self.ROW), 'img'))
+        self.assertNotIn('gets no name', mkreadme.sec_names({}, self.load(self.HEAD, self.ROW)))
 
     def test_bad_figures_are_refused(self):
         with self.assertRaises(ValueError):
             self.load(self.HEAD, self.ROW.replace(' 10 ', ' 11 '))
         with self.assertRaises(KeyError):
             self.load('date commit', '2026-01-01 abc')
+
+
+class Confidence(unittest.TestCase):
+    def test_bands(self):
+        for use, grades, want in (('original', ['certain'], 'proven'), ('generated', ['certain'], 'unnamed'), ('weak', [], 'unnamed'),
+                                  ('unproven', [], 'open'), ('unproven', ['open'], 'probable'), ('unproven', ['estimated', 'doubtful'], 'probable'),
+                                  ('unproven', ['doubtful'], 'against'), ('other', [], 'against'), ('other', ['open'], 'against'), ('unproven', ['words'], 'open')):
+            self.assertEqual(name_evidence.band(use, grades), want, (use, grades))
+
+    def test_table_and_chart(self):
+        rows = mkreadme.load_confidence()
+        self.assertEqual([r['date'] for r in rows], sorted(r['date'] for r in rows))
+        for r in rows:
+            self.assertLessEqual(r['weight'], r['proven'] + r['probable'] + r['against'])
+        self.assertIn('Target: 100%', mkreadme.chart_names(rows))
+        self.assertIn('nothing proves or disproves it', mkreadme.sec_names({}, None, rows))
 
 
 if __name__ == '__main__':

@@ -12,7 +12,8 @@
     record --by HANDLE [--reader model] write the statements of this session as one file in names/records/
     drop                                forget the statements that are not recorded yet
     check                               validate names/records/
-    update                              write the figures of today to work/name_evidence_history.tsv (`./sc4 readme` does it)
+    update                              write the figures of today to work/name_evidence_history.tsv and how sure our function names are, per day,
+                                        to work/name_confidence_history.tsv (`./sc4 readme` does it)
     measure [--write]                   measure the rates again and compare them with names/measured.tsv
 
 propose, support, dispute and retract collect statements in .local/names/session.jsonl; `record` makes them permanent. --cites says
@@ -437,6 +438,7 @@ def update(app, a, file=None):
         return FAILED
     if not file_given:
         see(app)
+        update_confidence(app)
     f = figures(app)
     s = f['states'].get
     git = subprocess.run(['git', 'rev-parse', '--short=9', 'HEAD'], cwd=sources.ROOT, capture_output=True, text=True).stdout.strip()
@@ -460,6 +462,79 @@ def update(app, a, file=None):
     os.replace(file + '.new', file)
     print('work/name_evidence_history.tsv: %s of %s functions have an original name available, our source uses %s' % tuple('{:,}'.format(f[k]) for k in ('available', 'functions', 'used')))
     return OK
+
+
+CONFIDENCE = os.path.join(sources.ROOT, 'work', 'name_confidence_history.tsv')
+BANDS = ['proven', 'probable', 'open', 'against', 'unnamed']
+
+
+def band(use, grades):
+    """Where the name of a function in our source stands. use: see `survey`; grades: of the candidates that are this name, best first.
+    proven: the original name, at least 90%; probable: evidence for it, but less or not measured; open: chosen, nothing proves or disproves it;
+    against: another name is proven to be the original one, or the evidence speaks against ours; unnamed: generated or weak"""
+    if use in ('generated', 'weak'):
+        return 'unnamed'
+    if use == 'original':
+        return 'proven'
+    if use == 'other' or grades and grades[0] == 'doubtful':
+        return 'against'
+    return 'probable' if grades and grades[0] in AVAILABLE + ('estimated', 'open') else 'open'
+
+
+def confidence(app, ours):
+    """Counter of BANDS over the functions integrated in `ours` ({function: [(name, file)]}), without those that only pass a call on;
+    `weight` is the sum of the measured rates of our names: a name without a measured rate adds nothing."""
+    keep, app.d.ours = app.d.ours, ours
+    try:
+        out = collections.Counter()
+        for va, x in app.survey().items():
+            if x['use'] in ('missing', 'forwarding'):
+                continue
+            names = [own(o[0]) for o in ours[va]]
+            mine = sorted((c for c in app.candidates(va) if any(sources.same(n, c['name']) for n in names)), key=lambda c: model.GRADES.index(c['grade']))
+            b = band(x['use'], [c['grade'] for c in mine])
+            out[b] += 1
+            if mine and b != 'unnamed':
+                out['weight'] += mine[0]['rate'] or 0
+        return out
+    finally:
+        app.d.ours = keep
+
+
+def update_confidence(app):
+    """work/name_confidence_history.tsv: one row per day of work/struct_history.tsv, all judged with the evidence of today. A row is
+    computed again only when the evidence, or the source of that day, is another one."""
+    records_now = hashlib.sha256(json.dumps(app.said, sort_keys=True, default=str).encode()).hexdigest()[:4]
+    v, had, rows = version() + '.' + records_now, {}, []
+    if os.path.exists(CONFIDENCE):
+        with open(CONFIDENCE, encoding='utf-8') as f:
+            had = {tuple(l.split('\t')[:3]): l.rstrip('\n') for l in f}
+    with open(os.path.join(sources.ROOT, 'work', 'struct_history.tsv'), encoding='utf-8') as f:
+        days = [l.split('\t')[:2] for l in f][1:]
+    seen, real = {}, app.candidates
+    app.candidates = lambda va: seen[va] if va in seen else seen.setdefault(va, real(va))
+    try:
+        for date, commit in days:
+            last = date == days[-1][0]
+            if not last and (date, commit, v) in had:
+                rows.append(had[date, commit, v])
+                continue
+            if last:
+                ours = app.d.ours
+            else:
+                p = subprocess.run(['git', 'show', commit.rstrip('+') + ':reconstruction/decompiled.txt'], cwd=sources.ROOT, capture_output=True)
+                if p.returncode:
+                    print('names of %s not judged: commit %s is not in this clone' % (date, commit))
+                    return False
+                ours = sources.ours(p.stdout.decode('utf-8', 'replace').splitlines())
+            c = confidence(app, ours)
+            rows.append('\t'.join([date, commit, v] + [str(c[b]) for b in BANDS] + ['%.0f' % c['weight']]))
+    finally:
+        del app.candidates
+    with open(CONFIDENCE + '.new', 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(['\t'.join(['date', 'commit', 'version'] + BANDS + ['weight'])] + rows) + '\n')
+    os.replace(CONFIDENCE + '.new', CONFIDENCE)
+    return True
 
 
 def state(app, a):
