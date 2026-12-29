@@ -17,7 +17,7 @@
 <text x='691' y='23' fill='#8b949e'>Set aside</text>
 <rect x='778' y='12' width='12' height='12' rx='3' fill='#8b949e40'/>
 <text x='796' y='23' fill='#8b949e'>Padding, data, no function</text>
-<text x='16' y='78' fill='#8b949e' font-weight='600' font-size='14'>Game code</text><text x='101' y='78' fill='#8b949e' font-size='11'>0x407000-0x864B60, 4,328.3 KB of functions, 91.39% integrated</text>
+<text x='16' y='78' fill='#8b949e' font-weight='600' font-size='14'>Game code</text><text x='101' y='78' fill='#8b949e' font-size='11'>0x407000-0x864B60, 4,328.3 KB of functions, 91.40% integrated</text>
 <text x='86' y='109' fill='#8b949e' font-size='10' text-anchor='end'>0x407000</text>
 <rect x='92' y='99' width='990.00' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <text x='86' y='137' fill='#8b949e' font-size='10' text-anchor='end'>0x437000</text>
@@ -321,9 +321,7 @@
 <rect x='754.50' y='351' width='0.80' height='13' fill='#8b7cf0'/>
 <rect x='755.30' y='351' width='6.98' height='13' fill='#2f9e44'/>
 <rect x='762.31' y='351' width='2.30' height='13' fill='#e8963a'/>
-<rect x='764.65' y='351' width='32.96' height='13' fill='#2f9e44'/>
-<rect x='797.68' y='351' width='0.92' height='13' fill='#8b7cf0'/>
-<rect x='798.65' y='351' width='162.43' height='13' fill='#2f9e44'/>
+<rect x='764.65' y='351' width='196.43' height='13' fill='#2f9e44'/>
 <rect x='961.15' y='351' width='0.58' height='13' fill='#3b8eea'/>
 <rect x='961.79' y='351' width='69.80' height='13' fill='#2f9e44'/>
 <rect x='1031.65' y='351' width='4.33' height='13' fill='#3b8eea'/>
@@ -623,11 +621,7 @@
 <rect x='803.56' y='687' width='15.97' height='13' fill='#e8963a'/>
 <rect x='819.60' y='687' width='28.39' height='13' fill='#2f9e44'/>
 <rect x='848.04' y='687' width='19.52' height='13' fill='#8b7cf0'/>
-<rect x='867.61' y='687' width='37.50' height='13' fill='#2f9e44'/>
-<rect x='905.16' y='687' width='0.38' height='13' fill='#3b8eea'/>
-<rect x='905.56' y='687' width='3.89' height='13' fill='#2f9e44'/>
-<rect x='909.51' y='687' width='1.26' height='13' fill='#3b8eea'/>
-<rect x='910.80' y='687' width='2.71' height='13' fill='#2f9e44'/>
+<rect x='867.61' y='687' width='45.90' height='13' fill='#2f9e44'/>
 <rect x='913.54' y='687' width='2.16' height='13' fill='#3b8eea'/>
 <rect x='915.71' y='687' width='58.54' height='13' fill='#2f9e44'/>
 <rect x='974.25' y='687' width='2.15' height='13' fill='#e8963a'/>
@@ -723,7 +717,7 @@
 <text x='1007.20' y='626' fill='#8b949e' font-size='10'>cSC43DRender</text>
 <path d='M935.69 547 V545 H1024.56 V547' fill='none' stroke='#8b949e' stroke-width='1' stroke-opacity='0.7'/>
 <text x='935.69' y='542' fill='#8b949e' font-size='10'>cSC4ZoneDeveloper</text>
-<text x='16' y='784' fill='#8b949e' font-weight='600' font-size='14'>Framework incl. Miles</text><text x='200' y='784' fill='#8b949e' font-size='11'>0x864B60-0x9E0000, 1,495.5 KB of functions, 90.11% integrated</text>
+<text x='16' y='784' fill='#8b949e' font-weight='600' font-size='14'>Framework incl. Miles</text><text x='200' y='784' fill='#8b949e' font-size='11'>0x864B60-0x9E0000, 1,495.5 KB of functions, 90.14% integrated</text>
 <text x='86' y='815' fill='#8b949e' font-size='10' text-anchor='end'>0x864B60</text>
 <rect x='92' y='805' width='990.00' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <text x='86' y='843' fill='#8b949e' font-size='10' text-anchor='end'>0x894B60</text>
@@ -1007,9 +1001,7 @@
 <rect x='677.36' y='945' width='1.77' height='13' fill='#8b7cf0'/>
 <rect x='679.12' y='945' width='8.67' height='13' fill='#2f9e44'/>
 <rect x='687.79' y='945' width='0.99' height='13' fill='#3b8eea'/>
-<rect x='688.78' y='945' width='110.85' height='13' fill='#2f9e44'/>
-<rect x='799.63' y='945' width='2.26' height='13' fill='#3b8eea'/>
-<rect x='801.90' y='945' width='10.24' height='13' fill='#2f9e44'/>
+<rect x='688.78' y='945' width='123.35' height='13' fill='#2f9e44'/>
 <rect x='812.13' y='945' width='1.08' height='13' fill='#3b8eea'/>
 <rect x='813.21' y='945' width='76.80' height='13' fill='#2f9e44'/>
 <rect x='890.01' y='945' width='2.11' height='13' fill='#3b8eea'/>

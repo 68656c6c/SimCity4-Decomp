@@ -1125,6 +1125,7 @@
 "/alternatename:??0cRZFileLocal_0097A7DB@@QAE@PBUcIName_0097A7DB@@@Z=??0cRZFile@@QAE@ABVcIGZString@@@Z"
 "/alternatename:??0cRZHTTPClient_008F9BED@@QAE@XZ=??0T818_00818210@@QAE@XZ"
 "/alternatename:??0cRZINetSocketAddress@@QAE@GI@Z=??0G77_0081E7D0@@QAE@GI@Z"
+"/alternatename:??0cRZINetSocketAddress_0081EA30@@QAE@GI@Z=??0G77_0081E7D0@@QAE@GI@Z"
 "/alternatename:??0cRZIniFileEntries@@QAE@XZ=?FUN_0081d200@@YIPAHPAH@Z"
 "/alternatename:??0cRZIniFileSections@@QAE@XZ=?FUN_00671890@@YIPAHPAH@Z"
 "/alternatename:??0cRZIniFile_0043BC40@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
@@ -1163,4 +1164,3 @@
 "/alternatename:??0cRZMessage2Standard_006A1A40_006A1A40@@QAE@XZ=??0cRZMessage2Standard@@QAE@XZ"
 "/alternatename:??0cRZMessage2Standard_006C3100@@QAE@XZ=??0cRZMessage2Standard@@QAE@XZ"
 "/alternatename:??0cRZMessage2Standard_006E0B80@@QAE@XZ=??0cRZMessage2Standard@@QAE@XZ"
-"/alternatename:??0cRZMessage2Standard_006EBD00@@QAE@XZ=??0cRZMessage2Standard@@QAE@XZ"

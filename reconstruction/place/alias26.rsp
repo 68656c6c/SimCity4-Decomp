@@ -1,4 +1,3 @@
-"/alternatename:?GetFloat_006DC9E0_006DC9E0@@YA_NPAUProps_006DC9E0_006DC9E0@@IPAM@Z=?F005FD480@@YA_NPAUG94A_005FD480@@II@Z"
 "/alternatename:?GetFloraSimulator@cSC4City@@UBEPAXXZ=?GetFloraSimulator_007FF120@@YIIH@Z"
 "/alternatename:?GetFlowDirection_0075F4A0@cSTEVolcanoLava_0075F4A0@@AAEHH@Z=?F@Lava_F_0075DA90@@QAEHH@Z"
 "/alternatename:?GetFocusWindow@cGZWinTextEdit_009BDB83@@AAEPAVcIGZWin@@XZ=?WinMgrCall36@cGZWin@@QAEPAVcIGZWin@@XZ"
@@ -765,3 +764,4 @@
 "/alternatename:?GetResourceKeyList@cGZDBSegmentPackedFile@@UAEIPAVcIGZPersistResourceKeyList@@PAVcIGZPersistResourceKeyFilter@@@Z=?GetResourceKeyList@cGZDBSegmentPackedFile@@UAEIPAVcIGZPersistResourceKeyList_0096F9AB@@PAVcIGZPersistResourceKeyFilter_0096F9AB@@@Z"
 "/alternatename:?GetResourceKeyList@cGZPersistDBSegment@@UAEIPAVcIGZPersistResourceKeyList@@PAVcIGZPersistResourceKeyFilter@@@Z=?Zero8@cZeroStubs@@QAEIPAX0@Z"
 "/alternatename:?GetResourceKeyList@cPersistMgr@@UAEIPAVcIGZPersistResourceKeyList@@PAVcIGZPersistResourceKeyFilter@@@Z=?SumSegments@tMgr3@@QAEIII@Z"
+"/alternatename:?GetResourceKeyLotIds_0048AD40@@YAXPBUcGZPersistResourceKey@@PAV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z=?F_005E9500@@YAXIPAV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z"

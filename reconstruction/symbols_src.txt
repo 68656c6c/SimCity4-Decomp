@@ -38981,3 +38981,7 @@
 00000000 X ?RedrawTile@cSC4WinRegionView@@QAEXPAUcRegionTile@@@Z  # src/game/cRZRect/SUB12191120_007B3030_MU.cpp
 00000000 X ?RenderTile@cSC4WinRegionView@@UAEXPAVcIGZBuffer@@HH@Z  # src/game/cRZRect/SUB12191120_007B3030_MU.cpp
 00000000 X __real@3f747ae147ae147b  # src/game/cRZRect/SUB12191120_007B3030_MU.cpp
+00000000 X ?Update@cTickRateFilter_005D9370@@QAEXXZ  # src/game/cSC4LimitTimerCalibrator/SUB12291046_005D9370_M.cpp
+00000000 X ?ConvertAddressToNumber_0081E6D0@@YAKPBD@Z  # src/game/cRZINetSocketAddress/SUB12291046_0081E6D0_M.cpp
+00000000 X ?Init@cRZNetCommandGenerator@@UAE_NXZ  # src/game/cRZNetCommandGenerator/SUB12291046_0081EA30_M.cpp
+00000000 X ?GetFieldString@cGZPersistDBSerialRecord@@UAE_NAAVcIGZString@@@Z  # src/o1/cGZPersistDBSerialRecord/SUB12291046_00977054_M.cpp

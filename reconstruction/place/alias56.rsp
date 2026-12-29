@@ -727,7 +727,7 @@
 "/alternatename:_FUN_00811fc0_00812DE0=_FUN_00811fc0_00811FC0"
 "/alternatename:_FUN_00817d80=?G122Time_00817D80@@YAHHHHHHHHH@Z"
 "/alternatename:_FUN_00818680=?RZParseHTTPDate_00818680@@YA_NPBVcRZString@@PAH11PAI1222@Z"
-"/alternatename:_FUN_0081e6d0=_sub_0081E6D0"
+"/alternatename:_FUN_0081e6d0=?ConvertAddressToNumber_0081E6D0@@YAKPBD@Z"
 "/alternatename:_FUN_008201e0=??0cRZNetSocket_8201E0@@QAE@XZ"
 "/alternatename:_FUN_00864d10_00864D60=?SNDSYS_entercritical_00864D10@@YAEXZ"
 "/alternatename:_FUN_00864d30_00864D60=_sub_00864D30"

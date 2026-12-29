@@ -1,3 +1,7 @@
+"/alternatename:?SetVertexBuffer@DC_00752240_00752240@@QAEXHHPAUVtx_00752240_00752240@@@Z=?SetVertexBuffer@G13C@@QAEXHH@Z"
+"/alternatename:?SetVertexBuffer@DC_5560_00755560@@QAEXHHPAX@Z=?SetVertexBuffer@G13C@@QAEXHH@Z"
+"/alternatename:?SetVertexBuffer@DC_5700_00755700@@QAEXHHPAX@Z=?SetVertexBuffer@G13C@@QAEXHH@Z"
+"/alternatename:?SetVertexBuffer@DrawCtx_007AB630@@QAEXHHPAUVtx_007AB630@@@Z=?SetVertexBuffer@G13C@@QAEXHH@Z"
 "/alternatename:?SetVertexBuffer@SC4DrawContext_005DCCF0@@QAEXHHPBUtVertex_005DCCF0@@@Z=?SetVertexBuffer@G13C@@QAEXHH@Z"
 "/alternatename:?SetVertexBuffer@SC4DrawContext_00750CF0@@QAEXHHPBX@Z=?SetVertexBuffer@G13C@@QAEXHH@Z"
 "/alternatename:?SetVertexBuffer@SC4DrawContext_00753E00@@QAEXHHPBUcTerrainVertex_00753E00@@@Z=?SetVertexBuffer@G13C@@QAEXHH@Z"
@@ -1021,5 +1025,3 @@
 "/alternatename:?StrEqual_418A40_007E4550@@YA_NPBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBD@Z=?Eq@G166_Str_00418A40@@SAHPAU1@PBD@Z"
 "/alternatename:?StrFree833@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
 "/alternatename:?StrHasPrefix90A9AA@@YA_NPAVcRZString@@D@Z=?StartsWithChar@@YA_NABVcRZString@@D@Z"
-"/alternatename:?StrLessPtrF62@@YA_NPBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0@Z=?G1748Less_4B5CA0_004B5CA0@@YA_NPBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0@Z"
-"/alternatename:?StrLess_4b5ca0_006765D0@@YA_NABUStr_676_006765D0@@0@Z=?G1748Less_4B5CA0_004B5CA0@@YA_NPBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0@Z"

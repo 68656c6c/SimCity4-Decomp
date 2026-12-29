@@ -1,4 +1,3 @@
-"/alternatename:?GetResourceKeyLotIds_0048AD40@@YAXPBUcGZPersistResourceKey@@PAV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z=?F_005E9500@@YAXIPAV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z"
 "/alternatename:?GetResourceKeyString_00674140@@YAXAAVcRZString@@PAVcISCProperty_00674140@@@Z=?getStringResource_0066E180@@YAXPAUG76O_0066E180@@PAUG76C_0066E180@@@Z"
 "/alternatename:?GetResourceKeyType_00495430@@YAIPAVcISC4Occupant_00495430@@@Z=_FUN_00496950"
 "/alternatename:?GetResponse@cSC4ResponseCurve@@QAEMM@Z=?F@G183_C_005F4250@@QAEMM@Z"
@@ -979,3 +978,5 @@
 "/alternatename:?Imbue@d24Fb@@QAEXABUd24Loc@@@Z=?_M_setup_codecvt@?$basic_filebuf@DV?$char_traits@D@_STL@@@_STL@@AAEXABVlocale@2@@Z"
 "/alternatename:?Impl985D40@@YAII@Z=?BuildBlendTables_00985D40@@YA_NPBUsPixFmt_00985D40@@@Z"
 "/alternatename:?Impl9888E0@@YAIII@Z=?LoadMaskBmp@@YAPAUSurfE@@PBDI@Z"
+"/alternatename:?Impl988A80@@YAII@Z=?LoadBmp@@YAPAUSurfE@@PBD@Z"
+"/alternatename:?Impl_00557320@G92V_005574F0@@QAEXHHHH@Z=?SetPath@G157C_00557320_00557320@@QAEXHHHH@Z"

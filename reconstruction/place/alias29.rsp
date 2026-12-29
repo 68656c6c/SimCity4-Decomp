@@ -1,4 +1,3 @@
-"/alternatename:?Insert@M64@@QAEXPAUsInsertResult@@ABUsRangeEntry@@@Z=?Insert@StrTree@@QAE?AU?$pair@U?$_Rb_tree_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@_STL@@_N@_STL@@ABVcRZString@@@Z"
 "/alternatename:?Insert@OccupantSet_004A1A20@@QAE_NPAUcISC4Occupant_004A1A20@@@Z=?FUN_004a03b0@HS_004A03B0@@QAEDH@Z"
 "/alternatename:?Insert@PVec_006ADDA0@@QAEXPAUPt_006ADDA0@@PBU2@PADHH@Z=?_M_insert_overflow@?$vector@UQ267_007C61A0@@V?$allocator@UQ267_007C61A0@@@_STL@@@_STL@@IAEXPAUQ267_007C61A0@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?Insert@Sink_0065F440@@QAEXPAXPAI@Z=?insert_unique@G222T_0046C0E0@@QAE?AUG222P_0046C0E0@@PBH@Z"
@@ -780,3 +779,5 @@
 "/alternatename:?Lookup@cGridCellMap_009AC519@@QAE_NHHPAPAPAX@Z=?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z"
 "/alternatename:?Lookup@cGridCellMap_009ACA52@@QAE_NHHPAPAPAUcGridCellEntry_009ACA52@@@Z=?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z"
 "/alternatename:?Lookup@cGridCellMap_009ACB56_009ACB56@@QAE_NHHPAPAPAUcGridCellEntry_009ACB56_009ACB56@@@Z=?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z"
+"/alternatename:?Lookup@cGridCellMap_009AD6FA@@QAE_NHHPAPAPAUcGridCellEntry_009AD6FA@@@Z=?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z"
+"/alternatename:?Lookup@cGridFormatMap_009AC519@@QAE_NHHPAPAUcGridFormat_009AC519@@@Z=?GetCellPtr@?$cRZSparseMatrix@PAX@@QAE_NHHPAPAPAX@Z"

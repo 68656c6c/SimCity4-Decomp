@@ -1,5 +1,3 @@
-"/alternatename:?Impl988A80@@YAII@Z=?LoadBmp@@YAPAUSurfE@@PBD@Z"
-"/alternatename:?Impl_00557320@G92V_005574F0@@QAEXHHHH@Z=?SetPath@G157C_00557320_00557320@@QAEXHHHH@Z"
 "/alternatename:?Impl_0055D5A0@G306V_00555A90@@QAEXHHHH@Z=?SetPath@cSC4Vehicle_0055D5A0@@QAEXPAVcISC4NetworkOccupant_0055D5A0@@IPBV?$vector@UcS3DVector3_0055D5A0@@V?$allocator@UcS3DVector3_0055D5A0@@@_STL@@@_STL@@_N@Z"
 "/alternatename:?Impl_00649820@G149Pole_0064A4D0@@QAEXMMMMH@Z=?Init@cLineIterator@@QAEXMMMMI@Z"
 "/alternatename:?ImplementGUIDragOperation_005C5380@cGZToolCommandSystemSupport_005C5380@@AAEXHHHH@Z=?ImplementGUIDragOperation_005C4740@@YGXHHHH@Z"
@@ -713,3 +711,4 @@
 "/alternatename:?Insert@L57_0057DF50@@QAEXUIt57_0057DF50@@IPBX@Z=?_M_fill_insert@?$list@UT57D9@@V?$allocator@UT57D9@@@_STL@@@_STL@@QAEXU?$_List_iterator@UT57D9@@U?$_Nonconst_traits@UT57D9@@@_STL@@@2@IABUT57D9@@@Z"
 "/alternatename:?Insert@LstE_004F3410@@QAE?AUItE_004F3410@@U2@ABURzE_004F3410@@@Z=?insert@?$list@UStr1287_00457250@@V?$allocator@UStr1287_00457250@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UStr1287_00457250@@U?$_Nonconst_traits@UStr1287_00457250@@@_STL@@@2@U32@ABUStr1287_00457250@@@Z"
 "/alternatename:?Insert@LuaB_00880570@@QAEXH@Z=?Replace@cSCLua@@UAEXH@Z"
+"/alternatename:?Insert@M64@@QAEXPAUsInsertResult@@ABUsRangeEntry@@@Z=?Insert@StrTree@@QAE?AU?$pair@U?$_Rb_tree_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@_STL@@_N@_STL@@ABVcRZString@@@Z"

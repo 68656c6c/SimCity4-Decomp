@@ -1,3 +1,4 @@
+"/alternatename:?RZMakeTempPathName_0044D810@@YA_NAAVcIGZString@@PBV1@@Z=?MakeTempPathName@@YA_NAAVcIGZString@@PBV1@@Z"
 "/alternatename:?RZMeasureCpuSpeedEx@@YA?AUcCpuSample@@H@Z=?RZMeasureCpuSpeedEx_00892EA0@@YA?AUcCpuSample_00892EA0@@H@Z"
 "/alternatename:?RZMeasureCpuSpeedLoop_00892EA0@@YA?AUcCpuSample_00892EA0@@H@Z=?RZMeasureCpuSpeedLoop_00893280@@YA?AUcCpuSample_00893280@@I@Z"
 "/alternatename:?RZMeasureCpuSpeedRdtsc_00892EA0@@YA?AUcCpuSample_00892EA0@@XZ=?RZMeasureCpuSpeedRdtsc_00893060@@YA?AUcCpuSample_00893060@@XZ"
@@ -887,4 +888,3 @@
 "/alternatename:?RefFloat32@cRZVariant@@UBEPAMXZ=?FUN_0060ce80@@YIIH@Z"
 "/alternatename:?RefFloat64@cRZVariant@@UBEPANXZ=?FUN_0060ce80@@YIIH@Z"
 "/alternatename:?RefIGZUnknown@cRZVariant@@QAEXPAUIUnk_00672D60@@@Z=?SetValUnknown@cRZVariant@@UAEXPAVcIGZUnknown@@@Z"
-"/alternatename:?RefIGZUnknown@cRZVariant@@UAEXPAVcIGZUnknown@@@Z=?SetValUnknown@cRZVariant@@UAEXPAVcIGZUnknown@@@Z"
