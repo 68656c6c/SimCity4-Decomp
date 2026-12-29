@@ -1,3 +1,5 @@
+"/alternatename:?SetFieldUint64@cGZPersistDBSerialRecordBase@@UAE_NPB_KI@Z=?SetFieldUint64@cGZPersistDBSerialRecord@@UAE_NPB_KI@Z"
+"/alternatename:?SetFieldUint64@cGZPersistDBSerialRecordBase@@UAE_N_K@Z=?SetFieldUint64@cGZPersistDBSerialRecord@@UAE_N_K@Z"
 "/alternatename:?SetFieldUint8@cGZPersistDBSerialRecordBase@@UAE_NE@Z=?SetFieldUint8@cGZPersistDBSerialRecord@@UAE_NE@Z"
 "/alternatename:?SetFieldUint8@cGZPersistDBSerialRecordBase@@UAE_NPBEI@Z=?SetFieldUint8@cGZPersistDBSerialRecord@@UAE_NPBEI@Z"
 "/alternatename:?SetFieldVariant@cGZPersistDBSerialRecordBase@@UAE_NPBVcIGZVariant@@@Z=?SetFieldVariant@cGZPersistDBSerialRecord@@UAE_NPBVcIGZVariant@@@Z"
@@ -882,6 +884,3 @@
 "/alternatename:?ShowSignsAndLabels_006F3410@cSC4PropDeveloper_006F3410@@UAEX_N@Z=?M@G110_006F1210@@QAEXE@Z"
 "/alternatename:?ShowSmallWindow@cSC4WinMapView@@QAE_NXZ=?ShowSmallWindow@cWinMapView6@@QAEXXZ"
 "/alternatename:?ShowSnapshotAlbum@cSC4WinSnapshotTaker_007F1C10@@SAPAVcSC4WinSnapshotAlbum_007F1C10@@HHPAVcGZWin@@H@Z=?ShowSnapshotAlbum@cSC4WinSnapshotTaker_007BDD60@@SAPAVcSC4WinSnapshotAlbum_007BDD60@@_N0PAVcIGZWin@@PAVcIGZString@@@Z"
-"/alternatename:?ShowSource_008B5880@cGZWinLuaScriptView_008B5880@@QAE_NPAVcRZString@@H@Z=?Fn8B53C0@cDbgWinD3@@QAE_NPAVcRZString@@H@Z"
-"/alternatename:?ShowText@@YA_NHHPAVcTextRef@@@Z=?G128F_004C3C00@@YA_NUG128P_004C3C00@@@Z"
-"/alternatename:?ShowTrafficWindow@cSC4WinMapView@@QAE_NXZ=?ShowTrafficWindow@cSC4WinMapView@@QAEXXZ"

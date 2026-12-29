@@ -1,3 +1,6 @@
+"/alternatename:?Restart@cRZTimer_005DCAD0@@QAEXXZ=?Restart@cRZTimer@@QAEXXZ"
+"/alternatename:?Restart@cRZTimer_0069ED30@@QAEXXZ=?Restart@cRZTimer@@QAEXXZ"
+"/alternatename:?Restart@cRZTimer_007778D0@@QAEXXZ=?Restart@cRZTimer@@QAEXXZ"
 "/alternatename:?Restart@cRZTimer_007AB130@@QAEXXZ=?Restart@cRZTimer@@QAEXXZ"
 "/alternatename:?Restart@cRZTimer_7AC830_007AC830@@QAEXXZ=?Restart@cRZTimer@@QAEXXZ"
 "/alternatename:?Restart@cSpinTimer@@QAEXXZ=?Restart@cRZTimer@@QAEXXZ"
@@ -926,5 +929,3 @@
 "/alternatename:?SetFieldUint16@cGZPersistDBSerialRecordBase@@UAE_NPBGI@Z=?SetFieldUint16@cGZPersistDBSerialRecord@@UAE_NPBGI@Z"
 "/alternatename:?SetFieldUint32@cGZPersistDBSerialRecordBase@@UAE_NI@Z=?SetFieldUint32@cGZPersistDBSerialRecord@@UAE_NI@Z"
 "/alternatename:?SetFieldUint32@cGZPersistDBSerialRecordBase@@UAE_NPBII@Z=?SetFieldUint32@cGZPersistDBSerialRecord@@UAE_NPBII@Z"
-"/alternatename:?SetFieldUint64@cGZPersistDBSerialRecordBase@@UAE_NPB_KI@Z=?SetFieldUint64@cGZPersistDBSerialRecord@@UAE_NPB_KI@Z"
-"/alternatename:?SetFieldUint64@cGZPersistDBSerialRecordBase@@UAE_N_K@Z=?SetFieldUint64@cGZPersistDBSerialRecord@@UAE_N_K@Z"

@@ -14,7 +14,7 @@ toolchain, and the progress data that the numbers below come from.
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 3,895.5 KB of 4,328.3 KB | **90.00%** | 19,238 of 19,561 |
 | Game code near or better | 4,234.3 KB | 97.83% | 19,478 |
-| Whole executable integrated | 5,739.5 KB of 6,449.9 KB | 88.99% | 34,700 of 35,649 |
+| Whole executable integrated | 5,747.5 KB of 6,449.9 KB | 89.11% | 34,721 of 35,648 |
 
 "Integrated" counts functions merged into the source tree plus 8.6 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -24,8 +24,8 @@ toolchain, and the progress data that the numbers below come from.
 
 | Stage | What it means | Progress | State |
 | --- | --- | --- | --- |
-| **Matching** | the source compiles to the original bytes | 90.00% of game code, 88.99% of the executable (bytes) | being finished |
-| **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 77.77% of functions (81.98% of bytes), and in 20.79% when their types count too | rules, tools and a first survey exist; systematic repair has not started |
+| **Matching** | the source compiles to the original bytes | 90.00% of game code, 89.11% of the executable (bytes) | being finished |
+| **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 77.77% of functions (81.98% of bytes), and in 20.78% when their types count too | rules, tools and a first survey exist; systematic repair has not started |
 | **Semantic** | names and comments say what things mean | not measured | not started |
 
 ### By region and status
@@ -35,7 +35,7 @@ toolchain, and the progress data that the numbers below come from.
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 90.00% | 97.83% | 4.7 | 338.9 | 82.7 | 11.1 | 0.1 | 0.0 |
-| Framework incl. Miles (0x864B60-0x9E0000) | 12,346 | 1,495.5 | 88.62% | 97.20% | 1.9 | 128.3 | 34.8 | 4.7 | 0.2 | 2.3 |
+| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 89.16% | 97.35% | 1.9 | 122.5 | 32.8 | 4.6 | 0.0 | 2.3 |
 | Libraries and runtime (elsewhere) | 3,742 | 626.2 | 82.84% | 91.17% | 2.1 | 52.2 | 13.4 | 27.2 | 14.6 | 0.0 |
 
 ### Map of the binary
@@ -56,13 +56,13 @@ Cumulative game-code bytes integrated, by the day each source file last changed 
 
 An issue is a place that breaks one of the [structural rules](docs/structural-rules.md).
 
-- **Counted by scripts: 90,090** in 25,924 functions (third-party code left out), 3,475 per 1,000 functions; on 2026-12-03 it was 2,926. The total grows because newly matched functions bring their issues with them.
+- **Counted by scripts: 90,085** in 25,922 functions (third-party code left out), 3,475 per 1,000 functions; on 2026-12-03 it was 2,926. The total grows because newly matched functions bring their issues with them.
 - **Seen only by a reader: about 39,000** (95% range 35,000 to 45,000). This is an estimate from a random 10% of the functions, read by a language model on 2026-12-28 and corrected by an audit. It overlaps a little with the scripts' count.
 - **Nothing found is not proof:** such a function may still have problems. New rules raise the count without the code getting worse; the script counts of all dates are then computed again.
 
 ![Structural issues added and resolved](docs/img/structure_changes.svg)
 
-Since 2026-12-03: 25,164 issues came with new functions, 8,285 appeared in existing ones and 4,465 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
+Since 2026-12-03: 25,167 issues came with new functions, 8,286 appeared in existing ones and 4,474 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 ### Where the work is
 

@@ -1,6 +1,7 @@
 // flags: o1
+// Origin: probably the Type Solutions T2K font scaler (names inferred).
 // TrueType instruction FLIPPT: flips the on-curve bit of the points on the stack, loop + 1 of them.
-struct Zone {
+struct Zone_008ACF89 {
 	int *curX;            // +0
 	int *curY;            // +4
 	int *orgX;            // +8
@@ -9,10 +10,10 @@ struct Zone {
 	short *orusY;         // +0x14
 	unsigned char *flags; // +0x18
 };
-struct Exec {
+struct Exec_008ACF89 {
 	unsigned char *IP;    // +0
 	int opcode;           // +4
-	Zone *zp0, *zp1, *zp2; // +8
+	Zone_008ACF89 *zp0, *zp1, *zp2; // +8
 	unsigned short projX, projY; // +0x14
 	unsigned short freeX, freeY; // +0x18
 	unsigned short dualX, dualY; // +0x1c
@@ -22,7 +23,7 @@ struct Exec {
 	short loop;           // +0x3e, repeat count - 1
 };
 #pragma code_seg(".text$008ACF89")
-extern "C" void Ins_FLIPPT(Exec *exc)
+extern "C" void Ins_FLIPPT(Exec_008ACF89 *exc)
 {
 	int *args = exc->args;
 	unsigned char *flags = exc->zp0->flags;

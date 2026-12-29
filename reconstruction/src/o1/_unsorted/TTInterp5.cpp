@@ -24,6 +24,14 @@ struct FDef { int start; unsigned short len; unsigned short range; };
 typedef void (*ProcFn)(Exec *, int, int);
 typedef void (*InsFn)(Exec *);
 struct Vec { unsigned short x, y; };
+struct Direction { int x, y; };
+struct HintGlobals {          // Exec::X
+	char pad_0x00[0x86];
+	short scale_0x86;
+	char pad_0x88[0x38];
+	Direction *directions;    // +0xc0  20 entries
+	short *directionCosts;    // +0xc4  ascending
+};
 struct Exec {
 	unsigned char *IP;    // +0
 	int opcode;           // +4
@@ -828,5 +836,98 @@ void Ins_DELTAC3(Exec *exc)
 	char *gs = exc->X + 0x58;
 	Delta_Common(exc, Move_CVT, (short)(M(short, gs, 0x2a) + 0x20), M(unsigned short, gs, 0x2c));
 }
+#pragma code_seg(".text$008AD0E6")
+// Moves a point by its distance to the reference point, measured along one of the 20 projection directions
+// of a table: the one with the lowest sum of its own cost and the length of the line between the points along it.
+void Ins_AlignRelFit(Exec *exc)
+{
+	HintGlobals *globals = (HintGlobals *)exc->X;
+	exc->args--;
+	int point = *exc->args;
+	int savedProjX = (short)exc->projX;
+	int savedProjY = (short)exc->projY;
+	int savedDot = exc->fdotp;
+	int dx = exc->zp1->curX[point] - exc->zp0->curX[exc->rp0];
+	int dy = exc->zp1->curY[point] - exc->zp0->curY[exc->rp0];
+	int negateY, negateX, swapped;
+	if (dy < 0) {
+		dy = -dy;
+		negateY = 1;
+	} else
+		negateY = 0;
+	if (dx < 0) {
+		dx = -dx;
+		negateX = 1;
+	} else
+		negateX = 0;
+	if (dy > dx) {
+		int t = dy;
+		dy = dx;
+		dx = t;
+		swapped = 1;
+	} else
+		swapped = 0;
+
+	// the wanted direction is perpendicular to the line between the two points
+	Vec normal;
+	Normalize(-dy, dx, &normal);
+	int normalX = (short)normal.x;
+	int normalY = (short)normal.y;
+	int best = -1;
+	int bestCost = 0x280;
+	int *component = (int *)globals->directions;
+	short *nextCost = globals->directionCosts;
+	for (short i = 0; i < 20; i++) {
+		int cost = *nextCost++;
+		if (cost >= bestCost)
+			break;
+		exc->projX = (short)*component++;
+		exc->projY = (short)*component++;
+		int errorY = (short)exc->projY - normalY;
+		int errorX = (short)exc->projX - normalX;
+		if (errorX < 0)
+			errorX = -errorX;
+		if (errorY < 0)
+			errorY = -errorY;
+		int error;
+		if (errorX > errorY)
+			error = (errorY >> 1) + errorX;
+		else
+			error = (errorX >> 1) + errorY;
+		if (error <= 0xc9107b7) {
+			int distance = Project(exc, dx, dy);
+			if (distance < 0)
+				distance = -distance;
+			int total = ((globals->scale_0x86 * distance) >> 6) + cost;
+			if (total < bestCost) {
+				bestCost = total;
+				best = i;
+			}
+		}
+	}
+
+	int move = 0;
+	if (best >= 0) {
+		exc->projX = (short)globals->directions[best].x;
+		exc->projY = (short)globals->directions[best].y;
+		if (swapped) {
+			int t = (short)exc->projY;
+			exc->projY = exc->projX;
+			exc->projX = t;
+		}
+		if (negateX)
+			exc->projX = -exc->projX;
+		if (negateY)
+			exc->projY = -exc->projY;
+		Compute_Funcs2(exc);
+		move = Project(exc, exc->zp1->curX[exc->rp0] - exc->zp0->curX[point],
+			exc->zp1->curY[exc->rp0] - exc->zp0->curY[point]);
+	}
+	Direct_Move(exc, exc->zp1, point, move);
+	exc->projX = savedProjX;
+	exc->projY = savedProjY;
+	exc->fdotp = savedDot;
+}
 #pragma code_seg()
 }
+// submitted: alfrothull; model Claude Opus 5.6

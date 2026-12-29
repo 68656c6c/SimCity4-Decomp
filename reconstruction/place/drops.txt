@@ -13019,6 +13019,7 @@ $L6758
 ??_C@_03ECHMDAL@M?dr?$AA@
 ??_C@_03EDOLLFFO@mar?$AA@
 ??_C@_03EEHGDHMF@?$CF?$CFf?$AA@
+??_C@_03EEIMOCJG@?9?$HM?5?$AA@
 ??_C@_03EEOCBNIC@mer?$AA@
 ??_C@_03EGDHDPFD@_?4?0?$AA@
 ??_C@_03EJEJBNFP@Inf?$AA@
@@ -13054,6 +13055,7 @@ $L6758
 ??_C@_03FLKJCPLP@TOP?$AA@
 ??_C@_03FMDJEINH@RDD?$AA@
 ??_C@_03FNDDCHI@chi?$AA@
+??_C@_03FNKIOGHE@RD?5?$AA@
 ??_C@_03FNPLCCOA@RED?$AA@
 ??_C@_03GACAABJG@?3?1?1?$AA@
 ??_C@_03GAPIEMK@lun?$AA@
@@ -13410,6 +13412,7 @@ $L6758
 ??_C@_04KCHJIPFN@AREA?$AA@
 ??_C@_04KCNEHMIH@LEFT?$AA@
 ??_C@_04KCPCHGPD@West?$AA@
+??_C@_04KDDPMLNH@?1em?5?$AA@
 ??_C@_04KDGBCAML@Mayo?$AA@
 ??_C@_04KEFLHCCH@5?f?$JM?$II?$AA@
 ??_C@_04KEJMNMGO@Vary?$AA@
@@ -13470,6 +13473,7 @@ $L6758
 ??_C@_04MGELPMF@city?$AA@
 ??_C@_04MIEPOIFP@July?$AA@
 ??_C@_04MIMOGDBO@?$CFu?0?5?$AA@
+??_C@_04MIPLMFDD@dup?5?$AA@
 ??_C@_04MJNAPEEI@game?$AA@
 ??_C@_04MKNBDEPB@exit?$AA@
 ??_C@_04MKPHDAAF@K?D?$IN?$HL?$AA@
@@ -14139,6 +14143,7 @@ $L6758
 ??_C@_07BAJNKGFG@Numbers?$AA@
 ??_C@_07BANDPJOM@caption?$AA@
 ??_C@_07BCJBMLAF@?$CKstring?$AA@
+??_C@_07BCKOIBKF@?1Subrs?5?$AA@
 ??_C@_07BCPALAF@BGCOLOR?$AA@
 ??_C@_07BDEBOEBI@Ireland?$AA@
 ??_C@_07BFDHHBBI@Scripts?$AA@
@@ -14206,6 +14211,7 @@ $L6758
 ??_C@_07ECLDHPOI@City?5?9?5?$AA@
 ??_C@_07ECLNJHJN@?$HL?$CFx?0?$CFx?$HN?$AA@
 ??_C@_07EFDHMKJH@Freitag?$AA@
+??_C@_07EGKGHBPF@?1StdVW?5?$AA@
 ??_C@_07EHNGPOJF@Explode?$AA@
 ??_C@_07EIIALEKC@pothole?$AA@
 ??_C@_07EJAMNJLN@Referer?$AA@
@@ -14294,6 +14300,7 @@ $L6758
 ??_C@_07IPNMCAN@success?$AA@
 ??_C@_07JAJKINNN@Weight?3?$AA@
 ??_C@_07JAMALFMH@?$CDFF00FF?$AA@
+??_C@_07JDAPEACP@?1lenIV?5?$AA@
 ??_C@_07JENGBDFK@?$CFu?4?$CF?42u?$AA@
 ??_C@_07JGEAAKKP@?9?9?9?9?9?9?9?$AA@
 ??_C@_07JHDEILLO@advisor?$AA@
@@ -14439,6 +14446,7 @@ $L6758
 ??_C@_07PEFKGEJF@max?9age?$AA@
 ??_C@_07PEJMOBNF@FlsFree?$AA@
 ??_C@_07PFALJOGE@Spanish?$AA@
+??_C@_07PGGAFBFJ@?1StdHW?5?$AA@
 ??_C@_07PGIBDKHK@cameraX?$AA@
 ??_C@_07PINPBNPB@_LOADED?$AA@
 ??_C@_07PKMFFECF@?$CD00FFFF?$AA@
@@ -14509,6 +14517,7 @@ $L6758
 ??_C@_08EDHMEBNP@December?$AA@
 ??_C@_08EEOHOBEO@Settings?$AA@
 ??_C@_08EGALGKAH@pagedown?$AA@
+??_C@_08EHEICNGH@?1ascent?5?$AA@
 ??_C@_08EKGAFIHK@huhtikuu?$AA@
 ??_C@_08EKHGLLCO@Wrzesie?q?$AA@
 ??_C@_08EOBMHMBM@no?5water?$AA@
@@ -14765,6 +14774,7 @@ $L6758
 ??_C@_09CCNNLDNI@High?5Tech?$AA@
 ??_C@_09CDCGKFGG@Singapore?$AA@
 ??_C@_09CDEOFHAD@ga_health?$AA@
+??_C@_09CEBAJKMC@?1descent?5?$AA@
 ??_C@_09CEGAKJMA@fontcolor?$AA@
 ??_C@_09CEIGDGFL@GZWinText?$AA@
 ??_C@_09CHHLAMAE@colordark?$AA@
@@ -14954,6 +14964,7 @@ $L6758
 ??_C@_09ODHFGFHD@noOverlap?$AA@
 ??_C@_09ODHPKJOG@togglebtn?$AA@
 ??_C@_09OEHPAIPD@helvetica?$AA@
+??_C@_09OEOHHCMC@?1FullName?$AA@
 ??_C@_09OFBAPDNF@?f?$JI?$JP?f?$JM?$JP?e?$IF?$KN?$AA@
 ??_C@_09OFCKDEJO@WinSC4App?$AA@
 ??_C@_09OGDMPJBP@transient?$AA@
@@ -15680,6 +15691,7 @@ $L6758
 ??_C@_0BE@IOOLDPKB@PipeBridgeExemplars?$AA@
 ??_C@_0BE@JBKABBMH@chinese?9traditional?$AA@
 ??_C@_0BE@JHCMMHOH@l_road_congestion_h?$AA@
+??_C@_0BE@JMMIOMOE@?1UnderlinePosition?5?$AA@
 ??_C@_0BE@JOGLBAPK@nothing?5to?5reoccupy?$AA@
 ??_C@_0BE@JPKOGDIE@RoadBridgeExemplars?$AA@
 ??_C@_0BE@KAKLHBIB@g_incinerator_count?$AA@
@@ -15835,6 +15847,7 @@ $L6758
 ??_C@_0BF@LDDLGHON@glMultiTexCoord4fARB?$AA@
 ??_C@_0BF@LGMJOPAF@mission_mayor_rating?$AA@
 ??_C@_0BF@LMHDBINB@Add?5Water?5Constraint?$AA@
+??_C@_0BF@MCPOKNGG@?1UnderlineThickness?5?$AA@
 ??_C@_0BF@MDJGNFNC@ga_street_congestion?$AA@
 ??_C@_0BF@MDLLKGPA@trip_pollution_water?$AA@
 ??_C@_0BF@MJJPEDNC@labelfontcolornormal?$AA@
@@ -17199,8 +17212,10 @@ $L6758
 ??_C@_0L@EGCKCJDC@background?$AA@
 ??_C@_0L@EIFOCJHM@Mercoled?C?$KM?$AA@
 ??_C@_0L@EJJBIMAK@RenderProp?$AA@
+??_C@_0L@EKBGBJMD@?1Encoding?5?$AA@
 ??_C@_0L@ELGHHMFI@?$CIfor?5step?$CJ?$AA@
 ??_C@_0L@EOMFBOPH@LoadRegion?$AA@
+??_C@_0L@EPMJJHCE@?1StemSnapH?$AA@
 ??_C@_0L@EPOIPPM@?$CFu?3?$CF?42u?5?$CFs?$AA@
 ??_C@_0L@FADCAFAF@colgridclr?$AA@
 ??_C@_0L@FAHBDIBG@2D?5default?$AA@
@@ -17251,6 +17266,7 @@ $L6758
 ??_C@_0L@JFJEDLMC@commentsmm?$AA@
 ??_C@_0L@JGLLJJOC@ffixrowcnt?$AA@
 ??_C@_0L@JHAGIOCF@PowerPoles?$AA@
+??_C@_0L@JLIIKIPL@?1StemSnapV?$AA@
 ??_C@_0L@JMCFNPDK@generation?$AA@
 ??_C@_0L@JMMINMNE@DBSegments?$AA@
 ??_C@_0L@KDOEJCKC@_nextafter?$AA@
@@ -17276,6 +17292,7 @@ $L6758
 ??_C@_0L@LKLLPCDA@Object?5ID?5?$AA@
 ??_C@_0L@LLPCGLAL@wingridcol?$AA@
 ??_C@_0L@LMCGJBMJ@IGZWinGrid?$AA@
+??_C@_0L@LMGJGDIL@?1BlueFuzz?5?$AA@
 ??_C@_0L@LMMKHPOB@horizontal?$AA@
 ??_C@_0L@LNAGCMEA@?6HEXDUMP?3?6?$AA@
 ??_C@_0L@LOJOLBBC@commenturl?$AA@
@@ -17340,6 +17357,7 @@ $L6758
 ??_C@_0M@BHHPAHLN@dbgdrawarea?$AA@
 ??_C@_0M@BHJMBABJ@decal_color?$AA@
 ??_C@_0M@BKBOGBGD@?$CFu?0?$CFu?0?$CFu?0?$CFu?$AA@
+??_C@_0M@BLCIKEHN@?1BlueScale?5?$AA@
 ??_C@_0M@BNPMFEPM@wrong?5style?$AA@
 ??_C@_0M@BODINCNH@tipstimeout?$AA@
 ??_C@_0M@BOENMBHL@?$CFs?9?$CF08x?4sc4?$AA@
@@ -17370,6 +17388,7 @@ $L6758
 ??_C@_0M@DANAGKBP@CreateGZLog?$AA@
 ??_C@_0M@DBIDDDEI@SetCityName?$AA@
 ??_C@_0M@DBJMOPCM@wingridcell?$AA@
+??_C@_0M@DDMGDGFM@?1BlueShift?5?$AA@
 ??_C@_0M@DDNMLOHO@global_wind?$AA@
 ??_C@_0M@DECGMCDL@Content?9MD5?$AA@
 ??_C@_0M@DGBAOIAO@ios?5failure?$AA@
@@ -17383,6 +17402,7 @@ $L6758
 ??_C@_0M@DOIHKMPD@attach_anim?$AA@
 ??_C@_0M@DOJNOFML@GetCityName?$AA@
 ??_C@_0M@DOKBLMCA@sit_link_id?$AA@
+??_C@_0M@EAMPPIOC@?1BlueValues?$AA@
 ??_C@_0M@EFFPGOGI@?$DM?1B?$DO?$DM?1FONT?$DO?$AA@
 ??_C@_0M@EFJANOAL@puerto?9rico?$AA@
 ??_C@_0M@EHJBBFKD@advice_info?$AA@
@@ -17575,6 +17595,7 @@ $L6758
 ??_C@_0N@BMHMKEIJ@hscrollimage?$AA@
 ??_C@_0N@BOAJIBIL@Swiss?5French?$AA@
 ??_C@_0N@BONNPDHF@SING?5error?$AN?6?$AA@
+??_C@_0N@BPCGDIJP@?1FontMatrix?5?$AA@
 ??_C@_0N@CAKENOCF@PropFamilies?$AA@
 ??_C@_0N@CDALDCFH@advisor_type?$AA@
 ??_C@_0N@CDFKINLP@g_jail_count?$AA@
@@ -17728,6 +17749,7 @@ $L6758
 ??_C@_0N@PAECHFNN@follow_roads?$AA@
 ??_C@_0N@PCKGMCAG@RotationRing?$AA@
 ??_C@_0N@PLCJCBGE@RenderDecals?$AA@
+??_C@_0N@PMAMJMCC@ntfile?5eexec?$AA@
 ??_C@_0N@PMLHALMF@window_query?$AA@
 ??_C@_0N@POEJCLDI@tlhelp32?4dll?$AA@
 ??_C@_0O@A@Out?5of?5Memory?$AA@
@@ -17825,6 +17847,7 @@ $L6758
 ??_C@_0O@IFMHKBHG@cSC4View3DWin?$AA@
 ??_C@_0O@IJANFFFL@Assign?5Cohort?$AA@
 ??_C@_0O@IJBLDHAD@IGZWinSpinner?$AA@
+??_C@_0O@IMECDIKM@?1CharStrings?5?$AA@
 ??_C@_0O@IMFNPHJA@packedeffects?$AA@
 ??_C@_0O@INDGLODL@local_garbage?$AA@
 ??_C@_0O@IOABLHOP@retire_advice?$AA@
@@ -17884,11 +17907,13 @@ $L6758
 ??_C@_0O@NCNFDDEO@mission_money?$AA@
 ??_C@_0O@NCOLMMIF@TileVerifiers?$AA@
 ??_C@_0O@NDDOAMJN@directorysort?$AA@
+??_C@_0O@NDNIIBH@?1ItalicAngle?5?$AA@
 ??_C@_0O@NDNPNLHI@Debug?5Version?$AA@
 ??_C@_0O@NEHLPAFK@coverage_rect?$AA@
 ??_C@_0O@NFFJPCK@job_has_water?$AA@
 ??_C@_0O@NHLGBJPO@Windows?5?$CFu?4?$CFu?$AA@
 ??_C@_0O@NKEDICHL@standardfixed?$AA@
+??_C@_0O@NKMOIEBO@?1WeightVector?$AA@
 ??_C@_0O@NMLHBIPL@manualRestart?$AA@
 ??_C@_0O@NNCDFGJK@balloon_sound?$AA@
 ??_C@_0O@NNHLCBBN@?7?7?7?$CKTitle?$CK?$DN?$DN?6?$AA@
@@ -17983,6 +18008,7 @@ $L6758
 ??_C@_0P@HCDOMLCO@ET?3?5Post?9solve?$AA@
 ??_C@_0P@HDAGMFOA@combodowncolor?$AA@
 ??_C@_0P@HEDNJGJP@evade_distance?$AA@
+??_C@_0P@HIHHGDKO@?1isFixedPitch?5?$AA@
 ??_C@_0P@HILEJHGE@glFogCoordfEXT?$AA@
 ??_C@_0P@HJCNBNOJ@ScrollLeftStop?$AA@
 ??_C@_0P@HJJEILDJ@ViewWebBrowser?$AA@
@@ -20235,6 +20261,7 @@ $L6758
 ?AddProperty@cSCPropertyHolder_005FFA40@@QAEXIII_N@Z
 ?AddPropertyValue_006DBBC0@@YAXPAUcISCPropertyHolder_006DBBC0@@IH@Z
 ?AddPropertyValue_006DBBC0@@YAXPAUcISCPropertyHolder_006DBBC0@@I_J@Z
+?AddPt@@YAXPAUGlyphClass@@FFE@Z
 ?AddPt@@YAXPAUGlyphP@@FFE@Z
 ?AddQuad@cSC4TriangleParticlesEffect_005A9150@@QAEXPBUcS3DVector3_005A9150@@PBUcS3DVector2_005A9150@@IE@Z
 ?AddQuad@cSC4TriangleParticlesEffect_005A9E10@@QAEXPBUcS3DVector3_005A9E10@@PBUcS3DVector2_005A9E10@@IE@Z
@@ -60200,6 +60227,7 @@ $L6758
 ?NewHintCtx_008A6CF5@@YAPAUHintCtx_008A6CF5@@PAUMemory@@PAUInputStream_008A6CF5@@PAUFont_008A6CF5@@@Z
 ?NewInputStream_008A6CF5@@YAPAUInputStream_008A6CF5@@PAUMemory@@PAU1@JJHPAH@Z
 ?NewK@@YAPAXI@Z
+?NewNameHash@@YAPAUGlyphNames@@PAUtsiMemObject@@JP6AHPAXPBDG@Z1@Z
 ?NewNode@G90H_00485230@@QAEPAUG90N_00485230@@PBI@Z
 ?NewNode@L20@@QAEPAUN20@@ABUObj20@@@Z
 ?NewNode@h6Tbl@@QAEPAUh6Node@@PBUh6Rec7@@@Z
@@ -60255,6 +60283,7 @@ $L6758
 ?New_InputStream@@YAPAUInputStream@@PAUtsiMemObject@@PAXP6AH1PAEKK@ZJPAH@Z
 ?New_InputStream_00898CD9@@YAPAUInputStream_00898CD9@@PAUtsiMemObject_00898CD9@@PAXP6AH1PAEII@ZHPAH@Z
 ?New_T1Cache_008A3343@@YAPAXPAUtsiMemObject_008A3343@@F@Z
+?New_T1Font@@YAPAUT1Font@@PAUtsiMemObject@@PAUInputStream@@J@Z
 ?New_T1Font@@YAPAUT1Info@@PAUtsiMemObject@@PAUInputStream@@J@Z
 ?New_T2K@@YAPAUT2K@@PAUtsiMemObject@@PAUsfntClass@@PAH@Z
 ?New_T2K_00898CD9@@YAPAUT2K_00898CD9@@PAUtsiMemObject_00898CD9@@PAUsfntClass_00898CD9@@PAH@Z
@@ -65674,6 +65703,7 @@ $L6758
 ?ReadAll@cGZPropertyFile_00980AC9@@QAE_NPAVcIGZPropertyIO_00980AC9@@@Z
 ?ReadAll@cNFXMFile_00898CD9@@QAE_NPAV?$vector@EV?$allocator@E@_STL@@@_STL@@I@Z
 ?ReadAll@cStmWav@@QAE_NPAPAXPAI@Z
+?ReadAllBytes@@YAPAEPAUInputStream@@@Z
 ?ReadAll_00981052@cGZPropertyFile_00981052@@QAE_NPAVcIGZPropertyIO_00981052@@@Z
 ?ReadArray_00521C70@@YADPAULua_00521C70@@PAXH@Z
 ?ReadAt@cFontX@@QAE_NPAEII@Z
@@ -74013,11 +74043,19 @@ $L6758
 ?T1AddZones_008A35EA@@YAXPAUT1Cache_008A35EA@@JPAJHJPAUZone_008A35EA@@PAH@Z
 ?T1GlyphProc@@YAGPAUT1Font@@G@Z
 ?T1Interp@@YAXPAUT1Font@@PAEHHJJ@Z
+?T1Interp@@YAXPAUT1Font@@PAEHHPAUT1HintRec@@H@Z
+?T1NameMatch@@YAHPAXPBDG@Z
+?T1ReadMatrix@@YAXPAUT1Font@@@Z
 ?T1Sample_00743A10@@YG_NHHPAUT1Probe_00743A10@@@Z
 ?T1_8A0F13@@YAPAXPAXJJ@Z
+?T1_CharToGlyph@@YAGPAUT1Font@@G@Z
+?T1_GetBool@@YAHPAUT1Font@@PBDH@Z
+?T1_GetFixed@@YAJPAUT1Font@@PBDJ@Z
 ?T1_GetGlyph@@YAPAUGlyphClass@@PAUT1Font@@GPAF1JJ@Z
+?T1_GetGlyph@@YAPAUGlyphClass@@PAUT1Font@@GPAG1PAUT1HintRec@@H@Z
 ?T1_GetGlyph_0089B853@@YAPAUGlyphClass_0089B853@@PAXJPAG10J@Z
-?T1_GetGlyph_008A0B02@@YAPAUGlyphClass@@PAUT1Font@@GPAG1JJ@Z
+?T1_GetInt@@YAHPAUT1Font@@PBDH@Z
+?T1_GetString@@YAPADPAUT1Font@@HF@Z
 ?T1_GetUnitsPerEm@@YAGPAXG@Z
 ?T1_Release_0089B853@@YAXPAX@Z
 ?T20_alloc_00688000@@YAPAXI@Z
@@ -86479,6 +86517,7 @@ $L6758
 ?g_edgeMasks_006360C0@@3PAEA
 ?g_eff_b43d1c@@3PAUIEffMgr@@A
 ?g_emptyText_0043B200@@3QBDB
+?g_encTable@@3PAUEncEntry@@A
 ?g_endHeader@@3UcGZPropertyHeader@@A
 ?g_endName@@3PADA
 ?g_endPointError_BB3B10@@3PANA
@@ -97443,10 +97482,12 @@ _DelArr48
 _DelArr705_00711810_00711810
 _DelMem_89a8a7_008A1A4A
 _Del_89b2b6_008A1A4A
+_DeleteGlyph
 _DirectSoundCreate@12
 _DirectSoundCreate_0086A260@12
 _DirectSoundEnumerateA@8
 _Direct_Move
+_Direct_Move$F
 _DllMain@12
 _Done_8a214f
 _Done_8a2c7d
@@ -98426,9 +98467,12 @@ _Gimex_Tell_90CDDA_00A06B90@4
 _Gimex_Write_90CD8C_00A05810@12
 _Gimex_Write_90CD8C_00A05FA0@12
 _Gimex_Write_90CD8C_00A0EB10_00A0EB10@12
+_GlyphPostA
 _Glyph_Reset
 _H11GetSvc913B97
 _H11GetSvc913C46
+_HashAdd
+_HashFind
 _Hash_Done
 _Hash_Insert
 _Hash_Lookup
@@ -98453,6 +98497,7 @@ _ImmSetOpenStatus@8
 _InitInterpreter_008A6CF5
 _Ins_ALIGNPTS
 _Ins_ALIGNRP
+_Ins_AlignRelFit
 _Ins_BINOP
 _Ins_CALL
 _Ins_CINDEX
@@ -98467,6 +98512,7 @@ _Ins_DEPTH
 _Ins_DUP
 _Ins_ELSE
 _Ins_FDEF
+_Ins_FLIPPT
 _Ins_FLIPRGOFF
 _Ins_FLIPRGON
 _Ins_GC
@@ -98595,6 +98641,7 @@ _Mss_873880
 _Mss_873910
 _New19
 _NewArr705_00711810_00711810
+_NewEmptyGlyph
 _New_5e55e0_006D7690
 _New_Mem_89a594_008A1A4A
 _PECtor_67a250_00596E70
@@ -98700,6 +98747,7 @@ _PTR_FUN_00ac17ac
 _PointAndVectorToPlaneEquation_007CC290
 _Pop_89a632
 _Project
+_Project$F
 _Project_Y
 _Prop1705_00711810_00711810
 _Prop2705_00711810_00711810

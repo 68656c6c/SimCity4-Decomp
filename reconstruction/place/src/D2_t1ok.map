@@ -1,1 +1,27 @@
 # COMDATs of src/o1/_unsorted/D2_t1ok.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0N@PMAMJMCC@ntfile?5eexec?$AA@ .rdata$00AC720C
+S ??_C@_04MIPLMFDD@dup?5?$AA@ .rdata$00AC721C
+S ??_C@_0N@BPCGDIJP@?1FontMatrix?5?$AA@ .rdata$00AC7224
+S ??_C@_09OEOHHCMC@?1FullName?$AA@ .rdata$00AC7234
+S ??_C@_0P@HIHHGDKO@?1isFixedPitch?5?$AA@ .rdata$00AC7240
+S ??_C@_0O@NDNIIBH@?1ItalicAngle?5?$AA@ .rdata$00AC7250
+S ??_C@_0BF@MCPOKNGG@?1UnderlineThickness?5?$AA@ .rdata$00AC7260
+S ??_C@_0BE@JMMIOMOE@?1UnderlinePosition?5?$AA@ .rdata$00AC7278
+S ??_C@_09CEBAJKMC@?1descent?5?$AA@ .rdata$00AC728C
+S ??_C@_08EHEICNGH@?1ascent?5?$AA@ .rdata$00AC7298
+S ??_C@_04KDDPMLNH@?1em?5?$AA@ .rdata$00AC72A4
+S ??_C@_07EGKGHBPF@?1StdVW?5?$AA@ .rdata$00AC72AC
+S ??_C@_07PGGAFBFJ@?1StdHW?5?$AA@ .rdata$00AC72B4
+S ??_C@_0L@JLIIKIPL@?1StemSnapV?$AA@ .rdata$00AC72BC
+S ??_C@_0L@EPMJJHCE@?1StemSnapH?$AA@ .rdata$00AC72C8
+S ??_C@_0M@DDMGDGFM@?1BlueShift?5?$AA@ .rdata$00AC72D4
+S ??_C@_0M@BLCIKEHN@?1BlueScale?5?$AA@ .rdata$00AC72E0
+S ??_C@_0L@LMGJGDIL@?1BlueFuzz?5?$AA@ .rdata$00AC72EC
+S ??_C@_0M@EAMPPIOC@?1BlueValues?$AA@ .rdata$00AC72F8
+S ??_C@_0O@NKMOIEBO@?1WeightVector?$AA@ .rdata$00AC7304
+S ??_C@_03EEIMOCJG@?9?$HM?5?$AA@ .rdata$00AC7314
+S ??_C@_03FNKIOGHE@RD?5?$AA@ .rdata$00AC7318
+S ??_C@_07BCKOIBKF@?1Subrs?5?$AA@ .rdata$00AC731C
+S ??_C@_0O@IMECDIKM@?1CharStrings?5?$AA@ .rdata$00AC7324
+S ??_C@_0L@EKBGBJMD@?1Encoding?5?$AA@ .rdata$00AC7334
+S ??_C@_07JDAPEACP@?1lenIV?5?$AA@ .rdata$00AC7340

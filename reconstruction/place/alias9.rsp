@@ -180,6 +180,7 @@
 "/alternatename:?AddPropRequester_006F3410@cSC4PropDeveloper_006F3410@@UAE_NPAVcISC4PropRequester_006F3410@@@Z=?Add@S_6F21C0_006F21C0@@QAEXPAUO_6F21C0_006F21C0@@@Z"
 "/alternatename:?AddPropertyValue_006DBBC0@@YAXPAUcISCPropertyHolder_006DBBC0@@IH@Z=?F005FE4F0@@YAXPAUA_005FE4F0@@HH@Z"
 "/alternatename:?AddPropertyValue_006DBBC0@@YAXPAUcISCPropertyHolder_006DBBC0@@I_J@Z=?F005FE450@@YAXPAUA_005FE450@@HHH@Z"
+"/alternatename:?AddPt@@YAXPAUGlyphClass@@FFE@Z=?AddPt@@YAXPAUGlyphP@@FFE@Z"
 "/alternatename:?AddQuad@cSC4TriangleParticlesEffect_005A9E10@@QAEXPBUcS3DVector3_005A9E10@@PBUcS3DVector2_005A9E10@@IE@Z=?AddQuad@cSC4TriangleParticlesEffect_005A9150@@QAEXPBUcS3DVector3_005A9150@@PBUcS3DVector2_005A9150@@IE@Z"
 "/alternatename:?AddRadiusEffect_005e4130_0068BB30@@YAXHHHMMMMH@Z=?FUN_005e3d80_005E4130_005E4130@@YAXPAUGrid_005E4130_005E4130@@HHHHMMM@Z"
 "/alternatename:?AddRect@cSC4CellRegion_005C5380@@QAEXABU?$SC4Rect_005C5380@H@@_N@Z=?AddRect@cSC4CellRegion_005C5140@@QAEXABUcCellRect_005C5140@@_N@Z"
@@ -952,4 +953,3 @@
 "/alternatename:?Alloc_005b9fc0@AL_00615360@@QAEPAXI@Z=?Allocate@Alloc_FC0@@QAEPAII@Z"
 "/alternatename:?Alloc_005b9fc0@AL_00615490@@QAEPAXI@Z=?Allocate@Alloc_FC0@@QAEPAII@Z"
 "/alternatename:?Alloc_005b9fc0@AL_00615A90@@QAEPAXI@Z=?Allocate@Alloc_FC0@@QAEPAII@Z"
-"/alternatename:?Alloc_005b9fc0@AL_00683830@@QAEPAXI@Z=?Allocate@Alloc_FC0@@QAEPAII@Z"

@@ -1,3 +1,7 @@
+"/alternatename:?Use@C006CAAF0@@QAEXPAUG155List_006CAAF0@@@Z=?F@G190_S_006C62F0@@QAEXPAUG190_H_006C62F0@@@Z"
+"/alternatename:?Use@G113S_004E1DA0@@QAE_NPAUG113B_004E1DA0@@@Z=?AddBank@G1735_Sys1BB0_004E1BB0@@QAE_NPAUG1735_Bank1BB0_004E1BB0@@@Z"
+"/alternatename:?Use@G143_006F61F0@@QAEXHHH@Z=?F@G159_S_006F6110_006F6110@@QAEXHHM@Z"
+"/alternatename:?Use@G155_004A3AF0@@QAEXPAUG155List_004A3AF0@@@Z=?RemoveAndRelease@G102S_004A28A0@@QAEXPAUG102S_L_004A28A0@@@Z"
 "/alternatename:?Use@G82_00685CF0@@QAEXPAUG82T_00685CF0@@@Z=?UpdateKeyList@cSCResourceCatalogView_00685AE0@@QAEXPAUcGZPersistResourceKey@@@Z"
 "/alternatename:?UseNextChunk_007FDCB0@cNodePool_007FDCB0@@QAEPAXXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?Use_006991A0@G137Self_00699E20@@QAEXI@Z=?CreateDeveloper@G1724_006991A0_006991A0@@QAEXH@Z"
@@ -519,4 +523,3 @@
 "/alternatename:?_M_erase@?$_Rb_tree@JJU?$_Identity@J@_STL@@UcVertexIndexLess_0073DFF0_0073DFF0@@V?$allocator@J@2@@_STL@@AAEXPAU?$_Rb_tree_node@J@2@@Z=?Erase_0065E740@RbTree_0065E740_007E6030@@QAEXPAURbNode_0065E740_007E6030@@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@JJU?$_Identity@J@_STL@@UcVertexIndexLess_0073E350@@V?$allocator@J@2@@_STL@@AAEXPAU?$_Rb_tree_node@J@2@@Z=?Erase_0065E740@RbTree_0065E740_007E6030@@QAEXPAURbNode_0065E740_007E6030@@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@JU?$pair@$$CBJJ@_STL@@U?$_Select1st@U?$pair@$$CBJJ@_STL@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@_STL@@@2@@Z=?_M_erase@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHH@_STL@@@2@@Z"
-"/alternatename:?_M_erase@?$_Rb_tree@JU?$pair@$$CBJUMacroRecord_00679AB0_00679AB0@@@_STL@@U?$_Select1st@U?$pair@$$CBJUMacroRecord_00679AB0_00679AB0@@@_STL@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUMacroRecord_00679AB0_00679AB0@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJUMacroRecord_00679AB0_00679AB0@@@_STL@@@2@@Z=?Erase@G255_00676EA0@@QAEXPAUG255N_00676EA0@@@Z"

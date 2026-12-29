@@ -1,3 +1,12 @@
+/INCLUDE:??_C@_08EPLPLIE@writeLog?$AA@
+/INCLUDE:??_C@_08FAMEJMP@Japanese?$AA@
+/INCLUDE:??_C@_08FBANCDLK@Czerwiec?$AA@
+/INCLUDE:??_C@_08FCJOHNBN@Minidump?$AA@
+/INCLUDE:??_C@_08FCPPFJIK@0x?$CF08lx?0?$AA@
+/INCLUDE:??_C@_08FEOGBFBO@Portuges?$AA@
+/INCLUDE:??_C@_08FGAFNLNC@linesize?$AA@
+/INCLUDE:??_C@_08FHDPEBCL@Dezembro?$AA@
+/INCLUDE:??_C@_08FHNEKIKJ@?5http?3?1?1?$AA@
 /INCLUDE:??_C@_08FIJNFNAN@?$DMFamily?$DO?$AA@
 /INCLUDE:??_C@_08FJHKGEJA@tankshot?$AA@
 /INCLUDE:??_C@_08FJPNLBPD@MSpanish?$AA@
@@ -210,6 +219,7 @@
 /INCLUDE:??_C@_09CCNNLDNI@High?5Tech?$AA@
 /INCLUDE:??_C@_09CDCGKFGG@Singapore?$AA@
 /INCLUDE:??_C@_09CDEOFHAD@ga_health?$AA@
+/INCLUDE:??_C@_09CEBAJKMC@?1descent?5?$AA@
 /INCLUDE:??_C@_09CEGAKJMA@fontcolor?$AA@
 /INCLUDE:??_C@_09CEIGDGFL@GZWinText?$AA@
 /INCLUDE:??_C@_09CHHLAMAE@colordark?$AA@
@@ -387,6 +397,7 @@
 /INCLUDE:??_C@_09ODHFGFHD@noOverlap?$AA@
 /INCLUDE:??_C@_09ODHPKJOG@togglebtn?$AA@
 /INCLUDE:??_C@_09OEHPAIPD@helvetica?$AA@
+/INCLUDE:??_C@_09OEOHHCMC@?1FullName?$AA@
 /INCLUDE:??_C@_09OFBAPDNF@?f?$JI?$JP?f?$JM?$JP?e?$IF?$KN?$AA@
 /INCLUDE:??_C@_09OFCKDEJO@WinSC4App?$AA@
 /INCLUDE:??_C@_09OGDMPJBP@transient?$AA@
@@ -1018,6 +1029,7 @@
 /INCLUDE:??_C@_0BE@IMIANMFE@standardhilitefixed?$AA@
 /INCLUDE:??_C@_0BE@IOOLDPKB@PipeBridgeExemplars?$AA@
 /INCLUDE:??_C@_0BE@JHCMMHOH@l_road_congestion_h?$AA@
+/INCLUDE:??_C@_0BE@JMMIOMOE@?1UnderlinePosition?5?$AA@
 /INCLUDE:??_C@_0BE@JOGLBAPK@nothing?5to?5reoccupy?$AA@
 /INCLUDE:??_C@_0BE@JPKOGDIE@RoadBridgeExemplars?$AA@
 /INCLUDE:??_C@_0BE@KAKLHBIB@g_incinerator_count?$AA@
@@ -1150,6 +1162,7 @@
 /INCLUDE:??_C@_0BF@LDDLGHON@glMultiTexCoord4fARB?$AA@
 /INCLUDE:??_C@_0BF@LGMJOPAF@mission_mayor_rating?$AA@
 /INCLUDE:??_C@_0BF@LMHDBINB@Add?5Water?5Constraint?$AA@
+/INCLUDE:??_C@_0BF@MCPOKNGG@?1UnderlineThickness?5?$AA@
 /INCLUDE:??_C@_0BF@MDJGNFNC@ga_street_congestion?$AA@
 /INCLUDE:??_C@_0BF@MDLLKGPA@trip_pollution_water?$AA@
 /INCLUDE:??_C@_0BF@MJJPEDNC@labelfontcolornormal?$AA@
@@ -1802,12 +1815,3 @@
 /INCLUDE:??_C@_0CD@GOPJEBHD@TRACK?5ERROR?3?5kTrackCmdSub?5lDestR@
 /INCLUDE:??_C@_0CD@HCGOMABP@TRACK?5ERROR?3?5kTrackCmdMul?5lDestR@
 /INCLUDE:??_C@_0CD@HOIACOHN@?$HM?5?5?5?$CL?5transient?5effect?0?5f?$CI?$CFd?$CJ?3?5?$CF@
-/INCLUDE:??_C@_0CD@KPLPGJON@kBackingStoreMaxZoomBuildingsPro@
-/INCLUDE:??_C@_0CD@LALAPGMF@TRACK?5ERROR?3?5kTrackCmdDiv?5lDestR@
-/INCLUDE:??_C@_0CD@MBOJDPIG@TRACK?5ERROR?3?5kTrackCmdXor?5lDestR@
-/INCLUDE:??_C@_0CD@MEPHDIMJ@Application?1module?5debug?5version@
-/INCLUDE:??_C@_0CD@MFKKDJDC@TRACK?5ERROR?3?5kTrackCmdAdd?5lDestR@
-/INCLUDE:??_C@_0CD@MGIJBKLO@kTrackCmdSeqGroupKill?3?5No?5group?5@
-/INCLUDE:??_C@_0CD@MNHHIIP@TRACK?5ERROR?3?5kTrackCmdLess?5lSrcR@
-/INCLUDE:??_C@_0CD@MPJNOFOG@TRACK?5ERROR?3?5kTrackCmdNand?5lSrcR@
-/INCLUDE:??_C@_0CD@NFALEGIB@TRACK?5ERROR?3?5kTrackCmdNor?5lDestR@
