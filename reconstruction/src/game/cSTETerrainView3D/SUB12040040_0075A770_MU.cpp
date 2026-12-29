@@ -14,9 +14,9 @@ public:
 extern "C" int __cdecl atoi(const char *);
 extern "C" double __cdecl atof(const char *);
 struct C3Cmd_0075A770 { V1 V1 V1 virtual int Count(); V4 V4 V1 V1 virtual void s14(int); V1 virtual ZRS_0075A770_0075A770 *Get(int); };
-struct C3This_0075A770 { V16 virtual void Level_0075A770(int, int, float); virtual void Unlevel_0075A770(int, int); bool f(C3Cmd_0075A770 *); };
+struct C3This_0075A770 { V16 virtual void Level_0075A770(int, int, float); virtual void Unlevel_0075A770(int, int); bool HandleCheatCommand(C3Cmd_0075A770 *); };
 #pragma code_seg(".text$0075A770")
-bool C3This_0075A770::f(C3Cmd_0075A770 *c)
+bool C3This_0075A770::HandleCheatCommand(C3Cmd_0075A770 *c)
 {
     if (c->Count() > 0)
     {

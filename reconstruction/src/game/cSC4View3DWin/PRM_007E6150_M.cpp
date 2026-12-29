@@ -7,10 +7,10 @@ struct G172W_007E6150 {
     virtual void SetZoom(int z);
     char pad_0x4[0xf0 - 4]; G172C_007E6150* cam;
     char pad_0xf4[0x364 - 0xf4]; int zmin; int zmax;
-    bool F(int lo, int hi);
+    bool SetZoomLimits(int lo, int hi);
 };
 #pragma code_seg(".text$007E6150")
-bool G172W_007E6150::F(int lo, int hi)
+bool G172W_007E6150::SetZoomLimits(int lo, int hi)
 {
     zmin = lo;
     zmax = hi;

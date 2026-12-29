@@ -13,10 +13,10 @@ extern const char DAT_00a87099[];
 extern const char *DAT_00b07ef0;
 struct G197S_00456860 { int pad; G197V_00456860 v; };
 struct G197A_00456860 {
-    bool F(G197S_00456860 *s);
+    bool DoLoadCityUI(G197S_00456860 *s);
 };
 #pragma code_seg(".text$00456860")
-bool G197A_00456860::F(G197S_00456860 *s)
+bool G197A_00456860::DoLoadCityUI(G197S_00456860 *s)
 {
     G197S_00456860 *ss = *(G197S_00456860 * volatile *)&s;
     void *k = (void *)&s;

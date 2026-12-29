@@ -25,10 +25,10 @@ struct G120_00448010 {
     int f84;
     char pad_0x88[0x8c - 0x88];
     char f8c;
-    bool M();
+    bool Init();
 };
 #pragma code_seg(".text$00448010")
-bool G120_00448010::M()
+bool G120_00448010::Init()
 {
     if (!f2c) {
         f2c = true;

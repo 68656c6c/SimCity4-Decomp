@@ -110,7 +110,7 @@ struct O71_00710540 { V1 V1 V1 virtual PH71_00710540* GetProps(); };
 char FUN_005ff510_00710540(PH71_00710540*, unsigned, Vec71_00710540*);
 void FUN_0090cf63_00710540(void*);
 #pragma code_seg(".text$00710540")
-char __stdcall FUN_00710540_00710540(O71_00710540* a, O71_00710540* b)
+char __stdcall AreLotsConnected_00710540(O71_00710540* a, O71_00710540* b)
 {
     Vec71_00710540 A, B;
     A.b = 0;

@@ -3,7 +3,7 @@ struct G78S_007E6E00 { virtual void v0(); virtual void v1(); virtual void v2(); 
 void __cdecl G78Fn_0078E2F0(int, int);
 extern G78S_007E6E00 *DAT_00b43c94;
 #pragma code_seg(".text$007E6E00")
-void __cdecl G78F_007E6E00()
+void __cdecl DoBudgetFailure_007E6E00()
 {
 	G78O_007E6E00 o;
 	o.Ctor_005F9320(0, 0, 1, 1);

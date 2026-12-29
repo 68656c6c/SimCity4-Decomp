@@ -342,7 +342,7 @@ struct Obj11
 	Obj11 *fn8B02B0(int);
 	bool fn8B0410(int key, cIUnk2 **o1, cIStr *s1, cIStr *s2, uint32_t *o5, uint32_t *o6, char *o7);
 	char fn8B04A0(int key);
-	bool fn8B04E0(int key, bool v);
+	bool SetScriptAutoYieldEnabled(int key, bool v);
 };
 
 #pragma code_seg(".text$008B0160")
@@ -412,7 +412,7 @@ char Obj11::fn8B04A0(int key)
 }
 
 #pragma code_seg(".text$008B04E0")
-bool Obj11::fn8B04E0(int key, bool v)
+bool Obj11::SetScriptAutoYieldEnabled(int key, bool v)
 {
 	cDbgMap *m = &FLD(cDbgMap, 0x3c);
 	cMapIt it = m->find(key);

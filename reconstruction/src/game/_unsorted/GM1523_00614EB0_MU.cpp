@@ -319,7 +319,7 @@ void  FUN_00613030_00614EB0(undefined4 arg1, int arg2);
 void  FUN_006130e0_00614EB0(undefined4 arg1, int arg2);
 void __fastcall FUN_00613140_00614EB0(int arg1);
 undefined4 * __fastcall FUN_00613330_00614EB0(undefined4 *arg1);
-/* WARNING: Removing unreachable block (ram,0x00613595) */ void __fastcall FUN_00613450_00614EB0(int *arg1, int _edx, char arg2);
+/* WARNING: Removing unreachable block (ram,0x00613595) */ void __fastcall QueueRemovals_00613450_00614EB0(int *arg1, int _edx, char arg2);
 undefined4  FUN_00613750_00614EB0(...);
 void __fastcall FUN_00613770_00614EB0(int arg1, int _edx, int arg2, uint arg3, undefined4 arg4);
 void  FUN_00613920_00614EB0(undefined4 arg1);

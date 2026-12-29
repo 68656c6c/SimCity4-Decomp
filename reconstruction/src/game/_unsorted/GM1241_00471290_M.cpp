@@ -257,7 +257,7 @@ void __fastcall FUN_00471ba0(int *arg1, int _edx, uint arg2, undefined4 arg3);
 void __fastcall FUN_00472790(int arg1);
 void __fastcall FUN_004728b0(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_00472910(int *arg1, int _edx, int arg2, undefined4 *arg3);
-uint __fastcall FUN_00472a20(int arg1, int _edx, int *arg2);
+uint __fastcall Read_00472A20(int arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_00472b30(undefined4 *arg1);
 void  FUN_00472c30(...);
 void __fastcall FUN_00472cd0(int arg1, int _edx, int arg2);

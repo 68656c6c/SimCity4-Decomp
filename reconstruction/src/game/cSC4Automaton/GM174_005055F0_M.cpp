@@ -10,10 +10,10 @@ struct G174_A_005055F0 {
     virtual G174_Mv_005055F0* Mover();
     char pad_0x4[0x40 - 4];
     float px, py, pz;
-    bool F(float dt);
+    bool DoPlopJumpTick(float dt);
 };
 #pragma code_seg(".text$005055F0")
-bool G174_A_005055F0::F(float dt)
+bool G174_A_005055F0::DoPlopJumpTick(float dt)
 {
     static G174_K_005055F0 kGrav(-5.5555563e-05f);
     if (Chk(1)) return false;

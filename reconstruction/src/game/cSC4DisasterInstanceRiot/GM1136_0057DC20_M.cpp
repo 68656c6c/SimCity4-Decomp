@@ -61,10 +61,10 @@ struct O_0057DC20 { D32(a) D8(b) D1(c0) virtual void V41(Str_0057DC20 *, Str_005
 struct W_0057DC20 {
     char pad_0xad[0x4c];
     unsigned cnt;
-    void F(O_0057DC20 *o, int idx);
+    void UpdateRiotEffects(O_0057DC20 *o, int idx);
 };
 #pragma code_seg(".text$0057DC20")
-void W_0057DC20::F(O_0057DC20 *o, int idx)
+void W_0057DC20::UpdateRiotEffects(O_0057DC20 *o, int idx)
 {
     Str_0057DC20 s; SINIT(s);
     for (unsigned i = 0; i < cnt; i++) {

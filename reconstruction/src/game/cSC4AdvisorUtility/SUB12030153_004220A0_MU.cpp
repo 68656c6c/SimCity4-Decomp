@@ -31,7 +31,7 @@ extern Water_004220A0* DAT_00b43d94_004220A0; extern Poll_004220A0* DAT_00b43d9c
 extern Sim80_004220A0* DAT_00b43cec_004220A0; extern Sim90_004220A0* DAT_00b43c94_004220A0; extern Power_004220A0* DAT_00b43da0_004220A0;
 extern Budget_004220A0* DAT_00b43d64_004220A0; extern Landfill_004220A0* DAT_00b43d28_004220A0;
 Com_004220A0* FUN_0090ddf1_004220A0();
-struct cSC4AdvisorUtility_004220A0 { unsigned FUN_00421030_004220A0(); void FUN_00421ab0_004220A0(); void update_variables(); };
+struct cSC4AdvisorUtility_004220A0 { unsigned update_occupant_variables_00421030_004220A0(); void FUN_00421ab0_004220A0(); void update_variables(); };
 __forceinline float Pos0_004220A0(int x) { float v = (float)x; if (v < 0.0f) v = 0.0f; return v; }
 #pragma code_seg(".text$004220A0")
 void cSC4AdvisorUtility_004220A0::update_variables()
@@ -109,7 +109,7 @@ void cSC4AdvisorUtility_004220A0::update_variables()
     if (c < 0)
         c = 0;
     s->SetH("l_uncollected_garbage_h", c, h.p);
-    FUN_00421030_004220A0();
+    update_occupant_variables_00421030_004220A0();
     FUN_00421ab0_004220A0();
 }
 #pragma code_seg()

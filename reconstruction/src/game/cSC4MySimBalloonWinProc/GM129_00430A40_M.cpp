@@ -4,10 +4,10 @@ struct G129_C_00430A40 {
     char pad_0xad[0x1c];
     G129_W_00430A40* w;
     void Base_00430800();
-    bool F(int a, G129_M_00430A40* m);
+    bool DoWinProcMessage(int a, G129_M_00430A40* m);
 };
 #pragma code_seg(".text$00430A40")
-bool G129_C_00430A40::F(int a, G129_M_00430A40* m)
+bool G129_C_00430A40::DoWinProcMessage(int a, G129_M_00430A40* m)
 {
     bool r = false;
     if (a == w->Id()) {

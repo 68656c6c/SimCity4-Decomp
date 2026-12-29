@@ -35,7 +35,7 @@ struct VS10p : Fill<10> { virtual bool s10(void *, int) = 0; };
 
 struct Obj
 {
-	void *f997B55(uint32_t);
+	void *SystemFont(uint32_t);
 	void *f997B70(uint32_t);
 	void *f997BC4(uint32_t);
 	void *f997BDF(uint32_t);
@@ -51,7 +51,7 @@ struct Obj
 };
 
 #pragma code_seg(".text$00997B55")
-void *Obj::f997B55(uint32_t key)
+void *Obj::SystemFont(uint32_t key)
 {
 	Node *n = ((HT *)&FLD(char, 0x24))->find(&key);
 	if (n)

@@ -8,7 +8,7 @@ struct IdxVec_00596AB0 { int *b; };
 #define DAT_00b22d2c (*(IdxVec_00596AB0 *)DAT_00b22d2c__00596AB0)
 extern IdxVec_00596AB0 DAT_00b22d2c__00596AB0[];
 void FUN_0067a660_00596AB0(IdxVec_00596AB0 *v, Args_00596AB0 *a, int n);
-unsigned FUN_0067bc70_00596AB0(Token_00596AB0 *t);
+unsigned ParseUint_0067BC70_00596AB0(Token_00596AB0 *t);
 struct ResKey_00596AB0 { unsigned t; unsigned g; unsigned i; };
 struct Res_00596AB0 { V1 V1 virtual void Release(); V1 V1 virtual void Set(int v); };
 struct ResMgr_00596AB0 { V1 V1 V1 virtual bool Get(ResKey_00596AB0 *k, unsigned iid, Res_00596AB0 **out, int, int); };
@@ -25,7 +25,7 @@ void cLoadResourceCommand_00596AB0::Parse(Args_00596AB0 *a, Ctx_00596AB0 *c)
     FUN_0067a660_00596AB0(&DAT_00b22d2c, a, 1);
     int i = DAT_00b22d2c.b[0];
     Token_00596AB0 *t = a->b;
-    int id = FUN_0067bc70_00596AB0(&t[i]);
+    int id = ParseUint_0067BC70_00596AB0(&t[i]);
     ResMgr_00596AB0 * c_246 = DAT_00b43ca8_00596AB0;
     if (!c_246)
     {

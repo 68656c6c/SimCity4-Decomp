@@ -14,7 +14,7 @@ struct A_4B9_004B9EF0 : Fill_4B9_004B9EF0<14> { virtual void V17(int v) = 0; vir
 struct G2_4B9_004B9EF0 : Fill_4B9_004B9EF0<36> { virtual A_4B9_004B9EF0 *V39() = 0; };
 extern G1_4B9_004B9EF0 *g_b43ccc_004B9EF0;   // 0xB43CCC
 extern G2_4B9_004B9EF0 *g_b43cec_004B9EF0;   // 0xB43CEC
-struct T_4B9_004B9EF0 {
+struct cSC4ViewInputControlDispatch_004B9EF0 {
     void *vt;
     bool m4;
     char pad_0x5[0x1c - 5];
@@ -32,7 +32,7 @@ struct T_4B9_004B9EF0 {
     bool Shutdown();
 };
 #pragma code_seg(".text$004B9EF0")
-bool T_4B9_004B9EF0::Shutdown()
+bool cSC4ViewInputControlDispatch_004B9EF0::Shutdown()
 {
 //<<
     if (m4)

@@ -16,7 +16,7 @@ public:
     unsigned refCount;
 };
 #pragma code_seg(".text$00818490")
-int FUN_00818490_00818490(const cRZString785_00818490 &s)
+int GetDateTypeFromString_00818490(const cRZString785_00818490 &s)
 {
     struct { char b0[48], b1[48], b2[48], b3[48], b4[48], b5[240]; } k;
     unsigned size = s.size();

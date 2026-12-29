@@ -51,10 +51,10 @@ struct I8UI_00647000 {
     float m64, m68, m6c;
     char pad_0x70[0x12c - 0x70];
     I8Host_00647000 *host;
-    char f(int, I8Msg_00647000 *);
+    char DoWinProcMessage(int, I8Msg_00647000 *);
 };
 #pragma code_seg(".text$00647000")
-char I8UI_00647000::f(int a1, I8Msg_00647000 *m)
+char I8UI_00647000::DoWinProcMessage(int a1, I8Msg_00647000 *m)
 {
     if (m->type != 3)
     {
@@ -101,9 +101,9 @@ char I8UI_00647000::f(int a1, I8Msg_00647000 *m)
                     {
                         int v = w.p->Get4();
                         m23 = 1;
-                        float f = (float)v * 0.1f;
-                        m68 = f;
-                        m6c = f + m64;
+                        float DoWinProcMessage = (float)v * 0.1f;
+                        m68 = DoWinProcMessage;
+                        m6c = DoWinProcMessage + m64;
                     }
                     if (w.p)
                     {

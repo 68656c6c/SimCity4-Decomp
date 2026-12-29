@@ -20,10 +20,10 @@ W* FUN_005f9390(unsigned* key, W* par, unsigned id);
 struct Proc {
     V4 V4 V1 virtual W* GetWin();
     int p[3]; W* m10; int q[4]; W* m24;
-    void FUN_00441ee0();
+    void exit_to_region();
 };
 #pragma code_seg(".text$00441EE0")
-void Proc::FUN_00441ee0()
+void Proc::exit_to_region()
 {
     W* win = GetWin();
     if (win != 0) win->AddRef();

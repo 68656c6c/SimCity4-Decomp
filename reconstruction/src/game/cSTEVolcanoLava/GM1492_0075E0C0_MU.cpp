@@ -308,14 +308,14 @@ uint FUN_0075ced0_0075E0C0(...);
 uint FUN_0075d190_0075E0C0(...);
 uint FUN_0075d330_0075E0C0(...);
 uint FUN_0075d680_0075E0C0(...);
-uint FUN_0075dce0_0075E0C0(...);
+uint ReadTuningParameters_0075DCE0_0075E0C0(...);
 uint FUN_0075e5b0_0075E0C0(...);
 uint FUN_0075e670_0075E0C0(...);
 uint FUN_0075e9b0_0075E0C0(...);
 uint FUN_0075ea60_0075E0C0(...);
 uint FUN_0075ebd0_0075E0C0(...);
 uint FUN_0075ed40_0075E0C0(...);
-uint FUN_0075ef10_0075E0C0(...);
+uint AddSteamEffect_0075EF10_0075E0C0(...);
 uint FUN_0075f3d0_0075E0C0(...);
 uint FUN_0075fb20_0075E0C0(...);
 uint FUN_0075fee0_0075E0C0(...);
@@ -327,7 +327,7 @@ uint FUN_007607f0_0075E0C0(...);
 uint FUN_007608d0_0075E0C0(...);
 uint FUN_007ced60_0075E0C0(...);
 uint FUN_007d2990_0075E0C0(...);
-uint FUN_007d2b50(...);
+uint PackRenderState_007D2B50(...);
 uint FUN_007d2d20_0075E0C0(...);
 uint FUN_007d31b0_0075E0C0(...);
 uint FUN_007d3290_0075E0C0(...);
@@ -418,7 +418,7 @@ struct V5_0075E0C0 { virtual int s0_0075E0C0(int,int,int,int,int); virtual int s
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0075E0C0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 struct Rect75_0075E0C0 { int x0, y0, x1, y1; bool Intersect(const Rect75_0075E0C0*, const Rect75_0075E0C0*); };
-struct PRS75_0075E0C0 { PRS75_0075E0C0* FUN_007d2b50(char,char,char,char,char,int,char,int,int,int,int,float,int,int); };
+struct PRS75_0075E0C0 { PRS75_0075E0C0* PackRenderState_007D2B50(char,char,char,char,char,int,char,int,int,int,int,float,int,int); };
 extern PRS75_0075E0C0 g75_b4d4f8_0075E0C0;
 extern char g75_b4d4e9_0075E0C0;
 struct DC75_0075E0C0 { char pad_u1[0x30]; int m30; void SetRenderState(void*); void ResetMV(); };
@@ -451,7 +451,7 @@ bool Lava75_0075E0C0::Update(DC75_0075E0C0* dc)
             {
                 if (!g75_b4d4e9_0075E0C0)
                 {
-                    g75_b4d4f8_0075E0C0.FUN_007d2b50(1,1,1,0,1,1,1,3,4,5,-1,-1.0f,1,-1);
+                    g75_b4d4f8_0075E0C0.PackRenderState_007D2B50(1,1,1,0,1,1,1,3,4,5,-1,-1.0f,1,-1);
                     g75_b4d4e9_0075E0C0 = 1;
                 }
                 dc->SetRenderState(&g75_b4d4f8_0075E0C0);

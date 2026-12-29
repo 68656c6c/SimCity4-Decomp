@@ -96,10 +96,10 @@ struct G219P_00665B60 {
     int Comp_00664bd0(const float *c, float t, float s);
     void A_00664fa0(int a, int b, float *c, int d);
     void B_00665130(int a, int b, float *c, float *d, int e);
-    bool F(int a, int b, int c);
+    bool GZOnMouseMove(int a, int b, int c);
 };
 #pragma code_seg(".text$00665B60")
-bool G219P_00665B60::F(int a, int b, int c)
+bool G219P_00665B60::GZOnMouseMove(int a, int b, int c)
 {
     if (f0) {
         color = Comp_00664bd0(col, t, s);

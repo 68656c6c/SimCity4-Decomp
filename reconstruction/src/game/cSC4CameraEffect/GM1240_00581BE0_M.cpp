@@ -5,10 +5,10 @@ extern char DAT_00b43dd0[];
 void __fastcall G75_Fn_007CD810(void*);
 struct G75_00581BE0 {
 	char pad_0xad[0x14]; char d[13]; char b; char c;
-	void Fn(int);
+	void ApplyEffect(int);
 };
 #pragma code_seg(".text$00581BE0")
-void G75_00581BE0::Fn(int)
+void G75_00581BE0::ApplyEffect(int)
 {
     if (c)
     {

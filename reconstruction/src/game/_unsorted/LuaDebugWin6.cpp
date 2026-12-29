@@ -325,7 +325,7 @@ struct Obj9 : cWinV
 	bool BaseShutdown();
 	bool fn8AEDE0();
 	bool fn8AEF30();
-	bool fn8AF120();
+	bool Init_008AF120();
 	bool fn8AFA90();
 };
 
@@ -374,7 +374,7 @@ bool Obj9::fn8AEF30()
 }
 
 #pragma code_seg(".text$008AF120")
-bool Obj9::fn8AF120()
+bool Obj9::Init_008AF120()
 {
 	if (!IsInitialized())
 	{

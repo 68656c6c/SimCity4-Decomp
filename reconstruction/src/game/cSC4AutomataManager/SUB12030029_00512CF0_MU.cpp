@@ -242,15 +242,15 @@ typedef struct _iobuf_00512CF0 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define POPCOUNT(x) (0)
 void __fastcall FUN_0050f9c0_00512CF0(int arg1, int _edx, uint *arg2, int *arg3);
 undefined4 __fastcall FUN_00511990_00512CF0(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ /* WARNING: Restarted to delay deadcode elimination for space: stack */ void  FUN_00512cf0_00512CF0(...);
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ /* WARNING: Restarted to delay deadcode elimination for space: stack */ void  ReadTuningParameters_00512CF0(...);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00515290_00512CF0(int arg1, int _edx, int *arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_00515400_00512CF0(int arg1, int _edx, float *arg2, float arg3, undefined1 *arg4);
 undefined1 __fastcall FUN_00515a80_00512CF0(int *arg1);
 undefined4 __fastcall FUN_005179c0_00512CF0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, int arg4, int *arg5);
 void __fastcall FUN_00518dc0_00512CF0(int *arg1);
-undefined4 __fastcall FUN_0051bd50_00512CF0(int arg1, int _edx, int *arg2);
+undefined4 __fastcall HandleRemoveAutomaton_0051BD50_00512CF0(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0051c090_00512CF0(int arg1);
-undefined4 __fastcall FUN_0051c5d0_00512CF0(int arg1, int _edx, uint arg2, uint arg3);
+undefined4 __fastcall ImportLotFlags_0051C5D0_00512CF0(int arg1, int _edx, uint arg2, uint arg3);
 undefined4  FUN_0051d970_00512CF0(int arg1, undefined4 *arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00524180_00512CF0(int *arg1);
 uint  FUN_00526960_00512CF0(int *arg1, int *arg2);
@@ -446,7 +446,7 @@ struct VF972j_00512CF0 { int *b; int *e; int *c; void FUN_004641b0(int *, unsign
 #define GB972_00512CF0(id, g) ABI_005fd3c0_00512CF0((int)pp, (int)(id), (int)&(g))
 #define GC972_00512CF0(id, g) ABI_005fd390_00512CF0((int)pp, (int)(id), (int)&(g))
 #pragma code_seg(".text$00512CF0")
-void  FUN_00512cf0_00512CF0()
+void  ReadTuningParameters_00512CF0()
 {
     Mgr972j_00512CF0 *m = *(Mgr972j_00512CF0 **)&DAT_00b43ca8_00512CF0;
     Res972j_00512CF0 *res;

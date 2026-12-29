@@ -255,7 +255,7 @@ uint __fastcall FUN_006ea3f0(int param_1, int _edx, undefined4 param_2, int *par
 undefined4 __fastcall FUN_006ea950(int param_1);
 undefined4 __fastcall FUN_006eaa60(int param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_006eb350(int param_1, int _edx, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5);
-undefined4  FUN_006eb580(int *param_1);
+undefined4  SetPowerPlantFundingPercentage_006EB580(int *param_1);
 void __fastcall FUN_006eba30(int param_1, int _edx, undefined4 *param_2, float *param_3, undefined4 *param_4, undefined4 *param_5);
 void __fastcall FUN_006ebc10(int param_1);
 void __fastcall FUN_006ebd00(int param_1);
@@ -264,7 +264,7 @@ void __fastcall FUN_006ec530(int *param_1, int _edx, int *param_2);
 void __fastcall FUN_006ec570(int *param_1);
 void  FUN_006ec820(float *param_1, int *param_2);
 /* WARNING: Removing unreachable block (ram,0x006ecfc2) */ /* WARNING: Removing unreachable block (ram,0x006ecfca) */ /* WARNING: Removing unreachable block (ram,0x006ed052) */ /* WARNING: Removing unreachable block (ram,0x006ed06a) */ /* WARNING: Removing unreachable block (ram,0x006ed080) */ /* WARNING: Removing unreachable block (ram,0x006ed0a6) */ /* WARNING: Removing unreachable block (ram,0x006ed0b4) */ /* WARNING: Removing unreachable block (ram,0x006ed0cf) */ /* WARNING: Removing unreachable block (ram,0x006ed108) */ void __fastcall FUN_006ecc50(int *param_1, int _edx, int *param_2);
-void __fastcall FUN_006ed120(int *param_1, int _edx, int *param_2);
+void __fastcall GetPowerPlants_006ED120(int *param_1, int _edx, int *param_2);
 void __fastcall FUN_006ed1c0(int param_1);
 undefined4 __fastcall FUN_006edb40(int param_1);
 undefined4 * __fastcall FUN_006ef7b0(undefined4 *param_1);

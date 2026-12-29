@@ -295,7 +295,7 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 undefined4 __fastcall FUN_00466980(int arg1);
-void __fastcall FUN_00466a20(int *arg1);
+void __fastcall DoDemolishOccupantEffect_00466A20(int *arg1);
 undefined4  FUN_00466a90(...);
 void __fastcall FUN_00466b90(int arg1, int _edx, undefined4 *arg2);
 void  FUN_00466c50(undefined4 arg1);
@@ -338,7 +338,7 @@ uint FUN_004422a0(...);
 uint FUN_00442640(...);
 uint FUN_00442e40(...);
 uint FUN_00466700(...);
-uint FUN_00466cd0(...);
+uint ReadProperties_00466CD0(...);
 uint FUN_004672e0(...);
 uint FUN_00467720(...);
 uint FUN_00467a50(...);

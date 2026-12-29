@@ -28,10 +28,10 @@ struct G125T_0043F2B0 {
     char f0f;
     int f10;
     int f14;
-    bool F(G125St_0043F2B0 *s);
+    bool Read(G125St_0043F2B0 *s);
 };
 #pragma code_seg(".text$0043F2B0")
-bool G125T_0043F2B0::F(G125St_0043F2B0 *s)
+bool G125T_0043F2B0::Read(G125St_0043F2B0 *s)
 {
     short ver;
     s->R1c(&ver);

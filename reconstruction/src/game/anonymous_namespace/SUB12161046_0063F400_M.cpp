@@ -42,7 +42,7 @@ extern "C" char FUN_005ff510(void *props, unsigned id, IntVec *out);
 extern "C" char FUN_005ffcc0(void *props, unsigned id, FloatVec *out);
 extern "C" void FUN_005d77a0(Pt63F *center, Pt63F *p, float angle, Pt63F *out);
 #pragma code_seg(".text$0063F400")
-void FUN_0063f400(unsigned key, HM63 *map)
+void ReadSupportStructureInfo_0063F400(unsigned key, HM63 *map)
 {
     struct Vecs { IntVec ids; FloatVec coords; } v;
     IntVec &ids = v.ids;

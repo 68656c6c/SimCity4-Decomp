@@ -41,10 +41,10 @@ struct It6E_006E9520 { char pad_0xad[0x14]; float f14; Lot6E_006E9520 *GetLot();
 struct T6E_006E9520 {
     char pad_0xad[0x44];
     std::list<It6E_006E9520 *> l;
-    bool F(float *out, int *p);
+    bool GetLeastEfficientPort(float *out, int *p);
 };
 #pragma code_seg(".text$006E9520")
-bool T6E_006E9520::F(float *out, int *p)
+bool T6E_006E9520::GetLeastEfficientPort(float *out, int *p)
 {
     bool r = false;
     if (l.begin() != l.end())

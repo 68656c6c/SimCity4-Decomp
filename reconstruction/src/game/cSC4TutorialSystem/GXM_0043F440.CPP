@@ -10,11 +10,11 @@ struct cOwner_0043F440
 {
     uint8_t pad0[0x40];
     cIObject_0043F440 *obj;
-    void Func();
+    void ShowUIHintsForUsers();
 };
 
 #pragma code_seg(".text$0043F440")
-void cOwner_0043F440::Func()
+void cOwner_0043F440::ShowUIHintsForUsers()
 {
     cIObject_0043F440 *o = obj;
     if (o)

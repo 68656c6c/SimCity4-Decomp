@@ -25,7 +25,7 @@ struct Picker_00665E80 { V1 virtual void AddRef(); virtual void Release(); V16 V
   char pad_0xad4[0xd4]; char d8; char d9; char pad_0xada[0x3a]; int m114;
   void Base(); void SetColor(int); };
 #pragma code_seg(".text$00665E80")
-int FUN_00665e80_00665E80(int color)
+int PickColor_00665E80(int color)
 {
     AR_00665E80 sm;
     Rect_00665E80 r2;

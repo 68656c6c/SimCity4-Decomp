@@ -5,7 +5,7 @@ typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef 
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 void __fastcall FUN_0053d030(int *arg1, int _edx, int arg2, byte arg3, byte arg4, byte arg5);
-void __fastcall FUN_0053d060(int *arg1, int _edx, undefined4 arg2, uint arg3, byte arg4, byte arg5, byte arg6);
+void __fastcall GetStopPoint_0053D060(int *arg1, int _edx, undefined4 arg2, uint arg3, byte arg4, byte arg5, byte arg6);
 byte __fastcall FUN_0053d0a0(int arg1, int _edx, int arg2);
 void  FUN_0053d0c0();
 void  FUN_0053d100(uint arg1, uint *arg2, undefined1 *arg3, undefined1 *arg4, undefined1 *arg5);
@@ -28,7 +28,7 @@ int  FUN_0053e650(uint arg1);
 int FUN_0053e740(...);
 /* WARNING: Removing unreachable block (ram,0x0053e891) */ int  FUN_0053e870(uint arg1, char arg2, undefined4 *arg3);
 /* WARNING: Removing unreachable block (ram,0x0053e9b1) */ int  FUN_0053e990(uint arg1, char arg2, undefined4 *arg3);
-int  FUN_0053eaa0(int arg1, byte arg2, byte arg3);
+int  GetLaneCount_0053EAA0(int arg1, byte arg2, byte arg3);
 uint  FUN_0053eb30();
 void  FUN_0053ebb0(int *arg1);
 void  FUN_0053ec40(float arg1, float arg2, float arg3);

@@ -16,7 +16,7 @@ void __cdecl FUN_005ffcc0(Cfg_00758990 *c, unsigned k, void *out);
 void __cdecl FUN_00757300();
 void __cdecl FUN_0090cf63(void *p);
 #pragma code_seg(".text$00758990")
-void FUN_00758990()
+void ReadTuningParameters_00758990()
 {
 	Rec_00758990 *p;
 	unsigned id[3];

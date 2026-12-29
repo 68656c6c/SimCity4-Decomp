@@ -156,11 +156,11 @@ struct Advice_0043EC30 {
   V4 V4 V4 V1 V1 V1 virtual char Has_0043EC30(int f);
   V4 V4 virtual void Show(cI206077D2_0043EC30 *d);
   char pad_0x4[0x84]; int m88; uint32_t m8c;
-  char FUN_0043ec30();
+  char GetTrigger();
 };
 
 #pragma code_seg(".text$0043EC30")
-char Advice_0043EC30::FUN_0043ec30()
+char Advice_0043EC30::GetTrigger()
 {
     Scr_0043EC30 *scr = DAT_00b207c0_0043EC30;
     scr->Lock(this);

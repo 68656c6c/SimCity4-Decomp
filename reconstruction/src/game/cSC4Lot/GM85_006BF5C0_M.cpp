@@ -4,10 +4,10 @@ struct G85A_006BF5C0 { virtual void e0(); virtual void e1(); virtual void e2(); 
 extern G85A_006BF5C0 *DAT_00b43d68;
 struct G85_006BF5C0 {
 	char pad_0xad[0x24]; float f24, f28, f2c;
-	void M(float a);
+	void SetAltitude(float a);
 };
 #pragma code_seg(".text$006BF5C0")
-void G85_006BF5C0::M(float a)
+void G85_006BF5C0::SetAltitude(float a)
 {
 	if (0.001 < fabs(a - f24)) {
 		f24 = a;

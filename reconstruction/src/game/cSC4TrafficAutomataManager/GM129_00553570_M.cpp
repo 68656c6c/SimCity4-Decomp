@@ -21,10 +21,10 @@ struct G129_C_00553570 {
     int fpad[7];
     G129_Sub_00553570 sub;
     bool Base_0050CB80(G129_S_00553570* s);
-    bool F(G129_S_00553570* s);
+    bool Write(G129_S_00553570* s);
 };
 #pragma code_seg(".text$00553570")
-bool G129_C_00553570::F(G129_S_00553570* s)
+bool G129_C_00553570::Write(G129_S_00553570* s)
 {
     s->vfn_0x1c(3);
     bool r = Base_0050CB80(s);

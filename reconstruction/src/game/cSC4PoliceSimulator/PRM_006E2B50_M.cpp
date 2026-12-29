@@ -22,10 +22,10 @@ struct G232_006E2B50 {
     char pad_0x8c[0xe0 - 0x8c];
     int e0, e4, e8, ec, f0;
     void Update_006E1240();
-    void F();
+    void ProcessMonthlyCrimeStats();
 };
 #pragma code_seg(".text$006E2B50")
-void G232_006E2B50::F()
+void G232_006E2B50::ProcessMonthlyCrimeStats()
 {
     if (ec > 0)
     {

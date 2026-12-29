@@ -17,7 +17,7 @@ void FUN_005ab970(int,int,u32);
 void FUN_005abad0(int,int,u32);
 void __fastcall FUN_005abd50(int*,int,u32,u32);
 int FUN_005b2390();
-void FUN_005b2200();
+void SetVoidParams_005B2200();
 void FUN_005af940();
 void FUN_005b1c80();
 void FUN_005b2440();

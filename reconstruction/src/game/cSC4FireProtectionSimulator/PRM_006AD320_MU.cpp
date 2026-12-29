@@ -142,10 +142,10 @@ extern float DAT_00a80aa0_006AD320;
 extern float DAT_00a84d2c_006AD320;
 struct C_006AD320_006AD320 {
     char pad_0xad[0x68]; R_006AD320_006AD320 *r; char pad_0x6c[0x90 - 0x6c]; float f90, f94;
-    void F();
+    void ProtectionEndOfCycle();
 };
 #pragma code_seg(".text$006AD320")
-void C_006AD320_006AD320::F()
+void C_006AD320_006AD320::ProtectionEndOfCycle()
 {
     A_006AD320_006AD320 *a = DAT_00b43dc0_006AD320;
     a->M12(0x2a11d203, (int)(f94 * 1.0e+02f));

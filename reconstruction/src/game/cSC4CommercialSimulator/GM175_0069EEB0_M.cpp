@@ -11,10 +11,10 @@ struct G175_M_0069EEB0 {
 struct G175_P_0069EEB0 { void H(int v); };
 struct G175_T_0069EEB0 {
 	int pad[6]; char pad_0xad2[4]; char flag;
-	bool F(G175_M_0069EEB0 *m);
+	bool DoMessage(G175_M_0069EEB0 *m);
 };
 #pragma code_seg(".text$0069EEB0")
-bool G175_T_0069EEB0::F(G175_M_0069EEB0 *m)
+bool G175_T_0069EEB0::DoMessage(G175_M_0069EEB0 *m)
 {
 	switch (m->Type()) {
 	case 0x66956810:

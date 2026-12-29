@@ -23,12 +23,12 @@ struct G230F_C_006AF810 {
     char pad_0xad[0x40]; G230F_L_006AF810 *l;
     char pad_0x44[0x60 - 0x44]; unsigned char f60; char pad_0xad3[7];
     int f68; int f6c; unsigned f70; unsigned f74;
-    void Fn_006AF810();
+    void EndOfCycle();
     void Fn_006AE940();
     void Fn_006AF150();
 };
 #pragma code_seg(".text$006AF810")
-void G230F_C_006AF810::Fn_006AF810()
+void G230F_C_006AF810::EndOfCycle()
 {
     if (f6c != 0) f60 = (unsigned char)(f68 / f6c); else f60 = 0;
     f6c = 0;

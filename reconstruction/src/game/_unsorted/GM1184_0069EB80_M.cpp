@@ -279,7 +279,7 @@ bool __fastcall FUN_0069d920(int arg1, int _edx, int *arg2);
 undefined4 __fastcall Init_0069DC10(int arg1);
 void  FUN_0069de20(int *arg1);
 void __fastcall FUN_0069e010(int arg1);
-undefined4  FUN_0069e1a0(int *arg1);
+undefined4  DoMessage_0069E1A0(int *arg1);
 undefined1 * __fastcall FUN_0069e3a0(undefined1 *arg1, int _edx, undefined1 *arg2);
 undefined4 * __fastcall FUN_0069e3f0(undefined4 *arg1, int _edx, undefined4 *arg2);
 undefined4 * __fastcall FUN_0069e440(undefined4 *arg1, int _edx, undefined4 *arg2, undefined1 *arg3);
@@ -291,10 +291,10 @@ undefined4 * __fastcall FUN_0069e720(int arg1, int _edx, uint *arg2);
 undefined4  FUN_0069e800(...);
 uint __fastcall FUN_0069e820(undefined1 *arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_0069eb20(undefined4 *arg1, int _edx, byte arg2);
-bool __fastcall FUN_0069eb80(int arg1);
+bool __fastcall Shutdown_0069EB80(int arg1);
 uint __fastcall FUN_0069ecb0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_0069ee50(undefined4 *arg1);
-undefined4 __fastcall FUN_0069eeb0(int arg1, int _edx, int *arg2);
+undefined4 __fastcall DoMessage_0069EEB0(int arg1, int _edx, int *arg2);
 undefined4  FUN_0069ef70(...);
 uint __fastcall FUN_0069ef90(int arg1);
 uint FUN_00408480(...);
@@ -440,7 +440,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$0069EB80")
-bool __fastcall FUN_0069eb80(int arg1)
+bool __fastcall Shutdown_0069EB80(int arg1)
 {
     int *pi1;
     if (*(char *)(arg1 + 0xc) != '\0')

@@ -119,7 +119,7 @@ void  FUN_007024a0_007025B0_007025B0_007025B0(int *arg1);
 undefined1  FUN_007024c0_007025B0_007025B0_007025B0(undefined4 *arg1, undefined4 arg2);
 void __fastcall FUN_00702540_007025B0_007025B0_007025B0(int *arg1);
 void __fastcall FUN_00702580_007025B0_007025B0_007025B0(int *arg1);
-void __fastcall FUN_007025b0_007025B0_007025B0_007025B0(int arg1);
+void __fastcall ReadSimulatorTunableValues_007025B0(int arg1);
 undefined4 __fastcall FUN_007026d0_007025B0_007025B0_007025B0(int arg1, int _edx, int arg2);
 float10_007025B0_007025B0_007025B0 __fastcall FUN_007026f0_007025B0_007025B0_007025B0(int *arg1);
 int  FUN_00702760_007025B0_007025B0_007025B0(int arg1, int arg2, int arg3);
@@ -244,7 +244,7 @@ struct GmSvc_007025B0_007025B0_007025B0 { GVS_007025B0_007025B0_007025B0(s0_0070
 struct GmSim_007025B0_007025B0_007025B0 { char pad_0xad[0xfc]; unsigned a, b, c; float *vec; };
 
 #pragma code_seg(".text$007025B0")
-void __fastcall FUN_007025b0_007025B0_007025B0_007025B0(GmSim_007025B0_007025B0_007025B0 *self)
+void __fastcall ReadSimulatorTunableValues_007025B0(GmSim_007025B0_007025B0_007025B0 *self)
 {
     GmRec_007025B0_007025B0_007025B0 *p;
     unsigned id[3];

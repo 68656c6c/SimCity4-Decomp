@@ -261,7 +261,7 @@ undefined4 __fastcall FUN_0073d090(int arg1, int _edx, undefined4 arg2);
 float10 __fastcall FUN_0073d210(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 float10 __fastcall FUN_0073d4f0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_0073d850(int *arg1);
-void __fastcall FUN_0073dd40(int arg1, int _edx, int *arg2);
+void __fastcall Write_0073DD40(int arg1, int _edx, int *arg2);
 void __fastcall FUN_0073ddc0(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, uint arg5, char arg6);
 undefined4 * __fastcall FUN_0073ded0(undefined4 *arg1);
 void  FUN_0073df50(...);

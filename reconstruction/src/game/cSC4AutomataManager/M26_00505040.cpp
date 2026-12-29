@@ -19,7 +19,7 @@ int FUN_00504e30(...);
 int FUN_00504e70(...);
 int FUN_00504ef0(...);
 int FUN_00504f30(...);
-void __fastcall FUN_00505040(int arg1, int _edx, undefined2 arg2);
+void __fastcall SetCallNumber_00505040(int arg1, int _edx, undefined2 arg2);
 void __fastcall FUN_00505110(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_00505140(int arg1, int _edx, undefined4 *arg2);
 int FUN_005051c0(...);
@@ -32,15 +32,15 @@ int __fastcall FUN_00505330(int arg1);
 undefined4 __fastcall FUN_00505350(int *arg1, int _edx, int arg2, int arg3);
 undefined1  IsCameraFollowUpdating_00505400();
 int FUN_00505410(...);
-undefined4 __fastcall FUN_00505480(int *arg1, int _edx, uint arg2, int *arg3);
-void __fastcall FUN_00505520(int arg1, int _edx, undefined4 *arg2);
+undefined4 __fastcall QueryInterface_00505480(int *arg1, int _edx, uint arg2, int *arg3);
+void __fastcall GetPosition_00505520(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_00505560(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_00505580(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 undefined4 __fastcall FUN_005055c0(int *arg1);
 char __fastcall FUN_00505690(int *arg1);
 void  FUN_00505730(int arg1);
-void __fastcall FUN_00505780(int *arg1, int _edx, int arg2);
-void __fastcall FUN_00505820(int *arg1);
+void __fastcall SetSpeedFromBehaviorTemplate_00505780(int *arg1, int _edx, int arg2);
+void __fastcall HandleReachedRouteDestination_00505820(int *arg1);
 void __fastcall FUN_00505880(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_00505940(int arg1);
 int FUN_004334b0(...);
@@ -81,17 +81,17 @@ void __fastcall FUN_00505240(float *arg1, int _edx, float *arg2, float *arg3);
 float10 __fastcall FUN_00505300(int arg1);
 int __fastcall FUN_00505330(int arg1);
 undefined4 __fastcall FUN_00505350(int *arg1, int _edx, int arg2, int arg3);
-undefined4 __fastcall FUN_00505480(int *arg1, int _edx, uint arg2, int *arg3);
+undefined4 __fastcall QueryInterface_00505480(int *arg1, int _edx, uint arg2, int *arg3);
 undefined4 __fastcall FUN_005055c0(int *arg1);
 char __fastcall FUN_00505690(int *arg1);
 void  FUN_00505730(int arg1);
-void __fastcall FUN_00505780(int *arg1, int _edx, int arg2);
-void __fastcall FUN_00505820(int *arg1);
+void __fastcall SetSpeedFromBehaviorTemplate_00505780(int *arg1, int _edx, int arg2);
+void __fastcall HandleReachedRouteDestination_00505820(int *arg1);
 void __fastcall FUN_00505880(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_00505940(int arg1);
 
 #pragma code_seg(".text$00505040")
-void __fastcall FUN_00505040(int arg1, int _edx, undefined2 arg2)
+void __fastcall SetCallNumber_00505040(int arg1, int _edx, undefined2 arg2)
 {
   *(undefined2 *)(arg1 + 0x2ca) = arg2;
   return;
@@ -122,7 +122,7 @@ undefined1  IsCameraFollowUpdating_00505400()
 }
 
 #pragma code_seg(".text$00505520")
-void __fastcall FUN_00505520(int arg1, int _edx, undefined4 *arg2)
+void __fastcall GetPosition_00505520(int arg1, int _edx, undefined4 *arg2)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x40);
   arg2[1] = *(undefined4 *)(arg1 + 0x44);

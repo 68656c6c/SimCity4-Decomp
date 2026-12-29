@@ -25,7 +25,7 @@ struct T_4BA_004BA940 : Base1_4BA_004BA940, Base2_4BA_004BA940 {
     char pad_0x75[0x7c - 0x75];
     char m7c[0xc];
     int m88;
-    void FUN_004ba8b0_004BA940();
+    void UpdateCursorText_004BA8B0_004BA940();
     bool DoMessage(Msg_4BA_004BA940 *m);
 };
 #pragma code_seg(".text$004BA940")
@@ -60,7 +60,7 @@ bool T_4BA_004BA940::DoMessage(Msg_4BA_004BA940 *m)
         else if ((void *)b == (void *)this && a != (void *)this)
         {
             m74 = 1;
-            FUN_004ba8b0_004BA940();
+            UpdateCursorText_004BA8B0_004BA940();
         }
         return true;
     }
@@ -79,7 +79,7 @@ bool T_4BA_004BA940::DoMessage(Msg_4BA_004BA940 *m)
     case 0xe94671ec:
     case 0xe94671ed:
         if (m74)
-            FUN_004ba8b0_004BA940();
+            UpdateCursorText_004BA8B0_004BA940();
         return true;
     }
     return false;

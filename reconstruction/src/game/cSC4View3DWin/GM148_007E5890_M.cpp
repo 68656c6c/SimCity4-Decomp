@@ -5,10 +5,10 @@ struct G148_P_007E5890 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual
 struct G148_C_007E5890 {
     char pad_0xad[0xf4];
     G148_P_007E5890* pk;
-    bool F(int x, int y, void** out);
+    bool PickOccupant(int x, int y, void** out);
 };
 #pragma code_seg(".text$007E5890")
-bool G148_C_007E5890::F(int x, int y, void** out)
+bool G148_C_007E5890::PickOccupant(int x, int y, void** out)
 {
     bool ok = false;
     *out = 0;

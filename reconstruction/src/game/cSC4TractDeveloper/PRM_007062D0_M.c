@@ -274,7 +274,7 @@ void  FUN_00706340(undefined4 *param_1, int param_2, undefined4 param_3);
 undefined4 __fastcall FUN_00706500(int param_1, int _edx, int *param_2, int param_3);
 bool __fastcall FUN_007068e0(int param_1, int _edx, int *param_2, int *param_3);
 /* WARNING: Removing unreachable block (ram,0x00706ba3) */ void  FUN_00706b60(int param_1);
-void __fastcall FUN_00706bc0(int param_1, int _edx, undefined4 *param_2);
+void __fastcall UpdatePopulation_00706BC0(int param_1, int _edx, undefined4 *param_2);
 void  FUN_00706ea0(int param_1, int param_2, undefined4 param_3);
 void  FUN_00706f40(undefined4 *param_1, undefined4 *param_2, undefined4 *param_3, undefined4 param_4, code *param_5);
 /* WARNING: Removing unreachable block (ram,0x00707168) */ void __fastcall FUN_00706fc0(int param_1);

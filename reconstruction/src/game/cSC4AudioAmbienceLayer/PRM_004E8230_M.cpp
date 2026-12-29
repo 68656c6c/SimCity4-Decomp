@@ -12,10 +12,10 @@ struct G134C_004E8230 {
     void C_004E78E0();
     void D_004E50A0();
     void E_004E4F60();
-    bool F(G134M_004E8230 *m);
+    bool DoMessage(G134M_004E8230 *m);
 };
 #pragma code_seg(".text$004E8230")
-bool G134C_004E8230::F(G134M_004E8230 *m)
+bool G134C_004E8230::DoMessage(G134M_004E8230 *m)
 {
     if (!m)
     {

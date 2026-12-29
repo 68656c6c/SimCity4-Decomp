@@ -29,7 +29,7 @@ int FUN_004f18c0(...);
 int FUN_004f1930(...);
 int FUN_004f19e0(...);
 int FUN_004f1a50(...);
-int FUN_004f1e50(...);
+int DoMessage_004F1E50(...);
 undefined *  FUN_004f1f70(int arg1);
 uint  FUN_004f1f90(int arg1, int arg2);
 int FUN_004f2020(...);
@@ -37,7 +37,7 @@ undefined1 __fastcall FUN_004f2140(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_004f21b0(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_004f2210(int arg1);
 void __fastcall FUN_004f2230(int arg1);
-void  FUN_004f22c0();
+void  ReadTunerVariables_004F22C0();
 int  FUN_004f23d0(uint *arg1, undefined4 *arg2);
 int FUN_004f2450(...);
 int FUN_004f2520(...);
@@ -51,7 +51,7 @@ int FUN_004495c0(...);
 int FUN_00489cf0(...);
 int FUN_004f0480(...);
 int FUN_004f1470(...);
-int FUN_004f1a80(...);
+int _ReadTuningValues_004F1A80(...);
 int FUN_004f1d60(...);
 int FUN_004f2075(...);
 int FUN_004f20a0(...);
@@ -143,7 +143,7 @@ extern undefined PTR_PTR_00a94018;
 #pragma code_seg(".text$004F22C0")
 struct I4F22 { virtual void a0(); virtual void a1(); virtual void Release(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual int Get7(); };
 struct R4F22 { virtual void a0(); virtual void a1(); virtual void vfn_0x8(); virtual bool Get(int *key, unsigned id, I4F22 **out, int a, int b); };
-void  FUN_004f22c0()
+void  ReadTunerVariables_004F22C0()
 {
   I4F22 *pi3;
   int loc_c [3];

@@ -19,7 +19,7 @@ void  FUN_00518550(int arg1, int arg2, undefined4 arg3);
 int  FUN_00518580(int arg1, int arg2, int arg3);
 int FUN_005185c0(...);
 int  FUN_00518620(int arg1, int arg2, int arg3);
-int FUN_00518660(...);
+int HandlePostCityInit_00518660(...);
 undefined4 __fastcall FUN_005188c0(int arg1, int _edx, uint arg2);
 undefined4  FUN_00518930(int *arg1);
 void  FUN_00518950();

@@ -34,10 +34,10 @@ struct TS_0080CDE0_0080CDE0 {
   int v3c; char* f40; char* f44; char pad_0x48[8];
   int v50; char* f54; char* f58; char pad_0x5c[8];
   int f64; int f68[2]; int f70[2]; int f78[2]; int f80[2]; int f88; int f8c; int f90;
-  char FUN_0080cde0(void* stream);
+  char FromData(void* stream);
 };
 #pragma code_seg(".text$0080CDE0")
-char TS_0080CDE0_0080CDE0::FUN_0080cde0(void* stream)
+char TS_0080CDE0_0080CDE0::FromData(void* stream)
 {
     char r = 0;
     Iface_0080CDE0* out = 0;

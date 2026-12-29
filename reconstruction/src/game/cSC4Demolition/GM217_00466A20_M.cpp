@@ -8,12 +8,12 @@ struct G217S_00466A20 {
 struct G217T_00466A20 {
     virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5();
     virtual G217O_00466A20 *Get();
-    void M();
+    void DoDemolishOccupantEffect();
 };
 bool __cdecl F5fd480_00466A20(void *s, unsigned id, unsigned *out);
 extern G217S_00466A20 *DAT_00b43cb8;
 #pragma code_seg(".text$00466A20")
-void G217T_00466A20::M()
+void G217T_00466A20::DoDemolishOccupantEffect()
 {
     G217O_00466A20 *p = Get();
     if (p) p->AddRef();

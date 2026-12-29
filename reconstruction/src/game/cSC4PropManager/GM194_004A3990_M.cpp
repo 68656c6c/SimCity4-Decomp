@@ -51,10 +51,10 @@ struct G194_004A3990 {
     virtual void v30();
     virtual void S7c(void *l, int a, int b);
     void Rm(G194O_004A3990 *p);
-    void M(int a, int b);
+    void RemoveStreetPropsFromTile(int a, int b);
 };
 #pragma code_seg(".text$004A3990")
-void G194_004A3990::M(int a, int b)
+void G194_004A3990::RemoveStreetPropsFromTile(int a, int b)
 {
     G194L_004A3990 l;
     l.h = 0;

@@ -16,8 +16,8 @@ void __fastcall FUN_004aba70(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 void __fastcall FUN_004aba90(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_004abab0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_004abc60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall FUN_004abc80(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4 __fastcall FUN_004abcc0(int arg1);
+void __fastcall SetWorldPosition_004ABC80(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined4 __fastcall GetWorldHemisphere_004ABCC0(int arg1);
 int FUN_004abf90(...);
 int FUN_004ac040(...);
 int FUN_004ad9a0(...);
@@ -104,7 +104,7 @@ void  FUN_004aa080(undefined4 arg1, double arg2);
 undefined1 __fastcall FUN_004aa0c0(int arg1);
 undefined4 __fastcall FUN_004aa200(int *arg1);
 int * __fastcall FUN_004aa2e0(int *arg1, int _edx, int *arg2, int arg3, int *arg4);
-undefined4 __fastcall FUN_004abcc0(int arg1);
+undefined4 __fastcall GetWorldHemisphere_004ABCC0(int arg1);
 bool  FUN_004ad9c0(int *arg1);
 void __fastcall FUN_004ad9e0(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_004adaa0(int *arg1);
@@ -156,7 +156,7 @@ void __fastcall FUN_004abc60(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 }
 
 #pragma code_seg(".text$004ABC80")
-void __fastcall FUN_004abc80(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void __fastcall SetWorldPosition_004ABC80(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
 {
   *(undefined4 *)(arg1 + 0x148) = arg2;
   *(undefined4 *)(arg1 + 0x14c) = arg3;

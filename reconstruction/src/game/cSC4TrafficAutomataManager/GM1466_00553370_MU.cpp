@@ -320,7 +320,7 @@ int * __fastcall FUN_0054f8a0_00553370(int *arg1, int _edx, int *arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_0054fa10_00553370(int *arg1, int _edx, int *arg2, float arg3, int arg4);
 int * __fastcall FUN_0054fc30_00553370(int *arg1, int _edx, uint arg2, uint arg3, uint arg4);
 undefined1 __fastcall FUN_0054fdc0_00553370(int *arg1, int _edx, float arg2);
-void __fastcall FUN_00550090_00553370(int *arg1);
+void __fastcall DoStateTick_00550090_00553370(int *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_00550190_00553370(int *arg1, int _edx, float arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined4 __fastcall FUN_005504e0_00553370(int *arg1, int _edx, float arg2, float *arg3, float *arg4, uint *arg5, int *arg6, float *arg7);
 float10_00553370 __fastcall FUN_00551300_00553370(int *arg1);

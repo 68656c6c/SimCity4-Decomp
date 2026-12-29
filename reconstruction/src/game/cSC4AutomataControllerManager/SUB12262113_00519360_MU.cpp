@@ -203,7 +203,7 @@ class cSC4AutomataControllerManager_00519360 : public cISC4AutomataControllerMan
 public:
 	virtual bool DoMessage(cIGZMessage2Standard_00519360 *message);
 
-	void FUN_00518660_00519360();
+	void HandlePostCityInit_00518660_00519360();
 	void FUN_00518b80_00519360(int32_t from, int32_t to);
 	void FUN_005177f0_00519360();
 	bool AddControllersFromGroup_00519360(cAutomataGroup_00519360 *group, cISC4Occupant_00519360 *occupant, int flags);
@@ -240,7 +240,7 @@ bool cSC4AutomataControllerManager_00519360::DoMessage(cIGZMessage2Standard_0051
 		break;
 
 	case 0x26d31ec1:
-		FUN_00518660_00519360();
+		HandlePostCityInit_00518660_00519360();
 		break;
 
 	case 0x09d92fc3:

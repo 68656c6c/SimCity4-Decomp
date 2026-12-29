@@ -15,7 +15,7 @@ struct G150S_0047FA00_0047FA00_0047FA00 {
     virtual int Get(int id);
 };
 #pragma code_seg(".text$0047FA00")
-void __stdcall G150F_0047FA00_0047FA00_0047FA00(int id, G150O_0047FA00_0047FA00_0047FA00* out, G150S_0047FA00_0047FA00_0047FA00* src)
+void __stdcall GetPropName_0047FA00(int id, G150O_0047FA00_0047FA00_0047FA00* out, G150S_0047FA00_0047FA00_0047FA00* src)
 {
     if (src->Has(id)) {
         out->Set(src->Get(id));

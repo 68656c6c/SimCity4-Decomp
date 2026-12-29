@@ -12,10 +12,10 @@ extern const char DAT_00aade14[];
 extern const char DAT_00aade40[];
 struct G197S_0066A4E0 {
     char pad_0xad[0x19]; char f19;
-    void F();
+    void PromptToSave();
 };
 #pragma code_seg(".text$0066A4E0")
-void G197S_0066A4E0::F()
+void G197S_0066A4E0::PromptToSave()
 {
     if (f19) {
         bool b = FUN_00913c46()->MB0(G197Str_0066A4E0(DAT_00aade14), G197Str_0066A4E0(DAT_00aade40), 3, 1, 0) == 0x5301814c;

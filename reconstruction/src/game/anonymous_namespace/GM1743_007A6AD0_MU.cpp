@@ -1,6 +1,6 @@
 typedef unsigned int uint;
 #pragma code_seg(".text$007A6AD0")
-void  FUN_007a6ad0_007A6AD0(uint *arg1, int arg2, uint *arg3, int arg4, int arg5, int arg6)
+void  Downsample4_007A6AD0(uint *arg1, int arg2, uint *arg3, int arg4, int arg5, int arg6)
 {
     int i1;
     arg4 = arg4 >> 2;

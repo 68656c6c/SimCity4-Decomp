@@ -16,10 +16,10 @@ struct G235T_00692BA0 {
 struct G235_00692BA0 {
     char pad_0xad[0x54]; G235T_00692BA0 t1; int padx; G235T_00692BA0 t2;
     void F_00690e80(int v);
-    bool M(int key);
+    bool RemoveDepartmentBudget(int key);
 };
 #pragma code_seg(".text$00692BA0")
-bool G235_00692BA0::M(int key)
+bool G235_00692BA0::RemoveDepartmentBudget(int key)
 {
     G235T_00692BA0 *tp = &t1;
     void *itv;

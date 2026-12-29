@@ -270,8 +270,8 @@ undefined4 __fastcall FUN_005ebd20(int *param_1, int _edx, int param_2, undefine
 undefined4 __fastcall FUN_005ebe20(int param_1, int _edx, int *param_2);
 undefined1 __fastcall FUN_005ebff0(int param_1);
 void __fastcall FUN_005ec050(int param_1);
-int __fastcall FUN_005ec0a0(int param_1);
-void __fastcall FUN_005ec0c0(int *param_1, int _edx, char param_2);
+int __fastcall Release_005EC0A0(int param_1);
+void __fastcall SetVisibility_005EC0C0(int *param_1, int _edx, char param_2);
 void __fastcall FUN_005ec110(int *param_1, int _edx, byte param_2);
 /* WARNING: Removing unreachable block (ram,0x005ec2fb) */ void __fastcall FUN_005ec240(int *param_1);
 void __fastcall FUN_005ec370(undefined4 *param_1);
@@ -469,7 +469,7 @@ void __fastcall FUN_005eb920(undefined4 *param_1)
 
 
 #pragma code_seg(".text$005EC0A0")
-int __fastcall FUN_005ec0a0(int param_1)
+int __fastcall Release_005EC0A0(int param_1)
 {
   short sVar1;
   

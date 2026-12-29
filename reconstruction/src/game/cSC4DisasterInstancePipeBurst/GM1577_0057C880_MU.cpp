@@ -41,7 +41,7 @@ extern Cty785_0057C880 *DAT_00b43cec_0057C880;
 extern Reg785_0057C880 *DAT_00b43ccc_0057C880;
 extern Sim2785_0057C880 *DAT_00b43dc4_0057C880;
 extern void FUN_0057c050_0057C880();
-void FUN_0057c220_0057C880();
+void ReadTuningParameters_0057C220_0057C880();
 extern "C" void *FUN_005e55e0_0057C880(unsigned);
 Reg785_0057C880 *FUN_00602600_0057C880();
 struct PB785_0057C880 {
@@ -65,7 +65,7 @@ char PB785_0057C880::Init(void *arg)
     {
         DAT_00b22b58_0057C880 = 1;
         DAT_00b43c94_0057C880->S69((void *)FUN_0057c050_0057C880, 0);
-        FUN_0057c220_0057C880();
+        ReadTuningParameters_0057C220_0057C880();
     }
     c10 = 1;
     Cty785_0057C880 *c = DAT_00b43cec_0057C880;

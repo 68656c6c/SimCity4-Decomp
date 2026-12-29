@@ -48,10 +48,10 @@ struct G156T_006E0780 {
     char fa4;
     char pad_0xad2[3];
     int fa8;
-    bool F(int v);
+    bool BeginStrike(int v);
 };
 #pragma code_seg(".text$006E0780")
-bool G156T_006E0780::F(int v)
+bool G156T_006E0780::BeginStrike(int v)
 {
     if (!fa4) {
     fa4 = 1;

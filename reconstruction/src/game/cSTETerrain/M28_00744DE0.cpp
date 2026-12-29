@@ -4,7 +4,7 @@ typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef 
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 float10 __fastcall FUN_00744a80(int arg1, int _edx, uint arg2);
-float10 __fastcall FUN_00744ab0(int arg1, int _edx, uint arg2, uint arg3);
+float10 __fastcall GetWaterDepthAtVertex_00744AB0(int arg1, int _edx, uint arg2, uint arg3);
 void __fastcall FUN_00744af0(int arg1, int _edx, int arg2, float arg3);
 int __fastcall FUN_00744b40(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00744ca0(int arg1, int _edx, int arg2, float arg3);
@@ -34,7 +34,7 @@ int FUN_00747510(...);
 uint __fastcall FUN_00747680(int arg1, int _edx, uint arg2, uint arg3);
 uint __fastcall FUN_007476d0(int arg1, int _edx, uint arg2, uint arg3);
 undefined1  FUN_007477c0(undefined4 arg1);
-undefined1 __fastcall FUN_00747800(int arg1, int _edx, undefined4 arg2);
+undefined1 __fastcall Load_00747800(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_00747830(int *arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_007478f0(int *arg1, int _edx, int *arg2, int arg3, int arg4, int *arg5, int arg6);
 int FUN_007479b0(...);
@@ -43,7 +43,7 @@ int FUN_00747bb0(...);
 undefined4  FUN_00747ce0(undefined4 arg1, undefined4 arg2, undefined4 *arg3);
 undefined4  FUN_00747d60(undefined4 arg1, undefined4 *arg2);
 void __fastcall FUN_00747da0(int arg1);
-undefined1  FUN_00747de0(undefined4 arg1, int arg2);
+undefined1  ReadBrushUIProperties_00747DE0(undefined4 arg1, int arg2);
 int FUN_00747ec0(...);
 int FUN_00747ff0(...);
 void __fastcall FUN_00748040(int arg1, int _edx, int *arg2);
@@ -148,7 +148,7 @@ extern undefined PTR_DAT_00b0d624;
 extern undefined PTR_DAT_00b0d628;
 
 float10 __fastcall FUN_00744a80(int arg1, int _edx, uint arg2);
-float10 __fastcall FUN_00744ab0(int arg1, int _edx, uint arg2, uint arg3);
+float10 __fastcall GetWaterDepthAtVertex_00744AB0(int arg1, int _edx, uint arg2, uint arg3);
 void __fastcall FUN_00744af0(int arg1, int _edx, int arg2, float arg3);
 int __fastcall FUN_00744b40(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00744ca0(int arg1, int _edx, int arg2, float arg3);
@@ -170,7 +170,7 @@ void __fastcall FUN_00746440(int *arg1, int _edx, char arg2, float arg3);
 uint __fastcall FUN_00747680(int arg1, int _edx, uint arg2, uint arg3);
 uint __fastcall FUN_007476d0(int arg1, int _edx, uint arg2, uint arg3);
 undefined1  FUN_007477c0(undefined4 arg1);
-undefined1 __fastcall FUN_00747800(int arg1, int _edx, undefined4 arg2);
+undefined1 __fastcall Load_00747800(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_00747830(int *arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_007478f0(int *arg1, int _edx, int *arg2, int arg3, int arg4, int *arg5, int arg6);
 undefined4  FUN_00747ce0(undefined4 arg1, undefined4 arg2, undefined4 *arg3);
@@ -259,7 +259,7 @@ void __fastcall FUN_00747da0(int arg1)
 }
 
 #pragma code_seg(".text$00747DE0")
-undefined1  FUN_00747de0(undefined4 arg1, int arg2)
+undefined1  ReadBrushUIProperties_00747DE0(undefined4 arg1, int arg2)
 {
   char c1;
   

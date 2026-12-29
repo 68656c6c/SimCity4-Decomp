@@ -47,7 +47,7 @@ int FUN_0063c920(...);
 int FUN_0063c960(...);
 int FUN_0063c9b0(...);
 int FUN_0063caa0(...);
-int FUN_0063d1e0(...);
+int AddRuleOverrides_0063D1E0(...);
 void __fastcall FUN_0063d360(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_0063d460(...);
 int FUN_0063d4d0(...);

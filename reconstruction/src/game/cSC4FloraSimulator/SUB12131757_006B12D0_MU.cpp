@@ -107,7 +107,7 @@ struct FloraData_006B12D0 {
 };
 struct FloraSim_006B12D0 {
     V4 V1 V1 virtual char Insert(FloraData_006B12D0*);
-    void FUN_006b0220_006B12D0(FloraData_006B12D0*);
+    void MakeDefaultStaticFloraData_006B0220_006B12D0(FloraData_006B12D0*);
     char AddStaticFloraData(unsigned id, Ex_006B12D0* ex);
 };
 extern "C" Reg_006B12D0* DAT_00b43ca8_006B12D0;
@@ -137,7 +137,7 @@ char FloraSim_006B12D0::AddStaticFloraData(unsigned id, Ex_006B12D0* ex)
             d = mem;
         }
         d->x170++;
-        FUN_006b0220_006B12D0(d);
+        MakeDefaultStaticFloraData_006B0220_006B12D0(d);
         Ex_006B12D0* old = d->x168;
         Ex_006B12D0* nw = ex;
         if (nw != old) {

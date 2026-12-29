@@ -36,7 +36,7 @@ int FUN_0080a0a0(...);
 int FUN_0080a110(...);
 int FUN_0080a380(...);
 int FUN_0080a4d0(...);
-int FUN_0080a580(...);
+int SetFreePoolMax_0080A580(...);
 int FUN_0080a590(...);
 int FUN_0080a5b0(...);
 int FUN_0080a680(...);

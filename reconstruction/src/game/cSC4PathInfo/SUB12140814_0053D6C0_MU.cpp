@@ -19,9 +19,9 @@ struct V3_N_0053D6C0 {
     float Dot(const V3_N_0053D6C0& o) const { return x * o.x + y * o.y + z * o.z; }
 };
 struct VecV3_N_0053D6C0 { V3_N_0053D6C0* b; V3_N_0053D6C0* e; unsigned size() const { return e - b; } V3_N_0053D6C0& front() { return *b; } V3_N_0053D6C0& back() { return e[-1]; } };
-struct PI_N_0053D6C0 { V16 virtual char Is3D_0053D6C0(); char F(VecV3_N_0053D6C0* path, V3_N_0053D6C0* from, V3_N_0053D6C0* out, int* idx); };
+struct PI_N_0053D6C0 { V16 virtual char Is3D_0053D6C0(); char GetDestinationPoint(VecV3_N_0053D6C0* path, V3_N_0053D6C0* from, V3_N_0053D6C0* out, int* idx); };
 #pragma code_seg(".text$0053D6C0")
-char PI_N_0053D6C0::F(VecV3_N_0053D6C0* path, V3_N_0053D6C0* from, V3_N_0053D6C0* out, int* idx)
+char PI_N_0053D6C0::GetDestinationPoint(VecV3_N_0053D6C0* path, V3_N_0053D6C0* from, V3_N_0053D6C0* out, int* idx)
 {
     bool found = false;
     float best = 3.4028235e38f;

@@ -205,10 +205,10 @@ struct G194_0052F7C0 {
     char pad_0x4[0x2cc-4];
     int f2cc;
     bool Base(int *p);
-    bool M(int *p);
+    bool HandleEnterState(int *p);
 };
 #pragma code_seg(".text$0052F7C0")
-bool G194_0052F7C0::M(int *p)
+bool G194_0052F7C0::HandleEnterState(int *p)
 {
     if (p)
     {

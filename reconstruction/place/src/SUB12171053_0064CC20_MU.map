@@ -1,6 +1,6 @@
 # COMDATs of src/game/cSC4PowerPoleOccupant/SUB12171053_0064CC20_MU.cpp placed at their original addresses (tools/check.py)
-S ?FUN_0064cc20_0064CC20@@YADXZ .text$0064CC20
-K ?FUN_0064cc20_0064CC20@@YADXZ
+S ?StaticInit_0064CC20@@YADXZ .text$0064CC20
+K ?StaticInit_0064CC20@@YADXZ
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
 R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z

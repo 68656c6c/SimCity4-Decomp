@@ -6,10 +6,10 @@ struct G134P_0073DD40 { void B_0073D090(unsigned x); };
 struct G134C_0073DD40 {
     char pad_0xad[0x10];
     char *f10;
-    void F(G134S_0073DD40 *s);
+    void Write(G134S_0073DD40 *s);
 };
 #pragma code_seg(".text$0073DD40")
-void G134C_0073DD40::F(G134S_0073DD40 *s)
+void G134C_0073DD40::Write(G134S_0073DD40 *s)
 {
     s->S1C(1);
     G134_Wr_005D99A0(s, f10 ? f10 + 8 : 0);

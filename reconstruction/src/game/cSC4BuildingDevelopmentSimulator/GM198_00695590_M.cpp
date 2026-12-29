@@ -6,10 +6,10 @@ struct G198_00695590 {
 	char pad_0x4[0x1c - 4];
 	G198A_00695590 *m1c;
 	G198B_00695590 *m20;
-	bool F(G198U_00695590 *a, int b, int c);
+	bool LocationIsOKForNewBuilding(G198U_00695590 *a, int b, int c);
 };
 #pragma code_seg(".text$00695590")
-bool G198_00695590::F(G198U_00695590 *a, int b, int c)
+bool G198_00695590::LocationIsOKForNewBuilding(G198U_00695590 *a, int b, int c)
 {
 	if (m3c(a)) {
 		a = 0;

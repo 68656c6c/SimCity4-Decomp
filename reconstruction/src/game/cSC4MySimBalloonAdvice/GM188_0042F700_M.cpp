@@ -13,8 +13,8 @@ struct G188Top_0042F700 {
     char pad_0x4[0xc0 - 4];
     G188Sub_0042F700 sub;
     bool Tail();
-    bool F();
+    bool GetTrigger();
 };
 #pragma code_seg(".text$0042F700")
-bool G188Top_0042F700::F(){ bool r=false; if (!sub.Q(4)) { if (sub.Q(2)||R(2)) r = Tail(); } return r; }
+bool G188Top_0042F700::GetTrigger(){ bool r=false; if (!sub.Q(4)) { if (sub.Q(2)||R(2)) r = Tail(); } return r; }
 #pragma code_seg()

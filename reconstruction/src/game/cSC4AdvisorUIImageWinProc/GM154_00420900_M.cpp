@@ -9,10 +9,10 @@ struct G154_Cls_00420900 {
     int fc8, fcc, fd0;
     int pad3;
     G154_R_00420900 rnd;
-    void F(int dt);
+    void DoAnimationTick(int dt);
 };
 #pragma code_seg(".text$00420900")
-void G154_Cls_00420900::F(int dt)
+void G154_Cls_00420900::DoAnimationTick(int dt)
 {
     if (h.p) {
         h.p->V15(dt);

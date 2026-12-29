@@ -19,7 +19,7 @@ char FUN_005fd4b0_00692210(PH_692_00692210 *, uint, void *);
 char FUN_005fd4f0_00692210(PH_692_00692210 *, uint, void *);
 char FUN_005ffcc0_00692210(PH_692_00692210 *, uint, void *);
 #pragma code_seg(".text$00692210")
-void __fastcall FUN_00692210_00692210(char *arg1)
+void __fastcall ReadSimulatorTunableValues_00692210(char *arg1)
 {
     float f;
     PH_692_00692210 *c_112;

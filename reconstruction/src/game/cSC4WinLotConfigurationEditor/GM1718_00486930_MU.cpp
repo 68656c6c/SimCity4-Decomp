@@ -38,10 +38,10 @@ struct Ed7_00486930 {
     void SetTitle_00486930();
     void Redraw_00486930();
     char Help_00486930(int);
-    void F(int a1, int a2);
+    void DoLotFoundationMenu(int a1, int a2);
 };
 #pragma code_seg(".text$00486930")
-void Ed7_00486930::F(int a1, int a2)
+void Ed7_00486930::DoLotFoundationMenu(int a1, int a2)
 {
     VS7_00486930 items;
     const Al7_00486930 &al = *(Al7_00486930 *)&a2;

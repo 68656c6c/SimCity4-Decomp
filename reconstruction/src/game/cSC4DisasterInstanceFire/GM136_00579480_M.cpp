@@ -12,10 +12,10 @@ void* __cdecl New_009133DA(unsigned n);
 struct G136C_00579480 {
     char pad_0xad[0xd8];
     int d8;
-    void F(int v);
+    void SetSeverity(int v);
 };
 #pragma code_seg(".text$00579480")
-void G136C_00579480::F(int v)
+void G136C_00579480::SetSeverity(int v)
 {
     if (d8 != v) {
         d8 = v;

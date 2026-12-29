@@ -14,10 +14,10 @@ struct G148_C_00661EE0 {
     char pad_0x50[0x54-0x50];
     bool f54;
     void Cap_005FB130();
-    bool F(int a, int b, int c);
+    bool OnMouseDownL(int a, int b, int c);
 };
 #pragma code_seg(".text$00661EE0")
-bool G148_C_00661EE0::F(int a, int b, int c)
+bool G148_C_00661EE0::OnMouseDownL(int a, int b, int c)
 {
     f1c->Nop();
     Cap_005FB130();

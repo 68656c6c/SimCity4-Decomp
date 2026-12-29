@@ -60,7 +60,7 @@ undefined1 __fastcall FUN_007d2a10_007D2B50(int arg1);
 void __fastcall FUN_007d2a30_007D2B50(int arg1);
 void  FUN_007d2a50_007D2B50(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 void  FUN_007d2a80_007D2B50(undefined4 *arg1, int arg2, undefined4 *arg3);
-uint * __fastcall FUN_007d2b50(uint *arg1, int _edx, char arg2, char arg3, char arg4, char arg5, char arg6, int arg7, char arg8, int arg9, int arg10, int arg11, int arg12, float arg13, int arg14, int arg15);
+uint * __fastcall PackRenderState_007D2B50(uint *arg1, int _edx, char arg2, char arg3, char arg4, char arg5, char arg6, int arg7, char arg8, int arg9, int arg10, int arg11, int arg12, float arg13, int arg14, int arg15);
 void __fastcall FUN_007d2d20_007D2B50(int arg1);
 /* WARNING: Removing unreachable block (ram,0x007d2f74) */ void __fastcall FUN_007d2f50_007D2B50(int arg1, int _edx, uint arg2, float arg3);
 int FUN_00407fa0_007D2B50(...);
@@ -126,11 +126,11 @@ struct RSBits_007D2B50 {
 struct cSC4PackedRenderState_007D2B50 {
     RSBits_007D2B50 s;
     RSBits_007D2B50 m;
-    cSC4PackedRenderState_007D2B50* FUN_007d2b50(char a, char b, char c, char d, char e, int mode, char g, int h, int i, int j, int k, float l, int m, int n);
+    cSC4PackedRenderState_007D2B50* PackRenderState(char a, char b, char c, char d, char e, int mode, char g, int h, int i, int j, int k, float l, int m, int n);
 };
 extern const float DAT_00abb4d4_007D2B50;
 #pragma code_seg(".text$007D2B50")
-cSC4PackedRenderState_007D2B50* cSC4PackedRenderState_007D2B50::FUN_007d2b50(char a, char b, char c, char d, char e, int mode, char g, int h, int i, int j, int k, float l, int m, int n)
+cSC4PackedRenderState_007D2B50* cSC4PackedRenderState_007D2B50::PackRenderState(char a, char b, char c, char d, char e, int mode, char g, int h, int i, int j, int k, float l, int m, int n)
 {
     s.raw = 0;
     this->m.raw = 0xffffffff;

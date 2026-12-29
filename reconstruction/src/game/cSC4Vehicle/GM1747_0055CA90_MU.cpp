@@ -9,10 +9,10 @@ struct Veh_G55C_0055CA90 : Fill_G55C_0055CA90<0x2e4/4 - 1> {
     char pad_0x4[0xb4 - 4];
     std::vector<St_G55C_0055CA90 *> st;
     bool Chk_00550090_0055CA90(int); // 0x550090
-    bool F(int x);
+    bool DoStateTick(int x);
 };
 #pragma code_seg(".text$0055CA90")
-bool Veh_G55C_0055CA90::F(int x)
+bool Veh_G55C_0055CA90::DoStateTick(int x)
 {
     bool r = Chk_00550090_0055CA90(x);
     if (!st.empty() && !r)

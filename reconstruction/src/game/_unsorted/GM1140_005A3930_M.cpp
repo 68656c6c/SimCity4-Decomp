@@ -19,8 +19,8 @@ extern "C" __declspec(noreturn) void __stdcall FUN_009ef84f(void*,void*);
 extern "C" void FUN_0067a660(unsigned**,Args*,int);
 extern "C" void* FUN_005e55e0(unsigned);
 extern "C" char FUN_0067a7d0(unsigned**,Args*,const char*,int);
-extern "C" float FUN_0067bba0(ArgV*);
-extern "C" int FUN_0067bc00(ArgV*);
+extern "C" float ParseFloat_0067BBA0(ArgV*);
+extern "C" int ParseInt_0067BC00(ArgV*);
 #pragma code_seg(".text$005A3930")
 void __stdcall FUN_005a3930(Args* a, Parser* ps)
 {
@@ -54,12 +54,12 @@ void __stdcall FUN_005a3930(Args* a, Parser* ps)
     if (FUN_0067a7d0(&DAT_00b22d2c, a, "attachRadius", 1))
     {
         ArgV* c_41 = a->b;
-        d->m14 = FUN_0067bba0(&(c_41)[*DAT_00b22d2c]);
+        d->m14 = ParseFloat_0067BBA0(&(c_41)[*DAT_00b22d2c]);
     }
     if (FUN_0067a7d0(&DAT_00b22d2c, a, "zoom", 1))
     {
         ArgV* a_27 = &a->b[*DAT_00b22d2c];
-        v = FUN_0067bc00(a_27);
+        v = ParseInt_0067BC00(a_27);
         if (v < 1 || v > 5)
         {
             goto bad1;
@@ -70,7 +70,7 @@ void __stdcall FUN_005a3930(Args* a, Parser* ps)
     if (FUN_0067a7d0(&DAT_00b22d2c, a, "rotation", 1))
     {
         ArgV* a_34 = &a->b[*DAT_00b22d2c];
-        v = FUN_0067bc00(a_34);
+        v = ParseInt_0067BC00(a_34);
         if (v < 0 || v > 3)
         {
             goto bad2;

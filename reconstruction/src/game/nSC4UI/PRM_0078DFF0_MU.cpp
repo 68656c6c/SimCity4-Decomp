@@ -32,7 +32,7 @@ Wnd_0078DFF0 *FUN_005f9390_0078DFF0(Key *, Wnd_0078DFF0 *, unsigned);
 void *FUN_005e55e0_0078DFF0(unsigned);
 template <class T> inline T *W_addr_0078DFF0(T &r) { return &r; }
 #pragma code_seg(".text$0078DFF0")
-char FUN_0078dff0_0078DFF0(void *a, void *b, void *c, void *d)
+char GenericConfirmationDialog_0078DFF0(void *a, void *b, void *c, void *d)
 {
     Ct_0078DFF0 *bt;
     {

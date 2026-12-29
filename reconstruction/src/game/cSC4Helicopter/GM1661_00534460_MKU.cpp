@@ -16,7 +16,7 @@ struct G390H_00534460_00534460 {
     V16_00534460(k) V16_00534460(l) V4_00534460(m) V4_00534460(n) V4_00534460(o)
     virtual void V131_00534460(G390V3_00534460_00534460 *a, G390V3_00534460_00534460 *b);
     float Get_004FB0B0_00534460(G390V3_00534460_00534460 *p);
-    bool F();
+    bool PlaceSelf();
 };
 extern float DAT_00b22898_00534460;
 extern G390I_00534460_00534460 *DAT_00b43cec_00534460;
@@ -28,7 +28,7 @@ template <class T> inline T *W_addr_00534460(T &r) { return &r; }
 inline float M91_00534460(G390I_00534460_00534460 *p) { return p->f91() * (float)p->i93(); }
 inline float M92_00534460(G390I_00534460_00534460 *p) { return p->f92() * (float)p->i94(); }
 #pragma code_seg(".text$00534460")
-bool G390H_00534460_00534460::F()
+bool G390H_00534460_00534460::PlaceSelf()
 {
     if (V86_00534460())
     {

@@ -54,7 +54,7 @@ int FUN_0064f610_0064F3F0(...);
 int FUN_0064f670_0064F3F0(...);
 undefined4 * __fastcall FUN_0064f710_0064F3F0(undefined4 *arg1, int _edx, undefined4 *arg2);
 int FUN_0064f770_0064F3F0(...);
-int FUN_0064f880_0064F3F0(...);
+int ReadPowerPoleInfos_0064F880_0064F3F0(...);
 undefined4 *  FUN_0064f920_0064F3F0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 undefined4 *  FUN_0064f9a0_0064F3F0(undefined4 *arg1, int arg2, undefined4 *arg3);
 int FUN_0064fa10_0064F3F0(...);

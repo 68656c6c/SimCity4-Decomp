@@ -20,7 +20,7 @@ struct ServPtr712 {
     }
     ~ServPtr712();
 };
-struct RS712 { int FUN_007d2b50(int, int, int, int, int, int, int, int, int, int, int, float, int, int); };
+struct RS712 { int PackRenderState_007D2B50(int, int, int, int, int, int, int, int, int, int, int, float, int, int); };
 struct Sys10 { V4 V4 V1 V1 virtual int Begin(); };
 struct Sys5 { V4 V1 virtual void Reg(void *, unsigned); };
 extern Sys10 *DAT_00b43dd0;
@@ -47,9 +47,9 @@ char DVV712::Init()
         if (DAT_00b43dd0 != 0)
         {
             DAT_00b43dd0->Begin();
-            r14.FUN_007d2b50(1, 1, 1, 1, 1, 1, 1, 3, 4, 5, 4, 0.0f, 1, -1);
-            r1c.FUN_007d2b50(1, 0, 0, 1, 1, 1, 1, 3, 4, 5, 4, 0.0f, 1, -1);
-            r24.FUN_007d2b50(1, 0, 0, 0, 0, 1, 1, -1, -1, -1, -1, -1.0f, 1, -1);
+            r14.PackRenderState_007D2B50(1, 1, 1, 1, 1, 1, 1, 3, 4, 5, 4, 0.0f, 1, -1);
+            r1c.PackRenderState_007D2B50(1, 0, 0, 1, 1, 1, 1, 3, 4, 5, 4, 0.0f, 1, -1);
+            r24.PackRenderState_007D2B50(1, 0, 0, 0, 0, 1, 1, -1, -1, -1, -1, -1.0f, 1, -1);
         }
         f2c = 0;
         f30 = 0;

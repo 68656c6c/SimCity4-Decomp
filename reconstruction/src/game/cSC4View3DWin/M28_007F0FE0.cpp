@@ -79,7 +79,7 @@ int FUN_00602120(...);
 int FUN_006620a0(...);
 int FUN_006c6e90(...);
 int FUN_0078dd40(...);
-int FUN_0078ef30(...);
+int CreateCatalogItemList_0078EF30(...);
 int FUN_0079b500(...);
 int FUN_007d1cf0(...);
 int FUN_007d26f0(...);

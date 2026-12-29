@@ -31,9 +31,9 @@ int FUN_0082b850(...);
 int FUN_0082b890(...);
 undefined4 __fastcall FUN_0082b8c0(uint arg1);
 undefined4 __fastcall FUN_0082b8e0(int arg1);
-undefined4 __fastcall FUN_0082bab0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_0082baf0(int arg1, int _edx, int arg2);
-void __fastcall FUN_0082bb40(int arg1);
+undefined4 __fastcall CreateEngine_0082BAB0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall UnregisterBufferCache_0082BAF0(int arg1, int _edx, int arg2);
+void __fastcall FlushOldBufferCaches_0082BB40(int arg1);
 int FUN_0082bbf0(...);
 int FUN_0082bc60(...);
 int FUN_0082bc70(...);
@@ -47,8 +47,8 @@ undefined4  FUN_0082be70();
 void __fastcall FUN_0082be80(int arg1);
 int FUN_0082be90(...);
 void __fastcall FUN_0082bec0(int arg1);
-void __fastcall FUN_0082bee0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_0082bf00(int arg1, int _edx, int *arg2);
+void __fastcall Offset_0082BEE0(int arg1, int _edx, int *arg2);
+void __fastcall OffsetAbsolute_0082BF00(int arg1, int _edx, int *arg2);
 void __fastcall FUN_0082bf20(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_0082bf50(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_0082bfc0(int *arg1, int _edx, undefined4 arg2);
@@ -107,9 +107,9 @@ void __fastcall FUN_0082b2f0(int *arg1, int _edx, undefined4 arg2, undefined4 ar
 undefined4 __fastcall FUN_0082b330(int arg1, int _edx, undefined4 arg2, int arg3);
 undefined4 __fastcall FUN_0082b8c0(uint arg1);
 undefined4 __fastcall FUN_0082b8e0(int arg1);
-undefined4 __fastcall FUN_0082bab0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_0082baf0(int arg1, int _edx, int arg2);
-void __fastcall FUN_0082bb40(int arg1);
+undefined4 __fastcall CreateEngine_0082BAB0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall UnregisterBufferCache_0082BAF0(int arg1, int _edx, int arg2);
+void __fastcall FlushOldBufferCaches_0082BB40(int arg1);
 void __fastcall FUN_0082be80(int arg1);
 void __fastcall FUN_0082bec0(int arg1);
 void __fastcall FUN_0082bf20(int arg1, int _edx, undefined4 *arg2);
@@ -184,7 +184,7 @@ undefined4  FUN_0082be70()
 }
 
 #pragma code_seg(".text$0082BEE0")
-void __fastcall FUN_0082bee0(int arg1, int _edx, int *arg2)
+void __fastcall Offset_0082BEE0(int arg1, int _edx, int *arg2)
 {
   *(float *)(arg1 + 0x2c) = (float)*arg2 + *(float *)(arg1 + 0x2c);
   *(float *)(arg1 + 0x30) = (float)arg2[1] + *(float *)(arg1 + 0x30);
@@ -192,7 +192,7 @@ void __fastcall FUN_0082bee0(int arg1, int _edx, int *arg2)
 }
 
 #pragma code_seg(".text$0082BF00")
-void __fastcall FUN_0082bf00(int arg1, int _edx, int *arg2)
+void __fastcall OffsetAbsolute_0082BF00(int arg1, int _edx, int *arg2)
 {
   *(float *)(arg1 + 0x2c) = (float)*arg2;
   *(float *)(arg1 + 0x30) = (float)arg2[1];

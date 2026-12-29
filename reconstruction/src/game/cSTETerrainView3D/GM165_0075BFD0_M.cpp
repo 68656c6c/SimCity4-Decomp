@@ -35,10 +35,10 @@ struct G165_T_0075BFD0 {
     void A(G165_R_0075BFD0 *r, G165_X_0075BFD0 *x);
     void B(G165_R_0075BFD0 *r, G165_X_0075BFD0 *x);
     void C(G165_R_0075BFD0 *r);
-    bool Fn(G165_R_0075BFD0 *r);
+    bool Update(G165_R_0075BFD0 *r);
 };
 #pragma code_seg(".text$0075BFD0")
-bool G165_T_0075BFD0::Fn(G165_R_0075BFD0 *r)
+bool G165_T_0075BFD0::Update(G165_R_0075BFD0 *r)
 {
     if (r->f38->c->en) {
         if (f20) {

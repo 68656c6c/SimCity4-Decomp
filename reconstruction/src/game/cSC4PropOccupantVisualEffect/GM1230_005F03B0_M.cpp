@@ -17,10 +17,10 @@ struct S388e {
 struct T388e {
     char pad_0xad[0x60]; char f60[0x14]; int f74; int f78; int f7c; unsigned char f80; unsigned char f81;
     bool Sub_005ece90(S388e *s);
-    bool F(S388e *s);
+    bool Write(S388e *s);
 };
 #pragma code_seg(".text$005F03B0")
-bool T388e::F(S388e *s)
+bool T388e::Write(S388e *s)
 {
     s->W7(3);
     if (Sub_005ece90(s))

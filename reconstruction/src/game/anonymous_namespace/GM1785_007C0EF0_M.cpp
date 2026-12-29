@@ -401,7 +401,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-uint __fastcall FUN_007bf490(int arg1, int _edx, int *arg2);
+uint __fastcall DoMessage_007BF490(int arg1, int _edx, int *arg2);
 void __fastcall FUN_007bf530(undefined4 *arg1);
 void  FUN_007bf590(...);
 void  FUN_007bf5a0(...);
@@ -414,7 +414,7 @@ void  FUN_007bf9d0(...);
 undefined4 __fastcall FUN_007bfb30(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 ushort __fastcall FUN_007bfc50(undefined4 *arg1, int _edx, float arg2);
 bool  FUN_007bfd60(int *arg1, undefined4 arg2);
-undefined4 __fastcall FUN_007bfde0(int arg1, int _edx, uint *arg2);
+undefined4 __fastcall DoMessage_007BFDE0(int arg1, int _edx, uint *arg2);
 undefined4 __fastcall FUN_007bfee0(int *arg1, int _edx, int arg2, int *arg3);
 undefined4 * __fastcall FUN_007c0120(undefined4 *arg1);
 void __fastcall FUN_007c01d0(undefined4 *arg1);
@@ -438,8 +438,8 @@ undefined4 __fastcall FUN_007c2c10(int *arg1, int _edx, char arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_007c2d50(int arg1, int _edx, int *arg2);
 void __fastcall FUN_007c2eb0(undefined4 *arg1, int _edx, int arg2, float *arg3);
 undefined4  FUN_007c3090(...);
-uint __fastcall FUN_007c3180(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007c3350(int arg1, int _edx, undefined4 *arg2);
+uint __fastcall Read_007C3180(int arg1, int _edx, int *arg2);
+void __fastcall ClearViewportWithSolidColor_007C3350(int arg1, int _edx, undefined4 *arg2);
 uint FUN_00407fa0(...);
 uint FUN_0040ebc0(...);
 uint FUN_00410f00(...);

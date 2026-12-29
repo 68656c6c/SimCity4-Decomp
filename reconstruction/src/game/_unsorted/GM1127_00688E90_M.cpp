@@ -170,7 +170,7 @@ void __cdecl FUN_00674140(int, void *, void *);
 void __cdecl FUN_0066df60(int, int, void *, unsigned, void *, int);
 extern char DAT_00a80810[];
 #pragma code_seg(".text$00688E90")
-struct S00688E90 {
+struct cSCSint8TextEntryView {
     D32(a) D32(b) D4(c) virtual void v68(int, int);
     char pad_u1[0xd8];
     Sub sub;
@@ -181,9 +181,9 @@ struct S00688E90 {
     void FUN_00687960();
     char FUN_0099bc31();
     char FUN_0099c2c3();
-    char F();
+    char Init();
 };
-char S00688E90::F() {
+char cSCSint8TextEntryView::Init() {
     unsigned i = 0;
     LS l;
     l.s.b = 0; l.s.e = 0; l.s.c = 0;

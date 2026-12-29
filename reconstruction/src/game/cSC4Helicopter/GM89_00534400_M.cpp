@@ -4,10 +4,10 @@ struct G89J_O_00534400 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual
     virtual bool V48(); };
 struct G89J_D_00534400 { char pad_0xad[0x1e4]; bool flag; char pad_0xad2[3]; char buf[4];
     bool F004fb080(G89J_O_00534400 *);
-    bool M(G89J_O_00534400 *o); };
+    bool Read(G89J_O_00534400 *o); };
 void __cdecl F005da550_89J(G89J_O_00534400 *, char *);
 #pragma code_seg(".text$00534400")
-bool G89J_D_00534400::M(G89J_O_00534400 *o)
+bool G89J_D_00534400::Read(G89J_O_00534400 *o)
 {
     unsigned short n;
     o->V1c(&n);

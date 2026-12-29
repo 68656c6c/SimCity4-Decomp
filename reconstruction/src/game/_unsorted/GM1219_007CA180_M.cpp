@@ -142,7 +142,7 @@ int FUN_007c7310(...);
 int FUN_007c7830(...);
 int FUN_007c7dd0(...);
 int FUN_007c7e20(...);
-void __fastcall FUN_007c8630(int arg1, int _edx, float arg2);
+void __fastcall StopScreenShake_007C8630(int arg1, int _edx, float arg2);
 int FUN_007c86d0(...);
 int FUN_007c8f30(...);
 int FUN_007c9220(...);

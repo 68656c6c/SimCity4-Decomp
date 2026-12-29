@@ -24,7 +24,7 @@ struct Cam_007CDE60 {
     Pos_007CDE60 prev; Pos_007CDE60 cur; Pos_007CDE60 tgt;
     char SetView(int a, int b);
     void FUN_007cd6e0_007CDE60(float s);
-    void FUN_007cc000_007CDE60(int a);
+    void SendPreViewChangeMessage_007CC000_007CDE60(int a);
     void FUN_007cbe40_007CDE60();
     void FUN_007cc290_007CDE60();
     void FUN_007ccc60_007CDE60();
@@ -55,7 +55,7 @@ char Cam_007CDE60::SetView(int a, int b)
             IMsg_007CDE60* m = 0;
             if (ready != 0)
             {
-                FUN_007cc000_007CDE60(2);
+                SendPreViewChangeMessage_007CC000_007CDE60(2);
                 FUN_007cbe40_007CDE60();
                 FUN_007cc290_007CDE60();
                 if (DAT_00b43dd8_007CDE60 != 0)

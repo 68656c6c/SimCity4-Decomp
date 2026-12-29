@@ -277,7 +277,7 @@ struct cH12Ptr
 // a readable resource (interface 0xC56B8F08); slot 55 (+0xDC) rewinds it
 struct cIRd : public FillB<cIGZUnknown, 52> { virtual bool Rewind(uint32_t pos) = 0; };
 // the factory (vtable 0x00AD40D0; names inferred)
-class cH12Fac
+class cHitResourceFactory
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out);        // 0x00975436
@@ -338,7 +338,7 @@ struct cMapEmb
 {
 	void *vt;
 	cKey3 key;
-	bool Method(cIIn *a, uint32_t b, uint32_t c);   // 0x00940DFF
+	bool Read(cIIn *a, uint32_t b, uint32_t c);   // 0x00940DFF
 };
 
 // the object whose method loads a property file (the this pointer is not used)
@@ -350,7 +350,7 @@ struct cH12Loader
 
 
 #pragma code_seg(".text$00940041")
-bool cH12Fac::Write(cIGZUnknown *a, cIGZUnknown *b)
+bool cHitResourceFactory::Write(cIGZUnknown *a, cIGZUnknown *b)
 {
 	cH12Ref<cIGZUnknown> p;
 	if (b->QueryInterface(0xC51B11CB, (void **)&p.p))
@@ -363,7 +363,7 @@ bool cH12Fac::Write(cIGZUnknown *a, cIGZUnknown *b)
 }
 
 #pragma code_seg(".text$009400B2")
-bool cH12Fac::CreateInstance(cISrc *src, uint32_t iid, void **out, uint32_t a, uint32_t b)
+bool cHitResourceFactory::CreateInstance(cISrc *src, uint32_t iid, void **out, uint32_t a, uint32_t b)
 {
 	cKey3 key;
 	cH12Ref<cIMap> map;
@@ -424,7 +424,7 @@ bool cH12Ser::Write(cIOut *a, cIEnum *b, uint32_t)
 	return true;
 }
 #pragma code_seg(".text$00940DFF")
-bool cMapEmb::Method(cIIn *a, uint32_t b, uint32_t c)
+bool cMapEmb::Read(cIIn *a, uint32_t b, uint32_t c)
 {
 	cIMapX *m = (cIMapX *)((char *)this - 0x18);
 	uint32_t k = 0xFF6F9546;

@@ -4,7 +4,7 @@ typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef 
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 undefined1  FUN_006232f0();
-int FUN_00623b20(...);
+int GetUITool_00623B20(...);
 undefined4 __fastcall FUN_00623b70(int arg1);
 float10 __fastcall FUN_00623b90(int arg1);
 uint __fastcall FUN_00623bb0(int arg1, int _edx, int arg2);
@@ -38,7 +38,7 @@ int FUN_00625190(...);
 int FUN_006251f0(...);
 int FUN_00625270(...);
 undefined4 *  FUN_00625380(uint arg1);
-int FUN_006253d0(...);
+int ReloadRules_006253D0(...);
 int FUN_00625580(...);
 int FUN_00625640(...);
 int * __fastcall FUN_00625860(int arg1, int _edx, uint arg2);

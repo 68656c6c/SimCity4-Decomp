@@ -6,7 +6,7 @@
 // 0x00AD3F30) and 0x09D002D2 (+0x14, 0x00AD3F1C). Most accessors get or set a
 // property by ID through the store, or forward to the player object at +0x24.
 // All names are inferred.
-// (f182: replacement copy of src/o1/SndObject206077D2b.cpp adding Unknown45 0x0093F136, SetProperty 0x0093FD3C and SetFloatProperty 0x0093FD99.)
+// (f182: replacement copy of src/o1/SndObject206077D2b.cpp adding UpdateVolPan 0x0093F136, SetProperty 0x0093FD3C and SetFloatProperty 0x0093FD99.)
 #include <list>
 #include "cRZAutoRefCount.h"
 // A second copy of the smart pointer: the original calls a different instance
@@ -433,8 +433,8 @@ public:
 	virtual bool Forward42b();
 	virtual bool StopPlayer();
 	virtual bool IsPlayerDone();
-	virtual bool Unknown44();
-	virtual bool Unknown45();
+	virtual bool UpdatePitch();
+	virtual bool UpdateVolPan();
 	virtual bool Unknown46();
 	virtual void SetPlayerRate(float rate);
 	virtual void SetPlayerMode(uint32_t mode);
@@ -531,8 +531,8 @@ bool cClass206077D2::Prepare()
 	if (!player)
 		CreatePlayer();
 	((cISndObject28b *)(cISndObject28 *)object28)->Attach(object2C, 2);
-	Unknown45();
-	Unknown44();
+	UpdateVolPan();
+	UpdatePitch();
 	return true;
 }
 
@@ -559,13 +559,13 @@ bool cClass206077D2::Unknown14()
 	{
 		result = player->Query14();
 		Prepare();
-		Unknown44();
+		UpdatePitch();
 	}
 	return result;
 }
 
 #pragma code_seg(".text$0093F07E")
-bool cClass206077D2::Unknown44()
+bool cClass206077D2::UpdatePitch()
 {
 	if (player && player->IsPaused())
 	{
@@ -642,7 +642,7 @@ bool cClass206077D2::CreatePlayer()
 #pragma code_seg()
 
 #pragma code_seg(".text$0093F136")
-bool cClass206077D2::Unknown45()
+bool cClass206077D2::UpdateVolPan()
 {
 	if (player)
 	{

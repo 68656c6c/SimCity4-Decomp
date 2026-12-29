@@ -24,7 +24,7 @@ undefined4 __fastcall FUN_005643f0(int arg1);
 int FUN_005649d0(...);
 undefined4 __fastcall FUN_00564a30(undefined4 arg1, int _edx, byte arg2);
 int FUN_00564a60(...);
-void __fastcall FUN_005650e0(int arg1);
+void __fastcall EndInput_005650E0(int arg1);
 void __fastcall FUN_00565430(int *arg1, int _edx, int *arg2, byte *arg3);
 int FUN_00565480(...);
 undefined4 __fastcall FUN_005658d0(int arg1, int _edx, undefined1 arg2);

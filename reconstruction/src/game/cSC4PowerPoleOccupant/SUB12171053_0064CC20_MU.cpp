@@ -1,4 +1,4 @@
-// @place 0064CC20 ?FUN_0064cc20_0064CC20@@YADXZ
+// @place 0064CC20 ?StaticInit_0064CC20@@YADXZ
 // ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 struct cSC4PowerPoleOccupant_00aa9d30_VT_0064CC20 {        // vtable 00aa9d30, 19 slots (OpenSC4 ABI tables)
     virtual int slot0_0064CC20(int, int);   // +0x0
@@ -146,7 +146,7 @@ struct FVec_0064CC20 {
     }
     float& operator[](unsigned i) { return b[i]; }
 };
-struct PackRS_0064CC20 { int FUN_007d2b50(int, int, int, int, int, int, int, int, int, int, int, float, int, int); int _pad_prm[6]; };
+struct PackRS_0064CC20 { int PackRenderState_007D2B50(int, int, int, int, int, int, int, int, int, int, int, float, int, int); int _pad_prm[6]; };
 extern char DAT_00b46764_0064CC20;
 extern char DAT_00b46765_0064CC20;
 extern Rm_0064CC20* DAT_00b43ca8_0064CC20;
@@ -159,11 +159,11 @@ extern PackRS_0064CC20 DAT_00b4677c_0064CC20;
 extern int DAT_00b46770_0064CC20;
 unsigned char FUN_0064bd80_0064CC20();
 Fw_0064CC20* FUN_008793ec_0064CC20();
-unsigned FUN_0064a170_0064CC20();
+unsigned InitPowerLineControlVariables_0064A170_0064CC20();
 char __cdecl FUN_005ffcc0_0064CC20(void*, unsigned, FVec_0064CC20*);
 char __cdecl FUN_005fd4b0_0064CC20(void*, unsigned, int*);
 
-char FUN_0064cc20_0064CC20()
+char StaticInit_0064CC20()
 {
     if (DAT_00b46764_0064CC20)
         return 1;
@@ -179,7 +179,7 @@ char FUN_0064cc20_0064CC20()
         fw->Get(0x1ac0e11a, 0xfac0e219, &sp.p);
     DAT_00b46758_0064CC20 = sp.p;
     DAT_00b46758_0064CC20->AddRef();
-    FUN_0064a170_0064CC20();
+    InitPowerLineControlVariables_0064A170_0064CC20();
     DAT_00b46784_0064CC20[0xaa9da78e] = 0;
     DAT_00b46784_0064CC20[0xc9af0fcd] = 0;
     DAT_00b46784_0064CC20[0x912220e] = 0;
@@ -192,7 +192,7 @@ char FUN_0064cc20_0064CC20()
     DAT_00b46798_0064CC20[4] = 0.3f;
     if (!DAT_00b46765_0064CC20)
     {
-        DAT_00b4677c_0064CC20.FUN_007d2b50(1, 1, 1, 1, 0, 1, 0, 3, 4, 5, 4, 0.1f, 1, -1);
+        DAT_00b4677c_0064CC20.PackRenderState_007D2B50(1, 1, 1, 1, 0, 1, 0, 3, 4, 5, 4, 0.1f, 1, -1);
         DAT_00b46765_0064CC20 = 1;
     }
     unsigned key[3];

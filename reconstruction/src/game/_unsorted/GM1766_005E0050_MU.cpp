@@ -22,12 +22,12 @@ struct Src5E_005E0050 : Fill<19> { virtual Grp5E_005E0050 *Get(); };
 struct Lot5E_005E0050 {
     int vt; Src5E_005E0050 src; char pad_0x8[0x33 - 8]; unsigned char f33; char pad_0x34[0x54 - 0x34];
     S16_5E_005E0050 *b, *e;
-    void F(bool flag);
+    void LoadModels(bool flag);
 };
 #include <string.h>
 #pragma intrinsic(memcpy)
 #pragma code_seg(".text$005E0050")
-void Lot5E_005E0050::F(bool flag)
+void Lot5E_005E0050::LoadModels(bool flag)
 {
     if (b == e)
         return;

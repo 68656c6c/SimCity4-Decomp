@@ -200,7 +200,7 @@ struct G222_004FAF80 {
     virtual void d84();
     virtual void d85();
     virtual bool V86();
-    bool F();
+    bool PlaceSelf();
 };
 extern float DAT_00b21af8;
 extern G222S1_004FAF80 *DAT_00b43cec;
@@ -210,7 +210,7 @@ extern int DAT_00b21af4;
 extern const double DAT_00a80990;
 extern const float DAT_00a94810;
 #pragma code_seg(".text$004FAF80")
-bool G222_004FAF80::F()
+bool G222_004FAF80::PlaceSelf()
 {
     if (V86()) {
         G222V_004FAF80 v(DAT_00b21af8, DAT_00b21af8, DAT_00b21af8);

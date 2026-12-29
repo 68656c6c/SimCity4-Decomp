@@ -11,10 +11,10 @@ void* __cdecl New_005E55E0(unsigned n);
 struct G136C_006BFF70 {
     char pad_0xad[0x20];
     unsigned char c0, c1, c2, c3;
-    void F(int a);
+    void GetLotOccupants(int a);
 };
 #pragma code_seg(".text$006BFF70")
-void G136C_006BFF70::F(int a)
+void G136C_006BFF70::GetLotOccupants(int a)
 {
     G136P_006BFF70 b, c;
     b.x = c0; b.y = c1; c.x = c2; c.y = c3;

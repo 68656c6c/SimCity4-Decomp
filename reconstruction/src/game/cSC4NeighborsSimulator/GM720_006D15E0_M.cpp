@@ -24,7 +24,7 @@ struct SLStr {
     __forceinline ~SLStr() { vt = PTR_FUN_00a80810; if (b) FUN_0090cf63(b); }
 };
 extern "C" int FUN_0090f574(void*, const char*, ...);
-extern "C" char FUN_0078dff0(SLStr*, ZS*, int, int);
+extern "C" char GenericConfirmationDialog_0078DFF0(SLStr*, ZS*, int, int);
 struct Neigh { V16 V16 V1 virtual void f33(SLStr*); V4 V4 V1 virtual char f43(); };
 struct NSim {
     V4 V4 V1 V1 virtual char f10(int, int, int);
@@ -45,7 +45,7 @@ char NSim::RequestCreateConnection(int a, int b, int c, int d)
             n->f33(&s3);
         const char* arg = s3.FUN_009d7e63();
         FUN_0090f574(&msg, s2.FUN_009d7e63(), arg);
-        if (FUN_0078dff0(&s1, &msg, 0, 0))
+        if (GenericConfirmationDialog_0078DFF0(&s1, &msg, 0, 0))
             return 1;
     }
     return 0;

@@ -13,10 +13,10 @@ struct G229O_Pri_00700350 {
 struct G229O_Sec_00700350 {
     virtual void s0();
     char pad_0x4[0x90 - 4]; int cnt; char pad_0x94[0x9c - 0x94]; bool flag;
-    bool Do_00700350(G229O_Msg_00700350* m);
+    bool DoMessage(G229O_Msg_00700350* m);
 };
 #pragma code_seg(".text$00700350")
-bool G229O_Sec_00700350::Do_00700350(G229O_Msg_00700350* m)
+bool G229O_Sec_00700350::DoMessage(G229O_Msg_00700350* m)
 {
     unsigned t = m->GetType();
     bool r = true;

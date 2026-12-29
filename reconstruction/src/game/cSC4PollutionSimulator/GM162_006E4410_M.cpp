@@ -18,10 +18,10 @@ struct G162Cv_006E4410 {
 };
 bool __cdecl G162Prop_005fd4f0(G162PH_006E4410 *ph, unsigned id, float *out);
 struct G162S_006E4410 {
-    bool F(G162Occ_006E4410 *occ, float *out);
+    bool GetCurrentOccupantCondition(G162Occ_006E4410 *occ, float *out);
 };
 #pragma code_seg(".text$006E4410")
-bool G162S_006E4410::F(G162Occ_006E4410 *occ, float *out)
+bool G162S_006E4410::GetCurrentOccupantCondition(G162Occ_006E4410 *occ, float *out)
 {
     *(int *)out = DAT_00b0d408;
     G162PH_006E4410 *ph = occ->Holder();

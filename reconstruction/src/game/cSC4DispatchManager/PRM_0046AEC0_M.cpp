@@ -5,10 +5,10 @@ struct G158_0046AEC0 {
     int pad[8];
     G158N_0046AEC0 *head;
     bool Sub(G158It_0046AEC0 *item);
-    bool F(int id);
+    bool RevokeDispatchByID(int id);
 };
 #pragma code_seg(".text$0046AEC0")
-bool G158_0046AEC0::F(int id)
+bool G158_0046AEC0::RevokeDispatchByID(int id)
 {
     G158N_0046AEC0 *h;
     h = head;

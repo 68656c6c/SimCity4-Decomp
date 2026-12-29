@@ -5,10 +5,10 @@ struct G124_007946A0 {
     char pad_0x4[0x144 - 4];
     int x, y;
     bool Chk();
-    bool Do(int a, int b, int c);
+    bool GZOnMouseMove(int a, int b, int c);
 };
 #pragma code_seg(".text$007946A0")
-bool G124_007946A0::Do(int a, int b, int c)
+bool G124_007946A0::GZOnMouseMove(int a, int b, int c)
 {
     if (Chk()) {
         int dx = a - x;

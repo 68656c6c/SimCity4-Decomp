@@ -45,10 +45,10 @@ typedef std::list<E158_006ED120, A158_006ED120<E158_006ED120> > SL158_006ED120;
 struct G158_006ED120_006ED120 {
     char pad_0xad[0x298];
     SL158_006ED120 l;
-    void F(OL158_006ED120 &out);
+    void GetPowerPlants(OL158_006ED120 &out);
 };
 #pragma code_seg(".text$006ED120")
-void G158_006ED120_006ED120::F(OL158_006ED120 &out)
+void G158_006ED120_006ED120::GetPowerPlants(OL158_006ED120 &out)
 {
     SL158_006ED120::iterator e = l.end();
     for (SL158_006ED120::iterator it = l.begin(); it != e; ++it) {

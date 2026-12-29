@@ -6,7 +6,7 @@ extern float DAT_00b097ac, DAT_00b097b0, DAT_00b097b4, DAT_00b097b8, DAT_00b097b
 void __cdecl FUN_005fd480(unsigned v, unsigned k, unsigned *out);
 void __cdecl FUN_005fd4f0(unsigned v, unsigned k, float *out);
 #pragma code_seg(".text$004D8BC0")
-void FUN_004D8BC0()
+void ReadTuningParameters_004D8BC0()
 {
 	unsigned id[3];
 	G363Rec_004D8BC0 *p;

@@ -11,10 +11,10 @@ struct Pri83_0042C8E0 { virtual void P0(); virtual void P1(); int pi; };
 struct C83_0042C8E0 : Pri83_0042C8E0, Sec83_0042C8E0 {
     char pad_0xc[0x20c - 0xc]; Tgt83_0042C8E0 *t;
     void F_0042C050();
-    void M();
+    void FailCommute();
 };
 #pragma code_seg(".text$0042C8E0")
-void C83_0042C8E0::M()
+void C83_0042C8E0::FailCommute()
 {
     F_0042C050();
     V18(0xca4553b7, 0);

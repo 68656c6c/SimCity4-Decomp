@@ -69,7 +69,7 @@ int FUN_004f5d50(...);
 int FUN_007266f0(...);
 int FUN_007d2a50(...);
 int FUN_007d2a80(...);
-int FUN_007d2b50(...);
+int PackRenderState_007D2B50(...);
 int FUN_007d2d20(...);
 int FUN_007ffed0(...);
 int FUN_007ffef0(...);

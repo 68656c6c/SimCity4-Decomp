@@ -40,10 +40,10 @@ struct T {
     char FUN_00443090();
     char FUN_00441b50(unsigned, unsigned, W **);
     void FUN_004439f0();
-    void FUN_00443e60();
+    void Init();
 };
 #pragma code_seg(".text$00443E60")
-void T::FUN_00443e60()
+void T::Init()
 {
     Key key;
     key.a = 0; key.b = 0x96a006b0; key.c = 0xa2dd355;

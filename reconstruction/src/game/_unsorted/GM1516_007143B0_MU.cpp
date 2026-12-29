@@ -162,7 +162,7 @@ undefined4  GetSimulatorType_0071FFA0_007143B0();
 float10_007143B0 __fastcall FUN_0071ffb0_007143B0(int arg1);
 float10_007143B0 __fastcall FUN_0071ffc0_007143B0(int arg1);
 float10_007143B0 __fastcall FUN_0071ffd0_007143B0(int arg1);
-float10_007143B0 __fastcall FUN_0071ffe0_007143B0(int arg1);
+float10_007143B0 __fastcall GetFreightScalingFactor_0071FFE0_007143B0(int arg1);
 undefined4 __fastcall FUN_0071fff0_007143B0(int arg1, int _edx, int arg2);
 int __fastcall FUN_00720000_007143B0(int arg1);
 undefined4 __fastcall FUN_00720010_007143B0(int arg1);

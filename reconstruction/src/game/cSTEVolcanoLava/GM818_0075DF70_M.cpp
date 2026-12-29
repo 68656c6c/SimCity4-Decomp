@@ -14,7 +14,7 @@ struct Tb818 { V4 V1 V1 virtual char Get(Key818*, int*); };
 struct Fc818 { V4 V1 virtual void Q(unsigned, unsigned, Tb818**); };
 Fc818* FUN_008793ec();
 Com818* FUN_0090ddf1();
-void FUN_0075dce0();
+void ReadTuningParameters_0075DCE0();
 void FUN_0075d5d0();
 struct SP818 {
     Tb818* p;
@@ -33,7 +33,7 @@ char cSTEVolcanoStaticInit818()
     if (DAT_00b4d4e8 == 0)
     {
         DAT_00b4d4e8 = 1;
-        FUN_0075dce0();
+        ReadTuningParameters_0075DCE0();
         DAT_00b43c94->Reg((void*)FUN_0075d5d0, 0);
         Mg818* m = 0;
         Key818 k;

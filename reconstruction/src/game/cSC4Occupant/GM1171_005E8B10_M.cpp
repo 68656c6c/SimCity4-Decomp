@@ -87,10 +87,10 @@ struct S5E8B10 {
   virtual void V15(unsigned a, int b);
   char pad_0xad[0x2b];
   unsigned char flags;
-  void F(char vis, char notify);
+  void SetVisibility(char vis, char notify);
 };
 #pragma code_seg(".text$005E8B10")
-void S5E8B10::F(char vis, char notify)
+void S5E8B10::SetVisibility(char vis, char notify)
 {
     if (vis)
     {

@@ -25,7 +25,7 @@ X735_00735120 *__cdecl Make735_00735120(const K735_00735120 *, void *, unsigned)
 extern void *DAT_00b43cc0_00735120;
 extern M735_00735120 *DAT_00b43ce0_00735120;
 #pragma code_seg(".text$00735120")
-bool __fastcall FUN_00735120_00735120(unsigned id)
+bool __fastcall DoDialog_00735120(unsigned id)
 {
     A735_00735120 *app = GetA735_00735120();
     O735_00735120 *o = app->GetO();

@@ -40,7 +40,7 @@ void  FUN_007a1020_0079E540(int *arg1, int arg2, int arg3, int arg4, byte arg5, 
 void  FUN_007a1120_0079E540(int *arg1, int arg2, int arg3, int arg4, byte arg5, int arg6, int arg7);
 void __fastcall FUN_007a12d0_0079E540(int arg1, int _edx, undefined4 arg2);
 int * __fastcall FUN_007a1310_0079E540(int *arg1, int _edx, int arg2);
-void __fastcall FUN_007a2080_0079E540(int arg1, int _edx, int *arg2);
+void __fastcall UpdateOccupancyMap_007A2080_0079E540(int arg1, int _edx, int *arg2);
 int FUN_007a2380_0079E540(...);
 int FUN_007a2740_0079E540(...);
 int FUN_007a2ae0_0079E540(...);
@@ -54,11 +54,11 @@ void __fastcall FUN_007a64d0_0079E540(int *arg1);
 undefined4  FUN_007a6580_0079E540();
 undefined4  FUN_007a6590_0079E540(int *arg1);
 void  FUN_007a65d0_0079E540(undefined4 arg1, int arg2, int *arg3, int *arg4);
-int FUN_007a6650_0079E540(...);
+int QueryInterface_007A6650_0079E540(...);
 undefined1 __fastcall FUN_007a6690_0079E540(int arg1);
 void __fastcall FUN_007a66c0_0079E540(int arg1);
 void  FUN_007a6a70_0079E540(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, int arg6);
-void  FUN_007a6ad0_0079E540(uint *arg1, int arg2, uint *arg3, int arg4, int arg5, int arg6);
+void  Downsample4_007A6AD0_0079E540(uint *arg1, int arg2, uint *arg3, int arg4, int arg5, int arg6);
 void  FUN_007a6bd0_0079E540(uint *arg1, int arg2, uint *arg3, int arg4, int arg5, int arg6);
 void  FUN_007a6e60_0079E540(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, uint arg6);
 void  FUN_007a6ee0_0079E540(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, uint arg6);
@@ -104,7 +104,7 @@ int FUN_007a00b0_0079E540(...);
 int FUN_007a04f0_0079E540(...);
 int FUN_007a1a00_0079E540(...);
 int FUN_007a2f60_0079E540(...);
-int FUN_007a5610_0079E540(...);
+int ResetDataView_007A5610_0079E540(...);
 int FUN_007c61a0_0079E540(...);
 int FUN_007dc1d0_0079E540(...);
 int FUN_007dc2c0_0079E540(...);
@@ -262,9 +262,9 @@ struct MV878_0079E5A0 : WB0878_0079E5A0, WB1878_0079E5A0 {
     char pad_0x9a4[0x9d8 - 0x9a4];
     char flag;
     void FUN_007a04f0_0079E5A0(int);
-    void FUN_007a5610_0079E5A0();
+    void ResetDataView_007A5610_0079E5A0();
     void Show878();
-    __forceinline void Finish() { flag = 1; FUN_007a5610_0079E5A0(); }
+    __forceinline void Finish() { flag = 1; ResetDataView_007A5610_0079E5A0(); }
 };
 
 #pragma code_seg(".text$0079E5A0")

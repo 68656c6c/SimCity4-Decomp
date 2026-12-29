@@ -4,10 +4,10 @@ struct G125T_00747800 {
     bool A(int);
     bool B(int);
     bool C(int);
-    bool F(int x);
+    bool Load(int x);
 };
 #pragma code_seg(".text$00747800")
-bool G125T_00747800::F(int x)
+bool G125T_00747800::Load(int x)
 {
     bool r = A(x);
     if (r) {

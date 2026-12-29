@@ -59,10 +59,10 @@ struct G132Z_007BFDE0 {
  bool F0099BE0A();
  bool F0099CCF0(G132Z_Msg_007BFDE0 *m);
  bool F009BC199(G132Z_Msg_007BFDE0 *m);
- bool Do(G132Z_Msg_007BFDE0 *m);
+ bool DoMessage(G132Z_Msg_007BFDE0 *m);
 };
 #pragma code_seg(".text$007BFDE0")
-bool G132Z_007BFDE0::Do(G132Z_Msg_007BFDE0 *m)
+bool G132Z_007BFDE0::DoMessage(G132Z_Msg_007BFDE0 *m)
 {
  if (m->id == 0xfe342d2a) {
   int sx = 0, sy = 0;

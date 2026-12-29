@@ -7,16 +7,16 @@ extern VU_0059CA70 DAT_00b22d2c_0059CA70;
 extern char DAT_00a9f548_0059CA70[];
 int __cdecl FUN_0067a660_0059CA70(VU_0059CA70 *, Src_0059CA70 *, int);
 char __cdecl FUN_0067a7d0_0059CA70(VU_0059CA70 *, Src_0059CA70 *, const char *, int);
-float __cdecl FUN_0067bba0_0059CA70(char *);
+float __cdecl ParseFloat_0067BBA0_0059CA70(char *);
 void __cdecl FUN_00597db0_0059CA70(Src_0059CA70 *, Obj_0059CA70 *);
 #pragma code_seg(".text$0059CA70")
-void __stdcall FUN_0059ca70_0059CA70(Src_0059CA70 *s, Obj_0059CA70 *o)
+void __stdcall Parse_0059CA70(Src_0059CA70 *s, Obj_0059CA70 *o)
 {
     if (FUN_0067a7d0_0059CA70(&DAT_00b22d2c_0059CA70, s, DAT_00a9f548_0059CA70, 1))
     {
         o->v.Resize(1, 0.0f);
         char *b = s->base;
-        o->v[0] = FUN_0067bba0_0059CA70(b + *DAT_00b22d2c_0059CA70.first * 20);
+        o->v[0] = ParseFloat_0067BBA0_0059CA70(b + *DAT_00b22d2c_0059CA70.first * 20);
         o->flags |= 2;
     }
     else if (FUN_0067a660_0059CA70(&DAT_00b22d2c_0059CA70, s, 1))
@@ -26,7 +26,7 @@ void __stdcall FUN_0059ca70_0059CA70(Src_0059CA70 *s, Obj_0059CA70 *o)
         for (unsigned i = 0; i < (unsigned)(DAT_00b22d2c_0059CA70.last - DAT_00b22d2c_0059CA70.first); i++)
         {
             char *b = s->base;
-            v->push_back(FUN_0067bba0_0059CA70(b + DAT_00b22d2c_0059CA70.first[i] * 20));
+            v->push_back(ParseFloat_0067BBA0_0059CA70(b + DAT_00b22d2c_0059CA70.first[i] * 20));
         }
     }
     FUN_00597db0_0059CA70(s, o);

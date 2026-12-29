@@ -382,7 +382,7 @@ void  FUN_00416030(...);
 void  FUN_004166b0(...);
 /* WARNING: Removing unreachable block (ram,0x00416e2f) */ /* WARNING: Removing unreachable block (ram,0x00416ca1) */ undefined4 __fastcall FUN_004169e0(int param_1, int _edx, int *param_2);
 char  FUN_00417af0(int *param_1, int *param_2);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ void  FUN_00421030(...);
+/* WARNING: Restarted to delay deadcode elimination for space: stack */ void  update_occupant_variables_00421030(...);
 /* WARNING: Removing unreachable block (ram,0x00423f58) */ /* WARNING: Removing unreachable block (ram,0x00423f31) */ /* WARNING: Removing unreachable block (ram,0x00423f7f) */ /* WARNING: Removing unreachable block (ram,0x00423fa6) */ void __fastcall UpdateSituationFields_00423E20(int param_1);
 /* WARNING: Removing unreachable block (ram,0x00428470) */ /* WARNING: Removing unreachable block (ram,0x004282fd) */ /* WARNING: Removing unreachable block (ram,0x00428314) */ /* WARNING: Removing unreachable block (ram,0x00428303) */ /* WARNING: Removing unreachable block (ram,0x00428316) */ /* WARNING: Removing unreachable block (ram,0x00428490) */ void __fastcall FUN_00427770(int param_1, int _edx, int param_2, uint param_3, uint param_4, char param_5);
 void __fastcall FUN_0042aa40(int param_1);

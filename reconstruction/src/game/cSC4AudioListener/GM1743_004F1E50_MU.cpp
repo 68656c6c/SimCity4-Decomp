@@ -20,10 +20,10 @@ struct G174_L_004F1E50_004F1E50 {
     void C(G174_Msg_004F1E50_004F1E50* m);
     void D(G174_Msg_004F1E50_004F1E50* m);
     void E();
-    bool F(G174_Msg_004F1E50_004F1E50* m);
+    bool DoMessage(G174_Msg_004F1E50_004F1E50* m);
 };
 #pragma code_seg(".text$004F1E50")
-bool G174_L_004F1E50_004F1E50::F(G174_Msg_004F1E50_004F1E50* m)
+bool G174_L_004F1E50_004F1E50::DoMessage(G174_Msg_004F1E50_004F1E50* m)
 {
     if (!m) return false;
     switch (m->Type()) {

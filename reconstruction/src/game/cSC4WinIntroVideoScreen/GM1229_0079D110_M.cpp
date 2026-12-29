@@ -29,7 +29,7 @@ int FUN_0079ced0(...);
 int FUN_0079cf20(...);
 undefined4 __fastcall FUN_0079cf50(int *arg1);
 undefined4 __fastcall FUN_0079cfe0(int *arg1);
-bool __fastcall FUN_0079d110(int *arg1);
+bool __fastcall SetupMaxisLogoScreen_0079D110(int *arg1);
 undefined4 __fastcall FUN_0079d200(int *arg1);
 int FUN_0079d2f0(...);
 void __fastcall FUN_0079d400(int arg1);
@@ -37,8 +37,8 @@ int FUN_0079d470(...);
 int FUN_0079d610(...);
 undefined4 __fastcall FUN_0079d670(int arg1);
 undefined4 __fastcall FUN_0079d6b0(int *arg1);
-void __fastcall FUN_0079d700(int *arg1, int _edx, int arg2, undefined4 arg3);
-undefined4 __fastcall FUN_0079d740(int *arg1, int _edx, int *arg2);
+void __fastcall GZOnKeyDown_0079D700(int *arg1, int _edx, int arg2, undefined4 arg3);
+undefined4 __fastcall DoMessage_0079D740(int *arg1, int _edx, int *arg2);
 int FUN_0079d880(...);
 int FUN_0079d8d0(...);
 void __fastcall FUN_0079db60(int arg1, int _edx, int arg2);
@@ -164,7 +164,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 #pragma code_seg(".text$0079D110")
 struct K79D { undefined4 a, b, c; };
-bool __fastcall FUN_0079d110(int *arg1)
+bool __fastcall SetupMaxisLogoScreen_0079D110(int *arg1)
 {
 
   int *pi1;

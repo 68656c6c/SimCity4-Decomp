@@ -256,7 +256,7 @@ undefined4 __fastcall FUN_005e8810(int param_1, int _edx, undefined4 param_2, in
 undefined4 __fastcall FUN_005e89c0(int *param_1, int _edx, int param_2, int *param_3);
 void __fastcall FUN_005e8a60(int param_1, int _edx, byte param_2);
 void __fastcall FUN_005e8aa0(int param_1, int _edx, byte param_2);
-void __fastcall FUN_005e8b10(int *param_1, int _edx, char param_2, char param_3);
+void __fastcall SetVisibility_005E8B10(int *param_1, int _edx, char param_2, char param_3);
 void __fastcall FUN_005e8b70(int *param_1, int _edx, uint param_2);
 void __fastcall FUN_005e8ba0(int *param_1, int _edx, byte param_2);
 void __fastcall FUN_005e8c40(undefined4 *param_1);
@@ -277,7 +277,7 @@ uint  FUN_005e97e0(int *param_1);
 char  FUN_005e9840(int *param_1);
 uint __fastcall FUN_005e98e0(int param_1, int _edx, int *param_2);
 char __fastcall FUN_005e9990(int param_1, int _edx, int *param_2);
-uint __fastcall FUN_005e9b50(int param_1, int _edx, int *param_2);
+uint __fastcall Read_005E9B50(int param_1, int _edx, int *param_2);
 uint __fastcall FUN_005e9c60(int param_1, int _edx, int *param_2);
 uint FUN_004089b0();
 uint FUN_00408a70();

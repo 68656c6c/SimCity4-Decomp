@@ -46,9 +46,9 @@ struct Sub55_0055B6D0 { float *FUN_0046b4a0(); };
 struct Prm55_0055B6D0 { int pad[2]; float f8; };
 struct Obj55_0055B6D0 { char pad[0xc]; Sub55_0055B6D0 *s; char pad_0xad2[0x54]; Prm55_0055B6D0 *p; };
 struct Msg55_0055B6D0 { int pad[1]; int type; char pad_0xad2[0x28]; int f30; float f34; };
-struct Veh55_0055B6D0 { V64 V1 V1 V1 virtual Obj55_0055B6D0 *Get(); bool H(Msg55_0055B6D0 *); bool F(Msg55_0055B6D0 *); };
+struct Veh55_0055B6D0 { V64 V1 V1 V1 virtual Obj55_0055B6D0 *Get(); bool H(Msg55_0055B6D0 *); bool HandleEnterState(Msg55_0055B6D0 *); };
 #pragma code_seg(".text$0055B6D0")
-bool Veh55_0055B6D0::F(Msg55_0055B6D0 *m)
+bool Veh55_0055B6D0::HandleEnterState(Msg55_0055B6D0 *m)
 {
     if (m->type == 0x10)
     {

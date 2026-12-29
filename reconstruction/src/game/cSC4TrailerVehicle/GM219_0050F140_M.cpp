@@ -48,10 +48,10 @@ struct G219C_0050F140 {
     int grp;
     void D_0050d870();
     void D_0050d580();
-    void F(G219T_0050F140* t);
+    void SetAutomataGroup(G219T_0050F140* t);
 };
 #pragma code_seg(".text$0050F140")
-void G219C_0050F140::F(G219T_0050F140* t)
+void G219C_0050F140::SetAutomataGroup(G219T_0050F140* t)
 {
     if (t) {
         grp = t->id;

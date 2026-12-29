@@ -30,7 +30,7 @@ undefined1 __fastcall FUN_004fa850(int *arg1, int _edx, undefined4 arg2, undefin
 void  FUN_004fa880(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 void  FUN_004fa8b0(int arg1, int arg2, undefined4 *arg3);
 float10 __fastcall FUN_004fa960(float *arg1);
-int FUN_004fa9e0(...);
+int Init_004FA9E0(...);
 int FUN_004fac60(...);
 void __fastcall FUN_004fad20(int arg1, int _edx, uint arg2, char arg3);
 bool __fastcall FUN_004fad60(int arg1, int _edx, uint arg2);
@@ -40,7 +40,7 @@ void __fastcall FUN_004fade0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_004fae00(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_004fae30(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 void __fastcall FUN_004fae60(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-int FUN_004faf80(...);
+int PlaceSelf_004FAF80(...);
 void  Write_004FB060(int *arg1);
 int FUN_004fb0b0(...);
 int FUN_004fb180(...);

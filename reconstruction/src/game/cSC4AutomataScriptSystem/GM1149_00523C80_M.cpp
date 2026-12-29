@@ -311,22 +311,22 @@ char __fastcall FUN_00522f30(int *arg1);
 undefined1 __fastcall FUN_00523b10(int arg1);
 char __fastcall Init_00523C80(int arg1);
 undefined4 * __fastcall FUN_00523f60(undefined4 *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  FUN_00523ff0(float *arg1, float *arg2);
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  GetNewDirection_00523FF0(float *arg1, float *arg2);
 undefined4 * __fastcall FUN_00524360(undefined4 *arg1);
 uint  FUN_00524490(int *arg1);
 undefined4 * __fastcall FUN_005244c0(undefined4 *arg1);
-undefined4  FUN_00524760(undefined4 arg1, undefined4 arg2, undefined4 arg3, int *arg4);
+undefined4  sGetSuccessCount_00524760(undefined4 arg1, undefined4 arg2, undefined4 arg3, int *arg4);
 undefined4  FUN_00524880(int *arg1, undefined1 arg2, undefined4 arg3, int *arg4);
 undefined1 __fastcall FUN_00524ab0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00524df0(int *arg1);
-void __fastcall FUN_00524e20(int arg1, int _edx, undefined4 arg2, undefined1 arg3);
+void __fastcall StartJoyride_00524E20(int arg1, int _edx, undefined4 arg2, undefined1 arg3);
 bool  FUN_00524e90(ushort *arg1, undefined4 arg2, undefined4 arg3, uint *arg4, uint arg5, int arg6, int arg7, int *arg8);
 /* WARNING: Removing unreachable block (ram,0x00525055) */ undefined4 __fastcall FUN_00524f00(int arg1, int _edx, undefined4 arg2, undefined4 *arg3);
 void __fastcall FUN_00525130(int arg1, int _edx, float arg2);
 void __fastcall FUN_005252d0(int arg1, int _edx, char arg2);
 void __fastcall FUN_00525330(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00525430(int arg1, int _edx, undefined4 arg2, int arg3);
-undefined4  FUN_00525550(undefined4 arg1, undefined4 arg2, undefined4 arg3, int *arg4);
+undefined4  sActivateSituation_00525550(undefined4 arg1, undefined4 arg2, undefined4 arg3, int *arg4);
 undefined4 __fastcall FUN_005256e0(int arg1);
 void __fastcall FUN_00525800(int arg1, int _edx, int *arg2);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ char  IsSituationAvailable_00525BC0(undefined4 *arg1);
@@ -341,16 +341,16 @@ uint FUN_0050bd40(...);
 uint FUN_0050bde0(...);
 uint FUN_00518b20(...);
 uint FUN_0051c4c0(...);
-uint FUN_0051c5d0(...);
-uint FUN_0051c7d0(...);
+uint ImportLotFlags_0051C5D0(...);
+uint sGetSourceBuildingCount_0051C7D0(...);
 uint FUN_0051ca60(...);
 uint FUN_0051cb40(...);
 uint FUN_0051cbf0(...);
-uint FUN_0051cd20(...);
+uint ImportIgnoreStateList_0051CD20(...);
 uint FUN_0051ce70(...);
 uint FUN_0051d040(...);
 uint FUN_0051d120(...);
-uint FUN_0051d220(...);
+uint sCreateAutomaton_0051D220(...);
 uint FUN_0051d3c0(...);
 uint FUN_0051d510(...);
 uint FUN_0051d640(...);
@@ -521,7 +521,7 @@ char __fastcall Init_00523C80(int arg1)
     if (pi1 != (int *)0x0) {
       VC3(pi1,5,0xebe0e860,0xe898ed03,&iStack_4);
     }
-    FUN_0058de80(FUN_0051d220,"create_automaton",FUN_0051d220,arg1,0,arg1,iStack_4);
+    FUN_0058de80(sCreateAutomaton_0051D220,"create_automaton",sCreateAutomaton_0051D220,arg1,0,arg1,iStack_4);
     ((T1149*)&iStack_4)->Rel();
     iStack_4 = 0;
     pi1 = (int *)FUN_008793ec();
@@ -563,7 +563,7 @@ char __fastcall Init_00523C80(int arg1)
     if (pi1 != (int *)0x0) {
       VC3(pi1,5,0xebe0e860,0xe898ed03,&iStack_4);
     }
-    FUN_0058de80(FUN_0051c7d0,"get_source_building_count",FUN_0051c7d0,arg1,0,arg1,iStack_4);
+    FUN_0058de80(sGetSourceBuildingCount_0051C7D0,"get_source_building_count",sGetSourceBuildingCount_0051C7D0,arg1,0,arg1,iStack_4);
     ((T1149*)&iStack_4)->Rel();
     *(undefined1 *)(arg1 + 0x10) = 1;
     return 1;

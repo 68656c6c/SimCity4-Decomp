@@ -10,11 +10,11 @@ struct cOwner_00645300
 {
     uint8_t pad0[0x14];
     cChild_00645300 *child;
-    void Func();
+    void PenWidth();
 };
 
 #pragma code_seg(".text$00645300")
-void cOwner_00645300::Func()
+void cOwner_00645300::PenWidth()
 {
     child->Method();
 }

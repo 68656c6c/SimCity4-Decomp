@@ -32,10 +32,10 @@ struct G129_C_006E3030 {
     G129_W_006E3030* w;
     char pad_0x50[0x208 - 0x50];
     char dirty;
-    void F(unsigned x, unsigned y, unsigned char f);
+    void SetIsRadioactive(unsigned x, unsigned y, unsigned char f);
 };
 #pragma code_seg(".text$006E3030")
-void G129_C_006E3030::F(unsigned x, unsigned y, unsigned char f)
+void G129_C_006E3030::SetIsRadioactive(unsigned x, unsigned y, unsigned char f)
 {
     unsigned s = w->vfn_0x2c();
     w->vfn_0x68(x >> s, y >> s, f);

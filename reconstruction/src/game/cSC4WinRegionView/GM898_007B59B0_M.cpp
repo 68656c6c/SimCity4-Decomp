@@ -38,9 +38,9 @@ extern char FUN_007b2340[];
 struct TS_007B59B0 {
     V16 virtual void f16(Win*); V64 V4 V1 V1 virtual int f87();
     void FUN_007b4b80(Sign*, Cell2***);
-    void FUN_007b59b0(Sign* sp);
+    void UpdateSignpost(Sign* sp);
 };
-void TS_007B59B0::FUN_007b59b0(Sign* sp)
+void TS_007B59B0::UpdateSignpost(Sign* sp)
 {
     if (sp->wnd) {
         f16(sp->wnd);

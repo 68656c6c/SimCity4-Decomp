@@ -54,11 +54,11 @@ extern "C" ICivic_0080C3A0* DAT_00b43db4_0080C3A0;
 extern "C" IUI_0080C3A0* DAT_00b43dc4_0080C3A0;
 struct cOrdGamble_0080C3A0 {
     char FUN_0080ca50_0080C3A0(char);
-    char F(char b);
+    char SetOn(char b);
 };
 //@@block 0080C3A0
 #pragma code_seg(".text$0080C3A0")
-char cOrdGamble_0080C3A0::F(char b)
+char cOrdGamble_0080C3A0::SetOn(char b)
 {
     char r = FUN_0080ca50_0080C3A0(b);
     if (b == 0 && DAT_00b43d08_0080C3A0) {

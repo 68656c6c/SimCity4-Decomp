@@ -73,10 +73,10 @@ struct Dlg745 {
     void FUN_009c21c5();
     void FUN_0099ba3e();
     char FUN_0099ba92(int);
-    char F();
+    char Init();
 };
 #pragma code_seg(".text$0079BDC0")
-char Dlg745::F()
+char Dlg745::Init()
 {
     Rect745 rc;
     if (!FUN_0099bc31())

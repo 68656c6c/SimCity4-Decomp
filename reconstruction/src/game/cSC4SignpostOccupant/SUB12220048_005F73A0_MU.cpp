@@ -6,7 +6,7 @@ struct Binding_005F73A0 { void FUN_008090e0(); };
 struct Fac_005F73A0 { virtual void vfn_0x00_005F73A0(); virtual void vfn_0x04_005F73A0(); virtual void vfn_0x08_005F73A0(); virtual void vfn_0x0c_005F73A0(); virtual void vfn_0x10_005F73A0(); virtual void vfn_0x14_005F73A0(); virtual void s6(Key*, Binding_005F73A0**); };
 struct Sub8_005F73A0 { virtual void vfn_0x00_005F73A0(); virtual void vfn_0x04_005F73A0(); virtual void vfn_0x08_005F73A0(); virtual void vfn_0x0c_005F73A0(); virtual void vfn_0x10_005F73A0(); virtual void vfn_0x14_005F73A0(); virtual void vfn_0x18_005F73A0(); virtual void vfn_0x1c_005F73A0(); virtual void s8(uint); };
 struct Mgr_005F73A0 { virtual void vfn_0x00_005F73A0(); virtual void vfn_0x04_005F73A0(); virtual void vfn_0x08_005F73A0(); virtual void vfn_0x0c_005F73A0(); virtual void vfn_0x10_005F73A0(); virtual void s5(XB5_005F73A0*, uint); };
-struct RS_005F73A0 { void FUN_007d2b50(char,char,char,char,char,int,char,int,int,int,int,float,int,int); };
+struct RS_005F73A0 { void PackRenderState_007D2B50(char,char,char,char,char,int,char,int,int,int,int,float,int,int); };
 struct Vec3_005F73A0 { float x, y, z;
     __forceinline void Set(float a, float b, float c) { x = a; y = b; z = c; } };
 extern Fac_005F73A0* DAT_00b43cd4_005F73A0;
@@ -48,7 +48,7 @@ unsigned char Sign_005F73A0::Init()
         s29_005F73A0(0x10);
     }
     FUN_005ec940_005F73A0();
-    rs.FUN_007d2b50(1, 1, 1, 0, 1, 1, 0, 3, 4, 5, -1, -1.0f, 1, -1);
+    rs.PackRenderState_007D2B50(1, 1, 1, 0, 1, 1, 0, 3, 4, 5, -1, -1.0f, 1, -1);
     Fac_005F73A0* f = DAT_00b43cd4_005F73A0;
     for (int i = 0; i < 10; i++)
     {

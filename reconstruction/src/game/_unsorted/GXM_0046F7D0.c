@@ -315,7 +315,7 @@ uint FUN_005fe210();
 uint FUN_00604690();
 uint FUN_006809e0();
 uint FUN_006c0030();
-uint FUN_007d2b50();
+uint PackRenderState_007D2B50();
 uint FUN_007f66a0();
 uint FUN_007fede0();
 uint FUN_00803060();

@@ -19,11 +19,11 @@ void FUN_0090f574_0067E3E0(Sv397a_0067E3E0 *, const char *, int);
 struct T397c_0067E3E0 {
     D4_0067E3E0(a) D4_0067E3E0(b) D1_0067E3E0(c) virtual Aq397a_0067E3E0 *v9();
     Sub397a_0067E3E0 sub;
-    bool F(Strm397a_0067E3E0 *out);
+    bool DebugInstanceTag(Strm397a_0067E3E0 *out);
 };
 #pragma code_seg(".text$0067E3E0")
 struct Str397_0067E3E0 { char *b, *e, *c; void FUN_00407fa0(const char *, const char *, Strm397a_0067E3E0 **); void FUN_00408a70(char *, char *, void *); };
-bool T397c_0067E3E0::F(Strm397a_0067E3E0 *out)
+bool T397c_0067E3E0::DebugInstanceTag(Strm397a_0067E3E0 *out)
 {
     Sv397a_0067E3E0 a;
     a.b = 0;

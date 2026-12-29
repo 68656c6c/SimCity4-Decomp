@@ -99,7 +99,7 @@ class cSC4Watercraft_0056DE40 : public cSC4Automaton_0056DE40, public cSC4Occupa
 {
 public:
 	virtual bool Init();
-	void FUN_00567310_0056DE40();
+	void LoadDriveParameters_00567310_0056DE40();
 
 	FerryStruct_0056DE40 ferry[3];                                                        // +0x1e4
 	cRZAutoRefCount<cIGZUnknown> field_0x280, field_0x284;
@@ -129,7 +129,7 @@ bool cSC4Watercraft_0056DE40::Init()
 	if (!IsInitialized())
 	{
 		cSC4Automaton_0056DE40::Init();
-		FUN_00567310_0056DE40();
+		LoadDriveParameters_00567310_0056DE40();
 		field_0x280.AsPPVoid();
 		field_0x284.AsPPVoid();
 		cISC4EffectsManager_0056DE40 *effects = g_b43cec_0056DE40->GetEffectsManager();

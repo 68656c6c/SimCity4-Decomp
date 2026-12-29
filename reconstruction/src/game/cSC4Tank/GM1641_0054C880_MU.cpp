@@ -103,7 +103,7 @@ struct TankF_0054C880 {
     char pad_0x11c[0x224]; char x340; char pad_0x341[0xb]; float x34c; float x350; float x354;
     char x358; char x359; char pad_0x35a[2]; void* x35c; void* x360; Eff_0054C880* x364;
 };
-struct TankB_0054C880 { void FUN_0055b9b0(); };
+struct TankB_0054C880 { void Init_0055B9B0(); };
 struct VBq_0054C880 { int x; };
 struct VDq_0054C880 : virtual VBq_0054C880 { virtual void f(); };
 #pragma code_seg(".text$0054C880")
@@ -115,7 +115,7 @@ char Tank_0054C880::Init()
     TankV_0054C880* tv = (TankV_0054C880*)this;
     if (!((Sub4_0054C880*)((char*)this + 4))->V5())
     {
-        ((TankB_0054C880*)this)->FUN_0055b9b0();
+        ((TankB_0054C880*)this)->Init_0055B9B0();
         char a, b;
         if (t->x3c && (a = t->x358) != -1 && (b = t->x359) != -1)
         {

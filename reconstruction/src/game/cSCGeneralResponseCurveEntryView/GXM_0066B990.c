@@ -242,7 +242,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Removing unreachable block (ram,0x0066a541) */ void __fastcall FUN_0066a4e0(int param_1);
+/* WARNING: Removing unreachable block (ram,0x0066a541) */ void __fastcall PromptToSave_0066A4E0(int param_1);
 void __fastcall FUN_0066a590(int *param_1);
 void __fastcall FUN_0066a7c0(int param_1);
 undefined4 __fastcall FUN_0066a940(int *param_1, int _edx, undefined4 param_2);
@@ -269,8 +269,8 @@ void  FUN_0066ddb0(undefined4 *param_1);
 void __fastcall FUN_0066de90(int *param_1);
 void  FUN_0066dee0(int *param_1, undefined4 param_2, undefined4 param_3);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  FUN_0066df60();
-void  FUN_0066e180(int *param_1, int *param_2);
-void  FUN_0066e210(int *param_1, int *param_2);
+void  getStringResource_0066E180(int *param_1, int *param_2);
+void  getDebugNameResource_0066E210(int *param_1, int *param_2);
 void __fastcall FUN_0066e5a0(int *param_1, int _edx, int *param_2, uint *param_3);
 int * __fastcall FUN_0066e660(int *param_1, int _edx, int *param_2, int param_3, uint *param_4);
 int __fastcall FUN_0066e900(int param_1);

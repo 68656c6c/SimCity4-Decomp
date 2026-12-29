@@ -43,7 +43,7 @@ extern const float DAT_00a867ac_0049C9B0;
 void __cdecl FUN_005fd450_0049C9B0(Rec_0049C9B0 *p, unsigned k, int *out);
 void __cdecl FUN_005fd4f0_0049C9B0(Rec_0049C9B0 *p, unsigned k, float *out);
 #pragma code_seg(".text$0049C9B0")
-void F_0049C9B0()
+void ReadTuningParameters_0049C9B0()
 {
     unsigned id[3];
     Rec_0049C9B0 *p;

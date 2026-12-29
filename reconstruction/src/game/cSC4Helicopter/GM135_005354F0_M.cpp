@@ -32,10 +32,10 @@ struct G135C_005354F0 {
 	G135S_005354F0 *s;
 	bool Base_004FA830(G135M_005354F0 *m);
 	void Fn_005340A0(G135X_005354F0 *x);
-	bool F(G135M_005354F0 *m);
+	bool HandleExitState(G135M_005354F0 *m);
 };
 #pragma code_seg(".text$005354F0")
-bool G135C_005354F0::F(G135M_005354F0 *m)
+bool G135C_005354F0::HandleExitState(G135M_005354F0 *m)
 {
 	bool r = Base_004FA830(m);
 	if (m) {

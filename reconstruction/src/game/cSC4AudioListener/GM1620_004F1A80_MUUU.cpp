@@ -47,10 +47,10 @@ struct TS_004F1A80_004F1A80_004F1A80_004F1A80 {
     uint x6c;
     uint x70;
     T4F_004F1A80_004F1A80_004F1A80* p74;
-    void FUN_004f1a80();
+    void _ReadTuningValues();
 };
 #pragma code_seg(".text$004F1A80")
-void TS_004F1A80_004F1A80_004F1A80_004F1A80::FUN_004f1a80()
+void TS_004F1A80_004F1A80_004F1A80_004F1A80::_ReadTuningValues()
 {
     I4F_004F1A80_004F1A80_004F1A80* mgr = DAT_00b43ca8_004F1A80_004F1A80_004F1A80;
     if (mgr) mgr->AddRef();

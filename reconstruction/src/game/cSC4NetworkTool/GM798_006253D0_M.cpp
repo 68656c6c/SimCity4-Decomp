@@ -16,7 +16,7 @@ void F63d630(Ini *i, int *a);
 void F63d3e0(Ini *i, const char *s);
 void F641b60(Ini *i, void *m);
 #pragma code_seg(".text$006253D0")
-void F006253d0() {
+void ReloadRules_006253D0() {
     IFile *f;
     Key key;
     Ini ini;

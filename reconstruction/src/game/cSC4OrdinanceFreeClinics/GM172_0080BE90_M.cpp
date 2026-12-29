@@ -13,13 +13,13 @@ struct G172R_0080BE90 {
         }
     }
 };
-struct G172H_0080BE90 {
+struct cSC4OrdinanceFreeClinics {
     char pad_0xad[0x80]; long long a; float f; char pad_0x8c[0xa0-0x8c]; G172R_0080BE90 svc;
-    long long F();
+    long long GetCurrentMonthlyIncome();
 };
 extern G172B_0080BE90* DAT_00b43d64;
 #pragma code_seg(".text$0080BE90")
-long long G172H_0080BE90::F()
+long long cSC4OrdinanceFreeClinics::GetCurrentMonthlyIncome()
 {
     if (svc.p == 0) svc = DAT_00b43d64;
     long long v = 0;

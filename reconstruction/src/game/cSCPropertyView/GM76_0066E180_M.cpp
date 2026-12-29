@@ -5,7 +5,7 @@ struct G76C_0066E180 {  virtual void d0(){} virtual void d1(){} virtual void d2(
 struct G76O_0066E180 {  virtual void d0(){} virtual void d1(){} virtual void d2(){} virtual void d3(){} virtual void d4(){} virtual void d5(){} virtual void d6(){} virtual void d7(){} virtual void d8(){} virtual void d9(){} virtual void d10(){} virtual void d11(){} virtual void d12(){} virtual void d13(){} virtual void S14(G76R_0066E180 *p);  virtual void d15(){} virtual void d16(){} virtual void d17(){} virtual void d18(){} virtual void d19(){} virtual void d20(){} virtual void d21(){} virtual void d22(){} virtual void d23(){} virtual void d24(){} virtual void d25(){} virtual void d26(){} virtual void Fmt(const char *f, ...); };
 bool __cdecl G76Q_0066DEE0(G76C_0066E180 *c, void *g, G76R_0066E180 **out);
 #pragma code_seg(".text$0066E180")
-void __cdecl G76F_0066E180(G76O_0066E180 *o, G76C_0066E180 *c)
+void __cdecl getStringResource_0066E180(G76O_0066E180 *o, G76C_0066E180 *c)
 {
 	G76R_0066E180 *r = 0;
 	if (G76Q_0066DEE0(c, DAT_089b7dc8, &r)) {

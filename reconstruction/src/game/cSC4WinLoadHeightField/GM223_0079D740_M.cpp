@@ -11,10 +11,10 @@ struct G223W_0079D740 {
     virtual G223M_0079D740 *Mgr();
     char pad_0x4[0xd8 - 4]; G223O_0079D740 *o;
     bool Base99ccf0(G223Msg_0079D740 *m);
-    bool F(G223Msg_0079D740 *m);
+    bool DoMessage(G223Msg_0079D740 *m);
 };
 #pragma code_seg(".text$0079D740")
-bool G223W_0079D740::F(G223Msg_0079D740 *m)
+bool G223W_0079D740::DoMessage(G223Msg_0079D740 *m)
 {
     int xa[5];
 #define x xa[0]

@@ -440,7 +440,7 @@ uint32_t __fastcall d26G_004ABAD0(char *p)
 
 
 #pragma code_seg(".text$004ABC20")
-uint32_t __fastcall d26G_004ABC20(char *p)
+uint32_t __fastcall GetBirthDate_004ABC20(char *p)
 {
     return *(uint32_t *)(p + 0xb8);
 }
@@ -511,7 +511,7 @@ uint32_t __fastcall d26G_004DC2E0(char *p)
 
 
 #pragma code_seg(".text$004DC370")
-unsigned char __fastcall d26G_004DC370(char *p)
+unsigned char __fastcall GetDefaultZoneDisplayAlpha_004DC370(char *p)
 {
     return *(unsigned char *)(p + 0x361);
 }
@@ -852,7 +852,7 @@ char *__fastcall d26L_00520080(char *p)
 
 
 #pragma code_seg(".text$00520090")
-char *__fastcall d26L_00520090(char *p)
+char *__fastcall GetOccupantGroupIDMap_00520090(char *p)
 {
     return p + 0x74;
 }
@@ -1076,7 +1076,7 @@ uint32_t GetGZCLSID_00546030()
 
 
 #pragma code_seg(".text$005468C0")
-uint32_t d26C_005468C0()
+uint32_t GetGZCLSID_005468C0()
 {
     return 0xaa09dc28;
 }
@@ -1097,7 +1097,7 @@ uint32_t d26C_00547880()
 
 
 #pragma code_seg(".text$0054A430")
-uint32_t d26C_0054A430()
+uint32_t GetGZCLSID_0054A430()
 {
     return 0x4a222e4d;
 }

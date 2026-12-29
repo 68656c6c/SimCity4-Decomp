@@ -11,10 +11,10 @@ struct G363D_004FAA50 {
 	virtual void V23(unsigned a);
 	char pad_0x4[0xa3c - 4];
 	char flag;
-	bool F();
+	bool HandleTuningParametersChanged();
 };
 #pragma code_seg(".text$004FAA50")
-bool G363D_004FAA50::F()
+bool G363D_004FAA50::HandleTuningParametersChanged()
 {
 	unsigned id[3];
 	G363Rec_004FAA50 *p;

@@ -34,7 +34,7 @@ int FUN_00761a00(...);
 void __fastcall FUN_00761b70(int arg1);
 int FUN_00761cf0(...);
 int FUN_00761e70(...);
-int FUN_00761f80(...);
+int DoMessage_00761F80(...);
 int FUN_00762100(...);
 undefined4 __fastcall FUN_00762360(int arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_007623b0(int arg1, int _edx, undefined4 *arg2);

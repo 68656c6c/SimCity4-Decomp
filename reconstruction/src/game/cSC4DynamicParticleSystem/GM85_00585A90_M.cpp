@@ -2,10 +2,10 @@ struct G85M_00585A90 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual v
 struct G85P_00585A90 { void Handle_00585520(int d); };
 struct G85_00585A90 {
 	char pad_0xad[0xc];
-	bool M(G85M_00585A90 *m);
+	bool DoMessage(G85M_00585A90 *m);
 };
 #pragma code_seg(".text$00585A90")
-bool G85_00585A90::M(G85M_00585A90 *m)
+bool G85_00585A90::DoMessage(G85M_00585A90 *m)
 {
 	if (m->Type() != 0x86ad10ee) return 0;
 	((G85P_00585A90 *)((char *)this - 0xc))->Handle_00585520(m->Data());

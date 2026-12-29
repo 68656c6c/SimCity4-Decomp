@@ -10,11 +10,11 @@ struct Owner_004A4510
 {
     uint8_t pad0[0xc];
     Target_004A4510 t;
-    void h();
+    void SetName();
 };
 
 #pragma code_seg(".text$004A4510")
-void Owner_004A4510::h()
+void Owner_004A4510::SetName()
 {
     t.g();
 }

@@ -9,7 +9,7 @@ inline int R_004599E0_004599E0(float t)
 	return i;
 }
 #pragma code_seg(".text$004599E0")
-void __stdcall F_004599E0_004599E0(float x, float z, int *ox, int *oz)
+void __stdcall PositionToCell_004599E0(float x, float z, int *ox, int *oz)
 {
 	int a = R_004599E0_004599E0(g_tileScale_004599E0_004599E0 * x);
 	float t = g_tileScale_004599E0_004599E0 * z;

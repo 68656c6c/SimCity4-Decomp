@@ -11,14 +11,14 @@ struct G211_View_007E9150 {
 	virtual void v24(); virtual void Set(G211_Obj_007E9150* o, int m);
 	char pad_0x4[0x18c - 4]; int f18c; char pad_0x190[0x1f4 - 0x190]; int f1f4;
 	void F_007E8CA0(int a);
-	void F_007E9150();
+	void ObliterateCity();
 };
 unsigned FUN_0078e2f0_211(unsigned a, unsigned b);
 void* FUN_005e55e0(unsigned n);
 int FUN_009afd73_211(int a, int b, int c);
 G211_Obj_007E9150* __fastcall FUN_0049cf90_211(void* p);
 #pragma code_seg(".text$007E9150")
-void G211_View_007E9150::F_007E9150()
+void G211_View_007E9150::ObliterateCity()
 {
 	if (FUN_0078e2f0_211(0x2a41436c, 0x27df05be) == 0x6a41bbb5) {
 		FUN_009afd73_211(f18c, 0x4988bc6a, 0);

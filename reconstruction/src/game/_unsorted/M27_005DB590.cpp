@@ -82,7 +82,7 @@ void __fastcall FUN_005dfd40(int *arg1);
 void  FUN_005dfd90(undefined4 *arg1);
 void __fastcall FUN_005dfdd0(int *arg1, int _edx, uint *arg2, int arg3, char arg4);
 int FUN_005dffe0(...);
-void __fastcall FUN_005e0050(int arg1, int _edx, char arg2);
+void __fastcall LoadModels_005E0050(int arg1, int _edx, char arg2);
 int FUN_00407fa0(...);
 int FUN_004081d0(...);
 int FUN_00408480(...);
@@ -107,7 +107,7 @@ int FUN_005e8b90(...);
 int FUN_005e8cd0(...);
 int FUN_00602b00(...);
 int FUN_00602be0(...);
-int FUN_007d2b50(...);
+int PackRenderState_007D2B50(...);
 int FUN_00801810(...);
 int FUN_00801940(...);
 int FUN_00801cf0(...);
@@ -212,7 +212,7 @@ undefined1 __fastcall FUN_005df310(int arg1, int _edx, uint arg2, uint arg3, und
 void __fastcall FUN_005dfd40(int *arg1);
 void  FUN_005dfd90(undefined4 *arg1);
 void __fastcall FUN_005dfdd0(int *arg1, int _edx, uint *arg2, int arg3, char arg4);
-void __fastcall FUN_005e0050(int arg1, int _edx, char arg2);
+void __fastcall LoadModels_005E0050(int arg1, int _edx, char arg2);
 
 #pragma code_seg(".text$005DB590")
 void __fastcall FUN_005db590(int *arg1)

@@ -16,10 +16,10 @@ struct VM_0055B480 {
     V64 V4 V1 V1 virtual void s70_0055B480(int, B3_0055B480 *, int, int, int, int);
     char pad_u1[0x38]; unsigned m3c; char pad_u2[8]; unsigned m48; char pad_u3[4]; Rng_0055B480 rng;
     char FUN_0054d250_0055B480(Occ_0055B480 *);
-    void F(Occ_0055B480 *occ);
+    void HandleNewBuilding(Occ_0055B480 *occ);
 };
 #pragma code_seg(".text$0055B480")
-void VM_0055B480::F(Occ_0055B480 *occ)
+void VM_0055B480::HandleNewBuilding(Occ_0055B480 *occ)
 {
     char done = 0;
     B3_0055B480 *b3 = occ->s3();

@@ -51,10 +51,10 @@ struct O_004F6620_004F6620 {
     Lk_004F6620_004F6620 lk;
     char pad_0x48[0x54 - 0x48];
     GN_004F6620_004F6620* groups;
-    bool F(unsigned mask, bool flag);
+    bool ClearAllLayers(unsigned mask, bool flag);
 };
 #pragma code_seg(".text$004F6620")
-bool O_004F6620_004F6620::F(unsigned mask, bool flag)
+bool O_004F6620_004F6620::ClearAllLayers(unsigned mask, bool flag)
 {
     Gd_004F6620_004F6620 gd_004F6620(&lk);
     GN_004F6620_004F6620* L = groups;

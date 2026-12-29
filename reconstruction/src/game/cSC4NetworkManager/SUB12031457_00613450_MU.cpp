@@ -55,10 +55,10 @@ public:
     char pad_0x4[0x64];
     std::vector<IItem_00613450 *> items;
     bool m74;
-    void F(bool b);
+    void QueueRemovals(bool b);
 };
 #pragma code_seg(".text$00613450")
-void TS_00613450_00613450::F(bool b)
+void TS_00613450_00613450::QueueRemovals(bool b)
 {
     if (m74 != b) {
         m74 = b;

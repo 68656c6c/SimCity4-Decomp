@@ -268,7 +268,7 @@ undefined4 __fastcall FUN_00583c10(int arg1, int _edx, undefined4 arg2);
 undefined4 * __fastcall FUN_00583e40(undefined4 *arg1);
 undefined4 * __fastcall FUN_00583ff0(undefined4 *arg1, int _edx, byte arg2);
 void __fastcall FUN_00584050(int arg1, int _edx, int arg2);
-/* WARNING: Removing unreachable block (ram,0x005840ff) */ void __fastcall FUN_005840e0(int arg1, int _edx, undefined4 *arg2);
+/* WARNING: Removing unreachable block (ram,0x005840ff) */ void __fastcall AttachSlaveEffect_005840E0(int arg1, int _edx, undefined4 *arg2);
 undefined4 * __fastcall FUN_00584250(int arg1, int _edx, undefined4 *arg2, int *arg3);
 void __fastcall FUN_005843b0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_005844c0(int arg1, int _edx, undefined4 *arg2, uint *arg3);

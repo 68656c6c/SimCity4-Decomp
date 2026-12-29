@@ -23,7 +23,7 @@ class cFwd : public cITarget
 {
 public:
 	bool RemoveInstanceProperty(uint32_t a1, uint32_t a2);
-	bool F969F64(uint32_t a1, uint32_t a2);
+	bool SetGlobalProperty(uint32_t a1, uint32_t a2);
 	bool F969F98(uint32_t a1, uint32_t a2);
 	bool F969FAD(uint32_t a1);
 	bool RemoveGlobalProperty(uint32_t a1);
@@ -38,7 +38,7 @@ bool cFwd::RemoveInstanceProperty(uint32_t a1, uint32_t a2)
 }
 
 #pragma code_seg(".text$00969F64")
-bool cFwd::F969F64(uint32_t a1, uint32_t a2)
+bool cFwd::SetGlobalProperty(uint32_t a1, uint32_t a2)
 {
 	bool r = v7(0xCC3014EE, a1, a2);
 	v17(0xAA232CF8, a1, 0, 0, 0);

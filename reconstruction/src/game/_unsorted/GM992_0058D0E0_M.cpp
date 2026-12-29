@@ -14,7 +14,7 @@ void FUN_0058ca50();
 void FUN_0058d070(u32,void*);
 void FUN_0058a420();
 void FUN_0058a630();
-char FUN_007d2b50(int,int,int,int,int,int,int,int,int,int,int,int,int,int);
+char PackRenderState_007D2B50(int,int,int,int,int,int,int,int,int,int,int,int,int,int);
 
 struct G58d { int v; void F58D070(u32,u32); void F58D0E0(int); void F587230(int); void F58ca50(int); };
 struct VF58 { void Assign(void*); };

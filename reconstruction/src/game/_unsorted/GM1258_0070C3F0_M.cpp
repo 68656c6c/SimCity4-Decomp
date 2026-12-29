@@ -30,7 +30,7 @@ void  FUN_0070c890();
 void  FUN_0070c8a0();
 void  FUN_0070c8b0();
 void  FUN_0070c8c0();
-undefined4 __fastcall FUN_0070c8d0(int arg1);
+undefined4 __fastcall GetCurrentStyle_0070C8D0(int arg1);
 int FUN_0070c900(...);
 int FUN_0070ca80(...);
 int FUN_0070caa0(...);

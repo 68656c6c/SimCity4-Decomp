@@ -29,7 +29,7 @@ struct Obj
 	void fn990010(int v);
 	bool fn9936CE(int idx, uint32_t *out);
 	bool fn993704(int idx, uint32_t v);
-	uint32_t fn993746(uint32_t v);
+	uint32_t SetCaretColor(uint32_t v);
 	void fn9937BF(uint32_t f);
 	void fn9937E3(uint32_t f);
 	void fn993832(uint32_t f);
@@ -73,7 +73,7 @@ bool Obj::fn993704(int idx, uint32_t v)
 }
 
 #pragma code_seg(".text$00993746")
-uint32_t Obj::fn993746(uint32_t v)
+uint32_t Obj::SetCaretColor(uint32_t v)
 {
 	return ((TE *)((char *)this + 0xe0))->G9bd399(&v);
 }

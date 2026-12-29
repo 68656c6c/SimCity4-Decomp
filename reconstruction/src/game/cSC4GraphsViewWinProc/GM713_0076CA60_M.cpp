@@ -18,11 +18,11 @@ extern M* DAT_00b43ccc;
 void FUN_0076b5d0();
 struct View {
     int vt; int f4; int f8; char init; int f10; int f14; W* w18; W* w1c; W* w20;
-    void FUN_0076c910(int);
-    char FUN_0076ca60();
+    void SetTimeScale_0076C910(int);
+    char Init_0076CA60();
 };
 #pragma code_seg(".text$0076CA60")
-char View::FUN_0076ca60()
+char View::Init_0076CA60()
 {
     Q* q;
     if (!init) {
@@ -42,7 +42,7 @@ char View::FUN_0076ca60()
                 w20 = b;
                 if (old2) old2->Release();
             }
-            FUN_0076c910(0);
+            SetTimeScale_0076C910(0);
             w1c->s70();
             w20->s70();
         }

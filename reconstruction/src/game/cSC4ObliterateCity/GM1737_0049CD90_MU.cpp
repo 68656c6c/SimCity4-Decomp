@@ -4,11 +4,11 @@ struct G148_C_0049CD90_0049CD90 {
     char pad_u1[0x44]; W_prmw_0049CD90<int> f44;
     char pad_0x48[0x7c-0x48]; W_prmw_0049CD90<int> f7c; int f80, f84, f88, f8c;
     char pad_0x90[0x98-0x90]; G148_L_0049CD90_0049CD90* f98;
-    void F();
+    void StartSmokeScreenFormingState();
 };
 int Fn_0049CC60_0049CD90(const char*, float*, float, bool, G148_L_0049CD90_0049CD90**);
 #pragma code_seg(".text$0049CD90")
-void G148_C_0049CD90_0049CD90::F()
+void G148_C_0049CD90_0049CD90::StartSmokeScreenFormingState()
 {
     f44 = 2;
     f7c = 0;

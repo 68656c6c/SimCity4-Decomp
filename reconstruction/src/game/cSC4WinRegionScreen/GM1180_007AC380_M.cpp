@@ -404,7 +404,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 void  FUN_007abcd0(int *arg1, int *arg2);
 /* WARNING: Removing unreachable block (ram,0x007abef0) */ void __fastcall FUN_007abdf0(int *arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __stdcall FUN_007abf10(int arg1);
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __stdcall ReadTunableValues_007ABF10(int arg1);
 void  FUN_007ac270(...);
 void __fastcall FUN_007ac2d0(int *arg1);
 void __fastcall FUN_007ac380(int arg1);
@@ -478,7 +478,7 @@ uint FUN_007ad7a0(...);
 uint FUN_007b4a60(...);
 uint FUN_007bff20(...);
 uint FUN_007cb970(...);
-uint FUN_007d2b50(...);
+uint PackRenderState_007D2B50(...);
 uint FUN_0088fefb(...);
 uint FUN_00890198(...);
 uint FUN_0089058f(...);

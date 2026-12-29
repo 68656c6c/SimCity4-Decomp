@@ -20,7 +20,7 @@ uint __fastcall FUN_00581910(int param_1, int _edx, int *param_2);
 int FUN_00581960(...);
 void __fastcall FUN_005819a0(int param_1);
 void __fastcall FUN_005819e0(int param_1, int _edx, int param_2, int param_3);
-void __fastcall FUN_00581be0(int param_1);
+void __fastcall ApplyEffect_00581BE0(int param_1);
 int FUN_00581c10(...);
 void __fastcall FUN_00581c50(int param_1, int _edx, int *param_2);
 int FUN_00581ca0(...);

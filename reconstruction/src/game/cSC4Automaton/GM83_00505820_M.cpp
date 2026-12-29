@@ -102,10 +102,10 @@ struct C83_00505820 {
     virtual void a100();
     virtual void a101();
     virtual void V102(int,int);
-    void M();
+    void HandleReachedRouteDestination();
 };
 #pragma code_seg(".text$00505820")
-void C83_00505820::M()
+void C83_00505820::HandleReachedRouteDestination()
 {
     V30(4, 1);
     V30(0x20, 1);

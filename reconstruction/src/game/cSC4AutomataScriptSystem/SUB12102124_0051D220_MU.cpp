@@ -19,7 +19,7 @@ extern float g_zero_0051D220;
 unsigned __cdecl ArgToID_0051D220(Arg*);
 Auto_0051D220* __cdecl CreateAuto_0051D220(unsigned,V3_0051D220*,unsigned,unsigned*,int,int);
 #pragma code_seg(".text$0051D220")
-char __cdecl FUN_0051d220_0051D220(int a1, Args_0051D220* args, Ret_0051D220* ret, Ctx_0051D220* ctx)
+char __cdecl sCreateAutomaton_0051D220(int a1, Args_0051D220* args, Ret_0051D220* ret, Ctx_0051D220* ctx)
 {
     Auto_0051D220* res = 0;
     int ok = ctx->f18(ctx->f8(a1));

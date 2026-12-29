@@ -20,10 +20,10 @@ struct XRnd_00706BC0 { int s[2]; int Ctor_00913a5c(unsigned seed); double Unifor
 inline void Rel706_00706BC0(XLot_00706BC0 *const &p) { if (p) p->v2(); }
 struct X706_00706BC0 {
     char pad_0xad[0x2c]; XMgr_00706BC0 *f2c; char pad_0xad30[0x30]; float f60, f64, f68;
-    void F_00706BC0(XCell_00706BC0 *p);
+    void UpdatePopulation(XCell_00706BC0 *p);
 };
 #pragma code_seg(".text$00706BC0")
-void X706_00706BC0::F_00706BC0(XCell_00706BC0 *p)
+void X706_00706BC0::UpdatePopulation(XCell_00706BC0 *p)
 {
     float f;
     XT_00706BC0 *t = p->obj->v13();

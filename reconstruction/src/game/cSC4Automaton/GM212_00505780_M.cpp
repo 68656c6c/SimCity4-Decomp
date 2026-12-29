@@ -8,10 +8,10 @@ struct G212_C_00505780 {
     virtual void Set(float f, int c);
     char pad_0x4[0x80 - 4];
     float base;
-    void F(G212_T_00505780* t);
+    void SetSpeedFromBehaviorTemplate(G212_T_00505780* t);
 };
 #pragma code_seg(".text$00505780")
-void G212_C_00505780::F(G212_T_00505780* t)
+void G212_C_00505780::SetSpeedFromBehaviorTemplate(G212_T_00505780* t)
 {
     float f = base;
     int a = *(int*)((char*)t + 0x38);

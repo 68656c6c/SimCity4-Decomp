@@ -31,7 +31,7 @@ int FUN_00757540(...);
 int FUN_00758620(...);
 void  FUN_00758700(int arg1, undefined4 *arg2, undefined4 *arg3);
 int FUN_00758750(...);
-int FUN_00758990(...);
+int ReadTuningParameters_00758990(...);
 int FUN_00758b10(...);
 int FUN_00758d40(...);
 int FUN_00758e20(...);

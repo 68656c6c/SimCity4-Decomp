@@ -252,7 +252,7 @@ void __fastcall FUN_006faff0(int arg1, int _edx, int arg2, int *arg3, undefined4
 undefined4 * __fastcall FUN_006fb9f0(undefined4 *arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_006fbab0(int arg1);
 void  FUN_006fc400(int *arg1);
-/* WARNING: Removing unreachable block (ram,0x006fc61c) */ undefined1 __fastcall FUN_006fc570(int *arg1);
+/* WARNING: Removing unreachable block (ram,0x006fc61c) */ undefined1 __fastcall GetCellLifeExpectancy_006FC570(int *arg1);
 /* WARNING: Removing unreachable block (ram,0x006fc78c) */ float * __fastcall FUN_006fc6e0(int *arg1);
 /* WARNING: Removing unreachable block (ram,0x006fc90c) */ float * __fastcall FUN_006fc860(int *arg1);
 undefined4 * __fastcall FUN_006fcc10(undefined4 *arg1, int _edx, undefined4 *arg2);
@@ -269,7 +269,7 @@ void __fastcall FUN_006fd510(int arg1, int _edx, int *arg2, int *arg3, uint *arg
 void __fastcall FUN_006fe720(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, uint arg5, char arg6);
 void __fastcall FUN_006fe840(undefined4 *arg1);
 undefined4 __fastcall FUN_006feadd(int arg1);
-undefined4 __fastcall FUN_00700350(int arg1, int _edx, int *arg2);
+undefined4 __fastcall DoMessage_00700350(int arg1, int _edx, int *arg2);
 void  FUN_00700490(...);
 /* WARNING: Removing unreachable block (ram,0x0070088c) */ /* WARNING: Removing unreachable block (ram,0x0070090b) */ undefined4 * __fastcall FUN_00700510(undefined4 *arg1);
 uint FUN_00408480(...);

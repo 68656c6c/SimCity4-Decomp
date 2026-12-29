@@ -5,10 +5,10 @@ struct G117A_0053D060 {
     virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();
     virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();
     virtual void Set(int a, u32 packed);
-    void F(int a, u32 b, u8 c, u8 d, u8 e);
+    void GetStopPoint(int a, u32 b, u8 c, u8 d, u8 e);
 };
 #pragma code_seg(".text$0053D060")
-void G117A_0053D060::F(int a, u32 b, u8 c, u8 d, u8 e)
+void G117A_0053D060::GetStopPoint(int a, u32 b, u8 c, u8 d, u8 e)
 {
     Set(a, ((((b | 0x10) << 8 | e) << 8 | c) << 8) | d);
 }

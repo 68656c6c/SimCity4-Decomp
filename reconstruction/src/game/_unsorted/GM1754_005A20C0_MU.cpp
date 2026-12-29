@@ -16,7 +16,7 @@ struct Y2_005A20C0 { unsigned char Set(Pair2_005A20C0* p); };
 struct X2_005A20C0 { char pad_0xad[0xc]; Y2_005A20C0 y; };
 struct Obj2_005A20C0 { char pad_0xad[0x490]; X2_005A20C0* x; };
 void __cdecl FUN_0067a660_005A20C0(UVec2_005A20C0* v, RecVec2_005A20C0* r, int n);
-float __cdecl FUN_0067bba0_005A20C0(Rec2_005A20C0* r);
+float __cdecl ParseFloat_0067BBA0_005A20C0(Rec2_005A20C0* r);
 #pragma code_seg(".text$005A20C0")
 void __stdcall FUN_005a20c0_005A20C0(RecVec2_005A20C0* v, Obj2_005A20C0* o)
 {
@@ -25,11 +25,11 @@ void __stdcall FUN_005a20c0_005A20C0(RecVec2_005A20C0* v, Obj2_005A20C0* o)
     Str2_005A20C0* ps = v->b + DAT_00b22d2c_005A20C0.b[0];
     p.s = *ps;
     Rec2_005A20C0 *pb = v->b;
-    p.a = FUN_0067bba0_005A20C0(&pb[DAT_00b22d2c_005A20C0.b[1]]);
+    p.a = ParseFloat_0067BBA0_005A20C0(&pb[DAT_00b22d2c_005A20C0.b[1]]);
     if ((unsigned)(DAT_00b22d2c_005A20C0.e - DAT_00b22d2c_005A20C0.b) > 2)
     {
         pb = v->b;
-        p.b = FUN_0067bba0_005A20C0(&pb[DAT_00b22d2c_005A20C0.b[2]]);
+        p.b = ParseFloat_0067BBA0_005A20C0(&pb[DAT_00b22d2c_005A20C0.b[2]]);
     }
     else
     {

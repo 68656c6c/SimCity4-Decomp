@@ -90,10 +90,10 @@ struct G223W_00570140 {
   void Tow_00567E80();
   void Sw_0056F700();
   bool Base_0050E3F0(G223St_00570140 *s);
-  bool F(G223St_00570140 *s);
+  bool HandleExitState(G223St_00570140 *s);
 };
 #pragma code_seg(".text$00570140")
-bool G223W_00570140::F(G223St_00570140 *s)
+bool G223W_00570140::HandleExitState(G223St_00570140 *s)
 {
     if (s) {
         switch (s->id) {

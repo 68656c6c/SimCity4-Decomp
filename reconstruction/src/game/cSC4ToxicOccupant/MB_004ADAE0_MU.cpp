@@ -16,8 +16,8 @@ void __fastcall FUN_004aba70_004ADAE0(int arg1, int _edx, undefined4 *arg2, unde
 void __fastcall FUN_004aba90_004ADAE0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_004abab0_004ADAE0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_004abc60_004ADAE0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall FUN_004abc80_004ADAE0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4 __fastcall FUN_004abcc0_004ADAE0(int arg1);
+void __fastcall SetWorldPosition_004ABC80_004ADAE0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+undefined4 __fastcall GetWorldHemisphere_004ABCC0_004ADAE0(int arg1);
 int FUN_004abf90_004ADAE0(...);
 int FUN_004ac040_004ADAE0(...);
 int FUN_004ad9a0_004ADAE0(...);

@@ -21,10 +21,10 @@ struct S_004EA7D0 {
 	char AddSnd(Occ *o, unsigned v, int f);
 	char AddAlarm(Occ *o, unsigned v, Vec3 *p, int f);
 	void Update(int lot, int a, int b);
-	void F(Occ *o);
+	void HandleInsertOccupant(Occ *o);
 };
 #pragma code_seg(".text$004EA7D0")
-void S_004EA7D0::F(Occ *o)
+void S_004EA7D0::HandleInsertOccupant(Occ *o)
 {
 	char b;
 	if (GetB_5FD390(o->Props(), 0x29244db, &b) && b) return;

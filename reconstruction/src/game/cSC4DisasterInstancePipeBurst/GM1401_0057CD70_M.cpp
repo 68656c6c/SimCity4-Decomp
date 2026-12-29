@@ -241,7 +241,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Removing unreachable block (ram,0x00579e5a) */ /* WARNING: Removing unreachable block (ram,0x00579d43) */ /* WARNING: Removing unreachable block (ram,0x00579f62) */ void __fastcall FUN_00579c10(int arg1);
+/* WARNING: Removing unreachable block (ram,0x00579e5a) */ /* WARNING: Removing unreachable block (ram,0x00579d43) */ /* WARNING: Removing unreachable block (ram,0x00579f62) */ void __fastcall ReadTunableValues_00579C10(int arg1);
 uint __fastcall FUN_0057a200(int arg1);
 undefined4 __fastcall FUN_0057a310(int *arg1);
 undefined4 __fastcall FUN_0057a540(int arg1);
@@ -266,7 +266,7 @@ void __fastcall FUN_0057bf10(int arg1);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined1 __fastcall FUN_0057c060(int arg1, int _edx, int *arg2);
 undefined4 *  FUN_0057c0e0(...);
 undefined4 * __fastcall FUN_0057c120(undefined4 *arg1, int _edx, byte arg2);
-void  FUN_0057c220(...);
+void  ReadTuningParameters_0057C220(...);
 undefined4 * __fastcall FUN_0057c2e0(undefined4 *arg1, int _edx, byte arg2);
 void __fastcall FUN_0057c390(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 *arg5);
 undefined4 __fastcall FUN_0057c460(uint arg1);
@@ -299,7 +299,7 @@ uint FUN_005792b0(...);
 uint FUN_00579500(...);
 uint FUN_005796b0(...);
 uint FUN_005796e0(...);
-uint FUN_0057a0d0(...);
+uint UpdatePhase_0057A0D0(...);
 uint FUN_0057bea0(...);
 uint FUN_0057c050(...);
 uint FUN_0057c1a0(...);

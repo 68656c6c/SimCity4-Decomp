@@ -27,7 +27,7 @@ void __fastcall FUN_00577460(int arg1);
 int FUN_00577470(...);
 int FUN_005774c0(...);
 undefined4 __fastcall FUN_005775e0(int arg1, int _edx, int arg2, undefined4 *arg3, undefined4 *arg4);
-int __fastcall FUN_00577680(int arg1);
+int __fastcall GetDisasterLocationCount_00577680(int arg1);
 void  FUN_00577730(int arg1);
 undefined4 __fastcall FUN_00577770(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
 undefined4 __fastcall FUN_00577920(int arg1, int _edx, int arg2, int *arg3, undefined4 *arg4, undefined4 *arg5);
@@ -37,7 +37,7 @@ int FUN_00577af0(...);
 int FUN_00577ca0(...);
 int FUN_00577e90(...);
 void __fastcall FUN_00577ef0(int arg1);
-int FUN_005780a0(...);
+int Shutdown_005780A0(...);
 int FUN_00578160(...);
 int FUN_005781e0(...);
 int FUN_00578230(...);
@@ -126,7 +126,7 @@ int __fastcall FUN_00576ef0(int arg1)
 }
 
 #pragma code_seg(".text$00577680")
-int __fastcall FUN_00577680(int arg1)
+int __fastcall GetDisasterLocationCount_00577680(int arg1)
 {
   return (*(int *)(arg1 + 200) - *(int *)(arg1 + 0xc4)) / 0x14;
 }

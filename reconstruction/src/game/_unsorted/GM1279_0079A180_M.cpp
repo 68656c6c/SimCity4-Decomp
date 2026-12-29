@@ -249,7 +249,7 @@ undefined4 __fastcall FUN_0079a020(undefined4 arg1, int _edx, byte arg2);
 undefined4 __fastcall FUN_0079a040(int *arg1, int _edx, int arg2, undefined4 *arg3);
 undefined4 __fastcall FUN_0079a080(int *arg1, int _edx, int arg2, undefined4 *arg3);
 undefined4 __fastcall FUN_0079a110(int *arg1, int _edx, int arg2, undefined4 *arg3);
-void __fastcall FUN_0079a180(int *arg1);
+void __fastcall IsPointInWindowScreenCoordinates_0079A180(int *arg1);
 void __fastcall FUN_0079a660(int arg1, int _edx, int arg2);
 void __fastcall FUN_0079a710(int *arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_0079a820(int arg1);
@@ -271,10 +271,10 @@ void  FUN_0079bc60(...);
 void __fastcall FUN_0079bcd0(int arg1, int _edx, undefined4 arg2);
 undefined4 * __fastcall FUN_0079bd00(undefined4 *arg1);
 undefined4 * __fastcall FUN_0079bd80(undefined4 *arg1, int _edx, byte arg2);
-undefined4 __fastcall FUN_0079bdc0(int *arg1);
+undefined4 __fastcall Init_0079BDC0(int *arg1);
 undefined4 __fastcall FUN_0079bfc0(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0079c1d0(int *arg1);
-undefined1 __fastcall FUN_0079c5c0(int *arg1, int _edx, int arg2, int arg3);
+undefined1 __fastcall IsPointInWindowWindowCoordinates_0079C5C0(int *arg1, int _edx, int arg2, int arg3);
 undefined4 * __fastcall FUN_0079c6a0(undefined4 *arg1);
 void  FUN_0079c730(...);
 undefined4 * __fastcall FUN_0079c780(undefined4 *arg1, int _edx, byte arg2);
@@ -366,10 +366,10 @@ struct G53A_0079A180 {
     virtual void S59(int *pa, int *pb);
     D10_0079A180(g) D10_0079A180(h) D10_0079A180(i) D10_0079A180(j) D10_0079A180(k) D10_0079A180(l) virtual void m0();
     virtual void S121(int a, int b);
-    void F(int a, int b);
+    void IsPointInWindowScreenCoordinates(int a, int b);
 };
 #pragma code_seg(".text$0079A180")
-void G53A_0079A180::F(int a, int b)
+void G53A_0079A180::IsPointInWindowScreenCoordinates(int a, int b)
 {
     S59(&a, &b);
     S121(a, b);

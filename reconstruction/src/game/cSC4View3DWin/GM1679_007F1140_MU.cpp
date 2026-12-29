@@ -398,7 +398,7 @@ typedef struct _iobuf_007F1140 FILE; typedef int BOOL; typedef struct _tiddata_0
 #define POPCOUNT(x) (0)
 void __fastcall FUN_007e9fa0_007F1140(int *arg1, int _edx, uint arg2, int *arg3, int *arg4);
 void __fastcall FUN_007ea6e0_007F1140(int arg1);
-void __fastcall FUN_007ea810_007F1140(int arg1);
+void __fastcall Update24HourClockHover_007EA810_007F1140(int arg1);
 void __fastcall FUN_007ea970_007F1140(int *arg1);
 void __fastcall FUN_007eaaa0_007F1140(int arg1);
 void __fastcall FUN_007eab60_007F1140(int arg1);
@@ -489,8 +489,8 @@ uint FUN_00603580_007F1140(...);
 uint FUN_00648f00_007F1140(...);
 uint FUN_00661130_007F1140(...);
 uint FUN_006620a0_007F1140(...);
-uint FUN_0067bba0_007F1140(...);
-uint FUN_0067bc00_007F1140(...);
+uint ParseFloat_0067BBA0_007F1140(...);
+uint ParseInt_0067BC00_007F1140(...);
 uint FUN_0067bcd0_007F1140(...);
 uint FUN_006c6e90_007F1140(...);
 uint FUN_00764b70_007F1140(...);
@@ -527,7 +527,7 @@ uint FUN_007e75b0_007F1140(...);
 uint FUN_007e8090_007F1140(...);
 uint FUN_007e9db0_007F1140(...);
 uint FUN_007ec620_007F1140(...);
-uint FUN_007ec680_007F1140(...);
+uint DoFloraCatalogView_007EC680_007F1140(...);
 uint FUN_007edcd0_007F1140(...);
 uint FUN_007ede30_007F1140(...);
 uint FUN_007ede50_007F1140(...);

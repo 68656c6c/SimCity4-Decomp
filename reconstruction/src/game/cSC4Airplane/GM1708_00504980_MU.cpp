@@ -25,10 +25,10 @@ struct Air504_00504980 {
     char pad_0x200[0x228 - 0x200]; char f228; char pad_u2[3]; float f22c;
     void PG_00504980(float);
     void UP_00504980(float);
-    char F(int a, float dt);
+    char DoAnimationTick(int a, float dt);
 };
 #pragma code_seg(".text$00504980")
-char Air504_00504980::F(int a, float dt) {
+char Air504_00504980::DoAnimationTick(int a, float dt) {
     float d = dt * 0.001f;
     if (!f1e8) {
         d = (DAT_00b43d3c_00504980->c() ? DAT_00b21d20_00504980 : DAT_00b09964_00504980) * d;

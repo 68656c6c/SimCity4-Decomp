@@ -5,9 +5,9 @@ struct Full6AD_006AD720 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtua
 struct R6AD_006AD720 { int a, b, c, d, e, f; };
 bool __cdecl GPV_6AD720_006AD720(unsigned, unsigned, void *);
 bool __cdecl GPV2_6AD720_006AD720(unsigned, unsigned, void *);
-struct PS_6AD720_006AD720 { void Adjust(R6AD_006AD720 *, int); bool F(Obj6AD_006AD720 *o, R6AD_006AD720 *r); };
+struct PS_6AD720_006AD720 { void Adjust(R6AD_006AD720 *, int); bool ProtectionGetDispatchEffect(Obj6AD_006AD720 *o, R6AD_006AD720 *r); };
 #pragma code_seg(".text$006AD720")
-bool PS_6AD720_006AD720::F(Obj6AD_006AD720 *o, R6AD_006AD720 *r)
+bool PS_6AD720_006AD720::ProtectionGetDispatchEffect(Obj6AD_006AD720 *o, R6AD_006AD720 *r)
 {
     unsigned p = o->GetProps();
     r->a = 0; r->b = 0; r->d = 0;

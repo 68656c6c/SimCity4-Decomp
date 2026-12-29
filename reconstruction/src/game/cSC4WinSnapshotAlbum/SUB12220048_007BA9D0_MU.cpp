@@ -127,11 +127,11 @@ public:
     bool convert_album_directory_name_to_album_name_007BA9D0(const cRZString* dir, cRZString* name);
     bool HasEntries_007BA9D0(cRZString* dir, bool flag);
     void FUN_007b72d0_007BA9D0(int);
-    void FUN_007b7230_007BA9D0(int, int);
+    void set_image_count_text_007B7230_007BA9D0(int, int);
     void FUN_007ba580_007BA9D0();
     bool RefreshGraphicList_007BA9D0(bool* changed);
     bool FUN_007b93c0_007BA9D0(cRZString* path, cRZString* out);
-    bool FUN_007ba180_007BA9D0(cRZString* path, cRZString* out);
+    bool GetDescriptionOfFile_007BA180_007BA9D0(cRZString* path, cRZString* out);
     bool ShowGraphic(const cRZString* name, bool refresh);
     bool SetInitialFile();
     int update_list_of_album_directories_007BA9D0(bool* changed, bool flag);
@@ -171,7 +171,7 @@ bool cSC4WinSnapshotAlbum_007BA9D0::ShowGraphic(const cRZString* name, bool refr
         }
         if (mpName)
         {
-            FUN_007ba180_007BA9D0(&path, &mGraphicName);
+            GetDescriptionOfFile_007BA180_007BA9D0(&path, &mGraphicName);
             mpName->SetText(&mGraphicName, 0);
         }
         refresh = !mImages.empty();
@@ -269,7 +269,7 @@ int cSC4WinSnapshotAlbum_007BA9D0::update_list_of_album_directories_007BA9D0(boo
             FUN_007b72d0_007BA9D0(1);
         } else {
             mCurrentAlbum = mAlbums.front();
-            FUN_007b7230_007BA9D0(0, mImages.size());
+            set_image_count_text_007B7230_007BA9D0(0, mImages.size());
             {
                 cRZString none;
                 ShowGraphic(&none, true);
@@ -309,7 +309,7 @@ bool cSC4WinSnapshotAlbum_007BA9D0::SetInitialFile()
     }
     file = mCaptionPath;
     mCaptionPath.clear();
-    FUN_007b7230_007BA9D0(0, mImages.size());
+    set_image_count_text_007B7230_007BA9D0(0, mImages.size());
     return ShowGraphic(&file, false);
 }
 #pragma code_seg()

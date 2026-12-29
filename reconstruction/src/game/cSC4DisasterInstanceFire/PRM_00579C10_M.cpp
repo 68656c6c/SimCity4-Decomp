@@ -47,10 +47,10 @@ struct Fire579 {
   int m80;
   Curve579 m84, m94, ma4, mb4;
   char mc4;
-  void FUN_00579c10();
+  void ReadTunableValues();
 };
 #pragma code_seg(".text$00579C10")
-void Fire579::FUN_00579c10()
+void Fire579::ReadTunableValues()
 {
     m80 = 1000;
     Rm579* rm = DAT_00b43ca8;

@@ -20,10 +20,10 @@ struct G163_S_00771550 {
     int f54;
     void A_0076F260(G163_SP_00771550 sp);
     void B_00770740();
-    void F();
+    void SetMySimLargeWindow();
 };
 #pragma code_seg(".text$00771550")
-void G163_S_00771550::F()
+void G163_S_00771550::SetMySimLargeWindow()
 {
     G163_Y_00771550 *a = q->X()->Y();
     G163_Y_00771550 *b = q->X()->Y();

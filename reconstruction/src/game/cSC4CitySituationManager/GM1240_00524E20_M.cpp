@@ -12,10 +12,10 @@ void __cdecl G143Fn_00506850(int a, int b);
 extern G143S_00524E20 *DAT_00b43ccc;
 struct G143_00524E20 {
     char pad_0xad[0xa98]; bool flag;
-    void F(int a, bool b, int c);
+    void StartJoyride(int a, bool b, int c);
 };
 #pragma code_seg(".text$00524E20")
-void G143_00524E20::F(int a, bool b, int c)
+void G143_00524E20::StartJoyride(int a, bool b, int c)
 {
     flag = b;
     void *m = G143New_009133DA(0x2c);

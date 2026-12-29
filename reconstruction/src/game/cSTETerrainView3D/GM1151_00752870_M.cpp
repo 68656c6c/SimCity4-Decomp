@@ -167,10 +167,10 @@ struct G232_00752870 {
     G232Hd_00752870 *hd;
     char pad_0x18[0x8c - 0x18];
     unsigned lo, hi;
-    void F(G232Tgt_00752870 *t, unsigned x, unsigned y);
+    void DrawTerrainQuad(G232Tgt_00752870 *t, unsigned x, unsigned y);
 };
 #pragma code_seg(".text$00752870")
-void G232_00752870::F(G232Tgt_00752870 *t, unsigned x, unsigned y)
+void G232_00752870::DrawTerrainQuad(G232Tgt_00752870 *t, unsigned x, unsigned y)
 {
     if (y < lo)
     {

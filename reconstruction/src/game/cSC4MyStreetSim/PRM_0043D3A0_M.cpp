@@ -7,11 +7,11 @@ struct G163_Pr1_0043D3A0 { int a[4]; };
 struct G163_Pr2_0043D3A0 { int a; };
 struct G163_Pr_0043D3A0 : G163_Pr1_0043D3A0, G163_Pr2_0043D3A0 { int b; };
 struct G163_S_0043D3A0 {
-    bool F();
+    bool DetachAutomaton();
 };
 #define NF(off, T) (*(T *)((char *)this - (off)))
 #pragma code_seg(".text$0043D3A0")
-bool G163_S_0043D3A0::F()
+bool G163_S_0043D3A0::DetachAutomaton()
 {
     if (NF(0x1c0, G163_A_0043D3A0 *) != 0)
     {

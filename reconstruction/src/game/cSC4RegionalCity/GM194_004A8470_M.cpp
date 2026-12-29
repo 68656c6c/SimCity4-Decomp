@@ -15,10 +15,10 @@ struct G194_004A8470 {
     char pad_0xd[0x90 - 0xd];
     G194A_004A8470 a90; char pad_0x91[0x18c - 0x91];
     G194B_004A8470 b18c; char pad_0xad4[3]; G194B_004A8470 b190;
-    bool M();
+    bool Shutdown();
 };
 #pragma code_seg(".text$004A8470")
-bool G194_004A8470::M()
+bool G194_004A8470::Shutdown()
 {
     if (b0c) {
         b0c = 0;

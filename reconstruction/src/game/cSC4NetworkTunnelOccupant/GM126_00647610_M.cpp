@@ -5,10 +5,10 @@ struct G126T_00647610 {
   char pad_0xad[0x1c8];
   G126R_00647610 *p;
   bool F_0061d9b0(G126S_00647610 *s);
-  bool Fn_00647610(G126S_00647610 *s);
+  bool Read(G126S_00647610 *s);
 };
 #pragma code_seg(".text$00647610")
-bool G126T_00647610::Fn_00647610(G126S_00647610 *s)
+bool G126T_00647610::Read(G126S_00647610 *s)
 {
     G126S_00647610 *st = s;
     char flag;

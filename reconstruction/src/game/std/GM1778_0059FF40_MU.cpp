@@ -7,7 +7,7 @@ extern "C" __declspec(noreturn) void __stdcall G1778_Throw_009EF84F_0059FF40(voi
 extern char DAT_00b024f4_0059FF40[];
 struct __declspec(novtable) G1778I_0059FF40_0059FF40 { virtual void q(); };
 struct G1778Arg_0059FF40_0059FF40 : G1778I_0059FF40_0059FF40, std::string { int rc; };
-unsigned __cdecl FUN_0067bc70_0059FF40(const G1778Arg_0059FF40_0059FF40 *a);
+unsigned __cdecl ParseUint_0067BC70_0059FF40(const G1778Arg_0059FF40_0059FF40 *a);
 struct G1778Tab_0059FF40_0059FF40 { unsigned &FUN_0059f980(const std::string &k); };
 struct G1778Obj_0059FF40_0059FF40 { char pad_0xad[0xc4]; G1778Tab_0059FF40_0059FF40 tab; };
 #pragma code_seg(".text$0059FF40")
@@ -22,6 +22,6 @@ void __stdcall F0059FF40_0059FF40(std::vector<G1778Arg_0059FF40_0059FF40> *args,
     char *e = s.end();
     for (char *p = s.begin(); p != e; ++p)
         *p = (char)tolower(*p);
-    o->tab.FUN_0059f980(s) = FUN_0067bc70_0059FF40(&(*args)[2]);
+    o->tab.FUN_0059f980(s) = ParseUint_0067BC70_0059FF40(&(*args)[2]);
 }
 #pragma code_seg()

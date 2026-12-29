@@ -177,7 +177,7 @@ extern M1_00673CF0 DAT_00b4690c_00673CF0; extern M2_00673CF0 DAT_00b46918_00673C
 #define CLR_00673CF0(m) if (m.n != 0) { m.Erase(m.h->parent); m.h->left = m.h; m.h->parent = 0; m.h->right = m.h; m.n = 0; }
 #define SEC_00673CF0(name, fn) FUN_0090f574_00673CF0(&s, name); if (ini.Has(&s)) ini.Enum(&s, fn, 0);
 #pragma code_seg(".text$00673CF0")
-void FUN_00673cf0_00673CF0()
+void processINI_00673CF0()
 {
     Str_00673CF0 s;
     s.s.b = 0;

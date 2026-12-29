@@ -11,10 +11,10 @@ struct G174_LT_004B8620 {
     char pad_0xad[0x30];
     G174_O_004B8620* o;
     int cur;
-    bool F(int x, int y, int z);
+    bool OnMouseMove(int x, int y, int z);
 };
 #pragma code_seg(".text$004B8620")
-bool G174_LT_004B8620::F(int x, int y, int z)
+bool G174_LT_004B8620::OnMouseMove(int x, int y, int z)
 {
     if (!o) return false;
     G174_R_004B8620* r = o->Get();

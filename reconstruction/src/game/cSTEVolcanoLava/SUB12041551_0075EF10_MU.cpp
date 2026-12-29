@@ -43,10 +43,10 @@ struct Lava_0075EF10 {
     char pad_u1[0x14]; TerrL_0075EF10* m14; EffMgrL_0075EF10* m18; float m1c;
     char pad_u2[8]; int m28; int p2; int m30, m34, m38;
     char pad_0x3c[0x118 - 0x3c]; MapL_0075EF10 map;
-    void F(int x, int z);
+    void AddSteamEffect(int x, int z);
 };
 #pragma code_seg(".text$0075EF10")
-void Lava_0075EF10::F(int x, int z)
+void Lava_0075EF10::AddSteamEffect(int x, int z)
 {
     int zi = z / 4;
     int xi = x / 4;

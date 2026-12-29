@@ -20,7 +20,7 @@ public:
 class h13RdCore
 {
 public:
-	bool Method794BC();   // 0x009794BC
+	bool CloseInternal();   // 0x009794BC
 	bool Method794FD();   // 0x009794FD
 private:
 	char pad_0xad00[0x44];
@@ -34,7 +34,7 @@ private:
 };
 
 #pragma code_seg(".text$009794BC")
-bool h13RdCore::Method794BC()
+bool h13RdCore::CloseInternal()
 {
 	bool result = false;
 	if (flag44)

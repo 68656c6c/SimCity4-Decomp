@@ -9,9 +9,9 @@ struct G88X_0046AE70 {
   virtual int Get(int id);
   char pad[0x1c]; G88L_0046AE70 *list;
   void Fn_0046AA20(int v);
-  bool Do(G88K_0046AE70 *k); };
+  bool RevokeDispatchByPylon(G88K_0046AE70 *k); };
 #pragma code_seg(".text$0046AE70")
-bool G88X_0046AE70::Do(G88K_0046AE70 *k)
+bool G88X_0046AE70::RevokeDispatchByPylon(G88K_0046AE70 *k)
 {
     bool r = false;
     G88N_0046AE70 *n = list->head;

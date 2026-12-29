@@ -59,7 +59,7 @@ public:
     virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
     virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual cISC4DepartmentBudget_00690E80* GetDepartmentBudget(uint32_t department);   // +0x70
-    void FUN_00690e80(uint32_t groupId);
+    void DoBudgetGroupChanged(uint32_t groupId);
 
     char pad_0x04[0x60 - 4];
     std::map<uint32_t, sBudgetGroup_00690E80> groups;
@@ -70,7 +70,7 @@ void* FUN_009133da_00690E80(unsigned size);
 
 // Adds up the budgets of a group's departments; tells the message server when a total has changed.
 #pragma code_seg(".text$00690E80")
-void cSC4BudgetSimulator_00690E80::FUN_00690e80(uint32_t groupId)
+void cSC4BudgetSimulator_00690E80::DoBudgetGroupChanged(uint32_t groupId)
 {
     std::map<uint32_t, sBudgetGroup_00690E80>::iterator found = groups.find(groupId);
     if (found != groups.end())

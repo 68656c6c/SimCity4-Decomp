@@ -23,10 +23,10 @@ void FUN_0090f574_0067E5B0(Sv397b_0067E5B0 *, const char *, char *);
 struct T397d_0067E5B0 {
     D4_0067E5B0(a) D1_0067E5B0(b) D1_0067E5B0(c) D1_0067E5B0(d) virtual Aq397b_0067E5B0 *v7_0067E5B0();
     Sub397b_0067E5B0 sub;
-    bool F(Strm397b_0067E5B0 *out);
+    bool DebugInstanceTag(Strm397b_0067E5B0 *out);
 };
 #pragma code_seg(".text$0067E5B0")
-bool T397d_0067E5B0::F(Strm397b_0067E5B0 *out)
+bool T397d_0067E5B0::DebugInstanceTag(Strm397b_0067E5B0 *out)
 {
     Sa397b_0067E5B0 a;
     a.in.b = 0; a.in.e = 0; a.in.c = 0;

@@ -275,7 +275,7 @@ uint __fastcall FUN_004761f0_004748F0(int arg1, int _edx, undefined4 arg2, undef
 undefined4 __fastcall FUN_00476280_004748F0(int *arg1, int _edx, undefined4 arg2, uint arg3, undefined4 arg4, float *arg5, float *arg6, float *arg7);
 uint __fastcall FUN_00476490_004748F0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 uint __fastcall FUN_00476520_004748F0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-undefined4 __fastcall FUN_004765c0_004748F0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
+undefined4 __fastcall Dispose_004765C0_004748F0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 uint FUN_00407fa0_004748F0(...);
 uint FUN_004081d0_004748F0(...);
 uint FUN_00408480_004748F0(...);

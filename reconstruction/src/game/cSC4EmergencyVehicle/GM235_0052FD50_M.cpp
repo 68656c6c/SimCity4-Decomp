@@ -174,10 +174,10 @@ struct G235_0052FD50 : G235B_0052FD50 {
     void F_00550190(int a);
     void F_0055caf0(int a);
     bool F_0052f870();
-    bool F(int a);
+    bool DoEnRouteTick(int a);
 };
 #pragma code_seg(".text$0052FD50")
-bool G235_0052FD50::F(int a)
+bool G235_0052FD50::DoEnRouteTick(int a)
 {
     if (!V15c() && m1ec) {
         if (V7c(0x2000)) F_00550190(a);

@@ -10,9 +10,9 @@ struct G139V_004B0930 { char pad_0xad[0x44]; G139Vc_004B0930 tv;
         }
         return n;
     }
-    unsigned F004B0930(unsigned key, unsigned char k); };
+    unsigned GetTrainJunctionPath(unsigned key, unsigned char k); };
 #pragma code_seg(".text$004B0930")
-unsigned G139V_004B0930::F004B0930(unsigned key, unsigned char k)
+unsigned G139V_004B0930::GetTrainJunctionPath(unsigned key, unsigned char k)
 {
     unsigned res = 0;
     G139N_004B0930 *n = Find(key);

@@ -4,10 +4,10 @@ extern G158L_007BEE50 *DAT_00b43ccc;
 struct G158S_007BEE50 {
     bool Sub99bc31();
     bool Sub99d2fe();
-    bool F();
+    bool Shutdown();
 };
 #pragma code_seg(".text$007BEE50")
-bool G158S_007BEE50::F()
+bool G158S_007BEE50::Shutdown()
 {
     if (Sub99bc31()) {
         G158L_007BEE50 *l = DAT_00b43ccc;

@@ -12,10 +12,10 @@ struct T {
     V4 V4 V1 V1 virtual bool Q_005EC190();
     char pad_0x4[0x10-4]; std::vector<unsigned> v; L *l;
     char pad_0x20[0x2c-0x20]; unsigned char flags;
-    bool M(unsigned p);
+    bool AddOverlay(unsigned p);
 };
 #pragma code_seg(".text$005EC190")
-bool T::M(unsigned p)
+bool T::AddOverlay(unsigned p)
 {
     v.push_back(p);
     if (!l) {

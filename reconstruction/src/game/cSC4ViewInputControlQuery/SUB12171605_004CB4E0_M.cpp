@@ -479,7 +479,7 @@ extern char g4cb4_empty;
 __forceinline void Kill_4cb4(SLS_4cb4& s) { s.vt = &g4cb4_vt; if (s.b) FUN_0090cf63(s.b); }
 
 #pragma code_seg(".text$004CB4E0")
-char FUN_004cb4e0(int* param_1, int* param_2, int param_3, int param_4, int param_5, unsigned param_6)
+char SetOrGetNeighborConnectionDealDirection_004CB4E0(int* param_1, int* param_2, int param_3, int param_4, int param_5, unsigned param_6)
 {
     if ((char)param_3)
     {

@@ -241,7 +241,7 @@ typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; e
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_00420870(int *param_1, int _edx, int *param_2, int *param_3);
+undefined4 __fastcall DoWinProcMessage_00420870(int *param_1, int _edx, int *param_2, int *param_3);
 void __fastcall FUN_004209d0(int *param_1);
 undefined4 * __fastcall FUN_00420b70(undefined4 *param_1, int _edx, undefined4 param_2);
 void __fastcall FUN_00420c20(int param_1, int _edx, undefined4 param_2, float param_3, uint param_4);
@@ -300,7 +300,7 @@ uint FUN_00414250();
 uint FUN_00419140();
 uint FUN_004202f0();
 uint FUN_00420540();
-uint FUN_00421030();
+uint update_occupant_variables_00421030();
 uint FUN_00421ab0();
 uint FUN_00424380();
 uint FUN_004311e0();

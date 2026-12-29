@@ -43,7 +43,7 @@ int FUN_00706f40_00706430_00706430(...);
 int FUN_00707240_00706430_00706430(...);
 int FUN_00707320_00706430_00706430(...);
 int FUN_00707370_00706430_00706430(...);
-void __fastcall FUN_00707470_00706430_00706430(int arg1, int _edx, int *arg2);
+void __fastcall SetActiveStyles_00707470_00706430_00706430(int arg1, int _edx, int *arg2);
 int * __fastcall FUN_007074d0_00706430_00706430(int *arg1, int _edx, int *arg2);
 int * __fastcall FUN_00707540_00706430_00706430(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_007075c0_00706430_00706430(int *arg1);

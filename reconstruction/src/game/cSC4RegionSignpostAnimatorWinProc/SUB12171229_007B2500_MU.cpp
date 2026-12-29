@@ -14,9 +14,9 @@ struct G994_W2_007B2500 {
     V16 V4 V1 V1 V1 virtual G994_W2_007B2500* Find(unsigned); V4 V1 V1 virtual int H42();
     V4 V4 V4 V1 virtual void Set56(int, int);
 };
-struct G994_SAW_007B2500 { char pad[0xc]; W_prmw_007B2500<unsigned> t0; G994_W2_007B2500* w; bool Do(G994_W2_007B2500* win, unsigned* msg); };
+struct G994_SAW_007B2500 { char pad[0xc]; W_prmw_007B2500<unsigned> t0; G994_W2_007B2500* w; bool DoWinProcMessage(G994_W2_007B2500* win, unsigned* msg); };
 #pragma code_seg(".text$007B2500")
-bool G994_SAW_007B2500::Do(G994_W2_007B2500* win, unsigned* msg)
+bool G994_SAW_007B2500::DoWinProcMessage(G994_W2_007B2500* win, unsigned* msg)
 {
     G994_W2_007B2500* par = 0;
     switch (*msg)

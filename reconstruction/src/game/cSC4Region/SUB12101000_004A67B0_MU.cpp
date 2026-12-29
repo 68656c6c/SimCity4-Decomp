@@ -57,7 +57,7 @@ struct Rnd_004A67B0 { int FUN_009136b1(unsigned n); };
 extern Rnd_004A67B0 DAT_00b217c0_004A67B0;
 __forceinline const unsigned &umax_004A67B0(const unsigned &a, const unsigned &b) { return a < b ? b : a; }
 #pragma code_seg(".text$004A67B0")
-Region_004A67B0 *FUN_004a67b0_004A67B0(void *name)
+Region_004A67B0 *CreateRegion_004A67B0(void *name)
 {
     SS_004A67B0 t2;
     {

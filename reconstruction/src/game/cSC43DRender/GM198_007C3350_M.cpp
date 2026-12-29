@@ -8,10 +8,10 @@ struct G198_007C3350 {
     char pad_0x120[0x1a8 - 0x120];
     int m1a8, m1ac, m1b0, m1b4;
     float m1b8;
-    void F(const G198R_007C3350 *r, bool f, int u);
+    void ClearViewportWithSolidColor(const G198R_007C3350 *r, bool f, int u);
 };
 #pragma code_seg(".text$007C3350")
-void G198_007C3350::F(const G198R_007C3350 *r, bool f, int u)
+void G198_007C3350::ClearViewportWithSolidColor(const G198R_007C3350 *r, bool f, int u)
 {
     DAT_00b4e1ec->m30(r->a, r->b, r->c, r->d);
     s11c->FUN_007d2760(1);

@@ -38,7 +38,7 @@ void __fastcall FUN_004e1320(int param_1);
 void __fastcall FUN_004e13f0(int param_1);
 undefined4 __fastcall FUN_004e1430(int *param_1, int _edx, int param_2, int *param_3);
 uint __fastcall FUN_004e14b0(int param_1, int _edx, int *param_2);
-bool  FUN_004e1530();
+bool  SetParamVelocity_004E1530();
 bool  FUN_004e15a0();
 bool  FUN_004e1610();
 undefined4 __fastcall FUN_004e1680(int param_1, int _edx, int *param_2);

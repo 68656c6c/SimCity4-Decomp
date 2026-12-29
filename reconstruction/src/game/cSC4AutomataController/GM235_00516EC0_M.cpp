@@ -15,10 +15,10 @@ struct G235_00516EC0 {
     virtual void v10(); virtual void V2c(float *a); virtual bool V30(int m);
     int pad[2]; G235A_00516EC0 *m0c;
     G235B_00516EC0 *F_00515d20();
-    void F(float *a, float *b);
+    void GetOccupantBoundingBox(float *a, float *b);
 };
 #pragma code_seg(".text$00516EC0")
-void G235_00516EC0::F(float *a, float *b)
+void G235_00516EC0::GetOccupantBoundingBox(float *a, float *b)
 {
     if (V30(0x20) || V30(0x40)) {
         V2c(a);

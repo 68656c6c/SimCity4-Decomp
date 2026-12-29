@@ -123,10 +123,10 @@ __forceinline int FF_741C_00741CB0(float f) { float t = (f - 0.5f) + DAT_00ab3bd
 struct T_741C_00741CB0 {
     V4 V4 V1 virtual int Index(unsigned int x, unsigned int z);
     char pad_u1[0x2c]; unsigned int w, h; char pad_0x38[0x6c - 0x38]; char* tiles;
-    unsigned char F(float x, float z);
+    unsigned char IsPointHidden(float x, float z);
 };
 #pragma code_seg(".text$00741CB0")
-unsigned char T_741C_00741CB0::F(float x, float z)
+unsigned char T_741C_00741CB0::IsPointHidden(float x, float z)
 {
     unsigned int c_814;
     unsigned short c_653;

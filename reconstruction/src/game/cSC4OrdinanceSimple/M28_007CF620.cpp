@@ -60,7 +60,7 @@ undefined1 __fastcall FUN_007d2a10(int arg1);
 void __fastcall FUN_007d2a30(int arg1);
 void  FUN_007d2a50(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 void  FUN_007d2a80(undefined4 *arg1, int arg2, undefined4 *arg3);
-uint * __fastcall FUN_007d2b50(uint *arg1, int _edx, char arg2, char arg3, char arg4, char arg5, char arg6, int arg7, char arg8, int arg9, int arg10, int arg11, int arg12, float arg13, int arg14, int arg15);
+uint * __fastcall PackRenderState_007D2B50(uint *arg1, int _edx, char arg2, char arg3, char arg4, char arg5, char arg6, int arg7, char arg8, int arg9, int arg10, int arg11, int arg12, float arg13, int arg14, int arg15);
 void __fastcall FUN_007d2d20(int arg1);
 /* WARNING: Removing unreachable block (ram,0x007d2f74) */ void __fastcall FUN_007d2f50(int arg1, int _edx, uint arg2, float arg3);
 int FUN_00407fa0(...);
@@ -121,7 +121,7 @@ void __fastcall FUN_007d29c0(int arg1, int _edx, undefined4 arg2, int arg3, unde
 void __fastcall FUN_007d29f0(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 void __fastcall FUN_007d2a30(int arg1);
 void  FUN_007d2a80(undefined4 *arg1, int arg2, undefined4 *arg3);
-uint * __fastcall FUN_007d2b50(uint *arg1, int _edx, char arg2, char arg3, char arg4, char arg5, char arg6, int arg7, char arg8, int arg9, int arg10, int arg11, int arg12, float arg13, int arg14, int arg15);
+uint * __fastcall PackRenderState_007D2B50(uint *arg1, int _edx, char arg2, char arg3, char arg4, char arg5, char arg6, int arg7, char arg8, int arg9, int arg10, int arg11, int arg12, float arg13, int arg14, int arg15);
 void __fastcall FUN_007d2d20(int arg1);
 /* WARNING: Removing unreachable block (ram,0x007d2f74) */ void __fastcall FUN_007d2f50(int arg1, int _edx, uint arg2, float arg3);
 

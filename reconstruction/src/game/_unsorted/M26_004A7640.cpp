@@ -8,7 +8,7 @@ int FUN_004a6cd0(...);
 undefined4 __fastcall FUN_004a74e0(int *arg1, int _edx, uint arg2, int *arg3);
 int *  FUN_004a7560(int *arg1, undefined8 arg2);
 float10 __fastcall FUN_004a7580(int arg1, int _edx, uint arg2);
-float10 __fastcall FUN_004a7640(int arg1);
+float10 __fastcall GetBudget_004A7640(int arg1);
 float10 __fastcall FUN_004a7660(int arg1);
 bool __fastcall FUN_004a76e0(int *arg1);
 void  FUN_004a7700(undefined4 *arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, code *arg6);
@@ -32,7 +32,7 @@ int FUN_004a8a80(...);
 int FUN_004a8c90(...);
 int FUN_004a8cf0(...);
 int FUN_004a8db0(...);
-undefined4 __fastcall FUN_004a90d0(int *arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall SetLocalDeals_004A90D0(int *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_004a9110(int arg1);
 int FUN_004a9150(...);
 void __fastcall FUN_004a9890(int arg1);
@@ -98,7 +98,7 @@ void  FUN_004a7a70(int arg1, int arg2, int arg3, undefined4 arg4, undefined4 arg
 int * __fastcall FUN_004a7b40(int arg1, int _edx, int arg2, int arg3, int arg4);
 void __fastcall FUN_004a83a0(int *arg1, int _edx, int *arg2, int arg3, int arg4, int *arg5, int arg6);
 int __fastcall FUN_004a8530(int *arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall FUN_004a90d0(int *arg1, int _edx, undefined4 arg2);
+undefined4 __fastcall SetLocalDeals_004A90D0(int *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_004a9110(int arg1);
 void __fastcall FUN_004a9890(int arg1);
 void __fastcall FUN_004a9970(int arg1);
@@ -106,7 +106,7 @@ void  FUN_004a9c00(int arg1);
 void __fastcall FUN_004a9c50(int *arg1, int _edx, int *arg2, int arg3, int arg4, int *arg5, int arg6);
 
 #pragma code_seg(".text$004A7640")
-float10 __fastcall FUN_004a7640(int arg1)
+float10 __fastcall GetBudget_004A7640(int arg1)
 {
   return (float10)*(double *)(arg1 + 0x170);
 }

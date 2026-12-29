@@ -6,7 +6,7 @@ extern int DAT_00b46740;
 void __cdecl FUN_005fd4f0(unsigned v, unsigned k, float *out);
 void __cdecl FUN_005fd480(unsigned v, unsigned k, int *out);
 #pragma code_seg(".text$0064A170")
-void FUN_0064a170()
+void InitPowerLineControlVariables_0064A170()
 {
     Rec9_0064A170 *p;
     unsigned id[3];

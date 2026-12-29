@@ -252,7 +252,7 @@ undefined4 __fastcall FUN_007cb940_007CA020_007CA020(int *arg1, int _edx, int ar
 uint __fastcall FUN_007cbba0_007CA020_007CA020(int arg1, int _edx, int *arg2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_007cbd70_007CA020_007CA020(int arg1, int _edx, float *arg2, float *arg3);
 void __fastcall FUN_007cbe40_007CA020_007CA020(int arg1);
-void __fastcall FUN_007cc000_007CA020_007CA020(int arg1, int _edx, int arg2);
+void __fastcall SendPreViewChangeMessage_007CC000_007CA020_007CA020(int arg1, int _edx, int arg2);
 void __fastcall FUN_007cc0b0_007CA020_007CA020(int arg1, int _edx, int arg2);
 void __fastcall FUN_007cc290_007CA020_007CA020(int arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_007cc650_007CA020_007CA020(int arg1, int _edx, float *arg2, float *arg3, float *arg4);

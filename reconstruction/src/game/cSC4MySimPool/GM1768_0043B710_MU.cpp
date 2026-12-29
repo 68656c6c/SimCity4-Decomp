@@ -52,7 +52,7 @@ bool G202Q_005FD570_0043B710(void *o, unsigned id, void *out);
 bool G202Q_005FD390_0043B710(void *o, unsigned id, bool *out);
 bool G202Q_005FD3C0_0043B710(void *o, unsigned id, unsigned char *out);
 #pragma code_seg(".text$0043B710")
-void G202_0043B710_0043B710(G202Key_0043B710_0043B710 *key, G202Out_0043B710_0043B710 *outv)
+void EnumKeysCallback_0043B710(G202Key_0043B710_0043B710 *key, G202Out_0043B710_0043B710 *outv)
 {
     if (key->type == 0x6a297266)
     {

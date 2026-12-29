@@ -8,10 +8,10 @@ struct G197_Occ_00648C40 {
 struct G197_Filt_00648C40 {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
     virtual bool V5(unsigned a);
-    bool F(G197_Occ_00648C40* o);
+    bool IsOccupantIncluded(G197_Occ_00648C40* o);
 };
 #pragma code_seg(".text$00648C40")
-bool G197_Filt_00648C40::F(G197_Occ_00648C40* o)
+bool G197_Filt_00648C40::IsOccupantIncluded(G197_Occ_00648C40* o)
 {
     G197_Inf_00648C40* inf;
     if (o->QI(0xa821ef94, (void**)&inf)) {

@@ -16,9 +16,9 @@ A734_00734FE0 *__cdecl FUN_00913c46_00734FE0();
 O734_00734FE0 *__cdecl FUN_005f9390_00734FE0(K734_00734FE0 *k, void *p, unsigned id);
 extern void *DAT_00b43cc0_00734FE0;
 extern M734_00734FE0 *DAT_00b43ce0_00734FE0;
-struct C734_00734FE0 { bool F(); };
+struct cSTEEdgeReconcileInformNoMismatch_00734FE0 { bool DoDialog(); };
 #pragma code_seg(".text$00734FE0")
-bool C734_00734FE0::F()
+bool cSTEEdgeReconcileInformNoMismatch_00734FE0::DoDialog()
 {
     A734_00734FE0 *a = FUN_00913c46_00734FE0();
     X734_00734FE0 *x = a->s36();

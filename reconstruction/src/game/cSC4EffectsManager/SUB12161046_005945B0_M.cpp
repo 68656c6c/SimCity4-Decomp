@@ -317,7 +317,7 @@ void __fastcall FUN_00593be0(int param_1, int _edx, int param_2);
 void __fastcall FUN_00593d00(int param_1);
 /* WARNING: Removing unreachable block (ram,0x005940c5) */ /* WARNING: Removing unreachable block (ram,0x00594052) */ /* WARNING: Removing unreachable block (ram,0x0059410e) */ void __fastcall FUN_00593e10(int *param_1);
 undefined1 __fastcall FUN_00594120(int param_1, int _edx, int *param_2);
-void __fastcall FUN_005945b0(int param_1);
+void __fastcall LoadAllEffects_005945B0(int param_1);
 undefined4 __fastcall FUN_00594a30(int param_1);
 /* WARNING: Removing unreachable block (ram,0x005952ed) */ /* WARNING: Removing unreachable block (ram,0x005952bc) */ /* WARNING: Removing unreachable block (ram,0x005952c0) */ /* WARNING: Removing unreachable block (ram,0x00595728) */ /* WARNING: Removing unreachable block (ram,0x00595730) */ undefined4 __fastcall FUN_00595060(int param_1);
 void  FUN_005958f0(...);
@@ -326,7 +326,7 @@ void  FUN_00596200(...);
 void  FUN_00596630(int *param_1, int param_2);
 void __fastcall FUN_00596750(int *param_1, int _edx, int *param_2, int param_3);
 void __fastcall FUN_00596810(int *param_1, int _edx, int *param_2, int param_3);
-void  FUN_00596970(int param_1);
+void  EndBlock_00596970(int param_1);
 void  FUN_00596ab0(int *param_1);
 void  FUN_00596b70(...);
 void __fastcall FUN_00596f50(int *param_1, int _edx, undefined4 param_2, int param_3);
@@ -436,9 +436,9 @@ uint FUN_0067a250(...);
 uint FUN_0067a660(...);
 uint FUN_0067a7d0(...);
 uint FUN_0067aaf0(...);
-uint FUN_0067bba0(...);
-uint FUN_0067bc00(...);
-uint FUN_0067bc70(...);
+uint ParseFloat_0067BBA0(...);
+uint ParseInt_0067BC00(...);
+uint ParseUint_0067BC70(...);
 uint FUN_0067bcd0(...);
 uint FUN_0067bf90(...);
 uint FUN_0067c060(...);
@@ -695,7 +695,7 @@ struct D446 : virtual VBa446, virtual VBb446 { virtual void f446(); };
   { D446* d446 = *(D446**)(self + 0xc7c); vb = (int)(VBb446*)d446; } \
   VC1(*(int**)(self + 0xc78),5,vb);
 #pragma code_seg(".text$005945B0")
-void __fastcall FUN_005945b0(int self)
+void __fastcall LoadAllEffects_005945B0(int self)
 {
     S446 A;
     S446 C;

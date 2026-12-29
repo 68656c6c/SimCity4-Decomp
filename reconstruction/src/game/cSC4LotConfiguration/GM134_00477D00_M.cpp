@@ -12,10 +12,10 @@ struct G134It_00477D00 {
 struct G134C_00477D00 {
     char pad_0xad[0x44];
     G134It_00477D00 beg;
-    bool F(int i);
+    bool IsCompatibleWithZoneType(int i);
 };
 #pragma code_seg(".text$00477D00")
-bool G134C_00477D00::F(int i)
+bool G134C_00477D00::IsCompatibleWithZoneType(int i)
 {
     G134It_00477D00 it = beg;
     it.Add(i);

@@ -10,10 +10,10 @@ struct G143P_004F9430 {
 };
 struct G143_004F9430 {
     char pad_0xad[0xc];
-    bool F(G143Msg_004F9430 *m);
+    bool DoMessage(G143Msg_004F9430 *m);
 };
 #pragma code_seg(".text$004F9430")
-bool G143_004F9430::F(G143Msg_004F9430 *m)
+bool G143_004F9430::DoMessage(G143Msg_004F9430 *m)
 {
     switch (m->GetType()) {
     case 0x28e9397b:

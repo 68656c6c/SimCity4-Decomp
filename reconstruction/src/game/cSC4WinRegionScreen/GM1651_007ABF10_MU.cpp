@@ -186,10 +186,10 @@ struct Region745_007ABF10 {
     char pad_0xad[0xe0]; char *fe0; Clouds745_007ABF10 *fe4; char pad_0xe8[0x174 - 0xe8]; char *f174;
     char pad_0x178[0x198 - 0x178]; int f198; int f19c; char pad4; unsigned char f1a1; unsigned char f1a2;
     char pad_0x1a3[0x1b0 - 0x1a3]; int f1b0; int f1b4; char pad_0x1b8[0x1ec - 0x1b8]; int f1ec; int f1f0;
-    void F();
+    void ReadTunableValues();
 };
 #pragma code_seg(".text$007ABF10")
-void Region745_007ABF10::F()
+void Region745_007ABF10::ReadTunableValues()
 {
     unsigned key[3];
     Cfg745_007ABF10 *cfg;

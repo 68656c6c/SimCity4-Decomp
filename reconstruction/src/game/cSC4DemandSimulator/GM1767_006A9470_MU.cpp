@@ -289,7 +289,7 @@ undefined4 __fastcall FUN_006a5210_006A9470(int arg1);
 undefined4 __fastcall FUN_006a52d0_006A9470(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006a5a00_006A9470(int arg1, int _edx, float arg2, float arg3);
 void  FUN_006a68e0_006A9470(int *arg1, int arg2);
-void  FUN_006a6c90_006A9470(undefined4 arg1, float *arg2, float *arg3);
+void  UpdateOccupantEffects_006A6C90_006A9470(undefined4 arg1, float *arg2, float *arg3);
 void  FUN_006a6da0_006A9470(undefined4 *arg1, undefined4 *arg2, undefined4 arg3, int arg4, int arg5);
 void  FUN_006a6e40_006A9470(int arg1, int arg2, int arg3, undefined4 arg4, int arg5, int arg6);
 undefined4  FUN_006a6f30_006A9470(...);
@@ -304,7 +304,7 @@ void  FUN_006a8030_006A9470(undefined4 arg1, undefined4 arg2, int arg3, int arg4
 void  FUN_006a80a0_006A9470(int arg1, int arg2, int arg3, int arg4);
 uint * __fastcall FUN_006a8230_006A9470(int *arg1, int _edx, uint *arg2);
 void  FUN_006a8300_006A9470(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3, undefined4 arg4, int arg5, int arg6);
-void  FUN_006a8420_006A9470(undefined4 arg1, undefined4 arg2);
+void  AddToAgentEffectMap_006A8420_006A9470(undefined4 arg1, undefined4 arg2);
 void  FUN_006a8710_006A9470(undefined4 arg1, undefined4 arg2, undefined4 arg3, int arg4, int arg5);
 /* WARNING: Removing unreachable block (ram,0x006a8aa4) */ void __fastcall FUN_006a8790_006A9470(int arg1);
 void  FUN_006a8ae0_006A9470(int arg1, int arg2, undefined4 arg3, int arg4, int arg5, int arg6);

@@ -248,7 +248,7 @@ uint  FUN_00743a10(undefined4 arg1, undefined4 arg2, int arg3);
 /* WARNING: Instruction at (ram,0x00746350) overlaps instruction at (ram,0x0074634f) */ /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ int __fastcall FUN_0074634f(int arg1, int arg2);
 uint __fastcall FUN_00749310(int *arg1, int _edx, uint arg2, int arg3);
 undefined4 __fastcall FUN_0074a470(uint arg1, int _edx, int *arg2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  FUN_0074b6a0();
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  ReadTuningParameters_0074B6A0();
 undefined4 __fastcall FUN_0074c0f0(int *arg1, int _edx, char arg2);
 undefined4 __fastcall FUN_00750aa0(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00751780(int arg1, int _edx, int *arg2, undefined4 arg3, char arg4);
@@ -383,7 +383,7 @@ struct RM_0074b6a0_0074B6A0 {
 struct TC_005f4620_1_0074B6A0 { void FUN_005f4620(int); };
 #define F_0074B6A0(x) (*(float *)&(x))
 #define R_0074B6A0 (*(float **)DAT_00b4bd40)
-void FUN_0074b6a0()
+void ReadTuningParameters_0074B6A0()
 {
   char c1;
   char b;

@@ -7,10 +7,10 @@ struct G136C_00797B00 {
     void A_00797290();
     void B_007977D0();
     void C_00797430();
-    bool F(unsigned a, unsigned b);
+    bool GZOnCommand(unsigned a, unsigned b);
 };
 #pragma code_seg(".text$00797B00")
-bool G136C_00797B00::F(unsigned a, unsigned b)
+bool G136C_00797B00::GZOnCommand(unsigned a, unsigned b)
 {
     if (a == 0x287259f6) {
         if (b == 0x80293a3) {

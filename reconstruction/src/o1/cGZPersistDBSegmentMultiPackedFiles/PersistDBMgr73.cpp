@@ -68,7 +68,7 @@ struct tMgr
 	char pad_0x45[0x54 - 0x45];
 	tMap map;        // +0x54
 	bool F4C(const cGZPersistResourceKey &k);
-	uint32_t F50(const cGZPersistResourceKey &k);
+	uint32_t DoGetRecordSize(const cGZPersistResourceKey &k);
 	bool F54(const tKey &k, uint32_t a, uint32_t b);
 	bool F60(cIGZPersistResource *o);
 	bool F68(cIGZPersistResource *o);
@@ -204,7 +204,7 @@ bool tMgr::F4C(const cGZPersistResourceKey &k)
 }
 
 #pragma code_seg(".text$0097E658")
-uint32_t tMgr::F50(const cGZPersistResourceKey &k)
+uint32_t tMgr::DoGetRecordSize(const cGZPersistResourceKey &k)
 {
 	if (open)
 	{

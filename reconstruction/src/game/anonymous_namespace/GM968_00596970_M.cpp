@@ -252,7 +252,7 @@ void __fastcall FUN_00593be0(int arg1, int _edx, int arg2);
 void __fastcall FUN_00593d00(int arg1);
 /* WARNING: Removing unreachable block (ram,0x005940c5) */ /* WARNING: Removing unreachable block (ram,0x00594052) */ /* WARNING: Removing unreachable block (ram,0x0059410e) */ void __fastcall FUN_00593e10(int *arg1);
 undefined1 __fastcall FUN_00594120(int arg1, int _edx, int *arg2);
-void __fastcall FUN_005945b0(int arg1);
+void __fastcall LoadAllEffects_005945B0(int arg1);
 undefined4 __fastcall FUN_00594a30(int arg1);
 /* WARNING: Removing unreachable block (ram,0x005952ed) */ /* WARNING: Removing unreachable block (ram,0x005952bc) */ /* WARNING: Removing unreachable block (ram,0x005952c0) */ /* WARNING: Removing unreachable block (ram,0x00595728) */ /* WARNING: Removing unreachable block (ram,0x00595730) */ undefined4 __fastcall FUN_00595060(int arg1);
 void  FUN_005958f0(...);
@@ -261,7 +261,7 @@ void  FUN_00596200(...);
 void  FUN_00596630(int *arg1, int arg2);
 void __fastcall FUN_00596750(int *arg1, int _edx, int *arg2, int arg3);
 void __fastcall FUN_00596810(int *arg1, int _edx, int *arg2, int arg3);
-void __stdcall FUN_00596970(int arg1);
+void __stdcall EndBlock_00596970(int arg1);
 void  FUN_00596ab0(int *arg1);
 void  FUN_00596b70(...);
 void __fastcall FUN_00596f50(int *arg1, int _edx, undefined4 arg2, int arg3);
@@ -371,9 +371,9 @@ uint FUN_0067a250(...);
 uint FUN_0067a660(...);
 uint FUN_0067a7d0(...);
 uint FUN_0067aaf0(...);
-uint FUN_0067bba0(...);
-uint FUN_0067bc00(...);
-uint FUN_0067bc70(...);
+uint ParseFloat_0067BBA0(...);
+uint ParseInt_0067BC00(...);
+uint ParseUint_0067BC70(...);
 uint FUN_0067bcd0(...);
 uint FUN_0067bf90(...);
 uint FUN_0067c060(...);
@@ -610,7 +610,7 @@ int __CxxThrowException_8(...);
 __declspec(noreturn) void __stdcall Throw596(void *, void *);
 struct TC596_54d { int FUN_0054db10(int); };
 #pragma code_seg(".text$00596970")
-void __stdcall FUN_00596970(int arg1)
+void __stdcall EndBlock_00596970(int arg1)
 {
   int i2 = arg1;
   if (*(char *)(i2 + 0xa4) != '\0' && *(int *)(i2 + 0x94) != 0) {

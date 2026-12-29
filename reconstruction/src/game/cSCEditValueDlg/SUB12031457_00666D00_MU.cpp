@@ -76,7 +76,7 @@ struct Win {
     virtual int GetFont(int, int, int);
 };
 
-struct TS_00666D00_00666D00 : Win {
+struct cSCEditValueDlg_00666D00 : Win {
     char pad_0x4[0xd8 - 4];
     IEdit_00666D00* prop;
     IEdit_00666D00* editor;
@@ -109,7 +109,7 @@ struct TS_00666D00_00666D00 : Win {
     break; }
 
 #pragma code_seg(".text$00666D00")
-char TS_00666D00_00666D00::doButtonPress(uint id)
+char cSCEditValueDlg_00666D00::doButtonPress(uint id)
 {
     switch (id) {
     case 0x26c10a3c:

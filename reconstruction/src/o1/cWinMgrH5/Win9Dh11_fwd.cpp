@@ -110,7 +110,7 @@ public:
 class cGZWin
 {
 public:
-	virtual void Slot054(void *p);   // 0x009D7D97
+	virtual void SetArea(void *p);   // 0x009D7D97
 };
 
 extern "C" __declspec(dllimport) int __stdcall ShowCursor(int show);   // __imp__ShowCursor@4 (0xA80520)
@@ -128,7 +128,7 @@ protected:
 };
 
 #pragma code_seg(".text$009D7D97")
-void cGZWin::Slot054(void *p)
+void cGZWin::SetArea(void *p)
 {
 	uint32_t *a = (uint32_t *)p;
 	reinterpret_cast<IH11Pad55 *>(this)->Call(a[0], a[1], a[2], a[3]);

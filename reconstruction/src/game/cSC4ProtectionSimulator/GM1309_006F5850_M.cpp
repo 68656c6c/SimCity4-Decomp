@@ -53,7 +53,7 @@ undefined4 __fastcall FUN_006f6f90(int arg1, int _edx, int arg2);
 void __fastcall FUN_006f72c0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
 void __fastcall FUN_006f7300(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
 void __fastcall FUN_006f7340(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
-void __fastcall FUN_006f79c0(int arg1, int _edx, uint arg2, uint arg3);
+void __fastcall GetCellEQ_006F79C0(int arg1, int _edx, uint arg2, uint arg3);
 int FUN_00413dd0(...);
 int FUN_00413fe0(...);
 int FUN_00470b50(...);

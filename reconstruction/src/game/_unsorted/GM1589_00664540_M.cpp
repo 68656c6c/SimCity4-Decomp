@@ -53,7 +53,7 @@ int FUN_00664160(...);
 int FUN_00664190(...);
 int FUN_006641c0(...);
 int FUN_006641f0(...);
-bool FUN_00664540();
+bool PreAppInit_00664540();
 void  FUN_006645b0(int arg1);
 int FUN_006645f0(...);
 int FUN_00664700(...);
@@ -100,7 +100,7 @@ int FUN_005e55e0(...);
 int FUN_005e5620(...);
 int FUN_005fafc0(...);
 int FUN_005fb130(...);
-int FUN_005fb1d0(...);
+int Init_005FB1D0(...);
 int FUN_005fb290(...);
 int FUN_005fb320(...);
 int FUN_005fb340(...);
@@ -188,7 +188,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 #pragma code_seg(".text$00664540")
 struct SP_664540 { int *p; SP_664540() { p = (int *)0x0; } void FUN_004495c0(); };
-bool FUN_00664540()
+bool PreAppInit_00664540()
 {
     SP_664540 loc_4;
     int *pi1;

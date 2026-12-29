@@ -9,10 +9,10 @@ struct G134C_005F8190 {
     char f6c[0x44];
     G134R_005F8190 *fb0;
     void T_005F7810();
-    void F();
+    void UpdateTexture();
 };
 #pragma code_seg(".text$005F8190")
-void G134C_005F8190::F()
+void G134C_005F8190::UpdateTexture()
 {
     if (fb0) { G134R_005F8190 *t = fb0; fb0 = 0; t->Release(); }
     G134S_005F8190 *s = DAT_00b43ce4;

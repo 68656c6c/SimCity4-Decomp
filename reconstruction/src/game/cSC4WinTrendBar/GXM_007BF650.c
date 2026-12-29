@@ -242,7 +242,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-uint __fastcall FUN_007bf490(int param_1, int _edx, int *param_2);
+uint __fastcall DoMessage_007BF490(int param_1, int _edx, int *param_2);
 void __fastcall FUN_007bf530(undefined4 *param_1);
 void  FUN_007bf590();
 void  FUN_007bf5a0();
@@ -255,7 +255,7 @@ void  FUN_007bf9d0();
 undefined4 __fastcall FUN_007bfb30(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
 ushort __fastcall FUN_007bfc50(undefined4 *param_1, int _edx, float param_2);
 bool  FUN_007bfd60(int *param_1, undefined4 param_2);
-undefined4 __fastcall FUN_007bfde0(int param_1, int _edx, uint *param_2);
+undefined4 __fastcall DoMessage_007BFDE0(int param_1, int _edx, uint *param_2);
 undefined4 __fastcall FUN_007bfee0(int *param_1, int _edx, int param_2, int *param_3);
 undefined4 * __fastcall FUN_007c0120(undefined4 *param_1);
 void __fastcall FUN_007c01d0(undefined4 *param_1);
@@ -279,8 +279,8 @@ undefined4 __fastcall FUN_007c2c10(int *param_1, int _edx, char param_2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_007c2d50(int param_1, int _edx, int *param_2);
 void __fastcall FUN_007c2eb0(undefined4 *param_1, int _edx, int param_2, float *param_3);
 undefined4  FUN_007c3090();
-uint __fastcall FUN_007c3180(int param_1, int _edx, int *param_2);
-void __fastcall FUN_007c3350(int param_1, int _edx, undefined4 *param_2);
+uint __fastcall Read_007C3180(int param_1, int _edx, int *param_2);
+void __fastcall ClearViewportWithSolidColor_007C3350(int param_1, int _edx, undefined4 *param_2);
 uint FUN_00407fa0();
 uint FUN_0040ebc0();
 uint FUN_00410f00();

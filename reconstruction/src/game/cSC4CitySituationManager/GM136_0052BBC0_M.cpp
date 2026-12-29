@@ -10,10 +10,10 @@ struct G136C_0052BBC0 {
     unsigned a60;
     int Sub_0052AD00(int);
     void Sub_00524D80(unsigned, G136A_0052BBC0*, unsigned);
-    bool F();
+    bool ChooseNextTarget();
 };
 #pragma code_seg(".text$0052BBC0")
-bool G136C_0052BBC0::F()
+bool G136C_0052BBC0::ChooseNextTarget()
 {
     bool r = false;
     if (a9f4) {

@@ -18,10 +18,10 @@ struct G197B_0050AF10_0050AF10 : G197A_0050AF10_0050AF10 {
     char pad_0x4[0x33 - 4]; unsigned char fl; char pad_0x34[0x58 - 0x34]; V3_50AF_0050AF10 dir;
     char pad_0x64[0x110 - 0x64]; G197M_0050AF10_0050AF10 **b; G197M_0050AF10_0050AF10 **e;
     void Pos_005094A0_0050AF10(G197VB_0050AF10_0050AF10 *m);
-    void F(const V3_50AF_0050AF10 *p);
+    void SetOrientation(const V3_50AF_0050AF10 *p);
 };
 #pragma code_seg(".text$0050AF10")
-void G197B_0050AF10_0050AF10::F(const V3_50AF_0050AF10 *p)
+void G197B_0050AF10_0050AF10::SetOrientation(const V3_50AF_0050AF10 *p)
 {
     if ((fl & 1) && (fl & 2))
     {

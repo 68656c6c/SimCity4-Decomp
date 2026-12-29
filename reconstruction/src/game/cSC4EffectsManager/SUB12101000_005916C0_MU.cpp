@@ -18,10 +18,10 @@ struct C_005916C0_005916C0 {
     Sub_005916C0_005916C0 sub;
     char pad_u2[0x1a0 - 0x98 - 1];
     Str_005916C0_005916C0 str;
-    char F(const char *s);
+    char HasVisualEffect(const char *s);
 };
 #pragma code_seg(".text$005916C0")
-char C_005916C0_005916C0::F(const char *s)
+char C_005916C0_005916C0::HasVisualEffect(const char *s)
 {
     if (s != 0 && *s != 0)
     {

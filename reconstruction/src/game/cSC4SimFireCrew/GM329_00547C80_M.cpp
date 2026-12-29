@@ -6,10 +6,10 @@ void __cdecl F5da550(St00547C80_00547C80 *s, void *p);
 struct C00547C80_00547C80 {
     char pad_0xad[0x268]; Ob00547C80_00547C80 *o; unsigned f26c; char f270[0x28]; char f298[4]; char f29c[4]; char f2a0[12]; char f2ac[4]; char f2b0[4];
     bool Base_005446C0(St00547C80_00547C80 *s);
-    bool F(St00547C80_00547C80 *s);
+    bool Read(St00547C80_00547C80 *s);
 };
 #pragma code_seg(".text$00547C80")
-bool C00547C80_00547C80::F(St00547C80_00547C80 *s)
+bool C00547C80_00547C80::Read(St00547C80_00547C80 *s)
 {
     unsigned short ver;
     s->R1c(&ver);

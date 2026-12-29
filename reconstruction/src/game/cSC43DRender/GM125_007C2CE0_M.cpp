@@ -13,10 +13,10 @@ struct G125R_007C2CE0 {
     int st;
     char pad_0xe0[0x11c - 0xe0];
     G125Z_007C2CE0 *z;
-    bool F();
+    bool ReturnRenderSystem();
 };
 #pragma code_seg(".text$007C2CE0")
-bool G125R_007C2CE0::F()
+bool G125R_007C2CE0::ReturnRenderSystem()
 {
     f4c = 0;
     h->Set(5);

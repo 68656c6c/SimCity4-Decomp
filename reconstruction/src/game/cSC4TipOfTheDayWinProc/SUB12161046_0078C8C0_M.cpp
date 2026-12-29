@@ -337,9 +337,9 @@ void __fastcall FUN_0078c2b0(int *param_1);
 undefined4 * __fastcall FUN_0078c340(undefined4 *param_1);
 undefined4 * __fastcall FUN_0078c3a0(undefined4 *param_1, int _edx, byte param_2);
 void __fastcall FUN_0078c3f0(int param_1);
-/* WARNING: Removing unreachable block (ram,0x0078c753) */ undefined4  FUN_0078c590(...);
+/* WARNING: Removing unreachable block (ram,0x0078c753) */ undefined4  DoModelessWin_0078C590(...);
 /* WARNING: Removing unreachable block (ram,0x0078c8ae) */ void __fastcall FUN_0078c770(int *param_1);
-uint  FUN_0078c8c0(...);
+uint  DoModelessWin_0078C8C0(...);
 undefined4 * __fastcall FUN_0078c9e0(undefined4 *param_1, int _edx, byte param_2);
 /* WARNING: Removing unreachable block (ram,0x0078cb2f) */ void __fastcall FUN_0078ca40(int param_1, int _edx, undefined4 *param_2);
 void  FUN_0078cb40(undefined4 param_1);
@@ -348,7 +348,7 @@ char  FUN_0078cce0(...);
 void __fastcall FUN_0078cdb0(int param_1);
 undefined4 * __fastcall FUN_0078d050(undefined4 *param_1);
 undefined4 * __fastcall FUN_0078d080(undefined4 *param_1, int _edx, byte param_2);
-undefined1  FUN_0078d0c0(...);
+undefined1  TestURL_0078D0C0(...);
 uint FUN_00407fa0(...);
 uint FUN_00408420(...);
 uint FUN_00408480(...);
@@ -404,7 +404,7 @@ uint FUN_0077ac60(...);
 uint FUN_0077aca0(...);
 uint FUN_0077ace0(...);
 uint FUN_0077ada0(...);
-uint FUN_0077b960(...);
+uint add_image_button2_0077B960(...);
 uint FUN_0077bc90(...);
 uint FUN_0077bec0(...);
 uint FUN_0077c380(...);
@@ -498,7 +498,7 @@ struct Proc_1350 {
     P_1350 a1c, a20;
 };
 #pragma code_seg(".text$0078C8C0")
-char FUN_0078c8c0(int **out)
+char DoModelessWin_0078C8C0(int **out)
 {
     int *mgr = *(int **)&DAT_00b43cc0;
     char ok = 0;

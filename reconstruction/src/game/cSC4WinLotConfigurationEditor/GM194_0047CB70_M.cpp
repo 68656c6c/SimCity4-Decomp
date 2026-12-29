@@ -30,10 +30,10 @@ struct G194I_0047CB70 {
 struct G194_0047CB70 {
     int pad;
     G194I_0047CB70 *w;
-    bool M(int unused);
+    bool DoShowHelpUI(int unused);
 };
 #pragma code_seg(".text$0047CB70")
-bool G194_0047CB70::M(int unused)
+bool G194_0047CB70::DoShowHelpUI(int unused)
 {
     cRZString_0047CB70 t(LIT("Help System"));
     cRZString_0047CB70 m(LIT("The answer to all your questions is:\nAsk Paul Pedriana"));

@@ -5,10 +5,10 @@ struct G201_P_0055B7E0 {
     virtual void w25(); virtual void w26(); virtual void w27(); virtual void w28(); virtual void w29(); virtual void w30(); virtual void w31(); virtual void w32(); virtual void w33(); virtual void w34(); virtual void w35(); virtual void w36(); virtual void w37(); virtual void w38(); virtual void w39(); virtual void w40(); virtual void w41(); virtual void w42(); virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47(); virtual void w48(); virtual void w49(); virtual void w50(); virtual void w51(); virtual void w52(); virtual void w53(); virtual void w54(); virtual void w55(); virtual void w56(); virtual void w57();  virtual void AE8();
     int pad[2]; int f0c[10]; char b34;
     void Base54dba0();
-    bool F();
+    bool Init();
 };
 #pragma code_seg(".text$0055B7E0")
-bool G201_P_0055B7E0::F()
+bool G201_P_0055B7E0::Init()
 {
     if (b34 == 0) {
         Base54dba0();

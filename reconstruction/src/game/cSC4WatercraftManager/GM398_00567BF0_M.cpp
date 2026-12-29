@@ -11,10 +11,10 @@ struct S_00567BF0 {
 	virtual void V23(unsigned a);
 	char pad_0x4[0xa3c - 4];
 	char flag;
-	bool F();
+	bool HandleTuningParametersChanged();
 };
 #pragma code_seg(".text$00567BF0")
-bool S_00567BF0::F()
+bool S_00567BF0::HandleTuningParametersChanged()
 {
 	unsigned id[3];
 	Rec_00567BF0 *p;

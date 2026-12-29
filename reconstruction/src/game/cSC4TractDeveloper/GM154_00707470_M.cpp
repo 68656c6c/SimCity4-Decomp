@@ -3,10 +3,10 @@ struct G154_Cls_00707470 {
     char pad_0xad[0x118];
     G154_Vec_00707470 v;
     unsigned idx;
-    void F(const G154_Vec_00707470 *o);
+    void SetActiveStyles(const G154_Vec_00707470 *o);
 };
 #pragma code_seg(".text$00707470")
-void G154_Cls_00707470::F(const G154_Vec_00707470 *o)
+void G154_Cls_00707470::SetActiveStyles(const G154_Vec_00707470 *o)
 {
     unsigned keep = idx;
     unsigned n = o->e - o->b;

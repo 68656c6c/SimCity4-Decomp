@@ -27,11 +27,11 @@ struct G223_005F76C0 {
     int h78, h7c;
     char pad_0x80[0xa4 - 0x80];
     G223X_005F76C0 *x_a4, *x_a8, *x_ac;
-    bool F();
+    bool Shutdown();
     void Base_005EE160();
 };
 #pragma code_seg(".text$005F76C0")
-bool G223_005F76C0::F()
+bool G223_005F76C0::Shutdown()
 {
     if (Chk()) {
         char *p = (char*)this - 0xc;

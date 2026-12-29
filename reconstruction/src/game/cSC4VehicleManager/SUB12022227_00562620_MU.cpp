@@ -21,7 +21,7 @@ extern Pause_00562620* DAT_00b21b8c_00562620;
 extern char DAT_00b21b94_00562620;
 extern Clock_00562620* DAT_00b43dbc_00562620;
 extern City_00562620* DAT_00b43cec_00562620;
-void FUN_00512cf0_00562620();
+void ReadTuningParameters_00512CF0_00562620();
 struct Base { bool Do(Msg_00562620*); };
 struct VM_00562620 : Base {
   char pad_0xad0[0x38];
@@ -80,7 +80,7 @@ bool VM_00562620::DoMessage(Msg_00562620* m)
       unsigned a = m->d9();
       m->d14();
       if (a == 0xa998d30b) {
-        FUN_00512cf0_00562620();
+        ReadTuningParameters_00512CF0_00562620();
         if (DAT_00b43cec_00562620 != 0) {
           if (DAT_00b43cec_00562620->ac() != 0) DAT_00b43cec_00562620->ac()->f60();
           if (DAT_00b43cec_00562620->b0() != 0) DAT_00b43cec_00562620->b0()->f60();

@@ -13,11 +13,11 @@ struct G197V_00523FF0_00523FF0 { float x, y, z;
         x = x * inv; y = y * inv; z = z * inv;
     }
 };
-struct G197B_00523FF0_00523FF0 {
-    void F(const G197V_00523FF0_00523FF0 &in, G197V_00523FF0_00523FF0 &out);
+struct cSC4Blimp_00523FF0 {
+    void GetNewDirection(const G197V_00523FF0_00523FF0 &in, G197V_00523FF0_00523FF0 &out);
 };
 #pragma code_seg(".text$00523FF0")
-void G197B_00523FF0_00523FF0::F(const G197V_00523FF0_00523FF0 &in, G197V_00523FF0_00523FF0 &out)
+void cSC4Blimp_00523FF0::GetNewDirection(const G197V_00523FF0_00523FF0 &in, G197V_00523FF0_00523FF0 &out)
 {
     (&out.x)[0] = (float)DAT_00b21af4_00523FF0->Range_00913A46(0.0, (double)DAT_00b43cec_00523FF0->GetW());
     (&out.x)[1] = in.y;

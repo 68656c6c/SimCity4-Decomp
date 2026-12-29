@@ -5,7 +5,7 @@ typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef 
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 float10 __fastcall FUN_00567b10(int arg1);
-int FUN_00567b90(...);
+int Init_00567B90(...);
 undefined4  FUN_00567c90(int *arg1);
 void __fastcall FUN_00567d80(int *arg1, int _edx, int *arg2, int *arg3);
 int FUN_00567ed0(...);
@@ -59,7 +59,7 @@ int FUN_00513e60(...);
 int FUN_005140a0(...);
 int FUN_005447b0(...);
 int FUN_00566e00(...);
-int FUN_00567310(...);
+int LoadDriveParameters_00567310(...);
 int FUN_00567e80(...);
 int FUN_005681b0(...);
 int FUN_0056c090(...);

@@ -8,10 +8,10 @@ struct T2 {
     char pad[0x3dc];
     N2_007EF7A0 *head;
     void Fn_007e8e40_007EF7A0();
-    void F(int a);
+    void ClearCursorText(int a);
 };
 #pragma code_seg(".text$007EF7A0")
-void T2::F(int a)
+void T2::ClearCursorText(int a)
 {
     N2_007EF7A0 *h = head;
     N2_007EF7A0 *n = h->next;

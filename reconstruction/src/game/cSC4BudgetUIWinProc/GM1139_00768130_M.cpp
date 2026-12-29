@@ -67,7 +67,7 @@ extern SE0* DAT_00b43ce0;
 extern SC4* DAT_00b43dc4;
 struct Bud { char pad_0x0[0x10]; W* f_0x10; Tax* f_0x14; char pad_0x18[0x138]; float f_0x150; 
     void DisplayTaxes();
-    void FUN_00764d50(unsigned, unsigned, void*);
+    void PrintPercentageString_00764D50(unsigned, unsigned, void*);
     void FUN_00766d00(); void FUN_00764850(); void FUN_00767990();
 };
 #pragma code_seg(".text$00768130")
@@ -125,7 +125,7 @@ void Bud::DisplayTaxes()
             *cur = (float)pct;
             A->SetVal(pct);
             whole = pct / 10;
-            FUN_00764d50(whole, pct - whole * 10, &s);
+            PrintPercentageString_00764D50(whole, pct - whole * 10, &s);
             if (B != 0) {
                 W* o = B;
                 B = 0;

@@ -6,7 +6,7 @@ typedef int code(...); typedef double float10_006D7690;
 undefined4 * __fastcall FUN_006d7690_006D7690(undefined4 *arg1);
 int * __fastcall FUN_006d7730_006D7690(int arg1, int _edx, int arg2);
 undefined4 * __fastcall FUN_006d7820_006D7690(int arg1, int _edx, uint *arg2);
-undefined4 __fastcall FUN_006d78b0_006D7690(int arg1);
+undefined4 __fastcall Init_006D78B0_006D7690(int arg1);
 void __fastcall FUN_006d88b0_006D7690(int *arg1, int _edx, int arg2);
 uint * __fastcall FUN_006d8940_006D7690(int arg1, int _edx, uint *arg2);
 char __fastcall FUN_006d8a90_006D7690(int arg1);

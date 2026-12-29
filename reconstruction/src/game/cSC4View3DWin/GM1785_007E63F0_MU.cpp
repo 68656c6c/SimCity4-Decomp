@@ -20,10 +20,10 @@ extern G334S_007E63F0 *DAT_00b43ccc_007E63F0;
 struct G334T_007E63F0 {
     char pad_0xad[0x320];
     G334R_007E63F0 *f320;
-    bool Fn_007E63F0(G334AR_007E63F0 *out);
+    bool SetCurrentViewFilterInfo(G334AR_007E63F0 *out);
 };
 #pragma code_seg(".text$007E63F0")
-bool G334T_007E63F0::Fn_007E63F0(G334AR_007E63F0 *out)
+bool G334T_007E63F0::SetCurrentViewFilterInfo(G334AR_007E63F0 *out)
 {
     G334AR_007E63F0 saved(f320);
     G334S_007E63F0 *s = DAT_00b43ccc_007E63F0;

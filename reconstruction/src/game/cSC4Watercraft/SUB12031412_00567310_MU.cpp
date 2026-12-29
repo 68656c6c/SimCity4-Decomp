@@ -11,12 +11,12 @@ struct W_7310_00567310 {
     V64 V1 V1 V1 virtual Occ_7310_00567310* GetOcc_00567310();
     char pad_0x4[0x344 - 4];
     float d[40];
-    void F();
+    void LoadDriveParameters();
 };
 
 __forceinline float Def7310_00567310(float v, float d) { return v != 0.0f ? v : d; }
 #pragma code_seg(".text$00567310")
-void W_7310_00567310::F()
+void W_7310_00567310::LoadDriveParameters()
 {
     Occ_7310_00567310* o = GetOcc_00567310();
     float* p;

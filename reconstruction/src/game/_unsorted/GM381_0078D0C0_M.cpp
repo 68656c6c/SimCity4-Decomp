@@ -8,7 +8,7 @@ extern char DAT_00ab55b4[];
 extern char DAT_00ab55b7[];
 void __cdecl FUN_0090cf63(void *p);
 #pragma code_seg(".text$0078D0C0")
-bool __stdcall F_0078d0c0(X_0078D0C0 *x)
+bool __stdcall TestURL_0078D0C0(X_0078D0C0 *x)
 {
     Str_0078D0C0 s;
     s.v.a = 0; s.v.b = 0; s.v.c = 0;

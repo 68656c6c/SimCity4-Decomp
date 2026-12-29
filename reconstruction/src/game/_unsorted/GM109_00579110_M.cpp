@@ -23,10 +23,10 @@ struct G109Y_00579110 {
     virtual void s9();
     virtual void s10();
     virtual G109X_00579110 *Get();
-    bool F(int a,int b,int c);
+    bool ExtinguishCell(int a,int b,int c);
 };
 #pragma code_seg(".text$00579110")
-bool G109Y_00579110::F(int a,int b,int c)
+bool G109Y_00579110::ExtinguishCell(int a,int b,int c)
 {
     bool r = false;
     G109X_00579110 *p = Get();

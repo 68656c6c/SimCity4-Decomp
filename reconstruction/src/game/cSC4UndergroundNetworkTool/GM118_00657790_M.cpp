@@ -4,10 +4,10 @@ struct G118C_00657790 {
     char pad_0xad[0x44]; G118P_00657790 *p44;
     char pad_0x48[0x124 - 0x48]; G118M_00657790 m;
     char pad_0x125[0x36c - 0x125]; float f36c;
-    float F(unsigned k);
+    float GetNetworkVertexHt(unsigned k);
 };
 #pragma code_seg(".text$00657790")
-float G118C_00657790::F(unsigned k)
+float G118C_00657790::GetNetworkVertexHt(unsigned k)
 {
     float v;
     if (m.Find65eb00(k, &v)) return v;

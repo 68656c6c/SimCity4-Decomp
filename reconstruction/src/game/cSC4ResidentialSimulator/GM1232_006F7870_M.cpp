@@ -7,10 +7,10 @@ struct WS397b { D4(a) D4(b) D4(c) virtual unsigned w(); virtual unsigned h(); D4
 struct T397b {
     D4(a) D4(b) D4(c) D4(d) virtual int cnt();
     char pad_0xad0[0x44]; US397b *a1; US397b *a2; US397b *a3; char pad_0xad1[0x34]; WS397b *w; FS397b *b2; FS397b *b3;
-    float F();
+    float GetGlobalHQ();
 };
 #pragma code_seg(".text$006F7870")
-float T397b::F()
+float T397b::GetGlobalHQ()
 {
     if (cnt() == 0)
     {

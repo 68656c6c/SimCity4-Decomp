@@ -62,7 +62,7 @@ int FUN_0078c9e0(...);
 int FUN_0078cb40(...);
 void __fastcall FUN_0078cbf0(int arg1, int _edx, char arg2);
 int FUN_0078cce0(...);
-undefined4 __fastcall FUN_0078cf30(int arg1, int _edx, int arg2, int *arg3);
+undefined4 __fastcall DoWinProcMessage_0078CF30(int arg1, int _edx, int arg2, int *arg3);
 int FUN_004089b0(...);
 int FUN_00408a70(...);
 int FUN_00420fd0(...);
@@ -77,7 +77,7 @@ int FUN_00602b70(...);
 int FUN_00602be0(...);
 int FUN_00603580(...);
 int FUN_00777bb0(...);
-int FUN_00777bd0(...);
+int DoWinProcMessage_00777BD0(...);
 int FUN_00778390(...);
 int FUN_00779e50(...);
 int FUN_0077bc90(...);
@@ -148,7 +148,7 @@ void __fastcall FUN_0077c480(int *arg1);
 void __fastcall FUN_0077c5e0(int arg1);
 undefined4 __fastcall FUN_0078c510(int *arg1, int _edx, int *arg2, int *arg3);
 void __fastcall FUN_0078cbf0(int arg1, int _edx, char arg2);
-undefined4 __fastcall FUN_0078cf30(int arg1, int _edx, int arg2, int *arg3);
+undefined4 __fastcall DoWinProcMessage_0078CF30(int arg1, int _edx, int arg2, int *arg3);
 
 #pragma code_seg(".text$0077E420")
 undefined4 __fastcall FUN_0077e420(undefined4 arg1, int _edx, byte arg2)

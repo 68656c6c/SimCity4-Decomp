@@ -10,11 +10,11 @@ struct cOwner_006BD740
 {
     uint8_t pad0[0x28];
     cIThing_006BD740 *thing;
-    void Foo();
+    void GetLandValue();
 };
 
 #pragma code_seg(".text$006BD740")
-void cOwner_006BD740::Foo()
+void cOwner_006BD740::GetLandValue()
 {
     return thing->Call();
 }

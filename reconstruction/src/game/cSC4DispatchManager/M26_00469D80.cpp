@@ -5,8 +5,8 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 int FUN_00466920(...);
 int __fastcall FUN_00466950(int *arg1);
-int FUN_00466a20(...);
-/* WARNING: Type propagation algorithm not settling */ void  FUN_00466cd0();
+int DoDemolishOccupantEffect_00466A20(...);
+/* WARNING: Type propagation algorithm not settling */ void  ReadProperties_00466CD0();
 void __fastcall FUN_00466e10(undefined4 *arg1);
 int FUN_00466e40(...);
 void __fastcall FUN_00466ec0(int arg1);
@@ -27,7 +27,7 @@ int *  FUN_00469830(int *arg1, undefined4 *arg2);
 int * __fastcall FUN_004698b0(int arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_00469be0(int arg1, int _edx, undefined4 *arg2, int arg3);
 int FUN_00469c80(...);
-int __fastcall FUN_00469d80(int arg1, int _edx, int arg2);
+int __fastcall GetDispatchCount_00469D80(int arg1, int _edx, int arg2);
 void __fastcall FUN_00469da0(int arg1, int _edx, int arg2, int arg3, int *arg4);
 int __fastcall FUN_00469de0(int arg1, int _edx, int arg2);
 void __fastcall FUN_00469e10(int arg1);
@@ -42,7 +42,7 @@ int FUN_0046a7b0(...);
 int FUN_0046a7d0(...);
 undefined4 __fastcall FUN_0046ace0(int *arg1, int _edx, int *arg2);
 int FUN_0046ae00(...);
-undefined1 __fastcall FUN_0046ae70(int *arg1, int _edx, int *arg2);
+undefined1 __fastcall RevokeDispatchByPylon_0046AE70(int *arg1, int _edx, int *arg2);
 int FUN_0040d5e0(...);
 int FUN_00413dd0(...);
 int FUN_00430a90(...);
@@ -89,7 +89,7 @@ extern undefined PTR_PTR_00a80784;
 extern undefined PTR_PTR_00a81174;
 
 int __fastcall FUN_00466950(int *arg1);
-/* WARNING: Type propagation algorithm not settling */ void  FUN_00466cd0();
+/* WARNING: Type propagation algorithm not settling */ void  ReadProperties_00466CD0();
 void __fastcall FUN_00466e10(undefined4 *arg1);
 void __fastcall FUN_00466ec0(int arg1);
 void  FUN_004676a0(int arg1);
@@ -111,10 +111,10 @@ void __fastcall FUN_0046a020(int arg1);
 bool __fastcall FUN_0046a250(int arg1, int _edx, int *arg2);
 void __fastcall FUN_0046a5d0(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_0046ace0(int *arg1, int _edx, int *arg2);
-undefined1 __fastcall FUN_0046ae70(int *arg1, int _edx, int *arg2);
+undefined1 __fastcall RevokeDispatchByPylon_0046AE70(int *arg1, int _edx, int *arg2);
 
 #pragma code_seg(".text$00469D80")
-int __fastcall FUN_00469d80(int arg1, int _edx, int arg2)
+int __fastcall GetDispatchCount_00469D80(int arg1, int _edx, int arg2)
 {
   undefined4 *pu1;
   int i2;

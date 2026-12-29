@@ -60,10 +60,10 @@ struct G206A_004A7680 {
  virtual double s58(int);
  virtual void p59();
  virtual double s60(int);
- double F(int x);
+ double GetCommodityBalance(int x);
 };
 #pragma code_seg(".text$004A7680")
-double G206A_004A7680::F(int x)
+double G206A_004A7680::GetCommodityBalance(int x)
 {
     return (s58(x) + s56(x)) - (s54(x) + s60(x));
 }

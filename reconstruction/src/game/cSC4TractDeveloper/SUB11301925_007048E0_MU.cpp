@@ -8,10 +8,10 @@ struct G135C_007048E0_007048E0 {
 	std::vector<int> v;
 	unsigned cur;
 	int sub;
-	bool F(G135M_007048E0_007048E0 *m);
+	bool DoMessage(G135M_007048E0_007048E0 *m);
 };
 #pragma code_seg(".text$007048E0")
-bool G135C_007048E0_007048E0::F(G135M_007048E0_007048E0 *m)
+bool G135C_007048E0_007048E0::DoMessage(G135M_007048E0_007048E0 *m)
 {
     bool r;
     switch (m->vfn_0x10())

@@ -119,7 +119,7 @@ void  FUN_007024a0_00703120(int *arg1);
 undefined1  FUN_007024c0_00703120(undefined4 *arg1, undefined4 arg2);
 void __fastcall FUN_00702540_00703120(int *arg1);
 void __fastcall FUN_00702580_00703120(int *arg1);
-void __fastcall FUN_007025b0_00703120(int arg1);
+void __fastcall ReadSimulatorTunableValues_007025B0_00703120(int arg1);
 undefined4 __fastcall FUN_007026d0_00703120(int arg1, int _edx, int arg2);
 float10_00703120 __fastcall FUN_007026f0_00703120(int *arg1);
 int  FUN_00702760_00703120(int arg1, int arg2, int arg3);

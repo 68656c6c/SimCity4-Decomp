@@ -105,10 +105,10 @@ struct Region_4A5400_004A5400 {
     virtual void Refresh_004A5400(Holder_4A5400_004A5400 **h);             // 0x3c
     virtual void v16_004A5400();
     virtual void GetCities_004A5400(CityList_4A5400_004A5400 *list);       // 0x44
-    bool Fn(uint32_t_4A5400_004A5400 id);
+    bool ResetTutorialCity(uint32_t_4A5400_004A5400 id);
 };
 #pragma code_seg(".text$004A5400")
-bool Region_4A5400_004A5400::Fn(uint32_t_4A5400_004A5400 id)
+bool Region_4A5400_004A5400::ResetTutorialCity(uint32_t_4A5400_004A5400 id)
 {
     if (id == (uint32_t_4A5400_004A5400)-1)
         return false;

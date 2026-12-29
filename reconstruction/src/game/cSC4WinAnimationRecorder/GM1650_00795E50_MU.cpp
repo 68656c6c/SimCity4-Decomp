@@ -179,10 +179,10 @@ char FUN_0091a1a6_00795E50(Str_00795E50*);
 struct cSC4WinAnimationRecorder_00795E50 {
   char pad_u1[0x13c]; Fmt_00795E50* fmt; char pad_0x140[0x164-0x140]; SVec_00795E50 files; char pad_0x165[0x17c-0x165]; int m17c; char pad_0x180[0x1a0-0x180]; W_prmw_00795E50<int> format;
   char pad_0x1a4[0x1c0-0x1a4]; int m1c0; int count; char pad_0x1c8[0x1e4-0x1c8]; Bmp_00795E50** bmps; char pad_0x1e8[0x210-0x1e8]; int base;
-  unsigned char FUN_00795e50();
+  unsigned char WriteOutputBitmaps();
 };
 #pragma code_seg(".text$00795E50")
-unsigned char cSC4WinAnimationRecorder_00795E50::FUN_00795e50()
+unsigned char cSC4WinAnimationRecorder_00795E50::WriteOutputBitmaps()
 {
     int *ps_x;
     char tag;

@@ -332,7 +332,7 @@ uint FUN_0065eb00(...);
 uint FUN_006602c0(...);
 uint FUN_00660810(...);
 uint FUN_007257c0(...);
-uint FUN_0078dff0(...);
+uint GenericConfirmationDialog_0078DFF0(...);
 uint FUN_007c61a0(...);
 uint FUN_007ced60(...);
 uint FUN_00829bc0(...);

@@ -3,10 +3,10 @@ struct G336C_00474D70 {
 	virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
 	virtual void *Get(int x);
 	bool F(void *p);
-	bool M(int x);
+	bool RemoveChildEntry(int x);
 };
 #pragma code_seg(".text$00474D70")
-bool G336C_00474D70::M(int x)
+bool G336C_00474D70::RemoveChildEntry(int x)
 {
 	void *p = Get(x);
 	if (p)

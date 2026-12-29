@@ -6,10 +6,10 @@ struct G167W_420870_00420870 {
     char pad_0x4[0x28-4];
     G167H_420870_00420870 *m28; G167R_420870_00420870 m2c;
     bool P1(G167M_420870_00420870 *m); bool P2(G167M_420870_00420870 *m);
-    bool F(G167M_420870_00420870 *m, unsigned *msg);
+    bool DoWinProcMessage(G167M_420870_00420870 *m, unsigned *msg);
 };
 #pragma code_seg(".text$00420870")
-bool G167W_420870_00420870::F(G167M_420870_00420870 *m, unsigned *msg)
+bool G167W_420870_00420870::DoWinProcMessage(G167M_420870_00420870 *m, unsigned *msg)
 {
     switch (*msg) {
     case 0xa2bf8ace:

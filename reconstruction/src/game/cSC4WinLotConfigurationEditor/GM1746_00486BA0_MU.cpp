@@ -17,10 +17,10 @@ Wd_00486BA0* FUN_005f9390_00486BA0(unsigned*, unsigned, unsigned);
 struct LotCfg_00486BA0 {
   void* vt; Host* m_4; char pad_u2[0x188]; LotInfo_00486BA0* m_190;
   void FUN_00486080_00486BA0(int, int, int);
-  char FUN_00486ba0();
+  char DoSetLotSizeUI();
 };
 #pragma code_seg(".text$00486BA0")
-char LotCfg_00486BA0::FUN_00486ba0()
+char LotCfg_00486BA0::DoSetLotSizeUI()
 {
   unsigned key[3];
   Ctl_00486BA0* ctl;

@@ -69,9 +69,9 @@ char FUN_005fd390_0069E1A0(void *, unsigned, char *);
 char FUN_005fd480_0069E1A0(void *, unsigned, int *);
 #define SIM ((Sim745_0069E1A0 *)((char *)this - 4))
 #define SET ((Set745_0069E1A0 *)((char *)this + 0x14))
-struct If745_0069E1A0 { char F(Msg745_0069E1A0 *msg); };
+struct If745_0069E1A0 { char DoMessage(Msg745_0069E1A0 *msg); };
 #pragma code_seg(".text$0069E1A0")
-char If745_0069E1A0::F(Msg745_0069E1A0 *msg)
+char If745_0069E1A0::DoMessage(Msg745_0069E1A0 *msg)
 {
     unsigned id = msg->f4();
     switch (id)

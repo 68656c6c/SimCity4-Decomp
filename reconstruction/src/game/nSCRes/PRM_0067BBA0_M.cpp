@@ -6,7 +6,7 @@ extern char DAT_00b024f4[];
 void __declspec(noreturn) __stdcall G85T_009EF84F(void *, void *);
 float __cdecl G85P_0067BB20(char *s, G85S_0067BBA0 **end);
 #pragma code_seg(".text$0067BBA0")
-float __cdecl G85_0067BBA0(G85S_0067BBA0 *o)
+float __cdecl ParseFloat_0067BBA0(G85S_0067BBA0 *o)
 {
     G85S_0067BBA0 * c_38 = *(G85S_0067BBA0 * volatile*)&o;
     G85S_0067BBA0 *s = c_38;

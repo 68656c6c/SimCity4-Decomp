@@ -256,7 +256,7 @@ undefined4 __fastcall FUN_004c4d10(int *arg1, int _edx, undefined4 arg2, undefin
 undefined4 __fastcall FUN_004c4dc0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 *arg4);
 void  FUN_004c4e70(...);
 void  FUN_004c4ee0(...);
-void  FUN_004c4f40(int *arg1);
+void  PlayOccupantQuerySound_004C4F40(int *arg1);
 void  FUN_004c5040(int *arg1);
 undefined4  FUN_004c5180(undefined4 arg1, undefined4 arg2, char arg3, undefined4 arg4);
 undefined4  FUN_004c51c0(undefined4 arg1, undefined4 arg2, char arg3, undefined4 arg4);
@@ -285,7 +285,7 @@ uint FUN_005e5620(...);
 uint FUN_005ea080(...);
 uint FUN_005f4250(...);
 uint FUN_005f9480(...);
-uint FUN_005fb1d0(...);
+uint Init_005FB1D0(...);
 uint FUN_005fb320(...);
 uint FUN_005fd480(...);
 uint FUN_006ce7a0(...);
@@ -350,7 +350,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$004C4F40")
-void  FUN_004c4f40(int *arg1)
+void  PlayOccupantQuerySound_004C4F40(int *arg1)
 {
     uint stack0xfffffff8;
     int *pi1;

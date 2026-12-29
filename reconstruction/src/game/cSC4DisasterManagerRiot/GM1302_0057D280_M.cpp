@@ -25,7 +25,7 @@ int FUN_0057c0e0(...);
 int FUN_0057c120(...);
 undefined4 __fastcall FUN_0057c160(int arg1);
 void __fastcall FUN_0057c1a0(int arg1, int _edx, int arg2, int arg3);
-int FUN_0057c220(...);
+int ReadTuningParameters_0057C220(...);
 int FUN_0057c2e0(...);
 undefined4 __fastcall FUN_0057c320(int arg1);
 void __fastcall FUN_0057c5b0(int arg1, int _edx, int arg2);
@@ -43,7 +43,7 @@ int FUN_0057d000(...);
 int FUN_0057d040(...);
 undefined4 __fastcall FUN_0057d180(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_0057d200(...);
-void  FUN_0057d280();
+void  ReadTuningParameters_0057D280();
 int FUN_00411870(...);
 int FUN_00413dd0(...);
 int FUN_00413fe0(...);
@@ -58,7 +58,7 @@ int FUN_00577a70(...);
 int FUN_00578160(...);
 int FUN_005781e0(...);
 int FUN_005796e0(...);
-int FUN_0057a0d0(...);
+int UpdatePhase_0057A0D0(...);
 int FUN_0057a200(...);
 int FUN_0057b640(...);
 int FUN_0057b800(...);
@@ -135,7 +135,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #pragma code_seg(".text$0057D280")
 struct I57D2 { virtual void a0(); virtual void a1(); virtual void Release(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual int Get7(); };
 struct R57D2 { virtual void a0(); virtual void a1(); virtual void a2(); virtual bool Get(int *key, unsigned id, I57D2 **out, int a, int b); };
-void  FUN_0057d280()
+void  ReadTuningParameters_0057D280()
 {
     I57D2 *pi3;
     int loc_c [3];

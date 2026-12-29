@@ -15,12 +15,12 @@ struct G186Wd_00777BD0_00777BD0 {
 struct G186Base_00777BD0_00777BD0 {
   virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void A(); virtual void B(); virtual void C(unsigned);
 };
-struct G186H_00777BD0_00777BD0 : G186Base_00777BD0_00777BD0 {
+struct cSC4DialogWinProcBase_00777BD0 : G186Base_00777BD0_00777BD0 {
     int f4, f8; G186Wd_00777BD0_00777BD0* f0c; int f10, f14; int f18;
-    bool Do(G186Wd_00777BD0_00777BD0* w, G186Msg_00777BD0_00777BD0* m);
+    bool DoWinProcMessage(G186Wd_00777BD0_00777BD0* w, G186Msg_00777BD0_00777BD0* m);
 };
 #pragma code_seg(".text$00777BD0")
-bool G186H_00777BD0_00777BD0::Do(G186Wd_00777BD0_00777BD0* w, G186Msg_00777BD0_00777BD0* m)
+bool cSC4DialogWinProcBase_00777BD0::DoWinProcMessage(G186Wd_00777BD0_00777BD0* w, G186Msg_00777BD0_00777BD0* m)
 {
     switch (m->type)
     {

@@ -192,7 +192,7 @@ extern Cfg_004E1060* g_b43cd8_004E1060;
 extern const char* g_b097f0_004E1060;
 Com_004E1060* FUN_0090ddf1_004E1060();
 IniSvc_004E1060* FUN_008793ec_004E1060();
-void FUN_0078c590_004E1060();
+void DoModelessWin_0078C590_004E1060();
 struct App_004E1060 {
     V4 V4 V1 V1 virtual Win* s10_004E1060(); V16 V16 V4 V4 V4 virtual void s55_004E1060(int, int, int, int);
     V4 V4 virtual void s64_004E1060(int); V1 V1 V1 virtual void s68_004E1060(int, int); V4 V1 virtual void s74_004E1060(Str_004E1060*);
@@ -268,7 +268,7 @@ intro:
     }
     if (g_b43cd8_004E1060->f)
     {
-        FUN_0078c590_004E1060();
+        DoModelessWin_0078C590_004E1060();
     }
     s.dtor();
     if (ptr)

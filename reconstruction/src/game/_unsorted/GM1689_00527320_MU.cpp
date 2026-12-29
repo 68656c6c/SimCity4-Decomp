@@ -414,7 +414,7 @@ void __fastcall FUN_005263d0_00527320(int arg1);
 void __fastcall FUN_00526510_00527320(int arg1, int _edx, undefined *arg2);
 undefined4 * __fastcall FUN_00526610_00527320(undefined4 *arg1);
 char __fastcall FUN_00526650_00527320(int arg1, int _edx, int *arg2);
-void  FUN_005266e0_00527320(...);
+void  ResetTutorials_005266E0_00527320(...);
 void __fastcall FUN_00526720_00527320(int arg1, int _edx, int arg2);
 float10_00527320 __fastcall FUN_00526a20_00527320(int arg1, int _edx, char arg2);
 bool __fastcall FUN_00527040_00527320(int arg1, int _edx, int *arg2);

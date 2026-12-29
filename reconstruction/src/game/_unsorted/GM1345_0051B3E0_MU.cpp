@@ -272,7 +272,7 @@ void __fastcall FUN_0051c030_0051B3E0(int arg1, int _edx, int *arg2, undefined4 
 undefined4 __fastcall FUN_0051c140_0051B3E0(int arg1);
 void __fastcall FUN_0051c2d0_0051B3E0(int *arg1);
 char __fastcall FUN_0051c3d0_0051B3E0(int arg1, int _edx, int *arg2);
-undefined4  FUN_0051c7d0_0051B3E0(int *arg1, undefined4 arg2, undefined4 arg3, int *arg4);
+undefined4  sGetSourceBuildingCount_0051C7D0_0051B3E0(int *arg1, undefined4 arg2, undefined4 arg3, int *arg4);
 undefined4 __fastcall FUN_0051cb40_0051B3E0(int arg1, int _edx, undefined4 arg2, int arg3);
 uint FUN_00408480_0051B3E0(...);
 uint FUN_00408a70_0051B3E0(...);
@@ -298,7 +298,7 @@ uint FUN_005184e0_0051B3E0(...);
 uint FUN_00518550_0051B3E0(...);
 uint FUN_005185c0_0051B3E0(...);
 uint FUN_00518620_0051B3E0(...);
-uint FUN_00518660_0051B3E0(...);
+uint HandlePostCityInit_00518660_0051B3E0(...);
 uint FUN_00518950_0051B3E0(...);
 uint FUN_00518b20_0051B3E0(...);
 uint FUN_0051a6f0_0051B3E0(...);

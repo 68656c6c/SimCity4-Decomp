@@ -142,7 +142,7 @@ public:
 	bool F906754(cHtmlItem *item);
 	bool F906F1D(cHtmlItem *item);
 	bool F906D22(cHtmlItem *item);
-	bool F906F3C(cHtmlItem *item);
+	bool ParseTABLE(cHtmlItem *item);
 	bool F8FFAC2();   // M8FFAC2
 	bool F8FFF91();
 	cHtmlItem *Lookup(int key);
@@ -367,7 +367,7 @@ bool cHtmlParserView::AddChild2(cHtmlItem *item)
 	case 0x71: return Token(0x72);
 	case 0x73: return F906C6B(item);
 	case 0x75: return F906D9B(item);
-	case 0x78: return F906F3C(item);
+	case 0x78: return ParseTABLE(item);
 	case 0x7a: return Token(0x7b);
 	case 0x7c: return Token(0x7d);
 	case 0x7e: return F906D22(item);
@@ -467,7 +467,7 @@ bool cHtmlParserView::FontLike(cHtmlItem *item)
 }
 
 #pragma code_seg(".text$00906F3C")
-bool cHtmlParserView::F906F3C(cHtmlItem *sinkItem)
+bool cHtmlParserView::ParseTABLE(cHtmlItem *sinkItem)
 {
 	bool r = true;
 	cHtmlItemTd *item = new cHtmlItemTd;

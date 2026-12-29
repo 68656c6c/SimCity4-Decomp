@@ -6,10 +6,10 @@ struct G198_005D1890 {
 	char m4;
 	char pad_0xad[3];
 	G198M_005D1890 *m8;
-	bool F(G198V_005D1890 *v);
+	bool ReadVariant(G198V_005D1890 *v);
 };
 #pragma code_seg(".text$005D1890")
-bool G198_005D1890::F(G198V_005D1890 *v)
+bool G198_005D1890::ReadVariant(G198V_005D1890 *v)
 {
     unsigned z = 0;
     unsigned t = z;

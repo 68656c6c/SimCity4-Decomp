@@ -118,10 +118,10 @@ struct G162X_00771440 {
     char pad_0xad[0x10]; G162Root_00771440 *root; char padx[4]; G162Rel_00771440 *f18; G162Ctl_00771440 *arr[1]; char pad_0x20[0x48 - 0x20]; int sel; char pad_0xad2[4]; int f50; int f54;
     void GetMsgs_0076f260(G162Ref_00771440 r);
     void Upd_00770740();
-    void F();
+    void SetMySimSmallWindow();
 };
 #pragma code_seg(".text$00771440")
-void G162X_00771440::F()
+void G162X_00771440::SetMySimSmallWindow()
 {
     G162W_00771440 *w1 = root->M3()->M11();
     G162W_00771440 *w = root->M3()->M11();

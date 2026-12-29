@@ -7,7 +7,7 @@ undefined8 __fastcall FUN_0068fd10(int arg1);
 undefined8  FUN_0068fd40();
 float10 __fastcall FUN_0068fd50(int arg1, int _edx, int arg2);
 void __fastcall FUN_0068fd70(int arg1, int _edx, int arg2, undefined4 arg3);
-int FUN_0068fda0(...);
+int GetCurrentBorrowingLimit_0068FDA0(...);
 void __fastcall FUN_0068fe80(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0068fef0(int arg1);
 int FUN_0068ff50(...);
@@ -63,17 +63,17 @@ undefined4  FUN_00694240();
 undefined4 __fastcall FUN_00694250(int arg1);
 void __fastcall FUN_00694280(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_006942a0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall FUN_006942c0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall SetTotalMonthlyIncome_006942C0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_006942e0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_00694340(...);
 int FUN_00694440(...);
 int FUN_00694650(...);
 int FUN_00694950(...);
 int FUN_00694970(...);
-int FUN_00694990(...);
+int GetAllGroups_00694990(...);
 int FUN_00694a50(...);
 int FUN_006950b0(...);
-int FUN_00695160(...);
+int SetGroupName_00695160(...);
 undefined4  FUN_00695260(byte arg1);
 undefined4  FUN_00695280();
 undefined4 __fastcall FUN_00695290(int *arg1, int _edx, uint arg2, int *arg3);
@@ -111,7 +111,7 @@ int FUN_005ffd80(...);
 int FUN_00603580(...);
 int FUN_006809e0(...);
 int FUN_0068fe10(...);
-int FUN_00690e80(...);
+int DoBudgetGroupChanged_00690E80(...);
 int FUN_00692510(...);
 int FUN_006e9150(...);
 int FUN_007c61a0(...);
@@ -211,7 +211,7 @@ void __fastcall FUN_006942a0(int arg1, int _edx, undefined4 arg2, undefined4 arg
 }
 
 #pragma code_seg(".text$006942C0")
-void __fastcall FUN_006942c0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void __fastcall SetTotalMonthlyIncome_006942C0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
 {
   *(undefined4 *)(arg1 + 0x830) = arg2;
   *(undefined4 *)(arg1 + 0x834) = arg3;

@@ -86,10 +86,10 @@ struct G167N_579600_00579600 { G167N_579600_00579600 *next; int pad; G167Ch_5796
 #include <list>
 struct G167X_579600_00579600 {
     char pad[0xd0]; std::list<G167Ch_579600_00579600*> l;
-    char F(G167Msg_579600_00579600 *m);
+    char DoMessage(G167Msg_579600_00579600 *m);
 };
 #pragma code_seg(".text$00579600")
-char G167X_579600_00579600::F(G167Msg_579600_00579600 *m)
+char G167X_579600_00579600::DoMessage(G167Msg_579600_00579600 *m)
 {
     switch (m->Id())
     {

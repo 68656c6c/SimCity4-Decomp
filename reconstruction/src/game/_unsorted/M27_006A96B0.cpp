@@ -38,7 +38,7 @@ int FUN_006a52d0(...);
 void  FUN_006a5920(int *arg1, char arg2, float arg3);
 int FUN_006a5a00(...);
 void __fastcall FUN_006a5f80(int arg1, int _edx, int *arg2);
-int FUN_006a6c90(...);
+int UpdateOccupantEffects_006A6C90(...);
 int FUN_006a6cd0(...);
 int FUN_006a6da0(...);
 int FUN_006a6e40(...);
@@ -66,7 +66,7 @@ undefined4  FUN_006a96b0();
 int FUN_006a96c0(...);
 int __fastcall FUN_006a9730(int *arg1);
 int __fastcall FUN_006a9750(int arg1);
-void __fastcall FUN_006a9770(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall SetTotalSpending_006A9770(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int * __fastcall FUN_006a9790(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4  FUN_006a97c0();
 int FUN_006a97d0(...);
@@ -186,7 +186,7 @@ int __fastcall FUN_006a9750(int arg1)
 }
 
 #pragma code_seg(".text$006A9770")
-void __fastcall FUN_006a9770(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void __fastcall SetTotalSpending_006A9770(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
 {
   *(undefined4 *)(arg1 + 0x40) = arg2;
   *(undefined4 *)(arg1 + 0x44) = arg3;

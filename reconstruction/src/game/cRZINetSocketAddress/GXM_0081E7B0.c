@@ -292,7 +292,7 @@ uint FUN_00662840();
 uint FUN_006809e0();
 uint FUN_0081dbc0();
 uint FUN_0081de20();
-uint FUN_0081e0e0();
+uint WorkerThreadFunction_0081E0E0();
 uint FUN_0081e400();
 uint FUN_0081e6c0();
 uint FUN_0081e7d0();

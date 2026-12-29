@@ -382,7 +382,7 @@ undefined4 __fastcall FUN_00509c40_0050E8B0(int *param_1, int _edx, undefined4 p
 void __fastcall FUN_0050a7b0_0050E8B0(int *param_1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_0050a930_0050E8B0(int *param_1, int _edx, int *param_2);
 int * __fastcall FUN_0050aaf0_0050E8B0(int param_1, int _edx, int *param_2);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_0050af10_0050E8B0(int *param_1, int _edx, int *param_2);
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall SetOrientation_0050AF10_0050E8B0(int *param_1, int _edx, int *param_2);
 undefined4 __fastcall FUN_0050b290_0050E8B0(int *param_1, int _edx, int *param_2);
 uint __fastcall FUN_0050b400_0050E8B0(int *param_1, int _edx, int param_2);
 void __fastcall FUN_0050b540_0050E8B0(int param_1);
@@ -400,7 +400,7 @@ int *  FUN_0050cca0_0050E8B0(undefined4 param_1);
 void __fastcall FUN_0050d490_0050E8B0(int param_1, int _edx, int *param_2);
 void __fastcall FUN_0050d580_0050E8B0(int *param_1);
 void __fastcall FUN_0050d6a0_0050E8B0(int *param_1);
-/* WARNING: Type propagation algorithm not settling */ undefined4  FUN_0050d910_0050E8B0(int param_1, undefined4 param_2, undefined4 param_3, int *param_4);
+/* WARNING: Type propagation algorithm not settling */ undefined4  sPlayAnim_0050D910_0050E8B0(int param_1, undefined4 param_2, undefined4 param_3, int *param_4);
 void __fastcall FUN_0050da30(int param_1, int _edx, undefined4 *param_2);
 /* WARNING: Removing unreachable block (ram,0x0050da8c) */ void __fastcall FUN_0050da70_0050E8B0(int param_1, int _edx, int param_2);
 int * __fastcall FUN_0050db90_0050E8B0(int *param_1, int _edx, int *param_2);
@@ -438,7 +438,7 @@ uint FUN_005094a0_0050E8B0(...);
 uint FUN_00509a20_0050E8B0(...);
 uint FUN_00509a50_0050E8B0(...);
 uint FUN_00509ab0_0050E8B0(...);
-uint FUN_00509b10_0050E8B0(...);
+uint sAttachAnim_00509B10_0050E8B0(...);
 uint FUN_00509bd0_0050E8B0(...);
 uint FUN_0050a2d0_0050E8B0(...);
 uint FUN_0050bbe0_0050E8B0(...);
@@ -550,13 +550,13 @@ struct AuB972h_0050E8B0 {
     VZ4 VZ4 VZ4 VZ1 VZ1 VZ1 virtual void S99_0050E8B0(unsigned, Lay972h_0050E8B0 **);
     VZ4 VZ1 VZ1 virtual void S106_0050E8B0();
 };
-struct Au972h_0050E8B0 : AuB972h_0050E8B0, PH972h_0050E8B0 {
+struct cSC4Automaton_0050E8B0 : AuB972h_0050E8B0, PH972h_0050E8B0 {
     char p8[0x74]; float m7c; char p80[0x40]; VK972h_0050E8B0 mc0; char pcc[0x44]; VU972h_0050E8B0 m110; char m11c[8]; int m124;
     void FUN_005094a0_0050E8B0(Inst972h_0050E8B0 *);
     char LoadModels();
 };
 #pragma code_seg(".text$0050E8B0")
-char Au972h_0050E8B0::LoadModels()
+char cSC4Automaton_0050E8B0::LoadModels()
 {
     int za;
     char ok = 0;

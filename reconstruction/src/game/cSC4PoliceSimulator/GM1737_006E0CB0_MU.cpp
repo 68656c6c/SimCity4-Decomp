@@ -6,9 +6,9 @@ struct R6E0_006E0CB0 { int a, b, c, d, e, f; };
 
 bool __cdecl GPV_6E0720_006E0CB0(unsigned, unsigned, void *);
 bool __cdecl GPV2_6E0720_006E0CB0(unsigned, unsigned, void *);
-struct PS_6E0720_006E0CB0 { void Adjust(R6E0_006E0CB0 *, int); bool F(Obj6E0_006E0CB0 *o, R6E0_006E0CB0 *r); };
+struct PS_6E0720_006E0CB0 { void Adjust(R6E0_006E0CB0 *, int); bool ProtectionGetDispatchEffect(Obj6E0_006E0CB0 *o, R6E0_006E0CB0 *r); };
 #pragma code_seg(".text$006E0CB0")
-bool PS_6E0720_006E0CB0::F(Obj6E0_006E0CB0 *o, R6E0_006E0CB0 *r)
+bool PS_6E0720_006E0CB0::ProtectionGetDispatchEffect(Obj6E0_006E0CB0 *o, R6E0_006E0CB0 *r)
 {
     unsigned p = o->GetProps();
     r->a = 0; r->b = 0; r->d = 0;

@@ -9,10 +9,10 @@ struct G166V_L0_00557170 : G166V_Fill_00557170<G166V_Z_00557170, 0xd0/4> { virtu
 struct G166V_L1_00557170 : G166V_Fill_00557170<G166V_L0_00557170, 0x2b4/4 - 0xd0/4 - 1> { virtual bool Chk(unsigned a, unsigned b); };
 struct G166V_Obj_00557170 : G166V_L1_00557170 {
     bool Base_0054D830(unsigned a, unsigned b, G166V_A_00557170 *c, unsigned d);
-    bool Do(unsigned a, unsigned b, G166V_A_00557170 *c, unsigned d);
+    bool HandleExitNetwork(unsigned a, unsigned b, G166V_A_00557170 *c, unsigned d);
 };
 #pragma code_seg(".text$00557170")
-bool G166V_Obj_00557170::Do(unsigned a, unsigned b, G166V_A_00557170 *c, unsigned d)
+bool G166V_Obj_00557170::HandleExitNetwork(unsigned a, unsigned b, G166V_A_00557170 *c, unsigned d)
 {
     if (c) {
         G166V_P_00557170 *p = c->Sub();

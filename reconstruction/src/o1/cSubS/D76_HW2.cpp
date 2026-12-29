@@ -602,7 +602,7 @@ struct cSubS : SV, cSlow
 	void FAD0E(int w, int h);
 	bool FADE4(int y);
 	void GetDocumentSize(sPt *out);
-	bool FAEA0(IfObjP *obj, cRZRect *r);
+	bool SetScrollBarImageVertical(IfObjP *obj, cRZRect *r);
 	bool FAF21(IfObjP *obj, cRZRect *r);
 };
 struct cHW : cPre, cSubA, cSubB, cHWm
@@ -640,7 +640,7 @@ struct cHW : cPre, cSubA, cSubB, cHWm
 
 
 #pragma code_seg(".text$008FAEA0")
-bool cSubS::FAEA0(IfObjP *obj, cRZRect *r)
+bool cSubS::SetScrollBarImageVertical(IfObjP *obj, cRZRect *r)
 {
 	if (obj)
 		obj->AddRef();

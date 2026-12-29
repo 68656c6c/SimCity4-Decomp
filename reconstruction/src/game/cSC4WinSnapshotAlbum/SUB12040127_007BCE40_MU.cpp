@@ -19,7 +19,7 @@ struct WinKey_007BCE40 { int a; uint b; uint c; };
 char __cdecl FUN_005f9480_007BCE40(WinKey_007BCE40 *, int, uint, uint, IHolder_007BCE40 **);
 struct Album_007BCE40 {
     char pad_u1[0xc]; IWin_007BCE40 *m0c; char pad_0x10[0xc8 - 0x10]; IHolder_007BCE40 *mc8;
-    char FUN_007bc350_007BCE40(IWin_007BCE40 *);
+    char on_init_007BC350_007BCE40(IWin_007BCE40 *);
     char Create(IWin_007BCE40 **out);
 };
 #pragma code_seg(".text$007BCE40")
@@ -50,7 +50,7 @@ char Album_007BCE40::Create(IWin_007BCE40 **out)
     mc8->Notify(this);
     m0c = *out;
     m0c->AddRef();
-    FUN_007bc350_007BCE40(*out);
+    on_init_007BC350_007BCE40(*out);
     return 1;
 }
 // submitted: wave23-a; model claude-opus-5-5

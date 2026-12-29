@@ -24,7 +24,7 @@ void __stdcall W988CF0(int a, int b, int c, int d, int e) { Blit986E80(a, b, c, 
 #pragma code_seg(".text$00988D20")
 void __stdcall W988D20(int a, int b, int c, int d, int e) { Blit987220(a, b, c, d, e); }
 #pragma code_seg(".text$00988D50")
-void __stdcall W988D50(int a, int b, int c, int d, int e) { Blit987440(a, b, c, d, e); }
+void __stdcall ShadeBltConstAlphaNoClip_00988D50(int a, int b, int c, int d, int e) { Blit987440(a, b, c, d, e); }
 #pragma code_seg(".text$00988D80")
 void __stdcall W988D80(int a, int b, int c, int d) { Blit987440(a, b, c, d, (int)gTable_00B8BEE8); }
 #pragma code_seg(".text$00988DB0")
@@ -32,7 +32,7 @@ void __stdcall W988DB0(int a, int b, int c, int d) { Blit987440(a, b, c, d, (int
 #pragma code_seg(".text$00988DE0")
 void __stdcall W988DE0(int a, int b, int c, int d) { Blit9875A0(a, b, c, d); }
 #pragma code_seg(".text$00988E00")
-void __stdcall W988E00(int a, int b, int c, int d) { Blit9877F0(a, b, c, d); }
+void __stdcall ShadeBltStretchNoClip_00988E00(int a, int b, int c, int d) { Blit9877F0(a, b, c, d); }
 #pragma code_seg(".text$00988E20")
 void __stdcall W988E20(int a, int b, int c, int d, int e) { Blit987BC0(a, b, c, d, e); }
 #pragma code_seg(".text$00988E50")

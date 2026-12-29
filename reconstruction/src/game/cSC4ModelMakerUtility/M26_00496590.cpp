@@ -61,7 +61,7 @@ int FUN_00490a60(...);
 int FUN_00490ab0(...);
 int FUN_00490b00(...);
 int FUN_00490c70(...);
-int FUN_00491040(...);
+int LoadFoundationModels_00491040(...);
 int FUN_00491230(...);
 int FUN_00491cd0(...);
 int FUN_00492440(...);

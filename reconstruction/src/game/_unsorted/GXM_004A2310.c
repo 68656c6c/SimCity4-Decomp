@@ -263,7 +263,7 @@ undefined4 * __fastcall FUN_004a2310(undefined4 *param_1, int _edx, byte param_2
 undefined4 __fastcall FUN_004a2370(int param_1);
 uint __fastcall FUN_004a2470(int param_1, int _edx, int *param_2);
 undefined4  FUN_004a24d0(undefined4 param_1);
-void __fastcall FUN_004a2730(undefined4 param_1);
+void __fastcall PostPropExemplarDataUpdatedMessage_004A2730(undefined4 param_1);
 undefined4  FUN_004a27b0(undefined4 param_1);
 undefined1 __fastcall FUN_004a27c0(int *param_1, int _edx, int *param_2);
 undefined4 *  FUN_004a28e0();

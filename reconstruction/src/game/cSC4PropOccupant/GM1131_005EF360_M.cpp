@@ -418,7 +418,7 @@ undefined4 *  FUN_005ece10(...);
 undefined4 * __fastcall FUN_005ed0c0(undefined4 *arg1);
 void __fastcall FUN_005ed220(int arg1);
 /* WARNING: Removing unreachable block (ram,0x005ed3d2) */ /* WARNING: Removing unreachable block (ram,0x005ed3da) */ void __fastcall SetState_005ED290(int arg1, int _edx, uint arg2);
-void __fastcall FUN_005ed400(int *arg1, int _edx, float arg2, float arg3);
+void __fastcall SetTimeOfDayRange_005ED400(int *arg1, int _edx, float arg2, float arg3);
 void __fastcall FUN_005ed500(undefined4 *arg1);
 void __fastcall FUN_005ed8d0(int arg1, int _edx, uint arg2);
 void __fastcall FUN_005edb50(int arg1, int _edx, uint arg2);

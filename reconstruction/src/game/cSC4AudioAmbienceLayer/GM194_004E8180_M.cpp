@@ -40,10 +40,10 @@ struct G194_004E8180 {
     void F_004e7a90(int a);
     void F_004e78e0();
     void F_004e4f60();
-    bool M();
+    bool Init();
 };
 #pragma code_seg(".text$004E8180")
-bool G194_004E8180::M()
+bool G194_004E8180::Init()
 {
     if (!b4) {
         b4 = 1;

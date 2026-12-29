@@ -4,7 +4,7 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-void __fastcall FUN_006f7a10(int arg1, int _edx, uint arg2, uint arg3);
+void __fastcall GetCellHQ_006F7A10(int arg1, int _edx, uint arg2, uint arg3);
 void __fastcall FUN_006f7a60(int arg1, int _edx, uint arg2, uint arg3, char arg4);
 void __fastcall FUN_006f7ab0(int arg1, int _edx, uint arg2, uint arg3, char arg4);
 undefined4  FUN_006f7b00(int *arg1, undefined4 *arg2);
@@ -18,7 +18,7 @@ void  FUN_006f8970(int *arg1, int *arg2, code *arg3, undefined4 arg4);
 int FUN_006f8c40(...);
 void  FUN_006f9340(undefined4 arg1, int *arg2, float *arg3, float *arg4, float *arg5);
 int FUN_006f9390(...);
-uint __fastcall FUN_006f9470(int *arg1);
+uint __fastcall EndSchoolStrike_006F9470(int *arg1);
 uint __fastcall FUN_006f94b0(int *arg1);
 undefined4  FUN_006f94f0(int *arg1, int arg2, undefined4 arg3);
 int __fastcall FUN_006f9590(int arg1);
@@ -106,10 +106,10 @@ struct G1258_006F7A10 {
     char pad_0xad[0x48];
     char f48[0x40];
     G1258I_006F7A10 *g;
-    float M(unsigned a, unsigned b);
+    float GetCellHQ(unsigned a, unsigned b);
     float Q_006F6FC0(void *x, void *y, unsigned c, unsigned d);
 };
-float G1258_006F7A10::M(unsigned a, unsigned b)
+float G1258_006F7A10::GetCellHQ(unsigned a, unsigned b)
 {
     return Q_006F6FC0(&g, f48, a / g->S28(), b / g->S28());
 }

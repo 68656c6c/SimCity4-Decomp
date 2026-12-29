@@ -6,8 +6,8 @@ struct G75_00544C40 {
 	virtual G75_00544C40_O_00544C40* GetOcc();
 	char pad_0x4[0x1ec-4]; G75_00544C40_R_00544C40 *ref;
 	void Other();
-	void Fn();
+	void HandleNetworkOccupantRemoved();
 };
 #pragma code_seg(".text$00544C40")
-void G75_00544C40::Fn(){ if (ref) { G75_00544C40_R_00544C40 *r = ref; ref = 0; r->Release(); } G75_00544C40_O_00544C40 *o = GetOcc(); if (!o || (o->type != 8 && o->type != 9)) Other(); }
+void G75_00544C40::HandleNetworkOccupantRemoved(){ if (ref) { G75_00544C40_R_00544C40 *r = ref; ref = 0; r->Release(); } G75_00544C40_O_00544C40 *o = GetOcc(); if (!o || (o->type != 8 && o->type != 9)) Other(); }
 #pragma code_seg()

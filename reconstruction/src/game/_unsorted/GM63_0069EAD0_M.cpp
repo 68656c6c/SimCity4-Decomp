@@ -1,9 +1,9 @@
-struct G63O_0069EAD0 {
+struct cSC4CommercialSimulator_0069EAD0 {
 	char pad_0xad[0x34]; int a; int b;
-	int F(int id);
+	int GetProximityMap(int id);
 };
 #pragma code_seg(".text$0069EAD0")
-int G63O_0069EAD0::F(int id)
+int cSC4CommercialSimulator_0069EAD0::GetProximityMap(int id)
 {
 	switch (id) {
 	case 0x3320: return a;

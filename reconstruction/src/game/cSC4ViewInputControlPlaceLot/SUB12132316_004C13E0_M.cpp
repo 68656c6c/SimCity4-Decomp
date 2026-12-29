@@ -286,7 +286,7 @@ undefined1 __fastcall FUN_004beab0(int arg1, int _edx);
 undefined1 __fastcall FUN_004beb70(int arg1, int _edx, undefined4 arg2, undefined4 *arg3, int *arg4, undefined4 *arg5);
 undefined4 __fastcall IsLotConfigurationIncluded_004BEDD0(int arg1, int _edx, int *arg2);
 short  FUN_004beef0(...);
-int *  FUN_004bf2f0(...);
+int *  DoUserBuildingTypePick_004BF2F0(...);
 void __fastcall FUN_004bf8e0(int *arg1, int _edx, undefined4 arg2, undefined1 *arg3, undefined4 arg4, uint arg5, char arg6);
 void __fastcall FUN_004bf9e0(undefined4 *arg1);
 void __fastcall FUN_004bfed0(int arg1, int _edx, undefined1 *arg2);
@@ -334,7 +334,7 @@ uint FUN_00568ba0(...);
 uint FUN_005e55e0(...);
 uint FUN_005fafc0(...);
 uint FUN_005fafd0(...);
-uint FUN_005fb1d0(...);
+uint Init_005FB1D0(...);
 uint FUN_005fb290(...);
 uint FUN_005fb2a0(...);
 uint FUN_005fb320(...);
@@ -402,7 +402,7 @@ struct G9H { G9HIt begin(); void FUN_008eba60(); };
 struct G9F0 { int *FUN_004be0c0(unsigned char); };
 struct G9F1 { int *FUN_004be100(int); };
 struct G9G { void FUN_005fb340(); };
-struct G9PL { void FUN_005fb1d0(); int FUN_004beef0(int); int FUN_004bf2f0(int); void FUN_004c0680(); };
+struct G9PL { void Init_005FB1D0(); int FUN_004beef0(int); int DoUserBuildingTypePick_004BF2F0(int); void FUN_004c0680(); };
 __forceinline void AssignAR(int **d, int *p) { *d = p; if (*d) VC0(*d,1); }
 __forceinline void AssignAR2(int **d, int *p) { *d = p; VC0(*d,1); }
 #include <vector>
@@ -416,7 +416,7 @@ char __fastcall FUN_004c13e0(int *self)
         G9PL *pl = (G9PL *)self;
         self[3] = 0x88f154fb;
         self[4] = 0x88e70b76;
-        pl->FUN_005fb1d0();
+        pl->Init_005FB1D0();
         int *ms = *(int **)&DAT_00b43ccc;
         if (ms != 0)
         {
@@ -477,7 +477,7 @@ char __fastcall FUN_004c13e0(int *self)
                 {
                     self[0xd] = **(int**)(self + 0x1b);
                 }
-                int r = pl->FUN_004bf2f0(self[0xd]);
+                int r = pl->DoUserBuildingTypePick_004BF2F0(self[0xd]);
                 self[0xd] = r;
                 if (self[7] != 0)
                 {

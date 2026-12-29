@@ -276,9 +276,9 @@ undefined4 * __fastcall FUN_00622ae0(undefined4 *param_1, int _edx, byte param_2
 undefined4 __cdecl FUN_00623020(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
 undefined4 __fastcall FUN_00623290(int *param_1, int _edx, char param_2, int *param_3);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ unsigned char  FUN_00623310(undefined4 param_1);
-undefined4 __cdecl FUN_00623b20(int param_1, int _edx, undefined4 *param_2);
+undefined4 __cdecl GetUITool_00623B20(int param_1, int _edx, undefined4 *param_2);
 bool  FUN_00623ec0();
-undefined4 __fastcall FUN_00623f40(int param_1, int _edx, undefined4 param_2);
+undefined4 __fastcall IsValidSolutionPos_00623F40(int param_1, int _edx, undefined4 param_2);
 int __fastcall FUN_006241b0(int param_1);
 uint FUN_00408a70();
 uint FUN_0040d5e0();

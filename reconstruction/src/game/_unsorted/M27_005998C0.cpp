@@ -15,7 +15,7 @@ extern u32 DAT_00b22cc0;
 void FUN_0067a660(void*, int*, int);
 void FUN_00464180(u32,u32);
 void FUN_00676cc0(float*, float*, float*, int, int);
-float FUN_0067bba0(int);
+float ParseFloat_0067BBA0(int);
 void FUN_0067a250(void*, const char*, ...);
 void THROW_8(void*, void*);
 extern char DAT_00b024f4[];

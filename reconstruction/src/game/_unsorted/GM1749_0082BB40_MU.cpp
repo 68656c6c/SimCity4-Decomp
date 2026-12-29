@@ -15,10 +15,10 @@ struct S_0082BB40_0082BB40 {
     std::list<T_0082BB40_0082BB40 *> l;
     unsigned f28;
     M_0082BB40_0082BB40 mtx;
-    void F(int a);
+    void FlushOldBufferCaches(int a);
 };
 #pragma code_seg(".text$0082BB40")
-void S_0082BB40_0082BB40::F(int a)
+void S_0082BB40_0082BB40::FlushOldBufferCaches(int a)
 {
     Guard_0082BB40_0082BB40 g(&mtx);
     std::list<T_0082BB40_0082BB40 *>::iterator e = l.end();

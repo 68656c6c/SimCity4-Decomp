@@ -4,10 +4,10 @@ struct G148_E_005FD990 { unsigned key; G148_I_005FD990* val; };
 struct G148_C_005FD990 {
     char pad_0xad[8];
     G148_E_005FD990 *b, *e;
-    bool F(G148_S_005FD990* s);
+    bool Write(G148_S_005FD990* s);
 };
 #pragma code_seg(".text$005FD990")
-bool G148_C_005FD990::F(G148_S_005FD990* s)
+bool G148_C_005FD990::Write(G148_S_005FD990* s)
 {
     s->SetMode(2);
     s->WriteU32(e - b);

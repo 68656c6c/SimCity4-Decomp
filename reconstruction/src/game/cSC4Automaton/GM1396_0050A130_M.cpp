@@ -27,7 +27,7 @@ undefined4 __fastcall FUN_0050a670(int arg1, int _edx, undefined4 arg2);
 undefined1 __fastcall FUN_0050a740(int arg1, int _edx, byte arg2);
 void __fastcall FUN_0050aa60(int *arg1, int _edx, uint arg2);
 undefined1 __fastcall Write_0050AC00(int arg1, int _edx, int *arg2);
-int FUN_0050af10(...);
+int SetOrientation_0050AF10(...);
 void __fastcall FUN_0050afd0(int *arg1);
 int FUN_0050b290(...);
 void __fastcall FUN_0050b360(int arg1, int _edx, float arg2, float arg3);

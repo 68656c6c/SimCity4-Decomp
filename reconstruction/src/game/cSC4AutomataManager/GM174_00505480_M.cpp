@@ -1,10 +1,10 @@
 struct G174_QI_00505480 {
     virtual void v0();
     virtual void AddRef();
-    bool F(unsigned id, void** out);
+    bool QueryInterface(unsigned id, void** out);
 };
 #pragma code_seg(".text$00505480")
-bool G174_QI_00505480::F(unsigned id, void** out)
+bool G174_QI_00505480::QueryInterface(unsigned id, void** out)
 {
     switch (id) {
     case 0x98f9bf4:

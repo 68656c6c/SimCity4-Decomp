@@ -61,7 +61,7 @@ int FUN_005e8cd0(...);
 int PostOccupantMessage_005E9010(...);
 int FUN_005e9220(...);
 int FUN_005fd570(...);
-int FUN_005fd990(...);
+int Write_005FD990(...);
 int FUN_00603220(...);
 int FUN_00624dd0(...);
 int FUN_00809580(...);

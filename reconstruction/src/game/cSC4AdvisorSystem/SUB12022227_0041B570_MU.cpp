@@ -37,7 +37,7 @@ struct cSC4AdvisorSystem_0041B570 {
     ARC_0041B570<Lua_0041B570> lua; Ref_0041B570* r5c; int p60; ARC_0041B570<Sched_0041B570> sched; char pad_0x68[0x80 - 0x68]; std::vector<unsigned long> handles;
     char FUN_00418940_0041B570(int);
     char FUN_0041a4f0_0041B570();
-    void FUN_0041a2c0_0041B570();
+    void kill_advisors_0041A2C0_0041B570();
     char FUN_00419b10_0041B570();
     char FUN_00419d60_0041B570();
     void FUN_0041b3a0_0041B570();
@@ -61,7 +61,7 @@ char cSC4AdvisorSystem_0041B570::Init()
         sched = DAT_00b43cdc_0041B570;
         sched->f7(FUN_00417af0_0041B570, this, 1);
         FUN_0041a4f0_0041B570();
-        if (n50 && !b28) FUN_0041a2c0_0041B570();
+        if (n50 && !b28) kill_advisors_0041A2C0_0041B570();
         Prefs_0041B570* pr = DAT_00b43cac_0041B570;
         if (pr) {
             Str_0041B570 s;

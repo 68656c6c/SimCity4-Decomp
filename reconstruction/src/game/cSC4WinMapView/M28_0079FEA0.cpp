@@ -35,7 +35,7 @@ void  FUN_007a1020(int *arg1, int arg2, int arg3, int arg4, byte arg5, int arg6,
 void  FUN_007a1120(int *arg1, int arg2, int arg3, int arg4, byte arg5, int arg6, int arg7);
 void __fastcall FUN_007a12d0(int arg1, int _edx, undefined4 arg2);
 int * __fastcall FUN_007a1310(int *arg1, int _edx, int arg2);
-void __fastcall FUN_007a2080(int arg1, int _edx, int *arg2);
+void __fastcall UpdateOccupancyMap_007A2080(int arg1, int _edx, int *arg2);
 int FUN_007a2380(...);
 int FUN_007a2740(...);
 int FUN_007a2ae0(...);
@@ -49,11 +49,11 @@ void __fastcall FUN_007a64d0(int *arg1);
 undefined4  FUN_007a6580();
 undefined4  FUN_007a6590(int *arg1);
 void  FUN_007a65d0(undefined4 arg1, int arg2, int *arg3, int *arg4);
-int FUN_007a6650(...);
+int QueryInterface_007A6650(...);
 undefined1 __fastcall FUN_007a6690(int arg1);
 void __fastcall FUN_007a66c0(int arg1);
 void  FUN_007a6a70(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, int arg6);
-void  FUN_007a6ad0(uint *arg1, int arg2, uint *arg3, int arg4, int arg5, int arg6);
+void  Downsample4_007A6AD0(uint *arg1, int arg2, uint *arg3, int arg4, int arg5, int arg6);
 void  FUN_007a6bd0(uint *arg1, int arg2, uint *arg3, int arg4, int arg5, int arg6);
 void  FUN_007a6e60(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, uint arg6);
 void  FUN_007a6ee0(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, uint arg6);
@@ -99,7 +99,7 @@ int FUN_007a00b0(...);
 int FUN_007a04f0(...);
 int FUN_007a1a00(...);
 int FUN_007a2f60(...);
-int FUN_007a5610(...);
+int ResetDataView_007A5610(...);
 int FUN_007c61a0(...);
 int FUN_007dc1d0(...);
 int FUN_007dc2c0(...);
@@ -153,14 +153,14 @@ void  FUN_007a1020(int *arg1, int arg2, int arg3, int arg4, byte arg5, int arg6,
 void  FUN_007a1120(int *arg1, int arg2, int arg3, int arg4, byte arg5, int arg6, int arg7);
 void __fastcall FUN_007a12d0(int arg1, int _edx, undefined4 arg2);
 int * __fastcall FUN_007a1310(int *arg1, int _edx, int arg2);
-void __fastcall FUN_007a2080(int arg1, int _edx, int *arg2);
+void __fastcall UpdateOccupancyMap_007A2080(int arg1, int _edx, int *arg2);
 void __fastcall FUN_007a6220(int arg1, int _edx, int arg2);
 void __fastcall FUN_007a64d0(int *arg1);
 undefined4  FUN_007a6590(int *arg1);
 void  FUN_007a65d0(undefined4 arg1, int arg2, int *arg3, int *arg4);
 undefined1 __fastcall FUN_007a6690(int arg1);
 void  FUN_007a6a70(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, int arg6);
-void  FUN_007a6ad0(uint *arg1, int arg2, uint *arg3, int arg4, int arg5, int arg6);
+void  Downsample4_007A6AD0(uint *arg1, int arg2, uint *arg3, int arg4, int arg5, int arg6);
 void  FUN_007a6bd0(uint *arg1, int arg2, uint *arg3, int arg4, int arg5, int arg6);
 void  FUN_007a6e60(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, uint arg6);
 void  FUN_007a6ee0(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, uint arg6);
@@ -179,7 +179,7 @@ undefined4  FUN_0079fea0()
 void __fastcall SetBaseView_007A6270(int arg1, int _edx, undefined4 arg2)
 {
   *(undefined4 *)(arg1 + 0x9d4) = arg2;
-  FUN_007a5610();
+  ResetDataView_007A5610();
   return;
 }
 

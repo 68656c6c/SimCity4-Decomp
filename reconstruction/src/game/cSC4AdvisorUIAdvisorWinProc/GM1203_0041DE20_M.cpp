@@ -382,7 +382,7 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define POPCOUNT(x) (0)
 undefined4 __fastcall FUN_0041b080(int *arg1, int _edx, int *arg2);
 int * __fastcall FUN_0041b240(int *arg1, int _edx, int *arg2);
-undefined4  FUN_0041b370(...);
+undefined4  SubscribeToEvent_0041B370(...);
 void __fastcall FUN_0041b3a0(int *arg1);
 undefined4 __fastcall Init_0041B570(int *arg1);
 void  FUN_0041b8d0(...);
@@ -437,7 +437,7 @@ uint FUN_00419180(...);
 uint FUN_00419440(...);
 uint FUN_00419b10(...);
 uint FUN_00419d60(...);
-uint FUN_0041a2c0(...);
+uint kill_advisors_0041A2C0(...);
 uint FUN_0041a4f0(...);
 uint FUN_0041a710(...);
 uint FUN_0041a920(...);

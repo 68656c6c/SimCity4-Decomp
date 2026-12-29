@@ -36,10 +36,10 @@ struct S529_00529ED0 {
     R29_00529ED0 fa9c;
     R29_00529ED0 faa0;
     void F528ed0_00529ED0(int, int *, int);
-    void F();
+    void EndSituation();
 };
 #pragma code_seg(".text$00529ED0")
-void S529_00529ED0::F()
+void S529_00529ED0::EndSituation()
 {
     fa9c.Reset();
     fa94 = 0;

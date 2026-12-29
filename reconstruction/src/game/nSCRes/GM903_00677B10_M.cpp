@@ -10,9 +10,9 @@ struct G321H { virtual void v0(); virtual void v1(); virtual void v2(); virtual 
 void __cdecl G321_250(G321E* e, const char* msg);
 extern "C" __declspec(noreturn) void __stdcall __CxxThrowException(void*, void*);
 extern char DAT_00b024f4[];
-struct G321Q : G321H { void F(G321Vec *v, G321D *d); };
+struct cNamespaceCommand_00677B10 : G321H { void Parse(G321Vec *v, G321D *d); };
 #pragma code_seg(".text$00677B10")
-void G321Q::F(G321Vec *v, G321D *d)
+void cNamespaceCommand_00677B10::Parse(G321Vec *v, G321D *d)
 {
     if (((char *)v->e - (char *)v->b) / 0x14 != 2) {
         G321E ex;

@@ -28,10 +28,10 @@ struct G158_00547BD0 {
     int f298; unsigned char f29c; char pad_0xad3[3];
     char f2a0[12]; unsigned f2ac; char f2b0[4];
     bool Sub544650(G158S_00547BD0 *s);
-    bool F(G158S_00547BD0 *s);
+    bool Write(G158S_00547BD0 *s);
 };
 #pragma code_seg(".text$00547BD0")
-bool G158_00547BD0::F(G158S_00547BD0 *s)
+bool G158_00547BD0::Write(G158S_00547BD0 *s)
 {
     s->W1c(2);
     if (Sub544650(s)) {

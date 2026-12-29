@@ -2,10 +2,10 @@ struct G87_Msg_0068B1F0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtua
 struct G87_Out_0068B1F0 { void Act_006E9BD0(); };
 struct G87_C_0068B1F0 {
 	bool Base_006EA1C0(G87_Msg_0068B1F0 *m);
-	bool Do_0068B1F0(G87_Msg_0068B1F0 *m);
+	bool DoMessage(G87_Msg_0068B1F0 *m);
 };
 #pragma code_seg(".text$0068B1F0")
-bool G87_C_0068B1F0::Do_0068B1F0(G87_Msg_0068B1F0 *m)
+bool G87_C_0068B1F0::DoMessage(G87_Msg_0068B1F0 *m)
 {
 	switch (m->Type_0068B1F0()) {
 	case 0xcb3be815:

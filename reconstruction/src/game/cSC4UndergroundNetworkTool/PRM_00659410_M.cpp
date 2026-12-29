@@ -5,10 +5,10 @@ struct G136C_00659410 {
     G136E_00659410* e0;
     void* GetCellInfo_00633220(int);
     char Propagate_00659240(void*, int);
-    void F();
+    void PropagateSolvedCellsForSmoothing();
 };
 #pragma code_seg(".text$00659410")
-void G136C_00659410::F()
+void G136C_00659410::PropagateSolvedCellsForSmoothing()
 {
     int n = e0 - b0;
     for (int i = 0; i < n; i++)

@@ -27,7 +27,7 @@ char FUN_009afd9d(void*, uint, Str*);
 struct D { V4 V4 V4 virtual void s12(int); virtual int s13(); virtual void s14(uint); };
 extern D* DAT_00b43d24;
 struct W { V64 V4 V1 virtual void s69(); virtual void s70(); };
-struct BS {
+struct cSC4BuildingSelectWinProc_00769920 {
     int vt; int f4; int f8; void* fc; W* f10; W* f14; char f18;
     void FUN_007697f0(uint);
     void FUN_00769890(uint);
@@ -36,7 +36,7 @@ struct BS {
     char DoWinProcMessage(void* a1, Msg* m);
 };
 #pragma code_seg(".text$00769920")
-char BS::DoWinProcMessage(void* a1, Msg* m)
+char cSC4BuildingSelectWinProc_00769920::DoWinProcMessage(void* a1, Msg* m)
 {
     if (m->type == 3) {
         if (!FUN_0043f530(m)) return 1;

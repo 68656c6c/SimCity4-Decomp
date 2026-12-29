@@ -47,7 +47,7 @@ int __fastcall FUN_006c43d0_006C3060(int *arg1, int _edx, int *arg2, float arg3,
 void __fastcall FUN_006c44b0_006C3060(int arg1, int _edx, undefined4 *arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 undefined4 __fastcall FUN_006c44f0_006C3060(int *arg1, int _edx, undefined4 *arg2, undefined4 arg3, float arg4, undefined4 arg5);
 int __fastcall FUN_006c4630_006C3060(float arg1, int _edx, int *arg2);
-char __fastcall FUN_006c47c0_006C3060(int arg1, int _edx, int *arg2, int arg3);
+char __fastcall TestDesirability_006C47C0_006C3060(int arg1, int _edx, int *arg2, int arg3);
 int __fastcall FUN_006c49d0_006C3060(int *arg1);
 undefined4 __fastcall FUN_006c4a00_006C3060(undefined4 arg1, int _edx, byte arg2);
 uint __fastcall FUN_006c5460_006C3060(int *arg1, int _edx, int arg2, int *arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);

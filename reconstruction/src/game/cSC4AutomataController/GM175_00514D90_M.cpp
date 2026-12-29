@@ -6,10 +6,10 @@ struct G175_T_00514D90 {
 	virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17();
 	virtual void Fin(int v);
 	char pad_0xad[0x0c]; G175_O_00514D90 *p; char pad_0xad2[0x3c]; float a; float b; float c;
-	void F(float dt, int u1, int u2);
+	void DoAnimationTick(float dt, int u1, int u2);
 };
 #pragma code_seg(".text$00514D90")
-void G175_T_00514D90::F(float dt, int u1, int u2)
+void G175_T_00514D90::DoAnimationTick(float dt, int u1, int u2)
 {
 	dt *= 0.001f;
 	if (Test(1)) {

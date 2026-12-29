@@ -6,7 +6,7 @@ struct Props66_0066E210; struct Props66_0066E210 { virtual void q0_0066E210(); v
 bool __cdecl FUN_0066dee0_0066E210(Res66_0066E210 *r, unsigned id, Props66_0066E210 **out);
 bool __cdecl FUN_005fd570_0066E210(Props66_0066E210 *p, unsigned id, Str66_0066E210 *s);
 #pragma code_seg(".text$0066E210")
-void __cdecl FUN_0066e210_0066E210(Str66_0066E210 *s, Res66_0066E210 *r)
+void __cdecl getDebugNameResource_0066E210(Str66_0066E210 *s, Res66_0066E210 *r)
 {
     Props66_0066E210 *p = 0;
     if (FUN_0066dee0_0066E210(r, 0xa52160f5, &p))

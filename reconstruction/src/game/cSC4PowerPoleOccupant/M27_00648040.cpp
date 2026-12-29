@@ -55,8 +55,8 @@ void __fastcall FUN_00649270(int arg1);
 void __fastcall FUN_00649290(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined1 *arg4);
 void __fastcall FUN_006492d0(int arg1, int _edx, int *arg2, int *arg3, undefined1 arg4);
 void __fastcall FUN_00649330(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-int FUN_00649350(...);
-undefined1 __fastcall FUN_00649390(int arg1);
+int QueryInterface_00649350(...);
+undefined1 __fastcall IsPreview_00649390(int arg1);
 void  FUN_006493b0(float *arg1, float *arg2, float *arg3, float *arg4, int arg5, int arg6);
 void  FUN_006497e0();
 int FUN_00649820(...);
@@ -73,10 +73,10 @@ void __fastcall FUN_00649e80(int arg1, int _edx, char *arg2);
 void __fastcall FUN_00649f10(int arg1, int _edx, int arg2);
 int FUN_0064a0f0(...);
 int FUN_0064a140(...);
-int FUN_0064a170(...);
+int InitPowerLineControlVariables_0064A170(...);
 int FUN_0064a270(...);
 void  FUN_0064a2e0();
-bool __fastcall FUN_0064a310(int arg1, int _edx, int *arg2);
+bool __fastcall Write_0064A310(int arg1, int _edx, int *arg2);
 void __fastcall FUN_0064a460(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_0064a4a0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void  FUN_0064a4d0(float arg1, float arg2, float arg3, float arg4);
@@ -193,7 +193,7 @@ void __fastcall FUN_00649b30(int arg1);
 uint __fastcall FUN_00649dd0(int *arg1, int _edx, int arg2, undefined4 arg3);
 void __fastcall FUN_00649e60(int arg1, int _edx, int arg2);
 void  FUN_0064a2e0();
-bool __fastcall FUN_0064a310(int arg1, int _edx, int *arg2);
+bool __fastcall Write_0064A310(int arg1, int _edx, int *arg2);
 void __fastcall FUN_0064a460(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_0064a4a0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void  FUN_0064a4d0(float arg1, float arg2, float arg3, float arg4);
@@ -258,7 +258,7 @@ void __fastcall FUN_00649330(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 }
 
 #pragma code_seg(".text$00649390")
-undefined1 __fastcall FUN_00649390(int arg1)
+undefined1 __fastcall IsPreview_00649390(int arg1)
 {
   return *(undefined1 *)(arg1 + 0x55);
 }

@@ -42,7 +42,7 @@ int FUN_0069e800(...);
 void  FUN_0069e9f0(undefined4 arg1, undefined1 *arg2);
 undefined4  FUN_0069ea40();
 undefined4 __fastcall FUN_0069ea50(int *arg1, int _edx, uint arg2, int *arg3);
-undefined4 __fastcall FUN_0069ead0(int arg1, int _edx, int arg2);
+undefined4 __fastcall GetProximityMap_0069EAD0(int arg1, int _edx, int arg2);
 int FUN_0069eb20(...);
 int __fastcall FUN_0069eb50(int *arg1);
 bool __fastcall FUN_0069ec50(int arg1, int _edx, int *arg2);

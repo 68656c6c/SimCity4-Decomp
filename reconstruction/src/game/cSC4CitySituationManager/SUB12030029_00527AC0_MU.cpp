@@ -22,10 +22,10 @@ struct Mgr_00527AC0 {
     virtual char QI_00527AC0(int, Obj_00527AC0**);
     V4 V4 V1 V4 V16 V4 V1 V1 V1 V1 virtual void Pre_00527AC0();
     void FUN_00527800_00527AC0(); unsigned FUN_00526e60_00527AC0(); void FUN_005263d0_00527AC0();
-    unsigned char f();
+    unsigned char Shutdown();
 };
 #pragma code_seg(".text$00527AC0")
-unsigned char Mgr_00527AC0::f()
+unsigned char Mgr_00527AC0::Shutdown()
 {
     {
         void *c_193;

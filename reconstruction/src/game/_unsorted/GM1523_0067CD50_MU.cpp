@@ -5,7 +5,7 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10_0067CD50;
 int FUN_00677290_0067CD50(...);
 int FUN_006772c0_0067CD50(...);
-void __fastcall FUN_006773d0_0067CD50(int *arg1, int _edx, int *arg2);
+void __fastcall EndBlock_006773D0_0067CD50(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006773f0_0067CD50(int *arg1, int _edx, int arg2, int arg3);
 int  FUN_006774e0_0067CD50(int arg1, int arg2, int arg3);
 void  FUN_00677af0_0067CD50(int arg1);
@@ -40,8 +40,8 @@ int FUN_0067ba40_0067CD50(...);
 int FUN_0067bae0_0067CD50(...);
 bool  FUN_0067bcd0_0067CD50(int arg1);
 undefined4 __fastcall FUN_0067c150_0067CD50(int *arg1, int _edx, int arg2, int *arg3);
-undefined4 __fastcall FUN_0067c1b0_0067CD50(int *arg1, int _edx, int arg2, int *arg3);
-undefined4  FUN_0067c220_0067CD50(undefined4 arg1);
+undefined4 __fastcall QueryInterface_0067C1B0_0067CD50(int *arg1, int _edx, int arg2, int *arg3);
+undefined4  SetKey_0067C220_0067CD50(undefined4 arg1);
 int FUN_0067c240_0067CD50(...);
 void  FUN_0067c2b0_0067CD50(undefined1 *arg1);
 int FUN_0067c4b0_0067CD50(...);
@@ -53,7 +53,7 @@ int * __fastcall FUN_0067cac0_0067CD50(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_0067cb20_0067CD50(int *arg1, int _edx, uint arg2);
 int FUN_0067cbc0_0067CD50(...);
 int FUN_0067cc50_0067CD50(...);
-void __fastcall FUN_0067cd50_0067CD50(int arg1);
+void __fastcall CompactProperties_0067CD50(int arg1);
 int FUN_0067d7d0_0067CD50(...);
 undefined4  FUN_0067d820_0067CD50(int arg1, undefined4 arg2, undefined4 *arg3);
 int FUN_0067d880_0067CD50(...);
@@ -111,7 +111,7 @@ int FUN_005ff0c0_0067CD50(...);
 int FUN_005ff100_0067CD50(...);
 int FUN_005ff150_0067CD50(...);
 int FUN_005ff160(...);
-int FUN_005ff3c0_0067CD50(...);
+int RemoveAllProperties_005FF3C0_0067CD50(...);
 int FUN_005ff5d0_0067CD50(...);
 int FUN_005ff6d0_0067CD50(...);
 int FUN_00608ec0_0067CD50(...);
@@ -125,10 +125,10 @@ int FUN_00676e50_0067CD50(...);
 int FUN_00676ea0_0067CD50(...);
 int FUN_00676f00_0067CD50(...);
 int FUN_00679120_0067CD50(...);
-int FUN_0067abc0_0067CD50(...);
+int EvalCharConst_0067ABC0_0067CD50(...);
 int FUN_0067ac60_0067CD50(...);
 int FUN_0067b3b0_0067CD50(...);
-int FUN_0067bc70_0067CD50(...);
+int ParseUint_0067BC70_0067CD50(...);
 int FUN_0067c380_0067CD50(...);
 int FUN_0067dfd0_0067CD50(...);
 int FUN_0067e780_0067CD50(...);
@@ -256,9 +256,9 @@ struct O67_0067CD50 {
     virtual void v5_0067CD50(); virtual void v6_0067CD50(); virtual void v7_0067CD50(); virtual void v8_0067CD50(); virtual void v9_0067CD50();
     virtual void v10_0067CD50(); virtual void v11_0067CD50(); virtual void v12_0067CD50(); virtual void Notify();
 };
-struct X67_0067CD50 { char pad_0xad[0x1c]; PH67_0067CD50 ph; char pad_0xad2[0x13]; O67_0067CD50 *o; PV67_0067CD50 v; void F(); };
+struct X67_0067CD50 { char pad_0xad[0x1c]; PH67_0067CD50 ph; char pad_0xad2[0x13]; O67_0067CD50 *o; PV67_0067CD50 v; void CompactProperties(); };
 #pragma code_seg(".text$0067CD50")
-void X67_0067CD50::F()
+void X67_0067CD50::CompactProperties()
 {
     ph.FUN_005ff160();
     if (v.size() != v.capacity())

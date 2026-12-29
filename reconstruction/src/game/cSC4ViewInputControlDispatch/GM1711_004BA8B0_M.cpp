@@ -5,12 +5,12 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 int FUN_004ba7d0(...);
 undefined4 __fastcall FUN_004ba880(undefined4 arg1, int _edx, byte arg2);
-void __fastcall FUN_004ba8b0(int arg1);
+void __fastcall UpdateCursorText_004BA8B0(int arg1);
 int FUN_004ba940(...);
 int FUN_004baab0(...);
 undefined4 __fastcall FUN_004bad30(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_004bae20(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, uint arg4);
-void __fastcall FUN_004baf00(int arg1);
+void __fastcall OnMouseExit_004BAF00(int arg1);
 int FUN_004baf60(...);
 int FUN_004bb0b0(...);
 int FUN_004bb900(...);
@@ -18,7 +18,7 @@ undefined4 __fastcall FUN_004bb980(int arg1);
 int *  FUN_004bb9e0();
 int FUN_004bbaa0(...);
 void  FUN_004bbe50(undefined4 arg1, undefined4 arg2);
-undefined4 __fastcall FUN_004bbe70(int *arg1);
+undefined4 __fastcall OnMouseUpL_004BBE70(int *arg1);
 void __fastcall FUN_004bbe90(int arg1);
 void __fastcall FUN_004bbf50(char *arg1);
 int FUN_004bc230(...);
@@ -36,13 +36,13 @@ void __fastcall FUN_004bce80(int arg1, int _edx, int *arg2);
 int FUN_004bd230(...);
 int __fastcall FUN_004bd2b0(int arg1, int _edx, byte arg2);
 int FUN_004bd5a0(...);
-int FUN_004bda40(...);
+int OnMouseUpL_004BDA40(...);
 void __fastcall FUN_004bdb00(int arg1);
 void __fastcall FUN_004bdb50(int arg1);
 char  FUN_004bdbe0(undefined4 arg1, undefined4 arg2);
 int FUN_004bdc60(...);
 undefined4 __fastcall FUN_004bdce0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-int FUN_004bdd80(...);
+int OnMouseUpL_004BDD80(...);
 int FUN_00414250(...);
 int Shutdown_004BAC30(...);
 int FUN_004bbf00(...);
@@ -57,7 +57,7 @@ int FUN_005ea080(...);
 int FUN_005fafc0(...);
 int FUN_005fb130(...);
 int FUN_005fb150(...);
-int FUN_005fb1d0(...);
+int Init_005FB1D0(...);
 int FUN_005fb320(...);
 int FUN_00648ef0(...);
 int FUN_007c61a0(...);
@@ -118,7 +118,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 struct VY { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19(); virtual void f20(); };
 struct VX : VY { virtual int s21(int, ...); };
 #pragma code_seg(".text$004BA8B0")
-void __fastcall FUN_004ba8b0(int arg1)
+void __fastcall UpdateCursorText_004BA8B0(int arg1)
 {
   A20 a;
   int *pi2 = (int *)VC0(*(int**)&DAT_00b43cec,39);

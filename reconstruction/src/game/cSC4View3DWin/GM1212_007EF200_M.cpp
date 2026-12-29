@@ -398,7 +398,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 void __fastcall FUN_007e9fa0(int *arg1, int _edx, uint arg2, int *arg3, int *arg4);
 void __fastcall FUN_007ea6e0(int arg1);
-void __fastcall FUN_007ea810(int arg1);
+void __fastcall Update24HourClockHover_007EA810(int arg1);
 void __fastcall FUN_007ea970(int *arg1);
 void __fastcall FUN_007eaaa0(int arg1);
 void __fastcall FUN_007eab60(int arg1);
@@ -489,8 +489,8 @@ uint FUN_00603580(...);
 uint FUN_00648f00(...);
 uint FUN_00661130(...);
 uint FUN_006620a0(...);
-uint FUN_0067bba0(...);
-uint FUN_0067bc00(...);
+uint ParseFloat_0067BBA0(...);
+uint ParseInt_0067BC00(...);
 uint FUN_0067bcd0(...);
 uint FUN_006c6e90(...);
 uint FUN_00764b70(...);
@@ -527,7 +527,7 @@ uint FUN_007e75b0(...);
 uint FUN_007e8090(...);
 uint FUN_007e9db0(...);
 uint FUN_007ec620(...);
-uint FUN_007ec680(...);
+uint DoFloraCatalogView_007EC680(...);
 uint FUN_007edcd0(...);
 uint FUN_007ede30(...);
 uint FUN_007ede50(...);

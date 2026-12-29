@@ -247,7 +247,7 @@ void __fastcall FUN_005c3f90(undefined4 *param_1);
 undefined4 __fastcall FUN_005c3fe0(int param_1);
 undefined4 __fastcall FUN_005c4240(int *param_1);
 /* WARNING: Removing unreachable block (ram,0x005c4409) */ void __fastcall FUN_005c4390(int param_1, int _edx, char param_2, char param_3, char param_4);
-undefined4 __fastcall FUN_005c45a0(int *param_1);
+undefined4 __fastcall Init_005C45A0(int *param_1);
 undefined4 __fastcall FUN_005c4680(int param_1);
 void  FUN_005c4740();
 undefined4 __fastcall Init_005C48E0(int param_1);

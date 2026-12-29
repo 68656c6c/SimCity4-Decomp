@@ -4,10 +4,10 @@ void __cdecl F5d9fa0(St006A9B60_006A9B60 *s, void *p);
 void __cdecl F5d9730(St006A9B60_006A9B60 *s, unsigned k, Ob006A9B60_006A9B60 **p, int z);
 struct C006A9B60_006A9B60 {
     char b[0x5c]; Ob006A9B60_006A9B60 *o5c; unsigned f60;
-    bool F(St006A9B60_006A9B60 *s);
+    bool Read(St006A9B60_006A9B60 *s);
 };
 #pragma code_seg(".text$006A9B60")
-bool C006A9B60_006A9B60::F(St006A9B60_006A9B60 *s)
+bool C006A9B60_006A9B60::Read(St006A9B60_006A9B60 *s)
 {
     unsigned short ver;
     s->R1c(&ver);

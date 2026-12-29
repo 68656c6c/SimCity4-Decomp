@@ -205,7 +205,7 @@ struct Chooser {
     ListCtl* list;
     char pad_0xad130[0x10];
     int a140; int a144;
-    void FUN_0049a530();
+    void SetupLotConfigurationList();
 };
 __forceinline Node* NextNode(Node* p)
 {
@@ -220,7 +220,7 @@ __forceinline Node* NextNode(Node* p)
     return p;
 }
 #pragma code_seg(".text$0049A530")
-void Chooser::FUN_0049a530()
+void Chooser::SetupLotConfigurationList()
 {
     Chooser* self = this;
     list->Clear();

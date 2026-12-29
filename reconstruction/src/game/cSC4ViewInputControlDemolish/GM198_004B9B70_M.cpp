@@ -11,10 +11,10 @@ struct G198_004B9B70 {
     bool FUN_004b8980(int a, int b, G198P_004B9B70 *p);
     bool FUN_004b8d10(int a, int b, void *p);
     void FUN_004b93b0();
-    bool F(int a0, int a1, int a2);
+    bool OnMouseMove(int a0, int a1, int a2);
 };
 #pragma code_seg(".text$004B9B70")
-bool G198_004B9B70::F(int a0, int a1, int a2)
+bool G198_004B9B70::OnMouseMove(int a0, int a1, int a2)
 {
     G198P_004B9B70 pt;
     bool flag = false;

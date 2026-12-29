@@ -37,7 +37,7 @@ int __fastcall FUN_004ec630(int arg1);
 int __fastcall FUN_004ec6a0(int arg1);
 int FUN_004ec6c0(...);
 undefined4  FUN_004ecda0(int *arg1, int *arg2);
-int __fastcall FUN_004ed0b0(int *arg1);
+int __fastcall Release_004ED0B0(int *arg1);
 int FUN_004ed130(...);
 undefined4 __fastcall FUN_004ed1f0(int arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_004ed2a0(int arg1, int _edx, int *arg2, int *arg3);
@@ -74,7 +74,7 @@ int FUN_00430310(...);
 int FUN_004e8d40(...);
 int FUN_004e9da0(...);
 int FUN_004ea270(...);
-int FUN_004ea7d0(...);
+int HandleInsertOccupant_004EA7D0(...);
 int FUN_004edfa5(...);
 int FUN_004ef0c0(...);
 int FUN_004f1400(...);
@@ -146,7 +146,7 @@ struct Ms972d { VZ4 virtual unsigned Type(); VZ4 virtual int S9(); VZ4 virtual i
 struct AR972d { Oc972d *p; void **FUN_004f20a0(); };
 struct AM972d {
     void FUN_004ea270(Oc972d *);
-    void FUN_004ea7d0(Oc972d *);
+    void HandleInsertOccupant_004EA7D0(Oc972d *);
     void FUN_004e8d40(Oc972d *);
     void FUN_004e9da0(IU972d *, int, int);
     char FUN_004ead30(Ms972d *msg);
@@ -181,7 +181,7 @@ char AM972d::FUN_004ead30(Ms972d *msg)
             {
                 if (!occ.p->Props()->Has(0x29244db))
                 {
-                    FUN_004ea7d0(occ.p);
+                    HandleInsertOccupant_004EA7D0(occ.p);
                 }
             }
             break;

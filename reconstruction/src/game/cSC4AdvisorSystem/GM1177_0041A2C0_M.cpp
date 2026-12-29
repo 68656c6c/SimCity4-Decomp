@@ -350,11 +350,11 @@ undefined4  FUN_004197e0(int *arg1);
 undefined4 __fastcall FUN_00419b10(int arg1);
 undefined4 __fastcall FUN_00419bc0(int arg1);
 undefined4 __fastcall FUN_00419d60(int *arg1);
-undefined4 __fastcall FUN_00419eb0(int arg1, int _edx, int arg2);
+undefined4 __fastcall UnsubscribeFromEvent_00419EB0(int arg1, int _edx, int arg2);
 void __fastcall FUN_00419f40(int *arg1, int _edx, int *arg2, int arg3, int arg4, int *arg5, int arg6);
 void __fastcall FUN_0041a010(int *arg1, int _edx, int *arg2, int *arg3);
 void __fastcall FUN_0041a0d0(undefined4 *arg1);
-void __fastcall FUN_0041a2c0(int *arg1);
+void __fastcall kill_advisors_0041A2C0(int *arg1);
 undefined4 __fastcall FUN_0041a3b0(int *arg1);
 undefined4 __fastcall FUN_0041a4f0(int arg1);
 undefined4 * __fastcall FUN_0041a990(undefined4 *arg1);
@@ -477,7 +477,7 @@ struct I938 { virtual void d0(); virtual void d1(); virtual void d2(); virtual v
 struct Msg938N { char pad_0xad[0x2c]; Msg938N(); static void *operator new(unsigned int n); };
 struct Tr938 { int *head; int size; void Erase(int n); };
 #pragma code_seg(".text$0041A2C0")
-void __fastcall FUN_0041a2c0(int *arg1)
+void __fastcall kill_advisors_0041A2C0(int *arg1)
 {
   int i1;
   int *pi2;

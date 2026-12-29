@@ -59,7 +59,7 @@ undefined4  GetSimulatorType_0071FFA0();
 float10 __fastcall FUN_0071ffb0(int arg1);
 float10 __fastcall FUN_0071ffc0(int arg1);
 float10 __fastcall FUN_0071ffd0(int arg1);
-float10 __fastcall FUN_0071ffe0(int arg1);
+float10 __fastcall GetFreightScalingFactor_0071FFE0(int arg1);
 undefined4 __fastcall FUN_0071fff0(int arg1, int _edx, int arg2);
 int __fastcall FUN_00720000(int arg1);
 undefined4 __fastcall FUN_00720010(int arg1);
@@ -187,7 +187,7 @@ float10 __fastcall FUN_0071ffd0(int arg1)
 }
 
 #pragma code_seg(".text$0071FFE0")
-float10 __fastcall FUN_0071ffe0(int arg1)
+float10 __fastcall GetFreightScalingFactor_0071FFE0(int arg1)
 {
   return (float10)*(float *)(arg1 + 0xcf4);
 }

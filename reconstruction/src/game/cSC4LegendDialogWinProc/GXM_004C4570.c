@@ -258,7 +258,7 @@ undefined4 __fastcall FUN_004c4d10(int *param_1, int _edx, undefined4 param_2, u
 undefined4 __fastcall FUN_004c4dc0(int *param_1, int _edx, undefined4 param_2, undefined4 param_3, undefined4 *param_4);
 void  FUN_004c4e70();
 void  FUN_004c4ee0();
-void  FUN_004c4f40(int *param_1);
+void  PlayOccupantQuerySound_004C4F40(int *param_1);
 void  FUN_004c5040(int *param_1);
 undefined4  FUN_004c5180(undefined4 param_1, undefined4 param_2, char param_3, undefined4 param_4);
 undefined4  FUN_004c51c0(undefined4 param_1, undefined4 param_2, char param_3, undefined4 param_4);
@@ -287,7 +287,7 @@ uint FUN_005e5620();
 uint FUN_005ea080();
 uint FUN_005f4250();
 uint FUN_005f9480();
-uint FUN_005fb1d0();
+uint Init_005FB1D0();
 uint FUN_005fb320();
 uint FUN_005fd480();
 uint FUN_006ce7a0();

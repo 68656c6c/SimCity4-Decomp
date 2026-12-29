@@ -100,13 +100,13 @@ struct G162Occ_0065A120 {
   virtual void d97();
   virtual int M98(G162Occ_0065A120 *o, int p, int n);
   char pad_0x4[0xfc - 4]; int f_fc; char pad_0x100[0x23c - 0x100]; int x23c; int x240; char pad_0x244[0x264 - 0x244]; int x264;
-  int F(G162Occ_0065A120 *o, int p, int n);
+  int GetZipperCandidateCount(G162Occ_0065A120 *o, int p, int n);
 };
 extern int DAT_00b0cfe8[];
 bool __cdecl G162A_006585e0(int x, int y, int t, G162Rel_0065A120 **out);
 bool __cdecl G162B_006584d0(int x, int y, G162Rel_0065A120 **out, int z);
 #pragma code_seg(".text$0065A120")
-int G162Occ_0065A120::F(G162Occ_0065A120 *o, int p, int n)
+int G162Occ_0065A120::GetZipperCandidateCount(G162Occ_0065A120 *o, int p, int n)
 {
     if (o->f_fc != 0x4b00) return 0;
     G162Rel_0065A120 *conn = 0;

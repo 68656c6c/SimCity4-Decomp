@@ -151,7 +151,7 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10_00546BC0;
 void  FUN_00544890_00546BC0(int arg1);
 undefined4 __fastcall FUN_005448d0_00546BC0(int *arg1, int _edx, int arg2);
-void __fastcall FUN_00544c40_00546BC0(int *arg1);
+void __fastcall HandleNetworkOccupantRemoved_00544C40_00546BC0(int *arg1);
 char __fastcall Init_00544DA0_00546BC0(int *arg1);
 int FUN_00544f30_00546BC0(...);
 void  FUN_00545130_00546BC0(int arg1, int arg2);
@@ -173,15 +173,15 @@ char __fastcall FUN_00546bc0_00546BC0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_00546cb0_00546BC0(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_00546cc0_00546BC0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void  FUN_00546d20_00546BC0(undefined4 arg1);
-bool __fastcall FUN_00546db0_00546BC0(int arg1, int _edx, int *arg2);
-int FUN_00546ef0_00546BC0(...);
+bool __fastcall Write_00546DB0_00546BC0(int arg1, int _edx, int *arg2);
+int Shutdown_00546EF0_00546BC0(...);
 int FUN_00547800_00546BC0(...);
 int __fastcall FUN_005478e0_00546BC0(int arg1, int _edx, byte arg2);
 int FUN_00547930_00546BC0(...);
 void __fastcall FUN_005479f0_00546BC0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_00547ad0_00546BC0(int arg1, int _edx, int *arg2, char arg3);
 void __fastcall FUN_00547b50_00546BC0(int arg1, int _edx, int *arg2, char arg3);
-bool __fastcall FUN_00547bd0_00546BC0(int arg1, int _edx, int *arg2);
+bool __fastcall Write_00547BD0_00546BC0(int arg1, int _edx, int *arg2);
 int Shutdown_00547D90_00546BC0(...);
 undefined4 __fastcall DoMessage_00548DC0_00546BC0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00548f10_00546BC0(int arg1);
@@ -212,7 +212,7 @@ int FUN_00545d60_00546BC0(...);
 int FUN_00546220_00546BC0(...);
 int Init_0054D790_00546BC0(...);
 int FUN_0054d820_00546BC0(...);
-int FUN_00550090_00546BC0(...);
+int DoStateTick_00550090_00546BC0(...);
 int FUN_00550190_00546BC0(...);
 int FUN_00553aa0_00546BC0(...);
 int FUN_00554360_00546BC0(...);
@@ -301,7 +301,7 @@ struct V5_00546BC0 { virtual int s0_00546BC0(int,int,int,int,int); virtual int s
 
 
 
-struct TC_00550090_1_00546BC0 { char FUN_00550090_00546BC0(int); };
+struct TC_00550090_1_00546BC0 { char DoStateTick_00550090_00546BC0(int); };
 struct TC_00546150_1_00546BC0 { char FUN_00546150_00546BC0(int); };
 struct TC_00545b10_1_00546BC0 { char FUN_00545b10_00546BC0(int); };
 struct TC_00545690_1_00546BC0 { char FUN_00545690_00546BC0(int); };
@@ -323,7 +323,7 @@ struct Ped54_00546BC0 {
     char pad_0x4[0xb4 - 4];
     int *pathB;
     int *pathE;
-    bool FUN_00550090_00546BC0(int dt);
+    bool DoStateTick_00550090_00546BC0(int dt);
     bool FUN_00546150_00546BC0(int dt);
     bool FUN_00545b10_00546BC0(int dt);
     bool FUN_00545690_00546BC0(int dt);
@@ -338,7 +338,7 @@ bool Ped54_00546BC0::DoStateTick(int dt)
 {
     if (pathB == pathE)
         return false;
-    bool r = FUN_00550090_00546BC0(dt);
+    bool r = DoStateTick_00550090_00546BC0(dt);
     if (!r) {
         St54_00546BC0 *s = GetState_00546BC0();
         if (s) {

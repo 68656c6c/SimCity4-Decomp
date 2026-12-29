@@ -30,7 +30,7 @@ int FUN_00552d00_00554230(...);
 int FUN_00552de0_00554230(...);
 int FUN_00553300_00554230(...);
 int FUN_00553370_00554230(...);
-void __fastcall FUN_00553570_00554230(int arg1, int _edx, int *arg2);
+void __fastcall Write_00553570_00554230(int arg1, int _edx, int *arg2);
 int FUN_005535d0_00554230(...);
 void __fastcall FUN_00553720_00554230(int *arg1);
 void __fastcall FUN_00553780_00554230(int arg1, int _edx, int *arg2);

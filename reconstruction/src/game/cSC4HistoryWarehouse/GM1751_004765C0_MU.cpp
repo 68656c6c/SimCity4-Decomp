@@ -9,10 +9,10 @@ struct Map_004765C0_004765C0 { Node_004765C0_004765C0 *head; void Find(Res_00476
 struct W_004765C0_004765C0 {
     char pad[0xc];
     Map_004765C0_004765C0 m;
-    bool F(Key_004765C0_004765C0 k);
+    bool Dispose(Key_004765C0_004765C0 k);
 };
 #pragma code_seg(".text$004765C0")
-bool W_004765C0_004765C0::F(Key_004765C0_004765C0 k)
+bool W_004765C0_004765C0::Dispose(Key_004765C0_004765C0 k)
 {
     Res_004765C0_004765C0 r;
     m.Find(&r, &k);

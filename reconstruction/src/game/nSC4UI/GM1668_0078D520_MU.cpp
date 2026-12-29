@@ -27,7 +27,7 @@ undefined4  FUN_0078e960_0078D520(undefined4 arg1, undefined4 arg2, undefined4 a
 int  FUN_0078e990_0078D520(int *arg1, int *arg2);
 int FUN_0078e9e0_0078D520(...);
 void  FUN_0078ea50_0078D520(undefined4 *arg1, int arg2, int arg3, undefined4 arg4, undefined4 arg5);
-int FUN_0078ef30_0078D520(...);
+int CreateCatalogItemList_0078EF30_0078D520(...);
 int FUN_0078f100_0078D520(...);
 int FUN_0078f250_0078D520(...);
 int FUN_00791360_0078D520(...);

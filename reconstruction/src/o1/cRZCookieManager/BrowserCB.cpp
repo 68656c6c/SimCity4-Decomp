@@ -15,7 +15,7 @@ struct sEntry94
 	char rest[0x94 - 0xc];
 };
 
-class cB
+class cRZCookieManager_008F8B5A
 {
 public:
 	virtual void s0();
@@ -23,7 +23,7 @@ public:
 };
 
 #pragma code_seg(".text$008F8B5A")
-bool cB::AddCookie(const std::string *s, int x)
+bool cRZCookieManager_008F8B5A::AddCookie(const std::string *s, int x)
 {
 	if (s->size())
 	{

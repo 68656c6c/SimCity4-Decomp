@@ -39,10 +39,10 @@ struct File {
 extern "C" char FUN_00603040(OStr *, unsigned, unsigned, int);
 struct Album {
     void FUN_007b9280(int, RStr *);
-    char F(int id, OStr *out);
+    char GetDescriptionOfFile(int id, OStr *out);
 };
 #pragma code_seg(".text$007BA180")
-char Album::F(int id, OStr *out) {
+char Album::GetDescriptionOfFile(int id, OStr *out) {
     RStr path;
     unsigned cnt;
     char junk;

@@ -45,7 +45,7 @@ int __fastcall FUN_006c43d0(int *arg1, int _edx, int *arg2, float arg3, char arg
 void __fastcall FUN_006c44b0(int arg1, int _edx, undefined4 *arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 undefined4 __fastcall FUN_006c44f0(int *arg1, int _edx, undefined4 *arg2, undefined4 arg3, float arg4, undefined4 arg5);
 int __fastcall FUN_006c4630(float arg1, int _edx, int *arg2);
-char __fastcall FUN_006c47c0(int arg1, int _edx, int *arg2, int arg3, int arg4);
+char __fastcall TestDesirability_006C47C0(int arg1, int _edx, int *arg2, int arg3, int arg4);
 int __fastcall FUN_006c49d0(int *arg1);
 undefined4 __fastcall FUN_006c4a00(undefined4 arg1, int _edx, byte arg2);
 uint __fastcall FUN_006c5460(int *arg1, int _edx, int arg2, int *arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
@@ -153,7 +153,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 #pragma code_seg(".text$006C47C0")
 struct Rnd47 { char d[0x18]; Rnd47(uint seed); int Range(int lo, int hi); };
-char __fastcall FUN_006c47c0(int arg1, int _edx, int *arg2, int arg3, int arg4)
+char __fastcall TestDesirability_006C47C0(int arg1, int _edx, int *arg2, int arg3, int arg4)
 {
     int i1;
     char c2;

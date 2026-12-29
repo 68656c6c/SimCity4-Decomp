@@ -17,10 +17,10 @@ struct X_42C820 { void Fn_435610(void *q, Str_42C820 *s); };
 extern G_42C820 *DAT_00b43c94;
 struct T_42C820 {
     char pad_u1[8]; void *a8; char pad_0xc[0x74 - 0xc]; void *q74; SS_42C820 m78; char pad_0x8c[0x154 - 0x8c]; X_42C820 *x154; char c158;
-    void F();
+    void ShowLocation();
 };
 #pragma code_seg(".text$0042C820")
-void T_42C820::F()
+void T_42C820::ShowLocation()
 {
     if (a8)
     {

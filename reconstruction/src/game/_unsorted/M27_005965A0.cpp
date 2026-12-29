@@ -11,7 +11,7 @@ typedef unsigned int u32;
 extern "C" { void* FUN_0090cf54(u32); void FUN_0090cf63(void*); }
 int FUN_005e55e0(u32);
 void FUN_00676b80(void*,void*);
-float FUN_0067bba0(int);
+float ParseFloat_0067BBA0(int);
 extern char* PTR_DAT_00b0a38c;
 extern char* PTR_DAT_00b0a3fc;
 extern char* PTR_DAT_00b0a400;

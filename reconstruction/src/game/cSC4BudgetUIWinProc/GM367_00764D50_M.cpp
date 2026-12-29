@@ -15,7 +15,7 @@ struct FT_00764D50;
 struct X_00764D50 { FT_00764D50 *vt; };
 struct FT_00764D50 { void *pad[27]; void (__cdecl *f)(X_00764D50 *, const char *, int, const char *, int); };
 #pragma code_seg(".text$00764D50")
-void __stdcall F(int a1, int a2, X_00764D50 *x)
+void __stdcall PrintPercentageString_00764D50(int a1, int a2, X_00764D50 *x)
 {
     Str_00764D50 s; SINIT(s);
     Fn_00913D7A()->V38(0)->V15(&s);

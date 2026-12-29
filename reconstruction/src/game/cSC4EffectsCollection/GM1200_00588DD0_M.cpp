@@ -15,10 +15,10 @@ struct G158_00588DD0 {
     int *tbl;
     char pad_0xad2[0x10c - 0x38 - 4];
     G158Str_00588DD0 str;
-    bool F(const char *name, G158D_00588DD0 *use);
+    bool GetParticleDescription(const char *name, G158D_00588DD0 *use);
 };
 #pragma code_seg(".text$00588DD0")
-bool G158_00588DD0::F(const char *name, G158D_00588DD0 *use)
+bool G158_00588DD0::GetParticleDescription(const char *name, G158D_00588DD0 *use)
 {
     const char * c_3 = name;
     unsigned len = strlen(c_3);

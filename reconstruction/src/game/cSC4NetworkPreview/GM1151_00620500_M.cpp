@@ -8,10 +8,10 @@ struct O_620500 {
 };
 struct C_620500 {
     void H160(O_620500 *);
-    bool F(O_620500 *o);
+    bool Update(O_620500 *o);
 };
 #pragma code_seg(".text$00620500")
-bool C_620500::F(O_620500 *o)
+bool C_620500::Update(O_620500 *o)
 {
     unsigned sv;
     sv = o->f;

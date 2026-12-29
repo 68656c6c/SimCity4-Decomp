@@ -240,7 +240,7 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_00514d90(int *arg1);
+void __fastcall DoAnimationTick_00514D90(int *arg1);
 bool __fastcall FUN_00514e70(int *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_00514f60(int *arg1, int _edx, int arg2, int *arg3);
 void  FUN_00515200(undefined4 arg1, undefined4 *arg2);
@@ -259,7 +259,7 @@ undefined4 __fastcall FUN_00516850(int *arg1);
 void __fastcall FUN_00516aa0(int *arg1);
 void __fastcall FUN_00516b40(int *arg1);
 void __fastcall FUN_00516c40(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_00516ec0(int *arg1, int _edx, undefined4 *arg2);
+void __fastcall GetOccupantBoundingBox_00516EC0(int *arg1, int _edx, undefined4 *arg2);
 undefined1 __fastcall FUN_00517000(int arg1);
 undefined4 __fastcall AddControllers_00517060(int *arg1, int _edx, int *arg2);
 bool __fastcall FUN_005174d0(int arg1, int _edx, int *arg2);
@@ -275,7 +275,7 @@ undefined4 * __fastcall FUN_005182b0(undefined4 *arg1);
 uint __fastcall FUN_00518450(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005184e0(int *arg1, int _edx, int *arg2);
 undefined4 *  FUN_005185c0(undefined4 *arg1, int arg2, undefined4 *arg3);
-void __fastcall FUN_00518660(int arg1);
+void __fastcall HandlePostCityInit_00518660(int arg1);
 uint FUN_004b0390(...);
 uint FUN_00515080(...);
 uint FUN_00515180(...);
@@ -283,7 +283,7 @@ uint FUN_00515220(...);
 uint FUN_00515290(...);
 uint FUN_00515d20(...);
 uint FUN_005163d0(...);
-uint FUN_005169f0(...);
+uint Shutdown_005169F0(...);
 uint FUN_005171d0(...);
 uint FUN_0054dd00(...);
 uint FUN_005650a0(...);

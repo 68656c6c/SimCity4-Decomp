@@ -3,7 +3,7 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-undefined1 __fastcall FUN_0046aec0(int arg1, int _edx, int arg2);
+undefined1 __fastcall RevokeDispatchByID_0046AEC0(int arg1, int _edx, int arg2);
 int __fastcall FUN_0046b4a0(int arg1);
 void __fastcall FUN_0046b4c0(int arg1);
 void __fastcall FUN_0046b4e0(int arg1, int _edx, int arg2, undefined4 arg3);
@@ -76,7 +76,7 @@ extern undefined PTR_FUN_00a88274;
 extern undefined PTR_PTR_00a81174;
 extern undefined PTR_PTR_00a881c0;
 
-undefined1 __fastcall FUN_0046aec0(int arg1, int _edx, int arg2);
+undefined1 __fastcall RevokeDispatchByID_0046AEC0(int arg1, int _edx, int arg2);
 int __fastcall FUN_0046b4a0(int arg1);
 void __fastcall FUN_0046b4c0(int arg1);
 void __fastcall FUN_0046bd80(int *arg1, int _edx, int *arg2, int arg3, int arg4, int *arg5, int arg6);

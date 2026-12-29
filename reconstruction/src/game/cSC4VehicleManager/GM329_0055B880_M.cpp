@@ -8,10 +8,10 @@ extern Cb0055B880_0055B880 *DAT_00b43ccc;
 struct P0055B880_0055B880 {
     char pad_0xad[0xc]; int f0c[10]; char b34; char pad_0x35[0xae0-0x35]; Sub0055B880_0055B880 *sub;
     void M552d00();
-    bool F();
+    bool Shutdown();
 };
 #pragma code_seg(".text$0055B880")
-bool P0055B880_0055B880::F()
+bool P0055B880_0055B880::Shutdown()
 {
     if (b34 != 0) {
         if (DAT_00b22970 != 0) {

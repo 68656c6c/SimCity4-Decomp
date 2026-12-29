@@ -6,10 +6,10 @@ struct G159_P_00567B90 {
     virtual void w25(); virtual void w26(); virtual void w27(); virtual void w28(); virtual void w29(); virtual void w30(); virtual void w31(); virtual void w32(); virtual void w33(); virtual void w34(); virtual void w35(); virtual void w36(); virtual void w37(); virtual void w38(); virtual void w39(); virtual void w40(); virtual void w41(); virtual void w42(); virtual void w43(); virtual void w44();  virtual void AB4();
     int pad[2]; int f0c[1]; char b10; char pad_0xad2[0x23]; char b34; char pad_0xad3[0x1b]; int f50;
     void Base5066b0_159();
-    bool F();
+    bool Init();
 };
 #pragma code_seg(".text$00567B90")
-bool G159_P_00567B90::F()
+bool G159_P_00567B90::Init()
 {
     if (b34 == 0) {
         Base5066b0_159();

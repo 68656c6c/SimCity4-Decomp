@@ -15,10 +15,10 @@ struct PtVec_004F9250 { Pt_004F9250* b; Pt_004F9250* e; Pt_004F9250* c; void FUN
 struct Curve_004F9250 { void FUN_005f4480(PtVec_004F9250*); char FUN_005f4700(Key*, unsigned); };
 struct ASM9250_004F9250 {
     char pad_u1[0x64]; int a; int b; int c; Curve_004F9250 curve;
-    bool f();
+    bool _ReadTuningValues();
 };
 #pragma code_seg(".text$004F9250")
-bool ASM9250_004F9250::f()
+bool ASM9250_004F9250::_ReadTuningValues()
 {
     char dummy;
     a = 3;

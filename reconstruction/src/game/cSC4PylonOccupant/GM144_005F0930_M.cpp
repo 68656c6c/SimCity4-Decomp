@@ -35,10 +35,10 @@ G144D_005F0930 *G144_get_005F0930();
 struct G144T_005F0930 { void Set(int,int,int,int,int,int,int,int,int,int,int,int,int,int); };
 struct G144_005F0930 {
     char pad_u1[4]; char s4; char pad_u2[3]; G144S_005F0930 sub8; char pad_u3[0x134-0x8-4]; G144T_005F0930 t134; char pp[7]; G144T_005F0930 t13c;
-    bool F();
+    bool Init();
 };
 #pragma code_seg(".text$005F0930")
-bool G144_005F0930::F()
+bool G144_005F0930::Init()
 {
     if (!sub8.Chk()) {
         sub8.Init();

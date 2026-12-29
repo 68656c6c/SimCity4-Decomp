@@ -12,7 +12,7 @@ extern IdxV DAT_00b22d2c;
 extern char DAT_00b024f4;
 void FUN_0067a250(char*, const char*);
 char FUN_0067a7d0(IdxV*, Args*, const char*, int);
-float FUN_0067bba0(Arg*);
+float ParseFloat_0067BBA0(Arg*);
 float FUN_00597bf0(Arg*, float, float);
 struct cParticleCollisionCommand { void FUN_00598120(Args* args, Block* blk); };
 #pragma code_seg(".text$00598120")
@@ -32,7 +32,7 @@ void cParticleCollisionCommand::FUN_00598120(Args* args, Block* blk)
     if (FUN_0067a7d0(&DAT_00b22d2c, args, "bounce", 1))
     {
         Arg* c_120 = *(Arg* volatile*)&args->begin;
-        blk->bounce = FUN_0067bba0(c_120 + *DAT_00b22d2c.b);
+        blk->bounce = ParseFloat_0067BBA0(c_120 + *DAT_00b22d2c.b);
     }
     else
     {
@@ -52,7 +52,7 @@ void cParticleCollisionCommand::FUN_00598120(Args* args, Block* blk)
     if (FUN_0067a7d0(&DAT_00b22d2c, args, "effect", 0))
     {
         Arg* c_50 = *(Arg* volatile*)&args->begin;
-        blk->death = FUN_0067bba0(c_50 + *DAT_00b22d2c.b);
+        blk->death = ParseFloat_0067BBA0(c_50 + *DAT_00b22d2c.b);
     }
     if (!(!(FUN_0067a7d0(&DAT_00b22d2c, args, "death", 1))))
     {

@@ -89,7 +89,7 @@ extern uchar DAT_00b21d06_00557A20; extern uchar DAT_00b21d07_00557A20; extern u
 struct Train_00557A20 {
   V16 V4 V4 V4 V1 V1 virtual void SetFlag(uint, int);
   V64 V64 V16 V16 V4 virtual void SetX_00557A20(int);
-  char FUN_00556f80_00557A20();
+  char Init_00556F80_00557A20();
   char Init();
 };
 #pragma code_seg(".text$00557A20")
@@ -99,7 +99,7 @@ char Train_00557A20::Init()
     char ok = 1;
     if (!s->IsX())
     {
-        ok = FUN_00556f80_00557A20();
+        ok = Init_00556F80_00557A20();
         SetFlag(0x10000000, 0);
         float r = FLD_00557A20(float, 0x80) = (float)DAT_00b21d78_00557A20.FUN_00913a46((float)DAT_00b21d0c_00557A20 * 0.0002777778f, (float)DAT_00b21d10_00557A20 * 0.0002777778f);
         Tween_00557A20* tw = (Tween_00557A20*)((char*)this + 0x1a0);

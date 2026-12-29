@@ -31,10 +31,10 @@ void __cdecl FUN_005d99a0(G194O_00647580 *o, G194R_00647580 *r);
 struct G194_00647580 {
     char pad_0xad[0x1c8]; G194Q_00647580 *q;
     bool F_0061d8e0(G194O_00647580 *o);
-    bool M(G194O_00647580 *o);
+    bool Write(G194O_00647580 *o);
 };
 #pragma code_seg(".text$00647580")
-bool G194_00647580::M(G194O_00647580 *o)
+bool G194_00647580::Write(G194O_00647580 *o)
 {
     o->S1c(2);
     if (F_0061d8e0(o)) {

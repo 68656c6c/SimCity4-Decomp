@@ -22,7 +22,7 @@ extern G7SvcA_004B8AB0* DAT_00b43cf4_004B8AB0;
 extern G7SvcB_004B8AB0* DAT_00b43dd0_004B8AB0;
 extern G7SvcC_004B8AB0* DAT_00b43d68_004B8AB0;
 extern char PTR_a90180[], PTR_a90168_004B8AB0[];
-void __cdecl FUN_005fb1d0_004B8AB0();
+void __cdecl Init_005FB1D0_004B8AB0();
 void* __cdecl FUN_005e55e0_004B8AB0(unsigned);
 G7Ev_004B8AB0* __cdecl FUN_00602160_004B8AB0();
 struct G7Main_004B8AB0 {
@@ -37,7 +37,7 @@ bool G7Main_004B8AB0::Init()
     if (!done) {
         id0 = 0x46ddb5f1;
         id1 = 0xe1855adc;
-        FUN_005fb1d0_004B8AB0();
+        Init_005FB1D0_004B8AB0();
         if (o90 == 0) {
             G7Obj50_004B8AB0* o = (G7Obj50_004B8AB0*)FUN_005e55e0_004B8AB0(0x50);
             o = o ? o->FUN_007dcc10() : 0;

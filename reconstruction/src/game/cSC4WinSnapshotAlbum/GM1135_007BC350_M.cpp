@@ -72,11 +72,11 @@ struct Album7BC {
   int mb4;
   int FUN_007baea0(int* a, int b);
   char FUN_007bc120();
-  char FUN_007bc350(Win7BC* win);
+  char on_init(Win7BC* win);
 };
 #define RA7BC(id) { Win7BC* n = win->Get(id); if (n != w) { Win7BC* o = w; if (n) n->AddRef(); w = n; if (o) o->Release(); } } w->Set(m0c);
 #pragma code_seg(".text$007BC350")
-char Album7BC::FUN_007bc350(Win7BC* win)
+char Album7BC::on_init(Win7BC* win)
 {
     if (!win)
     {

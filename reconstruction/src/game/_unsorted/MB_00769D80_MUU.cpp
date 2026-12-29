@@ -255,7 +255,7 @@ void __fastcall FUN_0047c1f0_00769D80_00769D80(undefined4 *arg1);
 void __fastcall FUN_0047c510_00769D80_00769D80(int arg1);
 undefined4 * __fastcall FUN_0047c990_00769D80_00769D80(undefined4 *arg1);
 void  FUN_0047ca60_00769D80_00769D80(int *arg1);
-undefined4 __fastcall FUN_0047cb70_00769D80_00769D80(int arg1);
+undefined4 __fastcall DoShowHelpUI_0047CB70_00769D80_00769D80(int arg1);
 undefined1 __fastcall FUN_0047cc30_00769D80_00769D80(int arg1);
 undefined4 __fastcall FUN_0047d610_00769D80_00769D80(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_0047d6b0_00769D80_00769D80(int arg1, int _edx, undefined4 arg2, char arg3);

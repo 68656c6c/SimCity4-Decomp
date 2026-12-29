@@ -243,7 +243,7 @@ byte  FUN_00490820_004959C0(int arg1, undefined1 arg2, char arg3);
 undefined4 * __fastcall FUN_00490b80_004959C0(undefined4 *arg1, int _edx, int arg2);
 undefined4 * __fastcall FUN_00490c10_004959C0(undefined4 *arg1, int _edx, int arg2);
 /* WARNING: Removing unreachable block (ram,0x00490fc2) */ undefined1 __fastcall FUN_00490c70_004959C0(int arg1, int _edx, int *arg2, int arg3);
-undefined4  FUN_00491040_004959C0(int *arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
+undefined4  LoadFoundationModels_00491040_004959C0(int *arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 undefined4  FUN_00491a30_004959C0(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 void __fastcall FUN_00491ad0_004959C0(undefined4 *arg1);
 void __fastcall FUN_00491c90_004959C0(undefined4 *arg1);

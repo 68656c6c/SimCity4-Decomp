@@ -22,10 +22,10 @@ struct M_004FA9E0_004FA9E0_004FA9E0 {
     char f50[0xa98 - 0x50];
     D_004FA9E0_004FA9E0_004FA9E0 *filter;
     void Init_005066B0_004FA9E0_004FA9E0();
-    bool F();
+    bool Init();
 };
 #pragma code_seg(".text$004FA9E0")
-bool M_004FA9E0_004FA9E0_004FA9E0::F()
+bool M_004FA9E0_004FA9E0_004FA9E0::Init()
 {
     if (!inited) {
         Init_005066B0_004FA9E0_004FA9E0();

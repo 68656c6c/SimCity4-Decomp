@@ -203,7 +203,7 @@ struct SV { void* start; void* finish; void FUN_004863f0(void*,void*); };
 struct Rec { char pad_0x0[0x4]; App* f_0x4; char pad_0x8[0xd0]; Win* f_0xd8; char pad_0xdc[0x4]; Win* f_0xe0; char pad_0xe4[0x14]; Win* f_0xf8; char pad_0xfc[0x14]; Win* f_0x110; char pad_0x114[0x14]; Holder* f_0x128; char pad_0x12c[0x4]; Holder* f_0x130; char pad_0x134[0x18]; int f_0x14c; char pad_0x150[0x20]; int f_0x170; char pad_0x174[0x8]; char* f_0x17c; char* f_0x180; char pad_0x184[0x38]; char f_0x1bc; char pad_0x1bd[0x3]; int f_0x1c0; int f_0x1c4; int f_0x1c8; float f_0x1cc; int f_0x1d0; char pad_0x1d4[0x34]; int f_0x208; int f_0x20c; int f_0x210; 
     char Start();
     void FUN_00796210(void*); void FUN_00794700(void*);
-    char FUN_00794ed0(); void FUN_00795020();
+    char FUN_00794ed0(); void UpdateStatusText_00795020();
 };
 #pragma code_seg(".text$007977D0")
 char Rec::Start()
@@ -254,7 +254,7 @@ char Rec::Start()
     t.kill();
     f_0x130->Get()->SetFlag(2, 1);
     f_0x4->Notify(this, 0x8802d2ff, 0, 0, 0);
-    FUN_00795020();
+    UpdateStatusText_00795020();
     f_0xd8->FUN_00794260(0, 1);
     f_0xd8->SetFlag(0x200000, 1);
     tick = 0;

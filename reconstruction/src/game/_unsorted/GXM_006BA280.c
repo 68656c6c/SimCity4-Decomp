@@ -290,7 +290,7 @@ uint FUN_005e55e0();
 uint FUN_005e5620();
 uint FUN_005f4250();
 uint FUN_005fd4b0();
-uint FUN_006b8c70();
+uint ReadTuningParams_006B8C70();
 uint FUN_006b8f20();
 uint FUN_006b8fb0();
 uint FUN_006b91d0();

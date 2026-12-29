@@ -67,7 +67,7 @@ struct G297G_0060CBB0 { virtual void d0_0060CBB0(); virtual void d1_0060CBB0(); 
 extern G297G_0060CBB0 *g_a_0060CBB0; extern G297M2_0060CBB0 *g_c_0060CBB0; extern G297W_0060CBB0 *g_w_0060CBB0;
 extern int G297X[], G297Y_0060CBB0[];
 #pragma code_seg(".text$0060CBB0")
-int __stdcall G297F_0060CBB0(int px, int py)
+int __stdcall GetWealthForNetwork_0060CBB0(int px, int py)
 {
     int w = g_a_0060CBB0->W();
     int h2 = g_a_0060CBB0->H();

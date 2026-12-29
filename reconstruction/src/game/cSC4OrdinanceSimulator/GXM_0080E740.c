@@ -243,7 +243,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 undefined4 __fastcall FUN_0080d580(int *param_1, int _edx, undefined4 param_2);
-undefined4 __fastcall FUN_0080d690(int *param_1, int _edx, undefined4 param_2);
+undefined4 __fastcall SetOrdinanceOn_0080D690(int *param_1, int _edx, undefined4 param_2);
 /* WARNING: Removing unreachable block (ram,0x0080d8d5) */ void __fastcall FUN_0080d840(int *param_1);
 /* WARNING: Removing unreachable block (ram,0x0080d9c9) */ void __fastcall FUN_0080d950(int *param_1);
 undefined4  FUN_0080e000(int *param_1);

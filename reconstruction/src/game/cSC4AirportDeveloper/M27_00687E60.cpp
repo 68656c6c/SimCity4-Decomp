@@ -8,7 +8,7 @@ int FUN_00686150(...);
 undefined1 __fastcall FUN_006861f0(int arg1, int _edx, int arg2);
 int FUN_00686260(...);
 int FUN_00686290(...);
-int FUN_00686310(...);
+int GZOnCommand_00686310(...);
 int FUN_00686410(...);
 int FUN_00686450(...);
 int FUN_00686510(...);
@@ -29,10 +29,10 @@ undefined4  GetSimulatorType_0068AFE0();
 char __fastcall FUN_0068b010(int arg1);
 undefined1 __fastcall FUN_0068b110(int arg1);
 int FUN_0068b1a0(...);
-undefined4  FUN_0068b1f0(int *arg1);
+undefined4  DoMessage_0068B1F0(int *arg1);
 int FUN_0068b3a0(...);
 void  FUN_0068b3e0(int *arg1);
-void __fastcall FUN_0068b400(int arg1, int _edx, int arg2);
+void __fastcall SendAdvisorUpgradeMessage_0068B400(int arg1, int _edx, int arg2);
 int FUN_0068b4c0(...);
 int FUN_0068b520(...);
 int __fastcall FUN_0068b540(int arg1, int _edx, int arg2);
@@ -69,8 +69,8 @@ undefined4  FUN_0068d1a0();
 undefined4 __fastcall FUN_0068d1b0(int arg1);
 undefined4 __fastcall FUN_0068d1c0(int arg1);
 undefined4 __fastcall FUN_0068d1d0(int arg1);
-undefined1 __fastcall FUN_0068d1e0(int arg1, int _edx, undefined4 *arg2);
-undefined1 __fastcall FUN_0068d200(int arg1, int _edx, undefined4 *arg2);
+undefined1 __fastcall GetMaxMayorRating_0068D1E0(int arg1, int _edx, undefined4 *arg2);
+undefined1 __fastcall GetMinMayorRating_0068D200(int arg1, int _edx, undefined4 *arg2);
 int FUN_0068d280(...);
 int FUN_0068d490(...);
 int FUN_0068d4b0(...);
@@ -192,9 +192,9 @@ void __fastcall FUN_0068aa70(int arg1);
 void __fastcall FUN_0068ab90(int arg1);
 char __fastcall FUN_0068b010(int arg1);
 undefined1 __fastcall FUN_0068b110(int arg1);
-undefined4  FUN_0068b1f0(int *arg1);
+undefined4  DoMessage_0068B1F0(int *arg1);
 void  FUN_0068b3e0(int *arg1);
-void __fastcall FUN_0068b400(int arg1, int _edx, int arg2);
+void __fastcall SendAdvisorUpgradeMessage_0068B400(int arg1, int _edx, int arg2);
 int __fastcall FUN_0068b540(int arg1, int _edx, int arg2);
 int __fastcall FUN_0068b570(int arg1, int _edx, byte arg2);
 void __fastcall FUN_0068b960(int arg1);
@@ -297,7 +297,7 @@ undefined4 __fastcall FUN_0068d1d0(int arg1)
 }
 
 #pragma code_seg(".text$0068D1E0")
-undefined1 __fastcall FUN_0068d1e0(int arg1, int _edx, undefined4 *arg2)
+undefined1 __fastcall GetMaxMayorRating_0068D1E0(int arg1, int _edx, undefined4 *arg2)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x148);
   arg2[1] = *(undefined4 *)(arg1 + 0x14c);
@@ -305,7 +305,7 @@ undefined1 __fastcall FUN_0068d1e0(int arg1, int _edx, undefined4 *arg2)
 }
 
 #pragma code_seg(".text$0068D200")
-undefined1 __fastcall FUN_0068d200(int arg1, int _edx, undefined4 *arg2)
+undefined1 __fastcall GetMinMayorRating_0068D200(int arg1, int _edx, undefined4 *arg2)
 {
   *arg2 = *(undefined4 *)(arg1 + 0x154);
   arg2[1] = *(undefined4 *)(arg1 + 0x158);

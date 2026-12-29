@@ -4,7 +4,7 @@ extern Svc_00466CD0 *DAT_00b43ca8;
 extern unsigned DAT_00b07f40, DAT_00b07f44, DAT_00b07f48, DAT_00b07f4c, DAT_00b07f50;
 void __cdecl FUN_005fd480(unsigned v, unsigned k, unsigned *out);
 #pragma code_seg(".text$00466CD0")
-void F()
+void ReadProperties_00466CD0()
 {
     unsigned id2[3];
     unsigned id1[3];

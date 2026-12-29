@@ -335,13 +335,13 @@ void  FUN_004777f0(int *arg1);
 void  FUN_00477950(undefined4 *arg1, int arg2, int arg3, uint *arg4, int arg5, uint *arg6, int arg7);
 void  FUN_004779e0(undefined4 *arg1, uint *arg2, int arg3, int arg4, char *arg5);
 int __fastcall FUN_00477a90(int arg1, int _edx, int arg2);
-int __fastcall FUN_00477b60(int arg1, int _edx, uint arg2);
+int __fastcall HasObjectsOfType_00477B60(int arg1, int _edx, uint arg2);
 void __fastcall FUN_00477e70(uint *arg1, int _edx, uint *arg2, uint *arg3, int **arg4);
 void __fastcall FUN_00478140(int *arg1, int _edx, uint arg2, undefined4 arg3);
 void  FUN_004783a0(undefined4 arg1, int *arg2);
 void __fastcall FUN_00478aa0(uint3 arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_00478ac0(int arg1, int _edx, int *arg2);
-/* WARNING: Removing unreachable block (ram,0x0047963f) */ undefined1  FUN_00479580(undefined4 arg1);
+/* WARNING: Removing unreachable block (ram,0x0047963f) */ undefined1  Save_00479580(undefined4 arg1);
 int * __fastcall FUN_00479670(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_004796f0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 * __fastcall FUN_004797a0(undefined4 *arg1);
@@ -467,10 +467,10 @@ struct Q47 {
     W4 W1 W1 W1
     virtual Q47_Rp *f7();
     bool FUN_00478ac0(Q47_Rp *);
-    char F(int a, int b);
+    char Save(int a, int b);
 };
 #pragma code_seg(".text$00479580")
-char Q47::F(int a, int b)
+char Q47::Save(int a, int b)
 {
     Q47_G *g = *(Q47_G **)0xb43ca8;
     char r = 0;

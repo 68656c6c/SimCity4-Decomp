@@ -186,7 +186,7 @@ extern Water585_004CCF60* g_water585_004CCF60;
 extern "C" char __cdecl getprop585_004CCF60(Holder585_004CCF60* h, unsigned id, unsigned* v);
 
 #pragma code_seg(".text$004CCF60")
-void FUN_004ccf60_004CCF60(Occ585_004CCF60* occ, cRZString* out)
+void DescribeBuilding_004CCF60(Occ585_004CCF60* occ, cRZString* out)
 {
     BO585_004CCF60* bo = 0;
     Bld585_004CCF60 *bld;

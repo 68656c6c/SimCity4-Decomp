@@ -6,7 +6,7 @@ typedef int code(...); typedef double float10;
 void __fastcall FUN_00505970(int param_1, int _edx, undefined4 param_2, undefined4 param_3);
 undefined1 __fastcall FUN_005059c0(int *param_1, int _edx, int *param_2);
 void __fastcall FUN_00505a40(int param_1, int _edx, float *param_2);
-int FUN_00505ab0(...);
+int GetSpeedModifier_00505AB0(...);
 float10  FUN_00505af0();
 undefined1  FUN_00505be0();
 int FUN_00505bf0(...);

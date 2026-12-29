@@ -22,11 +22,11 @@ Com* FUN_008793ec();
 struct Rec {
   void* vt; Win* m_4; char pad_u1[0xd0]; Outl* m_d8; char pad_u2[0x4c]; Svc* m_128; char pad_u3[4]; Svc* m_130;
   char pad_u4[0x88]; char m_1bc; char pad_u5[7]; int m_1c4; char pad_u6[0x28]; Timer m_t; int m_208;
-  char FUN_00797200(); char FUN_00794a20(); void FUN_00795020();
-  char FUN_00797290();
+  char FUN_00797200(); char FUN_00794a20(); void UpdateStatusText_00795020();
+  char Stop();
 };
 #pragma code_seg(".text$00797290")
-char Rec::FUN_00797290()
+char Rec::Stop()
 {
   Timer* t = &m_t;
   if (t->FUN_0088fefb()) {
@@ -48,7 +48,7 @@ char Rec::FUN_00797290()
       x->f128(t3.FUN_00408480("Start"));
     }
     m_130->get()->f110(2, 0);
-    FUN_00795020();
+    UpdateStatusText_00795020();
     m_d8->FUN_00794260(1, 1);
     m_d8->f110(0x200000, 0);
     P p;

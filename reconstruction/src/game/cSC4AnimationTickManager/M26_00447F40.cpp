@@ -4,11 +4,11 @@ typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef 
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 undefined4 __fastcall FUN_00447e60(int *arg1, int _edx, uint arg2, int *arg3);
-void __fastcall FUN_00447ee0(int arg1, int _edx, char arg2);
+void __fastcall PauseAnimationSystem_00447EE0(int arg1, int _edx, char arg2);
 void __fastcall SetMinAndMaxTickTimeDeltas_00447F40(int arg1, int _edx, int arg2, uint arg3);
 void __fastcall FUN_00447f70(int *arg1);
 void __fastcall FUN_00447f90(int arg1, int _edx, char arg2, undefined4 arg3);
-undefined4 __fastcall FUN_00448010(int arg1);
+undefined4 __fastcall Init_00448010(int arg1);
 void __fastcall FUN_004480b0(int arg1, int _edx, int *arg2);
 int FUN_00448130(...);
 int FUN_00448170(...);
@@ -37,8 +37,8 @@ int FUN_0044a520(...);
 int __fastcall FUN_0044aa00(int *arg1, int _edx, undefined4 arg2, uint arg3);
 int FUN_0044aa50(...);
 int FUN_0044abe0(...);
-int __fastcall FUN_0044b490(int arg1);
-/* WARNING: Removing unreachable block (ram,0x0044b64b) */ undefined4 __fastcall FUN_0044b620(int arg1);
+int __fastcall AsIGZSystemService_0044B490(int arg1);
+/* WARNING: Removing unreachable block (ram,0x0044b64b) */ undefined4 __fastcall GetRegionalCity_0044B620(int arg1);
 int FUN_0044b690(...);
 int FUN_0044b990(...);
 int SavePreferences_0044BDB0(...);
@@ -126,10 +126,10 @@ extern undefined PTR_PTR_00a81174;
 extern undefined PTR_PTR_00a866a8;
 
 undefined4 __fastcall FUN_00447e60(int *arg1, int _edx, uint arg2, int *arg3);
-void __fastcall FUN_00447ee0(int arg1, int _edx, char arg2);
+void __fastcall PauseAnimationSystem_00447EE0(int arg1, int _edx, char arg2);
 void __fastcall FUN_00447f70(int *arg1);
 void __fastcall FUN_00447f90(int arg1, int _edx, char arg2, undefined4 arg3);
-undefined4 __fastcall FUN_00448010(int arg1);
+undefined4 __fastcall Init_00448010(int arg1);
 void __fastcall FUN_004480b0(int arg1, int _edx, int *arg2);
 bool __fastcall FUN_00448650(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00448730(int *arg1);
@@ -143,7 +143,7 @@ undefined4 __fastcall FUN_004498c0(int arg1);
 void  FUN_004499d0(undefined4 arg1, undefined4 arg2);
 undefined4 * __fastcall FUN_0044a490(undefined4 *arg1, int _edx, undefined4 arg2);
 int __fastcall FUN_0044aa00(int *arg1, int _edx, undefined4 arg2, uint arg3);
-/* WARNING: Removing unreachable block (ram,0x0044b64b) */ undefined4 __fastcall FUN_0044b620(int arg1);
+/* WARNING: Removing unreachable block (ram,0x0044b64b) */ undefined4 __fastcall GetRegionalCity_0044B620(int arg1);
 
 #pragma code_seg(".text$00447F40")
 void __fastcall SetMinAndMaxTickTimeDeltas_00447F40(int arg1, int _edx, int arg2, uint arg3)
@@ -179,7 +179,7 @@ bool __fastcall FUN_00449550(int arg1)
 }
 
 #pragma code_seg(".text$0044B490")
-int __fastcall FUN_0044b490(int arg1)
+int __fastcall AsIGZSystemService_0044B490(int arg1)
 {
   return arg1 + -0x1c;
 }

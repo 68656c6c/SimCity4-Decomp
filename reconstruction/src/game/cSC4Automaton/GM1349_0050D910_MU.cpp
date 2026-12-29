@@ -11,7 +11,7 @@ struct Q337_0050D910 { virtual bool v0(unsigned id, A337_0050D910 **out); };
 struct A337_0050D910 { virtual void v0(); virtual void v1_0050D910(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6_0050D910(); virtual void v7_0050D910(); virtual void v8(); virtual void v9_0050D910(); virtual void v10_0050D910(); virtual void v11_0050D910(); virtual void v12_0050D910(); virtual void v13_0050D910(); virtual void v14_0050D910(); virtual void v15_0050D910(); virtual void v16_0050D910(); virtual void v17_0050D910(); virtual void v18(); virtual void v19_0050D910(); virtual void v20(E337_0050D910 *e); virtual void v21(S337_0050D910 *s); };
 struct P337_0050D910 { virtual void v0(); virtual void v1_0050D910(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6_0050D910(); virtual void v7_0050D910(); virtual int v8(int a); virtual void v9_0050D910(); virtual void v10_0050D910(); virtual void v11_0050D910(); virtual void v12_0050D910(); virtual void v13_0050D910(); virtual void v14_0050D910(); virtual void v15_0050D910(); virtual void v16_0050D910(); virtual void v17_0050D910(); virtual Q337_0050D910 *v18(int a); };
 #pragma code_seg(".text$0050D910")
-bool FUN_0050d910_0050D910(int p1, B337_0050D910 *p2, int p3, P337_0050D910 *p4)
+bool sPlayAnim_0050D910(int p1, B337_0050D910 *p2, int p3, P337_0050D910 *p4)
 {
     Q337_0050D910 *q = p4->v18(p4->v8(p1));
     A337_0050D910 *b = 0;

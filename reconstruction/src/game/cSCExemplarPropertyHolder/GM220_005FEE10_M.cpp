@@ -8,10 +8,10 @@ struct G220_H_005FEE10 {
     char pad_0xad[8];
     G220_Ent_005FEE10 *b, *e; char pad_0xad2[8];
     G220_Ow_005FEE10 *ow;
-    void F(G220_Cb_005FEE10 cb, void *ctx);
+    void EnumProperties(G220_Cb_005FEE10 cb, void *ctx);
 };
 #pragma code_seg(".text$005FEE10")
-void G220_H_005FEE10::F(G220_Cb_005FEE10 cb, void *ctx)
+void G220_H_005FEE10::EnumProperties(G220_Cb_005FEE10 cb, void *ctx)
 {
     G220_Ent_005FEE10 *last = e;
     for (G220_Ent_005FEE10 *p = b; p != last; ++p)

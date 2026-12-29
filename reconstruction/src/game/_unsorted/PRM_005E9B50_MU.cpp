@@ -12,10 +12,10 @@ void G144_rd_005E9B50_005E9B50(G144S_005E9B50_005E9B50 *s, unsigned char *p);
 struct G144_005E9B50_005E9B50 {
     char pad_u1[8]; unsigned char b8, b9, b10;
     bool Next_005E9B50(G144S_005E9B50_005E9B50 *s);
-    bool F(G144S_005E9B50_005E9B50 *s);
+    bool Read(G144S_005E9B50_005E9B50 *s);
 };
 #pragma code_seg(".text$005E9B50")
-bool G144_005E9B50_005E9B50::F(G144S_005E9B50_005E9B50 *s)
+bool G144_005E9B50_005E9B50::Read(G144S_005E9B50_005E9B50 *s)
 {
     unsigned short v;
     s->GetVer(&v);

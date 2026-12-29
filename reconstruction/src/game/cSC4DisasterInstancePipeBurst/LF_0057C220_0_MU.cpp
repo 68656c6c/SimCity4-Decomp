@@ -8,7 +8,7 @@ extern float DAT_00a867ac_0057C220;
 void __cdecl FUN_005fd4f0_0057C220(unsigned v, unsigned k, float *out);
 void __cdecl FUN_005fd3c0_0057C220(unsigned v, unsigned k, char *out);
 #pragma code_seg(".text$0057C220")
-void FUN_0057C220_0057C220()
+void ReadTuningParameters_0057C220()
 {
 	unsigned id[3];
 	G363Rec_0057C220 *p;

@@ -251,7 +251,7 @@ void __fastcall FUN_00575170(int param_1, int _edx, int *param_2);
 undefined4 *  FUN_00575670();
 undefined4 * __fastcall FUN_005756b0(undefined4 *param_1, int _edx, byte param_2);
 void __fastcall FUN_005756f0(int *param_1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  FUN_00575750();
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  ReadTuningParameters_00575750();
 void __fastcall FUN_00575890(int param_1, int _edx, undefined4 param_2, undefined4 param_3, undefined4 param_4, undefined4 *param_5);
 undefined4 __fastcall FUN_00575ac0(int param_1, int _edx, char *param_2, char *param_3);
 void __fastcall FUN_00575c40(int param_1);
@@ -270,7 +270,7 @@ undefined4 * __fastcall FUN_00576fd0(undefined4 *param_1, int _edx, byte param_2
 undefined4 __fastcall FUN_00577010(int param_1);
 undefined4 __fastcall FUN_005770e0(uint param_1);
 undefined4 *  FUN_00577200();
-void __fastcall FUN_00577250(int param_1);
+void __fastcall AttractDisasterEffect_00577250(int param_1);
 void __fastcall FUN_00577280(int param_1);
 undefined4 * __fastcall FUN_005772b0(undefined4 *param_1, int _edx, int *param_2, undefined4 param_3);
 undefined4 * __fastcall FUN_00577310(undefined4 *param_1, int _edx, byte param_2);

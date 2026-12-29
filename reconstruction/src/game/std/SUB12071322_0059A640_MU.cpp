@@ -6,7 +6,7 @@ template <class T> struct W_prmw_0059A640_0059A640 { T v; W_prmw_0059A640_0059A6
 struct Sink_a730_0059A640_0059A640 { D4_0059A640_0059A640(a) D4_0059A640_0059A640(b) D4_0059A640_0059A640(c) D4_0059A640_0059A640(d) D4_0059A640_0059A640(e) virtual void go(char *, int, int); };
 struct Obj_a730_0059A640_0059A640 { char pad_0xad[0x90]; Sink_a730_0059A640_0059A640 *s; char pad_0x94[0x49c - 0x94]; W_prmw_0059A640_0059A640<int> x; };
 struct V3_a730_0059A640_0059A640 { char *b, *e, *c; char FUN_00408420_0059A640_0059A640(int, int, int *); };
-int __cdecl FUN_0067bc70_0059A640_0059A640(void *);
+int __cdecl ParseUint_0067BC70_0059A640_0059A640(void *);
 void __cdecl FUN_0067a250_0059A640_0059A640(char *, const char *);
 __declspec(noreturn) void __stdcall FUN_009ef84f_0059A640_0059A640(void *, void *);
 int __cdecl FUN_009f0543_0059A640_0059A640(int);
@@ -22,8 +22,8 @@ void __stdcall FUN_0059a640_0059A640_0059A640(std::vector<cRZString> *args, Obj_
         FUN_0067a250_0059A640_0059A640(buf, "Wrong number of arguments");
         FUN_009ef84f_0059A640_0059A640(buf, &DAT_00b024f4_0059A640_0059A640);
     }
-    int a = FUN_0067bc70_0059A640_0059A640(&(*args)[1]);
-    int b = FUN_0067bc70_0059A640_0059A640(&(*args)[2]);
+    int a = ParseUint_0067BC70_0059A640_0059A640(&(*args)[1]);
+    int b = ParseUint_0067BC70_0059A640_0059A640(&(*args)[2]);
     std::string *q = &(*args)[3];
     std::string str(q->begin(), q->end());
     for (char *c = str.begin(); c != str.end(); ++c)

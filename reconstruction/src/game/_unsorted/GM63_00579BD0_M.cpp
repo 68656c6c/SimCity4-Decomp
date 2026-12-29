@@ -6,10 +6,10 @@ struct G63P_00579BD0 {
 };
 struct G63S_00579BD0 {
 	char pad_0xad[8];
-	void F(int x);
+	void Extinguish(int x);
 };
 #pragma code_seg(".text$00579BD0")
-void G63S_00579BD0::F(int x)
+void G63S_00579BD0::Extinguish(int x)
 {
 	G63P_00579BD0 *p = (G63P_00579BD0 *)((char *)this - 8);
 	p->V8(p->Look_00579A20(x));

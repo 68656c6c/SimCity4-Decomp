@@ -3,10 +3,10 @@ void __cdecl G154_Send_00603040(void *dst, unsigned id, unsigned v, int z);
 struct G154_Cls_00424BD0 {
     char pad_0xad[0x54];
     int state;
-    void F(G154_P_00424BD0 *p, void *dst);
+    void GetJobTitle(G154_P_00424BD0 *p, void *dst);
 };
 #pragma code_seg(".text$00424BD0")
-void G154_Cls_00424BD0::F(G154_P_00424BD0 *p, void *dst)
+void G154_Cls_00424BD0::GetJobTitle(G154_P_00424BD0 *p, void *dst)
 {
     if (p) {
         int v = *p->V11();

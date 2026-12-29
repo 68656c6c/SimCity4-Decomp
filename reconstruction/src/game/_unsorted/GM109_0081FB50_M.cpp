@@ -61,10 +61,10 @@ struct G109C_0081FB50 {
     virtual void s59();
     virtual void s60();
     virtual void B(int a,int b);
-    void F(int a,int b,int c);
+    void Connect(int a,int b,int c);
 };
 #pragma code_seg(".text$0081FB50")
-void G109C_0081FB50::F(int a,int b,int c)
+void G109C_0081FB50::Connect(int a,int b,int c)
 {
     A(a);
     B(b,c);

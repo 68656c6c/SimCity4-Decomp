@@ -13,10 +13,10 @@ struct G126T_007E6380 {
   char pad_0x179[0x364 - 0x179];
   int lo;
   int hi;
-  bool Fn_007E6380(int a, int b);
+  bool SetZoomAndRotation(int a, int b);
 };
 #pragma code_seg(".text$007E6380")
-bool G126T_007E6380::Fn_007E6380(int a, int b)
+bool G126T_007E6380::SetZoomAndRotation(int a, int b)
 {
     if (a < lo) a = lo;
     else if (a > hi) a = hi;

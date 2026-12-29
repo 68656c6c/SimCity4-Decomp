@@ -39,14 +39,14 @@ inline AR7786_00778630<W7786_00778630> GetW7786_00778630(W7786_00778630 *d)
     return r;
 }
 extern App7786_00778630 *DAT_00b43c94_00778630;
-struct S778_00778630 {
+struct cSC4NewRegionDialog_00778630 {
     char pad_0xad[0xc]; W7786_00778630 *c;
     bool FUN_00777e50_00778630(ZRS7786_00778630 *);
     void FUN_00778390_00778630();
-    void F();
+    void GZOnAttach();
 };
 #pragma code_seg(".text$00778630")
-void S778_00778630::F()
+void cSC4NewRegionDialog_00778630::GZOnAttach()
 {
     W7786_00778630 *d = c->f8c(0x2000);
     W7786_00778630 *w = GetW7786_00778630(d);

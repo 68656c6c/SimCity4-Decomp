@@ -50,10 +50,10 @@ struct C005808B0_005808B0 {
     S005808B0_005808B0 sub;
     void F_00580550_005808B0(unsigned id, int a, int b, int c);
     void F_00580760_005808B0();
-    bool F(int a, int b, unsigned flags);
+    bool OnMouseDownL(int a, int b, unsigned flags);
 };
 #pragma code_seg(".text$005808B0")
-bool C005808B0_005808B0::F(int y, int x, unsigned flags)
+bool C005808B0_005808B0::OnMouseDownL(int y, int x, unsigned flags)
 {
     F_00580550_005808B0(0x8a10611d, y, x, sub.GetT_00890198());
     if (m1c->Q(y, x, &m34, 0)) {

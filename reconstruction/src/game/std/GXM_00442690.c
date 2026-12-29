@@ -255,7 +255,7 @@ undefined4 __fastcall FUN_00441360(uint param_1, int _edx, int *param_2, undefin
 void __fastcall FUN_00441bd0(int param_1);
 undefined1 __fastcall FUN_00441c50(int *param_1, int _edx, undefined4 *param_2, undefined4 *param_3);
 void __fastcall FUN_00441e50(int *param_1);
-/* WARNING: Removing unreachable block (ram,0x004420de) */ void __fastcall FUN_00441ee0(int *param_1);
+/* WARNING: Removing unreachable block (ram,0x004420de) */ void __fastcall exit_to_region_00441EE0(int *param_1);
 undefined4 __fastcall FUN_00442120(int *param_1, int _edx, undefined4 param_2, int param_3);
 void __fastcall FUN_00442200(int param_1);
 undefined4 * __fastcall FUN_004422a0(undefined4 *param_1, int _edx, int param_2, uint param_3, undefined4 param_4);

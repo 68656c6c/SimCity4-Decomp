@@ -3,10 +3,10 @@ struct G181_0082BAB0_N_0082BAB0 { G181_0082BAB0_N_0082BAB0* next; G181_0082BAB0_
 struct G181_0082BAB0 {
   char pad_0xad[0x20];
   G181_0082BAB0_N_0082BAB0* head;
-  bool M(int a, int b);
+  bool CreateEngine(int a, int b);
 };
 #pragma code_seg(".text$0082BAB0")
-bool G181_0082BAB0::M(int a, int b)
+bool G181_0082BAB0::CreateEngine(int a, int b)
 {
   G181_0082BAB0_N_0082BAB0* end = head;
   for (G181_0082BAB0_N_0082BAB0* n = end->next; n != end; n = n->next)

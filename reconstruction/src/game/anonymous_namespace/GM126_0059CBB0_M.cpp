@@ -5,7 +5,7 @@ void G126F_0067a660(void *g, char **a, int n);
 float G126F_0067bba0(char *p);
 void G126F_00597db0(char **a, G126O_0059CBB0 *b);
 #pragma code_seg(".text$0059CBB0")
-void __stdcall G126Fn_0059CBB0(char **a, G126O_0059CBB0 *b)
+void __stdcall Parse_0059CBB0(char **a, G126O_0059CBB0 *b)
 {
     char **o = a;
     G126F_0067a660(&DAT_00b22d2c, o, 1);

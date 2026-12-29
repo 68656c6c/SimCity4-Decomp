@@ -7,16 +7,16 @@ struct ARC_0080C780 {
     G198S_0080C780 *mp;
     __forceinline void Set(G198S_0080C780 *p) { G198S_0080C780 *o = mp; if (p != o) { if (p) p->AddRef(); mp = p; if (o) o->Release(); } }
 };
-struct G198_0080C780 {
+struct cSC4OrdinanceProReadingCampaign {
     char pad_0xad[0x80];
     __int64 m80;
     float m88;
     char pad_0x8c[0xa0 - 0x8c];
     ARC_0080C780 ma0;
-    int F();
+    int GetCurrentMonthlyIncome();
 };
 #pragma code_seg(".text$0080C780")
-int G198_0080C780::F()
+int cSC4OrdinanceProReadingCampaign::GetCurrentMonthlyIncome()
 {
     if (!ma0.mp)
     {

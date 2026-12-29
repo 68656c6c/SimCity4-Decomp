@@ -48,7 +48,7 @@ int FUN_00673600(...);
 int FUN_00673810(...);
 int FUN_00673940(...);
 int FUN_00673bb0(...);
-int FUN_00673cf0(...);
+int processINI_00673CF0(...);
 undefined4  FUN_006750f0(uint arg1);
 undefined4  FUN_00675170(uint arg1);
 int FUN_006759b0(...);

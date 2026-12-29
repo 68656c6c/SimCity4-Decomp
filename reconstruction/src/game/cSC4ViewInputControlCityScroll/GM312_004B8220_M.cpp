@@ -3,7 +3,7 @@ struct G312Svc_004B8220 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtua
 extern G312Svc_004B8220* DAT_00b43ca8;
 void FUN_005fd480(unsigned v, unsigned k, unsigned* out);
 #pragma code_seg(".text$004B8220")
-void __fastcall G312_004B8220(char* self)
+void __fastcall ReadTunableValues_004B8220(char* self)
 {
 	G312Rec_004B8220* p;
 	unsigned id[3];

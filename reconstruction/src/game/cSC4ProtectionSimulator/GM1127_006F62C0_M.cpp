@@ -242,7 +242,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 void __fastcall FUN_006f61f0(int *arg1, int _edx, undefined4 arg2);
-void __fastcall FUN_006f6250(int *arg1, int _edx, int *arg2);
+void __fastcall DoOccupantChanged_006F6250(int *arg1, int _edx, int *arg2);
 char __fastcall DoMessage_006F62C0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006f64f0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006f65d0(undefined4 *arg1);
@@ -257,7 +257,7 @@ void __fastcall FUN_006f7e00(int arg1, int _edx, int *arg2, undefined4 arg3, und
 undefined4 __fastcall FUN_006f7e80(int arg1, int _edx, int *arg2, int arg3);
 uint  FUN_006f7ff0(undefined4 arg1, uint arg2, uint arg3, int arg4);
 void __fastcall FUN_006f8070(int arg1);
-void __fastcall FUN_006f8290(int arg1, int _edx, int *arg2, undefined4 arg3, undefined4 arg4, char arg5);
+void __fastcall SetOccupantFundingPercentages_006F8290(int arg1, int _edx, int *arg2, undefined4 arg3, undefined4 arg4, char arg5);
 void __fastcall FUN_006f8360(int arg1, int _edx, int *arg2, undefined4 arg3, undefined4 arg4, char arg5);
 undefined4 __fastcall FUN_006f84c0(int arg1, int _edx, int arg2);
 undefined4  FUN_006f8570(int arg1);

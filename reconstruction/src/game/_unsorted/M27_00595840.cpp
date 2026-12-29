@@ -35,7 +35,7 @@ void FUN_00677290();
 extern u32 PTR_FUN_00a9f7b4[];
 int FUN_00675f50();
 
-bool __fastcall FUN_005916c0(int t, int dummy, char *s);
+bool __fastcall HasVisualEffect_005916C0(int t, int dummy, char *s);
 u32 FUN_005919b0();
 void __fastcall FUN_005921b0(int t);
 u32 __fastcall FUN_005939b0(int t, int dummy, char *s, u32 *out);

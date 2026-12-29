@@ -4,10 +4,10 @@ struct G169V_006D78B0 { int begin; void Resize(int n, int *fill); };
 struct G169_006D78B0 {
     char pad_0xad[4]; char a4; char pad_0x5[0xb8 - 5]; int b8, bc; char pad_0xc0[0xf4 - 0xc0];
     G169V_006D78B0 v1; char pad_0xf8[0x100 - 0xf8]; G169V_006D78B0 v2; char pad_0x104[0x10c - 0x104]; int c10c, c110;
-    bool F();
+    bool Init();
 };
 #pragma code_seg(".text$006D78B0")
-bool G169_006D78B0::F()
+bool G169_006D78B0::Init()
 {
     if (a4 == 0) {
         a4 = 1;

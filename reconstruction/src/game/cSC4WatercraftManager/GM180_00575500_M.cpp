@@ -18,10 +18,10 @@ struct G180_Sec_00575500 {
 	char pad_0xad[0xa7c];
 	char flag;
 	bool Base(G180_Msg_00575500 *m);   // 0x00506970
-	int F(G180_Msg_00575500 *m);
+	int DoMessage(G180_Msg_00575500 *m);
 };
 #pragma code_seg(".text$00575500")
-int G180_Sec_00575500::F(G180_Msg_00575500 *m)
+int G180_Sec_00575500::DoMessage(G180_Msg_00575500 *m)
 {
 	bool b = false;
 	switch (m->Type()) {

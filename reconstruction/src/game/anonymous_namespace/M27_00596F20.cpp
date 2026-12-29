@@ -18,10 +18,10 @@ char FUN_00418a40(int, void*);
 extern char DAT_00a80bf0[];
 void FUN_00677290();
 extern u32 PTR_FUN_00a9fed4[];
-float FUN_0067bba0(int);
+float ParseFloat_0067BBA0(int);
 void FUN_0067a660(void*, int*, int);
 char FUN_0067a7d0(void*, int*, const char*, int);
-void FUN_0067bc70(int);
+void ParseUint_0067BC70(int);
 
 void __fastcall FUN_00596e70(int *t, int dummy, u32 p2, int p3);
 void FUN_00596f40(int p);

@@ -111,10 +111,10 @@ struct Riot9_0057DFE0 {
   char p5c[8];
   char curve[4];
   void Update();
-  void FUN_0057dc20_0057DFE0(Obj9_0057DFE0*, unsigned);
+  void UpdateRiotEffects_0057DC20_0057DFE0(Obj9_0057DFE0*, unsigned);
   void FUN_0057dd00_0057DFE0(int, int, int);
   void FUN_0057d300_0057DFE0(Ref9_0057DFE0*, int, int);
-  int FUN_0057d390_0057DFE0();
+  int UpdatePhase_0057D390_0057DFE0();
 };
 __forceinline int Flr9_0057DFE0(float f)
 {
@@ -173,7 +173,7 @@ void Riot9_0057DFE0::Update()
             if (!(ph == cur->phase))
             {
                 cur->phase = ph;
-                FUN_0057dc20_0057DFE0(cur->obj, ph);
+                UpdateRiotEffects_0057DC20_0057DFE0(cur->obj, ph);
                 if (ph >= limit)
                 {
                     done = true;
@@ -283,7 +283,7 @@ void Riot9_0057DFE0::Update()
         }
         while (it != list);
     }
-    FUN_0057d390_0057DFE0();
+    UpdatePhase_0057D390_0057DFE0();
 }
 #pragma code_seg()
 // submitted: ploppable-llama; model claude-opus-5-5

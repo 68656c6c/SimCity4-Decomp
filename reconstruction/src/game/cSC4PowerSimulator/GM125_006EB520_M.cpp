@@ -3,10 +3,10 @@ struct G125Svc_006EB520 { virtual void a0(); virtual void a1(); virtual void a2(
 struct G125Obj_006EB520 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual int Id(); };
 extern G125Svc_006EB520 *DAT_00b43d64;
 struct G125X_006EB520 {
-    bool F(G125Obj_006EB520 *o, int *out);
+    bool GetPowerPlantFundingPercentage(G125Obj_006EB520 *o, int *out);
 };
 #pragma code_seg(".text$006EB520")
-bool G125X_006EB520::F(G125Obj_006EB520 *o, int *out)
+bool G125X_006EB520::GetPowerPlantFundingPercentage(G125Obj_006EB520 *o, int *out)
 {
     G125S_006EB520 s; s.last = 0; G125Svc_006EB520 *g = DAT_00b43d64; if (g->Q(o->Id(), 0xca58e540, &s)) { *out = s.last; return true; } return false;
 }

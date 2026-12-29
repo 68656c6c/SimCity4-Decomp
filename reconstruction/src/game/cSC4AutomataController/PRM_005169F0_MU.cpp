@@ -125,7 +125,7 @@ struct G158_005169F0_005169F0 {
   struct N { N *next; N *prev; G158O_005169F0_005169F0 *v; } *h;
   W_prmw_005169F0<int> f48;
   G158O_005169F0_005169F0 *p4c;
-  bool F();
+  bool Shutdown();
   void Clear();
 };
 void __cdecl G158Free_0090CF63_005169F0(void *p);
@@ -142,7 +142,7 @@ __forceinline void G158_005169F0_005169F0::Clear()
     f48 = 0;
 }
 #pragma code_seg(".text$005169F0")
-bool G158_005169F0_005169F0::F()
+bool G158_005169F0_005169F0::Shutdown()
 {
     M48_005169F0(0);
     if (on)

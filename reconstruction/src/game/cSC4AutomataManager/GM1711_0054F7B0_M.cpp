@@ -29,7 +29,7 @@ int FUN_00552d00(...);
 int FUN_00552de0(...);
 int FUN_00553300(...);
 int FUN_00553370(...);
-void __fastcall FUN_00553570(int arg1, int _edx, int *arg2);
+void __fastcall Write_00553570(int arg1, int _edx, int *arg2);
 int FUN_005535d0(...);
 void __fastcall FUN_00553720(int *arg1);
 void __fastcall FUN_00553780(int arg1, int _edx, int *arg2);

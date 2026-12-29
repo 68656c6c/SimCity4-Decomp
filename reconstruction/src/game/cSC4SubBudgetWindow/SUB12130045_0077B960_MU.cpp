@@ -45,7 +45,7 @@ struct SLBuf_0077B960 {
     void dtor(); char _dbs_prm[16]; };
 struct RStr_0077B960 { void* vt; char* b; char* e; char* c; int x; };
 #pragma code_seg(".text$0077B960")
-void __stdcall FUN_0077b960_0077B960(Win* a1, int a2, int a3, int a4, int a5, int a6, char a7)
+void __stdcall add_image_button2_0077B960(Win* a1, int a2, int a3, int a4, int a5, int a6, char a7)
 {
     SLBuf_0077B960 buf;
     buf.init(0, 0x46a006b0, a5, 1, 0);

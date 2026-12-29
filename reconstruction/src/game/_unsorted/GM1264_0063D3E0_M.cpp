@@ -22,14 +22,14 @@ struct G217I_0063D3E0 {
     virtual void v12();
     virtual void S13(cRZString_0063D3E0 *s, void (__cdecl *cb)(), void *d);
 };
-void __cdecl FUN_0063d1e0();
+void __cdecl AddRuleOverrides_0063D1E0();
 extern char DAT_00b466d0[];
 struct G1264W_0063D3E0 { static void __cdecl F(G217I_0063D3E0 *w, const char *name); };
 #pragma code_seg(".text$0063D3E0")
 void __cdecl G1264W_0063D3E0::F(G217I_0063D3E0 *w, const char *name)
 {
     cRZString_0063D3E0 t(name);
-    w->S13(&t, FUN_0063d1e0, DAT_00b466d0);
+    w->S13(&t, AddRuleOverrides_0063D1E0, DAT_00b466d0);
 }
 #pragma code_seg()
 

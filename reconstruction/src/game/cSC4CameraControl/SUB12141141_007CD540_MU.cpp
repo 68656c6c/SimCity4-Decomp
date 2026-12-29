@@ -19,7 +19,7 @@ extern Vw_007CD540 *DAT_00b43dd8_007CD540;
 struct Pr_007CD540 { int a, b; };
 struct Cam_007CD540 {
     char a[0xc]; int m0c; char b[0x100 - 0x10]; Pr_007CD540 m100; Pr_007CD540 m108; Pr_007CD540 m110;
-    void FUN_007cc000_007CD540(int); void FUN_007cbe40_007CD540(); void FUN_007cc290_007CD540(); void FUN_007ccc60_007CD540(); void FUN_007cd000_007CD540();
+    void SendPreViewChangeMessage_007CC000_007CD540(int); void FUN_007cbe40_007CD540(); void FUN_007cc290_007CD540(); void FUN_007ccc60_007CD540(); void FUN_007cd000_007CD540();
     char F(int n);
 };
 #pragma code_seg(".text$007CD540")
@@ -32,7 +32,7 @@ char Cam_007CD540::F(int n)
         m110 = m108;
         if (m0c)
         {
-            FUN_007cc000_007CD540(2);
+            SendPreViewChangeMessage_007CC000_007CD540(2);
             FUN_007cbe40_007CD540();
             FUN_007cc290_007CD540();
             if (DAT_00b43dd8_007CD540)

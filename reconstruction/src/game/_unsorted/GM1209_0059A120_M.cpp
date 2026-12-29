@@ -8,7 +8,7 @@ struct FV { float* b; float* c; float* e;
  void m464180(float*, float*);
  void m676cc0(float*, float*, float*, int, int);
 };
-float FUN_0067bba0(int);
+float ParseFloat_0067BBA0(int);
 #pragma code_seg(".text$0059A120")
 void __stdcall FUN_0059a120(int *a, char *b)
 {
@@ -21,7 +21,7 @@ void __stdcall FUN_0059a120(int *a, char *b)
     while (u < (u32)((DAT_00b22d30 - (int)DAT_00b22d2c) >> 2))
     {
         int c2 = *a;
-        float v = FUN_0067bba0(c2 + DAT_00b22d2c[u] * 0x14);
+        float v = ParseFloat_0067BBA0(c2 + DAT_00b22d2c[u] * 0x14);
         ((std::vector<float> *)c_123)->push_back(v);
         u++;
     }

@@ -118,10 +118,10 @@ struct G158_00743FA0_00743FA0 {
     char pad_0xad2[8];
     unsigned stride;
     __forceinline bool In(unsigned x, unsigned y) { return x < w && y < h; }
-    bool F(unsigned x, unsigned y);
+    bool CellHasWater(unsigned x, unsigned y);
 };
 #pragma code_seg(".text$00743FA0")
-bool G158_00743FA0_00743FA0::F(unsigned x, unsigned y)
+bool G158_00743FA0_00743FA0::CellHasWater(unsigned x, unsigned y)
 {
     if (!In(x, y)) return false;
     unsigned i = stride * y + x;

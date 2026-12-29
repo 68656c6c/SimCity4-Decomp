@@ -163,10 +163,10 @@ G197MS_006858E0 *__cdecl FUN_00913b97();
 struct G197Pri_006858E0 { void SetKey_00685840(void *k); };
 struct G197V_006858E0 { char pad_0x0[0x10c]; G197Tb_006858E0 * f_0x10c; 
     bool Base_0099CCF0(G197Msg_006858E0 *m);
-    bool F(G197Msg_006858E0 *m);
+    bool DoMessage(G197Msg_006858E0 *m);
 };
 #pragma code_seg(".text$006858E0")
-bool G197V_006858E0::F(G197Msg_006858E0 *m)
+bool G197V_006858E0::DoMessage(G197Msg_006858E0 *m)
 {
     G197Msg_006858E0 *mm = *(G197Msg_006858E0 * volatile *)&m;
     struct { int B; int a; int b; int u0; int u1; } L;

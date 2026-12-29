@@ -6,10 +6,10 @@ struct G213C_006EB420 { virtual void a0(); virtual void a1(); virtual void a2();
 struct G213Q_006EB420 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual G213C_006EB420 *Ctx(); };
 struct G213_006EB420 {
 	int G(G213Q_006EB420 *o);
-	bool F(G213Q_006EB420 *o, int *out1, int *out2);
+	bool GetOccupantPowerProduced(G213Q_006EB420 *o, int *out1, int *out2);
 };
 #pragma code_seg(".text$006EB420")
-bool G213_006EB420::F(G213Q_006EB420 *o, int *out1, int *out2)
+bool G213_006EB420::GetOccupantPowerProduced(G213Q_006EB420 *o, int *out1, int *out2)
 {
 	G213C_006EB420 *c = o->Ctx();
 	if (c->QI(0x27812852)) {

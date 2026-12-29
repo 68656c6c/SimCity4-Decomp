@@ -34,10 +34,10 @@ struct BSel {
     W* win;
     W* c10;
     W* c14;
-    char FUN_00769420();
+    char Init();
 };
 #pragma code_seg(".text$00769420")
-char BSel::FUN_00769420()
+char BSel::Init()
 {
     if (!inited) {
         W* c;

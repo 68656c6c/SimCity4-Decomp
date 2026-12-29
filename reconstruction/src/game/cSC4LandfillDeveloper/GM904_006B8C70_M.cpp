@@ -35,7 +35,7 @@ int FUN_006b8ad0(...);
 undefined4  FUN_006b8b10();
 undefined4 __fastcall FUN_006b8b20(int *arg1, int _edx, uint arg2, int *arg3);
 int FUN_006b8c30(...);
-void  FUN_006b8c70();
+void  ReadTuningParams_006B8C70();
 void __fastcall FUN_006b8d50(int *arg1, int _edx, float *arg2);
 void  FUN_006b8f10();
 /* WARNING: Type propagation algorithm not settling */ void __fastcall FUN_006b8f20(int arg1);
@@ -47,7 +47,7 @@ int FUN_006b9600(...);
 int FUN_006b96e0(...);
 int FUN_006b9780(...);
 void __fastcall FUN_006b9820(int arg1, int _edx, uint *arg2, uint *arg3);
-undefined4  FUN_006b9840();
+undefined4  GetSimulatorType_006B9840();
 undefined8 __fastcall FUN_006b9850(int arg1);
 undefined4 __fastcall FUN_006b9880(int arg1, int _edx, int *arg2);
 int FUN_006b98e0(...);
@@ -223,7 +223,7 @@ struct R6B8C70 { virtual void a0(); virtual void a1(); virtual void Release(); v
   virtual void a4(); virtual void a5(); virtual void a6(); virtual int Get1C(); };
 struct M6B8C70 { virtual void a0(); virtual void a1(); virtual void vfn_0x8();
   virtual bool Get(int *key, unsigned id, R6B8C70 **out, int a, int b); };
-void  FUN_006b8c70()
+void  ReadTuningParams_006B8C70()
 {
   int u2;
   R6B8C70 *res;

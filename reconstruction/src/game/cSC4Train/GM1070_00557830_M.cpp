@@ -17,8 +17,8 @@ struct C55 {
     float m5c;
     char pad_0xad2[0x18c];
     int m1ec;
-    float FUN_00505ab0();
-    float FUN_00557830();
+    float GetSpeedModifier_00505AB0();
+    float GetSpeedModifier();
 };
 __forceinline float Clamp55(float v)
 {
@@ -27,9 +27,9 @@ __forceinline float Clamp55(float v)
     return v;
 }
 #pragma code_seg(".text$00557830")
-float C55::FUN_00557830()
+float C55::GetSpeedModifier()
 {
-    float base = FUN_00505ab0();
+    float base = GetSpeedModifier_00505AB0();
     if (m1ec != 0 && !S31(0x40)) {
         double a = asin(m5c);
         if (m5c > DAT_00a81054)

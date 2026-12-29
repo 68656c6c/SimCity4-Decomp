@@ -20,11 +20,11 @@ struct G174_A3_005F5E20 {
     char pad_0xa1[0x540 - 0xa1];
     G174_Tx_005F5E20* tex[10];
     G174_Vec_005F5E20 vec;
-    bool F();
+    bool Shutdown();
     void Base_005EE160();
 };
 #pragma code_seg(".text$005F5E20")
-bool G174_A3_005F5E20::F()
+bool G174_A3_005F5E20::Shutdown()
 {
     if (Chk()) {
         char* p = (char*)this - 0xc;

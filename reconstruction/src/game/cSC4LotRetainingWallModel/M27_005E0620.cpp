@@ -26,7 +26,7 @@ undefined4 *  FUN_005e1390(int arg1, undefined4 *arg2, undefined4 *arg3);
 int FUN_005e1400(...);
 void  FUN_005e1490();
 void __fastcall FUN_005e14c0(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_005e14f0(int arg1, int _edx, uint *arg2);
+void __fastcall GetSortValue_005E14F0(int arg1, int _edx, uint *arg2);
 void  FUN_005e1520(float *arg1, int arg2, int *arg3, int *arg4);
 void __fastcall FUN_005e1620(int arg1, int _edx, int arg2, int *arg3);
 void __fastcall FUN_005e16e0(int arg1);
@@ -112,7 +112,7 @@ int FUN_007257c0(...);
 int FUN_00725810(...);
 int FUN_007c61a0(...);
 int FUN_007d2990(...);
-int FUN_007d2b50(...);
+int PackRenderState_007D2B50(...);
 int FUN_007d2d20(...);
 int FUN_007d3030(...);
 int FUN_007d30b0(...);
@@ -254,7 +254,7 @@ void __fastcall FUN_005e14c0(int arg1, int _edx, undefined4 *arg2)
 }
 
 #pragma code_seg(".text$005E14F0")
-void __fastcall FUN_005e14f0(int arg1, int _edx, uint *arg2)
+void __fastcall GetSortValue_005E14F0(int arg1, int _edx, uint *arg2)
 {
   if (*(undefined4 **)(arg1 + -0x14) != (undefined4 *)0x0) {
     *arg2 = *(uint *)**(undefined4 **)(arg1 + -0x14) | 0x2a86;

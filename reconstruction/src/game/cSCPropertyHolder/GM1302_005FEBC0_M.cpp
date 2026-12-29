@@ -5,10 +5,10 @@ unsigned *__cdecl G120_LB_005FE940(unsigned *first, unsigned *last, G120K_005FEB
 struct G120_005FEBC0 {
     char pad_0xad[8];
     G120V_005FEBC0 v;
-    bool M(unsigned a, unsigned key);
+    bool RemoveProperty(unsigned a, unsigned key);
 };
 #pragma code_seg(".text$005FEBC0")
-bool G120_005FEBC0::M(unsigned a, unsigned key)
+bool G120_005FEBC0::RemoveProperty(unsigned a, unsigned key)
 {
     G120K_005FEBC0 kk;
     unsigned *e = v.e;

@@ -71,10 +71,10 @@ struct G223_00657860_00657860 {
     char pad_u3[0x98]; G223Sol_00657860_00657860 *sb;
     char pad_0x9c[0x124 - 0x9c]; G223Sat_00657860_00657860 sat;
     G223Cell_00657860_00657860 *Get_00633220_00657860(unsigned id);
-    void F(unsigned id);
+    void InsertNetworkSpecificConstraintsForCell(unsigned id);
 };
 #pragma code_seg(".text$00657860")
-void G223_00657860_00657860::F(unsigned id)
+void G223_00657860_00657860::InsertNetworkSpecificConstraintsForCell(unsigned id)
 {
     G223Cell_00657860_00657860 *c = Get_00633220_00657860(id);
     if (!c || c->f53)

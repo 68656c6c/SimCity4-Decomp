@@ -292,7 +292,7 @@ uint FUN_00578390();
 uint FUN_005d17c0();
 uint FUN_005e55e0();
 uint FUN_005e5620();
-uint FUN_00665e80();
+uint PickColor_00665E80();
 uint FUN_00666140();
 uint FUN_006679b0();
 uint FUN_006679f0();

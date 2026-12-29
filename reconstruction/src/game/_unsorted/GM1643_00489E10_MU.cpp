@@ -88,7 +88,7 @@ void __fastcall FUN_0048a170_00489E10(int arg1, int _edx, int arg2, int arg3);
 int FUN_0048a1b0_00489E10(...);
 int FUN_0048a2d0_00489E10(...);
 undefined4  FUN_0048a320_00489E10(uint arg1);
-void  FUN_0048a370_00489E10();
+void  ClearLotConfigurationSet_0048A370_00489E10();
 int FUN_0048a460_00489E10(...);
 int FUN_0048a4b0_00489E10(...);
 int FUN_0048a520_00489E10(...);

@@ -313,7 +313,7 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_0050f140(int *arg1, int _edx, int arg2);
+void __fastcall SetAutomataGroup_0050F140(int *arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_0050f790(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0050feb0(int arg1, int _edx, int *arg2, ushort arg3);
 char __fastcall FUN_005101d0(int *arg1);
@@ -379,7 +379,7 @@ uint FUN_00510de0(...);
 uint FUN_00511040(...);
 uint FUN_00511960(...);
 uint FUN_00512c80(...);
-uint FUN_00512cf0(...);
+uint ReadTuningParameters_00512CF0(...);
 uint FUN_00513ff0(...);
 uint FUN_0051c3b0(...);
 uint FUN_0051ca60(...);
@@ -510,7 +510,7 @@ char StaticInit_00513910()
       { RZS513 s; VC2(p,3,0x6bb354c7,s.FUN_00408480(*(int *)&PTR_s_NoCSI_00b0994c)); }
       { RZS513 s; VC2(p,3,0xcc478b79,s.FUN_00408480(*(int *)&PTR_s_Casper_00b09950)); }
     }
-    FUN_00512cf0();
+    ReadTuningParameters_00512CF0();
   }
   (*(int *)&DAT_00b21b88)++;
   return 1;

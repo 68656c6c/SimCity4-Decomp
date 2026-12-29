@@ -23,10 +23,10 @@ struct G124_007BF490 {
     int vptr; unsigned id;
     char pad_0x8[0xdc - 8];
     G124P_007BF490 sub;
-    bool Do(G124Msg_007BF490 *m);
+    bool DoMessage(G124Msg_007BF490 *m);
 };
 #pragma code_seg(".text$007BF490")
-bool G124_007BF490::Do(G124Msg_007BF490 *m)
+bool G124_007BF490::DoMessage(G124Msg_007BF490 *m)
 {
     unsigned t = m->Id();
     if (t == 0x89efa536) {

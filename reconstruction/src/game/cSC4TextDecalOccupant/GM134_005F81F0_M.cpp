@@ -25,10 +25,10 @@ struct G134C_005F81F0 {
     int fa8;
     int fac;
     void H_005E8B90(unsigned fl);
-    void F(unsigned fl);
+    void SetAllFlags(unsigned fl);
 };
 #pragma code_seg(".text$005F81F0")
-void G134C_005F81F0::F(unsigned fl)
+void G134C_005F81F0::SetAllFlags(unsigned fl)
 {
     unsigned d = f2f ^ fl;
     if ((d & 2) && (fl & 2) && !DAT_00b43db8->S28()) {

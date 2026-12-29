@@ -141,7 +141,7 @@ struct Sim {
   V16 V4 V4 V4 virtual void f28(int);
   char a[4]; Svc m8; char m24[8]; char m2c; char b[7]; int m34; char c[4]; int m3c; char d[8];
   Tm m48; Tm m60; char e[0x80]; Mf8* mf8; char f[0x18]; int m114[33]; char g[0x18]; int m1b0[11];
-  void FUN_007025b0();
+  void ReadSimulatorTunableValues_007025B0();
   void FUN_00702430(int);
   char Init();
 };
@@ -154,7 +154,7 @@ char Sim::Init()
     m2c = 1;
     m34 = 1;
     m8.FUN_00949ade();
-    FUN_007025b0();
+    ReadSimulatorTunableValues_007025B0();
     if (mf8 == 0) {
       mf8 = DAT_00b43ccc;
       mf8->f1();

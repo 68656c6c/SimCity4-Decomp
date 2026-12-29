@@ -241,7 +241,7 @@ typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; e
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall FUN_00514d90(int *param_1);
+void __fastcall DoAnimationTick_00514D90(int *param_1);
 bool __fastcall FUN_00514e70(int *param_1, int _edx, undefined4 param_2);
 undefined4 __fastcall FUN_00514f60(int *param_1, int _edx, int param_2, int *param_3);
 void  FUN_00515200(undefined4 param_1, undefined4 *param_2);
@@ -260,7 +260,7 @@ undefined4 __fastcall FUN_00516850(int *param_1);
 void __fastcall FUN_00516aa0(int *param_1);
 void __fastcall FUN_00516b40(int *param_1);
 void __fastcall FUN_00516c40(int param_1, int _edx, undefined4 *param_2);
-void __fastcall FUN_00516ec0(int *param_1, int _edx, undefined4 *param_2);
+void __fastcall GetOccupantBoundingBox_00516EC0(int *param_1, int _edx, undefined4 *param_2);
 undefined1 __fastcall FUN_00517000(int param_1);
 undefined4 __fastcall AddControllers_00517060(int *param_1, int _edx, int *param_2);
 bool __fastcall FUN_005174d0(int param_1, int _edx, int *param_2);
@@ -276,7 +276,7 @@ undefined4 * __fastcall FUN_005182b0(undefined4 *param_1);
 uint __fastcall FUN_00518450(int param_1, int _edx, int *param_2);
 void __fastcall FUN_005184e0(int *param_1, int _edx, int *param_2);
 undefined4 *  FUN_005185c0(undefined4 *param_1, int param_2, undefined4 *param_3);
-void __fastcall FUN_00518660(int param_1);
+void __fastcall HandlePostCityInit_00518660(int param_1);
 uint FUN_004b0390();
 uint FUN_00515080();
 uint FUN_00515180();
@@ -284,7 +284,7 @@ uint FUN_00515220();
 uint FUN_00515290();
 uint FUN_00515d20();
 uint FUN_005163d0();
-uint FUN_005169f0();
+uint Shutdown_005169F0();
 uint FUN_005171d0();
 uint FUN_0054dd00();
 uint FUN_005650a0();
@@ -403,7 +403,7 @@ extern uint iRam00000000;
 undefined1 __fastcall FUN_00517000(int param_1)
 {
   if (*(char *)(param_1 + 8) != '\0') {
-    FUN_005169f0();
+    Shutdown_005169F0();
   }
   return 1;
 }

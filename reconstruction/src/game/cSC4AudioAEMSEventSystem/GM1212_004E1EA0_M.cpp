@@ -71,10 +71,10 @@ __forceinline int* copy_(int* first, int* last, int* dest)
 }
 struct Sys {
     char pad_u1[0x110]; unsigned a; int b; int c; Curve curve; char pad_u2[0x144 - 0x11c - sizeof(Curve)]; IVec vec;
-    bool f();
+    bool ReadTuningValues();
 };
 #pragma code_seg(".text$004E1EA0")
-bool Sys::f()
+bool Sys::ReadTuningValues()
 {
     Key key;
     char dummy;

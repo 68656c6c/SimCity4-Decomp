@@ -30,16 +30,16 @@ struct HT
 
 struct Obj
 {
-	void f998670(uint32_t, IM *);
-	void f9986ED(uint32_t, IM *);
+	void SetSystemFont(uint32_t, IM *);
+	void SetSystemBMP(uint32_t, IM *);
 	void f9987C5(uint32_t, IM *);
-	void f998842(uint32_t, IM *);
+	void SetFontMapping(uint32_t, IM *);
 	Obj *f998654(uint32_t);
 	void d997cd4();
 };
 
 #pragma code_seg(".text$00998670")
-void Obj::f998670(uint32_t key, IM *t)
+void Obj::SetSystemFont(uint32_t key, IM *t)
 {
 	AR4 ref(t);
 	HT *ht = (HT *)&FLD(char, 0x24);
@@ -60,7 +60,7 @@ void Obj::f998670(uint32_t key, IM *t)
 	}
 }
 #pragma code_seg(".text$009986ED")
-void Obj::f9986ED(uint32_t key, IM *t)
+void Obj::SetSystemBMP(uint32_t key, IM *t)
 {
 	AR4 ref(t);
 	HT *ht = (HT *)&FLD(char, 0x38);
@@ -102,7 +102,7 @@ void Obj::f9987C5(uint32_t key, IM *t)
 	}
 }
 #pragma code_seg(".text$00998842")
-void Obj::f998842(uint32_t key, IM *t)
+void Obj::SetFontMapping(uint32_t key, IM *t)
 {
 	AR4 ref(t);
 	HT *ht = (HT *)&FLD(char, 0x60);

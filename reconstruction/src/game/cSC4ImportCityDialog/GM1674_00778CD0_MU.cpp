@@ -34,10 +34,10 @@ struct G174_OK_00778CD0_00778CD0 {
     G174_Dlg_00778CD0_00778CD0* dlg;
     char pad_0x10[0x28 - 0x10];
     G174_Str_00778CD0_00778CD0 s;
-    void F();
+    void GZOnOK();
 };
 #pragma code_seg(".text$00778CD0")
-void G174_OK_00778CD0_00778CD0::F()
+void G174_OK_00778CD0_00778CD0::GZOnOK()
 {
     G174_TV_00778CD0_00778CD0* e = G174_Get_00778CD0_00778CD0(dlg->Child(0x1000));
     int id = e->Sel();

@@ -276,7 +276,7 @@ uint FUN_00779b80(...);
 uint FUN_00779ca0(...);
 uint FUN_0077a250(...);
 uint FUN_0077a6f0(...);
-uint FUN_0077b960(...);
+uint add_image_button2_0077B960(...);
 uint FUN_0077c3c0(...);
 uint FUN_0077c420(...);
 uint FUN_0077d7e0(...);

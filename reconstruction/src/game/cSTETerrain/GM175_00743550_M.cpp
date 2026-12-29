@@ -70,11 +70,11 @@ struct G175_T_00743550 {
  virtual void d67();
  virtual void S110(int a, int b, void *c, int d);
 	char pad_0xad[0x20]; G175_Cx_00743550 *p24; char pad_0xad2[0x18]; char blk[0x3c]; float f7c;
-	bool F(float v);
+	bool SetSeaLevel(float v);
 };
 void G175_Ev_00743550(unsigned id, int a, int b, int c, int d);
 #pragma code_seg(".text$00743550")
-bool G175_T_00743550::F(float v)
+bool G175_T_00743550::SetSeaLevel(float v)
 {
 	if (v >= -10.1f && v <= 200.1f) {
 		f7c = v;

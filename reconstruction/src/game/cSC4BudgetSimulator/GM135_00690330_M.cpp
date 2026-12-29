@@ -5,10 +5,10 @@ void *__cdecl G135G_005E55E0(unsigned n);
 struct G135C_00690330 {
 	char pad_0xad[0x850];
 	bool flag;
-	unsigned long F();
+	unsigned long ShowBudgetWindow();
 };
 #pragma code_seg(".text$00690330")
-unsigned long G135C_00690330::F()
+unsigned long G135C_00690330::ShowBudgetWindow()
 {
 	if (flag) {
 		void *t = G135G_005E55E0(0x28);

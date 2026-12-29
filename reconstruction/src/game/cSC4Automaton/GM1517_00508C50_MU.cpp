@@ -344,7 +344,7 @@ void __fastcall FUN_005094a0_00508C50(int arg1, int _edx, int *arg2);
 void __fastcall FUN_00509a20_00508C50(undefined4 *arg1);
 undefined4  FUN_00509a50_00508C50(undefined4 arg1, undefined4 arg2, undefined4 arg3, int *arg4);
 undefined4  FUN_00509ab0_00508C50(undefined4 arg1, undefined4 arg2, undefined4 arg3, int *arg4);
-undefined4  FUN_00509b10_00508C50(undefined4 arg1, undefined4 arg2, undefined4 arg3, int *arg4);
+undefined4  sAttachAnim_00509B10_00508C50(undefined4 arg1, undefined4 arg2, undefined4 arg3, int *arg4);
 undefined4  FUN_00509bd0_00508C50(undefined4 arg1, undefined4 arg2, undefined4 arg3, int *arg4);
 uint FUN_00437ad0_00508C50(...);
 uint FUN_004f20a0_00508C50(...);

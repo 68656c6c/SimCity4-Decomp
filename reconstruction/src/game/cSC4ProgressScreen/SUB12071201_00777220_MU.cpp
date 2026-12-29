@@ -35,10 +35,10 @@ struct cProg_00777220 {
     int m88;
     int m8c;
     int m90;
-    void F();
+    void RepaintForObliterationProgress();
 };
 #pragma code_seg(".text$00777220")
-void cProg_00777220::F()
+void cProg_00777220::RepaintForObliterationProgress()
 {
     IDraw_00777220* dr = DAT_00b43ca0_00777220;
     IGL_00777220* gl = DAT_00b43ca4_00777220;

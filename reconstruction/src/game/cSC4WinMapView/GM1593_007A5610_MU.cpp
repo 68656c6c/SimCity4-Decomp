@@ -46,10 +46,10 @@ struct G201T_007A5610_007A5610 {
     char pad_0x9cc[0x9d4 - 0x9cc]; void *opt; char hasOpt;
     void Base_007A49B0_007A5610(void *t);
     void Base_007A04F0_007A5610(void *t);
-    void F();
+    void ResetDataView();
 };
 #pragma code_seg(".text$007A5610")
-void G201T_007A5610_007A5610::F()
+void G201T_007A5610_007A5610::ResetDataView()
 {
     bool on = true;
     void *t;

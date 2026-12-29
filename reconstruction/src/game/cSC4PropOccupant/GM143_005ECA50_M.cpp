@@ -5,10 +5,10 @@ struct G143_005ECA50 {
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual void v10(); virtual void Set(int v);
     char pad_0x4[0x60 - 4]; unsigned char bits; unsigned char p1; unsigned char lim;
-    void F(unsigned char mask, char on);
+    void SetPropTimerState(unsigned char mask, char on);
 };
 #pragma code_seg(".text$005ECA50")
-void G143_005ECA50::F(unsigned char mask, char on)
+void G143_005ECA50::SetPropTimerState(unsigned char mask, char on)
 {
     unsigned char old = bits;
     bool was = (old & 0xf) == 0xf;

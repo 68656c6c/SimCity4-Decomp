@@ -6,7 +6,7 @@ void __cdecl F67a250_0067BC00(G139E_0067BC00 *e, const char *msg);
 extern "C" void __stdcall __CxxThrowException(void*, void*); // 0x9ef84f
 extern char DAT_00b024f4[];
 #pragma code_seg(".text$0067BC00")
-int __cdecl F0067BC00(G139S_0067BC00 *s)
+int __cdecl ParseInt_0067BC00(G139S_0067BC00 *s)
 {
     G139S_0067BC00 * c_38 = *(G139S_0067BC00 * volatile*)&s;
     G139S_0067BC00 *t = c_38;

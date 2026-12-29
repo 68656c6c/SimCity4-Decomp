@@ -32,7 +32,7 @@ extern char FUN_0067a7d0_005A2A50(unsigned** g, Args_005A2A50* a, const char* na
 extern void* FUN_005e55e0_005A2A50(unsigned n);
 extern int FUN_009f0543_005A2A50(int c);
 extern void FUN_0090cf63_005A2A50(void* p);
-extern float FUN_0067bba0_005A2A50(void* a);
+extern float ParseFloat_0067BBA0_005A2A50(void* a);
 extern unsigned* DAT_00b22d2c_005A2A50;
 extern unsigned* DAT_00b22d30_005A2A50;
 extern char DAT_00b024f4_005A2A50;
@@ -74,14 +74,14 @@ void __stdcall FUN_005a2a50_005A2A50(Args_005A2A50* a1, Parser_005A2A50* a2)
         }
         {
             if (FUN_0067a7d0_005A2A50(&DAT_00b22d2c_005A2A50, a1, "locationUpdateRate", 1)) {
-                float v = FUN_0067bba0_005A2A50(&ARG2A);
+                float v = ParseFloat_0067BBA0_005A2A50(&ARG2A);
                 if (v > 0.0f)
                     d->f14 = 1.0f / v;
                 else
                     d->f14 = 0.0f;
             }
             if (FUN_0067a7d0_005A2A50(&DAT_00b22d2c_005A2A50, a1, "length", 1))
-                d->f18 = FUN_0067bba0_005A2A50(&ARG2A);
+                d->f18 = ParseFloat_0067BBA0_005A2A50(&ARG2A);
             a2->FUN_005a2960(a1, d, d->f18 == 0.0f);
             d->vfn_0x14();
             return;

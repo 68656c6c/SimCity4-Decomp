@@ -18,10 +18,10 @@ struct G212C_007CC000 {
     char pad_0xad[0x100];
     int a[4];
     int b[4];
-    void F(int mode);
+    void SendPreViewChangeMessage(int mode);
 };
 #pragma code_seg(".text$007CC000")
-void G212C_007CC000::F(int mode)
+void G212C_007CC000::SendPreViewChangeMessage(int mode)
 {
     if (mode == 2) {
         G212Ref_007CC000 ref;

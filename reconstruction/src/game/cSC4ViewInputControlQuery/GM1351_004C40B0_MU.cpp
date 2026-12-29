@@ -22,7 +22,7 @@ undefined1 *  FUN_004be9a0_004C40B0(undefined1 *arg1, int arg2, undefined1 *arg3
 int FUN_004beab0_004C40B0(...);
 int FUN_004beb70_004C40B0(...);
 int FUN_004beef0_004C40B0(...);
-int FUN_004bf2f0_004C40B0(...);
+int DoUserBuildingTypePick_004BF2F0_004C40B0(...);
 int FUN_004bf8e0_004C40B0(...);
 int FUN_004bf9e0_004C40B0(...);
 int FUN_004bfed0_004C40B0(...);

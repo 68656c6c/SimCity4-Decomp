@@ -8,12 +8,12 @@ struct M388o_0068B400 { int pad; int f4; I388o_0068B400 *p8; };
 struct A388o_0068B400 {
     char pad[0x1c]; Q388o_0068B400 *q;
     void Sub_006e9120_0068B400(unsigned c);
-    void F(M388o_0068B400 *m);
+    void SendAdvisorUpgradeMessage(M388o_0068B400 *m);
 };
 extern unsigned char DAT_00b47b5c_0068B400;
 //<<
 #pragma code_seg(".text$0068B400")
-void A388o_0068B400::F(M388o_0068B400 *m)
+void A388o_0068B400::SendAdvisorUpgradeMessage(M388o_0068B400 *m)
 {
     unsigned code = 0;
     switch (m->p8->type) {

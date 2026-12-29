@@ -274,7 +274,7 @@ void __fastcall FUN_00776c30(int *param_1, int _edx, int *param_2);
 undefined4 * __fastcall FUN_00776f90(undefined4 *param_1, int _edx, undefined4 *param_2, undefined1 param_3);
 void  FUN_007770a0();
 undefined4 __fastcall DoMessage_007770B0(int param_1, int _edx, int *param_2);
-void __fastcall FUN_00777220(int param_1);
+void __fastcall RepaintForObliterationProgress_00777220(int param_1);
 void __fastcall FUN_00777800(undefined4 *param_1);
 void __fastcall FUN_007778d0(int param_1);
 undefined4 __fastcall FUN_00777b90(undefined4 param_1, int _edx, byte param_2);

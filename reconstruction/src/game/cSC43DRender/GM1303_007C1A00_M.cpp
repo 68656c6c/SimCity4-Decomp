@@ -45,7 +45,7 @@ undefined1 __fastcall FUN_007c2c30(int arg1);
 undefined4 __fastcall FUN_007c2c40(int *arg1, int _edx, char arg2);
 undefined4 __fastcall FUN_007c2c70(int arg1, int _edx, int *arg2);
 void __fastcall FUN_007c2cd0(int arg1);
-undefined4 __fastcall FUN_007c2ce0(int *arg1);
+undefined4 __fastcall ReturnRenderSystem_007C2CE0(int *arg1);
 int FUN_007c2d50(...);
 void __fastcall GetStatsString2_007C2DB0(int arg1, int _edx, int *arg2);
 void  FUN_007c2e10();

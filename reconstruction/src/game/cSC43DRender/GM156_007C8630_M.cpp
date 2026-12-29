@@ -6,10 +6,10 @@ struct G156T_007C8630 {
     G156N_007C8630 *head;
     char pad_0x238[0x240 - 0x238];
     G156L_007C8630 l;
-    void F(int k);
+    void StopScreenShake(int k);
 };
 #pragma code_seg(".text$007C8630")
-void G156T_007C8630::F(int k)
+void G156T_007C8630::StopScreenShake(int k)
 {
     G156N_007C8630 *h = head;
     G156N_007C8630 *n = h->next;

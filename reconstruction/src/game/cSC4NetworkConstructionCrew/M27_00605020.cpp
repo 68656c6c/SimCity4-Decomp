@@ -81,7 +81,7 @@ undefined4 __fastcall FUN_0060c8d0(char *arg1, int _edx, undefined4 *arg2, undef
 void __fastcall FUN_0060c930(undefined1 *arg1);
 void __fastcall FUN_0060c960(int arg1, int _edx, int arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 void __fastcall FUN_0060cb80(int arg1, int _edx, int *arg2);
-int  FUN_0060cbb0(int arg1, int arg2);
+int  GetWealthForNetwork_0060CBB0(int arg1, int arg2);
 int __fastcall FUN_0060ce50(int arg1);
 int FUN_004618e0(...);
 int FUN_00470b50(...);
@@ -210,7 +210,7 @@ undefined4 __fastcall FUN_0060c8d0(char *arg1, int _edx, undefined4 *arg2, undef
 void __fastcall FUN_0060c930(undefined1 *arg1);
 void __fastcall FUN_0060c960(int arg1, int _edx, int arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 void __fastcall FUN_0060cb80(int arg1, int _edx, int *arg2);
-int  FUN_0060cbb0(int arg1, int arg2);
+int  GetWealthForNetwork_0060CBB0(int arg1, int arg2);
 int __fastcall FUN_0060ce50(int arg1);
 
 #pragma code_seg(".text$00605020")

@@ -1,4 +1,4 @@
-// 006CAFC0 TS::FUN_006cafc0: bool s28/s29 returns, return n <= 2, s73 value kept in a local and passed on to FUN_006c9780_006CAFC0
+// 006CAFC0 TS::TestTravel_006CAFC0: bool s28/s29 returns, return n <= 2, s73 value kept in a local and passed on to FUN_006c9780_006CAFC0
 //@@block 006CAFC0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -25,13 +25,13 @@ struct P { V4 V4 V4 V1 virtual Q_006CAFC0* s13(); };
 struct TS_006CAFC0_006CAFC0 {
     char pad[0x54];
     P* f54;
-    bool FUN_006cafc0(O* lot, int* mode, int a3, int a4);
+    bool TestTravel(O* lot, int* mode, int a3, int a4);
     void FUN_006c9a40_006CAFC0(O* lot, int id);
     void FUN_006c98c0_006CAFC0(O* lot, unsigned res, int id);
     char FUN_006c9780_006CAFC0(O* lot, int id);
 };
 #pragma code_seg(".text$006CAFC0")
-bool TS_006CAFC0_006CAFC0::FUN_006cafc0(O* lot, int* mode, int a3, int a4)
+bool TS_006CAFC0_006CAFC0::TestTravel(O* lot, int* mode, int a3, int a4)
 {
     int type = lot->s33();
     bool c1;

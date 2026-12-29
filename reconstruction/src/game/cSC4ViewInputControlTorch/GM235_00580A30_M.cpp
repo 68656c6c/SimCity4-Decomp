@@ -47,10 +47,10 @@ struct G235_00580A30 {
     void F_005806d0(int a);
     void F_00580760();
     void F_005807f0();
-    bool F(int a, int b, unsigned flags);
+    bool OnMouseMove(int a, int b, unsigned flags);
 };
 #pragma code_seg(".text$00580A30")
-bool G235_00580A30::F(int a, int b, unsigned flags)
+bool G235_00580A30::OnMouseMove(int a, int b, unsigned flags)
 {
     unsigned t = sub.GetT_00890198();
     if (m1c->Q(a, b, &m34, 0)) {

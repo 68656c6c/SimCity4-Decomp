@@ -119,7 +119,7 @@ void __fastcall FUN_007cb990(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 void __fastcall FUN_007cb9b0(int arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_007cb9f0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_007cba10(int arg1, int _edx, undefined4 *arg2, undefined4 arg3);
-bool __fastcall FUN_007cbb10(int arg1, int _edx, int *arg2);
+bool __fastcall Write_007CBB10(int arg1, int _edx, int *arg2);
 int __fastcall FUN_007cbc40(int arg1);
 void __fastcall FUN_007cbce0(int arg1, int _edx, float *arg2, float *arg3);
 int FUN_007cbd70(...);
@@ -194,7 +194,7 @@ int FUN_007c94c0(...);
 int FUN_007c9600(...);
 int FUN_007c9b10(...);
 int FUN_007ca020(...);
-int FUN_007cc000(...);
+int SendPreViewChangeMessage_007CC000(...);
 int FUN_007cc0b0(...);
 int FUN_007cd000(...);
 int FUN_007cd540(...);

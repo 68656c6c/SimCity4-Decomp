@@ -253,7 +253,7 @@ undefined4 __fastcall FUN_00441360_00440A30(uint arg1, int _edx, int *arg2, unde
 void __fastcall FUN_00441bd0_00440A30(int arg1);
 undefined1 __fastcall FUN_00441c50_00440A30(int *arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_00441e50_00440A30(int *arg1);
-/* WARNING: Removing unreachable block (ram,0x004420de) */ void __fastcall FUN_00441ee0_00440A30(int *arg1);
+/* WARNING: Removing unreachable block (ram,0x004420de) */ void __fastcall exit_to_region_00441EE0_00440A30(int *arg1);
 undefined4 __fastcall FUN_00442120_00440A30(int *arg1, int _edx, undefined4 arg2, int arg3);
 void __fastcall FUN_00442200_00440A30(int arg1);
 undefined4 * __fastcall FUN_004422a0_00440A30(undefined4 *arg1, int _edx, int arg2, uint arg3, undefined4 arg4);

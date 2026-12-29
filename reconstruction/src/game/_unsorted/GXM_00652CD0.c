@@ -245,7 +245,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 int * __fastcall FUN_0064f610(int *param_1, int _edx, int *param_2);
 undefined4 *  FUN_0064f670(int *param_1, int *param_2, undefined4 *param_3);
 int * __fastcall FUN_0064f770(int *param_1, int _edx, int *param_2);
-void  FUN_0064f880();
+void  ReadPowerPoleInfos_0064F880();
 int  FUN_0064fa10(int param_1, int param_2, int param_3);
 undefined1  FUN_0064fbf0(undefined4 param_1);
 int * __fastcall FUN_0064fd00(int param_1, int _edx, undefined4 param_2);
@@ -278,7 +278,7 @@ int  FUN_00653560();
 undefined4 * __fastcall FUN_006535a0(undefined4 *param_1, int _edx, byte param_2);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ undefined1  FUN_00653640();
 void __fastcall FUN_00653a00(int param_1, int _edx, int *param_2, undefined4 param_3, float *param_4);
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined4 __fastcall FUN_00653c00(int *param_1, int _edx, int *param_2);
+/* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined4 __fastcall IsOccupantIncluded_00653C00(int *param_1, int _edx, int *param_2);
 uint FUN_00408480();
 uint FUN_00411870();
 uint FUN_00413e60();

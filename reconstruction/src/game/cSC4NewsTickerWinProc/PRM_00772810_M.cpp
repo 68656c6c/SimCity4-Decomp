@@ -13,10 +13,10 @@ struct G994_NTPrim { V4 V4 V1 virtual void V9(); V1 virtual void V11(); void Reg
 struct G994_NTS {
     virtual void d0(); char pad_0xad[0x3c]; G994_Win40* m40; char m44; bool on;
     G994_NTPrim* P() { return (G994_NTPrim*)((char*)this - 4); }
-    bool Do(void* win, unsigned* msg);
+    bool DoWinProcMessage(void* win, unsigned* msg);
 };
 #pragma code_seg(".text$00772810")
-bool G994_NTS::Do(void* win, unsigned* msg)
+bool G994_NTS::DoWinProcMessage(void* win, unsigned* msg)
 {
     if (win != m40->Get3())
     {

@@ -110,7 +110,7 @@ int FUN_00817f60(...);
 int FUN_00818020(...);
 int FUN_008180c0(...);
 int FUN_00818100(...);
-int FUN_00818490(...);
+int GetDateTypeFromString_00818490(...);
 int FUN_0081acf0(...);
 int FUN_0081ba80(...);
 int FUN_0081c9d0(...);

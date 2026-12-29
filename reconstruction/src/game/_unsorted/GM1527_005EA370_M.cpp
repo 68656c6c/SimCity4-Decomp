@@ -268,8 +268,8 @@ undefined4 __fastcall FUN_005ebd20(int *arg1, int _edx, int arg2, undefined4 *ar
 undefined4 __fastcall FUN_005ebe20(int arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_005ebff0(int arg1);
 void __fastcall FUN_005ec050(int arg1);
-int __fastcall FUN_005ec0a0(int arg1);
-void __fastcall FUN_005ec0c0(int *arg1, int _edx, char arg2);
+int __fastcall Release_005EC0A0(int arg1);
+void __fastcall SetVisibility_005EC0C0(int *arg1, int _edx, char arg2);
 void __fastcall FUN_005ec110(int *arg1, int _edx, byte arg2);
 /* WARNING: Removing unreachable block (ram,0x005ec2fb) */ void __fastcall FUN_005ec240(int *arg1);
 void __fastcall FUN_005ec370(undefined4 *arg1);

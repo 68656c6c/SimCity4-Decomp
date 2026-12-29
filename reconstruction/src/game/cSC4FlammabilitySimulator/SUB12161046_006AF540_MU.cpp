@@ -48,7 +48,7 @@ struct SimImpl_006AF540 : Sim_006AF540, SimAux_006AF540 {
 };
 struct cSC4FlammabilitySimulator_006AF540 {
     char Init();
-    void FUN_006aeb50_006AF540();
+    void ReadSimulatorTunableValues_006AEB50_006AF540();
     char p0[4];
     char i4[8];
     char bc;
@@ -79,7 +79,7 @@ char cSC4FlammabilitySimulator_006AF540::Init()
     if (!bc)
     {
         bc = 1;
-        FUN_006aeb50_006AF540();
+        ReadSimulatorTunableValues_006AEB50_006AF540();
         Mg_006AF540* mg = DAT_00b43d5c_006AF540;
         void* me = i4;
         StrA_006AF540 tmp;

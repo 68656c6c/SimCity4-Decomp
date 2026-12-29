@@ -12,10 +12,10 @@ struct G154_Cls_00557410_00557410 {
     char pad_0x4[0xb0 - 4];
     G154_B_00557410_00557410 *b0_00557410;
     bool F0055B6D0_00557410(G154_Arg_00557410_00557410 *a);
-    bool F(G154_Arg_00557410_00557410 *a);
+    bool HandleEnterState(G154_Arg_00557410_00557410 *a);
 };
 #pragma code_seg(".text$00557410")
-bool G154_Cls_00557410_00557410::F(G154_Arg_00557410_00557410 *a)
+bool G154_Cls_00557410_00557410::HandleEnterState(G154_Arg_00557410_00557410 *a)
 {
     bool r = F0055B6D0_00557410(a);
     if (a && a->type == 0x14 && a->obj)

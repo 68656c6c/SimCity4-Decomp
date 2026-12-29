@@ -170,12 +170,12 @@ struct G156W_0079AF40 {
     int f11c;
     int f120;
     G156H_0079AF40 h;
-    bool F(int a, int b, int c);
+    bool GZOnMouseDownL(int a, int b, int c);
 };
 extern int DAT_00b0db30;
 void __fastcall F99bdfe_156(G156W_0079AF40 *w);
 #pragma code_seg(".text$0079AF40")
-bool G156W_0079AF40::F(int a, int b, int c)
+bool G156W_0079AF40::GZOnMouseDownL(int a, int b, int c)
 {
     if (f11c) {
         f120 = f11c;

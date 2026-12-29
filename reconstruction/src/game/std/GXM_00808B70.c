@@ -268,7 +268,7 @@ undefined4 * __fastcall FUN_0080a110(int param_1, int _edx, uint *param_2);
 undefined4 __fastcall FUN_0080a320(int *param_1, int _edx, undefined4 param_2, undefined4 *param_3);
 bool __fastcall FUN_0080a380(int *param_1, int _edx, int *param_2, int *param_3);
 void __fastcall FUN_0080a4d0(int param_1, int _edx, uint param_2);
-void __fastcall FUN_0080a580(int param_1, int _edx, undefined4 param_2);
+void __fastcall SetFreePoolMax_0080A580(int param_1, int _edx, undefined4 param_2);
 void __fastcall FUN_0080a590(int param_1);
 undefined4 * __fastcall FUN_0080a5b0(undefined4 *param_1);
 undefined4  FUN_0080a680();
@@ -455,7 +455,7 @@ undefined4 __fastcall FUN_00809ff0(undefined4 param_1, int _edx, byte param_2)
 
 
 #pragma code_seg(".text$0080A580")
-void __fastcall FUN_0080a580(int param_1, int _edx, undefined4 param_2)
+void __fastcall SetFreePoolMax_0080A580(int param_1, int _edx, undefined4 param_2)
 {
   *(undefined4 *)(param_1 + 100) = param_2;
   ((uint (__fastcall*)())FUN_0080a0a0)();

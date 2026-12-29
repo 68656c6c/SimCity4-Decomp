@@ -16,10 +16,10 @@ struct G154_Sec_00761F80 {
     char pad_0xad[0x28];
     G154_Sub_00761F80 sub;
     G154_Pri_00761F80 *P() { return (G154_Pri_00761F80 *)((char *)this - 0xc); }
-    bool F(G154_Msg_00761F80 *m);
+    bool DoMessage(G154_Msg_00761F80 *m);
 };
 #pragma code_seg(".text$00761F80")
-bool G154_Sec_00761F80::F(G154_Msg_00761F80 *m)
+bool G154_Sec_00761F80::DoMessage(G154_Msg_00761F80 *m)
 {
     switch (m->GetId()) {
     case 0x278e6003:

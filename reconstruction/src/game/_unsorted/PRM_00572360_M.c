@@ -299,7 +299,7 @@ uint FUN_00566e00();
 uint FUN_00566e60();
 uint FUN_00567080();
 uint FUN_005671d0();
-uint FUN_00567310();
+uint LoadDriveParameters_00567310();
 uint FUN_00567df0();
 uint FUN_00567e80();
 uint FUN_005681b0();

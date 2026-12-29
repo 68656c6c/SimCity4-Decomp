@@ -11,7 +11,7 @@ extern __int64 g_i1a8_00575750;
 bool __cdecl GetPropertyValue_00575750(cISCPropertyHolder_00575750 *, unsigned, float *);
 bool __cdecl GetPropertyValue_00575750(cISCPropertyHolder_00575750 *, unsigned, __int64 *);
 #pragma code_seg(".text$00575750")
-void FUN_00575750_00575750()
+void ReadTuningParameters_00575750()
 {
     cIGZPersistResource_00575750 *res;
     if (g_ResMgr_00575750->GetResource(cGZPersistResourceKey(0x6534284a, 0x29b6c670, 2), 0xa52160f5, (void **)&res, 0, 0))

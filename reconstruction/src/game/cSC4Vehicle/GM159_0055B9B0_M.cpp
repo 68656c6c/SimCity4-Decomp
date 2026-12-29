@@ -9,10 +9,10 @@ struct G159_V_0055B9B0 {
     virtual void x159(); virtual void x160(); virtual void x161(); virtual void x162(); virtual void x163(); virtual void x164(); virtual void x165(); virtual void x166(); virtual void x167(); virtual void x168(); virtual void x169(); virtual void x170(); virtual void x171(); virtual void x172(); virtual void x173(); virtual void x174(); virtual void x175();  virtual void A2C0(int, int);
     G159_Sub_0055B9B0 sub;
     bool Base54d790_159();
-    bool F();
+    bool Init();
 };
 #pragma code_seg(".text$0055B9B0")
-bool G159_V_0055B9B0::F()
+bool G159_V_0055B9B0::Init()
 {
     bool r = true;
     if (!sub.A14()) {

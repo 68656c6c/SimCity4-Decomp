@@ -159,10 +159,10 @@ struct WS397a { D4(a) D4(b) D4(c) virtual unsigned w(); virtual unsigned h(); D4
 struct T397a {
     D4(a) D4(b) D4(c) D4(d) virtual int cnt();
     char pad_0xad0[0x44]; US397a *a1; US397a *a2; US397a *a3; char pad_0xad1[0x28]; WS397a *w; FS397a *b2; FS397a *b3;
-    float F();
+    float GetGlobalEQ();
 };
 #pragma code_seg(".text$006F7720")
-float T397a::F()
+float T397a::GetGlobalEQ()
 {
     if (cnt() == 0)
     {

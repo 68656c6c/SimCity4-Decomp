@@ -57,10 +57,10 @@ struct C83_007AAEC0 {
     virtual void a67();
     virtual void V68(int, int);
     O83_007AAEC0 *o; char pad_0xad[0xec]; int f4; int f8; char pad_0xad2[0x0d]; char f109;
-    bool M(int x, int y, int z);
+    bool GZOnMouseUpR(int x, int y, int z);
 };
 #pragma code_seg(".text$007AAEC0")
-bool C83_007AAEC0::M(int x, int y, int z)
+bool C83_007AAEC0::GZOnMouseUpR(int x, int y, int z)
 {
     void *p = V34(0x48e945b4);
     if (p) V16(p);

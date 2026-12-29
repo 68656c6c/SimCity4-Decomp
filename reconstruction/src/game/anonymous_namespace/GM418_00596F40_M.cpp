@@ -18,10 +18,10 @@ char FUN_00418a40(int, void*);
 extern char DAT_00a80bf0[];
 void FUN_00677290();
 extern u32 PTR_FUN_00a9fed4[];
-float FUN_0067bba0(int);
+float ParseFloat_0067BBA0(int);
 void FUN_0067a660(void*, int*, int);
 char FUN_0067a7d0(void*, int*, const char*, int);
-void FUN_0067bc70(int);
+void ParseUint_0067BC70(int);
 
 #pragma code_seg()
 

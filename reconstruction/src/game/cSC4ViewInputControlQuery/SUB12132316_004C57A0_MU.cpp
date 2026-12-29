@@ -76,7 +76,7 @@ struct Query5_004C57A0 {
     char pad_0x90[4];
     char f94;
     char Init();
-    bool FUN_005fb1d0_004C57A0();
+    bool Init_005FB1D0_004C57A0();
 };
 #pragma code_seg(".text$004C57A0")
 char Query5_004C57A0::Init()
@@ -95,7 +95,7 @@ char Query5_004C57A0::Init()
             f10 = 0x816d7f74;
             break;
         }
-        FUN_005fb1d0_004C57A0();
+        Init_005FB1D0_004C57A0();
         Disp5_004C57A0* d = DAT_00b43ccc_004C57A0;
         if (d)
         {

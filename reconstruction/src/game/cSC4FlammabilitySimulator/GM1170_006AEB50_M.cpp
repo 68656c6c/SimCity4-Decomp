@@ -17,10 +17,10 @@ struct S6AE {
     char pad_0xad[0x80];
     int m80, m84, m88, m8c, m90, m94, m98, m9c, ma0, ma4;
     Curve *ma8;
-    void F();
+    void ReadSimulatorTunableValues();
 };
 #pragma code_seg(".text$006AEB50")
-void S6AE::F()
+void S6AE::ReadSimulatorTunableValues()
 {
     Rs *r;
     unsigned key[3];

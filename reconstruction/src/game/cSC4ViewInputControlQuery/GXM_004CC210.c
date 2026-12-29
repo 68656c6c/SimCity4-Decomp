@@ -321,7 +321,7 @@ uint FUN_004cade0();
 uint FUN_004caf80();
 uint FUN_004cb140();
 uint FUN_004cb340();
-uint FUN_004cb4e0();
+uint SetOrGetNeighborConnectionDealDirection_004CB4E0();
 uint FUN_004cc160();
 uint FUN_004cdf80();
 uint FUN_004cfd20();

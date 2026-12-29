@@ -516,7 +516,7 @@ struct cDbgWinD3 : W3
 	void Fn8B4840();
 	void Fn8B4980();
 	void Fn8B4BA0();
-	void Fn8B5250();
+	void PostInit();
 	bool Fn8B53C0(cRZString *name, int line);
 	void Fn8B5460();
 	bool DoMessageD3(cGZMsgD3 *m);
@@ -561,7 +561,7 @@ __forceinline void Transfer(N20 *pos, N20 *first, N20 *last)
 struct cIXW : Pad<2, W0> { virtual cWin70 *v5() = 0; };
 
 #pragma code_seg(".text$008B5250")
-void cDbgWinD3::Fn8B5250()
+void cDbgWinD3::PostInit()
 {
 	if (!lb)
 	{

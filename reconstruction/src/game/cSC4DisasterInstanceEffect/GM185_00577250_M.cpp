@@ -3,10 +3,10 @@ struct G185A_00577250 { virtual void v0(); virtual void v1(); virtual void v2();
 struct G185B_00577250 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
     virtual void V7(int a); };
 struct G185D_00577250 {
-    void F(int a);
+    void AttractDisasterEffect(int a);
 };
 #pragma code_seg(".text$00577250")
-void G185D_00577250::F(int a)
+void G185D_00577250::AttractDisasterEffect(int a)
 {
     G185A_00577250 *base = (G185A_00577250 *)((char *)this - 0x1c);
     if (base->V10()) {

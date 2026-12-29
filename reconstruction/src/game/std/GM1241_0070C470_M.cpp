@@ -257,7 +257,7 @@ void __fastcall FUN_0047c1f0(undefined4 *arg1);
 void __fastcall FUN_0047c510(int arg1);
 undefined4 * __fastcall FUN_0047c990(undefined4 *arg1);
 void  FUN_0047ca60(int *arg1);
-undefined4 __fastcall FUN_0047cb70(int arg1);
+undefined4 __fastcall DoShowHelpUI_0047CB70(int arg1);
 undefined1 __fastcall FUN_0047cc30(int arg1);
 undefined4 __fastcall FUN_0047d610(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_0047d6b0(int arg1, int _edx, undefined4 arg2, char arg3);

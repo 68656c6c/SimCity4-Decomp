@@ -218,7 +218,7 @@ struct VC712 {
     Win712 win;
     char p1[0x18c - 0x10];
     Win712 *f18c;
-    void FUN_007ea810();
+    void Update24HourClockHover_007EA810();
     void Update24HourClock(unsigned hour, int a2);
 };
 #pragma code_seg(".text$007EC0B0")
@@ -268,7 +268,7 @@ void VC712::Update24HourClock(unsigned hour, int a2)
             p1->SetImage(b2.f4);
         }
     }
-    FUN_007ea810();
+    Update24HourClockHover_007EA810();
     if (p2 != 0)
     {
         p2->Release();

@@ -18,10 +18,10 @@ struct S443_00544300 {
     unsigned f3c;
     char pad_0xad2[8];
     unsigned f48;
-    bool F(P443_00544300 *p);
+    bool HandleNewBuilding(P443_00544300 *p);
 };
 #pragma code_seg(".text$00544300")
-bool S443_00544300::F(P443_00544300 *p)
+bool S443_00544300::HandleNewBuilding(P443_00544300 *p)
 {
     X443_00544300 *a = p->f0c()->f18();
     Y443_00544300 *o1 = a->f24(0xe9aee3dc);

@@ -9,7 +9,7 @@ extern "C" void* __cdecl FUN_0090cf54_0075C0C0(uint);
 extern "C" void __cdecl FUN_0090cf63_0075C0C0(void*);
 extern "C" void* __cdecl FUN_005e55e0_0075C0C0(uint);
 extern "C" void FUN_00758bc0_0075C0C0();
-extern "C" unsigned FUN_00758990_0075C0C0();
+extern "C" unsigned ReadTuningParameters_00758990_0075C0C0();
 struct Key { uint a, b, c; };
 // two unused local buffers (8-byte RZSTLAlloc, freed on every exit); one struct keeps the original frame order
 struct Bufs_0075C0C0 {
@@ -84,7 +84,7 @@ char cSTETerrainView3D_0075C0C0::StaticInit()
     {
         return 0;
     }
-    FUN_00758990_0075C0C0();
+    ReadTuningParameters_00758990_0075C0C0();
     SvcPtr75C0_0075C0C0 svc;
     DAT_00b4c704_0075C0C0 = svc.p;
     svc.p->AddRef();

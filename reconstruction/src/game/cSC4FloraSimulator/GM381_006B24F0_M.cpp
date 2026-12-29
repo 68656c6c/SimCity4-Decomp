@@ -13,10 +13,10 @@ struct Q_006B24F0 { V16(qa) V16(qb) V4(qc) V4(qd) V1(qe) virtual bool Find(L_006
 struct Fl_006B24F0 {
     V16(fa) V1(fb) V1(fc) V1(fd) virtual bool Rem(U_006B24F0 *u, int z);
     int p4, p8, pc, p10; Q_006B24F0 *q;
-    bool F(int *r, int z);
+    bool DemolishFloraInCellArea(int *r, int z);
 };
 #pragma code_seg(".text$006B24F0")
-bool Fl_006B24F0::F(int *r, int z)
+bool Fl_006B24F0::DemolishFloraInCellArea(int *r, int z)
 {
     bool ok = true;
     L_006B24F0 l; l.h = 0;

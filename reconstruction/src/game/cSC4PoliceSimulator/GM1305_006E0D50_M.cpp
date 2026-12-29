@@ -401,12 +401,12 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 undefined1  FUN_006e0220(int *arg1, uint *arg2, undefined4 *arg3, undefined4 *arg4);
-undefined4 __fastcall FUN_006e0310(int arg1);
+undefined4 __fastcall Shutdown_006E0310(int arg1);
 uint __fastcall Read_006E04E0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e0610(int arg1);
-undefined4 __fastcall FUN_006e0780(int arg1);
+undefined4 __fastcall BeginStrike_006E0780(int arg1);
 undefined1 __fastcall FUN_006e08d0(int arg1, int _edx, int *arg2);
-undefined4 __fastcall FUN_006e0cb0(int arg1, int _edx, int *arg2, undefined4 *arg3);
+undefined4 __fastcall ProtectionGetDispatchEffect_006E0CB0(int arg1, int _edx, int *arg2, undefined4 *arg3);
 undefined4  ProtectionGetStationEffect_006E0D50(int *arg1, undefined4 *arg2);
 void __fastcall FUN_006e0e70(int *arg1, int _edx, undefined4 arg2, int *arg3);
 void __fastcall FUN_006e1570(int arg1, int _edx, int *arg2);
@@ -422,12 +422,12 @@ undefined4  FUN_006e2720(...);
 undefined4 __fastcall Init_006E2740(int arg1);
 undefined4 __fastcall FUN_006e2920(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e2a80(int arg1);
-void __fastcall FUN_006e2b50(int arg1);
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10  FUN_006e3190(...);
-uint __fastcall FUN_006e31a0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
+void __fastcall ProcessMonthlyCrimeStats_006E2B50(int arg1);
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ float10  GetGarbageScalingFactor_006E3190(...);
+uint __fastcall IsActiveLandfill_006E31A0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_006e3250(int arg1, int _edx, uint arg2);
 undefined4 __fastcall FUN_006e3770(int *arg1, int _edx, float *arg2);
-undefined4 __fastcall FUN_006e37e0(int arg1, int _edx, int arg2, undefined4 arg3, undefined4 arg4);
+undefined4 __fastcall GetPollutionValue_006E37E0(int arg1, int _edx, int arg2, undefined4 arg3, undefined4 arg4);
 float10 __fastcall FUN_006e3820(int *arg1, int _edx, float arg2, int *arg3, int *arg4);
 void __fastcall FUN_006e4100(int *arg1, int _edx, int *arg2);
 uint FUN_00407990(...);

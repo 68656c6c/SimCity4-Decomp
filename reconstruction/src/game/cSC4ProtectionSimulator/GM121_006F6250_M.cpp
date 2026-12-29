@@ -7,10 +7,10 @@ struct C121_006F6250 {
     char pad_0x4[0x80 - 4];
     L121_006F6250 lst;
     void F_006F6110(int x, int y, int z);
-    void F(O121_006F6250 *o);
+    void DoOccupantChanged(O121_006F6250 *o);
 };
 #pragma code_seg(".text$006F6250")
-void C121_006F6250::F(O121_006F6250 *o)
+void C121_006F6250::DoOccupantChanged(O121_006F6250 *o)
 {
     V121_006F6250 v;
     if (o->Id() == 0x278128a0) {

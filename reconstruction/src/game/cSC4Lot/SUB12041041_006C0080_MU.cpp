@@ -13,7 +13,7 @@ char __cdecl FUN_005d99a0_006C0080(G696St_006C0080 *, int);
 struct G696C_006C0080 { virtual void v0_006C0080(); virtual void v1_006C0080(); virtual void v2_006C0080(); virtual int fc(); };
 typedef std::map<int, unsigned short> G696M_006C0080;
 struct G696Trip_006C0080 { char FUN_0070e0b0(G696St_006C0080 *); char pad_0xad[0x10]; };
-struct G696PH_006C0080 { char FUN_005fd990(G696St_006C0080 *); char a[0x18]; };
+struct G696PH_006C0080 { char Write_005FD990(G696St_006C0080 *); char a[0x18]; };
 struct G696Lot_006C0080 {
     char pad_u1[4]; G696PH_006C0080 m4;
     unsigned char m1c, m1d, m1e, m1f; int m20, m24, m28; char pad_0x2c[4]; G696C_006C0080 *m30; int m34, m38; char pad_0x3c[0xc];
@@ -74,7 +74,7 @@ char G696Lot_006C0080::Write(G696St_006C0080 *s)
     s->f30(m68);
     s->f30(m6c);
     s->f30(m70);
-    m4.FUN_005fd990(s);
+    m4.Write_005FD990(s);
     s->f24(m80.size());
     for (std::list<G696Trip_006C0080>::iterator q = m80.begin(), qe = m80.end(); q != qe; ++q)
     {

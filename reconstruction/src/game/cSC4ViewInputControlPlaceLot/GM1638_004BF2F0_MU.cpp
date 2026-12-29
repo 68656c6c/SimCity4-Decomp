@@ -112,10 +112,10 @@ int FUN_0090f574_004BF2F0(RZS_004BF2F0* s, const char* f, ...);
 unsigned FUN_0090fcef_004BF2F0(char* s);
 struct Pick_004BF2F0 {
     char pad_u1[0x68]; Names* m68; unsigned* m6c; unsigned* m70;
-    unsigned FUN_004bf2f0(unsigned cur);
+    unsigned DoUserBuildingTypePick(unsigned cur);
 };
 #pragma code_seg(".text$004BF2F0")
-unsigned Pick_004BF2F0::FUN_004bf2f0(unsigned cur)
+unsigned Pick_004BF2F0::DoUserBuildingTypePick(unsigned cur)
 {
     Slot_004BF2F0 *sl;
     unsigned *end;

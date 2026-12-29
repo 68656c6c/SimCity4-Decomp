@@ -31,10 +31,10 @@ struct F4B_004BDA40 {
 struct C4B_004BDA40 {
     char pad_u1[0x2c]; int state; F4B_004BDA40 obj;
     bool Check(O4B_004BDA40 *o);
-    bool F(int a, int b, int c);
+    bool OnMouseUpL(int a, int b, int c);
 };
 #pragma code_seg(".text$004BDA40")
-bool C4B_004BDA40::F(int a, int b, int c)
+bool C4B_004BDA40::OnMouseUpL(int a, int b, int c)
 {
     if (state == 1) {
         if (!Check(obj)) {

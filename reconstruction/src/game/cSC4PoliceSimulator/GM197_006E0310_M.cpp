@@ -7,10 +7,10 @@ struct G197P_006E0310 { void PShut_006F56F0(); };
 extern G197X_006E0310 *DAT_00b43cec;
 #define FLD(T, o) (*(T *)((char *)this + (o)))
 struct G197Sim_006E0310 {
-    bool F();
+    bool Shutdown();
 };
 #pragma code_seg(".text$006E0310")
-bool G197Sim_006E0310::F()
+bool G197Sim_006E0310::Shutdown()
 {
     if (FLD(char, 0xc0)) {
         FLD(char, 0xc0) = 0;

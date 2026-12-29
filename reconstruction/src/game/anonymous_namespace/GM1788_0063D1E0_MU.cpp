@@ -10,7 +10,7 @@ struct A1Res_0063D1E0 { void *it; A1Res_0063D1E0() {} };
 struct A1Map_0063D1E0 { A1Res_0063D1E0 Insert(const A1Pair_0063D1E0 &p); };   // 0x63c920
 struct A1Buf_0063D1E0 { char *p; A1Buf_0063D1E0() { p = (char *)FUN_0090cf54_0063D1E0(8); *p = 0; } ~A1Buf_0063D1E0() { FUN_0090cf63_0063D1E0(p); } };
 #pragma code_seg(".text$0063D1E0")
-void FUN_0063d1e0_0063D1E0(A1Str_0063D1E0 *s1, A1Str_0063D1E0 *s2, A1Map_0063D1E0 *m)
+void AddRuleOverrides_0063D1E0(A1Str_0063D1E0 *s1, A1Str_0063D1E0 *s2, A1Map_0063D1E0 *m)
 {
     A1Buf_0063D1E0 t1;
     A1Buf_0063D1E0 t2;

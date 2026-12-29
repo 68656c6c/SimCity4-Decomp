@@ -13,10 +13,10 @@ void __cdecl G148_Read_005FBE40_0051CD20(G148_L_0051CD20_0051CD20*, G148_V_0051C
 struct G148_C_0051CD20_0051CD20 {
     char pad_0xad[0x18];
     G148_L_0051CD20_0051CD20* lua;
-    bool F(int id, G148_T_0051CD20_0051CD20* t);
+    bool ImportIgnoreStateList(int id, G148_T_0051CD20_0051CD20* t);
 };
 #pragma code_seg(".text$0051CD20")
-bool G148_C_0051CD20_0051CD20::F(int id, G148_T_0051CD20_0051CD20* t)
+bool G148_C_0051CD20_0051CD20::ImportIgnoreStateList(int id, G148_T_0051CD20_0051CD20* t)
 {
     t->v.clear();
     G148_L_0051CD20_0051CD20* c_41 = lua;

@@ -14,10 +14,10 @@ struct G174_P_0064A310 {
     int a30, a34, a38, a3c, a40, a44, a48;
     unsigned char b4c;
     bool R(G174_W_0064A310*);
-    bool F(G174_W_0064A310* w);
+    bool Write(G174_W_0064A310* w);
 };
 #pragma code_seg(".text$0064A310")
-bool G174_P_0064A310::F(G174_W_0064A310* w)
+bool G174_P_0064A310::Write(G174_W_0064A310* w)
 {
     w->vfn_0x1c(2);
     if (R(w)) {

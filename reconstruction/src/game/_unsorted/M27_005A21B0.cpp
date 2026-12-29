@@ -14,7 +14,7 @@ extern char DAT_00aa06f0[];
 extern char* PTR_s_decal_00b0a408;
 char FUN_0067a7d0(void*, int*, const char*, int);
 u32 FUN_0067aaf0(int, void*, int);
-float FUN_0067bba0(int);
+float ParseFloat_0067BBA0(int);
 void FUN_00588d90(u32, u32);
 void FUN_005a07b0(u32, u32, char*, int, int);
 void FUN_00408a20(u32);

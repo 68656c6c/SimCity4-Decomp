@@ -5,23 +5,23 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 undefined4  FUN_005f02b0();
 int FUN_005f0340(...);
-int FUN_005f03b0(...);
+int Write_005F03B0(...);
 int  FUN_005f0490();
 undefined4 * __fastcall FUN_005f04d0(undefined4 *arg1, int _edx, byte arg2);
 void __fastcall FUN_005f0530(int arg1, int _edx, uint arg2);
 int  FUN_005f0560();
 int FUN_005f05a0(...);
-undefined4 __fastcall FUN_005f0600(int *arg1);
+undefined4 __fastcall Init_005F0600(int *arg1);
 void __fastcall FUN_005f06f0(int arg1, int _edx, char *arg2);
 void __fastcall FUN_005f0780(int arg1, int _edx, char *arg2);
-int FUN_005f0820(...);
+int QueryInterface_005F0820(...);
 void __fastcall FUN_005f08c0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall FUN_005f0900(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-int FUN_005f0930(...);
+int Init_005F0930(...);
 bool __fastcall FUN_005f0a10(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005f0c50(int *arg1, int _edx, int arg2);
 void __fastcall FUN_005f0ca0(int arg1, int _edx, int arg2);
-void __fastcall FUN_005f0cd0(int arg1, int _edx, int arg2);
+void __fastcall SetDispatchState_005F0CD0(int arg1, int _edx, int arg2);
 void __fastcall FUN_005f0d00(int arg1, int _edx, int arg2);
 void __fastcall FUN_005f0d30(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005f0d60(int arg1, int _edx, undefined4 *arg2);
@@ -96,7 +96,7 @@ int FUN_005e55e0(...);
 int FUN_005e5620(...);
 int FUN_005e8980(...);
 int FUN_005e89c0(...);
-int FUN_005e8b10(...);
+int SetVisibility_005E8B10(...);
 int FUN_005e8c40(...);
 int FUN_005e8c90(...);
 int FUN_005e8cd0(...);
@@ -120,7 +120,7 @@ int FUN_00624070(...);
 int FUN_007d2990(...);
 int FUN_007d2a20(...);
 int FUN_007d2a30(...);
-int FUN_007d2b50(...);
+int PackRenderState_007D2B50(...);
 int FUN_007d3400(...);
 int FUN_007d4070(...);
 int FUN_007d4420(...);
@@ -175,7 +175,7 @@ int  FUN_005f0490();
 undefined4 * __fastcall FUN_005f04d0(undefined4 *arg1, int _edx, byte arg2);
 void __fastcall FUN_005f0530(int arg1, int _edx, uint arg2);
 int  FUN_005f0560();
-undefined4 __fastcall FUN_005f0600(int *arg1);
+undefined4 __fastcall Init_005F0600(int *arg1);
 void __fastcall FUN_005f06f0(int arg1, int _edx, char *arg2);
 void __fastcall FUN_005f0780(int arg1, int _edx, char *arg2);
 void __fastcall FUN_005f0900(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
@@ -236,7 +236,7 @@ void __fastcall FUN_005f0ca0(int arg1, int _edx, int arg2)
 }
 
 #pragma code_seg(".text$005F0CD0")
-void __fastcall FUN_005f0cd0(int arg1, int _edx, int arg2)
+void __fastcall SetDispatchState_005F0CD0(int arg1, int _edx, int arg2)
 {
   if (*(int *)(arg1 + 0x70) != arg2) {
     *(undefined1 *)(arg1 + 0x68) = 1;

@@ -276,7 +276,7 @@ int  FUN_0063c960(undefined4 *param_1);
 void __fastcall FUN_0063c9b0(int *param_1, int _edx, undefined4 param_2, undefined4 *param_3, undefined4 param_4, uint param_5, char param_6);
 /* WARNING: Removing unreachable block (ram,0x0063cabc) */ void __fastcall FUN_0063caa0(int param_1, int _edx, int param_2);
 void  FUN_0063d080(undefined4 param_1, int param_2);
-void  FUN_0063d1e0(int param_1, int param_2);
+void  AddRuleOverrides_0063D1E0(int param_1, int param_2);
 uint FUN_00408480();
 uint FUN_00411870();
 uint FUN_00413e60();

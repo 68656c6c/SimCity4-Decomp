@@ -7,10 +7,10 @@ struct G148_V_00477B60 {
 struct G148_C_00477B60 {
     char pad_0xad[0x90];
     G148_V_00477B60 v;
-    bool F(long t);
+    bool HasObjectsOfType(long t);
 };
 #pragma code_seg(".text$00477B60")
-bool G148_C_00477B60::F(long t)
+bool G148_C_00477B60::HasObjectsOfType(long t)
 {
     unsigned i = 0;
     int n = v.size();

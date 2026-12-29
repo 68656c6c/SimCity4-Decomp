@@ -2,13 +2,13 @@ struct G138R_004B8550 { virtual void v0(); virtual void v1(); virtual void Relea
 struct G138M_004B8550 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
  virtual void Rm(void *key, unsigned id); };
 extern G138M_004B8550 *DAT_00b43ccc;
-struct G138_004B8550 {
+struct cSC4ViewInputControlCitySituations_004B8550 {
   int vp; char on; char pad_0xad[0x23]; int f28; G138R_004B8550 *p2c; G138R_004B8550 *p30;
   void F005fafd0();
-  bool F();
+  bool Shutdown();
 };
 #pragma code_seg(".text$004B8550")
-bool G138_004B8550::F()
+bool cSC4ViewInputControlCitySituations_004B8550::Shutdown()
 {
     if (on) {
         if (DAT_00b43ccc)

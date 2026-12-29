@@ -266,7 +266,7 @@ void __fastcall FUN_006c4150(int *param_1, int _edx, int *param_2);
 void __fastcall FUN_006c42d0(int param_1, int _edx, int *param_2);
 void __fastcall FUN_006c4360(int *param_1, int _edx, undefined4 *param_2, undefined4 param_3, undefined4 param_4);
 void __fastcall FUN_006c4590(int param_1, int _edx, int *param_2);
-void __fastcall FUN_006c4a20(int param_1);
+void __fastcall ReadSimulatorTunableValues_006C4A20(int param_1);
 float10 __fastcall FUN_006c5360(int param_1, int _edx, int *param_2, undefined4 param_3, undefined4 param_4, int param_5);
 undefined4 __fastcall FUN_006c5590(int *param_1, int _edx, int *param_2);
 void __fastcall FUN_006c5c00(int *param_1, int _edx, int *param_2);

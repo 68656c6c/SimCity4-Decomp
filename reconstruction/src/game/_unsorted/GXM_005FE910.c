@@ -243,7 +243,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 void __fastcall FUN_005fd690(undefined4 *param_1);
-undefined4 __fastcall FUN_005fd9f0(int param_1, int _edx, undefined4 *param_2);
+undefined4 __fastcall GetPropertyList_005FD9F0(int param_1, int _edx, undefined4 *param_2);
 char  FUN_005fdac0(float *param_1, undefined4 param_2);
 undefined4 * __fastcall FUN_005fdcf0(undefined4 *param_1, int _edx, undefined4 *param_2);
 undefined4 *  FUN_005fdd40(int param_1, undefined4 *param_2, undefined4 *param_3);
@@ -256,11 +256,11 @@ undefined4 * __fastcall FUN_005fe980(undefined4 *param_1, int _edx, byte param_2
 undefined4 * __fastcall FUN_005fe9e0(undefined4 *param_1, int _edx, byte param_2);
 undefined4 __fastcall FUN_005feb20(int param_1, int _edx, int param_2);
 int __fastcall FUN_005feb70(int param_1, int _edx, int param_2);
-undefined4 __fastcall FUN_005febc0(int param_1, int _edx, int param_2);
+undefined4 __fastcall RemoveProperty_005FEBC0(int param_1, int _edx, int param_2);
 undefined4 __fastcall FUN_005fec20(int param_1, int _edx, int param_2);
 undefined4 __fastcall FUN_005feca0(int param_1, int _edx, undefined4 *param_2);
 int __fastcall FUN_005feda0(int param_1, int _edx, int param_2);
-void __fastcall FUN_005fee10(int param_1, int _edx, code *param_2, undefined4 param_3);
+void __fastcall EnumProperties_005FEE10(int param_1, int _edx, code *param_2, undefined4 param_3);
 undefined4  FUN_005ff000(int *param_1, int *param_2);
 undefined4 * __fastcall FUN_005ff120(undefined4 *param_1, int _edx, int param_2);
 void __fastcall FUN_005ff150(undefined4 *param_1);
@@ -295,7 +295,7 @@ uint FUN_005db110();
 uint FUN_005e55e0();
 uint FUN_005e5620();
 uint FUN_005fd6b0();
-uint FUN_005fd990();
+uint Write_005FD990();
 uint FUN_005fdf80();
 uint FUN_005fe940();
 uint FUN_005fea70();

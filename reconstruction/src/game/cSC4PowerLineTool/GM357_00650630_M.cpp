@@ -3,7 +3,7 @@ struct Svc_00650630 { virtual void s0(); virtual void s1(); virtual void s2(); v
 extern Svc_00650630 *DAT_00b43ca8;
 extern char DAT_00b467a8;
 void FUN_00626990();
-void FUN_0064f880();
+void ReadPowerPoleInfos_0064F880();
 void FUN_005fd480(void *, unsigned, int *);
 void FUN_005fd4f0(void *, unsigned, float *);
 struct Cb1_00650630 { void F_006502f0(int, int); };
@@ -16,7 +16,7 @@ bool G_00650630::Init()
         if (!DAT_00b467a8) {
             DAT_00b467a8 = 1;
             FUN_00626990();
-            FUN_0064f880();
+            ReadPowerPoleInfos_0064F880();
         }
         f_0x368 = 1;
         Sub_006269c0();

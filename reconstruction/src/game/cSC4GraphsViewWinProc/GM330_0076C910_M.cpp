@@ -9,10 +9,10 @@ struct P24_0076C910 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual vo
 struct C76C910_0076C910 {
     char pad_0xad[0x20]; P20_0076C910* p20; P24_0076C910* p24; char pad_0xad2[0x24]; int f4c;
     void F76be70();
-    void F(int a);
+    void SetTimeScale(int a);
 };
 #pragma code_seg(".text$0076C910")
-void C76C910_0076C910::F(int a)
+void C76C910_0076C910::SetTimeScale(int a)
 {
     f4c = a;
     if (p20) {

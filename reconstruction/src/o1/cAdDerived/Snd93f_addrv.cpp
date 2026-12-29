@@ -1,7 +1,7 @@
 // flags: o1
 // cAdDerived (vtable 0x00AD2164, names inferred; the "BackEnd%d" log backend):
 // constructors, Slot7 (timestamped message writer) and the base-class dump
-// Slot6. Base layout copied from h2_adbase.cpp.
+// DumpOutputLevels. Base layout copied from h2_adbase.cpp.
 #include <string.h>
 #include <string>
 #include "cIGZString.h"
@@ -93,7 +93,7 @@ public:
 	virtual bool Slot3(const char *key, int value);
 	virtual bool Slot4(const char *key, int value);
 	virtual int Slot5(const char *key);
-	virtual void Slot6(cAdOutBase *out);
+	virtual void DumpOutputLevels(cAdOutBase *out);
 	virtual void Slot7(const char *a, int b, const char *c) = 0;
 	virtual void Slot8(const char *key);
 	virtual void Slot9(uint32_t a);
@@ -194,7 +194,7 @@ void cAdDerived::Slot7(const char *a, int b, const char *c)
 }
 
 #pragma code_seg(".text$009355DA")
-void cAdBase::Slot6(cAdOutBase *out)
+void cAdBase::DumpOutputLevels(cAdOutBase *out)
 {
 	cF99Svc svc;
 	out->WriteC("Backend ");

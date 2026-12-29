@@ -311,7 +311,7 @@ uint FUN_005f9480(...);
 uint FUN_005f98c0(...);
 uint FUN_005fafc0(...);
 uint FUN_005fafd0(...);
-uint FUN_005fb1d0(...);
+uint Init_005FB1D0(...);
 uint FUN_005fb320(...);
 uint FUN_00602600(...);
 uint FUN_006026a0(...);

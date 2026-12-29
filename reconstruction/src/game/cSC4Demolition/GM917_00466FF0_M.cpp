@@ -241,7 +241,7 @@ typedef unsigned long dword; typedef unsigned short word; typedef unsigned int u
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 undefined4 __fastcall FUN_00466980(int arg1);
-void __fastcall FUN_00466a20(int *arg1);
+void __fastcall DoDemolishOccupantEffect_00466A20(int *arg1);
 undefined4  FUN_00466a90(...);
 void __fastcall FUN_00466b90(int arg1, int _edx, undefined4 *arg2);
 short  FUN_00466c50(undefined4 arg1);
@@ -284,7 +284,7 @@ uint FUN_004422a0(...);
 uint FUN_00442640(...);
 uint FUN_00442e40(...);
 uint FUN_00466700(...);
-uint FUN_00466cd0(...);
+uint ReadProperties_00466CD0(...);
 uint FUN_004672e0(...);
 uint FUN_00467720(...);
 uint FUN_00467a50(...);
@@ -364,7 +364,7 @@ struct CM466 { void* vt; int d[4]; void FUN_00441a60(); };
 struct Rgn466 { int r[4]; CM466 cm; void FUN_00442640(int*, int); };
 struct D466 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10();
   virtual void s11(Rgn466*, int, int, int, int, int, int, int, int, int); };
-struct X466 { void FUN_00466cd0(); };
+struct X466 { void ReadProperties_00466CD0(); };
 char __fastcall DoMessage_00466FF0(int arg1, int _edx, int *arg2)
 {
     int *pi1;
@@ -375,7 +375,7 @@ char __fastcall DoMessage_00466FF0(int arg1, int _edx, int *arg2)
     {
         if (i3 == -0x3ac2ef56)
         {
-            ((X466*)(arg1 - 4))->FUN_00466cd0();
+            ((X466*)(arg1 - 4))->ReadProperties_00466CD0();
             return 1;
         }
     }

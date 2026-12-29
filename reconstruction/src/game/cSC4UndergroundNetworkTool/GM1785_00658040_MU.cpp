@@ -15,7 +15,7 @@ struct Sat658_00658040
     void FUN_0065ebe0(unsigned a, float b, float c);
     void FUN_0065eb90(unsigned a, unsigned b);
 };
-struct T658_00658040
+struct cSC4UndergroundNetworkTool_00658040
 {
     char pad_u1[0x44];
     Ter658_00658040 *m44;
@@ -30,7 +30,7 @@ struct T658_00658040
     void InsertRangeConstraintsForCell(int a);
 };
 #pragma code_seg(".text$00658040")
-void T658_00658040::InsertRangeConstraintsForCell(int a)
+void cSC4UndergroundNetworkTool_00658040::InsertRangeConstraintsForCell(int a)
 {
     Cell658_00658040 *c = FUN_00633220_00658040(a);
     if (!c)

@@ -13,10 +13,10 @@ struct G175_O_00645BE0 {
 };
 struct G175_T_00645BE0 {
 	char pad_0xad[0x14]; G175_O_00645BE0 *o;
-	unsigned F();
+	unsigned LastDragDirection();
 };
 #pragma code_seg(".text$00645BE0")
-unsigned G175_T_00645BE0::F()
+unsigned G175_T_00645BE0::LastDragDirection()
 {
 	G175_V_00645BE0 v;
 	o->Get(&v);

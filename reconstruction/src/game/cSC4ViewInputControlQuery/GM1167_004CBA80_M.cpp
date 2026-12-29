@@ -305,7 +305,7 @@ undefined1  FUN_004cade0(undefined4 arg1, undefined4 arg2, char arg3, int *arg4,
 undefined1  FUN_004caf80(undefined4 arg1, undefined4 arg2, char arg3, undefined4 arg4, int *arg5, undefined4 arg6);
 undefined1  FUN_004cb140(int *arg1, int *arg2, int *arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
 undefined1  FUN_004cb340(undefined4 arg1, int arg2, int *arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
-undefined1  FUN_004cb4e0(int *arg1, int *arg2, int *arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
+undefined1  SetOrGetNeighborConnectionDealDirection_004CB4E0(int *arg1, int *arg2, int *arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
 undefined1  FUN_004cb740(undefined4 arg1, undefined4 arg2, char arg3, int *arg4, undefined4 arg5);
 int  FUN_004cb8b0(int arg1);
 uint __fastcall DoWinProcMessage_004CB900(int arg1, int _edx, int *arg2, int *arg3);

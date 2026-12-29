@@ -270,7 +270,7 @@ undefined4 __fastcall FUN_00818020(int arg1, int _edx, undefined4 arg2, int arg3
 void __fastcall FUN_008180c0(undefined4 *arg1, int _edx, int *arg2);
 void __fastcall FUN_00818100(int *arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_00818210(undefined4 *arg1);
-undefined4  FUN_00818490(int arg1);
+undefined4  GetDateTypeFromString_00818490(int arg1);
 undefined4  FUN_00818680(int arg1, undefined4 *arg2, int *arg3, int *arg4, uint *arg5, int *arg6, long *arg7, long *arg8, long *arg9);
 undefined4  FUN_00818bd0(undefined4 arg1);
 void __fastcall FUN_00818da0(undefined4 arg1, int _edx, undefined4 arg2, undefined4 arg3);

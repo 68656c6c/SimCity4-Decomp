@@ -12,10 +12,10 @@ struct G198_005809D0 {
 	G198Sub_005809D0 sub;
 	void FUN_00580550(unsigned id, int a, int b, int c);
 	void FUN_005806d0(int a);
-	bool F(int a, int b, int c);
+	bool OnMouseUpL(int a, int b, int c);
 };
 #pragma code_seg(".text$005809D0")
-bool G198_005809D0::F(int a, int b, int c)
+bool G198_005809D0::OnMouseUpL(int a, int b, int c)
 {
 	FUN_00580550(0x0a106122, a, b, sub.GetT_00890198());
 	G198X_005809D0 *x = FUN_00602600();

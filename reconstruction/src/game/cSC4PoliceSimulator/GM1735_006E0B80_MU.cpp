@@ -15,7 +15,7 @@ struct cRZMessage2Standard_006E0B80 {
     cRZMessage2Standard_006E0B80();
 };
 struct IMsgSrv1735_0B80_006E0B80 { virtual void v0_006E0B80(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void v3(); virtual bool MessageSend(cRZMessage2Standard_006E0B80* m, int x); };
-struct cSC4ProtSim1735_0B80_006E0B80 { void FUN_006f6250_006E0B80(void* occ); };
+struct cSC4ProtSim1735_0B80_006E0B80 { void DoOccupantChanged_006F6250_006E0B80(void* occ); };
 struct cSC4Police1735_0B80_006E0B80 {
     virtual void v0_006E0B80(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void v3(); virtual void v4(); virtual void vfn_0x14();
     virtual void v6_006E0B80(); virtual void v7_006E0B80(); virtual void v8_006E0B80(); virtual void v9_006E0B80(); virtual void v10_006E0B80(); virtual void v11_006E0B80();
@@ -31,7 +31,7 @@ struct cSC4PoliceSub1735_0B80_006E0B80 : public cSC4ProtSim1735_0B80_006E0B80 {
 #pragma code_seg(".text$006E0B80")
 void cSC4PoliceSub1735_0B80_006E0B80::DoOccupantChanged(void* occ)
 {
-    FUN_006f6250_006E0B80(occ);
+    DoOccupantChanged_006F6250_006E0B80(occ);
     cSC4Police1735_0B80_006E0B80* full = (cSC4Police1735_0B80_006E0B80*)((char*)this - 8);
     if (full->IsCovered(occ))
     {

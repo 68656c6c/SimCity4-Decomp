@@ -240,7 +240,7 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-undefined4 __fastcall FUN_00420870(int *arg1, int _edx, int *arg2, int *arg3);
+undefined4 __fastcall DoWinProcMessage_00420870(int *arg1, int _edx, int *arg2, int *arg3);
 void __fastcall FUN_004209d0(int *arg1);
 undefined4 * __fastcall FUN_00420b70(undefined4 *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_00420c20(int arg1, int _edx, undefined4 arg2, float arg3, uint arg4);
@@ -299,7 +299,7 @@ uint FUN_00414250(...);
 uint FUN_00419140(...);
 uint FUN_004202f0(...);
 uint FUN_00420540(...);
-uint FUN_00421030(...);
+uint update_occupant_variables_00421030(...);
 uint FUN_00421ab0(...);
 uint FUN_00424380(...);
 uint FUN_004311e0(...);

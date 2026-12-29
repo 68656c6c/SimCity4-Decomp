@@ -21,9 +21,9 @@ int FUN_0090f574_0076F450(RZ_0076F450*, const char*, ...);
 extern void* PTR_FUN_00a80810_0076F450;
 extern uint DAT_00ab5074_0076F450[];
 extern char DAT_00a90a6c_0076F450[];
-struct MySim_0076F450 { char p0[0x10]; W0_0076F450* x10; char p1[8]; Sim_0076F450* sims[11]; W_prmw_0076F450<int> idx; int x4c; int x50; void FUN_0076f450(); };
+struct MySim_0076F450 { char p0[0x10]; W0_0076F450* x10; char p1[8]; Sim_0076F450* sims[11]; W_prmw_0076F450<int> idx; int x4c; int x50; void SetMySimStatWindow(); };
 #pragma code_seg(".text$0076F450")
-void MySim_0076F450::FUN_0076f450()
+void MySim_0076F450::SetMySimStatWindow()
 {
     int win = x10->v3()->v11();
     int root = x10->v3()->v11();

@@ -166,10 +166,10 @@ struct G144_0052F3F0 {
     char pad_0x4[0x40-4]; float f40, f44, f48; char pad_0x4c[0x1ec-0x4c];
     int f1ec;
     bool Base(int a, int b);
-    bool F(int a, int b);
+    bool DoAnimationTick(int a, int b);
 };
 #pragma code_seg(".text$0052F3F0")
-bool G144_0052F3F0::F(int a, int b)
+bool G144_0052F3F0::DoAnimationTick(int a, int b)
 {
     bool r = Base(a, b);
     if (Q1(0x80)) {

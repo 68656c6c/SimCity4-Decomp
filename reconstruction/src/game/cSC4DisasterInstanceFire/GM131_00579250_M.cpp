@@ -3,10 +3,10 @@ struct B131_00579250 { int Get_00890198(); };
 struct O131_00579250 { char pad_0xad[0x50]; unsigned cnt; void Set_0046FE00(int v); };
 struct F131_00579250 {
   char pad_0xad[0x18]; A131_00579250 a; char pad_0xad2[0x30-0x18-1]; B131_00579250 b;
-  bool Ext(O131_00579250 *o);
+  bool ExtinguishFire(O131_00579250 *o);
 };
 #pragma code_seg(".text$00579250")
-bool F131_00579250::Ext(O131_00579250 *o) {
+bool F131_00579250::ExtinguishFire(O131_00579250 *o) {
   if (o) {
     if (!(o->cnt > 0)) {
       o->Set_0046FE00(a.Rnd_009136B1(4000) + b.Get_00890198());

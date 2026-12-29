@@ -19,10 +19,10 @@ struct A4FD_004FD640 {
     Vec3_4FD_004FD640 v338;
     char Enter_4fa7d0_004FD640(O4FD_004FD640 *); // 0x4fa7d0
     void Load_4fcca0_004FD640(); // 0x4fcca0
-    char F(O4FD_004FD640 *o);
+    char HandleEnterState(O4FD_004FD640 *o);
 };
 #pragma code_seg(".text$004FD640")
-char A4FD_004FD640::F(O4FD_004FD640 *o)
+char A4FD_004FD640::HandleEnterState(O4FD_004FD640 *o)
 {
     char r = Enter_4fa7d0_004FD640(o);
     if (o && o->type == 0x10) {

@@ -241,7 +241,7 @@ typedef int bool; typedef unsigned short wchar_t; typedef unsigned int size_t; e
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined1 __fastcall FUN_00486ba0(int param_1);
+/* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined1 __fastcall DoSetLotSizeUI_00486BA0(int param_1);
 void __fastcall FUN_00486d30(int param_1, int _edx, char param_2);
 void  FUN_00486f20();
 undefined4 __fastcall FUN_00487100(int *param_1);
@@ -307,7 +307,7 @@ uint FUN_0047b700();
 uint FUN_0047b810();
 uint FUN_0047c8d0();
 uint FUN_0047c930();
-uint FUN_0047cb70();
+uint DoShowHelpUI_0047CB70();
 uint FUN_0047d940();
 uint FUN_0047ddf0();
 uint FUN_0047e580();

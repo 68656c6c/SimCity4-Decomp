@@ -243,9 +243,9 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 void  FUN_006e41f0(undefined4 *arg1, int *arg2, int *arg3);
 void  FUN_006e4270(int arg1, int *arg2, int *arg3);
-undefined4 __fastcall FUN_006e4300(int arg1, int _edx, undefined4 arg2, int *arg3, int *arg4);
-undefined4  FUN_006e4410(int *arg1, float *arg2);
-undefined4  FUN_006e4530(int *arg1, undefined8 *arg2);
+undefined4 __fastcall GetCurrentCapacity_006E4300(int arg1, int _edx, undefined4 arg2, int *arg3, int *arg4);
+undefined4  GetCurrentOccupantCondition_006E4410(int *arg1, float *arg2);
+undefined4  CalcOccupantMaintenanceCost_006E4530(int *arg1, undefined8 *arg2);
 undefined4  FUN_006e45f0(int *arg1, int *arg2, char arg3);
 void __fastcall FUN_006e4680(int arg1, int _edx, int *arg2);
 void __fastcall GetGarbageBuildings_006E4C70(int arg1, int _edx, int *arg2);
@@ -256,7 +256,7 @@ int * __fastcall FUN_006e5660(int *arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_006e56e0(undefined4 *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_006e5b10(int arg1);
 void __fastcall FUN_006e614a(undefined4 arg1, int arg2);
-void __fastcall FUN_006e7040(int arg1, int _edx, undefined4 *arg2, float arg3, float arg4);
+void __fastcall AddRadiationToCity_006E7040(int arg1, int _edx, undefined4 *arg2, float arg3, float arg4);
 void  FUN_006e7100(...);
 void  FUN_006e7110(...);
 void  FUN_006e7120(...);

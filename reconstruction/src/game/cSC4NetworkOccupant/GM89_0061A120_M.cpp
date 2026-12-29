@@ -5,10 +5,10 @@ struct G89Y_H_0061A120 { virtual void d0(); virtual void d1(); virtual void d2()
 struct G89Y_D_0061A120 {
     char pad_0xad[0xc];
     G89Y_H_0061A120 h;
-    void M(bool on);
+    void SetRetrofitFlag(bool on);
 };
 #pragma code_seg(".text$0061A120")
-void G89Y_D_0061A120::M(bool on)
+void G89Y_D_0061A120::SetRetrofitFlag(bool on)
 {
     if (!on) {
         h.Del(0x4835c6ac, 0);

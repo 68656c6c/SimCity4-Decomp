@@ -19,11 +19,11 @@ struct M8_6_006AE240 { void Init(); };
 struct C6_006AE240 {
     int f0, f4; M8_6_006AE240 m8; char pad_0xc[0x74 - 0xc]; F6_006AE240 *m74; int f78; L6_006AE240 *m7c; U6_006AE240 *m80; U6_006AE240 *m84;
     char pad_0x88[0xb0 - 0x88]; unsigned mb0; char pad_0xb4[0xc0 - 0xb4]; bool bc0; char pad_0xc1[0xcc - 0xc1]; U6_006AE240 *mcc; R6_006AE240 md0; char pad_0xd4[0xe4 - 0xd4]; int me4;
-    bool F();
+    bool Init();
     void Setup_006AE240();
 };
 #pragma code_seg(".text$006AE240")
-bool C6_006AE240::F()
+bool C6_006AE240::Init()
 {
     if (!bc0) {
         bc0 = true;

@@ -269,7 +269,7 @@ undefined4 __fastcall FUN_007b23e0(int *arg1, int _edx, int arg2, undefined4 *ar
 bool __fastcall FUN_007b2440(int *arg1);
 void __fastcall FUN_007b24b0(int *arg1);
 undefined4  FUN_007b24fa(...);
-/* WARNING: Removing unreachable block (ram,0x007b25af) */ undefined4 __fastcall FUN_007b2500(int arg1, int _edx, int *arg2, int *arg3);
+/* WARNING: Removing unreachable block (ram,0x007b25af) */ undefined4 __fastcall DoWinProcMessage_007B2500(int arg1, int _edx, int *arg2, int *arg3);
 undefined1 __fastcall FUN_007b2770(int arg1, int _edx, int *arg2, undefined4 arg3, int arg4);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ undefined4 __fastcall FUN_007b28b0(undefined4 arg1, int _edx, int arg2);
 void __fastcall FUN_007b29e0(int arg1);
@@ -314,7 +314,7 @@ uint FUN_00778130(...);
 uint FUN_00778220(...);
 uint FUN_00778d80(...);
 uint FUN_0078d6e0(...);
-uint FUN_0078dff0(...);
+uint GenericConfirmationDialog_0078DFF0(...);
 uint FUN_00791360(...);
 uint FUN_007913a0(...);
 uint FUN_007abb00(...);

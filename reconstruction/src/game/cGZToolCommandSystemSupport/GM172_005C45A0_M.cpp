@@ -14,10 +14,10 @@ extern const char DAT_00aa17b8[];
 extern const char DAT_00aa17a8[];
 struct G172H_005C45A0 {
     char p[8]; bool inited; char pad_u1[3]; G172Sub_005C45A0 sub;
-    bool F();
+    bool Init();
 };
 #pragma code_seg(".text$005C45A0")
-bool G172H_005C45A0::F()
+bool G172H_005C45A0::Init()
 {
     if (!inited) {
         inited = true;

@@ -129,10 +129,10 @@ struct G306QI_0064A030_0064A030 {
     virtual void AddRef();
     char pad_0x4[0xbc - 4];
     G306X_0064A030_0064A030 *f_bc;
-    bool F(unsigned id, void** out);
+    bool QueryInterface(unsigned id, void** out);
 };
 #pragma code_seg(".text$0064A030")
-bool G306QI_0064A030_0064A030::F(unsigned id, void** out)
+bool G306QI_0064A030_0064A030::QueryInterface(unsigned id, void** out)
 {
     if (id == 0xa8c86142)
     {

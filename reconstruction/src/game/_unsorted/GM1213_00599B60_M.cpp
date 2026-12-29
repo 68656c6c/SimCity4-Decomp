@@ -9,7 +9,7 @@ extern VU DAT_00b22d2c;
 extern char DAT_00aa0228[], DAT_00aa0220[], DAT_00aa000c[], DAT_00b024f4[];
 int __cdecl FUN_0067a660(VU *, Src *, int);
 char __cdecl FUN_0067a7d0(VU *, Src *, const char *, int);
-float __cdecl FUN_0067bba0(char *);
+float __cdecl ParseFloat_0067BBA0(char *);
 void __cdecl FUN_0067a250(char *, const char *, double, double, double);
 __declspec(noreturn) void __stdcall THROW_8(char *, void *);
 #pragma code_seg(".text$00599B60")
@@ -28,7 +28,7 @@ void __stdcall FUN_00599b60(Src *s, Obj *o)
         {
             char * c_49 = *(char * *)&s->base;
             char * c_17 = c_49;
-            float x = FUN_0067bba0(c_17 + DAT_00b22d2c.first[i] * 20);
+            float x = ParseFloat_0067BBA0(c_17 + DAT_00b22d2c.first[i] * 20);
             ((std::vector<float>*)v)->push_back(x);
             i++;
         }
@@ -38,7 +38,7 @@ void __stdcall FUN_00599b60(Src *s, Obj *o)
     {
         char * c_4 = s->base;
         char * a_224 = c_4 + DAT_00b22d2c.first[0] * 20;
-        float f = FUN_0067bba0(a_224);
+        float f = ParseFloat_0067BBA0(a_224);
         if (f < 0.0f || f > 1.0f)
         {
             FUN_0067a250(l, DAT_00aa000c, 0.0f, 1.0f, (double)f);
@@ -49,7 +49,7 @@ void __stdcall FUN_00599b60(Src *s, Obj *o)
     if (FUN_0067a7d0(&DAT_00b22d2c, s, DAT_00aa0220, 1))
     {
         char * c_13 = s->base;
-        o->f164 = FUN_0067bba0(c_13 + DAT_00b22d2c.first[0] * 20);
+        o->f164 = ParseFloat_0067BBA0(c_13 + DAT_00b22d2c.first[0] * 20);
     }
 }
 #pragma code_seg()

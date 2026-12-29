@@ -12,10 +12,10 @@ struct T_00580660 {
     char pad_0x14[0x18]; char f2c[0x34]; char f60; char pad_0x61[7]; S68_00580660 s68;
     void A_005fb1d0();
     void B_00580550(unsigned, unsigned, unsigned, unsigned);
-    bool F();
+    bool Init();
 };
 #pragma code_seg(".text$00580660")
-bool T_00580660::F()
+bool T_00580660::Init()
 {
     if (!f4)
     {

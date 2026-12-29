@@ -35,7 +35,7 @@ hostent830_0081E0E0 *__stdcall FUN_00823ef4_0081E0E0(const char *);
 char FUN_0081e020_0081E0E0(RZStr830_0081E0E0 *, int, int);
 __forceinline const unsigned &min830_0081E0E0(const unsigned &a, const unsigned &b) { return b < a ? b : a; }
 #pragma code_seg(".text$0081E0E0")
-unsigned __stdcall FUN_0081e0e0_0081E0E0(int *arg)
+unsigned __stdcall WorkerThreadFunction_0081E0E0(int *arg)
 {
     unsigned idx = *arg;
     int *ps_a;

@@ -28,11 +28,11 @@ int * __fastcall FUN_0076bb10(int *arg1, int _edx, int *arg2, int arg3, uint *ar
 int FUN_0076bd20(...);
 int FUN_0076bd80(...);
 int FUN_0076bdf0(...);
-int FUN_0076c910(...);
+int SetTimeScale_0076C910(...);
 int FUN_0076c9c0(...);
 int FUN_0076c9f0(...);
 int FUN_0076ca20(...);
-undefined4 __fastcall FUN_0076cc80(int arg1, int _edx, int *arg2);
+undefined4 __fastcall DoMessage_0076CC80(int arg1, int _edx, int *arg2);
 int  FUN_0076ccc0(int arg1, int arg2, int arg3);
 void  FUN_0076cd70(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 undefined4 *  FUN_0076ce00(undefined4 *arg1, int arg2, undefined4 *arg3);

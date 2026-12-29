@@ -331,7 +331,7 @@ uint FUN_00603580(...);
 uint FUN_006809e0(...);
 uint FUN_0079c9d0(...);
 uint FUN_0079cf50(...);
-uint FUN_0079d110(...);
+uint SetupMaxisLogoScreen_0079D110(...);
 uint FUN_0079d200(...);
 uint FUN_0079d400(...);
 uint FUN_0079f480(...);

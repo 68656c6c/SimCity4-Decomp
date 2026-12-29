@@ -5,7 +5,7 @@ extern G113N_005B9E20 *DAT_00b0a6a0;
 extern int DAT_00b22e20;
 void __cdecl G113Z_005B9E20(void *p, int v, int n);
 #pragma code_seg(".text$005B9E20")
-G113N_005B9E20 *G113C_005B9E20()
+G113N_005B9E20 *CreateParticle_005B9E20()
 {
     if (DAT_00b0a6a0 == 0)
         ((G113P_005B9E20 *)DAT_00b0a694)->Refill();

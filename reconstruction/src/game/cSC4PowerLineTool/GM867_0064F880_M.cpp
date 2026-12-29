@@ -8,7 +8,7 @@ extern "C" void Cb_64f140();
 extern int g_a80810;
 extern "C" void Free_90cf63(void*);
 #pragma code_seg(".text$0064F880")
-void F64F880()
+void ReadPowerPoleInfos_0064F880()
 {
     F64* f = 0;
     char ok;

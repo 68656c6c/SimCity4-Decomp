@@ -251,7 +251,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 void __fastcall FUN_007b51d0(int arg1, int _edx, int arg2, uint arg3, int *arg4);
 undefined4 * __fastcall FUN_007b5300(undefined4 *arg1, int _edx, byte arg2);
 undefined4 __fastcall FUN_007b53a0(int arg1);
-/* WARNING: Type propagation algorithm not settling */ void __fastcall FUN_007b59b0(int *arg1, int _edx, int arg2);
+/* WARNING: Type propagation algorithm not settling */ void __fastcall UpdateSignpost_007B59B0(int *arg1, int _edx, int arg2);
 void __fastcall FUN_007b5c40(undefined4 *arg1);
 void __fastcall FUN_007b5ca0(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_007b5e70(undefined4 arg1, int _edx, byte arg2);
@@ -270,7 +270,7 @@ undefined4 __fastcall FUN_007b6d90(int *arg1);
 void __fastcall FUN_007b6ef0(int *arg1, int _edx, int arg2);
 void  FUN_007b6f80(undefined4 *arg1, int *arg2, int *arg3);
 undefined4 __fastcall FUN_007b6ff0(int *arg1, int _edx, uint arg2, uint arg3);
-void __fastcall FUN_007b7230(int arg1, int _edx, int arg2, int arg3);
+void __fastcall set_image_count_text_007B7230(int arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_007b72d0(int arg1, int _edx, char arg2);
 undefined4 * __fastcall FUN_007b7480(undefined4 *arg1);
 undefined4  FUN_007b7530(int *arg1);

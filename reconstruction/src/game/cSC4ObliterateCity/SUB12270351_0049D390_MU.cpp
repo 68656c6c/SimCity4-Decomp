@@ -69,7 +69,7 @@ public:
     virtual void vfn_0x00_0049D390();
     virtual void AddRef();
 };
-void FUN_0049c9b0_0049D390();
+void ReadTuningParameters_0049C9B0_0049D390();
 void FUN_0049c7c0_0049D390();
 void *FUN_005e55e0_0049D390(unsigned);
 G49_0049D390 *FUN_00602600_0049D390();
@@ -89,7 +89,7 @@ struct C49_0049D390 {
     void *vt; bool inited; char pad5[0x23]; char m28[4]; G49_0049D390 *m2c; G49_0049D390 *m30; G49_0049D390 *m34; G49_0049D390 *m38;
     int m3c, m40, m44; cRandomCellIterator_0049D390 cellIterator; int m78; char pad7c[4];
     cCellRect_0049D390 m80; char pad90[0xc]; int m9c, ma0; bool ma4;
-    void FUN_005fb1d0_0049D390();
+    void Init_005FB1D0_0049D390();
     char FUN_005fb130_0049D390();
     char Init();
 };
@@ -101,10 +101,10 @@ char C49_0049D390::Init()
         if (!DAT_00b21738_0049D390)
         {
             DAT_00b21738_0049D390 = true;
-            FUN_0049c9b0_0049D390();
+            ReadTuningParameters_0049C9B0_0049D390();
             DAT_00b43c94_0049D390->s69((void *)FUN_0049c7c0_0049D390, 0);
         }
-        FUN_005fb1d0_0049D390();
+        Init_005FB1D0_0049D390();
         FUN_005fb130_0049D390();
         G49_0049D390 *city = DAT_00b43cec_0049D390;
         city->s104();

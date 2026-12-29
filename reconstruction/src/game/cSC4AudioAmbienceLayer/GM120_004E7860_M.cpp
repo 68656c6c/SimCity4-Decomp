@@ -11,10 +11,10 @@ struct G120_Tgt_004E7860 {
     char pad_0xad[4];
     bool on;
     void A_004E50A0(); void B_004E6A70(); void C_004E6910(); void D_004E6280(); void E_004E6FD0();
-    bool M();
+    bool Shutdown();
 };
 #pragma code_seg(".text$004E7860")
-bool G120_Tgt_004E7860::M()
+bool G120_Tgt_004E7860::Shutdown()
 {
     if (on) {
         G120_Hold_004E7860 h;

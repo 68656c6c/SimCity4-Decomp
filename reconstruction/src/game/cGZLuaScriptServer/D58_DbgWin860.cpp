@@ -530,7 +530,7 @@ struct cDbgWinD3 : W3
 	void Fn8B4840();
 	void Fn8B4980();
 	void Fn8B4BA0();
-	void Fn8B5250();
+	void PostInit();
 	bool Fn8B53C0(cRZString *name, int line);
 	void Fn8B5460();
 	bool DoMessageD3(cGZMsgD3 *m);

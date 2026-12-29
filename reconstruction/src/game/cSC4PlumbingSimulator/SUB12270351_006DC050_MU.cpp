@@ -119,10 +119,10 @@ struct Sim_006DC050 {
     char p0[0x24]; Grid_006DC050* grid; char p1[0xa0 - 0x28]; uint total; Clock_006DC050* clock; int p2; int r0; int r1; uint pct; uint lim; LNode_006DC050* list;
     char p3[0x198 - 0xc0]; int badCount; int p4; Curve_006DC050 curve;
     int FUN_006db2b0_006DC050(int, int, int, int);
-    void FUN_006dc050();
+    void UpdateWaterProduction();
 };
 #pragma code_seg(".text$006DC050")
-void Sim_006DC050::FUN_006dc050()
+void Sim_006DC050::UpdateWaterProduction()
 {
     uint n = 0;
     total = 0;

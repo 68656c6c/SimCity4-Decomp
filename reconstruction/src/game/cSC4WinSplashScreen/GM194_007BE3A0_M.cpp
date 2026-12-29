@@ -132,10 +132,10 @@ struct G194_007BE3A0 {
     G194M_007BE3A0 m;
     char pad_0xec[0x110 - 0xec];
     char f110; char pad_0xad4[3]; int f114;
-    bool M();
+    bool GZPaint();
 };
 #pragma code_seg(".text$007BE3A0")
-bool G194_007BE3A0::M()
+bool G194_007BE3A0::GZPaint()
 {
     G194R_007BE3A0 *ref;
     if (!f110) {

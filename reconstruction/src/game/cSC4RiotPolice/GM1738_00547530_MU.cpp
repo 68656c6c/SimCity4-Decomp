@@ -88,7 +88,7 @@ struct Rand54_00547530 { unsigned FUN_00913a06(unsigned n); };
 extern Rand54_00547530 DAT_00b21d78_00547530;
 extern int DAT_00a9ae80_00547530[];
 extern unsigned DAT_00a9ae38_00547530[];
-struct RP54_00547530 {
+struct cSC4RiotPolice_00547530 {
     V16 V4 V4 V4 V2 V1 virtual bool S31_00547530(int f);
     char pad_u1[0x10c];
     std::vector<Mdl54_00547530*> v;
@@ -102,7 +102,7 @@ struct RP54_00547530 {
     bool DoAnimationTick(int a, int b);
 };
 #pragma code_seg(".text$00547530")
-bool RP54_00547530::DoAnimationTick(int a, int b)
+bool cSC4RiotPolice_00547530::DoAnimationTick(int a, int b)
 {
     bool r = FUN_00544580_00547530(a, b);
     if (S31_00547530(1))

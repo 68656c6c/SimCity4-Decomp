@@ -51,7 +51,7 @@ Item_0078EF30* CreateCatalogItem_0078EF30(Ex_0078EF30* ex, Ar_0078EF30* ar, int 
 
 template<class T> struct AutoRef_0078EF30 { T* p; AutoRef_0078EF30() : p(0) {} ~AutoRef_0078EF30() { if (p) p->Release(); } T* operator->() { return p; } operator T*() { return p; } void** AsPPVoid() { return (void**)&p; } };
 #pragma code_seg(".text$0078EF30")
-void FUN_0078ef30_0078EF30(OrderMap_0078EF30* out, ArSource_0078EF30* src, uint32_t group, int arg4, uint32_t wantType, cIGZUnknown* filterProp)
+void CreateCatalogItemList_0078EF30(OrderMap_0078EF30* out, ArSource_0078EF30* src, uint32_t group, int arg4, uint32_t wantType, cIGZUnknown* filterProp)
 {
     cIGZPersistResourceManager_0078EF30* rm = gResMan_0078EF30;
     Reg_0078EF30* reg = new Reg_0078EF30;

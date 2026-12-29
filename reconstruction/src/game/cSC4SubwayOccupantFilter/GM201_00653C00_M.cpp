@@ -5,11 +5,11 @@ struct G201Obj_00653C00 {
 };
 struct G201T_00653C00 {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual bool M14(unsigned v);
-    bool F(G201Obj_00653C00 *o);
+    bool IsOccupantIncluded(G201Obj_00653C00 *o);
 };
 bool __cdecl FUN_00653b80(G201Obj_00653C00 *o);
 #pragma code_seg(".text$00653C00")
-bool G201T_00653C00::F(G201Obj_00653C00 *o)
+bool G201T_00653C00::IsOccupantIncluded(G201Obj_00653C00 *o)
 {
     G201Obj_00653C00 *q = *(G201Obj_00653C00 * volatile *)&o;
     G201Q_00653C00 *p;

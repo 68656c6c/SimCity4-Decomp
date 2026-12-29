@@ -22,16 +22,16 @@ int __fastcall FUN_00724f70(int arg1);
 void __fastcall FUN_00725010(int arg1, int _edx, uint arg2);
 int FUN_007250f0(...);
 int FUN_00725130(...);
-bool __fastcall FUN_00725490(int arg1);
+bool __fastcall Init_00725490(int arg1);
 undefined4  FUN_007255b0();
-void  FUN_007255c0(undefined4 arg1, undefined4 arg2, undefined4 *arg3, undefined4 *arg4);
+void  PositionToCell_007255C0(undefined4 arg1, undefined4 arg2, undefined4 *arg3, undefined4 *arg4);
 void __fastcall CellToPosition_007255F0(int arg1, int _edx, int arg2, int arg3, float *arg4, float *arg5);
 void __fastcall CellToStandardCityCell_00725610(int arg1, int _edx, int arg2, undefined4 arg3, int *arg4, int *arg5);
 void __fastcall StandardCityCellToCell_00725640(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
 int __fastcall GetCurrentSeason_00725660(int *arg1);
 int __fastcall FUN_00725680(int arg1);
 void __fastcall GetMoistureValueMapPtr_007256C0(int arg1, int _edx, int *arg2);
-uint __fastcall FUN_007256d0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
+uint __fastcall GetMoistureType_007256D0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 float10 __fastcall FUN_007256f0(int arg1);
 undefined4 __fastcall FUN_00725720(int *arg1, int _edx, uint arg2, int *arg3);
 undefined4 *  FUN_007257c0(undefined4 *arg1, int arg2, undefined4 *arg3);
@@ -57,7 +57,7 @@ int FUN_00726b10(...);
 int FUN_00727d70(...);
 int FUN_00727e80(...);
 int FUN_00727f20(...);
-void __fastcall FUN_00727f90(int arg1, int _edx, int *arg2);
+void __fastcall UpdateMoisture_00727F90(int arg1, int _edx, int *arg2);
 int FUN_00728000(...);
 int FUN_00728120(...);
 int FUN_00728170(...);
@@ -132,7 +132,7 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$00725490")
-bool __fastcall FUN_00725490(int arg1)
+bool __fastcall Init_00725490(int arg1)
 {
     int *pi1;
     int *pi2;

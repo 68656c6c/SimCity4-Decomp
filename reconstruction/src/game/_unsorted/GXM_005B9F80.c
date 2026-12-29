@@ -243,7 +243,7 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 void  FUN_005b9d90(undefined4 *param_1);
-undefined4 *  FUN_005b9e20();
+undefined4 *  CreateParticle_005B9E20();
 undefined4 * __fastcall FUN_005b9f00(undefined4 *param_1);
 void __fastcall FUN_005b9f40(undefined4 *param_1);
 undefined4 * __fastcall FUN_005b9f50(undefined4 *param_1, int _edx, byte param_2);

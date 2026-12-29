@@ -18,10 +18,10 @@ struct G134C_00472A20 {
     char f50;
     char f51;
     bool G_005E8D60(G134S_00472A20 *s);
-    bool F(G134S_00472A20 *s);
+    bool Read(G134S_00472A20 *s);
 };
 #pragma code_seg(".text$00472A20")
-bool G134C_00472A20::F(G134S_00472A20 *s)
+bool G134C_00472A20::Read(G134S_00472A20 *s)
 {
     unsigned short t;
     s->S1C(&t);

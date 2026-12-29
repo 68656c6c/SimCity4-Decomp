@@ -11,11 +11,11 @@ struct cOwner_006457B0
     uint8_t pad0[0x14];
     cIUnknown44_006457B0 *delegate;
 
-    void Func();
+    void DirectionalCursorBase();
 };
 
 #pragma code_seg(".text$006457B0")
-void cOwner_006457B0::Func()
+void cOwner_006457B0::DirectionalCursorBase()
 {
     delegate->Call44();
 }

@@ -3,10 +3,10 @@ struct W_007A8E30 {
     char q[0x114 - 0xe8]; int g;
     void A_0099c837(int, int, int, int);
     void B_007a8b40();
-    void F(int a, int b, int c, int d);
+    void SetArea(int a, int b, int c, int d);
 };
 #pragma code_seg(".text$007A8E30")
-void W_007A8E30::F(int a, int b, int c, int d)
+void W_007A8E30::SetArea(int a, int b, int c, int d)
 {
     A_0099c837(a, b, c, d);
     int w = c - a;

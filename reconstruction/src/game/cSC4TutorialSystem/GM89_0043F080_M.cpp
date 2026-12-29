@@ -10,10 +10,10 @@ struct G89Z_D_0043F080 {
     char pad_0x28[0x2c - 0x28]; char f2c;
     char pad_0x2d[0x40 - 0x2d];
     G89Z_V_0043F080 *v;
-    void M();
+    void startTutorial();
 };
 #pragma code_seg(".text$0043F080")
-void G89Z_D_0043F080::M()
+void G89Z_D_0043F080::startTutorial()
 {
     if (v == 0) {
         G89Z_Raw_0043F080 *r = F005e55e0_89Z(100);

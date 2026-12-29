@@ -12,9 +12,9 @@ struct Str_004A5030 { void *vt; SS_004A5030 s; int z; Str_004A5030() { vt = (voi
 struct P4_004A5030 { D16_004A5030(a) D8_004A5030(b) D4_004A5030(c) D1_004A5030(e0) D1_004A5030(e1) D1_004A5030(e2) virtual void V31(Str_004A5030 *); };
 struct O32_004A5030 { D4_004A5030(a) D1_004A5030(b) virtual void V5(int *, int *); D16_004A5030(c) D8_004A5030(d) D1_004A5030(e0) D1_004A5030(e1) virtual void V32(Str_004A5030 *); };
 bool __cdecl Fn_005DC220_004A5030(Str_004A5030 *s, O32_004A5030 **o);
-struct T { D8_004A5030(a) D1_004A5030(b0) D1_004A5030(b1) D1_004A5030(b2) virtual P4_004A5030 **V11_004A5030(int, int); virtual void V12_004A5030(O32_004A5030 *); virtual void V13_004A5030(P4_004A5030 ***); void F(P4_004A5030 ***a); };
+struct T { D8_004A5030(a) D1_004A5030(b0) D1_004A5030(b1) D1_004A5030(b2) virtual P4_004A5030 **V11_004A5030(int, int); virtual void V12_004A5030(O32_004A5030 *); virtual void V13_004A5030(P4_004A5030 ***); void ReloadCity(P4_004A5030 ***a); };
 #pragma code_seg(".text$004A5030")
-void T::F(P4_004A5030 ***a)
+void T::ReloadCity(P4_004A5030 ***a)
 {
     Str_004A5030 s;
     P4_004A5030 ***a0 = a;

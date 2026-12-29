@@ -12,7 +12,7 @@ struct Vec2 { int x, y; };
 struct Decal { char pad_u1[0xac]; TexMap map; char pad_0xb0[0x360 - 0xb0]; unsigned flags; int tex; char kind; char pad_0x369[0x3b8 - 0x369]; float rep; int ox; int oy; };
 char FUN_0067a7d0(IntVec* g, Args* a, const char* name, int n);
 char FUN_0067aaf0(Tok* t, int* tab, int n);
-float FUN_0067bba0(Tok* t);
+float ParseFloat_0067BBA0(Tok* t);
 Vec2* FUN_0067bf90(Vec2* out, Tok* t);
 int FUN_0067a660(IntVec* g, Args* a, int n);
 int FUN_009f0543(int c);
@@ -32,7 +32,7 @@ void Cmd::FUN_005a1e80(Args* a, Decal* d)
     if (FUN_0067a7d0(&DAT_00b22d2c, a, "ring", 0)) d->flags |= 0x20;
     if (FUN_0067a7d0(&DAT_00b22d2c, a, "repeat", 1)) {
         d->flags |= 8;
-        d->rep = FUN_0067bba0(&ARG1E);
+        d->rep = ParseFloat_0067BBA0(&ARG1E);
     }
     if (FUN_0067a7d0(&DAT_00b22d2c, a, "offset", 1)) {
         Vec2 tmp;

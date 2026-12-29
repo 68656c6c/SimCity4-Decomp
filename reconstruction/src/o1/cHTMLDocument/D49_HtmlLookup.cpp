@@ -149,7 +149,7 @@ public:
 	bool F906754(cHtmlItem *item);
 	bool F906F1D(cHtmlItem *item);
 	bool F906D22(cHtmlItem *item);
-	bool F906F3C(cHtmlItem *item);
+	bool ParseTABLE(cHtmlItem *item);
 	bool F8FFAC2();   // M8FFAC2
 	bool F8FFF91();
 	cHtmlItem *Lookup(int key);

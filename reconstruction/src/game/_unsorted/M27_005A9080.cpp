@@ -23,7 +23,7 @@ void FUN_005a62b0();
 void FUN_00461210(u32*);
 void FUN_00465a10(u32*);
 
-void __fastcall FUN_005a6310(int t);
+void __fastcall Shutdown_005A6310(int t);
 void __fastcall FUN_005a6340(u32 *p);
 int * FUN_005a63b0(int *a, int *b, int *c);
 int FUN_005a63f0(int a, int b, int c);

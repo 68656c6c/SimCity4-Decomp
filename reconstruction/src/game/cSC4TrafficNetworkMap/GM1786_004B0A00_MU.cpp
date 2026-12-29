@@ -16,7 +16,7 @@ struct Lt_4B0A00_004B0A00 { int type; bool on; float a; float b; float cur; };
 struct LA_4B0A00_004B0A00 { Lt_4B0A00_004B0A00 lt[4]; };
 struct Cell_4B0A00_004B0A00 { unsigned id; char p[0x50]; Cell_4B0A00_004B0A00 *next; };
 extern float DAT_00b217f0_004B0A00;
-struct S_4B0A00_004B0A00 {
+struct cSC4TrafficNetworkMap_004B0A00 {
     V4 V4 V4 V1 V1 virtual Cell_4B0A00_004B0A00 *f14(int, int);
     char pad_u1[0x24];
     std::hash_map<unsigned, LA_4B0A00_004B0A00> m;
@@ -24,7 +24,7 @@ struct S_4B0A00_004B0A00 {
     void SwitchStoplightStates(Occ_4B0A00_004B0A00 *o);
 };
 #pragma code_seg(".text$004B0A00")
-void S_4B0A00_004B0A00::SwitchStoplightStates(Occ_4B0A00_004B0A00 *o)
+void cSC4TrafficNetworkMap_004B0A00::SwitchStoplightStates(Occ_4B0A00_004B0A00 *o)
 {
     if (!o)
     {

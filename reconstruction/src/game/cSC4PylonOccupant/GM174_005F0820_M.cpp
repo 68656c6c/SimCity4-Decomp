@@ -4,10 +4,10 @@ struct G174_QI_005F0820 {
     virtual void v0();
     virtual void AddRef();
     char pad_0x4[0x8 - 4];
-    bool F(unsigned id, void** out);
+    bool QueryInterface(unsigned id, void** out);
 };
 #pragma code_seg(".text$005F0820")
-bool G174_QI_005F0820::F(unsigned id, void** out)
+bool G174_QI_005F0820::QueryInterface(unsigned id, void** out)
 {
     if (id == 0xc9b6d7d6) {
         *out = this;
