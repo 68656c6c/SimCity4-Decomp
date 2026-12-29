@@ -46,5 +46,4 @@ R ??_7cIGZString@@6B@
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@IIABV?$allocator@D@1@@Z
 R ??_C@_0N@GOPDCEEB@basic_string?$AA@
 R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
-R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F

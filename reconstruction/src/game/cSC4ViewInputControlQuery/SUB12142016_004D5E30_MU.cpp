@@ -6,6 +6,7 @@
 #include "models/RZString.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "cIGZVariant.h"
 
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
@@ -57,15 +58,6 @@ struct cTrafficCellInfo_004D5E30
 	uint32_t pad_0x4;
 	uint32_t flags;
 	uint32_t capacity;
-};
-
-class cIGZVariant : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetType() = 0;                 // +0xc
-	virtual uint32_t GetCount() = 0;                // +0x10
-	V64 V32 V2
-	virtual const uint32_t *RefUint32() = 0;        // +0x19c
 };
 
 class cISCPropertyHolder_004D5E30

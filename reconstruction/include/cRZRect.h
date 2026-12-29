@@ -78,7 +78,10 @@ struct cRZRect
 	bool Intersects(const cRZRect *other) const;   // 0x0099C1E1, our name: right and bottom edge excluded
 	bool ContainsInclusive(const cRZPoint *point) const;   // 0x0094BD38, our name: right and bottom edge included
 	void Union(const cRZRect &a, const cRZRect &b);   // 0x004665C0, our name: like Unite, without a result
-	bool operator==(const cRZRect &other) const;   // 0x005DC950
+	bool operator==(const cRZRect &other) const   // 0x005DC950: visible, since cl then keeps right and bottom of a rect passed to it in registers (0x009C54A2)
+	{
+		return left == other.left && top == other.top && right == other.right && bottom == other.bottom;
+	}
 
 	int left, top, right, bottom;
 };

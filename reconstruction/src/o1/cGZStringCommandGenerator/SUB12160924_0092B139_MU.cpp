@@ -4,27 +4,9 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
-#include "cIGZString.h"
+#include "cRZString.h"
+#include "cRZVariant.h"
 
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-protected:
-	uint32_t refCount;
-};
-class cRZVariant
-{
-public:
-	cRZVariant(const cIGZString &s);   // 0x00915CDE
-	virtual ~cRZVariant();                 // 0x00915EB5
-	char data[0x10];
-};
 struct cTokenVector_0092B139
 {
 	cRZString *start, *finish, *eos;

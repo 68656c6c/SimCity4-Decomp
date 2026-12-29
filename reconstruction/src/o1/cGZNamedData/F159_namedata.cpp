@@ -6,9 +6,6 @@
 #include <vector>
 #include "cRZString.h"
 
-// (the original's TU has this constructor inline, which drops the dead vptr store of the destructor)
-inline cRZString::cRZString(const cIGZString &src) : std::string(src.Data(), src.Strlen()), refCount(0) {}
-
 class cIGZSink
 {
 public:

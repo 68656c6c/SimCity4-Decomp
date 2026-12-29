@@ -1,5 +1,7 @@
 #include <vector>
 #include <string>
+// codegen-only: the original calls this constructor (0x408050) here, cl expands the header's version; plain form tested
+namespace std { template <> basic_string<char, char_traits<char>, allocator<char> >::basic_string(); }
 #include "cRZString.h"
 
 class cIGZExceptionBase
@@ -35,8 +37,6 @@ public:
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual bool HasLight(const char *name, int unknown); // +0x40
 };
-// codegen-only: the original calls this constructor (0x408050) here, cl expands the header's version; plain form tested
-namespace std { template <> basic_string<char, char_traits<char>, allocator<char> >::basic_string(); }
 struct LightEntry
 {
     LightEntry() : flags(0), distance(0), index(-1) {}

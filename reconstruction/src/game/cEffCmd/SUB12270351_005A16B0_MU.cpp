@@ -1,5 +1,7 @@
 #include <vector>
 #include <string>
+// codegen-only: the original calls this constructor (0x408050) here, cl expands the header's version; as in 0x005A05F0
+namespace std { template <> basic_string<char, char_traits<char>, allocator<char> >::basic_string(); }
 #include "cRZString.h"
 
 typedef std::vector<cRZString> ArgumentList_005A16B0;   // not const, as in the integrated sibling 0x005A0D40
@@ -10,9 +12,6 @@ struct cScriptBase2_005A16B0 { virtual void vfn_0x00_005A16B0(); };
 extern std::vector<unsigned long> gArgumentIndices_005A16B0;   // 0x00B22D2C
 int FindNonSwitchIndices_005A16B0(std::vector<unsigned long> *indices, ArgumentList_005A16B0 &args, int count);   // 0x0067A660
 float ParseFloat_005A16B0(const cRZString &text);   // 0x0067BBA0
-
-// codegen-only: the original calls this constructor (0x408050) here, cl expands the header's version; as in 0x005A05F0
-namespace std { template <> basic_string<char, char_traits<char>, allocator<char> >::basic_string(); }
 
 struct cS3DVector3_005A16B0 {
     float x, y, z;
