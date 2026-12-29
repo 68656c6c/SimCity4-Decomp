@@ -1,6 +1,8 @@
+// flags: vc6pp
 typedef unsigned int uint; typedef unsigned short ushort;
+typedef unsigned char undefined1;
 typedef unsigned int undefined4;
-typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned __int64 ulonglong; typedef __int64 longlong;
 typedef unsigned char uchar; typedef signed char sbyte;
 typedef int code();
 typedef int bool; typedef unsigned short wchar_t;
@@ -238,9 +240,10 @@ typedef int bool; typedef unsigned short wchar_t;
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void  FUN_0086ea00(undefined4 *param_1, undefined4 *param_2);
-uint FUN_0086e730();
-uint FUN_0086e950();
+undefined4  FUN_0086f3a0(undefined4 *param_1);
+void  FUN_0086f870(undefined4 *param_1);
+uint FUN_0086f350();
+uint FUN_0086f7f0();
 
 /* mac: _MIX_stop (mac 00595568, calls) */
 
@@ -333,17 +336,6 @@ uint FUN_0086e950();
 
 
 
-#pragma code_seg(".text$0086EA00")
-void  FUN_0086ea00(undefined4 *param_1, undefined4 *param_2)
-{
-  *param_1 = FUN_0086e950;
-  param_1[7] = *param_2;
-  param_1[8] = 0;
-  param_1[9] = param_2[3];
-  param_1[10] = param_2[6];
-  param_2[9] = FUN_0086e730;
-  return;
-}
 
 
 
@@ -364,6 +356,19 @@ void  FUN_0086ea00(undefined4 *param_1, undefined4 *param_2)
 
 
 /* mac: SFILTER_createLPFRC (mac 00592b00, fp) */
+#pragma code_seg(".text$0086F3A0")
+undefined4  FUN_0086f3a0(undefined4 *param_1)
+{
+  param_1[2] = 0;
+  param_1[3] = 0;
+  param_1[4] = 0;
+  param_1[5] = 0;
+  *(undefined1 *)((int)param_1 + 0x1b) = 0;
+  param_1[1] = 0;
+  *param_1 = FUN_0086f350;
+  param_1[7] = 0;
+  return 0;
+}
 
 
 
@@ -372,6 +377,13 @@ void  FUN_0086ea00(undefined4 *param_1, undefined4 *param_2)
 
 
 /* mac: SFILTER_ft16init (mac 0059406c, fp) */
+#pragma code_seg(".text$0086F870")
+void  FUN_0086f870(undefined4 *param_1)
+{
+  *param_1 = FUN_0086f7f0;
+  param_1[1] = 0;
+  return;
+}
 
 
 

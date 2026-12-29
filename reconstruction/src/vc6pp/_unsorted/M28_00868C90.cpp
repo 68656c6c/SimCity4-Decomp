@@ -1,3 +1,4 @@
+// flags: vc6pp
 typedef unsigned int uint;
 typedef unsigned int undefined4;
 uint  FUN_00868c90(uint arg1);

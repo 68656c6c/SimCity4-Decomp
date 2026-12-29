@@ -1,3 +1,4 @@
+// flags: vc6pp
 extern void *DAT_00b508b8;
 #pragma code_seg(".text$008691A0")
 void G38_8691A0()

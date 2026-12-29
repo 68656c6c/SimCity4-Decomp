@@ -4050,3 +4050,11 @@ date	function	new	original	grade
 2026-12-29	0086E280	SNDSTRM_requeststatus	SNDSTRM_requeststatus	likely
 2026-12-29	0086F140	MIX_initreverb	MIX_initreverb	likely
 2026-12-29	00870CA0	SNDBANKI_playpatch	SNDBANKI_playpatch	likely
+2026-12-29	0050CE60	cSC4Automaton_0050CE60::PostInit	cSC4Automaton::PostInit	certain
+2026-12-29	0053D2E0	cSC4PathInfo_0053D2E0::SnapPointToPath	cSC4PathInfo::SnapPointToPath	certain
+2026-12-29	0053E650	cSC4PathInfo_0053E650::GetStopPointCount	cSC4PathInfo::GetStopPointCount	likely
+2026-12-29	00658710	cSC4UndergroundNetworkTool::StartPlacing	cSC4UndergroundNetworkTool::StartPlacing	certain
+2026-12-29	006B5F20	cSC4GrowthDeveloper_006B5F20::DoIdle	cSC4GrowthDeveloper::DoIdle	likely
+2026-12-29	00749850	cSTETerrain_00749850::RedisplayTerrain	cSTETerrain::RedisplayTerrain	certain
+2026-12-29	007AAF20	cSC4WinRegionScroll_007AAF20::GZOnMouseMove	cSC4WinRegionScroll::GZOnMouseMove	certain
+2026-12-29	0099E344	cGZWin::ChildDeleteAbsolute	Class_00ABA190::ChildDeleteAbsolute	likely

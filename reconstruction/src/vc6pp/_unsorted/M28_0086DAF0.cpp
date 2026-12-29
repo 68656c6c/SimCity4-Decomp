@@ -1,3 +1,4 @@
+// flags: vc6pp
 typedef unsigned char undefined1; typedef unsigned short undefined2;
 typedef unsigned int undefined4;
 undefined4  FUN_0086daf0(undefined1 *arg1);

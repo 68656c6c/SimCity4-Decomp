@@ -1,3 +1,4 @@
+// flags: vc6pp
 // Compiled with the default cl 7.1 /O2 flags (flags.rsp); 0x90 padding follows each function.
 // Miles Sound System (AIL) pipeline stages.  Names inferred.
 #include <string.h>
