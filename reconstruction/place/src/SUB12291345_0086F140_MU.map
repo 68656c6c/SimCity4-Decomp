@@ -1,0 +1,4 @@
+# COMDATs of src/vc6pp/_unsorted/SUB12291345_0086F140_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3b3b3ee7 .rdata$00AC2770
+R __real@3f800000
+R __real@3c010204

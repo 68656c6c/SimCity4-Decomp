@@ -4043,3 +4043,10 @@ date	function	new	original	grade
 2026-12-29	006FF520	cSC4ResidentialSimulator_006FF520::DoDailySimulation	cSC4ResidentialSimulator::DoDailySimulation	likely
 2026-12-29	008D9020	RZDrawBltStretch_008D9020	RZDrawBltStretch	likely
 2026-12-29	008F7A50	cGZWWWSystem_008F7A50::AddHTTPJobToCache	cGZWWWSystem::AddHTTPJobToCache	certain
+2026-12-29	00867800	SNDAEMSI_addmodulebank	SNDAEMSI_addmodulebank	likely
+2026-12-29	00867EE0	SNDDRV_play	SNDDRV_play	likely
+2026-12-29	008698D0	SNDDRV_convertsample	SNDDRV_convertsample	likely
+2026-12-29	0086DC00	SNDPLATFORM_removetimbre	SNDPLATFORM_removetimbre	likely
+2026-12-29	0086E280	SNDSTRM_requeststatus	SNDSTRM_requeststatus	likely
+2026-12-29	0086F140	MIX_initreverb	MIX_initreverb	likely
+2026-12-29	00870CA0	SNDBANKI_playpatch	SNDBANKI_playpatch	likely

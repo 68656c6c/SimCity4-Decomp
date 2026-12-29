@@ -1,3 +1,4 @@
+"/alternatename:?DoRiotLeaderTick_00546A10@cSC4Pedestrian_00546A10@@QAE_NM_N@Z=?DoRiotLeaderTick@cSC4Pedestrian_00546220@@QAE_NM_N@Z"
 "/alternatename:?DoRoadDamageChange_0060FC30@cSC4NetworkLotManager_0060FC30@@QAEXHPBUcRZRect@@_N@Z=?DoRoad@LM_0060DF50@@QAEXHHD@Z"
 "/alternatename:?DoRotationChange_005CC410@cSC4ConstructionOccupant_005CC410@@QAEXH@Z=?DoRotationChange@Occ_B7C0_005CB7C0@@QAEXH@Z"
 "/alternatename:?DoRotationChanged_00594120@cSC4EffectsManager_00594120@@QAEXXZ=?Do@G21Ef@@QAEXXZ"
@@ -861,4 +862,3 @@
 "/alternatename:?Erase@Tree76_0076F260@@QAEXPAUTN76_0076F260@@@Z=?_M_erase@?$_Rb_tree@V?$cAdvRef@VcISC4Advice@@@@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@U?$_Select1st@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@UcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@2@@Z"
 "/alternatename:?Erase@Tree7_0076F010@@QAEXPAUNd7_0076F010@@@Z=?_M_erase@?$_Rb_tree@V?$cAdvRef@VcISC4Advice@@@@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@U?$_Select1st@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@UcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@2@@Z"
 "/alternatename:?Erase@Tree894@@QAEXH@Z=?Free_0046F820@d26A0046F820@@QAEXPAUd26N@@@Z"
-"/alternatename:?Erase@Tree@@QAEXUTIter@@@Z=?erase@?$_Rb_tree@HU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@2@@Z"

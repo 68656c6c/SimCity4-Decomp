@@ -22,9 +22,11 @@ A Windows Server Core container with:
 | `icl_installer.zip`, `VS2003.zip`     | Original installer media, only needed by `prepare_zips.ps1`   |
 
 The prepared zips live in the prerequisites submodule (`prereq/`; `./sc4` clones it, and `./sc4 setup`
-copies the two image zips into this folder before `docker build`), together with `vc6.zip` (Visual C++ 6) and
-`vs2002_vc70.zip` (Visual C++ .NET 2002, `cl` 13.00.9466). Those two are not part of the image: `./sc4 setup`
-unpacks them into `buildroot/ThirdParty/VC6` and `buildroot/ThirdParty/VC70`, which the container sees through
+copies the two image zips into this folder before `docker build`), together with `vc6.zip` (Visual C++ 6),
+`vc6pp_9044.zip` (the compiler back end of the Visual C++ 6 Processor Pack, `c2.dll` build 9044, used with the front ends
+of `vc6.zip`; its README.txt gives origin, hashes and licence) and `vs2002_vc70.zip` (Visual C++ .NET 2002, `cl`
+13.00.9466). Those three are not part of the image: `./sc4 setup`
+unpacks them into `buildroot/ThirdParty/VC6`, `VC6PP` and `VC70`, which the container sees through
 the `buildroot/` mount, so adding one needs no image rebuild.
 `prepare_zips.ps1` and the original installer media are not in this folder.
 

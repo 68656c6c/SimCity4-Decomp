@@ -1,8 +1,9 @@
 @echo off
 rem Rebuilds "SimCity 4.exe" from the scaffold, library sources and decompiled sources.
 rem Toolchain: VS .NET 2003 (cl 13.10.3077 / link 7.10.3077).
+rem Keep the CRLF line ends: with bare LFs cmd misses a label that crosses one of its 512-byte reads ("cannot find the batch label").
 setlocal
-rem (11 Dec) "build.bat /sub <name> <file>": one per-file compile (:iclsrc, :vc6src, :vc70src) for the parallel
+rem (11 Dec) "build.bat /sub <name> <file>": one per-file compile (:iclsrc, :vc6src, :vc6ppsrc, :vc70src) for the parallel
 rem compile helper tools\pcl.ps1, run in a child cmd that inherits this build's environment and folder
 if "%~1"=="/sub" goto sub_%~2
 call "C:\Program Files\Microsoft Visual Studio .NET 2003\Common7\Tools\vsvars32.bat" >nul
@@ -140,13 +141,15 @@ rem code the original built with Intel C++ 6.0 (src\icl; first line "// flags: i
 if exist src\icl for /r src\icl %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_icl.lst
 rem code the original built with Visual C++ 6.0 (src\vc6; first line "// flags: vc6 [options]"; Miles, 25 Nov)
 if exist src\vc6 for /r src\vc6 %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_vc6.lst
+rem the sound library: Visual C++ 6.0 with the Processor Pack's back end (src\vc6pp; first line "// flags: vc6pp [options]"; 29 Dec)
+if exist src\vc6pp for /r src\vc6pp %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_vc6pp.lst
 rem code only Visual C++ .NET 2002 reproduces (src\vc70; first line "// flags: vc70 [options]"; sound code, 28 Dec)
 if exist src\vc70 for /r src\vc70 %%f in (*.c *.cpp) do if not exist %OBJ%\srcraw\%%~nf.obj echo %%f>>%OBJ%\todo_vc70.lst
 :srclisted
 rem (11 Dec) Parallel compile: cl 13.10 has no /MP, so with PCL_MIN (default 150) or more new sources
 rem the lists go to tools\pcl.ps1, which splits each rsp into chunks compiled by concurrent cl
 rem processes with the same flags (objects are named by basename, unique across src, so chunks
-rem never collide) and runs the per-file icl/vc6/vc70 compiles (build.bat /sub) in the same pool;
+rem never collide) and runs the per-file icl/vc6/vc6pp/vc70 compiles (build.bat /sub) in the same pool;
 rem PCL_JOBS workers (default min(cores, 12)). PCL_JOBS=1, fewer files or no powershell: the
 rem serial commands below, as before. The objects are the same either way (measured: identical
 rem but for the COFF time stamp; no /Zi, so no shared pdb). Measured in the container: serial cl
@@ -166,6 +169,7 @@ if exist %OBJ%\todo_o1eh.rsp cl /nologo /c @flags_o1.rsp /EHsc /Fo%OBJ%\srcraw\ 
 if exist %OBJ%\todo_od.rsp cl /nologo /c @flags_od.rsp /Fo%OBJ%\srcraw\ @%OBJ%\todo_od.rsp || goto fail
 if exist %OBJ%\todo_icl.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_icl.lst") do call :iclsrc %%f || goto fail
 if exist %OBJ%\todo_vc6.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc6.lst") do call :vc6src %%f || goto fail
+if exist %OBJ%\todo_vc6pp.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc6pp.lst") do call :vc6ppsrc %%f || goto fail
 if exist %OBJ%\todo_vc70.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc70.lst") do call :vc70src %%f || goto fail
 goto compiled
 :pcomp
@@ -177,6 +181,7 @@ if exist %OBJ%\todo_o1eh.rsp (echo R %OBJ%\todo_o1eh.rsp cl /nologo /c @flags_o1
 if exist %OBJ%\todo_od.rsp (echo R %OBJ%\todo_od.rsp cl /nologo /c @flags_od.rsp /Fo%OBJ%\srcraw\)>>%OBJ%\pcl_plan.txt
 if exist %OBJ%\todo_icl.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_icl.lst") do (echo C call "%~f0" /sub iclsrc %%f)>>%OBJ%\pcl_plan.txt
 if exist %OBJ%\todo_vc6.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc6.lst") do (echo C call "%~f0" /sub vc6src %%f)>>%OBJ%\pcl_plan.txt
+if exist %OBJ%\todo_vc6pp.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc6pp.lst") do (echo C call "%~f0" /sub vc6ppsrc %%f)>>%OBJ%\pcl_plan.txt
 if exist %OBJ%\todo_vc70.lst for /f "usebackq delims=" %%f in ("%OBJ%\todo_vc70.lst") do (echo C call "%~f0" /sub vc70src %%f)>>%OBJ%\pcl_plan.txt
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\pcl.ps1 %OBJ%\pcl_plan.txt %PCL_JOBS% || goto fail
 :compiled
@@ -198,7 +203,7 @@ if exist place_todo_gc.txt goto placelists
 type nul > place_todo_gc.txt
 type nul > place_todo_other.txt
 for %%s in (game eh) do if exist src\%%s for /f "delims=" %%f in ('dir /s /b src\%%s\*.cpp src\%%s\*.c 2^>nul') do if not exist %OBJ%\src\%%~nf.obj echo %%f>>place_todo_gc.txt
-for %%s in (o1 o1eh od icl vc6 vc70) do if exist src\%%s for /f "delims=" %%f in ('dir /s /b src\%%s\*.cpp src\%%s\*.c 2^>nul') do if not exist %OBJ%\src\%%~nf.obj echo %%f>>place_todo_other.txt
+for %%s in (o1 o1eh od icl vc6 vc6pp vc70) do if exist src\%%s for /f "delims=" %%f in ('dir /s /b src\%%s\*.cpp src\%%s\*.c 2^>nul') do if not exist %OBJ%\src\%%~nf.obj echo %%f>>place_todo_other.txt
 :placelists
 for /f "usebackq delims=" %%f in ("place_todo_gc.txt") do (
   if exist place\src\%%~nf.map (
@@ -281,11 +286,14 @@ lib /nologo /extract:%1 /out:%OBJ%\libsrc\m%n%_%~n1.obj "%MSVCDir%\lib\libcmt.li
 goto :eof
 
 :sub_iclsrc
-rem (build.bat /sub iclsrc, vc6src or vc70src <file>: tools\pcl.ps1's jobs, see the top)
+rem (build.bat /sub iclsrc, vc6src, vc6ppsrc or vc70src <file>: tools\pcl.ps1's jobs, see the top)
 call :iclsrc %3
 exit /b
 :sub_vc6src
 call :vc6src %3
+exit /b
+:sub_vc6ppsrc
+call :vc6ppsrc %3
 exit /b
 :sub_vc70src
 call :vc70src %3
@@ -306,6 +314,30 @@ for /f "usebackq eol=| tokens=3*" %%a in ("%~1") do (
 :vc6opt
 rem (no /Gy, and the flags line spells /O2 out without it: placed functions must not be COMDATs, or /OPT:REF drops the uncalled ones)
 cl /nologo /c /Iinclude %VC6OPT% /Fo%OBJ%\srcraw\ %1 >nul || exit /b 1
+endlocal
+goto :eof
+
+:vc6ppsrc
+rem one src\vc6pp file: Visual C++ 6.0 cl with the back end of its Processor Pack (c2.dll build 9044, /B2) and the options
+rem after "// flags: vc6pp" on its first line, or the sound code's (as :vc6src; tools/dec.sh has the same default)
+setlocal
+set VC6=C:\SimCity4\ThirdParty\VC6
+set VC6PP=C:\SimCity4\ThirdParty\VC6PP
+if not exist %VC6PP%\BIN\C2.DLL (
+  echo error: buildroot\ThirdParty\VC6PP is missing: run ./sc4 setup
+  exit /b 1
+)
+set PATH=%VC6%\BIN;%PATH%
+set INCLUDE=%VC6%\INCLUDE
+set LIB=%VC6%\LIB
+set VC6PPOPT=
+for /f "usebackq eol=| tokens=3*" %%a in ("%~1") do (
+  set VC6PPOPT=%%b
+  goto :vc6ppopt
+)
+:vc6ppopt
+if not defined VC6PPOPT set VC6PPOPT=/Og /Oi /Ot /Oy /Ob1 /Gs /GF /MT /Zl
+%VC6%\BIN\CL.EXE /nologo /c /B2%VC6PP%\BIN\C2.DLL /Iinclude %VC6PPOPT% /Fo%OBJ%\srcraw\ %1 >nul || exit /b 1
 endlocal
 goto :eof
 

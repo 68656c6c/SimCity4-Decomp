@@ -1,3 +1,4 @@
+"/alternatename:?ConfirmTrips_0071E1B0@cSC4TrafficSimulator_0071E1B0@@AAEXPAVcISC4TrafficSource_0071E1B0@@@Z=?ConfirmTrips@TS__0071D920@@QAEXPAUSrc__0071D920@@@Z"
 "/alternatename:?Confirm_0071D920@TS__0071D920@@QAEEPAUTrip__0071D920@@@Z=?ConfirmRoute@Traffic@@QAEDPAX@Z"
 "/alternatename:?Connections@Sim_007241B0@@QAEXHHHH@Z=?UpdateNetworkMap@cSC4TrafficSimulator_0071A860@@QAEXHHHH@Z"
 "/alternatename:?ConstEnumElements@cRZUnknownList@@UAE_NAAVcIGZUnknownEnumerator@@PAVcIGZUnknown@@I@Z=?EnumElements@cRZUnknownList@@UAE_NAAVcIGZUnknownEnumerator@@PAVcIGZUnknown@@I@Z"
@@ -852,4 +853,3 @@
 "/alternatename:?Ctor_007DE0A0_007F0A10@G276_007F0A10_E_007F0A10@@QAEPAU1@PBU1@@Z=?Init@G_007DE0A0@@QAEPAU1@PAU1@@Z"
 "/alternatename:?Ctor_007FDCB0@G214_X_007FED50@@QAEPAU1@H@Z=??0cS3DModelInstanceAnimatedSprite_007FDCB0@@QAE@XZ"
 "/alternatename:?Ctor_007d0410@G147O_0057FFE0@@QAEPAU1@XZ=??0?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAE@XZ"
-"/alternatename:?Ctor_007d0410@G162Cv_006E4410@@QAEXXZ=??0?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAE@XZ"

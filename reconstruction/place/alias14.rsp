@@ -1,3 +1,4 @@
+"/alternatename:?Ctor_007d0410@G162Cv_006E4410@@QAEXXZ=??0?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAE@XZ"
 "/alternatename:?Ctor_007d0410@G224M_T_006E59D0@@QAEPAU1@XZ=??0?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAE@XZ"
 "/alternatename:?Ctor_007d0410@G370Cv_006E4300@@QAEXXZ=??0?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAE@XZ"
 "/alternatename:?Ctor_007f0a70@G173_C_004E0DD0@@QAEPAU1@XZ=??0cSC4View3DWin_7F0A70_007F0A70@@QAE@XZ"
@@ -998,4 +999,3 @@
 "/alternatename:?DoReadRecord@cPersistMgr@@UAEIABUcGZPersistResourceKey@@PAXAAI@Z=?DoReadRecord@tMgr@@QAEIABUcGZPersistResourceKey@@II@Z"
 "/alternatename:?DoRemoved_00494B30@cSC4ModelMaker_00494B30@@QAEXPAUOcc_00494B30@@DH@Z=?Hidden@Mgr_00494310@@QAEXPAUIU004936A0_004936A0_00494310@@HH@Z"
 "/alternatename:?DoRenderPropertiesChanged_00594120@cSC4EffectsManager_00594120@@QAEXXZ=?DoRenderPropertiesChanged@cSC4EffectsManager_00593E10@@QAEXXZ"
-"/alternatename:?DoRiotLeaderTick_00546A10@cSC4Pedestrian_00546A10@@QAE_NM_N@Z=?DoRiotLeaderTick@cSC4Pedestrian_00546220@@QAE_NM_N@Z"

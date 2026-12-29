@@ -1045,6 +1045,11 @@ def vc70_ready():
     return os.path.isfile(os.path.join(ROOT, 'buildroot', 'ThirdParty', 'VC70', 'Vc7', 'bin', 'cl.exe'))
 
 
+def vc6pp_ready():
+    third = os.path.join(ROOT, 'buildroot', 'ThirdParty')
+    return all(os.path.isfile(os.path.join(third, *p)) for p in (('VC6PP', 'BIN', 'C2.DLL'), ('VC6', 'BIN', 'CL.EXE')))
+
+
 def grade(path):
     """Compile `path` in the container and grade each function: list of dicts."""
     import fndb as F
@@ -1056,6 +1061,8 @@ def grade(path):
     import layout
     if os.path.exists(path) and layout.set_for_file(path) == 'vc70' and not vc70_ready():
         return [], ['error: buildroot/ThirdParty/VC70 (Visual C++ .NET 2002) is missing: run ./sc4 setup'], ''
+    if os.path.exists(path) and layout.set_for_file(path) == 'vc6pp' and not vc6pp_ready():
+        return [], ['error: buildroot/ThirdParty/VC6PP (Visual C++ 6 Processor Pack) or VC6 is missing: run ./sc4 setup'], ''
     p = run([PY, os.path.join(TOOLS, 'var.py'), 'status', path])
     text = p.stdout + p.stderr
     res = []
@@ -1617,9 +1624,12 @@ def checks():
     zp = zip_problems() if zip_pins() else []
     add('compiler zips match buildenv/zips.sha256', not zp,
         'WARNING (not blocking): ' + '; '.join(zp)[:300] + ' -> git submodule update --init --recursive', required=False)
-    add('buildroot/ThirdParty/VC6 (Visual C++ 6 for the Miles code)',
+    add('buildroot/ThirdParty/VC6 (Visual C++ 6 for the sound code)',
         os.path.exists(os.path.join(ROOT, 'buildroot', 'ThirdParty', 'VC6')), './sc4 setup unpacks vc6.zip')
-    add('buildroot/ThirdParty/VC70 (Visual C++ .NET 2002 for part of the sound code)',
+    add('buildroot/ThirdParty/VC6PP (Visual C++ 6 Processor Pack back end for the sound code)',
+        vc6pp_ready(),
+        './sc4 setup unpacks vc6pp_9044.zip')
+    add('buildroot/ThirdParty/VC70 (Visual C++ .NET 2002 for STLport 4.5.3)',
         vc70_ready(),
         './sc4 setup unpacks vs2002_vc70.zip')
     for _only, p, what in STLPORT_BUILDS:
@@ -1798,7 +1808,7 @@ ZIP_DIRS = ['prereq/buildenv']
 
 
 def toolchain_zip(name):
-    """Path of a prepared toolchain zip (icl60_ia32.zip, vs2003_vc71.zip, vc6.zip, vs2002_vc70.zip) or None."""
+    """Path of a prepared toolchain zip (icl60_ia32.zip, vs2003_vc71.zip, vc6.zip, vc6pp_9044.zip, vs2002_vc70.zip) or None."""
     for d in ZIP_DIRS:
         p = os.path.join(ROOT, d, name)
         if os.path.isfile(p):
@@ -1895,12 +1905,13 @@ TOOLCHAIN = [
     ('icl60_ia32.zip', 'Intel C++ 6.0, in the prerequisites submodule'),
     ('vs2003_vc71.zip', 'VS .NET 2003 C++, in the prerequisites submodule'),
     ('vc6.zip', 'Visual C++ 6, in the prerequisites submodule'),
+    ('vc6pp_9044.zip', 'Visual C++ 6 Processor Pack back end, in the prerequisites submodule'),
     ('vs2002_vc70.zip', 'Visual C++ .NET 2002, in the prerequisites submodule'),
 ]
 
 
 # compilers the container runs from the mounted buildroot/ThirdParty (not part of the image)
-MOUNTED_COMPILERS = [('vc6.zip', 'VC6'), ('vs2002_vc70.zip', 'VC70')]
+MOUNTED_COMPILERS = [('vc6.zip', 'VC6'), ('vc6pp_9044.zip', 'VC6PP'), ('vs2002_vc70.zip', 'VC70')]
 
 
 def unpack_compiler(name, folder):

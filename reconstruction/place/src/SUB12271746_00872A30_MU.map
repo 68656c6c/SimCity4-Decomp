@@ -1,5 +1,8 @@
-# COMDATs of src/vc6/_unsorted/SUB12271746_00872A30_MU.cpp placed at their original addresses (tools/check.py)
-S __real@4@4000c90fdb0000000000 .rdata$00AA2A1C
-R __real@4@4001c90fdb0000000000
-R __real@4@3fff8000000000000000
-R __real@4@3ff78000000000000000
+# COMDATs of src/vc6pp/_unsorted/SUB12271746_00872A30_MU.cpp placed at their original addresses (tools/check.py)
+S __real@40490fdb .rdata$00AA2A1C
+L __real@40490fdb
+R __real@40c90fdb
+R __real@3f800000
+R __real@3b800000
+N __real@3b800000 __real@3b800000$00AA6E60
+N __real@40c90fdb __real@40c90fdb$00AA2A18

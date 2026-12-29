@@ -439,12 +439,12 @@ def ct_types(va, cap=2500):
     return vtypes.class_block(int(va, 16), cap=cap)
 
 
-MILES = (0x864B60, 0x874340)      # EA sound layer + Miles Sound System (fndb.MILES): built with VC6 and VC 7.0
+MILES = (0x864B60, 0x874340)      # EA sound layer + Miles Sound System (fndb.MILES): built with VC6 plus Processor Pack (vc6pp)
 
 
 def range_flags_hint(a, lo=MILES[0], hi=MILES[1], name='Miles Sound System'):
     """For a VA in [lo, hi): which flags lines the integrated functions of that range use, most common
-    first, so a packet can say "try vc6 or vc70" even when the two nearest neighbours disagree."""
+    first, so a packet can say "try vc6pp" even when the two nearest neighbours disagree."""
     if not lo <= a < hi:
         return ''
     neighbour_flags(lo)             # loads _NEIGH
@@ -459,9 +459,9 @@ def range_flags_hint(a, lo=MILES[0], hi=MILES[1], name='Miles Sound System'):
     if not count:
         return ''
     tot = sum(count.values())
-    return ('hint: VA in the %s range (0x%X-0x%X); its %d integrated functions use: %s. When a cl 7.1 '
-            'build differs in register use, imul vs shifts or tail calls, try both "// flags: vc6" and '
-            '"// flags: vc70" (cl 13.00, default /O2 /G5; without /G5 it matches little here).' % (
+    return ('hint: VA in the %s range (0x%X-0x%X); its %d integrated functions use: %s. Its compiler '
+            'is Visual C++ 6 with the Processor Pack: start with "// flags: vc6pp" (no options needed; write '
+            '__int64, not long long).' % (
                 name, lo, hi, tot, '; '.join('%d x %s' % (n, f) for f, n in count.most_common(3))))
 
 

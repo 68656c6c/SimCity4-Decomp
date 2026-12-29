@@ -26,7 +26,7 @@ __pycache__/
 # --- proprietary, copyrighted or third-party inputs --------------------------
 # community RE repos and data (see docs/external_sources.md)
 /external/
-# the toolchain zips (icl60_ia32, vs2003_vc71, vc6, vs2002_vc70) come from the prerequisites submodule
+# the toolchain zips (icl60_ia32, vs2003_vc71, vc6, vc6pp_9044, vs2002_vc70) come from the prerequisites submodule
 # (prereq/buildenv); the original installer media are not in git
 /buildenv/icl_installer.zip
 /buildenv/VS2003.zip

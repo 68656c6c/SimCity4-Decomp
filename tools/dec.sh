@@ -11,7 +11,7 @@ D=$(cd "$(dirname "$0")/.." && pwd)
 R=$D/buildroot   # the build tree: the only folder mounted in the container
 src=$1; shift
 base=$(basename "$src"); stem=${base%.*}
-# the file name and, for vc6/vc70/icl, its first line end up in a cmd.exe command: validate them first
+# the file name and, for vc6/vc6pp/vc70/icl, its first line end up in a cmd.exe command: validate them first
 "$D/venv/Scripts/python.exe" "$D/tools/flagcheck.py" "$src" || exit 1
 rsp=flags.rsp; head -1 "$src" | grep -q "^// flags: o1" && rsp=flags_o1.rsp
 # "// flags: od": built without optimization (/Od, flags_od.rsp) - not the same
@@ -40,6 +40,17 @@ fi
 # plus the options (default /O2 /MT /Zl), for code the original built with VC6 (Miles Sound System)
 if head -1 "$src" | grep -qE "^// flags:.*[[:space:]]vc6([[:space:]]|$)"; then
   tmpl=dec_template_vc6.bat
+  extra=$(head -1 "$src" | sed 's/^\/\/ flags://' | tr ' ' '\n' | grep '^/' | tr '\n' ' ')
+  [ -n "$extra" ] || extra="/Og /Oi /Ot /Oy /Ob1 /Gs /GF /MT /Zl"
+fi
+# "// flags: vc6pp [options]" (29 Dec): the same with the back end of the Processor Pack (c2.dll build 9044,
+# buildroot/ThirdParty/VC6PP), the sound library's compiler
+if head -1 "$src" | grep -qE "^// flags:.*[[:space:]]vc6pp([[:space:]]|$)"; then
+  if [ ! -f "$R/ThirdParty/VC6PP/BIN/C2.DLL" ] || [ ! -f "$R/ThirdParty/VC6/BIN/CL.EXE" ]; then
+    echo "error: buildroot/ThirdParty/VC6PP (Visual C++ 6 Processor Pack) or VC6 is missing: run ./sc4 setup"
+    exit 1
+  fi
+  tmpl=dec_template_vc6pp.bat
   extra=$(head -1 "$src" | sed 's/^\/\/ flags://' | tr ' ' '\n' | grep '^/' | tr '\n' ' ')
   [ -n "$extra" ] || extra="/Og /Oi /Ot /Oy /Ob1 /Gs /GF /MT /Zl"
 fi

@@ -136,7 +136,7 @@ def chart_regions(reg):
 # Parts of .text drawn as separate blocks (each starts a new row), and labelled sub-bands inside them.
 MAP_PARTS = [('game', 'Game code', 0x407000, 0x864B60), ('framework', 'Framework incl. Miles', 0x864B60, 0x9E0000),
              ('library', 'Libraries and runtime', 0x9E0000, None)]
-MAP_BANDS = [(0x864B60, 0x874340, 'Sound: EA SNDSYS + Miles (VC6)'), (0x89A578, 0x8A1A4A, 'T2K font scaler'),
+MAP_BANDS = [(0x864B60, 0x874340, 'Sound: EA SNDSYS + Miles (VC6 + Processor Pack)'), (0x89A578, 0x8A1A4A, 'T2K font scaler'),
              (0x9FF000, 0xA62000, 'EA Gimex (libpng, zlib, jpeg; Intel C++)')]
 MAP_ROW = 0x30000          # bytes per row (192 KB)
 MAP_GAP = 64               # same-status functions this close (padding) merge into one rect
