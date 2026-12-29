@@ -2,6 +2,7 @@
 #include <list>
 #include <hash_set>
 #include <algorithm>
+#include <math.h>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 
@@ -56,7 +57,9 @@ class cISC4UndergroundOccupant : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x1C();
+	virtual bool HasFlags(uint32_t flags);   // +0x20
+	virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4C();
@@ -177,6 +180,7 @@ class cSC4NetworkWorldCache
 public:
 	void Clear();                                 // 0x00647B20
 	cSC4NetworkCellInfo *GetCell(uint32_t key);   // 0x00647E10
+	void GetCells(std::vector<cSC4NetworkCellInfo> &cells);   // 0x00647E60
 private:
 	uint8_t data[0x28];
 };
@@ -244,11 +248,14 @@ public:
 	virtual void vfn_0xF0(); virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC();
 	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10C();
 	virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11C();
-	virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12C();
+	virtual void vfn_0x120();
+	virtual float GetNetworkVertexHt(int32_t vertex) const;   // +0x124
+	virtual void vfn_0x128(); virtual void vfn_0x12C();
 	virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13C();
 	virtual void vfn_0x140();
 	virtual int32_t GetNetworkType();   // +0x144
 	bool SolveNetwork(int32_t mode);              // 0x00637A80
+	void StartPlacing();
 	void UpdateUndergroundOccupantTerrainHeights(std::vector<uint32_t> cells, OccupantList &occupants, int32_t networkType);
 	
 	uint8_t pad_0x4[0x1c - 4];
@@ -431,6 +438,43 @@ void cSC4UndergroundNetworkTool::UpdateUndergroundOccupantTerrainHeights(std::ve
 	mCells.clear();
 }
 #pragma code_seg()
+
+#pragma code_seg(".text$00658710")
+void cSC4UndergroundNetworkTool::StartPlacing()
+{
+	std::vector<cSC4NetworkCellInfo> cells;
+	mCache.GetCells(cells);
+	for (std::vector<cSC4NetworkCellInfo>::iterator it = cells.begin(), end = cells.end(); it != end; ++it)
+	{
+		if (it->unknown54 && !it->unknown10)
+			continue;
+		if (mCells.find((it->z << 16) + it->x) == mCells.end())
+			continue;
+		cISC4UndergroundOccupant *occupant = 0;
+		FindUndergroundOccupant(it->x, it->z, &occupant, GetNetworkType());
+		if (occupant)
+		{
+			bool changed = false;
+			if (!occupant->HasFlags(0x200000))
+			{
+				float oldHeights[4], newHeights[4];
+				occupant->GetVertexHeights(oldHeights);
+				for (int32_t i = 0; i < 4; i++)
+				{
+					int32_t vertex = it->cornerVertices[i];   // (this local was found by trying: a plain index is not exact)
+					newHeights[i] = GetNetworkVertexHt(vertex);
+					if (fabsf(newHeights[i] - oldHeights[i]) > 0.001f)
+						changed = true;
+				}
+				if (changed)
+				{
+					occupant->SetEdgeHeights(newHeights);
+					occupant->SetModelDirty(true);
+				}
+			}
+			occupant->Release();
+		}
+	}
+}
+#pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4UndergroundNetworkTool/GM1262_006584D0_M.cpp
-// merge-vas: 006588D0

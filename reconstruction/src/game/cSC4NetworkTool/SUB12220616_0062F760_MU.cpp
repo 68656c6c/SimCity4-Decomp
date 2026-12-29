@@ -536,7 +536,66 @@ bool cSC4NetworkTool::AddBridge(int firstRow, int lastRow, float height, int net
 	return true;
 }
 #pragma code_seg()
+
+#pragma code_seg(".text$00632830")
+// Looks for rows of the dragged network that cross water and adds a bridge for each such stretch.
+// rowCount is cut to the first row that needs a bridge none can be found for.
+void cSC4NetworkTool::IdentifyBridges(int &rowCount, int networkType)
+{
+	if (!AllowBridges())
+		return;
+	if (rowCount < 4 || rowCount > mLastUsableRow)
+		return;
+	if (gNetworkTypes[networkType].bridgeTypes.empty())
+		return;
+	int row;
+	for (row = 2; row < rowCount; ++row)
+	{
+		if (mSegments[row].field_0x08 || mSegments[row - 1].field_0x08 || mSegments[row - 2].field_0x08)
+			continue;
+		if (!IsAreaFree(mOccupantManager, mBlockingNetworks, mCells[mSegments[row].first].x, mCells[mSegments[row].first].z,
+				mCells[mSegments[row].last].x, mCells[mSegments[row].last].z))
+			continue;
+		bool underWater = false;
+		const cSegment &segment = mSegments[row];
+		for (uint32_t cell = segment.first; cell <= segment.last; ++cell)
+		{
+			if (mTerrain->CellHasWater(mCells[cell].x, mCells[cell].z))
+				underWater = true;
+		}
+		if (!IsStraightRow(row, networkType) || !underWater)
+			continue;
+		int firstRow, lastRow;
+		int type = -1;
+		float height;
+		if (!FindBridge(row, firstRow, lastRow, type, height, networkType) || type < 0)
+			break;
+		const tBridgeType &typeInfo = mBridgeTypes->types[type];
+		if (lastRow - firstRow < 4)
+			continue;
+		uint32_t length = lastRow - firstRow + 1;
+		if (length < typeInfo.minLength)
+			continue;
+		for (int i = firstRow; i <= lastRow; ++i)
+			mSegments[i].field_0x08 = 1;
+		mBridges.push_back(tBridgeRequest());
+		tBridgeRequest *bridge = &mBridges.back();
+		bridge->networkType = networkType;
+		bridge->firstRow = firstRow;
+		bridge->lastRow = lastRow;
+		bridge->bridgeType = type;
+		bridge->height = height;
+		bridge->field_0x18 = false;
+		UpdateRoadHeight(bridge);
+		std::map<int, tPattern>::const_iterator pattern = typeInfo.patterns.find(length);
+		if (pattern != typeInfo.patterns.end())
+			AppendTiles(bridge, &pattern->second);
+		else
+			LayOutBridge(bridge);
+	}
+	rowCount = row;
+}
+#pragma code_seg()
+
 // submitted: noratheexplora; model Claude Opus 5.6
 // submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/cSC4NetworkTool/SUB12220616_0062F760_MU.cpp
-// merge-vas: 00632580

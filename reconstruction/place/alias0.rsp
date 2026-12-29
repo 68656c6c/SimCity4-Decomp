@@ -243,6 +243,7 @@
 "/alternatename:??$__copy@PAUcCityLocation_004A5640@@PAU1@H@_STL@@YAPAUcCityLocation_004A5640@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?CopyEntries@@YAPAUsLuaReg@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z"
 "/alternatename:??$__copy@PAUcColor4_007D5F10@@PAU1@H@_STL@@YAPAUcColor4_007D5F10@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?Copy_007D2A80_007D2A80@@YAPAUE@@PAU1@00@Z"
 "/alternatename:??$__copy@PAUcEffectDescription_00595060@@PAU1@H@_STL@@YAPAUcEffectDescription_00595060@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?FUN_0058b9a0@@YAPADPAD00@Z"
+"/alternatename:??$__copy@PAUcGrowthCell_006B5F20@@PAU1@H@_STL@@YAPAUcGrowthCell_006B5F20@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?CopyEntries@@YAPAUsLuaReg@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z"
 "/alternatename:??$__copy@PAUcMeshVertex@@PAU1@H@_STL@@YAPAUcMeshVertex@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy@PBUSX006240D0_006240D0@@PAU1@H@_STL@@YAPAUSX006240D0_006240D0@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z"
 "/alternatename:??$__copy@PAUcPathEntry_005749E0@@PAU1@H@_STL@@YAPAUcPathEntry_005749E0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G269Copy_00570D60@@YAPAUG269E_00570D60@@PAU1@00@Z"
 "/alternatename:??$__copy@PAUcRTHBatch_00A64A80@@PAU1@H@_STL@@YAPAUcRTHBatch_00A64A80@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?G159_F_007257C0@@YAPAUG159_T_007257C0@@PAU1@00@Z"
@@ -375,5 +376,3 @@
 "/alternatename:??$__copy_backward@PAUW1336E_007DEC40@@PAU1@H@_STL@@YAPAUW1336E_007DEC40@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy_backward@PAUS1325_007DE5C0@@PAU1@H@_STL@@YAPAUS1325_007DE5C0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z"
 "/alternatename:??$__copy_backward@PAUW376j_006A02E0@@PAU1@H@_STL@@YAPAUW376j_006A02E0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?Fn1346_0069F550_0069F550@@YAPAUE1346_0069F550_0069F550@@PAU1@00@Z"
 "/alternatename:??$__copy_backward@PAUW376k_005B05A0@@PAU1@H@_STL@@YAPAUW376k_005B05A0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?CopyBack_5AF950_005AF950@@YAPAUE_5AF950_005AF950@@PAU1@00@Z"
-"/alternatename:??$__copy_backward@PAUWg299_005B0700@@PAU1@H@_STL@@YAPAUWg299_005B0700@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?CopyBackward_005AFAA0_005AFAA0@@YAPAUElement@@PAU1@00@Z"
-"/alternatename:??$__copy_backward@PAUWg_007D5C20@@PAU1@H@_STL@@YAPAUWg_007D5C20@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?CopyBackward_4F5_004F5310@@YAPAUE16_4F5_004F5310@@PAU1@00@Z"

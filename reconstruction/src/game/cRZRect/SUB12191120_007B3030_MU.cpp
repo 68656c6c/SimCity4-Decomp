@@ -663,6 +663,7 @@ class cTileCache                          // the class name is a guess
 {
 public:
 	void InvalidateRect(const cRZRect *area);
+	void ScrollTo(int x, int y);      // 0x007B3E80
 
 	char pad_0x00[0x0c];
 	tTile *tiles;                     // +0x0c
@@ -692,6 +693,7 @@ public:
 	void CenterPoint(const cRegionTile &tile, int &x, int &y) const;
 	void DrawTileNow(cRegionTile *tile);                         // 0x007B59B0
 	void RedrawTile(cRegionTile *tile);
+	void SetScrollPos(int x, int y);
 	void InitSignpost(cRegionTile &tile, const cRZAutoRefCount<cISC4RegionalCity> *cityRef);
 	void MakeMayorTitle(cISC4RegionalCity *city, cRZString &name);   // 0x007B3170
 
@@ -1069,7 +1071,31 @@ void cSC4WinRegionView::InitSignpost(cRegionTile &tile, const cRZAutoRefCount<cI
     }
 }
 #pragma code_seg()
+#pragma code_seg(".text$007B4A60")
+void cSC4WinRegionView::SetScrollPos(int x, int y)
+{
+	if (originX == x && originY == y)
+		return;
+	originX = x;
+	originY = y;
+	for (std::vector<cRegionTile *>::iterator it = tiles.begin(), end = tiles.end(); it != end; ++it)
+	{
+		cRegionTile *tile = *it;
+		if (tile->signpost)
+		{
+			cRZRect area;
+			CenterPoint(*tile, area.left, area.top);
+			area.right = area.left + tile->image->GetBufferArea().Width();
+			area.bottom = area.top + tile->image->GetBufferArea().Height();
+			cRZPoint center = area.Center();
+			int centerX = center.x;   // (Center() and the two copies were found by trying)
+			int centerY = center.y;
+			cIGZWin *window = tile->signpost;
+			window->GZWinMoveTo(centerX - window->GetW() / 2, centerY - window->GetH());
+		}
+	}
+	tileCache->ScrollTo(originX, originY);
+}
+#pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
 // submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/cRZRect/SUB12191120_007B3030_MU.cpp
-// merge-vas: 007B3670

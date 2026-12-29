@@ -793,7 +793,7 @@ protected:
 // base cIGZWinText at +0xD8. The interface methods are numbered by vtable slot
 // (overloads would be regrouped by the compiler); names after the Mac build.
 
-class cIGZFont : public cIGZUnknown
+class cIGZFont_009C1E6D : public cIGZUnknown
 {
 public:
 	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
@@ -822,30 +822,30 @@ public:
 };
 
 // (the draw service: slot 5 looks up a font by ID)
-class cIGZFontService : public cIGZUnknown
+class cIGZFontService_009C1E6D : public cIGZUnknown
 {
 public:
 	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZFont *GetFont(uint32_t id) = 0;   // slot 5
+	virtual cIGZFont_009C1E6D *GetFont(uint32_t id) = 0;   // slot 5
 };
 
-cIGZFontService *RZGetFontService();   // 0x00913C72 (the draw service)
+cIGZFontService_009C1E6D *RZGetFontService_009C1E6D();   // 0x00913C72 (the draw service)
 void RZDrawRectangleOutline(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, int32_t width);   // 0x008D9360
 
 template <class T>
-class cRZAutoRefCountA : public cRZAutoRefCount<T>
+class cRZAutoRefCountA_009C1E6D : public cRZAutoRefCount<T>
 {
 public:
-	cRZAutoRefCountA &Assign(T *obj);   // 0x005447B0 (shared by all instances)
+	cRZAutoRefCountA_009C1E6D &Assign(T *obj);   // 0x005447B0 (shared by all instances)
 };
 
-struct cFontColor
+struct cFontColor_009C1E6D
 {
-	cFontColor() : value(0xFF000000) {}
+	cFontColor_009C1E6D() : value(0xFF000000) {}
 	uint32_t value;
 };
 
-class cIGZWinText : public cIGZUnknown
+class cIGZWinText_009C1E6D : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsIGZWin() = 0;
@@ -863,7 +863,7 @@ public:
 	virtual bool ClearTextColor() = 0;                                     // 15
 	virtual bool SetBackgroundOpaque(bool value) = 0;
 	virtual bool IsBackgroundOpaque() = 0;
-	virtual bool SetFont(cIGZFont *font) = 0;
+	virtual bool SetFont(cIGZFont_009C1E6D *font) = 0;
 	virtual bool SetFontStyle(uint32_t style) = 0;
 	virtual bool GetFontStyle(uint32_t *style) = 0;
 	virtual bool SetAlignment(uint32_t alignment) = 0;
@@ -876,10 +876,10 @@ public:
 	virtual void GetOutlineUse(bool *use, uint32_t *color) = 0;
 };
 
-class cGZWinText : public cGZWin, public cIGZWinText
+class cGZWinText_009C1E6D : public cGZWin, public cIGZWinText_009C1E6D
 {
 public:
-	cGZWinText();
+	cGZWinText_009C1E6D();
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -892,7 +892,7 @@ public:
 	virtual void SetFillColorNative(uint32_t color);
 	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
 	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
-	virtual ~cGZWinText();
+	virtual ~cGZWinText_009C1E6D();
 	virtual cIGZWin *AsIGZWin();
 	virtual bool FitWindowToText(bool a, bool b);
 	virtual bool GetWinTextFlag(uint32_t flag);
@@ -907,7 +907,7 @@ public:
 	virtual bool ClearTextColor();
 	virtual bool SetBackgroundOpaque(bool value);
 	virtual bool IsBackgroundOpaque();
-	virtual bool SetFont(cIGZFont *newFont);
+	virtual bool SetFont(cIGZFont_009C1E6D *newFont);
 	virtual bool SetFontStyle(uint32_t style);
 	virtual bool GetFontStyle(uint32_t *style);
 	virtual bool SetAlignment(uint32_t newAlignment);
@@ -927,7 +927,7 @@ protected:
 		return *reinterpret_cast<const std::string *>(reinterpret_cast<const char *>(&caption) + 4);
 	}
 
-	cRZAutoRefCountA<cIGZFont> font;   // +0xDC
+	cRZAutoRefCountA_009C1E6D<cIGZFont_009C1E6D> font;   // +0xDC
 	uint32_t fontStyle;                // +0xE0
 	int8_t gutterX, gutterY;           // +0xE4
 	int8_t offsetX, offsetY;           // +0xE6
@@ -936,14 +936,13 @@ protected:
 	uint32_t outlineColor;             // +0xFC
 	uint32_t unknown100;
 	uint32_t alignment;                // +0x104
-	cFontColor colors[2];              // +0x108 (0xDEADBEEF: unset)
+	cFontColor_009C1E6D colors[2];              // +0x108 (0xDEADBEEF: unset)
 	uint32_t horizontalAlign;          // +0x110
 };
 
 
-// near miss: only the order of "sub eax,edx" vs the first store in Set() differs
 #pragma code_seg(".text$009C1E6D")
-void cGZWinText::CalcTextPos()
+void cGZWinText_009C1E6D::CalcTextPos()
 {
 	if (CaptionString().size() == 0)
 		return;

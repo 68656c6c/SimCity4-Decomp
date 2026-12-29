@@ -166,9 +166,6 @@ struct cGZWinChildList
 	int32_t lockCount;
 };
 
-//@DEF_BEGIN
-#pragma code_seg()
-//@DEF_END
 
 class cIGZWinMessageFilter : public cIGZUnknown
 {
@@ -776,140 +773,6 @@ protected:
 	uint32_t fillColor;                       // +0xD4
 };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #pragma code_seg(".text$0099E344")
 bool cGZWin::ChildDeleteAbsolute(cIGZWin *win)
 {
@@ -924,16 +787,6 @@ bool cGZWin::ChildDeleteAbsolute(cIGZWin *win)
 	win->Release();
 	return !bad;
 }
-
-
-
-
-
-
-
-
-
-
 
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

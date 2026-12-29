@@ -3,45 +3,45 @@
 #include <math.h>
 #include <vector>
 #pragma intrinsic(sqrt)
-struct cS3DVector2
+struct cS3DVector2_0053D2E0
 {
 	float x, y;
-	cS3DVector2() {}
-	cS3DVector2(float ax, float ay) : x(ax), y(ay) {}
+	cS3DVector2_0053D2E0() {}
+	cS3DVector2_0053D2E0(float ax, float ay) : x(ax), y(ay) {}
 };
-struct cS3DVector3
+struct cS3DVector3_0053D2E0
 {
 	float x, y, z;
 	float &operator[](int i) { return (&x)[i]; }
-	cS3DVector3() {}
-	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
+	cS3DVector3_0053D2E0() {}
+	cS3DVector3_0053D2E0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+	cS3DVector3_0053D2E0(const cS3DVector3_0053D2E0 &o) : x(o.x), y(o.y), z(o.z) {}
+	cS3DVector3_0053D2E0 &operator=(const cS3DVector3_0053D2E0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
+	cS3DVector3_0053D2E0 operator-(const cS3DVector3_0053D2E0 &o) const { return cS3DVector3_0053D2E0(x - o.x, y - o.y, z - o.z); }
 	float LengthSquared() const { float sum = z * z; sum += y * y; sum += x * x; return sum; }
 	double Length() const { return sqrt(LengthSquared()); }
 };
-typedef std::vector<cS3DVector3> cPathPoints;
-bool LinesIntersect2D(const cS3DVector2 &start1, const cS3DVector2 &end1, const cS3DVector2 &start2, const cS3DVector2 &end2, cS3DVector2 &point);   // 0x005D74D0
-float Distance(const cS3DVector2 &a, const cS3DVector2 &b);        // 0x005D6FC0
-class cSC4PathInfo
+typedef std::vector<cS3DVector3_0053D2E0> cPathPoints_0053D2E0;
+bool LinesIntersect2D_0053D2E0(const cS3DVector2_0053D2E0 &start1, const cS3DVector2_0053D2E0 &end1, const cS3DVector2_0053D2E0 &start2, const cS3DVector2_0053D2E0 &end2, cS3DVector2_0053D2E0 &point);   // 0x005D74D0
+float Distance_0053D2E0(const cS3DVector2_0053D2E0 &a, const cS3DVector2_0053D2E0 &b);        // 0x005D6FC0
+class cSC4PathInfo_0053D2E0
 {
 public:
-	int SnapPointToPath(cS3DVector3 &position, const cPathPoints *path) const;
+	int SnapPointToPath(cS3DVector3_0053D2E0 &position, const cPathPoints_0053D2E0 *path) const;
 };
 #pragma code_seg(".text$0053D2E0")
-int cSC4PathInfo::SnapPointToPath(cS3DVector3 &position, const cPathPoints *path) const
+int cSC4PathInfo_0053D2E0::SnapPointToPath(cS3DVector3_0053D2E0 &position, const cPathPoints_0053D2E0 *path) const
 {
 	if (!path || path->empty())
 		return -1;
-	cPathPoints::const_iterator point = path->begin();
-	cS3DVector3 previous(*point);
+	cPathPoints_0053D2E0::const_iterator point = path->begin();
+	cS3DVector3_0053D2E0 previous(*point);
 	int index = 0;
-	cS3DVector2 lineStart, lineEnd, segmentStart, segmentEnd, crossing;
+	cS3DVector2_0053D2E0 lineStart, lineEnd, segmentStart, segmentEnd, crossing;
 	bool found = false;
 	for (++point; point != path->end(); ++point, ++index)
 	{
-		cS3DVector3 step(*point - previous);
+		cS3DVector3_0053D2E0 step(*point - previous);
 		float stepX = step.x;
 		float stepZ = step[2];	// (scale * x, but z * scale in the binary; member for x and index for z found by trying)
 		float lengthSquared = step.LengthSquared();
@@ -59,12 +59,12 @@ int cSC4PathInfo::SnapPointToPath(cS3DVector3 &position, const cPathPoints *path
 		segmentStart.y = previous.z;
 		segmentEnd.x = point->x;
 		segmentEnd.y = point->z;
-		if (LinesIntersect2D(lineStart, lineEnd, segmentStart, segmentEnd, crossing))
+		if (LinesIntersect2D_0053D2E0(lineStart, lineEnd, segmentStart, segmentEnd, crossing))
 		{
 			position[0] = crossing.x;
 			position[2] = crossing.y;
-			float segmentLength = Distance(segmentStart, segmentEnd);
-			float crossingLength = Distance(segmentStart, crossing);
+			float segmentLength = Distance_0053D2E0(segmentStart, segmentEnd);
+			float crossingLength = Distance_0053D2E0(segmentStart, crossing);
 			float part = segmentLength < 0.0001f ? 0.0f : crossingLength / segmentLength;
 			position[1] = (point->y - previous.y) * part + previous.y;
 			found = true;
@@ -74,7 +74,7 @@ int cSC4PathInfo::SnapPointToPath(cS3DVector3 &position, const cPathPoints *path
 	}
 	if (!found)
 	{
-		cS3DVector3 delta(position - path->front());
+		cS3DVector3_0053D2E0 delta(position - path->front());
 		float start = delta.LengthSquared();
 		delta = position - path->back();
 		float end = delta.LengthSquared();

@@ -1,0 +1,13 @@
+# COMDATs of src/game/cSC4NetworkTool/SUB12291548_0063B340_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?MarkIntersection@cSC4NetworkTool_0063B340@@QAEXABUtPlacedIntersection_0063B340@@D@Z
+R ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@PAK@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@@Z
+R ??0tCellKeys_0063B340@@QAE@ABU0@@Z
+R ??4?$vector@KV?$allocator@K@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?_M_insert_overflow@?$vector@UtChangedCell_0063B340@@V?$allocator@UtChangedCell_0063B340@@@_STL@@@_STL@@IAEXPAUtChangedCell_0063B340@@ABU3@ABU__false_type@2@I_N@Z
+R ?erase@?$vector@UtPlacedIntersection_0063B340@@V?$allocator@UtPlacedIntersection_0063B340@@@_STL@@@_STL@@QAEPAUtPlacedIntersection_0063B340@@PAU3@0@Z
+R ?_M_insert_overflow@?$vector@UtPlacedIntersection_0063B340@@V?$allocator@UtPlacedIntersection_0063B340@@@_STL@@@_STL@@IAEXPAUtPlacedIntersection_0063B340@@ABU3@ABU__false_type@2@I_N@Z
+R ?push_back@?$vector@UtPlacedIntersection_0063B340@@V?$allocator@UtPlacedIntersection_0063B340@@@_STL@@@_STL@@QAEXABUtPlacedIntersection_0063B340@@@Z

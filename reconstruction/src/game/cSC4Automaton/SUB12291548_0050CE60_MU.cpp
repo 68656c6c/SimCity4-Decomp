@@ -6,18 +6,18 @@
 #define V16 V4 V4 V4 V4
 typedef unsigned long uint32_t;
 
-class cAutomataGroup
+class cAutomataGroup_0050CE60
 {
 public:
 	int GetDepth();   // 0x0051C4A0, length of the parent chain
 };
-class cISC4AutomataScriptSystem { public: V4 V1 V1 virtual cAutomataGroup *GetAutomataGroup(uint32_t id); };   // +0x18
-class cISC4City { public: V16 V16 V16 virtual cISC4AutomataScriptSystem *GetAutomataScriptSystem(); };   // +0xC0
-extern cISC4City *DAT_00b43cec;
+class cISC4AutomataScriptSystem_0050CE60 { public: V4 V1 V1 virtual cAutomataGroup_0050CE60 *GetAutomataGroup(uint32_t id); };   // +0x18
+class cISC4City_0050CE60 { public: V16 V16 V16 virtual cISC4AutomataScriptSystem_0050CE60 *GetAutomataScriptSystem(); };   // +0xC0
+extern cISC4City_0050CE60 *DAT_00b43cec_0050CE60;
 
-class cISC4Automaton { public: virtual void vfn_0x00(); };
-class cISC4Occupant { public: V16 V4 V4 virtual bool GetOccupantGroups(std::set<uint32_t> &groups); };   // +0x60
-class cSC4Automaton : public cISC4Automaton, public cISC4Occupant
+class cISC4Automaton_0050CE60 { public: virtual void vfn_0x00(); };
+class cISC4Occupant_0050CE60 { public: V16 V4 V4 virtual bool GetOccupantGroups(std::set<uint32_t> &groups); };   // +0x60
+class cSC4Automaton_0050CE60 : public cISC4Automaton_0050CE60, public cISC4Occupant_0050CE60
 {
 public:
 	bool PostInit();
@@ -32,11 +32,11 @@ private:
 #undef V1
 
 #pragma code_seg(".text$0050CE60")
-bool cSC4Automaton::PostInit()
+bool cSC4Automaton_0050CE60::PostInit()
 {
 	if (mIsInitialized && mAutomataGroupID == 0)
 	{
-		cISC4AutomataScriptSystem *scriptSystem = DAT_00b43cec->GetAutomataScriptSystem();
+		cISC4AutomataScriptSystem_0050CE60 *scriptSystem = DAT_00b43cec_0050CE60->GetAutomataScriptSystem();
 		std::set<uint32_t> groups;
 		if (scriptSystem && GetOccupantGroups(groups))
 		{

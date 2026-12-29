@@ -10,16 +10,16 @@ typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 
-struct cS3DVector3 { float fX; float fY; float fZ; };
+struct cS3DVector3_006B5F20 { float fX; float fY; float fZ; };
 
 // one candidate cell with the growth stage picked for it
-struct cGrowthCell { int x; int z; int stage; };
+struct cGrowthCell_006B5F20 { int x; int z; int stage; };
 
-class cRZTimer
+class cRZTimer_006B5F20
 {
 public:
-	cRZTimer(int mode);
-	~cRZTimer();
+	cRZTimer_006B5F20(int mode);
+	~cRZTimer_006B5F20();
 	void Restart();
 private:
 	int mMode;
@@ -27,13 +27,13 @@ private:
 	unsigned __int64 mTotal;
 };
 
-class cRZRandom
+class cRZRandom_006B5F20
 {
 public:
 	uint32_t RandomUint32Uniform();
 };
 
-class cSC4ResponseCurve
+class cSC4ResponseCurve_006B5F20
 {
 public:
 	float GetOutputValue(float input);
@@ -43,33 +43,33 @@ private:
 };
 
 // How many steps are counted per unit of work; adjusted so that one time slice needs 5 to 20 clock checks.
-struct cSliceRate
+struct cSliceRate_006B5F20
 {
-	cSliceRate() : step(0x400), adjust(0) {}
+	cSliceRate_006B5F20() : step(0x400), adjust(0) {}
 	uint32_t step;
 	int adjust;
 };
 
-__int64 ReadTimeStamp();                                // rdtsc, expanded in the binary
-extern float DAT_00b0a83c;                              // processor ticks per millisecond
-class cSC4LimitTimer
+__int64 ReadTimeStamp_006B5F20();                                // rdtsc, expanded in the binary
+extern float DAT_00b0a83c_006B5F20;                              // processor ticks per millisecond
+class cSC4LimitTimer_006B5F20
 {
 public:
 	// 0x68BF80. codegen-only: noinline, the binary calls it at 0x6B6997; plain, cl expands this body (as in the matched 0070F460).
 	// Not byte-verified: the original reads the time stamp counter in line.
-	__declspec(noinline) bool IsExpired() { return deadline - ReadTimeStamp() < 0; }
+	__declspec(noinline) bool IsExpired() { return deadline - ReadTimeStamp_006B5F20() < 0; }
 	// 0x68BF50, not byte-verified for the same reason
-	__declspec(noinline) void Start(int milliseconds) { __int64 now = ReadTimeStamp(); deadline = now + (__int64)(milliseconds * DAT_00b0a83c); }
+	__declspec(noinline) void Start(int milliseconds) { __int64 now = ReadTimeStamp_006B5F20(); deadline = now + (__int64)(milliseconds * DAT_00b0a83c_006B5F20); }
 private:
 	__int64 deadline;
 };
 
-class cTimeSlice
+class cTimeSlice_006B5F20
 {
 public:
 	// 0x68CC20 and 0x68B960, both compared with the binary. codegen-only: the two bodies and that of IsExpired are visible, so cl knows that the
 	// slice does not escape; in case 18 the binary then keeps the callback in ebp and the capacity rows in ebx. Declared only, they swap.
-	cTimeSlice(int milliseconds, cSliceRate *sliceRate)
+	cTimeSlice_006B5F20(int milliseconds, cSliceRate_006B5F20 *sliceRate)
 	{
 		timer.Start(milliseconds);
 		count = 0;
@@ -77,7 +77,7 @@ public:
 		rate = sliceRate;
 		expired = false;
 	}
-	~cTimeSlice()
+	~cTimeSlice_006B5F20()
 	{
 		int checks = count >> 10;
 		if (checks != 0)
@@ -110,20 +110,20 @@ public:
 		return expired;
 	}
 private:
-	cSC4LimitTimer timer;
+	cSC4LimitTimer_006B5F20 timer;
 	uint32_t count;
 	uint32_t step;
 	bool expired;
-	cSliceRate *rate;
+	cSliceRate_006B5F20 *rate;
 };
 
 // walks over the cells of a rectangle, one row after the other
-struct cCellRect
+struct cCellRect_006B5F20
 {
 	int left, top, right, bottom;
 	bool Contains(int x, int z) const { return left <= x && top <= z && right >= x && bottom >= z; }
 };
-class cCellCursor
+class cCellCursor_006B5F20
 {
 public:
 	// codegen-only: noinline copy of 0x60C8D0 (after the integrated GM1522_0060C8D0_MU.cpp, compared with the binary),
@@ -168,21 +168,21 @@ private:
 	int x;
 	int z;
 	int step;
-	cCellRect bounds;
+	cCellRect_006B5F20 bounds;
 };
 
-class cConnectionList
+class cConnectionList_006B5F20
 {
 public:
-	cConnectionList();
-	~cConnectionList();
+	cConnectionList_006B5F20();
+	~cConnectionList_006B5F20();
 	int size() const;
 private:
 	void *mHead;
 };
 
 template <class T>
-class cSimGrid
+class cSimGrid_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -211,9 +211,9 @@ public:
 	virtual void vfn_0x5c();
 	virtual std::vector<std::vector<T> > *GetData();
 };
-class cSimFloatGrid;
+class cSimFloatGrid_006B5F20;
 
-class cISC4Simulator
+class cISC4Simulator_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -226,7 +226,7 @@ public:
 	virtual void vfn_0x1c();
 	virtual uint32_t GetSimDateNumber();
 };
-class cISC4LandValueSimulator
+class cISC4LandValueSimulator_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -236,11 +236,11 @@ public:
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual cSimGrid<uint8_t> *GetIntrinsicLandValueMap();
-	virtual cSimGrid<uint8_t> *GetTotalLandValueMap();
-	virtual cSimFloatGrid *GetSlopeMap();
+	virtual cSimGrid_006B5F20<uint8_t> *GetIntrinsicLandValueMap();
+	virtual cSimGrid_006B5F20<uint8_t> *GetTotalLandValueMap();
+	virtual cSimFloatGrid_006B5F20 *GetSlopeMap();
 };
-class cISC4ResidentialSimulator
+class cISC4ResidentialSimulator_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -248,7 +248,7 @@ public:
 	virtual void vfn_0x08();
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual cSimGrid<uint8_t> *GetProximityMap(int type);
+	virtual cSimGrid_006B5F20<uint8_t> *GetProximityMap(int type);
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
@@ -282,10 +282,10 @@ public:
 	virtual void vfn_0x90();
 	virtual void vfn_0x94();
 	virtual void vfn_0x98();
-	virtual cSimFloatGrid *GetSchoolAverageGradeMap();
-	virtual cSimFloatGrid *GetHospitalAverageGradeMap();
+	virtual cSimFloatGrid_006B5F20 *GetSchoolAverageGradeMap();
+	virtual cSimFloatGrid_006B5F20 *GetHospitalAverageGradeMap();
 };
-class cISC4CommercialSimulator
+class cISC4CommercialSimulator_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -293,9 +293,9 @@ public:
 	virtual void vfn_0x08();
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual cSimGrid<uint8_t> *GetProximityMap(int type);
+	virtual cSimGrid_006B5F20<uint8_t> *GetProximityMap(int type);
 };
-class cISC4PollutionSimulator
+class cISC4PollutionSimulator_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -303,9 +303,9 @@ public:
 	virtual void vfn_0x08();
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual cSimGrid<short> *GetPollutionGrid(int type);
+	virtual cSimGrid_006B5F20<short> *GetPollutionGrid(int type);
 };
-class cISC4CrimeSimulator
+class cISC4CrimeSimulator_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -313,9 +313,9 @@ public:
 	virtual void vfn_0x08();
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual cSimGrid<uint8_t> *GetCrimeGrid();
+	virtual cSimGrid_006B5F20<uint8_t> *GetCrimeGrid();
 };
-class cISC4AuraSimulator
+class cISC4AuraSimulator_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -331,11 +331,11 @@ public:
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
-	virtual cSimGrid<short> *GetTransientAuraGrid();
-	virtual cSimGrid<short> *GetParkMap();
-	virtual cSimGrid<short> *GetLandmarkMap();
+	virtual cSimGrid_006B5F20<signed char> *GetTransientAuraGrid();
+	virtual cSimGrid_006B5F20<short> *GetParkMap();
+	virtual cSimGrid_006B5F20<short> *GetLandmarkMap();
 };
-class cISC4TripLengthMap
+class cISC4TripLengthMap_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -347,7 +347,7 @@ public:
 	virtual void vfn_0x18();
 	virtual uint8_t GetAt(int x, int z);
 };
-class cISC4TrafficSimulator
+class cISC4TrafficSimulator_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -359,13 +359,13 @@ public:
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
-	virtual cSimGrid<uint8_t> *GetCommercialTrafficMap();
+	virtual cSimGrid_006B5F20<uint8_t> *GetCommercialTrafficMap();
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
-	virtual cISC4TripLengthMap *GetTripLengthMap();
+	virtual cISC4TripLengthMap_006B5F20 *GetTripLengthMap();
 };
-class cISC4BuildingDemand
+class cISC4BuildingDemand_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -378,7 +378,7 @@ public:
 	virtual void vfn_0x1c();
 	virtual float GetValue();
 };
-class cISC4DemandSimulator
+class cISC4DemandSimulator_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -387,9 +387,9 @@ public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual cISC4BuildingDemand *GetDemand(uint32_t type, uint32_t wealth);
+	virtual cISC4BuildingDemand_006B5F20 *GetDemand(uint32_t type, uint32_t wealth);
 };
-class cISC4NeighborsSimulator
+class cISC4NeighborsSimulator_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -413,10 +413,10 @@ public:
 	virtual void vfn_0x48();
 	virtual void vfn_0x4c();
 	virtual void vfn_0x50();
-	virtual void GetConnectedCities(cConnectionList &connections, bool type);
-	virtual void GetAllConnectedCities(cConnectionList &connections, bool type);
+	virtual void GetConnectedCities(cConnectionList_006B5F20 &connections, bool type);
+	virtual void GetAllConnectedCities(cConnectionList_006B5F20 &connections, bool type);
 };
-class cISC4City
+class cISC4City_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -632,7 +632,7 @@ public:
 	virtual void vfn_0x1b8();
 	virtual float *RefFloat32();
 };
-class cISCProperty
+class cISCProperty_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -642,7 +642,7 @@ public:
 	virtual void vfn_0x10();
 	virtual cIGZVariant *GetValue();
 };
-class cISCPropertyHolder
+class cISCPropertyHolder_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -654,9 +654,9 @@ public:
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
-	virtual cISCProperty *GetProperty(uint32_t id);
+	virtual cISCProperty_006B5F20 *GetProperty(uint32_t id);
 };
-class cISC4Occupant
+class cISC4Occupant_006B5F20
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **result);
@@ -665,15 +665,15 @@ public:
 	virtual void vfn_0x0c();
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual cISCPropertyHolder *AsPropertyHolder();
+	virtual cISCPropertyHolder_006B5F20 *AsPropertyHolder();
 	virtual void vfn_0x1c();
-	virtual void GetPosition(cS3DVector3 *position);
+	virtual void GetPosition(cS3DVector3_006B5F20 *position);
 };
 
-class cSC4GrowthDeveloper;
-struct cGrowthRequest { cSC4GrowthDeveloper *developer; cGrowthCell cell; };
+class cSC4GrowthDeveloper_006B5F20;
+struct cGrowthRequest_006B5F20 { cSC4GrowthDeveloper_006B5F20 *developer; cGrowthCell_006B5F20 cell; };
 
-class cIGrowthCallback
+class cIGrowthCallback_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -683,9 +683,9 @@ public:
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
 	virtual void vfn_0x18();
-	virtual void Process(cGrowthRequest *request);
+	virtual void Process(cGrowthRequest_006B5F20 *request);
 };
-class cISC4BuildingDevelopmentSimulator
+class cISC4BuildingDevelopmentSimulator_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -723,7 +723,7 @@ public:
 	virtual void vfn_0x80();
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
-	virtual cIGrowthCallback *GetCallback();
+	virtual cIGrowthCallback_006B5F20 *GetCallback();
 	virtual void vfn_0x90();
 	virtual void vfn_0x94();
 	virtual void vfn_0x98();
@@ -732,7 +732,7 @@ public:
 	virtual void vfn_0xa4();
 	virtual void vfn_0xa8();
 	virtual void vfn_0xac();
-	virtual std::list<cISC4Occupant *> &GetOccupants();
+	virtual std::list<cISC4Occupant_006B5F20 *> &GetOccupants();
 	virtual void vfn_0xb4();
 	virtual void vfn_0xb8();
 	virtual void vfn_0xbc();
@@ -743,7 +743,7 @@ public:
 	virtual void vfn_0xd0();
 	virtual float GetStagePopulationMultiplier();
 };
-class cISC4Demand
+class cISC4Demand_006B5F20
 {
 public:
 	virtual void vfn_0x00();
@@ -766,33 +766,35 @@ public:
 	virtual void AddToDemandValue(float value);
 };
 
-extern cISC4Simulator *DAT_00b43d5c;
-extern cISC4LandValueSimulator *DAT_00b43d88;
-extern cISC4ResidentialSimulator *DAT_00b43da4;
-extern cISC4CommercialSimulator *DAT_00b43d6c;
-extern cISC4PollutionSimulator *DAT_00b43d9c;
-extern cISC4CrimeSimulator *DAT_00b43d70;
-extern cISC4AuraSimulator *DAT_00b43d60;
-extern cISC4TrafficSimulator *DAT_00b43da8;
-extern cISC4DemandSimulator *DAT_00b43d74;
-extern cISC4NeighborsSimulator *DAT_00b43d8c;
-extern cRZRandom DAT_00b49080;
+extern cISC4Simulator_006B5F20 *DAT_00b43d5c_006B5F20;
+extern cISC4LandValueSimulator_006B5F20 *DAT_00b43d88_006B5F20;
+extern cISC4ResidentialSimulator_006B5F20 *DAT_00b43da4_006B5F20;
+extern cISC4CommercialSimulator_006B5F20 *DAT_00b43d6c_006B5F20;
+extern cISC4PollutionSimulator_006B5F20 *DAT_00b43d9c_006B5F20;
+extern cISC4CrimeSimulator_006B5F20 *DAT_00b43d70_006B5F20;
+extern cISC4AuraSimulator_006B5F20 *DAT_00b43d60_006B5F20;
+extern cISC4TrafficSimulator_006B5F20 *DAT_00b43da8_006B5F20;
+extern cISC4DemandSimulator_006B5F20 *DAT_00b43d74_006B5F20;
+extern cISC4NeighborsSimulator_006B5F20 *DAT_00b43d8c_006B5F20;
+extern cRZRandom_006B5F20 DAT_00b49080_006B5F20;
 static std::vector<std::vector<short> > *DAT_00b49074;	// grid that 0x6B4B50 compares by
 static uint32_t DAT_00b49078;	// seed that 0x6B3820 orders by
 
-void FUN_006b3ab0(short *value, uint8_t source, int weight);
-void FUN_006b3ae0(short *value, float source, int weight);
-void FUN_006b3b00(short *value, short source, int weight);
-void FUN_006b3b30(short *value, short source, int weight);
-bool FUN_006b4b50(const cGrowthCell &a, const cGrowthCell &b);
-bool FUN_006b3820(const cGrowthCell &a, const cGrowthCell &b);
-void FUN_006b3e40(cSimGrid<short> *dst, cSimGrid<uint8_t> *src, void (*apply)(short *, uint8_t, int), int weight);
-void FUN_006b4120(cSimGrid<short> *dst, cSimFloatGrid *src, void (*apply)(short *, float, int), int weight);
-void FUN_0068c270(cSimGrid<short> *dst, cSimGrid<short> *src, void (*apply)(short *, short, int), int weight);
-void FUN_006b4430(cSimGrid<short> *dst, cSimGrid<short> *src, void (*apply)(short *, short, int), int weight);
-void FUN_005e4500(std::vector<std::vector<short> > *grid, int height, int width, int x, int z, float radius, float inner, float outer);
+// The value goes through the curve and is added to the cell.
+void ApplyCurve_006B5F20(short *value, uint8_t source, cSC4ResponseCurve_006B5F20 *curve);       // 0x006B3AB0
+void ApplyCurve_006B5F20(short *value, float source, cSC4ResponseCurve_006B5F20 *curve);         // 0x006B3AE0
+void ApplyCurve_006B5F20(short *value, short source, cSC4ResponseCurve_006B5F20 *curve);         // 0x006B3B00
+void ApplyCurve_006B5F20(short *value, signed char source, cSC4ResponseCurve_006B5F20 *curve);   // 0x006B3B30
+bool CompareByGridValue_006B5F20(const cGrowthCell_006B5F20 &a, const cGrowthCell_006B5F20 &b);         // 0x006B4B50
+bool CompareRandomize_006B5F20(const cGrowthCell_006B5F20 &a, const cGrowthCell_006B5F20 &b);           // 0x006B3820
+// Four instances for the four kinds of source grid; the original name is known for 0x0068C270.
+void ProcessTwoGridsWithCallback_006B5F20(cSimGrid_006B5F20<short> *dst, cSimGrid_006B5F20<uint8_t> *src, void (*apply)(short *, uint8_t, cSC4ResponseCurve_006B5F20 *), cSC4ResponseCurve_006B5F20 *curve);   // 0x006B3E40
+void ProcessTwoGridsWithCallback_006B5F20(cSimGrid_006B5F20<short> *dst, cSimFloatGrid_006B5F20 *src, void (*apply)(short *, float, cSC4ResponseCurve_006B5F20 *), cSC4ResponseCurve_006B5F20 *curve);         // 0x006B4120
+void ProcessTwoGridsWithCallback_006B5F20(cSimGrid_006B5F20<short> *dst, cSimGrid_006B5F20<short> *src, void (*apply)(short *, short, cSC4ResponseCurve_006B5F20 *), cSC4ResponseCurve_006B5F20 *curve);         // 0x0068C270
+void ProcessTwoGridsWithCallback_006B5F20(cSimGrid_006B5F20<short> *dst, cSimGrid_006B5F20<signed char> *src, void (*apply)(short *, signed char, cSC4ResponseCurve_006B5F20 *), cSC4ResponseCurve_006B5F20 *curve);   // 0x006B4430
+void AddRadiusEffect_006B5F20(std::vector<std::vector<short> > *grid, int height, int width, int x, int z, float radius, float inner, float outer);   // 0x005E4500
 
-class cSC4GrowthDeveloper
+class cSC4GrowthDeveloper_006B5F20
 {
 public:
 	void DoIdle(int milliseconds);
@@ -800,74 +802,74 @@ public:
 	char pad_0x00[0xc];
 	bool mActive;
 	char pad_0x0d[7];
-	cISC4City *mCity;
+	cISC4City_006B5F20 *mCity;
 	char pad_0x18[4];
-	cISC4BuildingDevelopmentSimulator *mSimulator;
+	cISC4BuildingDevelopmentSimulator_006B5F20 *mSimulator;
 	char pad_0x20[0x14];
-	cISC4Demand *mDemand;
+	cISC4Demand_006B5F20 *mDemand;
 	int mZoneType;
 	char pad_0x3c[0xb];
 	bool mUseIntrinsicLandValue;
-	int mZoneWeight;
-	int mZoneValueWeight;
-	std::vector<int> mPollutionWeights;
-	int mLandValueWeight;
-	int mTrafficWeight1;
-	int mTrafficWeight2;
-	int mTrafficWeight3;
-	int mAuraWeight1;
-	int mAuraWeight2;
-	int mTrafficGridWeight1;
-	int mTrafficGridWeight2;
-	int mCrimeWeight;
-	cSC4ResponseCurve *mTripLengthCurve;
-	int mFloraWeight;
-	int mLandValueWeight3;
-	int mLandValueWeight1;
+	cSC4ResponseCurve_006B5F20 *mLandValueCurve;
+	cSC4ResponseCurve_006B5F20 *mSlopeCurve;
+	std::vector<cSC4ResponseCurve_006B5F20 *> mPollutionCurves;
+	cSC4ResponseCurve_006B5F20 *mParkCurve;
+	cSC4ResponseCurve_006B5F20 *mProximityCurve1;
+	cSC4ResponseCurve_006B5F20 *mProximityCurve2;
+	cSC4ResponseCurve_006B5F20 *mProximityCurve3;
+	cSC4ResponseCurve_006B5F20 *mCommercialProximityCurve1;
+	cSC4ResponseCurve_006B5F20 *mCommercialProximityCurve2;
+	cSC4ResponseCurve_006B5F20 *mSchoolGradeCurve;
+	cSC4ResponseCurve_006B5F20 *mHospitalGradeCurve;
+	cSC4ResponseCurve_006B5F20 *mCrimeCurve;
+	cSC4ResponseCurve_006B5F20 *mTripLengthCurve;
+	cSC4ResponseCurve_006B5F20 *mCommercialTrafficCurve;
+	cSC4ResponseCurve_006B5F20 *mLandmarkCurve;
+	cSC4ResponseCurve_006B5F20 *mAuraCurve;
 	short mBaseValue;
 	int mMinimumValue;
 	int mPreferredValue;
 	bool mCountSupply;
-	std::vector<cSC4ResponseCurve> mStageCurves;
+	std::vector<cSC4ResponseCurve_006B5F20> mStageCurves;
 	char pad_0xac[0x20];
 	uint32_t mOccupantType;
 	int mDemandType;
 	int mState;
 	uint32_t mStartDate;
-	cCellCursor *mCursor;
+	cCellCursor_006B5F20 *mCursor;
 	int field_0xe0;
-	std::list<cRZAutoRefCount<cISC4Occupant> > mOccupants;
-	std::list<cRZAutoRefCount<cISC4Occupant> >::iterator mNextOccupant;
-	std::vector<cGrowthCell> mCells;
-	std::vector<cGrowthCell> mPoorCells;
+	std::list<cRZAutoRefCount<cISC4Occupant_006B5F20> > mOccupants;
+	std::list<cRZAutoRefCount<cISC4Occupant_006B5F20> >::iterator mNextOccupant;
+	std::vector<cGrowthCell_006B5F20> mCells;
+	std::vector<cGrowthCell_006B5F20> mPoorCells;
 	int mSupply;
 	int field_0x108;
-	cRZAutoRefCount<cSimGrid<uint8_t> > mZoneGrid;
-	cRZAutoRefCount<cSimGrid<short> > mWorkGrid;
-	cRZAutoRefCount<cSimGrid<short> > mResultGrid;
-	cRZAutoRefCount<cSimGrid<short> > mScaledGrid;
-	cRZAutoRefCount<cSimGrid<uint16_t> > mCapacityGrid;
+	cRZAutoRefCount<cSimGrid_006B5F20<uint8_t> > mZoneGrid;
+	cRZAutoRefCount<cSimGrid_006B5F20<short> > mWorkGrid;
+	cRZAutoRefCount<cSimGrid_006B5F20<short> > mResultGrid;
+	cRZAutoRefCount<cSimGrid_006B5F20<short> > mScaledGrid;
+	cRZAutoRefCount<cSimGrid_006B5F20<uint16_t> > mCapacityGrid;
 };
 
 #pragma code_seg(".text$006B5F20")
-void cSC4GrowthDeveloper::DoIdle(int milliseconds)
+void cSC4GrowthDeveloper_006B5F20::DoIdle(int milliseconds)
 {
-	typedef std::vector<std::vector<short> > cShortRows;
+	typedef std::vector<std::vector<short> > cShortRows_006B5F20;
 
-	cRZTimer timer(4);
+	cRZTimer_006B5F20 timer(4);
 	timer.Restart();
 	switch (mState)
 	{
 	case 1:
 		if (mActive)
 		{
-			mStartDate = DAT_00b43d5c->GetSimDateNumber();
+			mStartDate = DAT_00b43d5c_006B5F20->GetSimDateNumber();
 			mState = 2;
 		}
 		break;
 	case 2:
 	{
-		cShortRows &rows = *mWorkGrid->GetData();
+		cShortRows_006B5F20 &rows = *mWorkGrid->GetData();
 		int height = mWorkGrid->GetHeight();
 		int width = mWorkGrid->GetWidth();
 		for (int x = 0; x < height; x++)
@@ -878,113 +880,113 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	}
 	// The source grid is fetched before the first argument is pushed in every call below.
 	case 3:
-		if (mZoneWeight)
+		if (mLandValueCurve)
 		{
-			cISC4LandValueSimulator *landValue = DAT_00b43d88;
-			cSimGrid<uint8_t> *source = mUseIntrinsicLandValue ? landValue->GetIntrinsicLandValueMap() : landValue->GetTotalLandValueMap();
-			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mZoneWeight);
+			cISC4LandValueSimulator_006B5F20 *landValue = DAT_00b43d88_006B5F20;
+			cSimGrid_006B5F20<uint8_t> *source = mUseIntrinsicLandValue ? landValue->GetIntrinsicLandValueMap() : landValue->GetTotalLandValueMap();
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mLandValueCurve);
 		}
 		mState = 4;
 		break;
 	case 4:
-		if (mZoneValueWeight)
+		if (mSlopeCurve)
 		{
-			cSimFloatGrid *source = DAT_00b43d88->GetSlopeMap();
-			FUN_006b4120(mWorkGrid, source, FUN_006b3ae0, mZoneValueWeight);
+			cSimFloatGrid_006B5F20 *source = DAT_00b43d88_006B5F20->GetSlopeMap();
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mSlopeCurve);
 		}
 		mState = 5;
 		break;
 	case 5:
 	{
-		cISC4ResidentialSimulator *residential = DAT_00b43da4;
-		if (mTrafficWeight1)
+		cISC4ResidentialSimulator_006B5F20 *residential = DAT_00b43da4_006B5F20;
+		if (mProximityCurve1)
 		{
-			cSimGrid<uint8_t> *source = residential->GetProximityMap(1);
-			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mTrafficWeight1);
+			cSimGrid_006B5F20<uint8_t> *source = residential->GetProximityMap(1);
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mProximityCurve1);
 		}
-		if (mTrafficWeight2)
+		if (mProximityCurve2)
 		{
-			cSimGrid<uint8_t> *source = residential->GetProximityMap(2);
-			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mTrafficWeight2);
+			cSimGrid_006B5F20<uint8_t> *source = residential->GetProximityMap(2);
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mProximityCurve2);
 		}
-		if (mTrafficWeight3)
+		if (mProximityCurve3)
 		{
-			cSimGrid<uint8_t> *source = residential->GetProximityMap(3);
-			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mTrafficWeight3);
+			cSimGrid_006B5F20<uint8_t> *source = residential->GetProximityMap(3);
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mProximityCurve3);
 		}
 		mState = 6;
 		break;
 	}
 	case 6:
 	{
-		cISC4CommercialSimulator *commercial = DAT_00b43d6c;
-		if (mAuraWeight1)
+		cISC4CommercialSimulator_006B5F20 *commercial = DAT_00b43d6c_006B5F20;
+		if (mCommercialProximityCurve1)
 		{
-			cSimGrid<uint8_t> *source = commercial->GetProximityMap(0x3320);
-			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mAuraWeight1);
+			cSimGrid_006B5F20<uint8_t> *source = commercial->GetProximityMap(0x3320);
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mCommercialProximityCurve1);
 		}
-		if (mAuraWeight2)
+		if (mCommercialProximityCurve2)
 		{
-			cSimGrid<uint8_t> *source = commercial->GetProximityMap(0x3330);
-			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mAuraWeight2);
+			cSimGrid_006B5F20<uint8_t> *source = commercial->GetProximityMap(0x3330);
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mCommercialProximityCurve2);
 		}
 		mState = 7;
 		break;
 	}
 	case 7:
-		if (mLandValueWeight)
+		if (mParkCurve)
 		{
-			cSimGrid<short> *source = DAT_00b43d60->GetParkMap();
-			FUN_0068c270(mWorkGrid, source, FUN_006b3b00, mLandValueWeight);
+			cSimGrid_006B5F20<short> *source = DAT_00b43d60_006B5F20->GetParkMap();
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mParkCurve);
 		}
 		mState = 8;
 		break;
 	case 8:
 	{
-		cISC4PollutionSimulator *pollution = DAT_00b43d9c;
+		cISC4PollutionSimulator_006B5F20 *pollution = DAT_00b43d9c_006B5F20;
 		for (int i = 0; i < 4; i++)
 		{
-			if (mPollutionWeights[i])
+			if (mPollutionCurves[i])
 			{
-				cSimGrid<short> *source = pollution->GetPollutionGrid(i);
-				FUN_0068c270(mWorkGrid, source, FUN_006b3b00, mPollutionWeights[i]);
+				cSimGrid_006B5F20<short> *source = pollution->GetPollutionGrid(i);
+				ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mPollutionCurves[i]);
 			}
 		}
 		mState = 9;
 		break;
 	}
 	case 9:
-		if (mTrafficGridWeight1)
+		if (mSchoolGradeCurve)
 		{
-			cSimFloatGrid *source = DAT_00b43da4->GetSchoolAverageGradeMap();
-			FUN_006b4120(mWorkGrid, source, FUN_006b3ae0, mTrafficGridWeight1);
+			cSimFloatGrid_006B5F20 *source = DAT_00b43da4_006B5F20->GetSchoolAverageGradeMap();
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mSchoolGradeCurve);
 		}
 		mState = 10;
 		break;
 	case 10:
-		if (mTrafficGridWeight2)
+		if (mHospitalGradeCurve)
 		{
-			cSimFloatGrid *source = DAT_00b43da4->GetHospitalAverageGradeMap();
-			FUN_006b4120(mWorkGrid, source, FUN_006b3ae0, mTrafficGridWeight2);
+			cSimFloatGrid_006B5F20 *source = DAT_00b43da4_006B5F20->GetHospitalAverageGradeMap();
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mHospitalGradeCurve);
 		}
 		mState = 11;
 		break;
 	case 11:
-		if (mCrimeWeight)
+		if (mCrimeCurve)
 		{
-			cSimGrid<uint8_t> *source = DAT_00b43d70->GetCrimeGrid();
-			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mCrimeWeight);
+			cSimGrid_006B5F20<uint8_t> *source = DAT_00b43d70_006B5F20->GetCrimeGrid();
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mCrimeCurve);
 		}
 		mState = 12;
 		break;
 	case 12:
 		if (mTripLengthCurve)
 		{
-			cShortRows &rows = *mWorkGrid->GetData();
+			cShortRows_006B5F20 &rows = *mWorkGrid->GetData();
 			int height = mWorkGrid->GetHeight();
 			int width = mWorkGrid->GetWidth();
 			int cellSize = mWorkGrid->GetCellSize();
-			cISC4TripLengthMap *map = DAT_00b43da8->GetTripLengthMap();
+			cISC4TripLengthMap_006B5F20 *map = DAT_00b43da8_006B5F20->GetTripLengthMap();
 			for (int x = 0; x < height; x++)
 			{
 				for (int z = 0; z < width; z++)
@@ -1008,24 +1010,24 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 		mState = 13;
 		break;
 	case 13:
-		if (mFloraWeight)
+		if (mCommercialTrafficCurve)
 		{
-			cSimGrid<uint8_t> *source = DAT_00b43da8->GetCommercialTrafficMap();
-			FUN_006b3e40(mWorkGrid, source, FUN_006b3ab0, mFloraWeight);
+			cSimGrid_006B5F20<uint8_t> *source = DAT_00b43da8_006B5F20->GetCommercialTrafficMap();
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mCommercialTrafficCurve);
 		}
 		mState = 14;
 		break;
 	case 14:
 	{
-		if (mLandValueWeight3)
+		if (mLandmarkCurve)
 		{
-			cSimGrid<short> *source = DAT_00b43d60->GetLandmarkMap();
-			FUN_0068c270(mWorkGrid, source, FUN_006b3b00, mLandValueWeight3);
+			cSimGrid_006B5F20<short> *source = DAT_00b43d60_006B5F20->GetLandmarkMap();
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mLandmarkCurve);
 		}
 		mState = 15;
-		std::list<cISC4Occupant *> &occupants = mSimulator->GetOccupants();
+		std::list<cISC4Occupant_006B5F20 *> &occupants = mSimulator->GetOccupants();
 		mOccupants.clear();
-		for (std::list<cISC4Occupant *>::const_iterator it = occupants.begin(); it != occupants.end(); ++it)
+		for (std::list<cISC4Occupant_006B5F20 *>::const_iterator it = occupants.begin(); it != occupants.end(); ++it)
 			mOccupants.push_back(*it);
 		mNextOccupant = mOccupants.begin();
 		break;
@@ -1035,8 +1037,8 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 		bool applied = false;
 		while (!applied && mNextOccupant != mOccupants.end())
 		{
-			cISC4Occupant *occupant = *mNextOccupant;
-			cISCProperty *types = occupant->AsPropertyHolder()->GetProperty(0x4a5f7c4b);
+			cISC4Occupant_006B5F20 *occupant = *mNextOccupant;
+			cISCProperty_006B5F20 *types = occupant->AsPropertyHolder()->GetProperty(0x4a5f7c4b);
 			if (types)
 			{
 				cIGZVariant *value = types->GetValue();
@@ -1046,7 +1048,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 				{
 					if (ids[i] == mOccupantType)
 					{
-						cISCProperty *effects = occupant->AsPropertyHolder()->GetProperty(0x4a5f7315);
+						cISCProperty_006B5F20 *effects = occupant->AsPropertyHolder()->GetProperty(0x4a5f7315);
 						if (effects)
 						{
 							cIGZVariant *effectValue = effects->GetValue();
@@ -1056,7 +1058,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 							float radius = effect[next++] / (float)mWorkGrid->GetCellSize();
 							float inner = effect[next++];
 							float outer = effect[next];
-							cS3DVector3 position;
+							cS3DVector3_006B5F20 position;
 							occupant->GetPosition(&position);
 							int cellX;
 							int cellZ;
@@ -1064,8 +1066,8 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 							int level = mWorkGrid->GetLevel();
 							cellX >>= level;
 							cellZ >>= level;
-							cSimGrid<short> *grid = mWorkGrid;	// read once for the three calls
-							FUN_005e4500(grid->GetData(), grid->GetHeight(), grid->GetWidth(), cellX, cellZ, radius, inner, outer);
+							cSimGrid_006B5F20<short> *grid = mWorkGrid;	// read once for the three calls
+							AddRadiusEffect_006B5F20(grid->GetData(), grid->GetHeight(), grid->GetWidth(), cellX, cellZ, radius, inner, outer);
 							applied = true;
 						}
 						break;
@@ -1081,18 +1083,18 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 		break;
 	}
 	case 16:
-		if (mLandValueWeight1)
+		if (mAuraCurve)
 		{
-			cSimGrid<short> *source = DAT_00b43d60->GetTransientAuraGrid();
-			FUN_006b4430(mWorkGrid, source, FUN_006b3b30, mLandValueWeight1);
+			cSimGrid_006B5F20<signed char> *source = DAT_00b43d60_006B5F20->GetTransientAuraGrid();
+			ProcessTwoGridsWithCallback_006B5F20(mWorkGrid, source, ApplyCurve_006B5F20, mAuraCurve);
 		}
 		mState = 17;
 		break;
 	case 17:
 	{
 		std::vector<std::vector<uint8_t> > &zoned = *mZoneGrid->GetData();
-		cShortRows &result = *mResultGrid->GetData();
-		cShortRows &work = *mWorkGrid->GetData();
+		cShortRows_006B5F20 &result = *mResultGrid->GetData();
+		cShortRows_006B5F20 &work = *mWorkGrid->GetData();
 		int height = mWorkGrid->GetHeight();
 		int width = mWorkGrid->GetWidth();
 		mCells.clear();
@@ -1103,7 +1105,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 				result[x][z] = work[x][z];
 				if (zoned[x][z] > 0)
 				{
-					cGrowthCell cell;
+					cGrowthCell_006B5F20 cell;
 					cell.x = x;
 					cell.z = z;
 					cell.stage = 1;
@@ -1117,14 +1119,14 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	}
 	case 18:
 	{
-		static cSliceRate rate;
-		cTimeSlice slice(milliseconds, &rate);
-		cGrowthRequest request;
+		static cSliceRate_006B5F20 rate;
+		cTimeSlice_006B5F20 slice(milliseconds, &rate);
+		cGrowthRequest_006B5F20 request;
 		request.developer = this;
-		cIGrowthCallback *callback = mSimulator->GetCallback();
+		cIGrowthCallback_006B5F20 *callback = mSimulator->GetCallback();
 		std::vector<std::vector<uint16_t> > &capacity = *mCapacityGrid->GetData();
-		cShortRows &scaled = *mScaledGrid->GetData();
-		cShortRows &work = *mWorkGrid->GetData();
+		cShortRows_006B5F20 &scaled = *mScaledGrid->GetData();
+		cShortRows_006B5F20 &work = *mWorkGrid->GetData();
 		while (!slice.IsExpired())
 		{
 			int x;
@@ -1153,9 +1155,9 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 		int total = 0;
 		if (mCountSupply)
 		{
-			cShortRows &work = *mWorkGrid->GetData();
-			cShortRows &scaled = *mScaledGrid->GetData();
-			for (std::vector<cGrowthCell>::iterator it = mCells.begin(); it != mCells.end(); ++it)
+			cShortRows_006B5F20 &work = *mWorkGrid->GetData();
+			cShortRows_006B5F20 &scaled = *mScaledGrid->GetData();
+			for (std::vector<cGrowthCell_006B5F20>::iterator it = mCells.begin(); it != mCells.end(); ++it)
 			{
 				int x = it->x;
 				int z = it->z;
@@ -1181,11 +1183,11 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 	case 20:
 	{
 		DAT_00b49074 = mWorkGrid->GetData();
-		std::sort(mCells.begin(), mCells.end(), FUN_006b4b50);
+		std::sort(mCells.begin(), mCells.end(), CompareByGridValue_006B5F20);
 		mPoorCells.clear();
-		for (std::vector<cGrowthCell>::reverse_iterator last = mCells.rbegin(); last != mCells.rend(); ++last)
+		for (std::vector<cGrowthCell_006B5F20>::reverse_iterator last = mCells.rbegin(); last != mCells.rend(); ++last)
 		{
-			const cGrowthCell &cell = *last;
+			const cGrowthCell_006B5F20 &cell = *last;
 			int x = cell.x;
 			int z = cell.z;
 			if (mWorkGrid->Get(x, z) < mPreferredValue)
@@ -1193,10 +1195,10 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 		}
 		if (mZoneType >= 5 && mZoneType <= 8)
 		{
-			DAT_00b49078 = DAT_00b49080.RandomUint32Uniform();
-			std::sort(mPoorCells.begin(), mPoorCells.end(), FUN_006b3820);
+			DAT_00b49078 = DAT_00b49080_006B5F20.RandomUint32Uniform();
+			std::sort(mPoorCells.begin(), mPoorCells.end(), CompareRandomize_006B5F20);
 		}
-		std::vector<cGrowthCell>::iterator it = mCells.begin();
+		std::vector<cGrowthCell_006B5F20>::iterator it = mCells.begin();
 		while (it != mCells.end())
 		{
 			int x = it->x;
@@ -1206,17 +1208,17 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 			else
 				++it;
 		}
-		cISC4DemandSimulator *demand = DAT_00b43d74;
+		cISC4DemandSimulator_006B5F20 *demand = DAT_00b43d74_006B5F20;
 		float growth = 0.0f;
 		switch (mDemandType)
 		{
 		case 1:
 		{
-			cConnectionList connected;
-			DAT_00b43d8c->GetConnectedCities(connected, false);
+			cConnectionList_006B5F20 connected;
+			DAT_00b43d8c_006B5F20->GetConnectedCities(connected, false);
 			int connectedCount = connected.size();
-			cConnectionList all;
-			DAT_00b43d8c->GetAllConnectedCities(all, false);
+			cConnectionList_006B5F20 all;
+			DAT_00b43d8c_006B5F20->GetAllConnectedCities(all, false);
 			int allCount = all.size();
 			float base = demand->GetDemand(0x3001, 0)->GetValue();
 			float extra = 0.0f;
@@ -1228,11 +1230,11 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 		}
 		case 2:
 		{
-			cConnectionList connected;
-			DAT_00b43d8c->GetConnectedCities(connected, false);
+			cConnectionList_006B5F20 connected;
+			DAT_00b43d8c_006B5F20->GetConnectedCities(connected, false);
 			int connectedCount = connected.size();
-			cConnectionList all;
-			DAT_00b43d8c->GetAllConnectedCities(all, false);
+			cConnectionList_006B5F20 all;
+			DAT_00b43d8c_006B5F20->GetAllConnectedCities(all, false);
 			int allCount = all.size();
 			float base = demand->GetDemand(0x3001, 0)->GetValue();
 			float extra = 0.0f;
@@ -1251,7 +1253,7 @@ void cSC4GrowthDeveloper::DoIdle(int milliseconds)
 		if (stage > 0)
 		{
 			float limit = mStageCurves[stage - 1].GetOutputValue(growth);
-			std::vector<cGrowthCell>::iterator cell = mCells.begin();
+			std::vector<cGrowthCell_006B5F20>::iterator cell = mCells.begin();
 			if (cell != mCells.end())
 			{
 				float share = 1.0f / cellCount;
