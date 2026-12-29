@@ -5,7 +5,7 @@ void lib_A2DDE0_00A1D500(unsigned char *p, unsigned int value, int n, int platfo
 // Links the block before to a new block: its distance is the size of the block before, or 0 if that is above 0x7fffff.
 // The new block ends the chain and is remembered.
 #pragma code_seg(".text$00A1D500")
-void lib_A1D500(unsigned char **previous, int *previousBytes, unsigned char *data, int bytes, int platform)
+void lib_A1D500_00A1D500(unsigned char **previous, int *previousBytes, unsigned char *data, int bytes, int platform)
 {
 	if (data) {
 		if (*previous) {

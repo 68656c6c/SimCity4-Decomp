@@ -12,11 +12,11 @@ toolchain, and the progress data that the numbers below come from.
 
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
-| **Game code integrated** | 3,971.3 KB of 4,328.3 KB | **91.75%** | 19,293 of 19,561 |
+| **Game code integrated** | 3,971.6 KB of 4,328.3 KB | **91.76%** | 19,294 of 19,561 |
 | Game code near or better | 4,238.3 KB | 97.92% | 19,482 |
-| Whole executable integrated | 5,853.0 KB of 6,449.9 KB | 90.75% | 34,826 of 35,648 |
+| Whole executable integrated | 5,853.3 KB of 6,449.9 KB | 90.75% | 34,827 of 35,648 |
 
-"Integrated" counts functions merged into the source tree plus 8.3 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
+"Integrated" counts functions merged into the source tree plus 7.7 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
 ### Stages of decompilation
 
@@ -24,8 +24,8 @@ toolchain, and the progress data that the numbers below come from.
 
 | Stage | What it means | Progress | State |
 | --- | --- | --- | --- |
-| **Matching** | the source compiles to the original bytes | 91.75% of game code, 90.75% of the executable (bytes) | being finished |
-| **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 78.05% of functions (82.36% of bytes), and in 20.97% when their types count too | rules, tools and a first survey exist; systematic repair has not started |
+| **Matching** | the source compiles to the original bytes | 91.76% of game code, 90.75% of the executable (bytes) | being finished |
+| **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 78.06% of functions (82.37% of bytes), and in 20.97% when their types count too | rules, tools and a first survey exist; systematic repair has not started |
 | **Semantic** | names and comments say what things mean | 51% of names are chosen rather than generated or weak; whether they are right is not measured | names are counted; giving the rest good names has not started systematically |
 
 ### By region and status
@@ -34,9 +34,9 @@ toolchain, and the progress data that the numbers below come from.
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 91.75% | 97.92% | 4.7 | 267.0 | 78.7 | 11.1 | 0.1 | 0.0 |
-| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 90.80% | 98.26% | 1.5 | 111.5 | 19.9 | 3.9 | 0.0 | 2.3 |
-| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 83.64% | 91.21% | 2.1 | 47.4 | 13.2 | 27.2 | 14.6 | 0.0 |
+| Game code (0x407000-0x864B60) | 19,561 | 4,328.3 | 91.76% | 97.92% | 4.2 | 266.7 | 78.7 | 11.1 | 0.1 | 0.0 |
+| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 90.80% | 98.26% | 1.4 | 111.5 | 19.9 | 3.9 | 0.0 | 2.3 |
+| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 83.64% | 91.21% | 2.0 | 47.4 | 13.2 | 27.2 | 14.6 | 0.0 |
 
 ### Map of the binary
 
@@ -48,7 +48,7 @@ Every function of `.text` in address order, as wide as its code and coloured as 
 
 ![Integrated game code bytes over time](docs/img/progress_trend.svg)
 
-Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 3,971.3 KB (91.75%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
+Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 3,971.6 KB (91.76%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
 
 ### Structural issues
 
@@ -56,13 +56,13 @@ Cumulative game-code bytes integrated, by the day each source file last changed 
 
 An issue is a place that breaks one of the [structural rules](docs/structural-rules.md).
 
-- **Counted by scripts: 85,946** in 26,008 functions (third-party code left out), 3,305 per 1,000 functions; on 2026-12-03 it was 2,926. The total grows because newly matched functions bring their issues with them.
+- **Counted by scripts: 85,959** in 26,011 functions (third-party code left out), 3,305 per 1,000 functions; on 2026-12-03 it was 2,926. The total grows because newly matched functions bring their issues with them.
 - **Seen only by a reader: about 39,000** (95% range 35,000 to 45,000). This is an estimate from a random 10% of the functions, read by a language model on 2026-12-28 and corrected by an audit. It overlaps a little with the scripts' count.
 - **Nothing found is not proof:** such a function may still have problems. New rules raise the count without the code getting worse; the script counts of all dates are then computed again.
 
 ![Structural issues added and resolved](docs/img/structure_changes.svg)
 
-Since 2026-12-03: 25,622 issues came with new functions, 8,821 appeared in existing ones and 9,603 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
+Since 2026-12-03: 25,636 issues came with new functions, 8,824 appeared in existing ones and 9,607 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 ### Names
 
@@ -72,15 +72,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 5,160 | 1,819 | 17,162 | 71% |
-| Types | 28,012 | 2,060 | 15,176 | 34% |
-| Members | 20,600 | 17,374 | 33,811 | 47% |
-| Virtual methods | 16,166 | 2,013 | 20,181 | 53% |
-| Parameters | 5,141 | 19,404 | 25,360 | 51% |
-| Locals | 4,743 | 30,939 | 48,119 | 57% |
+| Functions | 5,161 | 1,819 | 17,164 | 71% |
+| Types | 28,012 | 2,060 | 15,179 | 34% |
+| Members | 20,600 | 17,374 | 33,814 | 47% |
+| Virtual methods | 16,166 | 2,013 | 20,184 | 53% |
+| Parameters | 5,141 | 19,405 | 25,366 | 51% |
+| Locals | 4,740 | 30,938 | 48,129 | 57% |
 | Globals | 3,837 | 13 | 1,209 | 24% |
-| Other | 481 | 189 | 4,903 | 88% |
-| **All** | 84,140 | 73,811 | 165,921 | 51% |
+| Other | 481 | 188 | 4,904 | 88% |
+| **All** | 84,138 | 73,810 | 165,949 | 51% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -99,14 +99,14 @@ For another 2,189 functions there is only an estimate; they are not in the table
 
 ### Where the work is
 
-Game code that is not integrated yet, by status (361.6 KB in all):
+Game code that is not integrated yet, by status (360.9 KB in all):
 
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Matched, not integrated | exact match found; only needs merging | 39 | 1 | 4.7 | 1.29% |
-| Near | a few bytes off; usually the cheapest wins | 189 | 79 | 267.0 | 73.84% |
-| Draft | compiles, larger differences | 54 | 22 | 78.7 | 21.77% |
-| Rough | first pass, structure only | 20 | 3 | 11.1 | 3.07% |
+| Matched, not integrated | exact match found; only needs merging | 36 | 1 | 4.2 | 1.17% |
+| Near | a few bytes off; usually the cheapest wins | 188 | 79 | 266.7 | 73.91% |
+| Draft | compiles, larger differences | 54 | 22 | 78.7 | 21.81% |
+| Rough | first pass, structure only | 20 | 3 | 11.1 | 3.08% |
 | Not started | no attempt yet | 5 | 0 | 0.1 | 0.03% |
 
 ### By function size (game code)
@@ -115,9 +115,9 @@ Cells are functions / KB.
 
 | Size | Functions | KB | Integrated % | Integrated | Matched, not integrated | Near | Draft | Rough | Not started |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| < 64 B | 7,458 | 188.1 | 99.79% | 7,412 / 187.4 | 29 / 0.3 | 3 / 0.0 | 2 / 0.1 | 7 / 0.2 | 5 / 0.1 |
+| < 64 B | 7,458 | 188.1 | 99.79% | 7,414 / 187.5 | 27 / 0.2 | 3 / 0.0 | 2 / 0.1 | 7 / 0.2 | 5 / 0.1 |
 | 64-255 B | 7,626 | 1,015.6 | 98.99% | 7,559 / 1,004.4 | 5 / 0.9 | 45 / 7.8 | 13 / 2.0 | 4 / 0.5 |  |
-| 256-1023 B | 3,721 | 1,666.0 | 97.15% | 3,632 / 1,616.9 | 4 / 1.6 | 62 / 35.4 | 17 / 9.2 | 6 / 2.8 |  |
+| 256-1023 B | 3,721 | 1,666.0 | 97.17% | 3,634 / 1,617.6 | 3 / 1.2 | 61 / 35.1 | 17 / 9.2 | 6 / 2.8 |  |
 | 1-4 KB | 713 | 1,216.8 | 83.18% | 623 / 1,010.2 | 1 / 1.9 | 67 / 145.9 | 19 / 51.1 | 3 / 7.6 |  |
 | > 4 KB | 43 | 241.9 | 61.05% | 28 / 147.7 |  | 12 / 77.9 | 3 / 16.4 |  |  |
 

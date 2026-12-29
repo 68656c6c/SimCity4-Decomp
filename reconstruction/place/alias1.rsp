@@ -324,6 +324,7 @@
 "/alternatename:??$__uninitialized_copy@PAUT1331_005A4FE0@@PAU1@@_STL@@YAPAUT1331_005A4FE0@@PAU1@00ABU__false_type@0@@Z=?G184_588BC0@@YAPAUG184E_00588BC0@@PAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAUT@@PAU1@@_STL@@YAPAUT@@PAU1@00ABU__false_type@0@@Z=?G47F_00471070@@YAPAUG47C_00471070@@PAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAUT_00573580@@PAU1@@_STL@@YAPAUT_00573580@@PAU1@00ABU__false_type@0@@Z=?G255F_00570D10@@YAPAUG255E_00570D10@@PAU1@00@Z"
+"/alternatename:??$__uninitialized_copy@PAUVectorPair_00728000@@PAU1@@_STL@@YAPAUVectorPair_00728000@@PAU1@00ABU__false_type@0@@Z=?G269Copy_007266F0@@YAPAUG269K_007266F0@@PAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAUW1316E_0058A170@@PAU1@@_STL@@YAPAUW1316E_0058A170@@PAU1@00ABU__false_type@0@@Z=?G255F_00588480@@YAPAUG255E_00588480@@PAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAUW1336E_007DEC40@@PAU1@@_STL@@YAPAUW1336E_007DEC40@@PAU1@00ABU__false_type@0@@Z=?F007EFEE0@@YAPAUG58E_007EFEE0@@PAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAUW373_00691A50@@PAU1@@_STL@@YAPAUW373_00691A50@@PAU1@00ABU__false_type@0@@Z=?Copy_006E9150@@YAPAUS_006E9150@@PAU1@00@Z"
@@ -443,4 +444,3 @@
 "/alternatename:??$__uninitialized_fill_n@PAUE1316_00621B40@@IU1@@_STL@@YAPAUE1316_00621B40@@PAU1@IABU1@ABU__false_type@0@@Z=?FUN_00621150@@YAPAUG181_00621150_E_00621150@@PAU1@IABU1@@Z"
 "/alternatename:??$__uninitialized_fill_n@PAUE20_005A4E70@@IU1@@_STL@@YAPAUE20_005A4E70@@PAU1@IABU1@ABU__false_type@0@@Z=?G41_00588B70@@YAPAUG41El@@PAU1@IPBU1@@Z"
 "/alternatename:??$__uninitialized_fill_n@PAUE27D0@@IU1@@_STL@@YAPAUE27D0@@PAU1@IABU1@ABU__false_type@0@@Z=?F008024A0@@YAXPAUG65T_008024A0@@IABU1@@Z"
-"/alternatename:??$__uninitialized_fill_n@PAUE51@@IU1@@_STL@@YAPAUE51@@PAU1@IABU1@ABU__false_type@0@@Z=?Fn_007B3630@@YAPAUG249P_007B3630@@PAU1@IPBU1@@Z"

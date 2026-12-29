@@ -56,8 +56,12 @@ struct cmapClass_0089AFD4 {
 	short status;               // +0x20
 	unsigned short digits[10];  // +0x22
 };
+struct T1Font_0089AFD4;
+unsigned short T1_CharToGlyph_0089AFD4(T1Font_0089AFD4 *font, unsigned short code);   // 0x008A0A72
 struct sfntClass_0089AFD4 {
-	char pad00[0x5c];
+	char pad00[0x20];
+	T1Font_0089AFD4 *t1;            // +0x20, set for a Type 1 font
+	char pad24[0x5c - 0x24];
 	cmapClass_0089AFD4 *cmap;                // +0x5C
 	char pad60[0x74 - 0x60];
 	unsigned short platformID;      // +0x74
@@ -318,5 +322,17 @@ void sfnt_LoadCmap_0089AFD4(sfntClass_0089AFD4 *t)
 		}
 	}
 }
+// Glyph index of a character code, 0 if there is none
+#pragma code_seg(".text$0089D5D9")
+unsigned short sfnt_CharToGlyph_0089AFD4(sfntClass_0089AFD4 *t, unsigned short code)
+{
+	if (t->t1 != 0)
+		return T1_CharToGlyph_0089AFD4(t->t1, code);
+	sfnt_LoadCmap_0089AFD4(t);
+	if (t->cmap != 0)
+		return cmapLookup_0089AFD4(code, t->cmap);
+	return 0;
+}
 #pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6
 // submitted: alfrothull; model claude-opus-5-6

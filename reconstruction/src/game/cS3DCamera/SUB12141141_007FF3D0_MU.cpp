@@ -126,6 +126,7 @@ public:
     void UpdateViewTransform();
     void UpdateProjection();
     cS3DTransform &GetViewTransform();
+    const Matrix4 &GetProjection();
 
     void *vtable;               // +0x0, TODO(layout): vtable 00ABD2C4, its slots are not declared here
     int field_0x4;
@@ -250,6 +251,14 @@ cS3DTransform &cS3DCamera::GetViewTransform()
     return view;
 }
 #pragma code_seg()
+#pragma code_seg(".text$007FFEF0")
+const Matrix4 &cS3DCamera::GetProjection()
+{
+    if (projectionSerial != projectionChanges)
+        UpdateProjection();
+    return projection;
+}
+#pragma code_seg()
 // from window coordinates back to the world; false when the point has no finite image
 #pragma code_seg(".text$00800120")
 bool cS3DCamera::Unproject(const Vec3 &screenPoint, Vec3 *worldPoint)
@@ -271,4 +280,5 @@ bool cS3DCamera::Unproject(const Vec3 &screenPoint, Vec3 *worldPoint)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// submitted: alfrothull; model claude-opus-5-6
 // submitted: alfrothull; model claude-opus-5-6

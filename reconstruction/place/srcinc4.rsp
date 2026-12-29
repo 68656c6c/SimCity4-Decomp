@@ -1,3 +1,4 @@
+/INCLUDE:??_C@_0CD@DEAMJFIA@?$HM?5?5?5desirability?5?$DN?5base?5value?3?5?$CF@
 /INCLUDE:??_C@_0CD@DEICCGP@?$HM?5?5?5?$CL?5Transient?5effect?5?$CIdisabled@
 /INCLUDE:??_C@_0CD@DNLOIMMC@TRACK?5ERROR?3?5kTrackCmdNot?5lDestR@
 /INCLUDE:??_C@_0CD@EELDMLPC@TRACK?5ERROR?3?5kTrackCmdRand?5lMaxR@
@@ -1272,6 +1273,7 @@
 /INCLUDE:??_G?$PatT00808A00@$0A@@@UAEPAXI@Z
 /INCLUDE:??_G?$PatT0080C8A0@$0A@@@UAEPAXI@Z
 /INCLUDE:??_G?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@QAEPAXI@Z
+/INCLUDE:??_G?$cSC4WinIntroVideoScreen_0079D610@$0A@@@UAEPAXI@Z
 /INCLUDE:??_G?$gm1249_T00801D70_00801D70@$0A@@@UAEPAXI@Z
 /INCLUDE:??_G?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@QAEPAXI@Z
 /INCLUDE:??_G?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@QAEPAXI@Z
@@ -1958,6 +1960,3 @@
 /INCLUDE:?GetType@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ
 /INCLUDE:?GetType@?$tSndValue@_N$0MLKJAIOB@@@UBEIXZ
 /INCLUDE:?GetValue@cGZWinScrollbar@@WEM@AEHXZ
-/INCLUDE:?GetWinPie@cPieWinBar@@UAEPAVcIGZWinPie@@XZ
-/INCLUDE:?Init@C_005D2410@@QAE_NPAUSrc_005D2410@@I_N@Z
-/INCLUDE:?Init@cDib@@UAE_NXZ
