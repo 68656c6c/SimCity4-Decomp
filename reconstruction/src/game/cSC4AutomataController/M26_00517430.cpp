@@ -30,17 +30,14 @@ void __fastcall Activate_00517240(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_005172d0(int *arg1, int _edx, int *arg2);
 int * __fastcall FUN_00517340(int *arg1);
 int * __fastcall FUN_005173a0(int arg1, int _edx, uint arg2, int arg3);
-void __fastcall SetTemplate_00517430(int arg1, int _edx, int arg2);
 void __fastcall FUN_00517460(int arg1, int _edx, int arg2);
 void  FUN_005177f0();
 int FUN_00517880(...);
 int FUN_00517a90(...);
 int FUN_00517b70(...);
 int FUN_00517d40(...);
-int __fastcall GetTemplateName_00517DF0(int arg1);
 float10 __fastcall FUN_00517e00(int arg1);
 undefined4 __fastcall FUN_00517e20(int *arg1);
-bool __fastcall CheckFlag_00517E60(int arg1, int _edx, uint arg2);
 void __fastcall FUN_00517e70(int arg1, int _edx, uint arg2, char arg3);
 undefined4 __fastcall FUN_00517ea0(int arg1);
 int FUN_004b0390(...);
@@ -95,33 +92,69 @@ undefined4 __fastcall FUN_00517e20(int *arg1);
 void __fastcall FUN_00517e70(int arg1, int _edx, uint arg2, char arg3);
 undefined4 __fastcall FUN_00517ea0(int arg1);
 
-#pragma code_seg(".text$00517430")
-void __fastcall SetTemplate_00517430(int arg1, int _edx, int arg2)
+// a string object of the program: its table of virtual functions stands first
+struct TemplateName
 {
-  *(int *)(arg1 + 0x10) = arg2;
-  if (arg2 != 0) {
-    if (*(undefined1 **)(arg1 + 0x2c) != *(undefined1 **)(arg1 + 0x30)) {
-      **(undefined1 **)(arg1 + 0x2c) = 0;
-      *(undefined4 *)(arg1 + 0x30) = *(undefined4 *)(arg1 + 0x2c);
+  void *vtable;
+  char *begin;
+  char *end;
+  char *capacityEnd;
+  uint unknown_0x10;
+};
+
+struct ControllerTemplate
+{
+  char unknown_0x00[4];
+  TemplateName name;
+  char unknown_0x18[0x34];
+  uint unknown_0x4c;
+  char unknown_0x50[8];
+  uint flags;
+};
+
+class cSC4AutomataController_00517430
+{
+public:
+  void SetTemplate(ControllerTemplate *newTemplate);
+  const TemplateName *GetTemplateName();
+  bool CheckFlag(uint flag);
+
+  char unknown_0x00[0x10];
+  ControllerTemplate *controllerTemplate;
+  char unknown_0x14[0x14];
+  TemplateName name;
+  char unknown_0x3c[0x4];
+  uint flags;
+  char unknown_0x44[0x10];
+  uint unknown_0x54;
+};
+
+#pragma code_seg(".text$00517430")
+void cSC4AutomataController_00517430::SetTemplate(ControllerTemplate *newTemplate)
+{
+  controllerTemplate = newTemplate;
+  if (newTemplate != 0) {
+    if (name.begin != name.end) {
+      *name.begin = 0;
+      name.end = name.begin;
     }
-    *(undefined4 *)(arg1 + 0x54) = *(undefined4 *)(*(int *)(arg1 + 0x10) + 0x4c);
-    *(undefined4 *)(arg1 + 0x40) = *(undefined4 *)(*(int *)(arg1 + 0x10) + 0x58);
+    unknown_0x54 = controllerTemplate->unknown_0x4c;
+    flags = controllerTemplate->flags;
   }
-  return;
 }
 
 #pragma code_seg(".text$00517DF0")
-int __fastcall GetTemplateName_00517DF0(int arg1)
+const TemplateName *cSC4AutomataController_00517430::GetTemplateName()
 {
-  if (*(int *)(arg1 + 0x10) != 0) {
-    return *(int *)(arg1 + 0x10) + 4;
+  if (controllerTemplate != 0) {
+    return &controllerTemplate->name;
   }
-  return arg1 + 0x28;
+  return &name;
 }
 
 #pragma code_seg(".text$00517E60")
-bool __fastcall CheckFlag_00517E60(int arg1, int _edx, uint arg2)
+bool cSC4AutomataController_00517430::CheckFlag(uint flag)
 {
-  return (*(uint *)(arg1 + 0x40) & arg2) != 0;
+  return (flags & flag) != 0;
 }
 #pragma code_seg()

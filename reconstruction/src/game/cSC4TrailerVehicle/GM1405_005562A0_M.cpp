@@ -90,7 +90,6 @@ void __fastcall FUN_00555a30(int *arg1);
 void __fastcall FUN_00555b10(int *arg1, int _edx, int arg2);
 undefined1 __fastcall FUN_00555b50(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 uint __fastcall FUN_00556260(int arg1, int _edx, undefined4 arg2);
-undefined1 __fastcall Write_005562A0(int arg1, int _edx, int *arg2);
 void __fastcall AddTrailer_00556380(int arg1, int _edx, undefined4 arg2);
 /* WARNING: Removing unreachable block (ram,0x00556437) */ undefined1 __fastcall Shutdown_005563C0(int arg1);
 int FUN_00556db0(...);
@@ -214,28 +213,47 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 struct T5562 { char FUN_0055f640(int*); };
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4TrailerVehicle_005562A0
+{
+public:
+  undefined1 Write(int *stream);
+
+  char unknown_0x000[0x2b0];
+  int *unknown_0x2b0;
+  int *unknown_0x2b4;
+  char unknown_0x2b8[0x4];
+  int *unknown_0x2bc;
+  int *unknown_0x2c0;
+  char unknown_0x2c4[0x4];
+  undefined4 unknown_0x2c8;
+  char unknown_0x2cc[0x8];
+  int unknown_0x2d4;
+  int unknown_0x2d8;
+};
+
 #pragma code_seg(".text$005562A0")
-undefined1 __fastcall Write_005562A0(int arg1, int _edx, int *arg2)
+undefined1 cSC4TrailerVehicle_005562A0::Write(int *stream)
 {
     // KEEP-WORSE
-    VC1(arg2,7,2);
-    char r = ((T5562*)arg1)->FUN_0055f640(arg2);
+    VC1(stream,7,2);
+    char r = reinterpret_cast<T5562*>(this)->FUN_0055f640(stream);
     if (r)
     {
-        VC1(arg2,9,(*(int *)(arg1 + 0x2c0) - *(int *)(arg1 + 700)) >> 2);
-        for (int *p = *(int **)(arg1 + 700); p != *(int **)(arg1 + 0x2c0); p++)
+        VC1(stream,9,unknown_0x2c0 - unknown_0x2bc);
+        for (int *p = unknown_0x2bc; p != unknown_0x2c0; p++)
         {
-            FUN_005d99a0(arg2,*p);
+            FUN_005d99a0(stream,*p);
         }
-        uint n = (*(int *)(arg1 + 0x2b4) - *(int *)(arg1 + 0x2b0)) >> 2;
-        VC1(arg2,9,n);
+        uint n = unknown_0x2b4 - unknown_0x2b0;
+        VC1(stream,9,n);
         for (uint i = 0; i < n; i++)
         {
-            VC1(arg2,9,(*(int **)(arg1 + 0x2b0))[i]);
+            VC1(stream,9,(unknown_0x2b0)[i]);
         }
-        FUN_005da580(arg2,(arg1 + 0x2c8));
-        FUN_005d99a0(arg2,*(int *)(arg1 + 0x2d4));
-        VC1(arg2,9,*(int *)(arg1 + 0x2d8));
+        FUN_005da580(stream,&unknown_0x2c8);
+        FUN_005d99a0(stream,unknown_0x2d4);
+        VC1(stream,9,unknown_0x2d8);
     }
     return r;
 }

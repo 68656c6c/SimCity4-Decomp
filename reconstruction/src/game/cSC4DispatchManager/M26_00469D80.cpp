@@ -27,7 +27,6 @@ int *  FUN_00469830(int *arg1, undefined4 *arg2);
 int * __fastcall FUN_004698b0(int arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_00469be0(int arg1, int _edx, undefined4 *arg2, int arg3);
 int FUN_00469c80(...);
-int __fastcall GetDispatchCount_00469D80(int arg1, int _edx, int arg2);
 void __fastcall FUN_00469da0(int arg1, int _edx, int arg2, int arg3, int *arg4);
 int __fastcall FUN_00469de0(int arg1, int _edx, int arg2);
 void __fastcall FUN_00469e10(int arg1);
@@ -113,19 +112,31 @@ void __fastcall FUN_0046a5d0(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_0046ace0(int *arg1, int _edx, int *arg2);
 undefined1 __fastcall RevokeDispatchByPylon_0046AE70(int *arg1, int _edx, int *arg2);
 
-#pragma code_seg(".text$00469D80")
-int __fastcall GetDispatchCount_00469D80(int arg1, int _edx, int arg2)
+struct ListNode
 {
-  undefined4 *pu1;
-  int i2;
-  
-  i2 = 0;
-  for (pu1 = (undefined4 *)**(undefined4 **)(arg1 + 0x20);
-      pu1 != *(undefined4 **)(arg1 + 0x20); pu1 = (undefined4 *)*pu1) {
-    if (pu1[2] == arg2) {
-      i2 = i2 + 1;
+  ListNode *next;
+  ListNode *previous;
+  int type;
+};
+
+class cSC4DispatchManager_00469D80
+{
+public:
+  int GetDispatchCount(int type);
+
+  char unknown_0x00[0x20];
+  ListNode *dispatches;
+};
+
+#pragma code_seg(".text$00469D80")
+int cSC4DispatchManager_00469D80::GetDispatchCount(int type)
+{
+  int count = 0;
+  for (ListNode *node = dispatches->next; node != dispatches; node = node->next) {
+    if (node->type == type) {
+      count = count + 1;
     }
   }
-  return i2;
+  return count;
 }
 #pragma code_seg()

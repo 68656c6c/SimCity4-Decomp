@@ -80,7 +80,6 @@ typedef int code(...); typedef double float10;
 void  FUN_00544890(int arg1);
 undefined4 __fastcall FUN_005448d0(int *arg1, int _edx, int arg2);
 void __fastcall HandleNetworkOccupantRemoved_00544C40(int *arg1);
-char __fastcall Init_00544DA0(int *arg1);
 int FUN_00544f30(...);
 void  FUN_00545130(int arg1, int arg2);
 int FUN_00545160(...);
@@ -234,8 +233,22 @@ extern P544 G544_Rng;
 #define S4 S1 S1 S1 S1
 #define S16 S4 S4 S4 S4
 struct S544 { S16 S16 S16 S16 S16 S16 S16 S16 S16 S4 S4 S4 S1 S1 virtual void Call278(); };
+class cSC4PedestrianOneShot_00544DA0
+{
+public:
+  char Init();
+
+  char unknown_0x000[0x4];
+  undefined4 unknown_0x004;
+  char unknown_0x008[0x108];
+  int *unknown_0x110;
+  int *unknown_0x114;
+  char unknown_0x118[0x158];
+  unsigned char unknown_0x270;
+};
+
 #pragma code_seg(".text$00544DA0")
-char __fastcall Init_00544DA0(int *arg1)
+char cSC4PedestrianOneShot_00544DA0::Init()
 {
     char c1;
     byte b2;
@@ -244,16 +257,16 @@ char __fastcall Init_00544DA0(int *arg1)
     byte *pb5;
     uint u6;
     byte b7;
-    c1 = (char)VC0(arg1 + 1, 5);
+    c1 = (char)VC0(&unknown_0x004, 5);
     if (c1 == '\0')
     {
-        ((S544*)arg1)->Call278();
+        reinterpret_cast<S544*>(this)->Call278();
     }
-    c1 = ((P544*)arg1)->Init_0054d790();
+    c1 = reinterpret_cast<P544*>(this)->Init_0054d790();
     if (c1 != '\0')
     {
-        pi4 = (int *)arg1[0x44];
-        if (pi4 != (int *)arg1[0x45])
+        pi4 = unknown_0x110;
+        if (pi4 != unknown_0x114)
         {
             do
             {
@@ -263,11 +276,11 @@ char __fastcall Init_00544DA0(int *arg1)
                 }
                 pi4 = pi4 + 1;
             }
-            while (pi4 != (int *)arg1[0x45]);
+            while (pi4 != unknown_0x114);
         }
         b7 = DAT_00b21d04;
         b2 = DAT_00b21d05;
-        pi4 = (int *)VC0(arg1 + 1, 6);
+        pi4 = (int *)VC0(&unknown_0x004, 6);
         if ((pi4 != (int *)0x0) &&
        (pi4 = (int *)VC1(pi4,9,0xea958845), pi4 != (int *)0x0))
         {
@@ -281,7 +294,7 @@ char __fastcall Init_00544DA0(int *arg1)
             }
         }
         c3 = G544_Rng.Rnd_00913a06(((uint)b2 - (uint)b7) + 1);
-        *(byte *)(arg1 + 0x9c) = c3 + b7;
+        unknown_0x270 = c3 + b7;
     }
     return c1;
 }

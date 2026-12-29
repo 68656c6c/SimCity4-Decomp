@@ -417,7 +417,6 @@ undefined4 __fastcall QueryInterface_005ECC70(int *arg1, int _edx, int arg2, und
 undefined4 *  FUN_005ece10(...);
 undefined4 * __fastcall FUN_005ed0c0(undefined4 *arg1);
 void __fastcall FUN_005ed220(int arg1);
-/* WARNING: Removing unreachable block (ram,0x005ed3d2) */ /* WARNING: Removing unreachable block (ram,0x005ed3da) */ void __fastcall SetState_005ED290(int arg1, int _edx, uint arg2);
 void __fastcall SetTimeOfDayRange_005ED400(int *arg1, int _edx, float arg2, float arg3);
 void __fastcall FUN_005ed500(undefined4 *arg1);
 void __fastcall FUN_005ed8d0(int arg1, int _edx, uint arg2);
@@ -554,8 +553,21 @@ struct W5ED { int Ctor(); };
 struct SA5ED { int cap; void *heap; void *buf[8]; void *New(uint n); };
 struct QI5ED { virtual bool QI(uint id, int **out); };
 struct TC_005eccc0_1 { int FUN_005eccc0(int); };
+class cSC4PropOccupant_005ED290
+{
+public:
+  void SetState(uint newState);
+
+  char unknown_0x00[0x8];
+  undefined4 unknown_0x08;
+  char unknown_0x0c[0x4];
+  undefined4 unknown_0x10;
+  char unknown_0x14[0x4f];
+  uchar state;
+};
+
 #pragma code_seg(".text$005ED290")
-    void __fastcall SetState_005ED290(int arg1, int _edx, uint arg2)
+void cSC4PropOccupant_005ED290::SetState(uint newState)
 {
     uint stack0x00000000;
     uint stack0xffffffd0;
@@ -566,10 +578,10 @@ struct TC_005eccc0_1 { int FUN_005eccc0(int); };
     int *unaff_EBX;
     uint u5;
     int unaff_EDI;
-    if (*(byte *)(arg1 + 99) != arg2)
+    if (state != newState)
     {
-        *(char *)(arg1 + 99) = (char)arg2;
-        c1 = VC0((int *)(arg1 + 8),5);
+        state = (char)newState;
+        c1 = VC0((int *)(&unknown_0x08),5);
         if (c1 != '\0')
         {
             i2 = ABI_009133da((int)(0x2c));
@@ -583,16 +595,16 @@ struct TC_005eccc0_1 { int FUN_005eccc0(int); };
             }
             VC0(pi3,1);
             VC1(pi3,5,0xe9c86ddb);
-            VC1(pi3,12,arg1);
-            VC1(pi3,33,arg1);
-            VC1(pi3,16,arg2);
+            VC1(pi3,12,this);
+            VC1(pi3,33,this);
+            VC1(pi3,16,newState);
             VC2(*(uint**)&DAT_00b43ccc,4,pi3,0);
             VC0(pi3,2);
         }
-        c1 = VC1((int *)(arg1 + 0x10),3,0x4a70d491);
+        c1 = VC1((int *)(&unknown_0x10),3,0x4a70d491);
         if (c1 != '\0')
         {
-            pi3 = (int *)VC0((int *)(arg1 + 8),19);
+            pi3 = (int *)VC0((int *)(&unknown_0x08),19);
             u5 = 0;
             if (pi3 != (int *)0x0)
             {
@@ -610,7 +622,7 @@ struct TC_005eccc0_1 { int FUN_005eccc0(int); };
                         int *q;
                         if (((QI5ED *)arr[u5])->QI(0xa818edd8, &q))
                         {
-                            VC1(q,10,arg2);
+                            VC1(q,10,newState);
                             VC0((int *)((char *)q + 4 + ((int *)q[1])[1]),2);
                         }
                     }
@@ -623,7 +635,6 @@ struct TC_005eccc0_1 { int FUN_005eccc0(int); };
             }
         }
     }
-    return;
 }
 #pragma code_seg()
 

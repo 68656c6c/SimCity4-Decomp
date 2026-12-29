@@ -24,7 +24,6 @@ int FUN_004ad9a0_004ADAE0(...);
 bool  FUN_004ad9c0_004ADAE0(int *arg1);
 void __fastcall FUN_004ad9e0_004ADAE0(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_004adaa0_004ADAE0(int *arg1);
-void __fastcall GetBoundingBox_004ADAE0(int arg1, int _edx, float *arg2, float *arg3);
 void __fastcall FUN_004adb30_004ADAE0(int arg1, int _edx, undefined4 *arg2);
 bool __fastcall FUN_004adb50_004ADAE0(int arg1, int _edx, int *arg2);
 int FUN_004adc20_004ADAE0(...);
@@ -145,16 +144,25 @@ extern undefined PTR_s_toxic_disaster_fx_00a8fc57_1_00b09580_004ADAE0;
 
 
 
-#pragma code_seg(".text$004ADAE0")
-void __fastcall GetBoundingBox_004ADAE0(int arg1, int _edx, float *arg2, float *arg3)
+// Offsets are counted from the interface part at +4 of the object, where "this" points.
+class cSC4ToxicOccupant_004ADAE0
 {
-  *arg2 = *(float *)(arg1 + 0x4c) - 16.0f;
-  arg2[1] = *(float *)(arg1 + 0x50);
-  arg2[2] = *(float *)(arg1 + 0x54) - 16.0f;
-  *arg3 = *(float *)(arg1 + 0x4c) + 16.0f;
-  arg3[1] = *(float *)(arg1 + 0x50) + 8.0f;
-  arg3[2] = *(float *)(arg1 + 0x54) + 16.0f;
-  return;
+public:
+  void GetBoundingBox(float *minCorner, float *maxCorner);
+
+  char unknown_0x00[0x4c];
+  float position[3];
+};
+
+#pragma code_seg(".text$004ADAE0")
+void cSC4ToxicOccupant_004ADAE0::GetBoundingBox(float *minCorner, float *maxCorner)
+{
+  minCorner[0] = position[0] - 16.0f;
+  minCorner[1] = position[1];
+  minCorner[2] = position[2] - 16.0f;
+  maxCorner[0] = position[0] + 16.0f;
+  maxCorner[1] = position[1] + 8.0f;
+  maxCorner[2] = position[2] + 16.0f;
 }
 
 

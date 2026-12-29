@@ -15,7 +15,6 @@ void  FUN_005d6220_005D63A0_005D63A0();
 bool __fastcall FUN_005d6250_005D63A0_005D63A0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005d6360_005D63A0_005D63A0(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_005d6380_005D63A0_005D63A0(int arg1, int _edx, undefined4 *arg2);
-void __fastcall GetBoundingBox_005D63A0(int arg1, int _edx, float *arg2, float *arg3);
 int FUN_005d6440_005D63A0_005D63A0(...);
 int FUN_005d64c0_005D63A0_005D63A0(...);
 int FUN_005d6500_005D63A0_005D63A0(...);
@@ -181,16 +180,26 @@ extern undefined PTR_PTR_00aa2a24_005D63A0_005D63A0;
 
 
 
-#pragma code_seg(".text$005D63A0")
-void __fastcall GetBoundingBox_005D63A0(int arg1, int _edx, float *arg2, float *arg3)
+// Offsets are counted from the interface part at +4 of the object, where "this" points.
+class cSC4FoundationOccupant_005D63A0
 {
-  *arg2 = *(float *)(arg1 + 0x3c) - *(float *)(arg1 + 0x48) * 0.5f;
-  *arg3 = *(float *)(arg1 + 0x48) * 0.5f + *(float *)(arg1 + 0x3c);
-  arg2[1] = *(float *)(arg1 + 0x40) - *(float *)(arg1 + 0x4c);
-  arg3[1] = *(float *)(arg1 + 0x40);
-  arg2[2] = *(float *)(arg1 + 0x44) - *(float *)(arg1 + 0x50) * 0.5f;
-  arg3[2] = *(float *)(arg1 + 0x50) * 0.5f + *(float *)(arg1 + 0x44);
-  return;
+public:
+  void GetBoundingBox(float *minCorner, float *maxCorner);
+
+  char unknown_0x00[0x3c];
+  float position[3];
+  float size[3];
+};
+
+#pragma code_seg(".text$005D63A0")
+void cSC4FoundationOccupant_005D63A0::GetBoundingBox(float *minCorner, float *maxCorner)
+{
+  minCorner[0] = position[0] - size[0] * 0.5f;
+  maxCorner[0] = size[0] * 0.5f + position[0];
+  minCorner[1] = position[1] - size[1];
+  maxCorner[1] = position[1];
+  minCorner[2] = position[2] - size[2] * 0.5f;
+  maxCorner[2] = size[2] * 0.5f + position[2];
 }
 
 

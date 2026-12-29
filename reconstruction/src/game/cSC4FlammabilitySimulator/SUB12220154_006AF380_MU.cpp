@@ -1,25 +1,20 @@
 //@@block 006AF380
 #include <vector>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-struct cRZRect {
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	bool Intersect(const cRZRect *a, const cRZRect *b);
-};
 // codegen-only: visible body of 0x48ED90 as in its integrated source, so that the rectangle does not escape; not byte-verified here
-inline __declspec(noinline) bool cRZRect::Intersect(const cRZRect *a, const cRZRect *b)
+inline __declspec(noinline) bool cRZRect::Intersect(const cRZRect &a, const cRZRect &b)
 {
-	if (a->right < b->left || a->left > b->right || a->bottom < b->top || a->top > b->bottom)
+	if (a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom)
 	{
 		bottom = 0; top = 0; right = 0; left = 0;
 		return false;
 	}
-	left = a->left > b->left ? a->left : b->left;
-	top = a->top > b->top ? a->top : b->top;
-	right = a->right < b->right ? a->right : b->right;
-	bottom = a->bottom < b->bottom ? a->bottom : b->bottom;
+	left = a.left > b.left ? a.left : b.left;
+	top = a.top > b.top ? a.top : b.top;
+	right = a.right < b.right ? a.right : b.right;
+	bottom = a.bottom < b.bottom ? a.bottom : b.bottom;
 	return true;
 }
 struct cISC4Occupant_006AF380 {
@@ -82,7 +77,7 @@ void cSC4FlammabilitySimulator_006AF380::DoOccupantUpdate(cISC4Occupant_006AF380
 			if (area.left < 0 || area.right >= cellCountX || area.top < 0 || area.bottom >= cellCountZ)
 			{
 				cRZRect bounds(0, 0, cellCountX - 1, cellCountZ - 1);
-				area.Intersect(&area, &bounds);
+				area.Intersect(area, bounds);
 			}
 			for (int x = area.left; x <= area.right; ++x)
 			{

@@ -562,7 +562,7 @@ def sec_stages(reg, struct, names):
                 ['**Matching**', 'the source compiles to the original bytes',
                  '%s of game code, %s of the executable (bytes)' % (pct(integ(g), sum(g.values())), pct(integ(a), sum(a.values()))), 'being finished'],
                 ['**Structural**', 'it is built like a C++ program: shared types, real classes, no tricks for the compiler', how,
-                 'rules, tools and a first survey exist; systematic repair has not started'],
+                 'rules and tools exist; systematic repair is under way'],
                 ['**Semantic**', 'names and comments say what things mean', mean,
                  'names are counted; giving the rest good names has not started systematically']], right_from=4))
 

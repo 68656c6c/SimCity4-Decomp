@@ -18,7 +18,6 @@ undefined4 __fastcall FUN_00509900(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_00509920(int arg1);
 /* WARNING: Removing unreachable block (ram,0x00509987) */ undefined4 __fastcall FUN_00509950(int *arg1, int _edx, int arg2);
 int FUN_00509a20(...);
-void __fastcall UpdateActiveSound_0050A130(int *arg1, int _edx, float arg2);
 void __fastcall FUN_0050a2a0(int *arg1);
 void  FUN_0050a2d0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
 undefined4 __fastcall FUN_0050a520(int *arg1);
@@ -115,8 +114,24 @@ struct Vec3_0050A130 { float x, y, z; __forceinline Vec3_0050A130(const float& a
 
 
 
+class cSC4Automaton_0050A130
+{
+public:
+  void UpdateActiveSound(float elapsedTime);
+
+  char unknown_0x000[0x1c8];
+  int *sounds;
+  int *soundsEnd;
+  char unknown_0x1d0[0x4];
+  int activeSoundHandle;
+  int activeSound;
+  bool unknown_0x1dc;
+  char unknown_0x1dd[0x3];
+  float timeSinceSoundUpdate;
+};
+
 #pragma code_seg(".text$0050A130")
-void __fastcall UpdateActiveSound_0050A130(int *arg1, int _edx, float arg2)
+void cSC4Automaton_0050A130::UpdateActiveSound(float elapsedTime)
 {
     float f1;
     char c2;
@@ -134,40 +149,40 @@ void __fastcall UpdateActiveSound_0050A130(int *arg1, int _edx, float arg2)
     {
         return;
     }
-    u7 = arg1[0x73] - arg1[0x72] >> 2;
+    u7 = soundsEnd - sounds;
     if (0 == u7)
     {
         return;
     }
-    float* acc = (float*)(arg1 + 0x78);
-    if ((*acc = arg2 + *acc) > 100.0f)
+    float* acc = (&timeSinceSoundUpdate);
+    if ((*acc = elapsedTime + *acc) > 100.0f)
     {
-        arg1[0x78] = 0;
+        timeSinceSoundUpdate = 0;
         u8 = *(uint *)(DAT_00b43dd8 + 0xc);
         if (u8 >= u7)
         {
             u8 = u7 - 1;
         }
-        if (((char)arg1[0x77] == '\0') ||
+        if ((!unknown_0x1dc) ||
      (c2 = VC0(*(int**)&DAT_00b43d44,13), c2 != '\0'))
         {
             i3 = 0;
         }
         else
         {
-            i3 = *(int *)(arg1[0x72] + u8 * 4);
+            i3 = sounds[u8];
         }
-        if (arg1[0x75] != 0)
+        if (activeSoundHandle != 0)
         {
-            if (i3 != arg1[0x76])
+            if (i3 != activeSound)
             {
                 pi4 = (int *)FUN_00913c9e();
                 int * c_96 = pi4;
-                VC5(c_96,11,0x6a451908,arg1[0x75],0,0,0);
-                arg1[0x75] = 0;
-                arg1[0x76] = 0;
+                VC5(c_96,11,0x6a451908,activeSoundHandle,0,0,0);
+                activeSoundHandle = 0;
+                activeSound = 0;
             }
-            if (arg1[0x75])
+            if (activeSoundHandle)
             {
                 goto LAB_0050a23a;
             }
@@ -176,12 +191,12 @@ void __fastcall UpdateActiveSound_0050A130(int *arg1, int _edx, float arg2)
         {
             FUN_004bb9e0();
             i5 = FUN_004f7bb0();
-            arg1[0x75] = i5;
-            arg1[0x76] = i3;
+            activeSoundHandle = i5;
+            activeSound = i3;
             pi4 = (int *)FUN_00913c9e();
-            VC5(pi4,11,0xea451903,arg1[0x76],arg1[0x75],0,0);
+            VC5(pi4,11,0xea451903,activeSound,activeSoundHandle,0,0);
         }
-        if (arg1[0x75] == 0)
+        if (activeSoundHandle == 0)
         {
             return;
         }
@@ -189,9 +204,9 @@ void __fastcall UpdateActiveSound_0050A130(int *arg1, int _edx, float arg2)
         {
             LAB_0050a23a:
             Vec3_0050A130 v(*(float*)&DAT_00b21ba4, *(float*)&DAT_00b21ba4, *(float*)&DAT_00b21ba4);
-            VC1(arg1,7,&v);
+            VC1(this,7,&v);
             int * ss = (int *)FUN_00913c9e();
-            VC5(ss,11,0xca45190f,arg1[0x75],(int)v.x,(int)v.y,(int)v.z);
+            VC5(ss,11,0xca45190f,activeSoundHandle,(int)v.x,(int)v.y,(int)v.z);
             return;
         }
     }

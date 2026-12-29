@@ -1221,7 +1221,7 @@ protected:
 void cGZWinGrid_009A85B6::Method9A85B6(uint32_t key, uint32_t modifiers)
 {
 	bool extend = (modifiers & 1) != 0;
-	cRZPoint cell = { 0, 1 };
+	cRZPoint cell(0, 1);
 	cRZRect cells_009A85B6(0, 0, 0, 0);
 	Slot50(&cells_009A85B6);
 	if (!selectedCells.empty())

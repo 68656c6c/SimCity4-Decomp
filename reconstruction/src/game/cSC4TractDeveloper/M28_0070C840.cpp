@@ -23,8 +23,6 @@ int FUN_0070c540(...);
 int FUN_0070c6a0(...);
 int FUN_0070c750(...);
 int __fastcall FUN_0070c840(int arg1);
-bool __fastcall IsUsingAllStylesAtOnce_0070C850(int arg1);
-void __fastcall UseAllStylesAtOnce_0070C860(int arg1, int _edx, char arg2);
 void  FUN_0070c890();
 void  FUN_0070c8a0();
 void  FUN_0070c8b0();
@@ -162,17 +160,26 @@ int __fastcall FUN_0070c840(int arg1)
   return arg1 + 0x118;
 }
 
-#pragma code_seg(".text$0070C850")
-bool __fastcall IsUsingAllStylesAtOnce_0070C850(int arg1)
+class cSC4TractDeveloper_0070C850
 {
-  return *(char *)(arg1 + 300) == '\0';
+public:
+  bool IsUsingAllStylesAtOnce();
+  void UseAllStylesAtOnce(bool useAll);
+
+  char unknown_0x000[0x12c];
+  bool unknown_0x12c;
+};
+
+#pragma code_seg(".text$0070C850")
+bool cSC4TractDeveloper_0070C850::IsUsingAllStylesAtOnce()
+{
+  return !unknown_0x12c;
 }
 
 #pragma code_seg(".text$0070C860")
-void __fastcall UseAllStylesAtOnce_0070C860(int arg1, int _edx, char arg2)
+void cSC4TractDeveloper_0070C850::UseAllStylesAtOnce(bool useAll)
 {
-  *(bool *)(arg1 + 300) = arg2 == '\0';
-  return;
+  unknown_0x12c = !useAll;
 }
 
 #pragma code_seg(".text$0070D7D0")

@@ -57,7 +57,6 @@ void __fastcall FUN_00797f80(int arg1, int _edx, undefined4 arg2);
 int __fastcall FUN_00797fd0(int arg1);
 void __fastcall FUN_00797fe0(int arg1, int _edx, undefined4 arg2);
 int __fastcall FUN_00798030(int arg1);
-int __fastcall GetGrowthList_00798040(int arg1);
 int __fastcall FUN_00798050(int arg1);
 int __fastcall FUN_00798060(int arg1);
 undefined4 __fastcall FUN_00798070(int *arg1, int _edx, int *arg2);
@@ -207,10 +206,19 @@ int __fastcall FUN_00798030(int arg1)
   return arg1 + 0x108;
 }
 
-#pragma code_seg(".text$00798040")
-int __fastcall GetGrowthList_00798040(int arg1)
+class cSC4GrowthDeveloper_00798040
 {
-  return arg1 + 0xec;
+public:
+  void *GetGrowthList();
+
+  char unknown_0x00[0xec];
+  undefined4 growthList;
+};
+
+#pragma code_seg(".text$00798040")
+void *cSC4GrowthDeveloper_00798040::GetGrowthList()
+{
+  return &growthList;
 }
 
 #pragma code_seg(".text$00798050")

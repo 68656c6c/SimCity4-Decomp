@@ -1,12 +1,7 @@
 // Cell region and cell map types as in 0x0072E6A0; other names inferred from use.
 #include <list>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
-struct cRZRect
-{
-	int left, top, right, bottom;
-	int Width() const { return right - left + 1; }
-	int Height() const { return bottom - top + 1; }
-};
 class cRZCellMapBool_004670C0
 {
 public:
@@ -36,7 +31,8 @@ public:
 class cSC4CellRegion_004670C0
 {
 public:
-	cSC4CellRegion_004670C0(const cRZRect &bounds, bool fill) : mBounds_004670C0(bounds), mCells_004670C0(bounds.Width(), bounds.Height(), fill) {}
+	// (right and bottom belong to the rectangle here, hence + 1)
+	cSC4CellRegion_004670C0(const cRZRect &bounds, bool fill) : mBounds_004670C0(bounds), mCells_004670C0(bounds.Width() + 1, bounds.Height() + 1, fill) {}
 	void SetCell(int x, int z, bool value)
 	{
 		uint32_t column = x - mBounds_004670C0.left, row = z - mBounds_004670C0.top;

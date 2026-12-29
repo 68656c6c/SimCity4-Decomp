@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include <string>
 #include "gzcom.h"
+#include "cRZRect.h"
 
 // codegen-only: novtable, the string constructors here store only the cRZString vtable
 class __declspec(novtable) cIGZUnknownNV
@@ -106,16 +107,6 @@ struct cS3DVector3_00437D10
 {
 	float x, y, z;
 	cS3DVector3_00437D10() {}
-};
-struct cRZPoint
-{
-	int x, y;
-	cRZPoint(int x_, int y_) : x(x_), y(y_) {}
-};
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
 };
 struct cGZPersistResourceKey
 {

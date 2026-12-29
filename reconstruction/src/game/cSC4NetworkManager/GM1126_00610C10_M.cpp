@@ -325,7 +325,6 @@ undefined4 *  FUN_006105c0(...);
 undefined *  FUN_006107f0(int arg1);
 void __fastcall FUN_00610830(int *arg1);
 undefined4  FUN_0061087a(...);
-bool __fastcall Init_00610C10(int arg1);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ uint  FUN_006110b0(undefined4 arg1, int *arg2);
 void __fastcall FUN_00611240(int *arg1, int _edx, int arg2);
 void __fastcall UnregisterConstructionCrew_006112A0(int arg1, int _edx, int *arg2);
@@ -440,17 +439,44 @@ struct T62c { uint FUN_0062c5f0(int); };
 #define FUN_00648ec0() FUN_00648ec0(i4)
 #define FUN_006503c0() FUN_006503c0(i4)
 #define FUN_00653d60() FUN_00653d60(i4)
+class cSC4NetworkManager_00610C10
+{
+public:
+  bool Init();
+
+  char unknown_0x00[0x4];
+  void *unknown_0x04;
+  char unknown_0x08[0x8];
+  bool initialized;
+  bool unknown_0x11;
+  bool unknown_0x12;
+  char unknown_0x13[0x75];
+  int *unknown_0x88;
+  int *unknown_0x8c;
+  int *unknown_0x90;
+  int *unknown_0x94;
+  int *unknown_0x98;
+  int *unknown_0x9c;
+  int *unknown_0xa0;
+  int *unknown_0xa4;
+  int *unknown_0xa8;
+  int *unknown_0xac;
+  int *unknown_0xb0;
+  int *unknown_0xb4;
+  int *unknown_0xb8;
+};
+
 #pragma code_seg(".text$00610C10")
-bool __fastcall Init_00610C10(int arg1)
+bool cSC4NetworkManager_00610C10::Init()
 {
     int *pi1;
     char c2;
     int *pi3;
     int i4;
     int *loc_4;
-    if (*(char *)(arg1 + 0x10) == '\0')
+    if (!initialized)
     {
-        *(undefined1 *)(arg1 + 0x10) = 1;
+        initialized = true;
         loc_4 = (int *)0x0;
         pi3 = (int *)FUN_008793ec();
         if (pi3 != (int *)0x0)
@@ -460,11 +486,11 @@ bool __fastcall Init_00610C10(int arg1)
         }
         pi3 = (int *)VC1(loc_4,38,0);
         c2 = VC0(pi3,25);
-        *(char *)(arg1 + 0x11) = (c2 == '\0');
+        unknown_0x11 = (c2 == '\0');
         pi3 = *(int **)&DAT_00b43ccc;
         if (pi3 != (int *)0x0)
         {
-            i4 = arg1 + 4;
+            i4 = (int)&unknown_0x04;
             VC2(pi3,5,i4,0xa6b79602);
             VC2(pi3,5,i4,0x278e6003);
             VC2(pi3,5,i4,0xea3b0af1);
@@ -477,7 +503,7 @@ bool __fastcall Init_00610C10(int arg1)
             VC2(c_86,5,i4,0x99ef1143);
             VC2(c_86,5,i4,0xc9da96e8);
             VC2(c_86,5,i4,0xc9da96e9);
-            *(undefined1 *)(arg1 + 0x12) = 0;
+            unknown_0x12 = false;
             i4 = FUN_005e55e0(0x368);
             if (i4 != 0)
             {
@@ -487,14 +513,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0x88);
+            pi1 = unknown_0x88;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0x88) = pi3;
+                unknown_0x88 = pi3;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);
@@ -509,14 +535,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0x8c);
+            pi1 = unknown_0x8c;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0x8c) = pi3;
+                unknown_0x8c = pi3;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);
@@ -531,14 +557,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0x90);
+            pi1 = unknown_0x90;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0x90) = pi3;
+                unknown_0x90 = pi3;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);
@@ -553,14 +579,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0x94);
+            pi1 = unknown_0x94;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0x94) = pi3;
+                unknown_0x94 = pi3;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);
@@ -575,14 +601,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0x98);
+            pi1 = unknown_0x98;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0x98) = pi3;
+                unknown_0x98 = pi3;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);
@@ -597,14 +623,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0x9c);
+            pi1 = unknown_0x9c;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0x9c) = pi3;
+                unknown_0x9c = pi3;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);
@@ -619,14 +645,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0xa0);
+            pi1 = unknown_0xa0;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0xa0) = pi3;
+                unknown_0xa0 = pi3;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);
@@ -641,14 +667,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0xa4);
+            pi1 = unknown_0xa4;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0xa4) = pi3;
+                unknown_0xa4 = pi3;
                 if ((int *)0x0 != pi1)
                 {
                     VC0(pi1,2);
@@ -663,14 +689,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0xa8);
+            pi1 = unknown_0xa8;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0xa8) = pi3;
+                unknown_0xa8 = pi3;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);
@@ -685,14 +711,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0xac);
+            pi1 = unknown_0xac;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0xac) = pi3;
+                unknown_0xac = pi3;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);
@@ -707,14 +733,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0xb0);
+            pi1 = unknown_0xb0;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0xb0) = pi3;
+                unknown_0xb0 = pi3;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);
@@ -729,14 +755,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0xb4);
+            pi1 = unknown_0xb4;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0xb4) = pi3;
+                unknown_0xb4 = pi3;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);
@@ -751,14 +777,14 @@ bool __fastcall Init_00610C10(int arg1)
             {
                 pi3 = (int *)0x0;
             }
-            pi1 = *(int **)(arg1 + 0xb8);
+            pi1 = unknown_0xb8;
             if (pi3 != pi1)
             {
                 if (pi3 != (int *)0x0)
                 {
                     VC0(pi3,1);
                 }
-                *(int **)(arg1 + 0xb8) = pi3;
+                unknown_0xb8 = pi3;
                 if (pi1 != (int *)0x0)
                 {
                     VC0(pi1,2);

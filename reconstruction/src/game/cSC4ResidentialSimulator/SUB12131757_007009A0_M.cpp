@@ -393,7 +393,6 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Removing unreachable block (ram,0x00700a76) */ /* WARNING: Removing unreachable block (ram,0x00700b08) */ char __fastcall Read_007009A0(int arg1, int _edx, int *arg2);
 undefined4  FUN_00700e60(...);
 undefined4 __fastcall FUN_00700ee0(int *arg1, int _edx, int arg2, undefined4 *arg3);
 void __fastcall UpdateBudget_00700FA0(int arg1);
@@ -560,13 +559,73 @@ struct VI700 {
     }
   }
 };
-#define P700(o) (*(int *)(arg1 + (o)))
-#define B700(o) (*(char *)(arg1 + (o)))
-#define RD700(a) FUN_005d9730(arg2, 0xc9bd939a, (a), 0)
+#define RD700(a) FUN_005d9730(stream, 0xc9bd939a, (a), 0)
 struct R700 { long l,t,r,b; __forceinline bool Bad() const { return l > 0 || t > 0 || r < 0 || b < 0; } };
 struct S700 { char k; char p[3]; long a, b; __forceinline void Reset() { a = 0; b = 0; k = 0; } };
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4ResidentialSimulator_007009A0
+{
+public:
+  char Read(int *stream);
+
+  char unknown_0x000[0x5];
+  char unknown_0x005;
+  char unknown_0x006[0x26];
+  undefined4 unknown_0x02c;
+  undefined4 unknown_0x030;
+  undefined4 unknown_0x034;
+  undefined4 unknown_0x038;
+  undefined4 unknown_0x03c;
+  undefined4 unknown_0x040;
+  char unknown_0x044[0x8];
+  undefined4 unknown_0x04c;
+  undefined4 unknown_0x050;
+  char unknown_0x054[0x8];
+  undefined4 unknown_0x05c;
+  char unknown_0x060[0x8];
+  undefined4 unknown_0x068;
+  undefined4 unknown_0x06c;
+  undefined4 unknown_0x070;
+  int unknown_0x074[3];
+  int unknown_0x080[3];
+  int unknown_0x08c;
+  int unknown_0x090;
+  undefined4 unknown_0x094;
+  undefined4 unknown_0x098;
+  undefined4 unknown_0x09c;
+  int unknown_0x0a0;
+  char unknown_0x0a4[0x28];
+  undefined4 unknown_0x0cc;
+  char unknown_0x0d0[0x5c];
+  undefined4 unknown_0x12c;
+  char unknown_0x130[0x64];
+  undefined4 unknown_0x194;
+  undefined4 unknown_0x198;
+  undefined4 unknown_0x19c;
+  undefined4 unknown_0x1a0;
+  char unknown_0x1a4[0x8];
+  undefined4 unknown_0x1ac;
+  char unknown_0x1b0[0x8];
+  undefined4 unknown_0x1b8;
+  char unknown_0x1bc[0x164];
+  char unknown_0x320;
+  char unknown_0x321[0x3];
+  int unknown_0x324;
+  int unknown_0x328;
+  char unknown_0x32c[0x4];
+  undefined4 unknown_0x330;
+  char unknown_0x334[0xc];
+  int unknown_0x340;
+  int unknown_0x344;
+  char unknown_0x348[0x70];
+  char unknown_0x3b8;
+  char unknown_0x3b9[0x7];
+  char unknown_0x3c0;
+  char unknown_0x3c1;
+};
+
 #pragma code_seg(".text$007009A0")
-char __fastcall Read_007009A0(int arg1, int _edx, int *arg2)
+char cSC4ResidentialSimulator_007009A0::Read(int *stream)
 {
     uint ver;
     int n, zero, tmp;
@@ -575,14 +634,14 @@ char __fastcall Read_007009A0(int arg1, int _edx, int *arg2)
     long o;
     uint i;
     VI700 *v; // KEEP-WORSE (0x1b8 read order and edi-8 this fixed toward original)
-    VC1(arg2, 7, &ver);
-    VC1(arg2, 8, arg1 + 0x2c);
-    RD700(arg1 + 0x30);
-    RD700(arg1 + 0x34);
-    RD700(arg1 + 0x38);
-    VC1(arg2, 8, arg1 + 0x3c);
+    VC1(stream, 7, &ver);
+    VC1(stream, 8, &unknown_0x02c);
+    RD700(&unknown_0x030);
+    RD700(&unknown_0x034);
+    RD700(&unknown_0x038);
+    VC1(stream, 8, &unknown_0x03c);
     c = 3;
-    q = arg1 + 0x40;
+    q = (long)&unknown_0x040;
     do
     {
         RD700(q);
@@ -590,100 +649,100 @@ char __fastcall Read_007009A0(int arg1, int _edx, int *arg2)
         c = c + -1;
     }
     while (c != 0);
-    RD700(arg1 + 0x4c);
+    RD700(&unknown_0x04c);
     n = 1;
-    VC1(arg2, 9, &n);
+    VC1(stream, 9, &n);
     zero = 0;
-    v = (VI700 *)(arg1 + 0x50);
+    v = (VI700 *)(&unknown_0x050);
     v->resize_(n, &zero);
     for (i = 0; i < (uint)(v->e - v->b); i++)
     {
         RD700(&v->b[i]);
     }
-    VC1(arg2, 9, &n);
-    v = (VI700 *)(arg1 + 0x5c);
+    VC1(stream, 9, &n);
+    v = (VI700 *)(&unknown_0x05c);
     zero = 0;
     v->resize_(n, &zero);
     for (i = 0; i < (uint)(v->e - v->b); ++i)
     {
         RD700(&v->b[i]);
     }
-    RD700(arg1 + 0x68);
-    RD700(arg1 + 0x6c);
-    VC1(arg2, 8, arg1 + 0x70);
-    for (c = 0; c < 3; c++) RD700(arg1 + 0x74 + c*4);
-    for (c = 0; c < 3; c++) RD700(arg1 + 0x80 + c*4);
-    VC1(arg2, 12, arg1 + 0x90);
-    VC1(arg2, 12, arg1 + 0x94);
-    VC1(arg2, 9, &tmp);
-    P700(0x8c) = tmp;
-    VC1(arg2, 5, arg1 + 0x98);
-    VC1(arg2, 8, arg1 + 0x9c);
-    o = arg1 - 8;
-    ((TC_006f7ba0_3*)o)->FUN_006f7ba0((int)arg2, arg1 + 0xcc, ver);
-    ((TC_006f7ba0_3*)o)->FUN_006f7ba0((int)arg2, arg1 + 300, ver);
-    ABI_005db3c0((int)arg2, arg1 + 0x194);
-    ABI_005db3c0((int)arg2, arg1 + 0x198);
-    ABI_005db3c0((int)arg2, arg1 + 0x19c);
-#define VA ((VI700 *)(arg1 + 0x1a0))
-#define VB ((VI700 *)(arg1 + 0x1ac))
-    VC1(arg2, 9, &n);
+    RD700(&unknown_0x068);
+    RD700(&unknown_0x06c);
+    VC1(stream, 8, &unknown_0x070);
+    for (c = 0; c < 3; c++) RD700((int)&unknown_0x074[c]);
+    for (c = 0; c < 3; c++) RD700((int)&unknown_0x080[c]);
+    VC1(stream, 12, &unknown_0x090);
+    VC1(stream, 12, &unknown_0x094);
+    VC1(stream, 9, &tmp);
+    unknown_0x08c = tmp;
+    VC1(stream, 5, &unknown_0x098);
+    VC1(stream, 8, &unknown_0x09c);
+    o = (long)this - 8;
+    ((TC_006f7ba0_3*)o)->FUN_006f7ba0((int)stream, (int)(&unknown_0x0cc), ver);
+    ((TC_006f7ba0_3*)o)->FUN_006f7ba0((int)stream, (int)(&unknown_0x12c), ver);
+    ABI_005db3c0((int)stream, (int)(&unknown_0x194));
+    ABI_005db3c0((int)stream, (int)(&unknown_0x198));
+    ABI_005db3c0((int)stream, (int)(&unknown_0x19c));
+#define VA ((VI700 *)(&unknown_0x1a0))
+#define VB ((VI700 *)(&unknown_0x1ac))
+    VC1(stream, 9, &n);
     ((TC_00700490_1*)VA)->FUN_00700490(n);
     for (i = 0; i < VA->size_(); i++)
-        ABI_005db3c0((int)arg2, (int)&VA->at_(i));
-    VC1(arg2, 9, &n);
+        ABI_005db3c0((int)stream, (int)&VA->at_(i));
+    VC1(stream, 9, &n);
     ((TC_00700490_1*)VB)->FUN_00700490(n);
     for (i = 0; i < VB->size_(); ++i)
-        ABI_005db3c0((int)arg2, (int)&VB->at_(i));
-    ABI_005db3c0((int)arg2, arg1 + 0x1b8);
+        ABI_005db3c0((int)stream, (int)&VB->at_(i));
+    ABI_005db3c0((int)stream, (int)(&unknown_0x1b8));
     if (*(ushort *)&ver >= 3)
     {
-        ABI_005da410((int)arg2, arg1 + 800);
-        VC1(arg2, 11, arg1 + 0x340);
+        ABI_005da410((int)stream, (int)(&unknown_0x320));
+        VC1(stream, 11, &unknown_0x340);
         if (*(ushort *)&ver >= 4)
         {
-            VC1(arg2, 8, arg1 + 0xa0);
+            VC1(stream, 8, &unknown_0x0a0);
         }
     }
     else
     {
-        P700(0x324) = 0;
-        P700(0x328) = 0;
-        B700(800) = 0;
-        if (((R700*)(arg1 + 0x330))->Bad())
-            B700(800) = 2;
-        P700(0x340) = 0;
-        P700(0x344) = 0;
-        if (P700(0x8c) == 4)
+        unknown_0x324 = 0;
+        unknown_0x328 = 0;
+        unknown_0x320 = 0;
+        if (((R700*)(&unknown_0x330))->Bad())
+            unknown_0x320 = 2;
+        unknown_0x340 = 0;
+        unknown_0x344 = 0;
+        if (unknown_0x08c == 4)
         {
-            P700(0x8c) = 0xb;
+            unknown_0x08c = 0xb;
         }
-        P700(0xa0) = 0;
+        unknown_0x0a0 = 0;
     }
     if (*(ushort *)&ver >= 7)
     {
-        ABI_005d9fa0((int)arg2, arg1 + 0x3c0);
-        ABI_005d9fa0((int)arg2, arg1 + 0x3c1);
+        ABI_005d9fa0((int)stream, (int)(&unknown_0x3c0));
+        ABI_005d9fa0((int)stream, (int)(&unknown_0x3c1));
     }
     else
     {
-        B700(0x3c1) = 0;
-        B700(0x3c0) = 0;
+        unknown_0x3c1 = 0;
+        unknown_0x3c0 = 0;
     }
-    if (P700(0x8c) == 1)
+    if (unknown_0x08c == 1)
     {
-        P700(0x8c) = 0xd;
+        unknown_0x08c = 0xd;
     }
-    if (P700(0x8c) == 2)
+    if (unknown_0x08c == 2)
     {
-        P700(0x8c) = 0xe;
+        unknown_0x08c = 0xe;
     }
-    if (P700(0x8c) == 3)
+    if (unknown_0x08c == 3)
     {
-        P700(0x8c) = 0xf;
+        unknown_0x08c = 0xf;
     }
-    B700(0x3b8) = 0;
-    B700(5) = 1;
+    unknown_0x3b8 = 0;
+    unknown_0x005 = 1;
     return 1;
 }
 #pragma code_seg()

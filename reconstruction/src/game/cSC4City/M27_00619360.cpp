@@ -71,7 +71,6 @@ int FUN_0061c800(...);
 int  FUN_0061c950(uint arg1, uint arg2);
 int FUN_0061caf0(...);
 undefined4 __fastcall FUN_0061cb50(int *arg1);
-undefined4 __fastcall IsSupportPylonPresent_0061D040(int arg1);
 int FUN_0061d060(...);
 void  FUN_0061d090();
 undefined4 __fastcall FUN_0061d0d0(int arg1);
@@ -302,12 +301,21 @@ void __fastcall FUN_0061b140(int arg1, int _edx, int arg2)
   return;
 }
 
+class cSC4NetworkOccupantWithPreBuiltModel_0061D040
+{
+public:
+  int IsSupportPylonPresent();
+
+  char unknown_0x000[0x19c];
+  int unknown_0x19c;
+};
+
 #pragma code_seg(".text$0061D040")
-undefined4 __fastcall IsSupportPylonPresent_0061D040(int arg1)
+int cSC4NetworkOccupantWithPreBuiltModel_0061D040::IsSupportPylonPresent()
 {
   char c1;
   
-  if (*(int *)(arg1 + 0x19c) == 0) {
+  if (unknown_0x19c == 0) {
     c1 = FUN_006199c0();
     if (c1 == '\0') {
       return 0;

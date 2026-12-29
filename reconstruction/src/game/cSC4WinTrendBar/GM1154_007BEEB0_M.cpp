@@ -175,7 +175,6 @@ undefined4 __fastcall FUN_007bec90(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_007bed10(int arg1, int _edx, undefined4 arg2);
 int FUN_007bedd0(...);
 int Shutdown_007BEE50(...);
-void __fastcall SetArtwork_007BEEB0(int arg1, int _edx, int *arg2, int *arg3);
 void __fastcall FUN_007bef50(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_007beff0(...);
 void __fastcall FUN_007bf3c0(int arg1, int _edx, undefined4 arg2);
@@ -316,46 +315,56 @@ extern undefined PTR_PTR_00aba6c0;
 struct R7B { virtual void v0(); virtual void AddRef(); virtual void Release(); X16 X4 virtual void SetColor(int); };
 struct G7B { X16 X16 X1 X1 virtual int Color(int, int, int); };
 struct S7B { X16 X16 X16 X16 X16 X4 X4 X4 virtual void Refresh(); };
-struct O7B { int p0; S7B sub; char pad_0x8[0xf0 - 8]; R7B *f0; R7B *f4; };
-#pragma code_seg(".text$007BEEB0")
-void __fastcall SetArtwork_007BEEB0(int arg1, int _edx, int *arg2, int *arg3)
+class cSC4WinTrendBar_007BEEB0
 {
-    O7B *o = (O7B *)arg1;
-    R7B *n = (R7B *)arg2;
-    R7B *old = o->f0;
+public:
+  void SetArtwork(R7B *first, R7B *second);
+
+  char unknown_0x00[0x4];
+  S7B sub;
+  char unknown_0x08[0xe8];
+  R7B *unknown_0xf0;
+  R7B *unknown_0xf4;
+};
+
+#pragma code_seg(".text$007BEEB0")
+void cSC4WinTrendBar_007BEEB0::SetArtwork(R7B *first, R7B *second)
+{
+    R7B *n = first;
+    R7B *old = unknown_0xf0;
     if (n != old)
     {
         if (n)
         {
             n->AddRef();
         }
-        o->f0 = n;
+        unknown_0xf0 = n;
         if (old)
         {
             old->Release();
         }
     }
-    old = o->f4;
-    n = (R7B *)arg3;
+    old = unknown_0xf4;
+    n = second;
     if (n != old)
     {
         if (n)
         {
             n->AddRef();
         }
-        o->f4 = n;
+        unknown_0xf4 = n;
         if (old)
         {
             old->Release();
         }
     }
-    if ((o->f4))
+    if ((unknown_0xf4))
     {
         G7B * g = (G7B *)FUN_00913c1a();
-        R7B * c_128 = *(R7B * *)&(o->f4);
+        R7B * c_128 = *(R7B * *)&(unknown_0xf4);
         c_128->SetColor(g->Color(0xff, 0, 0xff));
     }
-    o->sub.Refresh();
+    sub.Refresh();
 }
 
 

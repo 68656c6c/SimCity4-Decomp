@@ -1,5 +1,6 @@
 #include <set>
 #include <list>
+#include "cRZRect.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -14,13 +15,6 @@ public:
 	cRZAutoRefCount(const cRZAutoRefCount &other) : pointer(other.pointer) { if (pointer) pointer->AddRef(); }
 	~cRZAutoRefCount() { if (pointer) pointer->Release(); }
 	T *pointer;
-};
-struct cRZPoint { int x, z; };
-struct cRZRect
-{
-	cRZPoint topLeft, bottomRight;
-	int CellsX() const { return bottomRight.x - topLeft.x + 1; }
-	int CellsZ() const { return bottomRight.z - topLeft.z + 1; }
 };
 typedef std::set<cISC4Lot_007068E0 *> LotSet_007068E0;
 typedef std::list<cRZAutoRefCount<cISC4Lot_007068E0> > LotRefList_007068E0;
@@ -89,14 +83,15 @@ bool cSC4TractDeveloper_007068E0::PerformAggregation(cTract_007068E0 *tract, cIS
 			facing = -1;
 	}
 	const cRZRect &area = tract->area;
-	lotManager->CreateLot(area.topLeft, area.CellsX(), area.CellsZ(), facing, newLot, 0, 0, 0);
+	// (right and bottom belong to the rectangle here, hence + 1)
+	lotManager->CreateLot(area.TopLeft(), area.Width() + 1, area.Height() + 1, facing, newLot, 0, 0, 0);
 	if (cISC4View_007068E0 *view = gView_007068E0)
 	{
 		cRZRect dirty;
-		dirty.topLeft.x = area.topLeft.x;
-		dirty.bottomRight.x = area.bottomRight.x;
-		dirty.topLeft.z = area.topLeft.z;
-		dirty.bottomRight.z = area.bottomRight.z;
+		dirty.left = area.left;
+		dirty.right = area.right;
+		dirty.top = area.top;
+		dirty.bottom = area.bottom;
 		view->Invalidate(0, 0, &dirty, 0);
 	}
 	return *newLot != 0;

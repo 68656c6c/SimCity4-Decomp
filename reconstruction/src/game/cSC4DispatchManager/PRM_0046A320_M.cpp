@@ -319,7 +319,6 @@ undefined4 __cdecl FUN_00469c80(int *arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00469e50(int *arg1, bool _edx, int *arg2);
 undefined4 __stdcall FUN_0046a050(int *arg1);
 undefined4 __fastcall FUN_0046a1a0(int arg1);
-char __fastcall DoMessage_0046A320(int arg1, int _edx, int *arg2);
 undefined4 __fastcall EndDispatchTool_0046A4E0(int arg1, int _edx, int arg2);
 undefined4 * __fastcall FUN_0046a510(undefined4 *arg1);
 int __cdecl FUN_0046a630(int *arg1, int _edx, int arg2, undefined4 arg3);
@@ -421,8 +420,23 @@ bool _memmove(...);
 
 struct TC_0046efb0_2 { char FUN_0046efb0(int,int); };
 __int64 __cdecl ABI_0090cf63(int);
+// Offsets are counted from the interface part at +4 of the object, where "this" points.
+class cSC4DispatchManager_0046A320
+{
+public:
+  char DoMessage(int *message);
+
+  char unknown_0x00[0x1c];
+  int *unknown_0x1c;
+  char unknown_0x20[0x4];
+  int unknown_0x24;
+  char unknown_0x28[0x4];
+  int *unknown_0x2c;
+  int *unknown_0x30;
+};
+
 #pragma code_seg(".text$0046A320")
-char __fastcall DoMessage_0046A320(int arg1, int _edx, int *arg2)
+char cSC4DispatchManager_0046A320::DoMessage(int *message)
 {
     int *c_743;
     {
@@ -441,21 +455,21 @@ char __fastcall DoMessage_0046A320(int arg1, int _edx, int *arg2)
                                 {
                                     {
                                         {
-                                            switch ((uint)VC0(arg2,4))
+                                            switch ((uint)VC0(message,4))
                                             {
                                                 case 0x99ef1143:
                                                 {
-                                                    i2 = VC0(arg2,10);
-                                                    pi6 = (int *)**(int **)(arg1 + 0x1c);
-                                                    while (pi6 != *(int **)(arg1 + 0x1c))
+                                                    i2 = VC0(message,10);
+                                                    pi6 = (int *)*unknown_0x1c;
+                                                    while (pi6 != unknown_0x1c)
                                                     {
                                                         if (pi6[10] == i2)
                                                         {
                                                             if (pi6[0xb] != 0)
                                                             {
-                                                                if (*(int *)(arg1 + 0x24) != 0)
+                                                                if (unknown_0x24 != 0)
                                                                 {
-                                                                    ((TC_0046efb0_2*)*(int *)(arg1 + 0x24))->FUN_0046efb0(pi6[5],0);
+                                                                    ((TC_0046efb0_2*)unknown_0x24)->FUN_0046efb0(pi6[5],0);
                                                                 }
                                                                 VC1((int *)pi6[0xb],13,0);
                                                                 VC0((int *)pi6[0xb],2);
@@ -464,10 +478,10 @@ char __fastcall DoMessage_0046A320(int arg1, int _edx, int *arg2)
                                                             c_743 = pi6;
                                                             if (c_743[0xc] != 0)
                                                             {
-                                                                i3 = VC0((int *)(arg1 + -4),18);
+                                                                i3 = VC0(reinterpret_cast<int *>(reinterpret_cast<char *>(this) - 4),18);
                                                                 if (i3 == pi6[0xc])
                                                                 {
-                                                                    VC1((int *)(arg1 + -4),19,0);
+                                                                    VC1(reinterpret_cast<int *>(reinterpret_cast<char *>(this) - 4),19,0);
                                                                 }
                                                                 VC0((int *)pi6[0xc],5);
                                                                 VC0((int *)pi6[0xc],2);
@@ -493,10 +507,10 @@ char __fastcall DoMessage_0046A320(int arg1, int _edx, int *arg2)
                                                             pi6 = (int *)*pi6;
                                                         }
                                                     }
-                                                    pi6 = *(int **)(arg1 + 0x2c);
-                                                    if (pi6 != *(int **)(arg1 + 0x30))
+                                                    pi6 = unknown_0x2c;
+                                                    if (pi6 != unknown_0x30)
                                                     {
-                                                        arg2 = pi6 + 1;
+                                                        message = pi6 + 1;
                                                         do
                                                         {
                                                             pi7 = (int *)*pi6;
@@ -509,25 +523,25 @@ char __fastcall DoMessage_0046A320(int arg1, int _edx, int *arg2)
                                                                 }
                                                                 VC0(pi7,5);
                                                                 VC0(pi7,2);
-                                                                pi4 = (int *)VC0((int *)(arg1 + -4),18);
+                                                                pi4 = (int *)VC0(reinterpret_cast<int *>(reinterpret_cast<char *>(this) - 4),18);
                                                                 if (pi4 == pi7)
                                                                 {
-                                                                    VC1((int *)(arg1 + -4),19,0);
+                                                                    VC1(reinterpret_cast<int *>(reinterpret_cast<char *>(this) - 4),19,0);
                                                                 }
-                                                                if (arg2 != *(int **)(arg1 + 0x30))
+                                                                if (message != unknown_0x30)
                                                                 {
-                                                                    a_185 = (int)*(int **)(arg1 + 0x30) - (int)arg2;
-                                                                    _memmove(pi6,arg2,a_185);
+                                                                    a_185 = (int)unknown_0x30 - (int)message;
+                                                                    _memmove(pi6,message,a_185);
                                                                 }
-                                                                *(int *)(arg1 + 0x30) = *(int *)(arg1 + 0x30) + -4;
+                                                                unknown_0x30 = unknown_0x30 - 1;
                                                             }
                                                             else
                                                             {
                                                                 LAB_0046a478:
                                                                 pi6 = 1 + pi6;
-                                                                arg2 = 1 + arg2;
+                                                                message = 1 + message;
                                                             }
-                                                            if (pi6 == *(int **)(arg1 + 0x30))
+                                                            if (pi6 == unknown_0x30)
                                                             {
                                                                 return 1;
                                                             }
@@ -537,18 +551,18 @@ char __fastcall DoMessage_0046A320(int arg1, int _edx, int *arg2)
                                                 }
                                                 break;
                                                 case 0x9d92fc3:
-                                                return ((TC_00469c80_0*)(arg1 - 4))->FUN_00469c80(arg2);
+                                                return reinterpret_cast<TC_00469c80_0*>(reinterpret_cast<char *>(this) - 4)->FUN_00469c80(message);
                                                 case 0xa6b79602:
-                                                if (*(int *)(arg1 + 0x24) == 0)
+                                                if (unknown_0x24 == 0)
                                                 {
                                                     break;
                                                     case 0xaa1b2002:
-                                                    ((TC_0046a020_0*)(arg1 - 4))->FUN_0046a020();
+                                                    reinterpret_cast<TC_0046a020_0*>(reinterpret_cast<char *>(this) - 4)->FUN_0046a020();
                                                     break;
                                                 }
                                                 else
                                                 {
-                                                    ((TC_0046d2b0_0*)*(int *)(arg1 + 0x24))->FUN_0046d2b0();
+                                                    ((TC_0046d2b0_0*)unknown_0x24)->FUN_0046d2b0();
                                                     return 1;
                                                 }
                                             }

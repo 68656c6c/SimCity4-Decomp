@@ -242,7 +242,6 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 undefined4 __fastcall FUN_006afda0(int arg1);
-bool __fastcall Read_006AFFE0(int arg1, int _edx, int *arg2);
 float __fastcall FUN_006b02e0(float arg1, int _edx, float arg2, float arg3);
 void  FUN_006b03b0(undefined4 arg1);
 void __fastcall FUN_006b04f0(int *arg1, int _edx, int *arg2, int arg3);
@@ -387,38 +386,68 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4FloraSimulator_006AFFE0
+{
+public:
+  bool Read(int *stream);
+
+  char unknown_0x00[0x24];
+  uchar unknown_0x24;
+  uchar unknown_0x25;
+  uchar unknown_0x26;
+  uchar unknown_0x27;
+  undefined4 unknown_0x28;
+  undefined4 unknown_0x2c;
+  undefined4 unknown_0x30;
+  undefined4 unknown_0x34;
+  undefined4 unknown_0x38;
+  undefined4 unknown_0x3c;
+  undefined4 unknown_0x40;
+  undefined4 unknown_0x44;
+  uchar unknown_0x48;
+  char unknown_0x49[0x3];
+  undefined4 unknown_0x4c;
+  char unknown_0x50[0x30];
+  undefined4 unknown_0x80;
+  char unknown_0x84[0x18];
+  undefined4 unknown_0x9c;
+  undefined4 unknown_0xa0;
+  undefined4 unknown_0xa4;
+};
+
 #pragma code_seg(".text$006AFFE0")
-bool __fastcall Read_006AFFE0(int arg1, int _edx, int *arg2)
+bool cSC4FloraSimulator_006AFFE0::Read(int *stream)
 {
     int *pi1;
     char c2;
     uint u3;
     short unaff_retaddr;
-    int * c_734 = *(int * volatile*)&arg2;
+    int * c_734 = *(int * volatile*)&stream;
     pi1 = c_734;
-    u3 = VC1(pi1,7,&arg2);
+    u3 = VC1(pi1,7,&stream);
     if (unaff_retaddr != 2)
     {
         return false;
     }
-    FUN_005d9fa0(pi1,arg1 + 0x24);
-    FUN_005d9fa0(pi1,arg1 + 0x25);
-    FUN_005d9fa0(pi1,arg1 + 0x26);
-    FUN_005d9fa0(pi1,arg1 + 0x27);
-    VC1(pi1,12,arg1 + 0x28);
-    VC1(pi1,12,arg1 + 0x2c);
-    VC1(pi1,8,arg1 + 0x30);
-    VC1(pi1,8,arg1 + 0x34);
-    VC1(pi1,9,arg1 + 0x38);
-    VC1(pi1,9,arg1 + 0x3c);
-    VC1(pi1,9,arg1 + 0x40);
-    VC1(pi1,9,arg1 + 0x44);
-    VC1(pi1,5,arg1 + 0x48);
-    FUN_005db280(pi1,arg1 + 0x4c);
-    FUN_005da2a0(pi1,arg1 + 0x80);
-    FUN_005db3c0(pi1,arg1 + 0x9c);
-    VC1(pi1,12,arg1 + 0xa0);
-    VC1(pi1,12,arg1 + 0xa4);
+    FUN_005d9fa0(pi1,&unknown_0x24);
+    FUN_005d9fa0(pi1,&unknown_0x25);
+    FUN_005d9fa0(pi1,&unknown_0x26);
+    FUN_005d9fa0(pi1,&unknown_0x27);
+    VC1(pi1,12,&unknown_0x28);
+    VC1(pi1,12,&unknown_0x2c);
+    VC1(pi1,8,&unknown_0x30);
+    VC1(pi1,8,&unknown_0x34);
+    VC1(pi1,9,&unknown_0x38);
+    VC1(pi1,9,&unknown_0x3c);
+    VC1(pi1,9,&unknown_0x40);
+    VC1(pi1,9,&unknown_0x44);
+    VC1(pi1,5,&unknown_0x48);
+    FUN_005db280(pi1,&unknown_0x4c);
+    FUN_005da2a0(pi1,&unknown_0x80);
+    FUN_005db3c0(pi1,&unknown_0x9c);
+    VC1(pi1,12,&unknown_0xa0);
+    VC1(pi1,12,&unknown_0xa4);
     c2 = VC0(pi1,18);
     return c2 == '\0';
 }

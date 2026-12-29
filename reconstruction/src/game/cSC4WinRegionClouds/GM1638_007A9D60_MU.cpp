@@ -167,7 +167,6 @@ struct cSC4WinRegionClouds_VT_007A9D60 {        // vtable 00ab88c0, 151 slots (O
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #undef M
-#define M(T,o) (*(T*)((char*)s + (o)))
 struct Vtx7A_007A9D60 { float x, y, z; unsigned char r, g, b, a; float u, v; };
 struct Gr7A_007A9D60 {
     V1 V1 V1 virtual void Draw(int, int, int);
@@ -188,17 +187,38 @@ struct Ls7A_007A9D60 { Nd7A_007A9D60 *head; void Push(const Cl7A_007A9D60 &); };
 struct W7A_007A9D60 { void InitCloud(Cl7A_007A9D60 *); };
 void __cdecl FUN_0090cf63_007A9D60(void *);
 template<class T> __forceinline const T &mn7A_007A9D60(const T &a, const T &b) { return a < b ? a : b; }
+class cSC4WinRegionClouds_007A9D60
+{
+public:
+  char GZPaint();
+
+  char unknown_0x000[0xd8];
+  int unknown_0x0d8;
+  char unknown_0x0dc[0x14];
+  int unknown_0x0f0;
+  int unknown_0x0f4;
+  char unknown_0x0f8[0x8];
+  float unknown_0x100;
+  char unknown_0x104[0x10];
+  Nd7A_007A9D60 *unknown_0x114;
+  int unknown_0x118;
+  int unknown_0x11c;
+  int unknown_0x120;
+  int unknown_0x124;
+  int unknown_0x128;
+};
+
 #pragma code_seg(".text$007A9D60")
-char __fastcall GZPaint_007A9D60(char *s)
+char cSC4WinRegionClouds_007A9D60::GZPaint()
 {
     Nd7A_007A9D60 *pv;
     Cl7A_007A9D60 c;
     float x2;
-    if (!(M(int,0x118)) || !(M(int,0x11c)) || !(M(int,0x120)) || !(M(int,0x124)))
+    if (!(unknown_0x118) || !(unknown_0x11c) || !(unknown_0x120) || !(unknown_0x124))
     {
         return 1;
     }
-    Tm7A_007A9D60 *tm = (Tm7A_007A9D60 *)(s + 0xd8);
+    Tm7A_007A9D60 *tm = (Tm7A_007A9D60 *)(&unknown_0x0d8);
     float dt = 0.0f;
     if (!tm->Running())
     {
@@ -258,16 +278,16 @@ char __fastcall GZPaint_007A9D60(char *s)
     v[3].u = 1.0f;
     v[3].v = 1.0f;
     g->Verts(10, 0, v);
-    if (0.003f > ((Rn7A_007A9D60 *)(s + 0x128))->Uniform())
+    if (0.003f > ((Rn7A_007A9D60 *)(&unknown_0x128))->Uniform())
     {
-        ((W7A_007A9D60 *)s)->InitCloud(&c);
-        ((Ls7A_007A9D60 *)(s + 0x114))->Push(c);
+        reinterpret_cast<W7A_007A9D60 *>(this)->InitCloud(&c);
+        ((Ls7A_007A9D60 *)(&unknown_0x114))->Push(c);
     }
-    Nd7A_007A9D60 *head = M(Nd7A_007A9D60 *,0x114);
+    Nd7A_007A9D60 *head = unknown_0x114;
     Nd7A_007A9D60 *n = head->next;
     while (n != head)
     {
-        if (n->c.x >= M(float,0x100))
+        if (n->c.x >= unknown_0x100)
         {
             Nd7A_007A9D60 *nx = n->next;
             pv = n->prev;
@@ -284,9 +304,9 @@ char __fastcall GZPaint_007A9D60(char *s)
             v[1].a = al;
             v[0].a = al;
             {
-                float x = n->c.x - (float)M(int,0xf0);
+                float x = n->c.x - (float)unknown_0x0f0;
                 v[0].x = x;
-                float y = n->c.y - (float)M(int,0xf4);
+                float y = n->c.y - (float)unknown_0x0f4;
                 v[0].y = y;
                 x2 = x + 128.0f;
                 v[3].x = x2;
@@ -296,7 +316,7 @@ char __fastcall GZPaint_007A9D60(char *s)
                 v[2].y = v[3].y;
                 v[2].x = x;
             }
-            int *t = ((int **)(s + 0x118))[n->c.type];
+            int *t = ((int **)(&unknown_0x118))[n->c.type];
             long a_7 = *(int *)*t;
             g->Tex(a_7, 0);
             g->F74(0, 0, 1);

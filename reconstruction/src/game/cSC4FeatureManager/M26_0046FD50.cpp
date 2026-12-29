@@ -8,7 +8,6 @@ void __fastcall FUN_0046f910(int *arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_0046f9d0(int *arg1);
 undefined4  FUN_0046fab0(undefined4 arg1);
 int FUN_0046fb10(...);
-undefined1 __fastcall Init_0046FD50(int arg1);
 void __fastcall FUN_0046fdd0(int arg1, int _edx, int arg2);
 uint __fastcall FUN_0046fe00(int arg1, int _edx, uint arg2);
 void  FUN_0046fe80(undefined4 *arg1, int arg2, undefined4 *arg3);
@@ -106,14 +105,23 @@ char *  FUN_004708b0(int arg1, int arg2, char *arg3);
 void __fastcall FUN_00470bc0(undefined1 *arg1);
 undefined4 __fastcall FUN_00471170(int *arg1);
 
-#pragma code_seg(".text$0046FD50")
-undefined1 __fastcall Init_0046FD50(int arg1)
+class cSC4FeatureManager_0046FD50
 {
-  if (*(char *)(arg1 + 4) == '\0') {
-    *(undefined1 *)(arg1 + 4) = 1;
+public:
+  bool Init();
+
+  char unknown_0x00[0x4];
+  bool initialized;
+};
+
+#pragma code_seg(".text$0046FD50")
+bool cSC4FeatureManager_0046FD50::Init()
+{
+  if (!initialized) {
+    initialized = true;
     FUN_0046fbf0();
   }
-  return 1;
+  return true;
 }
 
 #pragma code_seg(".text$00470330")

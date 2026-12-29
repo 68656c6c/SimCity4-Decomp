@@ -1,17 +1,9 @@
 #include <stddef.h>
+#include "cRZRect.h"
 #define SLOT_007EAEB0(n) virtual void vfn_##n();
 #define SLOT4_007EAEB0(n) SLOT_007EAEB0(n##0) SLOT_007EAEB0(n##4) SLOT_007EAEB0(n##8) SLOT_007EAEB0(n##c)
 typedef unsigned int uint32_t;
 
-struct cRZPoint
-{
-	cRZPoint() {}
-	int x, y;
-};
-struct cRZRect
-{
-	int left, top, right, bottom;
-};
 struct cGZPersistResourceKey
 {
 	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}

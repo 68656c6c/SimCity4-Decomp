@@ -5,6 +5,7 @@
 #define V16 V4 V4 V4 V4
 
 #include <vector>
+#include "cRZRect.h"
 
 extern char PTR_FUN_00a80810_00666900_00666900;
 void __cdecl RZSTLFree_00666900_00666900(void* p);
@@ -25,8 +26,6 @@ struct cRZString {
     }
     const char* c_str() const { return mStart; }
 };
-
-struct cRZRect { int x, y, w, h; };
 
 class cIGZWinGrid_00666900 {
 public:
@@ -172,8 +171,8 @@ bool cSCColorSequenceEntryView_00666900::DoMessage(cGZMessage& msg)
             cRZRect clip;
             drawer->GetDrawContext(&context, &clip);
             cRZRect rect = *cell->rect;
-            rect.x++;
-            rect.y++;
+            rect.left++;
+            rect.top++;
             DrawCheckeredFrame_00664C90_00666900(context, &rect, mEntries[cell->row].second);
             return false;
         }

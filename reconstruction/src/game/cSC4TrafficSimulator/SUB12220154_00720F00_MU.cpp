@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stddef.h>
 #include <new>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 
 struct cIGZFramework {
@@ -76,10 +77,6 @@ struct CellPosition_00720F00 {
 };
 
 // walks the cells of a rectangle
-struct cRZRect {
-	int left, top, right, bottom;
-	__forceinline bool Contains(int x, int z) const { return left <= x && top <= z && right >= x && bottom >= z; }
-};
 struct CellIterator_00720F00 {
 	unsigned char state;          // 2: outside the rectangle
 	int x, z;                     // +0x4
@@ -93,7 +90,7 @@ struct CellIterator_00720F00 {
 		x = newX;
 		z = newZ;
 		state = 0;
-		if (!bounds.Contains(x, z))
+		if (!bounds.ContainsInclusive(x, z))
 			state = 2;
 	}
 };

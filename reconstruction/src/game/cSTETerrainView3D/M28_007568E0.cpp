@@ -6,7 +6,6 @@ typedef int code(...); typedef double float10;
 int  FUN_00756690(int arg1, int arg2, undefined4 arg3);
 void __fastcall FUN_00756750(int arg1, int _edx, undefined4 arg2);
 int FUN_007567c0(...);
-undefined1 __fastcall IsWaterGlareEnabled_007568E0(int arg1);
 void  FUN_007568f0();
 int FUN_00756900(...);
 void  FUN_00756910();
@@ -200,9 +199,19 @@ void __fastcall LevelCell_00759750(int arg1, int _edx, uint arg2, uint arg3, und
 void __fastcall FUN_007598a0(int *arg1);
 void  FUN_007599b0(int arg1, int arg2);
 
-#pragma code_seg(".text$007568E0")
-undefined1 __fastcall IsWaterGlareEnabled_007568E0(int arg1)
+// Offsets are counted from the interface part at +12 of the object, where "this" points.
+class cSTETerrainView3D_007568E0
 {
-  return *(undefined1 *)(arg1 + 0x3d);
+public:
+  bool IsWaterGlareEnabled();
+
+  char unknown_0x00[0x3d];
+  bool waterGlareEnabled;
+};
+
+#pragma code_seg(".text$007568E0")
+bool cSTETerrainView3D_007568E0::IsWaterGlareEnabled()
+{
+  return waterGlareEnabled;
 }
 #pragma code_seg()

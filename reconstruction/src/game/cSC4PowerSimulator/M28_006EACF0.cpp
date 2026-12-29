@@ -6,10 +6,6 @@ typedef int code(...); typedef double float10;
 void __fastcall PositionToCell_006EAC40(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 *arg4, undefined4 *arg5);
 void __fastcall CellToPosition_006EAC90(int arg1, int _edx, int arg2, int arg3, float *arg4, float *arg5);
 void  FUN_006eacd0(undefined4 arg1, undefined4 arg2, undefined4 *arg3, undefined4 *arg4);
-int __fastcall GetAnnualConsumption_006EACF0(int arg1);
-undefined4 __fastcall GetAnnualConsumptionByPowerType_006EAD30(int arg1, int _edx, int arg2);
-void __fastcall GetMonthlyConsumptionMapPtr_006EAD40(int arg1, int _edx, int *arg2);
-void __fastcall GetSupplyValueMapPtr_006EAD60(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_006ead70(int arg1, int _edx, uint arg2, uint arg3, int *arg4);
 void __fastcall FUN_006eae20(int arg1, int _edx, uint *arg2);
 void __fastcall FUN_006eaed0(int arg1);
@@ -34,15 +30,12 @@ undefined4  GetPowerPlantFundingPercentage_006EB520(int *arg1);
 int SetPowerPlantFundingPercentage_006EB580(...);
 int FUN_006eb5f0(...);
 undefined4 __fastcall FUN_006eb6a0(int arg1, int _edx, int *arg2);
-int __fastcall GetMonthlyConsumption_006EBA10(int arg1, int _edx, int arg2, int arg3);
 int FUN_006eba30(...);
 void __fastcall FUN_006ec3f0(int arg1, int _edx, float *arg2);
 int FUN_006ec530(...);
 int FUN_006ec570(...);
 int GetPowerPlants_006ED120(...);
 int FUN_006ef7b0(...);
-undefined4 __fastcall GetPowerPlantCount_006EF9F0(int arg1);
-undefined4 __fastcall GetPowerPlantCount_006EFA00(int arg1, int _edx, int arg2);
 int FUN_00411870(...);
 int FUN_004665c0(...);
 int FUN_004b03e0(...);
@@ -102,33 +95,59 @@ undefined4  GetPowerPlantFundingPercentage_006EB520(int *arg1);
 undefined4 __fastcall FUN_006eb6a0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006ec3f0(int arg1, int _edx, float *arg2);
 
-#pragma code_seg(".text$006EACF0")
-int __fastcall GetAnnualConsumption_006EACF0(int arg1)
+struct ConsumptionColumn
 {
-  return *(int *)(arg1 + 0x294) + *(int *)(arg1 + 0x290) + *(int *)(arg1 + 0x28c) +
-         *(int *)(arg1 + 0x288) + *(int *)(arg1 + 0x284) + *(int *)(arg1 + 0x280) +
-         *(int *)(arg1 + 0x27c) + *(int *)(arg1 + 0x278) + *(int *)(arg1 + 0x274) +
-         *(int *)(arg1 + 0x270);
+  short *cells;
+  short *cellsEnd;
+  short *cellsLimit;
+};
+
+class cSC4PowerSimulator_006EACF0
+{
+public:
+  int GetAnnualConsumption();
+  int GetAnnualConsumptionByPowerType(int powerType);
+  void GetMonthlyConsumptionMapPtr(ConsumptionColumn ***map);
+  void GetSupplyValueMapPtr(void **map);
+  int GetMonthlyConsumption(int x, int z);
+  int GetPowerPlantCount();
+  int GetPowerPlantCount(int powerType);
+
+  char unknown_0x000[0x80];
+  void *supplyValueMap;
+  ConsumptionColumn *monthlyConsumption;
+  char unknown_0x088[0x1e8];
+  int annualConsumption[10];
+  char unknown_0x298[0x44];
+  int powerPlantCount;
+  int powerPlantCountByType[10];
+};
+
+#pragma code_seg(".text$006EACF0")
+int cSC4PowerSimulator_006EACF0::GetAnnualConsumption()
+{
+  return annualConsumption[9] + annualConsumption[8] + annualConsumption[7] +
+         annualConsumption[6] + annualConsumption[5] + annualConsumption[4] +
+         annualConsumption[3] + annualConsumption[2] + annualConsumption[1] +
+         annualConsumption[0];
 }
 
 #pragma code_seg(".text$006EAD30")
-undefined4 __fastcall GetAnnualConsumptionByPowerType_006EAD30(int arg1, int _edx, int arg2)
+int cSC4PowerSimulator_006EACF0::GetAnnualConsumptionByPowerType(int powerType)
 {
-  return *(undefined4 *)(arg1 + 0x270 + arg2 * 4);
+  return annualConsumption[powerType];
 }
 
 #pragma code_seg(".text$006EAD40")
-void __fastcall GetMonthlyConsumptionMapPtr_006EAD40(int arg1, int _edx, int *arg2)
+void cSC4PowerSimulator_006EACF0::GetMonthlyConsumptionMapPtr(ConsumptionColumn ***map)
 {
-  *arg2 = arg1 + 0x84;
-  return;
+  *map = &monthlyConsumption;
 }
 
 #pragma code_seg(".text$006EAD60")
-void __fastcall GetSupplyValueMapPtr_006EAD60(int arg1, int _edx, undefined4 *arg2)
+void cSC4PowerSimulator_006EACF0::GetSupplyValueMapPtr(void **map)
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x80);
-  return;
+  *map = supplyValueMap;
 }
 
 #pragma code_seg(".text$006EB140")
@@ -138,20 +157,20 @@ undefined4 __fastcall FUN_006eb140(int arg1)
 }
 
 #pragma code_seg(".text$006EBA10")
-int __fastcall GetMonthlyConsumption_006EBA10(int arg1, int _edx, int arg2, int arg3)
+int cSC4PowerSimulator_006EACF0::GetMonthlyConsumption(int x, int z)
 {
-  return (int)*(short *)(*(int *)(*(int *)(arg1 + 0x84) + arg2 * 0xc) + arg3 * 2);
+  return monthlyConsumption[x].cells[z];
 }
 
 #pragma code_seg(".text$006EF9F0")
-undefined4 __fastcall GetPowerPlantCount_006EF9F0(int arg1)
+int cSC4PowerSimulator_006EACF0::GetPowerPlantCount()
 {
-  return *(undefined4 *)(arg1 + 0x2dc);
+  return powerPlantCount;
 }
 
 #pragma code_seg(".text$006EFA00")
-undefined4 __fastcall GetPowerPlantCount_006EFA00(int arg1, int _edx, int arg2)
+int cSC4PowerSimulator_006EACF0::GetPowerPlantCount(int powerType)
 {
-  return *(undefined4 *)(arg1 + 0x2e0 + arg2 * 4);
+  return powerPlantCountByType[powerType];
 }
 #pragma code_seg()

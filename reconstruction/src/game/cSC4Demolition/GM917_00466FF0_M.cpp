@@ -247,7 +247,6 @@ void __fastcall FUN_00466b90(int arg1, int _edx, undefined4 *arg2);
 short  FUN_00466c50(undefined4 arg1);
 undefined4 *  FUN_00466e40(...);
 undefined4 __fastcall FUN_00466ef0(int arg1);
-char __fastcall DoMessage_00466FF0(int arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_004670c0(int arg1, int _edx, int *arg2, int *arg3, undefined4 arg4, uint arg5, undefined4 arg6, undefined4 arg7, undefined4 arg8);
 void  FUN_004673b0(int *arg1, int *arg2, char arg3, undefined4 arg4, undefined4 arg5);
 void __fastcall FUN_004677f0(int *arg1, int _edx, uint arg2, int arg3);
@@ -359,35 +358,45 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+// Offsets are counted from the interface part at +4 of the object, where "this" points.
+class cSC4Demolition_00466FF0
+{
+public:
+  char DoMessage(int *message);
+
+  char unknown_0x00[0x20];
+  int *unknown_0x20;
+};
+
 #pragma code_seg(".text$00466FF0")
 struct CM466 { void* vt; int d[4]; void FUN_00441a60(); };
 struct Rgn466 { int r[4]; CM466 cm; void FUN_00442640(int*, int); };
 struct D466 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10();
   virtual void s11(Rgn466*, int, int, int, int, int, int, int, int, int); };
 struct X466 { void ReadProperties_00466CD0(); };
-char __fastcall DoMessage_00466FF0(int arg1, int _edx, int *arg2)
+char cSC4Demolition_00466FF0::DoMessage(int *message)
 {
     int *pi1;
     int i3;
     int *pi4;
-    i3 = VC0(arg2,4);
+    i3 = VC0(message,4);
     if (i3 != -0x56212e87)
     {
         if (i3 == -0x3ac2ef56)
         {
-            ((X466*)(arg1 - 4))->ReadProperties_00466CD0();
+            reinterpret_cast<X466*>(reinterpret_cast<char *>(this) - 4)->ReadProperties_00466CD0();
             return 1;
         }
     }
     else
     {
-        pi4 = (int *)VC0(arg2,9);
+        pi4 = (int *)VC0(message,9);
         pi1 = (int *)*pi4;
         if (pi1 != (int *)0x0)
         {
             if ((char)VC0(pi1,6) != 0)
             {
-                VC1(*(int **)(arg1 + 0x20),13,pi1);
+                VC1(unknown_0x20,13,pi1);
                 if ((char)pi4[1] != 0)
                 {
                     int rect[4];

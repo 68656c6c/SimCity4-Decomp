@@ -33,7 +33,6 @@ void  FUN_00557290(int arg1);
 int DoCollideTick_005572D0(...);
 void __fastcall FUN_00557320(int *arg1, int _edx, int *arg2, undefined4 arg3, int arg4, undefined4 arg5);
 void __fastcall FUN_005573c0(undefined4 arg1, int _edx, undefined4 arg2);
-undefined1 __fastcall HandleEnterState_00557530(int *arg1, int _edx, int arg2);
 void __fastcall HandleExitState_00557620(char arg1, int _edx, bool arg2);
 void __fastcall FUN_005577f0(int *arg1, int _edx, uint arg2);
 int GetSpeedModifier_00557830(...);
@@ -149,20 +148,39 @@ struct W921 { W921D(0) W921D(1) W921D(2) W921D(3) W921D(4) W921D(5) W921D(6) W92
   W921D(30) W921D(31) W921D(32) W921D(33) W921D(34) W921D(35) W921D(36) W921D(37) W921D(38) W921D(39)
   W921D(40) W921D(41) W921D(42) W921D(43) W921D(44) W921D(45) W921D(46) W921D(47) W921D(48) W921D(49)
   W921D(50) W921D(51) virtual void d52(int, int, int, int, int, int, int); };
+struct tAutomataState_00557530
+{
+  char unknown_0x00[4];
+  int id;
+  char unknown_0x08[0x28];
+  int unknown_0x30;
+  float unknown_0x34;
+};
+
+class cSC4Train_00557530
+{
+public:
+  undefined1 HandleEnterState(tAutomataState_00557530 *state);
+
+  char unknown_0x000[0x2d0];
+  int **unknown_0x2d0;
+  int **unknown_0x2d4;
+};
+
 #pragma code_seg(".text$00557530")
-undefined1 __fastcall HandleEnterState_00557530(int *arg1, int _edx, int arg2)
+undefined1 cSC4Train_00557530::HandleEnterState(tAutomataState_00557530 *state)
 {
     int q;
     {
         int **p;
         {
-            undefined1 r = ((T921 *)arg1)->Enter(arg2);
-            if (arg2 != 0)
+            undefined1 r = reinterpret_cast<T921 *>(this)->Enter(reinterpret_cast<int>(state));
+            if (state != 0)
             {
-                if (*(int *)(arg2 + 4) == 0x10 || *(int *)(arg2 + 4) == 0x1e)
+                if (state->id == 0x10 || state->id == 0x1e)
                 {
-                    p = (int **)arg1[0xb4];
-                    if (p != (int **)arg1[0xb5])
+                    p = unknown_0x2d0;
+                    if (p != unknown_0x2d4)
                     {
                         do
                         {
@@ -172,7 +190,7 @@ undefined1 __fastcall HandleEnterState_00557530(int *arg1, int _edx, int arg2)
                                 int * c_641 = o;
                                 if (0 != c_641)
                                 {
-                                    long s = *(int *)(arg2 + 4);
+                                    long s = state->id;
                                     {
                                         int * c_578 = c_641;
                                         if (VC0(c_578, 59) != s)
@@ -186,18 +204,18 @@ undefined1 __fastcall HandleEnterState_00557530(int *arg1, int _edx, int arg2)
                             c_501 = p;
                             p++;
                         }
-                        while (p != (int **)arg1[0xb5]);
+                        while (p != unknown_0x2d4);
                     }
                 }
-                if (*(int *)(arg2 + 4) != 0x10)
+                if (state->id != 0x10)
                 {
                     undefined1 c_594;
                     c_594 = r;
                     undefined1 c_389 = c_594;
                     return c_389;
                 }
-                *(int *)(arg2 + 0x30) = 0;
-                int g = VC0(arg1, 67);
+                state->unknown_0x30 = 0;
+                int g = VC0(this, 67);
                 if (g != 0)
                 {
                     {
@@ -214,14 +232,14 @@ undefined1 __fastcall HandleEnterState_00557530(int *arg1, int _edx, int arg2)
                         }
                         if (q != 0)
                         {
-                            *(int *)(arg2 + 0x34) = *(int *)(q + 8);
+                            state->unknown_0x34 = *(float *)(q + 8);
                             {
                                 return r;
                             }
                         }
                     }
                     L1:
-                    *(int *)(arg2 + 0x34) = 0x3f800000;
+                    state->unknown_0x34 = 1.0f;
                 }
                 {
                     undefined1 c_594 = r;

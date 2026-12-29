@@ -15,6 +15,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 struct cGZMessage
 {
@@ -31,44 +32,6 @@ struct cRZColor32
 	operator uint32_t() const { return value; }
 	cRZColor32 &operator=(uint32_t v) { value = v; return *this; }
 	uint32_t value;
-};
-
-struct cRZPoint
-{
-	int32_t x, y;
-};
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	void MoveTo(const cRZPoint &point);   // 0x0082AE40
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b)
-	{
-		left = l;
-		top = t;
-		right = r;
-		bottom = b;
-	}
-
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	void Offset(int32_t dx, int32_t dy)
-	{
-		left += dx;
-		right += dx;
-		top += dy;
-		bottom += dy;
-	}
-	char Contains(int32_t x, int32_t y) const;   // 0x00664C60
-	char Unknown7C1870() const;   // 0x007C1870
-	void Inset(int32_t dx, int32_t dy) { left += dx; right -= dx; top += dy; bottom -= dy; }
-	void Unknown776F50(int32_t a, int32_t b);   // 0x00776F50
-	cRZRect *Unknown798090(cRZRect *out, const cRZRect *origin) const;   // 0x00798090
-	bool Intersect(const cRZRect *a, const cRZRect *b);   // 0x0048ED90
-	char ContainsInclusive(int32_t x, int32_t y) const;   // 0x0043FDE0
-
-	int32_t left, top, right, bottom;
 };
 
 class cIGZKeyboard;
@@ -1302,7 +1265,7 @@ inline void cGZWinGrid_009AF168::DrawCellBackground(cGridCellPaint_009AF168 *p)
 		rect.top += gridLineWidthB;
 	cRZRect clipped = rect;
 	if (p->clip)
-		clipped.Intersect(&clipped, p->clip);
+		clipped.Intersect(clipped, *p->clip);
 	if (p->selected)
 	{
 		if (p->format->colors[5] != kGridNoColor && !(gridFlags & 0x80000) && p->buffer->Lock(0x8001))
@@ -1535,7 +1498,7 @@ bool cGZWinGrid_009AF168::GZPaint()
 			{
 				GetCellFormat_009AF168(column, row, &format);
 				cRZRect clip;
-				clip.Intersect(&cell, &cellArea);
+				clip.Intersect(cell, cellArea);
 				cGridCellPaint_009AF168 paint;
 				paint.grid = this;
 				paint.column = column;
@@ -1565,7 +1528,7 @@ bool cGZWinGrid_009AF168::GZPaint()
 		for (row = firstRow; row < endRow; ++row)
 		{
 			cRZRect clip;
-			clip.Intersect(&cell, &cellArea);
+			clip.Intersect(cell, cellArea);
 			GetCellFormat_009AF168(column, row, &format);
 			cGridCellPaint_009AF168 paint;
 			if (cells.GetCellPtr(column, row, &item))

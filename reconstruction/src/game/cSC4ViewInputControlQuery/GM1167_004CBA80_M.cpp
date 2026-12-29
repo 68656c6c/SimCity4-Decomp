@@ -309,7 +309,6 @@ undefined1  SetOrGetNeighborConnectionDealDirection_004CB4E0(int *arg1, int *arg
 undefined1  FUN_004cb740(undefined4 arg1, undefined4 arg2, char arg3, int *arg4, undefined4 arg5);
 int  FUN_004cb8b0(int arg1);
 uint __fastcall DoWinProcMessage_004CB900(int arg1, int _edx, int *arg2, int *arg3);
-/* WARNING: Removing unreachable block (ram,0x004cbb1e) */ /* WARNING: Removing unreachable block (ram,0x004cbb74) */ char __fastcall Shutdown_004CBA80(int arg1);
 uint FUN_00408480(...);
 uint FUN_00411870(...);
 uint FUN_00413fe0(...);
@@ -407,91 +406,115 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 struct TC_004cacc0_0 { int FUN_004cacc0(int); };
 struct TC_0053c940_0 { void FUN_0053c940(); };
 struct TC_005fafd0_0 { char FUN_005fafd0(); };
+class cSC4ViewInputControlQuery_004CBA80
+{
+public:
+  char Shutdown();
+
+  char unknown_0x00[0x4];
+  bool initialized;
+  char unknown_0x05[0x17];
+  int *unknown_0x1c;
+  char unknown_0x20[0x8];
+  void *unknown_0x28;
+  int *unknown_0x2c;
+  char unknown_0x30[0x10];
+  uint unknown_0x40;
+  int *unknown_0x44;
+  int *unknown_0x48;
+  int *unknown_0x4c;
+  undefined4 unknown_0x50;
+  char unknown_0x54[0x24];
+  uchar unknown_0x78;
+  char unknown_0x79[0x23];
+  TC_0053c940_0 *unknown_0x9c;
+};
+
 #pragma code_seg(".text$004CBA80")
-char __fastcall Shutdown_004CBA80(int arg1)
+char cSC4ViewInputControlQuery_004CBA80::Shutdown()
 {
     int i1;
     char c2;
     int *pi3;
     undefined4 u4;
     int *pi5;
-    if (*(char *)(arg1 + 4) != '\0')
+    if (initialized)
     {
-        VC1(*(int **)(arg1 + 0x1c),41,0x2a456cb1);
-        pi5 = *(int **)(arg1 + 0x44);
+        VC1(unknown_0x1c,41,0x2a456cb1);
+        pi5 = unknown_0x44;
         if (pi5 != (int *)0x0)
         {
-            VC1(VC0(*(int **)(arg1 + 0x1c),3),16,VC0(pi5,3));
+            VC1(VC0(unknown_0x1c,3),16,VC0(pi5,3));
         }
-        pi5 = *(int **)(arg1 + 0x44);
+        pi5 = unknown_0x44;
         if (pi5 != (int *)0x0)
         {
-            *(undefined4 *)(arg1 + 0x44) = 0;
+            unknown_0x44 = 0;
             VC0(pi5,2);
         }
-        if (*(int **)(arg1 + 0x48) != (int *)0x0)
+        if (unknown_0x48 != (int *)0x0)
         {
             int *q = 0;
-            if ((char)VC2(*(int **)(arg1 + 0x48),0,0x5386d516,&q))
+            if ((char)VC2(unknown_0x48,0,0x5386d516,&q))
             {
                 VC1(q,7,0);
             }
-            pi5 = (int *)VC0(*(int **)(arg1 + 0x1c),3);
-            VC1(pi5,16,*(undefined4 *)(arg1 + 0x48));
+            pi5 = (int *)VC0(unknown_0x1c,3);
+            VC1(pi5,16,(uint)unknown_0x48);
             if (q)
             {
                 VC0(q,2);
             }
         }
-        pi5 = *(int **)(arg1 + 0x48);
+        pi5 = unknown_0x48;
         if (pi5 != (int *)0x0)
         {
-            *(undefined4 *)(arg1 + 0x48) = 0;
+            unknown_0x48 = 0;
             VC0(pi5,2);
         }
-        if (*(int **)(arg1 + 0x4c) != (int *)0x0)
+        if (unknown_0x4c != (int *)0x0)
         {
             int *q = 0;
-            if ((char)VC2(*(int **)(arg1 + 0x4c),0,0x5386d516,&q))
+            if ((char)VC2(unknown_0x4c,0,0x5386d516,&q))
             {
                 VC1(q,7,0);
             }
-            pi5 = (int *)VC0(*(int **)(arg1 + 0x1c),3);
-            VC1(pi5,16,*(undefined4 *)(arg1 + 0x4c));
+            pi5 = (int *)VC0(unknown_0x1c,3);
+            VC1(pi5,16,(uint)unknown_0x4c);
             if (q)
             {
                 VC0(q,2);
             }
         }
-        pi5 = *(int **)(arg1 + 0x4c);
+        pi5 = unknown_0x4c;
         if (pi5 != (int *)0x0)
         {
-            *(undefined4 *)(arg1 + 0x4c) = 0;
+            unknown_0x4c = 0;
             VC0(pi5,2);
         }
-        if (*(int *)(arg1 + 0x9c) != 0)
+        if (unknown_0x9c != 0)
         {
-            VC1(*(uint**)&DAT_00b43dd0,33,*(int *)(arg1 + 0x9c));
-            (*(TC_0053c940_0 **)(arg1 + 0x9c))->FUN_0053c940();
-            pi5 = *(int **)(arg1 + 0x9c);
+            VC1(*(uint**)&DAT_00b43dd0,33,(int)unknown_0x9c);
+            (unknown_0x9c)->FUN_0053c940();
+            pi5 = (int *)unknown_0x9c;
             if ((int *)0x0 != pi5)
             {
-                *(undefined4 *)(arg1 + 0x9c) = 0;
+                unknown_0x9c = 0;
                 VC0(pi5,2);
             }
         }
-        if (*(int **)(arg1 + 0x2c) != (int *)0x0)
+        if (unknown_0x2c != (int *)0x0)
         {
-            VC2(*(int **)(arg1 + 0x2c),17,*(undefined4 *)(arg1 + 0x40),0);
-            ((TC_004cacc0_0*)(arg1))->FUN_004cacc0(0);
-            *(undefined4 *)(arg1 + 0x40) = 0;
-            VC0(*(int **)(arg1 + 0x2c),2);
-            *(undefined4 *)(arg1 + 0x2c) = 0;
+            VC2(unknown_0x2c,17,unknown_0x40,0);
+            reinterpret_cast<TC_004cacc0_0*>(this)->FUN_004cacc0(0);
+            unknown_0x40 = 0;
+            VC0(unknown_0x2c,2);
+            unknown_0x2c = 0;
         }
         pi5 = *(int **)&DAT_00b43ccc;
         if (pi5 != (int *)0x0)
         {
-            i1 = arg1 + 0x28;
+            i1 = (int)&unknown_0x28;
             VC2(pi5,6,i1,0xa456d95);
             VC2(pi5,6,i1,0xa456d96);
             VC2(pi5,6,i1,0x26d31ec2);
@@ -499,13 +522,13 @@ char __fastcall Shutdown_004CBA80(int arg1)
             VC2(pi5,6,i1,0x66956814);
             VC2(pi5,6,i1,0x69247dc7);
         }
-        c2 = VC0((int *)(arg1 + 0x50),8);
+        c2 = VC0((int *)(&unknown_0x50),8);
         if (c2 != '\0')
         {
-            *(undefined1 *)(arg1 + 0x78) = 0;
-            VC0((int *)(arg1 + 0x50),7);
+            unknown_0x78 = 0;
+            VC0((int *)(&unknown_0x50),7);
         }
-        ((TC_005fafd0_0*)(arg1))->FUN_005fafd0();
+        reinterpret_cast<TC_005fafd0_0*>(this)->FUN_005fafd0();
     }
     return 1;
 }

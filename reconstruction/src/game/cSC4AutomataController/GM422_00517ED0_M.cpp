@@ -3,7 +3,6 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-int __fastcall IsFull_00517ED0(int arg1);
 int __fastcall Release_00517F10(int *arg1);
 void __fastcall SetOccupant_00517F40(int arg1, int _edx, int *arg2);
 int FUN_005180e0(...);
@@ -93,21 +92,38 @@ extern undefined PTR_PTR_00a8298c;
 extern undefined PTR_thunk_FUN_00514f60_00a95e48;
 extern undefined PTR_thunk_FUN_00514f60_00a95f00;
 
-#pragma code_seg(".text$00517ED0")
-int __fastcall IsFull_00517ED0(int arg1)
+struct ControllerTemplate
 {
-    uint u1;
-    if (*(int *)(arg1 + 0x10) == 0)
+    char unknown_0x00[0x54];
+    uint maxAutomataCount;
+};
+
+class cSC4AutomataController_00517ED0
+{
+public:
+  int IsFull();
+
+  char unknown_0x00[0x10];
+  ControllerTemplate *controllerTemplate;
+  char unknown_0x14[0x34];
+  uint automataCount;
+};
+
+#pragma code_seg(".text$00517ED0")
+int cSC4AutomataController_00517ED0::IsFull()
+{
+    uint maxAutomataCount;
+    if (controllerTemplate == 0)
     {
         return false;
     }
-    if (u1 = *(uint *)(*(int *)(arg1 + 0x10) + 0x54), u1 == 0)
+    if (maxAutomataCount = controllerTemplate->maxAutomataCount, maxAutomataCount == 0)
     {
         return false;
     }
     else
     {
-        return u1 <= *(uint *)(arg1 + 0x48);
+        return maxAutomataCount <= automataCount;
     }
 }
 #pragma code_seg()

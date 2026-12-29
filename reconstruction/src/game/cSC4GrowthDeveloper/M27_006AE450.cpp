@@ -5,7 +5,6 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 undefined4 __fastcall FUN_006ae390(int *arg1, int _edx, uint arg2, int *arg3);
 float10 __fastcall FUN_006ae410(int arg1);
-undefined1 __fastcall GetAverageFlammability_006AE450(int arg1);
 uint __fastcall FUN_006ae460(int arg1, int _edx, int arg2, uint arg3);
 int __fastcall FUN_006ae4a0(int *arg1);
 uint __fastcall FUN_006ae4d0(int arg1, int _edx, int *arg2);
@@ -205,10 +204,19 @@ int * __fastcall FUN_006b5840(int *arg1, int _edx, int *arg2);
 int __fastcall FUN_006b58c0(int *arg1, int _edx, uint *arg2);
 undefined4 __fastcall FUN_006b59a0(int arg1);
 
-#pragma code_seg(".text$006AE450")
-undefined1 __fastcall GetAverageFlammability_006AE450(int arg1)
+class cSC4FlammabilitySimulator_006AE450
 {
-  return *(undefined1 *)(arg1 + 0x60);
+public:
+  unsigned char GetAverageFlammability();
+
+  char unknown_0x00[0x60];
+  unsigned char averageFlammability;
+};
+
+#pragma code_seg(".text$006AE450")
+unsigned char cSC4FlammabilitySimulator_006AE450::GetAverageFlammability()
+{
+  return averageFlammability;
 }
 
 #pragma code_seg(".text$006AFBD0")

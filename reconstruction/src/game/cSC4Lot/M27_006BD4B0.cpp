@@ -20,8 +20,6 @@ void  FUN_006bd9f0(int arg1);
 void  FUN_006bda30(int *arg1, int *arg2, code *arg3, undefined4 arg4);
 int FUN_006bdd10(...);
 undefined4 __fastcall FUN_006bdd80(int arg1);
-undefined1 __fastcall GetAverageLandValue_006BDD90(int arg1);
-float10 __fastcall GetModeAltitude_006BDDA0(int arg1);
 int FUN_006bddf0(...);
 int FUN_006bded0(...);
 int FUN_006bdef0(...);
@@ -32,9 +30,6 @@ undefined4  FUN_006bf180();
 int QueryInterface_006BF190(...);
 void __fastcall FUN_006bf200(int *arg1);
 void __fastcall FUN_006bf220(int arg1, int _edx, byte arg2);
-void __fastcall GetLocation_006BF2E0(int arg1, int _edx, uint *arg2, uint *arg3);
-void __fastcall GetSize_006BF300(int arg1, int _edx, undefined1 *arg2, undefined1 *arg3);
-void __fastcall GetBoundingRect_006BF320(int arg1, int _edx, uint *arg2);
 float10 __fastcall GetTravelJobs_006BF350(int arg1, int _edx, int arg2);
 undefined4  FUN_006bf380();
 int FUN_006bf390(...);
@@ -79,9 +74,7 @@ int  FUN_006c10a0(int arg1, int arg2, int arg3);
 void __fastcall UpdateRoadAccess_006C1DA0(int arg1);
 int FUN_006c1e10(...);
 int FUN_006c1e50(...);
-undefined1 __fastcall IsInitialized_006C2020(int arg1);
 undefined1 __fastcall FUN_006c2030(int arg1);
-float10 __fastcall GetAltitude_006C2060(int arg1);
 float10 __fastcall FUN_006c2070(int arg1);
 int FUN_0040d5e0(...);
 int FUN_00423320(...);
@@ -216,16 +209,28 @@ undefined4 __fastcall FUN_006bdd80(int arg1)
   return *(undefined4 *)(arg1 + 0x24);
 }
 
-#pragma code_seg(".text$006BDD90")
-undefined1 __fastcall GetAverageLandValue_006BDD90(int arg1)
+class cSC4LandValueSimulator_006BDD90
 {
-  return *(undefined1 *)(arg1 + 0x74);
+public:
+  unsigned char GetAverageLandValue();
+  float GetModeAltitude();
+
+  char unknown_0x00[0x74];
+  unsigned char averageLandValue;
+  char unknown_0x75[0x2b];
+  float modeAltitude;
+};
+
+#pragma code_seg(".text$006BDD90")
+unsigned char cSC4LandValueSimulator_006BDD90::GetAverageLandValue()
+{
+  return averageLandValue;
 }
 
 #pragma code_seg(".text$006BDDA0")
-float10 __fastcall GetModeAltitude_006BDDA0(int arg1)
+float cSC4LandValueSimulator_006BDD90::GetModeAltitude()
 {
-  return (float10)*(float *)(arg1 + 0xa0);
+  return modeAltitude;
 }
 
 #pragma code_seg(".text$006BF180")
@@ -234,30 +239,48 @@ undefined4  FUN_006bf180()
   return 0xc9bd5d4a;
 }
 
-#pragma code_seg(".text$006BF2E0")
-void __fastcall GetLocation_006BF2E0(int arg1, int _edx, uint *arg2, uint *arg3)
+class cSC4Lot_006BF2E0
 {
-  *arg2 = (uint)*(byte *)(arg1 + 0x7a);
-  *arg3 = (uint)*(byte *)(arg1 + 0x7b);
-  return;
+public:
+  void GetLocation(uint *x, uint *z);
+  void GetSize(unsigned char *width, unsigned char *depth);
+  void GetBoundingRect(uint *rect);
+  bool IsInitialized();
+  float GetAltitude();
+
+  char unknown_0x00[0x20];
+  unsigned char boundingRect[4];
+  float altitude;
+  char unknown_0x28[0x50];
+  bool initialized;
+  char unknown_0x79[0x1];
+  unsigned char locationX;
+  unsigned char locationZ;
+  unsigned char sizeX;
+  unsigned char sizeZ;
+};
+
+#pragma code_seg(".text$006BF2E0")
+void cSC4Lot_006BF2E0::GetLocation(uint *x, uint *z)
+{
+  *x = locationX;
+  *z = locationZ;
 }
 
 #pragma code_seg(".text$006BF300")
-void __fastcall GetSize_006BF300(int arg1, int _edx, undefined1 *arg2, undefined1 *arg3)
+void cSC4Lot_006BF2E0::GetSize(unsigned char *width, unsigned char *depth)
 {
-  *arg2 = *(undefined1 *)(arg1 + 0x7c);
-  *arg3 = *(undefined1 *)(arg1 + 0x7d);
-  return;
+  *width = sizeX;
+  *depth = sizeZ;
 }
 
 #pragma code_seg(".text$006BF320")
-void __fastcall GetBoundingRect_006BF320(int arg1, int _edx, uint *arg2)
+void cSC4Lot_006BF2E0::GetBoundingRect(uint *rect)
 {
-  *arg2 = (uint)*(byte *)(arg1 + 0x20);
-  arg2[1] = (uint)*(byte *)(arg1 + 0x21);
-  arg2[2] = (uint)*(byte *)(arg1 + 0x22);
-  arg2[3] = (uint)*(byte *)(arg1 + 0x23);
-  return;
+  rect[0] = boundingRect[0];
+  rect[1] = boundingRect[1];
+  rect[2] = boundingRect[2];
+  rect[3] = boundingRect[3];
 }
 
 #pragma code_seg(".text$006BF380")
@@ -267,15 +290,15 @@ undefined4  FUN_006bf380()
 }
 
 #pragma code_seg(".text$006C2020")
-undefined1 __fastcall IsInitialized_006C2020(int arg1)
+bool cSC4Lot_006BF2E0::IsInitialized()
 {
-  return *(undefined1 *)(arg1 + 0x78);
+  return initialized;
 }
 
 #pragma code_seg(".text$006C2060")
-float10 __fastcall GetAltitude_006C2060(int arg1)
+float cSC4Lot_006BF2E0::GetAltitude()
 {
-  return (float10)*(float *)(arg1 + 0x24);
+  return altitude;
 }
 
 #pragma code_seg(".text$006C2070")

@@ -13,7 +13,6 @@ int FUN_006f2a60(...);
 int FUN_006f2a90(...);
 int FUN_006f2b60(...);
 void __fastcall ToggleSignsAndLabels_006F2BF0(int *arg1);
-undefined1 __fastcall AreSignsAndLabelsVisible_006F2C10(int arg1);
 void  FUN_006f2c20();
 void  FUN_006f2c30();
 void  FUN_006f2c40();
@@ -47,7 +46,6 @@ undefined4  FUN_006f6e50();
 undefined4 __fastcall QueryInterface_006F6E60(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_006f6ee0(int arg1);
 uint  FUN_006f6f30(int *arg1);
-undefined4 __fastcall GetPopulation_006F6F70(int arg1);
 undefined4 __fastcall FUN_006f6f90(int arg1, int _edx, int arg2);
 void __fastcall FUN_006f72c0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
 void __fastcall FUN_006f7300(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
@@ -136,10 +134,19 @@ void __fastcall FUN_006f7300(int arg1, int _edx, undefined4 *arg2, undefined4 *a
 void __fastcall FUN_006f7340(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined4 *arg4);
 void __fastcall GetCellEQ_006F79C0(int arg1, int _edx, uint arg2, uint arg3);
 
-#pragma code_seg(".text$006F2C10")
-undefined1 __fastcall AreSignsAndLabelsVisible_006F2C10(int arg1)
+class cSC4PropDeveloper_006F2C10
 {
-  return *(undefined1 *)(arg1 + 0xa68);
+public:
+  bool AreSignsAndLabelsVisible();
+
+  char unknown_0x000[0xa68];
+  bool signsAndLabelsVisible;
+};
+
+#pragma code_seg(".text$006F2C10")
+bool cSC4PropDeveloper_006F2C10::AreSignsAndLabelsVisible()
+{
+  return signsAndLabelsVisible;
 }
 
 #pragma code_seg(".text$006F6E50")
@@ -168,9 +175,18 @@ void __fastcall FUN_006f6ee0(int arg1)
   return;
 }
 
-#pragma code_seg(".text$006F6F70")
-undefined4 __fastcall GetPopulation_006F6F70(int arg1)
+class cSC4ResidentialSimulator_006F6F70
 {
-  return *(undefined4 *)(arg1 + 0xa4);
+public:
+  uint GetPopulation();
+
+  char unknown_0x00[0xa4];
+  uint population;
+};
+
+#pragma code_seg(".text$006F6F70")
+uint cSC4ResidentialSimulator_006F6F70::GetPopulation()
+{
+  return population;
 }
 #pragma code_seg()

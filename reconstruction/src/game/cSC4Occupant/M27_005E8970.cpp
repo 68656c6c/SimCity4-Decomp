@@ -46,15 +46,11 @@ int FUN_005e86b0(...);
 int FUN_005e86d0(...);
 undefined4  FUN_005e8970();
 undefined4 __fastcall FUN_005e8980(int *arg1);
-void __fastcall AddRef_005E89B0(int arg1);
 int QueryInterface_005E89C0(...);
 void  FUN_005e8a20(undefined4 *arg1);
 void  FUN_005e8a40(undefined4 *arg1, undefined4 *arg2);
-bool __fastcall CanRemove_005E8AE0(int arg1, int _edx, byte arg2);
-bool __fastcall IsFlagSet_005E8BC0(int arg1, int _edx, uint arg2);
 undefined1 __fastcall FUN_005e8be0(int arg1);
 undefined4 __fastcall GetOccupantManagerBBox_005E8BF0(int arg1, int _edx, char *arg2);
-void __fastcall SetOccupantManagerBBox_005E8C20(int arg1, int _edx, undefined1 *arg2);
 int FUN_005e8c40(...);
 undefined4 __fastcall FUN_005e8c90(int *arg1);
 bool __fastcall FUN_005e8cd0(int arg1, int _edx, int *arg2);
@@ -72,7 +68,6 @@ undefined4  FUN_005e95b0();
 int FUN_005e95c0(...);
 int FUN_005e95d0(...);
 undefined4  FUN_005e9730();
-bool __fastcall IsOccupantTypeIncluded_005E9740(int arg1, int _edx, int arg2);
 undefined4  FUN_005e9760();
 undefined4  FUN_005e9770();
 undefined4  FUN_005e9780();
@@ -204,39 +199,55 @@ undefined4  FUN_005e8970()
   return 0xa9bc9ab6;
 }
 
-#pragma code_seg(".text$005E89B0")
-void __fastcall AddRef_005E89B0(int arg1)
+class cSC4Occupant_005E89B0
 {
-  FUN_00933015(arg1 + 0xc,1);
-  return;
+public:
+  void AddRef();
+  bool CanRemove(unsigned char reasons);
+  bool IsFlagSet(uint mask);
+  void SetOccupantManagerBBox(const unsigned char *box);
+
+  char unknown_0x00[0xc];
+  int refCount;
+  char unknown_0x10[0x18];
+  unsigned char occupantManagerBBox[4];
+  bool unknown_0x2c;
+  bool unknown_0x2d;
+  char unknown_0x2e[0x1];
+  unsigned char flags;
+};
+
+#pragma code_seg(".text$005E89B0")
+void cSC4Occupant_005E89B0::AddRef()
+{
+  FUN_00933015(&refCount,1);
 }
 
 #pragma code_seg(".text$005E8AE0")
-bool __fastcall CanRemove_005E8AE0(int arg1, int _edx, byte arg2)
+bool cSC4Occupant_005E89B0::CanRemove(unsigned char reasons)
 {
-  if ((arg2 & 1) != 0) {
-    return *(char *)(arg1 + 0x2d) == '\0';
+  if ((reasons & 1) != 0) {
+    return !unknown_0x2d;
   }
-  if ((arg2 & 2) != 0) {
-    return *(char *)(arg1 + 0x2c) == '\0';
+  if ((reasons & 2) != 0) {
+    return !unknown_0x2c;
   }
   return true;
 }
 
 #pragma code_seg(".text$005E8BC0")
-bool __fastcall IsFlagSet_005E8BC0(int arg1, int _edx, uint arg2)
+bool cSC4Occupant_005E89B0::IsFlagSet(uint mask)
 {
-  return (*(byte *)(arg1 + 0x2f) & arg2) == arg2;
+  return (flags & mask) == mask;
 }
 
 #pragma code_seg(".text$005E8C20")
-void __fastcall SetOccupantManagerBBox_005E8C20(int arg1, int _edx, undefined1 *arg2)
+void cSC4Occupant_005E89B0::SetOccupantManagerBBox(const unsigned char *box)
 {
-  *(undefined1 *)(arg1 + 0x28) = *arg2;
-  *(undefined1 *)(arg1 + 0x29) = arg2[1];
-  *(undefined1 *)(arg1 + 0x2a) = arg2[2];
-  *(undefined1 *)(arg1 + 0x2b) = arg2[3];
-  return;
+  occupantManagerBBox[0] = box[0];
+  occupantManagerBBox[1] = box[1];
+  occupantManagerBBox[2] = box[2];
+  occupantManagerBBox[3] = box[3];
 }
 
 #pragma code_seg(".text$005E95B0")
@@ -251,10 +262,19 @@ undefined4  FUN_005e9730()
   return 0xe9c75ed1;
 }
 
-#pragma code_seg(".text$005E9740")
-bool __fastcall IsOccupantTypeIncluded_005E9740(int arg1, int _edx, int arg2)
+class cSC4OccupantTypeFilter_005E9740
 {
-  return arg2 == *(int *)(arg1 + 0xc);
+public:
+  bool IsOccupantTypeIncluded(int type);
+
+  char unknown_0x00[0xc];
+  int occupantType;
+};
+
+#pragma code_seg(".text$005E9740")
+bool cSC4OccupantTypeFilter_005E9740::IsOccupantTypeIncluded(int type)
+{
+  return type == occupantType;
 }
 
 #pragma code_seg(".text$005E9760")

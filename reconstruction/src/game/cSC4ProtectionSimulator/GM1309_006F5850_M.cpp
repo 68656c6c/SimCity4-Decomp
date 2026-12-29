@@ -30,7 +30,6 @@ void __fastcall FUN_006f4e10(int arg1);
 void  FUN_006f56a0(int arg1, float arg2);
 void  FUN_006f56e0();
 undefined4 __fastcall FUN_006f56f0(int arg1);
-bool __fastcall Write_006F5850(int arg1, int _edx, int *arg2);
 int FUN_006f5a40(...);
 int CanDispatch_006F5A80(...);
 int __fastcall GetMaxPossibleDispatchCount_006F5B00(int *arg1);
@@ -123,27 +122,52 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 int *F5d9fd0_006F5850(int *s, unsigned char c);
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4ProtectionSimulator_006F5850
+{
+public:
+  bool Write(int *stream);
+
+  char unknown_0x00[0x2c];
+  undefined4 unknown_0x2c;
+  char unknown_0x30[0x3c];
+  uint unknown_0x6c;
+  uint unknown_0x70;
+  uint unknown_0x74;
+  undefined4 unknown_0x78;
+  uint unknown_0x7c;
+  uint unknown_0x80;
+  uint unknown_0x84;
+  uint unknown_0x88;
+  uint unknown_0x8c;
+  char unknown_0x90[0x4];
+  unsigned char unknown_0x94;
+  char unknown_0x95[0x3];
+  uint unknown_0x98;
+  uint unknown_0x9c;
+};
+
 #pragma code_seg(".text$006F5850")
-bool __fastcall Write_006F5850(int arg1, int _edx, int *arg2)
+bool cSC4ProtectionSimulator_006F5850::Write(int *stream)
 {
 
   char c1;
   
-  VC1(arg2,7,3);
-  FUN_005d99a0(arg2,*(undefined4 *)(arg1 + 0x6c));
-  FUN_005dab70(arg2,arg1 + 0x2c);
-  FUN_005d99a0(arg2,*(undefined4 *)(arg1 + 0x70));
-  FUN_005d99a0(arg2,*(undefined4 *)(arg1 + 0x74));
-  FUN_005daff0(arg2,arg1 + 0x78);
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x7c));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x80));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x84));
-  VC1(arg2,12,*(undefined4 *)(arg1 + 0x88));
-  VC1(arg2,12,*(undefined4 *)(arg1 + 0x8c));
-  F5d9fd0_006F5850(arg2,*(unsigned char *)(arg1 + 0x94));
-  VC1(arg2,9,*(undefined4 *)(arg1 + 0x98));
-  VC1(arg2,9,*(undefined4 *)(arg1 + 0x9c));
-  c1 = VC0(arg2,18);
+  VC1(stream,7,3);
+  FUN_005d99a0(stream,unknown_0x6c);
+  FUN_005dab70(stream,&unknown_0x2c);
+  FUN_005d99a0(stream,unknown_0x70);
+  FUN_005d99a0(stream,unknown_0x74);
+  FUN_005daff0(stream,&unknown_0x78);
+  VC1(stream,8,unknown_0x7c);
+  VC1(stream,8,unknown_0x80);
+  VC1(stream,8,unknown_0x84);
+  VC1(stream,12,unknown_0x88);
+  VC1(stream,12,unknown_0x8c);
+  F5d9fd0_006F5850(stream,unknown_0x94);
+  VC1(stream,9,unknown_0x98);
+  VC1(stream,9,unknown_0x9c);
+  c1 = VC0(stream,18);
   return c1 == '\0';
 }
 #pragma code_seg()

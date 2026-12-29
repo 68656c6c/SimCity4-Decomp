@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 class cIGZWin;
 
@@ -173,14 +174,6 @@ protected:
 };
 typedef cRZSysServPtrGame<cIGZFontSystem_0099412D, 0x22C2EB1F, 0xC2C2EB0F> tFontSystemPtr_0099412D;
 typedef cRZSysServPtrGame<cIGZMessageServer2_0099412D, 0xC1085722, 0x64063387> tMessageServerPtr_0099412D;
-
-struct cRZPoint
-{
-	cRZPoint() {}
-	cRZPoint(int32_t x, int32_t y) : x(x), y(y) {}
-	int32_t x;
-	int32_t y;
-};
 
 // (the word between the interface and the window base, use not seen here)
 class cGZWinIMECompositionBase_0099412D : public cIGZWinIMEComposition_0099412D

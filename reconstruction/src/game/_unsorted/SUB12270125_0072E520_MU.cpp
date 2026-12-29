@@ -1,5 +1,6 @@
 #include <list>
 #include <vector>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 void *AllocateObject_0072E520(uint32_t size); // 0x6BF430
 
@@ -169,12 +170,6 @@ public:
 extern cISC4TrafficSimulator_0072E520 *DAT_00b43da8_0072E520;
 extern cISC4BuildingDevelopmentSimulator_0072E520 *DAT_00b43d68_0072E520;
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-};
 // walks the cells of a rectangle; same layout as the iterators of the integrated 0x700510 and 0x72E2B0
 struct cCellIterator_0072E520
 {
@@ -192,7 +187,7 @@ struct cCellIterator_0072E520
 		x = startX;
 		z = startZ;
 		state = 0;
-		if (!bounds.Contains(x, z))
+		if (!bounds.ContainsInclusive(x, z))
 			state = 2;
 	}
 	bool GetNext()

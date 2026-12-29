@@ -3,11 +3,8 @@ struct cS3DVector3_007354E0
 	float x, y, z;
 };
 struct cS3DBox_007354E0 { cS3DVector3_007354E0 low, high; };
-struct cRZRect
-{
-	int left, top, right, bottom;
-	bool Intersect(const cRZRect &a, const cRZRect &b);
-};
+#include "cRZRect.h"
+
 // 0x0048ED90, body of the integrated source (GM168_0048ED90_M.cpp); visible, so that cl knows that the rect does not escape
 #pragma code_seg()
 

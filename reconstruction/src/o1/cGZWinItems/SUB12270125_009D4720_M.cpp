@@ -1,31 +1,7 @@
 // flags: o1
 // cGZWinItems::DrawFrame (slot 151): a filled box with rounded corners (two one-pixel rows on each side, each shorter).
 #include "gzcom.h"
-
-struct cRZPoint
-{
-	int32_t x, y;
-};
-
-struct cRZRect
-{
-	cRZRect() {}
-	// codegen-only: the body is visible because the registers in DrawFrame follow what it leaves alone (tested: with a plain
-	// declaration rel 0.346). Same statements as the integrated 00798090, so it stays a call to that address.
-	cRZRect Offset(const cRZPoint &origin) const
-	{
-		cRZRect result(*this);
-		int32_t dy = origin.y;
-		int32_t dx = origin.x;
-		result.left += dx;
-		result.top += dy;
-		result.right += dx;
-		result.bottom += dy;
-		return result;
-	}
-
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 class cIGZWinDraw : public cIGZUnknown
 {
@@ -69,7 +45,7 @@ void cGZWinItems::DrawFrame(uint32_t color, int32_t x, int32_t y, int32_t w, int
 	frame.right = frame.left + w - 4;
 	frame.bottom = frame.top + h - 4;
 	member6C->SetColor(color);
-	member6C->FillRect(&frame.Offset(reinterpret_cast<const cRZPoint &>(rect24)));
+	member6C->FillRect(&frame.OffsetBy(rect24.TopLeft()));
 	for (int32_t i = 1; i <= 2; i++)
 	{
 		int32_t a;
@@ -87,18 +63,18 @@ void cGZWinItems::DrawFrame(uint32_t color, int32_t x, int32_t y, int32_t w, int
 		rc.right = frame.right - a;
 		rc.top = frame.top - i;
 		rc.bottom = rc.top + 1;
-		member6C->FillRect(&rc.Offset(reinterpret_cast<const cRZPoint &>(rect24)));
+		member6C->FillRect(&rc.OffsetBy(rect24.TopLeft()));
 		rc.top = frame.bottom + i - 1;
 		rc.bottom = rc.top + 1;
-		member6C->FillRect(&rc.Offset(reinterpret_cast<const cRZPoint &>(rect24)));
+		member6C->FillRect(&rc.OffsetBy(rect24.TopLeft()));
 		rc.top = frame.top + a;
 		rc.bottom = frame.bottom - a;
 		rc.left = frame.left - i;
 		rc.right = rc.left + 1;
-		member6C->FillRect(&rc.Offset(reinterpret_cast<const cRZPoint &>(rect24)));
+		member6C->FillRect(&rc.OffsetBy(rect24.TopLeft()));
 		rc.left = frame.right + i - 1;
 		rc.right = rc.left + 1;
-		member6C->FillRect(&rc.Offset(reinterpret_cast<const cRZPoint &>(rect24)));
+		member6C->FillRect(&rc.OffsetBy(rect24.TopLeft()));
 	}
 }
 #pragma code_seg()

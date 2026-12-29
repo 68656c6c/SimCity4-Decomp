@@ -8,7 +8,8 @@ template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-struct cRZRect { int l, t, r, b; };
+#include "cRZRect.h"
+
 struct E18 { char b[0x18]; };
 struct O74 : Fill<74> { virtual void s74(int, int, int, int) = 0; };
 struct O40 : Fill<40> { virtual void s40(int) = 0; virtual bool s41() = 0; };
@@ -36,7 +37,7 @@ struct Fac { bool fn993270(IQI *host, void **out); };
 void Obj::fn992F10(const cRZRect *r)
 {
 	FLD(uint8_t, 0xd5) = 1;
-	((O74 *)FLD(void *, 0xc4))->s74(r->l, FLD(int, 0x10) - r->b, r->r - r->l, r->b - r->t);
+	((O74 *)FLD(void *, 0xc4))->s74(r->left, FLD(int, 0x10) - r->bottom, r->right - r->left, r->bottom - r->top);
 }
 
 #pragma code_seg(".text$00992F50")

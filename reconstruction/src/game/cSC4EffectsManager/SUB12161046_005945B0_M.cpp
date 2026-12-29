@@ -317,7 +317,6 @@ void __fastcall FUN_00593be0(int param_1, int _edx, int param_2);
 void __fastcall FUN_00593d00(int param_1);
 /* WARNING: Removing unreachable block (ram,0x005940c5) */ /* WARNING: Removing unreachable block (ram,0x00594052) */ /* WARNING: Removing unreachable block (ram,0x0059410e) */ void __fastcall FUN_00593e10(int *param_1);
 undefined1 __fastcall FUN_00594120(int param_1, int _edx, int *param_2);
-void __fastcall LoadAllEffects_005945B0(int param_1);
 undefined4 __fastcall FUN_00594a30(int param_1);
 /* WARNING: Removing unreachable block (ram,0x005952ed) */ /* WARNING: Removing unreachable block (ram,0x005952bc) */ /* WARNING: Removing unreachable block (ram,0x005952c0) */ /* WARNING: Removing unreachable block (ram,0x00595728) */ /* WARNING: Removing unreachable block (ram,0x00595730) */ undefined4 __fastcall FUN_00595060(int param_1);
 void  FUN_005958f0(...);
@@ -691,11 +690,23 @@ struct VBa446 { virtual void a446(); };
 struct VBb446 { virtual void b446(); };
 struct D446 : virtual VBa446, virtual VBb446 { virtual void f446(); };
 #define ATTACH446 \
-  VC1(*(int**)(self + 0xc7c),0,self); \
-  { D446* d446 = *(D446**)(self + 0xc7c); vb = (int)(VBb446*)d446; } \
-  VC1(*(int**)(self + 0xc78),5,vb);
+  VC1(unknown_0xc7c,0,this); \
+  { D446* d446 = (D446*)unknown_0xc7c; vb = (int)(VBb446*)d446; } \
+  VC1(unknown_0xc78,5,vb);
+class cSC4EffectsManager_005945B0
+{
+public:
+  void LoadAllEffects();
+
+  char unknown_0x000[0x94];
+  undefined4 unknown_0x094;
+  char unknown_0x098[0xbe0];
+  int *unknown_0xc78;
+  int *unknown_0xc7c;
+};
+
 #pragma code_seg(".text$005945B0")
-void __fastcall LoadAllEffects_005945B0(int self)
+void cSC4EffectsManager_005945B0::LoadAllEffects()
 {
     S446 A;
     S446 C;
@@ -737,7 +748,7 @@ void __fastcall LoadAllEffects_005945B0(int self)
   SINIT446(C)
   FUN_00602250(&C);
     ((A446*)&C.begin)->FUN_0040ebc0(&DAT_00a9f324,&DAT_00a9f32b,&tmp);
-    lock = (int*)(self + 0x94);
+    lock = (int*)(&unknown_0x094);
     VC0(lock,3);
     iface = *(int**)&DAT_00b43ca8;
     p14 = 0;
@@ -755,13 +766,13 @@ void __fastcall LoadAllEffects_005945B0(int self)
         if ((char)FUN_00919e96(&C) != 0)
         {
             ATTACH446
-      t = *(int**)(self + 0xc78);
+      t = unknown_0xc78;
             VC2(t,6,CSTR446(C),3);
-            ((void (__fastcall*)(int))FUN_0058e4e0)(self);
+            ((void (__fastcall*)(void *))FUN_0058e4e0)(this);
         }
         else
         {
-            ((void (__fastcall*)(int))FUN_00593e10)(self);
+            ((void (__fastcall*)(void *))FUN_00593e10)(this);
         }
     }
     p18 = 0;
@@ -800,18 +811,18 @@ void __fastcall LoadAllEffects_005945B0(int self)
     SINIT446(D)
     FUN_00602230(&D);
         ((A446*)&D.begin)->FUN_0040ebc0((void*)"Effects\\config.fx",(void*)DAT_00a9f339,&tmp);
-        t = *(int**)(self + 0xc78);
+        t = unknown_0xc78;
         VC2(t,6,CSTR446(D),3);
-        t = *(int**)(self + 0xc78);
+        t = unknown_0xc78;
         VC2(t,6,CSTR446(C),2);
-        ((void (__fastcall*)(int))FUN_0058e4e0)(self);
+        ((void (__fastcall*)(void *))FUN_0058e4e0)(this);
         {
         S446 E;
         SINIT446(E)
     FUN_005f9a20(2,&E);
         SDTOR446(E)
         }
-    VC0(*(int**)(self + 0xc7c),2);
+    VC0(unknown_0xc7c,2);
         SDTOR446(D)
     }
     VC0(lock,4);

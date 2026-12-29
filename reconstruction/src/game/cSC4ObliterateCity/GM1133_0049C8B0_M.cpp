@@ -307,7 +307,6 @@ void __fastcall FUN_0049bdd0(int *arg1);
 void __fastcall FUN_0049c3a0(int arg1);
 void __fastcall FUN_0049c480(int arg1);
 void __fastcall FUN_0049c610(int arg1);
-bool __fastcall Shutdown_0049C8B0(int arg1);
 uint FUN_00407fa0(...);
 uint FUN_004081d0(...);
 uint FUN_00408420(...);
@@ -495,56 +494,75 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cSC4ObliterateCity_0049C8B0
+{
+public:
+  bool Shutdown();
+
+  char unknown_0x00[0x4];
+  bool initialized;
+  char unknown_0x05[0x23];
+  void *unknown_0x28;
+  int *unknown_0x2c;
+  int *unknown_0x30;
+  int *unknown_0x34;
+  int *unknown_0x38;
+  char unknown_0x3c[0x5c];
+  int *unknown_0x98;
+  char unknown_0x9c[0x8];
+  uchar unknown_0xa4;
+};
+
 #pragma code_seg(".text$0049C8B0")
 struct VIC49 { void rc(); char sd(); };
 struct CV49 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(unsigned char); };
-bool __fastcall Shutdown_0049C8B0(int arg1)
+bool cSC4ObliterateCity_0049C8B0::Shutdown()
 {
   int *pi1;
-  if (*(char *)(arg1 + 4) != '\0') {
+  if (initialized) {
     if (*(int **)&DAT_00b43ccc != (int *)0x0) {
-      VC2(*(uint**)&DAT_00b43ccc,6,arg1 + 0x28,0xea623590);
+      VC2(*(uint**)&DAT_00b43ccc,6,&unknown_0x28,0xea623590);
     }
     pi1 = (int *)FUN_00602600();
     if (pi1 != (int *)0x0) {
-      VC2(pi1,6,arg1 + 0x28,0xc0);
+      VC2(pi1,6,&unknown_0x28,0xc0);
     }
-    if (*(int **)(arg1 + 0x98) != (int *)0x0) {
-      VC1(*(int **)(arg1 + 0x98),4,1);
-      VC0(*(int **)(arg1 + 0x98),2);
-      *(undefined4 *)(arg1 + 0x98) = 0;
+    if (unknown_0x98 != (int *)0x0) {
+      VC1(unknown_0x98,4,1);
+      VC0(unknown_0x98,2);
+      unknown_0x98 = 0;
     }
-    if (*(int **)(arg1 + 0x34) != (int *)0x0) {
-      VC0(*(int **)(arg1 + 0x34),2);
-      *(undefined4 *)(arg1 + 0x34) = 0;
+    if (unknown_0x34 != (int *)0x0) {
+      VC0(unknown_0x34,2);
+      unknown_0x34 = 0;
     }
-    if (*(int **)(arg1 + 0x30) != (int *)0x0) {
-      VC0(*(int **)(arg1 + 0x30),2);
-      *(undefined4 *)(arg1 + 0x30) = 0;
+    if (unknown_0x30 != (int *)0x0) {
+      VC0(unknown_0x30,2);
+      unknown_0x30 = 0;
     }
-    if (*(int **)(arg1 + 0x38) != (int *)0x0) {
-      VC0(*(int **)(arg1 + 0x38),2);
-      *(undefined4 *)(arg1 + 0x38) = 0;
+    if (unknown_0x38 != (int *)0x0) {
+      VC0(unknown_0x38,2);
+      unknown_0x38 = 0;
     }
     if (*(int **)&DAT_00b43d5c != (int *)0x0) {
       VC0(*(uint**)&DAT_00b43d5c,13);
     }
-    if (*(int **)(arg1 + 0x2c) != (int *)0x0) {
-      VC0(*(int **)(arg1 + 0x2c),2);
-      *(undefined4 *)(arg1 + 0x2c) = 0;
+    if (unknown_0x2c != (int *)0x0) {
+      VC0(unknown_0x2c,2);
+      unknown_0x2c = 0;
     }
     int *cv = *(int **)&DAT_00b43cec;
     if (cv != (int *)0x0) {
       VC0(cv,103);
       pi1 = (int *)VC0(cv,49);
       if (pi1 != (int *)0x0) {
-        ((CV49*)pi1)->s29(*(unsigned char *)(arg1 + 0xa4));
+        ((CV49*)pi1)->s29(unknown_0xa4);
       }
     }
-    ((VIC49*)arg1)->rc();
-    ((VIC49*)arg1)->sd();
+    reinterpret_cast<VIC49*>(this)->rc();
+    reinterpret_cast<VIC49*>(this)->sd();
   }
-  return 1;
+  return true;
 }
 
 

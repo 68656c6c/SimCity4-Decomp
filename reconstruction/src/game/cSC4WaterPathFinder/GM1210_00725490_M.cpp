@@ -22,7 +22,6 @@ int __fastcall FUN_00724f70(int arg1);
 void __fastcall FUN_00725010(int arg1, int _edx, uint arg2);
 int FUN_007250f0(...);
 int FUN_00725130(...);
-bool __fastcall Init_00725490(int arg1);
 undefined4  FUN_007255b0();
 void  PositionToCell_007255C0(undefined4 arg1, undefined4 arg2, undefined4 *arg3, undefined4 *arg4);
 void __fastcall CellToPosition_007255F0(int arg1, int _edx, int arg2, int arg3, float *arg4, float *arg5);
@@ -131,12 +130,23 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cSC4WaterPathFinder_00725490
+{
+public:
+  bool Init();
+
+  char unknown_0x000[0x4];
+  bool initialized;
+  char unknown_0x005[0x303f];
+  int *unknown_0x3044;
+};
+
 #pragma code_seg(".text$00725490")
-bool __fastcall Init_00725490(int arg1)
+bool cSC4WaterPathFinder_00725490::Init()
 {
     int *pi1;
     int *pi2;
-    if (*(char *)(arg1 + 4) == '\0')
+    if (!initialized)
     {
         int *t = (int *)FUN_005e55e0(0x44);
         if ((int *)0x0 != t)
@@ -158,30 +168,30 @@ bool __fastcall Init_00725490(int arg1)
         {
             pi2 = (int *)0x0;
         }
-        pi1 = *(int **)(arg1 + 0x3044);
+        pi1 = unknown_0x3044;
         if (!(pi2 == pi1))
         {
             if (pi2 != (int *)0x0)
             {
                 VC0(pi2,1);
             }
-            *(int **)(arg1 + 0x3044) = pi2;
+            unknown_0x3044 = pi2;
             if (pi1 != (int *)0x0)
             {
                 VC0(pi1,2);
             }
         }
-        VC0(*(int **)(arg1 + 0x3044),3);
-        VC1(*(int **)(arg1 + 0x3044),9,1);
-        VC1(*(int **)(arg1 + 0x3044),6,0xcbdf6bf8);
-        VC2(*(int**)&DAT_00b43ccc,5,arg1,0x26d31ec1);
-        VC2(*(int**)&DAT_00b43ccc,5,arg1,0x278e6003);
-        VC2(*(int**)&DAT_00b43ccc,5,arg1,0x678e6e3a);
+        VC0(unknown_0x3044,3);
+        VC1(unknown_0x3044,9,1);
+        VC1(unknown_0x3044,6,0xcbdf6bf8);
+        VC2(*(int**)&DAT_00b43ccc,5,this,0x26d31ec1);
+        VC2(*(int**)&DAT_00b43ccc,5,this,0x278e6003);
+        VC2(*(int**)&DAT_00b43ccc,5,this,0x678e6e3a);
         undefined c_30 = DAT_00b43ccc;
-        VC2(*(int**)&DAT_00b43ccc,5,arg1,0x6a3b0afd);
-        VC2(*(int**)&DAT_00b43ccc,5,arg1,0x99ef1142);
-        VC2(*(int**)&DAT_00b43ccc,5,arg1,0x99ef1143);
-        *(undefined1 *)(arg1 + 4) = 1;
+        VC2(*(int**)&DAT_00b43ccc,5,this,0x6a3b0afd);
+        VC2(*(int**)&DAT_00b43ccc,5,this,0x99ef1142);
+        VC2(*(int**)&DAT_00b43ccc,5,this,0x99ef1143);
+        initialized = true;
         return true;
     }
     return false;

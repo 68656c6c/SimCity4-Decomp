@@ -397,7 +397,6 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 void __fastcall FUN_007e9fa0(int *arg1, int _edx, uint arg2, int *arg3, int *arg4);
 void __fastcall FUN_007ea6e0(int arg1);
-void __fastcall Update24HourClockHover_007EA810(int arg1);
 void __fastcall FUN_007ea970(int *arg1);
 void __fastcall FUN_007eaaa0(int arg1);
 void __fastcall FUN_007eab60(int arg1);
@@ -670,8 +669,17 @@ struct G973_S2
         }
     }
 };
+class cSC4View3DWin_007EA810
+{
+public:
+  void Update24HourClockHover();
+
+  char unknown_0x000[0x18c];
+  int *unknown_0x18c;
+};
+
 #pragma code_seg(".text$007EA810")
-void __fastcall Update24HourClockHover_007EA810(int arg1)
+void cSC4View3DWin_007EA810::Update24HourClockHover()
 {
     int *fmt = *(int **)&DAT_00b43dbc;
     int *s;
@@ -680,20 +688,20 @@ void __fastcall Update24HourClockHover_007EA810(int arg1)
     G973_S2 str;
     VC4(s,9,VC0(fmt,10),-1,-1,&str);
     w = 0;
-    if ((char)VC3(*(int **)(arg1 + 0x18c),37,0xaa75ca06,0x8810,&w))
+    if ((char)VC3(unknown_0x18c,37,0xaa75ca06,0x8810,&w))
     {
         if ((char)VC1(w,4,0x2000))
         {
-            int *c = (int *)VC1(*(int **)(arg1 + 0x18c),35,0xaa771fd7);
+            int *c = (int *)VC1(unknown_0x18c,35,0xaa771fd7);
             VC2(c,68,0x800,1);
             VC0(c,23);
             VC2(c,68,0x800,0);
             VC2(c,68,1,1);
-            FUN_009afd9d(*(int *)(arg1 + 0x18c),0xaa771fc7,&str);
+            FUN_009afd9d((int)unknown_0x18c,0xaa771fc7,&str);
         }
         else
         {
-            FUN_009afcfe(*(int *)(arg1 + 0x18c),0xaa771fd7,0,0);
+            FUN_009afcfe((int)unknown_0x18c,0xaa771fd7,0,0);
         }
     }
     if (w)

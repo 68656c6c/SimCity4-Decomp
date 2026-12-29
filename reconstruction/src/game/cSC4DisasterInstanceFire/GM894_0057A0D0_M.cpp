@@ -42,7 +42,6 @@ int FUN_00579b40(...);
 undefined4 __fastcall FUN_00579ba0(int arg1);
 int Extinguish_00579BD0(...);
 int FUN_00579bf0(...);
-void __fastcall UpdatePhase_0057A0D0(int arg1);
 int FUN_0057a200(...);
 int FUN_00408420(...);
 int FUN_004089b0(...);
@@ -120,26 +119,46 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 struct Fire894 { void SetSev(int); void SetPh(int); };
 struct Tree894 { int *hdr; int size; void Erase(int); };
 struct Tm894 { undefined4 Elapsed(); };
+class cSC4DisasterInstanceFire_0057A0D0
+{
+public:
+  void UpdatePhase();
+
+  char unknown_0x00[0xc];
+  void *unknown_0x0c;
+  void *unknown_0x10;
+  char unknown_0x14[0x1c];
+  undefined4 unknown_0x30;
+  char unknown_0x34[0x94];
+  uint unknown_0xc8;
+  int phase;
+  char unknown_0xd0[0xc];
+  uint unknown_0xdc;
+  int *unknown_0xe0;
+  char unknown_0xe4[0xc];
+  undefined4 unknown_0xf0;
+};
+
 #pragma code_seg(".text$0057A0D0")
-void __fastcall UpdatePhase_0057A0D0(int arg1)
+void cSC4DisasterInstanceFire_0057A0D0::UpdatePhase()
 {
 
   int *pi1;
   undefined4 u2;
   
-  if ((int *)**(int **)(arg1 + 0xe0) == *(int **)(arg1 + 0xe0)) {
-    if (*(int *)(arg1 + 0xcc) == 1) {
-      ((Fire894*)arg1)->SetSev(0);
-      ((Fire894*)arg1)->SetPh(3);
+  if ((int *)*unknown_0xe0 == unknown_0xe0) {
+    if (phase == 1) {
+      reinterpret_cast<Fire894*>(this)->SetSev(0);
+      reinterpret_cast<Fire894*>(this)->SetPh(3);
       pi1 = (int *)VC0(*(int**)&DAT_00b43cec,72);
       if (pi1 != (int *)0x0) {
-        VC1(pi1,14,arg1 + 0xc);
+        VC1(pi1,14,&unknown_0x0c);
         VC0(pi1,9);
       }
       VC2(*(int**)&DAT_00b43dc0,12,0x49d15b74,1);
       pi1 = (int *)FUN_00602600();
-      VC2(pi1,6,arg1 + 0x10,0xc0);
-      Tree894 *t = (Tree894 *)(arg1 + 0xf0);
+      VC2(pi1,6,&unknown_0x10,0xc0);
+      Tree894 *t = (Tree894 *)(&unknown_0xf0);
       if (t->size != 0) {
         t->Erase(t->hdr[1]);
         t->hdr[2] = (int)t->hdr;
@@ -150,20 +169,19 @@ void __fastcall UpdatePhase_0057A0D0(int arg1)
       }
     }
   }
-  else if ((*(int *)(arg1 + 0xcc) != 1) &&
-          (*(undefined4 *)(arg1 + 0xdc) = 0, *(int *)&DAT_00b43d5c != 0)) {
+  else if ((phase != 1) &&
+          (unknown_0xdc = 0, *(int *)&DAT_00b43d5c != 0)) {
     pi1 = (int *)VC0(*(int**)&DAT_00b43cec,72);
     if (pi1 != (int *)0x0) {
-      VC1(pi1,8,arg1 + 0xc);
+      VC1(pi1,8,&unknown_0x0c);
     }
     pi1 = (int *)FUN_00602600();
-    VC2(pi1,5,arg1 + 0x10,0xc0);
-    u2 = ((Tm894 *)(arg1 + 0x30))->Elapsed();
-    *(undefined4 *)(arg1 + 200) = u2;
-    ((Fire894*)arg1)->SetPh(1);
-    ((Fire894*)arg1)->SetSev(1);
+    VC2(pi1,5,&unknown_0x10,0xc0);
+    u2 = ((Tm894 *)(&unknown_0x30))->Elapsed();
+    unknown_0xc8 = u2;
+    reinterpret_cast<Fire894*>(this)->SetPh(1);
+    reinterpret_cast<Fire894*>(this)->SetSev(1);
   }
-  return;
 }
 #pragma code_seg()
 

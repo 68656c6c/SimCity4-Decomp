@@ -36,10 +36,19 @@ uint32_t d26C_0043F640()
 }
 
 
-#pragma code_seg(".text$0043FD00")
-uint32_t __fastcall GetRenderer_0043FD00(char *p)
+class cSC4View3DWin_0043FD00
 {
-    return *(uint32_t *)(p + 0xf4);
+public:
+  void *GetRenderer();
+
+  char unknown_0x00[0xf4];
+  void *renderer;
+};
+
+#pragma code_seg(".text$0043FD00")
+void *cSC4View3DWin_0043FD00::GetRenderer()
+{
+  return renderer;
 }
 
 
@@ -78,10 +87,20 @@ uint32_t __fastcall d26G_00441080(char *p)
 }
 
 
-#pragma code_seg(".text$00441090")
-uint32_t __fastcall GetCause_00441090(char *p)
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4DisasterInstanceFire_00441090
 {
-    return *(uint32_t *)(p + 0xd4);
+public:
+  unsigned int GetCause();
+
+  char unknown_0x00[0xd4];
+  unsigned int cause;
+};
+
+#pragma code_seg(".text$00441090")
+unsigned int cSC4DisasterInstanceFire_00441090::GetCause()
+{
+  return cause;
 }
 
 
@@ -243,10 +262,19 @@ uint32_t d26C_00472900()
 }
 
 
-#pragma code_seg(".text$00472E50")
-uint32_t __fastcall GetSubType_00472E50(char *p)
+class cSC4GrowthDeveloper_00472E50
 {
-    return *(uint32_t *)(p + 0xcc);
+public:
+  unsigned int GetSubType();
+
+  char unknown_0x00[0xcc];
+  unsigned int subType;
+};
+
+#pragma code_seg(".text$00472E50")
+unsigned int cSC4GrowthDeveloper_00472E50::GetSubType()
+{
+  return subType;
 }
 
 
@@ -278,10 +306,19 @@ uint32_t d26C_00477100()
 }
 
 
-#pragma code_seg(".text$00477110")
-uint32_t __fastcall GetMonthlyDemand_00477110(char *p)
+class cSC4PowerSimulator_00477110
 {
-    return *(uint32_t *)(p + 0x60);
+public:
+  unsigned int GetMonthlyDemand();
+
+  char unknown_0x00[0x60];
+  unsigned int monthlyDemand;
+};
+
+#pragma code_seg(".text$00477110")
+unsigned int cSC4PowerSimulator_00477110::GetMonthlyDemand()
+{
+  return monthlyDemand;
 }
 
 
@@ -327,17 +364,42 @@ float __fastcall d26F_00477860(char *p)
 }
 
 
-#pragma code_seg(".text$00477870")
-unsigned char __fastcall GetGrowthStage_00477870(char *p)
+class cSC4LotConfiguration_00477870
 {
-    return *(unsigned char *)(p + 0x3c);
+public:
+  unsigned char GetGrowthStage();
+  bool IsCompatibleWithWater();
+  void *GetFenceIDArray();
+  void *GetFenceSegmentPositionArray();
+  unsigned short GetMinBuildingCapacity();
+  unsigned short GetMaxBuildingCapacity();
+  bool IsDoConstruction();
+
+  char unknown_0x00[0x3c];
+  unsigned char growthStage;
+  char unknown_0x3d[0x1];
+  unsigned short minBuildingCapacity;
+  unsigned short maxBuildingCapacity;
+  bool compatibleWithWater;
+  char unknown_0x43[0x4a];
+  bool doConstruction;
+  char unknown_0x8e[0x1a];
+  int fenceIDArray;
+  char unknown_0xac[0x8];
+  int fenceSegmentPositionArray;
+};
+
+#pragma code_seg(".text$00477870")
+unsigned char cSC4LotConfiguration_00477870::GetGrowthStage()
+{
+  return growthStage;
 }
 
 
 #pragma code_seg(".text$00477880")
-unsigned char __fastcall IsCompatibleWithWater_00477880(char *p)
+bool cSC4LotConfiguration_00477870::IsCompatibleWithWater()
 {
-    return *(unsigned char *)(p + 0x42);
+  return compatibleWithWater;
 }
 
 
@@ -356,37 +418,37 @@ char *__fastcall d26L_004778A0(char *p)
 
 
 #pragma code_seg(".text$004778B0")
-char *__fastcall GetFenceIDArray_004778B0(char *p)
+void *cSC4LotConfiguration_00477870::GetFenceIDArray()
 {
-    return p + 0xa8;
+  return &fenceIDArray;
 }
 
 
 #pragma code_seg(".text$004778C0")
-char *__fastcall GetFenceSegmentPositionArray_004778C0(char *p)
+void *cSC4LotConfiguration_00477870::GetFenceSegmentPositionArray()
 {
-    return p + 0xb4;
+  return &fenceSegmentPositionArray;
 }
 
 
 #pragma code_seg(".text$004798E0")
-unsigned short __fastcall GetMinBuildingCapacity_004798E0(char *p)
+unsigned short cSC4LotConfiguration_00477870::GetMinBuildingCapacity()
 {
-    return *(unsigned short *)(p + 0x3e);
+  return minBuildingCapacity;
 }
 
 
 #pragma code_seg(".text$004798F0")
-unsigned short __fastcall GetMaxBuildingCapacity_004798F0(char *p)
+unsigned short cSC4LotConfiguration_00477870::GetMaxBuildingCapacity()
 {
-    return *(unsigned short *)(p + 0x40);
+  return maxBuildingCapacity;
 }
 
 
 #pragma code_seg(".text$00479900")
-unsigned char __fastcall IsDoConstruction_00479900(char *p)
+bool cSC4LotConfiguration_00477870::IsDoConstruction()
 {
-    return *(unsigned char *)(p + 0x8d);
+  return doConstruction;
 }
 
 
@@ -439,17 +501,29 @@ uint32_t __fastcall d26G_004ABAD0(char *p)
 }
 
 
-#pragma code_seg(".text$004ABC20")
-uint32_t __fastcall GetBirthDate_004ABC20(char *p)
+class cSC4RegionalCity_004ABC20
 {
-    return *(uint32_t *)(p + 0xb8);
+public:
+  unsigned int GetBirthDate();
+  float GetWorldBaseElevation();
+
+  char unknown_0x000[0xb8];
+  unsigned int birthDate;
+  char unknown_0x0bc[0x94];
+  float worldBaseElevation;
+};
+
+#pragma code_seg(".text$004ABC20")
+unsigned int cSC4RegionalCity_004ABC20::GetBirthDate()
+{
+  return birthDate;
 }
 
 
 #pragma code_seg(".text$004ABCA0")
-float __fastcall GetWorldBaseElevation_004ABCA0(char *p)
+float cSC4RegionalCity_004ABC20::GetWorldBaseElevation()
 {
-    return *(float *)(p + 0x150);
+  return worldBaseElevation;
 }
 
 
@@ -510,17 +584,28 @@ uint32_t __fastcall d26G_004DC2E0(char *p)
 }
 
 
-#pragma code_seg(".text$004DC370")
-unsigned char __fastcall GetDefaultZoneDisplayAlpha_004DC370(char *p)
+class cSC4ZoneManager_004DC370
 {
-    return *(unsigned char *)(p + 0x361);
+public:
+  unsigned char GetDefaultZoneDisplayAlpha();
+  unsigned char GetZoneDisplayAlpha();
+
+  char unknown_0x000[0x360];
+  unsigned char zoneDisplayAlpha;
+  unsigned char defaultZoneDisplayAlpha;
+};
+
+#pragma code_seg(".text$004DC370")
+unsigned char cSC4ZoneManager_004DC370::GetDefaultZoneDisplayAlpha()
+{
+  return defaultZoneDisplayAlpha;
 }
 
 
 #pragma code_seg(".text$004DCD10")
-unsigned char __fastcall GetZoneDisplayAlpha_004DCD10(char *p)
+unsigned char cSC4ZoneManager_004DC370::GetZoneDisplayAlpha()
 {
-    return *(unsigned char *)(p + 0x360);
+  return zoneDisplayAlpha;
 }
 
 
@@ -549,10 +634,19 @@ uint32_t __fastcall d26G_004E0960(char *p)
 }
 
 
-#pragma code_seg(".text$004E7650")
-char *__fastcall GetName_004E7650(char *p)
+class cSC4AudioAmbienceLayer_004E7650
 {
-    return p + 0x188;
+public:
+  void *GetName();
+
+  char unknown_0x000[0x188];
+  int name;
+};
+
+#pragma code_seg(".text$004E7650")
+void *cSC4AudioAmbienceLayer_004E7650::GetName()
+{
+  return &name;
 }
 
 
@@ -599,10 +693,20 @@ d26G * __fastcall d26H_004EDFD0(d26G *p)
 }
 
 
-#pragma code_seg(".text$004F6240")
-unsigned char __fastcall IsServiceRunning_004F6240(char *p)
+// Offsets are counted from the interface part at +4 of the object, where "this" points.
+class cSC4AudioScapeManager_004F6240
 {
-    return *(unsigned char *)(p + 0x80);
+public:
+  bool IsServiceRunning();
+
+  char unknown_0x00[0x80];
+  bool serviceRunning;
+};
+
+#pragma code_seg(".text$004F6240")
+bool cSC4AudioScapeManager_004F6240::IsServiceRunning()
+{
+  return serviceRunning;
 }
 
 
@@ -641,31 +745,48 @@ uint32_t __fastcall d26G_004FAF50(char *p)
 }
 
 
-#pragma code_seg(".text$004FBBE0")
-unsigned char __fastcall IsActive_004FBBE0(char *p)
+class cSC4AutomataManager_004FBBE0
 {
-    return *(unsigned char *)(p + 0x4c);
+public:
+  bool IsActive();
+  bool IsPaused();
+  void *GetExemplarData();
+  void *GetExemplarDataMap();
+
+  char unknown_0x000[0x4c];
+  bool active;
+  bool paused;
+  char unknown_0x04e[0x9ca];
+  int exemplarData;
+  char unknown_0xa1c[0x8];
+  int exemplarDataMap;
+};
+
+#pragma code_seg(".text$004FBBE0")
+bool cSC4AutomataManager_004FBBE0::IsActive()
+{
+  return active;
 }
 
 
 #pragma code_seg(".text$004FBC10")
-unsigned char __fastcall IsPaused_004FBC10(char *p)
+bool cSC4AutomataManager_004FBBE0::IsPaused()
 {
-    return *(unsigned char *)(p + 0x4d);
+  return paused;
 }
 
 
 #pragma code_seg(".text$004FBC30")
-char *__fastcall GetExemplarData_004FBC30(char *p)
+void *cSC4AutomataManager_004FBBE0::GetExemplarData()
 {
-    return p + 0xa18;
+  return &exemplarData;
 }
 
 
 #pragma code_seg(".text$004FBC40")
-char *__fastcall GetExemplarDataMap_004FBC40(char *p)
+void *cSC4AutomataManager_004FBBE0::GetExemplarDataMap()
 {
-    return p + 0xa24;
+  return &exemplarDataMap;
 }
 
 
@@ -837,10 +958,27 @@ char *__fastcall d26L_00520060(char *p)
 }
 
 
-#pragma code_seg(".text$00520070")
-char *__fastcall GetControllerTemplateMap_00520070(char *p)
+class cSC4AutomataScriptSystem_00520070
 {
-    return p + 0x8c;
+public:
+  void *GetControllerTemplateMap();
+  void *GetOccupantGroupIDMap();
+  void *GetSpecialFilterOccupantGroups();
+  void *GetTrackBuildingGroups();
+
+  char unknown_0x00[0x74];
+  int occupantGroupIDMap;
+  char unknown_0x78[0x10];
+  int specialFilterOccupantGroups;
+  int controllerTemplateMap;
+  char unknown_0x90[0x10];
+  int trackBuildingGroups;
+};
+
+#pragma code_seg(".text$00520070")
+void *cSC4AutomataScriptSystem_00520070::GetControllerTemplateMap()
+{
+  return &controllerTemplateMap;
 }
 
 
@@ -852,23 +990,23 @@ char *__fastcall d26L_00520080(char *p)
 
 
 #pragma code_seg(".text$00520090")
-char *__fastcall GetOccupantGroupIDMap_00520090(char *p)
+void *cSC4AutomataScriptSystem_00520070::GetOccupantGroupIDMap()
 {
-    return p + 0x74;
+  return &occupantGroupIDMap;
 }
 
 
 #pragma code_seg(".text$005200A0")
-char *__fastcall GetSpecialFilterOccupantGroups_005200A0(char *p)
+void *cSC4AutomataScriptSystem_00520070::GetSpecialFilterOccupantGroups()
 {
-    return p + 0x88;
+  return &specialFilterOccupantGroups;
 }
 
 
 #pragma code_seg(".text$005200B0")
-char *__fastcall GetTrackBuildingGroups_005200B0(char *p)
+void *cSC4AutomataScriptSystem_00520070::GetTrackBuildingGroups()
 {
-    return p + 0xa0;
+  return &trackBuildingGroups;
 }
 
 
@@ -900,73 +1038,106 @@ uint32_t GetGZCLSID_005274E0()
 }
 
 
-#pragma code_seg(".text$005274F0")
-uint32_t __fastcall GetCurrentStatus_005274F0(char *p)
+class cSC4CitySituationManager_005274F0
 {
-    return *(uint32_t *)(p + 0xa48);
+public:
+  unsigned int GetCurrentStatus();
+  unsigned char GetCSIVisible();
+  unsigned int GetCurrentTargetIndex();
+  unsigned int GetNumTargets();
+  float GetCurrentTimeLimitSeconds();
+  float GetCurrentSituationTime();
+  unsigned int GetActiveSituation();
+  void *GetActiveAuto();
+  unsigned int GetCurrentTarget();
+  unsigned int GetTrackedAutomataCount();
+
+  char unknown_0x000[0x9f0];
+  unsigned char cSIVisible;
+  char unknown_0x9f1[0x3];
+  unsigned int activeSituation;
+  char unknown_0x9f8[0x20];
+  unsigned int trackedAutomataCount;
+  char unknown_0xa1c[0x2c];
+  unsigned int currentStatus;
+  void *activeAuto;
+  unsigned int currentTarget;
+  char unknown_0xa54[0x8];
+  unsigned int numTargets;
+  unsigned int currentTargetIndex;
+  char unknown_0xa64[0x28];
+  float currentSituationTime;
+  char unknown_0xa90[0x4];
+  float currentTimeLimitSeconds;
+};
+
+#pragma code_seg(".text$005274F0")
+unsigned int cSC4CitySituationManager_005274F0::GetCurrentStatus()
+{
+  return currentStatus;
 }
 
 
 #pragma code_seg(".text$00527500")
-unsigned char __fastcall GetCSIVisible_00527500(char *p)
+unsigned char cSC4CitySituationManager_005274F0::GetCSIVisible()
 {
-    return *(unsigned char *)(p + 0x9f0);
+  return cSIVisible;
 }
 
 
 #pragma code_seg(".text$00527510")
-uint32_t __fastcall GetCurrentTargetIndex_00527510(char *p)
+unsigned int cSC4CitySituationManager_005274F0::GetCurrentTargetIndex()
 {
-    return *(uint32_t *)(p + 0xa60);
+  return currentTargetIndex;
 }
 
 
 #pragma code_seg(".text$00527520")
-uint32_t __fastcall GetNumTargets_00527520(char *p)
+unsigned int cSC4CitySituationManager_005274F0::GetNumTargets()
 {
-    return *(uint32_t *)(p + 0xa5c);
+  return numTargets;
 }
 
 
 #pragma code_seg(".text$00527550")
-float __fastcall GetCurrentTimeLimitSeconds_00527550(char *p)
+float cSC4CitySituationManager_005274F0::GetCurrentTimeLimitSeconds()
 {
-    return *(float *)(p + 0xa94);
+  return currentTimeLimitSeconds;
 }
 
 
 #pragma code_seg(".text$00527560")
-float __fastcall GetCurrentSituationTime_00527560(char *p)
+float cSC4CitySituationManager_005274F0::GetCurrentSituationTime()
 {
-    return *(float *)(p + 0xa8c);
+  return currentSituationTime;
 }
 
 
 #pragma code_seg(".text$00527620")
-uint32_t __fastcall GetActiveSituation_00527620(char *p)
+unsigned int cSC4CitySituationManager_005274F0::GetActiveSituation()
 {
-    return *(uint32_t *)(p + 0x9f4);
+  return activeSituation;
 }
 
 
 #pragma code_seg(".text$00527630")
-uint32_t __fastcall GetActiveAuto_00527630(char *p)
+void *cSC4CitySituationManager_005274F0::GetActiveAuto()
 {
-    return *(uint32_t *)(p + 0xa4c);
+  return activeAuto;
 }
 
 
 #pragma code_seg(".text$00527640")
-uint32_t __fastcall GetCurrentTarget_00527640(char *p)
+unsigned int cSC4CitySituationManager_005274F0::GetCurrentTarget()
 {
-    return *(uint32_t *)(p + 0xa50);
+  return currentTarget;
 }
 
 
 #pragma code_seg(".text$00527690")
-uint32_t __fastcall GetTrackedAutomataCount_00527690(char *p)
+unsigned int cSC4CitySituationManager_005274F0::GetTrackedAutomataCount()
 {
-    return *(uint32_t *)(p + 0xa18);
+  return trackedAutomataCount;
 }
 
 
@@ -1338,10 +1509,19 @@ unsigned char __fastcall d26G_00581940(char *p)
 }
 
 
-#pragma code_seg(".text$00583850")
-unsigned char __fastcall IsStarted_00583850(char *p)
+class cSC4DynamicParticleEffect_00583850
 {
-    return *(unsigned char *)(p + 0x9c);
+public:
+  bool IsStarted();
+
+  char unknown_0x00[0x9c];
+  bool started;
+};
+
+#pragma code_seg(".text$00583850")
+bool cSC4DynamicParticleEffect_00583850::IsStarted()
+{
+  return started;
 }
 
 

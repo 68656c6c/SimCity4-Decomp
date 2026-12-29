@@ -437,7 +437,6 @@ void __fastcall SetSimulatorDateRange_005EEFF0(int *arg1, int _edx, int arg2, in
 int  FUN_005ef180(...);
 undefined4 * __fastcall FUN_005ef1c0(undefined4 *arg1, int _edx, byte arg2);
 uint  FUN_005ef2e0(int arg1);
-bool __fastcall Read_005EF360(int arg1, int _edx, int *arg2);
 char __fastcall FUN_005ef4e0(int arg1, int _edx, int *arg2);
 uint __fastcall FUN_005ef750(int arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_005ef810(undefined4 *arg1, int _edx, int arg2);
@@ -549,8 +548,31 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct C5e8d60 { char FUN_005e8d60(int*); };
 struct D913177 { void FUN_00913177(); };
+// Offsets are counted from the interface part at +12 of the object, where "this" points.
+class cSC4PropOccupant_005EF360
+{
+public:
+  bool Read(int *stream);
+
+  char unknown_0x00[0x30];
+  undefined4 unknown_0x30;
+  char unknown_0x34[0x8];
+  undefined4 unknown_0x3c;
+  char unknown_0x40[0x8];
+  int unknown_0x48;
+  undefined4 unknown_0x4c;
+  ushort unknown_0x50;
+  uchar unknown_0x52;
+  uchar unknown_0x53;
+  uchar unknown_0x54;
+  uchar unknown_0x55;
+  uchar unknown_0x56;
+  uchar unknown_0x57;
+  uchar unknown_0x58;
+};
+
 #pragma code_seg(".text$005EF360")
-bool __fastcall Read_005EF360(int arg1, int _edx, int *arg2)
+bool cSC4PropOccupant_005EF360::Read(int *stream)
 {
   ushort ver;
   int t;
@@ -558,17 +580,17 @@ bool __fastcall Read_005EF360(int arg1, int _edx, int *arg2)
   int i3;
   int r;
 
-  VC1(arg2,7,&ver);
-  if (((C5e8d60 *)arg1)->FUN_005e8d60(arg2)) {
-    VC1(arg2,9,&t);
-    *(undefined2 *)(arg1 + 0x50) = (undefined2)((uint (*)(int))FUN_005ef2e0)(t);
-    FUN_005da550(arg2,arg1 + 0x30);
-    FUN_005da550(arg2,arg1 + 0x3c);
-    VC1(arg2,4,arg1 + 0x55);
-    VC1(arg2,5,arg1 + 0x57);
-    VC1(arg2,5,arg1 + 0x52);
-    VC1(arg2,5,arg1 + 0x53);
-    FUN_005d9fa0(arg2,&has);
+  VC1(stream,7,&ver);
+  if (reinterpret_cast<C5e8d60 *>(this)->FUN_005e8d60(stream)) {
+    VC1(stream,9,&t);
+    unknown_0x50 = (undefined2)((uint (*)(int))FUN_005ef2e0)(t);
+    FUN_005da550(stream,&unknown_0x30);
+    FUN_005da550(stream,&unknown_0x3c);
+    VC1(stream,4,&unknown_0x55);
+    VC1(stream,5,&unknown_0x57);
+    VC1(stream,5,&unknown_0x52);
+    VC1(stream,5,&unknown_0x53);
+    FUN_005d9fa0(stream,&has);
     if (has) {
       i3 = FUN_005e55e0(0x28);
       if (i3 != 0) {
@@ -579,23 +601,23 @@ bool __fastcall Read_005EF360(int arg1, int _edx, int *arg2)
       else {
         r = 0;
       }
-      *(int *)(arg1 + 0x48) = r;
-      VC1(arg2,9,r);
-      VC1(arg2,9,*(int *)(arg1 + 0x48) + 4);
-      FUN_005da170(arg2,*(int *)(arg1 + 0x48) + 8);
-      FUN_005da170(arg2,*(int *)(arg1 + 0x48) + 0x18);
+      unknown_0x48 = r;
+      VC1(stream,9,r);
+      VC1(stream,9,unknown_0x48 + 4);
+      FUN_005da170(stream,unknown_0x48 + 8);
+      FUN_005da170(stream,unknown_0x48 + 0x18);
     }
-    VC1(arg2,5,arg1 + 0x56);
-    VC1(arg2,5,arg1 + 0x58);
-    VC1(arg2,9,arg1 + 0x4c);
+    VC1(stream,5,&unknown_0x56);
+    VC1(stream,5,&unknown_0x58);
+    VC1(stream,9,&unknown_0x4c);
     if (ver > 5) {
-      VC1(arg2,5,arg1 + 0x54);
+      VC1(stream,5,&unknown_0x54);
     }
     else {
-      *(undefined1 *)(arg1 + 0x54) = 0xf;
+      unknown_0x54 = 0xf;
     }
   }
-  return (char)VC0(arg2,18) == 0;
+  return (char)VC0(stream,18) == 0;
 }
 #pragma code_seg()
 

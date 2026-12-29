@@ -1,15 +1,7 @@
 // returns the building of the first lot found on a spiral from the centre of an area (class and method names inferred from the use)
 typedef unsigned int uint32_t;
-struct cRZPoint
-{
-	int x, y;
-	cRZPoint(int newX, int newY) : x(newX), y(newY) {}
-};
-struct cRZRect
-{
-	cRZRect(int newLeft, int newTop, int newRight, int newBottom) : left(newLeft), top(newTop), right(newRight), bottom(newBottom) {}
-	int left, top, right, bottom;
-};
+#include "cRZRect.h"
+
 class SpiralIterator_00440920
 {
 public:

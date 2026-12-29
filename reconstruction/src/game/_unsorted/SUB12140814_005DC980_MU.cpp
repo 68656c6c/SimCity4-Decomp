@@ -1,12 +1,5 @@
 #include <list>
-struct cRZRect
-{
-    int x0, y0, x1, y1;
-    int Width() const { return x1 - x0; }
-    int Height() const { return y1 - y0; }
-    int Area() const { return (y1 - y0) * (x1 - x0); }
-    bool Unite(const cRZRect *a, const cRZRect *b);   // 0x5DC980
-};
+#include "cRZRect.h"
 struct IObj
 {
     virtual bool QueryInterface(unsigned iid, void **out);
@@ -50,11 +43,11 @@ public:
 #pragma code_seg(".text$005DC980")
 bool cRZRect::Unite(const cRZRect *a, const cRZRect *b)
 {
-	x0 = a->x0 < b->x0 ? a->x0 : b->x0;
-	y0 = a->y0 < b->y0 ? a->y0 : b->y0;
-	x1 = a->x1 > b->x1 ? a->x1 : b->x1;
-	y1 = a->y1 > b->y1 ? a->y1 : b->y1;
-	return x0 != x1 && y0 != y1;
+	left = a->left < b->left ? a->left : b->left;
+	top = a->top < b->top ? a->top : b->top;
+	right = a->right > b->right ? a->right : b->right;
+	bottom = a->bottom > b->bottom ? a->bottom : b->bottom;
+	return left != right && top != bottom;
 }
 #pragma code_seg()
 #pragma code_seg(".text$007C8F30")
@@ -62,7 +55,7 @@ void R3D::FUN_007c8f30(int kind, cRZRect *r, IObj *obj, int d)
 {
 	if (kind)
 		obj = 0;
-	int area = r->Area();
+	int area = r->Height() * r->Width();
 	int areaLimit = area;	// second copy: the binary stores it in its own slot for std::min and keeps area in a register
 	int bestValue = -maxArea;
 	int delta = 0;
@@ -76,8 +69,8 @@ void R3D::FUN_007c8f30(int kind, cRZRect *r, IObj *obj, int d)
 		for (RenderItemList::iterator it = items.begin(); it != items.end(); ++it)
 		{
 			u.Unite(r, &it->r);
-			int itemArea = it->r.Area();
-			int unionArea = u.Area();
+			int itemArea = it->r.Height() * it->r.Width();
+			int unionArea = u.Height() * u.Width();
 			int value = itemArea - unionArea + area;
 			if (!kind || it->kind == 0)
 				value -= std::min(itemArea, areaLimit);

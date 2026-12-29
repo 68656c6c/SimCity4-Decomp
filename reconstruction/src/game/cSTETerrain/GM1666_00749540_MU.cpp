@@ -166,7 +166,6 @@ undefined4 * __fastcall FUN_00748e90_00749540(undefined4 *arg1, int _edx, undefi
 undefined4 * __fastcall FUN_00749040_00749540(undefined4 *arg1, int _edx, undefined4 *arg2);
 int FUN_007490b0_00749540(...);
 uint __fastcall FUN_00749130_00749540(int arg1, int _edx, uint arg2, int *arg3);
-void __fastcall DoPostCityInit_00749540(int arg1);
 int FUN_00749660_00749540(...);
 int FUN_00749850_00749540(...);
 int FUN_00749a00_00749540(...);
@@ -288,54 +287,61 @@ struct TView_00749540 : TRef_00749540 {
 };
 struct TObj5_00749540 { virtual int s0_00749540(); virtual int s1(); virtual int s2(); virtual int s3_00749540(); virtual int s4_00749540(); virtual int s5(); };
 struct TTerr_00749540 {
-    char pad_0xad0[0x14];
-    char inited;
-    char pad_0x15[0x40 - 0x15];
-    char grid[0xbc - 0x40];
-    int bc;
-    char pad_0xc0[0xe8 - 0xc0];
-    TView_00749540 *view;
-    char ec;
-    char pad_0xad3[3];
-    TRef_00749540 *f0;
-    TRef_00749540 *f4;
-    TRef_00749540 *f8;
-    char pad_0xfc[0x100 - 0xfc];
-    TObj5_00749540 *o100;
     void Calc(void *);
     void Assign(void *);
 };
 
-#pragma code_seg(".text$00749540")
-void __fastcall DoPostCityInit_00749540(TTerr_00749540 *t)
+class cSTETerrain_00749540
 {
-    if (t->inited == 0) {
-        t->inited = 1;
+public:
+  void DoPostCityInit();
+
+  char unknown_0x000[0x14];
+  char initialized;
+  char unknown_0x015[0x2b];
+  char grid[0x7c];
+  int unknown_0x0bc;
+  char unknown_0x0c0[0x28];
+  TView_00749540 *view;
+  char unknown_0x0ec;
+  char unknown_0x0ed[0x3];
+  TRef_00749540 *unknown_0x0f0;
+  TRef_00749540 *unknown_0x0f4;
+  TRef_00749540 *unknown_0x0f8;
+  char unknown_0x0fc[0x4];
+  TObj5_00749540 *unknown_0x100;
+};
+
+#pragma code_seg(".text$00749540")
+void cSTETerrain_00749540::DoPostCityInit()
+{
+    if (initialized == 0) {
+        initialized = 1;
         if (DAT_00b43dd8_00749540 != 0)
-            t->bc = *(int *)(DAT_00b43dd8_00749540 + 0xc);
-        if (t->view == 0) {
+            unknown_0x0bc = *(int *)(DAT_00b43dd8_00749540 + 0xc);
+        if (view == 0) {
             TSub_00749540 *p;
             if (FUN_0090ddf1b_00749540()->GetClassObject(0xc9b84e10, 0x6771477d, (void **)&p)) {
-                t->view = p ? (TView_00749540 *)((char *)p - 0xc) : 0;
+                view = p ? (TView_00749540 *)((char *)p - 0xc) : 0;
             } else {
                 TView_00749540 *v = new TView_00749540;
-                t->view = v;
+                view = v;
                 v->AddRef();
             }
         }
-        t->view->Init((int)t);
-        t->ec = 1;
-        t->o100->s5();
-        t->Calc(t->grid);
-        t->Assign(t->grid);
-        TRef_00749540 *r = t->view->r70;
-        t->f0 = r;
+        view->Init((int)this);
+        unknown_0x0ec = 1;
+        unknown_0x100->s5();
+        reinterpret_cast<TTerr_00749540 *>(this)->Calc(grid);
+        reinterpret_cast<TTerr_00749540 *>(this)->Assign(grid);
+        TRef_00749540 *r = view->r70;
+        unknown_0x0f0 = r;
         if (r) r->AddRef();
-        r = t->view->r74;
-        t->f4 = r;
+        r = view->r74;
+        unknown_0x0f4 = r;
         if (r) r->AddRef();
-        r = t->view->sub.Get(0);
-        t->f8 = r;
+        r = view->sub.Get(0);
+        unknown_0x0f8 = r;
         if (r) r->AddRef();
     }
 }

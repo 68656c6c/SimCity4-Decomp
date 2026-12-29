@@ -260,7 +260,6 @@ void __fastcall FUN_005e8b70(int *arg1, int _edx, uint arg2);
 void __fastcall FUN_005e8ba0(int *arg1, int _edx, byte arg2);
 void __fastcall FUN_005e8c40(undefined4 *arg1);
 uint __fastcall FUN_005e8d60(int arg1, int _edx, int *arg2);
-void __fastcall PostOccupantMessage_005E9010(int *arg1, int _edx, int arg2, int arg3);
 void __fastcall SetHighlight_005E90E0(int *arg1, int _edx, int arg2, char arg3);
 undefined4 * __fastcall FUN_005e9220(undefined4 *arg1);
 undefined4 * __fastcall FUN_005e9280(undefined4 *arg1, int _edx, byte arg2);
@@ -345,9 +344,18 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cSC4Occupant_005E9010
+{
+public:
+  void PostOccupantMessage(int type, int data);
+
+  char unknown_0x00[0x30];
+  int unknown_0x30;
+};
+
 #pragma code_seg(".text$005E9010")
 struct C9134d6_5E9010 { int *FUN_009134d6(); };
-void __fastcall PostOccupantMessage_005E9010(int *arg1, int _edx, int arg2, int arg3)
+void cSC4Occupant_005E9010::PostOccupantMessage(int type, int data)
 {
     int i2;
     int *pi3;
@@ -365,13 +373,13 @@ void __fastcall PostOccupantMessage_005E9010(int *arg1, int _edx, int arg2, int 
         pi3 = (int *)0x0;
     }
     VC0(pi3,1);
-    VC1(pi3,5,arg2);
-    VC1(pi3,12,arg1);
-    VC1(pi3,33,arg1);
-    VC1(pi3,16,(unsigned char)VC1(arg1,32,4));
-    VC1(pi3,21,VC0(arg1,7));
-    VC1(pi3,26,arg3);
-    if ((arg2 == -0x6610eeba) && (arg1[0xc] != 0))
+    VC1(pi3,5,type);
+    VC1(pi3,12,this);
+    VC1(pi3,33,this);
+    VC1(pi3,16,(unsigned char)VC1(this,32,4));
+    VC1(pi3,21,VC0(this,7));
+    VC1(pi3,26,data);
+    if ((type == -0x6610eeba) && (unknown_0x30 != 0))
     {
         VC1(*(uint**)&DAT_00b23194,3,pi3);
     }

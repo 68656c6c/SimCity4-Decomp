@@ -243,7 +243,6 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define POPCOUNT(x) (0)
 void __fastcall FUN_006f61f0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall DoOccupantChanged_006F6250(int *arg1, int _edx, int *arg2);
-char __fastcall DoMessage_006F62C0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006f64f0(int *arg1, int _edx, int *arg2);
 void __fastcall FUN_006f65d0(undefined4 *arg1);
 void __fastcall FUN_006f6610(int *arg1, int _edx, int *arg2);
@@ -334,79 +333,90 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct TC_006f61f0_0 { int FUN_006f61f0(); };
 struct PS6 { void FUN_006f5c30(); void FUN_006f5a40(int); void FUN_006f61f0(int); };
+class cSC4ProtectionSimulator_006F62C0
+{
+public:
+  char DoMessage(int *message);
+
+  char unknown_0x00[0x74];
+  int *unknown_0x74;
+  char unknown_0x78[0x8];
+  int **unknown_0x80;
+};
+
 #pragma code_seg(".text$006F62C0")
-char __fastcall DoMessage_006F62C0(int *arg1, int _edx, int *arg2)
+char cSC4ProtectionSimulator_006F62C0::DoMessage(int *message)
 {
     int *pi6;
     int i3;
-    switch ((uint)VC0(arg2,4))
+    switch ((uint)VC0(message,4))
     {
     case 0x8dac3e7:
-        i3 = VC0((int *)arg1[0x1d],3);
-        if (VC0(arg2,14) == i3)
+        i3 = VC0(unknown_0x74,3);
+        if (VC0(message,14) == i3)
         {
-            if (*(int **)arg1[0x20] != (int *)arg1[0x20])
+            if (*unknown_0x80 != (int *)unknown_0x80)
             {
-                ((PS6*)arg1)->FUN_006f5c30();
+                reinterpret_cast<PS6*>(this)->FUN_006f5c30();
             }
         }
         return 1;
     case 0x66956810:
         return 1;
     case 0x66956814:
-        i3 = VC0(arg2,9);
-        VC1(arg1,5,i3);
+        i3 = VC0(message,9);
+        VC1(this,5,i3);
         return 1;
     case 0x66956816:
-        VC0(arg1,6);
+        VC0(this,6);
         return 1;
     case 0x894671f6:
-        i3 = VC0(arg2,9);
-        if (i3 == VC0(arg1,13))
+        i3 = VC0(message,9);
+        if (i3 == VC0(this,13))
         {
-            ((PS6*)arg1)->FUN_006f5a40(VC0(arg2,14));
+            reinterpret_cast<PS6*>(this)->FUN_006f5a40(VC0(message,14));
         }
         return 1;
     case 0x99ef1142:
-        pi6 = (int *)VC0(arg2,10);
+        pi6 = (int *)VC0(message,10);
         if (!(char)VC1((int *)VC0(pi6,6),3,0x29244db))
         {
-            VC1(arg1,7,pi6);
+            VC1(this,7,pi6);
         }
         return 1;
     case 0x99ef1143:
-        pi6 = (int *)VC0(arg2,10);
+        pi6 = (int *)VC0(message,10);
         if (!(char)VC1((int *)VC0(pi6,6),3,0x29244db))
         {
-            VC1(arg1,8,pi6);
+            VC1(this,8,pi6);
         }
         return 1;
     case 0xc8dac052:
-        pi6 = (int *)VC0(arg2,10);
+        pi6 = (int *)VC0(message,10);
         if (!(char)VC1((int *)VC0(pi6,6),3,0x29244db))
         {
-            VC1(arg1,9,pi6);
+            VC1(this,9,pi6);
         }
         return 1;
     case 0xe94671eb:
-        i3 = VC0(arg2,9);
-        if (i3 == VC0(arg1,13))
+        i3 = VC0(message,9);
+        if (i3 == VC0(this,13))
         {
-            VC0(arg2,14);
+            VC0(message,14);
         }
         return 1;
     case 0xe94671ec:
-        i3 = VC0(arg2,9);
-        if (i3 == VC0(arg1,13))
+        i3 = VC0(message,9);
+        if (i3 == VC0(this,13))
         {
-            ((PS6*)arg1)->FUN_006f61f0(VC1(arg2,14,1));
+            reinterpret_cast<PS6*>(this)->FUN_006f61f0(VC1(message,14,1));
         }
         return 1;
     case 0xe94671ed:
-        i3 = VC0(arg2,9);
-        if (i3 == VC0(arg1,13))
+        i3 = VC0(message,9);
+        if (i3 == VC0(this,13))
         {
-            ((PS6*)arg1)->FUN_006f61f0(VC1(arg2,14,0));
+            reinterpret_cast<PS6*>(this)->FUN_006f61f0(VC1(message,14,0));
         }
         return 1;
     }

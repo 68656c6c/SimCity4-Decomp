@@ -402,7 +402,6 @@ void __fastcall ShowBudgetWindow_00690330(int arg1);
 undefined1 *  FUN_00690ae0(undefined1 *arg1, undefined4 arg2);
 int * __fastcall FUN_00690b90(int *arg1, int _edx, int *arg2);
 undefined4 * __fastcall FUN_00690c50(undefined4 *arg1, int _edx, int arg2, undefined8 *arg3);
-char __fastcall Shutdown_00690CB0(int arg1);
 void __fastcall DoBudgetGroupChanged_00690E80(int *arg1);
 undefined4 __fastcall FUN_00691000(int arg1);
 void __fastcall FUN_00691410(int *arg1, int _edx, int *arg2);
@@ -559,8 +558,26 @@ struct It690 {
     It690& operator++() { _M_node = Next690(_M_node); return *this; }
     bool operator!=(const It690& o) const { return _M_node != o._M_node; }
 };
+class cSC4BudgetSimulator_00690CB0
+{
+public:
+  bool Shutdown();
+
+  char unknown_0x00[0x4];
+  void *unknown_0x04;
+  char unknown_0x08[0x4];
+  bool initialized;
+  char unknown_0x0d[0xb];
+  int *unknown_0x18;
+  int *unknown_0x1c;
+  int *unknown_0x20;
+  int *unknown_0x24;
+  char unknown_0x28[0x2c];
+  undefined4 unknown_0x54;
+};
+
 #pragma code_seg(".text$00690CB0")
-char __fastcall Shutdown_00690CB0(int arg1)
+bool cSC4BudgetSimulator_00690CB0::Shutdown()
 {
     int *pi1;
     int i2;
@@ -570,24 +587,24 @@ char __fastcall Shutdown_00690CB0(int arg1)
     int i4;
     undefined3 extraout_var;
     int i6;
-    if (*(char *)(arg1 + 0xc) != '\0')
+    if (initialized)
     {
         {
             AR690 loc_4;
-            *(undefined1 *)(arg1 + 0xc) = 0;
+            initialized = false;
             loc_4.p = 0;
             pi3 = (int *)FUN_008793ec();
             if (pi3 != (int *)0x0)
             {
                 VC3(pi3,5,0xebe0e860,0xe898ed03,&loc_4);
             }
-            FUN_0058df10(arg1,loc_4.p);
+            FUN_0058df10(this,loc_4.p);
             loc_4.Rel();
         }
         pi3 = *(int **)&DAT_00b43cac;
         if (pi3 != (int *)0x0)
         {
-            i4 = 4 + arg1;
+            i4 = (int)&unknown_0x04;
             VC2(pi3,8,i4,0xcbf31943);
             VC1(pi3,4,0xcbf31943);
             VC2(pi3,8,i4,0x4ab87766);
@@ -595,32 +612,32 @@ char __fastcall Shutdown_00690CB0(int arg1)
             VC2(pi3,8,i4,0x493f4fe6);
             VC1(pi3,4,0x493f4fe6);
         }
-        if (*(int **)(arg1 + 0x18) != (int *)0x0)
+        if (unknown_0x18 != (int *)0x0)
         {
-            VC0(*(int **)(arg1 + 0x18),2);
-            *(undefined4 *)(arg1 + 0x18) = 0;
+            VC0(unknown_0x18,2);
+            unknown_0x18 = 0;
         }
-        if (*(int **)(arg1 + 0x1c) != (int *)0x0)
+        if (unknown_0x1c != (int *)0x0)
         {
-            i4 = arg1 + 4;
-            VC2(*(int **)(arg1 + 0x1c),6,i4,0x26d31ec4);
-            VC2(*(int **)(arg1 + 0x1c),6,i4,0x29222f02);
-            VC2(*(int **)(arg1 + 0x1c),6,i4,0x8dac3e8);
-            VC2(*(int **)(arg1 + 0x1c),6,i4,0x8dac3e7);
-            VC0(*(int **)(arg1 + 0x1c),2);
-            *(undefined4 *)(arg1 + 0x1c) = 0;
+            i4 = (int)&unknown_0x04;
+            VC2(unknown_0x1c,6,i4,0x26d31ec4);
+            VC2(unknown_0x1c,6,i4,0x29222f02);
+            VC2(unknown_0x1c,6,i4,0x8dac3e8);
+            VC2(unknown_0x1c,6,i4,0x8dac3e7);
+            VC0(unknown_0x1c,2);
+            unknown_0x1c = 0;
         }
-        if (*(int **)(arg1 + 0x20) != (int *)0x0)
+        if (unknown_0x20 != (int *)0x0)
         {
-            VC0(*(int **)(arg1 + 0x20),2);
-            *(undefined4 *)(arg1 + 0x20) = 0;
+            VC0(unknown_0x20,2);
+            unknown_0x20 = 0;
         }
-        if (*(int **)(arg1 + 0x24) != (int *)0x0)
+        if (unknown_0x24 != (int *)0x0)
         {
-            VC0(*(int **)(arg1 + 0x24),2);
-            *(undefined4 *)(arg1 + 0x24) = 0;
+            VC0(unknown_0x24,2);
+            unknown_0x24 = 0;
         }
-        pi3 = (int *)(arg1 + 0x54);
+        pi3 = (int *)(&unknown_0x54);
         for (It690 it((*(TN690 **)pi3)->left); it != It690(*(TN690 **)pi3); ++it)
         {
             pi1 = it._M_node->val;
@@ -638,10 +655,10 @@ char __fastcall Shutdown_00690CB0(int arg1)
         pi3 = (int *)VC0(*(uint**)&DAT_00b43cec,50);
         if (pi3 != (int *)0x0)
         {
-            VC1(pi3,20,arg1 + 4);
+            VC1(pi3,20,&unknown_0x04);
         }
     }
-    return 1;
+    return true;
 }
 #pragma code_seg()
 

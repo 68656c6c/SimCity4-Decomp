@@ -4,13 +4,8 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct cRZRect
-{
-	int left, top, right, bottom;
-	bool Contains(int x, int y) const { return x >= left && y >= top && x < right && y < bottom; }
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-};
+#include "cRZRect.h"
+
 class cGZWinColorPicker2_00665130                                      // the window base classes are not declared
 {
 public:

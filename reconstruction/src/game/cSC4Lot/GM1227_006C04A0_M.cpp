@@ -59,7 +59,6 @@ int GetLotOccupants_006BFF70(...);
 void  FUN_006bfff0(undefined4 *arg1);
 char __fastcall FUN_006c0370(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006c03e0(int *arg1, int _edx, int *arg2, int arg3, int arg4, int *arg5, int arg6);
-short __fastcall GetPopulation_006C04A0(int arg1, int _edx, uint arg2);
 undefined2 __fastcall GetTravelPopulation_006C0510(int arg1, int _edx, undefined4 arg2);
 void __fastcall ResetTravelPopulation_006C0550(int arg1);
 int FUN_006c0800(...);
@@ -161,14 +160,23 @@ extern undefined PTR_PTR_00ab1800;
 #include <vector>
 typedef std::map<unsigned int, short> PopMap_6c0;
 typedef std::vector<PopMap_6c0> PopVec_6c0;
-#pragma code_seg(".text$006C04A0")
-short __fastcall GetPopulation_006C04A0(int arg1, int _edx, uint arg2)
+class cSC4Lot_006C04A0
 {
-    PopVec_6c0& v = *(PopVec_6c0*)(arg1 + 0x54);
+public:
+  short GetPopulation(uint type);
+
+  char unknown_0x00[0x54];
+  PopVec_6c0 populations;
+};
+
+#pragma code_seg(".text$006C04A0")
+short cSC4Lot_006C04A0::GetPopulation(uint type)
+{
+    PopVec_6c0& v = populations;
     short loc_4 = 0;
     for (PopVec_6c0::iterator it = v.begin(); it != v.end(); ++it)
     {
-        PopMap_6c0::iterator f = it->find(arg2);
+        PopMap_6c0::iterator f = it->find(type);
         if (f != it->end())
         {
             loc_4 = loc_4 + f->second;

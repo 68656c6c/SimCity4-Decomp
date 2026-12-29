@@ -45,7 +45,6 @@ int __fastcall FUN_006c43d0(int *arg1, int _edx, int *arg2, float arg3, char arg
 void __fastcall LevelBorderingVertices_006C44B0(int arg1, int _edx, undefined4 *arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 undefined4 __fastcall FUN_006c44f0(int *arg1, int _edx, undefined4 *arg2, undefined4 arg3, float arg4, undefined4 arg5);
 int __fastcall FUN_006c4630(float arg1, int _edx, int *arg2);
-char __fastcall TestDesirability_006C47C0(int arg1, int _edx, int *arg2, int arg3, int arg4);
 int __fastcall FUN_006c49d0(int *arg1);
 undefined4 __fastcall FUN_006c4a00(undefined4 arg1, int _edx, byte arg2);
 uint __fastcall FUN_006c5460(int *arg1, int _edx, int arg2, int *arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
@@ -151,9 +150,20 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cSC4LotDeveloper_006C47C0
+{
+public:
+  char TestDesirability(int *building, int cellX, int cellZ);
+
+  char unknown_0x00[0x18];
+  int *unknown_0x18;
+  char unknown_0x1c[0xb0];
+  float unknown_0xcc;
+};
+
 #pragma code_seg(".text$006C47C0")
 struct Rnd47 { char d[0x18]; Rnd47(uint seed); int Range(int lo, int hi); };
-char __fastcall TestDesirability_006C47C0(int arg1, int _edx, int *arg2, int arg3, int arg4)
+char cSC4LotDeveloper_006C47C0::TestDesirability(int *building, int cellX, int cellZ)
 {
     int i1;
     char c2;
@@ -163,7 +173,7 @@ char __fastcall TestDesirability_006C47C0(int arg1, int _edx, int *arg2, int arg
     undefined4 u6;
     undefined4 *pu7;
     int i8;
-    pi4 = (int *)VC0(arg2,3);
+    pi4 = (int *)VC0(building,3);
     pi5 = (int *)VC1(pi4,9,0xc999e206);
     if (pi5 == (int *)0x0)
     {
@@ -173,14 +183,14 @@ char __fastcall TestDesirability_006C47C0(int arg1, int _edx, int *arg2, int arg
     pi4 = (int *)VC0(pi5,5);
     pi5 = (int *)VC0(pi4,73);
     i1 = *pi5;
-    c2 = VC0(arg2,37);
+    c2 = VC0(building,37);
     if (c2 != '\0')
     {
-        u6 = VC1(arg2,46,0);
-        pu7 = (undefined4 *)VC1(*(int **)(arg1 + 0x18),39,u6);
-        u6 = VC0(arg2,41);
-        u6 = VC2(*(int **)(arg1 + 0x18),30,*pu7,u6);
-        pi5 = (int *)VC1(*(int **)(arg1 + 0x18),32,u6);
+        u6 = VC1(building,46,0);
+        pu7 = (undefined4 *)VC1(unknown_0x18,39,u6);
+        u6 = VC0(building,41);
+        u6 = VC2(unknown_0x18,30,*pu7,u6);
+        pi5 = (int *)VC1(unknown_0x18,32,u6);
         if (pi5 != (int *)0x0)
         {
             i8 = VC0(pi5,7);
@@ -189,10 +199,10 @@ char __fastcall TestDesirability_006C47C0(int arg1, int _edx, int *arg2, int arg
                 return '\x01';
             }
             int * c_263 = (int *)VC0(pi5,13);
-            sVar3 = VC2(c_263,7,arg3,arg4);
-            if ((float)(int)sVar3 * 0.01f < *(float *)(arg1 + 0xcc))
+            sVar3 = VC2(c_263,7,cellX,cellZ);
+            if ((float)(int)sVar3 * 0.01f < unknown_0xcc)
             {
-                Rnd47 rnd((uint)arg3 * 0x10000 + arg4);
+                Rnd47 rnd((uint)cellX * 0x10000 + cellZ);
                 i8 = rnd.Range(0,7);
                 uint n1 = i1 + 1U;
                 VC1(pi4,26,n1);

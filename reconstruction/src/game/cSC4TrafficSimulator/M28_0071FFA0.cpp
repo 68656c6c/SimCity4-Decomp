@@ -56,13 +56,6 @@ int FUN_0071e0e0(...);
 int FUN_0071e1b0(...);
 int FUN_0071f7c0(...);
 undefined4  GetSimulatorType_0071FFA0();
-float10 __fastcall GetTripScale_0071FFB0(int arg1);
-float10 __fastcall GetTripScaleForDisplay_0071FFC0(int arg1);
-float10 __fastcall GetLastMonthlyIncome_0071FFD0(int arg1);
-float10 __fastcall GetFreightScalingFactor_0071FFE0(int arg1);
-undefined4 __fastcall GetFerryTerminalCount_0071FFF0(int arg1, int _edx, int arg2);
-int __fastcall GetTrafficStats_00720000(int arg1);
-undefined4 __fastcall GetDesiredLotInsertionPoint_00720010(int arg1);
 int FUN_00411870(...);
 int FUN_00413e60(...);
 int FUN_00426a60(...);
@@ -168,47 +161,76 @@ undefined4  GetSimulatorType_0071FFA0()
   return 0x88027f0d;
 }
 
-#pragma code_seg(".text$0071FFB0")
-float10 __fastcall GetTripScale_0071FFB0(int arg1)
+class cSC4TrafficSimulator_0071FFB0
 {
-  return (float10)*(float *)(arg1 + 0xc54);
+public:
+  float GetTripScale();
+  float GetTripScaleForDisplay();
+  float GetLastMonthlyIncome();
+  float GetFreightScalingFactor();
+  int GetFerryTerminalCount(int type);
+  void *GetTrafficStats();
+  uint GetDesiredLotInsertionPoint();
+
+  char unknown_0x000[0x128];
+  int ferryTerminalCounts[1]; // more than one; the number is not known
+  char unknown_0x12c[0xb8];
+  undefined4 trafficStats;
+  char unknown_0x1e8[0x5a0];
+  float lastMonthlyIncome;
+  char unknown_0x78c[0x88];
+  int unknown_0x814;
+  char unknown_0x818[0xec];
+  uint desiredLotInsertionPoint;
+  char unknown_0x908[0x34c];
+  float tripScale;
+  char unknown_0xc58[0x9c];
+  float freightScalingFactor;
+  char unknown_0xcf8[0x4];
+  float tripScaleForDisplay;
+};
+
+#pragma code_seg(".text$0071FFB0")
+float cSC4TrafficSimulator_0071FFB0::GetTripScale()
+{
+  return tripScale;
 }
 
 #pragma code_seg(".text$0071FFC0")
-float10 __fastcall GetTripScaleForDisplay_0071FFC0(int arg1)
+float cSC4TrafficSimulator_0071FFB0::GetTripScaleForDisplay()
 {
-  return (float10)*(float *)(arg1 + 0xcfc);
+  return tripScaleForDisplay;
 }
 
 #pragma code_seg(".text$0071FFD0")
-float10 __fastcall GetLastMonthlyIncome_0071FFD0(int arg1)
+float cSC4TrafficSimulator_0071FFB0::GetLastMonthlyIncome()
 {
-  return (float10)*(float *)(arg1 + 0x788);
+  return lastMonthlyIncome;
 }
 
 #pragma code_seg(".text$0071FFE0")
-float10 __fastcall GetFreightScalingFactor_0071FFE0(int arg1)
+float cSC4TrafficSimulator_0071FFB0::GetFreightScalingFactor()
 {
-  return (float10)*(float *)(arg1 + 0xcf4);
+  return freightScalingFactor;
 }
 
 #pragma code_seg(".text$0071FFF0")
-undefined4 __fastcall GetFerryTerminalCount_0071FFF0(int arg1, int _edx, int arg2)
+int cSC4TrafficSimulator_0071FFB0::GetFerryTerminalCount(int type)
 {
-  return *(undefined4 *)(arg1 + 0x128 + arg2 * 4);
+  return ferryTerminalCounts[type];
 }
 
 #pragma code_seg(".text$00720000")
-int __fastcall GetTrafficStats_00720000(int arg1)
+void *cSC4TrafficSimulator_0071FFB0::GetTrafficStats()
 {
-  return arg1 + 0x1e4;
+  return &trafficStats;
 }
 
 #pragma code_seg(".text$00720010")
-undefined4 __fastcall GetDesiredLotInsertionPoint_00720010(int arg1)
+uint cSC4TrafficSimulator_0071FFB0::GetDesiredLotInsertionPoint()
 {
-  if (*(int *)(arg1 + 0x814) == 1) {
-    return *(undefined4 *)(arg1 + 0x904);
+  if (unknown_0x814 == 1) {
+    return desiredLotInsertionPoint;
   }
   return 0;
 }

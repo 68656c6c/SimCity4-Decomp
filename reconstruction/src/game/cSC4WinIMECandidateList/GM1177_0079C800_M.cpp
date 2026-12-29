@@ -434,7 +434,6 @@ undefined1 __fastcall IsPointInWindowWindowCoordinates_0079C5C0(int *arg1, int _
 undefined4 * __fastcall FUN_0079c6a0(undefined4 *arg1);
 void  FUN_0079c730(...);
 undefined4 * __fastcall FUN_0079c780(undefined4 *arg1, int _edx, byte arg2);
-char __fastcall Init_0079C800(int arg1);
 void __fastcall FUN_0079c9d0(int *arg1, int _edx, void *arg2, void *arg3);
 uint FUN_00407fa0(...);
 uint FUN_00408c20(...);
@@ -516,38 +515,54 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 struct SLB79C { int a; int v; char pad_0xad[0x28]; void Ctor(uint p0, uint p1, uint p2, int p3, int p4); void Dtor(); };
+class cSC4WinIMECandidateList_0079C800
+{
+public:
+  char Init();
+
+  char unknown_0x000[0x4];
+  undefined4 unknown_0x004;
+  char unknown_0x008[0xd4];
+  undefined4 unknown_0x0dc;
+  char unknown_0x0e0[0x6c];
+  int *unknown_0x14c;
+  char unknown_0x150[0x4];
+  uint unknown_0x154;
+  uint unknown_0x158;
+};
+
 #pragma code_seg(".text$0079C800")
-char __fastcall Init_0079C800(int arg1)
+char cSC4WinIMECandidateList_0079C800::Init()
 {
 
   undefined4 u1;
   SLB79C buf;
 
   FUN_00994554();
-  VC2((int *)(arg1 + 4),68,4,1);
+  VC2((int *)(&unknown_0x004),68,4,1);
   buf.Ctor(0x856ddbac,0x46a006b0,0x144161c0,1,0);
-  VC2((int *)(arg1 + 0xdc),13,2,buf.v);
-  VC3(*(int **)(arg1 + 0x14c),30,4,1,1);
-  VC1(*(int **)(arg1 + 0x14c),12,2);
-  VC1(*(int **)(arg1 + 0x14c),12,4);
-  VC1(*(int **)(arg1 + 0x14c),12,0x200);
-  VC1(*(int **)(arg1 + 0x14c),12,0x20);
-  VC1(*(int **)(arg1 + 0x14c),12,0x40);
-  VC1(*(int **)(arg1 + 0x14c),12,0x100);
-  VC1(*(int **)(arg1 + 0x14c),10,0x1000);
-  VC1(*(int **)(arg1 + 0x14c),12,1);
-  VC1(*(int **)(arg1 + 0x14c),10,0x80000);
-  VC4(*(int **)(arg1 + 0x14c),26,4,4,4,8);
-  u1 = VC3((int *)(arg1 + 4),108,0x30,0x3e,0x59);
-  *(undefined4 *)(arg1 + 0x154) = u1;
-  u1 = VC3((int *)(arg1 + 4),108,0xff,0xff,0xff);
-  *(undefined4 *)(arg1 + 0x158) = u1;
-  VC2(*(int **)(arg1 + 0x14c),17,*(undefined4 *)(arg1 + 0x154),0);
-  VC2(*(int **)(arg1 + 0x14c),17,0x40000000,1);
-  VC2(*(int **)(arg1 + 0x14c),17,*(undefined4 *)(arg1 + 0x154),2);
-  VC2(*(int **)(arg1 + 0x14c),17,0x40000000,3);
-  VC2(*(int **)(arg1 + 0x14c),17,*(undefined4 *)(arg1 + 0x154),4);
-  VC2(*(int **)(arg1 + 0x14c),17,0x40000000,5);
+  VC2((int *)(&unknown_0x0dc),13,2,buf.v);
+  VC3(unknown_0x14c,30,4,1,1);
+  VC1(unknown_0x14c,12,2);
+  VC1(unknown_0x14c,12,4);
+  VC1(unknown_0x14c,12,0x200);
+  VC1(unknown_0x14c,12,0x20);
+  VC1(unknown_0x14c,12,0x40);
+  VC1(unknown_0x14c,12,0x100);
+  VC1(unknown_0x14c,10,0x1000);
+  VC1(unknown_0x14c,12,1);
+  VC1(unknown_0x14c,10,0x80000);
+  VC4(unknown_0x14c,26,4,4,4,8);
+  u1 = VC3((int *)(&unknown_0x004),108,0x30,0x3e,0x59);
+  unknown_0x154 = u1;
+  u1 = VC3((int *)(&unknown_0x004),108,0xff,0xff,0xff);
+  unknown_0x158 = u1;
+  VC2(unknown_0x14c,17,unknown_0x154,0);
+  VC2(unknown_0x14c,17,0x40000000,1);
+  VC2(unknown_0x14c,17,unknown_0x154,2);
+  VC2(unknown_0x14c,17,0x40000000,3);
+  VC2(unknown_0x14c,17,unknown_0x154,4);
+  VC2(unknown_0x14c,17,0x40000000,5);
   buf.Dtor();
   return 1;
 }

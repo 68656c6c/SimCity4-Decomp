@@ -258,7 +258,6 @@ undefined4  OnMouseMove_004D7AC0(undefined4 arg1, undefined4 arg2);
 undefined4 __fastcall QueryInterface_004D7AF0(int *arg1, int _edx, int arg2, int *arg3);
 void __fastcall FUN_004d7b60(int *arg1);
 undefined4  FUN_004d7baa();
-bool __fastcall Init_004D7BE0(int arg1);
 undefined4  FUN_004d7cc0(int *arg1);
 int * __fastcall FUN_004d7e50(int *arg1, int _edx, uint arg2, undefined1 arg3);
 undefined4 * __fastcall FUN_004d7ed0(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3);
@@ -407,8 +406,26 @@ struct V4 { virtual int s0(int,int,int,int); virtual int s1(int,int,int,int); vi
 #define VC3(o,n,a,b,c) ((V3*)(o))->s##n((int)(a),(int)(b),(int)(c))
 #define VC4(o,n,a,b,c,d) ((V4*)(o))->s##n((int)(a),(int)(b),(int)(c),(int)(d))
 struct VIC_4d7 { void Init(); };
+class cSC4ViewInputControlSignTool_004D7BE0
+{
+public:
+  bool Init();
+
+  char unknown_0x00[0x4];
+  bool initialized;
+  char unknown_0x05[0x7];
+  uint unknown_0x0c;
+  uint unknown_0x10;
+  char unknown_0x14[0x14];
+  void *unknown_0x28;
+  char unknown_0x2c[0x38];
+  int unknown_0x64;
+  char unknown_0x68[0x14];
+  int *unknown_0x7c;
+};
+
 #pragma code_seg(".text$004D7BE0")
-bool __fastcall Init_004D7BE0(int arg1)
+bool cSC4ViewInputControlSignTool_004D7BE0::Init()
 {
   int *pi1;
   int u2;
@@ -416,23 +433,23 @@ bool __fastcall Init_004D7BE0(int arg1)
   int *piStack_8;
   int *loc_4;
   
-  if (*(char *)(arg1 + 4) == '\0') {
-    *(undefined4 *)(arg1 + 0xc) = 0x8b4ce5a0;
-    *(undefined4 *)(arg1 + 0x10) = 0x6b72fecf;
+  if (!initialized) {
+    unknown_0x0c = 0x8b4ce5a0;
+    unknown_0x10 = 0x6b72fecf;
     u2 = FUN_00940da8();
-    *(int *)(arg1 + 100) = u2;
+    unknown_0x64 = u2;
     loc_4 = (int *)0x0;
     pi3 = (int *)FUN_008793ec();
     if (pi3 != (int *)0x0) {
       VC3(pi3,5,0x27ebfffd,0x7ec0010,&loc_4);
     }
     pi1 = loc_4;
-    pi3 = *(int **)(arg1 + 0x7c);
+    pi3 = unknown_0x7c;
     if (loc_4 != pi3) {
       if (loc_4 != (int *)0x0) {
         VC0(loc_4,1);
       }
-      *(int **)(arg1 + 0x7c) = pi1;
+      unknown_0x7c = pi1;
       if (pi3 != (int *)0x0) {
         VC0(pi3,2);
       }
@@ -443,10 +460,10 @@ bool __fastcall Init_004D7BE0(int arg1)
       VC3(pi3,5,0x64063387,0xc1085722,&piStack_8);
     }
     if (piStack_8 != (int *)0x0) {
-      VC2(piStack_8,5,arg1 + 0x28,0xbe10a20);
+      VC2(piStack_8,5,&unknown_0x28,0xbe10a20);
     }
     VC1(DAT_00b43db8,8,1);
-    ((VIC_4d7*)arg1)->Init();
+    reinterpret_cast<VIC_4d7*>(this)->Init();
     FUN_004d7b60((int*)&piStack_8);
     FUN_004d7b60((int*)&loc_4);
   }

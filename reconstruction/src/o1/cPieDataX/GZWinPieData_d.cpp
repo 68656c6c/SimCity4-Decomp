@@ -4,19 +4,11 @@
 #include <stddef.h>
 #include <vector>
 #include "gzcom.h"
+#include "cRZRect.h"
 
 template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template<> struct Fill<0> {};
-
-struct cRZPoint { int32_t x, y; };
-
-struct cRZRect
-{
-	void Unite(const cRZRect *a, const cRZRect *b);   // 0x005DC980
-	bool Contains(const cRZPoint *p) const;   // 0x0094BD38
-	int32_t left, top, right, bottom;
-};
 
 class cPieTextObj : public cIGZUnknown
 {
@@ -424,7 +416,7 @@ bool cPieWinHit::HitTest(const cRZPoint *pt, int32_t *outId)
 		{
 			cRZRect r;
 			data.ItemRect(j, i, &r);
-			if (r.Contains(pt))
+			if (r.ContainsInclusive(pt))
 			{
 				V41(0xC);
 				cPieSelection *sel = selection;

@@ -4,22 +4,7 @@
 #include <stddef.h>
 #include <vector>
 #include "cRZString.h"
-
-struct cRZPoint
-{
-	bool operator==(const cRZPoint &other) const;   // 0x00798070
-
-	int32_t x, y;
-};
-
-struct cRZRect
-{
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	void Inset(int32_t dx, int32_t dy) { left += dx; right -= dx; top += dy; bottom -= dy; }
-
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 class cIGZBuffer : public cIGZUnknown
 {

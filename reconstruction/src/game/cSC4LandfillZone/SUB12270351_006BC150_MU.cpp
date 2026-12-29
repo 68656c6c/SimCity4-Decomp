@@ -3,18 +3,11 @@
 // and the old ones are copied back.
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 #define SLOTS4_006BC150(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define SLOTS16_006BC150(a) SLOTS4_006BC150(a##0) SLOTS4_006BC150(a##1) SLOTS4_006BC150(a##2) SLOTS4_006BC150(a##3)
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	int Width() const { return right - left + 1; }
-	int Height() const { return bottom - top + 1; }
-};
 void *GameNew_006BC150(uint32_t size);   // 0x005E55E0
 void GameDelete_006BC150(void *p);       // 0x005E5620
 // one bit for each cell
@@ -47,7 +40,8 @@ public:
 class cSC4CellRegion_006BC150
 {
 public:
-	cSC4CellRegion_006BC150(const cRZRect &bounds, bool fill) : mBounds(bounds), mCells_006BC150(bounds.Width(), bounds.Height(), fill) {}
+	// (right and bottom belong to the rectangle here, hence + 1)
+	cSC4CellRegion_006BC150(const cRZRect &bounds, bool fill) : mBounds(bounds), mCells_006BC150(bounds.Width() + 1, bounds.Height() + 1, fill) {}
 	void *operator new(size_t size) { return GameNew_006BC150(size); }
 	void operator delete(void *p) { GameDelete_006BC150(p); }
 	bool Contains(int x, int z) const

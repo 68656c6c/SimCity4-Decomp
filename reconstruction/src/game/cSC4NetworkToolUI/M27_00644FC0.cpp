@@ -31,14 +31,12 @@ int FUN_00644530(...);
 int FUN_00644710(...);
 int FUN_00644b20(...);
 undefined4 __fastcall QueryInterface_00644F40(int *arg1, int _edx, uint arg2, int *arg3);
-undefined1 __fastcall IsActive_00644FC0(int arg1);
 uint  FUN_00645090(int *arg1, int *arg2);
 int FUN_00645130(...);
 int *  FUN_00645180(int *arg1, int *arg2, int *arg3);
 int FUN_00645240(...);
 void __fastcall EnterUI_00645310(int arg1);
 void __fastcall LeaveUI_00645340(int arg1);
-void __fastcall AttachToView_006457C0(int arg1, int _edx, undefined4 arg2);
 int FUN_00645a60(...);
 int LastDragDirection_00645BE0(...);
 int FUN_00645ca0(...);
@@ -64,7 +62,6 @@ int FUN_006473d0(...);
 int FUN_006473e0(...);
 undefined4 __fastcall FUN_006474f0(int arg1);
 void __fastcall FUN_00647530(int arg1, int _edx, int *arg2);
-undefined4 __fastcall GetVehicleManager_00647570(int arg1);
 int FUN_006476f0(...);
 int FUN_00647790(...);
 int FUN_006477f0(...);
@@ -222,18 +219,31 @@ void  FUN_00647b40();
 void __fastcall FUN_00647e60(undefined4 arg1, int _edx, int *arg2);
 int __fastcall FUN_00648000(int arg1);
 
-#pragma code_seg(".text$00644FC0")
-undefined1 __fastcall IsActive_00644FC0(int arg1)
+class cISC4VehicleManager;
+
+class cSC4NetworkToolUI_00644FC0
 {
-  return *(undefined1 *)(arg1 + 0x25);
+public:
+  bool IsActive();
+  void AttachToView(void *newView);
+
+  char unknown_0x00[0x1c];
+  void *view;
+  char unknown_0x20[0x5];
+  bool active;
+};
+
+#pragma code_seg(".text$00644FC0")
+bool cSC4NetworkToolUI_00644FC0::IsActive()
+{
+  return active;
 }
 
 #pragma code_seg(".text$006457C0")
-void __fastcall AttachToView_006457C0(int arg1, int _edx, undefined4 arg2)
+void cSC4NetworkToolUI_00644FC0::AttachToView(void *newView)
 {
   FUN_00645570();
-  *(undefined4 *)(arg1 + 0x1c) = arg2;
-  return;
+  view = newView;
 }
 
 #pragma code_seg(".text$006472D0")
@@ -242,10 +252,19 @@ undefined4  FUN_006472d0()
   return 0x8a4bd52b;
 }
 
-#pragma code_seg(".text$00647570")
-undefined4 __fastcall GetVehicleManager_00647570(int arg1)
+class cSC4City_00647570
 {
-  return *(undefined4 *)(arg1 + 0x1d0);
+public:
+  cISC4VehicleManager *GetVehicleManager();
+
+  char unknown_0x000[0x1d0];
+  cISC4VehicleManager *vehicleManager;
+};
+
+#pragma code_seg(".text$00647570")
+cISC4VehicleManager *cSC4City_00647570::GetVehicleManager()
+{
+  return vehicleManager;
 }
 
 #pragma code_seg(".text$00647830")

@@ -48,7 +48,6 @@ int FUN_00655f10(...);
 void __fastcall FUN_00656150(int *arg1);
 void  FUN_00657730();
 void __fastcall CreateNetworkOccupant_00657740(int *arg1, int _edx, undefined4 arg2, undefined4 *arg3, undefined4 arg4, undefined4 arg5);
-undefined1 __fastcall Init_00657770(int arg1);
 float10 __fastcall GetNetworkVertexHt_00657790(int arg1, int _edx, float arg2);
 undefined4  FUN_006577d0();
 undefined4  FUN_006577e0();
@@ -312,14 +311,23 @@ undefined4  FUN_00654e70()
   return 0x8a139184;
 }
 
-#pragma code_seg(".text$00657770")
-undefined1 __fastcall Init_00657770(int arg1)
+class cSC4UndergroundNetworkTool_00657770
 {
-  if (*(char *)(arg1 + 0x368) == '\0') {
-    *(undefined1 *)(arg1 + 0x368) = 1;
+public:
+  bool Init();
+
+  char unknown_0x000[0x368];
+  bool initialized;
+};
+
+#pragma code_seg(".text$00657770")
+bool cSC4UndergroundNetworkTool_00657770::Init()
+{
+  if (!initialized) {
+    initialized = true;
     FUN_006269c0();
   }
-  return 1;
+  return true;
 }
 
 #pragma code_seg(".text$006577D0")

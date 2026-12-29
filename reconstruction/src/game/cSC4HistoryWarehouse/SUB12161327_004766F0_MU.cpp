@@ -12,7 +12,7 @@ struct cSC4HistoryWarehouse_00a8ccb4_VT_004766F0 {        // vtable 00a8ccb4, 14
     virtual int QueryInterface(int, int);   // +0x0
     virtual int AddRef();   // +0x4
     virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
+    virtual char Init();   // +0xc
     virtual int Shutdown();   // +0x10
     virtual int GetCount(int, int, int, int);   // +0x14
     virtual int GetTrend_004766F0(int, int, int, int, int);   // +0x18
@@ -28,7 +28,7 @@ struct cISC4HistoryWarehouse_VT_004766F0 {        // interface of cSC4HistoryWar
     virtual int QueryInterface(int, int);   // +0x0
     virtual int AddRef();   // +0x4
     virtual int Release();   // +0x8
-    virtual int Init();   // +0xc
+    virtual char Init();   // +0xc
     virtual int Shutdown();   // +0x10
     virtual int GetCount(int, int, int, int);   // +0x14
     virtual int GetTrend_004766F0(int, int, int, int, int);   // +0x18
@@ -50,21 +50,24 @@ extern Sv373c_004766F0 *DAT_00b43ccc_004766F0;
 extern Sv373d_004766F0 *DAT_00b43d5c_004766F0;
 extern char VT_00a80810_004766F0;
 void __cdecl RZFree373_004766F0(void *p);
-struct T373b_004766F0 {
-    int x0;
-    int x4;
-    int x8, xc, x10, x14;
-    char x18;
-    char pad[7];
-    int x20;
-    char F_004766F0();
+class cSC4HistoryWarehouse_004766F0 : public cSC4HistoryWarehouse_00a8ccb4_VT_004766F0
+{
+public:
+  char Init();
+
+  int unknown_0x04;
+  char unknown_0x08[0x10];
+  char unknown_0x18;
+  char unknown_0x19[0x7];
+  int unknown_0x20;
 };
+
 #pragma code_seg(".text$004766F0")
-char __fastcall Init_004766F0(T373b_004766F0 *t)
+char cSC4HistoryWarehouse_004766F0::Init()
 {
     Sv373c_004766F0 *s = DAT_00b43ccc_004766F0;
-    s->Reg(t ? &t->x4 : 0, 0x89efa536);
-    s->Reg(t ? &t->x4 : 0, 0x89efa537);
+    s->Reg(this ? &unknown_0x04 : 0, 0x89efa536);
+    s->Reg(this ? &unknown_0x04 : 0, 0x89efa537);
     Sv373d_004766F0 *u = DAT_00b43d5c_004766F0;
     char flag;
     Rs373b_004766F0 r;
@@ -74,10 +77,10 @@ char __fastcall Init_004766F0(T373b_004766F0 *t)
     r.s.Ctor(name, name + 20, &flag);
     r.vt = &VT_00a80810_004766F0;
     r.x = 0;
-    u->Set(t ? &t->x4 : 0, 4, &r, 3);
-    u->Set(t ? &t->x4 : 0, 7, &r, 3);
-    t->x20 = 0;
-    t->x18 = 1;
+    u->Set(this ? &unknown_0x04 : 0, 4, &r, 3);
+    u->Set(this ? &unknown_0x04 : 0, 7, &r, 3);
+    unknown_0x20 = 0;
+    unknown_0x18 = 1;
     r.vt = &VT_00a80810_004766F0;
     if (r.s.p) RZFree373_004766F0(r.s.p);
     return 1;

@@ -47,16 +47,12 @@ undefined4  FUN_00648f40();
 undefined4 __fastcall FUN_00648f50(undefined4 arg1, int _edx, byte arg2);
 int __fastcall FUN_00649190(int arg1);
 void __fastcall SetHighlight_006491E0(int arg1, int _edx, int arg2);
-void __fastcall GetCell_00649210(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 bool __fastcall FUN_00649230(int arg1);
-undefined1 __fastcall IsPreview_00649240(int arg1);
 undefined4  FUN_00649260();
 void __fastcall Shutdown_00649270(int arg1);
 void __fastcall GetConnectedPoles_00649290(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined1 *arg4);
 void __fastcall FUN_006492d0(int arg1, int _edx, int *arg2, int *arg3, undefined1 arg4);
-void __fastcall GetCell_00649330(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 int QueryInterface_00649350(...);
-undefined1 __fastcall IsPreview_00649390(int arg1);
 void  FUN_006493b0(float *arg1, float *arg2, float *arg3, float *arg4, int arg5, int arg6);
 void  FUN_006497e0();
 int FUN_00649820(...);
@@ -66,7 +62,6 @@ int FUN_00649a00(...);
 void __fastcall FUN_00649b30(int arg1);
 /* WARNING: Removing unreachable block (ram,0x00649bb2) */ undefined4 __fastcall FUN_00649ba0(int arg1, int _edx, byte arg2, float *arg3);
 int __fastcall FUN_00649d80(int arg1);
-void __fastcall GetPosition_00649DA0(int arg1, int _edx, undefined4 *arg2);
 uint __fastcall FUN_00649dd0(int *arg1, int _edx, int arg2, undefined4 arg3);
 void __fastcall FUN_00649e60(int arg1, int _edx, int arg2);
 void __fastcall FUN_00649e80(int arg1, int _edx, char *arg2);
@@ -223,12 +218,24 @@ undefined4  FUN_00648f40()
   return 0x49c05b9f;
 }
 
-#pragma code_seg(".text$00649210")
-void __fastcall GetCell_00649210(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+class cSC4PowerPoleOccupant_00649210
 {
-  *arg2 = *(undefined4 *)(arg1 + 200);
-  *arg3 = *(undefined4 *)(arg1 + 0xcc);
-  return;
+public:
+  void GetCell(uint *x, uint *z);
+  bool IsPreview();
+
+  char unknown_0x000[0xc8];
+  uint cellX;
+  uint cellZ;
+  char unknown_0x0d0[0x48];
+  bool preview;
+};
+
+#pragma code_seg(".text$00649210")
+void cSC4PowerPoleOccupant_00649210::GetCell(uint *x, uint *z)
+{
+  *x = cellX;
+  *z = cellZ;
 }
 
 #pragma code_seg(".text$00649230")
@@ -238,9 +245,9 @@ bool __fastcall FUN_00649230(int arg1)
 }
 
 #pragma code_seg(".text$00649240")
-undefined1 __fastcall IsPreview_00649240(int arg1)
+bool cSC4PowerPoleOccupant_00649210::IsPreview()
 {
-  return *(undefined1 *)(arg1 + 0x118);
+  return preview;
 }
 
 #pragma code_seg(".text$00649260")
@@ -249,18 +256,30 @@ undefined4  FUN_00649260()
   return 0xc9c05c5d;
 }
 
-#pragma code_seg(".text$00649330")
-void __fastcall GetCell_00649330(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+class cSC4PowerLineOccupant_00649330
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x44);
-  *arg3 = *(undefined4 *)(arg1 + 0x48);
-  return;
+public:
+  void GetCell(uint *x, uint *z);
+  bool IsPreview();
+
+  char unknown_0x00[0x44];
+  uint cellX;
+  uint cellZ;
+  char unknown_0x4c[0x9];
+  bool preview;
+};
+
+#pragma code_seg(".text$00649330")
+void cSC4PowerLineOccupant_00649330::GetCell(uint *x, uint *z)
+{
+  *x = cellX;
+  *z = cellZ;
 }
 
 #pragma code_seg(".text$00649390")
-undefined1 __fastcall IsPreview_00649390(int arg1)
+bool cSC4PowerLineOccupant_00649330::IsPreview()
 {
-  return *(undefined1 *)(arg1 + 0x55);
+  return preview;
 }
 
 #pragma code_seg(".text$006499B0")
@@ -275,13 +294,22 @@ int __fastcall FUN_00649d80(int arg1)
   return (*(int *)(arg1 + 0xb0) - *(int *)(arg1 + 0xac)) / 0x2c;
 }
 
-#pragma code_seg(".text$00649DA0")
-void __fastcall GetPosition_00649DA0(int arg1, int _edx, undefined4 *arg2)
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4PowerPoleOccupant_00649DA0
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x98);
-  arg2[1] = *(undefined4 *)(arg1 + 0x9c);
-  arg2[2] = *(undefined4 *)(arg1 + 0xa0);
-  return;
+public:
+  void GetPosition(float *target);
+
+  char unknown_0x00[0x98];
+  float position[3];
+};
+
+#pragma code_seg(".text$00649DA0")
+void cSC4PowerPoleOccupant_00649DA0::GetPosition(float *target)
+{
+  target[0] = position[0];
+  target[1] = position[1];
+  target[2] = position[2];
 }
 
 #pragma code_seg(".text$00649E80")

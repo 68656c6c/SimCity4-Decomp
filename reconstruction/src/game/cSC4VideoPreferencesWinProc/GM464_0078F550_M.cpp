@@ -262,7 +262,6 @@ void  CreateCatalogItemList_0078EF30(undefined4 arg1, int *arg2, undefined4 arg3
 int *  FUN_0078f100(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 undefined4  FUN_0078f250(undefined4 arg1, int arg2, int arg3, int arg4, int arg5, undefined4 arg6, undefined4 arg7);
 undefined4  FUN_0078f3c0(int *arg1);
-void __fastcall SetPreferenceOptions_0078F550(int arg1);
 void __fastcall FUN_0078ff40(int *arg1);
 void __fastcall FUN_00791360(undefined4 *arg1);
 undefined4 __fastcall FUN_007913a0(int arg1);
@@ -374,7 +373,6 @@ struct V5_0078F550 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 #define VC4(o,n,a0,a1,a2,a3) ((V4_0078F550*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0078F550*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-struct S464W_0078F550 { int pad0; int* win; char* set; int pad0c; short f10; short f12; unsigned short f14; short f16; short f18; char f1a; char pad1b; short f1c; };
 struct AP464W_0078F550 {
   int* p;
   AP464W_0078F550():p(0){}
@@ -382,27 +380,54 @@ struct AP464W_0078F550 {
   void** Get(){ if(p){ int* t=p; p=0; VC0(t,2); } return (void**)&p; }
 };
 char FUN_009afebc(void*,int);
-#define Q464(id) (q=(int*)VC0(s->win,3), (char)VC3(q,37,(id),0x8810,p.Get()))
+#define Q464(id) (q=(int*)VC0(window,3), (char)VC3(q,37,(id),0x8810,p.Get()))
 #define C464(id) (Q464(id) && (char)VC0(p.p,8))
-#pragma code_seg(".text$0078F550")
-void __fastcall SetPreferenceOptions_0078F550(int arg1)
+struct VideoSettings
 {
-  S464W_0078F550* s=(S464W_0078F550*)arg1;
+  char options[0xf1c]; // one byte for each setting, at its offset
+  int screenWidth;
+  int screenHeight;
+  uint colorDepth;
+  char unknown_0xf28;
+};
+
+class cSC4VideoPreferencesWinProc_0078F550
+{
+public:
+  void SetPreferenceOptions();
+
+  char unknown_0x00[0x4];
+  int *window;
+  VideoSettings *settings;
+  char unknown_0x0c[0x4];
+  short unknown_0x10;
+  short unknown_0x12;
+  unsigned short unknown_0x14;
+  short unknown_0x16;
+  short unknown_0x18;
+  char unknown_0x1a;
+  char unknown_0x1b[0x1];
+  short unknown_0x1c;
+};
+
+#pragma code_seg(".text$0078F550")
+void cSC4VideoPreferencesWinProc_0078F550::SetPreferenceOptions()
+{
   AP464W_0078F550 p;
   int* q;
   int i;
-  if (C464(0x6a57da49)) s->set[0xf0d]=1;
-  if (C464(0x6a57da4a)) s->set[0xf0d]=2;
-  if (C464(0x6a57da4b)) s->set[0xf0d]=3;
-  if (C464(0x6a57da4c)) s->set[0xf0e]=1;
-  if (C464(0x6a57da4d)) s->set[0xf0e]=2;
-  if (C464(0x6a57da4e)) s->set[0xf0e]=3;
-  if (C464(0x6a57da4f)) s->set[0xf0f]=1;
-  if (C464(0x6a57da50)) s->set[0xf0f]=2;
-  if (C464(0x6a57da51)) s->set[0xf0f]=3;
-  if (C464(0x2ab6c373)) { s->set[0xf16]=1; if (s->f16!=0) s->f1a=1; }
-  if (C464(0x2ab6c374)) { s->set[0xf16]=2; if (s->f16!=1) s->f1a=1; }
-  if (C464(0x2ab6c375)) { s->set[0xf16]=3; if (s->f16!=2) s->f1a=1; }
+  if (C464(0x6a57da49)) settings->options[0xf0d]=1;
+  if (C464(0x6a57da4a)) settings->options[0xf0d]=2;
+  if (C464(0x6a57da4b)) settings->options[0xf0d]=3;
+  if (C464(0x6a57da4c)) settings->options[0xf0e]=1;
+  if (C464(0x6a57da4d)) settings->options[0xf0e]=2;
+  if (C464(0x6a57da4e)) settings->options[0xf0e]=3;
+  if (C464(0x6a57da4f)) settings->options[0xf0f]=1;
+  if (C464(0x6a57da50)) settings->options[0xf0f]=2;
+  if (C464(0x6a57da51)) settings->options[0xf0f]=3;
+  if (C464(0x2ab6c373)) { settings->options[0xf16]=1; if (unknown_0x16!=0) unknown_0x1a=1; }
+  if (C464(0x2ab6c374)) { settings->options[0xf16]=2; if (unknown_0x16!=1) unknown_0x1a=1; }
+  if (C464(0x2ab6c375)) { settings->options[0xf16]=3; if (unknown_0x16!=2) unknown_0x1a=1; }
   i=0;
   do {
     if (C464(i-0x547e212b)) goto found;
@@ -410,32 +435,32 @@ void __fastcall SetPreferenceOptions_0078F550(int arg1)
   } while (i<=2);
   goto done;
 found:
-  s->set[0xf28]=(char)i+1;
+  settings->unknown_0xf28=(char)i+1;
 done:
-  if (C464(0x0b85cf92)) s->set[0xf10]=1;
-  if (C464(0x2b85cf9f)) s->set[0xf10]=2;
-  if (C464(0x2b85cfaa)) s->set[0xf10]=3;
-  if (C464(0x6a57da57)) { s->set[0xf13]=1; if (s->f12!=1) { s->f1a=1; s->set[0xf0c]=1; } }
-  if (C464(0x6a57da58)) { s->set[0xf13]=0; if (s->f12!=0) { s->f1a=1; s->set[0xf0c]=1; } }
-  s->set[0xf11]=FUN_009afebc((void*)VC0(s->win,3),0x6a57da54)!=0;
+  if (C464(0x0b85cf92)) settings->options[0xf10]=1;
+  if (C464(0x2b85cf9f)) settings->options[0xf10]=2;
+  if (C464(0x2b85cfaa)) settings->options[0xf10]=3;
+  if (C464(0x6a57da57)) { settings->options[0xf13]=1; if (unknown_0x12!=1) { unknown_0x1a=1; settings->options[0xf0c]=1; } }
+  if (C464(0x6a57da58)) { settings->options[0xf13]=0; if (unknown_0x12!=0) { unknown_0x1a=1; settings->options[0xf0c]=1; } }
+  settings->options[0xf11]=FUN_009afebc((void*)VC0(window,3),0x6a57da54)!=0;
   if (Q464(0x6a57da55)) {
-    if ((char)VC0(p.p,8)) s->set[0xf12]=1; else s->set[0xf12]=0;
+    if ((char)VC0(p.p,8)) settings->options[0xf12]=1; else settings->options[0xf12]=0;
   }
   if (Q464(0x6a57da56)) {
-    if ((char)VC0(p.p,8)) { s->set[0xf15]=1; if (s->f1c!=0) s->f1a=1; }
-    else { s->set[0xf15]=0; if (s->f1c!=1) s->f1a=1; }
+    if ((char)VC0(p.p,8)) { settings->options[0xf15]=1; if (unknown_0x1c!=0) unknown_0x1a=1; }
+    else { settings->options[0xf15]=0; if (unknown_0x1c!=1) unknown_0x1a=1; }
   }
   if (Q464(0x6a57da60)) {
-    if ((char)VC0(p.p,8)) { s->set[0xf14]=1; if (s->f10!=1) s->f1a=1; }
-    else { s->set[0xf14]=0; if (s->f10!=0) s->f1a=1; }
+    if ((char)VC0(p.p,8)) { settings->options[0xf14]=1; if (unknown_0x10!=1) unknown_0x1a=1; }
+    else { settings->options[0xf14]=0; if (unknown_0x10!=0) unknown_0x1a=1; }
   }
-  s->set[0xf18]=FUN_009afebc((void*)VC0(s->win,3),0x0a8b7e00)!=0;
-  if (C464(0x6a57da5a)) { *(int*)(s->set+0xf1c)=800; *(int*)(s->set+0xf20)=600; if (s->f18!=0) s->f1a=1; }
-  if (C464(0x6a57da5b)) { *(int*)(s->set+0xf1c)=0x400; *(int*)(s->set+0xf20)=0x300; if (s->f18!=1) s->f1a=1; }
-  if (C464(0x6a57da5c)) { *(int*)(s->set+0xf1c)=0x500; *(int*)(s->set+0xf20)=0x400; if (s->f18!=2) s->f1a=1; }
-  if (C464(0x6a57da5d)) { *(int*)(s->set+0xf1c)=0x640; *(int*)(s->set+0xf20)=0x4b0; if (s->f18!=3) s->f1a=1; }
-  if (C464(0x2ab6c376)) { *(uint*)(s->set+0xf24)=0x10; if ((uint)s->f14!=*(uint*)(s->set+0xf24)) s->f1a=1; }
-  if (C464(0x2ab6c377)) { *(uint*)(s->set+0xf24)=0x20; if ((uint)s->f14!=*(uint*)(s->set+0xf24)) s->f1a=1; }
+  settings->options[0xf18]=FUN_009afebc((void*)VC0(window,3),0x0a8b7e00)!=0;
+  if (C464(0x6a57da5a)) { settings->screenWidth=800; settings->screenHeight=600; if (unknown_0x18!=0) unknown_0x1a=1; }
+  if (C464(0x6a57da5b)) { settings->screenWidth=0x400; settings->screenHeight=0x300; if (unknown_0x18!=1) unknown_0x1a=1; }
+  if (C464(0x6a57da5c)) { settings->screenWidth=0x500; settings->screenHeight=0x400; if (unknown_0x18!=2) unknown_0x1a=1; }
+  if (C464(0x6a57da5d)) { settings->screenWidth=0x640; settings->screenHeight=0x4b0; if (unknown_0x18!=3) unknown_0x1a=1; }
+  if (C464(0x2ab6c376)) { settings->colorDepth=0x10; if ((uint)unknown_0x14!=settings->colorDepth) unknown_0x1a=1; }
+  if (C464(0x2ab6c377)) { settings->colorDepth=0x20; if ((uint)unknown_0x14!=settings->colorDepth) unknown_0x1a=1; }
 }
 #pragma code_seg()
 

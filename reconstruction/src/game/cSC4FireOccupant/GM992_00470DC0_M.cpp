@@ -361,7 +361,6 @@ uint __fastcall FUN_004700a0(int arg1, int _edx, int *arg2);
 void __fastcall GetPosition_00470210(int arg1);
 void __fastcall FUN_00470230(int arg1);
 void __fastcall FUN_00470ca0(int arg1);
-char __fastcall Shutdown_00470DC0(int *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ int __fastcall FUN_00470ec0(int arg1, int _edx, float arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6);
 uint FUN_00407fa0(...);
 uint FUN_004089b0(...);
@@ -465,9 +464,21 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 int _memmove(...);
+// Offsets are counted from the interface part at +4 of the object, where "this" points.
+class cSC4FireOccupant_00470DC0
+{
+public:
+  char Shutdown();
+
+  char unknown_0x00[0x50];
+  int *unknown_0x50;
+  undefined4 *items;
+  undefined4 *itemsEnd;
+};
+
 #pragma code_seg(".text$00470DC0")
 struct Occ470 { char Shutdown(); };
-char __fastcall Shutdown_00470DC0(int *arg1)
+char cSC4FireOccupant_00470DC0::Shutdown()
 {
 
   undefined4 *_Src;
@@ -475,9 +486,9 @@ char __fastcall Shutdown_00470DC0(int *arg1)
   char *pc1;
   int *pi4;
 
-  if ((char)VC0(arg1,5) != '\0') {
-    while (arg1[0x15] != arg1[0x16]) {
-        _Dst = (undefined4 *)arg1[0x15];
+  if ((char)VC0(this,5) != '\0') {
+    while (items != itemsEnd) {
+        _Dst = items;
         pc1 = (char *)*_Dst;
         if (*pc1 != '\0') {
           if (*(int **)(pc1 + 0x4c) != (int *)0x0) {
@@ -497,23 +508,23 @@ char __fastcall Shutdown_00470DC0(int *arg1)
         }
         FUN_005e5620(pc1);
         _Src = _Dst + 1;
-        if ((undefined4 *)arg1[0x16] != _Src) {
-          _memmove(_Dst,_Src,arg1[0x16] - (int)_Src);
+        if (itemsEnd != _Src) {
+          _memmove(_Dst,_Src,(int)itemsEnd - (int)_Src);
         }
-        arg1[0x16] -= 4;
+        itemsEnd -= 1;
     }
-    FUN_005fe210(VC0((int *)arg1[0x14],6),0x69dbebe1,0);
-    VC1((int *)arg1[0x14],13,2);
+    FUN_005fe210(VC0(unknown_0x50,6),0x69dbebe1,0);
+    VC1(unknown_0x50,13,2);
     pi4 = (int *)VC0(*(uint**)&DAT_00b43cec,47);
     if (pi4 != (int *)0x0) {
-      VC1(pi4,14,arg1[0x14]);
+      VC1(pi4,14,(int)unknown_0x50);
     }
-    pi4 = (int *)arg1[0x14];
+    pi4 = unknown_0x50;
     if (pi4 != (int *)0x0) {
-      arg1[0x14] = 0;
+      unknown_0x50 = 0;
       VC0(pi4,2);
     }
-    ((Occ470 *)arg1)->Shutdown();
+    reinterpret_cast<Occ470 *>(this)->Shutdown();
   }
   return 1;
 }

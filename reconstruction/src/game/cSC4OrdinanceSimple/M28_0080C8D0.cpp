@@ -10,7 +10,6 @@ undefined4  FUN_0080c8d0();
 int FUN_0080c8e0(...);
 int FUN_0080c920(...);
 int __fastcall FUN_0080c990(int arg1);
-undefined1 __fastcall Shutdown_0080C9D0(int arg1);
 undefined4 __fastcall FUN_0080c9f0(int *arg1, int _edx, undefined4 arg2);
 undefined4  FUN_0080ca20();
 undefined4 __fastcall FUN_0080ca50(int arg1, int _edx, char arg2);
@@ -28,8 +27,6 @@ undefined4 __fastcall IsOrdinanceAvailable_0080D440(int *arg1, int _edx, undefin
 undefined4 __fastcall IsOrdinanceOn_0080D470(int *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_0080d4a0(int *arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall GetOrdinanceIDByName_0080D4E0(int *arg1, int _edx, undefined4 arg2);
-undefined8 __fastcall GetOrdinanceMonthlyExpense_0080D500(int arg1);
-undefined8 __fastcall GetOrdinanceMonthlyIncome_0080D510(int arg1);
 int __fastcall FUN_0080d520(int *arg1);
 int SetOrdinanceOn_0080D690(...);
 bool __fastcall Write_0080D780(int arg1, int _edx, int *arg2);
@@ -151,14 +148,25 @@ undefined4  FUN_0080c8d0()
   return 0xa2bf1de5;
 }
 
-#pragma code_seg(".text$0080C9D0")
-undefined1 __fastcall Shutdown_0080C9D0(int arg1)
+class cSC4OrdinanceSimple_0080C9D0
 {
-  if (*(char *)(arg1 + 0x28) != '\0') {
-    *(undefined1 *)(arg1 + 0x28) = 0;
-    *(undefined1 *)(arg1 + 0x93) = 0;
+public:
+  bool Shutdown();
+
+  char unknown_0x00[0x28];
+  bool initialized;
+  char unknown_0x29[0x6a];
+  bool enabled;
+};
+
+#pragma code_seg(".text$0080C9D0")
+bool cSC4OrdinanceSimple_0080C9D0::Shutdown()
+{
+  if (initialized) {
+    initialized = false;
+    enabled = false;
   }
-  return 1;
+  return true;
 }
 
 #pragma code_seg(".text$0080CA20")
@@ -176,16 +184,27 @@ undefined1  FUN_0080d3c0()
   return 1;
 }
 
-#pragma code_seg(".text$0080D500")
-undefined8 __fastcall GetOrdinanceMonthlyExpense_0080D500(int arg1)
+class cSC4OrdinanceSimulator_0080D500
 {
-  return *(undefined8 *)(arg1 + 0x18);
+public:
+  __int64 GetOrdinanceMonthlyExpense();
+  __int64 GetOrdinanceMonthlyIncome();
+
+  char unknown_0x00[0x18];
+  __int64 ordinanceMonthlyExpense;
+  __int64 ordinanceMonthlyIncome;
+};
+
+#pragma code_seg(".text$0080D500")
+__int64 cSC4OrdinanceSimulator_0080D500::GetOrdinanceMonthlyExpense()
+{
+  return ordinanceMonthlyExpense;
 }
 
 #pragma code_seg(".text$0080D510")
-undefined8 __fastcall GetOrdinanceMonthlyIncome_0080D510(int arg1)
+__int64 cSC4OrdinanceSimulator_0080D500::GetOrdinanceMonthlyIncome()
 {
-  return *(undefined8 *)(arg1 + 0x20);
+  return ordinanceMonthlyIncome;
 }
 
 #pragma code_seg(".text$0080E230")

@@ -1,12 +1,6 @@
 typedef unsigned int uint32_t;
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	void Set(int left_, int top_, int right_, int bottom_) { left = left_; top = top_; right = right_; bottom = bottom_; }
-	void Union(const cRZRect &a, const cRZRect &b);  // 0x4665C0
-};
+#include "cRZRect.h"
+
 class cISC4Occupant_007249D0
 {
 public:

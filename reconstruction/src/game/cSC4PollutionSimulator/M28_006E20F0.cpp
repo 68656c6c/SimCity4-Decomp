@@ -34,12 +34,10 @@ void __fastcall GetAirValue_006E2EF0(int arg1, int _edx, int *arg2, undefined4 a
 void __fastcall FUN_006e2f10(int arg1, int _edx, int *arg2, undefined4 arg3);
 void __fastcall GetGarbageValue_006E2F30(int arg1, int _edx, uint *arg2, undefined4 arg3);
 undefined4 __fastcall FUN_006e3000(int arg1);
-undefined4 __fastcall GetAverageWaterValue_006E3010(int arg1);
 void __fastcall SetIsRadioactive_006E3030(int arg1, int _edx, uint arg2, uint arg3, undefined1 arg4);
 void __fastcall SetAirValue_006E3070(int arg1, int _edx, uint arg2, uint arg3, undefined4 arg4);
 void __fastcall FUN_006e30b0(int arg1, int _edx, uint arg2, uint arg3, undefined4 arg4);
 void __fastcall SetGarbageValue_006E30F0(int arg1, int _edx, uint arg2, uint arg3);
-int __fastcall GetRecyclingCenterEffect_006E3150(int arg1);
 uint  GetBuildingGarbageCapacity_006E3160(int *arg1);
 int GetGarbageScalingFactor_006E3190(...);
 void __fastcall FUN_006e31c0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
@@ -140,15 +138,27 @@ undefined4 __fastcall FUN_006e3000(int arg1)
   return *(undefined4 *)(arg1 + 0x13c);
 }
 
-#pragma code_seg(".text$006E3010")
-undefined4 __fastcall GetAverageWaterValue_006E3010(int arg1)
+class cSC4PollutionSimulator_006E3010
 {
-  return *(undefined4 *)(arg1 + 0x104);
+public:
+  uint GetAverageWaterValue();
+  void *GetRecyclingCenterEffect();
+
+  char unknown_0x000[0x104];
+  uint averageWaterValue;
+  char unknown_0x108[0x2c];
+  undefined4 recyclingCenterEffect;
+};
+
+#pragma code_seg(".text$006E3010")
+uint cSC4PollutionSimulator_006E3010::GetAverageWaterValue()
+{
+  return averageWaterValue;
 }
 
 #pragma code_seg(".text$006E3150")
-int __fastcall GetRecyclingCenterEffect_006E3150(int arg1)
+void *cSC4PollutionSimulator_006E3010::GetRecyclingCenterEffect()
 {
-  return arg1 + 0x134;
+  return &recyclingCenterEffect;
 }
 #pragma code_seg()

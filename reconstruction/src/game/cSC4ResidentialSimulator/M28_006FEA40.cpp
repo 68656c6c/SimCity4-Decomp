@@ -50,8 +50,6 @@ int FUN_006fd070(...);
 int FUN_006fe720(...);
 int FUN_006fe840(...);
 undefined4  FUN_006fea40();
-undefined1 __fastcall GetGlobalAutoBudgetForSchools_006FEA50(int arg1);
-undefined1 __fastcall GetGlobalAutoBudgetForHospitals_006FEA70(int arg1);
 void  FUN_006fea90();
 int FUN_00411870(...);
 int FUN_00413dd0(...);
@@ -121,15 +119,26 @@ undefined4  FUN_006fea40()
   return 200;
 }
 
-#pragma code_seg(".text$006FEA50")
-undefined1 __fastcall GetGlobalAutoBudgetForSchools_006FEA50(int arg1)
+class cSC4ResidentialSimulator_006FEA50
 {
-  return *(undefined1 *)(arg1 + 0x3c8);
+public:
+  bool GetGlobalAutoBudgetForSchools();
+  bool GetGlobalAutoBudgetForHospitals();
+
+  char unknown_0x000[0x3c8];
+  bool globalAutoBudgetForSchools;
+  bool globalAutoBudgetForHospitals;
+};
+
+#pragma code_seg(".text$006FEA50")
+bool cSC4ResidentialSimulator_006FEA50::GetGlobalAutoBudgetForSchools()
+{
+  return globalAutoBudgetForSchools;
 }
 
 #pragma code_seg(".text$006FEA70")
-undefined1 __fastcall GetGlobalAutoBudgetForHospitals_006FEA70(int arg1)
+bool cSC4ResidentialSimulator_006FEA50::GetGlobalAutoBudgetForHospitals()
 {
-  return *(undefined1 *)(arg1 + 0x3c9);
+  return globalAutoBudgetForHospitals;
 }
 #pragma code_seg()

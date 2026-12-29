@@ -82,7 +82,6 @@ int FUN_0065a080(...);
 void __fastcall FUN_0065a3f0(int *arg1);
 void __fastcall FUN_0065a6c0(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_0065a6f0(int arg1, int _edx, undefined1 *arg2, undefined1 *arg3, undefined1 *arg4);
-void __fastcall GetPosition_0065A720(int arg1, int _edx, float *arg2);
 int FUN_00427640(...);
 int FUN_0048c290(...);
 int FUN_004b0390(...);
@@ -204,38 +203,66 @@ extern undefined PTR_PTR_00a81174;
 extern undefined PTR_PTR_00aa1f38;
 extern undefined PTR_PTR_00aa75b0;
 
-#pragma code_seg(".text$0065A720")
-void __fastcall GetPosition_0065A720(int arg1, int _edx, float *arg2)
+// Offsets are counted from the interface part at +4 of the object, where "this" points.
+class cSC4UndergroundOccupant_0065A720
 {
-    arg2[2] = 0.0f;
-    *arg2 = 0.0;
-    arg2[1] = 3.4028235e+38;
-    *arg2 = *(float *)(arg1 + 0x98);
-    arg2[2] = *(float *)(arg1 + 0xa0);
-    if (*(float *)(arg1 + 0x248) < 3.4028235e+38f)
+public:
+  void GetPosition(float *position);
+
+  char unknown_0x000[0x98];
+  float unknown_0x098;
+  char unknown_0x09c[0x4];
+  float unknown_0x0a0;
+  char unknown_0x0a4[0xc];
+  float unknown_0x0b0;
+  char unknown_0x0b4[0x4];
+  float unknown_0x0b8;
+  char unknown_0x0bc[0xc];
+  float unknown_0x0c8;
+  char unknown_0x0cc[0x4];
+  float unknown_0x0d0;
+  char unknown_0x0d4[0xc];
+  float unknown_0x0e0;
+  char unknown_0x0e4[0x4];
+  float unknown_0x0e8;
+  char unknown_0x0ec[0x15c];
+  float unknown_0x248;
+  float unknown_0x24c;
+  float unknown_0x250;
+  float unknown_0x254;
+};
+
+#pragma code_seg(".text$0065A720")
+void cSC4UndergroundOccupant_0065A720::GetPosition(float *position)
+{
+    position[2] = 0.0f;
+    *position = 0.0;
+    position[1] = 3.4028235e+38;
+    *position = unknown_0x098;
+    position[2] = unknown_0x0a0;
+    if (unknown_0x248 < 3.4028235e+38f)
     {
-        arg2[1] = *(float *)(arg1 + 0x248);
+        position[1] = unknown_0x248;
     }
-    *arg2 = *(float *)(arg1 + 0xb0) + *arg2;
-    arg2[2] = *(float *)(arg1 + 0xb8) + arg2[2];
-    if (*(float *)(arg1 + 0x24c) < arg2[1])
+    *position = unknown_0x0b0 + *position;
+    position[2] = unknown_0x0b8 + position[2];
+    if (unknown_0x24c < position[1])
     {
-        arg2[1] = *(float *)(arg1 + 0x24c);
+        position[1] = unknown_0x24c;
     }
-    *arg2 = *(float *)(arg1 + 200) + *arg2;
-    arg2[2] = *(float *)(arg1 + 0xd0) + arg2[2];
-    if (*(float *)(arg1 + 0x250) < arg2[1])
+    *position = unknown_0x0c8 + *position;
+    position[2] = unknown_0x0d0 + position[2];
+    if (unknown_0x250 < position[1])
     {
-        arg2[1] = *(float *)(arg1 + 0x250);
+        position[1] = unknown_0x250;
     }
-    *arg2 = *(float *)(arg1 + 0xe0) + *arg2;
-    arg2[2] = *(float *)(arg1 + 0xe8) + arg2[2];
-    if (*(float *)(arg1 + 0x254) < arg2[1])
+    *position = unknown_0x0e0 + *position;
+    position[2] = unknown_0x0e8 + position[2];
+    if (unknown_0x254 < position[1])
     {
-        arg2[1] = *(float *)(arg1 + 0x254);
+        position[1] = unknown_0x254;
     }
-    *arg2 = *arg2 * 0.25f;
-    arg2[2] = arg2[2] * 0.25f;
-    return;
+    *position = *position * 0.25f;
+    position[2] = position[2] * 0.25f;
 }
 #pragma code_seg()

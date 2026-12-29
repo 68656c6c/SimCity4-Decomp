@@ -454,7 +454,8 @@ struct cPreV
 };
 struct Rect { int l, t, r, b; int w() const { return r - l; } };
 struct RectU { union { Rect rc; struct { int rl, rt, rr, rb; }; }; int w() const { return rr - rl; } };
-class cRZRect { public: int l, t, r, b; bool F5DC950(const cRZRect *o); bool F7C1870() { return r <= l || b <= t; } };
+#include "cRZRect.h"
+
 struct sz { int w, h; bool Eq(const sz *o); };   // 0x00798070
 class cIGZPersistCacheStrategy { public: virtual bool QueryInterface(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 template <class T> class cRZAutoRefCount { public: T *p; cRZAutoRefCount(T *q); ~cRZAutoRefCount() { if (p) p->Release(); } };
@@ -653,7 +654,7 @@ bool cSubS::SetScrollBarImageVertical(IfObjP *obj, cRZRect *r)
 	{
 		if (mcc)
 		{
-			if (rcDC.F7C1870())
+			if (rcDC.IsEmpty())
 				mcc->v44(obj->v30(), obj, 0);
 			else
 				mcc->v44(&rcDC, obj, 0);
@@ -674,7 +675,7 @@ bool cSubS::SetScrollBarImageHorizontal(IfObjP *obj, cRZRect *r)
 	rcEC = *r;
 	if (obj && md0)
 	{
-		if (rcEC.F7C1870())
+		if (rcEC.IsEmpty())
 			md0->v44(obj->v30(), obj, 0);
 		else
 			md0->v44(&rcEC, obj, 0);
@@ -696,7 +697,7 @@ bool cHW::FAFA2(bool a, bool b)
 			IfObjP *p = m1ac.p;
 			if (p)
 			{
-				if (rc1b4.F7C1870())
+				if (rc1b4.IsEmpty())
 					m1a4->v44(p->v30(), p, 0);
 				else
 					m1a4->v44(&rc1b4, p, 0);
@@ -716,7 +717,7 @@ bool cHW::FAFA2(bool a, bool b)
 			IfObjP *p = m1b0.p;
 			if (p)
 			{
-				if (rc1c4.F7C1870())
+				if (rc1c4.IsEmpty())
 					m1a8->v44(p->v30(), p, 0);
 				else
 					m1a8->v44(&rc1c4, p, 0);

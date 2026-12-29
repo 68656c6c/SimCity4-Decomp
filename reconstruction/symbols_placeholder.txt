@@ -5688,3 +5688,10 @@
 00000000 D ?gAshLifetime_00749850@@3IA
 00000000 D ?gTerrainBrushes_00749850@@3V?$hash_map@IUtBrushSet_00749850@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUtBrushSet_00749850@@@_STL@@@3@@_STL@@A
 00000000 D ?UpdateRows@cTerrainMesh_00749850@@QAEXHI@Z
+00000000 D ?CenterWindowInRect@cGZWin_007BE570@@UAEXABUcRZRect@@@Z
+00000000 D ?CenterWindowInRectPtr@cGZWin_007BE570@@UAEXPBUcRZRect@@@Z
+00000000 D ?GetArea@cGZWin_007BE570@@UBEXAAUcRZRect@@@Z
+00000000 D ?GetAreaAbsolute@cGZWin_007BE570@@UBEXAAUcRZRect@@@Z
+00000000 D ?GetAreaAbsolutePtr@cGZWin_007BE570@@UBEPBUcRZRect@@XZ
+00000000 D ?GetAreaPtr@cGZWin_007BE570@@UBEPBUcRZRect@@XZ
+00000000 D ?SetSizeFromPoint@cGZWin_007BE570@@UAEXABUcRZPoint@@@Z

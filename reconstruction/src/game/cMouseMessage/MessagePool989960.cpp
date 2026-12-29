@@ -6,14 +6,7 @@
 // linker, so each folded body is defined once here (in whichever class) and
 // only declared in the others; GetType and AddRef fold with code elsewhere.
 #include "gzcom.h"
-
-struct cRZPoint
-{
-	cRZPoint() : x(0), y(0) {}
-
-	int32_t x;
-	int32_t y;
-};
+#include "cRZRect.h"
 
 // a free list of fixed-size blocks, refilled blockSize bytes at a time
 class cFixedSizeAllocator
@@ -281,7 +274,7 @@ uint32_t cMouseMessage::Release()
 }
 
 #pragma code_seg(".text$00989B60")
-cMouseMessage::cMouseMessage() : refCount(0), type(0xFA0C6390), event(-1), position(), wheelDelta(0), keyFlags(0)
+cMouseMessage::cMouseMessage() : refCount(0), type(0xFA0C6390), event(-1), position(0, 0), wheelDelta(0), keyFlags(0)
 {
 }
 

@@ -241,7 +241,6 @@ typedef struct _iobuf FILE; typedef int BOOL; typedef struct _tiddata *_ptiddata
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-/* WARNING: Removing unreachable block (ram,0x0070b3d9) */ char __fastcall Shutdown_0070B210(int arg1);
 uint FUN_005e5620(...);
 uint FUN_00704a50(...);
 uint FUN_00705d10(...);
@@ -279,30 +278,58 @@ __forceinline char *Erase7(int base, char *first, char *last)
     unsigned n = end - last;
     return (char *)memmove_9eeb70(first, last, n) + n;
 }
-#define REL7(o) if (*(int **)(arg1 + (o)) != 0) { VC0(*(int **)(arg1 + (o)),2); *(int *)(arg1 + (o)) = 0; }
+#define REL7(field) if (field != 0) { VC0(field,2); field = 0; }
+class cSC4TractDeveloper_0070B210
+{
+public:
+  char Shutdown();
+
+  char unknown_0x000[0x4];
+  void *unknown_0x004;
+  char unknown_0x008[0x4];
+  bool initialized;
+  char unknown_0x00d[0x7];
+  int *unknown_0x014;
+  int *unknown_0x018;
+  int *unknown_0x01c;
+  int *unknown_0x020;
+  int *unknown_0x024;
+  int *unknown_0x028;
+  int *unknown_0x02c;
+  int *unknown_0x030;
+  int *unknown_0x034;
+  int *unknown_0x038;
+  int *unknown_0x03c;
+  char unknown_0x040[0xa4];
+  El7 **elements;
+  El7 **elementsEnd;
+  char unknown_0x0ec[0x44];
+  undefined4 unknown_0x130;
+};
+
 #pragma code_seg(".text$0070B210")
-char __fastcall Shutdown_0070B210(int arg1)
+char cSC4TractDeveloper_0070B210::Shutdown()
 {
     // KEEP-WORSE
-    if (*(char *)(arg1 + 0xc) != '\0')
+    if (initialized)
     {
-        *(char *)(arg1 + 0xc) = 0;
-        REL7(0x14)
+        initialized = false;
+        REL7(unknown_0x014)
         int *pi4 = (int *)VC0(*(uint**)&DAT_00b43cec,50);
-        VC1(pi4,20,arg1 + 4);
-        REL7(0x18)
-        REL7(0x1c)
-        REL7(0x20)
-        REL7(0x28)
-        if (*(int *)(arg1 + 0x24) != 0)
+        VC1(pi4,20,&unknown_0x004);
+        REL7(unknown_0x018)
+        REL7(unknown_0x01c)
+        REL7(unknown_0x020)
+        REL7(unknown_0x028)
+        if (unknown_0x024 != 0)
         {
-            Map7 *m = (Map7 *)(arg1 + 0x130);
+            Map7 *m = (Map7 *)(&unknown_0x130);
             int *head = m->head;
             int *node = (int *)head[2];
             while (node != head)
             {
                 int v = node[6];
-                VC1(*(int **)(arg1 + 0x24),19,v);
+                VC1(unknown_0x024,19,v);
                 FUN_005e5620(v);
                 int *n2 = node;
                 if ((int *)n2[3] != 0)
@@ -336,17 +363,17 @@ char __fastcall Shutdown_0070B210(int arg1)
                 m->head[3] = (int)m->head;
                 m->size = 0;
             }
-            VC0(*(int **)(arg1 + 0x24),2);
-            *(int *)(arg1 + 0x24) = 0;
+            VC0(unknown_0x024,2);
+            unknown_0x024 = 0;
         }
-        REL7(0x2c)
-        REL7(0x30)
-        REL7(0x34)
-        REL7(0x38)
-        REL7(0x3c)
-        ((T7 *)arg1)->Reset();
-        El7 **it = *(El7 ***)(arg1 + 0xe4);
-        if (it != *(El7 ***)(arg1 + 0xe8))
+        REL7(unknown_0x02c)
+        REL7(unknown_0x030)
+        REL7(unknown_0x034)
+        REL7(unknown_0x038)
+        REL7(unknown_0x03c)
+        reinterpret_cast<T7 *>(this)->Reset();
+        El7 **it = elements;
+        if (it != elementsEnd)
         {
             do
             {
@@ -358,9 +385,9 @@ char __fastcall Shutdown_0070B210(int arg1)
                 }
                 it++;
             }
-            while (it != *(El7 ***)(arg1 + 0xe8));
+            while (it != elementsEnd);
         }
-        *(char **)(arg1 + 0xe8) = Erase7(arg1, *(char **)(arg1 + 0xe4), *(char **)(arg1 + 0xe8));
+        elementsEnd = (El7 **)Erase7((int)this, (char *)elements, (char *)elementsEnd);
         El7 **g = (El7 **)DAT_00b4afcc;
         if (g != (El7 **)DAT_00b4afd0)
         {

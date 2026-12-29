@@ -1,17 +1,7 @@
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 
-struct cRZPoint
-{
-	int x, y;
-	cRZPoint() {}
-	cRZPoint(int newX, int newY) : x(newX), y(newY) {}
-};
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZPoint GetCenter() const { return cRZPoint((left + right) / 2, (top + bottom) / 2); }
-};
 struct cS3DVector3_007B1900
 {
 	float x, y, z;
@@ -477,7 +467,7 @@ bool cSC4WinRegionScreen_007B1900::Init()
 
 		PutCitiesInView_007B1900();
 		ReadTunableValues_007B1900();
-		cRZPoint center = mBaseLimits.GetCenter();
+		cRZPoint center((mBaseLimits.left + mBaseLimits.right) / 2, (mBaseLimits.top + mBaseLimits.bottom) / 2);
 		mViewX = center.x;
 		mViewY = center.y;
 		if (restoreView && gRegionViewState_007B1900->mSavedX != 0x80000000)

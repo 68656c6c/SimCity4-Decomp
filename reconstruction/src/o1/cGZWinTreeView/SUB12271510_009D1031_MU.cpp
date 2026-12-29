@@ -17,6 +17,7 @@
 #include <math.h>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
@@ -120,44 +121,6 @@ struct cRZColor32
 	operator uint32_t() const { return value; }
 	cRZColor32 &operator=(uint32_t v) { value = v; return *this; }
 	uint32_t value;
-};
-
-struct cRZPoint
-{
-	int32_t x, y;
-};
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	void MoveTo(const cRZPoint &point);   // 0x0082AE40
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b)
-	{
-		left = l;
-		top = t;
-		right = r;
-		bottom = b;
-	}
-
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	void Offset(int32_t dx, int32_t dy)
-	{
-		left += dx;
-		right += dx;
-		top += dy;
-		bottom += dy;
-	}
-	char Contains(int32_t x, int32_t y) const;   // 0x00664C60
-	char ContainsInclusive(int32_t x, int32_t y) const;   // 0x0043FDE0
-	char IsEqual(const cRZRect &other) const;   // 0x005DC950
-	void Inset(int32_t dx, int32_t dy) { left += dx; right -= dx; top += dy; bottom -= dy; }
-	void Unknown776F50(int32_t a, int32_t b);   // 0x00776F50
-	cRZRect *Unknown798090(cRZRect *out, const cRZRect *origin) const;   // 0x00798090
-
-	char Unknown7C1870();   // 0x007C1870
-	int32_t left, top, right, bottom;
 };
 
 class cIGZKeyboard;
@@ -1342,7 +1305,7 @@ bool cGZWinTreeView_009D1031::GZOnMouseDownL(int32_t x, int32_t z, uint32_t modi
 		if (item->b4A && item->r6C.ContainsInclusive(x, z))
 		{
 			hit = true;
-			if (doubleClick && clickRect_009D1031_009D1031.IsEqual(item->r6C))
+			if (doubleClick && clickRect_009D1031_009D1031 == item->r6C)
 				toggle = true;
 			else
 				clickRect_009D1031_009D1031 = item->r6C;
@@ -1350,7 +1313,7 @@ bool cGZWinTreeView_009D1031::GZOnMouseDownL(int32_t x, int32_t z, uint32_t modi
 		else if (item->b49 && item->r5C.ContainsInclusive(x, z))
 		{
 			hit = true;
-			if (doubleClick && clickRect_009D1031_009D1031.IsEqual(item->r5C))
+			if (doubleClick && clickRect_009D1031_009D1031 == item->r5C)
 				toggle = true;
 			else
 				clickRect_009D1031_009D1031 = item->r5C;

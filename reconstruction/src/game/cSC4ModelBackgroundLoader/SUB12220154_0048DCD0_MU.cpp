@@ -3,6 +3,7 @@
 #include <list>
 #include <vector>
 #include <math.h>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 
 struct cIGZFramework {
@@ -61,11 +62,6 @@ struct cISC4OccupantManager
 	virtual void GetOccupants(OccupantList &occupants, const Cell &first, const Cell &last, int type, int filter);   // +0xa0
 };
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	bool Contains(int x, int y) const { return x >= left && y >= top && x <= right && y <= bottom; }
-};
 class cRZCriticalSection
 {
 public:
@@ -125,7 +121,7 @@ public:
 		}
 		outsideSides = 0;
 		state = 0;
-		if (!area.Contains(start.x, start.z))
+		if (!area.ContainsInclusive(start.x, start.z))
 		{
 			state = 2;
 			outsideSides = 0xf;

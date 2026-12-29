@@ -167,7 +167,6 @@ typedef int code(...); typedef double float10;
 int FUN_006e0220(...);
 void  ProtectionSetStationBaseCallNumber_006E02D0(int *arg1, undefined4 arg2);
 void  ProtectionSetStationAvailabilityFlags_006E02F0(int *arg1, undefined4 arg2);
-bool __fastcall Write_006E03F0(int arg1, int _edx, int *arg2);
 int ProtectionEndOfCycle_006E0610(...);
 undefined4 __fastcall EndStrike_006E0830(int arg1);
 undefined4 __fastcall GetJailbreakBuildings_006E08A0(int arg1, int _edx, undefined4 arg2);
@@ -257,37 +256,59 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+// Offsets are counted from the interface part at +16 of the object, where "this" points.
+class cSC4PoliceSimulator_006E03F0
+{
+public:
+  bool Write(int *stream);
+
+  char unknown_0x00[0xb8];
+  int unknown_0xb8;
+  char unknown_0xbc[0x4];
+  uint unknown_0xc0;
+  undefined4 unknown_0xc4;
+  uint unknown_0xc8;
+  uint unknown_0xcc;
+  uint unknown_0xd0;
+  uint unknown_0xd4;
+  uint unknown_0xd8;
+  uint unknown_0xdc;
+  uint unknown_0xe0;
+  uint unknown_0xe4;
+  undefined4 unknown_0xe8;
+};
+
 #pragma code_seg(".text$006E03F0")
-bool __fastcall Write_006E03F0(int arg1, int _edx, int *arg2)
+bool cSC4PoliceSimulator_006E03F0::Write(int *stream)
 {
     char c1;
     int i2;
-    VC1(arg2,7,8);
-    c1 = ((S6f5850*)arg1)->Write_006F5850(arg2);
+    VC1(stream,7,8);
+    c1 = reinterpret_cast<S6f5850*>(this)->Write_006F5850(stream);
     if (c1 != '\0')
     {
-        FUN_005d99a0(arg2,*(undefined4 *)(arg1 + 0xc0));
-        FUN_005daff0(arg2,arg1 + 0xe8);
-        FUN_005daff0(arg2,arg1 + 0xc4);
-        VC1(arg2,8,*(undefined4 *)(arg1 + 200));
-        VC1(arg2,8,*(undefined4 *)(arg1 + 0xcc));
-        VC1(arg2,8,*(undefined4 *)(arg1 + 0xd0));
-        VC1(arg2,8,*(undefined4 *)(arg1 + 0xd4));
-        VC1(arg2,8,*(undefined4 *)(arg1 + 0xdc));
-        VC1(arg2,8,*(undefined4 *)(arg1 + 0xe4));
-        VC1(arg2,8,*(undefined4 *)(arg1 + 0xd8));
-        VC1(arg2,8,*(undefined4 *)(arg1 + 0xe0));
-        if (*(int *)(arg1 + 0xb8) != 0)
+        FUN_005d99a0(stream,unknown_0xc0);
+        FUN_005daff0(stream,&unknown_0xe8);
+        FUN_005daff0(stream,&unknown_0xc4);
+        VC1(stream,8,unknown_0xc8);
+        VC1(stream,8,unknown_0xcc);
+        VC1(stream,8,unknown_0xd0);
+        VC1(stream,8,unknown_0xd4);
+        VC1(stream,8,unknown_0xdc);
+        VC1(stream,8,unknown_0xe4);
+        VC1(stream,8,unknown_0xd8);
+        VC1(stream,8,unknown_0xe0);
+        if (unknown_0xb8 != 0)
         {
-            i2 = *(int *)(arg1 + 0xb8) + 8;
+            i2 = unknown_0xb8 + 8;
         }
         else
         {
             i2 = 0;
         }
-        FUN_005d99a0(arg2,i2);
+        FUN_005d99a0(stream,i2);
     }
-    c1 = VC0(arg2,18);
+    c1 = VC0(stream,18);
     return c1 == '\0';
 }
 #pragma code_seg()

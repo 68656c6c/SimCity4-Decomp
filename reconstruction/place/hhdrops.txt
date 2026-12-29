@@ -21198,9 +21198,9 @@ $L6758
 ?CenterCamera_00485710@cSC4WinLotConfigurationEditor_00485710@@QAEXXZ
 ?CenterWindow@cGZCanvasW32@@UAEX_N@Z
 ?CenterWindowInRect@cGZWin@@UAEXABUcRZRect@@@Z
-?CenterWindowInRect@cGZWin_007BE4E0@@UAEXABUcRZRect_007BE4E0@@@Z
+?CenterWindowInRect@cGZWin_007BE4E0@@UAEXABUcRZRect@@@Z
 ?CenterWindowInRectPtr@cGZWin@@UAEXPBUcRZRect@@@Z
-?CenterWindowInRectPtr@cGZWin_007BE4E0@@UAEXPBUcRZRect_007BE4E0@@@Z
+?CenterWindowInRectPtr@cGZWin_007BE4E0@@UAEXPBUcRZRect@@@Z
 ?Cfg@EdgeStore_0061E340@@QAEJXZ
 ?ChangeCount@cSC4ModelMaker@@QAEX_N@Z
 ?ChangeDir@SLStr_00424600@@QAEXPAX@Z
@@ -21927,12 +21927,11 @@ $L6758
 ?Contains@cCellRect_006D7960@@QBE_NHH@Z
 ?Contains@cCellRect_00723620@@QAE_NHH@Z
 ?Contains@cRZRect@@QBE_NHH@Z
-?Contains@cRZRect@@QBE_NPBUcRZPoint@@@Z
 ?Contains@cSC4CellRect_00441C50@@QAE_NHH@Z
 ?Contains@cSC4Rect@@QBE_NHH@Z
 ?Contains@tGroup_004F6050@@QBE_NPBUtAudioInstance_004F6050@@@Z
-?ContainsInclusive@cRZRect@@QBEDHH@Z
 ?ContainsInclusive@cRZRect@@QBE_NHH@Z
+?ContainsInclusive@cRZRect@@QBE_NPBUcRZPoint@@@Z
 ?ContainsThai_00899BCA@cFontX_00899BCA@@QAE_NPBGI@Z
 ?Continue_0069CCE0@cSC4BuildingDevelopmentSimulator_0069CCE0_0069CCE0@@QAEXH@Z
 ?ControlHover_005399D0@cSC4Helicopter_005399D0@@QAEXMM@Z
@@ -31488,7 +31487,6 @@ $L6758
 ?F5DA6E0_65B140_0065B140@@YAHPAUSt65B140_0065B140@@PAX@Z
 ?F5DAD50_269@@YAXPAUG269W_005AB340@@PAUG269O_005AB340@@@Z
 ?F5DC950@cRZRect@@QAE_NPBU1@@Z
-?F5DC950@cRZRect@@QAE_NPBV1@@Z
 ?F5E55E0_005C0EB0_005C0EB0@@YAPAXI@Z
 ?F5E5620@@YAXPAX@Z
 ?F5E89B0@G25X@@QAEXXZ
@@ -31699,7 +31697,6 @@ $L6758
 ?F7B65D0@G93Snap_007BE0E0@@QAEXXZ
 ?F7BC90@G179_C_0077C5E0@@QAEXHHH@Z
 ?F7BDE90@G93Snap_007BE0E0@@QAEX_N@Z
-?F7C1870@cRZRect@@QAE_NXZ
 ?F7C3C60@G94V_007C94C0@@QAEXPAUG94R_007C94C0@@@Z
 ?F7C3E90@G94V_007C94C0@@QAEXXZ
 ?F7C3ED0@G94V_007C94C0@@QAEXXZ
@@ -39699,13 +39696,13 @@ $L6758
 ?GetAppropriateCachedBitmapData_00899AAB@cGZFont_00899AAB@@UAEPAVCachedBitmapData_00899AAB@@XZ
 ?GetArea@cGZCanvasW32@@UAEPAUF118Rect@@XZ
 ?GetArea@cGZWin@@UBEXAAUcRZRect@@@Z
-?GetArea@cGZWin_007BE4E0@@UBEXAAUcRZRect_007BE4E0@@@Z
+?GetArea@cGZWin_007BE4E0@@UBEXAAUcRZRect@@@Z
 ?GetAreaAbsolute@cGZWin@@UBEXAAUcRZRect@@@Z
-?GetAreaAbsolute@cGZWin_007BE4E0@@UBEXAAUcRZRect_007BE4E0@@@Z
+?GetAreaAbsolute@cGZWin_007BE4E0@@UBEXAAUcRZRect@@@Z
 ?GetAreaAbsolutePtr@cGZWin@@UBEPBUcRZRect@@XZ
-?GetAreaAbsolutePtr@cGZWin_007BE4E0@@UBEPBUcRZRect_007BE4E0@@XZ
+?GetAreaAbsolutePtr@cGZWin_007BE4E0@@UBEPBUcRZRect@@XZ
 ?GetAreaPtr@cGZWin@@UBEPBUcRZRect@@XZ
-?GetAreaPtr@cGZWin_007BE4E0@@UBEPBUcRZRect_007BE4E0@@XZ
+?GetAreaPtr@cGZWin_007BE4E0@@UBEPBUcRZRect@@XZ
 ?GetArgumentCount@cRZCmdLine_006B2F70@@QBEHXZ
 ?GetArgumentCount_0059A820@@YAHABUtArgument_0059A820@@@Z
 ?GetArguments_005A0D40_005A0D40@@YAXPAV?$vector@KV?$allocator@K@_STL@@@_STL@@PAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z
@@ -43302,7 +43299,6 @@ $L6758
 ?Intersect@cGridRect_009AD1E8@@QAE_NABU1@0@Z
 ?Intersect@cGroundRect_004E92A0@@QAE_NABU1@0@Z
 ?Intersect@cRZRect@@QAE_NABU1@0@Z
-?Intersect@cRZRect@@QAE_NPBU1@0@Z
 ?Intersect@cRectL@@QAE_NABU1@0@Z
 ?Intersect@cSC4CellRect_007394B0@@QAE_NABV1@0@Z
 ?Intersect@cSC4CellRect_00742F60@@QAE_NABU1@0@Z
@@ -43408,7 +43404,6 @@ $L6758
 ?IsEnabled@cGZWin@@UBE_NXZ
 ?IsEnabled@cGZWin_007BE4E0@@UBE_NXZ
 ?IsEqual@cGZPersistResourceKey@@QBE_NABU1@@Z
-?IsEqual@cRZRect@@QBEDABU1@@Z
 ?IsEqual@cRZString@@UBE_NABVcIGZString@@_N@Z
 ?IsEqual@cRZString@@UBE_NABVcIGZString@@_N@Z$F
 ?IsEqual@cRZString@@UBE_NPBDI_N@Z
@@ -52397,7 +52392,7 @@ $L6758
 ?SetSize@f104FileRd@@UAE_NI@Z
 ?SetSize@f104FileRd@@W3AE_NI@Z
 ?SetSizeFromPoint@cGZWin@@UAEXABUcRZPoint@@@Z
-?SetSizeFromPoint@cGZWin_007BE4E0@@UAEXABUcRZPoint_007BE4E0@@@Z
+?SetSizeFromPoint@cGZWin_007BE4E0@@UAEXABUcRZPoint@@@Z
 ?SetSlotObj@cGZWinF2@@UAE_NHPAVcIGZSizedF2@@PBUcRZRect@@@Z
 ?SetSolidificationRate@cSTEVolcanoLava@@QAEXM@Z
 ?SetSoundID@cGZWinGrid@@UAE_NHI@Z
@@ -54477,7 +54472,6 @@ $L6758
 ?Union_004665C0@G229D_Rect@@QAEXPBU1@0@Z
 ?Union_004665C0@G229D_Rect_00755F30@@QAEXPBU1@0@Z
 ?Union_004665C0@G229D_Rect_00756000@@QAEXPBU1@0@Z
-?Unite@cRZRect@@QAEXPBU1@0@Z
 ?Unknown03@cBDD9D7A5Base@@UAEXI@Z
 ?Unknown03@cBase97564D@@UAEXXZ
 ?Unknown03@cClass0A401BA0_A93FC4@@UAEXXZ

@@ -39,7 +39,6 @@ void __fastcall FUN_0079a620(int arg1, int _edx, undefined4 *arg2, int arg3);
 int FUN_0079a710(...);
 undefined4 __fastcall DoMessage_0079A760(int arg1, int _edx, int *arg2);
 void __fastcall SetTextFontStyle_0079A7D0(int arg1, int _edx, undefined4 arg2);
-void __fastcall SetSelectedItemByID_0079A850(int arg1, int _edx, int arg2);
 undefined4 __fastcall FUN_0079a8a0(int *arg1, int _edx, int arg2);
 int FUN_0079a940(...);
 undefined4 __fastcall FUN_0079ac00(int arg1);
@@ -52,7 +51,6 @@ void __fastcall FUN_0079b080(int arg1, int _edx, char arg2, char arg3);
 undefined4 __fastcall FUN_0079b580(int arg1);
 /* WARNING: Removing unreachable block (ram,0x0079b687) */ void __fastcall FUN_0079b640(int arg1);
 int FUN_0079b6b0(...);
-undefined1 __fastcall GetEnabled_0079B730(int arg1);
 int FUN_0079b750(...);
 int FUN_0079b7b0(...);
 int FUN_0079b820(...);
@@ -148,25 +146,43 @@ void __fastcall FUN_0079a0e0(int arg1, int _edx, undefined4 arg2, undefined4 arg
   return;
 }
 
-#pragma code_seg(".text$0079A850")
-void __fastcall SetSelectedItemByID_0079A850(int arg1, int _edx, int arg2)
+class CatalogItem
 {
-  int i1;
-  int i2;
-  
-  i2 = 0;
-  if (0 < *(int *)(arg1 + 0xe8)) {
-    do {
-      i1 = (**(code **)(**(int **)(*(int *)(arg1 + 0xdc) + i2 * 4) + 0x20))();
-      if (i1 == arg2) {
-        *(int *)(arg1 + 0xf4) = i2;
-        return;
-      }
-      i2 = i2 + 1;
-    } while (i2 < *(int *)(arg1 + 0xe8));
+public:
+  virtual int vfn_0x00();
+  virtual int vfn_0x04();
+  virtual int vfn_0x08();
+  virtual int vfn_0x0c();
+  virtual int vfn_0x10();
+  virtual int vfn_0x14();
+  virtual int vfn_0x18();
+  virtual int vfn_0x1c();
+  virtual int vfn_0x20();
+};
+
+class cSC4WinCatalogView_0079A850
+{
+public:
+  void SetSelectedItemByID(int id);
+
+  char unknown_0x00[0xdc];
+  CatalogItem **items;
+  char unknown_0xe0[0x8];
+  int itemCount;
+  char unknown_0xec[0x8];
+  int selectedItem;
+};
+
+#pragma code_seg(".text$0079A850")
+void cSC4WinCatalogView_0079A850::SetSelectedItemByID(int id)
+{
+  for (int i = 0; i < itemCount; ++i) {
+    if (items[i]->vfn_0x20() == id) {
+      selectedItem = i;
+      return;
+    }
   }
-  *(undefined4 *)(arg1 + 0xf4) = 0xffffffff;
-  return;
+  selectedItem = -1;
 }
 
 #pragma code_seg(".text$0079B580")
@@ -175,9 +191,18 @@ undefined4 __fastcall FUN_0079b580(int arg1)
   return *(undefined4 *)(arg1 + 0xe8);
 }
 
-#pragma code_seg(".text$0079B730")
-undefined1 __fastcall GetEnabled_0079B730(int arg1)
+class cSC4CatalogItem_0079B730
 {
-  return *(undefined1 *)(arg1 + 0x40);
+public:
+  bool GetEnabled();
+
+  char unknown_0x00[0x40];
+  bool enabled;
+};
+
+#pragma code_seg(".text$0079B730")
+bool cSC4CatalogItem_0079B730::GetEnabled()
+{
+  return enabled;
 }
 #pragma code_seg()

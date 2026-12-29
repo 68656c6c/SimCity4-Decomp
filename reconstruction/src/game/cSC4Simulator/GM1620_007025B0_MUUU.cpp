@@ -119,7 +119,6 @@ void  GetSimStartDate_007024A0_007025B0_007025B0_007025B0(int *arg1);
 undefined1  FUN_007024c0_007025B0_007025B0_007025B0(undefined4 *arg1, undefined4 arg2);
 void __fastcall FUN_00702540_007025B0_007025B0_007025B0(int *arg1);
 void __fastcall EmergencyResume_00702580_007025B0_007025B0_007025B0(int *arg1);
-void __fastcall ReadSimulatorTunableValues_007025B0(int arg1);
 undefined4 __fastcall SetSimSpeed_007026D0_007025B0_007025B0_007025B0(int arg1, int _edx, int arg2);
 float10_007025B0_007025B0_007025B0 __fastcall GetAnimationTimeDilation_007026F0_007025B0_007025B0_007025B0(int *arg1);
 int  FUN_00702760_007025B0_007025B0_007025B0(int arg1, int arg2, int arg3);
@@ -241,16 +240,27 @@ struct GmSub_007025B0_007025B0_007025B0 { GVS_007025B0_007025B0_007025B0(a0) GVS
 struct GmCfg_007025B0_007025B0_007025B0 { GVS_007025B0_007025B0_007025B0(c0) GVS_007025B0_007025B0_007025B0(c1) GVS_007025B0_007025B0_007025B0(c2) GVS_007025B0_007025B0_007025B0(c3) GVS_007025B0_007025B0_007025B0(c4) GVS_007025B0_007025B0_007025B0(c5) GVS_007025B0_007025B0_007025B0(c6) GVS_007025B0_007025B0_007025B0(c7) GVS_007025B0_007025B0_007025B0(c8) virtual GmSub_007025B0_007025B0_007025B0 *Key(unsigned k); };
 struct GmRec_007025B0_007025B0_007025B0 { GVS_007025B0_007025B0_007025B0(r0) GVS_007025B0_007025B0_007025B0(r1) virtual void Release(); GVS_007025B0_007025B0_007025B0(r3) GVS_007025B0_007025B0_007025B0(r4) GVS_007025B0_007025B0_007025B0(r5) GVS_007025B0_007025B0_007025B0(r6) virtual GmCfg_007025B0_007025B0_007025B0 *Val(); };
 struct GmSvc_007025B0_007025B0_007025B0 { GVS_007025B0_007025B0_007025B0(s0_007025B0_007025B0_007025B0) GVS_007025B0_007025B0_007025B0(s1) GVS_007025B0_007025B0_007025B0(s2) virtual bool Get(void *id, unsigned k, GmRec_007025B0_007025B0_007025B0 **out, int x, int y); };
-struct GmSim_007025B0_007025B0_007025B0 { char pad_0xad[0xfc]; unsigned a, b, c; float *vec; };
+
+class cSC4Simulator_007025B0
+{
+public:
+  void ReadSimulatorTunableValues();
+
+  char unknown_0x000[0xfc];
+  unsigned unknown_0x0fc;
+  unsigned unknown_0x100;
+  unsigned unknown_0x104;
+  float *unknown_0x108;
+};
 
 #pragma code_seg(".text$007025B0")
-void __fastcall ReadSimulatorTunableValues_007025B0(GmSim_007025B0_007025B0_007025B0 *self)
+void cSC4Simulator_007025B0::ReadSimulatorTunableValues()
 {
     GmRec_007025B0_007025B0_007025B0 *p;
     unsigned id[3];
-    self->a = 5000;
-    self->b = 1000;
-    self->c = 100;
+    unknown_0x0fc = 5000;
+    unknown_0x100 = 1000;
+    unknown_0x104 = 100;
     id[0] = 0x6534284a; id[1] = 0xe7e2c2db; id[2] = 0xe9590e52;
     p = 0;
     if ((*(GmSvc_007025B0_007025B0_007025B0 **)&DAT_00b43ca8_007025B0_007025B0_007025B0)->Get(id, 0xa52160f5, &p, 0, 0)) {
@@ -260,12 +270,12 @@ void __fastcall ReadSimulatorTunableValues_007025B0(GmSim_007025B0_007025B0_0070
             GmSub_007025B0_007025B0_007025B0 *t = (GmSub_007025B0_007025B0_007025B0 *)s->Sub();
             unsigned *q = t->Ptr();
             if (q && t->Cnt() == 3) {
-                self->a = q[0];
-                self->b = q[1];
-                self->c = q[2];
+                unknown_0x0fc = q[0];
+                unknown_0x100 = q[1];
+                unknown_0x104 = q[2];
             }
         }
-        float **pv = &self->vec;
+        float **pv = &unknown_0x108;
         (*pv)[0] = 0.0f; (*pv)[1] = 1.0f; (*pv)[2] = 1.5f; (*pv)[3] = 2.0f; (*pv)[4] = 1.0f;
         FUN_005ffcc0_007025B0_007025B0_007025B0(cfg, 0x89590e6e, pv);
     }

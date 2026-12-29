@@ -313,7 +313,6 @@ typedef unsigned int dword; typedef unsigned short word; typedef unsigned int ui
 #define SCARRY8(a,b) (0)
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
-void __fastcall Shutdown_00547D90(int arg1);
 void __fastcall FUN_00548bd0(int arg1, int _edx, char *arg2);
 undefined1 __fastcall FUN_00549890(int *arg1);
 undefined4 * __fastcall FUN_0054a2a0(undefined4 *arg1, int _edx, int *arg2);
@@ -464,79 +463,98 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 int thunk_FUN_00555310(...);
 struct T547 { void F546d20(int,int,int,int,int,int); void F544520(); };
+class cSC4SimFireCrew_00547D90
+{
+public:
+  void Shutdown();
+
+  char unknown_0x000[0x4];
+  undefined4 unknown_0x004;
+  char unknown_0x008[0x30];
+  undefined4 unknown_0x038;
+  char unknown_0x03c[0x23c];
+  char unknown_0x278;
+  char unknown_0x279[0x3];
+  int *unknown_0x27c;
+  int *unknown_0x280;
+  char unknown_0x284[0xc];
+  int *unknown_0x290;
+  int *unknown_0x294;
+  int *unknown_0x298;
+  int *unknown_0x29c;
+};
+
 #pragma code_seg(".text$00547D90")
-void __fastcall Shutdown_00547D90(int arg1)
+void cSC4SimFireCrew_00547D90::Shutdown()
 {
 
   int *pi1;
   char c2;
   int i3;
-  
-  c2 = VC0((int *)(arg1 + 4),5);
+  c2 = VC0((int *)(&unknown_0x004),5);
   if (c2 != '\0') {
-    ((T547*)arg1)->F546d20(0xa9e3b6e2,arg1 + 4,0,0,0,0);
-    if (*(int **)(arg1 + 0x27c) != (int *)0x0) {
-      VC1(*(int **)(arg1 + 0x27c),4,1);
-      pi1 = *(int **)(arg1 + 0x27c);
+    reinterpret_cast<T547*>(this)->F546d20(0xa9e3b6e2,(int)(&unknown_0x004),0,0,0,0);
+    if (unknown_0x27c != (int *)0x0) {
+      VC1(unknown_0x27c,4,1);
+      pi1 = unknown_0x27c;
       if (pi1 != (int *)0x0) {
-        *(undefined4 *)(arg1 + 0x27c) = 0;
+        unknown_0x27c = 0;
         VC0(pi1,2);
       }
     }
-    if (*(int **)(arg1 + 0x280) != (int *)0x0) {
-      VC1(*(int **)(arg1 + 0x280),4,1);
-      pi1 = *(int **)(arg1 + 0x280);
+    if (unknown_0x280 != (int *)0x0) {
+      VC1(unknown_0x280,4,1);
+      pi1 = unknown_0x280;
       if (pi1 != (int *)0x0) {
-        *(undefined4 *)(arg1 + 0x280) = 0;
+        unknown_0x280 = 0;
         VC0(pi1,2);
       }
     }
     i3 = 2;
-    if (*(char *)(arg1 + 0x278) == '\x02') {
+    if (unknown_0x278 == '\x02') {
       i3 = 1;
     }
-    if (*(int **)(arg1 + 0x290) != (int *)0x0) {
-      VC1(*(int **)(arg1 + 0x290),12,-i3);
+    if (unknown_0x290 != (int *)0x0) {
+      VC1(unknown_0x290,12,-i3);
     }
-    pi1 = *(int **)(arg1 + 0x290);
+    pi1 = unknown_0x290;
     if (pi1 != (int *)0x0) {
-      *(undefined4 *)(arg1 + 0x290) = 0;
+      unknown_0x290 = 0;
       VC0(pi1,2);
     }
-    if (*(int **)(arg1 + 0x290) != (int *)0x0) {
-      VC1(*(int **)(arg1 + 0x290),12,i3);
+    if (unknown_0x290 != (int *)0x0) {
+      VC1(unknown_0x290,12,i3);
     }
     i3 = 2;
-    if (*(char *)(arg1 + 0x278) == '\x02') {
+    if (unknown_0x278 == '\x02') {
       i3 = 1;
     }
-    if (*(int **)(arg1 + 0x294) != (int *)0x0) {
-      VC1(*(int **)(arg1 + 0x294),5,-i3);
+    if (unknown_0x294 != (int *)0x0) {
+      VC1(unknown_0x294,5,-i3);
     }
-    pi1 = *(int **)(arg1 + 0x294);
+    pi1 = unknown_0x294;
     if (pi1 != (int *)0x0) {
-      *(undefined4 *)(arg1 + 0x294) = 0;
+      unknown_0x294 = 0;
       VC0(pi1,2);
     }
-    if (*(int **)(arg1 + 0x294) != (int *)0x0) {
-      VC1(*(int **)(arg1 + 0x294),5,i3);
+    if (unknown_0x294 != (int *)0x0) {
+      VC1(unknown_0x294,5,i3);
     }
     if (*(int*)&DAT_00b43ccc != 0) {
-      VC2(*(uint**)&DAT_00b43ccc,6,arg1 + 0x38,0x99ef1143);
+      VC2(*(uint**)&DAT_00b43ccc,6,&unknown_0x038,0x99ef1143);
     }
-    pi1 = *(int **)(arg1 + 0x298);
+    pi1 = unknown_0x298;
     if (pi1 != (int *)0x0) {
-      *(undefined4 *)(arg1 + 0x298) = 0;
+      unknown_0x298 = 0;
       VC0(pi1,2);
     }
-    pi1 = *(int **)(arg1 + 0x29c);
+    pi1 = unknown_0x29c;
     if (pi1 != (int *)0x0) {
-      *(undefined4 *)(arg1 + 0x29c) = 0;
+      unknown_0x29c = 0;
       VC0(pi1,2);
     }
   }
-  ((T547*)arg1)->F544520();
-  return;
+  reinterpret_cast<T547*>(this)->F544520();
 }
 #pragma code_seg()
 

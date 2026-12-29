@@ -12,6 +12,7 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 class cIGZString_009B1541 : public cIGZUnknown
 {
@@ -69,41 +70,6 @@ struct cRZColor32_009B1541
 	operator uint32_t() const { return value; }
 	cRZColor32_009B1541 &operator=(uint32_t v) { value = v; return *this; }
 	uint32_t value;
-};
-
-struct cRZPoint_009B1541
-{
-	int32_t x, y;
-};
-
-struct cRZRect_009B1541
-{
-	cRZRect_009B1541() {}
-	cRZRect_009B1541(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	void MoveTo(const cRZPoint_009B1541 &point);   // 0x0082AE40
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b)
-	{
-		left = l;
-		top = t;
-		right = r;
-		bottom = b;
-	}
-
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	void Offset(int32_t dx, int32_t dy)
-	{
-		left += dx;
-		right += dx;
-		top += dy;
-		bottom += dy;
-	}
-	char Contains(int32_t x, int32_t y) const;   // 0x00664C60
-	void Inset(int32_t dx, int32_t dy) { left += dx; right -= dx; top += dy; bottom -= dy; }
-	void Unknown776F50(int32_t a, int32_t b);   // 0x00776F50
-	cRZRect_009B1541 *Unknown798090(cRZRect_009B1541 *out, const cRZRect_009B1541 *origin) const;   // 0x00798090
-
-	int32_t left, top, right, bottom;
 };
 
 class cIGZKeyboard_009B1541;
@@ -353,9 +319,9 @@ public:
 	virtual void Unused28() = 0; virtual void Unused29() = 0; virtual void Unused30() = 0;
 	virtual void Unused31() = 0; virtual void Unused32() = 0; virtual void Unused33() = 0;
 	virtual void DrawLine(int32_t x1, int32_t y1, int32_t x2, int32_t y2) = 0;   // slot 34
-	virtual void FillRect(const cRZRect_009B1541 *rect) = 0;   // slot 35
+	virtual void FillRect(const cRZRect *rect) = 0;   // slot 35
 	virtual void Unused36() = 0; virtual void Unused37() = 0;
-	virtual void Blit(cIGZUnknown *bitmap, const cRZRect_009B1541 *src, const cRZRect_009B1541 *dst) = 0;   // slot 38
+	virtual void Blit(cIGZUnknown *bitmap, const cRZRect *src, const cRZRect *dst) = 0;   // slot 38
 };
 
 // (a buffer's drawing access: slot 4)
@@ -452,10 +418,10 @@ public:
 	virtual int32_t GetT() const = 0;
 	virtual int32_t GetR() const = 0;
 	virtual int32_t GetB() const = 0;
-	virtual void GetArea(cRZRect_009B1541 &rect) const = 0;
-	virtual const cRZRect_009B1541 *GetAreaPtr() const = 0;
-	virtual void GetAreaAbsolute(cRZRect_009B1541 &rect) const = 0;
-	virtual const cRZRect_009B1541 *GetAreaAbsolutePtr() const = 0;
+	virtual void GetArea(cRZRect &rect) const = 0;
+	virtual const cRZRect *GetAreaPtr() const = 0;
+	virtual void GetAreaAbsolute(cRZRect &rect) const = 0;
+	virtual const cRZRect *GetAreaAbsolutePtr() const = 0;
 	virtual void SetW(int32_t width) = 0;
 	virtual void SetH(int32_t height) = 0;
 	virtual void SetSize(int32_t width, int32_t height) = 0;
@@ -523,9 +489,9 @@ public:
 	virtual bool EnumParams(EnumParamsCallback callback, void *context) = 0;
 	virtual bool AddMessageFilter(cIGZWinMessageFilter_009B1541 *filter) = 0;
 	virtual bool RemoveMessageFilter(cIGZWinMessageFilter_009B1541 *filter) = 0;
-	virtual void SetSizeFromPoint(cRZPoint_009B1541 const &size) = 0;
-	virtual void CenterWindowInRect(const cRZRect_009B1541 &rect) = 0;
-	virtual void CenterWindowInRectPtr(const cRZRect_009B1541 *rect) = 0;
+	virtual void SetSizeFromPoint(cRZPoint const &size) = 0;
+	virtual void CenterWindowInRect(const cRZRect &rect) = 0;
+	virtual void CenterWindowInRectPtr(const cRZRect *rect) = 0;
 	virtual bool IsPointInWindowWindowCoordinates(int32_t x, int32_t y) = 0;
 	virtual uint32_t IsPointInWindowParentCoordinates(int32_t x, int32_t y) = 0;
 	virtual bool PlotComposite() = 0;
@@ -615,10 +581,10 @@ public:
 	virtual int32_t GetT() const;
 	virtual int32_t GetR() const;
 	virtual int32_t GetB() const;
-	virtual void GetArea(cRZRect_009B1541 &rect) const;
-	virtual const cRZRect_009B1541 *GetAreaPtr() const;
-	virtual void GetAreaAbsolute(cRZRect_009B1541 &rect) const;
-	virtual const cRZRect_009B1541 *GetAreaAbsolutePtr() const;
+	virtual void GetArea(cRZRect &rect) const;
+	virtual const cRZRect *GetAreaPtr() const;
+	virtual void GetAreaAbsolute(cRZRect &rect) const;
+	virtual const cRZRect *GetAreaAbsolutePtr() const;
 	virtual void SetW(int32_t width);
 	virtual void SetH(int32_t height);
 	virtual void SetSize(int32_t width, int32_t height);
@@ -686,9 +652,9 @@ public:
 	virtual bool EnumParams(EnumParamsCallback callback, void *context);
 	virtual bool AddMessageFilter(cIGZWinMessageFilter_009B1541 *filter);
 	virtual bool RemoveMessageFilter(cIGZWinMessageFilter_009B1541 *filter);
-	virtual void SetSizeFromPoint(cRZPoint_009B1541 const &size);
-	virtual void CenterWindowInRect(const cRZRect_009B1541 &rect);
-	virtual void CenterWindowInRectPtr(const cRZRect_009B1541 *rect);
+	virtual void SetSizeFromPoint(cRZPoint const &size);
+	virtual void CenterWindowInRect(const cRZRect &rect);
+	virtual void CenterWindowInRectPtr(const cRZRect *rect);
 	virtual bool IsPointInWindowWindowCoordinates(int32_t x, int32_t y);
 	virtual uint32_t IsPointInWindowParentCoordinates(int32_t x, int32_t y);
 	virtual bool PlotComposite();
@@ -748,9 +714,9 @@ protected:
 	cIGZKeyboard_009B1541 *keyboard;                   // +0x08
 	uint32_t refCount;                        // +0x0C
 	uint32_t id;                              // +0x10
-	cRZRect_009B1541 areaAbsolute;                     // +0x14
-	cRZRect_009B1541 rect24;                           // +0x24
-	cRZRect_009B1541 rect34;                           // +0x34
+	cRZRect areaAbsolute;                     // +0x14
+	cRZRect rect24;                           // +0x24
+	cRZRect rect34;                           // +0x34
 	cGZWinChildList_009B1541 *childList;               // +0x44
 	cIGZWin_009B1541 *parent;                          // +0x48
 	cIGZWin_009B1541 *notificationTarget;              // +0x4C
@@ -773,8 +739,8 @@ protected:
 	uint32_t keyEquivalent;                   // +0x9C
 	uint32_t unknownA0;
 	uint32_t unknownA4;
-	cRZRect_009B1541 area;                             // +0xA8
-	cRZRect_009B1541 rectB8;                           // +0xB8
+	cRZRect area;                             // +0xA8
+	cRZRect rectB8;                           // +0xB8
 	uint32_t flags;                           // +0xC8
 	uint32_t instanceID;                      // +0xCC
 	cRZColor32_009B1541 shadeColor;                    // +0xD0
@@ -813,13 +779,13 @@ public:
 	virtual int32_t CalculateNumberOfLines(const char *buffer, uint32_t length, uint32_t width) = 0;   // slot 43
 	virtual int32_t CalculateWidthOfLines(const char *buffer, uint32_t length, int32_t height) = 0;   // slot 44
 	virtual void Unused45() = 0; virtual void Unused46() = 0;
-	virtual void TextArea(const char *buffer, uint32_t length, cRZRect_009B1541 &area) = 0;   // slot 47
+	virtual void TextArea(const char *buffer, uint32_t length, cRZRect &area) = 0;   // slot 47
 	virtual int32_t GetStringWidth(const char *buffer, uint32_t length) = 0;   // slot 48
 	virtual void Unused49() = 0; virtual void Unused50() = 0;
 	virtual void DrawString(cIGZWinDraw_009B1541 *draw, int32_t x, int32_t y, const char *buffer, uint32_t length,
-		uint32_t color, uint32_t background, const cRZRect_009B1541 *clip, uint32_t flags) = 0;   // slot 51
-	virtual void DrawTextParagraph(cIGZWinDraw_009B1541 *draw, const cRZRect_009B1541 *rect, const char *buffer, uint32_t length,
-		uint32_t alignment, uint32_t color, uint32_t background, const cRZRect_009B1541 *clip, uint32_t flags) = 0;   // slot 52
+		uint32_t color, uint32_t background, const cRZRect *clip, uint32_t flags) = 0;   // slot 51
+	virtual void DrawTextParagraph(cIGZWinDraw_009B1541 *draw, const cRZRect *rect, const char *buffer, uint32_t length,
+		uint32_t alignment, uint32_t color, uint32_t background, const cRZRect *clip, uint32_t flags) = 0;   // slot 52
 };
 
 class cIGZBtnImage_009B1541;
@@ -855,9 +821,9 @@ public:
 };
 cIGZBtnSound_009B1541 *RZGetBtnSound();   // 0x00913C9E
 
-void RZDrawNineSlice(cIGZWinDraw_009B1541 *draw, cIGZBuffer_009B1541 *image, const cRZRect_009B1541 *corner, const cRZRect_009B1541 *dest, int32_t flag);   // 0x008D8800
-void RZDrawBevelRect(cIGZWinDraw_009B1541 *draw, const cRZRect_009B1541 *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
-void RZDrawRectangleOutline(cIGZWinDraw_009B1541 *draw, const cRZRect_009B1541 *rect, uint32_t color, int32_t width);        // 0x008D9360
+void RZDrawNineSlice(cIGZWinDraw_009B1541 *draw, cIGZBuffer_009B1541 *image, const cRZRect *corner, const cRZRect *dest, int32_t flag);   // 0x008D8800
+void RZDrawBevelRect(cIGZWinDraw_009B1541 *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
+void RZDrawRectangleOutline(cIGZWinDraw_009B1541 *draw, const cRZRect *rect, uint32_t color, int32_t width);        // 0x008D9360
 cIGZBtnService_009B1541 *RZGetBtnService();   // 0x00913C72
 
 // (an image buffer: slot 12 gives its area)
@@ -869,7 +835,7 @@ public:
 	virtual uint32_t GetImageWidth() = 0;    // slot 9
 	virtual uint32_t GetImageHeight() = 0;   // slot 10
 	virtual void Unused11() = 0;
-	virtual const cRZRect_009B1541 *GetImageRect() = 0;   // slot 12
+	virtual const cRZRect *GetImageRect() = 0;   // slot 12
 };
 
 template <class T_009B1541>
@@ -906,7 +872,7 @@ struct cTipRequest_009B1541
 	int32_t kind;
 	uint32_t flags;
 	cIGZString_009B1541 *text;
-	cRZRect_009B1541 area;
+	cRZRect area;
 	uint32_t colors[3];
 	uint32_t handle;
 };
@@ -955,11 +921,11 @@ public:
 	virtual bool SetChecked(bool value) = 0;                            // 9
 	virtual int32_t IsChecked() = 0;                                    // 10
 	virtual int32_t GetStyle() = 0;                                     // 11
-	virtual bool SetStyle(int32_t style, cIGZBuffer_009B1541 *image, const cRZRect_009B1541 *area) = 0;   // 12
+	virtual bool SetStyle(int32_t style, cIGZBuffer_009B1541 *image, const cRZRect *area) = 0;   // 12
 	virtual bool SetButtonStyle(int32_t style) = 0;                     // 13
 	virtual int32_t GetImageW() = 0;                                    // 14
 	virtual int32_t GetImageH() = 0;                                    // 15
-	virtual bool GetImageArea(cRZRect_009B1541 *area) = 0;                       // 16
+	virtual bool GetImageArea(cRZRect *area) = 0;                       // 16
 	virtual bool SetBuffer(cIGZBuffer_009B1541 *image) = 0;                      // 17
 	virtual bool GetBuffer(cIGZBuffer_009B1541 **image) = 0;                     // 18
 	virtual bool SetFont(cIGZFont_009B1541 *font) = 0;                           // 19
@@ -977,7 +943,7 @@ public:
 	virtual bool GetGutters4(int32_t *a, int32_t *b, int32_t *c, int32_t *d) = 0;   // 31
 	virtual bool GetGutters2(int32_t *a, int32_t *b) = 0;               // 32
 	virtual bool FitSizeToContent() = 0;                                // 33
-	virtual bool GetMinMaxInfo(cRZRect_009B1541 *info) = 0;                      // 34
+	virtual bool GetMinMaxInfo(cRZRect *info) = 0;                      // 34
 	virtual bool SetTipText(cIGZString_009B1541 *text) = 0;                      // 35
 	virtual bool GetTipText(cIGZString_009B1541 *text) = 0;                      // 36
 	virtual bool ClearTipText() = 0;                                    // 37
@@ -1031,11 +997,11 @@ public:
 	virtual bool SetChecked(bool value);
 	virtual int32_t IsChecked();
 	virtual int32_t GetStyle();
-	virtual bool SetStyle(int32_t style, cIGZBuffer_009B1541 *image, const cRZRect_009B1541 *area);
+	virtual bool SetStyle(int32_t style, cIGZBuffer_009B1541 *image, const cRZRect *area);
 	virtual bool SetButtonStyle(int32_t style);
 	virtual int32_t GetImageW();
 	virtual int32_t GetImageH();
-	virtual bool GetImageArea(cRZRect_009B1541 *area);
+	virtual bool GetImageArea(cRZRect *area);
 	virtual bool SetBuffer(cIGZBuffer_009B1541 *image);
 	virtual bool GetBuffer(cIGZBuffer_009B1541 **image);
 	virtual bool SetFont(cIGZFont_009B1541 *font);
@@ -1053,7 +1019,7 @@ public:
 	virtual bool GetGutters4(int32_t *a, int32_t *b, int32_t *c, int32_t *d);
 	virtual bool GetGutters2(int32_t *a, int32_t *b);
 	virtual bool FitSizeToContent();
-	virtual bool GetMinMaxInfo(cRZRect_009B1541 *info);
+	virtual bool GetMinMaxInfo(cRZRect *info);
 	virtual bool SetTipText(cIGZString_009B1541 *text);
 	virtual bool GetTipText(cIGZString_009B1541 *text);
 	virtual bool ClearTipText();
@@ -1076,7 +1042,7 @@ public:
 	bool set_btn_flag(int32_t flag, bool value);   // 0x009B13DD
 	void play_sound(int32_t type);                 // 0x009B071A
 	void update_text_size();                       // 0x009B09B7
-	void update_text_pos(const cRZRect_009B1541 *area);     // 0x009B0B87
+	void update_text_pos(const cRZRect *area);     // 0x009B0B87
 	bool on_layout(int32_t width, int32_t height); // 0x009B0C08
 	bool hide_tip();                               // 0x009B101E
 	bool show_tip();                               // 0x009B1AC0
@@ -1108,7 +1074,7 @@ protected:
 	uint32_t soundIDs[3];                  // +0x128
 	int32_t style;                         // +0x134
 	int32_t state;                         // +0x138
-	cRZRect_009B1541 imageRect;                     // +0x13C
+	cRZRect imageRect;                     // +0x13C
 	int32_t drawX, drawY, drawZ;           // +0x14C
 	cRZAutoRefCountA_009B1541<cIGZBuffer_009B1541> image;    // +0x158
 	cRZString_009B1541 tipText;                     // +0x15C
@@ -1155,7 +1121,7 @@ void cGZWinBtn_009B1541::btn_paint_label()
 			const std::string &text = CaptionString();
 			if (btnFlags & 0x40)
 			{
-				cRZRect_009B1541 rect;
+				cRZRect rect;
 				rect.left = textX + rect24.left + shift;
 				rect.top = textY + rect24.top + shift;
 				rect.right = textW + rect.left;

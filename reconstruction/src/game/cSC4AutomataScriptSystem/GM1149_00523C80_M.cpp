@@ -309,7 +309,6 @@ undefined4 __fastcall FUN_00522860(int arg1, int _edx, int arg2, int arg3);
 char __fastcall FUN_00522f30(int *arg1);
 /* WARNING: Removing unreachable block (ram,0x005239de) */ char __fastcall FUN_00523500(int *arg1);
 undefined1 __fastcall FUN_00523b10(int arg1);
-char __fastcall Init_00523C80(int arg1);
 undefined4 * __fastcall FUN_00523f60(undefined4 *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void  GetNewDirection_00523FF0(float *arg1, float *arg2);
 undefined4 * __fastcall FUN_00524360(undefined4 *arg1);
@@ -494,81 +493,94 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 struct T1149 { void CreateGroups(); char Exec(); void Rel(); };
+class cSC4AutomataScriptSystem_00523C80
+{
+public:
+  bool Init();
+
+  char unknown_0x00[0x4];
+  void *unknown_0x04;
+  char unknown_0x08[0x8];
+  bool initialized;
+  char unknown_0x11[0x37];
+  uchar unknown_0x48;
+};
+
 #pragma code_seg(".text$00523C80")
-char __fastcall Init_00523C80(int arg1)
+bool cSC4AutomataScriptSystem_00523C80::Init()
 {
 
   int *pi1;
   int iStack_4;
 
-  if (*(char *)(arg1 + 0x10) == '\0') {
+  if (!initialized) {
     pi1 = (int *)FUN_00602600();
     if (pi1 != (int *)0x0) {
-      VC2(pi1,5,arg1 + 4,0xc0);
+      VC2(pi1,5,&unknown_0x04,0xc0);
     }
-    ((T1149*)arg1)->CreateGroups();
-    *(undefined1 *)(arg1 + 0x48) = 0;
-    ((T1149*)arg1)->Exec();
+    reinterpret_cast<T1149*>(this)->CreateGroups();
+    unknown_0x48 = 0;
+    reinterpret_cast<T1149*>(this)->Exec();
     iStack_4 = 0;
     pi1 = (int *)FUN_008793ec();
     if (pi1 != (int *)0x0) {
       VC3(pi1,5,0xebe0e860,0xe898ed03,&iStack_4);
     }
-    FUN_0068c180(arg1,"automata",0,0,0,iStack_4);
+    FUN_0068c180(this,"automata",0,0,0,iStack_4);
     ((T1149*)&iStack_4)->Rel();
     iStack_4 = 0;
     pi1 = (int *)FUN_008793ec();
     if (pi1 != (int *)0x0) {
       VC3(pi1,5,0xebe0e860,0xe898ed03,&iStack_4);
     }
-    FUN_0058de80(sCreateAutomaton_0051D220,"create_automaton",sCreateAutomaton_0051D220,arg1,0,arg1,iStack_4);
+    FUN_0058de80(sCreateAutomaton_0051D220,"create_automaton",sCreateAutomaton_0051D220,this,0,this,iStack_4);
     ((T1149*)&iStack_4)->Rel();
     iStack_4 = 0;
     pi1 = (int *)FUN_008793ec();
     if (pi1 != (int *)0x0) {
       VC3(pi1,5,0xebe0e860,0xe898ed03,&iStack_4);
     }
-    FUN_0058de80(FUN_0051d3c0,"create_controller",FUN_0051d3c0,arg1,0,arg1,iStack_4);
+    FUN_0058de80(FUN_0051d3c0,"create_controller",FUN_0051d3c0,this,0,this,iStack_4);
     ((T1149*)&iStack_4)->Rel();
     iStack_4 = 0;
     pi1 = (int *)FUN_008793ec();
     if (pi1 != (int *)0x0) {
       VC3(pi1,5,0xebe0e860,0xe898ed03,&iStack_4);
     }
-    FUN_0058de80(FUN_0051d510,"attach_controller",FUN_0051d510,arg1,0,arg1,iStack_4);
+    FUN_0058de80(FUN_0051d510,"attach_controller",FUN_0051d510,this,0,this,iStack_4);
     ((T1149*)&iStack_4)->Rel();
     iStack_4 = 0;
     pi1 = (int *)FUN_008793ec();
     if (pi1 != (int *)0x0) {
       VC3(pi1,5,0xebe0e860,0xe898ed03,&iStack_4);
     }
-    FUN_0058de80(FUN_0051d640,"attach_controller_group",FUN_0051d640,arg1,0,arg1,iStack_4);
+    FUN_0058de80(FUN_0051d640,"attach_controller_group",FUN_0051d640,this,0,this,iStack_4);
     ((T1149*)&iStack_4)->Rel();
     iStack_4 = 0;
     pi1 = (int *)FUN_008793ec();
     if (pi1 != (int *)0x0) {
       VC3(pi1,5,0xebe0e860,0xe898ed03,&iStack_4);
     }
-    FUN_0058de80(FUN_0051d750,"detach_controller",FUN_0051d750,arg1,0,arg1,iStack_4);
+    FUN_0058de80(FUN_0051d750,"detach_controller",FUN_0051d750,this,0,this,iStack_4);
     ((T1149*)&iStack_4)->Rel();
     iStack_4 = 0;
     pi1 = (int *)FUN_008793ec();
     if (pi1 != (int *)0x0) {
       VC3(pi1,5,0xebe0e860,0xe898ed03,&iStack_4);
     }
-    FUN_0058de80(FUN_0051d860,"detach_controller_group",FUN_0051d860,arg1,0,arg1,iStack_4);
+    FUN_0058de80(FUN_0051d860,"detach_controller_group",FUN_0051d860,this,0,this,iStack_4);
     ((T1149*)&iStack_4)->Rel();
     iStack_4 = 0;
     pi1 = (int *)FUN_008793ec();
     if (pi1 != (int *)0x0) {
       VC3(pi1,5,0xebe0e860,0xe898ed03,&iStack_4);
     }
-    FUN_0058de80(sGetSourceBuildingCount_0051C7D0,"get_source_building_count",sGetSourceBuildingCount_0051C7D0,arg1,0,arg1,iStack_4);
+    FUN_0058de80(sGetSourceBuildingCount_0051C7D0,"get_source_building_count",sGetSourceBuildingCount_0051C7D0,this,0,this,iStack_4);
     ((T1149*)&iStack_4)->Rel();
-    *(undefined1 *)(arg1 + 0x10) = 1;
-    return 1;
+    initialized = true;
+    return true;
   }
-  return 1;
+  return true;
 }
 #pragma code_seg()
 

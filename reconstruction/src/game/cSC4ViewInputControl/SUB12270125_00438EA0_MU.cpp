@@ -12,6 +12,7 @@
 #define SC4_MODEL_RZSTRING_H
 #include <string>
 #include "gzcom.h"
+#include "cRZRect.h"
 
 #ifdef SC4_MODEL_RZSTRING_NV
 // (game-code lineage: the interface's base has no vtable store either)
@@ -121,16 +122,6 @@ struct cS3DVector3_00438EA0
 	float x, y, z;
 	cS3DVector3_00438EA0() {}
 	explicit cS3DVector3_00438EA0(float value) : x(value), y(value), z(value) {}
-};
-struct cRZPoint
-{
-	int x, y;
-	cRZPoint(int x_, int y_) : x(x_), y(y_) {}
-};
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
 };
 struct cGZPersistResourceKey
 {

@@ -107,7 +107,6 @@ int __fastcall FUN_0080db40(int arg1, int _edx, int arg2, uint *arg3);
 int __fastcall FUN_0080dbe0(int arg1);
 int __fastcall FUN_0080dc40(int arg1, int _edx, int arg2, uint *arg3);
 int __fastcall FUN_0080dce0(int arg1, int _edx, int arg2, uint *arg3);
-int __fastcall GetCumulativeOffset_0080DD70(int arg1, int _edx, undefined4 arg2, uint arg3);
 float10 __fastcall GetCumulativeFactor_0080DEB0(int arg1, int _edx, undefined4 arg2, uint arg3);
 void  FUN_0080dfc0(int arg1);
 int DoMessage_0080E000(...);
@@ -200,19 +199,28 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cSC4OrdinanceSimulator_0080DD70
+{
+public:
+  int GetCumulativeOffset(undefined4 propertyID, uint index);
+
+  char unknown_0x00[0x30];
+  int unknown_0x30;
+};
+
 #pragma code_seg(".text$0080DD70")
-int __fastcall GetCumulativeOffset_0080DD70(int arg1, int _edx, undefined4 arg2, uint arg3)
+int cSC4OrdinanceSimulator_0080DD70::GetCumulativeOffset(undefined4 propertyID, uint index)
 {
     int sum = 0;
-    int end = *(int *)(arg1 + 0x30);
+    int end = unknown_0x30;
     int n = *(int *)(end + 8);
     while (n != end)
     {
         int *o = *(int **)(n + 0x14);
-        if (o != 0 && (char)VC0(o,18) != 0 && (o = (int *)VC0(o,16)) != 0 && (char)VC1(o,3,arg2) != 0)
+        if (o != 0 && (char)VC0(o,18) != 0 && (o = (int *)VC0(o,16)) != 0 && (char)VC1(o,3,propertyID) != 0)
         {
             int v = 0;
-            int *p = (int *)VC0((int *)VC1(o,9,arg2),5);
+            int *p = (int *)VC0((int *)VC1(o,9,propertyID),5);
             switch ((uint)VC0(p,3))
             {
                 case 6:
@@ -222,15 +230,15 @@ int __fastcall GetCumulativeOffset_0080DD70(int arg1, int _edx, undefined4 arg2,
                 v = VC0(p,74);
                 break;
                 case 0x8006:
-                if ((uint)VC0(p,4) > arg3)
+                if ((uint)VC0(p,4) > index)
                 {
-                    v = ((int *)VC0(p,103))[arg3];
+                    v = ((int *)VC0(p,103))[index];
                 }
                 break;
                 case 0x8007:
-                if ((uint)VC0(p,4) > arg3)
+                if ((uint)VC0(p,4) > index)
                 {
-                    v = ((int *)VC0(p,105))[arg3];
+                    v = ((int *)VC0(p,105))[index];
                 }
                 break;
             }

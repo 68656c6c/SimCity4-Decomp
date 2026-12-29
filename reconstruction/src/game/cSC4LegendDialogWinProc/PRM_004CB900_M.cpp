@@ -140,24 +140,32 @@ virtual void s70();
 struct X_004CB900 { void F7ddc30(); };
 struct Inner_004CB900 { char pad_u1[0x30]; char f30[4]; char q[0x14]; Q1_004CB900 *a48; Q1_004CB900 *a4c; char r[0x4c]; X_004CB900 *a9c; void F4ca460(void *); void F4cac30(); void F4c4630(int); };
 void FUN_009afe69(Sv_004CB900 *, unsigned, int);
-struct M_004CB900 { int pad[2]; Inner_004CB900 *in; long H(Sv_004CB900 *, int *); };
-#pragma code_seg(".text$004CB900")
-unsigned char __fastcall DoWinProcMessage_004CB900(M_004CB900 *self, int _edx, Sv_004CB900 *st, int *m)
+class cSC4LegendDialogWinProc_004CB900
 {
-    if (m[0] == (int)0xa2bf8ad5)
+public:
+  unsigned char DoWinProcMessage(Sv_004CB900 *window, int *message);
+
+  char unknown_0x00[0x8];
+  Inner_004CB900 *dialog;
+};
+
+#pragma code_seg(".text$004CB900")
+unsigned char cSC4LegendDialogWinProc_004CB900::DoWinProcMessage(Sv_004CB900 *window, int *message)
+{
+    if (message[0] == (int)0xa2bf8ad5)
     {
-        if (st->s63() == 0xbb0f5e7)
+        if (window->s63() == 0xbb0f5e7)
         {
-            FUN_009afe69(st, 0xabb0f65f, 1);
-            FUN_009afe69(st, 0xebb0f666, 0);
+            FUN_009afe69(window, 0xabb0f65f, 1);
+            FUN_009afe69(window, 0xebb0f666, 0);
             return 0;
         }
     }
-    if (m[0] != 3 || m[1] != 0x287259f6)
+    if (message[0] != 3 || message[1] != 0x287259f6)
     {
         return 0;
     }
-    switch ((unsigned)m[2])
+    switch ((unsigned)message[2])
     {
         case 0x4c081783:
         case 0x4bb0f628:
@@ -169,7 +177,7 @@ unsigned char __fastcall DoWinProcMessage_004CB900(M_004CB900 *self, int _edx, S
         case 0x6bb91318:
         case 0xabb0f639:
         {
-            Inner_004CB900 *in = self->in;
+            Inner_004CB900 *in = dialog;
             if (in->a9c)
             {
                 in->a9c->F7ddc30();
@@ -179,7 +187,7 @@ unsigned char __fastcall DoWinProcMessage_004CB900(M_004CB900 *self, int _edx, S
         }
         case 0x4bb92c1f:
         {
-            Inner_004CB900 *in = self->in;
+            Inner_004CB900 *in = dialog;
             if (in->a48 && in->a4c)
             {
                 Q1_004CB900 * c_95 = in->a48;
@@ -189,17 +197,17 @@ unsigned char __fastcall DoWinProcMessage_004CB900(M_004CB900 *self, int _edx, S
             return 0;
         }
         case 0xabb0f65f:
-        FUN_009afe69(st, 0xabb0f65f, 1);
-        FUN_009afe69(st, 0xebb0f666, 0);
-        self->in->F4cac30();
+        FUN_009afe69(window, 0xabb0f65f, 1);
+        FUN_009afe69(window, 0xebb0f666, 0);
+        dialog->F4cac30();
         return 0;
         case 0xebb0f666:
-        FUN_009afe69(st, 0xabb0f65f, 0);
-        FUN_009afe69(st, 0xebb0f666, 1);
-        self->in->F4cac30();
+        FUN_009afe69(window, 0xabb0f65f, 0);
+        FUN_009afe69(window, 0xebb0f666, 1);
+        dialog->F4cac30();
         return 0;
         case 0xebb91356:
-        self->in->F4c4630(1);
+        dialog->F4c4630(1);
         return 0;
     }
     return 0;

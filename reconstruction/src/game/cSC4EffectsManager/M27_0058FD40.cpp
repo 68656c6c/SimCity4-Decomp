@@ -29,11 +29,29 @@ void FUN_0058f980(u32 *a, u32 *b, u32 c);
 void FUN_0058f9d0(float *a, float *b, float *c, u32 d, u32 e);
 void __fastcall FUN_0058fa60(u32 *p);
 
+class cSC4EffectsManager_0058FD40
+{
+public:
+  void *GetEffectMaps();
+  float GetTallestBuildingAltitude();
+
+  char unknown_0x000[0xd98];
+  void *effectMaps;
+  char unknown_0xd9c[0x4];
+  float tallestBuildingAltitude;
+};
+
 #pragma code_seg(".text$0058FD40")
-u32 __fastcall GetEffectMaps_0058FD40(int t) { return P(t,0xd98); }
+void *cSC4EffectsManager_0058FD40::GetEffectMaps()
+{
+    return effectMaps;
+}
 
 
 #pragma code_seg(".text$0058FD50")
-float __fastcall GetTallestBuildingAltitude_0058FD50(int t) { return *(float*)(t + 0xda0); }
+float cSC4EffectsManager_0058FD40::GetTallestBuildingAltitude()
+{
+    return tallestBuildingAltitude;
+}
 
 #pragma code_seg()

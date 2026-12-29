@@ -15,18 +15,21 @@ struct G185S_0043D520 {
     virtual void S64(G185T_0043D520 *t, int a);
 };
 extern G185S_0043D520 *DAT_00b43dc4;
-struct G185_0043D520 {
-    char pad_0xad[0x2b8];
-    bool M();
+// Offsets are counted from the interface part at +696 of the object, where "this" points.
+class cSC4MyStreetSim_0043D520
+{
+public:
+  bool CreateMyStreetSimTool();
 };
+
 #pragma code_seg(".text$0043D520")
-bool __fastcall CreateMyStreetSimTool_0043D520(G185_0043D520 *self)
+bool cSC4MyStreetSim_0043D520::CreateMyStreetSimTool()
 {
     void *m = G185_New_005E55E0(0x30);
     G185T_0043D520 *p = (G185T_0043D520 *)m;
     p = p ? p->Ctor_0043E760() : 0;
     if (p) p->AddRef();
-    if (p->F_0043E790((char *)self - 0x2b8)) {
+    if (p->F_0043E790(reinterpret_cast<char *>(this) - 0x2b8)) {
         DAT_00b43dc4->S64(p, 2);
         if (p) p->Rel();
         return true;

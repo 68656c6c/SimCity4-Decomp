@@ -24,12 +24,7 @@ int FUN_00725130(...);
 undefined4 __fastcall Init_00725490(int arg1);
 undefined4  FUN_007255b0();
 void  PositionToCell_007255C0(undefined4 arg1, undefined4 arg2, undefined4 *arg3, undefined4 *arg4);
-void __fastcall CellToPosition_007255F0(int arg1, int _edx, int arg2, int arg3, float *arg4, float *arg5);
-void __fastcall CellToStandardCityCell_00725610(int arg1, int _edx, int arg2, undefined4 arg3, int *arg4, int *arg5);
-void __fastcall StandardCityCellToCell_00725640(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
-int __fastcall GetCurrentSeason_00725660(int *arg1);
 int __fastcall GetCurrentSeasonMonth_00725680(int arg1);
-void __fastcall GetMoistureValueMapPtr_007256C0(int arg1, int _edx, int *arg2);
 uint __fastcall GetMoistureType_007256D0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 float10 __fastcall GetHumidity_007256F0(int arg1);
 undefined4 __fastcall QueryInterface_00725720(int *arg1, int _edx, uint arg2, int *arg3);
@@ -160,43 +155,68 @@ undefined4  FUN_007255b0()
   return 0x2990c1bc;
 }
 
-#pragma code_seg(".text$007255F0")
-void __fastcall CellToPosition_007255F0(int arg1, int _edx, int arg2, int arg3, float *arg4, float *arg5)
+class cSC4WeatherSimulator_007255F0
 {
-  *arg4 = (float)arg2 * *(float *)(arg1 + 0x34);
-  *arg5 = (float)arg3 * *(float *)(arg1 + 0x38);
-  return;
+public:
+  virtual int vfn_0x00();
+  virtual int vfn_0x04();
+  virtual int vfn_0x08();
+  virtual int vfn_0x0c();
+  virtual int vfn_0x10();
+  virtual int vfn_0x14();
+  virtual int vfn_0x18();
+  virtual int vfn_0x1c();
+  virtual int vfn_0x20();
+  virtual int vfn_0x24();
+  virtual int vfn_0x28();
+  virtual void CellToPosition(int cellX, int cellZ, float *x, float *z);
+  virtual void CellToStandardCityCell(int cellX, int cellZ, int *x, int *z);
+  virtual void StandardCityCellToCell(int x, int z, int *cellX, int *cellZ);
+  virtual int GetCurrentSeason();
+  virtual int vfn_0x3c();
+  void GetMoistureValueMapPtr(void **map);
+
+  char unknown_0x04[0x30];
+  float cellSizeX;
+  float cellSizeZ;
+  char unknown_0x3c[0x10];
+  int cityCellsPerCellX;
+  int cityCellsPerCellZ;
+  char unknown_0x54[0x88];
+  undefined4 moistureValueMap;
+};
+
+#pragma code_seg(".text$007255F0")
+void cSC4WeatherSimulator_007255F0::CellToPosition(int cellX, int cellZ, float *x, float *z)
+{
+  *x = (float)cellX * cellSizeX;
+  *z = (float)cellZ * cellSizeZ;
 }
 
 #pragma code_seg(".text$00725610")
-void __fastcall CellToStandardCityCell_00725610(int arg1, int _edx, int arg2, undefined4 arg3, int *arg4, int *arg5)
+void cSC4WeatherSimulator_007255F0::CellToStandardCityCell(int cellX, int cellZ, int *x, int *z)
 {
-  *arg4 = *(int *)(arg1 + 0x4c) * arg2;
-  *arg5 = *(int *)(arg1 + 0x50) * arg2;
-  return;
+  // the program uses cellX for both
+  *x = cityCellsPerCellX * cellX;
+  *z = cityCellsPerCellZ * cellX;
 }
 
 #pragma code_seg(".text$00725640")
-void __fastcall StandardCityCellToCell_00725640(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5)
+void cSC4WeatherSimulator_007255F0::StandardCityCellToCell(int x, int z, int *cellX, int *cellZ)
 {
-  *arg4 = arg2 / *(int *)(arg1 + 0x4c);
-  *arg5 = arg3 / *(int *)(arg1 + 0x50);
-  return;
+  *cellX = x / cityCellsPerCellX;
+  *cellZ = z / cityCellsPerCellZ;
 }
 
 #pragma code_seg(".text$00725660")
-int __fastcall GetCurrentSeason_00725660(int *arg1)
+int cSC4WeatherSimulator_007255F0::GetCurrentSeason()
 {
-  int i1;
-  
-  i1 = (**(code **)(*arg1 + 0x3c))();
-  return (i1 + -1) / 3;
+  return (vfn_0x3c() + -1) / 3;
 }
 
 #pragma code_seg(".text$007256C0")
-void __fastcall GetMoistureValueMapPtr_007256C0(int arg1, int _edx, int *arg2)
+void cSC4WeatherSimulator_007255F0::GetMoistureValueMapPtr(void **map)
 {
-  *arg2 = arg1 + 0xdc;
-  return;
+  *map = &moistureValueMap;
 }
 #pragma code_seg()

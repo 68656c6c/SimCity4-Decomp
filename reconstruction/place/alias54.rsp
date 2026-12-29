@@ -1,3 +1,5 @@
+"/alternatename:?push_back@?$list@V?$cRZAutoRefCount@VcISC4Advice_00763450@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Advice_00763450@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Advice_00763450@@@@@Z=@FUN_007e98c0@12"
+"/alternatename:?push_back@?$list@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@Z=@FUN_007e98c0@12"
 "/alternatename:?push_back@?$list@V?$cRZAutoRefCount@VcISC4Lot_006EC8F0@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_006EC8F0@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Lot_006EC8F0@@@@@Z=@FUN_00467a10@12"
 "/alternatename:?push_back@?$list@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Lot_006EFB70@@@@@Z=@FUN_007e98c0@12"
 "/alternatename:?push_back@?$list@V?$cRZAutoRefCount@VcISC4Lot_0072E080@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_0072E080@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Lot_0072E080@@@@@Z=@FUN_007e98c0@12"
@@ -478,7 +480,3 @@
 "/alternatename:?resize@cValueVector_00707680@@QAEXIABI@Z=?resize@G213V_006BDF10@@QAEXIABH@Z"
 "/alternatename:?resize@cWaterVertexVector_0073FE70@@QAEXI@Z=?resize@V73_0073FE20@@QAEXI@Z"
 "/alternatename:?resize@tLotGrid_00734380@@QAEXIABV?$vector@PAVcISC4Lot_00734380@@V?$allocator@PAVcISC4Lot_00734380@@@_STL@@@_STL@@@Z=?resize_005D1290@G93V_00461120_005D1290_005EEED0@@QAEXIABUG93E_00461120_005D1290_005EEED0@@@Z"
-"/alternatename:?resize@tPartVector_00806C40@@QAEXIABUsFramePart_00806C40@@@Z=?resize@G93V_00461120_00806AD0@@QAEXIABUG93E_00461120_00806AD0@@@Z"
-"/alternatename:?resize@tStateVector_00806C40@@QAEXI@Z=?resize@MatVec805_00805650@@QAEXI@Z"
-"/alternatename:?resize@tWireOccupantList@@QAEXIABQAVcIPowerPole@@@Z=?resize@G212_L_0064BBA0_0064BBA0@@QAEXIPBX@Z"
-"/alternatename:?resize_004610a0@Buf5D2_005D2F60@@QAEXIABD@Z=?Op@G99g_004610A0@@QAEXIH@Z"

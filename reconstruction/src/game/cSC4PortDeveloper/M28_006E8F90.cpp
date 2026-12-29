@@ -12,7 +12,6 @@ int FUN_006e7930(...);
 undefined4 __fastcall FUN_006e8e20(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e8f10(undefined4 *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5, undefined4 arg6, undefined4 arg7, undefined4 arg8);
 undefined4 __fastcall FUN_006e8f50(int arg1, int _edx, int *arg2);
-int __fastcall Release_006E8F90(int *arg1);
 void __fastcall FinalRelease_006E8FB0(int *arg1);
 undefined4 __fastcall QueryInterface_006E8FD0(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_006e9050(int *arg1, int _edx, byte arg2);
@@ -101,17 +100,33 @@ undefined4 __fastcall FUN_006e9bd0(int *arg1);
 void __fastcall FUN_006e9ea0(int arg1, int _edx, int *arg2, undefined4 arg3, int arg4);
 undefined4 __fastcall QueryInterface_006EABC0(int *arg1, int _edx, uint arg2, int *arg3);
 
-#pragma code_seg(".text$006E8F90")
-int __fastcall Release_006E8F90(int *arg1)
+class cSC4PortDeveloper_006E8F90
 {
-  int i1;
-  
-  if (1 < arg1[4]) {
-    i1 = arg1[4] + -1;
-    arg1[4] = i1;
-    return i1;
+public:
+  virtual int vfn_0x00();
+  virtual int vfn_0x04();
+  virtual int Release();
+  virtual int vfn_0x0c();
+  virtual int vfn_0x10();
+  virtual int vfn_0x14();
+  virtual int vfn_0x18();
+  virtual int vfn_0x1c();
+  virtual int vfn_0x20();
+  virtual int vfn_0x24();
+  virtual int vfn_0x28();
+  virtual int vfn_0x2c();
+
+  char unknown_0x04[0xc];
+  int refCount;
+};
+
+#pragma code_seg(".text$006E8F90")
+int cSC4PortDeveloper_006E8F90::Release()
+{
+  if (refCount > 1) {
+    return --refCount;
   }
-  (**(code **)(*arg1 + 0x2c))();
+  vfn_0x2c();
   return 0;
 }
 

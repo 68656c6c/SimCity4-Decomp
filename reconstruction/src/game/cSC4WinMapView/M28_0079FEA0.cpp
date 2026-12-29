@@ -44,7 +44,6 @@ int FUN_007a2e00(...);
 int FUN_007a54d0(...);
 int FUN_007a61e0(...);
 void __fastcall FUN_007a6220(int arg1, int _edx, int arg2);
-void __fastcall SetBaseView_007A6270(int arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_007a64d0(int *arg1);
 undefined4  FUN_007a6580();
 undefined4  FUN_007a6590(int *arg1);
@@ -59,7 +58,6 @@ void  FUN_007a6e60(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint 
 void  FUN_007a6ee0(undefined4 *arg1, int arg2, undefined4 *arg3, int arg4, uint arg5, uint arg6);
 void  FUN_007a6fb0(short *arg1, int arg2, uint *arg3, int arg4, uint arg5, uint arg6);
 void __fastcall FUN_007a7080(int arg1, int _edx, int *arg2);
-void __fastcall SetDefaultZoneColorToTrans_007A70C0(int arg1);
 void __fastcall FUN_007a70e0(int arg1, int _edx, uint arg2);
 void __fastcall FUN_007a7120(int arg1, int _edx, uint arg2, uint arg3);
 int FUN_007a7140(...);
@@ -175,12 +173,20 @@ undefined4  FUN_0079fea0()
   return 0xca0e3852;
 }
 
-#pragma code_seg(".text$007A6270")
-void __fastcall SetBaseView_007A6270(int arg1, int _edx, undefined4 arg2)
+class cSC4WinMapView_007A6270
 {
-  *(undefined4 *)(arg1 + 0x9d4) = arg2;
+public:
+  void SetBaseView(uint newBaseView);
+
+  char unknown_0x000[0x9d4];
+  uint baseView;
+};
+
+#pragma code_seg(".text$007A6270")
+void cSC4WinMapView_007A6270::SetBaseView(uint newBaseView)
+{
+  baseView = newBaseView;
   ResetDataView_007A5610();
-  return;
 }
 
 #pragma code_seg(".text$007A6580")
@@ -198,16 +204,23 @@ void __fastcall FUN_007a66c0(int arg1)
   return;
 }
 
-#pragma code_seg(".text$007A70C0")
-void __fastcall SetDefaultZoneColorToTrans_007A70C0(int arg1)
+// Offsets are counted from the interface part at +216 of the object, where "this" points.
+class cSC4WinMiniMap_007A70C0
 {
-  undefined4 *pu1;
-  undefined4 *pu2;
-  
-  pu1 = *(undefined4 **)(arg1 + 0x34);
-  for (pu2 = *(undefined4 **)(arg1 + 0x30); pu2 != pu1; pu2 = pu2 + 1) {
-    *pu2 = 0;
+public:
+  void SetDefaultZoneColorToTrans();
+
+  char unknown_0x00[0x30];
+  uint *zoneColors;
+  uint *zoneColorsEnd;
+};
+
+#pragma code_seg(".text$007A70C0")
+void cSC4WinMiniMap_007A70C0::SetDefaultZoneColorToTrans()
+{
+  uint *end = zoneColorsEnd;
+  for (uint *color = zoneColors; color != end; color = color + 1) {
+    *color = 0;
   }
-  return;
 }
 #pragma code_seg()

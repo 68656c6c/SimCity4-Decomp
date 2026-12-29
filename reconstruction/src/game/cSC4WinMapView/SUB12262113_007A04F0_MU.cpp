@@ -5,6 +5,7 @@
 #include "models/RZString.h"
 #include "cRZAutoRefCount.h"
 #include <vector>
+#include "cRZRect.h"
 
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
@@ -25,11 +26,6 @@ public:
 	uint32_t type, group, instance;
 };
 
-struct cRZRect_007A04F0_007A04F0
-{
-	int x0, y0, x1, y1;
-};
-
 class cIGZWin
 {
 public:
@@ -42,7 +38,7 @@ public:
 	virtual int GetW();   // +0xa4
 	virtual int GetH();   // +0xa8
 	V8 V2 V1
-	virtual void SetArea(const cRZRect_007A04F0_007A04F0 *area);   // +0xd8
+	virtual void SetArea(const cRZRect *area);   // +0xd8
 	V8 V4
 	virtual bool GetFlag(bool b);   // +0x10c
 	virtual void SetFlag(bool show, bool invalidate);   // +0x110
@@ -83,7 +79,7 @@ class cIGZFont_007A04F0_007A04F0
 {
 public:
 	V32 V8 V4 V2
-	virtual void CalculateTextArea(const char *text, uint32_t length, cRZRect_007A04F0_007A04F0 *area, int a, int b);   // +0xb8
+	virtual void CalculateTextArea(const char *text, uint32_t length, cRZRect *area, int a, int b);   // +0xb8
 };
 
 class cIGZFontManager_007A04F0_007A04F0
@@ -211,11 +207,11 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 						cIGZWin *swatchWin = GetMainWindow()->GetChildWindowFromIDRecursive(0x8a909e10 + i);
 						if (swatchWin->QueryInterface(0xc2afa76f, swatch.AsPPVoid()))
 						{
-							cRZRect_007A04F0_007A04F0 area;
-							area.x0 = 0x173;
-							area.y0 = top + 0x3d;
-							area.x1 = swatchWin->GetW() + 0x173;
-							area.y1 = swatchWin->GetH() + top + 0x3d;
+							cRZRect area;
+							area.left = 0x173;
+							area.top = top + 0x3d;
+							area.right = swatchWin->GetW() + 0x173;
+							area.bottom = swatchWin->GetH() + top + 0x3d;
 							swatchWin->SetFlag(true, true);
 							swatchWin->SetArea(&area);
 							uint32_t b = colors[i] & 0xff;
@@ -230,20 +226,20 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 							{
 								char marginX, marginY;
 								label->GetGutters(&marginX, &marginY);
-								cRZRect_007A04F0_007A04F0 area;
-								area.x0 = 0x116;
-								area.y0 = top + 0x18;
-								area.x1 = labelWin->GetW() + 0x116;
-								area.y1 = labelWin->GetH() + top + 0x18;
+								cRZRect area;
+								area.left = 0x116;
+								area.top = top + 0x18;
+								area.right = labelWin->GetW() + 0x116;
+								area.bottom = labelWin->GetH() + top + 0x18;
 								cSC4LocaleString_007A04F0_007A04F0 caption(0x6a231eaa, captions[i], true);
 								labelWin->SetFlag(true, true);
 								labelWin->SetArea(&area);
 								label->SetCaption(caption);
-								area.x1 -= marginX * 2;
-								area.y1 -= marginY * 2;
+								area.right -= marginX * 2;
+								area.bottom -= marginY * 2;
 								caption.Trim();
 								font->CalculateTextArea(caption.ToChar(), caption.size(), &area, 1, 1);
-								top += (uint32_t)(area.y1 - area.y0 + 17) / 18 * 18;
+								top += (uint32_t)(area.bottom - area.top + 17) / 18 * 18;
 							}
 						}
 					}

@@ -24,7 +24,6 @@ void __fastcall DemolishFloraOccupant_006AFC60(int arg1, int _edx, undefined4 ar
 undefined8  FUN_006afc80();
 undefined4 __fastcall FUN_006afc90(int *arg1, int _edx, uint arg2, int *arg3);
 int FUN_006afda0(...);
-bool __fastcall Write_006AFEE0(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006b00f0(int arg1);
 void  MakeDefaultStaticFloraData_006B0220(undefined4 *arg1);
 uint  GetAllFloraTypes_006B0420(int arg1, uint *arg2);
@@ -168,32 +167,62 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 int *F5d9fd0_006AFEE0(int *s, unsigned char c);
 struct VB_006AFEE0 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual int b5(unsigned char); };
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4FloraSimulator_006AFEE0
+{
+public:
+  bool Write(int *stream);
+
+  char unknown_0x00[0x24];
+  unsigned char unknown_0x24;
+  unsigned char unknown_0x25;
+  unsigned char unknown_0x26;
+  unsigned char unknown_0x27;
+  uint unknown_0x28;
+  uint unknown_0x2c;
+  uint unknown_0x30;
+  uint unknown_0x34;
+  uint unknown_0x38;
+  uint unknown_0x3c;
+  uint unknown_0x40;
+  uint unknown_0x44;
+  unsigned char unknown_0x48;
+  char unknown_0x49[0x3];
+  undefined4 unknown_0x4c;
+  char unknown_0x50[0x30];
+  undefined4 unknown_0x80;
+  char unknown_0x84[0x18];
+  undefined4 unknown_0x9c;
+  uint unknown_0xa0;
+  uint unknown_0xa4;
+};
+
 #pragma code_seg(".text$006AFEE0")
-bool __fastcall Write_006AFEE0(int arg1, int _edx, int *arg2)
+bool cSC4FloraSimulator_006AFEE0::Write(int *stream)
 {
 
   char c1;
 
-  VC1(arg2,7,2);
-  F5d9fd0_006AFEE0(arg2,*(unsigned char *)(arg1 + 0x24));
-  F5d9fd0_006AFEE0(arg2,*(unsigned char *)(arg1 + 0x25));
-  F5d9fd0_006AFEE0(arg2,*(unsigned char *)(arg1 + 0x26));
-  F5d9fd0_006AFEE0(arg2,*(unsigned char *)(arg1 + 0x27));
-  VC1(arg2,12,*(undefined4 *)(arg1 + 0x28));
-  VC1(arg2,12,*(undefined4 *)(arg1 + 0x2c));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x30));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x34));
-  VC1(arg2,9,*(undefined4 *)(arg1 + 0x38));
-  VC1(arg2,9,*(undefined4 *)(arg1 + 0x3c));
-  VC1(arg2,9,*(undefined4 *)(arg1 + 0x40));
-  VC1(arg2,9,*(undefined4 *)(arg1 + 0x44));
-  ((VB_006AFEE0*)arg2)->b5(*(unsigned char *)(arg1 + 0x48));
-  FUN_005dab70(arg2,arg1 + 0x4c);
-  FUN_005da2e0(arg2,arg1 + 0x80);
-  FUN_005daff0(arg2,arg1 + 0x9c);
-  VC1(arg2,12,*(undefined4 *)(arg1 + 0xa0));
-  VC1(arg2,12,*(undefined4 *)(arg1 + 0xa4));
-  c1 = VC0(arg2,18);
+  VC1(stream,7,2);
+  F5d9fd0_006AFEE0(stream,unknown_0x24);
+  F5d9fd0_006AFEE0(stream,unknown_0x25);
+  F5d9fd0_006AFEE0(stream,unknown_0x26);
+  F5d9fd0_006AFEE0(stream,unknown_0x27);
+  VC1(stream,12,unknown_0x28);
+  VC1(stream,12,unknown_0x2c);
+  VC1(stream,8,unknown_0x30);
+  VC1(stream,8,unknown_0x34);
+  VC1(stream,9,unknown_0x38);
+  VC1(stream,9,unknown_0x3c);
+  VC1(stream,9,unknown_0x40);
+  VC1(stream,9,unknown_0x44);
+  ((VB_006AFEE0*)stream)->b5(unknown_0x48);
+  FUN_005dab70(stream,&unknown_0x4c);
+  FUN_005da2e0(stream,&unknown_0x80);
+  FUN_005daff0(stream,&unknown_0x9c);
+  VC1(stream,12,unknown_0xa0);
+  VC1(stream,12,unknown_0xa4);
+  c1 = VC0(stream,18);
   return c1 == '\0';
 }
 #pragma code_seg()

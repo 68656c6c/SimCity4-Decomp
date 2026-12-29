@@ -624,12 +624,7 @@ undefined4  FUN_006d38d0();
 void __fastcall FUN_006d4640(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
 void __fastcall FindDealsAll_006D4670(int arg1);
 int FUN_006d4680(...);
-void __fastcall GetConnectionCell_006D46F0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall GetRegionCellOnOtherSideOfConnection_006D4710(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 byte __fastcall GetVisitedThisCycle_006D4730(int arg1);
-void __fastcall SetVisitedThisCycle_006D4740(int arg1, int _edx, char arg2);
-void __fastcall SetIsActive_006D4770(int arg1, int _edx, char arg2);
-int __fastcall GetDirectoryName_006D4790(int arg1);
 void __fastcall FUN_006d4820(int arg1, int _edx, undefined4 *arg2);
 int FUN_006d4b90(...);
 int FUN_006d4bb0(...);
@@ -671,16 +666,9 @@ int FUN_006d6a00(...);
 void __fastcall FUN_006d6bd0(int arg1);
 int FUN_006d6c30(...);
 int FUN_006d6ca0(...);
-void __fastcall SetFlag_006D6CF0(int arg1, int _edx, uint arg2);
-void __fastcall ClearFlag_006D6D00(int arg1, int _edx, uint arg2);
-void __fastcall SetDestinationFlag_006D6D40(int arg1, int _edx, byte arg2);
-void __fastcall ClearDestinationFlag_006D6D60(int arg1, int _edx, byte arg2);
 void __fastcall FUN_006d6d90(int arg1, int _edx, ushort arg2, char arg3);
-void __fastcall ClearTravelTypeFlag_006D6DB0(int arg1, int _edx, ushort arg2);
 void __fastcall FUN_006d6e10(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 void __fastcall FUN_006d6e40(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-float10_006D46F0 __fastcall GetTripLength_006D6E90(int arg1);
-void __fastcall GetEndCell_006D6EA0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 int FUN_006d6ed0(...);
 uint * __fastcall FUN_006d6fd0(int arg1, int _edx, uint *arg2);
 int FUN_006d7050(...);
@@ -758,44 +746,74 @@ void __fastcall FUN_006d6d90(int arg1, int _edx, ushort arg2, char arg3);
 void __fastcall FUN_006d6e10(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 void __fastcall FUN_006d6e40(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
 uint * __fastcall FUN_006d6fd0(int arg1, int _edx, uint *arg2);
-#pragma code_seg(".text$006D46F0")
-void __fastcall GetConnectionCell_006D46F0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+class cSC4NeighborConnection_006D46F0
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x28);
-  *arg3 = *(undefined4 *)(arg1 + 0x2c);
-  return;
+public:
+  void GetConnectionCell(uint *x, uint *z);
+  void GetRegionCellOnOtherSideOfConnection(uint *x, uint *z);
+  void SetVisitedThisCycle(bool isVisited);
+  void SetIsActive(bool isActive);
+
+  char unknown_0x00[0x28];
+  uint connectionCellX;
+  uint connectionCellZ;
+  uint otherSideCellX;
+  uint otherSideCellZ;
+  unsigned char flags;
+};
+
+#pragma code_seg(".text$006D46F0")
+void cSC4NeighborConnection_006D46F0::GetConnectionCell(uint *x, uint *z)
+{
+  *x = connectionCellX;
+  *z = connectionCellZ;
 }
 #pragma code_seg(".text$006D4710")
-void __fastcall GetRegionCellOnOtherSideOfConnection_006D4710(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void cSC4NeighborConnection_006D46F0::GetRegionCellOnOtherSideOfConnection(uint *x, uint *z)
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x30);
-  *arg3 = *(undefined4 *)(arg1 + 0x34);
-  return;
+  *x = otherSideCellX;
+  *z = otherSideCellZ;
 }
 #pragma code_seg(".text$006D4740")
-void __fastcall SetVisitedThisCycle_006D4740(int arg1, int _edx, char arg2)
+void cSC4NeighborConnection_006D46F0::SetVisitedThisCycle(bool isVisited)
 {
-  if (arg2 != '\0') {
-    *(byte *)(arg1 + 0x38) = *(byte *)(arg1 + 0x38) | 1;
+  if (isVisited) {
+    flags = flags | 1;
     return;
   }
-  *(byte *)(arg1 + 0x38) = *(byte *)(arg1 + 0x38) & 0xfe;
-  return;
+  flags = flags & 0xfe;
 }
 #pragma code_seg(".text$006D4770")
-void __fastcall SetIsActive_006D4770(int arg1, int _edx, char arg2)
+void cSC4NeighborConnection_006D46F0::SetIsActive(bool isActive)
 {
-  if (arg2 == '\0') {
-    *(byte *)(arg1 + 0x38) = *(byte *)(arg1 + 0x38) | 2;
+  if (!isActive) {
+    flags = flags | 2;
     return;
   }
-  *(byte *)(arg1 + 0x38) = *(byte *)(arg1 + 0x38) & 0xfd;
-  return;
+  flags = flags & 0xfd;
 }
-#pragma code_seg(".text$006D4790")
-int __fastcall GetDirectoryName_006D4790(int arg1)
+struct cRZString_006D4790
 {
-  return arg1 + 0x20;
+  void *vtable;
+  char *begin;
+  char *end;
+  char *endOfStorage;
+  uint refCount;
+};
+
+class cSC4Region_006D4790
+{
+public:
+  cRZString_006D4790 *GetDirectoryName();
+
+  char unknown_0x00[0x20];
+  cRZString_006D4790 directoryName;
+};
+
+#pragma code_seg(".text$006D4790")
+cRZString_006D4790 *cSC4Region_006D4790::GetDirectoryName()
+{
+  return &directoryName;
 }
 #pragma code_seg(".text$006D4820")
 void __fastcall FUN_006d4820(int arg1, int _edx, undefined4 *arg2)
@@ -820,47 +838,63 @@ undefined4 __fastcall FUN_006d5cf0(int arg1, int _edx, uint arg2, uint arg3)
   return 0;
 }
 void __fastcall FUN_006d6040(int arg1);
-#pragma code_seg(".text$006D6CF0")
-void __fastcall SetFlag_006D6CF0(int arg1, int _edx, uint arg2)
+class cSC4PathFinder_006D6CF0
 {
-  *(uint *)(arg1 + 0x70) = *(uint *)(arg1 + 0x70) | arg2;
-  return;
+public:
+  void SetFlag(uint mask);
+  void ClearFlag(uint mask);
+  void SetDestinationFlag(unsigned char mask);
+  void ClearDestinationFlag(unsigned char mask);
+  void ClearTravelTypeFlag(ushort mask);
+  float GetTripLength();
+  void GetEndCell(uint *x, uint *z);
+
+  char unknown_0x00[0x58];
+  uint endCellX;
+  uint endCellZ;
+  float tripLength;
+  ushort travelTypeFlags[2];
+  char unknown_0x68[0x8];
+  uint flags;
+  char unknown_0x74[0x10];
+  unsigned char destinationFlags;
+};
+
+#pragma code_seg(".text$006D6CF0")
+void cSC4PathFinder_006D6CF0::SetFlag(uint mask)
+{
+  flags = flags | mask;
 }
 #pragma code_seg(".text$006D6D00")
-void __fastcall ClearFlag_006D6D00(int arg1, int _edx, uint arg2)
+void cSC4PathFinder_006D6CF0::ClearFlag(uint mask)
 {
-  *(uint *)(arg1 + 0x70) = *(uint *)(arg1 + 0x70) & ~arg2;
-  return;
+  flags = flags & ~mask;
 }
 #pragma code_seg(".text$006D6D40")
-void __fastcall SetDestinationFlag_006D6D40(int arg1, int _edx, byte arg2)
+void cSC4PathFinder_006D6CF0::SetDestinationFlag(unsigned char mask)
 {
-  *(byte *)(arg1 + 0x84) = *(byte *)(arg1 + 0x84) | arg2;
-  return;
+  destinationFlags = destinationFlags | mask;
 }
 #pragma code_seg(".text$006D6D60")
-void __fastcall ClearDestinationFlag_006D6D60(int arg1, int _edx, byte arg2)
+void cSC4PathFinder_006D6CF0::ClearDestinationFlag(unsigned char mask)
 {
-  *(byte *)(arg1 + 0x84) = *(byte *)(arg1 + 0x84) & ~arg2;
-  return;
+  destinationFlags = destinationFlags & ~mask;
 }
 #pragma code_seg(".text$006D6DB0")
-void __fastcall ClearTravelTypeFlag_006D6DB0(int arg1, int _edx, ushort arg2)
+void cSC4PathFinder_006D6CF0::ClearTravelTypeFlag(ushort mask)
 {
-  *(ushort *)(arg1 + 100) = *(ushort *)(arg1 + 100) & ~arg2;
-  *(ushort *)(arg1 + 0x66) = *(ushort *)(arg1 + 0x66) & ~arg2;
-  return;
+  travelTypeFlags[0] = travelTypeFlags[0] & ~mask;
+  travelTypeFlags[1] = travelTypeFlags[1] & ~mask;
 }
 #pragma code_seg(".text$006D6E90")
-float10_006D46F0 __fastcall GetTripLength_006D6E90(int arg1)
+float cSC4PathFinder_006D6CF0::GetTripLength()
 {
-  return (float10_006D46F0)*(float *)(arg1 + 0x60);
+  return tripLength;
 }
 #pragma code_seg(".text$006D6EA0")
-void __fastcall GetEndCell_006D6EA0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void cSC4PathFinder_006D6CF0::GetEndCell(uint *x, uint *z)
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x58);
-  *arg3 = *(undefined4 *)(arg1 + 0x5c);
-  return;
+  *x = endCellX;
+  *z = endCellZ;
 }
 #pragma code_seg()

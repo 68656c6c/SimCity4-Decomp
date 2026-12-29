@@ -4,26 +4,7 @@
 typedef unsigned int uint32_t;
 typedef int int32_t;
 
-struct cRZRect
-{
-	void Offset(int32_t dx, int32_t dy)
-	{
-		left += dx;
-		right += dx;
-		top += dy;
-		bottom += dy;
-	}
-	void MoveTo(int32_t x, int32_t y)
-	{
-		int32_t dx = x - left;
-		int32_t dy = y - top;
-		left += dx;
-		right += dx;
-		top += dy;
-		bottom += dy;
-	}
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 class cIGZBuffer;
 class cIGZWinDraw   // TODO(layout): only the slot used here

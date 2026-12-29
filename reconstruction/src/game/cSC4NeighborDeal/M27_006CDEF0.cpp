@@ -34,16 +34,10 @@ undefined4  FUN_006cdff0();
 int FUN_006ce000(...);
 int __fastcall FUN_006ce060(int arg1);
 undefined4  FUN_006ce080();
-void __fastcall SetRegionCellOnCitySideOfConnection_006CE090(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall GetRegionCellOnCitySideOfConnection_006CE0B0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall SetRegionCellOnOtherSideOfConnection_006CE0D0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined8 __fastcall GetCost_006CE110(int arg1);
 void  FUN_006ce120(int *arg1);
 void  SetExpirationDate_006CE160(int *arg1);
 void  FUN_006ce1a0(int *arg1);
 void  SetSuspensionDate_006CE1E0(int *arg1);
-bool __fastcall CheckFlagsAnd_006CE200(int arg1, int _edx, uint arg2);
-bool __fastcall CheckFlagsOr_006CE220(int arg1, int _edx, uint arg2);
 int QueryInterface_006CE260(...);
 int __fastcall FUN_006ce2c0(int arg1);
 bool __fastcall Write_006CE400(int arg1, int _edx, int *arg2);
@@ -55,7 +49,6 @@ undefined4  FUN_006cede0(undefined4 arg1, undefined4 arg2, undefined4 arg3);
 undefined4  FUN_006cf030(undefined4 arg1, undefined4 arg2);
 bool __fastcall FUN_006cf080(int arg1, int _edx, int *arg2);
 undefined4 __fastcall GetCityOnOtherSideOfConnection_006CF180(int arg1);
-void __fastcall Repair_006CF250(int arg1, int _edx, undefined4 arg2);
 int FUN_006cf270(...);
 int FUN_006cf2f0(...);
 undefined4 __fastcall FUN_006cf330(int arg1);
@@ -73,7 +66,6 @@ int FUN_006cfac0(...);
 bool __fastcall FUN_006cfb60(int arg1, int _edx, int *arg2);
 int FUN_006cfca0(...);
 void __fastcall FUN_006cfd30(int *arg1, int _edx, int *arg2);
-void __fastcall MarkDealsDirty_006CFD70(int arg1);
 void __fastcall FUN_006cff00(int arg1, int _edx, undefined4 *arg2);
 int FUN_006cff30(...);
 int GetConnectionsOfTypeToCity_006D0010(...);
@@ -237,60 +229,97 @@ undefined4  FUN_006ce080()
   return 0x2a134f42;
 }
 
-#pragma code_seg(".text$006CE090")
-void __fastcall SetRegionCellOnCitySideOfConnection_006CE090(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+class cSC4NeighborDeal_006CE090
 {
-  *(undefined4 *)(arg1 + 0x2c) = arg2;
-  *(undefined4 *)(arg1 + 0x30) = arg3;
-  return;
+public:
+  void SetRegionCellOnCitySideOfConnection(uint x, uint z);
+  void GetRegionCellOnCitySideOfConnection(uint *x, uint *z);
+  void SetRegionCellOnOtherSideOfConnection(uint x, uint z);
+  __int64 GetCost();
+  bool CheckFlagsAnd(uint mask);
+  bool CheckFlagsOr(uint mask);
+
+  char unknown_0x00[0x24];
+  uint otherSideCellX;
+  uint otherSideCellZ;
+  uint citySideCellX;
+  uint citySideCellZ;
+  char unknown_0x34[0x1c];
+  __int64 cost;
+  char unknown_0x58[0x20];
+  uint flags;
+};
+
+#pragma code_seg(".text$006CE090")
+void cSC4NeighborDeal_006CE090::SetRegionCellOnCitySideOfConnection(uint x, uint z)
+{
+  citySideCellX = x;
+  citySideCellZ = z;
 }
 
 #pragma code_seg(".text$006CE0B0")
-void __fastcall GetRegionCellOnCitySideOfConnection_006CE0B0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void cSC4NeighborDeal_006CE090::GetRegionCellOnCitySideOfConnection(uint *x, uint *z)
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x2c);
-  *arg3 = *(undefined4 *)(arg1 + 0x30);
-  return;
+  *x = citySideCellX;
+  *z = citySideCellZ;
 }
 
 #pragma code_seg(".text$006CE0D0")
-void __fastcall SetRegionCellOnOtherSideOfConnection_006CE0D0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void cSC4NeighborDeal_006CE090::SetRegionCellOnOtherSideOfConnection(uint x, uint z)
 {
-  *(undefined4 *)(arg1 + 0x24) = arg2;
-  *(undefined4 *)(arg1 + 0x28) = arg3;
-  return;
+  otherSideCellX = x;
+  otherSideCellZ = z;
 }
 
 #pragma code_seg(".text$006CE110")
-undefined8 __fastcall GetCost_006CE110(int arg1)
+__int64 cSC4NeighborDeal_006CE090::GetCost()
 {
-  return *(undefined8 *)(arg1 + 0x50);
+  return cost;
 }
 
 #pragma code_seg(".text$006CE200")
-bool __fastcall CheckFlagsAnd_006CE200(int arg1, int _edx, uint arg2)
+bool cSC4NeighborDeal_006CE090::CheckFlagsAnd(uint mask)
 {
-  return (*(uint *)(arg1 + 0x78) & arg2) == arg2;
+  return (flags & mask) == mask;
 }
 
 #pragma code_seg(".text$006CE220")
-bool __fastcall CheckFlagsOr_006CE220(int arg1, int _edx, uint arg2)
+bool cSC4NeighborDeal_006CE090::CheckFlagsOr(uint mask)
 {
-  return (*(uint *)(arg1 + 0x78) & arg2) != 0;
+  return (flags & mask) != 0;
 }
+
+class cSC4NeighborConnection_006CF250
+{
+public:
+  void Repair(uint cost);
+
+  char unknown_0x00[0x28];
+  uint connectionCellX;
+  uint connectionCellZ;
+  uint otherSideCellX;
+  uint otherSideCellZ;
+};
 
 #pragma code_seg(".text$006CF250")
-void __fastcall Repair_006CF250(int arg1, int _edx, undefined4 arg2)
+void cSC4NeighborConnection_006CF250::Repair(uint cost)
 {
-  FUN_006ce820(*(undefined4 *)(arg1 + 0x28),*(undefined4 *)(arg1 + 0x2c),arg1 + 0x30,
-               arg1 + 0x34,arg2);
-  return;
+  FUN_006ce820(connectionCellX,connectionCellZ,&otherSideCellX,
+               &otherSideCellZ,cost);
 }
 
-#pragma code_seg(".text$006CFD70")
-void __fastcall MarkDealsDirty_006CFD70(int arg1)
+class cSC4NeighborsSimulator_006CFD70
 {
-  *(undefined1 *)(arg1 + 0x3c) = 1;
-  return;
+public:
+  void MarkDealsDirty();
+
+  char unknown_0x00[0x3c];
+  bool dealsAreDirty;
+};
+
+#pragma code_seg(".text$006CFD70")
+void cSC4NeighborsSimulator_006CFD70::MarkDealsDirty()
+{
+  dealsAreDirty = true;
 }
 #pragma code_seg()

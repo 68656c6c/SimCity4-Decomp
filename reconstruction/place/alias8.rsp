@@ -559,7 +559,7 @@
 "/alternatename:?A@V_004F6620_004F6620@@QAE_NXZ=?F@Obj5BF0@@QAE_NXZ"
 "/alternatename:?A@cSC4AudioListener_004F1E50@@QAEXXZ=?_ReadTuningValues@cSC4AudioListener@@QAEXXZ"
 "/alternatename:?A@cSC4NetworkOccupantWithPreBuiltModel_0061F480@@QAEXH@Z=?UpdateLighting@cSC4NetworkOccupant_0061BB60@@QAEXPAVcISC4Lighting_0061BB60@@@Z"
-"/alternatename:?A@cSC4ViewInputControlCityScroll_004B82A0@@QAEXXZ=?ReadTunableValues_004B8220@@YIXPAD@Z"
+"/alternatename:?A@cSC4ViewInputControlCityScroll_004B82A0@@QAEXXZ=?ReadTunableValues@cSC4ViewInputControlCityScroll_004B8220@@QAEXXZ"
 "/alternatename:?A@cSC4ViewInputControlLevelTerrain_004BDD80@@QAEXXZ=?Mark@C@@QAEXXZ"
 "/alternatename:?A@cSC4WinSnapshotTaker_007B6630@@QAE_NXZ=?WinMgrCall28@cGZWin@@QAE_NXZ"
 "/alternatename:?A@cSTETerrainView3D_0075BFD0@@QAEXPAUG165_R_0075BFD0@@PAUG165_X_0075BFD0@@@Z=?DrawTerrainLayers@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@H@Z"

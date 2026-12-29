@@ -454,7 +454,8 @@ struct cPreV_008FA9F4
 };
 struct Rect_008FA9F4 { int l, t, r, b; int w() const { return r - l; } };
 struct RectU_008FA9F4 { union { Rect_008FA9F4 rc; struct { int rl, rt, rr, rb; }; }; int w() const { return rr - rl; } int h() const { return rb - rt; } };
-class cRZRect { public: int l, t, r, b; bool F5DC950_008FA9F4(const cRZRect *o); bool F7C1870_008FA9F4(); };
+#include "cRZRect.h"
+
 struct sz { int w, h; bool Eq_008FA9F4(const sz *o); };   // 0x00798070
 class cIGZPersistCacheStrategy_008FA9F4 { public: virtual bool QueryInterface(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 template <class T> class cRZAutoRefCount { public: T *p; cRZAutoRefCount(T *q); ~cRZAutoRefCount() { if (p) p->Release(); } };

@@ -3,6 +3,7 @@
 // rating moved since the last update. The arrow grows with the size of the move.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
 struct cGZBufferColorType_007E8510_007E8510
 {
@@ -10,11 +11,6 @@ struct cGZBufferColorType_007E8510_007E8510
 	cGZBufferColorType_007E8510_007E8510(const cGZBufferColorType_007E8510_007E8510 &other) : type(other.type), unknown(other.unknown) {}
 	int type;
 	int unknown;
-};
-struct cRZRect_007E8510_007E8510
-{
-	cRZRect_007E8510_007E8510(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	int left, top, right, bottom;
 };
 class cISGLBuffer_007E8510_007E8510 : public cIGZUnknown
 {
@@ -57,7 +53,7 @@ public:
 	virtual void vfn_0x68_007E8510();
 	virtual void vfn_0x6c_007E8510();
 	virtual void vfn_0x70_007E8510();
-	virtual void Blt(cISGLBuffer_007E8510_007E8510 *source, const cRZRect_007E8510_007E8510 *from, const cRZRect_007E8510_007E8510 *to, int unknown);   // 0x74
+	virtual void Blt(cISGLBuffer_007E8510_007E8510 *source, const cRZRect *from, const cRZRect *to, int unknown);   // 0x74
 };
 class cIGZGraphicSystem_007E8510_007E8510 : public cIGZUnknown
 {
@@ -284,8 +280,8 @@ void cSC4View3DWin_007E8510_007E8510::UpdateMayorRatingBar()
 			row = bar.buffer->Height() - 1;
 
 		// the whole picture gets the colour of the row that stands for the rating
-		cRZRect_007E8510_007E8510 from(0, row, bar.buffer->Width(), row + 1);
-		cRZRect_007E8510_007E8510 to(0, 0, bar.buffer->Width(), 1);
+		cRZRect from(0, row, bar.buffer->Width(), row + 1);
+		cRZRect to(0, 0, bar.buffer->Width(), 1);
 		for (uint32_t y = 0; y < bar.buffer->Height(); y++)
 		{
 			to.top = y;

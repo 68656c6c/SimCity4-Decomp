@@ -3,18 +3,8 @@ typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsig
 typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
-undefined1 __fastcall ForceAvailable_0080BBC0(int arg1, int _edx, undefined1 arg2);
-undefined1 __fastcall ForceOn_0080BBD0(int arg1, int _edx, undefined1 arg2);
 undefined4 __fastcall FUN_0080bbe0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall FUN_0080bc00(int arg1);
-int __fastcall GetName_0080BC10(int arg1);
-int __fastcall GetChanceAvailability_0080BC20(int arg1);
-undefined8 __fastcall GetEnactmentIncome_0080BC30(int arg1);
-undefined8 __fastcall GetRetracmentIncome_0080BC40(int arg1);
-float10 __fastcall GetMonthlyIncomeFactor_0080BC50(int arg1);
-undefined1 __fastcall IsAvailable_0080BC60(int arg1);
-undefined4 __fastcall IsOn_0080BC70(int arg1);
-undefined1 __fastcall IsEnabled_0080BC90(int arg1);
 undefined4  FUN_0080bcb0();
 void  FUN_0080bcc0();
 void  FUN_0080bcd0();
@@ -159,18 +149,47 @@ void __fastcall FUN_0080c190(int arg1);
 void __fastcall FUN_0080c1d0(int *arg1);
 void __fastcall FUN_0080c750(int arg1);
 
-#pragma code_seg(".text$0080BBC0")
-undefined1 __fastcall ForceAvailable_0080BBC0(int arg1, int _edx, undefined1 arg2)
+class cSC4OrdinanceSimple_0080BBC0
 {
-  *(undefined1 *)(arg1 + 0x91) = arg2;
-  return 1;
+public:
+  bool ForceAvailable(bool isAvailable);
+  bool ForceOn(bool isOn);
+  void *GetName();
+  void *GetChanceAvailability();
+  __int64 GetEnactmentIncome();
+  __int64 GetRetracmentIncome();
+  float GetMonthlyIncomeFactor();
+  bool IsAvailable();
+  int IsOn();
+  bool IsEnabled();
+
+  char unknown_0x00[0x3c];
+  undefined4 name;
+  char unknown_0x40[0x28];
+  undefined4 chanceAvailability;
+  char unknown_0x6c[0x4];
+  __int64 enactmentIncome;
+  __int64 retracementIncome;
+  char unknown_0x80[0x8];
+  float monthlyIncomeFactor;
+  char unknown_0x8c[0x5];
+  bool available;
+  bool on;
+  bool enabled;
+};
+
+#pragma code_seg(".text$0080BBC0")
+bool cSC4OrdinanceSimple_0080BBC0::ForceAvailable(bool isAvailable)
+{
+  available = isAvailable;
+  return true;
 }
 
 #pragma code_seg(".text$0080BBD0")
-undefined1 __fastcall ForceOn_0080BBD0(int arg1, int _edx, undefined1 arg2)
+bool cSC4OrdinanceSimple_0080BBC0::ForceOn(bool isOn)
 {
-  *(undefined1 *)(arg1 + 0x92) = arg2;
-  return 1;
+  on = isOn;
+  return true;
 }
 
 #pragma code_seg(".text$0080BC00")
@@ -180,54 +199,54 @@ undefined4 __fastcall FUN_0080bc00(int arg1)
 }
 
 #pragma code_seg(".text$0080BC10")
-int __fastcall GetName_0080BC10(int arg1)
+void *cSC4OrdinanceSimple_0080BBC0::GetName()
 {
-  return arg1 + 0x3c;
+  return &name;
 }
 
 #pragma code_seg(".text$0080BC20")
-int __fastcall GetChanceAvailability_0080BC20(int arg1)
+void *cSC4OrdinanceSimple_0080BBC0::GetChanceAvailability()
 {
-  return arg1 + 0x68;
+  return &chanceAvailability;
 }
 
 #pragma code_seg(".text$0080BC30")
-undefined8 __fastcall GetEnactmentIncome_0080BC30(int arg1)
+__int64 cSC4OrdinanceSimple_0080BBC0::GetEnactmentIncome()
 {
-  return *(undefined8 *)(arg1 + 0x70);
+  return enactmentIncome;
 }
 
 #pragma code_seg(".text$0080BC40")
-undefined8 __fastcall GetRetracmentIncome_0080BC40(int arg1)
+__int64 cSC4OrdinanceSimple_0080BBC0::GetRetracmentIncome()
 {
-  return *(undefined8 *)(arg1 + 0x78);
+  return retracementIncome;
 }
 
 #pragma code_seg(".text$0080BC50")
-float10 __fastcall GetMonthlyIncomeFactor_0080BC50(int arg1)
+float cSC4OrdinanceSimple_0080BBC0::GetMonthlyIncomeFactor()
 {
-  return (float10)*(float *)(arg1 + 0x88);
+  return monthlyIncomeFactor;
 }
 
 #pragma code_seg(".text$0080BC60")
-undefined1 __fastcall IsAvailable_0080BC60(int arg1)
+bool cSC4OrdinanceSimple_0080BBC0::IsAvailable()
 {
-  return *(undefined1 *)(arg1 + 0x91);
+  return available;
 }
 
 #pragma code_seg(".text$0080BC70")
-undefined4 __fastcall IsOn_0080BC70(int arg1)
+int cSC4OrdinanceSimple_0080BBC0::IsOn()
 {
-  if ((*(char *)(arg1 + 0x91) != '\0') && (*(char *)(arg1 + 0x92) != '\0')) {
+  if ((available) && (on)) {
     return 1;
   }
   return 0;
 }
 
 #pragma code_seg(".text$0080BC90")
-undefined1 __fastcall IsEnabled_0080BC90(int arg1)
+bool cSC4OrdinanceSimple_0080BBC0::IsEnabled()
 {
-  return *(undefined1 *)(arg1 + 0x93);
+  return enabled;
 }
 
 #pragma code_seg(".text$0080BCB0")

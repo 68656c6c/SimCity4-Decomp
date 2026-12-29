@@ -279,7 +279,6 @@ void __fastcall SetPreferenceOptions_0078F550(int arg1);
 void __fastcall FUN_0078ff40(int *arg1);
 void __fastcall FUN_00791360(undefined4 *arg1);
 undefined4 __fastcall FUN_007913a0(int arg1);
-char __fastcall ShowDialog_00791490(int arg1, int _edx, int arg2);
 undefined4 __fastcall QueryInterface_00793080(int *arg1, int _edx, int arg2, int *arg3);
 void __cdecl FUN_00793150(int arg1);
 undefined4 * __fastcall FUN_007932b0(undefined4 *arg1);
@@ -393,8 +392,18 @@ struct Ent9 { int id; int a; int b; };
 struct HC9 { void HandleControlMessage(); };
 char __cdecl Create9_5f9480(void *, int, int, unsigned, void *);
 #define BLK9(id) { int *w = (int *)*pu1; VC1(VC1(VC0(w,3),35,id),86,VC0(w,3)); }
+class cSC4VideoPreferencesWinProc_00791490
+{
+public:
+  char ShowDialog(int dialogID);
+
+  char unknown_0x00[0x4];
+  int *window;
+  int unknown_0x08;
+};
+
 #pragma code_seg(".text$00791490")
-char __fastcall ShowDialog_00791490(int arg1, int _edx, int arg2)
+char cSC4VideoPreferencesWinProc_00791490::ShowDialog(int dialogID)
 {
     // KEEP-WORSE
     if (DAT_00b4dfd5 == '\0')
@@ -413,13 +422,13 @@ char __fastcall ShowDialog_00791490(int arg1, int _edx, int arg2)
     Ent9 *pi3 = (Ent9 *)&DAT_00ab55e8;
     do
     {
-        if (pi3->id == arg2)
+        if (pi3->id == dialogID)
         {
             Ent9 *ent = (Ent9 *)&DAT_00ab55e8 + i6;
             if (ent != 0)
             {
-                int *pu1 = (int *)(arg1 + 4);
-                int *old = *(int **)(arg1 + 4);
+                int *pu1 = (int *)(&window);
+                int *old = window;
                 int loc_c[3];
                 loc_c[0] = 0;
                 loc_c[1] = 0x96a006b0;
@@ -436,24 +445,24 @@ char __fastcall ShowDialog_00791490(int arg1, int _edx, int arg2)
                     int u4;
                     if (pi5 != 0)
                     {
-                        arg2 = VC0(pi5,41);
+                        dialogID = VC0(pi5,41);
                         u4 = VC0(pi5,42);
                     }
                     else
                     {
-                        arg2 = 0x280;
+                        dialogID = 0x280;
                         u4 = 0x1e0;
                     }
-                    VC1(VC0((int *)*pu1,3),51,arg2);
+                    VC1(VC0((int *)*pu1,3),51,dialogID);
                     VC1(VC0((int *)*pu1,3),52,u4);
-                    if (*(int *)(arg1 + 8) == 0)
+                    if (unknown_0x08 == 0)
                     {
-                        *(int *)(arg1 + 8) = *(int *)&DAT_00b43cd8;
+                        unknown_0x08 = *(int *)&DAT_00b43cd8;
                     }
                     DAT_00b4dfd4 = '\x01';
                     VC0((int *)*pu1,3);
-                    VC1((int *)*pu1,7,arg1);
-                    ((HC9 *)arg1)->HandleControlMessage();
+                    VC1((int *)*pu1,7,this);
+                    reinterpret_cast<HC9 *>(this)->HandleControlMessage();
                     BLK9(0xea57da6f) BLK9(0xea57da59) BLK9(0x6a57da48) BLK9(0x6a57da49)
                     BLK9(0x6a57da4a) BLK9(0x6a57da4b) BLK9(0x6a57da4c) BLK9(0x6a57da4d)
                     BLK9(0x6a57da4e) BLK9(0x6a57da4f) BLK9(0x6a57da50) BLK9(0x6a57da51)

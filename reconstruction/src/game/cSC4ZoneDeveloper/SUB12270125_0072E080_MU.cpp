@@ -1,5 +1,6 @@
 #include <list>
 #include <vector>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 
 template <class T> class cRZAutoRefCount
@@ -9,13 +10,6 @@ public:
 	cRZAutoRefCount(const cRZAutoRefCount &other) : object(other.object) { if (object) object->AddRef(); }
 	~cRZAutoRefCount() { if (object) object->Release(); }
 	T *object;
-};
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	bool Contains(int x, int y) const { return x >= left && y >= top && x <= right && y <= bottom; }
 };
 class cISC4Lot_0072E080
 {
@@ -43,7 +37,7 @@ public:
 		x = startX;
 		z = startZ;
 		state = 0;
-		if (!area.Contains(x, z))
+		if (!area.ContainsInclusive(x, z))
 			state = 2;
 	}
 	bool GetNext(int &cellX, int &cellZ)

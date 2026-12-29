@@ -407,7 +407,6 @@ void __fastcall ProtectionEndOfCycle_006E0610(int arg1);
 undefined4 __fastcall BeginStrike_006E0780(int arg1);
 undefined1 __fastcall FUN_006e08d0(int arg1, int _edx, int *arg2);
 undefined4 __fastcall ProtectionGetDispatchEffect_006E0CB0(int arg1, int _edx, int *arg2, undefined4 *arg3);
-undefined4  ProtectionGetStationEffect_006E0D50(int *arg1, undefined4 *arg2);
 void __fastcall FUN_006e0e70(int *arg1, int _edx, undefined4 arg2, int *arg3);
 void __fastcall FUN_006e1570(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e16e0(undefined4 *arg1);
@@ -520,35 +519,47 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 struct G9Eff { int x, y; float r; int a; int b; int c; };
 struct G9Curve { float FUN_005f4250(float); };
 struct G9PS { void FUN_006f56a0(G9Eff *, float); };
-#pragma code_seg(".text$006E0D50")
-char __fastcall ProtectionGetStationEffect_006E0D50(G9PS *self, int _edx, int *occ, G9Eff *e)
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4PoliceSimulator_006E0D50
 {
-    int props = VC0(occ,6);
-    e->a = 0;
-    FUN_005fd450(props,0x48d71ed0,&e->a);
-    if (e->a == 0)
+public:
+  char ProtectionGetStationEffect(int *occupant, G9Eff *effect);
+
+  char unknown_0x00[0x74];
+  int *unknown_0x74;
+  char unknown_0x78[0x80];
+  undefined4 unknown_0xf8;
+};
+
+#pragma code_seg(".text$006E0D50")
+char cSC4PoliceSimulator_006E0D50::ProtectionGetStationEffect(int *occupant, G9Eff *effect)
+{
+    int props = VC0(occupant,6);
+    effect->a = 0;
+    FUN_005fd450(props,0x48d71ed0,&effect->a);
+    if (effect->a == 0)
     {
         return 0;
     }
-    FUN_005fd450(props,0x48d71ed1,&e->b);
-    FUN_005fd4f0(props,0x48d71ed2,&e->r);
+    FUN_005fd450(props,0x48d71ed1,&effect->b);
+    FUN_005fd4f0(props,0x48d71ed2,&effect->r);
     float pos[3];
-    VC1(occ,8,pos);
-    *(float *)&e->x = pos[0];
-    *(float *)&e->y = pos[2];
-    e->c = e->a;
+    VC1(occupant,8,pos);
+    *(float *)&effect->x = pos[0];
+    *(float *)&effect->y = pos[2];
+    effect->c = effect->a;
     int *q = 0;
     float v;
-    if ((char)VC2(occ,0,0xe9793a65,&q))
+    if ((char)VC2(occupant,0,0xe9793a65,&q))
     {
-        float *p = (float *)VC0(*(int **)((char *)self + 0x74),10);
-        v = ((G9Curve *)((char *)self + 0xf8))->FUN_005f4250(*p * 100.0f) * 0.01f;
+        float *p = (float *)VC0(unknown_0x74,10);
+        v = ((G9Curve *)(&unknown_0xf8))->FUN_005f4250(*p * 100.0f) * 0.01f;
     }
     else
     {
-        v = *(float *)VC2((int *)((char *)self - 8),25,&v,occ);
+        v = *(float *)VC2(reinterpret_cast<int *>(reinterpret_cast<char *>(this) - 8),25,&v,occupant);
     }
-    self->FUN_006f56a0(e,v);
+    reinterpret_cast<G9PS *>(this)->FUN_006f56a0(effect,v);
     if (q != 0)
     {
         VC0(q,2);

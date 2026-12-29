@@ -1,13 +1,6 @@
 typedef unsigned int uint32_t;
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	bool Contains(int x, int y) const { return x >= left && y >= top && x <= right && y <= bottom; }
-	int Width() const { return right - left + 1; }
-	int Height() const { return bottom - top + 1; }
-};
+#include "cRZRect.h"
+
 class cRZCellMapBool_0072E6A0
 {
 public:
@@ -30,7 +23,7 @@ public:
 class cSC4CellRegion_0072E6A0
 {
 public:
-	cSC4CellRegion_0072E6A0(const cRZRect &bounds, bool fill) : mBounds(bounds), mCells_0072E6A0(bounds.Width(), bounds.Height(), fill) {}
+	cSC4CellRegion_0072E6A0(const cRZRect &bounds, bool fill) : mBounds(bounds), mCells_0072E6A0(bounds.Width() + 1, bounds.Height() + 1, fill) {}
 	bool Contains(int x, int z) const
 	{
 		uint32_t column = x - mBounds.left, row = z - mBounds.top;
@@ -69,7 +62,7 @@ public:
 		x = startX;
 		z = startZ;
 		state = 0;
-		if (!area.Contains(x, z))
+		if (!area.ContainsInclusive(x, z))
 			state = 2;
 	}
 	bool GetNext(int &cellX, int &cellZ)

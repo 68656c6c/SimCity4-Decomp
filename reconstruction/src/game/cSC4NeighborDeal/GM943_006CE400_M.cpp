@@ -127,7 +127,6 @@ bool __fastcall CheckFlagsAnd_006CE200(int arg1, int _edx, uint arg2);
 bool __fastcall CheckFlagsOr_006CE220(int arg1, int _edx, uint arg2);
 int QueryInterface_006CE260(...);
 int __fastcall FUN_006ce2c0(int arg1);
-bool __fastcall Write_006CE400(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006ce610(int *arg1);
 undefined4 __fastcall FUN_006ce640(int *arg1);
 bool  FUN_006ce6a0(int arg1, int arg2);
@@ -271,31 +270,65 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 struct PH_006CE400 { char Write(int *s); };
+// Offsets are counted from the interface part at +4 of the object, where "this" points.
+class cSC4NeighborDeal_006CE400
+{
+public:
+  bool Write(int *stream);
+
+  char unknown_0x00[0x4];
+  undefined4 unknown_0x04;
+  char unknown_0x08[0x14];
+  uint unknown_0x1c;
+  uint unknown_0x20;
+  uint unknown_0x24;
+  uint unknown_0x28;
+  uint unknown_0x2c;
+  uint unknown_0x30;
+  uint unknown_0x34;
+  char unknown_0x38[0x4];
+  uint unknown_0x3c;
+  char unknown_0x40[0x4];
+  uint unknown_0x44;
+  char unknown_0x48[0x4];
+  uint unknown_0x4c;
+  uint unknown_0x50;
+  char unknown_0x54[0x4];
+  uint unknown_0x58;
+  char unknown_0x5c[0x4];
+  uint unknown_0x60;
+  char unknown_0x64[0x4];
+  uint unknown_0x68;
+  char unknown_0x6c[0x4];
+  uint unknown_0x70;
+  uint unknown_0x74;
+};
+
 #pragma code_seg(".text$006CE400")
-bool __fastcall Write_006CE400(int arg1, int _edx, int *arg2)
+bool cSC4NeighborDeal_006CE400::Write(int *stream)
 {
 
   char c1;
   
-  VC1(arg2,7,5);
-  VC1(arg2,9,*(undefined4 *)(arg1 + 0x1c));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x20));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x24));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x30));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x44));
-  VC2(arg2,10,*(undefined4 *)(arg1 + 0x4c),*(undefined4 *)(arg1 + 0x50));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x74));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x28));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x2c));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x34));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x3c));
-  VC1(arg2,8,*(undefined4 *)(arg1 + 0x44));
-  VC1(arg2,9,*(undefined4 *)(arg1 + 0x68));
-  VC1(arg2,9,*(undefined4 *)(arg1 + 0x58));
-  VC1(arg2,9,*(undefined4 *)(arg1 + 0x60));
-  ((PH_006CE400 *)(arg1 + 4))->Write(arg2);
-  VC1(arg2,9,*(undefined4 *)(arg1 + 0x70));
-  c1 = VC0(arg2,18);
+  VC1(stream,7,5);
+  VC1(stream,9,unknown_0x1c);
+  VC1(stream,8,unknown_0x20);
+  VC1(stream,8,unknown_0x24);
+  VC1(stream,8,unknown_0x30);
+  VC1(stream,8,unknown_0x44);
+  VC2(stream,10,unknown_0x4c,unknown_0x50);
+  VC1(stream,8,unknown_0x74);
+  VC1(stream,8,unknown_0x28);
+  VC1(stream,8,unknown_0x2c);
+  VC1(stream,8,unknown_0x34);
+  VC1(stream,8,unknown_0x3c);
+  VC1(stream,8,unknown_0x44);
+  VC1(stream,9,unknown_0x68);
+  VC1(stream,9,unknown_0x58);
+  VC1(stream,9,unknown_0x60);
+  ((PH_006CE400 *)(&unknown_0x04))->Write(stream);
+  VC1(stream,9,unknown_0x70);
+  c1 = VC0(stream,18);
   return c1 == '\0';
 }
 #pragma code_seg()

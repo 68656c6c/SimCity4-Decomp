@@ -330,7 +330,6 @@ undefined4  FUN_0061087a(...);
 undefined4 __fastcall Init_00610C10(int arg1);
 /* WARNING: Restarted to delay deadcode elimination for space: stack */ uint  FUN_006110b0(undefined4 arg1, int *arg2);
 void __fastcall FUN_00611240(int *arg1, int _edx, int arg2);
-void __fastcall UnregisterConstructionCrew_006112A0(int arg1, int _edx, int *arg2);
 /* WARNING: Removing unreachable block (ram,0x006117f5) */ void  AutoconnectLotNodes_00611530(int *arg1);
 undefined4 * __fastcall FUN_00611890(int arg1, int _edx, undefined4 *arg2, uint *arg3);
 void __fastcall FUN_00611970(int arg1, int _edx, undefined4 *arg2, uint *arg3);
@@ -438,17 +437,25 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 int _memmove(...);
-#pragma code_seg(".text$006112A0")
-struct NM_2A0 { char pad_0xad[0x7c]; std::vector<V0 *> v; };
-void __fastcall UnregisterConstructionCrew_006112A0(NM_2A0 *arg1, int _edx, V0 *arg2)
+class cSC4NetworkManager_006112A0
 {
-    std::vector<V0 *>::iterator it = std::find(arg1->v.begin(), arg1->v.end(), arg2);
-    if (it == arg1->v.end())
+public:
+  void UnregisterConstructionCrew(V0 *crew);
+
+  char unknown_0x00[0x7c];
+  std::vector<V0 *> constructionCrews;
+};
+
+#pragma code_seg(".text$006112A0")
+void cSC4NetworkManager_006112A0::UnregisterConstructionCrew(V0 *crew)
+{
+    std::vector<V0 *>::iterator it = std::find(constructionCrews.begin(), constructionCrews.end(), crew);
+    if (it == constructionCrews.end())
     {
         return;
     }
-    arg1->v.erase(it);
-    arg2->s2();
+    constructionCrews.erase(it);
+    crew->s2();
 }
 #pragma code_seg()
 

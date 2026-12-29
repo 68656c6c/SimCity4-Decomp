@@ -339,7 +339,6 @@ void __fastcall FUN_006a1380(int *arg1, int _edx, uint arg2, undefined4 arg3);
 undefined4  FUN_006a13e0(...);
 void  FUN_006a1450(...);
 undefined4 __fastcall FUN_006a15b0(int arg1);
-bool __fastcall Shutdown_006A1860(int arg1);
 bool __fastcall GetCrimeIncidentArray_006A1960(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006a1fd0(int arg1);
 undefined4 __fastcall FUN_006a21c0(int arg1, int _edx, int *arg2);
@@ -449,62 +448,81 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cSC4CrimeSimulator_006A1860
+{
+public:
+  bool Shutdown();
+
+  char unknown_0x00[0x4];
+  void *unknown_0x04;
+  char unknown_0x08[0x8];
+  bool initialized;
+  char unknown_0x11[0x37];
+  int *unknown_0x48;
+  int *unknown_0x4c;
+  int *unknown_0x50;
+  int *unknown_0x54;
+  int *unknown_0x58;
+  int *unknown_0x5c;
+  int *unknown_0x60;
+};
+
 #pragma code_seg(".text$006A1860")
 struct C1530_gm1184 { void Clear_006a1530(); };
-bool __fastcall Shutdown_006A1860(int arg1)
+bool cSC4CrimeSimulator_006A1860::Shutdown()
 {
     int i1;
     int *pi2;
-    if (*(char *)(arg1 + 0x10) != '\0')
+    if (initialized)
     {
-        *(undefined1 *)(arg1 + 0x10) = 0;
-        if (*(int **)(arg1 + 0x5c) != (int *)0x0)
+        initialized = false;
+        if (unknown_0x5c != (int *)0x0)
         {
-            VC0(*(int **)(arg1 + 0x5c),4);
-            VC0(*(int **)(arg1 + 0x5c),2);
-            *(undefined4 *)(arg1 + 0x5c) = 0;
+            VC0(unknown_0x5c,4);
+            VC0(unknown_0x5c,2);
+            unknown_0x5c = 0;
         }
-        if (*(int **)(arg1 + 0x60) != (int *)0x0)
+        if (unknown_0x60 != (int *)0x0)
         {
-            VC0(*(int **)(arg1 + 0x60),4);
-            VC0(*(int **)(arg1 + 0x60),2);
-            *(undefined4 *)(arg1 + 0x60) = 0;
+            VC0(unknown_0x60,4);
+            VC0(unknown_0x60,2);
+            unknown_0x60 = 0;
         }
-        if (*(int **)(arg1 + 0x58) != (int *)0x0)
+        if (unknown_0x58 != (int *)0x0)
         {
-            VC0(*(int **)(arg1 + 0x58),2);
-            *(undefined4 *)(arg1 + 0x58) = 0;
+            VC0(unknown_0x58,2);
+            unknown_0x58 = 0;
         }
-        if (*(int **)(arg1 + 0x54) != (int *)0x0)
+        if (unknown_0x54 != (int *)0x0)
         {
-            VC0(*(int **)(arg1 + 0x54),2);
-            *(undefined4 *)(arg1 + 0x54) = 0;
+            VC0(unknown_0x54,2);
+            unknown_0x54 = 0;
         }
-        if (*(int **)(arg1 + 0x50) != (int *)0x0)
+        if (unknown_0x50 != (int *)0x0)
         {
-            VC0(*(int **)(arg1 + 0x50),2);
-            *(undefined4 *)(arg1 + 0x50) = 0;
+            VC0(unknown_0x50,2);
+            unknown_0x50 = 0;
         }
-        if (*(int **)(arg1 + 0x48) != (int *)0x0)
+        if (unknown_0x48 != (int *)0x0)
         {
-            VC0(*(int **)(arg1 + 0x48),2);
-            *(undefined4 *)(arg1 + 0x48) = 0;
+            VC0(unknown_0x48,2);
+            unknown_0x48 = 0;
         }
-        ((C1530_gm1184 *)arg1)->Clear_006a1530();
-        if (*(int **)(arg1 + 0x4c) != (int *)0x0)
+        reinterpret_cast<C1530_gm1184 *>(this)->Clear_006a1530();
+        if (unknown_0x4c != (int *)0x0)
         {
-            i1 = arg1 + 4;
-            VC2(*(int **)(arg1 + 0x4c),6,i1,0xc2c09554);
-            VC2(*(int **)(arg1 + 0x4c),6,i1,0xc53d10aa);
-            VC2(*(int **)(arg1 + 0x4c),6,i1,0x99ef1142);
-            VC2(*(int **)(arg1 + 0x4c),6,i1,0x99ef1143);
-            VC0(*(int **)(arg1 + 0x4c),2);
-            *(undefined4 *)(arg1 + 0x4c) = 0;
+            i1 = (int)&unknown_0x04;
+            VC2(unknown_0x4c,6,i1,0xc2c09554);
+            VC2(unknown_0x4c,6,i1,0xc53d10aa);
+            VC2(unknown_0x4c,6,i1,0x99ef1142);
+            VC2(unknown_0x4c,6,i1,0x99ef1143);
+            VC0(unknown_0x4c,2);
+            unknown_0x4c = 0;
         }
         pi2 = (int *)VC0(*(uint**)&DAT_00b43cec,50);
         if (pi2 != (int *)0x0)
         {
-            VC1(pi2,20,arg1 + 4);
+            VC1(pi2,20,&unknown_0x04);
         }
     }
     return true;

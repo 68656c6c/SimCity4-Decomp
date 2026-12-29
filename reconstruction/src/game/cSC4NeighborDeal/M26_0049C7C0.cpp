@@ -25,7 +25,6 @@ int FUN_0049d820(...);
 undefined4 __fastcall FUN_0049d910(int *arg1, int _edx, uint arg2, int *arg3);
 void  GetOccupantManagerCellSizes_0049D990(undefined4 *arg1, undefined4 *arg2);
 void  FUN_0049d9b0(undefined4 *arg1, undefined4 *arg2);
-void __fastcall GetRegionCellOnOtherSideOfConnection_0049D9D0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void  FUN_0049d9f0(int arg1, int arg2, int *arg3, int *arg4);
 void  FUN_0049da10(int arg1, int arg2, int *arg3, int *arg4);
 void  FUN_0049da30(undefined4 arg1, int arg2, int *arg3, int *arg4);
@@ -130,12 +129,21 @@ void __fastcall FUN_0049cc30(int *arg1)
   return;
 }
 
-#pragma code_seg(".text$0049D9D0")
-void __fastcall GetRegionCellOnOtherSideOfConnection_0049D9D0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+class cSC4NeighborDeal_0049D9D0
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x24);
-  *arg3 = *(undefined4 *)(arg1 + 0x28);
-  return;
+public:
+  void GetRegionCellOnOtherSideOfConnection(uint *x, uint *z);
+
+  char unknown_0x00[0x24];
+  uint otherSideCellX;
+  uint otherSideCellZ;
+};
+
+#pragma code_seg(".text$0049D9D0")
+void cSC4NeighborDeal_0049D9D0::GetRegionCellOnOtherSideOfConnection(uint *x, uint *z)
+{
+  *x = otherSideCellX;
+  *z = otherSideCellZ;
 }
 
 #pragma code_seg(".text$0049DB50")

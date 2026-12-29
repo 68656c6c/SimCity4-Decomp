@@ -10,16 +10,6 @@ void __fastcall FUN_006b7180(int *arg1);
 undefined4 __fastcall FUN_006b71c0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_006b7220(...);
 int FUN_006b7310(...);
-bool __fastcall GrowthAndDeclineListsAreValid_006B7530(int arg1);
-int __fastcall GetDeclineList_006B7540(int arg1);
-undefined1 __fastcall GetPowerSupplyCap_006B7550(int arg1);
-undefined1 __fastcall GetWaterSupplyCap_006B7560(int arg1);
-undefined1 __fastcall GetFireCoverageCap_006B7570(int arg1);
-undefined1 __fastcall GetParkCap_006B7580(int arg1);
-int __fastcall GetStylePercentages_006B7590(int arg1);
-undefined4 __fastcall GetDesirabilityThreshold_006B75A0(int arg1);
-void __fastcall StartMapUpdate_006B75B0(int arg1);
-bool __fastcall IsMapUpdateFinished_006B75D0(int arg1);
 int FUN_006b7640(...);
 int FUN_006b7760(...);
 int FUN_006b7870(...);
@@ -27,7 +17,6 @@ int FUN_006b7890(...);
 undefined4  FUN_006b8960();
 undefined4 __fastcall FUN_006b8970(int *arg1, int _edx, uint arg2, int *arg3);
 void __fastcall FUN_006b89f0(int arg1);
-undefined1 __fastcall Shutdown_006B8A10(int arg1);
 int FUN_006b8a40(...);
 undefined4  DoMessage_006B8AA0(int *arg1);
 int FUN_006b8ad0(...);
@@ -202,67 +191,95 @@ void __fastcall FUN_006b7180(int *arg1)
   return;
 }
 
-#pragma code_seg(".text$006B7530")
-bool __fastcall GrowthAndDeclineListsAreValid_006B7530(int arg1)
+class cSC4GrowthDeveloper_006B7530
 {
-  return *(int *)(arg1 + 0xd4) < 0x11;
+public:
+  bool GrowthAndDeclineListsAreValid();
+  void *GetDeclineList();
+  unsigned char GetPowerSupplyCap();
+  unsigned char GetWaterSupplyCap();
+  unsigned char GetFireCoverageCap();
+  unsigned char GetParkCap();
+  void *GetStylePercentages();
+  uint GetDesirabilityThreshold();
+  void StartMapUpdate();
+  bool IsMapUpdateFinished();
+
+  char unknown_0x00[0x94];
+  uint desirabilityThreshold;
+  char unknown_0x98[0x14];
+  unsigned char powerSupplyCap;
+  unsigned char waterSupplyCap;
+  unsigned char fireCoverageCap;
+  unsigned char parkCap;
+  char unknown_0xb0[0x10];
+  uint stylePercentages;
+  char unknown_0xc4[0x10];
+  int mapUpdateState;
+  char unknown_0xd8[0x20];
+  uint declineList;
+};
+
+#pragma code_seg(".text$006B7530")
+bool cSC4GrowthDeveloper_006B7530::GrowthAndDeclineListsAreValid()
+{
+  return mapUpdateState < 0x11;
 }
 
 #pragma code_seg(".text$006B7540")
-int __fastcall GetDeclineList_006B7540(int arg1)
+void *cSC4GrowthDeveloper_006B7530::GetDeclineList()
 {
-  return arg1 + 0xf8;
+  return &declineList;
 }
 
 #pragma code_seg(".text$006B7550")
-undefined1 __fastcall GetPowerSupplyCap_006B7550(int arg1)
+unsigned char cSC4GrowthDeveloper_006B7530::GetPowerSupplyCap()
 {
-  return *(undefined1 *)(arg1 + 0xac);
+  return powerSupplyCap;
 }
 
 #pragma code_seg(".text$006B7560")
-undefined1 __fastcall GetWaterSupplyCap_006B7560(int arg1)
+unsigned char cSC4GrowthDeveloper_006B7530::GetWaterSupplyCap()
 {
-  return *(undefined1 *)(arg1 + 0xad);
+  return waterSupplyCap;
 }
 
 #pragma code_seg(".text$006B7570")
-undefined1 __fastcall GetFireCoverageCap_006B7570(int arg1)
+unsigned char cSC4GrowthDeveloper_006B7530::GetFireCoverageCap()
 {
-  return *(undefined1 *)(arg1 + 0xae);
+  return fireCoverageCap;
 }
 
 #pragma code_seg(".text$006B7580")
-undefined1 __fastcall GetParkCap_006B7580(int arg1)
+unsigned char cSC4GrowthDeveloper_006B7530::GetParkCap()
 {
-  return *(undefined1 *)(arg1 + 0xaf);
+  return parkCap;
 }
 
 #pragma code_seg(".text$006B7590")
-int __fastcall GetStylePercentages_006B7590(int arg1)
+void *cSC4GrowthDeveloper_006B7530::GetStylePercentages()
 {
-  return arg1 + 0xc0;
+  return &stylePercentages;
 }
 
 #pragma code_seg(".text$006B75A0")
-undefined4 __fastcall GetDesirabilityThreshold_006B75A0(int arg1)
+uint cSC4GrowthDeveloper_006B7530::GetDesirabilityThreshold()
 {
-  return *(undefined4 *)(arg1 + 0x94);
+  return desirabilityThreshold;
 }
 
 #pragma code_seg(".text$006B75B0")
-void __fastcall StartMapUpdate_006B75B0(int arg1)
+void cSC4GrowthDeveloper_006B7530::StartMapUpdate()
 {
-  if (*(int *)(arg1 + 0xd4) == 0) {
-    *(undefined4 *)(arg1 + 0xd4) = 1;
+  if (mapUpdateState == 0) {
+    mapUpdateState = 1;
   }
-  return;
 }
 
 #pragma code_seg(".text$006B75D0")
-bool __fastcall IsMapUpdateFinished_006B75D0(int arg1)
+bool cSC4GrowthDeveloper_006B7530::IsMapUpdateFinished()
 {
-  return *(int *)(arg1 + 0xd4) == 0;
+  return mapUpdateState == 0;
 }
 
 #pragma code_seg(".text$006B8960")
@@ -271,13 +288,22 @@ undefined4  FUN_006b8960()
   return 0xa990c022;
 }
 
-#pragma code_seg(".text$006B8A10")
-undefined1 __fastcall Shutdown_006B8A10(int arg1)
+class cSC4IndustrialSimulator_006B8A10
 {
-  if (*(char *)(arg1 + 0xc) != '\0') {
-    *(undefined1 *)(arg1 + 0xc) = 0;
+public:
+  bool Shutdown();
+
+  char unknown_0x00[0xc];
+  bool initialized;
+};
+
+#pragma code_seg(".text$006B8A10")
+bool cSC4IndustrialSimulator_006B8A10::Shutdown()
+{
+  if (initialized) {
+    initialized = false;
   }
-  return 1;
+  return true;
 }
 
 #pragma code_seg(".text$006B8B10")

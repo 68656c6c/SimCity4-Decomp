@@ -29,7 +29,6 @@ int FUN_0079ced0(...);
 int QueryInterface_0079CF20(...);
 undefined4 __fastcall FUN_0079cf50(int *arg1);
 undefined4 __fastcall FUN_0079cfe0(int *arg1);
-bool __fastcall SetupMaxisLogoScreen_0079D110(int *arg1);
 undefined4 __fastcall FUN_0079d200(int *arg1);
 int FUN_0079d2f0(...);
 void __fastcall FUN_0079d400(int arg1);
@@ -162,9 +161,18 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cSC4WinIntroVideoScreen_0079D110
+{
+public:
+  bool SetupMaxisLogoScreen();
+
+  char unknown_0x00[0xdc];
+  int *unknown_0xdc;
+};
+
 #pragma code_seg(".text$0079D110")
 struct K79D { undefined4 a, b, c; };
-bool __fastcall SetupMaxisLogoScreen_0079D110(int *arg1)
+bool cSC4WinIntroVideoScreen_0079D110::SetupMaxisLogoScreen()
 {
 
   int *pi1;
@@ -176,14 +184,14 @@ bool __fastcall SetupMaxisLogoScreen_0079D110(int *arg1)
   loc_c.a = 0;
   loc_c.b = 0x96a006b0;
   loc_c.c = 0xaaaaf3d1;
-  pi1 = (int *)FUN_005f9390(&loc_c,arg1,0xaaa9c9d9);
-  arg1[0x37] = (int)pi1;
+  pi1 = (int *)FUN_005f9390(&loc_c,this,0xaaa9c9d9);
+  unknown_0xdc = pi1;
   if (pi1 != (int *)0x0) {
     i2 = VC0(pi1,41);
-    i3 = VC0(arg1,41);
+    i3 = VC0(this,41);
     i4 = (i3 - i2) / 2;
-    i2 = VC0((int *)arg1[0x37],42);
-    i3 = VC0(arg1,42);
+    i2 = VC0(unknown_0xdc,42);
+    i3 = VC0(this,42);
     i2 = (i3 - i2) / 2;
     if (i4 < 0) {
       i4 = 0;
@@ -191,14 +199,14 @@ bool __fastcall SetupMaxisLogoScreen_0079D110(int *arg1)
     if (i2 < 0) {
       i2 = 0;
     }
-    VC2((int *)arg1[0x37],56,i4,i2);
-    VC0((int *)arg1[0x37],23);
-    VC0((int *)arg1[0x37],70);
-    VC2((int *)arg1[0x37],68,0x20,1);
-    VC2((int *)arg1[0x37],109,1000,1000);
-    return 1;
+    VC2(unknown_0xdc,56,i4,i2);
+    VC0(unknown_0xdc,23);
+    VC0(unknown_0xdc,70);
+    VC2(unknown_0xdc,68,0x20,1);
+    VC2(unknown_0xdc,109,1000,1000);
+    return true;
   }
-  return 0;
+  return false;
 }
 #pragma code_seg()
 

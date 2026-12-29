@@ -53,7 +53,6 @@ void __fastcall FUN_005f7b10(int arg1, int _edx, float arg2);
 int SetTextColor_005F7B50(...);
 void __fastcall SetAlpha_005F7C00(int arg1, int _edx, float arg2);
 void __fastcall FUN_005f7c80(int arg1);
-void __fastcall SetOrientation_005F7D60(int arg1, int _edx, int arg2);
 void  FUN_005f7d80();
 bool __fastcall Write_005F7DB0(int arg1, int _edx, int *arg2);
 int SetDynamic_005F8170(...);
@@ -232,14 +231,22 @@ undefined4  FUN_005f5940()
   return 0xab72fbb3;
 }
 
-#pragma code_seg(".text$005F7D60")
-void __fastcall SetOrientation_005F7D60(int arg1, int _edx, int arg2)
+class cSC4TextDecalOccupant_005F7D60
 {
-  if (arg2 != *(int *)(arg1 + 0xac)) {
-    *(int *)(arg1 + 0xac) = arg2;
+public:
+  void SetOrientation(int newOrientation);
+
+  char unknown_0x00[0xac];
+  int orientation;
+};
+
+#pragma code_seg(".text$005F7D60")
+void cSC4TextDecalOccupant_005F7D60::SetOrientation(int newOrientation)
+{
+  if (newOrientation != orientation) {
+    orientation = newOrientation;
     FUN_005f7810();
   }
-  return;
 }
 
 #pragma code_seg(".text$005F8430")

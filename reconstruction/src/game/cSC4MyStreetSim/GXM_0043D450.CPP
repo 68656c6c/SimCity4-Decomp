@@ -9,7 +9,6 @@ int FUN_0043bb90(...);
 int GetMySimTemplates_0043BBD0(...);
 undefined4 __fastcall Init_0043D170(int param_1, int _edx, undefined4 param_2);
 undefined4 __fastcall DetachAutomaton_0043D3A0(int *param_1);
-void __fastcall HideLocation_0043D450(int param_1);
 int CreateMyStreetSimTool_0043D520(...);
 int FUN_0043d590(...);
 int FUN_0043d5f0(...);
@@ -142,8 +141,20 @@ struct V5_0043D450 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 #define VC4(o,n,a0,a1,a2,a3) ((V4_0043D450*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0043D450*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+// Offsets are counted from the interface part at +184 of the object, where "this" points.
+class cSC4MyStreetSim_0043D450
+{
+public:
+  void HideLocation();
+
+  char unknown_0x000[0x40];
+  int *unknown_0x040;
+  char unknown_0x044[0x1bc];
+  void *unknown_0x200;
+};
+
 #pragma code_seg(".text$0043D450")
-void __fastcall HideLocation_0043D450(int param_1)
+void cSC4MyStreetSim_0043D450::HideLocation()
 {
 
   int *piVar1;
@@ -152,13 +163,12 @@ void __fastcall HideLocation_0043D450(int param_1)
   int *piVar4;
   int iVar5;
   int iStack_4;
-  
-  piVar2 = *(int **)(param_1 + 0x40);
-  piVar1 = (int *)(param_1 + 0x40);
+  piVar2 = unknown_0x040;
+  piVar1 = (int *)(&unknown_0x040);
   if (piVar2 != (int *)0x0) {
-    iStack_4 = param_1;
+    iStack_4 = (int)this;
     VC0(piVar2,1);
-    VC0((int *)(param_1 + 0x200),4);
+    VC0((int *)(&unknown_0x200),4);
     piVar4 = (int *)VC0(*(int**)&DAT_00b43dc4,24);
     if (piVar4 != (int *)0x0) {
       VC0(piVar4,1);
@@ -179,6 +189,5 @@ void __fastcall HideLocation_0043D450(int param_1)
     }
     VC0(piVar2,2);
   }
-  return;
 }
 #pragma code_seg()

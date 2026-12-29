@@ -350,7 +350,6 @@ undefined4 __fastcall FUN_004b8980(int arg1, int _edx, undefined4 arg2, undefine
 /* WARNING: Removing unreachable block (ram,0x004b8a8e) */ undefined1 __fastcall FUN_004b8a00(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined1 __fastcall FUN_004b8d10(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 void __fastcall FUN_004b8ed0(int arg1);
-bool __fastcall Shutdown_004B8F30(int *arg1);
 uint __fastcall OnMouseExit_004B9020(int arg1);
 void __fastcall FUN_004b9040(int arg1);
 undefined4 * __fastcall FUN_004b9070(undefined4 *arg1);
@@ -438,72 +437,104 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-#pragma code_seg(".text$004B8F30")
-bool __fastcall Shutdown_004B8F30(int *arg1)
+class RefCounted
 {
-    int *pi1;
-    if ((char)arg1[1] != '\0')
+public:
+  virtual int vfn_0x00();
+  virtual int AddRef();
+  virtual int Release();
+};
+
+class cSC4ViewInputControlDemolish_004B8F30
+{
+public:
+  bool Shutdown();
+
+  char unknown_0x00[0x4];
+  bool initialized;
+  char unknown_0x05[0x17];
+  int *unknown_0x1c;
+  char unknown_0x20[0x8];
+  RefCounted *unknown_0x28;
+  RefCounted *unknown_0x2c;
+  RefCounted *unknown_0x30;
+  RefCounted *unknown_0x34;
+  RefCounted *unknown_0x38;
+  RefCounted *unknown_0x3c;
+  RefCounted *unknown_0x40;
+  char unknown_0x44[0x2c];
+  RefCounted *unknown_0x70;
+  RefCounted *unknown_0x74;
+  char unknown_0x78[0x18];
+  RefCounted *unknown_0x90;
+};
+
+#pragma code_seg(".text$004B8F30")
+bool cSC4ViewInputControlDemolish_004B8F30::Shutdown()
+{
+    RefCounted *pi1;
+    if (initialized)
     {
-        VC0(arg1,27);
-        ((void (__fastcall*)(int*))FUN_004b8ed0)(arg1);
-        if (arg1[0x24] != 0)
+        VC0(this,27);
+        ((void (__fastcall*)(void *))FUN_004b8ed0)(this);
+        if (unknown_0x90 != 0)
         {
-            if ((int)(DAT_00b43dd0) != (int)((int *)0x0))
+            if ((int)(DAT_00b43dd0) != 0)
             {
-                VC1(*(uint**)&DAT_00b43dd0,33,arg1[0x24]);
+                VC1(*(uint**)&DAT_00b43dd0,33,(int)unknown_0x90);
             }
-            VC0((int *)arg1[0x24],2);
-            arg1[0x24] = 0;
+            unknown_0x90->Release();
+            unknown_0x90 = 0;
         }
-        if ((int *)arg1[10] != (int *)0x0)
+        if (unknown_0x28 != 0)
         {
-            VC0((int *)arg1[10],2);
-            arg1[10] = 0;
+            unknown_0x28->Release();
+            unknown_0x28 = 0;
         }
-        if ((int *)arg1[0xb] != (int *)0x0)
+        if (unknown_0x2c != 0)
         {
-            VC0((int *)arg1[0xb],2);
-            arg1[0xb] = 0;
+            unknown_0x2c->Release();
+            unknown_0x2c = 0;
         }
-        if ((int *)arg1[0xc] != (int *)0x0)
+        if (unknown_0x30 != 0)
         {
-            VC0((int *)arg1[0xc],2);
-            arg1[0xc] = 0;
+            unknown_0x30->Release();
+            unknown_0x30 = 0;
         }
-        if ((int *)arg1[0xd] != (int *)0x0)
+        if (unknown_0x34 != 0)
         {
-            VC0((int *)arg1[0xd],2);
-            arg1[0xd] = 0;
+            unknown_0x34->Release();
+            unknown_0x34 = 0;
         }
-        if ((int *)arg1[0xe] != (int *)0x0)
+        if (unknown_0x38 != 0)
         {
-            VC0((int *)arg1[0xe],2);
-            arg1[0xe] = 0;
+            unknown_0x38->Release();
+            unknown_0x38 = 0;
         }
-        if ((int *)0x0 != (int *)arg1[0xf])
+        if (0 != unknown_0x3c)
         {
-            VC0((int *)arg1[0xf],2);
-            arg1[0xf] = 0;
+            unknown_0x3c->Release();
+            unknown_0x3c = 0;
         }
-        if ((int *)arg1[0x10] != (int *)0x0)
+        if (unknown_0x40 != 0)
         {
-            VC0((int *)arg1[0x10],2);
-            arg1[0x10] = 0;
+            unknown_0x40->Release();
+            unknown_0x40 = 0;
         }
-        pi1 = (int *)arg1[0x1c];
-        if (pi1 != (int *)0x0)
+        pi1 = unknown_0x70;
+        if (pi1 != 0)
         {
-            arg1[0x1c] = 0;
-            VC0(pi1,2);
+            unknown_0x70 = 0;
+            pi1->Release();
         }
-        pi1 = (int *)arg1[0x1d];
-        if (pi1 != (int *)0x0)
+        pi1 = unknown_0x74;
+        if (pi1 != 0)
         {
-            arg1[0x1d] = 0;
-            VC0(pi1,2);
+            unknown_0x74 = 0;
+            pi1->Release();
         }
-        VC1((int *)arg1[7],44,0);
-        ((void (__fastcall*)(int*))FUN_005fafd0)(arg1);
+        VC1(unknown_0x1c,44,0);
+        ((void (__fastcall*)(void *))FUN_005fafd0)(this);
     }
     return true;
 }

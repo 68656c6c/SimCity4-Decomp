@@ -16,10 +16,6 @@ int FUN_006db5e0(...);
 int FUN_006dc2c0(...);
 void __fastcall FUN_006dc360(int arg1, int _edx, undefined2 *arg2);
 int FUN_006dc3d0(...);
-undefined4 __fastcall GetHistoryWarehouse_006DC680(int arg1);
-undefined4 __fastcall GetFireProtectionSimulator_006DC690(int arg1);
-undefined4 __fastcall GetFlammabilitySimulator_006DC6A0(int arg1);
-undefined4 __fastcall GetOrdinanceSimulator_006DC6B0(int arg1);
 void  FUN_006dc6d0();
 void  FUN_006dc6e0();
 void  FUN_006dc6f0();
@@ -62,28 +58,50 @@ void  FUN_006dc6e0();
 void  FUN_006dc6f0();
 void  FUN_006dc700();
 
-#pragma code_seg(".text$006DC680")
-undefined4 __fastcall GetHistoryWarehouse_006DC680(int arg1)
+class cISC4HistoryWarehouse;
+class cISC4FireProtectionSimulator;
+class cISC4FlammabilitySimulator;
+class cISC4OrdinanceSimulator;
+
+class cSC4City_006DC680
 {
-  return *(undefined4 *)(arg1 + 0x128);
+public:
+  cISC4HistoryWarehouse *GetHistoryWarehouse();
+  cISC4FireProtectionSimulator *GetFireProtectionSimulator();
+  cISC4FlammabilitySimulator *GetFlammabilitySimulator();
+  cISC4OrdinanceSimulator *GetOrdinanceSimulator();
+
+  char unknown_0x000[0x128];
+  cISC4HistoryWarehouse *historyWarehouse;
+  char unknown_0x12c[0x48];
+  cISC4FireProtectionSimulator *fireProtectionSimulator;
+  cISC4FlammabilitySimulator *flammabilitySimulator;
+  char unknown_0x17c[0x10];
+  cISC4OrdinanceSimulator *ordinanceSimulator;
+};
+
+#pragma code_seg(".text$006DC680")
+cISC4HistoryWarehouse *cSC4City_006DC680::GetHistoryWarehouse()
+{
+  return historyWarehouse;
 }
 
 #pragma code_seg(".text$006DC690")
-undefined4 __fastcall GetFireProtectionSimulator_006DC690(int arg1)
+cISC4FireProtectionSimulator *cSC4City_006DC680::GetFireProtectionSimulator()
 {
-  return *(undefined4 *)(arg1 + 0x174);
+  return fireProtectionSimulator;
 }
 
 #pragma code_seg(".text$006DC6A0")
-undefined4 __fastcall GetFlammabilitySimulator_006DC6A0(int arg1)
+cISC4FlammabilitySimulator *cSC4City_006DC680::GetFlammabilitySimulator()
 {
-  return *(undefined4 *)(arg1 + 0x178);
+  return flammabilitySimulator;
 }
 
 #pragma code_seg(".text$006DC6B0")
-undefined4 __fastcall GetOrdinanceSimulator_006DC6B0(int arg1)
+cISC4OrdinanceSimulator *cSC4City_006DC680::GetOrdinanceSimulator()
 {
-  return *(undefined4 *)(arg1 + 0x18c);
+  return ordinanceSimulator;
 }
 
 #pragma code_seg(".text$006DC710")

@@ -36,7 +36,6 @@ void  FUN_007a1020(int *arg1, int arg2, int arg3, int arg4, byte arg5, int arg6,
 void  FUN_007a1120(int *arg1, int arg2, int arg3, int arg4, byte arg5, int arg6, int arg7);
 void __fastcall FUN_007a12d0(int arg1, int _edx, undefined4 arg2);
 int * __fastcall FUN_007a1310(int *arg1, int _edx, int arg2);
-void __fastcall UpdateOccupancyMap_007A2080(int arg1, int _edx, int *arg2);
 int FUN_007a2380(...);
 int FUN_007a2740(...);
 int FUN_007a2ae0(...);
@@ -148,13 +147,22 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cSC4WinMapView_007A2080
+{
+public:
+  void UpdateOccupancyMap(int *simulator);
+
+  char unknown_0x000[0x9b8];
+  int *unknown_0x9b8;
+};
+
 #pragma code_seg(".text$007A2080")
-void __fastcall UpdateOccupancyMap_007A2080(int arg1, int _edx, int *arg2)
+void cSC4WinMapView_007A2080::UpdateOccupancyMap(int *simulator)
 {
     int *pi1;
     undefined4 u2;
     undefined4 u3;
-    if (*(int *)(arg1 + 0x9b8) == 0)
+    if (unknown_0x9b8 == 0)
     {
         pi1 = (int *)FUN_005e55e0(0x44);
         if (pi1 != (int *)0x0)
@@ -174,17 +182,16 @@ void __fastcall UpdateOccupancyMap_007A2080(int arg1, int _edx, int *arg2)
         {
             pi1 = (int *)0x0;
         }
-        *(int **)(arg1 + 0x9b8) = pi1;
+        unknown_0x9b8 = pi1;
         VC0(pi1,1);
-        VC0(*(int **)(arg1 + 0x9b8),3);
-        VC1(*(int **)(arg1 + 0x9b8),9,1);
-        VC1(*(int **)(arg1 + 0x9b8),6,0x89d5c471);
+        VC0(unknown_0x9b8,3);
+        VC1(unknown_0x9b8,9,1);
+        VC1(unknown_0x9b8,6,0x89d5c471);
     }
-    u2 = VC0(arg2,15);
-    u3 = VC0(arg2,14);
-    FUN_0068c270(*(undefined4 *)(arg1 + 0x9b8),u2,FUN_0079dde0,0);
-    FUN_006b4710(*(undefined4 *)(arg1 + 0x9b8),u3,FUN_0079ddf0,0);
-    return;
+    u2 = VC0(simulator,15);
+    u3 = VC0(simulator,14);
+    FUN_0068c270((uint)unknown_0x9b8,u2,FUN_0079dde0,0);
+    FUN_006b4710((uint)unknown_0x9b8,u3,FUN_0079ddf0,0);
 }
 #pragma code_seg()
 

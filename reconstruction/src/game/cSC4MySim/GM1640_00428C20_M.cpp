@@ -359,7 +359,6 @@ undefined4 __fastcall FUN_004272b0(int arg1, int _edx, int *arg2);
 void __cdecl FUN_00427670(int *arg1);
 void __fastcall FUN_004286c0(int arg1);
 undefined4 __fastcall FUN_00428970(int arg1);
-void __fastcall Shutdown_00428C20(int arg1);
 void __fastcall FUN_00429080(int arg1);
 void __fastcall FUN_004293b0(int arg1);
 void __fastcall FUN_00429590(int *arg1);
@@ -559,16 +558,67 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct T1149 { void Rel(); };
 struct M426 { void FUN_00426000(); void FUN_00426a60(int); void FUN_0040ed30(); };
-#pragma code_seg(".text$00428C20")
-void __fastcall Shutdown_00428C20(int arg1)
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4MySim_00428C20
 {
-    undefined4 c_240;
+public:
+  void Shutdown();
+
+  char unknown_0x000[0x8];
+  void *unknown_0x008;
+  char unknown_0x00c[0xa4];
+  undefined4 unknown_0x0b0;
+  char unknown_0x0b4[0x4];
+  uint unknown_0x0b8;
+  int *unknown_0x0bc;
+  char unknown_0x0c0[0x14];
+  int *unknown_0x0d4;
+  int *unknown_0x0d8;
+  int *unknown_0x0dc;
+  uint unknown_0x0e0;
+  uint unknown_0x0e4;
+  char unknown_0x0e8[0x8];
+  int *unknown_0x0f0;
+  char unknown_0x0f4[0x48];
+  int *unknown_0x13c;
+  char unknown_0x140[0x1c];
+  int unknown_0x15c;
+  int *unknown_0x160;
+  int *unknown_0x164;
+  int *unknown_0x168;
+  int *unknown_0x16c;
+  int *unknown_0x170;
+  char unknown_0x174[0x8];
+  int *unknown_0x17c;
+  int *unknown_0x180;
+  int *unknown_0x184;
+  char unknown_0x188[0x54];
+  bool initialized;
+  char unknown_0x1dd[0x3];
+  int *unknown_0x1e0;
+  char unknown_0x1e4[0x4];
+  int *unknown_0x1e8;
+  int *unknown_0x1ec;
+  int *unknown_0x1f0;
+  int *unknown_0x1f4;
+  char unknown_0x1f8[0xc];
+  int *unknown_0x204;
+  char unknown_0x208[0x28];
+  int *unknown_0x230;
+  char unknown_0x234[0x8];
+  bool unknown_0x23c;
+  bool unknown_0x23d;
+};
+
+#pragma code_seg(".text$00428C20")
+void cSC4MySim_00428C20::Shutdown()
+{
+    cSC4MySim_00428C20 *c_240;
     int *c_276;
     int *pi1;
     int loc_4;
-#define base ((unsigned)(arg1 - 8))
-    int i2;
-    if (!(*(char *)(arg1 + 0x1dc) == '\0'))
+    void *i2;
+    if (initialized)
     {
         int *c_49;
         loc_4 = 0;
@@ -577,14 +627,14 @@ void __fastcall Shutdown_00428C20(int arg1)
         {
             VC3(pi1,5,0xebe0e860,0xe898ed03,&loc_4);
         }
-        FUN_0058df10(arg1 + -8,loc_4);
+        FUN_0058df10(reinterpret_cast<char *>(this) - 8,loc_4);
         ((T1149*)&loc_4)->Rel();
         pi1 = (int *)FUN_00602600();
         if (pi1 != (int *)0x0)
         {
-            if (base != 0)
+            if (reinterpret_cast<char *>(this) - 8 != 0)
             {
-                i2 = arg1 + 8;
+                i2 = &unknown_0x008;
             }
             else
             {
@@ -592,37 +642,37 @@ void __fastcall Shutdown_00428C20(int arg1)
             }
             VC2(pi1,6,i2,0xff);
         }
-        FUN_00434670(*(int *)(arg1 + 0x204));
+        FUN_00434670((int)unknown_0x204);
         c_49 = pi1;
-        pi1 = *(int **)(arg1 + 0x204);
+        pi1 = unknown_0x204;
         if (pi1 != (int *)0x0)
         {
-            *(undefined4 *)(arg1 + 0x204) = 0;
+            unknown_0x204 = 0;
             VC0(pi1,2);
         }
-        FUN_00430530(*(int *)(arg1 + 0x230));
-        pi1 = *(int **)(arg1 + 0x230);
+        FUN_00430530((int)unknown_0x230);
+        pi1 = unknown_0x230;
         if (pi1 != (int *)0x0)
         {
-            *(undefined4 *)(arg1 + 0x230) = 0;
+            unknown_0x230 = 0;
             VC0(pi1,2);
         }
-        unsigned self = arg1 - 8;
+        unsigned self = (unsigned)this - 8;
         pi1 = (int *)(DAT_00b43ccc);
         if (0 != self)
         {
-            i2 = arg1 + 8;
+            i2 = &unknown_0x008;
         }
         else
         {
             i2 = 0;
         }
         VC2(pi1,6,i2,0xb6f3e27);
-        i2 = self != 0 ? arg1 + 8 : 0;
+        i2 = self != 0 ? &unknown_0x008 : 0;
         VC2(pi1,6,i2,0xab6f3e2d);
         if (self != 0)
         {
-            i2 = arg1 + 8;
+            i2 = &unknown_0x008;
         }
         else
         {
@@ -631,7 +681,7 @@ void __fastcall Shutdown_00428C20(int arg1)
         VC2(pi1,6,i2,0x4b6f3ebf);
         if (!(self == 0))
         {
-            i2 = arg1 + 8;
+            i2 = &unknown_0x008;
         }
         else
         {
@@ -640,123 +690,123 @@ void __fastcall Shutdown_00428C20(int arg1)
         VC2(pi1,6,i2,0xbb04126);
         if (self != 0)
         {
-            i2 = arg1 + 8;
+            i2 = &unknown_0x008;
         }
         else
         {
             i2 = 0;
         }
         VC2(pi1,6,i2,0x4bc42c48);
-        i2 = self != 0 ? arg1 + 8 : 0;
+        i2 = self != 0 ? &unknown_0x008 : 0;
         VC2(pi1,6,i2,0x26d31ec1);
-        *(undefined1 *)(arg1 + 0x1dc) = 0;
+        initialized = false;
     }
-    pi1 = *(int **)(arg1 + 0x1ec);
+    pi1 = unknown_0x1ec;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(arg1 + 0x1ec) = 0;
+        unknown_0x1ec = 0;
         VC0(pi1,2);
     }
-    pi1 = *(int **)(arg1 + 0x1f0);
+    pi1 = unknown_0x1f0;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(arg1 + 0x1f0) = 0;
+        unknown_0x1f0 = 0;
         VC0(pi1,2);
     }
-    pi1 = *(int **)(arg1 + 500);
+    pi1 = unknown_0x1f4;
     if ((int *)0x0 != pi1)
     {
-        *(undefined4 *)(arg1 + 500) = 0;
+        unknown_0x1f4 = 0;
         VC0(pi1,2);
     }
-    pi1 = *(int **)(arg1 + 0xbc);
+    pi1 = unknown_0x0bc;
     if (!(pi1 == (int *)0x0))
     {
-        *(undefined4 *)(arg1 + 0xbc) = 0;
+        unknown_0x0bc = 0;
         VC0(pi1,2);
     }
-    pi1 = *(int **)(arg1 + 0xd4);
+    pi1 = unknown_0x0d4;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(arg1 + 0xd4) = 0;
+        unknown_0x0d4 = 0;
         VC0(pi1,2);
     }
-    pi1 = *(int **)(arg1 + 0xd8);
+    pi1 = unknown_0x0d8;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(arg1 + 0xd8) = 0;
+        unknown_0x0d8 = 0;
         VC0(pi1,2);
     }
-    pi1 = *(int **)(arg1 + 0xdc);
+    pi1 = unknown_0x0dc;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(arg1 + 0xdc) = 0;
+        unknown_0x0dc = 0;
         VC0(pi1,2);
     }
-    *(undefined4 *)(arg1 + 0xe0) = 0;
-    *(undefined4 *)(arg1 + 0xe4) = 0;
-    if (*(int *)(arg1 + 0x13c) != 0)
+    unknown_0x0e0 = 0;
+    unknown_0x0e4 = 0;
+    if (unknown_0x13c != 0)
     {
-        VC0((int *)(arg1 + 0xb0),33);
-        pi1 = *(int **)(arg1 + 0x13c);
+        VC0((int *)(&unknown_0x0b0),33);
+        pi1 = unknown_0x13c;
         if (pi1 != (int *)0x0)
         {
-            *(undefined4 *)(arg1 + 0x13c) = 0;
+            unknown_0x13c = 0;
             VC0(pi1,2);
         }
     }
-    if ((int *)0x0 != *(int **)(arg1 + 0xf0))
+    if ((int *)0x0 != unknown_0x0f0)
     {
-        VC1(*(int **)(arg1 + 0xf0),13,0);
-        pi1 = *(int **)(arg1 + 0xf0);
+        VC1(unknown_0x0f0,13,0);
+        pi1 = unknown_0x0f0;
         if (pi1 != (int *)0x0)
         {
-            *(undefined4 *)(arg1 + 0xf0) = 0;
+            unknown_0x0f0 = 0;
             VC0(pi1,2);
         }
     }
-    pi1 = *(int **)(arg1 + 0x160);
+    pi1 = unknown_0x160;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(arg1 + 0x160) = 0;
+        unknown_0x160 = 0;
         VC0(pi1,2);
     }
-    pi1 = *(int **)(arg1 + 0x164);
+    pi1 = unknown_0x164;
     if ((int *)0x0 != pi1)
     {
-        *(undefined4 *)(arg1 + 0x164) = 0;
+        unknown_0x164 = 0;
         VC0(pi1,2);
     }
-    pi1 = *(int **)(arg1 + 0x168);
+    pi1 = unknown_0x168;
     if ((int *)0x0 != pi1)
     {
-        *(undefined4 *)(arg1 + 0x168) = 0;
+        unknown_0x168 = 0;
         VC0(pi1,2);
     }
-    pi1 = *(int **)(arg1 + 0x16c);
+    pi1 = unknown_0x16c;
     {
         int * c_330 = pi1;
         if (c_330 != (int *)0x0)
         {
-            *(undefined4 *)(arg1 + 0x16c) = 0;
+            unknown_0x16c = 0;
             VC0(pi1,2);
         }
     }
-    undefined4 c_29 = arg1;
-    pi1 = *(int **)(c_29 + 0x170);
+    cSC4MySim_00428C20 *mySim = this;
+    pi1 = mySim->unknown_0x170;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(c_29 + 0x170) = 0;
+        mySim->unknown_0x170 = 0;
         VC0(pi1,2);
     }
-    unsigned self2 = arg1 - 8;
+    unsigned self2 = (unsigned)this - 8;
     ((M426*)self2)->FUN_00426000();
-    if (0 != *(int *)(c_29 + 0x15c))
+    if (0 != mySim->unknown_0x15c)
     {
-        VC1(*(int **)(c_29 + 0x1e8),62,*(int *)(c_29 + 0x15c));
-        *(undefined4 *)(c_29 + 0x15c) = 0;
+        VC1(mySim->unknown_0x1e8,62,mySim->unknown_0x15c);
+        mySim->unknown_0x15c = 0;
     }
-    pi1 = *(int **)(c_29 + 0x1e0);
+    pi1 = mySim->unknown_0x1e0;
     if (pi1 != (int *)0x0)
     {
         int a_436;
@@ -773,54 +823,54 @@ void __fastcall Shutdown_00428C20(int arg1)
             FUN_0090cf63(*pi1);
         }
         FUN_005e5620(pi1);
-        *(undefined4 *)(c_29 + 0x1e0) = 0;
+        mySim->unknown_0x1e0 = 0;
     }
-    pi1 = *(int **)(c_29 + 0x17c);
+    pi1 = mySim->unknown_0x17c;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(c_29 + 0x17c) = 0;
+        mySim->unknown_0x17c = 0;
         VC0(pi1,2);
     }
     int * c_112 = pi1;
-    pi1 = *(int **)(c_29 + 0x180);
+    pi1 = mySim->unknown_0x180;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(c_29 + 0x180) = 0;
+        mySim->unknown_0x180 = 0;
         int * c_255 = pi1;
         VC0(c_255,2);
     }
-    pi1 = *(int **)(c_29 + 0x1ec);
+    pi1 = mySim->unknown_0x1ec;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(c_29 + 0x1ec) = 0;
+        mySim->unknown_0x1ec = 0;
         VC0(pi1,2);
     }
-    pi1 = *(int **)(c_29 + 500);
+    pi1 = mySim->unknown_0x1f4;
     if ((int *)0x0 != pi1)
     {
         {
-            c_240 = c_29;
-            *(undefined4 *)(c_240 + 500) = 0;
+            c_240 = mySim;
+            c_240->unknown_0x1f4 = 0;
         }
         c_276 = pi1;
         VC0(c_276,2);
     }
-    pi1 = *(int **)(c_29 + 0x1f0);
+    pi1 = mySim->unknown_0x1f0;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(c_29 + 0x1f0) = 0;
+        mySim->unknown_0x1f0 = 0;
         VC0(pi1,2);
     }
-    pi1 = *(int **)(c_29 + 0x1e8);
+    pi1 = mySim->unknown_0x1e8;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(c_29 + 0x1e8) = 0;
+        mySim->unknown_0x1e8 = 0;
         VC0(pi1,2);
     }
-    pi1 = *(int **)(c_29 + 0x184);
+    pi1 = mySim->unknown_0x184;
     if (pi1 != (int *)0x0)
     {
-        *(undefined4 *)(c_29 + 0x184) = 0;
+        mySim->unknown_0x184 = 0;
         VC0(pi1,2);
     }
     pi1 = (int *)(DAT_00b20e0c);
@@ -829,7 +879,7 @@ void __fastcall Shutdown_00428C20(int arg1)
         DAT_00b20e0c = (undefined)((int *)0x0);
         VC0(pi1,2);
     }
-    *(undefined4 *)(c_29 + 0xb8) = 0;
+    mySim->unknown_0x0b8 = 0;
     if (*(int **)(self2 + 0x248) != (int *)0x0)
     {
         VC0(*(int **)(self2 + 0x248),5);
@@ -843,10 +893,9 @@ void __fastcall Shutdown_00428C20(int arg1)
         *(undefined1 *)(self2 + 0x245) = 0;
     }
 
-    *(undefined1 *)(arg1 + 0x23d) = 0;
-    *(undefined1 *)(arg1 + 0x23c) = 0;
-    ((M426*)arg1)->FUN_0040ed30();
-    return;
+    unknown_0x23d = false;
+    unknown_0x23c = false;
+    reinterpret_cast<M426*>(this)->FUN_0040ed30();
 }
 #pragma code_seg()
 

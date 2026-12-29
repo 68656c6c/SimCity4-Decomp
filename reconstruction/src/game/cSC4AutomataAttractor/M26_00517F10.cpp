@@ -4,7 +4,6 @@ typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef 
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 bool __fastcall IsFull_00517ED0(int arg1);
-int __fastcall Release_00517F10(int *arg1);
 void __fastcall SetOccupant_00517F40(int arg1, int _edx, int *arg2);
 int FUN_005180e0(...);
 int FUN_005181f0(...);
@@ -113,17 +112,61 @@ void __fastcall FUN_005192c0(int *arg1);
 void __fastcall FUN_00519340(int *arg1);
 void  FUN_0051a6f0();
 
-#pragma code_seg(".text$00517F10")
-int __fastcall Release_00517F10(int *arg1)
+class cSC4AutomataController_00517F10
 {
-  int i1;
-  
-  if (1 < (uint)arg1[8]) {
-    i1 = arg1[8] - 1;
-    arg1[8] = i1;
-    return i1;
+public:
+  virtual int vfn_0x00();
+  virtual int vfn_0x04();
+  virtual int Release();
+  virtual int vfn_0x0c();
+  virtual int vfn_0x10();
+  virtual int vfn_0x14();
+  virtual int vfn_0x18();
+  virtual int vfn_0x1c();
+  virtual int vfn_0x20();
+  virtual int vfn_0x24();
+  virtual int vfn_0x28();
+  virtual int vfn_0x2c();
+  virtual int vfn_0x30();
+  virtual int vfn_0x34();
+  virtual int vfn_0x38();
+  virtual int vfn_0x3c();
+  virtual int vfn_0x40();
+  virtual int vfn_0x44();
+  virtual int vfn_0x48();
+  virtual int vfn_0x4c();
+  virtual int vfn_0x50();
+  virtual int vfn_0x54();
+  virtual int vfn_0x58();
+  virtual int vfn_0x5c();
+  virtual int vfn_0x60();
+  virtual int vfn_0x64();
+  virtual int vfn_0x68();
+  virtual int vfn_0x6c();
+  virtual int vfn_0x70();
+  virtual int vfn_0x74();
+  virtual int vfn_0x78();
+  virtual int vfn_0x7c();
+  virtual int vfn_0x80();
+  virtual int vfn_0x84();
+  virtual int vfn_0x88();
+  virtual int vfn_0x8c();
+  virtual int vfn_0x90();
+  virtual int vfn_0x94();
+  virtual int vfn_0x98();
+  virtual int vfn_0x9c();
+
+  char unknown_0x04[0x1c];
+  uint refCount;
+};
+
+#pragma code_seg(".text$00517F10")
+int cSC4AutomataController_00517F10::Release()
+{
+  if (refCount > 1) {
+    return --refCount;
   }
-  (**(code **)(*arg1 + 0x9c))();
+  vfn_0x9c();
   return 0;
 }
 #pragma code_seg()

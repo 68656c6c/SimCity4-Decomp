@@ -3,14 +3,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-
-struct cRZRect
-{
-	cRZRect(const cRZRect &src) : left(src.left), top(src.top), right(src.right), bottom(src.bottom) {}
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 struct cTileSize_00991440
 {

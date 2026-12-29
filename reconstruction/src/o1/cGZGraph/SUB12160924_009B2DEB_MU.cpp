@@ -3,16 +3,7 @@
 // the pie's edge at a fraction of the full turn, from the disk centre.
 #include <stddef.h>
 #include "gzcom.h"
-
-struct cRZPoint { int32_t x, y; };
-struct cRZRect
-{
-	int32_t CenterX() const { return (right + left) / 2; }
-	int32_t CenterY() const { return (bottom + top) / 2; }
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	int32_t left, top, right, bottom;
-};
+#include "cRZRect.h"
 
 #include <math.h>
 
@@ -41,9 +32,9 @@ void cPieIfaceR_009B2DEB::PointOnArc(float angle, cRZPoint *center, cRZPoint *ou
 {
 	float dx, dy;
 	angle = angle * 6.2831855f;
-	center->x = box.CenterX();
+	center->x = (box.right + box.left) / 2;
 	angle = angle + 1.5707964f;
-	center->y = box.CenterY();
+	center->y = (box.bottom + box.top) / 2;
 	if (mode == 0)
 	{
 		dx = cos(angle) * box.Width() * 0.5f;

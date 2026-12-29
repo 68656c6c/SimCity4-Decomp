@@ -12,11 +12,6 @@ undefined4 __fastcall FUN_004aa200(int *arg1);
 int * __fastcall FUN_004aa2e0(int *arg1, int _edx, int *arg2, int arg3, int *arg4);
 int FUN_004aa4f0(...);
 int FUN_004ab7f0(...);
-void __fastcall GetPosition_004ABA70(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall GetCitySize_004ABA90(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall SetCitySize_004ABAB0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-void __fastcall GetWorldPosition_004ABC60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
-void __fastcall SetWorldPosition_004ABC80(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4 __fastcall GetWorldHemisphere_004ABCC0(int arg1);
 int FUN_004abf90(...);
 int FUN_004ac040(...);
@@ -123,44 +118,58 @@ void __fastcall FUN_004ae1d0(int *arg1, int _edx, undefined4 arg2, undefined4 ar
 undefined4 __fastcall FUN_004ae350(int *arg1, int _edx, uint arg2, int *arg3);
 void  FUN_004ae3e0();
 
-#pragma code_seg(".text$004ABA70")
-void __fastcall GetPosition_004ABA70(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+class cSC4RegionalCity_004ABA70
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x14);
-  *arg3 = *(undefined4 *)(arg1 + 0x18);
-  return;
+public:
+  void GetPosition(uint *x, uint *z);
+  void GetCitySize(uint *x, uint *z);
+  void SetCitySize(uint x, uint z);
+  void GetWorldPosition(float *x, float *z);
+  void SetWorldPosition(float x, float z);
+
+  char unknown_0x000[0x14];
+  uint positionX;
+  uint positionZ;
+  uint citySizeX;
+  uint citySizeZ;
+  char unknown_0x024[0x124];
+  float worldPositionX;
+  float worldPositionZ;
+};
+
+#pragma code_seg(".text$004ABA70")
+void cSC4RegionalCity_004ABA70::GetPosition(uint *x, uint *z)
+{
+  *x = positionX;
+  *z = positionZ;
 }
 
 #pragma code_seg(".text$004ABA90")
-void __fastcall GetCitySize_004ABA90(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void cSC4RegionalCity_004ABA70::GetCitySize(uint *x, uint *z)
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x1c);
-  *arg3 = *(undefined4 *)(arg1 + 0x20);
-  return;
+  *x = citySizeX;
+  *z = citySizeZ;
 }
 
 #pragma code_seg(".text$004ABAB0")
-void __fastcall SetCitySize_004ABAB0(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void cSC4RegionalCity_004ABA70::SetCitySize(uint x, uint z)
 {
-  *(undefined4 *)(arg1 + 0x1c) = arg2;
-  *(undefined4 *)(arg1 + 0x20) = arg3;
-  return;
+  citySizeX = x;
+  citySizeZ = z;
 }
 
 #pragma code_seg(".text$004ABC60")
-void __fastcall GetWorldPosition_004ABC60(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+void cSC4RegionalCity_004ABA70::GetWorldPosition(float *x, float *z)
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x148);
-  *arg3 = *(undefined4 *)(arg1 + 0x14c);
-  return;
+  *x = worldPositionX;
+  *z = worldPositionZ;
 }
 
 #pragma code_seg(".text$004ABC80")
-void __fastcall SetWorldPosition_004ABC80(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void cSC4RegionalCity_004ABA70::SetWorldPosition(float x, float z)
 {
-  *(undefined4 *)(arg1 + 0x148) = arg2;
-  *(undefined4 *)(arg1 + 0x14c) = arg3;
-  return;
+  worldPositionX = x;
+  worldPositionZ = z;
 }
 
 #pragma code_seg(".text$004ADB30")

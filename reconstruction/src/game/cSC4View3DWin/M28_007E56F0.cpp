@@ -35,12 +35,9 @@ void __fastcall ScrollStop_007E5740(int arg1);
 bool __fastcall FUN_007e5780(int arg1);
 bool __fastcall CanZoomOut_007E57A0(int arg1);
 int GetCurrentViewFilterInfo_007E57C0(...);
-void __fastcall GetCurrentViewLevelInfo_007E57E0(int arg1, int _edx, undefined4 *arg2);
-undefined4 __fastcall GetCurrentViewLevel_007E57F0(int arg1);
 void __fastcall SetCurrentViewLevel_007E5800(int *arg1, int _edx, int arg2);
 void __fastcall RemoveAllViewInputControls_007E5820(int *arg1, int _edx, undefined4 arg2);
 uint __fastcall PickTerrain_007E5840(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 *arg4, undefined4 arg5);
-undefined1 __fastcall GetTerrainQueryEnabled_007E5900(int arg1);
 void __fastcall FUN_007e5910(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 bool __fastcall FUN_007e5960(int arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_007e5b00(int *arg1);
@@ -171,22 +168,34 @@ undefined4 __fastcall FUN_007e56f0(int arg1)
   return *(undefined4 *)(arg1 + 0x120);
 }
 
-#pragma code_seg(".text$007E57E0")
-void __fastcall GetCurrentViewLevelInfo_007E57E0(int arg1, int _edx, undefined4 *arg2)
+class cSC4View3DWin_007E57E0
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x324);
-  return;
+public:
+  void GetCurrentViewLevelInfo(uint *info);
+  uint GetCurrentViewLevel();
+  bool GetTerrainQueryEnabled();
+
+  char unknown_0x000[0x126];
+  bool terrainQueryEnabled;
+  char unknown_0x127[0x1fd];
+  uint currentViewLevel;
+};
+
+#pragma code_seg(".text$007E57E0")
+void cSC4View3DWin_007E57E0::GetCurrentViewLevelInfo(uint *info)
+{
+  *info = currentViewLevel;
 }
 
 #pragma code_seg(".text$007E57F0")
-undefined4 __fastcall GetCurrentViewLevel_007E57F0(int arg1)
+uint cSC4View3DWin_007E57E0::GetCurrentViewLevel()
 {
-  return *(undefined4 *)(arg1 + 0x324);
+  return currentViewLevel;
 }
 
 #pragma code_seg(".text$007E5900")
-undefined1 __fastcall GetTerrainQueryEnabled_007E5900(int arg1)
+bool cSC4View3DWin_007E57E0::GetTerrainQueryEnabled()
 {
-  return *(undefined1 *)(arg1 + 0x126);
+  return terrainQueryEnabled;
 }
 #pragma code_seg()

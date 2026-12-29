@@ -363,7 +363,6 @@ undefined4  GetCurrentOccupantCondition_006E4410(int *arg1, float *arg2);
 undefined4  CalcOccupantMaintenanceCost_006E4530(int *arg1, undefined8 *arg2);
 undefined4  FUN_006e45f0(int *arg1, int *arg2, char arg3);
 void __fastcall FUN_006e4680(int arg1, int _edx, int *arg2);
-void __fastcall GetGarbageBuildings_006E4C70(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006e4e20(undefined4 *arg1);
 undefined4  FUN_006e5150(...);
 undefined4 __fastcall FUN_006e5270(int arg1, int _edx, int *arg2);
@@ -507,8 +506,19 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct Hold938 { void F(); };
 extern int *g938_207e4;
+class cSC4PollutionSimulator_006E4C70
+{
+public:
+  void GetGarbageBuildings(int *buildings);
+
+  char unknown_0x00[0x6c];
+  undefined4 *incinerators;
+  undefined4 *wasteToEnergyBuildings;
+  undefined4 *recyclingCenters;
+};
+
 #pragma code_seg(".text$006E4C70")
-void __fastcall GetGarbageBuildings_006E4C70(int arg1, int _edx, int *arg2)
+void cSC4PollutionSimulator_006E4C70::GetGarbageBuildings(int *buildings)
 {
     undefined4 *pu1;
     undefined4 *pu2;
@@ -516,22 +526,22 @@ void __fastcall GetGarbageBuildings_006E4C70(int arg1, int _edx, int *arg2)
     undefined4 *pu4;
     int *pi5;
     int *pi6;
-    pu1 = *(undefined4 **)(arg1 + 0x6c);
-    pi5 = arg2;
+    pu1 = incinerators;
+    pi5 = buildings;
     for (pu2 = (undefined4 *)*pu1; pu2 != pu1; pu2 = (undefined4 *)*pu2)
     {
         VC0((int *)pu2[2],1);
         i3 = *pi5;
         if (g938_207e4 == 0)
         {
-            arg2 = g938_207e4;
+            buildings = g938_207e4;
             pi6 = (int *)FUN_008793ec();
             if (pi6 != (int *)0x0)
             {
-                VC3(pi6,5,0x3ae4bea3,0x3ae4beab,&arg2);
+                VC3(pi6,5,0x3ae4bea3,0x3ae4beab,&buildings);
             }
-            g938_207e4 = arg2;
-            ((Hold938 *)&arg2)->F();
+            g938_207e4 = buildings;
+            ((Hold938 *)&buildings)->F();
         }
         pi6 = (int *)VC1(g938_207e4,3,0xc);
         if (pi6 + 2 != (int *)0x0)
@@ -545,21 +555,21 @@ void __fastcall GetGarbageBuildings_006E4C70(int arg1, int _edx, int *arg2)
         int * c_260 = pi6;
         *(int **)(i3 + 4) = c_260;
     }
-    pu1 = *(undefined4 **)(arg1 + 0x70);
+    pu1 = wasteToEnergyBuildings;
     for (pu2 = (undefined4 *)*pu1; pu2 != pu1; pu2 = (undefined4 *)*pu2)
     {
         VC0((int *)pu2[2],1);
         i3 = *pi5;
         if (g938_207e4 == 0)
         {
-            arg2 = g938_207e4;
+            buildings = g938_207e4;
             pi6 = (int *)FUN_008793ec();
             if (pi6 != (int *)0x0)
             {
-                VC3(pi6,5,0x3ae4bea3,0x3ae4beab,&arg2);
+                VC3(pi6,5,0x3ae4bea3,0x3ae4beab,&buildings);
             }
-            g938_207e4 = arg2;
-            ((Hold938 *)&arg2)->F();
+            g938_207e4 = buildings;
+            ((Hold938 *)&buildings)->F();
         }
         pi6 = (int *)VC1(g938_207e4,3,0xc);
         if (pi6 + 2 != (int *)0x0)
@@ -572,21 +582,21 @@ void __fastcall GetGarbageBuildings_006E4C70(int arg1, int _edx, int *arg2)
         *pu4 = (undefined4)(pi6);
         *(int **)(i3 + 4) = pi6;
     }
-    pu1 = *(undefined4 **)(arg1 + 0x74);
+    pu1 = recyclingCenters;
     for (pu2 = (undefined4 *)*pu1; pu2 != pu1; pu2 = (undefined4 *)*pu2)
     {
         VC0((int *)pu2[2],1);
         i3 = *pi5;
         if (g938_207e4 == 0)
         {
-            arg2 = g938_207e4;
+            buildings = g938_207e4;
             pi6 = (int *)FUN_008793ec();
             if (pi6 != (int *)0x0)
             {
-                VC3(pi6,5,0x3ae4bea3,0x3ae4beab,&arg2);
+                VC3(pi6,5,0x3ae4bea3,0x3ae4beab,&buildings);
             }
-            g938_207e4 = arg2;
-            ((Hold938 *)&arg2)->F();
+            g938_207e4 = buildings;
+            ((Hold938 *)&buildings)->F();
         }
         pi6 = (int *)VC1(g938_207e4,3,0xc);
         if (pi6 + 2 != (int *)0x0)
@@ -599,7 +609,6 @@ void __fastcall GetGarbageBuildings_006E4C70(int arg1, int _edx, int *arg2)
         *pu4 = (undefined4)(pi6);
         *(int **)(i3 + 4) = pi6;
     }
-    return;
 }
 #pragma code_seg()
 

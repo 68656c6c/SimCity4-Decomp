@@ -9,7 +9,6 @@ int FUN_005e04a0(...);
 int * __fastcall FUN_005e0550(int *arg1, int _edx, int arg2, int arg3);
 int FUN_005e05b0(...);
 undefined4  FUN_005e0620();
-int __fastcall GetUsage_005E0630(int arg1);
 int FUN_005e06d0(...);
 int FUN_005e0700(...);
 int FUN_005e0820(...);
@@ -26,7 +25,6 @@ undefined4 *  FUN_005e1390(int arg1, undefined4 *arg2, undefined4 *arg3);
 int FUN_005e1400(...);
 void  FUN_005e1490();
 void __fastcall FUN_005e14c0(int arg1, int _edx, undefined4 *arg2);
-void __fastcall GetSortValue_005E14F0(int arg1, int _edx, uint *arg2);
 void  FUN_005e1520(float *arg1, int arg2, int *arg3, int *arg4);
 void __fastcall FUN_005e1620(int arg1, int _edx, int arg2, int *arg3);
 void __fastcall FUN_005e16e0(int arg1);
@@ -47,7 +45,6 @@ undefined4  FUN_005e2990();
 void  FUN_005e2a50();
 undefined4 __fastcall FUN_005e2a80(int *arg1);
 bool __fastcall FUN_005e2ab0(int arg1, int _edx, int *arg2);
-void __fastcall SetPosition_005E2C10(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_005e2c30(int arg1, int _edx, float *arg2, float *arg3);
 void __fastcall FUN_005e2cb0(int arg1, int _edx, int *arg2);
 int FUN_005e2ce0(...);
@@ -223,10 +220,19 @@ undefined4  FUN_005e0620()
   return 0xc97f987c;
 }
 
-#pragma code_seg(".text$005E0630")
-int __fastcall GetUsage_005E0630(int arg1)
+class cSC4LotBaseTextureOccupant_005E0630
 {
-  return (int)*(char *)(arg1 + 0x50);
+public:
+  int GetUsage();
+
+  char unknown_0x00[0x50];
+  char usage;
+};
+
+#pragma code_seg(".text$005E0630")
+int cSC4LotBaseTextureOccupant_005E0630::GetUsage()
+{
+  return usage;
 }
 
 #pragma code_seg(".text$005E12C0")
@@ -253,15 +259,22 @@ void __fastcall FUN_005e14c0(int arg1, int _edx, undefined4 *arg2)
   return;
 }
 
-#pragma code_seg(".text$005E14F0")
-void __fastcall GetSortValue_005E14F0(int arg1, int _edx, uint *arg2)
+// "this" points to an interface part of the object: the function reads a field 0x14 bytes before it.
+class cSC4LotRetainingWallModel_005E14F0
 {
-  if (*(undefined4 **)(arg1 + -0x14) != (undefined4 *)0x0) {
-    *arg2 = *(uint *)**(undefined4 **)(arg1 + -0x14) | 0x2a86;
+public:
+  void GetSortValue(uint *sortValue);
+};
+
+#pragma code_seg(".text$005E14F0")
+void cSC4LotRetainingWallModel_005E14F0::GetSortValue(uint *sortValue)
+{
+  uint **texture = *reinterpret_cast<uint ***>(reinterpret_cast<char *>(this) - 0x14);
+  if (texture != 0) {
+    *sortValue = **texture | 0x2a86;
     return;
   }
-  *arg2 = 0xc9862a86;
-  return;
+  *sortValue = 0xc9862a86;
 }
 
 #pragma code_seg(".text$005E2910")
@@ -290,13 +303,22 @@ undefined4  FUN_005e2990()
   return 0x49c05c9f;
 }
 
-#pragma code_seg(".text$005E2C10")
-void __fastcall SetPosition_005E2C10(int arg1, int _edx, undefined4 *arg2)
+// Offsets are counted from the interface part at +4 of the object, where "this" points.
+class cSC4LotRetainingWallOccupant_005E2C10
 {
-  *(undefined4 *)(arg1 + 0x50) = *arg2;
-  *(undefined4 *)(arg1 + 0x54) = arg2[1];
-  *(undefined4 *)(arg1 + 0x58) = arg2[2];
-  return;
+public:
+  void SetPosition(const float *newPosition);
+
+  char unknown_0x00[0x50];
+  float position[3];
+};
+
+#pragma code_seg(".text$005E2C10")
+void cSC4LotRetainingWallOccupant_005E2C10::SetPosition(const float *newPosition)
+{
+  position[0] = newPosition[0];
+  position[1] = newPosition[1];
+  position[2] = newPosition[2];
 }
 
 #pragma code_seg(".text$005E3A00")

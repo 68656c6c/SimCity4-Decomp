@@ -7,8 +7,6 @@ int GetGarbageScalingFactor_006E3190(...);
 void __fastcall FUN_006e31c0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int GarbagePutInLandfill_006E3250(...);
 void __fastcall AddToGarbageSupply_006E32E0(int arg1, int _edx, int arg2);
-undefined4 __fastcall GetGarbageSupply_006E3340(int arg1);
-undefined4 __fastcall GetPollutionGrid_006E3360(int arg1, int _edx, int arg2);
 undefined4 __fastcall Write_006E3380(int arg1, int _edx, int *arg2);
 void __fastcall GetRecyclingCenterCurrentCapacity_006E3720(int *arg1);
 int __fastcall GetRequestedShare_006E3BC0(int arg1, int _edx, int *arg2);
@@ -23,11 +21,7 @@ int FUN_006e45f0(...);
 int GetGarbageBuildings_006E4C70(...);
 int FUN_006e4e20(...);
 undefined4  GetLandfillTileCapacity_006E4F10();
-void __fastcall GetWorstAirTract_006E4FA0(int arg1, int _edx, uint *arg2, uint *arg3, undefined4 *arg4);
-void __fastcall GetWorstWaterTract_006E4FD0(int arg1, int _edx, uint *arg2, uint *arg3, undefined4 *arg4);
-void __fastcall GetWorstGarbageTract_006E5000(int arg1, int _edx, uint *arg2, uint *arg3, undefined4 *arg4);
 undefined4  GetRequesterSatisfactionId_006E5030();
-undefined4 __fastcall GetGarbageCapacity_006E5040(int arg1);
 undefined4  GetMaxAirPollutionLevelForUI_006E5060();
 undefined4  GetMaxWaterPollutionLevelForUI_006E5070();
 undefined4  GetMaxGarbagePollutionLevelForUI_006E5080();
@@ -35,10 +29,6 @@ undefined4  GetMaxRadiationPollutionLevelForUI_006E5090();
 void  FUN_006e50a0();
 void  FUN_006e50b0();
 void  FUN_006e50c0();
-int __fastcall GetIncineratorCount_006E50D0(int arg1);
-int __fastcall GetWasteToEnergyBuildingCount_006E50F0(int arg1);
-int __fastcall GetRecyclingCenterCount_006E5110(int arg1);
-int __fastcall GetWaterTreatmentPlantCount_006E5130(int arg1);
 int FUN_006e5150(...);
 int FUN_006e5660(...);
 int FUN_006e56e0(...);
@@ -107,49 +97,89 @@ void  FUN_006e50b0();
 void  FUN_006e50c0();
 undefined4  FUN_006e59d0();
 
-#pragma code_seg(".text$006E3340")
-undefined4 __fastcall GetGarbageSupply_006E3340(int arg1)
+struct FacilityNode
 {
-  if (*(int *)(arg1 + 0x22c) < 0) {
-    *(undefined4 *)(arg1 + 0x22c) = 0;
+  FacilityNode *next;
+  FacilityNode *previous;
+};
+
+class cSC4PollutionSimulator_006E3340
+{
+public:
+  int GetGarbageSupply();
+  void *GetPollutionGrid(int type);
+  void GetWorstAirTract(uint *x, uint *z, uint *value);
+  void GetWorstWaterTract(uint *x, uint *z, uint *value);
+  void GetWorstGarbageTract(uint *x, uint *z, uint *value);
+  uint GetGarbageCapacity();
+  int GetIncineratorCount();
+  int GetWasteToEnergyBuildingCount();
+  int GetRecyclingCenterCount();
+  int GetWaterTreatmentPlantCount();
+
+  char unknown_0x000[0x4c];
+  void *unknown_0x04c;
+  void *pollutionGrids[3];
+  char unknown_0x05c[0xc];
+  FacilityNode *waterTreatmentPlants;
+  FacilityNode *incinerators;
+  FacilityNode *wasteToEnergyBuildings;
+  FacilityNode *recyclingCenters;
+  char unknown_0x078[0x198];
+  ushort worstAirTractX;
+  ushort worstAirTractZ;
+  uint worstAirValue;
+  ushort worstWaterTractX;
+  ushort worstWaterTractZ;
+  uint worstWaterValue;
+  ushort worstGarbageTractX;
+  ushort worstGarbageTractZ;
+  uint worstGarbageValue;
+  char unknown_0x228[0x4];
+  int garbageSupply;
+  uint garbageCapacity;
+};
+
+#pragma code_seg(".text$006E3340")
+int cSC4PollutionSimulator_006E3340::GetGarbageSupply()
+{
+  if (garbageSupply < 0) {
+    garbageSupply = 0;
   }
-  return *(undefined4 *)(arg1 + 0x22c);
+  return garbageSupply;
 }
 
 #pragma code_seg(".text$006E3360")
-undefined4 __fastcall GetPollutionGrid_006E3360(int arg1, int _edx, int arg2)
+void *cSC4PollutionSimulator_006E3340::GetPollutionGrid(int type)
 {
-  if (arg2 == 3) {
-    return *(undefined4 *)(arg1 + 0x4c);
+  if (type == 3) {
+    return unknown_0x04c;
   }
-  return *(undefined4 *)(arg1 + 0x50 + arg2 * 4);
+  return pollutionGrids[type];
 }
 
 #pragma code_seg(".text$006E4FA0")
-void __fastcall GetWorstAirTract_006E4FA0(int arg1, int _edx, uint *arg2, uint *arg3, undefined4 *arg4)
+void cSC4PollutionSimulator_006E3340::GetWorstAirTract(uint *x, uint *z, uint *value)
 {
-  *arg2 = (uint)*(ushort *)(arg1 + 0x210);
-  *arg3 = (uint)*(ushort *)(arg1 + 0x212);
-  *arg4 = *(undefined4 *)(arg1 + 0x214);
-  return;
+  *x = worstAirTractX;
+  *z = worstAirTractZ;
+  *value = worstAirValue;
 }
 
 #pragma code_seg(".text$006E4FD0")
-void __fastcall GetWorstWaterTract_006E4FD0(int arg1, int _edx, uint *arg2, uint *arg3, undefined4 *arg4)
+void cSC4PollutionSimulator_006E3340::GetWorstWaterTract(uint *x, uint *z, uint *value)
 {
-  *arg2 = (uint)*(ushort *)(arg1 + 0x218);
-  *arg3 = (uint)*(ushort *)(arg1 + 0x21a);
-  *arg4 = *(undefined4 *)(arg1 + 0x21c);
-  return;
+  *x = worstWaterTractX;
+  *z = worstWaterTractZ;
+  *value = worstWaterValue;
 }
 
 #pragma code_seg(".text$006E5000")
-void __fastcall GetWorstGarbageTract_006E5000(int arg1, int _edx, uint *arg2, uint *arg3, undefined4 *arg4)
+void cSC4PollutionSimulator_006E3340::GetWorstGarbageTract(uint *x, uint *z, uint *value)
 {
-  *arg2 = (uint)*(ushort *)(arg1 + 0x220);
-  *arg3 = (uint)*(ushort *)(arg1 + 0x222);
-  *arg4 = *(undefined4 *)(arg1 + 0x224);
-  return;
+  *x = worstGarbageTractX;
+  *z = worstGarbageTractZ;
+  *value = worstGarbageValue;
 }
 
 #pragma code_seg(".text$006E5030")
@@ -159,64 +189,48 @@ undefined4  GetRequesterSatisfactionId_006E5030()
 }
 
 #pragma code_seg(".text$006E5040")
-undefined4 __fastcall GetGarbageCapacity_006E5040(int arg1)
+uint cSC4PollutionSimulator_006E3340::GetGarbageCapacity()
 {
-  return *(undefined4 *)(arg1 + 0x230);
+  return garbageCapacity;
 }
 
 #pragma code_seg(".text$006E50D0")
-int __fastcall GetIncineratorCount_006E50D0(int arg1)
+int cSC4PollutionSimulator_006E3340::GetIncineratorCount()
 {
-  undefined4 *pu1;
-  int i2;
-  
-  i2 = 0;
-  for (pu1 = (undefined4 *)**(undefined4 **)(arg1 + 0x6c);
-      pu1 != *(undefined4 **)(arg1 + 0x6c); pu1 = (undefined4 *)*pu1) {
-    i2 = i2 + 1;
+  int count = 0;
+  for (FacilityNode *node = incinerators->next; node != incinerators; node = node->next) {
+    count = count + 1;
   }
-  return i2;
+  return count;
 }
 
 #pragma code_seg(".text$006E50F0")
-int __fastcall GetWasteToEnergyBuildingCount_006E50F0(int arg1)
+int cSC4PollutionSimulator_006E3340::GetWasteToEnergyBuildingCount()
 {
-  undefined4 *pu1;
-  int i2;
-  
-  i2 = 0;
-  for (pu1 = (undefined4 *)**(undefined4 **)(arg1 + 0x70);
-      pu1 != *(undefined4 **)(arg1 + 0x70); pu1 = (undefined4 *)*pu1) {
-    i2 = i2 + 1;
+  int count = 0;
+  for (FacilityNode *node = wasteToEnergyBuildings->next; node != wasteToEnergyBuildings; node = node->next) {
+    count = count + 1;
   }
-  return i2;
+  return count;
 }
 
 #pragma code_seg(".text$006E5110")
-int __fastcall GetRecyclingCenterCount_006E5110(int arg1)
+int cSC4PollutionSimulator_006E3340::GetRecyclingCenterCount()
 {
-  undefined4 *pu1;
-  int i2;
-  
-  i2 = 0;
-  for (pu1 = (undefined4 *)**(undefined4 **)(arg1 + 0x74);
-      pu1 != *(undefined4 **)(arg1 + 0x74); pu1 = (undefined4 *)*pu1) {
-    i2 = i2 + 1;
+  int count = 0;
+  for (FacilityNode *node = recyclingCenters->next; node != recyclingCenters; node = node->next) {
+    count = count + 1;
   }
-  return i2;
+  return count;
 }
 
 #pragma code_seg(".text$006E5130")
-int __fastcall GetWaterTreatmentPlantCount_006E5130(int arg1)
+int cSC4PollutionSimulator_006E3340::GetWaterTreatmentPlantCount()
 {
-  undefined4 *pu1;
-  int i2;
-  
-  i2 = 0;
-  for (pu1 = (undefined4 *)**(undefined4 **)(arg1 + 0x68);
-      pu1 != *(undefined4 **)(arg1 + 0x68); pu1 = (undefined4 *)*pu1) {
-    i2 = i2 + 1;
+  int count = 0;
+  for (FacilityNode *node = waterTreatmentPlants->next; node != waterTreatmentPlants; node = node->next) {
+    count = count + 1;
   }
-  return i2;
+  return count;
 }
 #pragma code_seg()

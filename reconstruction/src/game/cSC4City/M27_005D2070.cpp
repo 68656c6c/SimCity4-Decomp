@@ -57,11 +57,6 @@ float10 __fastcall FUN_005d4ad0(int arg1);
 int __fastcall FUN_005d4ae0(int arg1);
 int FUN_005d4af0(...);
 undefined4 __fastcall SimulationBegin_005D4B90(int *arg1);
-float10 __fastcall QuerySupplyValue_005D4C40(int arg1);
-float10 __fastcall QueryDemandValue_005D4C50(int arg1);
-undefined1 __fastcall AddToSupplyValue_005D4C60(int arg1, int _edx, float arg2);
-undefined1 __fastcall AddToDemandValue_005D4C70(int arg1, int _edx, float arg2);
-void __fastcall SetActiveDemandMax_005D4CA0(int arg1, int _edx, float arg2);
 void __fastcall FUN_005d4cc0(int arg1, int _edx, float arg2);
 undefined1 __fastcall EndOfCycle_005D4CF0(int *arg1);
 int FUN_005d4d60(...);
@@ -223,40 +218,58 @@ int __fastcall FUN_005d4ae0(int arg1)
   return arg1 + 0x44;
 }
 
-#pragma code_seg(".text$005D4C40")
-float10 __fastcall QuerySupplyValue_005D4C40(int arg1)
+class cSC4Demand_005D4C40
 {
-  return (float10)*(float *)(arg1 + 0x14);
+public:
+  float QuerySupplyValue();
+  float QueryDemandValue();
+  bool AddToSupplyValue(float value);
+  bool AddToDemandValue(float value);
+  void SetActiveDemandMax(float value);
+
+  char unknown_0x00[0x14];
+  float supplyValue;
+  float demandValue;
+  float addedSupplyValue;
+  float addedDemandValue;
+  char unknown_0x24[0x8];
+  float activeDemandMax;
+  float activeDemandMin;
+};
+
+#pragma code_seg(".text$005D4C40")
+float cSC4Demand_005D4C40::QuerySupplyValue()
+{
+  return supplyValue;
 }
 
 #pragma code_seg(".text$005D4C50")
-float10 __fastcall QueryDemandValue_005D4C50(int arg1)
+float cSC4Demand_005D4C40::QueryDemandValue()
 {
-  return (float10)*(float *)(arg1 + 0x18);
+  return demandValue;
 }
 
 #pragma code_seg(".text$005D4C60")
-undefined1 __fastcall AddToSupplyValue_005D4C60(int arg1, int _edx, float arg2)
+bool cSC4Demand_005D4C40::AddToSupplyValue(float value)
 {
-  *(float *)(arg1 + 0x1c) = arg2 + *(float *)(arg1 + 0x1c);
-  return 1;
+  addedSupplyValue += value;
+  return true;
 }
 
 #pragma code_seg(".text$005D4C70")
-undefined1 __fastcall AddToDemandValue_005D4C70(int arg1, int _edx, float arg2)
+bool cSC4Demand_005D4C40::AddToDemandValue(float value)
 {
-  *(float *)(arg1 + 0x20) = arg2 + *(float *)(arg1 + 0x20);
-  return 1;
+  addedDemandValue += value;
+  return true;
 }
 
 #pragma code_seg(".text$005D4CA0")
-void __fastcall SetActiveDemandMax_005D4CA0(int arg1, int _edx, float arg2)
+void cSC4Demand_005D4C40::SetActiveDemandMax(float value)
 {
-  *(float *)(arg1 + 0x2c) = arg2;
-  if (arg2 < *(float *)(arg1 + 0x30)) {
-    *(undefined4 *)(arg1 + 0x2c) = *(undefined4 *)(arg1 + 0x30);
+  activeDemandMax = value;
+  if (value < activeDemandMin) {
+    activeDemandMax = activeDemandMin;
   }
-  return;
 }
 
 #pragma code_seg(".text$005D53B0")

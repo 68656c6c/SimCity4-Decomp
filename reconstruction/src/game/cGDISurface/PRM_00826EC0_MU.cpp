@@ -1,6 +1,6 @@
 //@@block 00826EC0
 #include <string.h>
-struct cRZRect { int l, t, r, b; };
+#include "cRZRect.h"
 extern "C" void __cdecl RZMemSet16_00826EC0(unsigned short *, unsigned short, unsigned int);
 extern "C" void __cdecl RZMemSet32_00826EC0(unsigned int *, unsigned int, unsigned int);
 
@@ -26,10 +26,10 @@ struct cGDISurface_00826EC0 {
 char cGDISurface_00826EC0::Fill(unsigned int color, const cRZRect *rect, int flags)
 {
     cRZRect dst;
-    dst.l = 0;
-    dst.t = 0;
-    dst.r = rect->r - rect->l;
-    dst.b = rect->b - rect->t;
+    dst.left = 0;
+    dst.top = 0;
+    dst.right = rect->right - rect->left;
+    dst.bottom = rect->bottom - rect->top;
     cRZRect src = *rect;
     if (ClipRects_00826EC0(this, &dst, &src, flags))
     {
@@ -38,9 +38,9 @@ char cGDISurface_00826EC0::Fill(unsigned int color, const cRZRect *rect, int fla
             char * c_7 = mBits;
             char *bits = c_7;
             unsigned int pitch = GetPitch_00826EC0() >> 1;
-            unsigned int width = src.r - src.l;
-            unsigned short *p = (unsigned short *)bits + (src.t * pitch + src.l);
-            for (unsigned int y = src.t; y < (unsigned int)src.b; y++)
+            unsigned int width = src.right - src.left;
+            unsigned short *p = (unsigned short *)bits + (src.top * pitch + src.left);
+            for (unsigned int y = src.top; y < (unsigned int)src.bottom; y++)
             {
                 RZMemSet16_00826EC0(p, (unsigned short)color, width);
                 p += pitch;
@@ -52,9 +52,9 @@ char cGDISurface_00826EC0::Fill(unsigned int color, const cRZRect *rect, int fla
             {
                 char *bits = mBits;
                 unsigned int pitch = GetPitch_00826EC0();
-                char *p = bits + pitch * src.t + src.l;
-                unsigned int width = src.r - src.l;
-                for (unsigned int y = src.t; y < (unsigned int)src.b; y++)
+                char *p = bits + pitch * src.top + src.left;
+                unsigned int width = src.right - src.left;
+                for (unsigned int y = src.top; y < (unsigned int)src.bottom; y++)
                 {
                     memset(p, (unsigned char)color, width);
                     p += pitch;
@@ -71,10 +71,10 @@ char cGDISurface_00826EC0::Fill(unsigned int color, const cRZRect *rect, int fla
                     {
                         char *bits = mBits;
                         unsigned int pitch = GetPitch_00826EC0() >> 2;
-                        unsigned int width = src.r - src.l;
+                        unsigned int width = src.right - src.left;
                         {
-                            unsigned int *p = (unsigned int *)bits + (pitch * src.t + src.l);
-                            for (unsigned int y = src.t; y < (unsigned int)src.b; y++)
+                            unsigned int *p = (unsigned int *)bits + (pitch * src.top + src.left);
+                            for (unsigned int y = src.top; y < (unsigned int)src.bottom; y++)
                             {
                                 RZMemSet32_00826EC0(p, color, width);
                                 p += pitch;

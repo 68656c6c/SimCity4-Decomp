@@ -8,7 +8,8 @@ template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-struct cRZRect { int l, t, r, b; };
+#include "cRZRect.h"
+
 struct ISl : Fill<75> { virtual uint8_t *s75() = 0; };
 
 class IQI
@@ -79,7 +80,7 @@ bool Obj::Plot()
 #pragma code_seg(".text$0099C1E1")
 int Obj::fn99C1E1(const cRZRect *o)
 {
-	if (FLD(int, 8) > o->l && FLD(int, 0) < o->r && FLD(int, 0xc) > o->t && FLD(int, 4) < o->b)
+	if (FLD(int, 8) > o->left && FLD(int, 0) < o->right && FLD(int, 0xc) > o->top && FLD(int, 4) < o->bottom)
 		return 1;
 	return 0;
 }

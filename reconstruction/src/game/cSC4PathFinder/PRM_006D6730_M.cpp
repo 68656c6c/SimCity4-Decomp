@@ -45,7 +45,6 @@ void __fastcall FUN_006d6460(int *arg1, int _edx, int arg2);
 int FUN_006d64b0(...);
 undefined4 __fastcall FUN_006d6510(int *arg1, int _edx, int *arg2);
 void  FUN_006d66f0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
-void __fastcall ReleasePathNodes_006D6730(int arg1);
 void __fastcall FUN_006d6780(int arg1);
 void  FUN_006d6880(int arg1, int arg2, undefined1 *arg3);
 int FUN_006d68b0(...);
@@ -115,20 +114,37 @@ extern undefined PTR_PTR_00a81174;
 extern undefined PTR_PTR_00ab1800;
 extern undefined PTR_PTR_00ab1e7c;
 
+class cSC4PathFinder_006D6730
+{
+public:
+  void ReleasePathNodes();
+
+  char unknown_0x000[0x10];
+  uint unknown_0x010;
+  char unknown_0x014[0x10c];
+  int unknown_0x120;
+  char unknown_0x124[0x8];
+  undefined4 unknown_0x12c[0xc07];
+  int *unknown_0x3148;
+  char unknown_0x314c[0x8];
+  int unknown_0x3154;
+  int unknown_0x3158;
+  uint unknown_0x315c;
+};
+
 #pragma code_seg(".text$006D6730")
-void __fastcall ReleasePathNodes_006D6730(int arg1)
+void cSC4PathFinder_006D6730::ReleasePathNodes()
 {
     int i1;
-    i1 = **(int **)(arg1 + 0x3148);
-    *(int *)(arg1 + 0x3154) = i1;
-    *(int *)(arg1 + 0x3158) = i1 + 0x24000;
-    *(undefined4 *)(arg1 + 0x315c) = 0;
-    FUN_00910003(arg1 + 300,0,0xc07);
-    if (*(int *)(arg1 + 0x120) != 0)
+    i1 = *unknown_0x3148;
+    unknown_0x3154 = i1;
+    unknown_0x3158 = i1 + 0x24000;
+    unknown_0x315c = 0;
+    FUN_00910003(unknown_0x12c,0,0xc07);
+    if (unknown_0x120 != 0)
     {
-        *(undefined4 *)(arg1 + 0x120) = 0;
+        unknown_0x120 = 0;
     }
-    *(undefined4 *)(arg1 + 0x10) = 0;
-    return;
+    unknown_0x010 = 0;
 }
 #pragma code_seg()

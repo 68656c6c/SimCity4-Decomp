@@ -13,8 +13,6 @@ void __fastcall FUN_004fb780(int *arg1);
 undefined4 __fastcall FUN_004fb9f0(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int FUN_004fba20(...);
 int FUN_004fbb40(...);
-void __fastcall Pause_004FBBF0(int arg1);
-void __fastcall Resume_004FBC00(int arg1);
 int FUN_004fbcf0(...);
 void __fastcall FUN_004fbd30(int arg1, int _edx, int arg2, uint arg3, undefined4 *arg4);
 int FUN_004fc6b0(...);
@@ -26,7 +24,6 @@ void __fastcall FUN_004fcca0(int *arg1);
 void __fastcall FUN_004fcef0(int arg1, int _edx, int arg2);
 void __fastcall FUN_004fcfc0(int *arg1, int _edx, int arg2);
 int FUN_004fcfe0(...);
-void __fastcall SetCallNumber_004FD2A0(int arg1, int _edx, undefined2 arg2);
 int Shutdown_004FD2C0(...);
 bool __fastcall Write_004FD380(int arg1, int _edx, int *arg2);
 int FUN_004fd420(...);
@@ -123,24 +120,40 @@ void __fastcall FUN_004fd600(float *arg1, int _edx, float arg2, float arg3);
 void __fastcall FUN_004fdf90(float *arg1, int _edx, float arg2, float arg3);
 void __fastcall FUN_004fdff0(int arg1);
 
-#pragma code_seg(".text$004FBBF0")
-void __fastcall Pause_004FBBF0(int arg1)
+class cSC4AutomataManager_004FBBF0
 {
-  *(undefined1 *)(arg1 + 0x4d) = 1;
-  return;
+public:
+  void Pause();
+  void Resume();
+
+  char unknown_0x00[0x4d];
+  bool paused;
+};
+
+#pragma code_seg(".text$004FBBF0")
+void cSC4AutomataManager_004FBBF0::Pause()
+{
+  paused = true;
 }
 
 #pragma code_seg(".text$004FBC00")
-void __fastcall Resume_004FBC00(int arg1)
+void cSC4AutomataManager_004FBBF0::Resume()
 {
-  *(undefined1 *)(arg1 + 0x4d) = 0;
-  return;
+  paused = false;
 }
 
-#pragma code_seg(".text$004FD2A0")
-void __fastcall SetCallNumber_004FD2A0(int arg1, int _edx, undefined2 arg2)
+class cSC4Airplane_004FD2A0
 {
-  *(undefined2 *)(arg1 + 0x330) = arg2;
-  return;
+public:
+  void SetCallNumber(ushort newCallNumber);
+
+  char unknown_0x000[0x330];
+  ushort callNumber;
+};
+
+#pragma code_seg(".text$004FD2A0")
+void cSC4Airplane_004FD2A0::SetCallNumber(ushort newCallNumber)
+{
+  callNumber = newCallNumber;
 }
 #pragma code_seg()

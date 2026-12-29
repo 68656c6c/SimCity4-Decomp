@@ -276,7 +276,6 @@ undefined4 __fastcall FUN_004e8bf0(int arg1, int _edx, undefined4 *arg2);
 int __fastcall FUN_004e8cd0(undefined4 *arg1);
 undefined4 __fastcall FUN_004e8cf0(int arg1, int _edx, int *arg2);
 undefined1  FUN_004e8e60(int arg1, int *arg2);
-/* WARNING: Type propagation algorithm not settling */ void __fastcall _ReadTuningValues_004E91D0(int arg1);
 void __fastcall FUN_004e92a0(int arg1);
 undefined4 __fastcall FUN_004e9660(int arg1);
 /* WARNING: Removing unreachable block (ram,0x004e970b) */ undefined4 __fastcall Shutdown_004E96A0(int arg1);
@@ -392,39 +391,63 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-#pragma code_seg(".text$004E91D0")
-  void __fastcall _ReadTuningValues_004E91D0(int arg1)
+class PersistResource
 {
-  int *res;
-  int key[3];
-  int *mgr;
-  int u4;
-  int **pi1;
+public:
+  virtual int vfn_0x00();
+  virtual int vfn_0x04();
+  virtual int Release();
+  virtual int vfn_0x0c();
+  virtual int vfn_0x10();
+  virtual int vfn_0x14();
+  virtual int vfn_0x18();
+  virtual int vfn_0x1c();
+};
 
-  mgr = *(int **)&DAT_00b43ca8;
-  if (mgr != 0) {
-    VC0(mgr,1);
+class cSC4AudioAmbienceManager_004E91D0
+{
+public:
+  void _ReadTuningValues();
+
+  char unknown_0x00[0x54];
+  int *tuningValues;
+  char unknown_0x58[0x8];
+  undefined4 unknown_0x60;
+};
+
+#pragma code_seg(".text$004E91D0")
+void cSC4AudioAmbienceManager_004E91D0::_ReadTuningValues()
+{
+  PersistResource *resource;
+  int key[3];
+  int *resourceManager;
+  int properties;
+  int **values;
+
+  resourceManager = *(int **)&DAT_00b43ca8;
+  if (resourceManager != 0) {
+    VC0(resourceManager,1);
   }
-  res = 0;
+  resource = 0;
   key[0] = 0x6534284a;
   key[1] = 0xca25875d;
   key[2] = 0x6a359c5c;
-  if ((char)VC5(mgr,3,key,0xa52160f5,&res,0,0) != 0) {
-    u4 = VC0(res,7);
-    pi1 = (int **)(arg1 + 0x54);
-    if ((char)FUN_005ffcc0(u4,0xa36f410,pi1) == 0) {
-      (*pi1)[0] = 0x428c0000;
-      (*pi1)[1] = 0x428c0000;
-      (*pi1)[2] = 0x428c0000;
-      (*pi1)[3] = 0x428c0000;
-      (*pi1)[4] = 0x428c0000;
+  if ((char)VC5(resourceManager,3,key,0xa52160f5,&resource,0,0) != 0) {
+    properties = resource->vfn_0x1c();
+    values = (int **)(&tuningValues);
+    if ((char)FUN_005ffcc0(properties,0xa36f410,values) == 0) {
+      (*values)[0] = 0x428c0000;
+      (*values)[1] = 0x428c0000;
+      (*values)[2] = 0x428c0000;
+      (*values)[3] = 0x428c0000;
+      (*values)[4] = 0x428c0000;
     }
-    FUN_005ff510(u4,0x2a3ff8cd,arg1 + 0x60);
+    FUN_005ff510(properties,0x2a3ff8cd,&unknown_0x60);
   }
-  if (res != 0) {
-    VC0(res,2);
+  if (resource != 0) {
+    resource->Release();
   }
-  VC0(mgr,2);
+  VC0(resourceManager,2);
 }
 #pragma code_seg()
 

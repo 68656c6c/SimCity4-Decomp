@@ -20,17 +20,12 @@ int FUN_0074bfb0(...);
 int FUN_0074c050(...);
 int FUN_0074c380(...);
 float10  CellWidth_0074C5C0();
-int __fastcall GetVertIndex_0074C5D0(int arg1, int _edx, int arg2, int arg3);
-void __fastcall GetVertex_0074C5E0(int arg1, int _edx, uint arg2, uint *arg3, uint *arg4);
 undefined4 __fastcall FUN_0074c610(int arg1, int _edx, float arg2, float arg3);
 int GetDefaultTerrainRaiseLowerAmount_0074C660(...);
-float10 __fastcall MinHeight_0074C670(int arg1);
-float10 __fastcall MaxHeight_0074C680(int arg1);
 float10  MinAllowedHeight_0074C690();
 float10  MaxAllowedHeight_0074C6A0();
 int __fastcall FUN_0074c6b0(int arg1);
 undefined4 __fastcall FUN_0074c6e0(int arg1);
-undefined1 __fastcall IsAccumulatingTextureUpdates_0074C6F0(int arg1);
 void  FUN_0074c700();
 void  FUN_0074c710();
 void  FUN_0074c720();
@@ -229,30 +224,47 @@ void __fastcall FUN_00750820(int arg1, int _edx, float *arg2, uint arg3);
 void __fastcall FUN_00750960(int arg1, int _edx, float *arg2, uint arg3);
 undefined4 * __fastcall FUN_00750bc0(int arg1, int _edx, uint *arg2);
 
-#pragma code_seg(".text$0074C5D0")
-int __fastcall GetVertIndex_0074C5D0(int arg1, int _edx, int arg2, int arg3)
+class cSTETerrain_0074C5D0
 {
-  return *(int *)(arg1 + 0x38) * arg3 + arg2;
+public:
+  int GetVertIndex(int x, int z);
+  void GetVertex(uint index, uint *x, uint *z);
+  float MinHeight();
+  float MaxHeight();
+  bool IsAccumulatingTextureUpdates();
+
+  char unknown_0x00[0x38];
+  uint vertexCountX;
+  char unknown_0x3c[0x34];
+  float minHeight;
+  float maxHeight;
+  char unknown_0x78[0x48];
+  bool accumulatingTextureUpdates;
+};
+
+#pragma code_seg(".text$0074C5D0")
+int cSTETerrain_0074C5D0::GetVertIndex(int x, int z)
+{
+  return vertexCountX * z + x;
 }
 
 #pragma code_seg(".text$0074C5E0")
-void __fastcall GetVertex_0074C5E0(int arg1, int _edx, uint arg2, uint *arg3, uint *arg4)
+void cSTETerrain_0074C5D0::GetVertex(uint index, uint *x, uint *z)
 {
-  *arg4 = arg2 / *(uint *)(arg1 + 0x38);
-  *arg3 = arg2 % *(uint *)(arg1 + 0x38);
-  return;
+  *z = index / vertexCountX;
+  *x = index % vertexCountX;
 }
 
 #pragma code_seg(".text$0074C670")
-float10 __fastcall MinHeight_0074C670(int arg1)
+float cSTETerrain_0074C5D0::MinHeight()
 {
-  return (float10)*(float *)(arg1 + 0x70);
+  return minHeight;
 }
 
 #pragma code_seg(".text$0074C680")
-float10 __fastcall MaxHeight_0074C680(int arg1)
+float cSTETerrain_0074C5D0::MaxHeight()
 {
-  return (float10)*(float *)(arg1 + 0x74);
+  return maxHeight;
 }
 
 #pragma code_seg(".text$0074C6E0")
@@ -262,9 +274,9 @@ undefined4 __fastcall FUN_0074c6e0(int arg1)
 }
 
 #pragma code_seg(".text$0074C6F0")
-undefined1 __fastcall IsAccumulatingTextureUpdates_0074C6F0(int arg1)
+bool cSTETerrain_0074C5D0::IsAccumulatingTextureUpdates()
 {
-  return *(undefined1 *)(arg1 + 0xc0);
+  return accumulatingTextureUpdates;
 }
 
 #pragma code_seg(".text$00750B60")

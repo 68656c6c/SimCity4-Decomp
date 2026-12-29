@@ -9,7 +9,6 @@ void __fastcall SetNetworkFlag_0065A900(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0065a940(int *arg1, int _edx, undefined4 arg2);
 int FUN_0065a980(...);
 int FUN_0065aa70(...);
-void __fastcall SetQuadDraw_0065ADB0(int arg1, int _edx, undefined4 arg2, undefined1 arg3);
 void __fastcall FUN_0065add0(int *arg1, int _edx, undefined4 arg2);
 void __fastcall FUN_0065ae30(int *arg1, int _edx, int *arg2);
 int FUN_0065ae80(...);
@@ -232,13 +231,23 @@ void __fastcall FUN_0065a810(int arg1, int _edx, undefined4 *arg2, undefined4 *a
   return;
 }
 
-#pragma code_seg(".text$0065ADB0")
-void __fastcall SetQuadDraw_0065ADB0(int arg1, int _edx, undefined4 arg2, undefined1 arg3)
+class cSC4UndergroundOccupant_0065ADB0
 {
-  *(undefined4 *)(arg1 + 0xfc) = arg2;
-  *(undefined1 *)(arg1 + 0x104) = arg3;
+public:
+  void SetQuadDraw(undefined4 newQuadDraw, unsigned char value);
+
+  char unknown_0x000[0xfc];
+  undefined4 quadDraw;
+  char unknown_0x100[0x4];
+  unsigned char unknown_0x104;
+};
+
+#pragma code_seg(".text$0065ADB0")
+void cSC4UndergroundOccupant_0065ADB0::SetQuadDraw(undefined4 newQuadDraw, unsigned char value)
+{
+  quadDraw = newQuadDraw;
+  unknown_0x104 = value;
   FUN_0065ab50();
-  return;
 }
 
 #pragma code_seg(".text$0065E8C0")

@@ -9,7 +9,7 @@ struct O735_00735120 { V1 virtual void AddRef(); virtual void Release(); };
 struct X735_00735120 {
     virtual bool QueryInterface(unsigned, void *);
     V1 virtual void Release();
-    V16 V16 V16 V16 V16 V16 V16 V1 virtual void SetID(unsigned);
+    V16 V16 V16 V16 V16 V16 V16 V1 virtual void SetID(void *);
 };
 struct A735_00735120 {
     V16 V4 V1 V1 V1 virtual void Remove(X735_00735120 *);
@@ -24,8 +24,14 @@ A735_00735120 *__cdecl GetA735_00735120();   // 0x913C46
 X735_00735120 *__cdecl Make735_00735120(const K735_00735120 *, void *, unsigned);   // 0x5F9390
 extern void *DAT_00b43cc0_00735120;
 extern M735_00735120 *DAT_00b43ce0_00735120;
+class cSTEEdgeReconcileInformDamage_00735120
+{
+public:
+  bool DoDialog();
+};
+
 #pragma code_seg(".text$00735120")
-bool __fastcall DoDialog_00735120(unsigned id)
+bool cSTEEdgeReconcileInformDamage_00735120::DoDialog()
 {
     A735_00735120 *app = GetA735_00735120();
     O735_00735120 *o = app->GetO();
@@ -45,7 +51,7 @@ bool __fastcall DoDialog_00735120(unsigned id)
     X735_00735120 *x = Make735_00735120(&k, DAT_00b43cc0_00735120, 0x6a4d0a59);
     if (x)
     {
-        x->SetID(id);
+        x->SetID(this);
         Y735_00735120 *y;
         if (x->QueryInterface(0x5386d516, &y))
         {

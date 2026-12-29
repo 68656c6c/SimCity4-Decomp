@@ -454,7 +454,8 @@ struct cPreV
 };
 struct Rect { int l, t, r, b; int w() const { return r - l; } };
 struct RectU { union { Rect rc; struct { int rl, rt, rr, rb; }; }; int w() const { return rr - rl; } };
-class cRZRect { public: int l, t, r, b; bool F5DC950(const cRZRect *o); bool F7C1870(); };
+#include "cRZRect.h"
+
 struct sz { int w, h; bool Eq(const sz *o); };   // 0x00798070
 class cIGZPersistCacheStrategy { public: virtual bool QueryInterface(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 template <class T> class cRZAutoRefCount { public: T *p; cRZAutoRefCount(T *q); ~cRZAutoRefCount() { if (p) p->Release(); } };
@@ -901,12 +902,12 @@ bool cHW::FAC01()
 	cRZRect old = rcEC;
 	rcEC = rc24;
 	cRZRect *e = &rcEC;
-	e->l += ins0;
-	rcEC.r -= ins2;
-	rcEC.t += ins1;
-	rcEC.b -= ins3;
-	rc.rr = rc.rl + e->r - e->l;
-	rc.rb = rc.rt - e->t + e->b;
-	return !old.F5DC950(e);
+	e->left += ins0;
+	rcEC.right -= ins2;
+	rcEC.top += ins1;
+	rcEC.bottom -= ins3;
+	rc.rr = rc.rl + e->right - e->left;
+	rc.rb = rc.rt - e->top + e->bottom;
+	return !(old == *e);
 }
 #pragma code_seg()

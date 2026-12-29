@@ -7,14 +7,8 @@ float10 __fastcall FUN_006c2080(int arg1);
 undefined1 __fastcall FUN_006c2090(int arg1);
 void __fastcall FUN_006c20b0(int arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_006c2100(int arg1);
-void __fastcall SetVerticesAreLocked_006C2130(int arg1, int _edx, char arg2);
 undefined4 __fastcall FUN_006c2160(int arg1);
-undefined4 __fastcall IsInDemolishableState_006C2180(int arg1);
 byte __fastcall FUN_006c21b0(int arg1);
-void __fastcall SetHasPower_006C21C0(int arg1, int _edx, char arg2);
-int __fastcall GetPopulations_006C21E0(int arg1);
-void __fastcall SetBuildingType_006C2200(int arg1, int _edx, undefined4 arg2);
-void __fastcall SetHistorical_006C2230(int arg1, int _edx, char arg2);
 void __fastcall FUN_006c22d0(int arg1, int _edx, uint *arg2);
 int FUN_006c2340(...);
 int FUN_006c2450(...);
@@ -189,63 +183,89 @@ float10 __fastcall FUN_006c2080(int arg1)
   return (float10)*(float *)(arg1 + 0x2c);
 }
 
-#pragma code_seg(".text$006C2130")
-void __fastcall SetVerticesAreLocked_006C2130(int arg1, int _edx, char arg2)
+// The three pointers of a std::vector.
+struct PopulationVector
 {
-  if (arg2 != '\0') {
-    *(byte *)(arg1 + 0x79) = *(byte *)(arg1 + 0x79) | 0x40;
+  void *begin;
+  void *end;
+  void *endOfStorage;
+};
+
+class cSC4Lot_006C2130
+{
+public:
+  void SetVerticesAreLocked(bool areLocked);
+  int IsInDemolishableState();
+  void SetHasPower(bool hasPower);
+  PopulationVector *GetPopulations();
+  void SetBuildingType(uint newBuildingType);
+  void SetHistorical(bool isHistorical);
+
+  char unknown_0x00[0x3c];
+  uint buildingType;
+  char unknown_0x40[0x14];
+  PopulationVector populations;
+  char unknown_0x60[0x19];
+  unsigned char flags;
+  char unknown_0x7a[0x5];
+  unsigned char state;
+  char unknown_0x80[0x2];
+  unsigned char unknown_0x82;
+};
+
+#pragma code_seg(".text$006C2130")
+void cSC4Lot_006C2130::SetVerticesAreLocked(bool areLocked)
+{
+  if (areLocked) {
+    flags = flags | 0x40;
     return;
   }
-  *(byte *)(arg1 + 0x79) = *(byte *)(arg1 + 0x79) & 0xbf;
-  return;
+  flags = flags & 0xbf;
 }
 
 #pragma code_seg(".text$006C2180")
-undefined4 __fastcall IsInDemolishableState_006C2180(int arg1)
+int cSC4Lot_006C2130::IsInDemolishableState()
 {
-  byte b1;
+  byte currentState;
   
-  b1 = *(byte *)(arg1 + 0x7f);
-  if (((b1 < 2) || (4 < b1)) && (b1 != 6)) {
+  currentState = state;
+  if (((currentState < 2) || (4 < currentState)) && (currentState != 6)) {
     return 0;
   }
   return 1;
 }
 
 #pragma code_seg(".text$006C21C0")
-void __fastcall SetHasPower_006C21C0(int arg1, int _edx, char arg2)
+void cSC4Lot_006C2130::SetHasPower(bool hasPower)
 {
-  if (arg2 != '\0') {
-    *(byte *)(arg1 + 0x79) = *(byte *)(arg1 + 0x79) | 0x10;
+  if (hasPower) {
+    flags = flags | 0x10;
     return;
   }
-  *(byte *)(arg1 + 0x79) = *(byte *)(arg1 + 0x79) & 0xef;
-  return;
+  flags = flags & 0xef;
 }
 
 #pragma code_seg(".text$006C21E0")
-int __fastcall GetPopulations_006C21E0(int arg1)
+PopulationVector *cSC4Lot_006C2130::GetPopulations()
 {
-  return arg1 + 0x54;
+  return &populations;
 }
 
 #pragma code_seg(".text$006C2200")
-void __fastcall SetBuildingType_006C2200(int arg1, int _edx, undefined4 arg2)
+void cSC4Lot_006C2130::SetBuildingType(uint newBuildingType)
 {
-  *(undefined4 *)(arg1 + 0x3c) = arg2;
-  *(undefined1 *)(arg1 + 0x82) = 0;
-  return;
+  buildingType = newBuildingType;
+  unknown_0x82 = 0;
 }
 
 #pragma code_seg(".text$006C2230")
-void __fastcall SetHistorical_006C2230(int arg1, int _edx, char arg2)
+void cSC4Lot_006C2130::SetHistorical(bool isHistorical)
 {
-  if (arg2 != '\0') {
-    *(byte *)(arg1 + 0x79) = *(byte *)(arg1 + 0x79) | 0x20;
+  if (isHistorical) {
+    flags = flags | 0x20;
     return;
   }
-  *(byte *)(arg1 + 0x79) = *(byte *)(arg1 + 0x79) & 0xdf;
-  return;
+  flags = flags & 0xdf;
 }
 
 #pragma code_seg(".text$006C3B00")

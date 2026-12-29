@@ -34,7 +34,6 @@ int FUN_005fae50(...);
 int FUN_005faef0(...);
 int FUN_005fafc0(...);
 void __fastcall FUN_005fb020(int param_1, int _edx, int *param_2);
-void __fastcall SetCursor_005FB070(int *param_1, int _edx, int param_2);
 void __fastcall FUN_005fb0c0(int param_1);
 void __fastcall FUN_005fb0e0(int *param_1);
 int QueryInterface_005FB100(...);
@@ -193,8 +192,17 @@ struct V5_005FB070 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 #define VC4(o,n,a0,a1,a2,a3) ((V4_005FB070*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_005FB070*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cSC4ViewInputControl_005FB070
+{
+public:
+  void SetCursor(int cursorID);
+
+  char unknown_0x00[0x10];
+  int cursor;
+};
+
 #pragma code_seg(".text$005FB070")
-void __fastcall SetCursor_005FB070(int *param_1, int _edx, int param_2)
+void cSC4ViewInputControl_005FB070::SetCursor(int cursorID)
 {
 
   int *piVar1;
@@ -202,10 +210,9 @@ void __fastcall SetCursor_005FB070(int *param_1, int _edx, int param_2)
   
   piVar1 = (int *)FUN_00913c46();
   piVar1 = (int *)VC0(piVar1,32);
-  if ((piVar1 != (int *)0x0) && (iVar2 = VC1(piVar1,9,param_2), iVar2 != 0)) {
-    param_1[4] = param_2;
-    VC1(param_1,9,iVar2);
+  if ((piVar1 != (int *)0x0) && (iVar2 = VC1(piVar1,9,cursorID), iVar2 != 0)) {
+    cursor = cursorID;
+    VC1(this,9,iVar2);
   }
-  return;
 }
 #pragma code_seg()

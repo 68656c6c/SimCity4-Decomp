@@ -11,9 +11,7 @@ undefined4 __fastcall GetPropType_005ED280(int arg1);
 int SetTimeOfDayRange_005ED400(...);
 int FUN_005ed500(...);
 undefined1 __fastcall GetState_005ED560(int arg1);
-undefined1 __fastcall GetRandomChance_005ED570(int arg1);
 undefined1 __fastcall GetPropTimerBitfield_005ED580(int arg1);
-bool __fastcall GetPropTimerState_005ED590(int arg1, int _edx, byte arg2);
 undefined4  FUN_005ed5a0();
 void  FUN_005ed6e0();
 bool __fastcall FUN_005ed710(int arg1, int _edx, int *arg2);
@@ -62,7 +60,6 @@ void __fastcall SetPosition_005EF220(int arg1, int _edx, float *arg2);
 undefined4 __fastcall FUN_005ef280(int arg1, int _edx, int arg2);
 void __fastcall FUN_005ef2c0(int arg1, int _edx, uint arg2);
 int FUN_005ef2e0(...);
-void __fastcall SetPropType_005EF4C0(int arg1, int _edx, undefined4 arg2);
 undefined4 __fastcall FUN_005ef5d0(int *arg1);
 void __fastcall FUN_005ef7d0(int arg1, int _edx, int arg2);
 int FUN_005ef810(...);
@@ -242,16 +239,31 @@ undefined4 __fastcall FUN_005ed150(undefined4 arg1, int _edx, byte arg2)
   return arg1;
 }
 
-#pragma code_seg(".text$005ED570")
-undefined1 __fastcall GetRandomChance_005ED570(int arg1)
+class cSC4PropOccupant_005ED570
 {
-  return *(undefined1 *)(arg1 + 0x62);
+public:
+  unsigned char GetRandomChance();
+  bool GetPropTimerState(unsigned char mask);
+  void SetPropType(undefined4 type);
+
+  char unknown_0x00[0x5c];
+  ushort propType;
+  char unknown_0x5e[0x2];
+  unsigned char timerState;
+  char unknown_0x61[0x1];
+  unsigned char randomChance;
+};
+
+#pragma code_seg(".text$005ED570")
+unsigned char cSC4PropOccupant_005ED570::GetRandomChance()
+{
+  return randomChance;
 }
 
 #pragma code_seg(".text$005ED590")
-bool __fastcall GetPropTimerState_005ED590(int arg1, int _edx, byte arg2)
+bool cSC4PropOccupant_005ED570::GetPropTimerState(unsigned char mask)
 {
-  return (*(byte *)(arg1 + 0x60) & arg2) != 0;
+  return (timerState & mask) != 0;
 }
 
 #pragma code_seg(".text$005ED5A0")
@@ -279,13 +291,9 @@ undefined4  FUN_005ee0e0()
 }
 
 #pragma code_seg(".text$005EF4C0")
-void __fastcall SetPropType_005EF4C0(int arg1, int _edx, undefined4 arg2)
+void cSC4PropOccupant_005ED570::SetPropType(undefined4 type)
 {
-  undefined2 u1;
-  
-  u1 = FUN_005ef2e0(arg2);
-  *(undefined2 *)(arg1 + 0x5c) = u1;
-  return;
+  propType = FUN_005ef2e0(type);
 }
 
 #pragma code_seg(".text$005EF7D0")

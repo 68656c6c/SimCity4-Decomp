@@ -16,8 +16,6 @@ undefined1 __fastcall FUN_00741740(int arg1);
 undefined1  GetPlumbingInfoDisplayState_00741750();
 float10 __fastcall FUN_00741760(int arg1);
 byte __fastcall FUN_00741770(int arg1, int _edx, uint arg2, uint arg3);
-void __fastcall GetVertexNormal_007417D0(int arg1, int _edx, uint arg2, uint arg3, undefined4 *arg4);
-int __fastcall GetView_00741810(int arg1);
 void __fastcall FUN_00741830(int arg1, int _edx, uint arg2, uint arg3, char arg4);
 void __fastcall FUN_00741890(int arg1, int _edx, uint arg2, uint arg3, char arg4);
 void __fastcall FUN_007418f0(int arg1, int _edx, uint arg2, uint arg3, char arg4);
@@ -33,7 +31,6 @@ void __fastcall FUN_00741e30(int arg1, int _edx, int *arg2, int arg3);
 undefined4 __fastcall FUN_00741e90(int *arg1, int _edx, uint arg2, int *arg3);
 int __fastcall FUN_00741f70(int *arg1);
 void __fastcall FUN_00741f90(int arg1, int _edx, int *arg2, char arg3);
-void __fastcall StartAccumulatingTextureUpdates_007420B0(int arg1);
 int FUN_00742180(...);
 void  FUN_00742440(int arg1, int arg2, undefined4 arg3, undefined4 arg4, code *arg5, int arg6, int arg7, undefined4 arg8, int *arg9);
 bool __fastcall FUN_00742590(int arg1, int _edx, undefined4 arg2, code *arg3);
@@ -168,42 +165,66 @@ float10 __fastcall FUN_00741760(int arg1)
   return (float10)*(float *)(arg1 + 0x7c);
 }
 
-#pragma code_seg(".text$007417D0")
-void __fastcall GetVertexNormal_007417D0(int arg1, int _edx, uint arg2, uint arg3, undefined4 *arg4)
+struct TerrainVertex
 {
-  int i1;
-  int i2;
-  
-  if ((arg2 < *(uint *)(arg1 + 0x38)) && (arg3 < *(uint *)(arg1 + 0x3c))) {
-    i2 = *(uint *)(arg1 + 0x38) * arg3 + arg2;
-    i1 = *(int *)(arg1 + 0x6c) + 4 + i2 * 0x24;
-    *arg4 = *(undefined4 *)(*(int *)(arg1 + 0x6c) + 4 + i2 * 0x24);
-    arg4[1] = *(undefined4 *)(i1 + 4);
-    arg4[2] = *(undefined4 *)(i1 + 8);
+  float altitude;
+  float normal[3];
+  char unknown_0x10[0x14];
+};
+
+class cSTETerrain_007417D0
+{
+public:
+  void GetVertexNormal(uint x, uint z, float *normal);
+  void *GetView();
+  void StartAccumulatingTextureUpdates();
+
+  char unknown_0x00[0x38];
+  uint vertexCountX;
+  uint vertexCountZ;
+  char unknown_0x40[0x2c];
+  TerrainVertex *vertices;
+  char unknown_0x70[0x50];
+  bool accumulatingTextureUpdates;
+  char unknown_0xc1[0x3];
+  int updateMinX;
+  int updateMinZ;
+  int updateMaxX;
+  int updateMaxZ;
+  char unknown_0xd4[0x14];
+  char *view;
+};
+
+#pragma code_seg(".text$007417D0")
+void cSTETerrain_007417D0::GetVertexNormal(uint x, uint z, float *normal)
+{
+  if ((x < vertexCountX) && (z < vertexCountZ)) {
+    const float *source = vertices[vertexCountX * z + x].normal;
+    normal[0] = source[0];
+    normal[1] = source[1];
+    normal[2] = source[2];
   }
-  return;
 }
 
 #pragma code_seg(".text$00741810")
-int __fastcall GetView_00741810(int arg1)
+void *cSTETerrain_007417D0::GetView()
 {
-  if (*(int *)(arg1 + 0xe8) != 0) {
-    return *(int *)(arg1 + 0xe8) + 0xc;
+  if (view != 0) {
+    return view + 0xc; // an interface part of the view
   }
   return 0;
 }
 
 #pragma code_seg(".text$007420B0")
-void __fastcall StartAccumulatingTextureUpdates_007420B0(int arg1)
+void cSTETerrain_007417D0::StartAccumulatingTextureUpdates()
 {
-  if (*(char *)(arg1 + 0xc0) == '\0') {
-    *(undefined4 *)(arg1 + 200) = 0x7fffffff;
-    *(undefined4 *)(arg1 + 0xc4) = 0x7fffffff;
-    *(undefined1 *)(arg1 + 0xc0) = 1;
-    *(undefined4 *)(arg1 + 0xd0) = 0x80000000;
-    *(undefined4 *)(arg1 + 0xcc) = 0x80000000;
+  if (!accumulatingTextureUpdates) {
+    updateMinZ = 0x7fffffff;
+    updateMinX = 0x7fffffff;
+    accumulatingTextureUpdates = true;
+    updateMaxZ = 0x80000000;
+    updateMaxX = 0x80000000;
   }
-  return;
 }
 
 #pragma code_seg(".text$00743B40")

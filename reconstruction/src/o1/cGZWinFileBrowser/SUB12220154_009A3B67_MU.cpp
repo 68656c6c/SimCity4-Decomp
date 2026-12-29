@@ -6,6 +6,7 @@
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
 #include "gzcom.h"
+#include "cRZRect.h"
 
 // copy of cIGZString.h
 class cIGZString : public cIGZUnknown
@@ -96,14 +97,6 @@ protected:
 	uint32_t refCount;
 };
 
-struct cRZRect
-{
-	cRZRect() {}
-	void Clear() { left = 0; top = 0; right = 0; bottom = 0; }
-	int32_t Width() const { return right - left; }
-	int32_t left, top, right, bottom;
-};
-
 // The string-table service (0x22C2EB1F); only the slot used here is named.
 class cIGZStringTableService_009A3B67 : public cIGZUnknown
 {
@@ -154,7 +147,7 @@ void __cdecl FitStringIntoWidth_009A3B67(cRZString &str, int32_t maxWidth, cIGZF
 			if (ellipsis.size())
 				font->TextArea(ellipsis.data(), ellipsis.size(), &area);
 			else
-				area.Clear();
+				area.Set(0, 0, 0, 0);
 			if (area.Width() >= maxWidth)
 				str.erase();
 			else

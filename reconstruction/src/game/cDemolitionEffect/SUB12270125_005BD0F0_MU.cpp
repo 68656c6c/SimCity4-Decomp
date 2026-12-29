@@ -5,14 +5,8 @@
 #define S4 S1 S1 S1 S1
 #define S16 S4 S4 S4 S4
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	void Inflate(int amount) { left -= amount; top -= amount; right += amount; bottom += amount; }
-	bool Intersect(const cRZRect &a, const cRZRect &b);   // 0x0048ED90
-};
+#include "cRZRect.h"
+
 // codegen-only: body from the integrated source (GM168_0048ED90_M.cpp), visible and inline as in 005863D0 (not byte-verified here).
 // Without it cl reads the fields of "area" back in another order.
 inline bool cRZRect::Intersect(const cRZRect &a, const cRZRect &b)
@@ -122,7 +116,10 @@ void cDemolitionEffect_005BD0F0::Demolish()
 	cISC4Demolition_005BD0F0 *demolition = gDemolition_00B43D00_005BD0F0;
 	int radius = description->radius;
 	cRZRect area(cellX, cellZ, cellX, cellZ);
-	area.Inflate(radius);
+	area.left -= radius;
+	area.top -= radius;
+	area.right += radius;
+	area.bottom += radius;
 	cISC4City_005BD0F0 *city = gCity_00B43CEC_005BD0F0;
 	int lastZ = city->CellCountZ() - 1;
 	cRZRect bounds;

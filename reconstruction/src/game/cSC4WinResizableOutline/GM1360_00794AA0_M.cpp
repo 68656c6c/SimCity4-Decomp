@@ -181,7 +181,6 @@ void __fastcall FUN_00794700(int arg1, int _edx, int *arg2);
 undefined4 __fastcall GZOnMouseDownL_00794760(int *arg1, int _edx, int arg2, int arg3);
 /* WARNING: Type propagation algorithm not settling */ undefined4 __fastcall FUN_007947d0(int *arg1, int _edx, int arg2, int arg3);
 /* WARNING: Removing unreachable block (ram,0x00794a75) */ undefined4 __fastcall FUN_00794a20(int arg1);
-char __fastcall Init_00794AA0(int *arg1);
 int FUN_00794da0(...);
 int FUN_00794ed0(...);
 int UpdateStatusText_00795020(...);
@@ -324,8 +323,23 @@ struct S79 { void* vt; char* b; char* e; char* c; int x; S79* FUN_00408480(const
 int __fastcall FUN_0099bc31(int *self);
 int __fastcall FUN_0099c2c3(int *self);
 int __fastcall FUN_0099bf14(int *self);
+class cSC4WinResizableOutline_00794AA0
+{
+public:
+  char Init();
+
+  char unknown_0x00[0xd9];
+  char unknown_0xd9;
+  char unknown_0xda[0x6];
+  int unknown_0xe0;
+  int unknown_0xe4;
+  int unknown_0xe8;
+  char unknown_0xec[0xc];
+  int unknown_0xf8;
+};
+
 #pragma code_seg(".text$00794AA0")
-char __fastcall Init_00794AA0(int *arg1)
+char cSC4WinResizableOutline_00794AA0::Init()
 {
 
 
@@ -338,43 +352,42 @@ char __fastcall Init_00794AA0(int *arg1)
   undefined4 u7;
   undefined4 u8;
   int iStack_14;
-  
-  if ((char)FUN_0099bc31(arg1)) return 1;
+  if ((char)FUN_0099bc31(reinterpret_cast<int *>(this))) return 1;
   {
-    c1 = VC1(arg1,67,0x10000);
+    c1 = VC1(this,67,0x10000);
     if (c1 != '\0') {
-      VC2(arg1,68,0x20000,1);
-      VC2(arg1,68,0x40000,1);
+      VC2(this,68,0x20000,1);
+      VC2(this,68,0x40000,1);
     }
-    FUN_0099c2c3(arg1);
-    if (arg1[0x38] == -0xff) {
-      i2 = VC3(arg1,108,0,0,0);
-      arg1[0x38] = i2;
+    FUN_0099c2c3(reinterpret_cast<int *>(this));
+    if (unknown_0xe0 == -0xff) {
+      i2 = VC3(this,108,0,0,0);
+      unknown_0xe0 = i2;
     }
-    if (arg1[0x39] == -0xff) {
-      i2 = VC3(arg1,108,0xff,0xff,0xff);
-      arg1[0x39] = i2;
+    if (unknown_0xe4 == -0xff) {
+      i2 = VC3(this,108,0xff,0xff,0xff);
+      unknown_0xe4 = i2;
     }
-    if (arg1[0x3a] == -0xff) {
-      i2 = VC3(arg1,108,200,0,0);
-      arg1[0x3a] = i2;
+    if (unknown_0xe8 == -0xff) {
+      i2 = VC3(this,108,200,0,0);
+      unknown_0xe8 = i2;
     }
-    if (arg1[0x3e] == 0) {
+    if (unknown_0xf8 == 0) {
       S79 fn;
       pi3 = (int *)FUN_00913d22();
 
       i2 = VC5(pi3,11,fn.FUN_00408480("Arial MT"),0,0xe,0,1);
-      arg1[0x3e] = i2;
+      unknown_0xf8 = i2;
       fn.vt = &PTR_FUN_00a80810;
       if (fn.b != 0) {
         FUN_0090cf63(fn.b);
       }
     }
-    if (*(char *)((int)arg1 + 0xd9) != '\0') {
-      VC1(arg1,85,VC2(FUN_0099bf14(arg1),9,0x11,0));
+    if (unknown_0xd9 != '\0') {
+      VC1(this,85,VC2(FUN_0099bf14(reinterpret_cast<int *>(this)),9,0x11,0));
       return 1;
     }
-    VC2(arg1,85,0,0);
+    VC2(this,85,0,0);
   }
   return 1;
 }

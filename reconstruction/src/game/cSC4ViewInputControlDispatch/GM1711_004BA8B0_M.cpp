@@ -5,7 +5,6 @@ typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...); typedef double float10;
 int FUN_004ba7d0(...);
 undefined4 __fastcall FUN_004ba880(undefined4 arg1, int _edx, byte arg2);
-void __fastcall UpdateCursorText_004BA8B0(int arg1);
 int FUN_004ba940(...);
 int FUN_004baab0(...);
 undefined4 __fastcall FUN_004bad30(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
@@ -117,16 +116,29 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 
 struct VY { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19(); virtual void f20(); };
 struct VX : VY { virtual int s21(int, ...); };
+class cSC4ViewInputControlDispatch_004BA8B0
+{
+public:
+  void UpdateCursorText();
+
+  char unknown_0x00[0x1c];
+  int *unknown_0x1c;
+  char unknown_0x20[0xc];
+  uint unknown_0x2c;
+  char unknown_0x30[0x30];
+  int unknown_0x60;
+};
+
 #pragma code_seg(".text$004BA8B0")
-void __fastcall UpdateCursorText_004BA8B0(int arg1)
+void cSC4ViewInputControlDispatch_004BA8B0::UpdateCursorText()
 {
   A20 a;
   int *pi2 = (int *)VC0(*(int**)&DAT_00b43cec,39);
   a.Ctor_00603580(0x6a231eaa,0x4a54ed13,1);
-  int i1 = *(int *)(arg1 + 0x60);
-  (**(code **)(i1 + 0x6c))(arg1 + 0x60, a.Fn_009D7E63(), VC1(pi2,21,*(undefined4 *)(arg1 + 0x2c)));
-  if (*(int **)(arg1 + 0x1c) != (int *)0x0) {
-    VC5(*(int **)(arg1 + 0x1c),40,0x49d02c4d,0,0,arg1 + 0x60,0);
+  int i1 = unknown_0x60;
+  (**(code **)(i1 + 0x6c))(&unknown_0x60, a.Fn_009D7E63(), VC1(pi2,21,unknown_0x2c));
+  if (unknown_0x1c != (int *)0x0) {
+    VC5(unknown_0x1c,40,0x49d02c4d,0,0,&unknown_0x60,0);
   }
   a.vt = (void*)0xa80810;
   if (a.p) FUN_0090cf63(a.p);

@@ -37,6 +37,7 @@ public:
 	virtual void Sprintf(const char *format, ...) = 0;
 };
 #include <new>
+#include "cRZRect.h"
 class cRZString : public cIGZString, public std::string
 {
 public:
@@ -146,11 +147,6 @@ public:
 struct cISC4City_00779060 { V1 virtual uint32_t AddRef(); virtual uint32_t Release(); V1 virtual void vfn_0x10(); };
 typedef std::list<cRZAutoRefCount<cISC4City_00779060>, ListAlloc_00779060<cRZAutoRefCount<cISC4City_00779060> > > CityList_00779060;   // clear(): 0x411DF0
 
-struct cRZRect {
-	long left, top, right, bottom;
-	cRZRect() : left(0), top(0), right(0), bottom(0) {}
-};
-
 // localized text looked up by resource key
 class cSLBuffer_00779060 {
 public:
@@ -235,12 +231,12 @@ void cSC4ImportCityDialog_00779060::GZOnAttach()
 	if (images[0] == -1)
 	{
 		cSLBuffer_00779060 imageName_00779060(0, 0x46a006b0, 0x1441624a, true, 0);
-		images[0] = tree->AddImage(imageName_00779060.ToChar(), cRZRect());
+		images[0] = tree->AddImage(imageName_00779060.ToChar(), cRZRect(0, 0, 0, 0));
 	}
 	if (images[1] == -1)
 	{
 		cSLBuffer_00779060 imageName_00779060(0, 0x46a006b0, 0x1441624b, true, 0);
-		images[1] = tree->AddImage(imageName_00779060.ToChar(), cRZRect());
+		images[1] = tree->AddImage(imageName_00779060.ToChar(), cRZRect(0, 0, 0, 0));
 	}
 	if (images[2] == -1)
 		images[2] = images[0];
@@ -249,7 +245,7 @@ void cSC4ImportCityDialog_00779060::GZOnAttach()
 	if (images[4] == -1)
 	{
 		cSLBuffer_00779060 imageName_00779060(0, 0x46a006b0, 0x1441624c, true, 0);
-		images[4] = tree->AddImage(imageName_00779060.ToChar(), cRZRect());
+		images[4] = tree->AddImage(imageName_00779060.ToChar(), cRZRect(0, 0, 0, 0));
 	}
 	if (images[5] == -1)
 		images[5] = images[4];

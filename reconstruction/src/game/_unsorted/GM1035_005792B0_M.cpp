@@ -1,11 +1,6 @@
 typedef unsigned int uint32_t;
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	bool Intersect(const cRZRect &a, const cRZRect &b);             // 0x48ED90
-};
+#include "cRZRect.h"
+
 class cISC4Occupant
 {
 public:

@@ -1,15 +1,7 @@
 // starts the disaster at a random spot: the first occupant of the wanted type found on a spiral around a random cell
 typedef unsigned int uint32_t;
-struct cRZPoint
-{
-	int x, y;
-	cRZPoint(int newX, int newY) : x(newX), y(newY) {}
-};
-struct cRZRect
-{
-	cRZRect(int newLeft, int newTop, int newRight, int newBottom) : left(newLeft), top(newTop), right(newRight), bottom(newBottom) {}
-	int left, top, right, bottom;
-};
+#include "cRZRect.h"
+
 class SpiralIterator_0057D040
 {
 public:

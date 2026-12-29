@@ -1,18 +1,11 @@
 #include <hash_set>
+#include "cRZRect.h"
 typedef unsigned int uint32_t;
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_0060FC30(n) virtual void vfn_0x##n();
 #define SLOT4_0060FC30(n) SLOT_0060FC30(n##0) SLOT_0060FC30(n##4) SLOT_0060FC30(n##8) SLOT_0060FC30(n##c)
 
 struct cS3DVector3_0060FC30 { float x, y, z; };
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	bool Contains(int x, int y) const { return x >= left && y >= top && x <= right && y <= bottom; }
-	void Grow() { --left; --top; ++right; ++bottom; }
-};
 class cIGZUnknown
 {
 public:
@@ -87,7 +80,7 @@ public:
 		state = 0;
 		x = startX;
 		z = startZ;
-		if (!area.Contains(x, z))
+		if (!area.ContainsInclusive(x, z))
 			state = 2;
 	}
 	bool GetNext(int &cellX, int &cellZ)
@@ -184,7 +177,10 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard_0060FC30 *me
 			const cRZRect *changed = static_cast<const cRZRect *>(message->GetVoid2());
 			cScanningIterator_0060FC30 iterator;
 			cRZRect area = *changed;
-			area.Grow();
+			--area.left;
+			--area.top;
+			++area.right;
+			++area.bottom;
 			iterator.SetArea(area.left, area.top, area.right, area.bottom);
 			iterator.Start(area.left, area.top);
 			cISC4City_0060FC30 *city = gCity_0060FC30;
@@ -217,7 +213,10 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard_0060FC30 *me
 			{
 				cRZRect area;
 				lot->GetBoundingRect(area);
-				area.Grow();
+				--area.left;
+				--area.top;
+				++area.right;
+				++area.bottom;
 				cBoundaryIterator_0060FC30 iterator;
 				iterator.SetArea(area.left, area.top, area.right, area.bottom);
 				cISC4City_0060FC30 *city = gCity_0060FC30;

@@ -25,7 +25,7 @@ toolchain, and the progress data that the numbers below come from.
 | Stage | What it means | Progress | State |
 | --- | --- | --- | --- |
 | **Matching** | the source compiles to the original bytes | 92.02% of game code, 90.93% of the executable (bytes) | being finished |
-| **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 78.08% of functions (82.37% of bytes), and in 20.92% when their types count too | rules, tools and a first survey exist; systematic repair has not started |
+| **Structural** | it is built like a C++ program: shared types, real classes, no tricks for the compiler | scripts find no issue in the own code of 78.90% of functions (82.47% of bytes), and in 20.87% when their types count too | rules and tools exist; systematic repair is under way |
 | **Semantic** | names and comments say what things mean | 51% of names are chosen rather than generated or weak; whether they are right is not measured | names are counted; giving the rest good names has not started systematically |
 
 ### By region and status
@@ -56,13 +56,13 @@ Cumulative game-code bytes integrated, by the day each source file last changed 
 
 An issue is a place that breaks one of the [structural rules](docs/structural-rules.md).
 
-- **Counted by scripts: 86,055** in 26,116 functions (third-party code left out), 3,295 per 1,000 functions; on 2026-12-03 it was 2,920. The total grows because newly matched functions bring their issues with them.
+- **Counted by scripts: 85,148** in 26,116 functions (third-party code left out), 3,260 per 1,000 functions; on 2026-12-03 it was 2,920. The total grows because newly matched functions bring their issues with them.
 - **Seen only by a reader: about 39,000** (95% range 35,000 to 45,000). This is an estimate from a random 10% of the functions, read by a language model on 2026-12-28 and corrected by an audit. It overlaps a little with the scripts' count.
 - **Nothing found is not proof:** such a function may still have problems. New rules raise the count without the code getting worse; the script counts of all dates are then computed again.
 
 ![Structural issues added and resolved](docs/img/structure_changes.svg)
 
-Since 2026-12-03: 25,605 issues came with new functions, 8,827 appeared in existing ones and 9,608 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
+Since 2026-12-03: 25,604 issues came with new functions, 9,149 appeared in existing ones and 10,836 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 ### Names
 
@@ -73,14 +73,14 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
 | Functions | 5,161 | 1,819 | 17,181 | 71% |
-| Types | 28,012 | 2,060 | 15,198 | 34% |
-| Members | 20,603 | 17,375 | 33,878 | 47% |
-| Virtual methods | 16,184 | 2,013 | 20,203 | 53% |
-| Parameters | 5,141 | 19,423 | 25,411 | 51% |
-| Locals | 4,742 | 30,951 | 48,454 | 58% |
+| Types | 28,006 | 2,058 | 15,219 | 34% |
+| Members | 20,942 | 17,366 | 33,917 | 47% |
+| Virtual methods | 16,174 | 2,014 | 20,254 | 53% |
+| Parameters | 4,589 | 19,413 | 25,543 | 52% |
+| Locals | 4,700 | 30,949 | 48,485 | 58% |
 | Globals | 3,843 | 13 | 1,231 | 24% |
-| Other | 481 | 188 | 4,925 | 88% |
-| **All** | 84,167 | 73,842 | 166,481 | 51% |
+| Other | 477 | 188 | 4,923 | 88% |
+| **All** | 83,892 | 73,820 | 166,753 | 51% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 

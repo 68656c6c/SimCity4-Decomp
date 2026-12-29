@@ -390,7 +390,6 @@ void __fastcall FUN_00433d70(undefined4 *arg1);
 undefined4 __fastcall FUN_00433eb0(int arg1);
 undefined4 __fastcall FUN_00434080(int arg1);
 void __fastcall FUN_00434230(int arg1);
-char __fastcall ExitUDriveIt_00434360(int *arg1);
 uint FUN_00407fa0(...);
 uint FUN_00408480(...);
 uint FUN_004085d0(...);
@@ -513,8 +512,35 @@ struct TC_00425f80_1 { int FUN_00425f80(int); };
 struct TC_00432ee0_0 { int FUN_00432ee0(); };
 struct QI434 { virtual char QI(int, int*); };
 inline int Take434(int *c) { int t = c[0x10]; c[0x11] = t; c[0x10] = -1; return t; }
+class cSC4MySimDispatch_00434360
+{
+public:
+  char ExitUDriveIt();
+
+  char unknown_0x000[0x8];
+  undefined4 unknown_0x008;
+  char unknown_0x00c[0x28];
+  int unknown_0x034;
+  char unknown_0x038[0x8];
+  int unknown_0x040;
+  int unknown_0x044;
+  uint flags;
+  char unknown_0x04c[0x4];
+  int unknown_0x050;
+  char unknown_0x054[0x8];
+  undefined4 unknown_0x05c;
+  char unknown_0x060[0x24];
+  undefined4 unknown_0x084;
+  char unknown_0x088[0x24];
+  undefined4 unknown_0x0ac;
+  char unknown_0x0b0[0x68];
+  int *unknown_0x118;
+  char unknown_0x11c[0x44];
+  undefined4 unknown_0x160;
+};
+
 #pragma code_seg(".text$00434360")
-char __fastcall ExitUDriveIt_00434360(int *arg1)
+char cSC4MySimDispatch_00434360::ExitUDriveIt()
 {
     {
         int i1;
@@ -524,39 +550,37 @@ char __fastcall ExitUDriveIt_00434360(int *arg1)
             int *loc_4;
             {
                 uint u5;
-                int * c_350 = arg1;
-                int * c_184 = c_350;
-                if ((*(byte *)((int)c_184 + 0x4a) & 1) != 0)
+                if ((reinterpret_cast<uchar *>(&flags)[2] & 1) != 0)
                 {
                     loc_4 = (int *)0x0;
-                    if (((int *)c_184[0x46] != (int *)0x0) && (((QI434*)c_184[0x46])->QI(0xa9b40f05,(int*)&loc_4)))
+                    if ((unknown_0x118 != (int *)0x0) && (((QI434*)unknown_0x118)->QI(0xa9b40f05,(int*)&loc_4)))
                     {
-                        VC1(loc_4,40,c_184 + 2);
+                        VC1(loc_4,40,&unknown_0x008);
                         VC1(loc_4,13,0);
                     }
-                    ((TC_00433870_0*)(c_184 + 0x58))->FUN_00433870();
-                    ((TC_00425f80_1*)(c_184 + 0x17))->FUN_00425f80((int)(c_184 + 0x21));
-                    ((TC_00425f80_1*)(c_184 + 0x2b))->FUN_00425f80((int)(c_184 + 0x21));
+                    ((TC_00433870_0*)(&unknown_0x160))->FUN_00433870();
+                    ((TC_00425f80_1*)(&unknown_0x05c))->FUN_00425f80((int)(&unknown_0x084));
+                    ((TC_00425f80_1*)(&unknown_0x0ac))->FUN_00425f80((int)(&unknown_0x084));
                     uint u6;
                     u6 = 0xff;
-                    if (c_184[0x14] != u6)
+                    if (unknown_0x050 != u6)
                     {
-                        c_184[0xd] = c_184[0xd] + 1;
+                        unknown_0x034 = unknown_0x034 + 1;
                     }
                     {
-                        c_184[0x14] = u6;
+                        unknown_0x050 = u6;
                     }
-                    c_184[0x11] = c_184[0x10]; c_184[0x10] = -1;
-                    if (c_184[0x11] != -1)
+                    unknown_0x044 = unknown_0x040; unknown_0x040 = -1;
+                    if (unknown_0x044 != -1)
                     {
-                        ((TC_00431a30_4*)c_184)->FUN_00431a30(0x4bb2cfc0,c_184[0x11],-1,0);
-                        c_184[0xd] = c_184[0xd] + 1;
+                        reinterpret_cast<TC_00431a30_4*>(this)->FUN_00431a30(0x4bb2cfc0,unknown_0x044,-1,0);
+                        unknown_0x034 = unknown_0x034 + 1;
                     }
-                    ((TC_00432ee0_0*)c_184)->FUN_00432ee0();
-                    pi2 = (int *)c_184[0x46];
+                    reinterpret_cast<TC_00432ee0_0*>(this)->FUN_00432ee0();
+                    pi2 = unknown_0x118;
                     if (pi2 != (int *)0x0)
                     {
-                        c_184[0x46] = 0;
+                        unknown_0x118 = 0;
                         VC0(pi2,2);
                     }
                     if (loc_4 != (int *)0x0)
@@ -565,16 +589,16 @@ char __fastcall ExitUDriveIt_00434360(int *arg1)
                         VC0(c_377,2);
                     }
                 }
-                u3 = c_184[0x12];
+                u3 = flags;
                 uint c_395 = u5;
                 u5 = u3 & 0xfffcffff;
-                c_184[0x12] = u5;
+                flags = u5;
                 {
                     uint c_166 = u3;
                     if (c_166 != u5)
                     {
-                        ((TC_00431a30_4*)c_184)->FUN_00431a30(0x4bb2d020,c_166,u5,0);
-                        c_184[0xd] = c_184[0xd] + 1;
+                        reinterpret_cast<TC_00431a30_4*>(this)->FUN_00431a30(0x4bb2d020,c_166,u5,0);
+                        unknown_0x034 = unknown_0x034 + 1;
                     }
                 }
             }

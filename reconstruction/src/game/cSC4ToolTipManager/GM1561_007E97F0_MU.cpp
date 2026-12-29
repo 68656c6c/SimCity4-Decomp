@@ -284,7 +284,6 @@ void  FUN_007e9360_007E97F0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3
 undefined4 __fastcall FUN_007e9460_007E97F0(int *arg1, int _edx, int arg2, int arg3, int arg4);
 undefined4 __fastcall GZOnMouseExit_007E96E0_007E97F0(int arg1);
 void __fastcall FUN_007e9780_007E97F0(int *arg1);
-int __fastcall Release_007E97F0(undefined4 *arg1);
 void __fastcall FUN_007e98c0_007E97F0(int *arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_007e9900_007E97F0(int *arg1);
 void __fastcall FUN_007e9db0_007E97F0(int *arg1, int _edx, int arg2);
@@ -406,32 +405,46 @@ struct V5_007E97F0 { virtual int s0_007E97F0(int,int,int,int,int); virtual int s
 #define VC4(o,n,a0,a1,a2,a3) ((V4_007E97F0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_007E97F0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cSC4ToolTipManager_007E97F0
+{
+public:
+  int Release();
+
+  void *vtable;
+  int refCount;
+  char unknown_0x08[0x4];
+  int *unknown_0x0c;
+  int *unknown_0x10;
+  int *unknown_0x14;
+  undefined4 unknown_0x18;
+};
+
 #pragma code_seg(".text$007E97F0")
-int __fastcall Release_007E97F0(undefined4 *arg1)
+int cSC4ToolTipManager_007E97F0::Release()
 {
     int i1;
-    if (1 < (int)arg1[1])
+    if (1 < refCount)
     {
-        i1 = arg1[1] + -1;
-        arg1[1] = i1;
+        i1 = refCount + -1;
+        refCount = i1;
         return i1;
     }
-    *arg1 = (undefined4)(&PTR_FUN_00abcb60_007E97F0);
-    FUN_007e7ea0_007E97F0(arg1);
-    FUN_00932afe_007E97F0(arg1 + 6);
-    if ((int *)arg1[5] != (int *)0x0)
+    vtable = &PTR_FUN_00abcb60_007E97F0;
+    FUN_007e7ea0_007E97F0(this);
+    FUN_00932afe_007E97F0(&unknown_0x18);
+    if (unknown_0x14 != (int *)0x0)
     {
-        VC0_007E97F0((int *)arg1[5],2);
+        VC0_007E97F0(unknown_0x14,2);
     }
-    if ((int *)arg1[4] != (int *)0x0)
+    if (unknown_0x10 != (int *)0x0)
     {
-        VC0_007E97F0((int *)arg1[4],2);
+        VC0_007E97F0(unknown_0x10,2);
     }
-    if ((int *)arg1[3] != (int *)0x0)
+    if (unknown_0x0c != (int *)0x0)
     {
-        VC0_007E97F0((int *)arg1[3],2);
+        VC0_007E97F0(unknown_0x0c,2);
     }
-    FUN_005e5620_007E97F0(arg1);
+    FUN_005e5620_007E97F0(this);
     return 0;
 }
 #pragma code_seg()

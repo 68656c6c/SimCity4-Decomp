@@ -136,37 +136,26 @@ virtual void d133_0079BC70(){}
 virtual void d134_0079BC70(){}
 virtual int vfn_0x21c(int,int,int);
 };
-#pragma code_seg(".text$0079BC70")
-unsigned char __fastcall DoMessage_0079BC70(char *self, int _edx, int unused, int *p)
+// Offsets are counted from the interface part at +268 of the object, where "this" points.
+class cSC4CheatCodeEntryDialog_0079BC70
 {
-    char * c_221 = self;
+public:
+  unsigned char DoMessage(int unused, int *message);
+};
+
+#pragma code_seg(".text$0079BC70")
+unsigned char cSC4CheatCodeEntryDialog_0079BC70::DoMessage(int unused, int *message)
+{
+    if (message[0] == 5)
     {
-        char * c_152 = c_221;
-        {
-            char * c_153 = self;
-            {
-                int * c_82 = p;
-                if (5 == c_82[0])
-                {
-                    O * c_206;
-                    c_206 = ((O *)(c_153 - 0x10c));
-                    {
-                        O * c_102;
-                        c_102 = c_206;
-                        O * c_150 = c_102;
-                        return c_150->vfn_0x208(c_82[1], c_82[2]);
-                    }
-                }
-                if (8 == c_82[0])
-                {
-                    O * c_283 = ((O *)(c_153 - 0x10c));
-                    O * c_184 = c_283;
-                    return c_184->vfn_0x21c((short)c_82[1], (short)c_82[2], *(unsigned short *)((char *)c_82 + 0xe));
-                }
-            }
-        }
-        return 0;
-        self = (char *)(c_152);
+        O *dialog = reinterpret_cast<O *>(reinterpret_cast<char *>(this) - 0x10c);
+        return dialog->vfn_0x208(message[1], message[2]);
     }
+    if (message[0] == 8)
+    {
+        O *dialog = reinterpret_cast<O *>(reinterpret_cast<char *>(this) - 0x10c);
+        return dialog->vfn_0x21c((short)message[1], (short)message[2], *(unsigned short *)((char *)message + 0xe));
+    }
+    return 0;
 }
 #pragma code_seg()

@@ -39,7 +39,6 @@ void __fastcall FUN_004b9250(int arg1, int _edx, int *arg2);
 undefined4 __fastcall OnMouseDownL_004B9AE0(int *arg1, int _edx, undefined4 arg2, undefined4 arg3);
 undefined4  FUN_004b9d60(int arg1, undefined4 arg2);
 int FUN_004b9de0(...);
-int __fastcall Release_004B9E20(int *arg1);
 int FUN_004b9ff0(...);
 int FUN_004ba0d0(...);
 void  FUN_004ba120(undefined4 arg1);
@@ -148,17 +147,51 @@ int * __fastcall FUN_004b75f0(int *arg1)
   return arg1;
 }
 
-#pragma code_seg(".text$004B9E20")
-int __fastcall Release_004B9E20(int *arg1)
+class cSC4ViewInputControl_004B9E20
 {
-  int i1;
-  
-  if (1 < (uint)arg1[2]) {
-    i1 = arg1[2] - 1;
-    arg1[2] = i1;
-    return i1;
+public:
+  virtual int vfn_0x00();
+  virtual int vfn_0x04();
+  virtual int Release();
+  virtual int vfn_0x0c();
+  virtual int vfn_0x10();
+  virtual int vfn_0x14();
+  virtual int vfn_0x18();
+  virtual int vfn_0x1c();
+  virtual int vfn_0x20();
+  virtual int vfn_0x24();
+  virtual int vfn_0x28();
+  virtual int vfn_0x2c();
+  virtual int vfn_0x30();
+  virtual int vfn_0x34();
+  virtual int vfn_0x38();
+  virtual int vfn_0x3c();
+  virtual int vfn_0x40();
+  virtual int vfn_0x44();
+  virtual int vfn_0x48();
+  virtual int vfn_0x4c();
+  virtual int vfn_0x50();
+  virtual int vfn_0x54();
+  virtual int vfn_0x58();
+  virtual int vfn_0x5c();
+  virtual int vfn_0x60();
+  virtual int vfn_0x64();
+  virtual int vfn_0x68();
+  virtual int vfn_0x6c();
+  virtual int vfn_0x70();
+  virtual int vfn_0x74();
+
+  char unknown_0x04[0x4];
+  uint refCount;
+};
+
+#pragma code_seg(".text$004B9E20")
+int cSC4ViewInputControl_004B9E20::Release()
+{
+  if (refCount > 1) {
+    return --refCount;
   }
-  (**(code **)(*arg1 + 0x74))();
+  vfn_0x74();
   return 0;
 }
 #pragma code_seg()

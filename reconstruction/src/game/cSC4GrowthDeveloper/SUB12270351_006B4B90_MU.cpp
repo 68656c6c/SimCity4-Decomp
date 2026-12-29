@@ -4,13 +4,8 @@ typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 #define SLOTS4_006B4B90(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	bool Contains(int x, int y) const { return x >= left && y >= top && x <= right && y <= bottom; }
-};
+#include "cRZRect.h"
+
 // walks the cells of an area row by row; as in the matched 0x0072E6A0
 class cScanningIterator_006B4B90
 {
@@ -32,7 +27,7 @@ public:
 		x = startX;
 		z = startZ;
 		state = 0;
-		if (!area.Contains(x, z))
+		if (!area.ContainsInclusive(x, z))
 			state = 2;
 	}
 	bool GetNext(int &cellX, int &cellZ)

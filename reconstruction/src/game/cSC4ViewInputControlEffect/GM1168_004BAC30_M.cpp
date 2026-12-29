@@ -369,7 +369,6 @@ undefined4 * __fastcall FUN_004ba7d0(undefined4 *arg1, int _edx, undefined4 arg2
 undefined4 __fastcall FUN_004ba940(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_004baab0(int arg1);
 undefined4 __fastcall FUN_004babe0(int arg1);
-bool __fastcall Shutdown_004BAC30(int arg1);
 void __fastcall SetTerrainControlledEffectState_004BAF20(int arg1, int _edx, char arg2);
 undefined4 * __fastcall FUN_004baf60(undefined4 *arg1);
 void __fastcall FUN_004bb0b0(undefined4 *arg1);
@@ -440,78 +439,97 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 struct VIC_4bac30 { void ReleaseCapture_005fb150(); bool Shutdown_005fafd0(); };
+class cSC4ViewInputControlEffect_004BAC30
+{
+public:
+  bool Shutdown();
+
+  char unknown_0x00[0x4];
+  bool initialized;
+  char unknown_0x05[0x23];
+  bool unknown_0x28;
+  char unknown_0x29[0x47];
+  int *unknown_0x70;
+  char unknown_0x74[0x1c];
+  int *unknown_0x90;
+  int *unknown_0x94;
+  int *unknown_0x98;
+  int *unknown_0x9c;
+  int *unknown_0xa0;
+};
+
 #pragma code_seg(".text$004BAC30")
-bool __fastcall Shutdown_004BAC30(int arg1)
+bool cSC4ViewInputControlEffect_004BAC30::Shutdown()
 {
     int *pi1;
     undefined3 u2;
     undefined3 extraout_var;
-    if (*(char *)(arg1 + 4) != '\0')
+    if (initialized)
     {
-        if (*(char *)(arg1 + 0x28) != '\0')
+        if (unknown_0x28)
         {
-            *(undefined1 *)(arg1 + 0x28) = 0;
-            ((VIC_4bac30*)arg1)->ReleaseCapture_005fb150();
+            unknown_0x28 = false;
+            reinterpret_cast<VIC_4bac30*>(this)->ReleaseCapture_005fb150();
         }
-        pi1 = *(int **)(arg1 + 0x70);
+        pi1 = unknown_0x70;
         int * c_8 = pi1;
         if (c_8 != (int *)0x0)
         {
-            *(undefined4 *)(arg1 + 0x70) = 0;
+            unknown_0x70 = 0;
             VC0(pi1,2);
         }
-        if (*(int **)(arg1 + 0x90) != (int *)0x0)
+        if (unknown_0x90 != (int *)0x0)
         {
-            VC1(*(int **)(arg1 + 0x90),4,0);
-            pi1 = *(int **)(arg1 + 0x90);
+            VC1(unknown_0x90,4,0);
+            pi1 = unknown_0x90;
             if (pi1 != (int *)0x0)
             {
-                *(undefined4 *)(arg1 + 0x90) = 0;
+                unknown_0x90 = 0;
                 VC0(pi1,2);
             }
         }
-        if (*(int **)(arg1 + 0x9c) != (int *)0x0)
+        if (unknown_0x9c != (int *)0x0)
         {
-            VC1(*(int **)(arg1 + 0x9c),4,0);
-            pi1 = *(int **)(arg1 + 0x9c);
+            VC1(unknown_0x9c,4,0);
+            pi1 = unknown_0x9c;
             if (pi1 != (int *)0x0)
             {
-                *(undefined4 *)(arg1 + 0x9c) = 0;
+                unknown_0x9c = 0;
                 VC0(pi1,2);
             }
         }
-        if (*(int **)(arg1 + 0xa0) != (int *)0x0)
+        if (unknown_0xa0 != (int *)0x0)
         {
-            VC1(*(int **)(arg1 + 0xa0),4,0);
-            pi1 = *(int **)(arg1 + 0xa0);
+            VC1(unknown_0xa0,4,0);
+            pi1 = unknown_0xa0;
             if (pi1 != (int *)0x0)
             {
-                *(undefined4 *)(arg1 + 0xa0) = 0;
+                unknown_0xa0 = 0;
                 VC0(pi1,2);
             }
         }
-        if (*(int **)(arg1 + 0x98) != (int *)0x0)
+        if (unknown_0x98 != (int *)0x0)
         {
-            VC1(*(int **)(arg1 + 0x98),4,0);
-            pi1 = *(int **)(arg1 + 0x98);
+            VC1(unknown_0x98,4,0);
+            pi1 = unknown_0x98;
             if (pi1 != (int *)0x0)
             {
-                *(undefined4 *)(arg1 + 0x98) = 0;
+                unknown_0x98 = 0;
                 VC0(pi1,2);
             }
         }
         u2 = extraout_var;
-        if (*(int **)(arg1 + 0x94) != (int *)0x0)
+        if (unknown_0x94 != (int *)0x0)
         {
-            VC1(*(int **)(arg1 + 0x94),4,0);
-            pi1 = *(int **)(arg1 + 0x94);
+            VC1(unknown_0x94,4,0);
+            pi1 = unknown_0x94;
             if (pi1 != (int *)0x0)
             {
-                *(undefined4 *)(arg1 + 0x94) = 0;
+                unknown_0x94 = 0;
                 VC0(pi1,2);
             }
         }
-        ((VIC_4bac30*)arg1)->Shutdown_005fafd0();
+        reinterpret_cast<VIC_4bac30*>(this)->Shutdown_005fafd0();
     }
     return true;
 }

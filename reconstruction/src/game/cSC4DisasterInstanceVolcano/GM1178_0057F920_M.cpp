@@ -247,7 +247,6 @@ int * __fastcall FUN_0057f600(int *arg1);
 undefined4 * __fastcall FUN_0057f680(undefined4 *arg1, int _edx, byte arg2);
 undefined4 __fastcall FUN_0057f7a0(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_0057f820(int *arg1, int _edx, int arg2);
-bool __fastcall Shutdown_0057F920(int *arg1);
 void __fastcall FUN_0057faf0(undefined4 *arg1);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ void __fastcall FUN_0057fb90(int arg1, int _edx, int arg2);
 undefined4 *  FUN_0057fe00(...);
@@ -371,58 +370,79 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+class cSC4DisasterInstanceVolcano_0057F920
+{
+public:
+  bool Shutdown();
+
+  char unknown_0x00[0x8];
+  void *unknown_0x08;
+  char unknown_0x0c[0x14];
+  bool initialized;
+  char unknown_0x21[0x7];
+  int *unknown_0x28;
+  int *unknown_0x2c;
+  int *unknown_0x30;
+  int *unknown_0x34;
+  char unknown_0x38[0x8];
+  bool unknown_0x40;
+  bool unknown_0x41;
+  char unknown_0x42[0x2];
+  bool unknown_0x44;
+};
+
 #pragma code_seg(".text$0057F920")
-bool __fastcall Shutdown_0057F920(int *arg1)
+bool cSC4DisasterInstanceVolcano_0057F920::Shutdown()
 {
     int *pi1;
-    if ((char)arg1[8] == '\0')
+    if (!initialized)
     {
         return false;
     }
-    *(undefined1 *)(arg1 + 8) = 0;
+    initialized = false;
     pi1 = (int *)FUN_00602600();
     if (pi1 != (int *)0x0)
     {
-        VC2(pi1,6,arg1 + 2,0xc0);
+        VC2(pi1,6,&unknown_0x08,0xc0);
     }
-    if (*(char *)((int)arg1 + 0x41) != '\0')
+    if (unknown_0x41)
     {
-        if ((int *)arg1[0xd] != (int *)0x0)
+        if (unknown_0x34 != (int *)0x0)
         {
-            VC1((int *)arg1[0xd],4,1);
-            VC0((int *)arg1[0xd],2);
+            VC1(unknown_0x34,4,1);
+            VC0(unknown_0x34,2);
         }
-        *(undefined1 *)((int)arg1 + 0x41) = 0;
+        unknown_0x41 = false;
     }
     if ((int)(DAT_00b43ccc) != (int)((int *)0x0))
     {
-        VC2(*(uint**)&DAT_00b43ccc,6,arg1 + 2,0xca493c1d);
+        VC2(*(uint**)&DAT_00b43ccc,6,&unknown_0x08,0xca493c1d);
     }
-    if (((char)arg1[0x10] != '\0') || ((char)arg1[0x11] != '\0'))
+    if ((unknown_0x40) || (unknown_0x44))
     {
-        ((void (__fastcall*)(int*))FUN_0057f740)(arg1);
+        ((void (__fastcall*)(void *))FUN_0057f740)(this);
     }
-    pi1 = (int *)VC0(arg1,4);
+    pi1 = (int *)VC0(this,4);
     if (pi1 != (int *)0x0)
     {
-        VC1(pi1,9,arg1);
+        VC1(pi1,9,this);
     }
-    if ((int *)arg1[0xb] != (int *)0x0)
+    if (unknown_0x2c != (int *)0x0)
     {
-        VC0((int *)arg1[0xb],2);
-        arg1[0xb] = 0;
+        VC0(unknown_0x2c,2);
+        unknown_0x2c = 0;
     }
-    if ((int *)arg1[10] != (int *)0x0)
+    if (unknown_0x28 != (int *)0x0)
     {
-        VC0((int *)arg1[10],2);
-        arg1[10] = 0;
+        VC0(unknown_0x28,2);
+        unknown_0x28 = 0;
     }
-    if ((int *)arg1[0xc] != (int *)0x0)
+    if (unknown_0x30 != (int *)0x0)
     {
-        VC0((int *)arg1[0xc],2);
-        arg1[0xc] = 0;
+        VC0(unknown_0x30,2);
+        unknown_0x30 = 0;
     }
-    VC0(arg1,2);
+    VC0(this,2);
     return true;
 }
 #pragma code_seg()

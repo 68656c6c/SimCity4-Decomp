@@ -78,7 +78,6 @@ uint __fastcall FUN_006808d0(int arg1, int _edx, int *arg2);
 undefined1 __fastcall FUN_00680920(int arg1);
 void __fastcall SetParser_00680930(int arg1, int _edx, int arg2);
 void __fastcall FUN_00680990(int *arg1);
-int __fastcall NumInputFiles_006809C0(int arg1);
 void __fastcall FUN_006809e0(int *arg1);
 void __fastcall FUN_00680a30(int arg1, int _edx, int arg2);
 void  FUN_00680a50(int *arg1, int arg2, int arg3, char *arg4, char *arg5);
@@ -290,9 +289,24 @@ undefined1 __fastcall FUN_00680920(int arg1)
   return *(undefined1 *)(arg1 + 0x34);
 }
 
-#pragma code_seg(".text$006809C0")
-int __fastcall NumInputFiles_006809C0(int arg1)
+struct InputFile
 {
-  return (*(int *)(arg1 + 0x18) - *(int *)(arg1 + 0x14)) / 0x2c;
+  char unknown_0x00[0x2c];
+};
+
+class cFileParser_006809C0
+{
+public:
+  int NumInputFiles();
+
+  char unknown_0x00[0x14];
+  InputFile *inputFiles;
+  InputFile *inputFilesEnd;
+};
+
+#pragma code_seg(".text$006809C0")
+int cFileParser_006809C0::NumInputFiles()
+{
+  return inputFilesEnd - inputFiles;
 }
 #pragma code_seg()

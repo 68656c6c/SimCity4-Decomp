@@ -19,7 +19,6 @@ int FUN_00504e30(...);
 int FUN_00504e70(...);
 int FUN_00504ef0(...);
 int FUN_00504f30(...);
-void __fastcall SetCallNumber_00505040(int arg1, int _edx, undefined2 arg2);
 void __fastcall FUN_00505110(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_00505140(int arg1, int _edx, undefined4 *arg2);
 int FUN_005051c0(...);
@@ -33,9 +32,7 @@ undefined4 __fastcall FUN_00505350(int *arg1, int _edx, int arg2, int arg3);
 undefined1  IsCameraFollowUpdating_00505400();
 int FUN_00505410(...);
 undefined4 __fastcall QueryInterface_00505480(int *arg1, int _edx, uint arg2, int *arg3);
-void __fastcall GetPosition_00505520(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_00505560(int arg1, int _edx, undefined4 *arg2);
-void __fastcall GetBoundingBox_00505580(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 undefined4 __fastcall FUN_005055c0(int *arg1);
 char __fastcall FUN_00505690(int *arg1);
 void  FUN_00505730(int arg1);
@@ -90,11 +87,19 @@ void __fastcall HandleReachedRouteDestination_00505820(int *arg1);
 void __fastcall FUN_00505880(int *arg1, int _edx, undefined4 arg2);
 void __fastcall UpdateEffects_00505940(int arg1);
 
-#pragma code_seg(".text$00505040")
-void __fastcall SetCallNumber_00505040(int arg1, int _edx, undefined2 arg2)
+class cSC4EmergencyVehicle_00505040
 {
-  *(undefined2 *)(arg1 + 0x2ca) = arg2;
-  return;
+public:
+  void SetCallNumber(ushort newCallNumber);
+
+  char unknown_0x000[0x2ca];
+  ushort callNumber;
+};
+
+#pragma code_seg(".text$00505040")
+void cSC4EmergencyVehicle_00505040::SetCallNumber(ushort newCallNumber)
+{
+  callNumber = newCallNumber;
 }
 
 #pragma code_seg(".text$00505110")
@@ -121,13 +126,21 @@ undefined1  IsCameraFollowUpdating_00505400()
   return DAT_00b21b94;
 }
 
-#pragma code_seg(".text$00505520")
-void __fastcall GetPosition_00505520(int arg1, int _edx, undefined4 *arg2)
+class cSC4Automaton_00505520
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x40);
-  arg2[1] = *(undefined4 *)(arg1 + 0x44);
-  arg2[2] = *(undefined4 *)(arg1 + 0x48);
-  return;
+public:
+  void GetPosition(float *target);
+
+  char unknown_0x00[0x40];
+  float position[3];
+};
+
+#pragma code_seg(".text$00505520")
+void cSC4Automaton_00505520::GetPosition(float *target)
+{
+  target[0] = position[0];
+  target[1] = position[1];
+  target[2] = position[2];
 }
 
 #pragma code_seg(".text$00505560")
@@ -139,15 +152,25 @@ void __fastcall FUN_00505560(int arg1, int _edx, undefined4 *arg2)
   return;
 }
 
-#pragma code_seg(".text$00505580")
-void __fastcall GetBoundingBox_00505580(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+// Offsets are counted from the interface part at +4 of the object, where "this" points.
+class cSC4Automaton_00505580
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x16c);
-  arg2[1] = *(undefined4 *)(arg1 + 0x170);
-  arg2[2] = *(undefined4 *)(arg1 + 0x174);
-  *arg3 = *(undefined4 *)(arg1 + 0x178);
-  arg3[1] = *(undefined4 *)(arg1 + 0x17c);
-  arg3[2] = *(undefined4 *)(arg1 + 0x180);
-  return;
+public:
+  void GetBoundingBox(float *minCorner, float *maxCorner);
+
+  char unknown_0x000[0x16c];
+  float boundsMin[3];
+  float boundsMax[3];
+};
+
+#pragma code_seg(".text$00505580")
+void cSC4Automaton_00505580::GetBoundingBox(float *minCorner, float *maxCorner)
+{
+  minCorner[0] = boundsMin[0];
+  minCorner[1] = boundsMin[1];
+  minCorner[2] = boundsMin[2];
+  maxCorner[0] = boundsMax[0];
+  maxCorner[1] = boundsMax[1];
+  maxCorner[2] = boundsMax[2];
 }
 #pragma code_seg()

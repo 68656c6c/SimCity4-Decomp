@@ -203,7 +203,6 @@ float10 __fastcall FUN_007624f0(int arg1);
 float10 __fastcall FUN_00762500(int arg1);
 void __fastcall FUN_00762510(int arg1, int _edx, uint arg2, char arg3);
 bool __fastcall FUN_00762550(int arg1, int _edx, uint arg2);
-bool __fastcall Init_00762570(int *arg1);
 undefined4 __fastcall FUN_00762630(int arg1);
 void __fastcall FUN_00762680(int arg1, int _edx, int *arg2);
 undefined4 __fastcall FUN_00762700(int arg1);
@@ -306,8 +305,20 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
+// Offsets are counted from the interface part at +4 of the object, where "this" points.
+class cGZWinKnob_00762570
+{
+public:
+  bool Init();
+
+  char unknown_0x00[0xdc];
+  int *unknown_0xdc;
+  char unknown_0xe0[0x1c];
+  int unknown_0xfc;
+};
+
 #pragma code_seg(".text$00762570")
-bool __fastcall Init_00762570(int *arg1)
+bool cGZWinKnob_00762570::Init()
 {
     int *pi1;
     char c2;
@@ -316,45 +327,45 @@ bool __fastcall Init_00762570(int *arg1)
     c2 = FUN_0099bc31();
     if (c2 == '\0')
     {
-        VC2(arg1,68,0x10000,0);
-        VC2(arg1,68,4,1);
-        ((void (__fastcall*)(int*))FUN_0099c2c3)(arg1);
+        VC2(this,68,0x10000,0);
+        VC2(this,68,4,1);
+        ((void (__fastcall*)(void *))FUN_0099c2c3)(this);
         pi3 = (int *)FUN_00913c72();
-        pi4 = (int *)VC1(pi3,5,arg1[0x3f]);
-        pi1 = (int *)arg1[0x37];
+        pi4 = (int *)VC1(pi3,5,unknown_0xfc);
+        pi1 = unknown_0xdc;
         if (pi4 != pi1)
         {
             if (pi4 != (int *)0x0)
             {
                 VC0(pi4,1);
             }
-            arg1[0x37] = (int)pi4;
+            unknown_0xdc = pi4;
             if (pi1 != (int *)0x0)
             {
                 VC0(pi1,2);
             }
         }
-        if (arg1[0x37] != 0)
+        if (unknown_0xdc != 0)
         {
-            return 1;
+            return true;
         }
         pi3 = (int *)VC1(pi3,5,0x68963c4c);
-        pi1 = (int *)arg1[0x37];
+        pi1 = unknown_0xdc;
         if (pi3 != pi1)
         {
             if (pi3 != (int *)0x0)
             {
                 VC0(pi3,1);
             }
-            arg1[0x37] = (int)pi3;
+            unknown_0xdc = pi3;
             if (pi1 != (int *)0x0)
             {
                 VC0(pi1,2);
             }
         }
-        return 1;
+        return true;
     }
-    return 1;
+    return true;
 }
 #pragma code_seg()
 

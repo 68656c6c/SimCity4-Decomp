@@ -10,13 +10,7 @@ int *  FUN_007f06b0(undefined4 arg1, undefined4 arg2, undefined4 arg3, int arg4,
 int  FUN_007f09b0(int arg1, int arg2, int arg3);
 int  FUN_007f0a10(int arg1, int arg2, int arg3);
 int FUN_007f0a70(...);
-undefined4 __fastcall GetModelMaker_007F0FE0(int arg1);
 void __fastcall FUN_007f0ff0(int *arg1, int _edx, undefined4 arg2);
-int __fastcall GetCoverageHelper_007F1010(int arg1);
-void __fastcall SetLastSelectedBuilding_007F1020(int arg1, int _edx, undefined4 arg2);
-void __fastcall SetLastSelectedLot_007F1040(int arg1, int _edx, undefined4 arg2);
-undefined4 __fastcall GetLastSelectedBuilding_007F1060(int arg1);
-undefined4 __fastcall GetLastSelectedLot_007F1080(int arg1);
 void  FUN_007f10a0();
 void  FUN_007f10b0();
 void  FUN_007f10c0();
@@ -169,48 +163,67 @@ void __fastcall FUN_007f7a40(int arg1, int _edx, float *arg2, float *arg3, int *
 void __fastcall FUN_007f7f60(int arg1, int _edx, char arg2, undefined4 *arg3, undefined4 *arg4);
 void  FUN_007f8170(float *arg1, float *arg2);
 
-#pragma code_seg(".text$007F0FE0")
-undefined4 __fastcall GetModelMaker_007F0FE0(int arg1)
+class cSC4View3DWin_007F0FE0
 {
-  return *(undefined4 *)(arg1 + 0xf8);
+public:
+  void *GetModelMaker();
+  void *GetCoverageHelper();
+  void SetLastSelectedBuilding(void *building);
+  void SetLastSelectedLot(void *lot);
+  void *GetLastSelectedBuilding();
+  void *GetLastSelectedLot();
+
+  char unknown_0x000[0xf8];
+  void *modelMaker;
+  char unknown_0x0fc[0x2e8];
+  undefined4 coverageHelper;
+  char unknown_0x3e8[0x54];
+  void *lastSelectedBuilding;
+  void *lastSelectedLot;
+  bool hasLastSelectedBuilding;
+  bool hasLastSelectedLot;
+};
+
+#pragma code_seg(".text$007F0FE0")
+void *cSC4View3DWin_007F0FE0::GetModelMaker()
+{
+  return modelMaker;
 }
 
 #pragma code_seg(".text$007F1010")
-int __fastcall GetCoverageHelper_007F1010(int arg1)
+void *cSC4View3DWin_007F0FE0::GetCoverageHelper()
 {
-  return arg1 + 0x3e4;
+  return &coverageHelper;
 }
 
 #pragma code_seg(".text$007F1020")
-void __fastcall SetLastSelectedBuilding_007F1020(int arg1, int _edx, undefined4 arg2)
+void cSC4View3DWin_007F0FE0::SetLastSelectedBuilding(void *building)
 {
-  *(undefined4 *)(arg1 + 0x43c) = arg2;
-  *(undefined1 *)(arg1 + 0x444) = 1;
-  return;
+  lastSelectedBuilding = building;
+  hasLastSelectedBuilding = true;
 }
 
 #pragma code_seg(".text$007F1040")
-void __fastcall SetLastSelectedLot_007F1040(int arg1, int _edx, undefined4 arg2)
+void cSC4View3DWin_007F0FE0::SetLastSelectedLot(void *lot)
 {
-  *(undefined4 *)(arg1 + 0x440) = arg2;
-  *(undefined1 *)(arg1 + 0x445) = 1;
-  return;
+  lastSelectedLot = lot;
+  hasLastSelectedLot = true;
 }
 
 #pragma code_seg(".text$007F1060")
-undefined4 __fastcall GetLastSelectedBuilding_007F1060(int arg1)
+void *cSC4View3DWin_007F0FE0::GetLastSelectedBuilding()
 {
-  if (*(char *)(arg1 + 0x444) != '\0') {
-    return *(undefined4 *)(arg1 + 0x43c);
+  if (hasLastSelectedBuilding) {
+    return lastSelectedBuilding;
   }
   return 0;
 }
 
 #pragma code_seg(".text$007F1080")
-undefined4 __fastcall GetLastSelectedLot_007F1080(int arg1)
+void *cSC4View3DWin_007F0FE0::GetLastSelectedLot()
 {
-  if (*(char *)(arg1 + 0x445) != '\0') {
-    return *(undefined4 *)(arg1 + 0x440);
+  if (hasLastSelectedLot) {
+    return lastSelectedLot;
   }
   return 0;
 }

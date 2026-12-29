@@ -1,10 +1,7 @@
 // restarts the spiral walk at a cell (class and member names inferred from the use)
 // Each arm writes all four members, as in 0x0043FE80; their order is that of the copy expanded in 0x0052B450.
-struct cRZRect
-{
-	bool Contains(int x, int y) const { return x >= left && y >= top && x <= right && y <= bottom; }
-	int left, top, right, bottom;
-};
+#include "cRZRect.h"
+
 class SpiralIterator_0043FE10
 {
 public:
@@ -42,7 +39,7 @@ void SpiralIterator_0043FE10::Reset(int startX, int startZ)
 	}
 	finished = 0;
 	state = 0;
-	if (!range.Contains(startX, startZ))
+	if (!range.ContainsInclusive(startX, startZ))
 	{
 		state = 2;
 		finished = 0xf;

@@ -177,13 +177,15 @@ public:
 	virtual void vfn_0x1b8_0052CC50(); virtual void vfn_0x1bc_0052CC50(); virtual void vfn_0x1c0_0052CC50(); virtual void vfn_0x1c4_0052CC50();
 	virtual void SetParam(uint32_t id, cRZVariant *value);    // +0x1C8
 };
+// Not cRZPoint: a point with a constructor changes the bytes of SetupDialog (0052CC50).
+struct cTextExtent_0052CC50 { int x, y; };
 class cIGZWinText_0052CC50 : public cIGZUnknown                           // iid 0x4A11FD4A
 {
 public:
 	virtual cIGZWin *AsIGZWin();                                 // +0x0C
 	virtual void vfn_0x10_0052CC50(); virtual void vfn_0x14_0052CC50(); virtual void vfn_0x18_0052CC50(); virtual void vfn_0x1c_0052CC50(); virtual void vfn_0x20();
 	virtual void vfn_0x24_0052CC50();
-	virtual void GetTextExtent(cRZPoint &extent);                // +0x28
+	virtual void GetTextExtent(cTextExtent_0052CC50 &extent);                // +0x28
 	virtual void vfn_0x2c_0052CC50(); virtual void vfn_0x30_0052CC50(); virtual void vfn_0x34_0052CC50(); virtual void vfn_0x38_0052CC50(); virtual void vfn_0x3c_0052CC50();
 	virtual void vfn_0x40_0052CC50(); virtual void vfn_0x44_0052CC50(); virtual void vfn_0x48_0052CC50(); virtual void vfn_0x4c_0052CC50(); virtual void vfn_0x50_0052CC50();
 	virtual void vfn_0x54_0052CC50();
@@ -505,7 +507,7 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 			titleFace_0052CC50.ToChar(), titleSize, titleBold ? "<B>" : "", title.ToChar(), titleBold ? "</B>" : "",
 			bodyFace_0052CC50.ToChar(), bodySize, bodyBold ? "<B>" : "", body.ToChar(), bodyBold ? "</B>" : "");
 		text->SetHTMLText(html, cRZString("sc4://"));
-		cRZPoint extent;
+		cTextExtent_0052CC50 extent;
 		text->GetTextExtent(extent);
 		extent.y += 20;
 		cRZRect area = text->AsIGZWin()->GetArea();

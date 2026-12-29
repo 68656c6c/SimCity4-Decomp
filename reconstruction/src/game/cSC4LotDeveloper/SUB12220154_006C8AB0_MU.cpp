@@ -4,12 +4,8 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct cS3DVector3_006C8AB0 { float x, y, z; };
-struct cRZRect
-{
-	int left, top, right, bottom;
-	int CellsX() const { return right - left + 1; }
-	int CellsZ() const { return bottom - top + 1; }
-};
+#include "cRZRect.h"
+
 struct cISC4Lot_006C8AB0
 {
 	V4 V4 V4
@@ -52,8 +48,9 @@ bool cSC4LotDeveloper_006C8AB0::AddLotFoundation(cISC4Lot_006C8AB0 *lot, int typ
 	cRZRect area;
 	lot->GetBoundingRect(&area);
 	int facing = lot->GetFacing();
-	float width = (float)(area.CellsX() * 16);
-	float depth = (float)(area.CellsZ() * 16);
+	// (right and bottom belong to the rectangle here, hence + 1)
+	float width = (float)((area.Width() + 1) * 16);
+	float depth = (float)((area.Height() + 1) * 16);
 	float lowest = GetLowestNeighbourAltitude_006C8AB0(lot);
 	float highest = GetLowestOrHighestAreaAltitude_006C8AB0(&area, 0, 1);
 	if (keepAltitude)

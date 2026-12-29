@@ -373,7 +373,6 @@ void __fastcall FUN_006be110(int arg1);
 undefined4 __fastcall Init_006BE3B0(int arg1);
 undefined4 __fastcall QueryInterface_006BF190(int *arg1, int _edx, int arg2, int *arg3);
 undefined4 __fastcall FUN_006bf390(int *arg1, int _edx, int arg2, int *arg3);
-char __fastcall Init_006BF490(int *arg1);
 void __fastcall SetAltitude_006BF5C0(int arg1, int _edx, float arg2);
 void __fastcall FUN_006bf6a0(int *arg1);
 void __fastcall FUN_006bf800(int *arg1, int _edx, int arg2);
@@ -501,8 +500,25 @@ struct VF13_6BF { virtual void a0(); virtual void a1(); virtual void a2(); virtu
 struct VF17_6BF { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void s17(float); };
 struct R913_6BF { unsigned char FUN_00913a06(unsigned); };
 extern R913_6BF g_b49120_6BF;
+class cSC4Lot_006BF490
+{
+public:
+  char Init();
+
+  char unknown_0x00[0x30];
+  int unknown_0x30;
+  int *unknown_0x34;
+  char unknown_0x38[0x34];
+  int unknown_0x6c;
+  int unknown_0x70;
+  int unknown_0x74;
+  bool initialized;
+  char unknown_0x79[0xf];
+  char unknown_0x88;
+};
+
 #pragma code_seg(".text$006BF490")
-char __fastcall Init_006BF490(int *arg1)
+char cSC4Lot_006BF490::Init()
 {
   int *pi2;
   int *pi4;
@@ -511,38 +527,38 @@ char __fastcall Init_006BF490(int *arg1)
   if (DAT_00b49110 == '\0') {
     DAT_00b49110 = '\x01';
   }
-  if ((char)arg1[0x1e] == '\0') {
-    arg1[0x1b] = 0;
-    arg1[0x1c] = 0;
-    arg1[0x1d] = 0;
+  if (!initialized) {
+    unknown_0x6c = 0;
+    unknown_0x70 = 0;
+    unknown_0x74 = 0;
     VF13_6BF *t = *(VF13_6BF **)&DAT_00b43cf4;
-    VC1(arg1,15,loc_c);
-    ((VF17_6BF*)arg1)->s17(t->s13(loc_c[0], loc_c[2]));
-    *(undefined1 *)(arg1 + 0x1e) = 1;
+    VC1(this,15,loc_c);
+    reinterpret_cast<VF17_6BF*>(this)->s17(t->s13(loc_c[0], loc_c[2]));
+    initialized = true;
   }
-  if ((char)arg1[0x22] == -1) {
+  if (unknown_0x88 == -1) {
     unsigned char u3 = g_b49120_6BF.FUN_00913a06(100);
-    *(undefined1 *)(arg1 + 0x22) = u3;
+    unknown_0x88 = u3;
   }
-  pi2 = (int *)arg1[0xd];
+  pi2 = unknown_0x34;
   if (pi2 != (int *)0x0) {
-    arg1[0xd] = 0;
+    unknown_0x34 = 0;
     VC0(pi2,2);
   }
-  if (arg1[0xc] != 0) {
-    pi4 = (int *)VC1(*(uint**)&DAT_00b43d18,8,arg1[0xc]);
-    pi2 = (int *)arg1[0xd];
+  if (unknown_0x30 != 0) {
+    pi4 = (int *)VC1(*(uint**)&DAT_00b43d18,8,unknown_0x30);
+    pi2 = unknown_0x34;
     if (pi4 != pi2) {
       if (pi4 != (int *)0x0) {
         VC0(pi4,1);
       }
-      arg1[0xd] = (int)pi4;
+      unknown_0x34 = pi4;
       if (pi2 != (int *)0x0) {
         VC0(pi2,2);
       }
     }
   }
-  arg1[0xc] = 0;
+  unknown_0x30 = 0;
   return 1;
 }
 #pragma code_seg()

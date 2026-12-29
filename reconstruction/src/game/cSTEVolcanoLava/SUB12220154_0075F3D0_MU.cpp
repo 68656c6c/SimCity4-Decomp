@@ -1,10 +1,5 @@
-struct cRZRect
-{
-    int left, top, right, bottom;
-    cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-    bool Intersect(const cRZRect &a, const cRZRect &b);   // 0048ED90
-    void Set(int l, int t, int r, int b) { left = l; top = t; right = r; bottom = b; }
-};
+#include "cRZRect.h"
+
 struct RandomIterator_0075F3D0
 {
     char state;

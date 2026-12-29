@@ -1,7 +1,7 @@
 typedef unsigned long uint32_t;
 typedef long int32_t;
 
-struct cRZRect { int32_t left, top, right, bottom; };
+#include "cRZRect.h"
 
 class cIGZBuffer
 {

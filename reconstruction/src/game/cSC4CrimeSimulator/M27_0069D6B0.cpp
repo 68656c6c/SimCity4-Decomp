@@ -32,7 +32,6 @@ int FUN_0069e3a0(...);
 int FUN_0069e3f0(...);
 int FUN_0069e440(...);
 int FUN_0069e490(...);
-int __fastcall GetLandmarkCount_0069E5D0(int arg1);
 undefined4 * __fastcall FUN_0069e5f0(int arg1, int _edx, uint *arg2);
 int FUN_0069e670(...);
 undefined4 __fastcall FUN_0069e700(undefined4 arg1, int _edx, byte arg2);
@@ -239,18 +238,29 @@ undefined4  FUN_0069d6b0()
   return 0xa413481;
 }
 
-#pragma code_seg(".text$0069E5D0")
-int __fastcall GetLandmarkCount_0069E5D0(int arg1)
+struct ListNode
 {
-  undefined4 *pu1;
-  int i2;
-  
-  i2 = 0;
-  for (pu1 = (undefined4 *)**(undefined4 **)(arg1 + 0x44);
-      pu1 != *(undefined4 **)(arg1 + 0x44); pu1 = (undefined4 *)*pu1) {
-    i2 = i2 + 1;
+  ListNode *next;
+  ListNode *previous;
+};
+
+class cSC4CivicBuildingSimulator_0069E5D0
+{
+public:
+  int GetLandmarkCount();
+
+  char unknown_0x00[0x44];
+  ListNode *landmarks;
+};
+
+#pragma code_seg(".text$0069E5D0")
+int cSC4CivicBuildingSimulator_0069E5D0::GetLandmarkCount()
+{
+  int count = 0;
+  for (ListNode *node = landmarks->next; node != landmarks; node = node->next) {
+    count = count + 1;
   }
-  return i2;
+  return count;
 }
 
 #pragma code_seg(".text$0069E700")

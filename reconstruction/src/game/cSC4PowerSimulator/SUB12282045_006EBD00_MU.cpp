@@ -1,10 +1,5 @@
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	bool Contains(int x, int y) const { return x >= left && y >= top && x <= right && y <= bottom; }
-};
+#include "cRZRect.h"
+
 // walks the cells of an area row by row; the class of the integrated 0x0060FC30 and the matched 0x0072E6A0
 class cScanningIterator_006EBD00
 {
@@ -26,7 +21,7 @@ public:
 		x = startX;
 		z = startZ;
 		state = 0;
-		if (!area.Contains(x, z))
+		if (!area.ContainsInclusive(x, z))
 			state = 2;
 	}
 	bool GetNext(int &cellX, int &cellZ)

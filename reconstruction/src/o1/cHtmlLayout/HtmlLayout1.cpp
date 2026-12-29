@@ -2,6 +2,7 @@
 // More small helpers of the in-game browser item classes (0x908000-0x90A000);
 // class and member names are inferred, offsets are exact.
 #include <algorithm>
+#include "cRZRect.h"
 
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
@@ -12,10 +13,6 @@ struct PVec
 	int *b;
 	int *e;
 	int size() const { return (int)(e - b); }
-};
-struct cRZRect
-{
-	int l, t, r, b;
 };
 class cHtmlCtx
 {

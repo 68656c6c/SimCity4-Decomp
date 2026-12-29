@@ -15,14 +15,10 @@ undefined4 __fastcall Init_005F0600(int *arg1);
 void __fastcall FUN_005f06f0(int arg1, int _edx, char *arg2);
 void __fastcall FUN_005f0780(int arg1, int _edx, char *arg2);
 int QueryInterface_005F0820(...);
-void __fastcall GetBoundingBox_005F08C0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
 void __fastcall SetBitmapInfo_005F0900(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
 int Init_005F0930(...);
 bool __fastcall FUN_005f0a10(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005f0c50(int *arg1, int _edx, int arg2);
-void __fastcall SetUIState_005F0CA0(int arg1, int _edx, int arg2);
-void __fastcall SetDispatchState_005F0CD0(int arg1, int _edx, int arg2);
-void __fastcall SetDispatchType_005F0D00(int arg1, int _edx, int arg2);
 void __fastcall FUN_005f0d30(int arg1, int _edx, int *arg2);
 void __fastcall FUN_005f0d60(int arg1, int _edx, undefined4 *arg2);
 void __fastcall FUN_005f0da0(int arg1, int _edx, undefined4 *arg2);
@@ -37,8 +33,6 @@ void __fastcall SetVisibility_005F12A0(int arg1, int _edx, undefined4 arg2, unde
 bool __fastcall FUN_005f1610(int arg1);
 int FUN_005f1730(...);
 undefined4  FUN_005f1a10();
-void __fastcall SetCallNumber_005F1A20(int arg1, int _edx, undefined2 arg2);
-undefined1 __fastcall GetDragState_005F1A60(int arg1);
 int __fastcall FUN_005f1b10(int arg1);
 int FUN_005f1c50(...);
 int FUN_005f2060(...);
@@ -209,58 +203,87 @@ undefined4  FUN_005f02b0()
   return 0x2977aa49;
 }
 
-#pragma code_seg(".text$005F08C0")
-void __fastcall GetBoundingBox_005F08C0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3)
+// Offsets are counted from the interface part at +8 of the object, where "this" points.
+class cSC4PylonOccupant_005F08C0
 {
-  *arg2 = *(undefined4 *)(arg1 + 0xc4);
-  arg2[1] = *(undefined4 *)(arg1 + 200);
-  arg2[2] = *(undefined4 *)(arg1 + 0xcc);
-  *arg3 = *(undefined4 *)(arg1 + 0xd0);
-  arg3[1] = *(undefined4 *)(arg1 + 0xd4);
-  arg3[2] = *(undefined4 *)(arg1 + 0xd8);
-  return;
+public:
+  void GetBoundingBox(float *minCorner, float *maxCorner);
+
+  char unknown_0x00[0xc4];
+  float boundsMin[3];
+  float boundsMax[3];
+};
+
+#pragma code_seg(".text$005F08C0")
+void cSC4PylonOccupant_005F08C0::GetBoundingBox(float *minCorner, float *maxCorner)
+{
+  minCorner[0] = boundsMin[0];
+  minCorner[1] = boundsMin[1];
+  minCorner[2] = boundsMin[2];
+  maxCorner[0] = boundsMax[0];
+  maxCorner[1] = boundsMax[1];
+  maxCorner[2] = boundsMax[2];
 }
 
-#pragma code_seg(".text$005F0CA0")
-void __fastcall SetUIState_005F0CA0(int arg1, int _edx, int arg2)
+class cSC4PylonOccupant_005F0CA0
 {
-  if (*(int *)(arg1 + 0x6c) != arg2) {
-    *(undefined1 *)(arg1 + 0x68) = 1;
-    if (*(char *)(arg1 + 0x1a4) != '\0') {
-      *(undefined1 *)(arg1 + 0x68) = 1;
+public:
+  void SetUIState(int newState);
+  void SetDispatchState(int newState);
+  void SetDispatchType(int newType);
+  void SetCallNumber(ushort newCallNumber);
+  unsigned char GetDragState();
+
+  char unknown_0x000[0x68];
+  bool unknown_0x068;
+  char unknown_0x069[0x3];
+  int uiState;
+  int dispatchState;
+  int dispatchType;
+  char unknown_0x078[0xd4];
+  ushort callNumber;
+  char unknown_0x14e[0x56];
+  bool unknown_0x1a4;
+  unsigned char dragState;
+};
+
+#pragma code_seg(".text$005F0CA0")
+void cSC4PylonOccupant_005F0CA0::SetUIState(int newState)
+{
+  if (uiState != newState) {
+    unknown_0x068 = true;
+    if (unknown_0x1a4) {
+      unknown_0x068 = true;
     }
-    *(undefined1 *)(arg1 + 0x1a4) = 0;
+    unknown_0x1a4 = false;
   }
-  *(int *)(arg1 + 0x6c) = arg2;
-  return;
+  uiState = newState;
 }
 
 #pragma code_seg(".text$005F0CD0")
-void __fastcall SetDispatchState_005F0CD0(int arg1, int _edx, int arg2)
+void cSC4PylonOccupant_005F0CA0::SetDispatchState(int newState)
 {
-  if (*(int *)(arg1 + 0x70) != arg2) {
-    *(undefined1 *)(arg1 + 0x68) = 1;
-    if (*(char *)(arg1 + 0x1a4) != '\0') {
-      *(undefined1 *)(arg1 + 0x68) = 1;
+  if (dispatchState != newState) {
+    unknown_0x068 = true;
+    if (unknown_0x1a4) {
+      unknown_0x068 = true;
     }
-    *(undefined1 *)(arg1 + 0x1a4) = 0;
+    unknown_0x1a4 = false;
   }
-  *(int *)(arg1 + 0x70) = arg2;
-  return;
+  dispatchState = newState;
 }
 
 #pragma code_seg(".text$005F0D00")
-void __fastcall SetDispatchType_005F0D00(int arg1, int _edx, int arg2)
+void cSC4PylonOccupant_005F0CA0::SetDispatchType(int newType)
 {
-  if (arg2 != *(int *)(arg1 + 0x74)) {
-    *(undefined1 *)(arg1 + 0x68) = 1;
-    if (*(char *)(arg1 + 0x1a4) != '\0') {
-      *(undefined1 *)(arg1 + 0x68) = 1;
+  if (newType != dispatchType) {
+    unknown_0x068 = true;
+    if (unknown_0x1a4) {
+      unknown_0x068 = true;
     }
-    *(undefined1 *)(arg1 + 0x1a4) = 0;
+    unknown_0x1a4 = false;
   }
-  *(int *)(arg1 + 0x74) = arg2;
-  return;
+  dispatchType = newType;
 }
 
 #pragma code_seg(".text$005F0D60")
@@ -336,17 +359,16 @@ undefined4  FUN_005f1a10()
 }
 
 #pragma code_seg(".text$005F1A20")
-void __fastcall SetCallNumber_005F1A20(int arg1, int _edx, undefined2 arg2)
+void cSC4PylonOccupant_005F0CA0::SetCallNumber(ushort newCallNumber)
 {
-  *(undefined2 *)(arg1 + 0x14c) = arg2;
-  *(undefined1 *)(arg1 + 0x68) = 1;
-  return;
+  callNumber = newCallNumber;
+  unknown_0x068 = true;
 }
 
 #pragma code_seg(".text$005F1A60")
-undefined1 __fastcall GetDragState_005F1A60(int arg1)
+unsigned char cSC4PylonOccupant_005F0CA0::GetDragState()
 {
-  return *(undefined1 *)(arg1 + 0x1a5);
+  return dragState;
 }
 
 #pragma code_seg(".text$005F3D70")

@@ -62,7 +62,6 @@ int FUN_0080b830(...);
 int FUN_0080b910(...);
 int FUN_0080b9f0(...);
 int FUN_0080bad0(...);
-undefined1 __fastcall SetEnabled_0080BBB0(int arg1, int _edx, undefined1 arg2);
 int FUN_00448250(...);
 int FUN_004664a0(...);
 int FUN_004b0390(...);
@@ -145,10 +144,19 @@ void  FUN_0080a6d0(undefined4 arg1, undefined4 arg2, undefined4 arg3, undefined4
   return;
 }
 
-#pragma code_seg(".text$0080BBB0")
-undefined1 __fastcall SetEnabled_0080BBB0(int arg1, int _edx, undefined1 arg2)
+class cSC4OrdinanceSimple_0080BBB0
 {
-  *(undefined1 *)(arg1 + 0x93) = arg2;
-  return 1;
+public:
+  bool SetEnabled(bool isEnabled);
+
+  char unknown_0x00[0x93];
+  bool enabled;
+};
+
+#pragma code_seg(".text$0080BBB0")
+bool cSC4OrdinanceSimple_0080BBB0::SetEnabled(bool isEnabled)
+{
+  enabled = isEnabled;
+  return true;
 }
 #pragma code_seg()

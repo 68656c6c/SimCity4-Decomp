@@ -8,7 +8,6 @@ void __fastcall FlipExternalTriangulation_007411F0_007415F0(int arg1, int _edx, 
 float10_007415F0 __fastcall FUN_007413c0_007415F0(int arg1, int _edx, uint arg2);
 float10_007415F0 __fastcall FUN_007413e0_007415F0(int arg1, int _edx, uint arg2, uint arg3);
 float10_007415F0 __fastcall FUN_007414a0_007415F0(int arg1, int _edx, uint *arg2);
-void __fastcall GetCellCornerAltitudes_007415F0(int arg1, int _edx, uint arg2, uint arg3, undefined4 *arg4);
 void __fastcall FUN_00741660_007415F0(int arg1, int _edx, undefined4 *arg2);
 int __fastcall FUN_00741680_007415F0(int arg1, int _edx, uint arg2);
 byte __fastcall FUN_00741710_007415F0(int arg1, int _edx, uint arg2, uint arg3);
@@ -98,22 +97,40 @@ extern undefined DAT_00b4bc90_007415F0;
 extern undefined DAT_00b4bc9c_007415F0;
 extern undefined DAT_00b4c670_007415F0;
 
+struct TerrainVertex
+{
+  float altitude;
+  float normal[3];
+  char unknown_0x10[0x14];
+};
+
+class cSTETerrain_007415F0
+{
+public:
+  void GetCellCornerAltitudes(uint x, uint z, float *altitudes);
+
+  char unknown_0x00[0x28];
+  uint cellCountX;
+  uint cellCountZ;
+  char unknown_0x30[0x8];
+  int vertexCountX;
+  char unknown_0x3c[0x30];
+  TerrainVertex *vertices;
+};
+
 #pragma code_seg(".text$007415F0")
-void __fastcall GetCellCornerAltitudes_007415F0(int arg1, int _edx, uint arg2, uint arg3, undefined4 *arg4)
+void cSTETerrain_007415F0::GetCellCornerAltitudes(uint x, uint z, float *altitudes)
 {
     int i1;
-    uint cp1 = arg2;
-    int cp2 = arg1;
-    if ((cp1 < *(uint *)(cp2 + 0x28)) && (arg3 < *(uint *)(cp2 + 0x2c)))
+    uint cellX = x;
+    cSTETerrain_007415F0 *terrain = this;
+    if ((cellX < terrain->cellCountX) && (z < terrain->cellCountZ))
     {
-        i1 = *(int *)(cp2 + 0x38) * arg3 + cp1;
-        *arg4 = *(undefined4 *)(i1 * 0x24 + *(int *)(cp2 + 0x6c));
-        arg4[1] = *(undefined4 *)
-                  (*(int *)(cp2 + 0x6c) + (*(int *)(cp2 + 0x38) + i1) * 0x24);
-        arg4[2] = *(undefined4 *)
-                  (*(int *)(cp2 + 0x6c) + (*(int *)(cp2 + 0x38) + 1 + i1) * 0x24);
-        arg4[3] = *(undefined4 *)(*(int *)(cp2 + 0x6c) + 0x24 + i1 * 0x24);
+        i1 = terrain->vertexCountX * z + cellX;
+        *altitudes = terrain->vertices[i1].altitude;
+        altitudes[1] = terrain->vertices[terrain->vertexCountX + i1].altitude;
+        altitudes[2] = terrain->vertices[terrain->vertexCountX + 1 + i1].altitude;
+        altitudes[3] = terrain->vertices[i1 + 1].altitude;
     }
-    return;
 }
 #pragma code_seg()

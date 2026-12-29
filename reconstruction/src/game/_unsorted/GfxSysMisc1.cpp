@@ -7,7 +7,8 @@ template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-struct cRZRect { int l, t, r, b; };
+#include "cRZRect.h"
+
 struct ISl : Fill<75> { virtual uint8_t *s75() = 0; };
 
 class IQI
