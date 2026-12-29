@@ -295,13 +295,13 @@ struct cLuaSecX
 	int tag;
 	lua_State *L;
 	bool Fn8B6C80();
-	bool Fn8B6CF0();
-	int Fn8B6D70();
+	bool Destroy();
+	int Status();
 };
 struct cLuaCombo : cLuaPrimX, cLuaSecX {};
 
 #pragma code_seg(".text$008B6CF0")
-bool cLuaSecX::Fn8B6CF0()
+bool cLuaSecX::Destroy()
 {
 	cFPUGuard guard;
 	if (L)
@@ -317,7 +317,7 @@ bool cLuaSecX::Fn8B6CF0()
 	return false;
 }
 #pragma code_seg(".text$008B6D70")
-int cLuaSecX::Fn8B6D70()
+int cLuaSecX::Status()
 {
 	cFPUGuard guard;
 	if (L && tag != -1)

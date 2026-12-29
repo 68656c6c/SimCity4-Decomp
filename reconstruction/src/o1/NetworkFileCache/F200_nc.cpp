@@ -199,10 +199,10 @@ public:
 	virtual bool HasData(const cRZString &key);         // slot 13  0x008FD145
 	virtual bool HasName(const cRZString &key);         // slot 14  0x008FD1B4
 	virtual void V15();
-	virtual bool V16(int key, cBrowserStr *out);
+	virtual bool GetCachedDataAsFile(int key, cBrowserStr *out);
 	virtual bool GetEntryPtr(const cRZString &key, sCacheEntry **out);   // slot 17  0x008FC5B3
 	virtual bool Lookup(const cRZString &key, sCacheEntry *out);         // slot 18  0x008FD227
-	virtual bool V19(int key);
+	virtual bool ForceCachedDataIntoFile(int key);
 	virtual int GetA18(const cRZString *key);
 	virtual int GetA24(const cRZString *key);
 	virtual void V22(); virtual void V23(); virtual void V24(); virtual void V25();
@@ -219,7 +219,7 @@ public:
 	tCacheMap map;        // +0x34
 	int defA, defB, defTtl;   // +0x48, +0x4c, +0x50
 	unsigned c54, c58;
-	bool V15x(int key, sCacheBuf **out);   // 0x008FD3F6 (slot 15)
+	bool GetCachedDataAsData(int key, sCacheBuf **out);   // 0x008FD3F6 (slot 15)
 	bool Drop(const cRZString &key);        // 0x008FD69C
 	cNetCache();                            // 0x008FD389
 	bool ScanDir();                         // 0x008FC6E0

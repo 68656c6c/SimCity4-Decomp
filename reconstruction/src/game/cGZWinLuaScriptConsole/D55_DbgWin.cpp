@@ -7,7 +7,7 @@
 // NM 008B3550 cDbgWinX::Fn8B3550: orig 503 B, ours 460 B, 131 diff lines; logic approximate (breakpoint list refresh); string temps simplified
 // NM 008B32B0 cObjBy::Fn8B32B0: orig 665 B, ours 563 B, 317 diff lines; breakpoint creation; tail (set insert, 6C0030/412040 helpers) not transcribed
 // NM 008B0A90 cDbgWinX::Fn8B0A90: orig 419 B, ours 387 B, 174 diff lines; modal dialog creation; string literal contents unknown
-// NM 008B0860 cDbgWinX::Fn8B0860: orig 372 B, ours 329 B, 131 diff lines; service registration; string literal contents unknown
+// NM 008B0860 cDbgWinX::Init: orig 372 B, ours 329 B, 131 diff lines; service registration; string literal contents unknown
 // NM 008B2960 cDbgWinX::Fn8B2960: orig 345 B, ours 397 B, 189 diff lines; middle part guessed; calls members of the debug window via inferred slots
 // NM 008B2E70 cDbgWinX::Fn8B2E70x: orig 572 B, ours 735 B, 274 diff lines; listbox creation as a straight sequence of virtual calls; string literal contents unknown
 #include <string.h>
@@ -611,7 +611,7 @@ struct cDbgWinX : cDbgWinD3
 	void Fn8AEBC0(int a, int b);   // 0x008AEBC0
 	bool Fn8B0A90(cRZString *a, cRZString *b);
 	void Fn8B2540(sInfoX *s);
-	static bool Fn8B0860(char *self);
+	static bool Init(char *self);
 	static bool Base8AED10(char *self);   // 0x008AED10 (thiscall in the original)
 	std::set<sInfoX *> sets;
 };

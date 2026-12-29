@@ -37,7 +37,7 @@ static void __declspec(noinline) SetVal(Holder_0070DE70 *h, int idx, u32_0070DE7
 }
 #pragma code_seg()
 #pragma code_seg(".text$0070DF70")
-void __stdcall F0070DF70_0070DE70(Holder_0070DE70 *h, int idx, u32_0070DE70 val)
+void __stdcall SetMaxTripCapacity_0070DF70(Holder_0070DE70 *h, int idx, u32_0070DE70 val)
 {
     SetVal(h, idx, val);
 }

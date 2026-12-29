@@ -62,7 +62,7 @@ An issue is a place that breaks one of the [structural rules](docs/structural-ru
 
 ![Structural issues added and resolved](docs/img/structure_changes.svg)
 
-Since 2026-12-03: 25,452 issues came with new functions, 8,357 appeared in existing ones and 4,513 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
+Since 2026-12-03: 25,452 issues came with new functions, 8,380 appeared in existing ones and 4,536 were resolved (net changes from one day with commits to the next, `work/struct_history.tsv`). How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 ### Names
 
@@ -72,15 +72,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 5,840 | 2,945 | 15,549 | 64% |
-| Types | 20,582 | 10,831 | 15,231 | 33% |
-| Members | 20,723 | 18,075 | 34,082 | 47% |
-| Virtual methods | 16,227 | 2,047 | 20,671 | 53% |
+| Functions | 5,407 | 2,945 | 15,982 | 66% |
+| Types | 20,572 | 10,818 | 15,233 | 33% |
+| Members | 20,710 | 18,069 | 34,064 | 47% |
+| Virtual methods | 16,215 | 2,047 | 20,689 | 53% |
 | Parameters | 5,282 | 19,586 | 25,188 | 50% |
 | Locals | 4,742 | 30,940 | 47,674 | 57% |
 | Globals | 3,809 | 34 | 1,196 | 24% |
 | Other | 375 | 294 | 4,867 | 88% |
-| **All** | 77,580 | 84,752 | 164,458 | 50% |
+| **All** | 77,112 | 84,733 | 164,893 | 50% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -88,9 +88,9 @@ A type or function that many files declare counts once. How it is counted: [docs
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 4,035 | 35.81% |
+| Our source uses it | 4,468 | 39.65% |
 | Our source has another name | 2,147 | 19.05% |
-| Our source has a generated name | 2,482 | 22.03% |
+| Our source has a generated name | 2,049 | 18.18% |
 | Our source has a weak name | 859 | 7.62% |
 | Not integrated yet | 1,745 | 15.49% |
 

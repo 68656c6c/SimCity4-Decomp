@@ -292,10 +292,10 @@ struct cLuaThreadApi
 	virtual void a0();
 	cLuaThreads mgr;
 	LuaErrFn fn;
-	bool Fn8B8B30(int id, int nargs, int *outN);
+	bool ResumeThread(int id, int nargs, int *outN);
 };
 #pragma code_seg(".text$008B8B30")
-bool cLuaThreadApi::Fn8B8B30(int id, int nargs, int *outN)
+bool cLuaThreadApi::ResumeThread(int id, int nargs, int *outN)
 {
 	cFPUGuard guard;
 	int base = lua_gettop(STATE) - nargs;

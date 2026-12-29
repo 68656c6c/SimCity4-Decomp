@@ -331,7 +331,7 @@ struct cHolder3 : Fill<3> { virtual cSCLua *GetLua() = 0; };
 
 struct Obj
 {
-	int fn8AECF0();
+	int GetCurrentRunningScriptID();
 	bool fn8AED10();
 };
 
@@ -340,9 +340,9 @@ struct Obj2
 	virtual bool qi(uint32_t, void **);
 	virtual uint32_t AddRef();
 	bool BaseQI(uint32_t, void **);
-	bool fn8AE930(uint32_t iid, void **out);
-	bool fn8AEA30(uint32_t iid, void **out);
-	bool fn8AE9B0(uint32_t iid, void **out);
+	bool QueryInterface_008AE930(uint32_t iid, void **out);
+	bool QueryInterface_008AEA30(uint32_t iid, void **out);
+	bool QueryInterface_008AE9B0(uint32_t iid, void **out);
 	uint32_t K8AE770();
 	uint32_t K8AE920();
 	uint32_t K8AE9A0();
@@ -356,7 +356,7 @@ struct Ctx8AEA10 { uint32_t id; cWinV *out; };
 struct Obj3 : cWinV
 {
 	bool BaseDoMessage(cGZMessage *m);
-	bool fn8AEA60(cGZMessage *m);
+	bool DoMessage_008AEA60(cGZMessage *m);
 	void fn8AEAD0(uint32_t v, bool b);
 	void fn8AE980();
 };
@@ -375,7 +375,7 @@ struct Obj4
 	virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
 	virtual void v23(); virtual void v24(); virtual void v25();
 	bool fn8AE7D0(uint32_t iid, void **out);
-	uint32_t fn8AE800();
+	uint32_t AddRef_008AE800();
 	uint32_t fn8AE810();
 	void fn8AE830();
 };
@@ -451,7 +451,7 @@ bool Obj4::fn8AE7D0(uint32_t iid, void **out)
 }
 
 #pragma code_seg(".text$008AE800")
-uint32_t Obj4::fn8AE800()
+uint32_t Obj4::AddRef_008AE800()
 {
 	return ++FLD(uint32_t, 0x20);
 }
@@ -476,7 +476,7 @@ void Obj4::fn8AE830()
 uint32_t Obj2::K8AE920() { return 0xeba2be1a; }
 
 #pragma code_seg(".text$008AE930")
-bool Obj2::fn8AE930(uint32_t iid, void **out)
+bool Obj2::QueryInterface_008AE930(uint32_t iid, void **out)
 {
 	if (iid == 0xeba2be1a)
 	{
@@ -498,7 +498,7 @@ void Obj3::fn8AE980()
 uint32_t Obj2::K8AE9A0() { return 0x6ba6cd0c; }
 
 #pragma code_seg(".text$008AE9B0")
-bool Obj2::fn8AE9B0(uint32_t iid, void **out)
+bool Obj2::QueryInterface_008AE9B0(uint32_t iid, void **out)
 {
 	if (iid == 0x452294aa)
 	{
@@ -527,7 +527,7 @@ bool __cdecl Cb8AEA10(uint32_t, uint32_t, cWinV *w, Ctx8AEA10 *c)
 }
 
 #pragma code_seg(".text$008AEA30")
-bool Obj2::fn8AEA30(uint32_t iid, void **out)
+bool Obj2::QueryInterface_008AEA30(uint32_t iid, void **out)
 {
 	if (iid == 0x4bd93e62)
 	{
@@ -539,7 +539,7 @@ bool Obj2::fn8AEA30(uint32_t iid, void **out)
 }
 
 #pragma code_seg(".text$008AEA60")
-bool Obj3::fn8AEA60(cGZMessage *m)
+bool Obj3::DoMessage_008AEA60(cGZMessage *m)
 {
 	switch (m->type)
 	{
@@ -599,7 +599,7 @@ void __stdcall PostMsg8AEC60(uint32_t d1)
 }
 
 #pragma code_seg(".text$008AECF0")
-int Obj::fn8AECF0()
+int Obj::GetCurrentRunningScriptID()
 {
 	cSCLua **h = FLD(cSCLua **, 0x48);
 	if (h && *h)

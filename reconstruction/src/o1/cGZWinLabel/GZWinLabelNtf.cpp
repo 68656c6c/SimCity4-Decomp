@@ -1102,8 +1102,8 @@ public:
 	virtual uint32_t AddRef();                                  // 0x00968B60
 	virtual uint32_t Release();                                 // 0x009D9863
 	virtual bool Slot3(const cGZMessage *msg);                  // 0x009D9EA8
-	virtual bool Slot4(cIGZUnknown *font, bool a, bool b);      // 0x009D9D57
-	virtual bool Slot5();                                       // 0x009D987A
+	virtual bool Init(cIGZUnknown *font, bool a, bool b);      // 0x009D9D57
+	virtual bool Shutdown();                                       // 0x009D987A
 	virtual ~cNotifierF31();                                    // body 0x009D9833
 
 	bool Notify(uint32_t id, uint32_t a, uint32_t b);           // 0x009D9996
@@ -1136,7 +1136,7 @@ void __cdecl NtfTimerCb()
 }
 
 #pragma code_seg(".text$009D9D57")
-bool cNotifierF31::Slot4(cIGZUnknown *font, bool a, bool b)
+bool cNotifierF31::Init(cIGZUnknown *font, bool a, bool b)
 {
 	if (!b08)
 	{
@@ -1172,7 +1172,7 @@ bool cNotifierF31::Slot4(cIGZUnknown *font, bool a, bool b)
 				}
 				if (!ok)
 				{
-					Slot5();
+					Shutdown();
 					return false;
 				}
 				timer.V3(0x2EE);

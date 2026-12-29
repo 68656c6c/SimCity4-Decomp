@@ -1,3 +1,4 @@
+"/alternatename:?Conv@G179_P8_004C5D70@@QAEMM@Z=?F@G183_C_005F4250@@QAEMM@Z"
 "/alternatename:?Conv@G194_007F9EA0@@QAEXIIPAUG194T_007F9EA0@@@Z=?Ground_007F9160@G130V_007F9160@@QAE_NHHPAM@Z"
 "/alternatename:?Conv_00915d6d@G198Arr_0051C7D0_0051C7D0@@QAEHH@Z=??0cRZVariant@@QAE@I@Z"
 "/alternatename:?Conv_82abf0@S82b_0082B280@@QAEHH@Z=?Convert@PF_82ABF0_0082ABF0@@QAEII@Z"
@@ -232,7 +233,7 @@
 "/alternatename:?CountChars@@YAIPBDIH@Z=?RZCountChars@@YAIPBDIH@Z"
 "/alternatename:?CountRun_A0B1D0_00A0B270@@YAHPAEH@Z=?gen1_A0B1D0_00A0B1D0@@YAHPADH@Z"
 "/alternatename:?CountSpans_00747510@cSTETerrain_00747510@@QAE_NABUcQuad_00747510@@P81@AE_NH@ZM@Z=?CountSpans@K11Terr@@QAE_NABUK11Rect@@P81@AE_NH@ZM@Z"
-"/alternatename:?CountVideoModes@cGDriver@nSGLGL@@UBEIXZ=?FUN_007fb1d0@@YIIH@Z"
+"/alternatename:?CountVideoModes@cGDriver@nSGLGL@@UBEIXZ=?GetEventSubject_007FB1D0@@YIIH@Z"
 "/alternatename:?Count_00525E80@HT121_0052A830@@QAEIPAPAUR121_0052A830@@@Z=?count@G89U_H_00525E80@@QAEIPBI@Z"
 "/alternatename:?Count_007CBC40@G74S_A_007E62C0@@QAEHXZ=?GetVirtualZoom@G13N@@QAEHXZ"
 "/alternatename:?Count_00890198@G85S_007B6970@@QAEIXZ=?GetElapsedTime@cRZTimer@@QAEIXZ"

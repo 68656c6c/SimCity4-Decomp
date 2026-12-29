@@ -316,13 +316,13 @@ struct Obj5 : cWinV
 	bool BaseDoMessage(cGZMessage *m);
 	bool BaseShutdown();
 	bool IsInitialized();
-	bool fn8AFB70();
+	bool Shutdown_008AFB70();
 	void fn8AFBE0(cIUnk *a, cIUnk *b);
 	int fn8AF910();
 	void fn8AFC40();
 	void fn8AFC70();
 	void fn8AFCE0();
-	bool fn8AFC50(cGZMessage *m);
+	bool DoMessage_008AFC50(cGZMessage *m);
 };
 
 #pragma code_seg(".text$008AF910")
@@ -332,7 +332,7 @@ int Obj5::fn8AF910()
 }
 
 #pragma code_seg(".text$008AFB70")
-bool Obj5::fn8AFB70()
+bool Obj5::Shutdown_008AFB70()
 {
 	if (IsInitialized())
 	{
@@ -358,7 +358,7 @@ void Obj5::fn8AFC40()
 }
 
 #pragma code_seg(".text$008AFC50")
-bool Obj5::fn8AFC50(cGZMessage *m)
+bool Obj5::DoMessage_008AFC50(cGZMessage *m)
 {
 	if (m->type != 0x9a1552d4)
 		return BaseDoMessage(m);
