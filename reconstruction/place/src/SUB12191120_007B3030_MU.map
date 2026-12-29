@@ -1,4 +1,5 @@
 # COMDATs of src/game/cRZRect/SUB12191120_007B3030_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3f747ae147ae147b .rdata$00AB98B8
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_Destroy@_STL@@YAXPAD0@Z
@@ -23,6 +24,8 @@ R ??0cRZString@@QAE@XZ
 R ??_7cRZString@@6B@
 R ??1cRZString@@UAE@XZ
 R ??_GcRZString@@UAEPAXI@Z
+R __real@0000000000000000
+R __real@3fe0000000000000
 R ?clear@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
 R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
 R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z

@@ -1,1 +1,4 @@
 # COMDATs of src/game/std/F136_pushseg.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??1?$_List_base@UsSeg@@V?$allocator@UsSeg@@@_STL@@@_STL@@QAE@XZ

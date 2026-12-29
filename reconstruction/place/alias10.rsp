@@ -246,6 +246,7 @@
 "/alternatename:?ApplyAlpha@sStage@nSGLDX7@@QAEJIPAVIDirect3DDevice7@2@@Z=?ApplyAlpha@sStageC@nSGLDX7@@QAEJIPAVIDev37@2@@Z"
 "/alternatename:?ApplyBrushImage@cSTETerrain_0074D730@@AAEXPAVcBrushImage_0074D730@@IIMMP81@AEXABUtBrushContext_0074D730@@HHM@ZPAU3@PAUtCellRect_0074D730@@@Z=_sub_00742180"
 "/alternatename:?ApplyEffect_005E48F0_006FD970@@YAXPAV?$cSC4SimGrid_006FD970@E@@HPAV?$list@VcSC4ResponseCurve_006FD970@@V?$allocator@VcSC4ResponseCurve_006FD970@@@_STL@@@_STL@@MMM1MHI0PAV?$cSC4SimGrid_006FD970@G@@H@Z=_sub_005E48F0"
+"/alternatename:?ApplyImpulse_005BAB40@@YAXPAUBody_005BAB40@@0PAUVec2_005BAB40@@11@Z=?FUN_005ba890_005BA890@@YAXPAUBody_005BA890@@0PAUV2_005BA890@@11@Z"
 "/alternatename:?ApplyImpulse_005BAF30@@YAXPAUBody_005BAF30@@0PAUVec2_005BAF30@@11@Z=?FUN_005ba890_005BA890@@YAXPAUBody_005BA890@@0PAUV2_005BA890@@11@Z"
 "/alternatename:?ApplyLean_00569E70@cSC4Watercraft_00569E70@@QAEXPAUcS3DTransform_00569E70@@@Z=?ApplyLean@cSC4Watercraft_005682F0@@QAEXPAUcS3DTransform_005682F0@@@Z"
 "/alternatename:?ApplyLotStateEffect@cSC4ModelMaker@@QAEDPAVcISC4Occupant@@HHH@Z=?ApplyLotStateEffect@cSC4ModelMaker_0048F380@@QAE_NPAUcISC4Occupant_0048F380@@HHH@Z"
@@ -814,4 +815,3 @@
 "/alternatename:?B@Sys@@QAE_NXZ=?ImportGeneratorTemplates@cSC4AutomataScriptSystem_00522F30@@QAE_NXZ"
 "/alternatename:?B@T@@QAEXPAM0@Z=?IsBoundingBoxInSecondFrustum@SC4ViewUtilities_007F6910@@QBE_NABUcS3DVector3_007F6910@@0@Z"
 "/alternatename:?B@V5EA550_005EA550@@QAEXPAXPAI@Z=?insert_unique_noresize@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@KU?$_Nonconst_traits@K@_STL@@KU?$hash@K@2@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@_N@2@ABK@Z"
-"/alternatename:?B@V_004F6620_004F6620@@QAE_NXZ=?Clear@S_4F5B80_004F5B80@@QAE_NXZ"
