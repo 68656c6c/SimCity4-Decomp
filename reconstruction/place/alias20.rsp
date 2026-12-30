@@ -1,3 +1,5 @@
+"/alternatename:?FUN_0067a660_005A10B0@@YAHPAPAHPAUArgs_005A10B0@@H@Z=?FindNonSwitchIndices@@YAIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z"
+"/alternatename:?FUN_0067a660_005A20C0@@YAXPAUUVec2_005A20C0@@PAURecVec2_005A20C0@@H@Z=?FindNonSwitchIndices@@YAIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z"
 "/alternatename:?FUN_0067a660_005A2400@@YAXPAUUVec2400_005A2400@@PAUIVec2400_005A2400@@H@Z=?FindNonSwitchIndices@@YAIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z"
 "/alternatename:?FUN_0067a660_005A2A50@@YAXPAPAIPAUArgs_005A2A50@@H@Z=?FindNonSwitchIndices@@YAIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z"
 "/alternatename:?FUN_0067a660_00678780@@YAXPAV?$vector@HV?$allocator@H@_STL@@@_STL@@PAV?$vector@UG196Str_00678780_00678780@@V?$allocator@UG196Str_00678780_00678780@@@_STL@@@2@H@Z=?FindNonSwitchIndices@@YAIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z"
@@ -970,7 +972,3 @@
 "/alternatename:?FUN_008793ec_006F2480@@YAPAUCom_006F2480@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?FUN_008793ec_0072FAB0@@YAPAUFw_0072FAB0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?FUN_008793ec_0073EBF0@@YAPAUFw_0073EBF0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
-"/alternatename:?FUN_008793ec_0074FEA0@@YAPAUIFw_0074FEA0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
-"/alternatename:?FUN_008793ec_00760EE0@@YAPAUFw_00760EE0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
-"/alternatename:?FUN_008793ec_0076ED10@@YAIZZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
-"/alternatename:?FUN_008793ec_0078DFF0@@YAPAUFw_0078DFF0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"

@@ -22,7 +22,6 @@ public:
 
 // 0x00932F06, supplied by the Scion object in the build. Its body must be visible here: only then does the
 // temporary share the stack slot of a parameter.
-#pragma code_seg(".text$00932F06")
 inline cRZHashStringCRCInitializer::cRZHashStringCRCInitializer()
 {
 	if (nRZHash::gbInitialized)

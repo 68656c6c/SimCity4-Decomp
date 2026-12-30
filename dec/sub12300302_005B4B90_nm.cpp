@@ -319,7 +319,6 @@ void cSC4ParticlesEffect::RenderActiveParticlesVB(SC4DrawContext *context)
 		return;
 	context->SetTexture(mTexture, 0);
 	mBounds.SetEmpty();
-
 	cS3DVector2 topLeft(0.0f, 0.0f);
 	cS3DVector2 bottomLeft(0.0f, 1.0f);
 	cS3DVector2 bottomRight(1.0f, 1.0f);
@@ -338,7 +337,6 @@ void cSC4ParticlesEffect::RenderActiveParticlesVB(SC4DrawContext *context)
 		bottomRight.x = 0.0f;
 		topRight.x = 1.0f;
 	}
-
 	int remaining = mActiveCount;
 	int capacity = mVertexBuffer->GetVertexCapacity(0) / 4;
 	unsigned int lastColor = mDescription->colorCurve.size() - 1;
@@ -379,7 +377,6 @@ void cSC4ParticlesEffect::RenderActiveParticlesVB(SC4DrawContext *context)
 				}
 				if (!mDescription->warpWaves.empty())
 					ApplyWarp(mDescription->warpSpeed * mCyclePosition, mDescription->warpWaves, &position);
-
 				cS3DVector3 up(mViewUp);
 				cS3DVector3 right(mViewRight);
 				if (mDescription->stretchLength != 0.0)
@@ -416,14 +413,16 @@ void cSC4ParticlesEffect::RenderActiveParticlesVB(SC4DrawContext *context)
 					right *= mTransform.scale;
 				}
 				cS3DVector3 corner(position - (right + up) * 0.5f);
-
-				cS3DVector3 bottomLeftCorner(corner);           // the binary makes this second copy
-
+				cS3DVector3 bottomLeftCorner(corner);   // the binary makes this second copy
 				tColor vertexColor;
-				vertexColor.red = UnitToByte(color[0]);
-				vertexColor.green = UnitToByte(color[1]);
-				vertexColor.blue = UnitToByte(color[2]);
-				vertexColor.alpha = UnitToByte(color[3]);
+				float red = color[0];
+				vertexColor.red = UnitToByte(red);
+				float green = color[1];
+				vertexColor.green = UnitToByte(green);
+				float blue = color[2];
+				vertexColor.blue = UnitToByte(blue);
+				float alpha = color[3];
+				vertexColor.alpha = UnitToByte(alpha);
 				mBounds.Add(position);
 				vertices[0].position = corner + up;
 				vertices[0].color = vertexColor;
@@ -452,8 +451,6 @@ void cSC4ParticlesEffect::RenderActiveParticlesVB(SC4DrawContext *context)
 	if (!mBounds.IsEmpty())
 		mBounds.Inflate(mDescription->sizeCurve[0]);
 }
+
 #pragma code_seg()
-// needs-merge-with: src/game/_unsorted/SUB12182206_005AC070_MU.cpp
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005B4B90
 // needs-merge-with: src/game/_unsorted/SUB12182206_005AC070_MU.cpp

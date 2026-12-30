@@ -1,3 +1,5 @@
+"/alternatename:?Ctor_0043E760@G185T_0043D520@@QAEPAU1@XZ=??0gm1261_E_X_0043E760@@QAE@XZ"
+"/alternatename:?Ctor_0043f5a0@d26F0043F760@@QAEPAXXZ=??0cSC4TutorialSystem_0043F5A0@@QAE@XZ"
 "/alternatename:?Ctor_00448e30@d26F00448FF0@@QAEPAXXZ=??0cSC4AnimationTickManager_00448E30@@QAE@XZ"
 "/alternatename:?Ctor_00459E80_00510490@G276_00510490_E_00510490@@QAEPAU1@PBU1@@Z=??0V121_00459E80_00459E80@@QAE@ABU0@@Z"
 "/alternatename:?Ctor_00459F30@G200Ch_004548B0@@QAEPAUG200Ct_004548B0@@XZ=??0cSC4City_00459F30@@QAE@XZ"
@@ -1023,5 +1025,3 @@
 "/alternatename:?DoMessage@cSC4AdvisorSafety@@UAE_NPAVcIGZMessage2@@@Z=?DoMessage@cSC4AdvisorSafety_004169E0@@UAE_NPAVcIGZMessage2_004169E0@@@Z"
 "/alternatename:?DoMessage@cSC4AdvisorSystem_0041A990@@UAE_NPAVcIGZMessage2_0041A990@@@Z=?DoMessage@cSC4AdvisorSystemTarget_0041AAC0@@QAEDPAUcIGZMessage2_0041AAC0@@@Z"
 "/alternatename:?DoMessage@cSC4AdvisorUIAdvisorWinProc_0041DB50@@UAE_NPAVcIGZMessage2_0041DB50@@@Z=?DoMessage@AdvProc_0041FD10@@QAEDPAUMsg_0041FD10@@@Z"
-"/alternatename:?DoMessage@cSC4AdvisorUtility@@UAE_NPAVcIGZMessage2@@@Z=?DoMessage@cSC4AdvisorUtility_00422770@@UAE_NPAVcIGZMessage2_00422770@@@Z"
-"/alternatename:?DoMessage@cSC4Advisor_00411570@@UAE_NPAVcIGZMessage2_00411570@@@Z=?DoMessage@cSC4Advisor@@UAE_NPAVcIGZMessage2@@@Z"

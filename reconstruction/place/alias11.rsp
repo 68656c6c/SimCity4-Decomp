@@ -599,6 +599,7 @@
 "/alternatename:?BeginsWith@cLBItem@@QAE_NPBDI@Z=?BeginsWith@cRZString@@QAE_NPBDI@Z"
 "/alternatename:?BeginsWith@cRZString@@QBE_NPBDI@Z=?BeginsWith@cRZString@@QAE_NPBDI@Z"
 "/alternatename:?BendNormal_007D8550@cSC4LightingManager_007D8550@@QAE?AUcS3DVector3_007D8550@@PBU2@M@Z=?Bend@G228_007D68B0_007D68B0@@QAEXPAM0M@Z"
+"/alternatename:?BendShadowedNormal@cSC4LightingManager@@QAE?AUcS3DVector3_007D7F00@@ABU2@M@Z=?Bend@G228_007D68B0_007D68B0@@QAEXPAM0M@Z"
 "/alternatename:?BendShadowedNormal_007D8B20@cSC4LightingManager_007D8B20@@QAEPAUVec3_007D8B20@@PAU2@PBU2@M@Z=?Bend@G228_007D68B0_007D68B0@@QAEXPAM0M@Z"
 "/alternatename:?Bend_007D7840@C4_007D7840@@QAE?AUV3_7D7840_007D7840@@ABU2@M@Z=?Bend@G228_007D68B0_007D68B0@@QAEXPAM0M@Z"
 "/alternatename:?Bind@G287_Sc@@QAEDHH@Z=?Read@cRZFile@@UAE_NPAXI@Z"
@@ -936,4 +937,3 @@
 "/alternatename:?C9@cPieWinC3@@UAEXXZ=?C9@cDataC3F@@QAEXII@Z"
 "/alternatename:?C9@cPieWinD4@@UAEXXZ=?SetBools@cPieDataA@@QAEXHHI@Z"
 "/alternatename:?C@Bd79_0069B6D0@@QAEXXZ=_sub_00696A50"
-"/alternatename:?C@C1257_006601C0@@QAEDHH@Z=?ApplyHeightToTriples@cSC4VertexHtConstraintSatisfier_0065F930@@QAE_NJM@Z"

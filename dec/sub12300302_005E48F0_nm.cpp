@@ -46,10 +46,14 @@ void ApplyEffect_005E48F0(cSC4SimGrid<uint8_t> *gradeMap, cSC4SimGrid<float> *ef
 	int tilesPerCell = effect->GetCellSizeInTiles();
 	float cellSize = effect->GetCellSize();
 	float cellsPerMeter = 1.0f / cellSize;
-	int x0 = (int)((centerX - radius) * cellsPerMeter);
-	int x1 = (int)((centerX + radius) * cellsPerMeter);
-	int z0 = (int)((centerZ - radius) * cellsPerMeter);
-	int z1 = (int)((centerZ + radius) * cellsPerMeter);
+	float minX = (centerX - radius) * cellsPerMeter;
+	int x0 = (int)minX;
+	float maxX = (centerX + radius) * cellsPerMeter;
+	int x1 = (int)maxX;
+	float minZ = (centerZ - radius) * cellsPerMeter;
+	int z0 = (int)minZ;
+	float maxZ = (centerZ + radius) * cellsPerMeter;
+	int z1 = (int)maxZ;
 	if (x0 < 0)
 		x0 = 0;
 	if (x1 >= effect->GetCellCountX())
@@ -105,5 +109,3 @@ void ApplyEffect_005E48F0(cSC4SimGrid<uint8_t> *gradeMap, cSC4SimGrid<float> *ef
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005E48F0

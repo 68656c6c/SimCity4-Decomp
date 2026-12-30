@@ -1,3 +1,6 @@
+"/alternatename:?ULI_8830_004A8830@@YAXPAUE_8830_004A8830@@U1@P6A_NABU1@2@Z@Z=?FUN_004a7700_004A7700@@YAXPAUT16_4A7700_004A7700@@U1@P6A_NABU1@2@Z@Z"
+"/alternatename:?UP@CC@@QAEXXZ=?UpdateCameraPositionParams@cSC4CameraControl_007CC290@@QAEXXZ"
+"/alternatename:?UP_00504980@Air504_00504980@@QAEXM@Z=?UpdatePhysics@cSC4Airplane@@QAEXM@Z"
 "/alternatename:?USB@CC@@QAEXXZ=?UpdateScrollBounds@cSC4CameraControl_007CCC60@@QAEXXZ"
 "/alternatename:?UTMDecodeFrame@@YAXPAX@Z=?DecodeFrame@@YAXPAUsUTM@@@Z"
 "/alternatename:?UZ@CC@@QAEXXZ=?UpdateCameraParams@cSC4CameraControl_007CBE40@@QAEXXZ"
@@ -941,6 +944,3 @@
 "/alternatename:?WriteBase_005E8CD0@G88X_004ADB50@@QAE_NPAUG88S_004ADB50@@@Z=?Write@G162O_005E8CD0@@QAE_NPAUG162St_005E8CD0@@@Z"
 "/alternatename:?WriteBase_006F5850@G80X_006AD250@@QAEXPAUG80S_006AD250@@@Z=?Write@cSC4ProtectionSimulator_006F5850@@QAE_NPAH@Z"
 "/alternatename:?WriteBlob_0064B010@@YAXPAUSt_0064B010@@PAX@Z=?G91Op_005DA8C0@@YAPAUG91O_005DA8C0@@PAU1@PAUG91T_005DA8C0@@@Z"
-"/alternatename:?WriteBlock4x4_008D1030@@YGXPAIHIPBI@Z=_sub_008D0FD0"
-"/alternatename:?WriteBool@@YAXPAUcIGZOStream@@_N@Z=?op5@@YAPAUA5@@PAU1@H@Z"
-"/alternatename:?WriteBool@cGZPersistBinaryWriter@@UAEXPBD_N@Z=?WriteUint8@cGZPersistBinaryWriter@@UAEXPBDE@Z"

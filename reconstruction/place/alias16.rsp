@@ -1,3 +1,4 @@
+"/alternatename:?Erase@M13Tree_0075EBD0_0075EBD0_0075EBD0@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHUM13E_0075EBD0_0075EBD0_0075EBD0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHUM13E_0075EBD0_0075EBD0_0075EBD0@@@_STL@@@2@@_STL@@0@Z=?Erase_0075E3D0@G145T_006002B0_0075E3D0@@QAEXPAUG145N_006002B0_0075E3D0@@0@Z"
 "/alternatename:?Erase@M1_00673CF0@@QAEXPAUTN_00673CF0@@@Z=?Free@gm1255_M_66F620@@QAEXPAUgm1255_N_66F620@@@Z"
 "/alternatename:?Erase@M2_00673CF0@@QAEXPAUTN_00673CF0@@@Z=?_M_erase@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@I@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@I@_STL@@@2@@Z"
 "/alternatename:?Erase@M3_00673CF0@@QAEXPAUTN_00673CF0@@@Z=?F@O1257_00672260@@QAEXPAUT1257_00672260@@@Z"
@@ -822,6 +823,3 @@
 "/alternatename:?F146CopyTrivialB@@YAPAXPBX0PAX@Z=??$__copy_aux@PBUSX006D6880_006D6880@@PAU1@@_STL@@YAPAUSX006D6880_006D6880@@PBU1@0PAU1@ABU__true_type@0@@Z"
 "/alternatename:?F1712A_0091B6CA_00795100@@YA_NPAVcRZString@@@Z=?DoesDirectoryExist@cRZDirectory@@SA_NABVcRZString@@@Z"
 "/alternatename:?F1712B_0091B738_00795100@@YA_NPAVcRZString@@@Z=?MakeDirectoryTree@cRZDirectory@@SA_NABVcRZString@@@Z"
-"/alternatename:?F172Increment_009AA991@@YAPAUcF172SetNode_009AA991@@PAU1@@Z=?G78Inc_0040D4C0@@YAPAUG78N_0040D4C0@@PAU1@@Z"
-"/alternatename:?F172Increment_009ACD43@@YAPAUcF172Node_009ACD43@@PAU1@@Z=?G78Inc_0040D4C0@@YAPAUG78N_0040D4C0@@PAU1@@Z"
-"/alternatename:?F17e0@G155_006C1D10@@QAE_NH@Z=?Set@cOcc270_006C17E0_006C17E0@@QAE_NW4DeveloperType_006C17E0_006C17E0@@@Z"

@@ -483,8 +483,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int stepsAlongX, int
 				field_0x074++;
 			mRowCount++;
 		}
+		filter = 0;   // the original releases it from a second register here (0063A60E), as an assignment does
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00639790

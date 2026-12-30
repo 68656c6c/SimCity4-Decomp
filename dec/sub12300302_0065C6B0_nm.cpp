@@ -226,10 +226,11 @@ bool cSC4UndergroundOccupant::Init(sUndergroundPlacement *placement, int newNetw
 		loader->Load(key, &baseTexture);
 		key.instance = geometryInfo->segmentTexture;
 		loader->Load(key, &segmentTexture);
-		for (int i = 0; i < 6; ++i)
+		int i;
+		for (i = 0; i < 6; ++i)
 			field_0x1cc[i] = 0;
-		for (int side = 0; side < 4; ++side)
-			segments[side].clear();
+		for (i = 0; i < 4; ++i)
+			segments[i].clear();
 		segmentCount = 0;
 		baseVertices.clear();
 		outlineVertices.clear();
@@ -250,16 +251,13 @@ bool cSC4UndergroundOccupant::Init(sUndergroundPlacement *placement, int newNetw
 		}
 		geometryInfo->leftShare[0] = 1.0f;
 		geometryInfo->rightShare[4] = 1.0f;
-		for (int k = 1; k < count; ++k)
+		for (i = 1; i < count; ++i)
 		{
-			geometryInfo->leftShare[k] = width[k] / (width[count - k] + width[k]);
-			geometryInfo->rightShare[count - 1 - k] = geometryInfo->leftShare[k];
+			geometryInfo->leftShare[i] = width[i] / (width[count - i] + width[i]);
+			geometryInfo->rightShare[count - 1 - i] = geometryInfo->leftShare[i];
 		}
 	}
 	return true;
 }
+
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0065C6B0
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0065C6B0
