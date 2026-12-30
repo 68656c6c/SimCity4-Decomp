@@ -5612,8 +5612,8 @@
 00000000 X ?V93@cSCLua@@UAEHHH@Z  # src/game/cGZLua5Thread/SCLuaWrapper2.cpp
 00000000 X ?V95@cSCLua@@UAEXHH@Z  # src/game/cGZLua5Thread/SCLuaWrapper2.cpp
 00000000 X ?V96@cSCLua@@UAEHH@Z  # src/game/cGZLua5Thread/SCLuaWrapper2.cpp
-00000000 X ?CreateThread@cLuaIface@@QAEHPAPAVcSCLua@@IH@Z  # src/game/cGZLua5/LuaThreadIface.cpp
-00000000 X ?GetThreadHost@cLuaIface@@QAEPAVcSCLua@@H@Z  # src/game/cGZLua5/LuaThreadIface.cpp
+00000000 X ?CreateThread@cLuaIface@@QAEHPAPAVcIGZLua5Thread@@IH@Z  # src/game/cGZLua5/LuaThreadIface.cpp
+00000000 X ?GetThreadHost@cLuaIface@@QAEPAVcIGZLua5Thread@@H@Z  # src/game/cGZLua5/LuaThreadIface.cpp
 00000000 X ?KillThread@cLuaIface@@QAE_NH@Z  # src/game/cGZLua5/LuaThreadIface.cpp
 00000000 X ?Pause@cCallA8@@QAE_NXZ  # src/o1/cStubs/TinyStubs93.cpp
 00000000 X ?ChainCall@@YAIPAUcChain@@@Z  # src/o1/cStubs/TinyStubs93.cpp
@@ -5697,7 +5697,7 @@
 00000000 X ?LuaStepHook@@YAXPAUlua_State@@PAUlua_Debug@@@Z  # src/game/cGZLuaScriptServer/LuaDebugService1.cpp
 00000000 X ?PostMsg8AEBC0@@YGXIII@Z  # src/game/cGZLuaScriptServer/LuaDebugService1.cpp
 00000000 X ?PostMsg8AEC60@@YGXI@Z  # src/game/cGZLuaScriptServer/LuaDebugService1.cpp
-00000000 X ?StackDepth@@YGHPAVcSCLua@@@Z  # src/game/cGZLuaScriptServer/LuaDebugService1.cpp
+00000000 X ?StackDepth@@YGHPAVcIGZLua5Thread@@@Z  # src/game/cGZLuaScriptServer/LuaDebugService1.cpp
 00000000 X ?QueryInterface_008AE7D0@Obj4@@QAE_NIPAPAX@Z  # src/game/cGZLuaScriptServer/LuaDebugService1.cpp
 00000000 X ?AddRef_008AE800@Obj4@@QAEIXZ  # src/game/cGZLuaScriptServer/LuaDebugService1.cpp
 00000000 X ?Release_008AE810@Obj4@@QAEIXZ  # src/game/cGZLuaScriptServer/LuaDebugService1.cpp
@@ -31993,7 +31993,7 @@
 00000000 X ?OnTimerTicked@cGZWinToolTipMgr_009D9BB1@@QAE_NPBUcGZMessage@@@Z  # src/o1/cGZWinToolTipMgr/SUB12220154_009D9BB1_MU.cpp
 00000000 X ??_C@_02KHAMJCKP@Sl?$AA@  # src/game/cGZLua5DebugInfo/LuaDbg86_a.cpp
 00000000 X ?F8B1B80@@YG_NPAUDbgObj50@@ABVcIGZString@@HPA_N@Z  # src/game/cGZLua5DebugInfo/LuaDbg86_a.cpp
-00000000 X ?GetPos@cDbgMgr@@QAE_NPAVcSCLua@@HPAVcRZString@@PAH@Z  # src/game/cGZLua5DebugInfo/LuaDbg86_a.cpp
+00000000 X ?GetPos@cDbgMgr@@QAE_NPAVcIGZLua5Thread@@HPAVcRZString@@PAH@Z  # src/game/cGZLua5DebugInfo/LuaDbg86_a.cpp
 00000000 X ?ShouldBreak@cGZLuaScriptServer_008B1E00@@QAE_NPAUDbgObj50@@@Z  # src/game/cGZLua5DebugInfo/LuaDbg86_a.cpp
 00000000 X ??_C@_05GHBMPPEB@guids?$AA@  # src/game/cSC4AdvisorSystem/SUB12220616_0041AAC0_MU.cpp
 00000000 X ??_C@_05OCCDDKFI@g_day?$AA@  # src/game/cSC4AdvisorSystem/SUB12220616_0041AAC0_MU.cpp
@@ -33665,7 +33665,7 @@
 00000000 X ??_7cDebugWindow_008B2AC0@@6B@  # src/game/cDbgWinX/SUB12270125_008B2AC0_MU.cpp
 00000000 X ??_7cDebugWindow_008B2AC0@@6BcWinInterface1_008B2AC0@@@  # src/game/cDbgWinX/SUB12270125_008B2AC0_MU.cpp
 00000000 X ??_7cDebugWindow_008B2AC0@@6BcWindowBase_008B2AC0@@@  # src/game/cDbgWinX/SUB12270125_008B2AC0_MU.cpp
-00000000 X ?CallBoundCommand_008B5B70@@YAHPAUlua_State_008B5B70@@@Z  # src/game/_unsorted/SUB12270125_008B5B70_MU.cpp
+00000000 X ?CallBoundCommand_008B5B70@@YAHPAUlua_State@@@Z  # src/game/_unsorted/SUB12270125_008B5B70_MU.cpp
 00000000 X ?Tint8888_008D08E0@@YAXUTintTarget_008D08E0@@UTintSource_008D08E0@@HUTintHeightColor_008D08E0@@@Z  # src/game/nRZSimGL/SUB12270125_008D08E0_MU.cpp
 00000000 X ?Tint888_008D09C0@@YAXUTintTarget_008D09C0@@UTintSource_008D09C0@@HUTintHeightColor_008D09C0@@@Z  # src/game/_unsorted/SUB12270125_008D09C0_MU.cpp
 00000000 X ??_C@_04MFANEHND@?$DP?$DP?$DP?$DP?$AA@  # src/o1/cRZRadio/SUB12270125_008D490B_MU.cpp
@@ -35297,7 +35297,7 @@
 00000000 X ?GetLuaThreads@@YAPAVcLuaThreads@@PAUlua_State@@@Z  # src/game/nsGZLua5ThreadLib/LuaThreads.cpp
 00000000 X ?GetParentId@cLuaThreads@@QAEHH@Z  # src/game/nsGZLua5ThreadLib/LuaThreads.cpp
 00000000 X ?GetState@cLuaThreads@@QAEPAUlua_State@@H@Z  # src/game/nsGZLua5ThreadLib/LuaThreads.cpp
-00000000 X ?Init@cLuaThreads@@QAE_NPAVcLuaHost@@PAUlua_State@@@Z  # src/game/nsGZLua5ThreadLib/LuaThreads.cpp
+00000000 X ?Init@cLuaThreads@@QAE_NPAVcIGZLua5@@PAUlua_State@@@Z  # src/game/nsGZLua5ThreadLib/LuaThreads.cpp
 00000000 X ?LuaThreadClass@@YAHPAUlua_State@@@Z  # src/game/nsGZLua5ThreadLib/LuaThreads.cpp
 00000000 X ?LuaThreadCreate@@YAHPAUlua_State@@@Z  # src/game/nsGZLua5ThreadLib/LuaThreads.cpp
 00000000 X ?LuaThreadParent@@YAHPAUlua_State@@@Z  # src/game/nsGZLua5ThreadLib/LuaThreads.cpp
@@ -35986,8 +35986,8 @@
 00000000 X ?Refill@cSndBuffer_00877177@@QAEXXZ  # src/o1/cSndStream/SUB12271706_00877177_MU.cpp
 00000000 X ?CreateBuffer@cSndBuffer3D_00878E5D@@UAE_N_N@Z  # src/o1/_unsorted/SUB12271706_00878E5D_MU.cpp
 00000000 X ?OnIdle@cGZFramework_0087A812@@UAEXXZ  # src/o1/cGZFramework/SUB12271706_0087A812_MU.cpp
-00000000 X ?LuaExchangeProperty_00880F50@@YAHPAUlua_State_00880F50@@@Z  # src/game/cSCLua/SUB12271706_00880F50_MU.cpp
-00000000 X ?LuaCallScriptMethod_00881260@@YAHPAUlua_State_00881260@@@Z  # src/game/_unsorted/SUB12271706_00881260_MU.cpp
+00000000 X ?LuaExchangeProperty_00880F50@@YAHPAUlua_State@@@Z  # src/game/cSCLua/SUB12271706_00880F50_MU.cpp
+00000000 X ?LuaCallScriptMethod_00881260@@YAHPAUlua_State@@@Z  # src/game/_unsorted/SUB12271706_00881260_MU.cpp
 00000000 X ?OnGameDataRegistryNotification@cSCLua_00881650@@UAEXPAVcISC4GameDataRegistry_00881650@@W4eNotificationType_00881650@cISC4GameDataRegistryNotification_00881650@@H@Z  # src/game/cSCLuaRegistryNotify/SUB12271706_00881650_MU.cpp
 00000000 X ?MakeFixRec_0089AF4E@@YAXHHPAUFixRec_0089AF4E@@@Z  # src/o1/_unsorted/SUB12271706_0089AF4E_MU.cpp
 00000000 X _fnt_ISECT_008AC012  # src/o1/_unsorted/SUB12271706_008AC012_MU.cpp
@@ -37971,7 +37971,7 @@
 00000000 X ??_C@_0O@NEFKAMPA@File?9related?6?$AA@  # src/game/cGZLua5/SUB12290508_008B9360_MU.cpp
 00000000 X ??_C@_0P@BGEMAKGP@?5?5Thread?5ID?5?3?7?$AA@  # src/game/cGZLua5/SUB12290508_008B9360_MU.cpp
 00000000 X ??_C@_0P@GOCLNBEP@?5Error?5Type?5?3?7?$AA@  # src/game/cGZLua5/SUB12290508_008B9360_MU.cpp
-00000000 X ?default_error_reporter_008B9360@@YAXPAVcIGZLua5Thread_008B9360@@HPBD@Z  # src/game/cGZLua5/SUB12290508_008B9360_MU.cpp
+00000000 X ?default_error_reporter_008B9360@@YAXPAVcIGZLua5Thread@@HPBD@Z  # src/game/cGZLua5/SUB12290508_008B9360_MU.cpp
 00000000 X ?UpdateTransform@cGZDrawContextRenderToHardware_00A646F0@@QAEXXZ  # src/game/cGZDrawContextRenderToHardware/SUB12290508_00A646F0_MU.cpp
 00000000 X ??_C@_0CG@CKMMMJEG@CMpegBase?3?3ProcessHeader?5returni@  # src/o1/cMpegBase/SUB12290508_00A667FE_MU.cpp
 00000000 X ?ProcessHeader@cMpegBase_00A667FE@@QAEHK@Z  # src/o1/cMpegBase/SUB12290508_00A667FE_MU.cpp

@@ -43544,7 +43544,6 @@ $L6758
 ?Init@cLBx184@@QAEAAU1@ABV?$allocator@H@_STL@@@Z
 ?Init@cLBx@@QAEAAU1@ABUcAlloc48@@@Z
 ?Init@cLBxD5@@QAEAAU1@ABD@Z
-?Init@cLuaThreads@@QAE_NPAVcLuaHost@@PAUlua_State@@@Z
 ?Init@cNetCache@@UAE_NXZ
 ?Init@cNet_0081F4A0@@UAE_NXZ
 ?Init@cNotifierF31@@UAEXXZ
@@ -45065,9 +45064,9 @@ $L6758
 ?Lower_00586AC0_005916C0@@YAPADPAD00P6AHH@Z@Z
 ?Lt@d18Key@@QBE_NPBX@Z
 ?Lt_4B5CA0_0081D700@@YA_NPBUStrB_81D_0081D700@@0@Z
-?LuaCallScriptMethod_00881650@@YAHPAUlua_State_00881650@@@Z
+?LuaCallScriptMethod_00881650@@YAHPAUlua_State@@@Z
 ?LuaCreateEffect_00594A30@@YAXXZ
-?LuaExchangeProperty_00881650@@YAHPAUlua_State_00881650@@@Z
+?LuaExchangeProperty_00881650@@YAHPAUlua_State@@@Z
 ?LuaGetUint32Field@@YAXPAVcISCLua@@PBDPAIH@Z
 ?LuaHook_008B32B0@@YAXPAUsLuaThread_008B32B0@@PAX@Z
 ?LuaSetText@@YAHPAUlua_State@@@Z

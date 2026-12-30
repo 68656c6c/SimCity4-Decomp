@@ -24479,7 +24479,7 @@ $L6758
 ?Call@cSCLua@@UAEXHH@Z$D
 ?Call@cThing@@QAEXXZ
 ?Call@cThing_00504FA0@@QAEXXZ
-?CallBoundCommand_008B5B70@@YAHPAUlua_State_008B5B70@@@Z
+?CallBoundCommand_008B5B70@@YAHPAUlua_State@@@Z
 ?CallEach@cSndSystem@@QAE_NP6A_NPAVcIGZUnknown@@II@ZII@Z
 ?CallFirst9@cQP@@QAE_NI@Z
 ?CallFirst@cListsF31@@QAE_NI@Z
@@ -26988,7 +26988,7 @@ $L6758
 ?CreateTextureFromText_005D8330@@YA_NPBDPAPAVcPooledTexture_005D8330@@PAVcIGZFont_005D8330@@PAUtTextSize_005D8330@@PAUtTextRect_005D8330@@_N@Z
 ?CreateTextures@cGfxSys_00991440@@QAE_NI@Z
 ?CreateThread@cGZLua5Main@@UAEHPAPAVcSCLua@@IH@Z
-?CreateThread@cLuaIface@@QAEHPAPAVcSCLua@@IH@Z
+?CreateThread@cLuaIface@@QAEHPAPAVcIGZLua5Thread@@IH@Z
 ?CreateThread@cScriptThreads_008BCD50@@QAEHPAUsScriptState_008BCD50@@II@Z
 ?CreateTimers@cTimerOwner_004E4F60@@QAEXXZ
 ?CreateTitleBar@cGZWinGen_0099A96E@@QAE_NXZ
@@ -54507,7 +54507,7 @@ $L6758
 ?GetPos@SV@@QAEIXZ
 ?GetPos@SVd@@QAEXPAM00@Z
 ?GetPos@SVl10@@QAEXPAM00@Z
-?GetPos@cDbgMgr@@QAE_NPAVcSCLua@@HPAVcRZString@@PAH@Z
+?GetPos@cDbgMgr@@QAE_NPAVcIGZLua5Thread@@HPAVcRZString@@PAH@Z
 ?GetPos@cDbgMgr_008B5880@@QAE_NPAVcSCLua_008B5880@@HPAVcRZString@@PAH@Z
 ?GetPos_004F8030_004F8070@G194_004F8070_004F8070@@QAEXPAUG194V_004F8070_004F8070@@@Z
 ?GetPos_0060D410@NLM887_0060D410@@QAEXPAUILot887_0060D410@@PAULotObj887_0060D410@@PAUPos887_0060D410@@PAH@Z
@@ -55415,7 +55415,7 @@ $L6758
 ?GetThousandSeparator@cRZLanguageUtility@@UAE_NAAVcIGZString@@@Z
 ?GetThreadHandle@cRZThread@@UAEIPAX@Z
 ?GetThreadHost@cGZLua5Main@@UAEPAVcSCLua@@H@Z
-?GetThreadHost@cLuaIface@@QAEPAVcSCLua@@H@Z
+?GetThreadHost@cLuaIface@@QAEPAVcIGZLua5Thread@@H@Z
 ?GetThreadId@cRZScheduler@@UAEIXZ
 ?GetThreadId@cRZThread@@UAEIPAI@Z
 ?GetThrottleForSpeed@cSC4Watercraft@@QAEMABM@Z
@@ -57340,7 +57340,7 @@ $L6758
 ?Init@cLangFonts@@QAE_NXZ
 ?Init@cLazy2F83@@QAE_NXZ
 ?Init@cLineIterator@@QAEXMMMMI@Z
-?Init@cLuaThreads@@QAE_NPAVcLuaHost@@PAUlua_State@@@Z
+?Init@cLuaThreads@@QAE_NPAVcIGZLua5@@PAUlua_State@@@Z
 ?Init@cMgr78_00923367@@UAE_NXZ
 ?Init@cNetCache@@UAE_NXZ
 ?Init@cNet_0081F4A0@@UAE_NXZ
@@ -59827,12 +59827,12 @@ $L6758
 ?Lt@K182_00662810@@QAEIPBU1@@Z
 ?Lt@d18Key@@QBE_NPBX@Z
 ?Lt_4B5CA0_0081D700@@YA_NPBUStrB_81D_0081D700@@0@Z
-?LuaCallScriptMethod_00881260@@YAHPAUlua_State_00881260@@@Z
-?LuaCallScriptMethod_00881650@@YAHPAUlua_State_00881650@@@Z
+?LuaCallScriptMethod_00881260@@YAHPAUlua_State@@@Z
+?LuaCallScriptMethod_00881650@@YAHPAUlua_State@@@Z
 ?LuaCallback@@YA_NHPAULuaPair@@@Z
 ?LuaCreateEffect_00594A30@@YAXXZ
-?LuaExchangeProperty_00880F50@@YAHPAUlua_State_00880F50@@@Z
-?LuaExchangeProperty_00881650@@YAHPAUlua_State_00881650@@@Z
+?LuaExchangeProperty_00880F50@@YAHPAUlua_State@@@Z
+?LuaExchangeProperty_00881650@@YAHPAUlua_State@@@Z
 ?LuaGetUint32Field@@YAXPAVcISCLua@@PBDPAIH@Z
 ?LuaHook_008B32B0@@YAXPAUsLuaThread_008B32B0@@PAX@Z
 ?LuaSetText@@YAHPAUlua_State@@@Z
@@ -75497,7 +75497,7 @@ $L6758
 ?Sprintf_0090f574@@YAXPAUStr836l@@PBDZZ
 ?Srt_00728970@@YAXPAUE@@0H@Z
 ?St@G15A@@QAEXXZ
-?StackDepth@@YGHPAVcSCLua@@@Z
+?StackDepth@@YGHPAVcIGZLua5Thread@@@Z
 ?StandardCityCellToCell@cSC4WeatherSimulator_007255F0@@UAEXHHPAH0@Z
 ?Start@Amb_004E8EA0_004E8EA0@@QAE_NPAUOcc_004E8EA0_004E8EA0@@I_N@Z
 ?Start@Balloon879_00430360@@QAEXXZ
@@ -83058,7 +83058,7 @@ $L6758
 ?decoderef@@YAIPBEPAIPAE@Z
 ?decomp_A25A40_00A25A40@@YAHPAXPAK@Z
 ?decr@_Locale_impl@_STL@@UAEXXZ
-?default_error_reporter_008B9360@@YAXPAVcIGZLua5Thread_008B9360@@HPBD@Z
+?default_error_reporter_008B9360@@YAXPAVcIGZLua5Thread@@HPBD@Z
 ?del@C2@@QAEPAU1@E@Z
 ?del@G13Q@@QAEPAU1@E@Z
 ?del@gm1270_Cam7CC@@QAEPAU1@E@Z

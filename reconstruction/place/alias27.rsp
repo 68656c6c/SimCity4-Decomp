@@ -351,7 +351,7 @@
 "/alternatename:?GetPortByte@cRZINetSocketAddress@@QBEEH@Z=?GetByte@cGZKeyPart_0081E770@@QAEEH@Z"
 "/alternatename:?GetPortTypeByID_006EA0E0@cSC4PortDeveloper_006EA0E0@@QAE_NIPAH@Z=?getPortTypeByID@PDev69_006E9250@@QAE_NIPAH@Z"
 "/alternatename:?GetPortUsageValues@cSC4PortDeveloper@@QAE_NPAVcISC4Lot@@PAI1@Z=?F@D_006E9770@@QAE_NPAULot_006E9770@@PAI1@Z"
-"/alternatename:?GetPos@cDbgMgr_008B5880@@QAE_NPAVcSCLua_008B5880@@HPAVcRZString@@PAH@Z=?GetPos@cDbgMgr@@QAE_NPAVcSCLua@@HPAVcRZString@@PAH@Z"
+"/alternatename:?GetPos@cDbgMgr_008B5880@@QAE_NPAVcSCLua_008B5880@@HPAVcRZString@@PAH@Z=?GetPos@cDbgMgr@@QAE_NPAVcIGZLua5Thread@@HPAVcRZString@@PAH@Z"
 "/alternatename:?GetPos_004F8030_004F8070@G194_004F8070_004F8070@@QAEXPAUG194V_004F8070_004F8070@@@Z=?FUN_004f8030@@YIXHHPAI@Z"
 "/alternatename:?GetPos_0060D410@NLM887_0060D410@@QAEXPAUILot887_0060D410@@PAULotObj887_0060D410@@PAUPos887_0060D410@@PAH@Z=?GetObjectPlacement@cSC4NetworkLotManager_0060C9B0@@QAEXPAVcISC4NetworkLot_0060C9B0@@ABUcLotConfigurationObject_0060C9B0@@AAUcS3DVector3_0060C9B0@@AAH@Z"
 "/alternatename:?GetPosition@cGZDBReadRecordPackedFile@@UAEIXZ=?GetParentWin@cGZWin@@UAEPAVcIGZWin@@XZ"

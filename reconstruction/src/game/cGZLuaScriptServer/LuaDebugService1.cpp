@@ -1,3 +1,4 @@
+#include "cIGZLua5Thread.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
@@ -15,50 +16,10 @@ int lua_getstack(lua_State *L, int level, lua_Debug *ar);
 int lua_getinfo(lua_State *L, const char *what, lua_Debug *ar);
 int lua_yield(lua_State *L, int nresults);
 }
-typedef int (*lua_CFunction)(lua_State *L);
 
 struct sDbgCtx { char pad_0xad[0x49]; char flag; char pad_0xad2[2]; int line; };
 
-// cSCLua slots (see LuaThreads.cpp)
-class cSCLua : public Fill<4>
-{
-public:
-	virtual lua_State *GetContext() = 0;      // 4
-	virtual sDbgCtx *GetUserContext() = 0;          // 5
-	virtual void s6() = 0; virtual void s7() = 0; virtual void s8() = 0; virtual void s9() = 0;
-	virtual int V10() = 0;
-	virtual void s11() = 0; virtual void s12() = 0; virtual void s13() = 0;
-	virtual int GetTop() = 0;               // 14
-	virtual void SetTop(int idx) = 0;       // 15
-	virtual void PushValue(int idx) = 0;    // 16
-	virtual void Remove(int idx) = 0;       // 17
-	virtual void Insert(int idx) = 0;       // 18
-	virtual void Pop(int n) = 0;            // 19
-	virtual void s20() = 0; virtual void s21() = 0; virtual void s22() = 0;
-	virtual int Type(int idx) = 0;          // 23
-	virtual void s24() = 0; virtual void s25() = 0; virtual void s26() = 0; virtual void s27() = 0;
-	virtual void s28() = 0; virtual void s29() = 0; virtual void s30() = 0; virtual void s31() = 0;
-	virtual void s32() = 0; virtual void s33() = 0; virtual void s34() = 0; virtual void s35() = 0;
-	virtual void s36() = 0; virtual void s37() = 0; virtual void s38() = 0; virtual void s39() = 0;
-	virtual void s40() = 0; virtual void s41() = 0; virtual void s42() = 0; virtual void s43() = 0;
-	virtual void s44() = 0; virtual void s45() = 0; virtual void s46() = 0; virtual void s47() = 0;
-	virtual void PushNil() = 0; virtual void s49() = 0; virtual void s50() = 0;
-	virtual void PushString(const char *s) = 0;                    // 51
-	virtual void PushCClosure(lua_CFunction fn, int n) = 0;        // 52
-	virtual void s53() = 0;
-	virtual void PushLightUserData(void *p) = 0;                   // 54
-	virtual void *NewUserData(unsigned sz) = 0;                    // 55
-	virtual void PushNewTable() = 0;                                   // 56
-	virtual void s57() = 0;
-	virtual void RawGet(int idx) = 0;                              // 58
-	virtual void s59() = 0; virtual void s60() = 0; virtual void s61() = 0; virtual void s62() = 0;
-	virtual void s63() = 0; virtual void s64() = 0;
-	virtual void RawSet(int idx) = 0;                              // 65
-	virtual void s66() = 0; virtual void s67() = 0;
-	virtual void SetMetaTable(int idx) = 0;                        // 68
-};
-
-inline cSCLua *LuaHostOf(lua_State *L) { return ((cSCLua **)L)[-1]; }
+inline cIGZLua5Thread *LuaHostOf(lua_State *L) { return ((cIGZLua5Thread **)L)[-1]; }
 
 class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cRZRect; struct cRZPoint;
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
@@ -307,7 +268,7 @@ struct cIGZMessageService : public Fill<4> { virtual void Post(cMsgStd *m, bool 
 
 typedef cSvcP<cIGZMessageService, 0x652294c7, 0x4fa845b> cMsgSvcP;
 
-struct cHolder3 : Fill<3> { virtual cSCLua *GetLua() = 0; };
+struct cHolder3 : Fill<3> { virtual cIGZLua5Thread *GetLua() = 0; };
 
 struct Obj
 {
@@ -361,7 +322,7 @@ struct Obj4
 };
 
 #pragma code_seg(".text$008AE780")
-int __stdcall StackDepth(cSCLua *s)
+int __stdcall StackDepth(cIGZLua5Thread *s)
 {
 	lua_Debug ar;
 	int level = 0;
@@ -374,10 +335,10 @@ int __stdcall StackDepth(cSCLua *s)
 #pragma code_seg(".text$008AE850")
 void LuaStepHook(lua_State *L, lua_Debug *ar)
 {
-	cSCLua *host = LuaHostOf(L);
+	cIGZLua5Thread *host = LuaHostOf(L);
 	if (host)
 	{
-		sDbgCtx *ctx = host->GetUserContext();
+		sDbgCtx *ctx = static_cast<sDbgCtx *>(host->GetUserContext());
 		if (ctx && L->nCcalls == 0 && ctx->flag)
 		{
 			lua_getinfo(L, "l", ar);
@@ -393,7 +354,7 @@ void LuaStepHook(lua_State *L, lua_Debug *ar)
 #pragma code_seg(".text$008AE8B0")
 int ArgIndex(lua_State *L)
 {
-	cSCLua *s = LuaHostOf(L);
+	cIGZLua5Thread *s = LuaHostOf(L);
 	if (s && s->GetTop() > 0)
 	{
 		s->PushLightUserData(s);
@@ -581,9 +542,9 @@ void __stdcall PostMsg8AEC60(uint32_t d1)
 #pragma code_seg(".text$008AECF0")
 int Obj::GetCurrentRunningScriptID()
 {
-	cSCLua **h = FLD(cSCLua **, 0x48);
+	cIGZLua5Thread **h = FLD(cIGZLua5Thread **, 0x48);
 	if (h && *h)
-		return (*h)->V10();
+		return (*h)->GetID();
 	return -1;
 }
 
@@ -593,10 +554,10 @@ bool Obj::fn8AED10()
 	cHolder3 *h = FLD(cHolder3 *, 0x34);
 	if (h)
 	{
-		cSCLua *s = h->GetLua();
+		cIGZLua5Thread *s = h->GetLua();
 		int top = s->GetTop();
 		s->PushString("arg");
-		s->NewUserData(1);
+		s->PushNewUserData(1);
 		s->PushValue(-1);
 		s->Insert(-3);
 		s->RawSet(-10001);
