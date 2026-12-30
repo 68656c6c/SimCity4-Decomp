@@ -170,7 +170,7 @@
 "/alternatename:?GetNext@cRandomCellIterator_006EE110@@QAE_NPAH0@Z=?GetNext@RandomIterator_0049CB10@@QAE_NPAH0@Z"
 "/alternatename:?GetNext@cRandomCellIterator_006F6A70@@QAE_NPAH0@Z=?GetNext@RandomIterator_0049CB10@@QAE_NPAH0@Z"
 "/alternatename:?GetNext@cRandomIterator_00709200@@QAE_NAAH0@Z=?GetNext@RandomIterator_0049CB10@@QAE_NPAH0@Z"
-"/alternatename:?GetNext@cS3DTriangleIterator_00803370@@QAE_NPAH@Z=@FUN_0080b420_0080B420@12"
+"/alternatename:?GetNext@cS3DTriangleIterator_00803370@@QAE_NPAH@Z=?FUN_0080b420@S80B_0080B420@@QAE_NPAX@Z"
 "/alternatename:?GetNext@cSC4CompressedRouteReader@@QAE_NPAUtRouteCell@@@Z=?GetNext@cSC4CompressedRouteReader_006D6510@@QAE_NPAUsRouteCell_006D6510@@@Z"
 "/alternatename:?GetNext@cSC4CompressedRouteReader_004C38D0@@QAE_NPAUcRouteCell_004C38D0@@@Z=?GetNext@cSC4CompressedRouteReader_006D6510@@QAE_NPAUsRouteCell_006D6510@@@Z"
 "/alternatename:?GetNext@cSC4CompressedRouteReader_0056FD60@@QAE_NPAUsRouteCell_0056FD60@@@Z=?GetNext@cSC4CompressedRouteReader_006D6510@@QAE_NPAUsRouteCell_006D6510@@@Z"

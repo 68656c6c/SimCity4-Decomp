@@ -69,17 +69,27 @@ public:
 	virtual bool m4c(unsigned v);
 };
 
-struct SubZ_009999BA
+class cWinBase_009999BA : public cIParent_009999BA { char pad_0x04[0xd4]; };
+class cICreator_009999BA   // at +0xD8 of the whole object: vtable 0x00ADC5F8
 {
-	char pad_0xad[0xd8];
-	bool f9999BA(unsigned a, bool b, bool c, RectP_009999BA *r);
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+	virtual bool f9999BA(unsigned a, bool b, bool c, RectP_009999BA *r) = 0;   // slot 29
+};
+class SubZ_009999BA : public cWinBase_009999BA, public cICreator_009999BA
+{
+public:
+	virtual bool f9999BA(unsigned a, bool b, bool c, RectP_009999BA *r);
 };
 
 #pragma code_seg(".text$009999BA")
 bool SubZ_009999BA::f9999BA(unsigned a, bool b, bool c, RectP_009999BA *r)
 {
-	cIParent_009999BA *w = (cIParent_009999BA *)((char *)this - 0xd8);
-	if (w->m4c(a))
+	if (m4c(a))
 		return false;
 	cIObjZ_009999BA *obj;
 	if (GZCOM()->GetClassObject(0xc2afa76e, 0xc2afa76f, (void **)&obj))
@@ -95,9 +105,9 @@ bool SubZ_009999BA::f9999BA(unsigned a, bool b, bool c, RectP_009999BA *r)
 		obj->m20(y);
 		obj->m48(b);
 		obj->m30(c);
-		if (!w->m38(win))
+		if (!m38(win))
 		{
-			w->m18()->m5c(win);
+			m18()->m5c(win);
 			obj->Release();
 			obj = 0;
 			return false;
