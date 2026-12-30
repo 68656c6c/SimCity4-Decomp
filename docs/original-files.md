@@ -264,6 +264,7 @@ private copy.
     ./sc4 ifaces plan [NAME ...] [--out F.tsv]     per interface: copies, copies that fit, kinds of conflict; changes nothing
     ./sc4 ifaces show cISC4Lot                     the candidate, and what each copy says against it
     ./sc4 ifaces write .local/ifaces               candidates of the interfaces whose copies fit, never into reconstruction/
+    ./sc4 ifaces write .local/ifaces --self-contained      only those whose outside types are all settled (below)
     ./sc4 ifaces plan --program                    also what each slot pops in work/reference.exe
 
 **Nothing here was compiled.** A candidate is a proposal. The next step is the owner's: read a header against its copies
@@ -293,10 +294,110 @@ How a candidate is made:
 - No `= 0` unless `--pure`. AGENTS.md has a class avoid pure virtuals because they reference `__purecall`; the reviewed headers in
   `reconstruction/include` do use `= 0`, and 1,929 of the private copies do. Which form keeps the objects equal is for
   `adopt run` to find out: it can differ per source (a source that constructs an implementation needs the form its copy had).
-- Classes used by pointer or reference are declared in front. Other types (enums, `SC4Percentage`, `SC4Rect<int>`, a class by value)
-  are listed in a comment: the header does not compile until they come from somewhere. 108 of the 163 candidates have such a line.
+- The types a candidate names and does not define are settled one by one, see "Outside types" below. `>>` at the end of two
+  template argument lists is written `> >`, as cl 13.10 needs it (18 lines in 8 headers).
 - Written flat on `cIGZUnknown`. Where the whole table of another interface is the start of this one, a comment says so
   (`cIGZMessage2Standard` starts like `cIGZMessage2`): whether to derive is the reviewer's call.
+
+### Outside types: making a candidate compile on its own
+
+A tester compiled each of the 163 candidates alone (included in an otherwise empty source): 57 compiled. The others named
+types that came from nowhere. The first errors were C2061 in 57 (an undeclared name as the type of a parameter:
+`cIGZFile.h(13)` `AccessMode`), C2143 in 25 (an undeclared template, where `<` follows the name, or an undeclared return
+type followed by `*` or `&`), C2146 in 18 (an undeclared return type followed by the name of the function:
+`cIGZFont.h(20)`, `Style GetStyle()`), C2653 in 5 and C2027 in 2 (a nested name, `cGZBufferColorType::eColorType`, whose outer
+type is unknown or only declared). Read with the check described below, the headers of that day give 56 that pass and first
+failures of the same kinds in nearly the same numbers (54 parameters, 29 templates or return types before `*`, 17 return
+types, 7 nested names), which is what the check is worth as a stand-in for the compiler.
+
+Each outside name is now settled by the first of these rules that applies. `./sc4 ifaces show <name>` lists every name
+with its rule and the evidence; the header carries the same on the line of each include and declaration.
+
+| rule | when | what is written |
+|---|---|---|
+| 1 | a header in `reconstruction/include` defines the name at file level (read with the scanner; a class head written twice under `#ifdef` counts; a type inside a namespace does not) | `#include "<header>"`. A header in a folder (`models/`) is the class of one group of sources, which others define differently: the name is declared with that header's keyword and the header is not included. With `--forward-shared` every class that is only used by pointer or reference is declared instead of included. |
+| 2 | another candidate that is written defines it | `class X;`; `#include "X.h"` only where the table passes it by value. No cycles of includes arise. |
+| 3 | used by pointer or reference only, and declared or defined somewhere below `reconstruction/src` or `reconstruction/include` | `class X;` or `struct X;` (the letter after the `?A` of a linker name depends on it: V for class, U for struct), with the keyword most of those declarations and definitions have. The counts are in the comment when they are not all one; a tie is written `class` and called a guess. A template gets `template <class T1, ...> class X;` with as many parameters as the table gives arguments. |
+| 3v | passed or returned by value, the sources that hold a copy of the interface know it as a class or struct, and rule 4 finds no body | declared only. The language allows a function to be declared with an incomplete class by value, so the header compiles; a source that calls or implements the slot has to have the definition. |
+| 3g | nothing in the repository declares it | `class` for a name that starts `cI`, `cGZ`, `cRZ`, `cSC4` or `cS3D`; for any other name used only by pointer or reference `struct`, and `class` for a template (`SC4Vector<T>`, `SC4List<T>`). These are guesses, and each says so on its line and in a line at the top of the header. `--strict` keeps only the five prefixes. A name by value that nothing declares is never declared on a guess: it is most likely an enum. |
+| 4 | an enum, typedef or struct by value, defined at file level in the sources that hold a copy of an interface using it | when the most common definition (address suffixes, comments and whitespace aside) is at least half of at least 2, which is the rule of `struct adopt candidates`: a type header `types/<name>.h` with the same kind of comment block, included. Every name that body uses has to be settled too (a shared header, the library, a declaration, another type header), else no type header is written. Definitions elsewhere in the tree do not count: `Type` and `Style` are something else in every corner of it. |
+| 4b | no definition anywhere | the type the private copies write in that place: at least 3 copies declare the slot under the table's name with as many arguments, and two thirds of them give one plain type (words of the language and of `gzcom.h`, or a typedef of an integer that has a type header; an integer of at most 4 bytes where the table has a type by value, a pointer or reference where it has one). The line says `argument 1 uint32_t in 76 of 76 private copies, the table has AccessMode`. It is the rule of the return types, applied to an argument, and only to a name nothing else settles. Every place of the name in the interface has to qualify, and two overloads must not become one. No enum is invented. |
+| 5 | `Outer::Inner` | the outer type has to be complete (rule 1 or 4) and has to have the inner name; otherwise rule 4b, otherwise not settled. A candidate never declares nested types, so a name nested in another interface (`cISC4BuildingOccupant::WealthType`) is settled only by rule 4b. |
+| 6 | `size_t`, `intptr_t`, `HWND`, `WPARAM`, `std::vector`, `std::pair` ... | `<stddef.h>`, `<windows.h>`, `<vector>`, `<utility>` ..., as the shared headers include them. That `<stddef.h>` of cl 13.10 has `intptr_t` is taken as known, not looked up: 38 of the 39 sources that use the name have no typedef for it, and `GLDriver.h` has one after including `<stddef.h>`. |
+| 7 | none of the above | the header is written as before, says `NOT SELF-CONTAINED` at the top with each name and why, and settles the rest. |
+
+Two words the tool uses, neither of which means "compiles":
+
+- **self-contained**: the tool's reckoning. Every outside name of the header is settled, and so is every candidate it includes.
+- **names resolve in order**: a second reading of what was written. Each header is read with everything it includes, file
+  by file in include order; every type name in a slot, and every name in a type header's body, has to be declared above its
+  use. A header of `reconstruction/include` is trusted for all its file-level names, a header of the compiler or library for
+  the names the tool knows it for. It also reports a name that is a typedef in one place and a class in another, a class used
+  as a template, and an include that is neither in the written set nor in `reconstruction/include`. It caught one real
+  mistake of the first version: `GLDriver.h` defines `cIGZGDriver` inside a namespace, so including it does not bring the name.
+
+On 30 December 2026 (commit 24ae5702 plus this tool), of the 163 candidates:
+
+| | |
+|---|---|
+| self-contained, and names resolve in order | 108 (the two agree on every header); 6 of them name no outside type |
+| of those, without any guessed keyword | 72; 36 declare at least one name on a guess |
+| with `--strict` | 80 self-contained, 8 of them with a guess (a prefix, or a tie) |
+| not self-contained | 55, kept from it by 80 different names |
+| names settled, by rule (a name counts once per header) | 1: 144, 2: 234, 3: 167, 3v: 14, 3g: 118, 4: 2, 4b: 29, 6: 35 |
+| type headers written | 1 (`types/u32.h`: `typedef unsigned int u32;`, 5 of 5 definitions next to `cIGZRadio`) |
+| headers with an argument written as the copies have it (4b) | 18 |
+| the settled header laid out again by the scanner | as the table says in all 163; one that did not would be written as before |
+
+What is left: 80 names, nearly all enums that are passed by value and that no source defines or declares, in slots that fewer
+than 3 copies declare. The ones that block most: `cISC4BuildingOccupant::WealthType` 6 headers, `cISC4ZoneManager::ZoneType` 5,
+`Type`, `cISC4BuildingDevelopmentSimulator::DeveloperType`, `cISC4BuildingOccupant::PurposeType` and `ePortGrowthStages` 2 each,
+the rest one header each (`plan` prints the list; `plan --out F.tsv` has the names per interface). They need the enum from
+somewhere: a reader who knows the values, or the public gzcom-dll headers.
+
+Where the evidence was split and a choice was made:
+
+- Rule 1 against a forward declaration. 54 candidates include `cIGZString.h` although most only pass a reference. An include
+  makes `adopt run` take the private copies of every type of that header out of a source as well, which is more to go wrong
+  per source; a declaration leaves them alone. `--forward-shared` writes the declaration. Both sets are self-contained (108);
+  which one keeps more sources equal is for the tester to measure.
+- `models/GZPersistResourceKey.h` defines `cGZPersistResourceKey` as a plain aggregate, "the majority lineage" by its own comment.
+  24 candidates use the key by reference: it is declared `struct`, not included. `models/RZFile.h` has its own `cIGZFile`; the
+  candidate `cIGZFile.h` goes first (rule 2).
+- Keywords that are close: `cIGZCanvas` class 9, struct 3; `cSC4OccupantGroupTemplate` class 3, struct 2; `cLocation` struct 6,
+  class 4; `cS3DTextureBinding` struct 4, class 3; `tControllerTime` struct 2, class 1; `cS3DModelData` 1 to 1, written `class`.
+  82 declarations in all are written from counts that are not unanimous; each has its counts on the line.
+- `SC4Rect<T>`, `SC4Point<T>`, `SC4CellRegion<T>` are templates in the table; the sources define structs of those names (`SC4Rect`
+  28 times as a struct, once as a class). The candidates declare a template with the keyword of the sources. A source whose
+  private `SC4Rect` is no template cannot take such a header as it is.
+- `cISC4SimGrid` is an interface of the table and a template wherever another interface uses it (`cISC4SimGrid<uint8_t> *`,
+  15 headers). Those declare `template <class T1> class cISC4SimGrid;`; `cISC4SimGrid.h` itself is written as a class with the
+  unsettled name `T`, and the two cannot be included together.
+- `SC4Percentage` by value (11 headers): 19 definitions next to the interfaces, 10 different, the most common 7 times. No type
+  header; declared `struct` (38 to 8).
+- `tSpinnerFlag` of `cIGZWinSpinner`: 6 copies write `int32_t`, 4 `uint32_t`. Both are 4 bytes, but neither has two thirds, so it
+  stays unsettled.
+
+Limits. The check reads names, not C++: it does not know access, overload resolution, default arguments, macros of
+`<windows.h>` that rename a method, or what a library header really declares. A declared name can still be the wrong kind
+of thing (a `struct` declaration for what is an enum in some source fails there, in that source, when the header is adopted).
+Rule 3g and the keyword counts decide linker names of functions that take the type, which no object check of a pure
+interface sees; they matter when a class that implements the interface adopts the header.
+
+What a tester should run:
+
+    ./sc4 ifaces write .local/ifaces                       # 163 headers and types/u32.h; prints both counts
+    ./sc4 ifaces write .local/ifaces-own --self-contained  # the 108 alone
+    # 1. each header of .local/ifaces alone: a source that is `#include "<name>.h"` and nothing else, with
+    #    -I reconstruction/include -I .local/ifaces. Expected: the 108 compile, the 55 fail on the names their top comment lists.
+    #    A header of the 108 that fails, and one of the 55 that compiles, are both findings against the check.
+    #    Look first at the 30 headers with <stddef.h> (28 of them for intptr_t), and at cIGZWinProcFilterW32.h (<windows.h>).
+    # 2. the same for --forward-shared and for --strict (80), to see what the guesses cost.
+    # 3. for a sample, in a test worktree: copy the header (and types/ if it includes one, and the candidates it includes)
+    #    into reconstruction/include, commit, then
+    ./sc4 struct adopt run <header> --limit 20 --spread
+    #    Compare a header that includes cIGZString.h with its --forward-shared form, and one with a 4b line
+    #    (cIGZFile.h, 82 copies) with one without.
 
 How a copy is compared: it is laid out with its bases as cl would, then slot by slot. `longer` (more slots than the table),
 `shift` (its names stand N slots off, all by the same N), `moved`, `overload` (the overloads of a name in another order) and

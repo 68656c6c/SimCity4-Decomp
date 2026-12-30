@@ -261,6 +261,278 @@ class Returns(unittest.TestCase):
         self.assertIn('class cIGZString;', row['candidate'].text)
 
 
+def face(name, body, pre='#include "gzcom.h"\n'):
+    """a source with a private copy of an interface on cIGZUnknown"""
+    return pre + 'class %s : public cIGZUnknown\n{\npublic:\n%s};\nint f() { return 1; }\n' % (name, body)
+
+
+def solved(faces, files, **how):
+    """({interface: row with 'out'}, root) of a small repository"""
+    root = tree(files, faces)
+    rows = I.survey(root=root)
+    I.solve(rows, 0.8, root=root, **how)
+    return {r['name']: r for r in rows}, root
+
+
+def rule(row, name):
+    return next((x.rule, x.kind, x.line) for x in row['out']['res'] if x.name == name)
+
+
+class Uses(unittest.TestCase):
+    def test_by_value_and_by_reference(self):
+        u = lambda t: sorted(I.type_uses(I.tidy(t)))
+        self.assertEqual(u('const cIGZString&'), [('cIGZString', False, 0)])
+        self.assertEqual(u('SC4Percentage'), [('SC4Percentage', True, 0)])
+        self.assertEqual(u('unsigned int'), [])
+        self.assertEqual(u('cIGZFile::AccessMode'), [('cIGZFile::AccessMode', True, 0)])
+        self.assertEqual(u('SC4Vector < cISC4Lot* >&'), [('SC4Vector', False, 1), ('cISC4Lot', False, 0)])
+        self.assertEqual(u('cRZAutoRefCount < cISC4City >'), [('cISC4City', True, 0), ('cRZAutoRefCount', True, 1)])
+        self.assertEqual(u('SC4Map < int32_t , cRZAutoRefCount < cISC4Advisor > >&'), [('SC4Map', False, 2), ('cISC4Advisor', False, 0), ('cRZAutoRefCount', False, 1)])
+        self.assertEqual(u('std :: vector < Item >*'), [('Item', False, 0), ('std::vector', False, 1)])
+        self.assertEqual(u('char const* (* ) ( lua_State* , Mode )'), [('Mode', False, 0), ('lua_State', False, 0)])          # all of a pointer to function may be incomplete
+
+    def test_two_closing_brackets_are_written_apart(self):
+        self.assertEqual(I.spaced('virtual SC4List<SC4Point<int>> &Get(A<B<C>>);'), 'virtual SC4List<SC4Point<int> > &Get(A<B<C> >);')
+        self.assertEqual(I.spaced('virtual void operator>>(int);'), 'virtual void operator>>(int);')
+        rows, _ = solved({'cIA': UNK + [('Get', 'SC4List < SC4Point < int > >&', 'void')]}, {'game/a/a.cpp': face('cIA', '\tvirtual void Get(void *l);\n')})
+        self.assertIn('\tvirtual void Get(SC4List<SC4Point<int> > &);\t// slot 3\n', rows['cIA']['out']['text'])
+        self.assertFalse(rows['cIA']['out']['fallback'])
+
+
+class Rules(unittest.TestCase):
+    """one test for each rule that settles an outside name, in the order of the module text"""
+
+    def test_1_a_shared_header_defines_it(self):
+        string = ('#pragma once\n#include "gzcom.h"\n#ifdef GZ_STRING_NOVTABLE\nclass __declspec(novtable) cIGZString\n#else\nclass cIGZString\n#endif\n'
+                  ' : public cIGZUnknown\n{\npublic:\n\tvirtual int Length() = 0;\n};\n')
+        files = {'game/a/a.cpp': face('cIA', '\tvirtual void Name(cIGZString &s);\n\tvirtual void Key(cGZKey &k);\n\tvirtual void Hidden(cInner *p);\n'),
+                 '../include/cIGZString.h': string, '../include/models/GZKey.h': 'struct cGZKey { int a; };\n',
+                 '../include/Deep.h': 'namespace n\n{\nclass cInner { int a; };\n}\n'}
+        faces = {'cIA': UNK + [('Name', 'cIGZString&', 'void'), ('Key', 'cGZKey&', 'void'), ('Hidden', 'cInner*', 'void')]}
+        rows, root = solved(faces, files)
+        self.assertEqual(rule(rows['cIA'], 'cIGZString'), ('1', 'include', '#include "cIGZString.h"'))            # the head is written twice under #ifdef
+        self.assertEqual(rule(rows['cIA'], 'cGZKey'), ('1', 'forward', 'struct cGZKey;'))                          # models/: one lineage, declared only
+        self.assertEqual(rule(rows['cIA'], 'cInner')[:2], ('3', 'forward'))                                        # in a namespace: the header does not bring the name
+        text = rows['cIA']['out']['text']
+        self.assertIn('#include "gzcom.h"\n#include "cIGZString.h"\t// cIGZString, rule 1: cIGZString.h defines it\n\n', text)
+        self.assertTrue(rows['cIA']['out']['own'])
+        rows, _ = solved(faces, files, forward_shared=True)
+        self.assertEqual(rule(rows['cIA'], 'cIGZString'), ('1', 'forward', 'class cIGZString;'))
+
+    def test_2_another_candidate_defines_it(self):
+        faces = {'cIA': UNK + [('Other', '', 'cIB*'), ('Take', 'cIB', 'void'), ('Third', 'cIC&', 'void')],
+                 'cIB': UNK + [('Back', 'cIA*', 'void'), ('Kind', 'Nowhere', 'void')], 'cIC': UNK + [('Self', 'cIC*', 'void')],
+                 'cID': UNK + [('Third', 'cIC&', 'void'), ('First', 'cIA*', 'void')], 'cINone': UNK + [('Run', '', 'void')]}
+        files = {'game/a/a.cpp': face('cIA', '\tvirtual void *Other();\n'), 'game/a/b.cpp': face('cIB', '\tvirtual void Back(void *a);\n'),
+                 'game/a/c.cpp': face('cIC', '\tvirtual void Self(void *a);\n'), 'game/a/d.cpp': face('cID', '\tvirtual void Third(void *a);\n')}
+        rows, root = solved(faces, files)
+        self.assertEqual(rule(rows['cIA'], 'cIB'), ('2', 'include', '#include "cIB.h"'))                           # by value somewhere: complete
+        self.assertEqual(rule(rows['cIA'], 'cIC'), ('2', 'forward', 'class cIC;'))
+        self.assertEqual(rule(rows['cIB'], 'cIA'), ('2', 'forward', 'class cIA;'))                                 # no cycle of includes
+        self.assertEqual(rows['cIC']['out']['res'], [])                                                            # its own name is no outside name
+        self.assertEqual((rows['cIB']['out']['unresolved'], rows['cIB']['out']['own']), (['Nowhere'], False))
+        self.assertEqual((rows['cIA']['out']['unresolved'], rows['cIA']['out']['own']), ([], False))               # it includes one that is not self-contained
+        self.assertTrue(rows['cID']['out']['own'])                                                                 # a declaration does not need the other header
+        self.assertNotIn('out', rows['cINone'])                                                                    # no copy: not written, so no candidate to lean on
+        out = os.path.join(root, 'out')
+        self.assertEqual(I.write(out, list(rows.values()), 0.8, root=root, only_own=True), ['cIC', 'cID'])
+        self.assertEqual(sorted(os.listdir(out)), ['cIC.h', 'cID.h'])
+        self.assertEqual(I.check_written(['cIC', 'cID'], I.read_in(out), root), {'cIC': [], 'cID': []})
+
+    def test_3_a_declaration_with_the_keyword_of_the_tree(self):
+        faces = {'cIA': UNK + [('A', 'cRZThing*, cS3DOne&, tPlain*, cSC4Split*, cRZNew**', 'void'), ('B', 'tValue', 'tKnown')]}
+        files = {'game/a/a.cpp': face('cIA', '\tvirtual void A();\n', '#include "gzcom.h"\nstruct tKnown { int a; int b; };\n'),
+                 'game/a/b.cpp': 'struct cRZThing;\nstruct cRZThing { int a; };\nclass cRZThing_00401000 { int b; };\nstruct cS3DOne;\nclass cSC4Split;\nstruct cSC4Split { int a; };\n'}
+        rows, _ = solved(faces, files)
+        r = rows['cIA']
+        self.assertEqual(rule(r, 'cRZThing'), ('3', 'forward', 'struct cRZThing;'))
+        self.assertIn('struct cRZThing;\t// rule 3: class 1, struct 2 over the sources and headers\n', r['out']['text'])     # not unanimous: the counts
+        self.assertIn('struct cS3DOne;\t// rule 3: every declaration says struct (1)\n', r['out']['text'])
+        self.assertIn('class cSC4Split;\t// rule 3, a guess: class 1, struct 1 over the sources and headers: a tie, class written\n', r['out']['text'])
+        self.assertIn('class cRZNew;\t// rule 3g, a guess: nothing declares it; `class` is a guess from its prefix\n', r['out']['text'])
+        self.assertIn('struct tPlain;\t// rule 3g, a guess: nothing declares it; `struct` is a guess\n', r['out']['text'])
+        self.assertEqual(rule(r, 'tKnown'), ('3v', 'forward', 'struct tKnown;'))                 # by value, a struct where the interface is: declared only
+        self.assertEqual(r['out']['unresolved'], ['tValue'])                                     # by value and unknown: never declared on a guess
+        self.assertIn('// NOT SELF-CONTAINED: nothing in the repository settles tValue.\n', r['out']['text'])
+        self.assertIn('// Guessed keywords (nothing declares the name, or the declarations are split): cRZNew, cSC4Split, tPlain.\n', r['out']['text'])
+        rows, _ = solved(faces, files, strict=True)
+        self.assertEqual(rows['cIA']['out']['unresolved'], ['tPlain', 'tValue'])                 # --strict: a guess only for the prefixes
+        self.assertEqual(rule(rows['cIA'], 'cRZNew')[0], '3g')
+
+    def test_3_templates(self):
+        faces = {'cIA': UNK + [('A', 'SC4Vector < int >&, SC4Map < int , cIA* >*, SC4Rect < int >&', 'cIGrid < char >*')], 'cIGrid': UNK + [('Get', 'T', 'void')]}
+        files = {'game/a/a.cpp': face('cIA', '\tvirtual void A();\n', '#include "gzcom.h"\nstruct SC4Rect { int a; };\n'), 'game/a/g.cpp': face('cIGrid', '\tvirtual void Get(int v);\n')}
+        rows, _ = solved(faces, files)
+        text = rows['cIA']['out']['text']
+        self.assertIn('template <class T1, class T2> class SC4Map;\t// rule 3g, a guess: nothing declares it; `class` is a guess\n', text)
+        self.assertIn('template <class T1> struct SC4Rect;\t// rule 3: every declaration says struct (1); never as a template there, the table uses it as one\n', text)
+        self.assertIn('template <class T1> class cIGrid;\t// rule 3g, a guess: the table uses it as a template, but cIGrid.h of this set writes a class that is none', text)
+        self.assertEqual(rows['cIGrid']['out']['unresolved'], ['T'])
+
+    def test_4_the_definition_most_sources_agree_on(self):
+        enum = 'enum eMode_00401000 { kOff, kOn };   // a comment\n'
+        body = '\tvirtual void Set(eMode m);\n\tvirtual void Size(tSize n);\n\tvirtual void Odd(eOdd o);\n'
+        pre = '#include "gzcom.h"\n%stypedef unsigned int tSize;\nenum eOdd { k%d };\n'
+        files = {'game/a/a.cpp': face('cIA', body.replace('eMode', 'eMode_00401000'), pre % (enum, 1)), 'game/a/b.cpp': face('cIA', body, pre % ('enum eMode\n{\n\tkOff,\n\tkOn\n};\n', 2)),
+                 'game/a/c.cpp': face('cIA', body, pre % ('enum eMode { kOff, kOn, kMore };\n', 3)),
+                 'game/z/z.cpp': 'enum eMode { kElsewhere };\nenum eMode { kElsewhere };\nenum eMode { kElsewhere };\n'}             # no copy of the interface: not counted
+        faces = {'cIA': UNK + [('Set', 'eMode', 'void'), ('Size', 'tSize', 'void'), ('Odd', 'eOdd', 'void')]}
+        rows, root = solved(faces, files)
+        r = rows['cIA']
+        self.assertEqual(rule(r, 'eMode'), ('4', 'include', '#include "types/eMode.h"'))
+        self.assertEqual(rule(r, 'tSize'), ('4', 'include', '#include "types/tSize.h"'))
+        self.assertEqual(r['out']['unresolved'], ['eOdd'])                                       # three different bodies: no majority
+        self.assertIn('the most common of 3 different definitions has 1 of 3', r['out']['text'])
+        mode = r['out']['types']['eMode']
+        self.assertIn('// 2 of its 3 definitions in the sources with a copy of the interface agree (2 different texts; address suffixes, comments and whitespace aside).\n', mode)
+        self.assertIn('// Taken from reconstruction/src/game/a/a.cpp.', mode)
+        self.assertIn('// Never compiled, not reviewed.', mode)
+        self.assertTrue(mode.endswith('\n\nenum eMode { kOff, kOn };\n'))                        # the suffix of the name is gone
+        self.assertTrue(r['out']['types']['tSize'].endswith('\n\ntypedef unsigned int tSize;\n'))
+        out = os.path.join(root, 'out')
+        I.write(out, list(rows.values()), 0.8, root=root)
+        self.assertEqual(sorted(os.listdir(os.path.join(out, 'types'))), ['eMode.h', 'tSize.h'])
+        self.assertEqual([w for _, _, w in I.check_written(['cIA'], I.read_in(out), root)['cIA']], ['eOdd is not declared before it is used'])
+
+    def test_4_a_type_header_that_needs_another(self):
+        pre = '#include "gzcom.h"\nenum eUnit { kA, kB };\nstruct tPair\n{\n\teUnit unit;\n\tuint32_t n;\n\tcIGZString *name;\n\ttLost lost;\n};\nstruct tGood { eUnit unit; uint32_t n; cIGZString *name; };\n'
+        files = {'game/a/a.cpp': face('cIA', '\tvirtual void Set(tPair p);\n', pre), 'game/a/b.cpp': face('cIA', '\tvirtual void Set(tPair p);\n', pre),
+                 '../include/cIGZString.h': 'class cIGZString { };\n'}
+        rows, root = solved({'cIA': UNK + [('Set', 'tPair', 'void'), ('Good', 'tGood', 'void')]}, files)
+        r = rows['cIA']
+        self.assertEqual(rule(r, 'tPair')[:2], ('3v', 'forward'))                                # its body uses a name nothing settles: declared only
+        self.assertIn('uses tLost, which nothing here settles', r['out']['text'])
+        self.assertEqual(rule(r, 'tGood'), ('4', 'include', '#include "types/tGood.h"'))
+        self.assertEqual(sorted(r['out']['types']), ['eUnit', 'tGood'])
+        self.assertIn('#include "gzcom.h"\n#include "cIGZString.h"\n#include "eUnit.h"\n\nstruct tGood', r['out']['types']['tGood'])
+        out = os.path.join(root, 'out')
+        I.write(out, list(rows.values()), 0.8, root=root)
+        self.assertEqual(I.check_written(['cIA'], I.read_in(out), root), {'cIA': []})
+
+    def test_4b_the_type_the_copies_use(self):
+        body = '\tvirtual bool Open(uint32_t mode, int how);\n\tvirtual void Modes(uint32_t &mode);\n\tvirtual void Few(int kind);\n\tvirtual void Real(float f);\n'
+        files = {'game/a/%d.cpp' % i: face('cIA', body) for i in range(3)}
+        files['game/a/3.cpp'] = face('cIA', '\tvirtual bool Open(long mode, int how);\n\tvirtual void Modes(uint32_t &mode);\n\tvirtual void Few();\n')
+        faces = {'cIA': UNK + [('Open', 'AccessMode, int', 'bool'), ('Modes', 'AccessMode&', 'void'), ('Few', 'cIFile::Kind', 'void'), ('Real', 'Ratio', 'void')],
+                 'cIB': UNK + [('Open', 'Mode', 'void'), ('Open', 'Flag', 'void')], 'cIC': UNK + [('Two', 'Mode', 'void'), ('Two', 'tKnown*', 'void')]}
+        files.update({'game/b/%d.cpp' % i: face('cIB', '\tvirtual void Open(uint32_t f);\n\tvirtual void Open(uint32_t m);\n') for i in range(3)})
+        files.update({'game/c/%d.cpp' % i: face('cIC', '\tvirtual void Two(uint32_t m);\n') for i in range(2)})
+        rows, _ = solved(faces, files)
+        r = rows['cIA']
+        self.assertEqual(rule(r, 'AccessMode')[:2], ('4b', 'replace'))
+        self.assertIn('\tvirtual bool Open(uint32_t mode, int how);\t// slot 3; argument 1 uint32_t in 3 of 4 private copies, the table has AccessMode\n', r['out']['text'])
+        self.assertIn('\tvirtual void Modes(uint32_t &mode);\t// slot 4; argument 1 uint32_t & in 4 of 4 private copies, the table has AccessMode &\n', r['out']['text'])
+        self.assertEqual(rule(r, 'cIFile::Kind')[:2], ('4b', 'replace'))                         # a nested name without its outer type: the same rule
+        self.assertEqual(r['out']['unresolved'], ['Ratio'])                                      # float for a type by value is no enum
+        self.assertFalse(r['out']['fallback'])
+        self.assertEqual(rows['cIB']['out']['unresolved'], ['Flag', 'Mode'])                     # both as uint32_t would make the two overloads one
+        self.assertIn('\tvirtual void Open(Flag);\t// slot 4\n\tvirtual void Open(Mode);\t// slot 3\n', rows['cIB']['out']['text'])
+        self.assertEqual(rows['cIC']['out']['unresolved'], ['Mode'])                             # two copies are not enough (the rule of the return types)
+
+    def test_5_a_nested_name(self):
+        files = {'game/a/a.cpp': face('cIA', '\tvirtual void Set(int a);\n'),
+                 '../include/cGZColor.h': 'struct cGZColor\n{\n\tenum eType { kA, kB };\n\ttypedef int tIndex;\n\tint v;\n};\n'}
+        faces = {'cIA': UNK + [('Set', 'cGZColor::eType, cGZColor::tIndex', 'void'), ('Lost', 'cGZColor::eNone', 'void'), ('Other', 'cIB::Kind', 'void')],
+                 'cIB': UNK + [('Run', '', 'void')]}
+        files['game/b/b.cpp'] = face('cIB', '\tvirtual void Run();\n')
+        rows, _ = solved(faces, files)
+        r = rows['cIA']
+        self.assertEqual(rule(r, 'cGZColor::eType'), ('5', 'include', '#include "cGZColor.h"'))
+        self.assertEqual(rule(r, 'cGZColor::tIndex'), ('5', 'include', '#include "cGZColor.h"'))
+        self.assertEqual(r['out']['unresolved'], ['cGZColor::eNone', 'cIB::Kind'])
+        self.assertIn('//   cGZColor::eNone: cGZColor.h defines cGZColor without it', r['out']['text'])
+        self.assertIn('//   cIB::Kind: the candidate cIB.h declares no nested type', r['out']['text'])
+
+    def test_6_names_of_the_library(self):
+        files = {'game/a/a.cpp': face('cIA', '\tvirtual void Set(void *a);\n')}
+        faces = {'cIA': UNK + [('Set', 'std :: vector < int >&, size_t, const std :: pair < int , cIA* >&', 'intptr_t'), ('Win', 'HWND', 'std::wstring')]}
+        rows, root = solved(faces, files)
+        r = rows['cIA']
+        self.assertEqual(rule(r, 'std::vector'), ('6', 'include', '#include <vector>'))
+        self.assertEqual(rule(r, 'std::pair'), ('6', 'include', '#include <utility>'))
+        self.assertEqual(rule(r, 'intptr_t'), ('6', 'include', '#include <stddef.h>'))
+        self.assertEqual(rule(r, 'HWND'), ('6', 'include', '#include <windows.h>'))
+        self.assertEqual(r['out']['unresolved'], ['std::wstring'])
+        text = r['out']['text']
+        self.assertLess(text.index('#include "gzcom.h"'), text.index('#include <stddef.h>\t// intptr_t, size_t, rule 6: '))
+        self.assertLess(text.index('#include <vector>'), text.index('#include <windows.h>'))
+
+
+class InOrder(unittest.TestCase):
+    def check(self, files, shared=None):
+        shared = dict({'gzcom.h': GZCOM}, **(shared or {}))
+        return [(f, l, w) for f, l, w in I.in_order('cIA.h', files.get, shared.get)]
+
+    HEAD = '#pragma once\n#include "gzcom.h"\n%s\nclass cIA : public cIGZUnknown\n{\npublic:\n%s};\n'
+
+    def test_declared_before_use(self):
+        ok = self.HEAD % ('#include <stddef.h>\n#include "cIB.h"\n#include "types/eMode.h"\nclass cIC;\ntemplate <class T1> class SC4Vector;\nstruct tVal;\n',
+                          '\tvirtual cIC *Get(eMode m, cIB b, size_t n, SC4Vector<cIC *> &v, tVal byValue, cIA *me, uint32_t u);\n')
+        files = {'cIA.h': ok, 'cIB.h': '#pragma once\n#include "gzcom.h"\nclass cIA;\nclass cIB : public cIGZUnknown\n{\npublic:\n\tvirtual cIA *Back();\n};\n',
+                 'types/eMode.h': '#pragma once\nenum eMode { kA };\n'}
+        self.assertEqual(self.check(files), [])
+        files['cIA.h'] = ok.replace('class cIC;\n', '').replace('#include <stddef.h>\n', '')
+        self.assertEqual(self.check(files), [('cIA.h', 11, 'cIC is not declared before it is used'), ('cIA.h', 11, 'size_t is not declared before it is used'),
+                                             ('cIA.h', 11, 'cIC is not declared before it is used')])
+        files['cIA.h'] = ok.replace('#include "cIB.h"\n', '#include "cINone.h"\n')
+        self.assertEqual([w for _, _, w in self.check(files)], ['"cINone.h" is neither in the written set nor in reconstruction/include', 'cIB is not declared before it is used'])
+        files['cIA.h'] = ok
+        files['cIB.h'] = files['cIB.h'].replace('class cIA;\n', '')                             # what an included header lacks is found too
+        self.assertEqual(self.check(files), [('cIB.h', 6, 'cIA is not declared before it is used')])
+
+    def test_the_order_counts(self):
+        late = self.HEAD % ('', '\tvirtual void Set(cIC *c);\n') + 'class cIC;\n'
+        self.assertEqual(self.check({'cIA.h': late}), [('cIA.h', 7, 'cIC is not declared before it is used')])
+
+    def test_kinds_that_do_not_go_together(self):
+        files = {'cIA.h': self.HEAD % ('#include "cRZBox.h"\ntemplate <class T1> struct cRZBox;\nclass tIndex;\nclass cIC;\n', '\tvirtual void Set(cRZBox<int> &b, cIC<int> *c);\n')}
+        shared = {'cRZBox.h': 'struct cRZBox { int a; };\ntypedef int tIndex;\nnamespace n { class cHidden { }; }\n'}
+        self.assertEqual([w for _, _, w in self.check(files, shared)], [
+            'cRZBox is a template struct here and a struct in cRZBox.h', 'tIndex is a class here and a typedef in cRZBox.h', 'cRZBox is a struct and is used as a template',
+            'cIC is a class and is used as a template'])
+        files = {'cIA.h': self.HEAD % ('#include "cRZBox.h"\n', '\tvirtual void Set(cHidden *h, cRZBox b, tIndex i);\n')}
+        self.assertEqual([w for _, _, w in self.check(files, shared)], ['cHidden is not declared before it is used'])
+
+    def test_a_type_header_is_read_too(self):
+        files = {'cIA.h': self.HEAD % ('#include "types/tPair.h"\n', '\tvirtual void Set(tPair p);\n'), 'types/tPair.h': '#pragma once\nstruct tPair\n{\n\teUnit unit;\n\tint n;\n};\n'}
+        self.assertEqual(self.check(files), [('types/tPair.h', 2, 'eUnit is not declared before it is used')])
+        files['types/tPair.h'] = '#pragma once\n#include "eUnit.h"\nstruct tPair\n{\n\teUnit unit;\n\tint n;\n};\n'
+        files['types/eUnit.h'] = 'enum eUnit { kA };\n'
+        self.assertEqual(self.check(files), [])
+
+
+class Written(unittest.TestCase):
+    def test_the_layout_holds_and_two_runs_agree(self):
+        body = '\tvirtual bool Init();\n\tvirtual void Set(const cIGZString &s);\n\tvirtual void Set(uint32_t mode, uint32_t n);\n\tvirtual bool Get() const;\n'
+        files = {'game/a/%d.cpp' % i: face('cIThing', body + '\tvirtual bool Size(SC4Rect<int> &r) const;\n\tvirtual void vfn_0x20();\n\tvirtual void Move(float x, float y);\n') for i in range(3)}
+        faces = {'cIThing': UNK + [('Init', '', 'bool'), ('Set', 'eMode, unsigned int', 'void'), ('Set', 'const cIGZString&', 'void'), ('Get', ' ; const', 'int32_t'),
+                                   ('Size', 'SC4Rect < int >& ; const', 'bool'), None, ('Move', 'float, float', 'void')]}
+        root = tree(files, faces)
+        texts = []
+        for folder in ('one', 'two'):
+            rows = I.survey(root=root)
+            out = os.path.join(root, folder)
+            self.assertEqual(I.write(out, rows, 0.8, root=root), ['cIThing'])
+            with open(os.path.join(out, 'cIThing.h'), 'rb') as f:
+                texts.append(f.read().decode())
+        self.assertEqual(texts[0], texts[1])
+        text = texts[0]
+        self.assertIn('\tvirtual void Set(uint32_t mode, unsigned int n);\t// slot 4; argument 1 uint32_t in 3 of 3 private copies, the table has eMode\n', text)
+        self.assertIn('\tvirtual bool Get() const;\t// slot 6; bool in 3 of 3 private copies, the table has int32_t\n', text)           # the return type findings stay
+        self.assertIn('// 10 slots; 3 private copies when written. 3 of 3 readable copies are consistent with it, 3 also in every name.\n', text)
+        self.assertIn('// Outside types: 3, each declared or included below (rule 3g: 2, rule 4b: 1). The names resolve in order by the tool\'s own reading; that is no compile.\n', text)
+        view = vslots.View('reconstruction/include/cIThing.h', lambda p: text if p.endswith('cIThing.h') else I.read_file(p, root), {})
+        back = view.layout(view.files[0], 'cIThing')[0]
+        self.assertEqual([v.name for v in back], ['QueryInterface', 'AddRef', 'Release', 'Init', 'Set', 'Set', 'Get', 'Size', 'vfn_0x20', 'Move'])
+        self.assertEqual([len(v.args) for v in back[4:6]], [2, 1])
+        self.assertEqual(I.check_written(['cIThing'], I.read_in(os.path.join(root, 'one')), root), {'cIThing': []})
+        lines = list(I.outside_totals(rows, {'cIThing': []}))
+        self.assertIn('outside types: 1 of 1 candidates are self-contained by the tool\'s reckoning', lines[0])
+        self.assertIn('names resolve in order', lines[1])
+        self.assertIn('1 of 1', lines[1])
+        self.assertEqual(lines[2], 'names settled, by rule: 3g: 2, 4b: 1')
+
+
 class Plan(unittest.TestCase):
     def sources(self, good, bad):
         files = {'game/a/g%d.cpp' % i: copy(FITS) for i in range(good)}
@@ -343,6 +615,14 @@ class Repository(unittest.TestCase):
         self.assertGreater(len(shared), 10)
         self.assertGreater(sum(r['shared'].endswith(' fits') for r in shared), 0.8 * len(shared))
         self.assertGreater(sum(r['consistent'] for r in rows), 0.9 * sum(r['readable'] for r in rows))
+        I.solve(rows, 0.8)
+        go = [r for r in rows if 'out' in r]
+        self.assertGreater(len(go), 150)
+        self.assertEqual([r['name'] for r in go if r['out']['fallback']], [])                    # every settled header still lays out as the table says
+        own = sorted(r['name'] for r in go if r['out']['own'])
+        self.assertGreater(len(own), 100)                                                       # 57 compiled alone before the outside types were settled
+        checked = I.check_written([r['name'] for r in go], I.files(go).get)
+        self.assertEqual(sorted(n for n in checked if not checked[n]), own)                      # the reckoning and the reading in order agree
 
 
 if __name__ == '__main__':
