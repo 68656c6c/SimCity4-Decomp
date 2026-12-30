@@ -1,0 +1,1 @@
+006F94F0	anonymous	1,036 forms with uses of ids that leave no code (__assume, empty if, void and dead statements, dead copy or end pointer, constant conditions), in front of the loop and inside it, with the find helper and with the iterator local, const and non-const list: 0.014 stays. Such uses do not change ebx/ebp; only a real null test does. claude-opus-5-6
