@@ -39176,3 +39176,4 @@
 00000000 X ?SetMaxTripCapacity_0070DF70@@YGXPAUHolder_0070DE70@@HI@Z  # src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
 00000000 X ?WorkOnLots@cSC4TrafficSimulator_00714740@@QAE_NABVcSC4LimitTimer@@@Z  # src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
 00000000 X ?WorkOnUpdateNeighborConnections@cSC4TrafficSimulator@@QAE_NABVcSC4LimitTimer@@@Z  # src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
+00000000 X ?SaveEdgeAltitudes@cSTETerrain_00745800@@QAEDHI@Z  # src/game/cSTETerrain/SUB12301030_00745800_MU.cpp

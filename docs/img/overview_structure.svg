@@ -1,5 +1,5 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='820' height='340' viewBox='0 0 820 340' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' role='img' aria-label='Structural issues: 83,046 now, target 0'>
-<title>Structural issues: 83,046 now, target 0</title>
+<svg xmlns='http://www.w3.org/2000/svg' width='820' height='340' viewBox='0 0 820 340' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13' role='img' aria-label='Structural issues: 83,052 now, target 0'>
+<title>Structural issues: 83,052 now, target 0</title>
 <rect x='60' y='10' width='12' height='12' rx='3' fill='#8a8f98'/>
 <text x='78' y='21' fill='#8b949e'>Counted in all</text>
 <rect x='200' y='10' width='12' height='12' rx='3' fill='#3b8eea'/>
@@ -22,8 +22,8 @@
 <rect x='87.0' y='148.0' width='56.0' height='158.0' fill='#8a8f98'><title>2026-12-03: 61,231 issues</title></rect>
 <text x='115.0' y='141.0' fill='#8b949e' text-anchor='middle' font-size='13' font-weight='700'>61,231</text>
 <text x='115.0' y='326.0' fill='#8b949e' text-anchor='middle' font-size='11' font-weight='400'>Dec 3</text>
-<rect x='637.0' y='91.7' width='56.0' height='214.3' fill='#8a8f98'><title>2026-12-30: 83,046 issues</title></rect>
-<text x='665.0' y='84.7' fill='#8b949e' text-anchor='middle' font-size='13' font-weight='700'>83,046</text>
+<rect x='637.0' y='91.7' width='56.0' height='214.3' fill='#8a8f98'><title>2026-12-30: 83,052 issues</title></rect>
+<text x='665.0' y='84.7' fill='#8b949e' text-anchor='middle' font-size='13' font-weight='700'>83,052</text>
 <text x='665.0' y='326.0' fill='#8b949e' text-anchor='middle' font-size='11' font-weight='400'>Now</text>
 <rect x='198.0' y='130.4' width='26.0' height='17.6' fill='#3b8eea'><title>week of Dec 7: 6,836 added with new functions</title></rect>
 <rect x='198.0' y='128.9' width='26.0' height='1.5' fill='#d9508a'><title>week of Dec 7: 575 added in existing functions</title></rect>
@@ -43,8 +43,8 @@
 <rect x='446.0' y='74.8' width='26.0' height='1.1' fill='#2f9e44'><title>week of Dec 21: 425 resolved</title></rect>
 <text x='459.0' y='89.9' fill='#8b949e' text-anchor='middle' font-size='11' font-weight='600'>−425</text>
 <text x='445.0' y='326.0' fill='#8b949e' text-anchor='middle' font-size='11' font-weight='400'>week of Dec 21</text>
-<rect x='528.0' y='71.3' width='26.0' height='4.5' fill='#3b8eea'><title>week of Dec 28: 1,763 added with new functions</title></rect>
-<rect x='528.0' y='68.1' width='26.0' height='3.2' fill='#d9508a'><title>week of Dec 28: 1,242 added in existing functions</title></rect>
+<rect x='528.0' y='71.3' width='26.0' height='4.6' fill='#3b8eea'><title>week of Dec 28: 1,768 added with new functions</title></rect>
+<rect x='528.0' y='68.1' width='26.0' height='3.2' fill='#d9508a'><title>week of Dec 28: 1,243 added in existing functions</title></rect>
 <text x='541.0' y='62.1' fill='#8b949e' text-anchor='middle' font-size='11' font-weight='600'>+3.0K</text>
 <rect x='556.0' y='68.1' width='26.0' height='23.6' fill='#2f9e44'><title>week of Dec 28: 9,153 resolved</title></rect>
 <text x='569.0' y='105.7' fill='#8b949e' text-anchor='middle' font-size='11' font-weight='600'>−9.2K</text>

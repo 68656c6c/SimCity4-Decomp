@@ -741,6 +741,7 @@
 "/alternatename:?CloseOpenRecords@cDirFiles@@QAEXXZ=?CloseOpenRecords@cGZDBSegmentDirectoryFiles_00979AD2@@QAEXXZ"
 "/alternatename:?CloseRaw@cStmRawC@@QAE_NXZ=?CloseFile@cStmFile@@QAE_NXZ"
 "/alternatename:?CloseSocket@cRZNetStreamSocket@@QAEXXZ=?CloseSocket@cRZNetStreamSocket_00821320@@QAE_NXZ"
+"/alternatename:?Close_005D9D50@cSC4AutoSaveStream_00745800@@QAEXXZ=?FUN_005d9d50@@YIXPAI@Z"
 "/alternatename:?Close_009188A5@G291X_004DF680@@QAEXXZ=?Close@cRZFile@@UAE_NXZ"
 "/alternatename:?Closed@Ch865@@QAEXPAUEd865@@@Z=?M@G85_0047C4B0@@QAEXPAUG85R_0047C4B0@@@Z"
 "/alternatename:?Clr008eba60_006CD010@G207H_006CD010@@QAEXXZ=?clear@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@QAEXXZ"
@@ -815,4 +816,3 @@
 "/alternatename:?Compare@?$tSndValue@H$0MCGEHBC@@@UBEHABVcSndValue@@@Z=?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z"
 "/alternatename:?Compare@?$tSndValue@M$0KLMHIHAI@@@UBEHABVcSndValue@@@Z=?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z"
 "/alternatename:?Compare@?$tSndValue@_N$0MLKJAIOB@@@UBEHABVcSndValue@@@Z=?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z"
-"/alternatename:?CompareByGridValue_006B5F20@@YA_NABUcGrowthCell_006B5F20@@0@Z=?F_006B4B50@@YA_NPAUE6B4B50_006B4B50@@0@Z"

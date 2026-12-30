@@ -1,3 +1,4 @@
+"/alternatename:?Ctor_0043B100_0043B290@G276_0043B290_E_0043B290@@QAEPAU1@PBU1@@Z=?FUN_0043b100@@YIPAIPAIHH@Z"
 "/alternatename:?Ctor_0043E760@G185T_0043D520@@QAEPAU1@XZ=??0gm1261_E_X_0043E760@@QAE@XZ"
 "/alternatename:?Ctor_0043f5a0@d26F0043F760@@QAEPAXXZ=??0cSC4TutorialSystem_0043F5A0@@QAE@XZ"
 "/alternatename:?Ctor_00448e30@d26F00448FF0@@QAEPAXXZ=??0cSC4AnimationTickManager_00448E30@@QAE@XZ"
@@ -304,7 +305,7 @@
 "/alternatename:?D@G51B@@QAEXXZ=??1cRZRefCount@@UAE@XZ"
 "/alternatename:?D@G51B_00583720@@QAEXXZ=??1cRZRefCount@@UAE@XZ"
 "/alternatename:?D@G69N_005EE160@@QAEXXZ=??1cGZDate@@UAE@XZ"
-"/alternatename:?D@G93Ter_007477C0@@QAEXHH@Z=_sub_00745800"
+"/alternatename:?D@G93Ter_007477C0@@QAEXHH@Z=?SaveEdgeAltitudes@cSTETerrain_00745800@@QAEDHI@Z"
 "/alternatename:?D@G95W_007AC110@@QAEXHH@Z=?FUN_007b30b0@@YIXHHEE@Z"
 "/alternatename:?D@L6E1@@QAEXXZ=??1OList@@QAE@XZ"
 "/alternatename:?D@L_683E20_00683E20@@QAEXXZ=??1cRZVariant@@UAE@XZ"
@@ -1024,4 +1025,3 @@
 "/alternatename:?DoMessage@cSC4AdvisorFinance@@UAE_NPAVcIGZMessage2@@@Z=?DoMessage@cSC4AdvisorFinance_004138E0@@UAE_NPAVcIGZMessage2_004138E0@@@Z"
 "/alternatename:?DoMessage@cSC4AdvisorSafety@@UAE_NPAVcIGZMessage2@@@Z=?DoMessage@cSC4AdvisorSafety_004169E0@@UAE_NPAVcIGZMessage2_004169E0@@@Z"
 "/alternatename:?DoMessage@cSC4AdvisorSystem_0041A990@@UAE_NPAVcIGZMessage2_0041A990@@@Z=?DoMessage@cSC4AdvisorSystemTarget_0041AAC0@@QAEDPAUcIGZMessage2_0041AAC0@@@Z"
-"/alternatename:?DoMessage@cSC4AdvisorUIAdvisorWinProc_0041DB50@@UAE_NPAVcIGZMessage2_0041DB50@@@Z=?DoMessage@AdvProc_0041FD10@@QAEDPAUMsg_0041FD10@@@Z"

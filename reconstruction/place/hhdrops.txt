@@ -21821,6 +21821,7 @@ $L6758
 ?CloseRecord@cGZPersistDBSegment@@UAE_NPAPAVcIGZPersistDBRecord@@@Z
 ?CloseRecord@cGZPersistDBSegment@@UAE_NPAVcIGZPersistDBRecord@@@Z
 ?CloseSocket@cRZNetStreamSocket@@QAEXXZ
+?Close_005D9D50@cSC4AutoSaveStream_00745800@@QAEXXZ
 ?Close_009188A5@G291X_004DF680@@QAEXXZ
 ?Closed@Ch865@@QAEXPAUEd865@@@Z
 ?Clr008eba60_006CD010@G207H_006CD010@@QAEXXZ
@@ -43685,6 +43686,7 @@ $L6758
 ?IsOpen@cPersistMgr@@UBE_NXZ
 ?IsOpen@cRZFile@@UBE_NXZ
 ?IsOpen@cSC4AutoLoadStream_004555F0@@QAE_NXZ
+?IsOpen@cSC4AutoSaveStream_00745800@@QAEDXZ
 ?IsOpen@cSaveRecord_006B2760@@QAE_NXZ
 ?IsOpened@cStmX@@UAE_NXZ
 ?IsOver@cTimeLimit@@QAE_NXZ
@@ -45376,6 +45378,7 @@ $L6758
 ?OpenRecordInternal@cDirFiles@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@I@Z
 ?OpenTableField_00424450@@YA_NPAVcIGZLua_00424450@@PBDH@Z
 ?Open_005D9670@G136R_007456D0@@QAE_NXZ
+?Open_005D9F00@cSC4AutoSaveStream_00745800@@QAEIIIIHH@Z
 ?OperatorDelete_0048F380@@YAXPAX@Z
 ?OperatorNew_0048F380@@YAPAXI@Z
 ?OperatorNew_005E55E0_0061F7C0@@YAPAXI@Z

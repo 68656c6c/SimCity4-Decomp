@@ -41458,3 +41458,4 @@
 00714BE0 27D text  # ?WorkOnUpdateNeighborConnections@cSC4TrafficSimulator@@QAE_NABVcSC4LimitTimer@@@Z  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
 00B4B300 8 bss  # ?sAdaptiveStep@?1??WorkOnLots@cSC4TrafficSimulator_00714740@@QAE_NABVcSC4LimitTimer@@@Z@4UcAdaptiveStep@@A  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
 00B4B308 4 bss  # ?$S1@?1??WorkOnLots@cSC4TrafficSimulator_00714740@@QAE_NABVcSC4LimitTimer@@@Z@4IA  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
+00745800 113 text  # ?SaveEdgeAltitudes@cSTETerrain_00745800@@QAEDHI@Z  src/game/cSTETerrain/SUB12301030_00745800_MU.cpp

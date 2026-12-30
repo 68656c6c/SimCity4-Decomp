@@ -1,3 +1,4 @@
+"/alternatename:?Ins@H753_0069ACB0@@QAEPAUPair753_0069ACB0@@PBU2@@Z=?_M_insert@?$hashtable@U?$pair@$$CBUK_7470_00697470@@H@_STL@@UK_7470_00697470@@UH_7470_00697470@@U?$_Select1st@U?$pair@$$CBUK_7470_00697470@@H@_STL@@@2@U?$equal_to@UK_7470_00697470@@@2@V?$allocator@U?$pair@$$CBUK_7470_00697470@@H@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBUK_7470_00697470@@H@2@ABU32@@Z"
 "/alternatename:?Ins@HT_00638BB0@@QAEHPAH@Z=?erase@?$hashtable@KKUH45D@@U?$_Identity@K@_STL@@U?$equal_to@K@3@V?$allocator@K@3@@_STL@@QAEIABK@Z"
 "/alternatename:?Ins@HT_0063C960@@QAEAAUP@@ABU2@@Z=?FindOrInsert@H252_0063C6A0@@QAEPAUP252_0063C6A0@@ABU2@@Z"
 "/alternatename:?Ins@Hs227_006B23A0@@QAEXPAUPr227_006B23A0@@PAI@Z=?insert_unique_noresize@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@KU?$_Nonconst_traits@K@_STL@@KU?$hash@K@2@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@_N@2@ABK@Z"
@@ -466,6 +467,7 @@
 "/alternatename:?IsOpen@cPersistMgr@@UBE_NXZ=?GetFlag44@tD@@QAE_NXZ"
 "/alternatename:?IsOpen@cRZFile@@UBE_NXZ=?d26G_004770F0@@YIEPAD@Z"
 "/alternatename:?IsOpen@cSC4AutoLoadStream_004555F0@@QAE_NXZ=?FUN_005d9670@@YIIH@Z"
+"/alternatename:?IsOpen@cSC4AutoSaveStream_00745800@@QAEDXZ=?FUN_005d9670@@YIIH@Z"
 "/alternatename:?IsOpen@cSaveRecord_006B2760@@QAE_NXZ=?FUN_005d9670@@YIIH@Z"
 "/alternatename:?IsOpened@cStmX@@UAE_NXZ=?IsOpened@cStmX@@QAE_NXZ"
 "/alternatename:?IsOver@cTimeLimit@@QAE_NXZ=?IsExpired@cSC4LimitTimer_0068BF50@@QBE_NXZ"
@@ -651,4 +653,3 @@
 "/alternatename:?LastCursorPositionY@cGZCanvasW32@@UAEHXZ=?FUN_0068d1b0@@YIIH@Z"
 "/alternatename:?Launch@App_451@@QAEXXZ=?Launch@SApp_0044E980@@QAEXXZ"
 "/alternatename:?LaunchCity_007AF720@Screen743_007AF720@@QAEDPAUS743_007AF720@@H0_N@Z=?LaunchCity@Screen_7AF4B0_007AF4B0@@QAE_NPAVRZS_7AF4B0_007AF4B0@@H0_N@Z"
-"/alternatename:?LaunchCity_007AFAA0@cSC4WinRegionScreen_007AFAA0@@QAE_NPAVcISC4RegionalCity_007AFAA0@@@Z=?LaunchRegionalCity@cSC4WinRegionScreen_007ADC20@@QAE_NAAUcRegionalCityRef_007ADC20@@@Z"

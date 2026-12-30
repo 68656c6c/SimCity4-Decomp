@@ -1,3 +1,4 @@
+"/alternatename:?Erase@LyVec_00430CE0@@QAEPAPAULyItem_00430CE0@@PAPAU2@0@Z=?Erase@G245_00527180V_00527180@@QAEPAUG245_00527180E_00527180@@PAU2@0@Z"
 "/alternatename:?Erase@M13Tree_0075EBD0_0075EBD0_0075EBD0@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHUM13E_0075EBD0_0075EBD0_0075EBD0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHUM13E_0075EBD0_0075EBD0_0075EBD0@@@_STL@@@2@@_STL@@0@Z=?Erase_0075E3D0@G145T_006002B0_0075E3D0@@QAEXPAUG145N_006002B0_0075E3D0@@0@Z"
 "/alternatename:?Erase@M1_00673CF0@@QAEXPAUTN_00673CF0@@@Z=?Free@gm1255_M_66F620@@QAEXPAUgm1255_N_66F620@@@Z"
 "/alternatename:?Erase@M2_00673CF0@@QAEXPAUTN_00673CF0@@@Z=?_M_erase@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@I@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@I@_STL@@@2@@Z"
@@ -822,4 +823,3 @@
 "/alternatename:?F1360@Dev621_006F4E90@@QAEXH@Z=?Handle_006F1360@G229H_Dev@@QAEXPAUG229H_Occ@@@Z"
 "/alternatename:?F146CopyTrivialB@@YAPAXPBX0PAX@Z=??$__copy_aux@PBUSX006D6880_006D6880@@PAU1@@_STL@@YAPAUSX006D6880_006D6880@@PBU1@0PAU1@ABU__true_type@0@@Z"
 "/alternatename:?F1712A_0091B6CA_00795100@@YA_NPAVcRZString@@@Z=?DoesDirectoryExist@cRZDirectory@@SA_NABVcRZString@@@Z"
-"/alternatename:?F1712B_0091B738_00795100@@YA_NPAVcRZString@@@Z=?MakeDirectoryTree@cRZDirectory@@SA_NABVcRZString@@@Z"

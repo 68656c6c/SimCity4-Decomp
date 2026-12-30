@@ -1,3 +1,6 @@
+"/alternatename:?G68B_0043B180_0076D2B0@@YAXPAD00@Z=?Destroy_76ca20@@YAXPAUE_76ca20@@0@Z"
+"/alternatename:?G68B_00578730_00578D80@@YAXPAD00@Z=?Destroy_578730@@YAXPAUE_578730@@0@Z"
+"/alternatename:?G68B_00761710@@YAXPAD00@Z=?G1262_00761710@@YAXPAUG1262E_00761710@@0@Z"
 "/alternatename:?G68Free_0090CF63@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
 "/alternatename:?G68G_0045BA70@@YAIPAUG68S_00740490@@@Z=?G126Fn_0045BAC0_0045BA70@@YAHPAUG126S_0045BAC0_0045BA70@@@Z"
 "/alternatename:?G68R_005D9730@@YAXPAUG68S_00740490@@IPAXH@Z=?F_005D9730@@YA_NPAUS_005D9730@@HPAPAXH@Z"
@@ -940,5 +943,3 @@
 "/alternatename:?GetCursor@G995g_Input_004ED3F0@@QAEKXZ=?GetData2@cSC4AdviceSubject@@UAEHXZ"
 "/alternatename:?GetCursorLoc@cGZWinLineInput@@UAE_NPAI@Z=?GetSpinnerType@cGZWinSpinner@@UAE_NPAH@Z"
 "/alternatename:?GetCursorManager@@YAPAVcIGZCursorManager@@XZ=?F00602680@@YAHXZ"
-"/alternatename:?GetCursorManager@RoWin_007947D0@@QAEPAURoCurMgr_007947D0@@XZ=?GetCursorManager@cGZWin@@QAEPAVcIGZCursorManager@@XZ"
-"/alternatename:?GetCursorManager@WinA_0099A3A7@@QAEPAVcIGZCursorManager@@XZ=?GetCursorManager@cGZWin@@QAEPAVcIGZCursorManager@@XZ"

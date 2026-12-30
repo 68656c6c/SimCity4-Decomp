@@ -1,3 +1,7 @@
+"/alternatename:?Flush@R3D@@QAEXH@Z=?F@G39P_007c7310@@QAEXH@Z"
+"/alternatename:?Flush@cAsm_008EDEE0@@QAEXXZ=?Flush@cAsm@@QAEXXZ"
+"/alternatename:?Flush@cAsm_008EDF70@@QAEXXZ=?Flush@cAsm@@QAEXXZ"
+"/alternatename:?Flush@cAsm_008EE0A0@@QAEXXZ=?Flush@cAsm@@QAEXXZ"
 "/alternatename:?Flush@cDirFiles@@UAE_NXZ=?Slot2@cHtmlContainer@@UAE_NXZ"
 "/alternatename:?Flush@cGDriver@nSGLDX7@@UAEXXZ=_sub_00884BA0"
 "/alternatename:?Flush@cGZDrawContextRenderToHardware_00A64A80@@QAEXXZ=?UpdateTransform@cGZDrawContextRenderToHardware_00A646F0@@QAEXXZ"
@@ -992,5 +996,3 @@
 "/alternatename:?G143GetReg_00602600@@YAPAUG143Reg_005208A0@@XZ=?G19A@@YAPAXXZ"
 "/alternatename:?G143GetSrv_008793EC@@YAPAUG143Sa_004F1360@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?G143GetSrv_008793EC@@YAPAUG143Sa_005208A0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
-"/alternatename:?G143New_009133DA@@YAPAXI@Z=??2cRZMessage2Standard@@SAPAXI@Z"
-"/alternatename:?G143Out_006DB090@@YAAAUcIGZOStream_006DB090@@AAU1@ABUG143D_006DB090@@@Z=?G143Out_005DA480@@YAAAUG143W_005DA480@@AAU1@ABUG143D_005DA480@@@Z"

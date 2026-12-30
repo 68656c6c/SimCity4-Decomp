@@ -1,3 +1,5 @@
+"/alternatename:?FUN_008793ec_0072FAB0@@YAPAUFw_0072FAB0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
+"/alternatename:?FUN_008793ec_0073EBF0@@YAPAUFw_0073EBF0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?FUN_008793ec_0074FEA0@@YAPAUIFw_0074FEA0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?FUN_008793ec_00760EE0@@YAPAUFw_00760EE0@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
 "/alternatename:?FUN_008793ec_0076ED10@@YAIZZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
@@ -1120,5 +1122,3 @@
 "/alternatename:?F_498110@Sub@@QAEXXZ=?FUN_00498110@@YIXPAH@Z"
 "/alternatename:?F_4d9160_004D9AC0@G224J_P_004D9AC0@@QAEXPAUVec_004D9AC0@@_N@Z=?SetCursorEchoPos@cSC4ViewInputControlTerrainScrubber_004D9160@@QAEXABUcS3DVector3_004D9160@@_N@Z"
 "/alternatename:?F_4d9740_004D9AC0@G224J_P_004D9AC0@@QAEXH@Z=?ProcessDelayedActions@cSC4ViewInputControlTerrainScrubber_004D9740@@QAEX_N@Z"
-"/alternatename:?F_4d9a30_004D9AC0@G224J_P_004D9AC0@@QAEXPAUPt_004D9AC0@1@0@Z=?AddStrokeSegment@cSC4ViewInputControlTerrainScrubber_004D9A30@@QAEXABUcS3DVector2_004D9A30@@0@Z"
-"/alternatename:?F_524c40@G224A_S@@QAEXH@Z=?FUN_00524c40@@YIXHHH@Z"

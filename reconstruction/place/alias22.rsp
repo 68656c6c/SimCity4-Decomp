@@ -1,3 +1,5 @@
+"/alternatename:?F_4d9a30_004D9AC0@G224J_P_004D9AC0@@QAEXPAUPt_004D9AC0@1@0@Z=?AddStrokeSegment@cSC4ViewInputControlTerrainScrubber_004D9A30@@QAEXABUcS3DVector2_004D9A30@@0@Z"
+"/alternatename:?F_524c40@G224A_S@@QAEXH@Z=?FUN_00524c40@@YIXHHH@Z"
 "/alternatename:?F_528580@G224A_S@@QAEXH@Z=?SetTarget@cSC4CitySituationManager_00528580@@QAEXPAUcISC4Occupant_00528580@@@Z"
 "/alternatename:?F_52ad00@G224A_S@@QAEHH@Z=?FindTarget@cSC4CitySituationManager_0052AD00@@QAEPAVcISC4Occupant_0052AD00@@_N@Z"
 "/alternatename:?F_52bbc0@G224A_S@@QAE_NXZ=?ChooseNextTarget@cSC4CitySituationManager_0052BBC0@@QAE_NXZ"
@@ -547,7 +549,3 @@
 "/alternatename:?FloodFill_009B6AE5@@YAXPAVcIGZBuffer@@HHI@Z=?FloodFill_008D9990@@YA_NPAVcIGZBuffer@@HHI@Z"
 "/alternatename:?FlowLava_0057F820@cSC4DisasterInstanceVolcano_0057F820@@QAEXXZ=?Flow@Lava79_0057F3D0@@QAEXXZ"
 "/alternatename:?Flush@IObj_007F1320@@QAEIXZ=?Init@cDib@@UAE_NXZ"
-"/alternatename:?Flush@R3D@@QAEXH@Z=?F@G39P_007c7310@@QAEXH@Z"
-"/alternatename:?Flush@cAsm_008EDEE0@@QAEXXZ=?Flush@cAsm@@QAEXXZ"
-"/alternatename:?Flush@cAsm_008EDF70@@QAEXXZ=?Flush@cAsm@@QAEXXZ"
-"/alternatename:?Flush@cAsm_008EE0A0@@QAEXXZ=?Flush@cAsm@@QAEXXZ"
