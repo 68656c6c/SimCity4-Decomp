@@ -1,0 +1,8 @@
+# COMDATs of src/game/SC4ViewUtilities/SUB12300917_007F83F0_MU.cpp placed at their original addresses (tools/check.py)
+R __real@00000000
+R __real@3f800000
+R __real@4b400000
+R __real@3f000000
+R __real@3fc90fdb
+N __real@3fc90fdb __real@3fc90fdb$00ABCFEC
+N __real@4b400000 __real@4b400000$00ABCFF0

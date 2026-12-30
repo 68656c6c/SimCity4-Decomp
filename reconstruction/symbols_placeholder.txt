@@ -5472,3 +5472,8 @@
 00000000 D ?Release@cRZString_00451260@@UAEIXZ
 00000000 D ?AddRef@cRZString_00451260@@UAEIXZ
 00000000 D ?QueryInterface@cRZString_00451260@@UAE_NIPAPAX@Z
+00000000 D ??RcSituationEntryLess_0052A380@@QBE_NABUcSituationEntry_0052A380@@0@Z
+00000000 D ?gAutomataManager_0052A380@@3PAVcISC4AutomataManager_0052A380@@A
+00000000 D ?GetInstancesOfGroup@cSC4CitySituationManager@@AAE_NABV?$vector@IV?$allocator@I@_STL@@@_STL@@AAV?$hash_set@PAVcISC4Automaton_0052A380@@UcAutomatonHash_0052A380@@U?$equal_to@PAVcISC4Automaton_0052A380@@@_STL@@V?$allocator@PAVcISC4Automaton_0052A380@@@4@@3@@Z
+00000000 D ?DAT_00b22d40_005A6990@@3MA
+00000000 D ?ReadTimeStamp_0071A0C0@@YA_JXZ

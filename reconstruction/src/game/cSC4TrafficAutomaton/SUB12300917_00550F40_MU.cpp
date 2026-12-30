@@ -1,0 +1,153 @@
+typedef unsigned char uint8_t;
+typedef unsigned int uint32_t;
+
+template <class T> class cRZAutoRefCount
+{
+public:
+	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)
+	{
+		if (other.p != p)
+		{
+			T *old = p;
+			T *object = other.p;
+			if (object)
+				object->AddRef();
+			p = object;
+			if (old)
+				old->Release();
+		}
+		return *this;
+	}
+	T *operator->() const { return p; }
+	operator T *() const { return p; }
+
+private:
+	T *p;
+};
+
+#define VP_(a, b) a##b
+#define VP(a, b) VP_(a, b)
+#define V1 virtual void VP(vslot_, __COUNTER__)();
+#define V4 V1 V1 V1 V1
+#define V16 V4 V4 V4 V4
+#define V64 V16 V16 V16 V16
+
+class cRZRandom_00550F40;   // the generator at 0x00B21D78
+
+class cISC4PathInfo_00550F40
+{
+public:
+	V4 V4 V1
+	// Picks one of the paths from an edge; 0xff as the other edge stands for any.
+	virtual void *GetRandomPathWildcard(int travelType, uint8_t fromEdge, uint8_t toEdge, cRZRandom_00550F40 *random, uint32_t *pathId, float *length);   // +0x24
+};
+
+class cISC4NetworkOccupant_00550F40
+{
+public:
+	V1
+	virtual uint32_t AddRef();    // +0x04
+	virtual uint32_t Release();   // +0x08
+	V16 V16 V4 V4 V4 V1 V1
+	virtual cISC4PathInfo_00550F40 *GetPathInfo();   // +0xc4
+	V1 V1 V1
+	virtual bool PathConnectionExists(int travelType, uint8_t fromEdge, uint8_t toEdge);   // +0xd4
+};
+
+struct tTileInfo_00550F40
+{
+	cRZAutoRefCount<cISC4NetworkOccupant_00550F40> occupant;
+};
+
+class cISC4TrafficNetwork_00550F40
+{
+public:
+	V4 V4 V4 V1 V1 V1
+	virtual tTileInfo_00550F40 *GetTileInfoAtNeighborEdge(cISC4NetworkOccupant_00550F40 *occupant, uint8_t edge, bool create, int travelType);   // +0x3c
+};
+
+class cISC4City_00550F40
+{
+public:
+	V16 V16 V4 V4
+	virtual cISC4TrafficNetwork_00550F40 *GetTrafficNetwork();   // +0xa0
+};
+extern cISC4City_00550F40 *DAT_00b43cec_00550F40;
+extern cRZRandom_00550F40 DAT_00b21d78_00550F40;
+
+// A path id holds the travel type in bits 24 to 27, the edge a path comes from in bits 8 to 15 and the edge it leads to in bits 0 to 7.
+inline int GetTravelType_00550F40(uint32_t pathId) { return (pathId >> 24) & 0xf; }
+inline uint8_t GetFromEdge_00550F40(uint32_t pathId) { return (uint8_t)(pathId >> 8); }
+inline uint32_t MakePathId_00550F40(int travelType, uint8_t fromEdge, uint8_t toEdge) { return (((travelType << 16) | fromEdge) << 8) | toEdge; }
+
+class cSC4TrafficAutomaton
+{
+public:
+	struct tLookaheadNode_00550F40
+	{
+		cRZAutoRefCount<cISC4NetworkOccupant_00550F40> occupant;
+		uint32_t pathId;
+		bool deadEnd;
+	};
+
+	V64 V64 V4 V4 V4 V1
+	virtual bool IsTrain();   // +0x234
+	V16 V4 V4 V1
+	virtual bool ChooseLookaheadTileByDensity(const tLookaheadNode_00550F40 &from, tLookaheadNode_00550F40 &next);   // +0x29c
+
+private:
+	// codegen-only: the getter; known only from the bytes, the direct call gives other code
+	static inline cISC4PathInfo_00550F40 *GetPathInfo(cISC4NetworkOccupant_00550F40 *occupant)
+	{
+		return occupant->GetPathInfo();
+	}
+	// Fills in the edges in the order of preference, returns a count (used below as the number of them that carry traffic).
+	uint8_t GetEdgesByDensity(cISC4NetworkOccupant_00550F40 *occupant, tTileInfo_00550F40 *info, uint8_t fromEdge, uint8_t *edges);   // 0x0054E6F0
+	bool MustKeepToEdges();   // 0x0054EA30
+};
+
+// Chooses the tile and the path that follow a lookahead node: the first edge in the order of traffic density that has a connection.
+#pragma code_seg(".text$00550F40")
+bool cSC4TrafficAutomaton::ChooseLookaheadTileByDensity(const tLookaheadNode_00550F40 &from, tLookaheadNode_00550F40 &next)
+{
+	cISC4TrafficNetwork_00550F40 *network = DAT_00b43cec_00550F40->GetTrafficNetwork();
+	uint32_t pathId = from.pathId;
+	int travelType = GetTravelType_00550F40(pathId);
+	uint8_t previousEdge = GetFromEdge_00550F40(pathId);
+	tTileInfo_00550F40 *info = network->GetTileInfoAtNeighborEdge(from.occupant, (uint8_t)pathId, false, travelType);
+	if (info)
+	{
+		next.occupant = info->occupant;
+		if (next.occupant)
+		{
+			uint8_t fromEdge = ((uint8_t)pathId + 2) % 4;
+			cISC4PathInfo_00550F40 *pathInfo = GetPathInfo(next.occupant);
+			uint8_t edges[4];
+			uint8_t edgeCount = GetEdgesByDensity(next.occupant, info, fromEdge, edges);
+			uint8_t i;
+			for (i = 0; i < 4; i++)
+			{
+				uint8_t edge = edges[i];
+				if (IsTrain() && edge == previousEdge)
+					continue;
+				if (next.occupant->PathConnectionExists(travelType, fromEdge, edge))
+				{
+					// codegen-only: the travel type is taken from the id once more; known only from the bytes
+					next.pathId = MakePathId_00550F40(GetTravelType_00550F40(pathId), fromEdge, edge);
+					break;
+				}
+				if (i < edgeCount && !MustKeepToEdges())
+				{
+					pathInfo->GetRandomPathWildcard(travelType, fromEdge, 0xff, &DAT_00b21d78_00550F40, &next.pathId, 0);
+					next.deadEnd = true;
+					break;
+				}
+			}
+			if (i < 4)
+				return true;
+		}
+	}
+	return false;
+}
+#pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6

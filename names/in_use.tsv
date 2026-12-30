@@ -4097,3 +4097,14 @@ date	function	new	original	grade
 2026-12-30	00476160	cSC4HistoryWarehouse::GetCount	cSC4HistoryWarehouse::GetCount	likely
 2026-12-30	004761F0	cSC4HistoryWarehouse::GetTrend	cSC4HistoryWarehouse::GetTrend	likely
 2026-12-30	0082FFD0	cGZDrawContextRenderToBuffer::SetBltSource	cGZDrawContextRenderToBuffer::SetBltSource	likely
+2026-12-30	004BD890	cSC4ViewInputControlLabelTool::OnMouseDownL	cSC4ViewInputControlLabelTool::OnMouseDownL	certain
+2026-12-30	00542FC0	SC4PathInfoView::Update	SC4PathInfoView::Update	certain
+2026-12-30	005A6990	cSC4GeometrySourcedParticlesEffect::RenderActiveParticles	cSC4GeometrySourcedParticlesEffect::RenderActiveParticles	likely
+2026-12-30	0061AF90	cSC4NetworkOccupant::GetModelInstances	cSC4NetworkOccupant::GetModelInstances	certain
+2026-12-30	00649D00	cSC4PowerPoleOccupant::GetModelInstances	cSC4PowerPoleOccupant::GetModelInstances	likely
+2026-12-30	0076A9D0	cSC4EstablishCityWinProc::DoWinProcMessage	cSC4EstablishCityWinProc::DoWinProcMessage	certain
+2026-12-30	00882E50	cGDriver::StencilOp	cGDriver::StencilOp	likely
+2026-12-30	00884BA0	cGDriver::Flush	cGDriver::Flush	certain
+2026-12-30	008D2CFD	cRZDiskRadioStation::OnIdle	cRZDiskRadioStation::OnIdle	certain
+2026-12-30	0096966C	cClass7AF85B98::Shutdown	cGZSndMgr::Shutdown	certain
+2026-12-30	009A0ACC	cGZWinFileBrowser::DoMessage	cGZWinFileBrowser::DoMessage	certain
