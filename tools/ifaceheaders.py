@@ -222,10 +222,17 @@ def plain_ret(ret):
     return re.sub(r'\b(?:virtual|inline|__\w+call)\b', ' ', ret)
 
 
+def ret_kind(ret):
+    """a return type as overriding compares it: its kind, and whether the pointer or reference itself is const"""
+    return vslots.kind(ret), bool(re.search(r'[*&]\s*const\s*\Z', ret.strip()))
+
+
 def returns(slots, found):
     """{slot: Ret} for the slots where the private copies give another return type than the table. The rule: at least RET_LEAST
     copies declare the slot under the table's name, and at least RET_SHARE of those give one and the same type that is not
-    the table's (types are compared as vslots.kind reads them, so int and int32_t are one). `void Name()` where the table has
+    the table's (types are compared as vslots.kind reads them, so int and int32_t are one; a `const` after the last * or &
+    counts as well, since cl 13.10 takes `const char *const` for another return type than `const char *` and refuses the
+    override with C2555). `void Name()` where the table has
     arguments only holds the slot and is no vote; void against another type counts only when every copy says it; nor is a filler, another name, a destructor or a slot the table lacks."""
     out = {}
     for i, s in enumerate(slots):
@@ -239,13 +246,13 @@ def returns(slots, found):
             ret = plain_ret(v.ret)
             if s.args and not v.args and ret.split() == ['void']:
                 continue
-            said[vslots.kind(ret)] += 1
-            spelt[vslots.kind(ret)][tidy(cxx.bare_text(ret))] += 1
+            said[ret_kind(ret)] += 1
+            spelt[ret_kind(ret)][tidy(cxx.bare_text(ret))] += 1
         n = sum(said.values())
-        k, most = max(sorted(said.items()), key=lambda x: x[1], default=('', 0))
-        if k == vslots.kind('void') and most != n:     # a copy that drops the result can say void for any type: only when all do
+        k, most = max(sorted(said.items()), key=lambda x: x[1], default=(('', False), 0))
+        if k == ret_kind('void') and most != n:     # a copy that drops the result can say void for any type: only when all do
             continue
-        if n >= RET_LEAST and most * RET_SHARE[1] >= n * RET_SHARE[0] and k != vslots.kind(s.ret):
+        if n >= RET_LEAST and most * RET_SHARE[1] >= n * RET_SHARE[0] and k != ret_kind(s.ret or ''):
             out[i] = Ret(max(sorted(spelt[k]), key=lambda t: spelt[k][t]), most, n, s.ret)
     return out
 
@@ -533,6 +540,8 @@ PROVIDES = {'stddef.h': 'size_t intptr_t uintptr_t ptrdiff_t', 'windows.h': 'HWN
             'vector': 'std::vector', 'list': 'std::list', 'map': 'std::map std::multimap', 'set': 'std::set std::multiset', 'deque': 'std::deque',
             'string': 'std::string std::basic_string', 'utility': 'std::pair', 'hash_map': 'std::hash_map std::hash_multimap', 'hash_set': 'std::hash_set'}
 SYSTEM = {n: h for h, names in sorted(PROVIDES.items()) for n in names.split()}
+# With the flags of the build cl 13.10 has no built-in wchar_t: it is a typedef of these headers (the library's include <stddef.h>)
+WCHAR_T = frozenset(PROVIDES) | {'wchar.h', 'stdlib.h', 'stdio.h', 'string.h', 'ctype.h', 'cstddef', 'cwchar', 'cstdlib'}
 KEYED = re.compile(r'(?:\btemplate\s*<([^<>{};]*)>\s*)?\b(class|struct|union|enum)\s+(?:__declspec\s*\([^()]*\)\s*)?(\w+)\s*([;{:])')
 TYPEDEF = re.compile(r'\btypedef\b[^;{}]*;')
 ANY_INCLUDE = re.compile(r'(?m)^[ \t]*#[ \t]*include[ \t]*(["<])([^">\n]+)[">]')
@@ -898,6 +907,12 @@ class Outside:
                     said = sorted({v.type for v in votes.values()})
                     r = Res(name, '4b', 'replace', '', (known or 'no definition') + '; the private copies write %s there (%s)' % (
                         ' or '.join(said), ', '.join('slot %d argument %d: %d of %d' % (i, k + 1, v.count, v.of) for (i, k), v in sorted(votes.items()))), False)
+                elif any(k >= 0 and v and not fits(v) for (i, k), v in votes.items()):
+                    # the copies agree on a type there that is no plain one (a pointer to function, a template): a class of
+                    # that name, declared on a guess, would give a slot that no implementing class overrides
+                    r = Res(name, '7', 'none', '', (known or 'nothing declares it') + '; the private copies write %s there, which a guessed declaration would not fit (%s)' % (
+                        ' or '.join(sorted({v.type for (i, k), v in votes.items() if k >= 0 and v and not fits(v)})),
+                        ', '.join('slot %d argument %d: %d of %d' % (i, k + 1, v.count, v.of) for (i, k), v in sorted(votes.items()) if k >= 0 and v and not fits(v))), False)
                 elif not use.value and not self.strict and not known:
                     key, why, _ = self.keyword(name)
                     r = Res(name, '3g', 'forward', self.forward(name, 0, key), why, True)
@@ -1019,6 +1034,17 @@ def solve(rows, least=0.8, least_copies=1, root=None, pure=False, strict=False, 
         return all(own(m.group(1), seen + (name,)) for x in sol['res'] if x.kind == 'include' for m in [re.match(r'#include "(\w+)\.h"', x.line)] if m and m.group(1) in by)
     for r in go:
         r['out']['own'] = own(r['name'])
+    # the reading in order has the last word: a header whose names do not resolve is not self-contained, and says why
+    said = "The names resolve in order by the tool's own reading; that is no compile."
+    ready = [r for r in go if 'candidate' in r and 'consistent' in r]
+    checked = check_written([r['name'] for r in ready if r['out']['own']], files(ready).get, root)
+    for r in ready:
+        bad = checked.get(r['name'])
+        if bad:
+            why = 'NOT SELF-CONTAINED: ' + '; '.join(sorted({'%s(%d): %s' % x for x in bad}))
+            sol = r['out']
+            sol.update(own=False, order=bad)
+            sol['text'] = sol['text'].replace(said, why, 1) if said in sol['text'] else sol['text'].replace('#include "gzcom.h"', '// %s\n#include "gzcom.h"' % why, 1)
     return o
 
 
@@ -1028,7 +1054,7 @@ def in_order(start, read, shared):
     """Whether every type name a written header uses is declared before its use, the files it includes read in order:
     [(file, line, what is wrong)], empty when the names resolve. This is no compile. read(path) gives a file of the written
     set (path relative to its folder), shared(path) one of reconstruction/include. A shared header is trusted: all its names
-    count, unchecked. A header of the compiler or library counts for the names of PROVIDES. In the written files each slot's
+    count, unchecked, except that it may not use wchar_t before a header that declares it. A header of the compiler or library counts for the names of PROVIDES. In the written files each slot's
     types and each type header's names are looked up at their place; by value a class may be declared only (that is the
     language), a template has to be used as one, and a name cannot be a typedef here and a class there."""
     known, seen, bad = {}, set(), []
@@ -1054,6 +1080,8 @@ def in_order(start, read, shared):
             if q == '<':
                 for n in PROVIDES.get(inc, '').split():
                     declare(n, 'typedef', 0, (path, 0))
+                if inc in WCHAR_T:
+                    known.setdefault('wchar_t', ('typedef', 0, path))
             else:
                 here = os.path.normpath(os.path.join(os.path.dirname(path), inc)).replace(os.sep, '/')
                 trusted(here if shared(here) is not None else inc)
@@ -1070,6 +1098,12 @@ def in_order(start, read, shared):
             inner = cxx.clean(body_)[1]
             for n in {cxx.bare(x.group(3)) for x in KEYED.finditer(inner)} | {cxx.decl_name(x.group(0)[:-1]) for x in TYPEDEF.finditer(inner)}:
                 declare('%s::%s' % (cxx.bare(name), n), 'typedef', 0, (path, 0))
+
+        # the one thing a trusted header is asked: wchar_t, which reads like a keyword and is none for this compiler
+        m = re.search(r'\bwchar_t\b', mask)
+        if m and 'wchar_t' not in known:
+            bad.append((path, mask.count('\n', 0, m.start()) + 1, 'the shared header uses wchar_t, and nothing read before it declares it (<stddef.h> does)'))
+            known['wchar_t'] = ('typedef', 0, path)
 
     def look(name, params, where, own=''):
         if name in BUILTIN or name == own:
@@ -1098,6 +1132,8 @@ def in_order(start, read, shared):
                 if q == '<':
                     for n in PROVIDES.get(inc, '').split():
                         declare(n, 'typedef', 0, where)
+                    if inc in WCHAR_T:
+                        known.setdefault('wchar_t', ('typedef', 0, path))
                 elif read(here) is not None:
                     written(here)
                 elif read(inc) is not None:
@@ -1227,7 +1263,8 @@ def outside_line(r):
     n = collections.Counter(x.rule for x in sol['res'] if x.kind != 'none')
     how = ' '.join('%s:%d' % (k, n[k]) for k in RULES if n[k])
     return '    outside types: %s%s%s' % ('self-contained' if sol['own'] else 'NOT self-contained', ', by rule %s' % how if how else ', none used' if not sol['res'] else '',
-                                        '; not settled: %s' % ', '.join(sol['unresolved']) if sol['unresolved'] else '; includes a candidate that is not' if not sol['own'] else '')
+                                        '; not settled: %s' % ', '.join(sol['unresolved']) if sol['unresolved'] else
+                                        '; ' + '; '.join(sorted({'%s(%d): %s' % x for x in sol['order']})) if sol.get('order') else '; includes a candidate that is not' if not sol['own'] else '')
 
 
 def main(argv):

@@ -458,7 +458,41 @@ class Rules(unittest.TestCase):
         self.assertLess(text.index('#include <vector>'), text.index('#include <windows.h>'))
 
 
+class Callback(unittest.TestCase):
+    def test_no_class_is_guessed_where_the_copies_have_a_pointer_to_function(self):
+        body = '\tvirtual void Each(bool (__cdecl *callback)(cIA *, void *), void *context);\n'
+        files = {'game/a/%s.cpp' % n: face('cIA', body) for n in 'abc'}
+        rows, root = solved({'cIA': UNK + [('Each', 'EachCallback*, void*', 'void')]}, files)
+        r = rows['cIA']
+        self.assertEqual(rule(r, 'EachCallback')[:2], ('7', 'none'))
+        self.assertEqual(r['out']['unresolved'], ['EachCallback'])
+        self.assertFalse(r['out']['own'])
+        self.assertNotIn('struct EachCallback;', r['out']['text'])
+        self.assertIn('which a guessed declaration would not fit (slot 3 argument 1: 3 of 3)', r['out']['text'])
+
+
+class ConstPointer(unittest.TestCase):
+    def test_a_const_pointer_is_another_return_type(self):
+        body = '\tvirtual const char *Path() const;\n'
+        files = {'game/a/%s.cpp' % n: face('cIA', body) for n in 'abc'}
+        rows, root = solved({'cIA': UNK + [('Path', ' ; const', 'const char* const')]}, files)
+        r = rows['cIA']
+        self.assertEqual(r['returns'], {3: I.Ret('const char *', 3, 3, 'const char *const')})
+        self.assertIn('\tvirtual const char *Path() const;\t// slot 3; const char * in 3 of 3 private copies', r['out']['text'])
+        same = {'game/a/%s.cpp' % n: face('cIA', '\tvirtual const char *const Path() const;\n') for n in 'abc'}
+        self.assertEqual(solved({'cIA': UNK + [('Path', ' ; const', 'const char* const')]}, same)[0]['cIA']['returns'], {})
+
+
 class InOrder(unittest.TestCase):
+    def test_wchar_t_in_a_shared_header(self):
+        files = {'cIA.h': self.HEAD % ('#include "cIGZVariant.h"\n', '\tvirtual void Set(cIGZVariant *v);\n')}
+        shared = {'cIGZVariant.h': '#pragma once\n#include "gzcom.h"\nclass cIGZVariant\n{\npublic:\n\tvirtual void Set(const wchar_t *s);\n};\n'}
+        self.assertEqual(self.check(files, shared), [('cIGZVariant.h', 6, 'the shared header uses wchar_t, and nothing read before it declares it (<stddef.h> does)')])
+        first = {'cIA.h': files['cIA.h'].replace('#include "cIGZVariant.h"', '#include <stddef.h>\n#include "cIGZVariant.h"')}
+        self.assertEqual(self.check(first, shared), [])                                       # as the compiler reads it: declared by then
+        shared['cIGZVariant.h'] = shared['cIGZVariant.h'].replace('#include "gzcom.h"', '#include "gzcom.h"\n#include <stddef.h>')
+        self.assertEqual(self.check(files, shared), [])
+
     def check(self, files, shared=None):
         shared = dict({'gzcom.h': GZCOM}, **(shared or {}))
         return [(f, l, w) for f, l, w in I.in_order('cIA.h', files.get, shared.get)]
