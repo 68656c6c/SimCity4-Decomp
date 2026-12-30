@@ -965,5 +965,6 @@ void T1SetupHints(T1Cache *t, long n, long fuzz, long scale, long shift, long *v
 	T1HintDriver(t);
 }
 #pragma code_seg()
+// helpers-match: 008A3774 008A3A5B 008A3B53 008A3E03 008A3F3A 008A69F9 (file-static; integrated with their caller 008A489C once it matches)
 // submitted: 68656c6c; model claude-opus-5-6
 // improves: 008A489C 008A3774 008A3A5B 008A3B53 008A3E03 008A3F3A 008A69F9
