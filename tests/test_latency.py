@@ -1008,5 +1008,82 @@ class Timing(unittest.TestCase):
         self.assertIn('2.750 s  +  2.500', out[2])
 
 
+# ---------------------------------------------------------------------------------------------- the second compile of a check
+SRC2 = ('// flags: o1\n#include "gzcom.h"\n#pragma code_seg(".text$00401000")\nint F(G *g) { return g->a; }\n'
+        '#pragma code_seg(".text$00402000")\nint H(G *g)\n{\n    return g->a + 1;\n}\n#pragma code_seg()\n')
+
+
+class PrecheckName(Tree):
+    """./sc4 check compiles a match-only copy of the file as well (tools/keep.py). Its name is part of the cache key,
+    so with the object cache on it must be the same from run to run."""
+
+    def setUp(self):
+        super().setUp()
+        import sc4
+        self.sc4 = sc4
+        self.local = os.path.join(self.t, 'local')
+        os.makedirs(self.local)
+        self.e.set(sc4, 'LOCAL', self.local)
+        self.two = os.path.join(self.t, 'two.cpp')
+        write(self.two, SRC2)
+        self.pid = os.path.join(self.local, 'precheck_%d.cpp' % os.getpid())
+
+    def test_without_the_cache_the_name_is_the_old_one_and_nothing_is_written(self):
+        for off in (None, '0', ''):
+            self.e.setenv('SC4_OBJCACHE', off)
+            self.assertEqual(self.sc4.precheck_file(self.two, ['00401000']), self.pid)
+            self.assertEqual(os.listdir(self.local), [])
+
+    def test_with_the_cache_the_name_comes_from_the_text(self):
+        import keep
+        a = self.sc4.precheck_file(self.two, ['00401000'])
+        text = keep.match_only(SRC2, {'00401000'})
+        self.assertNotIn('int H', text)
+        self.assertEqual(os.path.basename(a), 'precheck_%s.cpp' % hashlib.sha256(text.encode('utf-8')).hexdigest()[:16])
+        self.assertTrue(os.path.exists(a))                                     # held until the check removes it
+        os.remove(a)
+        self.assertEqual(self.sc4.precheck_file(self.two, ['00401000']), a)    # the next run: the same name
+        os.remove(a)
+        b = self.sc4.precheck_file(self.two, ['00401000', '00402000'])         # another text, another name
+        self.assertNotEqual(a, b)
+        os.remove(b)
+        write(self.two, SRC2.replace('g->a;', 'g->a ;'))
+        c = self.sc4.precheck_file(self.two, ['00401000'])
+        self.assertNotIn(c, (a, b, self.pid))
+
+    def test_two_checks_of_the_same_text_at_once_do_not_share_a_name(self):
+        a = self.sc4.precheck_file(self.two, ['00401000'])
+        b = self.sc4.precheck_file(self.two, ['00401000'])                     # the first one is still running
+        self.assertEqual(b, self.pid)
+        self.assertTrue(os.path.exists(a))
+        self.assertFalse(os.path.exists(b))
+        os.remove(a)
+        self.assertEqual(self.sc4.precheck_file(self.two, ['00401000']), a)
+
+    def test_a_name_left_by_a_check_that_died_is_taken_over_after_an_hour(self):
+        a = self.sc4.precheck_file(self.two, ['00401000'])
+        old = time.time() - self.sc4.PRECHECK_STALE - 60
+        os.utime(a, (old, old))
+        self.assertEqual(self.sc4.precheck_file(self.two, ['00401000']), a)
+        self.assertGreater(os.path.getmtime(a), old + 60)
+
+    def test_an_unreadable_source_falls_back_to_the_old_name(self):
+        self.assertEqual(self.sc4.precheck_file(os.path.join(self.t, 'none.cpp'), ['00401000']), self.pid)
+
+    def test_the_second_compile_hits_under_the_stable_name_only(self):
+        import keep
+        for run in range(2):
+            p = self.sc4.precheck_file(self.two, ['00401000'])
+            write(p, keep.match_only(SRC2, {'00401000'}), age=0)
+            decfast.run(p)
+            os.remove(p)
+        self.assertEqual(len(self.compiles), 1)                                # the second run took the stored object
+        for name in ('precheck_1.cpp', 'precheck_2.cpp'):                      # as it was: a name per process never hits
+            p = os.path.join(self.local, name)
+            write(p, keep.match_only(SRC2, {'00401000'}), age=0)
+            decfast.run(p)
+        self.assertEqual(len(self.compiles), 3)
+
+
 if __name__ == '__main__':
     unittest.main(warnings='ignore')

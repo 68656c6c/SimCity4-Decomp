@@ -35,9 +35,27 @@ class Classify(unittest.TestCase):
         self.assertEqual(self.cls('b128 agentdo: 18 -> 6 lines (rel 0.005): the junction fields are SC4Percentage.'), 'gain')
         self.assertEqual(self.cls('shape 0.061 -> 0.026, same size'), 'gain')
 
+    def test_gain_written_with_to_or_with_a_bracket_before_the_arrow(self):
+        self.assertEqual(self.cls('0.089 to 0.051 with one guard'), 'gain')
+        self.assertEqual(self.cls('b130 it: 0.051 to 0.043 (26 rows).'), 'gain')
+        self.assertEqual(self.cls('.119 (16 rows) -> 7 rows with a PixelFormat descriptor'), 'gain')
+        self.assertEqual(self.cls('0.119 (16 rows) -> 0.052 (7 rows) with a descriptor'), 'gain')
+        self.assertEqual(T.gains('.119 (16 rows) -> 7 rows with a descriptor')[0][:3], (16, 7, 'rows'))
+        self.assertEqual(T.gains('b130 it: 0.051 to 0.043 (26 rows).')[0][:3], (0.051, 0.043, 'rel'))
+        # the stop rule: one attempt after such a gain does not park
+        self.assertIsNone(T.verdict(notes(SKIP, STAYS, '.119 (16 rows) -> 7 rows with a descriptor', STAYS))[0])
+
     def test_a_figure_that_went_up_or_is_a_range_is_no_gain(self):
         self.assertEqual(self.cls('with cdecl the value stays live: 0.101 -> 0.296 as a bug fix of the convention'), 'nogain')
         self.assertEqual(self.cls('renames registers across the whole function (rel 0.12-0.36); all 36 orders worse'), 'nogain')
+        self.assertEqual(self.cls('the variants give 0.33-0.48, the record is another text'), 'other')
+        self.assertEqual(self.cls('the variants give 0.33 to 0.48, the record is another text'), 'other')
+        self.assertEqual(self.cls('0.051 to 0.089 with the guard removed'), 'other')
+        self.assertEqual(self.cls('.052 (7 rows) -> 16 rows with the descriptor as a parameter'), 'other')
+        self.assertEqual(self.cls('struct groups (the lever that took 005140A0 from 0.043 to 0.007) do nothing here: all 0.041'), 'other')
+        self.assertEqual(self.cls('case 4 alone gives 17 rows less but the register-free comparison is worse (0.981 to 0.954)'),
+                         'nogain')
+        self.assertEqual(self.cls('Symbol count 1 to 24, 16 to 7 copies of the class: the text is the same one'), 'other')
 
     def test_gain_taken_back(self):
         # a strong phrase before the first figure
@@ -66,6 +84,12 @@ class Split(unittest.TestCase):
         self.assertEqual(rows[0], ('2026-12-01', 'ann', 'masks (a | b) tried | 0xff): no change'))
         self.assertEqual(rows[1][:2], ('2026-12-02', ''))
         self.assertEqual(T.split(''), [])
+        # a note of work/fndb.tsv with an "or" between two masks: the separator counts only before a date
+        rows = T.split('2026-12-14 ploppable-llama: Tried the matched Conv form (& 0xfffff800, | 0xffff0000), with/without '
+                       'the or: all 0.071 identical. | 2026-12-16 ploppable-llama: fam3: worse')
+        self.assertEqual(len(rows), 2)
+        self.assertIn('(& 0xfffff800, | 0xffff0000), with/without', rows[0][2])
+        self.assertEqual(T.split('old | older | 2026-12-01 a: x | y'), [('', '', 'old | older'), ('2026-12-01', 'a', 'x | y')])
         self.assertEqual(T.split('old undated note'), [('', '', 'old undated note')])
 
     def test_pending_notes(self):
@@ -97,9 +121,14 @@ class StopRule(unittest.TestCase):
 
     def test_the_same_residue_in_three_notes(self):
         reg = 'Left: this/manager in edi/esi swapped.'
-        self.assertEqual(T.verdict(notes('0.3 -> 0.2. ' + reg, 'no change. ' + reg, 'still 0.2. ' + reg))[0], 'residue register')
+        self.assertEqual(T.verdict(notes('0.3 -> 0.2. ' + reg, 'no change. ' + reg, 'still 0.2. ' + reg, 'stays. ' + reg))[0],
+                         'residue register')
+        # two failed attempts after a gain are not enough, whatever they name (as for "no gain")
+        self.assertIsNone(T.verdict(notes('0.3 -> 0.2. ' + reg, 'no change. ' + reg, 'still 0.2. ' + reg))[0])
         # named three times, but only one of the notes is a failed attempt
         self.assertIsNone(T.verdict(notes('0.3 -> 0.2. ' + reg, 'fact: x. ' + reg, 'still 0.2. ' + reg))[0])
+        # three failed attempts of which only two name the residue
+        self.assertEqual(T.verdict(notes('no change. ' + reg, 'still 0.2. ' + reg, 'no gain'))[0], 'no gain')
         # three failed attempts with three different residues are still three notes without a gain
         self.assertEqual(T.verdict(notes('no gain. Left: sum order', 'no gain. Left: frame 0x40', 'no gain'))[0], 'no gain')
 
@@ -133,6 +162,28 @@ class Digest(unittest.TestCase):
         self.assertIn('x 2026-12-04 w: Worse: flat = false after the edge count.', text)
         self.assertIn('x 2026-12-02 w: Symbol count 1 to 24: no effect at all.', text)
         self.assertLess(text.index('2026-12-04 w: Worse'), text.index('2026-12-02 w: Symbol'))      # newest first
+
+    def test_a_skipped_note_establishes_nothing(self):
+        skip = 'batch51 agentG: read only; h (edi) load before operator new is a scheduling choice, no new lever beyond the ' \
+               'earlier tries. The holder must be the parent entry.'
+        self.assertEqual(T.classify(skip)[0], 'skip')
+        d = T.digest(notes(skip, 'The holder is a cSC4Entry, confirmed in 00474A50.'))
+        est = d[d.index('  established (newest first):') + 1:]
+        self.assertEqual(len(est), 1)
+        self.assertIn('The holder is a cSC4Entry', est[0])
+        self.assertNotIn('read only', '\n'.join(d))
+
+    def test_a_ruled_out_line_names_what_was_ruled_out(self):
+        d = '\n'.join(T.digest(notes('Stays 2 rows. Scan: the list pointer through a reference does not help.',
+                                     'Stays at 7 rows (.052). No gain over 0.104. Still 0.052, all the same.',
+                                     'No effect: global or class operator new.')))
+        self.assertNotIn('Stays 2 rows', d)
+        self.assertNotIn('Stays at 7 rows', d)
+        self.assertNotIn('No gain over', d)
+        self.assertNotIn('Still 0.052', d)
+        self.assertIn('x 2026-12-01 w: Scan: the list pointer through a reference does not help.', d)
+        self.assertIn('x 2026-12-03 w: No effect: global or class operator new.', d)
+        self.assertNotIn('established', d)
 
     def test_shape_is_not_the_best_rel_and_empty(self):
         d = '\n'.join(T.digest(notes('0.336 -> 0.231 (shape 0.061 -> 0.026, same size): the switch as an inline member.')))

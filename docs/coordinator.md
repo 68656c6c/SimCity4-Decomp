@@ -56,13 +56,13 @@ Decide when to stop in advance, and stop.
   the pools unless a worker has a new lever for exactly that blocker. One
   outside batch abandoned 42 of 48 attempts, about four fifths of its tokens,
   mostly on functions the notes already ruled out. `./sc4 next` applies this
-  rule: a function with three dated notes without a gain since its last gain, or
-  with the same residue named three times, is *parked* and not dealt from any
+  rule: a function with three dated notes without a gain since its last gain
+  (the reason names the residue when three of them name the same one) is *parked* and not dealt from any
   queue, lane or `--from` list (`tools/tried.py` has the exact rule;
   `./sc4 parked list|why <VA>|sample`). `--lever "<name>"` deals parked
   functions to a worker who has a new lever, `--parked` deals them anyway, and
-  The rule applies only with `SC4_PARKED=1`: read `./sc4 parked list` first, then set it for the workers. On 30 December it parked 98 of 209 open
-  game functions (124 KB of 333 KB). A new gain note unparks a function by
+  The rule applies only with `SC4_PARKED=1`: read `./sc4 parked list` first, then set it for the workers. On 30 December it parked 81 of 209 open
+  game functions (105 KB of 333 KB). A new gain note unparks a function by
   itself.
 - **New lanes**: try them as a pilot (one worker, a hypothesis, a stated bar). A
   failed pilot is a result, not a reason to run a second.
@@ -141,7 +141,9 @@ for matching; test a model change on a pilot with a stated bar first.
 Between waves, `./sc4 equiv rescan` runs the equivalence prover over the open
 pool and stores its verdicts with the hash of each draft; packets then say
 "proven equivalent: residue only" or name the first located difference
-(`tools/eqscan.py`). A match that needs bodies from two integrated sources
+(`tools/eqscan.py`). A rescan changes two tracked files, `work/equiv_open.tsv`
+and the prover's cache `work/equiv_cache.tsv`: commit both. `--max BYTES`
+limits it to functions of at most that size. A match that needs bodies from two integrated sources
 cannot be filed yet: the design is in [`merge-two-sources.md`](merge-two-sources.md).
 
 ## 7. Pull requests and the structural stage

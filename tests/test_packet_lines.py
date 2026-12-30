@@ -129,6 +129,70 @@ class Equiv(unittest.TestCase):
         self.assertEqual(E.rescan([], self.d), 5)
         self.assertFalse(os.path.exists(os.path.join(self.d, 'work', 'equiv_open.tsv')))
 
+    def scanner(self, rows, rc=0, write=True):
+        """rescan with a scanner that writes `rows` (six columns) and exits with rc; (exit code, what was printed)"""
+        import contextlib
+        import io
+        import types
+        import tried
+        open(os.path.join(self.d, 'work', 'reference.exe'), 'w').close()
+        self.cmds = []
+
+        def run(cmd, cwd=None):
+            self.cmds.append(cmd)
+            if write:
+                scan_file(self.d, cmd[cmd.index('--out') + 1].replace(os.sep, '/').split('/')[-1], rows, E.COLS[:5] + ['reason'])
+            return types.SimpleNamespace(returncode=rc)
+        old = E.subprocess, tried.load
+        E.subprocess, tried.load = types.SimpleNamespace(run=run), lambda root=None: {}
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                got = E.rescan(self.args, self.d)
+        finally:
+            E.subprocess, tried.load = old
+        return got, out.getvalue()
+
+    def left(self):
+        return sorted(os.listdir(os.path.join(self.d, 'work')))
+
+    def test_rescan_stores_the_rows_and_leaves_no_file_behind(self):
+        self.args = ['--max', '1500']
+        rc, out = self.scanner([['00401000', 'near', '99', 'EQUIV', 'dec/a.cpp', '']])
+        self.assertEqual(rc, 0)
+        self.assertIn('stored 1 rows', out)
+        self.assertEqual(self.cmds[0][self.cmds[0].index('--max') + 1], '1500')
+        self.assertEqual(self.left(), ['equiv_open.tsv', 'reference.exe'])
+
+    def test_rescan_that_selects_nothing_says_so(self):
+        self.args = ['--max', '12']
+        rc, out = self.scanner([])
+        self.assertEqual(rc, 1)
+        self.assertIn('no function was selected', out)
+        self.assertIn('--max 12', out)
+        self.assertIn('bytes', out)
+        self.assertNotIn('failed', out)
+        self.assertEqual(self.left(), ['reference.exe'])                       # no intermediate file, nothing stored
+
+    def test_rescan_after_a_failed_scanner_removes_its_file(self):
+        self.args = []
+        rc, out = self.scanner([['00401000', 'near', '99', 'EQUIV', 'dec/a.cpp', '']], rc=3)
+        self.assertEqual(rc, 3)
+        self.assertIn('the scanner failed (exit 3)', out)
+        self.assertEqual(self.left(), ['reference.exe'])
+        rc, out = self.scanner([], write=False)
+        self.assertEqual(rc, 1)
+        self.assertIn('wrote no table', out)
+
+    def test_help_says_what_max_is_and_what_a_rescan_changes(self):
+        import sc4
+        for text in (E.__doc__, sc4.cmd_equiv.__doc__):
+            self.assertIn('--max BYTES', text)
+            self.assertNotIn('--max N', text)
+            self.assertIn('work/equiv_cache.tsv', text)
+        with open(os.path.join(ROOT, 'docs', 'coordinator.md'), encoding='utf-8') as f:
+            self.assertIn('work/equiv_cache.tsv', f.read())
+
 
 class Hooks(unittest.TestCase):
     def setUp(self):

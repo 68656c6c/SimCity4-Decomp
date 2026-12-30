@@ -9,7 +9,7 @@
     ./sc4 bytes <ADDR> [N] [--dwords]   raw bytes of the original exe (jump tables, constants)
     ./sc4 queues                        the queues `next` picks from, with sizes
     ./sc4 parked [list|why <VA>]        functions the stop rule keeps out of `next` (three notes without a gain
-                                        or with the same residue; tools/tried.py), and why
+                                        since the last gain; tools/tried.py), and why
     ./sc4 equiv rescan|show <VA>|stats  stored verdicts of the equivalence prover, shown in packets (tools/eqscan.py)
     ./sc4 packet <VA> [VA ...] [--notes]  packet + start file for any function (a caller, a sibling);
                                         --notes prints every recorded note in full
@@ -51,6 +51,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, 'tools')
@@ -395,8 +396,9 @@ def cmd_parked(a):
 
 def cmd_equiv(a):
     """Stored verdicts of the equivalence prover (tools/eqscan.py; the prover itself is tools/equiv.py):
-    rescan [status ...] [--region game] [--max N]   run the scanner over the open pool and store its rows
-                   with the hash of each draft in work/equiv_open.tsv (needs the build container)
+    rescan [status ...] [--region game] [--max BYTES]   run the scanner over the open pool and store its rows
+                   with the hash of each draft in work/equiv_open.tsv (needs the build container). --max BYTES:
+                   only functions of at most that size. It also updates the tracked work/equiv_cache.tsv
     show <VA> ...  the packet line of a function ("proven equivalent: residue only", or the located difference)
     stats          how many stored rows are about a current best draft"""
     import eqscan
@@ -788,7 +790,7 @@ def cmd_next(a):
     --handle H   your handle for work sharing (default $SC4_HANDLE or git user.name; use your GitHub login):
                  functions whose home is another recently active contributor are dealt last
     --no-share   deal without work sharing (also SC4_SHARE=0)
-    --parked     also deal parked functions: three notes without a gain or with the same residue take a
+    --parked     also deal parked functions: three notes without a gain since the last gain take a
                  function out of every pool (./sc4 parked list|why <VA>; the rule applies only with SC4_PARKED=1)
     --lever "<name>"  the same, for a worker who has a new lever for exactly that blocker; the name is
                  written to the output and the batch index so that the note can say what it did
@@ -1215,6 +1217,46 @@ def grade(path):
     return res, errors, text
 
 
+PRECHECK_STALE = 3600       # seconds after which a stable pre-check name left by a check that died is taken over
+
+
+def precheck_file(src, vas):
+    """Where `check` has tools/keep.py write the match-only copy of src that it compiles as its second file.
+
+    Without the object cache: .local/precheck_<pid>.cpp, as always, and nothing is written here.
+
+    With SC4_OBJCACHE: .local/precheck_<16 hex of the sha256 of the copy's text>.cpp. The file name is part of the
+    cache key (tools/decfast.py cache_key: __FILE__, the messages), so a name with the process id could never hit.
+    The name is also the name of everything the compile and the pre-check leave on this checkout:
+    buildroot/try/<stem>.cpp and .obj, work/<stem>.obj (read back by intq2.extra_functions), work/intq2_cs/<stem>.cpp
+    and work/intq_<stem>.log. With the process id in it no two running checks shared any of them. A name from the
+    text is shared by exactly the checks whose copy has the same text, and two of those at once could read each
+    other's half-written object. So the name is taken by creating the file exclusively: it exists from here until
+    check removes it, and a second check of the same text that starts meanwhile gets the old per-process name (a
+    cache miss for that one run, and what happened before). Checks of different texts have different names.
+    A name left behind by a check that was killed is taken over after PRECHECK_STALE seconds."""
+    per_process = os.path.join(LOCAL, 'precheck_%d.cpp' % os.getpid())
+    try:
+        import objcache
+        if not objcache.enabled():
+            return per_process
+        import keep
+        text = keep.match_only(keep.read_source(src), set(v.upper().zfill(8) for v in vas))
+        path = os.path.join(LOCAL, 'precheck_%s.cpp' % hashlib.sha256(text.encode('utf-8')).hexdigest()[:16])
+        os.makedirs(LOCAL, exist_ok=True)
+        for _ in range(2):
+            try:
+                os.close(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+                return path
+            except FileExistsError:
+                if time.time() - os.path.getmtime(path) < PRECHECK_STALE:
+                    break
+                os.remove(path)
+    except Exception:
+        pass
+    return per_process
+
+
 def cmd_check(a):
     files = [x for x in a if not x.startswith('--')]
     if not files:
@@ -1262,7 +1304,7 @@ def cmd_check(a):
     if matched and not errors:
         # run submit's integration pre-check now, so a name clash (a helper named like an
         # integrated function, a duplicate class name) shows here and not only at submit
-        tmp = os.path.join(LOCAL, 'precheck_%d.cpp' % os.getpid())
+        tmp = precheck_file(files[0], matched)
         try:
             p = run([PY, os.path.join(TOOLS, 'keep.py'), '--no-list', files[0], tmp] + matched)
             if p.stdout.startswith('READY'):

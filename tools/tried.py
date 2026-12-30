@@ -13,7 +13,8 @@ Class of one note (first rule that fits):
   fix     it says the recorded draft was wrong code and names the correct version. Not an attempt on the
           difference: never counted.
   gain    it gives a figure that went down ("0.295 -> 0.104", "rel 0.005 (was 0.028)", "rel 0.095 (54 rows),
-          from 0.148", "18 -> 6 lines"; a shape figure counts too) and does not take it back: no STRONG phrase ("no gain", "stays",
+          from 0.148", "18 -> 6 lines", "0.089 to 0.051", ".119 (16 rows) -> 7 rows"; a shape figure counts too; a range such as
+          "0.33-0.48" or a second figure that is higher does not) and does not take it back: no STRONG phrase ("no gain", "stays",
           "not filed", ...) stands before the first such figure; a rel figure is not followed within
           NEAR characters by a NOT_FILED phrase; a figure in lines or rows (often one variant, not the
           record) comes in a note with no NOT_FILED phrase at all.
@@ -27,9 +28,10 @@ in the whole text when it has no such part.
 Stop rule (docs/coordinator.md: three or more notes with the same blocker). Only dated notes count, and
 only those after the last `gain` note: a function that just improved is still paying. In that window a
 note is *stuck* when its class is nogain, or skip with a residue kind (a skip that names the blocker). A
-function is parked when the window holds PARK_AT stuck notes (reason "no gain"), or PARK_AT notes that
-name one residue kind, the gain note that opens the window included, of which at least two are stuck
-(reason "residue <kind>"). A function with fewer than PARK_AT dated notes is never parked.
+function is parked when the window holds PARK_AT stuck notes. The reason is "residue <kind>" when PARK_AT
+of the stuck notes name one residue kind (the first such kind in the order of KINDS), else "no gain". Two
+stuck notes after a gain never park, whatever they name. A function with fewer than PARK_AT dated notes is
+never parked.
 
 Parked is computed, never stored: a new gain note takes the function back into the pools by itself.
 """
@@ -53,9 +55,16 @@ NO_GAIN = re.compile(
     r'\bnothing (better|found|honest|new)\b|\bunchanged\b|\ball (the )?same\b|=\s*no\b|\bwithout effect\b|'
     r'\b(do|does|did) not help\b|\bno new form\b|\bworse\b|\bfinds? nothing\b|: nothing\b|\bno difference\b|'
     r'\balways \d+ (rows|lines)\b|\bsame (code|rows|lines|result|distance)\b', re.I)
-ARROW = re.compile(r'(?<![\w.])(\d?\.\d+)\s*(?:->|=>|\u2192)\s*(\d?\.\d+)(?![\w])')
+# "0.295 -> 0.104", "0.089 to 0.051", "0.119 (16 rows) -> 0.052"; a range ("0.33-0.48") has neither arrow nor "to"
+BRACKET = r'(?:\([^()]{0,40}\)\s*)?'
+ARROW = re.compile(r'(?<![\w.])(\d?\.\d+)\s*' + BRACKET + r'(->|=>|\u2192|to\b)\s*(\d?\.\d+)(?![\w])')
+# a pair written with "to" is not this function's gain when it is about another function ("took 005140A0 from
+# 0.043 to 0.007") or stands for something that got worse ("the comparison is worse (0.981 to 0.954)")
+NOT_OURS = re.compile(r'\b[0-9A-Fa-f]{8} from $|\bworse\b[^.;]{0,20}$', re.I)
 WAS = re.compile(r'\brel (\d?\.\d+)(?: \([^)]{0,40}\),)? \(?(?:was|from) (\d?\.\d+)\b', re.I)
-ROWS = re.compile(r'(?<![\w.])(\d+)\s*(?:->|=>|\u2192)\s*(\d+)\s*(?:differing )?(lines|rows)\b', re.I)
+# "18 -> 6 lines", "16 rows -> 7 rows", ".119 (16 rows) -> 7 rows": an arrow only ("1 to 24 rows" is a range)
+ROWS = re.compile(r'(?<![\w.])(\d+)(?:\s*(?:differing )?(?:lines|rows)\b\)?)?\s*(?:->|=>|\u2192)\s*(\d+)\s*'
+                  r'(?:differing )?(lines|rows)\b', re.I)
 LEFT = re.compile(r'\b(Left|Remaining|Still open|Open question|What is left|Missing)\b[^:.]{0,40}:', re.I)
 KINDS = [
     ('convention', re.compile(r'usercall|custom (calling )?convention|caller-bound|register convention|LTCG|'
@@ -111,7 +120,9 @@ def gains(text):
     """[(before, after, unit, position)] of every figure the note says went down (unit rel, lines or rows)."""
     res = []
     for m in ARROW.finditer(text):
-        a, b = float(m.group(1)), float(m.group(2))
+        a, b = float(m.group(1)), float(m.group(3))
+        if m.group(2) == 'to' and NOT_OURS.search(text[:m.start()]):
+            continue
         if b < a <= 1:      # "shape 0.061 -> 0.026" is another measure: a gain, but never the best rel
             res.append((a, b, 'shape' if re.search(r'shape\W{0,3}$', text[:m.start()], re.I) else 'rel', m.start()))
     for m in WAS.finditer(text):
@@ -178,19 +189,11 @@ def verdict(notes):
         rows.append((d, a, cls, ks, inwin, st, t))
         if inwin:
             stuck += st
-            for k in ks:
-                n = by_kind.setdefault(k, [0, 0])
-                n[0] += 1
-                n[1] += st
+            for k in (ks if st else ()):
+                by_kind[k] = by_kind.get(k, 0) + 1
     why = None
-    if len(dated) >= PARK_AT:
-        if stuck >= PARK_AT:
-            why = 'no gain'
-        else:
-            for k, _ in KINDS:
-                if by_kind.get(k, [0, 0])[0] >= PARK_AT and by_kind[k][1] >= 2:
-                    why = 'residue ' + k
-                    break
+    if len(dated) >= PARK_AT and stuck >= PARK_AT:
+        why = next(('residue ' + k for k, _ in KINDS if by_kind.get(k, 0) >= PARK_AT), 'no gain')
     return why, rows
 
 
@@ -220,10 +223,24 @@ FACT = re.compile(r'^\s*(New )?facts?\b|\bfix(es|ed)? found\b|\bwhat fixed\b|\bw
                   r'\b(as|like) in the original\b|\bgives? the (original|right)\b|\bexact(ly)?\b|\bis a \b|\bare \b.*\bnot\b|'
                   r'\bmust be\b|\bneeds?\b', re.I)
 SENT = re.compile(r'(?<=[.;])\s+(?=[A-Z(\d])')
+# words that say how a result stands but not what was tried: a "ruled out" line needs a word beside them
+# and beside batch tags ("b130", "batch127")
+BARE = frozenset('rows row lines line rel shape the and all that this there here are was were has had but for with over still '
+                 'again also only now too very than its not none yet filed submitted recorded record best draft form '
+                 'result results figure identical nothing change changes changed better worse same stays stay gain '
+                 'effect difference attempts attempt variants variant tried tries batch against bytes new old drop '
+                 'rounds stripped hand left get registers'.split())
+TAG = re.compile(r'(b|batch|wave)\d+$', re.I)
 
 
 def sentences(text):
     return [s.strip() for s in SENT.split(text) if len(s.strip()) > 12]
+
+
+def names_something(s):
+    """False for a sentence that only gives a result ("Stays 2 rows.", "No gain over 0.104."): nothing ruled out."""
+    words = re.findall(r'[A-Za-z_][\w.]{2,}', RULED.sub(' ', s))
+    return any(w.lower().strip('.') not in BARE and not TAG.match(w) for w in words)
 
 
 def cut(s, n):
@@ -265,8 +282,9 @@ def digest(notes, width=220, facts=8, ruled=10):
                 continue
             seen.add(key)
             if RULED.search(s):
-                ru.append((tag, s))
-            elif FACT.search(s) or (cls == 'gain' and gains(s)):
+                if names_something(s):
+                    ru.append((tag, s))
+            elif cls != 'skip' and (FACT.search(s) or (cls == 'gain' and gains(s))):
                 fa.append((tag, s))
     out = ['digest of %d notes, %d characters (by fixed rules; %s):' % (
         len(notes), sum(len(t) for _, _, t in notes),

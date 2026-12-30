@@ -1,14 +1,17 @@
 """The equivalence prover's stored verdicts, for the packet.
 
-    python tools/eqscan.py rescan [status ...] [--region game] [--max N]    scan the open pool, store the verdicts
-    python tools/eqscan.py show <VA> [VA ...]                               the packet line of a function
-    python tools/eqscan.py stats                                            how many stored rows are current
+    python tools/eqscan.py rescan [status ...] [--region game] [--max BYTES]    scan the open pool, store the verdicts
+    python tools/eqscan.py show <VA> [VA ...]                                   the packet line of a function
+    python tools/eqscan.py stats                                                how many stored rows are current
 
 tools/equiv.py proves a draft functionally identical to the original or reports why it could not; its
 `--scan` writes one row per function. `rescan` runs that scanner unchanged (statuses near and draft, region
 game unless told otherwise; it needs work/reference.exe and the build container) and stores its rows in
 work/equiv_open.tsv with two more columns: the sha256 of the draft that was scanned and the day. Rows of
-functions the run did not reach stay as they were.
+functions the run did not reach stay as they were. `--max BYTES` is the scanner's: the largest function size
+in bytes that is scanned, not a number of functions. A rescan also updates the tracked work/equiv_cache.tsv
+(the prover's own cache of results per draft): commit it with work/equiv_open.tsv. The scanner's table
+work/equiv_open_scan.tsv is an intermediate file and is removed after the run.
 
 A stored verdict is shown only when it is about the current best draft: the row names the function's
 current best_file and that file still has the stored sha256. The older scan work/equiv_game_near.tsv has no
@@ -123,6 +126,13 @@ def write(path, rows):
     os.replace(tmp, path)
 
 
+def _remove(path):
+    try:
+        os.remove(path)
+    except OSError:
+        pass
+
+
 def rescan(a, root=D):
     """Run `tools/equiv.py --scan` unchanged over the open pool and store its rows (module docstring)."""
     opts, sts, it = {'--region': 'game'}, [], iter(a)
@@ -143,14 +153,27 @@ def rescan(a, root=D):
     cmd = [sys.executable, os.path.join('tools', 'equiv.py'), '--scan'] + sts + ['--region', opts['--region'], '--out', raw]
     if opts.get('--max'):
         cmd += ['--max', opts['--max']]
-    rc = subprocess.run(cmd, cwd=root).returncode
-    new = read(os.path.join(root, raw))
-    if rc or not new:
-        print('equiv rescan: the scanner failed or wrote no rows (exit %d); %s is unchanged' % (rc, STORE))
-        return rc or 1
+    rawp, store = os.path.join(root, raw), STORE.replace(os.sep, '/')
+    _remove(rawp)                           # (what an interrupted run left is not this run's answer)
+    try:
+        rc = subprocess.run(cmd, cwd=root).returncode
+        wrote = os.path.exists(rawp)
+        new = read(rawp)
+    finally:
+        _remove(rawp)
+    if rc:
+        print('equiv rescan: the scanner failed (exit %d); %s is unchanged' % (rc, store))
+        return rc
+    if not wrote:
+        print('equiv rescan: the scanner wrote no table (exit 0); %s is unchanged' % store)
+        return 1
+    if not new:
+        print('equiv rescan: no function was selected (status %s, region %s%s); nothing scanned, %s is unchanged' % (
+            ' '.join(sts), opts['--region'],
+            ', --max %s: only functions of at most that many bytes' % opts['--max'] if opts.get('--max') else '', store))
+        return 1
     rows = merge(read(os.path.join(root, STORE)), new, shas, time.strftime('%Y-%m-%d'))
     write(os.path.join(root, STORE), rows)
-    os.remove(os.path.join(root, raw))
     n = sum(1 for r in new.values() if r.get('result') == 'EQUIV')
     print('stored %d rows in %s (%d scanned now: %d EQUIV, %d with a located difference)' % (
         len(rows), STORE.replace(os.sep, '/'), len(new), n,

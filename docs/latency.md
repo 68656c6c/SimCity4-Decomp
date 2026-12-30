@@ -129,7 +129,8 @@ since 13 Nov no `docker exec` either: `cbox.sh` only looks at the heartbeat file
    reconstruction tables. `tools/scanb.py` keeps check processes alive for a whole scan (`scanb.py:101-143`); a
    single `check` cannot share one without a persistent host-side server. Not done; see section 5.
 5. A MATCH runs `keep.py`, which calls `dec.sh` a second time for the match-only copy (`sc4.py:1180`). Its file
-   name carries the process id, so the object cache cannot serve it.
+   name carries the process id; with `SC4_OBJCACHE` set it carries a hash of the text instead, so that the cache
+   can serve it (section 3).
 
 ## 3. The object cache (`SC4_OBJCACHE`, default off)
 
@@ -186,6 +187,12 @@ does not (sources are compiled by relative path).
 - `check` on a file that was compiled before with the same headers: checking a saved variant after
   `var.py run --save`, `var.py ours`/`diff` after a `check`, `submit` after `check`, a sweep or regrade of
   `dec/` files through `dec.sh` (`pkt.py:119`, `equiv.py:1923`, `intq2`'s pre-checks) when headers did not move.
+- The second compile of every `check` that has a MATCH: the match-only copy `tools/keep.py` writes. Without the
+  cache it is `.local/precheck_<pid>.cpp`, a name that could never hit. With `SC4_OBJCACHE` set it is
+  `.local/precheck_<hash of its text>.cpp` (`sc4.precheck_file`). The name is also the name of the files in
+  `buildroot/try/` and of `work/<stem>.obj`, which every check on the checkout shares, so the name is taken by
+  creating the file exclusively: a second check of the same text that runs at the same moment gets the
+  per-process name (a miss, as before), and checks of different texts never share a name.
 - Not from the permuter (`work/prm/pat_prm.py` has its own compile loop and new text in every variant) and not
   from `var.py run` (its scratch files are named after the process id, and the name is part of the key).
 
@@ -240,6 +247,9 @@ Run from the repository root, in Git Bash, with the container up. `F` is any dra
 the start file of a `./sc4 packet <VA>`.
 
     F=.local/work/<VA>/<VA>.cpp
+    # two objects are the same when they agree from byte 9 on: bytes 5 to 8 of the header are the time of the
+    # compile (TimeDateStamp), so a plain cmp fails unless both compiles fell into the same second
+    objsame() { cmp <(tail -c +9 "$1") <(tail -c +9 "$2") && cmp -n 4 "$1" "$2"; }
 
     # 1. start-up, before and after
     time (SC4_CACHE=0 ./sc4 status-of <VA>)
@@ -254,17 +264,18 @@ the start file of a `./sc4 packet <VA>`.
     # 3. the same in one process; the output must be the same
     ./sc4 check $F --json > a.json; cp work/<VA>.obj a.obj
     SC4_FASTDEC=1 SC4_TIMING=1 ./sc4 check $F --json > b.json; python tools/timing.py
-    cmp a.json b.json && cmp a.obj work/<VA>.obj
+    cmp a.json b.json && objsame a.obj work/<VA>.obj
 
     # 4. the object cache: a miss, then a hit, same bytes and same output
     python tools/objcache.py clear
     SC4_OBJCACHE=1 SC4_TIMING=1 ./sc4 check $F --json > c.json; python tools/timing.py     # "dec cache miss"
     SC4_OBJCACHE=1 SC4_TIMING=1 ./sc4 check $F --json > d.json; python tools/timing.py     # "dec cache hit"
-    cmp a.json c.json && cmp a.json d.json && cmp a.obj work/<VA>.obj
+    cmp a.json c.json && cmp a.json d.json && objsame a.obj work/<VA>.obj
+    #    with a MATCH in $F the second line must show "dec cache hit" twice (the file and its match-only copy)
     python tools/objcache.py stats
 
     # 5. is cl deterministic? (the cache assumes it) two real compiles of the same file, compared
-    sh tools/dec.sh $F > /dev/null; cp work/<VA>.obj 1.obj; sh tools/dec.sh $F > /dev/null; cmp 1.obj work/<VA>.obj
+    sh tools/dec.sh $F > /dev/null; cp work/<VA>.obj 1.obj; sh tools/dec.sh $F > /dev/null; objsame 1.obj work/<VA>.obj
 
     # 6. struct work: the second run must not compile the "before" side, and must say the same
     time ./sc4 struct check > s1.txt
@@ -280,7 +291,32 @@ the start file of a `./sc4 packet <VA>`.
     #    set > before.txt & call "C:\Program Files\Microsoft Visual Studio .NET 2003\Common7\Tools\vsvars32.bat" & set > after.txt
     #    fc before.txt after.txt
 
-If 3 to 7 hold, set `SC4_FASTDEC=1`, `SC4_OBJCACHE=1` and `SC4_VAR_BATCH=1` in the workers' environment. A
-difference in any `cmp` or `diff` is a bug in the new path: unset the variable and nothing of it runs.
+If 3 to 7 hold, set `SC4_FASTDEC=1` and `SC4_OBJCACHE=1` in the workers' environment, and `SC4_VAR_BATCH=1` only
+if step 7 also shows less time (see the measurements below). A difference in any `objsame`, `cmp` or `diff` is a
+bug in the new path: unset the variable and nothing of it runs.
 
-Tests: `python tests/test_latency.py` (66 tests, no container needed).
+### Measured by a tester on 30 December (Wine in a Linux VM, not the Windows container)
+
+The set-up was a stand-in: Wine in a Linux VM with a compile process that stays up. These figures do not answer
+the questions for the Windows container, where start-up costs more and the savings can be larger.
+
+| What | Result |
+|---|---|
+| `./sc4 check F --json`, no switch | 2.48 s (three runs: 2.48, 2.48, 2.49) |
+| the same with `SC4_FASTDEC=1` | 2.38 s; same JSON, same object except the time stamp |
+| the same with `SC4_OBJCACHE=1`, miss | 2.48 s; same JSON, same object except the time stamp |
+| the same with `SC4_OBJCACHE=1`, hit | 2.08 s (2.08, 2.10); only the first of the two compiles hit, the second was `precheck_<pid>.cpp` (since fixed, not measured again) |
+| where a check spends its time | 0.69 s compile and 0.41 s `check.py`, twice; the rest is start-up |
+| two plain compiles of one file | differ in the time stamp only (step 5) |
+| `./sc4 struct check`, 2 changed sources | 3.40 s without the cache, 3.55 s on a miss, 0.71 s on a hit; the same report |
+| `tests/struct_objects.py` | the same table with the cache off (63 s) and on (67 s) |
+| `SC4_VAR_BATCH=1`, 16 variants, `--jobs 4` | no gain: 4.51 s and 4.52 s against 4.15 s and 4.40 s; same table |
+| the same with one variant that does not compile | 2 s slower: 6.69 s against 4.70 s |
+| `vsvars32.bat` (step 8) | it changed the environment: 69 variables before, 74 after. Added: `DevEnvDir`, `FrameworkDir`, `FrameworkSDKDir`, `FrameworkVersion`, `MSVCDir`. Changed: `INCLUDE`, `LIB`, `PATH` (`atlmfc` and `include` in another order, the `prerelease` folders added) |
+
+What follows from it: `SC4_VAR_BATCH` showed no gain in this set-up and costs time when a variant fails, so it
+stays off until step 7 shows a gain on the real container. The `vsvars32.bat` call must not be dropped from the
+templates on this evidence: here the environment came from the stand-in, and it did change; only step 8 inside
+the real container can show that the call is not needed.
+
+Tests: `python tests/test_latency.py` (72 tests, no container needed).

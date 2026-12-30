@@ -26,16 +26,12 @@ from shell import SH  # noqa: E402
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def main():
-    args = sys.argv[1:]
-    nolist = '--no-list' in args          # ./sc4 submit: submissions/ is the queue, not work/ready.txt
-    args = [x for x in args if x != '--no-list']
-    equiv = args[:1] == ['--equiv']
-    if equiv:
-        args = args[1:]
-    src, out = args[:2]
-    keep = set(a.upper().zfill(8) for a in args[2:])
-    s = open(os.path.join(D, src), encoding='utf-8', errors='replace', newline='').read().replace('\r\n', '\n')
+def read_source(src):
+    return open(os.path.join(D, src), encoding='utf-8', errors='replace', newline='').read().replace('\r\n', '\n')
+
+
+def match_only(s, keep):
+    """The text of the match-only file: the preamble of s and the code_seg blocks of the VAs in `keep`."""
     parts = re.split(r'(?m)^(?=#pragma code_seg\()', s)
     res = [parts[0]]
     for p in parts[1:]:
@@ -46,7 +42,19 @@ def main():
         k = p.find('\n}\n')
         if k >= 0:
             res.append(p[k + 3:])
-    open(os.path.join(D, out), 'w', encoding='utf-8', newline='\n').write(''.join(res))
+    return ''.join(res)
+
+
+def main():
+    args = sys.argv[1:]
+    nolist = '--no-list' in args          # ./sc4 submit: submissions/ is the queue, not work/ready.txt
+    args = [x for x in args if x != '--no-list']
+    equiv = args[:1] == ['--equiv']
+    if equiv:
+        args = args[1:]
+    src, out = args[:2]
+    keep = set(a.upper().zfill(8) for a in args[2:])
+    open(os.path.join(D, out), 'w', encoding='utf-8', newline='\n').write(match_only(read_source(src), keep))
     r = subprocess.run([SH, 'tools/dec.sh', out], cwd=D, capture_output=True)
     o = (r.stdout + r.stderr).decode(errors='replace')
     bad = [l for l in o.splitlines() if re.match(r'(DIFF|WRONG|TAKEN|EXTRA)\b', l) or ' error ' in l]
