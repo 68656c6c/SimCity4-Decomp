@@ -61,7 +61,7 @@ Decide when to stop in advance, and stop.
   queue, lane or `--from` list (`tools/tried.py` has the exact rule;
   `./sc4 parked list|why <VA>|sample`). `--lever "<name>"` deals parked
   functions to a worker who has a new lever, `--parked` deals them anyway, and
-  `SC4_PARKED=0` turns the rule off. On 30 December it parked 98 of 209 open
+  The rule applies only with `SC4_PARKED=1`: read `./sc4 parked list` first, then set it for the workers. On 30 December it parked 98 of 209 open
   game functions (124 KB of 333 KB). A new gain note unparks a function by
   itself.
 - **New lanes**: try them as a pilot (one worker, a hypothesis, a stated bar). A

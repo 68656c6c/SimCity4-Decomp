@@ -346,9 +346,9 @@ def excluded(include_released=False, asm_too=True):
 def parked_for(db, a=()):
     """{VA: reason} of the functions the stop rule keeps out of the pools (tools/tried.py: three dated notes
     without a gain since the last gain, or naming the same residue). {} when the caller asks for them
-    (--parked, or --lever "<name>": a new lever for exactly that blocker), with SC4_PARKED=0, and whenever
+    (--parked, or --lever "<name>": a new lever for exactly that blocker), without SC4_PARKED=1 (the rule is off until the owner turns it on), and whenever
     the notes cannot be read: this never stops a deal."""
-    if '--parked' in a or '--lever' in a or os.environ.get('SC4_PARKED') == '0':
+    if '--parked' in a or '--lever' in a or os.environ.get('SC4_PARKED') != '1':
         return {}
     try:
         import tried
@@ -743,7 +743,7 @@ def cmd_next(a):
                  functions whose home is another recently active contributor are dealt last
     --no-share   deal without work sharing (also SC4_SHARE=0)
     --parked     also deal parked functions: three notes without a gain or with the same residue take a
-                 function out of every pool (./sc4 parked list|why <VA>; SC4_PARKED=0 turns the rule off)
+                 function out of every pool (./sc4 parked list|why <VA>; the rule applies only with SC4_PARKED=1)
     --lever "<name>"  the same, for a worker who has a new lever for exactly that blocker; the name is
                  written to the output and the batch index so that the note can say what it did
     --no-claims  do not read or post advisory work claims (also SC4_CLAIMS=0; see ./sc4 claims)"""
@@ -753,7 +753,7 @@ def cmd_next(a):
     stale_hint()
     db = fndb()
     ex = excluded('--include-released' in a)
-    parked = parked_for(db, a)          # {} with --parked, --lever or SC4_PARKED=0
+    parked = parked_for(db, a)          # {} with --parked, --lever or without SC4_PARKED=1
     ex |= set(parked)
     rows = queue_rows(db, ex)
     pref, share_info = share_order(a, db)

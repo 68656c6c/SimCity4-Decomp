@@ -156,6 +156,8 @@ class Hooks(unittest.TestCase):
         tr = ' | '.join('2026-12-0%d w: no gain, %d forms' % (i, i) for i in (1, 2, 3))
         db = {'0FFFF000': {'va': '0FFFF000', 'status': 'near', 'kind': 'code', 'tried': tr},
               '0FFFF100': {'va': '0FFFF100', 'status': 'near', 'kind': 'code', 'tried': '2026-12-01 w: no gain'}}
+        self.assertEqual(sc4.parked_for(db), {})         # off until the owner turns it on
+        os.environ['SC4_PARKED'] = '1'
         self.assertEqual(sc4.parked_for(db), {'0FFFF000': 'no gain'})
         self.assertEqual(sc4.parked_for(db, ['--parked']), {})
         self.assertEqual(sc4.parked_for(db, ['--lever', 'callee bodies in view']), {})

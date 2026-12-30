@@ -48,7 +48,7 @@ during a long one. Functions get integrated all the time; with a stale checkout
   withheld, the rest follow). Set `--handle <github login>` or `SC4_HANDLE` if your git `user.name` is not
   your GitHub login; `--no-share` or `SC4_SHARE=0` turns it off. It also reminds you to `git pull` when
   your checkout is old.
-- `next` leaves out **parked** functions: three dated notes without a gain since the last gain, or naming
+- With `SC4_PARKED=1` (the coordinator sets it) `next` leaves out **parked** functions: three dated notes without a gain since the last gain, or naming
   the same residue, take a function out of every queue, lane and list (`./sc4 parked list`,
   `./sc4 parked why <VA>` shows each note with its class). If you have a new lever for exactly that
   blocker, deal with `--lever "<name>"` and name it in your note; `--parked` deals them without one.
