@@ -1,0 +1,1 @@
+0084FA90	68656c6c	53 more forms (all 24 orders of the channel assignments, five groupings of the sum, pack helper by value, reference and constructor, mask before or after the shift): best stays 0.014, mov esi,ecx one place too early claude-opus-5-6
