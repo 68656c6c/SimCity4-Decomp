@@ -20,70 +20,7 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
-
-// (the value slots used here; each type has GetVal(), GetVal(&) and SetVal)
-class cIGZVariant : public cIGZUnknown
-{
-public:
-	virtual void Slot03() = 0; virtual void Slot04() = 0; virtual void Slot05() = 0;
-	virtual void Slot06() = 0; virtual void Slot07() = 0; virtual void Slot08() = 0;
-	virtual void Slot09() = 0; virtual void Slot10() = 0; virtual void Slot11() = 0;
-	virtual void Slot12() = 0; virtual void Slot13() = 0;
-	virtual void SetValUint8(uint8_t value) = 0;     // slot 14
-	virtual void Slot15() = 0; virtual void Slot16() = 0; virtual void Slot17() = 0;
-	virtual void Slot18() = 0; virtual void Slot19() = 0; virtual void Slot20() = 0;
-	virtual void Slot21() = 0; virtual void Slot22() = 0; virtual void Slot23() = 0;
-	virtual void Slot24() = 0; virtual void Slot25() = 0;
-	virtual void SetValUint32(uint32_t value) = 0;   // slot 26
-	virtual void Slot27() = 0; virtual void Slot28() = 0;
-	virtual void SetValSint32(int32_t value) = 0;    // slot 29
-	virtual void Slot30_0099C026() = 0;
-	virtual void Slot31() = 0;
-	virtual void Slot32() = 0;
-	virtual void Slot33() = 0;
-	virtual void Slot34() = 0;
-	virtual void Slot35_0099C026() = 0;
-	virtual void Slot36_0099C026() = 0;
-	virtual void Slot37_0099C026() = 0;
-	virtual void Slot38_0099C026() = 0;
-	virtual void Slot39_0099C026() = 0;
-	virtual void Slot40_0099C026() = 0;
-	virtual void Slot41_0099C026() = 0;
-	virtual void Slot42_0099C026() = 0;
-	virtual void Slot43_0099C026() = 0;
-	virtual void Slot44_0099C026() = 0;
-	virtual void Slot45_0099C026() = 0;
-	virtual void Slot46() = 0;
-	virtual void Slot47() = 0;
-	virtual void Slot48() = 0;
-	virtual void Slot49() = 0;
-	virtual void Slot50() = 0;
-	virtual void Slot51_0099C026() = 0;
-	virtual void Slot52_0099C026() = 0;
-	virtual void Slot53_0099C026() = 0;
-	virtual void Slot54_0099C026() = 0;
-	virtual void Slot55_0099C026() = 0;
-	virtual void Slot56_0099C026() = 0;
-	virtual void Slot57_0099C026() = 0;
-	virtual void Slot58_0099C026() = 0;
-	virtual void Slot59_0099C026() = 0;
-	virtual void Slot60_0099C026() = 0;
-	virtual void Slot61_0099C026() = 0;
-	virtual void Slot62() = 0;
-	virtual void Slot63() = 0;
-	virtual void Slot64_0099C026() = 0;
-	virtual uint8_t *AsUint8() = 0;     // slot 65
-	virtual void Slot66_0099C026() = 0;
-	virtual void Slot67_0099C026() = 0;
-	virtual void Slot68_0099C026() = 0;
-	virtual void Slot69_0099C026() = 0;
-	virtual void Slot70_0099C026() = 0;
-	virtual void Slot71_0099C026() = 0;
-	virtual void Slot72_0099C026() = 0;
-	virtual uint32_t *AsUint32() = 0;   // slot 73
-	virtual void Slot74_0099C026() = 0;
-	virtual int32_t *AsSint32() = 0;    // slot 75
-};
+#include "cIGZVariant.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -138,19 +75,19 @@ void cGZWin::FadeStep()
 		cIGZVariant *variant = NULL;
 		if (GetParam(0xE6E998FD, &variant))
 		{
-			int32_t period = *variant->AsSint32();
+			int32_t period = variant->AsSint32();
 			variant->Release();
 			variant = NULL;
 			if (period)
 			{
 				if (GetParam(0xE6E998FB, &variant))
 				{
-					uint8_t target = *variant->AsUint8();
+					uint8_t target = variant->AsUint8();
 					variant->Release();
 					variant = NULL;
 					if (GetParam(0xE6E998FC, &variant))
 					{
-						uint32_t start = *variant->AsUint32();
+						uint32_t start = variant->AsUint32();
 						variant->Release();
 						variant = NULL;
 						uint32_t elapsed = clock() - start;

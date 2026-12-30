@@ -1,3 +1,4 @@
+#include "cRZString.h"
 //@@block 005C62B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -20,17 +21,9 @@ struct MsgPool_005C62B0 {
     void Grow_005C62B0();              // 0x5a61b0
     __forceinline void *Alloc() { if (!head) Grow_005C62B0(); void *p = head; head = *(void **)p; return p; }
 };
-__forceinline void *operator new(unsigned, void *p) { return p; }
 struct cIGZMouse_005C62B0 { V16 virtual int GetX(); virtual int GetY(); };
 struct cIGZMsgTarget_005C62B0 { V1 V1 V1 virtual void Post(cIGZMessage_005C62B0 *m); };
 extern "C" char DAT_00a80810_005C62B0;
-void FUN_0090cf63_005C62B0(void *);
-struct cRZString {
-    void *vt; char *b; char *e; char *c; int rc;
-    cRZString();              // 0x578390
-    __forceinline ~cRZString() { vt = &DAT_00a80810_005C62B0; if (b) FUN_0090cf63_005C62B0(b); }
-    __forceinline unsigned size() const { return e - b; }
-};
 extern MsgPool_005C62B0 DAT_00b17acc_005C62B0;
 extern MsgPool_005C62B0 DAT_00b17abc_005C62B0;
 void *FUN_005c3f60_005C62B0(unsigned);
@@ -115,7 +108,7 @@ void Sup_005C62B0::FUN_005c62b0(int kind, int sub, int a3, int a4, int a5)
             cIGZMessage_005C62B0 *k = new (DAT_00b17acc_005C62B0.Alloc()) cKeyMessage_005C62B0;
             if (k)
                 k->AddRef();
-            k->Set(4, str.b[i], a5, 0);
+            k->Set(4, str[i], a5, 0);
             target->Post(k);
             k->Release();
         }

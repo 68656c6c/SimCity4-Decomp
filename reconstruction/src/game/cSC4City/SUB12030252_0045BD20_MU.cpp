@@ -1,16 +1,10 @@
+#include "cRZString.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-extern "C" void FUN_0090cf63_0045BD20(void*);
 extern void* const vt_a80810_0045BD20[];
-struct cIGZString { virtual int QI_0045BD20(unsigned, void**); };
-struct cRZString : cIGZString {
-    char* b; char* e; char* c; int rc;
-    cRZString(const char* s);
-    ~cRZString() { if (b) FUN_0090cf63_0045BD20(b); }
-};
 struct IMsgServ_0045BD20 { V4 V1 virtual void AddNotification(void* t, unsigned id); };
 struct IScriptReg_0045BD20 { V4 V1 V1 virtual void Register(unsigned id, const char* name, int f); };
 struct ISim_0045BD20 { V1 V1 V1 virtual void SetString(unsigned id, const cIGZString& s); V1 V1 V1 virtual void Attach(void* t, int f); V1 V1 virtual void Start(); };

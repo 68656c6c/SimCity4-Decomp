@@ -1,5 +1,5 @@
+#include "cRZString.h"
 //@@block 004E0830
-class cRZString { char d[0x14]; };
 bool __cdecl RZFileExists_004E0830(const cRZString &);
 struct V3_004E0830_004E0830 { float x, y, z; char pad_0xad[8]; };
 char __cdecl FUN_00454bb0_004E0830(V3_004E0830_004E0830 *, V3_004E0830_004E0830 *);

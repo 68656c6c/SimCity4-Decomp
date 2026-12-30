@@ -1,28 +1,5 @@
 #include <string>
-class __declspec(novtable) cIGZUnknown
-{
-public:
-    virtual bool QueryInterface(unsigned riid, void **ppvObj) = 0;
-    virtual unsigned AddRef() = 0;
-    virtual unsigned Release() = 0;
-};
-class __declspec(novtable) cIGZString : public cIGZUnknown
-{
-public:
-    virtual void FromChar(const char *s) = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-    cRZString() : refCount(0) {}
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(unsigned riid, void **ppvObj);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-    virtual void FromChar(const char *s);
-protected:
-    unsigned refCount;
-};
+#include "cRZString.h"
 template <class T> class cRZAutoRefCount
 {
 public:

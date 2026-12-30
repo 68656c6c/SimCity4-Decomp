@@ -1,37 +1,11 @@
 #include <string>
+#include "cRZString.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-
-class __declspec(novtable) cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned long riid, void **ppvObj) = 0;
-	virtual unsigned long AddRef() = 0;
-	virtual unsigned long Release() = 0;
-};
-
-class __declspec(novtable) cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *s) = 0;
-};
-
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString(const char *src);   // 0x00408480
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(unsigned long riid, void **ppvObj);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-	virtual void FromChar(const char *s);
-protected:
-	unsigned long refCount;
-};
 
 struct IRef_006FEAD0 { V1 virtual void AddRef(); };
 

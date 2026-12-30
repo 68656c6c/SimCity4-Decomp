@@ -2,32 +2,10 @@
 #include <set>
 #include <vector>
 #include <string>
+#include "cRZString.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 typedef unsigned int uint32_t;
 
-class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class __declspec(novtable) cIGZString : public cIGZUnknownNV
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
-	cRZString(const std::string &src) : std::string(src), refCount(0) {}
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-	void Trim();
-	bool SplitTokenSeparated(char sep, cRZString &token);
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *otherStr);
-protected:
-	uint32_t refCount;
-};
 class cRZDirectory_004DFE90
 {
 public:

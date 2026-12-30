@@ -2,44 +2,13 @@
 // cSC4AuraSimulator_0068ECF0: adds (or takes back) the aura an occupant spreads over the simulator's grids.
 #include <map>
 #include <vector>
+#include "cIGZVariant.h"
 
 typedef unsigned int uint32_t;
 
 struct cS3DVector3_0068ECF0 { float x, y, z; };
 struct cCellRect_0068ECF0 { int left, top, right, bottom; };
 
-class cIGZVariant
-{
-public:
-	virtual void vfn_0x00_0068ECF0(); virtual void vfn_0x04_0068ECF0(); virtual void vfn_0x08_0068ECF0(); virtual void vfn_0x0C_0068ECF0();
-	virtual void vfn_0x10_0068ECF0(); virtual void vfn_0x14_0068ECF0(); virtual void vfn_0x18_0068ECF0(); virtual void vfn_0x1C_0068ECF0();
-	virtual void vfn_0x20_0068ECF0(); virtual void vfn_0x24_0068ECF0(); virtual void vfn_0x28_0068ECF0(); virtual void vfn_0x2C_0068ECF0();
-	virtual void vfn_0x30_0068ECF0(); virtual void vfn_0x34_0068ECF0(); virtual void vfn_0x38_0068ECF0(); virtual void vfn_0x3C_0068ECF0();
-	virtual void vfn_0x40_0068ECF0(); virtual void vfn_0x44_0068ECF0(); virtual void vfn_0x48_0068ECF0(); virtual void vfn_0x4C_0068ECF0();
-	virtual void vfn_0x50_0068ECF0(); virtual void vfn_0x54_0068ECF0(); virtual void vfn_0x58_0068ECF0(); virtual void vfn_0x5C_0068ECF0();
-	virtual void vfn_0x60_0068ECF0(); virtual void vfn_0x64_0068ECF0(); virtual void vfn_0x68_0068ECF0(); virtual void vfn_0x6C_0068ECF0();
-	virtual void vfn_0x70_0068ECF0(); virtual void vfn_0x74_0068ECF0(); virtual void vfn_0x78_0068ECF0(); virtual void vfn_0x7C_0068ECF0();
-	virtual void vfn_0x80_0068ECF0(); virtual void vfn_0x84_0068ECF0(); virtual void vfn_0x88_0068ECF0(); virtual void vfn_0x8C_0068ECF0();
-	virtual void vfn_0x90_0068ECF0(); virtual void vfn_0x94_0068ECF0(); virtual void vfn_0x98_0068ECF0(); virtual void vfn_0x9C_0068ECF0();
-	virtual void vfn_0xA0_0068ECF0(); virtual void vfn_0xA4_0068ECF0(); virtual void vfn_0xA8_0068ECF0(); virtual void vfn_0xAC_0068ECF0();
-	virtual void vfn_0xB0_0068ECF0(); virtual void vfn_0xB4_0068ECF0(); virtual void vfn_0xB8_0068ECF0(); virtual void vfn_0xBC_0068ECF0();
-	virtual void vfn_0xC0_0068ECF0(); virtual void vfn_0xC4_0068ECF0(); virtual void vfn_0xC8_0068ECF0(); virtual void vfn_0xCC_0068ECF0();
-	virtual void vfn_0xD0_0068ECF0(); virtual void vfn_0xD4_0068ECF0(); virtual void vfn_0xD8_0068ECF0(); virtual void vfn_0xDC_0068ECF0();
-	virtual void vfn_0xE0_0068ECF0(); virtual void vfn_0xE4_0068ECF0(); virtual void vfn_0xE8_0068ECF0(); virtual void vfn_0xEC_0068ECF0();
-	virtual void vfn_0xF0_0068ECF0(); virtual void vfn_0xF4_0068ECF0(); virtual void vfn_0xF8_0068ECF0(); virtual void vfn_0xFC_0068ECF0();
-	virtual void vfn_0x100_0068ECF0(); virtual void vfn_0x104_0068ECF0(); virtual void vfn_0x108_0068ECF0(); virtual void vfn_0x10C_0068ECF0();
-	virtual void vfn_0x110_0068ECF0(); virtual void vfn_0x114_0068ECF0(); virtual void vfn_0x118_0068ECF0(); virtual void vfn_0x11C_0068ECF0();
-	virtual void vfn_0x120_0068ECF0(); virtual void vfn_0x124_0068ECF0(); virtual void vfn_0x128_0068ECF0(); virtual void vfn_0x12C_0068ECF0();
-	virtual void vfn_0x130_0068ECF0(); virtual void vfn_0x134_0068ECF0(); virtual void vfn_0x138_0068ECF0(); virtual void vfn_0x13C_0068ECF0();
-	virtual void vfn_0x140_0068ECF0(); virtual void vfn_0x144_0068ECF0(); virtual void vfn_0x148_0068ECF0(); virtual void vfn_0x14C_0068ECF0();
-	virtual void vfn_0x150_0068ECF0(); virtual void vfn_0x154_0068ECF0(); virtual void vfn_0x158_0068ECF0(); virtual void vfn_0x15C_0068ECF0();
-	virtual void vfn_0x160_0068ECF0(); virtual void vfn_0x164_0068ECF0(); virtual void vfn_0x168_0068ECF0(); virtual void vfn_0x16C_0068ECF0();
-	virtual void vfn_0x170_0068ECF0(); virtual void vfn_0x174_0068ECF0(); virtual void vfn_0x178_0068ECF0(); virtual void vfn_0x17C_0068ECF0();
-	virtual void vfn_0x180_0068ECF0(); virtual void vfn_0x184_0068ECF0(); virtual void vfn_0x188_0068ECF0(); virtual void vfn_0x18C_0068ECF0();
-	virtual void vfn_0x190_0068ECF0(); virtual void vfn_0x194_0068ECF0(); virtual void vfn_0x198_0068ECF0(); virtual void vfn_0x19C_0068ECF0();
-	virtual void vfn_0x1A0_0068ECF0();
-	virtual const int *RefSint32();   // +0x1A4
-};
 class cISCProperty_0068ECF0
 {
 public:

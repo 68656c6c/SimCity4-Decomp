@@ -4,25 +4,9 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 //@@block 00429890
-class __declspec(novtable) cIGZStringNV_00429890
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-class cRZString : public cIGZStringNV_00429890, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-protected:
-	uint32_t refCount;
-};
 struct cRZRandom_00429890
 {
 	cRZRandom_00429890(uint32_t seed);   // 0x00913A5C

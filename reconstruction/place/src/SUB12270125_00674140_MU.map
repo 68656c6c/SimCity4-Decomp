@@ -62,5 +62,5 @@ R ??A?$map@IV?$map@IVcRZString@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIVcRZSt
 R ??_C@_05MKDOIIA@False?$AA@
 R ??_C@_04HPMIDMKH@True?$AA@
 R ??_C@_02KEGNLNML@?0?5?$AA@
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
 N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F

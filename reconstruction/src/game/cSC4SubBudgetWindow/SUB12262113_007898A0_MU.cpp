@@ -1,36 +1,10 @@
 #include <string>
 #include <vector>
 #include "cRZRect.h"
+#include "cRZString.h"
+#include "cRZVariant.h"
 typedef unsigned int uint32_t;
 
-// codegen-only: novtable, the binary has no vtable store for the interface bases
-class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void** ppv) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class __declspec(novtable) cIGZString : public cIGZUnknownNV
-{
-public:
-	virtual void FromChar(const char* s) = 0;
-	virtual void FromChar(const char* s, uint32_t len) = 0;
-	virtual const char* ToChar() const = 0;
-	virtual const char* Data() const = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const cRZString& src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
-	cRZString& operator=(const cRZString& s) { std::string::operator=(s); return *this; }
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void** ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char* s);
-	virtual void FromChar(const char* s, uint32_t len);
-	virtual const char* ToChar() const;
-	virtual const char* Data() const;
-	virtual void Sprintf(const char* format, ...);
-protected:
-	uint32_t refCount;
-};
 template <class T> class cRZAutoRefCount
 {
 public:
@@ -379,14 +353,6 @@ public:
 	virtual void vfn_0x0c_007898A0();
 	virtual void vfn_0x10_007898A0();
 	virtual cIGZFont_007898A0* GetFont(uint32_t id);   // 0x14
-};
-class cRZVariant
-{
-public:
-	void* vtable;
-	int pad_0x04[4];
-	cRZVariant(void* value);                 // 0x00915CB7
-	static void* operator new(uint32_t size);   // 0x005E55E0
 };
 extern cISC4City_007898A0* DAT_00b43cec_007898A0;
 cIGZFontSystem_007898A0* RZGetFontSystem_007898A0();              // 0x00913C72

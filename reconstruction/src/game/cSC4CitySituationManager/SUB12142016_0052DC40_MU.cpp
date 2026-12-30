@@ -1,4 +1,5 @@
 #include <vector>
+#include "cRZString.h"
 //@@block 0052DC40
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,12 +8,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 extern char g_vtString_0052DC40[];
-extern "C" void rz_free_0052DC40(void* p);
-struct cRZString {
-    void* vt; char* b; char* e; char* c; int r;
-    cRZString(const char* s);
-    __forceinline ~cRZString() { vt = g_vtString_0052DC40; if (b) rz_free_0052DC40(b); }
-};
 struct IU_0052DC40 {
     virtual void QI_0052DC40();
     virtual void AddRef();

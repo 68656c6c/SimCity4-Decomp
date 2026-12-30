@@ -5,58 +5,7 @@
 #include <string>
 #include <map>
 #include "gzcom.h"
-#include "cIGZString.h"
-
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString(const char *src);   // 0x00408480
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src);   // 0x00424380
-	virtual ~cRZString() {}
-
-	void MakeLower();
-	const char *CStr();   // 0x009D7E63 (ToChar's code, called directly)
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
+#include "cRZString.h"
 
 inline bool operator<(const cRZString &a, const cRZString &b) { return static_cast<const std::string &>(a) < static_cast<const std::string &>(b); }
 class cSndValue_009425A2
@@ -159,7 +108,6 @@ public:
 	virtual bool SetValue(const uint32_t *id, const cSndValue_009425A2 &value) = 0;
 };
 
-
 class cVarStr_009425A2   // 0x14-byte variant parsed from a string
 {
 public:
@@ -190,7 +138,7 @@ typedef tSndValue_009425A2<float, 0xABC78708> cSndFloatValue_009425A2;
 
 __forceinline bool IsNumber_009425A2(cRZString &v)
 {
-	const char *s = v.CStr();
+	const char *s = v.cRZString::ToChar();
 	if (v.cRZString::Strlen() == 0 || !isdigit(*s))
 		return false;
 	return true;
@@ -216,7 +164,7 @@ bool cPropertySetUint32XmlReader_009425A2::HandleEndElement(const char *element)
 		if (name.Strlen() != 0 || value.Strlen() != 0)
 		{
 			cSndStringValue_009425A2 v(value);
-			uint32_t id = StringHashKey_009425A2(name.CStr(), false) | 0xff000000;
+			uint32_t id = StringHashKey_009425A2(name.ToChar(), false) | 0xff000000;
 			sink->SetValue(&id, v);
 		}
 		goto done;
@@ -227,8 +175,8 @@ bool cPropertySetUint32XmlReader_009425A2::HandleEndElement(const char *element)
 			return false;
 		if (name.Strlen() != 0 || value.Strlen() != 0)
 		{
-			cSndUint32Value_009425A2 v(RZStringToULong_009425A2(value.CStr()));
-			uint32_t id = StringHashKey_009425A2(name.CStr(), false) | 0xff000000;
+			cSndUint32Value_009425A2 v(RZStringToULong_009425A2(value.ToChar()));
+			uint32_t id = StringHashKey_009425A2(name.ToChar(), false) | 0xff000000;
 			sink->SetValue(&id, v);
 		}
 		goto done;
@@ -241,7 +189,7 @@ bool cPropertySetUint32XmlReader_009425A2::HandleEndElement(const char *element)
 	{
 		cVarStr_009425A2 var(&value);
 		float f = var.AsFloat();
-		uint32_t id = StringHashKey_009425A2(name.CStr(), false) | 0xff000000;
+		uint32_t id = StringHashKey_009425A2(name.ToChar(), false) | 0xff000000;
 		sink->SetValue(&id, cSndFloatValue_009425A2(f));
 	}
 done:

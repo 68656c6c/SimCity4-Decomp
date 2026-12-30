@@ -1,7 +1,7 @@
+#include "cRZString.h"
 //@@block 0051E4A0
 void RZStrFree882(void*);
 struct StrBase { char* b; char* e; char* c; ~StrBase() { if (b) RZStrFree882(b); } };
-struct cRZString : StrBase { int x; virtual ~cRZString() {} };
 struct LuaRef { int L; cRZString name; int ref; bool nil; LuaRef(int lua, int key); };
 bool ImportFloat(int L, const char* name, float* out, int ref);
 struct HeliParams { float f[13]; };

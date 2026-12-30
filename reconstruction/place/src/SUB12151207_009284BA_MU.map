@@ -14,7 +14,7 @@ S ??_C@_0N@KNOLIJPF@?$CFu?4?$CF?42u?4?$CF?42u?$AA@ .rdata$00AD1338
 S ??_C@_07KIPCAMNK@?$CF?42u?300?$AA@ .rdata$00AD1348
 S ??_C@_09IHEHANNC@?$CF?42u?4?$CF?42u?$AA@ .rdata$00AD1350
 S ??_C@_0P@BIFMBFP@?$CF?42u?4?$CF?42u?4?$CF?42u?$AA@ .rdata$00AD135C
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
 N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@

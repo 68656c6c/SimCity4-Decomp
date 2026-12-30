@@ -1,6 +1,7 @@
 #include <string.h>
 #include <string>
 #include <vector>
+#include "cRZString.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,27 +9,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 typedef unsigned int uint32_t;
-class __declspec(novtable) cIGZUnknown {
-public:
-    virtual bool QueryInterface(uint32_t riid, void** ppvObj) = 0;
-    virtual uint32_t AddRef() = 0;
-    virtual uint32_t Release() = 0;
-};
-class __declspec(novtable) cIGZString : public cIGZUnknown {
-public:
-    virtual void FromChar(const char* s) = 0;
-};
-class cRZString : public cIGZString, public std::string {
-public:
-    cRZString(const char* src) : std::string(src), refCount(0) {}
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(uint32_t riid, void** ppvObj);
-    virtual uint32_t AddRef();
-    virtual uint32_t Release();
-    virtual void FromChar(const char* s);
-protected:
-    uint32_t refCount;
-};
 struct Font733_005F9F10 {
     V1 V1 virtual void Release();
     V16 V16 V1 V1  virtual int Height(int a, int b);

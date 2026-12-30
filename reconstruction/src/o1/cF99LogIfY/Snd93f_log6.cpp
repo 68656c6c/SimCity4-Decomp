@@ -3,21 +3,11 @@
 // SetLevel): sets the level of one backend, of a group, or of everything, then
 // forwards the call to every backend.
 #include <string>
+#include "cRZString.h"
 
 typedef unsigned int uint32_t;
 typedef int int32_t;
 
-class cRZString : public std::string
-{
-public:
-	cRZString();
-	cRZString(const char *src);
-	void Assign(const cRZString &src);
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	virtual ~cRZString() {}
-protected:
-	uint32_t refCount;
-};
 struct cAdIns { void *it; bool inserted; cAdIns(); cAdIns(const cAdIns &o); };
 struct cAdPair { cRZString key; int32_t value; cAdPair(const cRZString &k, uint32_t pos) : key(k, pos, (uint32_t)-1) {} };
 struct cAdTree { cAdTree(); void *header; unsigned char rest[8]; ~cAdTree(); void Clear(); void *Find(const cRZString &key); cAdIns Insert(const cAdPair &p); };

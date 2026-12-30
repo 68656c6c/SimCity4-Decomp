@@ -11,6 +11,7 @@
 #include <map>
 #include <stddef.h>
 #include "gzcom.h"
+#include "cIGZString.h"
 
 class cIGZSerializable;
 class cIGZPersistResource2;
@@ -37,10 +38,6 @@ public:
 	void **AsPPVoid() { return (void **)&p; }
 
 	T *p;
-};
-
-class cIGZString : public cIGZUnknown
-{
 };
 
 class cIGZOStream : public cIGZUnknown
@@ -130,7 +127,6 @@ public:
 	virtual cIGZPersistSerializableReferent *ObjectRef(uint32_t index) = 0;             // +0x8C
 	virtual uint32_t IndexOfDependentResource(cIGZPersistResource2 *resource) = 0;      // +0x90
 };
-
 
 class cIGZPersistResource2 : public cIGZUnknown
 {

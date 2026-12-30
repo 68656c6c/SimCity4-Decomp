@@ -5,6 +5,7 @@
 #include <climits>
 #include <string.h>
 #include "gzcom.h"
+#include "cRZString.h"
 
 // As integrated RZSparseMatrix.cpp, reduced to what the grid uses here: a map from row to a row record, each
 // holding a map from column to a cell record. The member bodies come from that file: they are visible to the callers.
@@ -142,17 +143,6 @@ template<class T> bool cRZSparseMatrix_009AE8CB<T>::InsertCell(int col, int row,
 	}
 	return true;
 }
-
-class cIGZString : public cIGZUnknown {};
-class cRZString : public cIGZString   // TODO(layout): only its size (0x14) is used here
-{
-public:
-	cRZString(const char *text, uint32_t length);   // 0x0044ABE0
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint32_t pad_0x4[4];
-};
 
 class cIGZWinTextEdit_009AE8CB : public cIGZUnknown
 {

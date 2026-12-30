@@ -1,9 +1,4 @@
-// cSC4AudioAmbienceManager_004E9870::DoEvent (004E9870)
-struct cIGZUnknown {
-    virtual bool QueryInterface(unsigned iid, void **object);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-};
+#include "cRZString.h"
 template <class T> class cRZAutoRefCount {
 public:
     cRZAutoRefCount() : object(0) {}
@@ -17,14 +12,6 @@ public:
 struct cGZPersistResourceKey {
     unsigned type, group, instance;
     cGZPersistResourceKey(unsigned t, unsigned g, unsigned i) : type(t), group(g), instance(i) {}
-};
-// GZCOM string object, 0x14 bytes; both functions stay calls here
-struct cRZString {
-    void *vtable;
-    char pad_0x04[0x10];
-    cRZString();                                        // 0x578390
-    ~cRZString();                                       // 0x414250
-    cRZString &Sprintf(const char *format, ...);        // 0x90F574
 };
 struct cIGZSndEventData_004E9870 : cIGZUnknown {
     virtual void vfn_0x0c_004E9870(); virtual void vfn_0x10_004E9870(); virtual void vfn_0x14_004E9870(); virtual void vfn_0x18_004E9870();

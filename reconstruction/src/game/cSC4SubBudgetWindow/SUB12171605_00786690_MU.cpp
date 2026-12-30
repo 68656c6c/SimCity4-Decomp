@@ -1,33 +1,7 @@
 #include <string>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 
-class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void** ppv) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class __declspec(novtable) cIGZString : public cIGZUnknownNV
-{
-public:
-	virtual void FromChar(const char* s) = 0;
-	virtual void FromChar(const char* s, uint32_t len) = 0;
-	virtual const char* ToChar() const = 0;
-	virtual const char* Data() const = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const cRZString& src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
-	cRZString& operator=(const cRZString& s) { std::string::operator=(s); return *this; }
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void** ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char* s);
-	virtual void FromChar(const char* s, uint32_t len);
-	virtual const char* ToChar() const;
-	virtual const char* Data() const;
-	virtual void Sprintf(const char* format, ...);
-protected:
-	uint32_t refCount;
-};
 class cSLString_00786690 : public cRZString
 {
 public:

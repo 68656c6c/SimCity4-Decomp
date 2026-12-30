@@ -1,41 +1,7 @@
 #include "cRZAutoRefCount.h"
+#include "cIGZVariant.h"
 typedef unsigned int uint32_t;
 
-class cIGZVariant
-{
-public:
-	virtual void vfn_0x00_006BF800(); virtual void vfn_0x04_006BF800(); virtual void vfn_0x08_006BF800(); virtual void vfn_0x0c();
-	virtual uint32_t GetCount();        // +0x10
-	virtual void vfn_0x14_006BF800(); virtual void vfn_0x18_006BF800(); virtual void vfn_0x1c_006BF800(); virtual void vfn_0x20_006BF800();
-	virtual void vfn_0x24_006BF800(); virtual void vfn_0x28_006BF800(); virtual void vfn_0x2c_006BF800(); virtual void vfn_0x30_006BF800();
-	virtual void vfn_0x34_006BF800(); virtual void vfn_0x38_006BF800(); virtual void vfn_0x3c_006BF800(); virtual void vfn_0x40_006BF800();
-	virtual void vfn_0x44_006BF800(); virtual void vfn_0x48_006BF800(); virtual void vfn_0x4c_006BF800(); virtual void vfn_0x50_006BF800();
-	virtual void vfn_0x54_006BF800(); virtual void vfn_0x58_006BF800(); virtual void vfn_0x5c_006BF800(); virtual void vfn_0x60_006BF800();
-	virtual void vfn_0x64_006BF800(); virtual void vfn_0x68_006BF800(); virtual void vfn_0x6c_006BF800(); virtual void vfn_0x70_006BF800();
-	virtual void vfn_0x74_006BF800(); virtual void vfn_0x78_006BF800(); virtual void vfn_0x7c_006BF800(); virtual void vfn_0x80_006BF800();
-	virtual void vfn_0x84_006BF800(); virtual void vfn_0x88_006BF800(); virtual void vfn_0x8c_006BF800(); virtual void vfn_0x90_006BF800();
-	virtual void vfn_0x94_006BF800(); virtual void vfn_0x98_006BF800(); virtual void vfn_0x9c_006BF800(); virtual void vfn_0xa0_006BF800();
-	virtual void vfn_0xa4_006BF800(); virtual void vfn_0xa8_006BF800(); virtual void vfn_0xac_006BF800(); virtual void vfn_0xb0_006BF800();
-	virtual void vfn_0xb4_006BF800(); virtual void vfn_0xb8_006BF800(); virtual void vfn_0xbc_006BF800(); virtual void vfn_0xc0_006BF800();
-	virtual void vfn_0xc4_006BF800(); virtual void vfn_0xc8_006BF800(); virtual void vfn_0xcc_006BF800(); virtual void vfn_0xd0_006BF800();
-	virtual void vfn_0xd4_006BF800(); virtual void vfn_0xd8_006BF800(); virtual void vfn_0xdc_006BF800(); virtual void vfn_0xe0_006BF800();
-	virtual void vfn_0xe4_006BF800(); virtual void vfn_0xe8_006BF800(); virtual void vfn_0xec_006BF800(); virtual void vfn_0xf0_006BF800();
-	virtual void vfn_0xf4_006BF800(); virtual void vfn_0xf8_006BF800(); virtual void vfn_0xfc_006BF800(); virtual void vfn_0x100_006BF800();
-	virtual void vfn_0x104_006BF800(); virtual void vfn_0x108_006BF800(); virtual void vfn_0x10c_006BF800(); virtual void vfn_0x110_006BF800();
-	virtual void vfn_0x114_006BF800(); virtual void vfn_0x118_006BF800(); virtual void vfn_0x11c_006BF800(); virtual void vfn_0x120_006BF800();
-	virtual void vfn_0x124_006BF800(); virtual void vfn_0x128_006BF800(); virtual void vfn_0x12c_006BF800(); virtual void vfn_0x130_006BF800();
-	virtual void vfn_0x134_006BF800(); virtual void vfn_0x138_006BF800(); virtual void vfn_0x13c_006BF800(); virtual void vfn_0x140_006BF800();
-	virtual void vfn_0x144_006BF800(); virtual void vfn_0x148_006BF800(); virtual void vfn_0x14c_006BF800(); virtual void vfn_0x150_006BF800();
-	virtual void vfn_0x154_006BF800(); virtual void vfn_0x158_006BF800(); virtual void vfn_0x15c_006BF800(); virtual void vfn_0x160_006BF800();
-	virtual void vfn_0x164_006BF800(); virtual void vfn_0x168_006BF800(); virtual void vfn_0x16c_006BF800(); virtual void vfn_0x170_006BF800();
-	virtual void vfn_0x174_006BF800(); virtual void vfn_0x178_006BF800(); virtual void vfn_0x17c_006BF800(); virtual void vfn_0x180_006BF800();
-	virtual void vfn_0x184_006BF800(); virtual void vfn_0x188_006BF800(); virtual void vfn_0x18c_006BF800(); virtual void vfn_0x190_006BF800();
-	virtual void vfn_0x194_006BF800(); virtual void vfn_0x198_006BF800();
-	virtual uint32_t *RefUint32();      // +0x19c
-	virtual void vfn_0x1a0_006BF800(); virtual void vfn_0x1a4_006BF800(); virtual void vfn_0x1a8_006BF800(); virtual void vfn_0x1ac_006BF800();
-	virtual void vfn_0x1b0_006BF800(); virtual void vfn_0x1b4_006BF800(); virtual void vfn_0x1b8_006BF800();
-	virtual float *RefFloat32();        // +0x1bc
-};
 class cISCProperty_006BF800
 {
 public:

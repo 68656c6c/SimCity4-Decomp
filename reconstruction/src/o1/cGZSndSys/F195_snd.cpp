@@ -15,61 +15,8 @@
 #include <list>
 #include <map>
 #include "gzcom.h"
-#include "cIGZString.h"
 #include "cRZAutoRefCount.h"
-
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src);   // 0x00424380
-	virtual ~cRZString() {}
-
-	void MakeLower();
-	void Trim();     // 0x0090E8A6
-	void CopyCall(const cIGZString &src);   // 0x0090E20A (Copy's code, called directly)
-	cRZString Right(uint32_t count) const;   // 0x0090F4B3
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
+#include "cRZString.h"
 
 class cRZCriticalSection
 {
@@ -270,7 +217,6 @@ struct cObjRef
 {
 	cObjRef(cIGZUnknown *obj);
 
-
 	cIGZUnknown *p;
 };
 
@@ -285,7 +231,6 @@ typedef std::list<cRefA<cISndChild> > tChildList;
 typedef std::list<cRefA<cIGZUnknown> > tTargetList;
 typedef std::list<cRefB<cISndHandler> > tHandlerList;
 typedef std::list<cRefB<cIGZUnknown> > tSinkList;
-
 
 // a smart pointer member that releases its object when the owner dies
 template <class T> struct cMemberRef
@@ -587,7 +532,6 @@ protected:
 //    (cmp priority; push eax; jne ...); the compiler always selects the list first.
 //  0x0096818B NextConfigName, 0x0096B9CC SetPath: the original leaves out the cRZString destructor's vptr store (dead
 //    store removed); here it is kept, everything else matches.
-
 
 #pragma code_seg(".text$00966E8C")
 bool cSndSystem::CreateSound2(uint32_t iid, void **out)

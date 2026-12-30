@@ -1,19 +1,5 @@
 #include <string>
-class __declspec(novtable) cIGZString
-{
-public:
-	virtual unsigned long QueryInterface(unsigned long, void **);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : mRefCount_0054CAA0(0) {}
-	~cRZString() {}
-	void Sprintf(const char *format, ...);       // 0x0090F574
-	unsigned long mRefCount_0054CAA0;
-};
+#include "cRZString.h"
 class cITurretInput_0054CAA0
 {
 public:

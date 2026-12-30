@@ -7,30 +7,8 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "sc4_asm.h"
-
-class cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-};
-
-class cIGZVariant : public cIGZUnknown
-{
-};
+#include "cIGZString.h"
+#include "cIGZVariant.h"
 
 class cIGZIStream;
 class cIGZOStream;

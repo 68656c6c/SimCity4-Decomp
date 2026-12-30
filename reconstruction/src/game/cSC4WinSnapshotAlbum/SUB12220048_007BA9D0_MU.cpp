@@ -2,23 +2,7 @@
 #include <vector>
 #include <algorithm>
 #include <string>
-struct __declspec(novtable) cIGZString {
-    virtual void vfn_0x0_007BA9D0(); virtual void vfn_0x4_007BA9D0(); virtual void vfn_0x8_007BA9D0(); virtual void vfn_0xc_007BA9D0();
-    virtual void vfn_0x10_007BA9D0(); virtual void vfn_0x14_007BA9D0(); virtual void vfn_0x18_007BA9D0(); virtual void vfn_0x1c_007BA9D0();
-    virtual void vfn_0x20_007BA9D0(); virtual void vfn_0x24_007BA9D0(); virtual void vfn_0x28_007BA9D0(); virtual void vfn_0x2c_007BA9D0();
-    virtual void vfn_0x30_007BA9D0(); virtual void vfn_0x34_007BA9D0(); virtual void vfn_0x38_007BA9D0(); virtual void vfn_0x3c_007BA9D0();
-    virtual void vfn_0x40_007BA9D0(); virtual void vfn_0x44_007BA9D0(); virtual void vfn_0x48_007BA9D0(); virtual void vfn_0x4c_007BA9D0();
-    virtual void vfn_0x50_007BA9D0(); virtual void vfn_0x54_007BA9D0(); virtual void vfn_0x58_007BA9D0(); virtual void vfn_0x5c_007BA9D0();
-    virtual void vfn_0x60_007BA9D0(); virtual void vfn_0x64_007BA9D0(); virtual void vfn_0x68_007BA9D0(); virtual void vfn_0x6c_007BA9D0();
-};
-class cRZString : public cIGZString, public std::string {
-public:
-    cRZString() : refCount(0) {}
-    cRZString(const cRZString& s) : std::string(s, 0, std::string::npos), refCount(0) {}
-    cRZString& operator=(const cRZString& s) { std::string::operator=(s); return *this; }
-    virtual ~cRZString() {}
-    unsigned refCount;
-};
+#include "cRZString.h"
 
 struct cRZDirectory_007BA9D0 {
     cRZDirectory_007BA9D0(const cRZString& path, bool a, bool b, bool c);

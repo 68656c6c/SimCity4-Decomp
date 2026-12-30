@@ -1,3 +1,4 @@
+#include "cIGZString.h"
 // cSCLua_00881650::OnGameDataRegistryNotification: keeps the Lua side in step with the game data
 // registry. An added entry (3) goes into its parent's Lua table under its name: an object as
 // a new table, any other entry as a C closure that calls the method or reads and writes the
@@ -10,13 +11,6 @@
 
 enum { kLuaGlobalsIndex = -10001, kLuaRegistryIndex = -10000 };
 
-class cIGZString   // only ToChar is used here
-{
-public:
-	virtual void vfn_0x0_00881650(); virtual void vfn_0x4_00881650(); virtual void vfn_0x8_00881650(); virtual void vfn_0xc_00881650();
-	virtual void vfn_0x10_00881650();
-	virtual const char *ToChar() const;   // +0x14
-};
 class cISC4GameDataRegistry_00881650;
 class cISCLua_00881650;
 struct sRegistryCallbackContext_00881650

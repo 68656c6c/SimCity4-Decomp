@@ -1,15 +1,7 @@
 #include <string>
+#include "cRZString.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include <list>
-struct __declspec(novtable) cIGZString { virtual bool QueryInterface(unsigned, void **); virtual unsigned AddRef(); virtual unsigned Release(); };
-class cRZString : public cIGZString, public std::string {
-public:
-    cRZString(const cRZString &src, unsigned position = 0, unsigned count = (unsigned)-1)
-        : std::string(src, position, count), refCount(0) {}
-    cRZString(const char *src) : std::string(src), refCount(0) {}
-    virtual ~cRZString() {}
-    unsigned refCount;
-};
 #define SLOT_(a,b) a##b
 #define SLOT(a,b) SLOT_(a,b)
 #define S1 virtual void SLOT(slot_,__COUNTER__)();

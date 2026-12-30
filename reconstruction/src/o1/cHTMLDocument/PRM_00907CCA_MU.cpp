@@ -12,62 +12,7 @@
 #include <algorithm>
 #include "gzcom.h"
 #include <string>
-#include "cIGZString.h"
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src);   // 0x00424380
-	virtual ~cRZString() {}
-
-	void MakeLower();
-	void MakeUpper_00907CCA();   // 0x0090EB8E
-	void Trim_00907CCA();   // 0x0090E8A6
-	bool BeginsWith(const char *p, uint32_t n);   // 0x0090E443
-	cRZString SplitToken(const char *delim);   // 0x0090E98C
-	cRZString Right(uint32_t count) const;   // 0x0090F4B3
-	cRZString Mid(uint32_t pos, uint32_t count) const;   // 0x0090EA57
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
+#include "cRZString.h"
 
 // ---- cHtmlParserView_00907CCA model (names inferred) ----
 #define FLD_00907CCA(t, o) (*(t *)((char *)this + (o)))
@@ -169,7 +114,6 @@ template <int O, class R_00907CCA, class A, class B, class C, class D, class E, 
 template <int O, class R_00907CCA, class A, class B, class C, class D, class E, class F_00907CCA, class G_00907CCA, class H, class I, class J_00907CCA, class K_00907CCA> struct VT11_00907CCA : Fill<O / 4> { virtual R_00907CCA s(A, B, C, D, E, F_00907CCA, G_00907CCA, H, I, J_00907CCA, K_00907CCA) = 0; };
 template <int O, class R_00907CCA, class A, class B, class C, class D, class E, class F_00907CCA, class G_00907CCA, class H, class I, class J_00907CCA> __forceinline R_00907CCA vcall_00907CCA(void *o, A a, B b, C c, D d, E e, F_00907CCA f, G_00907CCA g, H h, I i, J_00907CCA j) { return ((VT10_00907CCA<O, R_00907CCA, A, B, C, D, E, F_00907CCA, G_00907CCA, H, I, J_00907CCA> *)o)->s(a, b, c, d, e, f, g, h, i, j); }
 template <int O, class R_00907CCA, class A, class B, class C, class D, class E, class F_00907CCA, class G_00907CCA, class H, class I, class J_00907CCA, class K_00907CCA> __forceinline R_00907CCA vcall_00907CCA(void *o, A a, B b, C c, D d, E e, F_00907CCA f, G_00907CCA g, H h, I i, J_00907CCA j, K_00907CCA k) { return ((VT11_00907CCA<O, R_00907CCA, A, B, C, D, E, F_00907CCA, G_00907CCA, H, I, J_00907CCA, K_00907CCA> *)o)->s(a, b, c, d, e, f, g, h, i, j, k); }
-
 
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 #define HAS(i) ((unsigned)(AT(int *, i, 0x20) - AT(int *, i, 0x1c)) > 0)

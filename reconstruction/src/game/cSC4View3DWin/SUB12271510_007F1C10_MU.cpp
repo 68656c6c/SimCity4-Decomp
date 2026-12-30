@@ -6,6 +6,7 @@
 // "break" (the tool cases need "break"; most other cases compile the same either way).
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
+#include "cIGZVariant.h"
 
 class cISC4ViewInputControl_007F1C10 : public cIGZUnknown
 {
@@ -113,24 +114,6 @@ public:
 	virtual bool vfn_0x14();
 	void DoModalWin();
 	char pad_0x04[0x80 - 4];
-};
-class cIGZVariant : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007F1C10(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20_007F1C10();
-	virtual bool GetValBool() const;                 // +0x24
-	virtual void vfn_0x28(); virtual void vfn_0x2c_007F1C10(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38_007F1C10(); virtual void vfn_0x3c_007F1C10();
-	virtual void vfn_0x40(); virtual void vfn_0x44_007F1C10(); virtual void vfn_0x48_007F1C10(); virtual void vfn_0x4c_007F1C10(); virtual void vfn_0x50(); virtual void vfn_0x54_007F1C10();
-	virtual void vfn_0x58(); virtual void vfn_0x5c_007F1C10(); virtual void vfn_0x60(); virtual void vfn_0x64_007F1C10(); virtual void vfn_0x68_007F1C10(); virtual void vfn_0x6c_007F1C10();
-	virtual void vfn_0x70_007F1C10(); virtual void vfn_0x74_007F1C10(); virtual void vfn_0x78_007F1C10(); virtual void vfn_0x7c_007F1C10(); virtual void vfn_0x80_007F1C10(); virtual void vfn_0x84_007F1C10();
-	virtual void vfn_0x88_007F1C10(); virtual void vfn_0x8c_007F1C10(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c_007F1C10();
-	virtual void vfn_0xa0_007F1C10(); virtual void vfn_0xa4_007F1C10(); virtual void vfn_0xa8_007F1C10(); virtual void vfn_0xac_007F1C10(); virtual void vfn_0xb0_007F1C10(); virtual void vfn_0xb4_007F1C10();
-	virtual void vfn_0xb8_007F1C10(); virtual void vfn_0xbc_007F1C10(); virtual void vfn_0xc0_007F1C10(); virtual void vfn_0xc4_007F1C10(); virtual void vfn_0xc8_007F1C10(); virtual void vfn_0xcc_007F1C10();
-	virtual void vfn_0xd0_007F1C10(); virtual void vfn_0xd4_007F1C10(); virtual void vfn_0xd8_007F1C10(); virtual void vfn_0xdc_007F1C10(); virtual void vfn_0xe0_007F1C10(); virtual void vfn_0xe4_007F1C10();
-	virtual void vfn_0xe8_007F1C10(); virtual void vfn_0xec_007F1C10(); virtual void vfn_0xf0_007F1C10(); virtual void vfn_0xf4_007F1C10(); virtual void vfn_0xf8_007F1C10(); virtual void vfn_0xfc_007F1C10();
-	virtual void vfn_0x100_007F1C10(); virtual void vfn_0x104_007F1C10(); virtual void vfn_0x108_007F1C10(); virtual void vfn_0x10c_007F1C10(); virtual void vfn_0x110_007F1C10(); virtual void vfn_0x114_007F1C10();
-	virtual void vfn_0x118_007F1C10(); virtual void vfn_0x11c_007F1C10(); virtual void vfn_0x120_007F1C10();
-	virtual const uint32_t *AsUint32() const;       // +0x124
 };
 class cIGZCommandParameterSet_007F1C10 : public cIGZUnknown
 {
@@ -994,7 +977,7 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 		break;
 	case 0xec3e82f8:
 	{
-		uint32_t item = *input->GetParameter(0)->AsUint32();
+		uint32_t item = input->GetParameter(0)->AsUint32();
 		if (item)
 			InvokeCatalogItemCommand_007F1C10(0x6a2b245f, item, 0);
 		break;

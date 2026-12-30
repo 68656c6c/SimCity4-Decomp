@@ -10,4 +10,4 @@ R ??_7cRZString@@6B@
 R ??1cRZString@@UAE@XZ
 R ??_GcRZString@@UAEPAXI@Z
 R ?erase@?$vector@UcLoanInfo_00765C30@@V?$allocator@UcLoanInfo_00765C30@@@_STL@@@_STL@@QAEPAUcLoanInfo_00765C30@@PAU3@0@Z
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F

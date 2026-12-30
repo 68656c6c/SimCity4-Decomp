@@ -30,6 +30,5 @@ public:
 	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
 	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
 	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	// Returns cIGZString & in the program (0x0090F574 returns *this). void here until no source declares its own cRZString over this one.
-	virtual void Sprintf(const char *format, ...) = 0;
+	virtual cIGZString &Sprintf(const char *format, ...) = 0;   // 0x0090F574 returns *this
 };

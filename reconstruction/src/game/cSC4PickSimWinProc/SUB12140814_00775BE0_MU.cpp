@@ -1,3 +1,4 @@
+#include "cRZString.h"
 // cSC4 news/advice list window: message handler (sub-object at +8 of the owner window)
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -9,13 +10,6 @@
 #define V32 V16 V16
 
 class cIGZString;
-class cRZString
-{
-public:
-	cRZString(const cIGZString& s);
-	~cRZString();
-	char body[0x14];
-};
 
 class cIGZWin
 {
@@ -83,7 +77,6 @@ cIGZSound_00775BE0* GetSound_00775BE0();
 bool IsKeyDownNowStatic_00775BE0(unsigned key);
 void FreeIndex_00775BE0(void* p);
 int* AllocIndex_00775BE0(unsigned n);
-
 
 extern void *cRZString_vtbl_775BE0_00775BE0;
 void *RZSTLAlloc_00775BE0(unsigned n);

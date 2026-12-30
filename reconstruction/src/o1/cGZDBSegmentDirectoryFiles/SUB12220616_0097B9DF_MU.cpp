@@ -17,7 +17,7 @@
 #include <string.h>
 #include <list>
 #include <map>
-#include "cIGZString.h"
+#include "cRZString.h"
 
 struct cGZPersistResourceKey
 {
@@ -31,60 +31,6 @@ class cIGZPersistDBRecord_0097B9DF;
 class cIGZPersistResourceKeyFilter_0097B9DF;
 class cIGZPersistResourceKeyList_0097B9DF;
 class cIGZPersistRESIDtoExtensionMap_0097B9DF;
-
-
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	// (with its default arguments, also the copy constructor)
-	// codegen-only: the body of the copy constructor is visible (cl still calls 0x00408BE0), as the
-	// missing vptr store in the destructor of "data" shows; tested: with a declaration only, rel 0.138
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1)
-		: std::string(src, position, count), refCount(0) {}
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-
-	void MakeLower();   // 0x0090EAC5
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
 
 class cIGZPersistDBRecord_0097B9DF : public cIGZUnknown
 {
@@ -420,7 +366,6 @@ private:
 
 void SplitFileName_0097B9DF(const cIGZString *path, cIGZString *stem, cIGZString *directory);   // 0x0091A93D
 void SplitExtension_0097B9DF(const cIGZString *path, cIGZString *extension);                    // 0x00918417
-
 
 #pragma code_seg(".text$0097B9DF")
 bool cDirFiles_0097B9DF::AddFile(cRZString *name, bool added)

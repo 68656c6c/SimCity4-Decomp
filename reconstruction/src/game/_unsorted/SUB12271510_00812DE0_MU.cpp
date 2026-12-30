@@ -1,21 +1,10 @@
 // Reads one line of an FTP directory listing into an entry (name and kind); `format` says which
 // server style the line is in. Returns false when the line holds no entry.
 #include <string.h>
+#include "cRZString.h"
 #pragma intrinsic(strlen, strcmp, strcpy, strcat)
 
 extern "C" int strncasecmp_00812DE0(const char *arrow, const char *b, unsigned int length);
-
-// (all three are called out of line; no unwind state is set around them)
-class cRZString
-{
-public:
-	cRZString(const char *text);               // 0x00408480
-	~cRZString();                              // 0x00414250
-	cRZString &operator=(const cRZString &src);   // 0x00424380
-
-private:
-	char data[20];
-};
 
 enum FtpEntryKind_00812DE0
 {

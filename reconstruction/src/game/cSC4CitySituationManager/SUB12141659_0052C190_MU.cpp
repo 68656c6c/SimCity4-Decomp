@@ -1,6 +1,7 @@
 //@@block 0052C190
 #include <hash_map>
 #include <string>
+#include "cRZString.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -21,27 +22,6 @@ struct Transform {
     Vec3_0052C190 pos;
     float scale;
     __forceinline Transform() {}
-};
-
-class __declspec(novtable) cIGZString {
-public:
-    virtual bool QueryInterface(unsigned long riid, void **ppvObj);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
-
-class cRZString : public cIGZString, public std::string {
-public:
-    cRZString() : refCount(0) {}
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(unsigned long riid, void **ppvObj);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-    virtual void FromChar(const char *s);
-    virtual void FromChar(const char *s, unsigned long len);
-    virtual const char *ToChar() const;
-protected:
-    unsigned long refCount;
 };
 
 struct cISC4SituationTarget_0052C190 { V4 V4 V1 V1 virtual unsigned long GetID(); };
@@ -84,7 +64,6 @@ struct cSC4CitySituationManager_0052C190 {
     void FUN_0052a650_0052C190(cISC4Situation_0052C190 *);
     void FUN_0052C190(cISC4Situation_0052C190 *);
 };
-
 
 template <class T> struct AutoRef_0052C190 {
     T *p;

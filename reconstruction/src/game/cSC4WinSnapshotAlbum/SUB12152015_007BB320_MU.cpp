@@ -1,27 +1,8 @@
 #include <list>
 #include <string>
+#include "cRZString.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 //@@block 004DF0A0
-struct __declspec(novtable) cIGZString {
-    virtual void vfn_0x0_007BB320(); virtual void vfn_0x4_007BB320(); virtual void vfn_0x8_007BB320(); virtual void vfn_0xc_007BB320();
-    virtual void vfn_0x10_007BB320(); virtual void vfn_0x14_007BB320(); virtual void vfn_0x18_007BB320(); virtual void vfn_0x1c_007BB320();
-    virtual void vfn_0x20_007BB320(); virtual void vfn_0x24_007BB320(); virtual void vfn_0x28_007BB320(); virtual void vfn_0x2c_007BB320();
-    virtual void vfn_0x30_007BB320(); virtual void vfn_0x34_007BB320(); virtual void vfn_0x38_007BB320(); virtual void vfn_0x3c_007BB320();
-    virtual void vfn_0x40_007BB320(); virtual void vfn_0x44_007BB320(); virtual void vfn_0x48_007BB320(); virtual void vfn_0x4c_007BB320();
-    virtual void vfn_0x50_007BB320(); virtual void vfn_0x54_007BB320(); virtual void vfn_0x58_007BB320(); virtual void vfn_0x5c_007BB320();
-    virtual void vfn_0x60_007BB320(); virtual void vfn_0x64_007BB320(); virtual void vfn_0x68_007BB320(); virtual void vfn_0x6c_007BB320();
-};
-class cRZString : public cIGZString, public std::string {
-public:
-    cRZString() : refCount(0) {}
-    cRZString(const cRZString& s, unsigned pos = 0, unsigned n = std::string::npos) : std::string(s, pos, n), refCount(0) {}
-    cRZString(const std::string& s) : std::string(s), refCount(0) {}
-    cRZString(const char* s) : std::string(s), refCount(0) {}
-    cRZString& operator=(const cRZString& s) { std::string::operator=(s); return *this; }
-    void __cdecl Sprintf(const char* fmt, ...);
-    virtual ~cRZString() {}
-    unsigned refCount;
-};
 #include <vector>
 bool RZCreateDirectory_007BB320(const cRZString& path);
 bool RZFileCreate_007BB320(const cRZString& path, int flags);

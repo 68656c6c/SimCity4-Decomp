@@ -3,6 +3,7 @@
 #include <new>
 #include <stddef.h>
 #include <string.h>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 
 struct cIGZFramework {
@@ -52,29 +53,6 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_004CFD20<T> &, const ListAlloc_004CFD20<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_004CFD20<T> &, const ListAlloc_004CFD20<U> &) { return false; }
 
-class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class __declspec(novtable) cIGZString : public cIGZUnknownNV
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	uint32_t refCount;
-};
 // a localized string: a cRZString with its resource key (type, group, instance)
 class cSLString_004CFD20 : public cRZString
 {
