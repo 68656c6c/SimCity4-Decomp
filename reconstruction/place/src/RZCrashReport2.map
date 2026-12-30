@@ -34,7 +34,7 @@ S ??_C@_0BF@HDMOECMD@Version?5information?3?$AA@ .rdata$00ACFB04
 S ??_C@_0CA@LMALOIB@Current?5thread?5ID?3?5?$CFu?5?$CI0x?$CF08x?$CJ?4?$AA@ .rdata$00ACFB1C
 S ??_C@_0CA@HIHOLHLN@Exception?5code?3?50x?$CF08X?5?$CI?$CFd?$CJ?5?$CFs?4?$AA@ .rdata$00ACFB3C
 S ??_C@_0DB@LAJEGGGC@Exception?5time?3?5?$CF02d?1?$CF02d?1?$CFd?0?5at@ .rdata$00ACFB5C
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
 R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z

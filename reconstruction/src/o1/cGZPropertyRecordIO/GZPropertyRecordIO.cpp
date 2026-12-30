@@ -7,10 +7,7 @@
 // (cIGZPropertyIO, inferred) has one read and one write method per value type.
 #include "gzcom.h"
 #include "cIGZString.h"
-
-class cIGZVariant : public cIGZUnknown
-{
-};
+#include "cIGZVariant.h"
 
 struct cGZPersistResourceKey
 {
@@ -97,7 +94,6 @@ public:
 	virtual bool SeekAbsolute(uint32_t position) = 0;
 	virtual bool SeekRelative(int32_t offset) = 0;
 };
-
 
 struct cGZGuid
 {

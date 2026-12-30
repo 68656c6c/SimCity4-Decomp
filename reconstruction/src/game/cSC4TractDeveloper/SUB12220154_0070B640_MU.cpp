@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <list>
 #include <map>
+#include "cIGZVariant.h"
 template <class T> class cRZAutoRefCount;
 struct cRZRect
 {
@@ -89,111 +90,6 @@ struct cGZPersistResourceKey
 {
 	unsigned type, group, instance;
 	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
-class cIGZVariant
-{
-public:
-	virtual void vfn_0x00_0070B640(); virtual void vfn_0x04_0070B640(); virtual void vfn_0x08_0070B640(); virtual void vfn_0x0c_0070B640();
-	virtual int GetCount();   // +0x10
-	virtual void vfn_0x14_0070B640();
-	virtual void vfn_0x18_0070B640();
-	virtual void vfn_0x1c_0070B640();
-	virtual void vfn_0x20_0070B640();
-	virtual void vfn_0x24_0070B640();
-	virtual void vfn_0x28_0070B640();
-	virtual void vfn_0x2c_0070B640();
-	virtual void vfn_0x30_0070B640();
-	virtual void vfn_0x34_0070B640();
-	virtual void vfn_0x38_0070B640();
-	virtual void vfn_0x3c_0070B640();
-	virtual void vfn_0x40_0070B640();
-	virtual void vfn_0x44_0070B640();
-	virtual void vfn_0x48_0070B640();
-	virtual void vfn_0x4c_0070B640();
-	virtual void vfn_0x50_0070B640();
-	virtual void vfn_0x54_0070B640();
-	virtual void vfn_0x58_0070B640();
-	virtual void vfn_0x5c_0070B640();
-	virtual void vfn_0x60_0070B640();
-	virtual void vfn_0x64_0070B640();
-	virtual void vfn_0x68_0070B640();
-	virtual void vfn_0x6c_0070B640();
-	virtual void vfn_0x70();
-	virtual void vfn_0x74();
-	virtual void vfn_0x78_0070B640();
-	virtual void vfn_0x7c_0070B640();
-	virtual void vfn_0x80_0070B640();
-	virtual void vfn_0x84_0070B640();
-	virtual void vfn_0x88_0070B640();
-	virtual void vfn_0x8c_0070B640();
-	virtual void vfn_0x90_0070B640();
-	virtual void vfn_0x94();
-	virtual void vfn_0x98();
-	virtual void vfn_0x9c_0070B640();
-	virtual void vfn_0xa0();
-	virtual void vfn_0xa4_0070B640();
-	virtual void vfn_0xa8_0070B640();
-	virtual void vfn_0xac_0070B640();
-	virtual void vfn_0xb0_0070B640();
-	virtual void vfn_0xb4_0070B640();
-	virtual void vfn_0xb8_0070B640();
-	virtual void vfn_0xbc_0070B640();
-	virtual void vfn_0xc0_0070B640();
-	virtual void vfn_0xc4_0070B640();
-	virtual void vfn_0xc8_0070B640();
-	virtual void vfn_0xcc_0070B640();
-	virtual void vfn_0xd0_0070B640();
-	virtual void vfn_0xd4_0070B640();
-	virtual void vfn_0xd8_0070B640();
-	virtual void vfn_0xdc_0070B640();
-	virtual void vfn_0xe0_0070B640();
-	virtual void vfn_0xe4_0070B640();
-	virtual void vfn_0xe8_0070B640();
-	virtual void vfn_0xec_0070B640();
-	virtual void vfn_0xf0_0070B640();
-	virtual void vfn_0xf4_0070B640();
-	virtual void vfn_0xf8_0070B640();
-	virtual void vfn_0xfc_0070B640();
-	virtual void vfn_0x100_0070B640();
-	virtual void vfn_0x104_0070B640();
-	virtual void vfn_0x108_0070B640();
-	virtual void vfn_0x10c_0070B640();
-	virtual void vfn_0x110_0070B640();
-	virtual void vfn_0x114_0070B640();
-	virtual void vfn_0x118_0070B640();
-	virtual void vfn_0x11c_0070B640();
-	virtual void vfn_0x120_0070B640();
-	virtual void vfn_0x124_0070B640();
-	virtual void vfn_0x128_0070B640();
-	virtual void vfn_0x12c_0070B640();
-	virtual void vfn_0x130_0070B640();
-	virtual void vfn_0x134_0070B640();
-	virtual void vfn_0x138_0070B640();
-	virtual void vfn_0x13c_0070B640();
-	virtual void vfn_0x140_0070B640();
-	virtual void vfn_0x144_0070B640();
-	virtual void vfn_0x148_0070B640();
-	virtual void vfn_0x14c_0070B640();
-	virtual void vfn_0x150_0070B640();
-	virtual void vfn_0x154_0070B640();
-	virtual void vfn_0x158_0070B640();
-	virtual void vfn_0x15c_0070B640();
-	virtual void vfn_0x160_0070B640();
-	virtual void vfn_0x164_0070B640();
-	virtual void vfn_0x168_0070B640();
-	virtual void vfn_0x16c_0070B640();
-	virtual void vfn_0x170_0070B640();
-	virtual void vfn_0x174_0070B640();
-	virtual void vfn_0x178_0070B640();
-	virtual void vfn_0x17c_0070B640();
-	virtual void vfn_0x180_0070B640();
-	virtual void vfn_0x184_0070B640();
-	virtual void vfn_0x188_0070B640();
-	virtual void vfn_0x18c_0070B640();
-	virtual void vfn_0x190_0070B640();
-	virtual void vfn_0x194_0070B640();
-	virtual void vfn_0x198_0070B640();
-	virtual int *RefUint32();   // +0x19C
 };
 class cISCProperty_0070B640
 {
@@ -520,7 +416,7 @@ int cSC4TractDeveloper_0070B640::BuildFarm(cTract_0070B640 *tract)
 			if (property)
 			{
 				cIGZVariant *value = property->GetValue();
-				int *fieldIDs = value->RefUint32();
+				uint32_t *fieldIDs = value->RefUint32();
 				int fieldCount = value->GetCount();
 				fieldID = fieldIDs[gRandom_0070B640.RandomUint32Uniform(fieldCount)];
 			}

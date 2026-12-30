@@ -36,4 +36,4 @@ R ??_C@_02DKCKIIND@?$CFs?$AA@
 R ??_C@_05LAPONLG@false?$AA@
 R ??_C@_04LOAJBDKD@true?$AA@
 N ?Strlen@cRZString@@UBEIXZ ?Strlen@cRZString@@UBEIXZ$F
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F

@@ -11,6 +11,7 @@
 #include <map>
 #include <stddef.h>
 #include "gzcom.h"
+#include "cIGZString.h"
 
 class cIGZSerializable;
 class cIGZPersistResource2;
@@ -47,10 +48,6 @@ public:
 	~cSP() { if (p) p->Release(); }
 	void Assign(T *q);   // 0x005447B0 (game code)
 	T *p;
-};
-
-class cIGZString : public cIGZUnknown
-{
 };
 
 class cIGZOStream : public cIGZUnknown
@@ -154,7 +151,6 @@ public:
 	virtual uint32_t IndexOfDependentResource(cIGZPersistResource2 *resource) = 0;      // +0x90
 };
 
-
 class cIGZPersistResource2 : public cIGZPersistSerializableReferent
 {
 };
@@ -217,7 +213,6 @@ protected:
 	std::vector<cRZAutoRefCount<cIGZPersistResource2> > dependentResources;            // +0x28
 	std::map<cIGZPersistResource2 *, uint32_t> dependentResourceIndex;                 // +0x34
 };
-
 
 #pragma code_seg(".text$0098158E")
 cGZPersistSurveyorWriter::cGZPersistSurveyorWriter() : refCount(0)

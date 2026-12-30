@@ -1,54 +1,7 @@
 //@@block 00530AF0
 #include <string>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-class cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-	virtual void Copy(const cIGZString &src) = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const char *src);
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-protected:
-	uint32_t refCount;
-};
 
 // (the header cRZAutoRefCount; Release() goes through the cIGZUnknown base because the model instance has it as a virtual base)
 // Smart pointer that releases a GZCOM interface when it goes out of scope.

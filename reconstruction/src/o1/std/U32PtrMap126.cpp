@@ -21,47 +21,6 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 
-// (the value slots used here; each type has GetVal(), GetVal(&) and SetVal)
-class cIGZVariant : public cIGZUnknown
-{
-public:
-	virtual void Slot03() = 0; virtual void Slot04() = 0; virtual void Slot05() = 0;
-	virtual void Slot06() = 0; virtual void Slot07() = 0; virtual void Slot08() = 0;
-	virtual void Slot09() = 0; virtual void Slot10() = 0; virtual void Slot11() = 0;
-	virtual void Slot12() = 0; virtual void Slot13() = 0;
-	virtual void SetValUint8(uint8_t value) = 0;     // slot 14
-	virtual void Slot15() = 0; virtual void Slot16() = 0; virtual void Slot17() = 0;
-	virtual void Slot18() = 0; virtual void Slot19() = 0; virtual void Slot20() = 0;
-	virtual void Slot21() = 0; virtual void Slot22() = 0; virtual void Slot23() = 0;
-	virtual void Slot24() = 0; virtual void Slot25() = 0;
-	virtual void SetValUint32(uint32_t value) = 0;   // slot 26
-	virtual void Slot27() = 0; virtual void Slot28() = 0;
-	virtual void SetValSint32(int32_t value) = 0;    // slot 29
-};
-
-class cRZVariant : public cIGZVariant
-{
-public:
-	cRZVariant();   // 0x009166D4
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Slot03(); virtual void Slot04(); virtual void Slot05();
-	virtual void Slot06(); virtual void Slot07(); virtual void Slot08();
-	virtual void Slot09(); virtual void Slot10(); virtual void Slot11();
-	virtual void Slot12(); virtual void Slot13();
-	virtual void SetValUint8(uint8_t value);
-	virtual void Slot15(); virtual void Slot16(); virtual void Slot17();
-	virtual void Slot18(); virtual void Slot19(); virtual void Slot20();
-	virtual void Slot21(); virtual void Slot22(); virtual void Slot23();
-	virtual void Slot24(); virtual void Slot25();
-	virtual void SetValUint32(uint32_t value);
-	virtual void Slot27(); virtual void Slot28();
-	virtual void SetValSint32(int32_t value);
-private:
-	uint8_t data[0x14 - 4];
-};
-
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
 {

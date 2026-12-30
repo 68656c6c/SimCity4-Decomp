@@ -2,6 +2,7 @@
 // The view is described by an exemplar (group 0x690F693F) whose properties are read one by one (names inferred).
 #include <stddef.h>
 #include "cRZString.h"
+#include "cIGZVariant.h"
 
 // the shared header version, with AsPPVoid()
 template <class T> class cRZAutoRefCount
@@ -58,7 +59,6 @@ public:
 
 	T *p;
 };
-
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -117,22 +117,6 @@ struct cDataMapFilter_007A49B0 : cISC4OccupantFilter_007A49B0   // TODO(layout):
 	bool field_0x2e;
 };
 
-class cIGZVariant
-{
-public:
-	V4
-	virtual uint32_t GetCount();                    // +0x10
-	V16 V16 V16 V2
-	virtual bool GetValString(cIGZString &value);   // +0xdc
-	V4 V2 V1
-	virtual const bool *AsBool();                  // +0xfc
-	V1
-	virtual const uint8_t *AsUint8();              // +0x104
-	V4 V2 V1
-	virtual const uint32_t *AsUint32();            // +0x124
-	V16 V8 V4 V1
-	virtual const uint32_t *RefUint32Array();       // +0x19c
-};
 class cISCProperty_007A49B0
 {
 public:
@@ -352,7 +336,7 @@ bool cSC4WinMapView_007A49B0::SetMapView(uint32_t view)
 		if (property)
 		{
 			cIGZVariant *value = property->GetPropertyValue();
-			const uint32_t *groups = value->RefUint32Array();
+			const uint32_t *groups = value->RefUint32();
 			for (int count = value->GetCount(); count != 0; --count)
 			{
 				uint32_t group = *groups++;
@@ -362,24 +346,24 @@ bool cSC4WinMapView_007A49B0::SetMapView(uint32_t view)
 			showAll = false;
 		}
 		if ((property = properties->GetProperty(0x4a0b47e1)) != 0)
-			showAll = *property->GetPropertyValue()->AsBool();
+			showAll = property->GetPropertyValue()->AsBool();
 		filter->field_0x2c = showAll;
 		filter->field_0x2e = true;
 		if ((property = properties->GetProperty(0x4a0b47e2)) != 0)
 		{
-			if (*property->GetPropertyValue()->AsBool())
+			if (property->GetPropertyValue()->AsBool())
 				filter->field_0x2e = false;
 		}
 		bool showGrid = false;
 		if ((property = properties->GetProperty(0x4a0b47f0)) != 0)
-			showGrid = *property->GetPropertyValue()->AsBool();
+			showGrid = property->GetPropertyValue()->AsBool();
 		gBuildingDevelopmentSimulator_007A49B0->GetLotDeveloper()->SetGridVisible(showGrid);
 
 		cISC4View3DWin_007A49B0 *view3D = gView3DWin_007A49B0;
 		int mode = 1;
 		if ((property = properties->GetProperty(0x4a0b47e3)) != 0)
 		{
-			switch (*property->GetPropertyValue()->AsUint32())
+			switch (property->GetPropertyValue()->AsUint32())
 			{
 			case 2: mode = 2; break;
 			case 1: mode = 3; break;
@@ -391,7 +375,7 @@ bool cSC4WinMapView_007A49B0::SetMapView(uint32_t view)
 		gTerrainView_007A49B0->SetZonesVisible(mode == 1);
 		if ((property = properties->GetProperty(0x4a0b47f1)) != 0)
 		{
-			switch (*property->GetPropertyValue()->AsUint32())
+			switch (property->GetPropertyValue()->AsUint32())
 			{
 			case 2: mode = 2; break;
 			case 1: mode = 3; break;
@@ -419,7 +403,7 @@ bool cSC4WinMapView_007A49B0::SetMapView(uint32_t view)
 		if ((property = properties->GetProperty(0x6b7c5cdd)) != 0)
 		{
 			cIGZVariant *value = property->GetPropertyValue();
-			const uint32_t *types = value->RefUint32Array();
+			const uint32_t *types = value->RefUint32();
 			mTravelTypeCount = value->GetCount();
 			if (mTravelTypeCount > 8)
 				mTravelTypeCount = 8;
@@ -430,13 +414,13 @@ bool cSC4WinMapView_007A49B0::SetMapView(uint32_t view)
 		view3D->SetCurrentViewFilterInfo(occupantFilter);
 		cDayState_007A49B0 dayState = { DAT_00b43d14_007A49B0->GetDefaultZoneDisplayAlpha() };
 		if ((property = properties->GetProperty(0x4a0b47e6)) != 0)
-			dayState.value = *property->GetPropertyValue()->AsUint8();
+			dayState.value = property->GetPropertyValue()->AsUint8();
 		DAT_00b43d14_007A49B0->SetZoneDisplayAlpha(dayState);
 
 		if ((property = properties->GetProperty(0x4a0b47e4)) != 0)
 		{
 			cIGZVariant *value = property->GetPropertyValue();
-			ReadColors_007A49B0(mColors, 256, value->RefUint32Array(), value->GetCount());
+			ReadColors_007A49B0(mColors, 256, value->RefUint32(), value->GetCount());
 			uint32_t *color = mColors;
 			for (int count = 256 / 4; count != 0; --count, color += 4)
 			{
@@ -449,19 +433,19 @@ bool cSC4WinMapView_007A49B0::SetMapView(uint32_t view)
 		mMarkedCellView->Clear();
 		mMode = 0;
 		if ((property = properties->GetProperty(0x4a0b47e5)) != 0)
-			mMode = *property->GetPropertyValue()->AsUint32();
+			mMode = property->GetPropertyValue()->AsUint32();
 		mMarkedCellView->SetFilled(mMode == 9 || mMode == 0x4c);
 		mDemandView = 1;
 		if ((property = properties->GetProperty(0x4a0b47ed)) != 0)
-			mDemandView = *property->GetPropertyValue()->AsUint32();
+			mDemandView = property->GetPropertyValue()->AsUint32();
 		mbQuantize = false;
 		if ((property = properties->GetProperty(0x4a0b47e7)) != 0)
-			mbQuantize = *property->GetPropertyValue()->AsBool();
+			mbQuantize = property->GetPropertyValue()->AsBool();
 		mbHasSteps = false;
 		if ((property = properties->GetProperty(0x4a0b47e8)) != 0)
 		{
 			mbHasSteps = true;
-			mSteps = *property->GetPropertyValue()->AsUint32();
+			mSteps = property->GetPropertyValue()->AsUint32();
 		}
 		mbQuantize |= mbHasSteps;
 		mUnsignedScale = 0x100;
@@ -469,7 +453,7 @@ bool cSC4WinMapView_007A49B0::SetMapView(uint32_t view)
 		mMaximumVolume = 0x100;
 		if ((property = properties->GetProperty(0x4a0b47ec)) != 0)
 		{
-			uint32_t maximum = *property->GetPropertyValue()->AsUint32();
+			uint32_t maximum = property->GetPropertyValue()->AsUint32();
 			if (maximum > 1 && maximum < 0x1000000)
 			{
 				mUnsignedScale = (uint32_t)((uint64_t)0xffff00 / maximum);
@@ -479,19 +463,19 @@ bool cSC4WinMapView_007A49B0::SetMapView(uint32_t view)
 		}
 		mHighlightMode = 0;
 		if ((property = properties->GetProperty(0x4a0b47e9)) != 0)
-			mHighlightMode = *property->GetPropertyValue()->AsUint32();
+			mHighlightMode = property->GetPropertyValue()->AsUint32();
 		mEffectName.clear();
 		if ((property = properties->GetProperty(0x4a0b47ea)) != 0)
 			property->GetPropertyValue()->GetValString(mEffectName);
 		mOutlineColor = 0;
 		mCircleColor = 0;
 		if ((property = properties->GetProperty(0x4a0b47ef)) != 0)
-			mOutlineColor = *property->GetPropertyValue()->AsUint32();
+			mOutlineColor = property->GetPropertyValue()->AsUint32();
 		if ((property = properties->GetProperty(0x4a0b47ee)) != 0)
-			mCircleColor = *property->GetPropertyValue()->AsUint32();
+			mCircleColor = property->GetPropertyValue()->AsUint32();
 		if ((property = properties->GetProperty(0x4a0b47eb)) != 0)
 		{
-			uint32_t listenerClass = *property->GetPropertyValue()->AsUint32();
+			uint32_t listenerClass = property->GetPropertyValue()->AsUint32();
 			if (RZGetGZCOM_007A49B0()->GetClassObject(listenerClass, 0x8a175d6b, mListener.AsPPVoid()))
 				mListener->Init();
 		}
@@ -504,7 +488,7 @@ bool cSC4WinMapView_007A49B0::SetMapView(uint32_t view)
 			check->SetPart(1, 0);
 			if ((property = properties->GetProperty(0x4a0b47f5)) != 0)
 			{
-				if (*property->GetPropertyValue()->AsBool())
+				if (property->GetPropertyValue()->AsBool())
 					check->SetPart(1, 1);
 			}
 			check->Refresh();

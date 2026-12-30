@@ -7,22 +7,11 @@
 // Names inferred.
 #include "gzcom.h"
 #include <string>
+#include "cRZString.h"
 
 void *operator new[](unsigned int size);   // 0x005E55E0
 void operator delete[](void *p);           // 0x005E5620
 
-class cRZString : public std::string   // TODO(layout): cIGZString vptr at +0 via the virtuals below
-{
-public:
-	cRZString(const char *src);                                      // 0x00408480
-	cRZString(const cRZString &src, int position = 0, int count = -1);   // 0x00408BE0
-	cRZString &operator=(const cRZString &src);                      // 0x00424380
-	virtual ~cRZString() {}
-	virtual uint32_t Strlen() const;                                 // 0x0090E4B6
-	virtual const char *ToChar() const;                              // 0x009D7E63
-	cRZString SplitToken(const char *delimiters);                    // 0x0090E98C
-	uint32_t refCount;
-};
 int SpecAtoi_00943DBC(const char *text);   // 0x0090FE93
 
 struct LNode_00943DBC { LNode_00943DBC *next; LNode_00943DBC *prev; uint32_t value; };

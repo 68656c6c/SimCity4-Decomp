@@ -1,21 +1,8 @@
 //@@block 004184B0
 #include <string>
 #include <ctype.h>
+#include "cRZString.h"
 
-class cIGZStringLike_004184B0 {
-public:
-    virtual unsigned long QueryInterface(unsigned long, void **);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
-
-class cRZString : public cIGZStringLike_004184B0, public std::string {
-public:
-    cRZString() : mRefCount_004184B0(0) {}
-    ~cRZString() {}
-    cRZString &operator=(const cRZString &o) { std::string::operator=(o); return *this; }
-    unsigned long mRefCount_004184B0;
-};
 
 unsigned int __cdecl RZAtoUint32HexA_004184B0(const char *s);
 

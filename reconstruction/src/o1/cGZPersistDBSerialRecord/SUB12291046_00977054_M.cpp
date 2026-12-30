@@ -11,10 +11,7 @@
 #include "cIGZString.h"
 #include "sc4_asm.h"
 #include <string>
-
-class cIGZVariant : public cIGZUnknown
-{
-};
+#include "cIGZVariant.h"
 
 class cIGZIStream;
 class cIGZOStream;

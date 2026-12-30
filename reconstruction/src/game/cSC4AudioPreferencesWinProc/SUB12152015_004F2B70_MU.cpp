@@ -1,26 +1,8 @@
 #include <list>
 #include <string>
+#include "cRZString.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 //@@block 004DF0A0
-struct __declspec(novtable) cIGZString {
-    virtual void vfn_0x0_004F2B70(); virtual void vfn_0x4_004F2B70(); virtual void vfn_0x8_004F2B70(); virtual void vfn_0xc_004F2B70();
-    virtual void vfn_0x10_004F2B70(); virtual void vfn_0x14_004F2B70(); virtual void vfn_0x18_004F2B70(); virtual void vfn_0x1c_004F2B70();
-    virtual void vfn_0x20_004F2B70(); virtual void vfn_0x24_004F2B70(); virtual void vfn_0x28_004F2B70(); virtual void vfn_0x2c_004F2B70();
-    virtual void vfn_0x30_004F2B70(); virtual void vfn_0x34_004F2B70(); virtual void vfn_0x38_004F2B70(); virtual void vfn_0x3c_004F2B70();
-    virtual void vfn_0x40_004F2B70(); virtual void vfn_0x44_004F2B70(); virtual void vfn_0x48_004F2B70(); virtual void vfn_0x4c_004F2B70();
-    virtual void vfn_0x50_004F2B70(); virtual void vfn_0x54_004F2B70(); virtual void vfn_0x58_004F2B70(); virtual void vfn_0x5c_004F2B70();
-    virtual void vfn_0x60_004F2B70(); virtual void vfn_0x64_004F2B70(); virtual void vfn_0x68_004F2B70(); virtual void vfn_0x6c_004F2B70();
-};
-class cRZString : public cIGZString, public std::string {
-public:
-    cRZString() : refCount(0) {}
-    cRZString(const cRZString& s, unsigned pos = 0, unsigned n = std::string::npos) : std::string(s, pos, n), refCount(0) {}
-    cRZString(const std::string& s) : std::string(s), refCount(0) {}
-    cRZString(const char* s) : std::string(s), refCount(0) {}
-    cRZString& operator=(const cRZString& s) { std::string::operator=(s); return *this; }
-    virtual ~cRZString() {}
-    unsigned refCount;
-};
 struct cISC4App_004F2B70 {
     virtual void vfn_0x0_004F2B70(); virtual void vfn_0x4_004F2B70(); virtual void vfn_0x8_004F2B70(); virtual void vfn_0xc_004F2B70();
     virtual void vfn_0x10_004F2B70(); virtual void vfn_0x14_004F2B70(); virtual void vfn_0x18_004F2B70(); virtual void vfn_0x1c_004F2B70();

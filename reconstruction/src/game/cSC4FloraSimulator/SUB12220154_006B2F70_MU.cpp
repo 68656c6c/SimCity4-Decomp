@@ -3,6 +3,7 @@
 #include <map>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZVariant.h"
 
 // Command line; built by 0x914E14, destroyed by 0x419490.
 class cRZCmdLine_006B2F70
@@ -30,7 +31,6 @@ uint32_t ParseUint32_006B2F70(const char *text);   // 0x90FE93
 
 struct cISCPropertyHolder_006B2F70 { virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual bool HasProperty(uint32_t id); };                    // +0x0c
 struct cISC4Occupant_006B2F70 { virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70(); virtual void vfn_0x10_006B2F70(); virtual void vfn_0x14_006B2F70(); virtual cISCPropertyHolder_006B2F70 *AsPropertyHolder(); };               // +0x18
-struct cIGZVariant { virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70(); virtual void vfn_0x10_006B2F70(); virtual void vfn_0x14_006B2F70(); virtual void vfn_0x18_006B2F70(); virtual void vfn_0x1c_006B2F70(); virtual void vfn_0x20_006B2F70(); virtual void vfn_0x24_006B2F70(); virtual void vfn_0x28_006B2F70(); virtual void vfn_0x2c_006B2F70(); virtual void vfn_0x30_006B2F70(); virtual void vfn_0x34_006B2F70(); virtual void vfn_0x38_006B2F70(); virtual void vfn_0x3c_006B2F70(); virtual void vfn_0x40_006B2F70(); virtual void vfn_0x44_006B2F70(); virtual void vfn_0x48_006B2F70(); virtual void vfn_0x4c_006B2F70(); virtual void vfn_0x50_006B2F70(); virtual void vfn_0x54_006B2F70(); virtual void vfn_0x58_006B2F70(); virtual void vfn_0x5c_006B2F70(); virtual int GetValueInt(); virtual void vfn_0x64_006B2F70(); virtual void vfn_0x68_006B2F70(); virtual void vfn_0x6c_006B2F70(); virtual void vfn_0x70_006B2F70(); virtual void vfn_0x74_006B2F70(); virtual void vfn_0x78_006B2F70(); virtual void vfn_0x7c_006B2F70(); virtual void vfn_0x80_006B2F70(); virtual void vfn_0x84_006B2F70(); virtual void vfn_0x88_006B2F70(); virtual void vfn_0x8c_006B2F70(); virtual float GetValueFloat(); };   // +0x60, +0x90
 struct cIGZVariantList_006B2F70 { virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70(); virtual void vfn_0x10_006B2F70(); virtual cIGZVariant *GetAt(int index); };                      // +0x14
 struct cIGZMessage2Standard_006B2F70
 {
@@ -228,10 +228,10 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 	case 0xab99a64b:
 	{
 		cIGZVariantList_006B2F70 *arguments = static_cast<cIGZVariantList_006B2F70 *>(message->GetVoid1());
-		uint32_t type = arguments->GetAt(0)->GetValueInt();
+		uint32_t type = arguments->GetAt(0)->GetValUint32();
 		cS3DVector3_006B2F70 position;
-		position.x = arguments->GetAt(1)->GetValueFloat();
-		position.y = arguments->GetAt(2)->GetValueFloat();
+		position.x = arguments->GetAt(1)->GetValFloat32();
+		position.y = arguments->GetAt(2)->GetValFloat32();
 		position.z = -1.0f;
 		AddNewFloraOccupant_006B2F70(type, &position, false);
 		break;

@@ -1,5 +1,5 @@
 # COMDATs of src/o1/NetworkFileCache/F200_nc.cpp placed at their original addresses (tools/check.py)
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
 N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F
 N ?Open@cRZFile@@UAE_NIII@Z ?Open@cRZFile@@UAE_NIII@Z$F
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z

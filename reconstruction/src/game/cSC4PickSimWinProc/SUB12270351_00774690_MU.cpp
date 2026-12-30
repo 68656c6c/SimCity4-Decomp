@@ -1,39 +1,7 @@
 #include <string>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 
-// codegen-only: novtable on both, the constructors here store only the cRZString vtable
-class __declspec(novtable) cIGZUnknownNV
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-class __declspec(novtable) cIGZString : public cIGZUnknownNV
-{
-public:
-	virtual void FromChar(const char *s) = 0;
-	virtual void FromChar(const char *s, uint32_t len) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const char *s) : std::string(s), refCount(0) {}
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void **ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *s);
-	virtual void FromChar(const char *s, uint32_t len);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-protected:
-	uint32_t refCount;
-};
 template <class T> class cRZAutoRefCount
 {
 public:

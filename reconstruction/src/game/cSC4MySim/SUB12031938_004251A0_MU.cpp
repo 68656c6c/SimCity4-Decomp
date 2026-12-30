@@ -1,3 +1,4 @@
+#include "cRZString.h"
 //@@block 004251A0
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
@@ -5,14 +6,6 @@ typedef unsigned int uint32_t;
 typedef int int32_t;
 
 class cIGZString;
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-struct cRZString { char data[0x14]; };
 class cIGZOStream_004251A0 : public cIGZUnknown
 {
 public:

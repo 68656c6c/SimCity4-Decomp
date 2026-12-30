@@ -1,4 +1,5 @@
 // flags: o1
+#include "cRZString.h"
 // 0x009B31E1 RotatedBlit: copies an area of a 8 or 16 bit surface to another one, turned by 0, 90, 180 or 270 degrees
 // 0x009B5B16 cGZGraph::DrawTitles (vtable 0x00ADE188, slot 159): draws the caption and two labels; the second label can be turned
 typedef unsigned int uint32_t;
@@ -50,14 +51,6 @@ public:
 	virtual void CreateBuffer(cIGZBuffer **buffer);   // +0x0C
 };
 cIGZGraphicSystem *GZGraphicSystem_009B31E1();   // 0x00913C1A
-struct cRZString   // the text fields only
-{
-	void *vtable;
-	const char *begin, *finish, *capacity;
-	int refCount;
-	const char *c_str() const { return begin; }
-	int size() const { return finish - begin; }
-};
 class cGZGraph_009B31E1
 {
 public:

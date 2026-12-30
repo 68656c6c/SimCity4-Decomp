@@ -1,4 +1,4 @@
-struct cRZString { char d[0x14]; };
+#include "cRZString.h"
 struct cRZRandom { int Rand(int n); };
 void __cdecl FUN_00662be0(cRZString *a, cRZString *b);
 #pragma code_seg(".text$00777700")

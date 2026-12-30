@@ -5,25 +5,7 @@
 #include <string>
 #include <vector>
 #include "gzcom.h"
-
-class cIGZString
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-
-class cRZString : public cIGZString, public std::string
-{
-public:
-	virtual ~cRZString();
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-protected:
-	uint32_t mRefCount;
-};
+#include "cRZString.h"
 
 class cISCPropertyHolder_005EF5D0 : public cIGZUnknown
 {

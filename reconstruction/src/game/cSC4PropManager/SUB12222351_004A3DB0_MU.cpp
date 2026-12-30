@@ -4,97 +4,12 @@
 #include <vector>
 #include <algorithm>
 #include <hash_map>
+#include "cIGZVariant.h"
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 #include "gzcom.h"
-// codegen-only: a copy of cIGZString.h with novtable added, because the constructor expanded here stores
-// only the cRZString vtable (no interface vtable store before it); plain form: rel 0.011.
-class __declspec(novtable) cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-	virtual void Copy(const cIGZString &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Append(const cIGZString &src) = 0;
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual void Sprintf(const char *format, ...) = 0;
-};
-
-// header copy of cRZString with the inline default constructor the original expands here
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-protected:
-	uint32_t refCount;
-};
 
 #define V4_004A3DB0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
-
-class cIGZVariant
-{
-public:
-	V4_004A3DB0(0)
-	virtual uint32_t GetCount();                    // +0x10
-	virtual void vfn_0x14_004A3DB0(); virtual void vfn_0x18_004A3DB0(); virtual void vfn_0x1c_004A3DB0();
-	V4_004A3DB0(2) V4_004A3DB0(3) V4_004A3DB0(4) V4_004A3DB0(5) V4_004A3DB0(6) V4_004A3DB0(7) V4_004A3DB0(8) V4_004A3DB0(9) V4_004A3DB0(a) V4_004A3DB0(b) V4_004A3DB0(c)
-	virtual void vfn_0xd0_004A3DB0(); virtual void vfn_0xd4_004A3DB0(); virtual void vfn_0xd8_004A3DB0();
-	virtual bool GetString(cIGZString &value);      // +0xdc
-	V4_004A3DB0(e) V4_004A3DB0(f)
-	V4_004A3DB0(10) V4_004A3DB0(11) V4_004A3DB0(12) V4_004A3DB0(13) V4_004A3DB0(14) V4_004A3DB0(15) V4_004A3DB0(16) V4_004A3DB0(17) V4_004A3DB0(18)
-	virtual void vfn_0x190_004A3DB0(); virtual void vfn_0x194_004A3DB0(); virtual void vfn_0x198_004A3DB0();
-	virtual const uint32_t *RefUint32();       // +0x19c
-	V4_004A3DB0(1a)
-	virtual void vfn_0x1b0_004A3DB0(); virtual void vfn_0x1b4_004A3DB0(); virtual void vfn_0x1b8_004A3DB0();
-	virtual const float *RefFloat32();         // +0x1bc
-};
 
 class cISCProperty_004A3DB0
 {
@@ -165,7 +80,7 @@ void __stdcall LoadPropProperties_004A3DB0(cISCPropertyHolder_004A3DB0 *properti
 	cRZString name;
 	cISCProperty_004A3DB0 *nameProperty = properties->GetProperty(0x20);
 	if (nameProperty)
-		nameProperty->GetPropertyValue()->GetString(name);
+		nameProperty->GetPropertyValue()->GetValString(name);
 
 	if (!isNew)
 	{

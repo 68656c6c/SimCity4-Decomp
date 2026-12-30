@@ -27,4 +27,4 @@ R ??0cRZString@@QAE@ABV0@II@Z
 R ??_C@_02DPKJAMEF@?$CFd?$AA@
 R ?_M_insert_overflow@?$vector@UBudgetItem@@V?$allocator@UBudgetItem@@@_STL@@@_STL@@IAEXPAUBudgetItem@@ABU3@ABU__false_type@2@I_N@Z
 R ?push_back@?$vector@UBudgetRow@@V?$allocator@UBudgetRow@@@_STL@@@_STL@@QAEXABUBudgetRow@@@Z
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F

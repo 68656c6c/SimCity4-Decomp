@@ -1,15 +1,5 @@
 // SC4 005D7B90: measures a string with a font, then rounds width and height (plus a 2 pixel border) up to texture sizes.
-class cIGZString {
-public:
-    virtual void vfn_0x00_005D7B90();
-    virtual void vfn_0x04_005D7B90();
-    virtual void vfn_0x08_005D7B90();
-    virtual void vfn_0x0c_005D7B90();
-    virtual void vfn_0x10_005D7B90();
-    virtual const char *ToChar();
-    virtual void vfn_0x18_005D7B90();
-    virtual int Strlen();
-};
+#include "cIGZString.h"
 
 class cIGZFont_005D7B90 {
 public:

@@ -13245,7 +13245,7 @@
 006B08C0 33 text  # ?clear@FloraRb@@QAEXXZ  src/game/cSC4FloraSimulator/GM8_006B08C0_M.cpp
 006E0210 E text  # ?GetDispatchAutomataProperties@cSC4PoliceSimulator@@SG_NPAX@Z  src/game/cSC4PoliceSimulator/GM8_006E0210_M.cpp
 00745950 2A text  # ?IsWaterVertex@cSTETerrain@@QAE_NH@Z  src/game/cSTETerrain/GM8_00745950_M.cpp
-00777700 5C text  # ?random_shuffle@@YAXPAUcRZString@@0PAUcRZRandom@@@Z  src/game/std/GM8_00777700_M.cpp
+00777700 5C text  # ?random_shuffle@@YAXPAVcRZString@@0PAUcRZRandom@@@Z  src/game/std/GM8_00777700_M.cpp
 0079D470 11 text  # ?GZOnKeyDown@cSC4WinIntroVideoScreen@@QAE_NHH@Z  src/game/cSC4WinIntroVideoScreen/GM8_0079D470_M.cpp
 007B5DB0 1B text  # ?ClearSelection@cSC4WinRegionView@@QAEXXZ  src/game/cSC4WinRegionView/GM8_007B5DB0_M.cpp
 007E5B00 3B text  # ?UpdateZoomButtons@cSC4View3DWin@@QAEXXZ  src/game/cSC4View3DWin/GM8_007E5B00_M.cpp
@@ -29560,7 +29560,7 @@
 00AB45E8 4 rdata  # __real@4b400000  src/game/cSTEWaterRipple/SUB12040011_00760060_MU.cpp
 00AB45F4 4 rdata  # __real@3fa66666  src/game/cSTEWaterRipple/SUB12040011_00760060_MU.cpp
 007BA780 246 text  # ?GoToGraphic@GaAlbum_007BA780@@QAEDPAVcRZString@@@Z  src/game/cSC4WinSnapshotAlbum/SUB12040011_007BA780_MU.cpp
-007F5CF0 20C text  # ?SetCursorText@cSC4View3DWin_007F5CF0@@QAEXIIPAUcIGZString@@0I@Z  src/game/cSC4View3DWin/SUB12040011_007F5CF0_MU.cpp
+007F5CF0 20C text  # ?SetCursorText@cSC4View3DWin_007F5CF0@@QAEXIIPAVcIGZString@@0I@Z  src/game/cSC4View3DWin/SUB12040011_007F5CF0_MU.cpp
 00429D90 24A text  # ??1X_429D90_00429D90@@QAE@XZ  src/game/cSC4MySim/SUB12040040_00429D90_MU.cpp
 004C6E30 281 text  # ?SetupControl_004C6E30@@YA_NPAUIWin_004C6E30@@IHHH_JHHPAXH@Z  src/game/cSC4ViewInputControlQuery/SUB12040040_004C6E30_MU.cpp
 00516720 DF text  # ?Total@Sc516_00516720@@QAEMPAUP516_00516720@@@Z  src/game/_unsorted/SUB12040040_00516720_MU.cpp
@@ -31186,7 +31186,7 @@
 0047F950 AE text  # ?GetMappedString_0047F950@@YGXIPAUcRZString@@@Z  src/game/cSC4WinLotConfigurationEditor/SUB12121206_0047F950_MU.cpp
 005FC9B0 B7 text  # ?G195_005FC9B0_005FC9B0@@YA_NPAUG195L_005FC9B0_005FC9B0@@HPAURZStr_005FC9B0@@H@Z  src/game/SCLuaHelp/SUB12121206_005FC9B0_MU.cpp
 0062BF60 7C text  # ?GetFailureReasonString_0062BF60@@YGXIPAUcRZString@@@Z  src/game/cSC4NetworkTool/SUB12121206_0062BF60_MU.cpp
-00662BE0 80 text  # ?SwapStrings_00662BE0@@YAXPAUcRZString@@0@Z  src/game/std/SUB12121206_00662BE0_MU.cpp
+00662BE0 80 text  # ?SwapStrings_00662BE0@@YAXPAVcRZString@@0@Z  src/game/std/SUB12121206_00662BE0_MU.cpp
 006639A0 B3 text  # ?SetName_006639A0@@YAXPAUcRZStringArg_006639A0@@PAUcSC4Thing_006639A0@@U1@H@Z  src/game/std/SUB12121206_006639A0_MU.cpp
 008333E0 82 text  # ?FUN_008333E0_008333E0@@YAXPAIHUSurf_008333E0_008333E0@@1UPar_008333E0_008333E0@@@Z  src/game/_unsorted/SUB12121206_008333E0_MU.cpp
 00837510 13C text  # ?FUN_00837510_00837510@@YAXPAIHUSurf_00837510_00837510@@1UPar_00837510_00837510@@@Z  src/game/_unsorted/SUB12121206_00837510_MU.cpp
@@ -35899,7 +35899,7 @@
 005E5390 21B text  # ?FadeAroundMask_005E4C50@@YAXAAU?$GameVector_005E4C50@U?$GameVector_005E4C50@E@@@@HHABU1@EMMM@Z  src/game/cSC4MapUtilities/SUB12270351_005E4C50_MU.cpp
 00AA3FCC 1 rdata  # _kUnreached  src/game/cSC4MapUtilities/SUB12270351_005E4C50_MU.cpp
 005E8810 15B text  # ?AddEffect@cSC4ModelRegEffects_005E8810@@UAEPAUcISC4VisualEffect_005E8810@@ABVcRZString@@0I@Z  src/game/cSC4ModelRegEffects/SUB12270351_005E8810_MU.cpp
-005E92D0 5E text  # ?IsOccupantGroup@cSC4Occupant_005E92D0@@QAE_NK@Z  src/game/cSC4Occupant/SUB12270351_005E92D0_MU.cpp
+005E92D0 5E text  # ?IsOccupantGroup@cSC4Occupant_005E92D0@@QAE_NI@Z  src/game/cSC4Occupant/SUB12270351_005E92D0_MU.cpp
 005E9630 A6 text  # ?IsOccupantIncluded@cSC4DefaultOccupantFilter_005E9630@@UAE_NPAVcISC4Occupant_005E9630@@@Z  src/game/_unsorted/SUB12270351_005E9630_MU.cpp
 005EA280 67 text  # ??0cOccupantTypesFilter_005EA280@@QAE@K@Z  src/game/cSC4OccupantGroupOccupantFilter/SUB12270351_005EA280_MU.cpp
 005EB970 44 text  # ?CreateOccupantTypesFilterHashed_005EB970@@YAPAVcISC4OccupantFilter_005EB970@@XZ  src/game/_unsorted/SUB12270351_005EB970_MU.cpp

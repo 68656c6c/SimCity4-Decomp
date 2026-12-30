@@ -34,4 +34,4 @@ R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV
 R ??4cRZString@@QAEAAV0@ABV0@@Z
 R ?GetMappedString_00482DC0@cSC4WinLotConfigurationEditor_00482DC0@@QAEXIAAVcRZString@@@Z
 R ??_C@_06BJBFBFHM@0x?$CF08x?$AA@
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F

@@ -1,43 +1,9 @@
 //@@block 004293B0
 #include <string>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 #define V4_004293B0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
-class cIGZString
-{
-public:
-    virtual bool QueryInterface(uint32_t riid, void **object) = 0;
-    virtual uint32_t AddRef() = 0;
-    virtual uint32_t Release() = 0;
-    virtual void FromChar(const char *text) = 0;
-    virtual void FromChar(const char *text, uint32_t length) = 0;
-    virtual const char *ToChar() const = 0;
-    virtual const char *Data() const = 0;
-    virtual uint32_t Strlen() const = 0;
-};
-
-// The bodies of the string members below are visible: the original keeps the string's
-// buffer pointer in a register across the Sprintf calls.
-class cRZString : public cIGZString, public std::string
-{
-public:
-    // codegen-only: __declspec(noinline) on the three inline members (0x00578390, 0x0040AE00, 0x00414250),
-    // plain form tested (cl inlines them here, the original calls them)
-    __declspec(noinline) cRZString() : std::string(std::allocator<char>()), refCount(0) {}
-    __declspec(noinline) cRZString(const cIGZString &src) : std::string(src.Data(), src.Strlen()), refCount(0) {}
-    __declspec(noinline) virtual ~cRZString() {}
-    virtual bool QueryInterface(uint32_t riid, void **object);
-    virtual uint32_t AddRef();
-    virtual uint32_t Release();
-    virtual void FromChar(const char *text);
-    virtual void FromChar(const char *text, uint32_t length);
-    virtual const char *ToChar() const;
-    virtual const char *Data() const;
-    virtual uint32_t Strlen() const;
-    void Sprintf(const char *format, ...);         // 0x0090F574 (__cdecl)
-protected:
-    uint32_t refCount;
-};
 class cSLString_004293B0 : public cRZString
 {
 public:

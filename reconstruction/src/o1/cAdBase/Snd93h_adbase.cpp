@@ -4,6 +4,7 @@
 // +4, a reference count at +0x10, a default value at +0x14, a smart pointer at
 // +0x18 (released by its destructor) and a cRZString at +0x1C. Names inferred.
 #include <string>
+#include "cRZString.h"
 
 typedef unsigned int uint32_t;
 typedef int int32_t;
@@ -15,17 +16,6 @@ struct cIFxAd
 	virtual uint32_t Release() = 0;
 };
 
-class cRZString : public std::string
-{
-public:
-	cRZString();
-	cRZString(const char *src);
-	void Assign(const cRZString &src);
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	virtual ~cRZString() {}
-protected:
-	uint32_t refCount;
-};
 struct cAdIns { void *it; bool inserted; cAdIns(); cAdIns(const cAdIns &o); };
 struct cAdPair { cRZString key; int32_t value; cAdPair(const cRZString &k, int32_t v) : key(k, 0, (uint32_t)-1), value(v) {} };
 struct cAdTree { cAdTree(); void *header; unsigned char rest[8]; ~cAdTree(); void Clear(); void *Find(const cRZString &key); cAdIns Insert(const cAdPair &p); };   // tree at +4 (dtor 0x009345F8)
@@ -122,7 +112,7 @@ int32_t cAdBase::Slot5(const char *key)
 #pragma code_seg(".text$00935717")
 void cAdBase::Slot8(const char *key)
 {
-	name.Assign(cRZString(key));
+	name = cRZString(key);
 }
 
 #pragma code_seg(".text$0093574F")

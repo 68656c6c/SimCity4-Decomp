@@ -9,6 +9,7 @@
 // std::string is the first base: 0x00663AC0 builds the string, then stores the vtables of cIGZUnknown (0x00A80700), cIGZString
 // (0x00A807A0) and cRZString one after the other. cl still puts the base with a vtable at +0. With the bases the other way round
 // the first two stores come before the string and stay.
+// Copies of functions of std::string among the game's: append(const char *) 0x00410F00, erase(position, count) 0x004425C0.
 class cRZString : public std::string, public cIGZString
 {
 public:
@@ -74,7 +75,7 @@ public:
 	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;   // slot 23, 0x0090F16C
 	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;   // slot 26, 0x0090F1FB
 	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;   // slot 25, 0x0090F28C
-	virtual void Sprintf(const char *format, ...);   // slot 27, 0x0090F574; returns cIGZString & in the program, see cIGZString.h
+	virtual cIGZString &Sprintf(const char *format, ...);   // slot 27, 0x0090F574
 
 protected:
 	uint32_t refCount;

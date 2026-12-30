@@ -2,6 +2,7 @@
 #include "cRZAutoRefCount.h"
 #include <string>
 #include "gzcom.h"
+#include "cRZString.h"
 
 // One component of a vector: a float with its own assignment (inferred; the binary keeps the by-value copy of the fill
 // value on the stack, which a plain float never does; same in the matched 007CC290, 005A8ED0 and 005EE360).
@@ -21,28 +22,6 @@ struct cS3DVector3_00517D40
 		for (int i = 0; i < 3; ++i)
 			component[i] = value;
 	}
-};
-
-// codegen-only: novtable, the binary stores only the cRZString vtable where a cRZString is built in line; without the mark cl also stores the interface vtable (172 bytes instead of 165)
-class __declspec(novtable) cIGZString
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-
-// cRZString with its default constructor inline (the binary expands it here).
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	virtual ~cRZString();
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-protected:
-	uint32_t refCount;
 };
 
 // codegen-only: novtable, the constructor stores no vtable pointer of this class; its code is the same without the mark, but cl then also emits an unused vtable

@@ -49,4 +49,4 @@ R ??Y?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD
 R ??4cRZString@@QAEAAV0@ABV0@@Z
 R ??_C@_00CNPNBAHC@?$AA@
 R ??_C@_01KICIPPFI@?2?$AA@
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F

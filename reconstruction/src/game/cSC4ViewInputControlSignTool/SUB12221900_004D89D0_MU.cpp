@@ -1,12 +1,6 @@
+#include "cRZString.h"
 struct MK_004D89D0 { unsigned v; bool Shift() const { return v & 1; } bool Ctrl() const { return (v >> 1) & 1; } bool Alt() const { return (v >> 2) & 1; } };
 struct cIGZString;
-class cRZString {
-public:
-    void* vtbl; char* b; char* e; char* c; unsigned refCount;
-    cRZString();
-    ~cRZString();
-    cRZString* SetP(const cRZString* s);   // 0x424380
-};
 struct cISC4Occupant_004D89D0 {
     virtual void QueryInterface(); virtual void AddRef(); virtual void Release();
 };
@@ -78,7 +72,7 @@ bool cSC4ViewInputControlSignTool_004D89D0::OnKeyDown(unsigned key, MK_004D89D0 
             if (sign)
             {
                 sign->GetText(&editText);
-                text.SetP(&editText);
+                text = *&editText;
             }
             return false;
         }

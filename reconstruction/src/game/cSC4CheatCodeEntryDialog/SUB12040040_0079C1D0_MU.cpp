@@ -1,33 +1,13 @@
 //@@block 0079C1D0
 #include <string>
 #include <vector>
+#include "cRZString.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 typedef unsigned int uint32_t;
-class __declspec(novtable) cIGZUnknown {
-public:
-    virtual bool QueryInterface(uint32_t riid, void** ppvObj) = 0;
-    virtual uint32_t AddRef() = 0;
-    virtual uint32_t Release() = 0;
-};
-class __declspec(novtable) cIGZString : public cIGZUnknown {
-public:
-    V16 V4 V4 V1
-};
-class cRZString : public cIGZString, public std::string {
-public:
-    cRZString() : std::string(std::allocator<char>()), refCount(0) {}
-    cRZString(const char* f, const char* l) : std::string(f, l), refCount(0) {}
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(uint32_t riid, void** ppvObj);
-    virtual uint32_t AddRef();
-    virtual uint32_t Release();
-protected:
-    uint32_t refCount;
-};
 inline void Destroy(cRZString* f, cRZString* l) { for (; f != l; ++f) f->~cRZString(); }
 struct RZStrVec_0079C1D0 {
     cRZString* b; cRZString* e; cRZString* c;
@@ -70,7 +50,7 @@ bool cSC4CheatCodeEntryDialog_0079C1D0::DoPopupStringListMenu()
                 IItem1_0079C1D0* o = arr[i];
                 unsigned len = o->f1c();
                 const char* d = o->f18();
-                v.push_back(cRZString(d, d + len));
+                v.push_back(cRZString(d, len));
             }
             G84L_DelArr_0079C1D0(arr);
             SortRZStrings_0079C1D0(v.b, v.e);

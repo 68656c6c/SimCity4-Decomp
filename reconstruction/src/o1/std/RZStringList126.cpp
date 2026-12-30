@@ -16,93 +16,8 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
-
-
-// cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
-// out each overload group in reverse).
-
-
-class __declspec(novtable) cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-	virtual void Copy(const cIGZString &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Append(const cIGZString &src) = 0;
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual void Sprintf(const char *format, ...) = 0;
-};
-
-
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-
-	void MakeLower();
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
-
+#include "cRZString.h"
+#include "cRZVariant.h"
 
 struct cGZMessage
 {
@@ -123,46 +38,6 @@ struct cRZColor32
 
 class cIGZKeyboard;
 class cIGZWin;
-// (the value slots used here; each type has GetVal(), GetVal(&) and SetVal)
-class cIGZVariant : public cIGZUnknown
-{
-public:
-	virtual void Slot03() = 0; virtual void Slot04() = 0; virtual void Slot05() = 0;
-	virtual void Slot06() = 0; virtual void Slot07() = 0; virtual void Slot08() = 0;
-	virtual void Slot09() = 0; virtual void Slot10() = 0; virtual void Slot11() = 0;
-	virtual void Slot12() = 0; virtual void Slot13() = 0;
-	virtual void SetValUint8(uint8_t value) = 0;     // slot 14
-	virtual void Slot15() = 0; virtual void Slot16() = 0; virtual void Slot17() = 0;
-	virtual void Slot18() = 0; virtual void Slot19() = 0; virtual void Slot20() = 0;
-	virtual void Slot21() = 0; virtual void Slot22() = 0; virtual void Slot23() = 0;
-	virtual void Slot24() = 0; virtual void Slot25() = 0;
-	virtual void SetValUint32(uint32_t value) = 0;   // slot 26
-	virtual void Slot27() = 0; virtual void Slot28() = 0;
-	virtual void SetValSint32(int32_t value) = 0;    // slot 29
-};
-
-class cRZVariant : public cIGZVariant
-{
-public:
-	cRZVariant();   // 0x009166D4
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Slot03(); virtual void Slot04(); virtual void Slot05();
-	virtual void Slot06(); virtual void Slot07(); virtual void Slot08();
-	virtual void Slot09(); virtual void Slot10(); virtual void Slot11();
-	virtual void Slot12(); virtual void Slot13();
-	virtual void SetValUint8(uint8_t value);
-	virtual void Slot15(); virtual void Slot16(); virtual void Slot17();
-	virtual void Slot18(); virtual void Slot19(); virtual void Slot20();
-	virtual void Slot21(); virtual void Slot22(); virtual void Slot23();
-	virtual void Slot24(); virtual void Slot25();
-	virtual void SetValUint32(uint32_t value);
-	virtual void Slot27(); virtual void Slot28();
-	virtual void SetValSint32(int32_t value);
-private:
-	uint8_t data[0x14 - 4];
-};
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -185,7 +60,6 @@ struct cGZWinChildList
 	std::list<cIGZWin *> children;
 	int32_t lockCount;
 };
-
 
 class cIGZWinMessageFilter : public cIGZUnknown
 {
@@ -919,7 +793,6 @@ public:
 
 extern cIGZPoolServiceF *g_poolF;   // 0x00BAC09C
 
-
 cIGZPoolServiceF *GetPoolF();
 
 namespace _STL {
@@ -950,7 +823,6 @@ template <class T, class U> bool operator!=(const cPoolAllocF<T> &, const cPoolA
 }
 
 typedef std::list<int32_t, _STL::cPoolAllocF<int32_t> > ChildIdList;
-
 
 // (the caller-side record SetItemInfo and GetItemInfo exchange)
 struct cItemInfoF2
@@ -1172,7 +1044,6 @@ protected:
 	std::vector<cRecF2> recs;       // +0x1B8
 };
 
-
 // (the service at 0x00913C72 under a name of its own: slot 17 creates a window by class id)
 class cIGZWinFactoryF : public cIGZUnknown
 {
@@ -1185,7 +1056,6 @@ public:
 	virtual cIGZWinScrollbarX *CreateWin(uint32_t clsid, uint32_t flags, uint32_t a, uint32_t b, uint32_t c) = 0;   // slot 17
 };
 cIGZWinFactoryF *RZGetWinFactoryF();   // 0x00913C72
-
 
 template class std::list<cRZString>;
 // @place 009DBC43 ?insert@?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE?AU?$_List_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@2@U32@ABVcRZString@@@Z

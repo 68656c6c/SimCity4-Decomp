@@ -1,4 +1,5 @@
 #include <vector>
+#include "cIGZVariant.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -41,7 +42,6 @@ struct PlaylistInfo_004F2910 {
     uint32_t exemplarInstance;           // 0x14
     char pad_0x18[0x30 - 0x18];
 };
-struct cIGZVariant { V4 virtual uint32_t GetCount(); V64 V16 V16 V1 V1 virtual uint32_t *vfn_0x19c(); };
 struct cISCProperty_004F2910 { V4 V1 virtual cIGZVariant *GetValue(); };
 struct cISCPropertyHolder_004F2910 { V4 V4 V1 virtual cISCProperty_004F2910 *GetProperty(uint32_t id); };
 struct cISCResExemplar_004F2910 { V1 virtual void AddRef(); virtual void Release(); V4 virtual cISCPropertyHolder_004F2910 *AsISCPropertyHolder(); };
@@ -70,7 +70,7 @@ void ReadPlaylistInfoFromExemplar_004F2910(int playlist)
                 if (entry)
                 {
                     cIGZVariant *value = entry->GetValue();
-                    uint32_t *values = value->vfn_0x19c();
+                    uint32_t *values = value->RefUint32();
                     uint32_t count = value->GetCount();
                     if (count >= 2)
                     {

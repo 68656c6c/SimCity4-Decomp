@@ -1,19 +1,10 @@
+#include "cRZVariant.h"
 //@@block 00510690
 #define V4_00510690(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
 struct ResourceKey_00510690 { uint32_t type, group, instance; };
-
-class cRZVariant
-{
-public:
-    cRZVariant();                                      // 0x009166D4
-    ~cRZVariant();                                     // 0x00915EB5
-    void RefUint32(uint32_t *values, uint32_t count);  // 0x00915014
-private:
-    char data[0x14];
-};
 
 class cISCPropertyHolder_00510690
 {

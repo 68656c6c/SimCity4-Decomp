@@ -2,6 +2,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include <string>
+#include "cIGZVariant.h"
 
 #define V4_00564570(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
@@ -10,18 +11,6 @@ struct cGZPersistResourceKey
 {
 	uint32_t type, group, instance;
 	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
-
-class cIGZVariant
-{
-public:
-	V4_00564570(0)
-	virtual uint32_t GetCount();                    // +0x10
-	virtual void vfn_0x14_00564570(); virtual void vfn_0x18_00564570(); virtual void vfn_0x1c_00564570();
-	V4_00564570(2) V4_00564570(3) V4_00564570(4) V4_00564570(5) V4_00564570(6) V4_00564570(7) V4_00564570(8) V4_00564570(9) V4_00564570(a) V4_00564570(b) V4_00564570(c) V4_00564570(d) V4_00564570(e) V4_00564570(f)
-	V4_00564570(10) V4_00564570(11) V4_00564570(12) V4_00564570(13) V4_00564570(14) V4_00564570(15) V4_00564570(16) V4_00564570(17) V4_00564570(18)
-	virtual void vfn_0x190_00564570(); virtual void vfn_0x194_00564570(); virtual void vfn_0x198_00564570();
-	virtual const uint32_t *RefUint32();       // +0x19c
 };
 
 class cISCProperty_00564570

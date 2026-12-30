@@ -4,64 +4,7 @@
 #include <string>
 #include <vector>
 #include "gzcom.h"
-#include "cIGZString.h"
-// codegen-only: a copy of cRZString.h with the constructor from a character range inline as well (its COMDAT
-// copy is at 0x0044ABE0); with it and the two callees below cl sees that the string's address does not
-// escape and drops the destructor's vtable store. Each callee body tested alone: without it the store stays.
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1)
-		: std::string(src, position, count), refCount(0) {}   // inline (ix1, 26 Nov): out-of-line COMDAT copy at 0x408BE0
-	// (inline, with an inline operator=: the original's temporaries built
-	// from const char * drop the destructor's vptr store, which only an
-	// inline body lets cl do; the game-code copies at 0x408480 and
-	// 0x4D7ED0 are out-of-line copies of these)
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);   // 0x00408B90
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	cRZString(const char *src, uint32_t length) : std::string(src, length), refCount(0) {}   // out-of-line COMDAT copy at 0x0044ABE0
-	cRZString(const cIGZString &src);
-	virtual ~cRZString() {}
-
-	void MakeLower();
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
+#include "cRZString.h"
 
 template <int N> struct Idx_009BF5B7 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009BF5B7<N>) = 0; };
@@ -146,7 +89,7 @@ uint16_t __cdecl RZDecodePreviousChar_009BF5B7(const char *p, uint32_t *length, 
 int __cdecl RZThaiBreakType_009BF5B7(uint32_t c1, uint32_t c2, uint32_t c3);                             // 0x00911A40
 
 // codegen-only: the bodies of the two callees that take the string, visible as in the original's source file
-// (see the string class above). This one is integrated at 0x009BF578.
+// (see cRZString.h). This one is integrated at 0x009BF578.
 inline uint32_t cGZWinTextEdit_009BF5B7::RemoveUnsupportedCharacters(cRZString &str)
 {
 	uint32_t length = str.size();

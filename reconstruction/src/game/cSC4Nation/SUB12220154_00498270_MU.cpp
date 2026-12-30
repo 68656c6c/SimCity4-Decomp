@@ -1,25 +1,9 @@
 #include <list>
 #include <string>
+#include "cRZString.h"
 //@@block 00498270
 // The game's STLport copies char* ranges with a __copy byte loop, not memmove.
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
-struct __declspec(novtable) cIGZString {
-    virtual void vfn_0x0_00498270(); virtual void vfn_0x4_00498270(); virtual void vfn_0x8_00498270(); virtual void vfn_0xc_00498270();
-    virtual void vfn_0x10_00498270(); virtual void vfn_0x14_00498270(); virtual void vfn_0x18_00498270(); virtual void vfn_0x1c_00498270();
-    virtual void vfn_0x20_00498270(); virtual void vfn_0x24_00498270(); virtual void vfn_0x28_00498270(); virtual void vfn_0x2c_00498270();
-    virtual void vfn_0x30_00498270(); virtual void vfn_0x34_00498270(); virtual void vfn_0x38_00498270(); virtual void vfn_0x3c_00498270();
-    virtual void vfn_0x40_00498270(); virtual void vfn_0x44_00498270(); virtual void vfn_0x48_00498270(); virtual void vfn_0x4c_00498270();
-    virtual void vfn_0x50_00498270(); virtual void vfn_0x54_00498270(); virtual void vfn_0x58_00498270(); virtual void vfn_0x5c_00498270();
-    virtual void vfn_0x60_00498270(); virtual void vfn_0x64_00498270(); virtual void vfn_0x68_00498270(); virtual void vfn_0x6c_00498270();
-};
-class cRZString : public cIGZString, public std::string {
-public:
-    cRZString() : refCount(0) {}
-    cRZString(const std::string& s) : std::string(s), refCount(0) {}
-    cRZString& operator=(const cRZString& s) { std::string::operator=(s); return *this; }
-    virtual ~cRZString() {}
-    unsigned refCount;
-};
 
 class cRZDirectory_00498270 {
 public:

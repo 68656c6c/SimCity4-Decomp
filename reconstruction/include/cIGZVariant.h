@@ -5,6 +5,7 @@
 // Names and order follow the public headers of gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll) and the Mac build. Slots
 // and bytes of arguments are checked against the vtable 0x00ACECD0 of cRZVariant. Where a name has more than one signature,
 // the last one declared has the lowest slot.
+#include <stddef.h>
 #include "gzcom.h"
 
 class cIGZString;
