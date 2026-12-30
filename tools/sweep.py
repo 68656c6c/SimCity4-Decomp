@@ -48,6 +48,8 @@ mathclass  cS3DVector3, cS3DMatrix3 and cS3DTransform have no shared header; the
 Verdicts: MATCH, BETTER, SAME, WORSE (against `base`), ERROR (does not compile or binds nothing; detail has the first
 line), BODY-DIFF, UNBOUND. BETTER means a lower rel in one compile, nothing more: the variant may still be wrong code.
 A mathclass BETTER that changes what is inline is shown with that note, never as a plain BETTER.
+A MATCH or BETTER whose variant makes another function of the same file worse says so, with that function and its figures:
+the variant may have reached its function through a callee that is now wrong.
 """
 import argparse
 import collections
@@ -871,6 +873,25 @@ def judge(va, res, errors, base, bodies=()):
     return ('BETTER' if rel < base else 'WORSE' if rel > base else 'SAME'), rel, me['verdict']
 
 
+WORSE_NOTE = 'makes another function of the file worse'
+
+
+def side_effects(va, before, after):
+    """What a variant does to the other functions of its file, against the draft graded the same way: the ones that
+    matched and no longer do, or whose rel rose. A variant can reach its own function by changing a callee that stands in
+    the same file into wrong code; the verdict of its own function does not show that."""
+    was, out = {d['va']: d for d in before or ()}, []
+    for d in after:
+        o = was.get(d['va'])
+        if d['va'] == va or o is None:
+            continue
+        a = 0.0 if o.get('verdict') == 'MATCH' else o.get('rel')
+        b = 0.0 if d.get('verdict') == 'MATCH' else d.get('rel')
+        if a is not None and b is not None and b > a:
+            out.append('%s %.3f to %.3f' % (d['va'], a, b))
+    return '%s: %s' % (WORSE_NOTE, ', '.join(out)) if out else ''
+
+
 def variants_of(kind, row, draft, ctx, opt):
     va = row['va'].upper().zfill(8)
     if kind == 'bodies':
@@ -913,11 +934,12 @@ def run(kind, rows, ctx, opt, grade=None, root=None, retry=False, say=lambda s: 
             continue
         folder = os.path.join(STORE, kind, va)
         os.makedirs(os.path.join(root or ROOT, folder), exist_ok=True)
-        base = None
+        base, before = None, None
         if any(v[2].get('graded', True) for v in todo):
             res, errors = grade(put(folder, '%s_%s_base.cpp' % (va, kind), draft, root))
             verdict, base, detail = judge(va, res, errors, None)
             base = base if verdict in ('MATCH', 'SAME') else None
+            before = res
         for name, text, info in todo:
             path = put(folder, '%s_%s.cpp' % (va, name), text, root)
             if not info.get('graded', True):
@@ -925,7 +947,7 @@ def run(kind, rows, ctx, opt, grade=None, root=None, retry=False, say=lambda s: 
             else:
                 res, errors = grade(path)
                 verdict, rel, detail = judge(va, res, errors, base, info.get('bodies', ()))
-                detail = '; '.join(x for x in (info.get('note'), detail, ' '.join('%s=%s' % (k, v) for k, v in sorted(info.items()) if k not in ('graded', 'note'))) if x)
+                detail = '; '.join(x for x in (info.get('note'), side_effects(va, before, res), detail, ' '.join('%s=%s' % (k, v) for k, v in sorted(info.items()) if k not in ('graded', 'note'))) if x)
             append(os.path.join(STORE, kind + '.tsv'), [(time.strftime('%Y-%m-%d %H:%M'), va, name, verdict,
                                                          '' if base is None else base, rel, key_of(text), detail)], root)
             count[verdict] += 1
@@ -959,6 +981,8 @@ def show(kind, root=None):
             best[va] = r
     for va, r in sorted(best.items()):
         verdict = '%s (%s)' % (r[3], INLINE_NOTE) if r[3] == 'BETTER' and INLINE_NOTE in r[7] else r[3]
+        if r[3] in ('MATCH', 'BETTER') and WORSE_NOTE in r[7]:
+            verdict += ' (%s)' % r[7][r[7].index(WORSE_NOTE):].split(';')[0]
         out.append('  %s %-6s rel %s -> %s  %s/%s/%s/%s_%s.cpp' % (va, verdict, r[4], r[5], STORE.replace(os.sep, '/'), kind, va, va, r[2]))
     if best:
         out.append('each line is one compile of a generated file: read it, `./sc4 check` it, and file it with `./sc4 submit` if it holds')

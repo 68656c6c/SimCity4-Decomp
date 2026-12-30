@@ -478,5 +478,17 @@ class MathHeader(unittest.TestCase):
         self.assertFalse(S.MATH_CALL.search('float sqrtOf = Sqrt(x); int fabsolute;'))
 
 
+class SideEffects(unittest.TestCase):
+    def test_another_function_of_the_file_gets_worse(self):
+        before = [{'va': '005EBA70', 'verdict': 'DIFF', 'rel': 0.01}, {'va': '005EA610', 'verdict': 'DIFF', 'rel': 0.004},
+                  {'va': '005EA700', 'verdict': 'MATCH'}, {'va': '005EA800', 'verdict': 'TAKEN'}]
+        after = [{'va': '005EBA70', 'verdict': 'MATCH'}, {'va': '005EA610', 'verdict': 'DIFF', 'rel': 0.028},
+                 {'va': '005EA700', 'verdict': 'DIFF', 'rel': 0.1}, {'va': '005EA800', 'verdict': 'TAKEN'}]
+        self.assertEqual(S.side_effects('005EBA70', before, after),
+                         S.WORSE_NOTE + ': 005EA610 0.004 to 0.028, 005EA700 0.000 to 0.100')
+        self.assertEqual(S.side_effects('005EBA70', before, before), '')
+        self.assertEqual(S.side_effects('005EBA70', None, after), '')
+
+
 if __name__ == '__main__':
     unittest.main()
