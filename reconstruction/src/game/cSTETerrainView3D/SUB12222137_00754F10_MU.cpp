@@ -1,4 +1,5 @@
 #include <algorithm>
+#include "SC4DrawContext.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
@@ -42,14 +43,6 @@ public:
 	virtual bool vfn_0x118(int cellX, int cellZ);   // +0x118
 };
 
-class SC4DrawContext_00754F10
-{
-public:
-	void SetVertexBuffer(int format, uint32_t count, const void *vertices);
-	void SetIndexBuffer(int count, const void *indices);
-	void DrawPrimsIndexed(int primType, int first, int count);
-};
-
 extern int DAT_00b4c74c_00754F10;                // vertices per row
 extern int DAT_00b4c750_00754F10;                // number of rows
 extern cTerrainVertex_00754F10 *DAT_00b4c758_00754F10;    // terrain vertices
@@ -58,8 +51,8 @@ extern bool *DAT_00b4c6c0_00754F10;              // per-row flags, meaning unkno
 extern bool *DAT_00b4c6bc_00754F10;              // per-row flags, meaning unknown
 extern int *DAT_00b4c6d8_00754F10;               // first column of each row
 extern int *DAT_00b4c6d4_00754F10;               // end column of each row
-extern uint8_t DAT_00b4c6dc_00754F10[];          // quad indices, one diagonal
-extern uint8_t DAT_00b4c6e8_00754F10[];          // quad indices, the other diagonal
+extern unsigned short DAT_00b4c6dc_00754F10[];          // quad indices, one diagonal
+extern unsigned short DAT_00b4c6e8_00754F10[];          // quad indices, the other diagonal
 
 // (not std::min: the original tests a < b)
 template <class T> inline const T &Min_00754F10(const T &a, const T &b) { return a < b ? a : b; }
@@ -77,7 +70,7 @@ inline void GetClampedVertex_00754F10(cTerrainVertex_00754F10 &vertex, const cTe
 class cSTETerrainView3D_00754F10
 {
 public:
-	void DrawCells(const cCellRect_00754F10 &cells, SC4DrawContext_00754F10 *drawContext);
+	void DrawCells(const cCellRect_00754F10 &cells, SC4DrawContext *drawContext);
 
 	uint8_t pad_0x00[0x20];
 	cISTETerrain_00754F10 *mTerrain;   // +0x20
@@ -87,7 +80,7 @@ public:
 };
 
 #pragma code_seg(".text$00754F10")
-void cSTETerrainView3D_00754F10::DrawCells(const cCellRect_00754F10 &cells, SC4DrawContext_00754F10 *drawContext)
+void cSTETerrainView3D_00754F10::DrawCells(const cCellRect_00754F10 &cells, SC4DrawContext *drawContext)
 {
 	int cornerOffsets[4] = { 0, 1, DAT_00b4c74c_00754F10, DAT_00b4c74c_00754F10 + 1 };
 	cTerrainVertex_00754F10 corners[4];

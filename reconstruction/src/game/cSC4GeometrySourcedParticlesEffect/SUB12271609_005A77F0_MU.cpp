@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <math.h>
 #include "cRZAutoRefCount.h"
+#include "SC4DrawContext.h"
 #pragma intrinsic(sin, cos)
 
 typedef unsigned char uint8_t;
@@ -184,7 +185,6 @@ public:
 	float twist;                                                // +0x104, angle around the emitter for each unit of height
 };
 
-class SC4DrawContext_005A77F0;
 class cSC4PrimitivePool_005A77F0                                         // 0x40 bytes
 {
 public:
@@ -231,7 +231,7 @@ public:
 class cSC4GeometrySourcedParticlesEffect_005A77F0 : public cISC4VisualEffect_005A77F0, public cIParticleHandler_005A77F0
 {
 public:
-	void RenderActiveParticlesVB(SC4DrawContext_005A77F0 *context);
+	void RenderActiveParticlesVB(SC4DrawContext *context);
 
 private:
 	uint8_t pad_0x008[0x14 - 8];
@@ -254,7 +254,7 @@ private:
 };
 
 #pragma code_seg(".text$005A77F0")
-void cSC4GeometrySourcedParticlesEffect_005A77F0::RenderActiveParticlesVB(SC4DrawContext_005A77F0 *context)
+void cSC4GeometrySourcedParticlesEffect_005A77F0::RenderActiveParticlesVB(SC4DrawContext *context)
 {
 	uint32_t remaining = mActiveCount;
 	uint32_t capacity = mVertexBuffer->GetVertexCapacity(0) / 4;

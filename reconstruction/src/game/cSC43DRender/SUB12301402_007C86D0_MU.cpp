@@ -2,6 +2,7 @@
 #include <list>
 #include <algorithm>
 #include <math.h>
+#include "SC4DrawContext.h"
 // One component of a vector: a float with its own assignment (inferred; the binary keeps the by-value copy of the fill
 // value on the stack, which a plain float never does; same in 007CC290, 005A8ED0, 005EE360).
 struct cVectorComponent_007C86D0
@@ -147,8 +148,6 @@ struct cScreenShake_007C86D0
 };
 
 struct cSpinTimer { void GetElapsedTime(float *seconds); char pad_0x0[0x18]; }; // 0x00890377
-struct SC4DrawContext_007C86D0 { char pad_0x0[0x14]; int mZoom; };
-
 struct cSC4CameraControl_007C86D0 { char pad_0x0[0x134]; float unitsPerPixel; };
 
 struct cS3DVector3_007C86D0 { float x, y, z; };
@@ -162,7 +161,7 @@ public:
 	char pad_0x90[0x84];
 	SC4ViewUtilities_007C86D0 *viewUtilities; // +0x114
 	char pad_0x118[4];
-	SC4DrawContext_007C86D0 *drawContext; // +0x11c
+	SC4DrawContext *drawContext; // +0x11c
 	char pad_0x120[0x114];
 	std::list<cScreenShake_007C86D0> shakes; // +0x234
 	int shakeCount; // +0x238
@@ -200,7 +199,7 @@ void cSC43DRender::UpdateShake()
 	shakeY = 0;
 	if (shakes.empty())
 		return;
-	int zoomSteps = 4 - drawContext->mZoom;
+	int zoomSteps = 4 - drawContext->zoom;
 	struct { float x, z; } center; // codegen-only: a struct, not two floats
 	center.x = viewUtilities->terrainCentre.x;
 	center.z = viewUtilities->terrainCentre.z;
