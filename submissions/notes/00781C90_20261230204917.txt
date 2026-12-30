@@ -1,0 +1,1 @@
+00781C90	alfrothull	Left: 2 rows, the reload pair at 0x782993 and 0x782997 is in the other order. The same kind of residue as in 007551C0, 0065C6B0, 00726BF0 and 00468410 (in 007551C0 it depends on the number of basic blocks alive at register allocation). About 5,200 random changes of statements, conditions and branches: nothing.
