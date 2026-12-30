@@ -22,7 +22,7 @@ An issue is a place that breaks one of our [structural rules](docs/structural-ru
 
 ![Function names by strength of the evidence](docs/img/overview_names.svg)
 
-How sure we are that a function has its original name, judged by evidence such as the Mac versions of the game. Weighted by how often each kind of evidence is right, about 20% of the function names are backed so far. For types, members and variables there is no such evidence yet.
+How sure we are that a function has its original name, judged by evidence such as the Mac versions of the game. Weighted by how often each kind of evidence is right, about 23% of the function names are backed so far. For types, members and variables there is no such evidence yet.
 
 ## More details
 
@@ -57,11 +57,11 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
-| Original, 90%+ sure | the original name, at least 90% likely | 6,299 | 21.44% |
-| Probably original | some evidence for it, but weaker or not measured | 1,965 | 6.69% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 11,071 | 37.69% |
-| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 1,767 | 6.01% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 8,275 | 28.17% |
+| Original, 90%+ sure | the original name, at least 90% likely | 7,407 | 25.21% |
+| Probably original | some evidence for it, but weaker or not measured | 1,439 | 4.90% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,873 | 33.61% |
+| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,568 | 8.74% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 8,090 | 27.54% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -81,18 +81,20 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
-**Original names.** For 11,250 of the 34,337 functions in the executable (32.76%) a name the developers used is available: at least 90% likely by measured evidence such as the Mac versions of the game, library code, or a few kinds of case judged by hand. That is not certainty.
+**Original names.** For 14,059 of the 34,337 functions in the executable (40.94%) a name the developers used is available: at least 90% likely by measured evidence such as the Mac versions of the game, library code, or a few kinds of case judged by hand. That is not certainty.
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 6,299 | 55.99% |
-| Our source has another name | 1,530 | 13.60% |
-| Our source has a generated name | 548 | 4.87% |
-| Our source has a weak name | 120 | 1.07% |
-| Only passes a call on, made by a tool, gets no name | 1,079 | 9.59% |
-| Not integrated yet | 1,674 | 14.88% |
+| Our source uses it | 7,407 | 52.69% |
+| Our source has another name | 2,428 | 17.27% |
+| Our source has a generated name | 959 | 6.82% |
+| Our source has a weak name | 457 | 3.25% |
+| Only passes a call on, made by a tool, gets no name | 1,079 | 7.67% |
+| Not integrated yet | 1,729 | 12.30% |
 
-For another 2,189 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
+For another 1,722 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
+
+14 names chosen or confirmed earlier should be looked at again: the evidence or the source has changed since.
 
 ### Matching
 
