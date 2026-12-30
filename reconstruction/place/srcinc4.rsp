@@ -1,3 +1,6 @@
+/INCLUDE:??_C@_0CC@OGFEOIAI@g_num_cities_connected_indirectl@
+/INCLUDE:??_C@_0CC@OHFPMLAC@l_monorail_station_utilization_p@
+/INCLUDE:??_C@_0CC@OIAHOKBG@not?5enough?5construction?5resource@
 /INCLUDE:??_C@_0CC@PAHAAIKJ@TRACK?5ERROR?3?5kTrackCmdMul?5lSrcRe@
 /INCLUDE:??_C@_0CC@PCNAPHEN@TRACK?5ERROR?3?5kTrackCmdNor?5lSrcRe@
 /INCLUDE:??_C@_0CC@PJLJHFBF@TRACK?5ERROR?3?5kTrackCmdDiv?5lSrcRe@
@@ -1953,6 +1956,3 @@
 /INCLUDE:?GetMinUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
 /INCLUDE:?GetPath@cDirFiles@@W3BEXAAVcIGZString@@@Z
 /INCLUDE:?GetPath@cGZDBSegmentPackedFile@@W3BEXAAVcIGZString@@@Z
-/INCLUDE:?GetPosition@cGZDBReadRecordRAM@@W3AEIXZ
-/INCLUDE:?GetPosition@cGZDBWriteRecordPackedFile@@W3AEIXZ
-/INCLUDE:?GetPosition@cGZMemRecord79@@W3AEIXZ

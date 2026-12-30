@@ -1,5 +1,12 @@
 # COMDATs of src/game/cSTETerrain/SUB12270351_00744760_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3c23d70a .rdata$00AB3CC0
+L __real@3c23d70a
+S __real@43af0000 .rdata$00AB3CC4
 S ?diagonal@?1??GetNeighborWithLowestWaterLevel@cSTETerrain_00744760@@QAEHI@Z@4MA .bss$00B4BD74
 S ?$S1@?1??GetNeighborWithLowestWaterLevel@cSTETerrain_00744760@@QAEHI@Z@4IA .bss$00B4BD78
+S ?dryStartIteration@?1??DoFloodFlowStep@cSTETerrain_00744760@@QAEXXZ@4HA .bss$00B4BD7C
+S ?$S2@?1??DoFloodFlowStep@cSTETerrain_00744760@@QAEXXZ@4IA .bss$00B4BD80
+R __real@4b400000
+R __real@3f000000
 R __real@4000000000000000
 R __real@00000000

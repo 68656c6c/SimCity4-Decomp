@@ -1117,6 +1117,7 @@
 /INCLUDE:??_C@_0BF@BPHKDFNL@cSC4WeatherSimulator?$AA@
 /INCLUDE:??_C@_0BF@BPKCNHJA@glMultiTexCoord2dARB?$AA@
 /INCLUDE:??_C@_0BF@CIKLPNBK@ga_bridge_congestion?$AA@
+/INCLUDE:??_C@_0BF@CJADIFLI@PropertyUint32Uint32?$AA@
 /INCLUDE:??_C@_0BF@CMGOMAIE@glMultiTexCoord3iARB?$AA@
 /INCLUDE:??_C@_0BF@CNNNAJCH@g_city_r1_population?$AA@
 /INCLUDE:??_C@_0BF@CPMGDENM@reward_progress_text?$AA@
@@ -1141,6 +1142,7 @@
 /INCLUDE:??_C@_0BF@ENIBLMGM@g_city_r3_population?$AA@
 /INCLUDE:??_C@_0BF@FAHCNNOH@coverage_success_pct?$AA@
 /INCLUDE:??_C@_0BF@FAIGNNIN@reward_unlocked_text?$AA@
+/INCLUDE:??_C@_0BF@FBFAEAPE@PropertyUint32String?$AA@
 /INCLUDE:??_C@_0BF@FBOHBGKG@add_transient_effect?$AA@
 /INCLUDE:??_C@_0BF@FGAOBBMG@Set?5Network?5Piece?5Id?$AA@
 /INCLUDE:??_C@_0BF@FLJALJNL@g_num_czone_hd_tiles?$AA@
@@ -1160,6 +1162,7 @@
 /INCLUDE:??_C@_0BF@HJIGKCOC@fx_00_planepropstill?$AA@
 /INCLUDE:??_C@_0BF@HLJDBPDO@kDisplayAlertBorders?$AA@
 /INCLUDE:??_C@_0BF@HPBJCEJC@defaultselectiontype?$AA@
+/INCLUDE:??_C@_0BF@ILGFHEOM@PropertyStringString?$AA@
 /INCLUDE:??_C@_0BF@INBJBCCI@ga_garbage_pollution?$AA@
 /INCLUDE:??_C@_0BF@JABHGFOJ@g_city_r2_population?$AA@
 /INCLUDE:??_C@_0BF@JBALNIKO@PlopMode_Police_Plop?$AA@
@@ -1344,6 +1347,7 @@
 /INCLUDE:??_C@_0BG@OJNBMEAB@fegEGcCdiouxXnpsSlLIh?$AA@
 /INCLUDE:??_C@_0BG@OKPHJJOD@Sample?5file?5not?5found?$AA@
 /INCLUDE:??_C@_0BG@OMFFLHFH@building_initial_cost?$AA@
+/INCLUDE:??_C@_0BG@OMLCLEMB@PropertyUint32Float32?$AA@
 /INCLUDE:??_C@_0BG@PCKCCKMA@glMultiTexCoord1ivARB?$AA@
 /INCLUDE:??_C@_0BG@PFOFJMPJ@g_uncollected_garbage?$AA@
 /INCLUDE:??_C@_0BG@PHKNBJKA@?$DMFONT?5COLOR?$DN?$CC?$CDb00000?$CC?$AA@
@@ -1822,6 +1826,3 @@
 /INCLUDE:??_C@_0CC@MJKIAJOF@0x?$CF08x?5?50x?$CF08x?5?50x?$CF04x?30x?$CF08x?5?$CFs@
 /INCLUDE:??_C@_0CC@MOGJNKBK@?$HM?5?5?5?$CL?5hospital?5effect?5?$CIdisabled?$CJ@
 /INCLUDE:??_C@_0CC@NFDNJHNN@TRACK?5ERROR?3?5kTrackCmdWaitLe?5Des@
-/INCLUDE:??_C@_0CC@OGFEOIAI@g_num_cities_connected_indirectl@
-/INCLUDE:??_C@_0CC@OHFPMLAC@l_monorail_station_utilization_p@
-/INCLUDE:??_C@_0CC@OIAHOKBG@not?5enough?5construction?5resource@

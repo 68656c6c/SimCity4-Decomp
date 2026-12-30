@@ -1,3 +1,5 @@
+"/alternatename:??$__copy_backward@PAUVectorPair_00728000@@PAU1@H@_STL@@YAPAUVectorPair_00728000@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?Copy_00725860_00725860@@YAPAUE@@PAU1@00@Z"
+"/alternatename:??$__copy_backward@PAUW1316E_0058A170@@PAU1@H@_STL@@YAPAUW1316E_0058A170@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?F00588700@@YAPAUE00588700_00588700@@PAU1@00@Z"
 "/alternatename:??$__copy_backward@PAUW1336E_007DEC40@@PAU1@H@_STL@@YAPAUW1336E_007DEC40@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy_backward@PAUS1325_007DE5C0@@PAU1@H@_STL@@YAPAUS1325_007DE5C0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z"
 "/alternatename:??$__copy_backward@PAUW376j_006A02E0@@PAU1@H@_STL@@YAPAUW376j_006A02E0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?Fn1346_0069F550_0069F550@@YAPAUE1346_0069F550_0069F550@@PAU1@00@Z"
 "/alternatename:??$__copy_backward@PAUW376k_005B05A0@@PAU1@H@_STL@@YAPAUW376k_005B05A0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?CopyBack_5AF950_005AF950@@YAPAUE_5AF950_005AF950@@PAU1@00@Z"
@@ -434,6 +436,7 @@
 "/alternatename:??$__uninitialized_copy@PBUcRZString_0051FE90@@PAU1@@_STL@@YAPAUcRZString_0051FE90@@PBU1@0PAU1@ABU__false_type@0@@Z=??$__uninitialized_copy@PAUcRZString_gm1333a@@PAU1@@_STL@@YAPAUcRZString_gm1333a@@PAU1@00ABU__false_type@0@@Z"
 "/alternatename:??$__uninitialized_copy@PBUcRZString_0063C150@@PAU1@@_STL@@YAPAUcRZString_0063C150@@PBU1@0PAU1@ABU__false_type@0@@Z=?F@@YAPAUS_005F51B0@@PAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PBUcRZString_00A6CB50@@PAU1@@_STL@@YAPAUcRZString_00A6CB50@@PBU1@0PAU1@ABU__false_type@0@@Z=?F@@YAPAUS_0082C140@@PAU1@00@Z"
+"/alternatename:??$__uninitialized_copy@PBUcTilePiece_00A6CF00@@PAU1@@_STL@@YAPAUcTilePiece_00A6CF00@@PBU1@0PAU1@ABU__false_type@0@@Z=?F@@YAPAUS_0082C140@@PAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PBUf151CB44_0@@PAU1@@_STL@@YAPAUf151CB44_0@@PBU1@0PAU1@ABU__false_type@0@@Z=??$__uninitialized_copy@PAVcGZPlayListEntry@@PAV1@@_STL@@YAPAVcGZPlayListEntry@@PAV1@00ABU__false_type@0@@Z"
 "/alternatename:??$__uninitialized_copy@PBUf151W4_1@@PAU1@@_STL@@YAPAUf151W4_1@@PBU1@0PAU1@ABU__false_type@0@@Z=??$__uninitialized_copy@PAVcGZPlayListEntry@@PAV1@@_STL@@YAPAVcGZPlayListEntry@@PAV1@00ABU__false_type@0@@Z"
 "/alternatename:??$__uninitialized_copy@PBUf151W4_2@@PAU1@@_STL@@YAPAUf151W4_2@@PBU1@0PAU1@ABU__false_type@0@@Z=??$__copy_aux@PBUSX006D6880_006D6880@@PAU1@@_STL@@YAPAUSX006D6880_006D6880@@PBU1@0PAU1@ABU__true_type@0@@Z"

@@ -4111,3 +4111,6 @@ date	function	new	original	grade
 2026-12-30	004AF260	cSC4TrafficNetworkMap_004AF260::ConstrainVectorToNetworkTile	cSC4TrafficNetworkMap::ConstrainVectorToNetworkTile	likely
 2026-12-30	005B9BA0	cSC4ParticlesEffect_005B9BA0::UpdateParticlePhysics	cSC4ParticlesEffect::UpdateParticlePhysics	certain
 2026-12-30	00798710	cSC4WinCalloutBox_00798710::GZPaint	cSC4WinCalloutBox::GZPaint	likely
+2026-12-30	006D4860	cSC4NeighborsSimulator_006D4860::CreateConnection	cSC4NeighborsSimulator::CreateConnection	certain
+2026-12-30	007467F0	cSTETerrain_00744760::DoFloodFlowStep	cSTETerrain::DoFloodFlowStep	likely
+2026-12-30	009425A2	cPropertySetUint32XmlReader_009425A2::HandleEndElement	cPropertySetUint32XmlReader::HandleEndElement	certain

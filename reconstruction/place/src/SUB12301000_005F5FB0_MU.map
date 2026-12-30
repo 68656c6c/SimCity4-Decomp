@@ -1,0 +1,13 @@
+# COMDATs of src/game/cSC4SignpostOccupant/SUB12301000_005F5FB0_MU.cpp placed at their original addresses (tools/check.py)
+S _kCaretColor .rdata$00AA5204
+L _kCaretColor
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R _atan2f
+R ?atan2@@YAMMM@Z
+R ??$__copy@PAUcTextVertex_005F5FB0@@PAU1@H@_STL@@YAPAUcTextVertex_005F5FB0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?_M_fill_insert@?$vector@UcTextVertex_005F5FB0@@V?$allocator@UcTextVertex_005F5FB0@@@_STL@@@_STL@@QAEXPAUcTextVertex_005F5FB0@@IABU3@@Z
+R __real@00000000
+R __real@4f800000
+R __real@3fe0000000000000
+R __real@3f000000
