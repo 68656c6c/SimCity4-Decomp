@@ -25,6 +25,8 @@ machine, copy them over as-is.
 Community RE data extracted for the tools: `mac/` (the Mac build's symbolised
 analysis) and `win/` (Windows-side listings). The Win->Mac map
 (`work/gx/winmac.py`) and the assembly retrieval tools read it.
+`mac/artifacts/symbols/mac/x86/symbols.tsv` holds the debug map of the Mac x86 build (source file and header of every
+function, mangled names with parameter types); `tools/origfiles.py` joins it with the map ([original-files.md](original-files.md)).
 
 ## `dl/` (about 30 MB)
 

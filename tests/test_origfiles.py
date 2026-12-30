@@ -1,0 +1,72 @@
+"""Tests of tools/origfiles.py. `python tests/test_origfiles.py`"""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools'))
+import origfiles as O  # noqa: E402
+
+D = '/AspyrBuild/depot/SC4RH/'
+
+
+def row(t, addr='00000000', name='', dem=None):
+    return ['0', t, '1', '0', addr, name, name if dem is None else dem, '']
+
+
+class Map(unittest.TestCase):
+    def test_units_headers_and_names(self):
+        rows = [row('64', name=D), row('64', name=D + 'Libraries/../RH_Merge/A/source/A.cpp'), row('66', name='A.o'),
+                row('2e', '00001000'), row('24', '00001000', '__ZN1A3GetEv', 'A::Get()'), row('84', name=D + 'RH_Merge/A/source/A.cpp'),
+                row('24', '00000010'), row('4e', '00001000'),
+                row('2e', '00001010'), row('24', '00001010', '__ZNK1B3LenEm', 'B::Len(unsigned long) const'),
+                row('84', name='RH_Merge/B/h/B.h'), row('84', name=D + 'RH_Merge/A/source/A.cpp'), row('24', '00000004'), row('4e', '00001010'),
+                row('84', name='stray.h'),
+                row('64', name=''), row('64', name=D + 'Mac/Main/M.cp'), row('24', '00002000', '_main'), row('4e', '00002000')]
+        m = O.debug_map(rows)
+        self.assertEqual(m['00001000'], ('__ZN1A3GetEv', 'A::Get()', 'RH_Merge/A/source/A.cpp', ''))
+        self.assertEqual(m['00001010'][2:], ('RH_Merge/A/source/A.cpp', 'RH_Merge/B/h/B.h'))
+        self.assertEqual(m['00002000'], ('_main', '_main', 'Mac/Main/M.cp', ''))
+        self.assertEqual(len(m), 3)
+
+    def test_tidy(self):
+        self.assertEqual(O.tidy('/Developer/SDKs/x/stl_vector.h'), '/Developer/SDKs/x/stl_vector.h')
+        self.assertEqual(O.tidy(D + 'Libraries/../RH_Merge/x.c'), 'RH_Merge/x.c')
+
+
+class Params(unittest.TestCase):
+    def test_split(self):
+        self.assertEqual(O.split_params('A::F(std::map<int, long> const&, float) const'), ['std::map<int, long> const&', 'float'])
+        self.assertEqual(O.split_params('A::F()'), [])
+        self.assertEqual(O.split_params('void A::F(void)'), [])
+        self.assertEqual(O.split_params('A::operator()(int)'), ['int'])
+        self.assertEqual(O.split_params('bool (*cb)(int, int), void *ctx)'.join(['void F(', ''])), ['bool (*cb)(int, int)', 'void *ctx'])
+        self.assertIsNone(O.split_params('_main'))
+
+    def verdict(self, orig, ours):
+        return O.compare_params(orig, ours)[0]
+
+    def test_same(self):
+        for orig, ours in (('A::Set(unsigned long, float)', 'void A::Set(uint32_t id, float value)'),
+                           ('A::Read(cIGZIStream&)', 'bool A_00401000::Read(cIGZIStream &stream)'),
+                           ('A::Put(cRZRect const&, char const*)', 'void A::Put(const cRZRect &area, const char *text)'),
+                           ('A::Go(long, bool)', 'int A::Go(int32_t, bool)'),
+                           ('A::Name(cRZString_0040AAAA*)', 'void A::Name(cRZString *s)'),
+                           ('A::Get() const', 'int A::Get() const')):
+            self.assertEqual(self.verdict(orig, ours), 'same', (orig, ours))
+
+    def test_differences(self):
+        self.assertEqual(self.verdict('A::Set(unsigned long, float)', 'void A::Set(uint32_t id)'), 'count')
+        self.assertEqual(self.verdict('A::Set(float)', 'void A::Set(int b)'), 'kind')
+        self.assertEqual(self.verdict('A::Set(cIGZBuffer*)', 'void A::Set(int x)'), 'kind')
+        self.assertEqual(self.verdict('A::Set(cISC4Occupant*)', 'void A::Set(G67O_004965B0 *o)'), 'type')
+        self.assertEqual(self.verdict('A::Set(bool)', 'void A::Set(uint32_t b)'), 'type')
+        self.assertEqual(self.verdict('A::Get(float&) const', 'void A::Get(float *out) const'), 'type')
+
+    def test_not_judged(self):
+        self.assertEqual(self.verdict('std::vector<int, std::allocator<int> >::resize(unsigned long, int)', 'void f(int n)'), 'unknown')
+        self.assertEqual(self.verdict('A::~A()', 'void *A::Delete(uint32_t flags)'), 'unknown')
+        self.assertEqual(self.verdict('A::Sprintf(char const*, ...)', 'void A::Sprintf(const char *f, ...)'), 'unknown')
+
+
+if __name__ == '__main__':
+    unittest.main()

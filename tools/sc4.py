@@ -22,6 +22,8 @@
     ./sc4 names <command>               generated, weak and chosen names: status, show, list, worst, check, history (docs/semantic-names.md)
     ./sc4 names evidence <command>      evidence for original names: show, worst, recheck, choose, stats, propose, dispute, record (docs/name-evidence.md)
     ./sc4 struct <command>              structural work on many files: check, ratchet, gate, verify, ledger, register, deal (docs/structural-review.md)
+    ./sc4 struct adopt <command>        a shared header in place of private copies, kept where the objects stay equal: plan, run, show
+    ./sc4 origfiles <command>           original source file, header and signature of functions (Mac debug map): build, show, units, headers, params (docs/original-files.md)
     ./sc4 review <command>              structural review: next, record, status, list, progress, history (docs/structural-review.md)
     ./sc4 status                        headline progress numbers
     ./sc4 readme                        regenerate README.md and its charts
@@ -416,13 +418,24 @@ def cmd_review(a):
 
 
 def cmd_struct(a):
-    """Structural work on many files at once (tools/struct_work.py): check | ratchet | gate | verify | ledger | register | deal"""
+    """Structural work on many files at once (tools/struct_work.py): check | ratchet | gate | verify | ledger | register | deal
+    A shared header in place of private copies, kept where the objects stay equal (tools/struct_adopt.py): adopt plan | run | show"""
+    if a and a[0] == 'adopt':
+        import struct_adopt
+        return struct_adopt.main(list(a[1:]))
     import struct_work
     try:
         return struct_work.main(list(a))
     except struct_work.trees.Fail as e:
         print('error: %s' % e)
         return 1
+
+
+def cmd_origfiles(a):
+    """Original source file, header and signature of functions, from the Mac build's debug map (tools/origfiles.py):
+    build | show <VA> | units | headers | params"""
+    import origfiles
+    return origfiles.main(list(a))
 
 
 def cmd_names(a):
@@ -1332,6 +1345,37 @@ def cmd_submit(a):
     return rc
 
 
+def shared_headers(src, vas):
+    """A match that defines types of its own for which reconstruction/include has a header: file it with the header where it
+    still matches (tools/struct_adopt.py; one or a few more compiles, no work for the contributor). Returns (the file to
+    submit, comment lines for the submission). SC4_SHARED_HEADERS=0 turns it off. A problem of the tool never blocks a submit."""
+    try:
+        import struct_adopt
+        full = os.path.join(ROOT, src) if not os.path.isabs(src) else src
+        raw = open(full, 'rb').read()
+        trial = os.path.splitext(full)[0] + '_hdr.cpp'
+
+        def still_matches(text):
+            with open(trial, 'wb') as f:
+                f.write(text)
+            got = {d['va']: d['verdict'] for d in grade(os.path.relpath(trial, ROOT))[0]}
+            return all(got.get(v) == 'MATCH' for v in vas)
+        text, taken, kept = struct_adopt.for_submission(raw, still_matches)
+        said = ''
+        if kept:
+            said += '// own-types: %s (with the shared header the match is lost)\n' % ', '.join('%s (%s)' % x for x in sorted(kept.items()))
+        if not taken:
+            if os.path.exists(trial):
+                os.remove(trial)
+            return src, said
+        with open(trial, 'wb') as f:                           # the last text tried may be one that failed
+            f.write(text)
+        return os.path.relpath(trial, ROOT).replace(os.sep, '/'), '// shared-headers: %s\n' % ' '.join(taken) + said
+    except Exception as e:      # pragma: no cover
+        print('shared headers not tried: %s' % e)
+        return src, ''
+
+
 def _cmd_submit(a):
     """File your work under submissions/ for a pull request. List the VAs of the functions you
     worked on (not ones that are already integrated; those are dropped).
@@ -1451,6 +1495,11 @@ def _cmd_submit(a):
         return FAILED
     meta = '// submitted: %s%s\n' % (opts.get('--author', 'anonymous'),
                                      ('; model ' + opts['--model']) if '--model' in opts else '')
+    if all(by[v]['verdict'] == 'MATCH' for v in vas) and not opts.get('--merge') and os.environ.get('SC4_SHARED_HEADERS', '1') != '0':
+        src, said = shared_headers(src, vas)
+        meta += said
+        if said and not as_json:
+            print(said.replace('// ', '').rstrip())
     if opts.get('--fixes-bug'):
         meta += '// fixes-bug: %s\n' % opts['--fixes-bug'].replace('\n', ' ')
     if all(by[v]['verdict'] == 'MATCH' for v in vas):
@@ -2257,7 +2306,7 @@ def cmd_release(a):
 
 cmd_submit.__doc__ = _cmd_submit.__doc__
 
-COMMANDS = {'review': cmd_review, 'struct': cmd_struct, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
+COMMANDS = {'review': cmd_review, 'struct': cmd_struct, 'origfiles': cmd_origfiles, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
             'note': cmd_note, 'release': cmd_release, 'status-of': cmd_status_of,
             'check': cmd_check, 'submit': cmd_submit, 'status': cmd_status, 'readme': cmd_readme,
             'integrate': cmd_integrate}
