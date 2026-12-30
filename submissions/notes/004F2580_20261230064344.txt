@@ -1,0 +1,1 @@
+004F2580	68656c6c	24 forms on real std::vector types (index declared before or after the target, helper with the index as first parameter, target array by reference, small output struct, while and for loops): best 0.282 with esi and edi swapped, no gain over 0.051 claude-opus-5-6
