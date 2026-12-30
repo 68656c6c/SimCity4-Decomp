@@ -1,3 +1,9 @@
+/INCLUDE:?Blit_008456E0@@YAXPAIHUSurf_008456E0@@1UPar_008456E0@@@Z
+/INCLUDE:?Blit_00845B70@@YAXPAIHUSurf_00845B70@@1UPar_00845B70@@@Z
+/INCLUDE:?Blit_00848520@@YAXPAIHUSurf_00848520@@1UPar_00848520@@@Z
+/INCLUDE:?Blit_00848960@@YAXPAIHUSurf_00848960@@1UPar_00848960@@@Z
+/INCLUDE:?Blit_00849270@@YAXPAIHUSurf_00849270@@1UPar_00849270@@@Z
+/INCLUDE:?Blit_00849C50@@YAXPAIHUSurf_00849C50@@1UPar_00849C50@@@Z
 /INCLUDE:?Blit_0084A0A0@@YAXPAIHUSurf_0084A0A0@@1UPar_0084A0A0@@@Z
 /INCLUDE:?Blit_0084A5F0@@YAXPAIHUSurf_0084A5F0@@1UPar_0084A5F0@@@Z
 /INCLUDE:?Blit_0084AB70@@YAXPAIHUSurf_0084AB70@@1UPar_0084AB70@@@Z
@@ -1032,4 +1038,3 @@
 /INCLUDE:?_M_find@?$_Rb_tree@UK_G695@@U?$pair@$$CBUK_G695@@H@_STL@@U?$_Select1st@U?$pair@$$CBUK_G695@@H@_STL@@@3@U?$less@UK_G695@@@3@V?$allocator@U?$pair@$$CBUK_G695@@H@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUK_G695@@H@_STL@@@2@ABUK_G695@@@Z
 /INCLUDE:?_M_find@?$_Rb_tree@UcGZPersistResourceKey@@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@2@ABUcGZPersistResourceKey@@@Z
 /INCLUDE:?_M_find@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@U?$_Identity@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z
-/INCLUDE:?_M_find@?$_Rb_tree@V?$cAdvRef@VcISC4Advice@@@@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@U?$_Select1st@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@UcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBV?$cAdvRef@VcISC4Advice@@@@H@_STL@@@2@ABV?$cAdvRef@VcISC4Advice@@@@@Z

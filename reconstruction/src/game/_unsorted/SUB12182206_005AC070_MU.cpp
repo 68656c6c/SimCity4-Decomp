@@ -6,11 +6,13 @@
 // name and where exactly it begins and ends are inferred.
 #include <list>
 #include <vector>
+#include <algorithm>
 #include <math.h>
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sqrt, sin, cos)
 
 typedef unsigned char uint8_t;
+typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 
 extern float DAT_00b0a664_005B3DA0;                                     // 1.0f, the w of a vector made from three components
@@ -22,7 +24,7 @@ struct cS3DVector3_005B3DA0
 
 	cS3DVector3_005B3DA0() : x(DAT_00b22d70_005B3DA0), y(DAT_00b22d70_005B3DA0), z(DAT_00b22d70_005B3DA0) {}
 	cS3DVector3_005B3DA0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_005B3DA0(const cS3DVector3_005B3DA0 &o) : x(o[0]), y(o[1]), z(o[2]) {}
+	cS3DVector3_005B3DA0(const cS3DVector3_005B3DA0 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3_005B3DA0 &operator=(const cS3DVector3_005B3DA0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 	inline cS3DVector3_005B3DA0 &operator+=(const cS3DVector3_005B3DA0 &o) { x += o.x; y += o.y; z += o.z; return *this; }
 	inline cS3DVector3_005B3DA0 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
@@ -73,17 +75,17 @@ struct cS3DBox3_005B3DA0
 	cS3DVector3_005B3DA0 min, max;
 
 	void SetEmpty() { min.Set(1.0f, 1.0f, 1.0f); max.Set(0.0f, 0.0f, 0.0f); }
-	bool IsEmpty() const { return min.x > max.x; }
+	bool IsEmpty() const { return min[0] > max[0]; }
 	__forceinline void Add(const cS3DVector3_005B3DA0 &point)
 	{
 		if (!IsEmpty())
 		{
-			max.x = Max(max.x, point.x);
-			min.x = Min_005B3DA0(min.x, point.x);
-			max.y = Max(max.y, point.y);
-			min.y = Min_005B3DA0(min.y, point.y);
-			max.z = Max(max.z, point.z);
-			min.z = Min_005B3DA0(min.z, point.z);
+			max.x = Max(max[0], point[0]);
+			min.x = Min_005B3DA0(min[0], point[0]);
+			max.y = Max(max[1], point[1]);
+			min.y = Min_005B3DA0(min[1], point[1]);
+			max.z = Max(max[2], point[2]);
+			min.z = Min_005B3DA0(min[2], point[2]);
 		}
 		else
 		{
@@ -189,8 +191,10 @@ class cSC4ParticlesDescription_005B3DA0
 public:
 	uint32_t AddRef();
 	uint32_t Release();                                         // 0x005B1C80
+	bool HasFlag(int bit) const { return (flags & (1 << bit)) != 0; }
 
-	uint8_t pad_0x000[0x14];
+	uint32_t flags;                                             // bit 29 mirrors the texture in x, bit 30 in y
+	uint8_t pad_0x004[0x14 - 0x04];
 	float warpSpeed;                                            // +0x14
 	uint8_t pad_0x018[0x74 - 0x18];
 	float rotationOffset;                                       // +0x74
@@ -221,10 +225,49 @@ public:
 	void AddIndices(int count);                                 // 0x005EC850
 	void *AddVertices(int count);                               // 0x005EC8C0
 	uint32_t GetVertexCount();                                  // 0x006BDD80
+	const uint16_t *GetIndices();                               // 0x004ABAD0
+	int GetIndexCount();                                        // 0x0080BC00
+	int GetVerticesPerPrimitive() const { return mVerticesPerPrimitive; }
 
 private:
-	uint32_t pad_0x00[16];
+	uint32_t field_0x00;
+	uint32_t field_0x04;
+	int mVerticesPerPrimitive;                                  // +0x08
+	uint32_t pad_0x0c[13];
 };
+struct cS3DVector2_005B4B90
+{
+	float x, y;
+
+	cS3DVector2_005B4B90(float ax, float ay) : x(ax), y(ay) {}
+	cS3DVector2_005B4B90(const cS3DVector2_005B4B90 &o) : x(o.x), y(o.y) {}
+	cS3DVector2_005B4B90 &operator=(const cS3DVector2_005B4B90 &o) { x = o.x; y = o.y; return *this; }
+};
+struct tParticleVertex_005B4B90                                         // 32 bytes
+{
+	cS3DVector3_005B3DA0 position;
+	tColor_005B3DA0 color;                                               // +0x0c
+	cS3DVector2_005B4B90 texCoord;                                       // +0x10
+	cS3DVector2_005B4B90 texCoord1;                                      // +0x18, not written here
+};
+
+#define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
+class cIEffectVertexBuffer_005B4B90                                      // object at +0x1ec, slots named after their use here
+{
+public:
+	virtual bool QueryInterface(uint32_t iid, void **out);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	SLOT(0c) SLOT(10)
+	virtual uint32_t GetVertexCapacity(int stream);             // +0x14
+	virtual tParticleVertex_005B4B90 *Lock(int stream, int vertexCount); // +0x18
+	SLOT(1c)
+	virtual void Unlock(int stream);                            // +0x20
+	SLOT(24)
+	virtual void Draw(int stream, int firstVertex, int indexCount, const uint16_t *indices);   // +0x28
+	virtual void Reset();                                       // +0x2c, after a failure
+};
+
 struct tEffectsQuality_005B3DA0
 {
 	uint8_t pad_0x00[0x34];
@@ -245,6 +288,10 @@ class cSC4ParticlesEffect_005B3DA0 : public cISC4VisualEffect_005B3DA0, public c
 {
 public:
 	void RenderActiveParticles(SC4DrawContext_005B3DA0 *context);
+	void RenderActiveParticlesVB(SC4DrawContext_005B3DA0 *context);
+	void WarpPosition(cS3DVector3_005B3DA0 &position);
+	void BuildQuad(const cSC4EffectsParticle_005B3DA0 *particle, float age, unsigned int lastColor, cS3DVector3_005B3DA0 &up, cS3DVector3_005B3DA0 &right,
+		cS3DVector3_005B3DA0 &corner, tColor_005B3DA0 &vertexColor);
 	__forceinline void ComputeParticleAxes(const cSC4EffectsParticle_005B3DA0 *particle, float &size, float aspect, float rotation, cS3DVector3_005B3DA0 &position, cS3DVector3_005B3DA0 &up, cS3DVector3_005B3DA0 &right);
 
 private:
@@ -269,23 +316,39 @@ private:
 	float mAlpha;                                               // +0x1d0
 	uint8_t pad_0x1d4[0x1e8 - 0x1d4];
 	const tEffectsQuality_005B3DA0 *mQuality;                            // +0x1e8
+	cRZAutoRefCount<cIEffectVertexBuffer_005B4B90> mVertexBuffer;        // +0x1ec
 };
 
+// moves a particle around the vertical axis of the emitter and along the warp waves
+__forceinline void cSC4ParticlesEffect_005B3DA0::WarpPosition(cS3DVector3_005B3DA0 &position)
+{
+	if (mDescription->twist != 0.0)
+	{
+		cS3DVector3_005B3DA0 center(mEmitterTransform.position);
+		cS3DVector3_005B3DA0 offset(position - center);
+		float cosine = cos(offset.y * mDescription->twist);
+		float sine = sin(offset.y * mDescription->twist);
+		position.x = offset.x * cosine - offset.z * sine + center.x;
+		position.z = offset.x * sine + offset.z * cosine + center.z;
+	}
+	if (!mDescription->warpWaves.empty())
+		ApplyWarp_005B3DA0(mDescription->warpSpeed * mCyclePosition, mDescription->warpWaves, &position);
+}
 // Works out the scaled and rotated edges of the quad of a particle; also limits its size and moves its position by mTransform.
 __forceinline void cSC4ParticlesEffect_005B3DA0::ComputeParticleAxes(const cSC4EffectsParticle_005B3DA0 *particle, float &size, float aspect, float rotation, cS3DVector3_005B3DA0 &position, cS3DVector3_005B3DA0 &up, cS3DVector3_005B3DA0 &right)
 {
 	if (mDescription->stretchLength != 0.0)
 	{
-		// turn the quad into the direction_005B3DA0 of movement on the screen
+		// turn the quad into the direction of movement on the screen
 		float speedUp = Dot_005B3DA0(particle->velocity, mViewUp);
 		float speedRight = Dot_005B3DA0(particle->velocity, mViewRight);
 		float speed = sqrt(speedRight * speedRight + speedUp * speedUp);
 		float inverse = 1.0 / speed;
 		speedUp *= inverse;
 		speedRight *= inverse;
-		cS3DVector3_005B3DA0 direction_005B3DA0(up * speedUp + right * speedRight);
+		cS3DVector3_005B3DA0 direction(up * speedUp + right * speedRight);
 		right = right * speedUp - up * speedRight;
-		up = direction_005B3DA0;
+		up = direction;
 		if (speed > mDescription->stretchLength)
 			up *= speed / mDescription->stretchLength;
 	}
@@ -298,9 +361,9 @@ __forceinline void cSC4ParticlesEffect_005B3DA0::ComputeParticleAxes(const cSC4E
 		float angle = rotation * 6.2831855f;
 		float sine = sin(angle);
 		float cosine = cos(angle);
-		cS3DVector3_005B3DA0 rotatedUp_005B3DA0(up * cosine - right * sine);
+		cS3DVector3_005B3DA0 rotatedUp(up * cosine - right * sine);
 		right = right * cosine + up * sine;
-		up = rotatedUp_005B3DA0;
+		up = rotatedUp;
 	}
 	if (mTransform.flags)
 	{
@@ -332,18 +395,7 @@ void cSC4ParticlesEffect_005B3DA0::RenderActiveParticles(SC4DrawContext_005B3DA0
 		float rotation = EvaluateCurve_005B3DA0(mDescription->rotationCurve, age) * particle->rotation + mDescription->rotationOffset;
 		cS3DVector3_005B3DA0 position(particle->position);
 
-		if (mDescription->twist != 0.0)
-		{
-			cS3DVector3_005B3DA0 center_005B3DA0(mEmitterTransform.position);
-			cS3DVector3_005B3DA0 offset(position - center_005B3DA0);
-			float angle = offset.y * mDescription->twist;
-			float cosine = cos(angle);
-			float sine = sin(angle);
-			position.x = offset.x * cosine - offset.z * sine + center_005B3DA0.x;
-			position.z = offset.x * sine + offset.z * cosine + center_005B3DA0.z;
-		}
-		if (!mDescription->warpWaves.empty())
-			ApplyWarp_005B3DA0(mDescription->warpSpeed * mCyclePosition, mDescription->warpWaves, &position);
+		WarpPosition(position);
 
 		cS3DVector3_005B3DA0 up(mViewUp);
 		cS3DVector3_005B3DA0 right(mViewRight);
@@ -380,6 +432,153 @@ void cSC4ParticlesEffect_005B3DA0::RenderActiveParticles(SC4DrawContext_005B3DA0
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+
+// cSC4ParticlesEffect::RenderActiveParticlesVB (slot 18 of the same vtable): the same into the vertex buffer at +0x1ec, in batches of
+// its size, without the primitive pool's vertices. Because of the __try block cl keeps a stack copy of every value an inline function
+// returns or takes: the reads through the const operator[] are the ones that have such a copy in the binary.
+// BuildQuad, WarpPosition and GetCorner are inferred, not named by the binary. codegen-only: their __forceinline marks, the cut, the
+// parameters by reference and the axes declared outside of the particle loop; known only from the operand order of the x87 products.
+// WarpPosition is used by 0x005B3DA0 as well: with it both functions are exact with the same plain copy constructor of the vector.
+// the lower left corner of a quad with the given centre and edges
+inline cS3DVector3_005B3DA0 GetCorner_005B4B90(const cS3DVector3_005B3DA0 &center, const cS3DVector3_005B3DA0 &right, const cS3DVector3_005B3DA0 &up) { return center - (right + up) * 0.5f; }
+
+// works out the edges, the lower left corner and the color of the quad of one particle
+__forceinline void cSC4ParticlesEffect_005B3DA0::BuildQuad(const cSC4EffectsParticle_005B3DA0 *particle, float age, unsigned int lastColor, cS3DVector3_005B3DA0 &up,
+	cS3DVector3_005B3DA0 &right, cS3DVector3_005B3DA0 &corner, tColor_005B3DA0 &vertexColor)
+{
+	cS3DVector4_005B3DA0 color;
+	color = EvaluateCurve_005B3DA0(mDescription->colorCurve, lastColor, age) * particle->color;
+	color.w = EvaluateCurve_005B3DA0(mDescription->alphaCurve, age) * (particle->alpha * mAlpha);
+	float aspect = EvaluateCurve_005B3DA0(mDescription->aspectCurve, age) * particle->aspect;
+	float size = EvaluateCurve_005B3DA0(mDescription->sizeCurve, age) * particle->size;
+	float rotation = EvaluateCurve_005B3DA0(mDescription->rotationCurve, age) * particle->rotation + mDescription->rotationOffset;
+	cS3DVector3_005B3DA0 position(particle->position);
+	WarpPosition(position);
+	up = mViewUp;
+	right = mViewRight;
+	if (mDescription->stretchLength != 0.0)
+	{
+		// turn the quad into the direction of movement on the screen
+		float speedUp = Dot_005B3DA0(particle->velocity, mViewUp);
+		float speedRight = Dot_005B3DA0(particle->velocity, mViewRight);
+		float speed = sqrt(speedRight * speedRight + speedUp * speedUp);
+		float inverse = 1.0 / speed;
+		speedUp *= inverse;
+		speedRight *= inverse;
+		cS3DVector3_005B3DA0 direction(up * speedUp + right * speedRight);
+		right = right * speedUp - up * speedRight;
+		up = direction;
+		if (speed > mDescription->stretchLength)
+			up *= speed / mDescription->stretchLength;
+	}
+	if (size > mQuality->maxParticleSize)
+		size = mQuality->maxParticleSize;
+	up *= size;
+	right *= size * aspect;
+	if (rotation != 0.0)
+	{
+		float sine = sin(rotation * 6.2831855f);
+		float cosine = cos(rotation * 6.2831855f);
+		cS3DVector3_005B3DA0 rotatedUp(up * cosine - right * sine);
+		right = right * cosine + up * sine;
+		up = rotatedUp;
+	}
+	if (mTransform.flags)
+	{
+		mTransform.TransformPoint(position);
+		up *= mTransform.scale;
+		right *= mTransform.scale;
+	}
+	corner = GetCorner_005B4B90(position, right, up);
+	// codegen-only: a local for each component; known only from the bytes
+	float red = color[0];
+	vertexColor.red = UnitToByte_005B3DA0(red);
+	float green = color[1];
+	vertexColor.green = UnitToByte_005B3DA0(green);
+	float blue = color[2];
+	vertexColor.blue = UnitToByte_005B3DA0(blue);
+	float alpha = color[3];
+	vertexColor.alpha = UnitToByte_005B3DA0(alpha);
+	mBounds.Add(position);
+}
+#pragma code_seg(".text$005B4B90")
+void cSC4ParticlesEffect_005B3DA0::RenderActiveParticlesVB(SC4DrawContext_005B3DA0 *context)
+{
+	if (!mTexture)
+		return;
+	context->SetTexture(mTexture, 0);
+	mBounds.SetEmpty();
+	cS3DVector2_005B4B90 topLeft(0.0f, 0.0f);
+	cS3DVector2_005B4B90 bottomLeft(0.0f, 1.0f);
+	cS3DVector2_005B4B90 bottomRight(1.0f, 1.0f);
+	cS3DVector2_005B4B90 topRight(1.0f, 0.0f);
+	if (mDescription->HasFlag(30))
+	{
+		topLeft.y = 1.0f;
+		bottomLeft.y = 0.0f;
+		bottomRight.y = 0.0f;
+		topRight.y = 1.0f;
+	}
+	if (mDescription->HasFlag(29))
+	{
+		topLeft.x = 1.0f;
+		bottomLeft.x = 0.0f;
+		bottomRight.x = 0.0f;
+		topRight.x = 1.0f;
+	}
+	int remaining = mActiveCount;
+	int capacity = mVertexBuffer->GetVertexCapacity(0) / 4;
+	unsigned int lastColor = mDescription->colorCurve.size() - 1;
+	std::list<cSC4EffectsParticle_005B3DA0 *>::iterator it = mActiveParticles.begin();
+	while (remaining > 0)
+	{
+		cS3DVector3_005B3DA0 up, right, corner;
+		int count = std::min(remaining, capacity);
+		remaining -= count;
+		mPrimitivePool.Clear();
+		mPrimitivePool.AddIndices(count);
+		// codegen-only: a value of its own as in 0x005A77F0: the product is complete (0x5B4D25) before mVertexBuffer is read (0x5B4D28)
+		int vertexCount = mPrimitivePool.GetVerticesPerPrimitive() * count;
+		tParticleVertex_005B4B90 *vertices = mVertexBuffer->Lock(0, vertexCount);
+		if (!vertices)
+			return;
+		__try
+		{
+			for (uint32_t i = 0; i < count; ++i)
+			{
+				const cSC4EffectsParticle_005B3DA0 *particle = *it;
+				float age = particle->age / particle->lifetime;
+				tColor_005B3DA0 vertexColor;
+				BuildQuad(particle, age, lastColor, up, right, corner, vertexColor);
+				vertices[0].position = corner + up;
+				vertices[0].color = vertexColor;
+				vertices[0].texCoord = topLeft;
+				vertices[1].position = corner;
+				vertices[1].color = vertexColor;
+				vertices[1].texCoord = bottomLeft;
+				vertices[2].position = corner + right;
+				vertices[2].color = vertexColor;
+				vertices[2].texCoord = bottomRight;
+				vertices[3].position = corner + right + up;
+				vertices[3].color = vertexColor;
+				vertices[3].texCoord = topRight;
+				vertices += 4;
+				++it;
+			}
+			mVertexBuffer->Unlock(0);
+			mVertexBuffer->Draw(0, 0, mPrimitivePool.GetIndexCount(), mPrimitivePool.GetIndices());
+		}
+		__except (1)
+		{
+			mVertexBuffer->Unlock(0);
+			mVertexBuffer->Reset();
+		}
+	}
+	if (!mBounds.IsEmpty())
+		mBounds.Inflate(mDescription->sizeCurve[0]);
+}
+#pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6
 // submitted: ploppable-llama; model claude-opus-5-5
 
 // Fake perspective: scales and shifts an object by its depth, and lets it bounce off the camera (class and field names are inferred from use).

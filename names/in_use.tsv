@@ -4130,3 +4130,4 @@ date	function	new	original	grade
 2026-12-30	008AF6C0	ShowLuaScriptView	cGZWinLuaScriptView::ShowLuaScriptView	likely
 2026-12-30	0049C5E0	cSC4WinNetworkLotEditor_0049C5E0::WriteLotData	cSC4WinNetworkLotEditor::WriteLotData	certain
 2026-12-30	0061A190	cSC4NetworkOccupant_0061A190::Write	cSC4NetworkOccupant::Write	likely
+2026-12-30	0066AE50	cSCExemplarResourceView_0066AE50::saveResource	cSCExemplarResourceView::saveResource	likely

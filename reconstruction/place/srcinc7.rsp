@@ -1,3 +1,7 @@
+/INCLUDE:?erase@?$vector@UcElemAT0@@V?$allocator@UcElemAT0@@@_STL@@@_STL@@QAEPAUcElemAT0@@PAU3@0@Z
+/INCLUDE:?erase@?$vector@UcElemAT2@@V?$allocator@UcElemAT2@@@_STL@@@_STL@@QAEPAUcElemAT2@@PAU3@0@Z
+/INCLUDE:?erase@?$vector@UcElemAT3@@V?$allocator@UcElemAT3@@@_STL@@@_STL@@QAEPAUcElemAT3@@PAU3@0@Z
+/INCLUDE:?erase@?$vector@UcElemAT4@@V?$allocator@UcElemAT4@@@_STL@@@_STL@@QAEPAUcElemAT4@@PAU3@0@Z
 /INCLUDE:?erase@?$vector@UcElemB@@V?$allocator@UcElemB@@@_STL@@@_STL@@QAEPAUcElemB@@PAU3@@Z
 /INCLUDE:?erase@?$vector@UcElemC@@V?$allocator@UcElemC@@@_STL@@@_STL@@QAEPAUcElemC@@PAU3@@Z
 /INCLUDE:?erase@?$vector@UcElemDT1@@V?$allocator@UcElemDT1@@@_STL@@@_STL@@QAEPAUcElemDT1@@PAU3@0@Z
@@ -1121,12 +1125,3 @@
 /INCLUDE:?m00647790@?$gthkD38@$0A@@@WDI@AEXXZ
 /INCLUDE:?m00647790@?$gthkDC@$0A@@@WM@AEXXZ
 /INCLUDE:?m00648080@?$gthkD1C@$0A@@@WBM@AEXXZ
-/INCLUDE:?m00648080@?$gthkD34@$0A@@@WDE@AEXXZ
-/INCLUDE:?m00648080@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m00648080@?$gthkD8@$0A@@@W7AEXXZ
-/INCLUDE:?m00648080@?$vtdO24C@$0A@@@$4PPPPPPPM@CEM@AEXXZ
-/INCLUDE:?m006480B0@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ
-/INCLUDE:?m006482F0@?$gthkD38@$0A@@@WDI@AEXXZ
-/INCLUDE:?m006482F0@?$gthkD8@$0A@@@W7AEXXZ
-/INCLUDE:?m006484D0@?$gthkD20@$0A@@@WCA@AEXXZ
-/INCLUDE:?m006484D0@?$gthkD4@$0A@@@W3AEXXZ

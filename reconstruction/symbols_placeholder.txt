@@ -5662,3 +5662,10 @@
 00000000 D ?MethodG@cSC4NetworkTunnelOccupant_006476F0@@UAEXXZ
 00000000 D ?DAT_00b22d70_005B3DA0@@3MA
 00000000 D ?DAT_00b0a664_005B3DA0@@3MA
+00000000 D ?FreeSharedObject_00806FA0@@YAXPAXI@Z
+00000000 D ?deallocate@?$tPoolAllocator_00806FA0@D@@QAEXPADI@Z
+00000000 D ?deallocate@?$tPoolAllocator_00806FA0@G@@QAEXPAGI@Z
+00000000 D ?deallocate@?$tPoolAllocator_00806FA0@UsPrimitive_00806FA0@@@@QAEXPAUsPrimitive_00806FA0@@I@Z
+00000000 D ?allocate@?$tPoolAllocator_00806FA0@D@@QAEPADI@Z
+00000000 D ?allocate@?$tPoolAllocator_00806FA0@G@@QAEPAGI@Z
+00000000 D ?allocate@?$tPoolAllocator_00806FA0@UsPrimitive_00806FA0@@@@QAEPAUsPrimitive_00806FA0@@I@Z

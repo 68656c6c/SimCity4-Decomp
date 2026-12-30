@@ -1,3 +1,7 @@
+/INCLUDE:??_C@_0BO@JMCIHEMD@g_nd_connection_present_water?$AA@
+/INCLUDE:??_C@_0BO@MCPPAKOG@Could?5not?5set?5global?5property?$AA@
+/INCLUDE:??_C@_0BO@NHGLBPBH@?$HM?5?5?5?$CL?5park?5effect?5?$CIdisabled?$CJ?6?$AA@
+/INCLUDE:??_C@_0BO@OBENGDLA@g_region_workforce_population?$AA@
 /INCLUDE:??_C@_0BO@OHPGMMAH@?2StringFileInfo?2?$CF04lx?$CF04lx?2?$CFs?$AA@
 /INCLUDE:??_C@_0BO@PIIAHMFA@Expected?5?$CIone?$CJ?5namespace?5name?$AA@
 /INCLUDE:??_C@_0BP@BEFBDBMK@l_train_station_utilization_pl?$AA@
@@ -396,6 +400,7 @@
 /INCLUDE:??_C@_0ED@NPIEMGGF@Lot?5template?50x?$CF08x?5should?5have?5@
 /INCLUDE:??_C@_0EG@HKPPEBJK@QGT?3?$CFu?5MST?3?$CFu?5MTC?3?$CFu?0?5MC1?3?$CFu?5MDC@
 /INCLUDE:??_C@_0EG@IFDIEJA@Couldn?8t?5create?5controller?5templ@
+/INCLUDE:??_C@_0EH@CNKECBJK@Save?5failed?4?5You?5may?5need?5to?5ope@
 /INCLUDE:??_C@_0EH@ILKOFMBC@Couldn?8t?5create?5generator?5templa@
 /INCLUDE:??_C@_0EH@MODJDMOD@Couldn?8t?5create?5attractor?5templa@
 /INCLUDE:??_C@_0EI@ELILJNLN@?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld?7?$CFld@
@@ -1272,6 +1277,7 @@
 /INCLUDE:??_C@_0P@MHDOINMC@?5?5?5?5?5?5Float32?5?$AA@
 /INCLUDE:??_C@_0P@MKFEAIPB@Czech?5Republic?$AA@
 /INCLUDE:??_C@_0P@MLJAPJIG@TurnsPerSecond?$AA@
+/INCLUDE:??_C@_0P@MMBOMMAB@Unable?5to?5Save?$AA@
 /INCLUDE:??_C@_0P@MMENLBPJ@DecelPerSecond?$AA@
 /INCLUDE:??_C@_0P@MNKDGPNC@torch_inactive?$AA@
 /INCLUDE:??_C@_0P@MOAKNOMN@event_feedback?$AA@
@@ -1881,9 +1887,3 @@
 /INCLUDE:?Blit_00844E50@@YAXPAIHUSurf_00844E50@@1UPar_00844E50@@@Z
 /INCLUDE:?Blit_008452B0@@YAXPAIHUSurf_008452B0@@1UPar_008452B0@@@Z
 /INCLUDE:?Blit_00845370@@YAXPAIHUSurf_00845370@@1UPar_00845370@@@Z
-/INCLUDE:?Blit_008456E0@@YAXPAIHUSurf_008456E0@@1UPar_008456E0@@@Z
-/INCLUDE:?Blit_00845B70@@YAXPAIHUSurf_00845B70@@1UPar_00845B70@@@Z
-/INCLUDE:?Blit_00848520@@YAXPAIHUSurf_00848520@@1UPar_00848520@@@Z
-/INCLUDE:?Blit_00848960@@YAXPAIHUSurf_00848960@@1UPar_00848960@@@Z
-/INCLUDE:?Blit_00849270@@YAXPAIHUSurf_00849270@@1UPar_00849270@@@Z
-/INCLUDE:?Blit_00849C50@@YAXPAIHUSurf_00849C50@@1UPar_00849C50@@@Z
