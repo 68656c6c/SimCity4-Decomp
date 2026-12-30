@@ -1,0 +1,1 @@
+004C92A0	noratheexplora	Claude Opus 5.6 Read only, no new form compiled: 0.296 stays. The first quotient operand stays in st(0) over the call of 004C4160, whose body makes four or more virtual calls; earlier notes show that only a call-free visible body reproduces that.
