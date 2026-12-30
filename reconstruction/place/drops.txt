@@ -4919,6 +4919,7 @@ $L6758
 ??0cRW152@@QAE@XZ
 ??0cRWObj@@QAE@XZ
 ??0cRZAutoCursor_004555F0@@QAE@H@Z
+??0cRZAutoCursor_00495B00@@QAE@H@Z
 ??0cRZAutoCursor_007BA9D0@@QAE@H@Z
 ??0cRZAutoMsg2Notification_005C82E0@@QAE@XZ
 ??0cRZCOMDllDirector@@QAE@XZ
@@ -5369,6 +5370,7 @@ $L6758
 ??0cSC4AutoDisableAppSwitching_00455E20@@QAE@XZ
 ??0cSC4AutoFlushInputMessageQueue_004555F0@@QAE@H@Z
 ??0cSC4AutoFlushInputMessageQueue_00455E20@@QAE@H@Z
+??0cSC4AutoFlushInputMessageQueue_00495B00@@QAE@I@Z
 ??0cSC4AutoGamePause_004543B0@@QAE@_N000@Z
 ??0cSC4AutoGamePause_004546B0@@QAE@_N000@Z
 ??0cSC4AutoGamePause_00454C10@@QAE@_N000@Z
@@ -6859,6 +6861,7 @@ $L6758
 ??1AllocHold_004930F0@@QAE@XZ
 ??1AllocHold_00493D60@@QAE@XZ
 ??1AllocHold_00494DA0@@QAE@XZ
+??1AllocHold_00495B00@@QAE@XZ
 ??1AllocHold_00498750@@QAE@XZ
 ??1AllocHold_0049FCD0_0049FCD0@@QAE@XZ
 ??1AllocHold_004A1360@@QAE@XZ
@@ -8024,6 +8027,7 @@ $L6758
 ??1cObject_00439FF0@@QAE@XZ
 ??1cObject_00471290@@QAE@XZ
 ??1cObject_004BB0B0@@QAE@XZ
+??1cOccupantList_00495B00@@QAE@XZ
 ??1cOldBlock_00702340@@QAE@XZ
 ??1cOwner_00621C90@@QAE@XZ
 ??1cPairF83@@QAE@XZ
@@ -8046,6 +8050,7 @@ $L6758
 ??1cRZAllocatorServicePtr_00414290@@QAE@XZ
 ??1cRZAllocatorServicePtr_004B93B0@@QAE@XZ
 ??1cRZAutoCursor_004555F0@@QAE@XZ
+??1cRZAutoCursor_00495B00@@QAE@XZ
 ??1cRZAutoCursor_007BA9D0@@QAE@XZ
 ??1cRZAutoRefCountRM_00456BA0@@QAE@XZ
 ??1cRZCOMDllDirector@@UAE@XZ
@@ -8220,6 +8225,7 @@ $L6758
 ??1cSC4AutoDisableAppSwitching_00455E20@@QAE@XZ
 ??1cSC4AutoFlushInputMessageQueue_004555F0@@QAE@XZ
 ??1cSC4AutoFlushInputMessageQueue_00455E20@@QAE@XZ
+??1cSC4AutoFlushInputMessageQueue_00495B00@@QAE@XZ
 ??1cSC4AutoGamePause_004543B0@@QAE@XZ
 ??1cSC4AutoGamePause_004546B0@@QAE@XZ
 ??1cSC4AutoGamePause_00454C10@@QAE@XZ
@@ -24545,6 +24551,7 @@ $L6758
 ?Cancel@G97G_00577280@@QAEXXZ
 ?Cancel@cA@@QAE_NH@Z
 ?Cancel@cRZScheduler@@UAE_NI@Z
+?CancelAllLoadTasks@cSC4ModelBackgroundLoader_00495B00@@QAEXXZ
 ?CancelCurrentLoadRequest@cGZWinHTML_008FA9A7@@UAE_NXZ
 ?CancelDrag@cGZWinDnDMgr@@UAE_NXZ
 ?CancelGeneralMessagePostsToTarget@cGZMessageServer2@@UAEXPAVcIGZMessageTarget2@@@Z
@@ -35040,6 +35047,7 @@ $L6758
 ?DoTemporarySimHiddenPause@V3D62_007F6200@@QAE_NXZ
 ?DoTemporarySimHiddenResume@V3D62_007F6200@@QAEXXZ
 ?DoTerrainChanged@cSC4NeighborsSimulator@@QAEXPBUSC4CellRect@@@Z
+?DoTerrainHidingForCells@cSC4ModelMaker_00495B00@@AAE_NABUcCellRect_00495B00@@_N@Z
 ?DoTerrainHidingForOccupantCells_00493B90@cSC4ModelMaker_3B90_00493B90@@QAE_NPAUcISC4Occupant_3B90_00493B90@@I_N@Z
 ?DoTerrainHidingForOccupantCells_00494390@cSC4ModelMaker_00494390@@QAEXPAUcISC4Occupant_00494390@@IH@Z
 ?DoTestForRecord@Seg_5D2_005D2740@@QAE_NIPAPAX@Z
@@ -35127,6 +35135,7 @@ $L6758
 ?DoZoneChange@cSC4LandfillDeveloper_006B9AC0@@QAEXPAURect_006B9AC0@@H@Z
 ?DoZoning_007EC740_007F4690@cSC4View3DWin_007F4690_007F4690@@QAEXPAVcIGZWin_007F4690_007F4690@@PAUcGZMessage_007F4690_007F4690@@@Z
 ?DoZoomAndRotationChange@cSC4ModelMaker@@QAEXHHHH@Z
+?DoZoomAndRotationChange@cSC4ModelMaker_00495B00@@QAEXHHHH@Z
 ?DoZoomChanged_00594120@cSC4EffectsManager_00594120@@QAEXH@Z
 ?Do_0046c8b0@G162X_0046D2B0@@QAEXPAX@Z
 ?Do_00517B70@Sub_5188C0_005188C0@@QAEXPAUC_5188C0_005188C0@@@Z
@@ -46699,6 +46708,7 @@ $L6758
 ?FillReferences_006105F0@@YAXPAPAVcIGZUnknown@@0ABQAV1@@Z
 ?FillSpans_0085E6A0@@YGXPBIHPAUSurf_0085E6A0@@PAUGrad_0085E6A0@@@Z
 ?FillTable@nSGLDX7@@YAXIPBUsPixFmt@1@PAI@Z
+?FillTextures_00495B00@@YAXPAPAVcS3DTextureBinding_00495B00@@0PBQAV1@@Z
 ?FillWithTransparencyGrid854_00664C90@@YAXPAUG854_00664C90@@PAURect854_00664C90@@I@Z
 ?FillWithTransparencyGrid_00665510@@YAXPAVcIGZBuffer@@ABUcRZRect@@I@Z
 ?FillWriteBuffer@cRZFile@@IAE_NPBEH@Z
@@ -52281,6 +52291,7 @@ $L6758
 ?GetCallStack@cGZWinLuaScriptView_008B3C00@@QAE_NPAUcIGZLuaThread_008B3C00@@AAV?$list@UObj21_008B3C00@@V?$allocator@UObj21_008B3C00@@@_STL@@@_STL@@@Z
 ?GetCallStack@cLuaCallStackReader_008B4980@@QAE_NPAUcIGZLuaThread_008B4980@@AAV?$list@UObj21_008B4980@@V?$allocator@UObj21_008B4980@@@_STL@@@_STL@@@Z
 ?GetCallback@cGZLua5Main@@UAEP6AHPAVcSCLua@@HPBD@ZXZ
+?GetCameraViewAnglesForRotation@SC4ViewUtilities_00495B00@@QAEXHHAAM00@Z
 ?GetCancelButton@cGZWinMsgBox@@UAEPAVcIGZWin@@XZ
 ?GetCanvasArea@cGZDrawContextRenderToBuffer@@QAEXAAUcRZRect@@@Z
 ?GetCap@Zone873_006B91D0@@QAEHXZ
@@ -59623,6 +59634,7 @@ $L6758
 ?LoadObl_6b0660_006B2960@Sim_006B2960@@QAEDH@Z
 ?LoadObliterated@Sim6b_006B0660@@QAE_NH@Z
 ?LoadOccupantGroupFlags_0069B910@@YAXPAUtBuildingInfo_0069B910@@PAUcISCPropertyHolder_0069B910@@@Z
+?LoadOccupantModelsForZoomAndRotation@cSC4ModelMaker_00495B00@@AAEXPAVcISC4Occupant_00495B00@@HH@Z
 ?LoadOverrideCallback@@YAXHPADPAI@Z
 ?LoadPackageScripts_005FBA20@@YAHPAVcIGZLua_005FBA20@@IH@Z
 ?LoadPackedDbSegments@cSndConfig@@QAE_NXZ
@@ -69183,6 +69195,7 @@ $L6758
 ?RemoveMessage_0076EFB0@G140A_Win_0076EFB0@@QAEXPAUG140A_Obj_0076EFB0@@@Z
 ?RemoveModel@cSC43DPlaceableObject_5EBE80_005EBE80@@QAE_NPAUModel_5EBE80_005EBE80@@@Z
 ?RemoveModelsFromRenderer_005EC240@E5Obj_005EC240@@QAEXXZ
+?RemoveModelsInappropriateForRotation@cSC4ModelMaker_00495B00@@AAEXH@Z
 ?RemoveModels_00494A30@MM20_00494A30@@QAE_NPAUOcc20_00494A30@@H@Z
 ?RemoveName@cLangRem@@QAE_NABVcIGZString@@@Z
 ?RemoveNeighbor@Sim_007241B0@@QAEXIII@Z
@@ -70342,6 +70355,7 @@ $L6758
 ?SC4DisplayResourceError@@YAXH@Z
 ?SC4DoPopupStringListMenu_0079C1D0@@YAIHHHABURZStrVec_0079C1D0@@PAVcRZString@@H@Z
 ?SC4ExtractResourceToFile_0044D810@@YAHABUcGZPersistResourceKey@@ABVcRZString@@@Z
+?SC4FlushInputMessageQueue_00495B00@@YAXXZ
 ?SC4GetEffectsManager_005DCAD0@@YAPAVcISC4EffectsManager_005DCAD0@@XZ
 ?SC4GetExemplarProperty@@YAPAHIII@Z
 ?SC4GetGridView_005DCAD0@@YAPAVcISC4GridView_005DCAD0@@XZ
@@ -73841,6 +73855,7 @@ $L6758
 ?SetZoom@cThing_0048EAD0_0048E170@@QAEXI@Z
 ?SetZoomAndRotation@cOwner_007C2320@@QAEXXZ
 ?SetZoomAndRotation@cSC4View3DWin_007E6380@@QAE_NHH@Z
+?SetZoomAndRotation@cSC4ZoomRotationModelChangeOccupantFilter_00495B00@@QAEXHH@Z
 ?SetZoomLevelsCreatedFor@cSC43DPlaceableObject_005EBBF0@@QAEXH@Z
 ?SetZoomLimits@cSC4View3DWin_007E6150@@QAE_NHH@Z
 ?SetZoomRotation@cSC4ZoomRotationModelChangeOccupantFilter_0048DAE0@@QAEXHH@Z
@@ -75607,6 +75622,7 @@ $L6758
 ?StartLeakAtPipe_0057CA60@cSC4DisasterInstancePipeBurst_0057CA60_0057CA60@@QAE_NPAUIPipe_0057CA60_0057CA60@@@Z
 ?StartLeak_0057C880@PB785_0057C880@@QAEDPAX@Z
 ?StartLoading@cSC4ModelBackgroundLoader_0048DAE0@@QAEXHHABUcCellRect_0048DAE0@@ABUcCellPoint_0048DAE0@@@Z
+?StartLoadingForZoomAndRotation@cSC4ModelBackgroundLoader_00495B00@@QAEXHHABUcCellRect_00495B00@@ABUcCellPoint_00495B00@@@Z
 ?StartMapUpdate@cSC4GrowthDeveloper_006B7530@@QAEXXZ
 ?StartNewRipple@cSTEWaterRipple@@QAEXAAUtShore@@PAPAV?$vector@UtRippleVertex@@V?$allocator@UtRippleVertex@@@_STL@@@_STL@@@Z
 ?StartOneShot@cRZCallbackTimer@@UAE_NIPAVcIGZUnknown@@@Z
@@ -86105,6 +86121,7 @@ $L6758
 ?gOccupantAllocService_006E6DA0@@3PAUcIGZAllocatorService_006E6DA0@@A
 ?gOccupantListAllocService_00416030@@3PAUcIGZAllocatorService_00416030@@A
 ?gOccupantListAllocService_00435840@@3PAUcIGZAllocatorService_00435840@@A
+?gOccupantListAllocService_00495B00@@3PAUcIGZAllocatorService_00495B00@@A
 ?gOccupantListAllocService_005C8830@@3PAUcIGZAllocatorService_005C8830@@A
 ?gOccupantListAllocService_00609A00@@3PAUcIGZAllocatorService_00609A00@@A
 ?gOccupantListAllocService_0060ACD0@@3PAUcIGZAllocatorService_0060ACD0@@A

@@ -1,3 +1,4 @@
+"/alternatename:??0tRecordIndex@@QAE@XZ=??0?$hash_map@IU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@U?$hash@I@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@@2@@_STL@@QAE@XZ"
 "/alternatename:??0tRecordIndex_00972761@@QAE@XZ=??0?$hash_map@IU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@U?$hash@I@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@@2@@_STL@@QAE@XZ"
 "/alternatename:??0tRecordPair_00972761@@QAE@XZ=??0tIndexRec@@QAE@XZ"
 "/alternatename:??0tResourceViewType_006866E0@@QAE@ABU0@@Z=??0Rec686_00686150@@QAE@ABU0@@Z"
@@ -303,6 +304,7 @@
 "/alternatename:??1AllocHold_004930F0@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
 "/alternatename:??1AllocHold_00493D60@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
 "/alternatename:??1AllocHold_00494DA0@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
+"/alternatename:??1AllocHold_00495B00@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
 "/alternatename:??1AllocHold_00498750@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
 "/alternatename:??1AllocHold_0049FCD0_0049FCD0@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
 "/alternatename:??1AllocHold_004A1360@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
@@ -958,4 +960,3 @@
 "/alternatename:??1ZRS_CD0_0067BCD0@@UAE@XZ=??1cRZString@@UAE@XZ"
 "/alternatename:??1_Time_Info@_STL@@QAE@XZ=??1TimeInfo_009E0E10@@QAE@XZ"
 "/alternatename:??1cAdTree@@QAE@XZ=??1?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE@XZ"
-"/alternatename:??1cAdTreeD5@@QAE@XZ=??1?$_Rb_tree@IU?$pair@$$CBIV?$vector@EV?$allocator@E@_STL@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$vector@EV?$allocator@E@_STL@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$vector@EV?$allocator@E@_STL@@@_STL@@@_STL@@@2@@_STL@@QAE@XZ"

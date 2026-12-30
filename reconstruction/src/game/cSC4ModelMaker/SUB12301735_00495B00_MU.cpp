@@ -8,31 +8,31 @@ struct cIGZFramework {
 	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
 };
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService {
+struct cIGZAllocatorService_00495B00 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual void *Allocate(uint32_t n);
 	virtual void Deallocate(void *p);
 };
-struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
-extern cIGZAllocatorService *gOccupantListAllocService_00495B00;   // 0xB207E4
+struct AllocHold_00495B00 { cIGZAllocatorService_00495B00 *p; ~AllocHold_00495B00(); };   // 0x411870
+extern cIGZAllocatorService_00495B00 *gOccupantListAllocService_00495B00;   // 0xB207E4
 
-template <class T> class ListAlloc
+template <class T> class ListAlloc_00495B00
 {
 public:
 	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
 	typedef T &reference; typedef const T &const_reference;
 	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc<U> other; };
-	ListAlloc() {}
-	ListAlloc(const ListAlloc &) {}
-	template <class U> ListAlloc(const ListAlloc<U> &) {}
+	template <class U> struct rebind { typedef ListAlloc_00495B00<U> other; };
+	ListAlloc_00495B00() {}
+	ListAlloc_00495B00(const ListAlloc_00495B00 &) {}
+	template <class U> ListAlloc_00495B00(const ListAlloc_00495B00<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service()
+	static cIGZAllocatorService_00495B00 *Service()
 	{
 		if (gOccupantListAllocService_00495B00 == 0)
 		{
-			AllocHold hold;
+			AllocHold_00495B00 hold;
 			hold.p = 0;
 			cIGZFramework *framework = RZGetFramework();
 			if (framework)
@@ -47,36 +47,36 @@ public:
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
 };
-template <class T, class U> inline bool operator==(const ListAlloc<T> &, const ListAlloc<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
+template <class T, class U> inline bool operator==(const ListAlloc_00495B00<T> &, const ListAlloc_00495B00<U> &) { return true; }
+template <class T, class U> inline bool operator!=(const ListAlloc_00495B00<T> &, const ListAlloc_00495B00<U> &) { return false; }
 
-class cISC4Occupant : public cIGZUnknown
+class cISC4Occupant_00495B00 : public cIGZUnknown
 {
 };
 
-struct cCellRect
+struct cCellRect_00495B00
 {
 	int left, top, right, bottom;
 };
 
-struct cCellPoint
+struct cCellPoint_00495B00
 {
 	int x, z;
 };
 
 // The destructor is a call to 0x00413FE0 in the binary.
-class cOccupantList : public std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> >
+class cOccupantList_00495B00 : public std::list<cISC4Occupant_00495B00 *, ListAlloc_00495B00<cISC4Occupant_00495B00 *> >
 {
 public:
-	~cOccupantList();
+	~cOccupantList_00495B00();
 };
 
 // Flushes the input queue at the end of its scope if at least interval ms have passed.
-class cSC4AutoFlushInputMessageQueue
+class cSC4AutoFlushInputMessageQueue_00495B00
 {
 public:
-	cSC4AutoFlushInputMessageQueue(uint32_t interval);   // 0x005F8630
-	~cSC4AutoFlushInputMessageQueue();              // 0x005F90D0
+	cSC4AutoFlushInputMessageQueue_00495B00(uint32_t interval);   // 0x005F8630
+	~cSC4AutoFlushInputMessageQueue_00495B00();              // 0x005F90D0
 
 private:
 	uint32_t interval;
@@ -84,17 +84,17 @@ private:
 };
 
 // Shows another cursor while it lives.
-class cRZAutoCursor
+class cRZAutoCursor_00495B00
 {
 public:
-	cRZAutoCursor(int cursor);   // 0x00891D9A
-	~cRZAutoCursor();            // 0x00891DCA
+	cRZAutoCursor_00495B00(int cursor);   // 0x00891D9A
+	~cRZAutoCursor_00495B00();            // 0x00891DCA
 
 private:
 	bool isSet;
 };
 
-class SC4ViewUtilities
+class SC4ViewUtilities_00495B00
 {
 public:
 	void GetCameraViewAnglesForRotation(int rotation, int zoom, float &yaw, float &pitch, float &projectedPitch);   // 0x007F7780
@@ -103,13 +103,13 @@ public:
 	float rotationAngle;   // +0x1c
 };
 
-class cSC4ZoomRotationModelChangeOccupantFilter : public cIGZUnknown
+class cSC4ZoomRotationModelChangeOccupantFilter_00495B00 : public cIGZUnknown
 {
 public:
 	void SetZoomAndRotation(int zoom, int rotation);   // 0x004967B0
 };
 
-class cISC4OccupantManager : public cIGZUnknown
+class cISC4OccupantManager_00495B00 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
@@ -147,11 +147,11 @@ public:
 	virtual void vfn_0x8c() = 0;
 	virtual void vfn_0x90() = 0;
 	virtual void vfn_0x94() = 0;
-	virtual void GetOccupants(cOccupantList *occupants, const cCellPoint *from, const cCellPoint *to,
-	                          cSC4ZoomRotationModelChangeOccupantFilter *filter, int limit) = 0;   // +0x98
+	virtual void GetOccupants(cOccupantList_00495B00 *occupants, const cCellPoint_00495B00 *from, const cCellPoint_00495B00 *to,
+	                          cSC4ZoomRotationModelChangeOccupantFilter_00495B00 *filter, int limit) = 0;   // +0x98
 };
 
-class cISTETerrain : public cIGZUnknown
+class cISTETerrain_00495B00 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
@@ -219,59 +219,59 @@ public:
 	virtual void vfn_0x104() = 0;
 	virtual void vfn_0x108() = 0;
 	virtual void vfn_0x10c() = 0;
-	virtual void RedisplayTerrain(bool isShapeChanged, bool isAppearanceChanged, const cCellRect *area, int flags) = 0;   // +0x110
+	virtual void RedisplayTerrain(bool isShapeChanged, bool isAppearanceChanged, const cCellRect_00495B00 *area, int flags) = 0;   // +0x110
 };
 
-class cSC4ModelBackgroundLoader : public cIGZUnknown
+class cSC4ModelBackgroundLoader_00495B00 : public cIGZUnknown
 {
 public:
-	void StartLoadingForZoomAndRotation(int zoom, int rotation, const cCellRect &cells, const cCellPoint &center);   // 0x0048DAE0
+	void StartLoadingForZoomAndRotation(int zoom, int rotation, const cCellRect_00495B00 &cells, const cCellPoint_00495B00 &center);   // 0x0048DAE0
 	void CancelAllLoadTasks();   // 0x0048CD60
 };
 
-class cS3DTextureBinding;
-void FillTextures(cS3DTextureBinding **first, cS3DTextureBinding **last, cS3DTextureBinding *const *texture);   // 0x0048EEA0
-void SC4FlushInputMessageQueue();   // 0x005F8610
+class cS3DTextureBinding_00495B00;
+void FillTextures_00495B00(cS3DTextureBinding_00495B00 **first, cS3DTextureBinding_00495B00 **last, cS3DTextureBinding_00495B00 *const *texture);   // 0x0048EEA0
+void SC4FlushInputMessageQueue_00495B00();   // 0x005F8610
 
-class cSC4ModelMaker
+class cSC4ModelMaker_00495B00
 {
 public:
 	void DoZoomAndRotationChange(int fromZoom, int fromRotation, int toZoom, int toRotation);
 
 private:
 	void RemoveModelsInappropriateForRotation(int rotation);   // 0x00492780
-	void LoadOccupantModelsForZoomAndRotation(cISC4Occupant *occupant, int zoom, int rotation);   // 0x00495430
-	bool DoTerrainHidingForCells(const cCellRect &area, bool clear);   // 0x00491CD0
+	void LoadOccupantModelsForZoomAndRotation(cISC4Occupant_00495B00 *occupant, int zoom, int rotation);   // 0x00495430
+	bool DoTerrainHidingForCells(const cCellRect_00495B00 &area, bool clear);   // 0x00491CD0
 
 	char pad_0x00[0x18];
-	SC4ViewUtilities *camera;                                                  // +0x18
+	SC4ViewUtilities_00495B00 *camera;                                                  // +0x18
 	char pad_0x1c[0x0c];
 	int cityWidth;                                                             // +0x28
 	int cityDepth;                                                             // +0x2c
-	cCellRect visibleCells;                                                    // +0x30
+	cCellRect_00495B00 visibleCells;                                                    // +0x30
 	char pad_0x40[0x10];
 	bool updatingModels;                                                       // +0x50
 	char pad_0x51[3];
-	cRZAutoRefCount<cISC4OccupantManager> occupants;                           // +0x54
+	cRZAutoRefCount<cISC4OccupantManager_00495B00> occupants;                           // +0x54
 	char pad_0x58[0x0c];
-	cRZAutoRefCount<cSC4ZoomRotationModelChangeOccupantFilter> changeFilter;   // +0x64
+	cRZAutoRefCount<cSC4ZoomRotationModelChangeOccupantFilter_00495B00> changeFilter;   // +0x64
 	char pad_0x68[8];
-	cRZAutoRefCount<cISTETerrain> terrain;                                     // +0x70
+	cRZAutoRefCount<cISTETerrain_00495B00> terrain;                                     // +0x70
 	char pad_0x74[0x18];
-	cCellRect loadCells;                                                       // +0x8c
-	cCellPoint center;                                                         // +0x9c
+	cCellRect_00495B00 loadCells;                                                       // +0x8c
+	cCellPoint_00495B00 center;                                                         // +0x9c
 	bool loading;                                                              // +0xa4
 	char pad_0xa5[3];
-	cCellPoint lastCenter;                                                     // +0xa8
+	cCellPoint_00495B00 lastCenter;                                                     // +0xa8
 	char pad_0xb0[8];
 	bool useBackgroundLoader;                                                  // +0xb8
 	char pad_0xb9[3];
-	cRZAutoRefCount<cSC4ModelBackgroundLoader> loader;                         // +0xbc
+	cRZAutoRefCount<cSC4ModelBackgroundLoader_00495B00> loader;                         // +0xbc
 	bool loaderDisabled;                                                       // +0xc0
 	char pad_0xc1;
 	bool zoomOrRotationChanged;                                                // +0xc2
 	char pad_0xc3[0x0d];
-	cS3DTextureBinding *textures[5];                                           // +0xd0
+	cS3DTextureBinding_00495B00 *textures[5];                                           // +0xd0
 	char pad_0xe4[0x10];
 	float yaw;                                                                 // +0xf4
 	float viewAngle;                                                           // +0xf8
@@ -284,15 +284,17 @@ private:
 };
 
 // Reloads the occupant models for a new zoom and rotation, in the background or at once.
+// Origin of the names: symbols of the Mac edition (issue #169) for this method, LoadOccupantModelsForZoomAndRotation, DoTerrainHidingForCells,
+// SetZoomAndRotation, GetCameraViewAnglesForRotation, StartLoadingForZoomAndRotation and CancelAllLoadTasks. Members are descriptive.
 #pragma code_seg(".text$00495B00")
-void cSC4ModelMaker::DoZoomAndRotationChange(int fromZoom, int fromRotation, int toZoom, int toRotation)
+void cSC4ModelMaker_00495B00::DoZoomAndRotationChange(int fromZoom, int fromRotation, int toZoom, int toRotation)
 {
-	cSC4AutoFlushInputMessageQueue flushAll(1000);
+	cSC4AutoFlushInputMessageQueue_00495B00 flushAll(1000);
 	bool changed = true;
 	if (fromZoom != toZoom)
 	{
-		cS3DTextureBinding *noTexture = 0;
-		FillTextures(textures, textures + 5, &noTexture);
+		cS3DTextureBinding_00495B00 *noTexture = 0;
+		FillTextures_00495B00(textures, textures + 5, &noTexture);
 	}
 	else if (fromRotation == toRotation)
 	{
@@ -304,8 +306,8 @@ void cSC4ModelMaker::DoZoomAndRotationChange(int fromZoom, int fromRotation, int
 		zoomOrRotationChanged = true;
 		if (occupants)
 		{
-			cRZAutoCursor cursor(0xf);
-			cSC4AutoFlushInputMessageQueue flush(1000);
+			cRZAutoCursor_00495B00 cursor(0xf);
+			cSC4AutoFlushInputMessageQueue_00495B00 flush(1000);
 
 			oldZoom = fromZoom;
 			oldRotation = fromRotation;
@@ -314,7 +316,10 @@ void cSC4ModelMaker::DoZoomAndRotationChange(int fromZoom, int fromRotation, int
 			camera->GetCameraViewAnglesForRotation(toRotation, toZoom, yaw, pitch, projectedPitch);
 			viewAngle = camera->rotationAngle;
 
-			// Kept across RemoveModelsInappropriateForRotation: the Mac edition also tests its saved loaderDisabled value again after that call.
+			// The decision is saved and used again after RemoveModelsInappropriateForRotation. The binary has no second branch, but its
+			// block order shows it: the shared end (0x00495C2B) follows the background arm, and the arm that lists the occupants
+			// (0x00495C55) stands behind the return and jumps back. With one decision and two arms cl gives another order.
+			// The contributor reports a second test after that call in the Mac edition as well.
 			const bool loadInBackground = useBackgroundLoader && !loaderDisabled;
 			if (loadInBackground && fromRotation != toRotation)
 				RemoveModelsInappropriateForRotation(toRotation);
@@ -327,21 +332,21 @@ void cSC4ModelMaker::DoZoomAndRotationChange(int fromZoom, int fromRotation, int
 					loading = false;
 				}
 
-				cOccupantList changedOccupants;
+				cOccupantList_00495B00 changedOccupants;
 				changeFilter->SetZoomAndRotation(zoom, rotation);
 				occupants->GetOccupants(&changedOccupants, 0, 0, changeFilter, -1);
 				if (!changedOccupants.empty())
 				{
 					updatingModels = true;
-					for (cOccupantList::iterator it = changedOccupants.begin(), last = changedOccupants.end(); it != last; ++it)
+					for (cOccupantList_00495B00::iterator it = changedOccupants.begin(), last = changedOccupants.end(); it != last; ++it)
 					{
-						cISC4Occupant *occupant = *it;
+						cISC4Occupant_00495B00 *occupant = *it;
 						LoadOccupantModelsForZoomAndRotation(occupant, zoom, rotation);
 						occupant->Release();
 					}
 					updatingModels = false;
 
-					cCellRect area = { 0, 0, cityWidth - 1, cityDepth - 1 };
+					cCellRect_00495B00 area = { 0, 0, cityWidth - 1, cityDepth - 1 };
 					DoTerrainHidingForCells(area, false);
 					terrain->RedisplayTerrain(false, false, &visibleCells, 0);
 				}
@@ -352,7 +357,7 @@ void cSC4ModelMaker::DoZoomAndRotationChange(int fromZoom, int fromRotation, int
 				loader->StartLoadingForZoomAndRotation(zoom, rotation, loadCells, center);
 				lastCenter = center;
 			}
-			SC4FlushInputMessageQueue();
+			SC4FlushInputMessageQueue_00495B00();
 		}
 	}
 }

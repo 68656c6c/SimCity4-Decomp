@@ -41770,3 +41770,4 @@
 00A640C0 6 text  # ?ICLocate_00A640C0@@YGPAXKKPAUBitmapInfoHeader@@0G@Z  src/game/_unsorted/SUB12301725_00A640C0_MU.cpp
 00A640C6 6 text  # ?ICSendMessage_00A640C6@@YGJPAXIKK@Z  src/o1/_unsorted/SUB12301725_00A640C6_MU.cpp
 00829A20 63 text  # ?Handle@cHandler_00829A20@@QAE_NPAVcIGZUnknown_00829A20@@0H@Z  src/game/_unsorted/SUB12301715_00829A20_MU.cpp
+00495B00 282 text  # ?DoZoomAndRotationChange@cSC4ModelMaker_00495B00@@QAEXHHHH@Z  src/game/cSC4ModelMaker/SUB12301735_00495B00_MU.cpp
