@@ -2,6 +2,7 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
+#include "sc4_asm.h"
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
 #include "gzcom.h"
@@ -229,6 +230,12 @@ public:
 	cRZINetSocketAddress(uint16_t port, uint32_t address);   // 0x0081E7D0
 	uint8_t GetAddressByte(int index) const;                 // 0x0081E740
 	uint8_t GetPortByte(int index) const;                    // 0x0081E770
+	uint16_t GetPort() const;                                // 0x0081E760
+	void SetPort(uint16_t port);                             // 0x0081E790
+	uint32_t GetAddress() const;                             // 0x0060CE80
+	void SetAddress(uint32_t address);                       // 0x0081E7A0
+	void SetAddress(const char *text);                       // 0x0081E7B0
+	static bool IsAddressNumeric(const char *text);          // 0x0081E720
 private:
 	char mAddress[0x10];
 };
@@ -311,11 +318,38 @@ typedef std::list<Token> TokenList;
 class cFTPConnection
 {
 public:
+	cFTPConnection();                                               // 0x00812390
+	~cFTPConnection();                                              // 0x00816DB0
+	void SetOpen() { if (!mOpen) mOpen = true; }
+	void SetListener(cIGZMessageTarget *listener)
+	{
+		if (mListener != listener)
+		{
+			listener->AddRef();
+			if (mListener)
+				mListener->Release();
+			mListener = listener;
+		}
+	}
+	void SetTimeout(int milliseconds) { mTimeout = milliseconds; }
+	void SetThreaded(bool threaded) { mThreaded = threaded; }
+	void SetMode(int mode) { mWantedMode = mode; }
+	void SetServer(uint32_t address, uint16_t port)
+	{
+		mServerName.erase();
+		if (port == 0)
+			port = mDefaultPort;
+		mServerAddress.SetPort(port);
+		mServerAddress.SetAddress(address);
+	}
+	bool Connect();                                                 // 0x00815D30
+	bool Disconnect(bool fromThread);                               // 0x00816AF0
+	bool Close();                                                   // 0x00816CC0
 	bool GetFile(const cRZString *remotePath, const cRZString *localPath);
 	bool GetDirectoryListing(const cRZString *path, TokenList *list);
 	bool PutFile(const cRZString &localPath, const cRZString *remoteName);
 private:
-	enum { kStateReady = 2, kStateBusy = 4 };
+	enum { kStateIdle = 0, kStateReady = 2, kStateDisconnecting = 3, kStateBusy = 4 };
 	enum { kModeDefault = 200, kModeASCII = 201, kModeEBCDIC = 202, kModeBinary = 203 };
 
 	bool OpenControlConnection();                                   // 0x00811E70
@@ -329,6 +363,7 @@ private:
 	void CloseDataSocket();                                         // 0x00811F90
 	bool SendData(cRZINetSocket &socket, const char *data, uint32_t count);   // 0x00811DA0
 	void Notify(uint32_t type, int data1, void *sender, int data2, void *object2, int data3, void *object3);   // 0x008120E0
+	void StartDisconnectThread();                                   // 0x00816AC0
 	static uint32_t __cdecl GetFileThread(void *connection);        // 0x00816990
 	static uint32_t __cdecl PutFileThread(void *connection);        // 0x00816990
 
@@ -340,11 +375,15 @@ private:
 	int mTimeout;                   // +0x20
 	int mBytesTransferred;          // +0x24
 	cIGZMessageTarget *mListener;   // +0x28
-	char pad_0x2c[0x90 - 0x2c];
+	char pad_0x2c[0x68 - 0x2c];
+	uint16_t mDefaultPort;          // +0x68
+	cRZString mServerName;          // +0x6c
+	cRZINetSocketAddress mServerAddress;   // +0x80
 	cRZINetSocket mControlSocket;   // +0x90
 	cRZINetSocket mListenSocket;    // +0xf0
 	cRZINetSocket mDataSocket;      // +0x150
-	char pad_0x1b0[8];
+	bool mOpen;                     // +0x1b0
+	char pad_0x1b4[4];
 	int mState;                     // +0x1b8
 	int mOperation;                 // +0x1bc
 	int field_0x1c0;
@@ -361,6 +400,77 @@ private:
 	const cRZString *mThreadSecondPath;   // +0xa40
 	TokenList *mThreadList;         // +0xa44
 };
+
+class cRZNameLookup
+{
+public:
+	int Resolve(const cRZString &name, int arg2, int arg3, uint32_t *address);   // 0x0081E400
+};
+
+class cRZURL
+{
+public:
+	enum { kSchemeFTP = 5 };
+	cRZURL(const cRZString &url);      // 0x00821C60
+	~cRZURL();                         // 0x008128A0
+	int GetScheme();                   // 0x008236A0
+	const cRZString &GetServer();      // 0x00823860
+	const cRZString &GetPath();        // 0x008238D0
+	int GetPort();                     // 0x008216D0
+private:
+	char pad_0x00[0xc0];
+};
+
+class cRZCriticalSection
+{
+public:
+	virtual ~cRZCriticalSection();
+	virtual void Lock();
+	virtual void Unlock();
+};
+
+void RZMicroSleep(uint32_t microseconds);      // 0x009205A0
+
+class cFTPDownloadQueue : public cIGZMessageTarget
+{
+public:
+	struct Job
+	{
+		enum { kStatusDone = 0, kStatusServerNotFound = 3, kStatusCancelled = 7 };
+		Job();                              // 0x00812840
+		Job &operator=(const Job &other);   // 0x00813CB0
+		int mID;
+		int mStatus;              // +0x04
+		cRZString mURL;           // +0x08
+		cRZString mLocalPath;     // +0x1c
+		long mStartTime;          // +0x30
+		int mPercentDone;         // +0x34
+		int field_0x38;
+	};
+	struct ThreadContext
+	{
+		int mIndex;
+		bool mActive;             // +0x04
+		bool mQuit;               // +0x05
+		bool mCancel;             // +0x06
+		int mPauseCount;          // +0x08
+		Job *mCurrentJob;         // +0x0c
+	};
+	uint32_t RunThread(ThreadContext *context);
+private:
+	void PostJobResult(Job *job);   // 0x00812190
+
+	char pad_0x04[0x14];
+	int mTimeoutSeconds;          // +0x18
+	cRZString mDefaultLocalPath;  // +0x1c
+	std::list<Job> mJobs;         // +0x30
+	cRZNameLookup *mNameLookup;   // +0x34
+	char pad_0x38[8];
+	cRZCriticalSection mLock;     // +0x40
+	char pad_0x44[4];
+	int mThreadRunning;           // +0x48
+};
+
 
 #pragma code_seg(".text$00812AA0")
 static int FormatString(std::string &text, const char *format, ...)
@@ -955,6 +1065,146 @@ bool cFTPConnection::GetDirectoryListing(const cRZString *path, TokenList *list)
 		mDataSocket.Close();
 	Notify(0x57386930, 0, this, 0, entries, ok ? 1 : 0, 0);
 	return ok;
+}
+// The body of the integrated 0x00816AF0: RunThread() has it expanded with `false`.
+// codegen-only: forceinline, the plain member stays a call (0.562).
+#pragma code_seg()
+__forceinline bool cFTPConnection::Disconnect(bool fromThread)
+{
+	if (mState != kStateIdle)
+	{
+		if (mThreaded && !mThreadRunning && !fromThread && mListener)
+		{
+			mThreadRunning = true;
+			mState = kStateBusy;
+			mOperation = 101;
+			StartDisconnectThread();
+			return true;
+		}
+		mState = kStateDisconnecting;
+		mCommand = "QUIT\r\n";
+		if (SendCommand(cRZString(mCommand)))
+		{
+			int replyClass;
+			int replyCode;
+			WaitForReply(&replyClass, &replyCode);
+		}
+		if (mDataSocket.IsOpen())
+			mDataSocket.Close();
+		if (mListenSocket.IsOpen())
+			mListenSocket.Close();
+		if (mControlSocket.IsOpen())
+			mControlSocket.Close();
+		mState = kStateIdle;
+		if (mListener)
+		{
+			cRZAutoRefCount<cRZMessage2Standard> message(new cRZMessage2Standard());
+			message->SetType(0x57386939);
+			message->SetData1(0);
+			message->SetData2(0);
+			message->SetData3(1);
+			message->SetVoid1(this);
+			mListener->DoMessage(message);
+		}
+		if (!fromThread)
+			mThreadRunning = false;
+	}
+	return true;
+}
+#pragma code_seg(".text$00816EE0")
+uint32_t cFTPDownloadQueue::RunThread(ThreadContext *context)
+{
+	cRZINetSocketAddress address(0, 0);
+	Job job;
+	while (!context->mQuit)
+	{
+		if (context->mPauseCount > 0)
+		{
+			RZMicroSleep(1000000);
+			continue;
+		}
+		mLock.Lock();
+		if (mJobs.empty())
+		{
+			context->mActive = false;
+			mLock.Unlock();
+			break;
+		}
+		job = mJobs.front();
+		mJobs.pop_front();
+		context->mCurrentJob = &job;
+		job.mStartTime = time(0);
+		mLock.Unlock();
+
+		cRZURL url(job.mURL);
+		if (url.GetScheme() == cRZURL::kSchemeFTP)
+		{
+			cFTPConnection connection;
+			cRZString server(url.GetServer());
+			bool ok = true;
+			const char *name = server.c_str();
+			if (cRZINetSocketAddress::IsAddressNumeric(name))
+				address.SetAddress(name);
+			else
+			{
+				uint32_t serverAddress;
+				if (mNameLookup->Resolve(server, 0, 0, &serverAddress) == 1)
+					address.SetAddress(serverAddress);
+				else
+					ok = false;
+			}
+			if (ok)
+			{
+				address.SetPort(RZSwap16(url.GetPort()));
+				connection.SetOpen();
+				connection.SetListener(this);
+				connection.SetTimeout(mTimeoutSeconds * 1000);
+				connection.SetThreaded(false);
+				connection.SetMode(203);
+				connection.SetServer(address.GetAddress(), address.GetPort());
+				if (!context->mCancel && !context->mQuit)
+				{
+					// one status flag carried through the steps: the binary compares it after Connect() with the zero in bl
+					// (00817191), as cl does for a variable that is set on two paths, not for the result of the call
+					if (ok)
+						ok = connection.Connect();
+					if (ok && !context->mCancel && !context->mQuit)
+					{
+						const cRZString &path = url.GetPath();
+						cRZString fileName;
+						GetFileName(fileName, path);
+						if (job.mLocalPath.size() == 0)
+							job.mLocalPath = mDefaultLocalPath;
+						job.mLocalPath += fileName;
+						ok = connection.GetFile(&path, &job.mLocalPath);
+						connection.Disconnect(false);
+						if (ok)
+							job.mStatus = Job::kStatusDone;
+					}
+				}
+				connection.Close();
+				goto fetched;
+			}
+			job.mStatus = Job::kStatusServerNotFound;
+		}
+	fetched:
+		if (context->mCancel || context->mQuit)
+		{
+			context->mCancel = false;
+			job.mStatus = Job::kStatusCancelled;
+		}
+		if (!context->mQuit)
+		{
+			job.mPercentDone = 100;
+			PostJobResult(&job);
+		}
+		context->mCurrentJob = 0;
+	}
+	mLock.Lock();
+	mThreadRunning = 0;
+	delete context;
+	mLock.Unlock();
+	return 0;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

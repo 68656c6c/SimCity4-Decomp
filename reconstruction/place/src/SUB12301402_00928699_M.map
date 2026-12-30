@@ -1,0 +1,43 @@
+# COMDATs of src/o1/cRZLanguageUtility/SUB12301402_00928699_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_08FOAGHPD@?$CFs?9?$CFu?9?$CFu?$AA@ .rdata$00AD136C
+S ??_C@_05JJLICOJN@?$CFs?9?$CFu?$AA@ .rdata$00AD1378
+S ??_C@_08BJBNCLEO@?$CFs?5?$CFs?5?$CFu?$AA@ .rdata$00AD1380
+S ??_C@_05DNIIFBMG@?$CFs?5?$CFs?$AA@ .rdata$00AD138C
+S ??_C@_08KIEDBAFA@?$CFu?1?$CFu?1?$CFs?$AA@ .rdata$00AD1394
+S ??_C@_05OKKLLEDA@?$CFu?1?$CFs?$AA@ .rdata$00AD13A0
+S ??_C@_09HIOHBBIA@?$CFu?5?$CFs?0?5?$CFs?$AA@ .rdata$00AD13A8
+S ??_C@_0L@DOAFKADO@?$CFu?5?$CFs?4?0?5?$CFs?$AA@ .rdata$00AD13B4
+S ??_C@_06JGPHNJLA@?$CFs?4?5?$CFs?$AA@ .rdata$00AD13C0
+S ??_C@_09NNKEILBH@?$CFs?5?$CFu?0?5?$CFs?$AA@ .rdata$00AD13C8
+S ??_C@_0L@JFHFCBDG@?$CFs?4?5?$CFu?0?5?$CFs?$AA@ .rdata$00AD13D4
+S ??_C@_08DIHGLOFB@?$CFs?1?$CFu?1?$CFu?$AA@ .rdata$00AD13E0
+S ??_C@_05DDLBOGBG@?$CFs?1?$CFu?$AA@ .rdata$00AD13EC
+S ??_C@_08KJPNCHCA@?$CFs?4?$CFs?4?$CFu?$AA@ .rdata$00AD13F4
+S ??_C@_05NNFHCGPF@?$CFs?4?$CFs?$AA@ .rdata$00AD1400
+S ??_C@_08LGIIHMIB@?$CFu?4?$CFu?4?$CFs?$AA@ .rdata$00AD1408
+S ??_C@_05FCBHNDFF@?$CFu?4?$CFs?$AA@ .rdata$00AD1414
+S ??_C@_08JFNFMJPC@?$CFu?9?$CFu?9?$CFs?$AA@ .rdata$00AD141C
+S ??_C@_05EAKCHMLL@?$CFu?9?$CFs?$AA@ .rdata$00AD1428
+S ??_C@_04LADPPKPP@?$CF05u?$AA@ .rdata$00AD1430
+S ??_C@_04LBPNJAMI@?$CF04u?$AA@ .rdata$00AD1438
+S ??_C@_04LELCIGEN@?$CF03u?$AA@ .rdata$00AD1440
+S ??_C@_04LFHAOMHK@?$CF02u?$AA@ .rdata$00AD1448
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ??_7cIGZString@@6B@
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F

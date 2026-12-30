@@ -1329,6 +1329,10 @@
 /INCLUDE:??_7cCursorObj@@6B@
 /INCLUDE:??_7cDDraw@@6BcBackBufIf@@@
 /INCLUDE:??_7cDDraw@@6BcRZRefCount@@@
+/INCLUDE:??_7cDX7Thing_008DC960@@6BcIGZGDriver@@@
+/INCLUDE:??_7cDX7Thing_008DC960@@6BcIGZGDriverExtensions_008DC960@@@
+/INCLUDE:??_7cDX7Thing_008DC960@@6BcIGZGDriverSub_008DC960@@@
+/INCLUDE:??_7cDX7Thing_008DC960@@6BcRZRefCount@@@
 /INCLUDE:??_7cDXContext@nSGLDX7@@6BcIDXContext@1@@
 /INCLUDE:??_7cDXContext@nSGLDX7@@6BcRZRefCount@@@
 /INCLUDE:??_7cDebugWindow_008B2AC0@@6B@
@@ -1655,10 +1659,3 @@
 /INCLUDE:??_7cIGZSoundConfig@@6B@
 /INCLUDE:??_7cIGZSystemService@@6B@
 /INCLUDE:??_7cIGZTabsA152@@6B@
-/INCLUDE:??_7cIGZTabsB152@@6B@
-/INCLUDE:??_7cIGZTicker@@6B@
-/INCLUDE:??_7cIGZUnknownWithOne662730@@6B@
-/INCLUDE:??_7cIGZUnknownWithOne662731@@6B@
-/INCLUDE:??_7cIGZWWWSystem_008F9BED@@6B@
-/INCLUDE:??_7cIGZWinB152@@6B@
-/INCLUDE:??_7cIGZWinB@@6B@

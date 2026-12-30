@@ -1,1 +1,0 @@
-0089A099	68656c6c	Bottom of the glyph copied through a one-member struct: 8 to 4 rows. Left: only the two dead loads and the reloads of clip (0089A264, 0089A271); 33 forms of the clip test with copies do not give them. claude-opus-5-6

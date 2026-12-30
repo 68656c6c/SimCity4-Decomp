@@ -1,1 +1,0 @@
-00474A50	68656c6c	pat_prm.py reports ZERO here (move local_copy), but its text reads h as *(T volatile*)&h: not a valid match. With that form switched off the 2 rows were not solved in 420 s. claude-opus-5-6

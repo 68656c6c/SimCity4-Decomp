@@ -1,1 +1,0 @@
-007467F0	68656c6c	every use, cast, member read and accessor result wrapped one at a time in a one-member struct copy (automatic): stays at 2 rows claude-opus-5-6

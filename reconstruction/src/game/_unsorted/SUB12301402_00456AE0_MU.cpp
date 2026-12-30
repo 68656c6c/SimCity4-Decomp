@@ -1,9 +1,10 @@
-// 00456AE0: register "CN_DBSDF" for two strings through the GZ registry service
+// Callback of cSC4App::LoadRegistry (004584A0) for each entry of the "DBSegmentDirectoryFiles" section: registers the
+// entry as a directory of database segment files.
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
 
-class cIGZRegistry : public cIGZUnknown
+class cIGZRegistry_00456AE0 : public cIGZUnknown
 {
 public:
 	virtual bool Register(const cIGZString &spec) = 0;
@@ -21,29 +22,30 @@ public:
 };
 cIGZFramework *RZGetFramework();  // 0x008793EC
 
-class cRegistryPtr   // system-service pointer to cIGZRegistry
+class cRegistryPtr_00456AE0   // system-service pointer to cIGZRegistry
 {
 public:
-	cRegistryPtr() : p(0)
+	cRegistryPtr_00456AE0() : p(0)
 	{
 		cIGZFramework *fw = RZGetFramework();
 		if (fw)
 			fw->GetSystemService(0x25076B9E, 0xA237613C, (void **)&p);
 	}
-	~cRegistryPtr();   // 0x00456A60
-	cIGZRegistry *operator->() const { return p; }
-	cIGZRegistry *p;
+	~cRegistryPtr_00456AE0();   // 0x00456A60
+	cIGZRegistry_00456AE0 *operator->() const { return p; }
+	cIGZRegistry_00456AE0 *p;
 };
 
 #pragma code_seg(".text$00456AE0")
-void RegisterDBSDF(const cIGZString *a, const cIGZString *b)
+void RegisterDBSegmentDirectoryCallback_00456AE0(cRZString *key, cRZString *value, void *)
 {
-	cRegistryPtr reg;
+	cRegistryPtr_00456AE0 reg;
 	cRZString name;
-	if (reg->MakeRegistryName("CN_DBSDF", a, b, &name))
-		reg->Register(name);
+	if (!reg->MakeRegistryName("CN_DBSDF", key, value, &name))
+		return;
+	// this test is in the original, although nothing follows it: only with three ways out, each with its own destructor of
+	// name, does cl keep the vtable address in a register (00456B43)
+	if (!reg->Register(name))
+		return;
 }
 #pragma code_seg()
-// submitted: wave9-b; model claude-opus-5-5
-// fixes-bug: best draft copies the service smart pointer (SSP10 c_6 = reg), so the registry is Released twice; real types: cIGZRegistry::MakeRegistryName + Register on a cRZString
-// improves: 00456AE0

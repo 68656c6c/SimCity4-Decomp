@@ -4114,3 +4114,6 @@ date	function	new	original	grade
 2026-12-30	006D4860	cSC4NeighborsSimulator_006D4860::CreateConnection	cSC4NeighborsSimulator::CreateConnection	certain
 2026-12-30	007467F0	cSTETerrain_00744760::DoFloodFlowStep	cSTETerrain::DoFloodFlowStep	likely
 2026-12-30	009425A2	cPropertySetUint32XmlReader_009425A2::HandleEndElement	cPropertySetUint32XmlReader::HandleEndElement	certain
+2026-12-30	0044C320	cSC4App::Init	cSC4App::Init	likely
+2026-12-30	00491230	cSC4ModelMaker::CreateOccupantShadow	cSC4ModelMaker::CreateOccupantShadow	likely
+2026-12-30	00928699	cRZLanguageUtility::MakeDateString	cRZLanguageUtility::MakeDateString	certain

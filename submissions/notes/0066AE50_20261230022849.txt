@@ -1,1 +1,0 @@
-0066AE50	68656c6c	Passing the key's group through a one-member struct fixes the register order at FindSegmentByGroup (10 to 4 rows). Left: the place of 'modified = false; jmp', 23 more forms (while, for, ternary, switch, else, own Release per arm, copied flag): none better. claude-opus-5-6

@@ -1,0 +1,21 @@
+# COMDATs of src/game/cDX7Thing/SUB12301402_008DC960_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cDX7Thing_008DC960@@6BcRZRefCount@@@ .rdata$00ACC4C0
+S ??_7cDX7Thing_008DC960@@6BcIGZGDriver@@@ .rdata$00ACC4D8
+S ??_7cDX7Thing_008DC960@@6BcIGZGDriverSub_008DC960@@@ .rdata$00ACC624
+S ??_7cDX7Thing_008DC960@@6BcIGZGDriverExtensions_008DC960@@@ .rdata$00ACC634
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_7cIGZGDriverExtensions_008DC960@@6B@
+R ??_7cIGZGDriverSub_008DC960@@6B@
+R ??_7cIGZGDriver@@6B@
+R ??$_Destroy@PAV?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@YAXPAV?$vector@IV?$allocator@I@_STL@@@0@0@Z
+R ?QueryInterface@cDX7Thing_008DC960@@W3AE_NIPAPAX@Z
+R ?AddRef@cDX7Thing_008DC960@@W3AEIXZ
+R ?Release@cDX7Thing_008DC960@@W3AEIXZ
+R ?QueryInterface@cDX7Thing_008DC960@@W7AE_NIPAPAX@Z
+R ?AddRef@cDX7Thing_008DC960@@W7AEIXZ
+R ?Release@cDX7Thing_008DC960@@W7AEIXZ
+R ??_EcDX7Thing_008DC960@@WM@AEPAXI@Z
+R ?Release@cDX7Thing_008DC960@@WM@AEIXZ
+R ?AddRef@cDX7Thing_008DC960@@WM@AEIXZ

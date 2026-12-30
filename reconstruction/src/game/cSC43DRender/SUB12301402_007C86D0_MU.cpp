@@ -4,19 +4,19 @@
 #include <math.h>
 // One component of a vector: a float with its own assignment (inferred; the binary keeps the by-value copy of the fill
 // value on the stack, which a plain float never does; same in 007CC290, 005A8ED0, 005EE360).
-struct cVectorComponent
+struct cVectorComponent_007C86D0
 {
 	float value;
-	cVectorComponent() {}
-	cVectorComponent &operator=(const cVectorComponent &other) { value = other.value; return *this; }
+	cVectorComponent_007C86D0() {}
+	cVectorComponent_007C86D0 &operator=(const cVectorComponent_007C86D0 &other) { value = other.value; return *this; }
 };
-extern cVectorComponent DAT_00b4e1f8; // fill value of an unset vector component
-struct cS3DVector2
+extern cVectorComponent_007C86D0 DAT_00b4e1f8_007C86D0; // fill value of an unset vector component
+struct cS3DVector2_007C86D0
 {
-	cVectorComponent component[2];
-	cS3DVector2() { Fill(DAT_00b4e1f8); }
-	cS3DVector2(float x, float y) { component[0].value = x; component[1].value = y; }
-	void Fill(cVectorComponent value)
+	cVectorComponent_007C86D0 component[2];
+	cS3DVector2_007C86D0() { Fill(DAT_00b4e1f8_007C86D0); }
+	cS3DVector2_007C86D0(float x, float y) { component[0].value = x; component[1].value = y; }
+	void Fill(cVectorComponent_007C86D0 value)
 	{
 		component[0] = value;
 		component[1] = value;
@@ -26,42 +26,42 @@ struct cS3DVector2
 	float X() const { return component[0].value; }
 	float Y() const { return component[1].value; }
 	// codegen-only: copies the floats, not the components; known only from the bytes
-	cS3DVector2(const cS3DVector2 &other) { component[0].value = other.component[0].value; component[1].value = other.component[1].value; }
-	cS3DVector2 &operator=(const cS3DVector2 &other) { component[0] = other.component[0]; component[1] = other.component[1]; return *this; }
+	cS3DVector2_007C86D0(const cS3DVector2_007C86D0 &other) { component[0].value = other.component[0].value; component[1].value = other.component[1].value; }
+	cS3DVector2_007C86D0 &operator=(const cS3DVector2_007C86D0 &other) { component[0] = other.component[0]; component[1] = other.component[1]; return *this; }
 	// codegen-only: x is added in place and y through a new vector; known only from the bytes
-	cS3DVector2 &operator+=(const cS3DVector2 &other) { X() += other.X(); *this = cS3DVector2(X(), Y() + other.Y()); return *this; }
+	cS3DVector2_007C86D0 &operator+=(const cS3DVector2_007C86D0 &other) { X() += other.X(); *this = cS3DVector2_007C86D0(X(), Y() + other.Y()); return *this; }
 };
-inline cS3DVector2 operator+(const cS3DVector2 &a, const cS3DVector2 &b) { return cS3DVector2(a.X() + b.X(), a.Y() + b.Y()); }
-inline cS3DVector2 operator*(const cS3DVector2 &a, float scale)
+inline cS3DVector2_007C86D0 operator+(const cS3DVector2_007C86D0 &a, const cS3DVector2_007C86D0 &b) { return cS3DVector2_007C86D0(a.X() + b.X(), a.Y() + b.Y()); }
+inline cS3DVector2_007C86D0 operator*(const cS3DVector2_007C86D0 &a, float scale)
 {
-	cS3DVector2 result(0.0f, 0.0f);
+	cS3DVector2_007C86D0 result(0.0f, 0.0f);
 	result.X() = a.X() * scale;
 	result.Y() = a.Y() * scale;
 	return result;
 }
-inline cS3DVector2 operator*(const cS3DVector2 &a, const cS3DVector2 &b)
+inline cS3DVector2_007C86D0 operator*(const cS3DVector2_007C86D0 &a, const cS3DVector2_007C86D0 &b)
 {
-	cS3DVector2 result(0.0f, 0.0f);
+	cS3DVector2_007C86D0 result(0.0f, 0.0f);
 	result.X() = a.X() * b.X();
 	result.Y() = a.Y() * b.Y();
 	return result;
 }
 
-struct cRZRandom
+struct cRZRandom_007C86D0
 {
 	void Seed(unsigned int seed); // 0x00913667
 	double RandomDoubleRangeUniform(double low, double high); // 0x00913761
 };
-extern cRZRandom gShakeRandom; // 0x00B4E240
-extern std::vector<cS3DVector2> gRandomShake; // 0x00B4E224
-extern std::vector<cS3DVector2> gSineShake; // 0x00B4E230
+extern cRZRandom_007C86D0 gShakeRandom_007C86D0; // 0x00B4E240
+extern std::vector<cS3DVector2_007C86D0> gRandomShake_007C86D0; // 0x00B4E224
+extern std::vector<cS3DVector2_007C86D0> gSineShake_007C86D0; // 0x00B4E230
 
 inline int RoundToInt(float value)
 {
 	float biased = value + 12582912.0f;
 	return *reinterpret_cast<int *>(&biased) - 0x4b400000;
 }
-inline int RoundDown(float value)
+inline int RoundDown_007C86D0(float value)
 {
 	int index = RoundToInt(value - 0.5f);
 	if (value == (float)(index + 1))
@@ -70,21 +70,21 @@ inline int RoundDown(float value)
 }
 // linear interpolation in a curve of equally spaced values, t from 0 to 1
 // codegen-only: __forceinline, the original has both calls expanded in UpdateShake
-template <class V, class C> __forceinline V SampleCurve(const C &curve, float t)
+template <class V, class C> __forceinline V SampleCurve_007C86D0(const C &curve, float t)
 {
 	unsigned int last = curve.size() - 1;
 	if (last == 0)
 		return curve[0];
 	float position = (float)last * t;
-	unsigned int index = RoundDown(position);
+	unsigned int index = RoundDown_007C86D0(position);
 	float fraction = position - (float)index;
 	if (fraction > 0.0f)
-		return Interpolate(curve[index], curve[index + 1], fraction);
+		return Interpolate_007C86D0(curve[index], curve[index + 1], fraction);
 	return curve[index];
 }
 // The same for a curve of floats.
 // codegen-only: a function of its own, __forceinline, with if/else instead of early returns; known only from the bytes
-template <class C> __forceinline float SampleFloatCurve(const C &curve, float t)
+template <class C> __forceinline float SampleFloatCurve_007C86D0(const C &curve, float t)
 {
 	unsigned int last = curve.size() - 1;
 	float value;
@@ -93,78 +93,78 @@ template <class C> __forceinline float SampleFloatCurve(const C &curve, float t)
 	else
 	{
 		float position = (float)last * t;
-		unsigned int index = RoundDown(position);
+		unsigned int index = RoundDown_007C86D0(position);
 		float fraction = position - (float)index;
 		if (fraction > 0.0f)
-			value = Interpolate(curve[index], curve[index + 1], fraction);
+			value = Interpolate_007C86D0(curve[index], curve[index + 1], fraction);
 		else
 			value = curve[index];
 	}
 	return value;
 }
-inline cS3DVector2 Interpolate(const cS3DVector2 &from, const cS3DVector2 &to, float fraction) { return from * (1.0f - fraction) + to * fraction; }
+inline cS3DVector2_007C86D0 Interpolate_007C86D0(const cS3DVector2_007C86D0 &from, const cS3DVector2_007C86D0 &to, float fraction) { return from * (1.0f - fraction) + to * fraction; }
 
 // Element of the strength and speed curves. The written assignment (inferred) makes STLport copy the elements one by one
 // with __copy (0x0048C980).
-struct tCurveValue
+struct tCurveValue_007C86D0
 {
 	float value;
-	tCurveValue &operator=(const tCurveValue &other) { value = other.value; return *this; }
+	tCurveValue_007C86D0 &operator=(const tCurveValue_007C86D0 &other) { value = other.value; return *this; }
 	operator float() const { return value; }
 };
 _STLP_BEGIN_NAMESPACE
 // codegen-only: written out so that the elements go through copy(); STLport's own copy constructor gives other code
-template <> inline vector<tCurveValue>::vector(const vector<tCurveValue> &other)
-	: _Vector_base<tCurveValue, allocator<tCurveValue> >(other.size(), other.get_allocator())
+template <> inline vector<tCurveValue_007C86D0>::vector(const vector<tCurveValue_007C86D0> &other)
+	: _Vector_base<tCurveValue_007C86D0, allocator<tCurveValue_007C86D0> >(other.size(), other.get_allocator())
 {
 	this->_M_finish = copy(other.begin(), other.end(), this->_M_start);
 }
 _STLP_END_NAMESPACE
-typedef std::vector<tCurveValue> tCurve;
-inline float Interpolate(const tCurveValue &from, const tCurveValue &to, float fraction) { return (to.value - from.value) * fraction + from.value; }
+typedef std::vector<tCurveValue_007C86D0> tCurve_007C86D0;
+inline float Interpolate_007C86D0(const tCurveValue_007C86D0 &from, const tCurveValue_007C86D0 &to, float fraction) { return (to.value - from.value) * fraction + from.value; }
 
-struct cSC4ShakeDescription
+struct cSC4ShakeDescription_007C86D0
 {
 	// codegen-only: __forceinline copy constructor, the original has the member copies expanded
-	__forceinline cSC4ShakeDescription(const cSC4ShakeDescription &other)
+	__forceinline cSC4ShakeDescription_007C86D0(const cSC4ShakeDescription_007C86D0 &other)
 		: duration(other.duration), fadeOut(other.fadeOut), strength(other.strength), speed(other.speed), aspect(other.aspect), type(other.type) {}
 	float duration; // node +0x1c
 	float fadeOut; // node +0x20
-	tCurve strength; // node +0x24
-	tCurve speed; // node +0x30
+	tCurve_007C86D0 strength; // node +0x24
+	tCurve_007C86D0 speed; // node +0x30
 	float aspect; // node +0x3c
 	int type; // node +0x40, 0 random, 1 sine
 };
 
-struct cScreenShake
+struct cScreenShake_007C86D0
 {
 	float startTime; // node +0x8
 	float phase; // node +0xc
 	bool hasPosition; // node +0x10
 	float x, z; // node +0x14
-	cSC4ShakeDescription description; // node +0x1c
+	cSC4ShakeDescription_007C86D0 description; // node +0x1c
 	int id; // node +0x44
 };
 
 struct cSpinTimer { void GetElapsedTime(float *seconds); char pad_0x0[0x18]; }; // 0x00890377
-struct SC4DrawContext { char pad_0x0[0x14]; int mZoom; };
+struct SC4DrawContext_007C86D0 { char pad_0x0[0x14]; int mZoom; };
 
-struct cSC4CameraControl { char pad_0x0[0x134]; float unitsPerPixel; };
+struct cSC4CameraControl_007C86D0 { char pad_0x0[0x134]; float unitsPerPixel; };
 
-struct cS3DVector3 { float x, y, z; };
-struct SC4ViewUtilities { char pad_0x0[0x3dc]; cS3DVector3 terrainCentre; };
+struct cS3DVector3_007C86D0 { float x, y, z; };
+struct SC4ViewUtilities_007C86D0 { char pad_0x0[0x3dc]; cS3DVector3_007C86D0 terrainCentre; };
 
 class cSC43DRender
 {
 public:
 	char pad_0x0[0x8c];
-	cSC4CameraControl *cameraControl; // +0x8c
+	cSC4CameraControl_007C86D0 *cameraControl; // +0x8c
 	char pad_0x90[0x84];
-	SC4ViewUtilities *viewUtilities; // +0x114
+	SC4ViewUtilities_007C86D0 *viewUtilities; // +0x114
 	char pad_0x118[4];
-	SC4DrawContext *drawContext; // +0x11c
+	SC4DrawContext_007C86D0 *drawContext; // +0x11c
 	char pad_0x120[0x114];
-	std::list<cScreenShake> shakes; // +0x234
+	std::list<cScreenShake_007C86D0> shakes; // +0x234
 	int shakeCount; // +0x238
 	char pad_0x23c[4];
 	cSpinTimer shakeTimer; // +0x240
@@ -178,20 +178,22 @@ public:
 #pragma code_seg(".text$007C86D0")
 void cSC43DRender::UpdateShake()
 {
-	if (gRandomShake.empty())
+	if (gRandomShake_007C86D0.empty())
 	{
-		gShakeRandom.Seed(0x58);
+		gShakeRandom_007C86D0.Seed(0x58);
 		for (int i = 0; i < 64; ++i)
 		{
-			float x = (float)gShakeRandom.RandomDoubleRangeUniform(-10.0, 10.0);
-			gRandomShake.push_back(cS3DVector2(x, (float)gShakeRandom.RandomDoubleRangeUniform(-10.0, 10.0)));
+			struct { float x, y; } p; // a two-float aggregate (as `center` below): x is kept in it across the second call
+			p.x = (float)gShakeRandom_007C86D0.RandomDoubleRangeUniform(-10.0, 10.0);
+			p.y = (float)gShakeRandom_007C86D0.RandomDoubleRangeUniform(-10.0, 10.0);
+			gRandomShake_007C86D0.push_back(cS3DVector2_007C86D0(p.x, p.y));
 		}
 		for (unsigned int i = 0; i < 64; ++i)
 		{
-			cS3DVector2 point;
+			cS3DVector2_007C86D0 point;
 			point.X() = 0.0f;
 			point.Y() = (float)sin((float)i * 0.09817477f) * 10.0f;
-			gSineShake.push_back(point);
+			gSineShake_007C86D0.push_back(point);
 		}
 	}
 	shakeX = 0;
@@ -208,11 +210,11 @@ void cSC43DRender::UpdateShake()
 	shakeTimer.GetElapsedTime(&now);
 	float elapsed = now - lastShakeTime;
 	lastShakeTime = now;
-	cS3DVector2 total;
-	std::list<cScreenShake>::iterator it = shakes.begin();
+	cS3DVector2_007C86D0 total;
+	std::list<cScreenShake_007C86D0>::iterator it = shakes.begin();
 	while (it != shakes.end())
 	{
-		std::list<cScreenShake>::iterator current = it;
+		std::list<cScreenShake_007C86D0>::iterator current = it;
 		++it;
 		float age = now - current->startTime;
 		if (age > current->description.duration)
@@ -220,7 +222,7 @@ void cSC43DRender::UpdateShake()
 			shakes.erase(current);
 			continue;
 		}
-		cSC4ShakeDescription description = current->description;
+		cSC4ShakeDescription_007C86D0 description = current->description;
 		float strength = 1.0f;
 		if (current->hasPosition)
 		{
@@ -231,17 +233,17 @@ void cSC43DRender::UpdateShake()
 				continue;
 		}
 		float t = age / description.duration;
-		strength *= SampleFloatCurve(description.strength, t);
-		cS3DVector2 scale;
+		strength *= SampleFloatCurve_007C86D0(description.strength, t);
+		cS3DVector2_007C86D0 scale;
 		scale.X() = strength / description.aspect;
 		scale.Y() = strength * description.aspect;
-		current->phase += SampleFloatCurve(description.speed, t) * std::min(elapsed, age);
-		float position = current->phase / (float)gRandomShake.size();
-		float cycle = position - (float)RoundDown(position);
+		current->phase += SampleFloatCurve_007C86D0(description.speed, t) * std::min(elapsed, age);
+		float position = current->phase / (float)gRandomShake_007C86D0.size();
+		float cycle = position - (float)RoundDown_007C86D0(position);
 		if (description.type == 0)
-			total += SampleCurve<cS3DVector2>(gRandomShake, cycle) * scale;
+			total += SampleCurve_007C86D0<cS3DVector2_007C86D0>(gRandomShake_007C86D0, cycle) * scale;
 		else if (description.type == 1)
-			total += SampleCurve<cS3DVector2>(gSineShake, cycle) * scale;
+			total += SampleCurve_007C86D0<cS3DVector2_007C86D0>(gSineShake_007C86D0, cycle) * scale;
 	}
 	float zoomScale = 1.0f;
 	for (int i = 0; i < zoomSteps; ++i)
@@ -252,5 +254,3 @@ void cSC43DRender::UpdateShake()
 	shakeY = RoundToInt(total.Y());
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 007C86D0
