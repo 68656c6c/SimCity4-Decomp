@@ -1376,6 +1376,28 @@ def shared_headers(src, vas):
         return src, ''
 
 
+def shared_headers_file(src, vas):
+    """'' when the form with shared headers can be filed as a match like any other (READY for tools/keep.py, and the integrator's
+    pre-check has nothing against it), else why not, in a few words. Its trial copy under submissions/ is removed again; the
+    pre-check may note a refused source in work/intq_bad.tsv, as it does for any submit."""
+    tmp = 'submissions/match/%s_hdrtrial.cpp' % vas[0]
+    full = os.path.join(ROOT, tmp)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    try:
+        p = run([PY, os.path.join(TOOLS, 'keep.py'), '--no-list', src, tmp] + vas)
+        if not p.stdout.startswith('READY'):
+            return 'is not ready alone'
+        try:
+            import intq2
+            why = intq2.precheck(intq2.Item('%s:SUBCHECK_%s.cpp' % (tmp, vas[0])))
+        except Exception as e:      # pragma: no cover - as in submit itself: a tool problem does not decide
+            why = None
+        return 'would not integrate: %s' % ' '.join(str(why).split())[:160] if why else ''
+    finally:
+        if os.path.exists(full):
+            os.remove(full)
+
+
 def _cmd_submit(a):
     """File your work under submissions/ for a pull request. List the VAs of the functions you
     worked on (not ones that are already integrated; those are dropped).
@@ -1496,7 +1518,14 @@ def _cmd_submit(a):
     meta = '// submitted: %s%s\n' % (opts.get('--author', 'anonymous'),
                                      ('; model ' + opts['--model']) if '--model' in opts else '')
     if all(by[v]['verdict'] == 'MATCH' for v in vas) and not opts.get('--merge') and os.environ.get('SC4_SHARED_HEADERS', '1') != '0':
+        src_own = src
         src, said = shared_headers(src, vas)
+        if src != src_own:                                     # it matches with the headers: is it as fileable as the contributor's own?
+            why = shared_headers_file(src, vas)
+            if why:                                            # no: the contributor's own form is what gets filed and judged below
+                os.remove(os.path.join(ROOT, src))
+                src = src_own
+                said = '// own-types: kept (with the shared headers it matches, but %s)\n' % why
         meta += said
         if said and not as_json:
             print(said.replace('// ', '').rstrip())

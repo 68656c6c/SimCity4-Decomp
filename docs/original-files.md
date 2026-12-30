@@ -45,7 +45,8 @@ does not match.
     ./sc4 struct adopt run cRZString.h --from-include models/RZString.h     also sources that include the older header
 
 For every source that defines a type of the header (or of a project header it includes), the private definitions are taken out and
-the include put where the first one stood. `run` works in batches: it asks the object check of `./sc4 struct check` against HEAD
+the include put where the first one stood. Every other line keeps its bytes, line ending included; a blank line is dropped only
+where a definition went and one already stands before the gap. `run` works in batches: it asks the object check of `./sc4 struct check` against HEAD
 and keeps a source only when the verdict is EQUAL. All others get their bytes back; the verdict and the first difference go to
 `.local/structural/adopt/<header>.tsv`, which is then the list of sources that need a person or a model, with the reason. A source
 is not tried twice with the same text and header. Kept sources are ordinary working-tree changes: read the diff, then
@@ -57,5 +58,6 @@ inline member can change what cl does in a caller (0x0042C0E0 is such a case).
 
 The same rewrite runs in `./sc4 submit`: a match that defines types a shared header has is compiled once more with the header, and
 filed in that form when every listed function still matches (`// shared-headers:` line). Where the match is lost the private copy
-stays and the submission says so (`// own-types:`), so nobody tries it again without a reason. `SC4_SHARED_HEADERS=0` turns it off.
+stays and the submission says so (`// own-types:`), so nobody tries it again without a reason. The same holds when the form with
+the header matches but is not ready alone or fails the integrator's pre-check: the contributor's own form is filed and judged. `SC4_SHARED_HEADERS=0` turns it off.
 Of the 48 files under `submissions/` on that day, 19 defined types that a shared header has.

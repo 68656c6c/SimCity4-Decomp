@@ -21,6 +21,7 @@ under an address-suffixed name (cRZString_0067C510: the uses would have to be re
 variable (`struct T { ... } g;`).
 """
 import argparse
+import bisect
 import collections
 import hashlib
 import json
@@ -40,6 +41,8 @@ STORE = os.path.join('.local', 'structural', 'adopt')
 SOURCES = ('.cpp', '.cc', '.c')
 QUOTED = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"\n]+)"', re.M)
 PP = re.compile(r'(?m)^[ \t]*#[^\n]*')
+BLANK_END = re.compile(r'(?:\A|\n)[ \t]*\r?\n\Z')
+BLANK_START = re.compile(r'(?:[ \t]*\r?\n)*')
 
 
 def read(path, root=None):
@@ -113,27 +116,39 @@ def rewrite(raw, header, types, from_include=None, root=None):
         more = sorted(mine - own.get(name, mine))
         if more:
             info['extra'][name] = more
-    cuts = [(a, end_of_line(norm, e)) for a, e, _ in hits] + ([(swap.start(), swap.end())] if swap else [])
+    cuts = [(a, end_of_line(src.code, e)) for a, e, _ in hits] + ([(swap.start(), swap.end())] if swap else [])
     cuts.sort()
-    line = '' if header in src.includes else '#include "%s"\n' % header    # where the first thing goes, the header comes
-    cuts = [(a, e, line if i == 0 else '') for i, (a, e) in enumerate(cuts)]
+    if any(nxt[0] < cur[1] for cur, nxt in zip(cuts, cuts[1:])):
+        info['skip'] = 'definitions overlap'
+        return None, info
+    # The cuts are made in the text as it is on disk, so that every other line keeps its bytes and its own line ending.
+    ends = [m.start() - k for k, m in enumerate(re.finditer('\r\n', text))]     # where those line ends are in norm
+
+    def back(n):
+        return n + bisect.bisect_left(ends, n)
+    first = text.find('\n', back(cuts[0][0]))
+    nl = '\r\n' if (first > 0 and text[first - 1] == '\r') or (first < 0 and crlf) else '\n'
+    line = '' if header in src.includes else '#include "%s"%s' % (header, nl)    # where the first thing goes, the header comes
     out, at = [], 0
-    for a, e, put in cuts:
-        if a < at:
-            info['skip'] = 'definitions overlap'
-            return None, info
-        out += [norm[at:a], put]
+    for i, (a, e) in enumerate(cuts):
+        a, e = back(a), back(e)
+        out.append(text[at:a])
+        put = line if i == 0 else ''
+        out.append(put)
+        kept = ''.join(out)[-200:]
+        if not put and (not kept or BLANK_END.search(kept)):  # a blank line (or nothing) before the gap: those after it are not needed
+            e += len(BLANK_START.match(text, e).group(0))
         at = e
-    new = ''.join(out) + norm[at:]
-    new = re.sub(r'\n{4,}', '\n\n\n', new)
-    if new == norm:
+    new = ''.join(out) + text[at:]
+    if new == text:
         info['skip'] = 'nothing to change'
         return None, info
-    return (new.replace('\n', '\r\n') if crlf else new).encode('latin-1'), info
+    return new.encode('latin-1'), info
 
 
 def end_of_line(text, e):
-    """After a definition: the rest of its line too when only blanks follow."""
+    """After a definition: the rest of its line too when only blanks follow (text: the code, comments blanked, so that a
+    comment behind the closing `};` goes with it)."""
     q = text.find('\n', e)
     q = len(text) if q < 0 else q + 1
     return q if not text[e:q].strip() else e

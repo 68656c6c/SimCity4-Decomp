@@ -63,6 +63,27 @@ class Rewrite(Tree):
         self.assertNotIn('\n', new.replace('\r\n', ''))
         self.assertTrue(new.startswith('#include "cStr.h"\r\n'))
 
+    def test_only_the_cut_changes(self):
+        body = 'int G()\n{\n\tint a = 1;\n\n\n\n\n\treturn a;\n}\n\n\n\n\nint H();\n'      # runs of blank lines that are not ours
+        new, _ = self.rewrite('#include <map>\n\n' + COPY + '\n\n' + body)
+        self.assertEqual(new, '#include <map>\n\n#include "cStr.h"\n\n\n' + body)
+        new, _ = self.rewrite('#include "cStr.h"\n\n' + COPY + '\n\n' + body)                    # nothing put in: one blank line stays
+        self.assertEqual(new, '#include "cStr.h"\n\n' + body)
+        new, _ = self.rewrite(COPY + '\n' + body.replace('int G', '#include "cStr.h"\nint G'))      # at the top of the file
+        self.assertTrue(new.startswith('#include "cStr.h"\nint G'), new[:40])
+        self.assertTrue(new.endswith(body[7:]))
+
+    def test_comment_behind_the_definition_goes_with_it(self):
+        new, _ = self.rewrite(COPY.replace('};\n', '};   // +0x14\n') + 'int after;   // stays\n')
+        self.assertEqual(new, '#include "cStr.h"\nint after;   // stays\n')
+
+    def test_mixed_line_endings_stay(self):
+        head, tail = '// flags: o1\r\n#include <map>\n', '\nint G()\r\n{\n\treturn 1;\r\n}\n'
+        new, _ = self.rewrite(head + COPY.replace('\n', '\r\n') + tail)
+        self.assertEqual(new, head + '#include "cStr.h"\r\n' + tail)
+        new, _ = self.rewrite(head.replace('<map>\n', '<map>\r\n') + COPY + tail)                  # the copy itself ends its lines with \n
+        self.assertEqual(new, head.replace('<map>\n', '<map>\r\n') + '#include "cStr.h"\n' + tail)
+
     def test_comment_that_names_the_type(self):
         self.assertEqual(self.rewrite('// class cStr { is in the header\nint x;\n')[1]['skip'], 'defines none of its types')
 
