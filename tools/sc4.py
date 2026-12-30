@@ -24,6 +24,7 @@
     ./sc4 struct <command>              structural work on many files: check, ratchet, gate, verify, ledger, register, deal (docs/structural-review.md)
     ./sc4 struct adopt <command>        a shared header in place of private copies, kept where the objects stay equal: plan, run, show, candidates
     ./sc4 origfiles <command>           original source file, header and signature of functions (Mac debug map): build, show, units, headers, params (docs/original-files.md)
+    ./sc4 sweep <kind> plan|run|show    variants of open drafts, graded without a reader: bodies, stl, mathclass; stl census (docs/sweeps.md)
     ./sc4 review <command>              structural review: next, record, status, list, progress, history (docs/structural-review.md)
     ./sc4 status                        headline progress numbers
     ./sc4 readme                        regenerate README.md and its charts
@@ -436,6 +437,13 @@ def cmd_origfiles(a):
     build | show <VA> | units | headers | params"""
     import origfiles
     return origfiles.main(list(a))
+
+
+def cmd_sweep(a):
+    """Variants of open drafts, written under .local/sweep/ and graded without a reader (tools/sweep.py, docs/sweeps.md):
+    bodies | stl | mathclass, each with plan | run | show [VA ...] [--limit N]; stl census plan | run <set-up> | show"""
+    import sweep
+    return sweep.main(list(a))
 
 
 def cmd_names(a):
@@ -2344,7 +2352,7 @@ def cmd_release(a):
 
 cmd_submit.__doc__ = _cmd_submit.__doc__
 
-COMMANDS = {'review': cmd_review, 'struct': cmd_struct, 'origfiles': cmd_origfiles, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
+COMMANDS = {'sweep': cmd_sweep, 'review': cmd_review, 'struct': cmd_struct, 'origfiles': cmd_origfiles, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
             'note': cmd_note, 'release': cmd_release, 'status-of': cmd_status_of,
             'check': cmd_check, 'submit': cmd_submit, 'status': cmd_status, 'readme': cmd_readme,
             'integrate': cmd_integrate}
