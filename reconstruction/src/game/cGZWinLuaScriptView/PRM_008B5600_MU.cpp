@@ -29,50 +29,6 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B5600<N>) = 0
 template <> struct Fill<0> {};
 
 struct lua_State_008B5600 { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
-typedef int (*lua_CFunction)(lua_State_008B5600 *L);
-
-struct sDbgCtx_008B5600 { char pad_0xad[0x49]; char flag; char pad_0xad2[2]; int line; };
-
-// cSCLua_008B5600 slots (see LuaThreads.cpp)
-class cSCLua_008B5600 : public Fill<4>
-{
-public:
-	virtual lua_State_008B5600 *GetContext_008B5600() = 0;      // 4
-	virtual sDbgCtx_008B5600 *GetUserContext_008B5600() = 0;          // 5
-	virtual void s6_008B5600() = 0; virtual void s7_008B5600() = 0; virtual void s8_008B5600() = 0; virtual void s9_008B5600() = 0;
-	virtual int V10_008B5600() = 0;
-	virtual void s11_008B5600() = 0; virtual void s12_008B5600() = 0; virtual void s13_008B5600() = 0;
-	virtual int GetTop_008B5600() = 0;               // 14
-	virtual void SetTop(int idx) = 0;       // 15
-	virtual void PushValue_008B5600(int idx) = 0;    // 16
-	virtual void Remove(int idx) = 0;       // 17
-	virtual void Insert(int idx) = 0;       // 18
-	virtual void Pop_008B5600(int n) = 0;            // 19
-	virtual void s20_008B5600() = 0; virtual void s21_008B5600() = 0; virtual void s22_008B5600() = 0;
-	virtual int Type(int idx) = 0;          // 23
-	virtual void s24_008B5600() = 0; virtual void s25_008B5600() = 0; virtual void s26_008B5600() = 0; virtual void s27_008B5600() = 0;
-	virtual void s28_008B5600() = 0; virtual void s29_008B5600() = 0; virtual void s30_008B5600() = 0; virtual void s31_008B5600() = 0;
-	virtual void s32_008B5600() = 0; virtual void s33_008B5600() = 0; virtual void s34_008B5600() = 0; virtual void s35_008B5600() = 0;
-	virtual void s36_008B5600() = 0; virtual void s37_008B5600() = 0; virtual void s38_008B5600() = 0; virtual void s39_008B5600() = 0;
-	virtual void s40_008B5600() = 0; virtual void s41_008B5600() = 0; virtual void s42_008B5600() = 0; virtual void s43_008B5600() = 0;
-	virtual void s44_008B5600() = 0; virtual void s45_008B5600() = 0; virtual void s46_008B5600() = 0; virtual void s47_008B5600() = 0;
-	virtual void PushNil_008B5600() = 0; virtual void PushNumber_008B5600(double n) = 0; virtual void s50_008B5600() = 0;
-	virtual void PushString_008B5600(const char *s) = 0;                    // 51
-	virtual void PushCClosure_008B5600(lua_CFunction fn, int n) = 0;        // 52
-	virtual void s53_008B5600() = 0;
-	virtual void PushLightUserData_008B5600(void *p) = 0;                   // 54
-	virtual void *NewUserData_008B5600(unsigned sz) = 0;                    // 55
-	virtual void PushNewTable_008B5600() = 0;                                   // 56
-	virtual void s57_008B5600() = 0;
-	virtual void RawGet_008B5600(int idx) = 0;                              // 58
-	virtual void s59_008B5600() = 0; virtual void s60_008B5600() = 0; virtual void s61_008B5600() = 0; virtual void s62_008B5600() = 0;
-	virtual void s63_008B5600() = 0; virtual void s64_008B5600() = 0;
-	virtual void RawSet_008B5600(int idx) = 0;                              // 65
-	virtual void s66_008B5600() = 0; virtual void s67_008B5600() = 0;
-	virtual void SetMetaTable_008B5600(int idx) = 0;                        // 68
-};
-
-inline cSCLua_008B5600 *LuaHostOf_008B5600(lua_State_008B5600 *L) { return ((cSCLua_008B5600 **)L)[-1]; }
 
 class cIGZFramework : public Fill<5> { public: virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out) = 0; };
 cIGZFramework *RZGetFramework();
