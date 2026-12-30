@@ -1,3 +1,4 @@
+"/alternatename:?SetStation_004EE270@G205_H_004EF010@@QAEXHI_N@Z=?F@G212_C_004EE270@@QAEXHH_N@Z"
 "/alternatename:?SetStr@cHtmlItemZ@@QAEXPAVcRZString@@@Z=?SetColor34@cHtmlColorItemB@@QAEXABVcRZString@@@Z"
 "/alternatename:?SetString@cRZIniFile@@UAE_NABVcRZString@@00@Z$F=?WriteEntry@cRZIniFile_0091D168@@UAE_NABVcRZString@@00@Z"
 "/alternatename:?SetString@cRZIniFile_00795A00@@QAE_NABVcRZString@@00@Z=?WriteEntry@cRZIniFile_0091D168@@UAE_NABVcRZString@@00@Z"
@@ -1017,4 +1018,3 @@
 "/alternatename:?Slot63@cGZWinListBox@@UAE_NXZ=?Create@cGZKeyMessage@@UBE_NIPAPAX@Z"
 "/alternatename:?Slot63@cWindowBase_00797EC0@@UAEXXZ=?Key@cGZKeyMessage@@UBEIXZ"
 "/alternatename:?Slot64@cWindowBase_00797EC0@@UAEXXZ=?SetID@cGZWin@@UAEXI@Z"
-"/alternatename:?Slot65@cWindowBase_00797EC0@@UAEXXZ=?GetInstanceID@cGZWin@@UBEIXZ"

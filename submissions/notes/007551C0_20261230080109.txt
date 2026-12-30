@@ -1,1 +1,0 @@
-007551C0	68656c6c	007D2980 only changes eax; compiling it out of line in the same file (noinline) makes this worse (0.003 -> 0.010). claude-opus-5-6

@@ -16,11 +16,11 @@
 <text x='691' y='23' fill='#8b949e'>Set aside</text>
 <text x='16' y='61' fill='#8b949e' font-weight='600'>Game code</text>
 <text x='16' y='77' fill='#8b949e' font-size='11'>4,328.3 KB</text>
-<rect x='190.00' y='52' width='505.79' height='26' rx='3' fill='#2f9e44'><title>Integrated: 4,070.1 KB (94.04%)</title></rect>
-<rect x='697.79' y='52' width='0.50' height='26' rx='0' fill='#8fce6b'><title>Matched, not integrated: 0.9 KB (0.02%)</title></rect>
-<rect x='697.91' y='52' width='25.11' height='26' rx='3' fill='#3b8eea'><title>Near: 217.3 KB (5.02%)</title></rect>
-<rect x='725.02' y='52' width='2.54' height='26' rx='0' fill='#8b7cf0'><title>Draft: 36.4 KB (0.84%)</title></rect>
-<rect x='729.56' y='52' width='0.50' height='26' rx='0' fill='#e8963a'><title>Rough: 3.5 KB (0.08%)</title></rect>
+<rect x='190.00' y='52' width='505.80' height='26' rx='3' fill='#2f9e44'><title>Integrated: 4,070.2 KB (94.04%)</title></rect>
+<rect x='697.80' y='52' width='0.50' height='26' rx='0' fill='#8fce6b'><title>Matched, not integrated: 0.9 KB (0.02%)</title></rect>
+<rect x='697.92' y='52' width='25.11' height='26' rx='3' fill='#3b8eea'><title>Near: 217.3 KB (5.02%)</title></rect>
+<rect x='725.03' y='52' width='2.54' height='26' rx='0' fill='#8b7cf0'><title>Draft: 36.4 KB (0.84%)</title></rect>
+<rect x='729.57' y='52' width='0.50' height='26' rx='0' fill='#e8963a'><title>Rough: 3.4 KB (0.08%)</title></rect>
 <text x='742' y='64' fill='#8b949e' font-weight='600'>94.06%</text>
 <text x='742' y='78' fill='#8b949e' font-size='11'>integrated</text>
 <text x='16' y='109' fill='#8b949e' font-weight='600'>Framework incl. Miles</text>

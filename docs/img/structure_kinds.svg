@@ -2,10 +2,10 @@
 <title>Structural issues by kind</title>
 <text x='318' y='26' fill='#8b949e' text-anchor='end'>Types declared again instead of shared</text>
 <rect x='330' y='12' width='380.0' height='18' rx='3' fill='#e8963a'/>
-<text x='718.0' y='26' fill='#8b949e' font-weight='600'>50,242 (61%)</text>
+<text x='718.0' y='26' fill='#8b949e' font-weight='600'>50,243 (61%)</text>
 <text x='318' y='54' fill='#8b949e' text-anchor='end'>Leftovers of our tools: notes, generated names</text>
 <rect x='330' y='40' width='89.5' height='18' rx='3' fill='#e8963a'/>
-<text x='427.5' y='54' fill='#8b949e' font-weight='600'>11,839 (14%)</text>
+<text x='427.5' y='54' fill='#8b949e' font-weight='600'>11,840 (14%)</text>
 <text x='318' y='82' fill='#8b949e' text-anchor='end'>Placeholder members and virtual functions</text>
 <rect x='330' y='68' width='69.9' height='18' rx='3' fill='#e8963a'/>
 <text x='407.9' y='82' fill='#8b949e' font-weight='600'>9,246 (11%)</text>

@@ -41733,3 +41733,4 @@
 005B3DA0 DE5 text  # ?RenderActiveParticles@cSC4ParticlesEffect_005B3DA0@@QAEXPAVSC4DrawContext_005B3DA0@@@Z  src/game/_unsorted/SUB12182206_005AC070_MU.cpp
 00AA0CB0 11 rdata  # ??_C@_0BB@KIBLNMGM@camera_collision?$AA@  src/game/_unsorted/SUB12182206_005AC070_MU.cpp
 00AA0CFC 4 rdata  # __real@47400000  src/game/_unsorted/SUB12182206_005AC070_MU.cpp
+00449010 59 text  # ??0SC4AudioPreferences_00449010@@QAE@XZ  src/game/SC4AudioPreferences/SUB12301640_00449010_MU.cpp

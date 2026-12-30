@@ -39441,3 +39441,4 @@
 00000000 X ?ApplyFakePerspective@cSC4FakePerspective_005AD890@@QAE_NMPAUcCameraView_005AD890@@PAUcFollowedObject_005AD890@@PAUcS3DVector3_005AD890@@PAM@Z  # src/game/_unsorted/SUB12182206_005AC070_MU.cpp
 00000000 X ?ApplyWarp_005B3DA0@@YAXMABV?$vector@UtWarpWave_005B3DA0@@V?$allocator@UtWarpWave_005B3DA0@@@_STL@@@_STL@@PAUcS3DVector3_005B3DA0@@@Z  # src/game/_unsorted/SUB12182206_005AC070_MU.cpp
 00000000 X ?RenderActiveParticles@cSC4ParticlesEffect_005B3DA0@@QAEXPAVSC4DrawContext_005B3DA0@@@Z  # src/game/_unsorted/SUB12182206_005AC070_MU.cpp
+00000000 X ??0SC4AudioPreferences_00449010@@QAE@XZ  # src/game/SC4AudioPreferences/SUB12301640_00449010_MU.cpp

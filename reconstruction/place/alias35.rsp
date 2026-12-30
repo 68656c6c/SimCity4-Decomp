@@ -1,3 +1,4 @@
+"/alternatename:?Realloc92F62A_0092FB6A@Dq_92FB6A_0092FB6A@@QAEXI_N@Z=?Realloc92F62A@DqB89@@QAEXI_N@Z"
 "/alternatename:?Realloc@cRZLockedPool@@QAEPAXPAXI@Z=?Realloc@cRZMessagePoolService@@QAEPAXPAXI@Z"
 "/alternatename:?Realloc@sTexLevel_008DF870@@QAE_NIE@Z=?Realloc@cDX7SlotMap@@QAE_NIE@Z"
 "/alternatename:?ReallocateSourceData_00899AAB@cGZFont_00899AAB@@UAE_NPAVCachedBitmapData_00899AAB@@KK@Z=?GrowMatrix@@YG_NPAUGrowBuf@@II@Z"
@@ -1007,4 +1008,3 @@
 "/alternatename:?Reserve@G176_D_00560250@@QAEXHH@Z=?_M_reallocate_map@?$deque@UG257F_006DB4A0@@V?$allocator@UG257F_006DB4A0@@@_STL@@@_STL@@IAEXI_N@Z"
 "/alternatename:?Reserve@G75_00574830@@QAEXH@Z=?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z"
 "/alternatename:?Reserve@G_6C7020@@QAEXIH@Z=?_M_reallocate_map@?$deque@UG257F_006DB4A0@@V?$allocator@UG257F_006DB4A0@@@_STL@@@_STL@@IAEXI_N@Z"
-"/alternatename:?Reserve@SStr876_007F0840_007F0840@@QAEXI@Z=?FUN_0040f1b0@@YIXPAHHI@Z"

@@ -1,4 +1,4 @@
-void __cdecl RZMemSet(void *dst, unsigned char value, unsigned int size);   // 0x0090FFB1
+void __cdecl RZMemSet_00449010(void *dst, unsigned char value, unsigned int size);   // 0x0090FFB1
 
 // The names of the members are not known.
 struct tAudioFormatPreferences_00449010
@@ -24,7 +24,7 @@ struct tAudioFormatPreferences_00449010
 	}
 };
 
-struct SC4AudioPreferences
+struct SC4AudioPreferences_00449010
 {
 	bool enabled;
 	int bufferSize;
@@ -35,18 +35,18 @@ struct SC4AudioPreferences
 	bool flag65;
 	bool flag66;
 
-	SC4AudioPreferences();
+	SC4AudioPreferences_00449010();
 };
 
 #pragma code_seg(".text$00449010")
-SC4AudioPreferences::SC4AudioPreferences()
+SC4AudioPreferences_00449010::SC4AudioPreferences_00449010()
 	: enabled(true), bufferSize(1024)
 {
 	flag64 = false;
 	flag65 = true;
 	flag66 = true;
-	RZMemSet(flags28, true, sizeof(flags28));
-	RZMemSet(flags46, true, sizeof(flags46));
+	RZMemSet_00449010(flags28, true, sizeof(flags28));
+	RZMemSet_00449010(flags46, true, sizeof(flags46));
 }
 #pragma code_seg()
 // submitted: 68656c6c; model claude-opus-5-6
