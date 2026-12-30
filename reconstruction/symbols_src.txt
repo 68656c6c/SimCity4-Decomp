@@ -37354,14 +37354,6 @@
 00000000 X ?SetElapsedTime@cRZTimer@@QAEX_K@Z  # src/o1/cRZTimer/RZTimer.cpp
 00000000 X ?Start@cSpinTimer@@QAEXXZ  # src/o1/cRZTimer/RZTimer.cpp
 00000000 X ?Stop@cRZTimer@@QAEXXZ  # src/o1/cRZTimer/RZTimer.cpp
-00000000 X ?ConvertVertex@cTriangleQueue@nSGLDX7@@QAEXPAUcRasterVertex@2@PBUcSourceVertex@2@@Z  # src/game/cFullObj/SGLMMXRaster.cpp
-00000000 X ?Fn8DD8B0@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
-00000000 X ?Fn8DE010@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
-00000000 X ?Fn8DE130@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
-00000000 X ?Fn8DE290@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
-00000000 X ?Frag8DD680@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
-00000000 X ?Frag8DD760@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
-00000000 X ?QueueTriangle@cTriangleQueue@nSGLDX7@@QAEXPBUcSourceVertex@2@00@Z  # src/game/cFullObj/SGLMMXRaster.cpp
 00000000 X ?SetTarget@cSC4ParticlesEffect_005B3870@@UAEXABUVec3_005B3870@@@Z  # src/game/cSC4ParticlesEffect/SUB12281730_005B3870_MU.cpp
 00000000 X ?UpdateBuildings@cSC4CivicBuildingSimulator_0069E010@@QAEXXZ  # src/game/cSC4CivicBuildingSimulator/SUB12281730_0069E010_MU.cpp
 00000000 X ?ReadSimulatorTunableValues@cSC4TrafficSimulator_00716AE0@@QAEXXZ  # src/game/cSC4TrafficSimulator/SUB12281730_00716AE0_MU.cpp
@@ -39471,3 +39463,12 @@
 00000000 X ?RenderActiveParticles@cSC4ModelBasedParticlesEffect_005ADD50@@QAEXPAUSC4DrawContext_005ADD50@@@Z  # src/game/cSC4ModelBasedParticlesEffect/SUB12301753_005ADD50_MU.cpp
 00000000 X ?SetGradientTransform@cGZDrawContextRenderToBuffer@@QAEXPAY03$$CBMMM@Z  # src/game/cGZDrawContextRenderToBuffer/SUB12302104_0082FDB0_MU.cpp
 00000000 X __real@416fe00000000000  # src/game/cGZDrawContextRenderToBuffer/SUB12302104_0082FDB0_MU.cpp
+00000000 X ?ConvertVertex@cTriangleQueue@nSGLDX7@@QAEXPAUcRasterVertex@2@PBUcSourceVertex@2@@Z  # src/game/cFullObj/SGLMMXRaster.cpp
+00000000 X ?DrawQuad@nSGLDX7@@YGXPBUcSourceVertex@1@000@Z  # src/game/cFullObj/SGLMMXRaster.cpp
+00000000 X ?Fn8DD8B0@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
+00000000 X ?Fn8DE010@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
+00000000 X ?Fn8DE130@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
+00000000 X ?Fn8DE290@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
+00000000 X ?Frag8DD680@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
+00000000 X ?Frag8DD760@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
+00000000 X ?QueueTriangle@cTriangleQueue@nSGLDX7@@QAEXPBUcSourceVertex@2@00@Z  # src/game/cFullObj/SGLMMXRaster.cpp

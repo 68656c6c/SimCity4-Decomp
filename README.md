@@ -10,7 +10,7 @@ goal is idiomatic, well-structured C++ with meaningful names, which people can r
 
 ![Share of the executable that matches](docs/img/overview_matching.svg)
 
-6,060.7 KB of 6,449.9 KB of code. The target is all of it.
+6,060.8 KB of 6,449.9 KB of code. The target is all of it.
 
 **2. Structural: is it built the way a C++ programmer would build it?**
 
@@ -42,12 +42,12 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 
 | Functions | Share |
 | --- | ---: |
-| No issue found | 22.07% |
+| No issue found | 22.06% |
 | Issues only in the types and declarations they use | 57.75% |
 | Issues in their own code | 20.18% |
 
-- **Counted by scripts:** 81,785 issues in 26,285 functions, 3,111 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 26,577 came with new functions, 9,715 appeared in existing ones, 15,738 were resolved.
+- **Counted by scripts:** 81,789 issues in 26,286 functions, 3,112 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 26,579 came with new functions, 9,717 appeared in existing ones, 15,738 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -59,7 +59,7 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 | --- | --- | ---: | ---: |
 | Original, 90%+ sure | the original name, at least 90% likely | 7,409 | 25.22% |
 | Probably original | some evidence for it, but weaker or not measured | 1,439 | 4.90% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,873 | 33.61% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,874 | 33.61% |
 | Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,568 | 8.74% |
 | No real name | made by a tool, or says little (`F`, `tmp`) | 8,090 | 27.54% |
 
@@ -69,15 +69,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 5,125 | 1,787 | 17,381 | 72% |
+| Functions | 5,125 | 1,787 | 17,382 | 72% |
 | Types | 27,708 | 2,019 | 15,581 | 34% |
 | Members | 21,020 | 17,122 | 34,747 | 48% |
 | Virtual methods | 15,951 | 1,984 | 20,660 | 54% |
-| Parameters | 4,572 | 19,288 | 26,401 | 53% |
-| Locals | 4,471 | 30,579 | 50,565 | 59% |
-| Globals | 3,769 | 13 | 1,283 | 25% |
+| Parameters | 4,572 | 19,292 | 26,401 | 53% |
+| Locals | 4,471 | 30,579 | 50,566 | 59% |
+| Globals | 3,769 | 13 | 1,284 | 25% |
 | Other | 477 | 180 | 5,129 | 89% |
-| **All** | 83,093 | 72,972 | 171,747 | 52% |
+| **All** | 83,093 | 72,976 | 171,750 | 52% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -102,7 +102,7 @@ For another 1,722 functions there is only an estimate; they are not in the table
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 4,091.9 KB of 4,328.2 KB | **94.54%** | 19,438 of 19,562 |
 | Game code near or better | 4,297.4 KB | 99.29% | 19,542 |
-| Whole executable integrated | 6,060.7 KB of 6,449.9 KB | 93.97% | 35,428 of 35,649 |
+| Whole executable integrated | 6,060.8 KB of 6,449.9 KB | 93.97% | 35,429 of 35,649 |
 
 "Integrated" counts functions merged into the source tree plus 1.9 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -111,7 +111,7 @@ For another 1,722 functions there is only an estimate; they are not in the table
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x864B60) | 19,562 | 4,328.2 | 94.54% | 99.29% | 0.8 | 205.5 | 27.9 | 2.8 | 0.1 | 0.0 |
-| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 94.34% | 99.25% | 1.1 | 73.3 | 8.9 | 2.3 | 0.0 | 0.0 |
+| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 94.35% | 99.25% | 1.1 | 73.3 | 8.8 | 2.3 | 0.0 | 0.0 |
 | Libraries and runtime (elsewhere) | 3,742 | 626.2 | 89.10% | 96.27% | 0.0 | 44.9 | 8.8 | 13.2 | 1.3 | 0.0 |
 
 <details>

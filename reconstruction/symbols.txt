@@ -64387,3 +64387,4 @@
 00B43CCC D ?DAT_00b43ccc_00690E80@@3PAVcIGZMessageServer2_00690E80@@A
 00880F50 D ?LuaExchangeProperty_00881650@@YAHPAUlua_State@@@Z
 00881260 D ?LuaCallScriptMethod_00881650@@YAHPAUlua_State@@@Z
+008E05D0 F ?AddTriangle@cTriangleQueue@nSGLDX7@@QAEXPBUcRasterVertex@2@00@Z

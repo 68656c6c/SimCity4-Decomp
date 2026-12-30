@@ -21796,6 +21796,7 @@ $L6758
 ?AddTri_005AA3A0@Builder@@QAEXPAUPosVec_005AA3A0@@PAUPairVec_005AA3A0@@PAUTri_005AA3A0@@MI@Z
 ?AddTriangle@cSC4NetworkOccupant_0061C800@@QAEXPBUcS3DVector3_0061C800@@PBUcS3DVector2_0061C800@@PBHI@Z
 ?AddTriangle@cSC4TriangleParticlesEffect_005A9820@@QAEXPBUcS3DVector3_005A9820@@PBUcS3DVector2_005A9820@@PBHE@Z
+?AddTriangle@cTriangleQueue@nSGLDX7@@QAEXPBUcRasterVertex@2@00@Z
 ?AddTriangle@cTriangleQueue_008E05D0@@QAEXPBUcRasterVertex_008E05D0@@00@Z
 ?AddTriangle_005A9FF0@cSC4TriangleParticlesEffect_005A9FF0@@QAEXPBUcS3DVector3_005A9FF0@@PBUcS3DVector2_005A9FF0@@PBHE@Z
 ?AddTriangles@cColorMeshClipper_006187D0@@QAEXPBGHH@Z
@@ -35386,6 +35387,7 @@ $L6758
 ?DrawPrimsIndexed@g22a_DC_0061A850@@QAEXHHPAF@Z
 ?DrawPrimsIndexedUsingVertBuf@VB_00752240_00752240@@QAEXHHH@Z
 ?DrawQuad@@YAHPBUsQuad@@PBE@Z
+?DrawQuad@nSGLDX7@@YGXPBUcSourceVertex@1@000@Z
 ?DrawQuadFlat@@YAHPBUsQuad@@PBE@Z
 ?DrawRange@SC4DrawContext_007543C0@@QAEXHHHH@Z
 ?DrawRect@OverlayMgr20@@QAEXHPBURect20@@@Z

@@ -1067,6 +1067,7 @@ class cTriangleQueue
 public:
 	void Flush();                                                    // 0x008E0100
 	void ConvertVertex(cRasterVertex *out, const cSourceVertex *in); // 0x008DFE70
+	void AddTriangle(const cRasterVertex *a, const cRasterVertex *b, const cRasterVertex *c);     // 0x008E05D0
 	void QueueTriangle(const cSourceVertex *a, const cSourceVertex *b, const cSourceVertex *c);   // 0x008E06E0
 
 	uint8_t pad_0x00[0x14];
@@ -1140,6 +1141,24 @@ void cTriangleQueue::QueueTriangle(const cSourceVertex *a, const cSourceVertex *
 	slot->v54 = vA4;
 	++queuedCount;
 }
+
+#pragma code_seg(".text$008E0FE0")
+// Static, and behind ConvertVertex: only so does the compiler know that the calls below change neither this pointer nor ecx.
+static cTriangleQueue *gTriangleQueue;   // 0x00B5CA98
+
+// Queues the quad a, b, c, d as the triangles a, b, d and d, b, c.
+void __stdcall DrawQuad(const cSourceVertex *a, const cSourceVertex *b, const cSourceVertex *c, const cSourceVertex *d)
+{
+	cRasterVertex corner[4];
+	gTriangleQueue->ConvertVertex(&corner[0], a);
+	gTriangleQueue->ConvertVertex(&corner[1], b);
+	gTriangleQueue->ConvertVertex(&corner[2], c);
+	gTriangleQueue->ConvertVertex(&corner[3], d);
+	gTriangleQueue->AddTriangle(&corner[0], &corner[1], &corner[3]);
+	gTriangleQueue->AddTriangle(&corner[3], &corner[1], &corner[2]);
+}
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// submitted: noratheexplora (008E0FE0, the exact text, 27 Dec 2026)
+// submitted: 68656c6c; model claude-opus-5-6 (008E0FE0, the recipe for this file)
