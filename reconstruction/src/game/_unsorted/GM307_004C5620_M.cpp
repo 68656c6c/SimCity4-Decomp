@@ -1,27 +1,74 @@
-struct Ref_004C5620 { virtual void v0(); virtual void AddRef(); virtual void Release(); };
-struct Obj_004C5620 {
-    void *volatile vt0; int p4; void *volatile vt8; void *volatile vtc; Ref_004C5620 *volatile r; int volatile f14;
-    Obj_004C5620 *Ctor(Ref_004C5620 *x);
-};
-void __fastcall BaseCtor_90da1e(Obj_004C5620*);
-#pragma code_seg(".text$004C5620")
-Obj_004C5620 *Obj_004C5620::Ctor(Ref_004C5620 *x)
+class cIUnknown_004C5620
 {
-    BaseCtor_90da1e(this);
-    vt8 = (void*)0xa83524;
-    vtc = (void*)0xa81174;
-    vt0 = (void*)0xa90b6c;
-    vt8 = (void*)0xa90b58;
-    vtc = (void*)0xa90b48;
-    r = 0;
-    f14 = 0;
-    Ref_004C5620 *old = r;
-    if (x != old) {
-        if (x) x->AddRef();
-        r = x;
-        if (old) old->Release();
-    }
-    r->AddRef();
-    return this;
+public:
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+};
+
+struct tAutoPtr_004C5620
+{
+	tAutoPtr_004C5620() : object(0) {}
+	~tAutoPtr_004C5620() { if (object) object->Release(); }
+	tAutoPtr_004C5620 &operator=(cIUnknown_004C5620 *other)
+	{
+		cIUnknown_004C5620 *old = object;
+		if (other != old)
+		{
+			if (other)
+				other->AddRef();
+			object = other;
+			if (old)
+				old->Release();
+		}
+		return *this;
+	}
+	cIUnknown_004C5620 *object;
+};
+
+// reference counting base, 8 bytes
+class cRZUnknown_004C5620
+{
+public:
+	cRZUnknown_004C5620();
+	~cRZUnknown_004C5620();
+	virtual void UnknownMethod();
+
+private:
+	int refCount;
+};
+
+class cInterfaceA_004C5620
+{
+public:
+	virtual void MethodA();
+};
+
+class cInterfaceB_004C5620
+{
+public:
+	virtual void MethodB();
+};
+
+class cObject_004C5620 : public cRZUnknown_004C5620, public cInterfaceA_004C5620, public cInterfaceB_004C5620
+{
+public:
+	cObject_004C5620(cIUnknown_004C5620 *owner);
+	virtual void UnknownMethod();
+	virtual void MethodA();
+	virtual void MethodB();
+
+private:
+	tAutoPtr_004C5620 owner;   // +0x10
+	int value;          // +0x14
+};
+
+#pragma code_seg(".text$004C5620")
+cObject_004C5620::cObject_004C5620(cIUnknown_004C5620 *newOwner)
+	: value(0)
+{
+	owner = newOwner;
+	owner.object->AddRef();
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

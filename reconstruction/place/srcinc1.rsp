@@ -400,6 +400,11 @@
 /INCLUDE:??_7?$num_get@GV?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@6B@
 /INCLUDE:??_7?$num_put@DV?$ostreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@@_STL@@6B@
 /INCLUDE:??_7?$num_put@GV?$ostreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@@_STL@@6B@
+/INCLUDE:??_7?$tObject_00797EC0@$0A@@@6BcInterfaceA_00797EC0@@@
+/INCLUDE:??_7?$tObject_00797EC0@$0A@@@6BcRZUnknown_00797EC0@@@
+/INCLUDE:??_7?$tObject_00797EC0@$0A@@@6BcWindowBase_00797EC0@@@
+/INCLUDE:??_7?$tObject_007B5300@$0A@@@6BcInterfaceA_007B5300@@@
+/INCLUDE:??_7?$tObject_007B5300@$0A@@@6BcRZUnknown_007B5300@@@
 /INCLUDE:??_7?$tSndValue@H$0MCGEHBC@@@6B@
 /INCLUDE:??_7?$tSndValue@I$0OLGBOEPH@@@6B@
 /INCLUDE:??_7?$tSndValue@M$0KLMHIHAI@@@6B@
@@ -1624,14 +1629,3 @@
 /INCLUDE:??_7cIF101B@@6B@
 /INCLUDE:??_7cIFA0@@6B@
 /INCLUDE:??_7cIFA1@@6B@
-/INCLUDE:??_7cIFA2@@6B@
-/INCLUDE:??_7cIFA3@@6B@
-/INCLUDE:??_7cIFA4@@6B@
-/INCLUDE:??_7cIFace1@@6B@
-/INCLUDE:??_7cIFace2@@6B@
-/INCLUDE:??_7cIFaceB@@6B@
-/INCLUDE:??_7cIGZAlphaBlt@@6B@
-/INCLUDE:??_7cIGZApp@@6B@
-/INCLUDE:??_7cIGZBufferClient_009916E0@@6B@
-/INCLUDE:??_7cIGZBufferGLCache_009916E0@@6B@
-/INCLUDE:??_7cIGZCanvas@@6B@

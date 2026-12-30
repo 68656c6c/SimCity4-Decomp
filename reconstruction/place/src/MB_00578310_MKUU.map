@@ -1,1 +1,3 @@
 # COMDATs of src/game/cSC4DisasterManagerVolcano/MB_00578310_MKUU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

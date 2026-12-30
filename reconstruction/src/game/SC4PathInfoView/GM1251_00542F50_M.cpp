@@ -1,26 +1,53 @@
-//@@block 00542F50
-extern char PTR_PTR_00a881c0, PTR_FUN_00a99f48, PTR_FUN_00a99f30;
-struct B0_00542F50 { void *vt; __forceinline B0_00542F50() { vt = &PTR_PTR_00a881c0; } };
-struct RZU_00542F50 { int vt; int rc; RZU_00542F50(); };
-struct M_00542F50 : B0_00542F50, RZU_00542F50 {
-    volatile char c, d;
-    __forceinline M_00542F50() : c(0), d(0)
-    {
-        volatile int *w = (volatile int *)this;
-        w[0] = (int)&PTR_FUN_00a99f48;
-        w[1] = (int)&PTR_FUN_00a99f30;
-    }
+class cInterfaceA_00542F50
+{
+public:
+	virtual void MethodA();
 };
-struct S_00542F50 : M_00542F50 {
-    int f10, f14, f18;
-    S_00542F50();
+
+// reference counting base, 8 bytes
+class cRZUnknown_00542F50
+{
+public:
+	cRZUnknown_00542F50();
+	~cRZUnknown_00542F50();
+	virtual void UnknownMethod();
+
+private:
+	int refCount;
 };
+
+class cPartBase_00542F50 : public cInterfaceA_00542F50, public cRZUnknown_00542F50
+{
+public:
+	cPartBase_00542F50() : flag1(false), flag2(false) {}
+	virtual void MethodA();
+	virtual void UnknownMethod();
+
+private:
+	bool flag1;   // +0x0c
+	bool flag2;
+};
+
+struct tSelection_00542F50
+{
+	tSelection_00542F50() : first(0), second(0), index(-1) {}
+	int first;
+	int second;
+	int index;
+};
+
+class cObject_00542F50 : public cPartBase_00542F50
+{
+public:
+	cObject_00542F50();
+
+private:
+	tSelection_00542F50 selection;   // +0x10
+};
+
 #pragma code_seg(".text$00542F50")
-S_00542F50::S_00542F50() : f10(0), f14(0), f18(-1)
+cObject_00542F50::cObject_00542F50()
 {
 }
 #pragma code_seg()
-
-
-
-
+// submitted: 68656c6c; model claude-opus-5-6
