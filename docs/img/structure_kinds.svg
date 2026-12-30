@@ -5,7 +5,7 @@
 <text x='718.0' y='26' fill='#8b949e' font-weight='600'>49,097 (60%)</text>
 <text x='318' y='54' fill='#8b949e' text-anchor='end'>Leftovers of our tools: notes, generated names</text>
 <rect x='330' y='40' width='91.7' height='18' rx='3' fill='#e8963a'/>
-<text x='429.7' y='54' fill='#8b949e' font-weight='600'>11,853 (14%)</text>
+<text x='429.7' y='54' fill='#8b949e' font-weight='600'>11,842 (14%)</text>
 <text x='318' y='82' fill='#8b949e' text-anchor='end'>Placeholder members and virtual functions</text>
 <rect x='330' y='68' width='71.6' height='18' rx='3' fill='#e8963a'/>
 <text x='409.6' y='82' fill='#8b949e' font-weight='600'>9,248 (11%)</text>
@@ -16,8 +16,8 @@
 <rect x='330' y='124' width='28.7' height='18' rx='3' fill='#e8963a'/>
 <text x='366.7' y='138' fill='#8b949e' font-weight='600'>3,707 (5%)</text>
 <text x='318' y='166' fill='#8b949e' text-anchor='end'>Code that only steers the compiler</text>
-<rect x='330' y='152' width='15.7' height='18' rx='3' fill='#e8963a'/>
-<text x='353.7' y='166' fill='#8b949e' font-weight='600'>2,025 (2%)</text>
+<rect x='330' y='152' width='15.5' height='18' rx='3' fill='#e8963a'/>
+<text x='353.5' y='166' fill='#8b949e' font-weight='600'>2,001 (2%)</text>
 <text x='318' y='194' fill='#8b949e' text-anchor='end'>Unused declarations</text>
 <rect x='330' y='180' width='3.8' height='18' rx='3' fill='#e8963a'/>
 <text x='341.8' y='194' fill='#8b949e' font-weight='600'>488 (1%)</text>
