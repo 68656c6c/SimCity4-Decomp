@@ -8,6 +8,9 @@
     ./sc4 asm <VA> [--from A] [--to B]  the original assembly of a function (or part of it)
     ./sc4 bytes <ADDR> [N] [--dwords]   raw bytes of the original exe (jump tables, constants)
     ./sc4 queues                        the queues `next` picks from, with sizes
+    ./sc4 parked [list|why <VA>]        functions the stop rule keeps out of `next` (three notes without a gain
+                                        or with the same residue; tools/tried.py), and why
+    ./sc4 equiv rescan|show <VA>|stats  stored verdicts of the equivalence prover, shown in packets (tools/eqscan.py)
     ./sc4 packet <VA> [VA ...] [--notes]  packet + start file for any function (a caller, a sibling);
                                         --notes prints every recorded note in full
     ./sc4 status-of <VA ...|FILE|->     status, size, rel, best file, integrated source of many VAs at once
@@ -340,6 +343,41 @@ def excluded(include_released=False, asm_too=True):
     return ex
 
 
+def parked_for(db, a=()):
+    """{VA: reason} of the functions the stop rule keeps out of the pools (tools/tried.py: three dated notes
+    without a gain since the last gain, or naming the same residue). {} when the caller asks for them
+    (--parked, or --lever "<name>": a new lever for exactly that blocker), with SC4_PARKED=0, and whenever
+    the notes cannot be read: this never stops a deal."""
+    if '--parked' in a or '--lever' in a or os.environ.get('SC4_PARKED') == '0':
+        return {}
+    try:
+        import tried
+        return tried.parked_map(db, ROOT)
+    except Exception as e:
+        print('parked: not applied (%s)' % e, file=sys.stderr)
+        return {}
+
+
+def cmd_parked(a):
+    """Functions the stop rule of docs/coordinator.md keeps out of `next` (tools/tried.py has the exact rule):
+    list [--all]   parked open game functions (--all: every region) with the reason
+    why <VA> ...   every note of a function with its class (gain, nogain, skip, fix, other) and the verdict
+    sample [N] [--seed S]   N random notes with their class, to judge the rules
+    Deal them all the same with ./sc4 next --parked, or --lever "<name>" when you have a new lever."""
+    import tried
+    return tried.main(list(a) or ['list'])
+
+
+def cmd_equiv(a):
+    """Stored verdicts of the equivalence prover (tools/eqscan.py; the prover itself is tools/equiv.py):
+    rescan [status ...] [--region game] [--max N]   run the scanner over the open pool and store its rows
+                   with the hash of each draft in work/equiv_open.tsv (needs the build container)
+    show <VA> ...  the packet line of a function ("proven equivalent: residue only", or the located difference)
+    stats          how many stored rows are about a current best draft"""
+    import eqscan
+    return eqscan.main(list(a))
+
+
 # ----------------------------------------------------------------- advisory claims (tools/claims.py)
 # Optional: one GitHub discussion thread tells workers which functions others started. Everything here fails
 # open: any problem turns claims off for the rest of the run and never prints a traceback.
@@ -577,12 +615,15 @@ def cmd_status_of(a):
 
 def cmd_queues(a):
     db, ex = fndb(), excluded()
+    parked = set(parked_for(db, a)) - ex
+    ex |= parked
     rows = queue_rows(db, ex)
     as_json = '--json' in a
     data = [{'queue': n, 'functions': len(rows[n]), 'bytes': sum(s for _, s, _ in rows[n]), 'about': d}
             for n, _, _, _, d in QUEUES]
     lanes = lane_counts(db, ex, rows)
-    out({'queues': data, 'lanes': lanes}, as_json, '\n'.join('%-12s %5d functions %8d B  %s' % (
+    out({'queues': data, 'lanes': lanes, 'parked': len(parked)}, as_json, ('%d parked functions are left out (./sc4 parked; '
+        'counted in with --parked)\n' % len(parked) if parked else '') + '\n'.join('%-12s %5d functions %8d B  %s' % (
         d['queue'], d['functions'], d['bytes'], d['about']) for d in data) + ''.join(
         '\nlane %-8s%5d functions %8d B  ./sc4 next --lane %s%s' % (
             l['lane'], l['functions'], l['bytes'], l['lane'], ': ' + l['about'] if l['about'] else '') for l in lanes))
@@ -701,6 +742,10 @@ def cmd_next(a):
     --handle H   your handle for work sharing (default $SC4_HANDLE or git user.name; use your GitHub login):
                  functions whose home is another recently active contributor are dealt last
     --no-share   deal without work sharing (also SC4_SHARE=0)
+    --parked     also deal parked functions: three notes without a gain or with the same residue take a
+                 function out of every pool (./sc4 parked list|why <VA>; SC4_PARKED=0 turns the rule off)
+    --lever "<name>"  the same, for a worker who has a new lever for exactly that blocker; the name is
+                 written to the output and the batch index so that the note can say what it did
     --no-claims  do not read or post advisory work claims (also SC4_CLAIMS=0; see ./sc4 claims)"""
     as_json = '--json' in a
     opt = lambda k, d=None: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else d
@@ -708,6 +753,8 @@ def cmd_next(a):
     stale_hint()
     db = fndb()
     ex = excluded('--include-released' in a)
+    parked = parked_for(db, a)          # {} with --parked, --lever or SC4_PARKED=0
+    ex |= set(parked)
     rows = queue_rows(db, ex)
     pref, share_info = share_order(a, db)
     pref = pref or (lambda vas: vas)
@@ -724,7 +771,11 @@ def cmd_next(a):
     if opt('--from'):
         # an explicit list may name asm-allowed (MMX) functions: those are left out of the queues only
         exf = excluded('--include-released' in a, asm_too=False)
-        cand = pref([v for v in va_list_ordered(opt('--from')) if v in db and v not in exf])[:nb]
+        listed = [v for v in va_list_ordered(opt('--from')) if v in db and v not in exf]
+        if any(v in parked for v in listed):
+            print('parked: left out %d function(s) of the list (./sc4 parked why <VA>; --parked or --lever "<name>" '
+                  'deals them)' % sum(v in parked for v in listed), file=sys.stderr)
+        cand = pref([v for v in listed if v not in parked])[:nb]
         name = 'list ' + opt('--from')
     elif opt('--lane'):
         lane = opt('--lane')
@@ -786,6 +837,8 @@ def cmd_next(a):
             i['share'] = share_info
         if i['va'] in li:
             i['lane'], i['kind'], i['diff_lines'] = li[i['va']]
+        if opt('--lever'):
+            i['lever'] = opt('--lever')
     chk = lambda i: './sc4 check %s, edit until every function you keep is MATCH, then ./sc4 submit %s %s' % (
         (i['start_file'] or '.local/work/%s/%s.cpp' % (i['va'], i['va']),) * 2 + (i['va'],))
     if nb == 1:
@@ -806,6 +859,8 @@ def cmd_next(a):
     idx = os.path.join(LOCAL, 'batch_%s_%d.txt' % (__import__('time').strftime('%m%d%H%M%S'), os.getpid()))
     with open(idx, 'w', encoding='utf-8', newline='\n') as f:
         f.write('# batch from %s: %d functions. Work them in order; one packet at a time.\n' % (name, len(infos)))
+        if opt('--lever'):
+            f.write('# lever: %s (parked functions are dealt for it: name it in every note)\n' % opt('--lever'))
         f.write('# va\tsize\tstatus\tkind\tdiff_lines\ttried\tpacket\tstart_file\n')
         for i in infos:
             tried = len([t for t in (db[i['va']].get('tried') or '').split(' | ') if t.strip()])
@@ -2356,6 +2411,7 @@ COMMANDS = {'sweep': cmd_sweep, 'review': cmd_review, 'struct': cmd_struct, 'ori
             'note': cmd_note, 'release': cmd_release, 'status-of': cmd_status_of,
             'check': cmd_check, 'submit': cmd_submit, 'status': cmd_status, 'readme': cmd_readme,
             'integrate': cmd_integrate}
+COMMANDS.update({'parked': cmd_parked, 'equiv': cmd_equiv})
 
 if __name__ == '__main__':
     if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:

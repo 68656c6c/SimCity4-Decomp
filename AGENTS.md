@@ -48,6 +48,10 @@ during a long one. Functions get integrated all the time; with a stale checkout
   withheld, the rest follow). Set `--handle <github login>` or `SC4_HANDLE` if your git `user.name` is not
   your GitHub login; `--no-share` or `SC4_SHARE=0` turns it off. It also reminds you to `git pull` when
   your checkout is old.
+- `next` leaves out **parked** functions: three dated notes without a gain since the last gain, or naming
+  the same residue, take a function out of every queue, lane and list (`./sc4 parked list`,
+  `./sc4 parked why <VA>` shows each note with its class). If you have a new lever for exactly that
+  blocker, deal with `--lever "<name>"` and name it in your note; `--parked` deals them without one.
 - To work several functions in one session, deal them at once:
   `./sc4 next --batch 16 --lane spill --json` (lanes: spill, sched, cond,
   small, stl, mix, regframe; without `--lane` from a queue). It takes about
@@ -60,7 +64,8 @@ during a long one. Functions get integrated all the time; with a stale checkout
   WinError 193) and a bare `sc4.cmd` is not found (WinError 2): run
   `[r'<repo>\venv\Scripts\python.exe', r'<repo>\tools\sc4.py', ...]` or the absolute path of
   `sc4.cmd`. Long "tried before" notes are cut short in packets: `./sc4 packet <VA> --notes` prints
-  them in full.
+  them in full. Above them the packet has a **digest** of all notes, made by fixed rules: the best result
+  and its lever, what is left, established facts, ruled-out levers, each with the date of its note.
 - The **packet** has notes left by earlier attempts, the current best
   draft's diff against the original (with context), and for drafts and rough
   functions the original assembly and Ghidra pseudocode. For near misses it
@@ -100,6 +105,13 @@ during a long one. Functions get integrated all the time; with a stale checkout
   writes `work/<file stem>.obj`, shared by everyone on the machine. File
   names are case-insensitive on Windows (`_b.cpp` and `_B.cpp` are the same
   file). To check a file from `dec/`, copy it into `.local/` first.
+- `## callee visibility` in the packet says, per function yours calls, what the original compiler could
+  see of it: defined above in the same original file (body visible, still called: keep the body in your
+  file), inline in a header, or in another file (declare it without a body). It comes from the Mac debug
+  map (`docs/original-files.md`): evidence, not an instruction.
+- An `equivalence` line says what the prover found for the current best draft: "proven equivalent:
+  residue only" (the draft does what the original does; only registers, slots or order are left, do not
+  hunt for wrong code) or the first located difference (a lead, not proof).
 - The packet's `neighbours:` line shows the `// flags:` line of the nearest
   integrated functions: code next to each other usually shares its compiler.
   A `WARNING:` line means the start draft uses a banned construct; its score

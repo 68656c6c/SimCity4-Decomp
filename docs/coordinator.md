@@ -18,7 +18,13 @@ measures, keep personal details out of the repo).
 After each worker, record one ledger row: model, lane, tokens, functions
 attempted, functions improved, matched bytes, bytes newly near, and tokens spent
 on attempts with no submission. Use the harness's exact token count over a
-worker's own estimate (often off by 2x). A lane is a group of functions that
+worker's own estimate (often off by 2x). The token figure of a task
+notification is only the final context size: real use, weighted, has a median
+of 4.0 times that figure (1,724 workers). `python tools/ledger.py add ...
+--agent <id> --lane <lane>` records the real use from the transcript in
+`work/worker_usage.tsv` and marks the row `usage`, or `ctx` when there is no
+transcript; `python tools/ledger.py real` prints weighted tokens per matched
+byte per lane. A lane is a group of functions that
 share a kind of difference, a technique or a pool. Per lane, track:
 
 - **Tokens per near byte**: bytes that crossed rel 0.15 (new matches plus newly
@@ -49,7 +55,15 @@ Decide when to stop in advance, and stop.
   register convention, hand-written asm, pure scheduling) take a function out of
   the pools unless a worker has a new lever for exactly that blocker. One
   outside batch abandoned 42 of 48 attempts, about four fifths of its tokens,
-  mostly on functions the notes already ruled out.
+  mostly on functions the notes already ruled out. `./sc4 next` applies this
+  rule: a function with three dated notes without a gain since its last gain, or
+  with the same residue named three times, is *parked* and not dealt from any
+  queue, lane or `--from` list (`tools/tried.py` has the exact rule;
+  `./sc4 parked list|why <VA>|sample`). `--lever "<name>"` deals parked
+  functions to a worker who has a new lever, `--parked` deals them anyway, and
+  `SC4_PARKED=0` turns the rule off. On 30 December it parked 98 of 209 open
+  game functions (124 KB of 333 KB). A new gain note unparks a function by
+  itself.
 - **New lanes**: try them as a pilot (one worker, a hypothesis, a stated bar). A
   failed pilot is a result, not a reason to run a second.
 - **Residue-only near misses go to the permuter, not to a model.** If the
@@ -123,6 +137,12 @@ for matching; test a model change on a pilot with a stated bar first.
    submissions are filed.
 4. Compare lanes: stop the spent ones, scale the best, pilot one new idea.
 5. Report to the human director: figures, cost, decisions, open questions.
+
+Between waves, `./sc4 equiv rescan` runs the equivalence prover over the open
+pool and stores its verdicts with the hash of each draft; packets then say
+"proven equivalent: residue only" or name the first located difference
+(`tools/eqscan.py`). A match that needs bodies from two integrated sources
+cannot be filed yet: the design is in [`merge-two-sources.md`](merge-two-sources.md).
 
 ## 7. Pull requests and the structural stage
 

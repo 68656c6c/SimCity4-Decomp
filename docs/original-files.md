@@ -26,6 +26,10 @@ What it is for:
   sources were one file, and what it was called.
 - **Which helper lives in which header.** A function with a `header` was inline in the original. That is the evidence for moving
   its body into the class header, and it names the header.
+- **What a caller could see.** Packets carry a `## callee visibility` section (`tools/callees.py`): per direct callee,
+  the same original file and a lower address (its body stood above the caller), inline in a header, or another file.
+  Of the callees of the 210 open game functions on 30 December: 108 in the same file above, 1 below, 180 in a header,
+  183 in another file, 623 without a pairing. `SC4_CALLEE_LINES=0` turns it off.
 - **Types.** `params` compares the parameter list of each placed function with the original one: *count* (another number of
   parameters), *kind* (pointer, integer, float or object differ), *type* (same kind, another type, mostly a private or generated
   type where the original names the real one). On 30 December: 4,768 the same, 2,651 type, 1,240 kind, 922 count, of 10,670;

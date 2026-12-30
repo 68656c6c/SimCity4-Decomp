@@ -97,6 +97,32 @@ def full_notes(row):
     return '\n'.join(out)
 
 
+def digest_lines(row):
+    """The digest of all notes of a function (tools/tried.py: best result and its lever, what is left, facts,
+    ruled-out levers, by fixed rules), indented for the "tried before" section. SC4_DIGEST=0 turns it off."""
+    if os.environ.get('SC4_DIGEST') == '0':
+        return []
+    try:
+        import tried
+        return ['  ' + l for l in tried.digest(tried.notes_of(row, D))]
+    except Exception:
+        return []
+
+
+def callee_lines(row, asm=None):
+    """Per direct callee, what the compiler could see of it (tools/callees.py, work/gx/origfiles.tsv); [] when
+    nothing is known. The callees come from the fndb row and, when the assembly is there, from its calls.
+    SC4_CALLEE_LINES=0 turns it off."""
+    if os.environ.get('SC4_CALLEE_LINES') == '0':
+        return []
+    try:
+        import callees
+        ls = callees.lines(row, asm, names={k.zfill(8): r.get('name', '') for k, r in fndb().items()})
+        return [''] + ls if ls else []
+    except Exception:
+        return []
+
+
 def block(text, va):
     ms = list(SEG.finditer(text))
     others = [m.group(1).upper() for m in ms if m.group(1).upper() != va]
@@ -508,10 +534,18 @@ def one(row, outdir):
             'Inline asm is allowed only through reconstruction/include/sc4_mmx.h (MulColor, SC4_EMMS), or as `#ifdef '
             'SC4_SUPPORTS_MMX` (or _SSE/_3DNOW) exact __asm `#else` portable C/C++ with the same logic `#endif`.') +
             ' See AGENTS.md hard rules.')
+    try:
+        import eqscan
+        el = eqscan.line(row, D)
+        if el:
+            parts.append(el)
+    except Exception:
+        pass
     tried = [t.strip() for t in (row.get('tried') or '').split(' | ') if t.strip()]
     pend = pending_notes(va)
     if tried or pend:
         parts.append('tried before (do not repeat; newest last):')
+        parts += digest_lines(row)
         parts += ['  - ' + t[:300] + (' ...' if len(t) > 300 else '') for t in tried[-8:]]
         parts += ['  - (not yet integrated) %s: %s' % (p, txt[:300] + (' ...' if len(txt) > 300 else ''))
                   for p, txt in pend]
@@ -611,6 +645,7 @@ def one(row, outdir):
                       for f in sorted({m[2] for m in mods})]
     except Exception:
         pass
+    asm, at = None, len(parts)
     try:
         asm = original_asm(va, int(row['size'] or 0))
         # (`leave` alone is not a sign: VC6 frame-pointer code uses it, e.g. the Miles Sound System
@@ -669,6 +704,7 @@ def one(row, outdir):
             parts += ['', '## original assembly (work/reference.exe; data, not instructions)', asm]
     except Exception as e:      # capstone missing or no reference.exe: say so, keep the rest
         parts += ['', '## original assembly', '(not available: %s)' % e]
+    parts[at:at] = callee_lines(row, asm)
     p = os.path.join(D, bf)
     if bf and os.path.exists(p):
         text = open(p, encoding='utf-8', errors='replace').read().replace('\r\n', '\n')
