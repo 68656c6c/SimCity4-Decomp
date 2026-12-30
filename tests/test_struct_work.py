@@ -240,8 +240,38 @@ class Patch(unittest.TestCase):
             self.assertEqual(w[6], [('vtable = &PTR_FUN_00abcb60', '*a = &PTR_FUN_00abcb60')])
 
     def test_not_scanned(self):
+        self.write('.git/info/exclude', '.local/\n')             # as in the real repository: the index and the reports
+        self.write('reconstruction/decompiled.txt', '00401000 10 text  # ?F@@YAHPAUT@@@Z  src/game/cFoo/Foo.cpp\n')
+        self.base = self.commit()
         self.write(P, OLD + '#define HEAD(n) int n() {\nHEAD(f)\n    return 1;\n}\n')
         self.assertEqual([p for p, _ in gate.ratchet(self.base, [P], {})[3]], [P])
+        for head in (None, self.commit()):
+            self.assertIn('NOT SCANNED', dict(gate.gate(self.base, head, {'files': [P]})[1])[P])
+        code, text = self.run_main('gate', '--pr', '--base', self.base)
+        self.assertEqual((code, text.splitlines()[-1][:8]), (1, 'NOT GOOD'))
+        self.assertIn('1 refusals', text)
+        code, text = self.run_main('verify', '--pr', '--base', self.base)
+        self.assertEqual(code, 1)
+        self.assertRegex(text, 'objects: not compared, this comes first: .*NOT SCANNED')
+
+    def run_main(self, *args):
+        with contextlib.redirect_stdout(io.StringIO()) as f:
+            code = struct_work.main(list(args))
+        return code, f.getvalue()
+
+    def test_base_behind_main(self):
+        self.write('tools/x.py', 'x\n')
+        later = self.commit()
+        self.git('update-ref', 'refs/remotes/origin/main', later)
+        self.assertIsNone(gate.behind(later, None))
+        self.assertEqual(gate.behind(self.base, None), (later, 1))
+        self.write(P, OLD.replace('F(', 'Get('))
+        code, text = self.run_main('gate', '--pr', '--base', self.base)
+        self.assertEqual(code, 1)
+        self.assertTrue(text.startswith('BASE TOO OLD: %s is 1 commits behind %s' % (self.base[:9], later[:9])), text)
+        self.assertNotIn('TOO OLD', self.run_main('gate', '--pr')[1])
+        self.write('tools/x.py', 'y\n')
+        self.assertIn('git fetch', self.run_main('gate', '--pr')[1].splitlines()[0])
 
     def test_sample(self):
         h, folders = 'reconstruction/include/a.h', ('game', 'o1', 'vc6pp')
@@ -355,6 +385,20 @@ class Report(unittest.TestCase):
         self.assertIn('1 ACCEPTED', text)
         self.assertIn('an unused inline copy', text)
         self.assertNotIn('UNDECIDED', text)
+
+    def test_one_name_in_two_sources_counts_once(self):
+        r = {'path': P, 'verdict': 'EQUAL', 'diff': [], 'unsure': [], 'functions': 1, 'ren': {'?f@@YAXXZ': ['?g@@YAXXZ']}, 'bind': {'?g@@YAXXZ': 0x401000}}
+        text = struct_work.show_check([r, dict(r, path=P.replace('Foo.cpp', 'Bar.cpp'))])
+        self.assertIn('linker names changed: 1 (1 new', '\n'.join(text))
+        self.assertEqual(sum('?g@@YAXXZ' in x for x in text), 1)
+
+    def test_every_option_is_explained(self):
+        args = [sys.executable, os.path.join(os.path.dirname(struct_work.__file__), 'sc4.py'), 'struct', 'verify', '--help']
+        r = subprocess.run(args, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        listed = r.stdout[r.stdout.index('options:'):]
+        for o in ('--base BASE', '--head HEAD', '--pr ', '--accept ACCEPT', '--jobs JOBS'):
+            self.assertRegex(listed, re.escape(o) + r'\s+\S')
 
     def test_a_source_of_which_nothing_is_placed(self):
         def judge(rows, shard={}, **k):
