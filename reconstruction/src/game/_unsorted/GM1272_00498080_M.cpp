@@ -1,13 +1,5 @@
-//@@block 00498080
-struct S_00498080 { char *a, *b; };
-struct Str_00498080 { void app(char *f, char *l, void *t); void Op(S_00498080 *s); };
-#pragma code_seg(".text$00498080")
-void Str_00498080::Op(S_00498080 *s)
-{
-    char *b = s->a;
-    char * c_29 = *(char * volatile*)&s->b;
-    char *e = c_29;
-    app(b, e, &s);
-}
-#pragma code_seg()
+// @place 00498080 ?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@@Z
+#include <string>
 
+template std::string &std::string::assign(const std::string &);
+// submitted: 68656c6c; model claude-opus-5-6

@@ -1,1 +1,11 @@
 # COMDATs of src/game/_unsorted/PRM_004F0510_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cObject_004F0510@@6BcInterfaceE_004F0510@@@ .rdata$00A94190
+S ??_7cObject_004F0510@@6BcInterfaceD_004F0510@@@ .rdata$00A941A0
+S ??_7cObject_004F0510@@6BcInterfaceC_004F0510@@@ .rdata$00A941B8
+S ??_7cObject_004F0510@@6BcInterfaceB_004F0510@@@ .rdata$00A941D4
+S ??_7cObject_004F0510@@6BcInterfaceA_004F0510@@@ .rdata$00A941E8
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??_7cInterfaceE_004F0510@@6B@
+R ??_7cInterfaceA_004F0510@@6B@
+R ??_7cInterfaceB_004F0510@@6B@
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

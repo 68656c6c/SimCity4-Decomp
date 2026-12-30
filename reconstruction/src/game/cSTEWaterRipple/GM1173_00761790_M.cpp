@@ -1,37 +1,62 @@
-//@@block 00761790
-struct U761790 { void Init(); };
-extern char PTR_a881c0_761790[], PTR_a81174_761790[], PTR_ab4624_761790[], PTR_ab460c_761790[], PTR_ab45fc_761790[];
-#pragma code_seg(".text$00761790")
-int * __fastcall FUN_00761790(int *p)
+#include <vector>
+
+class cInterfaceA_00761790
 {
-    U761790 *u = (U761790 *)(p + 1);
-    int *v = p + 3;
-    p[0] = (int)PTR_a881c0_761790;
-    u->Init();
-    *(int volatile *)v = (int)PTR_a81174_761790;
-    *(char *)(p + 4) = 0;
-    p[5] = 0;
-    *(char *)(p + 6) = 0;
-    p[0] = (int)PTR_ab4624_761790;
-    *(int *)u = (int)PTR_ab460c_761790;
-    *v = (int)PTR_ab45fc_761790;
-    p[0xd] = 0;
-    p[0xe] = 0;
-    p[0xf] = 0;
-    p[0x10] = 0;
-    *(char *)(p + 0x1e) = 0;
-    p[0x27] = 0;
-    p[0x28] = 0;
-    p[0x2d] = 0;
-    p[0x24] = 0x7fffffff;
-    p[0x23] = 0x7fffffff;
-    p[0x26] = 0x80000000;
-    p[0x25] = 0x80000000;
-    return p;
+public:
+	virtual void MethodA();
+};
+
+class cRZUnknown_00761790
+{
+public:
+	cRZUnknown_00761790();   // 0x0090DA1E
+	virtual void UnknownMethod();
+
+private:
+	int refCount;
+};
+
+class cInterfaceC_00761790
+{
+public:
+	cInterfaceC_00761790() : f04(false), f08(0), f0c(false) {}
+	virtual void MethodC();
+
+private:
+	bool f04;
+	int f08;
+	bool f0c;
+};
+
+class cObject_00761790 : public cInterfaceA_00761790, public cRZUnknown_00761790, public cInterfaceC_00761790
+{
+public:
+	cObject_00761790();
+	virtual void MethodA();
+	virtual void UnknownMethod();
+	virtual void MethodC();
+
+private:
+	int unknown1c[6];
+	std::vector<int> items;     // +0x34
+	int f40;
+	int unknown44[13];
+	bool f78;
+	int unknown7c[4];
+	int left, top, right, bottom;   // +0x8c, an empty rectangle at first
+	int f9c, fa0;
+	int unknowna4[4];
+	int fb4;
+};
+
+#pragma code_seg(".text$00761790")
+cObject_00761790::cObject_00761790()
+	: f40(0), f78(false), f9c(0), fa0(0), fb4(0)
+{
+	top = 0x7fffffff;
+	left = 0x7fffffff;
+	bottom = 0x80000000;
+	right = 0x80000000;
 }
 #pragma code_seg()
-
-
-
-
-
+// submitted: 68656c6c; model claude-opus-5-6
