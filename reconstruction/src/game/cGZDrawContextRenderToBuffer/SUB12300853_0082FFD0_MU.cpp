@@ -1,19 +1,8 @@
-// flags: game
 #include "cIGZBuffer.h"
 #include "cRZRect.h"
-// Rounds to the nearest integer, halves to the even one.
-#include <math.h>
-inline int RoundToInt(float value)
-{
-	if (!(value >= -2147483648.0f && value < 2147483648.0f))
-		return (int)0x80000000;                 // what fistp stores for a value out of range
-	double whole = floor((double)value);
-	double rest = value - whole;
-	int result = (int)whole;
-	if (rest > 0.5 || (rest == 0.5 && (result & 1)))
-		result++;
-	return result;
-}
+#include "cRZAutoRefCount.h"
+#include "sc4_asm.h"
+
 extern const float g_mantissaBias_00AC17A0[3];   // 1.5 * 2^23, 1.5 * 2^15, 1.5 * 2^7
 // Smallest integer that is not below value: rounds value + 0.5 through the mantissa of a large float and corrects whole numbers.
 __forceinline int CeilToInt(float value)
@@ -26,29 +15,6 @@ __forceinline int CeilToInt(float value)
 		result = previous;
 	return result;
 }
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	void Reset()
-	{
-		T *old = object;
-		if (old)
-		{
-			object = 0;
-			old->Release();
-		}
-	}
-	void **AsPPVoid()
-	{
-		Reset();
-		return reinterpret_cast<void **>(&object);
-	}
-	T *operator->() const { return object; }
-
-private:
-	T *object;
-};
 
 class cGZDrawContextRenderToBuffer
 {
@@ -78,25 +44,25 @@ bool cGZDrawContextRenderToBuffer::SetBltSource(cIGZUnknown *source, float x, fl
 			cRZRect area;
 			bltSource->GetBufferArea(area);
 			float fixedX = newScaleX * 65536.0;
-			scaleX = RoundToInt(fixedX);
+			scaleX = RoundToIntResult(fixedX);
 			float fixedY = newScaleY * 65536.0;
-			scaleY = RoundToInt(fixedY);
+			scaleY = RoundToIntResult(fixedY);
 			float inverseX = 65536.0 / newScaleX;
-			inverseScaleX = RoundToInt(inverseX);
+			inverseScaleX = RoundToIntResult(inverseX);
 			float inverseY = 65536.0 / newScaleY;
-			inverseScaleY = RoundToInt(inverseY);
+			inverseScaleY = RoundToIntResult(inverseY);
 			if (scaleX == 0x10000 && scaleY == 0x10000)
 			{
-				offsetX = RoundToInt(x);
-				offsetY = RoundToInt(y);
+				offsetX = RoundToIntResult(x);
+				offsetY = RoundToIntResult(y);
 				scaled = false;
 				target = area;
 				target.Offset(offsetX, offsetY);
 			}
 			else
 			{
-				offsetX = RoundToInt(inverseScaleX * x);
-				offsetY = RoundToInt(inverseScaleY * y);
+				offsetX = RoundToIntResult(inverseScaleX * x);
+				offsetY = RoundToIntResult(inverseScaleY * y);
 				scaled = true;
 				target.left = CeilToInt(x - 0.5);
 				target.top = CeilToInt(y - 0.5);
@@ -108,7 +74,7 @@ bool cGZDrawContextRenderToBuffer::SetBltSource(cIGZUnknown *source, float x, fl
 		}
 		return true;
 	}
-	bltSource.Reset();
+	bltSource = 0;
 	return false;
 }
 #pragma code_seg()

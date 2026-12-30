@@ -99,9 +99,7 @@ template <class T, class U> inline bool operator!=(const OccupantListAlloc<T> &,
 #define V16 V4 V4 V4 V4
 
 
-#ifndef SC4_ASM_H
-void QueryTimeStampCounter(__int64 *ticks);         // cpuid; rdtsc, expanded in line in the original
-#endif
+#include "sc4_asm.h"
 // a point in time, in processor ticks
 struct cDeadline
 {

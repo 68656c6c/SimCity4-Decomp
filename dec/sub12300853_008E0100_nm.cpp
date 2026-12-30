@@ -82,9 +82,10 @@ public:
 	uint8_t pad_0x00[0x14];
 	cQueuedTriangle *triangles;     // +0x14
 	uint32_t pad_0x18[2];
-	uint32_t queuedCount;           // +0x20
-	uint32_t readIndex;             // +0x24
-	uint32_t writeIndex;            // +0x28
+	// volatile as in the integrated 0x008E05D0 and 0x008E06E0 (SGLMMXRaster.cpp): read again at 008E0115 and 008E0129.
+	volatile uint32_t queuedCount;  // +0x20
+	volatile uint32_t readIndex;  // +0x24
+	volatile uint32_t writeIndex;  // +0x28
 	uint8_t pad_0x2C[0x38 - 0x2C];
 	cSpanCache spans;               // +0x38
 	uint8_t pad_0x39[0x1D8 - 0x39];

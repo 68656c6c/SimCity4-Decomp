@@ -1,0 +1,4 @@
+# COMDATs of src/game/cSC4HistoryWarehouse/SUB12300853_004756C0_MU.cpp placed at their original addresses (tools/check.py)
+R __real@0000000000000000
+R __real@3ff0000000000000
+R ?find@?$_Rb_tree@KU?$pair@$$CBKUtHistory_00476160@@@_STL@@U?$_Select1st@U?$pair@$$CBKUtHistory_00476160@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUtHistory_00476160@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUtHistory_00476160@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUtHistory_00476160@@@_STL@@@2@@2@ABK@Z

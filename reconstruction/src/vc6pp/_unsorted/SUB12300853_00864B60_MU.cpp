@@ -1,4 +1,5 @@
-// flags: vc70
+// flags: vc6pp
+// The 100 Hz server of the sound library: runs the services, then the volume and envelope steps of every voice.
 struct EnvPoint {
     int time;
     int value;
@@ -32,10 +33,10 @@ struct Voice {
 };
 typedef void (__cdecl *ServiceProc)();
 extern "C" {
-extern char DAT_00b50a7a;
+extern volatile char DAT_00b50a7a;        // volatile: loaded, changed and stored in separate instructions, on entry and exit
 extern signed char DAT_00b50a7c;
 extern short DAT_00b50a80;
-extern int DAT_00b50a84;
+extern volatile int DAT_00b50a84;         // volatile: the same; the time stamp of the voices (0x0086C3C0), written on the mixer thread
 extern ServiceProc DAT_00b50a88[];
 extern Voice *DAT_00b50ae4;
 void __cdecl FUN_009dd6e0();

@@ -1,3 +1,6 @@
+"/alternatename:?DoMessage@cSC4AdvisorFinance@@UAE_NPAVcIGZMessage2@@@Z=?DoMessage@cSC4AdvisorFinance_004138E0@@UAE_NPAVcIGZMessage2_004138E0@@@Z"
+"/alternatename:?DoMessage@cSC4AdvisorSafety@@UAE_NPAVcIGZMessage2@@@Z=?DoMessage@cSC4AdvisorSafety_004169E0@@UAE_NPAVcIGZMessage2_004169E0@@@Z"
+"/alternatename:?DoMessage@cSC4AdvisorSystem_0041A990@@UAE_NPAVcIGZMessage2_0041A990@@@Z=?DoMessage@cSC4AdvisorSystemTarget_0041AAC0@@QAEDPAUcIGZMessage2_0041AAC0@@@Z"
 "/alternatename:?DoMessage@cSC4AdvisorUIAdvisorWinProc_0041DB50@@UAE_NPAVcIGZMessage2_0041DB50@@@Z=?DoMessage@AdvProc_0041FD10@@QAEDPAUMsg_0041FD10@@@Z"
 "/alternatename:?DoMessage@cSC4AdvisorUtility@@UAE_NPAVcIGZMessage2@@@Z=?DoMessage@cSC4AdvisorUtility_00422770@@UAE_NPAVcIGZMessage2_00422770@@@Z"
 "/alternatename:?DoMessage@cSC4Advisor_00411570@@UAE_NPAVcIGZMessage2_00411570@@@Z=?DoMessage@cSC4Advisor@@UAE_NPAVcIGZMessage2@@@Z"
@@ -878,6 +881,3 @@
 "/alternatename:?Erase@K10Tree_0075EA60@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHUK10E_0075EA60@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHUK10E_0075EA60@@@_STL@@@2@@_STL@@0@Z=?Erase_0075E490@G145T_006002B0_0075E490@@QAEXPAUG145N_006002B0_0075E490@@0@Z"
 "/alternatename:?Erase@L43_00433D70@@QAEXPAX@Z=?Erase@RbTree00431B80@@QAEXPAURbNode@@@Z"
 "/alternatename:?Erase@L57_0057DF50@@QAEXPAUIt57_0057DF50@@U2@1@Z=?erase@List7AD_0057D660_0057D660@@QAE?AULIt7AD_0057D660_0057D660@@U2@0@Z"
-"/alternatename:?Erase@L_4A9_004A9150@@QAEPAUIt_4A9_004A9150@@PAU2@U2@1@Z=?erase@G1519L_004A8660_004A8660@@QAE?AUG1519It_004A8660_004A8660@@U2@0@Z"
-"/alternatename:?Erase@L_7ADD_007ADD80@@QAEPAUIt_7ADD_007ADD80@@PAU2@U2@1@Z=?erase@List7AD_007AD2C0@@QAE?AULIt7AD_007AD2C0@@U2@0@Z"
-"/alternatename:?Erase@List_6D1F_006D1FC0@@QAE?AUIt_6D1F_006D1FC0@@U2@@Z=?Erase@G1257_L_0041C000@@QAE?AUG1257_It_0041C000@@PAUG1257_Node_0041C000@@@Z"

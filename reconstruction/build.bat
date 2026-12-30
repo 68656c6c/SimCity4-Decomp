@@ -378,7 +378,7 @@ for /f "usebackq eol=| tokens=3*" %%a in ("%~1") do (
   goto :iclopt
 )
 :iclopt
-icl /nologo /c /Iinclude /O2 /MT %ICLOPT% /Fo%OBJ%\srcraw\ %1 >nul || exit /b 1
+icl /nologo /c /DSC4_SUPPORTS_MMX /DSC4_SUPPORTS_SSE /DSC4_SUPPORTS_3DNOW /DSC4_SUPPORTS_RDTSC /DSC4_SUPPORTS_X86 /Iinclude /O2 /MT %ICLOPT% /Fo%OBJ%\srcraw\ %1 >nul || exit /b 1
 endlocal
 goto :eof
 

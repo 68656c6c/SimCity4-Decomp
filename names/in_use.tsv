@@ -4094,3 +4094,6 @@ date	function	new	original	grade
 2026-12-29	00427770	cSC4MySim_00427770::UpdateTripVariables	cSC4MySim::UpdateTripVariables	likely
 2026-12-30	005F9800	SC4BroadcastMessage2Inl	SC4BroadcastMessage2Inl	likely
 2026-12-30	006269C0	cSC4NetworkTool::Init	cSC4NetworkTool::Init	certain
+2026-12-30	00476160	cSC4HistoryWarehouse::GetCount	cSC4HistoryWarehouse::GetCount	likely
+2026-12-30	004761F0	cSC4HistoryWarehouse::GetTrend	cSC4HistoryWarehouse::GetTrend	likely
+2026-12-30	0082FFD0	cGZDrawContextRenderToBuffer::SetBltSource	cGZDrawContextRenderToBuffer::SetBltSource	likely

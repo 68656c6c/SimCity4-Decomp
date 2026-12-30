@@ -1,8 +1,7 @@
 // flags: o1
 // Origin: follows III_get_side_info of the ISO dist10 MPEG audio decoder (licence unknown); written from the binary.
 #include <stddef.h>
-#include <stdlib.h>
-#pragma intrinsic(_byteswap_ulong)
+#include "sc4_asm.h"
 struct GranuleInfo {
     unsigned part2_3_length;
     unsigned big_values;
@@ -50,29 +49,28 @@ typedef char CheckChannels[offsetof(MpegDecoder, channels) == 0x4a40 ? 1 : -1];
 // Reads 1 to 16 bits. The shift count is taken modulo 32 by the processor, so it means 32 - count - (bitPos & 7).
 __forceinline unsigned MpegDecoder::ReadBits(int count)
 {
-    unsigned long word = *reinterpret_cast<const unsigned long *>(data + (bitPos >> 3));
-    word = _byteswap_ulong(word);
-    int shift = -count - (bitPos & 7);
+    unsigned word = RZSwap32Result(*reinterpret_cast<const unsigned *>(data + (bitPos >> 3)));
+    word = (word >> (-count - (bitPos & 7))) & g_bitMask_00AF3560[count];
     bitPos += count;
-    return (word >> shift) & g_bitMask_00AF3560[count];
+    return word;
 }
 #pragma code_seg(".text$00A675E0")
 bool MpegDecoder::ReadSideInfo()
 {
+    int ch, gr;
     if (lsf == 0) {
         si.main_data_begin = ReadBits(9);
         if (channels == 1)
             si.private_bits = ReadBits(5);
         else
             si.private_bits = ReadBits(3);
-        int ch;
         for (ch = 0; ch < channels; ch++) {
             si.ch[ch].scfsi[0] = ReadBits(1);
             si.ch[ch].scfsi[1] = ReadBits(1);
             si.ch[ch].scfsi[2] = ReadBits(1);
             si.ch[ch].scfsi[3] = ReadBits(1);
         }
-        for (int gr = 0; gr < 2; gr++) {
+        for (gr = 0; gr < 2; gr++) {
             for (ch = 0; ch < channels; ch++) {
                 si.ch[ch].gr[gr].part2_3_length = ReadBits(12);
                 si.ch[ch].gr[gr].big_values = ReadBits(9);
@@ -113,7 +111,7 @@ bool MpegDecoder::ReadSideInfo()
             si.private_bits = ReadBits(1);
         else
             si.private_bits = ReadBits(2);
-        for (int ch = 0; ch < channels; ch++) {
+        for (ch = 0; ch < channels; ch++) {
             si.ch[ch].gr[0].part2_3_length = ReadBits(12);
             si.ch[ch].gr[0].big_values = ReadBits(9);
             si.ch[ch].gr[0].global_gain = ReadBits(8);
@@ -150,5 +148,3 @@ bool MpegDecoder::ReadSideInfo()
     return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 00A675E0

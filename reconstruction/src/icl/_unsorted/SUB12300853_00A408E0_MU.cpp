@@ -5,11 +5,7 @@
 // warranty and a note on patents. Written from the assembly; table names and branch order follow
 // what is generally known of that decoder (no source was fetched or copied).
 
-// Reads a big-endian number.
-inline unsigned SwapBytes(unsigned value)
-{
-	return value << 24 | (value & 0xff00) << 8 | (value >> 8 & 0xff00) | value >> 24;
-}
+#include "sc4_asm.h"
 
 struct VLCtab_00A408E0 { signed char val, len; };
 struct DCTtab_00A408E0 { signed char run, level, len; };
@@ -34,7 +30,7 @@ extern DCTtab_00A408E0 DCTtabnext_B1DDD8[12], DCTtab0_B1DA00[60], DCTtab0a_B1DAC
 
 // The 32 bits from the byte that holds the next bit, moved down so that the next count (at most 25) bits are the lowest.
 #define PEEK_BITS(count) \
-	(SwapBytes(*reinterpret_cast<unsigned *>(g_bitBuffer_BAF000 + (g_bitPos_BAF004 >> 3))) >> ((0u - ((g_bitPos_BAF004 & 7) + (count))) & 31))
+	(RZSwap32Result(*reinterpret_cast<unsigned *>(g_bitBuffer_BAF000 + (g_bitPos_BAF004 >> 3))) >> ((0u - ((g_bitPos_BAF004 & 7) + (count))) & 31))
 
 // The next count bits, without moving on.
 inline int ShowBits(int count)
