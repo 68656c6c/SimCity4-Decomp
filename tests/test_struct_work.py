@@ -718,6 +718,65 @@ class Alike(unittest.TestCase):
         self.assertFalse(objeq.alike('?f@@YAXPAUcStr_00401000@@@Z', '?g@@YAXPAVcStr@@@Z'))
 
 
+class FitsMap(unittest.TestCase):
+    """The placement map was made for the old object: a row that no longer says the same of the new one is a difference."""
+    F, T, V, M = '?f@@YAXXZ', b'\x01\0\0\0\x02\0\0\0\x03\0\0\0', '??_7cIGZString@@6B@', '?max_size@S@@QBEIXZ'
+
+    def verdict(self, rows, new, old=None):
+        """sections after the function: (name, data, COMDAT symbol or None)"""
+        def write(path, extra):
+            secs = [('.text$00401000', 0x60000020, b'\xc3', [], 0)]
+            syms = [(self.F, 0, 1, 0x20, 2)]
+            for i, (name, data, sym) in enumerate(extra):
+                code = name.startswith('.text')
+                secs.append((name, (0x60000020 if code else 0x40000040) | (0x1000 if sym else 0), data, [], 2 if sym else 0))
+                if sym:
+                    syms.append((sym, 0, i + 2, 0x20 if code else 0, 2))
+            coff_object(path, secs, syms)
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'place', 'src'))
+            with open(os.path.join(d, 'place', 'src', 'Foo.map'), 'w') as f:
+                f.write(rows)
+            with open(os.path.join(d, 'decompiled.txt'), 'w') as f:
+                f.write('00401000 B text  # %s  src/o1/Foo.cpp\n' % self.F)
+            write(os.path.join(d, 'a'), old if old is not None else [('.rdata', b'str\0', None), ('.rdata', self.T, None)])
+            write(os.path.join(d, 'b'), new)
+            c = objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'b'), objeq.Names(d), 'Foo', False)
+            return c.verdict, c.diff
+
+    def test_position_selects_the_same_section(self):
+        v, diff = self.verdict('S .rdata~2 .rdata$00ACF5D8\n', [('.rdata', b'str\0', None), ('.rdata', self.T, None)])
+        self.assertEqual((v, diff), ('EQUAL', []))
+
+    def test_position_selects_another_section(self):
+        # the shared header brings a vtable, a COMDAT in .rdata, in front of the table the row meant
+        v, diff = self.verdict('S .rdata~2 .rdata$00ACF5D8\n', [('.rdata', b'str\0', None), ('.rdata', b'\0' * 0x70, self.V), ('.rdata', self.T, None)])
+        self.assertEqual(v, 'DIFFERENT')
+        self.assertIn('S .rdata~2 selects another section now', diff[0])
+        self.assertIn(self.V, diff[0])
+
+    def test_position_selects_nothing(self):
+        v, diff = self.verdict('S .rdata~2 .rdata$00ACF5D8\n', [('.rdata', b'str\0' + self.T, None)])
+        self.assertEqual(v, 'DIFFERENT')
+
+    def test_position_among_comdats(self):
+        old = [('.rdata', b'\0' * 8, '??_7A@@6B@'), ('.rdata', self.T, '??_7B@@6B@')]
+        self.assertEqual(self.verdict('S .rdata~2 .rdata$00ACF5D8\n', old, old)[0], 'EQUAL')
+        v, diff = self.verdict('S .rdata~2 .rdata$00ACF5D8\n', old[::-1], old)
+        self.assertEqual(v, 'DIFFERENT')
+
+    def test_row_names_a_copy_the_object_no_longer_has(self):
+        old = [('.text', b'\x33\xc0\xc3', self.M)]
+        self.assertEqual(self.verdict('R %s\n' % self.M, old, old)[0], 'EQUAL')
+        for letter in 'RKL':
+            v, diff = self.verdict('%s %s\n' % (letter, self.M), [], old)
+            self.assertEqual(v, 'DIFFERENT', letter)
+            self.assertIn('%s %s names nothing in the new object' % (letter, self.M), diff[-1])
+
+    def test_row_that_never_fitted_is_not_new(self):
+        self.assertEqual(self.verdict('R %s\n' % self.M, [], [])[0], 'EQUAL')
+
+
 class AsOriginal(unittest.TestCase):
     """An unused copy whose code changed is settled when the new bytes are the original's at the address of its name."""
 

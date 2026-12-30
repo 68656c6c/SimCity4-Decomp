@@ -108,6 +108,28 @@ class Names:
                 alias[w[1]] = w[2]
         return placed, dropped, alias
 
+    def map_rows(self, stem):
+        """the rows of the placement map of a source that name something the object has to have: [(letter, name)]"""
+        return [(w[0], w[1]) for w in self._lines('place/src/%s.map' % stem) if len(w) > 1 and w[0] in ('S', 'R', 'K', 'L', 'U')]
+
+
+def by_position(o, label):
+    """the section a map row of the form `<section name>~<k>` selects, as objplace counts: the k-th section of that name,
+    COMDATs included. None when the label is not of that form or the object has no such section."""
+    name, _, k = label.rpartition('~')
+    if not name or not k.isdigit():
+        return None
+    same = [s for s in o.sections if s.name == name]
+    return same[int(k) - 1] if 0 < int(k) <= len(same) else None
+
+
+def defines(o, name):
+    """does the object have what a map row calls `name`, as objplace looks it up: a symbol defined in a section (or a
+    COMMON one), or a section by position?"""
+    if '~' in name[1:]:
+        return by_position(o, name) is not None
+    return any(q.name == name and (q.secnum > 0 or q.secnum == 0 and q.value) for q in o.symbols.values())
+
 
 def as_original(section, symbols, va, resolve, read):
     """Does a section of an object, put at address va, come out as the bytes the original program has there? resolve(symbol)
@@ -146,6 +168,12 @@ class Side:
     def __init__(self, path, names, stem, game):
         self.o, self.n, self.game = coff.Obj(path), names, game
         self.placed, self.dropped, self.alias = names.map(stem)
+        self.rows = names.map_rows(stem)
+        self.positional = {}                                 # section number -> address, for the rows that count sections
+        for label, va in self.placed.items():
+            s = by_position(self.o, label)
+            if s is not None:
+                self.positional[s.index] = va
 
     def section(self, sym):
         return self.o.sections[sym.secnum - 1] if sym.secnum > 0 else None
@@ -166,6 +194,8 @@ class Side:
             return int(m.group(1), 16) + sym.value
         if s.label() in self.placed:
             return self.placed[s.label()] + sym.value
+        if s.index in self.positional:
+            return self.positional[s.index] + sym.value
         if sym.name in self.dropped or sym.name in self.n.drops:
             return self.by_name(sym.name)
         return None
@@ -337,6 +367,35 @@ class Compare:
             if not self.todo:
                 return
 
+    def fits_map(self):
+        """The placement map was made for the old object. Does it still say the same of the new one? A row that counts
+        sections (`.rdata~2`) has to select the section that was compared with the one it selected before, and what a row
+        names has to be there: objplace stops the build at a row that names nothing."""
+        a, b = self.a.o, self.b.o
+        for label in sorted(self.a.placed):
+            s, t = by_position(a, label), by_position(b, label)
+            if s is None:
+                continue
+            if t is None:
+                self.diff.append('the map row S %s selects no section now' % label)
+            elif s.index in self.ab or t.index in self.ba:
+                if self.ab.get(s.index) != t.index:
+                    was = self.ab.get(s.index)
+                    self.diff.append('the map row S %s selects another section now: %s (size %X), before %s (size %X)%s' % (
+                        label, t.label()[:60], t.size, s.label()[:60], s.size,
+                        ', which is now section %d' % was if was else ''))
+            elif (s.is_comdat, s.label() if s.label() != s.name else '') != (t.is_comdat, t.label() if t.label() != t.name else ''):
+                self.diff.append('the map row S %s selects another section now: %s (size %X), before %s (size %X)' % (
+                    label, t.label()[:60], t.size, s.label()[:60], s.size))
+            else:
+                self.pair(s, t, label)
+                self.drain()
+        for letter, name in self.a.rows:
+            if defines(a, name) and not defines(b, name) and not any(defines(b, n) for n in self.ren.get(name, ())):
+                if letter == 'S' and '~' in name[1:] and name.rpartition('~')[2] not in ('', '1'):
+                    continue                                 # told above; objplace passes over such a row
+                self.diff.append('the map row %s %s names nothing in the new object; objplace stops the build there' % (letter, name[:90]))
+
     def run(self):
         a, b = self.a.o, self.b.o
 
@@ -379,6 +438,7 @@ class Compare:
                     self.functions += s.is_code                # (a file of templates or inline functions has only such)
                     self.pair(s, free[0], s.label()[:60])
                     self.drain()
+        self.fits_map()
         have, names = {int(TEXT.match(n).group(1), 16) for n in A if TEXT.match(n)}, set()
         for s in a.sections:
             if s.index in self.ab and s.is_code:
