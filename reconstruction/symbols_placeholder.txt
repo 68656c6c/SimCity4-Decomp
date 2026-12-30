@@ -5477,3 +5477,7 @@
 00000000 D ?GetInstancesOfGroup@cSC4CitySituationManager@@AAE_NABV?$vector@IV?$allocator@I@_STL@@@_STL@@AAV?$hash_set@PAVcISC4Automaton_0052A380@@UcAutomatonHash_0052A380@@U?$equal_to@PAVcISC4Automaton_0052A380@@@_STL@@V?$allocator@PAVcISC4Automaton_0052A380@@@4@@3@@Z
 00000000 D ?DAT_00b22d40_005A6990@@3MA
 00000000 D ?ReadTimeStamp_0071A0C0@@YA_JXZ
+00000000 D ?GetEdgeCondition@cSC4TileNeighborhoodCompact_00636690@@QAEEH@Z
+00000000 D ?IsCellBeingSmoothed@cSC4NetworkTool_00636690@@QAE_NII@Z
+00000000 D ?DAT_00aa8a60_00636690@@3PAHA
+00000000 D ?DAT_00aa8a50_00636690@@3PAHA

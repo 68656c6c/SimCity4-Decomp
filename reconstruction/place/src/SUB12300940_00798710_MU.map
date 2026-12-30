@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4WinCalloutBox/SUB12300940_00798710_MU.cpp placed at their original addresses (tools/check.py)
+R ?MoveTo@cRZRect@@QAEXHH@Z
+R ?OffsetBy@cRZRect@@QBE?AU1@ABUcRZPoint@@@Z
+R ??8cRZRect@@QBE_NABU0@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZBuffer@@@@QAEPAPAXXZ

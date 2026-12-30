@@ -1,3 +1,4 @@
+"/alternatename:??0?$basic_string@DUcHTTPCharTraits_0081B160@@V?$allocator@D@_STL@@@_STL@@QAE@PBDABV?$allocator@D@1@@Z=?Ctor@G92S_00408000@@QAEPAU1@PBDH@Z"
 "/alternatename:??0?$basic_string@DUcHTTPCharTraits_0081B160@@V?$allocator@D@_STL@@@_STL@@QAE@XZ=??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ"
 "/alternatename:??0?$basic_string@DV?$char_traits@D@_STL@@U?$A@D$00@@@_STL@@QAE@PBDABU?$A@D$00@@@Z=??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z"
 "/alternatename:??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@@Z=?ctor@H8@@QAEPAU1@PAURng@@@Z"
@@ -831,5 +832,3 @@
 "/alternatename:??0K68_Var_688830@@QAE@XZ=??0cRZVariant@@QAE@XZ"
 "/alternatename:??0K70_GZDate@@QAE@ABUK70_RZDate@@@Z=??0cGZDate@@QAE@ABVcRZDate@@@Z"
 "/alternatename:??0K70_RZDate@@QAE@HHH@Z=??0cRZDate@@QAE@III@Z"
-"/alternatename:??0K70_RZDate@@QAE@PAX@Z=??0cRZDate@@QAE@ABVcGZDate@@@Z"
-"/alternatename:??0K734_Str@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"

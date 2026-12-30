@@ -1,3 +1,5 @@
+"/alternatename:?Find_44A4B0_00775BE0@@YAPADPAD0UCh_775BE0_00775BE0@@ABUTag_775BE0_00775BE0@@@Z=??$__find_if@PBDU?$_Eq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Eq_char_bound@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z"
+"/alternatename:?Find_4a9b40@G47M_004A9B40@@QAEPANPAH@Z=?Get@G201M_004A9B40@@QAEAAUG201St_004A9B40@@PBJ@Z"
 "/alternatename:?Find_6a9d10@Sub_6AA610_006AA610@@QAEPAXPAH@Z=?_M_find@?$_Rb_tree@U?$pair@PAUHolder_A530_006AA530@@K@_STL@@U12@U?$_Identity@U?$pair@PAUHolder_A530_006AA530@@K@_STL@@@2@U?$less@U?$pair@PAUHolder_A530_006AA530@@K@_STL@@@2@V?$allocator@U?$pair@PAUHolder_A530_006AA530@@K@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@PAUHolder_A530_006AA530@@K@_STL@@@2@ABU?$pair@PAUHolder_A530_006AA530@@K@2@@Z"
 "/alternatename:?Fini1@cAdTreeD5@@QAEXXZ=?clear@?$_Rb_tree@IU?$pair@$$CBIV?$vector@EV?$allocator@E@_STL@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$vector@EV?$allocator@E@_STL@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$vector@EV?$allocator@E@_STL@@@_STL@@@_STL@@@2@@_STL@@QAEXXZ"
 "/alternatename:?Fini@T815_Thr@@QAEXXZ=??1cRZThread@@UAE@XZ"
@@ -976,7 +978,3 @@
 "/alternatename:?G132AD_New009133DA@@YAPAXI@Z=??2cRZMessage2Standard@@SAPAXI@Z"
 "/alternatename:?G132Q_Get913C1A@@YAPAUG132Q_G_00798440@@XZ=?RZGetService0073283C@@YAPAVcIGZService0073283C@@XZ"
 "/alternatename:?G132R_F9eef04@@YAHXZ=__ftol2"
-"/alternatename:?G132S_F005ffcc0@@YAXPAXIPAUG132S_Vec_0053CE20@@@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
-"/alternatename:?G132S_Free0090cf63@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
-"/alternatename:?G132T_Fill0067B3B0@@YAXPAUG132T_Vec_00679A20@@PAUG132T_El_00679A20@@@Z=_sub_0067B3B0"
-"/alternatename:?G132T_Str00067A250@@YAXPAUG132T_Str_00679A20@@PBD@Z=??0ParseError_0067A250_0067A250_0067A250@@QAA@PBDZZ"

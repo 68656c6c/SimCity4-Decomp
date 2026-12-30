@@ -210,7 +210,8 @@ public:
 	void ExtendRegion(cSC4CellRegion *region, int edge);                           // 0x730BA0
 	void JogRegion(cSC4CellRegion *region, int edge);                              // 0x730D30
 	void ParcellizeRegions(const cSC4CellRegion &area, std::list<cSC4CellRegion *> &regions);   // 0x72EC60
-	void Subdivide(int lotSize);                                                   // 0x72E9B0
+	void SimpleParcellize(int lotSize);                                            // 0x72E9B0
+	void DrawStreet(int x, int z, int endX, int endZ, bool singleCells);           // 0x72A2A0
 	void Parcellize();                                                             // 0x72EDD0
 	cSC4CellRegion *ExtractConnectedCells(cSC4CellRegion *region, int x, int z);   // 0x72CDA0
 	bool IsCellAllowed(int x, int z);                                              // 0x72A040
@@ -506,7 +507,7 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 			switch (zoneType)
 			{
 			case 7:
-				Subdivide(16);
+				SimpleParcellize(16);
 				break;
 			case 1:
 			case 2:
@@ -517,7 +518,7 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 				Parcellize();
 				break;
 			default:
-				Subdivide(6);
+				SimpleParcellize(6);
 				break;
 			}
 		}
@@ -789,6 +790,123 @@ bool cSC4ZoneDeveloper::CreateLotRemnants(int x, int z, int width, int depth, ui
 		}
 	}
 	return result;
+}
+#pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6
+#pragma code_seg(".text$0072E9B0")
+// Divides the region into lots of one cell, with streets (if the zone wants streets) after every lotSize cells.
+void cSC4ZoneDeveloper::SimpleParcellize(int lotSize)
+{
+	cSC4CellRegion *region = mRegion;
+	// the corner the streets are counted from, and the direction on each axis; not set when the edge is not 0 to 3
+	int startX, startZ;
+	bool forwardX, forwardZ;
+	switch (mSecondaryEdge)
+	{
+	case 0:
+		if (mPrimaryEdge == 3)
+		{
+			startX = region->mBounds.left;
+			forwardX = true;
+		}
+		else
+		{
+			startX = region->mBounds.right;
+			forwardX = false;
+		}
+		startZ = region->mBounds.top;
+		forwardZ = true;
+		break;
+	case 1:
+		startX = region->mBounds.right;
+		forwardX = false;
+		if (mPrimaryEdge == 0)
+		{
+			startZ = region->mBounds.top;
+			forwardZ = true;
+		}
+		else
+		{
+			startZ = region->mBounds.bottom;
+			forwardZ = false;
+		}
+		break;
+	case 2:
+		if (mPrimaryEdge == 3)
+		{
+			startX = region->mBounds.left;
+			forwardX = true;
+		}
+		else
+		{
+			startX = region->mBounds.right;
+			forwardX = false;
+		}
+		startZ = region->mBounds.bottom;
+		forwardZ = false;
+		break;
+	case 3:
+		startX = region->mBounds.left;
+		forwardX = true;
+		if (mPrimaryEdge == 0)
+		{
+			startZ = region->mBounds.top;
+			forwardZ = true;
+		}
+		else
+		{
+			startZ = region->mBounds.bottom;
+			forwardZ = false;
+		}
+		break;
+	}
+	if (mAlternateLayout)
+	{
+		int columnsSinceStreet = 0;
+		int column = startX;   // codegen-only: a loop variable of its own; known only from the bytes
+		while (region->mBounds.left <= column && column <= region->mBounds.right)
+		{
+			if (columnsSinceStreet >= lotSize && column - region->mBounds.left >= 2 && region->mBounds.right - column >= 2)
+			{
+				columnsSinceStreet = 0;
+				DrawStreet(column, region->mBounds.top, column, region->mBounds.bottom, false);
+			}
+			else
+				columnsSinceStreet++;
+			if (forwardX)
+				column++;
+			else
+				column--;
+		}
+		int rowsSinceStreet = 0;
+		int row = startZ;
+		while (region->mBounds.top <= row && row <= region->mBounds.bottom)
+		{
+			if (rowsSinceStreet >= lotSize && row - region->mBounds.top >= 2 && region->mBounds.bottom - row >= 2)
+			{
+				rowsSinceStreet = 0;
+				DrawStreet(region->mBounds.left, row, region->mBounds.right, row, false);
+			}
+			else
+				rowsSinceStreet++;
+			if (forwardZ)
+				row++;
+			else
+				row--;
+		}
+	}
+	for (int x = region->mBounds.left; x <= region->mBounds.right; x++)
+	{
+		for (int z = region->mBounds.top; z <= region->mBounds.bottom; z++)
+		{
+			cISC4Lot *lot = 0;
+			std::list<uint32_t> orientations;
+			CreateLotToFaceRoad(x, z, 1, 1, orientations, &lot);
+			if (lot)
+				lot->Release();
+		}
+	}
+	DeleteAndClear(mRegion);
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6

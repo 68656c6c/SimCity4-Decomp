@@ -105,6 +105,7 @@ class cVisitedOccupants_0049D8B0
 public:
 	struct Entry_0049D8B0 { Entry_0049D8B0 *next; uint32_t key; };
 
+	cVisitedOccupants_0049D8B0();                          // 0x0049FA80
 	bool Insert(cISC4Occupant_0049D8B0 *occupant);                 // 0x004A03B0
 	void Clear()
 	{
@@ -122,6 +123,8 @@ private:
 	std::deque<Entry_0049D8B0>::iterator freeEntry;                // +0x48
 };
 
+typedef bool (__cdecl *OccupantCallback)(cISC4Occupant_0049D8B0 *occupant, void *context);
+
 class cSC4OccupantManager_0049D8B0
 {
 public:
@@ -133,6 +136,7 @@ public:
 	void OrderCells_0049D8B0(int *x0, int *z0, int *x1, int *z1);  // 0x0049DF00
 	bool GetOccupantsInBox(OccupantList_0049D8B0 &occupants, const cS3DVector3_0049D8B0 *minimum, const cS3DVector3_0049D8B0 *maximum,
 		cISC4OccupantFilter_0049D8B0 *filter, uint32_t maxCount);
+	bool ForEachOccupantInBox(OccupantCallback callback, void *context, const cS3DVector3_0049D8B0 *lo, const cS3DVector3_0049D8B0 *hi, cISC4OccupantFilter_0049D8B0 *filter);
 private:
 	char pad_0x04[8];
 	bool mInitialized;                                    // +0x0c
@@ -252,3 +256,104 @@ done:
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+#pragma code_seg(".text$004A0D70")
+// Calls the callback for every occupant that the filter (if there is one) accepts and whose bounds overlap the box, until it
+// returns false. Always returns true.
+bool cSC4OccupantManager_0049D8B0::ForEachOccupantInBox(OccupantCallback callback, void *context, const cS3DVector3_0049D8B0 *lo, const cS3DVector3_0049D8B0 *hi, cISC4OccupantFilter_0049D8B0 *filter)
+{
+	if (mInitialized)
+	{
+		cS3DVector3_0049D8B0 boxLo;
+		boxLo = *lo;
+		cS3DVector3_0049D8B0 boxHi;
+		boxHi = *hi;
+		int x0, z0, x1, z1;
+		PositionToWorldCell_0049D8B0(boxLo.x, boxLo.z, &x0, &z0);
+		PositionToWorldCell_0049D8B0(boxHi.x, boxHi.z, &x1, &z1);
+		OrderCells_0049D8B0(&x0, &z0, &x1, &z1);
+		if (x0 == x1 && z0 == z1)
+		{
+			OccupantList_0049D8B0 found;
+			bool keepGoing = true;
+			mLock.Lock();
+			OccupantCell_0049D8B0 *cell = mCells[x0][z0];
+			// codegen-only: the test for an empty cell in front of the loop, which ends at once for it; known only from the bytes
+			if (cell && !cell->empty())
+			{
+				OccupantCell_0049D8B0::iterator end = cell->end();
+				for (OccupantCell_0049D8B0::iterator it = cell->begin(); it != end;)
+				{
+					cISC4Occupant_0049D8B0 *occupant = reinterpret_cast<cISC4Occupant_0049D8B0 *>(*it++ & ~1u);
+					if (filter && !filter->IsOccupantIncluded(occupant))
+						continue;
+					cS3DVector3_0049D8B0 occLo;
+					cS3DVector3_0049D8B0 occHi;
+					occupant->GetBoundingBox(occLo, occHi);
+					if (!BoxesOverlap_0049D8B0(occLo, occHi, boxLo, boxHi))
+						continue;
+					occupant->AddRef();
+					found.push_back(occupant);
+				}
+			}
+			mLock.Unlock();
+			for (OccupantList_0049D8B0::iterator f = found.begin(); f != found.end(); ++f)
+			{
+				cISC4Occupant_0049D8B0 *occupant = *f;
+				if (keepGoing && !callback(occupant, context))
+					keepGoing = false;
+				occupant->Release();
+			}
+		}
+		else
+		{
+			cVisitedOccupants_0049D8B0 visited;
+			OccupantList_0049D8B0 found;
+			bool keepGoing = true;
+			for (int x = x0; x <= x1; ++x)
+			{
+				for (int z = z0; z <= z1; ++z)
+				{
+					mLock.Lock();
+					OccupantCell_0049D8B0 *cell = mCells[x][z];
+					if (cell)
+					{
+						OccupantCell_0049D8B0::iterator end = cell->end();
+						for (OccupantCell_0049D8B0::iterator it = cell->begin(); it != end;)
+						{
+							uint32_t entry = *it++;
+							bool isNew = entry & 1;
+							cISC4Occupant_0049D8B0 *occupant = reinterpret_cast<cISC4Occupant_0049D8B0 *>(entry & ~1u);
+							if (!isNew)
+								isNew = visited.Insert(occupant);
+							if (!isNew)
+								continue;
+							if (filter && !filter->IsOccupantIncluded(occupant))
+								continue;
+							cS3DVector3_0049D8B0 occLo;
+							cS3DVector3_0049D8B0 occHi;
+							occupant->GetBoundingBox(occLo, occHi);
+							if (!BoxesOverlap_0049D8B0(occLo, occHi, boxLo, boxHi))
+								continue;
+							occupant->AddRef();
+							found.push_back(occupant);
+						}
+					}
+					mLock.Unlock();
+					for (OccupantList_0049D8B0::iterator f = found.begin(); f != found.end(); ++f)
+					{
+						cISC4Occupant_0049D8B0 *occupant = *f;
+						if (keepGoing && !callback(occupant, context))
+							keepGoing = false;
+						occupant->Release();
+					}
+					found.clear();
+					if (!keepGoing)
+						return true;
+				}
+			}
+		}
+	}
+	return true;
+}
+#pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6
