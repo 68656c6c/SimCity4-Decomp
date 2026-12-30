@@ -57801,6 +57801,7 @@ $L6758
 ?IsExpansionPackInstalled_0046F780@@YGHI@Z
 ?IsExpired@G103M_00518350@@QAEHXZ
 ?IsExpired@G24Ac@@QAE_NXZ
+?IsExpired@cSC4LimitTimer@@QBE_NXZ
 ?IsExpired@cSC4LimitTimer_0068BF50@@QBE_NXZ
 ?IsExpired@cSC4LimitTimer_006B5F20@@QAE_NXZ
 ?IsFading@cRZRadio@@UAE_NXZ
@@ -77367,6 +77368,7 @@ $L6758
 ?WndProc_008E2470@@YGJPAXIIJ@Z
 ?WorkOnConfirmTrips@cSC4TrafficSimulator_0071E1B0@@QAE_NABUcSC4LimitTimer_0071E1B0@@@Z
 ?WorkOnFullTrips@cSC4TrafficSimulator_0071D440@@QAE_NAB_J@Z
+?WorkOnLots@cSC4TrafficSimulator_00714740@@QAE_NABVcSC4LimitTimer@@@Z
 ?WorkOnReRouteTrips@cSC4TrafficSimulator_0071D020@@QAE_NPAUTimeArg_0071D020@@@Z
 ?WorkOnStartRecalc@G161_00717C90@@QAE_NH@Z
 ?WorkOnUpdateNeighborConnections@cSC4TrafficSimulator@@QAE_NABVcSC4LimitTimer@@@Z

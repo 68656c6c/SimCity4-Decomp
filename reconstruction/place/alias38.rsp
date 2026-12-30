@@ -427,7 +427,7 @@
 "/alternatename:?Step_00746AD0@G166J_Ter_00747B20@@QAEXPAHH@Z=?DoWaterErosion@cSTETerrain_00746AD0@@QAEXPBUcRZRect@@H@Z"
 "/alternatename:?Step_007BF3C0@C_7BF3C0_007BF3C0@@QAEXM@Z=?Interp@TB_7be_007BEFF0@@QAEXM@Z"
 "/alternatename:?Step_007FDCB0@cS3DModelInstanceAnimatedSprite_007FDCB0@@UAEXXZ=?Advance@G109C_007FCF60@@QAEHXZ"
-"/alternatename:?Step_70E4F0_00720F00@cSC4TrafficSimulator_00720F00@@AAE_NI@Z=_sub_0070E4F0"
+"/alternatename:?Step_70E4F0_00720F00@cSC4TrafficSimulator_00720F00@@AAE_NI@Z=?WorkOnLots@cSC4TrafficSimulator_00714740@@QAE_NABVcSC4LimitTimer@@@Z"
 "/alternatename:?Step_70E7D0_00720F00@cSC4TrafficSimulator_00720F00@@AAE_NI@Z=?F0070E7D0@G139V_0070E7D0@@QAE_NH@Z"
 "/alternatename:?Step_70F460_00720F00@cSC4TrafficSimulator_00720F00@@AAE_NI@Z=?UpdateCongestionMaps@cSC4TrafficSimulator_0070F460@@QAE_NAB_J@Z"
 "/alternatename:?Step_70F6E0_00720F00@cSC4TrafficSimulator_00720F00@@AAE_NI@Z=?UpdateTripSources@cSC4TrafficSimulator_0070F6E0@@QAE_NAB_J@Z"

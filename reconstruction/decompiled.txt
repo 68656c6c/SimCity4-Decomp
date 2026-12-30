@@ -37756,11 +37756,6 @@
 00A9D400 4 rdata  # ??_7cSC4Vehicle_005628F0@@6BcAutomatonInterface1_005628F0@@@  src/game/cSC4Vehicle/SUB12270125_005628F0_MU.cpp
 00A9D488 4 rdata  # ??_7cSC4Vehicle_005628F0@@6BcAutomatonInterface0_005628F0@@@  src/game/cSC4Vehicle/SUB12270125_005628F0_MU.cpp
 0065B290 41A text  # ?Draw@cSC4UndergroundOccupant_0065B290@@UAEHPAVSC4DrawContext_0065B290@@_N@Z  src/game/cSC4UndergroundOccupant/SUB12270351_0065B290_MU.cpp
-0070DE70 F4 text  # ?SetVal@@YAXPAUHolder_0070DE70@@HI@Z  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
-0070DF70 1C text  # ?SetMaxTripCapacity_0070DF70@@YGXPAUHolder_0070DE70@@HI@Z  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
-00714E60 554 text  # ?Run@Traffic_00714E60@@QAEXXZ  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
-00714740 1FD text  # ?ApplyTrafficToDestination@cSC4TrafficSimulator_00714740@@QAEXIFFEE@Z  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
-00714BE0 27D text  # ?WorkOnUpdateNeighborConnections@cSC4TrafficSimulator@@QAE_NABVcSC4LimitTimer@@@Z  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
 00751EE0 101 text  # ?ComputeMinimumVisibleHtAtDrawRows@cSTETerrainView3D_00751EE0@@QAEXPBUcDrawContext_00751EE0@@PAM@Z  src/game/cSTETerrainView3D/PRM_00751EE0_MU.cpp
 007535A0 425 text  # ?ComputeHeightBasedCullingInfoForDrawFrustum@cSTETerrainView3D_00751EE0@@QAEXPBUcDrawContext_00751EE0@@@Z  src/game/cSTETerrainView3D/PRM_00751EE0_MU.cpp
 00AB4364 4 rdata  # __real@ff7fffff  src/game/cSTETerrainView3D/PRM_00751EE0_MU.cpp
@@ -41455,3 +41450,11 @@
 005FB360 173 text  # ?SetPosition@cSC4LocalGridHelper@@QAEXABUcS3DVector3_005FB360@@@Z  src/game/cSC4LocalGridHelper/SUB12300302_005FB360_MU.cpp
 00932F76 59 text  # ?CRC24_00932F76@nRZHash@@YAIPBD_N@Z  src/o1/nRZHash/SUB12300302_00932F76_MU.cpp
 00932FCF 46 text  # ?CRC32_00932F76@nRZHash@@YAIPBEI@Z  src/o1/nRZHash/SUB12300302_00932F76_MU.cpp
+0070DE70 F4 text  # ?SetVal@@YAXPAUHolder_0070DE70@@HI@Z  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
+0070DF70 1C text  # ?SetMaxTripCapacity_0070DF70@@YGXPAUHolder_0070DE70@@HI@Z  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
+00714E60 554 text  # ?Run@Traffic_00714E60@@QAEXXZ  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
+0070E4F0 2D3 text  # ?WorkOnLots@cSC4TrafficSimulator_00714740@@QAE_NABVcSC4LimitTimer@@@Z  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
+00714740 1FD text  # ?ApplyTrafficToDestination@cSC4TrafficSimulator_00714740@@QAEXIFFEE@Z  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
+00714BE0 27D text  # ?WorkOnUpdateNeighborConnections@cSC4TrafficSimulator@@QAE_NABVcSC4LimitTimer@@@Z  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
+00B4B300 8 bss  # ?sAdaptiveStep@?1??WorkOnLots@cSC4TrafficSimulator_00714740@@QAE_NABVcSC4LimitTimer@@@Z@4UcAdaptiveStep@@A  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
+00B4B308 4 bss  # ?$S1@?1??WorkOnLots@cSC4TrafficSimulator_00714740@@QAE_NABVcSC4LimitTimer@@@Z@4IA  src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp

@@ -368,6 +368,7 @@
 "/alternatename:?IsEqual@cRZStringF@@UBE_NPBVcIGZString@@_N@Z=?IsEqual@cRZString@@UBE_NPBVcIGZString@@_N@Z"
 "/alternatename:?IsEqual@cRZString_00451260@@UBE_NPBVcIGZString_00451260@@_N@Z=?IsEqual@cRZString@@UBE_NPBVcIGZString@@_N@Z"
 "/alternatename:?IsEqualsToken@cHtmlParserView@@QAE_NXZ=?TokenEq@cHtmlParserView@@QAE_NXZ"
+"/alternatename:?IsExpired@cSC4LimitTimer@@QBE_NXZ=?IsExpired@cSC4LimitTimer_0068BF50@@QBE_NXZ"
 "/alternatename:?IsExpired@cSC4LimitTimer_006B5F20@@QAE_NXZ=?IsExpired@cSC4LimitTimer_0068BF50@@QBE_NXZ"
 "/alternatename:?IsFileNameValid859_00778470@@YA_NPAVZRS_00778470_00778470@@H@Z=?RZIsValidFileName@@YA_NPAVcRZString@@0@Z"
 "/alternatename:?IsFinished@cSC4Effect_006B99F0@@QAE_NXZ=?Do@G234_006BAE30_006BAE30@@QAE_NXZ"

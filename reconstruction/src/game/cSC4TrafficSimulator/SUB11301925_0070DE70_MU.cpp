@@ -256,18 +256,97 @@ void Traffic_00714E60::Run()
 // merge-vas: 00714E60
 
 typedef unsigned int uint32_t;
+__int64 ReadTimeStamp();
+// The limit timer of 0x0068BF50 (cDeadlineTimer/SUB12281412_0068BF50_MU.cpp). IsExpired (0x0068BF80) is visible here as in the
+// header it came from: the loop of 0x0070E4F0 keeps its count in a register across the call although the timer's address is
+// passed. This copy is not byte-verified: the original reads the time stamp counter in line, ReadTimeStamp() stands for it.
+// codegen-only: noinline, the binary calls it at 0x0070E574.
 class cSC4LimitTimer
 {
 public:
-	bool IsExpired() const;
+	__declspec(noinline) bool IsExpired() const { return mLimit - ReadTimeStamp() < 0; }
 private:
 	__int64 mLimit;
 };
-// Not byte-verified (the binary reads the counter with an rdtsc instruction). The body is visible
-// here because the caller keeps the step count in edi across this call although the call gets the
-// address of the same object (0x70E560, 0x70E746).
-// codegen-only: noinline, the binary calls it at 0x70E574.
-#pragma code_seg()
+
+struct cAdaptiveStep
+{
+	uint32_t step;
+	int bias;
+	cAdaptiveStep() : step(0x400), bias(0) {}
+	void Adjust(uint32_t count)
+	{
+		int rounds = count >> 10;
+		if (rounds != 0)
+		{
+			if (rounds > 20)
+			{
+				if (++bias >= 16)
+				{
+					bias = 0;
+					if (step > 1)
+						step >>= 1;
+				}
+			}
+			else if (rounds < 5)
+			{
+				if (--bias <= -4)
+				{
+					bias = 0;
+					if (step < 0x400)
+						step *= 2;
+				}
+			}
+		}
+	}
+};
+class cTimedWork
+{
+public:
+	cTimedWork(const cSC4LimitTimer &limit, cAdaptiveStep &adaptiveStep)
+		: mTimer(limit), mCount(0), mStep(adaptiveStep.step), mDone(false), mAdaptiveStep(&adaptiveStep) {}
+	bool IsExpired()
+	{
+		mCount += mStep;
+		return (mCount & 0x3ff) == 0 && mTimer.IsExpired();
+	}
+	void Finish() { mAdaptiveStep->Adjust(mCount); }
+private:
+	cSC4LimitTimer mTimer;
+	uint32_t mCount;
+	uint32_t mStep;
+	bool mDone;
+	cAdaptiveStep *mAdaptiveStep;
+};
+
+struct tCellIterator
+{
+	char state;                                     // 0 = new, 1 = running, 2 = finished
+	int x, z;
+	int step;
+	int firstX, firstZ;
+	int lastX, lastZ;
+	bool Next()
+	{
+		if (state == 0)
+			state = 1;
+		else
+		{
+			x += step;
+			if (x > lastX)
+			{
+				x = firstX;
+				z += step;
+				if (z > lastZ)
+				{
+					state = 2;
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+};
 
 // Counterpart of SetVal, one value of the traffic property 0x8a0b4100; the member at 0x0070DF90 has the same body. Both
 // callers that expand it, 0x00714BE0 and 0x0070E4F0, need the array pointers as locals, like the one in SetVal.
@@ -286,7 +365,6 @@ inline uint32_t GetVal(Holder_0070DE70 *holder, int index)
 	return values[index];
 }
 
-#pragma code_seg()
 
 #include <stddef.h>
 #include <new>
@@ -434,11 +512,52 @@ public:
     SC4RectI mCityRect;
     char pad19c[0x1b0 - 0x19c];
     int mConnectionCounts[3];
+    char pad1bc[0x1c0 - 0x1bc];
+    int mTotals[3];
+    char pad1cc[0x818 - 0x1cc];
+    tCellIterator *mCellIterator;
     Holder_0070DE70 *GetNeighborPoolPropertyHolder(int type, int x, int z);
     cISC4NeighborConnection_00714740 *GetNeighborConnection(int type, int x, int z);
     unsigned int GetUsedTripCapacity(Holder_0070DE70 *holder, unsigned int type);
+    bool WorkOnLots(const cSC4LimitTimer &limit);
     void ApplyTrafficToDestination(unsigned int count, short x, short z, unsigned char network, unsigned char tripType);
 };
+#pragma code_seg(".text$0070E4F0")
+bool cSC4TrafficSimulator_00714740::WorkOnLots(const cSC4LimitTimer &limit)
+{
+	static cAdaptiveStep sAdaptiveStep;
+	cTimedWork work(limit, sAdaptiveStep);
+	cISC4LotManager_00714740 *lotManager = gLotManager_00714740;
+	while (!work.IsExpired())
+	{
+		tCellIterator *cell = mCellIterator;
+		if (cell->state == 2 || !cell->Next())
+		{
+			work.Finish();
+			return true;
+		}
+		int x = cell->x;                            // x, then z, are read before the call is set up (0x70E5CC)
+		int z = cell->z;
+		cISC4Lot_00714740 *lot = lotManager->GetLot_00714740(x, z, true);
+		if (lot)
+		{
+			Holder_0070DE70 *holder = lot->AsPropertyHolder();
+			if (holder)
+			{
+				for (int side = 0; side < 4; side++)
+				{
+					SetVal(holder, side + 8, GetVal(holder, side + 4));   // the new values become the old ones
+					SetVal(holder, side + 4, 0);
+				}
+				for (int kind = 0; kind < 3; kind++)
+					mTotals[kind] += GetMaxTripCapacity(holder, kind);
+			}
+		}
+	}
+	work.Finish();
+	return false;
+}
+#pragma code_seg()
 #pragma code_seg(".text$00714740")
 void cSC4TrafficSimulator_00714740::ApplyTrafficToDestination(unsigned int count, short x, short z, unsigned char network, unsigned char tripType)
 {

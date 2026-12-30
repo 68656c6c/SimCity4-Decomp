@@ -76,6 +76,7 @@ $L6758
 ?$S1@?1??UpdateTripSources@cSC4TrafficSimulator_0070F6E0@@QAE_NAB_J@Z@4IA
 ?$S1@?1??WorkOnConfirmTrips@cSC4TrafficSimulator_0071E1B0@@QAE_NABUcSC4LimitTimer_0071E1B0@@@Z@4IA
 ?$S1@?1??WorkOnFullTrips@cSC4TrafficSimulator_0071D440@@QAE_NAB_J@Z@4IA
+?$S1@?1??WorkOnLots@cSC4TrafficSimulator_00714740@@QAE_NABVcSC4LimitTimer@@@Z@4IA
 ?$S1@?1??WorkOnReRouteTrips@cSC4TrafficSimulator_0071D020@@QAE_NPAUTimeArg_0071D020@@@Z@4IA
 ?$S1@?3??GetLotConfigurationObjectArray@S61_00610020@@QAEPAUA61_00610020@@XZ@4IA
 ?$S1@?3??OutputStream@cGZPersistSurveyorWriter@@UAEPAVcIGZOStream@@XZ@4IA
@@ -43556,6 +43557,7 @@ $L6758
 ?IsEqual@cRZString_00451260@@UBE_NPBVcIGZString_00451260@@_N@Z
 ?IsEqualsToken@cHtmlParserView@@QAE_NXZ
 ?IsExceptionObjectToBeDestroyed@@YAHPAX@Z
+?IsExpired@cSC4LimitTimer@@QBE_NXZ
 ?IsExpired@cSC4LimitTimer_006B5F20@@QAE_NXZ
 ?IsFileNameValid859_00778470@@YA_NPAVZRS_00778470_00778470@@H@Z
 ?IsFinished@cSC4Effect_006B99F0@@QAE_NXZ
@@ -72803,6 +72805,7 @@ $L6758
 ?s@?1??GetDebugExtraText@G1017l_Veh@@QAEPAUG1017l_RS@@XZ@4U3@A
 ?s@?1??GetDebugExtraText@cSC4Watercraft_00570AE0@@QAEPAVcRZString@@XZ@4V3@A
 ?s@?3??GetLotConfigurationObjectArray@S61_00610020@@QAEPAUA61_00610020@@XZ@4U3@A
+?sAdaptiveStep@?1??WorkOnLots@cSC4TrafficSimulator_00714740@@QAE_NABVcSC4LimitTimer@@@Z@4UcAdaptiveStep@@A
 ?sAllocator@cCanvasMessage@@2VcFixedSizeAllocator@@A
 ?sAllocator@cKeyMessage@@2VcFixedSizeAllocator@@A
 ?sAllocator@cMouseMessage@@2VcFixedSizeAllocator@@A
