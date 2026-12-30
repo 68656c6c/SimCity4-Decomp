@@ -28,6 +28,8 @@
     ./sc4 struct adopt <command>        a shared header in place of private copies, kept where the objects stay equal: plan, run, show, candidates
     ./sc4 origfiles <command>           original source file, header and signature of functions (Mac debug map): build, show, units, headers, params (docs/original-files.md)
     ./sc4 sweep <kind> plan|run|show    variants of open drafts, graded without a reader: bodies, stl, mathclass; stl census (docs/sweeps.md)
+    ./sc4 ifaces <command>              candidate headers of interfaces from the class tables, checked against the private copies: plan, show, write (docs/original-files.md)
+    ./sc4 classvotes <command>          which real class a private class is, from the addresses of its methods: build, show (docs/name-evidence.md)
     ./sc4 review <command>              structural review: next, record, status, list, progress, history (docs/structural-review.md)
     ./sc4 status                        headline progress numbers
     ./sc4 readme                        regenerate README.md and its charts
@@ -468,6 +470,19 @@ def cmd_struct(a):
     except struct_work.trees.Fail as e:
         print('error: %s' % e)
         return 1
+
+
+def cmd_ifaces(a):
+    """Candidate headers of interfaces from the class tables, checked against every private copy (tools/ifaceheaders.py):
+    plan | show <name> | write <folder>"""
+    import ifaceheaders
+    return ifaceheaders.main(list(a))
+
+
+def cmd_classvotes(a):
+    """Which real class a private class is, from the addresses of its methods (tools/classvotes.py): build | show <name>"""
+    import classvotes
+    return classvotes.main(list(a))
 
 
 def cmd_origfiles(a):
@@ -2407,7 +2422,7 @@ def cmd_release(a):
 
 cmd_submit.__doc__ = _cmd_submit.__doc__
 
-COMMANDS = {'sweep': cmd_sweep, 'review': cmd_review, 'struct': cmd_struct, 'origfiles': cmd_origfiles, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
+COMMANDS = {'sweep': cmd_sweep, 'review': cmd_review, 'struct': cmd_struct, 'origfiles': cmd_origfiles, 'ifaces': cmd_ifaces, 'classvotes': cmd_classvotes, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
             'note': cmd_note, 'release': cmd_release, 'status-of': cmd_status_of,
             'check': cmd_check, 'submit': cmd_submit, 'status': cmd_status, 'readme': cmd_readme,
             'integrate': cmd_integrate}

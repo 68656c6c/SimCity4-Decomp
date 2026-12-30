@@ -86,6 +86,58 @@ available, but nothing is renamed because of it unless the owner decides so.
 - A row of the class tables that we corrected (column `fix`) no longer speaks for its old name: that name belongs to another slot, and its grade is
   `doubtful` unless something else supports it. For the measurements the archive stays as it came, because our own names helped to correct it.
 
+## Which class a private class is: `./sc4 classvotes`
+
+A draft declares the classes it needs under whatever name its author had: `AStr`, `G225T`, `cRZString_0046AEC0`. The address
+tells more. `reconstruction/symbols.txt` binds every linker name of our sources to an address, and `work/gx/winmac.tsv` pairs
+addresses with `Class::method` of the Mac build. Each paired address at which a private class declares a method is one vote
+that the class is used as that real class. `./sc4 classvotes build` writes `work/gx/classvotes.tsv` (private, real, confidence,
+votes, own, total, agree, dropped, rivals, addresses); `./sc4 classvotes show <private or real name>` reads it.
+
+What a vote is worth, and what is not counted:
+
+- **Folded bodies.** One address can serve unrelated classes ("One body, several functions" above). Not counted: `QueryInterface`,
+  `AddRef` and `Release` on either side (82 addresses), operator new and delete (9), and every address that the class tables show
+  in the vtables of two classes that are not base and descendant (121). 508 private classes were known by nothing else and are
+  left out. This is decided from the program, not from how many classes share an address: a constructor of `cRZString` is
+  declared in 81 private classes, and that is 81 strings, not a shared method.
+- **Base classes.** `cGZWin::Show` called on a button votes for `cGZWin`. Votes for a class and for its bases (class tables) are
+  added up for the most derived class voted for. A private class that already carries the name of a real class is never given
+  another: `base` when all it votes for are bases of its name (48), `other` when not (50: bases the tables do not know, such as
+  `cSC4Airplane` at `cSC4Aircraft::GetAltitude`, or wrong pairings). For a made-up name the limit stays: "is `cGZWin`" means
+  "is `cGZWin`, or derives from it and none of its own methods is paired".
+- **Pairings.** A vote is as right as its `winmac.tsv` row (rates above); one vote is one pairing.
+
+On 30 December 2026: 4,101 paired addresses carry a member of ours, 6,574 private classes have a vote.
+
+| Confidence | Classes | Meaning |
+|---|---|---|
+| same | 147 | carries the name it votes for |
+| copy | 1,359 | the name with an address suffix |
+| clear | 983 | another name; at least 2 votes for the class itself, at least 80% of all votes for it and its bases |
+| chain | 46 | as clear, but one vote for the class and the rest for its bases |
+| single | 3,732 | another name, one vote |
+| mixed | 209 | another name, no clear vote |
+| base, other | 48, 50 | carries a real name and votes for something else; the name stays |
+
+The only test there is: classes that carry a real name, judged by their votes alone as if the name said nothing. Clear: 594 get
+their own name, 4 a base, 7 another class (98%). Single: 841, 43 and 42 (91%). Chain: 24, 1 and 5. It is not an independent
+test: many of those names were given from the same pairing, and a class with a made-up name is more often a base part or a helper
+than one somebody already recognised. Read it as an upper bound. "agree" (our method name is the Mac one) is the same kind of
+weak support: 230 of the clear classes agree in every method.
+
+What it could feed, **not wired in** and to be decided by the owner:
+
+- `./sc4 names evidence`: a `clear` row is a candidate for `names/classes.tsv` (a class of ours that gets the name of an original
+  class), with the grade of the weakest pairing behind it; `single` is `open` at best. A class name proposed this way is as sure
+  as the methods that prove it, the rule that file already has.
+- `./sc4 struct adopt`: `classvotes.aliases()` gives `{real class: [private names]}` for `copy` and `clear`. With it `adopt plan`
+  could also take private copies that do not carry the header's name: 20 more for `cRZString`, 35 for `cGZWin`, 47 for `cRZTimer`,
+  983 private classes of 260 real classes in all. A private class under another name is often a cut-down view (three members and padding), so
+  expect many of them to need `--drop-members` or to stay unequal; the object check decides, as always.
+
+Nothing in the table was compiled or renamed. Build it again after integrations: both inputs change.
+
 ## Forwarding functions
 
 About 2,200 functions only pass a call on to the real method. The compiler made them, nobody wrote them, so they have no name of their own. Our tools

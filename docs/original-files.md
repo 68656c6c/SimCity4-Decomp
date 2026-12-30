@@ -1,6 +1,6 @@
 # Original files, headers and signatures
 
-Two tools that need no reader. Both only propose: the object check and the full build decide.
+Three tools that need no reader. All only propose: the object check and the full build decide.
 
 ## What the Mac build says about a function: `./sc4 origfiles`
 
@@ -202,3 +202,71 @@ new files with a full build after it, and the number of bisects counted against 
 
 The submit hook is off unless `SC4_SHARED_HEADERS=1`, leaves files with an `SC4_SUPPORTS_` guard alone, and can never block a
 submit: whatever goes wrong in it, the contributor's own file is submitted. Under `--dry-run` it still compiles its trials.
+
+## One header for an interface in place of its private copies: `./sc4 ifaces`
+
+A pure interface (`cIGZWin`, `cISC4City`) is declared again in every source that calls it: the slots that source uses, and fillers
+for the rest. The copies differ as text although they describe one vtable, so nothing can replace them one for one.
+`work/gx/classtables/interfaces.tsv` has that vtable for 244 interfaces (slot, method, argument types, return type, from the public
+gzcom-dll headers, LGPL-2.1). `./sc4 ifaces` writes one candidate header per interface from it and checks the candidate against every
+private copy.
+
+    ./sc4 ifaces plan [NAME ...] [--out F.tsv]     per interface: copies, copies that fit, kinds of conflict; changes nothing
+    ./sc4 ifaces show cISC4Lot                     the candidate, and what each copy says against it
+    ./sc4 ifaces write .local/ifaces               candidates of the interfaces whose copies fit, never into reconstruction/
+    ./sc4 ifaces plan --program                    also what each slot pops in work/reference.exe
+
+**Nothing here was compiled.** A candidate is a proposal. The next step is the owner's: read a header against its copies
+(`show`), place it in `reconstruction/include`, then run `./sc4 struct adopt run <header>`, which keeps it only in the sources
+whose object stays equal. `write` refuses any folder inside `reconstruction/`.
+
+How a candidate is made:
+
+- Slots in table order. cl lays a group of overloads out in reverse, so each group is written in reverse; the candidate is then
+  read back with the scanner that `./sc4 struct check` uses (`tools/structwork/vslots.py`) and must come out in table order, else
+  it is `unsound` and never written. Each line carries its slot as a comment.
+- Names and types from the table. Parameter names from the copies that declare the slot with the same types.
+- A slot the table lacks (it left out 93 whose arguments do not fit the program): the declaration of the copies when all that
+  name it agree, else a place holder named after the offset (`vfn_0x30`).
+- No `= 0` unless `--pure`. AGENTS.md has a class avoid pure virtuals because they reference `__purecall`; the reviewed headers in
+  `reconstruction/include` do use `= 0`, and 1,929 of the private copies do. Which form keeps the objects equal is for
+  `adopt run` to find out: it can differ per source (a source that constructs an implementation needs the form its copy had).
+- Classes used by pointer or reference are declared in front. Other types (enums, `SC4Percentage`, `SC4Rect<int>`, a class by value)
+  are listed in a comment: the header does not compile until they come from somewhere. 108 of the 163 candidates have such a line.
+- Written flat on `cIGZUnknown`. Where the whole table of another interface is the start of this one, a comment says so
+  (`cIGZMessage2Standard` starts like `cIGZMessage2`): whether to derive is the reviewer's call.
+
+How a copy is compared: it is laid out with its bases as cl would, then slot by slot. `longer` (more slots than the table),
+`shift` (its names stand N slots off, all by the same N), `moved`, `overload` (the overloads of a name in another order) and
+`bytes` (the arguments take another number of bytes, which is what `ret N` pops) are conflicts of layout: either the copy or
+the table is wrong. `invented` is a name the table does not have; the layout may fit, but a source that calls it needs the
+name changed before the header can replace its copy. Other types of the same size, another return type, `const` and `= 0` are
+counted and not held against a copy. `void Name()` only holds a slot and says nothing about arguments.
+
+On 30 December 2026 (commit 54155728 plus this tool):
+
+| | |
+|---|---|
+| interfaces in the table | 244; 201 have private copies, 6,037 copies in all |
+| every slot in the table | 192 of the 201 (5,465 copies) |
+| named slots of the copies | 46,945 agree with the table, 1,945 differ |
+| copies | 6,015 readable; 5,672 without a conflict of layout; 5,299 of those without an invented name |
+| interfaces | 116 without a conflict in any copy, 65 more with at least 80% of the copies consistent, 20 below |
+| findings, by copy | invented 469, longer 194, shift 114, overload 37, moved 22, bytes 15, unread 22 |
+| candidates | 163 written at 80%; 20 have a shared header already; 20 below 80%; 41 without a copy to check against |
+
+A check of the method itself: the 20 interfaces that already have a reviewed header were compared with it as with a copy. 18 fit.
+`cIGZVariant.h` has 128 slots where the table has 127, and `cIGZCursor.h` calls slot 9 `LoadCursor` where the table has
+`LoadCursorA` (a Windows macro in the public header, most likely). The table also has `cIGZString::Append` return a pointer where
+the reviewed header returns a reference: same bytes, another type, and the reason every candidate needs a reader.
+
+What the conflicts are, where looked at: most `longer` copies describe a derived interface under the name of its base (19 copies
+of `cIGZMessage2` have the 16 to 33 slots of the message classes derived from it); `cIGZWinGrid` (22 of 63 copies fit) and
+`cIGZPersistDBSerialRecord` (34 of 53) are where the table and the copies really disagree, and where a reader should start.
+Outside this tool's reach: 1,707 more `cI...` names (4,724 definitions) are in no table; most are names a draft made up.
+
+Limits: a candidate is as right as the table (its README gives the checks it passed); the comparison sees declarations, not
+the calls a source makes; a copy that fits can still fail in `adopt run` (another parameter type that does not convert, an
+inline member that changes what cl does in a caller); class or struct, which the linker names of other functions depend on,
+is not known for the types declared in front.
+
