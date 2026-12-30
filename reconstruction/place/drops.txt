@@ -56605,6 +56605,8 @@ $L6758
 ?I9Throw_00596630_00596630@@YGXPAX0@Z
 ?I@G174_R_004B8620@@QAEXHH@Z
 ?I@Sys@@QAEXXZ
+?ICLocate_00A640C0@@YGPAXKKPAUBitmapInfoHeader@@0G@Z
+?ICSendMessage_00A640C6@@YGJPAXIKK@Z
 ?IID_IDirect3D7_0088BF50@@3UGUID7_0088BF50@@B
 ?IID_IDirectSound3DBuffer_00878E5D@@3QBDB
 ?IJL_Read_00A0F410_00A0F410@@YGHPAUGINSTANCE_00A0F410@@PBUGINFO_00A0F410@@PAEH@Z
@@ -71632,6 +71634,7 @@ $L6758
 ?SetColorMask@SC4DrawContext_007C3F80@@QAEXE@Z
 ?SetColorOfWaterSurface@cSTETerrainView3D_00756D20@@QAEXXZ
 ?SetColorTable@G113S_0082FF70@@QAEXHHPAI@Z
+?SetColorTable@cGZDrawContextRenderToHardware_00A64140@@QAEXHHPBI@Z
 ?SetColorX@cGZWinTextEdit@@UAE_NHI@Z
 ?SetColors2@cGZWinListBox@@UAEXII@Z
 ?SetColors@cMarkedCells_007A2380@@QAEXPAV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z
@@ -102496,6 +102499,8 @@ __imp__HeapValidate@12
 __imp__HeapWalk@8
 __imp__HttpOpenRequestA@32
 __imp__HttpSendRequestA@20
+__imp__ICLocate@20
+__imp__ICSendMessage@16
 __imp__ImmGetCandidateListW@16
 __imp__ImmGetCompositionStringW@16
 __imp__ImmGetContext@4

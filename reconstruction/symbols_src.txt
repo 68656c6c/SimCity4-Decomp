@@ -39462,5 +39462,8 @@
 00000000 X ??_C@_0BD@DCFAOIDG@Not?5ready?5to?5parse?$AA@  # src/game/nSCRes/SUB12301715_006812F0_MU.cpp
 00000000 X ??_C@_0BN@MLIGDCEN@Successfully?5parsed?5?$CFd?5lines?$AA@  # src/game/nSCRes/SUB12301715_006812F0_MU.cpp
 00000000 X ?ParseFiles@cFileParser_006812F0@nSCRes@@UAE_NHH@Z  # src/game/nSCRes/SUB12301715_006812F0_MU.cpp
-00000000 X ?Handle@cHandler_00829A20@@QAE_NPAVcIGZUnknown_00829A20@@0H@Z  # src/game/_unsorted/SUB12301715_00829A20_MU.cpp
 00000000 X ?FUN_0086bf90_0086BF90@@YAXPAPAFH@Z  # src/vc6pp/_unsorted/SUB12301715_0086BF90_MU.cpp
+00000000 X ?SetColorTable@cGZDrawContextRenderToHardware_00A64140@@QAEXHHPBI@Z  # src/game/_unsorted/SUB12301725_00A64140_MU.cpp
+00000000 X ?ICLocate_00A640C0@@YGPAXKKPAUBitmapInfoHeader@@0G@Z  # src/game/_unsorted/SUB12301725_00A640C0_MU.cpp
+00000000 X ?ICSendMessage_00A640C6@@YGJPAXIKK@Z  # src/o1/_unsorted/SUB12301725_00A640C6_MU.cpp
+00000000 X ?Handle@cHandler_00829A20@@QAE_NPAVcIGZUnknown_00829A20@@0H@Z  # src/game/_unsorted/SUB12301715_00829A20_MU.cpp

@@ -1,3 +1,4 @@
+"/alternatename:?v03@cBase5FB@@UAEXXZ=?Init@cSC4ViewInputControl_005FB1D0@@QAE_NXZ"
 "/alternatename:?v03_00827340@gm1250_A_I1_00827340_00827340@@UAEXXZ=?F@G184K_008269B0@@QAE_NPAX0HH@Z"
 "/alternatename:?v04@?$cWinT@$00@@UAEXXZ=?Shutdown@G178_C_00437B80@@QAEDXZ"
 "/alternatename:?v04@?$cWinT@$01@@UAEXXZ=?Shutdown@G178_C_00437B80@@QAEDXZ"
@@ -649,7 +650,7 @@
 "/alternatename:?vfn_0x1c@cISimGrid_00725490@@UAEXXZ=?Get@Grid__0045DE200045DE20@@QAEEHH@Z"
 "/alternatename:?vfn_0x1c@cISimGrid_007A2080@@UAEXXZ=?Get@Grid__0045DE200045E470@@QAEGHH@Z"
 "/alternatename:?vfn_0x1c@cInputControl_00662100@@UAEXXZ=?GetData2@cSC4AdviceSubject@@UAEHXZ"
-"/alternatename:?vfn_0x1c@cMpegBase@@UAEXXZ=_sub_00A64140"
+"/alternatename:?vfn_0x1c@cMpegBase@@UAEXXZ=?SetColorTable@cGZDrawContextRenderToHardware_00A64140@@QAEXHHPBI@Z"
 "/alternatename:?vfn_0x1c@cRZMessage2Standard_004DD780@@UAEXXZ=??McRZMessage2Standard@@UBE_NABVcIGZMessage2@@@Z"
 "/alternatename:?vfn_0x1c@cSC4RenderProperties_007E3650@@UAEXXZ=?FUN_007ddee0@@YIIHHH@Z"
 "/alternatename:?vfn_0x1c_00579AE0@cSC4DisasterManagerFire_00579AE0@@UAEXXZ=?v9@cDib@@UAEHXZ"
@@ -989,4 +990,3 @@
 "/alternatename:?vfn_0x4c_007C9B10@cSC43DRender_007C9B10@@UAEXXZ=?v9@cDib@@UAEHXZ"
 "/alternatename:?vfn_0x4c_008F9BED@cGZWWWSystem_008F9BED@@UAEXXZ=?s19@cA@@UAEPAUsElem@@H@Z"
 "/alternatename:?vfn_0x4c_00991DA0@cIGZBuffer@@UAEXXZ=?F@O82@@QAEXHHHHHH@Z"
-"/alternatename:?vfn_0x50@?$tObject_005FF3E0@$0A@@@UAEXXZ=?EnumProperties@cSCExemplarPropertyHolder_005FEE10@@QAEXP6AXPAX0@Z0@Z"

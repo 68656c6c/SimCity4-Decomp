@@ -78766,6 +78766,8 @@ __imp__HeapReAlloc@16
 __imp__HeapSize@12
 __imp__HttpOpenRequestA@32
 __imp__HttpSendRequestA@20
+__imp__ICLocate@20
+__imp__ICSendMessage@16
 __imp__ImmGetCandidateListW@16
 __imp__ImmGetCompositionStringW@16
 __imp__ImmGetContext@4

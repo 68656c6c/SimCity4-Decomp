@@ -43,11 +43,11 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 | Functions | Share |
 | --- | ---: |
 | No issue found | 21.65% |
-| Issues only in the types and declarations they use | 58.07% |
-| Issues in their own code | 20.29% |
+| Issues only in the types and declarations they use | 58.06% |
+| Issues in their own code | 20.28% |
 
-- **Counted by scripts:** 83,084 issues in 26,279 functions, 3,162 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 26,554 came with new functions, 9,703 appeared in existing ones, 14,404 were resolved.
+- **Counted by scripts:** 83,089 issues in 26,282 functions, 3,161 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 26,559 came with new functions, 9,703 appeared in existing ones, 14,404 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -58,8 +58,8 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
 | Original, 90%+ sure | the original name, at least 90% likely | 6,299 | 21.44% |
-| Probably original | some evidence for it, but weaker or not measured | 1,963 | 6.68% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 11,069 | 37.68% |
+| Probably original | some evidence for it, but weaker or not measured | 1,964 | 6.69% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 11,071 | 37.69% |
 | Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 1,767 | 6.02% |
 | No real name | made by a tool, or says little (`F`, `tmp`) | 8,275 | 28.17% |
 
@@ -69,15 +69,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 5,125 | 1,787 | 17,375 | 72% |
+| Functions | 5,125 | 1,787 | 17,378 | 72% |
 | Types | 27,708 | 2,019 | 15,578 | 34% |
-| Members | 21,019 | 17,115 | 34,685 | 48% |
+| Members | 21,019 | 17,115 | 34,686 | 48% |
 | Virtual methods | 15,966 | 1,983 | 20,619 | 53% |
-| Parameters | 4,572 | 19,291 | 26,369 | 52% |
-| Locals | 4,493 | 30,575 | 50,513 | 59% |
+| Parameters | 4,572 | 19,291 | 26,381 | 53% |
+| Locals | 4,493 | 30,575 | 50,515 | 59% |
 | Globals | 3,765 | 13 | 1,279 | 25% |
 | Other | 477 | 180 | 5,134 | 89% |
-| **All** | 83,125 | 72,963 | 171,552 | 52% |
+| **All** | 83,125 | 72,963 | 171,570 | 52% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -100,7 +100,7 @@ For another 2,189 functions there is only an estimate; they are not in the table
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 4,088.7 KB of 4,328.2 KB | **94.47%** | 19,435 of 19,562 |
 | Game code near or better | 4,294.8 KB | 99.23% | 19,540 |
-| Whole executable integrated | 6,057.5 KB of 6,449.9 KB | 93.92% | 35,422 of 35,649 |
+| Whole executable integrated | 6,057.5 KB of 6,449.9 KB | 93.92% | 35,425 of 35,649 |
 
 "Integrated" counts functions merged into the source tree plus 1.9 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -110,7 +110,7 @@ For another 2,189 functions there is only an estimate; they are not in the table
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x864B60) | 19,562 | 4,328.2 | 94.47% | 99.23% | 0.8 | 206.1 | 30.3 | 3.0 | 0.1 | 0.0 |
 | Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 94.34% | 99.25% | 1.1 | 73.3 | 8.9 | 2.3 | 0.0 | 0.0 |
-| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 89.09% | 96.26% | 0.0 | 44.9 | 8.8 | 13.2 | 1.3 | 0.0 |
+| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 89.10% | 96.27% | 0.0 | 44.9 | 8.8 | 13.2 | 1.3 | 0.0 |
 
 <details>
 <summary>Map of the binary, progress over time and what is left to match</summary>
