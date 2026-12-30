@@ -1,5 +1,3 @@
-"/alternatename:?WriteBool@cGZPersistSurveyorWriter@@UAEXPBD_N@Z=?Draw@cPieShape@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z"
-"/alternatename:?WriteBoolArray@cGZPersistSurveyorWriter@@UAEXPBDPB_NI@Z=?Nop3@cStubs@@QAEXIII@Z"
 "/alternatename:?WriteBool_004251A0@@YAXPAVcIGZOStream_004251A0@@E@Z=?op5@@YAPAUA5@@PAU1@H@Z"
 "/alternatename:?WriteBool_00432440@@YAPAVcIGZOStream_00432440@@PAV1@_N@Z=?op5@@YAPAUA5@@PAU1@H@Z"
 "/alternatename:?WriteBool_004B1CE0@@YA_NPAVcIGZOStream_004B1CE0@@E@Z=?op5@@YAPAUA5@@PAU1@H@Z"
@@ -389,3 +387,4 @@
 "/alternatename:?_M_erase@?$_Rb_tree@UG1166V_0070CE60@@U1@U?$_Identity@UG1166V_0070CE60@@@_STL@@U?$less@UG1166V_0070CE60@@@3@V?$allocator@UG1166V_0070CE60@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@UG1166V_0070CE60@@@2@@Z=?F@T70be40@@QAEXH@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@UK279_00716A70@@U?$pair@$$CBUK279_00716A70@@UV279_00716A70@@@_STL@@U?$_Select1st@U?$pair@$$CBUK279_00716A70@@UV279_00716A70@@@_STL@@@3@U?$less@UK279_00716A70@@@3@V?$allocator@U?$pair@$$CBUK279_00716A70@@UV279_00716A70@@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBUK279_00716A70@@UV279_00716A70@@@_STL@@@2@@Z=?Free_00426A60@d26A00426A60@@QAEXPAUd26N@@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@UK6A@@U1@U?$_Identity@UK6A@@@_STL@@UL6A@@V?$allocator@UK6A@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@UK6A@@@2@@Z=?Erase_006A25C0@RbTree_006A25C0_007E6030@@QAEXPAURbNode_006A25C0_007E6030@@@Z"
+"/alternatename:?_M_erase@?$_Rb_tree@URefF83@@U1@U?$_Identity@URefF83@@@_STL@@U?$less@URefF83@@@3@V?$allocator@URefF83@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@URefF83@@@2@@Z=?_M_erase@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@I@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@I@_STL@@@2@U?$LS@$00@@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@I@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@I@_STL@@@2@@Z"

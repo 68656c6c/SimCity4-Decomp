@@ -34,23 +34,25 @@ int FixDiv16_008AC012(int a, int b);              // 0x008A1D6C
 #pragma code_seg(".text$008AC012")
 void fnt_ISECT_008AC012(Exec_008AC012 *exc)
 {
-	int num, den, t, slope, pt;
+	int num, den, slope;
 	int xa0, ya0, dxa, dya, xb0, yb0, dxb, dyb;
-	{
-		Zone_008AC012 *zone = exc->zp0;
-		int *sp = exc->args;
-		int p1 = *--sp;
-		int p0 = *--sp;
-		dxa = zone->curX[p1] - (xa0 = zone->curX[p0]);
-		dya = zone->curY[p1] - (ya0 = zone->curY[p0]);
-		zone = exc->zp1;
-		p1 = *--sp;
-		p0 = *--sp;
-		dxb = zone->curX[p1] - (xb0 = zone->curX[p0]);
-		dyb = zone->curY[p1] - (yb0 = zone->curY[p0]);
-		pt = *--sp;
-		exc->args = sp;
-	}
+	Zone_008AC012 *zone = exc->zp0;
+	int *sp = exc->args;
+	int p1 = *--sp;
+	int p0 = *--sp;
+	xa0 = zone->curX[p0];
+	dxa = zone->curX[p1] - xa0;
+	ya0 = zone->curY[p0];
+	dya = zone->curY[p1] - ya0;
+	zone = exc->zp1;
+	p1 = *--sp;
+	p0 = *--sp;
+	xb0 = zone->curX[p0];
+	dxb = zone->curX[p1] - xb0;
+	yb0 = zone->curY[p0];
+	dyb = zone->curY[p1] - yb0;
+	int pt = *--sp;
+	exc->args = sp;
 	exc->zp2->touch[pt] |= 3;
 	int *outX = exc->zp2->curX, *outY = exc->zp2->curY;
 	if (dya == 0) {
@@ -86,11 +88,11 @@ void fnt_ISECT_008AC012(Exec_008AC012 *exc)
 		int absNum = num < 0 ? -num : num;
 		int absDen = den < 0 ? -den : den;
 		if (absNum < absDen) {
-			t = FixDiv16_008AC012(num, den);
+			int t = FixDiv16_008AC012(num, den);
 			outX[pt] = FixMul16_008AC012(dxb, t) + xb0;
 			outY[pt] = FixMul16_008AC012(dyb, t) + yb0;
 		} else if (num != 0) {
-			t = FixDiv16_008AC012(den, num);
+			int t = FixDiv16_008AC012(den, num);
 			outX[pt] = FixDiv16_008AC012(dxb, t) + xb0;
 			outY[pt] = FixDiv16_008AC012(dyb, t) + yb0;
 		} else {

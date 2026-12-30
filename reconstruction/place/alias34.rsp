@@ -1,6 +1,3 @@
-"/alternatename:?RZGetLanguageManager_004AC5B0@@YAPAVcIGZLanguageManager_004AC5B0@@XZ=?RZGetService0054B7D5@@YAPAVcIGZService0054B7D5@@XZ"
-"/alternatename:?RZGetLanguageManager_00603300@@YAPAVcIGZLanguageManager_00603300_00603300@@XZ=?RZGetService0054B7D5@@YAPAVcIGZService0054B7D5@@XZ"
-"/alternatename:?RZGetLanguageManager_00773980@@YAPAVcIGZLanguageManager_00773980@@XZ=?RZGetService0054B7D5@@YAPAVcIGZService0054B7D5@@XZ"
 "/alternatename:?RZGetLanguageManager_0079AA70@@YAPAVcIGZLanguageManager_0079AA70@@XZ=?RZGetService0054B7D5@@YAPAVcIGZService0054B7D5@@XZ"
 "/alternatename:?RZGetLanguageManager_007B8330@@YAPAVcIGZLanguageManager_007B8330@@XZ=?RZGetService0054B7D5@@YAPAVcIGZService0054B7D5@@XZ"
 "/alternatename:?RZGetLanguageManager_007B93C0@@YAPAVcIGZLanguageManager_007B93C0@@XZ=?RZGetService0054B7D5@@YAPAVcIGZService0054B7D5@@XZ"
@@ -891,3 +888,5 @@
 "/alternatename:?ReadTableField_00424600@@YA_NPAUILua_00424600@@HPAURZStr_00424600@@H@Z=?G195_005FC9B0_005FC9B0@@YA_NPAUG195L_005FC9B0_005FC9B0@@HPAURZStr_005FC9B0@@H@Z"
 "/alternatename:?ReadText@cGZPersistIndexTable@@UAE_NPAX@Z=?SerialRead@cRZWinKeyAcceleratorRes_00984587@@UAE_NPAVcSerialStream_00984587@@@Z"
 "/alternatename:?ReadTgaHeader_00978A69@@YA_NPAUsTgaHdr_00978A69@@PAUcStreamR_00978A69@@@Z=?ReadTgaHeader@@YAHPAEPAUtRdStream@@@Z"
+"/alternatename:?ReadTransformOld_005DA930_0061CC00@@YAXAAVcIGZIStream_0061CC00@@AAUcS3DTransform_0061CC00@@@Z=?ReadFromStream_005DA930@@YAXAAUcIGZIStream_005DA930@@AAUDecalInfo_005DA930@@@Z"
+"/alternatename:?ReadTransform_0057E870@@YAXAAVcIGZIStream_0057E870@@PAD@Z=?G154_Rd_005DA1C0@@YAPAUG154_S_005DA1C0@@PAU1@PAUG154_O_005DA1C0@@@Z"

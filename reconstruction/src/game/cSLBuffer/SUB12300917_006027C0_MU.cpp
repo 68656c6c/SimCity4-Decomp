@@ -92,18 +92,22 @@ struct cGZPersistResourceKey
 
 enum { kColorType16Bit = 3 };                       // any type with 16 bits per pixel (4 is 5-5-5, 6 is 1-5-5-5, see 0x0090BA37)
 
-// IID 0x06F1568E
-class cIGZImageResource_006027C0 : public cIGZUnknown
+static const uint32_t GZIID_cIGZBuffer = 0x20732180;
+static const uint32_t GZIID_cIGZPersistBufferResource = 0x06F1568E;
+static const uint32_t GZCLSID_cGZBuffer = 0xC470D325;
+
+// interface and method name from the class tables; cGZSCImageConv answers the same ID with an interface that has GetBuffer in this slot
+class cIGZPersistBufferResource_006027C0 : public cIGZUnknown
 {
 public:
-	virtual cIGZBuffer *GetImage();                 // +0x0c, the caller releases it
+	virtual cIGZBuffer *GetBuffer() const;          // +0x0c, the caller releases it
 };
 
 class cIGZPersistResourceManager_006027C0 : public cIGZUnknown
 {
 public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, cIGZImageResource_006027C0 **resource, int32_t colorType, void *context);          // +0x0c
-	virtual bool GetPrivateResource(const cGZPersistResourceKey &key, uint32_t iid, cIGZImageResource_006027C0 **resource, int32_t colorType, void *context);   // +0x10
+	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, cIGZPersistBufferResource_006027C0 **resource, int32_t colorType, cIGZUnknown *context);          // +0x0c
+	virtual bool GetPrivateResource(const cGZPersistResourceKey &key, uint32_t iid, cIGZPersistBufferResource_006027C0 **resource, int32_t colorType, cIGZUnknown *context);   // +0x10
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual bool TestForKey(const cGZPersistResourceKey &key);   // +0x38
@@ -146,6 +150,14 @@ public:
 	bool Load();
 
 private:
+	// (our helper and name: the same code stands in both branches of Load)
+	void ReadImage(cIGZPersistBufferResource_006027C0 *resource)
+	{
+		cIGZBuffer *image = resource->GetBuffer();
+		mImage = image;
+		image->Release();
+	}
+
 	cRZAutoRefCount<cIGZBuffer> mImage;             // +0x04
 	cGZPersistResourceKey mKey;                     // +0x08
 	cRZString mFileName;                            // +0x14
@@ -179,33 +191,28 @@ bool cSLBuffer::Load()
 				if (!manager->TestForKey(key))
 					key.group = mKey.group;
 			}
-			cIGZImageResource_006027C0 *resource = 0;
+			cIGZPersistBufferResource_006027C0 *resource = 0;
 			if (mIsPrivate)
 			{
-				if (manager->GetPrivateResource(key, 0x6f1568e, &resource, mColorType, 0))
+				if (manager->GetPrivateResource(key, GZIID_cIGZPersistBufferResource, &resource, mColorType, 0))
 				{
-					cIGZBuffer *image = resource->GetImage();
-					mImage = image;
-					image->Release();
+					ReadImage(resource);
 				}
 			}
-			else if (manager->GetResource(key, 0x6f1568e, &resource, mColorType, 0))
+			else if (manager->GetResource(key, GZIID_cIGZPersistBufferResource, &resource, mColorType, 0))
 			{
-				cIGZBuffer *image = resource->GetImage();
-				mImage = image;
-				image->Release();
+				ReadImage(resource);
 			}
 			if (mImage && mColorType != 1)
 			{
 				cGZBufferColorType colorType(kColorType16Bit, 16);
 				mImage->GetColorType(colorType);
-				int32_t wanted = mColorType;
-				// For a wanted type 3 only the bits per pixel count. The original then compares the wanted type with itself
-				// (cmp eax, eax at 0x0060293D), which always skips the conversion; a 16-bit image of another type stays as it is.
-				if ((wanted == kColorType16Bit && colorType.bitsPerPixel != 16) || ((wanted != kColorType16Bit || wanted != mColorType) && wanted != colorType.type))
+				// For a wanted type 3 only the bits per pixel count: a 16-bit image of another type stays as it is.
+				// (cl keeps a compare of the wanted type with itself, cmp eax, eax at 0x0060293D)
+				if ((mColorType == kColorType16Bit && colorType.bitsPerPixel != 16) || (mColorType != kColorType16Bit && mColorType != colorType.type))
 				{
 					cRZAutoRefCount<cIGZBuffer> converted;
-					if (RZGetCOM_006027C0()->GetClassObject(0xc470d325, 0x20732180, converted.AsPPVoid()))
+					if (RZGetCOM_006027C0()->GetClassObject(GZCLSID_cGZBuffer, GZIID_cIGZBuffer, converted.AsPPVoid()))
 					{
 						if (converted->Init(mImage->Width(), mImage->Height(), cGZBufferColorType(mColorType)))
 						{

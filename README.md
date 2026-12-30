@@ -44,10 +44,10 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 | --- | ---: |
 | No issue found | 22.06% |
 | Issues only in the types and declarations they use | 57.75% |
-| Issues in their own code | 20.19% |
+| Issues in their own code | 20.18% |
 
-- **Counted by scripts:** 81,824 issues in 26,284 functions, 3,113 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 26,577 came with new functions, 9,705 appeared in existing ones, 15,689 were resolved.
+- **Counted by scripts:** 81,817 issues in 26,284 functions, 3,113 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 26,575 came with new functions, 9,708 appeared in existing ones, 15,697 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -70,14 +70,14 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
 | Functions | 5,125 | 1,787 | 17,380 | 72% |
-| Types | 27,708 | 2,019 | 15,580 | 34% |
+| Types | 27,708 | 2,019 | 15,581 | 34% |
 | Members | 21,021 | 17,121 | 34,741 | 48% |
-| Virtual methods | 15,959 | 1,983 | 20,617 | 53% |
-| Parameters | 4,572 | 19,288 | 26,397 | 53% |
-| Locals | 4,471 | 30,578 | 50,566 | 59% |
-| Globals | 3,769 | 13 | 1,280 | 25% |
-| Other | 477 | 180 | 5,129 | 89% |
-| **All** | 83,102 | 72,969 | 171,690 | 52% |
+| Virtual methods | 15,959 | 1,983 | 20,615 | 53% |
+| Parameters | 4,572 | 19,288 | 26,398 | 53% |
+| Locals | 4,471 | 30,579 | 50,562 | 59% |
+| Globals | 3,769 | 13 | 1,283 | 25% |
+| Other | 477 | 180 | 5,130 | 89% |
+| **All** | 83,102 | 72,970 | 171,690 | 52% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 

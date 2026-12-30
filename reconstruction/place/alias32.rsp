@@ -1,5 +1,3 @@
-"/alternatename:?OnOccupancy_0069CCE0@cSC4BuildingDevelopmentSimulator_0069CCE0_0069CCE0@@QAEXPAUcISC4BuildingOccupant_0069CCE0_0069CCE0@@H_N@Z=?DoBuildingChanged@cSC4BuildingDevelopmentSimulator_0069CA80@@QAEXPAUcISC4BuildingOccupant_0069CA80@@W4DeveloperType_0069CA80@cISC4BuildingDevelopmentSimulator_0069CA80@@_N@Z"
-"/alternatename:?OnPaint@cGZCanvasW32@@QAEXPAUHWND__@@PAUHDC__@@@Z=?OnPaint@cGZCanvasW32Post@@QAEXPAUHWND__@@PAUHDC__@@@Z"
 "/alternatename:?OnPlayerTakeOver@g88Heli@@QAEXXZ=?OnTake@He227_00533FA0@@QAEXXZ"
 "/alternatename:?OnRefreshTimer@@YAXPAX@Z=?Thunk8FA31D@@YAXPAX@Z"
 "/alternatename:?OnSoundCallback_004E2210@@YAXXZ=?v9@cDib@@UAEHXZ"
@@ -870,3 +868,7 @@
 "/alternatename:?Project@cS3DCamera_007CC290@@QAE_NPBUcS3DVector3_007CC290@@PAU2@@Z=?Project@cS3DCamera@@QAE_NABUVec3@@PAU2@@Z"
 "/alternatename:?ProjectPointToViewCoordinates@ViewU_005EEC00@@QAEXPAM@Z=?Proj@G21Pj@@QAEXPAM@Z"
 "/alternatename:?ProjectPointToViewportCoordinates2D@G995g_View_004ED3F0@@QAEXPAUG995g_V3_004ED3F0@@@Z=?G@G21Pj@@QAEXPAM@Z"
+"/alternatename:?ProjectPointToViewportCoordinates2D@Proj_005C4740@@QAEXPAUVec3_005C4740@@@Z=?G@G21Pj@@QAEXPAM@Z"
+"/alternatename:?ProjectPointToViewportCoordinates@SC4ViewUtilities_007C4910@@QBEXPAM@Z=?F@G21Pj@@QAEXPAM@Z"
+"/alternatename:?ProjectPointToViewportZ@cSC4ViewportZ@@QAEMABUcS3DVector3@@@Z=?FUN_007f78a0@@YINHHPAM@Z"
+"/alternatename:?PropB_007DA7E0@@YADPAXIPAD@Z=?G95P_005FD390@@YADPAUG95M_005FD390@@HH@Z"

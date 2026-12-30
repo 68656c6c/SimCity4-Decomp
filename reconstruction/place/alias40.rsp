@@ -1,4 +1,3 @@
-"/alternatename:?UninitCopyPair@@YAPAU?$pair@II@_STL@@PBU12@0PAU12@ABU__false_type@2@@Z=??$__uninitialized_copy@PAU?$pair@II@_STL@@PAU12@@_STL@@YAPAU?$pair@II@0@PAU10@00ABU__false_type@0@@Z"
 "/alternatename:?UninitCopyRef_00943376@@YAPAUSndRef_00943376@@PAU1@00ABUFalseTag_00943376@@@Z=?CopyRefs_00943489@@YAPAUtRef_00943489@@PAU1@00@Z"
 "/alternatename:?UninitFillNDF@@YAPAUcElemD@@PAU1@IABU1@ABU__false_type@_STL@@@Z=??$__uninitialized_fill_n@PAUcElemDT1@@IU1@@_STL@@YAPAUcElemDT1@@PAU1@IABU1@ABU__false_type@0@@Z"
 "/alternatename:?Uninitialize@cGZCanvasW32@@UAE_NXZ=?Deact98DC40@cDD@@QAE_NXZ"
@@ -931,3 +930,5 @@
 "/alternatename:?WriteBlock4x4_008D1030@@YGXPAIHIPBI@Z=_sub_008D0FD0"
 "/alternatename:?WriteBool@@YAXPAUcIGZOStream@@_N@Z=?op5@@YAPAUA5@@PAU1@H@Z"
 "/alternatename:?WriteBool@cGZPersistBinaryWriter@@UAEXPBD_N@Z=?WriteUint8@cGZPersistBinaryWriter@@UAEXPBDE@Z"
+"/alternatename:?WriteBool@cGZPersistSurveyorWriter@@UAEXPBD_N@Z=?Draw@cPieShape@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z"
+"/alternatename:?WriteBoolArray@cGZPersistSurveyorWriter@@UAEXPBDPB_NI@Z=?Nop3@cStubs@@QAEXIII@Z"

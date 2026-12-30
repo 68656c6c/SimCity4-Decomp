@@ -1,5 +1,3 @@
-"/alternatename:?LuaTarget00880390@@YAXXZ=?V95@cSC4LuaHost@@UAEXHH@Z"
-"/alternatename:?LuaTarget008803A0@@YAXXZ=?PushBoolean@cSC4LuaHost@@UAEX_N@Z"
 "/alternatename:?LuaTarget008803B0@@YAXXZ=?GetGlobal@cSC4LuaHost@@UAEXPBD@Z"
 "/alternatename:?LuaTarget008803C0@@YAXXZ=?GetTable@cSC4LuaHost@@UAEXH@Z"
 "/alternatename:?LuaTarget008803D0@@YAXXZ=?RawGet@cSC4LuaHost@@UAEXH@Z"
@@ -960,3 +958,5 @@
 "/alternatename:?OnLand_0056BD80@cSC4Watercraft_0056BD80@@QAE_NXZ=?OnLand@WC_00567DF0@@QAEEXZ"
 "/alternatename:?OnLoaded@cSC4MySimDispatch@@QAEXXZ=?Init@Disp_00433EB0@@QAEDXZ"
 "/alternatename:?OnMouseMove@cGZCanvasW32@@QAEXPAUHWND__@@HHI@Z=?OnMouseMove@f98Canvas@@QAEXPAUHWND__@@HHE@Z"
+"/alternatename:?OnOccupancy_0069CCE0@cSC4BuildingDevelopmentSimulator_0069CCE0_0069CCE0@@QAEXPAUcISC4BuildingOccupant_0069CCE0_0069CCE0@@H_N@Z=?DoBuildingChanged@cSC4BuildingDevelopmentSimulator_0069CA80@@QAEXPAUcISC4BuildingOccupant_0069CA80@@W4DeveloperType_0069CA80@cISC4BuildingDevelopmentSimulator_0069CA80@@_N@Z"
+"/alternatename:?OnPaint@cGZCanvasW32@@QAEXPAUHWND__@@PAUHDC__@@@Z=?OnPaint@cGZCanvasW32Post@@QAEXPAUHWND__@@PAUHDC__@@@Z"
