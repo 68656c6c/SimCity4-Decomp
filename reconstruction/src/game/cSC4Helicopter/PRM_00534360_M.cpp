@@ -1,24 +1,27 @@
+#include <list>
 #include <math.h>
-#pragma intrinsic(fabs)
-extern const float DAT_00a98e94;
-struct Nd_00534360 { Nd_00534360 *next; Nd_00534360 *prev; float x, y, z; };
-struct Ky_00534360 { float x, y, z; };
-#pragma code_seg(".text$00534360")
-void __cdecl F534360(Nd_00534360 **out, Nd_00534360 *f, Nd_00534360 *l, const Ky_00534360 *k)
+
+extern const float kEpsilon_00534360;   // 0x00A98E94
+
+struct sPoint_00534360
 {
-    if (f != l)
-    {
-        do
-        {
-            if (fabs(f->x - k->x) < DAT_00a98e94 && fabs(f->y - k->y) < DAT_00a98e94 && fabs(f->z - k->z) < DAT_00a98e94)
-            {
-                break;
-            }
-            f = f->next;
-        }
-        while (f != l);
-    }
-    Nd_00534360 ** c_320 = *(Nd_00534360 ** volatile*)&out;
-    *c_320 = f;
+	float x, y, z;
+
+	bool operator==(const sPoint_00534360 &other) const
+	{
+		return fabs(x - other.x) < kEpsilon_00534360 && fabs(y - other.y) < kEpsilon_00534360 && fabs(z - other.z) < kEpsilon_00534360;
+	}
+};
+
+typedef std::list<sPoint_00534360>::iterator tPointIterator_00534360;
+
+#pragma code_seg(".text$00534360")
+// std::find over a list of points.
+tPointIterator_00534360 FindPoint_00534360(tPointIterator_00534360 first, tPointIterator_00534360 last, const sPoint_00534360 &point)
+{
+	while (first != last && !(*first == point))
+		++first;
+	return first;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

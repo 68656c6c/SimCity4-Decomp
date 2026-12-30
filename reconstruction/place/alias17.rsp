@@ -1,3 +1,5 @@
+"/alternatename:?F006E8FB0@gthkS2@@QAEXXZ=?FinalRelease@G45E@@QAEXXZ"
+"/alternatename:?F006E94C0@gthkS2@@QAEXXZ=?GetNumPorts@G1748C_6E94C0_006E94C0@@QAEHII@Z"
 "/alternatename:?F006E9520@gthkS2@@QAEXXZ=?GetLeastEfficientPort@cSC4PortDeveloper_006E9520@@QAE_NPAMPAH@Z"
 "/alternatename:?F006EA2F0@gthkS2@@QAEXXZ=?GetAllPortLots@CA@@QAEXPAV?$vector@PAUPtA@@V?$allocator@PAUPtA@@@_STL@@@_STL@@@Z"
 "/alternatename:?F006EA950@G154_Sub_00701E60@@QAE_NXZ=?Init@PortDev@@QAE_NXZ"
@@ -983,4 +985,3 @@
 "/alternatename:?FUN_00408a70@S818_005A2810@@QAEXPAD00@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?FUN_00408a70@SS@@QAEXPAD00@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?FUN_00408a70@SS@@QAEXPBD0PAD@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
-"/alternatename:?FUN_00408a70@SS_004E05A0@@QAEXPAD00@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"

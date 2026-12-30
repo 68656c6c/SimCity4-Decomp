@@ -1,13 +1,48 @@
-struct G99k_Unk_00579BA0 { virtual bool QI(unsigned iid, void **out); bool Q(unsigned iid, void **out) { *out = 0; return QI(iid, out); } };
-struct G99l_Node_00579BA0 { G99l_Node_00579BA0 *next; int pad; G99k_Unk_00579BA0 *item; };
-struct G99m_Head_00579BA0 { G99l_Node_00579BA0 *first; };
-struct G99n_00579BA0 { void *GetFireInstance(); };
+#include <list>
+
+class cItem_00579BA0
+{
+public:
+	virtual bool QueryInterface(unsigned int id, void **out);
+
+	bool As(unsigned int id, void **out)
+	{
+		*out = 0;
+		return QueryInterface(id, out);
+	}
+};
+
+class cItemHolder_00579BA0
+{
+public:
+	virtual void vfn_0x00();
+
+protected:
+	std::list<cItem_00579BA0 *> items;
+	int fields[3];
+};
+
+class cIFireSource_00579BA0
+{
+public:
+	virtual void *GetFireInstance();
+};
+
+// GetFireInstance is called through the second base, 0x10 behind the list.
+class cOwner_00579BA0 : public cItemHolder_00579BA0, public cIFireSource_00579BA0
+{
+public:
+	virtual void *GetFireInstance();
+};
+
 #pragma code_seg(".text$00579BA0")
-void *G99n_00579BA0::GetFireInstance() {
-  G99m_Head_00579BA0 *h = ((G99m_Head_00579BA0 **)this)[-4];
-  if (h->first == (G99l_Node_00579BA0 *)h) return 0;
-  void *r;
-  (((G99m_Head_00579BA0 *volatile *)this)[-4])->first->item->Q(0x49b43f58, &r);
-  return r;
+void *cOwner_00579BA0::GetFireInstance()
+{
+	if (items.empty())
+		return 0;
+	void *instance;
+	items.front()->As(0x49b43f58, &instance);
+	return instance;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

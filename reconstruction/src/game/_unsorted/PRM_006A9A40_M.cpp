@@ -1,15 +1,26 @@
-struct T405k { void G(); };
-struct S405k { char pad_0xad[0x48]; __int64 v; char pad_0xad2[0x10]; T405k *t; void F(__int64 d); };
-#pragma code_seg(".text$006A9A40")
-void S405k::F(__int64 d)
+class cTarget_006A9A40
 {
-    __int64 c_86 = d;
-    if (c_86 < 0)
-    {
-        c_86 = 0;
-    }
-    v = c_86;
-    T405k * c_24 = *(T405k * volatile*)&t;
-    c_24->G();
+public:
+	void Update();   // 0x006A9980
+};
+
+class cOwner_006A9A40
+{
+public:
+	void SetAmount(__int64 newAmount);
+
+private:
+	char pad_0x00[0x48];
+	__int64 amount;             // +0x48, never negative
+	char pad_0x50[0x10];
+	cTarget_006A9A40 *target;   // +0x60
+};
+
+#pragma code_seg(".text$006A9A40")
+void cOwner_006A9A40::SetAmount(__int64 newAmount)
+{
+	amount = newAmount < 0 ? 0 : newAmount;
+	target->Update();
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

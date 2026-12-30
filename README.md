@@ -42,12 +42,12 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 
 | Functions | Share |
 | --- | ---: |
-| No issue found | 21.59% |
-| Issues only in the types and declarations they use | 57.44% |
-| Issues in their own code | 20.97% |
+| No issue found | 21.60% |
+| Issues only in the types and declarations they use | 57.50% |
+| Issues in their own code | 20.90% |
 
-- **Counted by scripts:** 83,636 issues in 26,294 functions, 3,181 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 26,422 came with new functions, 9,235 appeared in existing ones, 13,252 were resolved.
+- **Counted by scripts:** 83,606 issues in 26,294 functions, 3,180 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 26,422 came with new functions, 9,291 appeared in existing ones, 13,338 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -59,9 +59,9 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 | --- | --- | ---: | ---: |
 | Original, 90%+ sure | the original name, at least 90% likely | 6,283 | 21.41% |
 | Probably original | some evidence for it, but weaker or not measured | 1,949 | 6.64% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 11,017 | 37.54% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 11,025 | 37.56% |
 | Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 1,769 | 6.03% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 8,332 | 28.39% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 8,324 | 28.36% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -69,15 +69,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 5,170 | 1,818 | 17,346 | 71% |
-| Types | 27,994 | 2,058 | 15,408 | 34% |
-| Members | 21,063 | 17,376 | 34,536 | 47% |
+| Functions | 5,164 | 1,815 | 17,354 | 71% |
+| Types | 27,954 | 2,056 | 15,424 | 34% |
+| Members | 21,049 | 17,329 | 34,534 | 47% |
 | Virtual methods | 16,127 | 2,014 | 20,522 | 53% |
-| Parameters | 4,610 | 19,414 | 26,167 | 52% |
-| Locals | 4,696 | 30,982 | 50,197 | 58% |
+| Parameters | 4,610 | 19,394 | 26,186 | 52% |
+| Locals | 4,682 | 30,951 | 50,205 | 58% |
 | Globals | 3,858 | 13 | 1,268 | 25% |
-| Other | 478 | 188 | 5,090 | 88% |
-| **All** | 83,996 | 73,863 | 170,534 | 52% |
+| Other | 478 | 181 | 5,091 | 89% |
+| **All** | 83,922 | 73,753 | 170,584 | 52% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 

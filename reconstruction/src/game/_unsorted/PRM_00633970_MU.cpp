@@ -1,16 +1,36 @@
-//@@block 00633970
-struct Key633_00633970 { int a, b; };
-struct Node633_00633970 { Node633_00633970 *next; int a, b; };
-struct HT633_00633970 { int hf; Node633_00633970 **bb; Node633_00633970 **be; unsigned size() const { return be - bb; } Node633_00633970 *find(const Key633_00633970 &k) const; };
-#pragma code_seg(".text$00633970")
-Node633_00633970 *HT633_00633970::find(const Key633_00633970 &k) const
+#include <vector>
+
+struct sKey_00633970
 {
-    unsigned sz = size();
-    unsigned n = (unsigned)(k.a * 2 + k.b) % sz;
-    Node633_00633970 *f;
-    for (f = (*(Node633_00633970 ** volatile*)&bb)[n]; f && !(f->a == k.a && f->b == k.b); f = f->next)
-    {
-    }
-    return f;
+	int a, b;
+
+	bool operator==(const sKey_00633970 &other) const { return a == other.a && b == other.b; }
+};
+
+struct sNode_00633970
+{
+	sNode_00633970 *next;
+	sKey_00633970 key;
+};
+
+class cTable_00633970
+{
+public:
+	sNode_00633970 *Find(const sKey_00633970 &key) const;
+
+private:
+	int functors;
+	std::vector<sNode_00633970 *> buckets;   // +0x04
+};
+
+#pragma code_seg(".text$00633970")
+sNode_00633970 *cTable_00633970::Find(const sKey_00633970 &key) const
+{
+	unsigned int index = (key.a * 2 + key.b) % buckets.size();
+	sNode_00633970 *node;
+	for (node = buckets[index]; node && !(node->key == key); node = node->next)
+		;
+	return node;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

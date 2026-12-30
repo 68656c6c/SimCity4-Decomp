@@ -1,14 +1,18 @@
-//@@block 00510650
-extern char vt_a80810_510650[];
-void __cdecl Free_510650(void *p);
-struct E_510650 {
-    char pad_0xad[0x1c]; void * volatile vt; void * volatile p; char rest[0x6c - 0x24];
-    void D() { vt = vt_a80810_510650; void *q = p; if (q) Free_510650(q); }
-};
-#pragma code_seg(".text$00510650")
-void __cdecl Destroy_510650(E_510650 *first, E_510650 *last)
+#include <string>
+#include "cRZString.h"
+
+struct sEntry_00510650
 {
-    for (; first != last; ++first)
-        first->D();
+	int field_0x00[7];
+	cRZString name;   // +0x1c
+	int field_0x30[15];
+};
+
+#pragma code_seg(".text$00510650")
+void DestroyRange_00510650(sEntry_00510650 *first, sEntry_00510650 *last)
+{
+	for (; first != last; ++first)
+		first->~sEntry_00510650();
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

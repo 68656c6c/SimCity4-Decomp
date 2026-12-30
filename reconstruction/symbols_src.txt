@@ -10295,7 +10295,6 @@
 00000000 X _FUN_008018d0_008018D0@8  # src/game/_unsorted/L_008018D0.cpp
 00000000 X ?Forward@cOwner_0081F950@@QAEIXZ  # src/o1/_unsorted/L_0081F950.cpp
 00000000 X ?Caller@cThing_0081F960@@QAEXXZ  # src/game/_unsorted/L_0081F960.cpp
-00000000 X ?Clear@cThing_0081E6C0@@QAEIXZ  # src/o1/cRZSocketAddress/L_0081E6C0.cpp
 00000000 X ?InitKeyCodes181@@YAXXZ  # src/o1/std/F181_keys.cpp
 00000000 X ?GZRegisterKeyFilter@cGZWinMgrBase@@UAEXPAVcIGZWinMessageFilter@@@Z  # src/o1/cGZWinMgrBase/F181_wm.cpp
 00000000 X ?GZUnregisterKeyFilter@cGZWinMgrBase@@UAEXPAVcIGZWinMessageFilter@@@Z  # src/o1/cGZWinMgrBase/F181_wm.cpp
@@ -12608,7 +12607,6 @@
 00000000 X ?QueryInterface@cD1@@UAE_NIPAPAX@Z  # src/game/cD1/D32_D1QI.cpp
 00000000 X ?Convert1555To8888@nSGLDX7@@YIXPBGPAIH@Z  # src/game/_unsorted/D36_PixConv.cpp
 00000000 X ?Convert5551To8888@nSGLDX7@@YIXPBGPAIH@Z  # src/game/_unsorted/D36_PixConv.cpp
-00000000 X ?Peek@sStream191@@QAEHXZ  # src/o1/cRZTextOStream/D36_Peek.cpp
 00000000 X ?ToDataRegistryNode@Factory2@@QAEHPAULuaObjIface@@H@Z  # src/game/cSCLua/D36_LuaFac.cpp
 00000000 X ?ToDataRegistryValue@Factory2@@QAEHPAULuaObjIface@@H@Z  # src/game/cSCLua/D36_LuaFac.cpp
 00000000 X ?Ctor@cCheatMgr@@QAEPAV1@XZ  # src/o1/cGZCheatCodeManager/D37_CheatMgr.cpp
@@ -14238,7 +14236,6 @@
 00000000 X ?QI@G45J@@QAE_NIPAPAX@Z  # src/game/_unsorted/GM45_006759B0_M.cpp
 00000000 X ?F@G45H@@QAE_NHPAH00H@Z  # src/game/cSC4PoliceHelicopterDispatchSource/GM45_006ACB30_M.cpp
 00000000 X ?FinalRelease@G45E@@QAEXXZ  # src/game/cSC4PortDeveloper/GM45_006E8FB0_M.cpp
-00000000 X ?GetCurrentStyle@cSC4TractDeveloper_0070C8D0@@QAEHXZ  # src/game/cSC4TractDeveloper/GM45_0070C8D0_M.cpp
 00000000 X ?MaxAllowedHeight_0074C6A0@@YAMXZ  # src/game/_unsorted/GM45_0074C6A0_M.cpp
 00000000 X ?F@G45K@@QAEXI@Z  # src/game/_unsorted/GM45_0079C7C0_M.cpp
 00000000 X ?F@G45R@@QAE_NPAUG45Out@@@Z  # src/game/_unsorted/GM45_00808DE0_M.cpp
@@ -15391,7 +15388,6 @@
 00000000 X ?Set@G89G_D_00798630@@QAEXPBUG89G_R_00798630@@@Z  # src/game/cSC4WinCalloutBox/GM89_00798630_M.cpp
 00000000 X ?M@G89H_D_007C95B0@@QAEXHHHHH@Z  # src/game/cSC43DRender/GM89_007C95B0_M.cpp
 00000000 X ?Quit@G90Q_004544C0@@QAE_NXZ  # src/game/cSC4App/GM90_004544C0_M.cpp
-00000000 X ?Ins@G90H_00485230@@QAEPAIPBI@Z  # src/game/cSC4WinLotConfigurationEditor/GM90_00485230_M.cpp
 00000000 X ?Shutdown@G90Z_004BDC00@@QAE_NXZ  # src/game/cSC4ViewInputControlLevelTerrain/GM90_004BDC00_M.cpp
 00000000 X ?IsActive@G90Q_00517E20@@QAE_NXZ  # src/game/cSC4AutomataController/GM90_00517E20_M.cpp
 00000000 X ?Handle@G90J_0052BFB0@@QAEXPAUG90S_0052BFB0@@@Z  # src/game/cSC4CitySituationManager/GM90_0052BFB0_M.cpp
@@ -15567,7 +15563,6 @@
 00000000 X ?G99New_00472960@@YAPAXI@Z  # src/game/cSC4FloraOccupant/GM99_00472960_M.cpp
 00000000 X ?G99e_004C73D0@@YA_NHH_NH@Z  # src/game/cSC4ViewInputControlQuery/GM99_004C73D0_M.cpp
 00000000 X ?G99e_004C7660@@YA_NHH_NH@Z  # src/game/cSC4ViewInputControlQuery/GM99_004C7660_M.cpp
-00000000 X ?GetFireInstance@G99n_00579BA0@@QAEPAXXZ  # src/game/_unsorted/GM99_00579BA0_M.cpp
 00000000 X ?Read@G99O_005E9C60@@QAE_NPAUG99N_Stream_005E9C60@@@Z  # src/game/_unsorted/GM99_005E9C60_M.cpp
 00000000 X ?G99New_005ECE60@@YAPAXI@Z  # src/game/_unsorted/GM99_005ECE60_M.cpp
 00000000 X ?Shutdown@G99U_006474F0@@QAE_NXZ  # src/game/_unsorted/GM99_006474F0_M.cpp
@@ -18725,7 +18720,6 @@
 00000000 X ??$__uninitialized_fill_n@PAUS265D_00506200@@IU1@@_STL@@YAPAUS265D_00506200@@PAU1@IABU1@ABU__false_type@0@@Z  # src/game/gnu_cxx/GM265_00506200_M.cpp
 00000000 X ??$__copy@PAUS265J_0054DB50@@PAU1@H@_STL@@YAPAUS265J_0054DB50@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z  # src/game/std/GM265_0054DB50_M.cpp
 00000000 X ??$__copy@PAUS265H_00619DF0@@PAU1@H@_STL@@YAPAUS265H_00619DF0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z  # src/game/std/GM265_00619DF0_M.cpp
-00000000 X ?F@G265Z_006241B0@@QAEDXZ  # src/game/_unsorted/GM265_006241B0_M.cpp
 00000000 X ??$__uninitialized_copy@PAUS265F_00641640@@PAU1@@_STL@@YAPAUS265F_00641640@@PAU1@00ABU__false_type@0@@Z  # src/game/std/GM265_00641640_M.cpp
 00000000 X ??0?$vector@NV?$allocator@N@_STL@@@_STL@@QAE@IABNABV?$allocator@N@1@@Z  # src/game/std/GM265_00690C50_M.cpp
 00000000 X ?Read@G265Ld_006DF970@@QAE_NPAUG265St_006DF970@@@Z  # src/game/cSC4PoliceHelicopterDispatchSource/GM265_006DF970_M.cpp
@@ -19039,7 +19033,6 @@
 00000000 X @FUN_0050bcb0@12  # src/game/_unsorted/PRM_0050BCB0_M.c
 00000000 X ?LoadAuxiliaryModel@cSC4Automaton_0050EB20@@QAE_NHPAPAUG172M_0050EB20@@@Z  # src/game/cSC4Automaton/PRM_0050EB20_M.cpp
 00000000 X ?Sub@G81_00515100@@QAEPAU1@M@Z  # src/game/tControllerTime/PRM_00515100_M.cpp
-00000000 X ?Fn_0051CFF0@G126T_0051CFF0@@QAEHI@Z  # src/game/_unsorted/PRM_0051CFF0_M.cpp
 00000000 X ?GetMissionSuccessCount@T_00526320@@QAEGI@Z  # src/game/cSC4CitySituationManager/PRM_00526320_M.cpp
 00000000 X ?HandleEnterState@cSC4EmergencyVehicle_0052F7C0@@QAE_NPAH@Z  # src/game/cSC4EmergencyVehicle/PRM_0052F7C0_M.cpp
 00000000 X ?M_00555AE0@G61H_00555AE0@@QAEXXZ  # src/game/cSC4TrailerVehicle/PRM_00555AE0_M.cpp
@@ -19050,7 +19043,6 @@
 00000000 X ?Init@G99b_00604BF0@@QAE_NXZ  # src/game/_unsorted/PRM_00604BF0_M.cpp
 00000000 X @FUN_00621700@12  # src/game/_unsorted/PRM_00621700_M.c
 00000000 X ?G16Diag@@YAHHH@Z  # src/game/cSC4NetworkTool/PRM_00623C90_M.cpp
-00000000 X ?Get@G44Q_006241D0@@QAEDPAUG44R_006241D0@@@Z  # src/game/_unsorted/PRM_006241D0_M.cpp
 00000000 X ?QueryInterface@G149Und_00654030@@QAE_NIPAPAX@Z  # src/game/cSC4UndergroundConnectionOccupant/PRM_00654030_M.cpp
 00000000 X ?FUN_0065e710@@YIEHHII@Z  # src/game/cSC4VertexHtConstraintSatisfier/PRM_0065E710_M.cpp
 00000000 X ?Set@T_0065ECA0@@QAE_NII@Z  # src/game/cSC4VertexHtConstraintSatisfier/PRM_0065ECA0_M.cpp
@@ -21025,7 +21017,6 @@
 00000000 X ?Ctor@P324_005C8800@@QAEPAU1@PBHPBUQ324_005C8800@@@Z  # src/game/_unsorted/PRM_005C8800_M.cpp
 00000000 X ?F@G319T_00667FC0@@QAEXPAUG319N_00667FC0@@@Z  # src/game/_unsorted/PRM_00667FC0_M.cpp
 00000000 X ?F0067CBC0@@YIPAHPAH@Z  # src/game/cSCResExemplar/PRM_0067CBC0_M.cpp
-00000000 X ?FUN_006B8C30@@YAXPAPAUG334N_006B8C30@@PAU1@11PAH@Z  # src/game/cSC4LandfillDeveloper/PRM_006B8C30_M.cpp
 00000000 X ?F@C328j_006C8A20@@QAEXPAUX328j_006C8A20@@@Z  # src/game/cSC4LotDeveloper/PRM_006C8A20_M.cpp
 00000000 X ?Fn_0073D090@G334T_0073D090@@QAE_NI@Z  # src/game/cSTESurfaceWater/PRM_0073D090_M.cpp
 00000000 X ?T2K_HasGlyph@@YAHPAUT2K_0089F538@@JKPAH@Z  # src/o1/_unsorted/PRM_0089F538_M.cpp
@@ -21324,7 +21315,6 @@
 00000000 X ??_C@_05LCKIIOJE@?$CFd?1?$CFd?$AA@  # src/game/cSC4ViewInputControlQuery/GM400_004C8FF0_M.cpp
 00000000 X ?F_004C8FF0@@YA_NHH_NPAX@Z  # src/game/cSC4ViewInputControlQuery/GM400_004C8FF0_M.cpp
 00000000 X ?F0046F860@@YAHPAPAUN0046F860_0046F860@@0@Z  # src/game/std/PRM_0046F860_M.cpp
-00000000 X ?F534360@@YAXPAPAUNd_00534360@@PAU1@1PBUKy_00534360@@@Z  # src/game/cSC4Helicopter/PRM_00534360_M.cpp
 00000000 X ?GetBoundingCityCells@Q5E8E20_005E8E20@@QAEXPAH@Z  # src/game/_unsorted/PRM_005E8E20_M.cpp
 00000000 X ?F@T5FD_005FD190@@QAE_NPAUA5FD_005FD190@@@Z  # src/game/_unsorted/PRM_005FD190_M.cpp
 00000000 X ?Get@W383r_0060D650@@QAEHEI@Z  # src/game/cSC4NetworkLotManager/PRM_0060D650_M.cpp
@@ -21375,7 +21365,6 @@
 00000000 X ?Erase@HT_005BB420@@QAEXPAPAUNode_005BB420@@@Z  # src/game/cSC4RigidBodySimulator2D/PRM_005BB420_M.cpp
 00000000 X ?Erase@HT_0069B550@@QAEXPAPAUNode_0069B550@@@Z  # src/game/cSC4BuildingDevelopmentSimulator/PRM_0069B550_M.cpp
 00000000 X ?Erase@H6F28F0_006F28F0@@QAEXPAPAUN6F28F0_006F28F0@@@Z  # src/game/cSC4PropDeveloper/PRM_006F28F0_M.cpp
-00000000 X ?F79@@YAXPAFF@Z  # src/game/cSC4WinMapView/PRM_0079DDF0_M.cpp
 00000000 X ?btn_paint_label@cGZWinBtn_009B1541@@QAEXXZ  # src/o1/cGZWinBtn/FXM_009B1541_M.cpp
 00000000 X ?SetScaling@cFontX_0089854E@@QAEXMM@Z  # src/o1/cGZFont/GM443_0089854E_M.cpp
 00000000 X __real@47800000  # src/o1/cGZFont/GM443_0089854E_M.cpp
@@ -21666,10 +21655,8 @@
 00000000 X ?G409_0062EDF0@@YAXPAM0M@Z  # src/game/_unsorted/PRM_0062EDF0_M.cpp
 00000000 X ?FUN_0067e250@@YA_NPAUY_0067E250@@PAPADPAJ@Z  # src/game/_unsorted/PRM_0067E250_M.cpp
 00000000 X ?F@S_00683460@@QAE_NIPAPADPAI@Z  # src/game/_unsorted/PRM_00683460_M.cpp
-00000000 X ?F@S405k@@QAEX_J@Z  # src/game/_unsorted/PRM_006A9A40_M.cpp
 00000000 X ?Adj_7ac4d0@@YAXPAUE_7AC4D0@@HHU1@H@Z  # src/game/_unsorted/PRM_007AC4D0_M.cpp
 00000000 X ?F007B6C60@@YAHPAPAULn@@0@Z  # src/game/_unsorted/PRM_007B6C60_M.cpp
-00000000 X ?Erase@G97_007E9330@@QAEXPAPAUG97L_007E9330@@PAU2@@Z  # src/game/_unsorted/PRM_007E9330_M.cpp
 00000000 X ?F@T80CB00@@QAEHXZ  # src/game/cSC4OrdinanceSimple/PRM_0080CB00_M.cpp
 00000000 X ?HandleInitOccupant@Amb845i@@QAEXPAUOcc845i@@@Z  # src/game/cSC4AudioAmbienceManager/GM845_004EA970_M.cpp
 00000000 X ?DoMessage@Msgt845b@@QAE_NPAUMsg845b@@@Z  # src/game/cSC4CrimeSimulator/GM845_006A21C0_M.cpp
@@ -21840,7 +21827,6 @@
 00000000 X ?F@S_00678FF0@@QAEXXZ  # src/game/nSCRes/PRM_00678FF0_M.cpp
 00000000 X ?F@D331@@QAEDPAUA331@@@Z  # src/game/cSC4BuildingDevelopmentSimulator/PRM_00695740_M.cpp
 00000000 X ?Find@G119_N_006CDFA0@@QAEXPAUG119_C_006CDFA0@@@Z  # src/game/_unsorted/PRM_006CDFA0_M.cpp
-00000000 X ?GetSchoolBuildings@G123_Sim_006FADE0@@QAEXHH@Z  # src/game/cSC4ResidentialSimulator/PRM_006FADE0_M.cpp
 00000000 X ?F@STV@@QAEXHH@Z  # src/game/cSTETerrainView3D/PRM_00752AF0_M.cpp
 00000000 X ?F@O82@@QAEXHHHHHH@Z  # src/game/_unsorted/PRM_0082B2F0_M.cpp
 00000000 X ??_C@_05DIALNFFA@?$CFs?5?$CFd?$AA@  # src/game/cSC4MySim/PRM_0042D000_M.cpp
@@ -21853,7 +21839,6 @@
 00000000 X ?Tick@Spawner@@QAEDM@Z  # src/game/cSC4TrafficAutomataManager/PRM_00552DE0_M.cpp
 00000000 X ?DoMessage@DriveMsg@@QAEDPAUIMsg@@@Z  # src/game/cSC4ViewInputControlPlayerDrive/PRM_00566890_M.cpp
 00000000 X ?FUN_0056f3f0@@YIXHHUFInfo56@@@Z  # src/game/cSC4Watercraft/PRM_0056F3F0_M.cpp
-00000000 X ?FUN_00587960@@YAPAUE@@PAU1@I0@Z  # src/game/_unsorted/PRM_00587960_M.cpp
 00000000 X ?F59D9B0@@YGXPAD@Z  # src/game/_unsorted/PRM_0059D9B0_M.cpp
 00000000 X ?F59DCF0@@YGXPAD@Z  # src/game/_unsorted/PRM_0059DCF0_M.cpp
 00000000 X ?F59DF50@@YGXPAD@Z  # src/game/_unsorted/PRM_0059DF50_M.cpp
@@ -22004,8 +21989,6 @@
 00000000 X ??_C@_0CP@NBPAKBNF@couldn?8t?5find?5segment?5for?5effect@  # src/game/anonymous_namespace/GM968_00596970_M.cpp
 00000000 X ?EndBlock_00596970@@YGXH@Z  # src/game/anonymous_namespace/GM968_00596970_M.cpp
 00000000 X ?FUN_00704630@@YGXPAUT704@@@Z  # src/game/cSC4TractDeveloper/GM968_00704630_M.cpp
-00000000 X ?M@G181_00509920@@QAEHXZ  # src/game/cSC4Automaton/PRM_00509920_M.cpp
-00000000 X ?Find@H111_0070F000@@QAEPAUNd111_0070F000@@PBG@Z  # src/game/cSC4TrafficSimulator/PRM_0070F000_M.cpp
 00000000 X ?FUN_007aed00@@YAXHHI@Z  # src/game/cSC4WinRegionScreen/PRM_007AED00_M.cpp
 00000000 X ?FUN_007e6060@@YAXXZ  # src/game/cSC4ToolTipManager/PRM_007E6060_M.cpp
 00000000 X ?GetBoundingBox@V_659B@@QAEXPAM0@Z  # src/game/_unsorted/GM965_00659B00_MX.cpp
@@ -23002,17 +22985,11 @@
 00000000 X ??0C_466700@@QAE@XZ  # src/game/cSC4DemolitionOccupantFilter/GM1246_00466700_M.cpp
 00000000 X ??_7C_466700@@6BB1_466700@@@  # src/game/cSC4DemolitionOccupantFilter/GM1246_00466700_M.cpp
 00000000 X ??_7C_466700@@6BB2_466700@@@  # src/game/cSC4DemolitionOccupantFilter/GM1246_00466700_M.cpp
-00000000 X ?Delete_47ea10@@YGXPAUE_47ea10@@@Z  # src/game/_unsorted/GM1246_0047EA10_M.cpp
 00000000 X ?Ins@G1246t_004B6490@@QAEPAPAUG1246t_N@@PAPAU2@PAU2@1PBUG1246t_V@@H@Z  # src/game/_unsorted/GM1246_004B6490_M.cpp
 00000000 X ?Check@C_4e3bd0@@QAEEHH@Z  # src/game/_unsorted/GM1246_004E3BD0_M.cpp
 00000000 X ?Check@C_4e3c40@@QAEEHH@Z  # src/game/_unsorted/GM1246_004E3C40_M.cpp
-00000000 X ?Destroy_510650@@YAXPAUE_510650@@0@Z  # src/game/_unsorted/GM1246_00510650_M.cpp
-00000000 X ?Destroy_578730@@YAXPAUE_578730@@0@Z  # src/game/_unsorted/GM1246_00578730_M.cpp
 00000000 X ?Ctor@C_6488f0@@QAEPAU1@H@Z  # src/game/_unsorted/GM1246_006488F0_M.cpp
-00000000 X ?Destroy_693770@@YAXPAUE_693770@@0@Z  # src/game/_unsorted/GM1246_00693770_M.cpp
 00000000 X ?insert@G1246Tree@@QAE?AUG1246It@@PAUG1246Node@@0ABUG1246Val@@0@Z  # src/game/_unsorted/GM1246_00693FB0_M.cpp
-00000000 X ?Destroy_76ca20@@YAXPAUE_76ca20@@0@Z  # src/game/cSC4GraphsViewWinProc/GM1246_0076CA20_M.cpp
-00000000 X ?Destroy_7cf6b0@@YAXPAUE_7cf6b0@@0@Z  # src/game/cSC4ConfigRuleManager/GM1246_007CF6B0_M.cpp
 00000000 X ?FUN_0045f780@@YAPAUGD_0045F780@@XZ  # src/game/_unsorted/GM1248_0045F780_M.cpp
 00000000 X ??_7GD_0045F7D0@@6BGA_0045F7D0@@@  # src/game/_unsorted/GM1248_0045F7D0_M.cpp
 00000000 X ??_7GD_0045F7D0@@6BGB_0045F7D0@@@  # src/game/_unsorted/GM1248_0045F7D0_M.cpp
@@ -23077,9 +23054,7 @@
 00000000 X ??_7gm1249_C00497670@@6Bgm1249_00497670_I1@@@  # src/game/cSC4Nation/GM1249_00497670_M.cpp
 00000000 X ??_7gm1249_C00497670@@6Bgm1249_00497670_I2@@@  # src/game/cSC4Nation/GM1249_00497670_M.cpp
 00000000 X ??1gm1249_C_004A0620@@QAE@XZ  # src/game/_unsorted/GM1249_004A0620_M.cpp
-00000000 X ??1gm1249_O_0051D0D0@@QAE@XZ  # src/game/_unsorted/GM1249_0051D0D0_M.cpp
 00000000 X ?gm1249_F_00622AE0@@YIPAXPAHHE@Z  # src/game/cSC4TileEvaluator/GM1249_00622AE0_M.cpp
-00000000 X ?gm1249_F_00685D30@@YAXPAUgm1249_E_00685D30@@0@Z  # src/game/cSCResourceCatalogView/GM1249_00685D30_M.cpp
 00000000 X ?_M_insert_overflow@?$vector@Ugm1249_E_006B7220@@V?$allocator@Ugm1249_E_006B7220@@@_STL@@@_STL@@IAEXPAUgm1249_E_006B7220@@ABU3@ABU__false_type@2@I_N@Z  # src/game/std/GM1249_006B7220_M.cpp
 00000000 X ?Dtor@gm1249_O_0078D080@@QAEPAU1@E@Z  # src/game/_unsorted/GM1249_0078D080_M.cpp
 00000000 X ?Del@gm1249X_007C3DB0@@QAEPAXE@Z  # src/game/cSC43DRender/GM1249_007C3DB0_M.cpp
@@ -23917,7 +23892,6 @@
 00000000 X ?Do@T5400@@QAEXPAUVV@@PAUSS@@@Z  # src/game/_unsorted/GM1304_007E5400_M.cpp
 00000000 X ?Ovf@G1305V_40FD90@@QAEXPAUG1305E_40FD90@@ABU2@HI_N@Z  # src/game/std/GM1305_0040FD90_M.cpp
 00000000 X ?push_back@G24L4@@QAEXABUG24Pt@@@Z  # src/game/std/GM1305_00423430_M.cpp
-00000000 X ?Set@S373e@@QAEPAU1@PAU1@@Z  # src/game/cSC4MySimPool/GM1305_0043B2F0_M.cpp
 00000000 X ??1O@@QAE@XZ  # src/game/cSC4TutorialSystem/GM1305_0043F6E0_M.cpp
 00000000 X ??_7G1305BC_43F6E0@@6B@  # src/game/cSC4TutorialSystem/GM1305_0043F6E0_M.cpp
 00000000 X ??_7O@@6BG1305B0_43F6E0@@@  # src/game/cSC4TutorialSystem/GM1305_0043F6E0_M.cpp
@@ -23950,7 +23924,6 @@
 00000000 X ?F@G321C@@QAEXI@Z  # src/game/_unsorted/GM1306_005B08A0_M.cpp
 00000000 X ?FUN_005bcb80@@YIPAUgm1306B_D@@PAU1@HE@Z  # src/game/_unsorted/GM1306_005BCB80_M.cpp
 00000000 X ?Del@G1306X_5EC3B0@@QAEPAXI@Z  # src/game/_unsorted/GM1306_005EC3B0_M.cpp
-00000000 X ??1G370C_00621C90@@QAE@XZ  # src/game/_unsorted/GM1306_00621C90_M.cpp
 00000000 X ?insert_equal_noresize@?$hashtable@U?$pair@$$CBIUV0063D7E0_gm1306@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUV0063D7E0_gm1306@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUV0063D7E0_gm1306@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBIUV0063D7E0_gm1306@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUV0063D7E0_gm1306@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUV0063D7E0_gm1306@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUV0063D7E0_gm1306@@@_STL@@@2@@2@ABU?$pair@$$CBIUV0063D7E0_gm1306@@@2@@Z  # src/game/std/GM1306_0063D7E0_M.cpp
 00000000 X ??1gm1306E_C@@QAE@XZ  # src/game/cSC4PollutionSimulator/GM1306_006E4E20_M.cpp
 00000000 X ??_7gm1306E_C@@6Bgm1306E_B0@@@  # src/game/cSC4PollutionSimulator/GM1306_006E4E20_M.cpp
@@ -25314,7 +25287,6 @@
 00000000 X ??_7V_53CEC0@@6BB4_53CEC0@@@  # src/game/_unsorted/GM1543_0053CEC0_M.cpp
 00000000 X ??_7V_53CEC0@@6BB5_53CEC0@@@  # src/game/_unsorted/GM1543_0053CEC0_M.cpp
 00000000 X ?_M_fill_insert@?$vector@UWg299_005B0700@@V?$allocator@UWg299_005B0700@@@_STL@@@_STL@@QAEXPAUWg299_005B0700@@IABU3@@Z  # src/game/std/GM1543_005B0700_M.cpp
-00000000 X ?Destroy_805150_00805150@@YAXPAUE_805150_00805150@@0@Z  # src/game/std/GM1543_00805150_MU.cpp
 00000000 X ?erase@?$hashtable@GGUH710@@U?$_Identity@G@_STL@@U?$equal_to@G@3@V?$allocator@G@3@@_STL@@QAEIABG@Z  # src/game/gnu_cxx/GM1542_00710910_M.cpp
 00000000 X ?Add@S_716950_00716950_00716950@@QAEXHHM@Z  # src/game/cSC4TrafficSimulator/GM1542_00716950_MUU.cpp
 00000000 X ?UFill_007363D0_007363D0_007363D0@@YAPAUE_63D0_007363D0_007363D0@@PAU1@IABU1@@Z  # src/game/cSTEOverlayManager/GM1542_007363D0_MUU.cpp
@@ -25424,7 +25396,6 @@
 00000000 X ??0G115Q_005F41F0_005F41F0@@QAE@MM@Z  # src/game/_unsorted/PRM_005F41F0_MU.cpp
 00000000 X ?Set@C_1AA0_00601AA0@@QAEXPAUO_1AA0_00601AA0@@0@Z  # src/game/_unsorted/PRM_00601AA0_MU.cpp
 00000000 X ?Placeholder@NT_00632EF0@@QAEPAUCI_00632EF0@@HHH@Z  # src/game/cSC4NetworkTool/PRM_00632EF0_MU.cpp
-00000000 X ?find@HT633_00633970@@QBEPAUNode633_00633970@@ABUKey633_00633970@@@Z  # src/game/_unsorted/PRM_00633970_MU.cpp
 00000000 X ?Update@Full659_00659940@@UAE_NXZ  # src/game/cSC4UndergroundNetworkTool/PRM_00659940_MU.cpp
 00000000 X ??0cSC4ViewInputControlNetworkTool_006620A0@@QAE@H@Z  # src/game/cSC4ViewInputControlNetworkTool/PRM_006620A0_MU.cpp
 00000000 X ??_7cSC4ViewInputControlNetworkTool_006620A0@@6BI28_6620A0_006620A0@@@  # src/game/cSC4ViewInputControlNetworkTool/PRM_006620A0_MU.cpp
@@ -39318,3 +39289,32 @@
 00000000 X ?T2K_NewTransformation@@YAXPAUT2K@@JJPAH@Z  # src/o1/_unsorted/SUB12271752_0089D9D9_MU.cpp
 00000000 X ?T2K_ReleaseSafe@@YAXPAUT2K@@HPAH@Z  # src/o1/_unsorted/SUB12271752_0089D9D9_MU.cpp
 00000000 X ?T2K_RenderGlyph@@YAXPAUT2K@@JDDEKPAH@Z  # src/o1/_unsorted/SUB12271752_0089D9D9_MU.cpp
+00000000 X ?Assign@sNamePair_0043B2F0@@QAEAAU1@ABU1@@Z  # src/game/cSC4MySimPool/GM1305_0043B2F0_M.cpp
+00000000 X ?DeleteNode@cOwner_0047EA10@@QAEXPAUsNode_0047EA10@@@Z  # src/game/_unsorted/GM1246_0047EA10_M.cpp
+00000000 X ?Insert@cHashSet_00485230@@QAEPAIABI@Z  # src/game/cSC4WinLotConfigurationEditor/GM90_00485230_M.cpp
+00000000 X ?GetLastValue@cOwner_00509920@@QAEHXZ  # src/game/cSC4Automaton/PRM_00509920_M.cpp
+00000000 X ?DestroyRange_00510650@@YAXPAUsEntry_00510650@@0@Z  # src/game/_unsorted/GM1246_00510650_M.cpp
+00000000 X ?GetValue@cOwner_0051CFF0@@QAEHI@Z  # src/game/_unsorted/PRM_0051CFF0_M.cpp
+00000000 X ??1cThreeStrings_0051D0D0@@QAE@XZ  # src/game/_unsorted/GM1249_0051D0D0_M.cpp
+00000000 X ?FindPoint_00534360@@YA?AU?$_List_iterator@UsPoint_00534360@@U?$_Nonconst_traits@UsPoint_00534360@@@_STL@@@_STL@@U12@0ABUsPoint_00534360@@@Z  # src/game/cSC4Helicopter/PRM_00534360_M.cpp
+00000000 X ?DestroyRange_00578730@@YAXPAUsNamedEntry_00578730@@0@Z  # src/game/_unsorted/GM1246_00578730_M.cpp
+00000000 X ?GetFireInstance@cOwner_00579BA0@@UAEPAXXZ  # src/game/_unsorted/GM99_00579BA0_M.cpp
+00000000 X ?FillRecords_00587960@@YAPAUsRecord_00587960@@PAU1@IABU1@@Z  # src/game/_unsorted/PRM_00587960_M.cpp
+00000000 X ??1cOwner_00621C90@@QAE@XZ  # src/game/_unsorted/GM1306_00621C90_M.cpp
+00000000 X ?GetLastValue@cOwner_006241B0@@QAEDXZ  # src/game/_unsorted/GM265_006241B0_M.cpp
+00000000 X ?GetFirstResult@cOwner_006241D0@@QAE_NAAUsResult_006241D0@@@Z  # src/game/_unsorted/PRM_006241D0_M.cpp
+00000000 X ?Find@cTable_00633970@@QBEPAUsNode_00633970@@ABUsKey_00633970@@@Z  # src/game/_unsorted/PRM_00633970_MU.cpp
+00000000 X ?DestroyRange_00685D30@@YAXPAUsEntry_00685D30@@0@Z  # src/game/cSCResourceCatalogView/GM1249_00685D30_M.cpp
+00000000 X ?DestroyRange_00693770@@YAXPAUsEntry_00693770@@0@Z  # src/game/_unsorted/GM1246_00693770_M.cpp
+00000000 X ?SetAmount@cOwner_006A9A40@@QAEX_J@Z  # src/game/_unsorted/PRM_006A9A40_M.cpp
+00000000 X ?RemoveCopy_006B8C30@@YA?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@_STL@@U12@00ABH@Z  # src/game/cSC4LandfillDeveloper/PRM_006B8C30_M.cpp
+00000000 X ?GetSchoolBuildings@cSC4ResidentialSimulator_006FADE0@@QAEXHH@Z  # src/game/cSC4ResidentialSimulator/PRM_006FADE0_M.cpp
+00000000 X ?GetCurrentStyle@cSC4TractDeveloper_0070C8D0@@QAEHXZ  # src/game/cSC4TractDeveloper/GM45_0070C8D0_M.cpp
+00000000 X ?Find@cOwner_0070F000@@QBEPAUsNode_0070F000@@ABG@Z  # src/game/cSC4TrafficSimulator/PRM_0070F000_M.cpp
+00000000 X ?DestroyRange_0076CA20@@YAXPAUsEntry_0076CA20@@0@Z  # src/game/cSC4GraphsViewWinProc/GM1246_0076CA20_M.cpp
+00000000 X ?ScaleAndDivide_0079DDF0@@YAXPAFG@Z  # src/game/cSC4WinMapView/PRM_0079DDF0_M.cpp
+00000000 X ?DestroyRange_007CF6B0@@YAXPAUsKeyedName_007CF6B0@@0@Z  # src/game/cSC4ConfigRuleManager/GM1246_007CF6B0_M.cpp
+00000000 X ?Erase@cOwner_007E9330@@QAE?AU?$_List_iterator@UsReference_007E9330@@U?$_Nonconst_traits@UsReference_007E9330@@@_STL@@@_STL@@U23@@Z  # src/game/_unsorted/PRM_007E9330_M.cpp
+00000000 X ?DestroyRange_00805150@@YAXPAUsEntry_00805150@@0@Z  # src/game/std/GM1543_00805150_MU.cpp
+00000000 X ??0cRZSocketAddress@@QAE@XZ  # src/game/cRZSocketAddress/L_0081E6C0.cpp
+00000000 X ?Get@cStream_0092B468@@QAEHXZ  # src/o1/cRZTextOStream/D36_Peek.cpp

@@ -1,3 +1,4 @@
+"/alternatename:?InitBuckets_0062A480@HT62a_0062A480@@QAEXI@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"
 "/alternatename:?InitBuckets_0062C5F0@HT_62c_0062C5F0@@QAEXI@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"
 "/alternatename:?InitBuckets_00718F90@UHashSet_00718F90@@QAEXI@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"
 "/alternatename:?InitCache_009916E0@cGZBufferSimGLCache_009916E0@@UAE_NI@Z=?CreateTextures@cGfxSys_00991440@@QAE_NI@Z"
@@ -605,5 +606,3 @@
 "/alternatename:?IsGoal@cSC4PathFinder@@AAE_NHHH_N@Z=?AtGoal@cSC4PathFinder_006D7960@@QAE_NHHH_N@Z"
 "/alternatename:?IsGood_0075EBD0_0075EBD0_0075EBD0@M13Lava_0075EBD0_0075EBD0_0075EBD0@@QAE_NH@Z=?IsGood@C1735_D540_0075D540@@QAE_NH@Z"
 "/alternatename:?IsGrayPalette_A0DC90_00A0DD60@@YAHPAUARGB@@H@Z=?lib1_A0DC90_00A0DC90@@YAHPAUPal_00A0DC90@@H@Z"
-"/alternatename:?IsGrowthTriggered@cPortLot@@QAE_NPAVcSC4PortDeveloper@@@Z=?IsGrowthTriggered@cPortLot_006E96E0@@QAE_NPAUArg_6E9_006E96E0@@@Z"
-"/alternatename:?IsGrowthTriggered@cPortLot_006E9BD0@@QAE_NPAVcSC4PortDeveloper_006E9BD0@@@Z=?IsGrowthTriggered@cPortLot_006E96E0@@QAE_NPAUArg_6E9_006E96E0@@@Z"

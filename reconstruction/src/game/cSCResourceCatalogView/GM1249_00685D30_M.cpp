@@ -1,20 +1,33 @@
-//@@block 00685D30
-void __cdecl FUN_0090cf63(void*);
-extern char gm1249_VT_00a80810;
-struct gm1249_R_00685D30 { virtual void a0(); virtual void a1(); virtual void Release(); };
-struct gm1249_E_00685D30 { int a0, a4; void * volatile vt8; void *pc; char pad_0x10[0x1c - 0x10]; gm1249_R_00685D30 *r; };
-#pragma code_seg(".text$00685D30")
-void __cdecl gm1249_F_00685D30(gm1249_E_00685D30 *p, gm1249_E_00685D30 *e)
+#include <string>
+#include "cRZString.h"
+
+class cIReference_00685D30
 {
-    for (; p != e; ++p) {
-        gm1249_R_00685D30 *r = p->r;
-        if (r) r->Release();
-        p->vt8 = &gm1249_VT_00a80810;
-        void *c = *(void * volatile *)&p->pc;
-        if (c) FUN_0090cf63(c);
-    }
+public:
+	virtual bool QueryInterface(unsigned int id, void **out) = 0;
+	virtual unsigned int AddRef() = 0;
+	virtual unsigned int Release() = 0;
+};
+
+struct sReference_00685D30
+{
+	cIReference_00685D30 *object;
+
+	~sReference_00685D30() { if (object) object->Release(); }
+};
+
+struct sEntry_00685D30
+{
+	int field_0x00, field_0x04;
+	cRZString name;                // +0x08
+	sReference_00685D30 reference;        // +0x1c
+};
+
+#pragma code_seg(".text$00685D30")
+void DestroyRange_00685D30(sEntry_00685D30 *first, sEntry_00685D30 *last)
+{
+	for (; first != last; ++first)
+		first->~sEntry_00685D30();
 }
 #pragma code_seg()
-
-
-
+// submitted: 68656c6c; model claude-opus-5-6

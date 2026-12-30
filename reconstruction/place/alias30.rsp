@@ -1,3 +1,5 @@
+"/alternatename:?IsGrowthTriggered@cPortLot@@QAE_NPAVcSC4PortDeveloper@@@Z=?IsGrowthTriggered@cPortLot_006E96E0@@QAE_NPAUArg_6E9_006E96E0@@@Z"
+"/alternatename:?IsGrowthTriggered@cPortLot_006E9BD0@@QAE_NPAVcSC4PortDeveloper_006E9BD0@@@Z=?IsGrowthTriggered@cPortLot_006E96E0@@QAE_NPAUArg_6E9_006E96E0@@@Z"
 "/alternatename:?IsHexDigit_00823000@@YAHH@Z=_isxdigit"
 "/alternatename:?IsHexId_0094680F@cClassBDD9D7A5_0094680F@@IAE_NABVcIGZString@@@Z=?IsHexId@cClass5C1CF5A3@@QAE_NABVcIGZString@@@Z"
 "/alternatename:?IsHexId_00946C2C@cClassBDD9D7A5_00946C2C@@IAE_NABVcIGZString@@@Z=?IsHexId@cClass5C1CF5A3@@QAE_NABVcIGZString@@@Z"
@@ -917,6 +919,3 @@
 "/alternatename:?MakeFixRec@@YAXJJPAUAxisScale@@@Z=?MakeFixRec_0089AF4E@@YAXHHPAUFixRec_0089AF4E@@@Z"
 "/alternatename:?MakeFixRec_0089DC9A@@YAXJJPAUSc_0089D9D9@@@Z=?MakeFixRec_0089AF4E@@YAXHHPAUFixRec_0089AF4E@@@Z"
 "/alternatename:?MakeFormattedMoneyString@cRZLanguageUtility@@UAE_NNAAVcIGZString@@ABV2@PBV2@@Z=?MakeFormattedMoneyString@cRZLanguageUtility_00928C55@@UAE_NNAAVcIGZString@@ABV2@PBV2@@Z"
-"/alternatename:?MakeHeap521@@YAXPAUT521@@0UCmp521@@0PAH@Z=?FUN_00522350@@YAXPAUE_00522350@@0P6AD00@Z@Z"
-"/alternatename:?MakeKeyEquivalent@cGZWin_007BE4E0@@UAEIII@Z=?MakeKeyEquivalent@cGZWin@@UAEIII@Z"
-"/alternatename:?MakeLower@AppStr_00451C30@@QAEXXZ=?MakeLower@cRZString@@QAEXXZ"

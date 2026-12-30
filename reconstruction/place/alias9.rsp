@@ -301,6 +301,7 @@
 "/alternatename:?AddFontAlias_0044D810@@YAXPBD0PAX@Z=?G24SetFontAlias@@YAXHH@Z"
 "/alternatename:?AddFontStyle_0044D810@@YAXPBD0PAX@Z=?G21F_0044D7F0@@YAXHHPAUG21V_0044D7F0_00411840@@@Z"
 "/alternatename:?AddFound_00486930@cSC4WinLotConfigurationEditor_00486930@@QAEXHH@Z=?SetSpecialObject@cSC4WinLotConfigurationEditor_00484530@@QAEXH_N@Z"
+"/alternatename:?AddFromList@cSC4ResidentialSimulator_006FADE0@@AAEXPAXHH@Z=?FUN_006face0_006FACE0@@YGXPAV?$list@PAUO_6FA_006FACE0@@V?$A6FA_006FACE0@PAUO_6FA_006FACE0@@@@@_STL@@0PAV?$vector@IV?$allocator@I@_STL@@@2@@Z"
 "/alternatename:?AddGUI_007F41B0@View3D_007F41B0@@QAEHXZ=?AddGUI@cSC4View3DWin_007EDEB0@@QAEXXZ"
 "/alternatename:?AddGlyph@cGlyphCache@@QAEPAUcGlyphPos_0082A7D0@@KPBUcGlyphImage_0082A7D0@@_N@Z=?AddGlyph@cGlyphCache_0082A2F0@@QAEPAUcGlyphPos_0082A2F0@@KPBUcGlyphImage_0082A2F0@@_N@Z"
 "/alternatename:?AddGraphic@cSC4WinSnapshotAlbum_007BD9A0@@QAE_NABVcRZString@@00ABVcIGZString@@I_N@Z=_sub_007BD3D0"
@@ -940,4 +941,3 @@
 "/alternatename:?AddWinToSet_0078E960_0078F3C0@@YA_NPAUcIGZWinV_0078F3C0_0078F3C0@@PAX@Z=?FUN_0078e960_0078E960@@YA_NIIIPAUM78_0078E960@@@Z"
 "/alternatename:?Add_0045d460@G62X_00633ED0@@QAEXPAH@Z=?erase@?$hashtable@KKUH45D@@U?$_Identity@K@_STL@@U?$equal_to@K@3@V?$allocator@K@3@@_STL@@QAEIABK@Z"
 "/alternatename:?Add_00484850@G223E_00486770@@QAEXHHI@Z=?AddNewLotConfigurationObject@cSC4WinLotConfigurationEditor_00484850@@QAEXHHH@Z"
-"/alternatename:?Add_004936A0@Sub_00494970@@QAEXPAUPtr_00494970@@@Z=?push_back@?$vector@USX004936A0_004936A0@@V?$allocator@USX004936A0_004936A0@@@_STL@@@_STL@@QAEXABUSX004936A0_004936A0@@@Z"
