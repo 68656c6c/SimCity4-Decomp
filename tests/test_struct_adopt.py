@@ -169,9 +169,34 @@ class HeadInTwoBranches(Tree):
 
     def test_its_private_copy_goes_too(self):
         new, info = self.rewrite('typedef unsigned int u32;\n' + UNK + '\n' + self.base + COPY + TAIL)
-        self.assertEqual(new, 'typedef unsigned int u32;\n#include "cStr.h"\n' + TAIL)
+        # the copy had no vtable and the header has a switch for that: the source asks for the same form
+        self.assertEqual(new, 'typedef unsigned int u32;\n#define UNK_NOVTABLE\n#include "cStr.h"\n' + TAIL)
         self.assertEqual(info['removed'], ['cIUnk', 'cIBase', 'cStr'])
         self.assertEqual(info['extra'], {})
+        self.assertEqual(info['defines'], ['UNK_NOVTABLE'])
+
+    def test_a_copy_with_a_vtable_asks_for_nothing(self):
+        plain = UNK.replace('__declspec(novtable) ', '')
+        new, info = self.rewrite('typedef unsigned int u32;\n' + plain + '\n' + self.base + COPY + TAIL)
+        self.assertEqual(new, 'typedef unsigned int u32;\n#include "cStr.h"\n' + TAIL)
+        self.assertEqual((info['defines'], info['novtable']), ([], []))
+
+    def test_the_source_has_the_define_already(self):
+        new, info = self.rewrite('#define UNK_NOVTABLE\n' + UNK + '\n' + self.base + COPY + TAIL)
+        self.assertEqual(new, '#define UNK_NOVTABLE\n#include "cStr.h"\n' + TAIL)
+        self.assertEqual(info['defines'], [])
+
+    def test_novtable_without_a_switch_is_named(self):
+        base = self.base.replace('class cIBase', 'class __declspec(novtable) cIBase')
+        new, info = self.rewrite('typedef unsigned int u32;\n' + UNK + '\n' + base + COPY + TAIL)
+        self.assertIsNotNone(new)
+        self.assertEqual(info['novtable'], ['cIBase'])
+        self.assertEqual(info['defines'], ['UNK_NOVTABLE'])
+
+    def test_the_header_is_already_included_above(self):
+        new, info = self.rewrite('#include "cStr.h"\n' + UNK + COPY + TAIL)
+        self.assertIsNone(new)
+        self.assertIn('novtable', info['skip'])
 
     def test_the_checks_hold_for_it(self):
         _, info = self.rewrite(UNK.replace('};', 'virtual int Mine() = 0; };') + self.base + COPY + TAIL)

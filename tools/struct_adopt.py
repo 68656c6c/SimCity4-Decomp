@@ -116,6 +116,37 @@ def header_types(header, root=None):
     return types, h.hexdigest()[:12]
 
 
+SWITCH = re.compile(r'(?m)^[ \t]*#[ \t]*ifdef[ \t]+(\w+)[ \t]*\n[ \t]*(?:class|struct)[ \t]+__declspec[ \t]*\([ \t]*novtable[ \t]*\)[ \t]*(\w+)[^\n;{}#]*\n'
+                    r'[ \t]*#[ \t]*else\b[^\n]*\n[ \t]*(?:class|struct)[ \t]+(\w+)[^\n;{}#]*\n[ \t]*#[ \t]*endif\b')
+NOVTABLE = r'\b(?:class|struct)\s+__declspec\s*\(\s*novtable\s*\)\s*%s\b'
+
+
+def novtable_switches(header, root=None):
+    """{type: macro} for the types of a header and of the project headers it includes whose head is written twice, with
+    __declspec(novtable) when the macro is defined and without it otherwise (gzcom.h does it for cIGZUnknown). A source
+    whose private copy was novtable defines the macro before the include, and its type stays what it was: without that
+    the constructor of the type gets a vtable store the copy did not have, which shows as changed code of a copy the
+    build does not use (UNDECIDED), or as other bytes in a function (DIFFERENT)."""
+    root = root or ROOT
+    out, seen, todo = {}, set(), [header]
+    while todo:
+        rel = todo.pop(0)
+        if rel in seen:
+            continue
+        seen.add(rel)
+        try:
+            text = read(os.path.join(INC, rel), root).decode('latin-1').replace('\r\n', '\n')
+        except OSError:
+            continue
+        for m in SWITCH.finditer(text):
+            if m.group(2) == m.group(3):
+                out.setdefault(m.group(2), m.group(1))
+        for inc in QUOTED.findall(text):
+            here = os.path.normpath(os.path.join(os.path.dirname(rel), inc)).replace(os.sep, '/')
+            todo.append(here if os.path.isfile(os.path.join(root, INC, here)) else inc)
+    return out
+
+
 HEAD_ONLY = re.compile(r'\s*(?:class|struct|union)\s+(?:__declspec\s*\([^()]*\)\s*)?(\w+)\b[^;{}()#]*\Z')
 
 
@@ -265,7 +296,7 @@ def rewrite(raw, header, types, from_include=None, root=None, rename=False):
     crlf = '\r\n' in text
     norm = text.replace('\r\n', '\n')
     src = cxx.Source(norm)
-    info = {'removed': [], 'extra': {}, 'skip': ''}
+    info = {'removed': [], 'extra': {}, 'skip': '', 'defines': [], 'novtable': []}
     if src.unread:
         info['skip'] = 'not scanned: ' + src.unread
         return None, info
@@ -314,6 +345,14 @@ def rewrite(raw, header, types, from_include=None, root=None, rename=False):
             return None, info
     for a, e, name in hits:
         info['removed'].append(name)
+    switches = novtable_switches(header, root)
+    for a, e, name in hits:                                    # a copy without a vtable keeps that where the header has a switch
+        if re.match(NOVTABLE % re.escape(name), src.code[a:e]):
+            macro = switches.get(cxx.bare(name))
+            if not macro:
+                info['novtable'].append(name)
+            elif not re.search(r'(?m)^[ \t]*#[ \t]*define[ \t]+%s\b' % macro, src.code) and macro not in info['defines']:
+                info['defines'].append(macro)
     own = declared(header, types, root)
     for a, e, name in hits:
         mine = {n for names, _ in cxx.members(src.types[name][1]) for n in names}
@@ -347,6 +386,10 @@ def rewrite(raw, header, types, from_include=None, root=None, rename=False):
     first = text.find('\n', back(cuts[0][0]))
     nl = '\r\n' if (first > 0 and text[first - 1] == '\r') or (first < 0 and crlf) else '\n'
     line = '' if header in src.includes else '#include "%s"%s' % (header, nl)    # where the first thing goes, the header comes
+    if info['defines'] and header in src.includes:
+        info['skip'] = 'its copy of a type is novtable and the header is already included: %s would have to be defined above that line' % ', '.join(info['defines'])
+        return None, info
+    line = ''.join('#define %s%s' % (m, nl) for m in info['defines']) + line
     out, at = [], 0
     for i, (a, e) in enumerate(cuts):
         a, e = back(a), back(e)
@@ -909,6 +952,14 @@ def main(argv):
         d.update(ready=len(ready), plain=len(plain), lines=lines, skipped=dict(why), rename=len(renamed),
                  files=[{'path': r[0], 'removed': r[3]['removed'], 'extra': r[3]['extra'], 'renamed': r[3].get('renamed', {})} for r in ready])
         out.append('%d sources can be tried, %d lines of private definitions would go' % (len(ready), lines))
+        defs = collections.Counter(m for r in ready for m in r[3].get('defines', ()))
+        nov = collections.Counter(n for r in ready for n in r[3].get('novtable', ()))
+        d.update(defines=dict(defs), novtable=dict(nov))
+        for m, n in sorted(defs.items()):
+            out.append('  %d of them had a copy without a vtable and get `#define %s` above the include, so the type stays as it was' % (n, m))
+        for t, n in sorted(nov.items(), key=lambda x: -x[1]):
+            out.append('  %d of them have %s as __declspec(novtable), and its header has no switch for that: the constructor of the type '
+                       'changes, expect UNDECIDED or DIFFERENT (the switch: see gzcom.h)' % (n, t))
         if a.rename_suffixed:
             d.update(rename_plain=sum(1 for r in renamed if not r[3]['extra']), in_strings=sum(1 for r in renamed if r[3].get('strings')))
             out.append('  %d of them need a rename of suffixed names first (%d of those have no members of their own); expect new '
