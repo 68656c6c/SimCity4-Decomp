@@ -109,7 +109,7 @@ def parse(data, bodies, name='', allowed=None):
                 return [], ['the first line does not say who, when and what kind of reader']
             head = r
             if allowed is not None and r['by'] not in allowed:
-                errs.append('statements by %s are not accepted: only the maintainers add them for now' % r['by'])
+                errs.append('statements by %s in the name of somebody else: they carry the handle of the author of the pull request' % r['by'])
             continue
         p = problem(r, bodies)
         if p:
@@ -129,7 +129,7 @@ def load(bodies, root=None):
     for d, _, fs in sorted(os.walk(folder(root))):
         for f in sorted(x for x in fs if x.endswith('.jsonl')):
             with open(os.path.join(d, f), 'rb') as g:
-                got, bad = parse(g.read(), bodies, f, boss)
+                got, bad = parse(g.read(), bodies, f)              # who may write here is settled when a file is merged
             every.update((r['id'], r) for r in got)
             errs += [(f, e) for e in bad]
     gone = set()
@@ -152,7 +152,7 @@ def write(statements, by, reader, bodies, root=None, on=None):
     head = {'kind': 'batch', 'v': 1, 'by': by, 'on': on, 'reader': reader}
     data = ''.join(json.dumps(r, separators=(',', ':')) + '\n' for r in [head] + statements).encode()
     name = '%s-%s.jsonl' % (by, hashlib.sha256(data).hexdigest()[:12])
-    _, errs = parse(data, bodies, name, maintainers(root))
+    _, errs = parse(data, bodies, name)
     if errs:
         raise ValueError('; '.join(errs[:5]))
     d = os.path.join(folder(root), on[:7])

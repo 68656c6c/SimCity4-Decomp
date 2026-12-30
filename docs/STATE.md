@@ -98,7 +98,7 @@ with their prefix. Log every finished worker:
   the host.
 - Only one `intq2` at a time, and never two `fndb.py build` runs at once.
 - Confirm every integration with cmp (CMP-IDENTICAL).
-- Workers never integrate, never edit `reconstruction/`, `tools/`, `docs/`, `external/`,
+- Workers never integrate, never edit `reconstruction/` (except in a clean-up, see `CONTRIBUTING.md`), `tools/`, `docs/`, `external/`,
   `work/fp1/` or `work/cookbook/`, and never delete or overwrite other files
   in `dec/`.
 - No permission laundering: if a worker asks the coordinator to do something

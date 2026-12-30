@@ -37,7 +37,7 @@ if you say yes, build image, scaffold, the build tree) and `./sc4 doctor` tells 
 - **Submissions are separate files.** `./sc4 submit` writes
   `submissions/match/<VA>.cpp` (a verified byte match) or
   `submissions/improved/<VA>.cpp` (a better near miss). Pull requests only add
-  files there, so they do not conflict with each other.
+  files there, so they do not conflict with each other. (Clean-ups, below, are the exception.)
 - **One integrator merges.** The build has a single integration lane: the
   integrator runs `./sc4 integrate`, which puts each match through a full
   byte-identical rebuild, moves it into `reconstruction/src/<set>/<Class>/`,
@@ -55,7 +55,7 @@ warning and the command still runs. Do not change `.gitmodules` in a pull reques
 
 ## Pull requests
 
-- Add files under `submissions/` only (the CLI creates them).
+- Add files under `submissions/` only (the CLI creates them). Clean-ups of integrated sources have [their own form](#clean-up-pull-requests).
 - Many submissions per pull request are welcome.
 - Do not open draft pull requests. If the submissions are ready, open a normal
   pull request; if they are not, do not open one yet.
@@ -65,6 +65,35 @@ warning and the command still runs. Do not change `.gitmodules` in a pull reques
   per-function write-ups, pasted tool output and lists of every attempt.
 - Matches are rechecked when they are integrated; a submission that stops
   matching (for example because a shared header changed) is sent back.
+
+## Clean-up pull requests
+
+Sources that are integrated already may be improved, not only your own, as long as **every function keeps exactly the same bytes**:
+
+- **Structure:** shared headers instead of private copies, real types and members, slot names from the class tables, leftovers of drafts,
+  dead declarations, portability. What counts: [structural-rules.md](docs/structural-rules.md); why, and in which order:
+  [decompilation-levels.md](docs/decompilation-levels.md#suggested-order).
+- **Meaning:** names and comments, with evidence. The original developers' name always wins, and counts as known from 90%:
+  [name-evidence.md](docs/name-evidence.md). Where none is known, a name that describes the code is fine; say what shows it.
+
+What may change: existing sources in `reconstruction/src/`, headers in `reconstruction/include/`, and new files in `names/records/`. Nothing else: the
+integrator writes the name files, the placement maps and `names/chosen.tsv`. No new `volatile`, assembly, STL settings or `codegen-only` forms.
+Comments with facts, evidence, origin or credit stay.
+
+1. **Announce it** in [issue #146](https://github.com/ploppable-llama/SimCity4-Decomp/issues/146): the header, or the folder or files. Look there and at the
+   open pull requests first. (`./sc4 claims` is for single functions and expires after 3 hours.)
+   `./sc4 struct deal mine --out .local/deal --type cRZRect --shards 1 --size 25` lists files with a private copy of a type, with the linter's
+   findings; `--rule` and `--list` choose otherwise. It gives everybody the same files, so it does not replace the announcement.
+2. **Edit on a branch from the current `main`.** One topic, 25 sources at most, or one shared header with the sources converted to it. A new
+   header is welcome where none exists, one per pull request: say in it what shows its layout.
+3. **For names:** `./sc4 names evidence show <address>` before you choose. If you know something the tool does not, add it with `support` or `dispute`, then
+   `record --by <your GitHub login>`.
+4. **Check:** `./sc4 struct verify --pr --by <your GitHub login>` should end with `GOOD`. An edit that changes bytes (`DIFFERENT`) is undone. Only two things may
+   stay open, with your reason in the pull request, for the integrator to decide: a source that is `UNDECIDED`, and a type that loses a member on purpose.
+5. **Describe it:** the topic, the summary that `verify` prints (without the lists), a line for each question under `LOOK` or `LINK`, and for each new name of
+   your own what shows it. Your cost, if you track it, apart from that of matches.
+
+Such pull requests count in the structural and semantic parts of the [README](README.md), not in the matched bytes.
 
 ## Rules
 
@@ -82,5 +111,5 @@ places; check `git status` before you commit.
     ./sc4 integrate              # matches -> build (byte-identical), near misses -> dec/
     git status && git add -A && git commit -m "Integrate submissions"
 
-`./sc4 integrate --dry-run` shows what is waiting. Only one integration runs
+Clean-ups go [another way](docs/coordinator.md#clean-up-pull-requests). `./sc4 integrate --dry-run` shows what is waiting. Only one integration runs
 at a time (`work/.intq2.lock`).

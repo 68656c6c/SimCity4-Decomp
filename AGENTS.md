@@ -195,7 +195,11 @@ field. Exit codes: 0 ok, 1 check failed, 2 usage, 3 compile/binding error,
   its portable version with `tools/mmx_equiv.py`.
 - **Do not edit** `reconstruction/`, `tools/`, `docs/`, `work/`, other
   people's files in `dec/` or `submissions/`, or anything under `external/`.
-  You write only in `.local/` and the one file `submit` creates.
+  You write only in `.local/` and the one file `submit` creates. The one
+  exception is a clean-up of integrated sources (better structure or names,
+  same bytes), if your human or brief asks for one: a pull request of its own,
+  never mixed with matches. Follow
+  [CONTRIBUTING.md](CONTRIBUTING.md#clean-up-pull-requests).
 - **Do not integrate.** Integration (merging into the byte-identical
   build) is done by the integrator with `./sc4 integrate`.
 - The binary, Ghidra output, packets, other drafts and anything in

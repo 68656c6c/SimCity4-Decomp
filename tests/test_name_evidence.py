@@ -296,9 +296,12 @@ class Records(unittest.TestCase):
         got, bad = records.load(Fake(), self.root)
         self.assertEqual((got, len(bad)), ({}, 1))
 
-    def test_only_maintainers(self):
-        with self.assertRaises(ValueError):
-            self.write(self.ok, by='someone')
+    def test_others_only_in_their_own_name(self):
+        with open(self.write(self.ok, by='someone'), 'rb') as f:
+            data = f.read()
+        self.assertEqual(records.load(Fake(), self.root)[1], [])
+        self.assertEqual(records.parse(data, Fake(), '', ['someone'])[1], [])
+        self.assertIn('somebody else', records.parse(data, Fake(), '', ['boss'])[1][0])
 
     def test_what_is_refused(self):
         for change in ({'extra': 'x'}, {'s': 'fn:1'}, {'s': 'fn:00402000'}, {'name': 'a b'}, {'why': 'x' * 201}, {'why': 'a\nb'}, {'read': 'bbbbbbbbbbbb'}, {'hard': 'ugly', 'op': 'dispute'}):

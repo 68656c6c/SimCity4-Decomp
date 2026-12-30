@@ -9,6 +9,10 @@
                                              or virtual function lost; lists what else the patch takes away, and declarations of
                                              virtual functions that the program contradicts (slot, name, bytes of arguments)
     struct verify --shard S [--by NAME]      gate, ratchet, check and ledger together, for a finished shard; writes a report
+    struct gate|verify --pr [--by LOGIN] [--base BRANCH] [--shard F]
+                                             the same for a contributor's clean-up pull request (CONTRIBUTING.md): the paths follow from fixed
+                                             rules instead of a shard, and every new function name is listed with what is known about it.
+                                             Compared with the commit where the branch left BRANCH (without it, the main branch of the remote)
     struct ledger [--base REF]               no function or data row of decompiled.txt lost
     struct register [--no-build] [--accept F] integrator only: rename in the name files what the sources renamed, build once
     struct deal NAME --out DIR [--type T ...] [--rule R ...] [--shards 3] [--size 40] [--folder game/] [--list F ...]
@@ -19,7 +23,7 @@
 --base is a commit, HEAD without it. --jobs 2 compiles at once. --json prints one object. Exit codes: 0 good, 1 not, 2 usage, 3 sample.
 A shard is a JSON file: files, headers, new (paths that may change or appear), includes, pragmas, may_rise {rule: number},
 may_lose (types that may lose members or virtual functions; * for all), accepted_rises [{file, rule, to, reason}],
-accepted {source: reason} (as --accept).
+accepted {source: reason} (as --accept). With --pr only the last four count, never the paths.
 """
 import argparse
 import collections
@@ -112,13 +116,13 @@ def main(argv):
     p = argparse.ArgumentParser(prog='struct', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('command', choices='check ratchet gate verify ledger register deal'.split())
     p.add_argument('files', nargs='*')
-    for o, d in (('--base', 'HEAD'), ('--head', None), ('--shard', None), ('--by', ''), ('--out', None), ('--accept', None), ('--folder', '')):
+    for o, d in (('--base', None), ('--head', None), ('--shard', None), ('--by', ''), ('--out', None), ('--accept', None), ('--folder', '')):
         p.add_argument(o, default=d)
     for o in ('--type', '--rule', '--include', '--skip', '--list'):
         p.add_argument(o, action='append', default=[])
     for o, d in (('--jobs', 2), ('--shards', 3), ('--size', 40), ('--quick', 0)):
         p.add_argument(o, type=int, default=d)
-    for o in ('--json', '--no-build', '--keep'):
+    for o in ('--json', '--no-build', '--keep', '--pr'):
         p.add_argument(o, action='store_true')
     a = p.parse_args(argv)
     t0, d, out, ok = time.time(), {}, [], True
@@ -126,17 +130,31 @@ def main(argv):
     if a.shard:
         with open(a.shard) as f:
             shard = json.load(f)
-        if a.base == 'HEAD' and shard.get('base'):
-            a.base = shard['base']
-    c = a.command
+    c, bad = a.command, []
+    if a.pr:
+        if c not in ('gate', 'verify'):
+            p.error('--pr is for gate and verify')
+        a.base = gate.fork_point(a.base, a.head)
+        shard, bad = gate.contribution(a.base, a.head, a.by, shard)
+        n = [len(shard[k]) for k in ('files', 'headers', 'new')]
+        out.append('pull request against %s: %d sources, %d shared headers, %d new files' % (a.base[:9], *n))
+        if not sum(n) and not bad:
+            p.error('nothing differs from %s' % a.base[:9])
+        if bad:                                                # other files than such a pull request may have: nothing else is worth the time
+            d.update(ok=False, command=c, refused=bad)
+            out += ['REFUSED:'] + ['  ' + x for x in lost.grouped(bad)] + ['If these are not your changes: git fetch, or name the branch with --base']
+            print(json.dumps(d) if a.json else '\n'.join(out + ['NOT GOOD']))
+            return 1
+    a.base = a.base or shard.get('base') or 'HEAD'
     if c in ('gate', 'verify') and not shard:
-        p.error('--shard is needed')
+        p.error('--shard or --pr is needed')
     if a.quick and (c != 'check' or a.quick < 0):
         p.error('--quick N is for check only: verify and register need every source')
     if c in ('verify', 'register') and a.files:
         p.error('%s always looks at every change' % c)
     if c in ('gate', 'verify'):
-        good, bad = gate.gate(a.base, a.head, shard)
+        good, more = gate.gate(a.base, a.head, shard)
+        bad += more
         d['gate'] = {'files': len(good), 'refused': bad}
         d['lost'] = gate.taken(a.base, a.head, None, shard, a.jobs)
         bad += [(p, w + ' (if that is wanted, name the type in `may_lose` of the shard)') for p, w in d['lost'].pop('refused')]
@@ -178,6 +196,9 @@ def main(argv):
         out += show_check(res)
         d['names'] = [x for x in original.compare(original.from_objects(res, objeq.Names())) if x[1] not in {y[1] for y in d.get('lost', {}).get('names', ())}]
         out += original.show(d['names'])
+        if a.pr:
+            d['grades'] = original.grades(original.from_objects(res, objeq.Names()))
+            out += original.show_grades(d['grades'])
         if only:
             d['sample'] = {'compared': len(only[1]), 'of': only[2]}
         elif c != 'register':                                # which looks itself, and builds
@@ -211,10 +232,12 @@ def main(argv):
         out.append('SAMPLE ONLY: %(compared)d of the %(of)d sources that the change reaches. This proves nothing for the others: `check` without --quick, or verify, compares all.' % d['sample'])
     d.update(ok=ok, seconds=round(time.time() - t0, 1), command=c)
     if c == 'verify':
-        rep = a.shard[:-5] + '.verify.json'
+        stem = a.shard[:-5] if a.shard else os.path.join(trees.ROOT, '.local', 'structural', 'pr')
+        os.makedirs(os.path.dirname(os.path.abspath(stem)), exist_ok=True)
+        rep = stem + '.verify.json'
         with open(rep, 'w', newline='\n') as f:
             json.dump(dict(d, by=a.by), f, indent=1)
-        with open(a.shard[:-5] + '.runs.tsv', 'a', newline='\n') as f:
+        with open(stem + '.runs.tsv', 'a', newline='\n') as f:
             f.write('\t'.join(map(str, (time.strftime('%Y-%m-%d %H:%M:%S'), a.by, ok, d['seconds'], d['gate']['files'], len(d['gate']['refused']),
                                         sum(w[4] for w in worse)) + tuple(sum(r['verdict'] == v for r in d.get('check', ())) for v in ORDER if v != 'ACCEPTED'))) + '\n')
         out.append('report: %s' % rep)

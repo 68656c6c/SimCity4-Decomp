@@ -102,7 +102,8 @@ Choosing a name closes nothing: `show` keeps listing every candidate, for and ag
 - `names/in_use.tsv`: functions that had the original name without a rename, when that was first seen (`update` adds them).
 
 `recheck` compares all three with today's evidence and lists a function when another name is now best, ours is no longer good enough, it is now disputed, or our
-source no longer has the recorded name. It never renames, and exits with 1 when it lists something. After a rename run `choose --since <git revision>`;
+source no longer has the recorded name. It never renames, and exits with 1 when it lists something. After a rename the integrator runs `struct register`, then `choose --since <git revision>`: it
+reads the names from `decompiled.txt`, so it finds nothing before that. Contributors do not edit these files;
 `choose <symbol>` records that you looked again and the name stays, which takes it off the list until the evidence changes again.
 
 ## Commands
@@ -128,7 +129,7 @@ Needed: `work/reference.exe` and the package `capstone` (`./sc4 setup`). Without
 
 ## Records
 
-For now only maintainers (`structural/config.json`) add statements. One session is one file, `names/records/<month>/<handle>-<hash>.jsonl`. It is never
+Everybody may add statements in their own name, in a [clean-up pull request](../CONTRIBUTING.md#clean-up-pull-requests); merging accepts them. One session is one file, `names/records/<month>/<handle>-<hash>.jsonl`. It is never
 changed: to withdraw a statement, add a `retract`. The format is in `tools/nameproof/records.py`.
 
 - A statement counts only with `--cites`: what in the original shows it. The tool stores a hash of the function that was read.
