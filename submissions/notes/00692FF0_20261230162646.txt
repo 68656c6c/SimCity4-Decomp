@@ -1,0 +1,1 @@
+00692FF0	noratheexplora	Claude Opus 5.6 Names: 0xB43CEC is the city (gCity) and slot 24 of cISC4City is GetDifficultyLevel in the class tables, so the starting funds (+790) and the value from +820 are chosen by difficulty level, not by month as in the old draft. 0xB43D88 is the land value simulator, 0xB43D90 the ordinance simulator.
