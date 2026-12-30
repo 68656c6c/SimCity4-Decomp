@@ -15,7 +15,7 @@ namespace _STL
 }
 
 // Splits the path of an http URL into path, parameters (';'), query ('?') and fragment ('#').
-class cRZURL
+class cRZURL_00822A10
 {
 public:
 	bool ParseURLHTTP(cRZString &url);
@@ -31,7 +31,7 @@ private:
 };
 
 #pragma code_seg(".text$00822A10")
-bool cRZURL::ParseURLHTTP(cRZString &url)
+bool cRZURL_00822A10::ParseURLHTTP(cRZString &url)
 {
 	mPath.erase();
 	mParams.erase();

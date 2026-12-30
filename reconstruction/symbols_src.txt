@@ -39456,3 +39456,5 @@
 00000000 X ?ApplyWarp_005B3DA0@@YAXMABV?$vector@UtWarpWave_005B3DA0@@V?$allocator@UtWarpWave_005B3DA0@@@_STL@@@_STL@@PAUcS3DVector3_005B3DA0@@@Z  # src/game/_unsorted/SUB12182206_005AC070_MU.cpp
 00000000 X ?RenderActiveParticles@cSC4ParticlesEffect_005B3DA0@@QAEXPAVSC4DrawContext_005B3DA0@@@Z  # src/game/_unsorted/SUB12182206_005AC070_MU.cpp
 00000000 X ?RenderActiveParticlesVB@cSC4ParticlesEffect_005B3DA0@@QAEXPAVSC4DrawContext_005B3DA0@@@Z  # src/game/_unsorted/SUB12182206_005AC070_MU.cpp
+00000000 X ?PrepareAfterLoad@cSC4TrafficSimulator_00720430@@QAEXXZ  # src/game/cSC4TrafficSimulator/SUB12301705_00720430_MU.cpp
+00000000 X ?ParseURLHTTP@cRZURL_00822A10@@QAE_NAAVcRZString@@@Z  # src/game/cRZURL/SUB12301705_00822A10_MU.cpp

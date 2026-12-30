@@ -780,11 +780,12 @@ void cSC4WinMapView::Update()
 										volume = minimumVolume;
 									const uint16_t *flow = traffic->GetTrafficEdgeDensity(row, column, mTravelTypes[i], evening);
 									volume += flow[16];
-									const int out0 = flow[1] + flow[2] + flow[3], in0 = flow[4] + flow[8] + flow[12];
-									const int out1 = flow[4] + flow[6] + flow[7], in1 = flow[1] + flow[9] + flow[13];
-									const int out2 = flow[8] + flow[9] + flow[11], in2 = flow[2] + flow[6] + flow[14];
-									const int out3 = flow[12] + flow[13] + flow[14], in3 = flow[3] + flow[7] + flow[11];
-									const cNetFlow net(out0 - in0 + in2 - out2, out1 - in1 + in3 - out3);
+									// flow[4 * a + b] is what goes from edge a to edge b. In a long integer sum cl puts named locals in the reverse of the order in
+									// which they are declared, whatever the order of the terms in the source; this order gives the terms of the original.
+									const int f14 = flow[14], f6 = flow[6], f11 = flow[11], f1 = flow[1], f12 = flow[12], f3 = flow[3], f9 = flow[9], f2 = flow[2], f4 = flow[4];
+									const int net0 = (f1 + f2 + f3) - (f12 + flow[8] + f4), net1 = (f6 + f4 + flow[7]) - (f1 + flow[13] + f9);
+									const int net2 = (f9 + flow[8] + f11) - (f6 + f2 + f14), net3 = (flow[13] + f12 + f14) - (flow[7] + f3 + f11);
+									const cNetFlow net(net0 - net2, net1 - net3);
 									flowX += net.x;
 									flowZ += net.z;
 								}

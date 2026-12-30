@@ -17,7 +17,7 @@ struct cS3DVector3
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3 &operator*=(float f) { for (int i = 0; i < 3; ++i) (*this)[i] *= f; return *this; }
+	cS3DVector3 &operator*=(const float &f) { x *= f; y *= f; z *= f; return *this; }
 	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 
 	float Length() const { return (float)sqrt(x * x + (y * y + z * z)); }
@@ -61,8 +61,13 @@ struct cS3DMatrix3
 	{
 		float half = angle * -0.5f;
 		cS3DVector3 q = Normalized(axis);
-		q *= (float)sin(half);
-		SetRotation(q, (float)cos(half));
+		// codegen-only: the sine assigned inside the first product and half reused for the cosine, as in alfrothull's 004FE050 (#168)
+		float sine;
+		q.x = q.x * (sine = (float)sin(half));
+		q.y = q.y * sine;
+		q.z = q.z * sine;
+		half = (float)cos(half);
+		SetRotation(q, half);
 	}
 	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
 	void SetIdentity()
@@ -90,9 +95,14 @@ struct cS3DTransform
 	cS3DTransform() { SetIdentity(); }
 	void SetIdentity()
 	{
-		rotation.SetIdentity();
+		// codegen-only: each component of the position next to its column, as in 0054B7C0 (#168)
+		position.x = 0.0f;
+		rotation.SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		position.y = 0.0f;
+		rotation.SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		position.z = 0.0f;
+		rotation.SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 		scale = 1.0f;
-		position.Set(0.0f, 0.0f, 0.0f);
 		flags = 0;
 		changeCount = 0;
 	}

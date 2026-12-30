@@ -1,3 +1,4 @@
+"/alternatename:??$__copy_backward@PAUE_008031F0@@PAU1@H@_STL@@YAPAUE_008031F0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?gm299X_00802D20@@YAPAPAUgm299Obj_00802D20@@PAPAU1@00@Z"
 "/alternatename:??$__copy_backward@PAUEl5_005B1530@@PAU1@H@_STL@@YAPAUEl5_005B1530@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?FUN_005b0af0@@YAPAUT_5B0AF0@@PAU1@00@Z"
 "/alternatename:??$__copy_backward@PAUG1266E_0071DEC0@@PAU1@H@_STL@@YAPAUG1266E_0071DEC0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?Fn_00714070_00714070_00714070@@YAPAUE714_00714070_00714070@@PAU1@00@Z"
 "/alternatename:??$__copy_backward@PAUG587R@@PAU1@H@_STL@@YAPAUG587R@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?FUN_00586e30@@YAPAHHPAH0@Z"
@@ -151,6 +152,7 @@
 "/alternatename:??$__destroy_aux@PAUtOverlay_0073AC90@@@_STL@@YAXPAUtOverlay_0073AC90@@0ABU__false_type@0@@Z=?F00737E10@@YAXPAUG65E_00737E10@@0@Z"
 "/alternatename:??$__destroy_aux@PAUtPlacedPieceGroup_0062CD50@@@_STL@@YAXPAUtPlacedPieceGroup_0062CD50@@0ABU__false_type@0@@Z=?FUN_0062c590@@YAXHH@Z"
 "/alternatename:??$__destroy_aux@PAUtPoleConnection_0064DFC0@@@_STL@@YAXPAUtPoleConnection_0064DFC0@@0ABU__false_type@0@@Z=?G176_0064D450@@YAXPAUG176_E_0064D450@@0@Z"
+"/alternatename:??$__destroy_aux@PAUtSubnetwork_00720430@@@_STL@@YAXPAUtSubnetwork_00720430@@0ABU__false_type@0@@Z=?D279_00716A70@@YAXPAUS279_00716A70@@0@Z"
 "/alternatename:??$__destroy_aux@PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@YAXPAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0ABU__false_type@0@@Z=?_destroy_aux@@YAXPAUcPair@@0@Z"
 "/alternatename:??$__destroy_aux@PAV?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@@_STL@@YAXPAV?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@0ABU__false_type@0@@Z=?G107F_00511040@@YAXPAPAUG107O_00511040@@0@Z"
 "/alternatename:??$__destroy_aux@PAV?$cSndRef@VcIPropMap@@@@@_STL@@YAXPAV?$cSndRef@VcIPropMap@@@@0ABU__false_type@0@@Z=??$__destroy_aux@PAV?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@YAXPAV?$cRZAutoRefCount@VcIGZMessageTarget2@@@@0ABU__false_type@0@@Z"
@@ -450,5 +452,3 @@
 "/alternatename:??$__uninitialized_copy@PBUE12_00624D60@@PAU1@@_STL@@YAPAUE12_00624D60@@PBU1@0PAU1@ABU__false_type@0@@Z=??$__uninitialized_copy@PAUsLuaReg@@PAU1@@_STL@@YAPAUsLuaReg@@PAU1@00ABU__false_type@0@@Z"
 "/alternatename:??$__uninitialized_copy@PBUE280_005F3690@@PAU1@@_STL@@YAPAUE280_005F3690@@PBU1@0PAU1@ABU__false_type@0@@Z=?UninitCopy@@YAPAUcSC4PoolList@@PAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PBUE280_00624EA0@@PAU1@@_STL@@YAPAUE280_00624EA0@@PBU1@0PAU1@ABU__false_type@0@@Z=?UCopy_0062E970_0062E970@@YAPAUE_E970_0062E970@@PAU1@00@Z"
-"/alternatename:??$__uninitialized_copy@PBUE280_00625190@@PAU1@@_STL@@YAPAUE280_00625190@@PBU1@0PAU1@ABU__false_type@0@@Z=?G253F_00624E60@@YAPAUG253S_00624E60@@PAU1@00@Z"
-"/alternatename:??$__uninitialized_copy@PBUE280_0064F610@@PAU1@@_STL@@YAPAUE280_0064F610@@PBU1@0PAU1@ABU__false_type@0@@Z=?G253F_0064F5D0@@YAPAUG253S_0064F5D0@@PAU1@00@Z"

@@ -41750,3 +41750,5 @@
 00AA0CB0 11 rdata  # ??_C@_0BB@KIBLNMGM@camera_collision?$AA@  src/game/_unsorted/SUB12182206_005AC070_MU.cpp
 00AA0CFC 4 rdata  # __real@47400000  src/game/_unsorted/SUB12182206_005AC070_MU.cpp
 00AA0EF8 C rdata  # .rdata  src/game/_unsorted/SUB12182206_005AC070_MU.cpp
+00720430 ACB text  # ?PrepareAfterLoad@cSC4TrafficSimulator_00720430@@QAEXXZ  src/game/cSC4TrafficSimulator/SUB12301705_00720430_MU.cpp
+00822A10 333 text  # ?ParseURLHTTP@cRZURL_00822A10@@QAE_NAAVcRZString@@@Z  src/game/cRZURL/SUB12301705_00822A10_MU.cpp
