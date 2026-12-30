@@ -1,6 +1,8 @@
 # Original files, headers and signatures
 
 Three tools that need no reader. All only propose: the object check and the full build decide.
+A third, for the rules whose fix is mechanical (tool markers, falsely named padding, unused declarations), is in
+[`struct-tidy.md`](struct-tidy.md).
 
 ## What the Mac build says about a function: `./sc4 origfiles`
 

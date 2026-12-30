@@ -26,6 +26,7 @@
     ./sc4 names evidence <command>      evidence for original names: show, worst, recheck, choose, stats, propose, dispute, record (docs/name-evidence.md)
     ./sc4 struct <command>              structural work on many files: check, ratchet, gate, verify, ledger, register, deal (docs/structural-review.md)
     ./sc4 struct adopt <command>        a shared header in place of private copies, kept where the objects stay equal: plan, run, show, candidates
+    ./sc4 struct tidy <command> <rule>  the rules with a mechanical fix (markers, pads, unused), each rewrite proven before it is written: plan, run, show
     ./sc4 origfiles <command>           original source file, header and signature of functions (Mac debug map): build, show, units, headers, params (docs/original-files.md)
     ./sc4 sweep <kind> plan|run|show    variants of open drafts, graded without a reader: bodies, stl, mathclass; stl census (docs/sweeps.md)
     ./sc4 ifaces <command>              candidate headers of interfaces from the class tables, checked against the private copies: plan, show, write (docs/original-files.md)
@@ -458,12 +459,20 @@ def cmd_review(a):
     return struct_notes.main(list(a))
 
 
+def cmd_struct_tidy(a):
+    """The rules whose fix is mechanical, applied and proven without a reader (tools/struct_tidy.py): tidy plan | run | show <rule>"""
+    import struct_tidy
+    return struct_tidy.main(list(a))
+
+
 def cmd_struct(a):
     """Structural work on many files at once (tools/struct_work.py): check | ratchet | gate | verify | ledger | register | deal
     A shared header in place of private copies, kept where the objects stay equal (tools/struct_adopt.py): adopt plan | run | show"""
     if a and a[0] == 'adopt':
         import struct_adopt
         return struct_adopt.main(list(a[1:]))
+    if a and a[0] == 'tidy':
+        return cmd_struct_tidy(a[1:])
     import struct_work
     try:
         return struct_work.main(list(a))
