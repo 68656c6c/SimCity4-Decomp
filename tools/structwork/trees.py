@@ -15,6 +15,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import flagcheck  # noqa: E402
 import layout  # noqa: E402
+import objcache  # noqa: E402
 from shell import SH  # noqa: E402
 from structnotes import cxx  # noqa: E402
 from structwork import objeq  # noqa: E402
@@ -228,11 +229,60 @@ def side(top, sources, texts, inc_ref):
             raise Fail('%s: %s' % (p, why))
 
 
+def _obj(top, p):
+    return os.path.join(top, 'srcraw', os.path.splitext(os.path.basename(p))[0] + '.obj')
+
+
+def side_keys(top, sources):
+    """{source: key of its object in tools/objcache.py}, for the sources compile_side compiles with cl and a response file.
+    The key holds what that compile reads: the command and its response file, every header of this side's include folder
+    and of the folders the response file names, the compiler (the container's image), the scripts that run it, the path
+    the source is compiled under and its text, and any file an #include of it could find beside it. Sources of the other
+    compilers (build.bat /sub) and sources whose key cannot be told are left out: they are always compiled."""
+    k0 = objcache.Key()
+    k0.add('tools', objcache.tools_digest())
+    k0.add('compiler', objcache.compiler_id())
+    if not k0.ok:
+        return {}
+    common, out = {}, {}
+    for p in sources:
+        s = p[len(SRC):].split('/')[0]
+        if s not in RSP:
+            continue
+        if s not in common:
+            k = objcache.Key()
+            k.add('base', k0.hex())
+            k.add('command', 'vsvars32.bat; set OBJ=.; cl /nologo /c %s /Fosrcraw\\ @list' % RSP[s])
+            common[s] = objcache.command_key(k, [RSP[s]], top) + (k.hex(),)
+        incs, hashed, side_key = common[s]
+        d = os.path.join(top, *p[len('reconstruction/'):].split('/'))
+        try:
+            with open(d, 'rb') as f:
+                text = f.read()
+        except OSError:
+            continue
+        local = objcache.local_includes(text.decode('latin-1'), os.path.dirname(d), incs, hashed)
+        if local is None:
+            continue
+        mine = objcache.Key()
+        mine.add('side', side_key)
+        mine.add('path', p[len('reconstruction/'):].replace('/', '\\'))
+        mine.add('source', text)
+        for q, dg in local:
+            mine.add('beside ' + os.path.relpath(q, top).replace(os.sep, '/'), dg)
+        out[p] = mine.hex()
+    return out
+
+
 def compile_side(top, sources, jobs):
     """Compile with build.bat's own commands. Returns {source: error lines}."""
     win = 'C:\\SimCity4\\' + os.path.relpath(top, layout.BUILDROOT).replace('/', '\\')
     by = collections.defaultdict(list)
+    keys = side_keys(top, sources) if objcache.enabled() else {}      # SC4_OBJCACHE: objects of identical earlier compiles
+    have = {p for p, k in keys.items() if objcache.get(k, _obj(top, p), p) is not None}
     for p in sources:
+        if p in have:
+            continue
         by[p[len(SRC):].split('/')[0]].append(p[len('reconstruction/'):].replace('/', '\\'))
     work = [(s, q[i:i + CHUNK]) for s, q in by.items() for i in range(0, len(q), CHUNK)]
 
@@ -257,6 +307,13 @@ def compile_side(top, sources, jobs):
             return f.read()
     with ThreadPoolExecutor(jobs) as ex:
         logs = list(ex.map(run, enumerate(work)))
+    if keys:
+        again = side_keys(top, [p for p in keys if p not in have])      # nothing a compile read may have changed meanwhile
+        for p, k in again.items():
+            if keys[p] == k and os.path.exists(_obj(top, p)):
+                b = os.path.basename(p).lower()
+                objcache.put(k, _obj(top, p), '\n'.join(l for t in logs for l in t.splitlines() if b in l.lower()).encode('utf-8', 'replace'), p)
+        objcache.save_memo()
     bad = {}
     under = errors_by_source(logs, {os.path.basename(p).lower() for p in sources})
     for p in sources:

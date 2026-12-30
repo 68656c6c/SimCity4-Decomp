@@ -70,13 +70,72 @@ def status():
     return [(l[0], l[1:].split()[1] if len(l[1:].split()) > 1 else '') for l in out.splitlines() if l.strip()]
 
 
+STAMP = os.path.join(ROOT, '.local', 'cache', 'submodules.stamp')
+
+
+def _git_dir(top):
+    """the git folder of a checkout whose .git is a folder or a `gitdir:` file (worktrees, submodules), or None"""
+    g = os.path.join(top, '.git')
+    if os.path.isdir(g):
+        return g
+    with open(g, encoding='utf-8', errors='replace') as f:
+        line = f.readline().strip()
+    return os.path.normpath(os.path.join(top, line[7:].strip())) if line.startswith('gitdir:') else None
+
+
+def state_key():
+    """Text that changes whenever `git submodule status` could say something else: .gitmodules and the index (which
+    records the commit of every submodule) by size and time, and the commit each submodule is at. None when that cannot
+    be told without git: a submodule on a branch, an index written in the last two seconds, anything unreadable."""
+    import time
+    try:
+        gm = os.path.join(ROOT, '.gitmodules')
+        st, ix = os.stat(gm), os.stat(os.path.join(_git_dir(ROOT), 'index'))
+        if time.time() - max(st.st_mtime, ix.st_mtime) < 2:
+            return None
+        key = ['gitmodules %d %d' % (st.st_size, st.st_mtime_ns), 'index %d %d' % (ix.st_size, ix.st_mtime_ns)]
+        with open(gm, encoding='utf-8', errors='replace') as f:
+            paths = re.findall(r'^[ \t]*path[ \t]*=[ \t]*(.*?)[ \t]*$', f.read(), re.M)
+        for p in sorted(paths):
+            with open(os.path.join(_git_dir(os.path.join(ROOT, p)), 'HEAD'), encoding='utf-8', errors='replace') as f:
+                head = f.read().strip()
+            if not re.fullmatch(r'[0-9a-f]{40,64}', head):
+                return None
+            key.append('%s %s' % (p, head))
+        return '\n'.join(key) + '\n'
+    except (OSError, TypeError):
+        return None
+
+
 def ensure(quiet=False):
-    """Check out every declared submodule at its recorded commit. Returns a list of problems (empty = ok)."""
+    """Check out every declared submodule at its recorded commit. Returns a list of problems (empty = ok).
+    A check that found everything in place is remembered (.local/cache/submodules.stamp) and not repeated while
+    .gitmodules, the index and the submodules' commits stay as they were; SC4_CACHE=0 asks git every time."""
     say = (lambda s: None) if quiet else (lambda s: print('submodules: ' + s, file=sys.stderr, flush=True))
     if os.environ.get('SC4_NO_SUBMODULES') or not os.path.isfile(os.path.join(ROOT, '.gitmodules')):
         return []
     if not os.path.exists(os.path.join(ROOT, '.git')):
         return ['this folder is not a git checkout (a downloaded zip?); the submodules need `git clone`']
+    key = state_key() if os.environ.get('SC4_CACHE', '1') not in ('0', 'off', 'no') else None
+    if key:
+        try:
+            with open(STAMP, encoding='utf-8') as f:
+                if f.read() == key:
+                    return []
+        except OSError:
+            pass
+    problems = _ensure(say)
+    if key and not problems and key == state_key() and all(f == ' ' for f, _ in status() or [('?', '')]):
+        try:
+            os.makedirs(os.path.dirname(STAMP), exist_ok=True)
+            with open(STAMP, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(key)
+        except OSError:
+            pass
+    return problems
+
+
+def _ensure(say):
     try:
         subs = declared()
         problems = []

@@ -20,14 +20,17 @@ def alive(max_age=10):
         return False
 
 
-def run(bat, timeout=600, env=None, echo=False):
-    """bat: the container path (C:\\SimCity4\\...). Returns the job's exit code (int, -1 if unknown)."""
+def run(bat, timeout=600, env=None, echo=False, capture=None):
+    """bat: the container path (C:\\SimCity4\\...). Returns the job's exit code (int, -1 if unknown).
+    capture: a list; what the job printed is appended to it as one string (as echo=True would print it)."""
     if bat.lower().startswith('call '):
         bat = bat[5:].strip().strip('"')
     if not alive():
         r = subprocess.run(['docker', 'exec', __import__('layout').box_name(), 'cmd', '/c', bat], capture_output=True, env=env, timeout=timeout)
         if echo:
             sys.stdout.write((r.stdout or b'').decode('latin-1') + (r.stderr or b'').decode('latin-1'))
+        if capture is not None:
+            capture.append((r.stdout or b'').decode('latin-1') + (r.stderr or b'').decode('latin-1'))
         return r.returncode
     name = '%d_%s' % (os.getpid(), uuid.uuid4().hex[:10])
     tmp = os.path.join(Q, name + '.tmp')
@@ -55,6 +58,12 @@ def run(bat, timeout=600, env=None, echo=False):
                 sys.stdout.flush()
             except OSError:
                 pass
+            if capture is not None:
+                try:
+                    with open(os.path.join(Q, name + '.out'), errors='replace') as f:
+                        capture.append(f.read())
+                except OSError:
+                    capture.append('')
             for ext in ('.done', '.run', '.out'):
                 try:
                     os.remove(os.path.join(Q, name + ext))

@@ -41,9 +41,13 @@ def fndb():
     global _DB
     if _DB is not None:
         return _DB
-    import io
-    from sc4 import fndb_text      # read under work/fndb.tsv.lock: an unlocked read can see a half-written file
-    _DB = {r['va'].upper(): r for r in csv.DictReader(io.StringIO(fndb_text()), delimiter='\t')}
+    import fastdb                  # parsed once per version of the file (SC4_CACHE=0: every time)
+
+    def parse(path):
+        import io
+        from sc4 import fndb_text      # read under work/fndb.tsv.lock: an unlocked read can see a half-written file
+        return {r['va'].upper(): r for r in csv.DictReader(io.StringIO(fndb_text(path)), delimiter='\t')}
+    _DB = fastdb.table('fndb_pkt', os.path.join(D, 'work', 'fndb.tsv'), parse).all()
     return _DB
 
 
@@ -263,13 +267,16 @@ def integrated_src(va):
     every VA of a merged multi-function source), or None."""
     global _INTEG
     if _INTEG is None:
-        m_ = {}
-        for l in open(os.path.join(D, 'reconstruction', 'decompiled.txt'), encoding='utf-8', errors='replace'):
-            if re.match(r'[0-9A-Fa-f]{8}\b', l):
-                m = re.search(r'\s(src/\S+)\s*$', l)
-                if m:
-                    m_.setdefault(l[:8].upper(), m.group(1))
-        _INTEG = m_
+        def parse(path):
+            m_ = {}
+            for l in open(path, encoding='utf-8', errors='replace'):
+                if re.match(r'[0-9A-Fa-f]{8}\b', l):
+                    m = re.search(r'\s(src/\S+)\s*$', l)
+                    if m:
+                        m_.setdefault(l[:8].upper(), m.group(1))
+            return m_
+        import fastdb
+        _INTEG = fastdb.whole('integrated_pkt', os.path.join(D, 'reconstruction', 'decompiled.txt'), parse)
     return _INTEG.get(va.upper())
 
 
@@ -282,13 +289,16 @@ def neighbour_flags(a):
     global _NEIGH
     if _NEIGH is None:
         import bisect  # noqa: F401
-        rows = []
-        for l in open(os.path.join(D, 'reconstruction', 'decompiled.txt'), encoding='utf-8', errors='replace'):
-            m = re.match(r'([0-9A-F]{8})\b.*\s(src/\S+)\s*$', l)
-            if m:
-                rows.append((int(m.group(1), 16), m.group(2)))
-        rows.sort()
-        _NEIGH = rows
+        def parse(path):
+            rows = []
+            for l in open(path, encoding='utf-8', errors='replace'):
+                m = re.match(r'([0-9A-F]{8})\b.*\s(src/\S+)\s*$', l)
+                if m:
+                    rows.append((int(m.group(1), 16), m.group(2)))
+            rows.sort()
+            return rows
+        import fastdb
+        _NEIGH = fastdb.whole('neighbours_pkt', os.path.join(D, 'reconstruction', 'decompiled.txt'), parse)
     import bisect
     i = bisect.bisect_left(_NEIGH, (a, ''))
     out = []

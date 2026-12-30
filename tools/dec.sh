@@ -8,6 +8,18 @@
 # functions the original compiled with C++ exception handling (__EH_prolog).
 # The XP-VM original of this script is preserved in tools/vm/.
 D=$(cd "$(dirname "$0")/.." && pwd)
+# (30 Dec) SC4_FASTDEC=1 or SC4_OBJCACHE set: the same steps in one Python process, which can also take the object of
+# an identical earlier compile (tools/decfast.py, tools/objcache.py, docs/latency.md). Neither set: nothing changes.
+fast=
+case "${SC4_FASTDEC:-}" in ''|0|off|no) ;; *) fast=1 ;; esac
+case "${SC4_OBJCACHE:-}" in ''|0|off|no) ;; *) fast=1 ;; esac
+[ -n "$fast" ] && exec "$D/venv/Scripts/python.exe" "$D/tools/decfast.py" "$@"
+# SC4_TIMING=1: when each phase ended, for tools/timing.py
+mark() {
+  case "${SC4_TIMING:-}" in ''|0|off|no) return 0 ;; esac
+  mkdir -p "$D/.local"; echo "$(date +%s.%N | cut -c1-14) $$ $1" >> "$D/.local/timing.log"
+}
+mark "dec.sh start"
 R=$D/buildroot   # the build tree: the only folder mounted in the container
 src=$1; shift
 base=$(basename "$src"); stem=${base%.*}
@@ -71,10 +83,15 @@ job="job_dec_$$.bat"
 jobw='C:\SimCity4\try\'"$job"
 sed "s/@STEM@/$stem/g; s/@BASE@/$base/g; s/@RSP@/$rsp/g; s|@EXTRA@|$extra|g" \
   "$D/tools/$tmpl" > "$R/try/$job"
+mark "dec.sh prepared"
 "$D/tools/cbox.sh" run cmd /c "$jobw"
+mark "dec.sh compiled"
 rm -f "$R/try/$job"
 # (no rc check: the template's findstr returns 1 when cl's only output line,
 # the source filename, is filtered out - a successful compile. A failed one
 # leaves no obj, which the cp below catches, like the VM's scp did)
 cp "$R/try/$stem.obj" "$D/work/$stem.obj" || exit 1
 "$D/venv/Scripts/python.exe" "$D/tools/check.py" "$D/work/$stem.obj" --hints "$src" "$@" 2>&1 | grep -v "platform independent"
+rc=$?
+mark "dec.sh checked"
+exit $rc

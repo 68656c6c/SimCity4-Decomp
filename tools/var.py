@@ -60,9 +60,61 @@ FN_RE = re.compile(r'^([A-Z]+)\s+([0-9A-F]{8})\s+(\d+)\s+(.+)$')
 def dec_run(path):
     """Compile+check one file; returns (records, errors, out).
     records: [{status,va,size,name,diffs}] in output order."""
+    import decfast
+    if decfast.wanted():        # SC4_FASTDEC / SC4_OBJCACHE: dec.sh's steps in this process (docs/latency.md)
+        return parse_dec(decfast.run(path, timeout=600)[0])
     r = subprocess.run([SH, 'tools/dec.sh', path], capture_output=True,
                        text=True, errors='replace', timeout=600)
     return parse_dec(r.stdout + r.stderr)
+
+
+STATUS_RE = re.compile(r'^([A-Z]+)\s+([0-9A-F]{8})\s+(\d+)\s+diffs\s+(\d+)\s+(.*)$')
+
+
+def parse_status(text):
+    """(records, errors, text) from what status_text made: the reverse of it"""
+    recs, errs = [], []
+    for line in text.splitlines():
+        m = STATUS_RE.match(line)
+        if m:
+            recs.append({'status': m.group(1), 'va': m.group(2), 'size': int(m.group(3)), 'name': m.group(5).strip(),
+                         'diffs': int(m.group(4))})
+        elif ('error C' in line or 'fatal error' in line) and len(errs) < 3:
+            errs.append(line.strip())
+    return recs, errs, text
+
+
+def batch_wanted():
+    return os.environ.get('SC4_VAR_BATCH', '') not in ('', '0', 'off', 'no')
+
+
+def batch_run(paths, jobs):
+    """{path: (records, errors, text)} for many files through one cl call per group of files with the same flags
+    (tools/scanb.py, what `fndb.py scan` uses), instead of one dec.sh each. cl stops at the first fatal error and drops
+    the files after it: those have no object and no message, and scanb sends them through the one-file path, as it does
+    for the icl/vc6/vc70 compilers and anything else it is not sure of. A path missing from the result: use dec_run."""
+    import contextlib
+    import io
+    import shutil
+    import tempfile
+    import scanb
+    d = tempfile.mkdtemp(prefix='varb_', dir=os.path.join(D, '.local') if os.path.isdir(os.path.join(D, '.local')) else None)
+    res = {}
+    try:
+        todo = [(os.path.abspath(p), os.path.join(d, '%d.txt' % k)) for k, p in enumerate(paths)]
+        with contextlib.redirect_stdout(io.StringIO()):
+            scanb.run(todo, jobs)
+        for p, (_, o) in zip(paths, todo):
+            try:
+                with open(o, encoding='utf-8', errors='replace') as f:
+                    res[p] = parse_status(f.read())
+            except OSError:
+                pass
+    except Exception:
+        return {}
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    return res
 
 
 def parse_dec(out):
@@ -502,9 +554,12 @@ def cmd_run(args):
         write_bytes(p, body)
         paths.append(p)
 
+    # SC4_VAR_BATCH=1: all variants in one cl call (docs/latency.md); off: one dec.sh per variant, as before
+    batched = batch_run(paths, args.jobs) if batch_wanted() and len(paths) > 1 else {}
+
     def go(k):
         name, p = blocks[k][0], paths[k]
-        recs, errs, _ = dec_run(p)
+        recs, errs, _ = batched.get(p) or dec_run(p)
         if errs:
             return {'name': name, 'status': 'NOCOMPILE', 'err': errs[0][:120]}
         rec = next((r for r in recs if r['va'] == va), None)
@@ -567,7 +622,10 @@ def status_text(recs, errs, out):
 
 
 def cmd_status(args):
+    import timing
+    timing.mark('var.py status start')
     sys.stdout.write(status_text(*dec_run(args.file)))
+    timing.mark('var.py status end')
 
 
 def mnem_diff(obj, sym, va):

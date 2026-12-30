@@ -124,9 +124,27 @@ def fndb_text(path=None):
         time.sleep(0.5)
 
 
+def _fndb_table():
+    import fastdb
+
+    def parse(path):
+        import io
+        return {r['va'].upper().zfill(8): r for r in csv.DictReader(io.StringIO(fndb_text(path)), delimiter='\t')}
+    return fastdb.table('fndb', os.path.join(WORK, 'fndb.tsv'), parse)
+
+
 def fndb():
-    import io
-    return {r['va'].upper().zfill(8): r for r in csv.DictReader(io.StringIO(fndb_text()), delimiter='\t')}
+    """{VA: row of work/fndb.tsv}. Parsed once per version of the file (tools/fastdb.py; SC4_CACHE=0: every call)."""
+    return _fndb_table().all()
+
+
+def fndb_rows(vas):
+    """{VA: row} for these VAs only (those that have a row): reads just these rows when the parsed table is cached"""
+    t = _fndb_table()
+    try:
+        return t.rows(vas)
+    finally:
+        t.close()
 
 
 def va_list(path):
@@ -239,7 +257,11 @@ def queue_rows(db, exclude):
 def integrated_map():
     """VA -> reconstruction/src source that builds it (reconstruction/decompiled.txt rows naming a src/ file,
     including every VA of a multi-function merged source)."""
-    p = os.path.join(ROOT, 'reconstruction', 'decompiled.txt')
+    import fastdb
+    return fastdb.whole('integrated', os.path.join(ROOT, 'reconstruction', 'decompiled.txt'), _integrated_parse)
+
+
+def _integrated_parse(p):
     m_ = {}
     if os.path.exists(p):
         for l in open(p, encoding='utf-8', errors='replace'):
@@ -530,7 +552,7 @@ def cmd_note(a):
         print('usage: ./sc4 note <VA> "<what you found or tried>" [--author NAME]')
         return USAGE
     va, text = pos[0].upper().replace('0X', '').zfill(8), ' '.join(pos[1:]).replace('\n', ' ').strip()
-    if va not in fndb():
+    if va not in fndb_rows([va]):
         print('%s is not a function start' % va)
         return USAGE
     if len(text) < 10:
@@ -554,7 +576,7 @@ def cmd_packet(a):
     if not vas:
         print('usage: ./sc4 packet <VA> [VA ...] [--full] [--notes]')
         return USAGE
-    db, im = fndb(), integrated_map()
+    db, im = fndb_rows(vas), integrated_map()
     if '--notes' in a:
         import pkt
         for va in vas:
@@ -612,7 +634,7 @@ def cmd_status_of(a):
     if not vas:
         print('usage: ./sc4 status-of <VA> [VA ...] | <ledger.tsv> | - (VAs on stdin)')
         return USAGE
-    db, im = fndb(), integrated_map()
+    db, im = fndb_rows(vas), integrated_map()
     import pkt
     aok, fams = asm_ok_vas(), pkt.clone_families()
     res = []
@@ -1163,7 +1185,10 @@ def grade(path):
         return [], ['error: buildroot/ThirdParty/VC70 (Visual C++ .NET 2002) is missing: run ./sc4 setup'], ''
     if os.path.exists(path) and layout.set_for_file(path) == 'vc6pp' and not vc6pp_ready():
         return [], ['error: buildroot/ThirdParty/VC6PP (Visual C++ 6 Processor Pack) or VC6 is missing: run ./sc4 setup'], ''
+    import timing
+    timing.mark('sc4 grade: start var.py')
     p = run([PY, os.path.join(TOOLS, 'var.py'), 'status', path])
+    timing.mark('sc4 grade: var.py ended')
     text = p.stdout + p.stderr
     res = []
     for line in p.stdout.splitlines():
@@ -1195,8 +1220,8 @@ def cmd_check(a):
     if not files:
         return USAGE
     as_json = '--json' in a
-    db = fndb()
     res, errors, text = grade(files[0])
+    db = fndb_rows([d['va'] for d in res])
     for d in res:
         was = db.get(d['va'], {})
         d['was'] = was.get('status', '?')
@@ -2448,6 +2473,11 @@ if __name__ == '__main__':
             print(COMMANDS[cmd].__doc__)
         sys.exit(OK)
     os.chdir(ROOT)
+    if os.environ.get('SC4_TIMING'):                # where the time goes: python tools/timing.py (docs/latency.md)
+        import atexit
+        import timing
+        timing.mark('sc4 start ' + sys.argv[1])
+        atexit.register(timing.mark, 'sc4 end')
     for d in ('dec', os.path.join('buildroot', 'try'), '.local', 'work'):    # scratch folders a fresh clone lacks
         os.makedirs(d, exist_ok=True)
     sys.stdout.reconfigure(line_buffering=True)     # progress lines in order with child output
