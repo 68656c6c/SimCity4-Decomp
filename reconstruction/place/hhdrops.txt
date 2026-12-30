@@ -30417,6 +30417,7 @@ $L6758
 ?DrawPrimsIndexed@DC_00752240_00752240@@QAEXHHH@Z
 ?DrawPrimsIndexed@DC_5560_00755560@@QAEXHHH@Z
 ?DrawPrimsIndexed@DC_5700_00755700@@QAEXHHH@Z
+?DrawPrimsIndexed@SC4DrawContext@@QAEXHHH@Z
 ?DrawPrimsIndexed@SC4DrawContext_00750CF0@@QAEXHHPBX@Z
 ?DrawPrimsIndexed@SC4DrawContext_00753E00@@QAEXHHH@Z
 ?DrawPrimsIndexed@SC4DrawContext_007541C0@@QAEXHHH@Z
@@ -31057,6 +31058,7 @@ $L6758
 ?EnableCompressionByGroup@cGZDBSegmentPackedFile@@UAE_NI_N@Z
 ?EnableCompressionByType@cGZDBSegmentPackedFile@@UAE_NI_N@Z
 ?EnableCompressionForAllRecords@cGZDBSegmentPackedFile@@UAE_N_N@Z
+?EnableCullFaceFlag@SC4DrawContext@@QAEX_N@Z
 ?EnableCullFaceFlag@SC4DrawContext_0065B290@@QAEX_N@Z
 ?EnableDepthMaskFlag@D1Ctx_007C3400@@QAEX_N@Z
 ?EnableDepthTest@SC4DrawContext_007C3F80@@QAEX_N@Z
@@ -31076,6 +31078,7 @@ $L6758
 ?EnableTexture@SC4DrawContext_005CC410@@QAEX_NH@Z
 ?EnableTexture@SC4DrawContext_007C3F80@@QAEX_NH@Z
 ?EnableTextureStateFlag@D1Ctx_007C3400@@QAEXHH@Z
+?EnableTextureStateFlag@SC4DrawContext@@QAEX_NH@Z
 ?EnableTextureStateFlag_007D4340@cDrawContext_007D4340@@QAEXHH@Z
 ?EnableUsedTypeAndGroupCounting@cGZDBSegmentPackedFile@@UAEX_N@Z
 ?EnableUserInput_005C7180@cGZWinCommandSystemSupport_005C7180@@QAEX_N00@Z
@@ -44207,6 +44210,7 @@ $L6758
 ?Intersect@cSC4OccupantLayer_004E6340@@QAEXPAV1@0_N@Z
 ?IntersectBoxes_005620E0@@YA_NPBM000PAM1@Z
 ?IntersectGroundPlane_007C3F80@@YAXPBUcVector3_007C3F80@@0PAU1@@Z
+?IntersectLines@@YA_NABUVec2@@000PAU1@@Z
 ?IntersectRayBox_0064A870@@YA_NPBUcS3DVector3_0064A870@@000PAU1@@Z
 ?IntersectRayTriangle_007F91C0@@YA_NPBM0000PAM@Z
 ?IntersectSegmentSphere_0055CFD0@cSC4SphereProbe_0055CFD0@@QAEEABUcS3DVector3_0055CFD0@@00MAAU2@1@Z
@@ -52692,6 +52696,7 @@ $L6758
 ?SetDelta@EaseS_004E7A90@@QAEXMM@Z
 ?SetDepthFunc@D1Ctx_007C3400@@QAEHH@Z
 ?SetDepthFunc@DC_00752240_00752240@@QAEXH@Z
+?SetDepthFunc@SC4DrawContext@@QAEXI@Z
 ?SetDepthFunc@SC4DrawContext_007C3F80@@QAEXI@Z
 ?SetDepthFunc@SC4DrawContext_007DC9F0@@QAEXH@Z
 ?SetDepthOffset@Ctx_005EEC00@@QAEXH@Z
@@ -53017,6 +53022,7 @@ $L6758
 ?SetIndexBuffer@DC_00752240_00752240@@QAEXHPAF@Z
 ?SetIndexBuffer@DC_5560_00755560@@QAEXHH@Z
 ?SetIndexBuffer@DC_5700_00755700@@QAEXHH@Z
+?SetIndexBuffer@SC4DrawContext@@QAEXIPAG@Z
 ?SetIndexBuffer@SC4DrawContext_00753E00@@QAEXHPBX@Z
 ?SetIndexBuffer@SC4DrawContext_007541C0@@QAEXHPBG@Z
 ?SetIndexBuffer@SC4DrawContext_00754C60@@QAEXHPBX@Z
@@ -53756,6 +53762,7 @@ $L6758
 ?SetVertexBuffer@DC_5560_00755560@@QAEXHHPAX@Z
 ?SetVertexBuffer@DC_5700_00755700@@QAEXHHPAX@Z
 ?SetVertexBuffer@DrawCtx_007AB630@@QAEXHHPAUVtx_007AB630@@@Z
+?SetVertexBuffer@SC4DrawContext@@QAEXHHPBX@Z
 ?SetVertexBuffer@SC4DrawContext_005DCCF0@@QAEXHHPBUtVertex_005DCCF0@@@Z
 ?SetVertexBuffer@SC4DrawContext_00750CF0@@QAEXHHPBX@Z
 ?SetVertexBuffer@SC4DrawContext_00753E00@@QAEXHHPBUcTerrainVertex_00753E00@@@Z
@@ -62811,6 +62818,7 @@ $L6758
 ?gCellVertexIndex_00754910@@3PAGA
 ?gCellsPerMeter@@3MA
 ?gCellsPerMeter_007482C0_00742F60@@3MA
+?gCellsPerStrip@@3HA
 ?gCellsPerStrip_00758EA0@@3IA
 ?gCheatCodeManager_00594A30@@3PAVcIGZCheatCodeManager_00594A30@@A
 ?gCheatCodeManager_005C8830@@3PAVcIGZCheatCodeManager_005C8830@@A
@@ -63084,6 +63092,7 @@ $L6758
 ?gDriverWindow@nSGLGL@@3PAUHWND__@@A
 ?gDriver_007C3F80@@3PAVcIGZGDriver@@A
 ?gEaxAvailable_00869CD0@@3DA
+?gEdgeColorVertices@@3PAPAUtColorVertex@@A
 ?gEdgeColorVertices_00758EA0@@3PAPAUtColorVertex_00758EA0@@A
 ?gEdgeDirections@@3PAY03UcS3DVector3_00564A60@@A
 ?gEdgeOffsets@@3PAUcCellOffset@@A
@@ -63350,6 +63359,7 @@ $L6758
 ?gIdx_005A30B0@@3V?$vector@KV?$allocator@K@_STL@@@_STL@@A
 ?gImageLoader_006027C0@@3PAVcImageLoader_006027C0@@A
 ?gIndexScratch_00758EA0@@3PAFA
+?gIndicesPerStrip@@3IA
 ?gIndicesPerStrip_00758EA0@@3IA
 ?gIndices_0059C280@@3V?$vector@KV?$allocator@K@_STL@@@_STL@@A
 ?gIndices_005A0D40_005A0D40@@3V?$vector@KV?$allocator@K@_STL@@@_STL@@A
@@ -64256,7 +64266,9 @@ $L6758
 ?gStrikeText_006ADBC0@@3PBDB
 ?gStrikeText_006E1830@@3PBDB
 ?gStrings_0069D240@@3PAUIStrings_0069D240@@A
+?gStripCount@@3HA
 ?gStripCount_00758EA0@@3HA
+?gStripIndices@@3PAGA
 ?gStripIndicesFlipped_00758EA0@@3PAFA
 ?gStripIndices_00758EA0@@3PAFA
 ?gStripLists2_00758EA0@@3PAV?$vector@HV?$allocator@H@_STL@@@_STL@@A
@@ -64486,7 +64498,9 @@ $L6758
 ?gVertexCountZ_00756D20@@3IA
 ?gVertexCount_00758EA0@@3HA
 ?gVertexFormat_00754910@@3IA
+?gVerticesX@@3HA
 ?gVerticesX_00758EA0@@3HA
+?gVerticesZ@@3HA
 ?gVerticesZ_00758EA0@@3HA
 ?gView3DWin@@3U?$cServicePtr@UcISC4View3DWin@@@@A
 ?gView3DWin_004293B0@@3PAVcISC4View3DWin_004293B0@@A
@@ -64554,6 +64568,7 @@ $L6758
 ?gWndClassName@@3PBDB
 ?gWndTitle77@@3QBDB
 ?gWndTitleName77_008E12A0@@3PBDB
+?gWorldToCell@@3MA
 ?gXAFiltA_0096C7AF@@3PAMA
 ?gXAFiltA_0096C893@@3PAMA
 ?gXAFiltB_0096C7AF@@3PAMA

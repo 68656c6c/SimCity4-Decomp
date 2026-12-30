@@ -1,3 +1,4 @@
+"/alternatename:?CreateDialog_0049B070@@YAPAVcIGZWin@@ABUcResourceKey_0049B070@@PAV1@I@Z=?F86_005F9390@@YAHHHH@Z"
 "/alternatename:?CreateDialog_00763450@@YA_NABUcGZPersistResourceKey@@PAVcIGZWin@@IIPAPAX@Z=?G92M_005F9480@@YA_NHHHHH@Z"
 "/alternatename:?CreateDirectoryRZ_00498270@@YA_NABVcRZString@@@Z=?MakeDirectoryTree@cRZDirectory@@SA_NABVcRZString@@@Z"
 "/alternatename:?CreateDirectory_005F9D70@@YA_NABVcRZString@@@Z=?MakeDirectoryTree@cRZDirectory@@SA_NABVcRZString@@@Z"
@@ -1013,4 +1014,3 @@
 "/alternatename:?Destroy@cChildVector@@QAEXXZ=?Destroy@cChildVecD5@@QAEXXZ"
 "/alternatename:?Destroy@cDX7Thing@@QAEXXZ=?Destroy@cDX7Thing136@@QAEXXZ"
 "/alternatename:?Destroy@cFilterEntry@@QAEPAXI@Z=??_GMutexPlatformData@@QAEPAXI@Z"
-"/alternatename:?Destroy@cPair@@QAEXI@Z=??_GcElemA@@QAEPAXI@Z"

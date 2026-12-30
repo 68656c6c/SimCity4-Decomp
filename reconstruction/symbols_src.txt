@@ -39473,3 +39473,4 @@
 00000000 X ?Frag8DD760@nSGLDX7@@YAXXZ  # src/game/cFullObj/SGLMMXRaster.cpp
 00000000 X ?QueueTriangle@cTriangleQueue@nSGLDX7@@QAEXPBUcSourceVertex@2@00@Z  # src/game/cFullObj/SGLMMXRaster.cpp
 00000000 X ?IndexSpace@cDevState@@QAEPAGI@Z  # src/game/nSGLDX7/SUB12302201_0088A240_MU.cpp
+00000000 X ?DrawWaterBox@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@@Z  # src/game/cSTETerrainView3D/SUB12302253_007551C0_MU.cpp

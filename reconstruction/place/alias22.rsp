@@ -1,3 +1,6 @@
+"/alternatename:?FUN_009166d4_00666D00@Variant_00666D00@@QAEXXZ=??0cRZVariant@@QAE@XZ"
+"/alternatename:?FUN_00917bcb_007B9280@@YAXHPAD000@Z=?RZSplitFileName_00917BCB@@YAXPBDPAD111@Z"
+"/alternatename:?FUN_0091814E@@YAHPBDPADH@Z=?RZResolveShortcutA@@YAHPBDPADH@Z"
 "/alternatename:?FUN_00918352@RZFile5@@QAEHXZ=?SeekToBegin@cRZFile@@UAEHXZ"
 "/alternatename:?FUN_00918382@File@@QAEDPAXH@Z=?Read@cRZFile@@UAE_NPAXI@Z"
 "/alternatename:?FUN_009183ad@RZFile5@@QAE_NPAXI@Z=?Write@cRZFile@@UAE_NPBXI@Z"
@@ -798,5 +801,3 @@
 "/alternatename:?FindAvenue_004BD320@A3Tool_004BD320@@QAEXPAUA3V_004BD320@@PAH@Z=?FUN_004bcee0_004BCEE0@@YGXPAUcS3DVector3_004BCEE0@@PAH@Z"
 "/alternatename:?FindBad_679120_00679120@@YAXAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@@Z=?N14F_0067A040@@YA_NAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@UTok_0067A040@@V?$allocator@UTok_0067A040@@@_STL@@@2@@Z"
 "/alternatename:?FindBestDeveloper_004D4FD0@@YAPAVcISC4Developer_004D4FD0@@PAVcISC4Lot_004D4FD0@@@Z=?FUN_004d32d0_004D32D0@@YAPAUDv_004D32D0@@PAULot_004D32D0@@@Z"
-"/alternatename:?FindBindingDimensions_00809CD0@cS3DTextureBindingFactory_00809CD0@@QAEXIIIPAI00@Z=?Find@G155_008094F0@@QAEXIIIPAHPAI1@Z"
-"/alternatename:?FindBindingParams_00809CD0@cS3DTextureBindingFactory_00809CD0@@QAEHHI@Z=?FindBindingParams@G116_00809330@@QAEHHI@Z"

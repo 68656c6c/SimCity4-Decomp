@@ -1,3 +1,6 @@
+"/alternatename:?FUN_0051ce70@HashT@@QAEXH@Z=?resize@?$hashtable@U?$pair@$$CBEH@_STL@@EUG239H51C@@U?$_Select1st@U?$pair@$$CBEH@_STL@@@2@U?$equal_to@E@2@V?$allocator@U?$pair@$$CBEH@_STL@@@2@@_STL@@QAEXI@Z"
+"/alternatename:?FUN_0051d040@KeyEffect@@QAEXXZ=??0K@@QAE@XZ"
+"/alternatename:?FUN_0051d120@@YAHH@Z=?FUN_0051d120_0051D120@@YAIPAUV383d_0051D120@@@Z"
 "/alternatename:?FUN_0051d120_00525550_00525550@@YAHPAUY_00525550_00525550_00525550@@@Z=?FUN_0051d120_0051D120@@YAIPAUV383d_0051D120@@@Z"
 "/alternatename:?FUN_0051d3c0@@YAIZZ=?sCreateController818_0051D3C0@@YADHPAULua818_0051D3C0@@00@Z"
 "/alternatename:?FUN_0051d510@@YAIZZ=?sAttachController_0051D510@@YA_NIPAUIArgs_0051D510@@PAUIResult_0051D510@@PAUIScriptCtx_0051D510@@@Z"
@@ -941,5 +944,3 @@
 "/alternatename:?FUN_005ffcc0@@YAXPAUCfg_00758990@@IPAX@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
 "/alternatename:?FUN_005ffcc0@@YAXPAUG196O_00692D50@@IPAUG196Vec_00692D50@@@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
 "/alternatename:?FUN_005ffcc0@@YAXPAUObj@@IPAX@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
-"/alternatename:?FUN_005ffcc0@@YA_NPAUPr845i@@IPAUV845i@@@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
-"/alternatename:?FUN_005ffcc0_00497B90@@YADPAUProps_00497B90@@IPAUFV_00497B90@@@Z=?SPCC0_Get_005FFCC0@@YA_NPAUSPCC0Holder_005FFCC0@@KAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
