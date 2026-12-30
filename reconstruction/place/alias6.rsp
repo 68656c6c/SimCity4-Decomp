@@ -1,3 +1,4 @@
+"/alternatename:??1?$_Deque_base@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QAE@XZ=??1?$_Deque_base@UGeneralMessageTargetInfo@cGZMessageServer@@V?$allocator@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@@_STL@@QAE@XZ"
 "/alternatename:??1?$_Deque_base@UGeneralMessageTargetInfo@cGZMessageServer2@@V?$allocator@UGeneralMessageTargetInfo@cGZMessageServer2@@@_STL@@@_STL@@QAE@XZ=??1?$_Deque_base@UGeneralMessageTargetInfo@cGZMessageServer@@V?$allocator@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@@_STL@@QAE@XZ"
 "/alternatename:??1?$_Deque_base@UcResInfo139@@V?$allocator@UcResInfo139@@@_STL@@@_STL@@QAE@XZ=??1?$_Deque_base@UGeneralMessageTargetInfo@cGZMessageServer@@V?$allocator@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@@_STL@@QAE@XZ"
 "/alternatename:??1?$_Deque_base@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@QAE@XZ=??1?$_Deque_base@UGeneralMessageTargetInfo@cGZMessageServer@@V?$allocator@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@@_STL@@QAE@XZ"
@@ -971,6 +972,3 @@
 "/alternatename:??1cClassA73B81F0@@UAE@XZ=??1cRZRefCount@@UAE@XZ"
 "/alternatename:??1cCommandServicePtr_00563970@@QAE@XZ=?F_00562DD0@G119_S_00456A60_00562DD0@@QAEXXZ"
 "/alternatename:??1cConnectionList_006B5F20@@QAE@XZ=??1ilistRC@@QAE@XZ"
-"/alternatename:??1cDataDirSvcRef_0097AE9E@@QAE@XZ=?F_004DE460@G119_S_00456A60_004DE460@@QAEXXZ"
-"/alternatename:??1cDirIt@@QAE@XZ=??1cRZDirectory@@QAE@XZ"
-"/alternatename:??1cDnDSvcPtr@@QAE@XZ=??1G120_004177F0@@QAE@XZ"

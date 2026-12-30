@@ -132,7 +132,8 @@ void cIntRule::ParseCellsFromASCIIArt(const std::list<cRZString> &lines)
 	maxX -= anchorX;
 	minZ -= anchorZ;
 	maxZ -= anchorZ;
-	for (std::vector<sCell>::iterator cell = ruleCells.begin(), lastCell = ruleCells.end(); cell != lastCell; ++cell)
+	std::vector<sCell> &cells = ruleCells;
+	for (std::vector<sCell>::iterator cell = cells.begin(), lastCell = cells.end(); cell != lastCell; ++cell)
 	{
 		cell->x -= anchorX;
 		cell->z -= anchorZ;
@@ -150,7 +151,7 @@ void cIntRule::ParseCellsFromASCIIArt(const std::list<cRZString> &lines)
 	grid.cells.resize((maxZ - minZ + 1) * (maxX - minX + 1));
 	grid.width = maxX - minX + 1;
 	std::fill(grid.cells.begin(), grid.cells.end(), 0);
-	for (std::vector<sCell>::iterator ruleCell = ruleCells.begin(), lastRuleCell = ruleCells.end(); ruleCell != lastRuleCell; ++ruleCell)
+	for (std::vector<sCell>::iterator ruleCell = cells.begin(), lastRuleCell = cells.end(); ruleCell != lastRuleCell; ++ruleCell)
 	{
 		int x = ruleCell->x - minX;
 		int z = ruleCell->z - minZ;
@@ -176,5 +177,5 @@ void cIntRule::ParseCellsFromASCIIArt(const std::list<cRZString> &lines)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 00609FC0
+
+// submitted: noratheexplora; model Claude Opus 5.6

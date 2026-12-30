@@ -238,6 +238,7 @@
 /INCLUDE:??4?$vector@IV?$allocator@I@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 /INCLUDE:??4?$vector@PAUlua_State@@V?$allocator@PAUlua_State@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 /INCLUDE:??4?$vector@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z
+/INCLUDE:??4?$vector@UByte_00461C10@@U?$RZSTLAllocator@UByte_00461C10@@@@@_STL@@QAEAAV01@ABV01@@Z
 /INCLUDE:??4?$vector@UE383@@V?$allocator@UE383@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 /INCLUDE:??4?$vector@UE_1970@@V?$allocator@UE_1970@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 /INCLUDE:??4?$vector@UE_1970_s00611B00@@V?$allocator@UE_1970_s00611B00@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
@@ -1624,6 +1625,3 @@
 /INCLUDE:??_7cI09D002D2@@6B@
 /INCLUDE:??_7cI206077D2@@6B@
 /INCLUDE:??_7cIBDDA72DDTarget@@6B@
-/INCLUDE:??_7cIBase1_007348D0_007348D0@@6B@
-/INCLUDE:??_7cIBase4@@6B@
-/INCLUDE:??_7cIChildContainer_0094C0AF@@6B@

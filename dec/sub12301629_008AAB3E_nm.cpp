@@ -507,7 +507,6 @@ void RenderBitmap(ScanConverter *sc, int unused, unsigned char boundsOnly, Alloc
 }
 #pragma code_seg()
 
-
-
 // submitted: noratheexplora; model Claude Opus 5.6
+// helpers-match: 008A9BD4 (file-static; integrated with their caller 008AAB3E once it matches)
 // improves: 008AAB3E

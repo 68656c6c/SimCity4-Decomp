@@ -4,7 +4,8 @@
 #include <string>
 #include <algorithm>
 #pragma code_seg(".text$004B5CA0")
-bool G1748Less_4B5CA0_004B5CA0(const std::string *a, const std::string *b)
+// noinline: the original calls it from 0x0059FDB0 and 0x005A2620, where cl would expand it.
+__declspec(noinline) bool G1748Less_4B5CA0_004B5CA0(const std::string *a, const std::string *b)
 {
     return std::string::_M_compare(a->begin(), a->end(), b->begin(), b->end()) < 0;
 }
@@ -155,3 +156,63 @@ struct cRZStringLess_00681CE0
 // @place 00681CE0 ??A?$map@VcRZString@@VcAutoRef_00681CE0@@UcRZStringLess_00681CE0@@V?$allocator@U?$pair@$$CBVcRZString@@VcAutoRef_00681CE0@@@_STL@@@_STL@@@_STL@@QAEAAVcAutoRef_00681CE0@@ABVcRZString@@@Z
 template cAutoRef_00681CE0 &std::map<cRZString, cAutoRef_00681CE0, cRZStringLess_00681CE0>::operator[](const cRZString &);
 // merge-vas: 00681CE0
+
+#pragma code_seg()
+// The two bodies are the insert_unique of STLport 4.5.3 (stl/_tree.c, STLport licence); the 4.6 header used here inserts with
+// __y, __y when the new node goes to the front, the original with __x, __y.
+std::_Rb_tree_node_base *__cdecl RbDecrement_0040D500(std::_Rb_tree_node_base *);
+struct K_0059FDB0 : std::string { };
+struct L_0059FDB0 { bool operator()(const K_0059FDB0 &a, const K_0059FDB0 &b) const { return G1748Less_4B5CA0_004B5CA0(&a, &b); } };
+typedef std::pair<const K_0059FDB0, int> V_0059FDB0;
+typedef std::_Rb_tree<K_0059FDB0, V_0059FDB0, std::_Select1st<V_0059FDB0>, L_0059FDB0, std::allocator<V_0059FDB0> > T_0059FDB0;
+namespace std { template <> inline T_0059FDB0::iterator &T_0059FDB0::iterator::operator--() { _M_node = RbDecrement_0040D500(_M_node); return *this; } }
+#pragma code_seg(".text$0059FDB0")
+template <> std::pair<T_0059FDB0::iterator, bool> T_0059FDB0::insert_unique(const V_0059FDB0 &__v)
+{
+  _Link_type __y = this->_M_header._M_data;
+  _Link_type __x = _M_root();
+  bool __comp = true;
+  while (__x != 0) {
+    __y = __x;
+    __comp = _M_key_compare(std::_Select1st<V_0059FDB0>()(__v), _S_key(__x));
+    __x = __comp ? _S_left(__x) : _S_right(__x);
+  }
+  iterator __j = iterator(__y);
+  if (__comp)
+    if (__j == begin())
+      return std::pair<iterator,bool>(_M_insert(__x, __y, __v), true);
+    else
+      --__j;
+  if (_M_key_compare(_S_key(__j._M_node), std::_Select1st<V_0059FDB0>()(__v)))
+    return std::pair<iterator,bool>(_M_insert(__x, __y, __v), true);
+  return std::pair<iterator,bool>(__j, false);
+}
+#pragma code_seg()
+struct K_005A2620 : std::string { };
+struct L_005A2620 { bool operator()(const K_005A2620 &a, const K_005A2620 &b) const { return G1748Less_4B5CA0_004B5CA0(&a, &b); } };
+typedef std::pair<const K_005A2620, unsigned int> V_005A2620;
+typedef std::_Rb_tree<K_005A2620, V_005A2620, std::_Select1st<V_005A2620>, L_005A2620, std::allocator<V_005A2620> > T_005A2620;
+namespace std { template <> inline T_005A2620::iterator &T_005A2620::iterator::operator--() { _M_node = RbDecrement_0040D500(_M_node); return *this; } }
+#pragma code_seg(".text$005A2620")
+template <> std::pair<T_005A2620::iterator, bool> T_005A2620::insert_unique(const V_005A2620 &__v)
+{
+  _Link_type __y = this->_M_header._M_data;
+  _Link_type __x = _M_root();
+  bool __comp = true;
+  while (__x != 0) {
+    __y = __x;
+    __comp = _M_key_compare(std::_Select1st<V_005A2620>()(__v), _S_key(__x));
+    __x = __comp ? _S_left(__x) : _S_right(__x);
+  }
+  iterator __j = iterator(__y);
+  if (__comp)
+    if (__j == begin())
+      return std::pair<iterator,bool>(_M_insert(__x, __y, __v), true);
+    else
+      --__j;
+  if (_M_key_compare(_S_key(__j._M_node), std::_Select1st<V_005A2620>()(__v)))
+    return std::pair<iterator,bool>(_M_insert(__x, __y, __v), true);
+  return std::pair<iterator,bool>(__j, false);
+}
+#pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6

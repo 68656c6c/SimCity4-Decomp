@@ -10,21 +10,19 @@ struct cS3DVector3
 	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
 	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
-	cS3DVector3 &operator+=(const cS3DVector3 &other) { x += other.x; y += other.y; z += other.z; return *this; }
-	float LengthSquared() const { return x * x + y * y + z * z; }
+	void Set(float ax, float ay, float az) { (*this)[0] = ax; (*this)[1] = ay; (*this)[2] = az; }
+	cS3DVector3 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
+	float operator[](int i) const { return (&x)[i]; }
+	cS3DVector3 operator-() const { return cS3DVector3(-(*this)[0], -(*this)[1], -(*this)[2]); }
+	cS3DVector3 &operator+=(const cS3DVector3 &other) { x += other[0]; y += other[1]; z += other[2]; return *this; }
+	float LengthSquared() const { return x * x + (y * y + z * z); }
 	// The binary repeats this sequence for four vectors and computes the wanted length before the square root.
 	// codegen-only: __forceinline because the plain member stays a call; the original expands it.
 	__forceinline void SetLength(float length)
 	{
-		float factor = LengthSquared();
-		if (factor > 0.0f)
-		{
-			factor = length / sqrtf(factor);
-			x *= factor;
-			y *= factor;
-			z *= factor;
-		}
+		float squared = LengthSquared();
+		if (squared > 0.0f)
+			*this *= length / sqrtf(squared);
 	}
 	float &operator[](int i) { return (&x)[i]; }
 };
@@ -54,12 +52,9 @@ struct cS3DPlane
 struct cGroundLine
 {
 	float a, c, d;
-	void Set(const cS3DPlane &plane) { a = plane.a; c = plane.c; d = plane.d; }
 	void Set(float newA, float newC, float newD) { a = newA; c = newC; d = newD; }
 	float &operator[](int i) { return (&a)[i]; }
 };
-
-struct cDepthRange { float nearZ, farZ; };
 
 // 0xa8 bytes: the bounds of the view volume, its eight corners and the projection window.
 struct cViewVolume
@@ -69,8 +64,7 @@ struct cViewVolume
 	cS3DVector3 cityBoundsMin; // +0x18
 	cS3DVector3 cityBoundsMax; // +0x24
 	cS3DVector3 corners[8]; // +0x30, near plane first
-	float left, right, bottom, top; // +0x90
-	cDepthRange depth; // +0xa0
+	float window[6]; // +0x90, left, right, bottom, top, near, far
 };
 
 void GetBounds_005D6900(const cS3DVector3 *points, int count, cS3DVector3 *min, cS3DVector3 *max);
@@ -147,11 +141,8 @@ void SC4ViewUtilities::BuildDrawFrustumDataFromViewportRect(const cPoint &topLef
 		int i;
 		for (i = 0; i < 8; i++)
 			mDrawView.corners[i] = mView.corners[i];
-		mDrawView.left = mView.left;
-		mDrawView.right = mView.right;
-		mDrawView.bottom = mView.bottom;
-		mDrawView.top = mView.top;
-		mDrawView.depth = mView.depth;
+		for (i = 0; i < 6; i++)
+			mDrawView.window[i] = mView.window[i];
 		if (!mGroundCornersValid)
 		{
 			PickGround(0, 0, &mGroundCorners[0]);
@@ -186,52 +177,43 @@ void SC4ViewUtilities::BuildDrawFrustumDataFromViewportRect(const cPoint &topLef
 		int centerX = (topLeft.x + bottomRight.x) / 2;
 		int centerY = (topLeft.y + bottomRight.y) / 2;
 		mIsSubView = true;
-		mDrawView.depth = mView.depth;
+		mDrawView.window[4] = mView.window[4];
+		mDrawView.window[5] = mView.window[5];
 		if (topLeft.x == 0 && bottomRight.x == mWidth)
 		{
-			mDrawView.left = mView.left;
-			mDrawView.right = mView.right;
+			mDrawView.window[0] = mView.window[0];
+			mDrawView.window[1] = mView.window[1];
 		}
 		else
 		{
-			mDrawView.left = (topLeft.x - centerX) * mPixelSize;
-			mDrawView.right = (bottomRight.x - centerX) * mPixelSize;
+			mDrawView.window[0] = (topLeft.x - centerX) * mPixelSize;
+			mDrawView.window[1] = (bottomRight.x - centerX) * mPixelSize;
 		}
 		if (topLeft.y == 0 && bottomRight.y == mHeight)
 		{
-			mDrawView.top = mView.top;
-			mDrawView.bottom = mView.bottom;
+			mDrawView.window[3] = mView.window[3];
+			mDrawView.window[2] = mView.window[2];
 		}
 		else
 		{
-			mDrawView.top = (centerY - topLeft.y) * mPixelSize;
-			mDrawView.bottom = (centerY - bottomRight.y) * mPixelSize;
+			mDrawView.window[3] = (centerY - topLeft.y) * mPixelSize;
+			mDrawView.window[2] = (centerY - bottomRight.y) * mPixelSize;
 		}
 
 		cVec2 ground[4];
 		PickGroundCorners(&ground[0], &ground[1], &ground[2], &ground[3], topLeft, bottomRight);
-		mDrawGroundCorners[0][0] = ground[0][0];
-		mDrawGroundCorners[0][1] = 0.0f;
-		mDrawGroundCorners[0][2] = ground[0][1];
-		mDrawGroundCorners[1][0] = ground[1][0];
-		mDrawGroundCorners[1][1] = 0.0f;
-		mDrawGroundCorners[1][2] = ground[1][1];
-		mDrawGroundCorners[2][0] = ground[2][0];
-		mDrawGroundCorners[2][1] = 0.0f;
-		mDrawGroundCorners[2][2] = ground[2][1];
-		mDrawGroundCorners[3][0] = ground[3][0];
-		mDrawGroundCorners[3][1] = 0.0f;
-		mDrawGroundCorners[3][2] = ground[3][1];
+		for (int i = 0; i < 4; i++)
+			mDrawGroundCorners[i].Set(ground[i].x, 0.0f, ground[i].z);
 
 		cS3DVector3 toNear(mDirection);
 		cS3DVector3 toFar(mDirection);
 		cS3DVector3 toRight(mRight);
 		cS3DVector3 toTop(mUp);
 		cS3DVector3 eye((float)((topLeft.x + bottomRight.x) / 2), (float)((topLeft.y + bottomRight.y) / 2), 0.0f);
-		toNear.SetLength(mDrawView.depth.nearZ);
-		toFar.SetLength(mDrawView.depth.farZ);
-		toRight.SetLength((mDrawView.right - mDrawView.left) * 0.5f);
-		toTop.SetLength((mDrawView.top - mDrawView.bottom) * 0.5f);
+		toNear.SetLength(mDrawView.window[4]);
+		toFar.SetLength(mDrawView.window[5]);
+		toRight.SetLength((mDrawView.window[1] - mDrawView.window[0]) * 0.5f);
+		toTop.SetLength((mDrawView.window[3] - mDrawView.window[2]) * 0.5f);
 		ScreenToWorld(&eye);
 		eye += -toNear;
 
@@ -248,7 +230,7 @@ void SC4ViewUtilities::BuildDrawFrustumDataFromViewportRect(const cPoint &topLef
 		}
 		else
 		{
-			float ratio = mDrawView.depth.farZ / mDrawView.depth.nearZ;
+			float ratio = mDrawView.window[5] / mDrawView.window[4];
 			mDrawView.corners[4] = (mDrawView.corners[4] - eye) * ratio + eye;
 			mDrawView.corners[5] = (mDrawView.corners[5] - eye) * ratio + eye;
 			mDrawView.corners[6] = (mDrawView.corners[6] - eye) * ratio + eye;
@@ -264,39 +246,39 @@ void SC4ViewUtilities::BuildDrawFrustumDataFromViewportRect(const cPoint &topLef
 		mDrawPlanes[0].a = mRight[0];
 		mDrawPlanes[0].b = mRight[1];
 		mDrawPlanes[0].c = mRight[2];
-		float distance0 = mDrawView.corners[3].x * mDrawPlanes[0].a + mDrawView.corners[3].y * mDrawPlanes[0].b + mDrawView.corners[3].z * mDrawPlanes[0].c;
+		float distance0 = mDrawView.corners[3][0] * mDrawPlanes[0].a + mDrawView.corners[3][1] * mDrawPlanes[0].b + mDrawView.corners[3][2] * mDrawPlanes[0].c;
 		mDrawPlanes[0].d = -distance0;
 		mDrawPlanes[1].a = -mRight[0];
 		mDrawPlanes[1].b = -mRight[1];
 		mDrawPlanes[1].c = -mRight[2];
-		float distance1 = mDrawView.corners[0].x * mDrawPlanes[1].a + mDrawView.corners[0].y * mDrawPlanes[1].b + mDrawView.corners[0].z * mDrawPlanes[1].c;
+		float distance1 = mDrawView.corners[0][0] * mDrawPlanes[1].a + mDrawView.corners[0][1] * mDrawPlanes[1].b + mDrawView.corners[0][2] * mDrawPlanes[1].c;
 		mDrawPlanes[1].d = -distance1;
 		mDrawPlanes[2].a = mUp[0];
 		mDrawPlanes[2].b = mUp[1];
 		mDrawPlanes[2].c = mUp[2];
-		float distance2 = mDrawView.corners[2].x * mDrawPlanes[2].a + mDrawView.corners[2].y * mDrawPlanes[2].b + mDrawView.corners[2].z * mDrawPlanes[2].c;
+		float distance2 = mDrawView.corners[2][0] * mDrawPlanes[2].a + mDrawView.corners[2][1] * mDrawPlanes[2].b + mDrawView.corners[2][2] * mDrawPlanes[2].c;
 		mDrawPlanes[2].d = -distance2;
 		mDrawPlanes[3].a = -mUp[0];
 		mDrawPlanes[3].b = -mUp[1];
 		mDrawPlanes[3].c = -mUp[2];
-		float distance3 = mDrawView.corners[3].x * mDrawPlanes[3].a + mDrawView.corners[3].y * mDrawPlanes[3].b + mDrawView.corners[3].z * mDrawPlanes[3].c;
+		float distance3 = mDrawView.corners[3][0] * mDrawPlanes[3].a + mDrawView.corners[3][1] * mDrawPlanes[3].b + mDrawView.corners[3][2] * mDrawPlanes[3].c;
 		mDrawPlanes[3].d = -distance3;
 		mDrawPlanes[4].a = mDirection[0];
 		mDrawPlanes[4].b = mDirection[1];
 		mDrawPlanes[4].c = mDirection[2];
-		float distance4 = mView.corners[3].x * mDrawPlanes[4].a + mView.corners[3].y * mDrawPlanes[4].b + mView.corners[3].z * mDrawPlanes[4].c;
+		float distance4 = mView.corners[3][0] * mDrawPlanes[4].a + mView.corners[3][1] * mDrawPlanes[4].b + mView.corners[3][2] * mDrawPlanes[4].c;
 		mDrawPlanes[4].d = -distance4;
+		mDrawPlanes[5].a = -mDirection[0];
+		mDrawPlanes[5].b = -mDirection[1];
+		mDrawPlanes[5].c = -mDirection[2];
+		float distance5 = mView.corners[7][0] * mDrawPlanes[5].a + mView.corners[7][1] * mDrawPlanes[5].b + mView.corners[7][2] * mDrawPlanes[5].c;
+		mDrawPlanes[5].d = -distance5;
 		mDrawGroundLines[0].a = mDrawPlanes[0].a;
 		mDrawGroundLines[0].c = mDrawPlanes[0].c;
 		mDrawGroundLines[0].d = mDrawPlanes[0].d;
 		mDrawGroundLines[1].a = mDrawPlanes[1].a;
 		mDrawGroundLines[1].c = mDrawPlanes[1].c;
 		mDrawGroundLines[1].d = mDrawPlanes[1].d;
-		mDrawPlanes[5].a = -mDirection[0];
-		mDrawPlanes[5].b = -mDirection[1];
-		mDrawPlanes[5].c = -mDirection[2];
-		float distance5 = mView.corners[7].x * mDrawPlanes[5].a + mView.corners[7].y * mDrawPlanes[5].b + mView.corners[7].z * mDrawPlanes[5].c;
-		mDrawPlanes[5].d = -distance5;
 		for (int i = 2; i < 6; i++)
 			mDrawGroundLines[i].Set(0.0f, 0.0f, 0.0f);
 
@@ -312,5 +294,5 @@ void SC4ViewUtilities::BuildDrawFrustumDataFromViewportRect(const cPoint &topLef
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
+// submitted: noratheexplora; model Claude Opus 5.6
 // improves: 007F9F50
