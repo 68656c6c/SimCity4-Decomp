@@ -1,0 +1,1 @@
+0086E5D0	68656c6c	vc6pp, 11 forms with pendingSamples and amount read through one-member struct copies, getters and named locals: 0.045 (plain) or 0.727; plain copies do not replace the volatile read here claude-opus-5-6

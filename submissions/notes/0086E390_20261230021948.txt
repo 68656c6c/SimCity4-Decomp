@@ -1,0 +1,1 @@
+0086E390	68656c6c	vc6pp, 12 forms with the two fields read through one-member struct copies, reference getters and named locals: 0.182 (plain) or 0.273; plain copies do not replace the volatile reads here claude-opus-5-6
