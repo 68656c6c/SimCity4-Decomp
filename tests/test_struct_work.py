@@ -718,5 +718,31 @@ class Alike(unittest.TestCase):
         self.assertFalse(objeq.alike('?f@@YAXPAUcStr_00401000@@@Z', '?g@@YAXPAVcStr@@@Z'))
 
 
+class AsOriginal(unittest.TestCase):
+    """An unused copy whose code changed is settled when the new bytes are the original's at the address of its name."""
+
+    class Sec:
+        def __init__(self, data, relocs):
+            self.data, self.size, self.relocs = data, len(data), relocs
+
+    def test_bytes_and_relocations(self):
+        coff = objeq.coff
+        # mov eax, [g]; call f; ret  at 00401000, with g at 00A00010 and f at 00402000
+        sec = self.Sec(b'\xA1\x00\x00\x00\x00' + b'\xE8\x00\x00\x00\x00' + b'\xC3', [(1, 0, coff.REL_DIR32), (6, 1, coff.REL_REL32)])
+        at = {0: 0x00A00010, 1: 0x00402000}
+        orig = b'\xA1' + (0x00A00010).to_bytes(4, 'little') + b'\xE8' + (0x00402000 - 0x0040100A).to_bytes(4, 'little') + b'\xC3'
+        read = lambda va, n: orig[va - 0x00401000:va - 0x00401000 + n]
+        self.assertTrue(objeq.as_original(sec, {0: 0, 1: 1}, 0x00401000, at.get, read))
+        self.assertFalse(objeq.as_original(sec, {0: 0, 1: 1}, 0x00401000, {0: 0x00A00014, 1: 0x00402000}.get, read))   # another global
+        self.assertFalse(objeq.as_original(sec, {0: 0, 1: 1}, 0x00401000, {0: 0x00A00010}.get, read))                   # a target without an address
+        self.assertFalse(objeq.as_original(sec, {0: 0, 1: 1}, 0, at.get, read))                                         # no address for the name
+        other = self.Sec(b'\xA1\x00\x00\x00\x00' + b'\xE8\x00\x00\x00\x00' + b'\x90', sec.relocs)
+        self.assertFalse(objeq.as_original(other, {0: 0, 1: 1}, 0x00401000, at.get, read))                              # another byte
+        self.assertFalse(objeq.as_original(sec, {0: 0, 1: 1}, 0x00401000, at.get, lambda va, n: b''))                   # nothing to read
+
+    def test_no_program_no_proof(self):
+        self.assertIsNone(objeq.original_reader('/nonexistent/reference.exe'))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -109,6 +109,39 @@ class Names:
         return placed, dropped, alias
 
 
+def as_original(section, symbols, va, resolve, read):
+    """Does a section of an object, put at address va, come out as the bytes the original program has there? resolve(symbol)
+    gives the address the build has for a symbol or None, read(va, n) the original's bytes. True only when every relocation
+    could be worked out and every byte agrees; False says nothing was proven, not that it differs in meaning."""
+    if not va or not section.size or section.data is None or len(section.data) != section.size:
+        return False
+    data = bytearray(section.data)
+    for off, index, kind in section.relocs:
+        target = resolve(symbols[index])
+        if target is None or kind not in (coff.REL_DIR32, coff.REL_REL32) or off + 4 > len(data):
+            return False
+        value = target + int.from_bytes(data[off:off + 4], 'little')
+        if kind == coff.REL_REL32:
+            value -= va + off + 4
+        data[off:off + 4] = (value & 0xFFFFFFFF).to_bytes(4, 'little')
+    return bytes(read(va, len(data))) == bytes(data)
+
+
+_EXE = {}
+
+
+def original_reader(path=None):
+    """read(va, n) on work/reference.exe, or None when the program is not there"""
+    path = path or os.path.join(layout.WORK, 'reference.exe')
+    if path not in _EXE:
+        try:
+            from nameproof import sources
+            _EXE[path] = sources.Exe(path).read
+        except (ImportError, OSError):
+            _EXE[path] = None
+    return _EXE[path]
+
+
 class Side:
     def __init__(self, path, names, stem, game):
         self.o, self.n, self.game = coff.Obj(path), names, game
@@ -389,7 +422,12 @@ class Compare:
             if s is None:
                 self.extra.append(t.label())
             elif text(s) != text(t) or not all(self.same_callee(a.symbols[r[1]], b.symbols[q[1]]) for r, q in zip(s.relocs, t.relocs)):
-                if t.label().startswith('??_7'):
+                va, read = self.b.by_name(t.label()), original_reader()
+                if va and read and as_original(t, b.symbols, va, lambda y: self.b.address(y) or self.bind.get(y.name), read):
+                    # the copy is not linked, but the original has this function or table at the address of its name, and the
+                    # new text gives exactly those bytes: it is now what the original has, which the old text was not shown to be
+                    self.note.append('%s changed; the build does not use this copy, and it is now byte for byte the original at %08X' % (t.label()[:70], va))
+                elif t.label().startswith('??_7'):
                     self.unsure.append('vtable %s has other slots than before; nothing linked uses this copy: %s' % (t.label()[4:60], self.slots(s, t)))
                 else:
                     self.unsure.append('the code of %s changed; the build does not use this copy, so nothing proves it' % t.label()[:70])
