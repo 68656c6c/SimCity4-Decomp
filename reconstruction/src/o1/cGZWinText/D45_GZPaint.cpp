@@ -256,19 +256,16 @@ bool cGZWinText::GZPaint()
 	cIGZFont *drawFont = font;
 	if (drawFont && CaptionString().size())
 	{
-		const std::string &str = CaptionString();
 		if (textFlags & 0x10000000)
 		{
-			drawFont->DrawTextParagraph(member68, textPos.OffsetBy(rect24.TopLeft()), (*(const char *const volatile *)&str), str.size(),
+			drawFont->DrawTextParagraph(member68, textPos.OffsetBy(rect24.TopLeft()), CaptionString().data(), CaptionString().size(),
 				horizontalAlign, 0x8000000, 0x8000000, 0, 0);
 		}
 		else
 		{
 			uint32_t second = colors[1].value;
 			uint32_t first = colors[0].value;
-			const char *begin = (*(const char *const volatile *)&str);
-			uint32_t length = str.size();
-			drawFont->DrawTextParagraph(member68, textPos.OffsetBy(rect24.TopLeft()), begin, length,
+			drawFont->DrawTextParagraph(member68, textPos.OffsetBy(rect24.TopLeft()), CaptionString().data(), CaptionString().size(),
 				horizontalAlign, ConvertPackedRGBToNative(first), ConvertPackedRGBToNative(second), 0, 0);
 		}
 	}
@@ -279,3 +276,4 @@ bool cGZWinText::GZPaint()
 
 #pragma code_seg()
 
+// submitted: 68656c6c; model claude-opus-5-6

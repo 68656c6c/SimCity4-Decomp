@@ -230,6 +230,11 @@ $L6758
 ??$_M_range_insert@PAUShakeDesc_0058CA50@@@?$vector@UShakeDesc_0058CA50@@V?$allocator@UShakeDesc_0058CA50@@@_STL@@@_STL@@QAEXPAUShakeDesc_0058CA50@@00ABUforward_iterator_tag@1@@Z
 ??$_M_range_insert@PAUSlotRef_0058CA50@@@?$vector@USlotRef_0058CA50@@V?$allocator@USlotRef_0058CA50@@@_STL@@@_STL@@QAEXPAUSlotRef_0058CA50@@00ABUforward_iterator_tag@1@@Z
 ??$_M_range_insert@PAUTrigger_0058CA50@@@?$vector@UTrigger_0058CA50@@V?$allocator@UTrigger_0058CA50@@@_STL@@@_STL@@QAEXPAUTrigger_0058CA50@@00ABUforward_iterator_tag@1@@Z
+??$_M_range_insert@PAUtElement_00589520@@@?$vector@UtElement_00589520@@V?$allocator@UtElement_00589520@@@_STL@@@_STL@@QAEXPAUtElement_00589520@@00ABUforward_iterator_tag@1@@Z
+??$_M_range_insert@PAUtElement_00589710@@@?$vector@UtElement_00589710@@V?$allocator@UtElement_00589710@@@_STL@@@_STL@@QAEXPAUtElement_00589710@@00ABUforward_iterator_tag@1@@Z
+??$_M_range_insert@PAUtElement_00589900@@@?$vector@UtElement_00589900@@V?$allocator@UtElement_00589900@@@_STL@@@_STL@@QAEXPAUtElement_00589900@@00ABUforward_iterator_tag@1@@Z
+??$_M_range_insert@PAUtElement_0058BC70@@@?$vector@UtElement_0058BC70@@V?$allocator@UtElement_0058BC70@@@_STL@@@_STL@@QAEXPAUtElement_0058BC70@@00ABUforward_iterator_tag@1@@Z
+??$_M_range_insert@PAUtElement_0058C390@@@?$vector@UtElement_0058C390@@V?$allocator@UtElement_0058C390@@@_STL@@@_STL@@QAEXPAUtElement_0058C390@@00ABUforward_iterator_tag@1@@Z
 ??$_M_range_insert@PBE@?$vector@EV?$allocator@E@_STL@@@_STL@@QAEXPAEPBE1ABUforward_iterator_tag@1@@Z
 ??$_M_range_insert@PBH@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXPAHPBH1ABUforward_iterator_tag@1@@Z
 ??$_M_range_insert@PBI@?$vector@IU?$RZSTLAllocator_00414040@I@@@_STL@@QAEXPAIPBI1ABUforward_iterator_tag@1@@Z
@@ -391,6 +396,11 @@ $L6758
 ??$__copy@PAUsVF_V3F_C4UB_T2F_00760EE0@@PAU1@H@_STL@@YAPAUsVF_V3F_C4UB_T2F_00760EE0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy@PAUtBoolProperty_007E3650@@PAU1@H@_STL@@YAPAUtBoolProperty_007E3650@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy@PAUtEffectBinding_005A51E0@@PAU1@H@_STL@@YAPAUtEffectBinding_005A51E0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy@PAUtElement_00589520@@PAU1@H@_STL@@YAPAUtElement_00589520@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy@PAUtElement_00589710@@PAU1@H@_STL@@YAPAUtElement_00589710@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy@PAUtElement_00589900@@PAU1@H@_STL@@YAPAUtElement_00589900@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy@PAUtElement_0058BC70@@PAU1@H@_STL@@YAPAUtElement_0058BC70@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy@PAUtElement_0058C390@@PAU1@H@_STL@@YAPAUtElement_0058C390@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy@PAUtNumberProperty_007E3650@@PAU1@H@_STL@@YAPAUtNumberProperty_007E3650@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy@PAUtOption_007D10B0@@PAU1@H@_STL@@YAPAUtOption_007D10B0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy@PAUtOverlayDecal_0073AC90@@PAU1@H@_STL@@YAPAUtOverlayDecal_0073AC90@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
@@ -569,6 +579,11 @@ $L6758
 ??$__copy_backward@PAUsSlotMap@@PAU1@H@_STL@@YAPAUsSlotMap@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy_backward@PAUsStage@nSGLDX7@@PAU12@H@_STL@@YAPAUsStage@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy_backward@PAUsTexEntry@@PAU1@H@_STL@@YAPAUsTexEntry@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_backward@PAUtElement_00589520@@PAU1@H@_STL@@YAPAUtElement_00589520@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_backward@PAUtElement_00589710@@PAU1@H@_STL@@YAPAUtElement_00589710@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_backward@PAUtElement_00589900@@PAU1@H@_STL@@YAPAUtElement_00589900@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_backward@PAUtElement_0058BC70@@PAU1@H@_STL@@YAPAUtElement_0058BC70@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_backward@PAUtElement_0058C390@@PAU1@H@_STL@@YAPAUtElement_0058C390@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy_backward@PAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@PAV12@H@_STL@@YAPAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy_backward@PAV?$cSndRef@VcIPropMap@@@@PAV1@H@_STL@@YAPAV?$cSndRef@VcIPropMap@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 ??$__copy_backward@PAV?$list@HV?$allocator@H@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
@@ -758,6 +773,10 @@ $L6758
 ??$__destroy_aux@PAUsEntry94@@@_STL@@YAXPAUsEntry94@@0ABU__false_type@0@@Z
 ??$__destroy_aux@PAUtBoolProperty_007E3650@@@_STL@@YAXPAUtBoolProperty_007E3650@@0ABU__false_type@0@@Z
 ??$__destroy_aux@PAUtCrew@@@_STL@@YAXPAUtCrew@@0ABU__false_type@0@@Z
+??$__destroy_aux@PAUtElement_00589520@@@_STL@@YAXPAUtElement_00589520@@0ABU__false_type@0@@Z
+??$__destroy_aux@PAUtElement_00589710@@@_STL@@YAXPAUtElement_00589710@@0ABU__false_type@0@@Z
+??$__destroy_aux@PAUtElement_00589900@@@_STL@@YAXPAUtElement_00589900@@0ABU__false_type@0@@Z
+??$__destroy_aux@PAUtElement_0058C390@@@_STL@@YAXPAUtElement_0058C390@@0ABU__false_type@0@@Z
 ??$__destroy_aux@PAUtGridCell_005F40B0@@@_STL@@YAXPAUtGridCell_005F40B0@@0ABU__false_type@0@@Z
 ??$__destroy_aux@PAUtNumberProperty_007E3650@@@_STL@@YAXPAUtNumberProperty_007E3650@@0ABU__false_type@0@@Z
 ??$__destroy_aux@PAUtOptionChoice_007D10B0@@@_STL@@YAXPAUtOptionChoice_007D10B0@@0ABU__false_type@0@@Z
@@ -1182,6 +1201,11 @@ $L6758
 ??$__uninitialized_copy@PAUsTexEntry@nSGLDX7@@PAU12@@_STL@@YAPAUsTexEntry@nSGLDX7@@PAU12@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAUsTexSlotB@nSGLDX7@@PAU12@@_STL@@YAPAUsTexSlotB@nSGLDX7@@PAU12@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAUtCellRect_0061F7C0@@PAU1@@_STL@@YAPAUtCellRect_0061F7C0@@PAU1@00ABU__false_type@0@@Z
+??$__uninitialized_copy@PAUtElement_00589520@@PAU1@@_STL@@YAPAUtElement_00589520@@PAU1@00ABU__false_type@0@@Z
+??$__uninitialized_copy@PAUtElement_00589710@@PAU1@@_STL@@YAPAUtElement_00589710@@PAU1@00ABU__false_type@0@@Z
+??$__uninitialized_copy@PAUtElement_00589900@@PAU1@@_STL@@YAPAUtElement_00589900@@PAU1@00ABU__false_type@0@@Z
+??$__uninitialized_copy@PAUtElement_0058BC70@@PAU1@@_STL@@YAPAUtElement_0058BC70@@PAU1@00ABU__false_type@0@@Z
+??$__uninitialized_copy@PAUtElement_0058C390@@PAU1@@_STL@@YAPAUtElement_0058C390@@PAU1@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAUtMeshTriangle_00471CF0@@PAU1@@_STL@@YAPAUtMeshTriangle_00471CF0@@PAU1@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAUtPieceLine_006307A0@@PAU1@@_STL@@YAPAUtPieceLine_006307A0@@PAU1@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@PAV12@@_STL@@YAPAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@0@PAV10@00ABU__false_type@0@@Z
@@ -5903,6 +5927,7 @@ $L6758
 ??0cVarTree@@QAE@XZ
 ??0cVarUInt@@QAE@I@Z
 ??0cVarUIntRaw@@QAE@I@Z
+??0cVariant_0092A112@@QAE@XZ
 ??0cVec16@@QAE@I@Z
 ??0cVec24@@QAE@I@Z
 ??0cVecBasePair@@QAE@IABUcAllocPair@@@Z
@@ -8262,6 +8287,7 @@ $L6758
 ??1cVarMemV@@QAE@XZ
 ??1cVarStr_009425A2@@QAE@XZ
 ??1cVarTree@@QAE@XZ
+??1cVariant_0092A112@@QAE@XZ
 ??1cVec148@@QAE@XZ
 ??1cVecS65EE@@QAE@XZ
 ??1cWaitingScripts_005C8830@@QAE@XZ
@@ -9637,6 +9663,7 @@ $L6758
 ??RsCacheEq@@QBE_NABVcRZString@@0@Z
 ??RsCacheHash@@QBEIABVcRZString@@@Z
 ??RsCharSum_008FE87E@@QBEHABVcRZString@@@Z
+??RtKeyLess_0040E090@@QBE_NABUtKey_0040E090@@0@Z
 ??Y?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QAEAAU01@H@Z
 ??Y?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
 ??Y?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z
@@ -24910,6 +24937,7 @@ $L6758
 ?ClearNextTraffic@cSC4TrafficSimulator_007110B0@@QAE_NABUcDeadline_007110B0@@@Z
 ?ClearNodes@cVarTree@@QAEXXZ
 ?ClearObject@cSndTrack@@UAE_NXZ
+?ClearPath_005F9D70@@YAXAAVcIGZString@@@Z
 ?ClearPaths@G16PV@@QAEXXZ
 ?ClearPaths@cSC4PathView@@QAEXXZ
 ?ClearPlayer@cClass206077D2@@UAE_NXZ
@@ -25629,6 +25657,7 @@ $L6758
 ?ConvertPackedRGBToNative@cGZWin@@UAEII@Z
 ?ConvertPackedRGBToNative@cGZWin_007BE4E0@@UAEII@Z
 ?ConvertPathFromURLToLocalForm_00823000@@YA_NABVcRZString@@AAV1@@Z
+?ConvertPath_005F9D70@@YAXPBDHHAAVcIGZString@@@Z
 ?ConvertRows24To16Dithered@cBitmapConverter_0097822A@@QAE_NPBUcBitmapInfoHeader_0097822A@@PBE@Z
 ?ConvertRows@cGZImageConv2@@QAE_NPBUtBih@@PBE@Z
 ?ConvertRows@cGZImageConv2_0097D0C5@@QAE_NPBUtBih_0097D0C5@@PBE@Z
@@ -26397,6 +26426,7 @@ $L6758
 ?CreateDialog_0049B070@@YAPAVcIGZWin@@ABUcResourceKey_0049B070@@PAV1@I@Z
 ?CreateDialog_00763450@@YA_NABUcGZPersistResourceKey@@PAVcIGZWin@@IIPAPAX@Z
 ?CreateDirectoryRZ_00498270@@YA_NABVcRZString@@@Z
+?CreateDirectory_005F9D70@@YA_NABVcRZString@@@Z
 ?CreateDisaster_0057D040@cSC4DisasterManagerPipeBurst_0057D040@@QAEPAXPAVcISC4Occupant_0057D040@@@Z
 ?CreateDispatchTool@S@@QAE_NXZ
 ?CreateDlgText@cGZWinMsgBox@@UAE_NPAVcIGZString@@I@Z
@@ -33798,6 +33828,7 @@ $L6758
 ?DirectionToMatrix_00547EF0@@YAXABUcS3DVector3_00547EF0@@AAUcS3DMatrix3_00547EF0@@@Z
 ?DirectionalCursorBase@cOwner_006457B0@@QAEXXZ
 ?DirectoryExists_00498270@@YA_NABVcRZString@@@Z
+?DirectoryExists_005F9D70@@YA_NABVcRZString@@@Z
 ?Dirty_006ED6E0@cSelf_s006ED6E0_006ED6E0@@QAEXPAUURect_006ED6E0@@@Z
 ?Disable@cDX7View@@QAEXI@Z
 ?Disable@cGDriver@nSGLDX7@@UAEXI@Z
@@ -34206,7 +34237,6 @@ $L6758
 ?DoMessage@G196R_0057CE20@@QAE_NPAUG196M_0057CE20@@@Z
 ?DoMessage@G196R_006D5C50@@QAE_NPAUG196M_006D5C50@@@Z
 ?DoMessage@G197Sec_00545450@@QAE_NPAUG197Msg_00545450@@@Z
-?DoMessage@G197V_006858E0@@QAE_NPAUG197Msg_006858E0@@@Z
 ?DoMessage@G200_00683130@@QAE_NPAUG200Msg_00683130@@@Z
 ?DoMessage@G214_W_007976E0@@QAE_NPAUG214_Msg_007976E0@@@Z
 ?DoMessage@G224J_P_004D9AC0@@UAE_NH@Z
@@ -34394,6 +34424,7 @@ $L6758
 ?DoMessage@cSC4WinRegionScreen_007B0AF0@@UAE_NPAVcIGZMessage2Standard_007B0AF0@@@Z
 ?DoMessage@cSCColorSequenceEntryView_00666900@@QAE_NAAUcGZMessage@@@Z
 ?DoMessage@cSCExemplarCache_006677B0@@UAE_NPAUcIGZMessage2_006677B0@@@Z
+?DoMessage@cSCResourceCatalogView_006858E0@@QAE_NPAUtMessage_006858E0@@@Z
 ?DoMessage@cSTETerrainView3D_00757560@@UAE_NPAVcIGZMessage2Standard_00757560@@@Z
 ?DoMessage@cSTETerrain_0074A470@@UAE_NPAVcIGZMessage2Standard_0074A470@@@Z
 ?DoMessage@cSTEVolcanoLava_0075E820@@UAE_NPAX@Z
@@ -34659,6 +34690,7 @@ $L6758
 ?DoWaterErosion@cSTETerrain_00746AD0@@QAEXPBUcRZRect@@H@Z
 ?DoWaterErosion@cSTETerrain_007479B0@@AAEXPBUtCellRect_007479B0@@H@Z
 ?DoWeeklySimulation_00729720@cSC4WeatherSimulator_00729720@@QAE_NHH@Z
+?DoWinMessage@cSCResourceCatalogView_006858E0@@QAE_NPAUtMessage_006858E0@@@Z
 ?DoWinMsg@AlbDAE@@QAEDPAXIHHH@Z
 ?DoWinMsg@cIGZWinProc@@QAEDHHHHH@Z
 ?DoWinMsg@cSC4SubBudgetWindow_0078BCA0@@QAE_NPAVcIGZWin@@IIIH@Z
@@ -36709,7 +36741,6 @@ $L6758
 ?F004788d0_008022B0@E_004789C0_008022B0_007616E0@@QAEXPBU1@@Z
 ?F004789F0@@YAPADPAD00@Z
 ?F0047BAD0_0047BAD0@@YADII@Z
-?F0047C8D0@S301@@QAEXXZ
 ?F0047C930@S301@@QAEXXZ
 ?F0047DD60@G170R_T_0047DD60@@QAE_NHPAUG170R_Msg_0047DD60@@@Z
 ?F0047EA10@H@@QAEXPAUN@@@Z
@@ -37845,11 +37876,6 @@ $L6758
 ?F586ac0_156@@YAXPAD00H@Z
 ?F587230@G58d@@QAEXH@Z
 ?F5883C0@@YAPAUEl588_005883C0@@PAU1@00@Z
-?F589520@G1260_589@@QAEXHHHH@Z
-?F589710@G1248_589@@QAEXHHHH@Z
-?F589900@G1270_589@@QAEXHHHH@Z
-?F58BC70@G58@@QAEXHHHH@Z
-?F58C390@G1271_58C@@QAEXHHHH@Z
 ?F58D0E0@G58d@@QAEXH@Z
 ?F58ca50@G58d@@QAEXH@Z
 ?F58dd30_00593D00@cView_00593D00@@QAEXXZ
@@ -38466,7 +38492,6 @@ $L6758
 ?F@C323_004F9990@@QAEDPAUX323_004F9990@@@Z
 ?F@C323_004F9D20@@QAE_NPAUX323_004F9D20@@@Z
 ?F@C328i_00448730@@QAEXXZ
-?F@C328j_006C8A20@@QAEXPAUX328j_006C8A20@@@Z
 ?F@C331@@QAEPAU1@XZ
 ?F@C3_00665CE0@@QAEXPAUArg3_00665CE0@@@Z
 ?F@C412j_0057C1A0@@QAEXHH@Z
@@ -40697,7 +40722,6 @@ $L6758
 ?FUN_0052cc50_0052E910@CSM_0052E910@@QAEXPAURc_0052E910@@PAXPAUSit_0052E910@@@Z
 ?FUN_0052f380@@YIXH@Z
 ?FUN_00530130@@YIHPAH@Z
-?FUN_00532bf0_00532BF0@@YINH@Z
 ?FUN_00533c40@@YIXH@Z
 ?FUN_00534360@@YAXPAUR_005357F0@@UIt_005357F0@@1HPAH@Z
 ?FUN_00534c90_00534C90@@YGXPAM0M00@Z
@@ -40710,7 +40734,6 @@ $L6758
 ?FUN_0053d600@@YAXHHPAI@Z
 ?FUN_0053dcf0@It@@QAEPAUHN_0048C510@@XZ
 ?FUN_0053dcf0@ItA_00511260@@QAEPAUNodeA_00511260@@XZ
-?FUN_00543bc0_00543BC0@@YINH@Z
 ?FUN_005447b0@ARef_004EFE80@@QAEPAXPAX@Z
 ?FUN_005447b0@AutoRef_007770B0@@QAEXH@Z
 ?FUN_005447b0@BoxP_00429590@@QAEXPAX@Z
@@ -48094,6 +48117,8 @@ $L6758
 ?Func@cThing_00614770@@QAEXXZ
 ?Func_00647570@cISC4Thing_004ADF50@@QAEIXZ
 ?Func_8A1267@@YAGPAXG@Z
+?Function005E3070_006C8A20@@YAXPAVcILot_006C8A20@@H@Z
+?Function005E3960_006C8A20@@YAXPAVcILot_006C8A20@@@Z
 ?Funding@G101B_00691030@@QAEXPAUG101A_00691030@@@Z
 ?Fwd13@cGDriverDD@@QAEXXZ
 ?Fwd15@cGDriverDD@@QAEXXZ
@@ -52146,7 +52171,7 @@ $L6758
 ?GetConfig@cSndSystem@@UAE_NABVcIGZString@@PAI@Z
 ?GetConnectedCities@TS_006D1E00@@QAEXPAUList1@@D@Z
 ?GetConnectedDestinationCount@cSC4TrafficSimulator_007106C0@@QAEIPAUPP_7106_007106C0@@H@Z
-?GetConnectedOccupantCount@cSC4TrafficSimulator_00711A70@@QAEIPAUPP_711A_00711A70@@I@Z
+?GetConnectedOccupantCount@cSC4TrafficSimulator_00711A70@@QAEIPAVcIOccupant_00711A70@@I@Z
 ?GetConnectedPoles@cSC4PowerLineOccupant_00649290@@QAEXPAPAUI_00649290_00649290@@0PAE@Z
 ?GetConnectionCell@cSC4NeighborConnection_006D46F0@@QAEXPAI0@Z
 ?GetConnectionCell@cSC4PowerSimulator_006EE960@@AAEXPAVcISC4NeighborConnection_006EE960@@PAH1@Z
@@ -53147,6 +53172,7 @@ $L6758
 ?GetID@cGZWinBtn@@W3BEIXZ
 ?GetID@cGZWin_007BE4E0@@UBEIXZ
 ?GetID@cSC4Advisor@@UBEHXZ
+?GetIDList_00711A70@@YA_NPAVcIProperties_00711A70@@IAAV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z
 ?GetID_00576E50@@YAIXZ
 ?GetID_0057C020@@YAIXZ
 ?GetID_0057EAF0@@YAIXZ
@@ -53515,6 +53541,7 @@ $L6758
 ?GetMessageQueueSize@cGZMessageServer@@UAEHXZ
 ?GetMessageServer2@@YAPAVcIGZMessageServer2@@XZ
 ?GetMessageServer_004D9B90@@YAPAVcIGZMessageServer2_004D9B90@@XZ
+?GetMessageServer_006858E0@@YAPAVcIMessageServer_006858E0@@XZ
 ?GetMessageStatusCode@HTTPMessage_0081B7A0@@QAEHXZ
 ?GetMessageText@cGZWinMsgBox@@UAEPAVcIGZWin@@XZ
 ?GetMetaTable@cSCLua@@UAEHH@Z
@@ -54735,6 +54762,8 @@ $L6758
 ?GetSpacingAdjustment_00899AAB@cGZFont_00899AAB@@UBEXAAJ0@Z
 ?GetSpecialFilterOccupantGroups@cSC4AutomataScriptSystem_00520070@@QAEPAXXZ
 ?GetSpeed@cGZTicker@@UAEHXZ
+?GetSpeed@cSC4FireTruck_00532BF0@@QAEMXZ
+?GetSpeed@cSC4PatrolCar_00543BC0@@QAEMXZ
 ?GetSpeedForThrottle@cSC4Watercraft@@QAEMABM@Z
 ?GetSpeedModifier@A_DF5_0055DF50@@QAEMXZ
 ?GetSpeedModifier@cSC4Automaton_00505AB0@@QAEMXZ
@@ -57973,7 +58002,6 @@ $L6758
 ?Insert_007120a0_00713D60@G147H_00713D60_00713D60@@QAEPAUG147P_00713D60_00713D60@@ABU2@@Z
 ?Insert_007D5D60@G128V_007D5EB0@@QAEXPAUG128T_007D5EB0@@IPBU2@@Z
 ?Insert_00809820@H121_00809FA0@@QAEPAUN121_00809FA0@@PAUP121_00809FA0@@@Z
-?Insert_40E090@d26KMap@@QAEXPAPAUd26KNode@@HPAU2@PAPAUd26Key@@H@Z
 ?Insert_4618e0@G181_004618A0@@QAEXPAEIE@Z
 ?Insert_4618e0@G99g_004610A0@@QAEXPAEIH@Z
 ?Insert_4fb6c0@FloraMap_006B2960@@QAEPAXPAXPAUKV_006B2960@@@Z
@@ -61284,7 +61312,6 @@ $L6758
 ?OnTick@AudioMgr_004F67C0@@QAEDI@Z
 ?OnTick@C_5D7E@@QAEDI@Z
 ?OnTick@G165_T_0082B8E0@@QAE_NI@Z
-?OnTick@Obj@@QAE_NH@Z
 ?OnTick@SimT8_00703E70@@QAEDH@Z
 ?OnTick@cClass3C1CF59E@@UAEXI@Z
 ?OnTick@cClass3C1CF59E_00947F58@@UAEXI@Z
@@ -61295,6 +61322,7 @@ $L6758
 ?OnTick@cGZMessageServer2@@W3AE_NI@Z
 ?OnTick@cGZMessageServer@@UAE_NI@Z
 ?OnTick@cGZMessageServer@@WBM@AE_NI@Z
+?OnTick@cGZWinIMEProxy_00993CE7@@QAE_NH@Z
 ?OnTick@cGZWinMgrBase@@UAE_NI@Z
 ?OnTick@cGfxDriverBase@@UAE_NI@Z
 ?OnTick@cRZRadio@@UAE_NH@Z
@@ -68648,6 +68676,7 @@ $L6758
 ?RemoveLineTo@cSC4PowerPoleOccupant_006EDDA0@@QAEXPAU1@H@Z
 ?RemoveLoanWindow@G127_BU_00764CF0@@QAEXXZ
 ?RemoveLoanWindow_00765C30@cSC4BudgetUIWinProc_00765C30@@AAEXXZ
+?RemoveLot@cSC4LotDeveloper_006C8A20@@QAEXPAVcILot_006C8A20@@@Z
 ?RemoveLotConfiguration@G129_Cls_0048A2D0@@QAE_NI@Z
 ?RemoveLotFoundation@G114W_006C3EB0@@QAE_NHH@Z
 ?RemoveLotFromItsBusinessUnit@G104D_006C7320@@QAEXPAUG104L_006C7320@@@Z
@@ -68958,6 +68987,7 @@ $L6758
 ?Reset@cMp3Decoder@@QAEXXZ
 ?Reset@cMpegBase@@QAEXXZ
 ?Reset@cMpegFrameState_00A66B80@@QAEXXZ
+?Reset@cObject_0047C8D0@@QAEXXZ
 ?Reset@cOwner_005D3250@@QAEXXZ
 ?Reset@cRZTimer@@QAEXXZ
 ?Reset@cRZTimer_00439C90@@QAEXXZ
@@ -69019,6 +69049,7 @@ $L6758
 ?ResetDirty_00944D45@cClassBA2E7953_00944D45@@QAE_NXZ
 ?ResetExtensions@cGDriver@nSGLGL@@QAEXXZ
 ?ResetItems@cGZWinB@@QAEXXZ
+?ResetLot@cSC4LotDeveloper_006C8A20@@QAEXPAVcILot_006C8A20@@@Z
 ?ResetMV@DC75_0075E0C0@@QAEXXZ
 ?ResetMV@DC_7dd@@QAEXXZ
 ?ResetModelViewTransform@Ctx_005EEC00@@QAEXXZ
@@ -69158,7 +69189,6 @@ $L6758
 ?Resize@cFSV@@QAEXIABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z
 ?Resize@cHashSet_00485230@@AAEXI@Z
 ?Resize@cItemVec184@@QAEXI@Z
-?Resize@cMapB158_0092A112@@QAEXI@Z
 ?Resize@cRZString@@UAEXI@Z
 ?Resize@cRZString@@UAEXI@Z$F
 ?Resize@cRZStringF@@UAEXI@Z
@@ -69822,7 +69852,7 @@ $L6758
 ?SC4GetSegmentVersion_005DC2E0@@YAIPAVcIGZPersistDBSegment_005DC2E0@@@Z
 ?SC4GetSystemFontDirectory_00453A30@@YA_NAAVcRZString@@@Z
 ?SC4GetSystemLanguage_0044CE40@@YA_NPAI0@Z
-?SC4GetUserDataDirectory_005F9D70@@YAXPAUIStr_005F9D70@@D@Z
+?SC4GetUserDataDirectory_005F9D70@@YAXAAVcIGZString@@_N@Z
 ?SC4GetUserDirectory_00452360@@YA_NAAVcRZString@@_N@Z
 ?SC4InitializeRandom_00452360@@YAXXZ
 ?SC4IsAppActive_005DCAD0@@YA_NXZ
@@ -71906,6 +71936,7 @@ $L6758
 ?SetItemText@cGZWinF2@@UAE_NHABVcIGZString@@@Z
 ?SetKey@G155_00685840@@QAEXH@Z
 ?SetKey@G44J@@QAE_NPAX@Z
+?SetKey@cCatalogView_006858E0@@QAEXPAX@Z
 ?SetKey@cGZPersistDBRecord@@UAEXABUcGZPersistResourceKey@@@Z
 ?SetKey@cGZPersistDBRecordBase@@UAEXABUcGZPersistResourceKey@@@Z
 ?SetKey@cGZPersistResource@@UAEXABUcGZPersistResourceKey@@@Z
@@ -72253,6 +72284,7 @@ $L6758
 ?SetParamWobble_004E1610@@YG_NM@Z
 ?SetParameter@cOwner@@QAEIII@Z
 ?SetParameter@cTexMgr@nSGLDX7@@QAE_NIIH@Z
+?SetParameterCount@cGZCommandParameterSet_0092A112@@QAEXI@Z
 ?SetParams@cRZURL_00823A90@@QAEXABVcRZString@@@Z
 ?SetParent@W67_0067C380@@QAEXPAUO67_0067C380@@_N@Z
 ?SetParentDirectoryText@cGZWinFileBrowser@@UAE_NPAVcIGZString@@@Z
@@ -74004,7 +74036,6 @@ $L6758
 ?Shutdown@gm1254_C762@@UAE_NXZ
 ?Shutdown@gm1254_W762@@UAE_NXZ
 ?Shutdown@gm12PF@@QAE_NXZ
-?Shutdown@gm1306S_T@@QAEXH@Z
 ?Shutdown@gm1308_NM612@@QAE_NXZ
 ?ShutdownB2@cPieWinB2@@QAE_NXZ
 ?ShutdownBase@cF173PieBase@@QAE_NXZ
@@ -75059,6 +75090,7 @@ $L6758
 ?Stop@cRZCallbackTimer@@UAE_NXZ
 ?Stop@cRZCallbackTimer_004D3C30@@QAE_NXZ
 ?Stop@cRZTimer@@QAEXXZ
+?Stop@cSC4DecalEffect_00581FF0@@QAEXH@Z
 ?Stop@tTimer@@QAEXXZ
 ?StopAccumulatingTextureUpdates@G13Te@@QAEXXZ
 ?StopAction@cSC4ViewInputControlPlayerDrive_00564060@@QAE_NH@Z
@@ -78559,6 +78591,7 @@ $L6758
 ?_M_clear@?$vector@UsPair2@@V?$allocator@UsPair2@@@_STL@@@_STL@@IAEXXZ
 ?_M_clear@?$vector@UsTexEntry@nSGLDX7@@V?$allocator@UsTexEntry@nSGLDX7@@@_STL@@@_STL@@IAEXXZ
 ?_M_clear@?$vector@UsTexSlotB@nSGLDX7@@V?$allocator@UsTexSlotB@nSGLDX7@@@_STL@@@_STL@@IAEXXZ
+?_M_clear@?$vector@UtElement_0058BC70@@V?$allocator@UtElement_0058BC70@@@_STL@@@_STL@@IAEXXZ
 ?_M_clear@?$vector@V?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@V?$allocator@V?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@@2@@_STL@@IAEXXZ
 ?_M_clear@?$vector@V?$cRZAutoRefCount_58A_0058A980@VcSC4ParticlesDescription_58A_0058A980@@@@V?$allocator@V?$cRZAutoRefCount_58A_0058A980@VcSC4ParticlesDescription_58A_0058A980@@@@@_STL@@@_STL@@IAEXXZ
 ?_M_clear@?$vector@V?$list@HV?$allocator@H@_STL@@@_STL@@U?$f155Al@V?$list@HV?$allocator@H@_STL@@@_STL@@@@@_STL@@IAEXXZ
@@ -79422,6 +79455,7 @@ $L6758
 ?_M_insert@?$_Rb_tree@Uf151PP@@U1@U?$_Identity@Uf151PP@@@_STL@@U?$less@Uf151PP@@@3@V?$allocator@Uf151PP@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@Uf151PP@@U?$_Nonconst_traits@Uf151PP@@@_STL@@@2@PAU_Rb_tree_node_base@2@0ABUf151PP@@0@Z
 ?_M_insert@?$_Rb_tree@Uf151S@@U1@U?$_Identity@Uf151S@@@_STL@@U?$less@Uf151S@@@3@V?$allocator@Uf151S@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@Uf151S@@U?$_Nonconst_traits@Uf151S@@@_STL@@@2@PAU_Rb_tree_node_base@2@0ABUf151S@@0@Z
 ?_M_insert@?$_Rb_tree@UtKey@@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Select1st@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@U?$less@UtKey@@@3@V?$allocator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUtKey@@UtRecData@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBUtKey@@UtRecData@@@2@0@Z
+?_M_insert@?$_Rb_tree@UtKey_0040E090@@U?$pair@$$CBUtKey_0040E090@@H@_STL@@U?$_Select1st@U?$pair@$$CBUtKey_0040E090@@H@_STL@@@3@UtKeyLess_0040E090@@V?$allocator@U?$pair@$$CBUtKey_0040E090@@H@_STL@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUtKey_0040E090@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUtKey_0040E090@@H@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBUtKey_0040E090@@H@2@0@Z
 ?_M_insert@?$_Rb_tree@VcGZCOMLibrary@@V1@U?$_Identity@VcGZCOMLibrary@@@_STL@@U?$less@VcGZCOMLibrary@@@3@V?$allocator@VcGZCOMLibrary@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@VcGZCOMLibrary@@U?$_Nonconst_traits@VcGZCOMLibrary@@@_STL@@@2@PAU_Rb_tree_node_base@2@0ABVcGZCOMLibrary@@0@Z
 ?_M_insert@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@H@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@H@_STL@@@3@UcAdLess@@V?$allocator@U?$pair@$$CBVcRZString@@H@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVcRZString@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcRZString@@H@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVcRZString@@H@2@0@Z
 ?_M_insert@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@ULQF62@@U?$AF62@U?$pair@$$CBVcRZString@@I@_STL@@$00@@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcRZString@@I@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVcRZString@@I@2@0@Z
@@ -82637,6 +82671,7 @@ $L6758
 ?erase@?$_Rb_tree@IU?$pair@$$CBIV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@@2@UL419_00419EB0_00419BC0@@V?$allocator@U?$pair@$$CBIV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@@2@@2@@Z
 ?erase@?$_Rb_tree@IU?$pair@$$CBIV?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIV?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIV?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@@2@@2@@Z
 ?erase@?$_Rb_tree@IU?$pair@$$CBIVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBIVcRZString@@@_STL@@@2@U?$L@$00@@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIVcRZString@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcRZString@@@_STL@@@2@@2@@Z
+?erase@?$_Rb_tree@IU?$pair@$$CBIVcVariant_0092A112@@@_STL@@U?$_Select1st@U?$pair@$$CBIVcVariant_0092A112@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIVcVariant_0092A112@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIVcVariant_0092A112@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcVariant_0092A112@@@_STL@@@2@@2@@Z
 ?erase@?$_Rb_tree@JJU?$_Identity@J@_STL@@U?$less@J@2@V?$allocator@J@2@@_STL@@QAEIABJ@Z
 ?erase@?$_Rb_tree@JJU?$_Identity@J@_STL@@U?$less@J@2@V?$allocator@J@2@@_STL@@QAEXU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@_STL@@@2@0@Z
 ?erase@?$_Rb_tree@KKU?$_Identity@K@_STL@@U?$less@K@2@V?$allocator@K@2@@_STL@@QAEIABK@Z
@@ -85161,6 +85196,8 @@ $L6758
 ?gMainWindow_004827D0@@3PAVcIGZWin@@A
 ?gMainWindow_00482DC0@@3PAUcIGZWin@@A
 ?gMainWindow_00763450@@3PAVcIGZMainWindow_00763450@@A
+?gManager_00532BF0@@3PAVcIManager_00532BF0@@A
+?gManager_00543BC0@@3PAVcIManager_00543BC0@@A
 ?gMapSizeX_00758EA0@@3MA
 ?gMapSizeZ_00758EA0@@3MA
 ?gMap_00B2140C@@3V?$map@KIU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKI@_STL@@@2@@_STL@@A
@@ -90275,6 +90312,7 @@ $L6758
 ?kUrgentLinkIcon_00b4dec0_007731A0@@3VcRZString@@B
 ?kUrgentOpenIcon_00b4deac@@3VcRZString@@B
 ?kUrgentTitleEnd_00b4de20_00773980@@3VcRZString@@B
+?kUserDirectoryName_005F9D70@@3PBDB
 ?kValueWithoutDivisor_0079DDF0@@3MB
 ?kVariations_00AA7728@@3QAY02$$CBEA
 ?kVectorDefault_00555C70@@3MA

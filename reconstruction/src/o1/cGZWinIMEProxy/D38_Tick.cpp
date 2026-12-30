@@ -1,62 +1,158 @@
 // flags: o1
-// NM 00993CE7 Obj::OnTick: orig 319 B, ours 319 B, ~20 diff lines; flag byte lives in memory ([ebp-1], stored after the 0x30/0x34 stores, reloaded for the second if(!flag)); volatile makes it worse. Earlier near miss from f13_b_nm.cpp, now standalone.
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-#define FLD(t, o) (*(t *)((char *)this + (o)))
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-struct Obj { bool OnTick(int); };
-struct cGZMessage { uint32_t type, data1, data2, data3; };
-class IU { public: virtual bool QI(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-struct IUPtr
+class cIUnknown_00993CE7
 {
-	IUPtr() : p(0) {}
-	~IUPtr() { if (p) p->Release(); }
-	IU **operator&() { if (p) { IU *t = p; p = 0; t->Release(); } return &p; }
-	IU *p;
+public:
+	virtual bool QueryInterface(unsigned iid, void **out);
+	virtual unsigned AddRef();
+	virtual unsigned Release();
 };
-class ISrc : public Fill<36> { public: virtual IU *s36() = 0; };
-class IWin3c : public Fill<8> { public: virtual bool s8() = 0; virtual void s9(int) = 0; };
-class ISend : public Fill<3> { public: virtual void s3(cGZMessage *) = 0; };
+
+struct tAutoPtr_00993CE7
+{
+	tAutoPtr_00993CE7() : object(0) {}
+	~tAutoPtr_00993CE7() { if (object) object->Release(); }
+	cIUnknown_00993CE7 **operator&()
+	{
+		if (object)
+		{
+			cIUnknown_00993CE7 *old = object;
+			object = 0;
+			old->Release();
+		}
+		return &object;
+	}
+	cIUnknown_00993CE7 *object;
+};
+
+struct tMessage_00993CE7
+{
+	unsigned type;
+	unsigned data1;
+	unsigned data2;
+	unsigned data3;
+};
+
+class cIWinManager_00993CE7
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual void vfn_0x48();
+	virtual void vfn_0x4c();
+	virtual void vfn_0x50();
+	virtual void vfn_0x54();
+	virtual void vfn_0x58();
+	virtual void vfn_0x5c();
+	virtual void vfn_0x60();
+	virtual void vfn_0x64();
+	virtual void vfn_0x68();
+	virtual void vfn_0x6c();
+	virtual void vfn_0x70();
+	virtual void vfn_0x74();
+	virtual void vfn_0x78();
+	virtual void vfn_0x7c();
+	virtual void vfn_0x80();
+	virtual void vfn_0x84();
+	virtual void vfn_0x88();
+	virtual void vfn_0x8c();
+	virtual cIUnknown_00993CE7 *GetFocus();   // +0x90
+};
+
+class cIIMEManager_00993CE7
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual bool IsActive();             // +0x20
+	virtual void SetActive(int active);  // +0x24
+};
+
+class cIMessageSink_00993CE7
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void DoMessage(tMessage_00993CE7 &message);   // +0x0c
+};
+
+class cGZWinIMEProxy_00993CE7
+{
+public:
+	bool OnTick(int);
+
+private:
+	char pad_0x00[0x28];
+	unsigned tickCount;           // +0x28
+	cIMessageSink_00993CE7 *sink;
+	int caretX;                   // +0x30
+	int caretY;
+	bool alwaysAccept;            // +0x38
+	cIIMEManager_00993CE7 *imeManager;   // +0x3c
+	cIWinManager_00993CE7 *winManager;   // +0x40
+	cIUnknown_00993CE7 *lastFocus;       // +0x44
+};
 
 #pragma code_seg(".text$00993CE7")
-bool Obj::OnTick(int)
+bool cGZWinIMEProxy_00993CE7::OnTick(int)
 {
-	if (!(++FLD(uint32_t, 0x28) & 3))
+	if (!(++tickCount & 3))
 	{
-		ISrc *src = FLD(ISrc *, 0x40);
-		if (src && FLD(IWin3c *, 0x3c))
+		cIWinManager_00993CE7 *manager = winManager;
+		if (manager && imeManager)
 		{
-			IU *cur = src->s36();
-			if (!(FLD(IU *, 0x44) == cur && (FLD(uint32_t, 0x28) & 7)))
+			cIUnknown_00993CE7 *focus = manager->GetFocus();
+			if (!(lastFocus == focus && (tickCount & 7)))
 			{
-				uint8_t flag = FLD(uint8_t, 0x38);
-				{ IU **p44 = &FLD(IU *, 0x44); *p44 = cur; }
-				FLD(uint32_t, 0x30) = 0x7fffffff;
-				FLD(uint32_t, 0x34) = 0x7fffffff;
-				if (!flag)
+				lastFocus = focus;
+				bool accepts = alwaysAccept;
+				caretX = 0x7FFFFFFF;
+				caretY = 0x7FFFFFFF;
+				if (!alwaysAccept)
 				{
-					IUPtr r0, r1, r2;
-					IU **pc = &cur;
-					if ((*pc)->QI(0x231a1c57, (void **)&r0) || FLD(IU *, 0x44)->QI(0x2ac44a90, (void **)&r1) || FLD(IU *, 0x44)->QI(0x2ac44a93, (void **)&r2))
-						flag = 1;
+					tAutoPtr_00993CE7 a, b, c;
+					if (lastFocus->QueryInterface(0x231A1C57, (void **)&a)
+						|| lastFocus->QueryInterface(0x2AC44A90, (void **)&b)
+						|| lastFocus->QueryInterface(0x2AC44A93, (void **)&c))
+						accepts = true;
 				}
-				if (!*(volatile uint8_t *)&flag)
+				if (!accepts)
 				{
-					cGZMessage msg;
-					msg.type = 0xbe10a20;
-					msg.data1 = 0;
-					msg.data2 = 2;
-					msg.data3 = 2;
-					FLD(ISend *, 0x2c)->s3(&msg);
-					if (msg.data1)
+					tMessage_00993CE7 message;
+					message.type = 0x0BE10A20;
+					message.data1 = 0;
+					message.data2 = 2;
+					message.data3 = 2;
+					sink->DoMessage(message);
+					if (message.data1)
 					{
-						FLD(uint32_t, 0x30) = msg.data2;
-						FLD(uint32_t, 0x34) = msg.data3;
+						caretX = message.data2;
+						caretY = message.data3;
 					}
-					else if (FLD(IWin3c *, 0x3c)->s8())
-						FLD(IWin3c *, 0x3c)->s9(0);
+					else if (imeManager->IsActive())
+						imeManager->SetActive(0);
 				}
 			}
 		}
@@ -64,3 +160,4 @@ bool Obj::OnTick(int)
 	return true;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

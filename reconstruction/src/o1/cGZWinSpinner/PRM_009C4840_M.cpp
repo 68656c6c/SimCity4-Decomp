@@ -163,7 +163,6 @@ struct cGZWinChildList_009C4840
 	int32_t lockCount;
 };
 
-
 class cIGZWinMessageFilter_009C4840 : public cIGZUnknown
 {
 public:
@@ -1039,39 +1038,21 @@ public:
 cIService913D7A_009C4840 *RZGetService913D7A();   // 0x00913D7A
 void RZDrawBevelRect(cIGZWinDraw_009C4840 *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
 
-
 #pragma code_seg(".text$009C4840")
 bool cGZWinSpinner_009C4840::CalcMousePos(int32_t *pos, int32_t x, int32_t z)
 {
     if (!IsPointInWindowWindowCoordinates(x, z))
     {
-        int32_t * c_33 = *(int32_t * volatile*)&pos;
-        *c_33 = 0;
+        *pos = 0;
         return false;
     }
     int32_t half = GetH() / 2;
-    int32_t t = spinnerType;
-    if (t != 0)
-    {
-        if (t == 1)
-        {
-            if (x < GetW() - unknown14C)
-            {
-                goto none;
-            }
-        }
-        else
-        {
-            if (x > unknown14C)
-            {
-                goto none;
-            }
-        }
-    }
-    *pos = (z >= half) + 1;
-    return true;
-    none:
-    *pos = 0;
+    int32_t type = spinnerType;
+    if (type == 0 || (type == 1 && x >= GetW() - unknown14C) || (type != 1 && x <= unknown14C))
+        *pos = (z >= half) + 1;
+    else
+        *pos = 0;
     return true;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

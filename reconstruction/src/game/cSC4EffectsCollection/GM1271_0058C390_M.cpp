@@ -1,59 +1,33 @@
-//@@block 0058C390
-typedef unsigned int u32;
-void* FUN_0090cf54(u32);
-void FUN_0090cf63(void*);
-u32 FUN_0058b2d0(u32,u32,u32,void*);
-void FUN_0058ba40(u32,u32,u32,void*,int);
-void FUN_0058b9a0(u32,u32,u32,void*,int);
-void FUN_0058be50(u32,u32,void*);
-struct G1271_58C { int v[1]; void F58C390(int,int,int,int); };
-inline const u32& G1271_Max58C(const u32& a, const u32& b) { return a < b ? b : a; }
-#pragma code_seg(".text$0058C390")
-void G1271_58C::F58C390(int p2, int p3, int p4, int p5)
+// @place 0058C390 ??$_M_range_insert@PAUtElement_0058C390@@@?$vector@UtElement_0058C390@@V?$allocator@UtElement_0058C390@@@_STL@@@_STL@@QAEXPAUtElement_0058C390@@00ABUforward_iterator_tag@1@@Z
+// STLport's vector<T>::_M_range_insert(), instantiated from the library headers. The members of the element come from its destructor in 0x0058BE50.
+#include <vector>
+
+struct tFirst_0058C390   // 0x6c bytes
 {
-    u32 old;
-    if (p3 != p4)
-    {
-        int *t = (int*)this;
-        u32 n = (p4 - p3) / 0x38;
-        if ((u32)((t[2] - t[1]) / 0x38) >= n)
-        {
-            u32 after = (t[1] - p2) / 0x38;
-            int oldf = *(int volatile*)&t[1];
-            if (after > n)
-            {
-                int src = oldf - n * 0x38;
-                FUN_0058b2d0(src, oldf, oldf, &p3);
-                t[1] = t[1] + n * 0x38;
-                FUN_0058ba40(p2, src, oldf, &p3, 0);
-                FUN_0058b9a0(p3, p4, p2, &p3, 0);
-            }
-            else
-            {
-                int mid = p3 + after * 0x38;
-                FUN_0058b2d0(mid, p4, oldf, &p3);
-                t[1] = t[1] + (n - after) * 0x38;
-                FUN_0058b2d0(p2, oldf, t[1], &p3);
-                t[1] = t[1] + after * 0x38;
-                void* a_26 = &p3;
-                FUN_0058b9a0(p3, mid, p2, a_26, 0);
-            }
-        }
-        else
-        {
-            old = (t[1] - t[0]) / 0x38;
-            u32 len = old + G1271_Max58C(old, n);
-            int ns = len ? (int)FUN_0090cf54(len * 0x38) : 0;
-            u32 nf = FUN_0058b2d0(t[0], p2, ns, &p3);
-            nf = FUN_0058b2d0(p3, p4, nf, &p3);
-            nf = FUN_0058b2d0(p2, t[1], nf, &p3);
-            FUN_0058be50(t[0], t[1], &p3);
-            if (t[0])
-                FUN_0090cf63((void*)t[0]);
-            t[2] = ns + len * 0x38;
-            t[1] = nf;
-            t[0] = ns;
-        }
-    }
-}
+	std::vector<int> field_0x00;
+	int field_0x0c[24];
+};
+
+struct tSecond_0058C390   // 0x18 bytes
+{
+	int field_0x00;
+	std::vector<int> field_0x04;
+	int field_0x10[2];
+};
+
+struct tElement_0058C390   // 0x38 bytes
+{
+	tElement_0058C390(const tElement_0058C390 &other);
+	tElement_0058C390 &operator=(const tElement_0058C390 &other);
+
+	int unknown[2];
+	std::vector<tFirst_0058C390> field_0x08;
+	std::vector<tSecond_0058C390> field_0x14;
+	int field_0x20[3];
+	std::vector<int> field_0x2c;
+};
+
+#pragma code_seg(".text$0058C390")
+template void std::vector<tElement_0058C390>::_M_range_insert<tElement_0058C390 *>(tElement_0058C390 *, tElement_0058C390 *, tElement_0058C390 *, const std::forward_iterator_tag &);
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

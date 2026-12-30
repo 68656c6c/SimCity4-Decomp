@@ -150,12 +150,12 @@ public:
 	uint32_t f04, f08;
 	cIGZUnknown *u1;     // +0x0C
 	cIGZUnknown *u2;     // +0x10
-	int32_t f14, f18, f1C, f20;
+	cRZRect rect;       // +0x14
 	uint32_t f24, f28, f2C, f30;
 	cGZMessage msg;      // +0x34
 	AccelCallback cb;    // +0x44
 	uint32_t cbData;     // +0x48
-	int32_t Right() const { return f1C; }
+	int32_t Right() const { return rect.right; }
 };
 
 struct cSpinTimer
@@ -250,10 +250,8 @@ void cGZTicker::Advance()
 		while (it != end)
 		{
 			cAccelItemF *e = *it;
-			int32_t d = -speed;
-			e->f14 += d;
-			e->f1C += d;
-			if (*(volatile int32_t *)&e->f1C < 0)
+			e->rect.Offset(-speed, 0);
+			if (e->rect.right < 0)
 			{
 				std::list<cAccelItemF *>::iterator dead = it;
 				++it;
@@ -268,5 +266,5 @@ void cGZTicker::Advance()
 	}
 }
 
-
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

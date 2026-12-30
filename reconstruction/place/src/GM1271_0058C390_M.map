@@ -1,1 +1,10 @@
 # COMDATs of src/game/cSC4EffectsCollection/GM1271_0058C390_M.cpp placed at their original addresses (tools/check.py)
+S ??$_M_range_insert@PAUtElement_0058C390@@@?$vector@UtElement_0058C390@@V?$allocator@UtElement_0058C390@@@_STL@@@_STL@@QAEXPAUtElement_0058C390@@00ABUforward_iterator_tag@1@@Z .text$0058C390
+K ??$_M_range_insert@PAUtElement_0058C390@@@?$vector@UtElement_0058C390@@V?$allocator@UtElement_0058C390@@@_STL@@@_STL@@QAEXPAUtElement_0058C390@@00ABUforward_iterator_tag@1@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$__copy_backward@PAUtElement_0058C390@@PAU1@H@_STL@@YAPAUtElement_0058C390@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@PAUtElement_0058C390@@PAU1@H@_STL@@YAPAUtElement_0058C390@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PAUtElement_0058C390@@PAU1@@_STL@@YAPAUtElement_0058C390@@PAU1@00ABU__false_type@0@@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??$__destroy_aux@PAUtElement_0058C390@@@_STL@@YAXPAUtElement_0058C390@@0ABU__false_type@0@@Z

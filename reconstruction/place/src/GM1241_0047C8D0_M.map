@@ -1,1 +1,4 @@
 # COMDATs of src/game/_unsorted/GM1241_0047C8D0_M.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z

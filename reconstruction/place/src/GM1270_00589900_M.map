@@ -1,1 +1,10 @@
 # COMDATs of src/game/_unsorted/GM1270_00589900_M.cpp placed at their original addresses (tools/check.py)
+S ??$_M_range_insert@PAUtElement_00589900@@@?$vector@UtElement_00589900@@V?$allocator@UtElement_00589900@@@_STL@@@_STL@@QAEXPAUtElement_00589900@@00ABUforward_iterator_tag@1@@Z .text$00589900
+K ??$_M_range_insert@PAUtElement_00589900@@@?$vector@UtElement_00589900@@V?$allocator@UtElement_00589900@@@_STL@@@_STL@@QAEXPAUtElement_00589900@@00ABUforward_iterator_tag@1@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$__copy_backward@PAUtElement_00589900@@PAU1@H@_STL@@YAPAUtElement_00589900@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@PAUtElement_00589900@@PAU1@H@_STL@@YAPAUtElement_00589900@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PAUtElement_00589900@@PAU1@@_STL@@YAPAUtElement_00589900@@PAU1@00ABU__false_type@0@@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??$__destroy_aux@PAUtElement_00589900@@@_STL@@YAXPAUtElement_00589900@@0ABU__false_type@0@@Z

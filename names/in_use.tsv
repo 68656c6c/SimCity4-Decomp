@@ -4120,3 +4120,5 @@ date	function	new	original	grade
 2026-12-30	005FEDA0	cSCPropertyHolder_005FEDA0::GetProperty	cSCPropertyHolder::GetProperty	likely
 2026-12-30	006DBFC0	cSC4PlumbingSimulator_006DBFC0::GetWaterProducerConditionPercent	cSC4PlumbingSimulator::GetWaterProducerConditionPercent	likely
 2026-12-30	00711460	cSC4TrafficSimulator_00711460::GetTrafficEdgeDensity	cSC4TrafficSimulator::GetTrafficEdgeDensity	likely
+2026-12-30	00581FF0	cSC4DecalEffect_00581FF0::Stop	cSC4DecalEffect::Stop	likely
+2026-12-30	0092A112	cGZCommandParameterSet_0092A112::SetParameterCount	cGZCommandParameterSet::SetParameterCount	certain

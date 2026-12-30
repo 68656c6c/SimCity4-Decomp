@@ -1,93 +1,30 @@
-//@@block 0040E090
-// d26 draft batch: ref-keyed map (0x40E000-0x40F080)
-void *__cdecl RZAlloc_90CF54(unsigned int n);   // 0x90CF54
+// @place 0040E090 ?_M_insert@?$_Rb_tree@UtKey_0040E090@@U?$pair@$$CBUtKey_0040E090@@H@_STL@@U?$_Select1st@U?$pair@$$CBUtKey_0040E090@@H@_STL@@@3@UtKeyLess_0040E090@@V?$allocator@U?$pair@$$CBUtKey_0040E090@@H@_STL@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUtKey_0040E090@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUtKey_0040E090@@H@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBUtKey_0040E090@@H@2@0@Z
+// STLport's _Rb_tree<>::_M_insert(), instantiated from the library headers.
+#include <map>
 
-struct d26Key { virtual void f0(); virtual void AddRef(); virtual void Release(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual int Id(); };
-struct d26KNode {
-    char color;
-    d26KNode *parent, *left, *right;
-    d26Key *key;
-    int val;
-};
-struct d26KHdr { d26KNode *head; int count; };
-
-void __cdecl d26Rebal_40D5E0(d26KNode *n, d26KNode **root);  // 0x40D5E0
-
-struct d26Cmp { char Less(d26Key **a, d26Key **b); };
-struct d26KMap {
-    d26KHdr *h;
-    int count;
-    d26Cmp cmp;
-    d26KNode *Lower_40E000(d26Key **k);
-    void Insert_40E090(d26KNode **out, int x, d26KNode *y, d26Key **v, int dummy);
-    void Dtor_40E960();
-    short Dtor_40ECE0();
-    d26KMap *Find_40F080(d26KMap *res, int *k);
-};
-
-#pragma code_seg(".text$0040E090")
-void d26KMap::Insert_40E090(d26KNode **out, int x, d26KNode *y, d26Key **v, int dummy)
+class cIUnknown_0040E090
 {
-    d26KNode *nn;
-    if (y != (d26KNode *)h)
-    {
-        if (dummy != 0 || (x == 0 && !cmp.Less(v, &y->key)))
-        {
-            nn = (d26KNode *)RZAlloc_90CF54(0x18);
-            d26Key **kp = &nn->key;
-            if (kp != 0)
-            {
-                d26Key *p = *v;
-                *kp = p;
-                if (p)
-                {
-                    p->AddRef();
-                }
-                ((int *)kp)[1] = ((int *)v)[1];
-            }
-            y->right = nn;
-            d26KNode *hh = (d26KNode *)h;
-            if (y == hh->right)
-            {
-                hh->right = nn;
-            }
-            goto fin;
-        }
-    }
-    nn = (d26KNode *)RZAlloc_90CF54(0x18);
-    {
-        d26Key **kp = &nn->key;
-        if (kp != 0)
-        {
-            d26Key *p = *v;
-            *kp = p;
-            if (p)
-            {
-                p->AddRef();
-            }
-            ((int *)kp)[1] = ((int *)v)[1];
-        }
-    }
-    y->left = nn;
-    if (y == (d26KNode *)h)
-    {
-        ((d26KNode *)h)->parent = nn;
-        ((d26KNode *)h)->right = nn;
-    }
-    else
-    {
-        if (y == ((d26KNode *)h)->left)
-        {
-            ((d26KNode *)h)->left = nn;
-        }
-    }
-    fin:
-    nn->left = 0;
-    nn->right = 0;
-    nn->parent = y;
-    d26KHdr * c_70 = *(d26KHdr * volatile*)&h;
-    d26Rebal_40D5E0(nn, &((d26KNode *)c_70)->parent);
-    count++;
-    *out = nn;
-}
-#pragma code_seg()
+public:
+	virtual void vfn_0x00();
+	virtual void AddRef();
+	virtual void Release();
+};
+
+struct tKey_0040E090
+{
+	tKey_0040E090(const tKey_0040E090 &other) : object(other.object) { if (object) object->AddRef(); }
+	~tKey_0040E090() { if (object) object->Release(); }
+
+	cIUnknown_0040E090 *object;
+};
+
+struct tKeyLess_0040E090
+{
+	bool operator()(const tKey_0040E090 &a, const tKey_0040E090 &b) const;
+};
+
+typedef std::pair<const tKey_0040E090, int> tPair_0040E090;
+typedef std::_Rb_tree<tKey_0040E090, tPair_0040E090, std::_Select1st<tPair_0040E090>, tKeyLess_0040E090, std::allocator<tPair_0040E090> > tTree_0040E090;
+
+template tTree_0040E090::iterator tTree_0040E090::_M_insert(std::_Rb_tree_node_base *, std::_Rb_tree_node_base *, const tPair_0040E090 &, std::_Rb_tree_node_base *);
+// submitted: 68656c6c; model claude-opus-5-6
