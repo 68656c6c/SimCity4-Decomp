@@ -1353,7 +1353,12 @@ def shared_headers(src, vas):
         import struct_adopt
         full = os.path.join(ROOT, src) if not os.path.isabs(src) else src
         raw = open(full, 'rb').read()
-        trial = os.path.splitext(full)[0] + '_hdr.cpp'
+        trial, n = os.path.splitext(full)[0] + '_hdr.cpp', 1
+        while os.path.exists(trial):                           # never a file that is somebody's
+            n += 1
+            trial = '%s_hdr%d.cpp' % (os.path.splitext(full)[0], n)
+        import atexit
+        atexit.register(lambda: os.path.exists(trial) and os.remove(trial))    # whichever way submit ends: what is filed is a copy
 
         def still_matches(text):
             with open(trial, 'wb') as f:
@@ -1363,7 +1368,7 @@ def shared_headers(src, vas):
         text, taken, kept = struct_adopt.for_submission(raw, still_matches)
         said = ''
         if kept:
-            said += '// own-types: %s (with the shared header the match is lost)\n' % ', '.join('%s (%s)' % x for x in sorted(kept.items()))
+            said += ''.join('// own-types: %s (%s: %s)\n' % (t, h, w) for t, (h, w) in sorted(kept.items()))
         if not taken:
             if os.path.exists(trial):
                 os.remove(trial)

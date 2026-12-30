@@ -28,7 +28,10 @@ What it is for:
   its body into the class header, and it names the header.
 - **Types.** `params` compares the parameter list of each placed function with the original one: *count* (another number of
   parameters), *kind* (pointer, integer, float or object differ), *type* (same kind, another type, mostly a private or generated
-  type where the original names the real one). On 30 December: 4,768 the same, 2,651 type, 1,240 kind, 922 count, of 10,670.
+  type where the original names the real one). On 30 December: 4,768 the same, 2,651 type, 1,240 kind, 922 count, of 10,670;
+  after three artefacts of the comparison were removed (plain `unsigned`, `this` of a `__fastcall` stand-in, `__declspec(...)`)
+  on the older tree of the test branch: 5,167 the same, 2,820 type, 897 kind, 661 count, of 10,634. A spot-check of 20 rows
+  before that found 4 real disagreements, 6 wrong pairings and 10 artefacts: read a row against the assembly before acting on it.
   A *kind* or *count* row is worth a look before anything else: either our draft is wrong in a way the bytes do not show
   (an `int` that is a pointer), or the pairing is.
 
@@ -58,6 +61,15 @@ inline member can change what cl does in a caller (0x0042C0E0 is such a case).
 
 The same rewrite runs in `./sc4 submit`: a match that defines types a shared header has is compiled once more with the header, and
 filed in that form when every listed function still matches (`// shared-headers:` line). Where the match is lost the private copy
-stays and the submission says so (`// own-types:`), so nobody tries it again without a reason. The same holds when the form with
+stays and the submission says so (`// own-types:`), so nobody tries it again without a reason. Each `// own-types:` line gives the reason for one type. The same holds when the form with
 the header matches but is not ready alone or fails the integrator's pre-check: the contributor's own form is filed and judged. `SC4_SHARED_HEADERS=0` turns it off.
 Of the 48 files under `submissions/` on that day, 19 defined types that a shared header has.
+
+### What `adopt run` does when things go wrong
+
+- A definition that reaches across an `#if`/`#else`/`#endif` line is not taken (`plan` says so).
+- A fatal error in one source makes cl drop the sources after it in the same call. Those are compiled again without the
+  one that stopped it, in halves when none can be blamed, and are never logged as tried.
+- Ctrl-C or `kill` puts back the sources in work; a second Ctrl-C waits for that. After a hard kill the next `adopt`
+  command puts them back from the journal in `.local/structural/adopt/in-work`.
+- `--limit N --spread` takes a fixed sample over all folders instead of the first N paths.

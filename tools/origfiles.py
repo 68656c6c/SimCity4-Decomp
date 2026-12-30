@@ -124,6 +124,7 @@ def ours(root=None):
 
 def split_params(sig):
     """Parameter types of a demangled signature or of a C++ function header, as a list of strings; None when it has none."""
+    sig = re.sub(r'\b__declspec\s*\([^()]*\)', ' ', sig)       # not the parameter list
     call = re.search(r'\boperator\s*\(\s*\)', sig)
     i = sig.find('(', call.end() if call else 0)
     if i < 0:
@@ -152,6 +153,7 @@ SAME = [(r'\bunsigned long\b|\bunsigned int\b|\buint32_t\b|\bUINT\b|\bDWORD\b|\b
         (r'\b(?:signed )?long\b|\bint32_t\b|\bint\b|\bs32\b', 'i32'),
         (r'\bunsigned short\b|\buint16_t\b|\bu16\b', 'u16'), (r'\bshort\b|\bint16_t\b', 'i16'),
         (r'\bunsigned char\b|\buint8_t\b|\bu8\b', 'u8'), (r'\bsigned char\b|\bint8_t\b', 'i8'),
+        (r'\bunsigned\b', 'u32'), (r'\bundefined4\b', 'i32'),      # plain `unsigned`; Ghidra's name for four bytes
         (r'\bstruct\b|\bclass\b|\benum\b|\b__thiscall\b|\b__cdecl\b|\b__stdcall\b', '')]
 
 
@@ -192,6 +194,12 @@ def compare_params(orig_sig, our_head):
         return 'unknown', ''
     if a and a[-1] == '...':
         return 'unknown', 'variadic'
+    before = re.sub(r'\b__declspec\s*\([^()]*\)', ' ', our_head).split('(')[0]
+    if re.search(r'\b__fastcall\b', before) and '::' in orig_sig.split('(')[0] and len(b) > len(a):
+        # a member written as a free __fastcall function: `this` in ecx comes first, often with a filler for edx behind it
+        b = b[1:]
+        if len(b) == len(a) + 1:
+            b = b[1:]
     if len(a) != len(b):
         return 'count', '%d in the original, %d in ours' % (len(a), len(b))
     na, nb = [norm_type(x) for x in a], [norm_type(x, True) for x in b]

@@ -68,5 +68,23 @@ class Params(unittest.TestCase):
         self.assertEqual(self.verdict('A::Sprintf(char const*, ...)', 'void A::Sprintf(const char *f, ...)'), 'unknown')
 
 
+    def test_plain_unsigned_is_an_integer(self):
+        self.assertEqual(self.verdict('A::Set(unsigned long)', 'void A::Set(unsigned v)'), 'same')
+        self.assertEqual(self.verdict('A::Set(unsigned long, bool)', 'void A::Set(unsigned, bool on)'), 'same')
+        self.assertEqual(self.verdict('A::Set(unsigned char)', 'void A::Set(unsigned char v)'), 'same')
+
+    def test_this_of_a_fastcall_stand_in_is_no_parameter(self):
+        self.assertEqual(self.verdict('A::Get() const', 'uint32_t __fastcall F_00441080(char *p)'), 'same')
+        self.assertEqual(self.verdict('A::Set(bool)', 'char __fastcall F(int self, int _edx, bool on)'), 'same')
+        self.assertEqual(self.verdict('A::Set(bool)', 'char __fastcall F(int self, int a, int b, int c)'), 'count')
+        self.assertEqual(self.verdict('Free(bool)', 'char __fastcall F(int a, int b)'), 'count')       # not a member: nothing hidden
+        self.assertEqual(self.verdict('A::Set(bool, long)', 'void __fastcall A::Set(bool on, long n)'), 'same')
+
+    def test_declspec_is_not_the_parameter_list(self):
+        self.assertEqual(O.split_params('static __declspec(noinline) void Send(bool post, cA *self, uint32_t t)'),
+                         ['bool post', 'cA *self', 'uint32_t t'])
+        self.assertEqual(self.verdict('Send(bool, cA*, unsigned long)', 'static __declspec(noinline) void Send(bool post, cA *self, uint32_t t)'), 'same')
+
+
 if __name__ == '__main__':
     unittest.main()

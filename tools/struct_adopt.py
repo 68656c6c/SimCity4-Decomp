@@ -1,7 +1,7 @@
 """adopt: let sources use a shared header in place of their private copies of its types, without a reader.
 
     adopt plan <header> [--folder game/] [--list F] [--from-include H]    what would be tried; changes nothing
-    adopt run  <header> [--folder game/] [--list F] [--from-include H] [--batch 40] [--jobs 2] [--limit N] [--retry]
+    adopt run  <header> [--folder game/] [--list F] [--from-include H] [--batch 40] [--jobs 2] [--limit N] [--spread] [--retry]
                                                                          rewrite, compare the objects, keep EQUAL, put the rest back
     adopt show <header>                                                  what the runs so far found
 
@@ -12,8 +12,11 @@ that line. `run` then asks the object check of `./sc4 struct check` (before: HEA
 when the verdict is EQUAL. Every other file gets its old bytes back, and its verdict and the first lines of the difference go to
 .local/structural/adopt/<header>.tsv: that list is the work left for a person or a model, with the reason.
 
-A file tried before with the same text and the same header is not tried again (--retry does). Stopping a run (Ctrl-C, an error)
-puts back every file of the batch in work. Headers must be as in HEAD (commit a changed header first). Kept files are ordinary working-tree changes: read the diff, then `./sc4 struct verify`
+--limit takes the first N in path order; with --spread it takes N spread over all folders (the same N every time), which is
+what a sample needs. A file tried before with the same text and the same header is not tried again (--retry does). Stopping a run (Ctrl-C, an error)
+puts back every file in work; a run that was killed outright leaves a journal
+(.local/structural/adopt/in-work) from which the next `adopt` command puts them back. A source the compiler never reached, because
+another one of its group stopped it, is compiled again without that one, and is not counted as tried. Headers must be as in HEAD (commit a changed header first). Kept files are ordinary working-tree changes: read the diff, then `./sc4 struct verify`
 or `register` as for any shard. EQUAL is about the objects, not about the link.
 
 Not taken, with the reason in `plan`: a source the scanner cannot read, a private copy inside a namespace or a function, a copy
@@ -27,6 +30,7 @@ import hashlib
 import json
 import os
 import re
+import signal
 import sys
 import time
 
@@ -116,8 +120,12 @@ def rewrite(raw, header, types, from_include=None, root=None):
         more = sorted(mine - own.get(name, mine))
         if more:
             info['extra'][name] = more
-    cuts = [(a, end_of_line(src.code, e)) for a, e, _ in hits] + ([(swap.start(), swap.end())] if swap else [])
+    cuts = [(a, end_of_line(src.code, e, norm)) for a, e, _ in hits] + ([(swap.start(), swap.end())] if swap else [])
     cuts.sort()
+    for a, e in cuts:
+        if split_conditional(norm[a:e]):
+            info['skip'] = 'a definition reaches across an #if/#else/#endif line'
+            return None, info
     if any(nxt[0] < cur[1] for cur, nxt in zip(cuts, cuts[1:])):
         info['skip'] = 'definitions overlap'
         return None, info
@@ -146,12 +154,31 @@ def rewrite(raw, header, types, from_include=None, root=None):
     return new.encode('latin-1'), info
 
 
-def end_of_line(text, e):
-    """After a definition: the rest of its line too when only blanks follow (text: the code, comments blanked, so that a
-    comment behind the closing `};` goes with it)."""
-    q = text.find('\n', e)
-    q = len(text) if q < 0 else q + 1
-    return q if not text[e:q].strip() else e
+def end_of_line(code, e, text):
+    """After a definition: the rest of its line too when only blanks follow in the code (comments blanked, so that a comment
+    behind the closing `};` goes with it). A block comment that goes on in the next line stays whole."""
+    q = code.find('\n', e)
+    q = len(code) if q < 0 else q + 1
+    rest = re.sub(r'/\*.*?\*/', '', text[e:q])
+    return q if not code[e:q].strip() and '/*' not in rest else e
+
+
+COND = re.compile(r'(?m)^[ \t]*#[ \t]*(if|ifdef|ifndef|else|elif|endif)\b')
+
+
+def split_conditional(part):
+    """True when taking this text out would break a preprocessor conditional: it holds an #else/#elif/#endif of a block that
+    starts before it, or an #if whose #endif comes after it."""
+    depth = 0
+    for m in COND.finditer(part):
+        w = m.group(1)
+        if w.startswith('if'):
+            depth += 1
+        elif depth == 0:
+            return True
+        elif w == 'endif':
+            depth -= 1
+    return depth != 0
 
 
 _declared = {}
@@ -243,11 +270,98 @@ def plan(header, folder='', listed=None, from_include=None, root=None):
     return out, stamp
 
 
+UNSETTLED = ('NOT COMPARED',)
+
+
+def unsettled(verdict, detail):
+    """A result that says nothing about the source itself: the compiler never got to it (another file of its group stopped
+    the compiler), or the check did not run for it. Such a source is tried again, alone if need be, and never counts as tried."""
+    return verdict in UNSETTLED or (verdict == 'ERROR' and detail.strip() in ('', 'no object'))
+
+
+def journal_dir(root=None):
+    return os.path.join(root or ROOT, STORE, 'in-work')
+
+
+def recover(root=None, say=lambda s: None):
+    """Put back sources that a killed run left rewritten: every file a run rewrites has its old bytes in the journal until the
+    run has either kept it or put it back. Returns the paths put back."""
+    d, back = journal_dir(root), []
+    try:
+        names = sorted(os.listdir(d))
+    except OSError:
+        return back
+    for n in names:
+        if not n.endswith('.path'):
+            continue
+        with open(os.path.join(d, n), encoding='utf-8') as f:
+            p = f.read().strip()
+        old = os.path.join(d, n[:-5] + '.old')
+        if os.path.exists(old):                                # written before the path file: complete when the path file is there
+            with open(old, 'rb') as f:
+                raw = f.read()
+            with open(os.path.join(root or ROOT, p), 'wb') as f:
+                f.write(raw)
+            back.append(p)
+            os.remove(old)
+        os.remove(os.path.join(d, n))
+    if back:
+        say('put back %d sources that an earlier run left rewritten: %s' % (len(back), ' '.join(back)[:300]))
+    return back
+
+
+def journal(p, raw, root=None):
+    d = journal_dir(root)
+    os.makedirs(d, exist_ok=True)
+    k = hashlib.sha1(p.encode()).hexdigest()[:16]
+    with open(os.path.join(d, k + '.old'), 'wb') as f:
+        f.write(raw)
+        f.flush()
+        os.fsync(f.fileno())
+    with open(os.path.join(d, k + '.path'), 'w', encoding='utf-8') as f:
+        f.write(p)
+    return k
+
+
+def unjournal(p, root=None):
+    k = hashlib.sha1(p.encode()).hexdigest()[:16]
+    for ext in ('.path', '.old'):
+        try:
+            os.remove(os.path.join(journal_dir(root), k + ext))
+        except OSError:
+            pass
+
+
+class quiet:
+    """No interrupt while files are put back: a second Ctrl-C must not cut that short. The signal is taken afterwards."""
+
+    def __enter__(self):
+        self.got, self.old = [], {}
+        for name in ('SIGINT', 'SIGTERM'):
+            sig = getattr(signal, name, None)
+            try:
+                self.old[sig] = signal.signal(sig, lambda n, f: self.got.append(n))
+            except (ValueError, OSError, TypeError):           # not the main thread, or no such signal here
+                pass
+
+    def __exit__(self, *exc):
+        for sig, h in self.old.items():
+            signal.signal(sig, h)
+        if self.got and exc[0] is None:
+            raise KeyboardInterrupt
+
+
 def run(header, folder='', listed=None, from_include=None, batch=40, jobs=2, limit=0, retry=False, check=None, root=None,
-        say=lambda s: None):
-    """Try the header on every source that qualifies. Returns a Counter of verdicts."""
+        say=lambda s: None, stop_on=(), spread=False):
+    """Try the header on every source that qualifies. Returns a Counter of verdicts.
+
+    A fatal error in one source makes the compiler drop the sources after it in the same call. Those come back without a
+    reason of their own; they are compiled again without the ones that had one, in halves when none had, down to one source.
+    stop_on: exception types of the check that are one source's failure (tried in halves, then noted as NOT COMPARED)
+    unless they are about the whole run (changed headers, no build container): those end it."""
     root = root or ROOT
     check = check or real_check
+    recover(root, say)
     todo, stamp = plan(header, folder, listed, from_include, root)
     seen = load_log(header, root)
     count = collections.Counter()
@@ -257,35 +371,76 @@ def run(header, folder='', listed=None, from_include=None, batch=40, jobs=2, lim
             count['SKIPPED'] += 1
             continue
         k = key_of(raw, stamp, from_include)
-        if not retry and p in seen and seen[p][2] == k:
+        if not retry and p in seen and seen[p][2] == k and not unsettled(seen[p][3], seen[p][5]):
             count['TRIED BEFORE'] += 1
             continue
         work.append((p, raw, new, info, k))
+    if spread:                                                 # a fixed order that mixes the folders: a fair sample with --limit
+        work.sort(key=lambda w: hashlib.sha1(w[0].encode()).hexdigest())
     if limit:
         work = work[:limit]
-    for i in range(0, len(work), batch):
-        part = work[i:i + batch]
-        kept = set()
+
+    def attempt(part):
+        """{path: (verdict, detail)}; EQUAL files stay rewritten, every other one has its old bytes again when this returns."""
+        kept, got = set(), {}
         try:
             for p, raw, new, info, k in part:
+                journal(p, raw, root)
                 with open(os.path.join(root, p), 'wb') as f:
                     f.write(new)
-            say('batch %d: %d sources' % (i // batch + 1, len(part)))
             got = check([p for p, *_ in part], jobs, say)
-            rows = []
-            for p, raw, new, info, k in part:
-                verdict, detail = got.get(p, ('NOT COMPARED', 'the check returned nothing for it'))
-                count[verdict] += 1
-                if verdict == 'EQUAL':
-                    kept.add(p)
-                rows.append((time.strftime('%Y-%m-%d %H:%M:%S'), p, k, verdict, ' '.join(info['removed']), detail))
-            write_log(header, rows, root)
+            kept = {p for p, *_ in part if got.get(p, ('',))[0] == 'EQUAL'}
         finally:
-            for p, raw, new, info, k in part:
-                if p not in kept:
-                    with open(os.path.join(root, p), 'wb') as f:
-                        f.write(raw)
+            with quiet():
+                for p, raw, new, info, k in part:
+                    if p not in kept:
+                        with open(os.path.join(root, p), 'wb') as f:
+                            f.write(raw)
+                    unjournal(p, root)
+        return {p: got.get(p, ('NOT COMPARED', 'the check returned nothing for it')) for p, *_ in part}
+
+    old_term = None
+    try:                                                       # a plain `kill` ends the run like Ctrl-C: files are put back
+        old_term = signal.signal(signal.SIGTERM, lambda n, f: (_ for _ in ()).throw(KeyboardInterrupt()))
+    except (ValueError, OSError, AttributeError):
+        pass
+    try:
+        for i in range(0, len(work), batch):
+            queue = [work[i:i + batch]]
+            say('batch %d: %d sources' % (i // batch + 1, len(queue[0])))
+            while queue:
+                part = queue.pop(0)
+                try:
+                    got = attempt(part)
+                except stop_on as e:
+                    if not splittable(e):
+                        raise
+                    got = {p: ('NOT COMPARED', str(e)) for p, *_ in part}
+                again = [x for x in part if unsettled(*got[x[0]])] if len(part) > 1 else []
+                rows = []
+                for p, raw, new, info, k in part:
+                    if (p, raw, new, info, k) in again:
+                        continue
+                    verdict, detail = got[p]
+                    count[verdict] += 1
+                    rows.append((time.strftime('%Y-%m-%d %H:%M:%S'), p, k, verdict, ' '.join(info['removed']), detail))
+                write_log(header, rows, root)
+                if again and len(again) < len(part):           # some had a reason of their own: the rest without them
+                    say('  %d sources were not reached by the compiler: again without the %d that stopped it' % (
+                        len(again), len(part) - len(again)))
+                    queue.insert(0, again)
+                elif again:                                    # nobody to blame: halves
+                    say('  %d sources without a result: in halves' % len(again))
+                    queue[:0] = [again[:len(again) // 2], again[len(again) // 2:]]
+    finally:
+        if old_term is not None:
+            signal.signal(signal.SIGTERM, old_term)
     return count
+
+
+def splittable(e):
+    """A failure of the check that may be one source's (its flags line, say), not the whole run's."""
+    return not re.match(r'headers changed|the build container did not run|git ', str(e))
 
 
 def header_index(root=None):
@@ -307,8 +462,8 @@ def for_submission(raw, still_matches, root=None):
     """Shared headers in place of the private copies of a new source, as far as it keeps matching.
 
     still_matches(bytes) compiles and grades a text: True when every function that matched still does. Returns (bytes, taken,
-    kept): the text to file, the headers it now includes, and {type: header} of private copies that stay because with the
-    header the match is lost. First all headers at once; if that fails, one after the other, keeping what holds."""
+    kept): the text to file, the headers it now includes, and {type: (header, why its private copy stays)}. First all headers
+    at once; if that fails, one after the other, keeping what holds."""
     root = root or ROOT
     index = header_index(root)
     src = cxx.Source(raw.decode('latin-1').replace('\r\n', '\n'))
@@ -316,6 +471,7 @@ def for_submission(raw, still_matches, root=None):
     heads = sorted({index[t] for t in mine if t in index}, key=lambda h: (-len(header_types(h, root)[0]), h))
     if not heads or src.unread:
         return raw, [], {}
+    why = {}
 
     def apply(text, hs):
         done = []
@@ -324,18 +480,20 @@ def for_submission(raw, still_matches, root=None):
             if new is not None and info['removed']:
                 text = new
                 done.append(h)
+            elif info['skip']:
+                why.setdefault(h, 'not tried: ' + info['skip'])
         return text, done
     text, taken = apply(raw, heads)
-    if not taken:
-        return raw, [], {}
-    if not still_matches(text):
+    if taken and not still_matches(text):
         text, taken = raw, []
         for h in heads:
             new, done = apply(text, [h])
             if done and still_matches(new):
                 text, taken = new, taken + done
+            elif done:
+                why[h] = 'with the shared header the match is lost'
     left = {cxx.bare(n) for n in cxx.Source(text.decode('latin-1').replace('\r\n', '\n')).types}
-    return text, taken, {t: index[t] for t in sorted(mine & left) if t in index}
+    return text, taken, {t: (index[t], why.get(index[t], 'not tried')) for t in sorted(mine & left) if t in index}
 
 
 def main(argv):
@@ -347,7 +505,7 @@ def main(argv):
     p.add_argument('--from-include')
     for o, d in (('--batch', 40), ('--jobs', 2), ('--limit', 0)):
         p.add_argument(o, type=int, default=d)
-    for o in ('--retry', '--json'):
+    for o in ('--retry', '--json', '--spread'):
         p.add_argument(o, action='store_true')
     a = p.parse_args(argv)
     listed = None
@@ -357,6 +515,7 @@ def main(argv):
     d = {'command': a.command, 'header': a.header}
     out = []
     if a.command == 'plan':
+        recover(say=lambda s: print(s, file=sys.stderr, flush=True))
         rows, _ = plan(a.header, a.folder, listed, a.from_include)
         ready = [r for r in rows if r[2] is not None]
         why = collections.Counter(re.sub(r'^\w+ (carries|is defined|also declares).*', r'a type \1 ...', r[3]['skip'])
@@ -377,14 +536,20 @@ def main(argv):
         from structwork import trees
         try:
             n = run(a.header, a.folder, listed, a.from_include, a.batch, a.jobs, a.limit, a.retry,
-                    say=lambda s: print(s, file=sys.stderr, flush=True))
-        except trees.Fail as e:                                # the batch in work is back as it was
-            print('error: %s\nThe check compares with HEAD: commit changed headers first, then run again.' % e)
+                    say=lambda s: print(s, file=sys.stderr, flush=True), stop_on=(trees.Fail,), spread=a.spread)
+        except trees.Fail as e:                                # the sources in work are back as they were
+            print('error: %s' % e)
+            if str(e).startswith('headers changed'):
+                print('The check compares with HEAD: commit changed headers first, then run again.')
             return 1
+        except KeyboardInterrupt:
+            print('stopped: the sources in work are back as they were; what was settled before is in the log')
+            return 130
         d.update(verdicts=dict(n), seconds=round(time.time() - t0, 1))
         out.append(', '.join('%d %s' % (v, k) for k, v in n.most_common()) or 'nothing to try')
         out.append('kept: the EQUAL ones, as working-tree changes. The others are as they were; reasons in %s' % os.path.relpath(log_path(a.header), ROOT))
     else:
+        recover(say=lambda s: print(s, file=sys.stderr, flush=True))
         rows = load_log(a.header)
         n = collections.Counter(r[3] for r in rows.values())
         d.update(verdicts=dict(n), rows=[r[1:] for r in rows.values() if r[3] != 'EQUAL'])
