@@ -1,0 +1,1 @@
+006F94F0	68656c6c	struct-copy forms (one-member struct for the list head in end()/Contains, and for the id array pointer inside the loop, 16 forms): the head compare stays in ecx (0.014), or with the re-read ebx/ebp stay swapped (0.214)
