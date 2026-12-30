@@ -1,0 +1,1 @@
+006F4080	alfrothull	No gain, 0.027 as before. About 12,000 random small changes of the recorded draft: operand order, order of statements, temporaries in or out, one variable for two values, forms of declarations and of a += b, extra parentheses. None scores better, so a next try needs a new idea about types or control flow, not more small changes.
