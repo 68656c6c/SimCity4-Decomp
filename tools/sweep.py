@@ -34,12 +34,20 @@ stl        One variant per STLport set-up that submissions use (SETUPS), for eve
            header. Which set-up the original build had is an open decision of the owner (issue 102).
            `census` is the evidence for that decision: every integrated source that includes an STL header, compared
            with itself under another set-up by the object check of `./sc4 struct check` (nothing is written to the tree).
+           Each source falls in one class: no effect (the code of every function its object has under both set-ups is
+           the same), EQUAL with an effect, DIFFERENT (functions that match today would break), UNDECIDED, ERROR. Only
+           sources with an effect are read, and an EQUAL is never proof of the build's set-up.
 mathclass  cS3DVector3, cS3DMatrix3 and cS3DTransform have no shared header; the integrated sources hold hundreds of
            private texts. For a draft that defines one of them, each variant swaps in another text: those of integrated
-           functions from the same original source file first, then the --top most common ones (default 5).
+           functions from the same original source file first, then the --top most common ones (default 5). The
+           declarations of its source that a text refers to (globals, typedefs, helpers) come along. `plan` leaves out,
+           with the reason, a text that lacks a member, constructor or operator the draft uses, where names show it.
+           A text that only declares what the draft's own text defines in the class is marked "changes what is
+           inline: read against the assembly": its function is no longer the same code.
 
 Verdicts: MATCH, BETTER, SAME, WORSE (against `base`), ERROR (does not compile or binds nothing; detail has the first
 line), BODY-DIFF, UNBOUND. BETTER means a lower rel in one compile, nothing more: the variant may still be wrong code.
+A mathclass BETTER that changes what is inline is shown with that note, never as a plain BETTER.
 """
 import argparse
 import collections
@@ -316,28 +324,54 @@ def spread(items, n):
 
 
 CENSUS = os.path.join(STORE, 'stl_census.tsv')
-CENSUS_ORDER = ('EQUAL', 'DIFFERENT', 'UNDECIDED', 'ERROR')
+NO_EFFECT, WITH_EFFECT, NOT_RECORDED = 'NO EFFECT', 'EQUAL with an effect', 'EQUAL, effect not recorded'
+CENSUS_ORDER = (NO_EFFECT, WITH_EFFECT, 'DIFFERENT', 'UNDECIDED', 'ERROR')
+
+
+def census_class(verdict, effect=''):
+    """The class of one compared source. effect: 'none' when the code of every function that the object has under both
+    set-ups is the same (bytes, relocations and the names they point at), 'code: <functions>' when some differs, '' when
+    that was not recorded. An EQUAL without an effect says nothing about the set-up; every other verdict stands."""
+    if verdict != 'EQUAL':
+        return verdict
+    return NO_EFFECT if effect == 'none' else WITH_EFFECT if effect else NOT_RECORDED
+
+
+def census_check(texts, jobs=2, say=lambda s: None):
+    """{path: (verdict, detail, effect)} from the object check of `struct check` (HEAD against the given texts, which are
+    not in the working tree). The effect comes from structwork.objeq.code_effect, which reads the two objects' code
+    sections function by function before the check removes them."""
+    from structwork import trees
+    _, res = trees.compare('HEAD', None, jobs, False, say, only=([], sorted(texts)), texts=texts)
+    out = {}
+    for r in res:
+        changed = r.get('effect')
+        effect = '' if changed is None else 'none' if not changed else 'code: ' + ' '.join(n[:80] for n in changed[:6]) + (
+            ' ... %d functions' % len(changed) if len(changed) > 6 else '')
+        out[r['path']] = (r['verdict'], '; '.join((r.get('diff') or []) + (r.get('unsure') or []))[:400], effect)
+    return out
 
 
 def census_log(root=None):
-    """{set-up: {source: (verdict, detail)}}: the last row of every source."""
+    """{set-up: {source: (verdict, detail, effect)}}: the last row of every source. Rows written before the effect was
+    recorded have five fields; their effect is ''."""
     out = collections.defaultdict(dict)
     try:
         with open(os.path.join(root or ROOT, CENSUS), encoding='utf-8') as f:
             for line in f:
                 r = line.rstrip('\n').split('\t')
                 if len(r) >= 5:
-                    out[r[1]][r[2]] = (r[3], r[4])
+                    out[r[1]][r[2]] = (r[3], r[4], r[5] if len(r) > 5 else '')
     except OSError:
         pass
     return out
 
 
 def census_run(setup, limit=0, even=False, batch=40, jobs=2, retry=False, check=None, root=None, say=lambda s: None):
-    """Compare integrated STL sources with themselves under `setup`; one row per source in stl_census.tsv."""
+    """Compare integrated STL sources with themselves under `setup`; one row per source in stl_census.tsv (time, set-up,
+    source, verdict, detail, effect). Returns a Counter of classes (census_class)."""
     if check is None:
-        import struct_adopt
-        check = lambda texts: struct_adopt.real_check(texts, jobs, say)   # noqa: E731
+        check = lambda texts: census_check(texts, jobs, say)   # noqa: E731
     done = {} if retry else census_log(root).get(setup, {})
     todo = [p for p in stl_sources(root) if p not in done]
     todo = spread(todo, limit) if even else todo[:limit or None]
@@ -352,9 +386,10 @@ def census_run(setup, limit=0, even=False, batch=40, jobs=2, retry=False, check=
         res = check(texts)
         rows = []
         for p in texts:
-            v = res.get(p, ('ERROR', 'no result'))
-            rows.append((time.strftime('%Y-%m-%d %H:%M'), setup, p, v[0], v[1]))
-            count[v[0]] += 1
+            v = tuple(res.get(p, ('ERROR', 'no result'))) + ('',)
+            effect = v[2] if isinstance(v[2], str) else ''
+            rows.append((time.strftime('%Y-%m-%d %H:%M'), setup, p, v[0], v[1], effect))
+            count[census_class(v[0], effect)] += 1
         append(CENSUS, rows, root)
         say('%s: %d of %d compared' % (setup, min(i + batch, len(todo)), len(todo)))
     return count
@@ -398,16 +433,32 @@ def clashes(emits, side):
 
 
 def census_report(results, units=None, emits=None, wants=None):
-    """Lines for the owner. results: {set-up: {source: (verdict, detail)}}; units: {source: original file}; emits:
-    {source: instance names}; wants: {set-up: [integrated sources a pending file needs under it]}."""
+    """Lines for the owner. results: {set-up: {source: (verdict, detail[, effect])}}; units: {source: original file}; emits:
+    {source: instance names}; wants: {set-up: [integrated sources a pending file needs under it]}. Everything that is
+    read from the numbers comes from the sources where the set-up has an effect (census_class)."""
     units, emits, wants = units or {}, emits or {}, wants or {}
     out = []
     for setup in [s for s in SETUPS if s in results] + sorted(set(results) - set(SETUPS)):
         res = results[setup]
-        n = collections.Counter(v for v, _ in res.values())
+        cls = {p: census_class(v[0], v[2] if len(v) > 2 else '') for p, v in res.items()}
+        n = collections.Counter(cls.values())
+        order = CENSUS_ORDER + (NOT_RECORDED,) * bool(n[NOT_RECORDED]) + tuple(sorted(set(n) - set(CENSUS_ORDER) - {NOT_RECORDED}))
         out.append('%s against plain: %d sources compared; %s' % (
-            setup, len(res), ', '.join('%d %s' % (n[v], v) for v in CENSUS_ORDER + tuple(sorted(set(n) - set(CENSUS_ORDER))) if n[v] or v in CENSUS_ORDER)))
-        diff = sorted(p for p, (v, _) in res.items() if v == 'DIFFERENT')
+            setup, len(res), ', '.join('%d %s' % (n[v], 'no effect' if v == NO_EFFECT else v) for v in order)))
+        acts = n[WITH_EFFECT] + n['DIFFERENT']
+        if acts:
+            out.append('  reading, from the %d sources where %s has an effect: %d keep every linked byte, %d are DIFFERENT. An EQUAL does '
+                       'not show which set-up the build had: plain gives the same bytes.' % (acts, setup, n[WITH_EFFECT], n['DIFFERENT']))
+        else:
+            out.append('  no source where %s has an effect: nothing can be read from this about the set-up.' % setup)
+        if n['DIFFERENT']:
+            out.append('  the %d DIFFERENT sources hold functions that match today and would break under %s.' % (n['DIFFERENT'], setup))
+        if n[NO_EFFECT]:
+            out.append('  the %d sources with no effect say nothing: the code of every function they have under both set-ups is the same.' % n[NO_EFFECT])
+        if n[NOT_RECORDED]:
+            out.append('  %d EQUAL rows are from before the effect was recorded (effect not recorded): they are left out of the reading; '
+                       '`census run %s --retry` compares them again.' % (n[NOT_RECORDED], setup))
+        diff = sorted(p for p, c in cls.items() if c == 'DIFFERENT')
         if not diff:
             continue
         sets = collections.Counter(tuple(p.split('/')[2:4]) for p in diff)
@@ -416,17 +467,17 @@ def census_report(results, units=None, emits=None, wants=None):
         out.append('  DIFFERENT by set: ' + ', '.join('%s %d of %d' % (s, c, sum(v for k, v in allsets.items() if k[0] == s)) for s, c in top.most_common()))
         out.append('  DIFFERENT by folder (first 15): ' + ', '.join('%s %d of %d' % ('/'.join(k), c, allsets[k]) for k, c in sets.most_common(15)))
         per = collections.defaultdict(collections.Counter)
-        for p, (v, _) in res.items():
-            if v in ('EQUAL', 'DIFFERENT') and units.get(p):
-                per[units[p]][v] += 1
-        only_d = sorted(u for u, c in per.items() if c['DIFFERENT'] and not c['EQUAL'])
-        only_e = sorted(u for u, c in per.items() if c['EQUAL'] and not c['DIFFERENT'])
-        mixed = sorted((u for u, c in per.items() if c['EQUAL'] and c['DIFFERENT']), key=lambda u: -sum(per[u].values()))
+        for p, c in cls.items():
+            if c in (WITH_EFFECT, 'DIFFERENT') and units.get(p):
+                per[units[p]][c] += 1
+        only_d = sorted(u for u, c in per.items() if c['DIFFERENT'] and not c[WITH_EFFECT])
+        only_e = sorted(u for u, c in per.items() if c[WITH_EFFECT] and not c['DIFFERENT'])
+        mixed = sorted((u for u, c in per.items() if c[WITH_EFFECT] and c['DIFFERENT']), key=lambda u: -sum(per[u].values()))
         unknown = sum(1 for p in diff if not units.get(p))
-        out.append('  by original source file: %d files only DIFFERENT, %d only EQUAL, %d with both; %d DIFFERENT sources have no known original file'
+        out.append('  by original source file: %d files only DIFFERENT, %d only EQUAL with an effect, %d with both; %d DIFFERENT sources have no known original file'
                    % (len(only_d), len(only_e), len(mixed), unknown))
         out += ['    only DIFFERENT  %-60s %d' % (u, per[u]['DIFFERENT']) for u in only_d[:20]]
-        out += ['    both            %-60s %d DIFFERENT, %d EQUAL' % (u, per[u]['DIFFERENT'], per[u]['EQUAL']) for u in mixed[:20]]
+        out += ['    both            %-60s %d DIFFERENT, %d EQUAL with an effect' % (u, per[u]['DIFFERENT'], per[u][WITH_EFFECT]) for u in mixed[:20]]
         side = {p: 'plain' for p in diff}
         side.update({p: setup for p in wants.get(setup, ()) if p not in side})
         both = sorted(p for p in wants.get(setup, ()) if p in diff)
@@ -438,9 +489,12 @@ def census_report(results, units=None, emits=None, wants=None):
         out.append('  instances emitted by DIFFERENT sources (any new file under %s that emits one would clash): %d names' % (setup, len(sens)))
         out += ['    %4d sources  %s' % (c, n[:150]) for n, c in sens.most_common(10)]
     out += ['reading guide:',
-            '  nearly all EQUAL: the build was configured that way; the set-up can be the rule for every file.',
-            '  a split by original source file: some files had it and others not; the rule is per file, and the instances listed above are its link risk.',
-            '  mostly DIFFERENT: the build did not have this set-up; the pending matches that need it have another cause.']
+            '  EQUAL is never proof that the build had the set-up: the plain source gives the same linked bytes, so EQUAL only says the set-up does no harm there.',
+            '  no effect: the set-up changes no code of any function the object has under both set-ups (at most which out-of-line instances it emits); such a source says nothing and is not read.',
+            '  EQUAL with an effect: the set-up reaches code of this source and every linked byte stays; the set-up could be applied here, no more than that.',
+            '  DIFFERENT: functions that match today and would break under the set-up. For these the build did not have it; they are the only sources that decide anything.',
+            '  DIFFERENT split by original source file: a rule per file is possible only for files without a DIFFERENT source, and the instances listed above are its link risk.',
+            '  UNDECIDED, ERROR and rows whose effect was not recorded count for nothing either way.']
     return out
 
 
@@ -460,8 +514,69 @@ def norm(text):
     return ' '.join(cxx.tokens(cxx.bare_text(cxx.clean(text)[0])))
 
 
+WORD = re.compile(r'[A-Za-z_]\w*')
+INLINE_NOTE = 'changes what is inline: read against the assembly'
+OPERATOR = re.compile(r'\boperator\s*(\(\s*\)|\[\s*\]|[^\s\w(]+|\s[\w \t*&:<>]+?)\s*\(')
+OP_CHARS = '=+*/<>&|!^%-'
+
+
+def declared_above(src, raw, upto):
+    """{name: (position, text)} of what a source declares at file level above `upto`: declarations (globals, typedefs,
+    prototypes), types, #defines, and free functions (an inline one whole, another one as a prototype)."""
+    out = {}
+
+    def line(a, e):                                           # with a comment that ends the line (addresses stand there)
+        m = re.compile(r'[ \t]*//[^\n]*').match(raw, e)
+        return raw[a:m.end() if m else e].strip('\n') + '\n'
+    for name, text in src.decls.items():
+        at = src.code.find(text)
+        if 0 <= at < upto:
+            lead = len(text) - len(text.lstrip())
+            out.setdefault(name, (at + lead, line(at + lead, at + len(text))))
+    for name, (_, _, a, e) in src.types.items():
+        if e <= upto:
+            out[name] = (a, line(a, e))
+    for m in cxx.DEFINE.finditer(src.mask):
+        if m.start() < upto:
+            out.setdefault(m.group(1), (m.start(), raw[m.start():m.end()] + '\n'))
+    placed = {id(f) for v in src.placed.values() for f in v}
+    for f in src.funcs:
+        if f['e'] <= upto and f['qual'] and '::' not in f['qual'] and WORD.fullmatch(f['qual']):
+            whole = f['inline'] and id(f) not in placed
+            out.setdefault(func_name(src, f), (f['a'], line(f['a'], f['e']) if whole else raw[f['a']:f['b']].strip() + ';\n'))
+    return out
+
+
+def func_name(src, f):
+    """The name of a file-level function as written (its `qual` has no address suffix)."""
+    return cxx.decl_name(src.mask[f['a']:f['b']]) or f['qual']
+
+
+def outer_words(text):
+    """The identifiers of a class text that can mean something outside it: not the names of its own members, which hide
+    a global of the same name, unless the text writes ::name."""
+    mask = cxx.clean(text)[1]
+    inner = {x for names, _ in cxx.members(class_body(text)[1]) for x in names}
+    return {w for w in set(WORD.findall(mask)) if w not in inner or re.search(r'(?<![\w>])::\s*%s\b' % re.escape(w), mask)}
+
+
+def needs_of(src, raw, a, e):
+    """{name: (position, text)}: what the class text raw[a:e] uses of the declarations above it in its source, and what
+    those use in turn. The type itself is not among them."""
+    table = declared_above(src, raw, a)
+    own = {n for n, (_, _, x, _) in src.types.items() if x == a}
+    out, todo = {}, [outer_words(raw[a:e])]
+    while todo:
+        for w in todo.pop():
+            if w in table and w not in out and w not in own:
+                out[w] = table[w]
+                todo.append(set(WORD.findall(cxx.clean(table[w][1])[1])))
+    return out
+
+
 def math_texts(root=None, types=MATH):
-    """{type: {normalised text: [count, a text as written, {sources}]}} over the integrated sources."""
+    """{type: {normalised text: [count, a text as written, {sources}, the source of that text, what it needs]}} over the
+    integrated sources. What it needs: needs_of, the declarations of its source that the text as written refers to."""
     out = {t: {} for t in types}
     top = os.path.join(root or ROOT, 'reconstruction', 'src')
     for d, _, files in sorted(os.walk(top)):
@@ -472,9 +587,13 @@ def math_texts(root=None, types=MATH):
             text = read(p, root)
             if not any(t in text for t in types):
                 continue
-            for name, (_, _, a, e) in cxx.Source(text).types.items():
+            src = cxx.Source(text)
+            for name, (_, _, a, e) in src.types.items():
                 if cxx.bare(name) in out:
-                    slot = out[cxx.bare(name)].setdefault(norm(text[a:e]), [0, text[a:e], set()])
+                    key = norm(text[a:e])
+                    slot = out[cxx.bare(name)].get(key)
+                    if slot is None:
+                        slot = out[cxx.bare(name)][key] = [0, text[a:e], set(), p, needs_of(src, text, a, e) if len(src.code) == len(text) else {}]
                     slot[0] += 1
                     slot[2].add(p)
     return out
@@ -485,26 +604,199 @@ def renamed(text, names):
     return re.sub(r'[A-Za-z_]\w*', lambda m: names.get(cxx.bare(m.group(0)), m.group(0)) if cxx.bare(m.group(0)) in MATH else m.group(0), text)
 
 
+def class_body(text):
+    """(bases, body) of one class text; body '' when it has none."""
+    mask = cxx.clean(text)[1]
+    b = mask.find('{')
+    if b < 0:
+        return '', ''
+    return mask[:b].partition(':')[2].strip(), text[b + 1:cxx.close(mask, b) - 1]
+
+
+def arity(tokens):
+    """(least, most) arguments of a parameter list given as the tokens between its brackets."""
+    if not tokens or tokens == ['void']:
+        return 0, 0
+    depth, most, defaults = 0, 1, 0
+    for t in tokens:
+        depth += (t in '([{') - (t in ')]}')
+        if depth == 0 and t == ',':
+            most += 1
+        if depth == 0 and t == '=':
+            defaults += 1
+    return most - defaults, most
+
+
+def methods(name, body):
+    """{(method, most arguments): (least arguments, defined in the class text?)} of a class body; a constructor is called
+    by the class's name, an operator `operator+=`. What is not read as a function is left out."""
+    out = {}
+    for _, toks in cxx.members(body):
+        toks = list(toks)
+        if '(' not in toks or toks[0] in ('class', 'struct', 'union', 'enum', 'typedef', 'friend'):
+            continue
+        i = toks.index('(')
+        if 'operator' in toks[:i + 1]:
+            k = toks.index('operator')
+            if toks[k + 1:k + 3] == ['(', ')']:
+                i = k + 3
+            if i >= len(toks) or toks[i] != '(':
+                continue
+            what = 'operator' + ' '.join(toks[k + 1:i]).replace(' ', '') if not WORD.fullmatch(toks[k + 1]) else 'operator ' + ' '.join(toks[k + 1:i])
+        elif i and WORD.fullmatch(toks[i - 1]):
+            what = ('~' if i > 1 and toks[i - 2] == '~' else '') + toks[i - 1]
+        else:
+            continue
+        depth, j = 0, i
+        for j in range(i, len(toks)):
+            depth += (toks[j] == '(') - (toks[j] == ')')
+            if depth == 0:
+                break
+        least, most = arity(toks[i + 1:j])
+        out[what, most] = (least, '{' in toks[j:])
+    return out
+
+
+def args_at(mask, at):
+    """Number of arguments of the bracket that opens at mask[at], None when it does not close."""
+    depth, n, some = 0, 1, False
+    for i in range(at, len(mask)):
+        c = mask[i]
+        if c in '([{':
+            depth += 1
+        elif c in ')]}':
+            depth -= 1
+            if depth == 0:
+                return n if some else 0
+        elif depth == 1 and c == ',':
+            n += 1
+        elif not c.isspace():
+            some = True
+        if depth > 1:
+            some = True
+    return None
+
+
+def lacks(name, own, new, rest, scopes):
+    """'' or why a draft cannot compile with the class text `new` in place of its own text `own` of the type it calls
+    `name`, as far as names show it. rest: the draft without `own`, masked; scopes: [(text, body)] of its file-level
+    functions and types, each whole and from its opening brace (a variable is looked for where it is declared).
+    Only what names show counts: a member reached through a variable declared with the type, or a member of the own text
+    that the draft writes only after . or -> (so no other type of the file declares it; a type from a header could); a
+    constructor call with a number of arguments no constructor takes; an operator of the own text applied to a variable
+    declared with the type."""
+    bases, body = class_body(new)
+    if not body or bases:                                     # a base class may hold anything
+        return ''
+    n = re.escape(name)
+    words = set(WORD.findall(cxx.clean(new)[1]))
+    own_members = {x for names, _ in cxx.members(class_body(own)[1]) for x in names}
+    used = set(re.findall(r'\b%s\s*::\s*(\w+)' % n, rest)) - {name, 'operator'}
+    values = []                                               # per scope: the variables declared with the type, by value or reference, arrays apart
+    for text, _ in scopes:
+        value = set(re.findall(r'\b%s\b(?:\s+const\b)?\s*&?\s*(\w+)\s*(?=[;,)=\[])' % n, text))
+        pointer = set(re.findall(r'\b%s\b(?:\s+const\b)?\s*\*\s*(?:const\s+)?(\w+)\s*(?=[;,)=\[])' % n, text))
+        used |= {m for v, m in re.findall(r'\b(\w+)\s*\.\s*(\w+)', text) if v in value}
+        used |= {m for v, m in re.findall(r'\b(\w+)\s*->\s*(\w+)', text) if v in pointer}
+        values.append(value - set(re.findall(r'\b%s\b(?:\s+const\b)?\s*&?\s*(\w+)\s*\[' % n, text)))
+    gone = sorted(m for m in used if m not in words)
+    if gone:
+        return 'lacks a member the draft uses: ' + ' '.join(gone)
+    # a member of the own text that the draft only ever writes after . or ->, so that no other type of the file declares it
+    lone = sorted(m for m in set(re.findall(r'(?:\.|->)\s*(\w+)', rest)) if m in own_members and m not in words and
+                  len(re.findall(r'\b%s\b' % re.escape(m), rest)) == len(re.findall(r'(?:\.|->)\s*%s\b' % re.escape(m), rest)))
+    if lone:
+        return 'lacks a member the draft reaches and no other type of its file declares: ' + ' '.join(lone)
+    have = methods(name, body)
+    ctors = [(least, most) for (what, most), (least, _) in have.items() if what == name]
+    want = set()
+    for m in re.finditer(r'(?<![\w~:])(?<!::\s)%s\s*\(' % n, rest):
+        if not re.search(r'(?:::|~|\boperator|\bstruct|\bclass)\s*$', rest[:m.start()]):
+            k = args_at(rest, m.end() - 1)
+            if k is not None:
+                want.add(k)
+    for _, text in scopes:
+        if re.search(r'(?:^|[;{}])\s*%s\s+\w+\s*(?:\[[^\]]*\]\s*)*;' % n, text):
+            want.add(0)
+        for m in re.finditer(r'(?:^|[;{}])\s*%s\s+\w+\s*\(' % n, text):
+            k = args_at(text, m.end() - 1)
+            if k:
+                want.add(k)
+    bad = sorted(k for k in want if k != 1 and not ((k == 0 and not ctors) or any(a <= k <= b for a, b in ctors)))
+    if bad:
+        return 'lacks a constructor the draft uses: ' + ', '.join('%d arguments' % k if k else 'no arguments' for k in bad)
+    if any(what.startswith('operator ') for what, _ in have):      # a conversion may stand in for an operator
+        return ''
+    mine = {what[8:] for what, _ in methods(name, class_body(own)[1]) if what.startswith('operator') and not what.startswith('operator ')}
+    theirs = {what[8:] for what, _ in have if what.startswith('operator')}
+    free = {re.sub(r'\s', '', x) for x in OPERATOR.findall(rest)}
+    gone = []
+    for op in sorted(mine - theirs - free - {'='}):
+        if op in ('[]', '()'):
+            pat = r'\b(\w+)\s*' + re.escape(op[0])
+        else:
+            pat = r'\b(\w+)\s*%s(?![%s])' % (re.escape(op), re.escape(OP_CHARS))
+        hit = [m for (text, _), value in zip(scopes, values) for m in re.finditer(pat, text)
+               if m.group(1) in value and (op != '()' or not re.search(r'\b%s\b[\s&]*$' % n, text[:m.start()]))
+               and (op[0] not in OP_CHARS or text[m.end(1):m.end()].strip() == op)]
+        if hit:
+            gone.append(op)
+    return 'lacks an operator the draft uses: ' + ' '.join(gone) if gone else ''
+
+
+def declared_only(name, own, new):
+    """['Class()', 'Set(3)', ...]: constructors and methods that the draft's own text defines in the class and the new
+    text only declares. Such a variant does not compile the same function any more."""
+    old, now = methods(name, class_body(own)[1]), methods(name, class_body(new)[1])
+    return sorted('%s(%s)' % (what, most or '') for (what, most), (_, inline) in old.items() if inline and (what, most) in now and not now[what, most][1])
+
+
 def math_variants(draft, texts, near=(), top=5, cap=12):
-    """[(name, text, info)]: for each math type the draft defines, the draft with another text of that type. near: sources
-    of integrated functions from the same original file, whose texts come first (at most cap per type)."""
+    """([(name, text, info)], [(name, reason)]): for each math type the draft defines, the draft with another text of that
+    type, and the texts left out because the draft cannot compile with them (lacks). near: sources of integrated
+    functions from the same original file, whose texts come first (at most cap per type). The declarations of its source
+    that a text refers to and the draft does not have stand right above it (info `with`); a text that only declares what
+    the draft's own text has inline carries INLINE_NOTE (info `note`, `declared_only`)."""
     src = cxx.Source(draft)
     if src.unread or len(src.code) != len(draft):
-        return []
+        return [], []
     mine = {cxx.bare(n): (n, a, e) for n, (_, _, a, e) in src.types.items() if cxx.bare(n) in texts}
     names = {b: n for b, (n, _, _) in mine.items()}
-    out = []
+    known = set(src.types) | set(src.decls) | set(src.macros) | {f['qual'] for f in src.funcs} | {func_name(src, f) for f in src.funcs}
+    out, skipped = [], []
     for t in [t for t in MATH if t in mine]:
         name, a, e = mine[t]
         ranked = sorted(texts[t].items(), key=lambda kv: (-kv[1][0], kv[0]))
         first = [kv for kv in ranked if kv[1][2] & set(near)]
         picks = first[:cap] + [kv for kv in ranked[:top] if kv not in first[:cap]]
         own = norm(draft[a:e])
-        for key, (count, text, srcs) in (k for k in picks if k[0] != own):
-            tag = hashlib.sha1(key.encode()).hexdigest()[:6]
-            out.append(('m_%s_%s' % (t[4:], tag), draft[:a] + renamed(text, names) + draft[e:],
-                        {'type': t, 'count': count, 'near': bool(srcs & set(near)), 'from': sorted(srcs)[0]}))
-    return out
+        rest = src.mask[:a] + ' ' * (e - a) + src.mask[e:]
+        scopes = [(rest[f['a']:f['e']], rest[f['b']:f['e']]) for f in src.funcs] + [(rest[x:y], '') for n, (_, _, x, y) in src.types.items() if n != name]
+        for key, (count, text, srcs, home, needs) in (k for k in picks if k[0] != own):
+            tag = 'm_%s_%s' % (t[4:], hashlib.sha1(key.encode()).hexdigest()[:6])
+            new = renamed(text, names)
+            why = lacks(name, draft[a:e], new, rest, scopes)
+            if why:
+                skipped.append((tag, why))
+                continue
+            take, todo = {}, [outer_words(text)]
+            while todo:                                       # only what is reached without passing through a name the draft has
+                for w in todo.pop():
+                    if w in needs and w not in take and w not in known and names.get(cxx.bare(w), w) not in known:
+                        take[w] = needs[w]
+                        todo.append(set(WORD.findall(cxx.clean(needs[w][1])[1])))
+            above = ''.join(renamed(x, names) for _, x in sorted(take.values()))
+            if re.search(r'\b%s\b' % re.escape(name), cxx.clean(above)[1]):       # a global of the type itself: announce the type
+                key_word = re.match(r'\s*(class|struct|union)\b', new)
+                above = '%s %s;\n' % (key_word.group(1), name) * bool(key_word) + above
+            info = {'type': t, 'count': count, 'near': bool(srcs & set(near)), 'from': home}
+            if take:
+                info['with'] = sorted(take, key=str.lower)
+            only = declared_only(name, draft[a:e], new)
+            if only:
+                info.update(note=INLINE_NOTE, declared_only=only)
+            out.append((tag, draft[:a] + above + new + draft[e:], info))
+    return out, skipped
 
 
 def near_sources(va, units, placed):
@@ -581,7 +873,7 @@ def variants_of(kind, row, draft, ctx, opt):
     if kind == 'stl':
         return stl_variants(draft), []
     near = ['reconstruction/' + s for s in near_sources(va, ctx['units'], ctx['placed'])]
-    return math_variants(draft, ctx['texts'], near, opt.get('top', 5), opt.get('cap', 12)), []
+    return math_variants(draft, ctx['texts'], near, opt.get('top', 5), opt.get('cap', 12))
 
 
 def context(kind, root=None):
@@ -628,7 +920,7 @@ def run(kind, rows, ctx, opt, grade=None, root=None, retry=False, say=lambda s: 
             else:
                 res, errors = grade(path)
                 verdict, rel, detail = judge(va, res, errors, base, info.get('bodies', ()))
-                detail = '; '.join(x for x in (detail, ' '.join('%s=%s' % (k, v) for k, v in sorted(info.items()) if k != 'graded')) if x)
+                detail = '; '.join(x for x in (info.get('note'), detail, ' '.join('%s=%s' % (k, v) for k, v in sorted(info.items()) if k not in ('graded', 'note'))) if x)
             append(os.path.join(STORE, kind + '.tsv'), [(time.strftime('%Y-%m-%d %H:%M'), va, name, verdict,
                                                          '' if base is None else base, rel, key_of(text), detail)], root)
             count[verdict] += 1
@@ -653,12 +945,16 @@ def show(kind, root=None):
     last = collections.OrderedDict(((r[1], r[2]), r) for r in rows)
     n = collections.Counter(r[3] for r in last.values())
     out = ['%s: %d variants of %d functions; %s' % (kind, len(last), len({k[0] for k in last}), ', '.join('%d %s' % (c, v) for v, c in n.most_common()) or 'nothing run yet')]
+    noted = sum(1 for r in last.values() if r[3] == 'BETTER' and INLINE_NOTE in r[7])
+    if noted:
+        out[0] += ' (%d of them %s)' % (noted, INLINE_NOTE.replace('changes', 'change'))
     best = {}
     for (va, name), r in last.items():
         if r[3] in ('MATCH', 'BETTER') and (va not in best or float(r[5]) < float(best[va][5])):
             best[va] = r
     for va, r in sorted(best.items()):
-        out.append('  %s %-6s rel %s -> %s  %s/%s/%s/%s_%s.cpp' % (va, r[3], r[4], r[5], STORE.replace(os.sep, '/'), kind, va, va, r[2]))
+        verdict = '%s (%s)' % (r[3], INLINE_NOTE) if r[3] == 'BETTER' and INLINE_NOTE in r[7] else r[3]
+        out.append('  %s %-6s rel %s -> %s  %s/%s/%s/%s_%s.cpp' % (va, verdict, r[4], r[5], STORE.replace(os.sep, '/'), kind, va, va, r[2]))
     if best:
         out.append('each line is one compile of a generated file: read it, `./sc4 check` it, and file it with `./sc4 submit` if it holds')
     return out
@@ -683,9 +979,13 @@ def plan_lines(kind, planned, limit=40):
         c = collections.Counter(info['type'] for _, v, _ in planned for _, _, info in v)
         out.append('  ' + ', '.join('%s %d' % (t, c[t]) for t in MATH) + '; %d from the same original file' % sum(
             1 for _, v, _ in planned for _, _, info in v if info['near']))
+        left = collections.Counter(re.sub(r':.*', '', why).strip() for _, _, s in planned for _, why in s)
+        out += ['  left out: %d %s' % (n, why) for why, n in left.most_common()]
+        marked = sum(1 for _, v, _ in planned for x in v if x[2].get('note'))
+        out += ['  %d variants %s (marked *)' % (marked, INLINE_NOTE.replace('changes', 'change'))] * bool(marked)
     for r, v, skipped in planned[:limit]:
         out.append('  %s %-5s rel %-5s %d variants%s' % (r['va'], r['status'], r.get('rel', ''), len(v), ''.join(
-            [': ' + ' '.join(x[0] for x in v[:6]) + (' ...' if len(v) > 6 else '')] * bool(v))))
+            [': ' + ' '.join(x[0] + '*' * bool(x[2].get('note')) for x in v[:6]) + (' ...' if len(v) > 6 else '')] * bool(v))))
     if len(planned) > limit:
         out.append('  ... (%d more; --json lists all)' % (len(planned) - limit))
     return out
@@ -761,7 +1061,7 @@ def census_main(a, p, say):
         except Exception as e:      # the build container is not there, or the object check stopped
             print('census: the object check did not run: %s' % e)
             return 1
-        print(', '.join('%d %s' % (c, v) for v, c in count.most_common()) or 'nothing left to compare')
+        print(', '.join('%d %s' % (c, 'no effect' if v == NO_EFFECT else v) for v, c in count.most_common()) or 'nothing left to compare')
     if what not in ('run', 'show'):
         p.error('census plan|run|show')
     results = census_log()

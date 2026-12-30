@@ -101,24 +101,48 @@ the set-ups found in `submissions/`. A draft with an allocator class of its own 
 
 `census run` compares every such source with itself under the other set-up, using the object check of
 `./sc4 struct check` (HEAD against a text that is not written to the tree). Results go to
-`.local/sweep/stl_census.tsv`; a run can be stopped and continued. `--limit N --spread` takes a sample over all
+`.local/sweep/stl_census.tsv` (time, set-up, source, verdict, detail, effect); a run can be stopped and continued. `--limit N --spread` takes a sample over all
 folders. `census plan` writes the list to `.local/sweep/stl/census.txt`.
+
+Every compared source falls in one class:
+
+| Class | Meaning |
+|---|---|
+| no effect | verdict EQUAL, and the code of every function that the object has under both set-ups is the same: size, bytes, relocations and the names they point at. At most the set of out-of-line instances changed. |
+| EQUAL with an effect | verdict EQUAL, and the code of at least one such function differs (an unused copy, or a call that goes to another name for the same address) |
+| DIFFERENT | something the build links differs: functions that match today would break under the set-up |
+| UNDECIDED, ERROR | nothing differs but something could not be compared; the source does not compile under the set-up |
+
+The effect is read by `structwork.objeq.code_effect` from the two objects of the check, before they are removed: all
+code sections of both, linked or not, paired by COMDAT name (or section name). A function that only one side has is not
+counted. Rows written before the effect was recorded have no sixth field; `census show` counts them as
+"EQUAL, effect not recorded" and leaves them out of the reading (`census run <set-up> --retry` compares them again).
 
 `census show` is the report for the decision. For each set-up:
 
-- how many sources are EQUAL, DIFFERENT, UNDECIDED and ERROR;
+- how many sources are in each class;
+- the reading, drawn only from the sources where the set-up has an effect (EQUAL with an effect, and DIFFERENT);
 - the DIFFERENT ones by set and by folder;
-- the same by original source file: how many original files have only DIFFERENT sources, only EQUAL ones, or both;
+- the same by original source file: how many original files have only DIFFERENT sources, only sources that are EQUAL
+  with an effect, or both;
 - template instances (names from `reconstruction/place/src/<stem>.map`) that a source staying `plain` and an
   integrated source that a pending file needs under the set-up would both emit, and the instances that DIFFERENT
   sources emit at all. One name with two bodies is the link risk of a per-file rule.
 
 How to read it:
 
-- nearly all EQUAL: the build was configured that way; the set-up can be the rule for every file.
-- a split by original source file: some files had it and others not; the rule is per file, and the listed instances
-  are its link risk.
-- mostly DIFFERENT: the build did not have this set-up; the pending matches that need it have another cause.
+- EQUAL is never proof that the build had the set-up. The plain source gives the same linked bytes, so EQUAL only says
+  that the set-up does no harm in that source. "Nearly all EQUAL" decides nothing.
+- no effect: the set-up does not reach the code of the source at all. Such a source says nothing and is not read. A
+  tester's comparison of 200 sources per set-up (issue 1) found the objects' code sections identical in 60 (hooks) and
+  46 (proxy); the census itself has not been run again since it records the effect.
+- EQUAL with an effect: the set-up reaches code of the source and every linked byte stays. The set-up could be applied
+  there; no more than that.
+- DIFFERENT: functions that match today and would break under the set-up. For these the build did not have it. They
+  are the only sources that decide anything.
+- DIFFERENT split by original source file: a rule per file is possible only for files without a DIFFERENT source, and
+  the listed instances are its link risk.
+- UNDECIDED, ERROR and rows whose effect was not recorded count for nothing either way.
 
 ## mathclass: texts of the vector classes
 
@@ -126,7 +150,31 @@ How to read it:
 inline operators are written decides the float code of a near miss. For a draft that defines one of the three, each
 variant puts another text in its place, under the draft's name for the type: first the texts of integrated functions
 from the same original source file (at most `--cap` per type), then the `--top` (5) most common ones. One type changes
-per variant. A text that lacks a member the draft uses ends as ERROR.
+per variant.
+
+The declarations of its source that a text refers to come along and stand right above the text: globals
+(`g_unsetComponent_...`, `DAT_...`), typedefs, `#define`s, other types, prototypes and inline helper functions, and what
+those need in turn. Only what stands above the class in its source counts, what the draft declares under the same name
+is not repeated, and a name that is a member of the class itself is not looked up. A global of the swapped type gets the
+type announced first (`struct cS3DVector3;`). The variant's `with` field lists what came along.
+
+`plan` leaves out, and counts with the reason, a text the draft cannot compile with, as far as names show it:
+
+| Reason | Found by |
+|---|---|
+| lacks a member the draft uses | `v.name` or `p->name` where `v` or `p` is declared with the type in the same function or class, or `Type::name`; the name occurs nowhere in the text |
+| lacks a member the draft reaches and no other type of its file declares | a member of the draft's own text that the draft writes only after `.` or `->`; a type from a header could still have it |
+| lacks a constructor the draft uses | `Type(a, b, c)`, `Type v(a, b);` or `Type v;` with a number of arguments that no constructor of the text takes (one argument always passes) |
+| lacks an operator the draft uses | an operator of the draft's own text, applied to a variable declared with the type, that the text does not define (and no conversion operator, no operator outside the class) |
+
+A text with a base class is never left out. What names do not show still ends as ERROR.
+
+A text that only declares a constructor or method which the draft's own text defines in the class changes what the
+compiler can expand in the function: the function is then no longer the same code, and a lower rel can be wrong code
+(004BEB70: the default constructor of `cS3DVector3` only declared, so the caller no longer stores the global). Such a
+variant carries the note "changes what is inline: read against the assembly" and the list `declared_only`: `plan` marks
+it with `*`, its result row begins with the note, and `show` prints `BETTER (changes what is inline: read against the
+assembly)` instead of a plain BETTER and counts these apart.
 
 This is the harness only: nothing has been run, and no text is known to be better than another.
 
@@ -138,7 +186,7 @@ Open game functions with a draft: 210.
 |---|---|---|---|
 | bodies | 115 | 502 (678 without the cap) | 281 bodies: 38 `name`, 170 `tagged`, 73 `unknown`; 78 variants graded, 424 written only; 26 callees left out |
 | stl | 118 | 354 | 3 per draft |
-| mathclass | 57 | 663 | cS3DVector3 385, cS3DMatrix3 128, cS3DTransform 150; 157 from the same original file |
+| mathclass | 37 | 160 | cS3DVector3 125, cS3DMatrix3 22, cS3DTransform 13; 46 from the same original file. 503 texts left out for 57 functions: 347 lack a member the draft uses, 86 a member it reaches, 51 a constructor, 19 an operator. 57 variants carry declarations of their source; 2 change what is inline |
 | stl census | 4,262 sources | 3 comparisons each | |
 
 Class texts in the integrated sources: cS3DVector3 484 definitions in 329 texts, cS3DMatrix3 104 in 60, cS3DTransform

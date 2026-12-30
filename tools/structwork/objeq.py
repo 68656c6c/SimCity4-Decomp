@@ -376,6 +376,28 @@ class Compare:
         self.was_defined = sorted({s.name for t in a.sections for s in t.symbols if s.external})
 
 
+def code_effect(a, b):
+    """(functions on both sides, [those whose code differs]) of two Sides: every code section that both objects have, linked
+    or not, by its COMDAT name (or its section name), compared in size, bytes and relocations with what they point at. A
+    function only one side has is not counted. Names are compared, not addresses: a call that goes to another name is a
+    difference here even when both names stand for one address."""
+    def table(side):
+        o, d = side.o, collections.defaultdict(list)
+
+        def to(q):
+            s = side.section(q)
+            if s is None:
+                return q.name, q.value
+            return (s.label(), q.value) if s.is_comdat or s.is_code else (s.name, 0)     # where in plain data: not code
+        for s in o.sections:
+            if s.is_code and not s.is_meta and s.size:
+                d[s.label() if s.is_comdat else s.name].append((s.size, s.data, [(r[0], r[2]) + to(o.symbols[r[1]]) for r in s.relocs]))
+        return d
+    x, y = table(a), table(b)
+    both = sorted(set(x) & set(y))
+    return len(both), [n for n in both if sorted(x[n], key=repr) != sorted(y[n], key=repr)]
+
+
 _names = None
 
 
@@ -390,6 +412,10 @@ def job(args):
     except Exception as e:                                   # never let a reading error pass as equal
         return dict(path=path, verdict='UNDECIDED', diff=[], unsure=['cannot read the objects: %r' % e], extra=[], ren={},
                     bind={}, kind={}, static=[], weak=[], functions=0, unbound={}, undefined=[], defined=[], was_defined=[])
-    return dict(path=path, verdict=c.verdict, diff=c.diff, unsure=c.unsure, note=c.note, extra=c.extra, functions=c.functions, unplaced=c.unplaced,
+    try:
+        both, changed = code_effect(c.a, c.b)
+    except Exception:                                        # not known: never "no effect"
+        both, changed = 0, None
+    return dict(path=path, both=both, effect=changed, verdict=c.verdict, diff=c.diff, unsure=c.unsure, note=c.note, extra=c.extra, functions=c.functions, unplaced=c.unplaced,
                 ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, static=c.static, weak=c.weak, undefined=c.undefined, defined=c.defined, had=c.had, unbound=c.unbound,
                 was_defined=c.was_defined)
