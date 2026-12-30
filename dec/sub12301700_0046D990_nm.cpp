@@ -141,7 +141,7 @@ public:
 	cRZTimer(int mode);                                 // 0x0088FEDF
 	~cRZTimer();
 	void GetElapsedTime(float &milliseconds);             // 0x00890377
-	void Restart();                                       // 0x0089058F
+	void Start();                                         // 0x0089058F
 	void Stop();                                          // 0x008905F0
 private:
 	char pad_0x00[0x18];
@@ -646,7 +646,7 @@ bool cSC4DispatchVehicleView::Update(SC4DrawContext *context)
 				marker.position = transform.position;
 			}
 		}
-		sTimer.Restart();
+		sTimer.Start();
 	}
 	return true;
 }
