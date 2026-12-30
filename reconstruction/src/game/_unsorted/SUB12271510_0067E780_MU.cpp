@@ -3,149 +3,10 @@
 #include <string>
 #include <vector>
 #include "gzcom.h"
+#include "cIGZVariant.h"
+#include "cRZString.h"
 #pragma intrinsic(memcmp)
 
-// codegen-only: novtable on both interfaces (without either one the string constructors store the interface vtable first: 0.041, and 0067F0D0 no longer matches)
-class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class __declspec(novtable) cIGZString : public cIGZUnknownNV
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-	virtual void Copy(const cIGZString &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Append(const cIGZString &src) = 0;
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual void Sprintf(const char *format, ...) = 0;
-};
-
-
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
-	cRZString(const char *src);   // 0x00408480
-	cRZString(const char *src, uint32_t length) : std::string(src, length), refCount(0) {}
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src) : std::string(src), refCount(0) {}
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-
-	bool EndsWith(const char *suffix, uint32_t length);   // 0x0090E478
-	bool SplitTokenDelimited(char delimiter);   // 0x0090E5DC, drops the text up to the delimiter
-	void MakeLower();
-	cRZString *Assign(const cRZString &src);   // 0x00424380 (out-of-line operator=)
-	cRZString Mid(uint32_t position, uint32_t count) const;   // 0x0090EA57
-	bool BeginsWith(const char *prefix, uint32_t length);   // 0x0090E443
-	cRZString SplitToken(const char *delimiters);   // 0x0090E98C (d16)
-	bool SplitTokenDelimited(char delimiter, cRZString &token);   // 0x0090F335, moves it to token
-	void LTrim();   // 0x0090E869
-	void Trim();   // 0x0090E8A6
-	cRZString Left(uint32_t count) const;   // 0x0090F45F
-	cRZString Right(uint32_t count) const;   // 0x0090F4B3
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
-
-
-class cIGZVariant : public cIGZUnknownNV
-{
-public:
-	virtual void vfn_0x0c_0067E780(); virtual void vfn_0x10_0067E780(); virtual void vfn_0x14_0067E780(); virtual void vfn_0x18_0067E780(); virtual void vfn_0x1c_0067E780(); virtual void vfn_0x20_0067E780(); virtual void vfn_0x24_0067E780(); virtual void vfn_0x28_0067E780();
-	virtual void SetBool(bool value);   // +0x2c
-	virtual void vfn_0x30_0067E780(); virtual void vfn_0x34_0067E780();
-	virtual void SetUint8(uint8_t value);   // +0x38
-	virtual void vfn_0x3c_0067E780(); virtual void vfn_0x40_0067E780();
-	virtual void SetSint8(int8_t value);   // +0x44
-	virtual void vfn_0x48_0067E780(); virtual void vfn_0x4c_0067E780();
-	virtual void SetUint16(uint16_t value);   // +0x50
-	virtual void vfn_0x54_0067E780(); virtual void vfn_0x58_0067E780();
-	virtual void SetSint16(int16_t value);   // +0x5c
-	virtual void vfn_0x60_0067E780(); virtual void vfn_0x64_0067E780();
-	virtual void SetUint32(uint32_t value);   // +0x68
-	virtual void vfn_0x6c_0067E780(); virtual void vfn_0x70_0067E780();
-	virtual void SetSint32(int32_t value);   // +0x74
-	virtual void vfn_0x78_0067E780(); virtual void vfn_0x7c_0067E780();
-	virtual void SetUint64(uint64_t value);   // +0x80
-	virtual void vfn_0x84_0067E780(); virtual void vfn_0x88_0067E780();
-	virtual void SetSint64(int64_t value);   // +0x8c
-	virtual void vfn_0x90_0067E780(); virtual void vfn_0x94_0067E780();
-	virtual void SetFloat32(float value);   // +0x98
-	virtual void vfn_0x9c_0067E780(); virtual void vfn_0xa0_0067E780(); virtual void vfn_0xa4_0067E780(); virtual void vfn_0xa8_0067E780(); virtual void vfn_0xac_0067E780(); virtual void vfn_0xb0_0067E780(); virtual void vfn_0xb4_0067E780(); virtual void vfn_0xb8_0067E780(); virtual void vfn_0xbc_0067E780(); virtual void vfn_0xc0_0067E780(); virtual void vfn_0xc4_0067E780(); virtual void vfn_0xc8_0067E780(); virtual void vfn_0xcc_0067E780(); virtual void vfn_0xd0_0067E780(); virtual void vfn_0xd4_0067E780(); virtual void vfn_0xd8_0067E780(); virtual void vfn_0xdc_0067E780();
-	virtual void SetString(const cIGZString &value);   // +0xe0
-	virtual void vfn_0xe4_0067E780(); virtual void vfn_0xe8_0067E780(); virtual void vfn_0xec_0067E780(); virtual void vfn_0xf0_0067E780(); virtual void vfn_0xf4_0067E780(); virtual void vfn_0xf8_0067E780(); virtual void vfn_0xfc_0067E780(); virtual void vfn_0x100_0067E780(); virtual void vfn_0x104_0067E780(); virtual void vfn_0x108_0067E780(); virtual void vfn_0x10c_0067E780(); virtual void vfn_0x110_0067E780(); virtual void vfn_0x114_0067E780(); virtual void vfn_0x118_0067E780(); virtual void vfn_0x11c_0067E780(); virtual void vfn_0x120_0067E780(); virtual void vfn_0x124_0067E780(); virtual void vfn_0x128_0067E780(); virtual void vfn_0x12c_0067E780(); virtual void vfn_0x130_0067E780(); virtual void vfn_0x134_0067E780(); virtual void vfn_0x138_0067E780(); virtual void vfn_0x13c_0067E780(); virtual void vfn_0x140_0067E780(); virtual void vfn_0x144_0067E780(); virtual void vfn_0x148_0067E780(); virtual void vfn_0x14c_0067E780(); virtual void vfn_0x150_0067E780(); virtual void vfn_0x154_0067E780(); virtual void vfn_0x158_0067E780(); virtual void vfn_0x15c_0067E780(); virtual void vfn_0x160_0067E780(); virtual void vfn_0x164_0067E780(); virtual void vfn_0x168_0067E780(); virtual void vfn_0x16c_0067E780();
-	virtual void RefBool(const bool *values, uint32_t count);   // +0x170
-	virtual void vfn_0x174_0067E780();
-	virtual void RefUint8(const uint8_t *values, uint32_t count);   // +0x178
-	virtual void vfn_0x17c_0067E780();
-	virtual void RefSint8(const int8_t *values, uint32_t count);   // +0x180
-	virtual void vfn_0x184_0067E780();
-	virtual void RefUint16(const uint16_t *values, uint32_t count);   // +0x188
-	virtual void vfn_0x18c_0067E780();
-	virtual void RefSint16(const int16_t *values, uint32_t count);   // +0x190
-	virtual void vfn_0x194_0067E780();
-	virtual void RefUint32(const uint32_t *values, uint32_t count);   // +0x198
-	virtual void vfn_0x19c_0067E780();
-	virtual void RefSint32(const int32_t *values, uint32_t count);   // +0x1a0
-	virtual void vfn_0x1a4_0067E780();
-	virtual void RefUint64(const uint64_t *values, uint32_t count);   // +0x1a8
-	virtual void vfn_0x1ac_0067E780();
-	virtual void RefSint64(const int64_t *values, uint32_t count);   // +0x1b0
-	virtual void vfn_0x1b4_0067E780();
-	virtual void RefFloat32(const float *values, uint32_t count);   // +0x1b8
-};
 struct cIGZPersistDBSerialRecord_0067E780;
 // whole text of a text record, with the current read position
 struct cTextReader_0067E780 {
@@ -209,7 +70,7 @@ static bool ParseVariant_0067E780(const cRZString &text, cIGZVariant &value)
 			string = string.Right(string.size() - 1);
 		if (string.EndsWith("\"", 1))
 			string = string.Left(string.size() - 1);
-		value.SetString(string);
+		value.SetValString(string);
 		return true;
 	}
 	default:
@@ -218,35 +79,35 @@ static bool ParseVariant_0067E780(const cRZString &text, cIGZVariant &value)
 			if (kind == 10)
 			{
 				float number = static_cast<float>(RZStringToDouble_0067E780(rest.c_str()));
-				value.SetFloat32(number);
+				value.SetValFloat32(number);
 			}
 			else if (kind == 1)
 			{
 				rest.LTrim();
 				rest.MakeLower();
 				bool flag = rest.BeginsWith("true", 4);
-				value.SetBool(flag);
+				value.SetValBool(flag);
 			}
 			else if (kind != 8 && kind != 9)
 			{
 				uint32_t number = ParseNumber_0067E780(rest.c_str());
 				switch (kind)
 				{
-				case 2: value.SetUint8(static_cast<uint8_t>(number)); break;
-				case 3: value.SetSint8(static_cast<int8_t>(number)); break;
-				case 4: value.SetUint16(static_cast<uint16_t>(number)); break;
-				case 5: value.SetSint16(static_cast<int16_t>(number)); break;
-				case 6: value.SetUint32(number); break;
-				case 7: value.SetSint32(number); break;
+				case 2: value.SetValUint8(static_cast<uint8_t>(number)); break;
+				case 3: value.SetValSint8(static_cast<int8_t>(number)); break;
+				case 4: value.SetValUint16(static_cast<uint16_t>(number)); break;
+				case 5: value.SetValSint16(static_cast<int16_t>(number)); break;
+				case 6: value.SetValUint32(number); break;
+				case 7: value.SetValSint32(number); break;
 				}
 			}
 			else
 			{
 				uint64_t number = ParseNumber64_0067E780(rest.c_str());
 				if (kind == 8)
-					value.SetUint64(number);
+					value.SetValUint64(number);
 				else
-					value.SetSint64(number);
+					value.SetValSint64(number);
 			}
 		}
 		else

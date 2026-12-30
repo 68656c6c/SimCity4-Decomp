@@ -1,3 +1,4 @@
+#include "cRZVariant.h"
 #define SLOT_NAME_(a, b) a##b
 #define SLOT_NAME(a, b) SLOT_NAME_(a, b)
 #define SLOT virtual void SLOT_NAME(vslot, __COUNTER__)();
@@ -18,14 +19,6 @@ public:
 	SLOT SLOT
 	virtual void Release();
 	virtual cIGZWin *AsIGZWin();   // +0x0c
-};
-class cRZVariant
-{
-public:
-	cRZVariant();                       // 0x9166D4
-	~cRZVariant();                      // 0x915EB5
-	void SetValUint8(unsigned char value);   // 0x91665C
-	char data[0x14];
 };
 class cPropertyVariant_0068AE30   // the property's value: one entry or an array
 {

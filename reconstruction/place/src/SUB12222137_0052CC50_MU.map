@@ -43,7 +43,7 @@ R ??_C@_03FGJNCFCJ@?$DMB?$DO?$AA@
 R ??_C@_04JHIGKANO@?$DM?1B?$DO?$AA@
 R __real@3f800000
 R ??_C@_04LCGGILGG@Arta?$AA@
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
 N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F
 N ??_C@_06NLEJKIPA@sc4?3?1?1?$AA@ ??_C@_06NLEJKIPA@sc4?3?1?1?$AA@$00A97F00
 N __real@3f800000 __real@3f800000$00A97C30

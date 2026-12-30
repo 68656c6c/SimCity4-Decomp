@@ -1,25 +1,8 @@
 #include <string>
 #include <vector>
 #include "gzcom.h"
+#include "cRZString.h"
 //@@block 00796380
-class __declspec(novtable) cIGZStringNV_00796380
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-class cRZString : public cIGZStringNV_00796380, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-protected:
-	uint32_t refCount;
-};
 struct cSpinTimer
 {
 	cSpinTimer(int units);      // 0x0088FEDF
@@ -48,9 +31,6 @@ public:
 	virtual void vfn_base0_00796380();
 	char pad_0x4[0xd8 - 0x4];
 };
-
-
-
 
 class cSC4WinAnimationRecorder_00796380 : public cGZWinBase_00796380
 {

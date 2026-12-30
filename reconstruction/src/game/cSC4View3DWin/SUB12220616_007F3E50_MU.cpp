@@ -1,14 +1,8 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZVariant.h"
 struct cGZMessage { unsigned type, data1, data2, data3; };
 struct sKeyOrButtonEvent_007F3E50 { int field_0x00; int x, y; };           // data3 of message 0x1B
-class cRZVariant                                                 // TODO(layout): 0x14 bytes, opaque here
-{
-public:
-	cRZVariant(unsigned value);                      // 0x915D6D
-	virtual ~cRZVariant();                           // 0x915EB5
-	char pad_0x04[0x10];
-};
 class cRZCmdLine_007F3E50                                                 // TODO(layout): 0x3C bytes, opaque here
 {
 public:
@@ -150,9 +144,9 @@ bool cSC4View3DWin_007F3E50::DoMessage(cGZMessage &message)
 				cRZAutoRefCount<cIGZTriggerParameters_007F3E50> parameters;
 				cISC4TriggerSystem_007F3E50 *triggers = gTriggerSystem_007F3E50;
 				triggers->CreateParameters(parameters.AsPPVoid());
-				parameters->Add(cRZVariant(command[1]));
-				parameters->Add(cRZVariant(command[2]));
-				parameters->Add(cRZVariant(command[3]));
+				parameters->Add(cRZVariant((uint32_t)command[1]));
+				parameters->Add(cRZVariant((uint32_t)command[2]));
+				parameters->Add(cRZVariant((uint32_t)command[3]));
 				gTriggerSystem_007F3E50->Trigger(command[0], parameters, 0);
 				return true;
 			}

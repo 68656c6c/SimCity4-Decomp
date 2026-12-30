@@ -51,7 +51,7 @@ R ?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV1
 R ??4cRZString@@QAEAAV0@ABV0@@Z
 R ??_C@_02DPKJAMEF@?$CFd?$AA@
 R ??_C@_02PCIJFNDE@?$AN?6?$AA@
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
 N ?Position@cRZFile@@UAEHXZ ?Position@cRZFile@@UAEHXZ$F
 N ?Write@cRZFile@@UAE_NPBXI@Z ?Write@cRZFile@@UAE_NPBXI@Z$F
 N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F

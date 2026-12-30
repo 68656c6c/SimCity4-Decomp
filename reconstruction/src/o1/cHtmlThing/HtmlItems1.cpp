@@ -7,6 +7,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "cRZString.h"
 
 struct cHtmlCtx
 {
@@ -124,8 +125,6 @@ protected:
 	std::vector<cHtmlItem10 *> cells;   // +0x28  TODO(layout)
 };
 
-
-
 // The three width and height updates are visible to the caller: Layout keeps the
 // cell's area pointer in edx across the calls of MaxHeight.
 #pragma code_seg(".text$009097D9")
@@ -229,14 +228,6 @@ void cHtmlRow::Layout(cHtmlCtx *ctx, cHtmlTable *table, int row, bool place, boo
 // in 0x900000-0x90A000. Class and member names are inferred; offsets are exact.
 #include <string>
 #define FLD(T, off) (*(T *)((char *)this + (off)))
-class cRZString
-{
-public:
-	char pad_0xad0[4];
-	std::string str;
-	char pad_0xad1[0x14 - 4 - sizeof(std::string)];
-	cRZString *Assign(const cRZString &other);   // 0x00424380
-};
 class cIGZUnknownLike_009006B4
 {
 public:
@@ -309,13 +300,13 @@ char cHtmlThing_009006B4::GetByte2A()
 #pragma code_seg(".text$009006F2")
 void cHtmlThing_009006B4::Get40(cRZString *out, int *outInt)
 {
-	out->Assign(FLD(cRZString, 0x40));
+	*out = FLD(cRZString, 0x40);
 	*outInt = FLD(int, 0x54);
 }
 #pragma code_seg(".text$0090070F")
 void cHtmlThing_009006B4::Get58(cRZString *out, int *outInt)
 {
-	out->Assign(FLD(cRZString, 0x58));
+	*out = FLD(cRZString, 0x58);
 	*outInt = FLD(int, 0x6c);
 }
 #pragma code_seg(".text$009007A1")
@@ -323,10 +314,10 @@ bool cHtmlThing_009006B4::GetB8(cRZString *out)
 {
 	if (FLD(cRZString *, 0xb8))
 	{
-		out->Assign(*FLD(cRZString *, 0xb8));
+		*out = *FLD(cRZString *, 0xb8);
 		return true;
 	}
-	out->str.erase();
+	out->erase();
 	return false;
 }
 #pragma code_seg(".text$009081BB")

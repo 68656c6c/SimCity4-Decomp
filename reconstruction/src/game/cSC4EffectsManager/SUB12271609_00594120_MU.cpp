@@ -3,6 +3,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZString.h"
 #define SLOT_00594120(n) virtual void vfn_##n();
 #define SLOT4_00594120(n) SLOT_00594120(n##0) SLOT_00594120(n##4) SLOT_00594120(n##8) SLOT_00594120(n##c)
 struct cS3DVector3_00594120
@@ -78,7 +79,6 @@ extern cISC4OccupantManager_00594120 *g_b43d0c_00594120;
 struct SC4ViewUtilities_00594120 { void ViewportPositionToRay(int x, int y, cS3DVector3_00594120 &origin, cS3DVector3_00594120 &direction); };   // 0x007F9080
 extern SC4ViewUtilities_00594120 *g_b43dd8_00594120;
 bool RemoveOccupantCallback_00594120(cISC4Occupant_00594120 *occupant, void *context);   // 0x0058F140, calls DoOccupantRemoved_00594120
-class cIGZString : public cIGZUnknown { public: SLOT_00594120(0x0c) SLOT_00594120(0x10) virtual const char *ToChar() const; };   // +0x14
 class cIGZMessage2_00594120 : public cIGZUnknown
 {
 public:

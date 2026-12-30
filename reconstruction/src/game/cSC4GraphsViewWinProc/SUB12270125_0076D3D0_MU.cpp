@@ -3,37 +3,11 @@
 #include <map>
 #include <string>
 #include <vector>
+#include "cIGZVariant.h"
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
-// codegen-only: novtable on both interface bases, plain form tested: without it the default constructor of
-// cRZString is called instead of expanded (rel 0.044)
-class __declspec(novtable) cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void** ppv) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class __declspec(novtable) cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char* s) = 0;
-	virtual void FromChar(const char* s, uint32_t len) = 0;
-	virtual const char* ToChar() const = 0;
-	virtual const char* Data() const = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const cRZString& src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
-	cRZString& operator=(const cRZString& s) { std::string::operator=(s); return *this; }
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void** ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char* s);
-	virtual void FromChar(const char* s, uint32_t len);
-	virtual const char* ToChar() const;
-	virtual const char* Data() const;
-protected:
-	uint32_t refCount;
-};
 class cSLString_0076D3D0 : public cRZString
 {
 public:
@@ -456,122 +430,6 @@ public:
 	virtual void vfn_0x38_0076D3D0();
 	virtual void SetFillColor(uint32_t color, uint32_t line);   // 0x3c
 	virtual void SetLineColor(uint32_t color, uint32_t line);   // 0x40
-};
-class cIGZVariant
-{
-public:
-	virtual void vfn_0x00_0076D3D0();
-	virtual void vfn_0x04_0076D3D0();
-	virtual void vfn_0x08_0076D3D0();
-	virtual void vfn_0x0c_0076D3D0();
-	virtual uint32_t GetCount();   // 0x10
-	virtual void vfn_0x14_0076D3D0();
-	virtual void vfn_0x18_0076D3D0();
-	virtual void vfn_0x1c_0076D3D0();
-	virtual void vfn_0x20_0076D3D0();
-	virtual void vfn_0x24_0076D3D0();
-	virtual void vfn_0x28_0076D3D0();
-	virtual void vfn_0x2c_0076D3D0();
-	virtual void vfn_0x30_0076D3D0();
-	virtual void vfn_0x34_0076D3D0();
-	virtual void vfn_0x38_0076D3D0();
-	virtual void vfn_0x3c_0076D3D0();
-	virtual void vfn_0x40_0076D3D0();
-	virtual void vfn_0x44_0076D3D0();
-	virtual void vfn_0x48_0076D3D0();
-	virtual void vfn_0x4c_0076D3D0();
-	virtual void vfn_0x50_0076D3D0();
-	virtual void vfn_0x54_0076D3D0();
-	virtual void vfn_0x58_0076D3D0();
-	virtual void vfn_0x5c_0076D3D0();
-	virtual void vfn_0x60_0076D3D0();
-	virtual void vfn_0x64_0076D3D0();
-	virtual void vfn_0x68_0076D3D0();
-	virtual void vfn_0x6c_0076D3D0();
-	virtual void vfn_0x70_0076D3D0();
-	virtual void vfn_0x74_0076D3D0();
-	virtual void vfn_0x78_0076D3D0();
-	virtual void vfn_0x7c_0076D3D0();
-	virtual void vfn_0x80_0076D3D0();
-	virtual void vfn_0x84_0076D3D0();
-	virtual void vfn_0x88_0076D3D0();
-	virtual void vfn_0x8c_0076D3D0();
-	virtual void vfn_0x90_0076D3D0();
-	virtual void vfn_0x94_0076D3D0();
-	virtual void vfn_0x98_0076D3D0();
-	virtual void vfn_0x9c_0076D3D0();
-	virtual void vfn_0xa0_0076D3D0();
-	virtual void vfn_0xa4_0076D3D0();
-	virtual void vfn_0xa8_0076D3D0();
-	virtual void vfn_0xac_0076D3D0();
-	virtual void vfn_0xb0_0076D3D0();
-	virtual void vfn_0xb4_0076D3D0();
-	virtual void vfn_0xb8_0076D3D0();
-	virtual void vfn_0xbc_0076D3D0();
-	virtual void vfn_0xc0_0076D3D0();
-	virtual void vfn_0xc4_0076D3D0();
-	virtual void vfn_0xc8_0076D3D0();
-	virtual void vfn_0xcc_0076D3D0();
-	virtual void vfn_0xd0_0076D3D0();
-	virtual void vfn_0xd4_0076D3D0();
-	virtual void vfn_0xd8_0076D3D0();
-	virtual void vfn_0xdc_0076D3D0();
-	virtual void vfn_0xe0_0076D3D0();
-	virtual void vfn_0xe4_0076D3D0();
-	virtual void vfn_0xe8_0076D3D0();
-	virtual void vfn_0xec_0076D3D0();
-	virtual void vfn_0xf0_0076D3D0();
-	virtual void vfn_0xf4_0076D3D0();
-	virtual void vfn_0xf8_0076D3D0();
-	virtual void vfn_0xfc_0076D3D0();
-	virtual void vfn_0x100_0076D3D0();
-	virtual void vfn_0x104_0076D3D0();
-	virtual void vfn_0x108_0076D3D0();
-	virtual void vfn_0x10c_0076D3D0();
-	virtual void vfn_0x110_0076D3D0();
-	virtual void vfn_0x114_0076D3D0();
-	virtual void vfn_0x118_0076D3D0();
-	virtual void vfn_0x11c_0076D3D0();
-	virtual void vfn_0x120_0076D3D0();
-	virtual void vfn_0x124_0076D3D0();
-	virtual void vfn_0x128_0076D3D0();
-	virtual void vfn_0x12c_0076D3D0();
-	virtual void vfn_0x130_0076D3D0();
-	virtual void vfn_0x134_0076D3D0();
-	virtual void vfn_0x138_0076D3D0();
-	virtual void vfn_0x13c_0076D3D0();
-	virtual void vfn_0x140_0076D3D0();
-	virtual void vfn_0x144_0076D3D0();
-	virtual void vfn_0x148_0076D3D0();
-	virtual void vfn_0x14c_0076D3D0();
-	virtual void vfn_0x150_0076D3D0();
-	virtual void vfn_0x154_0076D3D0();
-	virtual void vfn_0x158_0076D3D0();
-	virtual void vfn_0x15c_0076D3D0();
-	virtual void vfn_0x160_0076D3D0();
-	virtual void vfn_0x164_0076D3D0();
-	virtual void vfn_0x168_0076D3D0();
-	virtual void vfn_0x16c_0076D3D0();
-	virtual void vfn_0x170_0076D3D0();
-	virtual void vfn_0x174_0076D3D0();
-	virtual void vfn_0x178_0076D3D0();
-	virtual uint8_t* RefUint8();   // 0x17c
-	virtual void vfn_0x180_0076D3D0();
-	virtual void vfn_0x184_0076D3D0();
-	virtual void vfn_0x188_0076D3D0();
-	virtual void vfn_0x18c_0076D3D0();
-	virtual void vfn_0x190_0076D3D0();
-	virtual void vfn_0x194_0076D3D0();
-	virtual void vfn_0x198_0076D3D0();
-	virtual uint32_t* RefUint32();   // 0x19c
-	virtual void vfn_0x1a0_0076D3D0();
-	virtual void vfn_0x1a4_0076D3D0();
-	virtual void vfn_0x1a8_0076D3D0();
-	virtual void vfn_0x1ac_0076D3D0();
-	virtual void vfn_0x1b0_0076D3D0();
-	virtual void vfn_0x1b4_0076D3D0();
-	virtual void vfn_0x1b8_0076D3D0();
-	virtual float* RefFloat32();   // 0x1bc
 };
 class cISCProperty_0076D3D0
 {

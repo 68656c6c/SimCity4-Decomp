@@ -6,29 +6,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-
-// codegen-only: novtable, the binary stores only the cRZString vtable where a cRZString is built in line (as in the
-// matched 00517D40); without the mark cl also stores the interface vtable (1 row more)
-class __declspec(novtable) cIGZString
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-
-// cRZString with its default constructor and destructor inline (the binary expands both here).
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-protected:
-	uint32_t refCount;
-};
+#include "cRZString.h"
 
 class cISCPropertyHolder_005EFF60;
 

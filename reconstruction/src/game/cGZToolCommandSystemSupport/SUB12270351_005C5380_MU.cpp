@@ -1,6 +1,7 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZVariant.h"
 
 template <class T> struct SC4Rect_005C5380
 {
@@ -94,36 +95,6 @@ inline void cSC4CellRegion_005C5380::AddRect(const tCellRect_005C5380 &cells_005
 			mCells_005C5380.Set(x, z, value);
 }
 
-class cIGZVariant : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_005C5380(); virtual void vfn_0x10_005C5380(); virtual void vfn_0x14_005C5380(); virtual void vfn_0x18_005C5380();
-	virtual void vfn_0x1C_005C5380(); virtual void vfn_0x20_005C5380();
-	virtual bool GetValBool() const;   // +0x24
-	virtual void vfn_0x28_005C5380(); virtual void vfn_0x2C_005C5380(); virtual void vfn_0x30_005C5380(); virtual void vfn_0x34_005C5380();
-	virtual void vfn_0x38_005C5380(); virtual void vfn_0x3C_005C5380(); virtual void vfn_0x40_005C5380(); virtual void vfn_0x44_005C5380();
-	virtual void vfn_0x48_005C5380(); virtual void vfn_0x4C_005C5380(); virtual void vfn_0x50_005C5380(); virtual void vfn_0x54_005C5380();
-	virtual void vfn_0x58_005C5380(); virtual void vfn_0x5C_005C5380();
-	virtual uint32_t GetValUint32() const;   // +0x60
-	virtual void vfn_0x64_005C5380(); virtual void vfn_0x68_005C5380();
-	virtual int32_t GetValSint32() const;   // +0x6C
-	virtual void vfn_0x70_005C5380(); virtual void vfn_0x74_005C5380(); virtual void vfn_0x78_005C5380(); virtual void vfn_0x7C_005C5380();
-	virtual void vfn_0x80_005C5380(); virtual void vfn_0x84_005C5380(); virtual void vfn_0x88_005C5380(); virtual void vfn_0x8C_005C5380();
-	virtual float GetValFloat32() const;   // +0x90
-};
-class cRZVariant : public cIGZVariant
-{
-public:
-	cRZVariant(int32_t value);    // 0x915D94
-	cRZVariant(int64_t value);    // 0x915DE3
-	cRZVariant(float value);      // 0x915E0B
-	virtual ~cRZVariant();        // 0x915EB5
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-private:
-	char mData[0x10];
-};
 class cIGZCommandParameterSet_005C5380 : public cIGZUnknown
 {
 public:

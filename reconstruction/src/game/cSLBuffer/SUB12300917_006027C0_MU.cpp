@@ -2,6 +2,7 @@
 // from the resource manager is converted when it does not have the wanted color type.
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "cRZString.h"
 
 struct cGZBufferColorType
 {
@@ -82,15 +83,6 @@ public:
 
 private:
 	T *p;
-};
-
-class cRZString
-{
-public:
-	virtual ~cRZString();
-	char *begin, *end;                              // +0x04
-	char *endOfStorage;
-	int field_0x10;
 };
 
 struct cGZPersistResourceKey
@@ -178,7 +170,7 @@ bool cSLBuffer::Load()
 {
 	if (!mImage || mIsPrivate)
 	{
-		if (mFileName.begin != mFileName.end)
+		if (!mFileName.empty())
 		{
 			cRZAutoRefCount<cIGZBuffer> image;
 			gImageLoader_006027C0->Load(mFileName, image, mColorType);

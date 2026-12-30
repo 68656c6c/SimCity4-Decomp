@@ -1,30 +1,6 @@
 #include <string>
 #include <vector>
-// codegen-only: novtable, the binary stores only the cRZString vtable where a cRZString is built in line; without the mark cl also stores the interface vtable (006A0BA0: 684 bytes instead of 677)
-class __declspec(novtable) cIGZUnknown
-{
-public:
-    virtual bool QueryInterface(unsigned long riid, void** ppvObj) = 0;
-    virtual unsigned long AddRef() = 0;
-    virtual unsigned long Release() = 0;
-};
-class __declspec(novtable) cIGZString : public cIGZUnknown
-{
-public:
-    virtual void FromChar(const char* s) = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-    cRZString() : refCount(0) {}
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(unsigned long riid, void** ppvObj);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-    virtual void FromChar(const char* s);
-protected:
-    unsigned long refCount;
-};
+#include "cRZString.h"
 void* GZNew_0069FCF0(unsigned n);
 struct cGZPersistResourceKey
 {

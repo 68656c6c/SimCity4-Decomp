@@ -1,36 +1,10 @@
 #include <algorithm>
 #include <string>
 #include <vector>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
-// codegen-only: novtable on both interface bases, because the original string constructor stores only the
-// cRZString vtable (plain forms tested in this file: both plain 0.055, only cIGZString 0.009, only
-// cIGZUnknown 0.009).
-class __declspec(novtable) cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void** ppv) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class __declspec(novtable) cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char* s) = 0;
-	virtual void FromChar(const char* s, uint32_t len) = 0;
-	virtual const char* ToChar() const = 0;
-	virtual const char* Data() const = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void** ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char* s);
-	virtual void FromChar(const char* s, uint32_t len);
-	virtual const char* ToChar() const;
-	virtual const char* Data() const;
-protected:
-	uint32_t refCount;
-};
 struct cGZPersistResourceKey
 {
 	uint32_t type, group, instance;

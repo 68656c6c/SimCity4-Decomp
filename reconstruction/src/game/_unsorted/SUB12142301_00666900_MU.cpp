@@ -6,26 +6,12 @@
 
 #include <vector>
 #include "cRZRect.h"
+#include "cRZString.h"
 
 extern char PTR_FUN_00a80810_00666900_00666900;
-void __cdecl RZSTLFree_00666900_00666900(void* p);
 int __cdecl atoi_00666900_00666900(const char* text);
 unsigned long __cdecl strtoul_00666900_00666900(const char* text, char** end, int base);
 bool __cdecl EditValueSortCallback_00666060_00666900(void* a, void* b);
-
-struct cRZString {
-    void* vtable;
-    char* mStart;
-    char* mFinish;
-    char* mEndOfStorage;
-    int mRefCount;
-    cRZString();
-    __forceinline ~cRZString() {
-        vtable = &PTR_FUN_00a80810_00666900_00666900;
-        if (mStart) RZSTLFree_00666900_00666900(mStart);
-    }
-    const char* c_str() const { return mStart; }
-};
 
 class cIGZWinGrid_00666900 {
 public:

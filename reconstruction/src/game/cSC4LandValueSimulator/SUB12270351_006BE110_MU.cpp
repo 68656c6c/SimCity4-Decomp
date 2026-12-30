@@ -2,27 +2,13 @@
 #include "gzcom.h"
 #include <vector>
 #include <map>
+#include "cIGZVariant.h"
 #define SLOT_006BE110(n) virtual void vfn_##n();
 #define SLOT4_006BE110(n) SLOT_006BE110(n##0) SLOT_006BE110(n##4) SLOT_006BE110(n##8) SLOT_006BE110(n##c)
 struct cGZPersistResourceKey
 {
 	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
 	uint32_t type, group, instance;
-};
-class cIGZVariant
-{
-public:
-	SLOT4_006BE110(0x0)
-	virtual uint32_t GetCount();                          // +0x10
-	SLOT_006BE110(0x14) SLOT_006BE110(0x18) SLOT_006BE110(0x1c)
-	SLOT4_006BE110(0x2) SLOT4_006BE110(0x3) SLOT4_006BE110(0x4) SLOT4_006BE110(0x5) SLOT4_006BE110(0x6) SLOT4_006BE110(0x7) SLOT4_006BE110(0x8) SLOT4_006BE110(0x9)
-	SLOT4_006BE110(0xa) SLOT4_006BE110(0xb) SLOT4_006BE110(0xc) SLOT4_006BE110(0xd) SLOT4_006BE110(0xe) SLOT4_006BE110(0xf) SLOT4_006BE110(0x10) SLOT4_006BE110(0x11)
-	SLOT4_006BE110(0x12) SLOT4_006BE110(0x13) SLOT4_006BE110(0x14) SLOT4_006BE110(0x15) SLOT4_006BE110(0x16) SLOT_006BE110(0x170) SLOT_006BE110(0x174) SLOT_006BE110(0x178)
-	virtual uint8_t *RefUint8();                     // +0x17c
-	SLOT4_006BE110(0x18) SLOT_006BE110(0x190) SLOT_006BE110(0x194) SLOT_006BE110(0x198)
-	virtual uint32_t *RefUint32();                   // +0x19c
-	SLOT4_006BE110(0x1a) SLOT_006BE110(0x1b0) SLOT_006BE110(0x1b4) SLOT_006BE110(0x1b8)
-	virtual float *RefFloat32();                       // +0x1bc
 };
 class cISCProperty_006BE110
 {

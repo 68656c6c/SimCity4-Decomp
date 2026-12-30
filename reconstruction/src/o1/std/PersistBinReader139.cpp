@@ -10,6 +10,7 @@
 #include <string>
 #include <stddef.h>
 #include "gzcom.h"
+#include "cIGZString.h"
 
 class cIGZSerializable;
 class cIGZPersistResource2;
@@ -39,10 +40,6 @@ public:
 	void **AsPPVoid() { return (void **)&p; }
 
 	T *p;
-};
-
-class cIGZString : public cIGZUnknown
-{
 };
 
 class cIGZPersistSerializable2 : public cIGZUnknown
@@ -190,8 +187,6 @@ protected:
 	int32_t refCount;                      // +0x04
 	cResStack139 resources;                // +0x08
 };
-
-
 
 template void std::deque<cResInfo139>::push_back(const cResInfo139 &);
 template void std::deque<cResInfo139>::pop_back();

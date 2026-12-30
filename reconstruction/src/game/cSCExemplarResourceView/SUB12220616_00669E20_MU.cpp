@@ -1,12 +1,4 @@
-void __cdecl FreeString_00669E20(void *p);                       // 0x90CF63
-class cRZString
-{
-public:
-	cRZString(const char *text);                         // 0x408480
-	virtual ~cRZString() { if (buffer) FreeString_00669E20(buffer); }
-	char *buffer, *finish, *capacity;
-	int references;
-};
+#include "cRZString.h"
 class cGZFont_00669E20;
 class cGZWin
 {

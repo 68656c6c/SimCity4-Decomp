@@ -1,17 +1,7 @@
 //@@block 005EE9C0
 #include <string>
+#include "cRZString.h"
 
-class cIGZStringLike_005EE9C0 {
-public:
-    virtual unsigned long QueryInterface(unsigned long, void **);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
-
-class cRZString : public cIGZStringLike_005EE9C0, public std::string {
-public:
-    unsigned long mRefCount;
-};
 
 class cISCPropertyHolder_005EE9C0;
 class cISC4VisualEffect_005EE9C0 {

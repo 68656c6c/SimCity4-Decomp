@@ -4,39 +4,8 @@
 #include <list>
 #include <hash_map>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 typedef unsigned int uint32_t;
-
-// header copy of cRZString with inline constructors, as in the integrated LoadConfig (004A6CD0)
-class __declspec(novtable) cIGZString
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-};
-
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const char *src, uint32_t length) : std::string(src, src + length), refCount(0) {}
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-protected:
-	uint32_t refCount;
-};
 
 class cRZIniFile_004A5BE0
 {

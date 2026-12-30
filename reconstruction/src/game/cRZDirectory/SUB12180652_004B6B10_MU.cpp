@@ -1,25 +1,10 @@
 #include <string>
 #include <list>
 #include <map>
+#include "cRZString.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 
-
 //@@block 004B6B10
-struct __declspec(novtable) cIGZString {
-    virtual void vfn_0x0_004B6B10(); virtual void vfn_0x4_004B6B10(); virtual void vfn_0x8_004B6B10(); virtual void vfn_0xc_004B6B10();
-    virtual void vfn_0x10_004B6B10(); virtual void vfn_0x14_004B6B10();
-    virtual const char* Data() const;
-    virtual unsigned Strlen() const;
-};
-class cRZString : public cIGZString, public std::string {
-public:
-    cRZString(const cRZString& s) : std::string(s, 0, std::string::npos), refCount(0) {}
-    cRZString(const cIGZString& s) : std::string(s.Data(), s.Strlen()), refCount(0) {}
-    cRZString& operator=(const cRZString& s) { std::string::operator=(s); return *this; }
-    virtual ~cRZString() {}
-    void MakeLower();
-    unsigned refCount;
-};
 struct DirEntry_004B6B10 {
     int a, b, c, d;
     bool isDir;

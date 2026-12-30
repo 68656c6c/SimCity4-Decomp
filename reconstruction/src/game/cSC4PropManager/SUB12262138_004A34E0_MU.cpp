@@ -1,34 +1,9 @@
 #include <string>
+#include "cIGZVariant.h"
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
-class cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void** ppv) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char* s) = 0;
-	virtual void FromChar(const char* s, uint32_t len) = 0;
-	virtual const char* ToChar() const = 0;
-	virtual const char* Data() const = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();   // 0x00578390
-	cRZString(const char* s) : std::string(s), refCount(0) {}   // 0x00408480
-	cRZString(const cRZString& src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
-	cRZString& operator=(const cRZString& s) { std::string::operator=(s); return *this; }
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void** ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char* s);
-	virtual void FromChar(const char* s, uint32_t len);
-	virtual const char* ToChar() const;
-	virtual const char* Data() const;
-protected:
-	uint32_t refCount;
-};
 struct cS3DVector3_004A34E0
 {
 	float x, y, z;
@@ -56,66 +31,6 @@ public:
 	}
 };
 
-class cIGZVariant
-{
-public:
-	virtual void vfn_0x00_004A34E0();
-	virtual void vfn_0x04_004A34E0();
-	virtual void vfn_0x08_004A34E0();
-	virtual void vfn_0x0c_004A34E0();
-	virtual void vfn_0x10_004A34E0();
-	virtual void vfn_0x14_004A34E0();
-	virtual void vfn_0x18_004A34E0();
-	virtual void vfn_0x1c_004A34E0();
-	virtual void vfn_0x20_004A34E0();
-	virtual void vfn_0x24_004A34E0();
-	virtual void vfn_0x28_004A34E0();
-	virtual void vfn_0x2c_004A34E0();
-	virtual void vfn_0x30_004A34E0();
-	virtual void vfn_0x34_004A34E0();
-	virtual void vfn_0x38_004A34E0();
-	virtual void vfn_0x3c_004A34E0();
-	virtual void vfn_0x40_004A34E0();
-	virtual void vfn_0x44_004A34E0();
-	virtual void vfn_0x48_004A34E0();
-	virtual void vfn_0x4c_004A34E0();
-	virtual void vfn_0x50_004A34E0();
-	virtual void vfn_0x54_004A34E0();
-	virtual void vfn_0x58_004A34E0();
-	virtual void vfn_0x5c_004A34E0();
-	virtual void vfn_0x60_004A34E0();
-	virtual void vfn_0x64_004A34E0();
-	virtual void vfn_0x68_004A34E0();
-	virtual void vfn_0x6c_004A34E0();
-	virtual void vfn_0x70_004A34E0();
-	virtual void vfn_0x74_004A34E0();
-	virtual void vfn_0x78_004A34E0();
-	virtual void vfn_0x7c_004A34E0();
-	virtual void vfn_0x80_004A34E0();
-	virtual void vfn_0x84_004A34E0();
-	virtual void vfn_0x88_004A34E0();
-	virtual void vfn_0x8c_004A34E0();
-	virtual float GetFloat();   // 0x90
-	virtual void vfn_0x94_004A34E0();
-	virtual void vfn_0x98_004A34E0();
-	virtual void vfn_0x9c_004A34E0();
-	virtual void vfn_0xa0_004A34E0();
-	virtual void vfn_0xa4_004A34E0();
-	virtual void vfn_0xa8_004A34E0();
-	virtual void vfn_0xac_004A34E0();
-	virtual void vfn_0xb0_004A34E0();
-	virtual void vfn_0xb4_004A34E0();
-	virtual void vfn_0xb8_004A34E0();
-	virtual void vfn_0xbc_004A34E0();
-	virtual void vfn_0xc0_004A34E0();
-	virtual void vfn_0xc4_004A34E0();
-	virtual void vfn_0xc8_004A34E0();
-	virtual void vfn_0xcc_004A34E0();
-	virtual void vfn_0xd0_004A34E0();
-	virtual void vfn_0xd4_004A34E0();
-	virtual void vfn_0xd8_004A34E0();
-	virtual void GetString(cRZString &value);   // 0xdc
-};
 class cIGZScriptArguments_004A34E0
 {
 public:
@@ -259,12 +174,12 @@ bool cDecalScriptHandler_004A34E0::DoMessage(cIGZScriptMessage_004A34E0 *message
 		if (count > 2)
 		{
 			cRZString text;
-			arguments->GetArgument(0)->GetString(text);
-			float x = arguments->GetArgument(1)->GetFloat();
-			float z = arguments->GetArgument(2)->GetFloat();
+			arguments->GetArgument(0)->GetValString(text);
+			float x = arguments->GetArgument(1)->GetValFloat32();
+			float z = arguments->GetArgument(2)->GetValFloat32();
 			float opacity;
 			if (count > 3)
-				opacity = arguments->GetArgument(3)->GetFloat();
+				opacity = arguments->GetArgument(3)->GetValFloat32();
 			else
 				opacity = 1.0f;
 			float red = 1.0f;
@@ -273,10 +188,10 @@ bool cDecalScriptHandler_004A34E0::DoMessage(cIGZScriptMessage_004A34E0 *message
 			float alpha = 1.0f;
 			if (count > 7)
 			{
-				red = arguments->GetArgument(4)->GetFloat();
-				green = arguments->GetArgument(5)->GetFloat();
-				blue = arguments->GetArgument(6)->GetFloat();
-				alpha = arguments->GetArgument(7)->GetFloat();
+				red = arguments->GetArgument(4)->GetValFloat32();
+				green = arguments->GetArgument(5)->GetValFloat32();
+				blue = arguments->GetArgument(6)->GetValFloat32();
+				alpha = arguments->GetArgument(7)->GetValFloat32();
 			}
 			cSC4TextDecalOccupant_004A34E0 *decal = new cSC4TextDecalOccupant_004A34E0;
 			decal->AddRef();

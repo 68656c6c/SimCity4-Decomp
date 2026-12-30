@@ -10,7 +10,7 @@ S ?sep@?1??Dump@cSndPropsF113@@QAE_NPAXII@Z@4VcRZString@@A .bss$00B633CC
 S ?etkd@?1??Dump@cSndPropsF113@@QAE_NPAXII@Z@4VcRZString@@A .bss$00B633E0
 S ?$S1@?1??Dump@cSndPropsF113@@QAE_NPAXII@Z@4IA .bss$00B633F4
 N ?Strlen@cRZString@@UBEIXZ ?Strlen@cRZString@@UBEIXZ$F
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
 N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
