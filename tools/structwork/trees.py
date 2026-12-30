@@ -258,12 +258,33 @@ def compile_side(top, sources, jobs):
     with ThreadPoolExecutor(jobs) as ex:
         logs = list(ex.map(run, enumerate(work)))
     bad = {}
+    under = errors_by_source(logs, {os.path.basename(p).lower() for p in sources})
     for p in sources:
         stem = os.path.splitext(os.path.basename(p))[0]
         if not os.path.exists(os.path.join(top, 'srcraw', stem + '.obj')):
-            b = os.path.basename(p).lower()
-            bad[p] = [l.strip()[-200:] for t in logs for l in t.splitlines() if b in l.lower() and ' error ' in l][:3] or ['no object']
+            bad[p] = under.get(os.path.basename(p).lower(), [])[:3] or ['no object']
     return bad
+
+
+def errors_by_source(logs, names):
+    """{source file name, lower case: error lines}. cl prints the name of each source on a line of its own before it compiles
+    it: errors up to the next such line are that source's, also those it reports under the name of a header. A line that
+    names a source itself (the whole name, not the end of a longer one) is that source's wherever it stands."""
+    out = collections.defaultdict(list)
+    for t in logs:
+        now = None
+        for l in t.splitlines():
+            low = l.strip().lower()
+            if low in names:
+                now = low
+                continue
+            if ' error ' not in l:
+                continue
+            m = re.match(r'(?:.*[\\/])?([^\\/()]+\.\w+)\(\d+\)', low)
+            own = m.group(1) if m and m.group(1) in names else now
+            if own and l.strip()[-200:] not in out[own]:
+                out[own].append(l.strip()[-200:])
+    return out
 
 
 STORE = os.path.join('.local', 'structural', 'check')
@@ -334,7 +355,9 @@ def check(ref, files=None, jobs=2, keep=False, say=lambda s: None, proof=None, o
     return ch, res
 
 
-def compare(ref, files, jobs, keep, say, only=None):
+def compare(ref, files, jobs, keep, say, only=None, texts=None):
+    """texts: {source: bytes} to compare in place of what the working tree holds (a rewrite that is not written yet)."""
+    texts = texts or {}
     ch, todo = only[:2] if only else scope(ref, files)
     gone = [p for s, p in ch if s == 'D' and is_source(p)]
     old = old_texts(ref, todo)
@@ -349,10 +372,11 @@ def compare(ref, files, jobs, keep, say, only=None):
     try:
         say('compiling %d sources before and after' % len(todo))
         side(os.path.join(top, 'a'), todo, old, ref)
-        side(os.path.join(top, 'b'), todo, {p: new_text(p) for p in todo}, None)
+        side(os.path.join(top, 'b'), todo, {p: texts[p] if p in texts else new_text(p) for p in todo}, None)
         ea = compile_side(os.path.join(top, 'a'), todo, jobs)
         eb = compile_side(os.path.join(top, 'b'), todo, jobs)
-        res += [dict(path=p, verdict='ERROR', diff=eb.get(p) or ['the old source does not compile: ' + ea[p][0]], unsure=[])
+        res += [dict(path=p, verdict='ERROR', diff=eb.get(p) or ['the old source does not compile: ' + ea[p][0]], unsure=[],
+                     old_side=p in ea)
                 for p in todo if p in ea or p in eb]
         work = []
         for p in todo:

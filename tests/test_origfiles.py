@@ -73,12 +73,29 @@ class Params(unittest.TestCase):
         self.assertEqual(self.verdict('A::Set(unsigned long, bool)', 'void A::Set(unsigned, bool on)'), 'same')
         self.assertEqual(self.verdict('A::Set(unsigned char)', 'void A::Set(unsigned char v)'), 'same')
 
-    def test_this_of_a_fastcall_stand_in_is_no_parameter(self):
-        self.assertEqual(self.verdict('A::Get() const', 'uint32_t __fastcall F_00441080(char *p)'), 'same')
-        self.assertEqual(self.verdict('A::Set(bool)', 'char __fastcall F(int self, int _edx, bool on)'), 'same')
+    def test_a_fastcall_stand_in_is_never_called_the_same(self):
+        self.assertEqual(self.verdict('A::Get() const', 'uint32_t __fastcall F_00441080(char *p)'), 'stand-in')
+        self.assertEqual(self.verdict('A::Set(bool)', 'char __fastcall F(int self, int _edx, bool on)'), 'stand-in')
         self.assertEqual(self.verdict('A::Set(bool)', 'char __fastcall F(int self, int a, int b, int c)'), 'count')
+        self.assertEqual(self.verdict('A::Set(long)', 'void __fastcall F(A *self, float *a, int b)'), 'count')    # a real second one
+        self.assertEqual(self.verdict('A::Set(long)', 'void __fastcall F(int x)'), 'count')                      # ours has `this` only
+        self.assertEqual(self.verdict('nsUtil::Reset()', 'void __fastcall Reset(int count, float *table)'), 'count')
+        self.assertEqual(self.verdict('NS::Clamp(float)', 'float __fastcall Clamp(cX *p, float v)'), 'stand-in')
         self.assertEqual(self.verdict('Free(bool)', 'char __fastcall F(int a, int b)'), 'count')       # not a member: nothing hidden
         self.assertEqual(self.verdict('A::Set(bool, long)', 'void __fastcall A::Set(bool on, long n)'), 'same')
+        self.assertEqual(self.verdict('A::Set(bool)', 'void __fastcall A::Set(int x, bool on)'), 'count')
+
+    def test_no_false_same(self):
+        self.assertEqual(self.verdict('A::Set(char const*)', 'void A::Set(char *const p)'), 'type')
+        self.assertEqual(self.verdict('A::Set(char const**)', 'void A::Set(char *const *p)'), 'type')
+        self.assertEqual(self.verdict('A::Set(char const*)', 'void A::Set(const char *p)'), 'same')
+        self.assertEqual(self.verdict('A::Set(cFoo const&)', 'void A::Set(const cFoo &f)'), 'same')
+        self.assertEqual(self.verdict('A::Set(long)', 'void A::Set(const long n)'), 'same')
+        self.assertEqual(self.verdict('A::Set(std::vector<cFoo const*>&)', 'void A::Set(const std::vector<cFoo*> &v)'), 'type')
+        self.assertEqual(self.verdict('A::Set(long)', 'void A::Set(undefined4 x)'), 'unknown')
+        self.assertEqual(self.verdict('A::Set(unsigned long)', 'void A::Set(unsigned __int64)'), 'type')
+        self.assertEqual(self.verdict('A::Set(int)', 'SC4_X(int) void A::Set(float a)'), 'kind')
+        self.assertEqual(self.verdict('A::operator()(int)', 'int A::operator()(int a)'), 'same')
 
     def test_declspec_is_not_the_parameter_list(self):
         self.assertEqual(O.split_params('static __declspec(noinline) void Send(bool post, cA *self, uint32_t t)'),

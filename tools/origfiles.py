@@ -127,14 +127,20 @@ def split_params(sig):
     sig = re.sub(r'\b__declspec\s*\([^()]*\)', ' ', sig)       # not the parameter list
     call = re.search(r'\boperator\s*\(\s*\)', sig)
     i = sig.find('(', call.end() if call else 0)
-    if i < 0:
-        return None
-    depth, j = 0, i
-    for j in range(i, len(sig)):
-        depth += sig[j] in '(<['
-        depth -= sig[j] in ')>]'
-        if depth == 0:
-            break
+    while True:
+        if i < 0:
+            return None
+        depth, j = 0, i
+        for j in range(i, len(sig)):
+            depth += sig[j] in '(<['
+            depth -= sig[j] in ')>]'
+            if depth == 0:
+                break
+        after = re.match(r'\s*(\w+)', sig[j + 1:])           # `EXPORT(int) void f(...)`: a macro's brackets, not the list
+        if after and after.group(1) not in ('const', 'throw', 'volatile') and '(' in sig[j + 1:]:
+            i = sig.find('(', j + 1)
+            continue
+        break
     inner, out, depth, cur = sig[i + 1:j], [], 0, ''
     for ch in inner:
         depth += ch in '(<['
@@ -153,7 +159,7 @@ SAME = [(r'\bunsigned long\b|\bunsigned int\b|\buint32_t\b|\bUINT\b|\bDWORD\b|\b
         (r'\b(?:signed )?long\b|\bint32_t\b|\bint\b|\bs32\b', 'i32'),
         (r'\bunsigned short\b|\buint16_t\b|\bu16\b', 'u16'), (r'\bshort\b|\bint16_t\b', 'i16'),
         (r'\bunsigned char\b|\buint8_t\b|\bu8\b', 'u8'), (r'\bsigned char\b|\bint8_t\b', 'i8'),
-        (r'\bunsigned\b', 'u32'), (r'\bundefined4\b', 'i32'),      # plain `unsigned`; Ghidra's name for four bytes
+        (r'\bunsigned\b', 'u32'),                                  # plain `unsigned`
         (r'\bstruct\b|\bclass\b|\benum\b|\b__thiscall\b|\b__cdecl\b|\b__stdcall\b', '')]
 
 
@@ -161,20 +167,22 @@ def norm_type(t, named=False):
     """A parameter type in a form both spellings share: no parameter name, east const, fixed integer names, no spaces."""
     t = cxx.bare_text(t.split('=')[0])
     if named:                                                  # ours: `const cRZRect &area` -> drop the name
-        t = re.sub(r'(?<=[\w*&>\]])\s*\b(?!const\b|unsigned\b|signed\b|long\b|int\b|short\b|char\b|float\b|double\b|bool\b|void\b)[A-Za-z_]\w*\s*(\[[^\]]*\])?\s*$',
+        t = re.sub(r'(?<=[\w*&>\]])\s*\b(?!const\b|unsigned\b|signed\b|long\b|int\b|short\b|char\b|float\b|double\b|bool\b|void\b|__int64\b|__int32\b|__int16\b|__int8\b)[A-Za-z_]\w*\s*(\[[^\]]*\])?\s*$',
                    lambda m: '*' if m.group(1) else '', t.strip()) if re.search(r'[\s*&>]\w+\s*(\[[^\]]*\])?\s*$', t.strip()) else t
     for pat, to in SAME:
         t = re.sub(pat, to, t)
     t = re.sub(r'\s+', ' ', t).strip()
-    consts = len(re.findall(r'\bconst\b', t))
-    t = re.sub(r'\bconst\b', '', t)
-    t = re.sub(r'\s+', '', t)
-    return t + ('#c' * bool(consts))
+    t = re.sub(r'\bconst\s+((?:(?!const\b)[\w:])+(?:<[^<>]*>)?)', r'\1 const', t)    # west const to east: const T -> T const
+    t = re.sub(r'\s*\bconst\s*$', '', t)                      # of the parameter itself: no part of the signature
+    t = re.sub(r'\bconst\b', '#c', t)
+    return re.sub(r'\s+', '', t)
 
 
 def kind(t):
     """Coarse class of a normalised type: what a wrong draft usually gets wrong."""
-    if t.rstrip('#c').endswith(('*', '&')):
+    while t.endswith('#c'):
+        t = t[:-2]
+    if t.endswith(('*', '&')):
         return 'pointer'
     if re.match(r'(float|double)', t):
         return 'float'
@@ -184,7 +192,7 @@ def kind(t):
 
 
 def compare_params(orig_sig, our_head):
-    """('same' | 'count' | 'kind' | 'type' | 'unknown', detail)"""
+    """('same' | 'stand-in' | 'count' | 'kind' | 'type' | 'unknown', detail)"""
     if re.match(r'(?:std|__gnu_cxx|_STL)::', orig_sig):
         return 'unknown', 'library template: the Mac build uses another standard library'
     if '~' in orig_sig.split('(')[0]:
@@ -194,11 +202,18 @@ def compare_params(orig_sig, our_head):
         return 'unknown', ''
     if a and a[-1] == '...':
         return 'unknown', 'variadic'
+    if re.search(r'\bundefined\d*\b', our_head):
+        return 'unknown', 'ours has a placeholder type (undefinedN)'
     before = re.sub(r'\b__declspec\s*\([^()]*\)', ' ', our_head).split('(')[0]
-    if re.search(r'\b__fastcall\b', before) and '::' in orig_sig.split('(')[0] and len(b) > len(a):
-        # a member written as a free __fastcall function: `this` in ecx comes first, often with a filler for edx behind it
+    stand_in = bool(re.search(r'\b__fastcall\b', before)) and '::' not in before and '::' in orig_sig.split('(')[0]
+    if stand_in:
+        # a member written as a free __fastcall function: `this` in ecx comes first, and a filler for edx behind it when the
+        # member has parameters on the stack. Whether the original is a member at all (and not a static one or a function in
+        # a namespace) the signature does not say, so such a pair is never called the same.
+        if len(b) <= len(a):
+            return 'count', '%d in the original and `this`, %d in ours' % (len(a), len(b))
         b = b[1:]
-        if len(b) == len(a) + 1:
+        if len(b) == len(a) + 1 and re.search(r'(?:\b_?e?dx\w*|\bunused\w*|\bdummy\w*|\b_\w*|^\s*(?:int|void\s*\*|unsigned(?: int)?)\s*)$', b[0], re.I):
             b = b[1:]
     if len(a) != len(b):
         return 'count', '%d in the original, %d in ours' % (len(a), len(b))
@@ -209,6 +224,8 @@ def compare_params(orig_sig, our_head):
     for i, (x, y) in enumerate(zip(na, nb)):
         if x != y:
             return 'type', 'parameter %d: %s, ours %s' % (i + 1, a[i], b[i])
+    if stand_in:
+        return 'stand-in', 'the same if the first parameter of ours is `this`'
     return 'same', ''
 
 
@@ -296,12 +313,13 @@ def main(argv):
     else:
         res = params_report(say=lambda s: print(s, file=sys.stderr, flush=True))
         n = collections.Counter(r[1] for r in res)
-        print('%d functions compared: %s' % (len(res), ', '.join('%d %s' % (n[k], k) for k in ('same', 'type', 'kind', 'count', 'unknown') if n[k])))
+        print('%d functions compared: %s' % (len(res), ', '.join('%d %s' % (n[k], k) for k in ('same', 'stand-in', 'type', 'kind', 'count', 'unknown') if n[k])))
         print('  count: another number of parameters. kind: pointer, integer, float or object differ. type: the same kind, another type.')
+        print('  stand-in: ours is a free __fastcall function for a member; the same if its first parameter is `this`.')
         if a.out:
             with open(a.out, 'w', encoding='utf-8', newline='\n') as f:
                 f.write('win_va\tverdict\tdetail\tsignature\tsource\n')
-                for r in sorted(res, key=lambda r: (('count', 'kind', 'type', 'unknown', 'same').index(r[1]), r[0])):
+                for r in sorted(res, key=lambda r: (('count', 'kind', 'type', 'stand-in', 'unknown', 'same').index(r[1]), r[0])):
                     f.write('\t'.join(r) + '\n')
             print('  all rows: %s' % a.out)
         else:

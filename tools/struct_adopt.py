@@ -2,26 +2,37 @@
 
     adopt plan <header> [--folder game/] [--list F] [--from-include H]    what would be tried; changes nothing
     adopt run  <header> [--folder game/] [--list F] [--from-include H] [--batch 40] [--jobs 2] [--limit N] [--spread] [--retry]
-                                                                         rewrite, compare the objects, keep EQUAL, put the rest back
-    adopt show <header>                                                  what the runs so far found
+               [--drop-members] [--new-names]                             compare the objects, write the EQUAL ones
+    adopt show <header>                                                  what the runs so far found; changes nothing
 
-<header> is a path below reconstruction/include (cRZString.h). A source qualifies when it defines a type that the header, or a
-project header the header includes, defines too. The rewrite takes those definitions out and puts `#include "<header>"` where the
-first one stood; nothing else changes. --from-include H also takes sources that include H (an older shared header) and exchanges
-that line. `run` then asks the object check of `./sc4 struct check` (before: HEAD, after: the rewritten file) and keeps a file only
-when the verdict is EQUAL. Every other file gets its old bytes back, and its verdict and the first lines of the difference go to
-.local/structural/adopt/<header>.tsv: that list is the work left for a person or a model, with the reason.
+<header> is a path below reconstruction/include (cRZString.h). A source qualifies when it defines a type that the header
+defines itself; private copies of types from headers that header includes go too. The rewrite takes those definitions out and
+puts `#include "<header>"` where the first one stood; nothing else changes. --from-include H also takes sources that include H
+(an older shared header) and exchanges that line.
+
+`run` gives the rewritten text to the object check of `./sc4 struct check` (before: HEAD) without writing it. A source is
+written only when its verdict is EQUAL and the file still holds the bytes the rewrite was made from, in one step. Nothing else
+in the working tree is touched at any time, so a run can be stopped or killed at any point and leaves nothing to put back.
+Verdicts and the first lines of the difference go to .local/structural/adopt/<header>.tsv: that list is the work left for a
+person or a model, with the reason.
+
+EQUAL is about the object of one source. Two things it leaves open are not taken unless asked for:
+  --drop-members   also rewrite sources whose private copy declares members the header lacks (the names would be lost;
+                   better: add them to the header first). Without it such sources are counted as HAS OWN MEMBERS.
+  --new-names      also keep rewrites that give an address a linker name it did not have. The names of everything kept in
+                   one run must then agree; `./sc4 struct register` and a full build have to follow before a commit.
+Comments inside a removed definition go with it either way: read the diff.
 
 --limit takes the first N in path order; with --spread it takes N spread over all folders (the same N every time), which is
-what a sample needs. A file tried before with the same text and the same header is not tried again (--retry does). Stopping a run (Ctrl-C, an error)
-puts back every file in work; a run that was killed outright leaves a journal
-(.local/structural/adopt/in-work) from which the next `adopt` command puts them back. A source the compiler never reached, because
-another one of its group stopped it, is compiled again without that one, and is not counted as tried. Headers must be as in HEAD (commit a changed header first). Kept files are ordinary working-tree changes: read the diff, then `./sc4 struct verify`
-or `register` as for any shard. EQUAL is about the objects, not about the link.
+what a sample needs. A source tried before with the same text and the same header is not tried again (--retry does), unless
+its result said nothing about it: a source the compiler never reached because another one of its group stopped it, an old
+side that did not compile, a file that changed under the run. Those are compiled again, alone if need be. Headers must be as
+in HEAD (commit a changed header first). Kept files are ordinary working-tree changes: read the diff, then
+`./sc4 struct verify`. A full build stays the authority.
 
-Not taken, with the reason in `plan`: a source the scanner cannot read, a private copy inside a namespace or a function, a copy
-under an address-suffixed name (cRZString_0067C510: the uses would have to be renamed too), and a definition that also declares a
-variable (`struct T { ... } g;`).
+Not taken, with the reason in `plan`: a source the scanner cannot read, a private copy inside a namespace, a function or an
+#if block, a type defined more than once, a copy under an address-suffixed name (cRZString_0067C510: the uses would have to
+be renamed too), and a definition that also declares a variable (`struct T { ... } g;`).
 """
 import argparse
 import bisect
@@ -30,7 +41,6 @@ import hashlib
 import json
 import os
 import re
-import signal
 import sys
 import time
 
@@ -94,6 +104,9 @@ def rewrite(raw, header, types, from_include=None, root=None):
     if src.unread:
         info['skip'] = 'not scanned: ' + src.unread
         return None, info
+    if '\r' in norm or len(src.code) != len(norm) or len(src.mask) != len(norm):
+        info['skip'] = 'line ends the scanner does not keep in place (a lone or doubled carriage return)'
+        return None, info
     hits = sorted((a, e, name) for name, (_, _, a, e) in src.types.items() if cxx.bare(name) in types)
     swap = None
     if from_include:
@@ -101,6 +114,13 @@ def rewrite(raw, header, types, from_include=None, root=None):
     if not hits and not swap:
         info['skip'] = 'defines none of its types'
         return None, info
+    if hits and not swap and not any(types[cxx.bare(name)] == header for _, _, name in hits):
+        info['skip'] = 'defines no type of this header itself, only of ' + ', '.join(sorted({types[cxx.bare(n)] for _, _, n in hits}))
+        return None, info
+    for a, e, name in hits:                                    # the scanner knows one definition per name: is it the only one?
+        if len(re.findall(r'\b(?:class|struct|union|enum)\s+(?:__declspec\s*\([^()]*\)\s*)?%s\b[^;{}()]*\{' % re.escape(name), src.code)) > 1:
+            info['skip'] = '%s is defined more than once (in the branches of an #if, most likely)' % name
+            return None, info
     for a, e, name in hits:
         if name != cxx.bare(name):
             info['skip'] = '%s carries an address suffix: its uses would need renaming' % name
@@ -125,6 +145,16 @@ def rewrite(raw, header, types, from_include=None, root=None):
     for a, e in cuts:
         if split_conditional(norm[a:e]):
             info['skip'] = 'a definition reaches across an #if/#else/#endif line'
+        elif conditional_depth(norm[:a]):
+            info['skip'] = 'a definition stands inside an #if block: the check compiles one branch only'
+        elif norm[norm.rfind('\n', 0, a) + 1:a].lstrip().startswith('#') or norm[:a].endswith('\\\n'):
+            info['skip'] = 'a definition starts in a preprocessor line'
+        if info['skip']:
+            return None, info
+    if header in src.includes:
+        m = re.search(r'(?m)^[ \t]*#[ \t]*include[ \t]*"%s"' % re.escape(header), norm)
+        if not m or conditional_depth(norm[:m.start()]):
+            info['skip'] = 'the header is included inside an #if block'
             return None, info
     if any(nxt[0] < cur[1] for cur, nxt in zip(cuts, cuts[1:])):
         info['skip'] = 'definitions overlap'
@@ -164,6 +194,14 @@ def end_of_line(code, e, text):
 
 
 COND = re.compile(r'(?m)^[ \t]*#[ \t]*(if|ifdef|ifndef|else|elif|endif)\b')
+
+
+def conditional_depth(part):
+    """How many #if blocks are open at the end of this text."""
+    depth = 0
+    for m in COND.finditer(part):
+        depth += 1 if m.group(1).startswith('if') else -1 if m.group(1) == 'endif' else 0
+    return max(depth, 0)
 
 
 def split_conditional(part):
@@ -253,11 +291,34 @@ def write_log(header, rows, root=None):
             f.write('\t'.join(re.sub(r'[\t\r\n]+', ' ', str(x)) for x in r) + '\n')
 
 
-def real_check(paths, jobs, say):
-    """{path: (verdict, detail)} from the object check of `struct check` against HEAD."""
+UNSETTLED = ('NOT COMPARED', 'CHANGED MEANWHILE')
+NEIGHBOUR = re.compile(r' is [0-9A-F]{8} here and [0-9A-F]{8} in ')
+
+
+def unsettled(verdict, detail):
+    """A result that says nothing about the rewrite itself: the compiler never got to the source (another file of its group
+    stopped the compiler), the old side did not compile (the build environment), the check did not run for it, the file
+    changed under the run, or its only difference is a name that another source of the same group binds elsewhere. Such a
+    source is tried again, alone if need be, and never counts as tried."""
+    parts = [x for x in detail.split('; ') if x]
+    return (verdict in UNSETTLED or (verdict == 'ERROR' and (detail.strip() in ('', 'no object') or detail.startswith(OLD_SIDE)))
+            or (verdict == 'DIFFERENT' and bool(parts) and all(NEIGHBOUR.search(x) for x in parts)))
+
+
+OLD_SIDE = 'the old source does not compile'
+
+
+class Environment(Exception):
+    """The build does not work at all: nothing can be said about any source."""
+
+
+def real_check(texts, jobs, say):
+    """{path: (verdict, detail, {new linker name: address}, [names no name file knows])} from the object check of
+    `struct check`: HEAD against the given texts, which are not in the working tree."""
     from structwork import trees
-    _, res = trees.check('HEAD', list(paths), jobs, False, say)
-    return {r['path']: (r['verdict'], '; '.join((r.get('diff') or []) + (r.get('unsure') or []))[:400]) for r in res}
+    _, res = trees.compare('HEAD', None, jobs, False, say, only=([], sorted(texts)), texts=texts)
+    return {r['path']: (r['verdict'], '; '.join((r.get('diff') or []) + (r.get('unsure') or []))[:400],
+                        dict(r.get('bind') or {}), sorted(r.get('unbound') or {})) for r in res}
 
 
 def plan(header, folder='', listed=None, from_include=None, root=None):
@@ -270,130 +331,26 @@ def plan(header, folder='', listed=None, from_include=None, root=None):
     return out, stamp
 
 
-UNSETTLED = ('NOT COMPARED',)
-
-
-def unsettled(verdict, detail):
-    """A result that says nothing about the source itself: the compiler never got to it (another file of its group stopped
-    the compiler), or the check did not run for it. Such a source is tried again, alone if need be, and never counts as tried."""
-    return verdict in UNSETTLED or (verdict == 'ERROR' and detail.strip() in ('', 'no object'))
-
-
-def journal_dir(root=None):
-    return os.path.join(root or ROOT, STORE, 'in-work')
-
-
-class Busy(Exception):
-    pass
-
-
-class running:
-    """Held by a run for as long as it lasts, so that nobody takes its journal for a dead run's. The lock is the system's own
-    on an open file: it goes when the process goes, however it ends."""
-
-    def __init__(self, root=None):
-        self.path = os.path.join(journal_dir(root), 'run.lock')
-
-    def __enter__(self):
-        os.makedirs(os.path.dirname(self.path), exist_ok=True)
-        self.f = open(self.path, 'a+b')
-        try:
-            if os.name == 'nt':
-                import msvcrt
-                self.f.seek(0)
-                msvcrt.locking(self.f.fileno(), msvcrt.LK_NBLCK, 1)
-            else:
-                import fcntl
-                fcntl.flock(self.f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError:
-            self.f.close()
-            raise Busy('another `adopt run` is at work in this checkout')
-        return self
-
-    def __exit__(self, *exc):
-        self.f.close()                                         # closing gives the lock back
-
-
-def recover(root=None, say=lambda s: None):
-    """Put back sources that a killed run left rewritten: every file a run rewrites has its old bytes in the journal until the
-    run has either kept it or put it back. Returns the paths put back. Nothing is touched while a run is at work."""
-    try:
-        with running(root):
-            return _recover(root, say)
-    except Busy:
-        say('a run is at work: its sources are rewritten for the moment and are left alone')
-        return []
-
-
-def _recover(root=None, say=lambda s: None):
-    d, back = journal_dir(root), []
-    try:
-        names = sorted(os.listdir(d))
-    except OSError:
-        return back
-    for n in names:
-        if not n.endswith('.path'):
-            continue
-        with open(os.path.join(d, n), encoding='utf-8') as f:
-            p = f.read().strip()
-        old = os.path.join(d, n[:-5] + '.old')
-        if os.path.exists(old):                                # written before the path file: complete when the path file is there
-            with open(old, 'rb') as f:
-                raw = f.read()
-            with open(os.path.join(root or ROOT, p), 'wb') as f:
-                f.write(raw)
-            back.append(p)
-            os.remove(old)
-        os.remove(os.path.join(d, n))
-    if back:
-        say('put back %d sources that an earlier run left rewritten: %s' % (len(back), ' '.join(back)[:300]))
-    return back
-
-
-def journal(p, raw, root=None):
-    d = journal_dir(root)
-    os.makedirs(d, exist_ok=True)
-    k = hashlib.sha1(p.encode()).hexdigest()[:16]
-    with open(os.path.join(d, k + '.old'), 'wb') as f:
-        f.write(raw)
-        f.flush()
-        os.fsync(f.fileno())
-    with open(os.path.join(d, k + '.path'), 'w', encoding='utf-8') as f:
-        f.write(p)
-    return k
-
-
-def unjournal(p, root=None):
-    k = hashlib.sha1(p.encode()).hexdigest()[:16]
-    for ext in ('.path', '.old'):
-        try:
-            os.remove(os.path.join(journal_dir(root), k + ext))
-        except OSError:
-            pass
-
-
-class quiet:
-    """No interrupt while files are put back: a second Ctrl-C must not cut that short. The signal is taken afterwards."""
-
-    def __enter__(self):
-        self.got, self.old = [], {}
-        for name in ('SIGINT', 'SIGTERM'):
-            sig = getattr(signal, name, None)
-            try:
-                self.old[sig] = signal.signal(sig, lambda n, f: self.got.append(n))
-            except (ValueError, OSError, TypeError):           # not the main thread, or no such signal here
-                pass
-
-    def __exit__(self, *exc):
-        for sig, h in self.old.items():
-            signal.signal(sig, h)
-        if self.got and exc[0] is None:
-            raise KeyboardInterrupt
+def put(path, data, root=None):
+    """Write a file in one step: the old bytes or the new ones, never a part."""
+    full = os.path.join(root or ROOT, path)
+    tmp = full + '.adopt-tmp'
+    with open(tmp, 'wb') as f:
+        f.write(data)
+    os.replace(tmp, full)
 
 
 def run(header, folder='', listed=None, from_include=None, batch=40, jobs=2, limit=0, retry=False, check=None, root=None,
-        say=lambda s: None, stop_on=(), spread=False):
+        say=lambda s: None, stop_on=(), spread=False, new_names=False, drop_members=False):
     """Try the header on every source that qualifies. Returns a Counter of verdicts.
+
+    The working tree is not touched until a source's verdict is in: the check compiles the rewritten text from a copy, and
+    only an EQUAL one is written, in one step, and only when the file still holds the bytes the rewrite was made from.
+    Stopping a run at any point therefore leaves nothing to put back.
+
+    Not kept although EQUAL, unless asked for: a rewrite that takes away members the header does not declare
+    (drop_members), and one that gives an address a linker name it did not have (new_names; then the names of everything
+    kept in this run must agree, and `struct register` and a full build have to follow).
 
     A fatal error in one source makes the compiler drop the sources after it in the same call. Those come back without a
     reason of their own; they are compiled again without the ones that had one, in halves when none had, down to one source.
@@ -401,12 +358,6 @@ def run(header, folder='', listed=None, from_include=None, batch=40, jobs=2, lim
     unless they are about the whole run (changed headers, no build container): those end it."""
     root = root or ROOT
     check = check or real_check
-    with running(root):                                        # Busy when another run is at work
-        _recover(root, say)
-        return _run(header, folder, listed, from_include, batch, jobs, limit, retry, check, root, say, stop_on, spread)
-
-
-def _run(header, folder, listed, from_include, batch, jobs, limit, retry, check, root, say, stop_on, spread):
     todo, stamp = plan(header, folder, listed, from_include, root)
     seen = load_log(header, root)
     count = collections.Counter()
@@ -415,74 +366,77 @@ def _run(header, folder, listed, from_include, batch, jobs, limit, retry, check,
         if new is None:
             count['SKIPPED'] += 1
             continue
+        if info['extra'] and not drop_members:
+            count['HAS OWN MEMBERS'] += 1
+            continue
         k = key_of(raw, stamp, from_include)
-        if not retry and p in seen and seen[p][2] == k and not unsettled(seen[p][3], seen[p][5]):
-            count['TRIED BEFORE'] += 1
+        if not retry and p in seen and seen[p][2] == k and seen[p][3] != 'EQUAL' and not unsettled(seen[p][3], seen[p][5]):
+            count['TRIED BEFORE'] += 1                         # (an EQUAL row with the old text back on disk: it was undone, again)
             continue
         work.append((p, raw, new, info, k))
     if spread:                                                 # a fixed order that mixes the folders: a fair sample with --limit
         work.sort(key=lambda w: hashlib.sha1(w[0].encode()).hexdigest())
     if limit:
         work = work[:limit]
+    names = {}                                                 # new linker name -> (address, the kept source that binds it)
 
-    def attempt(part):
-        """{path: (verdict, detail)}; EQUAL files stay rewritten, every other one has its old bytes again when this returns."""
-        kept, got = set(), {}
+    def settle(p, raw, new, got):
+        """The verdict to log for one source, after the conditions the object check leaves open; writes it when it is kept."""
+        verdict, detail = got[:2]
+        bind, unbound = (got[2] if len(got) > 2 else {}), (got[3] if len(got) > 3 else [])
+        if verdict != 'EQUAL':
+            return verdict, detail
+        if (bind or unbound) and not new_names:
+            return 'EQUAL, NEW NAMES', '%d names are new for their address, %d of them in no name file (kept only with --new-names): %s' % (
+                len(bind), len(unbound), ' '.join(sorted(bind))[:200])
+        for n, va in bind.items():
+            if names.get(n, (va,))[0] != va:
+                return 'DIFFERENT', '%s is %08X here and %08X in %s, kept earlier in this run' % (n[:70], va, names[n][0], names[n][1])
         try:
-            for p, raw, new, info, k in part:
-                journal(p, raw, root)
-                with open(os.path.join(root, p), 'wb') as f:
-                    f.write(new)
-            got = check([p for p, *_ in part], jobs, say)
-            kept = {p for p, *_ in part if got.get(p, ('',))[0] == 'EQUAL'}
-        finally:
-            with quiet():
-                for p, raw, new, info, k in part:
-                    if p not in kept:
-                        with open(os.path.join(root, p), 'wb') as f:
-                            f.write(raw)
-                    unjournal(p, root)
-        return {p: got.get(p, ('NOT COMPARED', 'the check returned nothing for it')) for p, *_ in part}
+            if read(p, root) != raw:
+                return 'CHANGED MEANWHILE', 'the file is no longer what the rewrite was made from: left as it is'
+            put(p, new, root)
+        except OSError as e:
+            return 'NOT COMPARED', 'equal, but the file could not be written: %s' % e
+        for n, va in bind.items():
+            names[n] = (va, p)
+        return 'EQUAL', detail + (' (%d new names: `struct register`)' % len(bind) if bind else '')
 
-    old_term = None
-    try:                                                       # a plain `kill` ends the run like Ctrl-C: files are put back
-        old_term = signal.signal(signal.SIGTERM, lambda n, f: (_ for _ in ()).throw(KeyboardInterrupt()))
-    except (ValueError, OSError, AttributeError):
-        pass
-    try:
-        for i in range(0, len(work), batch):
-            queue = [work[i:i + batch]]
-            say('batch %d: %d sources' % (i // batch + 1, len(queue[0])))
-            while queue:
-                part = queue.pop(0)
-                try:
-                    got = attempt(part)
-                except stop_on as e:
-                    if not splittable(e):
-                        raise
-                    got = {p: ('NOT COMPARED', str(e)) for p, *_ in part}
-                again = [x for x in part if unsettled(*got[x[0]])] if len(part) > 1 else []
-                if len(part) == 1 and got[part[0][0]] == ('ERROR', 'no object'):      # alone, so the error is its own
-                    got[part[0][0]] = ('ERROR', 'no object when compiled alone, and no error line names the source: the '
-                                                'error is reported in a header (a definition that clashes with it, most likely)')
-                rows = []
-                for p, raw, new, info, k in part:
-                    if (p, raw, new, info, k) in again:
-                        continue
-                    verdict, detail = got[p]
-                    count[verdict] += 1
-                    rows.append((time.strftime('%Y-%m-%d %H:%M:%S'), p, k, verdict, ' '.join(info['removed']), detail))
-                write_log(header, rows, root)
-                if again and len(again) < len(part):           # some had a reason of their own: the rest without them
-                    say('  %d sources were not reached by the compiler: again without the %d that stopped it' % (
-                        len(again), len(part) - len(again)))
-                    queue.insert(0, again)
-                elif again:                                    # nobody to blame: halves
-                    say('  %d sources without a result: in halves' % len(again))
-                    queue[:0] = [again[:len(again) // 2], again[len(again) // 2:]]
-    finally:
-        if old_term is not None:
-            signal.signal(signal.SIGTERM, old_term)
+    for i in range(0, len(work), batch):
+        queue = [work[i:i + batch]]
+        say('batch %d: %d sources' % (i // batch + 1, len(queue[0])))
+        while queue:
+            part = queue.pop(0)
+            try:
+                got = check({p: new for p, raw, new, info, k in part}, jobs, say)
+            except stop_on as e:
+                if not splittable(e):
+                    raise
+                got = {p: ('NOT COMPARED', str(e)) for p, *_ in part}
+            got = {p: got.get(p, ('NOT COMPARED', 'the check returned nothing for it')) for p, *_ in part}
+            if len(part) > 1 and all(g[0] == 'ERROR' and g[1].startswith(OLD_SIDE) for g in got.values()):
+                raise Environment('not one of %d unchanged sources compiles (%s): the build does not work' % (len(part), got[part[0][0]][1][:120]))
+            again = [x for x in part if unsettled(*got[x[0]][:2])] if len(part) > 1 else []
+            rows = []
+            for x in part:
+                p, raw, new, info, k = x
+                if x in again:
+                    continue
+                verdict, detail = got[p][:2]
+                if verdict == 'ERROR' and detail == 'no object':   # alone, and the old side has its object: the error is its own
+                    got[p] = ('ERROR', 'no object when compiled alone, and the compiler gave no error line')
+                verdict, detail = settle(p, raw, new, got[p])
+                count[verdict] += 1
+                rows.append((time.strftime('%Y-%m-%d %H:%M:%S'), p, k, verdict, ' '.join(info['removed']),
+                             detail + ('; own members dropped: ' + '; '.join('%s %s' % (t, ','.join(m)) for t, m in info['extra'].items())
+                                       if info['extra'] and verdict == 'EQUAL' else '')))
+            write_log(header, rows, root)
+            if again and len(again) < len(part):               # some had a result of their own: the rest without them
+                say('  %d sources without a result of their own: again without the other %d' % (len(again), len(part) - len(again)))
+                queue.insert(0, again)
+            elif again:                                        # nobody to blame: halves
+                say('  %d sources without a result: in halves' % len(again))
+                queue[:0] = [again[:len(again) // 2], again[len(again) // 2:]]
     return count
 
 
@@ -533,8 +487,10 @@ def for_submission(raw, still_matches, root=None):
         return text, done
     text, taken = apply(raw, heads)
     if taken and not still_matches(text):
-        text, taken = raw, []
-        for h in heads:
+        first, text, taken = taken, raw, []
+        if len(first) == 1:
+            why[first[0]] = 'with the shared header the match is lost'
+        for h in heads if len(first) > 1 else ():
             new, done = apply(text, [h])
             if done and still_matches(new):
                 text, taken = new, taken + done
@@ -553,7 +509,7 @@ def main(argv):
     p.add_argument('--from-include')
     for o, d in (('--batch', 40), ('--jobs', 2), ('--limit', 0)):
         p.add_argument(o, type=int, default=d)
-    for o in ('--retry', '--json', '--spread'):
+    for o in ('--retry', '--json', '--spread', '--drop-members', '--new-names'):
         p.add_argument(o, action='store_true')
     a = p.parse_args(argv)
     listed = None
@@ -563,7 +519,6 @@ def main(argv):
     d = {'command': a.command, 'header': a.header}
     out = []
     if a.command == 'plan':
-        recover(say=lambda s: print(s, file=sys.stderr, flush=True))
         rows, _ = plan(a.header, a.folder, listed, a.from_include)
         ready = [r for r in rows if r[2] is not None]
         why = collections.Counter(re.sub(r'^\w+ (carries|is defined|also declares).*', r'a type \1 ...', r[3]['skip'])
@@ -584,23 +539,23 @@ def main(argv):
         from structwork import trees
         try:
             n = run(a.header, a.folder, listed, a.from_include, a.batch, a.jobs, a.limit, a.retry,
-                    say=lambda s: print(s, file=sys.stderr, flush=True), stop_on=(trees.Fail,), spread=a.spread)
-        except trees.Fail as e:                                # the sources in work are back as they were
+                    say=lambda s: print(s, file=sys.stderr, flush=True), stop_on=(trees.Fail,), spread=a.spread, new_names=a.new_names, drop_members=a.drop_members)
+        except (trees.Fail, Environment) as e:
             print('error: %s' % e)
             if str(e).startswith('headers changed'):
                 print('The check compares with HEAD: commit changed headers first, then run again.')
             return 1
-        except Busy as e:
-            print('error: %s' % e)
-            return 1
         except KeyboardInterrupt:
-            print('stopped: the sources in work are back as they were; what was settled before is in the log')
+            print('stopped: the working tree holds the sources kept so far and nothing else of this run')
             return 130
         d.update(verdicts=dict(n), seconds=round(time.time() - t0, 1))
         out.append(', '.join('%d %s' % (v, k) for k, v in n.most_common()) or 'nothing to try')
-        out.append('kept: the EQUAL ones, as working-tree changes. The others are as they were; reasons in %s' % os.path.relpath(log_path(a.header), ROOT))
+        out.append('written: the EQUAL ones, as working-tree changes. No other file was touched; reasons in %s' % os.path.relpath(log_path(a.header), ROOT))
+        if n.get('HAS OWN MEMBERS'):
+            out.append('%d sources declare members the header lacks and were not tried: `adopt plan` lists them; add the members to the header, or --drop-members' % n['HAS OWN MEMBERS'])
+        if n.get('EQUAL, NEW NAMES'):
+            out.append('%d sources are EQUAL but would give addresses new linker names and were not written: --new-names keeps them (then `struct register` and a full build)' % n['EQUAL, NEW NAMES'])
     else:
-        recover(say=lambda s: print(s, file=sys.stderr, flush=True))
         rows = load_log(a.header)
         n = collections.Counter(r[3] for r in rows.values())
         d.update(verdicts=dict(n), rows=[r[1:] for r in rows.values() if r[3] != 'EQUAL'])

@@ -30,7 +30,8 @@ What it is for:
   parameters), *kind* (pointer, integer, float or object differ), *type* (same kind, another type, mostly a private or generated
   type where the original names the real one). On 30 December: 4,768 the same, 2,651 type, 1,240 kind, 922 count, of 10,670;
   after three artefacts of the comparison were removed (plain `unsigned`, `this` of a `__fastcall` stand-in, `__declspec(...)`)
-  on the older tree of the test branch: 5,167 the same, 2,820 type, 897 kind, 661 count, of 10,634. A spot-check of 20 rows
+  on the older tree of the test branch: 5,167 the same, 2,820 type, 897 kind, 661 count, of 10,634 (since then a free `__fastcall` function standing in for a member is reported as `stand-in`, never as the same, and
+  placeholder types as unknown). A spot-check of 20 rows
   before that found 4 real disagreements, 6 wrong pairings and 10 artefacts: read a row against the assembly before acting on it.
   A *kind* or *count* row is worth a look before anything else: either our draft is wrong in a way the bytes do not show
   (an `int` that is a pointer), or the pairing is.
@@ -47,13 +48,20 @@ does not match.
     ./sc4 struct adopt show cRZString.h         verdicts and reasons of the runs so far
     ./sc4 struct adopt run cRZString.h --from-include models/RZString.h     also sources that include the older header
 
-For every source that defines a type of the header (or of a project header it includes), the private definitions are taken out and
-the include put where the first one stood. Every other line keeps its bytes, line ending included; a blank line is dropped only
-where a definition went and one already stands before the gap. `run` works in batches: it asks the object check of `./sc4 struct check` against HEAD
-and keeps a source only when the verdict is EQUAL. All others get their bytes back; the verdict and the first difference go to
-`.local/structural/adopt/<header>.tsv`, which is then the list of sources that need a person or a model, with the reason. A source
-is not tried twice with the same text and header. Kept sources are ordinary working-tree changes: read the diff, then
-`./sc4 struct verify` or `register` as for any shard.
+For every source that defines a type the header defines itself, the private definitions (also those of types from headers it
+includes) are taken out and the include put where the first one stood. Every other line keeps its bytes, line ending included; a
+blank line is dropped only where a definition went and one already stands before the gap.
+
+`run` gives the rewritten text to the object check of `./sc4 struct check` (before: HEAD) without writing it, in batches. A source
+is written only when its verdict is EQUAL and the file still holds the bytes the rewrite was made from. No other file is touched at
+any time, so a run can be stopped or killed anywhere and leaves nothing to put back. Verdicts and the first difference go to
+`.local/structural/adopt/<header>.tsv`, which is then the list of sources that need a person or a model, with the reason.
+
+EQUAL is about one source's object. Two things it leaves open are not taken unless asked for: `--drop-members` (the private copy
+declares members the header lacks; better add them to the header first) and `--new-names` (the rewrite gives an address a linker
+name it did not have; the names kept in one run must agree, and `./sc4 struct register` and a full build have to follow). Comments
+inside a removed definition go with it: read the diff. Kept sources are ordinary working-tree changes; `./sc4 struct verify` and a
+full build stay the authority.
 
 On 30 December `plan` found 760 sources for `cRZString.h` (41,449 lines of private definitions), 1,020 for `cGZWin.h` (57,362
 lines), 433 for `cIGZString.h`, 181 for `cIGZWin.h`. How many stay EQUAL is not known before the run: a header with one more
@@ -67,9 +75,13 @@ Of the 48 files under `submissions/` on that day, 19 defined types that a shared
 
 ### What `adopt run` does when things go wrong
 
-- A definition that reaches across an `#if`/`#else`/`#endif` line is not taken (`plan` says so).
-- A fatal error in one source makes cl drop the sources after it in the same call. Those are compiled again without the
-  one that stopped it, in halves when none can be blamed, and are never logged as tried.
-- Ctrl-C or `kill` puts back the sources in work; a second Ctrl-C waits for that. After a hard kill the next `adopt`
-  command puts them back from the journal in `.local/structural/adopt/in-work`.
+- Not taken (`plan` says why): a definition that reaches across an `#if`/`#else`/`#endif` line or stands inside an `#if` block, a
+  type defined more than once, a definition that starts in a preprocessor line, odd line ends.
+- A fatal error in one source makes cl drop the sources after it in the same call. Those are compiled again without the one
+  that stopped it, in halves when none can be blamed, and are never logged as tried. The same goes for an old side that did
+  not compile, a file that changed under the run, and a name clash with a neighbour of the same batch. When not one unchanged
+  source of a batch compiles, the run stops: that is the build, not the sources.
 - `--limit N --spread` takes a fixed sample over all folders instead of the first N paths.
+
+The submit hook is off unless `SC4_SHARED_HEADERS=1`, leaves files with an `SC4_SUPPORTS_` guard alone, and can never block a
+submit: whatever goes wrong in it, the contributor's own file is submitted. Under `--dry-run` it still compiles its trials.

@@ -63,7 +63,7 @@ class Rewrite(Tree):
         self.assertNotIn('\n', new.replace('\r\n', ''))
         self.assertTrue(new.startswith('#include "cStr.h"\r\n'))
 
-    def test_only_the_cut_changes(self):
+    def test_blank_lines_only_go_at_the_cut(self):
         body = 'int G()\n{\n\tint a = 1;\n\n\n\n\n\treturn a;\n}\n\n\n\n\nint H();\n'      # runs of blank lines that are not ours
         new, _ = self.rewrite('#include <map>\n\n' + COPY + '\n\n' + body)
         self.assertEqual(new, '#include <map>\n\n#include "cStr.h"\n\n\n' + body)
@@ -85,8 +85,32 @@ class Rewrite(Tree):
         inside = COPY.replace('{', '{\n#ifdef X\n\tint x;\n#endif', 1)                        # a whole block inside the type: fine
         new, info = self.rewrite(inside + TAIL)
         self.assertEqual(new, '#include "cStr.h"\n' + TAIL)
-        new, info = self.rewrite('#ifdef X\n' + COPY + '#endif\n' + TAIL)                       # the type whole inside a block: fine
-        self.assertEqual(new, '#ifdef X\n#include "cStr.h"\n#endif\n' + TAIL)
+        new, info = self.rewrite('#ifdef X\n' + COPY + '#endif\n' + TAIL)                       # the type inside a block: one branch only
+        self.assertIsNone(new)
+        self.assertIn('inside an #if block', info['skip'])
+
+    def test_defined_twice_is_left(self):
+        both = '#ifdef SC4_SUPPORTS_MMX\nint asm_path;\n#endif\n' + COPY + '#if 0\n' + COPY + '#endif\n' + TAIL
+        new, info = self.rewrite(both)
+        self.assertIsNone(new)
+        self.assertIn('more than once', info['skip'])
+
+    def test_a_type_of_an_included_header_alone_is_left_to_that_header(self):
+        new, info = self.rewrite(BASE + 'int G(cIBase *b);\n')
+        self.assertIsNone(new)
+        self.assertIn('cIBase.h', info['skip'])
+
+    def test_odd_line_ends_and_macros_are_left(self):
+        new, info = self.rewrite('int before;\r\r\n\r\r\n' + COPY + TAIL)
+        self.assertIsNone(new)
+        self.assertIn('carriage return', info['skip'])
+        new, info = self.rewrite('#define HEAD class cStr : public cIBase \\\n{\nHEAD\npublic:\n\tint n;\n};\n' + TAIL)
+        self.assertIsNone(new)
+
+    def test_header_already_included_in_a_dead_block_is_left(self):
+        new, info = self.rewrite('#if 0\n#include "cStr.h"\n#endif\n' + COPY + TAIL)
+        self.assertIsNone(new)
+        self.assertIn('inside an #if block', info['skip'])
 
     def test_a_block_comment_that_goes_on_stays_whole(self):
         new, _ = self.rewrite(COPY.replace('};\n', '};   /* was:\n   another */\n') + 'int after;\n')
@@ -131,22 +155,54 @@ class Run(Tree):
         self.b = self.put('reconstruction/src/game/cB/B.cpp', BASE + COPY + TAIL)
         self.c = self.put('reconstruction/src/o1/cC/C.cpp', 'int unrelated;\n')
         self.calls = []
+        self.before = [COPY + TAIL, BASE + COPY + TAIL]
+        self.new_a = '#include "cStr.h"\n' + TAIL
 
-    def checker(self, verdicts):
-        def check(paths, jobs, say):
-            self.calls.append(list(paths))
-            return {p: (verdicts[p], 'why') for p in paths if p in verdicts}
+    def checker(self, verdicts, then=None):
+        def check(texts, jobs, say):
+            self.calls.append(sorted(texts))
+            if len(self.calls) == 1:                            # nothing is written before a verdict
+                self.assertEqual(self.before, [self.get(self.a), self.get(self.b)])
+            if then:
+                then()
+            return {p: v if isinstance(v, tuple) else (v, 'why') for p, v in verdicts.items() if p in texts}
         return check
 
-    def test_keep_equal_put_back_the_rest(self):
+    def test_only_equal_is_written(self):
         n = A.run('cStr.h', check=self.checker({self.a: 'EQUAL', self.b: 'DIFFERENT'}), root=self.root)
         self.assertEqual(dict(n), {'EQUAL': 1, 'DIFFERENT': 1})
-        self.assertEqual(self.get(self.a), '#include "cStr.h"\n' + TAIL)
+        self.assertEqual(self.get(self.a), self.new_a)
         self.assertEqual(self.get(self.b), BASE + COPY + TAIL)
         self.assertEqual(self.calls, [[self.a, self.b]])
         rows = A.load_log('cStr.h', self.root)
         self.assertEqual({p: r[3] for p, r in rows.items()}, {self.a: 'EQUAL', self.b: 'DIFFERENT'})
         self.assertEqual(rows[self.b][4:], ['cIBase cStr', 'why'])
+        self.assertEqual(sorted(os.listdir(os.path.join(self.root, 'reconstruction/src/game/cA'))), ['A.cpp'])   # no temporary file left
+
+    def test_the_check_gets_the_rewritten_text(self):
+        def check(texts, jobs, say):
+            self.assertEqual(texts[self.a].decode(), self.new_a)
+            return {p: ('DIFFERENT', 'x') for p in texts}
+        A.run('cStr.h', check=check, root=self.root)
+
+    def test_stopping_leaves_nothing_to_put_back(self):
+        def boom(texts, jobs, say):
+            raise KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            A.run('cStr.h', check=boom, root=self.root)
+        self.assertEqual(self.get(self.a), COPY + TAIL)
+        self.assertEqual(self.get(self.b), BASE + COPY + TAIL)
+        self.assertEqual(A.load_log('cStr.h', self.root), {})
+
+    def test_a_file_changed_during_the_run_is_left_alone(self):
+        edit = COPY + TAIL + '// pulled meanwhile\n'
+        n = A.run('cStr.h', check=self.checker({self.a: 'EQUAL', self.b: 'DIFFERENT'}, then=lambda: self.put(self.a, edit)), root=self.root)
+        self.assertEqual(dict(n), {'CHANGED MEANWHILE': 1, 'DIFFERENT': 1})
+        self.assertEqual(self.get(self.a), edit)
+        self.before[0] = edit
+        n = A.run('cStr.h', check=self.checker({self.a: 'EQUAL'}), root=self.root)      # the new text is a new try
+        self.assertEqual(n['EQUAL'], 1)
+        self.assertEqual(self.get(self.a), '#include "cStr.h"\n' + TAIL + '// pulled meanwhile\n')
 
     def test_not_tried_twice(self):
         A.run('cStr.h', check=self.checker({self.a: 'DIFFERENT', self.b: 'ERROR'}), root=self.root)
@@ -157,130 +213,152 @@ class Run(Tree):
         A.run('cStr.h', check=self.checker({self.a: 'DIFFERENT', self.b: 'ERROR'}), root=self.root)
         self.assertEqual(len(self.calls), 2)
 
+    def test_a_kept_file_that_was_undone_is_tried_again(self):
+        A.run('cStr.h', check=self.checker({self.a: 'EQUAL', self.b: 'DIFFERENT'}), root=self.root)
+        self.put(self.a, COPY + TAIL)                           # git checkout
+        n = A.run('cStr.h', check=self.checker({self.a: 'EQUAL'}), root=self.root)
+        self.assertEqual((n['EQUAL'], n['TRIED BEFORE']), (1, 1))
+        self.assertEqual(self.get(self.a), self.new_a)
+
     def test_a_source_the_compiler_never_reached_is_tried_without_the_one_that_stopped_it(self):
-        def check(paths, jobs, say):                           # b has a fatal error: cl drops what comes after it
-            self.calls.append(list(paths))
-            if self.b in paths:
+        def check(texts, jobs, say):                           # b has a fatal error: cl drops what comes after it
+            self.calls.append(sorted(texts))
+            if self.b in texts:
                 return {self.a: ('ERROR', 'no object'), self.b: ('ERROR', 'B.cpp(3) : fatal error C1020: unexpected #endif')}
-            return {p: ('EQUAL', '') for p in paths}
+            return {p: ('EQUAL', '') for p in texts}
         n = A.run('cStr.h', check=check, root=self.root)
         self.assertEqual(self.calls, [[self.a, self.b], [self.a]])
         self.assertEqual(dict(n), {'EQUAL': 1, 'ERROR': 1})
-        self.assertEqual(self.get(self.a), '#include "cStr.h"\n' + TAIL)
+        self.assertEqual(self.get(self.a), self.new_a)
         self.assertEqual(self.get(self.b), BASE + COPY + TAIL)
-        self.assertEqual({p: r[3] for p, r in A.load_log('cStr.h', self.root).items()}, {self.a: 'EQUAL', self.b: 'ERROR'})
 
-    def test_nobody_to_blame_goes_in_halves_and_is_not_counted_as_tried(self):
-        def check(paths, jobs, say):
-            self.calls.append(list(paths))
-            return {p: ('ERROR', 'no object') for p in paths}
+    def test_no_object_and_nobody_to_blame_goes_in_halves_and_is_then_the_source_s_own(self):
+        def check(texts, jobs, say):
+            self.calls.append(sorted(texts))
+            return {p: ('ERROR', 'no object') for p in texts}
         n = A.run('cStr.h', check=check, root=self.root)
         self.assertEqual(self.calls, [[self.a, self.b], [self.a], [self.b]])
         self.assertEqual(dict(n), {'ERROR': 2})
-        rows = A.load_log('cStr.h', self.root)
-        self.assertIn('compiled alone', rows[self.a][5])       # alone it is the source's own error: settled, with what is known
+        self.assertIn('compiled alone', A.load_log('cStr.h', self.root)[self.a][5])
         self.assertEqual(A.run('cStr.h', check=self.checker({}), root=self.root)['TRIED BEFORE'], 2)
+
+    def test_an_old_side_that_does_not_compile_is_the_build_not_the_source(self):
+        old = ('ERROR', 'the old source does not compile: no object')
+        with self.assertRaises(A.Environment):                 # a whole group: the build does not work, stop
+            A.run('cStr.h', check=self.checker({self.a: old, self.b: old}), root=self.root)
+        self.assertEqual(A.load_log('cStr.h', self.root), {})
+        calls = []
+
+        def check(texts, jobs, say):                           # one of a group: alone again, and never counted as tried
+            calls.append(sorted(texts))
+            return {p: old if p == self.a else ('DIFFERENT', 'x') for p in texts}
+        A.run('cStr.h', check=check, root=self.root)
+        self.assertEqual(calls, [[self.a, self.b], [self.a]])
+        n = A.run('cStr.h', check=self.checker({self.a: 'EQUAL'}), root=self.root)
+        self.assertEqual((n['EQUAL'], n['TRIED BEFORE']), (1, 1))
+
+    def test_a_name_clash_with_a_neighbour_of_the_group_is_tried_alone(self):
+        def check(texts, jobs, say):
+            self.calls.append(sorted(texts))
+            if len(texts) == 2:
+                return {self.a: ('DIFFERENT', 'x differs'), self.b: ('DIFFERENT', '?F@@ is 00401000 here and 00402000 in A.cpp')}
+            return {p: ('EQUAL', '') for p in texts}
+        n = A.run('cStr.h', check=check, root=self.root)
+        self.assertEqual(self.calls, [[self.a, self.b], [self.b]])
+        self.assertEqual(dict(n), {'DIFFERENT': 1, 'EQUAL': 1})
 
     def test_not_compared_is_tried_again(self):
         A.run('cStr.h', check=self.checker({}), root=self.root)
         n = A.run('cStr.h', check=self.checker({self.a: 'EQUAL', self.b: 'EQUAL'}), root=self.root)
         self.assertEqual(dict(n), {'EQUAL': 2})
 
-    def test_a_run_at_work_is_left_alone(self):
-        def check(paths, jobs, say):
-            self.assertEqual(A.recover(self.root), [])                             # plan or show from another shell
-            self.assertEqual(self.get(self.a), '#include "cStr.h"\n' + TAIL)       # still rewritten: the run needs it so
-            with self.assertRaises(A.Busy):
-                A.run('cStr.h', check=check, root=self.root)
-            return {p: ('EQUAL', '') for p in paths}
-        self.assertEqual(dict(A.run('cStr.h', check=check, root=self.root)), {'EQUAL': 2})
-
     def test_a_failure_of_one_source_does_not_end_the_run(self):
         class Fail(Exception):
             pass
 
-        def check(paths, jobs, say):
-            self.calls.append(list(paths))
-            if self.b in paths:
+        def check(texts, jobs, say):
+            if self.b in texts:
                 raise Fail('%s: no flags line' % self.b)
-            return {p: ('EQUAL', '') for p in paths}
+            return {p: ('EQUAL', '') for p in texts}
         n = A.run('cStr.h', check=check, root=self.root, stop_on=(Fail,))
         self.assertEqual(dict(n), {'EQUAL': 1, 'NOT COMPARED': 1})
         self.assertEqual(self.get(self.b), BASE + COPY + TAIL)
 
-        def check(paths, jobs, say):
+        def check(texts, jobs, say):
             raise Fail('headers changed too, name them or give no files: x.h')
         with self.assertRaises(Fail):
             A.run('cStr.h', retry=True, check=check, root=self.root, stop_on=(Fail,))
 
-    @unittest.skipUnless(hasattr(os, 'fork'), 'needs fork')
-    def test_a_killed_run_is_put_back_by_the_next_command(self):
-        def killed(paths, jobs, say):
-            os._exit(9)
-        pid = os.fork()
-        if pid == 0:
-            A.run('cStr.h', check=killed, root=self.root)
-        os.waitpid(pid, 0)
-        self.assertEqual(self.get(self.a), '#include "cStr.h"\n' + TAIL)        # left rewritten
-        self.assertEqual(sorted(A.recover(self.root)), [self.a, self.b])
+    def test_new_linker_names_are_not_kept_unless_asked(self):
+        eq = ('EQUAL', '', {'?Get@cStr@@UAEHXZ': 0x401000}, [])
+        n = A.run('cStr.h', check=self.checker({self.a: eq, self.b: 'DIFFERENT'}), root=self.root)
+        self.assertEqual(dict(n), {'EQUAL, NEW NAMES': 1, 'DIFFERENT': 1})
         self.assertEqual(self.get(self.a), COPY + TAIL)
-        self.assertEqual(self.get(self.b), BASE + COPY + TAIL)
-        self.assertEqual(A.recover(self.root), [])
+        self.assertIn('?Get@cStr@@UAEHXZ', A.load_log('cStr.h', self.root)[self.a][5])
+        n = A.run('cStr.h', retry=True, new_names=True, check=self.checker({self.a: eq}), root=self.root)
+        self.assertEqual(n['EQUAL'], 1)
+        self.assertEqual(self.get(self.a), self.new_a)
 
-    def test_spread_takes_a_fixed_mixed_sample(self):
+    def test_new_names_must_agree_over_the_whole_run(self):
+        def check(texts, jobs, say):                           # two batches: each is EQUAL by itself
+            return {p: ('EQUAL', '', {'?Get@cStr@@UAEHXZ': 0x401000 if p == self.a else 0x402000}, []) for p in texts}
+        n = A.run('cStr.h', batch=1, new_names=True, check=check, root=self.root)
+        self.assertEqual(dict(n), {'EQUAL': 1, 'DIFFERENT': 1})
+        self.assertEqual(self.get(self.b), BASE + COPY + TAIL)
+        self.assertIn('kept earlier', A.load_log('cStr.h', self.root)[self.b][5])
+
+    def test_own_members_are_not_dropped_unless_asked(self):
+        mine = COPY.replace('\tint n;\n', '\tint n;\n\tint Assign(int v);\n')
+        self.put(self.a, mine + TAIL)
+        self.before[0] = mine + TAIL
+        n = A.run('cStr.h', check=self.checker({self.a: 'EQUAL', self.b: 'DIFFERENT'}), root=self.root)
+        self.assertEqual(dict(n), {'HAS OWN MEMBERS': 1, 'DIFFERENT': 1})
+        self.assertEqual(self.get(self.a), mine + TAIL)
+        n = A.run('cStr.h', drop_members=True, check=self.checker({self.a: 'EQUAL'}), root=self.root)
+        self.assertEqual(n['EQUAL'], 1)
+        self.assertIn('Assign', A.load_log('cStr.h', self.root)[self.a][5])
+
+    def test_batches_folder_limit_and_spread(self):
         import hashlib
-        first = min([self.a, self.b], key=lambda p: hashlib.sha1(p.encode()).hexdigest())
-        A.run('cStr.h', limit=1, spread=True, check=self.checker({self.a: 'DIFFERENT', self.b: 'DIFFERENT'}), root=self.root)
-        self.assertEqual(self.calls, [[first]])
-
-    def test_no_journal_is_left_after_a_run(self):
-        A.run('cStr.h', check=self.checker({self.a: 'EQUAL', self.b: 'DIFFERENT'}), root=self.root)
-        self.assertEqual(os.listdir(A.journal_dir(self.root)), ['run.lock'])
-        self.assertEqual(A.recover(self.root), [])
-        self.assertEqual(self.get(self.a), '#include "cStr.h"\n' + TAIL)        # a kept file stays kept
-
-    def test_a_second_interrupt_does_not_cut_the_putting_back_short(self):
-        import signal
-
-        def check(paths, jobs, say):
-            raise KeyboardInterrupt
-        real = open
-
-        def slow_open(path, mode='r', *a, **k):
-            if mode == 'wb' and str(path).endswith('A.cpp') and self.get(self.a) != COPY + TAIL:
-                os.kill(os.getpid(), signal.SIGINT)            # Ctrl-C again, while the first file is put back
-            return real(path, mode, *a, **k)
-        A.open = slow_open
-        self.addCleanup(lambda: delattr(A, 'open'))
-        seen = []
-        try:
-            A.run('cStr.h', check=lambda *a: (seen.append(1), check(*a)), root=self.root)
-        except KeyboardInterrupt:
-            pass
-        self.assertEqual(seen, [1])
-        self.assertEqual(self.get(self.a), COPY + TAIL)
-        self.assertEqual(self.get(self.b), BASE + COPY + TAIL)
-
-    def test_missing_verdict_and_undecided_go_back(self):
-        n = A.run('cStr.h', check=self.checker({self.a: 'UNDECIDED'}), root=self.root)
-        self.assertEqual(dict(n), {'UNDECIDED': 1, 'NOT COMPARED': 1})
-        self.assertEqual(self.get(self.a), COPY + TAIL)
-        self.assertEqual(self.get(self.b), BASE + COPY + TAIL)
-
-    def test_failure_puts_everything_back(self):
-        def boom(paths, jobs, say):
-            self.assertEqual(self.get(self.a), '#include "cStr.h"\n' + TAIL)     # it was written
-            raise KeyboardInterrupt
-        with self.assertRaises(KeyboardInterrupt):
-            A.run('cStr.h', check=boom, root=self.root)
-        self.assertEqual(self.get(self.a), COPY + TAIL)
-        self.assertEqual(A.load_log('cStr.h', self.root), {})
-
-    def test_batches_folder_and_limit(self):
-        A.run('cStr.h', batch=1, check=self.checker({self.a: 'EQUAL', self.b: 'EQUAL'}), root=self.root)
-        self.assertEqual(self.calls, [[self.a], [self.b]])
+        self.assertEqual([r[0] for r in A.plan('cStr.h', folder='game/cB', root=self.root)[0]], [self.b])
         self.assertEqual(A.candidates(self.types, 'o1', root=self.root), [])
-        self.assertEqual([r[0] for r in A.plan('cStr.h', listed=[self.c, self.a], root=self.root)[0]], [])   # a is converted now
+        A.run('cStr.h', limit=1, check=self.checker({self.a: 'DIFFERENT'}), root=self.root)
+        self.assertEqual(self.calls, [[self.a]])
+        d = self.put('reconstruction/src/o1/cD/D.cpp', COPY + TAIL)
+        order = sorted([self.a, self.b, d], key=lambda p: hashlib.sha1(p.encode()).hexdigest())
+        del self.calls[:]
+        A.run('cStr.h', limit=2, spread=True, retry=True, check=self.checker({self.a: 'DIFFERENT', self.b: 'DIFFERENT', d: 'DIFFERENT'}), root=self.root)
+        self.assertEqual(self.calls, [sorted(order[:2])])
+        del self.calls[:]
+        A.run('cStr.h', batch=1, retry=True, check=self.checker({self.a: 'EQUAL', self.b: 'EQUAL', d: 'EQUAL'}), root=self.root)
+        self.assertEqual(self.calls, [[self.a], [self.b], [d]])
+
+
+class RealCheck(unittest.TestCase):
+    def test_it_hands_the_texts_over_and_keeps_the_names(self):
+        from structwork import trees
+        seen = {}
+
+        def compare(ref, files, jobs, keep, say, only=None, texts=None):
+            seen.update(ref=ref, files=files, only=only, texts=texts)
+            return [], [dict(path='reconstruction/src/a.cpp', verdict='EQUAL', diff=[], unsure=[], bind={'n': 1}, unbound={'n': 1}),
+                        dict(path='reconstruction/src/b.cpp', verdict='ERROR', diff=['the old source does not compile: no object'], unsure=[])]
+        real, trees.compare = trees.compare, compare
+        self.addCleanup(setattr, trees, 'compare', real)
+        t = {'reconstruction/src/b.cpp': b'B', 'reconstruction/src/a.cpp': b'A'}
+        got = A.real_check(t, 2, lambda s: None)
+        self.assertEqual((seen['ref'], seen['files'], seen['only'], seen['texts']), ('HEAD', None, ([], sorted(t)), t))
+        self.assertEqual(got['reconstruction/src/a.cpp'], ('EQUAL', '', {'n': 1}, ['n']))
+        self.assertTrue(A.unsettled(*got['reconstruction/src/b.cpp'][:2]))
+
+    def test_errors_go_to_the_source_cl_was_compiling(self):
+        from structwork import trees
+        log = ('win99_a.cpp\nc:\\x\\include\\cStr.h(12) : error C2011: \'cStr\' : \'class\' type redefinition\n'
+               'gzwin99_a.cpp\nc:\\x\\src\\gzwin99_a.cpp(3) : fatal error C1020: unexpected #endif\n')
+        got = trees.errors_by_source([log], {'win99_a.cpp', 'gzwin99_a.cpp', 'later.cpp'})
+        self.assertEqual(sorted(got), ['gzwin99_a.cpp', 'win99_a.cpp'])
+        self.assertIn('C2011', got['win99_a.cpp'][0])
+        self.assertEqual(len(got['win99_a.cpp']), 1)           # not the error of the longer name that ends the same
 
 
 class Submission(Tree):
