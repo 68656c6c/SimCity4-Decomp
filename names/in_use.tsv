@@ -4131,3 +4131,5 @@ date	function	new	original	grade
 2026-12-30	0049C5E0	cSC4WinNetworkLotEditor_0049C5E0::WriteLotData	cSC4WinNetworkLotEditor::WriteLotData	certain
 2026-12-30	0061A190	cSC4NetworkOccupant_0061A190::Write	cSC4NetworkOccupant::Write	likely
 2026-12-30	0066AE50	cSCExemplarResourceView_0066AE50::saveResource	cSCExemplarResourceView::saveResource	likely
+2026-12-30	00458100	cSC4App_00458100::RegisterDBSegmentCallback	cSC4App::RegisterDBSegmentCallback	likely
+2026-12-30	006812F0	cFileParser_006812F0::ParseFiles	cFileParser::ParseFiles	certain

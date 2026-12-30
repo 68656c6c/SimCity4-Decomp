@@ -1,3 +1,6 @@
+"/alternatename:?ClearMarkedCells_004B93B0@SC4MarkedCellView_004B93B0@@QAEXXZ=?M@G85_007DCD00@@QAEXXZ"
+"/alternatename:?ClearMessages_0041F2D0@cSC4AdvisorUIAdvisorWinProc_0041F2D0@@QAEXXZ=?RemoveAll@G74M_Mgr_0041D530@@QAEXXZ"
+"/alternatename:?ClearNames@cAudioScape_004F5F20@@QAE_NXZ=?Clear@S_4F5B80_004F5B80@@QAE_NXZ"
 "/alternatename:?ClearNetworkOccsFromCell_00628390@cSC4NetworkTool_00628390@@QAEXHHH@Z=?ClearNetworkOccsFromCell@NTool_006272F0@@QAEXHHPAUFilter_006272F0@@@Z"
 "/alternatename:?ClearNetworkOccupantsFromCell_006278A0@cSC4NetworkTool_006278A0@@QAEXHHI@Z=?ClearNetworkOccsFromCell@NTool_006272F0@@QAEXHHPAUFilter_006272F0@@@Z"
 "/alternatename:?ClearNodes@cVarTree@@QAEXXZ=?clear@?$_Rb_tree@Uf151Ki2@@U1@U?$_Identity@Uf151Ki2@@@_STL@@U?$less@Uf151Ki2@@@3@V?$allocator@Uf151Ki2@@@3@@_STL@@QAEXXZ"
@@ -765,5 +768,3 @@
 "/alternatename:?CreateDirectory_005F9D70@@YA_NABVcRZString@@@Z=?MakeDirectoryTree@cRZDirectory@@SA_NABVcRZString@@@Z"
 "/alternatename:?CreateDisaster_0057D040@cSC4DisasterManagerPipeBurst_0057D040@@QAEPAXPAVcISC4Occupant_0057D040@@@Z=?Create@G128M_0057CF90@@QAEPAXPAUG128I_0057CF90@@@Z"
 "/alternatename:?CreateEditors_006751F0@cSCPropertyView_006751F0@@AAEXHHHH@Z=?Map@This836h_00672F70@@QAEXHHHH@Z"
-"/alternatename:?CreateException_005C8830@@YAXPAVcRZString@@@Z=?CreateException@@YAXABVcRZString@@@Z"
-"/alternatename:?CreateException_005C8830@@YAXPAVcRZString@@PAX@Z=?FUN_005fa520_005FA520@@YAXIH@Z"

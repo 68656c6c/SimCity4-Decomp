@@ -450,5 +450,5 @@
 00A41F30 sc4_asm.h: RZSwap32Result (bswap) MPEG picture reader: intra macroblock
 00A675E0 sc4_asm.h: RZSwap32Result (bswap) MPEG audio decoder: side information
 0082FFD0 sc4_asm.h: RoundToIntResult (fld, fistp) cGZDrawContextRenderToBuffer::SetBltSource
-00720430 sc4_asm.h: QueryTimeStampCounter (cpuid, rdtsc) cSC4TrafficSimulator::PrepareAfterLoad, time limits (draft)
+00720430 sc4_asm.h: QueryTimeStampCounter (cpuid, rdtsc) cSC4TrafficSimulator::PrepareAfterLoad, time limits
 00816EE0 sc4_asm.h: RZSwap16, RZSwap32 (bswap) cFTPDownloadQueue::RunThread, port number

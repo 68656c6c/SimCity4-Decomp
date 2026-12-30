@@ -1,3 +1,7 @@
+/INCLUDE:?Blit_00844A00@@YAXPAIHUSurf_00844A00@@1UPar_00844A00@@@Z
+/INCLUDE:?Blit_00844E50@@YAXPAIHUSurf_00844E50@@1UPar_00844E50@@@Z
+/INCLUDE:?Blit_008452B0@@YAXPAIHUSurf_008452B0@@1UPar_008452B0@@@Z
+/INCLUDE:?Blit_00845370@@YAXPAIHUSurf_00845370@@1UPar_00845370@@@Z
 /INCLUDE:?Blit_008456E0@@YAXPAIHUSurf_008456E0@@1UPar_008456E0@@@Z
 /INCLUDE:?Blit_00845B70@@YAXPAIHUSurf_00845B70@@1UPar_00845B70@@@Z
 /INCLUDE:?Blit_00848520@@YAXPAIHUSurf_00848520@@1UPar_00848520@@@Z
@@ -86,9 +90,6 @@
 /INCLUDE:?Dtor_00A7A300@@YAXXZ
 /INCLUDE:?Dtor_00A7A320@@YAXXZ
 /INCLUDE:?Dtor_00A7ACF0@@YAXXZ
-/INCLUDE:?Dtor_00A7AD10@@YAXXZ
-/INCLUDE:?Dtor_00A7AD30@@YAXXZ
-/INCLUDE:?Dtor_00A7AD50@@YAXXZ
 /INCLUDE:?Dtor_00A7ADA0@@YAXXZ
 /INCLUDE:?Dtor_00A7ADC0@@YAXXZ
 /INCLUDE:?Dtor_00A7ADE0@@YAXXZ
@@ -1037,4 +1038,3 @@
 /INCLUDE:?_M_find@?$_Rb_tree@UK4@@U1@U?$_Identity@UK4@@@_STL@@U?$less@UK4@@@3@V?$allocator@UK4@@@3@@_STL@@ABEPAU?$_Rb_tree_node@UK4@@@2@ABUK4@@@Z
 /INCLUDE:?_M_find@?$_Rb_tree@UK_G695@@U?$pair@$$CBUK_G695@@H@_STL@@U?$_Select1st@U?$pair@$$CBUK_G695@@H@_STL@@@3@U?$less@UK_G695@@@3@V?$allocator@U?$pair@$$CBUK_G695@@H@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUK_G695@@H@_STL@@@2@ABUK_G695@@@Z
 /INCLUDE:?_M_find@?$_Rb_tree@UcGZPersistResourceKey@@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@2@ABUcGZPersistResourceKey@@@Z
-/INCLUDE:?_M_find@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@U?$_Identity@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z

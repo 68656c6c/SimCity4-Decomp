@@ -1,3 +1,4 @@
+"/alternatename:?Assign@G279SB_00670180@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?Assign@G279SB_00670790@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?Assign@G287_Str_00812BA0@@QAEXPBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z"
 "/alternatename:?Assign@G53V_00822000@@QAEPAXPAD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
@@ -817,6 +818,3 @@
 "/alternatename:?BitBltAlphaModulate@cGDriver@nSGLGL@@UAEXHHHHIIPBX_N0I@Z=?BitBltAlpha@cGDriver@nSGLGL@@UAEXHHHHIIPBX_N0I@Z"
 "/alternatename:?BitsPerPixel_005DCAD0@cGDrawColorType_005DCAD0@@QAEHH@Z=?FUN_00449500_00449500@@YGHH@Z"
 "/alternatename:?BitsPerPixel_00931CF0@cPixelFormat_00931CF0@@QAEHH@Z=?FUN_00449500_00449500@@YGHH@Z"
-"/alternatename:?BktNum@H7Ht_008FF123@@QAEIABVcRZString@@@Z=?BktNum@H7Ht@@QAEIABVcRZString@@@Z"
-"/alternatename:?Blend1555_00838A60@@YAGIII@Z=?FUN_0083c490@@YAIIIH@Z"
-"/alternatename:?Blend4444_00985690@@YAIIII@Z=?Blend4444@@YAIIII@Z"

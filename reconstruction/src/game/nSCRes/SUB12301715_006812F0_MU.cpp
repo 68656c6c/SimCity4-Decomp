@@ -4,7 +4,7 @@
 #define GZ_UNKNOWN_NOVTABLE   // the root interface has no vtable stores in this object (see gzcom.h)
 #include "models/RZString.h"
 
-class cRZTimer
+class cRZTimer_006812F0
 {
 public:
 	void Restart();
@@ -17,7 +17,7 @@ namespace nSCRes
 {
 
 	// (only the slots used here; names after what the calls do)
-	class cIParseTarget
+	class cIParseTarget_006812F0
 	{
 	public:
 		virtual void vfn_0x00() = 0;
@@ -41,31 +41,35 @@ namespace nSCRes
 		int mCode;
 	};
 
-	struct cParseFile
+	struct cParseFile_006812F0
 	{
 		cRZString mDirectory;
 		cRZString mFileName;
 		bool mRequired;
 	};
 
-	class cFileParser
+	class cFileParser_006812F0
 	{
 	public:
 		virtual bool ParseFiles(int first, int count);
 		int DoParseFile(const char *fileName, const char *directory);
 
 		uint32_t pad_0x04[3];
-		cIParseTarget *mTarget;
-		std::vector<cParseFile> mFiles;
+		cIParseTarget_006812F0 *mTarget;
+		std::vector<cParseFile_006812F0> mFiles;
 		cRZString mMessage;
 		bool mStopped;
 		uint32_t pad_0x38[4];
-		cRZTimer mTimer;
+		cRZTimer_006812F0 mTimer;
 	};
 }
 
+// Inferred: the original fetches the elapsed seconds, never reads them and has two fwait (00681373, 0068139F). cl leaves these
+// when the value is passed on to something that generates no code, not for the address, a reference or a plain statement.
+// An empty trace function is the simplest such use; its name and purpose are guessed.
+inline void TraceParseTime_006812F0(float) {}
 #pragma code_seg(".text$006812F0")
-bool nSCRes::cFileParser::ParseFiles(int first, int count)
+bool nSCRes::cFileParser_006812F0::ParseFiles(int first, int count)
 {
 	bool failed = false;
 	if (mTarget && mTarget->IsReady())
@@ -77,12 +81,13 @@ bool nSCRes::cFileParser::ParseFiles(int first, int count)
 		{
 			bool ok = true;
 			mTimer.Restart();
-			const cParseFile &file = mFiles[first + i];
+			const cParseFile_006812F0 &file = mFiles[first + i];
 			try
 			{
 				int lines = DoParseFile(file.mFileName.ToChar(), file.mDirectory.ToChar());
 				float seconds;
 				mTimer.GetElapsedTime(&seconds);
+				TraceParseTime_006812F0(seconds);
 				lineCount += lines;
 			}
 			catch (const cParseError &error)
@@ -111,5 +116,3 @@ bool nSCRes::cFileParser::ParseFiles(int first, int count)
 	return !failed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 006812F0
