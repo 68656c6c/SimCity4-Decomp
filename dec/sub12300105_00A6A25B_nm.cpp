@@ -75,6 +75,5 @@ void MpegDecoder::SynthMmx(short *out, const short *bands)
     }
 }
 #pragma code_seg()
-
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00A6A25B

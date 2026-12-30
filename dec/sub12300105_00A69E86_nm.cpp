@@ -73,7 +73,6 @@ typedef char at_channels[offsetof(MpegDecoder, channels) == 0x4a40 ? 1 : -1];
 
 extern const unsigned g_bitMask_00AF3560[24];  // [n] = (1 << n) - 1
 extern int g_useMmx_00BB46C4;
-extern const float g_mmxSampleScale_00AFF8D8;  // 16384.0f
 
 // Reads 1 to 16 bits. The shift count is taken modulo 32 by the processor, so it means 32 - count - (bitPos & 7).
 __forceinline unsigned MpegDecoder::ReadBits(int count)
@@ -130,8 +129,9 @@ int MpegDecoder::DecodeLayer3(short *out)
     ReadSideInfo();
 
     int slots = frameSize;
+    int crcSize = protection ? 0 : 2;
     slots -= !lsf ? (mode == 3 ? 17 : 32) : (mode == 3 ? 9 : 17);
-    slots -= protection ? 0 : 2;
+    slots -= crcSize;
     int i;
     for (i = 0; i < slots; i++)
         bits.PutByte(ReadBits(8));
@@ -183,7 +183,7 @@ int MpegDecoder::DecodeLayer3(short *out)
             } else {
                 for (slot = 0; slot < 18; slot++)
                     for (sb = 0; sb < 32; sb++)
-                        bands.s[slot][ch][sb] = RoundToShort(ro[sb * 18 + slot] * g_mmxSampleScale_00AFF8D8);
+                        bands.s[slot][ch][sb] = RoundToShort(ro[sb * 18 + slot] * 16384.0f);
             }
         }
 
@@ -203,5 +203,5 @@ int MpegDecoder::DecodeLayer3(short *out)
     return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
+// submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00A69E86
