@@ -112,27 +112,40 @@ struct cSC4Path_00542FC0
 // bits 28-31 are set for a stop.
 typedef std::hash_map<unsigned int, cSC4Path_00542FC0> cPathMap_00542FC0;
 
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-
 class cISC4PathInfo_00542FC0
 {
 public:
-	V16
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual bool UseElevation();                               // +0x40, the flag set by 0x00542900 through +0x44
-	V4 V4 V4 V1
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+	virtual void vfn_0x74();
 	virtual cPathMap_00542FC0 *GetPathMap();                                // +0x78
 };
 class cISC4NetworkOccupant_00542FC0
 {
 public:
-	V16 V16 V16 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
+	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
+	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
+	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
+	virtual void vfn_0xc0();
 	virtual cISC4PathInfo_00542FC0 *GetPathInfo();                        // +0xc4
-	V4 V1 V1
-	virtual float GetAltitude(float x, float z);                 // +0xe0
+	virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4();
+	virtual void vfn_0xd8(); virtual void vfn_0xdc();
+	virtual float GetAltitude(float x, float z) const;               // +0xe0
 };
 struct tTileInfo_00542FC0
 {
@@ -144,16 +157,28 @@ struct cCellRect_00542FC0 { int left, top, right, bottom; };
 class cISC4TrafficNetwork_00542FC0
 {
 public:
-	V4 V4 V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30();
 	virtual tTileInfo_00542FC0 *GetTileInfoAtCell(int cellX, int cellZ);         // +0x34
-	V1 V1 V1
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
 	virtual const cCellRect_00542FC0 *GetVisibleCellRect();                        // +0x44
 };
 class cISC4City_00542FC0
 {
 public:
-	V16 V16 V4 V4
-	virtual cISC4TrafficNetwork_00542FC0 *GetTrafficNetwork();            // +0xa0
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
+	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
+	virtual cISC4TrafficNetwork_00542FC0 *GetTrafficNetwork() const;          // +0xa0
 };
 extern cISC4City_00542FC0 *DAT_00b43cec_00542FC0;
 
@@ -243,10 +268,8 @@ bool SC4PathInfoView::Update(SC4DrawContext_00542FC0 *context)
 							}
 
 							int count = 0;
-							for (const cS3DVector3_00542FC0 *point = path.points.begin(); point != path.points.end(); ++point, ++count)
+							for (const cS3DVector3_00542FC0 *point = path.points.begin(); point != path.points.end() && count < 25; ++point, ++count)
 							{
-								if (count >= 25)
-									break;
 								vertices[count].alpha = 200;
 								vertices[count].red = red;
 								vertices[count].green = green;

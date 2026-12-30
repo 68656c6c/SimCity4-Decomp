@@ -36,7 +36,7 @@ __forceinline void Unpack_008530A0(Channels_008530A0 &p, unsigned c, const Pixel
     p.b = ((c & from.bMask) >> (from.bShift + from.bBits - to.bBits)) << to.bShift;
 }
 
-__forceinline unsigned Pack_008530A0(const Channels_008530A0 &p, const PixelFormat_008530A0 &to)
+inline unsigned Pack_008530A0(const Channels_008530A0 &p, const PixelFormat_008530A0 &to)
 {
     return (p.a & to.aMask) + (p.r & to.rMask) + (p.g & to.gMask) + (p.b & to.bMask);
 }
@@ -54,8 +54,7 @@ inline unsigned Convert8888To4444_008530A0(unsigned c)
 void __cdecl FUN_008530A0(Span_008530A0 *spans, int count, Surface_008530A0 dst, Surface_008530A0 src, BlitParams_008530A0 p)
 {
     do {
-        Span_008530A0 span = *spans;
-        spans++;
+        Span_008530A0 span = *spans++;
         unsigned x = span.start & 0xffff;
         unsigned y = span.start >> 16;
         unsigned short *d = (unsigned short *)(dst.base + y * dst.pitch) + x;

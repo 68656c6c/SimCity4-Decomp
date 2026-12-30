@@ -163,7 +163,7 @@ struct cS3DTransform_0053A410
 	}
 	__forceinline void SetRotation(const cS3DQuaternion_0053A410 &q) { rotation.SetRotation(q); flags |= 4; }
 };
-struct cAttachmentPoints_0053A410
+struct cS3DAnimInfo_0053A410
 {
 	char pad_0x00[0x18];
 	std::map<cRZString, std::vector<cS3DVector3_0053A410> > mPoints;   // +0x18
@@ -176,19 +176,31 @@ struct cAttachmentPoints_0053A410
 		return it != points.end() ? &it->second : 0;
 	}
 };
-class cS3DModelResource_0053A410
+// this, cIS3DModelInstance and cISC4EffectsManager: slot names and types from the interface tables
+class cIS3DResModel_0053A410 : public cIGZUnknown
 {
 public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual cAttachmentPoints_0053A410 *GetAttachmentPoints();   // +0x0c
+	virtual const cS3DAnimInfo_0053A410 *GetAnimInfo() const;   // +0x0c
 };
-class cS3DModelInstance_0053A410
+class cIS3DModelInstance_0053A410 : public cIGZUnknown
 {
 public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual cS3DModelResource_0053A410 *GetResource();   // +0x48
+	virtual cIGZUnknown *GetOwner();   // +0x0c
+	virtual void SetOwner(cIGZUnknown *owner);
+	virtual void *GetCustomData();
+	virtual void SetCustomData(void *data);
+	virtual void GetBounds(class cS3DBoundingBox &bounds);
+	virtual void GetWorldBounds(class cS3DBoundingBox &bounds);
+	virtual void GetTransform(cS3DTransform_0053A410 &transform);
+	virtual void SetTransform(const cS3DTransform_0053A410 &transform);
+	virtual bool Pick(class cSC4PickContext *context);
+	virtual bool Draw(class SC4DrawContext *context, bool);
+	virtual int16_t GetProperties();   // +0x34
+	virtual void SetProperties(short properties);
+	virtual struct SC4DrawAttributes GetDrawAttributes() const;
+	virtual void SetDrawAttributes(struct SC4DrawAttributes &attributes);
+	virtual void GetSortValue(uint32_t &value) const;
+	virtual cIS3DResModel_0053A410 *GetResModel() const;   // +0x48
 };
 class cIGZGraphicNode_0053A410
 {
@@ -204,7 +216,7 @@ class cSC4AircraftModel_0053A410
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual cS3DModelInstance_0053A410 *GetInstance();   // +0x0c
+	virtual cIS3DModelInstance_0053A410 *GetInstance();   // +0x0c
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
 	virtual void AddModel(const cRZString &name, bool visible);   // +0x34
@@ -224,13 +236,15 @@ public:
 };
 class cISC4VisualEffect_0053A410 : public cIGZUnknown
 {
-public:
 };
 class cISC4EffectsManager_0053A410
 {
 public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void vfn_0x18();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual bool HasVisualEffect(const char *name);
+	virtual void vfn_0x18();   // the other CreateVisualEffect (two IDs)
 	virtual bool CreateVisualEffect(const char *name, void **effect);   // +0x1c
 };
 extern cISC4EffectsManager_0053A410 *DAT_00b43d1c_0053A410;
@@ -302,7 +316,6 @@ public:
 	cS3DVector3_0053A410 mSearchPosition;                    // +0x208
 	cS3DVector3_0053A410 mSearchlightDirection;              // +0x214
 	bool mHasSearchPosition;                        // +0x220
-	char pad_0x221[0x224 - 0x221];
 	cRZAutoRefCount<cISC4VisualEffect_0053A410> mGroundEffect;     // +0x224
 	cRZAutoRefCount<cISC4VisualEffect_0053A410> mIndicator;        // +0x228
 	cSC4AttachedModel_0053A410 mStillBlade;                  // +0x22c
@@ -327,13 +340,13 @@ bool cSC4Helicopter_0053A410::Init()
 		{
 			// put the model's helipad attachment point, not its origin, on the take-off position
 			cRZString helipad("fx_00_helipad");
-			cS3DModelInstance_0053A410 *instance = GetModel()->GetInstance();
+			cIS3DModelInstance_0053A410 *instance = GetModel()->GetInstance();
 			if (instance)
 			{
-				cS3DModelResource_0053A410 *resource = instance->GetResource();
+				cIS3DResModel_0053A410 *resource = instance->GetResModel();
 				if (resource)
 				{
-					const std::vector<cS3DVector3_0053A410> *points = resource->GetAttachmentPoints()->Find(helipad);
+					const std::vector<cS3DVector3_0053A410> *points = resource->GetAnimInfo()->Find(helipad);
 					if (points && !points->empty())
 					{
 						cS3DVector3_0053A410 offset(points->front());
