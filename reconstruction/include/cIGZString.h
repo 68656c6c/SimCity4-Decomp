@@ -3,7 +3,13 @@
 // out each overload group in reverse). Scion: LGPL 2.1 or later, https://github.com/nsgomez/scion
 #include "gzcom.h"
 
+// a source whose match needs the interface without a vtable defines GZ_STRING_NOVTABLE before including this
+// (as GZ_UNKNOWN_NOVTABLE in gzcom.h): 335 of 402 private copies in sources that use cRZString were declared so
+#ifdef GZ_STRING_NOVTABLE
+class __declspec(novtable) cIGZString : public cIGZUnknown
+#else
 class cIGZString : public cIGZUnknown
+#endif
 {
 public:
 	virtual void FromChar(const char *otherStr) = 0;
