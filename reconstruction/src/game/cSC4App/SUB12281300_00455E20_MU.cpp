@@ -5,6 +5,7 @@
 #include <list>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZOStream.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 // (as cRZAutoRefCount.h, but the destructor reads the pointer into a local: with the member read twice the
@@ -172,13 +173,6 @@ public:
 private:
 	char pad_0x004[0x1DC - 4];
 };
-class cIGZOStream_00455E20 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual bool SetUint32(uint32_t value);   // +0x24
-};
 class cSC4AutoSaveStream_00455E20
 {
 public:
@@ -186,7 +180,7 @@ public:
 	~cSC4AutoSaveStream_00455E20();                                                                                            // 0x005D9D50
 	uint32_t field_0x00;
 	uint32_t field_0x04;
-	cIGZOStream_00455E20 *stream;   // +0x08
+	cIGZOStream *stream;   // +0x08
 	uint16_t field_0x0C;
 };
 
@@ -275,7 +269,7 @@ class cSC4App_00455E20 : public cIGZMessageTarget_00455E20, public cIGZMessageTa
 {
 public:
 	virtual bool SaveCity(const cRZString &path, bool fastSave);
-	bool WriteCity(cIGZOStream_00455E20 *stream, cIGZPersistDBSegment_00455E20 *segment);   // 0x004545D0
+	bool WriteCity(cIGZOStream *stream, cIGZPersistDBSegment_00455E20 *segment);   // 0x004545D0
 	void CloseCitySegment();                                              // 0x00454A10
 	void OpenCitySegment(const cRZString &path);                          // 0x00454B20
 private:

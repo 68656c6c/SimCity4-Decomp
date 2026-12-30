@@ -1,34 +1,12 @@
 #include <hash_map>
 #include <list>
 #include <vector>
-
-class cIGZOStream_004B1CE0 {
-public:
-    virtual void QueryInterface();
-    virtual void AddRef();
-    virtual void Release();
-    virtual void vfn_0x0c_004B1CE0();
-    virtual void vfn_0x10_004B1CE0();
-    virtual void vfn_0x14_004B1CE0();
-    virtual void vfn_0x18_004B1CE0();
-    virtual void SetUint16(unsigned short value);
-    virtual void SetSint32(int value);
-    virtual void SetUint32(unsigned int value);
-    virtual void vfn_0x28_004B1CE0();
-    virtual void vfn_0x2c_004B1CE0();
-    virtual void SetFloat32(float value);
-    virtual void vfn_0x34_004B1CE0();
-    virtual void vfn_0x38_004B1CE0();
-    virtual void vfn_0x3c_004B1CE0();
-    virtual void vfn_0x40_004B1CE0();
-    virtual void vfn_0x44_004B1CE0();
-    virtual bool GetError();
-};
+#include "cIGZOStream.h"
 
 class cISC4NetworkOccupant_004B1CE0;
 
-bool WriteReference_004B1CE0(cIGZOStream_004B1CE0* stream, unsigned int occupant);   // 005D99A0
-bool WriteBool_004B1CE0(cIGZOStream_004B1CE0* stream, unsigned char value);          // 005D9FD0
+bool WriteReference_004B1CE0(cIGZOStream* stream, unsigned int occupant);   // 005D99A0
+bool WriteBool_004B1CE0(cIGZOStream* stream, unsigned char value);          // 005D9FD0
 
 struct cTrafficLaneEntry_004B1CE0 { unsigned int key; float laneTick; int pad_0x08[2]; };
 struct cTrafficFrequencyEntry_004B1CE0 { int key; float autosPerSecond; unsigned short count; };
@@ -66,7 +44,7 @@ public:
     virtual void vfn_0x00_004B1CE0();
     virtual void vfn_0x04_004B1CE0();
     virtual void vfn_0x08_004B1CE0();
-    virtual int Write(cIGZOStream_004B1CE0& stream) const;
+    virtual int Write(cIGZOStream& stream) const;
 
     char pad_0x04[8];
     cTrafficTileInfo_004B1CE0** tiles;           // +0x0c
@@ -87,7 +65,7 @@ public:
 };
 
 #pragma code_seg(".text$004B1CE0")
-int cSC4TrafficNetworkMapSerializable_004B1CE0::Write(cIGZOStream_004B1CE0& stream) const
+int cSC4TrafficNetworkMapSerializable_004B1CE0::Write(cIGZOStream& stream) const
 {
     stream.SetUint16(7);
     unsigned int cells = cellsZ * cellsX;
