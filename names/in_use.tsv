@@ -4092,3 +4092,5 @@ date	function	new	original	grade
 2026-12-29	00870EB0	SNDI_validrendermode_00870EB0	SNDI_validrendermode	likely
 2026-12-29	00425A80	SetTableOccupantSubject	SetTableOccupantSubject	likely
 2026-12-29	00427770	cSC4MySim_00427770::UpdateTripVariables	cSC4MySim::UpdateTripVariables	likely
+2026-12-30	005F9800	SC4BroadcastMessage2Inl	SC4BroadcastMessage2Inl	likely
+2026-12-30	006269C0	cSC4NetworkTool::Init	cSC4NetworkTool::Init	certain

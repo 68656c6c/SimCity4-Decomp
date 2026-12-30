@@ -939,7 +939,6 @@
 "/alternatename:??0cHtmlParserView@@QAE@XZ=??0cHTMLDocument@@QAE@XZ"
 "/alternatename:??0cHtmlSubCtx@@QAE@PAUcHtmlCtx@@@Z=??0cSubCtxK@@QAE@PAU0@@Z"
 "/alternatename:??0cIBtnObjX@@QAE@XZ=??0cGZWinBtn@@QAE@XZ"
-"/alternatename:??0cIGZExceptionBase@@QAE@ABV0@@Z=_sub_00596740"
 "/alternatename:??0cImageBuffer_7751A0_007751A0@@QAE@IIIII@Z=??0gm1277_SLB60b@@QAE@HHHHD@Z"
 "/alternatename:??0cImageBuffer_7751A0_007751A0@@QAE@PAVcRZString@@II@Z=??0G287_C@@QAE@ABUG287_Str@@HD@Z"
 "/alternatename:??0cImageFactoryPtr_0099AC7E@@QAE@XZ=?d26H_00449560@@YIPAUd26G@@PAU1@@Z"
@@ -1163,3 +1162,4 @@
 "/alternatename:??0cRZIniFileEntries@@QAE@XZ=?FUN_0081d200@@YIPAHPAH@Z"
 "/alternatename:??0cRZIniFileSections@@QAE@XZ=?FUN_00671890@@YIPAHPAH@Z"
 "/alternatename:??0cRZIniFile_0043BC40@@QAE@ABVcRZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
+"/alternatename:??0cRZIniFile_0044D810@@QAE@ABVcIGZString@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"

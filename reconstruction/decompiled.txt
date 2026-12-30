@@ -41009,8 +41009,6 @@
 007103B0 EA text  # ?GetTravelTimeRatio@cSC4TrafficSimulator_007103B0@@QBEMHHH@Z  src/game/cSC4TrafficSimulator/SUB12291748_007103B0_MU.cpp
 0072C8E0 1F8 text  # ?CreateAllLots@cSC4ZoneDeveloper_0072C8E0@@QAEXXZ  src/game/cSC4LotManager/SUB12291748_0072C8E0_MU.cpp
 0075B460 326 text  # ?DrawTerrainSurfaceRows@cSTETerrainView3D_0075B460@@QAEXPAVSC4DrawContext_0075B460@@ABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z  src/game/cSTETerrainView3D/SUB12291748_0075B460_MU.cpp
-00818ED0 23 text  # ?SetFileName_00819800@@YAXABVcRZString@@AAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z  src/game/cRZHTTPClient/SUB12291748_00819800_MU.cpp
-00819800 C64 text  # ?ReadMessage@cRZHTTPClient_00819800@@QAEHPAUHTTPWorker_00819800@@PAVHTTPMessage_00819800@@PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PAUHTTPJob_00819800@@H_N@Z  src/game/cRZHTTPClient/SUB12291748_00819800_MU.cpp
 00822DF0 131 text  # ?ParseURLFTP@cRZURL_00822DF0@@QAE_NAAVcRZString@@@Z  src/game/cRZURL/SUB12291748_00822DF0_MU.cpp
 00888820 20C text  # ?LookupDriverVersion_00888820@@YA_NPAUsDeviceIdentifier_00888820@@@Z  src/game/_unsorted/SUB12291748_00888820_MU.cpp
 00913F1A E7 text  # ?GetIndexOfSwitch@cRZCmdLine_00913F1A@@UBEHDH@Z  src/o1/cRZCmdLine/SUB12291748_00913F1A_MU.cpp
@@ -41443,3 +41441,13 @@
 005BA180 8E text  # ?RelativeVelocity_005BA2F0@@YA?AUVec2_005BA2F0@@PBUBody2_005BA2F0@@0ABU1@@Z  src/game/cSC4RigidBodySimulator2D/GM1720_005BA180_MU.cpp
 005BA2F0 59D text  # ?TestForCollision_005BA2F0@@YA_NPBUBody2_005BA2F0@@0PAUVec2_005BA2F0@@1@Z  src/game/cSC4RigidBodySimulator2D/GM1720_005BA180_MU.cpp
 00AA0FA8 8 rdata  # __real@4733426172c74d82  src/game/cSC4RigidBodySimulator2D/GM1720_005BA180_MU.cpp
+006269C0 363 text  # ?Init@cSC4NetworkTool@@QAE_NXZ  src/game/cSC4NetworkTool/SUB12300139_006269C0_MU.cpp
+005F9800 B5 text  # ?SC4BroadcastMessage2Inl@@YA_N_NIIIIIPAVcIGZUnknown@@@Z  src/game/_unsorted/SUB12300139_005F9800_M.cpp
+006B8FB0 74 text  # ?UpdateBudgetRequirements@cSC4LandfillDeveloper_006B8FB0@@QAEXXZ  src/game/cSC4LandfillDeveloper/SUB12300139_006B8FB0_M.cpp
+00875AA0 C text  # ?GetOrientation@cSndListener3D_00875AA0@@QAEXPAM00000@Z  src/o1/_unsorted/SUB12300139_00875AA0_MU.cpp
+00596740 B text  # ??0cIGZExceptionBase@@QAE@ABV0@@Z  src/game/cIGZExceptionBase/SUB12300139_00596740_M.cpp
+00A9FD0C 4 rdata  # ??_7cIGZExceptionBase@@6B@  src/game/cIGZExceptionBase/SUB12300139_00596740_M.cpp
+00864D50 10 text  # ?SndSysCallShutdown_00864D50@@YAXXZ  src/vc6pp/_unsorted/SUB12300139_00864D50_MU.cpp
+00818ED0 23 text  # ?SetFileName_00819800@@YAXABVcRZString@@AAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z  src/game/cRZHTTPClient/SUB12291748_00819800_MU.cpp
+00818F00 1B8 text  # ?MakeUniqueFileName_00819800@@YA_NABVcRZString@@0AAV1@@Z  src/game/cRZHTTPClient/SUB12291748_00819800_MU.cpp
+00819800 C64 text  # ?ReadMessage@cRZHTTPClient_00819800@@QAEHPAUHTTPWorker_00819800@@PAVHTTPMessage_00819800@@PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PAUHTTPJob_00819800@@H_N@Z  src/game/cRZHTTPClient/SUB12291748_00819800_MU.cpp

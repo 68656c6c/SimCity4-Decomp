@@ -1,3 +1,7 @@
+"/alternatename:?clear@?$_List_base@UcScriptVariable_008B3E00@@V?$allocator@UcScriptVariable_008B3E00@@@_STL@@@_STL@@QAEXXZ=?clear@L23@@QAEXXZ"
+"/alternatename:?clear@?$_List_base@Uf151H0_i@@V?$allocator@Uf151H0_i@@@_STL@@@_STL@@QAEXXZ=?clear@?$_Rb_tree@HU?$pair@$$CBHPAUcItemF2@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@_STL@@QAEXXZ"
+"/alternatename:?clear@?$_List_base@UsBreakpoint_008B37C0@@V?$LuaAlloc_008B37C0@UsBreakpoint_008B37C0@@@@@_STL@@QAEXXZ=?clear@L20@@QAEXXZ"
+"/alternatename:?clear@?$_List_base@UsBreakpoint_008B4210@@V?$LuaAlloc_008B4210@UsBreakpoint_008B4210@@@@@_STL@@QAEXXZ=?clear@L20@@QAEXXZ"
 "/alternatename:?clear@?$_List_base@UsScriptVariable_008B4BA0@@V?$allocator@UsScriptVariable_008B4BA0@@@_STL@@@_STL@@QAEXXZ=?clear@L23@@QAEXXZ"
 "/alternatename:?clear@?$_List_base@UtOrdEffD07_006FD070@@V?$allocator@UtOrdEffD07_006FD070@@@_STL@@@_STL@@QAEXXZ=?Dtor_006FCB40@G130B_006FCB40@@QAEXXZ"
 "/alternatename:?clear@?$_List_base@UtOrdinanceEffect_006FD0F0@@V?$allocator@UtOrdinanceEffect_006FD0F0@@@_STL@@@_STL@@QAEXXZ=?Dtor_006FCB40@G130B_006FCB40@@QAEXXZ"
@@ -511,4 +515,3 @@
 "/alternatename:?erase2@cStrListV@@QAE?AUcStrIter@@U2@0@Z=?Erase_007B6F80@G130L_007B6F80@@QAEPAPAUG130N_007B6F80@@PAPAU2@PAU2@1@Z"
 "/alternatename:?erase@?$_Rb_tree@FU?$pair@$$CBFM@_STL@@U?$_Select1st@U?$pair@$$CBFM@_STL@@@2@U?$less@F@2@V?$allocator@U?$pair@$$CBFM@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBFM@_STL@@U?$_Nonconst_traits@U?$pair@$$CBFM@_STL@@@2@@2@0@Z=?Erase_0066B380@G145T_006002B0_0066B380@@QAEXPAUG145N_006002B0_0066B380@@0@Z"
 "/alternatename:?erase@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$LI@$00@@V?$allocator@H@2@@_STL@@QAEXU?$_Rb_tree_iterator@HU?$_Nonconst_traits@H@_STL@@@2@@Z=?erase@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@U?$LR@$00@@V?$allocator@U?$pair@$$CBVcRZString@@I@_STL@@@3@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcRZString@@I@_STL@@@2@@2@@Z"
-"/alternatename:?erase@?$_Rb_tree@HU?$pair@$$CBHM@_STL@@U?$_Select1st@U?$pair@$$CBHM@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHM@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBHM@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHM@_STL@@@2@@2@0@Z=?Erase_00747830@G145T_006002B0_00747830@@QAEXPAUG145N_006002B0_00747830@@0@Z"

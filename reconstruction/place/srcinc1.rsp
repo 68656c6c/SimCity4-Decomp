@@ -1623,6 +1623,7 @@
 /INCLUDE:??_7cIGZConvHolder@@6B@
 /INCLUDE:??_7cIGZDBSegmentPackedFile@@6B@
 /INCLUDE:??_7cIGZDate@@6B@
+/INCLUDE:??_7cIGZExceptionBase@@6B@
 /INCLUDE:??_7cIGZFileSystem@@6B@
 /INCLUDE:??_7cIGZFrameworkHooks@@6B@
 /INCLUDE:??_7cIGZFrameworkW32@@6B@
@@ -1661,4 +1662,3 @@
 /INCLUDE:??_7cIGZWWWSystem_008F9BED@@6B@
 /INCLUDE:??_7cIGZWinB152@@6B@
 /INCLUDE:??_7cIGZWinB@@6B@
-/INCLUDE:??_7cIGZWinBMP@@6B@

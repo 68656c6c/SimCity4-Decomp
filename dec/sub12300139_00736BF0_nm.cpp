@@ -1,3 +1,4 @@
+//
 // cSTEOverlayManager::DrawShadows: draws the shadow overlays in "visible" on the terrain. The mask texture is on stage 1;
 // with field_0x1c == 4 it is the only texture.
 #include <vector>
@@ -44,19 +45,15 @@ struct cS3DVector4
 	float x, y, z, w;
 	cS3DVector4() : x(DAT_00b4b3c8), y(DAT_00b4b3c8), z(DAT_00b4b3c8), w(DAT_00b4b3c8) {}
 	cS3DVector4(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
-	cS3DVector4(const cS3DVector4 &o) : x(o[0]), y(o[1]), z(o[2]), w(o[3]) {}
+	cS3DVector4(const cS3DVector4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
 	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 	float operator[](int i) const { return (&x)[i]; }
 };
-// codegen-only: the parentheses round the sum; they change the order in which cl adds the terms
-inline float Dot(const cS3DVector4 &v, float x, float y, float z, float w)
-{
-	return (v[0] * x + v[1] * y + v[2] * z + v[3] * w);
-}
 struct cS3DMatrix4
 {
 	cS3DVector4 rows[4];
 	__forceinline cS3DMatrix4() {}
+	const cS3DVector4 &operator[](int i) const { return rows[i]; }
 	__forceinline cS3DMatrix4(const cS3DMatrix4 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; rows[3] = o.rows[3]; }
 	// codegen-only: __forceinline (the plain form is called, not expanded)
 	__forceinline cS3DMatrix4(const cS3DVector4 &row0, const cS3DVector4 &row1, const cS3DVector4 &row2, const cS3DVector4 &row3)
@@ -67,22 +64,13 @@ struct cS3DMatrix4
 		rows[3] = row3;
 	}
 };
-__forceinline cS3DVector4 RowTimesMatrix(const cS3DVector4 &row, const cS3DMatrix4 &m)
-{
-	const cS3DVector4 &row0 = m.rows[0];
-	const cS3DVector4 &row1 = m.rows[1];
-	const cS3DVector4 &row2 = m.rows[2];
-	const cS3DVector4 &row3 = m.rows[3];
-	cS3DVector4 result;
-	result.x = Dot(row, row0.x, row1.x, row2.x, row3.x);
-	result.y = Dot(row, row0.y, row1.y, row2.y, row3.y);
-	result.z = Dot(row, row0.z, row1.z, row2.z, row3.z);
-	result.w = Dot(row, row0.w, row1.w, row2.w, row3.w);
-	return result;
-}
 __forceinline cS3DMatrix4 operator*(const cS3DMatrix4 &a, const cS3DMatrix4 &b)
 {
-	return cS3DMatrix4(RowTimesMatrix(a.rows[0], b), RowTimesMatrix(a.rows[1], b), RowTimesMatrix(a.rows[2], b), RowTimesMatrix(a.rows[3], b));
+	return cS3DMatrix4(
+		cS3DVector4((a.rows[0].x * b[0][0] + a.rows[0].y * b[1][0] + a.rows[0].z * b[2][0] + a.rows[0].w * b[3][0]), (a.rows[0].x * b[0][1] + a.rows[0].y * b[1][1] + a.rows[0].z * b[2][1] + a.rows[0].w * b[3][1]), (a.rows[0].x * b[0][2] + a.rows[0].y * b[1][2] + a.rows[0].z * b[2][2] + a.rows[0].w * b[3][2]), (a.rows[0].x * b[0][3] + a.rows[0].y * b[1][3] + a.rows[0].z * b[2][3] + a.rows[0].w * b[3][3])),
+		cS3DVector4((a.rows[1].x * b[0][0] + a.rows[1].y * b[1][0] + a.rows[1].z * b[2][0] + a.rows[1].w * b[3][0]), (a.rows[1].x * b[0][1] + a.rows[1].y * b[1][1] + a.rows[1].z * b[2][1] + a.rows[1].w * b[3][1]), (a.rows[1].x * b[0][2] + a.rows[1].y * b[1][2] + a.rows[1].z * b[2][2] + a.rows[1].w * b[3][2]), (a.rows[1].x * b[0][3] + a.rows[1].y * b[1][3] + a.rows[1].z * b[2][3] + a.rows[1].w * b[3][3])),
+		cS3DVector4((a.rows[2].x * b[0][0] + a.rows[2].y * b[1][0] + a.rows[2].z * b[2][0] + a.rows[2].w * b[3][0]), (a.rows[2].x * b[0][1] + a.rows[2].y * b[1][1] + a.rows[2].z * b[2][1] + a.rows[2].w * b[3][1]), (a.rows[2].x * b[0][2] + a.rows[2].y * b[1][2] + a.rows[2].z * b[2][2] + a.rows[2].w * b[3][2]), (a.rows[2].x * b[0][3] + a.rows[2].y * b[1][3] + a.rows[2].z * b[2][3] + a.rows[2].w * b[3][3])),
+		cS3DVector4((a.rows[3].x * b[0][0] + a.rows[3].y * b[1][0] + a.rows[3].z * b[2][0] + a.rows[3].w * b[3][0]), (a.rows[3].x * b[0][1] + a.rows[3].y * b[1][1] + a.rows[3].z * b[2][1] + a.rows[3].w * b[3][1]), (a.rows[3].x * b[0][2] + a.rows[3].y * b[1][2] + a.rows[3].z * b[2][2] + a.rows[3].w * b[3][2]), (a.rows[3].x * b[0][3] + a.rows[3].y * b[1][3] + a.rows[3].z * b[2][3] + a.rows[3].w * b[3][3])));
 }
 
 struct tVec2
@@ -133,6 +121,7 @@ extern bool DAT_00b0d4cc;                            // shadow strength depends 
 struct tOverlay                                      // 0xB4 bytes
 {
 	int next;
+	bool HasFlags(uint32_t mask) const { if ((flags & mask) == mask) return true; return false; }
 	bool HasFlag(int bit) const { return ((flags >> bit) & 1) != 0; }
 	uint32_t flags;                                  // +0x04
 	uint8_t drawMode;                                // +0x08
@@ -148,6 +137,7 @@ struct tOverlay                                      // 0xB4 bytes
 // A pool of slots; both list ends are -1 when it is empty.
 template <class T> struct tSlotPool
 {
+	bool IsUsed(int i) const { return slots[i].next == -1; }
 	std::vector<T> slots;
 	int firstFree;
 	int lastFree;
@@ -185,7 +175,7 @@ public:
 #pragma code_seg(".text$00736BF0")
 void cSTEOverlayManager::DrawShadows(const cS3DMatrix4 &viewTransform, SC4DrawContext *context, const std::vector<int> &visible)
 {
-	if (visible.empty())
+	if (visible.begin() == visible.end())
 		return;
 	context->SetRenderState(renderStates[4]);
 	cS3DVector4 color;
@@ -224,8 +214,9 @@ void cSTEOverlayManager::DrawShadows(const cS3DMatrix4 &viewTransform, SC4DrawCo
 	drawnShadowCount = 0;
 	for (uint32_t i = 0; i < visible.size(); i++)
 	{
-		const tOverlay &overlay = overlays.slots[visible[i]];
-		if (overlay.next != -1 || (overlay.flags & 9) != 9)
+		int index = visible[i];
+		const tOverlay &overlay = overlays.slots[index];
+		if (!overlays.IsUsed(index) || !overlay.HasFlags(9))
 			continue;
 		if (!maskOnly)
 		{
@@ -269,5 +260,3 @@ void cSTEOverlayManager::DrawShadows(const cS3DMatrix4 &viewTransform, SC4DrawCo
 	context->EnableTextureStateFlag(false, 1);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 00736BF0
