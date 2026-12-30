@@ -2,7 +2,7 @@
 // The answer for the last cell is cached.
 #include "cRZAutoRefCount.h"
 
-class cISC4LotConfiguration
+class cISC4LotConfiguration_004E3920
 {
 public:
 	virtual bool QueryInterface(unsigned int id, void **object);
@@ -19,7 +19,7 @@ public:
 	virtual unsigned char GetGrowthStage();
 };
 
-class cISC4Lot
+class cISC4Lot_004E3920
 {
 public:
 	virtual void vfn_0x0();
@@ -31,7 +31,7 @@ public:
 	virtual void vfn_0x18();
 	virtual void vfn_0x1c();
 	virtual void vfn_0x20();
-	virtual cISC4LotConfiguration *GetLotConfiguration();
+	virtual cISC4LotConfiguration_004E3920 *GetLotConfiguration();
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
@@ -56,7 +56,7 @@ public:
 	virtual int GetZoneType();
 };
 
-class cISC4LotManager
+class cISC4LotManager_004E3920
 {
 public:
 	virtual void vfn_0x0();
@@ -65,12 +65,12 @@ public:
 	virtual void vfn_0xc();
 	virtual void vfn_0x10();
 	virtual void vfn_0x14();
-	virtual cISC4Lot *GetLot(int x, int z, int flag);
+	virtual cISC4Lot_004E3920 *GetLot(int x, int z, int flag);
 };
 
-extern cISC4LotManager *gLotManager;
+extern cISC4LotManager_004E3920 *gLotManager_004E3920;
 
-class cMediumGrowthStageFilter
+class cMediumGrowthStageFilter_004E3920
 {
 public:
 	virtual void vfn_0x0();
@@ -86,16 +86,16 @@ public:
 };
 
 #pragma code_seg(".text$004E3920")
-bool cMediumGrowthStageFilter::Matches(int cellX, int cellZ)
+bool cMediumGrowthStageFilter_004E3920::Matches(int cellX, int cellZ)
 {
 	if (cellX == lastX && cellZ == lastZ)
 		return lastResult;
 
-	cISC4Lot *lot = gLotManager->GetLot(cellX, cellZ, 0);
+	cISC4Lot_004E3920 *lot = gLotManager_004E3920->GetLot(cellX, cellZ, 0);
 	if (lot)
 	{
-		cRZAutoRefCount<cISC4LotConfiguration> configuration(lot->GetLotConfiguration());
-		// codegen-only: an exit of its own with the same stores as the last one; known only from the bytes
+		cRZAutoRefCount<cISC4LotConfiguration_004E3920> configuration(lot->GetLotConfiguration());
+		// an exit of its own, as in the matched filter for the high growth stage (0x004E3A10)
 		if (!configuration)
 		{
 			lastX = cellX;

@@ -2,17 +2,17 @@
 // The "XA" ADPCM sound stream reader, vtable 0x00AD7B78. All names are inferred.
 #include "gzcom.h"
 
-class cISrcU;
-class cIAuxU;
+class cISrcU_0096C893;
+class cIAuxU_0096C893;
 
-extern float gXAFiltA[4];
-extern float gXAFiltB[4];
+extern float gXAFiltA_0096C893[4];
+extern float gXAFiltB_0096C893[4];
 extern float gXATab[16][16];
 
-class cStmXA
+class cStmXA_0096C893
 {
 public:
-	cStmXA(uint32_t a, uint32_t b, uint32_t c);   // 0x0096C5AA
+	cStmXA_0096C893(uint32_t a, uint32_t b, uint32_t c);   // 0x0096C5AA
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -34,7 +34,7 @@ public:
 	virtual bool SetReady(bool b);
 	virtual uint32_t v19();
 	virtual void v20(uint32_t);
-	virtual ~cStmXA();
+	virtual ~cStmXA_0096C893();
 
 	bool DecodeBlock();   // 0x0096C7AF
 	bool DecodeStereo();  // 0x0096C893
@@ -46,8 +46,8 @@ public:
 	int pos18;                           // +0x18
 	uint32_t x1c, x20;
 	uint32_t x24, x28, x2c;
-	cISrcU *src;                         // +0x30, counted reference
-	cIAuxU *aux;                         // +0x34, counted reference
+	cISrcU_0096C893 *src;                         // +0x30, counted reference
+	cIAuxU_0096C893 *aux;                         // +0x34, counted reference
 	uint8_t hdr[0x14];                   // +0x38
 	bool f4c;
 	uint32_t x50, x54, x58;
@@ -62,13 +62,13 @@ public:
 };
 
 // 1.5 * 2^23: rounds, the integer ends up in the low bits of the float
-inline short RoundToShort(float value)
+inline short RoundToShort_0096C893(float value)
 {
 	float t = value + 12582912.0f;
 	return *(short *)&t;
 }
 #pragma code_seg(".text$0096C893")
-bool cStmXA::DecodeStereo()
+bool cStmXA_0096C893::DecodeStereo()
 {
 	if (pos18 >= 0xF00)
 	{
@@ -77,11 +77,11 @@ bool cStmXA::DecodeStereo()
 	}
 	const uint8_t *p = buf + pos18;
 	unsigned leftHead = p[0];
-	float leftFiltA = gXAFiltA[leftHead >> 4];
-	float leftFiltB = gXAFiltB[leftHead >> 4];
+	float leftFiltA = gXAFiltA_0096C893[leftHead >> 4];
+	float leftFiltB = gXAFiltB_0096C893[leftHead >> 4];
 	unsigned rightHead = p[1];
-	float rightFiltA = gXAFiltA[rightHead >> 4];
-	float rightFiltB = gXAFiltB[rightHead >> 4];
+	float rightFiltA = gXAFiltA_0096C893[rightHead >> 4];
+	float rightFiltB = gXAFiltB_0096C893[rightHead >> 4];
 	float left1 = s1;
 	float left0 = s0;
 	float right1 = s3;
@@ -100,10 +100,10 @@ bool cStmXA::DecodeStereo()
 		left0 = (left1 * leftFiltB) + leftTab[l & 0xF] + (left0 * leftFiltA);
 		right1 = (right0 * rightFiltB) + rightTab[r >> 4] + (right1 * rightFiltA);
 		right0 = (right1 * rightFiltB) + rightTab[r & 0xF] + (right0 * rightFiltA);
-		o[0] = RoundToShort(left1);
-		o[1] = RoundToShort(right1);
-		o[2] = RoundToShort(left0);
-		o[3] = RoundToShort(right0);
+		o[0] = RoundToShort_0096C893(left1);
+		o[1] = RoundToShort_0096C893(right1);
+		o[2] = RoundToShort_0096C893(left0);
+		o[3] = RoundToShort_0096C893(right0);
 		o += 4;
 	}
 	pos18 += 0x1E;

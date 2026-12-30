@@ -4,7 +4,7 @@
 #include "cRZAutoRefCount.h"
 typedef unsigned int uint32_t;
 
-class cIGZPersistDBSegment;
+class cIGZPersistDBSegment_0049C5E0;
 
 class cIGZUnknown
 {
@@ -14,9 +14,9 @@ public:
 	virtual uint32_t Release() = 0;
 };
 
-class cISC4NetworkLotConfiguration : public cIGZUnknown {};
+class cISC4NetworkLotConfiguration_0049C5E0 : public cIGZUnknown {};
 
-class cISC4NetworkLotManager : public cIGZUnknown
+class cISC4NetworkLotManager_0049C5E0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
@@ -30,24 +30,24 @@ public:
 	virtual void vfn_0x2c() = 0;
 	virtual void vfn_0x30() = 0;
 	virtual void vfn_0x34() = 0;
-	virtual bool WriteLotConfiguration(cISC4NetworkLotConfiguration *configuration, cIGZPersistDBSegment *segment) = 0;   // +0x38
+	virtual bool WriteLotConfiguration(cISC4NetworkLotConfiguration_0049C5E0 *configuration, cIGZPersistDBSegment_0049C5E0 *segment) = 0;   // +0x38
 };
 
-class cSC4WinNetworkLotEditor
+class cSC4WinNetworkLotEditor_0049C5E0
 {
 public:
 	bool WriteLotData();
 private:
 	void UpdateNetworkLotConfiguration();   // 0x0049C3A0
 	char pad_0x000[0x188];
-	cIGZPersistDBSegment *mSegment;         // +0x188, in the base class
+	cIGZPersistDBSegment_0049C5E0 *mSegment;         // +0x188, in the base class
 	char pad_0x18c[0x1ec - 0x18c];
-	cRZAutoRefCount<cISC4NetworkLotConfiguration> mConfiguration;   // +0x1ec
-	cRZAutoRefCount<cISC4NetworkLotManager> mLotManager;            // +0x1f0
+	cRZAutoRefCount<cISC4NetworkLotConfiguration_0049C5E0> mConfiguration;   // +0x1ec
+	cRZAutoRefCount<cISC4NetworkLotManager_0049C5E0> mLotManager;            // +0x1f0
 };
 
 #pragma code_seg(".text$0049C5E0")
-bool cSC4WinNetworkLotEditor::WriteLotData()
+bool cSC4WinNetworkLotEditor_0049C5E0::WriteLotData()
 {
 	UpdateNetworkLotConfiguration();
 	return mLotManager->WriteLotConfiguration(mConfiguration, mSegment);

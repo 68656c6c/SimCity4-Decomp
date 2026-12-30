@@ -526,7 +526,7 @@
 "/alternatename:?QueryTimerCallback_004D3C30@@YAXPAX@Z=?G92M_004C4EE0@@YAXXZ"
 "/alternatename:?Query_007F66A0@G183_S_0050A5D0@@QAEXPAH0@Z=?FUN_007f66a0@@YIXHHPAI0@Z"
 "/alternatename:?Queue@cDevState@nSGLDX7@@QAEJIIHIIPBXIPAG@Z=?Queue@cDevState_00889E00@nSGLDX7@@QAEJIIHIIPBXIPAG@Z"
-"/alternatename:?QueueLarge_00889E00@cDevState_00889E00@nSGLDX7@@QAEJIIIHIPBXIPAG@Z=_sub_00889450"
+"/alternatename:?QueueLarge_00889E00@cDevState_00889E00@nSGLDX7@@QAEJIIIHIPBXIPAG@Z=?DrawUserPrimitive@cDevState_00889450@nSGLDX7@@QAEJIIIHIPBXIPAG@Z"
 "/alternatename:?QueueName_006639A0@@YAXPAUcSC4Thing_006639A0@@UcRZString@@H@Z=?K2_00662c60_00662C60@@YAXPAUK2Elem_00662C60@@U1@@Z"
 "/alternatename:?QueueVersionA@cDevState_008857E0@nSGLDX7@@QAEJIIIIIPBXIPBG@Z=?QueueVersionA@cDevState@nSGLDX7@@QAEJIIHIIPBXIPAG@Z"
 "/alternatename:?QueueVersionA@cDevState_00885A00@nSGLDX7@@QAEJIIIIIPBXIPBG@Z=?QueueVersionA@cDevState@nSGLDX7@@QAEJIIHIIPBXIPAG@Z"
@@ -905,4 +905,3 @@
 "/alternatename:?RZGetWindowManager_00775CC0@@YAPAVcIGZWinMgr@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"
 "/alternatename:?RZGetWindowManager_0078E2F0@@YAPAVcIGZWinMgr@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"
 "/alternatename:?RZGetWindowManager_00913C46_0076A9D0@@YAPAVcIGZWinMgr@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"
-"/alternatename:?RZGetWindowSystem_007AAF20@@YAPAVcIGZWindowSystem_007AAF20@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"

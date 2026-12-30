@@ -8,22 +8,22 @@ typedef unsigned short uint16_t;
 namespace nSGLDX7
 {
 // DirectX 7 SDK: D3DDP_PTRSTRIDE, D3DDRAWPRIMITIVESTRIDEDDATA
-struct D3DDP_PTRSTRIDE
+struct D3DDP_PTRSTRIDE_00889450
 {
 	const void *data;
 	uint32_t stride;
 };
-struct D3DDRAWPRIMITIVESTRIDEDDATA
+struct D3DDRAWPRIMITIVESTRIDEDDATA_00889450
 {
-	D3DDP_PTRSTRIDE position;
-	D3DDP_PTRSTRIDE normal;
-	D3DDP_PTRSTRIDE diffuse;
-	D3DDP_PTRSTRIDE specular;
-	D3DDP_PTRSTRIDE textureCoords[8];
+	D3DDP_PTRSTRIDE_00889450 position;
+	D3DDP_PTRSTRIDE_00889450 normal;
+	D3DDP_PTRSTRIDE_00889450 diffuse;
+	D3DDP_PTRSTRIDE_00889450 specular;
+	D3DDP_PTRSTRIDE_00889450 textureCoords[8];
 };
 
 // Eight pairs of texture coordinates, one behind the other in every vertex.
-__forceinline void SetTextureCoords(D3DDRAWPRIMITIVESTRIDEDDATA &data, const float *element, uint32_t stride)
+__forceinline void SetTextureCoords_00889450(D3DDRAWPRIMITIVESTRIDEDDATA_00889450 &data, const float *element, uint32_t stride)
 {
 	for (int i = 0; i < 8; i++)
 	{
@@ -34,49 +34,50 @@ __forceinline void SetTextureCoords(D3DDRAWPRIMITIVESTRIDEDDATA &data, const flo
 
 enum { D3DFVF_DIFFUSE = 0x40 };
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
+template <int N> struct Idx_00889450 {};
+template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00889450<N>) = 0; };
 template <> struct Fill<0> {};
 
 // IDirect3DDevice7, slots 25 to 30
-class ID3DDev7 : public Fill<25>
+class ID3DDev7_00889450 : public Fill<25>
 {
 public:
 	virtual long __stdcall DrawPrimitive(uint32_t type, uint32_t fvf, const void *vertices, uint32_t count, uint32_t flags) = 0;
 	virtual long __stdcall DrawIndexedPrimitive(uint32_t type, uint32_t fvf, const void *vertices, uint32_t count, uint16_t *indices, uint32_t indexCount, uint32_t flags) = 0;
 	virtual long __stdcall SetClipStatus(void *) = 0;
 	virtual long __stdcall GetClipStatus(void *) = 0;
-	virtual long __stdcall DrawPrimitiveStrided(uint32_t type, uint32_t fvf, D3DDRAWPRIMITIVESTRIDEDDATA *data, uint32_t count, uint32_t flags) = 0;
-	virtual long __stdcall DrawIndexedPrimitiveStrided(uint32_t type, uint32_t fvf, D3DDRAWPRIMITIVESTRIDEDDATA *data, uint32_t count, uint16_t *indices, uint32_t indexCount, uint32_t flags) = 0;
+	virtual long __stdcall DrawPrimitiveStrided(uint32_t type, uint32_t fvf, D3DDRAWPRIMITIVESTRIDEDDATA_00889450 *data, uint32_t count, uint32_t flags) = 0;
+	virtual long __stdcall DrawIndexedPrimitiveStrided(uint32_t type, uint32_t fvf, D3DDRAWPRIMITIVESTRIDEDDATA_00889450 *data, uint32_t count, uint16_t *indices, uint32_t indexCount, uint32_t flags) = 0;
 };
 
-class cDevState
+class cDevState_00889450
 {
 public:
 	long DrawUserPrimitive(uint32_t fvf, uint32_t formatStride, uint32_t type, int stride, uint32_t count, const void *vertices, uint32_t indexCount, uint16_t *indices);
 private:
 	char pad_0x00[0x14];
-	ID3DDev7 *dev;            // +0x14
+	ID3DDev7_00889450 *dev;            // +0x14
 };
 
 #pragma code_seg(".text$00889450")
-long cDevState::DrawUserPrimitive(uint32_t fvf, uint32_t formatStride, uint32_t type, int stride, uint32_t count, const void *vertices, uint32_t indexCount, uint16_t *indices)
+long cDevState_00889450::DrawUserPrimitive(uint32_t fvf, uint32_t formatStride, uint32_t type, int stride, uint32_t count, const void *vertices, uint32_t indexCount, uint16_t *indices)
 {
 	if (stride != formatStride)
 	{
-		D3DDRAWPRIMITIVESTRIDEDDATA data;
+		D3DDRAWPRIMITIVESTRIDEDDATA_00889450 data;
 		data.position.data = vertices;
 		data.position.stride = stride;
 		const float *element = static_cast<const float *>(vertices) + 3;
-		// codegen-only: the texture coordinates are set in both arms; known only from the bytes
+		// set in both arms: the original stores the eight strides before the branch (0x0088947D), which cl does only with
+		// the same stores in both of them
 		if (fvf & D3DFVF_DIFFUSE)
 		{
 			data.diffuse.data = element++;
 			data.diffuse.stride = stride;
-			SetTextureCoords(data, element, stride);
+			SetTextureCoords_00889450(data, element, stride);
 		}
 		else
-			SetTextureCoords(data, element, stride);
+			SetTextureCoords_00889450(data, element, stride);
 		return indices ? dev->DrawIndexedPrimitiveStrided(type, fvf, &data, count, indices, indexCount, 0)
 			: dev->DrawPrimitiveStrided(type, fvf, &data, count, 0);
 	}

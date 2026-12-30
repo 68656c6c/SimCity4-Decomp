@@ -39429,3 +39429,9 @@
 00000000 X ?CreateInstance@cGZPersistBinaryResourceFactory@@MAE_NIIPAPAX@Z  # src/o1/cGZPersistBinaryResourceFactory/F195_binres.cpp
 00000000 X ?PostChangeMessage@cGZThreadService@@QAE_NXZ  # src/o1/cGZThreadService/F195_thrpost.cpp
 00000000 X ?f9962D9@Obj@@QAEXHIII@Z  # src/o1/_unsorted/F196_j.cpp
+00000000 X ?WriteLotData@cSC4WinNetworkLotEditor_0049C5E0@@QAE_NXZ  # src/game/cSC4WinNetworkLotEditor/SUB12301616_0049C5E0_MU.cpp
+00000000 X ?vfn_0x24@cClass_00A92EC0_004DE600@@QAEX_N@Z  # src/game/_unsorted/SUB12301616_004DE600_MU.cpp
+00000000 X ?Matches@cMediumGrowthStageFilter_004E3920@@UAE_NHH@Z  # src/game/cMediumDensityFilter/SUB12301616_004E3920_MU.cpp
+00000000 X ?Write@cSC4NetworkOccupant_0061A190@@UAE_NAAVcIGZOStream_0061A190@@@Z  # src/game/cSC4NetworkOccupant/SUB12301616_0061A190_MU.cpp
+00000000 X ?DrawUserPrimitive@cDevState_00889450@nSGLDX7@@QAEJIIIHIPBXIPAG@Z  # src/game/nSGLDX7/SUB12301616_00889450_MU.cpp
+00000000 X ?DecodeStereo@cStmXA_0096C893@@QAE_NXZ  # src/o1/cStmXA/SUB12301616_0096C893_MU.cpp

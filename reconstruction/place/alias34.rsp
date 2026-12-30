@@ -1,3 +1,4 @@
+"/alternatename:?RZGetWindowSystem_007AAF20@@YAPAVcIGZWindowSystem_007AAF20@@XZ=?RZGetService000005A4@@YAPAVcIGZService000005A4@@XZ"
 "/alternatename:?RZHTTPDateFormat_00818680@@YAHPBVcRZString@@@Z=?GetDateTypeFromString_00818490@@YAHABVcRZString785_00818490@@@Z"
 "/alternatename:?RZHTTPDayOfWeek_00818680@@YAHPBDH@Z=?F@G168_00817DF0_00817DF0@@SAJPBD_N@Z"
 "/alternatename:?RZHTTPMonth_00818680@@YAHPBD@Z=_FUN_00817e70"
@@ -889,4 +890,3 @@
 "/alternatename:?Reb_006773F0@@YAPAUN_006773F0@@PAU1@PAPAU1@11@Z=?RbRebalanceForErase_0040DAF0@@YAPAURbN_0040DAF0@@PAU1@AAPAU1@11@Z"
 "/alternatename:?Rebal0040d5e0@@YAXPAUgm54Nd005A26C0_005A26C0@@PAPAU1@@Z=?_Rebalance@@YAXPAU_Rb_tree_node_base@@AAPAU1@@Z"
 "/alternatename:?Rebal0040d5e0_0059FCD0@@YAXPAUgm54Nd005A26C0_005A26C0_0059FCD0_006138B0@@PAPAU1@@Z=?_Rebalance@@YAXPAU_Rb_tree_node_base@@AAPAU1@@Z"
-"/alternatename:?Rebal361c_006205C0@@YAXPAUN361c_006205C0@@PAPAU1@@Z=?_Rebalance@@YAXPAU_Rb_tree_node_base@@AAPAU1@@Z"

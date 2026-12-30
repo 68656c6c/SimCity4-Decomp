@@ -1,3 +1,4 @@
+"/alternatename:?Clear_004638b0@G222V_005117D0@@QAEXXZ=??1?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAE@XZ"
 "/alternatename:?Clear_004638b0@G222V_00511F00@@QAEXXZ=??1?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAE@XZ"
 "/alternatename:?Clear_004638b0@G222V_0068E580@@QAEXXZ=??1?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAE@XZ"
 "/alternatename:?Clear_004638b0@G222V_007093F0@@QAEXXZ=??1?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@QAE@XZ"
@@ -747,5 +748,3 @@
 "/alternatename:?CreateLabel_00669E20@cPropertyListView_00669E20@@QAEPAVcGZWin@@HHABVcRZString@@PAVcGZFont_00669E20@@@Z=?Do@X337_00675C90@@QAEPAUR337_00675C90@@HHHH@Z"
 "/alternatename:?CreateLandfillOccupant_006BCFC0@LandfillZone_006BCFC0@@QAEXHHHH@Z=?CreateLandfillOccupant@cSC4LandfillZone_006BC760@@QAE_NHHHH@Z"
 "/alternatename:?CreateLineInput_0066D240@@YAXHHPAVcIGZWin@@IABVcIGZString@@I@Z=?CreateLineInput_0066DF60@@YAXHHPAVcIGZWin@@IABVcIGZString@@I@Z"
-"/alternatename:?CreateLotObjects_0060FC30@cSC4NetworkLotManager_0060FC30@@QAE_NPAVcIGZUnknown@@@Z=?CreateLotObjects@NLM887_0060D410@@QAEXPAUILot887_0060D410@@@Z"
-"/alternatename:?CreateLotProp_006C7860@cSC4LotDeveloper_006C7860@@QAEPAVcISC4Occupant_006C7860@@PAVcISC4Lot_006C7860@@H@Z=?Fn@C_6C6D@@QAEPAUIZ_6C6D@@PAUIOcc_6C6D@@H@Z"
