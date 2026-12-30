@@ -231,5 +231,15 @@ class Hooks(unittest.TestCase):
         self.assertEqual(sc4.parked_for(None), {})      # unreadable notes never stop a deal
 
 
+class NotesOf(unittest.TestCase):
+    def test_a_bar_inside_a_note_does_not_split_it(self):
+        import pkt
+        cell = 'old undated | 2026-12-14 a: Conv form (& 0xfffff800 | 0xffff0000), same | 2026-12-15 b: next'
+        self.assertEqual(pkt.notes_of(cell), ['old undated', '2026-12-14 a: Conv form (& 0xfffff800 | 0xffff0000), same',
+                                              '2026-12-15 b: next'])
+        self.assertEqual(pkt.notes_of(''), [])
+        self.assertEqual(pkt.notes_of('one | two'), ['one', 'two'])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -29,6 +29,25 @@ SEG = re.compile(r'^#pragma code_seg\("\.text\$([0-9A-Fa-f]{8})"\)\s*$', re.M)
 GHIDRA = os.path.join(D, 'ext', 'win', 'artifacts', 'code', 'SimCity4-deep', 'functions')
 
 
+def notes_of(cell):
+    """The notes of a `tried` cell, oldest first. Notes are joined with " | ", and a note's own text may
+    hold one (a bitwise or): a piece that does not start with a date continues the note before it; only
+    pieces before the first dated note stand alone."""
+    res, dated = [], False
+    for t in (cell or '').split(' | '):
+        t = t.strip()
+        if not t:
+            continue
+        if re.match(r'\d{4}-\d{2}-\d{2}\b', t):
+            dated = True
+            res.append(t)
+        elif dated:
+            res[-1] += ' | ' + t
+        else:
+            res.append(t)
+    return res
+
+
 def sh(args):
     r = subprocess.run(args, cwd=D, capture_output=True)
     return (r.stdout + r.stderr).decode(errors='replace')
@@ -89,7 +108,7 @@ def full_notes(row):
     out = ['# notes %s  %s' % (va, row.get('name', '')),
            'source: work/fndb.tsv row %s, column "tried" (./sc4 note, recorded at integration; '
            '`python tools/fndb.py show %s --full` shows the row)' % (va, va)]
-    tried = [t.strip() for t in (row.get('tried') or '').split(' | ') if t.strip()]
+    tried = notes_of(row.get('tried'))
     out.append('tried before (%d, oldest first):' % len(tried))
     out += ['  - ' + t for t in tried] or ['  (none)']
     pend = pending_notes(va)
@@ -551,7 +570,7 @@ def one(row, outdir):
             parts.append(el)
     except Exception:
         pass
-    tried = [t.strip() for t in (row.get('tried') or '').split(' | ') if t.strip()]
+    tried = notes_of(row.get('tried'))
     pend = pending_notes(va)
     if tried or pend:
         parts.append('tried before (do not repeat; newest last):')
