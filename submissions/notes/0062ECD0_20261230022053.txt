@@ -1,0 +1,1 @@
+0062ECD0	68656c6c	26 more forms of the last-row step: increment and undo through one-member struct copies, struct and pointer views of the row, a by-value step result, long and unsigned views. 17 stay at 4 rows (0.017), the rest are worse. Still the store of the undo in the shared failure arm. claude-opus-5-6

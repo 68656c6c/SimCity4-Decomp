@@ -1,0 +1,1 @@
+0088E9F0	68656c6c	12 forms with the partial sums or the alpha term copied through a one-member struct, still added with +: all 16 rows. The copy does not stop cl from reordering the sum, so the 2 row form with | stays best. claude-opus-5-6
