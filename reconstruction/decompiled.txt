@@ -41772,3 +41772,5 @@
 00829A20 63 text  # ?Handle@cHandler_00829A20@@QAE_NPAVcIGZUnknown_00829A20@@0H@Z  src/game/_unsorted/SUB12301715_00829A20_MU.cpp
 00495B00 282 text  # ?DoZoomAndRotationChange@cSC4ModelMaker_00495B00@@QAEXHHHH@Z  src/game/cSC4ModelMaker/SUB12301735_00495B00_MU.cpp
 005ADD50 988 text  # ?RenderActiveParticles@cSC4ModelBasedParticlesEffect_005ADD50@@QAEXPAUSC4DrawContext_005ADD50@@@Z  src/game/cSC4ModelBasedParticlesEffect/SUB12301753_005ADD50_MU.cpp
+0082FDB0 AB text  # ?SetGradientTransform@cGZDrawContextRenderToBuffer@@QAEXPAY03$$CBMMM@Z  src/game/cGZDrawContextRenderToBuffer/SUB12302104_0082FDB0_MU.cpp
+00AC17C8 8 rdata  # __real@416fe00000000000  src/game/cGZDrawContextRenderToBuffer/SUB12302104_0082FDB0_MU.cpp

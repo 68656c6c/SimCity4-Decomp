@@ -452,3 +452,5 @@
 0082FFD0 sc4_asm.h: RoundToIntResult (fld, fistp) cGZDrawContextRenderToBuffer::SetBltSource
 00720430 sc4_asm.h: QueryTimeStampCounter (cpuid, rdtsc) cSC4TrafficSimulator::PrepareAfterLoad, time limits
 00816EE0 sc4_asm.h: RZSwap16, RZSwap32 (bswap) cFTPDownloadQueue::RunThread, port number
+# 30 Dec 2026, approved by the owner:
+0082FDB0 sc4_asm.h: RoundToIntResult (fld, fistp) cGZDrawContextRenderToBuffer::SetGradientTransform

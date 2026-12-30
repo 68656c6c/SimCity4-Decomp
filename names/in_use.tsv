@@ -5255,3 +5255,4 @@ date	function	new	original	grade
 2026-12-30	009D6530	cGZTicker::cGZTicker	cGZWinTextTicker::=	certain
 2026-12-30	009D9445	cRW152::cRW152	cGZWinScrollbar2::=	certain
 2026-12-30	005ADD50	cSC4ModelBasedParticlesEffect_005ADD50::RenderActiveParticles	cSC4ModelBasedParticlesEffect::RenderActiveParticles	certain
+2026-12-30	0082FDB0	cGZDrawContextRenderToBuffer::SetGradientTransform	cGZDrawContextRenderToBuffer::SetGradientTransform	certain

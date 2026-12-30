@@ -12,14 +12,14 @@ rule	mem-offset-cast		2494
 rule	mem-offset-index		71
 rule	mem-offset-macro		756
 rule	name-generated		1587
-rule	note-tool-marker		10255
+rule	note-tool-marker		10256
 rule	obj-deleting-dtor		341
 rule	obj-static-guard		29
 rule	obj-this-adjust		1026
 rule	obj-vtable-store		868
 rule	pad-false-offset		4866
 rule	steer-wrapper		1551
-rule	type-private-copy		49062
+rule	type-private-copy		49063
 rule	virt-by-offset		935
 rule	virt-filler		4378
 cell	00407000	1192	58.0
@@ -1057,7 +1057,7 @@ cell	0082B000	3638	157.9
 cell	0082C000	3865	92.1
 cell	0082D000	4315	9.0
 cell	0082E000	4099	35.0
-cell	0082F000	3927	66.0
+cell	0082F000	4098	68.0
 cell	00830000	3393	23.0
 cell	00831000	4118	44.0
 cell	00832000	3978	38.0
