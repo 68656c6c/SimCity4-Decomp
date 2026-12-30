@@ -10722,13 +10722,8 @@
 008FEF6A 25 text  # ??0XH@@QAE@ABU0@@Z  src/o1/_unsorted/F193_xh.cpp
 008F6A9A 7B text  # ?v15@cE@@UAEXPAVcIGZMessageServer2@@PAUsElem@@@Z  src/o1/cGZWWWSystem/F195_msgsvc.cpp
 008F6B15 74 text  # ?v16@cE@@UAEXPAVcIGZMessageServer2@@PAX1@Z  src/o1/cGZWWWSystem/F195_msgsvc.cpp
-0098402B 52 text  # ?CreateInstance@cGZPersistBinaryResourceFactory@@MAE_NIIPAPAX@Z  src/o1/cGZPersistBinaryResourceFactory/F195_binres.cpp
 00966E8C 51 text  # ?CreateSound2@cSndSystem@@UAE_NIPAPAX@Z  src/o1/cGZSndSys/F195_snd.cpp
 00966EDD 54 text  # ?CreateSound@cSndSystem@@UAE_NIIPAPAXIIII@Z  src/o1/cGZSndSys/F195_snd.cpp
-009851F9 B6 text  # ?PostChangeMessage@cGZThreadService@@QAE_NXZ  src/o1/cGZThreadService/F195_thrpost.cpp
-008AF6C0 176 text  # ?Show8AF6C0@@YAXI_N@Z  src/game/cGZWinLuaScriptView/F196_show6.cpp
-009728D5 C4 text  # ?FindFileStartingOffset@@YAIABVcIGZString@@_N@Z  src/o1/cGZDBSegmentPackedFile/F196_f119.cpp
-009962D9 93 text  # ?f9962D9@Obj@@QAEXHIII@Z  src/o1/_unsorted/F196_j.cpp
 008D49F8 69A text  # ?SetupDiskStations@cRZRadio@@UAE_NXZ  src/o1/cRZRadio/F197_setup.cpp
 009D7459 64 text  # ?GZPaint_009D7459@cQW@@QAE_NXZ  src/o1/cQW/F198_layoutq.cpp
 008FCEEB 197 text  # ?MakePath@cNetCache@@QAE_NPAVcRZString@@0PBV2@@Z  src/o1/NetworkFileCache/F200_nc.cpp
@@ -22088,7 +22083,6 @@
 00580070 1B0 text  # ?Init@Volc@@QAEDXZ  src/game/cSC4DisasterInstanceVolcano/PRM_00580070_M.cpp
 005DDA90 321 text  # ?FUN_005dda90@@YADHHHHH@Z  src/game/_unsorted/PRM_005DDA90_M.cpp
 005EDF90 AC text  # ?FUN_005edf90@@YG_NPAUG290P@@PAUG290W@@@Z  src/game/_unsorted/PRM_005EDF90_M.cpp
-0067E0B0 87 text  # ?Parse@G218Lex_0067E0B0@@QAE_NPAUG218Out_0067E0B0@@0@Z  src/game/anonymous_namespace/PRM_0067E0B0_M.cpp
 006D0A40 192 text  # ?F@Th@@QAEX_N0@Z  src/game/cSC4NeighborsSimulator/PRM_006D0A40_M.cpp
 00779E50 18B text  # ?FUN_00779e50@SB@@QAEDPAPAUWn@@HHH@Z  src/game/cSC4SubBudgetWindow/PRM_00779E50_M.cpp
 00419740 9B text  # ?Erase@Tr_41974@@QAEXPAUNd@@@Z  src/game/std/GM945_00419740_MX.cpp
@@ -23081,7 +23075,6 @@
 005D15E0 36 text  # ?GetGZSerializable@S111_005D15E0@@QAE_NPAUO111_005D15E0@@@Z  src/game/_unsorted/GM1241_005D15E0_M.cpp
 005D1FB0 38 text  # ?M@G336C_005D1FB0@@QAE_NN@Z  src/game/_unsorted/GM1241_005D1FB0_M.cpp
 00625860 55 text  # ?Get@G122_00625860@@QAEPAHI@Z  src/game/cSC4NetworkTool/GM1241_00625860_M.cpp
-006476F0 94 text  # ?Ctor@G1180_Tunnel@@QAEPAU1@H@Z  src/game/cSC4NetworkTunnelOccupant/GM1241_006476F0_M.cpp
 0070C390 58 text  # ?_M_clone_node@?$_Rb_tree@UK1241_0070C470@@U?$pair@$$CBUK1241_0070C470@@UV1241_0070C470@@@_STL@@U?$_Select1st@U?$pair@$$CBUK1241_0070C470@@UV1241_0070C470@@@_STL@@@3@U?$less@UK1241_0070C470@@@3@V?$allocator@U?$pair@$$CBUK1241_0070C470@@UV1241_0070C470@@@_STL@@@3@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBUK1241_0070C470@@UV1241_0070C470@@@_STL@@@2@PAU32@@Z  src/game/std/GM1241_0070C470_M.cpp
 0070C470 C3 text  # ?_M_copy@?$_Rb_tree@UK1241_0070C470@@U?$pair@$$CBUK1241_0070C470@@UV1241_0070C470@@@_STL@@U?$_Select1st@U?$pair@$$CBUK1241_0070C470@@UV1241_0070C470@@@_STL@@@3@U?$less@UK1241_0070C470@@@3@V?$allocator@U?$pair@$$CBUK1241_0070C470@@UV1241_0070C470@@@_STL@@@3@@_STL@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBUK1241_0070C470@@UV1241_0070C470@@@_STL@@@2@PAU32@0@Z  src/game/std/GM1241_0070C470_M.cpp
 00439F00 5B text  # ??1D_439F00@@UAE@XZ  src/game/_unsorted/GM1242_00439F00_M.cpp
@@ -24466,7 +24459,6 @@
 007E43B0 D1 text  # ?DoCpu_007E43B0@@YGXPAUA_007E43B0@@PAUObj_007E43B0@@@Z  src/game/anonymous_namespace/GM1356_007E43B0_M.cpp
 0040EBC0 114 text  # ?Append@Str_0040EBC0@@QAEAAU1@PBD0ABUFwdTag_0040EBC0@@@Z  src/game/std/PRM_0040EBC0_M.cpp
 00486770 1B2 text  # ?F@G223E_00486770@@QAE_NHHI@Z  src/game/cSC4WinLotConfigurationEditor/PRM_00486770_M.cpp
-004A51C0 212 text  # ?FUN_004a51c0@Rg@@QAEXXZ  src/game/cSC4Region/PRM_004A51C0_M.cpp
 005DB9B0 127 text  # ??5@YAAAUG14k_Stream@@AAU0@AAUG14k_VV@@@Z  src/game/_unsorted/PRM_005DB9B0_M.cpp
 006CBD60 E7 text  # ?Tick@LD_6cbd@@QAEXI@Z  src/game/cSC4LotDeveloper/PRM_006CBD60_M.cpp
 00770420 31A text  # ?Show@Proc@@QAEXD@Z  src/game/cSC4MySimWinProc/PRM_00770420_M.cpp
@@ -41712,3 +41704,19 @@
 00AC8BB0 4 rdata  # ??_7cSCLuaClass2BD13FB4_008B6480@@6BcInterfaceB_008B6480@@@  src/game/_unsorted/D40_LuaCtor.cpp
 00AC8BC4 4 rdata  # ??_7cSCLuaClass2BD13FB4_008B6480@@6BcInterfaceA_008B6480@@@  src/game/_unsorted/D40_LuaCtor.cpp
 00AC8BE0 4 rdata  # ??_7cSCLuaClass2BD13FB4_008B6480@@6BcRZUnknown_008B6480@@@  src/game/_unsorted/D40_LuaCtor.cpp
+004A51C0 212 text  # ?MoveCityFiles@cCityList_004A51C0@@QAEXXZ  src/game/cSC4Region/PRM_004A51C0_M.cpp
+006476F0 94 text  # ??0cSC4NetworkTunnelOccupant_006476F0@@QAE@XZ  src/game/cSC4NetworkTunnelOccupant/GM1241_006476F0_M.cpp
+00AA9198 4 rdata  # ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceG_006476F0@@@  src/game/cSC4NetworkTunnelOccupant/GM1241_006476F0_M.cpp
+00AA91E4 4 rdata  # ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceF_006476F0@@@  src/game/cSC4NetworkTunnelOccupant/GM1241_006476F0_M.cpp
+00AA91E8 4 rdata  # ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceE_006476F0@@@  src/game/cSC4NetworkTunnelOccupant/GM1241_006476F0_M.cpp
+00AA9200 4 rdata  # ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceD_006476F0@@@  src/game/cSC4NetworkTunnelOccupant/GM1241_006476F0_M.cpp
+00AA9264 4 rdata  # ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceC_006476F0@@@  src/game/cSC4NetworkTunnelOccupant/GM1241_006476F0_M.cpp
+00AA9280 4 rdata  # ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceB_006476F0@@@  src/game/cSC4NetworkTunnelOccupant/GM1241_006476F0_M.cpp
+00AA9308 4 rdata  # ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceA_006476F0@@@  src/game/cSC4NetworkTunnelOccupant/GM1241_006476F0_M.cpp
+00AA9450 8 rdata  # ??_8cSC4NetworkTunnelOccupant_006476F0@@7B@  src/game/cSC4NetworkTunnelOccupant/GM1241_006476F0_M.cpp
+0067E0B0 87 text  # ?ReadKeyAndValue@cLineReader_0067E0B0@@QAE_NAAVcRZString@@0@Z  src/game/anonymous_namespace/PRM_0067E0B0_M.cpp
+008AF6C0 176 text  # ?ShowLuaScriptView@@YAXI_N@Z  src/game/cGZWinLuaScriptView/F196_show6.cpp
+009728D5 C4 text  # ?FindFileStartingOffset@@YAIABVcIGZString@@_N@Z  src/o1/cGZDBSegmentPackedFile/F196_f119.cpp
+0098402B 52 text  # ?CreateInstance@cGZPersistBinaryResourceFactory@@MAE_NIIPAPAX@Z  src/o1/cGZPersistBinaryResourceFactory/F195_binres.cpp
+009851F9 B6 text  # ?PostChangeMessage@cGZThreadService@@QAE_NXZ  src/o1/cGZThreadService/F195_thrpost.cpp
+009962D9 93 text  # ?f9962D9@Obj@@QAEXHIII@Z  src/o1/_unsorted/F196_j.cpp

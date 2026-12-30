@@ -1,3 +1,8 @@
+/INCLUDE:?erase@?$vector@UcElemDT1@@V?$allocator@UcElemDT1@@@_STL@@@_STL@@QAEPAUcElemDT1@@PAU3@@Z
+/INCLUDE:?erase@?$vector@UcItem@@V?$allocator@UcItem@@@_STL@@@_STL@@QAEPAUcItem@@PAU3@0@Z
+/INCLUDE:?erase@?$vector@UcItemI@@V?$allocator@UcItemI@@@_STL@@@_STL@@QAEPAUcItemI@@PAU3@0@Z
+/INCLUDE:?erase@?$vector@UcRecF2@@V?$allocator@UcRecF2@@@_STL@@@_STL@@QAEPAUcRecF2@@PAU3@0@Z
+/INCLUDE:?erase@?$vector@UsEntry94@@V?$allocator@UsEntry94@@@_STL@@@_STL@@QAEPAUsEntry94@@PAU3@0@Z
 /INCLUDE:?erase@?$vector@UsEntry94@@V?$allocator@UsEntry94@@@_STL@@@_STL@@QAEPAUsEntry94@@PAU3@@Z
 /INCLUDE:?erase@?$vector@UsPair2@@V?$allocator@UsPair2@@@_STL@@@_STL@@QAEPAUsPair2@@PAU3@0@Z
 /INCLUDE:?erase@?$vector@UsPairF55@@U?$HA@UsPairF55@@@@@_STL@@QAEPAUsPairF55@@PAU3@0@Z
@@ -1127,12 +1132,3 @@
 /INCLUDE:?m006484D0@?$vtdO27C@$0A@@@$4PPPPPPPM@CHM@AEXXZ
 /INCLUDE:?m00648500@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ
 /INCLUDE:?m00648800@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m00648840@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m006489F0@?$gthkD38@$0A@@@WDI@AEXXZ
-/INCLUDE:?m006489F0@?$gthkDC@$0A@@@WM@AEXXZ
-/INCLUDE:?m00648F00@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ
-/INCLUDE:?m00648F10@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ
-/INCLUDE:?m00648F10@?$vtdO244@$0A@@@$4PPPPPPPM@CEE@AEXXZ
-/INCLUDE:?m00648F10@?$vtdO3C@$0A@@@$4PPPPPPPM@DM@AEXXZ
-/INCLUDE:?m00648F10@?$vtdO78@$0A@@@$4PPPPPPPM@HI@AEXXZ
-/INCLUDE:?m00648F10@?$vtdOB8@$0A@@@$4PPPPPPPM@LI@AEXXZ

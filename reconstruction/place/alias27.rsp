@@ -1,3 +1,6 @@
+"/alternatename:?GetMappedString_00482DC0@cSC4WinLotConfigurationEditor_00482DC0@@QAEXIAAVcRZString@@@Z=?GetMappedString_0047F950@@YGXIPAUcRZString@@@Z"
+"/alternatename:?GetMaterial@cNullDevice7@nSGLDX7@@UAGJI@Z=?NotImplemented1@cNullDevice7@nSGLDX7@@QAGJI@Z"
+"/alternatename:?GetMaxLengthRequiredForCompressedData@cRZFastCompression3_0096E4DC@@UAEII@Z=?GetMaxLengthRequiredForCompressedData@cRZFastCompression3@@UAEII@Z"
 "/alternatename:?GetMaxTargetDistance@cSC4CitySituationAdvice@@UAEMXZ=?GetMaxTargetDistance@G193_00423140_00423140@@UAEMXZ"
 "/alternatename:?GetMaxUsedCol@?$cRZSparseMatrix_009AE8CB@PAUcGridCellEntry_009AE8CB@@@@QAEHPAH@Z=?GetMaxUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z"
 "/alternatename:?GetMaxUsedCol@?$cRZSparseMatrix_009AEB66@PAX@@QAEHPAH@Z=?GetMaxUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z"
@@ -773,5 +776,3 @@
 "/alternatename:?GetStringVisibleWidth_00899AAB@cGZFont_00899AAB@@UAEKPBXKAAK@Z=?Layout2@cFontX_00896254@@QAEHPBXIPAI@Z"
 "/alternatename:?GetStringWidth_00899AAB@cGZFont_00899AAB@@UAEKPBXK@Z=_sub_00899F71"
 "/alternatename:?GetString_00441360@cSC4TutorialTask_00441360@@QAE_NABVcRZString@@PAV2@@Z=?F@G175_T_0043FBD0@@QAE_NPAUG175_Y_0043FBD0@@PAUG175_X_0043FBD0@@@Z"
-"/alternatename:?GetStrings_00520DF0@@YA_NPAVcIGZLua5Thread_00520DF0@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z=?ReadTableAsArray_005FCE90@@YA_NPAUIScriptStack_005FCE90@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z"
-"/alternatename:?GetStrings_00522860@@YA_NPAUcIGZLua5Thread_00522860@@AAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z=?GetStringList_005FCB70@@YA_NPAUcIGZLua5Thread_005FCB70@@AAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z"

@@ -325,10 +325,16 @@ struct cImgSvcPtr { cImgSvcPtr(); ~cImgSvcPtr(); cIImgSvc *p; };
 
 struct cWinX : Fill<69> { virtual void s69() = 0; };
 
-
 struct cIPoster : cIUnk2 { virtual void Post(cMsgStd *m); };
 struct cRefI { cIPoster *p; cRefI() : p(0) {} ~cRefI() { if (p) p->Release(); } void **AsPPVoid(); };
 struct cRefM { cMsgStd *p; cRefM(cMsgStd *q);  };
+// Adds a reference to a new object and returns it; the caller releases it.
+__forceinline cMsgStd *AddReference_008AF6C0(cMsgStd *object)
+{
+	cRefM reference(object);
+	return reference.p;
+}
+
 cWinV *__cdecl Find8AF640(uint32_t id);
 
 __forceinline void Body(cSvc5P &sp, uint32_t id, bool show)
@@ -357,8 +363,7 @@ __forceinline void Body(cSvc5P &sp, uint32_t id, bool show)
 						cRefI r;
 						if (o->qi(0x452294aa, r.AsPPVoid()))
 						{
-							cRefM msg(new cMsgStd);
-														cMsgStd *mp = *(cMsgStd * volatile *)&msg.p;
+							cMsgStd *mp = AddReference_008AF6C0(new cMsgStd);
 							mp->SetType(0x6ba990d8);
 							mp->SetData1(id);
 							r.p->Post(mp);
@@ -373,10 +378,11 @@ __forceinline void Body(cSvc5P &sp, uint32_t id, bool show)
 		}
 }
 #pragma code_seg(".text$008AF6C0")
-void __cdecl Show8AF6C0(uint32_t id, bool show)
+void __cdecl ShowLuaScriptView(uint32_t id, bool show)
 {
 	cSvc5P s;
 	if (s.p)
 		Body(s, id, show);
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

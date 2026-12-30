@@ -1156,6 +1156,7 @@
 "/alternatename:??0cObjRef@@QAE@PAVcIGZUnknown@@@Z=??0?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@PAVcIGZMessageTarget2@@@Z"
 "/alternatename:??0cObjectBase_005EF810@@QAE@XZ=??0G1278_PropEE0@@QAE@XZ"
 "/alternatename:??0cObjectVariant@@QAE@XZ=??0cRZVariant@@QAE@XZ"
+"/alternatename:??0cOccupantBase_006476F0@@QAE@XZ=??0cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@QAE@XZ"
 "/alternatename:??0cOldBlock_00702340@@QAE@H@Z=??0cSpinTimer@@QAE@H@Z"
 "/alternatename:??0cOptString@@QAE@XZ=??0gm1269_578390@@QAE@XZ"
 "/alternatename:??0cOrientedFootprint_005620E0@@QAE@PAXUcS3DVector3_005620E0@@M@Z=??0cOrientedFootprint_0050A310@@QAE@PAVcISC4Automaton_0050A310@@UcS3DVector3_0050A310@@M@Z"
@@ -1179,4 +1180,3 @@
 "/alternatename:??0cPathLeg_005749E0@@QAE@ABU0@@Z=?FUN_0056d770@@YIPAHPAHH0@Z"
 "/alternatename:??0cPieFontKey@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0cPieFontKey_009B8210_009B8210@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
-"/alternatename:??0cPieFontKey_009B9226@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"

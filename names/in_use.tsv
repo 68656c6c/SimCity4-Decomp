@@ -4126,3 +4126,5 @@ date	function	new	original	grade
 2026-12-30	00934E3B	cF99LogIfZ::RemoveOutputBackEnd	cService::RemoveOutputBackEnd	likely
 2026-12-30	00935148	cF99LogIfZ::Output	cService::Output	likely
 2026-12-30	009351B8	cF99LogIfZ::OutputLevel	cService::OutputLevel	likely
+2026-12-30	006476F0	cSC4NetworkTunnelOccupant_006476F0::cSC4NetworkTunnelOccupant_006476F0	cSC4NetworkTunnelOccupant::=	likely
+2026-12-30	008AF6C0	ShowLuaScriptView	cGZWinLuaScriptView::ShowLuaScriptView	likely

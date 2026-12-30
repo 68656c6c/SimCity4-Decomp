@@ -1,3 +1,5 @@
+"/alternatename:?GetStrings_00520DF0@@YA_NPAVcIGZLua5Thread_00520DF0@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z=?ReadTableAsArray_005FCE90@@YA_NPAUIScriptStack_005FCE90@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z"
+"/alternatename:?GetStrings_00522860@@YA_NPAUcIGZLua5Thread_00522860@@AAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z=?GetStringList_005FCB70@@YA_NPAUcIGZLua5Thread_005FCB70@@AAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z"
 "/alternatename:?GetStrings_00522860@@YA_NPAUcIGZLua5Thread_00522860@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z=?ReadTableAsArray_005FCE90@@YA_NPAUIScriptStack_005FCE90@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z"
 "/alternatename:?GetStyle@cFontFile_00895564@@QAEIXZ=?GetStyleFlags@cGZFontFace_0089883F@@QAEIXZ"
 "/alternatename:?GetStyle@cGZWinB@@UAEIXZ=?GetObjectDC@cSndSystem@@UAEPAVcIGZUnknown@@XZ"
@@ -954,6 +956,3 @@
 "/alternatename:?Init@H5@@QAEXH@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"
 "/alternatename:?Init@H8@@QAEXHHPAPAURng@@@Z=?Range_408420@d26Str@@QAEXPADHPAX@Z"
 "/alternatename:?Init@HM82_0082A610@@QAEDK@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"
-"/alternatename:?Init@HM_4F9r@@QAEXH@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"
-"/alternatename:?Init@HM_641r@@QAEXH@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"
-"/alternatename:?Init@HM_80A_0080A5B0@@QAEXI@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"

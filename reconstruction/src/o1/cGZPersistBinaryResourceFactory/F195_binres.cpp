@@ -219,13 +219,19 @@ public:
 	T *p;
 };
 
+// Adds a reference to a new object and returns it; the caller releases it.
+__forceinline cIGZUnknown *AddReference_0098402B(cIGZUnknown *object)
+{
+	cRZAutoRefCountB<cIGZUnknown> reference(object);
+	return reference.p;
+}
+
 #pragma code_seg(".text$0098402B")
 bool cGZPersistBinaryResourceFactory::CreateInstance(uint32_t type, uint32_t iid, void **outPtr)
 {
 	if (type == 0xCA63E2A3)
 	{
-		cRZAutoRefCountB<cIGZUnknown> resource(static_cast<cGZPersistResourceF *>(new cGZPersistBinaryResource));
-		cIGZUnknown *p = *(cIGZUnknown * volatile *)&resource.p;
+		cIGZUnknown *p = AddReference_0098402B(static_cast<cGZPersistResourceF *>(new cGZPersistBinaryResource));
 		bool r = p->QueryInterface(iid, outPtr);
 		p->Release();
 		return r;
@@ -233,3 +239,4 @@ bool cGZPersistBinaryResourceFactory::CreateInstance(uint32_t type, uint32_t iid
 	return false;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

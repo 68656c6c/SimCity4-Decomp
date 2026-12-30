@@ -60,7 +60,6 @@ protected:
 	uint32_t refCount;
 };
 
-
 class cIGZCriticalSection
 {
 public:
@@ -220,7 +219,6 @@ public:
 };
 cIGZMessageServer2 *GetMessageServer2();   // 0x00913BC3
 
-
 class cThreadServiceState
 {
 public:
@@ -269,7 +267,12 @@ protected:
 	cThreadServiceState *state;                 // +0x2C
 };
 
-
+// Adds a reference to a new object and returns it; the caller releases it.
+__forceinline cIGZMessage2 *AddReference_009851F9(cIGZMessage2 *object)
+{
+	cRZAutoRefCountU<cIGZMessage2> reference(object);
+	return reference.p;
+}
 
 #pragma code_seg(".text$009851F9")
 bool cGZThreadService::PostChangeMessage()
@@ -278,8 +281,7 @@ bool cGZThreadService::PostChangeMessage()
 	cIGZMessageServer2 *server = GetMessageServer2();
 	if (server)
 	{
-		cRZAutoRefCountU<cIGZMessage2> msg(new cRZMessage2Standard);
-		cIGZMessage2Standard *standard = static_cast<cIGZMessage2Standard *>(*(cIGZMessage2 * volatile *)&msg.p);
+		cIGZMessage2Standard *standard = static_cast<cIGZMessage2Standard *>(AddReference_009851F9(new cRZMessage2Standard));
 		standard->SetType(0x6AE76406);
 		standard->SetData1(field28);
 		standard->SetString(new cRZString(name, 0, (uint32_t)-1));
@@ -294,3 +296,4 @@ bool cGZThreadService::PostChangeMessage()
 }
 
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

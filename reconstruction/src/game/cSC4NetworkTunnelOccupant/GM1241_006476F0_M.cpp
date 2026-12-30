@@ -1,49 +1,91 @@
-//@@block 006476F0
-extern char DAT_00aa9450, PTR_PTR_00aa1f38, PTR_FUN_00aa9308, PTR_FUN_00aa9280, PTR_FUN_00aa9264,
-    PTR_FUN_00aa9200, PTR_FUN_00aa91e8, PTR_FUN_00aa91e4, PTR_FUN_00aa9198;
-struct G1180_Base61 { void Ctor61(int md); };
-struct G1180_Tunnel {
-    void* vp0; void* vp4; void* vp8; void* vpc;
-    char pad_0x10[0x10];
-    void* vp20;
-    char pad_0x24[0x14];
-    void* vp38;
-    int* vbp;
-    char pad_0x40[0x13c - 0x40];
-    unsigned f13c;
-    char pad_0x140[0x1d0 - 0x140];
-    int f1d0;
-    char pad_0x1d4[0x1dc - 0x1d4];
-    void* f1dc;
-    G1180_Tunnel* Ctor(int md);
-};
-#pragma code_seg(".text$006476F0")
-G1180_Tunnel* G1180_Tunnel::Ctor(int md)
+class cInterfaceA_006476F0
 {
-    if (md)
-    {
-        vbp = (int*)&DAT_00aa9450;
-        f1dc = &PTR_PTR_00aa1f38;
-    }
-    ((G1180_Base61*)this)->Ctor61(0);
-    vp0 = &PTR_FUN_00aa9308;
-    vp4 = &PTR_FUN_00aa9280;
-    vp8 = &PTR_FUN_00aa9264;
-    vpc = &PTR_FUN_00aa9200;
-    vp20 = &PTR_FUN_00aa91e8;
-    vp38 = &PTR_FUN_00aa91e4;
-    *(void**)((char*)this + vbp[1] + 0x3c) = &PTR_FUN_00aa9198;
-    *(int*)((char*)this + vbp[1] + 0x38) = vbp[1] - 0x1a0;
-    *(volatile int*)&f1d0 = 0;
-    f13c = *(volatile unsigned *)&f13c & 0xffffbfff | 0x10c00000;
-    return this;
+public:
+	virtual void MethodA();
+};
+
+class cInterfaceB_006476F0
+{
+public:
+	virtual void MethodB();
+};
+
+class cInterfaceC_006476F0
+{
+public:
+	virtual void MethodC();
+};
+
+class cInterfaceD_006476F0
+{
+public:
+	virtual void MethodD();
+
+private:
+	int unknown[4];
+};
+
+class cInterfaceE_006476F0
+{
+public:
+	virtual void MethodE();
+
+private:
+	int unknown[5];
+};
+
+class cInterfaceG_006476F0
+{
+public:
+	virtual void MethodG();
+};
+
+class cInterfaceF_006476F0 : public virtual cInterfaceG_006476F0
+{
+public:
+	virtual void MethodF();
+};
+
+class cOccupantBase_006476F0 : public cInterfaceA_006476F0, public cInterfaceB_006476F0, public cInterfaceC_006476F0, public cInterfaceD_006476F0,
+	public cInterfaceE_006476F0, public cInterfaceF_006476F0
+{
+public:
+	cOccupantBase_006476F0();   // 0x0061E1A0
+
+protected:
+	char pad_0x40[0xfc];
+	unsigned int flags;   // +0x13c
+	char pad_0x140[0x90];
+};
+
+struct tOccupantPtr_006476F0
+{
+	tOccupantPtr_006476F0() : object(0) {}
+	void *object;
+};
+
+class cSC4NetworkTunnelOccupant_006476F0 : public cOccupantBase_006476F0
+{
+public:
+	cSC4NetworkTunnelOccupant_006476F0();
+	virtual void MethodA();
+	virtual void MethodB();
+	virtual void MethodC();
+	virtual void MethodD();
+	virtual void MethodE();
+	virtual void MethodF();
+	virtual void MethodG();
+
+private:
+	tOccupantPtr_006476F0 otherEnd;   // +0x1d0
+	int unknown1d4;
+};
+
+#pragma code_seg(".text$006476F0")
+cSC4NetworkTunnelOccupant_006476F0::cSC4NetworkTunnelOccupant_006476F0()
+{
+	flags &= ~0x4000;
+	flags |= 0x10c00000;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
+// submitted: 68656c6c; model claude-opus-5-6

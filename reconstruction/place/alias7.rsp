@@ -518,6 +518,7 @@
 "/alternatename:??1sTickRef@@QAE@XZ=?F_00424E70@G119_S_00411870_00424E70@@QAEXXZ"
 "/alternatename:??1stdio_istreambuf@_SgI@@UAE@XZ=??1stdio_streambuf_base@_SgI@@UAE@XZ"
 "/alternatename:??1stdio_ostreambuf@_SgI@@UAE@XZ=??1stdio_streambuf_base@_SgI@@UAE@XZ"
+"/alternatename:??1tAllocatorServicePtr_004A51C0@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
 "/alternatename:??1tAllocatorServicePtr_0057A720@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
 "/alternatename:??1tAllocatorServicePtr_0057AB20@@QAE@XZ=?F@G119_S_00411870@@QAEXXZ"
 "/alternatename:??1tBase_0043D590@@QAE@XZ=??1X_429D90_00429D90@@QAE@XZ"
@@ -1074,4 +1075,3 @@
 "/alternatename:??4cPathLeg_005749E0@@QAEAAU0@ABU0@@Z=??4G178_F_0056D7F0@@QAEAAU0@ABU0@@Z"
 "/alternatename:??4cPlacedModel_007A1390@@QAEAAU0@ABU0@@Z=?FUN_0079f760@@YIPAHPAHH0@Z"
 "/alternatename:??4cPropertyRef_0067C6C0@@QAEAAV0@PAVcISCProperty_0067C6C0@@@Z=??4G16Ref@@QAEAAU0@PAUG16Buf@@@Z"
-"/alternatename:??4cPropertyValue_00671080@@QAEAAV0@ABV0@@Z=??4cRZVariant@@QAEAAV0@ABV0@@Z"

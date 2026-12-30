@@ -199,7 +199,6 @@ protected:
 	int32_t writeBytesBuffered;         // +0x7C
 };
 
-
 class cIGZCriticalSection
 {
 public:
@@ -675,8 +674,6 @@ protected:
 	void *buffer1C4;                      // +0x1C4
 };
 
-
-
 extern "C" uint32_t gDBPFSignatureX;
 class tSegPtr
 {
@@ -684,6 +681,13 @@ public:
 	tSegPtr(cGZDBSegmentPackedFile *p);   // 0x0096E773
 	cGZDBSegmentPackedFile *ptr;
 };
+
+// Adds a reference to a new object and returns it; the caller releases it.
+__forceinline cGZDBSegmentPackedFile *AddReference_009728D5(cGZDBSegmentPackedFile *object)
+{
+	tSegPtr reference(object);
+	return reference.ptr;
+}
 
 #pragma code_seg(".text$009728D5")
 uint32_t FindFileStartingOffset(const cIGZString &path, bool create)
@@ -700,8 +704,7 @@ uint32_t FindFileStartingOffset(const cIGZString &path, bool create)
 				result = 0;
 			else if (create)
 			{
-				tSegPtr segment(new cGZDBSegmentPackedFile);
-				cGZDBSegmentPackedFile *seg = *(cGZDBSegmentPackedFile * volatile *)&segment.ptr;
+				cGZDBSegmentPackedFile *seg = AddReference_009728D5(new cGZDBSegmentPackedFile);
 				seg->Init();
 				seg->SetPath(path);
 				result = seg->FindHeaderRecord();
@@ -713,11 +716,5 @@ uint32_t FindFileStartingOffset(const cIGZString &path, bool create)
 	return result;
 }
 
-
-
-
-
-
-
-
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

@@ -35,6 +35,13 @@ struct Obj
 	void d995dfc();
 };
 
+// Adds a reference to a new object and returns it; the caller releases it.
+__forceinline IQI *AddReference_009962D9(IQI *object)
+{
+	AR reference(object);
+	return reference.p;
+}
+
 #pragma code_seg(".text$009962D9")
 void Obj::f9962D9(int, uint32_t ch, uint32_t arg3, uint32_t n)
 {
@@ -47,11 +54,11 @@ void Obj::f9962D9(int, uint32_t ch, uint32_t arg3, uint32_t n)
 	{
 		void *m = operator new[](0x1c);
 		KM *k = m ? ((KM *)m)->ctorD() : 0;
-		AR ar((IQI *)k);
-		IQI *p = *(IQI * volatile *)&ar.p;
+		IQI *p = AddReference_009962D9((IQI *)k);
 		((VS8 *)p)->s8(4, buf[i], mods, arg3);
 		((VS3 *)f_0x30)->s3(p);
 		p->Release();
 	}
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6
