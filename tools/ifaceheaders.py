@@ -196,7 +196,7 @@ def returns(slots, found):
     """{slot: Ret} for the slots where the private copies give another return type than the table. The rule: at least RET_LEAST
     copies declare the slot under the table's name, and at least RET_SHARE of those give one and the same type that is not
     the table's (types are compared as vslots.kind reads them, so int and int32_t are one). `void Name()` where the table has
-    arguments only holds the slot and is no vote; nor is a filler, another name, a destructor or a slot the table lacks."""
+    arguments only holds the slot and is no vote; void against another type counts only when every copy says it; nor is a filler, another name, a destructor or a slot the table lacks."""
     out = {}
     for i, s in enumerate(slots):
         if s.origin != 'table' or s.method == '~':
@@ -213,6 +213,8 @@ def returns(slots, found):
             spelt[vslots.kind(ret)][tidy(cxx.bare_text(ret))] += 1
         n = sum(said.values())
         k, most = max(sorted(said.items()), key=lambda x: x[1], default=('', 0))
+        if k == vslots.kind('void') and most != n:     # a copy that drops the result can say void for any type: only when all do
+            continue
         if n >= RET_LEAST and most * RET_SHARE[1] >= n * RET_SHARE[0] and k != vslots.kind(s.ret):
             out[i] = Ret(max(sorted(spelt[k]), key=lambda t: spelt[k][t]), most, n, s.ret)
     return out

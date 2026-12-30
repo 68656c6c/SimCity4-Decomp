@@ -283,8 +283,8 @@ How a candidate is made:
   table has arguments only holds the slot and is no vote. `plan` and `show` list each such slot (`ret-table:N` in the row, one
   line per slot), and the header says it on the line:
   `virtual bool GetError();	// slot 18; bool in 59 of 62 private copies, the table has int32_t`.
-  The table itself is not changed. On the tree of commit 699a2afe: 332 slots in 85 interfaces, 256 of them in 69 of the 163
-  candidates that are written. In 156 of the 332 the copies have `void`. That is the weaker half: a source that drops the
+  The table itself is not changed. On the tree of commit 699a2afe: 297 slots in 80 interfaces. `void` against another type in the table counts only when every
+  copy that names the slot says it; in 121 of the 297 the copies have `void`. That is still the weaker half: a source that drops the
   result can declare `void` for any return type and compile to the same bytes, so many copies agreeing on `void` say less than
   many agreeing on `bool`. A class that implements the slot decides it (its override must have the same type, error C2555
   otherwise, as with `SetUserData`); read those lines against an implementation before placing the header.
