@@ -1,15 +1,16 @@
 """tidy: apply the three rules whose fix is mechanical, without a reader.
 
-    tidy plan <rule> [--folder game/]                              what would change and what stays, with the reasons; changes nothing
+    tidy plan <rule> [--folder game/] [--with-named]               what would change and what stays, with the reasons; changes nothing
     tidy run  <rule> [--folder game/] [--limit N] [--spread] [--batch 40] [--jobs 2] [--retry] [--text-only]
-              [--all-markers] [--trust-layout]                     prove each rewrite, write the proven ones
+              [--all-markers] [--trust-layout] [--with-named]      prove each rewrite, write the proven ones
     tidy show <rule>                                               what the runs so far found; changes nothing
 
 <rule> is the id of the rule (or its short name):
   note-tool-marker  (markers)  the lines `// submitted:`, `//@@block`, `// merge-into:`, `// merge-vas:` and the banners around
                                generated vtable types are deleted.
   pad-false-offset  (pads)     a member `pad_0xad...` becomes `unknown_0xNN`, NN its offset in the type.
-  decl-unused       (unused)   prototypes and types the file never uses are deleted, until the detector finds none.
+  decl-unused       (unused)   prototypes and types the file never uses are deleted, until the detector finds none; a type
+                               with named members or slots stays and is listed.
 Each pass finds its places with the detector of the rule (tools/structnotes/detectors.py) and counts what it resolved with the
 same detector, so a file it rewrites in full no longer shows in `./sc4 review`.
 
@@ -37,7 +38,11 @@ What stays, with the reason in `plan`:
            base, a bit-field or a pointer to member before it, a template, a file that changes packing or alignment, a type
            where a member that carries its offset in its name is not at that offset; a name that a macro writes; a name that is
            also used and is declared in more than one type; a `pad_0xad` that is no member (a local, a global).
-  unused   a declaration inside an #if block or with a preprocessor line in it, and what the scanner cannot place.
+  unused   a type with a named member, virtual slot or enumerator: deleting it would delete what somebody found out. `plan`
+           lists these types with their names; --with-named deletes them too. A filler name is not a name (pad_0xad,
+           unknown_0x1c, field_0c, vfn_0x30, Slot12, Unused7, pad, vptr; the pattern is cxx.FILLER and cxx.FILLER_MEMBER,
+           the first is also what tools/ifaceheaders.py takes for a filler slot), nor is the type's own name.
+           Also: a declaration inside an #if block or with a preprocessor line in it, and what the scanner cannot place.
 """
 import argparse
 import bisect
@@ -364,13 +369,34 @@ def tidy_pads(raw, path='', root=None, trust_layout=False, **_):
 DIRECTIVE = re.compile(r'(?m)^[ \t]*#')
 
 
-def tidy_unused(raw, path='', root=None, **_):
-    """(new bytes or None, info). What the detector names is cut, and again what is unused after that, until it names nothing."""
+POINTER_MEMBER = re.compile(r'[^()]*\(\s*(?:__\w+\s*)?(?:\w+\s*::\s*)?\*+\s*(?:const\s+)?([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*\)\s*\(')
+NAMED = 'named members or slots: only listed, --with-named deletes it too'
+
+
+def named(src, name):
+    """The names an unused type would take with it: its members, virtual slots and enumerators that are not filler names
+    (cxx.filler_member) and not the type's own name (a constructor, the destructor). Nested types count with their own name."""
+    _, body, a, _ = src.types[name]
+    if re.search(r'\benum\b', src.mask[a:src.mask.index('{', a)]):
+        names = re.findall(r'(?:^|,)\s*([A-Za-z_]\w*)', cxx.clean(body)[1])
+    else:
+        names = []
+        for found, toks in cxx.members(body):                  # `int (__thiscall *GetGroup)(void *self)`: the name is in the brackets
+            ptr = POINTER_MEMBER.match(' '.join(toks))
+            names += [ptr.group(1)] if ptr else found
+    own = cxx.bare(name)
+    return list(dict.fromkeys(x for x in names if cxx.bare(x) != own and not cxx.filler_member(x)))
+
+
+def tidy_unused(raw, path='', root=None, with_named=False, **_):
+    """(new bytes or None, info). What the detector names is cut, and again what is unused after that, until it names nothing.
+    An unused type with named members or slots stays and is listed in info['named'] as (type, names), unless with_named."""
     text, norm, bad = opened(raw)
     info = note(bad)
+    info['named'] = []
     if bad:
         return None, info
-    first, cur, stay = None, text, {}
+    first, cur, stay, kept = None, text, {}, {}
     for _ in range(ROUNDS):
         norm = cur.replace('\r\n', '\n')
         src = cxx.Source(norm)
@@ -385,10 +411,13 @@ def tidy_unused(raw, path='', root=None, **_):
         for kind, a, b, e in () if spliced else cxx.items(nopp):
             if kind == 'decl':
                 protos.setdefault(cxx.decl_name(nopp[a:e - 1]), (a, e))
-        edits, stay = [], {}
+        edits, stay, kept = [], {}, {}
         for name in dead:
             a, e = src.types[name][2:] if name in src.types else protos.get(name, (None, None))
-            if a is None or name not in src.types and src.code[a:e] != src.decls.get(name):
+            names = named(src, name) if name in src.types and not with_named else []
+            if names:
+                stay[name], kept[name] = NAMED, names
+            elif a is None or name not in src.types and src.code[a:e] != src.decls.get(name):
                 stay[name] = 'the scanner does not say where the declaration stands'
             elif DIRECTIVE.search(norm, a, e):
                 stay[name] = 'a preprocessor line inside the declaration'
@@ -416,6 +445,7 @@ def tidy_unused(raw, path='', root=None, **_):
         stay = dict.fromkeys(detectors.unused_declarations(cxx.Source(cur.replace('\r\n', '\n'))), 'more unused after %d rounds' % ROUNDS)
     for why in stay.values():
         info['left'][why] += 1
+    info['named'] = [(n, kept[n]) for n in stay if stay[n] == NAMED and n in kept]
     if cur == text:
         info['skip'] = info['skip'] or ('nothing it may delete' if first else 'nothing unused')
         return None, info
@@ -596,11 +626,11 @@ def main(argv):
     p.add_argument('--folder', default='')
     for o, d in (('--batch', 40), ('--jobs', 2), ('--limit', 0)):
         p.add_argument(o, type=int, default=d)
-    for o in ('--retry', '--json', '--spread', '--text-only', '--all-markers', '--trust-layout'):
+    for o in ('--retry', '--json', '--spread', '--text-only', '--all-markers', '--trust-layout', '--with-named'):
         p.add_argument(o, action='store_true')
     a = p.parse_args(argv)
     rule = SHORT.get(a.rule, a.rule)
-    opts = {'all_markers': a.all_markers, 'trust_layout': a.trust_layout}
+    opts = {'all_markers': a.all_markers, 'trust_layout': a.trust_layout, 'with_named': a.with_named}
     d, out = {'command': a.command, 'rule': rule}, []
     if a.command == 'plan':
         rows = plan(rule, a.folder, **opts)
@@ -614,6 +644,12 @@ def main(argv):
             s['object'], s['object_files'], ', twice: first with the lines that prove the offsets' if rule == PAD and not a.trust_layout else ''))
         out += ['  stays, %d: %s' % (n, w) for w, n in sorted(s['left'].items(), key=lambda x: -x[1])]
         out += ['  source not taken, %d: %s' % (n, w) for w, n in sorted(s['refused'].items(), key=lambda x: -x[1])]
+        kept = [(r[0], r[3]['named']) for r in rows if r[3].get('named')]
+        if kept:
+            d['named'] = {p: dict(types) for p, types in kept}
+            out.append('  unused types that stay for their names, %d in %d sources:' % (sum(len(t) for _, t in kept), len(kept)))
+            out += ['    %s: %s' % (p[len(A.SRC) + 1:], '; '.join('%s (%s%s)' % (t, ', '.join(names[:4]), ', +%d' % (len(names) - 4) if len(names) > 4 else '')
+                                                            for t, names in types)) for p, types in kept]
     elif a.command == 'run':
         t0 = time.time()
         from structwork import trees

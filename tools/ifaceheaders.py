@@ -24,6 +24,10 @@ compared slot by slot:
     bytes      same name, but the arguments take another number of bytes on the stack (what `ret N` pops)
     invented   a name the table does not have: the layout may fit, a source that uses the name needs it changed
     args, ret, const, pure     same name and bytes, another type; counted, not held against the copy
+    ret-table  not a finding of one copy but of the table: at least two thirds of the copies that declare a slot under the
+               table's name (at least 3 copies) give it one return type that is not the table's. `plan` and `show` list the
+               slot; the candidate is written with the type of the copies, and the line names the table's type and the counts.
+               `void Name()` where the table has arguments only holds the slot and is no vote.
     unnamed    the copy names a slot for which the candidate has only a place holder; counted, not held against it
     unread     a base class is not known, or the scanner cannot follow the file
 
@@ -56,11 +60,13 @@ INC, SRC = 'reconstruction/include', 'reconstruction/src'
 SOURCES = ('.cpp', '.cc', '.c')
 UNKNOWN = ('QueryInterface', 'AddRef', 'Release')
 LAYOUT = ('longer', 'shift', 'moved', 'overload', 'bytes')
-FILLER = re.compile(r'(?i)(?:(?:vfn|slot|unused|unknown|unk|pad|fill|reserved|dummy)_?(?:0x)?[0-9a-f]+\w*|[a-z]?_?\d[0-9a-f]*[a-z]?|[a-z]{2}_?\d+|_+\w*)\Z')
+FILLER = cxx.FILLER                                           # the filler names of slots: one definition, shared with tools/struct_tidy.py
 WORDS = frozenset('''const unsigned signed int char short long float double void bool struct class enum wchar_t __int64 volatile
 uint32_t int32_t uint16_t uint8_t int16_t int8_t int64_t uint64_t std'''.split())
 CLASSY = re.compile(r'c[A-Z]\w*\Z')
 Slot = collections.namedtuple('Slot', 'method args const ret origin')          # origin: table, copies or filler
+Ret = collections.namedtuple('Ret', 'type count of table')                    # the return type most copies give a slot, against the table's
+RET_LEAST, RET_SHARE = 3, (2, 3)                                             # the rule of returns(): copies that must name the slot, share of them
 Copy = collections.namedtuple('Copy', 'path cls table own whole view shared')          # own: the slots declared in the class itself
 
 
@@ -82,8 +88,7 @@ def read_table(root=None):
     return out
 
 
-def filler(name):
-    return bool(FILLER.match(name))
+filler = cxx.filler
 
 
 def method(v):
@@ -183,6 +188,43 @@ def names_of(slots, found):
     return out
 
 
+def plain_ret(ret):
+    return re.sub(r'\b(?:virtual|inline|__\w+call)\b', ' ', ret)
+
+
+def returns(slots, found):
+    """{slot: Ret} for the slots where the private copies give another return type than the table. The rule: at least RET_LEAST
+    copies declare the slot under the table's name, and at least RET_SHARE of those give one and the same type that is not
+    the table's (types are compared as vslots.kind reads them, so int and int32_t are one). `void Name()` where the table has
+    arguments only holds the slot and is no vote; nor is a filler, another name, a destructor or a slot the table lacks."""
+    out = {}
+    for i, s in enumerate(slots):
+        if s.origin != 'table' or s.method == '~':
+            continue
+        said, spelt = collections.Counter(), collections.defaultdict(collections.Counter)
+        for c in found:
+            v = c.table[i] if c.whole and not c.shared and i < len(c.table) else None
+            if not v or method(v) != s.method:
+                continue
+            ret = plain_ret(v.ret)
+            if s.args and not v.args and ret.split() == ['void']:
+                continue
+            said[vslots.kind(ret)] += 1
+            spelt[vslots.kind(ret)][tidy(cxx.bare_text(ret))] += 1
+        n = sum(said.values())
+        k, most = max(sorted(said.items()), key=lambda x: x[1], default=('', 0))
+        if n >= RET_LEAST and most * RET_SHARE[1] >= n * RET_SHARE[0] and k != vslots.kind(s.ret):
+            out[i] = Ret(max(sorted(spelt[k]), key=lambda t: spelt[k][t]), most, n, s.ret)
+    return out
+
+
+def findings(row):
+    """The return types of an interface's table that most copies contradict, one line each."""
+    slots = row['candidate'].slots
+    return ['slot %d %s: %s in %d of %d private copies, the table has %s' % (i, slots[i].method, r.type, r.count, r.of, r.table or 'none')
+            for i, r in sorted(row['returns'].items())]
+
+
 def needs(name, slots):
     """(classes to declare first, templates to declare first as (name, arguments), [types that have to come from elsewhere])"""
     ref, val, tpl = set(), set(), {}
@@ -225,9 +267,11 @@ def starts_like(table):
     return out
 
 
-def render(name, slots, params=None, pure=False, note=''):
-    """The text of the candidate header."""
-    params = params or {}
+def render(name, slots, params=None, pure=False, note='', rets=None):
+    """The text of the candidate header. A slot in rets (returns()) is written with the return type of the copies, and its line
+    names the type of the table and the counts."""
+    params, rets = params or {}, rets or {}
+    slots = [s._replace(ret=rets[i].type) if i in rets else s for i, s in enumerate(slots)]
     base = name != 'cIGZUnknown' and all(i < len(slots) and slots[i].method == m for i, m in enumerate(UNKNOWN))
     first = 3 if base else 0
     cls, tpl, other = needs(name, slots[first:])
@@ -246,6 +290,8 @@ def render(name, slots, params=None, pure=False, note=''):
             j += 1
         for k in range(j, i - 1, -1):
             why = {'copies': '; not in the table, as the private copies declare it', 'filler': '; not in the table'}.get(slots[k].origin, '')
+            if k in rets:
+                why += '; %s in %d of %d private copies, the table has %s' % (rets[k].type, rets[k].count, rets[k].of, rets[k].table or 'none')
             out.append('\t%s\t// slot %d%s' % (declaration(name, slots[k], params.get(k, ()), pure), k, why))
         i = j + 1
     return '\n'.join(out + ['};', ''])
@@ -260,7 +306,11 @@ class Candidate:
         mine = [c for c in found if not c.shared]
         self.note = '%d slots; %d private copies when written.' % (len(self.slots), len(mine))
         more = '\nIts first slots are the table of %s, which may be its base class; written flat here.' % like if like else ''
-        self.text = render(name, self.slots, names_of(self.slots, mine), pure, self.note + more)
+        self.returns = returns(self.slots, mine)
+        if self.returns:
+            more += '\n%d return type%s as most private copies declare, not as the table has: see the lines of slot %s.' % (
+                len(self.returns), 's' * (len(self.returns) > 1), ', '.join(map(str, sorted(self.returns))))
+        self.text = render(name, self.slots, names_of(self.slots, mine), pure, self.note + more, self.returns)
         self.view = vslots.View(self.path, lambda p: self.text if p == self.path else read_file(p, root), {})
         src = self.view.files[0]
         back = self.view.layout(src, name)[0] if name in src.types else []
@@ -306,7 +356,7 @@ def compare(cand, copy):
                 out.append(('bytes', i, '%s takes %d bytes here and %d in the table' % (nm, a, b)))
             else:
                 out.append(('args', i, '%s(%s), the table has (%s)' % (nm, ', '.join(kinds(v.args)), ', '.join(kinds(s.args)))))
-        if s.method != '~' and vslots.kind(re.sub(r'\b(?:virtual|inline|__\w+call)\b', ' ', v.ret)) != vslots.kind(s.ret):
+        if s.method != '~' and vslots.kind(plain_ret(v.ret)) != vslots.kind(s.ret):
             out.append(('ret', i, '%s returns %s, the table has %s' % (nm, ' '.join(v.ret.split()) or 'nothing', s.ret)))
         if v.const != s.const:
             out.append(('const', i, nm))
@@ -335,7 +385,7 @@ def survey(names=None, pure=False, root=None):
     for name in want:
         cand = Candidate(name, table[name], found.get(name, []), pure, root, like.get(name, ''))
         row = dict(name=name, slots=len(cand.slots), missing=sum(s.origin != 'table' for s in cand.slots), candidate=cand, copies=[], shared='',
-                   sound=cand.sound, kinds=collections.Counter(), agree=0, differ=0, pure=0, needs=len(needs(name, cand.slots)[2]))
+                   sound=cand.sound, returns=cand.returns, kinds=collections.Counter(), agree=0, differ=0, pure=0, needs=len(needs(name, cand.slots)[2]))
         for c in found.get(name, []):
             res, agree, bad = compare(cand, c) if c.whole else ([], 0, 0)
             v = verdict(res) if c.whole else 'unread'
@@ -402,6 +452,12 @@ def totals(rows, least):
         for kind, n in r['kinds'].items():
             k[re.sub(r'[-+]\d+$', '', kind)] += n
     yield 'copies by finding: ' + ', '.join('%s %d' % x for x in k.most_common())
+    odd = [r for r in rows if r['returns']]
+    n = sum(len(r['returns']) for r in odd)
+    void = sum(x.type == 'void' for r in odd for x in r['returns'].values())
+    yield 'return types: %d slot%s in %d interface%s where at least %d of %d copies that name the slot (and at least %d copies) give another type than the table%s' % (
+        n, 's' * (n != 1), len(odd), 's' * (len(odd) != 1), RET_SHARE[0], RET_SHARE[1], RET_LEAST,
+        '; in %d the copies have void, which a caller that drops the result can write for any type' % void if void else '')
     go = [r for r in rows if not taken(r, least)]
     yield 'candidates: %d would be written (%d of them name types that have to come from elsewhere, %d have slots the table lacks), %d have a shared header, %d are unsound, %d have no copy' % (
         len(go), sum(bool(r['needs']) for r in go), sum(bool(r['missing']) for r in go), sum(bool(r['shared']) for r in rows), sum(not r['sound'] for r in rows),
@@ -410,6 +466,7 @@ def totals(rows, least):
 
 def line(r, least):
     kinds = ' '.join('%s:%d' % x for x in sorted(r['kinds'].items(), key=lambda x: (-x[1], x[0])) if x[0] not in ('args', 'ret', 'const', 'pure', 'unnamed'))
+    kinds = ' '.join(filter(None, [kinds, 'ret-table:%d' % len(r['returns']) if r['returns'] else '']))
     return '%-36s %3d slots %4d copies %4d readable %4d consistent %4d ready  %s%s' % (
         r['name'][:36], r['slots'], r['n'], r['readable'], r['consistent'], r['ready'], kinds, '  [%s]' % taken(r, least) if taken(r, least) else '')
 
@@ -457,6 +514,8 @@ def main(argv):
         for r in sorted(rows, key=lambda r: (-r['n'], r['name'])):
             if r['n'] or a.names:
                 print(line(r, a.min))
+                for t in findings(r):
+                    print('    return type, ' + t)
         print('\n'.join(totals(rows, a.min)))
         if a.program:
             prog = vslots.Program(ROOT)
@@ -468,16 +527,18 @@ def main(argv):
                     print('program: %-36s %d vtables, %d slots compared%s' % (r['name'], n, seen, ''.join('; slot %d declares %d bytes, pops %d' % b for b in bad[:6])))
         if a.out:
             with open(a.out, 'w', encoding='utf-8', newline='\n') as f:
-                f.write('interface\tslots\tnot_in_table\tneeds_types\tcopies\treadable\tconsistent\tready\tpure\tagree\tdiffer\tfindings\tshared\tnot_written\n')
+                f.write('interface\tslots\tnot_in_table\tneeds_types\tcopies\treadable\tconsistent\tready\tpure\tagree\tdiffer\tfindings\tshared\tnot_written\treturn_types\n')
                 for r in rows:
                     f.write('\t'.join(map(str, [r['name'], r['slots'], r['missing'], r['needs'], r['n'], r['readable'], r['consistent'], r['ready'], r['pure'], r['agree'], r['differ'],
-                                                ' '.join('%s:%d' % x for x in sorted(r['kinds'].items())), r['shared'], taken(r, a.min)])) + '\n')
+                                                ' '.join('%s:%d' % x for x in sorted(r['kinds'].items())), r['shared'], taken(r, a.min), '; '.join(findings(r))])) + '\n')
             print('all rows: %s' % a.out)
         print('Nothing was compiled. Next: `ifaces write .local/ifaces`, review a header, place it in %s, then `./sc4 struct adopt run <header>`.' % INC)
     elif a.command == 'show':
         for r in rows:
             print(r['candidate'].text)
             print(line(r, a.min))
+            for t in findings(r):
+                print('  return type, %s: written as the copies have it' % t)
             for k, i, w in [x for x in r.get('shared_findings', ()) if x[0] in LAYOUT + ('invented',)]:
                 print('  %s  %-8s slot %d: %s' % (r['shared'].split()[0], k, i, w))
             for c, res, v in r['copies']:

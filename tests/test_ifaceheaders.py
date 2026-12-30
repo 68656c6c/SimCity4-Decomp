@@ -211,6 +211,56 @@ class Compare(unittest.TestCase):
         self.assertEqual((row['n'], row['ready'], row['copies'][0][0].cls), (1, 1, 'cIThing_00401000'))
 
 
+class Returns(unittest.TestCase):
+    """The return type of the table against what the private copies declare."""
+    BOOL = FITS.replace('virtual int Get() const', 'virtual bool Get() const')
+
+    def survey(self, *bodies):
+        root = tree({'game/a/c%d.cpp' % i: copy(b) for i, b in enumerate(bodies)})
+        return I.survey(root=root)[0], root
+
+    def test_most_copies_against_the_table_is_a_finding(self):
+        row, root = self.survey(self.BOOL, self.BOOL, self.BOOL, FITS)
+        self.assertEqual(row['returns'], {6: I.Ret('bool', 3, 4, 'int32_t')})
+        self.assertEqual((row['n'], row['consistent'], row['ready']), (4, 4, 4))               # counted as before, and reported
+        self.assertEqual(I.findings(row), ['slot 6 Get: bool in 3 of 4 private copies, the table has int32_t'])
+        self.assertIn('ret-table:1', I.line(row, 0.8))
+        self.assertTrue(any(t.startswith('return types: 1 slot in 1 interface') for t in I.totals([row], 0.8)), list(I.totals([row], 0.8)))
+        c = row['candidate']
+        self.assertIn('\tvirtual bool Get() const;\t// slot 6; bool in 3 of 4 private copies, the table has int32_t\n', c.text)
+        self.assertNotIn('int32_t Get', c.text)
+        self.assertTrue(c.sound)
+        self.assertEqual(c.slots[6].ret, 'int32_t')                                            # the table as it is; only the text follows the copies
+        out = os.path.join(root, '.local', 'ifaces')
+        self.assertEqual(I.write(out, [row], 0.8, root=root), ['cIThing'])
+        with open(os.path.join(out, 'cIThing.h'), encoding='utf-8') as f:
+            self.assertIn('virtual bool Get() const;\t// slot 6; bool in 3 of 4 private copies, the table has int32_t', f.read())
+
+    def test_the_rule(self):
+        self.assertEqual(self.survey(self.BOOL, self.BOOL)[0]['returns'], {})                  # fewer than 3 copies name the slot
+        self.assertEqual(self.survey(self.BOOL, self.BOOL, FITS, FITS)[0]['returns'], {})      # 2 of 4: below two thirds
+        self.assertEqual(self.survey(self.BOOL, self.BOOL, FITS)[0]['returns'], {6: I.Ret('bool', 2, 3, 'int32_t')})
+        char = FITS.replace('virtual int Get() const', 'virtual char Get() const')
+        self.assertEqual(self.survey(self.BOOL, self.BOOL, char, char, char, FITS)[0]['returns'], {})     # no one type has two thirds
+        same = FITS.replace('virtual int Get() const', 'virtual int32_t Get() const')
+        self.assertEqual(self.survey(same, FITS, same)[0]['returns'], {})                      # int and int32_t are one type
+        other = FITS.replace('virtual int Get() const', 'virtual void vfn_0x18()')
+        self.assertEqual(self.survey(self.BOOL, self.BOOL, other, other)[0]['returns'], {})    # a filler is no vote: 2 copies
+
+    def test_a_declaration_that_only_holds_the_slot_is_no_vote(self):
+        hold = FITS.replace('virtual bool Size(SC4Rect<int> &r) const', 'virtual void Size()')
+        self.assertEqual(self.survey(hold, hold, hold, FITS)[0]['returns'], {})
+        real = FITS.replace('virtual bool Size(SC4Rect<int> &r) const', 'virtual void Size(SC4Rect<int> &r) const')
+        self.assertEqual(self.survey(real, real, real, hold)[0]['returns'], {7: I.Ret('void', 3, 3, 'bool')})
+
+    def test_the_most_common_spelling_is_written(self):
+        ptr = FITS.replace('virtual int Get() const', 'virtual cIGZString_00401000 *Get() const')
+        row = self.survey(ptr, ptr, ptr.replace('cIGZString_00401000 *Get', 'cIGZString* Get'))[0]
+        self.assertEqual(row['returns'], {6: I.Ret('cIGZString *', 3, 3, 'int32_t')})
+        self.assertIn('\tvirtual cIGZString *Get() const;\t// slot 6; cIGZString * in 3 of 3 private copies, the table has int32_t\n', row['candidate'].text)
+        self.assertIn('class cIGZString;', row['candidate'].text)
+
+
 class Plan(unittest.TestCase):
     def sources(self, good, bad):
         files = {'game/a/g%d.cpp' % i: copy(FITS) for i in range(good)}

@@ -42,6 +42,23 @@ What it is for:
   A *kind* or *count* row is worth a look before anything else: either our draft is wrong in a way the bytes do not show
   (an `int` that is a pointer), or the pairing is.
 
+  Two more artefacts were removed after a tester's run on commit 699a2afe, which gave 4,870 the same, 2,787 type, 1,356 unknown,
+  864 kind, 657 count and 100 stand-in of 10,634. `(anonymous namespace)::cX::Parse(char const*, long)` was read as the parameter
+  list `anonymous namespace`: the list is now the bracket group that follows the function name, not a scope that `::` follows,
+  not a group inside template arguments and not the `()` or `<` of an operator's name (96 rows, none of which could come out
+  the same). And an enum against an integer is *type*, not *kind*: the value is passed the same way. The Mac symbols hold no
+  types, so an enum is known by its name only: `enum X` in ours, or a by-value type named like the original's enums
+  (`eNetworkType`, `tPathType`, `EQueryType`, and names that end in `Type`, `Mode`, `State`, `Style`, `Flag`, `Flags`); 166 rows.
+  The figures now: **4,885 the same, 3,024 type, 1,356 unknown, 689 kind, 580 count, 100 stand-in, of 10,634.**
+
+  **Do not trust a *count* row before you have looked at `ret n`.** The tester read 10 random *kind* and 10 random *count* rows
+  against the assembly. Of the *kind* rows 6 were real differences, 1 a wrong pairing and 3 artefacts (the two above). Of the
+  *count* rows only 2 were real; 6 were wrong or doubtful pairings and 2 artefacts (the anonymous namespace). A member function
+  pops its stack parameters itself, so `ret n` at its end gives their number (n / 4 when each takes one slot; no `ret n` and
+  a plain `ret` means none): where that fits ours and not the original, the pairing is the suspect, not our draft. Examples from
+  the sample: 0093A035 ends in `ret 8` and is the code of a QueryInterface, 00938419 and 00874B04 end in `ret 4` and are paired
+  with `Pause()` and `Shutdown()`, 006457E0 ends in `ret 0x20` (eight parameters) against one in the original.
+
 Limits: a row is as right as its pairing (rates in `name-evidence.md`). The Mac build is another compiler, another standard
 library and a later code state: library templates and destructors are not compared, a function inline there may be out of line
 here, and a few signatures changed for the port. It is evidence, never an instruction, and never a reason to accept a form that
@@ -259,6 +276,18 @@ How a candidate is made:
   read back with the scanner that `./sc4 struct check` uses (`tools/structwork/vslots.py`) and must come out in table order, else
   it is `unsound` and never written. Each line carries its slot as a comment.
 - Names and types from the table. Parameter names from the copies that declare the slot with the same types.
+- A return type the copies contradict is written as the copies have it. The table had `int32_t GetError()` for slot 18 of
+  `cIGZIStream`; the program tests the result as a `bool` (`neg al` after the call at 004124DA), and a header written from the
+  table changed code that matched. The rule: at least 3 copies declare the slot under the table's name, and at least two
+  thirds of those give one and the same type that is not the table's (`int` and `int32_t` count as one). `void Name()` where the
+  table has arguments only holds the slot and is no vote. `plan` and `show` list each such slot (`ret-table:N` in the row, one
+  line per slot), and the header says it on the line:
+  `virtual bool GetError();	// slot 18; bool in 59 of 62 private copies, the table has int32_t`.
+  The table itself is not changed. On the tree of commit 699a2afe: 332 slots in 85 interfaces, 256 of them in 69 of the 163
+  candidates that are written. In 156 of the 332 the copies have `void`. That is the weaker half: a source that drops the
+  result can declare `void` for any return type and compile to the same bytes, so many copies agreeing on `void` say less than
+  many agreeing on `bool`. A class that implements the slot decides it (its override must have the same type, error C2555
+  otherwise, as with `SetUserData`); read those lines against an implementation before placing the header.
 - A slot the table lacks (it left out 93 whose arguments do not fit the program): the declaration of the copies when all that
   name it agree, else a place holder named after the offset (`vfn_0x30`).
 - No `= 0` unless `--pure`. AGENTS.md has a class avoid pure virtuals because they reference `__purecall`; the reviewed headers in
@@ -297,6 +326,18 @@ What the conflicts are, where looked at: most `longer` copies describe a derived
 of `cIGZMessage2` have the 16 to 33 slots of the message classes derived from it); `cIGZWinGrid` (22 of 63 copies fit) and
 `cIGZPersistDBSerialRecord` (34 of 53) are where the table and the copies really disagree, and where a reader should start.
 Outside this tool's reach: 1,707 more `cI...` names (4,724 definitions) are in no table; most are names a draft made up.
+
+Two things the table gets wrong by construction, confirmed against the program by the tester:
+
+- **The deleting destructor at the end is left out for some interfaces.** `cIGZVariant` has 127 slots in the table and 128 in
+  the reviewed header, and the header is right: the vtable of `cRZVariant` at 00ACECD0 ends at 00ACEECC, slot 127, with the
+  deleting destructor 009166F0. A candidate written from such a table is one slot short, which no caller notices and every
+  implementing class does. Check the last slot of an implementation's vtable before placing a header.
+- **Some names are linker names that a `windows.h` macro changed.** The table has `LoadCursorA` for slot 9 of `cIGZCursor`,
+  and so do the Mac symbols (`cRZCursor::LoadCursorA(cIGZString const&)`): the source said `LoadCursor`, and the macro of
+  `windows.h` renamed it wherever that header was included. The same can hold for any method named like a Win32 function with
+  A and W forms (`LoadCursor`, `DrawText`, `GetObject`, `SendMessage`, `CreateWindow`). The name in the source is the one
+  without the letter; which linker name our build gives depends on whether the source includes `windows.h` before the header.
 
 Limits: a candidate is as right as the table (its README gives the checks it passed); the comparison sees declarations, not
 the calls a source makes; a copy that fits can still fail in `adopt run` (another parameter type that does not convert, an

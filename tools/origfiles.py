@@ -122,11 +122,29 @@ def ours(root=None):
     return out
 
 
-def split_params(sig):
-    """Parameter types of a demangled signature or of a C++ function header, as a list of strings; None when it has none."""
-    sig = re.sub(r'\b__declspec\s*\([^()]*\)', ' ', sig)       # not the parameter list
-    call = re.search(r'\boperator\s*\(\s*\)', sig)
-    i = sig.find('(', call.end() if call else 0)
+OPERATOR = re.compile(r'\boperator\s*(?:\(\s*\)|\[\s*\]|[^\w\s(\[]+)')     # the name of an operator function, with its symbol
+ENUM = re.compile(r'(?:[eEt][A-Z]\w*|\w+(?:Type|Mode|State|Style|Flags?))\Z')  # how the original names its enums; a name is all there is
+INTEGER = r'(u32|i32|u16|i16|u8|i8|bool|char)'
+
+
+def next_group(sig, start):
+    """Index of the next `(` from start that is not inside template arguments, -1 when there is none."""
+    depth = 0
+    for k in range(start, len(sig)):
+        ch = sig[k]
+        if ch == '(' and depth == 0:
+            return k
+        depth = depth + 1 if ch == '<' else max(0, depth - 1) if ch == '>' else depth
+    return sig.find('(', start) if depth else -1
+
+
+def param_span(sig):
+    """(i, j): the brackets of the parameter list in a demangled signature or a C++ function header, None when it has none.
+    The list is the bracket group that follows the function name: not `(anonymous namespace)::`, which a `::` follows, not a
+    group inside template arguments (`cA<void (*)(int)>::F(long)`), not the `()` or `<` of an operator's name and not the
+    brackets of a macro in front of the declaration."""
+    name = OPERATOR.search(sig)
+    i = sig.find('(', name.end()) if name else next_group(sig, 0)
     while True:
         if i < 0:
             return None
@@ -136,11 +154,30 @@ def split_params(sig):
             depth -= sig[j] in ')>]'
             if depth == 0:
                 break
-        after = re.match(r'\s*(\w+)', sig[j + 1:])           # `EXPORT(int) void f(...)`: a macro's brackets, not the list
-        if after and after.group(1) not in ('const', 'throw', 'volatile') and '(' in sig[j + 1:]:
-            i = sig.find('(', j + 1)
+        rest = sig[j + 1:]
+        if rest.lstrip().startswith('::') and not name:        # `(anonymous namespace)::cX::Parse(...)`: a scope, not the list
+            i = next_group(sig, j + 1)
             continue
-        break
+        after = re.match(r'\s*(\w+)', rest)                    # `EXPORT(int) void f(...)`: a macro's brackets, not the list
+        if after and after.group(1) not in ('const', 'throw', 'volatile') and '(' in rest:
+            i = sig.find('(', j + 1) if name else next_group(sig, j + 1)
+            continue
+        return i, j
+
+
+def before_params(sig):
+    """The text in front of the parameter list: scope and name of a signature. All of it when there is no list."""
+    span = param_span(sig)
+    return sig[:span[0]] if span else sig
+
+
+def split_params(sig):
+    """Parameter types of a demangled signature or of a C++ function header, as a list of strings; None when it has none."""
+    sig = re.sub(r'\b__declspec\s*\([^()]*\)', ' ', sig)       # not the parameter list
+    span = param_span(sig)
+    if not span:
+        return None
+    i, j = span
     inner, out, depth, cur = sig[i + 1:j], [], 0, ''
     for ch in inner:
         depth += ch in '(<['
@@ -186,16 +223,27 @@ def kind(t):
         return 'pointer'
     if re.match(r'(float|double)', t):
         return 'float'
-    if re.match(r'(u32|i32|u16|i16|u8|i8|bool|char)', t):
+    if re.match(INTEGER, t):
         return 'integer'
     return 'object'
+
+
+def enum(raw, t):
+    """Whether a parameter type is an enum, as far as its text says: `enum X` in ours, or a by-value type named as the original
+    names its enums (eNetworkType, tPathType, WealthType). The Mac symbols hold no types, so the name is the only evidence."""
+    return kind(t) == 'object' and bool(re.search(r'\benum\b', raw) or ENUM.match(re.split(r'::', t)[-1]))
+
+
+def passed_alike(x, y, a, b):
+    """An enum against an integer: another type, passed the same way (one stack slot, by value)."""
+    return {kind(x), kind(y)} == {'object', 'integer'} and (enum(a, x) if kind(x) == 'object' else enum(b, y))
 
 
 def compare_params(orig_sig, our_head):
     """('same' | 'stand-in' | 'count' | 'kind' | 'type' | 'unknown', detail)"""
     if re.match(r'(?:std|__gnu_cxx|_STL)::', orig_sig):
         return 'unknown', 'library template: the Mac build uses another standard library'
-    if '~' in orig_sig.split('(')[0]:
+    if '~' in before_params(orig_sig):
         return 'unknown', 'destructor: cl adds a hidden flag to the deleting form'
     a, b = split_params(orig_sig), split_params(our_head)
     if a is None or b is None:
@@ -205,7 +253,7 @@ def compare_params(orig_sig, our_head):
     if re.search(r'\bundefined\d*\b', our_head):
         return 'unknown', 'ours has a placeholder type (undefinedN)'
     before = re.sub(r'\b__declspec\s*\([^()]*\)', ' ', our_head).split('(')[0]
-    stand_in = bool(re.search(r'\b__fastcall\b', before)) and '::' not in before and '::' in orig_sig.split('(')[0]
+    stand_in = bool(re.search(r'\b__fastcall\b', before)) and '::' not in before and '::' in before_params(orig_sig)
     if stand_in:
         # a member written as a free __fastcall function: `this` in ecx comes first, and a filler for edx behind it when the
         # member has parameters on the stack. Whether the original is a member at all (and not a static one or a function in
@@ -219,7 +267,7 @@ def compare_params(orig_sig, our_head):
         return 'count', '%d in the original, %d in ours' % (len(a), len(b))
     na, nb = [norm_type(x) for x in a], [norm_type(x, True) for x in b]
     for i, (x, y) in enumerate(zip(na, nb)):
-        if kind(x) != kind(y):
+        if kind(x) != kind(y) and not passed_alike(x, y, a[i], b[i]):
             return 'kind', 'parameter %d: %s, ours %s' % (i + 1, a[i], b[i])
     for i, (x, y) in enumerate(zip(na, nb)):
         if x != y:
@@ -314,7 +362,7 @@ def main(argv):
         res = params_report(say=lambda s: print(s, file=sys.stderr, flush=True))
         n = collections.Counter(r[1] for r in res)
         print('%d functions compared: %s' % (len(res), ', '.join('%d %s' % (n[k], k) for k in ('same', 'stand-in', 'type', 'kind', 'count', 'unknown') if n[k])))
-        print('  count: another number of parameters. kind: pointer, integer, float or object differ. type: the same kind, another type.')
+        print('  count: another number of parameters. kind: pointer, integer, float or object differ. type: the same kind, another type (an enum against an integer too).')
         print('  stand-in: ours is a free __fastcall function for a member; the same if its first parameter is `this`.')
         if a.out:
             with open(a.out, 'w', encoding='utf-8', newline='\n') as f:

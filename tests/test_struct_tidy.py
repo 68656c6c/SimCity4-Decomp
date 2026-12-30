@@ -219,7 +219,7 @@ class Pads(Tree):
         self.assertEqual(sum(info['left'].values()), 1)
 
 
-PROTOS = ('// flags: o1\nint Used(int);\nint Unused(int);   // gone with it\nstruct Only { int a; };\nstruct Kept { int a; };\n\n'
+PROTOS = ('// flags: o1\nint Used(int);\nint Unused(int);   // gone with it\nstruct Only { int unknown_0x00; };\nstruct Kept { int a; };\n\n'
           'void G(Only *);\n\nint H(Kept *k)\n{\n\treturn Used(k->a);\n}\n')
 
 
@@ -248,7 +248,7 @@ class Unused(Tree):
     def test_what_stays(self):
         for text, why in (
                 ('#ifdef X\nint Unused(int);\n#endif\nint a;\n', 'inside an #if block: the check compiles one branch only'),
-                ('struct Unused {\n#define N 4\n\tint a[N];\n};\nint b[N];\n', 'a preprocessor line inside the declaration')):
+                ('struct Unused {\n#define N 4\n\tint pad_0x00[N];\n};\nint b[N];\n', 'a preprocessor line inside the declaration')):
             new, info = self.tidy(T.DEAD, text)
             self.assertIsNone(new, text)
             self.assertEqual(info['left'], {why: 1})
@@ -258,6 +258,52 @@ class Unused(Tree):
         new, info = self.tidy(T.DEAD, text)
         self.assertIsNone(new)
         self.assertEqual(info['skip'], 'nothing unused')
+
+    NAMED = 'named members or slots: only listed, --with-named deletes it too'
+
+    def test_a_type_with_named_members_or_slots_is_only_listed(self):
+        face = 'struct cIThing_VT\n{\n\tvoid *vfn_0x00;\n\tint (__thiscall *GetGroup)(void *self, int id);\n\tvoid *Unused03;\n\tuint32_t (__thiscall *vfn_0x0c)(void *self);\n};\n'
+        rec = 'struct cField { int font; int colors[4]; char pad_0x14[4]; };\n'
+        cls = 'class cIOther\n{\npublic:\n\tvirtual void Slot0();\n\tvirtual int GetCount() const;\n};\n'
+        empty = ('struct sFill { char pad_0x00[8]; int unknown_0x08; void *field_0c; int pad; };\n'
+                 'class cIBlank\n{\npublic:\n\tvirtual void vfn_0x00();\n\tvirtual void Slot1();\n\tvirtual void Unused2();\n};\n'
+                 'struct sFill_00401000 { int unk_4; void *Slot3_009BD610; };\n')
+        rest = 'int Unused(int);\nint g;\n'
+        new, info = self.tidy(T.DEAD, face + rec + cls + empty + rest)
+        self.assertEqual(new, face + rec + cls + 'int g;\n')
+        self.assertEqual(info['left'], {self.NAMED: 3})
+        self.assertEqual(info['named'], [('cIThing_VT', ['GetGroup']), ('cField', ['font', 'colors']), ('cIOther', ['GetCount'])])
+        self.assertEqual(info['fixed'], 4)
+        new, info = self.tidy(T.DEAD, face + rec + cls + empty + rest, with_named=True)
+        self.assertEqual((new, dict(info['left']), info['named'], info['fixed']), ('int g;\n', {}, [], 7))
+
+    def test_only_named_types_leave_the_source_alone(self):
+        new, info = self.tidy(T.DEAD, 'struct cTEU32Vec { int *start; int *finish; };\nint g;\n')
+        self.assertIsNone(new)
+        self.assertEqual((info['left'], info['skip']), ({self.NAMED: 1}, 'nothing it may delete'))
+
+    def test_what_a_named_type_uses_stays_with_it(self):
+        text = 'struct sFill { char pad_0x00[8]; };\nstruct cRec { sFill head; int count; };\nint g;\n'
+        self.assertIsNone(self.tidy(T.DEAD, text)[0])
+        self.assertEqual(self.tidy(T.DEAD, text, with_named=True)[0], 'int g;\n')
+
+    def test_an_enum_with_named_values_is_only_listed(self):
+        text = 'enum eKind { kRoad, kRail };\nenum eFill { unknown_0, unknown_1 };\nint g;\n'
+        new, info = self.tidy(T.DEAD, text)
+        self.assertEqual((new, info['named']), ('enum eKind { kRoad, kRail };\nint g;\n', [('eKind', ['kRoad', 'kRail'])]))
+
+    def test_filler_names(self):
+        for n in ('pad_0xad', 'unknown_0x1c', 'vfn_0x30', 'Unused03', 'Slot12', 'field_0c', 'field_abc', 'pad', 'padding', '_pad', 'reserved', 'unk',
+                  'pad_u1', 'gap18', 'm0c', 'm_0x10', 'f1c', 'vptr', 'vtable', 'Slot12_009BD610', 'unknown_0x1c_00401000'):
+            self.assertTrue(cxx.filler_member(n), n)
+        for n in ('font', 'GetGroup', 'start', 'a', 'x', 'Fill', 'FillRect2', 'mode', 'fade', 'GetProperty_6', 'padLeft', 'm_count'):
+            self.assertFalse(cxx.filler_member(n), n)
+
+    def test_one_filler_pattern_for_slots(self):
+        import ifaceheaders
+        self.assertIs(ifaceheaders.FILLER, cxx.FILLER)
+        for n in ('vfn_0x30', 'Slot12', 'Unused7', 'v12', 'Slot43Recursive'):
+            self.assertTrue(cxx.filler(n) and cxx.filler_member(n), n)
 
 
 class Run(Tree):

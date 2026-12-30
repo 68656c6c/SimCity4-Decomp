@@ -28,6 +28,25 @@ auto_ptr memcpy memset memmove memcmp strlen strcpy strcmp strncpy strcat sprint
 sin cos floor ceil min max swap sort find begin end push_back erase insert offsetof'''.split())
 
 
+# Names that only hold a place. This is the one definition: tools/ifaceheaders.py reads virtual slots with FILLER, and
+# tools/struct_tidy.py reads members and slots with filler_member, which is FILLER and the forms only a data member has.
+FILLER = re.compile(r'(?i)(?:(?:vfn|slot|unused|unknown|unk|pad|fill|reserved|dummy)_?(?:0x)?[0-9a-f]+\w*|[a-z]?_?\d[0-9a-f]*[a-z]?|[a-z]{2}_?\d+|_+\w*)\Z')
+FILLER_MEMBER = re.compile(r'(?i)(?:(?:pad|padding|unknown|unk|unused|reserved|dummy|filler|gap|vptr|vfptr|vtbl|vtable|vftable)_?'
+                           r'|(?:pad|unknown|unk|field)_\w*|(?:field|gap|filler|m)_?(?:0x[0-9a-f]+|\d[0-9a-f]*)\w*)\Z')
+
+
+def filler(name):
+    """Whether the name of a virtual slot only holds the slot: vfn_0x30, Slot12, Unused7, v12."""
+    return bool(FILLER.match(name))
+
+
+def filler_member(name):
+    """Whether the name of a member or slot says nothing: a filler slot, or pad_0xad, unknown_0x1c, field_0c, pad, vptr, m0c.
+    An address the name carries at its end (Slot12_009BD610) is not part of it."""
+    name = bare(name)
+    return bool(FILLER.match(name) or FILLER_MEMBER.match(name))
+
+
 def digest(tokens):
     return hashlib.sha1('\x1f'.join(tokens).encode('utf-8', 'replace')).hexdigest()[:12]
 

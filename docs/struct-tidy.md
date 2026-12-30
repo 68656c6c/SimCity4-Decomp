@@ -10,7 +10,8 @@ proven. It finds its places with the detector of the rule and counts what it res
     ./sc4 struct tidy show pads             verdicts and reasons of the runs so far
 
 `markers`, `pads` and `unused` stand for the rules `note-tool-marker`, `pad-false-offset` and `decl-unused`. Options of `run`:
-`--batch`, `--jobs`, `--limit`, `--spread`, `--retry` as in `struct adopt`; `--text-only`, `--all-markers`, `--trust-layout` below.
+`--batch`, `--jobs`, `--limit`, `--spread`, `--retry` as in `struct adopt`; `--text-only`, `--all-markers`, `--trust-layout`,
+`--with-named` below.
 
 Nothing here was compiled when the tool was written: there was no build container. The figures below come from `plan` on the
 tree of 30 December 2026 and from the tests, where a stand-in gives the verdicts. How many rewrites stay EQUAL is not known before
@@ -42,8 +43,18 @@ sample shows OFFSET NOT PROVEN for every source, the form of the line is wrong, 
 
 **unused.** Prototypes and types whose name occurs once in the file are deleted, then what became unused by that, until the
 detector names nothing (eight rounds at most). A comment behind a declaration on its line goes with it, and one in front of it
-on its line; comments on other lines stay. The proof is the object check. Unused types can hold knowledge (an interface with
-named slots): read the diff, `./sc4 struct check` lists what a patch takes away.
+on its line; comments on other lines stay. The proof is the object check.
+
+An unused type that carries names stays, and `plan` lists it with its names. The object check cannot see what such a type is
+worth: in a tester's sample of 20 sources the objects stayed equal while 80 types were deleted, 74 of them with named members
+or named virtual slots (`cISC4AutomataScriptSystem_VT` with `GetAutomataGroupMap`, `cFileBrowserField` with `font`, `colors`,
+`alignment`). A type stays when one of its members, virtual slots, function-pointer slots, nested types or enumerators has a
+name that is not a filler. Filler names are defined once, in `tools/structnotes/cxx.py`: `FILLER` is what `./sc4 ifaces` takes
+for a filler slot (`vfn_0x30`, `Slot12`, `Unused7`, `v12`), and `filler_member` adds the forms of data members (`pad_0xad`,
+`unknown_0x1c`, `unk_4`, `field_0c`, `gap18`, `m0c`, `pad`, `reserved`, `vptr`); an address at the end of a name
+(`Slot12_009BD610`) is not part of it, and the type's own name is no name. What a kept type uses stays with it, since it is
+then in use. `--with-named` (for `plan` and `run`) deletes these types too, as the pass did before. The detector still counts
+a kept type, so it stays in `./sc4 review` until a reader decides.
 
 The object check is the one of `./sc4 struct check`, run the way `./sc4 struct adopt` runs it and with its helpers: the rewritten
 text is compared with HEAD without being written, a source is written only on EQUAL and only when the file still holds the bytes
@@ -59,7 +70,7 @@ Sources of third parties (`origin:` line) are left out, as the index leaves them
 |---|---|---|---|
 | markers | 10,187 in 8,584 sources | 10,149 in 8,561 sources by the text alone; 11 in 6 sources through the object check | 27 |
 | pads | 5,712 in 3,819 sources | 5,359 in 3,704 sources, if the checks hold | 353 detector places (525 names with those the detector misses) |
-| unused | 15,324 declarations in 490 sources | 15,114 in 488 sources, if the objects stay equal | 210 |
+| unused | 15,324 declarations in 490 sources | 13,361 in 384 sources, if the objects stay equal | 1,963 |
 
 (`work/struct_places.tsv` counts one issue per source for `decl-unused`, hence 490 there.)
 
@@ -72,7 +83,9 @@ What stays:
   `__declspec(align)`; 11 in a type where another member named after its offset (`pad_0x94`) is not at that offset by this
   layout; 5 names that are used and declared in more than one type, and 3 uses of them; 3 in an unnamed struct or union. Also not renamed: after a
   bit-field or a pointer to member, a virtual base, a template, a name a macro writes, a `pad_0xad` that is no member.
-- unused, 210: declarations inside an `#if` block (the check compiles one branch only).
+- unused, 1,963: 1,753 types in 356 sources that carry names (above; with `--with-named` they go too, which gives the earlier
+  figure of 15,114 in 488 sources), and 210 declarations inside an `#if` block (the check compiles one branch only). The pass
+  still deletes 187 types: those with filler names only, or with no member at all.
 
 ## Who reads the markers
 

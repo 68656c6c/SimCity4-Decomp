@@ -97,6 +97,38 @@ class Params(unittest.TestCase):
         self.assertEqual(self.verdict('A::Set(int)', 'SC4_X(int) void A::Set(float a)'), 'kind')
         self.assertEqual(self.verdict('A::operator()(int)', 'int A::operator()(int a)'), 'same')
 
+    def test_the_list_follows_the_function_name(self):
+        self.assertEqual(O.split_params('(anonymous namespace)::cX::Parse(char const*, long)'), ['char const*', 'long'])
+        self.assertEqual(O.split_params('(anonymous namespace)::cS<char, 1024u>::append(char const&)'), ['char const&'])
+        self.assertEqual(O.split_params('(anonymous namespace)::Reset()'), [])
+        self.assertEqual(O.split_params('A::F((anonymous namespace)::cT*, int)'), ['(anonymous namespace)::cT*', 'int'])
+        self.assertEqual(O.split_params('cA<void (*)(int, int)>::Call(long)'), ['long'])
+        self.assertEqual(O.split_params('cA<(anonymous namespace)::cT>::Get() const'), [])
+        self.assertEqual(O.split_params('(anonymous namespace)::cF::operator()(int, float) const'), ['int', 'float'])
+        self.assertEqual(O.split_params('cA<void (*)(int)>::operator()(long)'), ['long'])
+        self.assertEqual(O.split_params('A::operator<(A const&) const'), ['A const&'])
+        self.assertEqual(O.split_params('A::operator<<(int)'), ['int'])
+        self.assertEqual(O.split_params('A::operator->()'), [])
+        self.assertEqual(O.split_params('cA<int>::operator>(cA<int> const&)'), ['cA<int> const&'])
+        self.assertEqual(O.split_params('A::A(int x) : b(x)'), ['int x'])
+        self.assertEqual(self.verdict('(anonymous namespace)::cX::Parse(char const*, long)', 'bool cX::Parse(const char *s, int n)'), 'same')
+        self.assertEqual(self.verdict('(anonymous namespace)::cX::Parse(char const*, long)', 'bool cX::Parse(const char *s)'), 'count')
+        self.assertEqual(self.verdict('(anonymous namespace)::cX::~cX()', 'void *cX::Delete(uint32_t flags)'), 'unknown')
+        self.assertEqual(self.verdict('(anonymous namespace)::cX::Set(bool)', 'char __fastcall F(int self, int _edx, bool on)'), 'stand-in')
+
+    def test_an_enum_against_an_integer_is_a_type_difference(self):
+        self.assertEqual(self.verdict('A::Set(eGDTexCoordSource)', 'void A::Set(int source)'), 'type')
+        self.assertEqual(self.verdict('A::Set(cA::tPathType, long)', 'void A::Set(uint32_t t, int n)'), 'type')
+        self.assertEqual(self.verdict('A::Set(cA::WealthType)', 'void A::Set(uint8_t w)'), 'type')
+        self.assertEqual(self.verdict('A::Set(long)', 'void A::Set(enum Colour c)'), 'type')
+        self.assertEqual(self.verdict('A::Set(long)', 'void A::Set(eColour c)'), 'type')
+        self.assertEqual(self.verdict('A::Set(eColour)', 'void A::Set(eColour c)'), 'same')
+        self.assertEqual(self.verdict('A::Set(eColour)', 'void A::Set(float c)'), 'kind')
+        self.assertEqual(self.verdict('A::Set(eColour)', 'void A::Set(int *c)'), 'kind')
+        self.assertEqual(self.verdict('A::Set(eColour*)', 'void A::Set(int c)'), 'kind')
+        self.assertEqual(self.verdict('A::Set(cRZColor)', 'void A::Set(int c)'), 'kind')                 # an object by value
+        self.assertEqual(self.verdict('A::Set(cRZRect)', 'void A::Set(uint32_t c)'), 'kind')
+
     def test_declspec_is_not_the_parameter_list(self):
         self.assertEqual(O.split_params('static __declspec(noinline) void Send(bool post, cA *self, uint32_t t)'),
                          ['bool post', 'cA *self', 'uint32_t t'])
