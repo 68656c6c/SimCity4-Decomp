@@ -1,3 +1,9 @@
+/INCLUDE:??_7cIChildNotify_0094C0AF@@6B@
+/INCLUDE:??_7cIDC1CF595@@6B@
+/INCLUDE:??_7cIDD583E2D@@6B@
+/INCLUDE:??_7cIDXContext@nSGLDX7@@6B@
+/INCLUDE:??_7cIDemolitionCallback_005BD0F0@@6B@
+/INCLUDE:??_7cIDevState@nSGLDX7@@6B@
 /INCLUDE:??_7cIDirFiles@@6B@
 /INCLUDE:??_7cIDisp@@6B@
 /INCLUDE:??_7cIE9D00A9A@@6B@
@@ -124,6 +130,8 @@
 /INCLUDE:??_7cInterfaceD_00577200@@6B@
 /INCLUDE:??_7cInterfaceD_0057EDF0@@6B@
 /INCLUDE:??_7cInterfaceD_0057FE00@@6B@
+/INCLUDE:??_7cInterfaceD_00996271@@6B@
+/INCLUDE:??_7cInterfaceF83@@6B@
 /INCLUDE:??_7cKeyMessage@@6B@
 /INCLUDE:??_7cKeyedTrack@@6B@
 /INCLUDE:??_7cKeyedTrack@@6BcI206077D2@@@
@@ -173,6 +181,8 @@
 /INCLUDE:??_7cObject_00878E1F@@6BcInterfaceA_00878E1F@@@
 /INCLUDE:??_7cObject_00878E1F@@6BcInterfaceB_00878E1F@@@
 /INCLUDE:??_7cOccupantListProperty@@6B@
+/INCLUDE:??_7cPairF83@@6BcInterfaceF83@@@
+/INCLUDE:??_7cPairF83@@6BcMessageBaseF83@@@
 /INCLUDE:??_7cPersistMgr@@6BcGZPersistDBSegment@@@
 /INCLUDE:??_7cPersistMgr@@6BcIPersistMgr@@@
 /INCLUDE:??_7cPieIfaceC1@@6B@
@@ -578,6 +588,8 @@
 /INCLUDE:??_7cSndConfig@@6BcIGZSoundConfig@@@
 /INCLUDE:??_7cSndConfig@@6BcRZIniFile@@@
 /INCLUDE:??_7cSndHookF62_0094C1A4@@6B@
+/INCLUDE:??_7cSndI1@@6B@
+/INCLUDE:??_7cSndI2@@6B@
 /INCLUDE:??_7cSndMessage129@@6BcIMsgData129@@@
 /INCLUDE:??_7cSndMessage129@@6BcRZMessage2Standard@@@
 /INCLUDE:??_7cSndMgrD5@@6B@
@@ -666,6 +678,10 @@
 /INCLUDE:??_7cWinGenPart_0099B6A5@@6B@
 /INCLUDE:??_7cWinGen_0099B6A5@@6BcWinGenPart_0099B6A5@@@
 /INCLUDE:??_7cWinGen_0099B6A5@@6BcWindowBase_0099B6A5@@@
+/INCLUDE:??_7cWinManager_00996271@@6B@
+/INCLUDE:??_7cWinManager_00996271@@6BcInterfaceA_00996271@@@
+/INCLUDE:??_7cWinManager_00996271@@6BcInterfaceB_00996271@@@
+/INCLUDE:??_7cWinManager_00996271@@6BcInterfaceC_00996271@@@
 /INCLUDE:??_7d14F0@@6B@
 /INCLUDE:??_7d14F1@@6B@
 /INCLUDE:??_7d14G9EB3E0@@6B@
@@ -2303,19 +2319,3 @@
 /INCLUDE:??_C@_07LLHMGMLG@L?C?$LIrdag?$AA@
 /INCLUDE:??_C@_07LLPHDFLC@S?C?$LIndag?$AA@
 /INCLUDE:??_C@_07LOKAJMMD@explode?$AA@
-/INCLUDE:??_C@_07LPOLCDGO@_parent?$AA@
-/INCLUDE:??_C@_07LPPILCAB@syyskuu?$AA@
-/INCLUDE:??_C@_07MALOAKCI@invalid?$AA@
-/INCLUDE:??_C@_07MCADLOAK@?$CD0000FF?$AA@
-/INCLUDE:??_C@_07MCAEODGB@Default?$AA@
-/INCLUDE:??_C@_07MCNGNLCH@?$DMFlora?$DO?$AA@
-/INCLUDE:??_C@_07MELHFIPI@cameraZ?$AA@
-/INCLUDE:??_C@_07MGCPDNLD@DEFAULT?$AA@
-/INCLUDE:??_C@_07MHDFFICI@BankMax?$AA@
-/INCLUDE:??_C@_07MHHIKOPA@enabled?$AA@
-/INCLUDE:??_C@_07MHNPMDC@spanish?$AA@
-/INCLUDE:??_C@_07MJBFDNH@?$CFu?3?$CF?42u?$AA@
-/INCLUDE:??_C@_07MJGJEDBB@expires?$AA@
-/INCLUDE:??_C@_07MLMHLOOL@Generic?$AA@
-/INCLUDE:??_C@_07MMBOFDEG@control?$AA@
-/INCLUDE:??_C@_07MOFOGFKO@is_male?$AA@

@@ -121,8 +121,25 @@ struct cSpinTimer
 	char b[0x18];
 };
 struct cAlloc { char c; cAlloc() {} };
-struct cListBase { u32 node; cListBase(const cAlloc &a); ~cListBase(); };   // 0x0043AEF0, 0x0043AF20
-struct cStrList { cListBase base; u32 it; cStrList(const cAlloc &a) : base(a) {} };
+struct cSNode { cSNode *next; cSNode *prev; cRZString val; };
+
+// position in a list of song names
+struct cSongIter
+{
+	cSNode *node;
+	cSongIter() {}
+	cSongIter(cSNode *n) : node(n) {}
+	cSongIter &operator++() { node = node->next; return *this; }
+	cRZString &operator*() const { return node->val; }
+};
+struct cListBase
+{
+	cSNode *node;
+	cListBase(const cAlloc &a);
+	~cListBase();
+	cSongIter begin() { return cSongIter(node->next); }
+};   // 0x0043AEF0, 0x0043AF20
+struct cStrList { cListBase base; cSongIter it; cStrList(const cAlloc &a) : base(a) {} };
 
 struct cPool
 {
@@ -215,7 +232,6 @@ public:
 #define F20 (*(u32 *)((char *)this + 0x20))
 #define F24 (*(u8 *)((char *)this + 0x24))
 
-
 struct sStrQ : public cRZString { sStrQ(); sStrQ &operator=(const sStr78 &src); };   // 0x00578390, 0x00424380
 struct sStrP   // a string local with the plain destructor (ctor 0x00578390, assignment 0x00424380)
 {
@@ -225,7 +241,6 @@ struct sStrP   // a string local with the plain destructor (ctor 0x00578390, ass
 	sStrP();
 	sStrP &operator=(const cRZString &src);
 };
-struct cSNode { cSNode *next; cSNode *prev; cRZString val; };
 
 bool __cdecl RZStringEqual(const std::string *a, const std::string *b);   // 0x0043AB70
 
@@ -290,44 +305,33 @@ bool cRZDiskRadioStation::StartPlayingNextSelectionOfGivenType(u32 kind)
 	{
 		if (lf8 != 0 && (lf8 != 1 || ((cSNode *)lf4.node)->next != (cSNode *)lf4.node))
 			return Slot26();
-		cSNode *volatile *it = (cSNode *volatile *)&l98.it;
-		*it = (*it)->next;
-		cSNode *head = (cSNode *)(l98.base.node);
-		if (*it == head)
-			*it = head->next;
-		path.cRZString::operator=((*it)->val);
+		++l98.it;
+		if (l98.it.node == l98.base.node)
+			l98.it = l98.base.begin();
+		path.cRZString::operator=(*l98.it);
 		if (!RZFileExists(path))
 			path = t84 + path;
 	}
 	else if (kind == 1)
 	{
-		cSNode *volatile *it = (cSNode *volatile *)&lb4.it;
-		*it = (*it)->next;
-		cSNode *head = (cSNode *)(lb4.base.node);
-		if (*it == head)
-			*it = head->next;
-		cRZString *p = &(*it)->val;
-		path = ta0 + *p;
+		++lb4.it;
+		if (lb4.it.node == lb4.base.node)
+			lb4.it = lb4.base.begin();
+		path = ta0 + *lb4.it;
 	}
 	else if (kind == 2)
 	{
-		cSNode *volatile *it = (cSNode *volatile *)&ld0.it;
-		*it = (*it)->next;
-		cSNode *head = (cSNode *)(ld0.base.node);
-		if (*it == head)
-			*it = head->next;
-		cRZString *p = &(*it)->val;
-		path = tbc + *p;
+		++ld0.it;
+		if (ld0.it.node == ld0.base.node)
+			ld0.it = ld0.base.begin();
+		path = tbc + *ld0.it;
 	}
 	else if (kind == 3)
 	{
-		cSNode *volatile *it = (cSNode *volatile *)&lec.it;
-		*it = (*it)->next;
-		cSNode *head = (cSNode *)(lec.base.node);
-		if (*it == head)
-			*it = head->next;
-		cRZString *p = &(*it)->val;
-		path = td8 + *p;
+		++lec.it;
+		if (lec.it.node == lec.base.node)
+			lec.it = lec.base.begin();
+		path = td8 + *lec.it;
 	}
 	else
 		return false;
@@ -341,7 +345,7 @@ void cRZDiskRadioStation::Slot17(u32 a)
 	sStrP t1;
 	sStrP t2;
 	{
-		cSNode *&h = *(cSNode **)&l98.base.node;
+		cSNode *&h = l98.base.node;
 		if (h->next != h)
 		{
 			t1 = h->prev->val;
@@ -353,11 +357,11 @@ void cRZDiskRadioStation::Slot17(u32 a)
 				h->prev->val = h->next->val;
 				h->next->val = t2;
 			}
-			l98.it = (u32)h->next;
+			l98.it = h->next;
 		}
 	}
 	{
-		cSNode *&h = *(cSNode **)&lb4.base.node;
+		cSNode *&h = lb4.base.node;
 		if (h->next != h)
 		{
 			t1 = h->prev->val;
@@ -368,11 +372,11 @@ void cRZDiskRadioStation::Slot17(u32 a)
 				h->prev->val = h->next->val;
 				h->next->val = t2;
 			}
-			lb4.it = (u32)h->next;
+			lb4.it = h->next;
 		}
 	}
 	{
-		cSNode *&h = *(cSNode **)&ld0.base.node;
+		cSNode *&h = ld0.base.node;
 		if (h->next != h)
 		{
 			t1 = h->prev->val;
@@ -383,11 +387,11 @@ void cRZDiskRadioStation::Slot17(u32 a)
 				h->prev->val = h->next->val;
 				h->next->val = t2;
 			}
-			ld0.it = (u32)h->next;
+			ld0.it = h->next;
 		}
 	}
 	{
-		cSNode *&h = *(cSNode **)&lec.base.node;
+		cSNode *&h = lec.base.node;
 		if (h->next != h)
 		{
 			t1 = h->prev->val;
@@ -398,7 +402,7 @@ void cRZDiskRadioStation::Slot17(u32 a)
 				h->prev->val = h->next->val;
 				h->next->val = t2;
 			}
-			lec.it = (u32)h->next;
+			lec.it = h->next;
 		}
 	}
 }
@@ -458,3 +462,4 @@ void cRZDiskRadioStation::LoadAllPlaylists()
 	Slot25(&td8, &lec);
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

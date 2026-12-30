@@ -174,12 +174,11 @@ void SV::Fwd(void *a, uint32_t b)
 	((S35v *)this)->m(((S6r *)a)->m(), ((S7r *)a)->m(), b);
 }
 
-
 #pragma code_seg(".text$00876798")
 int SV::GetPan()
 {
 	void **p = &FLD(void *, 0x80);
-	if (*(void *volatile *)p)
+	if (FLD(void *, 0x80))
 	{
 		long v;
 		if (((DSGetPan *)*p)->m(&v) == 0)
@@ -225,7 +224,7 @@ bool SV::SetFreq(int v)
 uint32_t SV::GetPos()
 {
 	void **p = &FLD(void *, 0x80);
-	if (*(void *volatile *)p)
+	if (FLD(void *, 0x80))
 	{
 		uint32_t play, write;
 		long r = ((DSGetCurPos *)*p)->m(&play, &write);
@@ -240,7 +239,7 @@ bool SV::SetPos(uint32_t v)
 	if (!((S18b *)FLD(void *, 0xD0))->m())
 		return true;
 	void **p = &FLD(void *, 0x80);
-	if (*(void *volatile *)p)
+	if (FLD(void *, 0x80))
 		return ((DSSetCurPos *)*p)->m(v) ? false : true;
 	return false;
 }
@@ -249,13 +248,12 @@ bool SV::SetPos(uint32_t v)
 bool SV::AnyPlaying()
 {
 	int i = 0;
-	void **p = &FLD(void *, 0x80);
-	for (; i < 8; i++, p++)
+	for (; i < 8; i++)
 	{
-		if (!*(void *volatile *)p)
+		if (!FLD(void *, 0x80 + i * 4))
 			return false;
 		uint32_t st;
-		if (((DSGetStatus *)*p)->m(&st) == 0 && (st & 1))
+		if (FLD(DSGetStatus *, 0x80 + i * 4)->m(&st) == 0 && (st & 1))
 			return true;
 	}
 	return false;
@@ -265,11 +263,10 @@ bool SV::AnyPlaying()
 void *SV::FirstReady()
 {
 	int i = 0;
-	void **p = &FLD(void *, 0x80);
-	for (; i < 8; i++, p++)
+	for (; i < 8; i++)
 	{
 		uint32_t st;
-		if (*(void *volatile *)p && ((DSGetStatus *)*p)->m(&st) == 0)
+		if (FLD(void *, 0x80 + i * 4) && FLD(DSGetStatus *, 0x80 + i * 4)->m(&st) == 0)
 		{
 			if (st & 1)
 				return FLD(void *, 0x80 + i * 4);
@@ -291,12 +288,11 @@ bool SV::ReleaseAll()
 	return true;
 }
 
-
 #pragma code_seg(".text$0087680B")
 int SV::GetFreq()
 {
 	void **p = &FLD(void *, 0x80);
-	if (*(void *volatile *)p)
+	if (FLD(void *, 0x80))
 	{
 		uint32_t v;
 		if (((DSGetFreq *)*p)->m(&v) == 0)
@@ -316,7 +312,6 @@ uint32_t SV2::GetPlayPos()
 	((DSGetCurPos *)FLD(void *, 0x6C))->m(&p4, &p8);
 	return (FLD(uint32_t, 0x8C) - p4) / FLD(uint16_t, 0x9E) * 8000 / FLD(uint32_t, 0x94);
 }
-
 
 #pragma code_seg(".text$008760C3")
 void SV::UpdateState()
@@ -378,3 +373,4 @@ bool SV3::Detach()
 }
 
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

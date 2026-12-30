@@ -606,7 +606,7 @@ bool cGZWinFileBrowser::Slot22(cIGZString *name, uint32_t filterIndex)
 		vec148.Resize(filterIndex + 1);
 	*reinterpret_cast<cIGZString *>(&vec148.a[filterIndex]) = *name;
 	cIGZProbe27 **c7 = reinterpret_cast<cIGZProbe27 **>(&controls[7]);
-	if (*(cIGZProbe27 *volatile *)c7)
+	if (controls[7])
 		(*c7)->m27(name, filterIndex);
 	return true;
 }
@@ -615,3 +615,4 @@ void GZPaintImpl();   // 0x009A0A17 (the GZPaint body above)
 #pragma code_seg()
 #pragma code_seg()
 
+// submitted: 68656c6c; model claude-opus-5-6

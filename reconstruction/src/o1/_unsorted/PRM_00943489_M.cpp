@@ -1,27 +1,32 @@
 // flags: o1
-// d24: __uninitialized_copy of smart pointers (cAutoRefI-like: copy + AddRef through vtable slot 1)
-struct d24Obj_00943489 { virtual void v0(); virtual void AddRef(); };
-struct d24Ref_00943489 { d24Obj_00943489 *p; };
-#pragma code_seg(".text$00943489")
-d24Ref_00943489 *d24UCopy(d24Ref_00943489 *first, d24Ref_00943489 *last, d24Ref_00943489 *dst)
+// __uninitialized_copy of smart pointers (copy, then AddRef through vtable slot 1), written out as a plain loop
+class cIUnknown_00943489
 {
-    d24Ref_00943489 * c_78 = *(d24Ref_00943489 * volatile*)&dst;
-    d24Ref_00943489 *d = c_78;
-    d24Ref_00943489 *f = first;
-    while (f != last)
-    {
-        if (d)
-        {
-            d24Obj_00943489 * c_79 = f->p;
-            d->p = c_79;
-            if (d->p)
-            {
-                d->p->AddRef();
-            }
-        }
-        ++f;
-        ++d;
-    }
-    return d;
+public:
+	virtual void QueryInterface();
+	virtual void AddRef();
+};
+
+// smart pointer; a copy adds a reference
+struct tRef_00943489
+{
+	cIUnknown_00943489 *object;
+};
+
+#pragma code_seg(".text$00943489")
+tRef_00943489 *CopyRefs_00943489(tRef_00943489 *first, tRef_00943489 *last, tRef_00943489 *result)
+{
+	tRef_00943489 *current = result;
+	for (; first != last; ++first, ++current)
+	{
+		if (current)
+		{
+			current->object = first->object;
+			if (current->object)
+				current->object->AddRef();
+		}
+	}
+	return current;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

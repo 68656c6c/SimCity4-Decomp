@@ -70,14 +70,6 @@ public:
 
 	void MakeLower();
 
-
-
-
-
-
-
-
-
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -169,7 +161,14 @@ struct cF99Rec
 	cF99StrBuf msg;
 	cF99Rec(const void *src);   // 0x00934573
 };
-struct cF99RecList { LNode *volatile head; void PopFront(); };   // 0x009345A2
+struct cF99RecList
+{
+	LNode *head;
+	bool empty() const { return head->next == head; }
+	LNode *begin() const { return head->next; }
+	const void *front() const { return &begin()->value; }
+	void PopFront();
+};   // 0x009345A2
 struct cF99InsRes { void *it; bool inserted; };
 struct cF99StrSet2 { cF99InsRes Insert(const cStrB &k); };   // 0x00934BD4
 
@@ -187,11 +186,11 @@ struct cF99LogPrim
 struct cF99LogIfZ
 {
 	virtual void v0();
-	bool RemoveBackend(const char *name);   // 0x00934E3B
-	bool AddBackend(const char *name, cF99Be *be);   // 0x00934D4B (slot 3)
+	bool RemoveOutputBackEnd(const char *name);   // 0x00934E3B
+	bool AddOutputBackEnd(const char *name, cF99Be *be);   // 0x00934D4B (slot 3)
 	__forceinline bool Has(const char *name) { return names->find(cStrB(name)) != names->end(); }
-	void LogG(const char *group, const char *fmt, ...);               // 0x00935148
-	void LogL(const char *group, int level, const char *fmt, ...);    // 0x009351B8
+	void Output(const char *group, const char *fmt, ...);               // 0x00935148
+	void OutputLevel(const char *group, int level, const char *fmt, ...);    // 0x009351B8
 
 	unsigned char pad_0xad4[8];
 	cF99BeList backends;       // +0x0C
@@ -206,7 +205,7 @@ struct cF99LogIfZ
 };
 
 #pragma code_seg(".text$00934D4B")
-bool cF99LogIfZ::AddBackend(const char *name, cF99Be *be)
+bool cF99LogIfZ::AddOutputBackEnd(const char *name, cF99Be *be)
 {
 	cNameSet::iterator f;
 	{
@@ -229,7 +228,7 @@ bool cF99LogIfZ::AddBackend(const char *name, cF99Be *be)
 }
 
 #pragma code_seg(".text$00934E3B")
-bool cF99LogIfZ::RemoveBackend(const char *name)
+bool cF99LogIfZ::RemoveOutputBackEnd(const char *name)
 {
 	cNameSet::iterator f;
 	{
@@ -258,10 +257,9 @@ bool cF99LogPrim::OnTick(u32)
 	((cF99LockI *)&lockVp)->Lock();
 	for (;;)
 	{
-		LNode *h = q.head;
-		if (h->next == h)
+		if (q.empty())
 			break;
-		cF99Rec rec(&q.head->next->prev + 1);
+		cF99Rec rec(q.front());
 		q.PopFront();
 		((cF99LockI *)&lockVp)->Unlock();
 		Log3(rec.group.c_str(), rec.level, *(const char **)(rec.msg.d + 4));
@@ -272,7 +270,7 @@ bool cF99LogPrim::OnTick(u32)
 }
 
 #pragma code_seg(".text$00935148")
-void cF99LogIfZ::LogG(const char *group, const char *fmt, ...)
+void cF99LogIfZ::Output(const char *group, const char *fmt, ...)
 {
 	if (inited && group && fmt)
 	{
@@ -286,7 +284,7 @@ void cF99LogIfZ::LogG(const char *group, const char *fmt, ...)
 }
 
 #pragma code_seg(".text$009351B8")
-void cF99LogIfZ::LogL(const char *group, int level, const char *fmt, ...)
+void cF99LogIfZ::OutputLevel(const char *group, int level, const char *fmt, ...)
 {
 	if (inited && group && fmt)
 	{
@@ -299,3 +297,4 @@ void cF99LogIfZ::LogL(const char *group, int level, const char *fmt, ...)
 	}
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

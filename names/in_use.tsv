@@ -4122,3 +4122,7 @@ date	function	new	original	grade
 2026-12-30	00711460	cSC4TrafficSimulator_00711460::GetTrafficEdgeDensity	cSC4TrafficSimulator::GetTrafficEdgeDensity	likely
 2026-12-30	00581FF0	cSC4DecalEffect_00581FF0::Stop	cSC4DecalEffect::Stop	likely
 2026-12-30	0092A112	cGZCommandParameterSet_0092A112::SetParameterCount	cGZCommandParameterSet::SetParameterCount	certain
+2026-12-30	00934D4B	cF99LogIfZ::AddOutputBackEnd	cService::AddOutputBackEnd	likely
+2026-12-30	00934E3B	cF99LogIfZ::RemoveOutputBackEnd	cService::RemoveOutputBackEnd	likely
+2026-12-30	00935148	cF99LogIfZ::Output	cService::Output	likely
+2026-12-30	009351B8	cF99LogIfZ::OutputLevel	cService::OutputLevel	likely

@@ -1,3 +1,11 @@
+/INCLUDE:?CopyFrom@?$tSndVal2@_N$0MLKJAIOB@@@UAE_NPBVcSndVal2@@@Z
+/INCLUDE:?CreateNode@?$f155MN@V?$_Rb_tree@IUf155PV0@@U?$_Select1st@Uf155PV0@@@_STL@@U?$less@I@3@V?$allocator@Uf155PV0@@@3@@_STL@@@@QAEPAU?$_Rb_tree_node@Uf155PV0@@@_STL@@ABUf155PV0@@@Z
+/INCLUDE:?DestroyDlg@cGZWinMsgBox@@UAE_NXZ
+/INCLUDE:?Distance_00638AE0@@YAHABU?$_Ht_iterator@IU?$_Const_traits@I@_STL@@IU?$hash@I@2@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@0@Z
+/INCLUDE:?DoAutoComplete@Rule@@QAE_NHHPAUTool@@@Z
+/INCLUDE:?DoBuffer@cSC4LuaHost@@WDI@AEHPBDI0@Z
+/INCLUDE:?DoFile@cSC4LuaHost@@WDI@AEHPBD@Z
+/INCLUDE:?DoString@cSC4LuaHost@@WDI@AEHPBD@Z
 /INCLUDE:?Draw@cPieShape@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z
 /INCLUDE:?DrawAll@cDDraw@@UAE_NXZ
 /INCLUDE:?DrawAll@cDib@@UAE_NXZ
@@ -995,9 +1003,3 @@
 /INCLUDE:?_M_find@?$hashtable@U?$pair@$$CBVcRZString@@UtStringEntry_0063C0F0@@@_STL@@VcRZString@@UtStringHash_0063C0F0@@U?$_Select1st@U?$pair@$$CBVcRZString@@UtStringEntry_0063C0F0@@@_STL@@@2@U?$equal_to@VcRZString@@@2@V?$allocator@U?$pair@$$CBVcRZString@@UtStringEntry_0063C0F0@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBVcRZString@@UtStringEntry_0063C0F0@@@_STL@@@2@ABVcRZString@@@Z
 /INCLUDE:?_M_find@?$hashtable@U?$pair@$$CB_KUsMapped@@@_STL@@_KUsHash64@@U?$_Select1st@U?$pair@$$CB_KUsMapped@@@_STL@@@2@U?$equal_to@_K@2@V?$allocator@U?$pair@$$CB_KUsMapped@@@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CB_KUsMapped@@@_STL@@@2@AB_K@Z
 /INCLUDE:?_M_find@?$hashtable@U?$pair@QBDH@_STL@@PBDUHs_006762F0@@U?$_Select1st@U?$pair@QBDH@_STL@@@2@UEq_006762F0@@V?$allocator@U?$pair@QBDH@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@QBDH@_STL@@@2@ABQBD@Z
-/INCLUDE:?_M_find@?$hashtable@UcTileKey@@U1@UcTileKeyHash@@U?$_Identity@UcTileKey@@@_STL@@UcTileKeyEq@@V?$allocator@UcTileKey@@@4@@_STL@@ABEPAU?$_Hashtable_node@UcTileKey@@@2@ABUcTileKey@@@Z
-/INCLUDE:?_M_increment@?$_Deque_iterator_base@PAVcIGZPersistDBSegment@@@_STL@@QAEXXZ
-/INCLUDE:?_M_increment@?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer2@@@_STL@@QAEXXZ
-/INCLUDE:?_M_increment@?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAEXXZ
-/INCLUDE:?_M_increment@?$_Deque_iterator_base@UcResInfo139@@@_STL@@QAEXXZ
-/INCLUDE:?_M_initialize@?$vector@_NV?$allocator@_N@_STL@@@_STL@@IAEXI@Z

@@ -1,3 +1,11 @@
+/INCLUDE:??_C@_0CA@ENKIJCFK@sc4?3?1?10x?$CF08x_0x?$CF08x_0x?$CF08x?4html?$AA@
+/INCLUDE:??_C@_0CA@FGEAOOAN@?$HM?5?5?5Desirability?3?5?5?5?5?5?5?5?5?5?5?5?$CFd?6?$AA@
+/INCLUDE:??_C@_0CA@GAPOKKGB@?$HM?5?5?5?$CL?5school?5effect?5?$CIdisabled?$CJ?6?$AA@
+/INCLUDE:??_C@_0CA@GDJNGPKA@TRACK?5ERROR?3?5kTrackCmdTextX?5Min?$AA@
+/INCLUDE:??_C@_0CA@GPAPIIOL@Status?3?5Stopped?4?6Frame?5count?3?50?$AA@
+/INCLUDE:??_C@_0CA@HIHOLHLN@Exception?5code?3?50x?$CF08X?5?$CI?$CFd?$CJ?5?$CFs?4?$AA@
+/INCLUDE:??_C@_0CA@IBCKKODD@Change?5Maximal?5Edges?5?$FL?$CF08lx?$FN?4?4?4?$AA@
+/INCLUDE:??_C@_0CA@IIBNKIDH@game?4LUAExtension_camera_zoom?$CI?$CJ?$AA@
 /INCLUDE:??_C@_0CA@IMCAKNKL@sound?5description?5unimplemented?$AA@
 /INCLUDE:??_C@_0CA@JAPLGBOH@?$HM?5?5?5Population?3?5?5?5?5?5?5?5?5?5?5?5?5?5?$CFd?6?$AA@
 /INCLUDE:??_C@_0CA@JFDNMJCG@game?4LUAExtension_camera_jump?$CI?$CJ?$AA@
@@ -1882,11 +1890,3 @@
 /INCLUDE:?CopyBackward@@YAPAUcS3DSharedPtr@@PAU1@00@Z
 /INCLUDE:?CopyD_004650C0@@YAPANPAN00@Z
 /INCLUDE:?CopyFrom@?$tSndVal2@H$0MCGEHBC@@@UAE_NPBVcSndVal2@@@Z
-/INCLUDE:?CopyFrom@?$tSndVal2@_N$0MLKJAIOB@@@UAE_NPBVcSndVal2@@@Z
-/INCLUDE:?CreateNode@?$f155MN@V?$_Rb_tree@IUf155PV0@@U?$_Select1st@Uf155PV0@@@_STL@@U?$less@I@3@V?$allocator@Uf155PV0@@@3@@_STL@@@@QAEPAU?$_Rb_tree_node@Uf155PV0@@@_STL@@ABUf155PV0@@@Z
-/INCLUDE:?DestroyDlg@cGZWinMsgBox@@UAE_NXZ
-/INCLUDE:?Distance_00638AE0@@YAHABU?$_Ht_iterator@IU?$_Const_traits@I@_STL@@IU?$hash@I@2@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@0@Z
-/INCLUDE:?DoAutoComplete@Rule@@QAE_NHHPAUTool@@@Z
-/INCLUDE:?DoBuffer@cSC4LuaHost@@WDI@AEHPBDI0@Z
-/INCLUDE:?DoFile@cSC4LuaHost@@WDI@AEHPBD@Z
-/INCLUDE:?DoString@cSC4LuaHost@@WDI@AEHPBD@Z
