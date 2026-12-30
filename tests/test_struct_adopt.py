@@ -149,6 +149,52 @@ class Rewrite(Tree):
         self.assertEqual(new, '#include "cStr.h"\n' + TAIL)
 
 
+GZ_H = ('#pragma once\ntypedef unsigned int u32;\n// a source may ask for the other form\n#ifdef UNK_NOVTABLE\nclass __declspec(novtable) cIUnk\n'
+        '#else\nclass cIUnk\n#endif\n{\npublic:\n\tvirtual int Q() = 0;\n};\n')
+UNK = 'class __declspec(novtable) cIUnk { public: virtual int Q() = 0; };\n'
+
+
+class HeadInTwoBranches(Tree):
+    """A header that writes the head of a class once per branch of an #if (gzcom.h does, for cIGZUnknown)."""
+
+    def setUp(self):
+        super().setUp()
+        self.put('reconstruction/include/gz.h', GZ_H)
+        self.put('reconstruction/include/cIBase.h', '#pragma once\n#include "gz.h"\nclass cIBase : public cIUnk\n{\npublic:\n\tvirtual int Get() = 0;\n};\n')
+        self.types = A.header_types('cStr.h', self.root)[0]
+        self.base = 'class cIBase : public cIUnk\n{\npublic:\n\tvirtual int Get() = 0;\n};\n'
+
+    def test_the_type_is_one_of_the_closure(self):
+        self.assertEqual(self.types, {'cIBase': 'cIBase.h', 'cStr': 'cStr.h', 'cIUnk': 'gz.h'})
+
+    def test_its_private_copy_goes_too(self):
+        new, info = self.rewrite('typedef unsigned int u32;\n' + UNK + '\n' + self.base + COPY + TAIL)
+        self.assertEqual(new, 'typedef unsigned int u32;\n#include "cStr.h"\n' + TAIL)
+        self.assertEqual(info['removed'], ['cIUnk', 'cIBase', 'cStr'])
+        self.assertEqual(info['extra'], {})
+
+    def test_the_checks_hold_for_it(self):
+        _, info = self.rewrite(UNK.replace('};', 'virtual int Mine() = 0; };') + self.base + COPY + TAIL)
+        self.assertEqual(info['extra'], {'cIUnk': ['Mine']})
+        new, info = self.rewrite('#if 1\n' + UNK + '#endif\n' + self.base + COPY + TAIL)
+        self.assertIsNone(new)
+        self.assertIn('#if block', info['skip'])
+        new, info = self.rewrite(UNK.replace('cIUnk', 'cIUnk_00401000') + self.base.replace('cIUnk', 'cIUnk_00401000') + COPY + TAIL)
+        self.assertIsNone(new)
+        self.assertIn('address suffix', info['skip'])
+
+    def test_only_heads_of_one_name_are_read_as_one(self):
+        for text in ('#ifdef X\nclass cOne\n#else\nclass cTwo\n#endif\n{\npublic:\n\tint a;\n};\n',
+                     '#ifdef X\nclass cOne\n#endif\n{\npublic:\n\tint a;\n};\n',
+                     '#ifdef X\nint g;\nclass cOne\n#else\nclass cOne\n#endif\n{\npublic:\n\tint a;\n};\n'):
+            self.assertEqual(A.one_head(text), text)
+        text = '#if A\nstruct cOne : cB // x\n#elif B\nstruct cOne\n#else\n/* c */ class cOne\n#endif\n{\n\tint a;\n};\nint after;\n'
+        got = A.one_head(text)
+        self.assertEqual(len(got), len(text))
+        self.assertEqual(got.split(), '#if A struct cOne : cB // x #elif B #else #endif { int a; }; int after;'.split())
+        self.assertEqual(A.one_head(GZ_H).count('class'), 1)
+
+
 class Run(Tree):
     def setUp(self):
         super().setUp()
@@ -383,6 +429,61 @@ class Rename(Tree):
         self.assertEqual(new, '// @place 00401000 ?F@@YAHPAVcStr@@@Z\n// @place 00401010 ?Get@cStr@@UAEHXZ\n#include "cStr.h"\n' + TAIL)
         new, _ = self.rename('// not a place line: PAVcStr_00401000@@\n' + S_COPY + S_TAIL)      # elsewhere only whole tokens
         self.assertTrue(new.startswith('// not a place line: PAVcStr_00401000@@\n'))
+
+    def test_the_letter_of_a_struct_that_is_a_class_in_the_header(self):
+        copy = S_COPY.replace('class cStr', 'struct cStr')
+        place = ('// @place 00401000 ?F@@YAHPAUcStr_00401000@@@Z\n'
+                 '// @place 00401010 ?Get@cStr_00401000@@UAEHXZ\n'
+                 '// @place 00401020 ?_M_new@?$tab@U?$pair@$$CBIUcStr_00401000@@@_STL@@IU?$hash@I@2@UOther@@@_STL@@IAEXXZ\n'
+                 '// @place 00401030 ??UcStr_00401000@@QAEHH@Z\n'
+                 '// @place 00401040 ??_UcStr_00401000@@SAPAXI@Z\n'
+                 '// @place 00401050 ?G@@YAXABUcStr_00401000@@PAVcIBase_00401000@@0@Z\n')
+        new, info = self.rename(place + S_BASE + copy + S_TAIL)
+        self.assertEqual(info['skip'], '')
+        self.assertEqual(new, '// @place 00401000 ?F@@YAHPAVcStr@@@Z\n'
+                              '// @place 00401010 ?Get@cStr@@UAEHXZ\n'
+                              '// @place 00401020 ?_M_new@?$tab@U?$pair@$$CBIVcStr@@@_STL@@IU?$hash@I@2@UOther@@@_STL@@IAEXXZ\n'
+                              '// @place 00401030 ??UcStr@@QAEHH@Z\n'
+                              '// @place 00401040 ??_UcStr@@SAPAXI@Z\n'
+                              '// @place 00401050 ?G@@YAXABVcStr@@PAVcIBase@@0@Z\n#include "cStr.h"\n' + TAIL)
+
+    def test_the_letter_the_other_way_round_and_of_a_union(self):
+        self.put('reconstruction/include/cStr.h', STR_H.replace('class cStr', 'struct cStr'))
+        A._declared.clear()
+        new, _ = self.rename('// @place 00401000 ?F@@YAHPAVcStr_00401000@@@Z\n' + S_COPY + S_TAIL)
+        self.assertTrue(new.startswith('// @place 00401000 ?F@@YAHPAUcStr@@@Z\n'), new)
+        self.put('reconstruction/include/cStr.h', '#pragma once\nunion cStr\n{\n\tint n;\n\tchar c;\n};\n')
+        A._declared.clear()
+        self.types = A.header_types('cStr.h', self.root)[0]
+        copy = 'struct cStr_00401000\n{\n\tint n;\n\tchar c;\n};\n'
+        new, _ = self.rename('// @place 00401000 ?F@@YAHPAUcStr_00401000@@@Z\n' + copy + S_TAIL)
+        self.assertTrue(new.startswith('// @place 00401000 ?F@@YAHPATcStr@@@Z\n'), new)
+        new, info = self.rename('// @place 00401000 ?F@@YAHPTcStr_00401000@@H@Z\n' + copy.replace('struct', 'union') + S_TAIL)   # T: a member pointer, not a union
+        self.assertTrue(new.startswith('// @place 00401000 ?F@@YAHPTcStr@@H@Z\n'), new)
+
+    def test_a_back_reference_to_a_type_stops_the_change_of_letters(self):
+        copy = S_COPY.replace('class cStr', 'struct cStr')
+        place = '// @place 00401000 ?_M_new@?$tree@UcStr_00401000@@U1@@_STL@@IAEXXZ\n'
+        new, info = self.rename(place + S_BASE + copy + S_TAIL)
+        self.assertIsNone(new)
+        self.assertEqual(info['skip'], 'no rename, a @place line needs another letter and names a type by a back reference: U1@ may be cStr_00401000')
+        new, info = self.rename(place + S_BASE + S_COPY + S_TAIL)                                # no letter to change: as before
+        self.assertTrue(new.startswith('// @place 00401000 ?_M_new@?$tree@UcStr@@U1@@_STL@@IAEXXZ\n'), new)
+
+    def test_the_same_kind_keeps_its_letter(self):
+        new, _ = self.rename('// @place 00401000 ?F@@YAHPAUcStr_00401000@@@Z\n' + S_COPY + S_TAIL)      # whatever stands there for a class
+        self.assertTrue(new.startswith('// @place 00401000 ?F@@YAHPAUcStr@@@Z\n'), new)
+
+    def test_a_kind_without_a_letter_is_left(self):
+        self.put('reconstruction/include/cStr.h', '#pragma once\nenum cStr\n{\n\tkA,\n\tkB\n};\n')
+        A._declared.clear()
+        self.types = A.header_types('cStr.h', self.root)[0]
+        copy = 'struct cStr_00401000\n{\n\tint kA;\n};\n'
+        new, info = self.rename(copy + S_TAIL)
+        self.assertIsNone(new)
+        self.assertEqual(info['skip'], 'no rename, the header has another kind of type, and linker names have no letter to exchange: cStr_00401000 is a struct here and an enum there')
+        new, info = self.rename('enum cStr_00401000\n{\n\tkA,\n\tkB\n};\n' + S_TAIL)
+        self.assertEqual(info['skip'], '')
 
     def test_a_place_line_that_could_mean_a_longer_name_is_left(self):
         new, info = self.rename('// @place 00401000 ?F@@YAHPAVcStr_00401000@@@Z\n' + S_COPY + 'struct VcStr_00401000 { int a; };\n' + S_TAIL)
@@ -630,12 +731,28 @@ class Candidates(Tree):
         self.assertIn('3 of its 4 private copies', text)
         self.assertIn('// uses: Key (no header yet), cStr\n', text)
         self.assertIn('Never compiled', text)
+        self.assertIn('// Types that have to come from elsewhere: Key, cStr\n', text)
         done = A.write_drafts(rows, listed, known, 'out/drafts', self.root)
         self.assertEqual(sorted(os.path.basename(p) for p in done), ['Key.h', 'Node.h'])
         for bad in ('reconstruction/include', 'reconstruction/include/models', 'reconstruction/src/../include/x'):
             with self.assertRaises(SystemExit):
                 A.write_drafts(rows, listed, known, bad, self.root)
         self.assertEqual(sorted(os.listdir(os.path.join(self.root, 'reconstruction/include'))), ['cIBase.h', 'cStr.h', 'models'])
+
+    def test_names_a_body_uses_but_does_not_define(self):
+        f = lambda text, name='T': A.undefined_names(text, name)
+        self.assertEqual(f('struct AllocHold { cIAlloc *p; ~AllocHold(); };', 'AllocHold'), ['cIAlloc'])
+        self.assertEqual(f('template <> struct Fill<0> {};', 'Fill'), ['Fill'])
+        self.assertEqual(f('template <class K, int N> struct T { K k; char pad[N]; T<K, N> *next; };'), [])
+        self.assertEqual(f('struct T { int a; unsigned short b : 3; float f[4]; T *next; struct In { int x; } in; In *more; };'), [])
+        self.assertEqual(f('enum T { kA, kB = 2, kC = kA + kB };'), [])
+        self.assertEqual(f('struct T { int operator()(Key const key, const Arg) const { return key.n + *p; } T *const p; };'), ['Arg', 'Key'])
+        self.assertEqual(f('struct T { unsigned u0, v0; int e, f[2], *g; std::map<int, Key, Less> m, n; void Set(int, Arg, Arg2); };'),
+                         ['Arg', 'Arg2', 'Key', 'Less', 'std::map'])
+        self.assertEqual(f('class T : public cBase, private ns::cOther\n{\npublic:\n\tvirtual bool Get(const cKey &key, u32 n, Cb) const;\n'
+                           '\tint Len() { return Count(this) + n; }\n\tenum { kMax = LIMIT };\n\tstd::vector<Item *> items;\n\tint n;\n};'),
+                         ['Cb', 'Count', 'Item', 'LIMIT', 'cBase', 'cKey', 'ns::cOther', 'std::vector', 'u32'])
+        self.assertEqual(f('typedef struct { RECT r; void (*cb)(HWND w, int); int (T::*pm)(); } T;'), ['HWND', 'RECT'])
 
     def test_normal_form(self):
         self.assertEqual(A.normal_form('struct A_00401000 {\n\tint  a ;\n}'), A.normal_form('struct A_00402000{int a;}'))

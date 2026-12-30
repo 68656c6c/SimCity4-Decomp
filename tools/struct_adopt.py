@@ -26,7 +26,9 @@ Comments inside a removed definition go with it either way: read the diff.
 
   --rename-suffixed   (plan and run) also take private copies under an address-suffixed name (cRZString_0067C510, as the
                    integrator's uniqify step writes them). Every token cRZString_0067C510 of the file becomes cRZString first:
-                   in the code and in comments, and inside the linker names of `// @place` lines. Text in string and
+                   in the code and in comments, and inside the linker names of `// @place` lines; there the letter
+                   before the name follows the header too when the copy is a struct and the header's type a class, or
+                   the like (U struct, V class, T union). Text in string and
                    character literals stays (it is bytes of the object). Then the ordinary rewrite follows. Functions that
                    take such a type get another linker name with it, so most of these come back as EQUAL, NEW NAMES and
                    are written only with --new-names; an inline member that two sources define differently under the one
@@ -35,14 +37,18 @@ Comments inside a removed definition go with it either way: read the diff.
                    Not renamed, with the reason in `plan`: the file also uses a bare cRZString, or declares one itself;
                    two different suffixed names of one type (cRZString_0067C510 and cRZString_00401000); the suffixed
                    name in a #define or another preprocessor line, or a macro that may paste it together; a @place line
-                   where the name cannot be told from a longer one.
+                   where the name cannot be told from a longer one; a struct, class or union that is an enum in the
+                   header (or the reverse); a @place line that needs another letter and has a back reference (U1@).
+                   reconstruction/decompiled.txt holds the suffixed linker names as well: `./sc4 struct register` has
+                   to follow a run that kept renamed sources.
 
 `candidates` reads all of reconstruction/src and lists the type names that no header below reconstruction/include defines
 and whose private copies mostly agree once address suffixes, comments and whitespace are taken away: name, copies, distinct
 bodies, copies with the most common body, its share. --min N: at least N copies (2); --share S: the most common body holds
 at least that share (0.5); --top N: lines printed (40; the totals are over all). --write DIR writes the most common body of
 each listed name to DIR/<name>.h as a draft of a header; DIR may not be reconstruction/include: a draft is not compiled,
-names other types it does not declare, and becomes a shared header only when a person puts it there and `adopt run` agrees.
+names other types it does not declare (its comment lists them: "Types that have to come from elsewhere"), and becomes a
+shared header only when a person puts it there and `adopt run` agrees.
 
 --limit takes the first N in path order; with --spread it takes N spread over all folders (the same N every time), which is
 what a sample needs. A source tried before with the same text and the same header is not tried again (--retry does), unless
@@ -102,12 +108,53 @@ def header_types(header, root=None):
             continue                                           # a library header (<string> written with quotes): not ours
         h.update(rel.encode() + b'\0' + raw)
         text = raw.decode('latin-1').replace('\r\n', '\n')
-        for name in cxx.Source(text).types:
+        for name in cxx.Source(one_head(text)).types:
             types.setdefault(cxx.bare(name), rel)
         for inc in QUOTED.findall(text):
             here = os.path.normpath(os.path.join(os.path.dirname(rel), inc)).replace(os.sep, '/')
             todo.append(here if os.path.isfile(os.path.join(root, INC, here)) else inc)
     return types, h.hexdigest()[:12]
+
+
+HEAD_ONLY = re.compile(r'\s*(?:class|struct|union)\s+(?:__declspec\s*\([^()]*\)\s*)?(\w+)\b[^;{}()#]*\Z')
+
+
+def one_head(text):
+    """A header's text with one head for a type whose head is written once per branch of a conditional:
+
+        #ifdef GZ_UNKNOWN_NOVTABLE
+        class __declspec(novtable) cIGZUnknown
+        #else
+        class cIGZUnknown
+        #endif
+        {
+
+    The scanner blanks the directives and then reads two heads before one body, which is no type to it: the type was missing
+    from the header's types, and a private copy of it stayed in the source next to the header's definition (C2011). Here the
+    branches after the first are blanked, as long as the text. Only where every branch holds nothing but the head of a class,
+    struct or union of one and the same name; anything else stays as it is."""
+    mask = cxx.clean(text)[1]
+    if len(mask) != len(text):
+        return text
+    out, stack = None, []
+    for m in COND.finditer(mask):
+        w = m.group(1)
+        if w.startswith('if'):
+            stack.append([m.start()])
+        elif stack:
+            stack[-1].append(m.start())
+            if w != 'endif':
+                continue
+            marks = stack.pop()
+            if len(marks) < 3:
+                continue
+            parts = [((mask.find('\n', a) + 1) or len(mask), b) for a, b in zip(marks, marks[1:])]
+            heads = [HEAD_ONLY.match(mask[a:b]) if a <= b else None for a, b in parts]
+            if all(heads) and len({h.group(1) for h in heads}) == 1:
+                out = out or list(text)
+                for a, b in parts[1:]:
+                    out[a:b] = re.sub(r'[^\n]', ' ', text[a:b])
+    return ''.join(out) if out else text
 
 
 def depth(mask, at):
@@ -119,9 +166,10 @@ CLASS_KEY = r'\b(?:class|struct|union|enum)\s+(?:__declspec\s*\([^()]*\)\s*)?'
 SUFFIXED = re.compile(r'(\w+?)_00[0-9A-Fa-f]{6}\Z')
 PLACE = re.compile(r'(?m)^[ \t]*//[ \t]*@place[^\n]*')
 NO_RENAME = 'no rename, '
+LETTER = {'struct': 'U', 'class': 'V', 'union': 'T'}          # what a linker name of MSVC has before the name of a type
 
 
-def suffix_rename(norm, src, types):
+def suffix_rename(norm, src, types, kinds=None):
     """What renaming the address-suffixed names of header types to their bare names would change in one file.
     ({suffixed name: bare name}, [(start, end, bare name)] in the text, occurrences left in strings, reason not to do it).
 
@@ -129,9 +177,20 @@ def suffix_rename(norm, src, types):
     only declares (`class cIBase_00401000;`) goes along when it carries the suffix of one that counts, and is left as it
     is otherwise.
     Renamed: every such token in the code and in comments, and the name inside the linker names of `// @place` lines
-    (`VcStr_00401000@@`). Left: string and character literals, which are bytes of the object."""
-    names, defined = {}, set()
-    for name in list(src.types) + re.findall(CLASS_KEY + r'(\w+)', src.mask):
+    (`VcStr_00401000@@`). Left: string and character literals, which are bytes of the object.
+
+    kinds: {bare name: class, struct, union or enum in the header}. A linker name says which of these a type is, with a
+    letter before its name (LETTER). Where the file has another keyword than the header, the letter before the renamed name
+    becomes the header's, in @place lines and only before that name: `UcStr_00401000@@` becomes `VcStr@@` when the copy is a
+    struct and the header's cStr a class. A keyword on either side that has no such letter (enum) stops the rename, and so
+    does a line that would need the change and also names a type by a back reference (`U1@`): which name that number
+    means is not worked out here."""
+    names, defined, mine = {}, set(), {}
+    for name in src.types:
+        mine[name] = kind_at(src.mask, src.types[name][2])
+    for m in re.finditer(r'\b(class|struct|union|enum)\s+(?:__declspec\s*\([^()]*\)\s*)?(\w+)', src.mask):
+        mine.setdefault(m.group(2), m.group(1))
+    for name in mine:
         m = SUFFIXED.match(name)
         if m and cxx.bare(name) == m.group(1) and m.group(1) in types:
             names[name] = m.group(1)
@@ -139,6 +198,14 @@ def suffix_rename(norm, src, types):
     names = {old: new for old, new in names.items() if old[-8:].upper() in defined}
     if not names:
         return {}, [], 0, ''
+    letters = {}                                               # suffixed name -> (letter it has, letter it gets)
+    for old, new in sorted(names.items()):
+        here, there = mine[old], (kinds or {}).get(new, '')
+        if here and there and here != there:
+            if here not in LETTER or there not in LETTER:
+                return names, [], 0, NO_RENAME + 'the header has another kind of type, and linker names have no letter to exchange: %s is %s here and %s there' % (
+                    old, a_kind(here), a_kind(there))
+            letters[old] = (LETTER[here], LETTER[there])
     idents = set(re.findall(r'[A-Za-z_]\w*', src.mask))
     declares = set(src.types) | set(src.decls) | set(src.macros) | set(src.helpers) | {f['qual'] for f in src.funcs}
     lines = [m.group(0) for m in PP.finditer(src.mask)]
@@ -173,8 +240,22 @@ def suffix_rename(norm, src, types):
                 longer = sorted(i for i in idents if i != old and len(i) > len(old) and run.endswith(i))
                 if longer:
                     return names, [], 0, NO_RENAME + 'a @place line where the name cannot be told from a longer one: %s in %s' % (old, longer[0])
-                spans[a] = (a, a + len(old), new)
+                was, now = letters.get(old, ('', ''))
+                before = norm[line.start():a]
+                # not the letter of the type: ??U and ??_U are operators of the class, PT and its like a pointer to a member
+                if was and before.endswith(was) and not re.search(r'\?\?_?\Z|[PQRS]\Z', before[:-1]):
+                    again = re.search(r'%s\d+@' % was, line.group(0)[line.group(0).find('?'):])
+                    if again:                                  # U1@: the struct whose name stood before, by its number
+                        return names, [], 0, NO_RENAME + ('a @place line needs another letter and names a type by a back reference: '
+                                                          '%s may be %s') % (again.group(0), old)
+                    spans[a - 1] = (a - 1, a + len(old), now + new)
+                else:
+                    spans[a] = (a, a + len(old), new)
     return names, sorted(spans.values()), strings, ''
+
+
+def a_kind(kind):
+    return ('an ' if kind[0] in 'aeiou' else 'a ') + kind
 
 
 def rewrite(raw, header, types, from_include=None, root=None, rename=False):
@@ -192,7 +273,7 @@ def rewrite(raw, header, types, from_include=None, root=None, rename=False):
         info['skip'] = 'line ends the scanner does not keep in place (a lone or doubled carriage return)'
         return None, info
     if rename:
-        names, spans, strings, why = suffix_rename(norm, src, types)
+        names, spans, strings, why = suffix_rename(norm, src, types, header_kinds(header, types, root))
         if why:
             info.update(skip=why, renamed=names)
             return None, info
@@ -325,14 +406,27 @@ def declared(header, types, root=None):
     """{type: names its definition in the headers declares}"""
     key = (root or ROOT, header)
     if key not in _declared:
-        got = {}
+        got, kinds = {}, {}
         for rel in set(types.values()):
-            s = cxx.Source(read(os.path.join(INC, rel), root).decode('latin-1').replace('\r\n', '\n'))
-            for name, (_, body, _, _) in s.types.items():
+            s = cxx.Source(one_head(read(os.path.join(INC, rel), root).decode('latin-1').replace('\r\n', '\n')))
+            for name, (_, body, a, _) in s.types.items():
                 if types.get(cxx.bare(name)) == rel:
                     got[cxx.bare(name)] = {n for names, _ in cxx.members(body) for n in names}
-        _declared[key] = got
-    return _declared[key]
+                    kinds[cxx.bare(name)] = kind_at(s.mask, a)
+        _declared[key] = got, kinds
+    return _declared[key][0]
+
+
+def header_kinds(header, types, root=None):
+    """{type: class, struct, union or enum, as its definition in the headers says}"""
+    declared(header, types, root)
+    return _declared[(root or ROOT, header)][1]
+
+
+def kind_at(mask, a):
+    """The keyword of the type definition that starts at a."""
+    m = re.compile(r'\b(class|struct|union|enum)\b').search(mask, a, max(mask.find('{', a), a))
+    return m.group(1) if m else ''
 
 
 def candidates(types, folder='', listed=None, from_include=None, root=None, suffixed=False):
@@ -670,6 +764,59 @@ def identical_copies(folder='', minimum=2, share=0.5, root=None):
     return rows, dict(total), listed, known
 
 
+TYPE_WORDS = frozenset('unsigned signed int char short long float double void bool __int64 wchar_t __int8 __int16 __int32 '
+                       '__cdecl __stdcall __fastcall __thiscall'.split())
+PLAIN_WORDS = cxx.KEYWORDS | TYPE_WORDS | frozenset('__inline __w64 __unaligned'.split())
+CLASS_KEYS = ('class', 'struct', 'union', 'enum', 'typename')
+NAME = re.compile(r'[A-Za-z_]\w*\Z')
+
+
+def undefined_names(text, name):
+    """Names the definition of `name` uses and does not declare itself, sorted: what a header made of this text alone lacks.
+    Found by reading the tokens, not by parsing: a name counts as declared when it follows a class key, stands where a
+    declarator's name stands (after a type, `*`, `&`, `>` or `}` and before `; , ( ) [ = : {`; after a comma too, outside
+    parentheses and template arguments: `int a, b;`), or is an enumerator. A
+    qualified name is one name (std::vector). The type's own name is listed when the text is a specialisation of it
+    (`template <> struct Fill<0>`): the template itself is not in it."""
+    mask = PP.sub('', cxx.clean(text)[1])
+    toks = [''] + cxx.tokens(re.sub(r'\b__declspec\s*\([^()]*\)|\bthrow\s*\([^()]*\)', ' ', mask)) + ['']
+    declared, used, special = {name}, set(), set()
+    enum = [0]                                                 # per open brace: is it the body of an enum
+    round_, angle = 0, 0                                       # open ( and < of the statement so far
+    for i in range(1, len(toks) - 1):
+        t, prev, nxt = toks[i], toks[i - 1], toks[i + 1]
+        if t in (';', '{', '}'):
+            round_ = angle = 0
+        round_ += (t == '(') - (t == ')')
+        angle = max(angle + (t == '<' and bool(NAME.match(prev))) - (t == '>') - 2 * (t == '>>'), 0)
+        if t == '{':
+            k = i - 2 if NAME.match(prev) and prev != 'enum' else i - 1
+            enum.append(toks[k] == 'enum')
+        elif t == '}' and len(enum) > 1:
+            enum.pop()
+        if not NAME.match(t) or t in PLAIN_WORDS or prev in ('->', '.', '::'):
+            continue
+        if prev in ('const', 'volatile') and toks[i - 2] not in (',', '(', '<', ';', '{', '}', ''):
+            prev = toks[i - 2]                                 # Key const k, T *const p
+        if enum[-1] and prev in ('{', ','):
+            declared.add(t)
+        elif prev in CLASS_KEYS and not (NAME.match(nxt) and nxt not in PLAIN_WORDS) and nxt != '::':
+            declared.add(t)
+            if nxt == '<' and t == name:
+                special.add(t)
+        elif nxt in (';', ',', '(', ')', '[', '=', ':', '{', '>') and (
+                prev in ('*', '&', '>', '}', '~') or (NAME.match(prev) and (prev not in PLAIN_WORDS or prev in TYPE_WORDS))):
+            declared.add(t)
+        elif prev == ',' and nxt in (';', ',', '[', '=', ':') and not round_ and not angle:
+            declared.add(t)
+        else:
+            k = i
+            while toks[k + 1] == '::' and NAME.match(toks[k + 2]):
+                k += 2
+            used.add('::'.join(toks[i:k + 1:2]))
+    return sorted({u for u in used if u.split('::')[0] not in declared} | special)
+
+
 def draft_header(row, listed, known, root=None):
     """The text of a draft header for one row of identical_copies: the most common body as it stands in its first source,
     comments kept, address suffixes of all names taken away. Not compiled; the types it names are not declared in it."""
@@ -683,7 +830,11 @@ def draft_header(row, listed, known, root=None):
             '// then `./sc4 struct adopt run %s.h --rename-suffixed`: the object check decides, source by source.' % row['name']]
     if uses:
         head.append('// uses: ' + ', '.join('%s%s' % (u, '' if u in known else ' (no header yet)') for u in uses))
-    return '\n'.join(head) + '\n#pragma once\n\n' + cxx.bare_text(src.raw[a:e]).rstrip() + '\n'
+    body = cxx.bare_text(src.raw[a:e]).rstrip()
+    other = undefined_names(body, row['name'])
+    if other:
+        head.append('// Types that have to come from elsewhere: ' + ', '.join(other))
+    return '\n'.join(head) + '\n#pragma once\n\n' + body + '\n'
 
 
 def write_drafts(rows, listed, known, folder, root=None):

@@ -58,6 +58,15 @@ For every source that defines a type the header defines itself, the private defi
 includes) are taken out and the include put where the first one stood. Every other line keeps its bytes, line ending included; a
 blank line is dropped only where a definition went and one already stands before the gap.
 
+A header may write the head of a class once per branch of a conditional and the body once (`gzcom.h` does, for `cIGZUnknown`:
+`class __declspec(novtable) cIGZUnknown` under `#ifdef GZ_UNKNOWN_NOVTABLE`, `class cIGZUnknown` otherwise). Such a type counts
+as the header's when every branch holds only the head of one and the same name. Until this was read, a private `cIGZUnknown`
+stayed in the source next to the header's (C2011). Now it goes with the others, under the same conditions. With it, for
+`cRZString.h`, 104 of the 705 sources lose their private `cIGZUnknown` as well, and 170 sources that define `cIGZUnknown` and no
+type of the string headers are listed as "defines no type of this header itself, only of gzcom.h". The header gives the form
+without `novtable` unless the source defines `GZ_UNKNOWN_NOVTABLE` before the include; `adopt` does not add that line, so a source
+whose copy had `novtable` may come back DIFFERENT where it came back as an error before. The object check decides.
+
 `run` gives the rewritten text to the object check of `./sc4 struct check` (before: HEAD) without writing it, in batches. A source
 is written only when its verdict is EQUAL and the file still holds the bytes the rewrite was made from. No other file is touched at
 any time, so a run can be stopped or killed anywhere and leaves nothing to put back. Verdicts and the first difference go to
@@ -95,6 +104,11 @@ suffix. Of the 81,428 type definitions the scanner finds below `reconstruction/s
   the old type would point at nothing afterwards). In `// @place` lines the name inside a linker name is renamed too
   (`PAVcRZString_0067C510@@` becomes `PAVcRZString@@`), as uniqify did the other way round. String and character literals
   are not touched: they are bytes of the object. `plan` says how many sources have the name in a string.
+- A linker name of MSVC says with a letter before the name what a type is: `U` struct, `V` class, `T` union. Where the private
+  copy has another keyword than the header (`struct cRZString_00480400`, and `class cRZString` in the header), that letter
+  becomes the header's, in `// @place` lines and only directly before the renamed name: `UcRZString_00480400@@` becomes
+  `VcRZString@@`, while `U?$pair@...` and the letters of other types stay. `??U` and `??_U` before the name are operators
+  of the class and stay. Where both sides have the same keyword, no letter is touched.
 - Then the ordinary rewrite follows, with all its own reasons not to (namespace, `#if`, defined twice, own members).
 
 Not renamed, and so not taken, with the reason in `plan`:
@@ -107,6 +121,8 @@ Not renamed, and so not taken, with the reason in `plan`:
 | the suffixed name stands in a #define (or another preprocessor line) | the token is in a directive; a macro's text is not followed |
 | a macro may paste the suffixed name together | a `##` macro holds a piece the name starts or ends with |
 | a @place line where the name cannot be told from a longer one | `VcStr_00401000@` could be `V` + the type, or a type `VcStr_00401000` the file also has |
+| the header has another kind of type, and linker names have no letter to exchange | the copy is a struct, class or union and the header's type an enum, or the reverse: only `U`, `V` and `T` are exchanged |
+| a @place line needs another letter and names a type by a back reference | `U1@` in such a line is "the struct whose name stood before, number 1": it may be the renamed type, and which name a number means is not worked out |
 
 Names of another shape (`cRZString_0067C510_b`, two suffixes) keep the old reason.
 
@@ -117,6 +133,11 @@ everything kept in one run must agree (one name, one address: otherwise the late
 register` and a full build have to follow before the next run or a commit. An inline member that two sources define
 differently under what is now one name would link to one copy without a message; the agreement of names catches it when both
 are out of line at different addresses, the full build catches the rest. Expect most renamed sources to need `--new-names`.
+
+`reconstruction/decompiled.txt` holds the suffixed linker name as well (for 0x00480400, the line of
+`?_M_new_node@?$hashtable@U?$pair@$$CBIUcRZString_00480400@@...`). `adopt` does not write that file: after a run that kept
+renamed sources, `./sc4 struct register` has to follow, so that the table has the names the objects now have, and then the
+full build.
 
 None of this has been compiled: there was no build container where it was written. The tests use a stand-in for the object
 check. The first real run should be a small one (`--limit 20 --spread`), read as a diff, before `--new-names` is used at all.
@@ -135,6 +156,11 @@ Measured with `plan` on 30 December (read-only), sources that can be tried witho
 | the other 31 headers together | 2,602 | 2,698 | 96 |
 | all 38 headers that define a type (a source counts once per header) | 5,415 | 5,658 | 243 |
 | distinct sources | 1,709 | 1,779 | 70 |
+
+Since `cIGZUnknown` of `gzcom.h` is read as a type and the letters follow the header, the first three rows read: `cRZString.h`
+705, 751, 46; `models/RZString.h` 743, 790, 47; `cIGZString.h` 414, 426, 12 (the other four rows are as they were; the sums
+were not taken again). One source of `cRZString.h` has its `cIGZUnknown` under a suffixed name and now needs the flag. Of the
+50 sources of `cRZString.h` that need a rename, 14 get another letter in a `@place` line and 4 are refused for a back reference.
 
 25 more were refused by the rules above (12 two suffixed names, 11 collisions with a bare name, 2 in a `#define`). The gain is
 small for a reason: uniqify keeps names that come from include headers, so the types the shared headers already cover are
@@ -159,7 +185,12 @@ copies each), which a header removes cheaply but which the style rules want gone
 
 `--write DIR` writes the most common body of each printed name to `DIR/<name>.h`: the text of its first source in path order,
 comments kept, suffixes taken off, with a comment that says how many copies agree, where it came from and which other types
-it names (`// uses:`). It refuses a DIR below `reconstruction/include`. A draft is not a header of the build: it was never
+it names (`// uses:`: those that are listed or have a header). A line `// Types that have to come from elsewhere:` names
+everything the body uses and does not declare itself: types, the template a specialisation belongs to
+(`template <> struct Fill<0> {};` needs `Fill`), typedefs such as `uint32_t`, functions and macros an inline member calls.
+The list comes from reading the tokens, not from a compiler, so it can miss a name or hold one too many. Of the first 20
+drafts, 2 have such a line (`AllocHold.h`, `Fill.h`), of the first 300, 218.
+It refuses a DIR below `reconstruction/include`. A draft is not a header of the build: it was never
 compiled and declares nothing it uses. The way from a draft to a header is a person's: put it into `reconstruction/include`
 with what it needs, commit, then `adopt run <name>.h --rename-suffixed`; the object check says source by source whether the
 shared form holds. Equal text of two copies is no proof that the two were one type in the original; a generic name (`Node`,
