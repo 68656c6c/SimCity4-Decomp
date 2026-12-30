@@ -22418,6 +22418,7 @@ $L6758
 ?ApplyEffect_005E48F0_006FD970@@YAXPAV?$cSC4SimGrid_006FD970@E@@HPAV?$list@VcSC4ResponseCurve_006FD970@@V?$allocator@VcSC4ResponseCurve_006FD970@@@_STL@@@_STL@@MMM1MHI0PAV?$cSC4SimGrid_006FD970@G@@H@Z
 ?ApplyEntry@@YAXPAVcRZString@@0PAX@Z
 ?ApplyFakePerspective@cSC4FakePerspective_005AD890@@QAE_NMPAUcCameraView_005AD890@@PAUcFollowedObject_005AD890@@PAUcS3DVector3_005AD890@@PAM@Z
+?ApplyFakePerspective@cSC4ModelBasedParticlesEffect_005ADD50@@AAE_NMPBUSC4ViewUtilities_005ADD50@@PAUcSC4MBParticle_005ADD50@@AAUcS3DVector3_005ADD50@@AAM@Z
 ?ApplyFlagProps_0094C1A4@@YAXPAVcWinObj@@PAUPropBag@@_N@Z
 ?ApplyGridToGrid_0068C270_0068C270@@YAXPAV?$cISC4SimGrid_0068C270@F@@0P6AXPAFFH@ZH@Z
 ?ApplyGridToGrid_006B4710_006B4710@@YAXPAV?$cISC4SimGrid_006B4710@F@@PAV?$cISC4SimGrid_006B4710@G@@P6AXPAFGH@ZH@Z
@@ -33637,6 +33638,7 @@ $L6758
 ?DefaultText@Obj@@QAEPAXI@Z
 ?Define@cTexMgr@nSGLDX7@@QAE_NIIIIII@Z
 ?Define@cTexMgr_0088A900@nSGLDX7@@QAE_NIIIIII@Z
+?DeformModel@cS3DModelProcessor_005ADD50@@QAEXM@Z
 ?DeformModel@cSC4EffectsModelProcessor_005AC200@@QAEXM@Z
 ?Del0058CA30@PatD0058CA30@@QAEPAU1@E@Z
 ?Del00590080@PatD00590080@@QAEPAU1@E@Z
@@ -59394,6 +59396,7 @@ $L6758
 ?LightModel@Proc80_00803E10@@QAEXPAULd80_00803E10@@_N@Z
 ?LightModel@Proc80_00803E10_00616800@@QAEXPAULd80_00803E10_00616800@@_N@Z
 ?LightModel@cS3DModelProcessor_0046B8F0@@QAEXHH@Z
+?LightModel@cS3DModelProcessor_005ADD50@@QAEXPAXH@Z
 ?LightModelAmbient@cGDriver@nSGLDX7@@UAEXMMMM@Z
 ?LightModelAmbient@cGDriver@nSGLGL@@UAEXMMMM@Z
 ?Line@G107_0082C060@@QAEXHHHH@Z
@@ -64055,6 +64058,7 @@ $L6758
 ?ProcessLoadedCells@cSC4ModelBackgroundLoader_0048D800@@QAE_NXZ
 ?ProcessLoadedCells_0048E170@cSC4ModelBackgroundLoader_0048E170@@QAE_NXZ
 ?ProcessModelChangeQueue_007CA3D0@G991_Render_007CA3D0@@QAEXXZ
+?ProcessModelParticle@cSC4ModelBasedParticlesEffect_005ADD50@@AAEXPAUcSC4MBParticle_005ADD50@@MMAAUcS3DVector3_005ADD50@@AAUcS3DTransform_005ADD50@@@Z
 ?ProcessMonthlyCrimeStats@cSC4PoliceSimulator_006E2B50@@QAEXXZ
 ?ProcessMouseMessage@cGZWinMgrBase_009DB3CE@@UAE_NAAUcGZMessage@@@Z
 ?ProcessNext_00817600@cFileQueue_00817600@@AAEXXZ
@@ -69296,6 +69300,7 @@ $L6758
 ?Render@G991_Canvas@@QAEXPAUG991_Win@@HH@Z
 ?Render@cSC4PrimitivePool_005B3DA0@@QAEXPAVSC4DrawContext_005B3DA0@@@Z
 ?RenderActiveParticles@cSC4GeometrySourcedParticlesEffect@@QAEXPAVSC4DrawContext_005A6990@@@Z
+?RenderActiveParticles@cSC4ModelBasedParticlesEffect_005ADD50@@QAEXPAUSC4DrawContext_005ADD50@@@Z
 ?RenderActiveParticles@cSC4ParticlesEffect_005B3DA0@@QAEXPAVSC4DrawContext_005B3DA0@@@Z
 ?RenderActiveParticlesVB@cSC4GeometrySourcedParticlesEffect_005A77F0@@QAEXPAVSC4DrawContext_005A77F0@@@Z
 ?RenderActiveParticlesVB@cSC4ParticlesEffect_005B3DA0@@QAEXPAVSC4DrawContext_005B3DA0@@@Z
@@ -69597,6 +69602,7 @@ $L6758
 ?ResetShade@SC4DrawContext_00736790@@QAEXXZ
 ?ResetShade@SC4DrawContext_007FEA90@@QAEXXZ
 ?ResetShade@g22a_DC_0061A850@@QAEXXZ
+?ResetShading@SC4DrawContext_005ADD50@@QAEXXZ
 ?ResetSound@SM4F_004F8DD0@@QAE_NI@Z
 ?ResetState_00654710@cSC4UndergroundConnectionOccupant_00654710@@QAEXXZ
 ?ResetStuck_00572CF0@cSC4Automaton_00572CF0@@QAEXXZ
@@ -85842,6 +85848,7 @@ $L6758
 ?gLightChangeThreshold_007D9DF0@@3MA
 ?gLightRailBridge_00623310@@3UcSC4NetworkTypeInfo_00623310@@A
 ?gLightingManager_00758EA0@@3PAUcISC4LightingManager_00758EA0@@A
+?gLighting_005ADD50@@3PAXA
 ?gLighting_00B43DDC_005DF9E0@@3PAVcISC4Lighting_005DF9E0@@A
 ?gLimA_006A7020@@3IA
 ?gLimB_006A7020@@3IA
@@ -91097,6 +91104,7 @@ $L6758
 ?kVtbl4444@@3QBDB
 ?kWallTriangles@@3QBUcTriangleIndices@@B
 ?kWaterCellShrinkEffect_00529B80@@3PBDB
+?kWhite_005ADD50@@3UcS3DVector3_005ADD50@@B
 ?kWhite_00735F40@@3UcS3DVector3_00735F40@@B
 ?kWordEnds@@3VcRZString@@B
 ?kZeroF_b228c4_0053EE90@@3MA

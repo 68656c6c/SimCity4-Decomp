@@ -1,3 +1,5 @@
+"/alternatename:?Assign@G279SB_0066FA50@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
+"/alternatename:?Assign@G279SB_0066FBC0@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?Assign@G279SB_0066FD30@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?Assign@G279SB_0066FEA0@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?Assign@G279SB_00670010@@QAEXPBD0PAX@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
@@ -813,7 +815,3 @@
 "/alternatename:?BeginsWith@cLBItem@@QAE_NPBDI@Z=?BeginsWith@cRZString@@QAE_NPBDI@Z"
 "/alternatename:?BeginsWith@cRZString@@QBE_NPBDI@Z=?BeginsWith@cRZString@@QAE_NPBDI@Z"
 "/alternatename:?BendNormal_007D8550@cSC4LightingManager_007D8550@@QAE?AUcS3DVector3_007D8550@@PBU2@M@Z=?Bend@G228_007D68B0_007D68B0@@QAEXPAM0M@Z"
-"/alternatename:?BendShadowedNormal@cSC4LightingManager@@QAE?AUcS3DVector3_007D7F00@@ABU2@M@Z=?Bend@G228_007D68B0_007D68B0@@QAEXPAM0M@Z"
-"/alternatename:?BendShadowedNormal_007D8B20@cSC4LightingManager_007D8B20@@QAEPAUVec3_007D8B20@@PAU2@PBU2@M@Z=?Bend@G228_007D68B0_007D68B0@@QAEXPAM0M@Z"
-"/alternatename:?Bend_007D7840@C4_007D7840@@QAE?AUV3_7D7840_007D7840@@ABU2@M@Z=?Bend@G228_007D68B0_007D68B0@@QAEXPAM0M@Z"
-"/alternatename:?Bind@G287_Sc@@QAEDHH@Z=?Read@cRZFile@@UAE_NPAXI@Z"

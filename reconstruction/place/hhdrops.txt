@@ -19957,6 +19957,7 @@ $L6758
 ?ApplyCurve_006B5F20@@YAXPAFFPAVcSC4ResponseCurve_006B5F20@@@Z
 ?ApplyCurve_006B5F20@@YAXPAFMPAVcSC4ResponseCurve_006B5F20@@@Z
 ?ApplyEffect_005E48F0_006FD970@@YAXPAV?$cSC4SimGrid_006FD970@E@@HPAV?$list@VcSC4ResponseCurve_006FD970@@V?$allocator@VcSC4ResponseCurve_006FD970@@@_STL@@@_STL@@MMM1MHI0PAV?$cSC4SimGrid_006FD970@G@@H@Z
+?ApplyFakePerspective@cSC4ModelBasedParticlesEffect_005ADD50@@AAE_NMPBUSC4ViewUtilities_005ADD50@@PAUcSC4MBParticle_005ADD50@@AAUcS3DVector3_005ADD50@@AAM@Z
 ?ApplyImpulse_005BAB40@@YAXPAUBody_005BAB40@@0PAUVec2_005BAB40@@11@Z
 ?ApplyImpulse_005BAF30@@YAXPAUBody_005BAF30@@0PAUVec2_005BAF30@@11@Z
 ?ApplyLean_00569E70@cSC4Watercraft_00569E70@@QAEXPAUcS3DTransform_00569E70@@@Z
@@ -29648,6 +29649,7 @@ $L6758
 ?DefaultCellCompare_009ACED6@@YAHPAUcGridCell_009ACED6@@0@Z
 ?DefaultDebugStream@cGZFramework@@UAEPAVcIGZDebugStream@@XZ
 ?Define@cTexMgr@nSGLDX7@@QAE_NIIIIII@Z
+?DeformModel@cS3DModelProcessor_005ADD50@@QAEXM@Z
 ?Del1319e_0090cf63@@YAXPAX@Z
 ?Del1@@YAXPAX@Z
 ?Del2@@YAXPAX@Z
@@ -44813,6 +44815,7 @@ $L6758
 ?LightEnable@cNullDevice7@nSGLDX7@@UAGJII@Z
 ?LightModel@Proc80_00803E10_00616800@@QAEXPAULd80_00803E10_00616800@@_N@Z
 ?LightModel@cS3DModelProcessor_0046B8F0@@QAEXHH@Z
+?LightModel@cS3DModelProcessor_005ADD50@@QAEXPAXH@Z
 ?LightModelAmbient@cGDriver@nSGLDX7@@UAEXMMMM@Z
 ?Line_0067C240@G218Lex_0067E0B0@@QAE_NPAPAD0@Z
 ?Line_66DF60@@YAXHHPAXIPAUStr@@H@Z
@@ -47803,6 +47806,7 @@ $L6758
 ?ProcessKeyUp@cRZKeyboard@@UAEXI@Z
 ?ProcessLoadedCells_0048E170@cSC4ModelBackgroundLoader_0048E170@@QAE_NXZ
 ?ProcessModelChangeQueue_007CA3D0@G991_Render_007CA3D0@@QAEXXZ
+?ProcessModelParticle@cSC4ModelBasedParticlesEffect_005ADD50@@AAEXPAUcSC4MBParticle_005ADD50@@MMAAUcS3DVector3_005ADD50@@AAUcS3DTransform_005ADD50@@@Z
 ?ProcessNext_00817600@cFileQueue_00817600@@AAEXXZ
 ?ProcessTwoGridsWithCallback_006B5F20@@YAXPAV?$cSimGrid_006B5F20@F@@0P6AXPAFFPAVcSC4ResponseCurve_006B5F20@@@Z2@Z
 ?ProcessTwoGridsWithCallback_006B5F20@@YAXPAV?$cSimGrid_006B5F20@F@@PAV?$cSimGrid_006B5F20@C@@P6AXPAFCPAVcSC4ResponseCurve_006B5F20@@@Z3@Z
@@ -51535,6 +51539,7 @@ $L6758
 ?ResetShade@SC4DrawContext_00736790@@QAEXXZ
 ?ResetShade@SC4DrawContext_007FEA90@@QAEXXZ
 ?ResetShade@g22a_DC_0061A850@@QAEXXZ
+?ResetShading@SC4DrawContext_005ADD50@@QAEXXZ
 ?ResetState_00654710@cSC4UndergroundConnectionOccupant_00654710@@QAEXXZ
 ?ResetStuck_00572CF0@cSC4Automaton_00572CF0@@QAEXXZ
 ?ResetSurfaces@cWinRasterDriver_008E12A0@@QAEXXZ
@@ -63491,6 +63496,7 @@ $L6758
 ?gLightChangeThreshold_007D9DF0@@3MA
 ?gLightRailBridge_00623310@@3UcSC4NetworkTypeInfo_00623310@@A
 ?gLightingManager_00758EA0@@3PAUcISC4LightingManager_00758EA0@@A
+?gLighting_005ADD50@@3PAXA
 ?gLighting_00B43DDC_005DF9E0@@3PAVcISC4Lighting_005DF9E0@@A
 ?gLimA_006A7020@@3IA
 ?gLimB_006A7020@@3IA
@@ -68497,6 +68503,7 @@ $L6758
 ?kVtbl4444@@3QBDB
 ?kWallTriangles@@3QBUcTriangleIndices@@B
 ?kWaterCellShrinkEffect_00529B80@@3PBDB
+?kWhite_005ADD50@@3UcS3DVector3_005ADD50@@B
 ?kWhite_00735F40@@3UcS3DVector3_00735F40@@B
 ?kWordEnds@@3VcRZString@@B
 ?kZeroF_b228c4_0053EE90@@3MA
