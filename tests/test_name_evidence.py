@@ -22,7 +22,7 @@ def data(claims, slots=(), pops=None, args=None, header=None):
     d = sources.Data()
     d.claims, d.slots = {VA: [(n, g, k, '::'.join(n), '') for n, g, k in claims]}, {VA: list(slots)} if slots else {}
     d.size, d.tables, d.base, d.refuted = {VA: (10, 'game')}, {}, {}, {}
-    d.pops, d.args, d.header = {VA: {pops}} if pops is not None else {}, args or {}, {}
+    d.pops, d.args, d.header, d.mac64 = {VA: {pops}} if pops is not None else {}, args or {}, {}, {}
     d.places, d.above, d.exe = collections.defaultdict(set), {}, True
     for (i, s), (m, n) in (header or {}).items():
         d.header[i, s] = m, '', n
@@ -125,6 +125,48 @@ class Grades(unittest.TestCase):
             self.assertEqual(state((T, 'Class_00A10000', 7, set()), base=base), 'original')
         self.assertEqual(state((T, 'Class_00A10000', 7, set()), name=('cFoo', 'AddRef')), 'original')
         self.assertEqual(state((T, 'cBar', 7, {'IsEqual'}), name=('cFoo', 'Release')), 'shared')
+
+    def test_the_64_bit_mac_edition(self):
+        def best(*claims, args=None, plain=False, **k):
+            m = data(claims, **k)
+            m.rates.update({'64-bit Mac pair': (.95, 80, 24, 90, 99), 'another Mac pairing and 64-bit Mac pair': (.99, 265, 66, 99, 100)})
+            m.d.mac64 = {VA: args}
+            m.d.slots = {} if plain else {VA: [('00A00000', 3, 'cFoo', '')]}
+            c = m.candidates(VA)
+            return c[0]['name'], c[0]['situation'], c[0]['grade'], m.state(VA, c)
+        A, W, NEW, OLD = (FOO, 'A', 'anchor'), (FOO, 'W', 'fp'), ('cFoo', '='), ('cBar', '=')
+        self.assertEqual(best((FOO, 'M', 'code'))[1:3], ('64-bit Mac pair', 'likely'))
+        self.assertEqual(best((FOO, 'M', 'position'))[2], 'open')
+        self.assertEqual(best((FOO, 'M', 'code'), plain=True)[1:], ('plain function, 64-bit Mac pair', 'estimated', 'estimated'))   # nothing can judge it
+        self.assertEqual(best((BAR, 'W', 'fp'), (FOO, 'M', 'code'), plain=True)[2], 'estimated')
+        self.assertEqual(best((FOO, 'W', 'fp'), (FOO, 'M', 'code'), plain=True)[2], 'certain')
+        old, later = ('', 'ToUint32'), ('', 'ToUintPtr')                                     # renamed for the 64-bit program
+        self.assertEqual(best((old, 'W', 'string'), (later, 'M', 'code'), plain=True)[:2], (old, 'unique text or constant'))
+        self.assertEqual(best(W, (FOO, 'M', 'code'))[1:3], ('another Mac pairing and 64-bit Mac pair', 'certain'))
+        self.assertEqual(best(W, (FOO, 'M', 'position'))[1], best(W)[1])                    # position proves nothing
+        self.assertEqual(best((FOO, 'W', 'string'), (FOO, 'M', 'code'))[1], 'unique text or constant')      # the same text, one vote
+        self.assertEqual(best(A, W, (FOO, 'M', 'code')), best(A, W))                         # one Mac port: no more than two pairings are worth
+        self.assertEqual(best(A, W, (BAR, 'M', 'code'))[3], 'disputed')
+        self.assertEqual(best(A, (BAR, 'M', 'position'))[:2], (FOO, 'archive pair'))
+        self.assertEqual(best(W, (BAR, 'M', 'code'))[:3], (BAR, '64-bit Mac pair, another weak Mac pairing disagrees', 'likely'))
+        self.assertEqual(best((OLD, 'W', 'fp'), (NEW, 'M', 'code'))[0], NEW)                 # constructors of two classes do not agree
+        # its own symbol says which overload it is
+        self.assertEqual(best((FOO, 'M', 'code'), args=8, pops=8)[1], '64-bit Mac pair')
+        self.assertEqual(best((FOO, 'M', 'code'), args=4, pops=8)[1], 'pops 4 bytes more than the arguments')
+        self.assertEqual(best((FOO, 'M', 'code'), args=8, pops=0, plain=True)[1], 'plain function, 64-bit Mac pair')     # a plain function: its caller pops
+        self.assertEqual(best(A, (BAR, 'M', 'code'), args=4, pops=8)[:2], (FOO, 'archive pair'))             # wrong itself, no objection
+
+    def test_the_64_bit_mac_table(self):
+        rows, known = list(sources.table('names/mac64_pairs.tsv')), {r['va'] for r in sources.table('work/fndb.tsv')}
+        self.assertEqual(len({r['va'] for r in rows}), len(rows))
+        plain = [r for r in rows if sources.split(r['mac_name'])[1] not in ('~', '=')]       # those have several symbols with one name
+        self.assertEqual(len({(r['mac_name'], r['source_file']) for r in plain}), len(plain))
+        for r in rows:
+            self.assertIn(r['va'], known)
+            self.assertEqual(list(r), ['va', 'mac_name', 'source_file', 'score', 'clues'])
+            self.assertTrue(sources.split(r['mac_name'])[1] and r['score'].isdigit(), r)
+            self.assertRegex(r['source_file'], r'(?i)^[\w /.+-]+\.(cpp|c)$')
+            self.assertLessEqual(set(r['clues'].split(',')), {'file', 'slot', 'text', 'constant', 'calls', 'callers'})
 
     def test_estimated_is_kept_apart(self):
         m = data([(FOO, 'W', 'fp')])

@@ -6,9 +6,12 @@ claim comes from. Two claims of one group never count twice, and our own source 
     bytes    B  published library source that compiles to the same bytes        reconstruction/place/libs/ranges.txt
     archive  A  paired with the Mac builds by the class table archive           work/gx/classtables
     x86      W  paired with the Mac x86 build by our own matching               work/gx/winmac.tsv
+    mac64    M  paired with the 64-bit Mac edition by alfrothull (issue #169)   names/mac64_pairs.tsv
     text     X  a text the function uses names it                               the executable
     header   G  gzcom-dll header of the interface slot                          work/gx/classtables
     lua      L  registered with Lua under this name                             the executable
+
+A, W and M are the same Mac port, paired in three ways. They cannot confirm each other's names, only that the right functions were paired.
 
 The executable (work/reference.exe) also tells how many bytes of arguments a function pops. Without it, or without the Python
 package capstone, these checks are left out, `Data.exe` is False and the command says so. Everything is kept in .local/names/ and computed again when an input changes.
@@ -24,12 +27,13 @@ import struct
 import vnames
 
 ROOT = vnames.ROOT
-GROUPS = {'B': 'library source', 'A': 'class table archive (Mac builds)', 'W': 'Mac x86 build', 'X': 'text in the executable', 'G': 'gzcom-dll header', 'L': 'Lua registration'}
+GROUPS = {'B': 'library source', 'A': 'class table archive (Mac builds)', 'W': 'Mac x86 build', 'M': '64-bit Mac edition', 'X': 'text in the executable', 'G': 'gzcom-dll header', 'L': 'Lua registration'}
 KINDS = {'string': 'same unique text', 'const': 'same unique constant', 'vtable': 'slot order', 'fp': 'similar body', 'calls': 'order of calls', 'anchor': 'paired',
          'anchor+': 'paired in a later round', 'aligned': 'by position in the table', 'bytes': 'same bytes', 'header': 'method of this slot',
-         'header-doubtful': 'method of this slot, but the class does not have this interface', 'lua': 'registered under this name', 'text': 'prints it'}
+         'header-doubtful': 'method of this slot, but the class does not have this interface', 'lua': 'registered under this name', 'text': 'prints it',
+         'code': 'similar texts, constants or calls', 'position': 'by source file and slot only'}
 MIN_BYTES = 48                  # shorter library functions have the same bytes as many others
-INPUTS = ['work/gx/winmac.tsv', 'work/fndb.tsv', 'reconstruction/decompiled.txt', 'reconstruction/place/libs/ranges.txt'] + [
+INPUTS = ['work/gx/winmac.tsv', 'names/mac64_pairs.tsv', 'work/fndb.tsv', 'reconstruction/decompiled.txt', 'reconstruction/place/libs/ranges.txt'] + [
     'work/gx/classtables/' + f for f in ('fnslots.tsv', 'pureslots.tsv', 'names.tsv', 'interfaces.tsv', 'vtables.tsv', 'archive/mac/hierarchy.tsv', 'archive/ppc/hierarchy.tsv')]
 PLACED = re.compile(r'([0-9A-F]{8}) ([0-9A-F]+) text\s+#\s+(\S+)\s+(src/\S+)')
 
@@ -110,6 +114,11 @@ def parts(method):
 def same(a, b):
     """The same method name; the class may differ (a base, an interface), and a leading underscore does not count."""
     return a[1].lstrip('_') == b[1].lstrip('_')
+
+
+def agree(a, b):
+    """Like `same`, but constructors and destructors, which are all called alike, need the same class"""
+    return same(a, b) and (a[1] not in ('~', '=') or a[0] == b[0])
 
 
 def stack(args):
@@ -266,6 +275,12 @@ def build(exe_file):
     d.refuted = {va: names - is_[va] for va, names in was_.items() if names - is_[va]}
     for r in table('work/gx/winmac.tsv'):
         claim(r['win_va'], 'W', re.sub(r'\d+$', '', r['method']), r['mac_name'], 'Mac %s' % r['mac_va'])
+    d.mac64 = {}                                               # function -> bytes of arguments of its Mac overload
+    for r in table('names/mac64_pairs.tsv'):
+        clues = set(r['clues'].split(',')) - {'file', 'slot'}
+        claim(r['va'], 'M', 'code' if clues else 'position', r['mac_name'], r['source_file'])
+        _, method, args = vnames.split_signature(r['mac_name'])
+        d.mac64[r['va']] = stack(args) if method != '~' else None   # the function in the table also gets a flag
     d.pure = collections.defaultdict(set)                      # (interface, slot) -> Mac names of the pure virtual
     cls = {}
     for r in table('work/gx/classtables/vtables.tsv'):

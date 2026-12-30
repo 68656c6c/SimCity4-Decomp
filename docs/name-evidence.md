@@ -37,36 +37,61 @@ Sources that may have copied each other count as one group.
 | Library source, same bytes | `reconstruction/place/libs/ranges.txt` | the published source of each library, under its own licence |
 | Class table archive, Mac builds | `work/gx/classtables/` | in part GPL-3.0 (DeSCAi4, OpenSC4), in part symbols of the Mac build; see its [README](../work/gx/classtables/README.md) |
 | Mac x86 build | `work/gx/winmac.tsv` | our own pairing of functions; the names are symbols of the Mac build |
+| 64-bit Mac edition | `names/mac64_pairs.tsv` | pairing of 9,627 functions by alfrothull (issue #169); the names are symbols of Aspyr's version 1.2.1 |
 | Header of the interface | `work/gx/classtables/interfaces.tsv` | gzcom-dll, LGPL-2.1 |
 | Texts and Lua registration | read from `work/reference.exe` | your own copy of the game |
 
 The tool also checks whether the arguments fit what the function pops, whether the header has the name in another slot, and whether functions
-of the same class are next to it. Not used: names of members, parameters and locals (no source here), and the Mac debug data, which is not in the repository.
+of the same class are next to it. Not used: names of members, parameters and locals (no source here).
+
+**The three Mac sources are one witness.** They come from the same Mac port. When two of them agree, that shows that the right functions were
+paired, not that the name is right. So no name gets a better grade for a third agreement, and a pairing that used the same unique text as another
+does not confirm it.
+
+The 64-bit table counts as follows:
+
+- A pair with a similar text, constant or call is enough for a grade. A pair by source file and slot alone is not: overloads stand in another order in
+  the tables of the two programs.
+- Its symbols have parameter types, so the arguments of the right overload are checked. If they do not fit, the pair is no objection to another name.
+- Constructors and destructors agree only when the class is the same too.
+- It lists one Mac function per address. Where one body serves several functions, see below.
+- `source_file` is a candidate for the original translation unit. `show` prints it; nothing is moved because of it. The pairing used the files as a
+  clue, so the table cannot prove them.
 
 ## How often a name is right
 
 One source was hidden and used as judge: the library source, the headers, or functions with a unique text or constant. "Right" means the same method name.
-The range is 95%, drawn by class because errors come in runs. All rows are in
+The range is 95%, drawn by class because errors come in runs. Texts and constants do not judge functions of the 64-bit table, which used them too. All rows are in
 `names/measured.tsv`; `measure` computes them again.
 
 | Situation | Right | Range |
 |---|---|---|
-| One Mac pairing and the header agree | 178 of 180, 98.9% | 96-100% |
-| Both Mac pairings agree | 442 of 451, 98.0% | 96-100% |
-| Archive pair alone | 661 of 682, 96.9% | 94-99% |
+| 64-bit Mac pair and another Mac pairing agree | 264 of 265, 99.6% | 99-100% |
+| Archive and Mac x86 agree | 443 of 452, 98.0% | 95-100% |
+| One Mac pairing and the header agree | 44 of 46, 95.7% | 87-100% |
 | Mac x86, unique text or constant | 61 of 64, 95.3% | 88-100% |
-| Mac x86, similar body | 209 of 220, 95.0% | 92-98% |
-| Mac pairing and Lua name | 39 of 42, 92.9% | 84-100% |
-| Archive pair, another name also proposed | 35 of 42, 83.3% | 55-100% |
-| Mac x86, order of calls or slots | 119 of 151, 78.8% | 70-86% |
-| Archive, paired in a later round | 50 of 82, 61.0% | 41-81% |
-| Arguments do not fit | 4 of 32 | too few |
+| 64-bit Mac pair alone | 76 of 80, 95.0% | 90-99% |
+| Mac x86, similar body, alone | 88 of 93, 94.6% | 88-98% |
+| Mac pairing and Lua name | 39 of 42, 92.9% | 83-100% |
+| Archive pair alone | 268 of 289, 92.7% | 86-98% |
+| Archive pair, another name also proposed | 33 of 40, 82.5% | 56-100% |
+| Mac x86, order of calls or slots, alone | 66 of 94, 70.2% | 61-79% |
+| Archive, paired in a later round | 31 of 57, 54.4% | 29-80% |
+| 64-bit Mac pair by position only | 7 of 11 | too few |
+| Arguments do not fit | 2 of 28 | too few |
 
 Rarer situations have a grade with a stated reason instead of a rate (`NOTE` in `tools/nameproof/model.py`).
 
 ## Limits
 
-- **Nothing can judge ordinary game functions** (not virtual, not library). 2,189 of them have a similar Mac function and a fitting class. We estimate 88-99% right. They are the "estimated" ones.
+- **No judge outside the Mac port knows ordinary game functions** (not virtual, not library). Where the 64-bit table and another Mac pairing agree, they
+  get the rate measured elsewhere. **An ordinary function that rests on the 64-bit table alone stays "estimated" until something judges that kind directly.**
+  In support of the table: of 18 first names in the table that Lua also knows, 17 have the same words,
+  and in a random sample of 26 first names read against the Windows code 21 fit, none was wrong and 5 could not be decided (one reader, a model).
+- 656 functions with a similar function in the Mac x86 build and a fitting class are not in the table. We estimate 88-99% right. They are "estimated" too.
+- The 64-bit edition is later than the game, and one name is known to have changed for it: `RZConvertToUint32A` is `RZConvertToUintPtrA` there. A 64-bit
+  name with `IntPtr` in it is therefore no objection to the name of another Mac build.
+- Known errors of the 64-bit table: a small function inside a larger one (`aux_do` for `lua_dofile`), and a `GZCOM_Create...` function for the constructor.
 - The judges are library code and virtual functions. Rates may be lower elsewhere, and errors that two sources share stay invisible.
 - "Mac x86, similar body" and "Mac pairing and Lua name" were measured almost only on library code.
 - Several situations rest on fewer than 40 cases or on a few classes.

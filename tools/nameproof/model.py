@@ -13,22 +13,28 @@ import re
 import zlib
 
 from . import sources
-from .sources import same, split
+from .sources import agree, same, split
 
-VERSION = 2                                                    # goes up when a rule or grade changes: figures are not comparable then
+VERSION = 3                                                    # goes up when a rule or grade changes: figures are not comparable then
 MEASURED = sources.path('names/measured.tsv')
 MIN = 40                                                       # fewer cases: no percentage
 SMALL = 40                                                     # bytes; a larger body in two classes does the same thing in both
 GRADES = ['certain', 'likely', 'estimated', 'open', 'words', 'described', 'doubtful', 'none']
 AVAILABLE = ('certain', 'likely')
+PORTED = re.compile(r'[Ii]ntPtr')                               # integers of pointer size: names given when the game became a 64-bit program
 FOR, AGAINST = 7.7, 0.2                                        # how one reader changes the odds (cautious end of the blind test)
 NOTE = {                                                       # situations without a usable measurement
     'library bytes': ('certain', 'compiled from the published source to the same bytes'),
     'both Mac pairings and header': ('certain', 'at least as good as both Mac pairings'),
-    'interface header only': ('likely', '12 of 12, too few for a rate'),
+    'interface header only': ('likely', '10 of 10, too few for a rate'),
     'interface header, the others name another slot': ('likely', 'a shifted table row; where the argument count can decide, the header was right 11 of 11 times'),
-    'calls or slot order, class fits neighbours': ('likely', '19 of 20, too few for a rate'),
-    'similar body, class fits neighbours': ('likely', '19 of 21, too few for a rate'),
+    'calls or slot order, class fits neighbours': ('likely', '9 of 9, too few for a rate'),
+    'similar body, class fits neighbours': ('likely', '7 of 9, too few for a rate; with all similar bodies 95 of 102'),
+    'plain function, 64-bit Mac pair': ('estimated', '95% on library and virtual functions, no judge for plain game functions'),
+    '64-bit Mac pair, another weak Mac pairing disagrees': ('likely', '13 of 13, too few for a rate'),
+    '64-bit Mac pair, other name proposed': ('open', 'not measured'),
+    '64-bit Mac pair, by position only': ('open', '7 of 11, too few for a rate; overloads stand in another order in the two programs'),
+    'later round and 64-bit Mac pair': ('open', '9 of 14, too few for a rate; both can follow the same slot order'),
     'names itself in a text': ('likely', 'where the Mac symbol is known, 9 of 11 texts name the same method and 6 of 11 spell it so'),
     'plain function, similar body, class fits neighbours': ('estimated', 'estimate 88-99%, no judge for plain game functions'),
     'plain function, call order, class fits neighbours': ('open', 'estimate 61-99%'),
@@ -40,14 +46,14 @@ NOTE = {                                                       # situations with
     'interface header, other name proposed': ('open', 'not measured'),
     'unique text or constant, something against': ('open', 'not measured'),
     'archive pair, corrected since': ('doubtful', 'the table row was off, and we corrected it: the name belongs to another slot'),
-    'archive, by position only': ('open', '8 of 12, too few for a rate'),
-    'weak Mac pairing, class does not fit neighbours': ('open', '14 of 16, but only 2 classes'),
-    'weak Mac pairing, other name proposed': ('doubtful', '10 of 34'),
+    'archive, by position only': ('open', '7 of 11, too few for a rate'),
+    'weak Mac pairing, class does not fit neighbours': ('open', '13 of 15, but only 2 classes'),
+    'weak Mac pairing, other name proposed': ('doubtful', '10 of 44'),
     'name of another slot in the header': ('doubtful', 'a shifted or swapped table row'),
     'header of an interface the class does not have': ('doubtful', 'the table row belongs to another interface'),
     'contradicted by the executable': ('doubtful', 'library bytes or the Lua name say otherwise'),
-    'pops 4 bytes more than the arguments': ('open', '4 of 12; a function that returns a struct pops 4 bytes more, a wrong name can too'),
-    'arguments do not fit': ('doubtful', '4 of 32'),
+    'pops 4 bytes more than the arguments': ('open', '5 of 15; a function that returns a struct pops 4 bytes more, a wrong name can too'),
+    'arguments do not fit': ('doubtful', '2 of 28'),
     'Lua name only': ('words', 'the spelling is not known'),
     'nothing': ('none', 'no evidence of an original name'),
 }
@@ -134,13 +140,17 @@ class Model:
             return []
         return sorted({s for i, _, _ in r for s in self.d.places[i, name[1]]})
 
-    def needs(self, va, name, header=True):
+    def needs(self, va, name, header=True, mac=True):
         """Bytes of arguments the name asks for, as far as known"""
         h = {self.d.header[i, s][2] for i, s, m in self.rows(va) if m == name[1] and (i, s) in self.d.header} if header else set()
-        return h or self.d.args.get(name, set())
+        own = self.d.mac64.get(va) if mac and any(c[1] == 'M' and agree(c[0], name) for c in self.d.claims.get(va, ())) else None
+        if own is None:
+            return h or self.d.args.get(name, set())
+        # this symbol says which overload it is. A plain function pops nothing, its caller does
+        return h if va not in self.d.slots and self.d.pops.get(va) == {0} else h | {own}
 
-    def fits(self, va, name, header=True):
-        q, p = self.needs(va, name, header), self.d.pops.get(va)
+    def fits(self, va, name, header=True, mac=True):
+        q, p = self.needs(va, name, header, mac), self.d.pops.get(va)
         return None if not p or not q or None in q else bool(q & p)
 
     @staticmethod
@@ -154,11 +164,15 @@ class Model:
         """hide: a group of claims that is not looked at (used for measuring)"""
         cs = [c for c in self.d.claims.get(va, ()) if c[1] not in hide]
         have, against = {}, set()
-        for g in 'BAWXG':
+        header, mac = 'G' not in hide, 'M' not in hide
+        for g in 'BAWMXG':
             mine = [c for c in cs if c[1] == g]
-            yes = [c for c in mine if same(c[0], name)]
+            yes = [c for c in mine if (agree if g == 'M' else same)(c[0], name)]
             if yes:
                 have[g] = yes[0][2]
+            elif g == 'M' and mine and ('A' in have and mine[0][2] == 'position' or PORTED.search(mine[0][0][1])
+                                        or self.fits(va, mine[0][0], header, mac) is False):
+                continue                                       # weaker than the archive, renamed later, or wrong itself
             elif mine and g != 'X':                            # the texts are often out of date
                 against.add(g)
         lua = [c for c in cs if c[1] == 'L']
@@ -167,22 +181,22 @@ class Model:
         elif lua:
             against.add('L')
         a, w, g = have.get('A', ''), have.get('W', ''), have.get('G', '')
-        header = 'G' not in hide
+        x = have.get('M', '')
         if a and not hide and name[1].lstrip('_') in self.d.refuted.get(va, ()):    # for measuring the archive stays as it came
-            if not w and not g:
+            if not w and not g and not x:
                 return 'archive pair, corrected since'
             a = ''
         if 'B' in have:
             return 'library bytes'
-        if self.fits(va, name, header) is False:
-            more = min(self.d.pops[va]) - max(self.needs(va, name, header))
+        if self.fits(va, name, header, mac) is False:
+            more = min(self.d.pops[va]) - max(self.needs(va, name, header, mac))
             return 'pops 4 bytes more than the arguments' if more == 4 else 'arguments do not fit'
         if header and self.elsewhere(va, name):
             return 'name of another slot in the header'
-        if g == 'header-doubtful' and (a or w):
+        if g == 'header-doubtful' and (a or w or x):
             g = ''
-        rivals = [c[0] for c in cs if c[1] in 'AW' and not same(c[0], name)]
-        if g == 'header' and not a and not w and rivals and all(self.elsewhere(va, r) for r in rivals):
+        rivals = [c[0] for c in cs if c[1] in 'AWM' and not same(c[0], name)]
+        if g == 'header' and not a and not w and not x and rivals and all(self.elsewhere(va, r) for r in rivals):
             return 'interface header, the others name another slot'
         if a and w and g:
             return 'both Mac pairings and header'
@@ -190,20 +204,33 @@ class Model:
             return 'both Mac pairings, something against' if against else 'both Mac pairings'
         if against & {'B', 'L'}:
             return 'contradicted by the executable'
-        if (a or w) and g:
+        if (a or w or x) and g:
             return 'one Mac pairing and header'
         if (a or w) and 'L' in have:
             return 'Mac pairing and Lua name'
+        if x == 'code' and (a in ('anchor', 'aligned') or w in ('fp', 'calls', 'vtable')) and not against:
+            return 'another Mac pairing and 64-bit Mac pair'
         if w in ('string', 'const'):
             return 'unique text or constant, something against' if against else 'unique text or constant'
+        if a == 'anchor+' and x and not against:
+            return 'later round and 64-bit Mac pair'
         if a == 'anchor+':
             return 'archive pair of a later round'
         if a == 'anchor':
             return 'archive pair, other name proposed' if against else 'archive pair'
         if w and against:
             return 'weak Mac pairing, other name proposed'
+        plain = va not in self.d.slots and not any(c[1] == 'B' for c in self.d.claims[va])
+        if x and against:
+            others = {c[1:3] for c in cs if c[1] in 'AWG' and not same(c[0], name)}
+            weak = len(others) == 1 and others <= {('W', 'fp'), ('W', 'calls'), ('W', 'vtable'), ('A', 'aligned')}
+            if weak and x == 'code':
+                return 'plain function, 64-bit Mac pair' if plain else '64-bit Mac pair, another weak Mac pairing disagrees'
+            return '64-bit Mac pair, other name proposed'
+        if x and not a and not w:
+            return '64-bit Mac pair, by position only' if x != 'code' else 'plain function, 64-bit Mac pair' if plain else '64-bit Mac pair'
         near = self.neighbours(va, name[0])
-        if w and va not in self.d.slots and name[0] and not any(c[1] == 'B' for c in self.d.claims[va]):
+        if w and plain and name[0]:
             return 'plain function, %s, class %s' % ('similar body' if w == 'fp' else 'call order',
                                                      {True: 'fits neighbours', False: 'does not fit neighbours', None: 'cannot be checked'}[near])
         if w and near is False:
@@ -233,7 +260,9 @@ class Model:
         """[dict(name, situation, grade, rate, basis, yes, no, readers, split)], best first. statements: records about this function"""
         names, rank = {}, {}                                   # one candidate per method, spelled as in the best source
         for c in self.d.claims.get(va, ()):
-            k, r = c[0][1].lstrip('_'), 'BAWXG'.find(c[1])
+            k, r = c[0][1].lstrip('_'), 'BAWMXG'.find(c[1])
+            if c[1] == 'M' and k in names and not agree(names[k], c[0]):
+                k += c[0][0]                                   # the constructor of another class
             if r >= 0 and (k not in names or r < rank[k]):
                 names[k] = c[0] if c[1] != 'G' else (min(x[2] for x in self.d.slots[va]), c[0][1])
                 rank[k] = r
@@ -248,7 +277,7 @@ class Model:
         grade, rate, basis = self.grade(t)
         yes, no = [], []
         for c in self.d.claims.get(va, ()):
-            ok = self.lua(c[3], n) if c[1] == 'L' else same(c[0], n)
+            ok = self.lua(c[3], n) if c[1] == 'L' else (agree if c[1] == 'M' else same)(c[0], n)
             (yes if ok else no).append((sources.GROUPS[c[1]] + ', ' + sources.KINDS.get(c[2], c[2]), c[3], c[4]))
         f = self.fits(va, n)
         if f is not None:
@@ -307,9 +336,11 @@ def cases(m):
             if len(truth) != 1:
                 continue
             t = truth.pop()
+            if judge == 'unique' and any(c[1] == 'M' for c in cs):
+                continue                                       # that pairing used the same texts
             if t[1] in ('~', '='):
                 continue
-            for n in {c[0] for c in cs if c[1] in 'AWG' and c[1] != hide and c[0][1] not in ('~', '=')}:
+            for n in {c[0] for c in cs if c[1] in 'AWMG' and c[1] != hide and c[0][1] not in ('~', '=')}:
                 cls = m.d.slots[va][0][2] if va in m.d.slots else cs[0][4].split(',')[0] + va[:5]
                 out.append((judge, cls, m.situation(va, n, hide), same(n, t)))
     return sorted(out)
