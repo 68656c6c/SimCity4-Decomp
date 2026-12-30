@@ -3,7 +3,7 @@
 // "GZLua5 script error" report (thread id, error type, message) in a
 // cRZString; the release build does nothing with it.
 #include <string>
-#include "gzcom.h"
+#include "cIGZLua5Thread.h"
 
 // (local copy of cIGZString/cRZString: here Sprintf returns the string,
 // the caller reads the result through it)
@@ -79,24 +79,8 @@ protected:
 	uint32_t refCount;
 };
 
-class cIGZLua5Thread_008B9360
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual int GetID();   // +0x28
-};
-
 #pragma code_seg(".text$008B9360")
-void default_error_reporter_008B9360(cIGZLua5Thread_008B9360 *thread, int errorType, const char *message)
+void default_error_reporter_008B9360(cIGZLua5Thread *thread, int errorType, const char *message)
 {
 	cRZString report("GZLua5 script error !\n\n");
 	cRZString typeName("Unknown\n");

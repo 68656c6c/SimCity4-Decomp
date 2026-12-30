@@ -5,7 +5,8 @@
 // (Interface names are inferred.)
 #define GZ_UNKNOWN_NOVTABLE
 #include <string>
-#include "gzcom.h"
+#include "cIGZLua5Thread.h"
+#include "cRZUnknown.h"
 
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
@@ -95,60 +96,10 @@ private:
 	uint32_t refCount;
 };
 
-struct lua_State_00881260;
-typedef int (__cdecl *lua_CFunction)(lua_State_00881260 *);
 extern const char *kLuaEntryKey_00881260;   // 0x00B12270
 
-enum { kLuaTypeNil = 0, kLuaTypeBoolean = 1, kLuaTypeNumber = 3, kLuaTypeString = 4, kLuaTypeTable = 5 };
 enum { kLuaRegistryIndex = -10000 };
 
-class cIGZLua5Thread_00881260   // TODO(layout): only the slots used here are named
-{
-public:
-	virtual void vfn_0x0_00881260(); virtual void vfn_0x4_00881260(); virtual void vfn_0x8_00881260(); virtual void vfn_0xc_00881260();
-	virtual void vfn_0x10_00881260(); virtual void vfn_0x14_00881260(); virtual void vfn_0x18_00881260(); virtual void vfn_0x1c_00881260();
-	virtual void vfn_0x20_00881260(); virtual void vfn_0x24_00881260(); virtual void vfn_0x28_00881260(); virtual void vfn_0x2c_00881260();
-	virtual void vfn_0x30_00881260(); virtual void vfn_0x34_00881260();
-	virtual int GetTop();   // +0x38
-	virtual void SetTop(int index);   // +0x3c
-	virtual void PushValue_00881260(int index);   // +0x40
-	virtual void vfn_0x44_00881260(); virtual void vfn_0x48_00881260();
-	virtual void Pop(int count);   // +0x4c
-	virtual void vfn_0x50_00881260();
-	virtual void Move(lua_State_00881260 *to, int count);   // +0x54
-	virtual void vfn_0x58_00881260();
-	virtual int Type(int index);   // +0x5c
-	virtual void vfn_0x60_00881260(); virtual void vfn_0x64_00881260(); virtual void vfn_0x68_00881260(); virtual void vfn_0x6c_00881260();
-	virtual void vfn_0x70_00881260(); virtual void vfn_0x74_00881260(); virtual void vfn_0x78_00881260(); virtual void vfn_0x7c_00881260();
-	virtual void vfn_0x80_00881260(); virtual void vfn_0x84_00881260(); virtual void vfn_0x88_00881260(); virtual void vfn_0x8c_00881260();
-	virtual void vfn_0x90_00881260(); virtual void vfn_0x94_00881260(); virtual void vfn_0x98_00881260(); virtual void vfn_0x9c_00881260();
-	virtual void vfn_0xa0_00881260();
-	virtual double ToNumber(int index);   // +0xa4
-	virtual bool ToBoolean(int index);   // +0xa8
-	virtual const char *ToString(int index);   // +0xac
-	virtual void vfn_0xb0_00881260(); virtual void vfn_0xb4_00881260();
-	virtual void *ToUserData(int index);   // +0xb8
-	virtual void vfn_0xbc_00881260();
-	virtual void PushNil();   // +0xc0
-	virtual void PushNumber(double value);   // +0xc4
-	virtual void vfn_0xc8_00881260();
-	virtual void PushString(const char *text);   // +0xcc
-	virtual void PushCClosure_00881260(lua_CFunction function, int upvalueCount);   // +0xd0
-	virtual void PushBoolean(bool value);   // +0xd4
-	virtual void PushLightUserData(void *data);   // +0xd8
-	virtual void vfn_0xdc_00881260();
-	virtual void PushNewTable_00881260();   // +0xe0
-	virtual void GetTable_00881260(int index);   // +0xe4
-	virtual void RawGet(int index);   // +0xe8
-	virtual void vfn_0xec_00881260(); virtual void vfn_0xf0_00881260(); virtual void vfn_0xf4_00881260(); virtual void vfn_0xf8_00881260();
-	virtual void vfn_0xfc_00881260(); virtual void vfn_0x100_00881260();
-	virtual void RawSet_00881260(int index);   // +0x104
-	virtual void vfn_0x108_00881260(); virtual void vfn_0x10c_00881260(); virtual void vfn_0x110_00881260(); virtual void vfn_0x114_00881260();
-	virtual void vfn_0x118_00881260(); virtual void vfn_0x11c_00881260(); virtual void vfn_0x120_00881260(); virtual void vfn_0x124_00881260();
-	virtual void vfn_0x128_00881260(); virtual void vfn_0x12c_00881260(); virtual void vfn_0x130_00881260(); virtual void vfn_0x134_00881260();
-	virtual void vfn_0x138_00881260(); virtual void vfn_0x13c_00881260(); virtual void vfn_0x140_00881260(); virtual void vfn_0x144_00881260();
-	virtual int GetUpValueIndex(int n);   // +0x148
-};
 class cIGZVariant   // TODO(layout)
 {
 public:
@@ -203,22 +154,22 @@ public:
 };
 const uint32_t kStatusParameterID = 0x2B999D2B;   // the key of cGZCommandParameterSet::SetStatusParameterValue
 
-struct cSCLua_00881260   // TODO(layout)
+// the bases at +0x00 and +0x08: vtables 0x00AC4444 and 0x00AC42C0
+class cSCLua : public cRZUnknown, public cIGZLua5Thread   // TODO(layout)
 {
-	char pad_0x0[8];
-	cIGZLua5Thread_00881260 lua;           // +0x08
+public:
 	char pad_0xc[0x4c - 0xc];
 	cIGZCommandParameterSet_00881260 *arguments;    // +0x4c
 	cIGZCommandParameterSet_00881260 *results;      // +0x50
 };
 
 #pragma code_seg(".text$00881260")
-int __cdecl LuaCallScriptMethod_00881260(lua_State_00881260 *L)
+int __cdecl LuaCallScriptMethod_00881260(lua_State *L)
 {
-	cIGZLua5Thread_00881260 *thread = reinterpret_cast<cIGZLua5Thread_00881260 **>(L)[-1];
+	cIGZLua5Thread *thread = reinterpret_cast<cIGZLua5Thread **>(L)[-1];
 	cISC4GameDataRegistry_00881260 *registry = static_cast<cISC4GameDataRegistry_00881260 *>(thread->ToUserData(thread->GetUpValueIndex(1)));
 	void *method = thread->ToUserData(thread->GetUpValueIndex(2));
-	cSCLua_00881260 *host = static_cast<cSCLua_00881260 *>(thread->ToUserData(thread->GetUpValueIndex(3)));
+	cSCLua *host = static_cast<cSCLua *>(thread->ToUserData(thread->GetUpValueIndex(3)));
 	if (registry->IsValidEntry(method))
 	{
 		host->arguments->SetParameterCount(0);
@@ -229,16 +180,16 @@ int __cdecl LuaCallScriptMethod_00881260(lua_State_00881260 *L)
 			cRZVariant value;
 			switch (thread->Type(i))
 			{
-			case kLuaTypeString:
+			case cIGZLua5Thread::LuaTypeString:
 				value.SetValString(cRZString(thread->ToString(i)));
 				break;
-			case kLuaTypeBoolean:
+			case cIGZLua5Thread::LuaTypeBoolean:
 				value.SetValBool(thread->ToBoolean(i));
 				break;
-			case kLuaTypeNumber:
+			case cIGZLua5Thread::LuaTypeNumber:
 				value.SetValFloat64(thread->ToNumber(i));
 				break;
-			case kLuaTypeTable:
+			case cIGZLua5Thread::LuaTypeTable:
 			{
 				cIGZUnknown *object = 0;
 				thread->PushString(kLuaEntryKey_00881260);
@@ -250,7 +201,7 @@ int __cdecl LuaCallScriptMethod_00881260(lua_State_00881260 *L)
 				thread->Pop(1);
 				break;
 			}
-			case kLuaTypeNil:
+			case cIGZLua5Thread::LuaTypeNil:
 				value.SetValUnknown(0);
 				break;
 			default:
@@ -286,10 +237,9 @@ int __cdecl LuaCallScriptMethod_00881260(lua_State_00881260 *L)
 					void *objectKey = registry->GetEntryID(result->GetValUnknown());
 					if (objectKey)
 					{
-						cIGZLua5Thread_00881260 *hostLua = &host->lua;
-						hostLua->PushLightUserData(objectKey);
-						hostLua->RawGet(kLuaRegistryIndex);
-						hostLua->Move(L, 1);
+						host->PushLightUserData(objectKey);
+						host->RawGet(kLuaRegistryIndex);
+						host->Move(L, 1);
 					}
 					else
 						thread->PushNil();

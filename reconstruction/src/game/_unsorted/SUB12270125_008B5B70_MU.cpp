@@ -1,9 +1,9 @@
 #include <string.h>
 #include <string>
 #include <vector>
+#include "cIGZLua5Thread.h"
 #include "cRZAutoRefCount.h"
 typedef unsigned int uint32_t;
-class cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 
 class cIGZString : public cIGZUnknown
 {
@@ -97,29 +97,6 @@ public:
 private:
 	char pad_0x04[0x10];
 };
-struct lua_State_008B5B70;
-struct cSCLua_008B5B70
-{
-	virtual void vfn_0x00_008B5B70(); virtual void vfn_0x04_008B5B70(); virtual void vfn_0x08_008B5B70(); virtual void vfn_0x0c_008B5B70(); virtual void vfn_0x10_008B5B70(); virtual void vfn_0x14_008B5B70(); virtual void vfn_0x18_008B5B70(); virtual void vfn_0x1c_008B5B70(); virtual void vfn_0x20_008B5B70(); virtual void vfn_0x24_008B5B70(); virtual void vfn_0x28_008B5B70(); virtual void vfn_0x2c_008B5B70(); virtual void vfn_0x30_008B5B70(); virtual void vfn_0x34_008B5B70();
-	virtual int GetTop();            // +0x38
-	virtual void vfn_0x3c_008B5B70(); virtual void vfn_0x40_008B5B70(); virtual void vfn_0x44_008B5B70(); virtual void vfn_0x48_008B5B70(); virtual void vfn_0x4c_008B5B70(); virtual void vfn_0x50_008B5B70(); virtual void vfn_0x54_008B5B70(); virtual void vfn_0x58_008B5B70();
-	virtual int Type(int index);       // +0x5c
-	virtual void vfn_0x60_008B5B70(); virtual void vfn_0x64_008B5B70(); virtual void vfn_0x68_008B5B70(); virtual void vfn_0x6c_008B5B70(); virtual void vfn_0x70_008B5B70(); virtual void vfn_0x74_008B5B70(); virtual void vfn_0x78_008B5B70(); virtual void vfn_0x7c_008B5B70(); virtual void vfn_0x80_008B5B70(); virtual void vfn_0x84_008B5B70(); virtual void vfn_0x88_008B5B70(); virtual void vfn_0x8c_008B5B70(); virtual void vfn_0x90_008B5B70(); virtual void vfn_0x94_008B5B70(); virtual void vfn_0x98_008B5B70(); virtual void vfn_0x9c_008B5B70(); virtual void vfn_0xa0_008B5B70();
-	virtual double ToNumber(int index);       // +0xa4
-	virtual bool ToBoolean(int index);           // +0xa8
-	virtual const char *ToString(int index);  // +0xac
-	virtual void vfn_0xb0_008B5B70(); virtual void vfn_0xb4_008B5B70();
-	virtual void *ToUserData(int index);       // +0xb8
-	virtual void vfn_0xbc_008B5B70();
-	virtual void PushNil();                // +0xc0
-	virtual void PushNumber(double value);     // +0xc4
-	virtual void vfn_0xc8_008B5B70();
-	virtual void PushString(const char *value);   // +0xcc
-	virtual void vfn_0xd0_008B5B70();
-	virtual void PushBoolean(bool value);         // +0xd4
-	virtual void vfn_0xd8_008B5B70(); virtual void vfn_0xdc_008B5B70(); virtual void vfn_0xe0_008B5B70(); virtual void vfn_0xe4_008B5B70(); virtual void vfn_0xe8_008B5B70(); virtual void vfn_0xec_008B5B70(); virtual void vfn_0xf0_008B5B70(); virtual void vfn_0xf4_008B5B70(); virtual void vfn_0xf8_008B5B70(); virtual void vfn_0xfc_008B5B70(); virtual void vfn_0x100_008B5B70(); virtual void vfn_0x104_008B5B70(); virtual void vfn_0x108_008B5B70(); virtual void vfn_0x10c_008B5B70(); virtual void vfn_0x110_008B5B70(); virtual void vfn_0x114_008B5B70(); virtual void vfn_0x118_008B5B70(); virtual void vfn_0x11c_008B5B70(); virtual void vfn_0x120_008B5B70(); virtual void vfn_0x124_008B5B70(); virtual void vfn_0x128_008B5B70(); virtual void vfn_0x12c_008B5B70(); virtual void vfn_0x130_008B5B70(); virtual void vfn_0x134_008B5B70(); virtual void vfn_0x138_008B5B70(); virtual void vfn_0x13c_008B5B70(); virtual void vfn_0x140_008B5B70(); virtual void vfn_0x144_008B5B70();
-	virtual int GetUpValueIndex(int n);     // +0x148
-};
 // The argument and result lists handed to the bound command.
 struct cIGZCommandParameters_008B5B70
 {
@@ -141,7 +118,7 @@ struct sCommandEntry_008B5B70 { int commandId; cRZString name; char pad_0x18[0x1
 struct cGZLua5CommandGenerator_008B5B70
 {
 	char pad_0x00[0x10];
-	cSCLua_008B5B70 *script;                            // +0x10
+	cIGZLua5Thread *script;                            // +0x10
 	std::vector<sCommandEntry_008B5B70> commands;       // +0x14
 	char pad_0x20[0x18];
 	cRZAutoRefCount<cIGZCommandParameters_008B5B70> arguments;   // +0x38
@@ -150,12 +127,12 @@ struct cGZLua5CommandGenerator_008B5B70
 };
 // Registered by 008B6A00, which passes the command index, this object and its script object as the three bound values.
 // The script object is stored in the word in front of the interpreter state.
-inline cSCLua_008B5B70 *GetScriptObject_008B5B70(lua_State_008B5B70 *state) { return reinterpret_cast<cSCLua_008B5B70 **>(state)[-1]; }
+inline cIGZLua5Thread *GetScriptObject_008B5B70(lua_State *state) { return reinterpret_cast<cIGZLua5Thread **>(state)[-1]; }
 
 #pragma code_seg(".text$008B5B70")
-int CallBoundCommand_008B5B70(lua_State_008B5B70 *state)
+int CallBoundCommand_008B5B70(lua_State *state)
 {
-	cSCLua_008B5B70 *lua = GetScriptObject_008B5B70(state);
+	cIGZLua5Thread *lua = GetScriptObject_008B5B70(state);
 	cGZLua5CommandGenerator_008B5B70 *generator = static_cast<cGZLua5CommandGenerator_008B5B70 *>(lua->ToUserData(lua->GetUpValueIndex(2)));
 	void *script = lua->ToUserData(lua->GetUpValueIndex(3));
 	int resultCount = 0;
@@ -173,13 +150,13 @@ int CallBoundCommand_008B5B70(lua_State_008B5B70 *state)
 				cRZVariant value;
 				switch (lua->Type(i))
 				{
-				case 1:
+				case cIGZLua5Thread::LuaTypeBoolean:
 					value.SetValBool(lua->ToBoolean(i));
 					break;
-				case 3:
+				case cIGZLua5Thread::LuaTypeNumber:
 					value.SetValFloat64(lua->ToNumber(i));
 					break;
-				case 4:
+				case cIGZLua5Thread::LuaTypeString:
 					value.SetValString(cRZString(lua->ToString(i)));
 					break;
 				default:
