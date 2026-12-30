@@ -2,33 +2,7 @@
 // cSC4NetworkOccupant_0061CC00::Read (persistence interface at +8 of the object). Base classes laid out as in the integrated
 // constructor 0x0061BDD0; member, material and helper names, and SetComplexPieceOrigin_0061CC00, are inferred from their use here.
 #include <vector>
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
-
-class cIGZIStream_0061CC00
-{
-public:
-	virtual void vfn_0x00_0061CC00();
-	virtual void vfn_0x04_0061CC00();
-	virtual void vfn_0x08_0061CC00();
-	virtual void vfn_0x0c_0061CC00();
-	virtual void vfn_0x10_0061CC00();
-	virtual void GetUint8(uint8_t &value);	// 0x14
-	virtual void vfn_0x18_0061CC00();
-	virtual void GetUint16(uint16_t &value);	// 0x1c
-	virtual void vfn_0x20_0061CC00();
-	virtual void GetUint32(uint32_t &value);	// 0x24
-	virtual void GetSint64(void *value);	// 0x28
-	virtual void vfn_0x2c_0061CC00();
-	virtual void GetFloat32(float &value);	// 0x30
-	virtual void vfn_0x34_0061CC00();
-	virtual void vfn_0x38_0061CC00();
-	virtual void vfn_0x3c_0061CC00();
-	virtual void vfn_0x40_0061CC00();
-	virtual void vfn_0x44_0061CC00();
-	virtual bool GetError();	// 0x48
-};
+#include "cIGZIStream.h"
 
 // The game's resize takes the fill value by reference (0x0061CAF0, two arguments, pointer to the value).
 template <class T> class cGameVector_0061CC00 : public std::vector<T>
@@ -62,12 +36,12 @@ struct cMaterialSettings_0061CC00
 	int field_0x04[3];
 	float alpha;	// 0x10
 };
-struct cSC4EdgeConnectionStore_0061CC00 { int field_0x00[4]; bool Read(cIGZIStream_0061CC00 &stream); };
+struct cSC4EdgeConnectionStore_0061CC00 { int field_0x00[4]; bool Read(cIGZIStream &stream); };
 
-void ReadTransformOld_005DA930_0061CC00(cIGZIStream_0061CC00 &stream, cS3DTransform_0061CC00 &transform);
-void ReadTransform_005DA710_0061CC00(cIGZIStream_0061CC00 &stream, cS3DTransform_0061CC00 &transform);
+void ReadTransformOld_005DA930_0061CC00(cIGZIStream &stream, cS3DTransform_0061CC00 &transform);
+void ReadTransform_005DA710_0061CC00(cIGZIStream &stream, cS3DTransform_0061CC00 &transform);
 uint32_t ConvertNetworkFlags_006191A0_0061CC00(uint32_t flags);
-bool ReadObject_005D9820_0061CC00(cIGZIStream_0061CC00 &stream, uint32_t riid, void **object);
+bool ReadObject_005D9820_0061CC00(cIGZIStream &stream, uint32_t riid, void **object);
 
 class cISC4NetworkOccupant_0061CC00
 {
@@ -154,12 +128,12 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool Write(void *stream);
-	virtual bool Read(cIGZIStream_0061CC00 &stream);
+	virtual bool Read(cIGZIStream &stream);
 };
 class cSC4Occupant_0061CC00 : public cISC4Occupant_0061CC00, public cIGZSerializable_0061CC00
 {
 public:
-	virtual bool Read(cIGZIStream_0061CC00 &stream);	// 0x005E8D60
+	virtual bool Read(cIGZIStream &stream);	// 0x005E8D60
 private:
 	char pad_0x08[0x2c];
 };
@@ -206,7 +180,7 @@ inline int FloorToInt_0061CC00(float value)
 class cSC4NetworkOccupant_0061CC00 : public cISC4NetworkOccupant_0061CC00, public cSC4Occupant_0061CC00, public cS3DModelInstanceBasic_0061CC00
 {
 public:
-	virtual bool Read(cIGZIStream_0061CC00 &stream);
+	virtual bool Read(cIGZIStream &stream);
 private:
 	cS3DTransform_0061CC00 mTransform;	// 0x64
 	cNetworkVertex_0061CC00 mVertices[4];	// 0x9c
@@ -223,11 +197,11 @@ private:
 	char pad_0x144[0x20];
 	uint32_t mIsIntersection;	// 0x164
 	char pad_0x168[8];
-	char mField_0x170[8];
+	int64_t mField_0x170;
 };
 
 #pragma code_seg(".text$0061CC00")
-bool cSC4NetworkOccupant_0061CC00::Read(cIGZIStream_0061CC00 &stream)
+bool cSC4NetworkOccupant_0061CC00::Read(cIGZIStream &stream)
 {
 	uint16_t version;
 	stream.GetUint16(version);

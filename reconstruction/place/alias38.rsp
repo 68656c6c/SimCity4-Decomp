@@ -1,5 +1,3 @@
-"/alternatename:?SetSelfLitShade@SC4DrawContext_00736790@@QAEXPBM@Z=?M@C86_007D31B0@@QAEXPBH@Z"
-"/alternatename:?SetSelfLitShade@SC4DrawContext_007FEA90@@QAEXPBUcS3DColor_007FEA90@@@Z=?M@C86_007D31B0@@QAEXPBH@Z"
 "/alternatename:?SetSelfLitShade@g22a_DC_0061A850@@QAEXPAX@Z=?M@C86_007D31B0@@QAEXPBH@Z"
 "/alternatename:?SetSendTimeout@cRZNetStreamSocket@@QAE_NI@Z=?F_00820AD0@G226_Sock@@QAE_NH@Z"
 "/alternatename:?SetServiceID@cRZSystemService@@UAEXI@Z=?SetCountry@cRZLangUtilityX@@UAEXI@Z"
@@ -1012,3 +1010,5 @@
 "/alternatename:?Slot42@cGZWinPie@@UAEXXZ=?FUN_0076b620@@YIIH@Z"
 "/alternatename:?Slot42@cWindowBase_00797EC0@@UAEXXZ=?GetH@cGZWin@@UBEHXZ"
 "/alternatename:?Slot43@cGZWinPie@@UAE_NPAVcIGZPieCanvas@@HHHHPAVcIGZUnknown@@H@Z$F=?Slot43@cGZWinPie@@UAE_NPAVcIGZPieCanvas@@HHHHPAVcIGZUnknown@@H@Z"
+"/alternatename:?Slot43@cPieWinD4@@UAE_NPAVcIGZPieCanvas@@HHHHPAVcIGZUnknown@@H@Z=?Slot43@cPieWinD4F@@UAE_NPAVcIGZPieCanvas@@HHHHPAVcIGZUnknown@@H@Z"
+"/alternatename:?Slot43@cWindowBase_00797EC0@@UAEXXZ=?GetL@cGZWin@@UBEHXZ"

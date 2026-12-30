@@ -401,7 +401,7 @@
 "/alternatename:?vfn_b_0x0c_00654F00@cSC4UndergroundConnectionOccupant_00654F00@@UAEXXZ=?DoMessage@UCO_00656C80@@UAE_NPAUMsg_00656C80@@@Z"
 "/alternatename:?vfn_b_0x0c_007C9B10@cSC43DRender_007C9B10@@UAEXXZ=?DoMessage@cSC43DRender_007CB0B0@@UAE_NPAVcIGZMessage2_007CB0B0@@@Z"
 "/alternatename:?vfn_c_0x0c_007C9B10@cSC43DRender_007C9B10@@UAEXXZ=?Write@G149R_007C30F0@@QAE_NPAUG149Out_007C30F0@@@Z"
-"/alternatename:?vfn_c_0x10_007C9B10@cSC43DRender_007C9B10@@UAEXXZ=?Read@cSC43DRender_007C3180@@QAE_NAAVcIStream_007C3180@@@Z"
+"/alternatename:?vfn_c_0x10_007C9B10@cSC43DRender_007C9B10@@UAEXXZ=?Read@cSC43DRender_007C3180@@QAE_NAAVcIGZIStream@@@Z"
 "/alternatename:?vfn_c_0x14_007C9B10@cSC43DRender_007C9B10@@UAEXXZ=?FUN_007c9f90@@YAIXZ"
 "/alternatename:?vfn_i_005EE360@cITerrainDecal_005EE360@@UAEXXZ=?FactSecond_005D4A10@@YAXXZ"
 "/alternatename:?vfn_i_005EE360@cSC4PropOccupantTerrainDecal_005EE360@@UAEXXZ=?QueryInterface@G142_005ECB10@@QAE_NIPAPAX@Z"
