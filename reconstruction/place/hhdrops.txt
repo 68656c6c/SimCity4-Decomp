@@ -56204,6 +56204,7 @@ $L6758
 ?Update@ViewInput_7CD_007CBA90@@QAEXPAX@Z
 ?Update@Vu1303_007C1A00@@QAEXPAURf1303_007C1A00@@@Z
 ?Update@cClassBDD9D7A5@@UAEXXZ
+?Update@cDevState@@AAEJXZ
 ?Update@cDevState@nSGLDX7@@QAEJXZ
 ?Update@cHtmlParserView@@QAEXXZ
 ?Update@cIMEComposition_00996453@@QAEXXZ
@@ -73942,6 +73943,7 @@ $L6758
 ?resize@cFloatVector_007D6540@@QAEXIABM@Z
 ?resize@cFloatVector_007DAE70_007DAE70@@QAEXIABM@Z
 ?resize@cFloatVector_0082EA60@@QAEXIABM@Z
+?resize@cIndexVector@@QAEXIABG@Z
 ?resize@cIndexVector_0087DCA0@nSGLGL@@QAEXIABH@Z
 ?resize@cLightVector@nSGLDX7@@QAEXIABUsLight7@2@@Z
 ?resize@cOutcomeCounts_0070D130@@QAEXIABV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z

@@ -8,11 +8,8 @@ struct cIndexVector
 	uint16_t *last;
 	uint16_t *endOfStorage;
 
-	uint16_t *begin() const { return first; }
-	uint16_t *end() const { return last; }
-	// codegen-only: begin() bound to a reference; without it cl reads the start again for the capacity
-	uint32_t size() const { uint16_t *const &start = begin(); return end() - start; }
-	uint32_t capacity() const { return endOfStorage - begin(); }
+	uint32_t size() const { return last - first; }
+	uint32_t capacity() const { return endOfStorage - first; }
 	void resize(uint32_t count, const uint16_t &value);   // 0x00465710
 	uint16_t &operator[](uint32_t index) { return first[index]; }
 };
@@ -35,9 +32,9 @@ private:
 // Returns room for count more indices; draws and starts over when the buffer would have to grow beyond its storage.
 uint16_t *cDevState::IndexSpace(uint32_t count)
 {
-	const uint32_t need = indexUsed + count;
-	if (need > indices.size())
+	if (indexUsed + count > indices.size())
 	{
+		const uint32_t need = indexUsed + count;
 		if (need > indices.capacity())
 		{
 			Update();
@@ -51,4 +48,4 @@ uint16_t *cDevState::IndexSpace(uint32_t count)
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
-// improves: 0088A240
+// submitted: 68656c6c; model claude-opus-5-6

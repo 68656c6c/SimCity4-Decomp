@@ -431,6 +431,7 @@
 "/alternatename:?Update@Snd_4E5D50_004E5D50@@QAEXPAUVec3_4E5D50_004E5D50@@@Z=?FUN_004f8280@@YIXHHPAI@Z"
 "/alternatename:?Update@ViewInput_7CD_007CBA90@@QAEXPAX@Z=?UpdateCameraPosition@SC4ViewUtilities@@QAEXPAVcSC4CameraControl_007F83F0@@@Z"
 "/alternatename:?Update@Vu1303_007C1A00@@QAEXPAURf1303_007C1A00@@@Z=?UpdateCameraPosition@SC4ViewUtilities@@QAEXPAVcSC4CameraControl_007F83F0@@@Z"
+"/alternatename:?Update@cDevState@@AAEJXZ=?Update@cDevState_00889BF0@nSGLDX7@@QAEJXZ"
 "/alternatename:?Update@cDevState@nSGLDX7@@QAEJXZ=?Update@cDevState_00889BF0@nSGLDX7@@QAEJXZ"
 "/alternatename:?Update@cHtmlParserView@@QAEXXZ=?Update@cViewF90@@QAEXXZ"
 "/alternatename:?Update@cIMEComposition_00996453@@QAEXXZ=?Init994A40@SvcUser@@QAEXXZ"
@@ -933,4 +934,3 @@
 "/alternatename:?WriteBool_5d9fd0_006BA900@@YAXAAVcIGZOStream@@_N@Z=?op5@@YAPAUA5@@PAU1@H@Z"
 "/alternatename:?WriteBox_005CD250@@YAXPAVcIGZOStream@@PAX@Z=?G120_Out005DA600@@YAPAUG120_S005DA600_005DA600@@PAU1@PBH@Z"
 "/alternatename:?WriteByte_0056FA70@@YAXPAVcIGZOStream@@E@Z=?op5@@YAPAUA5@@PAU1@H@Z"
-"/alternatename:?WriteCity@cSC4App_00455E20@@QAE_NPAVcIGZOStream@@PAVcIGZPersistDBSegment_00455E20@@@Z=?Write@App45_004545D0@@QAE_NPAUIS45_004545D0@@H@Z"

@@ -56895,6 +56895,7 @@ $L6758
 ?IndexOf@cTextFontB@@QAEHPBDIH@Z
 ?IndexOfDependentResource@cGZPersistSurveyorWriter@@UAEIPAVcIGZPersistResource2@@@Z
 ?IndexOfObjectRef@cGZPersistSurveyorWriter@@UAEIPAVcIGZPersistSerializableReferent@@@Z
+?IndexSpace@cDevState@@QAEPAGI@Z
 ?IndexSpace@cDevState_008857E0@nSGLDX7@@QAEPAGI@Z
 ?IndexSpace@cDevState_00885A00@nSGLDX7@@QAEPAGI@Z
 ?IniFileCallbackSndDataSourceCreators_00936B57@@YAXABVcRZString@@0PAX@Z
@@ -77339,6 +77340,7 @@ $L6758
 ?Update@Vu1303_007C1A00@@QAEXPAURf1303_007C1A00@@@Z
 ?Update@cAttractor_004F8920@@QAEXPAUVec3_004F8920@@0@Z
 ?Update@cClassBDD9D7A5@@UAEXXZ
+?Update@cDevState@@AAEJXZ
 ?Update@cDevState@nSGLDX7@@QAEJXZ
 ?Update@cDevState_00889BF0@nSGLDX7@@QAEJXZ
 ?Update@cDrawControl_005BCD00@@QAEXXZ
@@ -96989,6 +96991,7 @@ $L6758
 ?resize@cFloatVector_007D6540@@QAEXIABM@Z
 ?resize@cFloatVector_007DAE70_007DAE70@@QAEXIABM@Z
 ?resize@cFloatVector_0082EA60@@QAEXIABM@Z
+?resize@cIndexVector@@QAEXIABG@Z
 ?resize@cIndexVector_0087DCA0@nSGLGL@@QAEXIABH@Z
 ?resize@cLightVector@nSGLDX7@@QAEXIABUsLight7@2@@Z
 ?resize@cOutcomeCounts_0070D130@@QAEXIABV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z

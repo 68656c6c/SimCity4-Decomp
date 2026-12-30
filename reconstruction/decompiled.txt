@@ -41776,3 +41776,4 @@
 008E06E0 B2 text  # ?QueueTriangle@cTriangleQueue@nSGLDX7@@QAEXPBUcSourceVertex@2@00@Z  src/game/cFullObj/SGLMMXRaster.cpp
 008E0FE0 79 text  # ?DrawQuad@nSGLDX7@@YGXPBUcSourceVertex@1@000@Z  src/game/cFullObj/SGLMMXRaster.cpp
 00B5CA98 4 bss  # _gTriangleQueue  src/game/cFullObj/SGLMMXRaster.cpp
+0088A240 62 text  # ?IndexSpace@cDevState@@QAEPAGI@Z  src/game/nSGLDX7/SUB12302201_0088A240_MU.cpp
