@@ -1,3 +1,5 @@
+/INCLUDE:?_M_initialize_buckets@?$hashtable@KKUH616@@U?$_Identity@K@_STL@@U?$equal_to@K@3@V?$allocator@K@3@@_STL@@AAEXI@Z
+/INCLUDE:?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z
 /INCLUDE:?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIU?$pair@P6AXXZW4FactoryFunctionType@cRZCOMDllDirector@@@_STL@@@_STL@@@2@@_STL@@AAEXI@Z
 /INCLUDE:?_M_initialize_map@?$_Deque_base@UG272S3_00431E00@@V?$allocator@UG272S3_00431E00@@@_STL@@@_STL@@IAEXI@Z
 /INCLUDE:?_M_initialize_map@?$_Deque_base@Uf151L12_0@@U?$f151Al@Uf151L12_0@@@@@_STL@@IAEXI@Z
@@ -464,5 +466,3 @@
 /INCLUDE:?erase@?$vector@V?$vector@MV?$allocator@M@_STL@@@_STL@@V?$allocator@V?$vector@MV?$allocator@M@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@MV?$allocator@M@_STL@@@2@PAV32@@Z
 /INCLUDE:?erase@?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@2@U32@0@Z
 /INCLUDE:?find@?$_Rb_tree@EU?$pair@$$CBEUTrackInfo_00565430@@@_STL@@U?$_Select1st@U?$pair@$$CBEUTrackInfo_00565430@@@_STL@@@2@U?$less@E@2@V?$allocator@U?$pair@$$CBEUTrackInfo_00565430@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBEUTrackInfo_00565430@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBEUTrackInfo_00565430@@@_STL@@@2@@2@ABE@Z
-/INCLUDE:?find@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@ABH@Z
-/INCLUDE:?find@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIH@_STL@@@2@@2@ABI@Z

@@ -816,7 +816,6 @@
 "/alternatename:??0cClassE8DDA013_66B630@@QAE@XZ=??0cObject_0066B630@@QAE@XZ"
 "/alternatename:??0cClassEA863423_533BA0@@QAE@XZ=?Ctor@gm1276_V_533BA0@@QAEPAIXZ"
 "/alternatename:??0cClassEBE0DCAD_54CD90@@QAE@XZ=??0cSC4Car@@QAE@XZ"
-"/alternatename:??0cClassFA450242@@QAE@XZ=?Construct@cClassFA450242@@QAEPAU1@XZ"
 "/alternatename:??0cClass_757470@@QAE@XZ=??0cTV3D_7567_007567C0@@QAE@XZ"
 "/alternatename:??0cClip78_00923367@@QAE@XZ=?Ctor@cClip78@@QAEPAV1@XZ"
 "/alternatename:??0cCmdF101_009408A5@@QAE@XZ=??0cCmdF101@@QAE@XZ"
@@ -1180,3 +1179,5 @@
 "/alternatename:??0cPieRect@@QAE@XZ=??0cNode2@@QAE@XZ"
 "/alternatename:??0cPieShape@@QAE@XZ=??0cPieShapeText@@QAE@XZ"
 "/alternatename:??0cPixelConverter_00978A69@@QAE@ABUcPixelMasks_00978A69@@0@Z=?outer@cFoo@@QAEIII@Z"
+"/alternatename:??0cPixelMasks_00978A69@@QAE@ABUcColorType_00978A69@@@Z=??0cPixelMasks_00930BE0@@QAE@PBH@Z"
+"/alternatename:??0cPoint2@@QAE@XZ=??0cNode2@@QAE@XZ"

@@ -1,6 +1,6 @@
 // flags: o1
 // cClassFA450242 (COM class FA450242, inferred role: the GZWin host that registers all window classes), constructor.
-// Layout as the neighbouring service-host methods (dec/f72_host.cpp): vtables at +0, +4, +8, refs at +0xC.
+// Three interfaces, vtables at +0, +4 and +8.
 #include "gzcom.h"
 
 class cIGZNameService : public cIGZUnknown {};
@@ -35,34 +35,51 @@ void Register_GZWinGrid();
 void Register_GZWinCustom();
 void Register_SC3WinGen();
 
-struct cClassFA450242
+class __declspec(novtable) cInterfaceA_0095B8C4
 {
-	void *vp0;
-	void *vp4;
-	void *vp8;
-	uint32_t refs;
-	cIGZUnknown *p10;
-	cIGZUnknown *p14;
-	cIGZUnknown *p18;
-	bool flag1c;
-	cClassFA450242 *Construct();
+public:
+	virtual void MethodA();
+};
+
+class cInterfaceB_0095B8C4
+{
+public:
+	virtual void MethodB();
+};
+
+class cInterfaceC_0095B8C4
+{
+public:
+	virtual void MethodC();
+};
+
+struct tUnknownPtr_0095B8C4
+{
+	tUnknownPtr_0095B8C4() : object(0) {}
+	cIGZUnknown *object;
+};
+
+class cClassFA450242 : public cInterfaceA_0095B8C4, public cInterfaceB_0095B8C4, public cInterfaceC_0095B8C4
+{
+public:
+	cClassFA450242();
+	virtual void MethodA();
+	virtual void MethodB();
+	virtual void MethodC();
+
+private:
+	uint32_t refCount;            // +0x0c
+	tUnknownPtr_0095B8C4 f10;
+	tUnknownPtr_0095B8C4 f14;
+	tUnknownPtr_0095B8C4 f18;
+	bool f1c;
 };
 
 #pragma code_seg(".text$0095B8C4")
-cClassFA450242 *cClassFA450242::Construct()
+cClassFA450242::cClassFA450242()
+	: refCount(0), f1c(false)
 {
-	const uint32_t z = 0;
-	*(void *volatile *)&vp4 = (void *)0x00AD53B0;
-	*(void *volatile *)&vp8 = (void *)0x00AD53CC;
-	vp0 = (void *)0x00AD5360;
-	vp4 = (void *)0x00AD5344;
-	vp8 = (void *)0x00AD5324;
-	refs = z;
-	p10 = (cIGZUnknown *)z;
-	p14 = (cIGZUnknown *)z;
-	p18 = (cIGZUnknown *)z;
-	flag1c = z != 0;
-	if (gNameService == (cIGZNameService *)z)
+	if (gNameService == 0)
 	{
 		GZCOM()->GetClassObject(0xba2e7954, 0x1a2bdebb, (void **)&gNameService);
 		if (gNameService)
@@ -92,6 +109,6 @@ cClassFA450242 *cClassFA450242::Construct()
 	}
 	else
 		gNameService->AddRef();
-	return this;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

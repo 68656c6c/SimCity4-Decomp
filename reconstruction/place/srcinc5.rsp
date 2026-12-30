@@ -1,3 +1,14 @@
+/INCLUDE:?Draw@cPieShape@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z
+/INCLUDE:?DrawAll@cDDraw@@UAE_NXZ
+/INCLUDE:?DrawAll@cDib@@UAE_NXZ
+/INCLUDE:?Dtor_00A79F00@@YAXXZ
+/INCLUDE:?Dtor_00A79F20@@YAXXZ
+/INCLUDE:?Dtor_00A79F40@@YAXXZ
+/INCLUDE:?Dtor_00A79F60@@YAXXZ
+/INCLUDE:?Dtor_00A79F80@@YAXXZ
+/INCLUDE:?Dtor_00A79FA0@@YAXXZ
+/INCLUDE:?Dtor_00A79FC0@@YAXXZ
+/INCLUDE:?Dtor_00A79FE0@@YAXXZ
 /INCLUDE:?Dtor_00A7A000@@YAXXZ
 /INCLUDE:?Dtor_00A7A020@@YAXXZ
 /INCLUDE:?Dtor_00A7A040@@YAXXZ
@@ -990,5 +1001,3 @@
 /INCLUDE:?_M_increment@?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAEXXZ
 /INCLUDE:?_M_increment@?$_Deque_iterator_base@UcResInfo139@@@_STL@@QAEXXZ
 /INCLUDE:?_M_initialize@?$vector@_NV?$allocator@_N@_STL@@@_STL@@IAEXI@Z
-/INCLUDE:?_M_initialize_buckets@?$hashtable@KKUH616@@U?$_Identity@K@_STL@@U?$equal_to@K@3@V?$allocator@K@3@@_STL@@AAEXI@Z
-/INCLUDE:?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z

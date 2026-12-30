@@ -1,1 +1,6 @@
 # COMDATs of src/game/cSC4WinMapView/GM944_007A2080_M.cpp placed at their original addresses (tools/check.py)
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??_7cISerializable_007A2080@@6B@
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_7cSimGrid_007A2080@@6BcISerializable_007A2080@@@
+R ??_7cSimGrid_007A2080@@6BcISimGrid_007A2080@@@

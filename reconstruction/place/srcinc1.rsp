@@ -1337,6 +1337,9 @@
 /INCLUDE:??_7cClassFA3562FB@@6BcIFA4@@@
 /INCLUDE:??_7cClassFA3562FB@@6BcIGZSystemService@@@
 /INCLUDE:??_7cClassFA3562FB@@6BcRZUnknown@@@
+/INCLUDE:??_7cClassFA450242@@6BcInterfaceA_0095B8C4@@@
+/INCLUDE:??_7cClassFA450242@@6BcInterfaceB_0095B8C4@@@
+/INCLUDE:??_7cClassFA450242@@6BcInterfaceC_0095B8C4@@@
 /INCLUDE:??_7cClassSib@@6BcIFace1@@@
 /INCLUDE:??_7cClassSib@@6BcIFace2@@@
 /INCLUDE:??_7cClassSib@@6BcIPrim5@@@
@@ -1623,9 +1626,3 @@
 /INCLUDE:??_7cIDXContext@nSGLDX7@@6B@
 /INCLUDE:??_7cIDemolitionCallback_005BD0F0@@6B@
 /INCLUDE:??_7cIDevState@nSGLDX7@@6B@
-/INCLUDE:??_7cIDirFiles@@6B@
-/INCLUDE:??_7cIDisp@@6B@
-/INCLUDE:??_7cIE9D00A9A@@6B@
-/INCLUDE:??_7cIF101B@@6B@
-/INCLUDE:??_7cIFA0@@6B@
-/INCLUDE:??_7cIFA1@@6B@

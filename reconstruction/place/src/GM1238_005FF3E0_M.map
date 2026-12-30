@@ -1,1 +1,7 @@
 # COMDATs of src/game/_unsorted/GM1238_005FF3E0_M.cpp placed at their original addresses (tools/check.py)
+S ??_G?$tObject_005FF3E0@$0A@@@UAEPAXI@Z .text$005FF3E0
+K ??_G?$tObject_005FF3E0@$0A@@@UAEPAXI@Z
+R ??_7cBase_005FF3E0@@6B@
+R ??_GcBase_005FF3E0@@UAEPAXI@Z
+R ??_7?$tObject_005FF3E0@$0A@@@6BcInterfaceB_005FF3E0@@@
+R ??_7?$tObject_005FF3E0@$0A@@@6BcBase_005FF3E0@@@

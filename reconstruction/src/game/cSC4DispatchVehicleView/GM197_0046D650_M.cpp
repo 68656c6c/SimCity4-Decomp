@@ -15,29 +15,31 @@ struct G197Tr_0046D650 { void Erase_0046D570(G197It_0046D650 it); };
 struct G197T_0046D650 { char pad_0xad[0x7c]; unsigned cnt[8];
     void F(G197It_0046D650 it, G197V_0046D650 *v);
 };
+
 #pragma code_seg(".text$0046D650")
 void G197T_0046D650::F(G197It_0046D650 it, G197V_0046D650 *v)
 {
-    G197V_0046D650 *vv = *(G197V_0046D650 * volatile *)&v;
-    G197M_0046D650 **pp = (G197M_0046D650 **)&v;
-    if (cnt[vv->f4] > 0) --cnt[vv->f4];
-    if (vv->fc) FUN_00604690(*(void **)DAT_00b43ca4, vv->fc);
-    G197Q_0046D650 *q = vv->f8;
-    *pp = 0;
-    if (q->QI(0xa9b40f05, pp)) (*pp)->M78(0x200000, 0);
-    if (vv->f100) {
-        G197R_0046D650 *r = vv->f100;
-        vv->f100 = 0;
+    G197M_0046D650 *object;
+    if (cnt[v->f4] > 0) --cnt[v->f4];
+    if (v->fc) FUN_00604690(*(void **)DAT_00b43ca4, v->fc);
+    G197Q_0046D650 *q = v->f8;
+    object = 0;
+    if (q->QI(0xa9b40f05, &object)) object->M78(0x200000, 0);
+    if (v->f100) {
+        G197R_0046D650 *r = v->f100;
+        v->f100 = 0;
         ((G197VB_0046D650 *)r)->Rel();
     }
-    G197P_0046D650 *d = vv->f10c;
+    G197P_0046D650 *d = v->f10c;
     if (d) {
         d->Dtor_008030A0();
         FUN_005e5620(d);
-        vv->f10c = 0;
+        v->f10c = 0;
     }
-    vv->f8->Rel();
+    v->f8->Rel();
     ((G197Tr_0046D650 *)((char *)this + 0x48))->Erase_0046D570(it);
-    if (*pp) (*pp)->Release();
+    if (object) object->Release();
 }
+
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

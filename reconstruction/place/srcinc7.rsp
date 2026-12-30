@@ -1,3 +1,5 @@
+/INCLUDE:?find@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@ABH@Z
+/INCLUDE:?find@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIH@_STL@@@2@@2@ABI@Z
 /INCLUDE:?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIDI@Z
 /INCLUDE:?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDI@Z
 /INCLUDE:?find@?$hashtable@IIU?$hash@I@_STL@@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@QBE?AU?$_Ht_iterator@IU?$_Const_traits@I@_STL@@IU?$hash@I@2@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@2@ABI@Z
@@ -1172,13 +1174,3 @@
 /INCLUDE:?m00652B60@?$gthkD38@$0A@@@WDI@AEXXZ
 /INCLUDE:?m00652B60@?$gthkD8@$0A@@@W7AEXXZ
 /INCLUDE:?m00652CF0@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m00652D00@?$gthkD20@$0A@@@WCA@AEXXZ
-/INCLUDE:?m00652D00@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m00652D00@?$gthkD8@$0A@@@W7AEXXZ
-/INCLUDE:?m00652D00@?$gthkDC@$0A@@@WM@AEXXZ
-/INCLUDE:?m00652D00@?$vtdO2D4@$0A@@@$4PPPPPPPM@CNE@AEXXZ
-/INCLUDE:?m00652D30@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ
-/INCLUDE:?m00653010@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m00653040@?$gthkD4@$0A@@@W3AEXXZ
-/INCLUDE:?m006535A0@?$gthkD38@$0A@@@WDI@AEXXZ
-/INCLUDE:?m006535A0@?$gthkDC@$0A@@@WM@AEXXZ

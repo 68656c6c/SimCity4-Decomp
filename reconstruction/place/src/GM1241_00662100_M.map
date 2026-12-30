@@ -1,1 +1,5 @@
 # COMDATs of src/game/cSC4ViewInputControlNetworkTool/GM1241_00662100_M.cpp placed at their original addresses (tools/check.py)
+S ??_G?$tObject_00662100@$0A@@@UAEPAXI@Z .text$00662100
+K ??_G?$tObject_00662100@$0A@@@UAEPAXI@Z
+R ??_7?$tObject_00662100@$0A@@@6BcInterfaceB_00662100@@@
+R ??_7?$tObject_00662100@$0A@@@6BcInputControl_00662100@@@

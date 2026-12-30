@@ -7,18 +7,22 @@ struct G210P_004D3260 {
 extern char DAT_00b43d68[];
 void FUN_00459170(void* f, void* l, void* tag);
 void FUN_0090cf63(void* p);
+
 #pragma code_seg(".text$004D3260")
-int FUN_004d3260(G210S_004D3260* qq) {
-	G210S_004D3260* q = *(G210S_004D3260* volatile*)&qq;
+int FUN_004d3260(G210S_004D3260* q) {
 	int h = q->Get(0);
 	if (h) {
 		G210P_004D3260 p;
 		p.Ctor_004d1230(((G210T_004D3260*)*(void**)DAT_00b43d68)->Conv(h));
-		
-		void* f = p.first; void* l = p.last; FUN_00459170(f, l, &qq);
+		char tag;
+		void* l = p.last;
+		void* f = p.first;
+		FUN_00459170(f, l, &tag);
 		if (f) FUN_0090cf63(f);
 		return p.wealth;
 	}
 	return q->RetA4();
 }
+
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6
