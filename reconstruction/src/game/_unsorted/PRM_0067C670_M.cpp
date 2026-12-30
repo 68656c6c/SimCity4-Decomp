@@ -1,21 +1,41 @@
-typedef unsigned int undefined4;
-int __fastcall FUN_0067c670(int arg1, int _edx, int arg2);
-int FUN_005fe940(...);
+#include <vector>
+#include <algorithm>
+
+struct sProperty_0067C670
+{
+	unsigned int key;
+	int value;
+
+	sProperty_0067C670() : value(0) {}
+};
+
+struct sPropertyLess_0067C670
+{
+	bool operator()(const sProperty_0067C670 &a, const sProperty_0067C670 &b) const { return a.key < b.key; }
+};
+
+typedef std::vector<sProperty_0067C670> tPropertyList_0067C670;
+
+class cOwner_0067C670
+{
+public:
+	int GetValue(unsigned int key);
+
+private:
+	char pad_0x00[0x18];
+	tPropertyList_0067C670 properties;   // +0x18, sorted by key
+};
 
 #pragma code_seg(".text$0067C670")
-int __fastcall FUN_0067c670(int arg1, int _edx, int arg2)
+int cOwner_0067C670::GetValue(unsigned int key)
 {
-    int *pi1;
-    int *pi2;
-    int loc_8 [2];
-    pi1 = *(int **)(arg1 + 0x1c);
-    loc_8[1] = 0;
-    loc_8[0] = arg2;
-    pi2 = (int *)FUN_005fe940(*(undefined4 *)(arg1 + 0x18),pi1,loc_8,(*(int * volatile*)&arg2),0);
-    if ((pi2 != pi1) && (*pi2 == arg2))
-    {
-        return pi2[1];
-    }
-    return 0;
+	sProperty_0067C670 wanted;
+	wanted.key = key;
+	sPropertyLess_0067C670 less;
+	tPropertyList_0067C670::iterator it = std::lower_bound(properties.begin(), properties.end(), wanted, less);
+	if (it != properties.end() && it->key == key)
+		return it->value;
+	return 0;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

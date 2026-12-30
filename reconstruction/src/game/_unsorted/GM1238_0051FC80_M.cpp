@@ -1,43 +1,16 @@
-//@@block 0051FC80
-void __cdecl Free51(void *);
-struct Str51 {
-    unsigned vt; char *b, *e, *c; unsigned f;
-    __forceinline ~Str51()
-    {
-        *(volatile unsigned *)&vt = 0xa80810;
-        char *t = *(char * volatile *)&b;
-        if (t)
-            Free51(t);
-    }
-};
-struct N51 { N51 *next; int key; Str51 a, b, c; };
-struct C51 {
-    int p0; N51 **b, **e; int pc; unsigned count;
-    void Clear();
-};
-#pragma code_seg(".text$0051FC80")
-void C51::Clear()
+// @place 0051FC80 ?clear@?$hashtable@U?$pair@$$CBHUtNames_0051FC80@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUtNames_0051FC80@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUtNames_0051FC80@@@_STL@@@2@@_STL@@QAEXXZ
+// STLport's hashtable<>::clear(), instantiated from the library headers. The value has three cRZString members.
+#include <hash_map>
+#include <string>
+#include "cRZString.h"
+
+struct tNames_0051FC80   // 0x3c bytes
 {
-    for (unsigned i = 0; i < (unsigned)(e - b); i++)
-    {
-        N51 *n = b[i];
-        while (n)
-        {
-            N51 *nx = n->next;
-            n->~N51();
-            Free51(n);
-            n = nx;
-        }
-        b[i] = 0;
-    }
-    count = 0;
-}
-#pragma code_seg()
+	cRZString first, second, third;
+};
 
+typedef std::pair<const int, tNames_0051FC80> tPair_0051FC80;
+typedef std::hashtable<tPair_0051FC80, int, std::hash<int>, std::_Select1st<tPair_0051FC80>, std::equal_to<int>, std::allocator<tPair_0051FC80> > tHashTable_0051FC80;
 
-
-
-
-
-
-
+template void tHashTable_0051FC80::clear();
+// submitted: 68656c6c; model claude-opus-5-6

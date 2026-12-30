@@ -1,42 +1,42 @@
-struct G145E_00577770 { int a, b, c, d, e; };
-struct G145_00577770 {
-    char pad_0xad[0xc8];
-    int cur;
-    G145E_00577770 *begin;
-    G145E_00577770 *end;
-    void Touch(G145E_00577770 *e);
-    bool Next(int *a, int *b, int *c);
-};
-#pragma code_seg(".text$00577770")
-bool G145_00577770::Next(int *a, int *b, int *c)
+#include <vector>
+
+struct sDisasterEntry_00577770
 {
-    int n = end - begin;
-    if (n == 0)
-    {
-        return false;
-    }
-    if (cur >= n)
-    {
-        cur = n - 1;
-    }
-    G145E_00577770 *e = (*(G145E_00577770 * volatile*)&begin) + cur;
-    Touch(e);
-    if (a)
-    {
-        *a = e->b;
-    }
-    if (b)
-    {
-        *b = e->c;
-    }
-    if (c)
-    {
-        *c = e->d;
-    }
-    if (--cur < 0)
-    {
-        cur = n - 1;
-    }
-    return true;
+	int field_0x00, field_0x04, field_0x08, field_0x0c, field_0x10;
+};
+
+class cSC4DisasterLayer_00577770
+{
+public:
+	bool GetPrevious(int *first, int *second, int *third);
+
+private:
+	void Show(sDisasterEntry_00577770 *entry);
+
+	char pad_0x00[0xc8];
+	int current;                              // +0xc8
+	std::vector<sDisasterEntry_00577770> entries;    // +0xcc
+};
+
+#pragma code_seg(".text$00577770")
+bool cSC4DisasterLayer_00577770::GetPrevious(int *first, int *second, int *third)
+{
+	int count = entries.size();
+	if (count == 0)
+		return false;
+	if (current >= count)
+		current = count - 1;
+	sDisasterEntry_00577770 &entry = entries[current];
+	Show(&entry);
+	if (first)
+		*first = entry.field_0x04;
+	if (second)
+		*second = entry.field_0x08;
+	if (third)
+		*third = entry.field_0x0c;
+	if (--current < 0)
+		current = count - 1;
+	return true;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

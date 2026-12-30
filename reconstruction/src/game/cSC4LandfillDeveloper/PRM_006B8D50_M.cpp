@@ -1,31 +1,43 @@
-extern int DAT_00b0d2c0;
-#pragma pack(push,4)
-struct G145_006B8D50 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual long long Cur();
-    char pad_0x4[0x38 - 4];
-    long long total;
-    void GetEff(float *out);
+struct sRatio_006B8D50
+{
+	float value;
+
+	sRatio_006B8D50() {}
+	sRatio_006B8D50(float v) : value(v) {}
+};
+
+extern sRatio_006B8D50 kDefaultRatio_006B8D50;   // 0x00B0D2C0
+
+#pragma pack(push, 4)
+class cSC4LandfillDeveloper_006B8D50
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual __int64 GetCurrent();   // +0x20
+
+	sRatio_006B8D50 GetEfficiency();
+
+private:
+	char pad_0x04[0x34];
+	__int64 total;   // +0x38
 };
 #pragma pack(pop)
+
 #pragma code_seg(".text$006B8D50")
-void G145_006B8D50::GetEff(float *out)
+sRatio_006B8D50 cSC4LandfillDeveloper_006B8D50::GetEfficiency()
 {
-    int d = DAT_00b0d2c0;
-    long long c = Cur();
-    int r;
-    long long c_6 = total;
-    long long t = c_6;
-    if (t > 0)
-    {
-        float f = (float)((double)c / (double)t);
-        r = *(int*)&f;
-    }
-    else
-    {
-        r = d;
-    }
-    float * c_44 = *(float * volatile*)&out;
-    *(int*)c_44 = r;
+	sRatio_006B8D50 ratio = kDefaultRatio_006B8D50;
+	__int64 current = GetCurrent();
+	if (total > 0)
+		ratio = sRatio_006B8D50((float)((double)current / (double)total));
+	return ratio;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

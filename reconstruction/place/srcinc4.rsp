@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_0CC@DLAJMOHE@ga_monorail_station_utilization_@
+/INCLUDE:??_C@_0CC@DLCJEJMM@l_elevated_station_utilization_p@
 /INCLUDE:??_C@_0CC@EJPOBMPB@TRACK?5ERROR?3?5kTrackCmdWaitGt?5Des@
 /INCLUDE:??_C@_0CC@FJODDECL@TRACK?5ERROR?3?5kTrackCmdWaitEq?5Des@
 /INCLUDE:??_C@_0CC@GGDDNDHA@layer?3?5?$CFd?5?5lifespan?3?5?$CFd?5?5?$CFs?5?$CFs?5?$CF@
@@ -1950,5 +1952,3 @@
 /INCLUDE:?Fill_00854F70@@YGXPAIHPAUSurf_00854F70@@II@Z
 /INCLUDE:?Fill_00855040@@YGXPAIHPAUSurf_00855040@@PAUGrad_00855040@@@Z
 /INCLUDE:?FindCol@?$cRZSparseMatrix@PAX@@QAE?AUCellIter@1@H@Z
-/INCLUDE:?FindEffectDesc@cSC4EffectsManager_0058F5A0@@QAEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
-/INCLUDE:?Flush@f104FileRd@@WCA@AEXXZ

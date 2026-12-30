@@ -1,32 +1,27 @@
-struct G63N_007A6220 { G63N_007A6220 *next; G63N_007A6220 *prev; int val; };
-void __cdecl G63F_0090CF63(void *p);
-struct G63O_007A6220 {
-	char pad_0xad[0x9c8]; G63N_007A6220 *head;
-	bool Upd_007A5610();
-	void F(int v);
-};
-#pragma code_seg(".text$007A6220")
-void G63O_007A6220::F(int v)
+#include <list>
+#include <algorithm>
+
+class cSC4WinMapView_007A6220
 {
-    G63N_007A6220 *h = head;
-    G63N_007A6220 *n = h->next;
-    while (n != h)
-    {
-        if (n->val == v)
-        {
-            break;
-        }
-        n = n->next;
-    }
-    G63N_007A6220 * c_238 = *(G63N_007A6220 * volatile*)&head;
-    if (n != c_238)
-    {
-        G63N_007A6220 *nx = n->next;
-        G63N_007A6220 *pv = n->prev;
-        pv->next = nx;
-        nx->prev = pv;
-        G63F_0090CF63(n);
-        Upd_007A5610();
-    }
+public:
+	void RemoveValue(int value);
+
+private:
+	bool Update();   // 0x007A5610
+
+	char pad_0x00[0x9c8];
+	std::list<int> values;   // +0x9c8
+};
+
+#pragma code_seg(".text$007A6220")
+void cSC4WinMapView_007A6220::RemoveValue(int value)
+{
+	std::list<int>::iterator it = std::find(values.begin(), values.end(), value);
+	if (it != values.end())
+	{
+		values.erase(it);
+		Update();
+	}
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

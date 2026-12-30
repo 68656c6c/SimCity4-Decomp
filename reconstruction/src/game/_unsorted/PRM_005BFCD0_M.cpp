@@ -1,28 +1,57 @@
-//@@block 005BFCD0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Sink_5BF { V4 V1 virtual void s5(unsigned, int *, unsigned); };
-struct Elem_5BF { char pad_u1[0x38]; Sink_5BF *sink; char q[0x44 - 0x3c]; };
-struct Ent_5BF { unsigned short idx; unsigned short count; };
-struct Own_5BF {
-    char pad_u2[0x114]; Elem_5BF *eb; Elem_5BF *ee; char q[0x12c - 0x11c];
-    Ent_5BF *nb; Ent_5BF *ne; int nc; int *arr;
-    void Run();
-};
-#pragma code_seg(".text$005BFCD0")
-void Own_5BF::Run()
+#include <vector>
+
+class cISink_005BFCD0
 {
-    for (Elem_5BF *e = eb; e != ee; ++e)
-    {
-        for (unsigned i = 0; i < (unsigned)(ne - nb); i++)
-        {
-            if ((*(Ent_5BF * volatile*)&nb)[i].count > 0)
-            {
-                e->sink->s5(i, &arr[nb[i].idx], nb[i].count);
-            }
-        }
-    }
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void Draw(unsigned int index, int *values, unsigned int count);   // +0x14
+};
+
+struct sElement_005BFCD0
+{
+	char pad_0x00[0x38];
+	cISink_005BFCD0 *sink;   // +0x38
+	int field_0x3c, field_0x40;
+};
+
+struct sRange_005BFCD0
+{
+	unsigned short first, count;
+};
+
+class cOwner_005BFCD0
+{
+public:
+	void DrawAll();
+
+private:
+	void DrawRange(cISink_005BFCD0 *sink, unsigned int i)
+	{
+		sink->Draw(i, &values[ranges[i].first], ranges[i].count);
+	}
+
+	char pad_0x00[0x114];
+	std::vector<sElement_005BFCD0> elements;   // +0x114
+	char pad_0x120[0xc];
+	std::vector<sRange_005BFCD0> ranges;       // +0x12c
+	std::vector<int> values;            // +0x138
+};
+
+#pragma code_seg(".text$005BFCD0")
+void cOwner_005BFCD0::DrawAll()
+{
+	for (std::vector<sElement_005BFCD0>::iterator element = elements.begin(); element != elements.end(); ++element)
+	{
+		for (unsigned int i = 0; i < ranges.size(); ++i)
+		{
+			if (ranges[i].count > 0)
+				DrawRange(element->sink, i);
+		}
+	}
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

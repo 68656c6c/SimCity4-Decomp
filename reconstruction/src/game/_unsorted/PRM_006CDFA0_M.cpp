@@ -1,20 +1,44 @@
-struct G119_C_006CDFA0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4();
-    virtual int M14(); virtual void M18(int *x, int *y); };
-struct G119_N_006CDFA0 {
-    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
-    virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13();
-    virtual void M38(int a, int b, int c);
-    void Find(G119_C_006CDFA0 *o);
-};
-#pragma code_seg(".text$006CDFA0")
-void G119_N_006CDFA0::Find(G119_C_006CDFA0 *o)
+class cIOccupant_006CDFA0
 {
-    int x;
-    G119_C_006CDFA0 * c_339 = *(G119_C_006CDFA0 * volatile*)&o;
-    G119_C_006CDFA0 *p = c_339;
-    G119_N_006CDFA0 *self = this;
-    int a = p->M14();
-    p->M18(&x, (int *)&o);
-    self->M38(a, x, (int)o);
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual int GetType();                  // +0x14
+	virtual void GetCell(int &x, int &z);   // +0x18
+};
+
+class cFinder_006CDFA0
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void Find(int type, int x, int z);   // +0x38
+
+	void Find(cIOccupant_006CDFA0 *occupant);
+};
+
+#pragma code_seg(".text$006CDFA0")
+void cFinder_006CDFA0::Find(cIOccupant_006CDFA0 *occupant)
+{
+	int x, z;
+	int type = occupant->GetType();
+	occupant->GetCell(x, z);
+	Find(type, x, z);
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

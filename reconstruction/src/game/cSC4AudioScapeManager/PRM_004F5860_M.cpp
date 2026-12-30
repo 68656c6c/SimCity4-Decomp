@@ -1,26 +1,37 @@
-struct G71_K_004F5860 { int id; };
-struct G71_N2_004F5860 { G71_N2_004F5860 *next; int pv; G71_K_004F5860 *k; };
-struct G71_E_004F5860 { char pad_0xad[0x24]; G71_N2_004F5860 *l; };
-struct G71_N1_004F5860 { G71_N1_004F5860 *next; int pv; G71_E_004F5860 *e; };
-struct G71_O_004F5860 { char pad_0xad[0x1c]; G71_N1_004F5860 *l; };
-#pragma code_seg(".text$004F5860")
-bool __stdcall G71_004F5860(G71_O_004F5860 *o, int id)
+#include <list>
+
+struct sSound_004F5860
 {
-    G71_N1_004F5860 *h = o->l;
-    for (G71_N1_004F5860 *n = h->next; n != h; n = n->next)
-    {
-        G71_E_004F5860 * c_34 = *(G71_E_004F5860 * volatile*)&n->e;
-        G71_N2_004F5860 *h2 = c_34->l;
-        G71_N2_004F5860 *m = h2->next;
-        while (m != h2)
-        {
-            if (m->k->id == id)
-            {
-                return false;
-            }
-            m = m->next;
-        }
-    }
-    return true;
+	int id;
+};
+
+struct sGroup_004F5860
+{
+	char pad_0x00[0x24];
+	std::list<sSound_004F5860 *> sounds;   // +0x24
+};
+
+struct sScape_004F5860
+{
+	char pad_0x00[0x1c];
+	std::list<sGroup_004F5860 *> groups;   // +0x1c
+};
+
+#pragma code_seg(".text$004F5860")
+bool __stdcall IsUnused_004F5860(sScape_004F5860 *scape, int id)
+{
+	std::list<sGroup_004F5860 *>::iterator lastGroup = scape->groups.end();
+	for (std::list<sGroup_004F5860 *>::iterator it = scape->groups.begin(); it != lastGroup; ++it)
+	{
+		sGroup_004F5860 *group = *it;
+		std::list<sSound_004F5860 *>::iterator last = group->sounds.end();
+		for (std::list<sSound_004F5860 *>::iterator sound = group->sounds.begin(); sound != last; ++sound)
+		{
+			if ((*sound)->id == id)
+				return false;
+		}
+	}
+	return true;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

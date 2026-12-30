@@ -1,35 +1,36 @@
-struct N007246E0_007246E0 { char pad_0xad[0x13]; N007246E0_007246E0 *next; };
-struct L007246E0_007246E0 { N007246E0_007246E0 *head; void Free(N007246E0_007246E0 *n); void Erase(N007246E0_007246E0 *n); };
-#pragma code_seg(".text$007246E0")
-void L007246E0_007246E0::Erase(N007246E0_007246E0 *n)
+struct sNode_007246E0
 {
-    N007246E0_007246E0 *p = head;
-    {
-        N007246E0_007246E0 *al_17;
-        if (p == n)
-        {
-            head = n->next;
-            Free(n);
-            return;
-        }
-        if (p->next)
-        {
-            do
-            {
-                if (p->next == n)
-                {
-                    break;
-                }
-                p = p->next;
-            }
-            while ((*(N007246E0_007246E0 * volatile*)&p->next));
-            if (p->next != 0)
-            {
-                al_17 = n->next;
-                p->next = al_17;
-            }
-        }
-    }
-    Free(n);
+	char pad_0x00[0x14];
+	sNode_007246E0 *next;   // +0x14
+};
+
+class cList_007246E0
+{
+public:
+	void Remove(sNode_007246E0 *node);
+
+private:
+	void Free(sNode_007246E0 *node);
+
+	sNode_007246E0 *head;
+};
+
+#pragma code_seg(".text$007246E0")
+void cList_007246E0::Remove(sNode_007246E0 *node)
+{
+	sNode_007246E0 *current = head;
+	if (current == node)
+	{
+		head = node->next;
+	}
+	else
+	{
+		while (current->next && current->next != node)
+			current = current->next;
+		if (current->next)
+			current->next = node->next;
+	}
+	Free(node);
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

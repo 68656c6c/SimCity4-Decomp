@@ -1,29 +1,52 @@
-//@@block 004E1E10
-struct K15_004E1E10 { int a; unsigned b; unsigned c; };
-struct Sys15_004E1E10 { char pad_0xad[0x26]; int* vb; int* ve; void StopAll(); bool Load(K15_004E1E10* k); };
-bool __cdecl FUN_005fd480_004E1E10(int a, int b, unsigned* v);
-struct Sub15_004E1E10 { void LoadSoundBank(int a, int b); };
-#pragma code_seg(".text$004E1E10")
-void Sub15_004E1E10::LoadSoundBank(int a, int b)
+#include <vector>
+
+struct sResourceKey_004E1E10
 {
-    unsigned v = 0xebf44df7;
-    FUN_005fd480_004E1E10(a, b, &v);
-    Sys15_004E1E10* s = (Sys15_004E1E10*)((char*)this - 4);
-    s->StopAll();
-    unsigned i = 0;
-    if (i < (unsigned)(s->ve - s->vb))
-    {
-        do
-        {
-            (*(int* volatile*)&s->vb)[i] = 0;
-            i++;
-        }
-        while (i < (unsigned)(s->ve - s->vb));
-    }
-    K15_004E1E10 k;
-    k.a = 0;
-    k.b = 0x8a5971c5;
-    k.c = v;
-    s->Load(&k);
+	unsigned int type, group, instance;
+
+	sResourceKey_004E1E10(unsigned int t, unsigned int g, unsigned int i) : type(t), group(g), instance(i) {}
+};
+
+bool FindSoundBank_004E1E10(int a, int b, unsigned int &instance);   // 0x005FD480
+
+class cBase_004E1E10
+{
+public:
+	virtual void vfn_0x00();
+};
+
+class cISoundBankLoader_004E1E10
+{
+public:
+	virtual void LoadSoundBank(int a, int b);
+};
+
+class cSC4AudioAEMSEventSystem_004E1E10 : public cBase_004E1E10, public cISoundBankLoader_004E1E10
+{
+public:
+	virtual void LoadSoundBank(int a, int b);
+	void StopAll();
+	bool Load(const sResourceKey_004E1E10 &key);
+
+private:
+	void ClearHandles()
+	{
+		for (unsigned int i = 0; i < handles.size(); ++i)
+			handles[i] = 0;
+	}
+
+	char pad_0x08[0x20];
+	std::vector<int> handles;   // +0x28
+};
+
+#pragma code_seg(".text$004E1E10")
+void cSC4AudioAEMSEventSystem_004E1E10::LoadSoundBank(int a, int b)
+{
+	unsigned int instance = 0xebf44df7;
+	FindSoundBank_004E1E10(a, b, instance);
+	StopAll();
+	ClearHandles();
+	Load(sResourceKey_004E1E10(0, 0x8a5971c5, instance));
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6
