@@ -820,7 +820,7 @@
 "/alternatename:?F740f10@Ter_G@@QAEXPAUR4_G@@HHH@Z=?M@G60_00740F10@@QAEXPAUG60_R_00740F10@@HHH@Z"
 "/alternatename:?F7440c0@G155_0074A390@@QAEXPAX@Z=?ComputeWaterProximityValues@cSTETerrain@@QAEXABUcRZRect@@@Z"
 "/alternatename:?F7467f0@G155_0074A390@@QAEXXZ=?DoFloodFlowStep@cSTETerrain_00744760@@QAEXXZ"
-"/alternatename:?F749F50@@YAXPAX0PAD@Z=?FUN_00749f50@@YAXHH@Z"
+"/alternatename:?F749F50@@YAXPAX0PAD@Z=?FUN_00749f50@@YAXPAUsBrushComponent@@0@Z"
 "/alternatename:?F749af0@G155_0074A390@@QAEXH@Z=?TickVolcanicAshRegions@Terrain990_00749AF0@@QAEXH@Z"
 "/alternatename:?F74AB60_0074B570@G1724_0074B570_0074B570@@QAEXHPAV?$deque@HV?$allocator@H@_STL@@@_STL@@G@Z=?TraceShoreBack@cSTETerrain@@QAEXIPAV?$deque@IV?$allocator@I@_STL@@@_STL@@G@Z"
 "/alternatename:?F74AD20_0074B570@G1724_0074B570_0074B570@@QAEXHPAV?$deque@HV?$allocator@H@_STL@@@_STL@@G@Z=?TraceShoreFwd@cSTETerrain@@QAEXIPAV?$deque@IV?$allocator@I@_STL@@@_STL@@G@Z"

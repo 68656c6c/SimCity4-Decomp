@@ -36631,9 +36631,9 @@
 0073B170 239 text  # ?AddRingDecal@cSTEOverlayManager@@QAEHIABUtVec2@@MM@Z  src/game/cSTEOverlayManager/GM83_00738A10_M.cpp
 00744DE0 77 text  # ?CopyLevels@cWaterGrid@@QAEXPBUsWaterRect@@@Z  src/game/cSTETerrain/M28_00744DE0.cpp
 00747720 9A text  # ?StartFlood@cWaterGrid@@QAEXXZ  src/game/cSTETerrain/M28_00744DE0.cpp
-00747DA0 35 text  # ?FUN_00747da0@@YIXH@Z  src/game/cSTETerrain/M28_00744DE0.cpp
-00747DE0 D5 text  # ?ReadBrushUIProperties_00747DE0@@YAEIH@Z  src/game/cSTETerrain/M28_00744DE0.cpp
-00749F50 4A text  # ?FUN_00749f50@@YAXHH@Z  src/game/cSTETerrain/M28_00744DE0.cpp
+00747DA0 35 text  # ??1sBrushComponent@@QAE@XZ  src/game/cSTETerrain/M28_00744DE0.cpp
+00747DE0 D5 text  # ?ReadBrushUIProperties_00747DE0@@YA_NPAVcISCPropertyHolder@@PAUtBrushDescription@@@Z  src/game/cSTETerrain/M28_00744DE0.cpp
+00749F50 4A text  # ?FUN_00749f50@@YAXPAUsBrushComponent@@0@Z  src/game/cSTETerrain/M28_00744DE0.cpp
 00AB3CCC 4 rdata  # __real@43fa0000  src/game/cSTETerrain/M28_00744DE0.cpp
 00649820 9B text  # ?Init@cLineIterator@@QAEXMMMMI@Z  src/game/cLineIterator/GM1070_00649820_M.cpp
 0075A230 532 text  # ?Pick@cSTETerrainView3D@@UAE_NABUcS3DVector3@@0HPAM_N@Z  src/game/cLineIterator/GM1070_00649820_M.cpp

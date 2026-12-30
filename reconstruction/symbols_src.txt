@@ -34877,9 +34877,9 @@
 00000000 X ?RedisplayStaticOverlay@cSTEOverlayManager@@QAEXH@Z  # src/game/cSTEOverlayManager/GM83_00738A10_M.cpp
 00000000 X ?StartFlood@cWaterGrid@@QAEXXZ  # src/game/cSTETerrain/M28_00744DE0.cpp
 00000000 X ?CopyLevels@cWaterGrid@@QAEXPBUsWaterRect@@@Z  # src/game/cSTETerrain/M28_00744DE0.cpp
-00000000 X ?FUN_00747da0@@YIXH@Z  # src/game/cSTETerrain/M28_00744DE0.cpp
-00000000 X ?ReadBrushUIProperties_00747DE0@@YAEIH@Z  # src/game/cSTETerrain/M28_00744DE0.cpp
-00000000 X ?FUN_00749f50@@YAXHH@Z  # src/game/cSTETerrain/M28_00744DE0.cpp
+00000000 X ??1sBrushComponent@@QAE@XZ  # src/game/cSTETerrain/M28_00744DE0.cpp
+00000000 X ?ReadBrushUIProperties_00747DE0@@YA_NPAVcISCPropertyHolder@@PAUtBrushDescription@@@Z  # src/game/cSTETerrain/M28_00744DE0.cpp
+00000000 X ?FUN_00749f50@@YAXPAUsBrushComponent@@0@Z  # src/game/cSTETerrain/M28_00744DE0.cpp
 00000000 X ?Init@cLineIterator@@QAEXMMMMI@Z  # src/game/cLineIterator/GM1070_00649820_M.cpp
 00000000 X ?Pick@cSTETerrainView3D@@UAE_NABUcS3DVector3@@0HPAM_N@Z  # src/game/cLineIterator/GM1070_00649820_M.cpp
 00000000 X ?CreateRipplesForShore@cSTEWaterRipple@@QAEXAAUtShore@@@Z  # src/game/cSTEWaterRipple/GM1753_00760EE0_MU.cpp
