@@ -1,26 +1,5 @@
 //@@block 006BA900
-class cIGZOStream_006BA900 {
-public:
-    virtual bool QueryInterface(unsigned, void **);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-    virtual bool Flush();
-    virtual bool SetSint8_006BA900(char);
-    virtual bool SetUint8(bool);
-    virtual bool SetSint16_006BA900(short);
-    virtual bool SetUint16(unsigned short);
-    virtual bool SetSint32(long);
-    virtual bool SetUint32(unsigned long);
-    virtual bool SetSint64_006BA900(__int64);
-    virtual bool SetUint64_006BA900(unsigned __int64);
-    virtual bool SetFloat32_006BA900(float);
-    virtual bool SetFloat64_006BA900(double);
-    virtual bool SetRZCharStr_006BA900(const char *);
-    virtual bool SetGZStr_006BA900(const void *);
-    virtual bool SetGZSerializable_006BA900(const void *);
-    virtual bool SetVoid_006BA900(const void *, unsigned);
-    virtual bool GetError();
-};
+#include "cIGZOStream.h"
 struct BitGrid6BA_006BA900 {
     long x0, y0, x1, y1;
     long pad10;
@@ -36,8 +15,8 @@ struct Entry6BA_006BA900 {
     unsigned long v14, v18;
     long pad1c;
 };
-void __cdecl WriteBool_5d9fd0_006BA900(cIGZOStream_006BA900 &s, bool b);
-void __cdecl WriteRef_5d99a0_006BA900(cIGZOStream_006BA900 &s, void *p);
+void __cdecl WriteBool_5d9fd0_006BA900(cIGZOStream &s, bool b);
+void __cdecl WriteRef_5d99a0_006BA900(cIGZOStream &s, void *p);
 class cSC4FloraSimulator6BA_006BA900 {
 public:
     void *vt0;
@@ -51,10 +30,10 @@ public:
     bool b29;
     char pad_0x2a[0x44 - 0x2a];
     void *ref44;
-    bool Write(cIGZOStream_006BA900 &s);
+    bool Write(cIGZOStream &s);
 };
 #pragma code_seg(".text$006BA900")
-bool cSC4FloraSimulator6BA_006BA900::Write(cIGZOStream_006BA900 &s)
+bool cSC4FloraSimulator6BA_006BA900::Write(cIGZOStream &s)
 {
     s.SetUint16(4);
     BitGrid6BA_006BA900 *g = grid;

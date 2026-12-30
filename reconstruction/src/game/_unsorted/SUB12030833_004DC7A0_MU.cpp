@@ -1,25 +1,7 @@
 #include <map>
-struct cIGZUnknown { virtual bool QueryInterface(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
-struct cIGZOStream_004DC7A0 : cIGZUnknown {
-    virtual bool Flush();
-    virtual bool SetSint8(char);
-    virtual bool SetUint8(unsigned char);
-    virtual bool SetSint16_004DC7A0(short);
-    virtual bool SetUint16(unsigned short);
-    virtual bool SetSint32(long);
-    virtual bool SetUint32(unsigned long);
-    virtual bool SetSint64(__int64);
-    virtual bool SetUint64_004DC7A0(unsigned __int64);
-    virtual bool SetFloat32_004DC7A0(float);
-    virtual bool SetFloat64_004DC7A0(double);
-    virtual bool SetRZCharStr_004DC7A0(void*);
-    virtual bool SetGZStr_004DC7A0(void*);
-    virtual bool SetGZSerializable_004DC7A0(void*);
-    virtual bool SetVoid_004DC7A0(void*, unsigned long);
-    virtual bool GetError();
-};
+#include "cIGZOStream.h"
 struct cISerializable_004DC7A0;
-bool __cdecl WriteSerializable_004DC7A0(cIGZOStream_004DC7A0*, cISerializable_004DC7A0*);
+bool __cdecl WriteSerializable_004DC7A0(cIGZOStream*, cISerializable_004DC7A0*);
 struct ZKey_004DC7A0 { bool a, b; bool operator<(const ZKey_004DC7A0& o) const { return a < o.a || (a == o.a && b < o.b); } };
 typedef std::map<ZKey_004DC7A0, unsigned long> ZMap_004DC7A0;
 struct ZoneMgr_004DC7A0 {
@@ -36,10 +18,10 @@ struct ZoneMgr_004DC7A0 {
     bool b358;
     ZMap_004DC7A0 m35c;
     ZMap_004DC7A0 m368;
-    bool Write(cIGZOStream_004DC7A0* s);
+    bool Write(cIGZOStream* s);
 };
 #pragma code_seg(".text$004DC7A0")
-bool ZoneMgr_004DC7A0::Write(cIGZOStream_004DC7A0* s)
+bool ZoneMgr_004DC7A0::Write(cIGZOStream* s)
 {
     int i;
     s->SetUint16(1);

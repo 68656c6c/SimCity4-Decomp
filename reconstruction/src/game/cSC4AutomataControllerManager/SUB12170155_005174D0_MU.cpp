@@ -1,37 +1,12 @@
 #include <hash_map>
 #include <list>
-
-class cIGZUnknown;
-
-class cIGZOStream_005174D0
-{
-public:
-    virtual bool QueryInterface(unsigned riid, void **obj);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-    virtual bool Flush();
-    virtual bool SetSint8_005174D0(char value);
-    virtual bool SetUint8_005174D0(unsigned char value);
-    virtual bool SetSint16(unsigned short value);       // +0x18
-    virtual bool SetUint8b(unsigned char value);        // +0x1c
-    virtual bool SetSint32_005174D0(long value);
-    virtual bool SetUint32(unsigned long value);        // +0x24
-    virtual bool SetSint64_005174D0(__int64 value);
-    virtual bool SetUint64_005174D0(unsigned __int64 value);
-    virtual bool SetFloat32(float value);               // +0x30
-    virtual bool SetFloat64_005174D0(double value);
-    virtual bool SetRZCharStr_005174D0(const void *value);
-    virtual bool SetGZStr_005174D0(const void *value);
-    virtual bool SetGZSerializable_005174D0(const void *value);
-    virtual bool SetVoid_005174D0(const void *data, unsigned long size);
-    virtual bool GetError();                            // +0x48
-};
+#include "cIGZOStream.h"
 
 struct cS3DVector3_005174D0 { float x, y, z; };
 
-bool __cdecl WriteGZSerializable_005174D0(cIGZOStream_005174D0 &stream, cIGZUnknown *object);
-cIGZOStream_005174D0 &__cdecl operator<<(cIGZOStream_005174D0 &stream, const cS3DVector3_005174D0 &value);
-cIGZOStream_005174D0 &__cdecl operator<<(cIGZOStream_005174D0 &stream, bool value);
+bool __cdecl WriteGZSerializable_005174D0(cIGZOStream &stream, cIGZUnknown *object);
+cIGZOStream &__cdecl operator<<(cIGZOStream &stream, const cS3DVector3_005174D0 &value);
+cIGZOStream &__cdecl operator<<(cIGZOStream &stream, bool value);
 
 class cISC4Automaton_005174D0
 {
@@ -61,15 +36,15 @@ enum { kAutomatonFlagTransient = 8 };
 class cSC4AutomataControllerManager_005174D0
 {
 public:
-    int Write(cIGZOStream_005174D0 &stream);
+    int Write(cIGZOStream &stream);
 
     char pad_0x00[0xc];
     cIGZUnknown *simulator;     // +0x0c
     char pad_0x10[0x18];
     float rate0;                // +0x28
-    unsigned short count0;      // +0x2c
+    short count0;      // +0x2c
     float rate1;                // +0x30
-    unsigned short count1;      // +0x34
+    short count1;      // +0x34
     char pad_0x36[0x16];
     AutomatonMap_005174D0 automataByKey; // +0x4c
     ControllerMap_005174D0 controllers;  // +0x60
@@ -77,9 +52,9 @@ public:
 
 #pragma code_seg(".text$005174D0")
 
-int cSC4AutomataControllerManager_005174D0::Write(cIGZOStream_005174D0 &stream)
+int cSC4AutomataControllerManager_005174D0::Write(cIGZOStream &stream)
 {
-    stream.SetUint8b(1);
+    stream.SetUint16(1);
     WriteGZSerializable_005174D0(stream, simulator);
     stream.SetFloat32(rate0);
     stream.SetSint16(count0);

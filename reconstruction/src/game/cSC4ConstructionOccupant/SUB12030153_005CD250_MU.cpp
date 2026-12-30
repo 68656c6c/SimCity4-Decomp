@@ -1,34 +1,12 @@
 #include <list>
 #include <vector>
+#include "cIGZOStream.h"
 
-class cIGZOStream_005CD250 {
-public:
-    virtual bool QueryInterface(unsigned long, void**);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-    virtual bool Flush();
-    virtual bool SetSint8(unsigned char v);
-    virtual bool SetUint8(unsigned char v);
-    virtual bool SetSint16_005CD250(short v);
-    virtual bool SetUint16(unsigned short v);
-    virtual bool SetSint32_005CD250(long v);
-    virtual bool SetUint32(unsigned long v);
-    virtual bool SetSint64_005CD250(__int64 v);
-    virtual bool SetUint64_005CD250(unsigned __int64 v);
-    virtual bool SetFloat32(float v);
-    virtual bool SetFloat64_005CD250(double v);
-    virtual bool SetRZCharStr_005CD250(void*);
-    virtual bool SetGZStr_005CD250(void*);
-    virtual bool SetGZSerializable_005CD250(void*);
-    virtual bool SetVoid_005CD250(const void*, unsigned long);
-    virtual bool GetError();
-};
-
-void WriteObject_005CD250(cIGZOStream_005CD250 *s, void *p);                 // 005D99A0
-void WriteBool_005CD250(cIGZOStream_005CD250 *s, bool b);                    // 005D9FD0
-void WriteRect_005CD250(cIGZOStream_005CD250 *s, void *r);                   // 005DA8C0
-void WriteBox_005CD250(cIGZOStream_005CD250 *s, void *r);                    // 005DA600
-void WriteVec_005CD250(cIGZOStream_005CD250 *s, void *r);                    // 005DA580
+void WriteObject_005CD250(cIGZOStream *s, void *p);                 // 005D99A0
+void WriteBool_005CD250(cIGZOStream *s, bool b);                    // 005D9FD0
+void WriteRect_005CD250(cIGZOStream *s, void *r);                   // 005DA8C0
+void WriteBox_005CD250(cIGZOStream *s, void *r);                    // 005DA600
+void WriteVec_005CD250(cIGZOStream *s, void *r);                    // 005DA580
 
 struct ObjA_005CD250 { int a0; };
 struct ObjB_005CD250 { int b0; };
@@ -39,8 +17,8 @@ struct Entry_005CD250 { bool a; bool b; void *obj; };
 
 class Occupant_005CD250 {
 public:
-    bool WriteBase_005CD250(cIGZOStream_005CD250 *s);                        // 005E8CD0
-    bool Write(cIGZOStream_005CD250 *s);
+    bool WriteBase_005CD250(cIGZOStream *s);                        // 005E8CD0
+    bool Write(cIGZOStream *s);
 
     char pad_0xad0[0x5c];
     void *obj5c;
@@ -68,7 +46,7 @@ public:
 };
 
 #pragma code_seg(".text$005CD250")
-bool Occupant_005CD250::Write(cIGZOStream_005CD250 *s)
+bool Occupant_005CD250::Write(cIGZOStream *s)
 {
     s->SetUint16(5);
     if (WriteBase_005CD250(s))

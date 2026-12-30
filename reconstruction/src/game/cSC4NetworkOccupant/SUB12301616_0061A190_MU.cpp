@@ -2,33 +2,7 @@
 // cSC4NetworkOccupant::Write (persistence interface at +8 of the object), the counterpart of Read 0x0061CC00. The members and
 // their offsets are those of Read; member and helper names are inferred from their use here.
 #include <vector>
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
-
-class cIGZOStream_0061A190
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void SetUint8(uint8_t value);	// 0x14
-	virtual void vfn_0x18();
-	virtual void SetUint16(uint16_t value);	// 0x1c
-	virtual void vfn_0x20();
-	virtual void SetUint32(uint32_t value);	// 0x24
-	virtual void SetSint64(__int64 value);	// 0x28
-	virtual void vfn_0x2c();
-	virtual void SetFloat32(float value);	// 0x30
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual bool GetError();	// 0x48
-};
+#include "cIGZOStream.h"
 
 struct cS3DTransform_0061A190 { char pad_0x00[0x38]; };
 struct cNetworkVertex_0061A190
@@ -55,10 +29,10 @@ struct cNetworkAddOn_0061A190
 	uint32_t id;	// 0x00
 	cNetworkTriangle_0061A190 vertices;	// 0x04
 };
-struct cSC4EdgeConnectionStore_0061A190 { int field_0x00[4]; bool Write(cIGZOStream_0061A190 &stream); };	// 0x00619C10
+struct cSC4EdgeConnectionStore_0061A190 { int field_0x00[4]; bool Write(cIGZOStream &stream); };	// 0x00619C10
 
-cIGZOStream_0061A190 &operator<<(cIGZOStream_0061A190 &stream, const cS3DTransform_0061A190 &transform);	// 0x005DA8C0
-bool WriteObject_0061A190(cIGZOStream_0061A190 &stream, void *object);	// 0x005D9940
+cIGZOStream &operator<<(cIGZOStream &stream, const cS3DTransform_0061A190 &transform);	// 0x005DA8C0
+bool WriteObject_0061A190(cIGZOStream &stream, void *object);	// 0x005D9940
 
 class cISC4NetworkOccupant_0061A190 { public: virtual void vfn_0x00(); };
 class cISC4Occupant_0061A190 { public: virtual void vfn_0x00_occupant(); };
@@ -68,13 +42,13 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool Write(cIGZOStream_0061A190 &stream);
+	virtual bool Write(cIGZOStream &stream);
 	virtual bool Read(void *stream);
 };
 class cSC4Occupant_0061A190 : public cISC4Occupant_0061A190, public cIGZSerializable_0061A190
 {
 public:
-	virtual bool Write(cIGZOStream_0061A190 &stream);
+	virtual bool Write(cIGZOStream &stream);
 private:
 	char pad_0x08[0x2c];
 };
@@ -90,7 +64,7 @@ private:
 class cSC4NetworkOccupant_0061A190 : public cISC4NetworkOccupant_0061A190, public cSC4Occupant_0061A190, public cS3DModelInstanceBasic_0061A190
 {
 public:
-	virtual bool Write(cIGZOStream_0061A190 &stream);
+	virtual bool Write(cIGZOStream &stream);
 private:
 	cS3DTransform_0061A190 mTransform;	// 0x64
 	cNetworkQuad_0061A190 mVertices;	// 0x9c
@@ -111,7 +85,7 @@ private:
 };
 
 #pragma code_seg(".text$0061A190")
-bool cSC4NetworkOccupant_0061A190::Write(cIGZOStream_0061A190 &stream)
+bool cSC4NetworkOccupant_0061A190::Write(cIGZOStream &stream)
 {
 	stream.SetUint16(8);	// the version
 	if (cSC4Occupant_0061A190::Write(stream))
