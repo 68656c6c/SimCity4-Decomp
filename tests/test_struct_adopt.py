@@ -177,8 +177,23 @@ class Run(Tree):
         n = A.run('cStr.h', check=check, root=self.root)
         self.assertEqual(self.calls, [[self.a, self.b], [self.a], [self.b]])
         self.assertEqual(dict(n), {'ERROR': 2})
-        n = A.run('cStr.h', check=self.checker({self.a: 'EQUAL', self.b: 'EQUAL'}), root=self.root)     # a temporary reason: again
+        rows = A.load_log('cStr.h', self.root)
+        self.assertIn('compiled alone', rows[self.a][5])       # alone it is the source's own error: settled, with what is known
+        self.assertEqual(A.run('cStr.h', check=self.checker({}), root=self.root)['TRIED BEFORE'], 2)
+
+    def test_not_compared_is_tried_again(self):
+        A.run('cStr.h', check=self.checker({}), root=self.root)
+        n = A.run('cStr.h', check=self.checker({self.a: 'EQUAL', self.b: 'EQUAL'}), root=self.root)
         self.assertEqual(dict(n), {'EQUAL': 2})
+
+    def test_a_run_at_work_is_left_alone(self):
+        def check(paths, jobs, say):
+            self.assertEqual(A.recover(self.root), [])                             # plan or show from another shell
+            self.assertEqual(self.get(self.a), '#include "cStr.h"\n' + TAIL)       # still rewritten: the run needs it so
+            with self.assertRaises(A.Busy):
+                A.run('cStr.h', check=check, root=self.root)
+            return {p: ('EQUAL', '') for p in paths}
+        self.assertEqual(dict(A.run('cStr.h', check=check, root=self.root)), {'EQUAL': 2})
 
     def test_a_failure_of_one_source_does_not_end_the_run(self):
         class Fail(Exception):
@@ -198,6 +213,7 @@ class Run(Tree):
         with self.assertRaises(Fail):
             A.run('cStr.h', retry=True, check=check, root=self.root, stop_on=(Fail,))
 
+    @unittest.skipUnless(hasattr(os, 'fork'), 'needs fork')
     def test_a_killed_run_is_put_back_by_the_next_command(self):
         def killed(paths, jobs, say):
             os._exit(9)
@@ -219,7 +235,7 @@ class Run(Tree):
 
     def test_no_journal_is_left_after_a_run(self):
         A.run('cStr.h', check=self.checker({self.a: 'EQUAL', self.b: 'DIFFERENT'}), root=self.root)
-        self.assertEqual(os.listdir(A.journal_dir(self.root)), [])
+        self.assertEqual(os.listdir(A.journal_dir(self.root)), ['run.lock'])
         self.assertEqual(A.recover(self.root), [])
         self.assertEqual(self.get(self.a), '#include "cStr.h"\n' + TAIL)        # a kept file stays kept
 

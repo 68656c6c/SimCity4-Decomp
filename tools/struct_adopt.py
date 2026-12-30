@@ -283,9 +283,49 @@ def journal_dir(root=None):
     return os.path.join(root or ROOT, STORE, 'in-work')
 
 
+class Busy(Exception):
+    pass
+
+
+class running:
+    """Held by a run for as long as it lasts, so that nobody takes its journal for a dead run's. The lock is the system's own
+    on an open file: it goes when the process goes, however it ends."""
+
+    def __init__(self, root=None):
+        self.path = os.path.join(journal_dir(root), 'run.lock')
+
+    def __enter__(self):
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        self.f = open(self.path, 'a+b')
+        try:
+            if os.name == 'nt':
+                import msvcrt
+                self.f.seek(0)
+                msvcrt.locking(self.f.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(self.f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            self.f.close()
+            raise Busy('another `adopt run` is at work in this checkout')
+        return self
+
+    def __exit__(self, *exc):
+        self.f.close()                                         # closing gives the lock back
+
+
 def recover(root=None, say=lambda s: None):
     """Put back sources that a killed run left rewritten: every file a run rewrites has its old bytes in the journal until the
-    run has either kept it or put it back. Returns the paths put back."""
+    run has either kept it or put it back. Returns the paths put back. Nothing is touched while a run is at work."""
+    try:
+        with running(root):
+            return _recover(root, say)
+    except Busy:
+        say('a run is at work: its sources are rewritten for the moment and are left alone')
+        return []
+
+
+def _recover(root=None, say=lambda s: None):
     d, back = journal_dir(root), []
     try:
         names = sorted(os.listdir(d))
@@ -361,7 +401,12 @@ def run(header, folder='', listed=None, from_include=None, batch=40, jobs=2, lim
     unless they are about the whole run (changed headers, no build container): those end it."""
     root = root or ROOT
     check = check or real_check
-    recover(root, say)
+    with running(root):                                        # Busy when another run is at work
+        _recover(root, say)
+        return _run(header, folder, listed, from_include, batch, jobs, limit, retry, check, root, say, stop_on, spread)
+
+
+def _run(header, folder, listed, from_include, batch, jobs, limit, retry, check, root, say, stop_on, spread):
     todo, stamp = plan(header, folder, listed, from_include, root)
     seen = load_log(header, root)
     count = collections.Counter()
@@ -417,6 +462,9 @@ def run(header, folder='', listed=None, from_include=None, batch=40, jobs=2, lim
                         raise
                     got = {p: ('NOT COMPARED', str(e)) for p, *_ in part}
                 again = [x for x in part if unsettled(*got[x[0]])] if len(part) > 1 else []
+                if len(part) == 1 and got[part[0][0]] == ('ERROR', 'no object'):      # alone, so the error is its own
+                    got[part[0][0]] = ('ERROR', 'no object when compiled alone, and no error line names the source: the '
+                                                'error is reported in a header (a definition that clashes with it, most likely)')
                 rows = []
                 for p, raw, new, info, k in part:
                     if (p, raw, new, info, k) in again:
@@ -541,6 +589,9 @@ def main(argv):
             print('error: %s' % e)
             if str(e).startswith('headers changed'):
                 print('The check compares with HEAD: commit changed headers first, then run again.')
+            return 1
+        except Busy as e:
+            print('error: %s' % e)
             return 1
         except KeyboardInterrupt:
             print('stopped: the sources in work are back as they were; what was settled before is in the log')
