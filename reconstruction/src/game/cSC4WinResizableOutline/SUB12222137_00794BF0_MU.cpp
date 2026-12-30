@@ -5,6 +5,7 @@
 #include "gzcom.h"
 #include "cRZRect.h"
 #include "cRZString.h"
+#include "cIGZFont.h"
 
 class cIGZBuffer
 {
@@ -19,27 +20,6 @@ public:
 	virtual void vfn_0x50_00794BF0(); virtual void vfn_0x54_00794BF0(); virtual void vfn_0x58_00794BF0(); virtual void vfn_0x5C_00794BF0();
 	virtual void vfn_0x60_00794BF0(); virtual void vfn_0x64_00794BF0(); virtual void vfn_0x68_00794BF0(); virtual void vfn_0x6C_00794BF0();
 	virtual void DrawLine(int x1, int y1, int x2, int y2, uint32_t color, int width);   // +0x70
-};
-
-class cIGZFont_00794BF0
-{
-public:
-	virtual void vfn_0x00_00794BF0(); virtual void vfn_0x04_00794BF0(); virtual void vfn_0x08_00794BF0(); virtual void vfn_0x0C_00794BF0();
-	virtual void vfn_0x10_00794BF0(); virtual void vfn_0x14_00794BF0(); virtual void vfn_0x18_00794BF0(); virtual void vfn_0x1C_00794BF0();
-	virtual void vfn_0x20_00794BF0(); virtual void vfn_0x24_00794BF0(); virtual void vfn_0x28_00794BF0(); virtual void vfn_0x2C_00794BF0();
-	virtual void vfn_0x30_00794BF0(); virtual void vfn_0x34_00794BF0(); virtual void vfn_0x38_00794BF0();
-	virtual int GetDrawMode();   // +0x3C
-	virtual void SetDrawMode(int mode);   // +0x40
-	virtual void vfn_0x44_00794BF0(); virtual void vfn_0x48_00794BF0(); virtual void vfn_0x4C_00794BF0(); virtual void vfn_0x50_00794BF0();
-	virtual void vfn_0x54_00794BF0(); virtual void vfn_0x58_00794BF0(); virtual void vfn_0x5C_00794BF0(); virtual void vfn_0x60_00794BF0();
-	virtual void vfn_0x64_00794BF0(); virtual void vfn_0x68_00794BF0(); virtual void vfn_0x6C_00794BF0(); virtual void vfn_0x70_00794BF0();
-	virtual void vfn_0x74_00794BF0(); virtual void vfn_0x78_00794BF0(); virtual void vfn_0x7C_00794BF0(); virtual void vfn_0x80_00794BF0();
-	virtual void vfn_0x84_00794BF0(); virtual void vfn_0x88_00794BF0(); virtual void vfn_0x8C_00794BF0(); virtual void vfn_0x90_00794BF0();
-	virtual void vfn_0x94_00794BF0(); virtual void vfn_0x98_00794BF0(); virtual void vfn_0x9C_00794BF0(); virtual void vfn_0xA0_00794BF0();
-	virtual void vfn_0xA4_00794BF0(); virtual void vfn_0xA8_00794BF0(); virtual void vfn_0xAC_00794BF0(); virtual void vfn_0xB0_00794BF0();
-	virtual void vfn_0xB4_00794BF0(); virtual void vfn_0xB8_00794BF0(); virtual void vfn_0xBC_00794BF0(); virtual void vfn_0xC0_00794BF0();
-	virtual void vfn_0xC4_00794BF0(); virtual void vfn_0xC8_00794BF0();
-	virtual void DrawText(cIGZBuffer *buffer, int x, int y, const char *text, uint32_t length, uint32_t color, uint32_t background, int flags, int clip);   // +0xCC
 };
 
 class cSC4WinResizableOutline_00794BF0
@@ -60,7 +40,7 @@ public:
 	uint32_t mDragColor;      // +0xE4
 	uint32_t mNormalColor;    // +0xE8
 	uint8_t pad_0xEC[0xC];
-	cIGZFont_00794BF0 *mFont;          // +0xF8
+	cIGZFont *mFont;          // +0xF8
 };
 
 #pragma code_seg(".text$00794BF0")
@@ -87,10 +67,10 @@ bool cSC4WinResizableOutline_00794BF0::GZPaint()
 	{
 		cRZString text;
 		text.Sprintf("%u x %u", mArea.Width() - 2, mArea.Height() - 2);
-		int oldMode = mFont->GetDrawMode();
-		mFont->SetDrawMode(1);
-		mFont->DrawText(mBuffer, 8, 8, text.data(), text.size(), color, 0x8000000, 0, 0);
-		mFont->SetDrawMode(oldMode);
+		int oldMode = mFont->GetAntialiasing();
+		mFont->SetAntialiasing(1);
+		mFont->DrawTextLine(mBuffer, 8, 8, text.data(), text.size(), color, 0x8000000, 0, 0);
+		mFont->SetAntialiasing(oldMode);
 	}
 	return true;
 }

@@ -13,6 +13,7 @@
 #include "cIGZCursor.h"
 #include "cIGZDrawContext.h"
 #include "cIGZDrawSystem.h"
+#include "cIGZFont.h"
 #include "cIGZGraphicSystem.h"
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
@@ -57,40 +58,12 @@ public:
 // base cIGZWinText_009C1BD9 at +0xD8. The interface methods are numbered by vtable slot
 // (overloads would be regrouped by the compiler); names after the Mac build.
 
-class cIGZFont_009C1BD9 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual uint32_t GetFontColor_009C1BD9() = 0;             // slot 12
-	virtual uint32_t GetFontBackgroundColor_009C1BD9() = 0;   // slot 13
-	virtual void Unused14() = 0; virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual void Unused17() = 0; virtual void Unused18() = 0; virtual void Unused19() = 0;
-	virtual void Unused20() = 0; virtual void Unused21() = 0; virtual void Unused22() = 0;
-	virtual void Unused23() = 0; virtual void Unused24() = 0; virtual void Unused25() = 0;
-	virtual void Unused26() = 0; virtual void Unused27() = 0; virtual void Unused28() = 0;
-	virtual void Unused29() = 0; virtual void Unused30() = 0; virtual void Unused31() = 0;
-	virtual void Unused32() = 0; virtual void Unused33() = 0; virtual void Unused34() = 0;
-	virtual void Unused35() = 0; virtual void Unused36() = 0;
-	virtual int32_t CharHeight(void *buffer, uint32_t length) = 0;   // slot 37
-	virtual void Unused38() = 0; virtual void Unused39() = 0; virtual void Unused40() = 0;
-	virtual void Unused41() = 0; virtual void Unused42() = 0;
-	virtual int32_t CalculateNumberOfLines(const char *buffer, uint32_t length, uint32_t width) = 0;   // slot 43
-	virtual void Unused44() = 0; virtual void Unused45() = 0; virtual void Unused46() = 0;
-	virtual void TextArea(const char *buffer, uint32_t length, cRZRect &area) = 0;   // slot 47
-	virtual int32_t GetStringWidth(const char *buffer, uint32_t length) = 0;   // slot 48
-	virtual void Unused49_009C1BD9() = 0; virtual void Unused50() = 0; virtual void Unused51_009C1BD9() = 0;
-	virtual void DrawTextParagraph_009C1BD9(void *surface, const cRZRect *rect, const char *buffer, uint32_t length,
-		uint32_t alignment, uint32_t color, uint32_t background, uint32_t a, uint32_t b) = 0;   // slot 52
-};
-
 // (the draw service: slot 5 looks up a font by ID)
 class cIGZFontService_009C1BD9 : public cIGZUnknown
 {
 public:
 	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZFont_009C1BD9 *GetFont(uint32_t id) = 0;   // slot 5
+	virtual cIGZFont *GetFont(uint32_t id) = 0;   // slot 5
 };
 
 cIGZFontService_009C1BD9 *RZGetFontService_009C1BD9();   // 0x00913C72 (the draw service)
@@ -127,7 +100,7 @@ public:
 	virtual bool ClearTextColor_009C1BD9() = 0;                                     // 15
 	virtual bool SetBackgroundOpaque_009C1BD9(bool value) = 0;
 	virtual bool IsBackgroundOpaque_009C1BD9() = 0;
-	virtual bool SetFont_009C1BD9(cIGZFont_009C1BD9 *font) = 0;
+	virtual bool SetFont_009C1BD9(cIGZFont *font) = 0;
 	virtual bool SetFontStyle_009C1BD9(uint32_t style) = 0;
 	virtual bool GetFontStyle_009C1BD9(uint32_t *style) = 0;
 	virtual bool SetAlignment_009C1BD9(uint32_t alignment) = 0;
@@ -171,7 +144,7 @@ public:
 	virtual bool ClearTextColor_009C1BD9();
 	virtual bool SetBackgroundOpaque_009C1BD9(bool value);
 	virtual bool IsBackgroundOpaque_009C1BD9();
-	virtual bool SetFont_009C1BD9(cIGZFont_009C1BD9 *newFont);
+	virtual bool SetFont_009C1BD9(cIGZFont *newFont);
 	virtual bool SetFontStyle_009C1BD9(uint32_t style);
 	virtual bool GetFontStyle_009C1BD9(uint32_t *style);
 	virtual bool SetAlignment_009C1BD9(uint32_t newAlignment);
@@ -191,7 +164,7 @@ protected:
 		return *reinterpret_cast<const std::string *>(reinterpret_cast<const char *>(&caption) + 4);
 	}
 
-	cRZAutoRefCountA_009C1BD9<cIGZFont_009C1BD9> font;   // +0xDC
+	cRZAutoRefCountA_009C1BD9<cIGZFont> font;   // +0xDC
 	uint32_t fontStyle;                // +0xE0
 	int8_t gutterX, gutterY;           // +0xE4
 	int8_t offsetX, offsetY;           // +0xE6
