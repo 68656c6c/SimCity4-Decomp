@@ -141,8 +141,9 @@ for matching; test a model change on a pilot with a stated bar first.
 Between waves, `./sc4 equiv rescan` runs the equivalence prover over the open
 pool and stores its verdicts with the hash of each draft; packets then say
 "proven equivalent: residue only" or name the first located difference
-(`tools/eqscan.py`). A rescan changes two tracked files, `work/equiv_open.tsv`
-and the prover's cache `work/equiv_cache.tsv`: commit both. `--max BYTES`
+(`tools/eqscan.py`). A rescan writes `work/equiv_open.tsv`
+(not in the repository until the first rescan is committed: add it then) and changes the tracked cache
+`work/equiv_cache.tsv`: commit both. `--max BYTES`
 limits it to functions of at most that size. A match that needs bodies from two integrated sources
 cannot be filed yet: the design is in [`merge-two-sources.md`](merge-two-sources.md).
 

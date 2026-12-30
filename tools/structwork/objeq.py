@@ -30,6 +30,39 @@ def bare(name):
     return SUFFIX.sub('', name)
 
 
+def suffixed_spans(name):
+    """(the name without address suffixes, the spans in it of the identifiers that carried one)"""
+    out, spans, at = [], [], 0
+    for m in SUFFIX.finditer(name):
+        out.append(name[at:m.start()])
+        end = sum(map(len, out))
+        start = end
+        text = ''.join(out)
+        while start and (text[start - 1].isalnum() or text[start - 1] == '_'):
+            start -= 1
+        spans.append((start, end))
+        at = m.end()
+    out.append(name[at:])
+    return ''.join(out), spans
+
+
+def alike(x, y):
+    """Are x and y one linker name apart from the address suffixes of our type names, and apart from the letter that
+    says struct, class or union (U, V, T) in front of a type that carries such a suffix on either side? A private copy
+    `struct cStr_00401000` and the shared `class cStr` give `UcStr_00401000@@` and `VcStr@@` for one and the same thing.
+    The letter stands inside the run of characters before the suffix (`$$CBIUcStr`), with at least one character of the
+    type's name after it."""
+    (p, sp), (q, sq) = suffixed_spans(x), suffixed_spans(y)
+    if p == q:
+        return True
+    if len(p) != len(q) or not (sp or sq):
+        return False
+    for i in range(len(p)):
+        if p[i] != q[i] and not (p[i] in 'TUV' and q[i] in 'TUV' and any(a <= i < e - 1 for a, e in sp + sq)):
+            return False
+    return True
+
+
 INPUTS = ['symbols.txt', 'place/libs/externs.txt', 'place/libs/defined.txt', 'decompiled.txt', 'place/gamecopies.txt', 'place/drops.txt', 'place/hhdrops.txt']
 
 
@@ -184,7 +217,7 @@ class Compare:
 
     def same_callee(self, x, y):
         """in code that is not linked: does symbol y of the new object stand for what x stood for?"""
-        if x.name == y.name or bare(x.name) == bare(y.name) and x.name not in self.now or y.name in self.ren.get(x.name, ()):
+        if x.name == y.name or alike(x.name, y.name) and x.name not in self.now or y.name in self.ren.get(x.name, ()):
             return True
         p, q = self.a.address(x), self.b.address(y) or self.bind.get(y.name)
         return bool(p) and p == q
@@ -306,7 +339,7 @@ class Compare:
                     (s.label() in self.a.placed or s.comdat_sel not in (2, 5) or TEXT.match(s.name) and s.label() in own):
                 free = [t for t in labels.get(s.label(), ()) if t.index not in self.ba]
                 if not free:
-                    free = [t for n in labels if bare(n) == bare(s.label()) for t in labels[n] if t.index not in self.ba]
+                    free = [t for n in labels if alike(n, s.label()) for t in labels[n] if t.index not in self.ba]
                 if len(free) != 1 and s.label() != s.name:
                     self.diff.append('LOST placed %s' % s.label()[:90])
                 elif free:
@@ -348,6 +381,8 @@ class Compare:
         same = lambda s, t: text(s) == text(t) and all(self.same_callee(a.symbols[r[1]], b.symbols[q[1]]) for r, q in zip(s.relocs, t.relocs))
         for t in some:
             s, l = was.get(t.label()), free[bare(t.label())]
+            if s is None and not l:                          # struct here, class there: the letter before the type differs
+                l = next((free[k] for k in list(free) if free[k] and alike(free[k][0].label(), t.label())), l)
             if s is None and l:
                 s = next((x for x in l if same(x, t)), l[0])
                 l.remove(s)

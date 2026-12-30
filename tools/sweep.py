@@ -751,6 +751,9 @@ def declared_only(name, own, new):
     return sorted('%s(%s)' % (what, most or '') for (what, most), (_, inline) in old.items() if inline and (what, most) in now and not now[what, most][1])
 
 
+MATH_CALL = re.compile(r'\b(?:sqrtf?|fabsf?|sinf?|cosf?|tanf?|atan2f?|atanf?|acosf?|asinf?|floorf?|ceilf?|powf?|fmodf?)\s*\(')
+
+
 def math_variants(draft, texts, near=(), top=5, cap=12):
     """([(name, text, info)], [(name, reason)]): for each math type the draft defines, the draft with another text of that
     type, and the texts left out because the draft cannot compile with them (lacks). near: sources of integrated
@@ -789,6 +792,8 @@ def math_variants(draft, texts, near=(), top=5, cap=12):
             if re.search(r'\b%s\b' % re.escape(name), cxx.clean(above)[1]):       # a global of the type itself: announce the type
                 key_word = re.match(r'\s*(class|struct|union)\b', new)
                 above = '%s %s;\n' % (key_word.group(1), name) * bool(key_word) + above
+            if MATH_CALL.search(cxx.clean(above + new)[1]) and not re.search(r'#\s*include\s*<c?math(?:\.h)?>', draft):
+                above = '#include <math.h>\n' + above            # sqrt, fabs and the like, used by the text and not declared by the draft
             info = {'type': t, 'count': count, 'near': bool(srcs & set(near)), 'from': home}
             if take:
                 info['with'] = sorted(take, key=str.lower)

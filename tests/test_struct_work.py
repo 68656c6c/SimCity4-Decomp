@@ -704,5 +704,19 @@ class Ledger(unittest.TestCase):
         self.assertNotEqual(a['text'], gate.ledger_rows('00401000 11 text  # ?F  src/a.cpp\n')['text'])
 
 
+class Alike(unittest.TestCase):
+    def test_the_letter_before_a_suffixed_type(self):
+        old = '?_M_new_node@?$hashtable@U?$pair@$$CBIUcRZString_00480400@@@_STL@@IU?$hash@I@2@@_STL@@QAEXXZ'
+        new = '?_M_new_node@?$hashtable@U?$pair@$$CBIVcRZString@@@_STL@@IU?$hash@I@2@@_STL@@QAEXXZ'
+        self.assertTrue(objeq.alike(old, new))
+        self.assertTrue(objeq.alike(new, old))
+        self.assertTrue(objeq.alike('?f@@YAXPAUcStr_00401000@@@Z', '?f@@YAXPAUcStr@@@Z'))
+        # no suffix on either side: the letter is part of the name
+        self.assertFalse(objeq.alike('?f@@YAXPAUcStr@@@Z', '?f@@YAXPAVcStr@@@Z'))
+        # only the letter of the suffixed type may differ, not that of another type
+        self.assertFalse(objeq.alike('?f@@YAXPAUcStr_00401000@@PAUcOther@@@Z', '?f@@YAXPAVcStr@@PAVcOther@@@Z'))
+        self.assertFalse(objeq.alike('?f@@YAXPAUcStr_00401000@@@Z', '?g@@YAXPAVcStr@@@Z'))
+
+
 if __name__ == '__main__':
     unittest.main()

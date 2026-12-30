@@ -471,5 +471,12 @@ class Head(unittest.TestCase):
         self.assertEqual(S.head_end('int x;\n'), 0)
 
 
+class MathHeader(unittest.TestCase):
+    def test_calls_that_need_the_header(self):
+        self.assertTrue(sweep.MATH_CALL.search('return sqrtf (x * x);'))
+        self.assertTrue(sweep.MATH_CALL.search('float l = fabs(v.x);'))
+        self.assertFalse(sweep.MATH_CALL.search('float sqrtOf = Sqrt(x); int fabsolute;'))
+
+
 if __name__ == '__main__':
     unittest.main()
