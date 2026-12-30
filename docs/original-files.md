@@ -73,6 +73,119 @@ stays and the submission says so (`// own-types:`), so nobody tries it again wit
 the header matches but is not ready alone or fails the integrator's pre-check: the contributor's own form is filed and judged. `SC4_SHARED_HEADERS=0` turns it off.
 Of the 48 files under `submissions/` on that day, 19 defined types that a shared header has.
 
+### Copies under an address-suffixed name: `--rename-suffixed`
+
+    ./sc4 struct adopt plan cRZString.h --rename-suffixed
+    ./sc4 struct adopt run cRZString.h --rename-suffixed [--new-names]
+
+The integrator's uniqify step (`work/gx/uniqify.py`) gives every type, free function and global a match file defines a `_<address>`
+suffix. Of the 81,428 type definitions the scanner finds below `reconstruction/src`, 53,624 (66%) carry one. Without the flag
+`adopt` leaves such a copy alone, because every use would have to be renamed with it. With the flag it does that first:
+
+- A name counts when the file **defines** it as a type (`class cRZString_0067C510 { ... };`), has the shape `<type>_<8 hex
+  digits>`, and the header (or one it includes) defines `<type>`. A name the file only declares (`class cIGZString_0067C510;`)
+  goes along when it carries the suffix of one that counts; otherwise it stays as it is.
+- Every token `cRZString_0067C510` becomes `cRZString`: whole tokens only, in the code and in comments (a comment that names
+  the old type would point at nothing afterwards). In `// @place` lines the name inside a linker name is renamed too
+  (`PAVcRZString_0067C510@@` becomes `PAVcRZString@@`), as uniqify did the other way round. String and character literals
+  are not touched: they are bytes of the object. `plan` says how many sources have the name in a string.
+- Then the ordinary rewrite follows, with all its own reasons not to (namespace, `#if`, defined twice, own members).
+
+Not renamed, and so not taken, with the reason in `plan`:
+
+| reason in `plan` | when |
+|---|---|
+| the file also uses the bare name | a token `cRZString` stands in the code next to `cRZString_0067C510`: it may mean another type |
+| the bare name would collide with what the file declares itself | the file has its own type, function, variable or macro `cRZString` |
+| two suffixed names of one type | `cRZString_0067C510` and `cRZString_00401000` in one file, defined or only used: they may differ |
+| the suffixed name stands in a #define (or another preprocessor line) | the token is in a directive; a macro's text is not followed |
+| a macro may paste the suffixed name together | a `##` macro holds a piece the name starts or ends with |
+| a @place line where the name cannot be told from a longer one | `VcStr_00401000@` could be `V` + the type, or a type `VcStr_00401000` the file also has |
+
+Names of another shape (`cRZString_0067C510_b`, two suffixes) keep the old reason.
+
+**What the rename changes that the object check has to judge.** A function that takes such a type has the type in its linker
+name, so the rename gives it another one. The object check reports that as names that are new for their address; `adopt run`
+then logs the source as `EQUAL, NEW NAMES` and does **not** write it. With `--new-names` it is written, the new names of
+everything kept in one run must agree (one name, one address: otherwise the later source is `DIFFERENT`), and `./sc4 struct
+register` and a full build have to follow before the next run or a commit. An inline member that two sources define
+differently under what is now one name would link to one copy without a message; the agreement of names catches it when both
+are out of line at different addresses, the full build catches the rest. Expect most renamed sources to need `--new-names`.
+
+None of this has been compiled: there was no build container where it was written. The tests use a stand-in for the object
+check. The first real run should be a small one (`--limit 20 --spread`), read as a diff, before `--new-names` is used at all.
+
+Measured with `plan` on 30 December (read-only), sources that can be tried without and with the flag:
+
+| header | without | with | more |
+|---|---|---|---|
+| `cRZString.h` | 706 | 755 | 49 |
+| `models/RZString.h` | 744 | 794 | 50 |
+| `cIGZString.h` | 415 | 426 | 11 |
+| `models/GZWinCore.h` | 480 | 491 | 11 |
+| `cGZWin.h` | 60 | 69 | 9 |
+| `cIGZBuffer.h` | 76 | 85 | 9 |
+| `models/RZVariant.h` | 332 | 340 | 8 |
+| the other 31 headers together | 2,602 | 2,698 | 96 |
+| all 38 headers that define a type (a source counts once per header) | 5,415 | 5,658 | 243 |
+| distinct sources | 1,709 | 1,779 | 70 |
+
+25 more were refused by the rules above (12 two suffixed names, 11 collisions with a bare name, 2 in a `#define`). The gain is
+small for a reason: uniqify keeps names that come from include headers, so the types the shared headers already cover are
+mostly *not* suffixed. The suffixed copies are of types that have no header yet. The flag pays with the next section.
+
+### Which types deserve a header next: `adopt candidates`
+
+    ./sc4 struct adopt candidates [--min N] [--share S] [--top N] [--folder game/] [--write DIR] [--json]
+
+Reads every source (about 10 s), changes nothing. For every type name that no header below `reconstruction/include` defines it
+compares the private copies after taking away address suffixes (of every name in the definition), comments and whitespace,
+and lists the names whose copies mostly agree: copies, different bodies, copies with the most common body, its share.
+`--min` is the least number of copies (2), `--share` the least share of the most common body (0.5), `--top` the lines printed.
+
+On 30 December: 75,766 definitions of 33,531 names have no shared header; 7,699 names have two copies or more (49,934
+definitions), and 21,055 of those equal the most common body of their name. With the defaults 5,385 names are listed, holding
+20,719 agreeing copies; the first 200 hold 8,872, the first 1,000 hold 13,745. (An earlier count with a plain pattern, which saw
+only `struct`/`class`/`union` at the start of a line, gave 16,700 agreeing copies of 41,530.) 1,972 names have copies that are all
+the same (7,953 definitions). The top of the list is generator scaffolding (`V0` to `V5`, `Idx`, `Surf`, `W_prmw`: about 470
+copies each), which a header removes cheaply but which the style rules want gone altogether; real classes start below it
+(`cIGZAllocatorService` 62 of 95, `cIGZFont` 59 of 104).
+
+`--write DIR` writes the most common body of each printed name to `DIR/<name>.h`: the text of its first source in path order,
+comments kept, suffixes taken off, with a comment that says how many copies agree, where it came from and which other types
+it names (`// uses:`). It refuses a DIR below `reconstruction/include`. A draft is not a header of the build: it was never
+compiled and declares nothing it uses. The way from a draft to a header is a person's: put it into `reconstruction/include`
+with what it needs, commit, then `adopt run <name>.h --rename-suffixed`; the object check says source by source whether the
+shared form holds. Equal text of two copies is no proof that the two were one type in the original; a generic name (`Node`,
+`Entry`) may be two types that happen to look alike. The original-files table above is the evidence for that question.
+
+### Proposal: suffix only where names clash (not implemented)
+
+Uniqify suffixes everything a match file defines, whether or not the name would clash. That is why two thirds of all type
+definitions are private copies under a name nobody else can use, and why every later sharing needs a rename. A narrower rule
+would keep most of the protection:
+
+1. Before integrating a file, collect what it would give the linker under bare names: its out-of-line functions and data, and
+   for each type the external symbols that carry the type's name (members defined out of line, inline members and
+   constructors that are emitted, vtables, and functions that take the type).
+2. Compare with the tree. A name **nobody else has** stays bare. A type whose definition **equals** one already in the tree
+   under that name (the normal form of `adopt candidates`: suffixes, comments and whitespace aside) stays bare too: it is the
+   same type, and a candidate for a header. Only a name whose symbols meet a **different** definition gets the suffix.
+3. Free functions and globals keep the blanket suffix: they clash by name alone (LNK2005), and nothing is gained by sharing them.
+
+The risk is the reason the blanket rule exists, in a quieter form. Two files with a different `struct Node` under the one bare
+name break the one-definition rule. For out-of-line functions the linker says so (LNK2005). For **inline** members and
+compiler-made functions it does not: each object carries its copy as a COMDAT, the linker keeps one and drops the others
+without a message, and the function that needed the dropped body now runs the other one. Nothing fails at compile or link
+time; the full build shows a byte difference somewhere, and finding the file costs a bisect, the cost uniqify was written to
+avoid. Step 2 is what keeps this rare (equal text gives equal inline bodies, as far as the flags of the two files agree), and
+the comparison must therefore cover the whole definition with its inline bodies, never the layout alone. Two more limits:
+the comparison sees text, so a member type that is itself two different types under one name passes unless types are
+compared down to the names they use; and files compiled with different flags can emit different bodies from equal text.
+
+This would be a change to `work/gx/uniqify.py` and its callers, and it is not made here. It should be tried on one batch of
+new files with a full build after it, and the number of bisects counted against the blanket rule, before it replaces it.
+
 ### What `adopt run` does when things go wrong
 
 - Not taken (`plan` says why): a definition that reaches across an `#if`/`#else`/`#endif` line or stands inside an `#if` block, a

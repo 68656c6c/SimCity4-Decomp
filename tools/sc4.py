@@ -22,7 +22,7 @@
     ./sc4 names <command>               generated, weak and chosen names: status, show, list, worst, check, history (docs/semantic-names.md)
     ./sc4 names evidence <command>      evidence for original names: show, worst, recheck, choose, stats, propose, dispute, record (docs/name-evidence.md)
     ./sc4 struct <command>              structural work on many files: check, ratchet, gate, verify, ledger, register, deal (docs/structural-review.md)
-    ./sc4 struct adopt <command>        a shared header in place of private copies, kept where the objects stay equal: plan, run, show
+    ./sc4 struct adopt <command>        a shared header in place of private copies, kept where the objects stay equal: plan, run, show, candidates
     ./sc4 origfiles <command>           original source file, header and signature of functions (Mac debug map): build, show, units, headers, params (docs/original-files.md)
     ./sc4 review <command>              structural review: next, record, status, list, progress, history (docs/structural-review.md)
     ./sc4 status                        headline progress numbers

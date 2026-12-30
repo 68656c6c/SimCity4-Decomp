@@ -2,8 +2,9 @@
 
     adopt plan <header> [--folder game/] [--list F] [--from-include H]    what would be tried; changes nothing
     adopt run  <header> [--folder game/] [--list F] [--from-include H] [--batch 40] [--jobs 2] [--limit N] [--spread] [--retry]
-               [--drop-members] [--new-names]                             compare the objects, write the EQUAL ones
+               [--drop-members] [--new-names] [--rename-suffixed]         compare the objects, write the EQUAL ones
     adopt show <header>                                                  what the runs so far found; changes nothing
+    adopt candidates [--min N] [--share S] [--top N] [--write DIR]       types without a shared header whose copies agree; changes nothing
 
 <header> is a path below reconstruction/include (cRZString.h). A source qualifies when it defines a type that the header
 defines itself; private copies of types from headers that header includes go too. The rewrite takes those definitions out and
@@ -23,6 +24,26 @@ EQUAL is about the object of one source. Two things it leaves open are not taken
                    one run must then agree; `./sc4 struct register` and a full build have to follow before a commit.
 Comments inside a removed definition go with it either way: read the diff.
 
+  --rename-suffixed   (plan and run) also take private copies under an address-suffixed name (cRZString_0067C510, as the
+                   integrator's uniqify step writes them). Every token cRZString_0067C510 of the file becomes cRZString first:
+                   in the code and in comments, and inside the linker names of `// @place` lines. Text in string and
+                   character literals stays (it is bytes of the object). Then the ordinary rewrite follows. Functions that
+                   take such a type get another linker name with it, so most of these come back as EQUAL, NEW NAMES and
+                   are written only with --new-names; an inline member that two sources define differently under the one
+                   name shows as names that do not agree, or only in the full build. Nothing here was ever compiled with
+                   a rename: the object check and the full build are the judges.
+                   Not renamed, with the reason in `plan`: the file also uses a bare cRZString, or declares one itself;
+                   two different suffixed names of one type (cRZString_0067C510 and cRZString_00401000); the suffixed
+                   name in a #define or another preprocessor line, or a macro that may paste it together; a @place line
+                   where the name cannot be told from a longer one.
+
+`candidates` reads all of reconstruction/src and lists the type names that no header below reconstruction/include defines
+and whose private copies mostly agree once address suffixes, comments and whitespace are taken away: name, copies, distinct
+bodies, copies with the most common body, its share. --min N: at least N copies (2); --share S: the most common body holds
+at least that share (0.5); --top N: lines printed (40; the totals are over all). --write DIR writes the most common body of
+each listed name to DIR/<name>.h as a draft of a header; DIR may not be reconstruction/include: a draft is not compiled,
+names other types it does not declare, and becomes a shared header only when a person puts it there and `adopt run` agrees.
+
 --limit takes the first N in path order; with --spread it takes N spread over all folders (the same N every time), which is
 what a sample needs. A source tried before with the same text and the same header is not tried again (--retry does), unless
 its result said nothing about it: a source the compiler never reached because another one of its group stopped it, an old
@@ -31,8 +52,8 @@ in HEAD (commit a changed header first). Kept files are ordinary working-tree ch
 `./sc4 struct verify`. A full build stays the authority.
 
 Not taken, with the reason in `plan`: a source the scanner cannot read, a private copy inside a namespace, a function or an
-#if block, a type defined more than once, a copy under an address-suffixed name (cRZString_0067C510: the uses would have to
-be renamed too), and a definition that also declares a variable (`struct T { ... } g;`).
+#if block, a type defined more than once, a copy under an address-suffixed name (cRZString_0067C510: the uses have to be
+renamed too, which --rename-suffixed does), and a definition that also declares a variable (`struct T { ... } g;`).
 """
 import argparse
 import bisect
@@ -94,8 +115,71 @@ def depth(mask, at):
     return part.count('{') - part.count('}')
 
 
-def rewrite(raw, header, types, from_include=None, root=None):
-    """(new bytes or None, info). info: removed [type names], extra {type: [members the header does not declare]}, skip (reason)."""
+CLASS_KEY = r'\b(?:class|struct|union|enum)\s+(?:__declspec\s*\([^()]*\)\s*)?'
+SUFFIXED = re.compile(r'(\w+?)_00[0-9A-Fa-f]{6}\Z')
+PLACE = re.compile(r'(?m)^[ \t]*//[ \t]*@place[^\n]*')
+NO_RENAME = 'no rename, '
+
+
+def suffix_rename(norm, src, types):
+    """What renaming the address-suffixed names of header types to their bare names would change in one file.
+    ({suffixed name: bare name}, [(start, end, bare name)] in the text, occurrences left in strings, reason not to do it).
+
+    A name counts when the file defines it as a type (`class cStr_00401000 { ... };`) and the header has `cStr`; one it
+    only declares (`class cIBase_00401000;`) goes along when it carries the suffix of one that counts, and is left as it
+    is otherwise.
+    Renamed: every such token in the code and in comments, and the name inside the linker names of `// @place` lines
+    (`VcStr_00401000@@`). Left: string and character literals, which are bytes of the object."""
+    names, defined = {}, set()
+    for name in list(src.types) + re.findall(CLASS_KEY + r'(\w+)', src.mask):
+        m = SUFFIXED.match(name)
+        if m and cxx.bare(name) == m.group(1) and m.group(1) in types:
+            names[name] = m.group(1)
+            defined |= {name[-8:].upper()} if name in src.types else set()
+    names = {old: new for old, new in names.items() if old[-8:].upper() in defined}
+    if not names:
+        return {}, [], 0, ''
+    idents = set(re.findall(r'[A-Za-z_]\w*', src.mask))
+    declares = set(src.types) | set(src.decls) | set(src.macros) | set(src.helpers) | {f['qual'] for f in src.funcs}
+    lines = [m.group(0) for m in PP.finditer(src.mask)]
+    for old, new in sorted(names.items()):
+        other = sorted(i for i in idents if i != old and SUFFIXED.match(i) and cxx.bare(i) == new and SUFFIXED.match(i).group(1) == new)
+        if other:
+            return names, [], 0, NO_RENAME + 'two suffixed names of one type: %s and %s' % (old, other[0])
+        word = re.compile(r'\b%s\b' % re.escape(old))
+        for line in lines:
+            if word.search(line):
+                kind = '#define' if re.match(r'[ \t]*#[ \t]*define\b', line) else 'preprocessor line'
+                return names, [], 0, NO_RENAME + 'the suffixed name stands in a %s: %s' % (kind, old)
+            if '##' in line and any(len(w) > 2 and w != old and (old.startswith(w) or old.endswith(w)) for w in re.findall(r'\w+', line)):
+                return names, [], 0, NO_RENAME + 'a macro may paste the suffixed name together: %s' % old
+        if new in declares:
+            return names, [], 0, NO_RENAME + 'the bare name would collide with what the file declares itself: %s next to %s' % (new, old)
+        if new in idents:
+            return names, [], 0, NO_RENAME + 'the file also uses the bare name, which may mean something else: %s next to %s' % (new, old)
+    spans, strings = {}, 0
+    for old, new in names.items():
+        for m in re.finditer(r'\b%s\b' % re.escape(old), norm):
+            a, e = m.span()
+            if src.code[a:e] == norm[a:e] and src.mask[a:e] != norm[a:e]:
+                strings += 1                                   # in a string: stays
+            else:
+                spans[a] = (a, e, new)
+    for line in PLACE.finditer(norm):                          # ?F@@YAHPAVcStr_00401000@@@Z: a letter of the type stands before the name
+        for old, new in names.items():
+            for m in re.finditer(r'%s(?=@)' % re.escape(old), line.group(0)):
+                a = line.start() + m.start()
+                run = re.search(r'\w*\Z', norm[:a]).group(0) + old
+                longer = sorted(i for i in idents if i != old and len(i) > len(old) and run.endswith(i))
+                if longer:
+                    return names, [], 0, NO_RENAME + 'a @place line where the name cannot be told from a longer one: %s in %s' % (old, longer[0])
+                spans[a] = (a, a + len(old), new)
+    return names, sorted(spans.values()), strings, ''
+
+
+def rewrite(raw, header, types, from_include=None, root=None, rename=False):
+    """(new bytes or None, info). info: removed [type names], extra {type: [members the header does not declare]}, skip (reason);
+    with rename also renamed {suffixed name: bare name} and strings (occurrences of those names left in string literals)."""
     text = raw.decode('latin-1')
     crlf = '\r\n' in text
     norm = text.replace('\r\n', '\n')
@@ -107,6 +191,21 @@ def rewrite(raw, header, types, from_include=None, root=None):
     if '\r' in norm or len(src.code) != len(norm) or len(src.mask) != len(norm):
         info['skip'] = 'line ends the scanner does not keep in place (a lone or doubled carriage return)'
         return None, info
+    if rename:
+        names, spans, strings, why = suffix_rename(norm, src, types)
+        if why:
+            info.update(skip=why, renamed=names)
+            return None, info
+        if spans:
+            ends = [m.start() - k for k, m in enumerate(re.finditer('\r\n', text))]
+            out, at = [], 0
+            for a, e, new in spans:
+                a, e = a + bisect.bisect_left(ends, a), e + bisect.bisect_left(ends, e)
+                out += [text[at:a], new]
+                at = e
+            new, info = rewrite((''.join(out) + text[at:]).encode('latin-1'), header, types, from_include, root)
+            info.update(renamed=names, strings=strings)
+            return new, info
     hits = sorted((a, e, name) for name, (_, _, a, e) in src.types.items() if cxx.bare(name) in types)
     swap = None
     if from_include:
@@ -123,7 +222,7 @@ def rewrite(raw, header, types, from_include=None, root=None):
             return None, info
     for a, e, name in hits:
         if name != cxx.bare(name):
-            info['skip'] = '%s carries an address suffix: its uses would need renaming' % name
+            info['skip'] = '%s carries an address suffix: its uses would need renaming (--rename-suffixed)' % name
         elif depth(src.mask, a) > 0:
             info['skip'] = '%s is defined inside a namespace or a block' % name
         else:
@@ -236,13 +335,14 @@ def declared(header, types, root=None):
     return _declared[key]
 
 
-def candidates(types, folder='', listed=None, from_include=None, root=None):
-    """Sources below reconstruction/src whose text names one of the types (or the old include), sorted."""
+def candidates(types, folder='', listed=None, from_include=None, root=None, suffixed=False):
+    """Sources below reconstruction/src whose text names one of the types (or the old include), sorted.
+    suffixed: also those that name one with an address suffix (class cStr_00401000)."""
     root = root or ROOT
     if not types and not from_include:
         return []
-    word = re.compile(rb'\b(?:class|struct|union|enum)\s+(?:__declspec\s*\([^)]*\)\s*)?(?:%s)\b' % b'|'.join(
-        re.escape(t).encode() for t in sorted(types) or ['\0']))
+    word = re.compile(rb'\b(?:class|struct|union|enum)\s+(?:__declspec\s*\([^)]*\)\s*)?(?:%s)%s\b' % (b'|'.join(
+        re.escape(t).encode() for t in sorted(types) or ['\0']), b'(?:_00[0-9A-Fa-f]{6})?' if suffixed else b''))
     old = ('"%s"' % from_include).encode() if from_include else None
     if listed is not None:
         paths = [p.replace(os.sep, '/') for p in listed]
@@ -261,8 +361,8 @@ def candidates(types, folder='', listed=None, from_include=None, root=None):
     return out
 
 
-def key_of(raw, stamp, from_include):
-    return hashlib.sha1(raw + stamp.encode() + (from_include or '').encode()).hexdigest()[:12]
+def key_of(raw, stamp, from_include, renamed=False):
+    return hashlib.sha1(raw + stamp.encode() + (from_include or '').encode() + (b'\0renamed' if renamed else b'')).hexdigest()[:12]
 
 
 def log_path(header, root=None):
@@ -321,12 +421,12 @@ def real_check(texts, jobs, say):
                         dict(r.get('bind') or {}), sorted(r.get('unbound') or {})) for r in res}
 
 
-def plan(header, folder='', listed=None, from_include=None, root=None):
-    """[(path, old bytes, new bytes or None, info)] and the stamp of the header."""
+def plan(header, folder='', listed=None, from_include=None, root=None, rename=False):
+    """[(path, old bytes, new bytes or None, info)] and the stamp of the header. rename: suffixed copies too (suffix_rename)."""
     types, stamp = header_types(header, root)
     out = []
-    for p, raw in candidates(types, folder, listed, from_include, root):
-        new, info = rewrite(raw, header, types, from_include, root)
+    for p, raw in candidates(types, folder, listed, from_include, root, suffixed=rename):
+        new, info = rewrite(raw, header, types, from_include, root, rename)
         out.append((p, raw, new, info))
     return out, stamp
 
@@ -341,7 +441,7 @@ def put(path, data, root=None):
 
 
 def run(header, folder='', listed=None, from_include=None, batch=40, jobs=2, limit=0, retry=False, check=None, root=None,
-        say=lambda s: None, stop_on=(), spread=False, new_names=False, drop_members=False):
+        say=lambda s: None, stop_on=(), spread=False, new_names=False, drop_members=False, rename=False):
     """Try the header on every source that qualifies. Returns a Counter of verdicts.
 
     The working tree is not touched until a source's verdict is in: the check compiles the rewritten text from a copy, and
@@ -351,6 +451,8 @@ def run(header, folder='', listed=None, from_include=None, batch=40, jobs=2, lim
     Not kept although EQUAL, unless asked for: a rewrite that takes away members the header does not declare
     (drop_members), and one that gives an address a linker name it did not have (new_names; then the names of everything
     kept in this run must agree, and `struct register` and a full build have to follow).
+    rename: also sources whose copy stands under an address-suffixed name (suffix_rename). Their functions get other linker
+    names with the rename, so without new_names nearly all of them end as EQUAL, NEW NAMES and stay unwritten.
 
     A fatal error in one source makes the compiler drop the sources after it in the same call. Those come back without a
     reason of their own; they are compiled again without the ones that had one, in halves when none had, down to one source.
@@ -358,7 +460,7 @@ def run(header, folder='', listed=None, from_include=None, batch=40, jobs=2, lim
     unless they are about the whole run (changed headers, no build container): those end it."""
     root = root or ROOT
     check = check or real_check
-    todo, stamp = plan(header, folder, listed, from_include, root)
+    todo, stamp = plan(header, folder, listed, from_include, root, rename)
     seen = load_log(header, root)
     count = collections.Counter()
     work = []
@@ -369,7 +471,7 @@ def run(header, folder='', listed=None, from_include=None, batch=40, jobs=2, lim
         if info['extra'] and not drop_members:
             count['HAS OWN MEMBERS'] += 1
             continue
-        k = key_of(raw, stamp, from_include)
+        k = key_of(raw, stamp, from_include, bool(info.get('renamed')))
         if not retry and p in seen and seen[p][2] == k and seen[p][3] != 'EQUAL' and not unsettled(seen[p][3], seen[p][5]):
             count['TRIED BEFORE'] += 1                         # (an EQUAL row with the old text back on disk: it was undone, again)
             continue
@@ -427,7 +529,9 @@ def run(header, folder='', listed=None, from_include=None, batch=40, jobs=2, lim
                     got[p] = ('ERROR', 'no object when compiled alone, and the compiler gave no error line')
                 verdict, detail = settle(p, raw, new, got[p])
                 count[verdict] += 1
-                rows.append((time.strftime('%Y-%m-%d %H:%M:%S'), p, k, verdict, ' '.join(info['removed']),
+                was = {new: old for old, new in info.get('renamed', {}).items()}
+                rows.append((time.strftime('%Y-%m-%d %H:%M:%S'), p, k, verdict,
+                             ' '.join(n + ('(was %s)' % was[n] if n in was else '') for n in info['removed']),
                              detail + ('; own members dropped: ' + '; '.join('%s %s' % (t, ','.join(m)) for t, m in info['extra'].items())
                                        if info['extra'] and verdict == 'EQUAL' else '')))
             write_log(header, rows, root)
@@ -500,46 +604,185 @@ def for_submission(raw, still_matches, root=None):
     return text, taken, {t: (index[t], why.get(index[t], 'not tried')) for t in sorted(mine & left) if t in index}
 
 
+def all_header_types(root=None):
+    """Bare names of the types that any header below reconstruction/include defines."""
+    root = root or ROOT
+    names = set()
+    for d, _, files in os.walk(os.path.join(root, INC)):
+        for f in files:
+            if f.lower().endswith(('.h', '.hpp', '.inl')):
+                with open(os.path.join(d, f), 'rb') as h:
+                    names |= {cxx.bare(n) for n in cxx.Source(h.read().decode('latin-1').replace('\r\n', '\n')).types}
+    return names
+
+
+def normal_form(code):
+    """A definition without what differs between copies for no reason: comments (blanked in `code` already), whitespace
+    and the address suffixes of all names in it."""
+    return '\x1f'.join(cxx.bare(t) for t in cxx.tokens(code))
+
+
+def identical_copies(folder='', minimum=2, share=0.5, root=None):
+    """Types without a shared header whose private copies mostly agree.
+    ([row], totals): a row is {name, copies, bodies, modal, share, source, uses}; source is the first file, in path order,
+    that holds the most common body; uses are the other listed or header types that body names. Rows: most common body
+    in at least `share` of at least `minimum` copies, sorted by the number of agreeing copies. totals counts all names
+    without a header: definitions, names, those with two copies or more, and the copies equal to the most common body of
+    their name where at least two agree."""
+    root = root or ROOT
+    known = all_header_types(root)
+    by = collections.defaultdict(dict)                         # name -> digest -> [copies, first path]
+    total = collections.Counter()
+    for d, dirs, files in os.walk(os.path.join(root, SRC, folder)):
+        dirs.sort()
+        for f in sorted(files):
+            if not f.lower().endswith(SOURCES):
+                continue
+            p = os.path.relpath(os.path.join(d, f), root).replace(os.sep, '/')
+            src = cxx.Source(read(p, root).decode('latin-1'))
+            total['sources'] += 1
+            if src.unread:                                     # its items cannot be trusted
+                total['unread'] += 1
+                continue
+            for name, (_, _, a, e) in src.types.items():
+                n = cxx.bare(name)
+                total['definitions'] += 1
+                total['suffixed'] += n != name
+                if n in known:
+                    total['with a header'] += 1
+                    continue
+                slot = by[n].setdefault(hashlib.sha1(normal_form(src.code[a:e]).encode('latin-1', 'replace')).hexdigest(), [0, p])
+                slot[0] += 1
+    rows = []
+    for n, bodies in by.items():
+        copies = sum(c for c, _ in bodies.values())
+        modal, path = max(bodies.values(), key=lambda v: (v[0], v[1]))
+        total['names'] += 1
+        total['without a header'] += copies
+        if copies >= 2:
+            total['names with copies'] += 1
+            total['copies'] += copies
+            total['equal to the most common'] += modal if modal >= 2 else 0
+        if copies >= minimum and modal >= share * copies:
+            rows.append({'name': n, 'copies': copies, 'bodies': len(bodies), 'modal': modal, 'share': round(modal / copies, 3), 'source': path})
+    rows.sort(key=lambda r: (-r['modal'], r['name']))
+    listed = {r['name'] for r in rows}
+    return rows, dict(total), listed, known
+
+
+def draft_header(row, listed, known, root=None):
+    """The text of a draft header for one row of identical_copies: the most common body as it stands in its first source,
+    comments kept, address suffixes of all names taken away. Not compiled; the types it names are not declared in it."""
+    src = cxx.Source(read(row['source'], root).decode('latin-1'))
+    name = next(n for n in src.types if cxx.bare(n) == row['name'])
+    _, _, a, e = src.types[name]
+    uses = sorted({cxx.bare(t) for t in cxx.tokens(src.mask[a:e])} & (listed | known) - {row['name']})
+    head = ['// Draft of a shared header for %s: the body that %d of its %d private copies below reconstruction/src have' % (row['name'], row['modal'], row['copies']),
+            '// (%d different bodies; address suffixes, comments and whitespace aside). Taken from %s.' % (row['bodies'], row['source']),
+            '// Never compiled. To try it: put it into reconstruction/include, declare or include what it uses, commit,',
+            '// then `./sc4 struct adopt run %s.h --rename-suffixed`: the object check decides, source by source.' % row['name']]
+    if uses:
+        head.append('// uses: ' + ', '.join('%s%s' % (u, '' if u in known else ' (no header yet)') for u in uses))
+    return '\n'.join(head) + '\n#pragma once\n\n' + cxx.bare_text(src.raw[a:e]).rstrip() + '\n'
+
+
+def write_drafts(rows, listed, known, folder, root=None):
+    """Write DIR/<name>.h for every row; returns the paths. Never below reconstruction/include."""
+    root = root or ROOT
+    full = os.path.realpath(os.path.join(root, folder))
+    inc = os.path.normcase(os.path.realpath(os.path.join(root, INC)))
+    if os.path.normcase(full) == inc or os.path.normcase(full).startswith(inc + os.sep):
+        raise SystemExit('adopt: drafts are not written below %s: a header there is used by the build' % INC)
+    os.makedirs(full, exist_ok=True)
+    out = []
+    for r in rows:
+        p = os.path.join(full, re.sub(r'\W', '_', r['name']) + '.h')
+        with open(p, 'w', encoding='latin-1', newline='\n') as f:
+            f.write(draft_header(r, listed, known, root))
+        out.append(p)
+    return out
+
+
 def main(argv):
     p = argparse.ArgumentParser(prog='adopt', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('command', choices=('plan', 'run', 'show'))
-    p.add_argument('header')
+    p.add_argument('command', choices=('plan', 'run', 'show', 'candidates'))
+    p.add_argument('header', nargs='?')
     p.add_argument('--folder', default='')
     p.add_argument('--list')
     p.add_argument('--from-include')
-    for o, d in (('--batch', 40), ('--jobs', 2), ('--limit', 0)):
+    p.add_argument('--write')
+    p.add_argument('--share', type=float, default=0.5)
+    for o, d in (('--batch', 40), ('--jobs', 2), ('--limit', 0), ('--min', 2), ('--top', 40)):
         p.add_argument(o, type=int, default=d)
-    for o in ('--retry', '--json', '--spread', '--drop-members', '--new-names'):
+    for o in ('--retry', '--json', '--spread', '--drop-members', '--new-names', '--rename-suffixed'):
         p.add_argument(o, action='store_true')
     a = p.parse_args(argv)
+    if (a.command == 'candidates') == bool(a.header):
+        p.error('candidates takes no header' if a.header else 'a header is needed: adopt %s <header>' % a.command)
     listed = None
     if a.list:
         with open(a.list) as f:
             listed = [x.strip() for x in f if x.strip()]
     d = {'command': a.command, 'header': a.header}
     out = []
-    if a.command == 'plan':
-        rows, _ = plan(a.header, a.folder, listed, a.from_include)
+    if a.command == 'candidates':
+        rows, total, names, known = identical_copies(a.folder, a.min, a.share)
+        top = rows[:a.top] if a.top else rows
+        d.pop('header')
+        d.update(totals=total, listed=len(rows), agreeing=sum(r['modal'] for r in rows), rows=rows)
+        out.append('%d sources read (%d more the scanner cannot read), %d type definitions, %d of them under a suffixed name' % (
+            total.get('sources', 0) - total.get('unread', 0), total.get('unread', 0), total.get('definitions', 0), total.get('suffixed', 0)))
+        out.append('%d definitions of %d names have no shared header; %d names have two copies or more (%d definitions),' % (
+            total.get('without a header', 0), total.get('names', 0), total.get('names with copies', 0), total.get('copies', 0)))
+        out.append('  and %d of those equal the most common body of their name' % total.get('equal to the most common', 0))
+        out.append('%d names with at least %d copies and at least %d%% of them the same: %d copies in all, %d with the most common body' % (
+            len(rows), a.min, round(a.share * 100), sum(r['copies'] for r in rows), d['agreeing']))
+        for n in (50, 200, 1000):
+            if len(rows) > n:
+                out.append('  the first %d names: %d copies with the most common body' % (n, sum(r['modal'] for r in rows[:n])))
+        out.append('%-44s %6s %6s %6s %6s' % ('name', 'copies', 'bodies', 'same', 'share'))
+        out += ['%-44s %6d %6d %6d %5d%%' % (r['name'][:44], r['copies'], r['bodies'], r['modal'], round(r['share'] * 100)) for r in top]
+        if a.write:
+            done = write_drafts(top, names, known, a.write)
+            d.update(written=len(done), folder=a.write)
+            out.append('%d drafts written to %s: not compiled, not headers of the build' % (len(done), a.write))
+    elif a.command == 'plan':
+        rows, _ = plan(a.header, a.folder, listed, a.from_include, rename=a.rename_suffixed)
         ready = [r for r in rows if r[2] is not None]
-        why = collections.Counter(re.sub(r'^\w+ (carries|is defined|also declares).*', r'a type \1 ...', r[3]['skip'])
+        why = collections.Counter(r[3]['skip'].split(': ')[0] if r[3]['skip'].startswith(NO_RENAME) else
+                                  re.sub(r'^\w+ (carries|is defined|also declares).*', r'a type \1 ...', r[3]['skip'])
                                   for r in rows if r[2] is None)
+        renamed = [r for r in ready if r[3].get('renamed')]
         lines = sum(r[1].count(b'\n') - r[2].count(b'\n') for r in ready)
         plain = [r for r in ready if not r[3]['extra']]
-        d.update(ready=len(ready), plain=len(plain), lines=lines, skipped=dict(why),
-                 files=[{'path': r[0], 'removed': r[3]['removed'], 'extra': r[3]['extra']} for r in ready])
+        d.update(ready=len(ready), plain=len(plain), lines=lines, skipped=dict(why), rename=len(renamed),
+                 files=[{'path': r[0], 'removed': r[3]['removed'], 'extra': r[3]['extra'], 'renamed': r[3].get('renamed', {})} for r in ready])
         out.append('%d sources can be tried, %d lines of private definitions would go' % (len(ready), lines))
+        if a.rename_suffixed:
+            d.update(rename_plain=sum(1 for r in renamed if not r[3]['extra']), in_strings=sum(1 for r in renamed if r[3].get('strings')))
+            out.append('  %d of them need a rename of suffixed names first (%d of those have no members of their own); expect new '
+                       'linker names: --new-names' % (len(renamed), d['rename_plain']))
+            if d['in_strings']:
+                out.append('  %d of those also have the suffixed name in a string, which stays as it is' % d['in_strings'])
+        else:
+            seen = {r[0] for r in rows}
+            more = sum(1 for q, _ in candidates(header_types(a.header)[0], a.folder, listed, suffixed=True) if q not in seen)
+            d.update(suffixed_only=more)
         out.append('  %d of them declare nothing that the headers lack; %d have members of their own (listed first below)' % (
             len(plain), len(ready) - len(plain)))
         for r in sorted(ready, key=lambda r: -len(r[3]['extra']))[:15]:
             if r[3]['extra']:
                 out.append('    %s: %s' % (r[0][len(SRC) + 1:], '; '.join('%s has %s' % (t, ', '.join(m[:6])) for t, m in r[3]['extra'].items())[:160]))
         out += ['not taken, %d: %s' % (n, w) for w, n in why.most_common()]
+        if d.get('suffixed_only'):
+            out.append('not looked at, %d: sources that name its types only with an address suffix (--rename-suffixed)' % d['suffixed_only'])
     elif a.command == 'run':
         t0 = time.time()
         from structwork import trees
         try:
             n = run(a.header, a.folder, listed, a.from_include, a.batch, a.jobs, a.limit, a.retry,
-                    say=lambda s: print(s, file=sys.stderr, flush=True), stop_on=(trees.Fail,), spread=a.spread, new_names=a.new_names, drop_members=a.drop_members)
+                    say=lambda s: print(s, file=sys.stderr, flush=True), stop_on=(trees.Fail,), spread=a.spread, new_names=a.new_names, drop_members=a.drop_members,
+                    rename=a.rename_suffixed)
         except (trees.Fail, Environment) as e:
             print('error: %s' % e)
             if str(e).startswith('headers changed'):
