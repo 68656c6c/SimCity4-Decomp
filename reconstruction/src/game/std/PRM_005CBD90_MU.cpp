@@ -1,56 +1,42 @@
-//@@block 005CBD90
-template <class T> struct W_prmw_005CBD90 { T v; W_prmw_005CBD90() {} W_prmw_005CBD90(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005CBD90 &operator=(T x) { v = x; return *this; } };
-struct G125It_005CBD90_005CBD90 {
-    W_prmw_005CBD90<char> state;
-    bool mode;
-    char pad_0xad[1];
-    int * volatile b;
-    int *e;
-    int pad2;
-    int count;
-    int cur;
-    long r;
-    int step;
-    char Next(int *out);
-};
-#pragma code_seg(".text$005CBD90")
-char G125It_005CBD90_005CBD90::Next(int *out)
+#include <vector>
+
+class cSequence_005CBD90
 {
-    int *c_276;
-    int *c_357;
-    int *c_255;
-    int *c_141;
-    if (state == 2)
-    {
-        return false;
-    }
-    else
-    {
-        if (0 == mode)
-        {
-            if (cur < (*(int * volatile*)&e) - b)
-            {
-                long i = cur;
-                cur = i + 1;
-                *out = b[i];
-                return true;
-            }
-        }
-        else
-        {
-            if (cur < count)
-            {
-                r = (step + r) % count;
-                ++cur;
-                {
-                    c_276 = out;
-                }
-                *out = r;
-                return true;
-            }
-        }
-    }
-    state = 2;
-    return false;
+public:
+	bool GetNext(int &value);
+
+private:
+	char state;                // 2 when finished
+	bool generated;            // +0x01
+	std::vector<int> values;   // +0x04
+	int count;                 // +0x10
+	int position;              // +0x14
+	int current;               // +0x18
+	int step;                  // +0x1c
+};
+
+#pragma code_seg(".text$005CBD90")
+bool cSequence_005CBD90::GetNext(int &value)
+{
+	if (state == 2)
+		return false;
+	if (!generated)
+	{
+		if (position < (int)values.size())
+		{
+			value = values[position++];
+			return true;
+		}
+	}
+	else if (position < count)
+	{
+		current = (current + step) % count;
+		++position;
+		value = current;
+		return true;
+	}
+	state = 2;
+	return false;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

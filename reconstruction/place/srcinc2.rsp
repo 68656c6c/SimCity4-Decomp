@@ -1,3 +1,13 @@
+/INCLUDE:??_7cIGZMessageTarget2@@6B@
+/INCLUDE:??_7cIGZMessageTarget2_0043F5A0@@6B@
+/INCLUDE:??_7cIGZPersistBinaryResource@@6B@
+/INCLUDE:??_7cIGZPersistDBSerialRecord@@6B@
+/INCLUDE:??_7cIGZPersistResourceManager@@6B@
+/INCLUDE:??_7cIGZPoolService@@6B@
+/INCLUDE:??_7cIGZRadio@@6B@
+/INCLUDE:??_7cIGZRunnable@@6B@
+/INCLUDE:??_7cIGZSchedulerService@@6B@
+/INCLUDE:??_7cIGZScroll152@@6B@
 /INCLUDE:??_7cIGZSerializable@@6B@
 /INCLUDE:??_7cIGZSoundConfig@@6B@
 /INCLUDE:??_7cIGZSystemService@@6B@
@@ -2311,12 +2321,3 @@
 /INCLUDE:??_C@_08BFDDPLLH@drawfill?$AA@
 /INCLUDE:??_C@_08BFECEPM@Espa?C?$LBol?$AA@
 /INCLUDE:??_C@_08BGPNBDFE@_trigger?$AA@
-/INCLUDE:??_C@_08BHPDKCBI@SItalian?$AA@
-/INCLUDE:??_C@_08BJBNCLEO@?$CFs?5?$CFs?5?$CFu?$AA@
-/INCLUDE:??_C@_08BLALGPEG@delta_hq?$AA@
-/INCLUDE:??_C@_08BMDEAEFK@?$CF08x?$CF08x?$AA@
-/INCLUDE:??_C@_08BNHHHDGN@CPUCount?$AA@
-/INCLUDE:??_C@_08BNOCNDGB@sinclude?$AA@
-/INCLUDE:??_C@_08BPJABJKB@frowgrid?$AA@
-/INCLUDE:??_C@_08BPLCAHFA@__root__?$AA@
-/INCLUDE:??_C@_08CAGLMDLD@Previous?$AA@

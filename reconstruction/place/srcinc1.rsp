@@ -261,6 +261,7 @@
 /INCLUDE:??8RowIter@?$cRZSparseMatrix@PAX@@QBE_NABU01@@Z
 /INCLUDE:??A?$_Deque_iterator@PAVcIGZPersistDBSegment@@U?$_Nonconst_traits@PAVcIGZPersistDBSegment@@@_STL@@@_STL@@QBEAAPAVcIGZPersistDBSegment@@H@Z
 /INCLUDE:??A?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@QBEAAUcGZPersistResourceKey@@H@Z
+/INCLUDE:??A?$hash_map@GU?$_List_iterator@UtItem_00713DF0@@U?$_Nonconst_traits@UtItem_00713DF0@@@_STL@@@_STL@@U?$hash@G@2@U?$equal_to@G@2@V?$allocator@U?$pair@$$CBGU?$_List_iterator@UtItem_00713DF0@@U?$_Nonconst_traits@UtItem_00713DF0@@@_STL@@@_STL@@@_STL@@@2@@_STL@@QAEAAU?$_List_iterator@UtItem_00713DF0@@U?$_Nonconst_traits@UtItem_00713DF0@@@_STL@@@1@ABG@Z
 /INCLUDE:??A?$hash_map@HUV_FED0_0065FED0@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHUV_FED0_0065FED0@@@_STL@@@3@@_STL@@QAEAAUV_FED0_0065FED0@@ABH@Z
 /INCLUDE:??A?$hash_map@HUsLuaThread@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@3@@_STL@@QAEAAUsLuaThread@@ABH@Z
 /INCLUDE:??A?$hash_map@IIU?$hash@I@_STL@@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@QAEAAIABI@Z
@@ -1646,13 +1647,3 @@
 /INCLUDE:??_7cIGZLanguageManager@@6B@
 /INCLUDE:??_7cIGZMessageServer2@@6B@
 /INCLUDE:??_7cIGZMessageServer@@6B@
-/INCLUDE:??_7cIGZMessageTarget2@@6B@
-/INCLUDE:??_7cIGZMessageTarget2_0043F5A0@@6B@
-/INCLUDE:??_7cIGZPersistBinaryResource@@6B@
-/INCLUDE:??_7cIGZPersistDBSerialRecord@@6B@
-/INCLUDE:??_7cIGZPersistResourceManager@@6B@
-/INCLUDE:??_7cIGZPoolService@@6B@
-/INCLUDE:??_7cIGZRadio@@6B@
-/INCLUDE:??_7cIGZRunnable@@6B@
-/INCLUDE:??_7cIGZSchedulerService@@6B@
-/INCLUDE:??_7cIGZScroll152@@6B@

@@ -1,41 +1,201 @@
-template<int N> struct G166B_Idx_00446210 {};
-template<int N> struct G166B_Fill_00446210 : G166B_Fill_00446210<N-1> { virtual void f(G166B_Idx_00446210<N>) = 0; };
-template<> struct G166B_Fill_00446210<0> {};
-struct G166B_D_00446210 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void *Val(); };
-struct G166B_C_00446210 { virtual void v0(); virtual void v1(); virtual void v2(); virtual G166B_D_00446210 *Get(); };
-struct G166B_B_00446210 : G166B_Fill_00446210<0xc0/4> { virtual G166B_C_00446210 *Sub(); };
-struct G166B_A_00446210 : G166B_Fill_00446210<0x38/4> { virtual G166B_B_00446210 *Find(unsigned id); };
-struct G166B_F_00446210 : G166B_Fill_00446210<0xcc/4> { virtual bool Query(void *x, unsigned a, void *buf); };
-extern unsigned DAT_00b21418;
-struct G166B_Buf_00446210 { int a[7]; unsigned res; };
-struct G166B_Obj_00446210 {
-    int p0[8];
-    G166B_F_00446210 *f;
-    G166B_A_00446210 *a;
-    void Get(unsigned *out, unsigned id, unsigned arg);
-};
-#pragma code_seg(".text$00446210")
-void G166B_Obj_00446210::Get(unsigned *out, unsigned id, unsigned arg)
+struct sHandle_00446210
 {
-    G166B_B_00446210 *b = a->Find(id);
-    if (b != 0)
-    {
-        G166B_C_00446210 *c = b->Sub();
-        if (c)
-        {
-            G166B_Buf_00446210 buf;
-            buf.res = 0;
-            void *x = c->Get()->Val();
-            void * c_330 = x;
-            if (f->Query(c_330, arg, &buf))
-            {
-                *out = buf.res;
-                return;
-            }
-        }
-    }
-    unsigned * c_329 = *(unsigned * volatile*)&out;
-    unsigned *o = c_329;
-    *o = DAT_00b21418;
+	unsigned int value;
+
+	sHandle_00446210() {}
+	sHandle_00446210(unsigned int v) : value(v) {}
+	sHandle_00446210(const sHandle_00446210 &other) : value(other.value) {}
+};
+
+extern sHandle_00446210 kNoHandle_00446210;   // 0x00B21418
+
+struct sQueryResult_00446210
+{
+	int fields[7];
+	sHandle_00446210 handle;   // +0x1c
+
+	sQueryResult_00446210() : handle(0) {}
+};
+
+class cIModelInstance_00446210
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void *GetModel();   // +0x18
+};
+
+class cIModelHolder_00446210
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual cIModelInstance_00446210 *GetInstance();   // +0x0c
+};
+
+class cIOccupant_00446210
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual void vfn_0x48();
+	virtual void vfn_0x4c();
+	virtual void vfn_0x50();
+	virtual void vfn_0x54();
+	virtual void vfn_0x58();
+	virtual void vfn_0x5c();
+	virtual void vfn_0x60();
+	virtual void vfn_0x64();
+	virtual void vfn_0x68();
+	virtual void vfn_0x6c();
+	virtual void vfn_0x70();
+	virtual void vfn_0x74();
+	virtual void vfn_0x78();
+	virtual void vfn_0x7c();
+	virtual void vfn_0x80();
+	virtual void vfn_0x84();
+	virtual void vfn_0x88();
+	virtual void vfn_0x8c();
+	virtual void vfn_0x90();
+	virtual void vfn_0x94();
+	virtual void vfn_0x98();
+	virtual void vfn_0x9c();
+	virtual void vfn_0xa0();
+	virtual void vfn_0xa4();
+	virtual void vfn_0xa8();
+	virtual void vfn_0xac();
+	virtual void vfn_0xb0();
+	virtual void vfn_0xb4();
+	virtual void vfn_0xb8();
+	virtual void vfn_0xbc();
+	virtual cIModelHolder_00446210 *GetModelHolder();   // +0xc0
+};
+
+class cIOccupantManager_00446210
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual cIOccupant_00446210 *Find(unsigned int id);   // +0x38
+};
+
+class cIRenderer_00446210
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual void vfn_0x48();
+	virtual void vfn_0x4c();
+	virtual void vfn_0x50();
+	virtual void vfn_0x54();
+	virtual void vfn_0x58();
+	virtual void vfn_0x5c();
+	virtual void vfn_0x60();
+	virtual void vfn_0x64();
+	virtual void vfn_0x68();
+	virtual void vfn_0x6c();
+	virtual void vfn_0x70();
+	virtual void vfn_0x74();
+	virtual void vfn_0x78();
+	virtual void vfn_0x7c();
+	virtual void vfn_0x80();
+	virtual void vfn_0x84();
+	virtual void vfn_0x88();
+	virtual void vfn_0x8c();
+	virtual void vfn_0x90();
+	virtual void vfn_0x94();
+	virtual void vfn_0x98();
+	virtual void vfn_0x9c();
+	virtual void vfn_0xa0();
+	virtual void vfn_0xa4();
+	virtual void vfn_0xa8();
+	virtual void vfn_0xac();
+	virtual void vfn_0xb0();
+	virtual void vfn_0xb4();
+	virtual void vfn_0xb8();
+	virtual void vfn_0xbc();
+	virtual void vfn_0xc0();
+	virtual void vfn_0xc4();
+	virtual void vfn_0xc8();
+	virtual bool Query(void *model, unsigned int which, sQueryResult_00446210 &result);   // +0xcc
+};
+
+class cSC4AnimationCoordinator_00446210
+{
+public:
+	sHandle_00446210 GetHandle(unsigned int id, unsigned int which);
+
+private:
+	int fields[8];
+	cIRenderer_00446210 *renderer;          // +0x20
+	cIOccupantManager_00446210 *occupants;  // +0x24
+};
+
+#pragma code_seg(".text$00446210")
+sHandle_00446210 cSC4AnimationCoordinator_00446210::GetHandle(unsigned int id, unsigned int which)
+{
+	cIOccupant_00446210 *occupant = occupants->Find(id);
+	if (occupant)
+	{
+		cIModelHolder_00446210 *holder = occupant->GetModelHolder();
+		if (holder)
+		{
+			sQueryResult_00446210 result;
+			void *model = holder->GetInstance()->GetModel();
+			if (renderer->Query(model, which, result))
+				return result.handle;
+		}
+	}
+	return kNoHandle_00446210;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

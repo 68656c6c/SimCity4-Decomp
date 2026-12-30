@@ -1,54 +1,84 @@
-struct G205_S_00702340 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void R8(unsigned char *p);
-    virtual void v6();
-    virtual void R16(unsigned short *p);
-    virtual void R32(unsigned *p);
-    virtual void R9(void *p);
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17();
-    virtual bool Err();
-};
-struct G205_T_00702340 { int a[6]; void Ctor_0088FEDF(int n); void Dtor_00A6D837(); };
-void __cdecl G205_RB_005D9FA0(G205_S_00702340 *s, void *p);
-void __cdecl G205_RT_005DA1C0(G205_S_00702340 *s, G205_T_00702340 *t);
-void __cdecl G205_RD_005DA170(G205_S_00702340 *s, void *p);
-struct G205_O_00702340 {
-    char pad_0xad[0x29];
-    unsigned char b29, b2a, b2b;
-    unsigned d2c;
-    char pad_0x30[0x38 - 0x30];
-    unsigned d38, d3c;
-    char pad_0x40[0x74 - 0x40];
-    unsigned char d74[0x38];
-    unsigned d_ac[11];
-    unsigned char bl[11];
-    bool Read(G205_S_00702340 *ps);
-};
-#pragma code_seg(".text$00702340")
-bool G205_O_00702340::Read(G205_S_00702340 *ps)
+class cIStream_00702340
 {
-    G205_S_00702340 *s = *(G205_S_00702340 * volatile *)&ps;
-    unsigned short &ver = *(unsigned short *)&ps;
-    s->R16(&ver);
-    if (ver > 4) return false;
-    s->R8(&b29);
-    s->R8(&b2a);
-    s->R32(&d2c);
-    s->R32(&d38);
-    s->R32(&d3c);
-    s->R9(d74);
-    for (int i = 0; i < 11; i++) {
-        s->R9(&d_ac[i]);
-        G205_RB_005D9FA0(s, &bl[i]);
-    }
-    if (ver < 4) {
-        G205_T_00702340 t;
-        t.Ctor_0088FEDF(4);
-        G205_RT_005DA1C0(s, &t);
-        t.Dtor_00A6D837();
-    }
-    G205_RD_005DA170(s, (char *)this + 0xe4);
-    return !s->Err();
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void ReadUint8(unsigned char &value);     // +0x14
+	virtual void vfn_0x18();
+	virtual void ReadUint16(unsigned short &value);   // +0x1c
+	virtual void ReadUint32(unsigned int &value);     // +0x20
+	virtual void ReadFloat(void *value);              // +0x24
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual bool HasError();                          // +0x48
+};
+
+class cOldBlock_00702340
+{
+public:
+	cOldBlock_00702340(int size);   // 0x0088FEDF
+	~cOldBlock_00702340();          // 0x00A6D837
+
+private:
+	int fields[6];
+};
+
+void ReadFlag_00702340(cIStream_00702340 &stream, void *flag);              // 0x005D9FA0
+void ReadOldBlock_00702340(cIStream_00702340 &stream, cOldBlock_00702340 &block);  // 0x005DA1C0
+void ReadDate_00702340(cIStream_00702340 &stream, void *date);              // 0x005DA170
+
+class cSC4Simulator_00702340
+{
+public:
+	bool Read(cIStream_00702340 &stream);
+
+private:
+	char pad_0x00[0x29];
+	unsigned char field_0x29, field_0x2a, field_0x2b;
+	unsigned int field_0x2c;
+	char pad_0x30[8];
+	unsigned int field_0x38, field_0x3c;
+	char pad_0x40[0x34];
+	char field_0x74[0x38];
+	unsigned int field_0xac[11];
+	unsigned char field_0xd8[11];
+	int field_0xe4;
+};
+
+#pragma code_seg(".text$00702340")
+bool cSC4Simulator_00702340::Read(cIStream_00702340 &stream)
+{
+	unsigned short version;
+	stream.ReadUint16(version);
+	if (version > 4)
+		return false;
+	stream.ReadUint8(field_0x29);
+	stream.ReadUint8(field_0x2a);
+	stream.ReadUint32(field_0x2c);
+	stream.ReadUint32(field_0x38);
+	stream.ReadUint32(field_0x3c);
+	stream.ReadFloat(field_0x74);
+	for (int i = 0; i < 11; i++)
+	{
+		stream.ReadFloat(&field_0xac[i]);
+		ReadFlag_00702340(stream, &field_0xd8[i]);
+	}
+	if (version < 4)
+	{
+		cOldBlock_00702340 oldBlock(4);
+		ReadOldBlock_00702340(stream, oldBlock);
+	}
+	ReadDate_00702340(stream, &field_0xe4);
+	return !stream.HasError();
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

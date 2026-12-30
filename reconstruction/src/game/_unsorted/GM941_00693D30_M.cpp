@@ -1,46 +1,20 @@
-//@@block 00693D30
-void __cdecl Free15(void* p);
-struct STN15 { int col; STN15* parent; STN15* left; STN15* right; };
-struct ST15 { STN15* hdr; unsigned cnt; void erase(STN15* x); };
-struct N15 { int col; N15* parent; N15* left; N15* right; int key; char p[8]; void* svt; char* sb; char* se; char* sc; int sz; char pad_u1[0x10]; ST15 tr; };
-struct T15 { void erase(N15* x); };
-#pragma code_seg(".text$00693D30")
-void T15::erase(N15* x)
+// @place 00693D30 ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUtValue_00693D30@@@_STL@@U?$_Select1st@U?$pair@$$CBHUtValue_00693D30@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUtValue_00693D30@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUtValue_00693D30@@@_STL@@@2@@Z
+// STLport's _Rb_tree<>::_M_erase(), instantiated from the library headers.
+#include <string>
+#include "cRZString.h"
+#include <map>
+#include <set>
+
+struct tValue_00693D30
 {
-    while (x)
-    {
-        erase(x->right);
-        N15* y = x->left;
-        ST15* t = &x->tr;
-        if (t->cnt)
-        {
-            STN15* s = t->hdr->parent;
-            while (s)
-            {
-                t->erase(s->right);
-                STN15* z = s->left;
-                Free15(s);
-                s = z;
-            }
-            t->hdr->left = t->hdr;
-            t->hdr->parent = 0;
-            t->hdr->right = t->hdr;
-            t->cnt = 0;
-        }
-        if (t->hdr) Free15(t->hdr);
-        *(void * volatile *)&x->svt = (void*)0xa80810;
-        { char *q = *(char * volatile *)&x->sb; if (q) Free15(q); }
-        Free15(x);
-        x = y;
-    }
-}
-#pragma code_seg()
+	int field_0x00, field_0x04;
+	cRZString name;
+	int field_0x1c[4];
+	std::set<unsigned long> ids;
+};
 
+typedef std::pair<const int, tValue_00693D30> tPair_00693D30;
+typedef std::_Rb_tree<int, tPair_00693D30, std::_Select1st<tPair_00693D30>, std::less<int>, std::allocator<tPair_00693D30> > tTree_00693D30;
 
-
-
-
-
-
-
-
+template void tTree_00693D30::_M_erase(std::_Rb_tree_node<tPair_00693D30> *);
+// submitted: 68656c6c; model claude-opus-5-6

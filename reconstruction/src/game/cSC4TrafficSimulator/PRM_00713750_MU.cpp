@@ -1,46 +1,32 @@
-//@@block 00713750
-struct N713_00713750 { N713_00713750* next; unsigned key; int x8; float f; };
-struct HT713_00713750 { int x; N713_00713750** b; N713_00713750** e; void Begin(struct It713_00713750* it); __forceinline unsigned size() const { return e - b; } __forceinline unsigned bkt(unsigned k) const { return k % size(); } };
-struct It713_00713750 { N713_00713750* cur; HT713_00713750* ht; };
-struct C713_00713750 {
-    char pad_0xad[0x70c]; HT713_00713750 h;
-    char pad_0xad2[0x97c - 0x70c - sizeof(HT713_00713750)]; float scale;
-    bool F(int);
-};
-#pragma code_seg(".text$00713750")
-bool C713_00713750::F(int)
+#include <hash_map>
+
+struct tValue_00713750
 {
-    It713_00713750 it;
-    h.Begin(&it);
-    N713_00713750* n = it.cur;
-    HT713_00713750* t = it.ht;
-    while (n)
-    {
-        float *ps_f = &n->f;
-        *ps_f = scale * n->f;
-        N713_00713750* nx = n->next;
-        if (nx)
-        {
-            n = nx;
-        }
-        else
-        {
-            unsigned bk = t->bkt(n->key);
-            N713_00713750** c_99 = *(N713_00713750** volatile*)&t->b;
-            unsigned sz = *(N713_00713750** volatile*)&t->e - c_99;
-            N713_00713750* r = 0;
-            do
-            {
-                if (++bk >= sz)
-                {
-                    break;
-                }
-                r = t->b[bk];
-            }
-            while (!r);
-            n = r;
-        }
-    }
-    return true;
+	int field_0x00;
+	float value;
+};
+
+typedef std::hash_map<unsigned int, tValue_00713750> tValueMap_00713750;
+
+class cSC4TrafficSimulator_00713750
+{
+public:
+	bool ScaleValues(int unused);
+
+private:
+	char pad_0x00[0x70c];
+	tValueMap_00713750 values;   // +0x70c
+	char pad_0x720[0x25c];
+	float scale;           // +0x97c
+};
+
+#pragma code_seg(".text$00713750")
+bool cSC4TrafficSimulator_00713750::ScaleValues(int)
+{
+	tValueMap_00713750::iterator it;
+	for (it = values.begin(); it != values.end(); ++it)
+		it->second.value = scale * it->second.value;
+	return true;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

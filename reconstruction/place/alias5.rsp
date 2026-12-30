@@ -1,3 +1,4 @@
+"/alternatename:??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection78@@@Z=??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z"
 "/alternatename:??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection78_0092314F@@@Z=??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z"
 "/alternatename:??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection78_00923367@@@Z=??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z"
 "/alternatename:??0cRZCriticalSectionHolder_00922974@@QAE@AAVcRZCriticalSection78_00922974@@@Z=??0cRZCriticalSectionHolder@@QAE@AAVcRZCriticalSection@@@Z"
@@ -469,6 +470,7 @@
 "/alternatename:??0cSC4ResponseCurve_006B78B0@@QAE@XZ=??0?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAE@XZ"
 "/alternatename:??0cSC4ResponseCurve_006BE110@@QAE@XZ=??0?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAE@XZ"
 "/alternatename:??0cSC4ResponseCurve_006C8650@@QAE@XZ=??0?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAE@XZ"
+"/alternatename:??0cSC4ResponseCurve_006DBFC0@@QAE@XZ=??0?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAE@XZ"
 "/alternatename:??0cSC4ResponseCurve_006EE960@@QAE@XZ=??0?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAE@XZ"
 "/alternatename:??0cSC4ResponseCurve_006FCD70@@QAE@ABV0@@Z=??0G36C_005F4430@@QAE@ABU0@@Z"
 "/alternatename:??0cSC4ResponseCurve_006FD260@@QAE@XZ=??0?$_Deque_iterator_base@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@QAE@XZ"
@@ -1077,5 +1079,3 @@
 "/alternatename:??1?$_List_base@PAVcISC4Occupant_0053AC50@@V?$ListAlloc_0053AC50@PAVcISC4Occupant_0053AC50@@@@@_STL@@QAE@XZ=??1OList@@QAE@XZ"
 "/alternatename:??1?$_List_base@PAVcISC4Occupant_00561500@@V?$ListAlloc_00561500@PAVcISC4Occupant_00561500@@@@@_STL@@QAE@XZ=??1OList@@QAE@XZ"
 "/alternatename:??1?$_List_base@PAVcISC4Occupant_006D7960@@V?$ListAlloc_006D7960@PAVcISC4Occupant_006D7960@@@@@_STL@@QAE@XZ=??1OList@@QAE@XZ"
-"/alternatename:??1?$_List_base@PAVcISC4Occupant_00723620@@V?$OccupantListAlloc_00723620@PAVcISC4Occupant_00723620@@@@@_STL@@QAE@XZ=??1OList@@QAE@XZ"
-"/alternatename:??1?$_List_base@PAVcSC4AutomataController_0051AD20@@V?$allocator@PAVcSC4AutomataController_0051AD20@@@_STL@@@_STL@@QAE@XZ=??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ"

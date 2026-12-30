@@ -1,27 +1,61 @@
-struct G197S_007C3180 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void RdU16(unsigned short* p); virtual void Rd32(void* p); virtual void RdF(void* p); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual bool Err(); };
-void __cdecl FUN_005d9730(G197S_007C3180 *s, unsigned id, void *out, int z);
-struct G197R_007C3180 {
-    bool Read(G197S_007C3180 *s);
-};
-#define FLD(T, o) (*(T *)((char *)this + (o)))
-#pragma code_seg(".text$007C3180")
-bool G197R_007C3180::Read(G197S_007C3180 *s)
+class cIStream_007C3180
 {
-    G197S_007C3180 *ss = *(G197S_007C3180 * volatile *)&s;
-    unsigned short *v = (unsigned short *)&s;
-    ss->RdU16(v);
-    if (*v != 2) return false;
-    ss->Rd32((char *)this + 0x60);
-    ss->Rd32((char *)this + 0x64);
-    char *p = (char *)this + 0x68;
-    for (int i = 4; i; --i) {
-        ss->Rd32(p);
-        p += 4;
-    }
-    FUN_005d9730(ss, 0xc9c628ec, (char *)this + 0x84, 0);
-    ss->RdF((char *)this + 0x88);
-    ss->RdF((char *)this + 0x8c);
-    ss->Rd32((char *)this + 0xd4);
-    return !ss->Err();
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void ReadUint16(unsigned short &value);   // +0x1c
+	virtual void ReadUint32(void *value);             // +0x20
+	virtual void ReadFloat(float &value);             // +0x24
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual bool HasError();                          // +0x48
+};
+
+bool ReadObject_007C3180(cIStream_007C3180 &stream, unsigned int id, void *object, int flags);   // 0x005D9730
+
+class cSC43DRender_007C3180
+{
+public:
+	bool Read(cIStream_007C3180 &stream);
+
+private:
+	char pad_0x00[0x60];
+	int field_0x60, field_0x64;
+	int field_0x68[4];
+	int field_0x78[3];
+	int object;                      // +0x84
+	float field_0x88, field_0x8c;
+	char pad_0x90[0x44];
+	int field_0xd4;
+};
+
+#pragma code_seg(".text$007C3180")
+bool cSC43DRender_007C3180::Read(cIStream_007C3180 &stream)
+{
+	unsigned short version;
+	stream.ReadUint16(version);
+	if (version != 2)
+		return false;
+	stream.ReadUint32(&field_0x60);
+	stream.ReadUint32(&field_0x64);
+	for (int i = 0; i < 4; ++i)
+		stream.ReadUint32(&field_0x68[i]);
+	ReadObject_007C3180(stream, 0xc9c628ec, &object, 0);
+	stream.ReadFloat(field_0x88);
+	stream.ReadFloat(field_0x8c);
+	stream.ReadUint32(&field_0xd4);
+	return !stream.HasError();
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

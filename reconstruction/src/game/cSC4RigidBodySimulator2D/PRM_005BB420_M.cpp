@@ -1,44 +1,15 @@
-struct Node_005BB420 { Node_005BB420 *next; unsigned key; };
-struct HT_005BB420 {
-    int pad;
-    Node_005BB420 **b;
-    Node_005BB420 **e;
-    int pad2;
-    int cnt;
-    bool Free(Node_005BB420 *n);
-    void Erase(Node_005BB420 **pp);
-};
-#pragma code_seg(".text$005BB420")
-void HT_005BB420::Erase(Node_005BB420 **pp)
+// @place 005BB420 ?erase@?$hashtable@U?$pair@$$CBIUtValue_005BB420@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUtValue_005BB420@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUtValue_005BB420@@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CBIUtValue_005BB420@@@_STL@@U?$_Const_traits@U?$pair@$$CBIUtValue_005BB420@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUtValue_005BB420@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUtValue_005BB420@@@_STL@@@2@@2@@Z
+// STLport's hashtable<>::erase(const const_iterator &), instantiated from the library headers. The members of the value come from its destructor in 0x005BB390.
+#include <hash_map>
+#include <vector>
+
+struct tValue_005BB420
 {
-    Node_005BB420 ** c_159 = pp;
-    Node_005BB420 *n = *c_159;
-    if (n)
-    {
-        Node_005BB420 ** c_123 = e;
-        unsigned i = n->key % (unsigned)(c_123 - (*(Node_005BB420 ** volatile*)&b));
-        Node_005BB420 *f = b[i];
-        if (f == n)
-        {
-            b[i] = f->next;
-            Free(f);
-            cnt--;
-            return;
-        }
-        Node_005BB420 *c;
-        c = f->next;
-        while (c != 0)
-        {
-            if (c == n)
-            {
-                f->next = c->next;
-                Free(c);
-                cnt--;
-                return;
-            }
-            f = c;
-            c = c->next;
-        }
-    }
-}
-#pragma code_seg()
+	std::vector<int> first, second, third;
+};
+
+typedef std::pair<const unsigned int, tValue_005BB420> tPair_005BB420;
+typedef std::hashtable<tPair_005BB420, unsigned int, std::hash<unsigned int>, std::_Select1st<tPair_005BB420>, std::equal_to<unsigned int>, std::allocator<tPair_005BB420> > tHashTable_005BB420;
+
+template void tHashTable_005BB420::erase(const tHashTable_005BB420::const_iterator &);
+// submitted: 68656c6c; model claude-opus-5-6

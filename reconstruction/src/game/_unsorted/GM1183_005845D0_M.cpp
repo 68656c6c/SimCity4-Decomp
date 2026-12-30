@@ -1,53 +1,10 @@
-//@@block 005845D0
-struct N369n { N369n *next; unsigned key; void *data; };
-void __cdecl F369n_90CF63(void *);
-struct T369n { int pad0; N369n **b; N369n **e; int padc; unsigned count; void Erase(N369n **pn); };
-#pragma code_seg(".text$005845D0")
-void T369n::Erase(N369n **pn)
-{
-    N369n *n = *pn;
-    if (n)
-    {
-        N369n ** c_89 = *(N369n ** volatile*)&b;
-        unsigned i = n->key % (unsigned)(e - c_89);
-        N369n *cur = b[i];
-        N369n * c_117 = n;
-        if (cur == c_117)
-        {
-            b[i] = cur->next;
-            if (cur->data)
-            {
-                F369n_90CF63(cur->data);
-            }
-            F369n_90CF63(cur);
-            count--;
-        }
-        else
-        {
-            N369n *nx;
-            nx = cur->next;
-            while (nx)
-            {
-                if (nx == n)
-                {
-                    cur->next = nx->next;
-                    if (nx->data)
-                    {
-                        F369n_90CF63(nx->data);
-                    }
-                    F369n_90CF63(nx);
-                    count--;
-                    return;
-                }
-                cur = nx;
-                nx = nx->next;
-            }
-        }
-    }
-}
-#pragma code_seg()
+// @place 005845D0 ?erase@?$hashtable@U?$pair@$$CBIV?$vector@HV?$allocator@H@_STL@@@_STL@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIV?$vector@HV?$allocator@H@_STL@@@_STL@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIV?$vector@HV?$allocator@H@_STL@@@_STL@@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CBIV?$vector@HV?$allocator@H@_STL@@@_STL@@@_STL@@U?$_Const_traits@U?$pair@$$CBIV?$vector@HV?$allocator@H@_STL@@@_STL@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIV?$vector@HV?$allocator@H@_STL@@@_STL@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIV?$vector@HV?$allocator@H@_STL@@@_STL@@@_STL@@@2@@2@@Z
+// STLport's hashtable<>::erase(const const_iterator &), instantiated from the library headers. The value is a vector.
+#include <hash_map>
+#include <vector>
 
+typedef std::pair<const unsigned int, std::vector<int> > tPair_005845D0;
+typedef std::hashtable<tPair_005845D0, unsigned int, std::hash<unsigned int>, std::_Select1st<tPair_005845D0>, std::equal_to<unsigned int>, std::allocator<tPair_005845D0> > tHashTable_005845D0;
 
-
-
-
+template void tHashTable_005845D0::erase(const tHashTable_005845D0::const_iterator &);
+// submitted: 68656c6c; model claude-opus-5-6

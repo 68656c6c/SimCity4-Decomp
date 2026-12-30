@@ -4117,3 +4117,6 @@ date	function	new	original	grade
 2026-12-30	0044C320	cSC4App::Init	cSC4App::Init	likely
 2026-12-30	00491230	cSC4ModelMaker::CreateOccupantShadow	cSC4ModelMaker::CreateOccupantShadow	likely
 2026-12-30	00928699	cRZLanguageUtility::MakeDateString	cRZLanguageUtility::MakeDateString	certain
+2026-12-30	005FEDA0	cSCPropertyHolder_005FEDA0::GetProperty	cSCPropertyHolder::GetProperty	likely
+2026-12-30	006DBFC0	cSC4PlumbingSimulator_006DBFC0::GetWaterProducerConditionPercent	cSC4PlumbingSimulator::GetWaterProducerConditionPercent	likely
+2026-12-30	00711460	cSC4TrafficSimulator_00711460::GetTrafficEdgeDensity	cSC4TrafficSimulator::GetTrafficEdgeDensity	likely
