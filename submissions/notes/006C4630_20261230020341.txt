@@ -1,0 +1,1 @@
+006C4630	68656c6c	bool above held in a one-member struct, copied, or read through a by-value getter (11 forms on the switch text): copies are folded without counting as a use, 0.194 throughout

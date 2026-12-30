@@ -1,0 +1,1 @@
+005C0E30	68656c6c	struct-copy forms (server or target member as a one-member struct or a light smart pointer with a by-value getter, 14 forms): 0.057 or 0.093, never the esi copy with mov bl,1 behind the call
