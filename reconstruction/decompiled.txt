@@ -42339,3 +42339,4 @@
 00BBD840 100 data1  # .data1  src/icl/_unsorted/SUB12280105_00A22780_MU.cpp
 00A68C19 2AC text  # ?Dequantize@MpegDecoder@@QAEXPAMHHPAH@Z  src/o1/_unsorted/SUB12311801_00A68C19_MU.cpp
 00AFF8D0 8 rdata  # __real@406a400000000000  src/o1/_unsorted/SUB12311801_00A68C19_MU.cpp
+00A5A400 1140 text  # ?DXT1_encode_block@@YAXPAIPAEIII@Z  src/icl/_unsorted/SUB12311812_00A5A400_MU.cpp

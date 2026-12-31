@@ -45,6 +45,10 @@ void DXT1_encode_block(uint *src, uchar *dst, uint stride, uint bw, uint bh)
 	Color565 mapped[16];
 	uchar select[16];
 	uchar bestSelect[16];
+	// codegen-only: the mapped colours of the best pair, saved in both blocks below and never read. icl removes the copies, but
+	// without a removed loop beside the second memcpy the slots of the end points differ. That a loop stood there is
+	// inferred from those slots; what it copied is a guess (any copy into an unread byte array gives the same code).
+	uchar bestR[16], bestG[16], bestB[16];
 	Color565 pixels[16]; // never filled in, also in the original: the 3-colour search below reads garbage
 	Color565 best0(0), best1(0);
 	Color565 c, c0, c1, c2, c3, third, tmp;
@@ -174,6 +178,11 @@ void DXT1_encode_block(uint *src, uchar *dst, uint stride, uint bw, uint bh)
 						bestError = error;
 						best0 = c0;
 						best1 = c1;
+						for (int m = 0; m < numColors; m++) {
+							bestR[m] = mapped[m].r;
+							bestG[m] = mapped[m].g;
+							bestB[m] = mapped[m].b;
+						}
 						memcpy(bestSelect, select, numColors);
 					}
 				}
@@ -206,6 +215,11 @@ void DXT1_encode_block(uint *src, uchar *dst, uint stride, uint bw, uint bh)
 					bestError = error;
 					best0 = c0;
 					best1 = c1;
+					for (int m = 0; m < numPixels; m++) {
+						bestR[m] = mapped[m].r;
+						bestG[m] = mapped[m].g;
+						bestB[m] = mapped[m].b;
+					}
 					memcpy(bestSelect, select, numPixels);
 				}
 			}
@@ -221,5 +235,3 @@ void DXT1_encode_block(uint *src, uchar *dst, uint stride, uint bw, uint bh)
 			| (bestSelect[index[y * 4 + 1]] << 2) | bestSelect[index[y * 4]];
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 00A5A400

@@ -5705,6 +5705,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00A593F0	1	alfrothull	claude-opus-5-6	match	00A593F0	file	SUB12271548_00A593F0_MU.cpp		
 00A59690	1	m2-a	opus	match	00A59690	file	SUB12110815_00A59690_M.cpp		
 00A598B0	1	alfrothull	claude-opus-5-6	match	00A598B0	file	SUB12271548_00A598B0_MU.cpp		
+00A5A400	1	alfrothull	claude-opus-5-6	match	00A5A400	file	SUB12311812_00A5A400_MU.cpp		
+00A5A400	2	68656c6c	claude-opus-5-6	match	00A5A400	file	SUB12311812_00A5A400_MU.cpp		f929e6c0da33
 00A5B540	1	m2-a	opus	match	00A5B540	file	SUB12110815_00A5B540_M.cpp		
 00A5B5E0	1	alfrothull	claude-opus-5-6	match	00A5B5E0	file	SUB12280128_00A5B5E0_MU.cpp		
 00A5BCD0	1	alfrothull	claude-opus-5-6	match	00A5BCD0	file	SUB12280105_00A5BCD0_M.cpp		

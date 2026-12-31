@@ -205,7 +205,7 @@
 "/alternatename:?lib1_A2DEA0i@@YAHPAXHH@Z=?lib_A2DEA0_00A2DEA0@@YAIPAEHH@Z"
 "/alternatename:?lib1_A40BE0@@YAXPAF@Z=?idctrow_A40BE0_00A40BE0@@YAXPAF@Z"
 "/alternatename:?lib1_A40D90@@YAXPAF@Z=?idctcol_A40D90_00A40BE0@@YAXPAF@Z"
-"/alternatename:?lib1_A5A400@@YAXPAIPAEIII@Z=_sub_00A5A400"
+"/alternatename:?lib1_A5A400@@YAXPAIPAEIII@Z=?DXT1_encode_block@@YAXPAIPAEIII@Z"
 "/alternatename:?lib1_Alloc@@YGPAXH@Z=?Gimex_Alloc@@YGPAXI@Z"
 "/alternatename:?lib1_Free@@YGHPAX@Z=?Gimex_Free@@YG_NPAX@Z"
 "/alternatename:?lib1_Read@@YGHPAX0H@Z=?Gimex_Read_0090CD65@@YGHPAVcIGimexStream_0090CD65@@PAXH@Z"
@@ -217,4 +217,3 @@
 "/alternatename:?lib_A0FF80_00A10640_00A10640@@YAXPAUjpeg_decompress_struct_00A10640@@@Z=?lib1_A0FF80@@YAXPAH@Z"
 "/alternatename:?lib_A0FFB0_00A102B0_00A102B0@@YAHPAUjpeg_decompress_struct_00A102B0@@@Z=?lib_A0FFB0_00A0FFB0@@YAHPAUjpeg_decompress_struct_00A0FFB0@@@Z"
 "/alternatename:?lib_A0FFB0_00A10640_00A10640@@YAHPAUjpeg_decompress_struct_00A10640@@@Z=?lib_A0FFB0_00A0FFB0@@YAHPAUjpeg_decompress_struct_00A0FFB0@@@Z"
-"/alternatename:?lib_A1C200@@YAXXZ=?lib1_A1C200@@YAXPAUlib1Cinfo@@@Z"
