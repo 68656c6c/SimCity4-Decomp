@@ -5214,3 +5214,10 @@
 00000000 D ??1cGZWinHTML@@UAE@XZ
 00000000 D ??_GcGZWinOutline@@UAEPAXI@Z
 00000000 D ?GetDockPosition@cSC4WatercraftManager_005736A0@@IAE_NPAVcISC4Occupant_005736A0@@PAUcS3DVector3_005736A0@@1_N@Z
+00000000 D ?gUnsetComponent_00B23178@@3MA
+00000000 D ??_GcSC4GenericDialogWinProc@@UAEPAXI@Z
+00000000 D ?DoWinMsg@cSC4GenericDialogWinProc@@UAE_NPAVcIGZWin@@IIII@Z
+00000000 D ?DoWinProcMessage@cSC4GenericDialogWinProc@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z
+00000000 D ?Release@cSC4GenericDialogWinProc@@UAEIXZ
+00000000 D ?AddRef@cSC4GenericDialogWinProc@@UAEIXZ
+00000000 D ?QueryInterface@cSC4GenericDialogWinProc@@UAE_NIPAPAX@Z

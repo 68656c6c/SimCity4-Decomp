@@ -1059,6 +1059,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00552450	1	alfrothull	claude-opus-5-6	match	00552450	file	SUB12301649_00552450_MU.cpp		
 00552520	1	noratheexplora	Claude Opus 5.6	match	00552520	file	SUB12271510_00552520_MU.cpp		
 005527E0	1	ploppable-llama	permuter	match	005527E0	file	SUB12220616_005527E0_MU.cpp		
+005527E0	1	noratheexplora	Claude Opus 5.6	improve	005527E0	line	SUB12311556_005527E0_MU.cpp		
+005527E0	2	ploppable-llama		match	005527E0	file	SUB12311556_005527E0_MU.cpp		7d1dd0fbaf38
 005538D0	1	ploppable-llama	claude-opus-5-5	match	005538D0	file	SUB12131207_005538D0_MU.cpp		
 005539A0	1	noratheexplora	Claude Opus 5.6	match	005539A0	file	SUB12271609_005539A0_MU.cpp		
 00553AA0	1	noratheexplora	Claude Opus 5.6	match	00553AA0	file	SUB12271609_00553AA0_MU.cpp		
@@ -1587,6 +1589,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 005E4FA0	1	noratheexplora	Claude Opus 5.6	match	005E4FA0	file	SUB12271510_005E4FA0_MU.cpp		
 005E6160	1	alfrothull	claude-opus-5-6	match	005E6160	file	SUB12290508_005E6160_MU.cpp		
 005E6B40	1	alfrothull	claude-opus-5-6	match	005E6B40	file	SUB12290508_005E6B40_MU.cpp		
+005E7CD0	1	alfrothull	claude-opus-5-6	match	005E7CD0	file	SUB12311556_005E7CD0_MU.cpp		2fbb3a5ab522
 005E8320	1	wave19-b	claude-opus-5-5	match	005E8320	file	SUB12031457_005E8320_MU.cpp		
 005E8810	1	noratheexplora	Claude Opus 5.6	match	005E8810	file	SUB12270351_005E8810_MU.cpp		
 005E8F70	1	noratheexplora		fix	005E8F70	file	SUB12101000_005E8F70_MU.cpp	fixes-bug: recorded draft never sets r (r = true after break is dead) so it always returns false, and it compares the array against the first argument; the original takes a second argument (the id searched for)	
@@ -2963,6 +2966,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 0078D810	1	noratheexplora		match	0078D810 0078D980 0078D9E0 0078EAC0	file	SUB12120006_0078D810_MU.cpp		
 0078DB20	1	draft1-c	claude-opus-5-5	improve	0078DB20	line	SUB12270125_0078DB20_MU.cpp		
 0078DB20	2	noratheexplora	Claude Opus 5.6	match	0078DB20	file	SUB12270125_0078DB20_MU.cpp		
+0078DD80	1	alfrothull	claude-opus-5-6	match	0078DD80	file	SUB12311556_0078DD80_MU.cpp		400bcbed771d
+0078DFF0	1	alfrothull	claude-opus-5-6	replace	0078DFF0	file	PRM_0078DFF0_MU.cpp		097b91fc5af9
 0078E2F0	1	noratheexplora	Claude Opus 5.6	match	0078E2F0	file	SUB12270351_0078E2F0_MU.cpp		
 0078E960	1	noratheexplora	Claude	match	0078E960	file	SUB12081157_0078E960_MU.cpp		
 0078E9E0	1	noratheexplora	claude-opus-5-5	match	0078E9E0	file	SUB12081157_0078E9E0_MU.cpp		
@@ -5266,6 +5271,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 009A85B6	1	noratheexplora	Claude Opus 5.6	match	009A85B6	file	SUB12270351_009A85B6_MU.cpp		
 009A87DC	1	noratheexplora		match	009A87DC	file	SUB12142312_009A87DC_MU.cpp		
 009A903E	1	noratheexplora		match	009A903E	file	SUB12142312_009A903E_MU.cpp		
+009A9225	1	ploppable-llama		merge	009A9225	line	RZSparseMatrix.cpp		80620ead2122
 009A9A89	1	noratheexplora	claude-opus-5-5	match	009A9A89	file	SUB12090937_009A9A89_MU.cpp		
 009A9ADA	1	ploppable-llama	claude-opus-5-5	replace	009A9ADA	file	D44_LangSetMinMax.cpp		
 009A9F6A	1	noratheexplora	Claude Opus 5.6	merge	009A9F6A	line	GZWinGrid.cpp		

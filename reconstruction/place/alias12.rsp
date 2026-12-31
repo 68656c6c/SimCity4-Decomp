@@ -1,3 +1,7 @@
+"/alternatename:?CalculateTripVolumeFromTrafficPaths@cSC4ViewInputControlQuery_004D5E30@@QAEXABUcRZRect@@AAVcRZString@@_N@Z=?CalculateTripVolumeFromTrafficPaths@cSC4ViewInputControlQuery_004CFD20@@QAEXPBU?$SC4Rect@H@@PAVcRZString@@_N@Z"
+"/alternatename:?CalculateTripVolumeFromTrafficPaths_004D0190@cSC4ViewInputControlQuery_004D0190@@QAEXPBUcRZRect@@PAVcRZString@@_N@Z=?CalculateTripVolumeFromTrafficPaths@cSC4ViewInputControlQuery_004CFD20@@QAEXPBU?$SC4Rect@H@@PAVcRZString@@_N@Z"
+"/alternatename:?CalculateValues@gm611Budget@@QAEXXZ=?CalculateValues@cSC4BudgetUIWinProc_00767270@@QAEXXZ"
+"/alternatename:?CalculateWidthOfLines_00899AAB@cGZFont_00899AAB@@UAEKPBXKK@Z=?CalculateWidthOfLines@cTextFont@@QAEIPBDII@Z"
 "/alternatename:?CalculateWordsToFitInWidth_00899AAB@cGZFont_00899AAB@@UAEKPBXKKPAKH@Z=?CalculateWordsToFitInWidth@cFontX_00896254@@QAEIPBXIIPAIH@Z"
 "/alternatename:?Call@G171_T_005B84C0@@QAEXPAXPAD@Z=?Trigger@PE873_005B8290@@QAEXPBDPBUcS3DVector3@@@Z"
 "/alternatename:?Call@G37Fn@@QAEHHH@Z=?RandomSint32RangeUniform@cRZRandom@@QAEHHH@Z"
@@ -731,5 +735,3 @@
 "/alternatename:?ComputeGlobalEffect@cSC4AuraSimulator_0068F190@@AAEXXZ=?f@G15T@@QAEXXZ"
 "/alternatename:?ComputeGlobalMultiplier@A8Sim_006AFA60@@QAEMXZ=?Compute@G80X_006AE410@@QAEMXZ"
 "/alternatename:?ComputeKernel@@YAXMMPAM0P6ANN@ZM@Z=?G144_007AA860@@YAXMMPAM0P6ANN@ZM@Z"
-"/alternatename:?ComputeMax@G14f_Terrain@@QAEXHPAUG14f_Rect@@PAUG14f_Pt@@1PAUG14f_Vec@@H@Z=?FUN_0074af00_0074AF00@@YGXPAURect74_0074AF00@@PAUPt74_0074AF00@@11PAUFVec74_0074AF00@@PAV?$map@W4Den74_0074AF00@@MU?$less@W4Den74_0074AF00@@@_STL@@V?$allocator@U?$pair@$$CBW4Den74_0074AF00@@M@_STL@@@3@@_STL@@@Z"
-"/alternatename:?ComputeMaxHeightsForEdgeVertices_0074D010@cSTETerrain_0074D010@@AAEXHABU?$SC4Rect@H@@PAVcISC4RegionalCity@@AAV?$map@HMU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHM@_STL@@@2@@_STL@@@Z=?ComputeMaxHeightsForEdgeVertices@G14f_Terrain@@QAEXHHPAUG14f_City@@H@Z"

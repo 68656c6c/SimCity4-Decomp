@@ -4,62 +4,9 @@
 #include <set>
 #include <vector>
 #include <math.h>
+#include "cGZAllocatorServiceSTLAllocator.h"
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
-
-class cIGZAllocatorService : public cIGZUnknown
-{
-public:
-	virtual void *Allocate(uint32_t size) = 0;   // +0x0C
-	virtual void Deallocate(void *p) = 0;        // +0x10
-};
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t serviceID, uint32_t iid, void **service);   // +0x14
-};
-cIGZFramework *RZGetFramework();   // 0x008793EC
-
-struct cAllocatorServiceHolder
-{
-	cIGZAllocatorService *p;
-	cAllocatorServiceHolder() : p(0) {}
-	~cAllocatorServiceHolder();   // 0x00411870
-};
-// list allocator of the game's containers: the framework's allocator service, looked up once per element type
-template <class T, class Owner> class ListAlloc
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc<U, Owner> other; };
-	ListAlloc() {}
-	ListAlloc(const ListAlloc &) {}
-	template <class U> ListAlloc(const ListAlloc<U, Owner> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service()
-	{
-		if (Owner::Get() == 0)
-		{
-			cAllocatorServiceHolder hold;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			Owner::Get() = hold.p;
-		}
-		return Owner::Get();
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U, class Owner> inline bool operator==(const ListAlloc<T, Owner> &, const ListAlloc<U, Owner> &) { return true; }
-template <class T, class U, class Owner> inline bool operator!=(const ListAlloc<T, Owner> &, const ListAlloc<U, Owner> &) { return false; }
 
 class cISCPropertyHolder;
 class cISC4RegionalCity : public cIGZUnknown {};
@@ -72,12 +19,10 @@ public:
 	virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual cISC4RegionalCity *GetCityOnOtherSideOfConnection();   // +0x24
 };
-extern cIGZAllocatorService *gConnectionListAllocator;
-struct cConnectionListOwner { static cIGZAllocatorService *&Get() { return gConnectionListAllocator; } };   // 0x00B207DC
-extern cIGZAllocatorService *gCityListAllocator;
-struct cCityListOwner { static cIGZAllocatorService *&Get() { return gCityListAllocator; } };         // 0x00B207E0
-class tConnectionList : public std::list<cRZAutoRefCount<cISC4NeighborConnection>, ListAlloc<cRZAutoRefCount<cISC4NeighborConnection>, cConnectionListOwner> > {};
-class tCityList : public std::list<cRZAutoRefCount<cISC4RegionalCity>, ListAlloc<cRZAutoRefCount<cISC4RegionalCity>, cCityListOwner> > {};
+class tConnectionList : public std::list<cRZAutoRefCount<cISC4NeighborConnection>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection> > > {};
+class tCityList : public std::list<cRZAutoRefCount<cISC4RegionalCity>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4RegionalCity> > > {};
+
+class tCitySet : public std::set<cISC4RegionalCity *> {};
 
 class cISC4NeighborsSimulator : public cIGZUnknown
 {
@@ -145,7 +90,7 @@ public:
 
 // Member and method names are inferred from their use here: demand 0x3800 receives the first total,
 // demands 0x4800 and 0x4900 the second.
-inline bool Contains(const std::set<cISC4RegionalCity *> &cities, cISC4RegionalCity *city) { return cities.find(city) != cities.end(); }
+inline bool Contains(const tCitySet &cities, cISC4RegionalCity *city) { return cities.find(city) != cities.end(); }
 class cSC4DemandSimulator
 {
 public:
@@ -181,7 +126,8 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 
 	tConnectionList allConnections;
 	mNeighborsSimulator->GetAllConnections(allConnections);
-	for (tConnectionList::iterator it = allConnections.begin(); it != allConnections.end(); it++)
+	// ++it here and it++ in the loops below is a trial form: it was found by trying, nothing in the program shows it.
+	for (tConnectionList::iterator it = allConnections.begin(); it != allConnections.end(); ++it)
 	{
 		cISC4NeighborConnection *connection = *it;
 		switch (connection->GetType())
@@ -208,7 +154,7 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 
 	// Network 8 skips the cities that networks 3 and 12 already reach.
 	tConnectionList connections3;
-	std::set<cISC4RegionalCity *> cities3;
+	tCitySet cities3;
 	mNeighborsSimulator->GetConnectionsOfType(3, connections3);
 	for (tConnectionList::iterator it = connections3.begin(); it != connections3.end(); it++)
 	{
@@ -227,7 +173,7 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 		count3 = 1;
 
 	tConnectionList connections8;
-	std::set<cISC4RegionalCity *> cities8;
+	tCitySet cities8;
 	mNeighborsSimulator->GetConnectionsOfType(8, connections8);
 	for (tConnectionList::iterator it = connections8.begin(); it != connections8.end(); it++)
 	{
@@ -240,7 +186,7 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 		count8 = 1;
 
 	tConnectionList connections2;
-	std::set<cISC4RegionalCity *> cities2;
+	tCitySet cities2;
 	mNeighborsSimulator->GetConnectionsOfType(2, connections2);
 	for (tConnectionList::iterator it = connections2.begin(); it != connections2.end(); it++)
 	{
@@ -253,7 +199,7 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 		count2 = 1;
 
 	tConnectionList connections10;
-	std::set<cISC4RegionalCity *> cities10;
+	tCitySet cities10;
 	mNeighborsSimulator->GetConnectionsOfType(10, connections10);
 	for (tConnectionList::iterator it = connections10.begin(); it != connections10.end(); it++)
 	{
@@ -266,7 +212,7 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 		count10 = 1;
 
 	tConnectionList connections1;
-	std::set<cISC4RegionalCity *> cities1;
+	tCitySet cities1;
 	mNeighborsSimulator->GetConnectionsOfType(1, connections1);
 	for (tConnectionList::iterator it = connections1.begin(); it != connections1.end(); it++)
 	{
@@ -278,7 +224,7 @@ void cSC4DemandSimulator::UpdateConnectionDemand()
 		count1 = 1;
 
 	tConnectionList connections7;
-	std::set<cISC4RegionalCity *> cities7;
+	tCitySet cities7;
 	mNeighborsSimulator->GetConnectionsOfType(7, connections7);
 	for (tConnectionList::iterator it = connections7.begin(); it != connections7.end(); it++)
 	{

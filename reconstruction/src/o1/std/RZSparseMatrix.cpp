@@ -198,13 +198,13 @@ template<class T> int cRZSparseMatrix<T>::GetMaxUsedCol(int *p)
 	*p = INT_MIN;
 	for (typename RowMap::iterator it = rows.begin(); it != rows.end(); ++it)
 	{
-		typename std::map<int, Cell>::iterator last = it->second.cols.end();
+		Row &row = it->second;
+		typename std::map<int, Cell>::iterator last = row.cols.end();
 		--last;
 		Cell &cell = last->second;
-		int col = cell.col;
-		if (col > best || best == INT_MIN)
+		if (cell.col > best || best == INT_MIN)
 		{
-			best = col;
+			best = cell.col;
 			*p = it->second.row;
 		}
 	}
@@ -488,8 +488,7 @@ template class cRZSparseMatrix<CellFormat40>;
 // @place 009A75A3 ??8RowIter@?$cRZSparseMatrix@PAX@@QBE_NABU01@@Z
 // @place 009A917D ?GetMinUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
 // @place 009A91A6 ?GetMaxUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
-// 009A9225 ?GetMaxUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z is not exact since the STL set-up of #102: it needs the bodies of _Rb_global left out (no
-// _STLP_NO_FORCE_INSTANTIATE), the rest of this file does not mind
+// @place 009A9225 ?GetMaxUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
 // @place 009A92DB ?GetCellRange@?$cRZSparseMatrix@PAX@@QAEHHHHHPAUUserCell@1@@Z
 // @place 009A935D ?begin@?$cRZSparseMatrix@PAX@@QAE?AUIterator@1@XZ
 // @place 009A9122 ?FindCol@?$cRZSparseMatrix@PAX@@QAE?AUCellIter@1@H@Z

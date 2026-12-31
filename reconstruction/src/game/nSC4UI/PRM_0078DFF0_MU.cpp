@@ -1,183 +1,142 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Ct_0078DFF0 { V1 V1 virtual void s2(); V1 virtual void s4(void *); V1 V1 virtual void s7(void *); V16 V16 V4 V4 V1 virtual void s49(void *); };
-struct Wnd_0078DFF0 {
-    virtual char s0(unsigned, void *); V1 virtual void s2(); V16 V4 virtual void s23();
-    V4 V4 V4 V1 virtual char s37(unsigned, unsigned, void *); V1 V1 V1 virtual int s41(); virtual int s42();
-    V4 V4 V4 V1 virtual void s56(int, int);
-};
-struct Root {
-    V16 V4 V1 V1 V1 virtual void s23(Wnd_0078DFF0 *); virtual char s24(int);
-    V4 V4 V1 V1 V1 virtual int s36(); virtual void s37(int); V1 V1 V1 virtual int s41(Wnd_0078DFF0 *);
-};
-struct Svc_0078DFF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Wnd_0078DFF0 *s3(); };
-struct G_0078DFF0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual void s6(Wnd_0078DFF0 *); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void s10(Wnd_0078DFF0 *, int); };
-struct Fw_0078DFF0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void s5(unsigned, unsigned, void *); };
-struct SP_0078DFF0 { Svc_0078DFF0 *p; void FUN_004177f0(); };
-struct Pause_0078DFF0 { int p; void FUN_005f9320(int, int, int, int); short FUN_005f9360(); };
-struct Lst_0078DFF0 { void *vt; long x; };
-struct L2_0078DFF0 { Ct_0078DFF0 *p; void FUN_005447b0(void *); };
-struct Key { unsigned a, b, c; };
-extern G_0078DFF0 *DAT_00b43ce0_0078DFF0;
-extern char PTR_FUN_00ab55c0_0078DFF0;
-unsigned char FUN_005f9090_0078DFF0();
-Root *FUN_00913c46_0078DFF0();
-Fw_0078DFF0 *FUN_008793ec_0078DFF0();
-Wnd_0078DFF0 *FUN_005f9390_0078DFF0(Key *, Wnd_0078DFF0 *, unsigned);
-template <class T> inline T *W_addr_0078DFF0(T &r) { return &r; }
-#pragma code_seg(".text$0078DFF0")
-char GenericConfirmationDialog_0078DFF0(void *a, void *b, void *c, void *d)
+// nSC4UI::GenericConfirmationDialog: a dialog with a title, a message and optional texts of the yes and no buttons (0x0078DFF0);
+// true when yes was pressed. Same source form as 0x0078DD80 and 0x0078E2F0.
+#include "gzcom.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZFramework.h"
+#include "cIGZString.h"
+#include "cIGZWin.h"
+#include "cIGZWinBtn.h"
+#include "cIGZWinGen.h"
+#include "cIGZWinMgr.h"
+#include "cIGZWinProc.h"
+#include "cIGZWinText.h"
+#include "cRZAutoRefCount.h"
+
+class cModalWindowHost
 {
-    Ct_0078DFF0 *bt;
-    {
-        Fw_0078DFF0 *fw;
-        {
-            if (FUN_005f9090_0078DFF0())
-            {
-                int r;
-                Root *root = FUN_00913c46_0078DFF0();
-                SP_0078DFF0 sp;
-                Svc_0078DFF0 * c_12 = sp.p;
-                sp.p = 0;
-                fw = FUN_008793ec_0078DFF0();
-                if (fw)
-                {
-                    fw->s5(0xa417445e, 0x5a4, (&sp));
-                }
-                Wnd_0078DFF0 *mw = sp.p->s3();
-                sp.FUN_004177f0();
-                int id = root->s36();
-                Key key;
-                key.a = 0;
-                key.b = 0x96a006b0;
-                key.c = 0xea8cc3c6;
-                Wnd_0078DFF0 *w = FUN_005f9390_0078DFF0(&key, mw, 0x8a8dfcf5);
-                Ct_0078DFF0 *ref = 0;
-                {
-                    L2_0078DFF0 l;
-                    l.p = 0;
-                    if (w)
-                    {
-                        Pause_0078DFF0 pause;
-                        pause.FUN_005f9320(0, 0, 1, 1);
-                        w->s23();
-                        w->s56((mw->s41() - w->s41()) / 2, (mw->s42() - w->s42()) / 3);
-                        if (ref)
-                        {
-                            Ct_0078DFF0 *t = ref;
-                            ref = 0;
-                            t->s2();
-                        }
-                        {
-                            Ct_0078DFF0 *lp;
-                            if (w->s0(0x5386d516, &ref))
-                            {
-                                {
-                                    Lst_0078DFF0 *n = (Lst_0078DFF0 *)operator new(8);
-                                    if (n)
-                                    {
-                                        n->vt = &PTR_FUN_00ab55c0_0078DFF0;
-                                        n->x = 0;
-                                    }
-                                    else
-                                    {
-                                        n = 0;
-                                    }
-                                    l.FUN_005447b0(n);
-                                }
-                                {
-                                    Ct_0078DFF0 *rr;
-                                    rr = *(Ct_0078DFF0 * volatile*)&ref;
-                                    lp = l.p;
-                                    rr->s7(lp);
-                                }
-                            }
-                            else
-                            {
-                                lp = l.p;
-                            }
-                            {
-                                Ct_0078DFF0 *t1;
-                                {
-                                    Wnd_0078DFF0 * c_32 = w;
-                                    {
-                                        if (c_32->s37(0x8a91e4fd, 0x212cdc1f, &t1))
-                                        {
-                                            t1->s4(a);
-                                            t1->s2();
-                                        }
-                                    }
-                                    if (c_32->s37(0x6a8cc495, 0x212cdc1f, &t1))
-                                    {
-                                        t1->s4(b);
-                                        t1->s2();
-                                    }
-                                    if (c && c_32->s37(0x8a8dfd4e, 0x8810, &bt))
-                                    {
-                                        bt->s49(c);
-                                        bt->s2();
-                                    }
-                                    if (d)
-                                    {
-                                        c = (void *)(&bt);
-                                        if (c_32->s37(0x8a8dfd4a, 0x8810, c))
-                                        {
-                                            bt->s49(d);
-                                            bt->s2();
-                                        }
-                                    }
-                                    DAT_00b43ce0_0078DFF0->s10(c_32, 1);
-                                    r = root->s41(c_32);
-                                    DAT_00b43ce0_0078DFF0->s6(c_32);
-                                    ref->s7(0);
-                                    if (lp)
-                                    {
-                                        Ct_0078DFF0 *t;
-                                        t = lp;
-                                        lp = 0;
-                                        if (t)
-                                        {
-                                            t->s2();
-                                        }
-                                    }
-                                    {
-                                        root->s23(c_32);
-                                        if (root->s24(id))
-                                        {
-                                            root->s37(id);
-                                        }
-                                    }
-                                    c_32->s2();
-                                }
-                            }
-                            {
-                                unsigned char res = r == 0x8a8dfd4e;
-                                pause.FUN_005f9360();
-                                if (lp)
-                                {
-                                    lp->s2();
-                                }
-                                if (ref)
-                                {
-                                    ref->s2();
-                                }
-                                return res;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return 0;
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void Pop(cIGZWin *window);   // 0x18
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void Push(cIGZWin *window, int flag);   // 0x28
+};
+extern cModalWindowHost *DAT_00b43ce0;
+cIGZWinMgr *RZGetWindowManager();   // 0x00913C46
+cIGZFramework *RZGetFramework();    // 0x008793EC
+bool SC4GetPopupModalDialogsEnabled();   // 0x005F9090
+cIGZWin *SC4CreateWindowFromScript(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // 0x005F9390
+
+class cIGZWinMgrPtr
+{
+public:
+	cIGZWinMgrPtr() : p(0)
+	{
+		if (cIGZFramework *framework = RZGetFramework())
+			framework->GetSystemService(0xa417445e, 0x5a4, (void **)&p);
+	}
+	~cIGZWinMgrPtr();   // 0x004177F0
+	cIGZWinMgr *operator->() const { return p; }
+
+private:
+	cIGZWinMgr *p;
+};
+
+class cSC4AutoGamePause
+{
+public:
+	cSC4AutoGamePause(bool pause, bool hideUI, bool lockInput, bool restore);   // 0x005F9320
+	~cSC4AutoGamePause();                                                       // 0x005F9360
+
+	bool state[4];
+};
+
+// Ends the modal state when a button of the dialog is pressed (0x0078DCE0); vtable 0x00AB55C0.
+class cSC4GenericDialogWinProc : public cIGZWinProc
+{
+public:
+	cSC4GenericDialogWinProc() : refCount(0) {}
+	virtual bool QueryInterface(uint32_t iid, void **object);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual bool DoWinProcMessage(cIGZWin *window, cGZMessage &message);
+	virtual bool DoWinMsg(cIGZWin *window, uint32_t message, uint32_t data1, uint32_t data2, uint32_t data3);
+	virtual ~cSC4GenericDialogWinProc() {}
+
+private:
+	uint32_t refCount;
+};
+
+#pragma code_seg(".text$0078DFF0")
+bool GenericConfirmationDialog_0078DFF0(const cIGZString &title, const cIGZString &message,
+		const cIGZString *yesText, const cIGZString *noText)
+{
+	const uint32_t kDialogKey = 0xea8cc3c6;
+	const uint32_t kDialogID = 0x8a8dfcf5;
+	const uint32_t kTitleID = 0x8a91e4fd;
+	const uint32_t kMessageID = 0x6a8cc495;
+	const uint32_t kYesID = 0x8a8dfd4e;
+	const uint32_t kNoID = 0x8a8dfd4a;
+
+	if (SC4GetPopupModalDialogsEnabled())
+	{
+		cIGZWinMgr *windowManager = RZGetWindowManager();
+		cIGZWin *parent = cIGZWinMgrPtr()->GetMainWindow();
+		cIGZWin *previousModal = windowManager->GZGetFocus();
+		cGZPersistResourceKey key(0, 0x96a006b0, kDialogKey);
+		cIGZWin *dialog = SC4CreateWindowFromScript(key, parent, kDialogID);
+		cRZAutoRefCount<cIGZWinGen> dialogControl;
+		cRZAutoRefCount<cIGZWinProc> winProc;
+		if (dialog)
+		{
+			cSC4AutoGamePause pause(false, false, true, true);
+			dialog->PullToFront();
+			dialog->GZWinMoveTo((parent->GetW() - dialog->GetW()) / 2, (parent->GetH() - dialog->GetH()) / 3);
+			if (dialog->QueryInterface(0x5386d516, dialogControl.AsPPVoid()))
+			{
+				winProc = new cSC4GenericDialogWinProc;
+				dialogControl->SetWinProc(winProc);
+			}
+			cIGZWinText *text;
+			if (dialog->GetChildAsRecursive(kTitleID, 0x212cdc1f, (void **)&text))
+			{
+				text->SetCaption(title);
+				text->Release();
+			}
+			if (dialog->GetChildAsRecursive(kMessageID, 0x212cdc1f, (void **)&text))
+			{
+				text->SetCaption(message);
+				text->Release();
+			}
+			cIGZWinBtn *button;
+			if (yesText && dialog->GetChildAsRecursive(kYesID, 0x8810, (void **)&button))
+			{
+				button->SetCaption(*yesText);
+				button->Release();
+			}
+			if (noText && dialog->GetChildAsRecursive(kNoID, 0x8810, (void **)&button))
+			{
+				button->SetCaption(*noText);
+				button->Release();
+			}
+			DAT_00b43ce0->Push(dialog, 1);
+			int result = windowManager->DoModalWin(dialog);
+			DAT_00b43ce0->Pop(dialog);
+			dialogControl->SetWinProc(0);
+			winProc = 0;
+			windowManager->DestroyWindow(dialog);
+			if (windowManager->IsWindowValid(previousModal))
+				windowManager->GZSetFocus(previousModal);
+			dialog->Release();
+			return result == kYesID;
+		}
+	}
+	return false;
 }
 #pragma code_seg()

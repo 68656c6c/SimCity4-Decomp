@@ -5,7 +5,7 @@ rule	data-image-address		203
 rule	decl-unused		14
 rule	fn-fastcall-member		466
 rule	hard-asm		337
-rule	hard-volatile		51
+rule	hard-volatile		50
 rule	header-shape-macro		8
 rule	lib-open-private		48
 rule	mem-offset-cast		2424
@@ -15,9 +15,9 @@ rule	name-generated		463
 rule	obj-deleting-dtor		336
 rule	obj-static-guard		30
 rule	obj-this-adjust		964
-rule	obj-vtable-store		730
-rule	steer-wrapper		831
-rule	type-private-copy		30555
+rule	obj-vtable-store		729
+rule	steer-wrapper		829
+rule	type-private-copy		30564
 rule	virt-by-offset		827
 rule	virt-filler		1836
 cell	00407000	1192	3.0
@@ -345,7 +345,7 @@ cell	0054E000	4806	48.0
 cell	0054F000	3229	29.0
 cell	00550000	4106	16.0
 cell	00551000	3743	37.0
-cell	00552000	3578	44.0
+cell	00552000	4144	45.0
 cell	00553000	3700	27.0
 cell	00554000	4575	28.0
 cell	00555000	3260	22.0
@@ -492,7 +492,7 @@ cell	005E3000	3977	17.0
 cell	005E4000	4040	9.0
 cell	005E5000	3000	19.0
 cell	005E6000	5439	19.0
-cell	005E7000	1683	18.0
+cell	005E7000	3077	29.0
 cell	005E8000	3137	51.0
 cell	005E9000	3817	55.0
 cell	005EA000	6038	19.0
@@ -900,7 +900,7 @@ cell	00787000	8678	19.0
 cell	00789000	6265	7.0
 cell	0078B000	4302	9.0
 cell	0078C000	3440	62.0
-cell	0078D000	3958	43.0
+cell	0078D000	4571	36.0
 cell	0078E000	3496	41.0
 cell	0078F000	8749	11.0
 cell	00791000	7064	22.0

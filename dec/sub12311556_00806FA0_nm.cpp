@@ -377,8 +377,9 @@ public:
 };
 
 // Reads from the record.
-// codegen-only: the small inline functions from here to ReadChunkHeader; with the calls written out two loads or the operands of
-// an address come in another order. Their names and cut are inferred.
+// codegen-only: the small inline functions from here to ReadChunkHeader; with these calls written out as well, more loads come in another
+// order. Texts are read without such a helper: with the general STL set-up (docs/stl-setup.md) a helper for them adds a difference,
+// with the set-up of this file before that it was the other way round. The names and the cut of the helpers are inferred.
 inline bool ReadValue_00806FA0(cIGZPersistDBSerialRecord_00806FA0 *record, uint8_t &value)
 {
 	return record->GetFieldUint8(value);
@@ -400,12 +401,6 @@ inline bool ReadValue_00806FA0(cIGZPersistDBSerialRecord_00806FA0 *record, float
 	return record->GetFieldFloat32(value);
 }
 
-// Reads the characters of a text.
-inline bool ReadChars_00806FA0(cIGZPersistDBSerialRecord_00806FA0 *record, char *text, uint8_t length)
-{
-	return record->GetFieldUint8(reinterpret_cast<uint8_t *>(text), length);
-}
-
 // True if the four characters read as tag are the expected ones.
 inline bool IsTag_00806FA0(const uint32_t &tag, const char *expected)
 {
@@ -414,7 +409,7 @@ inline bool IsTag_00806FA0(const uint32_t &tag, const char *expected)
 
 inline bool ReadTag_00806FA0(cIGZPersistDBSerialRecord_00806FA0 *record, uint32_t &tag, const char *expected)
 {
-	bool ok = ReadValue_00806FA0(record, tag);   // codegen-only: a local; known only from the bytes
+	bool ok = ReadValue_00806FA0(record, tag);   // a local, not needed: the same result without it
 	return ok && IsTag_00806FA0(tag, expected);
 }
 
@@ -556,7 +551,7 @@ bool cS3DResModelFactory_00806FA0::SerialRead(cIGZPersistResource_00806FA0 *reso
 				uint8_t nameLength;
 				char name[256];
 				ok = ok && ReadValue_00806FA0(record, texture.animRate) && ReadValue_00806FA0(record, texture.animMode)
-					&& ReadValue_00806FA0(record, nameLength) && ReadChars_00806FA0(record, name, nameLength);
+					&& ReadValue_00806FA0(record, nameLength) && record->GetFieldUint8(reinterpret_cast<uint8_t *>(name), nameLength);
 				texture.name.FromChar(name);
 			}
 			if (!hasTexture)
@@ -586,7 +581,7 @@ bool cS3DResModelFactory_00806FA0::SerialRead(cIGZPersistResource_00806FA0 *reso
 			uint8_t nameLength;
 			char name[256];
 			ok = ok && ReadValue_00806FA0(record, nameLength) && ReadValue_00806FA0(record, part.flags)
-				&& ReadChars_00806FA0(record, name, nameLength);
+				&& record->GetFieldUint8(reinterpret_cast<uint8_t *>(name), nameLength);
 			part.name.FromChar(name);
 			ok = ok && record->GetFieldVoid(part.frames, model.frameCount * sizeof(sFrameRef_00806FA0));
 			if (ok)   // on a failed read part.frames is not freed (as in the original)
@@ -641,9 +636,9 @@ bool cS3DResModelFactory_00806FA0::SerialRead(cIGZPersistResource_00806FA0 *reso
 
 					uint8_t length;
 					char text[256];
-					ok = ReadValue_00806FA0(record, length) && ReadChars_00806FA0(record, text, length);
+					ok = ReadValue_00806FA0(record, length) && record->GetFieldUint8(reinterpret_cast<uint8_t *>(text), length);
 					groups[i].name.FromChar(text);
-					ok = ok && ReadValue_00806FA0(record, length) && ReadChars_00806FA0(record, text, length);
+					ok = ok && ReadValue_00806FA0(record, length) && record->GetFieldUint8(reinterpret_cast<uint8_t *>(text), length);
 					groups[i].value.FromChar(text);
 				}
 				if (count)   // tested again in the binary (0x0080821C), in front of the test in std::sort
@@ -665,7 +660,7 @@ bool cS3DResModelFactory_00806FA0::SerialRead(cIGZPersistResource_00806FA0 *reso
 			{
 				uint8_t nameLength;
 				char text[256];
-				ok = ok && ReadValue_00806FA0(record, nameLength) && ReadChars_00806FA0(record, text, nameLength);
+				ok = ok && ReadValue_00806FA0(record, nameLength) && record->GetFieldUint8(reinterpret_cast<uint8_t *>(text), nameLength);
 				cRZString name;
 				name.FromChar(text);
 				name.MakeLower();
@@ -697,3 +692,5 @@ sMaterialDescription_00806FA0::sMaterialDescription_00806FA0()
 #pragma code_seg()
 // @place 00804600 ??0?$vector@UsRegistrationPoint_00806FA0@@V?$allocator@UsRegistrationPoint_00806FA0@@@_STL@@@_STL@@QAE@ABV01@@Z
 // @place 008048D0 ??$__copy@PAV?$tSharedRef_00806FA0@UcS3DMaterial_00806FA0@@@@PAV1@H@_STL@@YAPAV?$tSharedRef_00806FA0@UcS3DMaterial_00806FA0@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+// improves: 00806FA0
+// submitted: alfrothull; model claude-opus-5-6

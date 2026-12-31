@@ -1,62 +1,14 @@
-// cSC4ModelRegEffects: lists every running effect of a model with its transform relative to the model for the current animation frame.
-// (Class name from the vtable tables, as in 005E6160 and 005E6B40; the method name follows the use in this function.)
+// cSC4ModelRegEffects::GetCurrentEffects: lists every running effect of a model with its transform relative to the model for the
+// current animation frame. The names of the method and of CurrentEffectItem are those of the 64-bit Mac edition (estimated, see
+// ./sc4 names evidence show 005E7CD0); the class name is also in the vtable tables, as in 005E6160 and 005E6B40.
 #include <math.h>
 #include <map>
 #include <vector>
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
+#include "cISC4VisualEffect.h"
 
 #pragma intrinsic(sin, cos, sqrt)
-
-// cRZAutoRefCount.h with operator=(T *) that reads the old pointer only once it differs (mov edi, ebx after the
-// compare). Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 
 // default fill value of an unset vector component
 extern float gUnsetComponent_00B23178;
@@ -131,6 +83,8 @@ struct cS3DMatrix3
 		SetRotation(q, (float)cos(halfAngle));
 	}
 };
+// The brackets around the nine sums were found by a search (pull request 132), they are not derived from the program: they carry no
+// meaning in C++, and without them cl adds the products in another order.
 __forceinline cS3DMatrix3 operator*(const cS3DMatrix3 &a, const cS3DMatrix3 &b)
 {
 	return cS3DMatrix3(
@@ -204,16 +158,6 @@ struct cS3DTransform
 
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-class cISC4VisualEffect
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Start(int mode);          // +0x0c
-	virtual void Stop(int mode);           // +0x10
-	virtual bool IsRunning();              // +0x14
-};
 class cIS3DModelInstance
 {
 public:
@@ -229,14 +173,14 @@ public:
 	virtual int GetFrame();                // +0x2c
 };
 
-struct tEffectPlacement                    // 0x3c bytes
+struct CurrentEffectItem                    // 0x3c bytes
 {
 	cRZAutoRefCount<cISC4VisualEffect> effect;
 	cS3DTransform transform;               // +0x04
 	// Bodies visible: the caller keeps effect in a register across Release(), so cl saw that neither constructor
 	// lets the address escape. Both are called, not expanded.
-	tEffectPlacement() {}                                                                          // 0x005E6020
-	tEffectPlacement(const tEffectPlacement &other) : effect(other.effect), transform(other.transform) {}   // 0x005E5EA0
+	CurrentEffectItem() {}                                                                          // 0x005E6020
+	CurrentEffectItem(const CurrentEffectItem &other) : effect(other.effect), transform(other.transform) {}   // 0x005E5EA0
 };
 struct tEffectKey                          // 0x1c bytes
 {
@@ -258,14 +202,14 @@ class cSC4ModelRegEffects
 {
 public:
 	SLOT4(0x0) SLOT(0x10) SLOT(0x14)
-	bool GetRunningEffects(std::vector<tEffectPlacement> &placements);
+	bool GetCurrentEffects(std::vector<CurrentEffectItem> &placements);
 
 	cRZAutoRefCount<cIS3DModelInstance> mModel;  // +0x04
 	std::map<cRZString, tModelEffect> mEffects;  // +0x08
 };
 
 #pragma code_seg(".text$005E7CD0")
-bool cSC4ModelRegEffects::GetRunningEffects(std::vector<tEffectPlacement> &placements)
+bool cSC4ModelRegEffects::GetCurrentEffects(std::vector<CurrentEffectItem> &placements)
 {
 	placements.clear();
 	if (!mModel || mEffects.empty())
@@ -276,9 +220,9 @@ bool cSC4ModelRegEffects::GetRunningEffects(std::vector<tEffectPlacement> &place
 		frame = animated->GetFrame();
 	for (std::map<cRZString, tModelEffect>::iterator it = mEffects.begin(); it != mEffects.end(); ++it)
 	{
-		if (it->second.effect && it->second.effect->IsRunning())
+		if (it->second.effect && it->second.effect->IsStarted())
 		{
-			tEffectPlacement placement;
+			CurrentEffectItem placement;
 			placement.effect = it->second.effect.p;
 			placement.transform.Reset();
 			if (it->second.track)
@@ -296,4 +240,3 @@ bool cSC4ModelRegEffects::GetRunningEffects(std::vector<tEffectPlacement> &place
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

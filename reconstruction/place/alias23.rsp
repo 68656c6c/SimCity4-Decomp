@@ -1,3 +1,5 @@
+"/alternatename:?Find_004A46A0@G80H_004A4930@@QAEPAUG80Nd_004A4930@@PBUG80Pt_004A4930@@@Z=?Find@HT4A_004A46A0@@QAEPAUNd4A_004A46A0@@ABUPt4A_004A46A0@@@Z"
+"/alternatename:?Find_004B5D10@G84Q_Tab_007B3170@@QAEPAUG84Q_Ent_007B3170@@I@Z=?GetItem@G193_004B5D10@@QAEPAHH@Z"
 "/alternatename:?Find_0051C9F0@Sub_005916C0_005916C0@@QAEPAUNode_005916C0_005916C0@@PAUStr_005916C0_005916C0@@@Z=?_M_find@?$hashtable@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z"
 "/alternatename:?Find_0051D970@G199E_005058A0_005058A0@@QAE_NHPAH@Z=?Fn@G338@@QAE_NPADPAH@Z"
 "/alternatename:?Find_0051c9f0@G162Tab_0058B500@@QAEPAUG162Eff_0058B500@@PAX@Z=?_M_find@?$hashtable@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@ABEPAU?$_Hashtable_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z"
@@ -898,6 +900,3 @@
 "/alternatename:?G130P_00505730@@YGXPAUG130A_00509070@@@Z=?F505@@YGXPAD@Z"
 "/alternatename:?G130Svc_00602640@@YAPAUG130S_00509070@@XZ=?G19B@@YAPAXXZ"
 "/alternatename:?G1325F_008793ec_005E1620@@YAPAUG1325Sw_005E1620_005E1620@@XZ=?RZGetFramework@@YAPAVcIGZFramework@@XZ"
-"/alternatename:?G1325_Construct_00588D90_005A07B0@@YAXPAUG1325_E_005A07B0_005A07B0@@PBU1@@Z=?FUN_00588d90@@YAXPAUEl_00588D90@@0@Z"
-"/alternatename:?G1326_Del_4F26D0_004F26D0@@YAXPAX@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"
-"/alternatename:?G1326_Del_76A080_0076A080@@YAXPAX@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"

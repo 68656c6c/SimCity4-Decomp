@@ -9,6 +9,8 @@ S ?GetMinUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z .text$009A917D
 K ?GetMinUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
 S ?GetMaxUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z .text$009A91A6
 K ?GetMaxUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
+S ?GetMaxUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z .text$009A9225
+K ?GetMaxUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z
 S ?GetCellRange@?$cRZSparseMatrix@PAX@@QAEHHHHHPAUUserCell@1@@Z .text$009A92DB
 K ?GetCellRange@?$cRZSparseMatrix@PAX@@QAEHHHHHPAUUserCell@1@@Z
 S ?begin@?$cRZSparseMatrix@PAX@@QAE?AUIterator@1@XZ .text$009A935D
