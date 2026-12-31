@@ -1,0 +1,1 @@
+00651560	noratheexplora	0.026 -> 0.022: if (placing && hasWires) as in the recorded draft instead of the switch on hasWires; everything else as filed before. Left: 4 rows with stack offsets masked; the rest are slots. Claude Opus 5.6

@@ -251,14 +251,13 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 			{
 				std::vector<cWire> *wiresFrom = 0;
 				std::vector<cWire> *wiresTo = 0;
-				// The binary sets cl to 1, clears it when wires < 0 and tests it (0x00651C49). With if (hasWires) cl joins both
-				// tests to one jl; a switch on the bool keeps them apart. By score only.
+				// The binary sets cl to 1, clears it when wires < 0 and tests it (0x00651C49). With if (hasWires) alone cl joins
+				// both tests to one jl; the shape appears when placing is tested again between them. That second test leaves no
+				// code, so it is inferred. SetPreview(!placing) below does read placing again inside this block (0x00651D05).
 				bool hasWires = true;
 				if (link->wires < 0)
 					hasWires = false;
-				switch (hasWires)
-				{
-				case true:
+				if (placing && hasWires)
 				{
 					bool before = pole->z < other->z || (pole->z == other->z && pole->x < other->x);
 					std::vector<cWire> *wires = &wireGroups[link->wires];
@@ -285,7 +284,6 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 							wire.line = line;
 						}
 					}
-				}
 				}
 				pole->occupant->AddConnection(other->occupant, wiresFrom);
 				other->occupant->AddConnection(pole->occupant, wiresTo);
