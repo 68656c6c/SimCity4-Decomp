@@ -1,15 +1,16 @@
-struct G_006A96C0 { virtual void v0(); virtual void AddRef(); bool QueryInterface(unsigned id, void **out); };
+#include "cSC4DepartmentBudget.h"
+
 #pragma code_seg(".text$006A96C0")
-bool G_006A96C0::QueryInterface(unsigned id, void **out)
+bool cSC4DepartmentBudget::QueryInterface(uint32_t riid, void **ppvObj)
 {
- switch (id) {
+ switch (riid) {
   case 0xe4fda3d4:
-   *out = this ? (char*)this + 4 : 0; AddRef(); return true;
+   *ppvObj = static_cast<cIGZSerializable *>(this); AddRef(); return true;
   case 1:
   case 0x223e2b67:
-   *out = this; AddRef(); return true;
+   *ppvObj = this; AddRef(); return true;
   case 0xe990bffc:
-   *out = this; AddRef(); return true;
+   *ppvObj = this; AddRef(); return true;
  }
  return false;
 }

@@ -1,1 +1,7 @@
 # COMDATs of src/game/cSTEOverlayManager/GM1734_00739450_MU.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_copy@PAV?$slist@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$slist@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z .text$00739450
+K ??$__uninitialized_copy@PAV?$slist@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$slist@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_M_erase_after@?$_Slist_base@HV?$allocator@H@_STL@@@_STL@@IAEPAU_Slist_node_base@2@PAU32@0@Z
+R ??$_M_insert_after_range@U?$_Slist_iterator@HU?$_Const_traits@H@_STL@@@_STL@@@?$slist@HV?$allocator@H@_STL@@@_STL@@AAEXPAU_Slist_node_base@1@U?$_Slist_iterator@HU?$_Const_traits@H@_STL@@@1@1ABU__false_type@1@@Z

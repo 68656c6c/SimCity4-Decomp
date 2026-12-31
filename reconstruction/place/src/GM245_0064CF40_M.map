@@ -1,1 +1,7 @@
 # COMDATs of src/game/cSC4PowerPoleOccupant/GM245_0064CF40_M.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$vector@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@V?$allocator@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@2@PAV32@0@Z .text$0064CF40
+K ?erase@?$vector@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@V?$allocator@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@2@PAV32@0@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??4?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??$__copy@PAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z

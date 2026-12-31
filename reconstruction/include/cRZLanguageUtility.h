@@ -4,13 +4,14 @@
 #include "cIGZLanguageUtility.h"
 #include "cRZString.h"
 
+// The class name and its bases are from the Mac build and the interface numbers that QueryInterface() answers.
 class cRZLanguageUtility : public cIGZLanguageUtility
 {
 public:
 	cRZLanguageUtility();      // 0x0092847C
 	virtual ~cRZLanguageUtility();
 
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
+	virtual bool QueryInterface(uint32_t iid, void **outPtr);   // 0x00927C2A
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 

@@ -1,36 +1,7 @@
-struct G176_N_00588A70 { G176_N_00588A70 *next; void *data; };
-void __cdecl G176_Free_0090CF63(void *);
-struct G176_T_00588A70 {
-    int pad0; G176_N_00588A70 **buckets; int pad8; int padc; int count;
-    unsigned Hash_0051C9B0(void *key);
-    void Erase(G176_N_00588A70 **pn);
-};
-#pragma code_seg(".text$00588A70")
-void G176_T_00588A70::Erase(G176_N_00588A70 **pn)
-{
-    G176_N_00588A70 *n = *pn;
-    if (n) {
-        unsigned i = Hash_0051C9B0(&n->data);
-        G176_N_00588A70 *cur = buckets[i];
-        if (cur == n) {
-            buckets[i] = cur->next;
-            if (cur->data) G176_Free_0090CF63(cur->data);
-            G176_Free_0090CF63(cur);
-            count--;
-        } else {
-            G176_N_00588A70 *nx = cur->next;
-            while (nx) {
-                if (nx == n) {
-                    cur->next = nx->next;
-                    if (nx->data) G176_Free_0090CF63(nx->data);
-                    G176_Free_0090CF63(nx);
-                    count--;
-                    return;
-                }
-                cur = nx;
-                nx = nx->next;
-            }
-        }
-    }
-}
-#pragma code_seg()
+#include <hash_map>
+#include <string>
+
+typedef std::pair<const std::string, int> tEntry;
+typedef std::hashtable<tEntry, std::string, std::hash<std::string>, std::_Select1st<tEntry>, std::equal_to<std::string>, std::allocator<tEntry> > tTable;
+template void tTable::erase(const std::_Ht_iterator<tEntry, std::_Const_traits<tEntry>, std::string, std::hash<std::string>, std::_Select1st<tEntry>, std::equal_to<std::string>, std::allocator<tEntry> > &);
+// @place 00588A70 ?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@U?$_Const_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@2@@Z

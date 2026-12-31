@@ -1,40 +1,6 @@
-struct N { int a; int b; N *left; N *right; short key; };
-struct H { int a; N *root; };
-struct O { N *lo; N *hi; };
-struct T { H *hd; void F(O *out, const short *k); };
-#pragma code_seg(".text$0066B440")
-void T::F(O *out, const short *k)
-{
-    N *y=(N*)hd;
-    N *x=hd->root;
-    while (x)
-    {
-        if (*k<x->key)
-        {
-            y=x;
-            x=x->left;
-        }
-        else
-        {
-            x=x->right;
-        }
-    }
-    N *lo=(N*)hd;
-    x=hd->root;
-    while (x)
-    {
-        if (x->key>=*k)
-        {
-            lo=x;
-            x=x->left;
-        }
-        else
-        {
-            x=x->right;
-        }
-    }
-    out->lo=lo;
-    N * *ps_hi = &out->hi;
-    *ps_hi = y;
-}
-#pragma code_seg()
+#include <map>
+
+typedef std::pair<const short, float> tEntry;
+typedef std::_Rb_tree<short, tEntry, std::_Select1st<tEntry>, std::less<short>, std::allocator<tEntry> > tTree;
+template std::pair<tTree::iterator, tTree::iterator> tTree::equal_range(const short &);
+// @place 0066B440 ?equal_range@?$_Rb_tree@FU?$pair@$$CBFM@_STL@@U?$_Select1st@U?$pair@$$CBFM@_STL@@@2@U?$less@F@2@V?$allocator@U?$pair@$$CBFM@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBFM@_STL@@U?$_Nonconst_traits@U?$pair@$$CBFM@_STL@@@2@@_STL@@U12@@2@ABF@Z

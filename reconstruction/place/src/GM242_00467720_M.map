@@ -1,1 +1,5 @@
 # COMDATs of src/game/std/GM242_00467720_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Lot@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcISC4Lot@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@V?$cRZAutoRefCount@VcISC4Lot@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@2@PAU_Rb_tree_node_base@2@0ABV?$cRZAutoRefCount@VcISC4Lot@@@@0@Z .text$00467720
+K ?_M_insert@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Lot@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcISC4Lot@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@V?$cRZAutoRefCount@VcISC4Lot@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@2@PAU_Rb_tree_node_base@2@0ABV?$cRZAutoRefCount@VcISC4Lot@@@@0@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z

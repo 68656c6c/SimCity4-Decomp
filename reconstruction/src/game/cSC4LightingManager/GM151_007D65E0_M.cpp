@@ -1,17 +1,13 @@
-struct G151_Sec_007D65E0 { virtual void s0(); };
-struct G151_A_007D65E0 { virtual bool QI(unsigned id, void **out); virtual void AddRef(); };
-struct G151_B_007D65E0 : G151_A_007D65E0, G151_Sec_007D65E0 {
-    bool QI(unsigned id, void **out);
-    void AddRef();
-};
+#include "cSC4LightingManager.h"
+
 #pragma code_seg(".text$007D65E0")
-bool G151_B_007D65E0::QI(unsigned id, void **out)
+bool cSC4LightingManager::QueryInterface(uint32_t riid, void **ppvObj)
 {
-    switch (id) {
-    case 1: *out = (G151_A_007D65E0 *)this; AddRef(); return true;
-    case 0x452294aa: *out = (G151_Sec_007D65E0 *)this; AddRef(); return true;
-    case 0x681bd52a: *out = (G151_A_007D65E0 *)this; AddRef(); return true;
-    }
-    return false;
+	switch (riid) {
+	case 1: *ppvObj = static_cast<cISC4LightingManager *>(this); AddRef(); return true;
+	case 0x452294aa: *ppvObj = static_cast<cIGZMessageTarget2 *>(this); AddRef(); return true;
+	case 0x681bd52a: *ppvObj = static_cast<cISC4LightingManager *>(this); AddRef(); return true;
+	}
+	return false;
 }
 #pragma code_seg()

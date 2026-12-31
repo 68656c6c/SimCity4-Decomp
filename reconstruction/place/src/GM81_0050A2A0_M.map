@@ -1,1 +1,4 @@
 # COMDATs of src/game/std/GM81_0050A2A0_M.cpp placed at their original addresses (tools/check.py)
+S ?clear@?$_List_base@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@_STL@@@_STL@@V?$allocator@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@_STL@@@_STL@@@2@@_STL@@QAEXXZ .text$0050A2A0
+K ?clear@?$_List_base@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@_STL@@@_STL@@V?$allocator@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@_STL@@@_STL@@@2@@_STL@@QAEXXZ
+R ?__stl_delete@_STL@@YAXPAX@Z

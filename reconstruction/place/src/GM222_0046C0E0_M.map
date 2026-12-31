@@ -1,1 +1,6 @@
 # COMDATs of src/game/cSC4DispatchVehicleView/GM222_0046C0E0_M.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??F?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@_STL@@@_STL@@QAEAAU01@XZ
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_M_insert@?$_Rb_tree@JJU?$_Identity@J@_STL@@U?$less@J@2@V?$allocator@J@2@@_STL@@AAE?AU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@_STL@@@2@PAU_Rb_tree_node_base@2@0ABJ0@Z

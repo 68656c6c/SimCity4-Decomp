@@ -1,20 +1,16 @@
-struct P121_006DA3C0 { virtual bool QI(unsigned id, void **out); virtual void AddRef(); };
-struct S121_006DA3C0 { virtual void s0(); };
-struct T121_006DA3C0 { virtual void s0(); };
-struct D121_006DA3C0 : P121_006DA3C0, S121_006DA3C0, T121_006DA3C0 {
-    bool QI(unsigned id, void **out);
-};
+#include "cSC4PlumbingSimulator.h"
+
 #pragma code_seg(".text$006DA3C0")
-bool D121_006DA3C0::QI(unsigned id, void **out)
+bool cSC4PlumbingSimulator::QueryInterface(uint32_t riid, void **ppvObj)
 {
-    switch (id) {
-    case 0xe4fda3d4:
-        *out = (T121_006DA3C0 *)this; AddRef(); return true;
-    case 0x452294aa:
-        *out = (S121_006DA3C0 *)this; AddRef(); return true;
-    case 1: case 0x47782ccc:
-        *out = (P121_006DA3C0 *)this; AddRef(); return true;
-    }
-    return false;
+	switch (riid) {
+	case 0xe4fda3d4:
+		*ppvObj = static_cast<cIGZSerializable *>(this); AddRef(); return true;
+	case 0x452294aa:
+		*ppvObj = static_cast<cIGZMessageTarget2 *>(this); AddRef(); return true;
+	case 1: case 0x47782ccc:
+		*ppvObj = static_cast<cISC4PlumbingSimulator *>(this); AddRef(); return true;
+	}
+	return false;
 }
 #pragma code_seg()

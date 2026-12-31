@@ -1,44 +1,21 @@
 //@@block 008233D0
-#include <string>
-struct cRZString_008233D0_008233D0 : public std::string {
-    virtual unsigned AddRef();
-    unsigned refCount;
-    cRZString_008233D0_008233D0(const cRZString_008233D0_008233D0 &src, unsigned position = 0, unsigned count = (unsigned)-1)
-        : std::string(src, position, count), refCount(0) {}
-    cRZString_008233D0_008233D0 &operator=(const cRZString_008233D0_008233D0 &src) { std::string::operator=(src); return *this; }
-};
+#include "cRZURL.h"
 #include <stdio.h>
 #include <string.h>
-struct cRZURL_008233D0_008233D0 {
-    char f0; bool mbParsed; char pad_0xad[2];
-    int mType;
-    cRZString_008233D0_008233D0 mURL;
-    cRZString_008233D0_008233D0 mScheme;
-    cRZString_008233D0_008233D0 mUser;
-    cRZString_008233D0_008233D0 mPassword;
-    cRZString_008233D0_008233D0 mHost;
-    cRZString_008233D0_008233D0 mPath;
-    cRZString_008233D0_008233D0 mQuery;
-    cRZString_008233D0_008233D0 mFragment;
-    cRZString_008233D0_008233D0 mExtra;
-    int mPort;
-    bool Parse_008233D0(const cRZString_008233D0_008233D0 &url);
-    bool MakeURLStringFromComponents();
-};
 #pragma code_seg(".text$008233D0")
-bool cRZURL_008233D0_008233D0::MakeURLStringFromComponents()
+bool cRZURL::MakeURLStringFromComponents()
 {
-    if (!mbParsed)
-        Parse_008233D0(cRZString_008233D0_008233D0(mURL));
+    if (!mParsed)
+        ParseFullURL();
     mURL = mScheme;
     mURL += ':';
-    if (mType != 6)
+    if (mSchemeType != 6)
         mURL.append("//");
-    if (mUser.size() != 0 || mPassword.size() != 0) {
-        mURL.append(mUser);
+    if (mUsername.size() != 0 || mPassword.size() != 0) {
+        mURL.append(mUsername);
         if (mPassword.size() != 0) {
             mURL += ':';
-            mURL.append(mUser);
+            mURL.append(mUsername);
         }
         mURL += '@';
     }
@@ -49,9 +26,9 @@ bool cRZURL_008233D0_008233D0::MakeURLStringFromComponents()
         mURL.append(buf);
     }
     mURL.append(mPath);
+    mURL.append(mParams);
     mURL.append(mQuery);
     mURL.append(mFragment);
-    mURL.append(mExtra);
     return true;
 }
 #pragma code_seg()

@@ -1,1 +1,6 @@
 # COMDATs of src/game/_unsorted/GM276_00698A80_M.cpp placed at their original addresses (tools/check.py)
+S ??0?$_Rb_tree@_J_JU?$_Identity@_J@_STL@@U?$less@_J@2@V?$allocator@_J@2@@_STL@@QAE@ABV01@@Z .text$00698A80
+K ??0?$_Rb_tree@_J_JU?$_Identity@_J@_STL@@U?$less@_J@2@V?$allocator@_J@2@@_STL@@QAE@ABV01@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_M_copy@?$_Rb_tree@_J_JU?$_Identity@_J@_STL@@U?$less@_J@2@V?$allocator@_J@2@@_STL@@AAEPAU?$_Rb_tree_node@_J@2@PAU32@0@Z

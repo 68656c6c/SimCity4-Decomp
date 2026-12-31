@@ -1,1 +1,13 @@
 # COMDATs of src/game/_unsorted/GM428_005FE750_M.cpp placed at their original addresses (tools/check.py)
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??_7cISCProperty@@6B@
+R ??_7cSCProperty@@6BcISCProperty@@@
+R ??_7cSCProperty@@6BcRZVariant@@@
+R ?QueryInterface@cSCProperty@@W3AE_NIPAPAX@Z
+R ?AddRef@cSCProperty@@W3AEIXZ
+R ?Release@cSCProperty@@W3AEIXZ
+R ??_EcSCProperty@@W3AEPAXI@Z
+N ?SetValBool@cRZVariant@@UAEX_N@Z ?SetValBool@cRZVariant@@UAEX_N@Z$D
+N ?SetValFloat64@cRZVariant@@UAEXN@Z ?SetValFloat64@cRZVariant@@UAEXN@Z$D
+N ?SetValString@cRZVariant@@UAEXABVcIGZString@@@Z ?SetValString@cRZVariant@@UAEXABVcIGZString@@@Z$D

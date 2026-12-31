@@ -1,28 +1,5 @@
-struct N_46C2A0_0046C2A0 { int color; N_46C2A0_0046C2A0 *parent, *left, *right; int key; };
-struct It { N_46C2A0_0046C2A0 *n; It(N_46C2A0_0046C2A0 *x) : n(x) {} It(const It &o) : n(o.n) {} }; struct Pair_46C2A0_0046C2A0 { It first, second; Pair_46C2A0_0046C2A0(const It &a, const It &b) : first(a), second(b) {} };
-struct T_46C2A0_0046C2A0 {
-    N_46C2A0_0046C2A0 *header;
-    N_46C2A0_0046C2A0 *lower_bound(const int &k) const
-    {
-        N_46C2A0_0046C2A0 *y = header, *x = header->parent;
-        while (x != 0)
-            if (!(x->key < k)) { y = x; x = x->left; }
-            else x = x->right;
-        return y;
-    }
-    N_46C2A0_0046C2A0 *upper_bound(const int &k) const
-    {
-        N_46C2A0_0046C2A0 *y = header, *x = header->parent;
-        while (x != 0)
-            if (k < x->key) { y = x; x = x->left; }
-            else x = x->right;
-        return y;
-    }
-    Pair_46C2A0_0046C2A0 equal_range(const int &k) const;
-};
-#pragma code_seg(".text$0046C2A0")
-Pair_46C2A0_0046C2A0 T_46C2A0_0046C2A0::equal_range(const int &k) const
-{
-    return Pair_46C2A0_0046C2A0(lower_bound(k), upper_bound(k));
-}
-#pragma code_seg()
+#include <set>
+
+typedef std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> > tTree;
+template std::pair<tTree::iterator, tTree::iterator> tTree::equal_range(const long &);
+// @place 0046C2A0 ?equal_range@?$_Rb_tree@JJU?$_Identity@J@_STL@@U?$less@J@2@V?$allocator@J@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@_STL@@@_STL@@U12@@2@ABJ@Z

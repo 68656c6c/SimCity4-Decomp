@@ -1,1 +1,5 @@
 # COMDATs of src/game/_unsorted/GM62_0043AF20_M.cpp placed at their original addresses (tools/check.py)
+S ??1?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ .text$0043AF20
+K ??1?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?clear@?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXXZ

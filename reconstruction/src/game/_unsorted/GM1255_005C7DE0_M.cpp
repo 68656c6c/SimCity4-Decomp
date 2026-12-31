@@ -1,33 +1,6 @@
-//@@block 005C7DE0
-struct G161N_005C7DE0 { char pad_0xad0[4]; G161N_005C7DE0 *parent, *left, *right; char val[1]; };
-struct G161_005C7DE0 {
-	void F004df900(void *out, void *val);
-	void InsertRange(G161N_005C7DE0 *first, G161N_005C7DE0 *last);
-};
-#pragma code_seg(".text$005C7DE0")
-void G161_005C7DE0::InsertRange(G161N_005C7DE0 *first, G161N_005C7DE0 *last)
-{
-	char buf[8];
-	while (first != last) {
-		F004df900(buf, first->val);
-		G161N_005C7DE0 *x = first;
-		if (x->right) {
-			x = x->right;
-			while (x->left) x = x->left;
-		} else {
-			G161N_005C7DE0 *y = first->parent;
-			if (first == y->right) {
-				do {
-					x = y;
-					y = x->parent;
-				} while (x == y->right);
-			}
-			if (x->right != y) x = y;
-		}
-		first = x;
-	}
-}
-#pragma code_seg()
+#include <set>
+#include "cRZString.h"
 
-
-
+typedef std::_Rb_tree<cRZString, cRZString, std::_Identity<cRZString>, std::less<cRZString>, std::allocator<cRZString> > tTree;
+template void tTree::insert_unique<std::_Rb_tree_iterator<cRZString, std::_Const_traits<cRZString> > >(std::_Rb_tree_iterator<cRZString, std::_Const_traits<cRZString> >, std::_Rb_tree_iterator<cRZString, std::_Const_traits<cRZString> >);
+// @place 005C7DE0 ??$insert_unique@U?$_Rb_tree_iterator@VcRZString@@U?$_Const_traits@VcRZString@@@_STL@@@_STL@@@?$_Rb_tree@VcRZString@@V1@U?$_Identity@VcRZString@@@_STL@@U?$less@VcRZString@@@3@V?$allocator@VcRZString@@@3@@_STL@@QAEXU?$_Rb_tree_iterator@VcRZString@@U?$_Const_traits@VcRZString@@@_STL@@@1@0@Z

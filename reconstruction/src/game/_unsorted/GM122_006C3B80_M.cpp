@@ -1,24 +1,20 @@
-struct G122B2_006C3B80 { virtual void b2(); };
-struct G122B3_006C3B80 { virtual void b3(); };
-struct G122P_006C3B80 { virtual void p0(); virtual void AddRef(); };
-struct G122_006C3B80 : G122P_006C3B80, G122B2_006C3B80, G122B3_006C3B80 {
-	bool QueryInterface(unsigned id, void **ppv);
-};
+#include "cSC4LotDeveloper.h"
+
 #pragma code_seg(".text$006C3B80")
-bool G122_006C3B80::QueryInterface(unsigned id, void **ppv)
+bool cSC4LotDeveloper::QueryInterface(uint32_t riid, void **ppvObj)
 {
-	switch (id) {
+	switch (riid) {
 	case 0x4818e5d2:
 	case 1:
-		*ppv = this;
+		*ppvObj = this;
 		AddRef();
 		return true;
 	case 0x452294aa:
-		*ppv = static_cast<G122B2_006C3B80 *>(this);
+		*ppvObj = static_cast<cIGZMessageTarget2 *>(this);
 		AddRef();
 		return true;
 	case 0xe4fda3d4:
-		*ppv = static_cast<G122B3_006C3B80 *>(this);
+		*ppvObj = static_cast<cIGZSerializable *>(this);
 		AddRef();
 		return true;
 	}

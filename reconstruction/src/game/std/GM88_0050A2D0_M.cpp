@@ -1,13 +1,5 @@
-struct G88K_0050A2D0 { int a; int b; int c; };
-#pragma code_seg(".text$0050A2D0")
-G88K_0050A2D0 *__cdecl G88Copy_0050A2D0(G88K_0050A2D0 *first, G88K_0050A2D0 *last, G88K_0050A2D0 *dst)
-{
-    if (first != last) {
-        do {
-            if (dst) { dst->a = first->a; dst->b = first->b; dst->c = first->c; }
-            ++first; ++dst;
-        } while (first != last);
-    }
-    return dst;
-}
-#pragma code_seg()
+#include <memory>
+#include "cS3DVector3.h"
+
+template cS3DVector3 * std::__uninitialized_copy<const cS3DVector3 *, cS3DVector3 *>(const cS3DVector3 *, const cS3DVector3 *, cS3DVector3 *, const std::__false_type &);
+// @place 0050A2D0 ??$__uninitialized_copy@PBUcS3DVector3@@PAU1@@_STL@@YAPAUcS3DVector3@@PBU1@0PAU1@ABU__false_type@0@@Z

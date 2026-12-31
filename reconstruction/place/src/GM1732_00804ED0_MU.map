@@ -1,2 +1,12 @@
 # COMDATs of src/game/_unsorted/GM1732_00804ED0_MU.cpp placed at their original addresses (tools/check.py)
-R ??_7VB_804ED0_00804ED0@@6B@
+S ?_M_erase@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@V?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@V?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@@3@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@V?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@V?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@@2@@Z .text$00804ED0
+K ?_M_erase@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@V?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@V?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@@3@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@V?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@V?$vector@IV?$allocator@I@_STL@@@_STL@@@_STL@@@2@@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

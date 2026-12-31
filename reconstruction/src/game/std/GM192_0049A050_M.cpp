@@ -1,40 +1,28 @@
-struct G192N_0049A050 { int color; G192N_0049A050 *parent, *left, *right; unsigned key; };
-struct G192I_0049A050 {
-    G192N_0049A050 *node;
-    G192I_0049A050() {}
-    G192I_0049A050(G192N_0049A050 *n) : node(n) {}
-    G192I_0049A050(const G192I_0049A050 &o) : node(o.node) {}
-    G192I_0049A050 &Dec();
-};
-struct G192P_0049A050 {
-    G192I_0049A050 first; bool second;
-    G192P_0049A050(const G192I_0049A050 &i, bool b) : first(i), second(b) {}
-    G192P_0049A050(const G192P_0049A050 &o) : first(o.first), second(o.second) {}
-};
-struct G192T_0049A050 {
-    G192N_0049A050 *head;
-    G192I_0049A050 *Ins(G192I_0049A050 *out, G192N_0049A050 *x, G192N_0049A050 *y, const unsigned *v, int w);
-    G192P_0049A050 insert_unique(const unsigned *v);
-};
+#include <set>
+
+typedef std::_Rb_tree<unsigned long, unsigned long, std::_Identity<unsigned long>, std::less<unsigned long>, std::allocator<unsigned long> > tTree;
+// The program passes x to the first _M_insert, as STLport 4.5.3 does; the installed 4.6.0 passes y.
 #pragma code_seg(".text$0049A050")
-G192P_0049A050 G192T_0049A050::insert_unique(const unsigned *v)
+template <> std::pair<tTree::iterator, bool> tTree::insert_unique(const unsigned long &value)
 {
-    G192N_0049A050 *y = head;
-    G192N_0049A050 *x = head->parent;
-    bool comp = true;
-    while (x != 0) {
-        y = x;
-        comp = *v < x->key;
-        x = comp ? x->left : x->right;
-    }
-    G192I_0049A050 j(y);
-    if (comp) {
-        if (j.node == head->left)
-            return G192P_0049A050(*Ins(&j, x, y, v, 0), true);
-        j.Dec();
-    }
-    if (j.node->key < *v)
-        return G192P_0049A050(*Ins(&j, x, y, v, 0), true);
-    return G192P_0049A050(j, false);
+	_Link_type y = _M_header._M_data;
+	_Link_type x = _M_root();
+	bool less = true;
+	while (x != 0)
+	{
+		y = x;
+		less = _M_key_compare(std::_Identity<unsigned long>()(value), _S_key(x));
+		x = less ? _S_left(x) : _S_right(x);
+	}
+	iterator at(y);
+	if (less)
+	{
+		if (at == begin())
+			return std::pair<iterator, bool>(_M_insert(x, y, value), true);
+		--at;
+	}
+	if (_M_key_compare(_S_key(at._M_node), std::_Identity<unsigned long>()(value)))
+		return std::pair<iterator, bool>(_M_insert(x, y, value), true);
+	return std::pair<iterator, bool>(at, false);
 }
 #pragma code_seg()

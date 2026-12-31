@@ -1,14 +1,6 @@
-struct G249A_0058DF60 { virtual void v0(); virtual void AddRef(); };
-struct G249P_0058DF60 { G249A_0058DF60 *p; };
-#pragma code_seg(".text$0058DF60")
-G249P_0058DF60 *__cdecl Fn_0058DF60(G249P_0058DF60 *p, unsigned n, const G249P_0058DF60 *s)
-{
-    G249P_0058DF60 *q = p;
-    for (; n > 0; --n, ++q)
-        if (q) {
-            q->p = s->p;
-            if (q->p) q->p->AddRef();
-        }
-    return q;
-}
-#pragma code_seg()
+#include <memory>
+#include "cIGZWin.h"
+#include "cRZAutoRefCount.h"
+
+template cRZAutoRefCount<cIGZWin> * std::__uninitialized_fill_n<cRZAutoRefCount<cIGZWin> *, unsigned int, cRZAutoRefCount<cIGZWin> >(cRZAutoRefCount<cIGZWin> *, unsigned int, const cRZAutoRefCount<cIGZWin> &, const std::__false_type &);
+// @place 0058DF60 ??$__uninitialized_fill_n@PAV?$cRZAutoRefCount@VcIGZWin@@@@IV1@@_STL@@YAPAV?$cRZAutoRefCount@VcIGZWin@@@@PAV1@IABV1@ABU__false_type@0@@Z

@@ -1,24 +1,20 @@
-struct G147B1_006CDF00 { virtual void a1(); };
-struct G147B2_006CDF00 { virtual void a2(); };
-struct G147P_006CDF00 { virtual void v0(); virtual void AddRef(); };
-struct G147A_006CDF00 : G147P_006CDF00, G147B1_006CDF00, G147B2_006CDF00 {
-	bool QueryInterface(unsigned int id, void **ppv);
-};
+#include "cSC4NeighborsSimulator.h"
+
 #pragma code_seg(".text$006CDF00")
-bool G147A_006CDF00::QueryInterface(unsigned int id, void **ppv)
+bool cSC4NeighborsSimulator::QueryInterface(uint32_t riid, void **ppvObj)
 {
-	switch (id) {
+	switch (riid) {
 	case 1:
 	case 0x773fef0:
-		*ppv = this;
+		*ppvObj = this;
 		AddRef();
 		return true;
 	case 0x452294aa:
-		*ppv = (G147B1_006CDF00*)this;
+		*ppvObj = (cIGZMessageTarget2*)this;
 		AddRef();
 		return true;
 	case 0xe4fda3d4:
-		*ppv = (G147B2_006CDF00*)this;
+		*ppvObj = (cIGZSerializable*)this;
 		AddRef();
 		return true;
 	}

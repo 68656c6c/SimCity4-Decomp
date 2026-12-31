@@ -1,1 +1,4 @@
 # COMDATs of src/game/gnu_cxx/GM261_0060D1F0_M.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$hashtable@GGU?$hash@G@_STL@@U?$_Identity@G@2@U?$equal_to@G@2@V?$allocator@G@2@@_STL@@QAEXABU?$_Ht_iterator@GU?$_Const_traits@G@_STL@@GU?$hash@G@2@U?$_Identity@G@2@U?$equal_to@G@2@V?$allocator@G@2@@2@@Z .text$0060D1F0
+K ?erase@?$hashtable@GGU?$hash@G@_STL@@U?$_Identity@G@2@U?$equal_to@G@2@V?$allocator@G@2@@_STL@@QAEXABU?$_Ht_iterator@GU?$_Const_traits@G@_STL@@GU?$hash@G@2@U?$_Identity@G@2@U?$equal_to@G@2@V?$allocator@G@2@@2@@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

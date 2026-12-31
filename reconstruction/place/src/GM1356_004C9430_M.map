@@ -1,1 +1,7 @@
 # COMDATs of src/game/cSC4ViewInputControlQuery/GM1356_004C9430_M.cpp placed at their original addresses (tools/check.py)
+S ??0?$list@JV?$allocator@J@_STL@@@_STL@@QAE@ABV01@@Z .text$004C9430
+K ??0?$list@JV?$allocator@J@_STL@@@_STL@@QAE@ABV01@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??1?$_List_base@JV?$allocator@J@_STL@@@_STL@@QAE@XZ
+R ??$_M_insert_dispatch@U?$_List_iterator@JU?$_Const_traits@J@_STL@@@_STL@@@?$list@JV?$allocator@J@_STL@@@_STL@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@_STL@@@1@U?$_List_iterator@JU?$_Const_traits@J@_STL@@@1@1ABU__false_type@1@@Z

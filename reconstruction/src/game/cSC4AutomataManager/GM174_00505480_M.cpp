@@ -1,29 +1,26 @@
-struct G174_QI_00505480 {
-    virtual void v0();
-    virtual void AddRef();
-    bool QueryInterface(unsigned id, void** out);
-};
+#include "cSC4AutomataManager.h"
+
 #pragma code_seg(".text$00505480")
-bool G174_QI_00505480::QueryInterface(unsigned id, void** out)
+bool cSC4AutomataManager::QueryInterface(uint32_t riid, void **ppvObj)
 {
-    switch (id) {
-    case 0x98f9bf4:
-        *out = this;
-        AddRef();
-        return true;
-    case 1:
-        *out = this ? (char*)this + 4 : 0;
-        AddRef();
-        return true;
-    case 0x452294aa:
-        *out = this ? (char*)this + 0xc : 0;
-        AddRef();
-        return true;
-    case 0xe4fda3d4:
-        *out = this ? (char*)this + 8 : 0;
-        AddRef();
-        return true;
-    }
-    return false;
+	switch (riid) {
+	case 0x98f9bf4:
+		*ppvObj = this;
+		AddRef();
+		return true;
+	case 1:
+		*ppvObj = static_cast<cIGZMessageTarget *>(this);
+		AddRef();
+		return true;
+	case 0x452294aa:
+		*ppvObj = static_cast<cIGZMessageTarget2 *>(this);
+		AddRef();
+		return true;
+	case 0xe4fda3d4:
+		*ppvObj = static_cast<cIGZSerializable *>(this);
+		AddRef();
+		return true;
+	}
+	return false;
 }
 #pragma code_seg()

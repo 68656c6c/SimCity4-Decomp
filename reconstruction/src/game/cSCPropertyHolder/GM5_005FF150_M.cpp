@@ -1,5 +1,8 @@
-struct B { ~B(); };
-struct cSCPropertyHolder { virtual void v(); int pad; B m; ~cSCPropertyHolder(); };
+#include "cSCPropertyHolder.h"
+
 #pragma code_seg(".text$005FF150")
-cSCPropertyHolder::~cSCPropertyHolder() { }
+cSCPropertyHolder::~cSCPropertyHolder()
+{
+
+}
 #pragma code_seg()

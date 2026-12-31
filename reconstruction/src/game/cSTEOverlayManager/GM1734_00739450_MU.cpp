@@ -1,15 +1,5 @@
-struct F_00739450 { F_00739450() {} };
-struct N { N *next; };
-struct It { N *n; It(N *x) : n(x) {} };
-struct G64_00739450_T_00739450 { N *head; void Init_736440_00739450(void *s, It f, It l, const F_00739450 &a);
-  G64_00739450_T_00739450(const G64_00739450_T_00739450 &x) { head = 0; Init_736440_00739450(this, It(x.head), It(0), F_00739450()); }
-  void *operator new(unsigned, void *q) { return q; } void operator delete(void *, void *) {} };
-#pragma code_seg(".text$00739450")
-G64_00739450_T_00739450 *__cdecl G64_00739450_00739450(G64_00739450_T_00739450 *first, G64_00739450_T_00739450 *last, G64_00739450_T_00739450 *d)
-{
-    G64_00739450_T_00739450 *cur = d;
-    for (; first != last; ++first, ++cur)
-        new (cur) G64_00739450_T_00739450(*first);
-    return cur;
-}
-#pragma code_seg()
+#include <memory>
+#include <slist>
+
+template std::slist<int> * std::__uninitialized_copy<std::slist<int> *, std::slist<int> *>(std::slist<int> *, std::slist<int> *, std::slist<int> *, const std::__false_type &);
+// @place 00739450 ??$__uninitialized_copy@PAV?$slist@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$slist@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z

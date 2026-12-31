@@ -1,17 +1,14 @@
-struct P111_006A97D0 { virtual bool QI(unsigned id, void **out); virtual void AddRef(); };
-struct S111_006A97D0 { virtual void s0(); };
-struct D111_006A97D0 : P111_006A97D0, S111_006A97D0 {
-    bool QI(unsigned id, void **out);
-};
+#include "cSC4LineItem.h"
+
 #pragma code_seg(".text$006A97D0")
-bool D111_006A97D0::QI(unsigned id, void **out)
+bool cSC4LineItem::QueryInterface(uint32_t riid, void **ppvObj)
 {
-    switch (id) {
-    case 0xe4fda3d4:
-        *out = (S111_006A97D0 *)this; AddRef(); return true;
-    case 1: case 0xaa313c9f:
-        *out = (P111_006A97D0 *)this; AddRef(); return true;
-    }
-    return false;
+	switch (riid) {
+	case 0xe4fda3d4:
+		*ppvObj = static_cast<cIGZSerializable *>(this); AddRef(); return true;
+	case 1: case 0xaa313c9f:
+		*ppvObj = static_cast<cISC4LineItem *>(this); AddRef(); return true;
+	}
+	return false;
 }
 #pragma code_seg()

@@ -1,40 +1,30 @@
-struct G244N_0069A6E0 { int color; G244N_0069A6E0 *parent, *left, *right; unsigned key; };
-struct G244I_0069A6E0 {
-    G244N_0069A6E0 *node;
-    G244I_0069A6E0() {}
-    G244I_0069A6E0(G244N_0069A6E0 *n) : node(n) {}
-    G244I_0069A6E0(const G244I_0069A6E0 &o) : node(o.node) {}
-    G244I_0069A6E0 &Dec();
-};
-struct G244P_0069A6E0 {
-    G244I_0069A6E0 first; bool second;
-    G244P_0069A6E0(const G244I_0069A6E0 &i, bool b) : first(i), second(b) {}
-    G244P_0069A6E0(const G244P_0069A6E0 &o) : first(o.first), second(o.second) {}
-};
-struct G244T_0069A6E0 {
-    G244N_0069A6E0 *head;
-    G244I_0069A6E0 *Ins(G244I_0069A6E0 *out, G244N_0069A6E0 *x, G244N_0069A6E0 *y, const unsigned *v, int w);
-    G244P_0069A6E0 insert_unique(const unsigned *v);
-};
+#include <map>
+#include <set>
+
+typedef std::pair<const unsigned int, std::set<__int64> > tEntry;
+typedef std::_Rb_tree<unsigned int, tEntry, std::_Select1st<tEntry>, std::less<unsigned int>, std::allocator<tEntry> > tTree;
+// The program passes x to the first _M_insert, as STLport 4.5.3 does; the installed 4.6.0 passes y.
 #pragma code_seg(".text$0069A6E0")
-G244P_0069A6E0 G244T_0069A6E0::insert_unique(const unsigned *v)
+template <> std::pair<tTree::iterator, bool> tTree::insert_unique(const tEntry &value)
 {
-    G244N_0069A6E0 *y = head;
-    G244N_0069A6E0 *x = head->parent;
-    bool comp = true;
-    while (x != 0) {
-        y = x;
-        comp = *v < x->key;
-        x = comp ? x->left : x->right;
-    }
-    G244I_0069A6E0 j(y);
-    if (comp) {
-        if (j.node == head->left)
-            return G244P_0069A6E0(*Ins(&j, x, y, v, 0), true);
-        j.Dec();
-    }
-    if (j.node->key < *v)
-        return G244P_0069A6E0(*Ins(&j, x, y, v, 0), true);
-    return G244P_0069A6E0(j, false);
+	_Link_type y = _M_header._M_data;
+	_Link_type x = _M_root();
+	bool less = true;
+	while (x != 0)
+	{
+		y = x;
+		less = _M_key_compare(std::_Select1st<tEntry>()(value), _S_key(x));
+		x = less ? _S_left(x) : _S_right(x);
+	}
+	iterator at(y);
+	if (less)
+	{
+		if (at == begin())
+			return std::pair<iterator, bool>(_M_insert(x, y, value), true);
+		--at;
+	}
+	if (_M_key_compare(_S_key(at._M_node), std::_Select1st<tEntry>()(value)))
+		return std::pair<iterator, bool>(_M_insert(x, y, value), true);
+	return std::pair<iterator, bool>(at, false);
 }
 #pragma code_seg()

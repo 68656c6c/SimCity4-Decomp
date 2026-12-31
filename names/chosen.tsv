@@ -2532,3 +2532,193 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	009C5E01	cGZWinLineInput::GetFlag139	cGZWinLineInput::IsEditable	cGZWinIMEServer::GetCompositionActive	archive pair, other name proposed	open	0.825	3.cf51.3
 2026-12-31	009C5F34	cGZWinLineInput::SetImage	cGZWinLineInput::SetSoundID	cGZWinLineInput::SetSoundID	archive pair	likely	0.927	3.cf51.3
 2026-12-31	009C6A7E	cGZWinLineInput::SetTextChars	cGZWinLineInput::SetText	cGZWinLineInput::SetText	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	00408AE0	F408AE0_00408AE0	?HDV?$char_traits	operator+	calls or slot order	none		3.cf51.3
+2026-12-31	0040E490	G110_0040E490::M	vector::erase		nothing	none		3.cf51.3
+2026-12-31	0040E7D0	G178_0040E7D0::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	0040F080	G85_0040F080::M	multimap::insert	_Rb_tree::insert_equal	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00418DB0	G272_00418DB0::M	map::erase		nothing	none		3.cf51.3
+2026-12-31	00418E00	G176_T_00418E00::Copy	_Rb_tree::_M_copy		nothing	none		3.cf51.3
+2026-12-31	00419140	I1::Dtor	vector::~vector	vector::~	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	00419180	G276_00419180_Set_00419180::Copy_00419180	_Rb_tree::_Rb_tree		nothing	none		3.cf51.3
+2026-12-31	00419F40	Tree00419F40_00419F40::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	0041A920	G129_C_0041A920::F	hashtable::clear	hashtable::clear	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	00426AA0	G126S_00426AA0::find	_Rb_tree::_M_find	set::find	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00427670	G66A_00427670::F	_List_base::~_List_base		nothing	none		3.cf51.3
+2026-12-31	00430A90	G176_V_00430A90::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	004322F0	T004322F0_004322F0::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	0043ABA0	G68_0043ABA0::Clear	_List_base::clear	cRZLanguageUtility::~	plain function, similar body, class does not fit neighbours	none		3.cf51.3
+2026-12-31	0043AF20	G62A_0043AF20::Fn	_List_base::~_List_base		nothing	none		3.cf51.3
+2026-12-31	0044D440	F408AE0_0044D440_0044D440	?HDV?$char_traits	operator+	calls or slot order	none		3.cf51.3
+2026-12-31	004580E0	G1724L_004580E0_004580E0::PushBack	list::push_back	cGZWinLuaScriptView::GetScriptNameList	plain function, similar body, class does not fit neighbours	none		3.cf51.3
+2026-12-31	00459170	F_00459170	__destroy_aux	vector::~	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00462670	FUN_00462670	_Vector_base::_Vector_base		nothing	none		3.cf51.3
+2026-12-31	00467720	T00467720_00467720::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	0046BD80	T0046BD80_0046BD80::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	00478890	G52_00478890::push	vector::push_back		nothing	none		3.cf51.3
+2026-12-31	0047C090	T0047C090_0047C090::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	0047EA10	cOwner_0047EA10::DeleteNode	hashtable::_M_delete_node		nothing	none		3.cf51.3
+2026-12-31	004896A0	G112_004896A0::QI	cSC4LotConfigurationManager::QueryInterface	cSC4LotConfigurationManager::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00489CF0	G171_H_00489CF0::Erase	hashtable::erase		nothing	none		3.cf51.3
+2026-12-31	00496C50	G53V_00496C50::Push	vector::push_back		nothing	none		3.cf51.3
+2026-12-31	0049EAA0	F49EAA0::F	list::erase		nothing	none		3.cf51.3
+2026-12-31	004A74E0	D121_004A74E0::QI	cSC4RegionalCity::QueryInterface	cSC4RegionalCity::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	004B2400	L252_004B2400::PushBack	vector::push_back		nothing	none		3.cf51.3
+2026-12-31	004B5C40	G128S_004B5C40::find	_Rb_tree::_M_find	_Rb_tree::find	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	004B6100	G334O_004B6100::Copy_004B6100	pair::pair		nothing	none		3.cf51.3
+2026-12-31	004C9430	P317_004C9430::Ctor	list::list		nothing	none		3.cf51.3
+2026-12-31	004C9470	G276_004C9470_Set_004C9470::Copy_004C9470	_Rb_tree::_Rb_tree		nothing	none		3.cf51.3
+2026-12-31	004D4F90	G110_004D4F90::M	multimap::insert		nothing	none		3.cf51.3
+2026-12-31	004F8D30	Tab_004F8D30::Index	hash_map::operator[]	hash_map::operator[]	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	004FA8B0	FUN_004fa8b0	__copy_backward		nothing	none		3.cf51.3
+2026-12-31	0050A2D0	G88Copy_0050A2D0	__uninitialized_copy	vector::_M_insert_aux	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	0050DA30	V83_0050DA30::PB	vector::push_back	vector::push_back	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	0050DC70	F_0050DC70	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	00518550	G33Rng	fill		nothing	none		3.cf51.3
+2026-12-31	00518620	FUN_00518620	__copy_backward		nothing	none		3.cf51.3
+2026-12-31	0051A160	G315_V::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	0051C2E0	G180_C_0051C2E0::QI	cSC4AutomataScriptSystem::QueryInterface	cSC4AutomataScriptSystem::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0051C9F0	G174_HT_0051C9F0_0051C9F0::F	hashtable::_M_find	hashtable::find	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	0053DC50	G167V_53DC50_0053DC50::Reserve	vector::reserve		nothing	none		3.cf51.3
+2026-12-31	00588A70	G176_T_00588A70::Erase	hashtable::erase		nothing	none		3.cf51.3
+2026-12-31	0058DF60	Fn_0058DF60	__uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	005C7DE0	G161_005C7DE0::InsertRange	insert_unique		nothing	none		3.cf51.3
+2026-12-31	005D0010	G243_V_005D0010::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	005D17C0	G136It_005D17C0_005D17C0::Inc	_Rb_tree_iterator::operator++	Rb_tree_increment	calls or slot order	none		3.cf51.3
+2026-12-31	005DB040	G38_005DB040	fill		nothing	none		3.cf51.3
+2026-12-31	005DB250	G248_005DB250	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	005DB690	G245_005DB690V_005DB690::Erase	vector::erase		nothing	none		3.cf51.3
+2026-12-31	005DB6F0	G239V_005DB6F0::Ov_005DB6F0	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	005E95D0	G112_005E95D0::QI	cSC4OccupantFilter::QueryInterface	cSC4OccupantFilter::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FD230	G82_005FD230::Get	cSCPropertyHolder::GetProperty	cSCPropertyHolder::GetProperty	calls or slot order, class fits neighbours	likely		3.cf51.3
+2026-12-31	005FD260	C83_005FD260::M	cSCPropertyHolder::GetProperty	cSCPropertyHolder::GetProperty	calls or slot order, class fits neighbours	likely		3.cf51.3
+2026-12-31	005FD2D0	G94H_005FD2D0::F2D0	cSCPropertyHolder::GetProperty	cSCPropertyHolder::GetProperty	pops 4 bytes more than the arguments	open		3.cf51.3
+2026-12-31	005FD390	G95P_005FD390	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FD3C0	G96F_3C0	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FD3F0	F005FD3F0	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	plain function, similar body, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	005FD420	G95P_005FD420	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	plain function, similar body, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	005FD450	G96F_450	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FD480	F005FD480	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FD4B0	F005FD4B0	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FD4F0	G95P_005FD4F0	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FD530	G96F_530	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	plain function, similar body, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	005FD570	F005FD570	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FD5B0	G226_Get_005FD5B0	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FD9F0	cSCPropertyHolder_005FD9F0::GetPropertyList	cSCPropertyHolder::GetPropertyList	cSCPropertyHolder::GetPropertyList	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	005FDA80	GM23T::F	cSCPropertyHolder::EnumProperties	cSCPropertyHolder::EnumProperties	pops 4 bytes more than the arguments	open		3.cf51.3
+2026-12-31	005FDEF0	F_005FDEF0_005FDEF0	cSCPropertyHolder::AddProperty	cSCPropertyHolder::AddProperty	pops 4 bytes more than the arguments	open		3.cf51.3
+2026-12-31	005FDF80	G_005FDF80::Swap	vector::swap	cSCPropertyHolder::=	plain function, similar body, class fits neighbours	none		3.cf51.3
+2026-12-31	005FE210	F005FE210	cSCPropertyHelp::SetPropertyValue	cSCPropertyHelp::SetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FE2A0	F005FE2A0	cSCPropertyHelp::SetPropertyValue	cSCPropertyHelp::SetPropertyValue	plain function, 64-bit Mac pair	estimated		3.cf51.3
+2026-12-31	005FE330	F005FE330	cSCPropertyHelp::SetPropertyValue	cSCPropertyHelp::SetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FE3C0	F005FE3C0	cSCPropertyHelp::SetPropertyValue	cSCPropertyHelp::SetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FE450	F005FE450	cSCPropertyHelp::SetPropertyValue	cSCPropertyHelp::SetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FE4F0	F005FE4F0	cSCPropertyHelp::SetPropertyValue	cSCPropertyHelp::SetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FE580	F005FE580	cSCPropertyHelp::SetPropertyValue		nothing	none		3.cf51.3
+2026-12-31	005FE610	F005FE610	cSCPropertyHelp::SetPropertyValue	cSCPropertyHelp::SetPropertyValue	plain function, call order, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	005FE6B0	F005FE6B0	cSCPropertyHelp::SetPropertyValue	cSCPropertyHelp::SetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FE750	F005FE750	cSCPropertyHelp::SetPropertyValue		nothing	none		3.cf51.3
+2026-12-31	005FE7F0	F005FE7F0	cSCPropertyHelp::SetPropertyValue		nothing	none		3.cf51.3
+2026-12-31	005FEB20	cSCPropertyHolder_005FEB20::HasProperty	cSCPropertyHolder::HasProperty	cSCPropertyHolder::HasProperty	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	005FEB70	cSCPropertyHolder_005FEB70::GetProperty	cSCPropertyHolder::GetProperty		nothing	none		3.cf51.3
+2026-12-31	005FEBC0	cSCPropertyHolder_005FEBC0::RemoveProperty	cSCPropertyHolder::RemoveProperty	cSCPropertyHolder::RemoveProperty	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	005FF000	SPF000_Get_005FF000	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FF3C0	cSCPropertyHolder_005FF3C0::RemoveAllProperties	cSCPropertyHolder::RemoveAllProperties	cSCPropertyHolder::RemoveAllProperties	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	005FF510	SP510_Get_005FF510	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FF770	cSCPropertyHolder_005FF770::AddProperty	cSCPropertyHolder::AddProperty	cSCPropertyHolder::AddProperty	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FF860	cSCPropertyHolder_005FF860::AddProperty	cSCPropertyHolder::AddProperty	cSCPropertyHolder::AddProperty	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FF950	cSCPropertyHolder_005FF950::AddProperty	cSCPropertyHolder::AddProperty	cSCPropertyHolder::AddProperty	pops 4 bytes more than the arguments	open		3.cf51.3
+2026-12-31	005FFA40	cSCPropertyHolder_005FFA40::AddProperty	cSCPropertyHolder::AddProperty	cSCPropertyHolder::AddProperty	arguments do not fit	doubtful		3.cf51.3
+2026-12-31	005FFB40	F9_005FFB40	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	005FFC00	SPC00_Get_005FFC00	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	plain function, 64-bit Mac pair	estimated		3.cf51.3
+2026-12-31	005FFCC0	SPCC0_Get_005FFCC0	cSCPropertyHelp::GetPropertyValue	cSCPropertyHelp::GetPropertyValue	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0060D1F0	H_0060D1F0::Erase	hashtable::erase	hashtable::erase	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	0060E210	G112_0060E210::Insert	hash_set::insert		nothing	none		3.cf51.3
+2026-12-31	00638C60	G243_V_00638C60::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	0064CF40	G245_0064CF40V_0064CF40::Erase	vector::erase		nothing	none		3.cf51.3
+2026-12-31	0064D020	G239V_0064D020::Ov_0064D020	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	0066B440	T::F	_Rb_tree::equal_range	distance	similar body	none		3.cf51.3
+2026-12-31	0066B4A0	G178_0066B4A0::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	006763C0	Tree_006763C0::F	_Rb_tree::_M_lower_bound		nothing	none		3.cf51.3
+2026-12-31	006809E0	G161_006809E0::Dec	_Rb_tree_iterator::operator--	reverse_iterator::operator*	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	0068B9C0	D121_0068B9C0::QI	cSC4AuraSimulator::QueryInterface	cSC4AuraSimulator::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	006963B0	G178_006963B0::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	00696880	T00696880_00696880::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	00698A80	G276_00698A80_Set_00698A80::Copy_00698A80	_Rb_tree::_Rb_tree		nothing	none		3.cf51.3
+2026-12-31	00699F70	H::Erase	hashtable::erase		nothing	none		3.cf51.3
+2026-12-31	0069A610	Tree0069A610_0069A610::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	0069A7C0	G239V_0069A7C0::Ov_0069A7C0	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	006A97D0	D111_006A97D0::QI	cSC4LineItem::QueryInterface	cSC4LineItem::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	006AA170	T006AA170_006AA170::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	006AE390	D121_006AE390::QI	cSC4FlammabilitySimulator::QueryInterface	cSC4FlammabilitySimulator::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	006B8B20	D121_006B8B20::QI	cSC4LandfillDeveloper::QueryInterface	cSC4LandfillDeveloper::QueryInterface	64-bit Mac pair	likely	0.950	3.cf51.3
+2026-12-31	006BD4C0	G155_006BD4C0::QI	cSC4LandValueSimulator::QueryInterface	cSC4LandValueSimulator::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	006C1040	G38_6C1040	fill		nothing	none		3.cf51.3
+2026-12-31	006C6E90	C_006C6E90::M	vector::~vector		nothing	none		3.cf51.3
+2026-12-31	006CE000	D111_006CE000::QI	cSC4NeighborConnection::QueryInterface	cSC4NeighborConnection::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	006DA3C0	D121_006DA3C0::QI	cSC4PlumbingSimulator::QueryInterface	cSC4PlumbingSimulator::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	006DB440	G78_006DB440::Clear	deque::clear	deque::clear	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	006F1EA0	G103U_006F1EA0	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	006FCBD0	G63L_006FCBD0::Clear	_List_base::clear		nothing	none		3.cf51.3
+2026-12-31	0070F000	cOwner_0070F000::Find	hashtable::_M_find		nothing	none		3.cf51.3
+2026-12-31	0070FE00	T0070FE00_0070FE00::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	00712280	G276_00712280_Set_00712280::Copy_00712280	_Rb_tree::_Rb_tree		nothing	none		3.cf51.3
+2026-12-31	00729EF0	D216_00729EF0::QI	cSC4ZoneDeveloper::QueryInterface	cSC4ZoneDeveloper::QueryInterface	64-bit Mac pair	likely	0.950	3.cf51.3
+2026-12-31	00738590	C738590_00738590::Clear	slist::~slist		nothing	none		3.cf51.3
+2026-12-31	00738880	FUN_00738880	__copy_backward		nothing	none		3.cf51.3
+2026-12-31	00739450	G64_00739450_00739450	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	0073A170	W0073A170	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	0073CD50	G126C_0073CD50::QI_0073CD50	cSTESurfaceWater::QueryInterface	cSTESurfaceWater::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00745980	G257_00745980::F	_Deque_base::_M_initialize_map		nothing	none		3.cf51.3
+2026-12-31	007478F0	G178_007478F0::Ins	_Rb_tree::_M_insert	_Rb_tree::insert_equal	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00750C30	H252_00750C30::FindOrInsert	hashtable::_M_insert		nothing	none		3.cf51.3
+2026-12-31	0076B9F0	G38M_0076b9f0::Clear	_Rb_tree::~_Rb_tree		nothing	none		3.cf51.3
+2026-12-31	0076BA40	T0076BA40_0076BA40::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	0079C9D0	TS_0079C9D0_0079C9D0::FUN_0079c9d0	_M_range_initialize		nothing	none		3.cf51.3
+2026-12-31	007B6C60	F007B6C60	?8VcRZString		nothing	none		3.cf51.3
+2026-12-31	007B6F80	G130L_007B6F80::Erase_007B6F80	list::erase		nothing	none		3.cf51.3
+2026-12-31	007C1890	G126C_007C1890::QI_007C1890	cSC43DRender::QueryInterface	cSC43DRender::QueryInterface	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	007D65E0	G151_B_007D65E0::QI	cSC4LightingManager::QueryInterface	cSC4LightingManager::QueryInterface	calls or slot order	open	0.702	3.cf51.3
+2026-12-31	007E9850	G101L_007E9850::PopFront	list::pop_front		nothing	none		3.cf51.3
+2026-12-31	007E9880	FUN_007e9880	list::insert		nothing	none		3.cf51.3
+2026-12-31	007EBD30	G19Vec::PB	vector::push_back	vector::push_back	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	00800540	GM55V_00800540::push	vector::push_back		nothing	none		3.cf51.3
+2026-12-31	00804ED0	G255_0059BD10_00804ED0_00804ED0::Erase	_Rb_tree::_M_erase		nothing	none		3.cf51.3
+2026-12-31	008128A0	C83_008128A0::Dtor	cRZURL::~cRZURL	cRZURL::~	plain function, similar body, class cannot be checked	open		3.cf51.3
+2026-12-31	0081A880	FUN_0081a880	__copy		nothing	none		3.cf51.3
+2026-12-31	0081AAA0	G243_V_0081AAA0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	0081AC20	G126T_0081AC20::Fn_0081AC20	vector::erase	__gnu_cxx::operator!=	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	0081D0F0	G113T_0081D0F0::Erase	_Rb_tree::_M_erase		nothing	none		3.cf51.3
+2026-12-31	0081D170	G38M_0081d170::Clear	_Rb_tree::clear		nothing	none		3.cf51.3
+2026-12-31	008216C0	FUN_008216c0	cRZURL::GetFullURL	cRZURL::GetFullURL	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008216D0	cSC4GrowthDeveloper_008216D0::GetMonopolyUse	cRZURL::GetPort	cSC4GrowthDeveloper::GetMonopolyUse	64-bit Mac pair, other name proposed	disputed		3.cf51.3
+2026-12-31	00821C60	cRZURL_00821C60::cRZURL_00821C60	cRZURL::cRZURL	cRZURL::=	plain function, call order, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	00821FC0	G19U::Set	cRZURL::SetFullURL	cRZURL::SetFullURL	plain function, similar body, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	00822000	G53T_00822000::F	cRZURL::SetScheme		nothing	none		3.cf51.3
+2026-12-31	00822030	T00822030_00822030::F	cRZURL::SetUsername		nothing	none		3.cf51.3
+2026-12-31	00822060	G53T_00822060::F	cRZURL::SetPassword		nothing	none		3.cf51.3
+2026-12-31	00822090	T00822090_00822090::F	cRZURL::SetServer		nothing	none		3.cf51.3
+2026-12-31	008220C0	G53T_008220C0::F	cRZURL::SetAbsolutePath		nothing	none		3.cf51.3
+2026-12-31	008220F0	T008220F0_008220F0::F	cRZURL::SetParameters		nothing	none		3.cf51.3
+2026-12-31	00822120	G53T_00822120::F	cRZURL::SetQuery		nothing	none		3.cf51.3
+2026-12-31	00822150	T00822150_00822150::F	cRZURL::SetFragment		nothing	none		3.cf51.3
+2026-12-31	00822180	cRZURL_00822180::ParseScheme	cRZURL::ParseScheme	cRZURL::ParseScheme	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008226D0	cRZURL_008226D0::ParseUsernameAndPassword	cRZURL::ParseUsernameAndPassword	cRZURL::ParseUsernameAndPassword	plain function, similar body, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	008227E0	cRZURL_008227E0::ParseServerAndPort	cRZURL::ParseServerAndPort	cRZURL::ParseServerAndPort	plain function, similar body, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	00822A10	cRZURL_00822A10::ParseURLHTTP	cRZURL::ParseURLHTTP	cRZURL::ParseURLHTTP	plain function, call order, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	00822D50	G235C_00822D50_00822D50::F	cRZURL::ParseURLFILE	cRZURL::ParseURLFILE	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00822F30	cRZURL_00822F30::ParseURLNews	cRZURL::ParseURLNews		nothing	none		3.cf51.3
+2026-12-31	00822FC0	G331X_00822FC0_00822FC0::Parse	cRZURL::ParseURLUnknown	cRZURL::ParseURLUnknown	plain function, similar body, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	008231B0	G230V_U_008231B0::Parse_008231B0	cRZURL::ParseURL	cRZURL::ParseURL	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008233D0	cRZURL_008233D0_008233D0::MakeURLStringFromComponents	cRZURL::MakeURLStringFromComponents	cRZURL::MakeURLStringFromComponents	plain function, similar body, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	008235F0	G310_008235F0	cRZURL::IsURLRelative	cRZURL::IsURLRelative	plain function, similar body, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	00823660	G22IsRel	cRZURL::IsURLRelative	cRZURL::IsURLRelative	plain function, similar body, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	008236A0	G310_008236A0	cRZURL::GetURLType	cRZURL::GetURLType	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00823710	G310_00823710	cRZURL::GetScheme		nothing	none		3.cf51.3
+2026-12-31	00823780	G310_00823780	cRZURL::GetUsername		nothing	none		3.cf51.3
+2026-12-31	008237F0	G310_008237F0	cRZURL::GetPassword		nothing	none		3.cf51.3
+2026-12-31	00823860	G310_00823860	cRZURL::GetServer	cRZURL::GetServer	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008238D0	G310_008238D0	cRZURL::GetAbsolutePath	cRZURL::GetAbsolutePath	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00823940	G310_00823940	cRZURL::GetParameters	cRZURL::GetParameters	plain function, call order, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	008239B0	G310_008239B0	cRZURL::GetQuery	cRZURL::GetQuery	plain function, call order, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	00823A20	G310_00823A20	cRZURL::GetFragment	cRZURL::GetFragment	plain function, call order, class does not fit neighbours	doubtful		3.cf51.3
+2026-12-31	00823ED0	G20Url::Change	cRZURL::ChangeURL	cRZURL::ChangeURL	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3

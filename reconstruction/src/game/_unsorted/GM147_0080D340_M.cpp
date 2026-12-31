@@ -1,24 +1,20 @@
-struct G147B1_0080D340 { virtual void a1(); };
-struct G147B2_0080D340 { virtual void a2(); };
-struct G147P_0080D340 { virtual void v0(); virtual void AddRef(); };
-struct G147A_0080D340 : G147P_0080D340, G147B1_0080D340, G147B2_0080D340 {
-	bool QueryInterface(unsigned int id, void **ppv);
-};
+#include "cSC4OrdinanceSimulator.h"
+
 #pragma code_seg(".text$0080D340")
-bool G147A_0080D340::QueryInterface(unsigned int id, void **ppv)
+bool cSC4OrdinanceSimulator::QueryInterface(uint32_t riid, void **ppvObj)
 {
-	switch (id) {
+	switch (riid) {
 	case 1:
 	case 0x41193c3a:
-		*ppv = this;
+		*ppvObj = this;
 		AddRef();
 		return true;
 	case 0x452294aa:
-		*ppv = (G147B1_0080D340*)this;
+		*ppvObj = (cIGZMessageTarget2*)this;
 		AddRef();
 		return true;
 	case 0xe4fda3d4:
-		*ppv = (G147B2_0080D340*)this;
+		*ppvObj = (cIGZSerializable*)this;
 		AddRef();
 		return true;
 	}

@@ -6,7 +6,7 @@
 #include <list>
 #include <string>
 #include "gzcom.h"
-#include "cRZString.h"
+#include "cRZURL.h"
 #include "cRZCriticalSection.h"
 #include "sCacheBuf.h"
 
@@ -35,12 +35,6 @@ struct sHttpHeader_008F8FFE
 	std::string name, value;
 	sHttpHeader_008F8FFE();    // 0x008F7195
 	~sHttpHeader_008F8FFE();   // 0x008181E0
-};
-
-class cRZURL_008F8FFE
-{
-public:
-	cRZString &GetURL();   // 0x008216C0
 };
 
 class cIGZWWWCache_008F8FFE   // TODO(layout): only the slots used here
@@ -84,7 +78,7 @@ public:
 	virtual uint32_t Release();
 	virtual bool DoMessage(void *msg);
 	virtual int LoadFileDocument_008F8FFE(void *, void *, int, void *);
-	virtual int LoadHTTPDocument(cRZURL_008F8FFE &url, cIGZUnknown *target, int preference, void *userData, bool allowCache);
+	virtual int LoadHTTPDocument(cRZURL &url, cIGZUnknown *target, int preference, void *userData, bool allowCache);
 	virtual int LoadFTPDocument_008F8FFE(void *, void *, int, void *);
 	virtual void vfn_0x1c_008F8FFE(); virtual void vfn_0x20_008F8FFE(); virtual void vfn_0x24_008F8FFE(); virtual void vfn_0x28_008F8FFE();
 	virtual void vfn_0x2c_008F8FFE(); virtual void vfn_0x30_008F8FFE(); virtual void vfn_0x34_008F8FFE(); virtual void vfn_0x38_008F8FFE();
@@ -105,13 +99,13 @@ public:
 };
 
 #pragma code_seg(".text$008F8FFE")
-int cGZWWWSystem_008F8FFE::LoadHTTPDocument(cRZURL_008F8FFE &url, cIGZUnknown *target, int preference, void *userData, bool allowCache)
+int cGZWWWSystem_008F8FFE::LoadHTTPDocument(cRZURL &url, cIGZUnknown *target, int preference, void *userData, bool allowCache)
 {
 	int result = 0;
 	long now = time(0);
 	if (target)
 	{
-		cRZString urlText_008F8FFE(url.GetURL());
+		cRZString urlText_008F8FFE(url.GetFullURL());
 		sElem_008F8FFE job;
 		lock.Lock();
 		if (cacheEnabled && allowCache && cache->Contains(urlText_008F8FFE))

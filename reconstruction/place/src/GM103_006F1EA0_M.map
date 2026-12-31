@@ -1,1 +1,5 @@
 # COMDATs of src/game/cSC4PropDeveloper/GM103_006F1EA0_M.cpp placed at their original addresses (tools/check.py)
+S ??$__destroy_aux@PAV?$list@JV?$allocator@J@_STL@@@_STL@@@_STL@@YAXPAV?$list@JV?$allocator@J@_STL@@@0@0ABU__false_type@0@@Z .text$006F1EA0
+K ??$__destroy_aux@PAV?$list@JV?$allocator@J@_STL@@@_STL@@@_STL@@YAXPAV?$list@JV?$allocator@J@_STL@@@0@0ABU__false_type@0@@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??1?$_List_base@JV?$allocator@J@_STL@@@_STL@@QAE@XZ

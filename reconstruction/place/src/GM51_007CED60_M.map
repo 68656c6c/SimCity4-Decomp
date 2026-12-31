@@ -1,1 +1,5 @@
 # COMDATs of src/game/cSC4ConfigRuleManager/GM51_007CED60_M.cpp placed at their original addresses (tools/check.py)
+S ??0?$vector@UtCellPoint@@V?$allocator@UtCellPoint@@@_STL@@@_STL@@QAE@ABV01@@Z .text$007CED60
+K ??0?$vector@UtCellPoint@@V?$allocator@UtCellPoint@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

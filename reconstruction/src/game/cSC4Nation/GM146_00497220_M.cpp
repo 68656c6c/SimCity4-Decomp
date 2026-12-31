@@ -1,15 +1,12 @@
-struct G146B2_00497220 { virtual void b2(); };
-struct G146P_00497220 { virtual void p0(); virtual void AddRef(); };
-struct G146W_00497220 : G146P_00497220, G146B2_00497220 {
-	bool QueryInterface(unsigned id, void **ppv);
-};
+#include "cSC4Nation.h"
+
 #pragma code_seg(".text$00497220")
-bool G146W_00497220::QueryInterface(unsigned id, void **ppv)
+bool cSC4Nation::QueryInterface(uint32_t riid, void **ppvObj)
 {
-	switch (id) {
-	case 0x89d2c366: *ppv = this; AddRef(); return true;
-	case 0x452294aa: *ppv = static_cast<G146B2_00497220 *>(this); AddRef(); return true;
-	case 1: *ppv = this; AddRef(); return true;
+	switch (riid) {
+	case 0x89d2c366: *ppvObj = this; AddRef(); return true;
+	case 0x452294aa: *ppvObj = static_cast<cIGZMessageTarget2 *>(this); AddRef(); return true;
+	case 1: *ppvObj = this; AddRef(); return true;
 	}
 	return false;
 }

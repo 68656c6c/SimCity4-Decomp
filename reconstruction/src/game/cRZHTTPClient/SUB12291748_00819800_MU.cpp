@@ -7,7 +7,7 @@
 #include <string.h>
 #include <time.h>
 #include "gzcom.h"
-#include "cRZString.h"
+#include "cRZURL.h"
 #pragma intrinsic(strlen)
 
 #define V4(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
@@ -102,16 +102,6 @@ private:
 	cRZString path;                                       // +0x04
 	bool isOpen;                                          // +0x18
 	char pad_0x1c[0x64];
-};
-
-class cRZURL_00819800
-{
-public:
-	cRZURL_00819800(const cRZString &text);                        // 0x00821C60
-	~cRZURL_00819800();                                            // 0x008128A0
-	const cRZString &GetPath();                           // 0x008238D0
-private:
-	char pad_0x00[0xc0];                                  // TODO(layout): only the size is known from the frame
 };
 
 bool RZGetFileExtension_00819800(const cIGZString &path, cIGZString &extension);   // 0x00918417
@@ -385,8 +375,8 @@ int cRZHTTPClient_00819800::ReadMessage(HTTPWorker_00819800 *worker, HTTPMessage
 							{
 								cRZString path;
 								cRZString suffix;
-								cRZURL_00819800 url(job->request->url);
-								RZGetFileExtension_00819800(url.GetPath(), suffix);
+								cRZURL url(job->request->url);
+								RZGetFileExtension_00819800(url.GetAbsolutePath(), suffix);
 								suffix.append(temporarySuffix);
 								succeeded = MakeUniqueFileName_00819800(temporaryPrefix, suffix, path);
 								if (succeeded)
@@ -499,8 +489,8 @@ int cRZHTTPClient_00819800::ReadMessage(HTTPWorker_00819800 *worker, HTTPMessage
 						{
 							cRZString path;
 							cRZString suffix;
-							cRZURL_00819800 url(job->request->url);
-							RZGetFileExtension_00819800(url.GetPath(), suffix);
+							cRZURL url(job->request->url);
+							RZGetFileExtension_00819800(url.GetAbsolutePath(), suffix);
 							suffix.append(temporarySuffix);
 							succeeded = MakeUniqueFileName_00819800(temporaryPrefix, suffix, path);
 							if (succeeded)

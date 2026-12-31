@@ -1,1 +1,5 @@
 # COMDATs of src/game/std/GM148_00459170_M.cpp placed at their original addresses (tools/check.py)
+S ??$__destroy_aux@PAV?$map@KGU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@@_STL@@YAXPAV?$map@KGU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@0@0ABU__false_type@0@@Z .text$00459170
+K ??$__destroy_aux@PAV?$map@KGU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@@_STL@@YAXPAV?$map@KGU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@0@0ABU__false_type@0@@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKG@_STL@@U?$_Select1st@U?$pair@$$CBKG@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKG@_STL@@@2@@Z

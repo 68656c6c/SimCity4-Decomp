@@ -1,8 +1,17 @@
 # COMDATs of src/game/cSCPropertyHolder/SUB12270351_005FF860_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
-R ??_7cISCProperty_005FF860@@6B@
-R ??_7cSCBaseProperty_005FF860@@6BcISCProperty_005FF860@@@
-R ??_7cSCBaseProperty_005FF860@@6BcRZVariant@@@
-R ??$__lower_bound@PAUtPropertyEntry_005FF860@@U1@UtPropertyEntryLess_005FF860@@H@_STL@@YAPAUtPropertyEntry_005FF860@@PAU1@0ABU1@UtPropertyEntryLess_005FF860@@PAH@Z
-R ?insert@?$vector@UtPropertyEntry_005FF860@@V?$allocator@UtPropertyEntry_005FF860@@@_STL@@@_STL@@QAEPAUtPropertyEntry_005FF860@@PAU3@ABU3@@Z
+R ??_7cISCProperty@@6B@
+R ??_7cSCProperty@@6BcISCProperty@@@
+R ??_7cSCProperty@@6BcRZVariant@@@
+R ?QueryInterface@cSCProperty@@W3AE_NIPAPAX@Z
+R ?AddRef@cSCProperty@@W3AEIXZ
+R ?Release@cSCProperty@@W3AEIXZ
+R ??_EcSCProperty@@W3AEPAXI@Z
+R ??$__lower_bound@PAUPropertyData@cSCPropertyHolder@@U12@UPropertyLess@2@H@_STL@@YAPAUPropertyData@cSCPropertyHolder@@PAU12@0ABU12@UPropertyLess@2@PAH@Z
+R ?insert@?$vector@UPropertyData@cSCPropertyHolder@@V?$allocator@UPropertyData@cSCPropertyHolder@@@_STL@@@_STL@@QAEPAUPropertyData@cSCPropertyHolder@@PAU34@ABU34@@Z
+N ?SetValBool@cRZVariant@@UAEX_N@Z ?SetValBool@cRZVariant@@UAEX_N@Z$D
+N ?SetValFloat64@cRZVariant@@UAEXN@Z ?SetValFloat64@cRZVariant@@UAEXN@Z$D
+N ?SetValString@cRZVariant@@UAEXABVcIGZString@@@Z ?SetValString@cRZVariant@@UAEXABVcIGZString@@@Z$D

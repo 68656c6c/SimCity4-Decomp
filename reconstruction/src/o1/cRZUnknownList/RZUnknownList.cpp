@@ -2,66 +2,8 @@
 // cRZUnknownList (name inferred): the framework's cIGZUnknownList, a list of
 // reference-counted cIGZUnknown pointers (vtable 0x00ACE650). Interface as in
 // gzcom-dll; EnumElements and ConstEnumElements share one body.
-#include <list>
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
-
-class cIGZUnknownEnumerator : public cIGZUnknown
-{
-public:
-	virtual void Enumerate(cIGZUnknown *element, cIGZUnknown *context, uint32_t iid) = 0;
-};
-
-class cIGZUnknownList : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetSize() = 0;
-	virtual bool GetElement(uint32_t index, uint32_t iid, void **outPtr) = 0;
-	virtual bool EnumElements(cIGZUnknownEnumerator &enumerator, cIGZUnknown *context, uint32_t iid) = 0;
-	virtual bool Push_Front(cIGZUnknown *element) = 0;
-	virtual bool Push_Front(const cIGZUnknownList &list) = 0;
-	virtual bool Push_Back(cIGZUnknown *element) = 0;
-	virtual bool Push_Back(const cIGZUnknownList &list) = 0;
-	virtual bool Peek_Front(uint32_t iid, void **outPtr) = 0;
-	virtual bool Peek_Back(uint32_t iid, void **outPtr) = 0;
-	virtual bool Pop_Front(uint32_t iid, void **outPtr) = 0;
-	virtual bool Pop_Back(uint32_t iid, void **outPtr) = 0;
-	virtual bool Clear() = 0;
-	virtual bool CopyFrom(const cIGZUnknownList &list) = 0;
-	virtual bool CreateClone(cIGZUnknownList **outList) = 0;
-	virtual bool ConstEnumElements(cIGZUnknownEnumerator &enumerator, cIGZUnknown *context, uint32_t iid) = 0;
-};
-
-class cRZUnknownList : public cIGZUnknownList
-{
-public:
-	cRZUnknownList();
-	virtual ~cRZUnknownList();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual uint32_t GetSize();
-	virtual bool GetElement(uint32_t index, uint32_t iid, void **outPtr);
-	virtual bool EnumElements(cIGZUnknownEnumerator &enumerator, cIGZUnknown *context, uint32_t iid);
-	virtual bool Push_Front(cIGZUnknown *element);
-	virtual bool Push_Front(const cIGZUnknownList &list);
-	virtual bool Push_Back(cIGZUnknown *element);
-	virtual bool Push_Back(const cIGZUnknownList &list);
-	virtual bool Peek_Front(uint32_t iid, void **outPtr);
-	virtual bool Peek_Back(uint32_t iid, void **outPtr);
-	virtual bool Pop_Front(uint32_t iid, void **outPtr);
-	virtual bool Pop_Back(uint32_t iid, void **outPtr);
-	virtual bool Clear();
-	virtual bool CopyFrom(const cIGZUnknownList &list);
-	virtual bool CreateClone(cIGZUnknownList **outList);
-	virtual bool ConstEnumElements(cIGZUnknownEnumerator &enumerator, cIGZUnknown *context, uint32_t iid);
-
-protected:
-	typedef std::list<cRZAutoRefCount<cIGZUnknown> > List;
-	List elements;      // +0x04
-	uint32_t refCount;  // +0x08
-};
+#include "cIGZUnknownEnumerator.h"
+#include "cRZUnknownList.h"
 
 #pragma code_seg(".text$0090D9AE")
 // (0x12E: GZIID_cIGZUnknownList; the goto reproduces the original block order)
@@ -96,8 +38,9 @@ bool cRZUnknownList::CopyFrom(const cIGZUnknownList &list)
 }
 
 #pragma code_seg(".text$0090DA48")
-bool cRZUnknownList::EnumElements(cIGZUnknownEnumerator &enumerator, cIGZUnknown *context, uint32_t iid)
+bool cRZUnknownList::EnumElements(cIGZUnknown &object, cIGZUnknown *context, uint32_t iid)
 {
+	cIGZUnknownEnumerator &enumerator = static_cast<cIGZUnknownEnumerator &>(object);
 	List::iterator end = elements.end();
 	for (List::iterator it = elements.begin(); it != end; ++it)
 		enumerator.Enumerate(*it, context, iid);

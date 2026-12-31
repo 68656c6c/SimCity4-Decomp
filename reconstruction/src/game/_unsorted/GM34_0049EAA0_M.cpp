@@ -1,6 +1,5 @@
-void __cdecl Free90cf63(void*);
-struct Nd { Nd *n, *p; };
-struct F49EAA0 { void F(Nd **out, Nd *nd); };
-#pragma code_seg(".text$0049EAA0")
-void F49EAA0::F(Nd **out, Nd *nd) { Nd *pv = nd->p; Nd *nx = nd->n; pv->n = nx; nx->p = pv; Free90cf63(nd); *out = nx; }
-#pragma code_seg()
+#include <list>
+
+typedef std::list<unsigned int> tContainer;
+template std::_List_iterator<unsigned int, std::_Nonconst_traits<unsigned int> > tContainer::erase(std::_List_iterator<unsigned int, std::_Nonconst_traits<unsigned int> >);
+// @place 0049EAA0 ?erase@?$list@IV?$allocator@I@_STL@@@_STL@@QAE?AU?$_List_iterator@IU?$_Nonconst_traits@I@_STL@@@2@U32@@Z

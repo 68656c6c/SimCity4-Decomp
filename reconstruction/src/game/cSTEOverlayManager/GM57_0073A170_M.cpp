@@ -1,16 +1,5 @@
-struct G57_0073A170N_0073A170 { G57_0073A170N_0073A170 *next; };
-void __cdecl FUN_0090cf63(void *);
-#pragma code_seg(".text$0073A170")
-void __cdecl W0073A170(G57_0073A170N_0073A170 **b, G57_0073A170N_0073A170 **e)
-{
-    for (; b != e; ++b) {
-        G57_0073A170N_0073A170 *p = *b;
-        while (p) {
-            G57_0073A170N_0073A170 *q = p;
-            p = p->next;
-            FUN_0090cf63(q);
-        }
-        *b = 0;
-    }
-}
-#pragma code_seg()
+#include <memory>
+#include <slist>
+
+template void std::__destroy_aux<std::slist<int> *>(std::slist<int> *, std::slist<int> *, const std::__false_type &);
+// @place 0073A170 ??$__destroy_aux@PAV?$slist@HV?$allocator@H@_STL@@@_STL@@@_STL@@YAXPAV?$slist@HV?$allocator@H@_STL@@@0@0ABU__false_type@0@@Z

@@ -1,1 +1,5 @@
 # COMDATs of src/game/_unsorted/GM326_00738590_M.cpp placed at their original addresses (tools/check.py)
+S ??1?$slist@HV?$allocator@H@_STL@@@_STL@@QAE@XZ .text$00738590
+K ??1?$slist@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_M_erase_after@?$_Slist_base@HV?$allocator@H@_STL@@@_STL@@IAEPAU_Slist_node_base@2@PAU32@0@Z

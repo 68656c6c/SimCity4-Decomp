@@ -1,39 +1,7 @@
-struct Sub0069A610_0069A610 { int a,b,c,d,e,f,g; void Init_00698A80(const Sub0069A610_0069A610* v); };
-struct Val0069A610_0069A610 { unsigned key; Sub0069A610_0069A610 s; };
-struct Node0069A610_0069A610 { int color; Node0069A610_0069A610* parent; Node0069A610_0069A610* left; Node0069A610_0069A610* right; Val0069A610_0069A610 val; };
-void* __cdecl G242_Alloc_0090CF54(unsigned n);
-void __cdecl Rebal_0040D5E0(Node0069A610_0069A610* z, Node0069A610_0069A610** root);
-struct Tree0069A610_0069A610 {
-	Node0069A610_0069A610* head; int count;
-	Node0069A610_0069A610** Ins(Node0069A610_0069A610** out, Node0069A610_0069A610* x, Node0069A610_0069A610* y, const Val0069A610_0069A610* v, int w);
-};
-#pragma code_seg(".text$0069A610")
-Node0069A610_0069A610** Tree0069A610_0069A610::Ins(Node0069A610_0069A610** out, Node0069A610_0069A610* x, Node0069A610_0069A610* y, const Val0069A610_0069A610* v, int w)
-{
-	Node0069A610_0069A610* z;
-	if (y == head || (w == 0 && (x != 0 || v->key < y->val.key))) {
-		Node0069A610_0069A610* t = (Node0069A610_0069A610*)G242_Alloc_0090CF54(0x20);
-		Val0069A610_0069A610* p = &t->val;
-		if (p) { p->key = v->key; p->s.Init_00698A80(&v->s); }
-		y->left = t; z = t;
-		if (y == head) {
-			head->parent = t;
-			head->right = t;
-		} else if (y == head->left)
-			head->left = t;
-	} else {
-		Node0069A610_0069A610* t = (Node0069A610_0069A610*)G242_Alloc_0090CF54(0x20);
-		Val0069A610_0069A610* p = &t->val;
-		if (p) { p->key = v->key; p->s.Init_00698A80(&v->s); }
-		y->right = t; z = t;
-		if (y == head->right)
-			head->right = t;
-	}
-	z->parent = y;
-	z->left = 0;
-	z->right = 0;
-	Rebal_0040D5E0(z, &head->parent);
-	count++;
-	*out = z; return out;
-}
-#pragma code_seg()
+#include <map>
+#include <set>
+
+typedef std::pair<const unsigned int, std::set<__int64> > tEntry;
+typedef std::_Rb_tree<unsigned int, tEntry, std::_Select1st<tEntry>, std::less<unsigned int>, std::allocator<tEntry> > tTree;
+template tTree::iterator tTree::_M_insert(std::_Rb_tree_node_base *, std::_Rb_tree_node_base *, const tEntry &, std::_Rb_tree_node_base *);
+// @place 0069A610 ?_M_insert@?$_Rb_tree@IU?$pair@$$CBIV?$set@_JU?$less@_J@_STL@@V?$allocator@_J@2@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$set@_JU?$less@_J@_STL@@V?$allocator@_J@2@@_STL@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIV?$set@_JU?$less@_J@_STL@@V?$allocator@_J@2@@_STL@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIV?$set@_JU?$less@_J@_STL@@V?$allocator@_J@2@@_STL@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIV?$set@_JU?$less@_J@_STL@@V?$allocator@_J@2@@_STL@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBIV?$set@_JU?$less@_J@_STL@@V?$allocator@_J@2@@_STL@@@2@0@Z

@@ -8,9 +8,13 @@ S ??1?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefC
 S ??0?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@1@@Z .text$0093F7EB
 S ?push_front@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZUnknown@@@@@Z .text$009690F4
 S ??_7cRZUnknownList@@6B@ .rdata$00ACE650
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
 R ??0?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
-R ?insert@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZUnknown@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@U32@ABV?$cRZAutoRefCount@VcIGZUnknown@@@@@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
 R ?erase@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZUnknown@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@U32@@Z
 R ?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXXZ
+R ?insert@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZUnknown@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@U32@ABV?$cRZAutoRefCount@VcIGZUnknown@@@@@Z
 R ?push_back@?$list@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZUnknown@@@@@Z

@@ -1,1 +1,5 @@
 # COMDATs of src/game/cSCPropertyHolder/GM1201_005FF160_M.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0?$vector@UPropertyData@cSCPropertyHolder@@V?$allocator@UPropertyData@cSCPropertyHolder@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ??1?$vector@UPropertyData@cSCPropertyHolder@@V?$allocator@UPropertyData@cSCPropertyHolder@@@_STL@@@_STL@@QAE@XZ

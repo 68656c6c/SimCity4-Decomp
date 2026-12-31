@@ -1,1 +1,6 @@
 # COMDATs of src/game/std/GM276_00419180_M.cpp placed at their original addresses (tools/check.py)
+S ??0?$_Rb_tree@PAXPAXU?$_Identity@PAX@_STL@@U?$less@PAX@2@V?$allocator@PAX@2@@_STL@@QAE@ABV01@@Z .text$00419180
+K ??0?$_Rb_tree@PAXPAXU?$_Identity@PAX@_STL@@U?$less@PAX@2@V?$allocator@PAX@2@@_STL@@QAE@ABV01@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_M_copy@?$_Rb_tree@PAXPAXU?$_Identity@PAX@_STL@@U?$less@PAX@2@V?$allocator@PAX@2@@_STL@@AAEPAU?$_Rb_tree_node@PAX@2@PAU32@0@Z

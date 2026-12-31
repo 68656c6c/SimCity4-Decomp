@@ -1,8 +1,8 @@
-// @place 00434F00 ??A?$map@HU?$pair@U?$pair@HH@_STL@@U12@@_STL@@U?$less@H@2@V?$allocator@U?$pair@$$CBHU?$pair@U?$pair@HH@_STL@@U12@@_STL@@@_STL@@@2@@_STL@@QAEAAU?$pair@U?$pair@HH@_STL@@U12@@1@ABH@Z
 #include <map>
-#include <utility>
-typedef std::pair<std::pair<int,int>, std::pair<int,int> > T_434F00_00434F00;
-typedef std::map<int, T_434F00_00434F00> M_434F00_00434F00;
-template T_434F00_00434F00 &M_434F00_00434F00::operator[](const int &);
+#include "cGZPersistResourceKey.h"
 
+typedef std::pair<cGZPersistResourceKey, long> tModelOffset;
+typedef std::map<long, tModelOffset> tContainer;
+template tModelOffset &tContainer::operator[](const long &);
+// @place 00434F00 ??A?$map@JU?$pair@UcGZPersistResourceKey@@J@_STL@@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@UcGZPersistResourceKey@@J@_STL@@@_STL@@@2@@_STL@@QAEAAU?$pair@UcGZPersistResourceKey@@J@1@ABJ@Z
 // submitted: c3-a; model opus

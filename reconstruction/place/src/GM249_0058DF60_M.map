@@ -1,1 +1,3 @@
 # COMDATs of src/game/_unsorted/GM249_0058DF60_M.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_fill_n@PAV?$cRZAutoRefCount@VcIGZWin@@@@IV1@@_STL@@YAPAV?$cRZAutoRefCount@VcIGZWin@@@@PAV1@IABV1@ABU__false_type@0@@Z .text$0058DF60
+K ??$__uninitialized_fill_n@PAV?$cRZAutoRefCount@VcIGZWin@@@@IV1@@_STL@@YAPAV?$cRZAutoRefCount@VcIGZWin@@@@PAV1@IABV1@ABU__false_type@0@@Z

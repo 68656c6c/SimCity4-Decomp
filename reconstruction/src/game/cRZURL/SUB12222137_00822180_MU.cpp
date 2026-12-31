@@ -1,23 +1,9 @@
 #include <ctype.h>
-#include "cRZString.h"
-
-class cRZURL_00822180
-{
-public:
-	enum tScheme_00822180 { kUnknown = 0, kOther = 1, kHttp = 2, kHttps = 3, kFile = 4, kFtp = 5, kMailTo = 6, kNews = 7, kIrc = 8, kRelative = 9 };
-
-	bool ParseScheme(cRZString &url);
-
-private:
-	bool mAllowRelative;               // +0x00
-	int mSchemeType;                   // +0x04
-	char pad_0x08[0x14];               // TODO(layout): not used here
-	cRZString mScheme;                 // +0x1c
-};
+#include "cRZURL.h"
 
 // Takes the scheme off the front of the url and sets the scheme name and type.
 #pragma code_seg(".text$00822180")
-bool cRZURL_00822180::ParseScheme(cRZString &url)
+bool cRZURL::ParseScheme(cRZString &url)
 {
 	mSchemeType = kUnknown;
 	mScheme.erase();

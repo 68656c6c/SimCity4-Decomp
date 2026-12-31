@@ -1,1 +1,7 @@
 # COMDATs of src/game/_unsorted/GM66_00427670_M.cpp placed at their original addresses (tools/check.py)
+S ??1?$_List_base@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@_STL@@QAE@XZ .text$00427670
+K ??1?$_List_base@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@_STL@@QAE@XZ
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??1?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@XZ
+R ??_G?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAEPAXI@Z
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@_STL@@QAEXXZ

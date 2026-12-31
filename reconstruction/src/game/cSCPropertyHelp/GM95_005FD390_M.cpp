@@ -1,12 +1,15 @@
-struct G95I_005FD390 { virtual void d0_0(); virtual void d0_1(); virtual void d0_2(); virtual void d0_3(); virtual void d0_4(); virtual void d0_5(); virtual void d0_6(); virtual void d0_7(); virtual void d0_8(); virtual void d0_9(); virtual char Set(int x); };
-struct G95H_005FD390 { virtual void d0_0(); virtual void d0_1(); virtual void d0_2(); virtual void d0_3(); virtual void d0_4(); virtual G95I_005FD390 *Hd(); };
-struct G95M_005FD390 { virtual void d0_0(); virtual void d0_1(); virtual void d0_2(); virtual void d0_3(); virtual void d0_4(); virtual void d0_5(); virtual void d0_6(); virtual void d0_7(); virtual void d0_8(); virtual G95H_005FD390 *Get(int id); };
+#include "cIGZVariant.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cSCPropertyHelp.h"
+
 #pragma code_seg(".text$005FD390")
-char __cdecl G95P_005FD390(G95M_005FD390 *m, int id, int val)
+bool cSCPropertyHelp::GetPropertyValue(const cISCPropertyHolder *holder, uint32_t propertyID, bool &value)
 {
-    char r = 0;
-    G95H_005FD390 *h = m->Get(id);
-    if (h) r = h->Hd()->Set(val);
-    return r;
+	bool found = false;
+	const cISCProperty *property = holder->GetProperty(propertyID);
+	if (property)
+		found = property->GetPropertyValue()->GetValBool(value);
+	return found;
 }
 #pragma code_seg()

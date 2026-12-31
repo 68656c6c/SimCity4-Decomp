@@ -1,20 +1,5 @@
-struct G85V_0040F080 { int key; int val; };
-struct G85N_0040F080 { int color; G85N_0040F080 *parent; G85N_0040F080 *left; G85N_0040F080 *right; G85V_0040F080 v; };
-struct G85_0040F080 {
-	G85N_0040F080 *head; int count;
-	void Ins_007478F0(G85N_0040F080 **out, G85N_0040F080 *x, G85N_0040F080 *y, const G85V_0040F080 *v, int w);
-	G85N_0040F080 **M(G85N_0040F080 **out, const G85V_0040F080 *v);
-};
-#pragma code_seg(".text$0040F080")
-G85N_0040F080 **G85_0040F080::M(G85N_0040F080 **out, const G85V_0040F080 *v)
-{
-	G85N_0040F080 *y = head;
-	G85N_0040F080 *x = y->parent;
-	while (x != 0) {
-		y = x;
-		x = (v->key < x->v.key) ? x->left : x->right;
-	}
-	Ins_007478F0(out, x, y, v, 0);
-	return out;
-}
-#pragma code_seg()
+#include <map>
+
+typedef std::multimap<int, int> tContainer;
+template std::_Rb_tree_iterator<std::pair<const int, int>, std::_Nonconst_traits<std::pair<const int, int> > > tContainer::insert(const std::pair<const int, int> &);
+// @place 0040F080 ?insert@?$multimap@HHU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@ABU?$pair@$$CBHH@2@@Z

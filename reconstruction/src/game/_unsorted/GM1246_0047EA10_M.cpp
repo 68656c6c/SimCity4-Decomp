@@ -1,24 +1,8 @@
-#include <memory>
-#include <string>
+#include <hash_map>
 #include "cRZString.h"
 
-struct sNode_0047EA10
-{
-	int field_0x00, field_0x04;
-	cRZString name;   // +0x08
-};
-
-class cOwner_0047EA10
-{
-public:
-	void DeleteNode(sNode_0047EA10 *node);
-};
-
-#pragma code_seg(".text$0047EA10")
-void cOwner_0047EA10::DeleteNode(sNode_0047EA10 *node)
-{
-	node->~sNode_0047EA10();
-	std::allocator<sNode_0047EA10>().deallocate(node, 1);
-}
-#pragma code_seg()
+typedef std::pair<const unsigned int, cRZString> tEntry;
+typedef std::hashtable<tEntry, unsigned int, std::hash<unsigned int>, std::_Select1st<tEntry>, std::equal_to<unsigned int>, std::allocator<tEntry> > tTable;
+template void tTable::_M_delete_node(std::_Hashtable_node<tEntry> *);
+// @place 0047EA10 ?_M_delete_node@?$hashtable@U?$pair@$$CBIVcRZString@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIVcRZString@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@AAEXPAU?$_Hashtable_node@U?$pair@$$CBIVcRZString@@@_STL@@@2@@Z
 // submitted: 68656c6c; model claude-opus-5-6

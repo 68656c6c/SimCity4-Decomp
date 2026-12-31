@@ -1,1 +1,4 @@
 # COMDATs of src/game/_unsorted/GM101_007E9850_M.cpp placed at their original addresses (tools/check.py)
+S ?pop_front@?$list@V?$cRZAutoRefCount@VcISC4Advice@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Advice@@@@@_STL@@@_STL@@QAEXXZ .text$007E9850
+K ?pop_front@?$list@V?$cRZAutoRefCount@VcISC4Advice@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Advice@@@@@_STL@@@_STL@@QAEXXZ
+R ?__stl_delete@_STL@@YAXPAX@Z

@@ -1,32 +1,9 @@
 // flags: o2
-// cRZURL_008227E0::ParseServerAndPort: takes "//host:port" off the front of url. Class as in 0x00823A90.
-#include <string>
-#include "cRZString.h"
-typedef unsigned int uint32_t;
-
-class cRZURL_008227E0
-{
-public:
-	enum tScheme_008227E0 { kUnknown = 0, kOther = 1, kHttp = 2, kHttps = 3, kFile = 4, kFtp = 5, kMailTo = 6, kNews = 7, kIrc = 8, kRelative = 9 };
-	bool ParseServerAndPort(cRZString &url);
-private:
-	bool mAllowRelative;	// 0x00
-	bool mParsed;	// 0x01
-	int mSchemeType;	// 0x04
-	cRZString mURL;	// 0x08
-	cRZString mScheme;	// 0x1c
-	cRZString mUsername;	// 0x30
-	cRZString mPassword;	// 0x44
-	cRZString mHost;	// 0x58
-	cRZString mPath;	// 0x6c
-	cRZString mParams;	// 0x80
-	cRZString mQuery;	// 0x94
-	cRZString mFragment;	// 0xa8
-	int mPort;	// 0xbc
-};
+// cRZURL::ParseServerAndPort: takes "//host:port" off the front of url. Class as in 0x00823A90.
+#include "cRZURL.h"
 
 #pragma code_seg(".text$008227E0")
-bool cRZURL_008227E0::ParseServerAndPort(cRZString &url)
+bool cRZURL::ParseServerAndPort(cRZString &url)
 {
 	mHost.erase();
 	mPort = 0;

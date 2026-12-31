@@ -1,4 +1,5 @@
-struct G33Z_00518550 { int a; void C(int*); };
-#pragma code_seg(".text$00518550")
-void __cdecl G33Rng(G33Z_00518550 *f, G33Z_00518550 *l, int *s) { for (; f != l; ++f) f->C(s); }
-#pragma code_seg()
+#include <algorithm>
+#include <list>
+
+template void std::fill<std::list<long> *, std::list<long> >(std::list<long> *, std::list<long> *, const std::list<long> &);
+// @place 00518550 ??$fill@PAV?$list@JV?$allocator@J@_STL@@@_STL@@V12@@_STL@@YAXPAV?$list@JV?$allocator@J@_STL@@@0@0ABV10@@Z

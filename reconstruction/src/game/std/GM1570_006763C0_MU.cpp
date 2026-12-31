@@ -1,44 +1,7 @@
-//@@block 006763C0
-#pragma intrinsic(memcmp)
-extern "C" int memcmp(const void *, const void *, unsigned);
-struct SStr_006763C0 { char *b; char *e; };
-struct TN_006763C0 { int pad; TN_006763C0 *parent; TN_006763C0 *left; TN_006763C0 *right; char *kb; char *ke; };
-struct TH_006763C0 { int pad; TN_006763C0 *root; };
-struct Tree_006763C0 {
-    TH_006763C0 *h;
-    TH_006763C0 *F(SStr_006763C0 *k);
-};
-inline const int &Min63_006763C0(const int &a, const int &b) { return b < a ? b : a; }
-inline int Cmp63_006763C0(const char *b1, const char *e1, const char *b2, const char *e2)
-{
-    const int n1 = e1 - b1;
-    const int n2 = e2 - b2;
-    const int c = memcmp(b1, b2, Min63_006763C0(n1, n2));
-    return c != 0 ? c : (n1 < n2 ? -1 : (n1 > n2 ? 1 : 0));
-}
-#pragma code_seg(".text$006763C0")
-TH_006763C0 *Tree_006763C0::F(SStr_006763C0 *k)
-{
-    TH_006763C0 *best = h;
-    TN_006763C0 *n = best->root;
-    while (n != 0)
-    {
-        if (!(Cmp63_006763C0(n->kb, n->ke, k->b, k->e) < 0)) // KEEP-WORSE: less goes right
-        {
-            best = (TH_006763C0 *)n;
-            n = n->left;
-        }
-        else
-        {
-            n = n->right;
-        }
-    }
-    return best;
-}
-#pragma code_seg()
+#include <map>
+#include <string>
 
-
-
-
-
-
+typedef std::pair<const std::string, std::string> tEntry;
+typedef std::_Rb_tree<std::string, tEntry, std::_Select1st<tEntry>, std::less<std::string>, std::allocator<tEntry> > tTree;
+template std::_Rb_tree_node<tEntry> * tTree::_M_lower_bound(const std::string &) const;
+// @place 006763C0 ?_M_lower_bound@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@2@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@Z

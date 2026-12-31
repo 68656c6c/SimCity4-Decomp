@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include "cRZCriticalSection.h"
 #include "cRZFile.h"
+#include "cRZURL.h"
 
 class cRZThread
 {
@@ -203,20 +204,6 @@ class cRZNameLookup
 {
 public:
 	int Resolve(const cRZString &name, int arg2, int arg3, uint32_t *address);   // 0x0081E400
-};
-
-class cRZURL
-{
-public:
-	enum { kSchemeFTP = 5 };
-	cRZURL(const cRZString &url);      // 0x00821C60
-	~cRZURL();                         // 0x008128A0
-	int GetScheme();                   // 0x008236A0
-	const cRZString &GetServer();      // 0x00823860
-	const cRZString &GetPath();        // 0x008238D0
-	int GetPort();                     // 0x008216D0
-private:
-	char pad_0x00[0xc0];
 };
 
 void RZMicroSleep(uint32_t microseconds);      // 0x009205A0
@@ -925,7 +912,7 @@ uint32_t cFTPDownloadQueue::RunThread(ThreadContext *context)
 		mLock.Unlock();
 
 		cRZURL url(job.mURL);
-		if (url.GetScheme() == cRZURL::kSchemeFTP)
+		if (url.GetURLType() == cRZURL::kFtp)
 		{
 			cFTPConnection connection;
 			cRZString server(url.GetServer());
@@ -958,7 +945,7 @@ uint32_t cFTPDownloadQueue::RunThread(ThreadContext *context)
 						ok = connection.Connect();
 					if (ok && !context->mCancel && !context->mQuit)
 					{
-						const cRZString &path = url.GetPath();
+						const cRZString &path = url.GetAbsolutePath();
 						cRZString fileName;
 						GetFileName(fileName, path);
 						if (job.mLocalPath.size() == 0)

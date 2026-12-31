@@ -1,1 +1,5 @@
 # COMDATs of src/game/std/GM7_43AEF0_M.cpp placed at their original addresses (tools/check.py)
+S ??0?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z .text$0043AEF0
+K ??0?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ??0?$_STLP_alloc_proxy@PAU?$_List_node@VcRZString@@@_STL@@U12@V?$allocator@U?$_List_node@VcRZString@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@VcRZString@@@_STL@@@1@PAU?$_List_node@VcRZString@@@1@@Z

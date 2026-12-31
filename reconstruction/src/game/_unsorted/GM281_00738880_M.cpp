@@ -1,12 +1,5 @@
-struct G281_00738880 { int v; void FUN_00737db0(G281_00738880* s); };
-#pragma code_seg(".text$00738880")
-G281_00738880* FUN_00738880(G281_00738880* first, G281_00738880* last, G281_00738880* res)
-{
-    int n = last - first;
-    for (; n > 0; --n) {
-        --last; --res;
-        res->FUN_00737db0(last);
-    }
-    return res;
-}
-#pragma code_seg()
+#include <algorithm>
+#include <slist>
+
+template std::slist<int> * std::__copy_backward<std::slist<int> *, std::slist<int> *, int>(std::slist<int> *, std::slist<int> *, std::slist<int> *, const std::random_access_iterator_tag &, int *);
+// @place 00738880 ??$__copy_backward@PAV?$slist@HV?$allocator@H@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$slist@HV?$allocator@H@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z

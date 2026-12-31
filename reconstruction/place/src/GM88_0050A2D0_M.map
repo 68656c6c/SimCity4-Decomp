@@ -1,1 +1,3 @@
 # COMDATs of src/game/std/GM88_0050A2D0_M.cpp placed at their original addresses (tools/check.py)
+S ??$__uninitialized_copy@PBUcS3DVector3@@PAU1@@_STL@@YAPAUcS3DVector3@@PBU1@0PAU1@ABU__false_type@0@@Z .text$0050A2D0
+K ??$__uninitialized_copy@PBUcS3DVector3@@PAU1@@_STL@@YAPAUcS3DVector3@@PBU1@0PAU1@ABU__false_type@0@@Z

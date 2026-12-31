@@ -1,1 +1,11 @@
 # COMDATs of src/game/_unsorted/GM1242_0051A160_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@V?$list@JV?$allocator@J@_STL@@@_STL@@V?$allocator@V?$list@JV?$allocator@J@_STL@@@_STL@@@2@@_STL@@IAEXPAV?$list@JV?$allocator@J@_STL@@@2@ABV32@ABU__false_type@2@I_N@Z .text$0051A160
+K ?_M_insert_overflow@?$vector@V?$list@JV?$allocator@J@_STL@@@_STL@@V?$allocator@V?$list@JV?$allocator@J@_STL@@@_STL@@@2@@_STL@@IAEXPAV?$list@JV?$allocator@J@_STL@@@2@ABV32@ABU__false_type@2@I_N@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??1?$_List_base@JV?$allocator@J@_STL@@@_STL@@QAE@XZ
+R ??$_M_insert_dispatch@U?$_List_iterator@JU?$_Const_traits@J@_STL@@@_STL@@@?$list@JV?$allocator@J@_STL@@@_STL@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@_STL@@@1@U?$_List_iterator@JU?$_Const_traits@J@_STL@@@1@1ABU__false_type@1@@Z
+R ??0?$list@JV?$allocator@J@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$__destroy_aux@PAV?$list@JV?$allocator@J@_STL@@@_STL@@@_STL@@YAXPAV?$list@JV?$allocator@J@_STL@@@0@0ABU__false_type@0@@Z
+R ??$__uninitialized_fill_n@PAV?$list@JV?$allocator@J@_STL@@@_STL@@IV12@@_STL@@YAPAV?$list@JV?$allocator@J@_STL@@@0@PAV10@IABV10@ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PAV?$list@JV?$allocator@J@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$list@JV?$allocator@J@_STL@@@0@PAV10@00ABU__false_type@0@@Z

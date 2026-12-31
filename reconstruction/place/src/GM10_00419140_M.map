@@ -1,1 +1,5 @@
 # COMDATs of src/game/std/GM10_00419140_M.cpp placed at their original addresses (tools/check.py)
+S ??1?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ .text$00419140
+K ??1?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$_Destroy@PAVcRZString@@@_STL@@YAXPAVcRZString@@0@Z

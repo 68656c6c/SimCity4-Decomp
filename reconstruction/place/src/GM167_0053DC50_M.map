@@ -1,1 +1,6 @@
 # COMDATs of src/game/_unsorted/GM167_0053DC50_M.cpp placed at their original addresses (tools/check.py)
+S ?reserve@?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAEXI@Z .text$0053DC50
+K ?reserve@?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAEXI@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$_M_allocate_and_copy@PAUcS3DVector3@@@?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@IAEPAUcS3DVector3@@IPAU2@0@Z

@@ -1,40 +1,6 @@
-struct G178_V_007478F0 { int key; int a; };
-struct G178_N_007478F0 { int color; G178_N_007478F0 *parent; G178_N_007478F0 *left; G178_N_007478F0 *right; G178_V_007478F0 val; };
-void *__cdecl G178_Alloc_007478F0(unsigned n);
-void __cdecl G178_Rebal_007478F0(G178_N_007478F0 *z, G178_N_007478F0 **root);
-struct G178_007478F0 {
-	G178_N_007478F0 *head; int count;
-	void Ins(G178_N_007478F0 **out, G178_N_007478F0 *x, G178_N_007478F0 *y, const G178_V_007478F0 *v, int w);
-};
-#pragma code_seg(".text$007478F0")
-void G178_007478F0::Ins(G178_N_007478F0 **out, G178_N_007478F0 *x, G178_N_007478F0 *y, const G178_V_007478F0 *v, int w)
-{
-	G178_N_007478F0 *z;
-	if (y == head || (w == 0 && (x != 0 || v->key < y->val.key))) {
-		G178_N_007478F0 *t = (G178_N_007478F0 *)G178_Alloc_007478F0(0x18);
-		G178_V_007478F0 *p = &t->val;
-		if (p) { p->key = v->key; p->a = v->a; }
-		y->left = t;
-		z = t;
-		if (y == head) {
-			head->parent = t;
-			head->right = t;
-		} else if (y == head->left)
-			head->left = t;
-	} else {
-		G178_N_007478F0 *t = (G178_N_007478F0 *)G178_Alloc_007478F0(0x18);
-		G178_V_007478F0 *p = &t->val;
-		if (p) { p->key = v->key; p->a = v->a; }
-		y->right = t;
-		z = t;
-		if (y == head->right)
-			head->right = t;
-	}
-	z->parent = y;
-	z->left = 0;
-	z->right = 0;
-	G178_Rebal_007478F0(z, &head->parent);
-	count++;
-	*out = z;
-}
-#pragma code_seg()
+#include <map>
+
+typedef std::pair<const long, long> tEntry;
+typedef std::_Rb_tree<long, tEntry, std::_Select1st<tEntry>, std::less<long>, std::allocator<tEntry> > tTree;
+template tTree::iterator tTree::_M_insert(std::_Rb_tree_node_base *, std::_Rb_tree_node_base *, const tEntry &, std::_Rb_tree_node_base *);
+// @place 007478F0 ?_M_insert@?$_Rb_tree@JU?$pair@$$CBJJ@_STL@@U?$_Select1st@U?$pair@$$CBJJ@_STL@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJJ@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJJ@2@0@Z

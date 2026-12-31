@@ -1,3 +1,11 @@
 # COMDATs of src/game/_unsorted/GM263_0076BB10_M.cpp placed at their original addresses (tools/check.py)
-R ?Inc_005D17C0@I_0076BB10@@QAEAAU1@XZ
-R ?Dec_006809E0@I_0076BB10@@QAEAAU1@XZ
+S ?insert_unique@?$_Rb_tree@KU?$pair@$$CBK_N@_STL@@U?$_Select1st@U?$pair@$$CBK_N@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK_N@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBK_N@_STL@@U?$_Nonconst_traits@U?$pair@$$CBK_N@_STL@@@2@@2@U32@ABU?$pair@$$CBK_N@2@@Z .text$0076BB10
+K ?insert_unique@?$_Rb_tree@KU?$pair@$$CBK_N@_STL@@U?$_Select1st@U?$pair@$$CBK_N@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK_N@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBK_N@_STL@@U?$_Nonconst_traits@U?$pair@$$CBK_N@_STL@@@2@@2@U32@ABU?$pair@$$CBK_N@2@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??E?$_Rb_tree_iterator@U?$pair@$$CBK_N@_STL@@U?$_Nonconst_traits@U?$pair@$$CBK_N@_STL@@@2@@_STL@@QAEAAU01@XZ
+R ??F?$_Rb_tree_iterator@U?$pair@$$CBK_N@_STL@@U?$_Nonconst_traits@U?$pair@$$CBK_N@_STL@@@2@@_STL@@QAEAAU01@XZ
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_M_insert@?$_Rb_tree@KU?$pair@$$CBK_N@_STL@@U?$_Select1st@U?$pair@$$CBK_N@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK_N@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBK_N@_STL@@U?$_Nonconst_traits@U?$pair@$$CBK_N@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBK_N@2@0@Z
+R ?insert_unique@?$_Rb_tree@KU?$pair@$$CBK_N@_STL@@U?$_Select1st@U?$pair@$$CBK_N@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK_N@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBK_N@_STL@@U?$_Nonconst_traits@U?$pair@$$CBK_N@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBK_N@2@@Z

@@ -1,1 +1,3 @@
 # COMDATs of src/game/cSC4TrafficSimulator/PRM_0070F000_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_find@?$hashtable@GGU?$hash@G@_STL@@U?$_Identity@G@2@U?$equal_to@G@2@V?$allocator@G@2@@_STL@@ABEPAU?$_Hashtable_node@G@2@ABG@Z .text$0070F000
+K ?_M_find@?$hashtable@GGU?$hash@G@_STL@@U?$_Identity@G@2@U?$equal_to@G@2@V?$allocator@G@2@@_STL@@ABEPAU?$_Hashtable_node@G@2@ABG@Z

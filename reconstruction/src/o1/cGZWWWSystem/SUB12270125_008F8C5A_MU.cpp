@@ -7,13 +7,7 @@
 #include "cRZFile.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZWWWSystem.h"
-
-class cRZURL_008F8C5A
-{
-public:
-	const cRZString &ToString_008F8C5A();   // 0x008216C0
-	int GetScheme_008F8C5A();               // 0x008236A0
-};
+#include "cRZURL.h"
 
 void RZStringToStd_008F8C5A(const cRZString *src, std::string *dst);        // 0x0090F31B
 void RZStdToString_008F8C5A(const std::string &src, cRZString &dst);        // 0x0090FBE5
@@ -125,8 +119,8 @@ public:
 	virtual void vfn_0x08_008F8C5A();
 	virtual void vfn_0x0c_008F8C5A();
 	virtual void vfn_0x10_008F8C5A();
-	virtual bool HandlesURL_008F8C5A(cRZURL_008F8C5A *url);
-	virtual bool GetDocument_008F8C5A(cRZURL_008F8C5A *url, std::string *data);
+	virtual bool HandlesURL_008F8C5A(cRZURL *url);
+	virtual bool GetDocument_008F8C5A(cRZURL *url, std::string *data);
 };
 
 // the first base (vtable at +0 of the object)
@@ -137,12 +131,12 @@ public:
 	virtual void vfn_0x04_008F8C5A();
 	virtual void vfn_0x08_008F8C5A();
 	virtual void vfn_0x0c_008F8C5A();
-	virtual int LoadScheme4_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2 *target, int ramPreference, int userData);
-	virtual int LoadScheme2_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2 *target, int ramPreference, int userData, int flag);
-	virtual int LoadScheme5_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2 *target, int ramPreference, int userData);
-	virtual int LoadScheme7_008F8C5A(cRZURL_008F8C5A *url, cIGZMessageTarget2 *target, int ramPreference, int userData);
+	virtual int LoadScheme4_008F8C5A(cRZURL *url, cIGZMessageTarget2 *target, int ramPreference, int userData);
+	virtual int LoadScheme2_008F8C5A(cRZURL *url, cIGZMessageTarget2 *target, int ramPreference, int userData, int flag);
+	virtual int LoadScheme5_008F8C5A(cRZURL *url, cIGZMessageTarget2 *target, int ramPreference, int userData);
+	virtual int LoadScheme7_008F8C5A(cRZURL *url, cIGZMessageTarget2 *target, int ramPreference, int userData);
 	virtual void AddHTTPJobToCache_008F8C5A(sDocumentRequest_008F8C5A *request, sHTTPJob_008F8C5A *job);
-	virtual int GetRAMPreference_008F8C5A(cRZURL_008F8C5A *url, int *ramPreference);
+	virtual int GetRAMPreference_008F8C5A(cRZURL *url, int *ramPreference);
 	virtual void RetrieveAnyPresentCookies_008F8C5A(sHTTPDocument_008F8C5A *document);
 	virtual void vfn_0x2c_008F8C5A();
 	virtual bool DoHTTPJobResultMessage(cIGZHTTPJobResultMessage_008F8C5A *message);

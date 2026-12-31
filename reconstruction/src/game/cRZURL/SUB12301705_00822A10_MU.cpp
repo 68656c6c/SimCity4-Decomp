@@ -1,5 +1,5 @@
 // flags: o2
-#include "cRZString.h"
+#include "cRZURL.h"
 
 // The game's STLport fills a range of characters with the generic fill_n loop, as the integrated std::string::append(count, c)
 // 0x00442A80 and the (count, char) constructor 0x004D7E50 show. With the memset form of the library cl does not expand the
@@ -15,23 +15,8 @@ namespace _STL
 }
 
 // Splits the path of an http URL into path, parameters (';'), query ('?') and fragment ('#').
-class cRZURL_00822A10
-{
-public:
-	bool ParseURLHTTP(cRZString &url);
-
-private:
-	bool mAllowRelative;	// 0x00
-	int mSchemeType;	// 0x04, 9 = relative
-	char pad_0x08[0x6c - 0x08];
-	cRZString mPath;	// 0x6c
-	cRZString mParams;	// 0x80
-	cRZString mQuery;	// 0x94
-	cRZString mFragment;	// 0xa8
-};
-
 #pragma code_seg(".text$00822A10")
-bool cRZURL_00822A10::ParseURLHTTP(cRZString &url)
+bool cRZURL::ParseURLHTTP(cRZString &url)
 {
 	mPath.erase();
 	mParams.erase();

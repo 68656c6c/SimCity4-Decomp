@@ -1,1 +1,4 @@
 # COMDATs of src/game/_unsorted/PRM_007B6C60_M.cpp placed at their original addresses (tools/check.py)
+S ??$?8VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@YA_NABV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@0@0@Z .text$007B6C60
+K ??$?8VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@YA_NABV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@0@0@Z
+R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0@Z

@@ -5186,3 +5186,4 @@
 00000000 D ?SeekToRelativePosition@cGZDBSerialRecordAsIGZFile@@UAEIH@Z
 00000000 D ??0tOverlay@@QAE@ABU0@@Z
 00000000 D ??0UndoRedoAction@cGZWinTextEdit@@QAE@ABU01@@Z
+00000000 D ??_GcSCProperty@@UAEPAXI@Z

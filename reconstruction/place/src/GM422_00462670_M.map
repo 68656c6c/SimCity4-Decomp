@@ -1,1 +1,6 @@
 # COMDATs of src/game/_unsorted/GM422_00462670_M.cpp placed at their original addresses (tools/check.py)
+S ??0?$_Vector_base@GV?$allocator@G@_STL@@@_STL@@QAE@IABV?$allocator@G@1@@Z .text$00462670
+K ??0?$_Vector_base@GV?$allocator@G@_STL@@@_STL@@QAE@IABV?$allocator@G@1@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ??1?$allocator@G@_STL@@QAE@XZ
+R ??0?$_STLP_alloc_proxy@PAGGV?$allocator@G@_STL@@@_STL@@QAE@ABV?$allocator@G@1@PAG@Z

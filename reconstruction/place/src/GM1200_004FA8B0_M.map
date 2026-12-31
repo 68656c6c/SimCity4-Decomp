@@ -1,1 +1,3 @@
 # COMDATs of src/game/_unsorted/GM1200_004FA8B0_M.cpp placed at their original addresses (tools/check.py)
+S ??$__copy_backward@PAUcS3DVector3@@PAU1@H@_STL@@YAPAUcS3DVector3@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$004FA8B0
+K ??$__copy_backward@PAUcS3DVector3@@PAU1@H@_STL@@YAPAUcS3DVector3@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

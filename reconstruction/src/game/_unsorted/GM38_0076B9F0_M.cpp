@@ -1,18 +1,6 @@
-struct G38N_0076b9f0 { int c; G38N_0076b9f0 *par; G38N_0076b9f0 *left; G38N_0076b9f0 *right; };
-struct G38M_0076b9f0 { G38N_0076b9f0 *head; int size; void F76b9b0(G38N_0076b9f0 *r); void Clear(); void Clear2(); };
-void __cdecl G38free(void *p);
-#pragma code_seg(".text$0076B9F0")
-void G38M_0076b9f0::Clear()
-{
-    if (size != 0) {
-        F76b9b0(head->par);
-        head->left = head;
-        head->par = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head) {
-        G38free(head);
-    }
-}
-#pragma code_seg()
+#include <map>
+
+typedef std::pair<const unsigned int, bool> tEntry;
+typedef std::_Rb_tree<unsigned int, tEntry, std::_Select1st<tEntry>, std::less<unsigned int>, std::allocator<tEntry> > tTree;
+template tTree::~_Rb_tree();
+// @place 0076B9F0 ??1?$_Rb_tree@IU?$pair@$$CBI_N@_STL@@U?$_Select1st@U?$pair@$$CBI_N@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBI_N@_STL@@@2@@_STL@@QAE@XZ

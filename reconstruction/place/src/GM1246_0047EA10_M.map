@@ -1,4 +1,6 @@
 # COMDATs of src/game/_unsorted/GM1246_0047EA10_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_delete_node@?$hashtable@U?$pair@$$CBIVcRZString@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIVcRZString@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@AAEXPAU?$_Hashtable_node@U?$pair@$$CBIVcRZString@@@_STL@@@2@@Z .text$0047EA10
+K ?_M_delete_node@?$hashtable@U?$pair@$$CBIVcRZString@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIVcRZString@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIVcRZString@@@_STL@@@2@@_STL@@AAEXPAU?$_Hashtable_node@U?$pair@$$CBIVcRZString@@@_STL@@@2@@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_Destroy@_STL@@YAXPAD0@Z
 R ??1?$allocator@D@_STL@@QAE@XZ
@@ -8,3 +10,4 @@ R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??1cRZString@@UAE@XZ
 R ??_7cRZString@@6B@
 R ??_GcRZString@@UAEPAXI@Z
+R ??_G?$pair@$$CBIVcRZString@@@_STL@@QAEPAXI@Z

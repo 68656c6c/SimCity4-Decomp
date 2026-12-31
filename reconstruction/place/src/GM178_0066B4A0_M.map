@@ -1,1 +1,5 @@
 # COMDATs of src/game/_unsorted/GM178_0066B4A0_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert@?$_Rb_tree@FU?$pair@$$CBFM@_STL@@U?$_Select1st@U?$pair@$$CBFM@_STL@@@2@U?$less@F@2@V?$allocator@U?$pair@$$CBFM@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBFM@_STL@@U?$_Nonconst_traits@U?$pair@$$CBFM@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBFM@2@0@Z .text$0066B4A0
+K ?_M_insert@?$_Rb_tree@FU?$pair@$$CBFM@_STL@@U?$_Select1st@U?$pair@$$CBFM@_STL@@@2@U?$less@F@2@V?$allocator@U?$pair@$$CBFM@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBFM@_STL@@U?$_Nonconst_traits@U?$pair@$$CBFM@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBFM@2@0@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z

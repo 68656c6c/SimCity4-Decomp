@@ -1,11 +1,9 @@
-struct G22Url { char b[0xc0]; void Ctor(const char *s); bool Rel(); void Dtor(); };
+#include "cRZURL.h"
+
 #pragma code_seg(".text$00823660")
-bool __cdecl G22IsRel(const char *s)
+bool cRZURL::IsURLRelative(const cRZString &url)
 {
-    G22Url u;
-    u.Ctor(s);
-    bool r = u.Rel();
-    u.Dtor();
-    return r;
+	cRZURL parsed(url);
+	return parsed.IsURLRelative();
 }
 #pragma code_seg()

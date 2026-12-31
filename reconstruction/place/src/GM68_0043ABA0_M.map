@@ -1,1 +1,4 @@
 # COMDATs of src/game/cRZLanguageUtility/GM68_0043ABA0_M.cpp placed at their original addresses (tools/check.py)
+S ?clear@?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXXZ .text$0043ABA0
+K ?clear@?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXXZ
+R ?__stl_delete@_STL@@YAXPAX@Z

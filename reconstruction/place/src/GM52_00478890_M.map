@@ -1,1 +1,7 @@
 # COMDATs of src/game/_unsorted/GM52_00478890_M.cpp placed at their original addresses (tools/check.py)
+S ?push_back@?$vector@EV?$allocator@E@_STL@@@_STL@@QAEXABE@Z .text$00478890
+K ?push_back@?$vector@EV?$allocator@E@_STL@@@_STL@@QAEXABE@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_M_insert_overflow@?$vector@EV?$allocator@E@_STL@@@_STL@@IAEXPAEABEABU__true_type@2@I_N@Z

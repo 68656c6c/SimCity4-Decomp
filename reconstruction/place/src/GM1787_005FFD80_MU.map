@@ -1,2 +1,3 @@
 # COMDATs of src/game/cSCPropertyHelp/GM1787_005FFD80_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

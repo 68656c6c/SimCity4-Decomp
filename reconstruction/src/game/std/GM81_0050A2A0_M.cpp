@@ -1,15 +1,7 @@
-struct G81N_0050A2A0 { G81N_0050A2A0 *next, *prev; };
-void __cdecl G81F_0090CF63(G81N_0050A2A0 *n);
-struct G81L_0050A2A0 { G81N_0050A2A0 *h; void clear(); };
-#pragma code_seg(".text$0050A2A0")
-void G81L_0050A2A0::clear(){
-	G81N_0050A2A0 *n = h->next;
-	while (n != h) {
-		G81N_0050A2A0 *cur = n;
-		n = n->next;
-		G81F_0090CF63(cur);
-	}
-	h->next = h;
-	h->prev = h;
-}
-#pragma code_seg()
+#include <list>
+#include "cISC4NeighborDeal.h"
+#include "cRZAutoRefCount.h"
+
+typedef std::_List_base<std::_List_iterator<cRZAutoRefCount<cISC4NeighborDeal>, std::_Nonconst_traits<cRZAutoRefCount<cISC4NeighborDeal> > >, std::allocator<std::_List_iterator<cRZAutoRefCount<cISC4NeighborDeal>, std::_Nonconst_traits<cRZAutoRefCount<cISC4NeighborDeal> > > > > tContainer;
+template void tContainer::clear();
+// @place 0050A2A0 ?clear@?$_List_base@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@_STL@@@_STL@@V?$allocator@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@_STL@@@_STL@@@2@@_STL@@QAEXXZ

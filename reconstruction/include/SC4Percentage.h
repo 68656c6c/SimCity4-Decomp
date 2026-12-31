@@ -1,6 +1,7 @@
 #ifndef SC4_SC4PERCENTAGE_H
 #define SC4_SC4PERCENTAGE_H
 
+// SC4Percentage: a share, held as a fraction (0.01 for one percent). The class name is the game's (Mac symbols), the members' names are ours.
 struct SC4Percentage
 {
 	float GetPercent() const { return value * 100.0f; }

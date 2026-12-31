@@ -1,1 +1,4 @@
 # COMDATs of src/game/_unsorted/GM110_0040E490_M.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEPAKPAK0@Z .text$0040E490
+K ?erase@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEPAKPAK0@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
