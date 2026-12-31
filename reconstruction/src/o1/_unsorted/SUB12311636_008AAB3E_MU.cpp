@@ -1,7 +1,8 @@
 // flags: o1
 // Scan converter of the font scaler. An outline is cut into straight edges; every edge is entered into
 // one sorted crossing list per pixel row (and per pixel column), from which the bitmap is filled.
-// Names inferred.
+// Origin: probably the Type Solutions T2K font scaler: it takes its bitmap from tsi_AllocCache (0x0089A822, T2K_tsimem.cpp) and works
+// for the scaler functions around it. Written from the program; the names are inferred.
 
 struct Memory;              // allocator of the font scaler
 extern "C" {
@@ -174,16 +175,22 @@ static __declspec(noinline) void FindBounds(ScanConverter *sc)
 	sc->maxY = maxY;
 	sc->boundsKnown = 1;
 }
-// Averages the two cover values of one pixel, from the row pass and from the column pass (0..126 each).
+
+// Averages the cover of one pixel from the row pass with the cover from the column pass (0..126 each).
 // The nearer a value is to half cover (63), the more it counts.
-__forceinline unsigned char BlendCover(unsigned char pixel, int cover)
-{
-	int coverRest = 63 - cover;
-	int pixelRest = 63 - pixel;
-	coverRest = 0xf82 - coverRest * coverRest;
-	pixelRest = 0xf82 - pixelRest * pixelRest;
-	return (unsigned char)((pixel * pixelRest + cover * coverRest) / (coverRest + pixelRest));
-}
+// codegen-only: written out at its three uses; as an inline function it takes other registers.
+// a and b become the weights in place (one slot each per copy in the original)
+#define BLEND_COVER(pixel) \
+	{ \
+	long a; \
+	long b; \
+	old = pixel; \
+	a = 63 - cover; \
+	b = 63 - old; \
+	a = 0xf82 - a * a; \
+	b = 0xf82 - b * b; \
+	pixel = (unsigned char)((cover * a + old * b) / (a + b)); \
+	}
 
 // From the crossing after 'first', finds the one at which the winding number is back to zero.
 #define FIND_SPAN_KEYS(key0, key1) \
@@ -199,6 +206,9 @@ __forceinline unsigned char BlendCover(unsigned char pixel, int cover)
 
 // Rows are numbered upwards from the baseline, the bitmap starts with the top row.
 #define ROW_OFFSET(row) ((height - 1 - (row) + bottom) * rowBytes)
+
+// The same in the gray passes, where the original keeps height - 1 as a stored value (008AAC8E).
+#define GRAY_OFFSET(row) ((lastLine - (row) + bottom) * rowBytes)
 
 typedef void *(*AllocProc)(void *context, long size);
 
@@ -218,20 +228,20 @@ void RenderBitmap(ScanConverter *sc, int unused, unsigned char boundsOnly, Alloc
 		left -= 64;
 	long right = sc->maxX;
 	long bottom = sc->minY;
-	long top = sc->maxY;
+	long top26 = sc->maxY;
 	long centreX = (right + left) >> 1;
-	long centreY = (top + bottom) >> 1;
+	long centreY = (top26 + bottom) >> 1;
 	right += 64;
-	top += 64;
+	top26 += 64;
 	sc->left26 = left;
-	sc->top26 = top;
+	sc->top26 = top26;
 	left >>= 6;
 	right >>= 6;
-	top >>= 6;
 	bottom >>= 6;
 	sc->left = left;
 	sc->right = right;
 	sc->bottom = bottom;
+	long top = top26 >> 6;
 	sc->top = top;
 	long width = right - left;
 	long height = top - bottom;
@@ -255,14 +265,15 @@ void RenderBitmap(ScanConverter *sc, int unused, unsigned char boundsOnly, Alloc
 		((long *)bitmap)[i] = 0;
 	for (i <<= 2; i < size; i++)
 		bitmap[i] = 0;
-	if (sc->firstRow <= sc->lastRow && sc->lastRow >= sc->top)
-		sc->lastRow = sc->top - 1;
+	if (sc->firstRow <= sc->lastRow && sc->lastRow >= top)
+		sc->lastRow = top - 1;
 
 	if (gray > 0)
 	{
+		long lastLine = height - 1;
 		position = sc->firstRow;
-		unsigned char *row = bitmap + ROW_OFFSET(position) - left;
-		for (; position <= sc->lastRow; position++)
+		unsigned char *row = bitmap + GRAY_OFFSET(position) - left;
+		for (; position <= sc->lastRow; position++, row -= rowBytes)
 		{
 			Crossing *second;
 			Crossing *first = sc->rows[position];
@@ -301,11 +312,11 @@ void RenderBitmap(ScanConverter *sc, int unused, unsigned char boundsOnly, Alloc
 					first = second->next;
 				} while (first && (second = first->next) != 0);
 			}
-			row -= rowBytes;
 		}
 
 		for (position = sc->firstColumn; position <= sc->lastColumn; position++)
 		{
+			unsigned char old;
 			long column = position - left;
 			unsigned char cover = 0;
 			unsigned char *last = 0;
@@ -325,28 +336,30 @@ void RenderBitmap(ScanConverter *sc, int unused, unsigned char boundsOnly, Alloc
 					y1 >>= 1;
 					long part1 = y1;
 					y1 >>= 6;
-					long offset = ROW_OFFSET(y0) + column;
+					long offset = GRAY_OFFSET(y0) + column;
 					if (last && last != &bitmap[offset])
 					{
-						*last = BlendCover(*last, cover);
+						BLEND_COVER(*last)
 						cover = 0;
 					}
 					if (y0 == y1)
 					{
-						cover += (unsigned char)(((part1 & 63) - (part0 & 63)) << 1);
+						cover += ((part1 & 63) - (part0 & 63)) << 1;
 						last = &bitmap[offset];
 					}
 					else
 					{
-						cover += (unsigned char)((63 - (part0 & 63)) << 1);
-						bitmap[offset] = BlendCover(bitmap[offset], cover);
-						last = &bitmap[ROW_OFFSET(y1) + column];
+						cover += (63 - (part0 & 63)) << 1;
+						BLEND_COVER(bitmap[offset])
 						cover = (unsigned char)((part1 & 63) << 1);
+						last = &bitmap[GRAY_OFFSET(y1) + column];
 					}
 					first = second->next;
 				} while (first && (second = first->next) != 0);
 				if (last)
-					*last = BlendCover(*last, cover);
+				{
+					BLEND_COVER(*last)
+				}
 			}
 		}
 
@@ -439,12 +452,12 @@ void RenderBitmap(ScanConverter *sc, int unused, unsigned char boundsOnly, Alloc
 								!(bitmap[ROW_OFFSET(position) + (column1 >> 3)] & (unsigned char)(0x80 >> (column1 & 7))))
 							{
 								long column = first->key >> 1;
-								long x1 = second->key >> 1;
+								x1 = second->key >> 1;
 								if (column > centreX)
-									column = column + x1 - 2;
+									column = (column + x1 - 2) >> 1;
 								else
-									column = column + x1 + 1;
-								column = (column >> 1 >> 6) - left;
+									column = (column + x1 + 1) >> 1;
+								column = (column >> 6) - left;
 								bitmap[ROW_OFFSET(position) + (column >> 3)] |= 0x80 >> (column & 7);
 								used = 1;
 							}
@@ -460,48 +473,49 @@ void RenderBitmap(ScanConverter *sc, int unused, unsigned char boundsOnly, Alloc
 			long used = 0;
 			for (position = sc->firstColumn + 1; position < sc->lastColumn; position++)
 			{
+				long column = position - left;
 				Crossing *second;
 				Crossing *first = sc->columns[position];
-				if (first && (second = first->next) != 0)
+				if (!first)
+					continue;
+				second = first->next;
+				if (!second)
+					continue;
+				winding = 0;
+				do
 				{
-					winding = 0;
-					do
+					long y0, y1;
+					FIND_SPAN_KEYS(y0, y1)
+					y0 >>= 1;
+					y1 >>= 1;
+					if (y1 - y0 < 64)
 					{
-						long y0, y1;
-						FIND_SPAN_KEYS(y0, y1)
-						y0 >>= 1;
-						y1 >>= 1;
-						if (y1 - y0 < 64)
+						long row0 = (y0 + y1 - 64) >> 7;
+						long row1 = row0 + 1;
+						if (row0 < bottom)
+							row0 = bottom;
+						if (row1 >= top)
+							row1 = top - 1;
+						if (!(bitmap[(column >> 3) + ROW_OFFSET(row0)] & (0x80 >> (column & 7))) &&
+							!(bitmap[(column >> 3) + ROW_OFFSET(row1)] & (0x80 >> (column & 7))))
 						{
-							long row0 = (y0 + y1 - 64) >> 7;
-							long row1 = row0 + 1;
-							if (row0 < bottom)
-								row0 = bottom;
-							if (row1 >= top)
-								row1 = top - 1;
-							if (!(bitmap[((position - left) >> 3) + ROW_OFFSET(row0)] & (0x80 >> ((position - left) & 7))) &&
-								!(bitmap[((position - left) >> 3) + ROW_OFFSET(row1)] & (0x80 >> ((position - left) & 7))))
-							{
-								row0 = first->key >> 1;
-								row1 = second->key >> 1;
-								if (row0 > centreY)
-									row0 = (row0 + row1 - 2) >> 1;
-								else
-									row0 = (row0 + row1 + 1) >> 1;
-								row0 >>= 6;
-								bitmap[((position - left) >> 3) + ROW_OFFSET(row0)] |= (0x80 >> ((position - left) & 7));
-								used = 1;
-							}
+							long middle = first->key >> 1;
+							row1 = second->key >> 1;
+							if (middle > centreY)
+								middle = (middle + row1 - 2) >> 1;
+							else
+								middle = (middle + row1 + 1) >> 1;
+							middle >>= 6;
+							long offset = ROW_OFFSET(middle);
+							bitmap[(column >> 3) + offset] |= (0x80 >> (column & 7));
+							used = 1;
 						}
-						first = second->next;
-					} while (first && (second = first->next) != 0);
-				}
+					}
+					first = second->next;
+				} while (first && (second = first->next) != 0);
 			}
 			sc->columnDropoutUsed |= used;
 		}
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// helpers-match: 008A9BD4 (file-static; integrated with their caller 008AAB3E once it matches)
-// improves: 008A9BD4 008AAB3E

@@ -39948,3 +39948,4 @@
 00000000 X ?PickQueriableOccupant@cSC4ViewInputControlQuery@@SA_NHHAAPAVcISC4Occupant@@PAVcISC4OccupantFilter@@@Z  # src/game/cSC4ViewInputControlQuery/GM1239_004C4C90_M.cpp
 00000000 X ?QueryDebugOutput@@YAXPBDZZ  # src/game/cSC4ViewInputControlQuery/GM1239_004C4C90_M.cpp
 00000000 X ?WriteDetailedDebugInfo@cSC4ViewInputControlQuery@@SAXHH@Z  # src/game/cSC4ViewInputControlQuery/GM1239_004C4C90_M.cpp
+00000000 X ?RenderBitmap@@YAXPAUScanConverter@@HEP6APAXPAXJ@Z1HPAEH@Z  # src/o1/_unsorted/SUB12311636_008AAB3E_MU.cpp

@@ -75277,6 +75277,7 @@ _Adj_6a6e40
 _Adv_89d610
 _Alloc
 _Alloc66
+_AllocCache
 _AllocCache_008A9DD3
 _AllocMem_008A9DD3
 _AllocZ

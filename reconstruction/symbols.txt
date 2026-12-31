@@ -62448,3 +62448,4 @@
 00B43D28 D ?gLandfillDeveloper@@3PAVcISC4LandfillDeveloper@@A
 00B43D94 D ?gPlumbingSimulator@@3PAVcISC4PlumbingSimulator@@A
 00B43DA0 D ?gPowerSimulator@@3PAVcISC4PowerSimulator@@A
+0089A822 F _AllocCache

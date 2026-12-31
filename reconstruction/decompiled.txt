@@ -42319,3 +42319,5 @@
 00A927F0 13 rdata  # ??_C@_0BD@PGBMIPEJ@Query?5extra2?3?5none?$AA@  src/game/cSC4ViewInputControlQuery/GM1239_004C4C90_M.cpp
 00A92804 12 rdata  # ??_C@_0BC@LEJKNKCJ@Query?5extra?3?5none?$AA@  src/game/cSC4ViewInputControlQuery/GM1239_004C4C90_M.cpp
 00B21850 4 bss  # _gQueryDebugStream  src/game/cSC4ViewInputControlQuery/GM1239_004C4C90_M.cpp
+008A9BD4 1FF text  # ?FindBounds@@YAXPAUScanConverter@@@Z  src/o1/_unsorted/SUB12311636_008AAB3E_MU.cpp
+008AAB3E 8ED text  # ?RenderBitmap@@YAXPAUScanConverter@@HEP6APAXPAXJ@Z1HPAEH@Z  src/o1/_unsorted/SUB12311636_008AAB3E_MU.cpp
