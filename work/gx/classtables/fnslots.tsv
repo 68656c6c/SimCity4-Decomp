@@ -2175,13 +2175,13 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 004A1DB0	00A8F928	18	cSC4PropManager	0			
 004A1F30	00A8F928	19	cSC4PropManager	0			
 004A1E70	00A8F928	20	cSC4PropManager	0		cSC4PropManager::AddCityProp(unsigned long, float const*, int)	anchor
-004A38F0	00A8F928	21	cSC4PropManager	0		cSC4PropManager::AddCityProp(cISC4Occupant*)	aligned
+004A38F0	00A8F928	21	cSC4PropManager	0	cISC4PropManager::RemoveCityProps(const SC4Rect < float >&)		aligned	gzcom; was cSC4PropManager::AddCityProp(cISC4Occupant*)
 004A3850	00A8F928	22	cSC4PropManager	0		cSC4PropManager::RemoveCityProps(SC4Rect<long> const&)	anchor (paired in a round)
 004A1FD0	00A8F928	23	cSC4PropManager	0	cISC4PropManager::GetLotProps(SC4List < cISC4Occupant* >&, int, int)		aligned	gzcom; was cSC4PropManager::RemoveCityProps(SC4Rect<float> const&)
 004A3240	00A8F928	24	cSC4PropManager	0		cSC4PropManager::GetLotProps(ilist<cISC4Occupant*>&, cISC4Lot*)	anchor
 004A20C0	00A8F928	25	cSC4PropManager	0	cISC4PropManager::AddLotProp(cISC4Lot*, cISC4Occupant*)		aligned	gzcom; was cSC4PropManager::GetLotProps(ilist<cISC4Occupant*>&, int, int)
 004A2670	00A8F928	26	cSC4PropManager	0		cSC4PropManager::AddLotProp(unsigned long, float const*, int)	anchor
-004A3AF0	00A8F928	27	cSC4PropManager	0		cSC4PropManager::AddLotProp(cISC4Lot*, cISC4Occupant*)	aligned
+004A3AF0	00A8F928	27	cSC4PropManager	0	cISC4PropManager::RemoveLotProps(int, int)		aligned	gzcom; was cSC4PropManager::AddLotProp(cISC4Lot*, cISC4Occupant*)
 004A3A50	00A8F928	28	cSC4PropManager	0		cSC4PropManager::RemoveLotProps(cISC4Lot*)	anchor
 004A27B0	00A8F928	29	cSC4PropManager	0		cSC4PropManager::RemovePropA(cISC4Occupant*)	anchor
 004A1F90	00A8F928	30	cSC4PropManager	0			
@@ -2372,11 +2372,11 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 004B1090	00A8FED8	5	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::HandleTuningParametersChanged()	anchor
 004AE200	00A8FED8	6	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::ChooseWeightedEdge(float const*, unsigned char*)	anchor
 004AE190	00A8FED8	7	cSC4TrafficNetworkMap	0			
-004B0B20	00A8FED8	8	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::FindNetworkTile(int, int, float, float) const	anchor
+004B0B20	00A8FED8	8	cSC4TrafficNetworkMap	0			anchor	misfit; was cSC4TrafficNetworkMap::FindNetworkTile(int, int, float, float) const
 004AF970	00A8FED8	9	cSC4TrafficNetworkMap	0			
 004AE160	00A8FED8	10	cSC4TrafficNetworkMap	0			
 004AE140	00A8FED8	11	cSC4TrafficNetworkMap	0			
-004AFA10	00A8FED8	12	cSC4TrafficNetworkMap	0			
+004AFA10	00A8FED8	12	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::FindNetworkTile(int, int, float, float) const		order; was blank
 004B3AC0	00A8FED8	13	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::GetTileInfoAtCell(int, int) const	anchor
 004AE0C0	00A8FED8	14	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::SafeGetTileInfoAtCell(int, int) const	anchor
 004AF7C0	00A8FED8	15	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::GetTileInfoAtNeighborEdge(cISC4NetworkOccupant*, unsigned char, bool, cISC4PathInfo::tPathType) const	anchor
@@ -2389,8 +2389,8 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 004B28C0	00A8FED8	22	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::GetAutomataCount(cISC4NetworkOccupant*, cISC4PathInfo::tPathType)	anchor (paired in a round)	order; was cSC4TrafficNetworkMap::GetAutomataCount(cISC4NetworkOccupant*, cISC4AutomataManager::PopulateLayer, cISC4PathInfo::tPathType, unsigned char, unsigned char)
 004B4CF0	00A8FED8	23	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::GetAutomataCount(cISC4NetworkOccupant*, cISC4AutomataManager::PopulateLayer, unsigned long)	anchor (paired in a round)
 004AE1D0	00A8FED8	24	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::GetAutomataCount(cISC4NetworkOccupant*, cISC4AutomataManager::PopulateLayer, cISC4PathInfo::tPathType, unsigned char, unsigned char)	anchor (paired in a round)	order; was cSC4TrafficNetworkMap::GetAutomataCount(cISC4NetworkOccupant*, cISC4PathInfo::tPathType)
-004B2A20	00A8FED8	25	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::GetSurroundingRoads(std::vector<cISC4NetworkOccupant*, std::allocator<cISC4NetworkOccupant*> >&, cISC4Occupant*, int, int, unsigned long)	anchor (paired in a round)
-004B2D10	00A8FED8	26	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::GetSurroundingRoads(std::vector<cISC4NetworkOccupant*, std::allocator<cISC4NetworkOccupant*> >&, SC4Rect<long> const&, int, int, unsigned long)	anchor (paired in a round)
+004B2A20	00A8FED8	25	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::GetSurroundingRoads(std::vector<cISC4NetworkOccupant*, std::allocator<cISC4NetworkOccupant*> >&, SC4Rect<long> const&, int, int, unsigned long)	anchor (paired in a round)	order; was cSC4TrafficNetworkMap::GetSurroundingRoads(std::vector<cISC4NetworkOccupant*, std::allocator<cISC4NetworkOccupant*> >&, cISC4Occupant*, int, int, unsigned long)
+004B2D10	00A8FED8	26	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::GetSurroundingRoads(std::vector<cISC4NetworkOccupant*, std::allocator<cISC4NetworkOccupant*> >&, cISC4Occupant*, int, int, unsigned long)	anchor (paired in a round)	order; was cSC4TrafficNetworkMap::GetSurroundingRoads(std::vector<cISC4NetworkOccupant*, std::allocator<cISC4NetworkOccupant*> >&, SC4Rect<long> const&, int, int, unsigned long)
 004B0000	00A8FED8	27	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::GetAutomataCountForLane(cISC4NetworkOccupant*, unsigned long)	anchor
 004AE090	00A8FED8	28	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::ConnectionExists(cISC4NetworkOccupant*, unsigned char, unsigned char, cISC4PathInfo::tPathType) const	anchor (paired in a round)	order; was cSC4TrafficNetworkMap::ConnectionExists(int, int, unsigned char, unsigned char, cISC4PathInfo::tPathType) const
 004AE030	00A8FED8	29	cSC4TrafficNetworkMap	0		cSC4TrafficNetworkMap::ConnectionExists(int, int, unsigned char, unsigned char, cISC4PathInfo::tPathType) const	anchor (paired in a round)	order; was cSC4TrafficNetworkMap::ConnectionExists(cISC4NetworkOccupant*, unsigned char, unsigned char, cISC4PathInfo::tPathType) const
@@ -8121,8 +8121,8 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 00690330	00AB0908	24	cSC4BudgetSimulator	0		cSC4BudgetSimulator::ShowBudgetWindow()	anchor
 006951A0	00AB0908	25	cSC4BudgetSimulator	0		cSC4BudgetSimulator::CreateDepartmentBudget(unsigned long, unsigned long)	anchor
 00692BA0	00AB0908	26	cSC4BudgetSimulator	0		cSC4BudgetSimulator::RemoveDepartmentBudget(unsigned long)	anchor
-00691B50	00AB0908	27	cSC4BudgetSimulator	0		cSC4BudgetSimulator::GetDepartmentBudget(unsigned long)	anchor (paired in a round)
-00691000	00AB0908	28	cSC4BudgetSimulator	0		cSC4BudgetSimulator::GetDepartmentBudget(cIGZString const&)	anchor (paired in a round)
+00691B50	00AB0908	27	cSC4BudgetSimulator	0		cSC4BudgetSimulator::GetDepartmentBudget(cIGZString const&)	anchor (paired in a round)	order; was cSC4BudgetSimulator::GetDepartmentBudget(unsigned long)
+00691000	00AB0908	28	cSC4BudgetSimulator	0		cSC4BudgetSimulator::GetDepartmentBudget(unsigned long)	anchor (paired in a round)	order; was cSC4BudgetSimulator::GetDepartmentBudget(cIGZString const&)
 00694990	00AB0908	29	cSC4BudgetSimulator	0		cSC4BudgetSimulator::GetAllGroups(std::vector<cISC4BudgetSimulator::BudgetGroupInfo, std::allocator<cISC4BudgetSimulator::BudgetGroupInfo> >&)	anchor
 00695160	00AB0908	30	cSC4BudgetSimulator	0		cSC4BudgetSimulator::SetGroupName(unsigned long, cRZString&)	anchor
 00691D00	00AB0908	31	cSC4BudgetSimulator	0		cSC4BudgetSimulator::GetDepartmentBudgetsInGroup(unsigned long, std::vector<cISC4DepartmentBudget*, std::allocator<cISC4DepartmentBudget*> >&)	anchor
@@ -8178,8 +8178,8 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 006956A0	00AB0AF8	6	cSC4BuildingDevelopmentSimulator	0		cSC4BuildingDevelopmentSimulator::AddNewBuildingOccupant(unsigned long, int, int, int)	anchor (paired in a round)	order; was cSC4BuildingDevelopmentSimulator::AddNewBuildingOccupant(cISC4BuildingOccupant*)
 00698DE0	00AB0AF8	7	cSC4BuildingDevelopmentSimulator	0		cSC4BuildingDevelopmentSimulator::AddNewBuildingOccupant(unsigned long, float*, int)	anchor (paired in a round)
 00695740	00AB0AF8	8	cSC4BuildingDevelopmentSimulator	0		cSC4BuildingDevelopmentSimulator::AddNewBuildingOccupant(cISC4BuildingOccupant*)	aligned	order; was cSC4BuildingDevelopmentSimulator::AddNewBuildingOccupant(unsigned long, int, int, int)
-006AFC80	00AB0AF8	9	cSC4BuildingDevelopmentSimulator	0		cSC4BuildingDevelopmentSimulator::GetCostOfOccupantDemolition(cISC4BuildingOccupant*, unsigned long)	aligned
-00695700	00AB0AF8	10	cSC4BuildingDevelopmentSimulator	0		cSC4BuildingDevelopmentSimulator::GetAllBuildingTypes(unsigned long*, unsigned long&)	anchor (paired in a round)
+006AFC80	00AB0AF8	9	cSC4BuildingDevelopmentSimulator	0	cISC4BuildingDevelopmentSimulator::GetCostOfOccupantDemolition(cISC4FoundationOccupant*, unsigned int)		aligned	gzcom; was cSC4BuildingDevelopmentSimulator::GetCostOfOccupantDemolition(cISC4BuildingOccupant*, unsigned long)
+00695700	00AB0AF8	10	cSC4BuildingDevelopmentSimulator	0		cSC4BuildingDevelopmentSimulator::GetCostOfOccupantDemolition(cISC4BuildingOccupant*, unsigned long)	anchor (paired in a round)	order; was cSC4BuildingDevelopmentSimulator::GetAllBuildingTypes(unsigned long*, unsigned long&)
 00697C50	00AB0AF8	11	cSC4BuildingDevelopmentSimulator	0		cSC4BuildingDevelopmentSimulator::GetAllBuildingTypes(std::vector<unsigned long, std::allocator<unsigned long> >&)	anchor (paired in a round)
 00697B80	00AB0AF8	12	cSC4BuildingDevelopmentSimulator	0	cISC4BuildingDevelopmentSimulator::GetAllBuildingTypes(unsigned int*, unsigned int&)		anchor (paired in a round)	gzcom; was cSC4BuildingDevelopmentSimulator::GetAllBuildingFamilyTypes(std::vector<unsigned long, std::allocator<unsigned long> >&)
 00697D10	00AB0AF8	13	cSC4BuildingDevelopmentSimulator	0	cISC4BuildingDevelopmentSimulator::GetAllBuildingFamilyTypes(SC4Vector < unsigned int >&)		anchor (paired in a round)	gzcom; was cSC4BuildingDevelopmentSimulator::GetBuildingKeyFromType(unsigned long, cGZPersistResourceKey&)
@@ -9146,7 +9146,7 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 006E0E70	00AB2490	25	cSC4PoliceSimulator	0		cSC4PoliceSimulator::GetStationEfficiency(cISC4Occupant*)	anchor
 006E1390	00AB2490	26	cSC4PoliceSimulator	0		cSC4PoliceSimulator::GetTotalDispatchCount()	anchor
 006E0A00	00AB2490	27	cSC4PoliceSimulator	0		cSC4PoliceSimulator::ResetUnjailedCriminals()	anchor
-006E0AC0	00AB2490	28	cSC4PoliceSimulator	0		cSC4PoliceSimulator::GetJailCapacity()	anchor (paired in a round)
+006E0AC0	00AB2490	28	cSC4PoliceSimulator	0	cISC4PoliceSimulator::GetJailCapacity(cISC4Occupant*)		anchor (paired in a round)	gzcom; was cSC4PoliceSimulator::GetJailCapacity()
 0043FD10	00AB2490	29	cSC4PoliceSimulator	0	cISC4PoliceSimulator::GetJailCapacity()		anchor	gzcom; was cSC4PoliceSimulator::GetJailPopulation()
 00762700	00AB2490	30	cSC4PoliceSimulator	0	cISC4PoliceSimulator::GetJailPopulation()		anchor	gzcom; was cSC4PoliceSimulator::GetCriminalCount()
 00423650	00AB2490	31	cSC4PoliceSimulator	0	cISC4PoliceSimulator::GetCriminalCount()			gzcom; was blank
@@ -9828,8 +9828,8 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 0073E990	00AB3B00	4	cSTESurfaceWater	0		cSTESurfaceWater::Shutdown()	anchor
 0073D200	00AB3B00	5	cSTESurfaceWater	0		cSTESurfaceWater::GetWaterDepthAtVertex(long) const	anchor
 0073D210	00AB3B00	6	cSTESurfaceWater	0		cSTESurfaceWater::GetWaterDepthForCell(long, long) const	anchor
-0073CEF0	00AB3B00	7	cSTESurfaceWater	0		cSTESurfaceWater::IsNavigable(long, long, int, cISC4Lot*) const	anchor (paired in a round)
-0073EBF0	00AB3B00	8	cSTESurfaceWater	0		cSTESurfaceWater::IsNavigable(cS3DVector3, int, cISC4Lot*) const	anchor (paired in a round)
+0073CEF0	00AB3B00	7	cSTESurfaceWater	0		cSTESurfaceWater::IsNavigable(cS3DVector3, int, cISC4Lot*) const	anchor (paired in a round)	order; was cSTESurfaceWater::IsNavigable(long, long, int, cISC4Lot*) const
+0073EBF0	00AB3B00	8	cSTESurfaceWater	0		cSTESurfaceWater::IsNavigable(long, long, int, cISC4Lot*) const	anchor (paired in a round)	order; was cSTESurfaceWater::IsNavigable(cS3DVector3, int, cISC4Lot*) const
 0068D1C0	00AB3B00	9	cSTESurfaceWater	0		cSTESurfaceWater::GetBodyOfWaterMap() const	aligned
 0073D4F0	00AB3B00	10	cSTESurfaceWater	0		cSTESurfaceWater::AltitudeAtWhichFloodingWillOccur(int, int) const	anchor
 0073D7C0	00AB3B00	11	cSTESurfaceWater	0		cSTESurfaceWater::GetWaterVelocity(int, int) const	anchor
@@ -13037,8 +13037,8 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 0089288B	00AC5290	6	cRZCursorManager	0	cIGZCursorManager::AddCursor(cIGZCursor*, unsigned int)		anchor	gzcom; was cRZCursorManager::RemoveCursor(unsigned long)
 00892149	00AC5290	7	cRZCursorManager	0	cIGZCursorManager::RemoveCursor(unsigned int)		anchor (paired in a round)	gzcom; was cRZCursorManager::GetCursor()
 009DB37A	00AC5290	8	cRZCursorManager	0	cIGZCursorManager::GetCursor()		aligned	gzcom; was cRZCursorManager::GetCursor(unsigned long)
-0089217F	00AC5290	9	cRZCursorManager	0		cRZCursorManager::SetCursor(cIGZCursor*)	anchor (paired in a round)
-00891E9F	00AC5290	10	cRZCursorManager	0		cRZCursorManager::SetCursor(unsigned long)	anchor (paired in a round)
+0089217F	00AC5290	9	cRZCursorManager	0	cIGZCursorManager::GetCursor(unsigned int)		anchor (paired in a round)	gzcom; was cRZCursorManager::SetCursor(cIGZCursor*)
+00891E9F	00AC5290	10	cRZCursorManager	0		cRZCursorManager::SetCursor(cIGZCursor*)	anchor (paired in a round)	order; was cRZCursorManager::SetCursor(unsigned long)
 00891E70	00AC5290	11	cRZCursorManager	0	cIGZCursorManager::SetCursor(unsigned int)		anchor	gzcom; was cRZCursorManager::PushAutoCursor(unsigned long)
 0089299E	00AC5290	12	cRZCursorManager	0	cIGZCursorManager::PushAutoCursor(unsigned int)		anchor	gzcom; was cRZCursorManager::PopAutoCursor()
 00892205	00AC5290	13	cRZCursorManager	0	cIGZCursorManager::PopAutoCursor()		anchor (paired in a round)	gzcom; was cRZCursorManager::AddCursor(cIGZString const&, unsigned long)
@@ -13464,9 +13464,9 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 009D41A1	00ACC310	6	cRZRadio	28		cRZRadio::GetRadioSound()	aligned
 008D3DC6	00ACC310	7	cRZRadio	28		cRZRadio::PlaySong(cRZString const&)	anchor
 008D312A	00ACC310	8	cRZRadio	28		cRZRadio::PlayNextSong(bool)	anchor
-008D3025	00ACC310	9	cRZRadio	28		cRZRadio::GetCurrentStation(unsigned long&)	anchor (paired in a round)
-008D300B	00ACC310	10	cRZRadio	28		cRZRadio::GetCurrentStation(char*)	anchor (paired in a round)
-008D484A	00ACC310	11	cRZRadio	28		cRZRadio::GetStation(unsigned long)	anchor (paired in a round)
+008D3025	00ACC310	9	cRZRadio	28		cRZRadio::GetCurrentStation(char*)	anchor (paired in a round)	order; was cRZRadio::GetCurrentStation(unsigned long&)
+008D300B	00ACC310	10	cRZRadio	28		cRZRadio::GetCurrentStation(unsigned long&)	anchor (paired in a round)	order; was cRZRadio::GetCurrentStation(char*)
+008D484A	00ACC310	11	cRZRadio	28	cIGZRadio::GetStation(const char*)		anchor (paired in a round)	gzcom; was cRZRadio::GetStation(unsigned long)
 008D3048	00ACC310	12	cRZRadio	28	cIGZRadio::GetStation(unsigned int)		anchor	gzcom; was cRZRadio::SetStation(unsigned long)
 008D490B	00ACC310	13	cRZRadio	28	cIGZRadio::SetStation(const char*, intptr_t*)		anchor (paired in a round)	gzcom; was cRZRadio::GetStation(char const*)
 008D3066	00ACC310	14	cRZRadio	28	cIGZRadio::SetStation(unsigned int)		aligned	gzcom; was cRZRadio::SetStation(char const*, cIGZRadio::FadeOptions const*)
@@ -13475,8 +13475,8 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 008D30C7	00ACC310	17	cRZRadio	28		cRZRadio::GetStationCount()	anchor
 008D2BED	00ACC310	18	cRZRadio	28		cRZRadio::IsStationAvailable(char const*)	anchor
 008D38E5	00ACC310	19	cRZRadio	28		cRZRadio::AddStation(cIGZRadioStation*)	anchor
-008D2BC9	00ACC310	20	cRZRadio	28		cRZRadio::RemoveStation(cIGZRadioStation*, bool)	anchor (paired in a round)
-008D33FF	00ACC310	21	cRZRadio	28		cRZRadio::RemoveStation(char const*, bool)	anchor (paired in a round)
+008D2BC9	00ACC310	20	cRZRadio	28		cRZRadio::RemoveStation(char const*, bool)	anchor (paired in a round)	order; was cRZRadio::RemoveStation(cIGZRadioStation*, bool)
+008D33FF	00ACC310	21	cRZRadio	28		cRZRadio::RemoveStation(cIGZRadioStation*, bool)	anchor (paired in a round)	order; was cRZRadio::RemoveStation(char const*, bool)
 008D3733	00ACC310	22	cRZRadio	28		cRZRadio::RemoveAllStations(bool)	anchor
 008D2F21	00ACC310	23	cRZRadio	28		cRZRadio::TurnOn(bool)	anchor
 008D2B70	00ACC310	24	cRZRadio	28		cRZRadio::IsOn()	anchor
@@ -13509,7 +13509,7 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 008D365B	00ACC3C0	10	cRZRadio	0	cIGZSystemService::OnTick	cRZRadio::OnTick(unsigned long)	anchor
 0091559A	00ACC3C0	11	cRZRadio	0	cIGZSystemService::OnIdle	cRZSystemService::OnIdle(unsigned long)	aligned
 009D4714	00ACC3C0	12	cRZRadio	0	cIGZSystemService::GetServiceTickPriority	cIGZSystemService::GetServiceTickPriority()	aligned
-008D3651	00ACC3C0	13	cRZRadio	0		cRZSystemService::GetServiceTickPriority() const	aligned
+008D3651	00ACC3C0	13	cRZRadio	0			aligned	misfit; was cRZSystemService::GetServiceTickPriority() const
 009B1F7A	00ACC3C0	14	cRZRadio	0		cRZRadio::SetSoundSystem(cIGZSndSys*)	aligned
 008D366C	00ACC3C0	15	cRZRadio	0		cRZRadio::IsFading()	aligned
 008D49F8	00ACC3C0	16	cRZRadio	0		cRZRadio::SetupDiskStations()	anchor
@@ -15144,8 +15144,8 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 00938527	00AD2718	3	cHitControlGroup	0		cHitControlGroup::AddTrack(long)	anchor
 009CFA36	00AD2718	4	cHitControlGroup	0		cHitControlGroup::AsIGZSnd()	aligned
 009387CD	00AD2718	5	cHitControlGroup	0		cHitControlGroup::~cHitControlGroup()	anchor (paired in a round)
-009378BC	00AD2718	6	cHitControlGroup	0		cHitControlGroup::SetRegisterVal(long, long)	aligned
-0093877E	00AD2718	7	cHitControlGroup	0		cHitControlGroup::GetRegisterVal(long) const	aligned
+009378BC	00AD2718	6	cHitControlGroup	0		cHitControlGroup::SetRegisterVal(long, long, bool)	aligned	order; was cHitControlGroup::SetRegisterVal(long, long)
+0093877E	00AD2718	7	cHitControlGroup	0		cHitControlGroup::SetRegisterVal(long, long)	aligned	order; was cHitControlGroup::GetRegisterVal(long) const
 0090CE9E	00AD2718	8	cHitControlGroup	0			anchor (paired in a round)	misfit; was cHitControlGroup::SetDataSource(cIGZSndDataSource*, cIGZSnd::SndStreamingType)
 0093878E	00AD2718	9	cHitControlGroup	0		cHitControlGroup::SetPitch(long)	aligned
 0093877E	00AD2718	10	cHitControlGroup	0			aligned	misfit; was cHitControlGroup::SetPosition(long, long, long)
@@ -15705,11 +15705,11 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 00943C46	00AD4648	8	cHitList	0		cHitList::Choose()	anchor
 0094067A	00AD4648	9	cHitList	0		cHitList::NumItems() const	anchor (paired in a round)
 0093877E	00AD4648	10	cHitList	0		cHitList::GetValueByIndex(unsigned long, cIGZVariant**) const	aligned
-00943A9B	00AD4648	11	cHitList	0		cHitList::SetValueByIndex(unsigned long, cIGZVariant const&)	anchor (paired in a round)
+00943A9B	00AD4648	11	cHitList	0		cHitList::GetValueByIndex(unsigned long, long*) const	anchor (paired in a round)	order; was cHitList::SetValueByIndex(unsigned long, cIGZVariant const&)
 0093877E	00AD4648	12	cHitList	0		cHitList::GetValueByIndex(unsigned long, cIGZString&) const	aligned
-0093877E	00AD4648	13	cHitList	0		cHitList::GetValueByIndex(unsigned long, long*) const	aligned
-00943B07	00AD4648	14	cHitList	0		cHitList::SetValueByIndex(unsigned long, cIGZString const&)	anchor (paired in a round)
-0093877E	00AD4648	15	cHitList	0		cHitList::SetValueByIndex(unsigned long, long)	aligned
+0093877E	00AD4648	13	cHitList	0			aligned	misfit; was cHitList::GetValueByIndex(unsigned long, long*) const
+00943B07	00AD4648	14	cHitList	0		cHitList::SetValueByIndex(unsigned long, long)	anchor (paired in a round)	order; was cHitList::SetValueByIndex(unsigned long, cIGZString const&)
+0093877E	00AD4648	15	cHitList	0			aligned	misfit; was cHitList::SetValueByIndex(unsigned long, long)
 00943B71	00AD4648	16	cHitList	0		cHitList::RemoveByIndex(unsigned long)	anchor (paired in a round)
 00943BE5	00AD4648	17	cHitList	0		cHitList::~cHitList()	anchor
 009D7E63	00AD4648	18	cHitList	0		cHitList::GetRefCount() const	aligned
@@ -16666,7 +16666,7 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 0096DF8D	00AD87D0	5	cGZDBSegmentPackedFile	0	cIGZDBSegmentPackedFile::Shutdown	cGZDBSegmentPackedFile::Shutdown()	aligned
 009676D2	00AD87D0	6	cGZDBSegmentPackedFile	0	cIGZDBSegmentPackedFile::GetFileStartingOffset	cGZDBSegmentPackedFile::GetFileStartingOffset() const	aligned
 0096DFD7	00AD87D0	7	cGZDBSegmentPackedFile	0	cIGZDBSegmentPackedFile::SetFileStartingOffset	cGZDBSegmentPackedFile::SetFileStartingOffset(unsigned long)	anchor
-0096E980	00AD87D0	8	cGZDBSegmentPackedFile	0	cIGZDBSegmentPackedFile::GetPath	cGZDBSegmentPackedFile::SetPath(cIGZString const&)	anchor
+0096E980	00AD87D0	8	cGZDBSegmentPackedFile	0	cIGZDBSegmentPackedFile::GetPath(cIGZString&)		anchor	gzcom; was cGZDBSegmentPackedFile::SetPath(cIGZString const&)
 0096DFF0	00AD87D0	9	cGZDBSegmentPackedFile	0	cIGZDBSegmentPackedFile::SetPath		
 0096E02C	00AD87D0	10	cGZDBSegmentPackedFile	0	cIGZDBSegmentPackedFile::GetCurrentUserVersion	cGZDBSegmentPackedFile::GetCurrentUserVersion(unsigned long&, unsigned long&)	anchor
 0096E063	00AD87D0	11	cGZDBSegmentPackedFile	0	cIGZDBSegmentPackedFile::GetNextUserVersion	cGZDBSegmentPackedFile::GetNextUserVersion(unsigned long&, unsigned long&)	anchor
@@ -16942,7 +16942,7 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 00999165	00AD92F8	14	cGZDBSegmentDirectoryFiles	4	cIGZPersistDBSegment::GetSegmentID	cGZDBSegmentDirectoryFiles::SetSegmentID(unsigned long const&)	aligned
 00979312	00AD92F8	15	cGZDBSegmentDirectoryFiles	4	cIGZPersistDBSegment::SetSegmentID	cGZDBSegmentDirectoryFiles::GetRecordCount(cIGZPersistResourceKeyFilter*)	anchor
 00979338	00AD92F8	16	cGZDBSegmentDirectoryFiles	4	cIGZPersistDBSegment::GetRecordCount		
-00979A82	00AD92F8	18	cGZDBSegmentDirectoryFiles	4	cIGZPersistDBSegment::GetResourceKeyList_2	cGZPersistDBSegment::TestForRecord(cGZPersistResourceKey const&)	anchor
+00979A82	00AD92F8	18	cGZDBSegmentDirectoryFiles	4	cIGZPersistDBSegment::GetResourceKeyList(cIGZPersistResourceKeyList*, cIGZPersistResourceKeyFilter*)		anchor	gzcom; was cGZPersistDBSegment::TestForRecord(cGZPersistResourceKey const&)
 0097B4BD	00AD92F8	30	cGZDBSegmentDirectoryFiles	4		cGZDBSegmentDirectoryFiles::~cGZDBSegmentDirectoryFiles()	anchor (paired in a round)
 009792FF	00AD92F8	31	cGZDBSegmentDirectoryFiles	4		cGZDBSegmentDirectoryFiles::FinalRelease()	anchor
 00979D7B	00AD92F8	32	cGZDBSegmentDirectoryFiles	4		cGZDBSegmentDirectoryFiles::DoTestForRecord(cGZPersistResourceKey const&)	anchor
@@ -17105,7 +17105,7 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 00995D93	00AD98C0	14	cGZPersistDBSegmentMultiPackedFiles	0	cIGZPersistDBSegment::GetSegmentID()		aligned	gzcom; was cGZPersistDBSegmentMultiPackedFiles::SetSegmentID(unsigned long const&)
 0097E8CF	00AD98C0	15	cGZPersistDBSegmentMultiPackedFiles	0	cIGZPersistDBSegment::SetSegmentID(const unsigned int&)		anchor (paired in a round)	gzcom; was cGZPersistDBSegmentMultiPackedFiles::GetRecordCount(cIGZPersistResourceKeyFilter*)
 0097E8FF	00AD98C0	16	cGZPersistDBSegmentMultiPackedFiles	0	cIGZPersistDBSegment::GetRecordCount(cIGZPersistResourceKeyFilter*)		anchor (paired in a round)	gzcom; was cGZPersistDBSegmentMultiPackedFiles::GetResourceKeyList(cIGZPersistResourceKeyList*, cIGZPersistResourceKeyFilter*)
-0097E43D	00AD98C0	18	cGZPersistDBSegmentMultiPackedFiles	0		cGZPersistDBSegment::TestForRecord(cGZPersistResourceKey const&)	aligned
+0097E43D	00AD98C0	18	cGZPersistDBSegmentMultiPackedFiles	0	cIGZPersistDBSegment::GetResourceKeyList(cIGZPersistResourceKeyList*, cIGZPersistResourceKeyFilter*)		aligned	gzcom; was cGZPersistDBSegment::TestForRecord(cGZPersistResourceKey const&)
 0097EB09	00AD98C0	30	cGZPersistDBSegmentMultiPackedFiles	0		cGZPersistDBSegmentMultiPackedFiles::~cGZPersistDBSegmentMultiPackedFiles()	aligned
 0097E61C	00AD98C0	32	cGZPersistDBSegmentMultiPackedFiles	0		cGZPersistDBSegmentMultiPackedFiles::DoTestForRecord(cGZPersistResourceKey const&)	anchor
 0097E658	00AD98C0	33	cGZPersistDBSegmentMultiPackedFiles	0		cGZPersistDBSegmentMultiPackedFiles::DoGetRecordSize(cGZPersistResourceKey const&)	anchor
@@ -18195,7 +18195,7 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 00994FBB	00ADBA88	42	cGZWinIMEComposition	224		cGZWinIMEComposition::SetTextGutterY(unsigned long)	anchor
 00994FC6	00ADBA88	43	cGZWinIMEComposition	224		cGZWinIMEComposition::ResizeWindowForExactLineHeights()	anchor
 00994FD1	00ADBA88	44	cGZWinIMEComposition	224	cIGZWinTextEdit::GetText(char*, unsigned int*)		anchor (paired in a round)	gzcom; was cGZWinIMEComposition::GetText()
-0099502D	00ADBA88	45	cGZWinIMEComposition	224		cGZWinIMEComposition::GetTextLength()	anchor
+0099502D	00ADBA88	45	cGZWinIMEComposition	224	cIGZWinTextEdit::GetText(cIGZString&)		anchor	gzcom; was cGZWinIMEComposition::GetTextLength()
 00995022	00ADBA88	46	cGZWinIMEComposition	224	cIGZWinTextEdit::GetText()		anchor (paired in a round)	gzcom; was cGZWinIMEComposition::GetText(cIGZString&)
 00995038	00ADBA88	47	cGZWinIMEComposition	224	cIGZWinTextEdit::GetTextLength()		anchor (paired in a round)	gzcom; was cGZWinIMEComposition::GetText(char*, unsigned long&)
 00994FDC	00ADBA88	72	cGZWinIMEComposition	224		cGZWinIMEComposition::SetCaretPeriod(unsigned long)	anchor
@@ -18222,7 +18222,7 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 0099379E	00ADBBF0	19	cGZWinIMEComposition	0		cGZWinIMEComposition::SetTextGutterY(unsigned long)	anchor
 009937A9	00ADBBF0	20	cGZWinIMEComposition	0		cGZWinIMEComposition::ResizeWindowForExactLineHeights()	anchor
 009937B4	00ADBBF0	21	cGZWinIMEComposition	0			anchor (paired in a round)	misfit; was cGZWinIMEComposition::GetText()
-00994D07	00ADBBF0	22	cGZWinIMEComposition	0		cGZWinIMEComposition::GetTextLength()	anchor
+00994D07	00ADBBF0	22	cGZWinIMEComposition	0		cGZWinIMEComposition::GetText(cIGZString&)	anchor	order; was cGZWinIMEComposition::GetTextLength()
 009944F2	00ADBBF0	23	cGZWinIMEComposition	0			anchor (paired in a round)	misfit; was cGZWinIMEComposition::GetText(cIGZString&)
 00994CF8	00ADBBF0	24	cGZWinIMEComposition	0			anchor (paired in a round)	misfit; was cGZWinIMEComposition::GetText(char*, unsigned long&)
 009937BF	00ADBBF0	25	cGZWinIMEComposition	0		cGZWinIMEComposition::SetCompositionFlag(long)	anchor (paired in a round)
@@ -18417,7 +18417,7 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 009990EC	00ADC5F8	12	cGZWinGen	216	cIGZWinGen::SetBackgroundBitmap(cIGZBuffer*)		anchor (paired in a round)	gzcom; was cGZWinGen::SetBackgroundBitmap(cIGZWinGen::BGBltType, cIGZBuffer*)
 009990B0	00ADC5F8	13	cGZWinGen	216	cIGZWinGen::SetBackgroundBitmap(unsigned int, cIGZBuffer*)		anchor (paired in a round)	gzcom; was cGZWinGen::GetBackgroundBitmap(cIGZWinGen::BGBltType&, cIGZBuffer*&) const
 00999131	00ADC5F8	14	cGZWinGen	216	cIGZWinGen::GetBackgroundBitmap(cIGZBuffer**)		anchor (paired in a round)	gzcom; was cGZWinGen::SetBackgroundBitmap(cIGZBuffer*)
-0099911A	00ADC5F8	15	cGZWinGen	216		cGZWinGen::GetBackgroundBitmap(cIGZBuffer**) const	anchor (paired in a round)
+0099911A	00ADC5F8	15	cGZWinGen	216	cIGZWinGen::GetBackgroundBitmap(unsigned int&, cIGZBuffer**)		anchor (paired in a round)	gzcom; was cGZWinGen::GetBackgroundBitmap(cIGZBuffer**) const
 00999159	00ADC5F8	16	cGZWinGen	216		cGZWinGen::SetBackgroundBlitType(cIGZWinGen::BGBltType)	anchor
 0099914B	00ADC5F8	17	cGZWinGen	216		cGZWinGen::GetBackgroundBlitType(cIGZWinGen::BGBltType&) const	anchor
 0099A90B	00ADC5F8	18	cGZWinGen	216			
@@ -18932,10 +18932,10 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 009B12EF	00ADDD50	19	cGZWinBtn	0		cGZWinBtn::SetFont(cIGZFont*)	anchor (paired in a round)
 009B0507	00ADDD50	20	cGZWinBtn	0		cGZWinBtn::SetFontStyle(unsigned long)	anchor (paired in a round)
 009B0045	00ADDD50	21	cGZWinBtn	0		cGZWinBtn::GetFontStyle(unsigned long&)	anchor (paired in a round)
-009B0174	00ADDD50	22	cGZWinBtn	0		cGZWinBtn::SetFontColor(long, unsigned long)	anchor (paired in a round)
+009B0174	00ADDD50	22	cGZWinBtn	0		cGZWinBtn::SetFontColor(long, cRZColor)	anchor (paired in a round)	order; was cGZWinBtn::SetFontColor(long, unsigned long)
 009B014F	00ADDD50	23	cGZWinBtn	0	cIGZWinBtn::SetFontColor(int, unsigned int)		anchor (paired in a round)	gzcom; was cGZWinBtn::GetFontColor(long, unsigned long&) const
 009B0FF1	00ADDD50	24	cGZWinBtn	0	cIGZWinBtn::GetFontColor(int, cRZColor&)		anchor (paired in a round)	gzcom; was cGZWinBtn::SetFontColor(long, cRZColor)
-009B01AB	00ADDD50	25	cGZWinBtn	0		cGZWinBtn::GetFontColor(long, cRZColor&) const	anchor (paired in a round)
+009B01AB	00ADDD50	25	cGZWinBtn	0	cIGZWinBtn::GetFontColor(int, unsigned int&)		anchor (paired in a round)	gzcom; was cGZWinBtn::GetFontColor(long, cRZColor&) const
 009B01CC	00ADDD50	26	cGZWinBtn	0		cGZWinBtn::ClearFontColor(long)	anchor (paired in a round)
 009B1291	00ADDD50	27	cGZWinBtn	0		cGZWinBtn::SetCaptionStyle(long)	anchor (paired in a round)
 009B0034	00ADDD50	28	cGZWinBtn	0		cGZWinBtn::GetCaptionStyle(long&) const	anchor (paired in a round)
@@ -19333,7 +19333,7 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 009BCA09	00ADFA68	42	cGZWinTextEdit	216		cGZWinTextEdit::SetTextGutterY(unsigned long)	anchor
 009BE111	00ADFA68	43	cGZWinTextEdit	216		cGZWinTextEdit::ResizeWindowForExactLineHeights()	anchor
 009BE2DB	00ADFA68	44	cGZWinTextEdit	216	cIGZWinTextEdit::GetText(char*, unsigned int*)		anchor (paired in a round)	gzcom; was cGZWinTextEdit::GetText()
-0091880E	00ADFA68	45	cGZWinTextEdit	216		cGZWinTextEdit::GetTextLength()	anchor
+0091880E	00ADFA68	45	cGZWinTextEdit	216	cIGZWinTextEdit::GetText(cIGZString&)		anchor	gzcom; was cGZWinTextEdit::GetTextLength()
 009C32AC	00ADFA68	46	cGZWinTextEdit	216			
 00994A39	00ADFA68	47	cGZWinTextEdit	216			
 00994E8C	00ADFA68	48	cGZWinTextEdit	216	cIGZWinTextEdit::SetText(const cIGZString&, bool)			gzcom; was blank
@@ -19429,10 +19429,10 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 009C1E18	00AE0118	5	cGZWinText	216		cGZWinText::FitWindowToText(bool, bool)	anchor
 009BC171	00AE0118	6	cGZWinText	216		cGZWinText::GetWinTextFlag(long)	aligned
 009C1F89	00AE0118	7	cGZWinText	216		cGZWinText::SetWinTextFlag(long, bool)	anchor (paired in a round)
-009C1889	00AE0118	8	cGZWinText	216		cGZWinText::SetTextColor(unsigned long)	anchor (paired in a round)
-009C1864	00AE0118	9	cGZWinText	216		cGZWinText::GetTextColor(unsigned long&)	anchor (paired in a round)
-009C16C3	00AE0118	10	cGZWinText	216		cGZWinText::ClearTextColor()	anchor (paired in a round)
-009C1967	00AE0118	11	cGZWinText	216		cGZWinText::SetTextColor(cIGZWinText::tFontColorIdx, unsigned long)	anchor (paired in a round)
+009C1889	00AE0118	8	cGZWinText	216	cIGZWinText::SetTextColor(unsigned int, cRZColor)		anchor (paired in a round)	gzcom; was cGZWinText::SetTextColor(unsigned long)
+009C1864	00AE0118	9	cGZWinText	216		cGZWinText::SetTextColor(cIGZWinText::tFontColorIdx, unsigned long)	anchor (paired in a round)	order; was cGZWinText::GetTextColor(unsigned long&)
+009C16C3	00AE0118	10	cGZWinText	216		cGZWinText::SetTextColor(unsigned long)	anchor (paired in a round)	order; was cGZWinText::ClearTextColor()
+009C1967	00AE0118	11	cGZWinText	216	cIGZWinText::GetTextColor(unsigned int, cRZColor&)		anchor (paired in a round)	gzcom; was cGZWinText::SetTextColor(cIGZWinText::tFontColorIdx, unsigned long)
 009C1931	00AE0118	12	cGZWinText	216		cGZWinText::GetTextColor(cIGZWinText::tFontColorIdx, unsigned long&) const	anchor (paired in a round)
 009C16D1	00AE0118	13	cGZWinText	216	cIGZWinText::GetTextColor(unsigned int&)		anchor (paired in a round)	gzcom; was cGZWinText::SetTextColor(cIGZWinText::tFontColorIdx, cRZColor)
 009C198E	00AE0118	14	cGZWinText	216	cIGZWinText::ClearTextColor(unsigned int)		anchor (paired in a round)	gzcom; was cGZWinText::GetTextColor(cIGZWinText::tFontColorIdx, cRZColor&) const
@@ -19620,18 +19620,18 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 009C5C96	00AE0F18	10	cGZWinLineInput	216		cGZWinLineInput::IsFilled() const	anchor
 009C5CBD	00AE0F18	11	cGZWinLineInput	216		cGZWinLineInput::SetOutlineType(cIGZWinLineInput::tOutlineType)	anchor
 009BCB20	00AE0F18	12	cGZWinLineInput	216		cGZWinLineInput::GetOutlineType(cIGZWinLineInput::tOutlineType&) const	aligned
-009C5CAF	00AE0F18	13	cGZWinLineInput	216			anchor (paired in a round)	misfit; was cGZWinLineInput::SetOutlineColor(cIGZWinLineInput::tOutlineColorIdx, unsigned long)
-009C5CC9	00AE0F18	14	cGZWinLineInput	216		cGZWinLineInput::GetOutlineColor(cIGZWinLineInput::tOutlineColorIdx, unsigned long&) const	anchor
-009C5D0E	00AE0F18	15	cGZWinLineInput	216		cGZWinLineInput::SetOutline(bool)	anchor
-009C5C9A	00AE0F18	16	cGZWinLineInput	216		cGZWinLineInput::SetOutlineColor(unsigned long)	anchor (paired in a round)
+009C5CAF	00AE0F18	13	cGZWinLineInput	216		cGZWinLineInput::SetOutlineColor(unsigned long)	anchor (paired in a round)	order; was cGZWinLineInput::SetOutlineColor(cIGZWinLineInput::tOutlineColorIdx, unsigned long)
+009C5CC9	00AE0F18	14	cGZWinLineInput	216		cGZWinLineInput::SetOutlineColor(cIGZWinLineInput::tOutlineColorIdx, unsigned long)	anchor	order; was cGZWinLineInput::GetOutlineColor(cIGZWinLineInput::tOutlineColorIdx, unsigned long&) const
+009C5D0E	00AE0F18	15	cGZWinLineInput	216		cGZWinLineInput::GetOutlineColor(cIGZWinLineInput::tOutlineColorIdx, unsigned long&) const	anchor	order; was cGZWinLineInput::SetOutline(bool)
+009C5C9A	00AE0F18	16	cGZWinLineInput	216		cGZWinLineInput::SetOutline(bool)	anchor (paired in a round)	order; was cGZWinLineInput::SetOutlineColor(unsigned long)
 009C5D3C	00AE0F18	17	cGZWinLineInput	216		cGZWinLineInput::SetHighlightFillColor(unsigned long)	anchor
 009C5D68	00AE0F18	18	cGZWinLineInput	216		cGZWinLineInput::GetHighlightFillColor(unsigned long&) const	anchor
 009C5D86	00AE0F18	19	cGZWinLineInput	216		cGZWinLineInput::SetHighlightFillAlpha(float)	anchor
 009C5DC7	00AE0F18	20	cGZWinLineInput	216		cGZWinLineInput::GetHighlightFillAlpha(float&) const	anchor
 009C62EB	00AE0F18	21	cGZWinLineInput	216		cGZWinLineInput::GetText(cIGZString&) const	anchor
-009C6A7E	00AE0F18	22	cGZWinLineInput	216		cGZWinLineInput::SetText(cIGZString const&)	anchor (paired in a round)
+009C6A7E	00AE0F18	22	cGZWinLineInput	216		cGZWinLineInput::SetText(char*)	anchor (paired in a round)	order; was cGZWinLineInput::SetText(cIGZString const&)
 009C701E	00AE0F18	23	cGZWinLineInput	216		cGZWinLineInput::SetText(cIGZString const*)	anchor (paired in a round)
-009C5DFC	00AE0F18	24	cGZWinLineInput	216		cGZWinLineInput::SetText(char*)	anchor (paired in a round)
+009C5DFC	00AE0F18	24	cGZWinLineInput	216		cGZWinLineInput::SetText(cIGZString const&)	anchor (paired in a round)	order; was cGZWinLineInput::SetText(char*)
 009C62C9	00AE0F18	25	cGZWinLineInput	216		cGZWinLineInput::SetCursorLoc(unsigned long)	anchor
 009C48C0	00AE0F18	26	cGZWinLineInput	216		cGZWinLineInput::GetCursorLoc(unsigned long&) const	aligned
 009C5E01	00AE0F18	27	cGZWinLineInput	216		cGZWinLineInput::IsEditable() const	anchor

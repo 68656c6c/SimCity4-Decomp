@@ -39,6 +39,10 @@ try:
 except ImportError:
     rules = None
 
+# Is an ordinary function (not virtual, not library) that rests on one pair of a 64-bit Mac table usable at the rate of that pair? No: the rates
+# for ordinary functions come from few cases, judged mostly by other pairings of the same Mac port. Such a name stays "estimated".
+# Counts for both tables, names/mac64_pairs.tsv and mac64_pairs_2.tsv; True lets the rates decide. Raise model.VERSION with it.
+ORDINARY_MAC_PAIR_IS_ENOUGH = False
 OK, FAILED, USAGE, NOTHING = 0, 1, 2, 6
 SAY = {'original': 'an original name is available', 'shared': 'one body behind several functions, each with its own original name',
        'one user': 'right for one user of this body: the linker kept one body for equal functions, and it also stands elsewhere under another method',
@@ -85,7 +89,7 @@ def session():
 class App:
     def __init__(self):
         self.d = sources.load()
-        self.m = model.Model(self.d)
+        self.m = model.Model(self.d, ORDINARY_MAC_PAIR_IS_ENOUGH)
         self.bodies = records.Bodies(self.d.size)
         self.said, self.bad = records.load(self.bodies)
         for i, r in enumerate(session(), 1):

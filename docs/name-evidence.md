@@ -37,7 +37,7 @@ Sources that may have copied each other count as one group.
 | Library source, same bytes | `reconstruction/place/libs/ranges.txt` | the published source of each library, under its own licence |
 | Class table archive, Mac builds | `work/gx/classtables/` | in part GPL-3.0 (DeSCAi4, OpenSC4), in part symbols of the Mac build; see its [README](../work/gx/classtables/README.md) |
 | Mac x86 build | `work/gx/winmac.tsv` | our own pairing of functions; the names are symbols of the Mac build |
-| 64-bit Mac edition | `names/mac64_pairs.tsv` | pairing of 9,627 functions by alfrothull (issue #169); the names are symbols of Aspyr's version 1.2.1 |
+| 64-bit Mac edition | `names/mac64_pairs.tsv`, `mac64_pairs_2.tsv` | pairing of 9,619 and 3,677 functions by alfrothull (issue #169); the names are symbols of Aspyr's version 1.2.1 |
 | Header of the interface | `work/gx/classtables/interfaces.tsv` | gzcom-dll, LGPL-2.1 |
 | Texts and Lua registration | read from `work/reference.exe` | your own copy of the game |
 
@@ -57,6 +57,32 @@ The 64-bit table counts as follows:
 - It lists one Mac function per address. Where one body serves several functions, see below.
 - `source_file` is a candidate for the original translation unit. `show` prints it; nothing is moved because of it. The pairing used the files as a
   clue, so the table cannot prove them.
+
+### The second 64-bit table
+
+`names/mac64_pairs_2.tsv` pairs functions that had no usable name, so our judges cannot measure it. Each row has a class, and the name is trusted as
+far as alfrothull measured that class: a run that starts from the first table alone, compared with names known from other sources, plus a blind reading, where "undecided"
+counts here as wrong.
+
+| Class | Virtual functions | Ordinary functions: "estimated" at most |
+|---|---|---|
+| sure | 359 of 365, 98.4% | 52 of 54, 96.3%: estimated |
+| likely | 842 of 907, 92.8% | 62 of 67, 92.5%: estimated |
+| candidate | 404 of 474, 85.2%: open | 59 of 66, 89.4%: open |
+
+- **An ordinary function that rests on one pair of either 64-bit table stays "estimated"** and is not used for renaming, however good its class: the rates
+  come from few cases (54 and 67), judged mostly by the same Mac port. The setting is `ORDINARY_MAC_PAIR_IS_ENOUGH` in `tools/name_evidence.py`.
+- When another Mac pairing has the same name, the better of the two rates counts, not more. When another source has another name, the pair is `open`.
+- The checks in the executable still come first: if the arguments do not fit, the class does not help.
+- The judges are mostly other pairings of the same Mac port. The rates test the pairing. If the class must be right too, "likely" virtual functions
+  come to 90%.
+- 68 rows of the first table were corrected and 8 removed on 30 Dec 2026 (column `fix`). `names/measured.tsv` was made before that.
+
+Two more tables are for readers only; no tool uses them:
+
+- `names/mac64_variables.tsv`: 1,513 variables and constants. Right in blind readings: "sure" 118 of 120, "likely" 39 of 40, "candidate" 15 of 20
+  (only the first two may be used in sources). Where the clues say `inside` or `start unsure`, the address may not be the start of the object.
+- `names/mac64_several.tsv`: all Mac functions that fit where one body serves several functions (302 addresses, 1,173 rows).
 
 ## How often a name is right
 
@@ -85,7 +111,7 @@ Rarer situations have a grade with a stated reason instead of a rate (`NOTE` in 
 ## Limits
 
 - **No judge outside the Mac port knows ordinary game functions** (not virtual, not library). Where the 64-bit table and another Mac pairing agree, they
-  get the rate measured elsewhere. **An ordinary function that rests on the 64-bit table alone stays "estimated" until something judges that kind directly.**
+  get the rate measured elsewhere. **An ordinary function that rests on a 64-bit table alone stays "estimated" until something outside the Mac port judges that kind.**
   In support of the table: of 18 first names in the table that Lua also knows, 17 have the same words,
   and in a random sample of 26 first names read against the Windows code 21 fit, none was wrong and 5 could not be decided (one reader, a model).
 - 656 functions with a similar function in the Mac x86 build and a fitting class are not in the table. We estimate 88-99% right. They are "estimated" too.

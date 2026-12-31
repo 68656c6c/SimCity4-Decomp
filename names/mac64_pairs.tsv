@@ -1,7 +1,10 @@
 # Functions of the executable paired with the 64-bit Mac edition of SimCity 4 (Aspyr 1.2.1), by alfrothull (issue #169, 30 Dec 2026).
 # mac_name: symbol of the Mac program, written out; source_file: its file there, below SC4RH/RH_Merge/, a candidate for the original
 # translation unit only; score: strength of the pair in bits; clues: what the pairing used. How far it is trusted: docs/name-evidence.md
-va	mac_name	source_file	score	clues
+# fix: rows that alfrothull corrected on 30 Dec 2026, with the reason and the old name; score is empty there, and clues are those of the new name (reason: only the
+# reason speaks for it). The names of the four constructors and RZConvertToUint32A are not symbols of the 64-bit program.
+# Removed: 00455060 cSC4App::DoMessage, 00466A90 cSC4Demolition::DoDemolishOccupantEffect, 00621380 cSC4TileNeighborhoodCompact::GetMirrorImageEquivalent, 00621F30 cSC4TileRule::GetMirrorImageEquivalent, 007B3030 cSC4WinRegionView::GetRegionScreenRect, 007C10F0 cWinBMPView::SetBMPFromFile, 009A02D3 cGZWinFileBrowser::GetFileListLayout, 009DA71A cGZWinMgrW32::GZWinMsgPost.
+va	mac_name	source_file	score	clues	fix
 00407AD0	cSC4Advice::SetAdvisorID(int)	SC4000/SC4Advisors/source/SC4Advice.cpp	21	file,slot
 00407AE0	cSC4Advice::SetFlags(int, bool)	SC4000/SC4Advisors/source/SC4Advice.cpp	22	file,slot
 00407B70	cSC4Advice::CheckFlags(int) const	SC4000/SC4Advisors/source/SC4Advice.cpp	22	file,slot
@@ -494,7 +497,6 @@ va	mac_name	source_file	score	clues
 00454A60	cSC4App::PartialCloseCity()	SC4000/SC4000App/source/SC4AppLoadSave.cpp	103	callers,calls,constant,file
 00454C10	cSC4App::RequestCloseCity(bool)	SC4000/SC4000App/source/SC4AppLoadSave.cpp	86	calls,constant,file,slot
 00454E50	cSC4App::DoCityObliteration()	SC4000/SC4000App/source/SC4AppLoadSave.cpp	62	callers,calls,file
-00455060	cSC4App::DoMessage(cIGZWin*, cGZMessage&)	SC4000/SC4000App/source/SC4AppLoadSave.cpp	67	calls,constant,file
 004555F0	cSC4App::LoadCity(cRZString const&, cRZAutoRefCount<cISC4RegionalCity>*)	SC4000/SC4000App/source/SC4AppLoadSave.cpp	135	calls,constant,file,slot
 00455AE0	cSC4App::RequestSaveCity(bool, bool)	SC4000/SC4000App/source/SC4AppLoadSave.cpp	108	calls,constant,file,slot
 00455E20	cSC4App::SaveCity(cRZString const&, bool)	SC4000/SC4000App/source/SC4AppLoadSave.cpp	105	calls,constant,file
@@ -565,7 +567,6 @@ va	mac_name	source_file	score	clues
 00466730	cSC4DemolitionOccupantFilter::IsOccupantIncluded(cISC4Occupant*)	SC4000/SC4000App/source/SC4Demolition.cpp	100	calls,constant,file,slot
 00466950	cSC4Demolition::Release()	SC4000/SC4000App/source/SC4Demolition.cpp	22	file,slot
 00466980	cSC4Demolition::Shutdown()	SC4000/SC4000App/source/SC4Demolition.cpp	53	constant,file,slot
-00466A90	cSC4Demolition::DoDemolishOccupantEffect(cISC4Occupant*, unsigned int, cISC4Lot*, bool, int, int)	SC4000/SC4000App/source/SC4Demolition.cpp	61	calls,constant,file
 00466CD0	cSC4Demolition::ReadProperties()	SC4000/SC4000App/source/SC4Demolition.cpp	78	callers,calls,constant,file
 00466EF0	cSC4Demolition::Init()	SC4000/SC4000App/source/SC4Demolition.cpp	62	calls,constant,file,slot
 004670C0	cSC4Demolition::DemolishLots(bool, std::__1::list<cRZAutoRefCount<cISC4Lot>, std::__1::allocator<cRZAutoRefCount<cISC4Lot>>> const&, cISC4Demolition::PrivilegeType, unsigned int, bool, cISC4OccupantFilter*, long long*, std::__1::set<cRZAutoRefCount<cISC4Occupant>, std::__1::less<cISC4Occupant*>, std::__1::allocator<cRZAutoRefCount<cISC4Occupant>>>*)	SC4000/SC4000App/source/SC4Demolition.cpp	26	constant,file,slot
@@ -666,7 +667,7 @@ va	mac_name	source_file	score	clues
 00477130	cSC4LandfillOccupant::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4LandfillOccupant.cpp	54	constant,file,slot
 00477270	cSC4LandfillOccupant::cSC4LandfillOccupant(unsigned int, int)	SC4000/SC4000App/source/SC4LandfillOccupant.cpp	35	calls,constant,file
 00477350	cSC4LandfillOccupant::Write(cIGZOStream&) const	SC4000/SC4000App/source/SC4LandfillOccupant.cpp	37	calls,file,slot
-004774C0	GZCOM_CreatecSC4LandfillOccupant()	SC4000/SC4000App/source/SC4LandfillOccupant.cpp	42	calls,constant,file
+004774C0	cSC4LandfillOccupant::cSC4LandfillOccupant()	SC4000/SC4000App/source/SC4LandfillOccupant.cpp		reason	constructor, gets the object in ecx and fills it; a function that creates one has no parameters; was GZCOM_CreatecSC4LandfillOccupant()
 004777B0	cSC4LotConfiguration::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4LotConfiguration.cpp	21	file,slot
 004777F0	cSC4LotConfiguration::GetName(cIGZString&) const	SC4000/SC4000App/source/SC4LotConfiguration.cpp	21	file,slot
 00477820	cSC4LotConfiguration::GetSize(unsigned int&, unsigned int&) const	SC4000/SC4000App/source/SC4LotConfiguration.cpp	22	file,slot
@@ -929,11 +930,11 @@ va	mac_name	source_file	score	clues
 0049DB20	cSC4OccupantManager::StandardCityCellToPosition(int, int, float&, float&) const	SC4000/SC4000App/source/SC4OccupantManager.cpp	21	file,slot
 0049DB50	cSC4OccupantManager::GetOccupantManagerCellBounds(int&, int&, int&, int&) const	SC4000/SC4000App/source/SC4OccupantManager.cpp	21	file,slot
 0049DBA0	cSC4OccupantManager::GetBoundingCells(int, int, int (*) [2], int&)	SC4000/SC4000App/source/SC4OccupantManager.cpp	21	file,slot
-0049DCE0	cSC4OccupantManager::GetFirstOccupantByStandardCityCells(cISC4Occupant*&, int const*, int const*, unsigned int)	SC4000/SC4000App/source/SC4OccupantManager.cpp	21	file,slot
-0049DD40	cSC4OccupantManager::GetOccupantsByOccupantManagerCells(ilist<cISC4Occupant*>&, int const*, int const*, unsigned int, unsigned int)	SC4000/SC4000App/source/SC4OccupantManager.cpp	21	file,slot
-0049DD80	cSC4OccupantManager::GetOccupantsByStandardCityCells(ilist<cISC4Occupant*>&, int const*, int const*, unsigned int, unsigned int)	SC4000/SC4000App/source/SC4OccupantManager.cpp	21	file,slot
-0049DDC0	cSC4OccupantManager::IterateOccupantsByBBox(bool (*)(cISC4Occupant*, void*), void*, float const*, float const*, unsigned int)	SC4000/SC4000App/source/SC4OccupantManager.cpp	21	file,slot
-0049DE00	cSC4OccupantManager::IterateOccupants(bool (*)(cISC4Occupant*, void*), void*, int const*, int const*, unsigned int)	SC4000/SC4000App/source/SC4OccupantManager.cpp	21	file,slot
+0049DCE0	cSC4OccupantManager::GetFirstOccupantByStandardCityCell(cISC4Occupant*&, int, int, unsigned int)	SC4000/SC4000App/source/SC4OccupantManager.cpp		file,slot	overload order; was cSC4OccupantManager::GetFirstOccupantByStandardCityCells(cISC4Occupant*&, int const*, int const*, unsigned int)
+0049DD40	cSC4OccupantManager::GetOccupantsByBBox(ilist<cISC4Occupant*>&, float const*, float const*, unsigned int, unsigned int)	SC4000/SC4000App/source/SC4OccupantManager.cpp		file,slot	overload order; was cSC4OccupantManager::GetOccupantsByOccupantManagerCells(ilist<cISC4Occupant*>&, int const*, int const*, unsigned int, unsigned int)
+0049DD80	cSC4OccupantManager::GetOccupantsByOccupantManagerCells(ilist<cISC4Occupant*>&, int const*, int const*, unsigned int, unsigned int)	SC4000/SC4000App/source/SC4OccupantManager.cpp		file,slot	overload order; was cSC4OccupantManager::GetOccupantsByStandardCityCells(ilist<cISC4Occupant*>&, int const*, int const*, unsigned int, unsigned int)
+0049DDC0	cSC4OccupantManager::GetOccupantsByStandardCityCells(ilist<cISC4Occupant*>&, int const*, int const*, unsigned int, unsigned int)	SC4000/SC4000App/source/SC4OccupantManager.cpp		file,slot	overload order; was cSC4OccupantManager::IterateOccupantsByBBox(bool (*)(cISC4Occupant*, void*), void*, float const*, float const*, unsigned int)
+0049DE00	cSC4OccupantManager::IterateOccupantsByBBox(bool (*)(cISC4Occupant*, void*), void*, float const*, float const*, unsigned int)	SC4000/SC4000App/source/SC4OccupantManager.cpp		file,slot	overload order; was cSC4OccupantManager::IterateOccupants(bool (*)(cISC4Occupant*, void*), void*, int const*, int const*, unsigned int)
 0049DF80	cSC4OccupantManager::AddRef()	SC4000/SC4000App/source/SC4OccupantManager.cpp	21	file,slot
 0049DFB0	cSC4OccupantManager::Release()	SC4000/SC4000App/source/SC4OccupantManager.cpp	20	file,slot
 0049E000	cSC4OccupantManager::Shutdown()	SC4000/SC4000App/source/SC4OccupantManager.cpp	20	file,slot
@@ -964,7 +965,7 @@ va	mac_name	source_file	score	clues
 004A1F90	cSC4PropManager::GetStreetProps(ilist<cISC4Occupant*>&, SC4Rect<int> const&)	SC4000/SC4000App/source/SC4PropManager.cpp	20	file,slot
 004A1FD0	cSC4PropManager::GetLotProps(ilist<cISC4Occupant*>&, int, int)	SC4000/SC4000App/source/SC4PropManager.cpp	21	file,slot
 004A20C0	cSC4PropManager::AddLotProp(cISC4Lot*, cISC4Occupant*)	SC4000/SC4000App/source/SC4PropManager.cpp	30	calls,file,slot
-004A2120	cSC4PropManager::RemoveStreetPropsFromTile(int, int)	SC4000/SC4000App/source/SC4PropManager.cpp	24	calls,file,slot
+004A2120	cSC4PropManager::AddStreetProp(unsigned int, float const*, int)	SC4000/SC4000App/source/SC4PropManager.cpp		calls,file,slot	parameters do not fit, pops 12 bytes, the parameters need 8; another function fits the callers, the slot or the contents much better; was cSC4PropManager::RemoveStreetPropsFromTile(int, int)
 004A2140	cSC4PropManager::GetBuildingProps(ilist<cISC4Occupant*>&, int, int)	SC4000/SC4000App/source/SC4PropManager.cpp	30	constant,file,slot
 004A21A0	cSC4PropManager::RemoveBuildingProps(int, int)	SC4000/SC4000App/source/SC4PropManager.cpp	30	constant,file,slot
 004A2210	cSC4PropOccupantFilter::IsOccupantIncluded(cISC4Occupant*)	SC4000/SC4000App/source/SC4PropManager.cpp	44	constant,file,slot
@@ -1015,14 +1016,14 @@ va	mac_name	source_file	score	clues
 004A74E0	cSC4RegionalCity::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4RegionalCity.cpp	48	constant,file,slot
 004A7D10	cSC4RegionalCity::Write(cIGZOStream&) const	SC4000/SC4000App/source/SC4RegionalCity.cpp	35	calls,constant,file,slot
 004A9890	cSC4RegionalCity::CalculatePotentialPopulations(cISC4City*)	SC4000/SC4000App/source/SC4RegionalCity.cpp	36	callers,constant,file
-004A9EE0	cSC4RegionalCity::GetImported(int) const	SC4000/SC4000App/source/SC4RegionalCity.cpp	27	calls,file,slot
-004A9F00	cSC4RegionalCity::SetImported(int, double)	SC4000/SC4000App/source/SC4RegionalCity.cpp	28	calls,file,slot
+004A9EE0	cSC4RegionalCity::GetExported(int) const	SC4000/SC4000App/source/SC4RegionalCity.cpp		calls,file,slot	better pair, another function fits the callers, the slot or the contents much better; was cSC4RegionalCity::GetImported(int) const
+004A9F00	cSC4RegionalCity::SetExported(int, double)	SC4000/SC4000App/source/SC4RegionalCity.cpp		calls,file,slot	better pair, another function fits the callers, the slot or the contents much better; was cSC4RegionalCity::SetImported(int, double)
 004AA0E0	cSC4RegionalCity::UpdateImportExport(cISC4NeighborDeal const*)	SC4000/SC4000App/source/SC4RegionalCity.cpp	35	callers,calls,constant,file
 004AA200	cSC4RegionalCity::UpdateImportExport()	SC4000/SC4000App/source/SC4RegionalCity.cpp	31	calls,file,slot
 004AA4F0	cSC4RegionalCity::UpdateCityCache(SC4NewCityPreferences*)	SC4000/SC4000App/source/SC4RegionalCity.cpp	31	calls,file
 004AA6D0	cSC4RegionalCity::CreateSymmetricConnections()	SC4000/SC4000App/source/SC4RegionalCity.cpp	80	callers,calls,constant,file
 004ABBF0	cSC4RegionalCity::GetBirthDate() const	SC4000/SC4000App/source/SC4RegionalCity.cpp	21	file,slot
-004ABC80	cSC4RegionalCity::SetWorldBaseElevation(float)	SC4000/SC4000App/source/SC4RegionalCity.cpp	21	file,slot
+004ABC80	cSC4RegionalCity::SetWorldPosition(float, float)	SC4000/SC4000App/source/SC4RegionalCity.cpp		file,slot	better pair, another function fits the callers, the slot or the contents much better; was cSC4RegionalCity::SetWorldBaseElevation(float)
 004ABD40	cSC4RegionalCity::DoMessage(cIGZMessage2*)	SC4000/SC4000App/source/SC4RegionalCity.cpp	81	calls,constant,file,slot
 004AC5B0	cSC4RegionalCity::Read(cIGZIStream&)	SC4000/SC4000App/source/SC4RegionalCity.cpp	105	calls,constant,file,slot
 004AD290	cSC4RegionalCity::UpdateCityCache(cISC4City*)	SC4000/SC4000App/source/SC4RegionalCity.cpp	82	calls,constant,file
@@ -1352,7 +1353,7 @@ va	mac_name	source_file	score	clues
 004DC110	cSC4ViewInputControlZone::DoMessage(cIGZMessage2*)	SC4000/SC4000App/source/SC4ViewInputControlZone.cpp	46	calls,constant,file
 004DC1B0	cSC4ZoneManager::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4ZoneManager.cpp	48	constant,file,slot
 004DC230	cSC4ZoneManager::Shutdown()	SC4000/SC4000App/source/SC4ZoneManager.cpp	29	file,slot
-004DC2F0	cSC4ZoneManager::GetUndevelopedTileCount()	SC4000/SC4000App/source/SC4ZoneManager.cpp	20	file,slot
+004DC2F0	cSC4ZoneManager::GetUndevelopedTileCount(int)	SC4000/SC4000App/source/SC4ZoneManager.cpp		file,slot	overload order; was cSC4ZoneManager::GetUndevelopedTileCount()
 004DC300	cSC4ZoneManager::IsRCIZone(int)	SC4000/SC4000App/source/SC4ZoneManager.cpp	21	file,slot
 004DC340	cSC4ZoneManager::GetTextureForZone(int, cGZPersistResourceKey&)	SC4000/SC4000App/source/SC4ZoneManager.cpp	28	constant,file,slot
 004DC430	cSC4ZoneManager::Release()	SC4000/SC4000App/source/SC4ZoneManager.cpp	21	file,slot
@@ -1732,8 +1733,8 @@ va	mac_name	source_file	score	clues
 0050FEB0	cSC4AutomataManager::ReadInternal(cIGZIStream&, unsigned short)	SC4000/SC4Automata/source/SC4Automata.cpp	60	callers,calls,constant,file
 00510040	cSC4AutomataManager::GetInstancesOfGroup(unsigned int, std::__1::unordered_set<cISC4Automaton*, cISC4AutomataManager::tAutomatonPtrHash, std::__1::equal_to<cISC4Automaton*>, std::__1::allocator<cISC4Automaton*>>&) const	SC4000/SC4Automata/source/SC4Automata.cpp	24	calls,file,slot
 005101D0	cSC4Automaton::Init()	SC4000/SC4Automata/source/SC4Automata.cpp	66	callers,calls,file,slot
-00510210	cSC4Automaton::PlayAnim(unsigned int)	SC4000/SC4Automata/source/SC4Automata.cpp	27	calls,file,slot
-00510240	cSC4Automaton::PlayAnim(cGZPersistResourceKey const&)	SC4000/SC4Automata/source/SC4Automata.cpp	28	calls,file,slot
+00510210	cSC4Automaton::PlayAnim(cGZPersistResourceKey const&)	SC4000/SC4Automata/source/SC4Automata.cpp		calls,file,slot	overload order; was cSC4Automaton::PlayAnim(unsigned int)
+00510240	cSC4Automaton::PlayAnim(unsigned int)	SC4000/SC4Automata/source/SC4Automata.cpp		calls,file,slot	overload order; was cSC4Automaton::PlayAnim(cGZPersistResourceKey const&)
 005102A0	cSC4Automaton::AttachAnim(cGZPersistResourceKey const&, cS3DAnimInfo::ePlayMode, bool, float)	SC4000/SC4Automata/source/SC4Automata.cpp	28	calls,file,slot
 00510360	cSC4Automaton::AddModelResourceKey(cGZPersistResourceKey const&)	SC4000/SC4Automata/source/SC4Automata.cpp	45	callers,calls,file
 00510690	cSC4AutomataManager::CreateAutomatonInternal(unsigned int, unsigned int, cGZPersistResourceKey const&, cISC4AutomataManager::tExemplarData const*, unsigned char)	SC4000/SC4Automata/source/SC4Automata.cpp	91	calls,constant,file,slot
@@ -3203,7 +3204,7 @@ va	mac_name	source_file	score	clues
 005F47C0	cSC4ScriptServiceResourceFactory::QueryInterface(unsigned int, void**)	SC4000/SC4Lib/source/SC4ScriptServiceResourceFactory.cpp	38	constant,file,slot
 005F47F0	cSC4ScriptServiceResourceFactory::AddRef()	SC4000/SC4Lib/source/SC4ScriptServiceResourceFactory.cpp	22	file,slot
 005F4800	cSC4ScriptServiceResourceFactory::Release()	SC4000/SC4Lib/source/SC4ScriptServiceResourceFactory.cpp	24	file,slot
-005F4840	cSC4ScriptServiceResourceFactory::GZUIScriptLoadString(cGZPersistResourceKey const&)	SC4000/SC4Lib/source/SC4ScriptServiceResourceFactory.cpp	26	calls,file,slot
+005F4840	cSC4ScriptServiceResourceFactory::GZUIScriptLoadString(cGZPersistResourceKey const&, cIGZString&)	SC4000/SC4Lib/source/SC4ScriptServiceResourceFactory.cpp		calls,file,slot	overload order; was cSC4ScriptServiceResourceFactory::GZUIScriptLoadString(cGZPersistResourceKey const&)
 005F4870	cSC4ScriptServiceResourceFactory::GZUIScriptLoadBuffer(cGZPersistResourceKey const&)	SC4000/SC4Lib/source/SC4ScriptServiceResourceFactory.cpp	36	calls,file,slot
 005F4930	cSC4SignpostOccupant::QueryInterface(unsigned int, void**)	SC4000/SC4Lib/source/SC4SignpostOccupant.cpp	39	calls,constant,file,slot
 005F4A90	cSC4SignpostOccupant::SetAllFlags(unsigned int)	SC4000/SC4Lib/source/SC4SignpostOccupant.cpp	38	calls,constant,file,slot
@@ -3261,7 +3262,7 @@ va	mac_name	source_file	score	clues
 005F9D70	SC4GetUserDataDirectory(cIGZString&, bool)	SC4000/SC4Lib/source/SC4Utility.cpp	38	callers,calls,file
 005F9F10	SC4DoPopupStringListMenu(cIGZWin*, int, int, std::__1::vector<cRZString, std::__1::allocator<cRZString>> const&, cRZString*, unsigned int)	SC4000/SC4Lib/source/SC4Utility.cpp	84	callers,calls,constant,file
 005FAFD0	cSC4ViewInputControl::Shutdown()	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	62	callers,file,slot
-005FB020	cSC4ViewInputControl::SetCursor(unsigned int)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	22	file,slot
+005FB020	cSC4ViewInputControl::SetCursor(cIGZCursor*)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp		virtual calls,file,slot	overload order; was cSC4ViewInputControl::SetCursor(unsigned int)
 005FB0B0	cSC4ViewInputControl::SetWindow(cIGZWin*)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	21	file,slot
 005FB0C0	cSC4ViewInputControl::EndInput()	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	42	callers,file,slot
 005FB100	cSC4ViewInputControl::QueryInterface(unsigned int, void**)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	31	constant,file,slot
@@ -3294,7 +3295,7 @@ va	mac_name	source_file	score	clues
 005FD080	cSCResProperty::QueryInterface(unsigned int, void**)	SC4000/SC4Lib/source/SCProperty.cpp	52	calls,constant,file,slot
 005FD130	cSCResProperty::SetPropertyValue(cIGZVariant const&)	SC4000/SC4Lib/source/SCProperty.cpp	26	constant,file
 005FD200	cSCPropertyHolder::QueryInterface(unsigned int, void**)	SC4000/SC4Lib/source/SCProperty.cpp	28	callers,file,slot
-005FD2D0	cSCPropertyHolder::GetProperty(unsigned int, unsigned int&) const	SC4000/SC4Lib/source/SCProperty.cpp	20	file,slot
+005FD2D0	cSCPropertyHolder::GetProperty(unsigned int, unsigned int, void**) const	SC4000/SC4Lib/source/SCProperty.cpp		virtual calls,file,slot	overload order; was cSCPropertyHolder::GetProperty(unsigned int, unsigned int&) const
 005FD310	cSCExemplarPropertyHolder::QueryInterface(unsigned int, void**)	SC4000/SC4Lib/source/SCProperty.cpp	50	callers,constant,file,slot
 005FD390	cSCPropertyHelp::GetPropertyValue(cISCPropertyHolder const*, unsigned int, bool&)	SC4000/SC4Lib/source/SCProperty.cpp	47	callers,file
 005FD3C0	cSCPropertyHelp::GetPropertyValue(cISCPropertyHolder const*, unsigned int, unsigned char&)	SC4000/SC4Lib/source/SCProperty.cpp	47	callers,file
@@ -3322,7 +3323,7 @@ va	mac_name	source_file	score	clues
 005FEBC0	cSCPropertyHolder::RemoveProperty(unsigned int, bool)	SC4000/SC4Lib/source/SCProperty.cpp	35	callers,file,slot
 005FEC20	cSCExemplarPropertyHolder::HasProperty(unsigned int) const	SC4000/SC4Lib/source/SCProperty.cpp	30	callers,file,slot
 005FECA0	cSCExemplarPropertyHolder::GetPropertyList(cIGZUnknownList**) const	SC4000/SC4Lib/source/SCProperty.cpp	47	calls,constant,file,slot
-005FEF00	cSCExemplarPropertyHolder::EnumProperties(void (*)(cISCProperty*, void*), void*) const	SC4000/SC4Lib/source/SCProperty.cpp	31	constant,file,slot
+005FEF00	cSCExemplarPropertyHolder::EnumProperties(bool (*)(cISCProperty*, void*), void (*)(cISCProperty*, void*), void*) const	SC4000/SC4Lib/source/SCProperty.cpp		constant,virtual calls,file,slot	overload order; was cSCExemplarPropertyHolder::EnumProperties(void (*)(cISCProperty*, void*), void*) const
 005FF000	cSCPropertyHelp::GetPropertyValue(cISCPropertyHolder const*, unsigned int, std::__1::vector<bool, std::__1::allocator<bool>>&)	SC4000/SC4Lib/source/SCProperty.cpp	20	callers,calls,file
 005FF100	cSCPropertyHolder::cSCPropertyHolder()	SC4000/SC4Lib/source/SCProperty.cpp	42	callers,file
 005FF120	cSCPropertyHolder::cSCPropertyHolder(cSCPropertyHolder const&)	SC4000/SC4Lib/source/SCProperty.cpp	24	callers,calls,file
@@ -3334,8 +3335,8 @@ va	mac_name	source_file	score	clues
 005FF3C0	cSCPropertyHolder::RemoveAllProperties(bool)	SC4000/SC4Lib/source/SCProperty.cpp	30	callers,file,slot
 005FF420	cSCExemplarPropertyHolder::Read(cIGZIStream&)	SC4000/SC4Lib/source/SCProperty.cpp	46	callers,calls,file,slot
 005FF510	cSCPropertyHelp::GetPropertyValue(cISCPropertyHolder const*, unsigned int, std::__1::vector<unsigned int, std::__1::allocator<unsigned int>>&)	SC4000/SC4Lib/source/SCProperty.cpp	52	callers,calls,file
-005FF770	cSCPropertyHolder::AddProperty(unsigned int, cIGZString const&, bool)	SC4000/SC4Lib/source/SCProperty.cpp	28	calls,file,slot
-005FF860	cSCPropertyHolder::AddProperty(unsigned int, unsigned int, bool)	SC4000/SC4Lib/source/SCProperty.cpp	28	calls,file,slot
+005FF770	cSCPropertyHolder::AddProperty(unsigned int, unsigned int, bool)	SC4000/SC4Lib/source/SCProperty.cpp		calls,virtual calls,variable,file,slot	overload order; was cSCPropertyHolder::AddProperty(unsigned int, cIGZString const&, bool)
+005FF860	cSCPropertyHolder::AddProperty(unsigned int, cIGZString const&, bool)	SC4000/SC4Lib/source/SCProperty.cpp		calls,variable,file,slot	overload order; was cSCPropertyHolder::AddProperty(unsigned int, unsigned int, bool)
 005FFB40	cSCPropertyHelp::GetPropertyValue(cISCPropertyHolder const*, unsigned int, std::__1::vector<unsigned char, std::__1::allocator<unsigned char>>&)	SC4000/SC4Lib/source/SCProperty.cpp	54	callers,calls,file
 005FFC00	cSCPropertyHelp::GetPropertyValue(cISCPropertyHolder const*, unsigned int, std::__1::vector<int, std::__1::allocator<int>>&)	SC4000/SC4Lib/source/SCProperty.cpp	31	callers,calls,file
 005FFCC0	cSCPropertyHelp::GetPropertyValue(cISCPropertyHolder const*, unsigned int, std::__1::vector<float, std::__1::allocator<float>>&)	SC4000/SC4Lib/source/SCProperty.cpp	60	callers,calls,file
@@ -3553,9 +3554,7 @@ va	mac_name	source_file	score	clues
 00620DE0	cSC4TileNeighborhoodCompact::GetEdgeCondition(int) const	SC4000/SC4Networks/source/SC4NetworkRules.cpp	24	callers,file
 00620EC0	cSC4TileNeighborhoodCompact::HasConnectionOnEdge(int) const	SC4000/SC4Networks/source/SC4NetworkRules.cpp	24	callers,file
 00620F00	cSC4TileNeighborhoodCompact::Merge(cSC4TileNeighborhoodCompact const&)	SC4000/SC4Networks/source/SC4NetworkRules.cpp	24	callers,file
-00621380	cSC4TileNeighborhoodCompact::GetMirrorImageEquivalent(cSC4TileNeighborhoodCompact&) const	SC4000/SC4Networks/source/SC4NetworkRules.cpp	32	callers,file
 00621D30	cSC4TileNeighborhood::GetCompactRepresentation(unsigned char, cSC4TileNeighborhoodCompact&)	SC4000/SC4Networks/source/SC4NetworkRules.cpp	28	callers,calls,file
-00621F30	cSC4TileRule::GetMirrorImageEquivalent(cSC4TileRule&) const	SC4000/SC4Networks/source/SC4NetworkRules.cpp	31	callers,calls,file
 00622040	cSC4TileRule::Match(cSC4TileNeighborhood&, std::__1::vector<cSC4TileInfo, std::__1::allocator<cSC4TileInfo>>*&)	SC4000/SC4Networks/source/SC4NetworkRules.cpp	29	callers,calls,file
 006220D0	cSC4TileEvaluator::Lookup(cSC4TileNeighborhood&, std::__1::vector<cSC4TileInfo, std::__1::allocator<cSC4TileInfo>>*&)	SC4000/SC4Networks/source/SC4NetworkRules.cpp	36	callers,calls,file
 00622240	ReadLine(cIGZFile*, cIGZString&)	SC4000/SC4Networks/source/SC4NetworkRules.cpp	23	callers,calls,file
@@ -3843,15 +3842,15 @@ va	mac_name	source_file	score	clues
 00657DA0	cSC4UndergroundNetworkTool::CreateCellInfosForCurrentPlacementTiles(cISC4NetworkManager::eNetworkType)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	35	calls,file,slot
 00657FD0	cSC4UndergroundNetworkTool::cSC4UndergroundNetworkTool(cISC4NetworkManager::eNetworkType)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	38	callers,calls,file
 00658040	cSC4UndergroundNetworkTool::InsertRangeConstraintsForCell(unsigned int)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	51	calls,file
-00658290	GZCOM_CreatecSC4PipeCustomView()	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	24	calls,constant,file
-00658300	GZCOM_CreatecSC4SubwayCustomView()	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	25	calls,constant,file
+00658290	cSC4PipeCustomView::cSC4PipeCustomView()	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp		reason	constructor, gets the object in ecx and fills it; a function that creates one has no parameters; was GZCOM_CreatecSC4PipeCustomView()
+00658300	cSC4SubwayCustomView::cSC4SubwayCustomView()	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp		reason	constructor, gets the object in ecx and fills it; a function that creates one has no parameters; was GZCOM_CreatecSC4SubwayCustomView()
 006583F0	cSC4UndergroundCustomView::DoOccupantInserted(cISC4Occupant*)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	63	callers,constant,file
 006584A0	cSC4UndergroundCustomView::DoMessage(cIGZMessage2*)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	26	calls,file
 006584D0	cSC4UndergroundNetworkTool::FindUndergroundOccupant(int, int, cSC4UndergroundOccupant*&, unsigned int)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	40	callers,file
 006585E0	cSC4UndergroundNetworkTool::FindUndergroundConnectionOccupant(int, int, unsigned int, cSC4UndergroundConnectionOccupant*&)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	53	callers,constant,file
 00658710	cSC4UndergroundNetworkTool::StartPlacing()	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	42	calls,constant,file
 006588D0	cSC4UndergroundNetworkTool::UpdateUndergroundOccupantTerrainHeights(std::__1::vector<SC4Point<unsigned int>, std::__1::allocator<SC4Point<unsigned int>>>, std::__1::list<cSC4NetworkOccupant*, std::__1::allocator<cSC4NetworkOccupant*>>&, cISC4NetworkManager::eNetworkType)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	77	callers,calls,constant,file
-00659240	IsStraight(cSC4NetworkCellInfo*, cISC4NetworkManager::eNetworkType)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	41	constant,file
+00659240	cSC4UndergroundNetworkTool::PropagateFromCell(cSC4NetworkCellInfo*, int)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp		callers,calls,virtual calls,file	helper inside its caller, does the work of PropagateFromCell, which contains the helper; was IsStraight(cSC4NetworkCellInfo*, cISC4NetworkManager::eNetworkType)
 00659470	cSC4UndergroundNetworkTool::TestForAutoConnectOccupant(int, int)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	25	calls,file
 00659500	cSC4UndergroundCustomView::SetRoadsTranslucent(int, int)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	54	callers,constant,file
 006596C0	cSC4UndergroundNetworkTool::CreateNewUndergroundOccupant(cSC4NetworkCellInfo*, cSC4NetworkTool::tSolvedCell const&, cSC4UndergroundOccupant*&, bool&)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	45	callers,calls,constant,file
@@ -4072,7 +4071,7 @@ va	mac_name	source_file	score	clues
 006804D0	cSCResExemplarCohortFactory::SerialWrite(cIGZPersistResource&, cIGZPersistDBSerialRecord&)	SC4000/SC4Res/source/SCResExemplar.cpp	52	calls,constant,file,slot
 006808A0	nSCRes::cFileParser::QueryInterface(unsigned int, void**)	SC4000/SC4Res/source/SCResFileParser.cpp	41	calls,constant,file,slot
 006808D0	nSCRes::cFileParser::DoMessage(cIGZMessage2*)	SC4000/SC4Res/source/SCResFileParser.cpp	22	constant,file
-00680900	nSCRes::cFileParser::ErrorString() const	SC4000/SC4Res/source/SCResFileParser.cpp	21	file,slot
+00680900	nSCRes::cFileParser::SetParseFilesModified(bool)	SC4000/SC4Res/source/SCResFileParser.cpp		file,slot	parameters do not fit, pops 4 bytes, the parameters need 0; another function fits the callers, the slot or the contents much better; was nSCRes::cFileParser::ErrorString() const
 00680910	nSCRes::cFileParser::Parser() const	SC4000/SC4Res/source/SCResFileParser.cpp	21	file,slot
 00680930	nSCRes::cFileParser::SetParser(nSCRes::cICommandParser*)	SC4000/SC4Res/source/SCResFileParser.cpp	22	file,slot
 00680EA0	nSCRes::cFileParser::DoParseFile(char const*, char const*)	SC4000/SC4Res/source/SCResFileParser.cpp	121	callers,calls,file,text
@@ -4099,8 +4098,8 @@ va	mac_name	source_file	score	clues
 006833A0	cSCResKeyTable::EnumEntries(void (*)(cGZPersistResourceKey const&, void*), void*)	SC4000/SC4Res/source/SCResKeyTable.cpp	22	file,slot
 00683460	cSCResKeyEnumerator::Next(unsigned int, cGZPersistResourceKey**, unsigned int&)	SC4000/SC4Res/source/SCResKeyTable.cpp	22	file,slot
 006834A0	cSCResKeyEnumerator::Skip(unsigned int)	SC4000/SC4Res/source/SCResKeyTable.cpp	22	file,slot
-00683730	cSCResKeyTable::RemoveEntry(cGZPersistResourceKey const&)	SC4000/SC4Res/source/SCResKeyTable.cpp	31	constant,file,slot
-00683770	cSCResKeyTable::RemoveEntry(unsigned int)	SC4000/SC4Res/source/SCResKeyTable.cpp	31	constant,file,slot
+00683730	cSCResKeyTable::RemoveEntry(unsigned int)	SC4000/SC4Res/source/SCResKeyTable.cpp		virtual calls,file,slot	overload order; was cSCResKeyTable::RemoveEntry(cGZPersistResourceKey const&)
+00683770	cSCResKeyTable::RemoveEntry(cGZPersistResourceKey const&)	SC4000/SC4Res/source/SCResKeyTable.cpp		file,slot	overload order; was cSCResKeyTable::RemoveEntry(unsigned int)
 00683BF0	cSCResKeyTable::AddEntry(cGZPersistResourceKey const&)	SC4000/SC4Res/source/SCResKeyTable.cpp	32	calls,file,slot
 00683CA0	cSCResKeyTable::Resize(unsigned int)	SC4000/SC4Res/source/SCResKeyTable.cpp	21	calls,file,slot
 00683CD0	cSCResKeyTable::Read(cIGZIStream&)	SC4000/SC4Res/source/SCResKeyTable.cpp	31	calls,file,slot
@@ -4158,7 +4157,7 @@ va	mac_name	source_file	score	clues
 0068B110	cSC4AirportDeveloper::Shutdown()	SC4000/SC4Sim/source/SC4AirportDeveloper.cpp	78	calls,constant,file
 0068B1A0	cSC4AirportDeveloper::QueryInterface(unsigned int, void**)	SC4000/SC4Sim/source/SC4AirportDeveloper.cpp	32	calls,constant,file
 0068B1F0	cSC4AirportDeveloper::DoMessage(cIGZMessage2*)	SC4000/SC4Sim/source/SC4AirportDeveloper.cpp	88	calls,constant,file
-0068B4C0	GZCOM_CreatecSC4AirportDeveloper()	SC4000/SC4Sim/source/SC4AirportDeveloper.cpp	24	calls,constant,file
+0068B4C0	cSC4AirportDeveloper::cSC4AirportDeveloper()	SC4000/SC4Sim/source/SC4AirportDeveloper.cpp		reason	constructor, gets the object in ecx and fills it; a function that creates one has no parameters; was GZCOM_CreatecSC4AirportDeveloper()
 0068B630	cSC4AirportDeveloper::DoMonthlyTick()	SC4000/SC4Sim/source/SC4AirportDeveloper.cpp	40	calls,constant,file
 0068B960	cSC4DynamicLimitTimer::~cSC4DynamicLimitTimer()	SC4000/SC4Sim/source/SC4PlumbingSimulator.cpp	42	callers
 0068B9C0	cSC4AuraSimulator::QueryInterface(unsigned int, void**)	SC4000/SC4Sim/source/SC4AuraSimulator.cpp	37	constant,file,slot
@@ -4573,7 +4572,7 @@ va	mac_name	source_file	score	clues
 006C3E70	cSC4LotDeveloper::GetLotFoundation(cISC4Lot*)	SC4000/SC4Sim/source/SC4LotDeveloper.cpp	20	file,slot
 006C3F30	cSC4LotDeveloper::RemoveLotFoundation(cISC4Lot*)	SC4000/SC4Sim/source/SC4LotDeveloper.cpp	25	callers,file
 006C3F80	cSC4LotDeveloper::UpdateLotFoundation(cISC4Lot*)	SC4000/SC4Sim/source/SC4LotDeveloper.cpp	31	calls,file,slot
-006C4020	cSC4LotDeveloper::AddBuildingFoundation(cISC4BuildingOccupant*, cISC4LotConfiguration*)	SC4000/SC4Sim/source/SC4LotDeveloper.cpp	36	calls,constant,file,slot
+006C4020	cSC4LotDeveloper::AddBuildingFoundation(cISC4BuildingOccupant*, unsigned int)	SC4000/SC4Sim/source/SC4LotDeveloper.cpp		calls,constant,virtual calls,file,slot	overload order; was cSC4LotDeveloper::AddBuildingFoundation(cISC4BuildingOccupant*, cISC4LotConfiguration*)
 006C4190	cSC4LotDeveloper::UpdateLotRetainingWalls(cISC4Lot*)	SC4000/SC4Sim/source/SC4LotDeveloper.cpp	30	calls,file,slot
 006C41A0	cSC4LotDeveloper::GetLotBaseTextureOccupant(cISC4Lot*, cISC4LotBaseTextureOccupant*&, bool)	SC4000/SC4Sim/source/SC4LotDeveloper.cpp	76	calls,constant,file,slot
 006C4290	cSC4LotDeveloper::UpdateLotBaseTextureOccupant(cISC4Lot*, bool)	SC4000/SC4Sim/source/SC4LotDeveloper.cpp	20	file,slot
@@ -5917,7 +5916,6 @@ va	mac_name	source_file	score	clues
 007B2500	cSC4RegionSignpostAnimatorWinProc::DoWinProcMessage(cIGZWin*, cGZMessage&)	SC4000/SC4UI/source/SC4WinRegionView.cpp	72	constant,file,slot
 007B2770	cSC4TiledScrollingCanvas::Render(cIGZBuffer*, int, int)	SC4000/SC4UI/source/SC4WinRegionView.cpp	31	callers,constant,file
 007B28B0	cSC4TiledScrollingCanvas::Update(SC4DrawContext*)	SC4000/SC4UI/source/SC4WinRegionView.cpp	42	calls,constant,file,slot
-007B3030	cSC4WinRegionView::GetRegionScreenRect(cSC4RegionViewCity const&, cRZRect&) const	SC4000/SC4UI/source/SC4WinRegionView.cpp	21	callers,file
 007B3170	cSC4WinRegionView::filter_tutorial_mayor_name(cISC4RegionalCity*, cIGZString*) const	SC4000/SC4UI/source/SC4WinRegionView.cpp	24	callers,calls,file
 007B3A80	cSC4WinRegionView::GetCityAtPoint(int, int)	SC4000/SC4UI/source/SC4WinRegionView.cpp	24	callers,file
 007B4150	cSC4WinRegionView::RenderTile(cIGZBuffer*, int, int)	SC4000/SC4UI/source/SC4WinRegionView.cpp	55	calls,constant,file
@@ -6022,7 +6020,6 @@ va	mac_name	source_file	score	clues
 007C0790	cWinBMPView::Init()	SC4000/SC4UI/source/WinBMPView.cpp	64	callers,calls,constant,file
 007C0B50	cWinBMPView::SetBMP(cIGZBuffer*)	SC4000/SC4UI/source/WinBMPView.cpp	27	calls,file
 007C0EF0	cWinBMPView::WriteBMPToFile(cIGZBuffer*, unsigned int, cIGZString&, unsigned int, cRZString const&)	SC4000/SC4UI/source/WinBMPView.cpp	103	callers,calls,file,text
-007C10F0	cWinBMPView::SetBMPFromFile(cIGZString const&)	SC4000/SC4UI/source/WinBMPView.cpp	35	calls,constant,file
 007C1890	cSC43DRender::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC43DRender.cpp	48	constant,file,slot
 007C1920	cSC43DRender::GetViewportSize(unsigned int&, unsigned int&) const	SC4000/SC4000App/source/SC43DRender.cpp	20	file,slot
 007C1940	cSC43DRender::SetViewportSize(unsigned int, unsigned int)	SC4000/SC4000App/source/SC43DRender.cpp	20	file,slot
@@ -6454,8 +6451,8 @@ va	mac_name	source_file	score	clues
 008038D0	cS3DModelProcessor::SetModel(cIS3DModelInstance*)	SC4000/S3DLib/source/S3DModelProcessor.cpp	87	callers,calls,constant,file
 00803E10	cS3DModelProcessor::LightModel(cISC4LightingManager*, bool)	SC4000/S3DLib/source/S3DModelProcessor.cpp	66	callers,calls,file
 00804090	cS3DResModel::QueryInterface(unsigned int, void**)	SC4000/S3DLib/source/S3DResModel.cpp	42	constant,file,slot
-008040E0	cS3DResModel::GetModelInstance(unsigned int, cIS3DModelInstanceAnimated**)	SC4000/S3DLib/source/S3DResModel.cpp	28	calls,file,slot
-00804150	cS3DResModel::GetModelInstance(unsigned int, cIS3DModelInstance**)	SC4000/S3DLib/source/S3DResModel.cpp	30	calls,file,slot
+008040E0	cS3DResModel::GetModelInstance(unsigned int, cIS3DModelInstance**)	SC4000/S3DLib/source/S3DResModel.cpp		calls,virtual calls,file,slot	overload order; was cS3DResModel::GetModelInstance(unsigned int, cIS3DModelInstanceAnimated**)
+00804150	cS3DResModel::GetModelInstance(unsigned int, cIS3DModelInstanceAnimated**)	SC4000/S3DLib/source/S3DResModel.cpp		calls,virtual calls,file,slot	overload order; was cS3DResModel::GetModelInstance(unsigned int, cIS3DModelInstance**)
 008041C0	cS3DResModel::GetMeshAndMaterial(unsigned int, cIS3DMeshAndMaterial**)	SC4000/S3DLib/source/S3DResModel.cpp	31	calls,file,slot
 00806C40	cS3DResModel::GetModelFrame(unsigned int, cS3DModelData*) const	SC4000/S3DLib/source/S3DResModel.cpp	53	calls,constant,file,slot
 00806FA0	cS3DResModelFactory::SerialRead(cIGZPersistResource&, cIGZPersistDBSerialRecord&)	SC4000/S3DLib/source/S3DResModel.cpp	77	calls,file,slot,text
@@ -6923,7 +6920,7 @@ va	mac_name	source_file	score	clues
 00882F60	nSGLDX7::cGDriver::AlphaFunc(eGDTestFunc, float)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	47	calls,constant,file,slot
 00882FF0	nSGLDX7::cGDriver::CreateTexture(eGDInternalTextureFormat, unsigned int, unsigned int, unsigned int, eGDTextureHintFlags)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	38	calls,file,slot
 00883040	nSGLDX7::cGDriver::LoadTextureLevel(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, eGDTextureFormat, eGDType, unsigned int, void const*)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	36	calls,file,slot
-00883180	nSGLDX7::cGDriver::Fog(eGDFogParamType, eGDFogParam)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	24	calls,file,slot
+00883180	nSGLDX7::cGDriver::Fog(eGDFogParamType, float const*)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp		calls,virtual calls,file,slot	overload order; was nSGLDX7::cGDriver::Fog(eGDFogParamType, eGDFogParam)
 00883310	nSGLDX7::cGDriver::AlphaMultiplier(float)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	41	calls,constant,file,slot
 008833E0	nSGLDX7::cGDriver::EnableVertexColors(bool, bool)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	28	calls,file,slot
 00883480	nSGLDX7::cGDriver::DeleteTextures(int, unsigned int const*)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	30	calls,file,slot
@@ -6939,10 +6936,10 @@ va	mac_name	source_file	score	clues
 00884EF0	nSGLDX7::cGDriver::Enable(eGDDriverState)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	28	calls,file,slot
 00884FB0	nSGLDX7::cGDriver::Disable(eGDDriverState)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	37	calls,constant,file,slot
 008850A0	nSGLDX7::cGDriver::IsEnabled(eGDDriverState)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	21	file,slot
-00885130	nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineScaleParamType, eGDTextureStageCombineScaleParam)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	24	file,slot
-00885190	nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineOperandParamType, eGDBlend)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	24	file,slot
-00885220	nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineSourceParamType, eGDTextureStageCombineSourceParam)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	24	file,slot
-008852D0	nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineParamType, eGDTextureStageCombineModeParam)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	24	file,slot
+00885130	nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineParamType, eGDTextureStageCombineModeParam)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp		file,slot	overload order; was nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineScaleParamType, eGDTextureStageCombineScaleParam)
+00885190	nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineSourceParamType, eGDTextureStageCombineSourceParam)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp		file,slot	overload order; was nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineOperandParamType, eGDBlend)
+00885220	nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineOperandParamType, eGDBlend)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp		file,slot	overload order; was nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineSourceParamType, eGDTextureStageCombineSourceParam)
+008852D0	nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineScaleParamType, eGDTextureStageCombineScaleParam)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp		file,slot	overload order; was nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineParamType, eGDTextureStageCombineModeParam)
 008857E0	nSGLDX7::cGDriver::DrawArrays(eGDPrimType, int, int)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	41	calls,constant,file,slot
 00885A00	nSGLDX7::cGDriver::DrawElements(eGDPrimType, int, eGDType, void const*)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	42	calls,constant,file,slot
 00885DD0	nSGLDX7::cGDriver::ApplyTextureState()	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	26	callers,file
@@ -7035,7 +7032,7 @@ va	mac_name	source_file	score	clues
 0089865F	cGZFont::SetAdvanceScaling(float, float)	GZFrame/Graphic/GZFont/source/GZFont.cpp	47	calls,constant,file,slot
 0089893F	cGZFont::~cGZFont()	GZFrame/Graphic/GZFont/source/GZFont.cpp	21	callers,calls,file
 008989E5	cGZFont::GetName(cIGZString&) const	GZFrame/Graphic/GZFont/source/GZFont.cpp	20	file,slot
-00898A00	cGZFont::GetStyle() const	GZFrame/Graphic/GZFont/source/GZFont.cpp	21	file,slot
+00898A00	cGZFont::GetStyle(int) const	GZFrame/Graphic/GZFont/source/GZFont.cpp		file,slot	overload order; was cGZFont::GetStyle() const
 00898A13	cGZFont::SetFontColor(unsigned int, unsigned int)	GZFrame/Graphic/GZFont/source/GZFont.cpp	21	file,slot
 00898A24	cGZFont::GetFilePath(cIGZString&) const	GZFrame/Graphic/GZFont/source/GZFont.cpp	20	file,slot
 00898A3F	cGZFont::SetFilePath(cIGZString const&)	GZFrame/Graphic/GZFont/source/GZFont.cpp	20	file,slot
@@ -7324,7 +7321,7 @@ va	mac_name	source_file	score	clues
 008BE310	luaL_loadfile	GZFrame/Script/GZLua5/Lib/lua/lauxlib.c	111	callers,calls,file,text
 008BE4E0	luaL_loadbuffer	GZFrame/Script/GZLua5/Lib/lua/lauxlib.c	48	callers,calls,file
 008BE510	callalert	GZFrame/Script/GZLua5/Lib/lua/lauxlib.c	79	callers,calls,file,text
-008BE580	aux_do	GZFrame/Script/GZLua5/Lib/lua/lauxlib.c	23	calls,file
+008BE580	lua_dofile	GZFrame/Script/GZLua5/Lib/lua/lauxlib.c		callers,calls,file	helper inside its caller, does the work of lua_dofile, which contains the helper; was aux_do
 008BE620	lua_dostring	GZFrame/Script/GZLua5/Lib/lua/lauxlib.c	38	callers,calls,file
 008BE650	luaL_argerror	GZFrame/Script/GZLua5/Lib/lua/lauxlib.c	107	callers,calls,file,text
 008BE6F0	luaL_typerror	GZFrame/Script/GZLua5/Lib/lua/lauxlib.c	61	callers,calls,file,text
@@ -7392,7 +7389,7 @@ va	mac_name	source_file	score	clues
 008C2490	pushresult	GZFrame/Script/GZLua5/Lib/lua/liolib.c	50	calls,file,text
 008C2510	io_type	GZFrame/Script/GZLua5/Lib/lua/liolib.c	70	calls,file,text
 008C26A0	io_close	GZFrame/Script/GZLua5/Lib/lua/liolib.c	31	calls,file,text
-008C2730	topfile	GZFrame/Script/GZLua5/Lib/lua/liolib.c	47	calls,file,text
+008C2730	io_gc	GZFrame/Script/GZLua5/Lib/lua/liolib.c		calls,file	helper inside its caller, does the work of io_gc, which contains the helper; was topfile
 008C28D0	io_popen	GZFrame/Script/GZLua5/Lib/lua/liolib.c	30	calls,file,text
 008C2970	g_iofile	GZFrame/Script/GZLua5/Lib/lua/liolib.c	92	callers,calls,file,text
 008C2A50	io_input	GZFrame/Script/GZLua5/Lib/lua/liolib.c	30	calls,file,text
@@ -7414,7 +7411,7 @@ va	mac_name	source_file	score	clues
 008C3F80	luaB_getmetatable	GZFrame/Script/GZLua5/Lib/lua/lbaselib.c	55	calls,file,text
 008C3FD0	luaB_setmetatable	GZFrame/Script/GZLua5/Lib/lua/lbaselib.c	104	calls,file,text
 008C4050	getfunc	GZFrame/Script/GZLua5/Lib/lua/lbaselib.c	109	callers,calls,file,text
-008C4100	aux_getfenv	GZFrame/Script/GZLua5/Lib/lua/lbaselib.c	43	calls,file,text
+008C4100	luaB_getfenv	GZFrame/Script/GZLua5/Lib/lua/lbaselib.c		calls,file	helper inside its caller, does the work of luaB_getfenv, which contains the helper; was aux_getfenv
 008C4150	luaB_setfenv	GZFrame/Script/GZLua5/Lib/lua/lbaselib.c	87	calls,file,text
 008C4210	luaB_rawequal	GZFrame/Script/GZLua5/Lib/lua/lbaselib.c	34	calls,file
 008C4240	luaB_rawget	GZFrame/Script/GZLua5/Lib/lua/lbaselib.c	31	calls,file
@@ -7642,7 +7639,7 @@ va	mac_name	source_file	score	clues
 008D4127	cRZDiskRadioStation::StartPlayingNextSelectionOfGivenType(cRZDiskRadioStation::RadioStationCycleType)	GZFrame/Sound/SimRadioD/source/SimRadio.cpp	32	calls,file,slot
 008D4579	cRZDiskRadioStation::ReadCallSignFromDisk()	GZFrame/Sound/SimRadioD/source/SimRadio.cpp	23	calls,file,slot
 008D4687	cRZRadio::Init()	GZFrame/Sound/SimRadioD/source/SimRadio.cpp	53	calls,constant,file,slot
-008D490B	cRZRadio::GetStation(char const*)	GZFrame/Sound/SimRadioD/source/SimRadio.cpp	31	file,slot,text
+008D490B	cRZRadio::SetStation(char const*, cIGZRadio::FadeOptions const*)	GZFrame/Sound/SimRadioD/source/SimRadio.cpp		text,virtual calls,file,slot	overload order; was cRZRadio::GetStation(char const*)
 008D49F8	cRZRadio::SetupDiskStations()	GZFrame/Sound/SimRadioD/source/SimRadio.cpp	37	calls,file
 008D5409	cRZDiskRadioStation::SetModifierList(std::__1::list<cRZString, std::__1::allocator<cRZString>>*)	GZFrame/Sound/SimRadioD/source/SimRadio.cpp	26	calls,file,slot
 008D5827	cRZDiskRadioStation::ExpandPlayLists(cRZString&, std::__1::list<cRZString, std::__1::allocator<cRZString>>&)	GZFrame/Sound/SimRadioD/source/SimRadio.cpp	71	calls,file,slot
@@ -7839,8 +7836,8 @@ va	mac_name	source_file	score	clues
 0090DB1C	cRZUnknownList::GetElement(unsigned int, unsigned int, void**) const	GZFrame/Rizzo/source/RZInterface.cpp	22	file,slot
 0090DB64	cRZUnknownList::Pop_Front(unsigned int, void**)	GZFrame/Rizzo/source/RZInterface.cpp	32	calls,file,slot
 0090DB98	cRZUnknownList::Pop_Back(unsigned int, void**)	GZFrame/Rizzo/source/RZInterface.cpp	32	calls,file,slot
-0090DC6A	cRZUnknownList::Push_Front(cIGZUnknown*)	GZFrame/Rizzo/source/RZInterface.cpp	30	calls,file,slot
-0090DD36	cRZUnknownList::Push_Back(cIGZUnknown*)	GZFrame/Rizzo/source/RZInterface.cpp	22	file,slot
+0090DC6A	cRZUnknownList::Push_Front(cIGZUnknownList const&)	GZFrame/Rizzo/source/RZInterface.cpp		virtual calls,file,slot	overload order; was cRZUnknownList::Push_Front(cIGZUnknown*)
+0090DD36	cRZUnknownList::Push_Back(cIGZUnknownList const&)	GZFrame/Rizzo/source/RZInterface.cpp		virtual calls,file,slot	overload order; was cRZUnknownList::Push_Back(cIGZUnknown*)
 0090DDF1	GZCOM()	GZFrame/Rizzo/source/RZCOMDirector.cpp	49	callers,calls,file
 0090DE02	cRZCOMDllDirector::QueryInterface(unsigned int, void**)	GZFrame/Rizzo/source/RZCOMDirector.cpp	50	constant,file,slot
 0090E0D4	cRZCOMDllDirector::AddDirector(cRZCOMDllDirector*)	GZFrame/Rizzo/source/RZCOMDirector.cpp	53	callers,calls,file
@@ -7872,7 +7869,7 @@ va	mac_name	source_file	score	clues
 0090FC5B	RZAtofA(char const*)	GZFrame/Rizzo/source/RZXGlobal.cpp	47	callers,file
 0090FC6F	RZAtoi64A(char const*)	GZFrame/Rizzo/source/RZXGlobal.cpp	37	callers,file
 0090FCEF	RZAtoUint32HexA(char const*)	GZFrame/Rizzo/source/RZXGlobal.cpp	35	callers,file
-0090FE93	RZConvertToUintPtrA(char const*)	GZFrame/Rizzo/source/RZXGlobal.cpp	48	callers,file
+0090FE93	RZConvertToUint32A(char const*)	GZFrame/Rizzo/source/RZXGlobal.cpp		reason	later name, the older Mac build has another name; was RZConvertToUintPtrA(char const*)
 0090FF33	ConvertASCIIArrayToBinaryData(char const*, unsigned int, unsigned char*)	GZFrame/Rizzo/source/RZXGlobal.cpp	26	callers,file
 0090FF9C	RZSetEnvironmentVariable(char const*, char const*)	GZFrame/Rizzo/source/RZXGlobal.cpp	24	callers,file
 0090FFB1	memset8(void*, unsigned char, unsigned int)	GZFrame/Rizzo/source/RZXGlobal.cpp	48	callers,file
@@ -8042,7 +8039,7 @@ va	mac_name	source_file	score	clues
 0091C699	cRZIniFile::SetLeaveFileOpenBetweenOperations(bool)	GZFrame/Rizzo/source/RZIniFile.cpp	22	file,slot
 0091C6B3	cRZIniFile::WriteNumber(cRZString const&, cRZString const&, int)	GZFrame/Rizzo/source/RZIniFile.cpp	41	callers,calls,file,slot
 0091C722	cRZIniFile::WriteBinaryEntry(cRZString const&, cRZString const&, unsigned char const*, unsigned int)	GZFrame/Rizzo/source/RZIniFile.cpp	36	callers,calls,file,slot
-0091C84F	cRZIniFile::ReadBinaryEntry(cRZString const&, cRZString const&, unsigned char**)	GZFrame/Rizzo/source/RZIniFile.cpp	29	calls,file,slot
+0091C84F	cRZIniFile::ReadBinaryEntry(cRZString const&, cRZString const&, unsigned char*, unsigned int)	GZFrame/Rizzo/source/RZIniFile.cpp		callers,calls,file,slot	overload order; was cRZIniFile::ReadBinaryEntry(cRZString const&, cRZString const&, unsigned char**)
 0091C8D2	cRZIniFile::ReadNumber(cRZString const&, cRZString const&, int&)	GZFrame/Rizzo/source/RZIniFile.cpp	37	callers,file,slot
 0091C95A	cRZIniFile::SectionExists(cIGZString const&)	GZFrame/Rizzo/source/RZIniFile.cpp	46	callers,calls,file,slot
 0091CA15	cRZIniFile::GetFileLine(cRZString&)	GZFrame/Rizzo/source/RZIniFile.cpp	28	calls,file,slot
@@ -8102,8 +8099,8 @@ va	mac_name	source_file	score	clues
 00924798	cRZLanguageManager::GetLanguageEnglishName(cIGZString&, unsigned int)	GZFrame/Rizzo/source/RZLanguage.cpp	81	file,slot,text
 00924A02	cRZLanguageManager::GetLanguageLocalName(cIGZString&, unsigned int)	GZFrame/Rizzo/source/RZLanguage.cpp	76	calls,file,text
 00924B50	cRZLanguageManager::GetLanguageUtility(unsigned int)	GZFrame/Rizzo/source/RZLanguage.cpp	21	file,slot
-00924B82	cRZLanguageManager::ConvertMoneyFromBaseToLocale(int, int&, unsigned int)	GZFrame/Rizzo/source/RZLanguage.cpp	21	file,slot
-00924BA7	cRZLanguageManager::ConvertMoneyFromLocaleToLocale(int, unsigned int, int&, unsigned int)	GZFrame/Rizzo/source/RZLanguage.cpp	21	file,slot
+00924B82	cRZLanguageManager::ConvertMoneyFromBaseToLocale(long long, long long&, unsigned int)	GZFrame/Rizzo/source/RZLanguage.cpp		file,slot	overload order; was cRZLanguageManager::ConvertMoneyFromBaseToLocale(int, int&, unsigned int)
+00924BA7	cRZLanguageManager::ConvertMoneyFromLocaleToLocale(long long, unsigned int, long long&, unsigned int)	GZFrame/Rizzo/source/RZLanguage.cpp		file,slot	overload order; was cRZLanguageManager::ConvertMoneyFromLocaleToLocale(int, unsigned int, int&, unsigned int)
 009253DB	cRZLanguageManager::GetCountryEnglishName(cIGZString&, unsigned int)	GZFrame/Rizzo/source/RZLanguage.cpp	68	file,text
 00925A26	cRZLanguageUtility::GetDayName(unsigned char, cIGZString&)	GZFrame/Rizzo/source/RZLanguage.cpp	90	calls,file,slot,text
 00925F69	cRZLanguageUtility::GetAbbrDayName(unsigned char, cIGZString&)	GZFrame/Rizzo/source/RZLanguage.cpp	57	calls,file,slot,text
@@ -8139,8 +8136,8 @@ va	mac_name	source_file	score	clues
 00929881	cGZCommandServer::UnregisterCommands(cIGZCommandServer::cGZCommandInfo*, unsigned int)	GZFrame/Rizzo/source/RZGameCmd.cpp	21	file,slot
 00929994	cGZStringCommandGenerator::ExecuteCommand(char const*, unsigned int, cIGZCommandParameterSet*)	GZFrame/Rizzo/source/RZGameCmd.cpp	21	file,slot
 00929AD5	cGZMessage2CommandDispatcher::ExecuteCommand(unsigned int, cIGZCommandParameterSet*, cIGZCommandParameterSet*)	GZFrame/Rizzo/source/RZGameCmd.cpp	24	constant,file,slot
-00929BA8	cGZCommandServer::ExecuteCommand(char const*, unsigned int, cIGZCommandParameterSet*)	GZFrame/Rizzo/source/RZGameCmd.cpp	20	file,slot
-00929BBA	cGZCommandServer::ExecuteCommand(unsigned int, cIGZCommandParameterSet*, cIGZCommandParameterSet*)	GZFrame/Rizzo/source/RZGameCmd.cpp	20	file,slot
+00929BA8	cGZCommandServer::ExecuteCommand(unsigned int, cIGZCommandParameterSet*, cIGZCommandParameterSet*)	GZFrame/Rizzo/source/RZGameCmd.cpp		file,slot	overload order; was cGZCommandServer::ExecuteCommand(char const*, unsigned int, cIGZCommandParameterSet*)
+00929BBA	cGZCommandServer::ExecuteCommand(char const*, unsigned int, cIGZCommandParameterSet*)	GZFrame/Rizzo/source/RZGameCmd.cpp		file,slot	overload order; was cGZCommandServer::ExecuteCommand(unsigned int, cIGZCommandParameterSet*, cIGZCommandParameterSet*)
 00929E40	cGZCommandParameterSet::GetFirstParameterID() const	GZFrame/Rizzo/source/RZGameCmd.cpp	24	file,slot
 00929E54	cGZCommandServer::NotifyCommandRegistration(cGZCommandServer::CommandInfo const*, bool, cIGZCommandGenerator*)	GZFrame/Rizzo/source/RZGameCmd.cpp	52	callers,calls,file
 0092A112	cGZCommandParameterSet::SetParameterCount(unsigned int)	GZFrame/Rizzo/source/RZGameCmd.cpp	26	calls,file,slot
@@ -8175,12 +8172,12 @@ va	mac_name	source_file	score	clues
 0092D3CE	cGZMessageQueue2::PeekFrontMessage(cIGZMessage2**)	GZFrame/Rizzo/source/GZMessage2.cpp	21	file,slot
 0092D414	cGZMessageQueue2::PeekBackMessage(cIGZMessage2**)	GZFrame/Rizzo/source/GZMessage2.cpp	21	file,slot
 0092D45B	cGZMessageQueue2::PeekAnywhereMessage(cIGZMessage2 const&, cIGZMessage2**)	GZFrame/Rizzo/source/GZMessage2.cpp	21	file,slot
-0092D66F	cGZMessageQueue2::RemoveLastFound(cIGZMessage2 const&)	GZFrame/Rizzo/source/GZMessage2.cpp	29	calls,file,slot
-0092D6CC	cGZMessageQueue2::RemoveFirstFound(unsigned int)	GZFrame/Rizzo/source/GZMessage2.cpp	29	calls,file,slot
-0092D72A	cGZMessageQueue2::RemoveAllFound(unsigned int)	GZFrame/Rizzo/source/GZMessage2.cpp	29	calls,file,slot
-0092D78B	cGZMessageQueue2::RemoveFirstFound(cIGZMessage2 const&)	GZFrame/Rizzo/source/GZMessage2.cpp	29	calls,file,slot
-0092D7E6	cGZMessageQueue2::RemoveAllFound(cIGZMessage2 const&)	GZFrame/Rizzo/source/GZMessage2.cpp	29	calls,file,slot
-0092D842	cGZMessageQueue2::RemoveLastFound(unsigned int)	GZFrame/Rizzo/source/GZMessage2.cpp	29	calls,file,slot
+0092D66F	cGZMessageQueue2::RemoveFirstFound(cIGZMessage2 const&)	GZFrame/Rizzo/source/GZMessage2.cpp		virtual calls,file,slot	overload order; was cGZMessageQueue2::RemoveLastFound(cIGZMessage2 const&)
+0092D6CC	cGZMessageQueue2::RemoveLastFound(cIGZMessage2 const&)	GZFrame/Rizzo/source/GZMessage2.cpp		virtual calls,file,slot	overload order; was cGZMessageQueue2::RemoveFirstFound(unsigned int)
+0092D72A	cGZMessageQueue2::RemoveAllFound(cIGZMessage2 const&)	GZFrame/Rizzo/source/GZMessage2.cpp		virtual calls,file,slot	overload order; was cGZMessageQueue2::RemoveAllFound(unsigned int)
+0092D78B	cGZMessageQueue2::RemoveFirstFound(unsigned int)	GZFrame/Rizzo/source/GZMessage2.cpp		virtual calls,file,slot	overload order; was cGZMessageQueue2::RemoveFirstFound(cIGZMessage2 const&)
+0092D7E6	cGZMessageQueue2::RemoveLastFound(unsigned int)	GZFrame/Rizzo/source/GZMessage2.cpp		virtual calls,file,slot	overload order; was cGZMessageQueue2::RemoveAllFound(cIGZMessage2 const&)
+0092D842	cGZMessageQueue2::RemoveAllFound(unsigned int)	GZFrame/Rizzo/source/GZMessage2.cpp		virtual calls,file,slot	overload order; was cGZMessageQueue2::RemoveLastFound(unsigned int)
 0092D8A1	cGZMessageQueue2::GetFrontMessage(cIGZMessage2**)	GZFrame/Rizzo/source/GZMessage2.cpp	30	calls,file,slot
 0092D8F0	cGZMessageQueue2::GetBackMessage(cIGZMessage2**)	GZFrame/Rizzo/source/GZMessage2.cpp	31	calls,file,slot
 0092D940	cGZMessageQueue2::GetAnywhereMessage(cIGZMessage2 const&, cIGZMessage2**)	GZFrame/Rizzo/source/GZMessage2.cpp	20	calls,file,slot
@@ -8188,10 +8185,10 @@ va	mac_name	source_file	score	clues
 0092DBB1	cGZMessageQueueManager2::GetQueue(unsigned int, cIGZMessageQueue2**)	GZFrame/Rizzo/source/GZMessage2.cpp	20	file,slot
 0092DDD2	cGZMessageQueue2::PushBack(cIGZMessage2*)	GZFrame/Rizzo/source/GZMessage2.cpp	20	file,slot
 0092DE2C	cGZMessageQueue2::PushFront(cIGZMessage2*)	GZFrame/Rizzo/source/GZMessage2.cpp	31	calls,file,slot
-0092DE86	cGZMessageQueueManager2::RemoveQueue(cIGZMessageQueue2*)	GZFrame/Rizzo/source/GZMessage2.cpp	29	calls,file,slot
-0092DED7	cGZMessageQueueManager2::RemoveQueue(unsigned int)	GZFrame/Rizzo/source/GZMessage2.cpp	30	calls,file,slot
+0092DE86	cGZMessageQueueManager2::RemoveQueue(unsigned int)	GZFrame/Rizzo/source/GZMessage2.cpp		file,slot	overload order; was cGZMessageQueueManager2::RemoveQueue(cIGZMessageQueue2*)
+0092DED7	cGZMessageQueueManager2::RemoveQueue(cIGZMessageQueue2*)	GZFrame/Rizzo/source/GZMessage2.cpp		file,slot	overload order; was cGZMessageQueueManager2::RemoveQueue(unsigned int)
 0092E040	cGZMessageServer2::OnTick(unsigned int)	GZFrame/Rizzo/source/GZMessage2.cpp	27	calls,file,slot
-0092E37A	cGZMessageQueueManager2::AddQueue(unsigned int)	GZFrame/Rizzo/source/GZMessage2.cpp	26	calls,file,slot
+0092E37A	cGZMessageQueueManager2::AddQueue(unsigned int, cIGZMessageQueue2*)	GZFrame/Rizzo/source/GZMessage2.cpp		file,slot	overload order; was cGZMessageQueueManager2::AddQueue(unsigned int)
 0092E3FC	cGZMessageQueueManager2::RemoveAllQueues()	GZFrame/Rizzo/source/GZMessage2.cpp	20	calls,file,slot
 0092E714	cGZMessageQueueManager2::cGZMessageQueueManager2()	GZFrame/Rizzo/source/GZMessage2.cpp	34	callers,calls,constant,file
 0092EA00	cGZMessageServer2::GeneralMessagePostToTarget(cIGZMessage2*, cIGZMessageTarget2*)	GZFrame/Rizzo/source/GZMessage2.cpp	25	calls,file,slot
@@ -8570,8 +8567,8 @@ va	mac_name	source_file	score	clues
 00972C24	cGZPersistResourceManager::SaveResource(cIGZPersistResource*, cGZPersistResourceKey const&, cIGZPersistDBSegment&)	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp	21	file,slot
 00972D4E	cGZPersistResourceManager::FindObjectFactory(cGZPersistResourceKey const&, cIGZPersistResourceFactory**)	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp	21	file,slot
 00972D60	cGZPersistResourceManager::GetPrivateResource(cGZPersistResourceKey const&, unsigned int, void**, unsigned int, cIGZUnknown*)	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp	31	constant,file,slot
-00972DA2	cGZPersistResourceManager::GetNewResource(unsigned int, unsigned int, void**, unsigned int, cIGZUnknown*)	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp	30	constant,file,slot
-009730CC	cGZPersistResourceManager::GetNewResource(cGZPersistResourceKey const&, unsigned int, void**, unsigned int, cIGZUnknown*)	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp	30	constant,file,slot
+00972DA2	cGZPersistResourceManager::GetNewResource(cGZPersistResourceKey const&, unsigned int, void**, unsigned int, cIGZUnknown*)	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp		constant,virtual calls,file,slot	overload order; was cGZPersistResourceManager::GetNewResource(unsigned int, unsigned int, void**, unsigned int, cIGZUnknown*)
+009730CC	cGZPersistResourceManager::GetNewResource(unsigned int, unsigned int, void**, unsigned int, cIGZUnknown*)	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp		constant,virtual calls,file,slot	overload order; was cGZPersistResourceManager::GetNewResource(cGZPersistResourceKey const&, unsigned int, void**, unsigned int, cIGZUnknown*)
 009731C2	cGZPersistResourceManager::GetResourceList(cIGZPersistResourceKeyList**, cIGZPersistResourceKeyFilter*)	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp	29	calls,file,slot
 00973239	cGZPersistResourceManager::GetResourceListForType(cIGZPersistResourceKeyList**, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp	21	file,slot
 00973280	cGZPersistResourceManager::GetAvailableResourceListForType(cIGZPersistResourceKeyList**, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp	21	file,slot
@@ -8611,9 +8608,9 @@ va	mac_name	source_file	score	clues
 009756AA	cGZPersistDBSegment::QueryInterface(unsigned int, void**)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	51	callers,constant,file,slot
 009756CF	cGZPersistDBSegment::AddRef()	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	20	file,slot
 0097573A	cGZPersistDBSegment::GetRecordSize(cGZPersistResourceKey const&)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	20	file,slot
-009757A0	cGZPersistDBSegment::CreateNewRecord(cGZPersistResourceKey const&, cIGZPersistDBRecord**)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	20	file,slot
-009757DA	cGZPersistDBSegment::CloseRecord(cIGZPersistDBRecord*)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	20	file,slot
-00975811	cGZPersistDBSegment::AbortRecord(cIGZPersistDBRecord*)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	20	file,slot
+009757A0	cGZPersistDBSegment::OpenRecord(cGZPersistResourceKey const&, cIGZPersistDBRecord**, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp		file,slot	parameters do not fit, pops 12 bytes, the parameters need 8; the lined-up table has another method in this slot; was cGZPersistDBSegment::CreateNewRecord(cGZPersistResourceKey const&, cIGZPersistDBRecord**)
+009757DA	cGZPersistDBSegment::CreateNewRecord(cGZPersistResourceKey const&, cIGZPersistDBRecord**)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp		file,slot	parameters do not fit, pops 8 bytes, the parameters need 4; the lined-up table has another method in this slot; was cGZPersistDBSegment::CloseRecord(cIGZPersistDBRecord*)
+00975811	cGZPersistDBSegment::CloseRecord(cIGZPersistDBRecord*)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp		file,slot	overload order; was cGZPersistDBSegment::AbortRecord(cIGZPersistDBRecord*)
 00975845	cGZPersistDBSegment::CloseRecord(cIGZPersistDBRecord**)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	21	file,slot
 00975867	cGZPersistDBSegment::DeleteRecord(cGZPersistResourceKey const&)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	20	file,slot
 0097589B	cGZPersistDBSegment::AbortRecord(cIGZPersistDBRecord**)	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	21	file,slot
@@ -8762,7 +8759,7 @@ va	mac_name	source_file	score	clues
 00989000	AlphaBltConstAlpha(cIGZBuffer*, cIGZBuffer*, float, cRZRect const&, cRZPoint const&, cRZRect const*)	GZFrame/Graphic/SimGL/source/GZAlphaBlt.cpp	36	callers,calls,file
 009895A0	cGZAlphaBlt::CreateObject()	GZFrame/Graphic/SimGL/source/GZAlphaBlt.cpp	41	calls,constant,file
 00989840	cGZGraphicCOMDirector::OnStart(cIGZCOM*)	GZFrame/Graphic/SimGL/source/GZGraphicCOMDirector.cpp	55	calls,constant,file
-009898E0	cGZGraphicCOMDirector::cGZGraphicCOMDirector()	GZFrame/Graphic/SimGL/source/GZGraphicCOMDirector.cpp	22	calls,constant,file
+009898E0	GetGZGraphicCOMDllDirector()	GZFrame/Graphic/SimGL/source/GZGraphicCOMDirector.cpp		callers,file	helper inside its caller, does the work of GetGZGraphicCOMDllDirector, which contains the helper; was cGZGraphicCOMDirector::cGZGraphicCOMDirector()
 00989970	cGZCanvasMessage::QueryInterface(unsigned int, void**)	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	45	constant,file,slot
 009899A0	cGZCanvasMessage::Release()	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	22	file,slot
 009899E0	cGZMouseMessage::Position() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	22	file,slot
@@ -8788,7 +8785,7 @@ va	mac_name	source_file	score	clues
 0098D9C0	cGZCanvasW32::init_windows32_window(bool)	GZFrame/Graphic/SimGL/Win32/source/GZCanvasW32.cpp	70	callers,constant,file
 0098DEF0	cGZGraphicSystem::QueryInterface(unsigned int, void**)	GZFrame/Graphic/SimGL/source/GZGraphicSystem.cpp	59	calls,constant,file,slot
 0098E070	cGZGraphicSystem::SetGDriver(cIGZGDriver*)	GZFrame/Graphic/SimGL/source/GZGraphicSystem.cpp	21	file,slot
-0098E140	cGZGraphicSystem::CreateBuffer(cIGZBuffer**)	GZFrame/Graphic/SimGL/source/GZGraphicSystem.cpp	30	calls,file,slot
+0098E140	cGZGraphicSystem::CreateBuffer(unsigned int, void**)	GZFrame/Graphic/SimGL/source/GZGraphicSystem.cpp		calls,virtual calls,file,slot	overload order; was cGZGraphicSystem::CreateBuffer(cIGZBuffer**)
 0098E1F0	cGZGraphicSystem::IsScreenSettingAvailable(cGZDisplayMetrics const&, unsigned int)	GZFrame/Graphic/SimGL/source/GZGraphicSystem.cpp	21	file,slot
 0098E290	cGZGraphicSystem::DowngradeToAvailableScreenSetting(cGZDisplayMetrics&, unsigned int)	GZFrame/Graphic/SimGL/source/GZGraphicSystem.cpp	81	constant,file,slot
 0098E5C0	cGZGraphicSystem::Draw()	GZFrame/Graphic/SimGL/source/GZGraphicSystem.cpp	35	constant,file,slot
@@ -8955,8 +8952,8 @@ va	mac_name	source_file	score	clues
 0099C276	cGZWin::GetFadeEffectPeriod(int&, int&) const	GZFrame/GZWin/source/GZWin.cpp	20	file,slot
 0099C291	cGZFadeTmpWin::Plot()	GZFrame/GZWin/source/GZWin.cpp	40	calls,file,slot
 0099C2C3	cGZWin::Init()	GZFrame/GZWin/source/GZWin.cpp	46	callers,file,slot
-0099C303	cGZWin::CenterWindowInRect(cRZRect const&)	GZFrame/GZWin/source/GZWin.cpp	20	file,slot
-0099C373	cGZWin::CenterWindowInRect(cRZRect*)	GZFrame/GZWin/source/GZWin.cpp	20	file,slot
+0099C303	cGZWin::CenterWindowInRect(cRZRect*)	GZFrame/GZWin/source/GZWin.cpp		file,slot	overload order; was cGZWin::CenterWindowInRect(cRZRect const&)
+0099C373	cGZWin::CenterWindowInRect(cRZRect const&)	GZFrame/GZWin/source/GZWin.cpp		file,slot	overload order; was cGZWin::CenterWindowInRect(cRZRect*)
 0099C3DF	cGZWin::FitRectToWindow(cRZRect&, int)	GZFrame/GZWin/source/GZWin.cpp	20	file,slot
 0099C498	cGZWin::PlotPresent()	GZFrame/GZWin/source/GZWin.cpp	60	constant,file,slot
 0099C6F8	cGZWin::SetBufferToDrawTo()	GZFrame/GZWin/source/GZWin.cpp	34	constant,file,slot
@@ -8987,8 +8984,8 @@ va	mac_name	source_file	score	clues
 0099DCE4	cGZWin::CalcAbsoluteArea()	GZFrame/GZWin/source/GZWin.cpp	27	calls,file,slot
 0099DD6F	cGZWin::ChildDeleteAll()	GZFrame/GZWin/source/GZWin.cpp	35	callers,calls,file,slot
 0099DDB3	cGZWin::GetChildCount() const	GZFrame/GZWin/source/GZWin.cpp	27	calls,file,slot
-0099DDD5	cGZWin::ChildExists(unsigned int)	GZFrame/GZWin/source/GZWin.cpp	27	calls,file,slot
-0099DE2A	cGZWin::ChildExists(cIGZWin*)	GZFrame/GZWin/source/GZWin.cpp	27	calls,file,slot
+0099DDD5	cGZWin::ChildExists(cIGZWin*)	GZFrame/GZWin/source/GZWin.cpp		calls,virtual calls,file,slot	overload order; was cGZWin::ChildExists(unsigned int)
+0099DE2A	cGZWin::ChildExists(unsigned int)	GZFrame/GZWin/source/GZWin.cpp		calls,virtual calls,file,slot	overload order; was cGZWin::ChildExists(cIGZWin*)
 0099DE74	cGZWin::GetChildWindowFromID(unsigned int)	GZFrame/GZWin/source/GZWin.cpp	27	calls,file,slot
 0099DEC4	cGZWin::GetChildWindowFromIDRecursive(unsigned int)	GZFrame/GZWin/source/GZWin.cpp	27	calls,file,slot
 0099DF28	cGZWin::GetChildWindowFromPoint(int, int)	GZFrame/GZWin/source/GZWin.cpp	27	calls,file,slot
@@ -9021,7 +9018,6 @@ va	mac_name	source_file	score	clues
 009A0170	cGZWinFileBrowser::GetFileSort(unsigned int&, unsigned int&) const	GZFrame/GZWin/source/GZWinFileBrowser.cpp	20	file,slot
 009A018D	cGZWinFileBrowser::SetDirectorySort(unsigned int)	GZFrame/GZWin/source/GZWinFileBrowser.cpp	20	file,slot
 009A01AE	cGZWinFileBrowser::GetDirectorySort(unsigned int&) const	GZFrame/GZWin/source/GZWinFileBrowser.cpp	20	file,slot
-009A02D3	cGZWinFileBrowser::GetFileListLayout(unsigned int*, unsigned int&) const	GZFrame/GZWin/source/GZWinFileBrowser.cpp	21	file,slot
 009A031A	cGZWinFileBrowser::SetNameFieldFont(cIGZFont*)	GZFrame/GZWin/source/GZWinFileBrowser.cpp	20	file,slot
 009A0363	cGZWinFileBrowser::SetNameFieldColors(int, unsigned int)	GZFrame/GZWin/source/GZWinFileBrowser.cpp	20	file,slot
 009A0389	cGZWinFileBrowser::SetNameFieldAlignment(int)	GZFrame/GZWin/source/GZWinFileBrowser.cpp	20	file,slot
@@ -9548,7 +9544,7 @@ va	mac_name	source_file	score	clues
 009D5E9D	cRZWinKeyAccelerator::IsAcceleratorPresent(unsigned int, bool, bool)	GZFrame/GZWin/source/RZWinKeyAccelerator.cpp	35	constant,file
 009D5F41	cRZWinKeyAccelerator::UnregisterAccelerator(unsigned int)	GZFrame/GZWin/source/RZWinKeyAccelerator.cpp	22	file,slot
 009D5F6B	cRZWinKeyAccelerator::TestForAccelerator(unsigned int, unsigned int, bool, cGZMessage&)	GZFrame/GZWin/source/RZWinKeyAccelerator.cpp	21	constant,file
-009D600F	cRZWinKeyAccelerator::RegisterAccelerator(unsigned int, unsigned int)	GZFrame/GZWin/source/RZWinKeyAccelerator.cpp	22	file,slot
+009D600F	cRZWinKeyAccelerator::RegisterAccelerator(unsigned int, cGZMessage const&)	GZFrame/GZWin/source/RZWinKeyAccelerator.cpp		file,slot	overload order; was cRZWinKeyAccelerator::RegisterAccelerator(unsigned int, unsigned int)
 009D6066	cGZWinTextTicker::QueryInterface(unsigned int, void**)	GZFrame/GZWin/source/GZWinTextTicker.cpp	27	calls,constant,file
 009D60CD	TickerMessage::TickerMessage(unsigned int, cIGZString*, cIGZFont*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, cGZMessage const*, void (*)(unsigned int, void*), void*)	GZFrame/GZWin/source/GZWinTextTicker.cpp	23	constant,file
 009D619B	cGZWinTextTicker::Init()	GZFrame/GZWin/source/GZWinTextTicker.cpp	82	calls,constant,file,slot
@@ -9598,7 +9594,6 @@ va	mac_name	source_file	score	clues
 009D9D57	cGZWinToolTipMgr::Init(cIGZFont*, signed char, signed char)	GZFrame/GZWin/source/GZWinToolTipMgr.cpp	89	calls,constant,file,slot
 009D9EA8	cGZWinToolTipMgr::DoMessage(cGZMessage&)	GZFrame/GZWin/source/GZWinToolTipMgr.cpp	39	calls,constant,file,slot
 009DA106	cGZWinToolTip::update_offscreen_buffer()	GZFrame/GZWin/source/GZWinToolTipMgr.cpp	78	calls,constant,file
-009DA71A	cGZWinMgrW32::GZWinMsgPost(unsigned int, unsigned long, unsigned long)	GZFrame/GZWin/Win32/source/GZWinMgrW32.cpp	65	constant,file
 009DA7A1	cGZWinMgrW32::Shutdown()	GZFrame/GZWin/Win32/source/GZWinMgrW32.cpp	67	callers,calls,constant,file,slot
 009DA82A	cGZWinMgrW32::GZShowCursor(bool)	GZFrame/GZWin/Win32/source/GZWinMgrW32.cpp	32	calls,file,slot
 009DA98D	cGZWinMgrW32::FlushInputMessageQueue()	GZFrame/GZWin/Win32/source/GZWinMgrW32.cpp	22	file,slot

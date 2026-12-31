@@ -55,7 +55,7 @@ public:
 	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
 	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
 	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
+	virtual cIGZString &Sprintf(const char *format, ...);
 
 protected:
 	uint32_t refCount;

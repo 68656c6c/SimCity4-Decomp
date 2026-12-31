@@ -539,10 +539,10 @@ va	name	source	evidence	fix
 004A3750	cSC4PropManager::GetPropProfile	classtables:ppc	anchor
 004A3770	cSC4PropManager::GetBuildingProps	classtables:ppc	anchor
 004A3850	cSC4PropManager::RemoveCityProps	classtables:ppc	anchor (paired in a round)
-004A38F0	cSC4PropManager::AddCityProp	classtables:ppc	aligned
+004A38F0	cSC4PropManager::RemoveCityProps	classtables:ppc	aligned	gzcom; was cSC4PropManager::AddCityProp
 004A3990	cSC4PropManager::RemoveStreetPropsFromTile	classtables:ppc	anchor
 004A3A50	cSC4PropManager::RemoveLotProps	classtables:ppc	anchor
-004A3AF0	cSC4PropManager::AddLotProp	classtables:ppc	aligned
+004A3AF0	cSC4PropManager::RemoveLotProps	classtables:ppc	aligned	gzcom; was cSC4PropManager::AddLotProp
 004A3B90	cSC4PropManager::AddBuildingProp	classtables:ppc	anchor
 004A74E0	cSC4RegionalCity::QueryInterface	classtables:ppc	anchor
 004A7580	cSC4RegionalCity::GetTaxRate	classtables:ppc	anchor
@@ -637,7 +637,6 @@ va	name	source	evidence	fix
 004B0840	cSC4TrafficNetworkMap::UnmarkTrainInCell	classtables:ppc	anchor
 004B0930	cSC4TrafficNetworkMap::GetTrainJunctionPath	classtables:ppc	anchor
 004B0990	cSC4TrafficNetworkMap::ToggleTrainJunction	classtables:ppc	anchor
-004B0B20	cSC4TrafficNetworkMap::FindNetworkTile	classtables:ppc	anchor
 004B1090	cSC4TrafficNetworkMap::HandleTuningParametersChanged	classtables:ppc	anchor
 004B19F0	cSC4TrafficNetworkMap::MarkTrainInCell	classtables:ppc	anchor
 004B1B60	cSC4TrafficNetworkMap::GetTrainJunctionKeys	classtables:ppc	anchor
@@ -3573,7 +3572,7 @@ va	name	source	evidence	fix
 00891E70	cRZCursorManager::SetCursor	classtables:ppc	anchor	gzcom; was cRZCursorManager::PushAutoCursor
 00891E9F	cRZCursorManager::SetCursor	classtables:ppc	anchor (paired in a round)
 00892149	cRZCursorManager::RemoveCursor	classtables:ppc	anchor (paired in a round)	gzcom; was cRZCursorManager::GetCursor
-0089217F	cRZCursorManager::SetCursor	classtables:ppc	anchor (paired in a round)
+0089217F	cRZCursorManager::GetCursor	classtables:ppc	anchor (paired in a round)	gzcom; was cRZCursorManager::SetCursor
 008921CA	cRZCursorManager::~cRZCursorManager	classtables:ppc	aligned
 008921E6	cRZCursorManager::Shutdown	classtables:ppc	anchor
 00892205	cRZCursorManager::PopAutoCursor	classtables:ppc	anchor (paired in a round)	gzcom; was cRZCursorManager::AddCursor
@@ -3711,7 +3710,6 @@ va	name	source	evidence	fix
 008D3122	cRZRadio::StopPlayback	classtables:ppc	anchor
 008D312A	cRZRadio::PlayNextSong	classtables:ppc	anchor
 008D33FF	cRZRadio::RemoveStation	classtables:ppc	anchor (paired in a round)
-008D3651	cRZSystemService::GetServiceTickPriority	classtables:ppc	aligned
 008D3668	cRZRadio::IsPlaying	classtables:ppc	anchor
 008D3673	cRZRadio::SetRadioDirectory	classtables:ppc	anchor
 008D367B	cRZRadio::QueryInterface	classtables:ppc	anchor
@@ -4254,7 +4252,7 @@ va	name	source	evidence	fix
 0094392E	cHitList::QueryInterface	classtables:ppc	anchor
 0094397E	cHitList::RemoveAll	classtables:ppc	anchor (paired in a round)
 00943A2E	cHitList::Remove	classtables:ppc	anchor
-00943A9B	cHitList::SetValueByIndex	classtables:ppc	anchor (paired in a round)
+00943A9B	cHitList::GetValueByIndex	classtables:ppc	anchor (paired in a round)	order; was cHitList::SetValueByIndex
 00943B71	cHitList::RemoveByIndex	classtables:ppc	anchor (paired in a round)
 00943BE5	cHitList::~cHitList	classtables:ppc	anchor
 00943C01	cHitList::Add	classtables:ppc	anchor (paired in a round)
@@ -4557,7 +4555,7 @@ va	name	source	evidence	fix
 0097DD25	cRZCursorResourceFactory::SerialRead	classtables:ppc	anchor
 0097E23C	cRZCursorResourceFactory::CreateInstance	classtables:ppc	anchor
 0097E325	cGZPersistDBSegmentMultiPackedFiles::Shutdown	classtables:ppc	anchor
-0097E43D	cGZPersistDBSegment::TestForRecord	classtables:ppc	aligned
+0097E43D	cGZPersistDBSegmentMultiPackedFiles::GetResourceKeyList	classtables:ppc	aligned	gzcom; was cGZPersistDBSegment::TestForRecord
 0097E5AB	cGZPersistDBSegmentMultiPackedFiles::Close	classtables:ppc	anchor (paired in a round)
 0097E61C	cGZPersistDBSegmentMultiPackedFiles::DoTestForRecord	classtables:ppc	anchor
 0097E658	cGZPersistDBSegmentMultiPackedFiles::DoGetRecordSize	classtables:ppc	anchor
@@ -4810,7 +4808,7 @@ va	name	source	evidence	fix
 00994A09	cGZWinIMEProxy::Release	classtables:ppc	anchor
 00994A11	cGZWinIMEProxy::Release	classtables:ppc	anchor
 00994A29	cGZWinIMEProxy::Release	classtables:ppc	anchor
-00994D07	cGZWinIMEComposition::GetTextLength	classtables:ppc	anchor
+00994D07	cGZWinIMEComposition::GetText	classtables:ppc	anchor	order; was cGZWinIMEComposition::GetTextLength
 00994E6A	cGZWinTextEdit::GetMaximumTextToAllow	classtables:ppc	anchor
 00994E7E	cGZWinTextEdit::GetFirstVisibleLine	classtables:ppc	anchor
 00994E85	cGZWinTextEdit::GetLineHeight	classtables:ppc	anchor
@@ -4846,7 +4844,7 @@ va	name	source	evidence	fix
 0099500C	cGZWinIMEComposition::Init	classtables:ppc	anchor
 00995017	cGZWinIMEComposition::Shutdown	classtables:ppc	anchor
 00995022	cGZWinIMEComposition::GetText	classtables:ppc	anchor (paired in a round)
-0099502D	cGZWinIMEComposition::GetTextLength	classtables:ppc	anchor
+0099502D	cGZWinIMEComposition::GetText	classtables:ppc	anchor	gzcom; was cGZWinIMEComposition::GetTextLength
 00995038	cGZWinIMEComposition::GetTextLength	classtables:ppc	anchor (paired in a round)	gzcom; was cGZWinIMEComposition::GetText
 0099556F	cGZWinIMECandidateList::SetupWindow	classtables:ppc	anchor (paired in a round)
 00995BF4	cGZWinIMEServer::QueryInterface	classtables:ppc	anchor
@@ -5159,7 +5157,7 @@ va	name	source	evidence	fix
 009C0996	cGZWinTextEdit::GZOnCharacter	classtables:ppc	anchor
 009C160F	cGZWinText::QueryInterface	classtables:ppc	anchor
 009C163C	cGZWinText::DoMessage	classtables:ppc	anchor
-009C16C3	cGZWinText::ClearTextColor	classtables:ppc	anchor (paired in a round)
+009C16C3	cGZWinText::SetTextColor	classtables:ppc	anchor (paired in a round)	order; was cGZWinText::ClearTextColor
 009C16D1	cGZWinText::GetTextColor	classtables:ppc	anchor (paired in a round)	gzcom; was cGZWinText::SetTextColor
 009C16DF	cGZWinText::ClearTextColor	classtables:ppc	anchor (paired in a round)
 009C16E7	cGZWinText::SetBackgroundOpaque	classtables:ppc	anchor (paired in a round)
@@ -5174,9 +5172,9 @@ va	name	source	evidence	fix
 009C17D1	cGZWinText::GetAlignment	classtables:ppc	anchor (paired in a round)
 009C17DF	cGZWinText::Init	classtables:ppc	anchor
 009C183F	cGZWinText::Shutdown	classtables:ppc	anchor
-009C1864	cGZWinText::GetTextColor	classtables:ppc	anchor (paired in a round)
+009C1864	cGZWinText::SetTextColor	classtables:ppc	anchor (paired in a round)	order; was cGZWinText::GetTextColor
 009C1931	cGZWinText::GetTextColor	classtables:ppc	anchor (paired in a round)
-009C1967	cGZWinText::SetTextColor	classtables:ppc	anchor (paired in a round)
+009C1967	cGZWinText::GetTextColor	classtables:ppc	anchor (paired in a round)	gzcom; was cGZWinText::SetTextColor
 009C198E	cGZWinText::ClearTextColor	classtables:ppc	anchor (paired in a round)	gzcom; was cGZWinText::GetTextColor
 009C1E18	cGZWinText::FitWindowToText	classtables:ppc	anchor
 009C1F89	cGZWinText::SetWinTextFlag	classtables:ppc	anchor (paired in a round)
@@ -5243,10 +5241,10 @@ va	name	source	evidence	fix
 009C5C48	cGZWinLineInput::GetFontColor	classtables:ppc	anchor
 009C5C6B	cGZWinLineInput::ClearFontColor	classtables:ppc	anchor
 009C5C7C	cGZWinLineInput::SetFilled	classtables:ppc	anchor
-009C5C9A	cGZWinLineInput::SetOutlineColor	classtables:ppc	anchor (paired in a round)
+009C5C9A	cGZWinLineInput::SetOutline	classtables:ppc	anchor (paired in a round)	order; was cGZWinLineInput::SetOutlineColor
 009C5CBD	cGZWinLineInput::SetOutlineType	classtables:ppc	anchor
-009C5CC9	cGZWinLineInput::GetOutlineColor	classtables:ppc	anchor
-009C5D0E	cGZWinLineInput::SetOutline	classtables:ppc	anchor
+009C5CC9	cGZWinLineInput::SetOutlineColor	classtables:ppc	anchor	order; was cGZWinLineInput::GetOutlineColor
+009C5D0E	cGZWinLineInput::GetOutlineColor	classtables:ppc	anchor	order; was cGZWinLineInput::SetOutline
 009C5D3C	cGZWinLineInput::SetHighlightFillColor	classtables:ppc	anchor
 009C5D68	cGZWinLineInput::GetHighlightFillColor	classtables:ppc	anchor
 009C5D86	cGZWinLineInput::SetHighlightFillAlpha	classtables:ppc	anchor

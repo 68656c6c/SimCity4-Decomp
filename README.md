@@ -22,7 +22,7 @@ An issue is a place that breaks one of our [structural rules](docs/structural-ru
 
 ![Function names by strength of the evidence](docs/img/overview_names.svg)
 
-How sure we are that a function has its original name, judged by evidence such as the Mac versions of the game. Weighted by how often each kind of evidence is right, about 25% of the function names are backed so far. For types, members and variables there is no such evidence yet.
+How sure we are that a function has its original name, judged by evidence such as the Mac versions of the game. Weighted by how often each kind of evidence is right, about 26% of the function names are backed so far. For types, members and variables there is no such evidence yet.
 
 ## More details
 
@@ -57,10 +57,10 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
-| Original, 90%+ sure | the original name, at least 90% likely | 7,751 | 26.37% |
-| Probably original | some evidence for it, but weaker or not measured | 1,607 | 5.47% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,954 | 33.86% |
-| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,351 | 8.00% |
+| Original, 90%+ sure | the original name, at least 90% likely | 8,030 | 27.32% |
+| Probably original | some evidence for it, but weaker or not measured | 1,685 | 5.73% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,401 | 31.98% |
+| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,547 | 8.67% |
 | No real name | made by a tool, or says little (`F`, `tmp`) | 7,731 | 26.30% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
@@ -81,20 +81,20 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
-**Original names.** For 14,059 of the 34,337 functions in the executable (40.94%) a name the developers used is available: at least 90% likely by measured evidence such as the Mac versions of the game, library code, or a few kinds of case judged by hand. That is not certainty.
+**Original names.** For 14,802 of the 34,337 functions in the executable (43.11%) a name the developers used is available: at least 90% likely by measured evidence such as the Mac versions of the game, library code, or a few kinds of case judged by hand. That is not certainty.
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 7,751 | 55.13% |
-| Our source has another name | 2,194 | 15.61% |
-| Our source has a generated name | 863 | 6.14% |
-| Our source has a weak name | 454 | 3.23% |
-| Only passes a call on, made by a tool, gets no name | 1,079 | 7.67% |
-| Not integrated yet | 1,718 | 12.22% |
+| Our source uses it | 8,030 | 54.25% |
+| Our source has another name | 2,457 | 16.60% |
+| Our source has a generated name | 963 | 6.51% |
+| Our source has a weak name | 546 | 3.69% |
+| Only passes a call on, made by a tool, gets no name | 1,078 | 7.28% |
+| Not integrated yet | 1,728 | 11.67% |
 
-For another 1,722 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
+For another 2,949 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
 
-370 names chosen or confirmed earlier should be looked at again: the evidence or the source has changed since.
+382 names chosen or confirmed earlier should be looked at again: the evidence or the source has changed since.
 
 ### Matching
 

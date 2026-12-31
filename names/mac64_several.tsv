@@ -1,0 +1,1179 @@
+# Functions of the executable (1.1.641) paired with the 64-bit Mac edition of SimCity 4 (Aspyr 1.2.1), by alfrothull (issue #169). All Mac functions found that fit where one Windows function stands for several.
+# One row per Mac function. Every row has a table slot or a caller that leads to it, and the Mac functions of one address have the same sequence of
+# instruction names (registers, offsets and called functions were not compared). The name of the pair tables can be missing here, when nothing but the pair itself leads to it.
+# evidence: slot N of table ADDRESS, Mac class = the two tables lined up; called in ADDRESS = called at the same place there. At most two are written out; places: how many there are; names: how many names the address has here.
+# As received on 30 Dec 2026. Read by people, not by the tools: docs/name-evidence.md
+va	mac_name	source_file	evidence	places	names
+00407990	cSC4ViewInputControl::Activate()	SC4000/SC4Automata/source/SC4ViewInputControlAutomataDebug.cpp	slot 23 of 00A85800, cSC4MySimInputControlChangeHouse; slot 23 of 00A858D0, cSC4MySimInputControlChangeJob	28	21
+00407990	cSC4ViewInputControl::Deactivate()	SC4000/SC4Networks/source/SC4ViewInputControlNetworkIntxTool.cpp	slot 24 of 00A85800, cSC4MySimInputControlChangeHouse; slot 24 of 00A858D0, cSC4MySimInputControlChangeJob	28	21
+00407990	cSC4Automaton::ReturnToSourceOccupant()	SC4000/SC4Automata/source/SC4Automata.cpp	slot 29 of 00A94608, cSC4Aircraft; slot 29 of 00A94B38, cSC4Airplane	21	21
+00407990	cSC4Automaton::RecalculateLeaders()	SC4000/SC4Automata/source/SC4Automata.cpp	slot 124 of 00A94608, cSC4Aircraft; slot 124 of 00A94B38, cSC4Airplane	11	21
+00407990	cSC4DialogWinProcBase::GZOnDetach()	SC4000/SC4UI/source/SC4RegionDialogs.cpp	slot 7 of 00AB5314, cSC4DialogWinProcBase; slot 7 of 00AB5340, cSC4NewRegionDialog	5	21
+00407990	cSC4Pedestrian::SlowDownForStopLight()	SC4000/SC4Automata/source/SC4Pedestrian.cpp	slot 159 of 00A9A718, cSC4Pedestrian; slot 159 of 00A9AB50, cSC4PedestrianOneShot	4	21
+00407990	cSC4UndergroundNetworkTool::ClearOccupantHighlights()	SC4000/SC4Networks/source/SC4SubwayTool.cpp	slot 17 of 00AA99A8, cSC4SubwayTool; slot 17 of 00AAA5C0, cSC4SubwayTool	3	21
+00407990	cSC4UndergroundNetworkTool::DestroyHilightedOccupants()	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	slot 60 of 00AA99A8, cSC4SubwayTool; slot 60 of 00AAA5C0, cSC4SubwayTool	3	21
+00407990	cSC4UndergroundCustomView::RefreshCustomView()	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	slot 5 of 00AAAAAC, cSC4PipeCustomView; slot 5 of 00AAAAE8, cSC4PipeCustomView	3	21
+00407990	nSCRes::cSimpleCommand::RegisterCommands()	SC4000/SC4Res/source/SCResCommandParser.cpp	slot 2 of 00A9F918, (anonymous namespace)::cEffectsResourceCommand; slot 2 of 00A9FDC0, (anonymous namespace)::cGroupSelectCommand	3	21
+00407990	cSC4NetworkTool::StartPlacing()	SC4000/SC4Networks/source/SC4PowerLineTool.cpp	slot 70 of 00AA8748, cSC4NetworkTool; slot 70 of 00AA9F30, cSC4PowerLineTool	2	21
+00407990	cSC4NetworkTool::PropagateSolvedCellsForSmoothing()	SC4000/SC4Networks/source/SC4PowerLineTool.cpp	slot 75 of 00AA8748, cSC4NetworkTool; slot 75 of 00AA9F30, cSC4PowerLineTool	2	21
+00407990	cSC4DialogWinProcBase::GZOnAttach()	SC4000/SC4UI/source/SC4RegionDialogs.cpp	slot 6 of 00AB5314, cSC4DialogWinProcBase; slot 6 of 00AB5400, cSC4DialogWinProcBase	2	21
+00407990	cSC4EffectsCollection::EndCollection()	SC4000/SC4Effects/source/SC4EffectsCollection.cpp	slot 4 of 00A9F040, cSC4EffectsResource; slot 4 of 00AA0A60, cSC4EffectsResource	2	21
+00407990	cSC4Demand::DebugUnlockValue()	SC4000/SC4Lib/source/SC4Demand.cpp	slot 32 of 00AA2758, cSC4Demand	1	21
+00407990	cGZDrawContextRenderToBuffer::Flush()	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToBuffer.cpp	slot 16 of 00AC17D0, cGZDrawContextRenderToBuffer	1	21
+00407990	cGZDrawContextRenderToBuffer::UnlockTarget()	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToBuffer.cpp	slot 20 of 00AC17D0, cGZDrawContextRenderToBuffer	1	21
+00407990	cGZDrawContextRenderToHardware::UnlockTarget()	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToHardware.cpp	slot 20 of 00ADB500, cGZDrawContextRenderToSimGL	1	21
+00407990	cSC4DynamicParticleEffect::Shutdown()	SC4000/SC4Effects/source/SC4DynamicParticleEffect.cpp	slot 10 of 00A9EEF0, cSC4DynamicParticleEffect	1	21
+00407990	cSC4NetworkLayoutCustomView::RefreshCustomView()	SC4000/SC4Networks/source/SC4NetworkLayoutView.cpp	slot 5 of 00AA75DC, cSC4NetworkLayoutCustomView	1	21
+00407990	cGZDrawContextRenderToHardware::Flush()	GZFrame/Graphic/SimGL/source/GZDrawContextRenderToSimGL.cpp	slot 16 of 00ADB500, cGZDrawContextRenderToSimGL	1	21
+00407AB0	cSC4NetworkTool::GetValidStepCount()	SC4000/SC4Networks/source/SC4NetworkTool.cpp	slot 25 of 00AA8748, cSC4NetworkTool; slot 25 of 00AA99A8, cSC4SubwayTool	5	3
+00407AB0	cSC4Advice::GetPriority() const	SC4000/SC4Advisors/source/SC4Advice.cpp	slot 7 of 00A808B8, cSC4Advice; slot 7 of 00A83BE8, cSC4AdviceNeghborDeal	5	3
+00407AB0	cSC4NeighborDeal::GetFlags() const	SC4000/SC4Sim/source/SC4NeighborsSimulator.cpp	slot 36 of 00AB1DD8, cSC4NeighborDeal	1	3
+00407AC0	cSC4NetworkTool::GetStraightStepCount()	SC4000/SC4Networks/source/SC4PipeTool.cpp	slot 26 of 00AA8748, cSC4NetworkTool; slot 26 of 00AA99A8, cSC4SubwayTool	5	3
+00407AC0	cSC4Advice::GetAdvisorID() const	SC4000/SC4Advisors/source/SC4Advice.cpp	slot 11 of 00A808B8, cSC4Advice; slot 11 of 00A83BE8, cSC4AdviceNeghborDeal	5	3
+00407AC0	cSC4PowerSimulator::GetMonthlyRequirement()	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 11 of 00AB28B8, cSC4PowerSimulator	1	3
+00407BA0	cSC4Advice::GetFrequencyInDays() const	SC4000/SC4Advisors/source/SC4Advice.cpp	slot 16 of 00A808B8, cSC4Advice; slot 16 of 00A83BE8, cSC4AdviceNeghborDeal	5	2
+00407BA0	cSC4TractDeveloper::GetYearsBetweenStyleChanges() const	SC4000/SC4Sim/source/SC4TractDeveloper.cpp	slot 13 of 00AB3118, cSC4TractDeveloper	1	2
+00407BB0	cSC4OrdinanceSimple::GetDescription() const	SC4000/SC4Sim/source/SC4OrdinanceJuniorSportsLeague.cpp	slot 8 of 00ABD9D8, cSC4OrdinanceCarpoolIncentive; slot 8 of 00ABDAF8, cSC4OrdinanceCarpoolIncentive	21	2
+00407BB0	cSC4Advice::GetTextMessage() const	SC4000/SC4Advisors/source/SC4Advice.cpp	slot 20 of 00A808B8, cSC4Advice; slot 20 of 00A83BE8, cSC4AdviceNeghborDeal	4	2
+0040CE50	cRZVariant::AsUint8()	SC4000/SC4Lib/source/SCProperty.cpp	slot 64 of 00AA6788, cSCProperty; slot 64 of 00AA69E8, cSCResProperty	3	2
+0040CE50	cRZVariant::AsSint8()	SC4000/SC4Lib/source/SCProperty.cpp	slot 66 of 00AA6788, cSCProperty; slot 66 of 00AA69E8, cSCResProperty	3	2
+0040CE60	cRZVariant::GetCount() const	SC4000/SC4Lib/source/SCProperty.cpp	slot 4 of 00AA6788, cSCProperty; slot 4 of 00AA69E8, cSCResProperty	3	4
+0040CE60	cSC4Demand::GetId() const	SC4000/SC4Lib/source/SC4Demand.cpp	slot 6 of 00AA2758, cSC4Demand	1	4
+0040CE60	cSC4DepartmentBudget::GetDepartmentID() const	SC4000/SC4Sim/source/SC4DepartmentBudget.cpp	slot 3 of 00AB0EB0, cSC4DepartmentBudget	1	4
+0040CE60	cGZBuffer::GetBitsPerPixel() const	GZFrame/Graphic/GZDraw/source/GZBuffer.cpp	slot 16 of 00AC1400, cGZBuffer	1	4
+0040CE70	cSC4AudioSoundManager::GetMasterVolume()	SC4000/SC4Audio/source/SC4AudioSoundManager.cpp	called in 004ED3F0	1	4
+0040CE70	cSC4RegionalTerrainMap::CellCountX()	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 7 of 00AB8C00, cSC4RegionalTerrainMap	1	4
+0040CE70	cSC4AudioAmbienceManager::GetServiceID() const	SC4000/SC4Audio/source/SC4AudioAmbienceManager.cpp	slot 3 of 00A9378C, cSC4AudioAmbienceManager	1	4
+0040CE70	cGZMouseMessage::WheelDelta() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 11 of 00ADA890, cGZMouseMessage	1	4
+0040CF10	cSCProperty::GetPropertyID() const	SC4000/SC4Lib/source/SCProperty.cpp	slot 3 of 00AA6988, cSCProperty	1	5
+0040CF10	cSC4RegionalTerrainMap::CellCountZ()	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 8 of 00AB8C00, cSC4RegionalTerrainMap	1	5
+0040CF10	cGZMouseMessage::WheelDelta() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 11 of 00ADA858, cGZMouseMessage	1	5
+0040CF10	cGZMouseMessage::KeyFlags() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 12 of 00ADA890, cGZMouseMessage	1	5
+0040CF10	cSTETerrain::TerrainType() const	SC4000/SC4000App/source/STETerrain.cpp	slot 42 of 00AB3D18, cSTETerrain	1	5
+0040D390	cSC4FlammabilitySimulator::GetFlammabilityGrid() const	SC4000/SC4Sim/source/SC4FlammabilitySimulator.cpp	slot 5 of 00AB128C, cSC4FlammabilitySimulator	1	3
+0040D390	cSC4AuraSimulator::GetParkMap() const	SC4000/SC4Sim/source/SC4AuraSimulator.cpp	slot 14 of 00AB07C8, cSC4AuraSimulator	1	3
+0040D390	cSC4LineItem::GetDisplayFlags()	SC4000/SC4Sim/source/SC4DepartmentBudget.cpp	slot 17 of 00AB0F58, cSC4LineItem	1	3
+0041D460	cSC4AdvisorUIAdvisorWinProc::Release()	SC4000/SC4Advisors/source/SC4AdvisorUIAdvisorWinProc.cpp	slot 2 of 00A83548, cSC4AdvisorUIAdvisorWinProc	1	2
+0041D460	cSC4AdvisorUIImageWinProc::Release()	SC4000/SC4Advisors/source/SC4AdvisorUIImageWinProc.cpp	slot 2 of 00A83AC0, cSC4AdvisorUIImageWinProc; slot 2 of 00A9B768, cSC4SituationUIImageWinProc	2	2
+004236F0	cSC4GrowthDeveloper::GetTotalCapacity() const	SC4000/SC4Sim/source/SC4GrowthDeveloper.cpp	slot 17 of 00AB1488, cSC4GrowthDeveloper	1	2
+004236F0	cSC4CitySituationAdvice::GetEvilTwinGuid() const	SC4000/SC4Advisors/source/SC4CitySituationAdvice.cpp	slot 31 of 00A845B8, cSC4CitySituationAdvice	1	2
+00423700	cSC4PlumbingSimulator::GetWaterProductionCapacity()	SC4000/SC4Sim/source/SC4PlumbingSimulator.cpp	slot 14 of 00AB2228, cSC4PlumbingSimulator	1	2
+00423700	cSC4CitySituationAdvice::GetRewardGuid() const	SC4000/SC4Advisors/source/SC4CitySituationAdvice.cpp	slot 32 of 00A845B8, cSC4CitySituationAdvice	1	2
+00423710	cSC4PollutionSimulator::GetMonthlyIncineratorCapacity() const	SC4000/SC4Sim/source/SC4PollutionSimulator.cpp	slot 31 of 00AB2630, cSC4PollutionSimulator	1	2
+00423710	cSC4CitySituationAdvice::GetCoverageType() const	SC4000/SC4Advisors/source/SC4CitySituationAdvice.cpp	slot 36 of 00A845B8, cSC4CitySituationAdvice	1	2
+00423850	cGZWinGrid::GetDefaultTextAlignment()	GZFrame/GZWin/source/GZWinGrid.cpp	slot 63 of 00AA5B80, cSC4WinGridPopupStringListMenu; slot 63 of 00ADD578, cSC4WinGridPopupStringListMenu	2	3
+00423850	cSC4PlumbingSimulator::GetNumPollutedWaterSources()	SC4000/SC4Sim/source/SC4PlumbingSimulator.cpp	slot 13 of 00AB2228, cSC4PlumbingSimulator	1	3
+00423850	cSC4CitySituationAdvice::GetScriptTableRef() const	SC4000/SC4Advisors/source/SC4CitySituationAdvice.cpp	slot 30 of 00A845B8, cSC4CitySituationAdvice	1	3
+00437B80	cSC4MySimInputControlChangeHouse::Shutdown()	SC4000/SC4Advisors/source/SC4MySimInputControChangeHouse.cpp	slot 4 of 00A85800, cSC4MySimInputControlChangeHouse	1	3
+00437B80	cSC4MySimInputControlChangeJob::Shutdown()	SC4000/SC4Advisors/source/SC4MySimInputControChangeJob.cpp	slot 4 of 00A858D0, cSC4MySimInputControlChangeJob	1	3
+00437B80	cSC4MySimInputControlMoveIn::Shutdown()	SC4000/SC4Advisors/source/SC4MySimInputControlMoveIn.cpp	slot 4 of 00A85A20, cSC4MySimInputControlMoveIn	1	3
+00438810	cSC4MySimInputControlChangeJob::OnMouseExit()	SC4000/SC4Advisors/source/SC4MySimInputControChangeJob.cpp	slot 22 of 00A858D0, cSC4MySimInputControlChangeJob	1	3
+00438810	cSC4MySimInputControlChangeHouse::OnMouseExit()	SC4000/SC4Advisors/source/SC4MySimInputControChangeHouse.cpp	slot 22 of 00A85800, cSC4MySimInputControlChangeHouse	1	3
+00438810	cSC4MySimInputControlMoveIn::OnMouseExit()	SC4000/SC4Advisors/source/SC4MySimInputControlMoveIn.cpp	slot 22 of 00A85A20, cSC4MySimInputControlMoveIn	1	3
+00439F80	cSC4MySimInputControlMoveIn::Init()	SC4000/SC4Advisors/source/SC4MySimInputControlMoveIn.cpp	slot 3 of 00A85A20, cSC4MySimInputControlMoveIn	1	3
+00439F80	cSC4MySimInputControlChangeHouse::Init()	SC4000/SC4Advisors/source/SC4MySimInputControChangeHouse.cpp	slot 3 of 00A85800, cSC4MySimInputControlChangeHouse	1	3
+00439F80	cSC4MySimInputControlChangeJob::Init()	SC4000/SC4Advisors/source/SC4MySimInputControChangeJob.cpp	slot 3 of 00A858D0, cSC4MySimInputControlChangeJob	1	3
+00439FA0	cSC4MySimInputControlMoveIn::OnKeyDown(unsigned int, unsigned int)	SC4000/SC4Advisors/source/SC4MySimInputControlMoveIn.cpp	slot 14 of 00A85A20, cSC4MySimInputControlMoveIn	1	4
+00439FA0	cSC4MySimInputControlChangeHouse::OnKeyDown(unsigned int, unsigned int)	SC4000/SC4Advisors/source/SC4MySimInputControChangeHouse.cpp	slot 14 of 00A85800, cSC4MySimInputControlChangeHouse	1	4
+00439FA0	cSC4MySimInputControlChangeJob::OnKeyDown(unsigned int, unsigned int)	SC4000/SC4Advisors/source/SC4MySimInputControChangeJob.cpp	slot 14 of 00A858D0, cSC4MySimInputControlChangeJob	1	4
+00439FA0	cSC4MyStreetSimInputControl::OnKeyDown(unsigned int, unsigned int)	SC4000/SC4Advisors/source/SC4MyStreetSimInputControl.cpp	slot 14 of 00A85F40, cSC4MyStreetSimInputControl	1	4
+00441080	cSC4TutorialTask::GetWindowOffsetX() const	SC4000/SC4Advisors/source/SC4TutorialTask.cpp	slot 23 of 00A862D8, cSC4TutorialTask	1	2
+00441080	cSC4GrowthDeveloper::GetType() const	SC4000/SC4Sim/source/SC4GrowthDeveloper.cpp	slot 5 of 00AB1488, cSC4GrowthDeveloper	1	2
+00441A50	cSC4Automaton::FindDrivingAutomaton()	SC4000/SC4Automata/source/SC4Automata.cpp	slot 50 of 00A94608, cSC4Aircraft; slot 50 of 00A94B38, cSC4Airplane	22	2
+00441A50	cSC4Train::FindDrivingAutomaton()	SC4000/SC4Automata/source/SC4Train.cpp	slot 50 of 00A99588, cSC4MassTransitTrain; slot 50 of 00A9CD68, cSC4Train	2	2
+004664A0	cSC4BusinessUnit::AddRef()	SC4000/SC4Sim/source/SC4Lot.cpp	slot 1 of 00AB18C4, cSC4BusinessUnit; slot 1 of 00AB18DC, cSC4BusinessUnit	2	14
+004664A0	cSC4ModelMaker::AddRef()	SC4000/SC4000App/source/SC4ModelMaker.cpp	slot 1 of 00A8EDE0, cSC4ModelMaker; slot 1 of 00A8EDF8, cSC4ModelMaker	2	14
+004664A0	cS3DTextureBinding::AddRef()	SC4000/S3DLib/source/S3DTexture.cpp	called in 00491230	1	14
+004664A0	cSC4CivicBuildingSimulator::AddRef()	SC4000/SC4Sim/source/SC4CivicBuildingSimulator.cpp	slot 1 of 00AB0C7C, cSC4CivicBuildingSimulator	1	14
+004664A0	cSC4Demolition::AddRef()	SC4000/SC4000App/source/SC4Demolition.cpp	slot 1 of 00A88004, cSC4Demolition	1	14
+004664A0	cSC4NetworkManager::AddRef()	SC4000/SC4Networks/source/SC4NetworkManager.cpp	slot 1 of 00AA7AD0, cSC4NetworkManager	1	14
+004664A0	cSC4Lot::AddRef()	SC4000/SC4Sim/source/SC4Lot.cpp	slot 1 of 00AB19B0, cSC4Lot	1	14
+004664A0	cSC4CityDetailManager::AddRef()	SC4000/SC4000App/source/SC4CityDetailManager.cpp	slot 1 of 00A87888, cSC4CityDetailManager	1	14
+004664A0	cSC4Demand::AddRef()	SC4000/SC4Lib/source/SC4Demand.cpp	slot 1 of 00AA2758, cSC4Demand	1	14
+004664A0	cSC4DepartmentBudget::AddRef()	SC4000/SC4Sim/source/SC4DepartmentBudget.cpp	slot 1 of 00AB0EB0, cSC4DepartmentBudget	1	14
+004664A0	cSC4GamePreferencesWinProc::AddRef()	SC4000/SC4UI/source/SC4GamePreferences.cpp	slot 1 of 00AB4B64, cSC4GamePreferencesWinProc	1	14
+004664A0	cSC4VideoPreferencesWinProc::AddRef()	SC4000/SC4UI/source/SC4VideoPreferences.cpp	slot 1 of 00AB55F8, cSC4VideoPreferencesWinProc	1	14
+004664A0	cRZNetCommandGenerator::AddRef()	GZFrame/Net/RZNetwork/source/RZNetCommandGenerator.cpp	slot 1 of 00AC0130, cRZNetCommandGenerator	1	14
+004664A0	cSC4LightingManager::AddRef()	SC4000/SC4000App/source/SC4LightingManager.cpp	slot 1 of 00ABB530, cSC4LightingManager	1	14
+00472E50	cGZFramework::GetState() const	GZFrame/Gonzo/source/GZFrame.cpp	slot 24 of 00A8C970, cGZFramework; slot 24 of 00AC3090, cGZFramework	2	2
+00472E50	cSC4GrowthDeveloper::GetSubType() const	SC4000/SC4Sim/source/SC4GrowthDeveloper.cpp	slot 6 of 00AB1488, cSC4GrowthDeveloper	1	2
+004770F0	cRZFile::IsOpen() const	GZFrame/Rizzo/source/RZFile.cpp	slot 4 of 00ABFED0, cRZFile; slot 4 of 00AD1E58, cRZTextFile	2	2
+004770F0	cSC4AudioAmbienceManager::IsServiceRunning() const	SC4000/SC4Audio/source/SC4AudioAmbienceManager.cpp	slot 6 of 00A9378C, cSC4AudioAmbienceManager	1	2
+004777E0	cSCParticleSimulatorBase::RefCount()	SC4000/SC4Effects/source/SC4ParticleSystem.cpp	slot 14 of 00AA0B40, cSC4GeometrySourcedParticlesEffect; slot 14 of 00AA0C10, cSC4ModelBasedParticlesEffect	4	5
+004777E0	cGZMouseMessage::GetType() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 4 of 00ADA858, cGZMouseMessage; slot 4 of 00ADA890, cGZMouseMessage	2	5
+004777E0	cRZNetSocket::GetSocket() const	GZFrame/Net/RZNetwork/Win32/source/RZNetSocket.cpp	slot 2 of 00AC0F80, cRZNetSocket; slot 2 of 00AC1068, cRZNetStreamSocket	2	5
+004777E0	cSC4LotConfiguration::GetID() const	SC4000/SC4000App/source/SC4LotConfiguration.cpp	slot 3 of 00A8CEB8, cSC4LotConfiguration	1	5
+004777E0	cGZCanvasMessage::GetType() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 4 of 00ADA82C, cGZCanvasMessage	1	5
+00477810	cGZWin::GetAreaToDrawTo()	GZFrame/GZWin/source/GZWinListBox.cpp	slot 99 of 00A8D000, cGZWinFileBrowser; slot 99 of 00A92F28, cWinSC4App	73	3
+00477810	cSC4AutomataController::TractRect()	SC4000/SC4Automata/source/SC4AutomataController.cpp	slot 34 of 00A95D90, cSC4AutomataAttractor; slot 34 of 00A95E48, cSC4AutomataAttractor	3	3
+00477810	cSC4LotConfiguration::GetFamilyIDArray()	SC4000/SC4000App/source/SC4LotConfiguration.cpp	slot 6 of 00A8CEB8, cSC4LotConfiguration	1	3
+00477840	cSC4Demand::QueryActiveDemandMin() const	SC4000/SC4Lib/source/SC4Demand.cpp	slot 15 of 00AA2758, cSC4Demand	1	2
+00477840	cSC4LotConfiguration::GetMaximumSlope() const	SC4000/SC4000App/source/SC4LotConfiguration.cpp	slot 8 of 00A8CEB8, cSC4LotConfiguration	1	2
+00477850	cSC4Demand::QueryActiveDemandValue() const	SC4000/SC4Lib/source/SC4Demand.cpp	slot 12 of 00AA2758, cSC4Demand	1	2
+00477850	cSC4LotConfiguration::GetMinimumSlope() const	SC4000/SC4000App/source/SC4LotConfiguration.cpp	slot 9 of 00A8CEB8, cSC4LotConfiguration	1	2
+00477890	cSC4Advice::GetTriggerString()	SC4000/SC4Advisors/source/SC4Advice.cpp	slot 9 of 00A808B8, cSC4Advice; slot 9 of 00A83BE8, cSC4AdviceNeghborDeal	5	2
+00477890	cSC4LotConfiguration::GetLotConfigurationObjectArray()	SC4000/SC4000App/source/SC4LotConfiguration.cpp	slot 23 of 00A8CEB8, cSC4LotConfiguration	1	2
+0048FF50	cRZAutoRefCount<cISC4PropOccupant> GZCOM_Interface<cISC4Occupant, cISC4PropOccupant>(cISC4Occupant const*, unsigned int, cISC4PropOccupant*)	SC4000/SC4Sim/source/SC4SeaportDeveloper.cpp	called in 00491230	1	7
+0048FF50	cRZAutoRefCount<cISC4BuildingOccupant> GZCOM_Interface<cISC4Occupant, cISC4BuildingOccupant>(cISC4Occupant const*, unsigned int, cISC4BuildingOccupant*)	SC4000/SC4000App/source/SC4ModelMaker.cpp	called in 0058E260	1	7
+0048FF50	cRZAutoRefCount<cISC4FloraOccupant> GZCOM_Interface<cISC4Occupant, cISC4FloraOccupant>(cISC4Occupant const*, unsigned int, cISC4FloraOccupant*)	SC4000/SC4000App/source/SC4ModelMaker.cpp	called in 00491230	1	7
+0048FF50	cRZAutoRefCount<cISC4SignpostOccupant> GZCOM_Interface<cISC4Occupant, cISC4SignpostOccupant>(cISC4Occupant const*, unsigned int, cISC4SignpostOccupant*)	SC4000/SC4Effects/source/SC4ScrubberEffect.cpp	called in 005BCE80	1	7
+0048FF50	cRZAutoRefCount<cISC4TextDecalOccupant> GZCOM_Interface<cISC4Occupant, cISC4TextDecalOccupant>(cISC4Occupant const*, unsigned int, cISC4TextDecalOccupant*)	SC4000/SC4Effects/source/SC4ScrubberEffect.cpp	called in 005BCE80	1	7
+0048FF50	cRZAutoRefCount<cISC4NetworkOccupant> GZCOM_Interface<cISC4Occupant, cISC4NetworkOccupant>(cISC4Occupant const*, unsigned int, cISC4NetworkOccupant*)	SC4000/SC4Effects/source/SC4ScrubberEffect.cpp	called in 005B7540	1	7
+0048FF50	cRZAutoRefCount<cISC4Occupant> GZCOM_Interface<cIGZUnknown, cISC4Occupant>(cIGZUnknown const*, unsigned int, cISC4Occupant*)	SC4000/SC4000App/source/SC4DrawContext.cpp	called in 007D5710	1	7
+004919F0	cSC4ModelMaker::LoadBuildingModels(cISC4Occupant*, int, int, unsigned int)	SC4000/SC4000App/source/SC4ModelMaker.cpp	called in 00494390	1	2
+004919F0	cSC4ModelMaker::LoadFloraModels(cISC4Occupant*, int, int, unsigned int)	SC4000/SC4000App/source/SC4ModelMaker.cpp	called in 00494390	1	2
+0049C7B0	cSCPropertyView::GZOnMouseDownL(int, int, unsigned int)	SC4000/SC4Res/source/SCPropertyView.cpp	slot 134 of 00AAE270, cSCPropertyView	1	6
+0049C7B0	cSCResKeyInputView::GZOnMouseDownL(int, int, unsigned int)	SC4000/SC4Res/source/SCResKeyInputView.cpp	slot 134 of 00AAF510, cSCResKeyInputView	1	6
+0049C7B0	cSC4ObliterateCity::OnMouseDownL(int, int, unsigned int)	SC4000/SC4000App/source/SC4ObliterateCity.cpp	slot 16 of 00A8F6D8, cSC4ObliterateCity	1	6
+0049C7B0	cSC4ObliterateCity::OnMouseMove(int, int, unsigned int)	SC4000/SC4000App/source/SC4ObliterateCity.cpp	slot 20 of 00A8F6D8, cSC4ObliterateCity	1	6
+0049C7B0	cSC4ObliterateCity::OnMouseUpL(int, int, unsigned int)	SC4000/SC4000App/source/SC4ObliterateCity.cpp	slot 18 of 00A8F6D8, cSC4ObliterateCity	1	6
+0049C7B0	cSC4WinMiniMap::GZOnMouseDownR(int, int, unsigned int)	SC4000/SC4UI/source/SC4WinMiniMap.cpp	slot 135 of 00AB83B8, cSC4WinMiniMap	1	6
+0049D9D0	cSC4NeighborDeal::GetRegionCellOnOtherSideOfConnection(int&, int&) const	SC4000/SC4Sim/source/SC4NeighborsSimulator.cpp	slot 6 of 00AB1DD8, cSC4NeighborDeal	1	2
+0049D9D0	cSC4OccupantManager::GetOccupantManagerCellCount(int&, int&) const	SC4000/SC4000App/source/SC4OccupantManager.cpp	slot 8 of 00A8F7F0, cSC4OccupantManager	1	2
+004ABAD0	cSC4EffectMaps::MapVertsZ() const	SC4000/SC4Effects/source/SC4EffectsManager.cpp	slot 5 of 00A9F008, cSC4EffectMaps; slot 5 of 00A9F210, cSC4EffectsManager	2	4
+004ABAD0	cSC4CatalogItem::GetCost() const	SC4000/SC4UI/source/SC4WinCatalogView.cpp	slot 5 of 00AB6FE4, cSC4CatalogItem	1	4
+004ABAD0	cSC4RegionalCity::GetIndustrialJobs() const	SC4000/SC4000App/source/SC4RegionalCity.cpp	slot 12 of 00A8FB20, cSC4RegionalCity	1	4
+004ABAD0	cSTETerrain::CellCountZ()	SC4000/SC4000App/source/STETerrain.cpp	slot 8 of 00AB3D18, cSTETerrain	1	4
+004B8480	cSC4ViewInputControlCitySituations::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4ViewInputControlCitySituations.cpp	slot 0 of 00A900D8, cSC4ViewInputControlCitySituations	1	3
+004B8480	cSC4ViewInputControlGameOfLife::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4ViewInputControlGameOfLife.cpp	slot 0 of 00A90458, cSC4ViewInputControlGameOfLife	1	3
+004B8480	cSC4ViewInputControlPlayerDrive::QueryInterface(unsigned int, void**)	SC4000/SC4Automata/source/SC4ViewInputControlPlayerDrive.cpp	slot 0 of 00A9D9B0, cSC4ViewInputControlPlayerDrive	1	3
+004B9DE0	cSC4ViewInputControlDispatch::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4ViewInputControlDispatch.cpp	slot 0 of 00A90268, cSC4ViewInputControlDispatch	1	2
+004B9DE0	cSC4MySimInputControlDispatch::QueryInterface(unsigned int, void**)	SC4000/SC4Advisors/source/SC4MySimInputControlDispatch.cpp	slot 0 of 00A85998, cSC4MySimInputControlDispatch	1	2
+004B9E20	cSC4ViewInputControlDispatch::Release()	SC4000/SC4000App/source/SC4ViewInputControlDispatch.cpp	slot 2 of 00A90268, cSC4ViewInputControlDispatch	1	5
+004B9E20	cSC4ViewInputControl::Release()	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 2 of 00A85800, cSC4MySimInputControlChangeHouse; slot 2 of 00A858D0, cSC4MySimInputControlChangeJob	14	5
+004B9E20	cSC4ViewInputControlQuery::Release()	SC4000/SC4000App/source/SC4ViewInputControlQuery.cpp	slot 2 of 00A90A88, cSC4ViewInputControlQuery	1	5
+004B9E20	cSC4ViewInputControlPlaceLot::Release()	SC4000/SC4000App/source/SC4ViewInputControlPlaceLot.cpp	slot 2 of 00A90738, cSC4ViewInputControlPlaceLot	1	5
+004B9E20	cSC4MySimInputControlDispatch::Release()	SC4000/SC4Advisors/source/SC4MySimInputControlDispatch.cpp	slot 2 of 00A85998, cSC4MySimInputControlDispatch	1	5
+004BDBE0	cSC4ViewInputControlEffect::OnKeyDown(unsigned int, unsigned int)	SC4000/SC4000App/source/SC4ViewInputControlEffect.cpp	slot 14 of 00A902E0, cSC4ViewInputControlEffect; slot 14 of 00A9EAA0, cSC4ViewInputControlEffectDisaster	2	5
+004BDBE0	cSC4ViewInputControlGameOfLife::OnKeyUp(unsigned int, unsigned int)	SC4000/SC4000App/source/SC4ViewInputControlGameOfLife.cpp	slot 15 of 00A90458, cSC4ViewInputControlGameOfLife	1	5
+004BDBE0	cSC4ViewInputControlTorch::OnKeyDown(unsigned int, unsigned int)	SC4000/SC4Disasters/source/SC4ViewInputControlTorch.cpp	slot 14 of 00A9EB40, cSC4ViewInputControlTorch	1	5
+004BDBE0	cSC4ViewInputControlFlora::OnKeyDown(unsigned int, unsigned int)	SC4000/SC4000App/source/SC4ViewInputControlFlora.cpp	slot 14 of 00A903B8, cSC4ViewInputControlFlora	1	5
+004BDBE0	cSC4ViewInputControlLevelTerrain::OnKeyDown(unsigned int, unsigned int)	SC4000/SC4000App/source/SC4ViewInputControlLevelTerrain.cpp	slot 14 of 00A905C0, cSC4ViewInputControlLevelTerrain	1	5
+004BDF00	cSC4ViewInputControl::AddRef()	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 1 of 00A85800, cSC4MySimInputControlChangeHouse; slot 1 of 00A858D0, cSC4MySimInputControlChangeJob	14	20
+004BDF00	cSC4OccupantFilter::AddRef()	SC4000/SC4Lib/source/SC4OccupantFilter.cpp	slot 1 of 00A87FC0, cSC4DefaultOccupantFilter; slot 1 of 00A8806C, cSC4DemolitionOccupantFilter	7	20
+004BDF00	cSCParticleSimulatorBase::AddRef()	SC4000/SC4Effects/source/SC4ParticleSystem.cpp	slot 1 of 00AA0B40, cSC4GeometrySourcedParticlesEffect; slot 1 of 00AA0C10, cSC4ModelBasedParticlesEffect	4	20
+004BDF00	cSC4AudioEmanationModel3DEffects::AddRef()	SC4000/SC4Audio/source/SC4AudioEmanationModel.cpp	slot 1 of 00A94068, cSC4AudioEmanationModel3DEffects; slot 1 of 00A940A4, cSC4AudioEmanationModel3DEffects	3	20
+004BDF00	cSC4AdvisorUIAdvisorWinProc::AddRef()	SC4000/SC4Advisors/source/SC4AdvisorUIAdvisorWinProc.cpp	slot 1 of 00A83538, cSC4AdvisorUIAdvisorWinProc; slot 1 of 00A83548, cSC4AdvisorUIAdvisorWinProc	2	20
+004BDF00	cSC4AdvisorUIImageWinProc::AddRef()	SC4000/SC4Advisors/source/SC4AdvisorUIImageWinProc.cpp	slot 1 of 00A83AC0, cSC4AdvisorUIImageWinProc; slot 1 of 00A9B768, cSC4SituationUIImageWinProc	2	20
+004BDF00	cSC4PathFinder::AddRef()	SC4000/SC4Sim/source/SC4PathFinder.cpp	slot 1 of 00AB2150, cSC4PathFinder	1	20
+004BDF00	cSC4WealthRequester::AddRef()	SC4000/SC4Sim/source/SC4PropDeveloper.cpp	slot 1 of 00AB29B0, cSC4WealthRequester	1	20
+004BDF00	cSC4Region::AddRef()	SC4000/SC4000App/source/SC4Region.cpp	slot 1 of 00A8FA40, cSC4Region	1	20
+004BDF00	cSC4ViewInputControlQuery::AddRef()	SC4000/SC4000App/source/SC4ViewInputControlQuery.cpp	slot 1 of 00A90A88, cSC4ViewInputControlQuery	1	20
+004BDF00	cSC4NewsTickerWinProc::AddRef()	SC4000/SC4UI/source/SC4NewsTickerWinProc.cpp	slot 1 of 00AB5164, cSC4NewsTickerWinProc	1	20
+004BDF00	cSC4AdvisorPopupTracker::AddRef()	SC4000/SC4UI/source/SC4AdvisorPopup.cpp	slot 1 of 00AB4968, cSC4AdvisorPopupTracker	1	20
+004BDF00	cSC4ViewInputControlPlaceLot::AddRef()	SC4000/SC4000App/source/SC4ViewInputControlPlaceLot.cpp	slot 1 of 00A90738, cSC4ViewInputControlPlaceLot	1	20
+004BDF00	cSC4ViewInputControlDispatch::AddRef()	SC4000/SC4000App/source/SC4ViewInputControlDispatch.cpp	slot 1 of 00A90268, cSC4ViewInputControlDispatch	1	20
+004BDF00	cSC4AudioAmbienceLayer::AddRef()	SC4000/SC4Audio/source/SC4AudioAmbienceLayer.cpp	slot 1 of 00A934A8, cSC4AudioAmbienceLayer	1	20
+004BDF00	cSC4MySimInputControlDispatch::AddRef()	SC4000/SC4Advisors/source/SC4MySimInputControlDispatch.cpp	slot 1 of 00A85998, cSC4MySimInputControlDispatch	1	20
+004BDF00	cSC4FeatureManager::AddRef()	SC4000/SC4000App/source/SC4FeatureManager.cpp	slot 1 of 00A88274, cSC4FeatureManager	1	20
+004BDF00	cSC4CachedStringTexture::AddRef()	SC4000/SC4Lib/source/SC4GlyphTextureManager.cpp	slot 1 of 00AA2A60, cSC4CachedStringTexture	1	20
+004BDF00	cSTEChangeTerrainUI::AddRef()	SC4000/SC4000App/source/STEChangeTerrainUI.cpp	slot 1 of 00AB3868, cSTEChangeTerrainUI	1	20
+004BDF00	cSC4CameraControl::AddRef()	SC4000/SC4000App/source/SC4CameraControl.cpp	slot 1 of 00ABAD18, cSC4CameraControl	1	20
+004BDF10	cSC4ViewInputControlQuery::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4ViewInputControlQuery.cpp	slot 0 of 00A90A88, cSC4ViewInputControlQuery	1	2
+004BDF10	cSC4ViewInputControlPlaceLot::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4ViewInputControlPlaceLot.cpp	slot 0 of 00A90738, cSC4ViewInputControlPlaceLot	1	2
+004E13E0	cS3DModelInstanceBasic::GetResModel() const	SC4000/SC4Lib/source/SC4PropOccupant.cpp	slot 18 of 00ABD468, cSC4LotRetainingWallModel	1	7
+004E13E0	cSC4ResidentialSimulator::GetTotalCityEducationUpkeepCost()	SC4000/SC4Sim/source/SC4ResidentialSimulator.cpp	slot 17 of 00AB2C10, cSC4ResidentialSimulator	1	7
+004E13E0	cSC4ResidentialSimulator::GetTotalCityHealthUpkeepCost()	SC4000/SC4Sim/source/SC4ResidentialSimulator.cpp	slot 18 of 00AB2C10, cSC4ResidentialSimulator	1	7
+004E13E0	cSC4AudioAmbienceManager::GetServicePriority() const	SC4000/SC4Audio/source/SC4AudioAmbienceManager.cpp	slot 5 of 00A9378C, cSC4AudioAmbienceManager	1	7
+004E13E0	cSC4PatrolCar::GetDispatchType() const	SC4000/SC4Automata/source/SC4PatrolCar.cpp	slot 192 of 00A9A0C0, cSC4PatrolCar	1	7
+004E13E0	cSC43DRender::GetProjectionMatrixEntries() const	SC4000/SC4000App/source/SC43DRender.cpp	slot 18 of 00ABAB60, cSC43DRender	1	7
+004E13E0	cSC43DRender::GetViewMatrixEntries() const	SC4000/SC4000App/source/SC43DRender.cpp	slot 19 of 00ABAB60, cSC43DRender	1	7
+004E82A0	cSC4GrowthDeveloper::GetCapacityMap() const	SC4000/SC4Sim/source/SC4GrowthDeveloper.cpp	slot 14 of 00AB1488, cSC4GrowthDeveloper	1	2
+004E82A0	cSC43DRender::GetDrawContext() const	SC4000/SC4000App/source/SC43DRender.cpp	slot 10 of 00ABAB60, cSC43DRender	1	2
+004ED900	cSC4AudioEmanationModel3DEffects::GetId() const	SC4000/SC4Audio/source/SC4AudioEmanationModel.cpp	slot 3 of 00A94068, cSC4AudioEmanationModel3DEffects; slot 3 of 00A940A4, cSC4AudioEmanationModel3DEffects	3	6
+004ED900	cSC4NeighborDeal::GetType() const	SC4000/SC4Sim/source/SC4NeighborsSimulator.cpp	slot 8 of 00AB1DD8, cSC4NeighborDeal	1	6
+004ED900	cSC4Nation::GetActiveRegionIndex() const	SC4000/SC4000App/source/SC4Nation.cpp	slot 7 of 00A8EF00, cSC4Nation	1	6
+004ED900	cSC4COMSerializer::GetMode()	SC4000/SC4Lib/source/SC4DBSegmentPackedFile.cpp	slot 5 of 00AA268C, cSC4COMSerializer	1	6
+004ED900	cGZBuffer::Height() const	GZFrame/Graphic/GZDraw/source/GZBuffer.cpp	slot 10 of 00AC1400, cGZBuffer	1	6
+004ED900	cSC4AudioAEMSSoundBank::GetModuleBankHandle()	SC4000/SC4Audio/source/SC4AudioAEMSSoundBank.cpp	called in 004E1840	1	6
+004F0240	cSC4NeighborDeal::AddRef()	SC4000/SC4Sim/source/SC4NeighborsSimulator.cpp	slot 1 of 00AB1DD8, cSC4NeighborDeal	1	3
+004F0240	cSC4HistoryWarehouse::AddRef()	SC4000/SC4000App/source/SC4HistoryWarehouse.cpp	slot 1 of 00A8CCB4, cSC4HistoryWarehouse	1	3
+004F0240	cSC4AudioEventHandlerDisasterFire::AddRef()	SC4000/SC4Audio/source/SC4AudioEventHandlerDisasterFire.cpp	slot 1 of 00A941D4, cSC4AudioEventHandlerDisasterFire	1	3
+004F1F30	cSC4GamePreferencesWinProc::QueryInterface(unsigned int, void**)	SC4000/SC4UI/source/SC4GamePreferences.cpp	slot 0 of 00AB4B64, cSC4GamePreferencesWinProc	1	3
+004F1F30	cSC4VideoPreferencesWinProc::QueryInterface(unsigned int, void**)	SC4000/SC4UI/source/SC4VideoPreferences.cpp	slot 0 of 00AB55F8, cSC4VideoPreferencesWinProc	1	3
+004F1F30	cSC4AudioPreferencesWinProc::QueryInterface(unsigned int, void**)	SC4000/SC4Audio/source/SC4AudioPreferences.cpp	slot 0 of 00A94264, cSC4AudioPreferencesWinProc	1	3
+004F7BA0	cSC4PortDeveloper::AddRef()	SC4000/SC4Sim/source/SC4PortDeveloper.cpp	slot 1 of 00AB06C8, cSC4AirportDeveloper; slot 1 of 00AB2768, cSC4AirportDeveloper	4	37
+004F7BA0	cSC4AudioSoundManager::AddRef()	SC4000/SC4Audio/source/SC4AudioSoundManager.cpp	slot 1 of 00A943F8, cSC4AudioSoundManager; slot 1 of 00A94408, cSC4AudioSoundManager	4	37
+004F7BA0	cSC4ParkManager::AddRef()	SC4000/SC4Sim/source/SC4ParkManager.cpp	slot 1 of 00AB2084, cSC4ParkManager; slot 1 of 00AB20AC, cSC4ParkManager	2	37
+004F7BA0	cSC4LandfillDeveloper::AddRef()	SC4000/SC4Sim/source/SC4LandfillDeveloper.cpp	slot 1 of 00AB157C, cSC4LandfillDeveloper	1	37
+004F7BA0	cSC4NeighborsSimulator::AddRef()	SC4000/SC4Sim/source/SC4NeighborsSimulator.cpp	slot 1 of 00AB1EE0, cSC4NeighborsSimulator	1	37
+004F7BA0	cSC4TrafficSimulator::AddRef()	SC4000/SC4Sim/source/SC4TrafficSimulator.cpp	slot 1 of 00AB33D0, cSC4TrafficSimulator	1	37
+004F7BA0	cSC4PlumbingSimulator::AddRef()	SC4000/SC4Sim/source/SC4PlumbingSimulator.cpp	slot 1 of 00AB2228, cSC4PlumbingSimulator	1	37
+004F7BA0	cSC4FloraSimulator::AddRef()	SC4000/SC4Sim/source/SC4FloraSimulator.cpp	slot 1 of 00AB13C0, cSC4FloraSimulator	1	37
+004F7BA0	cSC4FlammabilitySimulator::AddRef()	SC4000/SC4Sim/source/SC4FlammabilitySimulator.cpp	slot 1 of 00AB128C, cSC4FlammabilitySimulator	1	37
+004F7BA0	cSC4LandValueSimulator::AddRef()	SC4000/SC4Sim/source/SC4LandValueSimulator.cpp	slot 1 of 00AB1670, cSC4LandValueSimulator	1	37
+004F7BA0	cSC4PropDeveloper::AddRef()	SC4000/SC4Sim/source/SC4PropDeveloper.cpp	slot 1 of 00AB29F8, cSC4PropDeveloper	1	37
+004F7BA0	cSC4TractDeveloper::AddRef()	SC4000/SC4Sim/source/SC4TractDeveloper.cpp	slot 1 of 00AB3118, cSC4TractDeveloper	1	37
+004F7BA0	cSC4LotDeveloper::AddRef()	SC4000/SC4Sim/source/SC4LotDeveloper.cpp	slot 1 of 00AB1B98, cSC4LotDeveloper	1	37
+004F7BA0	cSC4GrowthDeveloper::AddRef()	SC4000/SC4Sim/source/SC4GrowthDeveloper.cpp	slot 1 of 00AB1488, cSC4GrowthDeveloper	1	37
+004F7BA0	cSC4PropManager::AddRef()	SC4000/SC4000App/source/SC4PropManager.cpp	slot 1 of 00A8F928, cSC4PropManager	1	37
+004F7BA0	cSC4ZoneManager::AddRef()	SC4000/SC4000App/source/SC4ZoneManager.cpp	slot 1 of 00A92E00, cSC4ZoneManager	1	37
+004F7BA0	cSC4NetworkConstructionCrew::AddRef()	SC4000/SC4Networks/source/SC4NetworkConstructionCrew.cpp	slot 1 of 00AA74AC, cSC4NetworkConstructionCrew	1	37
+004F7BA0	cSC4CommercialSimulator::AddRef()	SC4000/SC4Sim/source/SC4CommercialSimulator.cpp	slot 1 of 00AB0CCC, cSC4CommercialSimulator	1	37
+004F7BA0	cSC4ResidentialSimulator::AddRef()	SC4000/SC4Sim/source/SC4ResidentialSimulator.cpp	slot 1 of 00AB2C10, cSC4ResidentialSimulator	1	37
+004F7BA0	cSC4PowerSimulator::AddRef()	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 1 of 00AB28B8, cSC4PowerSimulator	1	37
+004F7BA0	cSC4IndustrialSimulator::AddRef()	SC4000/SC4Sim/source/SC4IndustrialSimulator.cpp	slot 1 of 00AB1530, cSC4IndustrialSimulator	1	37
+004F7BA0	cSC4DispatchManager::AddRef()	SC4000/SC4000App/source/SC4DispatchManager.cpp	slot 1 of 00A88108, cSC4DispatchManager	1	37
+004F7BA0	cSC4AuraSimulator::AddRef()	SC4000/SC4Sim/source/SC4AuraSimulator.cpp	slot 1 of 00AB07C8, cSC4AuraSimulator	1	37
+004F7BA0	cSC4BudgetSimulator::AddRef()	SC4000/SC4Sim/source/SC4BudgetSimulator.cpp	slot 1 of 00AB0908, cSC4BudgetSimulator	1	37
+004F7BA0	cSC4DemandSimulator::AddRef()	SC4000/SC4Sim/source/SC4DemandSimulator.cpp	slot 1 of 00AB0E48, cSC4DemandSimulator	1	37
+004F7BA0	cSC4Nation::AddRef()	SC4000/SC4000App/source/SC4Nation.cpp	slot 1 of 00A8EF00, cSC4Nation	1	37
+004F7BA0	cSC4RegionalCity::AddRef()	SC4000/SC4000App/source/SC4RegionalCity.cpp	slot 1 of 00A8FB20, cSC4RegionalCity	1	37
+004F7BA0	cSC4AudioAmbienceManager::AddRef()	SC4000/SC4Audio/source/SC4AudioAmbienceManager.cpp	slot 1 of 00A9378C, cSC4AudioAmbienceManager	1	37
+004F7BA0	cSC4NetworkLot::AddRef()	SC4000/SC4Networks/source/SC4NetworkLot.cpp	slot 1 of 00AA78E0, cSC4NetworkLot	1	37
+004F7BA0	cSC4LotConfigurationManager::AddRef()	SC4000/SC4000App/source/SC4LotConfigurationManager.cpp	slot 1 of 00A8EC58, cSC4LotConfigurationManager	1	37
+004F7BA0	cSC4FirePlaneDispatchSource::AddRef()	SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp	slot 1 of 00AB1008, cSC4FirePlaneDispatchSource	1	37
+004F7BA0	cSC4PoliceHelicopterDispatchSource::AddRef()	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	slot 1 of 00AB22D0, cSC4PoliceHelicopterDispatchSource	1	37
+004F7BA0	cSTESurfaceWater::AddRef()	SC4000/SC4000App/source/STESurfaceWater.cpp	slot 1 of 00AB3B00, cSTESurfaceWater	1	37
+004F7BA0	cSTETerrain::AddRef()	SC4000/SC4000App/source/STETerrain.cpp	slot 1 of 00AB3D18, cSTETerrain	1	37
+004F7BA0	cSC43DRender::AddRef()	SC4000/SC4000App/source/SC43DRender.cpp	slot 1 of 00ABAB60, cSC43DRender	1	37
+004F7BA0	cSC4OrdinanceSimulator::AddRef()	SC4000/SC4Sim/source/SC4OrdinanceSimulator.cpp	slot 1 of 00ABEAC0, cSC4OrdinanceSimulator	1	37
+004F7BA0	cSC4MySimAgentSimulator::AddRef()	SC4000/SC4Advisors/source/SC4MySimAgentSimulator.cpp	slot 1 of 00A85544, cSC4MySimAgentSimulator	1	37
+004FA960	cSC4Automaton::GetCurrentSpeed() const	SC4000/SC4Automata/source/SC4Aircraft.cpp	slot 34 of 00A94608, cSC4Aircraft; slot 34 of 00A94B38, cSC4Airplane	25	2
+004FA960	cSC4Automaton::GetOpacity() const	SC4000/SC4Automata/source/SC4CarjackedVehicle.cpp	slot 32 of 00A94608, cSC4Aircraft; slot 32 of 00A94B38, cSC4Airplane	25	2
+004FC900	cSC4AutomataManager::HandleRemoveNetworkOccupant(cISC4NetworkOccupant*)	SC4000/SC4Automata/source/SC4Automata.cpp	slot 52 of 00A94850, cSC4AircraftManager; slot 52 of 00A95880, cSC4AutomataManager	3	14
+004FC900	cSC4AutomataManager::HandleInsertNetworkOccupant(cISC4NetworkOccupant*)	SC4000/SC4Automata/source/SC4Automata.cpp	slot 51 of 00A94850, cSC4AircraftManager; slot 51 of 00A95880, cSC4AutomataManager	6	14
+004FC900	cSC4OccupantFilter::IsOccupantTypeIncluded(unsigned int)	SC4000/SC4Lib/source/SC4OccupantFilter.cpp	slot 4 of 00A87FC0, cSC4DefaultOccupantFilter; slot 4 of 00A88084, cSC4RealisticOccupantFilter	5	14
+004FC900	cSC4EmergencyVehicle::ShowMotionBlur(bool)	SC4000/SC4Automata/source/SC4EmergencyVehicle.cpp	slot 177 of 00A94FB0, cSC4Ambulance; slot 177 of 00A981E0, cSC4Ambulance	4	14
+004FC900	cSC4UndergroundNetworkTool::CheckForGoodTerrain(int&)	SC4000/SC4Networks/source/SC4SubwayTool.cpp	slot 69 of 00AA99A8, cSC4SubwayTool; slot 69 of 00AAA5C0, cSC4SubwayTool	3	14
+004FC900	cSC4UndergroundNetworkTool::CanTilesBeSupportedOnTerrain(cISC4NetworkManager::eNetworkType)	SC4000/SC4Networks/source/SC4PipeTool.cpp	slot 56 of 00AA99A8, cSC4SubwayTool; slot 56 of 00AAA5C0, cSC4SubwayTool	3	14
+004FC900	cSC4EmergencyVehicle::DoHandlingEventTick(float)	SC4000/SC4Automata/source/SC4EmergencyVehicle.cpp	slot 197 of 00A94FB0, cSC4Ambulance; slot 197 of 00A981E0, cSC4Ambulance	2	14
+004FC900	cSC4TutorialTask::DoLink(cIGZString const&)	SC4000/SC4Advisors/source/SC4TutorialTask.cpp	slot 13 of 00A862D8, cSC4TutorialTask	1	14
+004FC900	cSC4WinSnapshotTaker::GZOnCharacter(char)	SC4000/SC4UI/source/SC4WinSnapshot.cpp	slot 129 of 00AB9BF8, cSC4WinSnapshotTaker	1	14
+004FC900	cSC4AudioAmbienceManager::OnIdle(unsigned int)	SC4000/SC4Audio/source/SC4AudioAmbienceManager.cpp	slot 11 of 00A9378C, cSC4AudioAmbienceManager	1	14
+004FC900	cSC4LotConfiguration::IsCompatibleWithMonopolyPieceUse(unsigned int) const	SC4000/SC4000App/source/SC4LotConfiguration.cpp	slot 19 of 00A8CEB8, cSC4LotConfiguration	1	14
+004FC900	cSC4TrainCar::DoPathTick(float)	SC4000/SC4Automata/source/SC4Train.cpp	slot 129 of 00A9C938, cSC4TrainCar	1	14
+004FC900	cGZDrawFontRenderer::Init(cIGZFont*)	GZFrame/Graphic/GZDraw/source/GZDrawFontRenderer.cpp	slot 3 of 00AC14BC, cGZDrawFontRenderer	1	14
+004FC900	cRZNetSocket::DoMessage(cGZMessage*)	GZFrame/Net/RZNetwork/Win32/source/RZNetSocket.cpp	slot 54 of 00AC0F80, cRZNetSocket	1	14
+00505100	cSC4TrafficAutomaton::GetNetworkOccupant() const	SC4000/SC4Automata/source/SC4SimFireCrew.cpp	slot 137 of 00A94FB0, cSC4Ambulance; slot 137 of 00A974D8, cSC4Bus	19	2
+00505100	cSC4City::GetCitySituationManager() const	SC4000/SC4000App/source/SC4City.cpp	slot 49 of 00A87620, cSC4City	1	2
+00505690	cSC4Automaton::DoScriptedTick(float)	SC4000/SC4Automata/source/SC4Automata.cpp	slot 118 of 00A94608, cSC4Aircraft; slot 118 of 00A94B38, cSC4Airplane	25	2
+00505690	cSC4Automaton::DoBumpedTick(float)	SC4000/SC4Automata/source/SC4Automata.cpp	slot 116 of 00A94608, cSC4Aircraft; slot 116 of 00A94B38, cSC4Airplane	11	2
+00505AA0	cSC4Automaton::GetCollidingAutomaton(float)	SC4000/SC4Automata/source/SC4Automata.cpp	slot 123 of 00A94608, cSC4Aircraft; slot 123 of 00A94B38, cSC4Airplane	11	2
+00505AA0	nSGLDX7::cPrimitiveManager::GetVertexBufferName(eGDVertexFormat)	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7PrimitiveManager.cpp	slot 3 of 00AC4F10, nSGLDX7::cPrimitiveManager	1	2
+00505BE0	cSC4Automaton::HandleCollision(cISC4Automaton*, cS3DVector3 const&)	SC4000/SC4Automata/source/SC4Automata.cpp	slot 65 of 00A94608, cSC4Aircraft; slot 65 of 00A94B38, cSC4Airplane	11	5
+00505BE0	cSC4RegionalTerrainMap::CellHasLand(unsigned int, unsigned int) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 35 of 00AB8C00, cSC4RegionalTerrainMap	1	5
+00505BE0	cSC4RegionalTerrainMap::IsLandVertex(unsigned int, unsigned int) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 36 of 00AB8C00, cSC4RegionalTerrainMap	1	5
+00505BE0	cWinSC4App::GZOnCommand(unsigned int, unsigned long)	SC4000/SC4000App/source/WinSC4App.cpp	slot 143 of 00A92F28, cWinSC4App	1	5
+00505BE0	cSC4Blimp::DoAnimationTick(unsigned int, float)	SC4000/SC4Automata/source/SC4Blimp.cpp	slot 72 of 00A97188, cSC4Blimp	1	5
+00517F70	cSC4ViewInputControl::GetID()	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 5 of 00A85800, cSC4MySimInputControlChangeHouse; slot 5 of 00A858D0, cSC4MySimInputControlChangeJob	28	3
+00517F70	cGZMouseMessage::EventType() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 9 of 00ADA858, cGZMouseMessage; slot 9 of 00ADA890, cGZMouseMessage	2	3
+00517F70	cGZCanvasMessage::EventType() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 9 of 00ADA82C, cGZCanvasMessage	1	3
+00518330	cSC4AutomataController::IsTickable() const	SC4000/SC4Automata/source/SC4AutomataController.cpp	slot 37 of 00A95D90, cSC4AutomataAttractor; slot 37 of 00A95E48, cSC4AutomataAttractor	2	2
+00518330	cSC4AutomataGenerator::IsTickable() const	SC4000/SC4Automata/source/SC4AutomataController.cpp	slot 37 of 00A95F00, cSC4AutomataGenerator	1	2
+00520080	cSC4BuildingDevelopmentSimulator::GetSpecialBuildings() const	SC4000/SC4Sim/source/SC4BuildingDevelopmentSimulator.cpp	slot 44 of 00AB0AF8, cSC4BuildingDevelopmentSimulator	1	2
+00520080	cS3DResModel::GetAnimInfo() const	SC4000/S3DLib/source/S3DResModel.cpp	slot 3 of 00ABD608, cS3DResModel	1	2
+0053C940	cSC4PathView::Shutdown()	SC4000/SC4000App/source/SC4PathView.cpp	called in 004CAC50	1	2
+0053C940	SC4PathInfoView::Shutdown()	SC4000/SC4Automata/source/SC4PathInfoView.cpp	called in 00506600	1	2
+00544750	cSC4RiotPolice::QueryInterface(unsigned int, void**)	SC4000/SC4Automata/source/SC4RiotPolice.cpp	slot 0 of 00A9AFC8, cSC4RiotPolice	1	2
+00544750	cSC4SimFireCrew::QueryInterface(unsigned int, void**)	SC4000/SC4Automata/source/SC4SimFireCrew.cpp	slot 0 of 00A9B488, cSC4SimFireCrew	1	2
+005447B0	cRZOStream::SetUserData(cIGZVariant*)	GZFrame/Rizzo/source/RZStream.cpp	slot 19 of 00AD1818, cRZNullOStream; slot 19 of 00AD18D8, cRZNullOStream	4	4
+005447B0	cRZIStream::SetUserData(cIGZVariant*)	GZFrame/Rizzo/source/RZStream.cpp	slot 19 of 00AD1878, cRZNullIStream; slot 19 of 00AD1938, cRZNullIStream	2	4
+005447B0	cGZWinIMEProxy::SetCompositionFont(cIGZFont*)	GZFrame/GZWin/source/GZWinIME.cpp	slot 9 of 00ADB668, cGZWinIMEProxy	1	4
+005447B0	cGZWinIMEProxy::SetCandidateListFont(cIGZFont*)	GZFrame/GZWin/source/GZWinIME.cpp	slot 14 of 00ADB668, cGZWinIMEProxy	1	4
+00547930	cSC4RiotPolice::ClampToCityBounds(cS3DVector3&)	SC4000/SC4Automata/source/SC4RiotPolice.cpp	called in 00546F30	1	2
+00547930	cSC4SimFireCrew::ClampToCityBounds(cS3DVector3&)	SC4000/SC4Automata/source/SC4SimFireCrew.cpp	called in 00547EF0	1	2
+005573C0	cSC4Vehicle::GetCollidingAutomaton(float)	SC4000/SC4Automata/source/SC4Vehicle.cpp	slot 123 of 00A94FB0, cSC4Ambulance; slot 123 of 00A974D8, cSC4Bus	11	2
+005573C0	cSC4TrainCar::GetCollidingAutomaton(float)	SC4000/SC4Automata/source/SC4Train.cpp	slot 123 of 00A99588, cSC4MassTransitTrain; slot 123 of 00A9C938, cSC4TrainCar	3	2
+00577450	cSC4TutorialTask::GetInstructionMsg() const	SC4000/SC4Advisors/source/SC4TutorialTask.cpp	slot 8 of 00A862D8, cSC4TutorialTask	1	2
+00577450	cSC4Region::GetName()	SC4000/SC4000App/source/SC4Region.cpp	slot 3 of 00A8FA40, cSC4Region	1	2
+0058DE80	unsigned long nsISC4GameDataRegistry::AddValue<cSC4AutomataScriptSystem>(void*, char const*, bool (*)(void*, cIGZCommandParameterSet*, cIGZCommandParameterSet*, cISC4GameDataRegistry*), cSC4AutomataScriptSystem*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4Automata/source/SC4AutomataScripts.cpp	called in 00523C80	1	2
+0058DE80	unsigned long nsISC4GameDataRegistry::AddValue<cSC4MySimAgentSimulator>(void*, char const*, bool (*)(void*, cIGZCommandParameterSet*, cIGZCommandParameterSet*, cISC4GameDataRegistry*), cSC4MySimAgentSimulator*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4Advisors/source/SC4MySimAgentSimulator.cpp	called in 0042EC30	1	2
+005A4DE0	cSC4City::GetZoneManager() const	SC4000/SC4000App/source/SC4City.cpp	slot 36 of 00A87620, cSC4City	1	2
+005A4DE0	cSC4WinCalloutBox::GetIcon() const	SC4000/SC4UI/source/SC4WinCalloutBox.cpp	slot 13 of 00AB69D0, cSC4WinCalloutBox	1	2
+005B9D30	cSCParticleSimulatorBase::IsInDelayedStop()	SC4000/SC4Effects/source/SC4ParticleSystem.cpp	slot 9 of 00AA0B40, cSC4GeometrySourcedParticlesEffect; slot 9 of 00AA0C10, cSC4ModelBasedParticlesEffect	4	2
+005B9D30	cSTETerrain::IsInitialized()	SC4000/SC4000App/source/STETerrain.cpp	slot 5 of 00AB3D18, cSTETerrain	1	2
+005BE2E0	cSC4ViewInputControl::OnMouseDownR(int, int, unsigned int)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 17 of 00A85800, cSC4MySimInputControlChangeHouse; slot 17 of 00A858D0, cSC4MySimInputControlChangeJob	27	15
+005BE2E0	cSC4ViewInputControl::OnMouseUpR(int, int, unsigned int)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 19 of 00A85800, cSC4MySimInputControlChangeHouse; slot 19 of 00A858D0, cSC4MySimInputControlChangeJob	26	15
+005BE2E0	cSC4ViewInputControl::OnMouseUpL(int, int, unsigned int)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 18 of 00A85800, cSC4MySimInputControlChangeHouse; slot 18 of 00A858D0, cSC4MySimInputControlChangeJob	10	15
+005BE2E0	cSC4ViewInputControl::OnMouseDownL(int, int, unsigned int)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 16 of 00A90040, cSC4ViewInputControlCityScroll; slot 16 of 00A928A0, cSC4ViewInputControlSignLabelDemolish	4	15
+005BE2E0	cSC4ViewInputControl::OnMouseMove(int, int, unsigned int)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 20 of 00AA6658, cSC4ViewInputControl	1	15
+005BE2E0	cS3DMaterialManager::CreateMaterialVariant(cS3DMaterial*, unsigned int, cS3DMaterial**)	SC4000/S3DLib/source/S3DMaterialManager.cpp	slot 4 of 00ABD3F4, cS3DMaterialManager	1	15
+005BE2E0	cSC4CameraEffect::SetVoidParams(cISC4VisualEffect::tParamType, void**, int)	SC4000/SC4Effects/source/SC4CameraEffect.cpp	slot 6 of 00A9EE48, cSC4CameraEffect	1	15
+005BE2E0	cSC4SoundEffect::SetFloatParams(cISC4VisualEffect::tParamType, float const*, int)	SC4000/SC4Effects/source/SC4SoundEffect.cpp	slot 5 of 00AA1118, cSC4SoundEffect	1	15
+005BE2E0	cSC4SoundEffect::SetVoidParams(cISC4VisualEffect::tParamType, void**, int)	SC4000/SC4Effects/source/SC4SoundEffect.cpp	slot 6 of 00AA1118, cSC4SoundEffect	1	15
+005BE2E0	cSC4SequenceEffect::SetFloatParams(cISC4VisualEffect::tParamType, float const*, int)	SC4000/SC4Effects/source/SC4SequenceEffect.cpp	slot 5 of 00AA1078, cSC4SequenceEffect	1	15
+005BE2E0	cSC4SequenceEffect::SetVoidParams(cISC4VisualEffect::tParamType, void**, int)	SC4000/SC4Effects/source/SC4SequenceEffect.cpp	slot 6 of 00AA1078, cSC4SequenceEffect	1	15
+005BE2E0	cSC4ScrubberEffect::SetFloatParams(cISC4VisualEffect::tParamType, float const*, int)	SC4000/SC4Effects/source/SC4ScrubberEffect.cpp	slot 5 of 00AA0FF8, cSC4ScrubberEffect	1	15
+005BE2E0	cSC4BrushEffect::SetFloatParams(cISC4VisualEffect::tParamType, float const*, int)	SC4000/SC4Effects/source/SC4BrushEffect.cpp	slot 5 of 00A9EDD0, cSC4BrushEffect	1	15
+005BE2E0	cSC4BrushEffect::SetVoidParams(cISC4VisualEffect::tParamType, void**, int)	SC4000/SC4Effects/source/SC4BrushEffect.cpp	slot 6 of 00A9EDD0, cSC4BrushEffect	1	15
+005BE2E0	cSC43DRender::GetModelsInVolume(cS3DBoundingBox const&, cIS3DModelInstance**, unsigned int&)	SC4000/SC4000App/source/SC43DRender.cpp	slot 66 of 00ABAB60, cSC43DRender	1	15
+005C3E30	cGZCommandSystemSupport::QueryInterface(unsigned int, void**)	SC4000/SC4Lib/source/SC4CommandSupport.cpp	slot 0 of 00AA1660, cGZWinCommandSystemSupport; slot 0 of 00AA1AFC, cGZToolCommandSystemSupport	3	2
+005C3E30	cSC4NetworkConstructionCrew::QueryInterface(unsigned int, void**)	SC4000/SC4Networks/source/SC4NetworkConstructionCrew.cpp	slot 0 of 00AA74AC, cSC4NetworkConstructionCrew	1	2
+005D1BC0	cSC4DBSegmentOStream::Close()	SC4000/SC4Lib/source/SC4DBSegmentPackedFile.cpp	slot 22 of 00AA2310, cSC4DBSegmentOStream	1	2
+005D1BC0	cSC4DBSegmentIStream::Close()	SC4000/SC4Lib/source/SC4DBSegmentPackedFile.cpp	slot 22 of 00AA2280, cSC4DBSegmentIStream	1	2
+005D4A10	cRZNullIStream::GetError() const	GZFrame/Rizzo/source/RZStream.cpp	slot 18 of 00AD1878, cRZNullIStream	1	4
+005D4A10	cSC4AutomataAttractor::GetControllerType() const	SC4000/SC4Automata/source/SC4AutomataController.cpp	slot 5 of 00A95D90, cSC4AutomataAttractor	1	4
+005D4A10	cGZWinMgrW32::GetCanvas()	GZFrame/GZWin/Win32/source/GZWinMgrW32.cpp	slot 27 of 00AE4910, cGZWinMgrW32	1	4
+005D4A10	cSC4Ambulance::GetDispatchType() const	SC4000/SC4Automata/source/SC4Ambulance.cpp	slot 192 of 00A981E0, cSC4Ambulance	1	4
+005D4AC0	cSC4Demand::QueryEconomyModifier() const	SC4000/SC4Lib/source/SC4Demand.cpp	slot 13 of 00AA2758, cSC4Demand	1	2
+005D4AC0	cSC4Demand::GetEconomyModifier() const	SC4000/SC4Lib/source/SC4Demand.cpp	slot 22 of 00AA2758, cSC4Demand	1	2
+005D7B40	cSC4OrdinanceSimple::AddRef()	SC4000/SC4Sim/source/SC4OrdinanceSimple.cpp	slot 1 of 00ABD9D8, cSC4OrdinanceCarpoolIncentive; slot 1 of 00ABDAF8, cSC4OrdinanceCarpoolIncentive	21	2
+005D7B40	cSC4GlyphTextureManager::AddRef()	SC4000/SC4Lib/source/SC4GlyphTextureManager.cpp	slot 1 of 00AA2AA0, cSC4GlyphTextureManager	1	2
+005D9430	cSC4AutoLoadRecord::Close()	SC4000/SC4Lib/source/SC4LoadSave.cpp	called in 0044BC50	1	2
+005D9430	cSC4AutoSaveRecord::Close()	SC4000/SC4Lib/source/SC4LoadSave.cpp	called in 0044BDB0	1	2
+005D9670	cSC4AutoLoadStream::IsOpen()	SC4000/SC4Lib/source/SC4LoadSave.cpp	called in 005DC070	1	2
+005D9670	cSC4AutoSaveStream::IsOpen()	SC4000/SC4Lib/source/SC4LoadSave.cpp	called in 005DC1A0	1	2
+005DEB40	cSC4Occupant::GetLotTag(unsigned int&) const	SC4000/SC4Lib/source/SC4Occupant.cpp	slot 27 of 00A87238, cSC4BuildingOccupant; slot 27 of 00A883D8, cSC4FireOccupant	42	8
+005DEB40	cSC4ViewInputControl::OnCharacter(char)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 13 of 00A85800, cSC4MySimInputControlChangeHouse; slot 13 of 00A858D0, cSC4MySimInputControlChangeJob	27	8
+005DEB40	cSC4Vehicle::DoBumpedTick(float)	SC4000/SC4Automata/source/SC4Vehicle.cpp	slot 116 of 00A94FB0, cSC4Ambulance; slot 116 of 00A974D8, cSC4Bus	14	8
+005DEB40	cSC4LotDeveloper::IsAreaDeveloped(SC4Rect<int> const&)	SC4000/SC4Sim/source/SC4LotDeveloper.cpp	slot 23 of 00AB1B98, cSC4LotDeveloper	1	8
+005DEB40	cSC4RegionalTerrainMap::AreSeaVertices(SC4Rect<int> const&) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 39 of 00AB8C00, cSC4RegionalTerrainMap	1	8
+005DEB40	cSC4FoundationModel::Pick(cSC4PickContext*)	SC4000/SC4Lib/source/SC4FoundationModel.cpp	slot 11 of 00AA2808, cSC4FoundationModel	1	8
+005DEB40	cSC4AudioAmbienceLayer::CanHandleOccupant(cISC4Occupant*)	SC4000/SC4Audio/source/SC4AudioAmbienceLayer.cpp	slot 18 of 00A934A8, cSC4AudioAmbienceLayer	1	8
+005DEB40	cSC4TrainCar::DoPlayerDriveTick(float)	SC4000/SC4Automata/source/SC4Train.cpp	slot 115 of 00A9C938, cSC4TrainCar	1	8
+005E89B0	cSC4UndergroundConnectionOccupant::AddRef()	SC4000/SC4Networks/source/SC4UndergroundConnectionOccupant.cpp	slot 1 of 00AAA840, cSC4UndergroundConnectionOccupant	1	3
+005E89B0	cSC4RiotPolice::AddRef()	SC4000/SC4Automata/source/SC4RiotPolice.cpp	slot 1 of 00A9AFC8, cSC4RiotPolice	1	3
+005E89B0	cSC4SimFireCrew::AddRef()	SC4000/SC4Automata/source/SC4SimFireCrew.cpp	slot 1 of 00A9B488, cSC4SimFireCrew	1	3
+005F47F0	cSC4ScriptServiceResourceFactory::AddRef()	SC4000/SC4Lib/source/SC4ScriptServiceResourceFactory.cpp	slot 1 of 00AA51D8, cSC4ScriptServiceResourceFactory	1	16
+005F47F0	cGZCommandSystemSupport::AddRef()	SC4000/SC4Lib/source/SC4CommandSupport.cpp	slot 1 of 00AA1660, cGZWinCommandSystemSupport; slot 1 of 00AA1AFC, cGZToolCommandSystemSupport	3	16
+005F47F0	cSCStringDetokenizer::AddRef()	SC4000/SC4Lib/source/SCStringDetokenizer.cpp	slot 1 of 00A86C68, cSCStringDetokenizerDefault; slot 1 of 00AA6DFC, cSCStringDetokenizer	2	16
+005F47F0	cGZMouseMessage::AddRef()	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 1 of 00ADA858, cGZMouseMessage; slot 1 of 00ADA890, cGZMouseMessage	2	16
+005F47F0	cSCPropertyHolder::AddRef()	SC4000/SC4Lib/source/SCProperty.cpp	slot 1 of 00AA6CD8, cSCPropertyHolder	1	16
+005F47F0	cSCExemplarPropertyHolder::AddRef()	SC4000/SC4Lib/source/SCProperty.cpp	slot 1 of 00AA6D50, cSCExemplarPropertyHolder	1	16
+005F47F0	cSLWinLocationSaver::AddRef()	SC4000/SC4Lib/source/SLWinLocationSaver.cpp	slot 1 of 00AA6E74, cSLWinLocationSaver	1	16
+005F47F0	cSC4TimeDisplayMiniWindowWinProc::AddRef()	SC4000/SC4UI/source/SC4TimeDisplayMiniWindowWinProc.cpp	slot 1 of 00AB54D8, cSC4TimeDisplayMiniWindowWinProc	1	16
+005F47F0	cSC4LotConfiguration::AddRef()	SC4000/SC4000App/source/SC4LotConfiguration.cpp	slot 1 of 00A8CEB8, cSC4LotConfiguration	1	16
+005F47F0	cSC4DecalEffect::AddRef()	SC4000/SC4Effects/source/SC4DecalEffect.cpp	slot 7 of 00A9EE78, cSC4DecalEffect	1	16
+005F47F0	cGZCanvasMessage::AddRef()	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 1 of 00ADA82C, cGZCanvasMessage	1	16
+005F47F0	cGZDrawContextRenderToBuffer::AddRef()	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToBuffer.cpp	slot 1 of 00AC17D0, cGZDrawContextRenderToBuffer	1	16
+005F47F0	cGZDrawContextRenderToHardware::AddRef()	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToHardware.cpp	slot 1 of 00ADB500, cGZDrawContextRenderToSimGL	1	16
+005F47F0	cGZDrawFontRenderer::AddRef()	GZFrame/Graphic/GZDraw/source/GZDrawFontRenderer.cpp	slot 1 of 00AC14BC, cGZDrawFontRenderer	1	16
+005F47F0	cSC4BuildingSelectWinProc::AddRef()	SC4000/SC4UI/source/SC4BuildingSelectWinProc.cpp	slot 1 of 00AB4A78, cSC4BuildingSelectWinProc	1	16
+005F47F0	cSC4ToolTipManager::AddRef()	SC4000/SC4000App/source/SC4View3DWin.cpp	slot 1 of 00ABCB60, cSC4ToolTipManager	1	16
+005FB0E0	cSC4ViewInputControl::FinalRelease()	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 29 of 00A85800, cSC4MySimInputControlChangeHouse; slot 29 of 00A858D0, cSC4MySimInputControlChangeJob	26	3
+005FB0E0	cSC4ViewInputControlDispatch::FinalRelease()	SC4000/SC4000App/source/SC4ViewInputControlDispatch.cpp	slot 29 of 00A90268, cSC4ViewInputControlDispatch	1	3
+005FB0E0	cSC4MySimInputControlDispatch::FinalRelease()	SC4000/SC4Advisors/source/SC4MySimInputControlDispatch.cpp	slot 29 of 00A85998, cSC4MySimInputControlDispatch	1	3
+005FB100	cSC4ViewInputControlTorch::QueryInterface(unsigned int, void**)	SC4000/SC4Disasters/source/SC4ViewInputControlTorch.cpp	slot 0 of 00A9EB40, cSC4ViewInputControlTorch	1	2
+005FB100	cSC4ViewInputControlLabelTool::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4ViewInputControlLabelTool.cpp	slot 0 of 00A90528, cSC4ViewInputControlLabelTool	1	2
+005FD370	cSCPropertyHolder::Release()	SC4000/SC4Lib/source/SCProperty.cpp	slot 2 of 00AA6CD8, cSCPropertyHolder	1	2
+005FD370	cSCExemplarPropertyHolder::Release()	SC4000/SC4Lib/source/SCProperty.cpp	slot 2 of 00AA6D50, cSCExemplarPropertyHolder	1	2
+005FD620	cRZVariant::AsSint64() const	SC4000/SC4Lib/source/SCProperty.cpp	slot 76 of 00AA6788, cSCProperty; slot 76 of 00AA69E8, cSCResProperty	3	2
+005FD620	cRZVariant::AsUintPtr() const	GZFrame/Rizzo/source/RZVariant.cpp	slot 78 of 00AA6788, cSCProperty; slot 78 of 00AA69E8, cSCResProperty	3	2
+005FD7E0	cSC4Automaton::AsOccupant() const	SC4000/SC4Automata/source/SC4Automata.cpp	slot 5 of 00A94608, cSC4Aircraft; slot 5 of 00A94B38, cSC4Airplane	25	8
+005FD7E0	cSC4Automaton::AsOccupant()	SC4000/SC4Automata/source/SC4Aircraft.cpp	slot 6 of 00A94608, cSC4Aircraft; slot 6 of 00A94B38, cSC4Airplane	25	8
+005FD7E0	cSCProperty::GetPropertyValue() const	SC4000/SC4Lib/source/SCProperty.cpp	slot 5 of 00AA6988, cSCProperty; slot 6 of 00AA6BE8, cSCResProperty	2	8
+005FD7E0	cGZWinIMECandidateList::AsIGZWin()	GZFrame/GZWin/source/GZWinIME.cpp	slot 3 of 00AB78A0, cSC4WinIMECandidateList; slot 3 of 00ADBA40, cGZWinIMECandidateList	2	8
+005FD7E0	cSCProperty::GetPropertyValue()	SC4000/SC4Lib/source/SCProperty.cpp	slot 6 of 00AA6988, cSCProperty	1	8
+005FD7E0	cSC4WinCalloutBox::AsIGZWin()	SC4000/SC4UI/source/SC4WinCalloutBox.cpp	slot 3 of 00AB69D0, cSC4WinCalloutBox	1	8
+005FD7E0	cSC4CitySituationAdvice::AsAdvice()	SC4000/SC4Advisors/source/SC4CitySituationAdvice.cpp	slot 3 of 00A845B8, cSC4CitySituationAdvice	1	8
+005FD7E0	cGZWinKnob::AsIGZWin()	SC4000/SC4UI/source/GZWinKnob.cpp	slot 3 of 00AB4900, cGZWinKnob	1	8
+0060CB80	cSC4Lot::SetLotConfiguration(cISC4LotConfiguration*)	SC4000/SC4Sim/source/SC4Lot.cpp	slot 10 of 00AB19B0, cSC4Lot	1	2
+0060CB80	cSC4NetworkLotManager::SetLotConfigurationForNextPiece(cISC4NetworkLotConfiguration*)	SC4000/SC4Networks/source/SC4NetworkLot.cpp	slot 13 of 00AA7958, cSC4NetworkLotManager	1	2
+0060CE80	cRZVariant::RefBool() const	SC4000/SC4Lib/source/SCProperty.cpp	slot 93 of 00AA6788, cSCProperty; slot 93 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefSint8() const	SC4000/SC4Lib/source/SCProperty.cpp	slot 97 of 00AA6788, cSCProperty; slot 97 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefSint16() const	SC4000/SC4Lib/source/SCProperty.cpp	slot 101 of 00AA6788, cSCProperty; slot 101 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefSint32() const	SC4000/SC4Lib/source/SCProperty.cpp	slot 105 of 00AA6788, cSCProperty; slot 105 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefFloat32() const	SC4000/SC4Lib/source/SCProperty.cpp	slot 111 of 00AA6788, cSCProperty; slot 111 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefChar() const	SC4000/SC4Lib/source/SCProperty.cpp	slot 115 of 00AA6788, cSCProperty; slot 115 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefRZChar() const	SC4000/SC4Lib/source/SCProperty.cpp	slot 119 of 00AA6788, cSCProperty; slot 119 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefVoid() const	SC4000/SC4Lib/source/SCProperty.cpp	slot 123 of 00AA6788, cSCProperty; slot 123 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::AsVoidPtr()	GZFrame/Rizzo/source/RZVariant.cpp	slot 91 of 00AA6788, cSCProperty; slot 91 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::AsUint64() const	GZFrame/Rizzo/source/RZVariant.cpp	slot 74 of 00AA6788, cSCProperty; slot 74 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::AsVoidPtr() const	GZFrame/Rizzo/source/RZVariant.cpp	slot 90 of 00AA6788, cSCProperty; slot 90 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefUint8() const	GZFrame/Rizzo/source/RZVariant.cpp	slot 95 of 00AA6788, cSCProperty; slot 95 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefUint16() const	GZFrame/Rizzo/source/RZVariant.cpp	slot 99 of 00AA6788, cSCProperty; slot 99 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefUint32() const	GZFrame/Rizzo/source/RZVariant.cpp	slot 103 of 00AA6788, cSCProperty; slot 103 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefSint64() const	GZFrame/Rizzo/source/RZVariant.cpp	slot 109 of 00AA6788, cSCProperty; slot 109 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefFloat64() const	GZFrame/Rizzo/source/RZVariant.cpp	slot 113 of 00AA6788, cSCProperty; slot 113 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefRZUnicodeChar() const	GZFrame/Rizzo/source/RZVariant.cpp	slot 117 of 00AA6788, cSCProperty; slot 117 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefVoidPtr() const	GZFrame/Rizzo/source/RZVariant.cpp	slot 121 of 00AA6788, cSCProperty; slot 121 of 00AA69E8, cSCResProperty	3	21
+0060CE80	cRZVariant::RefIGZUnknown() const	GZFrame/Rizzo/source/RZVariant.cpp	slot 126 of 00AA69E8, cSCResProperty; slot 126 of 00ACECD0, cSCProperty	2	21
+0060CE80	cSC4ModelRegEffects::GetModel() const	SC4000/SC4Lib/source/SC4ModelRegEffects.cpp	slot 3 of 00AA4060, cSC4ModelRegEffects	1	21
+0060CE80	cSC4NetworkLot::GetNetworkOccupant() const	SC4000/SC4Networks/source/SC4NetworkLot.cpp	slot 3 of 00AA78E0, cSC4NetworkLot	1	21
+0060FB50	cRZVariant::AsUint64()	SC4000/SC4Lib/source/SCProperty.cpp	slot 75 of 00AA6788, cSCProperty; slot 75 of 00AA69E8, cSCResProperty	3	10
+0060FB50	cRZVariant::AsSint64()	SC4000/SC4Lib/source/SCProperty.cpp	slot 77 of 00AA6788, cSCProperty; slot 77 of 00AA69E8, cSCResProperty	3	10
+0060FB50	cRZVariant::AsUintPtr()	SC4000/SC4Lib/source/SCProperty.cpp	slot 79 of 00AA6788, cSCProperty; slot 79 of 00AA69E8, cSCResProperty	3	10
+0060FB50	cRZVariant::AsChar()	SC4000/SC4Lib/source/SCProperty.cpp	slot 85 of 00AA6788, cSCProperty; slot 85 of 00AA69E8, cSCResProperty	3	10
+0060FB50	cRZVariant::AsRZUnicodeChar()	SC4000/SC4Lib/source/SCProperty.cpp	slot 87 of 00AA6788, cSCProperty; slot 87 of 00AA69E8, cSCResProperty	3	10
+0060FB50	cRZVariant::AsRZChar()	SC4000/SC4Lib/source/SCProperty.cpp	slot 89 of 00AA6788, cSCProperty; slot 89 of 00AA69E8, cSCResProperty	3	10
+0060FB50	cRZVariant::AsSint32()	GZFrame/Rizzo/source/RZVariant.cpp	slot 73 of 00AA6788, cSCProperty; slot 73 of 00AA69E8, cSCResProperty	3	10
+0060FB50	cRZVariant::AsFloat32()	GZFrame/Rizzo/source/RZVariant.cpp	slot 81 of 00AA6788, cSCProperty; slot 81 of 00AA69E8, cSCResProperty	3	10
+0060FB50	cRZVariant::AsFloat64()	GZFrame/Rizzo/source/RZVariant.cpp	slot 83 of 00AA6788, cSCProperty; slot 83 of 00AA69E8, cSCResProperty	3	10
+0060FB50	cSC4CatalogItem::GetName() const	SC4000/SC4UI/source/SC4WinCatalogView.cpp	slot 3 of 00AB6FE4, cSC4CatalogItem	1	10
+0060FB80	cSC4EffectMaps::MapVertsX() const	SC4000/SC4Effects/source/SC4EffectsManager.cpp	slot 4 of 00A9F008, cSC4EffectMaps; slot 4 of 00A9F210, cSC4EffectsManager	2	5
+0060FB80	cSC4City::GetDifficultyLevel() const	SC4000/SC4000App/source/SC4City.cpp	slot 24 of 00A87620, cSC4City	1	5
+0060FB80	cSC4RegionalCity::GetCommercialJobs() const	SC4000/SC4000App/source/SC4RegionalCity.cpp	slot 11 of 00A8FB20, cSC4RegionalCity	1	5
+0060FB80	cGZDrawSystem::GetBufferCacheClock()	GZFrame/Graphic/GZDraw/source/GZDrawSystem.cpp	slot 10 of 00AC1668, cGZDrawSystem	1	5
+0060FB80	cSTETerrain::CellCountX()	SC4000/SC4000App/source/STETerrain.cpp	slot 7 of 00AB3D18, cSTETerrain	1	5
+0062C980	cSC4ViewInputControl::OnKeyUp(unsigned int, unsigned int)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 15 of 00A85800, cSC4MySimInputControlChangeHouse; slot 15 of 00A858D0, cSC4MySimInputControlChangeJob	23	21
+0062C980	cSC4ViewInputControl::OnKeyDown(unsigned int, unsigned int)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 14 of 00A90040, cSC4ViewInputControlCityScroll; slot 14 of 00A928A0, cSC4ViewInputControlSignLabelDemolish	4	21
+0062C980	cSC4NetworkTool::DoNetworkSpecificPlacement(bool, bool)	SC4000/SC4Networks/source/SC4PipeTool.cpp	slot 53 of 00AA8748, cSC4NetworkTool; slot 53 of 00AA99A8, cSC4SubwayTool	4	21
+0062C980	cSC4RegionalTerrainMap::CellHasWater(unsigned int, unsigned int) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 34 of 00AB8C00, cSC4RegionalTerrainMap	1	21
+0062C980	cSC4RegionalTerrainMap::IsWaterVertex(unsigned int, unsigned int) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 37 of 00AB8C00, cSC4RegionalTerrainMap	1	21
+0062C980	cSC4RegionalTerrainMap::IsSeaVertex(unsigned int, unsigned int) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 38 of 00AB8C00, cSC4RegionalTerrainMap	1	21
+0062C980	cSC4WinRegionScreen::GZOnKeyDown(unsigned int, unsigned int)	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 130 of 00AB9260, cSC4WinRegionScreen	1	21
+0062C980	cSC4WinRegionScreen::GZOnKeyUp(unsigned int, unsigned int)	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 131 of 00AB9260, cSC4WinRegionScreen	1	21
+0062C980	cSC4ViewInputControlQuery::OnKeyDown(unsigned int, unsigned int)	SC4000/SC4000App/source/SC4ViewInputControlQuery.cpp	slot 14 of 00A90A88, cSC4ViewInputControlQuery	1	21
+0062C980	cIGZWinProc::DoWinProcMessage(cIGZWin*, cGZMessage&)	SC4000/SC4UI/source/SC4SubBudgetWindow.cpp	slot 3 of 00AD53EC, cGZDummyWinProc	1	21
+0062C980	cSC4PathInfoFactory::SerialWrite(cIGZPersistResource&, cIGZPersistDBSerialRecord&)	SC4000/SC4Automata/source/SC4PathInfo.cpp	slot 11 of 00A99D34, cSC4PathInfoFactory	1	21
+0062C980	cS3DFSHTextureFactory::SerialWrite(cIGZPersistResource&, cIGZPersistDBSerialRecord&)	SC4000/S3DLib/source/S3DFSHTexture.cpp	slot 11 of 00ABD324, cS3DFSHTextureFactory	1	21
+0062C980	cS3DResModelFactory::SerialWrite(cIGZPersistResource&, cIGZPersistDBSerialRecord&)	SC4000/S3DLib/source/S3DResModel.cpp	slot 11 of 00ABD594, cS3DResModelFactory	1	21
+0062C980	cS3DResSpriteAnimFactory::SerialWrite(cIGZPersistResource&, cIGZPersistDBSerialRecord&)	SC4000/S3DLib/source/S3DResSpriteAnim.cpp	slot 11 of 00ABD714, cS3DResSpriteAnimFactory	1	21
+0062C980	cS3DMaterialManager::CreateMaterialInstance(char const*, cS3DMaterialInstance**)	SC4000/S3DLib/source/S3DMaterialManager.cpp	slot 7 of 00ABD3F4, cS3DMaterialManager	1	21
+0062C980	cGZDrawContextRenderToHardware::LockTarget(cGZBufferSurfaceDesc&, bool)	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToHardware.cpp	slot 19 of 00ADB500, cGZDrawContextRenderToSimGL	1	21
+0062C980	cSC4ViewInputControlCitySituations::OnKeyDown(unsigned int, unsigned int)	SC4000/SC4000App/source/SC4ViewInputControlCitySituations.cpp	slot 14 of 00A900D8, cSC4ViewInputControlCitySituations	1	21
+0062C980	cSC4ViewInputControlCitySituations::OnKeyUp(unsigned int, unsigned int)	SC4000/SC4000App/source/SC4ViewInputControlCitySituations.cpp	slot 15 of 00A900D8, cSC4ViewInputControlCitySituations	1	21
+0062C980	cWinSC4App::GZOnKeyDown(unsigned int, unsigned int)	SC4000/SC4000App/source/WinSC4App.cpp	slot 130 of 00A92F28, cWinSC4App	1	21
+0062C980	cWinSC4App::GZOnKeyUp(unsigned int, unsigned int)	SC4000/SC4000App/source/WinSC4App.cpp	slot 131 of 00A92F28, cWinSC4App	1	21
+0062C980	cSC4CachedStringTexture::QueryInterface(unsigned int, void**)	SC4000/SC4Lib/source/SC4GlyphTextureManager.cpp	slot 0 of 00AA2A60, cSC4CachedStringTexture	1	21
+00644FC0	cSC4ScrubberEffect::IsStarted() const	SC4000/SC4Effects/source/SC4ScrubberEffect.cpp	slot 2 of 00AA0FF8, cSC4ScrubberEffect	1	2
+00644FC0	cSC4NetworkToolUI::IsActive()	SC4000/SC4Networks/source/SC4NetworkToolUI.cpp	slot 13 of 00AA9140, cSC4NetworkToolUI	1	2
+00647570	cSC4NetworkTunnelOccupant::GetOtherEndOccupant()	SC4000/SC4Networks/source/SC4NetworkTunnelOccupant.cpp	called in 004ADF50	1	2
+00647570	cSC4City::GetVehicleManager() const	SC4000/SC4000App/source/SC4City.cpp	slot 43 of 00A87620, cSC4City	1	2
+00648EF0	cSC4ViewInputControl::OnMouseExit()	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 22 of 00A85998, cSC4MySimInputControlDispatch; slot 22 of 00A8F6D8, cSC4ObliterateCity	14	22
+00648EF0	cSC4ViewInputControl::IsSelfScrollingView()	SC4000/SC4000App/source/SC4ViewInputControlCitySituations.cpp	slot 11 of 00A85800, cSC4MySimInputControlChangeHouse; slot 11 of 00A858D0, cSC4MySimInputControlChangeJob	26	22
+00648EF0	cSC4TrafficAutomaton::IsTrain() const	SC4000/SC4Automata/source/SC4GetawayVan.cpp	slot 141 of 00A94FB0, cSC4Ambulance; slot 141 of 00A974D8, cSC4Bus	16	22
+00648EF0	cSC4UndergroundNetworkTool::StopPickAtWater()	SC4000/SC4Networks/source/SC4SubwayTool.cpp	slot 46 of 00AA99A8, cSC4SubwayTool; slot 46 of 00AAA5C0, cSC4SubwayTool	3	22
+00648EF0	cSC4UndergroundNetworkTool::AllowBridges()	SC4000/SC4Networks/source/SC4SubwayTool.cpp	slot 61 of 00AA99A8, cSC4SubwayTool; slot 61 of 00AAA5C0, cSC4SubwayTool	3	22
+00648EF0	cSC4UndergroundNetworkTool::AllowTunnels()	SC4000/SC4Networks/source/SC4SubwayTool.cpp	slot 62 of 00AA99A8, cSC4SubwayTool; slot 62 of 00AAA5C0, cSC4SubwayTool	3	22
+00648EF0	cSC4UndergroundNetworkTool::IsStoppedByWater()	SC4000/SC4Networks/source/SC4SubwayTool.cpp	slot 63 of 00AA99A8, cSC4SubwayTool; slot 63 of 00AAA5C0, cSC4SubwayTool	3	22
+00648EF0	cSC4NetworkTool::ShouldAutoConnect()	SC4000/SC4Networks/source/SC4PowerLineTool.cpp	slot 64 of 00AA8748, cSC4NetworkTool; slot 64 of 00AA9F30, cSC4PowerLineTool	2	22
+00648EF0	cSC4ViewInputControlEffect::ShouldStack()	SC4000/SC4000App/source/SC4ViewInputControlEffect.cpp	slot 12 of 00A902E0, cSC4ViewInputControlEffect; slot 12 of 00A9EAA0, cSC4ViewInputControlEffectDisaster	2	22
+00648EF0	cSC4Demand::DebugIsValueLocked() const	SC4000/SC4Lib/source/SC4Demand.cpp	slot 33 of 00AA2758, cSC4Demand	1	22
+00648EF0	cSC4PowerSimulator::IsOnStrike()	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 39 of 00AB28B8, cSC4PowerSimulator	1	22
+00648EF0	cSC4PowerSimulator::BeginStrike()	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 41 of 00AB28B8, cSC4PowerSimulator	1	22
+00648EF0	cSC4PowerSimulator::EndStrike()	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 42 of 00AB28B8, cSC4PowerSimulator	1	22
+00648EF0	cSC4ViewInputControlQuery::ShouldStack()	SC4000/SC4000App/source/SC4ViewInputControlQuery.cpp	slot 12 of 00A90A88, cSC4ViewInputControlQuery	1	22
+00648EF0	cSC4ViewInputControlTorch::ShouldStack()	SC4000/SC4Disasters/source/SC4ViewInputControlTorch.cpp	slot 12 of 00A9EB40, cSC4ViewInputControlTorch	1	22
+00648EF0	cSC4ViewInputControlDispatch::ShouldStack()	SC4000/SC4000App/source/SC4ViewInputControlDispatch.cpp	slot 12 of 00A90268, cSC4ViewInputControlDispatch	1	22
+00648EF0	cSC4TrainCar::IsEngine() const	SC4000/SC4Automata/source/SC4Train.cpp	slot 192 of 00A9C938, cSC4TrainCar	1	22
+00648EF0	cSC4MySimInputControlChangeHouse::ShouldStack()	SC4000/SC4Advisors/source/SC4MySimInputControChangeHouse.cpp	slot 12 of 00A85800, cSC4MySimInputControlChangeHouse	1	22
+00648EF0	cSC4MySimInputControlChangeJob::ShouldStack()	SC4000/SC4Advisors/source/SC4MySimInputControChangeJob.cpp	slot 12 of 00A858D0, cSC4MySimInputControlChangeJob	1	22
+00648EF0	cSC4MySimInputControlDispatch::ShouldStack()	SC4000/SC4Advisors/source/SC4MySimInputControlDispatch.cpp	slot 12 of 00A85998, cSC4MySimInputControlDispatch	1	22
+00648EF0	cSC4MySimInputControlMoveIn::ShouldStack()	SC4000/SC4Advisors/source/SC4MySimInputControlMoveIn.cpp	slot 12 of 00A85A20, cSC4MySimInputControlMoveIn	1	22
+00648EF0	cSC4MyStreetSimInputControl::ShouldStack()	SC4000/SC4Advisors/source/SC4MyStreetSimInputControl.cpp	slot 12 of 00A85F40, cSC4MyStreetSimInputControl	1	22
+00648F00	cSC4ViewInputControl::ShouldStack()	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 12 of 00A8F6D8, cSC4ObliterateCity; slot 12 of 00A90040, cSC4ViewInputControlCityScroll	18	27
+00648F00	cSC4AutomataManager::HandleRenderPropertiesChanged()	SC4000/SC4Automata/source/SC4Automata.cpp	slot 58 of 00A94850, cSC4AircraftManager; slot 58 of 00A95880, cSC4AutomataManager	4	27
+00648F00	cSC4UndergroundNetworkTool::ShouldAutoConnect()	SC4000/SC4Networks/source/SC4SubwayTool.cpp	slot 64 of 00AA99A8, cSC4SubwayTool; slot 64 of 00AAA5C0, cSC4SubwayTool	3	27
+00648F00	cSC4TrainCar::IsTrain() const	SC4000/SC4Automata/source/SC4MassTransitTrain.cpp	slot 141 of 00A99588, cSC4MassTransitTrain; slot 141 of 00A9C938, cSC4TrainCar	3	27
+00648F00	cSC4TrainCar::CheckIntersectionDensity()	SC4000/SC4Automata/source/SC4MassTransitTrain.cpp	slot 162 of 00A99588, cSC4MassTransitTrain; slot 162 of 00A9C938, cSC4TrainCar	3	27
+00648F00	cSCStringDetokenizer::Shutdown()	SC4000/SC4Lib/source/SCStringDetokenizer.cpp	slot 4 of 00A86C68, cSCStringDetokenizerDefault; slot 4 of 00AA6DFC, cSCStringDetokenizer	2	27
+00648F00	cSC4AutomataController::ReadyToExpire() const	SC4000/SC4Automata/source/SC4AutomataController.cpp	slot 36 of 00A95D90, cSC4AutomataAttractor; slot 36 of 00A95E48, cSC4AutomataAttractor	2	27
+00648F00	cSC4AutomataManager::HandleTuningParametersChanged()	SC4000/SC4Automata/source/SC4Automata.cpp	slot 24 of 00A95880, cSC4AutomataManager; slot 24 of 00A9BD88, cSC4TrafficAutomataManager	2	27
+00648F00	cSC4NetworkTool::StopPickAtWater()	SC4000/SC4Networks/source/SC4PowerLineTool.cpp	slot 46 of 00AA8748, cSC4NetworkTool; slot 46 of 00AA9F30, cSC4PowerLineTool	2	27
+00648F00	cSC4NetworkTool::AllowBridges()	SC4000/SC4Networks/source/SC4PowerLineTool.cpp	slot 61 of 00AA8748, cSC4NetworkTool; slot 61 of 00AA9F30, cSC4PowerLineTool	2	27
+00648F00	cSC4NetworkTool::AllowTunnels()	SC4000/SC4Networks/source/SC4PowerLineTool.cpp	slot 62 of 00AA8748, cSC4NetworkTool; slot 62 of 00AA9F30, cSC4PowerLineTool	2	27
+00648F00	cSC4NetworkTool::IsStoppedByWater()	SC4000/SC4Networks/source/SC4PowerLineTool.cpp	slot 63 of 00AA8748, cSC4NetworkTool; slot 63 of 00AA9F30, cSC4PowerLineTool	2	27
+00648F00	cSC4Train::IsEngine() const	SC4000/SC4Automata/source/SC4Train.cpp	slot 192 of 00A99588, cSC4MassTransitTrain; slot 192 of 00A9CD68, cSC4Train	2	27
+00648F00	cSCStringDetokenizer::Init()	SC4000/SC4Lib/source/SCStringDetokenizer.cpp	slot 3 of 00AA6DFC, cSCStringDetokenizer	1	27
+00648F00	cSC4AutomataGenerator::ReadyToExpire() const	SC4000/SC4Automata/source/SC4AutomataController.cpp	slot 36 of 00A95F00, cSC4AutomataGenerator	1	27
+00648F00	cSC4TutorialTask::Shutdown()	SC4000/SC4Advisors/source/SC4TutorialTask.cpp	slot 4 of 00A862D8, cSC4TutorialTask	1	27
+00648F00	cSC4WealthRequester::UsesCustomPropSelector() const	SC4000/SC4Sim/source/SC4PropDeveloper.cpp	slot 5 of 00AB29B0, cSC4WealthRequester	1	27
+00648F00	cS3DCamera::Init()	SC4000/S3DLib/source/S3DCamera.cpp	called in 004202F0	1	27
+00648F00	cS3DCamera::Shutdown()	SC4000/S3DLib/source/S3DCamera.cpp	called in 007AC380	1	27
+00648F00	cSC4CityDetailManager::Shutdown()	SC4000/SC4000App/source/SC4CityDetailManager.cpp	slot 4 of 00A87888, cSC4CityDetailManager	1	27
+00648F00	cSC4ViewInputControlCityScroll::IsSelfScrollingView()	SC4000/SC4000App/source/SC4ViewInputControlCityScroll.cpp	slot 11 of 00A90040, cSC4ViewInputControlCityScroll	1	27
+00648F00	cSC4LotConfiguration::Init()	SC4000/SC4000App/source/SC4LotConfiguration.cpp	called in 00489910	1	27
+00648F00	cSCResKeyTable::IsExplicit() const	SC4000/SC4Res/source/SCResKeyTable.cpp	slot 17 of 00AAF850, cSCResKeyTable	1	27
+00648F00	nSCRes::cFileParser::Init()	SC4000/SC4Res/source/SCResFileParser.cpp	slot 3 of 00AAF474, nSCRes::cFileParser	1	27
+00648F00	cSC4MyStreetSimInputControl::OnMouseExit()	SC4000/SC4Advisors/source/SC4MyStreetSimInputControl.cpp	slot 22 of 00A85F40, cSC4MyStreetSimInputControl	1	27
+00648F00	cSC4ViewInputControlPlayerDrive::IsSelfScrollingView()	SC4000/SC4Automata/source/SC4ViewInputControlPlayerDrive.cpp	slot 11 of 00A9D9B0, cSC4ViewInputControlPlayerDrive	1	27
+00648F00	cSC4WinRegionView::GZPaint()	SC4000/SC4UI/source/SC4WinRegionView.cpp	slot 88 of 00AB9658, cSC4WinRegionView	1	27
+00648F10	cSC4Occupant::SetLotTag(unsigned int)	SC4000/SC4Lib/source/SC4Occupant.cpp	slot 28 of 00A87238, cSC4BuildingOccupant; slot 28 of 00A883D8, cSC4FireOccupant	42	20
+00648F10	cSC4Automaton::SetCallNumber(unsigned short)	SC4000/SC4Automata/source/SC4Automata.cpp	slot 24 of 00A94608, cSC4Aircraft; slot 24 of 00A95AC0, cSC4Blimp	19	20
+00648F10	cSC4Automaton::SetDispatchState(cISC4DispatchManager::tDispatchState)	SC4000/SC4Automata/source/SC4CarjackedVehicle.cpp	slot 25 of 00A94608, cSC4Aircraft; slot 25 of 00A95AC0, cSC4Blimp	19	20
+00648F10	cSC4NetworkTool::SetTraceFinal(bool)	SC4000/SC4Networks/source/SC4NetworkTool.cpp	slot 12 of 00AA8748, cSC4NetworkTool; slot 12 of 00AA99A8, cSC4SubwayTool	5	20
+00648F10	cSC4UndergroundNetworkTool::UpdateTerrainHeights(std::__1::vector<unsigned int, std::__1::allocator<unsigned int>>&)	SC4000/SC4Networks/source/SC4PipeTool.cpp	slot 57 of 00AA99A8, cSC4SubwayTool; slot 57 of 00AAA5C0, cSC4SubwayTool	3	20
+00648F10	cSC4UndergroundNetworkTool::ApplyPlaneConstraintToRegularCells(std::__1::vector<cSC4NetworkTool::tImmovablePortion, std::__1::allocator<cSC4NetworkTool::tImmovablePortion>>&)	SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	slot 77 of 00AA99A8, cSC4SubwayTool; slot 77 of 00AAA5C0, cSC4SubwayTool	3	20
+00648F10	cSC4Occupant::SetPosition(float const*)	SC4000/SC4Lib/source/SC4Occupant.cpp	slot 9 of 00A8FD20, cSC4ToxicOccupant; slot 9 of 00AA41D8, cSC4Occupant	2	20
+00648F10	cSC4NetworkTool::ReloadNetworkSpecificInfo(unsigned int)	SC4000/SC4Networks/source/SC4NetworkTool.cpp	slot 79 of 00AA8748, cSC4NetworkTool; slot 79 of 00AA9F30, cSC4PowerLineTool	2	20
+00648F10	cSC4NetworkTool::InsertNetworkSpecificConstraintsForCell(unsigned int)	SC4000/SC4Networks/source/SC4NetworkToolNetworkSolver.cpp	slot 78 of 00AA8748, cSC4NetworkTool; slot 78 of 00AA9F30, cSC4PowerLineTool	2	20
+00648F10	cS3DModelInstanceBasic::SetTransform(cS3DTransform const&)	SC4000/S3DLib/source/S3DModel.cpp	slot 10 of 00ABD468, cSC4LotRetainingWallModel	1	20
+00648F10	cSC4Demolition::SetDefaultOccupantFilter(cISC4OccupantFilter*)	SC4000/SC4000App/source/SC4Demolition.cpp	slot 5 of 00A88004, cSC4Demolition	1	20
+00648F10	cSC4Demand::DebugLockValue(float)	SC4000/SC4Lib/source/SC4Demand.cpp	slot 31 of 00AA2758, cSC4Demand	1	20
+00648F10	(anonymous namespace)::cEffectGroupIDCommand::EndBlock(cSC4EffectsParser*)	SC4000/SC4Effects/source/SC4EffectsParser.cpp	slot 6 of 00A9F8BC, (anonymous namespace)::cEffectGroupIDCommand	1	20
+00648F10	cSC4DecalEffect::ApplyEffect(float)	SC4000/SC4Effects/source/SC4DecalEffect.cpp	slot 4 of 00A9EE78, cSC4DecalEffect	1	20
+00648F10	cGZDrawContextRenderToBuffer::SetLineThickness(float)	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToBuffer.cpp	slot 11 of 00AC17D0, cGZDrawContextRenderToBuffer	1	20
+00648F10	cGZDrawContextRenderToHardware::SetLineThickness(float)	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToHardware.cpp	slot 11 of 00ADB500, cGZDrawContextRenderToSimGL	1	20
+00648F10	cSC4DynamicParticleEffect::SetTarget(cS3DVector3 const&)	SC4000/SC4Effects/source/SC4DynamicParticleEffect.cpp	slot 13 of 00A9EEF0, cSC4DynamicParticleEffect	1	20
+00648F10	cSC4DynamicParticleEffect::SetGlobalParams(cSC4GlobalEffectParams const*)	SC4000/SC4Effects/source/SC4DynamicParticleEffect.cpp	slot 14 of 00A9EEF0, cSC4DynamicParticleEffect	1	20
+00648F10	cSC4FirePlaneDispatchSource::DoDispatchBegin(unsigned int)	SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp	slot 15 of 00AB1008, cSC4FirePlaneDispatchSource	1	20
+00648F10	cSC4PoliceHelicopterDispatchSource::DoDispatchBegin(unsigned int)	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	slot 15 of 00AB22D0, cSC4PoliceHelicopterDispatchSource	1	20
+00661D70	cSC4ViewInputControlNetworkTool::QueryInterface(unsigned int, void**)	SC4000/SC4Networks/source/SC4ViewInputControlNetworkTool.cpp	slot 0 of 00AAB008, cSC4ViewInputControlNetworkTool	1	4
+00661D70	cSC4ObliterateCity::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4ObliterateCity.cpp	slot 0 of 00A8F6D8, cSC4ObliterateCity	1	4
+00661D70	cSC4ViewInputControlTerrainScrubber::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4ViewInputControlTerrainScrubber.cpp	slot 0 of 00A92A10, cSC4ViewInputControlTerrainScrubber	1	4
+00661D70	cSC4ViewInputControlZone::QueryInterface(unsigned int, void**)	SC4000/SC4000App/source/SC4ViewInputControlZone.cpp	slot 0 of 00A92CA8, cSC4ViewInputControlZone	1	4
+006692D0	cSCPropertyView::DoMessage(cGZMessage&)	SC4000/SC4Res/source/SCPropertyView.cpp	slot 3 of 00AAE270, cSCPropertyView	1	2
+006692D0	cSCExemplarResourceView::DoMessage(cGZMessage&)	SC4000/SC4Res/source/SCExemplarResourceView.cpp	slot 3 of 00AADAB8, cSCExemplarResourceView	1	2
+0066B160	cSCEditValueDlg::GZOnCommand(unsigned int, unsigned long)	SC4000/SC4Res/source/SCEditValueDialog.cpp	slot 143 of 00AAB0F8, cSCEditValueDlg	1	2
+0066B160	cSCHappinessCurveEntryView::GZOnCommand(unsigned int, unsigned long)	SC4000/SC4Res/source/SCHappinessCurveEntryView.cpp	slot 143 of 00AAD130, cSCHappinessCurveEntryView	1	2
+00675D80	cSCResCatBaseView::GZPaint()	SC4000/SC4Res/source/SCResCatBaseView.cpp	slot 88 of 00AADAB8, cSCExemplarResourceView; slot 88 of 00AAF8E8, cSCResKeyTableEntryView	2	4
+00675D80	cSCPropertyView::GZPaint()	SC4000/SC4Res/source/SCPropertyView.cpp	slot 88 of 00AAE270, cSCPropertyView; slot 88 of 00AAE630, cSCPropertyView	2	4
+00675D80	cSCEditValueDlg::GZPaint()	SC4000/SC4Res/source/SCEditValueDialog.cpp	slot 88 of 00AAB0F8, cSCEditValueDlg	1	4
+00675D80	cSCHappinessCurveEntryView::GZPaint()	SC4000/SC4Res/source/SCHappinessCurveEntryView.cpp	slot 88 of 00AAD130, cSCHappinessCurveEntryView	1	4
+006773D0	nSCRes::cBlockCommandT<cSC4EffectsParser>::EndBlock(nSCRes::cICommandParser*)	SC4000/SC4Effects/source/SC4EffectsParser.cpp	slot 4 of 00A9F8BC, (anonymous namespace)::cEffectGroupIDCommand; slot 4 of 00A9F918, (anonymous namespace)::cEffectsResourceCommand	6	3
+006773D0	nSCRes::cBlockCommandT<cSC4RuleParser>::EndBlock(nSCRes::cICommandParser*)	SC4000/SC4000App/source/SC4RuleParser.cpp	slot 4 of 00ABBEA0, (anonymous namespace)::cRuleCommand	1	3
+006773D0	nSCRes::cBlockCommandT<nSCRes::cCommandParser>::EndBlock(nSCRes::cICommandParser*)	SC4000/SC4Res/source/SCResCommandParser.cpp	slot 4 of 00AAEA44, nSCRes::cNamespaceCommand	1	3
+0067C4B0	cSCResExemplarCohort::GetPropertyList(cIGZUnknownList**) const	SC4000/SC4Res/source/SCResExemplar.cpp	slot 4 of 00AAEF60, cSCResExemplarCohort	1	2
+0067C4B0	cSCResExemplar::GetPropertyList(cIGZUnknownList**) const	SC4000/SC4Res/source/SCResExemplar.cpp	slot 4 of 00AAF038, cSCResExemplar	1	2
+0067C620	cSCResExemplarCohort::HasProperty(unsigned int) const	SC4000/SC4Res/source/SCResExemplar.cpp	slot 3 of 00AAEF60, cSCResExemplarCohort	1	2
+0067C620	cSCResExemplar::HasProperty(unsigned int) const	SC4000/SC4Res/source/SCResExemplar.cpp	slot 3 of 00AAF038, cSCResExemplar	1	2
+0067C670	cSCResExemplarCohort::GetProperty(unsigned int) const	SC4000/SC4Res/source/SCResExemplar.cpp	slot 9 of 00AAEF60, cSCResExemplarCohort	1	2
+0067C670	cSCResExemplar::GetProperty(unsigned int) const	SC4000/SC4Res/source/SCResExemplar.cpp	slot 9 of 00AAF038, cSCResExemplar	1	2
+0067CB10	cSCResExemplarFactory::SetWriteMode(bool)	SC4000/SC4Res/source/SCResExemplar.cpp	slot 12 of 00AAEEF8, cSCResExemplarFactory	1	2
+0067CB10	cSCResExemplarCohortFactory::SetWriteMode(bool)	SC4000/SC4Res/source/SCResExemplar.cpp	slot 12 of 00AAEF2C, cSCResExemplarCohortFactory	1	2
+0067CD50	cSCResExemplarCohort::CompactProperties()	SC4000/SC4Res/source/SCResExemplar.cpp	slot 21 of 00AAEF60, cSCResExemplarCohort	1	2
+0067CD50	cSCResExemplar::CompactProperties()	SC4000/SC4Res/source/SCResExemplar.cpp	slot 21 of 00AAF038, cSCResExemplar	1	2
+00682100	cSCPropertyView::GZOnKeyDown(unsigned int, unsigned int)	SC4000/SC4Res/source/SCPropertyView.cpp	slot 130 of 00AAE270, cSCPropertyView; slot 130 of 00AAE630, cSCPropertyView	2	3
+00682100	cSCResCatBaseView::GZOnKeyDown(unsigned int, unsigned int)	SC4000/SC4Res/source/SCResCatBaseView.cpp	slot 130 of 00AADAB8, cSCExemplarResourceView; slot 130 of 00AAF8E8, cSCResKeyTableEntryView	2	3
+00682100	cSCResKeyInputView::GZOnKeyDown(unsigned int, unsigned int)	SC4000/SC4Res/source/SCResKeyInputView.cpp	slot 130 of 00AAF510, cSCResKeyInputView	1	3
+00682120	cSCPropertyView::GZOnKeyUp(unsigned int, unsigned int)	SC4000/SC4Res/source/SCPropertyView.cpp	slot 131 of 00AAE270, cSCPropertyView; slot 131 of 00AAE630, cSCPropertyView	2	3
+00682120	cSCResCatBaseView::GZOnKeyUp(unsigned int, unsigned int)	SC4000/SC4Res/source/SCResCatBaseView.cpp	slot 131 of 00AADAB8, cSCExemplarResourceView; slot 131 of 00AAF8E8, cSCResKeyTableEntryView	2	3
+00682120	cSCResKeyInputView::GZOnKeyUp(unsigned int, unsigned int)	SC4000/SC4Res/source/SCResKeyInputView.cpp	slot 131 of 00AAF510, cSCResKeyInputView	1	3
+0068C180	unsigned long nsISC4GameDataRegistry::AddNode<cSC4CivicBuildingSimulator, cIGZUnknown>(cSC4CivicBuildingSimulator*, char const*, cIGZUnknown*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4Sim/source/SC4CivicBuildingSimulator.cpp	called in 0069DC10	1	11
+0068C180	unsigned long nsISC4GameDataRegistry::AddNode<cIGZUnknown, cISC4AutomataScriptSystem>(cIGZUnknown*, char const*, cISC4AutomataScriptSystem*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4Automata/source/SC4Automata.cpp	called in 0050EC10	1	11
+0068C180	unsigned long nsISC4GameDataRegistry::AddNode<cSC4AutomataScriptSystem, cIGZUnknown>(cSC4AutomataScriptSystem*, char const*, cIGZUnknown*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4Automata/source/SC4AutomataScripts.cpp	called in 00523C80	1	11
+0068C180	unsigned long nsISC4GameDataRegistry::AddNode<cSC4AuraSimulator, cIGZUnknown>(cSC4AuraSimulator*, char const*, cIGZUnknown*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4Sim/source/SC4AuraSimulator.cpp	called in 0068E6B0	1	11
+0068C180	unsigned long nsISC4GameDataRegistry::AddNode<cSC4BudgetSimulator, cIGZUnknown>(cSC4BudgetSimulator*, char const*, cIGZUnknown*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4Sim/source/SC4BudgetSimulator.cpp	called in 00692FF0	1	11
+0068C180	unsigned long nsISC4GameDataRegistry::AddNode<cSC4MySimWinProc, cIGZUnknown>(cSC4MySimWinProc*, char const*, cIGZUnknown*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4UI/source/SC4MySimWinProc.cpp	called in 0076E9F0	1	11
+0068C180	unsigned long nsISC4GameDataRegistry::AddNode<cSC4EffectsManager, cIGZUnknown>(cSC4EffectsManager*, char const*, cIGZUnknown*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4Effects/source/SC4EffectsManager.cpp	called in 00594A30	1	11
+0068C180	unsigned long nsISC4GameDataRegistry::AddNode<cSC4CitySituationManager, cIGZUnknown>(cSC4CitySituationManager*, char const*, cIGZUnknown*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4Automata/source/SC4CitySituationManager.cpp	called in 0052DC40	1	11
+0068C180	unsigned long nsISC4GameDataRegistry::AddNode<cISC4Occupant, cSC4CitySituationManager>(cISC4Occupant*, char const*, cSC4CitySituationManager*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4Automata/source/SC4CitySituationManager.cpp	called in 00528580	1	11
+0068C180	unsigned long nsISC4GameDataRegistry::AddNode<cISC4MySimAgentSimulator, cIGZUnknown>(cISC4MySimAgentSimulator*, char const*, cIGZUnknown*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4Advisors/source/SC4MySim.cpp	called in 0042C0E0	1	11
+0068C180	unsigned long nsISC4GameDataRegistry::AddNode<cSC4MySim, cISC4MySimAgentSimulator>(cSC4MySim*, char const*, cISC4MySimAgentSimulator*, int, void*, cISC4GameDataRegistry*)	SC4000/SC4Advisors/source/SC4MySim.cpp	called in 0042C0E0	1	11
+0068D1B0	cSC4NeighborDeal::GetLastAmount() const	SC4000/SC4Sim/source/SC4NeighborsSimulator.cpp	slot 12 of 00AB1DD8, cSC4NeighborDeal	1	3
+0068D1B0	cGZBuffer::GetColorSurfaceStride()	GZFrame/Graphic/GZDraw/source/GZBuffer.cpp	slot 35 of 00AC1400, cGZBuffer	1	3
+0068D1B0	cSC4MySimDispatch::GetState()	SC4000/SC4Advisors/source/SC4MySimDispatch.cpp	called in 00427770	1	3
+0068D1C0	cSC4Lot::GetUnit()	SC4000/SC4Sim/source/SC4Lot.cpp	slot 25 of 00AB19B0, cSC4Lot	1	2
+0068D1C0	cSTESurfaceWater::GetBodyOfWaterMap() const	SC4000/SC4000App/source/STESurfaceWater.cpp	slot 9 of 00AB3B00, cSTESurfaceWater	1	2
+0068D1D0	cSC4BuildingDevelopmentSimulator::GetTractDeveloper()	SC4000/SC4Sim/source/SC4BuildingDevelopmentSimulator.cpp	slot 35 of 00AB0AF8, cSC4BuildingDevelopmentSimulator	1	2
+0068D1D0	cSC4AuraSimulator::GetLandmarkMap() const	SC4000/SC4Sim/source/SC4AuraSimulator.cpp	slot 15 of 00AB07C8, cSC4AuraSimulator	1	2
+0068FD40	cSC4BudgetSimulator::GetFunding(cISC4DepartmentBudget*)	SC4000/SC4Sim/source/SC4BudgetSimulator.cpp	slot 35 of 00AB0908, cSC4BudgetSimulator	1	2
+0068FD40	cSC4BudgetSimulator::GetFunding(unsigned int)	SC4000/SC4Sim/source/SC4BudgetSimulator.cpp	slot 34 of 00AB0908, cSC4BudgetSimulator	1	2
+00691030	cSC4BudgetSimulator::NeededFundingChanged(cISC4DepartmentBudget*)	SC4000/SC4Sim/source/SC4BudgetSimulator.cpp	slot 32 of 00AB0908, cSC4BudgetSimulator	1	2
+00691030	cSC4BudgetSimulator::FundingPercentageChanged(cISC4DepartmentBudget*)	SC4000/SC4Sim/source/SC4BudgetSimulator.cpp	slot 33 of 00AB0908, cSC4BudgetSimulator	1	2
+00695330	cSC4NetworkTool::AddRef()	SC4000/SC4Networks/source/SC4NetworkTool.cpp	slot 1 of 00AA8748, cSC4NetworkTool; slot 1 of 00AA99A8, cSC4SubwayTool	5	4
+00695330	cSC4PollutionSimulator::AddRef()	SC4000/SC4Sim/source/SC4PollutionSimulator.cpp	slot 1 of 00AB2630, cSC4PollutionSimulator	1	4
+00695330	cSC4BuildingDevelopmentSimulator::AddRef()	SC4000/SC4Sim/source/SC4BuildingDevelopmentSimulator.cpp	slot 1 of 00AB0AF8, cSC4BuildingDevelopmentSimulator	1	4
+00695330	cSC4TrafficNetworkMap::AddRef()	SC4000/SC4000App/source/SC4TrafficNetworkMap.cpp	slot 1 of 00A8FED8, cSC4TrafficNetworkMap	1	4
+00695740	cSC4BuildingDevelopmentSimulator::AddNewBuildingOccupant(cISC4BuildingOccupant*)	SC4000/SC4Sim/source/SC4BuildingDevelopmentSimulator.cpp	slot 8 of 00AB0AF8, cSC4BuildingDevelopmentSimulator	1	2
+00695740	cSC4BuildingDevelopmentSimulator::AddNewFoundationOccupant(cISC4FoundationOccupant*)	SC4000/SC4Sim/source/SC4BuildingDevelopmentSimulator.cpp	slot 24 of 00AB0AF8, cSC4BuildingDevelopmentSimulator	1	2
+00698CE0	cSC4PathFinder::GetTrafficArrived()	SC4000/SC4Sim/source/SC4PathFinder.cpp	slot 24 of 00AB2150, cSC4PathFinder	1	2
+00698CE0	cSC4BuildingDevelopmentSimulator::GetLotDeveloper()	SC4000/SC4Sim/source/SC4BuildingDevelopmentSimulator.cpp	slot 36 of 00AB0AF8, cSC4BuildingDevelopmentSimulator	1	2
+00698CF0	cSC4AutomataManager::GetAutomataCount() const	SC4000/SC4Automata/source/SC4Watercraft.cpp	slot 12 of 00A94850, cSC4AircraftManager; slot 12 of 00A95880, cSC4AutomataManager	6	5
+00698CF0	cSC4City::GetBirthDate() const	SC4000/SC4000App/source/SC4City.cpp	slot 20 of 00A87620, cSC4City	1	5
+00698CF0	cSC4NeighborDeal::GetAmountUsed() const	SC4000/SC4Sim/source/SC4NeighborsSimulator.cpp	slot 20 of 00AB1DD8, cSC4NeighborDeal	1	5
+00698CF0	cSC4BuildingDevelopmentSimulator::GetBuildingMap() const	SC4000/SC4Sim/source/SC4BuildingDevelopmentSimulator.cpp	slot 41 of 00AB0AF8, cSC4BuildingDevelopmentSimulator	1	5
+00698CF0	cSC4Demand::GetRegionUse() const	SC4000/SC4Lib/source/SC4Demand.cpp	slot 28 of 00AA2758, cSC4Demand	1	5
+006A0050	cSC4PowerSimulator::GetMonthlyExport()	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 14 of 00AB28B8, cSC4PowerSimulator	1	2
+006A0050	cRZNetStreamSocket::GetConnectStatus()	GZFrame/Net/RZNetwork/Win32/source/RZNetSocket.cpp	slot 62 of 00AC1068, cRZNetStreamSocket	1	2
+006AAC50	cSC4Occupant::GetPlaceableObject() const	SC4000/SC4Lib/source/SC4Occupant.cpp	slot 19 of 00A87238, cSC4BuildingOccupant; slot 19 of 00A883D8, cSC4FireOccupant	50	4
+006AAC50	cSC4TrafficSimulator::GetAirPollutingTrafficMap() const	SC4000/SC4Sim/source/SC4TrafficSimulator.cpp	slot 8 of 00AB33D0, cSC4TrafficSimulator	1	4
+006AAC50	cSC4LandValueSimulator::GetSlopeMap() const	SC4000/SC4Sim/source/SC4LandValueSimulator.cpp	slot 9 of 00AB1670, cSC4LandValueSimulator	1	4
+006AAC50	cSC4CatalogItem::GetIcon() const	SC4000/SC4UI/source/SC4WinCatalogView.cpp	slot 6 of 00AB6FE4, cSC4CatalogItem	1	4
+006AAC60	cSC4City::SetCitySerialNumber(unsigned int)	SC4000/SC4000App/source/SC4City.cpp	slot 6 of 00A87620, cSC4City	1	2
+006AAC60	cSC4DepartmentBudget::SetBudgetGroup(unsigned int)	SC4000/SC4Sim/source/SC4DepartmentBudget.cpp	slot 7 of 00AB0EB0, cSC4DepartmentBudget	1	2
+006AAEB0	cSC4ResidentialSimulator::GetAverageAgeMap()	SC4000/SC4Sim/source/SC4ResidentialSimulator.cpp	slot 41 of 00AB2C10, cSC4ResidentialSimulator	1	2
+006AAEB0	cSC4LineItem::GetID() const	SC4000/SC4Sim/source/SC4DepartmentBudget.cpp	slot 3 of 00AB0F58, cSC4LineItem	1	2
+006AAEF0	cSC4BudgetSimulator::GetYTDExpenses()	SC4000/SC4Sim/source/SC4BudgetSimulator.cpp	slot 12 of 00AB0908, cSC4BudgetSimulator	1	3
+006AAEF0	cSC4DepartmentBudget::GetTotalSpending() const	SC4000/SC4Sim/source/SC4DepartmentBudget.cpp	slot 30 of 00AB0EB0, cSC4DepartmentBudget	1	3
+006AAEF0	cSC4LineItem::GetCurrentExpenses() const	SC4000/SC4Sim/source/SC4DepartmentBudget.cpp	slot 11 of 00AB0F58, cSC4LineItem	1	3
+006AAF00	cSC4BudgetSimulator::GetYTDIncome()	SC4000/SC4Sim/source/SC4BudgetSimulator.cpp	slot 10 of 00AB0908, cSC4BudgetSimulator	1	2
+006AAF00	cSC4LineItem::GetIncome() const	SC4000/SC4Sim/source/SC4DepartmentBudget.cpp	slot 14 of 00AB0F58, cSC4LineItem	1	2
+006AC550	cSC4FirePlaneDispatchSource::QueryInterface(unsigned int, void**)	SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp	slot 0 of 00AB0FE0, cSC4FirePlaneDispatchSource; slot 0 of 00AB1008, cSC4FirePlaneDispatchSource	2	2
+006AC550	cSC4PoliceHelicopterDispatchSource::QueryInterface(unsigned int, void**)	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	slot 0 of 00AB22D0, cSC4PoliceHelicopterDispatchSource	1	2
+006AC9C0	cSC4FirePlaneDispatchSource::CanDispatch(float, float, bool*)	SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp	slot 4 of 00AB1008, cSC4FirePlaneDispatchSource	1	2
+006AC9C0	cSC4PoliceHelicopterDispatchSource::CanDispatch(float, float, bool*)	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	slot 4 of 00AB22D0, cSC4PoliceHelicopterDispatchSource	1	2
+006ACAC0	cSC4FirePlaneDispatchSource::DoDispatchActivated(unsigned int, bool)	SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp	slot 16 of 00AB1008, cSC4FirePlaneDispatchSource	1	2
+006ACAC0	cSC4PoliceHelicopterDispatchSource::DoDispatchActivated(unsigned int, bool)	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	slot 16 of 00AB22D0, cSC4PoliceHelicopterDispatchSource	1	2
+006ACB60	cSC4FirePlaneDispatchSource::DoOccupantRemoved(cISC4Occupant*)	SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp	slot 14 of 00AB1008, cSC4FirePlaneDispatchSource	1	2
+006ACB60	cSC4PoliceHelicopterDispatchSource::DoOccupantRemoved(cISC4Occupant*)	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	slot 14 of 00AB22D0, cSC4PoliceHelicopterDispatchSource	1	2
+006AFC80	cSC4FloraSimulator::GetCostOfOccupantDemolition(cISC4Occupant*, int)	SC4000/SC4Sim/source/SC4FloraSimulator.cpp	slot 22 of 00AB13C0, cSC4FloraSimulator	1	2
+006AFC80	cSC4BuildingDevelopmentSimulator::GetCostOfOccupantDemolition(cISC4FoundationOccupant*, unsigned int)	SC4000/SC4Sim/source/SC4BuildingDevelopmentSimulator.cpp	slot 9 of 00AB0AF8, cSC4BuildingDevelopmentSimulator	1	2
+006B9850	cSC4LandfillDeveloper::GetMaintenanceCosts()	SC4000/SC4Sim/source/SC4LandfillDeveloper.cpp	slot 7 of 00AB157C, cSC4LandfillDeveloper	1	3
+006B9850	cSC4BudgetSimulator::GetTotalBorrowed()	SC4000/SC4Sim/source/SC4BudgetSimulator.cpp	slot 41 of 00AB0908, cSC4BudgetSimulator	1	3
+006B9850	cSC4LineItem::GetFullExpenses() const	SC4000/SC4Sim/source/SC4DepartmentBudget.cpp	slot 10 of 00AB0F58, cSC4LineItem	1	3
+006BD8A0	cSC4LandValueSimulator::Release()	SC4000/SC4Sim/source/SC4LandValueSimulator.cpp	slot 2 of 00AB1670, cSC4LandValueSimulator	1	2
+006BD8A0	cSC4DemandSimulator::Release()	SC4000/SC4Sim/source/SC4DemandSimulator.cpp	slot 2 of 00AB0E48, cSC4DemandSimulator	1	2
+006BDD80	cSC4Occupant::GetType() const	SC4000/SC4000App/source/SC4LandfillOccupant.cpp	slot 7 of 00A87238, cSC4BuildingOccupant; slot 7 of 00A883D8, cSC4FireOccupant	50	3
+006BDD80	cSC4RegionalCity::GetPopulation() const	SC4000/SC4000App/source/SC4RegionalCity.cpp	slot 10 of 00A8FB20, cSC4RegionalCity	1	3
+006BDD80	cSC4PrimitivePool::VerticesUsed()	SC4000/SC4Lib/source/SC4PrimitivePool.cpp	called in 005A6990	1	3
+006C2040	cSC4Occupant::AsPropertyHolder()	SC4000/SC4000App/source/SC4BuildingOccupant.cpp	slot 6 of 00A87238, cSC4BuildingOccupant; slot 6 of 00A883D8, cSC4FireOccupant	50	3
+006C2040	cSC4OrdinanceSimple::GetMiscProperties() const	SC4000/SC4Sim/source/SC4OrdinanceJuniorSportsLeague.cpp	slot 16 of 00ABD9D8, cSC4OrdinanceCarpoolIncentive; slot 16 of 00ABDAF8, cSC4OrdinanceCarpoolIncentive	21	3
+006C2040	cSC4Lot::AsPropertyHolder()	SC4000/SC4Sim/source/SC4Lot.cpp	slot 3 of 00AB19B0, cSC4Lot	1	3
+006C2080	cSC4Lot::GetSlopeAtTimeOfConstruction() const	SC4000/SC4Sim/source/SC4Lot.cpp	slot 19 of 00AB19B0, cSC4Lot	1	2
+006C2080	cSC4Demand::QueryActiveDemandMax() const	SC4000/SC4Lib/source/SC4Demand.cpp	slot 14 of 00AA2758, cSC4Demand	1	2
+006CE0F0	cSC4City::SetBirthDate(unsigned int)	SC4000/SC4000App/source/SC4City.cpp	slot 21 of 00A87620, cSC4City	1	4
+006CE0F0	cSC4NeighborDeal::SetAmountUsed(int)	SC4000/SC4Sim/source/SC4NeighborsSimulator.cpp	slot 21 of 00AB1DD8, cSC4NeighborDeal	1	4
+006CE0F0	cSC4Demand::SetRegionUse(cISC4Demand::RegionUse)	SC4000/SC4Lib/source/SC4Demand.cpp	slot 29 of 00AA2758, cSC4Demand	1	4
+006CE0F0	cSC4MySimBalloonWinProc::SetFadeDuration(int)	SC4000/SC4Advisors/source/SC4MySimBalloonUI.cpp	slot 7 of 00A8576C, cSC4MySimBalloonWinProc	1	4
+006D5140	cSC4ParkManager::Release()	SC4000/SC4Sim/source/SC4ParkManager.cpp	slot 2 of 00AB20AC, cSC4ParkManager	1	2
+006D5140	cSC4IndustrialSimulator::Release()	SC4000/SC4Sim/source/SC4IndustrialSimulator.cpp	slot 2 of 00AB1530, cSC4IndustrialSimulator	1	2
+006D6E70	cSC4PathFinder::SetMaxWorkTime(unsigned int)	SC4000/SC4Sim/source/SC4PathFinder.cpp	slot 21 of 00AB2150, cSC4PathFinder	1	2
+006D6E70	cSC4AdviceNeghborDeal::SetDealType(int)	SC4000/SC4Advisors/source/SC4AdvisorUtility.cpp	slot 32 of 00A83BE8, cSC4AdviceNeghborDeal	1	2
+006DF760	cSC4FirePlaneDispatchSource::CanHandleDispatchType(unsigned int) const	SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp	slot 3 of 00AB1008, cSC4FirePlaneDispatchSource	1	2
+006DF760	cSC4PoliceHelicopterDispatchSource::CanHandleDispatchType(unsigned int) const	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	slot 3 of 00AB22D0, cSC4PoliceHelicopterDispatchSource	1	2
+006DFAF0	cSC4PoliceHelicopterDispatchSource::Release()	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	slot 2 of 00AB22D0, cSC4PoliceHelicopterDispatchSource	1	2
+006DFAF0	cSC4FirePlaneDispatchSource::Release()	SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp	slot 2 of 00AB1008, cSC4FirePlaneDispatchSource	1	2
+006DFB20	cSC4PoliceHelicopterDispatchSource::GetMaxPossibleDispatchCount()	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	slot 5 of 00AB22D0, cSC4PoliceHelicopterDispatchSource	1	2
+006DFB20	cSC4FirePlaneDispatchSource::GetMaxPossibleDispatchCount()	SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp	slot 5 of 00AB1008, cSC4FirePlaneDispatchSource	1	2
+006DFB60	cSC4PoliceHelicopterDispatchSource::DispatchFromNearestStation(float, float, unsigned int*)	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	slot 8 of 00AB22D0, cSC4PoliceHelicopterDispatchSource	1	2
+006DFB60	cSC4FirePlaneDispatchSource::DispatchFromNearestStation(float, float, unsigned int*)	SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp	slot 8 of 00AB1008, cSC4FirePlaneDispatchSource	1	2
+006E0010	cSC4FirePlaneDispatchSource::GetStations(ilist<cISC4Occupant*>&)	SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp	slot 6 of 00AB1008, cSC4FirePlaneDispatchSource	1	2
+006E0010	cSC4PoliceHelicopterDispatchSource::GetStations(ilist<cISC4Occupant*>&)	SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	slot 6 of 00AB22D0, cSC4PoliceHelicopterDispatchSource	1	2
+006EACD0	cSC4PowerSimulator::CellToStandardCityCell(int, int, int&, int&) const	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 7 of 00AB28B8, cSC4PowerSimulator	1	2
+006EACD0	cSC4PowerSimulator::StandardCityCellToCell(int, int, int&, int&) const	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 8 of 00AB28B8, cSC4PowerSimulator	1	2
+006EB140	cSC4PowerSimulator::GetStrikeStartDate()	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 43 of 00AB28B8, cSC4PowerSimulator	1	2
+006EB140	cSC4Airplane::GetDispatchState() const	SC4000/SC4Automata/source/SC4Airplane.cpp	slot 26 of 00A94B38, cSC4Airplane	1	2
+006EFA50	cSC4PowerSimulator::GetPoweredGrid() const	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 36 of 00AB28B8, cSC4PowerSimulator	1	2
+006EFA50	cSC4PowerSimulator::GetPoweredGrid()	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 35 of 00AB28B8, cSC4PowerSimulator	1	2
+006F6F70	cSC4ResidentialSimulator::GetPopulation()	SC4000/SC4Sim/source/SC4ResidentialSimulator.cpp	slot 16 of 00AB2C10, cSC4ResidentialSimulator	1	2
+006F6F70	cSC4RegionalCity::GetCitySerialNumber() const	SC4000/SC4000App/source/SC4RegionalCity.cpp	slot 27 of 00A8FB20, cSC4RegionalCity	1	2
+006F7DC0	cSC4AutomataController::CheckTimeOfDay(tControllerTime const&, tControllerTime const&)	SC4000/SC4Automata/source/SC4AutomataController.cpp	slot 24 of 00A95D90, cSC4AutomataAttractor; slot 24 of 00A95E48, cSC4AutomataAttractor	2	4
+006F7DC0	cSC4ResidentialSimulator::ToggleTractTracking(int, int)	SC4000/SC4Sim/source/SC4ResidentialSimulator.cpp	slot 59 of 00AB2C10, cSC4ResidentialSimulator	1	4
+006F7DC0	cGZDrawContextRenderToHardware::DrawPreclippedSpanList(unsigned int const*, int)	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToHardware.cpp	slot 22 of 00ADB500, cGZDrawContextRenderToSimGL	1	4
+006F7DC0	cSC4Tank::ShowHeadlights(bool, bool)	SC4000/SC4Automata/source/SC4Tank.cpp	slot 176 of 00A9B9B8, cSC4Tank	1	4
+00700FA0	cSC4SeaportDeveloper::UpdateBudget()	SC4000/SC4Sim/source/SC4SeaportDeveloper.cpp	slot 17 of 00AB2DC0, cSC4SeaportDeveloper	1	2
+00700FA0	cSC4AirportDeveloper::UpdateBudget()	SC4000/SC4Sim/source/SC4AirportDeveloper.cpp	slot 17 of 00AB06C8, cSC4AirportDeveloper	1	2
+0070C840	cSC4TractDeveloper::GetActiveStyles() const	SC4000/SC4Sim/source/SC4TractDeveloper.cpp	slot 9 of 00AB3118, cSC4TractDeveloper	1	2
+0070C840	cSC4CitySituationAdvice::GetEvadeList() const	SC4000/SC4Advisors/source/SC4CitySituationAdvice.cpp	slot 18 of 00A845B8, cSC4CitySituationAdvice	1	2
+00741740	cSC4BuildingDevelopmentSimulator::CheatIgnorePlumbing() const	SC4000/SC4Sim/source/SC4BuildingDevelopmentSimulator.cpp	slot 54 of 00AB0AF8, cSC4BuildingDevelopmentSimulator	1	2
+00741740	cSTETerrain::GetWaterSurfaceDisplayState()	SC4000/SC4000App/source/STETerrain.cpp	slot 83 of 00AB3D18, cSTETerrain	1	2
+00741760	cSC4Automaton::GetRadius() const	SC4000/SC4Automata/source/SC4Bus.cpp	slot 17 of 00A94608, cSC4Aircraft; slot 17 of 00A94B38, cSC4Airplane	20	3
+00741760	cSC4Pedestrian::GetRadius() const	SC4000/SC4Automata/source/SC4Pedestrian.cpp	slot 17 of 00A9C068, cSC4Pedestrian	1	3
+00741760	cSTETerrain::GetSeaLevel() const	SC4000/SC4000App/source/STETerrain.cpp	slot 29 of 00AB3D18, cSTETerrain	1	3
+007624C0	cSC4PollutionSimulator::GetAverageAirValue() const	SC4000/SC4Sim/source/SC4PollutionSimulator.cpp	slot 10 of 00AB2630, cSC4PollutionSimulator	1	2
+007624C0	cGZWinKnob::GetFontStyle() const	SC4000/SC4UI/source/GZWinKnob.cpp	slot 15 of 00AB4900, cGZWinKnob	1	2
+007624D0	cSC4TutorialTask::GetTargetGUID() const	SC4000/SC4Advisors/source/SC4TutorialTask.cpp	slot 11 of 00A862D8, cSC4TutorialTask	1	2
+007624D0	cGZWinKnob::GetFrameCount() const	SC4000/SC4UI/source/GZWinKnob.cpp	slot 7 of 00AB4900, cGZWinKnob	1	2
+007624E0	cGZWinKnob::GetMinValue() const	SC4000/SC4UI/source/GZWinKnob.cpp	slot 9 of 00AB4900, cGZWinKnob	1	2
+007624E0	cSC4CameraControl::GetCustomMagnification() const	SC4000/SC4000App/source/SC4CameraControl.cpp	called in 005DDEC0	1	2
+007624F0	cSC4City::GetWorldBaseElevation()	SC4000/SC4000App/source/SC4City.cpp	slot 28 of 00A87620, cSC4City	1	2
+007624F0	cGZWinKnob::GetMaxValue() const	SC4000/SC4UI/source/GZWinKnob.cpp	slot 11 of 00AB4900, cGZWinKnob	1	2
+00762BD0	cSC4AdvisorPopupTracker::Release()	SC4000/SC4UI/source/SC4AdvisorPopup.cpp	slot 2 of 00AB4968, cSC4AdvisorPopupTracker	1	2
+00762BD0	cSC4NewsTickerWinProc::Release()	SC4000/SC4UI/source/SC4NewsTickerWinProc.cpp	slot 2 of 00AB5164, cSC4NewsTickerWinProc	1	2
+00769400	cSC4BuildingSelectWinProc::Release()	SC4000/SC4UI/source/SC4BuildingSelectWinProc.cpp	slot 2 of 00AB4A78, cSC4BuildingSelectWinProc	1	2
+00769400	cSC4TimeDisplayMiniWindowWinProc::Release()	SC4000/SC4UI/source/SC4TimeDisplayMiniWindowWinProc.cpp	slot 2 of 00AB54D8, cSC4TimeDisplayMiniWindowWinProc	1	2
+0076AAA0	cSC4GamePreferencesWinProc::Shutdown()	SC4000/SC4UI/source/SC4GamePreferences.cpp	slot 6 of 00AB4B64, cSC4GamePreferencesWinProc	1	2
+0076AAA0	cSC4VideoPreferencesWinProc::Shutdown()	SC4000/SC4UI/source/SC4VideoPreferences.cpp	slot 6 of 00AB55F8, cSC4VideoPreferencesWinProc	1	2
+0076B620	cGZWinGrid::GetOutlineColor()	SC4000/SC4Lib/source/SC4Utility.cpp	slot 28 of 00AA5B80, cSC4WinGridPopupStringListMenu; slot 28 of 00ADD578, cSC4WinGridPopupStringListMenu	2	2
+0076B620	cSC4CitySituationAdvice::GetCoverageCellsMin() const	SC4000/SC4Advisors/source/SC4CitySituationAdvice.cpp	slot 42 of 00A845B8, cSC4CitySituationAdvice	1	2
+00777CC0	cSC4NewRegionDialog::GZOnCancel()	SC4000/SC4UI/source/SC4RegionDialogs.cpp	slot 9 of 00AB5340, cSC4NewRegionDialog	1	2
+00777CC0	cSC4LoadRegionDialog::GZOnCancel()	SC4000/SC4UI/source/SC4RegionDialogs.cpp	slot 9 of 00AB5380, cSC4LoadRegionDialog	1	2
+00777CF0	cSC4DialogWinProcBase::GZOnCancel()	SC4000/SC4UI/source/SC4RegionDialogs.cpp	slot 9 of 00AB5314, cSC4DialogWinProcBase; slot 9 of 00AB53C0, cSC4DeleteRegionDialog	3	2
+00777CF0	cSC4ImportCityDialog::GZOnCancel()	SC4000/SC4UI/source/SC4RegionDialogs.cpp	slot 9 of 00AB5454, cSC4ImportCityDialog	1	2
+00798040	cSC4GrowthDeveloper::GetGrowthList() const	SC4000/SC4Sim/source/SC4GrowthDeveloper.cpp	slot 11 of 00AB1488, cSC4GrowthDeveloper	1	2
+00798040	cSC4WinCalloutBox::GetPointOfInterest() const	SC4000/SC4UI/source/SC4WinCalloutBox.cpp	slot 16 of 00AB69D0, cSC4WinCalloutBox	1	2
+00798370	cSC4PollutionSimulator::GetMonthlyWasteToEnergyCapacity() const	SC4000/SC4Sim/source/SC4PollutionSimulator.cpp	slot 32 of 00AB2630, cSC4PollutionSimulator	1	3
+00798370	cSC4PlumbingSimulator::GetWaterDemand()	SC4000/SC4Sim/source/SC4PlumbingSimulator.cpp	slot 23 of 00AB2228, cSC4PlumbingSimulator	1	3
+00798370	cSC4CitySituationAdvice::GetCoverageZone() const	SC4000/SC4Advisors/source/SC4CitySituationAdvice.cpp	slot 37 of 00A845B8, cSC4CitySituationAdvice	1	3
+007A66B0	cSC4WinMiniMap::GZOnMouseEnter(cIGZWin*)	SC4000/SC4UI/source/SC4WinMiniMap.cpp	slot 141 of 00AB83B8, cSC4WinMiniMap	1	2
+007A66B0	cSC4WinMiniMap::GZOnMouseExit(cIGZWin*)	SC4000/SC4UI/source/SC4WinMiniMap.cpp	slot 142 of 00AB83B8, cSC4WinMiniMap	1	2
+007AA300	cSC4Demand::QueryNewDemand() const	SC4000/SC4Lib/source/SC4Demand.cpp	slot 11 of 00AA2758, cSC4Demand	1	2
+007AA300	cSC4RegionalTerrainMap::CellWidth()	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 6 of 00AB8C00, cSC4RegionalTerrainMap	1	2
+007AA4B0	cSC4RegionalTerrainMap::GetAltitude(float, float) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 13 of 00AB8C00, cSC4RegionalTerrainMap	1	4
+007AA4B0	cSC4RegionalTerrainMap::GetAltitudeAtVertex(int, int) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 14 of 00AB8C00, cSC4RegionalTerrainMap	1	4
+007AA4B0	cSC4RegionalTerrainMap::GetMaxSurfaceLevel(unsigned int, unsigned int)	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 18 of 00AB8C00, cSC4RegionalTerrainMap	1	4
+007AA4B0	cSC4RegionalTerrainMap::GetAltitudeAtNearestGrid(float, float)	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 19 of 00AB8C00, cSC4RegionalTerrainMap	1	4
+007AA4C0	cSC4RegionalTerrainMap::GetAltitudeCheckSum(SC4Rect<int> const&) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 20 of 00AB8C00, cSC4RegionalTerrainMap	1	2
+007AA4C0	cSC4RegionalTerrainMap::GetWaterLevel(int) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 31 of 00AB8C00, cSC4RegionalTerrainMap	1	2
+007AA4D0	cSC4RegionalTerrainMap::MinHeight()	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 21 of 00AB8C00, cSC4RegionalTerrainMap	1	2
+007AA4D0	cSC4RegionalTerrainMap::MaxHeight()	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 22 of 00AB8C00, cSC4RegionalTerrainMap	1	2
+007AA510	cSC4RegionalTerrainMap::GetWaterLevel(float, float) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 30 of 00AB8C00, cSC4RegionalTerrainMap	1	3
+007AA510	cSC4RegionalTerrainMap::GetLerpedWaterLevel(float, float) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 32 of 00AB8C00, cSC4RegionalTerrainMap	1	3
+007AA510	cSC4RegionalTerrainMap::GetWaterDepthAtVertex(int, int) const	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 33 of 00AB8C00, cSC4RegionalTerrainMap	1	3
+007AADF0	cSC4RegionalTerrainMap::GetFaceNormal(float, float, cS3DVector3&)	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 26 of 00AB8C00, cSC4RegionalTerrainMap	1	3
+007AADF0	cSC4RegionalTerrainMap::GetLerpedNormal(float, float, cS3DVector3&)	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 27 of 00AB8C00, cSC4RegionalTerrainMap	1	3
+007AADF0	cSC4RegionalTerrainMap::GetVertexNormal(unsigned int, unsigned int, cS3DVector3&)	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 28 of 00AB8C00, cSC4RegionalTerrainMap	1	3
+007C1910	cSC4City::CellCountX() const	SC4000/SC4000App/source/SC4City.cpp	slot 93 of 00A87620, cSC4City	1	2
+007C1910	cSC4PlumbingSimulator::GetWaterConsumed()	SC4000/SC4Sim/source/SC4PlumbingSimulator.cpp	slot 15 of 00AB2228, cSC4PlumbingSimulator	1	2
+007C9FB0	cSC4GrowthDeveloper::GetDesirabilityMap() const	SC4000/SC4Sim/source/SC4GrowthDeveloper.cpp	slot 13 of 00AB1488, cSC4GrowthDeveloper	1	2
+007C9FB0	cSC43DRender::GetViewUtilities() const	SC4000/SC4000App/source/SC43DRender.cpp	slot 8 of 00ABAB60, cSC43DRender	1	2
+007C9FD0	cSC4OrdinanceSimple::GetAdvisorID() const	SC4000/SC4Sim/source/SC4OrdinanceJuniorSportsLeague.cpp	slot 15 of 00ABD9D8, cSC4OrdinanceCarpoolIncentive; slot 15 of 00ABDAF8, cSC4OrdinanceCarpoolIncentive	21	2
+007C9FD0	cSC4Advice::GetGUID() const	SC4000/SC4Advisors/source/SC4Advice.cpp	slot 10 of 00A808B8, cSC4Advice; slot 10 of 00A83BE8, cSC4AdviceNeghborDeal	5	2
+007CB920	cSC4OccupantFilter::Release()	SC4000/SC4Lib/source/SC4OccupantFilter.cpp	slot 2 of 00A87FC0, cSC4DefaultOccupantFilter; slot 2 of 00A88084, cSC4RealisticOccupantFilter	5	2
+007CB920	cSC4CameraControl::Release()	SC4000/SC4000App/source/SC4CameraControl.cpp	slot 2 of 00ABAD18, cSC4CameraControl	1	2
+007D6670	cSC4Demand::QueryNewSupply() const	SC4000/SC4Lib/source/SC4Demand.cpp	slot 10 of 00AA2758, cSC4Demand	1	2
+007D6670	cSC4LightingManager::GetTimeOfDay() const	SC4000/SC4000App/source/SC4LightingManager.cpp	slot 5 of 00ABB530, cSC4LightingManager	1	2
+007D6680	cSC4RegionalTerrainMap::IsInitialized()	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 5 of 00AB8C00, cSC4RegionalTerrainMap	1	3
+007D6680	cSC4BrushEffect::IsStarted() const	SC4000/SC4Effects/source/SC4BrushEffect.cpp	slot 2 of 00A9EDD0, cSC4BrushEffect	1	3
+007D6680	cSC4LightingManager::IsNight() const	SC4000/SC4000App/source/SC4LightingManager.cpp	slot 9 of 00ABB530, cSC4LightingManager	1	3
+007DC1A0	SC4MarkedCellView::SetShouldIgnoreDepthBuffer(bool)	SC4000/SC4000App/source/SC4MarkedCellView.cpp	called in 004B8AB0	1	2
+007DC1A0	SC4PathInfoView::SetShouldIgnoreDepthBuffer(bool)	SC4000/SC4Automata/source/SC4PathInfoView.cpp	called in 0050DD30	1	2
+007E3B10	nSCRes::cBlockCommandT<cSC4EffectsParser>::Parse(std::__1::vector<cRZString, std::__1::allocator<cRZString>>&, nSCRes::cICommandParser*)	SC4000/SC4Effects/source/SC4EffectsParser.cpp	slot 1 of 00A9F8BC, (anonymous namespace)::cEffectGroupIDCommand; slot 1 of 00A9F918, (anonymous namespace)::cEffectsResourceCommand	6	3
+007E3B10	nSCRes::cBlockCommandT<cSC4RuleParser>::Parse(std::__1::vector<cRZString, std::__1::allocator<cRZString>>&, nSCRes::cICommandParser*)	SC4000/SC4000App/source/SC4RuleParser.cpp	slot 1 of 00ABBEA0, (anonymous namespace)::cRuleCommand	1	3
+007E3B10	nSCRes::cBlockCommandT<nSCRes::cCommandParser>::Parse(std::__1::vector<cRZString, std::__1::allocator<cRZString>>&, nSCRes::cICommandParser*)	SC4000/SC4Res/source/SCResCommandParser.cpp	slot 1 of 00AAEA44, nSCRes::cNamespaceCommand	1	3
+007E56F0	cSC4City::GetDemolitionUtility() const	SC4000/SC4000App/source/SC4City.cpp	slot 31 of 00A87620, cSC4City	1	2
+007E56F0	cSC4GrowthDeveloper::GetMaxCapacityMap() const	SC4000/SC4Sim/source/SC4GrowthDeveloper.cpp	slot 16 of 00AB1488, cSC4GrowthDeveloper	1	2
+00800640	cSC4Advice::GetTextTitle() const	SC4000/SC4Advisors/source/SC4Advice.cpp	slot 18 of 00A808B8, cSC4Advice; slot 18 of 00A83BE8, cSC4AdviceNeghborDeal	4	2
+00800640	cSC4RegionalCity::GetWorkforcePercentage() const	SC4000/SC4000App/source/SC4RegionalCity.cpp	slot 13 of 00A8FB20, cSC4RegionalCity	1	2
+008085F0	cSC4BusinessUnit::GetMembers()	SC4000/SC4Sim/source/SC4Lot.cpp	slot 5 of 00AB18DC, cSC4BusinessUnit	1	2
+008085F0	cSC4PathInfo::GetPathMap()	SC4000/SC4Automata/source/SC4PathInfo.cpp	slot 30 of 00A99E70, cSC4PathInfo	1	2
+00808620	cGZMouseMessage::KeyFlags() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 12 of 00ADA858, cGZMouseMessage	1	2
+00808620	cGZBuffer::Width() const	GZFrame/Graphic/SimGL/source/GZScreenBuffer.cpp	slot 9 of 00AC1400, cGZBuffer	1	2
+00809240	cSC4NetworkTool::GetTotalStepCount()	SC4000/SC4Networks/source/SC4NetworkTool.cpp	slot 27 of 00AA8748, cSC4NetworkTool; slot 27 of 00AA99A8, cSC4SubwayTool	5	2
+00809240	cSC4PowerSimulator::GetUnpoweredConsumerCount()	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 21 of 00AB28B8, cSC4PowerSimulator	1	2
+00809250	cSC4OrdinanceSimple::GetYearFirstAvailable() const	SC4000/SC4Sim/source/SC4OrdinanceFreeClinics.cpp	slot 9 of 00ABD9D8, cSC4OrdinanceCarpoolIncentive; slot 9 of 00ABDAF8, cSC4OrdinanceCarpoolIncentive	21	3
+00809250	cSC4LineItem::GetType() const	SC4000/SC4Sim/source/SC4DepartmentBudget.cpp	slot 4 of 00AB0F58, cSC4LineItem	1	3
+00809250	cGZBufferSimGLCache::GetLastAccess()	GZFrame/Graphic/SimGL/source/GZBufferSimGLCache.cpp	slot 11 of 00ADB2E0, cGZBufferSimGLCache	1	3
+0080BC00	cSC4OrdinanceSimple::GetID() const	SC4000/SC4Sim/source/SC4OrdinanceJuniorSportsLeague.cpp	slot 6 of 00ABD9D8, cSC4OrdinanceCarpoolIncentive; slot 6 of 00ABDAF8, cSC4OrdinanceCarpoolIncentive	21	5
+0080BC00	cSC4NeighborDeal::GetIncAmount() const	SC4000/SC4Sim/source/SC4NeighborsSimulator.cpp	slot 16 of 00AB1DD8, cSC4NeighborDeal	1	5
+0080BC00	cSC4GrowthDeveloper::GetPurpose() const	SC4000/SC4Sim/source/SC4GrowthDeveloper.cpp	slot 7 of 00AB1488, cSC4GrowthDeveloper	1	5
+0080BC00	cSC4CatalogItem::GetItemID() const	SC4000/SC4UI/source/SC4WinCatalogView.cpp	slot 8 of 00AB6FE4, cSC4CatalogItem	1	5
+0080BC00	cSC4RegionalCity::GetDifficultyLevel() const	SC4000/SC4000App/source/SC4RegionalCity.cpp	slot 15 of 00A8FB20, cSC4RegionalCity	1	5
+0080C0F0	cSC4OrdinanceSimple::Simulate()	SC4000/SC4Sim/source/SC4OrdinanceSimple.cpp	slot 23 of 00ABD9D8, cSC4OrdinanceCarpoolIncentive; slot 23 of 00ABDAF8, cSC4OrdinanceCarpoolIncentive	20	2
+0080C0F0	cSC4OrdinanceTrashPresort::Simulate()	SC4000/SC4Sim/source/SC4OrdinanceTrashPresort.cpp	slot 23 of 00ABEE08, cSC4OrdinanceTrashPresort	1	2
+0080C350	cSC4OrdinanceSimple::GetMonthlyConstantIncome() const	SC4000/SC4Sim/source/SC4OrdinanceProReadingCampaign.cpp	slot 13 of 00ABD9D8, cSC4OrdinanceCarpoolIncentive; slot 13 of 00ABDAF8, cSC4OrdinanceCarpoolIncentive	21	2
+0080C350	cSC4OrdinanceLegalizeGambling::GetCurrentMonthlyIncome()	SC4000/SC4Sim/source/SC4OrdinanceLegalizeGambling.cpp	slot 5 of 00ABE098, cSC4OrdinanceLegalizeGambling	1	2
+0080C750	cSC4OrdinanceFreeClinics::Shutdown()	SC4000/SC4Sim/source/SC4OrdinanceFreeClinics.cpp	slot 4 of 00ABDD38, cSC4OrdinanceFreeClinics; slot 4 of 00ABECE8, cSC4OrdinanceFreeClinics	2	3
+0080C750	cSC4OrdinanceJuniorSportsLeague::Shutdown()	SC4000/SC4Sim/source/SC4OrdinanceJuniorSportsLeague.cpp	slot 4 of 00ABDE58, cSC4OrdinanceJuniorSportsLeague	1	3
+0080C750	cSC4OrdinanceProReadingCampaign::Shutdown()	SC4000/SC4Sim/source/SC4OrdinanceProReadingCampaign.cpp	slot 4 of 00ABE758, cSC4OrdinanceProReadingCampaign	1	3
+0080C9B0	cSC4OrdinanceFreeClinics::Init()	SC4000/SC4Sim/source/SC4OrdinanceFreeClinics.cpp	slot 3 of 00ABDD38, cSC4OrdinanceFreeClinics; slot 3 of 00ABECE8, cSC4OrdinanceFreeClinics	2	2
+0080C9B0	cSC4OrdinanceTrashPresort::Init()	SC4000/SC4Sim/source/SC4OrdinanceTrashPresort.cpp	slot 3 of 00ABEE08, cSC4OrdinanceTrashPresort	1	2
+0080E040	cSC4OrdinanceSimulator::GetOrdinanceByID(unsigned int)	SC4000/SC4Sim/source/SC4OrdinanceSimulator.cpp	slot 20 of 00ABEAC0, cSC4OrdinanceSimulator	1	2
+0080E040	cSC4GameDataRegistry::GetEntryID(void*) const	SC4000/SC4000App/source/SC4GameDataRegistry.cpp	slot 8 of 00A8CBF8, cSC4GameDataRegistry	1	2
+0081F910	cRZNetSocket::GetAsyncNotificationTarget()	GZFrame/Net/RZNetwork/Win32/source/RZNetSocket.cpp	slot 16 of 00AC0F80, cRZNetSocket; slot 16 of 00AC1068, cRZNetStreamSocket	2	2
+0081F910	cSC4PowerSimulator::GetMonthlyProduction()	SC4000/SC4Sim/source/SC4PowerSimulator.cpp	slot 12 of 00AB28B8, cSC4PowerSimulator	1	2
+00820250	cRZNetSocket::GetLastError()	GZFrame/Net/RZNetwork/Win32/source/RZNetSocket.cpp	slot 24 of 00AC0F80, cRZNetSocket; slot 24 of 00AC1068, cRZNetStreamSocket	2	2
+00820250	cSC4NeighborDeal::GetLastIncAmount() const	SC4000/SC4Sim/source/SC4NeighborsSimulator.cpp	slot 14 of 00AB1DD8, cSC4NeighborDeal	1	2
+00820840	cRZNetSocket::SetDebugOption(bool)	GZFrame/Net/RZNetwork/Win32/source/RZNetSocket.cpp	slot 42 of 00AC0F80, cRZNetSocket; slot 42 of 00AC1068, cRZNetStreamSocket	2	2
+00820840	cRZNetSocket::SetSendDelayOption(bool)	GZFrame/Net/RZNetwork/Win32/source/RZNetSocket.cpp	slot 50 of 00AC0F80, cRZNetSocket; slot 50 of 00AC1068, cRZNetStreamSocket	2	2
+00820EE0	cRZNetSocket::GetDebugOption(bool&)	GZFrame/Net/RZNetwork/Win32/source/RZNetSocket.cpp	slot 30 of 00AC0F80, cRZNetSocket; slot 30 of 00AC1068, cRZNetStreamSocket	2	2
+00820EE0	cRZNetSocket::GetSendDelayOption(bool&)	GZFrame/Net/RZNetwork/Win32/source/RZNetSocket.cpp	slot 38 of 00AC0F80, cRZNetSocket; slot 38 of 00AC1068, cRZNetStreamSocket	2	2
+008264B0	cGZBuffer::IsReady()	GZFrame/Graphic/GZDraw/source/GZBuffer.cpp	slot 21 of 00ADB388, cGZScreenBuffer	1	2
+008264B0	cSC4DecalEffect::IsStarted() const	SC4000/SC4Effects/source/SC4DecalEffect.cpp	slot 2 of 00A9EE78, cSC4DecalEffect	1	2
+008265C0	cSC4NeighborDeal::GetIncAmount2() const	SC4000/SC4Sim/source/SC4NeighborsSimulator.cpp	slot 18 of 00AB1DD8, cSC4NeighborDeal	1	2
+008265C0	cSC4GrowthDeveloper::GetWealth() const	SC4000/SC4Sim/source/SC4GrowthDeveloper.cpp	slot 8 of 00AB1488, cSC4GrowthDeveloper	1	2
+0082C100	cGZDrawContext::Ellipse(int, int, int, int)	GZFrame/Graphic/GZDraw/source/GZDrawContext.cpp	slot 36 of 00AC16C8, cGZDrawContext	1	2
+0082C100	cGZDrawContext::FillEllipse(int, int, int, int)	GZFrame/Graphic/GZDraw/source/GZDrawContext.cpp	slot 37 of 00AC16C8, cGZDrawContext	1	2
+0082FD60	cGZDrawContextRenderToBuffer::QueryInterface(unsigned int, void**)	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToBuffer.cpp	slot 0 of 00AC17D0, cGZDrawContextRenderToBuffer	1	2
+0082FD60	cGZDrawContextRenderToHardware::QueryInterface(unsigned int, void**)	GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToHardware.cpp	slot 0 of 00ADB500, cGZDrawContextRenderToSimGL	1	2
+00879487	cGZFramework::DefaultDebugStream()	GZFrame/Gonzo/source/GZFrame.cpp	slot 26 of 00A8C970, cGZFramework; slot 26 of 00AC3090, cGZFramework	2	2
+00879487	cGZFramework::DebugStream()	GZFrame/Gonzo/source/GZFrame.cpp	slot 27 of 00A8C970, cGZFramework; slot 27 of 00AC3090, cGZFramework	2	2
+00894F6D	cRZSystemService::SetServiceID(unsigned int)	GZFrame/Rizzo/source/RZSysSer.cpp	slot 4 of 00A8652C, cSC424HourClock; slot 4 of 00A8CBC4, cSC4GameDataRegistry	14	2
+00894F6D	cRZLanguageUtility::SetCountry(unsigned int)	GZFrame/Rizzo/source/RZLanguage.cpp	slot 32 of 00AD1250, cRZLanguageUtility	1	2
+008AE800	cSC4AutomataAttractor::AddRef()	SC4000/SC4Automata/source/SC4AutomataController.cpp	slot 1 of 00A95D90, cSC4AutomataAttractor; slot 1 of 00A95E48, cSC4AutomataAttractor	2	5
+008AE800	cSC4AudioEventHandler::AddRef()	SC4000/SC4Audio/source/SC4AudioEventHandler.cpp	slot 1 of 00A94130, cSC4AudioEventHandler; slot 1 of 00A94164, cSC4AudioEventHandler	2	5
+008AE800	cSC4City::AddRef()	SC4000/SC4000App/source/SC4City.cpp	slot 1 of 00A87620, cSC4City	1	5
+008AE800	cSC4AutomataGenerator::AddRef()	SC4000/SC4Automata/source/SC4AutomataController.cpp	slot 1 of 00A95F00, cSC4AutomataGenerator	1	5
+008AE800	cGZLuaScriptServer::AddRef()	GZFrame/Tools/GZLuaScriptServer/source/GZLuaScriptServer.cpp	slot 1 of 00AC8710, cGZLuaScriptServer	1	5
+008D29B9	cRZCmdLine::Release()	GZFrame/Rizzo/source/RZCmdLine.cpp	slot 2 of 00A82A20, cRZCmdLine	1	4
+008D29B9	cGZCommandParameterSet::Release()	GZFrame/Rizzo/source/RZGameCmd.cpp	slot 2 of 00AD16C8, cGZCommandParameterSet	1	4
+008D29B9	cRZDiskRadioStation::Release()	GZFrame/Sound/SimRadioD/source/SimRadio.cpp	slot 2 of 00ACC290, cRZDiskRadioStation	1	4
+008D29B9	cGZScriptTerp::Release()	GZFrame/Game/GZScript/source/GZScriptTerp.cpp	slot 2 of 00AD4718, cGZScriptTerp	1	4
+008FE68F	cHTMLTD::SetBGCOLOR(cRZString const&)	GZFrame/GZWWW/source/HTMLDocument.cpp	called in 009061DC	1	2
+008FE68F	cHTMLTR::SetBGCOLOR(cRZString const&)	GZFrame/GZWWW/source/HTMLDocument.cpp	called in 009064B0	1	2
+0090C8C4	cGZGimexReader::SetInput(cIGZPersistDBSerialRecord*)	GZFrame/Gimex/source/GZGimex.cpp	slot 3 of 00ACE57C, cGZGimexReader	1	2
+0090C8C4	cGZGimexWriter::SetOutput(cIGZPersistDBSerialRecord*)	GZFrame/Gimex/source/GZGimex.cpp	slot 3 of 00ACE5B0, cGZGimexWriter	1	2
+0090D96B	cSC4DialogWinProcBase::Release()	SC4000/SC4UI/source/SC4RegionDialogs.cpp	slot 2 of 00AB5314, cSC4DialogWinProcBase; slot 2 of 00AB5340, cSC4NewRegionDialog	6	15
+0090D96B	cSC4RegionalTerrainMap::Release()	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 2 of 00AB8C00, cSC4RegionalTerrainMap	1	15
+0090D96B	cSCResKeyTable::Release()	SC4000/SC4Res/source/SCResKeyTable.cpp	slot 2 of 00AAF850, cSCResKeyTable	1	15
+0090D96B	cSCResKeyEnumerator::Release()	SC4000/SC4Res/source/SCResKeyTable.cpp	slot 2 of 00AAF8AC, cSCResKeyEnumerator	1	15
+0090D96B	cSC4CameraEffect::Release()	SC4000/SC4Effects/source/SC4CameraEffect.cpp	slot 8 of 00A9EE48, cSC4CameraEffect	1	15
+0090D96B	cSC4SoundEffect::Release()	SC4000/SC4Effects/source/SC4SoundEffect.cpp	slot 8 of 00AA1118, cSC4SoundEffect	1	15
+0090D96B	cSC4SequenceEffect::Release()	SC4000/SC4Effects/source/SC4SequenceEffect.cpp	slot 8 of 00AA1078, cSC4SequenceEffect	1	15
+0090D96B	cSC4ScrubberDescription::Release()	SC4000/SC4Effects/source/SC4ScrubberEffect.cpp	slot 5 of 00AA0FE0, cSC4ScrubberDescription	1	15
+0090D96B	cSC4ScrubberEffect::Release()	SC4000/SC4Effects/source/SC4ScrubberEffect.cpp	slot 8 of 00AA0FF8, cSC4ScrubberEffect	1	15
+0090D96B	cSC4BrushDescription::Release()	SC4000/SC4Effects/source/SC4BrushEffect.cpp	slot 5 of 00A9EDA4, cSC4BrushDescription	1	15
+0090D96B	cSC4BrushEffect::Release()	SC4000/SC4Effects/source/SC4BrushEffect.cpp	slot 8 of 00A9EDD0, cSC4BrushEffect	1	15
+0090D96B	nSGLDX7::cPrimitiveManager::Release()	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7PrimitiveManager.cpp	slot 2 of 00AC4F10, nSGLDX7::cPrimitiveManager	1	15
+0090D96B	cSC4NetworkLayoutCustomView::Release()	SC4000/SC4Networks/source/SC4NetworkLayoutView.cpp	slot 2 of 00AA75DC, cSC4NetworkLayoutCustomView	1	15
+0090D96B	cSC4NetworkToolUI::Release()	SC4000/SC4Networks/source/SC4NetworkToolUI.cpp	slot 2 of 00AA9140, cSC4NetworkToolUI	1	15
+0090D96B	cGZBufferSimGLCache::Release()	GZFrame/Graphic/SimGL/source/GZBufferSimGLCache.cpp	slot 2 of 00ADB2E0, cGZBufferSimGLCache	1	15
+0090D997	cRZSystemService::Release()	GZFrame/Rizzo/source/RZSysSer.cpp	slot 2 of 00A8CBC4, cSC4GameDataRegistry; slot 2 of 00A93218, cSC4AudioAEMSEventSystem	16	18
+0090D997	cSC4Advice::Release()	SC4000/SC4Advisors/source/SC4Advice.cpp	slot 2 of 00A808B8, cSC4Advice; slot 2 of 00A83BE8, cSC4AdviceNeghborDeal	7	18
+0090D997	cGZMessageServer2::Release()	GZFrame/Rizzo/source/GZMessage2.cpp	slot 2 of 00A8CAFC, cGZMessageServer2; slot 2 of 00AD1BF4, cGZMessageServer2	2	18
+0090D997	cGZWinMgrBase::Release()	GZFrame/GZWin/source/GZWinMgrBase.cpp	slot 2 of 00AE46E8, cGZWinMgrW32; slot 2 of 00AE4910, cGZWinMgrW32	2	18
+0090D997	cGZMessageQueueManager2::Release()	GZFrame/Rizzo/source/GZMessage2.cpp	slot 2 of 00AD1B80, cGZMessageQueueManager2	1	18
+0090D997	cGZRegistry::Release()	GZFrame/Rizzo/source/GZRegistry.cpp	slot 2 of 00ACFDAC, cGZRegistry	1	18
+0090D997	cRZLanguageManager::Release()	GZFrame/Rizzo/source/RZLanguage.cpp	slot 2 of 00AD14A0, cRZLanguageManager	1	18
+0090D997	cSC4TutorialTask::Release()	SC4000/SC4Advisors/source/SC4TutorialTask.cpp	slot 2 of 00A862D8, cSC4TutorialTask	1	18
+0090D997	cGZPersistResourceManager::Release()	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp	slot 2 of 00AD89D0, cGZPersistResourceManager	1	18
+0090D997	cS3DMaterialManager::Release()	SC4000/S3DLib/source/S3DMaterialManager.cpp	slot 2 of 00ABD3F4, cS3DMaterialManager	1	18
+0090D997	cSC4EffectMaps::Release()	SC4000/SC4Effects/source/SC4EffectMaps.cpp	slot 2 of 00A9F008, cSC4EffectMaps	1	18
+0090D997	nSCRes::cFileParser::Release()	SC4000/SC4Res/source/SCResFileParser.cpp	slot 2 of 00AAF474, nSCRes::cFileParser	1	18
+0090D997	cGZDrawSystem::Release()	GZFrame/Graphic/GZDraw/source/GZDrawSystem.cpp	slot 2 of 00AC1668, cGZDrawSystem	1	18
+0090D997	cSC4CitySituationAdvice::Release()	SC4000/SC4Advisors/source/SC4CitySituationAdvice.cpp	slot 2 of 00A845B8, cSC4CitySituationAdvice	1	18
+0090D997	cSC4MySimBalloonWinProc::Release()	SC4000/SC4Advisors/source/SC4MySimBalloonUI.cpp	slot 2 of 00A8576C, cSC4MySimBalloonWinProc	1	18
+0090D997	cSC4GameDataRegistry::Release()	SC4000/SC4000App/source/SC4GameDataRegistry.cpp	slot 2 of 00A8CBF8, cSC4GameDataRegistry	1	18
+0090D997	cSTEOverlayManager::Release()	SC4000/SC4000App/source/STEOverlayManager.cpp	slot 2 of 00AB39E8, cSTEOverlayManager	1	18
+0090D997	cSC4ConfigRuleManager::Release()	SC4000/SC4000App/source/SC4ConfigRuleManager.cpp	slot 2 of 00ABB34C, cSC4ConfigRuleManager	1	18
+0090DA48	cRZUnknownList::EnumElements(cIGZUnknownEnumerator&, cIGZUnknown*, unsigned int)	GZFrame/Rizzo/source/RZInterface.cpp	slot 5 of 00ACE650, cRZUnknownList	1	2
+0090DA48	cRZUnknownList::ConstEnumElements(cIGZUnknownEnumerator&, cIGZUnknown*, unsigned int) const	GZFrame/Rizzo/source/RZInterface.cpp	slot 17 of 00ACE650, cRZUnknownList	1	2
+009128A3	cRZDate::Year() const	GZFrame/Rizzo/source/RZDate.cpp	called in 0041AAC0	1	2
+009128A3	cGZDate::Year() const	GZFrame/Rizzo/source/RZDate.cpp	called in 007B7F90	1	2
+00913322	cRZMessage2Standard::SetData1(unsigned long)	GZFrame/Rizzo/source/RZMessage.cpp	slot 11 of 00A92D40, cRZMessage2Standard; slot 11 of 00ABCAB8, cRZMessage2Standard	5	2
+00913322	cRZMessage2Standard::SetVoid1(void*)	GZFrame/Rizzo/source/RZMessage.cpp	slot 12 of 00A92D40, cRZMessage2Standard; slot 12 of 00ABCAB8, cRZMessage2Standard	4	2
+00913330	cRZMessage2Standard::SetData2(unsigned long)	GZFrame/Rizzo/source/RZMessage.cpp	slot 16 of 00A92D40, cRZMessage2Standard; slot 16 of 00ABCAB8, cRZMessage2Standard	5	2
+00913330	cRZMessage2Standard::SetVoid2(void*)	GZFrame/Rizzo/source/RZMessage.cpp	slot 17 of 00A92D40, cRZMessage2Standard; slot 17 of 00ABCAB8, cRZMessage2Standard	4	2
+0091333E	cRZMessage2Standard::SetData3(unsigned long)	GZFrame/Rizzo/source/RZMessage.cpp	slot 21 of 00A92D40, cRZMessage2Standard; slot 21 of 00ABCAB8, cRZMessage2Standard	5	2
+0091333E	cRZMessage2Standard::SetVoid3(void*)	GZFrame/Rizzo/source/RZMessage.cpp	slot 22 of 00A92D40, cRZMessage2Standard; slot 22 of 00ABCAB8, cRZMessage2Standard	4	2
+0091334C	cRZMessage2Standard::SetData4(unsigned long)	GZFrame/Rizzo/source/RZMessage.cpp	slot 26 of 00A92D40, cRZMessage2Standard; slot 26 of 00ABCAB8, cRZMessage2Standard	5	2
+0091334C	cRZMessage2Standard::SetVoid4(void*)	GZFrame/Rizzo/source/RZMessage.cpp	slot 27 of 00A92D40, cRZMessage2Standard; slot 27 of 00ABCAB8, cRZMessage2Standard	4	2
+0091559A	cRZSystemService::OnIdle(unsigned int)	GZFrame/Rizzo/source/RZSysSer.cpp	slot 11 of 00A8CBC4, cSC4GameDataRegistry; slot 11 of 00A93218, cSC4AudioAEMSEventSystem	12	10
+0091559A	cRZSystemService::OnTick(unsigned int)	GZFrame/Rizzo/source/RZSysSer.cpp	slot 10 of 00A8652C, cSC424HourClock; slot 10 of 00A93218, cSC4AudioAEMSEventSystem	8	10
+0091559A	cRZVariant::CanGetVal(tagRZVariant::Type) const	GZFrame/Rizzo/source/RZVariant.cpp	slot 8 of 00AA6788, cSCProperty; slot 8 of 00AA69E8, cSCResProperty	3	10
+0091559A	cGZWinDlg::GZOnCharacter(char)	GZFrame/GZWin/source/GZWinDlg.cpp	slot 129 of 00AE2398, cGZWinDlg; slot 129 of 00AE2648, cGZWinMsgBox	2	10
+0091559A	cRZLanguageManager::CanSwitchToCountry(int)	GZFrame/Rizzo/source/RZLanguage.cpp	slot 33 of 00AD14A0, cRZLanguageManager	1	10
+0091559A	cGZWinIMEServer::SetCompositionEnabled(bool)	GZFrame/GZWin/source/GZWinIME.cpp	slot 9 of 00ADBF38, cGZWinIMEServer	1	10
+0091559A	cGZBufferFontRenderer::Init(cIGZFont*)	GZFrame/Graphic/GZFont/source/GZFont.cpp	slot 3 of 00AC55B4, cGZBufferFontRenderer	1	10
+0091559A	cGZBufferFontRenderer::Shutdown(cIGZFont*)	GZFrame/Graphic/GZFont/source/GZFont.cpp	slot 4 of 00AC55B4, cGZBufferFontRenderer	1	10
+0091559A	cPropertySetUint32XmlReader::HandleEndNamespaceDecl(char const*)	GZFrame/Sound/HitMan/source/HitFactory.cpp	slot 9 of 00AD22C4, cPropertySetUint32XmlReader	1	10
+0091559A	cFreshPlayer::SetZPos(int)	GZFrame/Sound/Freshness/source/Freshness.cpp	slot 44 of 00AD4B48, cFreshPlayer	1	10
+00915A46	cRZVariant::RefIGZUnknown(unsigned int, void**)	GZFrame/Rizzo/source/RZVariant.cpp	slot 125 of 00AA6788, cSCProperty; slot 125 of 00AA69E8, cSCResProperty	3	2
+00915A46	cRZVariant::GetValUnknown(unsigned int, void**)	GZFrame/Rizzo/source/RZVariant.cpp	slot 60 of 00AA6788, cSCProperty; slot 60 of 00AA69E8, cSCResProperty	3	2
+00915A5F	cRZVariant::RefIGZUnknown(cIGZUnknown*)	GZFrame/Rizzo/source/RZVariant.cpp	called in 00672D60; slot 124 of 00AA6788, cSCProperty	4	2
+00915A5F	cRZVariant::SetValUnknown(cIGZUnknown*)	GZFrame/Rizzo/source/RZVariant.cpp	called in 00881260	1	2
+0091C570	cRZIniFile::GetPath() const	GZFrame/Rizzo/source/RZIniFile.cpp	slot 1 of 00ACF150, cRZIniFile; slot 1 of 00AD23B8, cRZIniFile	2	2
+0091C570	cRZFile::GetPath() const	GZFrame/Rizzo/source/RZFile.cpp	slot 24 of 00ABFED0, cRZFile; slot 24 of 00AD1E58, cRZTextFile	2	2
+00920BF0	cGZCheatCodeManager::Release()	GZFrame/Rizzo/source/GZCheatCodeManager.cpp	slot 2 of 00ACFCD0, cGZCheatCodeManager	1	2
+00920BF0	cGZCommandServer::Release()	GZFrame/Rizzo/source/RZGameCmd.cpp	slot 2 of 00AD17A0, cGZCommandServer	1	2
+0092464D	cGZWinIMECandidateList::SetCandidateListSelectionPosition(cGZIMECandidateListData*)	GZFrame/GZWin/source/GZWinIME.cpp	slot 16 of 00AB78A0, cSC4WinIMECandidateList; slot 16 of 00ADBA40, cGZWinIMECandidateList	2	2
+0092464D	cRZLanguageManager::GetLanguageLocalNameFromLanguageID(cIGZString&, unsigned int)	GZFrame/Rizzo/source/RZLanguage.cpp	slot 22 of 00AD14A0, cRZLanguageManager	1	2
+0092973B	cGZStringCommandGenerator::CommandRegistered(unsigned int, cIGZString const&, cIGZString const&)	GZFrame/Rizzo/source/RZGameCmd.cpp	slot 5 of 00AD1708, cGZStringCommandGenerator	1	2
+0092973B	cGZStringCommandGenerator::CommandUnregistered(unsigned int, cIGZString const&, cIGZString const&)	GZFrame/Rizzo/source/RZGameCmd.cpp	slot 6 of 00AD1708, cGZStringCommandGenerator	1	2
+0092B25B	cRZOStream::Init(bool)	GZFrame/Rizzo/source/RZStream.cpp	slot 22 of 00AD1818, cRZNullOStream; slot 22 of 00AD18D8, cRZNullOStream	4	2
+0092B25B	cRZIStream::Init(bool)	GZFrame/Rizzo/source/RZStream.cpp	slot 22 of 00AD1878, cRZNullIStream; slot 22 of 00AD1938, cRZNullIStream	2	2
+0092B267	cRZOStream::SetSint8(signed char)	GZFrame/Rizzo/source/RZStream.cpp	slot 4 of 00AD1818, cRZNullOStream; slot 4 of 00AD18D8, cRZNullOStream	2	2
+0092B267	cRZOStream::SetUint8(unsigned char)	GZFrame/Rizzo/source/RZStream.cpp	slot 5 of 00AD1818, cRZNullOStream; slot 5 of 00AD18D8, cRZNullOStream	2	2
+0092B2C8	cRZOStream::Release()	GZFrame/Rizzo/source/RZStream.cpp	slot 2 of 00AD1818, cRZNullOStream; slot 2 of 00AD18D8, cRZNullOStream	4	2
+0092B2C8	cRZIStream::Release()	GZFrame/Rizzo/source/RZStream.cpp	slot 2 of 00AD1878, cRZNullIStream; slot 2 of 00AD1938, cRZNullIStream	2	2
+0092B2DF	cRZIStream::GetSint8(signed char&)	GZFrame/Rizzo/source/RZStream.cpp	slot 4 of 00AD1878, cRZNullIStream; slot 4 of 00AD1938, cRZNullIStream	2	2
+0092B2DF	cRZIStream::GetUint8(unsigned char&)	GZFrame/Rizzo/source/RZStream.cpp	slot 5 of 00AD1878, cRZNullIStream; slot 5 of 00AD1938, cRZNullIStream	2	2
+0092B33A	cRZNullOStream::SetVoid(void const*, unsigned int)	GZFrame/Rizzo/source/RZStream.cpp	slot 17 of 00AD18D8, cRZNullOStream	1	5
+0092B33A	cPropertySetUint32XmlReader::HandleStartNamespaceDecl(char const*, char const*)	GZFrame/Sound/HitMan/source/HitFactory.cpp	slot 8 of 00AD22C4, cPropertySetUint32XmlReader	1	5
+0092B33A	cPropertySetUint32XmlReader::HandleInternalEntityReference(char const*, char const*)	GZFrame/Sound/HitMan/source/HitFactory.cpp	slot 10 of 00AD22C4, cPropertySetUint32XmlReader	1	5
+0092B33A	cGZWinMsgBox::GZOnKeyUp(unsigned int, unsigned int)	GZFrame/GZWin/source/GZWinMsgBox.cpp	slot 131 of 00AE2648, cGZWinMsgBox	1	5
+0092B33A	cGZWinDlg::GZOnKeyUp(unsigned int, unsigned int)	GZFrame/GZWin/source/GZWinDlg.cpp	slot 131 of 00AE2398, cGZWinDlg	1	5
+0092B640	cRZOStream::SetSint16(short)	GZFrame/Rizzo/source/RZStream.cpp	slot 6 of 00AD1818, cRZNullOStream; slot 6 of 00AD18D8, cRZNullOStream	2	2
+0092B640	cRZOStream::SetUint16(unsigned short)	GZFrame/Rizzo/source/RZStream.cpp	slot 7 of 00AD1818, cRZNullOStream; slot 7 of 00AD18D8, cRZNullOStream	2	2
+0092B676	cRZOStream::SetSint32(int)	GZFrame/Rizzo/source/RZStream.cpp	slot 8 of 00AD1818, cRZNullOStream; slot 8 of 00AD18D8, cRZNullOStream	2	2
+0092B676	cRZOStream::SetUint32(unsigned int)	GZFrame/Rizzo/source/RZStream.cpp	slot 9 of 00AD1818, cRZNullOStream; slot 9 of 00AD18D8, cRZNullOStream	2	2
+0092B6A3	cRZOStream::SetSint64(long long)	GZFrame/Rizzo/source/RZStream.cpp	slot 10 of 00AD1818, cRZNullOStream; slot 10 of 00AD18D8, cRZNullOStream	2	2
+0092B6A3	cRZOStream::SetUint64(unsigned long long)	GZFrame/Rizzo/source/RZStream.cpp	slot 11 of 00AD1818, cRZNullOStream; slot 11 of 00AD18D8, cRZNullOStream	2	2
+0092B7B2	cRZIStream::GetSint16(short&)	GZFrame/Rizzo/source/RZStream.cpp	slot 6 of 00AD1878, cRZNullIStream; slot 6 of 00AD1938, cRZNullIStream	2	2
+0092B7B2	cRZIStream::GetUint16(unsigned short&)	GZFrame/Rizzo/source/RZStream.cpp	slot 7 of 00AD1878, cRZNullIStream; slot 7 of 00AD1938, cRZNullIStream	2	2
+0092B7F1	cRZIStream::GetSint32(int&)	GZFrame/Rizzo/source/RZStream.cpp	slot 8 of 00AD1878, cRZNullIStream; slot 8 of 00AD1938, cRZNullIStream	2	2
+0092B7F1	cRZIStream::GetUint32(unsigned int&)	GZFrame/Rizzo/source/RZStream.cpp	slot 9 of 00AD1878, cRZNullIStream; slot 9 of 00AD1938, cRZNullIStream	2	2
+0092B82B	cRZIStream::GetSint64(long long&)	GZFrame/Rizzo/source/RZStream.cpp	slot 10 of 00AD1878, cRZNullIStream; slot 10 of 00AD1938, cRZNullIStream	2	2
+0092B82B	cRZIStream::GetUint64(unsigned long long&)	GZFrame/Rizzo/source/RZStream.cpp	slot 11 of 00AD1878, cRZNullIStream; slot 11 of 00AD1938, cRZNullIStream	2	2
+009378BC	cGZWin::GZOnMouseUpR(int, int, unsigned int)	GZFrame/GZWin/source/GZWin.cpp	slot 137 of 00A8D000, cGZWinFileBrowser; slot 137 of 00A92F28, cWinSC4App	65	7
+009378BC	cGZWin::GZOnMouseDownR(int, int, unsigned int)	GZFrame/GZWin/source/GZWin.cpp	slot 135 of 00A8D000, cGZWinFileBrowser; slot 135 of 00A92F28, cWinSC4App	61	7
+009378BC	cGZWin::GZOnMouseUpL(int, int, unsigned int)	GZFrame/GZWin/source/GZWin.cpp	slot 136 of 00A8D000, cGZWinFileBrowser; slot 136 of 00A92F28, cWinSC4App	56	7
+009378BC	cGZWin::GZOnMouseMove(int, int, unsigned int)	GZFrame/GZWin/source/GZWin.cpp	slot 138 of 00A8D000, cGZWinFileBrowser; slot 138 of 00A92F28, cWinSC4App	50	7
+009378BC	cGZWin::GZOnMouseDownL(int, int, unsigned int)	GZFrame/GZWin/source/GZWin.cpp	slot 134 of 00A8D000, cGZWinFileBrowser; slot 134 of 00A92F28, cWinSC4App	47	7
+009378BC	cGZWinMgrBase::SetGZMsgBoxCMDID(unsigned int, unsigned int, bool)	GZFrame/GZWin/source/GZWinMgrBase.cpp	slot 45 of 00AE46E8, cGZWinMgrW32; slot 45 of 00AE4910, cGZWinMgrW32	2	7
+009378BC	cGZWinMgrBase::GetGZMsgBoxCMDID(unsigned int&, unsigned int&, bool&) const	GZFrame/GZWin/source/GZWinMgrBase.cpp	slot 46 of 00AE46E8, cGZWinMgrW32; slot 46 of 00AE4910, cGZWinMgrW32	2	7
+0093877E	cGZWin::GZOnKeyDown(unsigned int, unsigned int)	GZFrame/GZWin/source/GZWin.cpp	slot 130 of 00A8D000, cGZWinFileBrowser; slot 130 of 00AA56C0, cSC4WinGameDelay	46	14
+0093877E	cGZWin::GZOnCaptureChanged(cIGZWin*, cIGZWin*)	GZFrame/GZWin/source/GZWin.cpp	slot 140 of 00A8D000, cGZWinFileBrowser; slot 140 of 00A92F28, cWinSC4App	70	14
+0093877E	cGZWin::GZOnCommand(unsigned int, unsigned long)	GZFrame/GZWin/source/GZWin.cpp	slot 143 of 00A8D000, cGZWinFileBrowser; slot 143 of 00AA56C0, cSC4WinGameDelay	59	14
+0093877E	cGZWin::GZOnKeyUp(unsigned int, unsigned int)	GZFrame/GZWin/source/GZWin.cpp	slot 131 of 00A8D000, cGZWinFileBrowser; slot 131 of 00AA56C0, cSC4WinGameDelay	52	14
+0093877E	cGZDBSerialRecordAsIGZFile::Copy(cIGZString const&, bool)	GZFrame/Persist/GZPersist/source/GZDBSegmentPackedFile.cpp	slot 23 of 00AD83E8, cGZDBSerialRecordAsIGZFile	1	14
+0093877E	cHitResourceFactory::Read(cIGZPersistResource&, cIGZPersistDBRecord&)	GZFrame/Sound/HitMan/source/HitFactory.cpp	slot 5 of 00AD40D0, cHitResourceFactory	1	14
+0093877E	cHitList::GetValueByIndex(unsigned int, cIGZVariant**) const	GZFrame/Sound/HitMan/source/HitList.cpp	slot 12 of 00AD4648, cHitList	1	14
+0093877E	cHitList::SetValueByIndex(unsigned int, cIGZVariant const&)	GZFrame/Sound/HitMan/source/HitList.cpp	slot 15 of 00AD4648, cHitList	1	14
+0093877E	cHitList::GetValueByIndex(unsigned int, cIGZString&) const	GZFrame/Sound/HitMan/source/HitList.cpp	slot 10 of 00AD4648, cHitList	1	14
+0093877E	cHitList::SetValueByIndex(unsigned int, cIGZString const&)	GZFrame/Sound/HitMan/source/HitList.cpp	slot 13 of 00AD4648, cHitList	1	14
+0093877E	cGZWinToolTip::IsPointInWindowScreenCoordinates(int, int) const	GZFrame/GZWin/source/GZWinToolTipMgr.cpp	slot 62 of 00AE4398, cGZWinToolTip	1	14
+0093877E	cGZWinToolTip::IsPointInWindowWindowCoordinates(int, int) const	GZFrame/GZWin/source/GZWinToolTipMgr.cpp	slot 121 of 00AE4398, cGZWinToolTip	1	14
+0093877E	cGZWinToolTip::IsPointInWindowParentCoordinates(int, int) const	GZFrame/GZWin/source/GZWinToolTipMgr.cpp	slot 122 of 00AE4398, cGZWinToolTip	1	14
+0093877E	cRZCursorResourceFactory::SerialWrite(cIGZPersistResource&, cIGZPersistDBSerialRecord&)	GZFrame/Persist/GZPersist/Win32/source/RZCursorResource.cpp	slot 11 of 00AD9838, cRZCursorResourceFactory	1	14
+00938789	cGZWin::GZOnMouseWheel(int, int, unsigned int, int)	GZFrame/GZWin/source/GZWin.cpp	slot 139 of 00A8D000, cGZWinFileBrowser; slot 139 of 00A92F28, cWinSC4App	68	2
+00938789	cGZWinGrid::DeleteCell(int, int, int, int)	GZFrame/GZWin/source/GZWinGrid.cpp	slot 99 of 00AA5B80, cSC4WinGridPopupStringListMenu; slot 99 of 00ADD578, cSC4WinGridPopupStringListMenu	2	2
+0093878E	cGZWin::GZOnKillFocus(cIGZWin*)	GZFrame/GZWin/source/GZWin.cpp	slot 133 of 00A8D000, cGZWinFileBrowser; slot 133 of 00A92F28, cWinSC4App	71	7
+0093878E	cGZWin::GZOnMouseEnter(cIGZWin*)	GZFrame/GZWin/source/GZWin.cpp	slot 141 of 00A8D000, cGZWinFileBrowser; slot 141 of 00A92F28, cWinSC4App	70	7
+0093878E	cGZWin::GZOnCharacter(char)	GZFrame/GZWin/source/GZWin.cpp	slot 129 of 00A8D000, cGZWinFileBrowser; slot 129 of 00A92F28, cWinSC4App	69	7
+0093878E	cGZWin::GZOnMouseExit(cIGZWin*)	GZFrame/GZWin/source/GZWin.cpp	slot 142 of 00A8D000, cGZWinFileBrowser; slot 142 of 00A92F28, cWinSC4App	66	7
+0093878E	cGZSndSegmentWavDataSource::GetPath(cIGZString&)	GZFrame/Sound/GZSound/source/GZSndSegmentWavDataSource.cpp	slot 4 of 00AD7670, cGZSndSegmentWavDataSource	1	7
+0093878E	cGZSndSegmentDataSourceUTalk::GetPath(cIGZString&)	GZFrame/Sound/GZSound/source/GZSndSegmentDataSourceUTalk.cpp	slot 4 of 00AD76D8, cGZSndSegmentDataSourceUTalk	1	7
+0093878E	cRZWinKeyAcceleratorRes::SerialWrite(cIGZPersistDBSerialRecord&)	GZFrame/Persist/GZPersist/source/RZWinKeyAcceleratorRes.cpp	slot 5 of 00ADA5F4, cRZWinKeyAcceleratorRes	1	7
+0093E47C	cGZPersistSurveyorWriter::WriteFloat64(char const*, double)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 12 of 00AD9FF0, cGZPersistSurveyorWriter	1	10
+0093E47C	cGZPersistSurveyorWriter::WriteBoolArray(char const*, bool const*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 13 of 00AD9FF0, cGZPersistSurveyorWriter	1	10
+0093E47C	cGZPersistSurveyorWriter::WriteSint8Array(char const*, signed char const*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 14 of 00AD9FF0, cGZPersistSurveyorWriter	1	10
+0093E47C	cGZPersistSurveyorWriter::WriteUint8Array(char const*, unsigned char const*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 15 of 00AD9FF0, cGZPersistSurveyorWriter	1	10
+0093E47C	cGZPersistSurveyorWriter::WriteSint16Array(char const*, short const*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 16 of 00AD9FF0, cGZPersistSurveyorWriter	1	10
+0093E47C	cGZPersistSurveyorWriter::WriteUint16Array(char const*, unsigned short const*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 17 of 00AD9FF0, cGZPersistSurveyorWriter	1	10
+0093E47C	cGZPersistSurveyorWriter::WriteSint32Array(char const*, int const*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 18 of 00AD9FF0, cGZPersistSurveyorWriter	1	10
+0093E47C	cGZPersistSurveyorWriter::WriteUint32Array(char const*, unsigned int const*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 19 of 00AD9FF0, cGZPersistSurveyorWriter	1	10
+0093E47C	cGZPersistSurveyorWriter::WriteFloat32Array(char const*, float const*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 20 of 00AD9FF0, cGZPersistSurveyorWriter	1	10
+0093E47C	cGZPersistSurveyorWriter::WriteFloat64Array(char const*, double const*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 21 of 00AD9FF0, cGZPersistSurveyorWriter	1	10
+0093FF03	cGZPersistResourceFactory::CreateInstance(cIGZPersistDBRecord&, unsigned int, void**)	GZFrame/Persist/GZPersist/source/GZPersistResource.cpp	slot 8 of 00A99D34, cSC4PathInfoFactory; slot 8 of 00AA0A14, cSC4EffectsResourceFactory	12	2
+0093FF03	cHitResourceFactory::CreateInstance(cIGZPersistDBRecord&, unsigned int, void**)	GZFrame/Sound/HitMan/source/HitFactory.cpp	slot 8 of 00AD40D0, cHitResourceFactory	1	2
+00945942	cGZPersistResourceKeyList::AddRef()	GZFrame/Persist/GZPersist/source/GZPersistResKeyList.cpp	slot 1 of 00AADA64, cGZPersistResourceKeyList	1	4
+00945942	cFreshCellPlayer::AddRef()	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 1 of 00AD48A0, cFreshCellPlayer	1	4
+00945942	cGZGimexReader::AddRef()	GZFrame/Gimex/source/GZGimex.cpp	slot 1 of 00ACE57C, cGZGimexReader	1	4
+00945942	cGZGimexWriter::AddRef()	GZFrame/Gimex/source/GZGimex.cpp	slot 1 of 00ACE5B0, cGZGimexWriter	1	4
+00948B85	cFreshCell::GetUseFastTimer() const	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 5 of 00AD4908, cFreshCell	1	2
+00948B85	cFreshPlayer::IsPlaying()	GZFrame/Sound/Freshness/source/Freshness.cpp	slot 9 of 00AD4B48, cFreshPlayer	1	2
+0094909A	cFreshCellPlayer::SetExternalSoundSystemInterface(cIExternalSoundSystem*)	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 18 of 00AD48A0, cFreshCellPlayer	1	2
+0094909A	cFreshPlayer::SetExternalSoundSystemInterface(cIExternalSoundSystem*)	GZFrame/Sound/Freshness/source/Freshness.cpp	slot 36 of 00AD4B48, cFreshPlayer	1	2
+00949ADE	cGZWin::GZPaint()	GZFrame/GZWin/source/GZWin.cpp	slot 88 of 00AAB558, cSCStandardTypeEntryView; slot 88 of 00AAB7D8, cSCStringEntryView	18	15
+00949ADE	cRZOStream::Shutdown()	GZFrame/Rizzo/source/RZStream.cpp	slot 23 of 00AD1818, cRZNullOStream; slot 23 of 00AD18D8, cRZNullOStream	4	15
+00949ADE	cGZWinFileBrowser::LayoutControls()	GZFrame/GZWin/source/GZWinFileBrowser.cpp	slot 92 of 00A8D260, cGZWinFileBrowser; slot 92 of 00AC7630, cGZWinFileBrowser	3	15
+00949ADE	cRZIStream::Shutdown()	GZFrame/Rizzo/source/RZStream.cpp	slot 23 of 00AD1878, cRZNullIStream; slot 23 of 00AD1938, cRZNullIStream	2	15
+00949ADE	cHTMLContainerElement::IsContainer()	GZFrame/GZWWW/source/HTMLElements.cpp	slot 2 of 00ACE238, cHTMLTABLE; slot 2 of 00ACE264, cHTMLTD	2	15
+00949ADE	cRZSystemService::Shutdown()	GZFrame/Rizzo/source/RZSysSer.cpp	called in 004484D0	1	15
+00949ADE	cRZLanguageUtility::Shutdown()	GZFrame/Rizzo/source/RZLanguage.cpp	slot 4 of 00AD1250, cRZLanguageUtility	1	15
+00949ADE	cRZLanguageManager::Init()	GZFrame/Rizzo/source/RZLanguage.cpp	slot 3 of 00AD14A0, cRZLanguageManager	1	15
+00949ADE	cRZLanguageManager::Shutdown()	GZFrame/Rizzo/source/RZLanguage.cpp	slot 4 of 00AD14A0, cRZLanguageManager	1	15
+00949ADE	cGZWinIMEServer::GetCompositionEnabled() const	GZFrame/GZWin/source/GZWinIME.cpp	slot 8 of 00ADBF38, cGZWinIMEServer	1	15
+00949ADE	cPropertySetUint32XmlReader::HandleStartCdataSection()	GZFrame/Sound/HitMan/source/HitFactory.cpp	slot 6 of 00AD22C4, cPropertySetUint32XmlReader	1	15
+00949ADE	cPropertySetUint32XmlReader::HandleEndCdataSection()	GZFrame/Sound/HitMan/source/HitFactory.cpp	slot 7 of 00AD22C4, cPropertySetUint32XmlReader	1	15
+00949ADE	cHitDebugInfo::Shutdown()	GZFrame/Sound/HitMan/source/HitDebug.cpp	slot 3 of 00AD2B04, cHitDebugInfo	1	15
+00949ADE	cRZDiskRadioStation::Init()	GZFrame/Sound/SimRadioD/source/SimRadio.cpp	slot 3 of 00ACC290, cRZDiskRadioStation	1	15
+00949ADE	cRZDiskRadioStation::Shutdown()	GZFrame/Sound/SimRadioD/source/SimRadio.cpp	slot 4 of 00ACC290, cRZDiskRadioStation	1	15
+00949B47	cGZSndEventStd::GetVoid1() const	GZFrame/Sound/GZSound/source/GZSndEventStd.cpp	slot 10 of 00AD75A0, cGZSndEventStd	1	4
+00949B47	cGZSndEventStd::GetVoid2() const	GZFrame/Sound/GZSound/source/GZSndEventStd.cpp	slot 15 of 00AD75A0, cGZSndEventStd	1	4
+00949B47	cGZSndEventStd::GetVoid3() const	GZFrame/Sound/GZSound/source/GZSndEventStd.cpp	slot 20 of 00AD75A0, cGZSndEventStd	1	4
+00949B47	cGZSndEventStd::GetVoid4() const	GZFrame/Sound/GZSound/source/GZSndEventStd.cpp	slot 25 of 00AD75A0, cGZSndEventStd	1	4
+00949B73	cHTMLElement::OnMouseDownL(cHTMLDrawContext&)	GZFrame/GZWWW/source/HTMLDocument.cpp	slot 8 of 00ACE238, cHTMLTABLE; slot 8 of 00ACE264, cHTMLTD	2	8
+00949B73	cHTMLElement::OnMouseUpL(cHTMLDrawContext&)	GZFrame/GZWWW/source/HTMLElements.cpp	slot 9 of 00ACE238, cHTMLTABLE; slot 9 of 00ACE264, cHTMLTD	2	8
+00949B73	cGZWinMgrBase::DebugSetFocusGadgetVisible(bool)	GZFrame/GZWin/source/GZWinMgrBase.cpp	slot 48 of 00AE46E8, cGZWinMgrW32; slot 48 of 00AE4910, cGZWinMgrW32	2	8
+00949B73	cGZWinMgrBase::DebugSetCaptureGadgetVisible(bool)	GZFrame/GZWin/source/GZWinMgrBase.cpp	slot 50 of 00AE46E8, cGZWinMgrW32; slot 50 of 00AE4910, cGZWinMgrW32	2	8
+00949B73	cGZDBSerialRecordAsIGZFile::GetPath(cIGZString&) const	GZFrame/Persist/GZPersist/source/GZDBSegmentPackedFile.cpp	slot 25 of 00AD83E8, cGZDBSerialRecordAsIGZFile	1	8
+00949B73	cGZDBSerialRecordAsIGZFile::SetPath(cIGZString const&)	GZFrame/Persist/GZPersist/source/GZDBSegmentPackedFile.cpp	slot 28 of 00AD83E8, cGZDBSerialRecordAsIGZFile	1	8
+00949B73	cGZDBSerialRecordAsIGZFile::SetPath(char const*)	GZFrame/Persist/GZPersist/source/GZDBSegmentPackedFile.cpp	slot 27 of 00AD83E8, cGZDBSerialRecordAsIGZFile	1	8
+00949B73	cGZPersistSurveyorWriter::WriteTypeInfo(cGZPersistTypeInfo const&)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 27 of 00AD9FF0, cGZPersistSurveyorWriter	1	8
+0094A5EA	cHTMLElement::Selectable()	GZFrame/GZWWW/source/HTMLDocument.cpp	slot 6 of 00ACE238, cHTMLTABLE; slot 6 of 00ACE264, cHTMLTD	2	6
+0094A5EA	cGZWinMgrBase::DebugIsFocusGadgetVisible() const	GZFrame/GZWin/source/GZWinMgrBase.cpp	slot 47 of 00AE46E8, cGZWinMgrW32; slot 47 of 00AE4910, cGZWinMgrW32	2	6
+0094A5EA	cGZWinMgrBase::DebugIsCaptureGadgetVisible() const	GZFrame/GZWin/source/GZWinMgrBase.cpp	slot 49 of 00AE46E8, cGZWinMgrW32; slot 49 of 00AE4910, cGZWinMgrW32	2	6
+0094A5EA	cGZWinMgrBase::DebugIsInvalidateGadgetVisible() const	GZFrame/GZWin/source/GZWinMgrBase.cpp	slot 51 of 00AE46E8, cGZWinMgrW32; slot 51 of 00AE4910, cGZWinMgrW32	2	6
+0094A5EA	cRZNullOStream::GetError() const	GZFrame/Rizzo/source/RZStream.cpp	slot 18 of 00AD18D8, cRZNullOStream	1	6
+0094A5EA	cGZWinIMEServer::IsIMEAvailable() const	GZFrame/GZWin/source/GZWinIME.cpp	slot 5 of 00ADBF38, cGZWinIMEServer	1	6
+0094BC3F	cGZWinIMEServer::AddRef()	GZFrame/GZWin/source/GZWinIME.cpp	slot 1 of 00ADBF38, cGZWinIMEServer; slot 1 of 00ADC018, cGZWinIMEServer	2	4
+0094BC3F	cGZCheatCodeManager::AddRef()	GZFrame/Rizzo/source/GZCheatCodeManager.cpp	slot 1 of 00ACFCD0, cGZCheatCodeManager	1	4
+0094BC3F	cGZCommandServer::AddRef()	GZFrame/Rizzo/source/RZGameCmd.cpp	slot 1 of 00AD17A0, cGZCommandServer	1	4
+0094BC3F	cHitDebugInfo::AddRef()	GZFrame/Sound/HitMan/source/HitDebug.cpp	slot 1 of 00AD2B04, cHitDebugInfo	1	4
+0094C47C	cSCStandardTypeEntryView::AddRef()	SC4000/SC4Res/source/SCColorSequenceEntryView.cpp	slot 1 of 00AAB558, cSCStandardTypeEntryView; slot 1 of 00AAB7D8, cSCStringEntryView	14	23
+0094C47C	cGZWinGen::AddRef()	GZFrame/GZWin/source/GZWinGen.cpp	slot 1 of 00A8D460, cGZWinIMECandidateList; slot 1 of 00A8F2A8, cGZWinIMECandidateList	6	23
+0094C47C	cGZWinTextEdit::AddRef()	GZFrame/GZWin/source/GZWinTextEdit.cpp	slot 1 of 00ADBA88, cGZWinIMEComposition; slot 1 of 00ADFA68, cGZWinIMEComposition	2	23
+0094C47C	cSCPropertyView::AddRef()	SC4000/SC4Res/source/SCPropertyView.cpp	slot 1 of 00AAE270, cSCPropertyView; slot 1 of 00AAE630, cSCPropertyView	2	23
+0094C47C	cGZWinFlatRect::AddRef()	GZFrame/GZWin/source/GZWinFlatRect.cpp	slot 1 of 00ADC348, cGZWinGenTitleBar; slot 1 of 00AE20A0, cGZWinFlatRect	2	23
+0094C47C	cSC4WinRegionScreen::AddRef()	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 1 of 00AB9260, cSC4WinRegionScreen	1	23
+0094C47C	cGZWinGenTitleBar::AddRef()	GZFrame/GZWin/source/GZWinGen.cpp	slot 1 of 00ADC398, cGZWinGenTitleBar	1	23
+0094C47C	cSC4WinSplashScreen::AddRef()	SC4000/SC4UI/source/SC4WinSplashScreen.cpp	slot 1 of 00AB9EB8, cSC4WinSplashScreen	1	23
+0094C47C	cGZWinSlider::AddRef()	GZFrame/GZWin/source/GZWinSlider.cpp	slot 1 of 00AE04D8, cGZWinSlider	1	23
+0094C47C	cGZWinBMP::AddRef()	GZFrame/GZWin/source/GZWinBMP.cpp	slot 1 of 00ADF6A0, cGZWinBMP	1	23
+0094C47C	cSCResKeyInputView::AddRef()	SC4000/SC4Res/source/SCResKeyInputView.cpp	slot 1 of 00AAF510, cSCResKeyInputView	1	23
+0094C47C	cSCExemplarResourceView::AddRef()	SC4000/SC4Res/source/SCExemplarResourceView.cpp	slot 1 of 00AADAB8, cSCExemplarResourceView	1	23
+0094C47C	cSCResCatBaseView::AddRef()	SC4000/SC4Res/source/SCResCatBaseView.cpp	slot 1 of 00AADA9C, cSCExemplarResourceView	1	23
+0094C47C	cGZWinMsgBox::AddRef()	GZFrame/GZWin/source/GZWinMsgBox.cpp	slot 1 of 00AE2648, cGZWinMsgBox	1	23
+0094C47C	cGZWinToolTip::AddRef()	GZFrame/GZWin/source/GZWinToolTipMgr.cpp	slot 1 of 00AE4398, cGZWinToolTip	1	23
+0094C47C	cGZWinDlg::AddRef()	GZFrame/GZWin/source/GZWinDlg.cpp	slot 1 of 00AE2398, cGZWinDlg	1	23
+0094C47C	cSCHappinessCurveEntryView::AddRef()	SC4000/SC4Res/source/SCHappinessCurveEntryView.cpp	slot 1 of 00AAD130, cSCHappinessCurveEntryView	1	23
+0094C47C	cSCGeneralResponseCurveEntryView::AddRef()	SC4000/SC4Res/source/SCHappinessCurveEntryView.cpp	slot 1 of 00AADEE8, cSCGeneralResponseCurveEntryView	1	23
+0094C47C	cGZWinCustom::AddRef()	GZFrame/Game/GZUIScript/source/GZWinCustom.cpp	slot 1 of 00AD6AA0, cGZWinCustom	1	23
+0094C47C	cSC4WinMiniMap::AddRef()	SC4000/SC4UI/source/SC4WinMiniMap.cpp	slot 1 of 00AB83B8, cSC4WinMiniMap	1	23
+0094C47C	cSC4WinAdviceList::AddRef()	SC4000/SC4UI/source/SC4WinAdviceList.cpp	slot 1 of 00AB58B0, cSC4WinAdviceList	1	23
+0094C47C	cWinSC4App::AddRef()	SC4000/SC4000App/source/WinSC4App.cpp	slot 1 of 00A92F28, cWinSC4App	1	23
+0094C47C	cSC4WinRegionView::AddRef()	SC4000/SC4UI/source/SC4WinRegionView.cpp	slot 1 of 00AB9658, cSC4WinRegionView	1	23
+0094C4B1	cRZUnknownList::AddRef()	GZFrame/Rizzo/source/RZInterface.cpp	slot 1 of 00ACE650, cRZUnknownList	1	4
+0094C4B1	cGZFont::AddRef()	GZFrame/Graphic/GZFont/source/GZFont.cpp	slot 1 of 00AC55D8, cGZFont	1	4
+0094C4B1	cPropertySetUint32XmlReader::AddRef()	GZFrame/Sound/HitMan/source/HitFactory.cpp	slot 1 of 00AD22C4, cPropertySetUint32XmlReader	1	4
+0094C4B1	NetworkFileCache::AddRef()	GZFrame/GZWWW/source/NetworkFileCache.cpp	slot 3 of 00ACD418, NetworkFileCache	1	4
+0094D34F	cRZString::AddRef()	GZFrame/Rizzo/source/RZString.cpp	slot 1 of 00A80810, cRZString; slot 1 of 00A812F8, cRZString	4	4
+0094D34F	cGZWinFileBrowser::AddRef()	GZFrame/GZWin/source/GZWinFileBrowser.cpp	slot 1 of 00A8D260, cGZWinFileBrowser; slot 1 of 00AC7630, cGZWinFileBrowser	3	4
+0094D34F	cGZWinGrid::AddRef()	GZFrame/GZWin/source/GZWinGrid.cpp	slot 1 of 00AA5B80, cSC4WinGridPopupStringListMenu; slot 1 of 00ADD578, cSC4WinGridPopupStringListMenu	2	4
+0094D34F	nGZLog::cOutputBackEnd::AddRef()	GZFrame/Tools/GZLog/source/GZLogOutputBackEnd.cpp	slot 1 of 00AD2164, nGZLog::cDefaultOutputBackEnd	1	4
+009683E0	cGZWinGrid::GetFlags()	GZFrame/GZWin/source/GZWinGrid.cpp	slot 14 of 00AA5B80, cSC4WinGridPopupStringListMenu; slot 14 of 00ADD578, cSC4WinGridPopupStringListMenu	2	2
+009683E0	cGZWinOutline::GetFlags()	GZFrame/GZWin/source/GZWinOutline.cpp	slot 4 of 00AE1A78, cGZWinOutline	1	2
+00968B60	cRZSystemService::AddRef()	GZFrame/Rizzo/source/RZSysSer.cpp	slot 1 of 00A8CBC4, cSC4GameDataRegistry; slot 1 of 00A93218, cSC4AudioAEMSEventSystem	16	35
+00968B60	cSC4Advice::AddRef()	SC4000/SC4Advisors/source/SC4Advice.cpp	slot 1 of 00A808B8, cSC4Advice; slot 1 of 00A83BE8, cSC4AdviceNeghborDeal	7	35
+00968B60	cSC4DialogWinProcBase::AddRef()	SC4000/SC4UI/source/SC4RegionDialogs.cpp	slot 1 of 00AB5314, cSC4DialogWinProcBase; slot 1 of 00AB5340, cSC4NewRegionDialog	6	35
+00968B60	cGZMessageServer2::AddRef()	GZFrame/Rizzo/source/GZMessage2.cpp	slot 1 of 00A8CAFC, cGZMessageServer2; slot 1 of 00AD1BF4, cGZMessageServer2	2	35
+00968B60	cGZWinMgrBase::AddRef()	GZFrame/GZWin/source/GZWinMgrBase.cpp	slot 1 of 00AE46E8, cGZWinMgrW32; slot 1 of 00AE4910, cGZWinMgrW32	2	35
+00968B60	cGZCOM::AddRef()	GZFrame/Gonzo/source/GZCOM.cpp	slot 1 of 00AC3368, cGZCOM	1	35
+00968B60	cGZMessageQueueManager2::AddRef()	GZFrame/Rizzo/source/GZMessage2.cpp	slot 1 of 00AD1B80, cGZMessageQueueManager2	1	35
+00968B60	cGZRegistry::AddRef()	GZFrame/Rizzo/source/GZRegistry.cpp	slot 1 of 00ACFDAC, cGZRegistry	1	35
+00968B60	cRZLanguageManager::AddRef()	GZFrame/Rizzo/source/RZLanguage.cpp	slot 1 of 00AD14A0, cRZLanguageManager	1	35
+00968B60	cSC4TutorialTask::AddRef()	SC4000/SC4Advisors/source/SC4TutorialTask.cpp	slot 1 of 00A862D8, cSC4TutorialTask	1	35
+00968B60	cSC4RegionalTerrainMap::AddRef()	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 1 of 00AB8C00, cSC4RegionalTerrainMap	1	35
+00968B60	cGZPersistResourceManager::AddRef()	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp	slot 1 of 00AD89D0, cGZPersistResourceManager	1	35
+00968B60	cSCResKeyTable::AddRef()	SC4000/SC4Res/source/SCResKeyTable.cpp	slot 1 of 00AAF850, cSCResKeyTable	1	35
+00968B60	cSCResKeyEnumerator::AddRef()	SC4000/SC4Res/source/SCResKeyTable.cpp	slot 1 of 00AAF8AC, cSCResKeyEnumerator	1	35
+00968B60	cS3DMaterialManager::AddRef()	SC4000/S3DLib/source/S3DMaterialManager.cpp	slot 1 of 00ABD3F4, cS3DMaterialManager	1	35
+00968B60	cSC4CameraEffect::AddRef()	SC4000/SC4Effects/source/SC4CameraEffect.cpp	slot 7 of 00A9EE48, cSC4CameraEffect	1	35
+00968B60	cSC4SoundEffect::AddRef()	SC4000/SC4Effects/source/SC4SoundEffect.cpp	slot 7 of 00AA1118, cSC4SoundEffect	1	35
+00968B60	cSC4SequenceEffect::AddRef()	SC4000/SC4Effects/source/SC4SequenceEffect.cpp	slot 7 of 00AA1078, cSC4SequenceEffect	1	35
+00968B60	cSC4ScrubberDescription::AddRef()	SC4000/SC4Effects/source/SC4ScrubberEffect.cpp	slot 4 of 00AA0FE0, cSC4ScrubberDescription	1	35
+00968B60	cSC4ScrubberEffect::AddRef()	SC4000/SC4Effects/source/SC4ScrubberEffect.cpp	slot 7 of 00AA0FF8, cSC4ScrubberEffect	1	35
+00968B60	cSC4BrushDescription::AddRef()	SC4000/SC4Effects/source/SC4BrushEffect.cpp	slot 4 of 00A9EDA4, cSC4BrushDescription	1	35
+00968B60	cSC4BrushEffect::AddRef()	SC4000/SC4Effects/source/SC4BrushEffect.cpp	slot 7 of 00A9EDD0, cSC4BrushEffect	1	35
+00968B60	cSC4EffectMaps::AddRef()	SC4000/SC4Effects/source/SC4EffectMaps.cpp	slot 1 of 00A9F008, cSC4EffectMaps	1	35
+00968B60	nSCRes::cFileParser::AddRef()	SC4000/SC4Res/source/SCResFileParser.cpp	slot 1 of 00AAF474, nSCRes::cFileParser	1	35
+00968B60	nSGLDX7::cPrimitiveManager::AddRef()	GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7PrimitiveManager.cpp	slot 1 of 00AC4F10, nSGLDX7::cPrimitiveManager	1	35
+00968B60	cGZDrawSystem::AddRef()	GZFrame/Graphic/GZDraw/source/GZDrawSystem.cpp	slot 1 of 00AC1668, cGZDrawSystem	1	35
+00968B60	cSC4CitySituationAdvice::AddRef()	SC4000/SC4Advisors/source/SC4CitySituationAdvice.cpp	slot 1 of 00A845B8, cSC4CitySituationAdvice	1	35
+00968B60	cSC4MySimBalloonWinProc::AddRef()	SC4000/SC4Advisors/source/SC4MySimBalloonUI.cpp	slot 1 of 00A8576C, cSC4MySimBalloonWinProc	1	35
+00968B60	cSC4GameDataRegistry::AddRef()	SC4000/SC4000App/source/SC4GameDataRegistry.cpp	slot 1 of 00A8CBF8, cSC4GameDataRegistry	1	35
+00968B60	cSC4DynamicParticleEffect::AddRef()	SC4000/SC4Effects/source/SC4DynamicParticleEffect.cpp	slot 7 of 00A9EEF0, cSC4DynamicParticleEffect	1	35
+00968B60	cSC4NetworkLayoutCustomView::AddRef()	SC4000/SC4Networks/source/SC4NetworkLayoutView.cpp	slot 1 of 00AA75DC, cSC4NetworkLayoutCustomView	1	35
+00968B60	cSC4NetworkToolUI::AddRef()	SC4000/SC4Networks/source/SC4NetworkToolUI.cpp	slot 1 of 00AA9140, cSC4NetworkToolUI	1	35
+00968B60	cSTEOverlayManager::AddRef()	SC4000/SC4000App/source/STEOverlayManager.cpp	slot 1 of 00AB39E8, cSTEOverlayManager	1	35
+00968B60	cSC4ConfigRuleManager::AddRef()	SC4000/SC4000App/source/SC4ConfigRuleManager.cpp	slot 1 of 00ABB34C, cSC4ConfigRuleManager	1	35
+00968B60	cGZBufferSimGLCache::AddRef()	GZFrame/Graphic/SimGL/source/GZBufferSimGLCache.cpp	slot 1 of 00ADB2E0, cGZBufferSimGLCache	1	35
+0096C390	cGZSndSegmentWavDataSource::QueryInterface(unsigned int, void**)	GZFrame/Sound/GZSound/source/GZSndSegmentWavDataSource.cpp	slot 0 of 00AD7670, cGZSndSegmentWavDataSource	1	2
+0096C390	cGZSndSegmentDataSourceUTalk::QueryInterface(unsigned int, void**)	GZFrame/Sound/GZSound/source/GZSndSegmentDataSourceUTalk.cpp	slot 0 of 00AD76D8, cGZSndSegmentDataSourceUTalk	1	2
+0096E960	cRZLanguageManager::SetExchangeRateForLocale(float, unsigned int)	GZFrame/Rizzo/source/RZLanguage.cpp	slot 41 of 00AD14A0, cRZLanguageManager	1	11
+0096E960	cGZPersistSurveyorWriter::WriteBool(char const*, bool)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 4 of 00AD9FF0, cGZPersistSurveyorWriter	1	11
+0096E960	cGZPersistSurveyorWriter::WriteSint8(char const*, signed char)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 5 of 00AD9FF0, cGZPersistSurveyorWriter	1	11
+0096E960	cGZPersistSurveyorWriter::WriteUint8(char const*, unsigned char)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 6 of 00AD9FF0, cGZPersistSurveyorWriter	1	11
+0096E960	cGZPersistSurveyorWriter::WriteSint16(char const*, short)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 7 of 00AD9FF0, cGZPersistSurveyorWriter	1	11
+0096E960	cGZPersistSurveyorWriter::WriteUint16(char const*, unsigned short)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 8 of 00AD9FF0, cGZPersistSurveyorWriter	1	11
+0096E960	cGZPersistSurveyorWriter::WriteSint32(char const*, int)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 9 of 00AD9FF0, cGZPersistSurveyorWriter	1	11
+0096E960	cGZPersistSurveyorWriter::WriteUint32(char const*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 10 of 00AD9FF0, cGZPersistSurveyorWriter	1	11
+0096E960	cGZPersistSurveyorWriter::WriteFloat32(char const*, float)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 11 of 00AD9FF0, cGZPersistSurveyorWriter	1	11
+0096E960	cGZPersistSurveyorWriter::WriteString(char const*, cIGZString const*)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 23 of 00AD9FF0, cGZPersistSurveyorWriter	1	11
+0096E960	cGZPersistSurveyorWriter::WriteString(char const*, char const*)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 22 of 00AD9FF0, cGZPersistSurveyorWriter	1	11
+00972B51	cGZPersistResourceManager::QueryInterface(unsigned int, void**)	GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp	slot 0 of 00AD89D0, cGZPersistResourceManager	1	2
+00972B51	cRZSystemService::QueryInterface(unsigned int, void**)	GZFrame/Rizzo/source/RZSysSer.cpp	slot 0 of 00AD899C, cGZPersistResourceManager	1	2
+009753B7	cSC4PathInfo::AddRef()	SC4000/SC4Automata/source/SC4PathInfo.cpp	slot 1 of 00A99E70, cSC4PathInfo	1	3
+009753B7	cS3DResModel::AddRef()	SC4000/S3DLib/source/S3DResModel.cpp	slot 1 of 00ABD608, cS3DResModel	1	3
+009753B7	cRZWinKeyAcceleratorRes::AddRef()	GZFrame/Persist/GZPersist/source/RZWinKeyAcceleratorRes.cpp	slot 1 of 00ADA5F4, cRZWinKeyAcceleratorRes	1	3
+00975402	cGZPersistResource::SetKey(cGZPersistResourceKey const&)	GZFrame/Persist/GZPersist/source/GZPersistResource.cpp	slot 4 of 00A99E38, cS3DResSpriteAnim; slot 4 of 00AA0AE4, cSC4EffectsResource	14	2
+00975402	cGZSndSegmentWavDataSource::SetKey(cGZPersistResourceKey const&)	GZFrame/Sound/GZSound/source/GZSndSegmentWavDataSource.cpp	slot 5 of 00AD7670, cGZSndSegmentWavDataSource	1	2
+00975436	cGZPersistResourceFactory::QueryInterface(unsigned int, void**)	GZFrame/Persist/GZPersist/source/GZPersistResource.cpp	slot 0 of 00A99D34, cSC4PathInfoFactory; slot 0 of 00AA0A14, cSC4EffectsResourceFactory	13	2
+00975436	cHitResourceFactory::QueryInterface(unsigned int, void**)	GZFrame/Sound/HitMan/source/HitFactory.cpp	slot 0 of 00AD40D0, cHitResourceFactory	1	2
+009756CF	cGZPersistDBSegment::AddRef()	GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	slot 1 of 00AD8728, cGZDBSegmentPackedFile; slot 1 of 00AD8CA0, cGZDBSegmentPackedFile	2	2
+009756CF	cGZPersistResourceFactory::AddRef()	GZFrame/Persist/GZPersist/source/GZPersistResource.cpp	slot 1 of 00A99D34, cSC4PathInfoFactory; slot 1 of 00AA0A14, cSC4EffectsResourceFactory	15	2
+0097CE34	cGZFont::GetFontColor() const	GZFrame/Graphic/GZFont/source/GZFont.cpp	slot 12 of 00AC55D8, cGZFont	1	3
+0097CE34	cGZSndSegmentDataSourceUTalk::GetDataSize() const	GZFrame/Sound/GZSound/source/GZSndSegmentDataSourceUTalk.cpp	slot 10 of 00AD76D8, cGZSndSegmentDataSourceUTalk	1	3
+0097CE34	cFreshCellPlayer::Get3DPosY()	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 21 of 00AD48A0, cFreshCellPlayer	1	3
+0097F258	cSLTokenRecord::GetFieldUint8(cGZPersistTokenDef const&, unsigned char&, unsigned int)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 12 of 00AD9A88, cSLTokenRecord	1	2
+0097F258	cSLTokenRecord::GetFieldSint8(cGZPersistTokenDef const&, signed char&, unsigned int)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 13 of 00AD9A88, cSLTokenRecord	1	2
+0097F286	cSLTokenRecord::GetFieldUint16(cGZPersistTokenDef const&, unsigned short&, unsigned int)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 14 of 00AD9A88, cSLTokenRecord	1	2
+0097F286	cSLTokenRecord::GetFieldSint16(cGZPersistTokenDef const&, short&, unsigned int)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 15 of 00AD9A88, cSLTokenRecord	1	2
+0097F310	cSLTokenRecord::GetFieldUint64(cGZPersistTokenDef const&, unsigned long long&, unsigned int)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 18 of 00AD9A88, cSLTokenRecord	1	2
+0097F310	cSLTokenRecord::GetFieldSint64(cGZPersistTokenDef const&, long long&, unsigned int)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 19 of 00AD9A88, cSLTokenRecord	1	2
+00980801	cSLTokenRecord::SetFieldUint8(cGZPersistTokenDef const&, unsigned char const&, unsigned int)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 24 of 00AD9A88, cSLTokenRecord	1	2
+00980801	cSLTokenRecord::SetFieldSint8(cGZPersistTokenDef const&, signed char const&, unsigned int)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 25 of 00AD9A88, cSLTokenRecord	1	2
+00980841	cSLTokenRecord::SetFieldUint16(cGZPersistTokenDef const&, unsigned short const&, unsigned int)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 26 of 00AD9A88, cSLTokenRecord	1	2
+00980841	cSLTokenRecord::SetFieldSint16(cGZPersistTokenDef const&, short const&, unsigned int)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 27 of 00AD9A88, cSLTokenRecord	1	2
+00980901	cSLTokenRecord::SetFieldUint64(cGZPersistTokenDef const&, unsigned long long const&, unsigned int)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 30 of 00AD9A88, cSLTokenRecord	1	2
+00980901	cSLTokenRecord::SetFieldSint64(cGZPersistTokenDef const&, long long const&, unsigned int)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 31 of 00AD9A88, cSLTokenRecord	1	2
+00980D81	cSLTokenSerialRecordIO_Text::Read(unsigned char&)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 13 of 00AD99E8, cSLTokenSerialRecordIO_Text	1	2
+00980D81	cSLTokenSerialRecordIO_Text::Read(signed char&)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 12 of 00AD99E8, cSLTokenSerialRecordIO_Text	1	2
+00980D9C	cSLTokenSerialRecordIO_Text::Read(unsigned short&)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 11 of 00AD99E8, cSLTokenSerialRecordIO_Text	1	2
+00980D9C	cSLTokenSerialRecordIO_Text::Read(short&)	GZFrame/Persist/GZPersist/source/SLResToken.cpp	slot 10 of 00AD99E8, cSLTokenSerialRecordIO_Text	1	2
+009811C8	cGZPersistBinaryWriter::WriteObjectRef(char const*, cIGZUnknown const*)	GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	slot 25 of 00ADA210, cGZPersistBinaryWriter	1	3
+009811C8	cGZPersistASCIIWriter::WriteObjectRef(char const*, cIGZUnknown const*)	GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	slot 25 of 00ADA288, cGZPersistASCIIWriter	1	3
+009811C8	cGZPersistSurveyorWriter::WriteObjectRef(char const*, cIGZUnknown const*)	GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	slot 25 of 00AD9FF0, cGZPersistSurveyorWriter	1	3
+00981A03	cGZPersistBinaryReader::ReadSint8Array(char const*, signed char*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	slot 14 of 00ADA340, cGZPersistBinaryReader	1	2
+00981A03	cGZPersistBinaryReader::ReadUint8Array(char const*, unsigned char*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	slot 15 of 00ADA340, cGZPersistBinaryReader	1	2
+00981A40	cGZPersistBinaryWriter::Release()	GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	slot 2 of 00ADA210, cGZPersistBinaryWriter	1	2
+00981A40	cGZPersistASCIIWriter::Release()	GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	slot 2 of 00ADA288, cGZPersistASCIIWriter	1	2
+00981A52	cGZPersistBinaryWriter::WriteSint8Array(char const*, signed char const*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	slot 14 of 00ADA210, cGZPersistBinaryWriter	1	2
+00981A52	cGZPersistBinaryWriter::WriteUint8Array(char const*, unsigned char const*, unsigned int)	GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	slot 15 of 00ADA210, cGZPersistBinaryWriter	1	2
+00981A8F	cGZPersistBinaryWriter::QueryInterface(unsigned int, void**)	GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	slot 0 of 00ADA210, cGZPersistBinaryWriter	1	2
+00981A8F	cGZPersistASCIIWriter::QueryInterface(unsigned int, void**)	GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	slot 0 of 00ADA288, cGZPersistASCIIWriter	1	2
+00982F1C	cGZPersistBinaryWriter::OutputStream()	GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	slot 28 of 00ADA210, cGZPersistBinaryWriter	1	2
+00982F1C	cGZPersistASCIIWriter::OutputStream()	GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	slot 28 of 00ADA288, cGZPersistASCIIWriter	1	2
+00989960	cSC4ViewInputControl::SetID(unsigned int)	SC4000/SC4Lib/source/SC4ViewInputControl.cpp	slot 6 of 00A85800, cSC4MySimInputControlChangeHouse; slot 6 of 00A858D0, cSC4MySimInputControlChangeJob	28	2
+00989960	cGZCanvasMessage::Initialize(cIGZCanvasMessage::CanvasEvent)	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 8 of 00ADA82C, cGZCanvasMessage	1	2
+009899C0	cGZMouseMessage::operator==(cIGZMessage2 const&) const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 6 of 00ADA858, cGZMouseMessage; slot 6 of 00ADA890, cGZMouseMessage	2	2
+009899C0	cGZCanvasMessage::operator==(cIGZMessage2 const&) const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 6 of 00ADA82C, cGZCanvasMessage	1	2
+00989A60	cGZMouseMessage::SetType(unsigned int)	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 5 of 00ADA858, cGZMouseMessage; slot 5 of 00ADA890, cGZMouseMessage	2	3
+00989A60	cS3DModelProcessor::SetDestFormat(eGDVertexFormat)	SC4000/S3DLib/source/S3DModelProcessor.cpp	called in 005AEC90	1	3
+00989A60	cGZCanvasMessage::SetType(unsigned int)	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 5 of 00ADA82C, cGZCanvasMessage	1	3
+00989A70	cGZMouseMessage::operator<(cIGZMessage2 const&) const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 7 of 00ADA858, cGZMouseMessage; slot 7 of 00ADA890, cGZMouseMessage	2	2
+00989A70	cGZCanvasMessage::operator<(cIGZMessage2 const&) const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 7 of 00ADA82C, cGZCanvasMessage	1	2
+00993660	cGZWinIMEProxy::GetCompositionWinEnabled() const	GZFrame/GZWin/source/GZWinIME.cpp	slot 5 of 00ADB668, cGZWinIMEProxy	1	2
+00993660	cFreshCell::GetSampleLooped() const	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 18 of 00AD4908, cFreshCell	1	2
+00993785	cGZWinFileBrowser::GetFlags()	GZFrame/GZWin/source/GZWinFileBrowser.cpp	slot 9 of 00A8D260, cGZWinFileBrowser; slot 9 of 00AC7630, cGZWinFileBrowser	3	2
+00993785	cGZWinIMEComposition::GetTextGutterX()	GZFrame/GZWin/source/GZWinIME.cpp	slot 16 of 00ADBBF0, cGZWinIMEComposition	1	2
+00995D93	cRZMessage2Standard::GetData3() const	GZFrame/Rizzo/source/RZMessage.cpp	slot 19 of 00A92D40, cRZMessage2Standard; slot 19 of 00ABCAB8, cRZMessage2Standard	5	3
+00995D93	cRZMessage2Standard::GetVoid3() const	GZFrame/Rizzo/source/RZMessage.cpp	slot 20 of 00A92D40, cRZMessage2Standard; slot 20 of 00ABCAB8, cRZMessage2Standard	4	3
+00995D93	cGZKeyMessage::RepeatCount() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 12 of 00ADBF80, cGZKeyMessage	1	3
+00995E67	cGZWinIMEServer::GetEnabled() const	GZFrame/GZWin/source/GZWinIME.cpp	slot 6 of 00ADBF38, cGZWinIMEServer; slot 6 of 00ADC018, cGZWinIMEServer	2	2
+00995E67	cHTMLDocument::IsPageLayoutDone()	GZFrame/GZWWW/source/HTMLDocument.cpp	slot 14 of 00ACD938, cHTMLDocument	1	2
+00999165	cGZFont::GetSize() const	GZFrame/Graphic/GZFont/source/GZFont.cpp	slot 10 of 00AC55D8, cGZFont	1	2
+00999165	cFreshCell::GetFadeOutTime() const	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 12 of 00AD4908, cFreshCell	1	2
+0099B7A3	cSCStandardTypeEntryView::Release()	SC4000/SC4Res/source/SCStandardTypeEntryViews.cpp	slot 2 of 00AAB558, cSCStandardTypeEntryView; slot 2 of 00AAB7D8, cSCStringEntryView	14	23
+0099B7A3	cGZWinGen::Release()	GZFrame/GZWin/source/GZWinGen.cpp	slot 2 of 00A8D460, cGZWinIMECandidateList; slot 2 of 00A8F2A8, cGZWinIMECandidateList	6	23
+0099B7A3	cGZWinTextEdit::Release()	GZFrame/GZWin/source/GZWinTextEdit.cpp	slot 2 of 00ADBA88, cGZWinIMEComposition; slot 2 of 00ADFA68, cGZWinIMEComposition	2	23
+0099B7A3	cSCPropertyView::Release()	SC4000/SC4Res/source/SCPropertyView.cpp	slot 2 of 00AAE270, cSCPropertyView; slot 2 of 00AAE630, cSCPropertyView	2	23
+0099B7A3	cGZWinFlatRect::Release()	GZFrame/GZWin/source/GZWinFlatRect.cpp	slot 2 of 00ADC348, cGZWinGenTitleBar; slot 2 of 00AE20A0, cGZWinFlatRect	2	23
+0099B7A3	cSC4WinRegionScreen::Release()	SC4000/SC4UI/source/SC4WinRegionScreen.cpp	slot 2 of 00AB9260, cSC4WinRegionScreen	1	23
+0099B7A3	cGZWinGenTitleBar::Release()	GZFrame/GZWin/source/GZWinGen.cpp	slot 2 of 00ADC398, cGZWinGenTitleBar	1	23
+0099B7A3	cSC4WinSplashScreen::Release()	SC4000/SC4UI/source/SC4WinSplashScreen.cpp	slot 2 of 00AB9EB8, cSC4WinSplashScreen	1	23
+0099B7A3	cGZWinSlider::Release()	GZFrame/GZWin/source/GZWinSlider.cpp	slot 2 of 00AE04D8, cGZWinSlider	1	23
+0099B7A3	cGZWinBMP::Release()	GZFrame/GZWin/source/GZWinBMP.cpp	slot 2 of 00ADF6A0, cGZWinBMP	1	23
+0099B7A3	cSCResKeyInputView::Release()	SC4000/SC4Res/source/SCResKeyInputView.cpp	slot 2 of 00AAF510, cSCResKeyInputView	1	23
+0099B7A3	cSCExemplarResourceView::Release()	SC4000/SC4Res/source/SCExemplarResourceView.cpp	slot 2 of 00AADAB8, cSCExemplarResourceView	1	23
+0099B7A3	cSCResCatBaseView::Release()	SC4000/SC4Res/source/SCResCatBaseView.cpp	slot 2 of 00AADA9C, cSCExemplarResourceView	1	23
+0099B7A3	cGZWinMsgBox::Release()	GZFrame/GZWin/source/GZWinMsgBox.cpp	slot 2 of 00AE2648, cGZWinMsgBox	1	23
+0099B7A3	cGZWinToolTip::Release()	GZFrame/GZWin/source/GZWinToolTipMgr.cpp	slot 2 of 00AE4398, cGZWinToolTip	1	23
+0099B7A3	cGZWinDlg::Release()	GZFrame/GZWin/source/GZWinDlg.cpp	slot 2 of 00AE2398, cGZWinDlg	1	23
+0099B7A3	cSCHappinessCurveEntryView::Release()	SC4000/SC4Res/source/SCHappinessCurveEntryView.cpp	slot 2 of 00AAD130, cSCHappinessCurveEntryView	1	23
+0099B7A3	cSCGeneralResponseCurveEntryView::Release()	SC4000/SC4Res/source/SCHappinessCurveEntryView.cpp	slot 2 of 00AADEE8, cSCGeneralResponseCurveEntryView	1	23
+0099B7A3	cGZWinCustom::Release()	GZFrame/Game/GZUIScript/source/GZWinCustom.cpp	slot 2 of 00AD6AA0, cGZWinCustom	1	23
+0099B7A3	cSC4WinMiniMap::Release()	SC4000/SC4UI/source/SC4WinMiniMap.cpp	slot 2 of 00AB83B8, cSC4WinMiniMap	1	23
+0099B7A3	cSC4WinAdviceList::Release()	SC4000/SC4UI/source/SC4WinAdviceList.cpp	slot 2 of 00AB58B0, cSC4WinAdviceList	1	23
+0099B7A3	cWinSC4App::Release()	SC4000/SC4000App/source/WinSC4App.cpp	slot 2 of 00A92F28, cWinSC4App	1	23
+0099B7A3	cSC4WinRegionView::Release()	SC4000/SC4UI/source/SC4WinRegionView.cpp	slot 2 of 00AB9658, cSC4WinRegionView	1	23
+0099B7EE	cGZFont::GetFontBackgroundColor() const	GZFrame/Graphic/GZFont/source/GZFont.cpp	slot 13 of 00AC55D8, cGZFont	1	3
+0099B7EE	cFreshCell::GetLoopLength() const	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 16 of 00AD4908, cFreshCell	1	3
+0099B7EE	cFreshCellPlayer::Get3DPosZ()	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 22 of 00AD48A0, cFreshCellPlayer	1	3
+0099BE4C	cGZFont::GetAntialiasing()	GZFrame/Graphic/GZFont/source/GZFont.cpp	slot 15 of 00AC55D8, cGZFont	1	2
+0099BE4C	cFreshCell::GetQuantize() const	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 17 of 00AD4908, cFreshCell	1	2
+0099BE66	cGZWin::GetID() const	GZFrame/GZWin/source/GZWin.cpp	slot 63 of 00A8D000, cGZWinFileBrowser; slot 63 of 00A92F28, cWinSC4App	73	4
+0099BE66	cGZPersistResource::GetGroup() const	GZFrame/Persist/GZPersist/source/GZPersistResource.cpp	slot 6 of 00A99E38, cS3DResSpriteAnim; slot 6 of 00AA0AE4, cSC4EffectsResource	16	4
+0099BE66	cRZSystemService::GetServicePriority() const	GZFrame/Rizzo/source/RZSysSer.cpp	slot 5 of 00A8652C, cSC424HourClock; slot 5 of 00A8CBC4, cSC4GameDataRegistry	14	4
+0099BE66	cGZKeyMessage::Key() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 10 of 00ADBF80, cGZKeyMessage	1	4
+009A0DCB	cGZWinFileBrowser::GetDefaultDirectoryLocation(cIGZString&) const	GZFrame/GZWin/source/GZWinFileBrowser.cpp	slot 14 of 00A8D260, cGZWinFileBrowser; slot 14 of 00AC7630, cGZWinFileBrowser	3	2
+009A0DCB	cGZWinFileBrowser::GetCurrentDirectoryLocation(cIGZString&) const	GZFrame/GZWin/source/GZWinFileBrowser.cpp	slot 16 of 00A8D260, cGZWinFileBrowser; slot 16 of 00AC7630, cGZWinFileBrowser	3	2
+009B28FB	cGZLineGraph::SetSymbolFont(cIGZFont*, unsigned int)	GZFrame/GZWin/source/GZGraph.cpp	slot 4 of 00AB4B98, cGZLineGraph; slot 4 of 00ADF5B0, cGZLineGraph	2	2
+009B28FB	cGZPieGraph::SetPercentageTextFont(cIGZFont*, unsigned int)	GZFrame/GZWin/source/GZGraph.cpp	slot 15 of 00ADF188, cGZPieGraph	1	2
+009B2970	cRZLanguageUtility::SetLanguage(unsigned int)	GZFrame/Rizzo/source/RZLanguage.cpp	slot 31 of 00AD1250, cRZLanguageUtility	1	2
+009B2970	cGZKeyMessage::SetType(unsigned int)	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 5 of 00ADBF80, cGZKeyMessage	1	2
+009BC21D	cGZWinBMP::GZOnKeyDown(unsigned int, unsigned int)	GZFrame/GZWin/source/GZWinBMP.cpp	slot 130 of 00ADF6A0, cGZWinBMP	1	2
+009BC21D	cGZWinSlider::GZOnKeyDown(unsigned int, unsigned int)	GZFrame/GZWin/source/GZWinSlider.cpp	slot 130 of 00AE04D8, cGZWinSlider	1	2
+009BC237	cGZWinBMP::GZOnKeyUp(unsigned int, unsigned int)	GZFrame/GZWin/source/GZWinBMP.cpp	slot 131 of 00ADF6A0, cGZWinBMP	1	2
+009BC237	cGZWinSlider::GZOnKeyUp(unsigned int, unsigned int)	GZFrame/GZWin/source/GZWinSlider.cpp	slot 131 of 00AE04D8, cGZWinSlider	1	2
+009C32AC	cGZWin::GetKeyboard()	GZFrame/GZWin/source/GZWin.cpp	slot 8 of 00A8D000, cGZWinFileBrowser; slot 8 of 00A92F28, cWinSC4App	73	2
+009C32AC	cHitTrackDataBlock::DataStartAddress() const	GZFrame/Sound/HitMan/source/HitMan.cpp	slot 3 of 00AD2790, cHitTrackDataBlock	1	2
+009CD75C	cGZWinFlatRect::GZOnKeyDown(unsigned int, unsigned int)	GZFrame/GZWin/source/GZWinFlatRect.cpp	slot 130 of 00ADC398, cGZWinGenTitleBar; slot 130 of 00AE20A0, cGZWinFlatRect	2	2
+009CD75C	cGZWinCustom::GZOnKeyDown(unsigned int, unsigned int)	GZFrame/Game/GZUIScript/source/GZWinCustom.cpp	slot 130 of 00AD6AA0, cGZWinCustom	1	2
+009CD789	cGZWinFlatRect::GZOnKeyUp(unsigned int, unsigned int)	GZFrame/GZWin/source/GZWinFlatRect.cpp	slot 131 of 00ADC398, cGZWinGenTitleBar; slot 131 of 00AE20A0, cGZWinFlatRect	2	2
+009CD789	cGZWinCustom::GZOnKeyUp(unsigned int, unsigned int)	GZFrame/Game/GZUIScript/source/GZWinCustom.cpp	slot 131 of 00AD6AA0, cGZWinCustom	1	2
+009CDC23	cGZSndSegmentWavDataSource::GetPosition() const	GZFrame/Sound/GZSound/source/GZSndSegmentWavDataSource.cpp	slot 19 of 00AD7670, cGZSndSegmentWavDataSource	1	3
+009CDC23	cFreshCell::GetPanX() const	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 7 of 00AD4908, cFreshCell	1	3
+009CDC23	cFreshPlayer::GetXPos()	GZFrame/Sound/Freshness/source/Freshness.cpp	slot 19 of 00AD4B48, cFreshPlayer	1	3
+009CDC27	cFreshCell::GetPanZ() const	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 8 of 00AD4908, cFreshCell	1	2
+009CDC27	cFreshPlayer::GetYPos()	GZFrame/Sound/Freshness/source/Freshness.cpp	slot 18 of 00AD4B48, cFreshPlayer	1	2
+009CEDE1	cGZPersistResource::GetType() const	GZFrame/Persist/GZPersist/source/GZPersistResource.cpp	slot 5 of 00A99E38, cS3DResSpriteAnim; slot 5 of 00AA0AE4, cSC4EffectsResource	16	7
+009CEDE1	cRZSystemService::GetServiceID() const	GZFrame/Rizzo/source/RZSysSer.cpp	slot 3 of 00A8652C, cSC424HourClock; slot 3 of 00A8CBC4, cSC4GameDataRegistry	14	7
+009CEDE1	cRZMessage2Standard::GetType() const	GZFrame/Rizzo/source/RZMessage.cpp	slot 4 of 00A92D40, cRZMessage2Standard; slot 4 of 00ABCAB8, cRZMessage2Standard	5	7
+009CEDE1	cGZClipboardManagerClipboard::GetID() const	GZFrame/Rizzo/source/GZClipboard.cpp	slot 5 of 00ACFE40, cGZClipboardManagerClipboard	1	7
+009CEDE1	cGZCommandParameterSet::GetParameterCount() const	GZFrame/Rizzo/source/RZGameCmd.cpp	slot 3 of 00AD16C8, cGZCommandParameterSet	1	7
+009CEDE1	cGZRESIDtoExtensionMap::Size()	GZFrame/Persist/GZPersist/source/GZDBSegmentDirectoryFiles.cpp	slot 9 of 00AD92CC, cGZRESIDtoExtensionMap	1	7
+009CEDE1	cGZKeyMessage::EventType() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 9 of 00ADBF80, cGZKeyMessage	1	7
+009CFA36	cGZWinFileBrowser::AsIGZWin()	GZFrame/GZWin/source/GZWinFileBrowser.cpp	slot 3 of 00A8D260, cGZWinFileBrowser; slot 3 of 00AC7630, cGZWinFileBrowser	3	3
+009CFA36	cGZWinGrid::AsIGZWin()	GZFrame/GZWin/source/GZWinGrid.cpp	slot 5 of 00AA5B80, cSC4WinGridPopupStringListMenu; slot 5 of 00ADD578, cSC4WinGridPopupStringListMenu	2	3
+009CFA36	cGZWinOutline::AsIGZWin()	GZFrame/GZWin/source/GZWinOutline.cpp	slot 18 of 00AE1A78, cGZWinOutline	1	3
+009D41A5	cGZWinIMEProxy::GetCompositionWin() const	GZFrame/GZWin/source/GZWinIME.cpp	slot 7 of 00ADB668, cGZWinIMEProxy	1	2
+009D41A5	cFreshCell::GetRandPitchShiftLow() const	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 19 of 00AD4908, cFreshCell	1	2
+009D41A9	cGZWinIMEProxy::GetCompositionFont() const	GZFrame/GZWin/source/GZWinIME.cpp	slot 8 of 00ADB668, cGZWinIMEProxy	1	2
+009D41A9	cFreshCell::GetRandPitchShiftHigh() const	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 20 of 00AD4908, cFreshCell	1	2
+009D4714	cGZPersistResource::GetInstance() const	GZFrame/Persist/GZPersist/source/GZPersistResource.cpp	slot 7 of 00A99E38, cS3DResSpriteAnim; slot 7 of 00AA0AE4, cSC4EffectsResource	16	4
+009D4714	cRZSystemService::GetServiceTickPriority() const	GZFrame/Rizzo/source/RZSysSer.cpp	slot 12 of 00A8652C, cSC424HourClock; slot 12 of 00A8CBC4, cSC4GameDataRegistry	11	4
+009D4714	cGZClipboardManagerClipboard::GetChangeCount() const	GZFrame/Rizzo/source/GZClipboard.cpp	slot 9 of 00ACFE40, cGZClipboardManagerClipboard	1	4
+009D4714	cGZKeyMessage::KeyFlags() const	GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	slot 11 of 00ADBF80, cGZKeyMessage	1	4
+009D7D97	cGZWin::SetArea(cRZRect const&)	GZFrame/GZWin/source/GZWin.cpp	called in 0076D3D0; slot 54 of 00A8D000, cGZWinFileBrowser	73	2
+009D7D97	cGZWinSlider::SetArea(cRZRect const&)	GZFrame/GZWin/source/GZWinSlider.cpp	slot 54 of 00AE04D8, cGZWinSlider	1	2
+009D7E63	cGZPersistResource::GetRefCount() const	GZFrame/Persist/GZPersist/source/GZPersistResource.cpp	slot 11 of 00AA0AE4, cSC4EffectsResource; slot 11 of 00AA45B0, cGZPersistResource	14	3
+009D7E63	cRZUnknown::RefCount() const	GZFrame/Rizzo/source/RZInterface.cpp	slot 5 of 00A85B14, cSC4MySimPool; slot 5 of 00AA75F4, cSC4NetworkLayoutView	3	3
+009D7E63	cHitList::GetRefCount() const	GZFrame/Sound/HitMan/source/HitList.cpp	slot 18 of 00AD4648, cHitList	1	3
+009D8539	cRZMessage2Standard::GetData4() const	GZFrame/Rizzo/source/RZMessage.cpp	slot 24 of 00A92D40, cRZMessage2Standard; slot 24 of 00ABCAB8, cRZMessage2Standard	5	2
+009D8539	cRZMessage2Standard::GetVoid4() const	GZFrame/Rizzo/source/RZMessage.cpp	slot 25 of 00A92D40, cRZMessage2Standard; slot 25 of 00ABCAB8, cRZMessage2Standard	4	2
+009D858F	cRZMessage2Standard::GetIGZUnknown()	GZFrame/Rizzo/source/RZMessage.cpp	slot 32 of 00A92D40, cRZMessage2Standard; slot 32 of 00ABCAB8, cRZMessage2Standard	5	2
+009D858F	cFreshCellPlayer::GetCell()	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 3 of 00AD48A0, cFreshCellPlayer	1	2
+009DAA18	cRZCriticalSection::IsValid()	GZFrame/Rizzo/source/RZCriticalSection.cpp	slot 4 of 00AD1EF4, cRZCriticalSection	1	5
+009DAA18	cHitSem2dDefault::AddRef()	GZFrame/Sound/HitMan/source/HitSem.cpp	slot 1 of 00AD2804, cHitSem2dDefault	1	5
+009DAA18	cHitSem2dDefault::Release()	GZFrame/Sound/HitMan/source/HitSem.cpp	slot 2 of 00AD2804, cHitSem2dDefault	1	5
+009DAA18	cHitSem3dDefault::AddRef()	GZFrame/Sound/HitMan/source/HitSem.cpp	slot 1 of 00AD2830, cHitSem3dDefault	1	5
+009DAA18	cHitSem3dDefault::Release()	GZFrame/Sound/HitMan/source/HitSem.cpp	slot 2 of 00AD2830, cHitSem3dDefault	1	5
+009DAF24	cGZWinMgrBase::QueryInterface(unsigned int, void**)	GZFrame/GZWin/source/GZWinMgrBase.cpp	slot 0 of 00AE46E8, cGZWinMgrW32; slot 0 of 00AE4910, cGZWinMgrW32	2	2
+009DAF24	cRZSystemService::QueryInterface(unsigned int, void**)	GZFrame/Rizzo/source/RZSysSer.cpp	slot 0 of 00AE46B4, cGZWinMgrW32; slot 0 of 00AE48D8, cGZWinMgrBase	2	2
+009DB37A	cGZWinMgrBase::GetMainWindow()	GZFrame/GZWin/source/GZWinMgrBase.cpp	slot 3 of 00AE46E8, cGZWinMgrW32; slot 3 of 00AE4910, cGZWinMgrW32	2	4
+009DB37A	cGZFont::GetStyle() const	GZFrame/Graphic/GZFont/source/GZFont.cpp	slot 7 of 00AC55D8, cGZFont	1	4
+009DB37A	cFreshCell::GetProbability() const	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 14 of 00AD4908, cFreshCell	1	4
+009DB37A	cFreshCellPlayer::Get3DPosX()	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 20 of 00AD48A0, cFreshCellPlayer	1	4
+009DB663	cGZWinMgrBase::GZGetCapture()	GZFrame/GZWin/source/GZWinMgrBase.cpp	slot 28 of 00AE46E8, cGZWinMgrW32; slot 28 of 00AE4910, cGZWinMgrW32	2	3
+009DB663	cGZMessageQueueManager2::GetQueueCount()	GZFrame/Rizzo/source/GZMessage2.cpp	slot 9 of 00AD1B80, cGZMessageQueueManager2	1	3
+009DB663	cGZCommandServer::GetCommandDispatcher() const	GZFrame/Rizzo/source/RZGameCmd.cpp	slot 17 of 00AD17A0, cGZCommandServer	1	3
+009DB800	cRZLanguageManager::GetCurrentCountry()	GZFrame/Rizzo/source/RZLanguage.cpp	slot 28 of 00AD14A0, cRZLanguageManager	1	4
+009DB800	cGZFont::GetType() const	GZFrame/Graphic/GZFont/source/GZFont.cpp	slot 9 of 00AC55D8, cGZFont	1	4
+009DB800	cFreshCell::GetFadeInTime() const	GZFrame/Sound/Freshness/source/FreshCell.cpp	slot 11 of 00AD4908, cFreshCell	1	4
+009DB800	cFreshPlayer::GetZoom()	GZFrame/Sound/Freshness/source/Freshness.cpp	slot 20 of 00AD4B48, cFreshPlayer	1	4

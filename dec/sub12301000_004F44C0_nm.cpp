@@ -76,7 +76,7 @@ public:
 	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;   // slot 23, 0x0090F16C
 	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;   // slot 26, 0x0090F1FB
 	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;   // slot 25, 0x0090F28C
-	virtual void Sprintf(const char *format, ...);   // slot 27, 0x0090F574; returns cIGZString & in the program, see cIGZString.h
+	virtual cIGZString &Sprintf(const char *format, ...);   // slot 27, 0x0090F574
 
 protected:
 	uint32_t refCount;

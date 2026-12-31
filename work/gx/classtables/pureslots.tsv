@@ -1767,7 +1767,7 @@ vftable	slot	method	mac_name	fix
 00AB2348	25		cISC4PoliceSimulator::GetStationEfficiency(cISC4Occupant*)
 00AB2348	26		cISC4PoliceSimulator::GetTotalDispatchCount()
 00AB2348	27		cISC4PoliceSimulator::ResetUnjailedCriminals()
-00AB2348	28		cISC4PoliceSimulator::GetJailCapacity()
+00AB2348	28	cISC4PoliceSimulator::GetJailCapacity(cISC4Occupant*)		gzcom; was cISC4PoliceSimulator::GetJailCapacity()
 00AB2348	29	cISC4PoliceSimulator::GetJailCapacity()		gzcom; was cISC4PoliceSimulator::GetJailPopulation()
 00AB2348	30	cISC4PoliceSimulator::GetJailPopulation()		gzcom; was cISC4PoliceSimulator::GetCriminalCount()
 00AB2348	31	cISC4PoliceSimulator::GetCriminalCount()		gzcom; was blank
@@ -4352,7 +4352,7 @@ vftable	slot	method	mac_name	fix
 00ADC2B0	12	cIGZWinGen::SetBackgroundBitmap(cIGZBuffer*)		gzcom; was cIGZWinGen::SetBackgroundBitmap(cIGZWinGen::BGBltType, cIGZBuffer*)
 00ADC2B0	13	cIGZWinGen::SetBackgroundBitmap(unsigned int, cIGZBuffer*)		gzcom; was cIGZWinGen::GetBackgroundBitmap(cIGZWinGen::BGBltType&, cIGZBuffer*&) const
 00ADC2B0	14	cIGZWinGen::GetBackgroundBitmap(cIGZBuffer**)		gzcom; was cIGZWinGen::SetBackgroundBitmap(cIGZBuffer*)
-00ADC2B0	15		cIGZWinGen::GetBackgroundBitmap(cIGZBuffer**) const
+00ADC2B0	15	cIGZWinGen::GetBackgroundBitmap(unsigned int&, cIGZBuffer**)		gzcom; was cIGZWinGen::GetBackgroundBitmap(cIGZBuffer**) const
 00ADC2B0	16		cIGZWinGen::SetBackgroundBlitType(cIGZWinGen::BGBltType)
 00ADC2B0	17		cIGZWinGen::GetBackgroundBlitType(cIGZWinGen::BGBltType&) const
 00ADC2B0	18		

@@ -15,7 +15,7 @@ import zlib
 from . import sources
 from .sources import agree, same, split
 
-VERSION = 3                                                    # goes up when a rule or grade changes: figures are not comparable then
+VERSION = 4                                                    # goes up when a rule or grade changes: figures are not comparable then
 MEASURED = sources.path('names/measured.tsv')
 MIN = 40                                                       # fewer cases: no percentage
 SMALL = 40                                                     # bytes; a larger body in two classes does the same thing in both
@@ -23,6 +23,16 @@ GRADES = ['certain', 'likely', 'estimated', 'open', 'words', 'described', 'doubt
 AVAILABLE = ('certain', 'likely')
 PORTED = re.compile(r'[Ii]ntPtr')                               # integers of pointer size: names given when the game became a 64-bit program
 FOR, AGAINST = 7.7, 0.2                                        # how one reader changes the odds (cautious end of the blind test)
+SECOND = ('sure', 'likely', 'candidate')                       # classes of names/mac64_pairs_2.tsv
+REPORTED = {                                                   # its rates as its author measured them: right, cases (docs/name-evidence.md)
+    'second 64-bit table, sure': (359, 365),
+    'second 64-bit table, likely': (842, 907),
+    'second 64-bit table, candidate': (404, 474),
+    'plain function, second 64-bit table, sure': (52, 54),
+    'plain function, second 64-bit table, likely': (62, 67),
+    'plain function, second 64-bit table, candidate': (59, 66),
+}
+REFUTED = ('arguments do not fit', 'pops 4 bytes more than the arguments', 'name of another slot in the header', 'contradicted by the executable')
 NOTE = {                                                       # situations without a usable measurement
     'library bytes': ('certain', 'compiled from the published source to the same bytes'),
     'both Mac pairings and header': ('certain', 'at least as good as both Mac pairings'),
@@ -33,6 +43,7 @@ NOTE = {                                                       # situations with
     'plain function, 64-bit Mac pair': ('estimated', '95% on library and virtual functions, no judge for plain game functions'),
     '64-bit Mac pair, another weak Mac pairing disagrees': ('likely', '13 of 13, too few for a rate'),
     '64-bit Mac pair, other name proposed': ('open', 'not measured'),
+    'second 64-bit table, other name proposed': ('open', 'not measured'),
     '64-bit Mac pair, by position only': ('open', '7 of 11, too few for a rate; overloads stand in another order in the two programs'),
     'later round and 64-bit Mac pair': ('open', '9 of 14, too few for a rate; both can follow the same slot order'),
     'names itself in a text': ('likely', 'where the Mac symbol is known, 9 of 11 texts name the same method and 6 of 11 spell it so'),
@@ -72,8 +83,9 @@ def by_rate(p):
 
 
 class Model:
-    def __init__(self, data):
-        self.d = data
+    def __init__(self, data, ordinary=False):
+        """ordinary: name_evidence.ORDINARY_MAC_PAIR_IS_ENOUGH"""
+        self.d, self.ordinary = data, ordinary
         self.rates = measured()
         self.home = {}                                         # functions whose class is well known, for the test of the neighbours
         for va, cs in data.claims.items():
@@ -162,7 +174,21 @@ class Model:
 
     def situation(self, va, name, hide=''):
         """hide: a group of claims that is not looked at (used for measuring)"""
-        cs = [c for c in self.d.claims.get(va, ()) if c[1] not in hide]
+        t = self.without_second(va, name, hide)
+        cs = self.d.claims.get(va, ())
+        pair = next((c for c in cs if c[1] == 'M' and c[2] in SECOND and agree(c[0], name)), None)
+        if hide or not pair or t in REFUTED:
+            return t
+        old = self.d.refuted.get(va, ())
+        if any(c[1] in 'BAWG' and not same(c[0], name) and not (c[1] == 'A' and c[0][1].lstrip('_') in old) for c in cs):
+            new = 'second 64-bit table, other name proposed'
+        else:
+            new = ('' if va in self.d.slots else 'plain function, ') + 'second 64-bit table, ' + pair[2]
+        # the same Mac port again: the better of the two counts, they do not confirm each other
+        return min(t, new, key=lambda s: (GRADES.index(self.grade(s)[0]), -(self.grade(s)[1] or 0)))
+
+    def without_second(self, va, name, hide):
+        cs = [c for c in self.d.claims.get(va, ()) if c[1] not in hide and c[2] not in SECOND]
         have, against = {}, set()
         header, mac = 'G' not in hide, 'M' not in hide
         for g in 'BAWMXG':
@@ -247,6 +273,14 @@ class Model:
 
     def grade(self, situation):
         """(grade, rate or None, what it rests on)"""
+        if situation in REPORTED:
+            right, n = REPORTED[situation]
+            grade, basis = by_rate(right / n), '%d of %d, measured by the author of the table' % (right, n)
+            if situation.startswith('plain function') and grade in AVAILABLE and not self.ordinary:
+                return 'estimated', None, basis + '; not enough for an ordinary function'
+            return grade, right / n, basis
+        if situation == 'plain function, 64-bit Mac pair' and self.ordinary:
+            return self.grade('64-bit Mac pair')
         if situation in NOTE:
             return NOTE[situation][0], None, NOTE[situation][1]
         m = self.rates.get(situation)
@@ -336,11 +370,11 @@ def cases(m):
             if len(truth) != 1:
                 continue
             t = truth.pop()
-            if judge == 'unique' and any(c[1] == 'M' for c in cs):
+            if judge == 'unique' and any(c[1] == 'M' and c[2] not in SECOND for c in cs):
                 continue                                       # that pairing used the same texts
             if t[1] in ('~', '='):
                 continue
-            for n in {c[0] for c in cs if c[1] in 'AWMG' and c[1] != hide and c[0][1] not in ('~', '=')}:
+            for n in {c[0] for c in cs if c[1] in 'AWMG' and c[1] != hide and c[2] not in SECOND and c[0][1] not in ('~', '=')}:
                 cls = m.d.slots[va][0][2] if va in m.d.slots else cs[0][4].split(',')[0] + va[:5]
                 out.append((judge, cls, m.situation(va, n, hide), same(n, t)))
     return sorted(out)

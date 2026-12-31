@@ -40,7 +40,7 @@ contributors; they never reach the build (placements bind the mangled names in `
 - `pureslots.tsv` (5,571 rows): `vftable slot method mac_name fix`: every `_purecall` slot (0x5D4A10), with the
   interface/Mac name where known (3,809). Every other slot not in `fnslots.tsv` is inherited: the base
   table's function in the same slot.
-- `names.tsv` (5,473 rows): `va name source evidence fix`: Mac/PPC names for slot functions whose fndb name is
+- `names.tsv` (5,471 rows): `va name source evidence fix`: Mac/PPC names for slot functions whose fndb name is
   missing or generator junk and that winmac.tsv does not name. Hints only; `evidence` `aligned` is the weaker
   kind (archive's own held-out test: 4,126/4,262 right).
 - `fix` in these three files (29 Dec 2026) marks a corrected row and keeps the old name; the column is left
@@ -51,6 +51,11 @@ contributors; they never reach the build (placements bind the mangled names in `
   else names the slot, so it is empty. 348 rows in 106 tables, e.g. cSC4App 50-58 and cSC4PropManager 23-25. (The Mac
   names of cGZWinSlider and cGZWinScrollbar were 11 slots off: the 11 overrides of cIGZWinSlider belong to the
   secondary table, at offset 216.)
+  41 more rows (31 Dec 2026) follow a list by noratheexplora (issue #107), each read against the function's code. In `order` rows the code
+  itself shows the overload (what it pops, passes on or stores). 008D3651 stores its argument in another field than 009D4714 returns, so it
+  is not the setter of the tick priority and has no name.
+  7 more rows of the same day: FindNetworkTile is slot 12 of cSC4TrafficNetworkMap (it compares two float arguments), not slot 8, whose name
+  is not known; cHitList 14 stores its argument as a long, so 13 and 15 (`return false`) cannot have the names with `long` and are empty.
   `archive/` keeps the original rows.
 - `interfaces.tsv` (6,599 rows): `interface slot method args ret`: the virtual methods of the gzcom-dll
   headers (https://github.com/nsgomez/gzcom-dll, LGPL-2.1; read 29 Dec 2026) in MSVC slot order. 93 slots

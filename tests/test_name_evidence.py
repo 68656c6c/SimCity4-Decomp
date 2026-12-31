@@ -156,17 +156,51 @@ class Grades(unittest.TestCase):
         self.assertEqual(best((FOO, 'M', 'code'), args=8, pops=0, plain=True)[1], 'plain function, 64-bit Mac pair')     # a plain function: its caller pops
         self.assertEqual(best(A, (BAR, 'M', 'code'), args=4, pops=8)[:2], (FOO, 'archive pair'))             # wrong itself, no objection
 
+    def test_the_second_64_bit_mac_table(self):
+        def best(*claims, args=None, plain=False, **k):
+            m = data(claims, **k)
+            m.d.mac64 = {VA: args}
+            m.d.slots = {} if plain else {VA: [('00A00000', 3, 'cFoo', '')]}
+            c = m.candidates(VA)
+            return c[0]['name'], c[0]['situation'], c[0]['grade'], m.state(VA, c)
+        for kind, usual, plain in ('sure', 'certain', 'estimated'), ('likely', 'likely', 'estimated'), ('candidate', 'open', 'open'):      # as good as its class was measured
+            self.assertEqual(best((FOO, 'M', kind))[1:3], ('second 64-bit table, ' + kind, usual))
+            self.assertEqual(best((FOO, 'M', kind), plain=True)[1:3], ('plain function, second 64-bit table, ' + kind, plain))
+        A, W = (FOO, 'A', 'anchor'), (FOO, 'W', 'fp')
+        self.assertEqual(best(A, W, (FOO, 'M', 'likely')), best(A, W))                      # the same Mac port: the better one counts
+        self.assertEqual(best(W, (FOO, 'M', 'likely'))[1:3], ('second 64-bit table, likely', 'likely'))
+        self.assertEqual(best(W, (FOO, 'M', 'candidate'))[2], 'open')
+        self.assertEqual(best((BAR, 'W', 'fp'), (FOO, 'M', 'sure'))[2], 'open')              # not measured with a rival
+        self.assertEqual(best(A, (BAR, 'M', 'sure'))[:2], (FOO, 'archive pair'))
+        self.assertEqual(best((FOO, 'M', 'sure'), args=4, pops=12)[1:3], ('arguments do not fit', 'doubtful'))
+        for kind in 'code', 'sure', 'likely':                                                # one setting for ordinary functions of both tables
+            m = data([(FOO, 'M', kind)])
+            m.rates['64-bit Mac pair'] = (.95, 80, 24, 90, 99)
+            self.assertEqual(m.state(VA, m.candidates(VA)), 'estimated')
+            m.ordinary = True
+            self.assertEqual((m.state(VA, m.candidates(VA)), m.candidates(VA)[0]['grade']), ('original', 'likely'))
+        self.assertFalse(name_evidence.ORDINARY_MAC_PAIR_IS_ENOUGH)
+        m = data([(FOO, 'M', 'sure'), (FOO, 'B', 'bytes')])                                  # not used for measuring the other kinds
+        self.assertEqual(model.cases(m), [])
+
     def test_the_64_bit_mac_table(self):
-        rows, known = list(sources.table('names/mac64_pairs.tsv')), {r['va'] for r in sources.table('work/fndb.tsv')}
+        known = {r['va'] for r in sources.table('work/fndb.tsv')}
+        clues = {'file', 'slot', 'text', 'constant', 'calls', 'callers', 'virtual calls', 'variable', 'reason'}
+        rows, second = list(sources.table('names/mac64_pairs.tsv')), list(sources.table('names/mac64_pairs_2.tsv'))
+        self.assertEqual(len({r['va'] for r in rows + second}), len(rows + second))
+        for r in second:
+            self.assertIn(r['va'], known)
+            self.assertTrue(sources.split(r['mac_name'])[1] and r['class'] in model.SECOND, r)
+            self.assertLessEqual(set(r['clues'].split(',')), clues | {''})
         self.assertEqual(len({r['va'] for r in rows}), len(rows))
         plain = [r for r in rows if sources.split(r['mac_name'])[1] not in ('~', '=')]       # those have several symbols with one name
         self.assertEqual(len({(r['mac_name'], r['source_file']) for r in plain}), len(plain))
         for r in rows:
             self.assertIn(r['va'], known)
-            self.assertEqual(list(r), ['va', 'mac_name', 'source_file', 'score', 'clues'])
-            self.assertTrue(sources.split(r['mac_name'])[1] and r['score'].isdigit(), r)
+            self.assertEqual(list(r), ['va', 'mac_name', 'source_file', 'score', 'clues', 'fix'])
+            self.assertTrue(sources.split(r['mac_name'])[1] and (r['score'].isdigit() or r['fix']), r)
             self.assertRegex(r['source_file'], r'(?i)^[\w /.+-]+\.(cpp|c)$')
-            self.assertLessEqual(set(r['clues'].split(',')), {'file', 'slot', 'text', 'constant', 'calls', 'callers'})
+            self.assertLessEqual(set(r['clues'].split(',')), clues)
 
     def test_estimated_is_kept_apart(self):
         m = data([(FOO, 'W', 'fp')])
