@@ -249,10 +249,10 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 	else
 		rowStep = (unsigned int)end.z > (unsigned int)start.z ? 1 : -1;
 	int rowOffset = 0;
-	for (row = 0; static_cast<unsigned int>(row) < mRowCount; row++)
+	for (row = 0; static_cast<unsigned int>(row) < mRowCount; row++, rowOffset += rowStep)
 	{
-		int length = spans[row].high - spans[row].low + 1;
 		cSegment &segment = mSegments[row];
+		int length = spans[row].high - spans[row].low + 1;
 		segment.first = cellCount;
 		segment.last = cellCount + length - 1;
 		segment.field_0x08 = 0;
@@ -276,7 +276,6 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 			}
 		}
 		cellCount += length;
-		rowOffset += rowStep;
 	}
 
 	if (type.width > 1)
@@ -477,4 +476,6 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
+// improves: 00639790
+// submitted: 68656c6c; model claude-opus-5-6
 // improves: 00639790

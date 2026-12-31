@@ -101,7 +101,7 @@ For another 2,949 functions there is only an estimate; they are not in the table
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 4,162.9 KB of 4,328.2 KB | **96.18%** | 19,493 of 19,562 |
-| Game code near or better | 4,303.0 KB | 99.42% | 19,549 |
+| Game code near or better | 4,305.8 KB | 99.48% | 19,550 |
 | Whole executable integrated | 6,142.8 KB of 6,449.9 KB | 95.24% | 35,497 of 35,649 |
 
 "Integrated" counts functions merged into the source tree plus 1.6 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
@@ -110,7 +110,7 @@ For another 2,949 functions there is only an estimate; they are not in the table
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x864B60) | 19,562 | 4,328.2 | 96.18% | 99.42% | 0.5 | 140.1 | 22.9 | 2.4 | 0.0 | 0.0 |
+| Game code (0x407000-0x864B60) | 19,562 | 4,328.2 | 96.18% | 99.48% | 0.5 | 142.9 | 20.1 | 2.4 | 0.0 | 0.0 |
 | Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 94.52% | 99.31% | 1.1 | 71.6 | 8.5 | 1.8 | 0.0 | 0.0 |
 | Libraries and runtime (elsewhere) | 3,742 | 626.2 | 90.46% | 97.24% | 0.0 | 42.4 | 2.8 | 13.2 | 1.3 | 0.0 |
 
@@ -136,8 +136,8 @@ Game code that is not integrated yet, by status (165.8 KB in all):
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Matched, not integrated | exact match found; only needs merging | 6 | 0 | 0.5 | 0.30% |
-| Near | a few bytes off; usually the cheapest wins | 56 | 38 | 140.1 | 84.45% |
-| Draft | compiles, larger differences | 12 | 8 | 22.9 | 13.81% |
+| Near | a few bytes off; usually the cheapest wins | 57 | 39 | 142.9 | 86.17% |
+| Draft | compiles, larger differences | 11 | 7 | 20.1 | 12.09% |
 | Rough | first pass, structure only | 1 | 1 | 2.4 | 1.44% |
 
 #### By function size (game code)
@@ -149,7 +149,7 @@ Cells are functions / KB.
 | < 64 B | 7,458 | 188.1 | 100.00% | 7,454 / 188.1 | 4 / 0.0 |  |  |  |
 | 64-255 B | 7,627 | 1,015.6 | 99.88% | 7,617 / 1,014.2 | 1 / 0.1 | 7 / 1.1 | 2 / 0.2 |  |
 | 256-1023 B | 3,721 | 1,666.0 | 99.55% | 3,707 / 1,658.1 | 1 / 0.3 | 11 / 6.7 | 2 / 0.9 |  |
-| 1-4 KB | 713 | 1,216.8 | 91.54% | 673 / 1,113.8 |  | 31 / 78.7 | 8 / 21.9 | 1 / 2.4 |
+| 1-4 KB | 713 | 1,216.8 | 91.54% | 673 / 1,113.8 |  | 32 / 81.6 | 7 / 19.0 | 1 / 2.4 |
 | > 4 KB | 43 | 241.9 | 77.85% | 36 / 188.3 |  | 7 / 53.6 |  |  |
 
 #### Top classes by remaining bytes
@@ -182,7 +182,7 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cSC4ModelBasedParticlesEffect` | 9 | 11.3 | 68.28% | 3.6 | 3.6 | 0.0 | 0.0 |
 | `cSC4Watercraft` | 50 | 34.8 | 90.15% | 3.4 | 3.4 | 0.0 | 0.0 |
 | `cSC4PropDeveloper` | 15 | 12.9 | 74.49% | 3.3 | 3.3 | 0.0 | 0.0 |
-| `cGZHttpService` | 1 | 2.8 | 0.00% | 2.8 | 0.0 | 2.8 | 0.0 |
+| `cGZHttpService` | 1 | 2.8 | 0.00% | 2.8 | 2.8 | 0.0 | 0.0 |
 
 </details>
 

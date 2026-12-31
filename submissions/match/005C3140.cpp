@@ -1,3 +1,5 @@
+// STLport set-up as in 00759A80: containers go through the allocator proxy.
+#define _STLP_DONT_USE_NESTED_TCLASS_THROUGHT_TPARAM 1
 // cGZHttpService::FindBrowserCommand: works out the command line that opens the user's web browser from the
 // registry, the titles of the open windows and the registered application paths.
 // codegen-only: plain form tested. The root interface has no vtable stores in this object.
@@ -193,9 +195,15 @@ void cGZHttpService::FindBrowserCommand(cRZString &command)
 				command.erase(i, 1);
 			--i;
 		}
-		std::string::size_type extension = command.rfind(".exe");
-		if (extension != std::string::npos)
+		// codegen-only: the one-pass block (left early when there is no ".exe"); known only from the bytes, with a plain if
+		// cl calls the second erase instead of expanding it (rel 0.244). The form was found by noratheexplora.
+		do
+		{
+			std::string::size_type extension = command.rfind(".exe");
+			if (extension == std::string::npos)
+				break;
 			command.erase(extension + 4, 0xffff);
+		} while (false);
 		if (command.find("aol.exe") != std::string::npos)
 			command += " -u";
 		else
@@ -203,5 +211,6 @@ void cGZHttpService::FindBrowserCommand(cRZString &command)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
+// submitted: alfrothull; model claude-opus-5-6
 // improves: 005C3140
+// submitted: 68656c6c; model claude-opus-5-6

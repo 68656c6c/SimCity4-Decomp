@@ -117,6 +117,12 @@ struct cSC4CellRegion
 	cCellRect bounds;   // the cells follow
 };
 
+struct cNeighborFlows
+{
+	float values[8];
+	float &operator[](int direction) { return values[direction]; }
+};
+
 static const float kMaxDeposit = 0.1f;   // 0x00AB3B44
 
 class cSTESurfaceWater
@@ -129,9 +135,9 @@ private:
 	{
 		if (!(drop > 0.0f))
 			return;
-		cWaterCell *cells = mCells;
-		cells[neighbor].depth[next] += drop * waterShare;
-		float &neighborSediment = cells[neighbor].sediment;
+		float &neighborDepth = mCells[neighbor].depth[next];
+		float &neighborSediment = mCells[neighbor].sediment;
+		neighborDepth += drop * waterShare;
 		float moved = drop * sedimentShare;
 		sediment -= moved;
 		neighborSediment += moved;
@@ -139,7 +145,10 @@ private:
 	void MoveWater(uint8_t open, int direction, int index, int next, float drop, float waterShare, float sedimentShare, float &sediment)
 	{
 		if (open)
-			AddToNeighbor(mTerrain->mNeighborOffsets[direction] + index, next, drop, waterShare, sedimentShare, sediment);
+		{
+			int neighbor = mTerrain->mNeighborOffsets[direction] + index;
+			AddToNeighbor(neighbor, next, drop, waterShare, sedimentShare, sediment);
+		}
 	}
 
 	char pad_0x00[0x14];
@@ -185,9 +194,8 @@ void cSTESurfaceWater::Simulate()
     int next = 1 - current;
     if (mFlowMarks.empty())
         mFlowMarks.Resize(mTerrain->mDepth * mTerrain->mWidth);
-    int x;
     cCellRect *area = &mRegion->bounds;
-    for (x = area->left; x <= area->right; x++)
+    for (int x = area->left; x <= area->right; x++)
     {
         for (int z = area->top; z <= area->bottom; z++)
         {
@@ -202,16 +210,16 @@ void cSTESurfaceWater::Simulate()
                 cell.depth[next] = 0.0f;
         }
     }
-    for (x = area->left; x <= area->right; x++)
+    for (int x = area->left; x <= area->right; x++)
     {
         for (int z = area->top; z <= area->bottom; z++)
         {
             int index = mTerrain->GetVertIndex(x, z);
-            cWaterCell *cell = &mCells[index];
-            float source = cell->source;
+            cWaterCell &cell = mCells[index];
+            float source = cell.source;
             float depth = mCells[index].depth[current];
             float level = depth + mTerrain->mVertices[index].height;
-            float &sediment = cell->sediment;
+            float &sediment = cell.sediment;
             if (depth > 0.0f)
             {
                 uint8_t mask = mTerrain->GetNeighborFlags(x, z);
@@ -219,7 +227,7 @@ void cSTESurfaceWater::Simulate()
                 cVector3 flow(0.0f, 0.0f, 0.0f);
                 float drop;
                 cVector3 slope;   // one object for all directions: a single group of slots
-                float drops[8];
+                cNeighborFlows drops;
                 FLOW_TO_NEIGHBOR(open0, 0, -16.0f, 0.0f)
                 FLOW_TO_NEIGHBOR(open1, 1, -16.0f, -16.0f)
                 FLOW_TO_NEIGHBOR(open2, 2, 0.0f, -16.0f)
@@ -229,10 +237,10 @@ void cSTESurfaceWater::Simulate()
                 FLOW_TO_NEIGHBOR(open6, 6, 0.0f, 16.0f)
                 FLOW_TO_NEIGHBOR(open7, 7, -16.0f, 16.0f)
                 if (flow.x == 0.0f && (flow.z == 0.0f || !(flow.y < 0.0f)))
-                    cell->velocity = cVector3(0.0f, 0.0f, 0.0f);
+                    cell.velocity = cVector3(0.0f, 0.0f, 0.0f);
                 else
                 {
-                    float zz = flow.z * flow.z;
+                    double zz = flow.z * flow.z;
                     float xx = flow.x * flow.x;
                     float lengthSquared = flow.y * flow.y + xx + zz;
                     if (lengthSquared > 0.0f)
@@ -241,7 +249,7 @@ void cSTESurfaceWater::Simulate()
                         float speed = sqrtf(inverseRun * flow.y);
                         flow *= speed / sqrtf(lengthSquared);
                     }
-                    cell->velocity = flow;
+                    cell.velocity = flow;
                 }
                 if (flow.x != 0.0f || flow.z != 0.0f)
                 {
@@ -265,10 +273,8 @@ void cSTESurfaceWater::Simulate()
                             oldMark *= 0.9f;
                     }
                 }
-                // the original computes waterShare first and rounds it to a float; neither share depends on the other
-                float inverseTotal = 1.0f / total;
-                float sedimentShare = inverseTotal * sediment;
-                float waterShare = depth * inverseTotal;
+                float waterShare = depth / total;
+                float sedimentShare = sediment / total;
                 MoveWater(open0, 0, index, next, drops[0], waterShare, sedimentShare, sediment);
                 MoveWater(open1, 1, index, next, drops[1], waterShare, sedimentShare, sediment);
                 MoveWater(open2, 2, index, next, drops[2], waterShare, sedimentShare, sediment);
@@ -277,19 +283,18 @@ void cSTESurfaceWater::Simulate()
                 MoveWater(open5, 5, index, next, drops[5], waterShare, sedimentShare, sediment);
                 MoveWater(open6, 6, index, next, drops[6], waterShare, sedimentShare, sediment);
                 MoveWater(open7, 7, index, next, drops[7], waterShare, sedimentShare, sediment);
-                mCells[index].depth[next] += waterShare * depth;
-                if (sediment > 0.0f && cell->IsSlow())
+                mCells[index].depth[next] += depth / total * depth;
+                if (sediment > 0.0f && cell.IsSlow())
                 {
                     float deposit = std::min(sediment, kMaxDeposit);
-                    cTerrainVertex &vertex = mTerrain->mVertices[index];
-                    vertex.height += deposit;
+                    mTerrain->mVertices[index].height += deposit;
                     sediment -= deposit;
                 }
             }
         }
     }
     gCity->GetEstablished();
-    for (x = area->left; x <= area->right; x++)
+    for (int x = area->left; x <= area->right; x++)
     {
         for (int z = area->top; z <= area->bottom; z++)
         {
@@ -311,7 +316,7 @@ void cSTESurfaceWater::Simulate()
     mCurrent = next;
     if (next == 0)
     {
-        for (x = area->left; x <= area->right; x++)
+        for (int x = area->left; x <= area->right; x++)
         {
             for (int z = area->top; z <= area->bottom; z++)
             {
@@ -328,4 +333,6 @@ void cSTESurfaceWater::Simulate()
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
+// improves: 0073EF00
+// submitted: ploppable-llama
 // improves: 0073EF00
