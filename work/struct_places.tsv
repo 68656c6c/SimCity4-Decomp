@@ -12,7 +12,7 @@ rule	mem-offset-cast		2470
 rule	mem-offset-index		71
 rule	mem-offset-macro		712
 rule	name-generated		1582
-rule	note-tool-marker		10269
+rule	note-tool-marker		10270
 rule	obj-deleting-dtor		341
 rule	obj-static-guard		29
 rule	obj-this-adjust		991
@@ -1379,7 +1379,7 @@ cell	00986000	2960	10.8
 cell	00987000	4133	32.0
 cell	00988000	3192	18.8
 cell	00989000	3543	48.5
-cell	0098A000	3551	31.7
+cell	0098A000	3805	32.7
 cell	0098B000	3389	46.9
 cell	0098C000	3618	20.4
 cell	0098D000	3911	31.6

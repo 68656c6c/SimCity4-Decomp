@@ -62975,3 +62975,5 @@
 00B207E4 D ?service@?$cGZAllocatorServiceSTLAllocator@U?$_List_node@PAUcISC4Occupant_007A1A00@@@_STL@@@@0PAVcIGZAllocatorService@@A
 00B207E4 D ?service@?$cGZAllocatorServiceSTLAllocator@U?$_List_node@PAVcISC4Occupant@@@_STL@@@@0PAVcIGZAllocatorService@@A
 00B207E4 D ?service@?$cGZAllocatorServiceSTLAllocator@U?$_List_node@PAVcISC4Occupant_0071A860@@@_STL@@@@0PAVcIGZAllocatorService@@A
+0098A9A0 F ?Hue2RGB98A9A0@@YAHMMM@Z
+00ADABD0 D __real@405e000000000000
