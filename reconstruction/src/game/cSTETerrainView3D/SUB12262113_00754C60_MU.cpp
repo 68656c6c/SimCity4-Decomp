@@ -1,5 +1,6 @@
 #include <algorithm>
 #include "cISTETerrain.h"
+#include "SC4DrawContext.h"
 
 struct cTerrainVertex_00754C60
 {
@@ -17,14 +18,6 @@ struct cCellRect_00754C60
 	int bottom;
 };
 
-class SC4DrawContext_00754C60
-{
-public:
-	void SetVertexBuffer(int format, uint32_t count, const void *vertices);
-	void SetIndexBuffer(int count, const void *indices);
-	void DrawPrimsIndexed(int primType, int first, int count);
-};
-
 extern int DAT_00b4c74c_00754C60;                // vertices per row
 extern int DAT_00b4c750_00754C60;                // number of rows
 extern cTerrainVertex_00754C60 *DAT_00b4c758_00754C60;    // terrain vertices
@@ -33,8 +26,8 @@ extern bool *DAT_00b4c6d0_00754C60;              // per-row flags, meaning unkno
 extern bool *DAT_00b4c6cc_00754C60;              // per-row flags, meaning unknown
 extern int *DAT_00b4c6d8_00754C60;               // first column of each row
 extern int *DAT_00b4c6d4_00754C60;               // end column of each row
-extern uint8_t DAT_00b4c6dc_00754C60[];          // quad indices, one diagonal
-extern uint8_t DAT_00b4c6e8_00754C60[];          // quad indices, the other diagonal
+extern unsigned short DAT_00b4c6dc_00754C60[];          // quad indices, one diagonal
+extern unsigned short DAT_00b4c6e8_00754C60[];          // quad indices, the other diagonal
 
 // (not std::min: the original tests a < b)
 template <class T> inline const T &Min_00754C60(const T &a, const T &b) { return a < b ? a : b; }
@@ -52,7 +45,7 @@ inline void GetClampedVertex_00754C60(cTerrainVertex_00754C60 &vertex, const cTe
 class cSTETerrainView3D_00754C60
 {
 public:
-	void DrawCells(const cCellRect_00754C60 &cells, SC4DrawContext_00754C60 *drawContext);
+	void DrawCells(const cCellRect_00754C60 &cells, SC4DrawContext *drawContext);
 
 	uint8_t pad_0x00[0x20];
 	cISTETerrain *mTerrain;   // +0x20
@@ -62,7 +55,7 @@ public:
 };
 
 #pragma code_seg(".text$00754C60")
-void cSTETerrainView3D_00754C60::DrawCells(const cCellRect_00754C60 &cells, SC4DrawContext_00754C60 *drawContext)
+void cSTETerrainView3D_00754C60::DrawCells(const cCellRect_00754C60 &cells, SC4DrawContext *drawContext)
 {
 	int cornerOffsets[4] = { 0, 1, DAT_00b4c74c_00754C60, DAT_00b4c74c_00754C60 + 1 };
 	cTerrainVertex_00754C60 corners[4];

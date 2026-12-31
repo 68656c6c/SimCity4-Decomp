@@ -2,6 +2,7 @@
 #include "cS3DVector3.h"
 #include "cISC4Occupant.h"
 #include "cISC4PropManager.h"
+#include "SC4DrawContext.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -24,16 +25,11 @@ private:
 	char pad_0x04[0xb8];
 };
 
-struct SC4DrawContext_004BD890
-{
-	char pad_0x00[0x18];
-	int rotation;                                                           // +0x18
-};
 class cISC43DRender_004BD890
 {
 public:
 	V4 V4 V1 V1
-	virtual SC4DrawContext_004BD890 *GetDrawContext();                              // +0x28
+	virtual SC4DrawContext *GetDrawContext();                              // +0x28
 	V16 V16 V16 V1
 	virtual bool PickTerrain(int x, int y, cS3DVector3 *position, bool, bool); // +0xf0
 };

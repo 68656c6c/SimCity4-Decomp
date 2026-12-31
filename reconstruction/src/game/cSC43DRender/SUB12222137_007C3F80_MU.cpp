@@ -1,4 +1,5 @@
 #include "cS3DVector3.h"
+#include "SC4DrawContext.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -35,29 +36,6 @@ public:
 	char pad_0x108[0x120];
 	bool mbSubViewport;     // +0x228
 	int mSubLeft, mSubTop, mSubRight, mSubBottom;  // +0x22C
-};
-
-class SC4DrawContext_007C3F80
-{
-public:
-	uint8_t GetColorMask();                              // 0x007D2A10
-	void SetColorMask(uint8_t mask);                     // 0x007D30D0
-	void SetDepthOffset(int offset);                     // 0x007D4480
-	void EnableBlend(bool enable);                       // 0x007D3E90
-	void EnableDepthTest(bool enable);                   // 0x007D2760
-	void EnableDepthWrite(bool enable);                  // 0x007D27B0
-	void SetDepthFunc(uint32_t function);                // 0x007D28A0
-	void SetFlag_007D2800(bool enable);                  // 0x007D2800
-	void EnableTexture(bool enable, int stage);          // 0x007D3EF0
-	void EnableLighting(bool enable);                    // 0x007D4010
-	void SetTextureTransform(bool enable, int stage);    // 0x007D40B0
-	void SetTexture(uint32_t texture, int stage);        // 0x007D4070
-	void SetTextureFilter(int mag, int min, int stage);  // 0x007D4280
-	void SetTextureWrap(int u, int v, int stage);        // 0x007D41E0
-	void DrawPrimitives(int type, int first, int count); // 0x007FC2D0
-
-	char pad_0x00[0x14];
-	int mZoom;                                           // +0x14
 };
 
 class cIGZGDriver
@@ -123,7 +101,7 @@ private:
 	float mGroundDepth;              // +0x110
 	cS3DCamera_007C3F80 *mCamera;             // +0x114
 	char pad_0x118[4];
-	SC4DrawContext_007C3F80 *mDrawContext;    // +0x11C
+	SC4DrawContext *mDrawContext;    // +0x11C
 	char pad_0x120[0x88];
 	float mClearColor[4];            // +0x1A8
 };
@@ -133,28 +111,28 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 {
 	if (mbDrawBackground && mBackgroundTexture && mCamera->IsValid())
 	{
-		uint8_t colorMask = mDrawContext->GetColorMask();
+		bool lighting = mDrawContext->GetLighting();
 		if (mViewUtilities->mSettings->mbColorMask)
-			mDrawContext->SetColorMask(0);
+			mDrawContext->SetLighting(false);
 		mDrawContext->SetDepthOffset(0);
 		if (mbBackgroundInWorld)
 		{
-			int tileSize = kTileSize_007C3F80[mDrawContext->mZoom];
-			mDrawContext->EnableBlend(false);
+			int tileSize = kTileSize_007C3F80[mDrawContext->zoom];
+			mDrawContext->EnableAlphaTestFlag(false);
 			if (mCamera->mbSubViewport)
 			{
 				cRect_007C3F80 area(mCamera->mSubLeft, mCamera->mSubTop, mCamera->mSubRight, mCamera->mSubBottom);
 				DrawViewportRectangle_007C3F80(area, mClearColor, true, false);
-				mDrawContext->EnableDepthTest(true);
-				mDrawContext->EnableDepthWrite(true);
+				mDrawContext->EnableColorMaskFlag(true);
+				mDrawContext->EnableDepthTestFlag(true);
 				mDrawContext->SetDepthFunc(3);
 			}
 			else
 			{
-				mDrawContext->SetFlag_007D2800(true);
+				mDrawContext->EnableDepthMaskFlag(true);
 				gDriver_007C3F80->Clear(0x1000);
-				mDrawContext->EnableDepthTest(true);
-				mDrawContext->EnableDepthWrite(false);
+				mDrawContext->EnableColorMaskFlag(true);
+				mDrawContext->EnableDepthTestFlag(false);
 			}
 			Set3DCameraView_007C3F80();
 
@@ -164,13 +142,13 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 			GetBounds_007C3F80(corners, 4, &low, &high);
 			if (everything || low.x < 0.0f || high.x > mGroundWidth || low.y < 0.0f || high.y > mGroundDepth)
 			{
-				mDrawContext->SetFlag_007D2800(false);
-				mDrawContext->EnableTexture(true, 0);
-				mDrawContext->EnableLighting(false);
-				mDrawContext->SetTextureTransform(true, 0);
+				mDrawContext->EnableDepthMaskFlag(false);
+				mDrawContext->EnableTextureStateFlag(true, 0);
+				mDrawContext->EnableBlendStateFlag(false);
+				mDrawContext->SetTexEnvMode(1, 0);
 				mDrawContext->SetTexture(mBackgroundTexture, 0);
-				mDrawContext->SetTextureFilter(1, 1, 0);
-				mDrawContext->SetTextureWrap(3, 3, 0);
+				mDrawContext->SetTexFiltering(1, 1, 0);
+				mDrawContext->SetTexWrapModes(3, 3, 0);
 				cTexturedVertex_007C3F80 vertices[4];
 				gDriver_007C3F80->InterleavedArrays(2, sizeof(cTexturedVertex_007C3F80), vertices);
 				vertices[0].y = vertices[1].y = vertices[2].y = vertices[3].y = 0.0f;
@@ -207,7 +185,7 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 							vertices[2].z = (float)z;
 							vertices[3].x = (float)(x + tileSize);
 							vertices[3].z = (float)(z + tileSize);
-							mDrawContext->DrawPrimitives(1, 0, 4);
+							mDrawContext->DrawPrims(1, 0, 4);
 						}
 					}
 				}
@@ -260,23 +238,23 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 			vertices[3].u = (float)columns;
 			vertices[3].v = (float)rows;
 
-			mDrawContext->EnableDepthTest(true);
-			mDrawContext->SetFlag_007D2800(true);
-			mDrawContext->EnableDepthWrite(true);
+			mDrawContext->EnableColorMaskFlag(true);
+			mDrawContext->EnableDepthMaskFlag(true);
+			mDrawContext->EnableDepthTestFlag(true);
 			mDrawContext->SetDepthFunc(7);
-			mDrawContext->EnableTexture(true, 0);
-			mDrawContext->EnableLighting(false);
-			mDrawContext->EnableBlend(false);
-			mDrawContext->SetTextureTransform(true, 0);
+			mDrawContext->EnableTextureStateFlag(true, 0);
+			mDrawContext->EnableBlendStateFlag(false);
+			mDrawContext->EnableAlphaTestFlag(false);
+			mDrawContext->SetTexEnvMode(1, 0);
 			mDrawContext->SetTexture(mBackgroundTexture, 0);
-			mDrawContext->SetTextureFilter(1, 1, 0);
-			mDrawContext->SetTextureWrap(3, 3, 0);
+			mDrawContext->SetTexFiltering(1, 1, 0);
+			mDrawContext->SetTexWrapModes(3, 3, 0);
 			Set2DCameraView_007C3F80();
 			gDriver_007C3F80->InterleavedArrays(2, sizeof(cTexturedVertex_007C3F80), vertices);
-			mDrawContext->DrawPrimitives(1, 0, 4);
+			mDrawContext->DrawPrims(1, 0, 4);
 		}
 		if (mViewUtilities->mSettings->mbColorMask)
-			mDrawContext->SetColorMask(colorMask);
+			mDrawContext->SetLighting(lighting);
 	}
 	else
 	{
@@ -294,13 +272,13 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 		}
 		else if (outsideCity && !field_0x62)
 		{
-			mDrawContext->EnableDepthTest(true);
-			mDrawContext->SetFlag_007D2800(true);
+			mDrawContext->EnableColorMaskFlag(true);
+			mDrawContext->EnableDepthMaskFlag(true);
 			gDriver_007C3F80->Clear(0x5000);
 		}
 		else
 		{
-			mDrawContext->SetFlag_007D2800(true);
+			mDrawContext->EnableDepthMaskFlag(true);
 			gDriver_007C3F80->Clear(0x1000);
 		}
 	}

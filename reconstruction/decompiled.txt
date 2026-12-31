@@ -30720,7 +30720,7 @@
 00A40D90 220 text  # ?idctcol_A40D90_00A40BE0@@YAXPAF@Z  src/icl/_unsorted/SUB12111801_00A40BE0_MU.cpp
 00A42110 150 text  # ?gimex_A42110_00A42110@@YAXXZ  src/icl/_unsorted/SUB12111801_00A42110_MU.cpp
 005D2410 135 text  # ?Init@C_005D2410@@QAE_NPAUSrc_005D2410@@I_N@Z  src/game/_unsorted/SUB12111820_005D2410_M.cpp
-0075D330 1AA text  # ?DrawEdge2@cSC4LavaView_0075D330@@QAEXHHHPAVSC4DrawContext_0075D330@@@Z  src/game/_unsorted/SUB12111820_0075D330_MU.cpp
+0075D330 1AA text  # ?DrawEdge2@cSC4LavaView_0075D330@@QAEXHHHPAVSC4DrawContext@@@Z  src/game/_unsorted/SUB12111820_0075D330_MU.cpp
 0085B120 9E text  # _FUN_0085B120  src/game/_unsorted/SUB12112103_0085B120_M.cpp
 0085C2F0 A8 text  # _FUN_0085C2F0  src/game/_unsorted/SUB12112103_0085C2F0_M.cpp
 00A72040 C text  # _$E1  src/game/_unsorted/SUB12112103_00A72040_M.cpp
@@ -31675,7 +31675,7 @@
 00677210 7B text  # ?Add@C_7210_00677210@@UAEXPBD@Z  src/game/_unsorted/SUB12131207_00677210_MU.cpp
 00707780 1CB text  # ?Init@cSC4TractDeveloper_7780_00707780@@QAE_NXZ  src/game/cSC4TractDeveloper/SUB12131207_00707780_MU.cpp
 00A89788 13 rdata  # ??_C@_0BD@BLKMIDBK@cSC4TractDeveloper?$AA@  src/game/cSC4TractDeveloper/SUB12131207_00707780_MU.cpp
-0075D190 19D text  # ?DrawEdge@cSC4LavaView_0075D190@@QAEXHHHPAVSC4DrawContext_0075D190@@@Z  src/game/cSC4LavaView/SUB12131207_0075D190_MU.cpp
+0075D190 19D text  # ?DrawEdge@cSC4LavaView_0075D190@@QAEXHHHPAVSC4DrawContext@@@Z  src/game/cSC4LavaView/SUB12131207_0075D190_MU.cpp
 007A12D0 35 text  # ?Push@T365o_007A12D0@@QAEXUQ271_005BFE60_007A12D0@@@Z  src/game/_unsorted/SUB12131207_007A12D0_MU.cpp
 007B0E60 FF text  # ?_M_insert_overflow@?$vector@UE7B0@@V?$allocator@UE7B0@@@_STL@@@_STL@@IAEXPAUE7B0@@ABU3@ABU__false_type@2@I_N@Z  src/game/std/SUB12131207_007B0E60_M.cpp
 007B51D0 130 text  # ?_M_fill_insert@?$vector@UE51@@V?$allocator@UE51@@@_STL@@@_STL@@QAEXPAUE51@@IABU3@@Z  src/game/std/SUB12131207_007B51D0_M.cpp
@@ -33487,7 +33487,7 @@
 00A98FB0 4 rdata  # __real@c1800000  src/game/cSTETerrain/SUB12220154_00742FC0_MU.cpp
 0074BAD0 301 text  # ?UpdateWaveProducers@cSTETerrain_0074BAD0@@UAEXXZ  src/game/cSTETerrain/SUB12220154_0074BAD0_MU.cpp
 0074D5A0 190 text  # ?ParseValueRow_0074D5A0@@YAXABVcIGZString@@ABVcRZString@@H@Z  src/game/_unsorted/SUB12220154_0074D5A0_MU.cpp
-007543C0 1F6 text  # ?DrawTerrainMeshSubsetInViewFrustum@cSTETerrainView3D_007543C0@@QAEXUcRZRect@@PAUSC4DrawContext_007543C0@@@Z  src/game/cSTETerrainView3D/SUB12220154_007543C0_MU.cpp
+007543C0 1F6 text  # ?DrawTerrainMeshSubsetInViewFrustum@cSTETerrainView3D_007543C0@@QAEXUcRZRect@@PAVSC4DrawContext@@@Z  src/game/cSTETerrainView3D/SUB12220154_007543C0_MU.cpp
 007558B0 2A4 text  # ?DoLighting_007558B0_007558B0@@YAXXZ  src/game/cSTETerrainView3D/SUB12220154_007558B0_MU.cpp
 00AB43DC 4 rdata  # __real@428c0000  src/game/cSTETerrainView3D/SUB12220154_007558B0_MU.cpp
 00AB43E0 4 rdata  # __real@3c6a0ea1  src/game/cSTETerrainView3D/SUB12220154_007558B0_MU.cpp
@@ -33910,7 +33910,7 @@
 00AB3B70 4 rdata  # __real@40490fdb  src/game/std/SUB12222137_00749C40_MU.cpp
 00AB3B74 4 rdata  # __real@40c90fdb  src/game/std/SUB12222137_00749C40_MU.cpp
 0074A220 16D text  # ?CreateFlatAreas@cSTETerrain_0074A220@@QAEX_N@Z  src/game/cSTETerrain/SUB12222137_0074A220_MU.cpp
-00754F10 2A7 text  # ?DrawCells@cSTETerrainView3D_00754F10@@QAEXABUcCellRect_00754F10@@PAVSC4DrawContext_00754F10@@@Z  src/game/cSTETerrainView3D/SUB12222137_00754F10_MU.cpp
+00754F10 2A7 text  # ?DrawCells@cSTETerrainView3D_00754F10@@QAEXABUcCellRect_00754F10@@PAVSC4DrawContext@@@Z  src/game/cSTETerrainView3D/SUB12222137_00754F10_MU.cpp
 00756350 19C text  # ?UpdateLevelCellsFromTerrain@cSTETerrainView3D_00756350@@SGXHHH@Z  src/game/cSTETerrainView3D/SUB12222137_00756350_MU.cpp
 0075BBE0 124 text  # ?_M_fill_insert@?$vector@V?$list@UTerrainListEntry@@V?$allocator@UTerrainListEntry@@@_STL@@@_STL@@V?$allocator@V?$list@UTerrainListEntry@@V?$allocator@UTerrainListEntry@@@_STL@@@_STL@@@2@@_STL@@QAEXPAV?$list@UTerrainListEntry@@V?$allocator@UTerrainListEntry@@@_STL@@@2@IABV32@@Z  src/game/std/SUB12222137_0075BBE0_M.cpp
 0076BE70 A9C text  # ?RefreshGraph@cSC4GraphsViewWinProc_0076BE70@@QAEXXZ  src/game/cSC4GraphsViewWinProc/SUB12222137_0076BE70_MU.cpp
@@ -34587,8 +34587,8 @@
 00AB3EA8 9 rdata  # ??_C@_08ONIJGGEE@LowCliff?$AA@  src/game/cSTETerrain/SUB12262113_0074C800_MU.cpp
 00AB3EB4 A rdata  # ??_C@_09OPHCGNLG@HighCliff?$AA@  src/game/cSTETerrain/SUB12262113_0074C800_MU.cpp
 00AB3EC0 D rdata  # ??_C@_0N@KAEKNONI@MiscTextures?$AA@  src/game/cSTETerrain/SUB12262113_0074C800_MU.cpp
-00754C60 2A7 text  # ?DrawCells@cSTETerrainView3D_00754C60@@QAEXABUcCellRect_00754C60@@PAVSC4DrawContext_00754C60@@@Z  src/game/cSTETerrainView3D/SUB12262113_00754C60_MU.cpp
-0075B790 2F5 text  # ?DrawTerrainSurfaceRowsWithVertBufExtension@cSTETerrainView3D_0075B790@@QAEXPAVSC4DrawContext_0075B790@@PAVcSTEVertBufExtn_0075B790@@ABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z  src/game/cSTETerrainView3D/SUB12262113_0075B790_MU.cpp
+00754C60 2A7 text  # ?DrawCells@cSTETerrainView3D_00754C60@@QAEXABUcCellRect_00754C60@@PAVSC4DrawContext@@@Z  src/game/cSTETerrainView3D/SUB12262113_00754C60_MU.cpp
+0075B790 2F5 text  # ?DrawTerrainSurfaceRowsWithVertBufExtension@cSTETerrainView3D_0075B790@@QAEXPAVSC4DrawContext@@PAVcSTEVertBufExtn_0075B790@@ABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z  src/game/cSTETerrainView3D/SUB12262113_0075B790_MU.cpp
 00766680 67F text  # ?UpdateLoans@cSC4BudgetUIWinProc_00766680@@QAEXXZ  src/game/std/SUB12262113_00766680_MU.cpp
 00767270 71F text  # ?CalculateValues@cSC4BudgetUIWinProc_00767270@@QAEXXZ  src/game/cSC4BudgetUIWinProc/SUB12262113_00767270_MU.cpp
 00770740 CF8 text  # ?updateBodyTextCtrl@cSC4MySimWinProc_00770740@@QAEXXZ  src/game/cSC4MySimWinProc/SUB12262113_00770740_MU.cpp
@@ -35770,7 +35770,7 @@
 00582600 314 text  # ?SetTransforms@cSC4DecalEffect_00582600@@UAEXABUcS3DTransform_00582600@@0@Z  src/game/_unsorted/SUB12270351_00582600_MU.cpp
 00582FE0 149 text  # ??0cSC4DecalDescription_00582FE0@@QAE@XZ  src/game/cSC4DecalDescription/SUB12270351_00582FE0_MU.cpp
 00583B10 F5 text  # ?IsObstacle@cSC4ObstacleFilter_00583B10@@SA_NPAVcISC4Occupant@@@Z  src/game/_unsorted/SUB12270351_00583B10_MU.cpp
-00583C10 C9 text  # ?Update@cSC4DynamicParticleSystem_00583C10@@QAE_NPAVSC4DrawContext_00583C10@@@Z  src/game/cSC4DynamicParticleSystem/SUB12270351_00583C10_MU.cpp
+00583C10 C9 text  # ?Update@cSC4DynamicParticleSystem_00583C10@@QAE_NPAVSC4DrawContext@@@Z  src/game/cSC4DynamicParticleSystem/SUB12270351_00583C10_MU.cpp
 00584BB0 55C text  # ?AddCells@cObstacleGrid_00584BB0@@QAEXHHH@Z  src/game/cObstacleGrid/SUB12270351_00584BB0_MU.cpp
 00585190 319 text  # ?Start@cSC4DynamicParticleEffect_00585190@@UAEXH@Z  src/game/cSC4DynamicParticleEffect/SUB12270351_00585190_MU.cpp
 00A9EFA0 7 rdata  # ??_C@_06KNBGEHJK@_slave?$AA@  src/game/cSC4DynamicParticleEffect/SUB12270351_00585190_MU.cpp
@@ -35983,7 +35983,7 @@
 00AA8EA8 9 rdata  # ??_C@_08HMKBFHBJ@Ordering?$AA@  src/game/anonymous_namespace/SUB12270351_00641A50_M.cpp
 00644B20 41F text  # ?CanTilesBeSupportedOnTerrain@cSC4NetworkTool_00644B20@@QAE_NH@Z  src/game/cSC4NetworkTool/SUB12270351_00644B20_MU.cpp
 00647BB0 10B text  # ??A?$hash_map@IUcSC4NetworkCellInfo@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUcSC4NetworkCellInfo@@@_STL@@@3@@_STL@@QAEAAUcSC4NetworkCellInfo@@ABI@Z  src/game/std/SUB12270351_00647BB0_M.cpp
-0064B750 446 text  # ?DrawPowerlines@cSC4PowerPoleOccupant_0064B750@@QAEXPAVSC4DrawContext_0064B750@@@Z  src/game/cSC4PowerPoleOccupant/SUB12270351_0064B750_MU.cpp
+0064B750 446 text  # ?DrawPowerlines@cSC4PowerPoleOccupant_0064B750@@QAEXPAVSC4DrawContext@@@Z  src/game/cSC4PowerPoleOccupant/SUB12270351_0064B750_MU.cpp
 0064C2C0 1AF text  # ?AddWallQuad@cSC4PowerPoleOccupant_0064C2C0@@QAEXHHPAV?$vector@UWallVertex_0064C2C0@@V?$allocator@UWallVertex_0064C2C0@@@_STL@@@_STL@@@Z  src/game/cSC4PowerPoleOccupant/SUB12270351_0064C2C0_MU.cpp
 0064C800 420 text  # ?Draw@PPOcc_0064C800@@UAEHPAUDCtx_0064C800@@_N@Z  src/game/cSC4PowerPoleOccupant/SUB12270351_0064C800_MU.cpp
 0064DB30 212 text  # ??0cSC4PowerPoleOccupant_0064DB30@@QAE@XZ  src/game/cSC4PowerPoleOccupant/SUB12270351_0064DB30_MU.cpp
@@ -36095,13 +36095,13 @@
 00747510 170 text  # ?StartFlood@cSTETerrain_00747510@@QAE_NMMM@Z  src/game/cSTETerrain/SUB12270351_00747510_MU.cpp
 00751540 A0 text  # ??A?$hash_map@IUcSelectedCell@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUcSelectedCell@@@_STL@@@3@@_STL@@QAEAAUcSelectedCell@@ABI@Z  src/game/std/SUB12270351_00751540_M.cpp
 00753E00 3BA text  # ?DrawSideCliffs@cSTETerrainView3D_00753E00@@QAE_NPAVSC4DrawContext_00753E00@@@Z  src/game/cSTETerrainView3D/SUB12270351_00753E00_MU.cpp
-007541C0 1F5 text  # ?DrawTerrainMeshSubsetInDrawFrustum@cSTETerrainView3D_007541C0@@QAEXUcRZRect@@PAUSC4DrawContext_007541C0@@@Z  src/game/cSTETerrainView3D/SUB12270351_007541C0_MU.cpp
+007541C0 1F5 text  # ?DrawTerrainMeshSubsetInDrawFrustum@cSTETerrainView3D_007541C0@@QAEXUcRZRect@@PAVSC4DrawContext@@@Z  src/game/cSTETerrainView3D/SUB12270351_007541C0_MU.cpp
 007545C0 344 text  # ?DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum@cSTETerrainView3D_007545C0@@QAEXPAUSC4DrawContext_007545C0@@PAVcSTEVertBufExtn_007545C0@@UcRZRect@@@Z  src/game/cSTETerrainView3D/SUB12270351_007545C0_MU.cpp
 00754910 344 text  # ?DrawTerrainLayer@cSTETerrainView3D_00754910@@QAEXPAUSC4DrawContext_00754910@@PAVcSTETerrainTextureLayer_00754910@@UcRZRect@@@Z  src/game/cSTETerrainView3D/SUB12270351_00754910_MU.cpp
 00755B60 E7 text  # ?FUN_00755b60_00755B60@@YAXHHMM@Z  src/game/cSTETerrainView3D/SUB12270351_00755B60_MU.cpp
 00756080 6C text  # ?SetWaterGlareStatus@cSTETerrainView3D_00756080@@UAEX_N@Z  src/game/cSTETerrainView3D/SUB12270351_00756080_MU.cpp
-0075CED0 177 text  # ?Draw@LavaGrid_0075CED0@@QAEXPAVSC4DrawContext_0075CED0@@@Z  src/game/cSTEVolcanoLava/SUB12270351_0075CED0_MU.cpp
-0075D050 131 text  # ?DrawSurface@cSTEVolcanoLava_0075D050@@QAEXPAVSC4DrawContext_0075D050@@PAVcSTEVertBufExtn_0075D050@@@Z  src/game/cSTEVolcanoLava/SUB12270351_0075D050_MU.cpp
+0075CED0 177 text  # ?Draw@LavaGrid_0075CED0@@QAEXPAVSC4DrawContext@@@Z  src/game/cSTEVolcanoLava/SUB12270351_0075CED0_MU.cpp
+0075D050 131 text  # ?DrawSurface@cSTEVolcanoLava_0075D050@@QAEXPAVSC4DrawContext@@PAVcSTEVertBufExtn_0075D050@@@Z  src/game/cSTEVolcanoLava/SUB12270351_0075D050_MU.cpp
 0075EDC0 147 text  # ?AddDecal@cSTEVolcanoLava_0075EDC0@@QAEXHH@Z  src/game/cSTEVolcanoLava/SUB12270351_0075EDC0_MU.cpp
 007609B0 458 text  # ?UpdateBounds@cSC4TerrainMeshOwner_007609B0@@QAEXAAUcTerrainMesh_007609B0@@@Z  src/game/cSTEWaterRipple/SUB12270351_007609B0_MU.cpp
 00B0D7CC 4 data  # _DAT_00b0d7cc  src/game/cSTEWaterRipple/SUB12270351_007609B0_MU.cpp
@@ -37840,8 +37840,8 @@
 007B3E80 20D text  # ?ScrollTo@cSC4TiledScrollingCanvas_007B3E80@@QAEXHH@Z  src/game/cSC4TiledScrollingCanvas/SUB12271609_007B3E80_MU.cpp
 007C1670 1D6 text  # ?SetBMPFromFile@cWinBMPView_007C1670@@UAE_NABVcIGZString@@@Z  src/game/cWinBMPView/SUB12271609_007C1670_MU.cpp
 007CC990 256 text  # ??0cSC4CameraControl_007CC990@@QAE@XZ  src/game/cSC4CameraControl/SUB12271609_007CC990_MU.cpp
-007DD0D0 2B6 text  # ?DrawArrowhead@cSC4PathView_007DD0D0@@QAE_NPAVSC4DrawContext_007DD0D0@@AAUcS3DVector3_007DD0D0@@ABU3@I@Z  src/game/cSC4PathView/SUB12271609_007DD0D0_MU.cpp
-007DD410 4AA text  # ?DrawPath@cSC4PathView_007DD0D0@@QAEXPAVSC4DrawContext_007DD0D0@@PAUtPath_007DD0D0@@@Z  src/game/cSC4PathView/SUB12271609_007DD0D0_MU.cpp
+007DD0D0 2B6 text  # ?DrawArrowhead@cSC4PathView_007DD0D0@@QAE_NPAVSC4DrawContext@@AAUcS3DVector3_007DD0D0@@ABU3@I@Z  src/game/cSC4PathView/SUB12271609_007DD0D0_MU.cpp
+007DD410 4AA text  # ?DrawPath@cSC4PathView_007DD0D0@@QAEXPAVSC4DrawContext@@PAUtPath_007DD0D0@@@Z  src/game/cSC4PathView/SUB12271609_007DD0D0_MU.cpp
 00ABB628 8 rdata  # __real@4012000000000000  src/game/cSC4PathView/SUB12271609_007DD0D0_MU.cpp
 007F58E0 404 text  # ?DoMessage@cSC4View3DWin_007F58E0@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z  src/game/cSC4View3DWin/SUB12271609_007F58E0_MU.cpp
 007FEA90 2BD text  # ?Draw@cS3DModelInstanceAnimatedSprite_007FEA90@@UAEIPAVSC4DrawContext_007FEA90@@_N@Z  src/game/cS3DModelInstanceAnimatedSprite/SUB12271609_007FEA90_MU.cpp
@@ -37925,7 +37925,7 @@
 00ADB224 18 rdata  # ??_C@_0BI@CCKODLAG@SimGLRef?4dll?0?5?5C4554841?$AA@  src/game/cGZGraphicSystem/SUB12192322_00990210_MU.cpp
 00ADB23C 11 rdata  # ??_C@_0BB@GFMMGILA@Graphics?5Drivers?$AA@  src/game/cGZGraphicSystem/SUB12192322_00990210_MU.cpp
 00ADB250 F rdata  # ??_C@_0P@PGCMKKFL@GZGraphic2?4ini?$AA@  src/game/cGZGraphicSystem/SUB12192322_00990210_MU.cpp
-005A77F0 10C1 text  # ?RenderActiveParticlesVB@cSC4GeometrySourcedParticlesEffect_005A77F0@@QAEXPAVSC4DrawContext_005A77F0@@@Z  src/game/cSC4GeometrySourcedParticlesEffect/SUB12271609_005A77F0_MU.cpp
+005A77F0 10C1 text  # ?RenderActiveParticlesVB@cSC4GeometrySourcedParticlesEffect_005A77F0@@QAEXPAVSC4DrawContext@@@Z  src/game/cSC4GeometrySourcedParticlesEffect/SUB12271609_005A77F0_MU.cpp
 00AA0B24 4 rdata  # __real@47400000  src/game/cSC4GeometrySourcedParticlesEffect/SUB12271609_005A77F0_MU.cpp
 00AA0B2C 4 rdata  # __real@40c90fdb  src/game/cSC4GeometrySourcedParticlesEffect/SUB12271609_005A77F0_MU.cpp
 00AA0B30 C rdata  # .rdata  src/game/cSC4GeometrySourcedParticlesEffect/SUB12271609_005A77F0_MU.cpp
@@ -40670,7 +40670,7 @@
 005F4BA0 162 text  # ?SetDynamic@cSC4SignpostOccupant_005F4BA0@@UAEX_N@Z  src/game/cSC4SignpostOccupant/SUB12291748_005F4BA0_MU.cpp
 007103B0 EA text  # ?GetTravelTimeRatio@cSC4TrafficSimulator_007103B0@@QBEMHHH@Z  src/game/cSC4TrafficSimulator/SUB12291748_007103B0_MU.cpp
 0072C8E0 1F8 text  # ?CreateAllLots@cSC4ZoneDeveloper_0072C8E0@@QAEXXZ  src/game/cSC4LotManager/SUB12291748_0072C8E0_MU.cpp
-0075B460 326 text  # ?DrawTerrainSurfaceRows@cSTETerrainView3D_0075B460@@QAEXPAVSC4DrawContext_0075B460@@ABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z  src/game/cSTETerrainView3D/SUB12291748_0075B460_MU.cpp
+0075B460 326 text  # ?DrawTerrainSurfaceRows@cSTETerrainView3D_0075B460@@QAEXPAVSC4DrawContext@@ABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z  src/game/cSTETerrainView3D/SUB12291748_0075B460_MU.cpp
 00822DF0 131 text  # ?ParseURLFTP@cRZURL_00822DF0@@QAE_NAAVcRZString@@@Z  src/game/cRZURL/SUB12291748_00822DF0_MU.cpp
 00888820 20C text  # ?LookupDriverVersion_00888820@@YA_NPAUsDeviceIdentifier_00888820@@@Z  src/game/_unsorted/SUB12291748_00888820_MU.cpp
 00913F1A E7 text  # ?GetIndexOfSwitch@cRZCmdLine_00913F1A@@UBEHDH@Z  src/o1/cRZCmdLine/SUB12291748_00913F1A_MU.cpp

@@ -6,6 +6,7 @@
 #pragma intrinsic(sqrt)
 #include "cS3DVector3.h"
 #include "cS3DVector2.h"
+#include "SC4DrawContext.h"
 
 typedef unsigned int uint32_t;
 
@@ -29,17 +30,11 @@ struct sTextureBinding_0064B750 { uint32_t *texture; };
 typedef std::hash_map<unsigned long, sTextureBinding_0064B750 *> tTextureMap_0064B750;
 extern tTextureMap_0064B750 DAT_00b46784_0064B750;                                // textures by instance
 extern std::vector<float> DAT_00b46798_0064B750;                         // line width per zoom level
-class SC4DrawContext_0064B750
-{
-public:
-	void SetTexture(uint32_t texture, int stage);                                           // 0x7D4070
-	void DrawPrims(int primitive, int format, int count, const sTexturedVertex_0064B750 *vertices);  // 0x7D2990
-};
 class cSC4PowerPoleOccupant_0064B750
 {
 public:
 	virtual void QueryInterface();
-	void DrawPowerlines(SC4DrawContext_0064B750 *context);
+	void DrawPowerlines(SC4DrawContext *context);
 private:
 	char pad_0x04[0xac - 0x04];
 	std::vector<tPoleConnection_0064B750> mConnections;                  // +0xac
@@ -47,7 +42,7 @@ private:
 	uint32_t mZoom;                                             // +0xc4
 };
 #pragma code_seg(".text$0064B750")
-void cSC4PowerPoleOccupant_0064B750::DrawPowerlines(SC4DrawContext_0064B750 *context)
+void cSC4PowerPoleOccupant_0064B750::DrawPowerlines(SC4DrawContext *context)
 {
 	if (DAT_00b46798_0064B750[mZoom] <= 0.0f)
 		return;

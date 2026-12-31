@@ -1,3 +1,4 @@
+
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
@@ -8,6 +9,7 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZTimer.h"
+#include "SC4DrawContext.h"
 // cSC43DRender_007C9B10::cSC43DRender_007C9B10 (007C9B10)
 struct cISC43DRender_007C9B10                   // vtable 0xABAB60
 {
@@ -44,7 +46,6 @@ struct cIThirdInterface_007C9B10                // vtable 0xABAB38
     virtual void vfn_c_0x0c_007C9B10() = 0; virtual void vfn_c_0x10_007C9B10() = 0; virtual void vfn_c_0x14_007C9B10() = 0;
 };
 class cSC4Camera_007C9B10 { public: cSC4Camera_007C9B10(); char pad_0x000[0x470]; };        // 0x7F6DF0
-class SC4DrawContext_007C9B10 { public: SC4DrawContext_007C9B10(); char pad_0x000[0x200]; }; // 0x7D5F10
 struct ViewRect_007C9B10
 {
     int left, top, right, bottom;
@@ -121,7 +122,7 @@ public:
     float field_0x10c_007C9B10, field_0x110_007C9B10;
     cSC4Camera_007C9B10 *camera_007C9B10;                // +0x114
     int field_0x118_007C9B10;
-    SC4DrawContext_007C9B10 *drawContext_007C9B10;       // +0x11c
+    SC4DrawContext *drawContext_007C9B10;       // +0x11c
     void *grid;                        // +0x120
     int field_0x124_007C9B10, field_0x128_007C9B10, field_0x12c_007C9B10, field_0x130_007C9B10;
     std::vector<int> drawLists[3];     // +0x134
@@ -188,7 +189,7 @@ cSC43DRender_007C9B10::cSC43DRender_007C9B10()
     for (int i = 0; i < 4; ++i)
         field_0x70[i] = 0;
     camera_007C9B10 = new cSC4Camera_007C9B10;
-    drawContext_007C9B10 = new SC4DrawContext_007C9B10;
+    drawContext_007C9B10 = new SC4DrawContext;
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
