@@ -5205,3 +5205,4 @@
 00000000 D ?gFlammabilitySimulator@@3PAVcISC4FlammabilitySimulator@@A
 00000000 D ?gPollutionSimulator@@3PAVcISC4PollutionSimulator@@A
 00000000 D ?gPowerSimulator@@3PAVcISC4PowerSimulator@@A
+00000000 D ?LinkPoles@cSC4PowerLineTool@@QAEXPAUcPoleInfo@@0H@Z

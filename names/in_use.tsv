@@ -5529,3 +5529,4 @@ date	function	new	original	grade
 2026-12-31	004CF2B0	cSC4ViewInputControlQuery::DescribePopulation	cSC4ViewInputControlQuery::DescribePopulation	certain
 2026-12-31	004D4140	cSC4ViewInputControlQuery::DescribePick	cSC4ViewInputControlQuery::DescribePick	certain
 2026-12-31	0062EEB0	cSC4NetworkTool::InsertBridgePiece	cSC4NetworkTool::InsertBridgePiece	likely
+2026-12-31	00650840	cSC4PowerLineTool::DeterminePolePositions	cSC4PowerLineTool::DeterminePolePositions	certain

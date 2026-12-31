@@ -1944,6 +1944,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 0064E990	1	noratheexplora	claude-opus-5-5	match	0064E990	file	SUB12090937_0064E990_MU.cpp		
 0064EA00	3	noratheexplora	Claude Opus 5.6	merge	0064EA00	line	SUB12041511_006574A0_MU.cpp		
 0064EFE0	1	noratheexplora	Claude Opus 5.6	match	0064EFE0	file	SUB12222137_0064EFE0_MU.cpp		
+00650840	2	ploppable-llama		merge	00650840	line	SUB12222137_0064EFE0_MU.cpp		
+00650840	3	noratheexplora	Claude Opus 5.6	merge	00650840	line	SUB12222137_0064EFE0_MU.cpp		ce69a6a40f67
 006520C0	1	noratheexplora	Claude Opus 5.6	merge	006520C0	line	GM1756_00650140_MU.cpp		
 006522F0	1	noratheexplora	Claude Opus 5.6	match	006522F0	file	SUB12222137_006522F0_MU.cpp		
 00653130	1	noratheexplora		fix	00653130	line	SUB12141723_00653130_MU.cpp	fixes-bug: best draft (volatile) returned before copying the four quad vertices in the Mode() branch and placed the fmt check/Reset after the branches (Reset left dead); clean rewrite: fmt check first, Mode branches, Reset fallback	

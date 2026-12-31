@@ -1,3 +1,7 @@
+"/alternatename:?Alloc@StringStorage_008940A7@@QAEXIHABUAllocationTag_008940A7@@@Z=?Alloc@d23Str@@QAEXIHH@Z"
+"/alternatename:?Alloc@cChunkPool@@QAEXI@Z=?Alloc@cPoolA_0090D494@@QAEII@Z"
+"/alternatename:?Alloc@cDX7Thing_008DC960@@AAEXXZ=?Alloc@cCmdBuf@@QAEXXZ"
+"/alternatename:?Alloc@cPoolA@@QAEII@Z=?Alloc@cPoolA_0090D494@@QAEII@Z"
 "/alternatename:?Alloc@cPoolB@@QAEII@Z=?Alloc@cPoolB_0090D6AB@@QAEII@Z"
 "/alternatename:?Alloc@cRZLockedPool@@QAEPAXI@Z=?M@G35Lk@@QAEHH@Z"
 "/alternatename:?Alloc@cRZMessagePool@@QAEPAXI@Z=?Allocate@Alloc_FC0@@QAEPAII@Z"

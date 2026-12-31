@@ -1,4 +1,3 @@
-"/alternatename:?DoDailySimulation@cSC4LotDeveloper@@QAE_NXZ=?DoDailySimulation@cSC4LotDeveloper_006CD770@@QAE_NXZ"
 "/alternatename:?DoDailySimulation_006B2F70@cSC4FloraSimulator_006B2F70@@QAEXXZ=?DoDailySimulation@C3Sim@@QAEXXZ"
 "/alternatename:?DoDailySimulation_006a7600@Sim844_006A9470@@QAEXXZ=?DoDailySimulation@DS878@@QAEXXZ"
 "/alternatename:?DoDayNightMenu_007F1C10@cSC4View3DWin_007F1C10@@QAEXI@Z=?DoDayNight@G164W_007E70C0@@QAEXI@Z"
@@ -920,3 +919,4 @@
 "/alternatename:?Enter@AsInst_004F6B30@@QAE_NPAUAsRegion_004F6B30@@@Z=?AddInstance@tGroup_004F6050@@QAE_NPBUtAudioInstance_004F6050@@@Z"
 "/alternatename:?Enter@T921@@QAEDH@Z=?HandleEnterState@cSC4TrainCar_00557410@@QAE_NPAUG154_Arg_00557410_00557410@@@Z"
 "/alternatename:?Enter@cGimexLock@@QAEIXZ=?Lock@cRZCriticalSection@@UAEIXZ"
+"/alternatename:?Enter@cGimexLockD4@@QAEIXZ=?Lock@cRZCriticalSection@@UAEIXZ"

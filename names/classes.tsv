@@ -655,3 +655,4 @@ date	functions	old	new	original	grade	version
 2026-12-31	00542800	G91F_00542800	cSC4PathInfoFactory	cSC4PathInfoFactory	certain	4.cf51.3
 2026-12-31	0067A180	ParseError_0067A180_0067A180	cParseError	cParseError	certain	4.cf51.3
 2026-12-31	0067A250	ParseError_0067A250_0067A250_0067A250	cParseError	cParseError	certain	4.cf51.3
+2026-12-31	0064EFE0	cSC4PowerLineTool_0064EFE0	cSC4PowerLineTool	cSC4PowerLineTool	certain	4.cf51.3

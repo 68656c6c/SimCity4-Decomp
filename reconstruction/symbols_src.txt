@@ -20594,7 +20594,6 @@
 00000000 X ?F_004C6CA0@@YA_NPAUQ_004C6CA0@@HI@Z  # src/game/cSC4ViewInputControlQuery/GM401_004C6CA0_M.cpp
 00000000 X ?F_004C6D50@@YA_NPAUQ_004C6D50@@HII@Z  # src/game/cSC4ViewInputControlQuery/GM401_004C6D50_M.cpp
 00000000 X ?F@W_004D7FC0@@QAEXPAUOb_004D7FC0@@@Z  # src/game/cSC4ViewInputControlSignTool/GM401_004D7FC0_M.cpp
-00000000 X ?F@W_0064F1D0@@QAE_NPAUO_0064F1D0@@@Z  # src/game/cSC4PowerLineTool/GM401_0064F1D0_M.cpp
 00000000 X ?F@T_006C3560@@QAEXI@Z  # src/game/cSC4Lot/GM401_006C3560_M.cpp
 00000000 X ?F@W_0079D400@@QAEXXZ  # src/game/cSC4WinIntroVideoScreen/GM401_0079D400_M.cpp
 00000000 X ?F@W_007EAAA0@@QAEXXZ  # src/game/cSC4View3DWin/GM401_007EAAA0_M.cpp
@@ -24140,7 +24139,6 @@
 00000000 X ?Copy_005a9d80_005A9D80@@YAPAUE_9D80_005A9D80@@PAU1@00@Z  # src/game/_unsorted/GM1520_005A9D80_MU.cpp
 00000000 X ?FUN_005dbe20_005DBE20@@YA_NPAUDB_BE20_005DBE20@@IIPAX@Z  # src/game/_unsorted/GM1520_005DBE20_MU.cpp
 00000000 X ?ProcessUpdateList@cSC4NetworkLotManager_FA10_0060FA10@@QAEXXZ  # src/game/cSC4NetworkLotManager/GM1520_0060FA10_MU.cpp
-00000000 X ?GetPrimaryCell@G189T_0064F230_0064F230@@QAEHHH@Z  # src/game/cSC4PowerLineTool/GM1520_0064F230_MU.cpp
 00000000 X ?AddTransientEffect@cSC4AuraSimulator_0068BB30@@QAEXMMMM@Z  # src/game/cSC4AuraSimulator/GM1520_0068BB30_MU.cpp
 00000000 X ?erase@List_41F0_006E41F0@@QAE?AUIt_41F0_006E41F0@@U2@0@Z  # src/game/cSC4PollutionSimulator/GM1520_006E41F0_MU.cpp
 00000000 X ?UCopy_00736350_00736350@@YAPAUE_6350_00736350@@PAU1@00@Z  # src/game/cSTEOverlayManager/GM1520_00736350_MU.cpp
@@ -24287,7 +24285,6 @@
 00000000 X ?F@S_00567AB0_00567AB0@@QAE?AUcS3DVector3@@XZ  # src/game/_unsorted/GM1525_00567AB0_MU.cpp
 00000000 X ?Read@C_5BE790_005BE790@@QAEXPAUIS_5BE790_005BE790@@@Z  # src/game/_unsorted/GM1525_005BE790_MU.cpp
 00000000 X ?Set@C_5ED7E0_005ED7E0@@QAEXABUcS3DVector3@@M@Z  # src/game/_unsorted/GM1525_005ED7E0_MU.cpp
-00000000 X ?Find@S_64F170_0064F170@@QAE_NABUK_64F170_0064F170@@@Z  # src/game/cSC4PowerLineTool/GM1525_0064F170_MU.cpp
 00000000 X ?SetParser@H_680930_00680930@@QAEXPAUD_680930_00680930@@@Z  # src/game/_unsorted/GM1525_00680930_MU.cpp
 00000000 X ??_7I0_6837D0_006837D0@@6B@  # src/game/_unsorted/GM1525_006837D0_MU.cpp
 00000000 X ??_7Obj_6837D0_006837D0@@6BI0_6837D0_006837D0@@@  # src/game/_unsorted/GM1525_006837D0_MU.cpp
@@ -31676,7 +31673,6 @@
 00000000 X ??_C@_07BNGFJMOB@section?$AA@  # src/game/anonymous_namespace/SUB12222137_00643580_MU.cpp
 00000000 X ?Parse@cBridgeSpecializationParser_00643580@@QAE_NPBDH@Z  # src/game/anonymous_namespace/SUB12222137_00643580_MU.cpp
 00000000 X ?Pick@cSC4PowerLineOccupant_0064A870@@UAE_NPAUcPickRay_0064A870@@@Z  # src/game/_unsorted/SUB12222137_0064A870_MU.cpp
-00000000 X ?ComputePolePosition@cSC4PowerLineTool_0064EFE0@@QAEXHHAAUcS3DVector3@@@Z  # src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp
 00000000 X ?UpdateOnZoneChange@cSC4PowerLineTool_006522F0@@UAEXU?$SC4Rect@H@@I@Z  # src/game/_unsorted/SUB12222137_006522F0_MU.cpp
 00000000 X ?OnKeyDown@cSC4ViewInputControlNetworkIntxTool_00660E60@@QAE_NII@Z  # src/game/cSC4ViewInputControlNetworkIntxTool/SUB12222137_00660E80_MU.cpp
 00000000 X ??_C@_04NCFJPIH@_red?$AA@  # src/game/cSC4ViewInputControlNetworkIntxTool/SUB12222137_00661260_MU.cpp
@@ -39595,3 +39591,8 @@
 00000000 X ?G190_F_008264C0@@YAHPAH@Z  # src/game/_unsorted/SUB12012016_00825C90_MU.cpp
 00000000 X ?IsColorKey@cGZBuffer_00825C90@@QAE_NII@Z  # src/game/_unsorted/SUB12012016_00825C90_MU.cpp
 00000000 X ?IsColorKey@cGZSubBuffer_00825C90@@QAEHII@Z  # src/game/_unsorted/SUB12012016_00825C90_MU.cpp
+00000000 X ?ComputePolePosition@cSC4PowerLineTool@@QAEXHHAAUcS3DVector3@@@Z  # src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp
+00000000 X ?DeterminePolePositions@cSC4PowerLineTool@@QAEXXZ  # src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp
+00000000 X ?GetPrimaryCell@cSC4PowerLineTool@@QAEHHH@Z  # src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp
+00000000 X ?HasPoleAtCellOf@cSC4PowerLineTool@@QAE_NPAUcISC4PowerPoleOccupant@@@Z  # src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp
+00000000 X ?IsPairSplit@cSC4PowerLineTool@@QAE_NABUcPoleConnection@@@Z  # src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp

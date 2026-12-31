@@ -1,3 +1,4 @@
+"/alternatename:??A?$hash_map@VcRZString@@UcBridgeSpec_00643580@@UtStringHash_00643580@@UtStringEqual_00643580@@V?$allocator@U?$pair@$$CBVcRZString@@UcBridgeSpec_00643580@@@_STL@@@_STL@@@_STL@@QAEAAUcBridgeSpec_00643580@@ABVcRZString@@@Z=??A?$hash_map@VcRZString@@UtStringEntry@@UtStringHash@@UtStringEqual@@V?$allocator@U?$pair@$$CBVcRZString@@UtStringEntry@@@_STL@@@_STL@@@_STL@@QAEAAUtStringEntry@@ABVcRZString@@@Z"
 "/alternatename:??A?$map@EVcRZString@@U?$less@E@_STL@@V?$allocator@U?$pair@$$CBEVcRZString@@@_STL@@@3@@_STL@@QAEAAVcRZString@@ABE@Z=??A?$map@EVcRZString_671EA0@@U?$less@E@_STL@@V?$allocator@U?$pair@$$CBEVcRZString_671EA0@@@_STL@@@3@@_STL@@QAEAAVcRZString_671EA0@@ABE@Z"
 "/alternatename:??A?$map@GPAVcISCPropertyHolder_007153C0@@U?$less@G@_STL@@V?$allocator@U?$pair@$$CBGPAVcISCPropertyHolder_007153C0@@@_STL@@@3@@_STL@@QAEAAPAVcISCPropertyHolder_007153C0@@ABG@Z=??A?$map@GPAVcSCPropertyHolder_00714560@@U?$less@G@_STL@@V?$allocator@U?$pair@$$CBGPAVcSCPropertyHolder_00714560@@@_STL@@@3@@_STL@@QAEAAPAVcSCPropertyHolder_00714560@@ABG@Z"
 "/alternatename:??A?$map@GPAVcSC4NeighborTraffic_00721990@@U?$less@G@_STL@@V?$allocator@U?$pair@$$CBGPAVcSC4NeighborTraffic_00721990@@@_STL@@@3@@_STL@@QAEAAPAVcSC4NeighborTraffic_00721990@@ABG@Z=??A?$map@GPAVcSCPropertyHolder_00714560@@U?$less@G@_STL@@V?$allocator@U?$pair@$$CBGPAVcSCPropertyHolder_00714560@@@_STL@@@3@@_STL@@QAEAAPAVcSCPropertyHolder_00714560@@ABG@Z"
@@ -613,7 +614,3 @@
 "/alternatename:?AI_MaintainXZ@cSC4Helicopter_0053BBA0@@QAEXM@Z=?AI_ControlMaintainPositionXZ@DHeli_00535180@@QAEXM@Z"
 "/alternatename:?AI_PursueGoal_0053C5E0@H53_0053C5E0@@QAEXM@Z=?AI_PursueGoal@cSC4Helicopter_0053BBA0@@QAEXM@Z"
 "/alternatename:?AI_Reset@cSC4Helicopter_0053BBA0@@QAEXXZ=?Run@H34_00534E20@@QAEXXZ"
-"/alternatename:?AI_Stop@cSC4Airplane@@QAE_NM@Z=?AI_Stop@GPlane@@QAE_NM@Z"
-"/alternatename:?AI_Stop_00502850@cSC4Airplane_00502850@@QAE_NM@Z=?AI_Stop@GPlane@@QAE_NM@Z"
-"/alternatename:?AI_Stop_00504590@cSC4Airplane_00504590@@QAE_NM@Z=?AI_Stop@GPlane@@QAE_NM@Z"
-"/alternatename:?AI_TakeOff_00502BC0@cSC4Airplane_00502BC0@@QAEXM@Z=?AI_TakeOff@cSC4Airplane_00502850@@QAE_NM@Z"

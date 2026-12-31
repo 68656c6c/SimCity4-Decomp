@@ -3281,3 +3281,6 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	005428B0	C542_005428B0::F	cSC4PathInfo::AddStop		nothing	none		4.cf51.3
 2026-12-31	004C4C90	PickOccupant	cSC4ViewInputControlQuery::PickQueriableOccupant	cSC4ViewInputControlQuery::PickQueriableOccupant	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	004CF2B0	DescribeLot_004CF2B0	cSC4ViewInputControlQuery::DescribePopulation	cSC4ViewInputControlQuery::DescribePopulation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	0064EFE0	cSC4PowerLineTool_0064EFE0::ComputePolePosition	cSC4PowerLineTool::ComputePolePosition	cSC4PowerLineTool::ComputePolePosition	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	0064F170	S_64F170_0064F170::Find	cSC4PowerLineTool::IsPairSplit	cSC4PowerLineTool::IntersectionIsInList	plain function, second 64-bit table, candidate	none		4.cf51.3
+2026-12-31	0064F1D0	W_0064F1D0::F	cSC4PowerLineTool::HasPoleAtCellOf	cSC4PowerLineTool::PoleIsInList	plain function, second 64-bit table, candidate	none		4.cf51.3

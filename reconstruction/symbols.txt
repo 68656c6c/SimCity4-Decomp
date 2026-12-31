@@ -61915,3 +61915,13 @@
 0062DF30 F ?AddSuspendedBridgeStructures@cSC4NetworkTool@@QAEXPAVcISC4NetworkOccupant@@PAUtBridgePiece@@PAUcSC4NetworkCellInfo@@PAUcSC4NetworkBridgeTypeInfo@@@Z
 00643B70 F ?AddSupportColumnToOccupant@cSC4NetworkTool@@SAXPAVcISC4NetworkOccupant@@PBUcS3DVector3@@1_N@Z
 00B105A0 D ?gBlitTable_00825C90@@3PAY05UcGZBlitEntry_00825C90@@A
+0064F610 F ??0?$vector@UcWire@@V?$allocator@UcWire@@@_STL@@@_STL@@QAE@ABV01@@Z
+0064F670 F ??$__uninitialized_copy@PAV?$vector@UcWire@@V?$allocator@UcWire@@@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@UcWire@@V?$allocator@UcWire@@@_STL@@@0@PAV10@00ABU__false_type@0@@Z
+0064FBF0 F ?FindLineAtCell@cSC4PowerLineTool@@QAE_NHHPAPAVcIPowerLine@@@Z
+0064FD00 F ?GetCellUse@cSC4PowerLineTool@@QAEHHH@Z
+0064FFE0 F ?FindPoleOccupant@cSC4PowerLineTool@@SA_NHHAAPAUcISC4PowerPoleOccupant@@@Z
+00650360 F ?erase@?$vector@V?$vector@UcWire@@V?$allocator@UcWire@@@_STL@@@_STL@@V?$allocator@V?$vector@UcWire@@V?$allocator@UcWire@@@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@UcWire@@V?$allocator@UcWire@@@_STL@@@2@PAV32@0@Z
+006505D0 F ?ReleasePoleInfos@cSC4PowerLineTool@@QAEXXZ
+00650760 F ?PlacePole@cSC4PowerLineTool@@QAEXH_NHABUcPoleConnection@@@Z
+00B43DD0 D ?gRenderer@@3PAVcISC43DRender@@A
+00B467F0 D ?gZeroComponent_00B467F0@@3MA

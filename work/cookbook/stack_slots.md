@@ -78,6 +78,36 @@ What follows from it:
 - Seen once, not measured: a local whose address may be in a pointer that lives on (`building = occupant` in 004D4140) stays live after its
   block.
 
+## 4. How refs are counted
+
+Measured on generated functions:
+
+- Loops do not weigh: a ref at loop depth 1 or 2 counts as one (33 functions). With equal counts the earlier last use comes first, as in
+  section 1.
+- A computed float that is stored and used at once counts one more than the listing shows, because `fst m` is a store and a load that are
+  merged later: in `float a = x * y; f(1.0f / sqrtf(a)); g(a);` the listing shows 2 refs of `a` and cl counts 3. A float returned by a call
+  counts what the listing shows (25 functions for both). So in a frame above 128 bytes a slot with an `fst` may lie one place further in
+  front than its visible refs explain.
+
+Seen in single functions, not generated:
+
+- Not every `fst` hides a ref: `fst m; fstp n`, one value stored to two places, does not (005ACA30, 0073EF00).
+- A variable used in two places, such as one `int count` for two loops, is one entry with the sum of its refs, which moves it forward in the
+  order (00651560: the count of the tiles and of the found poles must be one variable with 5 refs).
+- A second name for the same value (a common value that cl makes itself, `tvN` in the listing) takes the uses away from the named variable.
+- An uninitialised local whose address is passed inside a loop shares with nothing in the loop. One that is set first (`first = 0`) is live
+  only in its block (00650840).
+
+Example: in 00650840 the squared length lies in the newer of two free slots, so it was placed after the temporaries with 2 refs and must
+have 2 itself; the draft gave it 3. `scale = LengthSquared(delta); lengthSquared = scale; scale = 1.0f / sqrtf(scale);` stores it by a copy,
+which counts 2, and matches. The copy the other way round (`lengthSquared = ...; scale = lengthSquared;`) counts 3.
+
+## 5. Replay by hand
+
+List the variables of the draft by size, refs and last use, and note for each slot which variables it conflicts with. Section 1 with the
+counts of section 4 must first give the slots of the draft; then look for the change that gives those of the original. For 00650840 and
+00651560 the replay gave every group of the draft and left one possible change.
+
 ## Method
 
 1. Make the compiler listing of the draft (`/FAs`) and note for each variable its slot, and the slot it has in the original by aligning the
@@ -94,4 +124,5 @@ What follows from it:
 
 31 Dec 2026, on 450 generated functions with straight blocks and no loops, compiled with cl 13.10 /O2. The sharing rule gives all 450 right.
 The order is right in all 441 frames up to 128 bytes and in all 9 above, so the rule for large frames rests on few cases. Three functions
-were then matched with it: 004D4140, 0062EEB0 and 00826B80. Loops were not measured.
+were then matched with it: 004D4140, 0062EEB0 and 00826B80. Section 4 was measured the same day on 58 more functions, 33 of them with loops;
+00650840 was matched with it.

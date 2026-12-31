@@ -1,4 +1,3 @@
-"/alternatename:?Ctor_00578390@S383b_007639D0@@QAEXXZ=??0gm1269_578390@@QAE@XZ"
 "/alternatename:?Ctor_00578390@S383c_00764150@@QAEXXZ=??0gm1269_578390@@QAE@XZ"
 "/alternatename:?Ctor_0057AD90@G130I_0057B800@@QAEPAU1@XZ=??0cSC4DisasterInstanceFire_0057AD90@@QAE@XZ"
 "/alternatename:?Ctor_0057AD90@G218X_0057B8C0@@QAEPAU1@XZ=??0cSC4DisasterInstanceFire_0057AD90@@QAE@XZ"
@@ -876,3 +875,4 @@
 "/alternatename:?DoCursorUpdate@cSC4ViewInputControlZone@@QAEXXZ=?DoCursorUpdate@Zone4DB_004DBD40@@QAEXXZ"
 "/alternatename:?DoDaily@A8Sim_006AFA60@@QAEXH@Z=?DoDaily@cSC4FlammabilitySimulator_006AF8D0@@QAEXH@Z"
 "/alternatename:?DoDaily@Sim_007241B0@@QAE_NXZ=?DoDailySimulation@cSC4TrafficSimulator_007215C0@@QAE_NXZ"
+"/alternatename:?DoDailySimulation@cSC4LotDeveloper@@QAE_NXZ=?DoDailySimulation@cSC4LotDeveloper_006CD770@@QAE_NXZ"

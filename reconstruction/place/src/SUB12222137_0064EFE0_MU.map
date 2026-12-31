@@ -1,4 +1,12 @@
 # COMDATs of src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp placed at their original addresses (tools/check.py)
 S __real@ff7fffff .rdata$00AA9F0C
 L __real@ff7fffff
+S __real@3f800000 .data$00B0C264
+L __real@3f800000
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@3f000000
+R ??0?$vector@UcWire@@V?$allocator@UcWire@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$__uninitialized_copy@PAV?$vector@UcWire@@V?$allocator@UcWire@@@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@UcWire@@V?$allocator@UcWire@@@_STL@@@0@PAV10@00ABU__false_type@0@@Z
+R ?erase@?$vector@V?$vector@UcWire@@V?$allocator@UcWire@@@_STL@@@_STL@@V?$allocator@V?$vector@UcWire@@V?$allocator@UcWire@@@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@UcWire@@V?$allocator@UcWire@@@_STL@@@2@PAV32@0@Z
+R ?PlacePole@cSC4PowerLineTool@@QAEXH_NHABUcPoleConnection@@@Z
