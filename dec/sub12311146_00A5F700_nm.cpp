@@ -42,6 +42,22 @@ __forceinline int SameOrder(int count, int *a, int *b)
     return i == count;
 }
 
+// Searches the table of orders for order[cur]. same keeps its value when no order is compared.
+__forceinline int Tried(int count, int (*order)[16], int cur, int wrapped, int same)
+{
+    int k;
+    for (k = cur - 1; k >= 0; k--) {
+        if ((same = SameOrder(count, order[k], order[cur])) != 0)
+            break;
+    }
+    if (!same && wrapped) {
+        for (k = cur + 1; k < 16; k++) {
+            if ((same = SameOrder(count, order[k], order[cur])) != 0)
+                break;
+        }
+    }
+    return same;
+}
 #pragma code_seg(".text$00A5F700")
 // Compresses one colour block. A block of one colour goes to the solid colour fit. Otherwise the points are scaled by the channel
 // weights and equal ones are merged; two different colours are the end points themselves. For more the points are sorted along an axis,
@@ -120,14 +136,14 @@ extern "C" void CompressColourBlock(ColourBlock *block)
             sums[k][1] = centred[i][1];
             sums[k][2] = centred[i][2];
             share[k] = 1.0;
-            uniqueOf[i] = uniqueCount++;
+            uniqueCount++;
         } else {
             sums[k][0] = centred[i][0] + sums[k][0];
             sums[k][1] = centred[i][1] + sums[k][1];
             sums[k][2] = centred[i][2] + sums[k][2];
             share[k] += 1.0;
-            uniqueOf[i] = k;
         }
+        uniqueOf[i] = k;
     }
     for (i = 0; i < uniqueCount; i++) {
         share[i] *= invCount;
@@ -163,16 +179,7 @@ extern "C" void CompressColourBlock(ColourBlock *block)
             wrapped |= cur == 0;
             for (dir = 0; dir < 2; dir++) {
                 SortPointsAlongAxis_A5BDF0(uniqueCount, unique, axis, order[cur], dir);
-                for (k = cur - 1; k >= 0; k--) {
-                    if ((same = SameOrder(uniqueCount, order[k], order[cur])) != 0)
-                        break;
-                }
-                if (!same && wrapped) {
-                    for (k = cur + 1; k < 16; k++) {
-                        if ((same = SameOrder(uniqueCount, order[k], order[cur])) != 0)
-                            break;
-                    }
-                }
+                same = Tried(uniqueCount, order, cur, wrapped, same);
                 if (!same || !tries)
                     break;
             }
@@ -185,9 +192,8 @@ extern "C" void CompressColourBlock(ColourBlock *block)
 
     outside = false;
     for (i = 0; i < 2; i++)
-        outside = outside || ends[best][i][0] < bounds[0][0] || ends[best][i][0] > bounds[1][0]
-                      || ends[best][i][1] < bounds[0][1] || ends[best][i][1] > bounds[1][1]
-                      || ends[best][i][2] < bounds[0][2] || ends[best][i][2] > bounds[1][2];
+        for (j = 0; j < 3; j++)
+            outside = outside || ends[best][i][j] < bounds[0][j] || ends[best][i][j] > bounds[1][j];
     if (outside) {
         for (i = 0; i < uniqueCount; i++)
             order[0][i] = bestOrder[best][i];
@@ -201,16 +207,7 @@ extern "C" void CompressColourBlock(ColourBlock *block)
             wrapped |= cur == 0;
             for (dir = 0; dir < 2; dir++) {
                 SortPointsAlongAxis_A5BDF0(uniqueCount, unique, axis, order[cur], dir);
-                for (k = cur - 1; k >= 0; k--) {
-                    if ((same = SameOrder(uniqueCount, order[k], order[cur])) != 0)
-                        break;
-                }
-                if (!same && wrapped) {
-                    for (k = cur + 1; k < 16; k++) {
-                        if ((same = SameOrder(uniqueCount, order[k], order[cur])) != 0)
-                            break;
-                    }
-                }
+                same = Tried(uniqueCount, order, cur, wrapped, same);
                 if (!same)
                     break;
             }
@@ -229,5 +226,5 @@ extern "C" void CompressColourBlock(ColourBlock *block)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
+// submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00A5F700

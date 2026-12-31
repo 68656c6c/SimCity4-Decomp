@@ -1,3 +1,7 @@
+"/alternatename:?_M_destroy_nodes@?$_Deque_base@UK_00668AB0@@U?$A_00668AB0@UK_00668AB0@@@@@_STL@@IAEXPAPAUK_00668AB0@@0@Z=?G369_667D40@@YGXPAPAD0@Z"
+"/alternatename:?_M_destroy_nodes@?$_Deque_base@URD532@@V?$allocator@URD532@@@_STL@@@_STL@@IAEXPAPAURD532@@0@Z=?_M_destroy_nodes@?$_Deque_base@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXPAPAUs12@@0@Z"
+"/alternatename:?_M_destroy_nodes@?$_Deque_base@UsEl@@V?$allocator@UsEl@@@_STL@@@_STL@@IAEXPAPAUsEl@@0@Z=?_M_destroy_nodes@?$_Deque_base@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXPAPAUs12@@0@Z"
+"/alternatename:?_M_destroy_nodes@?$_Deque_base@UsInst@@V?$allocator@UsInst@@@_STL@@@_STL@@IAEXPAPAUsInst@@0@Z=?_M_destroy_nodes@?$_Deque_base@Us12@@V?$allocator@Us12@@@_STL@@@_STL@@IAEXPAPAUs12@@0@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@GGU?$_Identity@G@_STL@@U?$less@G@2@V?$allocator@G@2@@_STL@@AAEXPAU?$_Rb_tree_node@G@2@@Z=?Erase_0070EF50@RbTree_0070EF50_006BD9F0@@QAEXPAURbNode_0070EF50_006BD9F0@@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@GU?$pair@$$CBGD@_STL@@U?$_Select1st@U?$pair@$$CBGD@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGD@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGD@_STL@@@2@@Z=?Erase_00695CD0@RbTree_00695CD0_007E6030@@QAEXPAURbNode_00695CD0_007E6030@@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@GU?$pair@$$CBGE@_STL@@U?$_Select1st@U?$pair@$$CBGE@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGE@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGE@_STL@@@2@@Z=?Erase_00695DD0@RbTree_00695DD0_007E6030@@QAEXPAURbNode_00695DD0_007E6030@@@Z"

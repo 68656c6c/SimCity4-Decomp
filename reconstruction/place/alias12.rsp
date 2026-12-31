@@ -1,3 +1,4 @@
+"/alternatename:?CalculateForces_004FFD80@cSC4Airplane_004FFD80@@AAEXPAUcS3DVector3@@00PAUtFlightControls_004FFD80@@@Z=_sub_004FE850"
 "/alternatename:?CalculateNormalsAndAssignCliffTextures@cSTETerrain_00749850@@QAEXPAUcRZRect@@@Z=?CalculateNormalsAndAssignCliffTextures@cSTETerrain@@QAEXABUcRZRect@@@Z"
 "/alternatename:?CalculateNumberOfLines_00899AAB@cGZFont_00899AAB@@UAEKPBXKK@Z=?CalculateNumberOfLines@cTextFont@@QAEIPBDII@Z"
 "/alternatename:?CalculateTextArea_00899AAB@cGZFont_00899AAB@@UAEXPBXKAAUcRZRect@@JJJ@Z=?FitRect@cTextFontB@@QAE_NPBDIPAHHHH@Z"
@@ -733,4 +734,3 @@
 "/alternatename:?ComputeDemolition_0062CD50@@YA_NABV?$vector@UtCellPoint_0062CD50@@V?$allocator@UtCellPoint_0062CD50@@@_STL@@@_STL@@PAPAUcDemolitionRegion_0062CD50@@PA_JAAV?$set@V?$cRZAutoRefCount@VcIGZUnknown@@@@U?$less@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@3@@2@H@Z=?ComputeDemolition_0061F7C0@@YA_NABV?$vector@UcCell_0061F7C0@@V?$allocator@UcCell_0061F7C0@@@_STL@@@_STL@@PAPAV?$SC4CellRegion@H@@PAUtDemolishResult_0061F7C0@@HH@Z"
 "/alternatename:?ComputeDrawFrustumOptimizationInfo_0075BEE0@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@@Z=?Compute@G165_V_00756750@@QAEXPAUG165_P_00756750@@@Z"
 "/alternatename:?ComputeDrawRectsForViewFrustum_0075BEE0@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@@Z=?F@S8@@QAEXPAUArg1@@@Z"
-"/alternatename:?ComputeEdge@Ter833g@@QAEXPAUMap833g@@I@Z=?GetNeighborEdgeHeights@cSTETerrain_0074D010@@QAEXAAV?$map@HMU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHM@_STL@@@2@@_STL@@_N@Z"

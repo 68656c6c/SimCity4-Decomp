@@ -1,10 +1,10 @@
 // cSC4Watercraft: one step of a boat that sinks: it tips over and settles at the sea level (member names inferred).
 #include <math.h>
+#include "cISTETerrain.h"
 #pragma intrinsic(sin, cos, sqrt)
 extern const float DAT_00b0a18c;     // numerator of the vector normalisation (1.0f)
 extern float DAT_00b22a80;           // default fill value of an unset vector component
-// codegen-only: every __forceinline in this file; each was compiled as a plain inline function alone in this file and gives a
-// call or another frame when tested.
+// Found by trial: every __forceinline in this file; as a plain inline function each one gives other code.
 struct cS3DVector3
 {
 	float x, y, z;
@@ -96,25 +96,13 @@ struct cS3DTransform
 		forward.Normalize();
 		cS3DVector3 right;
 		right = Cross(up, forward);
-		right *= DAT_00b0a18c / right.Length();
+		right.Normalize();
 		cS3DVector3 newUp(Cross(forward, right));
 		rotation.SetColumn(0, right);
 		rotation.SetColumn(1, newUp);
 		rotation.SetColumn(2, forward);
 		changeFlags |= 4; ++changeCount;
 	}
-};
-class cISTETerrain
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual float GetAltitude(float x, float z);                                    // +0x34
-	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
-	virtual float GetSeaLevel();                                                    // +0x74
 };
 extern cISTETerrain *DAT_00b43cf4;
 inline float GetDepth(cISTETerrain *terrain, const cS3DVector3 &position)
@@ -150,30 +138,30 @@ public:
 	virtual void vfn_0x190(int, int);                                               // +0x190
 	virtual void vfn_0x194(); virtual void vfn_0x198(); virtual void vfn_0x19c(); virtual void vfn_0x1a0(); virtual void vfn_0x1a4();
 	virtual void vfn_0x1a8(); virtual void vfn_0x1ac();
-	bool SinkTick();
+	bool Crash_SequenceSink();
 
 	char pad_0x004[0x58 - 0x04];
 	cS3DVector3 direction;                            // +0x58
 	char pad_0x064[0x2c0 - 0x64];
 	float timeInState;                                // +0x2c0
 	float turned;                                     // +0x2c4
-	bool rollToOtherSide;                             // +0x2c8
-	bool pitchBack;                                   // +0x2c9
+	bool pitchForward;                                // +0x2c8
+	bool rollTowardSide;                              // +0x2c9
 	char pad_0x2ca[0x2e8 - 0x2ca];
 	cS3DVector3 lastPosition, currentPosition;        // +0x2e8
 	cS3DVector3 lastDirection, currentDirection;      // +0x300
 	char pad_0x318[0x398 - 0x318];
-	float sinkTime;                                   // +0x398
+	float crashDuration;                              // +0x398
 	float maxSinkAngle;                               // +0x39c
 };
 #pragma code_seg(".text$0056A440")
-bool cSC4Watercraft::SinkTick()
+bool cSC4Watercraft::Crash_SequenceSink()
 {
 	cS3DTransform transform;
 	cS3DVector3 worldUp(0.0f, 1.0f, 0.0f);
 	cS3DVector3 side(Cross(lastDirection, worldUp));
 	GetTransform(&transform);
-	float progress = timeInState / sinkTime;
+	float progress = timeInState / crashDuration;
 	float turn = progress * maxSinkAngle - turned;
 	turned += turn;
 	if (turned < maxSinkAngle)
@@ -181,7 +169,7 @@ bool cSC4Watercraft::SinkTick()
 		cS3DVector3 up(0.0f, 1.0f, 0.0f);
 		{
 			cS3DTransform rotation;
-			if (pitchBack)
+			if (rollTowardSide)
 				rotation.SetRotation(lastDirection, turned);
 			else
 				rotation.SetRotation(lastDirection, -turned);
@@ -191,7 +179,7 @@ bool cSC4Watercraft::SinkTick()
 		cS3DVector3 heading;
 		{
 			cS3DTransform rotation;
-			if (rollToOtherSide)
+			if (pitchForward)
 				rotation.SetRotation(side, -turned);
 			else
 				rotation.SetRotation(side, turned);
@@ -200,12 +188,10 @@ bool cSC4Watercraft::SinkTick()
 		}
 		heading.Normalize();
 		transform.SetDirection(heading, up);
-		{
-			float x = transform.rotation.rows[0].z * currentDirection.z + transform.rotation.rows[0].y * currentDirection.y + transform.rotation.rows[0].x * currentDirection.x;
-			float y = transform.rotation.rows[1].z * currentDirection.z + transform.rotation.rows[1].y * currentDirection.y + transform.rotation.rows[1].x * currentDirection.x;
-			float z = transform.rotation.rows[2].z * currentDirection.z + transform.rotation.rows[2].y * currentDirection.y + transform.rotation.rows[2].x * currentDirection.x;
-			currentDirection = cS3DVector3(x, y, z);
-		}
+		float x = transform.rotation.rows[0].z * currentDirection.z + transform.rotation.rows[0].y * currentDirection.y + transform.rotation.rows[0].x * currentDirection.x;
+		float y = transform.rotation.rows[1].z * currentDirection.z + transform.rotation.rows[1].y * currentDirection.y + transform.rotation.rows[1].x * currentDirection.x;
+		float z = transform.rotation.rows[2].z * currentDirection.z + transform.rotation.rows[2].y * currentDirection.y + transform.rotation.rows[2].x * currentDirection.x;
+		currentDirection = cS3DVector3(x, y, z);
 		currentDirection.Normalize();
 		if (turned > maxSinkAngle * 0.6f)
 		{
@@ -213,9 +199,11 @@ bool cSC4Watercraft::SinkTick()
 			float depth = 0.5f * GetDepth(DAT_00b43cf4, currentPosition);
 			if (depth >= 0.0f)
 				depth = 0.0f;
-			float sinkStart = maxSinkAngle * 0.6f;
-			double range = sinkStart;                    // codegen-only: with one variable cl divides with fdiv and pops separately (rel 0.053)
-			float settled = (float)((turned - sinkStart) / range);
+			// How far it has turned past 0.6 of the full angle, as a share of that 0.6. Found by trial: the two values in double, each with its
+			// cast. 0x0056AE8C (fdivp) drops the divisor at the division; with the divisor in float cl keeps it (fdiv).
+			double turnedPast = (double)(turned - maxSinkAngle * 0.6f);
+			double sinkStart = (double)(maxSinkAngle * 0.6f);
+			float settled = (float)(turnedPast / sinkStart);
 			cS3DVector3 drawPosition(transform.position[0], 0.0f, transform.position[2]);
 			drawPosition.y = DAT_00b43cf4->GetSeaLevel() - settled * depth;
 			position[1] = -(depth * progress) + DAT_00b43cf4->GetSeaLevel();
@@ -233,5 +221,3 @@ bool cSC4Watercraft::SinkTick()
 	return false;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 0056A440

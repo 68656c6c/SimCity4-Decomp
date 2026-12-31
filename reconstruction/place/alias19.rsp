@@ -1,3 +1,5 @@
+"/alternatename:?FUN_00580550@cSC4ViewInputControlTorch_005809D0@@QAEXIHHH@Z=?Send@G149Torch_00580550@@QAEXIIII@Z"
+"/alternatename:?FUN_005806d0@cSC4ViewInputControlTorch_005809D0@@QAEXH@Z=?Activate@G200_005806D0@@QAEX_N@Z"
 "/alternatename:?FUN_005807f0@G193_00580840@@QAEXXZ=?Shutdown@G142_005807F0@@QAEXXZ"
 "/alternatename:?FUN_00580f10@B2Desc@@QAEPAU1@XZ=??0g1344_X_580_00580F10@@QAE@XZ"
 "/alternatename:?FUN_005811f0@@YAIZZ=?F5811F0_005811F0@@YAPAUSt58_005811F0@@PAU1@PAUStr58_005811F0@@@Z"
@@ -878,5 +880,3 @@
 "/alternatename:?FUN_0061f530@Flt611_00611300@@QAEPAU1@I@Z=@FUN_0061f530@12"
 "/alternatename:?FUN_00620bc0@Prev@@QAEXPAUPos@@IPAXPAUKey@@IDIE@Z=?AddTexturedSelection@cSC4NetworkPreview_00620BC0@@QAEXPAHHHKHHHH@Z"
 "/alternatename:?FUN_00620cf0@Prev@@QAEXPAUPos@@@Z=?Erase@G189X_00620CF0_00620CF0@@QAEXPAI@Z"
-"/alternatename:?FUN_00620dd0@TNC_006478A0@@QAEPAU1@PBU1@@Z=??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z"
-"/alternatename:?FUN_00620de0@TileN_00636360@@QAE_NH@Z=?GetEdgeCondition@cSC4TileNeighborhoodCompact@@QAEIH@Z"

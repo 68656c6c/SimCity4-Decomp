@@ -1,3 +1,12 @@
+/INCLUDE:??_C@_0BG@MELFOIGB@l_subway_congestion_h?$AA@
+/INCLUDE:??_C@_0BG@MGFBABPL@placement_effects_3x3?$AA@
+/INCLUDE:??_C@_0BG@MHBMEFBF@?$CFd?5decals?0?5?$CFd?5shadows?$AA@
+/INCLUDE:??_C@_0BG@MHHABKBE@glMultiTexCoord3svARB?$AA@
+/INCLUDE:??_C@_0BG@MJKINIKL@cSC4LandfillDeveloper?$AA@
+/INCLUDE:??_C@_0BG@MJOKAEBA@Set?5Prop?5Family?$CIs?$CJ?4?4?4?$AA@
+/INCLUDE:??_C@_0BG@MMBEFEEA@Delete?5Lot?5Foundation?$AA@
+/INCLUDE:??_C@_0BG@MMKENJDL@ordinance_description?$AA@
+/INCLUDE:??_C@_0BG@MOFEOLNO@No?5such?5texture?3?5?8?$CFs?8?$AA@
 /INCLUDE:??_C@_0BG@MPHPBLDD@Sint64?3?$CFd?3?$HL0x?$CF08x?$CF08x?$AA@
 /INCLUDE:??_C@_0BG@NBHKNKMA@g_city_cs1_population?$AA@
 /INCLUDE:??_C@_0BG@NGKGADBA@l_street_congestion_h?$AA@
@@ -868,6 +877,7 @@
 /INCLUDE:??_C@_0L@DKNIEPMD@buttonfont?$AA@
 /INCLUDE:??_C@_0L@DLFHIHGO@?5?$CIcollide?$CJ?$AA@
 /INCLUDE:??_C@_0L@DLMLOEJP@QuakeStart?$AA@
+/INCLUDE:??_C@_0L@DMIKEBKD@Watercraft?$AA@
 /INCLUDE:??_C@_0L@DMPACEMJ@User?9Agent?$AA@
 /INCLUDE:??_C@_0L@DNGLJIEO@controller?$AA@
 /INCLUDE:??_C@_0L@DNHIPJDN@foundation?$AA@
@@ -915,6 +925,7 @@
 /INCLUDE:??_C@_0L@HFFAKEO@Processing?$AA@
 /INCLUDE:??_C@_0L@HGMBKCKB@TurnPerSec?$AA@
 /INCLUDE:??_C@_0L@HHPOFMCB@parameters?$AA@
+/INCLUDE:??_C@_0L@HIOIELAN@Pedestrian?$AA@
 /INCLUDE:??_C@_0L@HMKCEIHH@drowheight?$AA@
 /INCLUDE:??_C@_0L@HNAKOLJK@pinToWater?$AA@
 /INCLUDE:??_C@_0L@HNHKDHOA@poor?5roads?$AA@
@@ -959,6 +970,7 @@
 /INCLUDE:??_C@_0L@LIJJNJKF@$?9_?4?$CL?$CB?$CK?$CI?$CJ?0?$AA@
 /INCLUDE:??_C@_0L@LJIEBICJ@tractorRel?$AA@
 /INCLUDE:??_C@_0L@LKLLPCDA@Object?5ID?5?$AA@
+/INCLUDE:??_C@_0L@LLOEHGOK@Foundation?$AA@
 /INCLUDE:??_C@_0L@LLPCGLAL@wingridcol?$AA@
 /INCLUDE:??_C@_0L@LMCGJBMJ@IGZWinGrid?$AA@
 /INCLUDE:??_C@_0L@LMGJGDIL@?1BlueFuzz?5?$AA@
@@ -1116,6 +1128,7 @@
 /INCLUDE:??_C@_0M@IANCMLH@DrawDibDraw?$AA@
 /INCLUDE:??_C@_0M@IANEEGEA@Missing?4jpg?$AA@
 /INCLUDE:??_C@_0M@ICHONLNA@target_list?$AA@
+/INCLUDE:??_C@_0M@IEJDOAFL@SubwayLevel?$AA@
 /INCLUDE:??_C@_0M@IHFDHEJ@?5HTTP?11?41?$AN?6?$AA@
 /INCLUDE:??_C@_0M@IIGPNBCN@IGZWinCombo?$AA@
 /INCLUDE:??_C@_0M@ILCAIHI@?5?5?5?5?5?5bool?5?$AA@
@@ -1255,6 +1268,7 @@
 /INCLUDE:??_C@_0N@DCBJDLCB@g_nd_expense?$AA@
 /INCLUDE:??_C@_0N@DCHMIGFJ@pothole_rail?$AA@
 /INCLUDE:??_C@_0N@DDAGCPII@Swiss?5German?$AA@
+/INCLUDE:??_C@_0N@DEFFIGDK@Construction?$AA@
 /INCLUDE:??_C@_0N@DFFIAHEJ@QuakerShaker?$AA@
 /INCLUDE:??_C@_0N@DGBIPFCO@ReadRegistry?$AA@
 /INCLUDE:??_C@_0N@DHIHMIBE@ImageHlp?4dll?$AA@
@@ -1335,6 +1349,7 @@
 /INCLUDE:??_C@_0N@KJOHIGFH@?5?5?5?5?5?5Sint8?5?$AA@
 /INCLUDE:??_C@_0N@KMPENJN@?9?9?9?9?9?9?9?9?9?9?9?9?$AA@
 /INCLUDE:??_C@_0N@KNOLIJPF@?$CFu?4?$CF?42u?4?$CF?42u?$AA@
+/INCLUDE:??_C@_0N@KOCPDKNE@SurfaceLevel?$AA@
 /INCLUDE:??_C@_0N@KOIEBAAK@Background3D?$AA@
 /INCLUDE:??_C@_0N@KPEGHKDN@Background2D?$AA@
 /INCLUDE:??_C@_0N@LAFFMKKA@Content?9Type?$AA@
@@ -1547,6 +1562,7 @@
 /INCLUDE:??_C@_0O@OMMMFPCB@GetFrameCount?$AA@
 /INCLUDE:??_C@_0O@PAGBHLDO@kDebugTexture?$AA@
 /INCLUDE:??_C@_0O@PDPJNJGK@SpeedModifier?$AA@
+/INCLUDE:??_C@_0O@PEEFMAIB@PlumbingLevel?$AA@
 /INCLUDE:??_C@_0O@PFFAKNPH@CustomCursors?$AA@
 /INCLUDE:??_C@_0O@PHAGFIFI@coloroutliner?$AA@
 /INCLUDE:??_C@_0O@PKCGGBDN@colorltinside?$AA@
@@ -1650,6 +1666,7 @@
 /INCLUDE:??_C@_0P@LADDKMLF@IGZWinTreeView?$AA@
 /INCLUDE:??_C@_0P@LAEGFGKP@sc4?3?1?1tutorial?$AA@
 /INCLUDE:??_C@_0P@LBFJMOBH@?$DM?1AnyBoolean?$DO?6?$AA@
+/INCLUDE:??_C@_0P@LBHBLNAE@LotBaseTexture?$AA@
 /INCLUDE:??_C@_0P@LBNFEJGI@no_edge_scroll?$AA@
 /INCLUDE:??_C@_0P@LDFKIHCA@home_condition?$AA@
 /INCLUDE:??_C@_0P@LJGOGHFC@notifyonreturn?$AA@
@@ -1724,24 +1741,3 @@
 /INCLUDE:??_EcGZFileSystem@@W3AEPAXI@Z
 /INCLUDE:??_EcGZMemRecord79@@W3AEPAXI@Z
 /INCLUDE:??_EcGZMemRecord79@@WBM@AEPAXI@Z
-/INCLUDE:??_EcGZMemRecord79@@WCM@AEPAXI@Z
-/INCLUDE:??_EcGZMessageServer2@@W7AEPAXI@Z
-/INCLUDE:??_EcGZMessageServer@@W3AEPAXI@Z
-/INCLUDE:??_EcGZPersistIndexTable@@W3AEPAXI@Z
-/INCLUDE:??_EcGZPersistResourceManager@@W7AEPAXI@Z
-/INCLUDE:??_EcGZPersistStringResource@@WBE@AEPAXI@Z
-/INCLUDE:??_EcGZSndMgr@@W3AEPAXI@Z
-/INCLUDE:??_EcGZTicker@@W3AEPAXI@Z
-/INCLUDE:??_EcGZWinBtn@@W3AEPAXI@Z
-/INCLUDE:??_EcGZWinDragAndDropManager@@WCE@AEPAXI@Z
-/INCLUDE:??_EcGZWinDragAndDropManager@@WM@AEPAXI@Z
-/INCLUDE:??_EcGZWinF2@@W3AEPAXI@Z
-/INCLUDE:??_EcGZWinFileBrowser@@W3AEPAXI@Z
-/INCLUDE:??_EcGZWinGrid@@W3AEPAXI@Z
-/INCLUDE:??_EcGZWinOutline@@W3AEPAXI@Z
-/INCLUDE:??_EcGfxDriverBase@@W3AEPAXI@Z
-/INCLUDE:??_EcGfxDriverDD@@W3AEPAXI@Z
-/INCLUDE:??_EcPrimitiveManager@nSGLDX7@@W3AEPAXI@Z
-/INCLUDE:??_EcRZLanguageManager@@W7AEPAXI@Z
-/INCLUDE:??_EcRZPoolService@@W7AEPAXI@Z
-/INCLUDE:??_EcRZRadio@@W3AEPAXI@Z

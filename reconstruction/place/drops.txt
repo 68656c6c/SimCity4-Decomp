@@ -13612,6 +13612,7 @@ $L6758
 ??_C@_04KKDGLCMB@?4jp2?$AA@
 ??_C@_04KLAAAMEF@?5?$CIC?$CJ?$AA@
 ??_C@_04KLFPBEKK@home?$AA@
+??_C@_04KMEMFKNF@Prop?$AA@
 ??_C@_04KMGIBCG@juin?$AA@
 ??_C@_04KMOKIDMD@AQUA?$AA@
 ??_C@_04KNCIGIPG@Done?$AA@
@@ -13698,6 +13699,7 @@ $L6758
 ??_C@_04ODODHOMI@soft?$AA@
 ??_C@_04ODPLAIPH@6?f?$JM?$II?$AA@
 ??_C@_04OHJIHAFH@None?$AA@
+??_C@_04OHLPDOFO@Fire?$AA@
 ??_C@_04OIHHNFHN@cube?$AA@
 ??_C@_04OJAKJOIH@quad?$AA@
 ??_C@_04OKGDLNCL@NONE?$AA@
@@ -13755,6 +13757,7 @@ $L6758
 ??_C@_05BGDCBOFH@China?$AA@
 ??_C@_05BGIJDFHP@intro?$AA@
 ??_C@_05BGKIEECB@Abort?$AA@
+??_C@_05BGLEJIF@Rect?3?$AA@
 ??_C@_05BHAALDCI@dacos?$AA@
 ??_C@_05BHNOFNA@large?$AA@
 ??_C@_05BJAMPAED@Hindi?$AA@
@@ -13794,6 +13797,7 @@ $L6758
 ??_C@_05CPGBCEKK@brush?$AA@
 ??_C@_05DCAJJKMN@2?5?f?$JM?$II?$AA@
 ??_C@_05DCDOHKAB@Input?$AA@
+??_C@_05DCJAPONG@BBox?3?$AA@
 ??_C@_05DCOEPGOJ@CDApp?$AA@
 ??_C@_05DDCPFFGK@Egypt?$AA@
 ??_C@_05DDECJJKE@clock?$AA@
@@ -13883,12 +13887,15 @@ $L6758
 ??_C@_05HNMEJDNB@Name?3?$AA@
 ??_C@_05HNNDPHHB@?$CF?42ld?$AA@
 ??_C@_05HPCKOFNC@March?$AA@
+??_C@_05HPHEFGJK@Pylon?$AA@
 ??_C@_05IACAFMHP@popen?$AA@
 ??_C@_05IAEKHIAN@alpha?$AA@
 ??_C@_05IAKJCFIM@style?$AA@
 ??_C@_05IDCCNNGI@label?$AA@
+??_C@_05IDCICMOM@Flora?$AA@
 ??_C@_05IDIBPCOP@__div?$AA@
 ??_C@_05IDKHKMLA@local?$AA@
+??_C@_05IDLHHKCF@Cell?3?$AA@
 ??_C@_05IEIECJNK@flora?$AA@
 ??_C@_05IEPODGEO@Allow?$AA@
 ??_C@_05IFKLLJBC@?5?5?5?5?5?$AA@
@@ -14352,6 +14359,7 @@ $L6758
 ??_C@_07BCPALAF@BGCOLOR?$AA@
 ??_C@_07BDEBOEBI@Ireland?$AA@
 ??_C@_07BFDHHBBI@Scripts?$AA@
+??_C@_07BGDMAJAE@Network?$AA@
 ??_C@_07BGLLHCNO@colorlt?$AA@
 ??_C@_07BGODPMK@Vietnam?$AA@
 ??_C@_07BIACB@Romania?$AA@
@@ -14593,6 +14601,7 @@ $L6758
 ??_C@_07MPJPGECB@geforce?$AA@
 ??_C@_07MPMJBOHF@UserDir?$AA@
 ??_C@_07NAEHBBNL@Primary?$AA@
+??_C@_07NAELNENF@Vehicle?$AA@
 ??_C@_07NAJJCHPG@setfenv?$AA@
 ??_C@_07NAPALOBA@globals?$AA@
 ??_C@_07NBCGADJA@Unknown?$AA@
@@ -14933,6 +14942,7 @@ $L6758
 ??_C@_08OLDFNCG@fhscroll?$AA@
 ??_C@_08OMGPNHCA@novembre?$AA@
 ??_C@_08ONIJGGEE@LowCliff?$AA@
+??_C@_08ONKNNDNK@Aircraft?$AA@
 ??_C@_08ONLONAGD@Icelandc?$AA@
 ??_C@_08OOGLPIAH@autosize?$AA@
 ??_C@_08PAIFOGED@november?$AA@
@@ -14981,12 +14991,14 @@ $L6758
 ??_C@_09BIOKOPHC@imagerect?$AA@
 ??_C@_09BJKFAJML@max_count?$AA@
 ??_C@_09BKELMCOA@FamilyGFX?$AA@
+??_C@_09BKHOEFBM@Position?3?$AA@
 ??_C@_09BMACMDAA@?m?$IG?$KA?l?$JK?$JE?l?$JN?$LM?$AA@
 ??_C@_09BMFBKPHA@anonymous?$AA@
 ??_C@_09BMJOJHBM@?l?$IL?$KN?l?$JN?$LE?l?$JL?$JE?$AA@
 ??_C@_09BMKAKJNF@IGZWinBMP?$AA@
 ??_C@_09BMMIFBPF@clearMaps?$AA@
 ??_C@_09BNCFBEAN@hardStart?$AA@
+??_C@_09BNFLININ@PowerPole?$AA@
 ??_C@_09BNIGHFOK@file?5?$CI?$CFs?$CJ?$AA@
 ??_C@_09BOBBMBCL@ParseAREA?$AA@
 ??_C@_09BODIMOEC@semicolon?$AA@
@@ -15173,6 +15185,7 @@ $L6758
 ??_C@_09MIPBHAL@?9?9?$CD?$CF?$FL?$FO?$CD?$FNs?$AA@
 ??_C@_09MMKAABEK@?e?$JM?$JP?f?$JL?$JM?f?$JH?$KF?$AA@
 ??_C@_09MNHLFGCL@backimage?$AA@
+??_C@_09MOENGBGN@Automaton?$AA@
 ??_C@_09MOJCPIPI@Fevereiro?$AA@
 ??_C@_09MONNBKNO@forecolor?$AA@
 ??_C@_09NBFGCHLF@preferDir?$AA@
@@ -15221,6 +15234,7 @@ $L6758
 ??_C@_09PHLFBDIK@?$FLstring?5?$CC?$AA@
 ??_C@_09PIJGCLDB@whalefire?$AA@
 ??_C@_09PJJKJIGB@cordiaupc?$AA@
+??_C@_09PLAIGLHN@CellRect?3?$AA@
 ??_C@_09PNBDGNCL@textalign?$AA@
 ??_C@_09POAECDPO@?f?$JI?$JP?f?$JM?$JP?d?$LK?$IM?$AA@
 ??_C@_09POCBKOHP@SC3WinGen?$AA@
@@ -15497,6 +15511,7 @@ $L6758
 ??_C@_0BB@JODCIAJA@l_flammability_h?$AA@
 ??_C@_0BB@JPFNGHAD@sims_family_name?$AA@
 ??_C@_0BB@JPMFGPNJ@empty?5expression?$AA@
+??_C@_0BB@JPMJJAIP@LotRetainingWall?$AA@
 ??_C@_0BB@KAOAIDAF@SymGetModuleBase?$AA@
 ??_C@_0BB@KBOJLOGE@ga_library_grade?$AA@
 ??_C@_0BB@KCPLBHIP@destroyBuildings?$AA@
@@ -17449,6 +17464,7 @@ $L6758
 ??_C@_0L@DLFHIHGO@?5?$CIcollide?$CJ?$AA@
 ??_C@_0L@DLHIECNL@LC_NUMERIC?$AA@
 ??_C@_0L@DLMLOEJP@QuakeStart?$AA@
+??_C@_0L@DMIKEBKD@Watercraft?$AA@
 ??_C@_0L@DMOOIPFN@_TRACEBACK?$AA@
 ??_C@_0L@DMPACEMJ@User?9Agent?$AA@
 ??_C@_0L@DNGLJIEO@controller?$AA@
@@ -17502,6 +17518,7 @@ $L6758
 ??_C@_0L@HFFAKEO@Processing?$AA@
 ??_C@_0L@HGMBKCKB@TurnPerSec?$AA@
 ??_C@_0L@HHPOFMCB@parameters?$AA@
+??_C@_0L@HIOIELAN@Pedestrian?$AA@
 ??_C@_0L@HJCCDMNC@english?9uk?$AA@
 ??_C@_0L@HMKCEIHH@drowheight?$AA@
 ??_C@_0L@HNAKOLJK@pinToWater?$AA@
@@ -17550,6 +17567,7 @@ $L6758
 ??_C@_0L@LJIEBICJ@tractorRel?$AA@
 ??_C@_0L@LKFDJGJD@thread?3?5?$CFp?$AA@
 ??_C@_0L@LKLLPCDA@Object?5ID?5?$AA@
+??_C@_0L@LLOEHGOK@Foundation?$AA@
 ??_C@_0L@LLPCGLAL@wingridcol?$AA@
 ??_C@_0L@LMCGJBMJ@IGZWinGrid?$AA@
 ??_C@_0L@LMGJGDIL@?1BlueFuzz?5?$AA@
@@ -17723,6 +17741,7 @@ $L6758
 ??_C@_0M@IBKPHHKH@closed?5file?$AA@
 ??_C@_0M@ICHONLNA@target_list?$AA@
 ??_C@_0M@IDJJEGOC@tail?5return?$AA@
+??_C@_0M@IEJDOAFL@SubwayLevel?$AA@
 ??_C@_0M@IHFDHEJ@?5HTTP?11?41?$AN?6?$AA@
 ??_C@_0M@IIGPNBCN@IGZWinCombo?$AA@
 ??_C@_0M@ILCAIHI@?5?5?5?5?5?5bool?5?$AA@
@@ -17879,6 +17898,7 @@ $L6758
 ??_C@_0N@DCBJDLCB@g_nd_expense?$AA@
 ??_C@_0N@DCHMIGFJ@pothole_rail?$AA@
 ??_C@_0N@DDAGCPII@Swiss?5German?$AA@
+??_C@_0N@DEFFIGDK@Construction?$AA@
 ??_C@_0N@DFFIAHEJ@QuakerShaker?$AA@
 ??_C@_0N@DGBIPFCO@ReadRegistry?$AA@
 ??_C@_0N@DHIHMIBE@ImageHlp?4dll?$AA@
@@ -17967,6 +17987,7 @@ $L6758
 ??_C@_0N@KMPENJN@?9?9?9?9?9?9?9?9?9?9?9?9?$AA@
 ??_C@_0N@KNOLIJPF@?$CFu?4?$CF?42u?4?$CF?42u?$AA@
 ??_C@_0N@KNPHMBNM@function?3?5?$CFp?$AA@
+??_C@_0N@KOCPDKNE@SurfaceLevel?$AA@
 ??_C@_0N@KOIEBAAK@Background3D?$AA@
 ??_C@_0N@KPEGHKDN@Background2D?$AA@
 ??_C@_0N@LAFFMKKA@Content?9Type?$AA@
@@ -18197,6 +18218,7 @@ $L6758
 ??_C@_0O@OMMMFPCB@GetFrameCount?$AA@
 ??_C@_0O@PAGBHLDO@kDebugTexture?$AA@
 ??_C@_0O@PDPJNJGK@SpeedModifier?$AA@
+??_C@_0O@PEEFMAIB@PlumbingLevel?$AA@
 ??_C@_0O@PFFAKNPH@CustomCursors?$AA@
 ??_C@_0O@PHAGFIFI@coloroutliner?$AA@
 ??_C@_0O@PKCGGBDN@colorltinside?$AA@
@@ -18312,6 +18334,7 @@ $L6758
 ??_C@_0P@LADDKMLF@IGZWinTreeView?$AA@
 ??_C@_0P@LAEGFGKP@sc4?3?1?1tutorial?$AA@
 ??_C@_0P@LBFJMOBH@?$DM?1AnyBoolean?$DO?6?$AA@
+??_C@_0P@LBHBLNAE@LotBaseTexture?$AA@
 ??_C@_0P@LBNFEJGI@no_edge_scroll?$AA@
 ??_C@_0P@LDFKIHCA@home_condition?$AA@
 ??_C@_0P@LJGOGHFC@notifyonreturn?$AA@
@@ -23575,6 +23598,8 @@ $L6758
 ?BuildScanlines@cGZWinOutline@@QAEXXZ
 ?BuildSetOfCellsToBeSolved@Tool_006345B0@@QAEXXZ
 ?BuildSet_006359B0@NTool797_006359B0@@QAEXPAV?$hash_set@KU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@0I@Z
+?BuildSpecification@cSC4StringSpecificationOccupantFilter@@QAEXABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z
+?BuildSpecification@cSC4StringSpecificationOccupantFilter@@QAEXABVcIGZString@@@Z
 ?BuildTestScriptsPath_008B1ED0@@YG_NAAVcRZString@@@Z
 ?BuildTriangleFanIndices_0088B570@nSGLDX7@@YAXHPAG@Z
 ?BuildTriangleFanIndices_0088B570_008857E0@nSGLDX7@@YAXHPAG@Z
@@ -25906,6 +25931,7 @@ $L6758
 ?Crash_InanimateCollisionDetection@cSC4Watercraft_005687C0@@QAE_NXZ
 ?Crash_InanimateCollisionDetection@cSC4Watercraft_0056C090@@QAE_NXZ
 ?Crash_RegressToPreviousLocation@cSC4Watercraft_0056C090@@QAEXXZ
+?Crash_SequenceSink@cSC4Watercraft@@QAE_NXZ
 ?Create4E13E0@@YAPAVcIGZUnknown@@XZ
 ?Create646_00480910@@YAPAUDlg646_00480910@@PAIPAXI@Z
 ?Create659_0076AC30@@YADPAUKey@@HHIPAPAUHold_0076AC30@@@Z
@@ -34177,6 +34203,7 @@ $L6758
 ?DoNetworkOccupantRemoved@NL60_0060D8B0@@QAEXPAUMsg60_0060D8B0@@@Z
 ?DoNetworkOccupantRemoved_0060FC30@cSC4NetworkLotManager_0060FC30@@QAEXPAVcISC4Occupant_0060FC30@@@Z
 ?DoNetworkSpecificPlacement@G124_00652980@@QAE_NH_N@Z
+?DoNextIteration@cSC4GameOfLifeSimulator@@QAEXXZ
 ?DoNothing407990_008DE2E0@@YAXXZ
 ?DoOccCreated_00494DA0@cSC4ModelMaker_00494DA0@@QAEXPAVcISC4Occupant@@_NH@Z
 ?DoOccShown_00494DA0@cSC4ModelMaker_00494DA0@@QAEXPAVcISC4Occupant@@_NH@Z
@@ -64399,6 +64426,7 @@ $L6758
 ?RZSplitPath_00452360@@YA_NPBDPAY0BAE@DPAI@Z
 ?RZSplitPath_009A4B2E@@YA_NPBDPAY0BAE@DPAH@Z
 ?RZSplitPath_009A4EBA@@YA_NPBDPAY0BAE@DPAH@Z
+?RZSplitString@@YA_NPBDIDPAVcRZString@@PAI@Z
 ?RZSplitString_00452360@@YA_NPBDIDPAVcRZString@@PAI@Z
 ?RZSplitString_005C6E80@@YA_NPBDIDPAVcRZString@@AAI@Z
 ?RZSplitString_0067FE80_0067FE80@@YA_NPBDIDPAVcRZString@@PAI@Z
@@ -99042,6 +99070,8 @@ _Shutdown_005169F0
 _Shutdown_00544520
 _SortPointsAlongAxis
 _SpecAtoi_00672670
+_SplitIntoLevels
+_SplitIntoLevelsBounded
 _SplitQuotedText_00672670
 _T1Init_8a4036
 _T1Run_8a407d

@@ -1,3 +1,4 @@
+"/alternatename:?EnsureVar_00944D45@cClassBA2E7953_00944D45@@QAE_NPBUcIName_00944D45@@@Z=?EnsureVar@cClassBA2E7953@@QAE_NPBUcIName@@@Z"
 "/alternatename:?Enter@AsInst_004F6B30@@QAE_NPAUAsRegion_004F6B30@@@Z=?AddInstance@tGroup_004F6050@@QAE_NPBUtAudioInstance_004F6050@@@Z"
 "/alternatename:?Enter@T921@@QAEDH@Z=?HandleEnterState@cSC4TrainCar_00557410@@QAE_NPAUG154_Arg_00557410_00557410@@@Z"
 "/alternatename:?Enter@cGimexLock@@QAEIXZ=?Lock@cRZCriticalSection@@UAEIXZ"
@@ -659,5 +660,3 @@
 "/alternatename:?F00645570@gthkS2@@QAEXXZ=?Abort@G196A_00645570@@QAEXXZ"
 "/alternatename:?F00648a90@C_00648BC0@@QAEXXZ=?FUN_00648a90_00648A90@@YA_NXZ"
 "/alternatename:?F00653b80@@YAII@Z=?G96Is_00653B80@@YA_NPAUG96P_00653B80@@@Z"
-"/alternatename:?F006553A0@gthkS2@@QAEXXZ=?Shutdown@cSC4UndergroundConnectionOccupant_006553A0@@QAE_NXZ"
-"/alternatename:?F006584d0_89R@@YA_NHHPAXH@Z=?FindUndergroundOccupant@@YA_NHHPAPAVcISC4UndergroundOccupant@@H@Z"

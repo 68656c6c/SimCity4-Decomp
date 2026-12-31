@@ -1,13 +1,14 @@
-// cSC4StringSpecificationOccupantFilter::BuildFromParts (0x005EA610): reads the bounds, occupant types, building types and
+// cSC4StringSpecificationOccupantFilter::BuildSpecification (0x005EA610): reads the bounds, occupant types, building types and
 // network levels of an occupant filter from the words of its specification text.
 #include <vector>
 #include <float.h>
 #include <stdlib.h>
-#define GZ_UNKNOWN_NOVTABLE
+#define GZ_UNKNOWN_NOVTABLE   // see gzcom.h
 #include <string.h>
 #include <string>
 #include "gzcom.h"
-// cIGZString.h and cRZString.h with a novtable interface: the original stores only the vtable of cRZString
+// cIGZString.h and cRZString.h with a novtable interface and the interface as the first base: with the shared cRZString.h a few
+// instructions of the function below come out differently.
 
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
@@ -48,7 +49,7 @@ public:
 	cRZString() : refCount(0) {}
 	// (with its default arguments, also the copy constructor)
 	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1)
-		: std::string(src, position, count), refCount(0) {}   // inline (ix1, 26 Nov): out-of-line COMDAT copy at 0x408BE0
+		: std::string(src, position, count), refCount(0) {}   // inline: out-of-line COMDAT copy at 0x408BE0
 	// (inline, with an inline operator=: the original's temporaries built
 	// from const char * drop the destructor's vptr store, which only an
 	// inline body lets cl do; the game-code copies at 0x408480 and
@@ -134,7 +135,8 @@ struct cS3DBox3
 class cSC4StringSpecificationOccupantFilter
 {
 public:
-	void BuildFromParts(const std::vector<cRZString> &parts);   // 0x005EA610
+	void BuildSpecification(const std::vector<cRZString> &parts);   // 0x005EA610
+	void BuildSpecification(const cIGZString &text);   // 0x005EBA70
 
 	void *filterVtable;                       // +0x00
 	void *serializableVtable;                 // +0x04
@@ -145,10 +147,10 @@ public:
 	std::vector<uint32_t> levels;             // +0x3C
 };
 
-// The specification text is a list of words; each
-// word is a prefix with numbers ("Rect:1 2 3 4") or an occupant type name.
+// The specification text is a list of words; each word is a prefix with numbers ("Rect:1 2 3 4") or an occupant type name.
+// Found by trial: the bounds by name in some places and by subscript in others; one way for all gives other code.
 #pragma code_seg(".text$005EA610")
-void cSC4StringSpecificationOccupantFilter::BuildFromParts(const std::vector<cRZString> &parts)
+void cSC4StringSpecificationOccupantFilter::BuildSpecification(const std::vector<cRZString> &parts)
 {
 	bounds.max.x = -FLT_MAX;
 	bounds.max.y = -FLT_MAX;
@@ -167,7 +169,7 @@ void cSC4StringSpecificationOccupantFilter::BuildFromParts(const std::vector<cRZ
 		cRZString positionKey("Position:");
 		if (part.Find(positionKey, 0, false) == 0)
 		{
-			cRZString value(part, positionKey.size(), part.size() - positionKey.size());
+			cRZString value(part, positionKey.length(), part.length() - positionKey.length());
 			bounds.min[0] = atoi(value.SplitToken(" ").c_str());
 			bounds.min.y = -FLT_MAX;
 			bounds.min[2] = atoi(value.SplitToken(" ").c_str());
@@ -179,7 +181,7 @@ void cSC4StringSpecificationOccupantFilter::BuildFromParts(const std::vector<cRZ
 		cRZString rectKey("Rect:");
 		if (part.Find(rectKey, 0, false) == 0)
 		{
-			cRZString value(part, rectKey.size(), part.size() - rectKey.size());
+			cRZString value(part, rectKey.length(), part.length() - rectKey.length());
 			bounds.min[0] = atoi(value.SplitToken(" ").c_str());
 			bounds.min[1] = -FLT_MAX;
 			bounds.min[2] = atoi(value.SplitToken(" ").c_str());
@@ -191,7 +193,7 @@ void cSC4StringSpecificationOccupantFilter::BuildFromParts(const std::vector<cRZ
 		cRZString boxKey("BBox:");
 		if (part.Find(boxKey, 0, false) == 0)
 		{
-			cRZString value(part, boxKey.size(), part.size() - boxKey.size());
+			cRZString value(part, boxKey.length(), part.length() - boxKey.length());
 			bounds.min[0] = atoi(value.SplitToken(" ").c_str());
 			bounds.min[1] = atoi(value.SplitToken(" ").c_str());
 			bounds.min[2] = atoi(value.SplitToken(" ").c_str());
@@ -203,7 +205,7 @@ void cSC4StringSpecificationOccupantFilter::BuildFromParts(const std::vector<cRZ
 		cRZString cellKey("Cell:");
 		if (part.Find(cellKey, 0, false) == 0)
 		{
-			cRZString value(part, cellKey.size(), part.size() - cellKey.size());
+			cRZString value(part, cellKey.length(), part.length() - cellKey.length());
 			bounds.min.x = atoi(value.SplitToken(" ").c_str()) / 16;
 			bounds.min.y = -FLT_MAX;
 			bounds.min.z = atoi(value.SplitToken(" ").c_str()) / 16;
@@ -215,7 +217,7 @@ void cSC4StringSpecificationOccupantFilter::BuildFromParts(const std::vector<cRZ
 		cRZString cellRectKey("CellRect:");
 		if (part.Find(cellRectKey, 0, false) == 0)
 		{
-			cRZString value(part, cellRectKey.size(), part.size() - cellRectKey.size());
+			cRZString value(part, cellRectKey.length(), part.length() - cellRectKey.length());
 			bounds.min[0] = atoi(value.SplitToken(" ").c_str()) / 16;
 			bounds.min[1] = -FLT_MAX;
 			bounds.min[2] = atoi(value.SplitToken(" ").c_str()) / 16;
@@ -279,5 +281,17 @@ void cSC4StringSpecificationOccupantFilter::BuildFromParts(const std::vector<cRZ
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 005EA610
+
+bool RZSplitString(const char *text, uint32_t length, char separator, cRZString *fields, uint32_t *count);   // 0x00910BD3
+
+// The body of the other BuildSpecification has to stand above: cl then knows what happens to 'parts' in the call.
+#pragma code_seg(".text$005EBA70")
+void cSC4StringSpecificationOccupantFilter::BuildSpecification(const cIGZString &text)
+{
+	uint32_t count = 64;
+	std::vector<cRZString> parts(64);
+	RZSplitString(text.Data(), text.Strlen(), ' ', &parts[0], &count);
+	parts.resize(count);
+	BuildSpecification(parts);
+}
+#pragma code_seg()

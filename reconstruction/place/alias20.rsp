@@ -1,3 +1,5 @@
+"/alternatename:?FUN_00620dd0@TNC_006478A0@@QAEPAU1@PBU1@@Z=??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z"
+"/alternatename:?FUN_00620de0@TileN_00636360@@QAE_NH@Z=?GetEdgeCondition@cSC4TileNeighborhoodCompact@@QAEIH@Z"
 "/alternatename:?FUN_00620f00@G1778C_006384E0_006384E0@@QAEXPAI@Z=?Merge@cSC4TileNeighborhoodCompact_00620F00@@QAEXABU1@@Z"
 "/alternatename:?FUN_00620f00@TNC878@@QAEXPAU1@@Z=?Merge@cSC4TileNeighborhoodCompact_00620F00@@QAEXABU1@@Z"
 "/alternatename:?FUN_00620ff0@TNC878@@QAEXHE@Z=?Rotate@sEdgeFlags_00620FF0@@QAEXHE@Z"
@@ -888,6 +890,3 @@
 "/alternatename:?FUN_00801b50@cTarget_00614750@@QAEXXZ=?Set@G53T_00801B50@@QAEXPAUG53R_00801B50@@@Z"
 "/alternatename:?FUN_00801b80@cCallee_007FB5B0@@QAEXXZ=?FUN_00801b80@@YIXHHPAD@Z"
 "/alternatename:?FUN_00801b80@cThing_006147A0@@QAEXXZ=?FUN_00801b80@@YIXHHPAD@Z"
-"/alternatename:?FUN_00801be0@cTarget_006147B0@@QAEXXZ=?FUN_00801be0@@YIXHHH@Z"
-"/alternatename:?FUN_00801e10@cTarget_005EFAB0@@QAEXXZ=?FUN_00801e10@@YIXHHPAE@Z"
-"/alternatename:?FUN_00801ed0@@YAXPAXI@Z=?F801ED0@@YAXPAXH@Z"

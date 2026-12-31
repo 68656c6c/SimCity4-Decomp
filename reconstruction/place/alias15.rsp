@@ -1,3 +1,4 @@
+"/alternatename:?DoConnectionsChanged_0071E2F0@cSC4TrafficSimulator_0071E2F0@@QAEXHHHH@Z=?UpdateNetworkMap@cSC4TrafficSimulator_0071A860@@QAEXHHHH@Z"
 "/alternatename:?DoCreateNewRecord@cDirFiles@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@@Z=?DoCreateNewRecord@tX@@QAE_NII@Z"
 "/alternatename:?DoCreateNewRecord@cPersistMgr@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@@Z=?Create@cGZKeyMessage@@UBE_NIPAPAX@Z"
 "/alternatename:?DoCreated_00494B30@cSC4ModelMaker_00494B30@@QAEXPAUOcc_00494B30@@DH@Z=?F_00494970@T@@QAEXPAUObj_00494970@@HPAX@Z"
@@ -919,4 +920,3 @@
 "/alternatename:?EnlargeBlock4_007A7FF0@@YAXPAIH0HHH@Z=?Enlarge4x@cPixelScaler_007A6EE0@@SAXPAIH0HII@Z"
 "/alternatename:?EnsureCaretVisible_009C0A95@cGZWinTextEdit_009C0A95@@QAEXXZ=?PutInsertionPositionInView@cGZWinTextEdit@@QAEXXZ"
 "/alternatename:?EnsureFirstLine_009BF5B7@cGZWinTextEdit_009BF5B7@@QAEXXZ=?EnsureLine@TE@@QAEXXZ"
-"/alternatename:?EnsureVar_00944D45@cClassBA2E7953_00944D45@@QAE_NPBUcIName_00944D45@@@Z=?EnsureVar@cClassBA2E7953@@QAE_NPBUcIName@@@Z"

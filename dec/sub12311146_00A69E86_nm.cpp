@@ -96,15 +96,23 @@ __forceinline unsigned MpegBitReservoir::BitsRead() const
     return pos * 8 - bitsLeft;
 }
 
+union FloatBits {
+    float value;
+    unsigned bits;
+    short low;
+};
+
 // Rounds to the nearest integer (ties to even). Like the FPU's 16-bit integer
 // store, it gives -32768 for a value that does not fit.
 __forceinline short RoundToShort(float value)
 {
-    if (!(value >= -32768.5f && value < 32767.5f))
+    FloatBits sample, rounded;
+    sample.value = value;
+    if ((sample.bits & 0x7fffffff) >= 0x47000000)  // 32768.0f
         return -32768;
     // Adding 1.5 * 2^23 leaves the integer in the low bits of the mantissa.
-    float biased = value + 12582912.0f;
-    return static_cast<short>(reinterpret_cast<int &>(biased));
+    rounded.value = value + 12582912.0f;
+    return rounded.low;
 }
 
 // Decodes the current Layer III frame to interleaved PCM at out. Returns 0, or
@@ -128,10 +136,11 @@ int MpegDecoder::DecodeLayer3(short *out)
         ReadBits(16);  // the CRC is not checked
     ReadSideInfo();
 
-    int slots = frameSize;
-    int crcSize = protection ? 0 : 2;
-    slots -= !lsf ? (mode == 3 ? 17 : 32) : (mode == 3 ? 9 : 17);
-    slots -= crcSize;
+    int slots;
+    if (!lsf)
+        slots = frameSize - (mode == 3 ? 17 : 32) - (protection ? 0 : 2);
+    else
+        slots = frameSize - (mode == 3 ? 9 : 17) - (protection ? 0 : 2);
     int i;
     for (i = 0; i < slots; i++)
         bits.PutByte(ReadBits(8));
@@ -203,5 +212,7 @@ int MpegDecoder::DecodeLayer3(short *out)
     return 0;
 }
 #pragma code_seg()
+// submitted: noratheexplora; model Claude Opus 5.6
+// improves: 00A69E86
 // submitted: noratheexplora; model Claude Opus 5.6
 // improves: 00A69E86

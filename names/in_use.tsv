@@ -5523,3 +5523,5 @@ date	function	new	original	grade
 2026-12-31	007F9F50	SC4ViewUtilities::BuildDrawFrustumDataFromViewportRect	SC4ViewUtilities::BuildDrawFrustumDataFromViewportRect	certain
 2026-12-31	0082AEA0	cGZDrawContextAsBuffer::QueryInterface	cGZDrawContextAsBuffer::QueryInterface	likely
 2026-12-31	009701FD	cGZDBSegmentPackedFile::DoOpenRecord	cGZDBSegmentPackedFile::DoOpenRecord	certain
+2026-12-31	005EA610	cSC4StringSpecificationOccupantFilter::BuildSpecification	cSC4StringSpecificationOccupantFilter::BuildSpecification	likely
+2026-12-31	005EBA70	cSC4StringSpecificationOccupantFilter::BuildSpecification	cSC4StringSpecificationOccupantFilter::BuildSpecification	certain

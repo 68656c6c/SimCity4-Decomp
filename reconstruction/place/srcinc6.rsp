@@ -1,3 +1,10 @@
+/INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$F48L@$03@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
+/INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$L@$00@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
+/INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$L@$03@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
+/INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$L@$04@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
+/INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$L@$05@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
+/INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
+/INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
 /INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessB@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
 /INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessC@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
 /INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessD@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
@@ -482,9 +489,3 @@
 /INCLUDE:?back@?$deque@ULook_558_00558FA0@@V?$allocator@ULook_558_00558FA0@@@_STL@@@_STL@@QAEAAULook_558_00558FA0@@XZ
 /INCLUDE:?back@?$deque@UP8_1729_55F900@@V?$allocator@UP8_1729_55F900@@@_STL@@@_STL@@QAEAAUP8_1729_55F900@@XZ
 /INCLUDE:?back@?$deque@UcResourceInfo@cGZPersistBinaryReader@@V?$allocator@UcResourceInfo@cGZPersistBinaryReader@@@_STL@@@_STL@@QAEAAUcResourceInfo@cGZPersistBinaryReader@@XZ
-/INCLUDE:?back@?$deque@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@QAEAAV?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@XZ
-/INCLUDE:?begin@?$cRZSparseMatrix@PAX@@QAE?AUIterator@1@XZ
-/INCLUDE:?begin@?$deque@UtLookaheadNode_00553AA0@@V?$allocator@UtLookaheadNode_00553AA0@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@UtLookaheadNode_00553AA0@@U?$_Nonconst_traits@UtLookaheadNode_00553AA0@@@_STL@@@2@XZ
-/INCLUDE:?begin@?$hashtable@HHU?$hash@H@_STL@@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Ht_iterator@HU?$_Const_traits@H@_STL@@HU?$hash@H@2@U?$_Identity@H@2@U?$equal_to@H@2@V?$allocator@H@2@@2@XZ
-/INCLUDE:?clear@?$_List_base@HV?$cPoolAllocF@H@_STL@@@_STL@@QAEXXZ
-/INCLUDE:?clear@?$_List_base@PAUOcc7b_00492530@@V?$GzAlloc_00492530@PAUOcc7b_00492530@@@@@_STL@@QAEXXZ

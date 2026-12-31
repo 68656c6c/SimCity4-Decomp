@@ -1,3 +1,4 @@
+"/alternatename:?ComputeEdge@Ter833g@@QAEXPAUMap833g@@I@Z=?GetNeighborEdgeHeights@cSTETerrain_0074D010@@QAEXAAV?$map@HMU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHM@_STL@@@2@@_STL@@_N@Z"
 "/alternatename:?ComputeFaultLine_00576BB0@cSC4DisasterInstanceEarthquake_00576BB0@@QAEXXZ=?ComputeFaultLine@cSC4DisasterInstanceEarthquake_00576640@@QAEXXZ"
 "/alternatename:?ComputeForce@cSC4Airplane@@QAE?AUcS3DVector3@@PBU2@0PBUcFlightControls@@@Z=_sub_004FE850"
 "/alternatename:?ComputeGlobalEffect@cSC4AuraSimulator_0068F190@@AAEXXZ=?f@G15T@@QAEXXZ"
@@ -814,5 +815,3 @@
 "/alternatename:?Ctor_004d1230@G210P_004D3260@@QAEXH@Z=??0G139P_004D1230@@QAE@ABU0@@Z"
 "/alternatename:?Ctor_004dce50@d26F004DD3E0@@QAEPAXXZ=??0gm1254_C4DC@@QAE@XZ"
 "/alternatename:?Ctor_0050BCB0_0050F260@G276_0050F260_E_0050F260@@QAEPAU1@PBU1@@Z=??0?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAE@ABV01@@Z"
-"/alternatename:?Ctor_0051FE90@G214_Cp_00679080@@QAEXABUG214_V_00679080@@@Z=??0?$vector@UcRZString_0051FE90@@V?$allocator@UcRZString_0051FE90@@@_STL@@@_STL@@QAE@ABV01@@Z"
-"/alternatename:?Ctor_00529FD0@Date_00529FD0@@QAEXXZ=??0cRZDate@@QAE@XZ"
