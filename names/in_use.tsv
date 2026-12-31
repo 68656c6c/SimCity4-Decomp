@@ -5536,3 +5536,6 @@ date	function	new	original	grade
 2026-12-31	00971991	cGZDBSegmentPackedFile::DoCloseRecord	cGZDBSegmentPackedFile::DoCloseRecord	certain
 2026-12-31	007FC0A0	cS3DModelInstanceAnimated_007FC0A0::SetZoomAndRotation	cS3DModelInstanceAnimated::SetZoomAndRotation	likely
 2026-12-31	0078DD80	GenericNotificationDialog_0078DD80	nSC4UI::GenericNotificationDialog	likely
+2026-12-31	004C3750	QueryDebugOutput	QueryDebugOutput	certain
+2026-12-31	004C6A60	WriteConnectionInfo	WriteConnectionInfo	likely
+2026-12-31	004D12A0	cSC4ViewInputControlQuery::WriteDetailedDebugInfo	cSC4ViewInputControlQuery::WriteDetailedDebugInfo	likely

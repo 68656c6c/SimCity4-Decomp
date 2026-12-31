@@ -1,3 +1,4 @@
+"/alternatename:??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ=?FUN_00676da0@@YIXPAH@Z"
 "/alternatename:??1?$_String_base@GV?$allocator@G@_STL@@@_STL@@QAE@XZ=?FUN_00676da0@@YIXPAH@Z"
 "/alternatename:??1?$allocator@D@_STL@@QAE@XZ=??1?$allocator@G@_STL@@QAE@XZ"
 "/alternatename:??1?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@UAE@XZ=??1?$basic_ios@GV?$char_traits@G@_STL@@@_STL@@UAE@XZ"
@@ -984,6 +985,7 @@
 "/alternatename:??1cRZIniFile_007EF820@@UAE@XZ=??1cRZIniFile@@UAE@XZ"
 "/alternatename:??1cRZLockedPool@@QAE@XZ=?Fn@P274_005E5A10@@QAEXXZ"
 "/alternatename:??1cRZNetStreamSocket@@QAE@XZ=?FUN_008215d0@@YIXPAI@Z"
+"/alternatename:??1cRZOFStream@@QAE@XZ=?Dtor@d24Owner@@QAEXXZ"
 "/alternatename:??1cRZPathParts@@QAE@XZ=??1gm1255_S_43AF80@@QAE@XZ"
 "/alternatename:??1cRZRefCount@nSGLGL@@UAE@XZ=??1cRZRefCount@@UAE@XZ"
 "/alternatename:??1cRZStrTailD5@@QAE@XZ=??1cRZString@@UAE@XZ"
@@ -1065,5 +1067,3 @@
 "/alternatename:??1cSC4LocaleString_004D6C70_004D6C70@@UAE@XZ=??1cRZString@@UAE@XZ"
 "/alternatename:??1cSC4LotConfigurationFilterBase_00732BF0@@QAE@XZ=@FUN_00489660@4"
 "/alternatename:??1cSC4NetworkBridgeTypeInfo_00642220@@QAE@XZ=??1R1316_00640230_00640230@@QAE@XZ"
-"/alternatename:??1cSC4OccupantList_006105F0@@QAE@XZ=??1?$_List_base@PAUOcc7b_00492530@@V?$GzAlloc_00492530@PAUOcc7b_00492530@@@@@_STL@@QAE@XZ"
-"/alternatename:??1cSC4Occupant_0064DFC0@@QAE@XZ=??1gm1282_D5E8@@QAE@XZ"

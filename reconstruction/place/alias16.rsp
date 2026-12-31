@@ -1,3 +1,6 @@
+"/alternatename:?End_0089058F@G226_Sub54_0054A660@@QAEXXZ=?Restart@cRZTimer@@QAEXXZ"
+"/alternatename:?EndsWith@G7C0S@@QAE_NPAXH@Z=?EndsWith@cRZString@@QAE_NPBDI@Z"
+"/alternatename:?Engine_AIBoatMotion@cSC4Watercraft_00572770@@QAEXM@Z=?Engine_AIBoatMotion@cSC4Watercraft_00571880@@QAEXM@Z"
 "/alternatename:?Engine_DetectCollision@cSC4Watercraft_00572770@@QAE_NXZ=?Engine_DetectCollision@cSC4Watercraft_0056C090@@QAE_NXZ"
 "/alternatename:?Engine_DetectCollision_0056D310@cSC4Watercraft_0056D310@@QAEXXZ=?Engine_DetectCollision@cSC4Watercraft_0056C090@@QAE_NXZ"
 "/alternatename:?Engine_MovementPossible_0056BD80@cSC4Watercraft_0056BD80@@QAE_NXZ=?Engine_MovementPossible@cSC4Watercraft_0056C090@@QAE_NXZ"
@@ -657,6 +660,3 @@
 "/alternatename:?F00619A40@gthkS2@@QAEXXZ=?Set@K619_T@@QAEXEH@Z"
 "/alternatename:?F00619B70@gthkS2@@QAEXXZ=?M@G35T@@QAEHE@Z"
 "/alternatename:?F0061C690@@YA_NXZ=?G225_0061C690@@YA_NXZ"
-"/alternatename:?F0061a850@G17Bs@@QAEXHH@Z=?Draw@g22a_Occ_0061A850@@UAEHPAUg22a_DC_0061A850@@_N@Z"
-"/alternatename:?F0061d120@G138Q_00624860@@QAEXPAUG138R_00624860@@HH@Z=?AddModel@G162O_0061D120@@QAEXPAUG162Ex_0061D120@@PAUG162V3_0061D120@@H@Z"
-"/alternatename:?F0061db00@G52_006471C0@@QAE_NXZ=?Init@Y_61D_0061DB00@@UAEDXZ"

@@ -58,6 +58,7 @@
 "/alternatename:??0cRZNameLookupEntry_0081E400@@QAE@XZ=??0gm1270_S81D920@@QAE@XZ"
 "/alternatename:??0cRZNetCommandGenerator@@QAE@XZ=??0G13Net@@QAE@XZ"
 "/alternatename:??0cRZNetStreamSocket@@QAE@XZ=@FUN_00821630@4"
+"/alternatename:??0cRZOFStream@@QAE@PBD_N111@Z=??0cRZOFStream_0092CE7B@@QAE@PBD_N111@Z"
 "/alternatename:??0cRZPoint@@QAE@XZ=??0cNode2@@QAE@XZ"
 "/alternatename:??0cRZRandomMT_0056D9A0@@QAE@I@Z=??0cRZRandomMT@@QAE@I@Z"
 "/alternatename:??0cRZRandomSuper@@QAE@I@Z=??0cRZRandomMT@@QAE@I@Z"
@@ -973,4 +974,3 @@
 "/alternatename:??1?$_Rb_tree@UHoleRecord@cGZDBSegmentPackedFile@@U12@U?$_Identity@UHoleRecord@cGZDBSegmentPackedFile@@@_STL@@U?$less@UHoleRecord@cGZDBSegmentPackedFile@@@4@V?$allocator@UHoleRecord@cGZDBSegmentPackedFile@@@4@@_STL@@QAE@XZ=??1?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$L@$05@@V?$allocator@I@2@@_STL@@QAE@XZ"
 "/alternatename:??1?$_Rb_tree@URefF83@@U1@U?$_Identity@URefF83@@@_STL@@U?$less@URefF83@@@3@V?$allocator@URefF83@@@3@@_STL@@QAE@XZ=??1?$_List_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@XZ"
 "/alternatename:??1?$_Rb_tree@UcGZPersistResourceKey@@U?$pair@$$CBUcGZPersistResourceKey@@PAVcGZDBRecordPackedFile@@@_STL@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@PAVcGZDBRecordPackedFile@@@_STL@@@3@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVcGZDBRecordPackedFile@@@_STL@@@3@@_STL@@QAE@XZ=??1?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$L@$04@@V?$allocator@I@2@@_STL@@QAE@XZ"
-"/alternatename:??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ=?FUN_00676da0@@YIXPAH@Z"

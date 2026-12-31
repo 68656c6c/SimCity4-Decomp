@@ -1,3 +1,6 @@
+"/alternatename:?SC4GetSegmentVersion_005DC2E0@@YAIPAVcIGZPersistDBSegment@@@Z=?FUN_005dbf30_005DBF30@@YAIPAUS5db_005DBF30@@@Z"
+"/alternatename:?SC4GetSystemFontDirectory_00453A30@@YA_NAAVcRZString@@@Z=?FUN_005fa8e0_005FA8E0@@YA_NPAUFS6Out_005FA8E0@@@Z"
+"/alternatename:?SC4GetSystemLanguage_0044CE40@@YA_NPAI0@Z=?GetLanguage_5FAEF0_005FAEF0@@YA_NPAJ0@Z"
 "/alternatename:?SC4GetUserDirectory_00452360@@YA_NAAVcRZString@@_N@Z=?SC4GetUserDataDirectory_005F9D70@@YAXAAVcIGZString@@_N@Z"
 "/alternatename:?SC4InitializeRandom_00452360@@YAXXZ=?F5F8940_005F8940@@YAXXZ"
 "/alternatename:?SC4IsAppActive_005DCAD0@@YA_NXZ=?SC4CropImage@@YA_NXZ"
@@ -892,5 +895,3 @@
 "/alternatename:?SetModelShade_007D5710@Ctx_007D5710@@QAEXPAUIInst_007D5710@@PAH@Z=?F@G169_007D31E0@@QAEXHPAUcS3DVector3@@@Z"
 "/alternatename:?SetModelTransform@DC990_0060A920@@QAEXPAUXf990_0060A920@@@Z=?SetModelTransform@SC4DrawContext_007D3400@@QAEXPBUcS3DTransform_007D3400@@@Z"
 "/alternatename:?SetModelTransform@SC4DrawContext@@QAEXABUcS3DTransform@@@Z=?SetModelTransform@SC4DrawContext_007D3400@@QAEXPBUcS3DTransform_007D3400@@@Z"
-"/alternatename:?SetModelTransform@SC4DrawContext@@QAEXPBUcS3DMatrix4@@@Z=?SetModelTransform@SC4DrawContext@@QAEXABUcS3DMatrix4@@@Z"
-"/alternatename:?SetModelTransform@SC4DrawContext_005A6990@@QAEXABUcS3DTransform_005A6990@@@Z=?SetModelTransform@SC4DrawContext_007D3400@@QAEXPBUcS3DTransform_007D3400@@@Z"

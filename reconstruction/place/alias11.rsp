@@ -1,3 +1,5 @@
+"/alternatename:?B@C660@@QAEDHHH@Z=?F@S3_F640_0065F640_0065F850_0065F850@@QAE_NHPAMPAV?$set@HULess_F640_0065F640_0065F850_0065F850@@V?$allocator@H@_STL@@@_STL@@@Z"
+"/alternatename:?B@Ch@@QAEX_N@Z=?DoRequestEditLotConfiguration@cSC4WinNetworkLotChooser_0049ACD0@@QAEX_N@Z"
 "/alternatename:?B@E369j_00595000@@QAEXPBU1@@Z=?_M_copy_from@?$hashtable@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$RZSTLAllocator_00589BD0@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@@@_STL@@AAEXABV12@@Z"
 "/alternatename:?B@G11E5@@QAEXI@Z=?F@GM23T_006e9120@@QAEXH@Z"
 "/alternatename:?B@G145D_00752100@@QAEXHH@Z=?Set@cThing_007D2980@@QAEXII@Z"
@@ -934,5 +936,3 @@
 "/alternatename:?CalculateNumberOfLines_00899AAB@cGZFont_00899AAB@@UAEKPBXKK@Z=?CalculateNumberOfLines@cTextFont@@QAEIPBDII@Z"
 "/alternatename:?CalculateSimSpeedModifier@cSC4AutomataManager_005736A0@@QAEXXZ=?G196F_00507BF0@@YA_NXZ"
 "/alternatename:?CalculateTextArea_00899AAB@cGZFont_00899AAB@@UAEXPBXKAAUcRZRect@@JJJ@Z=?FitRect@cTextFontB@@QAE_NPBDIPAHHHH@Z"
-"/alternatename:?CalculateTextArea_00899AAB@cGZFont_00899AAB@@UAEXPBXKAAUcRZRect@@_N2@Z=?CalculateTextArea@cTextFont@@QAEXPBDIPAUsRect@@_N2@Z"
-"/alternatename:?CalculateTotals_00768750@cSC4BudgetUIWinProc_00768750@@QAEXXZ=?UpdateBalanceSheetInfo@gm611Budget@@QAEXXZ"

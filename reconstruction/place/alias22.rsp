@@ -1,3 +1,7 @@
+"/alternatename:?F_007606F0@G1262L_00761710@@QAEXXZ=?clear@?$_List_base@UtRipple_00761A00@@V?$allocator@UtRipple_00761A00@@@_STL@@@_STL@@QAEXXZ"
+"/alternatename:?F_0076D3D0@G76W_0076E4B0@@QAEXH@Z=?ShowGraph@cSC4GraphsViewWinProc_0076D3D0@@QAEXI@Z"
+"/alternatename:?F_0076E420@G76W_0076E4B0@@QAEXXZ=?Show_0076E420@G87_C_0076E420@@QAEXXZ"
+"/alternatename:?F_0076aab0@G194_0076AB50@@QAEXXZ=?FUN_0076aab0@@YIXPAH@Z"
 "/alternatename:?F_007751A0@C86_00775410@@QAEXH@Z=?Setup@Pick_007751A0@@QAEXI@Z"
 "/alternatename:?F_00779850@G194_0077A1A0@@QAE_NPAHI@Z=?G147Fn_00779850@@YG_NPAUG147W_00779850@@H@Z"
 "/alternatename:?F_00794700_00797430@G235_00797430_00797430@@QAEXPAUG235R_00797430_00797430@@@Z=?GetCapture@G177_W_00794700@@QAEXAAUG177_R_00794700@@@Z"
@@ -525,5 +529,3 @@
 "/alternatename:?Find_00497520@G92M_006C0510@@QAEXPAPAUG92N_006C0510@@PAI@Z=?find@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIH@_STL@@@2@@2@ABI@Z"
 "/alternatename:?Find_00497520@T474@@QAEXPAPAUN474@@PAH@Z=?find@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIH@_STL@@@2@@2@ABI@Z"
 "/alternatename:?Find_00497a00@G112_Map_004A9820@@QAEPAHPAH@Z=??A?$map@KPAVcISC4Demand_00497A00@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAVcISC4Demand_00497A00@@@_STL@@@3@@_STL@@QAEAAPAVcISC4Demand_00497A00@@ABK@Z"
-"/alternatename:?Find_00497a00@G133_006A3DD0Map_006A3DD0@@QAEPAPAUG133_006A3DD0Obj_006A3DD0@@PAH@Z=??A?$map@KPAVcISC4Demand_00497A00@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAVcISC4Demand_00497A00@@@_STL@@@3@@_STL@@QAEAAPAVcISC4Demand_00497A00@@ABK@Z"
-"/alternatename:?Find_00497a00@G62i_004A9860@@QAEPAHPAH@Z=??A?$map@KPAVcISC4Demand_00497A00@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAVcISC4Demand_00497A00@@@_STL@@@3@@_STL@@QAEAAPAVcISC4Demand_00497A00@@ABK@Z"

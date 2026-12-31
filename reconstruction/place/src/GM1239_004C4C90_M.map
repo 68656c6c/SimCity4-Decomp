@@ -1,4 +1,9 @@
 # COMDATs of src/game/cSC4ViewInputControlQuery/GM1239_004C4C90_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_04GDDDFJPH@west?$AA@ .rdata$00A8E654
+S ??_C@_04PGHBAKEC@east?$AA@ .rdata$00A8E65C
+S ??_C@_05FIELJJNO@north?$AA@ .rdata$00A8E664
+S ??_C@_05HKNELACC@south?$AA@ .rdata$00A8E66C
+S ??_C@_08KNCEONBI@Landfill?$AA@ .rdata$00A8EF84
 S __real@38d1b717 .rdata$00A9097C
 L __real@38d1b717
 S ??_7cSC4HoverQueriableOccupantFilter@@6BcISC4OccupantFilterCreator@@@ .rdata$00A90998
@@ -7,10 +12,113 @@ S ??_7cSC4QueryRouteOccupantFilter@@6BcISC4OccupantFilterCreator@@@ .rdata$00A90
 S ??_7cSC4QueryRouteOccupantFilter@@6BcISC4OccupantFilter@@@ .rdata$00A909E4
 S ??_7cQueryOccupantFilter@@6BcISC4OccupantFilterCreator@@@ .rdata$00A90B00
 S ??_7cQueryOccupantFilter@@6BcISC4OccupantFilter@@@ .rdata$00A90B18
+S ??_C@_06GHJHJMKD@?9?$DO?5?$CFs?5?$AA@ .rdata$00A90BA0
+S ??_C@_09NAGNMODO@SimNation?$AA@ .rdata$00A90BA8
 S ??_C@_0ID@MPIMDDJN@I?5Demand?5mc$?3?$CFd?0?5c$?3?$CFd?0?5d$?3?$CFd?6I?5@ .rdata$00A91398
 S ??_C@_0GE@KJIFEADJ@R?5demand?5mc$?3?$CFd?0?5c$?3?$CFd?0?5d$?3?$CFd?6R?5@ .rdata$00A91420
 S ??_C@_0DN@JOEJBAND@Cs?5demand?3?5d$?3?$CFd?$DL?5d$$?3?$CFd?$DL?5d$$$?3?$CF@ .rdata$00A91484
+S ??_C@_0N@MHGAJFCH@Plopped?5Bldg?$AA@ .rdata$00A91B10
+S ??_C@_02LGLNLEAJ@Il?$AA@ .rdata$00A91B20
+S ??_C@_04BAKLKFHD@C?$CD?$CD?$CD?$AA@ .rdata$00A91B24
+S ??_C@_03NDLIFIOI@C?$CD?$CD?$AA@ .rdata$00A91B2C
+S ??_C@_02MMMLGCBF@C?$CD?$AA@ .rdata$00A91B30
+S ??_C@_04ENCLBLEB@R?$CD?$CD?$CD?$AA@ .rdata$00A91B34
+S ??_C@_03DLBNGIBC@R?$CD?$CD?$AA@ .rdata$00A91B3C
+S ??_C@_02NBCPKLFC@R?$CD?$AA@ .rdata$00A91B40
+S ??_C@_03CMIMKEEK@Low?$AA@ .rdata$00A91B54
+S ??_C@_06LHIDHMIE@Medium?$AA@ .rdata$00A91B58
+S ??_C@_04PHMMJPOJ@High?$AA@ .rdata$00A91B60
 S ??_C@_0BF@MPKFJAHL@?$CFs?5?$CF?40f?$CF?$CF?5?$CI?$CF?40f?$CF?$CF?$CJ?0?5?$AA@ .rdata$00A91B68
+S ??_C@_0BJ@MEMDLNID@?$HM?5Last?5failed?5Iht?5build?6?$AA@ .rdata$00A91BAC
+S ??_C@_0BI@HDDNKBMH@?$HM?5Last?5failed?5Im?5build?6?$AA@ .rdata$00A91BC8
+S ??_C@_0BI@NPJOBHJM@?$HM?5Last?5failed?5Id?5build?6?$AA@ .rdata$00A91BE0
+S ??_C@_0BI@EECMGH@?$HM?5Last?5failed?5Ir?5build?6?$AA@ .rdata$00A91BF8
+S ??_C@_0BL@LOMKFDNA@?$HM?5Last?5successful?5I?5build?6?$AA@ .rdata$00A91C10
+S ??_C@_0CJ@BEGAIBKD@?$HM?5Desirability?5equation?5for?5I?5hi@ .rdata$00A91C2C
+S ??_C@_0CN@DGDIDEPI@?$HM?5Desirability?5equation?5for?5I?5ma@ .rdata$00A91C58
+S ??_C@_0CF@BCCMIFJA@?$HM?5Desirability?5equation?5for?5I?5di@ .rdata$00A91C88
+S ??_C@_0CI@MPMIKAMH@?$HM?5Desirability?5equation?5for?5I?5re@ .rdata$00A91CB0
+S ??_C@_0BL@FPJAFFBD@?$HM?5Last?5failed?5Co$$$?5build?6?$AA@ .rdata$00A91CD8
+S ??_C@_0BK@FLKGDHIO@?$HM?5Last?5failed?5Co$$?5build?6?$AA@ .rdata$00A91CF4
+S ??_C@_0BL@FGICPFGO@?$HM?5Last?5failed?5Cs$$$?5build?6?$AA@ .rdata$00A91D10
+S ??_C@_0BK@PPEKGBIC@?$HM?5Last?5failed?5Cs$$?5build?6?$AA@ .rdata$00A91D2C
+S ??_C@_0BJ@ILHANOGO@?$HM?5Last?5failed?5Cs$?5build?6?$AA@ .rdata$00A91D48
+S ??_C@_0BL@CLOENJEO@?$HM?5Last?5successful?5C?5build?6?$AA@ .rdata$00A91D64
+S ??_C@_0CD@JDKFBJHG@?$HM?5Desirability?5equation?5for?5Co$$@ .rdata$00A91D80
+S ??_C@_0CC@EHDEALLP@?$HM?5Desirability?5equation?5for?5Co$$@ .rdata$00A91DA4
+S ??_C@_0CD@OHLBNLJG@?$HM?5Desirability?5equation?5for?5Cs$$@ .rdata$00A91DC8
+S ??_C@_0CC@OCCEHBDM@?$HM?5Desirability?5equation?5for?5Cs$$@ .rdata$00A91DEC
+S ??_C@_0CB@HHNJMIPL@?$HM?5Desirability?5equation?5for?5Cs$?6@ .rdata$00A91E10
+S ??_C@_0BK@DJHCAILG@?$HM?5Last?5failed?5R$$$?5build?6?$AA@ .rdata$00A91E34
+S ??_C@_0BJ@LPMAFIFE@?$HM?5Last?5failed?5R$$?5build?6?$AA@ .rdata$00A91E50
+S ??_C@_0BI@NOECGOIE@?$HM?5Last?5failed?5R$?5build?6?$AA@ .rdata$00A91E6C
+S ??_C@_0BL@JAFPIPHM@?$HM?5Last?5successful?5R?5build?6?$AA@ .rdata$00A91E84
+S ??_C@_0CC@KAJNLDNJ@?$HM?5Desirability?5equation?5for?5R$$$@ .rdata$00A91EA0
+S ??_C@_0CB@HMIDEBNC@?$HM?5Desirability?5equation?5for?5R$$?6@ .rdata$00A91EC4
+S ??_C@_0CL@FDEKGHMN@?$HM?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@ .rdata$00A91EE8
+S ??_C@_0CA@LEHMIFPM@?$HM?5Desirability?5equation?5for?5R$?6?$AA@ .rdata$00A91F14
+S ??_C@_03DNPAJBKN@?$HM?5?6?$AA@ .rdata$00A91F34
+S ??_C@_0CH@OJAHEJPI@?$HM?5?$CF3d?5?$CF3d?5?$CF3d?5?$CF3d?5?5?5?5?5?$CF3d?5?$CF3d?5?$CF3@ .rdata$00A91F38
+S ??_C@_0DI@CPEAFFH@?$HM?5Edge?5Density?5Matrix?5for?5travel@ .rdata$00A91F60
+S ??_C@_0CP@LLOPOKBK@?$HM?5Traffic?5Volume?3?5?$CFd?5?5?5Traffic?5C@ .rdata$00A91F98
+S ??_C@_02PLMAJCKG@S?5?$AA@ .rdata$00A91FC8
+S ??_C@_02ODGLENGE@E?5?$AA@ .rdata$00A91FCC
+S ??_C@_02OPDOKCIF@N?5?$AA@ .rdata$00A91FD0
+S ??_C@_02PMMJDKHK@W?5?$AA@ .rdata$00A91FD4
+S ??_C@_03IKGEINEE@?$CFs?5?$AA@ .rdata$00A91FD8
+S ??_C@_0P@KGAHLFAC@Ground?5Highway?$AA@ .rdata$00A91FDC
+S ??_C@_09ODAIBEAF@Dirt?5Road?$AA@ .rdata$00A91FEC
+S ??_C@_0N@CNAJJIPB@One?9Way?5Road?$AA@ .rdata$00A91FF8
+S ??_C@_0L@OFIJECF@Light?5Rail?$AA@ .rdata$00A92014
+S ??_C@_0L@DNFGHMDE@Power?5Line?$AA@ .rdata$00A92030
+S ??_C@_0M@JOELMCMD@?$HM?5Network?3?5?$AA@ .rdata$00A92064
+S ??_C@_0CC@BEELKFN@?$HM?5Landfill?5use?3?5?$CFd?5?1?5?$CFd?5?$DN?5?$CF?40f?$CF?$CF@ .rdata$00A92070
+S ??_C@_0P@HOOJEPLJ@?$HM?5Watered?3?5?$CFs?6?$AA@ .rdata$00A92094
+S ??_C@_0P@HDEJPMPO@?$HM?5Powered?3?5?$CFs?6?$AA@ .rdata$00A920A4
+S ??_C@_0P@BAGKBNCG@?$HM?5Slope?3?5?$CF?41f?6?$AA@ .rdata$00A920B8
+S ??_C@_0CN@KDPAJFFB@?$HM?5Land?5value?0?5intrinsic?3?5?$CFd?0?5tot@ .rdata$00A920C8
+S ??_C@_0BC@PEGNBPEA@?$HM?5Altitude?3?5?$CF?41f?6?$AA@ .rdata$00A920F8
+S ??_C@_0N@FOMOILPI@?$HM?5Zoned?3?5?$CFs?6?$AA@ .rdata$00A9210C
+S ??_C@_0CC@CDCIKGNM@?$HM?5Occupancy?9?9building?5?$CItract?$CJ?3?5?$CF@ .rdata$00A9211C
+S ??_C@_0BA@PHNEHNBP@?$HM?5Building?3?5?$CFs?6?$AA@ .rdata$00A92140
+S ??_C@_02MJBLIBKL@?5$?$AA@ .rdata$00A92150
+S ??_C@_03LACFIAEH@?5$$?$AA@ .rdata$00A92154
+S ??_C@_04BJOABABF@?5$$$?$AA@ .rdata$00A92158
+S ??_C@_04KCMJEPHB@?0?5?$CFd?$AA@ .rdata$00A92160
+S ??_C@_0DK@NHDPKLAB@?$HM?5Jobs?5$?$CF?41f?5$$?$CF?41f?5$$$?$CF?41f?5?9?5Tr@ .rdata$00A92168
+S ??_C@_0CJ@OHIHPKHE@?$HM?5Jobs?5$?$CF?41f?5$$?$CF?41f?5$$$?$CF?41f?5?9?$DO?5?$CI@ .rdata$00A921A4
+S ??_C@_0CD@HGGDDIGH@?$HM?5Construction?5occupant?5not?5foun@ .rdata$00A921D0
+S ??_C@_0CD@DDFAJIBN@?$HM?5Construction?5occupant?5state?3?5?$CF@ .rdata$00A921F4
+S ??_C@_08NKPDJDJD@Shutdown?$AA@ .rdata$00A92218
+S ??_C@_0BA@EJLFMHMA@Remove?5Scaffold?$AA@ .rdata$00A92224
+S ??_C@_0BD@FHEHADJP@Construct?5Building?$AA@ .rdata$00A92234
+S ??_C@_0P@PMEPHECL@Build?5Scaffold?$AA@ .rdata$00A92248
+S ??_C@_0L@OKHJJNIO@Build?5Base?$AA@ .rdata$00A92258
+S ??_C@_0DJ@HILPEJJP@?$HM?5Former?5occupants?5were?5?$CFs?5wealt@ .rdata$00A9226C
+S ??_C@_0L@NDBGIBEP@kicked?5out?$AA@ .rdata$00A922A8
+S ??_C@_0BA@NPGLMOIE@negative?5demand?$AA@ .rdata$00A922B4
+S ??_C@_0BB@IEFAPLBP@terrible?5commute?$AA@ .rdata$00A922C4
+S ??_C@_0O@GHLDKPJG@lack?5of?5water?$AA@ .rdata$00A922D8
+S ??_C@_0O@NHDDIOKB@lack?5of?5power?$AA@ .rdata$00A922E8
+S ??_C@_0BB@EFNJKOII@low?5desirability?$AA@ .rdata$00A922F8
+S ??_C@_0O@GJODLIHO@unknown?5cause?$AA@ .rdata$00A9230C
+S ??_C@_0EA@FNADDHPK@?$HM?5Lot?3?5?$CI?$CFd?0?5?$CFd?$CJ?5?$CFdx?$CFd?0?5?$CFs?9facing@ .rdata$00A92320
+S ??_C@_0L@IFOPBKLN@?5abandoned?$AA@ .rdata$00A92368
+S ??_C@_0L@JBDMEAOP@?5scorched2?$AA@ .rdata$00A92374
+S ??_C@_0L@LKBBBDCM@?5scorched1?$AA@ .rdata$00A92380
+S ??_C@_0N@FJGAIBGD@?5distressed2?$AA@ .rdata$00A9238C
+S ??_C@_0N@HCENNCKA@?5distressed1?$AA@ .rdata$00A9239C
+S ??_C@_0L@IOMFHCIJ@?5unpowered?$AA@ .rdata$00A923AC
+S ??_C@_04NIHEBCM@?5new?$AA@ .rdata$00A923B8
+S ??_C@_09OMEHJBAL@destroyed?$AA@ .rdata$00A923C0
+S ??_C@_0M@MCAAAJIG@destructing?$AA@ .rdata$00A923CC
+S ??_C@_06HKJBNOEM@vacant?$AA@ .rdata$00A923D8
+S ??_C@_08NFIIDHFI@occupied?$AA@ .rdata$00A923E0
+S ??_C@_0N@FHCLBMLB@constructing?$AA@ .rdata$00A923EC
+S ??_C@_07OIPFBGHL@created?$AA@ .rdata$00A92404
+S ??_C@_0CG@BFDELCNM@?$HM?5Query?5info?5for?5cell?5?$CI?$CFd?0?5?$CFd?$CJ?5o@ .rdata$00A9240C
+S ??_C@_0DO@IJFAGOMG@?$HM?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@ .rdata$00A92434
+S ??_C@_09LEFLOMAF@Query?4txt?$AA@ .rdata$00A92474
 S ??_C@_0BJ@NEIJNDNO@Query?5cell?5?$CI?$CFd?0?5?$CFd?$CJ?3?5?$CFs?6?$AA@ .rdata$00A92690
 S ??_C@_0BJ@LCPEHFBG@?$FLBuilding?5?$CFs?$FN?5?$FLLot?3?5?$CFs?$FN?6?$AA@ .rdata$00A926AC
 S ??_C@_0BM@EAPGDCOM@?$FLBuilding?5?$CFs?$FN?5?$FLLot?3?5?$CFs?$FN?5?$CFs?6?$AA@ .rdata$00A926C8
@@ -23,15 +131,18 @@ S ??_C@_0EA@MKHKCPMH@Query?5cell?5?$CI?$CFd?0?5?$CFd?$CJ?3?5Piece?5Id?3?5?$CF@ .
 S ??_C@_0GF@LLKACMJB@Query?5cell?5?$CI?$CFd?0?5?$CFd?$CJ?3?5Id?5?$CF08lx?0?5f@ .rdata$00A92788
 S ??_C@_0BD@PGBMIPEJ@Query?5extra2?3?5none?$AA@ .rdata$00A927F0
 S ??_C@_0BC@LEJKNKCJ@Query?5extra?3?5none?$AA@ .rdata$00A92804
+S _gQueryDebugStream .bss$00B21850
+L _gQueryDebugStream
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_Destroy@_STL@@YAXPAD0@Z
 R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
 R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ??0cS3DVector3@@QAE@XZ
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
-R ??0cS3DVector3@@QAE@XZ
+R ??_I@YGXPAXIHP6EX0@Z@Z
 R ??1?$allocator@D@_STL@@QAE@XZ
 R ??0?$cRZAutoRefCount@VcISC4Lot@@@@QAE@PAVcISC4Lot@@@Z
 R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NetworkOccupant@@@@QAEPAPAXXZ
@@ -48,6 +159,7 @@ R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIM@_STL@@U?$_Select1st@U?$pair@$$CBIM@_STL@@
 R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
 R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_List_base@JV?$allocator@J@_STL@@@_STL@@QAE@XZ
 R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
 R ?allocate@?$cGZAllocatorServiceSTLAllocator@U?$_List_node@PAVcISC4Occupant@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant@@@_STL@@IPBX@Z
 R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
@@ -55,10 +167,11 @@ R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
+R ??$_M_insert_dispatch@U?$_List_iterator@JU?$_Const_traits@J@_STL@@@_STL@@@?$list@JV?$allocator@J@_STL@@@_STL@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@_STL@@@1@U?$_List_iterator@JU?$_Const_traits@J@_STL@@@1@1ABU__false_type@1@@Z
 R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ?push_back@?$list@JV?$allocator@J@_STL@@@_STL@@QAEXABJ@Z
 R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
-R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
 R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
 R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
 R ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
@@ -68,6 +181,7 @@ R ??0cRZString@@QAE@PBD@Z
 R ??1cRZString@@UAE@XZ
 R ??_GcRZString@@UAEPAXI@Z
 R ??0cBuildingInfo@@QAE@XZ
+R ??0?$list@JV?$allocator@J@_STL@@@_STL@@QAE@ABV01@@Z
 R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z
 R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@@Z
 R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD@Z
@@ -102,10 +216,24 @@ R ??_C@_07KBJPEAEP@Airport?$AA@
 R ??_C@_08LMCCGEHK@Military?$AA@
 R ??_C@_04OHJIHAFH@None?$AA@
 R ??_C@_07NBCGADJA@Unknown?$AA@
-R ??_C@_02LMMGGCAJ@?3?5?$AA@
-R ??_C@_07DPIHCDDD@?$CFs_?$CF08x?$AA@
+R ??_C@_08JDANMAOM@Monorail?$AA@
+R ??_C@_06IJLDJAHJ@Subway?$AA@
+R ??_C@_06JNAPPNME@Avenue?$AA@
+R ??_C@_04LJLIIBC@Pipe?$AA@
+R ??_C@_06GKLIJNNL@Street?$AA@
+R ??_C@_07IDDIAIBL@Highway?$AA@
+R ??_C@_04HGNKNACL@Rail?$AA@
+R ??_C@_04FAMPHMKI@Road?$AA@
 R ??_C@_02KAJCLHKP@no?$AA@
 R ??_C@_03ICICOMAL@yes?$AA@
+R ??_C@_05KKCIMGE@error?$AA@
+R ??_C@_03IMLOALHE@low?$AA@
+R ??_C@_06HIDOEFBI@medium?$AA@
+R ??_C@_04DGANLAON@high?$AA@
+R ??_C@_07CIFAGBMG@unknown?$AA@
+R ??_C@_07DPIHCDDD@?$CFs_?$CF08x?$AA@
+R ??_C@_04CGFJFPFD@none?$AA@
 R ??_C@_05LBJMNBOG@empty?$AA@
+R ??_C@_02LMMGGCAJ@?3?5?$AA@
 R ??_C@_05BNKNJDAB@Query?$AA@
 N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ$F

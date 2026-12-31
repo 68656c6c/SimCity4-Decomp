@@ -1,3 +1,5 @@
+"/alternatename:?DoCommand_0076A700@cSC4EstablishCityWinProc@@AAE_NPAUcGZWinMessage_0076A9D0@@@Z=?DoCommand@cSC4EstablishCityWinProc@@QAE_NPAUMsg_76A@@@Z"
+"/alternatename:?DoConnectionsChanged@cSC4TrafficSimulator_00720430@@AAEXHHHH@Z=?UpdateNetworkMap@cSC4TrafficSimulator_0071A860@@QAEXHHHH@Z"
 "/alternatename:?DoConnectionsChanged_0071E2F0@cSC4TrafficSimulator_0071E2F0@@QAEXHHHH@Z=?UpdateNetworkMap@cSC4TrafficSimulator_0071A860@@QAEXHHHH@Z"
 "/alternatename:?DoCreateNewRecord@cDirFiles@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@@Z=?DoCreateNewRecord@tX@@QAE_NII@Z"
 "/alternatename:?DoCreateNewRecord@cPersistMgr@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@@Z=?Create@cGZKeyMessage@@UBE_NIPAPAX@Z"
@@ -916,6 +918,3 @@
 "/alternatename:?End_006F8570@G202S_006FAFF0@@QAEXPAUG202D_006FAFF0@@H@Z=?G158F_006F8570@@YG_NPAUG158D_006F8570@@H@Z"
 "/alternatename:?End_0073EBA0@G200W_00747BB0@@QAEXII@Z=?End@V121_0073EBA0@@QAEXHH@Z"
 "/alternatename:?End_0075CAD0@G124T_007521C0@@QAEXXZ=?G154_F_0075CAD0@@YAXXZ"
-"/alternatename:?End_0089058F@G226_Sub54_0054A660@@QAEXXZ=?Restart@cRZTimer@@QAEXXZ"
-"/alternatename:?EndsWith@G7C0S@@QAE_NPAXH@Z=?EndsWith@cRZString@@QAE_NPBDI@Z"
-"/alternatename:?Engine_AIBoatMotion@cSC4Watercraft_00572770@@QAEXM@Z=?Engine_AIBoatMotion@cSC4Watercraft_00571880@@QAEXM@Z"

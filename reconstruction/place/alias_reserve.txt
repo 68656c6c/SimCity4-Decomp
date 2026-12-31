@@ -3133,6 +3133,7 @@
 00000000 X ??0cRZNameLookupEntry_0081E400@@QAE@XZ
 00000000 X ??0cRZNetCommandGenerator@@QAE@XZ
 00000000 X ??0cRZNetStreamSocket@@QAE@XZ
+00000000 X ??0cRZOFStream@@QAE@PBD_N111@Z
 00000000 X ??0cRZPoint@@QAE@XZ
 00000000 X ??0cRZRandomMT_0056D9A0@@QAE@I@Z
 00000000 X ??0cRZRandomSuper@@QAE@I@Z
@@ -5036,6 +5037,7 @@
 00000000 X ??1cRZIniFile_007EF820@@UAE@XZ
 00000000 X ??1cRZLockedPool@@QAE@XZ
 00000000 X ??1cRZNetStreamSocket@@QAE@XZ
+00000000 X ??1cRZOFStream@@QAE@XZ
 00000000 X ??1cRZPathParts@@QAE@XZ
 00000000 X ??1cRZRefCount@nSGLGL@@UAE@XZ
 00000000 X ??1cRZStrTailD5@@QAE@XZ
@@ -18541,6 +18543,7 @@
 00000000 X ?Flush@cGZPersistDBSerialRecord@@UAEXXZ
 00000000 X ?Flush@cGZPersistDBSerialRecordBase@@UAEXXZ
 00000000 X ?Flush@cPersistMgr@@UAE_NXZ
+00000000 X ?Flush@cRZOFStream@@QAEXXZ
 00000000 X ?Flush@cRZOFStream_0092CE7B@@UAE_NXZ
 00000000 X ?Flush@cSTEVertBufExtn_007545C0@@QAEXXZ
 00000000 X ?Flush@cSTEVertBufExtn_0075B790@@QAEXXZ
@@ -21510,7 +21513,9 @@
 00000000 X ?GetLanguageManager_00417AF0@@YAPAVcIGZLanguageManager@@XZ
 00000000 X ?GetLast@cCellList_0053BBA0@@QAE_NPAUcCellPosition_0053BBA0@@@Z
 00000000 X ?GetLastColumn@cClassBDDA72DD@@UAEHXZ
+00000000 X ?GetLastFailedBuild@cSC4TractDeveloper@@QAEPAUcSC4TractDeveloper_GrowthAttemptRecord@@HHI@Z
 00000000 X ?GetLastRow@cClassBDDA72DD@@UAEHXZ
+00000000 X ?GetLastSuccessfulBuild@cSC4TractDeveloper@@QAEPAUcSC4TractDeveloper_GrowthAttemptRecord@@HHV?$list@JV?$allocator@J@_STL@@@_STL@@@Z
 00000000 X ?GetLight@cNullDevice7@nSGLDX7@@UAGJII@Z
 00000000 X ?GetLightEnable@cNullDevice7@nSGLDX7@@UAGJII@Z
 00000000 X ?GetLighting@SC4DrawContext@@QAE_NXZ
@@ -24037,6 +24042,7 @@
 00000000 X ?IsC_00553080@Mgr833b_00553080@@QAE_NI@Z
 00000000 X ?IsCandidateAllowed_007097E0@cTractDeveloper_007097E0@@QAE_NPAUcCandidateLot_007097E0@@@Z
 00000000 X ?IsCellAllowed@cSC4ZoneDeveloper@@QAE_NHH@Z
+00000000 X ?IsCellOutsideCity@@YA_NHHH@Z
 00000000 X ?IsCharAvailable_00899AAB@cGZFont_00899AAB@@UAE_NPAXK@Z
 00000000 X ?IsCharEncodingAvailable_00899AAB@cGZFont_00899AAB@@UAE_NJ@Z
 00000000 X ?IsChecked@cGZWinBtn@@UBE_NXZ
@@ -33639,12 +33645,13 @@
 00000000 X ?WriteBool_5D9FD0_00509FB0@@YAXPAUOS_509FB0_00509FB0@@_N@Z
 00000000 X ?WriteBool_5d9fd0_006BA900@@YAXAAVcIGZOStream@@_N@Z
 00000000 X ?WriteBox_005CD250@@YAXPAVcIGZOStream@@PAX@Z
+00000000 X ?WriteBuildInfo@cSC4ViewInputControlQuery@@SAXPBUcSC4TractDeveloper_GrowthAttemptRecord@@@Z
 00000000 X ?WriteByte_0056FA70@@YAXPAVcIGZOStream@@E@Z
 00000000 X ?WriteCity@cSC4App_00455E20@@QAE_NPAVcIGZOStream@@PAVcIGZPersistDBSegment@@@Z
 00000000 X ?WriteCity_004A7200@@YADPAVcRZString@@PAUCityT_004A7200@@@Z
 00000000 X ?WriteCommandOutput@cRZNetCommandGenerator@@QAE_NPAUcRZNetStreamSocket@@PAUCStr@@1H@Z
 00000000 X ?WriteD2_006F8C40@@YAAAUStrm_006F8C40@@AAU1@ABUD2_006F8C40@@@Z
-00000000 X ?WriteDetailedDebugInfo@cSC4ViewInputControlQuery@@SAXHH@Z
+00000000 X ?WriteDesirabilityEquation@cSC4ViewInputControlQuery@@SAXHHH@Z
 00000000 X ?WriteDoubleToStream@@YAAAVcIGZOStream@@AAV1@N@Z
 00000000 X ?WriteEntry@cRZIniFile@@UAE_NABVcRZString@@00@Z
 00000000 X ?WriteEntry@cRZIniFile@@UAE_NABVcRZString@@00@Z$F

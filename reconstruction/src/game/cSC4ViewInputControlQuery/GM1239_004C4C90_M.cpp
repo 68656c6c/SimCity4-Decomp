@@ -1,6 +1,8 @@
 // cSC4ViewInputControlQuery: OnMouseMove (slot 20, +0x50) finds the occupant under the mouse, moves the highlight to it and starts
 // the timer of the query tool tip; DescribePick opens the dialog for a click and writes the texts of the debug query.
 #include <math.h>
+#include <stdarg.h>
+#include <stdio.h>
 #include <string.h>
 #include <list>
 #include <map>
@@ -9,15 +11,96 @@
 #include "SC4Rect.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cRZAutoRefCount.h"
-#include "cRZString.h"
+#include "cIGZString.h"
 #include "cISC4BuildingOccupant.h"
 #include "cISC4City.h"
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
+#include "cISC4NeighborsSimulator.h"
+#include "cISC4PlumbingSimulator.h"
+#include "cISC4RegionalCity.h"
+#include "cISC4Simulator.h"
 #include "cISC4ZoneManager.h"
+#include "cIGZDate.h"
 #pragma intrinsic(fabs)
 #include "cISC4Occupant.h"
 #include "cS3DVector3.h"
+
+// A copy of cRZString.h with one difference: the constructor from const char * gives std::string the two ends of the text. Needed by
+// WriteDetailedDebugInfo only: with std::string(src) cl expands one more constructor of its list of network names (8,133 bytes for
+// 8,101). The other functions of this file are the same with either form. Found by the score.
+class cRZString : public std::string, public cIGZString
+{
+public:
+	// The constructors, the destructor and operator= are inline: the program has copies of them among the game's functions
+	// (addresses below), as cl leaves them when it does not expand a body from a header. The original's temporaries built from
+	// const char * also drop the vtable store of the destructor, which cl does only with the body in view.
+	cRZString() : refCount(0) {}   // 0x00578390
+	// (with its default arguments, also the copy constructor)
+	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1)
+		: std::string(src, position, count), refCount(0) {}   // 0x00408BE0
+	cRZString(const char *src) : std::string(src, src + strlen(src)), refCount(0) {}   // 0x00408480
+	cRZString(const char *src, uint32_t length) : std::string(src, length), refCount(0) {}   // 0x0044ABE0
+	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}   // 0x004D7ED0
+	cRZString(const std::string &src) : std::string(src), refCount(0) {}   // 0x00408B90
+	cRZString(const cIGZString &src) : std::string(src.Data(), src.Strlen()), refCount(0) {}   // 0x0040AE00
+	virtual ~cRZString() {}   // 0x00414250
+	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }   // 0x00424380
+
+	bool BeginsWith(const char *prefix, uint32_t length);   // 0x0090E443
+	bool EndsWith(const char *suffix, uint32_t length);     // 0x0090E478
+	void LTrim();       // 0x0090E869: blanks and tabs
+	void RTrim();       // 0x0090E887
+	void Trim();        // 0x0090E8A6: both ends
+	void MakeLower();   // 0x0090EAC5
+	void MakeUpper();   // 0x0090EB8E
+	cRZString Left(uint32_t count) const;                     // 0x0090F45F
+	cRZString Mid(uint32_t position, uint32_t count) const;   // 0x0090EA57
+	cRZString Right(uint32_t count) const;                    // 0x0090F4B3
+	cRZString &Strcat(const char *src);                       // 0x0090EA42
+	cRZString &Strncpy(const char *src, uint32_t count);      // 0x0090F430: takes at most count characters of src. The original name is not known, Strncpy is a doubtful candidate (Mac build)
+	// Take the part up to the first of the delimiters out of the string.
+	cRZString SplitToken(const char *delimiters);             // 0x0090E98C
+	bool SplitTokenDelimited(char delimiter);                     // 0x0090E5DC: only drops it, our name
+	bool SplitTokenDelimited(char delimiter, cRZString &token);   // 0x0090F335
+	bool SplitTokenSeparated(char delimiter, cRZString &token);   // 0x0090F39D
+
+	// vtable 0x00A80810. Where a name has more than one signature, the last one declared has the lowest slot.
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // slot 0, 0x0090E1D1
+	virtual uint32_t AddRef();   // slot 1, 0x0094D34F
+	virtual uint32_t Release();   // slot 2, 0x0090E1F3
+
+	virtual void FromChar(const char *otherStr);   // slot 4, 0x0090F50F
+	virtual void FromChar(const char *otherStr, uint32_t length);   // slot 3, 0x0090F546
+	virtual const char *ToChar() const;   // slot 5, 0x009D7E63
+	virtual const char *Data() const;   // slot 6, 0x009D7E63
+	virtual uint32_t Strlen() const;   // slot 7, 0x0090E4B6
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;   // slot 10, 0x0090EC57
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;   // slot 9, 0x0090E242
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;   // slot 8, 0x0090ED5D
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;   // slot 12, 0x0090EE61
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;   // slot 11, 0x0090EF5B
+	virtual cIGZString &operator=(const cIGZString &other);   // slot 13, 0x0090E230
+	virtual void Copy(const cIGZString &src);   // slot 14, 0x0090E20A
+	virtual void Resize(uint32_t newLength);   // slot 15, 0x0090F042
+	virtual cIGZString &Append(const char *src, uint32_t srcLen);   // slot 17, 0x0090F053
+	virtual cIGZString &Append(const cIGZString &src);   // slot 16, 0x0090F06C
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);   // slot 19, 0x0090F093
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);   // slot 18, 0x0090F0B0
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);   // slot 21, 0x0090FC13
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);   // slot 20, 0x0090FC30
+	virtual cIGZString &Erase(uint32_t position, uint32_t length);   // slot 22, 0x0090E4D8
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;   // slot 24, 0x0090F0DB
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;   // slot 23, 0x0090F16C
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;   // slot 26, 0x0090F1FB
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;   // slot 25, 0x0090F28C
+	virtual cIGZString &Sprintf(const char *format, ...);   // slot 27, 0x0090F574
+
+protected:
+	uint32_t refCount;
+};
+
+typedef char cRZString_has_0x14_bytes[sizeof(cRZString) == 0x14 ? 1 : -1];
 
 extern float gUnsetComponent_00B21858;      // fill value of an unset vector component
 
@@ -152,6 +235,7 @@ public:
 	virtual void ClearCursorText(uint32_t cursor);   // +0xA4
 };
 
+struct cSC4TractDeveloper_GrowthAttemptRecord;
 class cSC4ViewInputControlQuery;
 class cToolTipTimer
 {
@@ -181,6 +265,8 @@ public:
 	static void DoQueryDialog(cISC4Occupant *occupant);                              // 0x004D3C30
 	static void DoZoneBasedQueryDialog(uint32_t zone, int x, int z);                 // 0x004CCCB0
 	static void WriteDetailedDebugInfo(int x, int z);                                // 0x004D12A0
+	static void WriteDesirabilityEquation(int x, int z, int purpose);                // 0x004C9520
+	static void WriteBuildInfo(const cSC4TractDeveloper_GrowthAttemptRecord *attempt);   // 0x004CE440
 
 	char pad_0x00[0x1c];
 	cISC4View3DWin *window;                     // +0x1c
@@ -350,6 +436,8 @@ bool cSC4ViewInputControlQuery::OnMouseMove(int x, int y, uint32_t modifiers)
 
 struct cSC4Cell
 {
+	cSC4Cell() {}
+	cSC4Cell(int x, int z) : x(x), z(z) {}
 	int x, z;
 };
 
@@ -379,14 +467,17 @@ public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void vfn_0x54(); virtual void vfn_0x58();
+	virtual void vfn_0x54();
+	virtual bool HasNetwork(int networkType);   // +0x58
 	virtual int PieceId();   // +0x5c
 	virtual uint8_t GetRotation();   // +0x60
 	virtual char GetFlip();   // +0x64
 	virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94();
 	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
-	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4();
+	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8();
+	virtual bool IsConnected(int side, int networkType);   // +0xbc
+	virtual void vfn_0xc0(); virtual void vfn_0xc4();
 	virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc();
 	virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4();
 	virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
@@ -404,7 +495,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 };
-struct cTrafficVolume { char pad_0x00[0x20]; uint16_t count; };
+struct cTrafficVolume { uint16_t density[4][4]; uint16_t count; };
 class cISCGrid
 {
 public:
@@ -418,7 +509,9 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual cISCGrid *GetAirPollutingTrafficMap();   // +0x20
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual cISCGrid *GetCommercialTrafficMap();   // +0x24
+	virtual cISCGrid *GetCongestionMap();   // +0x28
+	virtual void vfn_0x2c();
 	virtual cTrafficVolume *GetTrafficEdgeDensity(int x, int z, int travelType, int direction);   // +0x30
 	virtual cISCGrid *GetTripLengthMap();   // +0x34
 	virtual float GetTripScale();   // +0x38
@@ -452,7 +545,7 @@ public:
 	virtual bool GetOccupant(cISC4Occupant **occupant, int x, int z, uint32_t type);   // +0x84
 	virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
 	virtual void vfn_0xa0();
-	virtual void GetOccupants(tOccupantList &occupants, const cSC4Cell &first, const cSC4Cell &last, uint32_t type, bool flag);   // +0xa4
+	virtual void GetOccupants(tOccupantList &occupants, const cSC4Cell &first, const cSC4Cell &last, uint32_t type, int flag);   // +0xa4
 	virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
 	virtual void ReleaseOccupants(tOccupantList &occupants);   // +0xc0
 };
@@ -488,6 +581,7 @@ bool GetUint32Property(cISCPropertyHolder *properties, uint32_t id, uint32_t &va
 
 // The strings filled by the next three functions are freed without a vtable store in DescribePick, so their
 // bodies were visible there.
+template <class T> class cISC4SimMap;
 class cISC4LandValueSimulator
 {
 public:
@@ -495,6 +589,8 @@ public:
 	virtual int GetLandValueType(int x, int z);   // +0x14
 	virtual uint8_t GetLandValue(int x, int z);   // +0x18
 	virtual cISCGrid *GetIntrinsicLandValueMap();   // +0x1c
+	virtual void vfn_0x20();
+	virtual cISC4SimMap<float> *GetSlopeMap();   // +0x24
 };
 class cISTETerrain
 {
@@ -560,6 +656,7 @@ public:
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
 	virtual cISC4PopulationMap *GetPopulationMap();   // +0x34
 };
+class cSC4TractDeveloper;
 class cISC4DeveloperManager
 {
 public:
@@ -570,6 +667,8 @@ public:
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual cISC4Developer *GetDeveloper(uint32_t purpose);   // +0x80
+	virtual void vfn_0x84(); virtual void vfn_0x88();
+	virtual cSC4TractDeveloper *GetTractDeveloper();   // +0x8c
 };
 extern cISC4DeveloperManager *gDeveloperManager;
 template <class T> class cISC4SimMap
@@ -853,6 +952,553 @@ inline __declspec(noinline) void cSC4ViewInputControlQuery::DescribeCell(uint32_
 }
 #pragma code_seg()
 
+struct cSC4CellRect
+{
+	cSC4Cell topLeft, bottomRight;
+};
+class cISC4BuildingOccupant::BuildingProfile
+{
+public:
+	int field_0x00;
+	int wealth;
+	uint16_t capacity;
+};
+struct cCellPosition { float x, z; };
+class cSC4ConstructionOccupant : public cIGZUnknown
+{
+public:
+	char pad_0x04[0x13c];   // TODO(layout): members not used here
+	int state;              // +0x140
+};
+class cSC4TractDeveloper
+{
+public:
+	// (the original element type of the list is cISC4BuildingDevelopmentSimulator::DeveloperType)
+	cSC4TractDeveloper_GrowthAttemptRecord *GetLastSuccessfulBuild(int x, int z, std::list<long> purposes);   // 0x00705E90
+	cSC4TractDeveloper_GrowthAttemptRecord *GetLastFailedBuild(int x, int z, uint32_t purpose);             // 0x00705FA0
+};
+class cRZOFStream   // 0x18 bytes
+{
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void SetRZCharStr(const char *text);   // +0x38
+	cRZOFStream(const char *path, bool binary, bool b, bool c, bool append);   // 0x0092CEF6
+	~cRZOFStream();                                                            // 0x0092B9C3
+	void Flush();                                                              // 0x0092BCF7
+private:
+	char pad_0x04[0x14];   // TODO(layout): integrated in o1/cRZOFStream
+};
+extern cISC4Simulator *gSimulator;                      // 0x00B43D5C
+extern cISC4PlumbingSimulator *gPlumbingSimulator;      // 0x00B43D94
+extern cISC4NeighborsSimulator *gNeighborsSimulator;    // 0x00B43D8C
+bool IsCellOutsideCity(int x, int z, int flag);         // 0x006CE7A0
+
+// Where QueryDebugOutput writes. File-static: WriteDetailedDebugInfo reads a vtable before it stores this pointer.
+static cRZOFStream *gQueryDebugStream;                  // 0x00B21850
+
+#pragma code_seg(".text$004C3750")
+void QueryDebugOutput(const char *format, ...)
+{
+	char text[0x200];
+	va_list arguments;
+	va_start(arguments, format);
+	_vsnprintf(text, sizeof(text) - 1, format, arguments);
+	text[sizeof(text) - 1] = 0;
+	if (gQueryDebugStream)
+		gQueryDebugStream->SetRZCharStr(text);
+}
+#pragma code_seg()
+
+#pragma code_seg(".text$004C6A60")
+// Writes the name of the neighbor city at the other end of a network connection.
+static __declspec(noinline) void WriteConnectionInfo(int networkType, int x, int z)
+{
+	cISC4NeighborsSimulator *neighborManager = gNeighborsSimulator;
+	if (IsCellOutsideCity(x, z, 0) && neighborManager->FindConnection(networkType, x, z))
+	{
+		cRZString cityName("SimNation");
+		cISC4RegionalCity *city = neighborManager->FindCityOnOtherSideOfConnection(x, z);
+		if (city)
+			city->GetCityName(cityName);
+		QueryDebugOutput("-> %s ", cityName.c_str());
+	}
+}
+#pragma code_seg()
+
+#pragma code_seg(".text$004D12A0")
+// Writes everything known about a cell to Query.txt. Three forms here were found by the score and nothing in the program shows them:
+// the two constructors of cSC4Cell, buildings.begin() != buildings.end() in place of !buildings.empty(), and it++ in the network loop.
+// Based on the draft of alfrothull; the reads of the traffic simulator pointer follow a note of noratheexplora.
+void cSC4ViewInputControlQuery::WriteDetailedDebugInfo(int x, int z)
+{
+	cRZOFStream stream("Query.txt", true, false, false, false);
+	gQueryDebugStream = &stream;
+	cCellPosition position;
+	gCity->CellCenterToPosition(x, z, position.x, position.z);
+	cSC4TractDeveloper *tractDeveloper = gDeveloperManager->GetTractDeveloper();
+
+	cRZString cityName;
+	gSimulator->GetSimDate()->DateString(cityName, 0);
+	QueryDebugOutput("\n");
+	QueryDebugOutput("|-----------------------------------------------------------\n");
+	QueryDebugOutput("| Query info for cell (%d, %d) on %s\n", x, z, cityName.c_str());
+	QueryDebugOutput("|-----------------------------------------------------------\n");
+
+	cSC4CellRect lotBounds = { cSC4Cell(x, z), cSC4Cell(x, z) };
+	cISC4Lot *lot = gLotManager->GetLot(x, z, false);
+	if (lot)
+	{
+		int lotX, lotZ;
+		lot->GetLocation(lotX, lotZ);
+		uint8_t width, depth;
+		lot->GetSize(width, depth);
+		cSC4CellRect bounds;
+		lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+		lotBounds = bounds;
+
+		cRZString stateName;
+		int state = lot->GetState();
+		switch (state)
+		{
+		case 0: stateName = "created"; break;
+		case 1: stateName = "empty"; break;
+		case 2: stateName = "constructing"; break;
+		case 3: stateName = "occupied"; break;
+		case 4: stateName = "vacant"; break;
+		case 5: stateName = "destructing"; break;
+		case 6: stateName = "destroyed"; break;
+		}
+		if (state == 3 || state == 4)
+		{
+			switch (lot->GetCondition())
+			{
+			case 0: stateName += " new"; break;
+			case 1: stateName += " unpowered"; break;
+			case 2: stateName += " distressed1"; break;
+			case 3: stateName += " distressed2"; break;
+			case 5: stateName += " scorched1"; break;
+			case 6: stateName += " scorched2"; break;
+			case 4: stateName += " abandoned"; break;
+			}
+		}
+
+		cRZString facing;
+		switch (lot->GetFacing())
+		{
+		case 0: facing = "north"; break;
+		case 1: facing = "east"; break;
+		case 2: facing = "south"; break;
+		case 3: facing = "west"; break;
+		}
+
+		cRZString configurationName("none");
+		cISC4LotConfiguration *configuration = lot->GetLotConfiguration();
+		if (configuration)
+		{
+			cRZString name;
+			configuration->GetName(name);
+			configurationName.Sprintf("%s_%08x", name.c_str(), configuration->GetID());
+		}
+		QueryDebugOutput("| Lot: (%d, %d) %dx%d, %s-facing, state: %s, configuration: %s\n", lotX, lotZ, width, depth, facing.c_str(), stateName.c_str(), configurationName.c_str());
+
+		if (state == 4)
+		{
+			cRZString wealth("unknown");
+			switch (lot->GetOccupantWealth())
+			{
+			case 1: wealth = "low"; break;
+			case 2: wealth = "medium"; break;
+			case 3: wealth = "high"; break;
+			}
+			cRZString reason("unknown cause");
+			switch (lot->GetVacateReason())
+			{
+			case 1: reason = "low desirability"; break;
+			case 2: reason = "lack of power"; break;
+			case 3: reason = "lack of water"; break;
+			case 4: reason = "terrible commute"; break;
+			case 6: reason = "negative demand"; break;
+			case 5: reason = "kicked out"; break;
+			}
+			QueryDebugOutput("| Former occupants were %s wealth and vacated due to %s\n", wealth.c_str(), reason.c_str());
+		}
+		if (state == 2)
+		{
+			cISC4Occupant *occupant = 0;
+			gOccupantManager->GetOccupant(&occupant, x, z, 0x096e763c);
+			if (occupant)
+			{
+				cIGZUnknown *construction = 0;
+				if (occupant->QueryInterface(0x496e7636, (void **)&construction))
+				{
+					cSC4ConstructionOccupant *constructionOccupant = static_cast<cSC4ConstructionOccupant *>(construction);
+					cRZString constructionState("error");
+					switch (constructionOccupant->state)
+					{
+					case 0: constructionState = "Build Base"; break;
+					case 1: constructionState = "Build Scaffold"; break;
+					case 2: constructionState = "Construct Building"; break;
+					case 3: constructionState = "Remove Scaffold"; break;
+					case 4: constructionState = "Shutdown"; break;
+					}
+					QueryDebugOutput("| Construction occupant state: %s\n", constructionState.c_str());
+				}
+				occupant->Release();
+				if (construction)
+					construction->Release();
+			}
+			else
+			{
+				QueryDebugOutput("| Construction occupant not found\n");
+			}
+		}
+
+		cISC4TrafficSimulator *traffic = gTrafficSimulator;
+		cISCPropertyHolder *lotProperties = lot->AsPropertyHolder();
+		int travelJobs1 = traffic->GetMaxTripCapacity(lotProperties, 0);
+		int travelJobs2 = traffic->GetMaxTripCapacity(lotProperties, 1);
+		int travelJobs3 = traffic->GetMaxTripCapacity(lotProperties, 2);
+		float jobs[4];
+		lot->GetJobs(jobs);
+		cISC4Lot *workplace = lot->GetTravelDesignate();
+		if (workplace)
+		{
+			int workplaceX, workplaceZ;
+			workplace->GetLocation(workplaceX, workplaceZ);
+			QueryDebugOutput("| Jobs $%.1f $$%.1f $$$%.1f -> (%d, %d)\n", jobs[1], jobs[2], jobs[3], workplaceX, workplaceZ);
+		}
+		else
+		{
+			QueryDebugOutput("| Jobs $%.1f $$%.1f $$$%.1f - Travel Jobs $%d $$%d $$$%d\n", jobs[1], jobs[2], jobs[3], travelJobs1, travelJobs2, travelJobs3);
+		}
+	}
+
+	tOccupantList buildings;
+	gOccupantManager->GetOccupants(buildings, lotBounds.topLeft, lotBounds.bottomRight, 0x278128a0, true);
+	cISC4Occupant *occupant = 0;
+	if (buildings.begin() != buildings.end())
+		occupant = buildings.front();
+	if (occupant)
+	{
+		cISC4BuildingOccupant *building = 0;
+		if (occupant->QueryInterface(0x87dda3a9, (void **)&building))
+		{
+			cRZString name;
+			static_cast<cIGZString &>(name) = *building->GetExemplarName();
+			const cISC4BuildingOccupant::BuildingProfile *level = &building->GetBuildingProfile();
+			if (level->capacity)
+			{
+				cRZString capacity;
+				capacity.Sprintf(", %d", level->capacity);
+				name += capacity;
+			}
+			switch (level->wealth)
+			{
+			case 1: name += " $"; break;
+			case 2: name += " $$"; break;
+			case 3: name += " $$$"; break;
+			}
+			QueryDebugOutput("| Building: %s\n", name.c_str());
+			building->Release();
+		}
+		cRZString occupancy;
+		DescribePopulation(x, z, occupancy);
+		if (!occupancy.empty())
+			QueryDebugOutput("| Occupancy--building (tract): %s", occupancy.c_str());
+	}
+	gOccupantManager->ReleaseOccupants(buildings);
+
+	int zone = gZoneManager->GetZoneType(x, z);
+	cRZString zoneName("Unknown");
+	switch (zone)
+	{
+	case 0: zoneName = "None"; break;
+	case 1: zoneName = "R#"; break;
+	case 2: zoneName = "R##"; break;
+	case 3: zoneName = "R###"; break;
+	case 4: zoneName = "C#"; break;
+	case 5: zoneName = "C##"; break;
+	case 6: zoneName = "C###"; break;
+	case 7: zoneName = "Ir"; break;
+	case 8: zoneName = "Il"; break;
+	case 9: zoneName = "Ih"; break;
+	case 10: zoneName = "Military"; break;
+	case 11: zoneName = "Airport"; break;
+	case 12: zoneName = "Seaport"; break;
+	case 13: zoneName = "Spaceport"; break;
+	case 14: zoneName = "Landfill"; break;
+	case 15: zoneName = "Plopped Bldg"; break;
+	}
+	QueryDebugOutput("| Zoned: %s\n", zoneName.c_str());
+	QueryDebugOutput("| Altitude: %.1f\n", gTerrain->GetAltitude(position.x, position.z));
+
+	cISC4LandValueSimulator *landValue = gLandValueSimulator;
+	int mapValue = landValue->GetIntrinsicLandValueMap()->GetCell(x, z);
+	int cellValue = landValue->GetLandValue(x, z);
+	int wealth = landValue->GetLandValueType(x, z);
+	cRZString wealthName;
+	switch (wealth)
+	{
+	case 1: wealthName = "Low"; break;
+	case 2: wealthName = "Medium"; break;
+	case 3: wealthName = "High"; break;
+	}
+	QueryDebugOutput("| Land value, intrinsic: %d, total: %d (%s)\n", mapValue, cellValue, wealthName.c_str());
+	QueryDebugOutput("| Slope: %.1f\n", lot ? lot->GetSlope() : landValue->GetSlopeMap()->GetCell(x, z));
+	QueryDebugOutput("| Powered: %s\n", gPowerSimulator->GetSupplyValue(x, z) ? "yes" : "no");
+	QueryDebugOutput("| Watered: %s\n", gPlumbingSimulator->IsCellWatered(x, z) ? "yes" : "no");
+	if (zone == 14)
+	{
+		uint32_t used = 0;
+		uint32_t total = 0;
+		gLandfillDeveloper->GetCapacity(used, total);
+		QueryDebugOutput("| Landfill use: %d / %d = %.0f%%\n", used, total, (float)used / (float)total);
+	}
+
+	// The search area is this one cell. Both corners lie in one 16-byte object; the bytes show that the second half is stored
+	// first and passed as the first corner. Both hold the same cell.
+	cSC4CellRect cells;
+	cells.bottomRight = cSC4Cell(x, z);
+	cells.topLeft = cSC4Cell(x, z);
+	tOccupantList networks;
+	gOccupantManager->GetOccupants(networks, cells.bottomRight, cells.topLeft, 0xc772bf98, -1);
+	for (tOccupantList::iterator it = networks.begin(); it != networks.end(); it++)
+	{
+		cISC4Occupant *occupant = *it;
+		cISC4NetworkOccupant *network = 0;
+		QueryDebugOutput("| Network: ");
+		if (occupant->QueryInterface(0xa821ef94, (void **)&network))
+		{
+			cRZString networkNames[13] = { "Road", "Rail", "Highway", "Street", "Pipe", "Power Line", "Avenue", "Subway", "Light Rail", "Monorail", "One-Way Road", "Dirt Road", "Ground Highway" };
+			int connectionTypes[13] = { 2, 1, 3, 0, 5, 0, 8, 6, 7, 11, 0, 10, 12 };
+			for (int i = 0; i < 13; ++i)
+			{
+				if (connectionTypes[i] && network->HasNetwork(i))
+				{
+					QueryDebugOutput("%s ", networkNames[i].c_str());
+					if (network->IsConnected(0, i))
+					{
+						QueryDebugOutput("W ");
+						WriteConnectionInfo(connectionTypes[i], x - 1, z);
+					}
+					if (network->IsConnected(1, i))
+					{
+						QueryDebugOutput("N ");
+						WriteConnectionInfo(connectionTypes[i], x, z - 1);
+					}
+					if (network->IsConnected(2, i))
+					{
+						QueryDebugOutput("E ");
+						WriteConnectionInfo(connectionTypes[i], x + 1, z);
+					}
+					if (network->IsConnected(3, i))
+					{
+						QueryDebugOutput("S ");
+						WriteConnectionInfo(connectionTypes[i], x, z + 1);
+					}
+				}
+			}
+			QueryDebugOutput("\n");
+			network->Release();
+		}
+	}
+	gOccupantManager->ReleaseOccupants(networks);
+
+	cISC4TrafficSimulator *traffic = gTrafficSimulator;
+	cISCGrid *congestionMap = gTrafficSimulator->GetCongestionMap();
+	cISCGrid *volumeMap = traffic->GetCommercialTrafficMap();
+	QueryDebugOutput("| Traffic Volume: %d   Traffic Congestion: %d\n", volumeMap->GetCell(x, z), congestionMap->GetCell(x, z));
+	for (int travelType = 0; travelType <= 9; ++travelType)
+	{
+		const cTrafficVolume *volume = traffic->GetTrafficEdgeDensity(x, z, travelType, 0);
+		QueryDebugOutput("| Edge Density Matrix for travel type %d (total = %d):\n", travelType, volume->count);
+		if (volume->count > 0.0f)
+		{
+			const cTrafficVolume *reverse = traffic->GetTrafficEdgeDensity(x, z, travelType, 1);
+			for (int side = 0; side < 4; ++side)
+				QueryDebugOutput("| %3d %3d %3d %3d     %3d %3d %3d %3d\n", volume->density[side][0], volume->density[side][1], volume->density[side][2], volume->density[side][3], reverse->density[side][0], reverse->density[side][1], reverse->density[side][2], reverse->density[side][3]);
+		}
+	}
+	QueryDebugOutput("|-----------------------------------------------------------\n");
+
+	switch (zone)
+	{
+	case 1:   // residential
+	case 2:
+	case 3:
+	{
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Desirability equation for R$\n");
+		WriteDesirabilityEquation(x, z, 0x1010);
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Desirability equation for R$$\n");
+		WriteDesirabilityEquation(x, z, 0x1020);
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Desirability equation for R$$$\n");
+		WriteDesirabilityEquation(x, z, 0x1030);
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|-----------------------------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last successful R build\n");
+		std::list<long> purposes;
+		purposes.push_back(0x1010);
+		purposes.push_back(0x1020);
+		purposes.push_back(0x1030);
+		WriteBuildInfo(tractDeveloper->GetLastSuccessfulBuild(x, z, purposes));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|-----------------------------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last failed R$ build\n");
+		WriteBuildInfo(tractDeveloper->GetLastFailedBuild(x, z, 0x1010));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last failed R$$ build\n");
+		WriteBuildInfo(tractDeveloper->GetLastFailedBuild(x, z, 0x1020));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last failed R$$$ build\n");
+		WriteBuildInfo(tractDeveloper->GetLastFailedBuild(x, z, 0x1030));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|-----------------------------------------------------------\n");
+		break;
+	}
+	case 4:   // commercial
+	case 5:
+	case 6:
+	{
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Desirability equation for Cs$\n");
+		WriteDesirabilityEquation(x, z, 0x3110);
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Desirability equation for Cs$$\n");
+		WriteDesirabilityEquation(x, z, 0x3120);
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Desirability equation for Cs$$$\n");
+		WriteDesirabilityEquation(x, z, 0x3130);
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Desirability equation for Co$$\n");
+		WriteDesirabilityEquation(x, z, 0x3320);
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Desirability equation for Co$$$\n");
+		WriteDesirabilityEquation(x, z, 0x3330);
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|-----------------------------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last successful C build\n");
+		std::list<long> purposes;
+		purposes.push_back(0x3110);
+		purposes.push_back(0x3120);
+		purposes.push_back(0x3130);
+		purposes.push_back(0x3320);
+		purposes.push_back(0x3330);
+		WriteBuildInfo(tractDeveloper->GetLastSuccessfulBuild(x, z, purposes));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|-----------------------------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last failed Cs$ build\n");
+		WriteBuildInfo(tractDeveloper->GetLastFailedBuild(x, z, 0x3110));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last failed Cs$$ build\n");
+		WriteBuildInfo(tractDeveloper->GetLastFailedBuild(x, z, 0x3120));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last failed Cs$$$ build\n");
+		WriteBuildInfo(tractDeveloper->GetLastFailedBuild(x, z, 0x3130));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last failed Co$$ build\n");
+		WriteBuildInfo(tractDeveloper->GetLastFailedBuild(x, z, 0x3320));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last failed Co$$$ build\n");
+		WriteBuildInfo(tractDeveloper->GetLastFailedBuild(x, z, 0x3330));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|-----------------------------------------------------------\n");
+		break;
+	}
+	case 7:   // industrial
+	case 8:
+	case 9:
+	{
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Desirability equation for I resource\n");
+		WriteDesirabilityEquation(x, z, 0x4100);
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Desirability equation for I dirty\n");
+		WriteDesirabilityEquation(x, z, 0x4200);
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Desirability equation for I manufacturing\n");
+		WriteDesirabilityEquation(x, z, 0x4300);
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Desirability equation for I high tech\n");
+		WriteDesirabilityEquation(x, z, 0x4400);
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|-----------------------------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last successful I build\n");
+		std::list<long> purposes;
+		purposes.push_back(0x4100);
+		purposes.push_back(0x4200);
+		purposes.push_back(0x4300);
+		purposes.push_back(0x4400);
+		WriteBuildInfo(tractDeveloper->GetLastSuccessfulBuild(x, z, purposes));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|-----------------------------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last failed Ir build\n");
+		WriteBuildInfo(tractDeveloper->GetLastFailedBuild(x, z, 0x4100));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last failed Id build\n");
+		WriteBuildInfo(tractDeveloper->GetLastFailedBuild(x, z, 0x4200));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last failed Im build\n");
+		WriteBuildInfo(tractDeveloper->GetLastFailedBuild(x, z, 0x4300));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|----------------------------------------\n");
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("| Last failed Iht build\n");
+		WriteBuildInfo(tractDeveloper->GetLastFailedBuild(x, z, 0x4400));
+		QueryDebugOutput("| \n");
+		QueryDebugOutput("|-----------------------------------------------------------\n");
+		break;
+	}
+	}
+
+	stream.Flush();
+	gQueryDebugStream = 0;
+}
+#pragma code_seg()
 #pragma code_seg(".text$004D4140")
 void cSC4ViewInputControlQuery::DescribePick(int x, int y, cRZString &query, cRZString &extra, cRZString &extra2, bool dumpCell)
 {
@@ -1030,7 +1676,7 @@ void cSC4ViewInputControlQuery::DescribePick(int x, int y, cRZString &query, cRZ
 			}
 			if (dumpCell)
 				WriteDetailedDebugInfo(cellX, cellZ);
-			cSC4Cell first = { cellX, cellZ };
+			cSC4Cell first(cellX, cellZ);
 			cSC4LastCell last;
 			last.x = cellX;
 			last.z = cellZ;

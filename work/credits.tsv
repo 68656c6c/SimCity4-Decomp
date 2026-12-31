@@ -583,6 +583,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 004C5C90	1	ploppable-llama	claude-opus-5-5	replace	004C5C90	file	PRM_004C5C90_M.cpp		
 004C6830	1	noratheexplora	Claude Opus 5.6	match	004C6830	file	SUB12270351_004C6830_MU.cpp		
 004C6920	1	noratheexplora		match	004C6920	file	SUB12102000_004C6920_M.cpp		
+004C6A60	4	68656c6c	claude-opus-5-6	merge	004D12A0 004C6A60	line	GM1239_004C4C90_M.cpp		4060e10394f4
 004C6E00	1	trial-user	claude-opus-5-5	match	004C6E00	file	SUB11301807_004C6E00_MU.cpp		
 004C6E30	1	wave22-b	claude-opus-5-5	match	004C6E30	file	SUB12040040_004C6E30_MU.cpp		
 004C70C0	1	wave23-a	claude-opus-5-5	match	004C70C0	file	SUB12040127_004C70C0_MU.cpp		

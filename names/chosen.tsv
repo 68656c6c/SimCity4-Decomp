@@ -3296,3 +3296,4 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	0056FD60	cSC4WatercraftManager_0056FD60::CreateFerryCourses	cSC4WatercraftManager_0056FD60::CreateFerryStruct	cSC4WatercraftManager::CreateFerryStruct	pops 4 bytes more than the arguments	open		4.cf51.3
 2026-12-31	006D64B0	G120_006D64B0::M	cSC4CompressedRouteReader::SetData	cSC4CompressedRouteReader::SetData	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	006D6510	cSC4CompressedRouteReader_006D6510::GetNext	cSC4CompressedRouteReader::GetNext	cSC4CompressedRouteReader::GetNext	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	004C3750	G83_004C3750	QueryDebugOutput	QueryDebugOutput	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
