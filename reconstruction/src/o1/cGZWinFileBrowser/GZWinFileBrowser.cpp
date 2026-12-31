@@ -31,43 +31,11 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 
 #include <string>
 #include <algorithm>
-#include "cFileBrowserField.h"
 #include "cFileListColumn.h"
 #include "cGZWinFileBrowser.h"
+#include "cIGZWinCombo.h"
+#include "cIGZWinGrid.h"
 #pragma warning(disable: 4716)
-
-// ---- cGZWinFileBrowser (name from the Mac build symbols; interface ID
-// 0x3AA52E64 = cIGZWinFileBrowser): a file-chooser window. Like cGZWinBtn the
-// interface is the FIRST base (cIGZWinFileBrowser at +0, cGZWin at +4, own
-// members from +0xDC). cGZWin overrides are compiled with `this` at +4; the
-// interface side is named after the Mac symbols where the code agrees with
-// them (inferred), else numbered by vtable slot.
-
-// (the interface's selection record, filled by slot 90)
-struct cGZFileBrowserSelection
-{
-	uint32_t a;
-	uint32_t b;
-	cIGZString *c;
-	cIGZString *d;
-	cIGZString *e;
-};
-
-// (the window manager's slot 9: posts a message by type; used by EndDialog)
-class cIGZWinMgrPost : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void PostTyped(uint32_t type, cIGZWin *win, uint32_t data) = 0;   // slot 9
-};
-
-class cIGZCtlB : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 5
-};
 
 #pragma code_seg(".text$0099FC70")
 uint32_t cGZWinFileBrowser::Release()
@@ -92,7 +60,7 @@ bool cGZWinFileBrowser::QueryInterface(uint32_t iid, void **outPtr)
 void cGZWinFileBrowser::EndDialog(uint32_t code)
 {
 	if (GetFlag(0x1000))
-		static_cast<cIGZWinMgrPost *>(static_cast<cIGZUnknown *>(winMgr))->PostTyped(0xF, AsIGZWin(), code);
+		winMgr->GZWinMsgPost(0xF, (uint32_t)AsIGZWin(), code);
 	else
 		PostMsg(parent, 1, (uint32_t)AsIGZWin(), 0, 0);
 }
@@ -203,18 +171,18 @@ bool cGZWinFileBrowser::SetCurrentDirectoryLocation(cIGZString *path)
 bool cGZWinFileBrowser::GetDefaultSelection(uint32_t *id, cIGZString *a, cIGZString *b)
 {
 	*id = selectionId;
-	*a = *reinterpret_cast<cIGZString *>(&defaultSelection);
+	*a = defaultSelection;
 	return true;
 }
 
 #pragma code_seg(".text$009A00FC")
 bool cGZWinFileBrowser::GetSelectionInternal(cGZFileBrowserSelection *out)
 {
-	out->a = object320[0];
-	out->b = object320[1];
-	out->c = reinterpret_cast<cIGZString *>(&selection328);
-	out->d = reinterpret_cast<cIGZString *>(&selection33C);
-	out->e = reinterpret_cast<cIGZString *>(&selection350);
+	out->type = selected.type;
+	out->filterValue = selected.filterValue;
+	out->path = &selected.path;
+	out->directory = &selected.directory;
+	out->name = &selected.name;
 	return true;
 }
 
@@ -229,8 +197,8 @@ bool cGZWinFileBrowser::SetNewDirectoryName(cIGZString *name)
 #pragma code_seg(".text$009A0145")
 bool cGZWinFileBrowser::SetFileSort(uint32_t column, uint32_t direction)
 {
-	fileSortColumn = column;
-	fileSortDirection = direction;
+	order.fileSortColumn = column;
+	order.fileSortDirection = direction;
 	layoutDirty = true;
 	InvalidateSelfAndParents();
 	return true;
@@ -239,15 +207,15 @@ bool cGZWinFileBrowser::SetFileSort(uint32_t column, uint32_t direction)
 #pragma code_seg(".text$009A0170")
 bool cGZWinFileBrowser::GetFileSort(uint32_t *column, uint32_t *direction)
 {
-	*column = fileSortColumn;
-	*direction = fileSortDirection;
+	*column = order.fileSortColumn;
+	*direction = order.fileSortDirection;
 	return true;
 }
 
 #pragma code_seg(".text$009A018D")
 bool cGZWinFileBrowser::SetDirectorySort(uint32_t direction)
 {
-	directorySort = direction;
+	order.directorySort = direction;
 	layoutDirty = true;
 	InvalidateSelfAndParents();
 	return true;
@@ -256,38 +224,38 @@ bool cGZWinFileBrowser::SetDirectorySort(uint32_t direction)
 #pragma code_seg(".text$009A01AE")
 bool cGZWinFileBrowser::GetDirectorySort(uint32_t *direction)
 {
-	*direction = directorySort;
+	*direction = order.directorySort;
 	return true;
 }
 
 #pragma code_seg(".text$009A03B8")
 cIGZFont *cGZWinFileBrowser::GetNameFieldFont()
 {
-	return fields[0].font;
+	return nameField.font;
 }
 
 #pragma code_seg(".text$009A03AA")
 uint32_t cGZWinFileBrowser::GetNameFieldColors(int32_t index)
 {
-	return fields[0].colors[index];
+	return nameField.colors[index];
 }
 
 #pragma code_seg(".text$009A03BF")
 int32_t cGZWinFileBrowser::GetNameFieldAlignment()
 {
-	return (int8_t)fields[0].alignment;
+	return (int8_t)nameField.alignment;
 }
 
 #pragma code_seg(".text$009A031A")
 bool cGZWinFileBrowser::SetNameFieldFont(cIGZFont *font)
 {
-	if (font != fields[0].font)
+	if (font != nameField.font)
 	{
 		if (font)
 			font->AddRef();
-		if (fields[0].font)
-			fields[0].font->Release();
-		fields[0].font = font;
+		if (nameField.font)
+			nameField.font->Release();
+		nameField.font = font;
 		layoutDirty = true;
 		InvalidateSelfAndParents();
 	}
@@ -297,7 +265,7 @@ bool cGZWinFileBrowser::SetNameFieldFont(cIGZFont *font)
 #pragma code_seg(".text$009A0363")
 bool cGZWinFileBrowser::SetNameFieldColors(int32_t index, uint32_t color)
 {
-	fields[0].colors[index] = color;
+	nameField.colors[index] = color;
 	layoutDirty = true;
 	InvalidateSelfAndParents();
 	return true;
@@ -306,7 +274,7 @@ bool cGZWinFileBrowser::SetNameFieldColors(int32_t index, uint32_t color)
 #pragma code_seg(".text$009A0389")
 bool cGZWinFileBrowser::SetNameFieldAlignment(int8_t alignment)
 {
-	fields[0].alignment = alignment;
+	nameField.alignment = alignment;
 	layoutDirty = true;
 	InvalidateSelfAndParents();
 	return true;
@@ -315,31 +283,31 @@ bool cGZWinFileBrowser::SetNameFieldAlignment(int8_t alignment)
 #pragma code_seg(".text$009A0465")
 cIGZFont *cGZWinFileBrowser::GetTypeFieldFont()
 {
-	return fields[1].font;
+	return typeField.font;
 }
 
 #pragma code_seg(".text$009A0457")
 uint32_t cGZWinFileBrowser::GetTypeFieldColors(int32_t index)
 {
-	return fields[1].colors[index];
+	return typeField.colors[index];
 }
 
 #pragma code_seg(".text$009A046C")
 int32_t cGZWinFileBrowser::GetTypeFieldAlignment()
 {
-	return (int8_t)fields[1].alignment;
+	return (int8_t)typeField.alignment;
 }
 
 #pragma code_seg(".text$009A03C7")
 bool cGZWinFileBrowser::SetTypeFieldFont(cIGZFont *font)
 {
-	if (font != fields[1].font)
+	if (font != typeField.font)
 	{
 		if (font)
 			font->AddRef();
-		if (fields[1].font)
-			fields[1].font->Release();
-		fields[1].font = font;
+		if (typeField.font)
+			typeField.font->Release();
+		typeField.font = font;
 		layoutDirty = true;
 		InvalidateSelfAndParents();
 	}
@@ -349,7 +317,7 @@ bool cGZWinFileBrowser::SetTypeFieldFont(cIGZFont *font)
 #pragma code_seg(".text$009A0410")
 bool cGZWinFileBrowser::SetTypeFieldColors(int32_t index, uint32_t color)
 {
-	fields[1].colors[index] = color;
+	typeField.colors[index] = color;
 	layoutDirty = true;
 	InvalidateSelfAndParents();
 	return true;
@@ -358,7 +326,7 @@ bool cGZWinFileBrowser::SetTypeFieldColors(int32_t index, uint32_t color)
 #pragma code_seg(".text$009A0436")
 bool cGZWinFileBrowser::SetTypeFieldAlignment(int8_t alignment)
 {
-	fields[1].alignment = alignment;
+	typeField.alignment = alignment;
 	layoutDirty = true;
 	InvalidateSelfAndParents();
 	return true;
@@ -367,31 +335,31 @@ bool cGZWinFileBrowser::SetTypeFieldAlignment(int8_t alignment)
 #pragma code_seg(".text$009A0512")
 cIGZFont *cGZWinFileBrowser::GetDriveFieldFont()
 {
-	return fields[3].font;
+	return driveField.font;
 }
 
 #pragma code_seg(".text$009A0504")
 uint32_t cGZWinFileBrowser::GetDriveFieldColors(int32_t index)
 {
-	return fields[3].colors[index];
+	return driveField.colors[index];
 }
 
 #pragma code_seg(".text$009A0519")
 int32_t cGZWinFileBrowser::GetDriveFieldAlignment()
 {
-	return (int8_t)fields[3].alignment;
+	return (int8_t)driveField.alignment;
 }
 
 #pragma code_seg(".text$009A0474")
 bool cGZWinFileBrowser::SetDriveFieldFont(cIGZFont *font)
 {
-	if (font != fields[3].font)
+	if (font != driveField.font)
 	{
 		if (font)
 			font->AddRef();
-		if (fields[3].font)
-			fields[3].font->Release();
-		fields[3].font = font;
+		if (driveField.font)
+			driveField.font->Release();
+		driveField.font = font;
 		layoutDirty = true;
 		InvalidateSelfAndParents();
 	}
@@ -401,7 +369,7 @@ bool cGZWinFileBrowser::SetDriveFieldFont(cIGZFont *font)
 #pragma code_seg(".text$009A04BD")
 bool cGZWinFileBrowser::SetDriveFieldColors(int32_t index, uint32_t color)
 {
-	fields[3].colors[index] = color;
+	driveField.colors[index] = color;
 	layoutDirty = true;
 	InvalidateSelfAndParents();
 	return true;
@@ -410,7 +378,7 @@ bool cGZWinFileBrowser::SetDriveFieldColors(int32_t index, uint32_t color)
 #pragma code_seg(".text$009A04E3")
 bool cGZWinFileBrowser::SetDriveFieldAlignment(int8_t alignment)
 {
-	fields[3].alignment = alignment;
+	driveField.alignment = alignment;
 	layoutDirty = true;
 	InvalidateSelfAndParents();
 	return true;
@@ -506,14 +474,14 @@ bool cGZWinFileBrowser::GetColumnGrid(bool *enabled, uint32_t *color)
 #pragma code_seg(".text$009A063F")
 bool cGZWinFileBrowser::SetHighlightColor(uint32_t a, uint32_t b)
 {
-	fields[0].colors[4] = a;
-	fields[1].colors[4] = a;
-	fields[2].colors[4] = a;
-	fields[3].colors[4] = a;
-	fields[0].colors[5] = b;
-	fields[1].colors[5] = b;
-	fields[2].colors[5] = b;
-	fields[3].colors[5] = b;
+	nameField.colors[4] = a;
+	typeField.colors[4] = a;
+	iconField.colors[4] = a;
+	driveField.colors[4] = a;
+	nameField.colors[5] = b;
+	typeField.colors[5] = b;
+	iconField.colors[5] = b;
+	driveField.colors[5] = b;
 	layoutDirty = true;
 	InvalidateSelfAndParents();
 	return true;
@@ -522,17 +490,17 @@ bool cGZWinFileBrowser::SetHighlightColor(uint32_t a, uint32_t b)
 #pragma code_seg(".text$009A068E")
 bool cGZWinFileBrowser::GetHighlightColor(uint32_t *a, uint32_t *b)
 {
-	*a = fields[0].colors[4];
-	*b = fields[0].colors[5];
+	*a = nameField.colors[4];
+	*b = nameField.colors[5];
 	return true;
 }
 
 #pragma code_seg(".text$009A06AB")
 bool cGZWinFileBrowser::SetGutters(uint32_t a, uint32_t b, uint32_t c)
 {
-	gutters[0] = a;
-	gutters[1] = b;
-	gutters[2] = c;
+	gutter0 = a;
+	gutter1 = b;
+	gutter2 = c;
 	layoutDirty = true;
 	InvalidateSelfAndParents();
 	return true;
@@ -541,9 +509,9 @@ bool cGZWinFileBrowser::SetGutters(uint32_t a, uint32_t b, uint32_t c)
 #pragma code_seg(".text$009A06E0")
 bool cGZWinFileBrowser::GetGutters(uint32_t *a, uint32_t *b, uint32_t *c)
 {
-	*a = gutters[0];
-	*b = gutters[1];
-	*c = gutters[2];
+	*a = gutter0;
+	*b = gutter1;
+	*c = gutter2;
 	return true;
 }
 
@@ -619,21 +587,6 @@ bool cGZWinFileBrowser::GetBackgroundTransparent()
 
 #pragma code_seg()
 
-class cIGZCtlCombo : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual void SelectItem(uint32_t index, bool notify) = 0;   // slot 28
-};
-
 #pragma code_seg(".text$009A07AA")
 bool cGZWinFileBrowser::SetBackgroundColor(uint32_t color)
 {
@@ -675,11 +628,11 @@ void cGZWinFileBrowser::SetBackgroundTransparent(bool transparent)
 #pragma code_seg(".text$009A08C3")
 bool cGZWinFileBrowser::Slot99()
 {
-	if (controlE8[1])
+	if (driveListGrid)
 	{
-		ChildDelete(static_cast<cIGZCtlB *>(controlE8[1])->AsIGZWin());
-		controlE8[1]->Release();
-		controlE8[1] = 0;
+		ChildDelete(driveListGrid->AsIGZWin());
+		driveListGrid->Release();
+		driveListGrid = 0;
 	}
 	return true;
 }
@@ -687,11 +640,11 @@ bool cGZWinFileBrowser::Slot99()
 #pragma code_seg(".text$009A0D7B")
 bool cGZWinFileBrowser::SetCurrentFilterSet(uint32_t index)
 {
-	if (index < (uint32_t)filterSets.Count())
+	if (index < filterSets.size())
 	{
 		currentFilterSet = index;
-		if (controlE8[7])
-			static_cast<cIGZCtlCombo *>(controlE8[7])->SelectItem(index, false);
+		if (filterCombo)
+			filterCombo->SetSelection(index, false);
 		layoutDirty = true;
 		InvalidateSelfAndParents();
 		return true;
@@ -786,6 +739,5 @@ bool cGZWinFileBrowser::GetParentDirectoryText(cIGZString *out)
 	out->FromChar(parentDirectoryText.c_str(), parentDirectoryText.length());
 	return true;
 }
-
 
 #pragma code_seg()

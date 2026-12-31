@@ -32,17 +32,9 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 
 #include <string>
 #include <algorithm>
-#include "cFileBrowserField.h"
 #include "cFileListColumn.h"
 #include "cGZWinFileBrowser.h"
 #pragma warning(disable: 4716)
-
-// ---- cGZWinFileBrowser (name from the Mac build symbols; interface ID
-// 0x3AA52E64 = cIGZWinFileBrowser): a file-chooser window. Like cGZWinBtn the
-// interface is the FIRST base (cIGZWinFileBrowser at +0, cGZWin at +4, own
-// members from +0xDC). cGZWin overrides are compiled with `this` at +4; the
-// interface side is named after the Mac symbols where the code agrees with
-// them (inferred), else numbered by vtable slot.
 
 #pragma code_seg(".text$009A0260")
 bool cGZWinFileBrowser::SetFileListLayout3(uint32_t a, uint32_t b, uint32_t c)
@@ -98,43 +90,22 @@ uint32_t cGZWinFileBrowser::GetBackgroundColor()
 	return RZGetGraphicSystem()->ConvertRGBValueToNative(reinterpret_cast<uint8_t *>(&bgColor)[2], reinterpret_cast<uint8_t *>(&bgColor)[2], reinterpret_cast<uint8_t *>(&bgColor)[2]);
 }
 
-
-struct cBrowserEntryA
-{
-	~cBrowserEntryA();   // 0x009A1DB8
-};
-
 #pragma code_seg(".text$009A2DA6")
 bool cGZWinFileBrowser::Slot105()
 {
-	std::list<cRZString *> &list = *reinterpret_cast<std::list<cRZString *> *>(reinterpret_cast<char *>(this) + 0x158);
-	for (std::list<cRZString *>::iterator it = list.begin(); it != list.end(); ++it)
-	{
-		cRZString *s = *it;
-		if (s)
-		{
-			s->cRZString::~cRZString();
-			::operator delete(s);
-		}
-	}
-	list.clear();
+	for (std::list<DriveListEntry *>::iterator it = driveList.begin(); it != driveList.end(); ++it)
+		delete *it;
+	driveList.clear();
 	return true;
 }
 
 #pragma code_seg(".text$009A2EC7")
 bool cGZWinFileBrowser::Slot104()
 {
-	for (uint32_t *p = listStart; p != listFinish; ++p)
-	{
-		cBrowserEntryA *e = reinterpret_cast<cBrowserEntryA *>(*p);
-		if (e)
-		{
-			e->~cBrowserEntryA();
-			::operator delete(e);
-		}
-	}
-	std::vector<cBrowserEntryA *> &v = *reinterpret_cast<std::vector<cBrowserEntryA *> *>(&listStart);
-	v.erase(v.begin(), v.end());
+	for (std::vector<FileListEntry *>::iterator it = entries.begin(); it != entries.end(); ++it)
+		delete *it;
+	std::vector<FileListEntry *> &list = entries;
+	list.erase(list.begin(), list.end());
 	return true;
 }
 

@@ -1,109 +1,39 @@
 // flags: o1
-// A window over the framework's base class cGZWin (cGZWin.h) and its interface cIGZWin.
-#include <stddef.h>
-#include <time.h>
-#include <list>
-#include <map>
-#include <algorithm>
+// The records of a file browser window (cGZWinFileBrowser.h).
 #include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include "cRZRect.h"
-#include "cGZWin.h"
-#include "cIGZBuffer.h"
-#include "cIGZCursor.h"
-#include "cIGZDrawContext.h"
-#include "cIGZDrawSystem.h"
-#include "cIGZGraphicSystem.h"
-#include "cIGZWinCtrlMgr.h"
-#include "cIGZWinKeyAccelerator.h"
-#include "cIGZWinMgr.h"
-#include "models/RZSysServPtr.h"
-#include "cBrowserString.h"
-#include "cBrowserEntryB.h"
-
-typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-#pragma warning(disable: 4716)
-
-// ---- small record types of the file browser (names inferred; the original
-// builds each string with the game-code copy of cRZString's constructor at
-// 0x00578390 and destroys it with the library destructor).
-
-struct cBrowserEntryA
-{
-	cBrowserEntryA();    // 0x009A1EE6
-	~cBrowserEntryA();   // 0x009A1DB8
-	uint32_t a, b, c;
-	cBrowserString s1;   // +0xC
-	cBrowserString s2;   // +0x20
-	cBrowserString s3;   // +0x34
-};
-
-struct cBrowserEntryC
-{
-	cBrowserEntryC();    // 0x009A1F0F
-	uint32_t a, b;
-	cBrowserString s1;   // +0x8
-};
-
-struct cBrowserEntryD
-{
-	cBrowserEntryD();    // 0x009A1F25
-	cBrowserString s1;   // +0x0
-	uint32_t a, b, c;    // +0x14
-};
+#include "cGZWinFileBrowser.h"
 
 #pragma code_seg(".text$009A1EE6")
-cBrowserEntryA::cBrowserEntryA()
+cGZWinFileBrowser::FileListEntry::FileListEntry()
+	: type(0), filterValue(0), icon(0)
 {
-	a = 0;
-	b = 0;
-	c = 0;
-	s1.Construct();
-	s2.Construct();
-	s3.Construct();
 }
 
 #pragma code_seg(".text$009A1DB8")
-cBrowserEntryA::~cBrowserEntryA()
+cGZWinFileBrowser::FileListEntry::~FileListEntry()
 {
-	s3.Destroy();
-	s2.Destroy();
-	s1.Destroy();
 }
 
 #pragma code_seg(".text$009A1F0F")
-cBrowserEntryC::cBrowserEntryC()
+cGZWinFileBrowser::FilterEntry::FilterEntry()
+	: value(0), icon(0)
 {
-	a = 0;
-	b = 0;
-	s1.Construct();
 }
 
 #pragma code_seg(".text$009A1F25")
-cBrowserEntryD::cBrowserEntryD()
+cGZWinFileBrowser::DriveListEntry::DriveListEntry()
+	: type(0), icon(0), depth(0)
 {
-	s1.Construct();
-	a = 0;
-	b = 0;
-	c = 0;
 }
 
 #pragma code_seg(".text$009A1F3C")
-cBrowserEntryB::cBrowserEntryB()
+cGZWinFileBrowser::Selection::Selection()
 {
-	s1.Construct();
-	s2.Construct();
-	s3.Construct();
 }
 
 #pragma code_seg(".text$009A1F5B")
-cBrowserEntryB::~cBrowserEntryB()
+cGZWinFileBrowser::Selection::~Selection()
 {
-	s3.Destroy();
-	s2.Destroy();
-	s1.Destroy();
 }
 
 #pragma code_seg()

@@ -28,7 +28,7 @@ public:
 	virtual bool GetDirectoryTextB(cIGZString *out) = 0;                 // 16
 	virtual bool SetCurrentDirectoryLocation(cIGZString *path) = 0;      // 17
 	virtual bool Slot18(cGZFileBrowserSelection *out) = 0;                                 // 18
-	virtual bool Slot19(uint32_t a) = 0;                                 // 19
+	virtual bool Slot19(cIGZString *path) = 0;                           // 19 (SetSelection?)
 	virtual bool Slot20(uint32_t index, cIGZString *name, cIGZUnknown **object, uint32_t *value, uint32_t filterIndex) = 0;   // 20
 	virtual bool Slot21(cIGZString *name, cIGZUnknown *object, uint32_t value, uint32_t filterIndex) = 0;   // 21
 	virtual bool Slot22(cIGZString *name, uint32_t filterIndex) = 0;                     // 22

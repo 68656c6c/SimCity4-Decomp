@@ -18,6 +18,7 @@
 #include "cIGZWinMessageFilter.h"
 #include "cFileListColumn.h"
 #include "cGZWinFileBrowser.h"
+#include "cIGZWinCombo.h"
 
 // (a packed colour, opaque white unless set)
 struct cRZColor32
@@ -46,40 +47,7 @@ class cIGZWinKeyAccelerator;
 class cIGZWinDraw;
 class cIGZBuffer;
 
-// ---- cGZWinFileBrowser (name from the Mac build symbols; interface ID
-// 0x3AA52E64 = cIGZWinFileBrowser): a file-chooser window. Like cGZWinBtn the
-// interface is the FIRST base (cIGZWinFileBrowser at +0, cGZWin at +4, own
-// members from +0xDC). cGZWin overrides are compiled with `this` at +4; the
-// interface side is named after the Mac symbols where the code agrees with
-// them (inferred), else numbered by vtable slot.
-
 class cIGZFont;
-
-// (the interface's selection record, filled by slot 90)
-struct cGZFileBrowserSelection
-{
-	uint32_t a;
-	uint32_t b;
-	cIGZString *c;
-	cIGZString *d;
-	cIGZString *e;
-};
-
-void __cdecl RZSTLFree(void *p);   // 0x0090CF63
-struct cPtrVec
-{
-	uint32_t *start, *finish, *end;
-	cPtrVec() : start(0), finish(0), end(0) {}
-	~cPtrVec() { if (start) RZSTLFree(start); }
-};
-struct cControls
-{
-	__forceinline cControls() { p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; p[4] = 0; p[5] = 0; p[6] = 0; p[7] = 0; p[8] = 0; p[9] = 0; p[10] = 0; p[11] = 0; p[12] = 0; }
-	cIGZUnknown *&operator[](int i) { return p[i]; }
-	cIGZUnknown *p[13];
-};
-struct cStr20 { uint8_t d[0x14]; };
-struct cVec148 { cVec148() : a(0), b(0), c(0) {} cStr20 *a, *b, *c; ~cVec148(); void Resize(uint32_t n);   /* 0x005C87A0 */ int32_t Count() const { return b - a; } };
 
 // (the file browser's child controls, by the slots used here)
 template <int N> struct cSlotTag {};
@@ -92,10 +60,6 @@ template <> struct cUnusedSlots<0> {};
 struct cIGZWinControl : cUnusedSlots<5>
 {
 	virtual cIGZWin *AsIGZWin() = 0;                                        // slot 5
-};
-struct cIGZWinFilterCombo : cUnusedSlots<30>
-{
-	virtual uint32_t GetSelectedIndex() = 0;                                // slot 30
 };
 
 // Handles the messages of the browser's child controls; everything goes on to the window class.
@@ -123,7 +87,7 @@ bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 		}
 		else if (msg.data1 == 0xE8711255 && msg.data2 == 0xBAA55D57)
 		{
-			uint32_t index = reinterpret_cast<cIGZWinFilterCombo *>(controlE8[7])->GetSelectedIndex();
+			uint32_t index = filterCombo->GetSelection();
 			if (currentFilterSet != index)
 				SetCurrentFilterSet(index);
 		}
@@ -133,7 +97,7 @@ bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 		if (reinterpret_cast<cIGZWinControl *>(msg.data1)->AsIGZWin()->GetID() == 0xBAA55D55)
 		{
 			uint32_t column = reinterpret_cast<cGZMessage *>(msg.data2)->data1;
-			if (column != unknown22C)
+			if (column != selectedRow)
 				Slot102(column);
 		}
 		break;
@@ -151,7 +115,7 @@ bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 		}
 		if (control->AsIGZWin()->GetID() == 0xBAA55D50)
 		{
-			reinterpret_cast<cIGZWinGrid *>(controlE8[0])->ClearSelection();
+			driveGrid->ClearSelection();
 			Slot98();
 		}
 		break;
@@ -197,7 +161,7 @@ bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 		break;
 
 	case 0x9B1552D8:
-		if (msg.data1 == (uint32_t)controlE8[6])
+		if (msg.data1 == (uint32_t)nameEdit)
 		{
 			cGZFileBrowserSelection selection;
 			GetSelectionInternal(&selection);
