@@ -1,21 +1,5 @@
 #include "cISC4NetworkTool.h"
-#include "tCellRect.h"
-#include "cRZCellMapBool.h"
-class cSC4CellRegion_0072A2A0
-{
-public:
-	bool GetCell(int x, int z) const   // 0x00466610
-	{
-		bool value = false;
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		if (mCells.IsValid(column, row))
-			value = mCells.GetValue(column, row);
-		return value;
-	}
-
-	tCellRect mBounds;
-	cRZCellMapBool mCells;                             // +0x10
-};
+#include "SC4CellRegion.h"
 class cSC4ZoneDeveloper_0072A2A0
 {
 public:
@@ -24,7 +8,7 @@ public:
 	char pad_0x4c[0x99 - 0x4c];
 	bool field_0x99;                                   // +0x99
 	char pad_0x9a[0xa4 - 0x9a];
-	cSC4CellRegion_0072A2A0 *region;                            // +0xa4
+	SC4CellRegion<int32_t> *region;                            // +0xa4
 	void PlaceSegment_0072A2A0(int x1, int z1, int x2, int z2, uint32_t flags);   // 0x72A0D0
 	void DrawStreet(int x, int z, int endX, int endZ, bool singleCells);
 };
@@ -34,7 +18,7 @@ void cSC4ZoneDeveloper_0072A2A0::DrawStreet(int x, int z, int endX, int endZ, bo
 {
 	if (x == endX && z == endZ)
 	{
-		if (region->GetCell(x, z))
+		if (region->Contains(x, z))
 			networkTool->PlaceNetworkOccupants(x, z, endX, endZ, 0xc49, networkTool, field_0x99, -1);
 		return;
 	}
@@ -50,13 +34,13 @@ void cSC4ZoneDeveloper_0072A2A0::DrawStreet(int x, int z, int endX, int endZ, bo
 		stepZ = -1;
 	for (;;)
 	{
-		if (!region->GetCell(x, z))
+		if (!region->Contains(x, z))
 		{
 			while (x != endX || z != endZ)
 			{
 				x += stepX;
 				z += stepZ;
-				if (region->GetCell(x, z))
+				if (region->Contains(x, z))
 					break;
 			}
 		}
@@ -71,7 +55,7 @@ void cSC4ZoneDeveloper_0072A2A0::DrawStreet(int x, int z, int endX, int endZ, bo
 				break;
 			lastX += stepX;
 			lastZ += stepZ;
-			inside = region->GetCell(lastX, lastZ);
+			inside = region->Contains(lastX, lastZ);
 		}
 		if (!inside)
 		{
@@ -119,7 +103,7 @@ void cSC4ZoneDeveloper_0072A2A0::DrawStreet(int x, int z, int endX, int endZ, bo
 		x = lastX + stepX;
 		z = lastZ + stepZ;
 	}
-	if (region->GetCell(x, z))
+	if (region->Contains(x, z))
 	{
 		if (!networkTool->PlaceNetworkOccupants(x, z, endX, endZ, 0xc49, networkTool, field_0x99, -1))
 		{

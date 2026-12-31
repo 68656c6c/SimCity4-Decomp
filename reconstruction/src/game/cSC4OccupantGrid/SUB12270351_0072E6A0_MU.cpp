@@ -2,48 +2,8 @@
 #include "cIGZMessageServer2.h"
 #include "cISC4Demolition.h"
 #include "cISC4Lot.h"
-#include "cRZRect.h"
+#include "SC4CellRegion.h"
 
-class cRZCellMapBool_0072E6A0
-{
-public:
-	cRZCellMapBool_0072E6A0(uint32_t width, uint32_t height, const bool &fill);   // 0x004422A0
-	virtual ~cRZCellMapBool_0072E6A0() { DestroyData_0072E6A0(); }
-	void DestroyData_0072E6A0();                                                  // 0x00441A60
-	bool GetValue(uint32_t x, uint32_t z) const { return (mColumns[x][z >> 5] & (1 << (z & 31))) != 0; }
-	void SetValue(uint32_t x, uint32_t z, bool value)
-	{
-		uint32_t index = z >> 5;
-		if (value)
-			mColumns[x][index] |= 1 << (z & 31);
-		else
-			mColumns[x][index] &= ~(1 << (z & 31));
-	}
-
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mColumns;
-};
-class cSC4CellRegion_0072E6A0
-{
-public:
-	cSC4CellRegion_0072E6A0(const cRZRect &bounds, bool fill) : mBounds(bounds), mCells_0072E6A0(bounds.Width() + 1, bounds.Height() + 1, fill) {}
-	bool Contains(int x, int z) const
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		bool value = false;
-		if (column < mCells_0072E6A0.mWidth && row < mCells_0072E6A0.mHeight)
-			value = mCells_0072E6A0.GetValue(column, row);
-		return value;
-	}
-	void SetCell(int x, int z, bool value)
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		mCells_0072E6A0.SetValue(column, row, value);
-	}
-
-	cRZRect mBounds;
-	cRZCellMapBool_0072E6A0 mCells_0072E6A0;   // +0x10
-};
 // walks the cells of an area row by row; constructor, SetArea and Start as in the integrated 0x0060FC30
 class cScanningIterator_0072E6A0
 {
@@ -54,7 +14,7 @@ public:
 	}
 	void SetArea(int left, int top, int right, int bottom)
 	{
-		area = cRZRect(left, top, right, bottom);
+		area = SC4Rect<int32_t>(left, top, right, bottom);
 		if (area.right < area.left)
 			area.right = area.left;
 		if (area.bottom < area.top)
@@ -65,7 +25,7 @@ public:
 		x = startX;
 		z = startZ;
 		state = 0;
-		if (!area.ContainsInclusive(x, z))
+		if (!area.Contains(x, z))
 			state = 2;
 	}
 	bool GetNext(int &cellX, int &cellZ)
@@ -95,7 +55,7 @@ public:
 	char state;               // 0 not started, 1 running, 2 done
 	int x, z;                 // +0x04
 	int step;                 // +0x0c
-	cRZRect area;             // +0x10
+	SC4Rect<int32_t> area;             // +0x10
 };
 struct cRZMessage2Standard_0072E6A0 : cIGZMessage2Standard
 {
@@ -158,10 +118,10 @@ struct cSC4OccupantGrid_0072E6A0
 	char pad_0x58[0x48];
 	int currentKind;                                  // +0xa0
 	void RedrawArea_0072E6A0(int x, int z, int width, int depth, int type);   // 0x72D440
-	void ClearRegion(cSC4CellRegion_0072E6A0 *region, bool mark);
+	void ClearRegion(SC4CellRegion<int32_t> *region, bool mark);
 };
 #pragma code_seg(".text$0072E6A0")
-void cSC4OccupantGrid_0072E6A0::ClearRegion(cSC4CellRegion_0072E6A0 *region, bool mark)
+void cSC4OccupantGrid_0072E6A0::ClearRegion(SC4CellRegion<int32_t> *region, bool mark)
 {
 	cIGZMessage2Standard *message = new cRZMessage2Standard_0072E6A0;
 	message->AddRef();
@@ -174,7 +134,7 @@ void cSC4OccupantGrid_0072E6A0::ClearRegion(cSC4CellRegion_0072E6A0 *region, boo
 	iterator.SetArea(region->mBounds.left, region->mBounds.top, region->mBounds.right, region->mBounds.bottom);
 	iterator.Start(region->mBounds.left, region->mBounds.top);
 	bool marked = false;
-	cSC4CellRegion_0072E6A0 markedCells_0072E6A0(region->mBounds, false);
+	SC4CellRegion<int32_t> markedCells_0072E6A0(region->mBounds, false);
 	int x, z;
 	while (iterator.GetNext(x, z))
 	{
@@ -183,8 +143,8 @@ void cSC4OccupantGrid_0072E6A0::ClearRegion(cSC4CellRegion_0072E6A0 *region, boo
 		cISC4Lot *lot = columns[x].cells[z];
 		if (lot)
 		{
-			cRZRect rect;
-			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(rect));
+			SC4Rect<int32_t> rect;
+			lot->GetBoundingRect(rect);
 			int type = lot->GetFacing();
 			currentKind = lot->GetZoneType();
 			if (filter->Accepts(currentKind) || currentKind == 11 || currentKind == 12)
@@ -201,7 +161,7 @@ void cSC4OccupantGrid_0072E6A0::ClearRegion(cSC4CellRegion_0072E6A0 *region, boo
 		}
 	}
 	if (marked)
-		gDemolition_0072E6A0->DemolishRegion(1, reinterpret_cast<const SC4CellRegion<int32_t> &>(markedCells_0072E6A0), 1, 1, 0, 0, 0, 0, 0, 0, 0);
+		gDemolition_0072E6A0->DemolishRegion(1, markedCells_0072E6A0, 1, 1, 0, 0, 0, 0, 0, 0, 0);
 
 	message = new cRZMessage2Standard_0072E6A0;
 	message->AddRef();

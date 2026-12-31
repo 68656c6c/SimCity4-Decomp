@@ -1,56 +1,10 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
-#include "cRZRect.h"
 #include "cISC4City.h"
 #include "cISC4PropManager.h"
 #include "cISC4Occupant.h"
+#include "SC4CellRegion.h"
 
-void *GameNew_006BCAA0(uint32_t size);   // 0x005E55E0
-void GameDelete_006BCAA0(void *p);       // 0x005E5620
-// one bit for each cell
-class cRZCellMapBool_006BCAA0
-{
-public:
-	cRZCellMapBool_006BCAA0(uint32_t width, uint32_t height, const bool &fill);   // 0x004422A0
-	virtual ~cRZCellMapBool_006BCAA0() { DestroyData_006BCAA0(); }                         // vtable 0x00A86364
-	void DestroyData_006BCAA0();                                                  // 0x00441A60
-	bool GetValue(uint32_t x, uint32_t z) const { return (mColumns[x][z >> 5] & (1 << (z & 31))) != 0; }
-	void SetValue(uint32_t x, uint32_t z, bool value)
-	{
-		uint32_t index = z >> 5;
-		if (value)
-			mColumns[x][index] |= 1 << (z & 31);
-		else
-			mColumns[x][index] &= ~(1 << (z & 31));
-	}
-
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mColumns;
-};
-class cSC4CellRegion_006BCAA0
-{
-public:
-	// (right and bottom belong to the rectangle here, hence + 1)
-	cSC4CellRegion_006BCAA0(const cRZRect &bounds, bool fill) : mBounds_006BCAA0(bounds), mCells_006BCAA0(bounds.Width() + 1, bounds.Height() + 1, fill) {}
-	void *operator new(size_t size) { return GameNew_006BCAA0(size); }
-	void operator delete(void *p) { GameDelete_006BCAA0(p); }
-	bool Contains(int x, int z) const
-	{
-		uint32_t column = x - mBounds_006BCAA0.left, row = z - mBounds_006BCAA0.top;
-		if (column < mCells_006BCAA0.mWidth && row < mCells_006BCAA0.mHeight)
-			return mCells_006BCAA0.GetValue(column, row);
-		return false;
-	}
-
-	void SetCell(int x, int z, bool value)
-	{
-		uint32_t column = x - mBounds_006BCAA0.left, row = z - mBounds_006BCAA0.top;
-		mCells_006BCAA0.SetValue(column, row, value);
-	}
-
-	cRZRect mBounds_006BCAA0;
-	cRZCellMapBool_006BCAA0 mCells_006BCAA0;   // +0x10
-};
 struct tCell_006BCAA0
 {
 	tCell_006BCAA0() {}
@@ -74,7 +28,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20_006BCAA0(); virtual void vfn_0x24_006BCAA0(); virtual void vfn_0x28_006BCAA0();
-	virtual bool PlaceZone(const cSC4CellRegion_006BCAA0 &region, int a, int b, int c, int d, int e, int f, int g, int h, int i);   // +0x2c
+	virtual bool PlaceZone(const SC4CellRegion<int32_t> &region, int a, int b, int c, int d, int e, int f, int g, int h, int i);   // +0x2c
 };
 
 class cSC4LandfillZone_006BCAA0
@@ -83,11 +37,11 @@ public:
 	void RemoveCell(int x, int z, bool demolish, bool removeOccupants);
 	void FUN_006ba120_006BCAA0(int x, int z);
 	void FUN_006bc930_006BCAA0(int x, int z);
-	void LevelRect_006BCAA0(const cRZRect &cells, float height, bool immediate);   // 0x006BA6B0
+	void LevelRect_006BCAA0(const SC4Rect<int32_t> &cells, float height, bool immediate);   // 0x006BA6B0
 	void InvalidateSurroundingHeaps_006BCAA0(int x, int z);                        // 0x006BA5C0
 
 	char pad_0x00[0x0c];
-	cSC4CellRegion_006BCAA0 *mRegion;              // +0x0c
+	SC4CellRegion<int32_t> *mRegion;              // +0x0c
 	int mHeapCount;                       // +0x10
 	int mDepth, mWidth;                   // +0x14
 	std::vector<cGarbageHeap_006BCAA0> mHeaps;     // +0x1c
@@ -123,7 +77,7 @@ void cSC4LandfillZone_006BCAA0::RemoveCell(int x, int z, bool demolish, bool rem
 	InvalidateSurroundingHeaps_006BCAA0(x, z);
 	if (demolish)
 	{
-		mCity->GetZoneManager()->PlaceZone(cSC4CellRegion_006BCAA0(cRZRect(x, z, x, z), true), 0, 1, 1, 0, 1, 0, 0, 0, 0);
+		mCity->GetZoneManager()->PlaceZone(SC4CellRegion<int32_t>(SC4Rect<int32_t>(x, z, x, z), true), 0, 1, 1, 0, 1, 0, 0, 0, 0);
 	}
 	mChanged = true;
 }

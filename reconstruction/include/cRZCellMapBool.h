@@ -3,7 +3,7 @@
 
 #include "gzcom.h"
 
-// other calls. The constructor matches 0x442640; AddRect follows the code at 0x5C5140 (not byte-verified here).
+// One bit for each cell, a column of 32-bit words for each x. Vtable 0x00A86364.
 class cRZCellMapBool
 {
 public:

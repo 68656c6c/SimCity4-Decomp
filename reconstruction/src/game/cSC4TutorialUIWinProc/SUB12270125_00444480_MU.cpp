@@ -9,37 +9,14 @@
 #include "cISC4City.h"
 #include "cISC4Demolition.h"
 #include "cISC4ResidentialSimulator.h"
+#include "SC4CellRegion.h"
 
-// inclusive cell rectangle
-struct cCellRect_00444480
-{
-	int left, top, right, bottom;
-	bool Contains(int x, int z) const;   // 0x0043FDE0
-};
 // 0x00441B20, written after its asm, not byte-verified in this file. Visible here because the binary loads the next field of the task_00444480's rectangle before it stores the
 // previous one, so the local copy does not count as escaped when its address is passed to this function
-inline bool operator==(const cCellRect_00444480 &a, const cCellRect_00444480 &b)
+inline bool operator==(const SC4Rect<int32_t> &a, const SC4Rect<int32_t> &b)
 {
 	return a.left == b.left && a.top == b.top && a.right == b.right && a.bottom == b.bottom;
 }
-
-class cRZCellMapBool_00444480
-{
-public:
-	virtual ~cRZCellMapBool_00444480() { DestroyData_00444480(); }
-	void DestroyData_00444480();   // 0x00441A60
-private:
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	void **mData;
-};
-class cSC4CellRegion_00444480
-{
-public:
-	cSC4CellRegion_00444480(const cCellRect_00444480 &cells, bool fill);   // 0x00442640
-private:
-	cCellRect_00444480 mBounds;
-	cRZCellMapBool_00444480 mCells;
-};
 
 class cISC4HighlightWindow_00444480 : public cIGZUnknown
 {
@@ -57,7 +34,7 @@ public:
 	virtual void vfn_0x0C_00444480(); virtual void vfn_0x10_00444480(); virtual void vfn_0x14_00444480(); virtual void vfn_0x18_00444480(); virtual void vfn_0x1C_00444480();
 	virtual void GetPosition(cS3DVector3 *position);   // +0x20
 	virtual void vfn_0x24_00444480(); virtual void vfn_0x28_00444480();
-	virtual void GetBoundingCityCells(cCellRect_00444480 *cells);   // +0x2C
+	virtual void GetBoundingCityCells(SC4Rect<int32_t> *cells);   // +0x2C
 };
 class cIGZMessage2Standard_00444480 : public cIGZUnknown
 {
@@ -69,7 +46,7 @@ public:
 	virtual cISC4Occupant_00444480 *GetVoid1();   // +0x28
 	virtual void vfn_0x2C_00444480(); virtual void vfn_0x30_00444480(); virtual void vfn_0x34_00444480();
 	virtual int GetData2();   // +0x38
-	virtual const cCellRect_00444480 *GetVoid2();   // +0x3C
+	virtual const SC4Rect<int32_t> *GetVoid2();   // +0x3C
 	virtual void vfn_0x40(); virtual void vfn_0x44_00444480(); virtual void vfn_0x48_00444480();
 	virtual int GetData3();   // +0x4C
 	virtual void vfn_0x50_00444480();
@@ -119,14 +96,14 @@ class cISC4Lot_00444480 : public cIGZUnknown
 public:
 	virtual void vfn_0x0C_00444480(); virtual void vfn_0x10_00444480(); virtual void vfn_0x14_00444480(); virtual void vfn_0x18_00444480(); virtual void vfn_0x1C_00444480(); virtual void vfn_0x20_00444480();
 	virtual void vfn_0x24_00444480(); virtual void vfn_0x28_00444480(); virtual void vfn_0x2C_00444480(); virtual void vfn_0x30_00444480(); virtual void vfn_0x34_00444480();
-	virtual void GetBoundingRect(cCellRect_00444480 *cells);   // +0x38
+	virtual void GetBoundingRect(SC4Rect<int32_t> *cells);   // +0x38
 };
 
 class cSC4TutorialTask_00444480 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_00444480(); virtual void vfn_0x10_00444480();
-	virtual const cCellRect_00444480 *GetCells();   // +0x14
+	virtual const SC4Rect<int32_t> *GetCells();   // +0x14
 	virtual void vfn_0x18_00444480(); virtual void vfn_0x1C_00444480();
 	virtual const cIGZString &GetText();   // +0x20
 	virtual const cIGZString &GetHint();   // +0x24
@@ -194,7 +171,7 @@ public:
 	void PostTutorialMessage_00444480(int data1, int data2, int data3, void *data4, void *data5);        // 0x00442200
 	void HighlightWindow_00444480(cISC4HighlightWindow_00444480 *window);                                         // 0x00442760
 	void HighlightArea_00444480(int left, int top, int right, int bottom);                               // 0x00442430
-	bool AreCellsInside_00444480(const cCellRect_00444480 *cells, const cCellRect_00444480 *changedCells);                 // 0x00441A10
+	bool AreCellsInside_00444480(const SC4Rect<int32_t> *cells, const SC4Rect<int32_t> *changedCells);                 // 0x00441A10
 	void SetHintText_00444480(const cRZString &text);                                                    // 0x00443930
 	bool IsRightBuildingPosition_00444480(float x, float z);                                             // 0x00442120
 private:
@@ -274,11 +251,11 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 			break;
 		case 0x07699455:
 		{
-			const cCellRect_00444480 *changedCells = message->GetVoid2();
+			const SC4Rect<int32_t> *changedCells = message->GetVoid2();
 			int count = message->GetData3();
 			if (task_00444480->GetTaskType() == 1 && count > 0)
 			{
-				const cCellRect_00444480 *taskCells = task_00444480->GetCells();
+				const SC4Rect<int32_t> *taskCells = task_00444480->GetCells();
 				if (AreCellsInside_00444480(taskCells, changedCells) && count == task_00444480->GetCount())
 					MoveToNextTask_00444480();
 				else if (count != 15)
@@ -313,7 +290,7 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 				int x = 0;
 				int z = 0;
 				gCity_00444480->PositionToCell(info.position.x, info.position.z, x, z);
-				const cCellRect_00444480 *taskCells = task_00444480->GetCells();
+				const SC4Rect<int32_t> *taskCells = task_00444480->GetCells();
 				if (taskCells->Contains(x, z))
 				{
 					mFlag_0x3A = true;
@@ -339,8 +316,8 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 					int change = message->GetData2();
 					if (lot && change == 6)
 					{
-						cCellRect_00444480 taskCells = *task_00444480->GetCells();
-						cCellRect_00444480 cells;
+						SC4Rect<int32_t> taskCells = *task_00444480->GetCells();
+						SC4Rect<int32_t> cells;
 						lot->GetBoundingRect(&cells);
 						if (cells == taskCells)
 							MoveToNextTask_00444480();
@@ -440,10 +417,10 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 						MoveToNextTask_00444480();
 					else
 					{
-						cCellRect_00444480 cells;
+						SC4Rect<int32_t> cells;
 						occupant->GetBoundingCityCells(&cells);
-						cSC4CellRegion_00444480 wrongCells_00444480(cells, true);
-						gService_00B43D00_00444480->DemolishRegion(1, reinterpret_cast<const SC4CellRegion<int32_t> &>(wrongCells_00444480), 0, 1, 0, 0, 0, 0, 0, 0, 0);
+						SC4CellRegion<int32_t> wrongCells_00444480(cells, true);
+						gService_00B43D00_00444480->DemolishRegion(1, wrongCells_00444480, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 						SetHintText_00444480(task_00444480->GetHint());
 					}
 				}

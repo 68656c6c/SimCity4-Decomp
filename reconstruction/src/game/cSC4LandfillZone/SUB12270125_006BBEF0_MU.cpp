@@ -2,44 +2,11 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZIStream.h"
-#include "tCellRect.h"
+#include "SC4CellRegion.h"
 
 bool __cdecl ReadBool_006BBEF0(cIGZIStream &in, bool &value);                                           // 0x005D9FA0
 bool __cdecl ReadGZSerializable_006BBEF0(cIGZIStream &in, uint32_t iid, void **object, int32_t flags);  // 0x005D9730
 
-class cRZCellMapBool_006BBEF0
-{
-public:
-	cRZCellMapBool_006BBEF0(uint32_t width, uint32_t height, const bool &fill);   // 0x4422A0
-	virtual ~cRZCellMapBool_006BBEF0();
-	// SetValue and SetCell spelled as in 00733770 (merge)
-	void Set(uint32_t x, uint32_t z, bool value)
-	{
-		uint32_t index = z >> 5;
-		if (value)
-			mData[x][index] |= 1 << (z & 31);
-		else
-			mData[x][index] &= ~(1 << (z & 31));
-	}
-private:
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mData;
-};
-class cSC4CellRegion_006BBEF0
-{
-public:
-	cSC4CellRegion_006BBEF0(const tCellRect &cells, bool fill)          // 0x442640, visible as in 005C5380 (not byte-verified here)
-		: mBounds(cells), mCells_006BBEF0(cells.right - cells.left + 1, cells.bottom - cells.top + 1, fill)
-	{
-	}
-	void SetCell(uint32_t x, uint32_t z, bool value)
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		mCells_006BBEF0.Set(column, row, value);
-	}
-	tCellRect mBounds;
-	cRZCellMapBool_006BBEF0 mCells_006BBEF0;
-};
 class cLandfillCell_006BBEF0   // the class name is inferred
 {
 public:
@@ -74,7 +41,7 @@ public:
 
 	int32_t refCount;
 	bool field_0x08;
-	cSC4CellRegion_006BBEF0 *region;             // +0x0c
+	SC4CellRegion<int32_t> *region;             // +0x0c
 	int32_t cellCount;                  // +0x10
 	int32_t depth;                      // +0x14
 	int32_t width;                      // +0x18
@@ -90,12 +57,12 @@ bool cSC4Landfill_006BBEF0::Read(cIGZIStream &stream)
 {
 	uint16_t version;
 	stream.GetUint16(version);
-	tCellRect bounds;
+	SC4Rect<int32_t> bounds;
 	stream.GetSint32(bounds.left);
 	stream.GetSint32(bounds.top);
 	stream.GetSint32(bounds.right);
 	stream.GetSint32(bounds.bottom);
-	region = new cSC4CellRegion_006BBEF0(bounds, true);
+	region = new SC4CellRegion<int32_t>(bounds, true);
 	for (uint32_t x = region->mBounds.left; x < region->mBounds.right; ++x)
 	{
 		for (uint32_t z = region->mBounds.top; z < region->mBounds.bottom; ++z)

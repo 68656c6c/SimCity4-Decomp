@@ -31898,7 +31898,7 @@
 00000000 X ?DoMessage@cSC4WeatherSimulator_00729720@@UAE_NPAVcIGZMessage2Standard_00729720@@@Z  # src/game/cSC4WeatherSimulator/SUB12222137_00729720_MU.cpp
 00000000 X __real@3fa1111111111111  # src/game/cSC4WeatherSimulator/SUB12222137_00729720_MU.cpp
 00000000 X ?ConnectsAcrossEdge@cSC4ZoneDeveloper_0072FE80@@AAE_NHHIHI@Z  # src/game/cSC4ZoneDeveloper/SUB12222137_0072FE80_MU.cpp
-00000000 X ?LayInJogStreets@cSC4ZoneDeveloper_0072FE80@@QAEXPAVcSC4CellRegion_0072FE80@@H@Z  # src/game/cSC4ZoneDeveloper/SUB12222137_0072FE80_MU.cpp
+00000000 X ?LayInJogStreets@cSC4ZoneDeveloper_0072FE80@@QAEXABU?$SC4Rect@H@@H@Z  # src/game/cSC4ZoneDeveloper/SUB12222137_0072FE80_MU.cpp
 00000000 X ?UpdateRingOverlay@cSTEOverlayManager_007394B0@@QAEXABURingOverlay_007394B0@@ABUcS3DRect_007394B0@@_N@Z  # src/game/cSTEOverlayManager/SUB12222137_007394B0_MU.cpp
 00000000 X ?AddFloraToCell@cSTETerrain_00749310@@QAE_NIPAUcFloraState_00749310@@@Z  # src/game/cSTETerrain/SUB12222137_00749310_MU.cpp
 00000000 X ?PickBreakerPosition@cSTETerrain_00749C40@@QAE_NABU?$_Deque_iterator@IU?$_Nonconst_traits@I@_STL@@@_STL@@HHPAM11@Z  # src/game/std/SUB12222137_00749C40_MU.cpp
@@ -33875,7 +33875,7 @@
 00000000 X ??_8cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@7B@  # src/game/_unsorted/SUB12270351_0061E1A0_MU.cpp
 00000000 X ??_7cDemolitionFilter_0061F7C0@@6BcFilterBaseA_0061F7C0@@@  # src/game/cSC4NetworkRoutines/SUB12270351_0061F7C0_MU.cpp
 00000000 X ??_7cDemolitionFilter_0061F7C0@@6BcFilterBaseB_0061F7C0@@@  # src/game/cSC4NetworkRoutines/SUB12270351_0061F7C0_MU.cpp
-00000000 X ?ComputeDemolition_0061F7C0@@YA_NABV?$vector@UcCell_0061F7C0@@V?$allocator@UcCell_0061F7C0@@@_STL@@@_STL@@PAPAVcSC4CellRegion_0061F7C0@@PAUtDemolishResult_0061F7C0@@HH@Z  # src/game/cSC4NetworkRoutines/SUB12270351_0061F7C0_MU.cpp
+00000000 X ?ComputeDemolition_0061F7C0@@YA_NABV?$vector@UcCell_0061F7C0@@V?$allocator@UcCell_0061F7C0@@@_STL@@@_STL@@PAPAV?$SC4CellRegion@H@@PAUtDemolishResult_0061F7C0@@HH@Z  # src/game/cSC4NetworkRoutines/SUB12270351_0061F7C0_MU.cpp
 00000000 X ?Rotate@sEdgeFlags_00620FF0@@QAEXHE@Z  # src/game/cSC4TileNeighborhoodCompact/SUB12270351_00620FF0_MU.cpp
 00000000 X ?SetMinor@sEdgeFlags_00621070@@QAEXHE@Z  # src/game/cSC4TileNeighborhoodCompact/SUB12270351_00621070_MU.cpp
 00000000 X ?Mirror@cSC4TileInfoSet_00621210@@QBEXPAU1@@Z  # src/game/_unsorted/SUB12270351_00621210_MU.cpp
@@ -33935,7 +33935,7 @@
 00000000 X ?UpdateLotCells@cSC4GrowthDeveloper_006B51C0@@QAEXPAVcISC4Lot@@H_N@Z  # src/game/cSC4GrowthDeveloper/SUB12270351_006B51C0_MU.cpp
 00000000 X ?ReadSimulatorTunableValues@cSC4GrowthDeveloper_006B78B0@@QAEXXZ  # src/game/cSC4GrowthDeveloper/SUB12270351_006B78B0_MU.cpp
 00000000 X ?DoMessage@cSC4LandfillDeveloper_006B9EA0@@UAE_NPAVcIGZMessage2Standard@@@Z  # src/game/cSC4LandfillDeveloper/SUB12270351_006B9EA0_MU.cpp
-00000000 X ?AddRegionToZone@cSC4LandfillZone_006BC150@@QAEXPAVcSC4CellRegion_006BC150@@@Z  # src/game/cSC4LandfillZone/SUB12270351_006BC150_MU.cpp
+00000000 X ?AddRegionToZone@cSC4LandfillZone_006BC150@@QAEXPAV?$SC4CellRegion@H@@@Z  # src/game/cSC4LandfillZone/SUB12270351_006BC150_MU.cpp
 00000000 X ??$__destroy_aux@PAUcSC4NamedValue@@@_STL@@YAXPAUcSC4NamedValue@@0ABU__false_type@0@@Z  # src/game/std/SUB12102000_00805C50_M.cpp
 00000000 X ?RemoveCell@cSC4LandfillZone_006BCAA0@@QAEXHH_N0@Z  # src/game/cSC4LandfillZone/SUB12270351_006BCAA0_MU.cpp
 00000000 X ?ReadSimulatorTunableValues@cSC4LandValueSimulator_006BE110@@QAEXXZ  # src/game/cSC4LandValueSimulator/SUB12270351_006BE110_MU.cpp
@@ -33993,10 +33993,10 @@
 00000000 X ?FindRectangles_007283D0@@YA_NPAVcISC4WeatherField_007283D0@@AAV?$vector@UcCellRect@@V?$allocator@UcCellRect@@@_STL@@@_STL@@IIIIIIPBUcCellRect@@@Z  # src/game/std/SUB12270351_007283D0_MU.cpp
 00000000 X ?GetNewCurrentAmbientValues@cSC4WeatherSimulator_00729350@@QAEXH@Z  # src/game/cSC4WeatherSimulator/SUB12270351_00729350_MU.cpp
 00000000 X ?GetLot@cSC4LotManager_0072A1C0@@UAEPAVcISC4Lot_0072A1C0@@ABUcS3DVector3@@@Z  # src/game/_unsorted/SUB12270351_0072A1C0_MU.cpp
-00000000 X ?UpdateRegion@cSC4ZoneDeveloper_0072B180@@QAEXABVcSC4CellRegion_0072B180@@@Z  # src/game/_unsorted/SUB12270351_0072B180_MU.cpp
+00000000 X ?UpdateRegion@cSC4ZoneDeveloper_0072B180@@QAEXABV?$SC4CellRegion@H@@@Z  # src/game/_unsorted/SUB12270351_0072B180_MU.cpp
 00000000 X ?CheckPlacement@cSC4ZoneDeveloper_0072B480@@QAEHUsCellRect_0072B480@@HPAUcISC4LotConfiguration_0072B480@@@Z  # src/game/cSC4TrafficSimulator/SUB12270351_0072B480_MU.cpp
 00000000 X ?PlopAllBuildings@cLotPlopper_0072BE50@@QAEXXZ  # src/game/cSC4ZoneDeveloper/SUB12270351_0072BE50_MU.cpp
-00000000 X ?ClearRegion@cSC4OccupantGrid_0072E6A0@@QAEXPAVcSC4CellRegion_0072E6A0@@_N@Z  # src/game/cSC4OccupantGrid/SUB12270351_0072E6A0_MU.cpp
+00000000 X ?ClearRegion@cSC4OccupantGrid_0072E6A0@@QAEXPAV?$SC4CellRegion@H@@_N@Z  # src/game/cSC4OccupantGrid/SUB12270351_0072E6A0_MU.cpp
 00000000 X ?ConnectStreets@cSC4ZoneDeveloper_00729F90@@QAEXPAVcISC4Occupant@@@Z  # src/game/cSC4ZoneDeveloper/SUB12270351_00731F60_MU.cpp
 00000000 X ?Read@cSC4LotManager_00734380@@QAE_NPAVcIGZIStream@@@Z  # src/game/_unsorted/SUB12270351_00734380_MU.cpp
 00000000 X ?CalcShadowTerrainRect@cSTEOverlayManager_007354E0@@QAEXABUcS3DVector3@@HHABUcS3DBox_007354E0@@AAUcRZRect@@@Z  # src/game/cSTEOverlayManager/SUB12270351_007354E0_MU.cpp
@@ -34510,7 +34510,7 @@
 00000000 X ?FindHighwayReturnTile@cSC4TrafficSimulator@@AAEXPAH0_N@Z  # src/game/cSC4TrafficSimulator/GM1564_0070DD30_MU.cpp
 00000000 X ?PerformPathSearch@cSC4TrafficSimulator@@QAEHPAUtTripSearch@@PAUtTrip@@@Z  # src/game/cSC4TrafficSimulator/GM1564_0070DD30_MU.cpp
 00000000 X ?GetBorderTexture@cSC4ZoneDeveloper@@AAEXPBHAAHAAE2@Z  # src/game/cSC4ZoneDeveloper/GM279_0072C180_M.cpp
-00000000 X ?HighlightParcels@cSC4ZoneDeveloper@@QAEXABVcSC4CellRegion@@@Z  # src/game/cSC4ZoneDeveloper/GM279_0072C180_M.cpp
+00000000 X ?HighlightParcels@cSC4ZoneDeveloper@@QAEXABV?$SC4CellRegion@H@@@Z  # src/game/cSC4ZoneDeveloper/GM279_0072C180_M.cpp
 00000000 X ?AddDecal@cSTEOverlayManager@@QAEHPAVcIOverlayResource@@PAVcOverlayTexture@@ABUcS3DVector2@@MM@Z  # src/game/cSTEOverlayManager/GM83_00738A10_M.cpp
 00000000 X ?AddDecal@cSTEOverlayManager@@QAEHPAVcOverlayTexture@@ABUcS3DVector2@@MM@Z  # src/game/cSTEOverlayManager/GM83_00738A10_M.cpp
 00000000 X ?AddOverlay@cSTEOverlayManager@@QAEXH@Z  # src/game/cSTEOverlayManager/GM83_00738A10_M.cpp
@@ -35077,7 +35077,7 @@
 00000000 X ?ReadSimulatorTunableValues@cSC4AuraSimulator_0068D700@@QAEXXZ  # src/game/cSC4AuraSimulator/SUB12271510_0068D700_MU.cpp
 00000000 X ?LoadCrimeTypeFromExemplar@cSC4CrimeSimulator_0069FCF0@@SAXABUcGZPersistResourceKey@@@Z  # src/game/cSC4CrimeSimulator/SUB12271510_0069FCF0_MU.cpp
 00000000 X ?Grow@cSC4CellRegion_006BAEE0@@QAEXH@Z  # src/game/cSC4CellRegion/SUB12271510_006BAEE0_MU.cpp
-00000000 X ??0cSC4LandfillZone_006BBD60@@QAE@ABVcSC4CellRegion_006BBD60@@@Z  # src/game/cSC4LandfillZone/SUB12271510_006BBD60_MU.cpp
+00000000 X ??0cSC4LandfillZone_006BBD60@@QAE@ABV?$SC4CellRegion@H@@@Z  # src/game/cSC4LandfillZone/SUB12271510_006BBD60_MU.cpp
 00000000 X ??_EcSC4LandfillZone_006BBD60@@UAEPAXI@Z  # src/game/cSC4LandfillZone/SUB12271510_006BBD60_MU.cpp
 00000000 X ?ReoccupyBuilding@cSC4LotDeveloper_006C3D50@@QAEXPAVcISC4Lot@@H@Z  # src/game/cSC4LotDeveloper/SUB12271510_006C3D50_MU.cpp
 00000000 X ??_C@_0BB@MDGCFLFH@cSC4LotDeveloper?$AA@  # src/game/cSC4LotDeveloper/SUB12271510_006CB9A0_MU.cpp
@@ -35580,7 +35580,7 @@
 00000000 X ?GZPaint@cGZWinMsgBox_009CD92E@@UAE_NXZ  # src/o1/cGZWinMsgBox/SUB12271609_009CD92E_MU.cpp
 00000000 X ?RecalculateAll@cGZWinTreeView_009D354F@@QAEXXZ  # src/o1/cGZWinTreeView/SUB12271609_009D354F_MU.cpp
 00000000 X ?CanFillCell@cSC4ViewInputControlZone_004DA880@@QAE_NABUtCell_004DA880@@0HABV?$list@UtCell_004DA880@@V?$allocator@UtCell_004DA880@@@_STL@@@_STL@@@Z  # src/game/std/SUB12262138_004DA880_MU.cpp
-00000000 X ?FloodFillRegion@cSC4ViewInputControlZone_004DA880@@QAEPAVcSC4CellRegion_004DA880@@UtCell_004DA880@@@Z  # src/game/std/SUB12262138_004DA880_MU.cpp
+00000000 X ?FloodFillRegion@cSC4ViewInputControlZone_004DA880@@QAEPAV?$SC4CellRegion@H@@UtCell_004DA880@@@Z  # src/game/std/SUB12262138_004DA880_MU.cpp
 00000000 X ?FindTarget@cSC4CitySituationManager_0052AD00@@QAEPAVcISC4Occupant@@_N@Z  # src/game/cSC4CitySituationManager/SUB12270125_0052AD00_MU.cpp
 00000000 X ?DoPlummetTick@cSC4Vehicle_0055E1F0@@QAE_NM@Z  # src/game/cSC4Vehicle/SUB12270351_0055E1F0_MU.cpp
 00000000 X ?MoveObjects@cSC4RigidBodySimulator2D_005BBFD0@@QAEXAAV?$list@UcRigidBody_005BBFD0@@V?$cPoolAllocator_005BBFD0@UcRigidBody_005BBFD0@@@@@_STL@@M@Z  # src/game/cSC4RigidBodySimulator2D/SUB12270351_005BBFD0_MU.cpp
@@ -36560,7 +36560,7 @@
 00000000 X ?EncodePath@cSC4WaterPathFinder_00724C50@@QAEXPAUcPathNode_00724C50@@AAV?$vector@EV?$allocator@E@_STL@@@_STL@@AAH_N@Z  # src/game/cSC4WaterPathFinder/SUB12271815_00724C50_MU.cpp
 00000000 X ??$__linear_insert@PAU?$pair@HU?$pair@MM@_STL@@@_STL@@U12@U?$less@U?$pair@HU?$pair@MM@_STL@@@_STL@@@2@@_STL@@YAXPAU?$pair@HU?$pair@MM@_STL@@@0@0U10@U?$less@U?$pair@HU?$pair@MM@_STL@@@_STL@@@0@@Z  # src/game/std/SUB12271815_00727E80_MU.cpp
 00000000 X ??_7cSC4LotConfigurationFilterDeveloper_00732BF0@@6B@  # src/game/cSC4ZoneDeveloper/SUB12271815_00732BF0_MU.cpp
-00000000 X ?ChooseLotSize@cSC4ZoneDeveloper_00732BF0@@QAEXPAVcSC4CellRegion_00732BF0@@@Z  # src/game/cSC4ZoneDeveloper/SUB12271815_00732BF0_MU.cpp
+00000000 X ?ChooseLotSize@cSC4ZoneDeveloper_00732BF0@@QAEXABU?$SC4Rect@H@@@Z  # src/game/cSC4ZoneDeveloper/SUB12271815_00732BF0_MU.cpp
 00000000 X ?DrawTexturedSelections@cSTESelectedTerrainArea_00750CF0@@QAE_NPAVSC4DrawContext_00750CF0@@@Z  # src/game/cSTESelectedTerrainArea/SUB12271815_00750CF0_MU.cpp
 00000000 X ??0cLevelCellVertices_007565F0@@QAE@ABU0@@Z  # src/game/cSTETerrainView3D/SUB12271815_007565F0_MU.cpp
 00000000 X ?UpdateTerrainAndZoneMap@cSC4WinMiniMap_007A7FF0@@QAEXXZ  # src/game/cSC4WinMiniMap/SUB12271815_007A7FF0_MU.cpp

@@ -2,48 +2,14 @@
 #include "cRZAutoRefCount.h"
 #include "cISC4City.h"
 #include "gzcom.h"
-#include "tCellRect.h"
 #include "cISC4ZoneManager.h"
+#include "SC4CellRegion.h"
 struct cCell_0061F7C0 { int x, z; };
-class cRZCellMapBool_0061F7C0
-{
-public:
-	cRZCellMapBool_0061F7C0(uint32_t width, uint32_t height, const bool &fill);   // 0x4422A0
-	virtual ~cRZCellMapBool_0061F7C0() { DestroyData_0061F7C0(); }
-	void DestroyData_0061F7C0();   // 0x441A60
-	void SetValue(uint32_t x, uint32_t z, bool value)
-	{
-		uint32_t index = z >> 5;
-		if (value)
-			mColumns[x][index] |= 1 << (z & 31);
-		else
-			mColumns[x][index] &= ~(1 << (z & 31));
-	}
-
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mColumns;
-};
-class cSC4CellRegion_0061F7C0
-{
-public:
-	cSC4CellRegion_0061F7C0(const tCellRect &bounds, bool fill) : mBounds_0061F7C0(bounds), mCells_0061F7C0(bounds.Width(), bounds.Height(), fill) {}
-
-	void SetCell(int x, int z, bool value)
-	{
-		uint32_t column = x - mBounds_0061F7C0.left, row = z - mBounds_0061F7C0.top;
-		mCells_0061F7C0.SetValue(column, row, value);
-	}
-
-	static void *operator new(unsigned int size) { return ::operator new(size); }
-
-	tCellRect mBounds_0061F7C0;
-	cRZCellMapBool_0061F7C0 mCells_0061F7C0;   // +0x10
-};
 struct tDemolishResult_0061F7C0 { int field_0x00, field_0x04; };
 class cLot_0061F7C0 { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
     virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0(); virtual void vfn_0x18_0061F7C0(); virtual void vfn_0x1c_0061F7C0();
     virtual void vfn_0x20_0061F7C0(); virtual void vfn_0x24_0061F7C0(); virtual void vfn_0x28_0061F7C0(); virtual void vfn_0x2c_0061F7C0();
-    virtual void vfn_0x30_0061F7C0(); virtual void vfn_0x34_0061F7C0(); virtual void GetBounds(tCellRect *bounds); };
+    virtual void vfn_0x30_0061F7C0(); virtual void vfn_0x34_0061F7C0(); virtual void GetBounds(SC4Rect<int32_t> *bounds); };
 class cISC4LotManager { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
     virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0(); virtual cLot_0061F7C0 *GetLot(int x, int z, int flags); };
 class cISC4OccupantManager_0061F7C0 { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
@@ -68,7 +34,7 @@ public:
 };
 class cISC4Demolition_0061F7C0 { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
     virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0();
-    virtual bool DemolishRegion(int a, cSC4CellRegion_0061F7C0 *m, int b, unsigned __int64 flags, cDemolitionFilter_0061F7C0 *f, tDemolishResult_0061F7C0 *result, int p4, int e, int g, int h); };
+    virtual bool DemolishRegion(int a, SC4CellRegion<int32_t> *m, int b, unsigned __int64 flags, cDemolitionFilter_0061F7C0 *f, tDemolishResult_0061F7C0 *result, int p4, int e, int g, int h); };
 extern cISC4City *DAT_00b43cec_0061F7C0;   // 0x00B43CEC
 extern cISC4OccupantManager_0061F7C0 *DAT_00b43d0c_0061F7C0;   // 0x00B43D0C
 extern cISC4ZoneManager *DAT_00b43d14_0061F7C0; // 0x00B43D14
@@ -76,10 +42,10 @@ extern cISC4Demolition_0061F7C0 *DAT_00b43d00_0061F7C0;       // 0x00B43D00
 // Collects the cells to demolish: every cell of the lots under the given cells that cannot be cleared by the demolisher is marked
 // in a new region, which is then handed to the demolish tool. Returns true when there was nothing to do or the tool succeeded.
 #pragma code_seg(".text$0061F7C0")
-bool ComputeDemolition_0061F7C0(const std::vector<cCell_0061F7C0> &cells, cSC4CellRegion_0061F7C0 **region, tDemolishResult_0061F7C0 *result, int arg4, int arg5)
+bool ComputeDemolition_0061F7C0(const std::vector<cCell_0061F7C0> &cells, SC4CellRegion<int32_t> **region, tDemolishResult_0061F7C0 *result, int arg4, int arg5)
 {
-	std::vector<tCellRect> rects;
-	tCellRect bounds;
+	std::vector<SC4Rect<int32_t> > rects;
+	SC4Rect<int32_t> bounds;
 	bounds.left = 0x7fffffff;
 	bounds.top = 0x7fffffff;
 	bounds.right = 0;
@@ -102,7 +68,7 @@ bool ComputeDemolition_0061F7C0(const std::vector<cCell_0061F7C0> &cells, cSC4Ce
 		cLot_0061F7C0 *lot = grid->GetLot(x, z, 0);
 		if (lot)
 		{
-			tCellRect lotRect;
+			SC4Rect<int32_t> lotRect;
 			lot->GetBounds(&lotRect);
 			lotRect.bottom++;
 			lotRect.right++;
@@ -119,12 +85,12 @@ bool ComputeDemolition_0061F7C0(const std::vector<cCell_0061F7C0> &cells, cSC4Ce
 	}
 	if (bounds.right < bounds.left)
 		return true;
-	*region = new cSC4CellRegion_0061F7C0(bounds, false);
+	*region = new SC4CellRegion<int32_t>(bounds, false);
 	// both are kept in slots of their own over the loops ([esp+0x1c], [esp+0x18])
 	cISC4OccupantManager_0061F7C0 *demolisher = DAT_00b43d0c_0061F7C0;
 	cISC4ZoneManager *checker = DAT_00b43d14_0061F7C0;
 	unsigned int types = 0;
-	for (std::vector<tCellRect>::iterator rect = rects.begin(); rect != rects.end(); ++rect)
+	for (std::vector<SC4Rect<int32_t> >::iterator rect = rects.begin(); rect != rects.end(); ++rect)
 	{
 		for (int x = rect->left; x < rect->right; ++x)
 		{

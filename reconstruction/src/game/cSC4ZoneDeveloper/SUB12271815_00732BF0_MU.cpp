@@ -8,12 +8,6 @@
 #include "cSC4LotConfigurationObject.h"
 #include "SC4Rect.h"
 
-class cSC4CellRegion_00732BF0
-{
-public:
-	SC4Rect<int32_t> mBounds;
-};
-
 class cISC4TractGrid_00732BF0
 {
 public:
@@ -129,7 +123,7 @@ int32_t GetZoneDensity_00732BF0(int32_t zoneType);   // 0x00458960
 class cSC4ZoneDeveloper_00732BF0
 {
 public:
-	void ChooseLotSize(cSC4CellRegion_00732BF0 *region);
+	void ChooseLotSize(const SC4Rect<int32_t> &bounds);
 private:
 	uint8_t pad_0x00[0x20];
 	cISC4BuildingDevelopmentSimulator_00732BF0 *mDevelopmentSimulator;   // +0x20
@@ -144,7 +138,7 @@ private:
 };
 
 #pragma code_seg(".text$00732BF0")
-void cSC4ZoneDeveloper_00732BF0::ChooseLotSize(cSC4CellRegion_00732BF0 *region)
+void cSC4ZoneDeveloper_00732BF0::ChooseLotSize(const SC4Rect<int32_t> &bounds)
 {
 	int32_t density = GetZoneDensity_00732BF0(mZoneType);
 
@@ -152,8 +146,8 @@ void cSC4ZoneDeveloper_00732BF0::ChooseLotSize(cSC4CellRegion_00732BF0 *region)
 	int32_t bestDesirability = 0;
 	int32_t bestDemand = 0;
 	bool isShallow = false;
-	int32_t centerX = (region->mBounds.left + region->mBounds.right) / 2;
-	int32_t centerZ = (region->mBounds.top + region->mBounds.bottom) / 2;
+	int32_t centerX = (bounds.left + bounds.right) / 2;
+	int32_t centerZ = (bounds.top + bounds.bottom) / 2;
 	switch (mZoneType)
 	{
 	case 1:

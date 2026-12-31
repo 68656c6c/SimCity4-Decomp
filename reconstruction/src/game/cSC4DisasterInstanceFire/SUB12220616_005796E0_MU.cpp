@@ -6,7 +6,7 @@
 #include "cISC4LotManager.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
-#include "tCellRect.h"
+#include "SC4CellRegion.h"
 
 struct tEffectTransform_005796E0
 {
@@ -33,20 +33,6 @@ struct cBurnedOccupantList_005796E0                            // TODO(layout): 
 	virtual void Add(cISC4Occupant *occupant);        // +0x2c
 };
 
-extern "C" void *VT_00a86364_005796E0[];
-struct cRZCellMapBool_005796E0
-{
-	void *vtable;
-	int data[6];
-	void DestroyData_005796E0();                               // 0x441A60
-	~cRZCellMapBool_005796E0() { vtable = VT_00a86364_005796E0; DestroyData_005796E0(); }
-};
-struct cSC4CellRegion_005796E0
-{
-	tCellRect bounds;
-	cRZCellMapBool_005796E0 cells;
-	cSC4CellRegion_005796E0(const tCellRect *rect, int value); // 0x442640
-};
 struct cISC4SoundManager_005796E0
 {
 	virtual void vfn_0x00_005796E0(); virtual void vfn_0x04_005796E0(); virtual void vfn_0x08_005796E0(); virtual void vfn_0x0c_005796E0(); virtual void vfn_0x10_005796E0();
@@ -171,11 +157,11 @@ void cSC4DisasterInstanceFire_005796E0::ToastOccupant(cISC4Occupant *occupant)
             cISC4Lot *lot;
             if (burnsLot && (lot = DAT_00b43d08_005796E0->GetOccupantLot(occupant)) != 0)
             {
-                tCellRect bounds;
-                lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
-                cSC4CellRegion_005796E0 region(&bounds, 1);
+                SC4Rect<int32_t> bounds;
+                lot->GetBoundingRect(bounds);
+                SC4CellRegion<int32_t> region(bounds, true);
                 cS3DVector3 result;
-                DAT_00b43d00_005796E0->DemolishRegion(1, reinterpret_cast<const SC4CellRegion<int32_t> &>(region), 0, flags ? flags | 0x300 : 0x300, 0, 0, reinterpret_cast<__int64 *>(&result), 0, 0, 0, 0);
+                DAT_00b43d00_005796E0->DemolishRegion(1, region, 0, flags ? flags | 0x300 : 0x300, 0, 0, reinterpret_cast<__int64 *>(&result), 0, 0, 0, 0);
                 {
                     float first = 0.0f;
                     float second = 0.0f;

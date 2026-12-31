@@ -9,30 +9,7 @@
 #include "cISC4City.h"
 #include "cISC4Simulator.h"
 #include "cISTESurfaceWater.h"
-#include "SC4Rect.h"
-
-typedef SC4Rect<int32_t> tCellRect_0073FE70;
-
-class cRZCellMapBool_0073FE70
-{
-public:
-	cRZCellMapBool_0073FE70(uint32_t width, uint32_t height, const bool &fill);   // 0x4422A0
-	virtual ~cRZCellMapBool_0073FE70();
-private:
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mData;
-};
-class cSC4CellRegion_0073FE70
-{
-public:
-	cSC4CellRegion_0073FE70(const tCellRect_0073FE70 &cells, bool fill)          // 0x442640, inline as in the matched 0047BE20; declared only, the registers differ (0.028)
-		: mBounds_0073FE70(cells), mCells_0073FE70(cells.right - cells.left + 1, cells.bottom - cells.top + 1, fill)
-	{
-	}
-private:
-	tCellRect_0073FE70 mBounds_0073FE70;
-	cRZCellMapBool_0073FE70 mCells_0073FE70;
-};
+#include "SC4CellRegion.h"
 
 struct cWaterVertex_0073FE70
 {
@@ -58,7 +35,7 @@ class cSTETerrain_0073FE70 : public cIGZUnknown
 public:
 	char pad_0x04[0x34];
 	uint32_t verticesX, verticesZ;                             // +0x38
-	tCellRect_0073FE70 vertexBounds;                                    // +0x40
+	SC4Rect<int32_t> vertexBounds;                                    // +0x40
 	char pad_0x50[0xc];
 	uint32_t vertexCount;                                      // +0x5c
 };
@@ -86,7 +63,7 @@ class cSTESurfaceWater_0073FE70 : public cISTESurfaceWater, public cIGZSerializa
 {
 public:
 	virtual bool Init();
-	void ResetWaterToSeaLevel_0073FE70(const tCellRect_0073FE70 &vertexArea_0073FE70);    // 0x73D180
+	void ResetWaterToSeaLevel_0073FE70(const SC4Rect<int32_t> &vertexArea_0073FE70);    // 0x73D180
 
 	bool initialized;                                          // +0x0c
 	uint32_t refCount;                                         // +0x10
@@ -95,7 +72,7 @@ public:
 	char pad_0x24[0x10];
 	bool field_0x34;
 	int field_0x38;
-	cSC4CellRegion_0073FE70 *region;                                    // +0x3c
+	SC4CellRegion<int32_t> *region;                                    // +0x3c
 	cFloatVector_0073FE70 field_0x40;
 	cSC4SimGridFloat_0073FE70 *field_0x4c;
 };
@@ -112,8 +89,8 @@ bool cSTESurfaceWater_0073FE70::Init()
 		field_0x40.resize(count);
 		if (!region)
 		{
-			tCellRect_0073FE70 vertexArea_0073FE70(0, 0, terrain->verticesX - 1, terrain->verticesZ - 1);
-			region = new cSC4CellRegion_0073FE70(vertexArea_0073FE70, false);
+			SC4Rect<int32_t> vertexArea_0073FE70(0, 0, terrain->verticesX - 1, terrain->verticesZ - 1);
+			region = new SC4CellRegion<int32_t>(vertexArea_0073FE70, false);
 		}
 		field_0x34 = false;
 		field_0x38 = 0;

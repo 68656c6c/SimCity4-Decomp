@@ -2,16 +2,16 @@
 <title>Structural issues by kind</title>
 <text x='318' y='26' fill='#8b949e' text-anchor='end'>Types declared again instead of shared</text>
 <rect x='330' y='12' width='380.0' height='18' rx='3' fill='#e8963a'/>
-<text x='718.0' y='26' fill='#8b949e' font-weight='600'>34,537 (76%)</text>
+<text x='718.0' y='26' fill='#8b949e' font-weight='600'>34,504 (76%)</text>
 <text x='318' y='54' fill='#8b949e' text-anchor='end'>Memory reached by offset or address</text>
 <rect x='330' y='40' width='40.4' height='18' rx='3' fill='#e8963a'/>
 <text x='378.4' y='54' fill='#8b949e' font-weight='600'>3,670 (8%)</text>
 <text x='318' y='82' fill='#8b949e' text-anchor='end'>Objects and virtual calls built by hand</text>
 <rect x='330' y='68' width='37.3' height='18' rx='3' fill='#e8963a'/>
-<text x='375.3' y='82' fill='#8b949e' font-weight='600'>3,388 (7%)</text>
+<text x='375.3' y='82' fill='#8b949e' font-weight='600'>3,388 (8%)</text>
 <text x='318' y='110' fill='#8b949e' text-anchor='end'>Placeholder members and virtual functions</text>
-<rect x='330' y='96' width='20.2' height='18' rx='3' fill='#e8963a'/>
-<text x='358.2' y='110' fill='#8b949e' font-weight='600'>1,839 (4%)</text>
+<rect x='330' y='96' width='20.3' height='18' rx='3' fill='#e8963a'/>
+<text x='358.3' y='110' fill='#8b949e' font-weight='600'>1,839 (4%)</text>
 <text x='318' y='138' fill='#8b949e' text-anchor='end'>Code that only steers the compiler</text>
 <rect x='330' y='124' width='14.1' height='18' rx='3' fill='#e8963a'/>
 <text x='352.1' y='138' fill='#8b949e' font-weight='600'>1,278 (3%)</text>

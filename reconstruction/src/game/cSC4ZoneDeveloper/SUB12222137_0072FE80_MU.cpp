@@ -4,11 +4,6 @@
 #include "cISC4ZoneDeveloper.h"
 #include "SC4Rect.h"
 
-class cSC4CellRegion_0072FE80
-{
-public:
-	SC4Rect<int> mBounds;
-};
 class cISC4NetworkManager : public cIGZUnknown
 {
 public:
@@ -22,7 +17,7 @@ extern const uint32_t kNetworkMasks_0072FE80[];   // 0x00AB3680, 1 << network ty
 class cSC4ZoneDeveloper_0072FE80 : public cISC4ZoneDeveloper
 {
 public:
-	void LayInJogStreets(cSC4CellRegion_0072FE80 *region, int networkType);
+	void LayInJogStreets(const SC4Rect<int32_t> &bounds, int networkType);
 
 private:
 	cISC4NetworkOccupant *GetNetworkOccupant_0072FE80(int x, int z, uint32_t networkMask);                // 0x0072FCA0
@@ -65,15 +60,15 @@ bool cSC4ZoneDeveloper_0072FE80::ConnectsAcrossEdge(int x, int z, uint32_t netwo
 	return connected;
 }
 #pragma code_seg(".text$00730D30")
-void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(cSC4CellRegion_0072FE80 *region, int networkType)
+void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(const SC4Rect<int32_t> &bounds, int networkType)
 {
 	uint32_t networkMask = kNetworkMasks_0072FE80[networkType];
-	if (region->mBounds.top > 0)
+	if (bounds.top > 0)
 	{
-		int z = region->mBounds.top - 1;
+		int z = bounds.top - 1;
 		bool singleJog = false;
 		bool connected = false;
-		for (int x = region->mBounds.left; x <= region->mBounds.right; x++)
+		for (int x = bounds.left; x <= bounds.right; x++)
 		{
 			if (ExistsNetworkOfType(x, z, networkMask))
 			{
@@ -133,14 +128,14 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(cSC4CellRegion_0072FE80 *region
 			}
 		}
 		if (singleJog && !connected)
-			LayNetwork_0072FE80(region->mBounds.left, region->mBounds.top, region->mBounds.right, region->mBounds.top, true);
+			LayNetwork_0072FE80(bounds.left, bounds.top, bounds.right, bounds.top, true);
 	}
-	if (region->mBounds.bottom < mCity->CellCountZ() - 1)
+	if (bounds.bottom < mCity->CellCountZ() - 1)
 	{
-		int z = region->mBounds.bottom + 1;
+		int z = bounds.bottom + 1;
 		bool singleJog = false;
 		bool connected = false;
-		for (int x = region->mBounds.left; x <= region->mBounds.right; x++)
+		for (int x = bounds.left; x <= bounds.right; x++)
 		{
 			if (ExistsNetworkOfType(x, z, networkMask))
 			{
@@ -200,14 +195,14 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(cSC4CellRegion_0072FE80 *region
 			}
 		}
 		if (singleJog && !connected)
-			LayNetwork_0072FE80(region->mBounds.left, region->mBounds.bottom, region->mBounds.right, region->mBounds.bottom, true);
+			LayNetwork_0072FE80(bounds.left, bounds.bottom, bounds.right, bounds.bottom, true);
 	}
-	if (region->mBounds.left > 0)
+	if (bounds.left > 0)
 	{
-		int x = region->mBounds.left - 1;
+		int x = bounds.left - 1;
 		bool singleJog = false;
 		bool connected = false;
-		for (int z = region->mBounds.top; z <= region->mBounds.bottom; z++)
+		for (int z = bounds.top; z <= bounds.bottom; z++)
 		{
 			if (ExistsNetworkOfType(x, z, networkMask))
 			{
@@ -267,14 +262,14 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(cSC4CellRegion_0072FE80 *region
 			}
 		}
 		if (singleJog && !connected)
-			LayNetwork_0072FE80(region->mBounds.left, region->mBounds.top, region->mBounds.left, region->mBounds.bottom, true);
+			LayNetwork_0072FE80(bounds.left, bounds.top, bounds.left, bounds.bottom, true);
 	}
-	if (region->mBounds.right < mCity->CellCountX() - 1)
+	if (bounds.right < mCity->CellCountX() - 1)
 	{
-		int x = region->mBounds.right + 1;
+		int x = bounds.right + 1;
 		bool singleJog = false;
 		bool connected = false;
-		for (int z = region->mBounds.top; z <= region->mBounds.bottom; z++)
+		for (int z = bounds.top; z <= bounds.bottom; z++)
 		{
 			if (ExistsNetworkOfType(x, z, networkMask))
 			{
@@ -334,7 +329,7 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(cSC4CellRegion_0072FE80 *region
 			}
 		}
 		if (singleJog && !connected)
-			LayNetwork_0072FE80(region->mBounds.right, region->mBounds.top, region->mBounds.right, region->mBounds.bottom, true);
+			LayNetwork_0072FE80(bounds.right, bounds.top, bounds.right, bounds.bottom, true);
 	}
 }
 #pragma code_seg()

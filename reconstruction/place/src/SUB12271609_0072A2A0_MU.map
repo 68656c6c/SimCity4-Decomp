@@ -1,2 +1,2 @@
 # COMDATs of src/game/cSC4ZoneDeveloper/SUB12271609_0072A2A0_MU.cpp placed at their original addresses (tools/check.py)
-R ?GetCell@cSC4CellRegion_0072A2A0@@QBE_NHH@Z
+R ?Contains@?$SC4CellRegion@H@@QBE_NHH@Z

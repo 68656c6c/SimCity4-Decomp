@@ -2,7 +2,7 @@
 S ??$__copy@PAVcGarbageHeap_006BC150@@PAV1@H@_STL@@YAPAVcGarbageHeap_006BC150@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$006BA220
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
-R ??_7cRZCellMapBool_006BC150@@6B@
+R ??_7cRZCellMapBool@@6B@
 R ??_7cGarbageHeap_006BC150@@6B@
 R ??4?$cRZAutoRefCount@VcISC4Occupant@@@@QAEAAV0@PAVcISC4Occupant@@@Z
 R ??0?$vector@VcGarbageHeap_006BC150@@V?$allocator@VcGarbageHeap_006BC150@@@_STL@@@_STL@@QAE@ABV01@@Z
