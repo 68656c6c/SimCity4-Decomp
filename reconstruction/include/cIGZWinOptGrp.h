@@ -25,7 +25,7 @@ public:
 	virtual bool ClearFontColor(int32_t index) = 0;
 	virtual uint32_t GetValue() const = 0;
 	virtual bool SetValue(uint32_t unknown1) = 0;
-	virtual bool OptBtnAdd(uint32_t id, const cIGZString &caption, uint32_t unknown1, cIGZBuffer *imageBuffer, const cRZRect &imageArea) = 0;
+	virtual bool OptBtnAdd(uint32_t id, const cIGZString &caption, uint32_t unknown1, cIGZBuffer *imageBuffer, cRZRect *imageArea) = 0;   // imageArea may be 0: 0x009C82A2 passes it on to cIGZWinBtn::SetStyle
 	virtual bool OptBtnDelete(uint32_t id) = 0;
 	virtual bool OptBtnMoveTo(uint32_t id, int32_t x, int32_t y) = 0;
 	virtual bool OptBtnSize(uint32_t id, int32_t width, int32_t height) = 0;

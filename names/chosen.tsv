@@ -3232,3 +3232,16 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	00972233	cGZDBSegmentPackedFile_00972233::CompactDatabase	cGZDBSegmentPackedFile::CompactDatabase	cGZDBSegmentPackedFile::CompactDatabase	both Mac pairings and header	certain		3.cf51.3
 2026-12-31	0040F710	cSC4Advisor_0040F710::simulate_day_events	cSC4Advisor::simulate_day_events	cSC4Advisor::simulate_day_events	archive pair	likely	0.927	4.cf51.3
 2026-12-31	0040FA10	cSC4Advisor_0040FA10::LoadHeads	cSC4Advisor::load_heads	cSC4Advisor::load_heads	unique text or constant	likely	0.953	4.cf51.3
+2026-12-31	009C4B19	cGZWinSpinner::SetCaptionFromValue	cGZWinSpinner::set_caption_from_value	cGZWinSpinner::set_caption_from_value	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	009C4BFE	cGZWinSpinner_009C4BFE::Init	cGZWinSpinner::Init	cGZWinSpinner::Init	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	009C4D02	cGZWinSpinner::CalcImageArea	cGZWinSpinner::calc_image_area	cGZWinSpinner::calc_image_area	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	009C4E36	cGZWinSpinner::PaintButtons	cGZWinSpinner::paint_btns_flat	cGZWinSpinner::paint_btns_flat	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	009C4ED7	cGZWinSpinner_009C4ED7::PaintButtonsImage	cGZWinSpinner::paint_btns_image	cGZWinSpinner::paint_btns_image	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2026-12-31	009C52A3	cGZWinSpinner::SetSpinnerFlagImpl	cGZWinSpinner::set_spinner_flag	cGZWinSpinner::set_spinner_flag	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	009C710F	OptGrpEnumSetFlag2	cGZWinOptGrp::enumfunc_enable	cGZWinOptGrp::enumfunc_enable	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2026-12-31	009C7543	OptGrpEnumCb7543	cGZWinOptGrp::enumfunc_btncolors	cGZWinOptGrp::enumfunc_btncolors	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	009C7622	OptGrpEnumCall19	cGZWinOptGrp::enumfunc_btnfont	cGZWinOptGrp::enumfunc_btnfont	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2026-12-31	009C7A8A	cGZWinOptGrp_009C7A8A::Helper7A8A	cGZWinOptGrp::check_btn_font	cGZWinOptGrp::check_btn_font	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	009C7B29	cGZWinOptGrp_009C7B29::Helper7B29	cGZWinOptGrp::check_label_font	cGZWinOptGrp::check_label_font	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	009C7D0A	cGZWinOptGrp_009C7D0A::Helper7D0A	cGZWinOptGrp::create_main_caption	cGZWinOptGrp::create_main_caption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	009C82A2	cGZWinOptGrp::Slot15	cGZWinOptGrp::OptBtnAdd	cGZWinOptGrp::OptBtnAdd	both Mac pairings	certain	0.980	4.cf51.3

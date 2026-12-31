@@ -1644,7 +1644,7 @@
 00000000 X ?SetFontColor@cGZWinSpinner@@UAE_NHI@Z  # src/o1/cGZWinSpinner/GZWinSpinner.cpp
 00000000 X ?SetFontStyle@cGZWinSpinner@@UAE_NI@Z  # src/o1/cGZWinSpinner/GZWinSpinner.cpp
 00000000 X ?SetGutters@cGZWinSpinner@@UAE_NEE@Z  # src/o1/cGZWinSpinner/GZWinSpinner.cpp
-00000000 X ?SetImage@cGZWinSpinner@@UAE_NPAVcIGZBuffer@@ABUcRZRect@@@Z  # src/o1/cGZWinSpinner/GZWinSpinner.cpp
+00000000 X ?SetImage@cGZWinSpinner@@UAE_NPAVcIGZBuffer@@PAUcRZRect@@@Z  # src/o1/cGZWinSpinner/GZWinSpinner.cpp
 00000000 X ?SetMinMax@cGZWinSpinner@@UAE_NHH@Z  # src/o1/cGZWinSpinner/GZWinSpinner.cpp
 00000000 X ?SetOutlineColor@cGZWinSpinner@@UAE_NHABUcRZColor@@@Z  # src/o1/cGZWinSpinner/GZWinSpinner.cpp
 00000000 X ?SetOutlineColors@cGZWinSpinner@@UAE_NIIII@Z  # src/o1/cGZWinSpinner/GZWinSpinner.cpp
@@ -5378,8 +5378,8 @@
 00000000 X ?SetImage@cGZWinSlider@@UAE_NPAVcIGZBuffer@@ABUcRZRect@@@Z  # src/o1/cGZWinSlider/GZWinSlider2.cpp
 00000000 X ?SetPercentage@cGZWinSlider@@UAE_NM@Z  # src/o1/cGZWinSlider/GZWinSlider2.cpp
 00000000 X ?SetValue@cGZWinSlider@@UAE_NH@Z  # src/o1/cGZWinSlider/GZWinSlider2.cpp
-00000000 X ?PaintButtons@cGZWinSpinner@@QAEXH@Z  # src/o1/cGZWinSpinner/GZWinSpinner2.cpp
-00000000 X ?SetCaptionFromValue@cGZWinSpinner@@QAE_NXZ  # src/o1/cGZWinSpinner/GZWinSpinner2.cpp
+00000000 X ?paint_btns_flat@cGZWinSpinner@@QAEXH@Z  # src/o1/cGZWinSpinner/GZWinSpinner2.cpp
+00000000 X ?set_caption_from_value@cGZWinSpinner@@QAE_NXZ  # src/o1/cGZWinSpinner/GZWinSpinner2.cpp
 00000000 X ?SetTextColorIdx@cGZWinText@@UAE_NHI@Z  # src/o1/cGZWinText/GZWinText2.cpp
 00000000 X ??$_M_allocate_and_copy@PBUcAutoRefI@@@?$vector@UcAutoRefI@@V?$allocator@UcAutoRefI@@@_STL@@@_STL@@IAEPAUcAutoRefI@@IPBU2@0@Z  # src/o1/std/SndSTLInstances.cpp
 00000000 X ??$uninitialized_fill_n@PAU?$pair@IV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@IU12@@_STL@@YAPAU?$pair@IV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@0@PAU10@IABU10@@Z  # src/o1/std/SndSTLInstances.cpp
@@ -5822,8 +5822,8 @@
 00000000 X ?update_font_flags_button@cGZWinOptGrp@@QAE_NXZ  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
 00000000 X ?update_label_color@cGZWinOptGrp@@QAE_NXZ  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
 00000000 X ?update_button_colors@cGZWinOptGrp@@QAEXXZ  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
-00000000 X ?OptGrpEnumCall19@@YAXPAVcIGZWin@@IPAX1@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
-00000000 X ?OptGrpEnumSetFlag2@@YA_NPAVcIGZWin@@IPAX1@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
+00000000 X ?enumfunc_btnfont@cGZWinOptGrp@@SA_NPAVcIGZWin@@IPAX1@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
+00000000 X ?enumfunc_enable@cGZWinOptGrp@@SA_NPAVcIGZWin@@IPAX1@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
 00000000 X ?QueryInterface@cGZWinOptGrp@@UAE_NIPAPAX@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
 00000000 X ?QueryInterface@cGZWinOptGrp@@WNI@AE_NIPAPAX@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
 00000000 X ?SetArea@cGZWinOptGrp@@UAEXHHHH@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
@@ -5834,7 +5834,7 @@
 00000000 X ?SetBackBMP@cGZWinOptGrp@@UAE_NPAVcIGZBuffer@@@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
 00000000 X ?SetLabelFont@cGZWinOptGrp@@UAE_NPAVcIGZFont@@@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
 00000000 X ?SetBtnFont@cGZWinOptGrp@@UAE_NPAVcIGZFont@@@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
-00000000 X ?set_opt_grp_flag@cGZWinOptGrp@@QAE_NI_N@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
+00000000 X ?set_opt_grp_flag@cGZWinOptGrp@@QAE_NH_N@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
 00000000 X ?SetAutoFillType@cGZWinOptGrp@@UAEXHH@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
 00000000 X ?SetFontColor@cGZWinOptGrp@@UAE_NHI@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
 00000000 X ?Shutdown@cGZWinOptGrp@@UAE_NXZ  # src/o1/cGZWinOptGrp/GZWinOptGrp.cpp
@@ -6489,7 +6489,7 @@
 00000000 X ?GZOnMouseDownL@cGZWinPanel@@UAE_NHHI@Z  # src/o1/cGZWinGenDlg/GZWinPanel2.cpp
 00000000 X ?GZOnMouseMove@cGZWinPanel@@UAE_NHHI@Z  # src/o1/cGZWinGenDlg/GZWinPanel2.cpp
 00000000 X ?GZOnMouseUpL@cGZWinPanel@@UAE_NHHI@Z  # src/o1/cGZWinGenDlg/GZWinPanel2.cpp
-00000000 X ?get_min_max_info_manual@cGZWinOptGrp@@QAE_NPAUcRZRect@@@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp2.cpp
+00000000 X ?get_min_max_info_manual@cGZWinOptGrp@@QAE_NAAUcRZRect@@@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp2.cpp
 00000000 X ?EndModal@cGZWinMgrBase@@UAE_NPAVcIGZWin@@I@Z  # src/o1/cGZWinMgrBase/GZWinMgrBase.cpp
 00000000 X ?GZGetCapture@cGZWinMgrBase@@UAEPAVcIGZWin@@XZ  # src/o1/cGZWinMgrBase/GZWinMgrBase.cpp
 00000000 X ?GZGetFocus@cGZWinMgrBase@@UAEPAVcIGZWin@@XZ  # src/o1/cGZWinMgrBase/GZWinMgrBase.cpp
@@ -7483,7 +7483,7 @@
 00000000 X ?f99A5ED@RegF@@QAE_NIIPAPAX@Z  # src/o1/cGZWin/GZWin99_i.cpp
 00000000 X ?f99A643@RegF@@QAEXI@Z  # src/o1/cGZWin/GZWin99_i.cpp
 00000000 X ?WCompare996040@@YAHPBG0I@Z  # src/o1/_unsorted/GZWin99_k.cpp
-00000000 X ?OptGrpEnumCb7543@@YA_NPAVcIGZWin@@IPAX1@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp3.cpp
+00000000 X ?enumfunc_btncolors@cGZWinOptGrp@@SA_NPAVcIGZWin@@IPAX1@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp3.cpp
 00000000 X ?SetValue@cGZWinOptGrp@@UAE_NI@Z  # src/o1/cGZWinOptGrp/GZWinOptGrp3.cpp
 00000000 X ?CreateClass612CE0C4@@YAPAVcIGZUnknown@@XZ  # src/o1/cGZWinSpinner/GZWinSpinFactory.cpp
 00000000 X ?SetFlag@cGZWinLineInput@@UAEII_N@Z  # src/o1/cGZWinLineInput/GZWinLineInput3.cpp
@@ -9448,9 +9448,9 @@
 00000000 X ?CreateClass61325A2E@@YAPAVcIGZUnknown@@XZ  # src/o1/cGZWinScrollbar/F141_sbfact.cpp
 00000000 X ?ImageSetup@cGZWinScrollbar@@UAE_NABUcRZRect@@PAVcIGZBuffer@@H@Z  # src/o1/cGZWinScrollbar/F141_sbfact.cpp
 00000000 X ?SetAlignment@cGZWinText@@UAE_NI@Z  # src/o1/cGZWinText/F141_text.cpp
-00000000 X ?CalcImageArea@cGZWinSpinner@@QAEXXZ  # src/o1/cGZWinSpinner/F141_spinner.cpp
-00000000 X ?GetTextAlignment@cGZWinSpinner@@UAE_NPAH@Z  # src/o1/cGZWinSpinner/F141_spinner.cpp
-00000000 X ?SetSpinnerFlagImpl@cGZWinSpinner@@QAE_NH_N@Z  # src/o1/cGZWinSpinner/F141_spinner.cpp
+00000000 X ?calc_image_area@cGZWinSpinner@@QAEXXZ  # src/o1/cGZWinSpinner/F141_spinner.cpp
+00000000 X ?GetTextAlignment@cGZWinSpinner@@UBE_NAAH@Z  # src/o1/cGZWinSpinner/F141_spinner.cpp
+00000000 X ?set_spinner_flag@cGZWinSpinner@@QAE_NH_N@Z  # src/o1/cGZWinSpinner/F141_spinner.cpp
 00000000 X ?Init@cGZWinOptGrp@@UAE_NXZ  # src/o1/cGZWinOptGrp/F141_optgrp.cpp
 00000000 X ?ClearFontColor@cGZWinOptGrp@@UAE_NH@Z  # src/o1/cGZWinOptGrp/F141_optgrp.cpp
 00000000 X ?SelectItem@cGZWinListBox@@UAE_NH_N@Z  # src/o1/cGZWinListBox/F141_listbox.cpp
@@ -12637,7 +12637,7 @@
 00000000 X ??0cHtmlItem58@@QAE@PAXPAVcRZString@@0I@Z  # src/o1/cHtmlItem58/D47_cHtmlItem58.cpp
 00000000 X ?DoCursorHitTest@cGZWinGrid@@UAE_NHHAAVCursorHitTestResult@cIGZWinGrid@@AAVCellCoordinates@3@@Z  # src/o1/cGZWinGrid/D47_GridSlot110.cpp
 00000000 X ?DrawText@cFontX@@QAE_NPBGI@Z  # src/o1/cGZFont/D53_DrawText.cpp
-00000000 X ?Slot15@cGZWinOptGrp@@UAE_NIIIII@Z  # src/o1/cGZWinOptGrp/D51_OptGrpSlot15.cpp
+00000000 X ?OptBtnAdd@cGZWinOptGrp@@UAE_NIABVcIGZString@@IPAVcIGZBuffer@@PAUcRZRect@@@Z  # src/o1/cGZWinOptGrp/D51_OptGrpSlot15.cpp
 00000000 X ?T1GlyphProc@@YAGPAUT1Font@@G@Z  # src/o1/_unsorted/D50_T1GlyphProc.cpp
 00000000 X ?Slot3@cClassSib@@UAE_NIIIII@Z  # src/o1/cHitSegmentTrackCreator/D56_ClassSib.cpp
 00000000 X ?StartSndDependent@cHitTrackPlayer@@QAE_NI@Z  # src/o1/cHitTrackPlayer/D57_Track.cpp
@@ -18515,7 +18515,7 @@
 00000000 X ?Pass15@h13RdFamA_009795CC@@QAEIII@Z  # src/o1/_unsorted/PRM_009795CC_M.cpp
 00000000 X ?Pass17@h13RdFamA_009795FE@@QAEIII@Z  # src/o1/_unsorted/PRM_009795FE_M.cpp
 00000000 X ?AddButton@cGZWinPanel@@UAEPAVcIGZWin@@PBUcRZRect@@ABVcIGZString@@@Z  # src/o1/cGZWinPanel/PRM_009C251E_M.cpp
-00000000 X ?Helper7D0A@cGZWinOptGrp_009C7D0A@@QAE_NXZ  # src/o1/cGZWinOptGrp/PRM_009C7D0A_M.cpp
+00000000 X ?create_main_caption@cGZWinOptGrp@@QAE_NXZ  # src/o1/cGZWinOptGrp/PRM_009C7D0A_M.cpp
 00000000 X ?GetAvailableClipboardDataTypes@cMgr78_00922A66@@UAEIPAI0I@Z  # src/o1/cMgr78/PRM_00922A66_M.cpp
 00000000 X ?insert_unique@G282T_004B70F0@@QAE?AUG282P_004B70F0@@ABUG282V_004B70F0@@@Z  # src/game/cSC4TutorialRegistry/GM282_004B70F0_M.cpp
 00000000 X ?insert_unique@G282T_004DF900@@QAE?AUG282P_004DF900@@ABUG282V_004DF900@@@Z  # src/game/_unsorted/GM282_004DF900_M.cpp
@@ -30017,7 +30017,7 @@
 00000000 X __real@42920000  # src/game/_unsorted/SUB12140814_00808660_MU.cpp
 00000000 X __real@43120000  # src/game/_unsorted/SUB12140814_00808660_MU.cpp
 00000000 X ?FromData@cSC4OrdinanceSimple_0080CDE0@@QAEDPAX@Z  # src/game/cSC4OrdinanceSimple/SUB12140814_0080CDE0_MU.cpp
-00000000 X ?Init@cGZWinSpinner_009C4BFE@@UAE_NXZ  # src/o1/cGZWinSpinner/SUB12140814_009C4BFE_MU.cpp
+00000000 X ?Init@cGZWinSpinner@@UAE_NXZ  # src/o1/cGZWinSpinner/SUB12140814_009C4BFE_MU.cpp
 00000000 X ?Get@Obj_0081FBD0_0081FBD0@@QAEPBDXZ  # src/game/_unsorted/SUB12141046_0081FBD0_MU.cpp
 00000000 X ?Log@Obj_0081FBD0_0081FBD0@@QAEXPAULogger_0081FBD0@@@Z  # src/game/_unsorted/SUB12141046_0081FBD0_MU.cpp
 00000000 X ?DoMessage@Dsp876_004396E0@@UAE_NPAUMsg876_004396E0@@@Z  # src/game/cSC4MySimInputControlDispatch/SUB12141141_004396E0_MU.cpp
@@ -31484,7 +31484,7 @@
 00000000 X ?ScrollCellsVertically@cGZWinGrid@@UAE_NH@Z  # src/o1/cGZWinGrid/SUB12220154_009AE48F_MU.cpp
 00000000 X ?DrawGraphData@cGZScatterGraph@@UAEXPAVcIGZBuffer@@@Z  # src/o1/cPieWinB2/SUB12220154_009B63F8_MU.cpp
 00000000 X ?GetMinTextArea@cGZWinText_009C1BD9@@QAEXAAUcRZRect@@_N1@Z  # src/o1/cGZWinText/SUB12220154_009C1BD9_MU.cpp
-00000000 X ?get_min_max_info_auto@cGZWinOptGrp@@QAE_NPAUcRZRect@@@Z  # src/o1/cGZWinOptGrp/SUB12220154_009C7E26_MU.cpp
+00000000 X ?get_min_max_info_auto@cGZWinOptGrp@@QAE_NAAUcRZRect@@@Z  # src/o1/cGZWinOptGrp/SUB12220154_009C7E26_MU.cpp
 00000000 X ?CalcPositions@cGZWinScrollbar2@@QAEXXZ  # src/o1/cGZWinScrollbar2/SUB12220154_009D8343_MU.cpp
 00000000 X ?OnTimerTicked@cGZWinToolTipMgr_009D9BB1@@QAE_NPBUcGZMessage@@@Z  # src/o1/cGZWinToolTipMgr/SUB12220154_009D9BB1_MU.cpp
 00000000 X ??_C@_02KHAMJCKP@Sl?$AA@  # src/game/cGZLua5DebugInfo/LuaDbg86_a.cpp
@@ -31601,7 +31601,7 @@
 00000000 X ?AddFile@cDirFiles_0097B9DF@@UAE_NPAVcRZString@@_N@Z  # src/o1/cGZDBSegmentDirectoryFiles/SUB12220616_0097B9DF_MU.cpp
 00000000 X ?GZPaint@cGZWinIMEComposition_00994B5B@@UAE_NXZ  # src/o1/cGZWinIMEComposition/SUB12220616_00994B5B_MU.cpp
 00000000 X ?CreateTitleBar@cGZWinGen_0099A96E@@QAE_NXZ  # src/o1/cGZWinGen/SUB12220616_0099A96E_MU.cpp
-00000000 X ?PaintButtonsImage@cGZWinSpinner_009C4ED7@@QAEXH@Z  # src/o1/cGZWinSpinner/SUB12220616_009C4ED7_MU.cpp
+00000000 X ?paint_btns_image@cGZWinSpinner@@QAEXH@Z  # src/o1/cGZWinSpinner/SUB12220616_009C4ED7_MU.cpp
 00000000 X ?DoOccupantInserted@cSC4FirePlaneDispatchSource_006ACBB0@@QAEXPAUObj_006ACBB0@@@Z  # src/game/_unsorted/SUB12221223_006ACBB0_MU.cpp
 00000000 X ?F@S@@QAEXPAUObj_006DFD20@@@Z  # src/game/cSC4PoliceHelicopterDispatchSource/SUB12221223_006DFD20_MU.cpp
 00000000 X ?DoEvent@cRZRadio@@UAE_NPAVcISnd5B523BA4@@@Z  # src/o1/cRZRadio/SUB12221223_008D319B_MU.cpp
@@ -34253,8 +34253,8 @@
 00000000 X ?ResizeWindowForExactLineHeights@cGZWinTextEdit_009BE111@@UAE_NXZ  # src/o1/cGZWinTextEdit/SUB12270351_009BE111_MU.cpp
 00000000 X ?FindText@cGZWinTextEdit@@UAEIPBDII_N@Z  # src/o1/cGZWinTextEdit/SUB12270351_009BE96A_MU.cpp
 00000000 X ?GZPaint@cGZWinLineInput@@UAE_NXZ  # src/o1/cGZWinLineInput/SUB12270351_009C6B03_MU.cpp
-00000000 X ?Helper7A8A@cGZWinOptGrp_009C7A8A@@QAE_NXZ  # src/o1/cGZWinOptGrp/SUB12270351_009C7A8A_MU.cpp
-00000000 X ?Helper7B29@cGZWinOptGrp_009C7B29@@QAE_NXZ  # src/o1/cGZWinOptGrp/SUB12270351_009C7B29_MU.cpp
+00000000 X ?check_btn_font@cGZWinOptGrp@@QAE_NXZ  # src/o1/cGZWinOptGrp/SUB12270351_009C7A8A_MU.cpp
+00000000 X ?check_label_font@cGZWinOptGrp@@QAE_NXZ  # src/o1/cGZWinOptGrp/SUB12270351_009C7B29_MU.cpp
 00000000 X ??_C@_02IEBMKJDF@?$CD?$CD?$AA@  # src/o1/cGZWinListBox/SUB12270351_009CA19A_MU.cpp
 00000000 X ??_C@_0O@BMIEBHPL@?$CD?$CF02x?$CF02x?$CF02x?$AA@  # src/o1/cGZWinListBox/SUB12270351_009CA19A_MU.cpp
 00000000 X ?GZPaint@cGZWinListBox@@UAE_NXZ  # src/o1/cGZWinListBox/SUB12270351_009CA19A_MU.cpp
@@ -38710,7 +38710,7 @@
 00000000 X ?OnTick@cGZWinIMEProxy_00993CE7@@QAE_NH@Z  # src/o1/cGZWinIMEProxy/D38_Tick.cpp
 00000000 X ?btn_paint_label@cGZWinBtn@@QAEXXZ  # src/o1/cGZWinBtn/FXM_009B1541_M.cpp
 00000000 X ?GZPaint@cGZWinText@@UAE_NXZ  # src/o1/cGZWinText/D45_GZPaint.cpp
-00000000 X ?calc_mouse_pos@cGZWinSpinner@@QAE_NPAHHH@Z  # src/o1/cGZWinSpinner/PRM_009C4840_M.cpp
+00000000 X ?calc_mouse_pos@cGZWinSpinner@@QAE_NAAHHH@Z  # src/o1/cGZWinSpinner/PRM_009C4840_M.cpp
 00000000 X ?Advance@cGZTicker@@QAEXXZ  # src/o1/cGZWinTextTicker/D37_Ticker.cpp
 00000000 X ??_E?$tObject_0043D590@$0A@@@UAEPAXI@Z  # src/game/cSC4MyStreetSim/PRM_0043D590_M.cpp
 00000000 X ??_G?$tObject_0043D590@$0A@@@UAEPAXI@Z  # src/game/cSC4MyStreetSim/PRM_0043D590_M.cpp

@@ -1,50 +1,7 @@
 // flags: o1
-// A window over the framework's base class cGZWin (cGZWin.h) and its interface cIGZWin.
-#include <stddef.h>
-#include <time.h>
-#include <list>
-#include <map>
-#include <algorithm>
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include "cRZRect.h"
-#include "cGZWin.h"
-#include "cIGZBuffer.h"
-#include "cIGZCursor.h"
-#include "cIGZDrawContext.h"
-#include "cIGZDrawSystem.h"
-#include "cIGZGraphicSystem.h"
-#include "cIGZWinCtrlMgr.h"
-#include "cIGZWinKeyAccelerator.h"
-#include "cIGZWinMgr.h"
-#include "cRZTimer.h"
-#include "models/RZSysServPtr.h"
-#include "cIGZFont.h"
-#include "cIGZWinSpinner.h"
-#include "cIGZFontService.h"
+// cGZWinSpinner: paints the number, its outline and the buttons, and counts on while a button is held down.
 #include "cGZWinSpinner.h"
-
-typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-#pragma warning(disable: 4716)
-
-// ---- cGZWinSpinner (name from the Mac build symbols and the interface ID
-// 0x612CE0C3 = cIGZWinSpinner): a number field with up/down buttons. Second
-// base cIGZWinSpinner at +0xD8. Interface methods are numbered by vtable slot.
-
-struct cFontColor_009C55F3
-{
-	cFontColor_009C55F3() : value(0xFF000000) {}
-	uint32_t value;
-};
-
-template <class T>
-class cRZAutoRefCountA_009C55F3 : public cRZAutoRefCount<T>
-{
-public:
-	cRZAutoRefCountA_009C55F3 &Assign(T *obj);   // 0x005447B0 (shared by all instances)
-};
+#include "cIGZDrawContext.h"
 
 #pragma code_seg(".text$009C55F3")
 bool cGZWinSpinner::GZPaint()
@@ -56,9 +13,9 @@ bool cGZWinSpinner::GZPaint()
 	bool drawFill;
 	bool drawFrame;
 
-	if (spinnerType == 1)
+	if (spinnerType == kTypeButtonsRight)
 	{
-		buttonsX = GetW() - unknown14C;
+		buttonsX = GetW() - buttonWidth;
 		frame.left = rect24.left;
 		frame.top = rect24.top;
 		frame.right = rect24.left - gutterX + buttonsX;
@@ -68,15 +25,15 @@ bool cGZWinSpinner::GZPaint()
 		text.right = frame.right - gutterX;
 		text.bottom = text.top + lineHeight;
 		drawText = font != 0;
-		drawFrame = (spinnerFlags & 1) != 0;
-		drawFill = (spinnerFlags & 2) != 0;
+		drawFrame = (spinnerFlags & kFlagOutline) != 0;
+		drawFill = (spinnerFlags & kFlagFill) != 0;
 	}
 	else
 	{
 		buttonsX = 0;
-		if (spinnerType == 2)
+		if (spinnerType == kTypeButtonsLeft)
 		{
-			frame.left = unknown14C + rect24.left + gutterX;
+			frame.left = buttonWidth + rect24.left + gutterX;
 			frame.top = rect24.top;
 			frame.right = rect24.right;
 			frame.bottom = rect24.bottom;
@@ -85,8 +42,8 @@ bool cGZWinSpinner::GZPaint()
 			text.right = rect24.right - gutterX;
 			text.bottom = text.top + lineHeight;
 			drawText = font != 0;
-			drawFrame = (spinnerFlags & 1) != 0;
-			drawFill = (spinnerFlags & 2) != 0;
+			drawFrame = (spinnerFlags & kFlagOutline) != 0;
+			drawFill = (spinnerFlags & kFlagFill) != 0;
 		}
 		else
 		{
@@ -124,14 +81,14 @@ bool cGZWinSpinner::GZPaint()
 		uint32_t color;
 		if (GetFlag(2))
 		{
-			if (hoverButton == 0)
-				color = fontColors[0].value;
+			if (hoverButton == kMouseElsewhere)
+				color = fontColors[kFontColorNormal].value;
 			else
-				color = fontColors[1].value;
+				color = fontColors[kFontColorHover].value;
 		}
 		else
-			color = fontColors[2].value;
-		if (color == 0xDEADBEEF)
+			color = fontColors[kFontColorDisabled].value;
+		if (color == kColorNotSet)
 		{
 			if (font)
 				font->DrawTextParagraph(member68, text, caption.c_str(), caption.size(), textAlignment, 0x8000000, 0x8000000, 0, 0);
@@ -144,9 +101,9 @@ bool cGZWinSpinner::GZPaint()
 	}
 
 	int32_t dir;
-	if (pressedButton == 2 && hoverButton == 2)
+	if (pressedButton == kMouseDownButton && hoverButton == kMouseDownButton)
 		dir = -1;
-	else if (pressedButton == 1 && hoverButton == 1)
+	else if (pressedButton == kMouseUpButton && hoverButton == kMouseUpButton)
 		dir = 1;
 	else
 		return true;

@@ -24,7 +24,7 @@ public:
 	virtual bool GetMinMax(int32_t &min, int32_t &max) = 0;
 	virtual bool SetStepSize(int32_t value) = 0;
 	virtual bool GetStepSize(int32_t &value) = 0;
-	virtual bool SetImage(cIGZBuffer *imageBuffer, const cRZRect &imageArea) = 0;
+	virtual bool SetImage(cIGZBuffer *imageBuffer, cRZRect *imageArea) = 0;   // may be 0 (0x009C4D72 tests it, 0x009C4BFE passes 0)
 	virtual bool SetButtonImage(cIGZBuffer *imageBuffer) = 0;
 	virtual bool GetButtonImage(cIGZBuffer *&imageBuffer) = 0;
 	virtual bool SetButtonImageArea(const cRZRect &imageArea) = 0;
@@ -32,9 +32,10 @@ public:
 	virtual bool SetFont(cIGZFont *font) = 0;
 	virtual bool SetFontStyle(uint32_t style) = 0;   // slot 20
 	virtual bool GetFontStyle(uint32_t &style) = 0;
-	virtual bool SetFontColor(int32_t index, uint32_t color) = 0;   // slot 23
+	// The uint32_t is a native color: slots 23 and 25 convert it (0x009C495E, 0x009C4995), slots 22 and 24 do not (0x009C594E, 0x009C49C2).
+	virtual bool SetFontColor(int32_t index, uint32_t nativeColor) = 0;   // slot 23
 	virtual bool SetFontColor(int32_t index, cRZColor color) = 0;   // slot 22
-	virtual bool GetFontColor(int32_t index, uint32_t &color) = 0;   // slot 25
+	virtual bool GetFontColor(int32_t index, uint32_t &nativeColor) = 0;   // slot 25
 	virtual bool GetFontColor(int32_t index, cRZColor &color) = 0;   // slot 24
 	virtual bool ClearFontColor(int32_t index) = 0;
 	virtual bool SetTextAlignment(int32_t value) = 0;

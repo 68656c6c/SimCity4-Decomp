@@ -1,47 +1,7 @@
 // flags: o1
-// A window over the framework's base class cGZWin (cGZWin.h) and its interface cIGZWin.
-#include <stddef.h>
-#include <time.h>
-#include <list>
-#include <map>
-#include <algorithm>
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include "cRZRect.h"
-#include "cGZWin.h"
-#include "cIGZBuffer.h"
-#include "cIGZCursor.h"
-#include "cIGZDrawContext.h"
-#include "cIGZDrawSystem.h"
-#include "cIGZGraphicSystem.h"
-#include "cIGZWinCtrlMgr.h"
-#include "cIGZWinKeyAccelerator.h"
-#include "cIGZWinMgr.h"
-#include "cRZTimer.h"
-#include "models/RZSysServPtr.h"
-#include "cIGZFont.h"
-#include "cIGZBuffer.h"
-#include "cIGZWinSpinner.h"
+// cGZWinSpinner: construction, input, and the small methods of the interface.
 #include "cGZWinSpinner.h"
-
-typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-#pragma warning(disable: 4716)
-
-// ---- cGZWinSpinner (name from the Mac build symbols and the interface ID
-// 0x612CE0C3 = cIGZWinSpinner): a number field with up/down buttons. Second
-// base cIGZWinSpinner at +0xD8. Interface methods are numbered by vtable slot.
-
-// (the draw service: slot 5 looks up a font by ID)
-class cIGZFontService : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZFont *GetFont(uint32_t id) = 0;   // slot 5
-};
-
-cIGZFontService *RZGetFontService();   // 0x00913C72 (the draw service)
+#include "cIGZWinCtrlMgr.h"
 
 #pragma code_seg(".text$009C4745")
 bool cGZWinSpinner::QueryInterface(uint32_t iid, void **outPtr)
@@ -56,9 +16,9 @@ bool cGZWinSpinner::QueryInterface(uint32_t iid, void **outPtr)
 }
 
 #pragma code_seg(".text$009C4772")
-bool cGZWinSpinner::GetButtonImageArea(cRZRect &area)
+bool cGZWinSpinner::GetButtonImageArea(cRZRect &imageArea)
 {
-	area = buttonImageArea;
+	imageArea = buttonImageArea;
 	return true;
 }
 
@@ -127,21 +87,21 @@ bool cGZWinSpinner::GetFontStyle(uint32_t &style)
 bool cGZWinSpinner::GetFontColor(int32_t index, cRZColor &color)
 {
 	uint32_t packed = fontColors[index].value;
-	if (packed != 0xDEADBEEF)
+	if (packed != kColorNotSet)
 	{
-		color = packed;
+		color.value = packed;
 		return true;
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009C4995")
-bool cGZWinSpinner::GetFontColor(int32_t index, uint32_t &color)
+bool cGZWinSpinner::GetFontColor(int32_t index, uint32_t &nativeColor)
 {
 	uint32_t packed = fontColors[index].value;
-	if (packed != 0xDEADBEEF)
+	if (packed != kColorNotSet)
 	{
-		color = ConvertPackedRGBToNative(packed);
+		nativeColor = ConvertPackedRGBToNative(packed);
 		return true;
 	}
 	return false;
@@ -150,7 +110,7 @@ bool cGZWinSpinner::GetFontColor(int32_t index, uint32_t &color)
 #pragma code_seg(".text$009C49E0")
 bool cGZWinSpinner::ClearFontColor(int32_t index)
 {
-	SetFontColor(index, 0xDEADBEEF);
+	SetFontColor(index, static_cast<uint32_t>(kColorNotSet));
 	return true;
 }
 
@@ -165,7 +125,7 @@ bool cGZWinSpinner::GetGutters(uint8_t &x, uint8_t &y) const
 #pragma code_seg(".text$009C4B03")
 bool cGZWinSpinner::GetOutlineColor(int32_t index, cRZColor &color)
 {
-	color = outlineColors[index].value;
+	color.value = outlineColors[index].value;
 	return true;
 }
 
@@ -188,18 +148,18 @@ bool cGZWinSpinner::SetGutters(uint8_t x, uint8_t y)
 #pragma code_seg(".text$009C594E")
 bool cGZWinSpinner::SetFontColor(int32_t index, cRZColor color)
 {
-	if (fontColors[index].value != color)
+	if (fontColors[index].value != color.value)
 	{
-		fontColors[index].value = color;
+		fontColors[index].value = color.value;
 		InvalidateSelfAndParents();
 	}
 	return true;
 }
 
 #pragma code_seg(".text$009C495E")
-bool cGZWinSpinner::SetFontColor(int32_t index, uint32_t color)
+bool cGZWinSpinner::SetFontColor(int32_t index, uint32_t nativeColor)
 {
-	uint32_t packed = ConvertNativeToPackedRGB(color);
+	uint32_t packed = ConvertNativeToPackedRGB(nativeColor);
 	if (fontColors[index].value != packed)
 	{
 		fontColors[index].value = packed;
@@ -211,7 +171,7 @@ bool cGZWinSpinner::SetFontColor(int32_t index, uint32_t color)
 #pragma code_seg(".text$009C4ADF")
 bool cGZWinSpinner::SetOutlineColor(int32_t index, const cRZColor &color)
 {
-	outlineColors[index].value = color;
+	outlineColors[index].value = color.value;
 	InvalidateSelfAndParents();
 	return true;
 }
@@ -227,16 +187,16 @@ void cGZWinSpinner::requery_area()
 bool cGZWinSpinner::Shutdown()
 {
 	HideWindow();
-	buttonImage = NULL;
-	font = NULL;
+	buttonImage = 0;
+	font = 0;
 	return cGZWin::Shutdown();
 }
 
 #pragma code_seg(".text$009C4786")
-bool cGZWinSpinner::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
+bool cGZWinSpinner::GZOnMouseUpL(int32_t x, int32_t y, uint32_t flags)
 {
 	repeatDelay = 0x190;
-	if (hoverButton == 0)
+	if (hoverButton == kMouseElsewhere)
 		ReleaseMouse();
 	pressedButton = 0;
 	InvalidateSelfAndParents();
@@ -248,16 +208,16 @@ bool cGZWinSpinner::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 {
 	switch (key)
 	{
-	case 0x23:
+	case 0x23:   // end
 		SetValue(maxValue);
 		break;
-	case 0x24:
+	case 0x24:   // home
 		SetValue(minValue);
 		break;
-	case 0x26:
+	case 0x26:   // up
 		SetValue(stepSize + value);
 		break;
-	case 0x28:
+	case 0x28:   // down
 		SetValue(value - stepSize);
 		break;
 	default:
@@ -269,9 +229,9 @@ bool cGZWinSpinner::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 #pragma code_seg(".text$009C5141")
 bool cGZWinSpinner::SetSpinnerType(int32_t type)
 {
-	if (type != 0)
+	if (type != kTypeButtonsOnly)
 	{
-		if (type <= 0 || type > 2)
+		if (type <= kTypeButtonsOnly || type > kTypeButtonsLeft)
 			return false;
 		if (!font)
 			SetFontStyle(fontStyle);
@@ -317,7 +277,7 @@ bool cGZWinSpinner::SetFontStyle(uint32_t style)
 	fontStyle = style;
 	if (IsInitialized())
 	{
-		cIGZFont *newFont = RZGetFontService()->GetFont(fontStyle);
+		cIGZFont *newFont = RZGetWinCtrlMgr()->SystemFont(fontStyle);
 		if (newFont)
 			SetFont(newFont);
 	}
@@ -325,9 +285,9 @@ bool cGZWinSpinner::SetFontStyle(uint32_t style)
 }
 
 #pragma code_seg(".text$009C49F3")
-bool cGZWinSpinner::SetTextAlignment(int32_t newValue)
+bool cGZWinSpinner::SetTextAlignment(int32_t newAlignment)
 {
-	switch (newValue)
+	switch (newAlignment)
 	{
 	case 2:
 		textAlignment = 2;
@@ -346,22 +306,22 @@ bool cGZWinSpinner::SetTextAlignment(int32_t newValue)
 }
 
 #pragma code_seg(".text$009C4A76")
-bool cGZWinSpinner::GetOutlineColors(uint32_t &a, uint32_t &b, uint32_t &c, uint32_t &d)
+bool cGZWinSpinner::GetOutlineColors(uint32_t &left, uint32_t &top, uint32_t &right, uint32_t &bottom)
 {
-	a = ConvertPackedRGBToNative(outlineColors[0].value);
-	b = ConvertPackedRGBToNative(outlineColors[1].value);
-	c = ConvertPackedRGBToNative(outlineColors[2].value);
-	d = ConvertPackedRGBToNative(outlineColors[3].value);
+	left = ConvertPackedRGBToNative(outlineColors[0].value);
+	top = ConvertPackedRGBToNative(outlineColors[1].value);
+	right = ConvertPackedRGBToNative(outlineColors[2].value);
+	bottom = ConvertPackedRGBToNative(outlineColors[3].value);
 	return true;
 }
 
 #pragma code_seg(".text$009C5238")
-bool cGZWinSpinner::SetOutlineColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d)
+bool cGZWinSpinner::SetOutlineColors(uint32_t left, uint32_t top, uint32_t right, uint32_t bottom)
 {
-	outlineColors[0].value = ConvertNativeToPackedRGB(a);
-	outlineColors[1].value = ConvertNativeToPackedRGB(b);
-	outlineColors[2].value = ConvertNativeToPackedRGB(c);
-	outlineColors[3].value = ConvertNativeToPackedRGB(d);
+	outlineColors[0].value = ConvertNativeToPackedRGB(left);
+	outlineColors[1].value = ConvertNativeToPackedRGB(top);
+	outlineColors[2].value = ConvertNativeToPackedRGB(right);
+	outlineColors[3].value = ConvertNativeToPackedRGB(bottom);
 	InvalidateSelfAndParents();
 	return true;
 }
@@ -376,51 +336,51 @@ bool cGZWinSpinner::SetButtonImage(cIGZBuffer *image)
 }
 
 #pragma code_seg(".text$009C4E00")
-bool cGZWinSpinner::SetButtonImageArea(const cRZRect &area)
+bool cGZWinSpinner::SetButtonImageArea(const cRZRect &imageArea)
 {
-	buttonImageArea = area;
+	buttonImageArea = imageArea;
 	calc_image_area();
 	requery_area();
 	return true;
 }
 
 #pragma code_seg(".text$009C4D72")
-bool cGZWinSpinner::SetImage(cIGZBuffer *image, const cRZRect &area)
+bool cGZWinSpinner::SetImage(cIGZBuffer *image, cRZRect *imageArea)
 {
 	buttonImage = image;
-	if (&area)
+	if (imageArea)
 	{
-		spinnerFlags |= 0x8000;
-		cRZRect copy(area.left, area.top, area.right, area.bottom);
+		spinnerFlags |= kFlagImageArea;
+		cRZRect copy(imageArea->left, imageArea->top, imageArea->right, imageArea->bottom);
 		buttonImageArea = copy;
 	}
 	else
-		spinnerFlags &= ~0x8000;
+		spinnerFlags &= ~kFlagImageArea;
 	calc_image_area();
 	requery_area();
 	return true;
 }
 
 #pragma code_seg(".text$009C5073")
-bool cGZWinSpinner::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
+bool cGZWinSpinner::GZOnMouseDownL(int32_t x, int32_t y, uint32_t flags)
 {
-	calc_mouse_pos(&pressedButton, x, z);
+	calc_mouse_pos(pressedButton, x, y);
 	repeatDelay = 0x190;
 	timer.Restart();
 	int32_t button = pressedButton;
-	if (button == 1)
+	if (button == kMouseUpButton)
 		SetValue(stepSize + value);
-	else if (button == 2)
+	else if (button == kMouseDownButton)
 		SetValue(value - stepSize);
 	InvalidateSelfAndParents();
 	return true;
 }
 
 #pragma code_seg(".text$009C50E3")
-bool cGZWinSpinner::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
+bool cGZWinSpinner::GZOnMouseMove(int32_t x, int32_t y, uint32_t flags)
 {
 	int32_t old = hoverButton;
-	calc_mouse_pos(&hoverButton, x, z);
+	calc_mouse_pos(hoverButton, x, y);
 	if (pressedButton)
 	{
 		if (old != hoverButton)
@@ -431,7 +391,7 @@ bool cGZWinSpinner::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 	}
 	else if (old != hoverButton)
 	{
-		if (hoverButton == 0)
+		if (hoverButton == kMouseElsewhere)
 			ReleaseMouse();
 		else
 			CaptureMouse();
@@ -448,20 +408,20 @@ cGZWinSpinner::~cGZWinSpinner()
 
 #pragma code_seg(".text$009C5327")
 cGZWinSpinner::cGZWinSpinner()
-	: spinnerType(0), timer(4), repeatDelay(0x190), pressedButton(0), hoverButton(0), minValue(0),
+	: spinnerType(kTypeButtonsOnly), timer(4), repeatDelay(0x190), pressedButton(0), hoverButton(0), minValue(0),
 	  maxValue(0), value(0), stepSize(1), fontStyle(0x68963C4C), lineHeight(0), textAlignment(2),
-	  buttonImageArea(0, 0, 0, 0), unknown148(0), unknown14A(0), unknown14C(0), unknown150(0),
+	  buttonImageArea(0, 0, 0, 0), imageLeft(0), imageTop(0), buttonWidth(0), buttonHeight(0),
 	  gutterX(4), gutterY(1)
 {
 	outlineColors[0].value = 0;
 	outlineColors[1].value = 0;
 	outlineColors[2].value = 0;
 	outlineColors[3].value = 0;
-	unknown168 = 0x10;
-	unknown16A = 8;
-	spinnerFlags = 0x1000;
-	for (int i = 0; i < 3; i++)
-		fontColors[i].value = 0xDEADBEEF;
+	maxButtonWidth = 0x10;
+	minButtonWidth = 8;
+	spinnerFlags = kFlagCaptionFromValue;
+	for (int i = 0; i < kFontColorCount; i++)
+		fontColors[i].value = kColorNotSet;
 }
 
 #pragma code_seg()
