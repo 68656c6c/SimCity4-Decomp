@@ -4,10 +4,7 @@
 #include <algorithm>
 #include <ctype.h>
 #include "cRZString.h"
-struct cParseError_005A2CF0 { char d[0x1c]; };
-void __cdecl ParseErrorCtor_005A2CF0(cParseError_005A2CF0 *e, const char *fmt, ...);
-__declspec(noreturn) void __stdcall ThrowObject_005A2CF0(void *o, void *ti);
-extern char g_parseErrorTI_005A2CF0;
+#include "cParseError.h"
 extern std::vector<unsigned long> g_argIdx_005A2CF0;
 void __cdecl ResetArgs_005A2CF0(std::vector<unsigned long> *idx, std::vector<cRZString> *args, int n);
 bool __cdecl FindArgs_005A2CF0(std::vector<unsigned long> *idx, std::vector<cRZString> *args, const char *name, unsigned minCount);
@@ -54,12 +51,10 @@ template <class I, class O, class F_005A2CF0> __forceinline O Transform(I first,
 #pragma code_seg(".text$005A2CF0")
 void cSC4BrushEffectCmd_005A2CF0::Parse(std::vector<cRZString> *args, cSC4EffectsParser_005A2CF0 *p)
 {
-    cParseError_005A2CF0 err;
     const std::string *block = &p->block;
     if (*block == "")
     {
-        ParseErrorCtor_005A2CF0(&err, "Not in effects block");
-        ThrowObject_005A2CF0(&err, &g_parseErrorTI_005A2CF0);
+        throw nSCRes::cParseError("Not in effects block");
     }
     ResetArgs_005A2CF0(&g_argIdx_005A2CF0, args, 0);
     cSC4BrushDescription_005A2CF0 *d = new cSC4BrushDescription_005A2CF0;
@@ -81,8 +76,7 @@ void cSC4BrushEffectCmd_005A2CF0::Parse(std::vector<cRZString> *args, cSC4Effect
                     d->brush = it->second;
                 else
                 {
-                    ParseErrorCtor_005A2CF0(&err, "No such brush: '%s'", (*args)[g_argIdx_005A2CF0[0]].c_str());
-                    ThrowObject_005A2CF0(&err, &g_parseErrorTI_005A2CF0);
+                    throw nSCRes::cParseError("No such brush: '%s'", (*args)[g_argIdx_005A2CF0[0]].c_str());
                 }
             }
         }
@@ -101,8 +95,7 @@ void cSC4BrushEffectCmd_005A2CF0::Parse(std::vector<cRZString> *args, cSC4Effect
             int z = ArgToInt_005A2CF0(za);
             if (z < 1 || z > 5)
             {
-                ParseErrorCtor_005A2CF0(&err, "argument out of range: expecting [%d..%d], got %d", 1, 5, z);
-                ThrowObject_005A2CF0(&err, &g_parseErrorTI_005A2CF0);
+                throw nSCRes::cParseError("argument out of range: expecting [%d..%d], got %d", 1, 5, z);
             }
             d->zoom = z - 1;
         }
@@ -116,7 +109,6 @@ void cSC4BrushEffectCmd_005A2CF0::Parse(std::vector<cRZString> *args, cSC4Effect
         d->Release();
         return;
     }
-    ParseErrorCtor_005A2CF0(&err, "need at least -name for an anonymous brush effect");
-    ThrowObject_005A2CF0(&err, &g_parseErrorTI_005A2CF0);
+    throw nSCRes::cParseError("need at least -name for an anonymous brush effect");
 }
 #pragma code_seg()

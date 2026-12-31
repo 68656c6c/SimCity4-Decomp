@@ -15,25 +15,13 @@ namespace std
 		_M_range_initialize(source._M_start, source._M_finish);
 	}
 }
+#include "cParseError.h"
 #include "cRZString.h"
 
 #include <vector>
 #include "cRZAutoRefCount.h"
-#include "cIGZExceptionBase.h"
 #include "cS3DBox3.h"
 
-namespace nSCRes
-{
-class cParseError : public cIGZExceptionBase             // vtable 0x00AA0328
-{
-public:
-	cParseError(const char *format, ...);                // 0x0067A250
-	cParseError(const cParseError &other);               // 0x0059BD70
-	~cParseError();                                      // 0x005998C0
-	int code;                                            // +0x04
-	cRZString message;                                   // +0x08
-};
-}
 using nSCRes::cParseError;
 
 typedef std::vector<cRZString> ArgumentList;   // not const, as in the integrated sibling 0x005A0D40

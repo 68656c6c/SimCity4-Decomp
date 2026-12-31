@@ -1,4 +1,5 @@
 #include <vector>
+#include "cParseError.h"
 #define ARG1E (*(std::vector<Tok>*)a)[(*(std::vector<int>*)&DAT_00b22d2c)[0]]
 struct IntVec { int* b; };
 extern IntVec DAT_00b22d2c;
@@ -16,8 +17,6 @@ Vec2* FUN_0067bf90(Vec2* out, Tok* t);
 int FUN_0067a660(IntVec* g, Args* a, int n);
 int FUN_009f0543(int c);
 void RZSTLFree(void *block);
-void FUN_0067a250(char* err, const char* fmt, char* s);
-__declspec(noreturn) void __stdcall FUN_009ef84f(char* err, void* ti);
 __forceinline int FindArgs(Args* a, bool req) { return FUN_0067a660(&DAT_00b22d2c, a, req ? 1 : 0); }
 struct Cmd { void FUN_005a1e80(Args* a, Decal* d); };
 #pragma code_seg(".text$005A1E80")
@@ -64,15 +63,7 @@ void Cmd::FUN_005a1e80(Args* a, Decal* d)
         }
     }
     {
-        char buf[0x1c];
-        FUN_0067a250(buf, "No such texture: '%s'", a->begin[*DAT_00b22d2c.b].b);
-        FUN_009ef84f(buf, (void*)0xb024f4);
+        throw nSCRes::cParseError("No such texture: '%s'", a->begin[*DAT_00b22d2c.b].b);
     }
 }
 #pragma code_seg()
-
-
-
-
-
-

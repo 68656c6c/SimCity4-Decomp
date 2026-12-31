@@ -1,5 +1,6 @@
 #include <vector>
 #include <string>
+#include "cParseError.h"
 struct Tok2A_005A2A50 { int a; char* b; char* e; char* c; int d; };
 #define ARG2A (*(std::vector<Tok2A_005A2A50>*)a1)[(*(std::vector<unsigned>*)&DAT_00b22d2c_005A2A50)[0]]
 extern "C" int memcmp(const void*, const void*, unsigned);
@@ -24,30 +25,24 @@ struct SMap_005A2A50 {
     int* FUN_0059f980(StrB_005A2A50* k);
 };
 struct Parser_005A2A50 { void FUN_005a2960(Args_005A2A50* a, SD_005A2A50* d, bool z); };
-extern void FUN_0067a250_005A2A50(void* e, const char* fmt, ...);
-__declspec(noreturn) extern void __stdcall FUN_009ef84f_005A2A50(void* e, void* ti);
 extern void FUN_0067a660_005A2A50(unsigned** g, Args_005A2A50* a, int n);
 extern char FUN_0067a7d0_005A2A50(unsigned** g, Args_005A2A50* a, const char* name, int n);
 extern int FUN_009f0543_005A2A50(int c);
 extern float ParseFloat_0067BBA0_005A2A50(void* a);
 extern unsigned* DAT_00b22d2c_005A2A50;
 extern unsigned* DAT_00b22d30_005A2A50;
-extern char DAT_00b024f4_005A2A50;
 #pragma code_seg(".text$005A2A50")
 void __stdcall FUN_005a2a50_005A2A50(Args_005A2A50* a1, Parser_005A2A50* a2)
 {
-    char err[0x1c];
     char* base = (char*)a2 + 0x430;
     StrB_005A2A50* q = base ? (StrB_005A2A50*)((char*)a2 + 0x434) : 0;
     char* qb = q->b;
     if (q->e - qb == 0 && memcmp(qb, "", 0) == 0) {
-        FUN_0067a250_005A2A50(err, "Not in effects block");
-        FUN_009ef84f_005A2A50(err, &DAT_00b024f4_005A2A50);
+        throw nSCRes::cParseError("Not in effects block");
     }
     FUN_0067a660_005A2A50(&DAT_00b22d2c_005A2A50, a1, 0);
     if ((unsigned)(DAT_00b22d30_005A2A50 - DAT_00b22d2c_005A2A50) > 0) {
-        FUN_0067a250_005A2A50(err, "sound description unimplemented");
-        FUN_009ef84f_005A2A50(err, &DAT_00b024f4_005A2A50);
+        throw nSCRes::cParseError("sound description unimplemented");
     }
     void* m = operator new(0x1c);
     SD_005A2A50* d = m ? ((Mem_005A2A50*)m)->FUN_005be300() : 0;
@@ -65,8 +60,7 @@ void __stdcall FUN_005a2a50_005A2A50(Args_005A2A50* a1, Parser_005A2A50* a2)
             if (map->FUN_005a12e0((StrB_005A2A50*)&t) != map->hdr) {
                 d->f10 = *map->FUN_0059f980((StrB_005A2A50*)&t);
             } else {
-                FUN_0067a250_005A2A50(err, "Unknown sound %s", *(int*)(a1->b + *DAT_00b22d2c_005A2A50 * 20 + 4));
-                FUN_009ef84f_005A2A50(err, &DAT_00b024f4_005A2A50);
+                throw nSCRes::cParseError("Unknown sound %s", *(int*)(a1->b + *DAT_00b22d2c_005A2A50 * 20 + 4));
             }
         }
         {
@@ -84,7 +78,6 @@ void __stdcall FUN_005a2a50_005A2A50(Args_005A2A50* a1, Parser_005A2A50* a2)
             return;
         }
     }
-    FUN_0067a250_005A2A50(err, "Need at least -name for anonymous soundEffect");
-    FUN_009ef84f_005A2A50(err, &DAT_00b024f4_005A2A50);
+    throw nSCRes::cParseError("Need at least -name for anonymous soundEffect");
 }
 #pragma code_seg()

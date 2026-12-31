@@ -1,22 +1,11 @@
 #include "gzcom.h"
+#include "cParseError.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZMessageServer2.h"
 
 namespace nSCRes
 {
-// thrown by the parse functions when the text is not a number (0x1c bytes)
-class cParseError
-{
-public:
-	cParseError(const cParseError &src);
-	~cParseError();                                                              // 0x005998C0
-
-private:
-	uint32_t field_0x00, field_0x04;
-	cRZString message;                     // +0x08
-};
-
 bool ParseBool(const cRZString &text);                                               // 0x0067BCD0
 int ParseInt(const cRZString &text);                                                 // 0x0067BC00
 float ParseFloat(const cRZString &text);                                             // 0x0067BBA0

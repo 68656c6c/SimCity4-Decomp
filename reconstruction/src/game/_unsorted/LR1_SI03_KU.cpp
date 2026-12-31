@@ -1,23 +1,11 @@
 #include <string>
 #include <ctype.h>
+#include "cParseError.h"
 #include "cRZString.h"
 // The game's STLport copies char* ranges with a __copy byte loop, not memmove.
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "gzcom.h"
-#include "cIGZExceptionBase.h"
 
-namespace nSCRes
-{
-class cParseError : public cIGZExceptionBase   // vtable 0x00AA0328
-{
-public:
-	cParseError(const char *format, ...);     // 0x0067A250
-	cParseError(const cParseError &other);    // 0x0059BD70
-	~cParseError();                           // 0x005998C0
-	int code;            // 0x04
-	cRZString message;   // 0x08
-};
-}
 using nSCRes::cParseError;
 
 struct cParserUnknown_00677B90

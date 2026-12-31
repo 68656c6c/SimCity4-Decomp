@@ -3,3 +3,7 @@ S ??_C@_09GHJBAEDB@epicenter?$AA@ .rdata$00AA056C
 S ??_C@_09HLHLDFFC@epicentre?$AA@ .rdata$00AA0578
 S ??_C@_0BN@BMKCAKOH@unknown?5light?5definition?3?5?$CFs?$AA@ .rdata$00AA0584
 R ??_C@_0BF@JKBPIMB@Not?5in?5effects?5block?$AA@
+R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
+R __CTA2?AVcParseError@nSCRes@@
+R __TI2?AVcParseError@nSCRes@@

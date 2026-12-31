@@ -1,9 +1,6 @@
+#include "cParseError.h"
 struct Tok836g_00596810 { int a; int b; int c[3]; };
 struct Vec836g_00596810 { Tok836g_00596810 *b, *e; };
-struct Err836g_00596810 { char d[0x1a]; };
-void __cdecl ParseError_0067a250_00596810(Err836g_00596810 *e, const char *msg);
-__declspec(noreturn) void __stdcall Throw_009ef84f_00596810(void *o, void *ti);
-extern char DAT_00b024f4_00596810[];
 unsigned __cdecl ParseUint_0067bc70_00596810(Tok836g_00596810 *t);
 struct Ref836g_00596810 { virtual void v0_00596810(); virtual void AddRef(); virtual void Release(); virtual void M0C(int); };
 struct Svc836g_00596810 {
@@ -25,15 +22,11 @@ void This836g_00596810::Parse(Vec836g_00596810 *args, Ctx836g_00596810 *ctx)
     Tok836g_00596810 *t = args->b;
     if (args->e - t != 3)
     {
-        Err836g_00596810 e;
-        ParseError_0067a250_00596810(&e, "Wrong number of arguments");
-        Throw_009ef84f_00596810(&e, DAT_00b024f4_00596810);
+        throw nSCRes::cParseError("Wrong number of arguments");
     }
     if (ctx->f94)
     {
-        Err836g_00596810 e;
-        ParseError_0067a250_00596810(&e, "Can't nest resource blocks");
-        Throw_009ef84f_00596810(&e, DAT_00b024f4_00596810);
+        throw nSCRes::cParseError("Can't nest resource blocks");
     }
     if (ctx->fa4)
     {

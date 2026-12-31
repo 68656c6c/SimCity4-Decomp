@@ -1,1 +1,5 @@
 # COMDATs of src/game/anonymous_namespace/GM1770_0059BF10_MU.cpp placed at their original addresses (tools/check.py)
+R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
+R __CTA2?AVcParseError@nSCRes@@
+R __TI2?AVcParseError@nSCRes@@

@@ -1,3 +1,4 @@
+#include "cParseError.h"
 struct Token_00596AB0 { char d[0x14]; };
 struct Args_00596AB0 { Token_00596AB0 *b; Token_00596AB0 *e; };
 struct IdxVec_00596AB0 { int *b; };
@@ -9,10 +10,6 @@ struct ResKey_00596AB0 { unsigned t; unsigned g; unsigned i; };
 struct Res_00596AB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Set(int v); };
 struct ResMgr_00596AB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(ResKey_00596AB0 *k, unsigned iid, Res_00596AB0 **out, int, int); };
 extern ResMgr_00596AB0 *DAT_00b43ca8_00596AB0;
-struct ParseErr_00596AB0 { int d[7]; };
-void FUN_0067a250_00596AB0(ParseErr_00596AB0 *e, const char *fmt, unsigned id);
-extern "C" __declspec(noreturn) void __stdcall FUN_009ef84f_00596AB0(void *, void *);
-extern char DAT_00b024f4_00596AB0;
 struct Ctx_00596AB0 { char unknown_0x00[0x90]; int fx; };
 struct cLoadResourceCommand_00596AB0 { void Parse(Args_00596AB0 *a, Ctx_00596AB0 *c); };
 #pragma code_seg(".text$00596AB0")
@@ -48,9 +45,7 @@ void cLoadResourceCommand_00596AB0::Parse(Args_00596AB0 *a, Ctx_00596AB0 *c)
         }
     }
     {
-        ParseErr_00596AB0 e;
-        FUN_0067a250_00596AB0(&e, "Effects resource 0x%08x not found\n", id);
-        FUN_009ef84f_00596AB0(&e, &DAT_00b024f4_00596AB0);
+        throw nSCRes::cParseError("Effects resource 0x%08x not found\n", id);
     }
 }
 #pragma code_seg()

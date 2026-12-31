@@ -1,10 +1,9 @@
+#include "cParseError.h"
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 #pragma intrinsic(memcmp)
-__declspec(noreturn) void __stdcall CxxThrow_005A30B0(void*, void*);
 #include <vector>
 #include <string>
 #include "cRZString.h"
-struct Err_005A30B0 { int a[7]; };
 typedef std::vector<cRZString> Args_005A30B0;
 typedef std::vector<unsigned long> UV_005A30B0;
 struct Flt5A3_005A30B0 { float v; __forceinline Flt5A3_005A30B0& operator=(float x) { v = x; return *this; } __forceinline operator float() const { return v; } };
@@ -19,8 +18,6 @@ struct cDesc_005A30B0 {
 };
 struct cParser_005A30B0 { char pad[0x430]; cRZString state; unsigned AddAnonDescription(Args_005A30B0*, cDesc_005A30B0*, int); };
 extern UV_005A30B0 gIdx_005A30B0;
-extern char gErrType_005A30B0;
-void __cdecl ErrCtor_005A30B0(Err_005A30B0*, const char*, ...);
 void __cdecl FindNonSwitch_005A30B0(UV_005A30B0*, Args_005A30B0*, int);
 char __cdecl FindSwitch_005A30B0(UV_005A30B0*, Args_005A30B0*, const char*, int);
 float __cdecl ParseFloat_005A30B0(const cRZString&);
@@ -32,9 +29,7 @@ __forceinline int IntArg_005A30B0(const cRZString& s, int lo, int hi)
     int v = ParseInt_005A30B0(s);
     if (v < lo || v > hi)
     {
-        Err_005A30B0 e;
-        ErrCtor_005A30B0(&e, "argument out of range: expecting [%d..%d], got %d", lo, hi, v);
-        CxxThrow_005A30B0(&e, &gErrType_005A30B0);
+        throw nSCRes::cParseError("argument out of range: expecting [%d..%d], got %d", lo, hi, v);
     }
     return v;
 }
@@ -45,9 +40,7 @@ void __stdcall FUN_005a30b0_005A30B0(Args_005A30B0* args, cParser_005A30B0* pars
     std::string* s = &parser->state;
     if (*s == "")
     {
-        Err_005A30B0 e;
-        ErrCtor_005A30B0(&e, "Not in effects block");
-        CxxThrow_005A30B0(&e, &gErrType_005A30B0);
+        throw nSCRes::cParseError("Not in effects block");
     }
     FindNonSwitch_005A30B0(&gIdx_005A30B0, args, 0);
     cDesc_005A30B0* d = new cDesc_005A30B0;
@@ -139,9 +132,7 @@ void __stdcall FUN_005a30b0_005A30B0(Args_005A30B0* args, cParser_005A30B0* pars
     {
         if (!any)
         {
-            Err_005A30B0 e;
-            ErrCtor_005A30B0(&e, "Need some options for anonymous scrubber effect");
-            CxxThrow_005A30B0(&e, &gErrType_005A30B0);
+            throw nSCRes::cParseError("Need some options for anonymous scrubber effect");
         }
     }
     if (FindSwitch_005A30B0(&gIdx_005A30B0, args, "noNetworks", 0))

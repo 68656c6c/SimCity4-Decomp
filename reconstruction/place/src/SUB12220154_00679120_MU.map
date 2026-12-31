@@ -11,3 +11,7 @@ R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
 R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
 R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
 R ?_M_insert@?$hashtable@U?$pair@QBDH@_STL@@PBDUNameHash_679120_00679120@@U?$_Select1st@U?$pair@QBDH@_STL@@@2@UNameEqual_679120_00679120@@V?$allocator@U?$pair@QBDH@_STL@@@2@@_STL@@QAEAAU?$pair@QBDH@2@ABU32@@Z
+R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
+R __CTA2?AVcParseError@nSCRes@@
+R __TI2?AVcParseError@nSCRes@@

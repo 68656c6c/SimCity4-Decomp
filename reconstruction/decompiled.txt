@@ -24807,8 +24807,8 @@
 0071E030 A1 text  # ?clear@?$_List_base@UE_0071E030@@V?$allocator@UE_0071E030@@@_STL@@@_STL@@QAEXXZ  src/game/std/GM1550_0071E030_M.cpp
 00497120 58 text  # ?FUN_00497120_00497120@@YAXPAUUVec_00497120@@HPAUObj497120_00497120@@HHHHHHH@Z  src/game/std/GM1553_00497120_MU.cpp
 005D8A00 ED text  # ?F@Mgr5_005D8A00@@UAE_NXZ  src/game/cSC4GlyphTextureManager/GM1553_005D8A00_MU.cpp
-0067A180 C9 text  # ??0ParseError_0067A180_0067A180@@QAA@HPBDZZ  src/game/nSCRes/GM1553_0067A180_MU.cpp
-00AA0328 4 rdata  # ??_7ParseError_0067A180_0067A180@@6B@  src/game/nSCRes/GM1553_0067A180_MU.cpp
+0067A180 C9 text  # ??0cParseError@nSCRes@@QAA@IPBDZZ  src/game/nSCRes/GM1553_0067A180_MU.cpp
+00AA0328 4 rdata  # ??_7cParseError@nSCRes@@6B@  src/game/nSCRes/GM1553_0067A180_MU.cpp
 00813C50 5E text  # ?F@T373f_00813C50@@QAEXPAURZ373f_00813C50@@@Z  src/game/_unsorted/GM1553_00813C50_MU.cpp
 00505410 70 text  # ?GetSourceBuildingCountForAutomataGroup@cSC4AutomataManager_00505410@@QAEHH@Z  src/game/cSC4AutomataManager/GM1555_00505410_MU.cpp
 006A3A20 22D text  # ?Shutdown@cSC4DemandSimulator_6A3A20_006A3A20@@QAE_NXZ  src/game/cSC4DemandSimulator/GM1555_006A3A20_MU.cpp
@@ -25211,7 +25211,7 @@
 0081FA60 E6 text  # ?IsReadableAndOrWritable@G235_0081FA60_0081FA60@@QAEHII@Z  src/game/_unsorted/GM1655_0081FA60_MU.cpp
 005066B0 19A text  # ?Init@cSC4AutomataManager_005066B0@@QAE_NXZ  src/game/cSC4AutomataManager/GM1656_005066B0_M.cpp
 0061FD10 14B text  # ?Init@S_0061FD10_0061FD10@@QAE_NXZ  src/game/cSC4NetworkPreview/GM1656_0061FD10_MU.cpp
-0067A250 C9 text  # ??0ParseError_0067A250_0067A250_0067A250@@QAA@PBDZZ  src/game/nSCRes/GM1656_0067A250_MU.cpp
+0067A250 C9 text  # ??0cParseError@nSCRes@@QAA@PBDZZ  src/game/nSCRes/GM1656_0067A250_MU.cpp
 0049CC60 12D text  # ?PlaceOcc85_0049CC60@@YAXIPBUPt85_0049CC60@@M_NPAPAUOcc85_0049CC60@@@Z  src/game/cSC4ObliterateCity/GM1657_0049CC60_MU.cpp
 005E4D60 11B text  # ?G287_f_005E4D60@@YAXPAUG287_Img_005E4D60@@HH@Z  src/game/cSC4MapUtilities/GM1657_005E4D60_MU.cpp
 00762D30 13D text  # ?DoWinProcMessage@Sub_762_00762D30@@QAE_NPAUIWin_762_00762D30@@PAUMsg_762_00762D30@@@Z  src/game/cSC4AdvisorPopupTracker/GM1657_00762D30_MU.cpp

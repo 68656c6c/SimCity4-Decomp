@@ -1,24 +1,9 @@
 #include <string>
 #include <math.h>
 #include <ctype.h>
+#include "cParseError.h"
 #include "cRZString.h"
 
-class cIGZExceptionBase                                         // name from the type descriptor 0x00B0A528
-{
-public:
-	virtual ~cIGZExceptionBase() {}
-};
-namespace nSCRes
-{
-class cParseError : public cIGZExceptionBase                    // 0x1c bytes, name from the type descriptor 0x00B0A548
-{
-public:
-	cParseError(const char *format, ...);                       // 0x0067A250
-	virtual ~cParseError();
-	int code;                                                   // +0x04
-	cRZString message;                                          // +0x08
-};
-}
 double EvalParentheses(const char **text);                      // 0x0067AC30
 void EvalTwoArguments(const char **text, double *first, double *second);   // 0x0067BAE0
 double EvalPositiveConstant(const char **text);                 // 0x00679DA0

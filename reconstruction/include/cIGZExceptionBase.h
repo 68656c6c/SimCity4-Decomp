@@ -4,8 +4,9 @@
 class cIGZExceptionBase
 {
 public:
+	cIGZExceptionBase() {}
 	cIGZExceptionBase(const cIGZExceptionBase &other); // 0x596740
-	virtual const char *What() const;				  // 0x517F70
+	virtual const char *What() const = 0;
 };
 
 #endif

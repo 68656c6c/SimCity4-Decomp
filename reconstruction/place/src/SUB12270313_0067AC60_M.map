@@ -40,10 +40,6 @@ R ??_C@_03KHJOGHMM@exp?$AA@
 R ??_C@_04EIAKFFMI@sqrt?$AA@
 R __real@3ff0000000000000
 R ??_C@_02OAHAJOFD@pi?$AA@
-R ??0cIGZExceptionBase@@QAE@ABV0@@Z
-R ??0cParseError@nSCRes@@QAE@ABV01@@Z
 R ??_7cIGZString@@6B@
-R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@IIABV?$allocator@D@1@@Z
 R ??_C@_0N@GOPDCEEB@basic_string?$AA@
-R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
 N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F

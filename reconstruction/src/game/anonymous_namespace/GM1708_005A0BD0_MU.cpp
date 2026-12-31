@@ -1,3 +1,4 @@
+#include "cParseError.h"
 struct Q12_005A0BD0_005A0BD0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void b0_005A0BD0(); virtual void b1_005A0BD0(); virtual char v6(char*, int); };
 struct Rec_005A0BD0_005A0BD0 { char* p; int a; int b; int tag; char pad[0x54]; short w; char unknown_0x66[6]; };
 struct TC_005997b0_1_005A0BD0_005A0BD0 { void FUN_005997b0(); };
@@ -10,12 +11,9 @@ struct Obj0_005A0BD0_005A0BD0 {
     TC_0059edc0_1_005A0BD0_005A0BD0 vec; char pad_0x458[0x4a0 - 0x458]; short w;
 };
 extern int* DAT_00b22d2c_005A0BD0_005A0BD0;
-extern char DAT_00b024f4_005A0BD0_005A0BD0;
-void __cdecl FUN_0067a250_005A0BD0_005A0BD0(void*, const char*, ...);
 void __cdecl FUN_0067a660_005A0BD0_005A0BD0(int**, int*, int);
 void RZSTLFree(void *block);
 inline void FreeRec_005A0BD0_005A0BD0(Rec_005A0BD0_005A0BD0* r) { if (r->p) RZSTLFree(r->p); }
-void __stdcall __CxxThrowException_8(void*, void*);
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 extern "C" unsigned int __cdecl strlen(const char*);
 #pragma intrinsic(memcmp, strlen)
@@ -23,15 +21,13 @@ extern char DAT_00a80bf0_005A0BD0_005A0BD0[];
 #pragma code_seg(".text$005A0BD0")
 void __stdcall FUN_005a0bd0_005A0BD0_005A0BD0(int* a1, Obj0_005A0BD0_005A0BD0* o)
 {
-    char exc[28];
     Rec_005A0BD0_005A0BD0 rec;
     char* base = (char*)o + 0x430;
     char** s = base ? (char**)((char*)o + 0x434) : 0;
     char* sb = s[0];
     if ((unsigned)(s[1] - sb) == 0 && memcmp(sb, DAT_00a80bf0_005A0BD0_005A0BD0, s[1] - sb) == 0)
     {
-        FUN_0067a250_005A0BD0_005A0BD0(exc, "Not in effects block");
-        __CxxThrowException_8(exc, &DAT_00b024f4_005A0BD0_005A0BD0);
+        throw nSCRes::cParseError("Not in effects block");
     }
     FUN_0067a660_005A0BD0_005A0BD0(&DAT_00b22d2c_005A0BD0_005A0BD0, a1, 1);
     char* name = *(char**)(*(char**)a1 + *DAT_00b22d2c_005A0BD0_005A0BD0 * 0x14 + 4);
@@ -40,8 +36,7 @@ void __stdcall FUN_005a0bd0_005A0BD0_005A0BD0(int* a1, Obj0_005A0BD0_005A0BD0* o
     {
         if (!c_16->v6(name, 0))
         {
-            FUN_0067a250_005A0BD0_005A0BD0(exc, "Unknown visual effect: %s", name);
-            __CxxThrowException_8(exc, &DAT_00b024f4_005A0BD0_005A0BD0);
+            throw nSCRes::cParseError("Unknown visual effect: %s", name);
         }
     }
     ((TC_005997b0_1_005A0BD0_005A0BD0*)&rec)->FUN_005997b0();
@@ -70,9 +65,3 @@ void __stdcall FUN_005a0bd0_005A0BD0_005A0BD0(int* a1, Obj0_005A0BD0_005A0BD0* o
     }
 }
 #pragma code_seg()
-
-
-
-
-
-

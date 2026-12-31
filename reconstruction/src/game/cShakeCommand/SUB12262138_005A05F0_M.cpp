@@ -2,21 +2,9 @@
 #include <string>
 // codegen-only: the original calls this constructor (0x408050) here, cl expands the header's version; plain form tested
 namespace std { template <> basic_string<char, char_traits<char>, allocator<char> >::basic_string(); }
+#include "cParseError.h"
 #include "cRZString.h"
-#include "cIGZExceptionBase.h"
 
-namespace nSCRes
-{
-class cParseError : public cIGZExceptionBase // vtable 0xAA0328
-{
-public:
-    cParseError(const char *format, ...);  // 0x67A250
-    cParseError(const cParseError &other); // 0x59BD70
-    ~cParseError();                        // 0x5998C0
-    int code;          // +0x04
-    cRZString message; // +0x08
-};
-}
 using nSCRes::cParseError;
 typedef std::vector<cRZString> ArgumentList;
 typedef std::vector<unsigned long> IndexList;

@@ -33,3 +33,7 @@ R ?_M_clear@?$vector@URec_005A0120@@V?$allocator@URec_005A0120@@@_STL@@@_STL@@IA
 R __real@3f000000
 R ??_C@_0BF@JKBPIMB@Not?5in?5effects?5block?$AA@
 R ??_C@_00CNPNBAHC@?$AA@
+R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
+R __CTA2?AVcParseError@nSCRes@@
+R __TI2?AVcParseError@nSCRes@@

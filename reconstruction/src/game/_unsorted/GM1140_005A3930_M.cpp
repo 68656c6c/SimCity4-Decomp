@@ -1,16 +1,13 @@
+#include "cParseError.h"
 #pragma intrinsic(memcmp)
 extern "C" int memcmp(const void*,const void*,unsigned);
 struct ArgV { char s[20]; };
 struct Args { ArgV* b; };
-struct PErr { char s[0x1c]; };
 struct Desc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void AddRef(); virtual void Release(); int p4[2]; int mc; char m10; char pad_0x11[3]; float m14; };
 struct DescRaw { Desc* Ctor(); };
 struct Parser { char pad_u1[0x430]; void Add(Args*,Desc*,int); };
 extern unsigned* DAT_00b22d2c;
 extern char DAT_00a80bf0[];
-extern char DAT_00b024f4[];
-extern "C" void FUN_0067a250(PErr*,const char*,...);
-extern "C" __declspec(noreturn) void __stdcall FUN_009ef84f(void*,void*);
 extern "C" void FUN_0067a660(unsigned**,Args*,int);
 extern "C" char FUN_0067a7d0(unsigned**,Args*,const char*,int);
 extern "C" float ParseFloat_0067BBA0(ArgV*);
@@ -18,7 +15,6 @@ extern "C" int ParseInt_0067BC00(ArgV*);
 #pragma code_seg(".text$005A3930")
 void __stdcall FUN_005a3930(Args* a, Parser* ps)
 {
-    PErr err;
     Desc* d;
     void* mem;
     long v;
@@ -26,8 +22,7 @@ void __stdcall FUN_005a3930(Args* a, Parser* ps)
     char* sb = (char*)s[0];
     if ((unsigned)(s[1] - s[0]) == 0 && memcmp(sb, DAT_00a80bf0, s[1] - s[0]) == 0)
     {
-        FUN_0067a250(&err, "Not in effects block");
-        FUN_009ef84f(&err, DAT_00b024f4);
+        throw nSCRes::cParseError("Not in effects block");
     }
     FUN_0067a660(&DAT_00b22d2c, a, 0);
     mem = operator new(0x18);
@@ -78,17 +73,8 @@ void __stdcall FUN_005a3930(Args* a, Parser* ps)
     }
     return;
     bad1:
-    FUN_0067a250(&err, "argument out of range: expecting [%d..%d], got %d", 1, 5, v);
-    FUN_009ef84f(&err, DAT_00b024f4);
+    throw nSCRes::cParseError("argument out of range: expecting [%d..%d], got %d", 1, 5, v);
     bad2:
-    FUN_0067a250(&err, "argument out of range: expecting [%d..%d], got %d", 0, 3, v);
-    FUN_009ef84f(&err, DAT_00b024f4);
+    throw nSCRes::cParseError("argument out of range: expecting [%d..%d], got %d", 0, 3, v);
 }
 #pragma code_seg()
-
-
-
-
-
-
-

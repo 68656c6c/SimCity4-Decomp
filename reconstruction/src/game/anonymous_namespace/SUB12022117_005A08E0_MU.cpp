@@ -1,4 +1,5 @@
 #include <string.h>
+#include "cParseError.h"
 #pragma intrinsic(memcmp, strlen)
 void RZSTLFree(void *block);
 struct StdStr_005A08E0 {
@@ -17,13 +18,9 @@ struct Args_005A08E0 { Arg* b; Arg* e; };
 struct UVec_005A08E0 { unsigned* b; unsigned* e; unsigned* c; };
 extern UVec_005A08E0 g_b22d2c_005A08E0;
 extern const char g_a80bf0_005A08E0[];
-extern char g_b024f4_005A08E0[];
 void FindNonSwitchIndices_005A08E0(UVec_005A08E0*, Args_005A08E0*, int);
 bool FindSwitchArgumentIndices_005A08E0(UVec_005A08E0*, Args_005A08E0*, const char*, int);
 float ParseFloat_005A08E0(const Arg&);
-struct cParseError_005A08E0 { int d[7]; };
-void MakeParseError_005A08E0(cParseError_005A08E0*, const char*, ...);
-__declspec(noreturn) void __stdcall CxxThrow_005A08E0(void*, void*);
 struct Lights_005A08E0 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -42,18 +39,14 @@ void __stdcall ParseEffectLight_005A08E0(Args_005A08E0* args, Ctx_005A08E0* ctx)
     BaseB_005A08E0* bb = &ctx->blk;
     if (bb->e - bb->b == 0 &&memcmp(bb->b, g_a80bf0_005A08E0, 0) == 0)
     {
-        cParseError_005A08E0 err;
-        MakeParseError_005A08E0(&err, "Not in effects block");
-        CxxThrow_005A08E0(&err, g_b024f4_005A08E0);
+        throw nSCRes::cParseError("Not in effects block");
     }
     FindNonSwitchIndices_005A08E0(&g_b22d2c_005A08E0, args, 1);
     const char* name = args->b[*g_b22d2c_005A08E0.b].b;
     Lights_005A08E0* lights = ctx->lights;
     if (!(!lights || lights->Has(name, 0)))
     {
-        cParseError_005A08E0 err;
-        MakeParseError_005A08E0(&err, "unknown light definition: %s", name);
-        CxxThrow_005A08E0(&err, g_b024f4_005A08E0);
+        throw nSCRes::cParseError("unknown light definition: %s", name);
     }
     {
         Elem_005A08E0 el;

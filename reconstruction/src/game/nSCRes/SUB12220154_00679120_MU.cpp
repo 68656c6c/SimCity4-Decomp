@@ -2,13 +2,11 @@
 #include <vector>
 #include <hash_map>
 #include "cRZString.h"
+#include "cParseError.h"
 #pragma intrinsic(memcmp, strcmp)
-extern "C" __declspec(noreturn) void __stdcall Throw_679120_00679120(void *object, void *throwInfo);   // 0x009EF84F
-extern char g_b024f4_679120_00679120[];    // throw info of the parse error
 extern char g_aae8b0_679120_00679120[];    // 6-character command name that is never recorded
 extern char g_aaeb48_679120_00679120[];
 extern char g_aaeb60_679120_00679120[];
-struct ParseError_679120_00679120 { int d[7]; ParseError_679120_00679120(const char *fmt, ...); };   // 0x0067A250
 typedef std::vector<cRZString> Args_679120_00679120;
 void __cdecl FindBad_679120_00679120(std::vector<unsigned> &unused, const Args_679120_00679120 &args);   // 0x0067A040
 bool __cdecl CheckArgs_679120_00679120(const Args_679120_00679120 &args);                                // 0x00679E50
@@ -54,8 +52,7 @@ void cCommandParser_679120_00679120::ParseCommandArguments(Args_679120_00679120 
                 if (CheckArgs_679120_00679120(args)) {
                     std::vector<unsigned> unused;
                     FindBad_679120_00679120(unused, args);
-                    ParseError_679120_00679120 error(g_aaeb60_679120_00679120, args[unused[0]].data());
-                    Throw_679120_00679120(&error, g_b024f4_679120_00679120);
+                    throw nSCRes::cParseError(g_aaeb60_679120_00679120, args[unused[0]].data());
                 }
                 return;
             }
@@ -68,8 +65,7 @@ void cCommandParser_679120_00679120::ParseCommandArguments(Args_679120_00679120 
         return;
     }
     {
-        ParseError_679120_00679120 error(g_aaeb48_679120_00679120, args[0].data());
-        Throw_679120_00679120(&error, g_b024f4_679120_00679120);
+        throw nSCRes::cParseError(g_aaeb48_679120_00679120, args[0].data());
     }
 }
 #pragma code_seg()

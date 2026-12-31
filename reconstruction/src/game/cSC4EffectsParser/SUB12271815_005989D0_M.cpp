@@ -3,9 +3,9 @@
 #include <math.h>
 #include <string>
 #include <vector>
+#include "cParseError.h"
 #include "cRZString.h"
 #pragma intrinsic(sin, cos)
-#include "cIGZExceptionBase.h"
 
 struct cS3DVector3
 {
@@ -84,18 +84,6 @@ struct cS3DTransform
 	__forceinline void RotateZ(float angle) { rotation.RotateZ(angle); changeFlags |= 4; changeCount++; }
 };
 
-namespace nSCRes
-{
-class cParseError : public cIGZExceptionBase             // vtable 0x00AA0328
-{
-public:
-	cParseError(const char *format, ...);                // 0x0067A250
-	cParseError(const cParseError &other);               // 0x0059BD70
-	~cParseError();                                      // 0x005998C0
-	int code;                                            // +0x04
-	cRZString message;                                   // +0x08
-};
-}
 using nSCRes::cParseError;
 
 typedef std::vector<cRZString> tArgumentList;

@@ -2,9 +2,7 @@
 #include <vector>
 #include <algorithm>
 #include <ctype.h>
-void __cdecl G1778_Exc_0067A250_0059FF40(void *ex, const char *msg);
-extern "C" __declspec(noreturn) void __stdcall G1778_Throw_009EF84F_0059FF40(void *ex, void *ti);
-extern char DAT_00b024f4_0059FF40[];
+#include "cParseError.h"
 struct __declspec(novtable) G1778I_0059FF40_0059FF40 { virtual void q(); };
 struct G1778Arg_0059FF40_0059FF40 : G1778I_0059FF40_0059FF40, std::string { int rc; };
 unsigned __cdecl ParseUint_0067BC70_0059FF40(const G1778Arg_0059FF40_0059FF40 *a);
@@ -14,9 +12,7 @@ struct G1778Obj_0059FF40_0059FF40 { char unknown_0x00[0xc4]; G1778Tab_0059FF40_0
 void __stdcall F0059FF40_0059FF40(std::vector<G1778Arg_0059FF40_0059FF40> *args, G1778Obj_0059FF40_0059FF40 *o)
 {
     if (args->size() != 3) {
-        char ex[28];
-        G1778_Exc_0067A250_0059FF40(ex, "Wrong number of arguments");
-        G1778_Throw_009EF84F_0059FF40(ex, DAT_00b024f4_0059FF40);
+        throw nSCRes::cParseError("Wrong number of arguments");
     }
     std::string s((*args)[1]);
     char *e = s.end();

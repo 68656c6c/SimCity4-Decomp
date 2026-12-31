@@ -2,3 +2,7 @@
 S ??_C@_0BO@HHAPLMEK@Not?5in?5dynamic?5particle?5block?$AA@ .rdata$00AA011C
 S ??_C@_07FMDKBFIO@angular?$AA@ .rdata$00AA013C
 R ??_C@_00CNPNBAHC@?$AA@
+R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
+R __CTA2?AVcParseError@nSCRes@@
+R __TI2?AVcParseError@nSCRes@@

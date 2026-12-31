@@ -653,3 +653,5 @@ date	functions	old	new	original	grade	version
 2026-12-31	00540910	cSC4PathInfo_00540910	cSC4PathInfo	cSC4PathInfo	certain	4.cf51.3
 2026-12-31	005425C0	cSC4PathInfo_005425C0	cSC4PathInfo	cSC4PathInfo	certain	4.cf51.3
 2026-12-31	00542800	G91F_00542800	cSC4PathInfoFactory	cSC4PathInfoFactory	certain	4.cf51.3
+2026-12-31	0067A180	ParseError_0067A180_0067A180	cParseError	cParseError	certain	4.cf51.3
+2026-12-31	0067A250	ParseError_0067A250_0067A250_0067A250	cParseError	cParseError	certain	4.cf51.3

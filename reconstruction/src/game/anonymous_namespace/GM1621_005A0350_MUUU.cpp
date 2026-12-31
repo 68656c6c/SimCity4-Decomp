@@ -1,3 +1,4 @@
+#include "cParseError.h"
 extern "C" unsigned int __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
 struct F6Str_005A0350_005A0350_005A0350 { int vt; char* b; char* e; char* cap; int m10; };
@@ -25,20 +26,14 @@ struct F6Parser_005A0350_005A0350_005A0350 {
     short m4a0; char pad_0x4a2[0x4ac - 0x4a2]; char m4ac;
     void ParseOpts(F6Toks_005A0350_005A0350_005A0350* t, F6Rec_005A0350_005A0350_005A0350* r);
 };
-struct F6Err_005A0350_005A0350_005A0350 { char d[28]; };
-void __cdecl F6_ErrCtor_005A0350_005A0350_005A0350(F6Err_005A0350_005A0350_005A0350* e, const char* fmt, ...);
-__declspec(noreturn) void __stdcall F6_Throw_005A0350_005A0350_005A0350(void* o, void* ti);
 void F6_FindNonSwitch_005A0350_005A0350_005A0350(F6UVec_005A0350_005A0350_005A0350* v, F6Toks_005A0350_005A0350_005A0350* t, int n);
 void F6_Free_005A0350_005A0350_005A0350(void* p);
 extern F6UVec_005A0350_005A0350_005A0350 g_b22d2c_005A0350_005A0350_005A0350;
-extern char g_b024f4_005A0350_005A0350_005A0350;
 #pragma code_seg(".text$005A0350")
 void __stdcall F6_Parse_005A0350_005A0350_005A0350(F6Toks_005A0350_005A0350_005A0350* t, F6Parser_005A0350_005A0350_005A0350* p)
 {
     if (p->m434 == p->m438) {
-        F6Err_005A0350_005A0350_005A0350 e;
-        F6_ErrCtor_005A0350_005A0350_005A0350(&e, "Not in effects block");
-        F6_Throw_005A0350_005A0350_005A0350(&e, &g_b024f4_005A0350_005A0350_005A0350);
+        throw nSCRes::cParseError("Not in effects block");
     }
     F6_FindNonSwitch_005A0350_005A0350_005A0350(&g_b22d2c_005A0350_005A0350_005A0350, t, 1);
     const char* s = t->first[*g_b22d2c_005A0350_005A0350_005A0350.first].b;
@@ -54,7 +49,3 @@ void __stdcall F6_Parse_005A0350_005A0350_005A0350(F6Toks_005A0350_005A0350_005A
     if (rec.b) F6_Free_005A0350_005A0350_005A0350(rec.b);
 }
 #pragma code_seg()
-
-
-
-

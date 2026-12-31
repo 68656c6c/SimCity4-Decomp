@@ -1,11 +1,11 @@
-struct G13Exc { char b[0x1c]; };
-void __cdecl G13mk67a250(G13Exc *, char *);
-extern char G13ti[];
+#include "cParseError.h"
 extern char G13s[];
-void __declspec(noreturn) __stdcall G13Throw9ef84f(void *, void *);
 struct G13Cmd { void Parse(int); };
 #pragma code_seg(".text$00676030")
-void G13Cmd::Parse(int) { G13Exc e; G13mk67a250(&e, G13s); G13Throw9ef84f(&e, G13ti); }
+void G13Cmd::Parse(int)
+{
+    throw nSCRes::cParseError(G13s);
+}
 #pragma code_seg()
 struct G13Obj { virtual void v0(); virtual void AddRef(); virtual void Release(); int Count(int); };
 struct G13Main { char unknown_0x00[0x14]; void **lst; char unknown_0x18[0x14]; G13Obj *Find(); };

@@ -2,3 +2,7 @@
 S __real@4b400000 .rdata$00AAEBE8
 L __real@4b400000
 S ??_C@_0M@LDHNJJGJ@Bad?5integer?$AA@ .rdata$00AAEDB0
+R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
+R __CTA2?AVcParseError@nSCRes@@
+R __TI2?AVcParseError@nSCRes@@

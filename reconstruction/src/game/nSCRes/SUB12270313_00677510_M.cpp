@@ -113,6 +113,7 @@ public:
 	cParseError(const char *format, ...);     // 0x0067A250
 	cParseError(const cParseError &other);    // 0x0059BD70
 	~cParseError();                           // 0x005998C0
+	virtual const char *What() const;         // 0x00517F70
 	int code;            // 0x04
 	cRZString message;   // 0x08
 };

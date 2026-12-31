@@ -1,2 +1,6 @@
 # COMDATs of src/game/nSCRes/GM210_00676170_M.cpp placed at their original addresses (tools/check.py)
 R ??_C@_0BK@KNAOOCNO@wrong?5number?5of?5arguments?$AA@
+R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
+R __CTA2?AVcParseError@nSCRes@@
+R __TI2?AVcParseError@nSCRes@@

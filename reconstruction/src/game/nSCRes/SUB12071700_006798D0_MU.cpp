@@ -1,3 +1,4 @@
+#include "cParseError.h"
 #ifndef VP_
 #define VP_(a,b) a##b
 #endif
@@ -14,10 +15,7 @@ struct A2Tmp_006798D0 { void* vt; char* b; char* e; char* c; int x; void init(co
 struct A2Vec_006798D0 { A2Str_006798D0* first; A2Str_006798D0* last; A2Str_006798D0* end; void push_back(const void* s); };
 struct A2Parser_006798D0 { void ParseArgs(A2Vec_006798D0* v); };
 void __cdecl A2_free_006798D0(void* p);
-void __cdecl A2_PErr_006798D0(void* obj, const char* msg);
-__declspec(noreturn) void __stdcall A2_Throw_006798D0(void* obj, void* ti);
 unsigned __cdecl A2_ParseInt_006798D0(A2Str_006798D0* s);
-extern char A2_ti_b024f4_006798D0[];
 extern void* A2_vt_a80810_006798D0[];
 extern const char* A2_g_b0d08c_006798D0;
 #pragma code_seg(".text$006798D0")
@@ -26,9 +24,7 @@ void __stdcall A2_EvalParse_006798D0(A2Vec_006798D0* args, A2Parser_006798D0* pa
     A2Str_006798D0* a = args->first;
     if (3 != args->last - args->first)
     {
-        char err[0x1c];
-        A2_PErr_006798D0(err, "Wrong number of arguments");
-        A2_Throw_006798D0(err, A2_ti_b024f4_006798D0);
+        throw nSCRes::cParseError("Wrong number of arguments");
     }
     {
     A2Str_006798D0* a1 = &a[1];
