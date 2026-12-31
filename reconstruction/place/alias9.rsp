@@ -1,5 +1,3 @@
-"/alternatename:?A@cSC4NetworkOccupantWithPreBuiltModel_0061F480@@QAEXH@Z=?UpdateLighting@cSC4NetworkOccupant_0061BB60@@QAEXPAVcISC4Lighting_0061BB60@@@Z"
-"/alternatename:?A@cSC4ViewInputControlCityScroll_004B82A0@@QAEXXZ=?ReadTunableValues@cSC4ViewInputControlCityScroll_004B8220@@QAEXXZ"
 "/alternatename:?A@cSC4ViewInputControlLevelTerrain_004BDD80@@QAEXXZ=?Mark@C@@QAEXXZ"
 "/alternatename:?A@cSC4WinSnapshotTaker_007B6630@@QAE_NXZ=?IsMouseCaptured@cGZWin@@QAE_NXZ"
 "/alternatename:?A@cSTETerrainView3D_0075BFD0@@QAEXPAUG165_R_0075BFD0@@PAUG165_X_0075BFD0@@@Z=?DrawTerrainLayers@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@H@Z"
@@ -946,3 +944,5 @@
 "/alternatename:?AddTripNode@cSC4PathFinder@@AAEXHHEEMPAUcTripNode@@M_N@Z=?AddTripNode@cSC4PathFinder@@QAEXIIEEMPAUTripNode@@MD@Z"
 "/alternatename:?AddUndoDeletion_009C0A95@cGZWinTextEdit_009C0A95@@QAE_NPBUcTextEditCaret_009C0A95@@IPBDI@Z=?AddUndoDeletion@cGZWinTextEdit@@QAE_NPBUcTESel@@IPBDI@Z"
 "/alternatename:?AddUndoInsertion_009C07E1@cGZWinTextEdit_009C07E1@@QAE_NPBUcTESel_009C07E1@@IIIPBDI@Z=?AddUndoInsertion@cGZWinTextEdit@@QAE_NPBUcTESel@@IIIPBDI@Z"
+"/alternatename:?AddUntexturedSelection@cSC4NetworkPreview_006258C0@@QAEXPAHIPAMIH@Z=?AddUntexturedSelection@Preview_0820@@QAEXABUCellPos_0820@@HHHH@Z"
+"/alternatename:?AddUntexturedSelection_00620BC0@cSC4NetworkPreview_00620BC0@@QAEXPAHHHHH@Z=?AddUntexturedSelection@Preview_0820@@QAEXABUCellPos_0820@@HHHH@Z"

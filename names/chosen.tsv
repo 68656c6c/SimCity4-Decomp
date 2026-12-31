@@ -2187,3 +2187,60 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	009C9155	cGZWinListBox::Ext12	cGZWinListBox::RemoveScrollBar	cGZWinListBox::RemoveScrollBar	archive pair	likely	0.927	3.cf51.3
 2026-12-31	009D4720	cGZWinItems::DrawFrame	cGZWinItems::DrawLabelFrame	cGZWinPieMenu::DrawLabelFrame	archive pair	likely	0.927	3.cf51.3
 2026-12-31	009D4899	cGZWinItems::DrawItem	cGZWinItems::DrawFramedLabel	cGZWinPieMenu::DrawFramedLabel	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B1F1D	cGZWinPie::SetRect08	cGZGraph::SetGraphArea	cGZGraph::SetGraphArea	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009B1F2F	cGZWinPie::GetRect08	cGZGraph::GetGraphArea	cGZGraph::GetGraphArea	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B1F41	cGZWinPie::SetByte55	cGZGraph::SetBackgroundOutline	cGZGraph::SetBackgroundOutline	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009B1F4B	cGZWinPie::SetByte54	cGZGraph::SetBackgroundFill	cRZRadio::SetOnDemandState	archive, by position only	disputed		3.cf51.3
+2026-12-31	009B1F55	cGZWinPie::SetInt50	cGZGraph::SetBackgroundFillColor	cGZGraph::SetBackgroundFillColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009B1F5F	cGZWinPie::SetInt58	cGZGraph::SetBackgroundOutlineColor	cGZGraph::SetBackgroundOutlineColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009B1F69	cGZWinPie::SetBytes64_5C	cGZGraph::SetGraphAreaOutlineAndFill	cGZGraph::SetGraphAreaOutlineAndFill	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009B1F7A	cGZWinPie::SetInt68	cGZGraph::SetGraphAreaOutlineColor	cGZGraph::SetGraphAreaOutlineColor	archive pair, other name proposed	disputed	0.825	3.cf51.3
+2026-12-31	009B1F84	cGZWinPie::SetInt60	cGZGraph::SetGraphAreaFillColor	cGZGraph::SetGraphAreaFillColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009B1F8E	cGZWinPie::SetObject6C	cGZGraph::SetBackgroundPattern	cGZGraph::SetBackgroundPattern	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009B1FB5	cGZWinPie::SetObject70	cGZGraph::SetGraphBackgroundPattern	cGZGraph::SetGraphBackgroundPattern	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009B1FDC	cGZWinPie::SetFloat84	cGZGraph::SetAxisMinValue	cGZGraph::SetAxisMinValue	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B1FEE	cGZWinPie::SetFloat8C	cGZGraph::SetAxisMaxValue	cGZGraph::SetAxisMaxValue	archive pair, other name proposed	disputed	0.825	3.cf51.3
+2026-12-31	009B2000	cGZWinPie::SetInt0C4	cGZGraph::SetAxisZeroPosition	cGZGraph::SetAxisZeroPosition	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B2012	cGZWinPie::SetRectF4	cGZGraph::SetAxisLabelPosition	cGZGraph::SetAxisLabelPosition	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B202F	cGZWinPie::SetObject11C	cGZGraph::SetAxisLabelFont	cGZGraph::SetAxisLabelFont	archive pair, other name proposed	disputed	0.825	3.cf51.3
+2026-12-31	009B207B	cGZWinPie::SetInt13C	cGZGraph::SetAxisLabelRotation	cGZGraph::SetAxisLabelRotation	archive pair, other name proposed	disputed	0.825	3.cf51.3
+2026-12-31	009B208D	cGZWinPie::SetFlag75	cGZGraph::SetMajorTickUsage	cGZGraph::SetMajorTickUsage	archive pair, other name proposed	disputed	0.825	3.cf51.3
+2026-12-31	009B20A0	cGZWinPie::SetFloat94	cGZGraph::SetMajorTickSpacing	cGZGraph::SetMajorTickSpacing	archive pair, other name proposed	disputed	0.825	3.cf51.3
+2026-12-31	009B211A	cGZWinPie::SetFlag79	cGZGraph::SetMajorTickGridUsage	cGZGraph::SetMajorTickGridUsage	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B212D	cGZWinPie::SetByteA4	cGZGraph::SetMajorTickDecimalPlaces	cGZGraph::SetMajorTickDecimalPlaces	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B214F	cGZWinPie::SetIntA8	cGZGraph::SetMajorTickLength	cGZGraph::SetMajorTickLength	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B2161	cGZWinPie::SetFlag7D	cGZGraph::SetAxisTickTextDrawing	cGZGraph::SetAxisTickTextDrawing	archive pair, other name proposed	disputed	0.825	3.cf51.3
+2026-12-31	009B2174	cGZWinPie::SetObject12C	cGZGraph::SetAxisTickFont	cGZGraph::SetAxisTickFont	archive pair, other name proposed	disputed	0.825	3.cf51.3
+2026-12-31	009B21C0	cGZWinPie::SetFlag77	cGZGraph::SetMinorTickUsage	cGZGraph::SetMinorTickUsage	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B21D3	cGZWinPie::SetFloat9C	cGZGraph::SetMinorTickSpacing	cGZGraph::SetMinorTickSpacing	archive pair, other name proposed	disputed	0.825	3.cf51.3
+2026-12-31	009B2283	cGZWinPie::SetFlag7B	cGZGraph::SetMinorTickGridUsage	cGZGraph::SetMinorTickGridUsage	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B2296	cGZWinPie::SetIntB0	cGZGraph::SetMinorTickLength	cGZGraph::SetMinorTickLength	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B22A8	cGZWinPie::SetIntB8	cGZGraph::SetTickColor	cGZGraph::SetTickColor	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B22B5	cGZWinPie::SetRect30	cGZGraph::SetTitlePosition	cGZGraph::SetTitlePosition	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B22C7	cGZWinPie::SetObject40	cGZGraph::SetTitleFont	cGZGraph::SetTitleFont	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B2301	cGZWinPie::V174	cGZGraph::GetAutomaticAxisMinValue	cGZGraph::GetAutomaticAxisMinValue	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009B2333	cGZWinPie::V175	cGZGraph::GetAutomaticAxisMaxValue	cGZGraph::GetAutomaticAxisMaxValue	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009B23F6	cGZWinPie::V176	cGZGraph::GetAutomaticAxisMajorTickSpacing	cGZGraph::GetAutomaticAxisMajorTickSpacing	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009B2417	cGZWinPie::V177	cGZGraph::GetAutomaticAxisMinorTickSpacing	cGZGraph::GetAutomaticAxisMinorTickSpacing	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009B2568	cGZWinPie::V164	cGZGraph::GetHighestAxisValue	cGZGraph::GetHighestAxisValue	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009B2571	cGZWinPie::V165	cGZGraph::GetLowestAxisValue	cGZGraph::GetLowestAxisValue	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009B257A	cGZWinPie::V167	cGZGraph::WindowPixelToGraphPixel	cGZGraph::WindowPixelToGraphPixel	archive pair of a later round	disputed	0.544	3.cf51.3
+2026-12-31	009B25A5	cGZWinPie::V168	cGZGraph::GraphPixelToWindowPixel	cGZGraph::GraphPixelToWindowPixel	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009B293A	cPieWinD4F::Slot43	cGZLineGraph::DrawLine	cGZLineGraph::DrawLine	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009B387A	cGZWinPie::V171	cGZGraph::GetAutomaticTitleRect	cGZGraph::GetAutomaticTitleRect	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009B45CE	cPieWinD4_009B45CE::V155	cGZLineGraph::DrawTicks		nothing	none		3.cf51.3
+2026-12-31	009B4ECC	cPieWinBar_009B4ECC::V155	cGZBarGraph::DrawTicks		nothing	none		3.cf51.3
+2026-12-31	009B5FB1	cPieWinD4_009B5FB1::V157	cGZLineGraph::DrawGraphData	cGZGraph::SetBackgroundPattern	calls or slot order, class fits neighbours	none		3.cf51.3
+2026-12-31	009B63F8	cPieWinB2_009B63F8::V157	cGZScatterGraph::DrawGraphData	cGZScatterGraph::DrawGraphData	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009B695C	cGZWinPie::Slot48	cGZGraph::RemoveDynamicGraphObject	cGZGraph::RemoveDynamicGraphObject	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B6A64	cGZWinPie::Slot47	cGZGraph::AddDynamicGraphObject	cGZGraph::AddDynamicGraphObject	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009B8210	cPieWinLG_009B8210_009B8210::V151	cGZLineGraph::LoadDefaultFonts	cGZLineGraph::CompleteRedraw	archive pair, corrected since	none		3.cf51.3
+2026-12-31	009B8C07	cPieWinBar_009B8C07::V156	cGZBarGraph::DrawTickText		nothing	none		3.cf51.3
+2026-12-31	009B8F82	cPieWinBar::V164	cGZBarGraph::GetHighestAxisValue	cGZBarGraph::GetHighestAxisValue	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009B90D4	cPieWinBar::V165	cGZBarGraph::GetLowestAxisValue	cGZBarGraph::GetLowestAxisValue	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009B9226	cPieWinB2_009B9226::V151	cGZScatterGraph::LoadDefaultFonts	cGZScatterGraph::LoadDefaultFonts	64-bit Mac pair, other name proposed	open		3.cf51.3
+2026-12-31	009B92E4	cPieWinB2::V172	cGZScatterGraph::GetAutomaticGraphAreaRect	cGZScatterGraph::GetAutomaticGraphAreaRect	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009B946F	cPieWinC3_009B9226::V151	cGZPieGraph::LoadDefaultFonts	cGZPieGraph::CompleteRedraw	archive pair, corrected since	none		3.cf51.3
+2026-12-31	009B963D	cGZWinPie::Slot49	cGZGraph::AddMiscGraphTextInfo	cGZGraph::AddMiscGraphTextInfo	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009BA932	cGZWinPie::SetStringCC	cGZGraph::SetAxisLabel	cGZGraph::SetAxisLabel	archive pair, other name proposed	disputed	0.825	3.cf51.3
+2026-12-31	009BA967	cGZWinPie::SetString1C	cGZGraph::SetTitle	cGZGraph::SetTitle	archive pair, other name proposed	open	0.825	3.cf51.3

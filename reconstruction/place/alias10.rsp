@@ -1,5 +1,3 @@
-"/alternatename:?AddUntexturedSelection@cSC4NetworkPreview_006258C0@@QAEXPAHIPAMIH@Z=?AddUntexturedSelection@Preview_0820@@QAEXABUCellPos_0820@@HHHH@Z"
-"/alternatename:?AddUntexturedSelection_00620BC0@cSC4NetworkPreview_00620BC0@@QAEXPAHHHHH@Z=?AddUntexturedSelection@Preview_0820@@QAEXABUCellPos_0820@@HHHH@Z"
 "/alternatename:?AddValue_0068F190@@YAXPADDPAX@Z=?FUN_0068bee0_0068BEE0@@YAXPACCPAUX@@@Z"
 "/alternatename:?AddVertex@cMeshBuilder_008014D0@@QAEAAV1@ABUcS3DVector3@@@Z=?Add@G35N_L_00801380@@QAEPAU1@PBUcS3DVector3@@@Z"
 "/alternatename:?AddVertexToSolve@cSC4VertexHtConstraintSatisfier_006360C0@@QAEXIH@Z=?AddVertexToSolve@cSC4VertexHtConstraintSatisfier65F_0065FB60@@QAEXKH@Z"
@@ -832,3 +830,5 @@
 "/alternatename:?Assign_0044D3A0@G185S_00680E30@@QAEXPBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z"
 "/alternatename:?Assign_0044D3A0@G218Str_0067E0B0@@QAEXPBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z"
 "/alternatename:?Assign_0044D3A0@Str_005916C0_005916C0@@QAEXPBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z"
+"/alternatename:?Assign_0044d3a0@G162Str_0058B500@@QAEXPBD0@Z=?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z"
+"/alternatename:?Assign_00461210@G152E_00461190@@QAEXPAU1@@Z=??4?$vector@USX006D6880_006D6880@@U?$RZSTLAllocator@USX006D6880_006D6880@@@@@_STL@@QAEAAV01@ABV01@@Z"

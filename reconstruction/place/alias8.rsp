@@ -1,6 +1,3 @@
-"/alternatename:??8RowIter_009AD1E8@?$cRZSparseMatrix_009AD1E8@PAUcGridCellEntry_009AD1E8@@@@QBE_NABU01@@Z=??8RowIter@?$cRZSparseMatrix@PAX@@QBE_NABU01@@Z"
-"/alternatename:??8cGZPersistResourceKey@@QBE_NABU0@@Z=?Equals@cObj431_00431180@@QBEHPBH@Z"
-"/alternatename:??8cGZWinSize_0099EA70@@QBE_NABU0@@Z=?FUN_00798070@@YIIPAHH0@Z"
 "/alternatename:??8cKeyMessage@@UBE_NABVcIGZMessage2@@@Z=??8cCanvasMessage@@UBE_NABVcIGZMessage2@@@Z"
 "/alternatename:??8cMouseMessage@@UBE_NABVcIGZMessage2@@@Z=??8cCanvasMessage@@UBE_NABVcIGZMessage2@@@Z"
 "/alternatename:??8cRZPoint@@QBE_NABU0@@Z=?FUN_00798070@@YIIPAHH0@Z"
@@ -614,3 +611,5 @@
 "/alternatename:?A@V5EA550_005EA550@@QAEXH@Z=?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXI@Z"
 "/alternatename:?A@V_004F6620_004F6620@@QAE_NXZ=?F@Obj5BF0@@QAE_NXZ"
 "/alternatename:?A@cSC4AudioListener_004F1E50@@QAEXXZ=?_ReadTuningValues@cSC4AudioListener@@QAEXXZ"
+"/alternatename:?A@cSC4NetworkOccupantWithPreBuiltModel_0061F480@@QAEXH@Z=?UpdateLighting@cSC4NetworkOccupant_0061BB60@@QAEXPAVcISC4Lighting_0061BB60@@@Z"
+"/alternatename:?A@cSC4ViewInputControlCityScroll_004B82A0@@QAEXXZ=?ReadTunableValues@cSC4ViewInputControlCityScroll_004B8220@@QAEXXZ"

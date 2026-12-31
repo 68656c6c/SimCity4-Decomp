@@ -3155,6 +3155,7 @@ $L6758
 ??0MapQ@@QAE@XZ
 ??0MapZ@@QAE@XZ
 ??0Mat805_00805650@@QAE@XZ
+??0MiscGraphTextInfo@@QAE@XZ
 ??0Mm42E_0042E020@@QAE@XZ
 ??0ModelChange_007C9320@@QAE@PAUcIS3DModelInstance_007C9320@@DDPBUChangeData_007C9320@@PBUBox3_007C9320@@@Z
 ??0Msg509@@QAE@XZ
@@ -4289,8 +4290,6 @@ $L6758
 ??0cPathKeyList_0053E350@@QAE@ABU0@@Z
 ??0cPathLeg_005749E0@@QAE@ABU0@@Z
 ??0cPieFontKey@@QAE@PBD@Z
-??0cPieFontKey_009B8210_009B8210@@QAE@PBD@Z
-??0cPieFontKey_009B9226@@QAE@PBD@Z
 ??0cPieGraphWindow_0076D3D0@@QAE@XZ
 ??0cPieRect@@QAE@XZ
 ??0cPieShape@@QAE@XZ
@@ -30202,6 +30201,7 @@ $L6758
 ?DrawIndexedPrims@SC4DrawContext_005DCCF0@@QAEXHHPBG@Z
 ?DrawItem@cGZWinF2@@QAEXPAUcItemF2@@PAIHPAV?$vector@_NV?$allocator@_N@_STL@@@_STL@@H@Z
 ?DrawLayers_0075BEE0@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@@Z
+?DrawLine@cGZGraph@@UAE_NPAVcIGZBuffer@@HHHHHI@Z
 ?DrawLineClipped_007A79B0@@YA_NPAVcIGZBuffer@@HHHHIHPBUcRZRect@@@Z
 ?DrawLineImpl@@YAHHHHHHHHH@Z
 ?DrawLinePrim@@YA_NPAUcLineSurf@@HHHHIH@Z
@@ -30261,6 +30261,8 @@ $L6758
 ?DrawTerrainSurfaceRows_0075BA90@cSTETerrainView3D_0075BA90@@AAEXPAVSC4DrawContext_0075BA90@@ABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z
 ?DrawTextLine_00899AAB@cGZFont_00899AAB@@UAE_NPAXJJPBXKKKPBUcRZRect@@PAUcRZPoint@@@Z
 ?DrawTextParagraph_00899AAB@cGZFont_00899AAB@@UAE_NPAXABUcRZRect@@PBXKJKKPBU2@PAUcRZPoint@@@Z
+?DrawTickText@cGZGraph@@UAEXPAVcIGZBuffer@@H@Z
+?DrawTicks@cGZGraph@@UAEXPAVcIGZBuffer@@H@Z
 ?DrawTileNow@cSC4WinRegionView@@QAEXPAUcRegionTile@@@Z
 ?Draw_00484D40@G125E_00484D40_00484D40@@QAEXXZ
 ?Draw_0075CB50@G124T_007521C0@@QAEXHHH@Z
@@ -40320,6 +40322,7 @@ $L6758
 ?GetAutomataManagerForGroup@cSC4AutomataManager@@SAPAV1@I@Z
 ?GetAutomataMessageServer_0042C0E0@@YAPAVcIGZMessageServer2_0042C0E0@@XZ
 ?GetAutomata_0052AD00@cSC4CitySituationManager_0052AD00@@QAE_NABV?$vector@IV?$allocator@I@_STL@@@_STL@@AAV?$hash_set@PAVcISC4Automaton_0052AD00@@UAutomatonHash_0052AD00@@U?$equal_to@PAVcISC4Automaton_0052AD00@@@_STL@@V?$allocator@PAVcISC4Automaton_0052AD00@@@4@@3@@Z
+?GetAutomaticGraphAreaRect@cGZGraph@@UAEXAAUcRZRect@@@Z
 ?GetAutomatonClassID@cSC4OccupantGroupTemplate_00510690@@QAEIXZ
 ?GetAvailableResourceList@cGZPersistResourceManager@@UAEIPAPAVcIGZPersistResourceKeyList@@PAVcIGZPersistResourceKeyFilter@@@Z
 ?GetAvailableResourceListForType@cGZPersistResourceManager@@UAEIPAPAVcIGZPersistResourceKeyList@@I@Z
@@ -44620,6 +44623,7 @@ $L6758
 ?LoadConfiguration@cSC4WinLotConfigurationEditor_0049ACD0@@QAE_NABUcGZPersistResourceKey@@@Z
 ?LoadDefaultA_00459B20@@YA_NPAUIProps_00459B20@@@Z
 ?LoadDefaultB_00459B20@@YAXPAUIProps_00459B20@@@Z
+?LoadDefaultFonts@cGZGraph@@UAEXXZ
 ?LoadDialog_0047CC30@@YAPAVcIGZWin@@ABUcGZPersistResourceKey@@PAV1@I@Z
 ?LoadDialog_00480D10@@YAPAVcIGZWin@@ABUcGZPersistResourceKey@@PAV1@I@Z
 ?LoadDocument@cGZWinHTML@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABVcRZString@@@Z
@@ -48737,8 +48741,6 @@ $L6758
 ?RZGetNtfWinSvc@@YAPAUcNtfSvcPad2@@XZ
 ?RZGetPieFontSvc@@YAPAVcIGZPieFontSvc@@XZ
 ?RZGetPieFontSvc_00453A30@@YAPAVcIGZPieFontSvc_00453A30@@XZ
-?RZGetPieFontSvc_009B8210_009B8210@@YAPAVcIGZPieFontSvc_009B8210_009B8210@@XZ
-?RZGetPieFontSvc_009B9226@@YAPAVcIGZPieFontSvc_009B9226@@XZ
 ?RZGetProcAddress@@YA_NPAXPAPAUHINSTANCE__@@PBD@Z
 ?RZGetService000005A4_00438390@@YAPAVcIGZService5A4_00438390@@XZ
 ?RZGetService000005A4_0074A470@@YGPAVcIGZService000005A4_0074A470@@XZ
@@ -49040,8 +49042,6 @@ $L6758
 ?RZSTLFree_009393D4@@YAXPAX@Z
 ?RZSTLFree_0099AC7E@@YAXPAX@Z
 ?RZSTLFree_009B5FB1_009B7DE9@@YAXPAX@Z
-?RZSTLFree_009B8210_009B8210@@YAXPAX@Z
-?RZSTLFree_009B9226@@YAXPAX@Z
 ?RZSTLFree_00A7A610_00A7A610@@YAXPAX@Z
 ?RZSTLFree_00A7B1E0_00A7B1E0@@YAXPAX@Z
 ?RZSTLFree_00A7B240_00A7B240@@YAXPAX@Z
@@ -56055,8 +56055,6 @@ $L6758
 ?V13@cSCLua@@UAEHXZ
 ?V14@f104FileRd@@UAE_NPBUcGZPersistResourceKey@@PBVcIGZString@@H@Z
 ?V151@cGZWinPie@@UAEXXZ
-?V151@cGZWinPie_009B8210_009B8210@@UAEXXZ
-?V151@cGZWinPie_009B9226@@UAEXXZ
 ?V151@cPieWinB2@@UAEXXZ
 ?V151@cPieWinB2@@WCCM@AEXXZ
 ?V151@cPieWinC3@@UAEXXZ
@@ -56066,13 +56064,10 @@ $L6758
 ?V153@cGZWinPie@@UAEXPAVcIGZPieCanvas@@@Z
 ?V154@cGZWinPie@@UAEXPAVcIGZPieCanvas@@@Z
 ?V155@cGZWinPie@@UAEXPAVcIGZPieCanvas@@H@Z
-?V155@cGZWinPie_009B45CE@@UAEXPAVcIGZPieCanvas_009B45CE@@H@Z
-?V155@cGZWinPie_009B4ECC@@UAEXPAVcIGZPieCanvas_009B4ECC@@H@Z
 ?V155@cPieWinBar@@UAEXPAVcIGZPieCanvas@@H@Z
 ?V155@cPieWinD4@@UAEXPAVcIGZPieCanvas@@H@Z
 ?V156@cGZWinPie@@UAEXPAVcIGZPieCanvas@@H@Z
 ?V156@cGZWinPie_009B83CD@@UAEXPAVcIGZPieCanvas_009B83CD@@H@Z
-?V156@cGZWinPie_009B8C07@@UAEXPAVcIGZPieCanvas_009B8C07@@H@Z
 ?V156@cPieWinBar@@UAEXPAVcIGZPieCanvas@@H@Z
 ?V156@cPieWinD4@@UAEXPAVcIGZPieCanvas@@H@Z
 ?V157@cGZWinPie@@UAEXPAVcIGZPieCanvas@@@Z
@@ -59886,8 +59881,6 @@ $L6758
 ?c9988bf_00450350@G519K_00450350@@QAEPAUG519Obj_00450350@@XZ
 ?c@FilterBase785_0057C880@@QAEXXZ
 ?c@View684@@UAEXXZ
-?cRZStringVtbl_009B8210_009B8210@@3QBQAXB
-?cRZStringVtbl_009B9226@@3QBQAXB
 ?cRZString_vtbl_775BE0_00775BE0@@3PAXA
 ?c_00408A20@Q_005A21C0@@QAEXPBU1@@Z
 ?c_0059B530@E_0059B4E0@@QAEXPBU1@@Z
@@ -60953,6 +60946,7 @@ $L6758
 ?erase@?$list@PAUcBrowserEntryD_009A4B2E@@V?$allocator@PAUcBrowserEntryD_009A4B2E@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAUcBrowserEntryD_009A4B2E@@U?$_Nonconst_traits@PAUcBrowserEntryD_009A4B2E@@@_STL@@@2@U32@@Z
 ?erase@?$list@PAUcISC4Occupant_0069CCE0_0069CCE0@@U?$ServiceAllocator_0069CCE0_0069CCE0@PAUcISC4Occupant_0069CCE0_0069CCE0@@@@@_STL@@QAE?AU?$_List_iterator@PAUcISC4Occupant_0069CCE0_0069CCE0@@U?$_Nonconst_traits@PAUcISC4Occupant_0069CCE0_0069CCE0@@@_STL@@@2@U32@@Z
 ?erase@?$list@PAUcItemF2@@V?$allocator@PAUcItemF2@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAUcItemF2@@U?$_Nonconst_traits@PAUcItemF2@@@_STL@@@2@U32@@Z
+?erase@?$list@PAVDynamicGraphObject@@V?$allocator@PAVDynamicGraphObject@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVDynamicGraphObject@@U?$_Nonconst_traits@PAVDynamicGraphObject@@@_STL@@@2@U32@@Z
 ?erase@?$list@PAVcAccelItemF@@V?$allocator@PAVcAccelItemF@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcAccelItemF@@U?$_Nonconst_traits@PAVcAccelItemF@@@_STL@@@2@U32@@Z
 ?erase@?$list@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcHtmlCell@@U?$_Nonconst_traits@PAVcHtmlCell@@@_STL@@@2@U32@@Z
 ?erase@?$list@PAVcIBDDA72DDCell@@V?$allocator@PAVcIBDDA72DDCell@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcIBDDA72DDCell@@U?$_Nonconst_traits@PAVcIBDDA72DDCell@@@_STL@@@2@U32@@Z
@@ -72814,6 +72808,7 @@ $L6758
 ?push_back@?$list@PAUcISC4Occupant_0069CCE0_0069CCE0@@U?$ServiceAllocator_0069CCE0_0069CCE0@PAUcISC4Occupant_0069CCE0_0069CCE0@@@@@_STL@@QAEXABQAUcISC4Occupant_0069CCE0_0069CCE0@@@Z
 ?push_back@?$list@PAUcISC4PropOccupant_006F3B70@@V?$allocator@PAUcISC4PropOccupant_006F3B70@@@_STL@@@_STL@@QAEXABQAUcISC4PropOccupant_006F3B70@@@Z
 ?push_back@?$list@PAUcItemF2@@V?$allocator@PAUcItemF2@@@_STL@@@_STL@@QAEXABQAUcItemF2@@@Z
+?push_back@?$list@PAVDynamicGraphObject@@V?$allocator@PAVDynamicGraphObject@@@_STL@@@_STL@@QAEXABQAVDynamicGraphObject@@@Z
 ?push_back@?$list@PAVcAccelItemF@@V?$allocator@PAVcAccelItemF@@@_STL@@@_STL@@QAEXABQAVcAccelItemF@@@Z
 ?push_back@?$list@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAEXABQAVcHtmlCell@@@Z
 ?push_back@?$list@PAVcIBDDA72DDCell@@V?$allocator@PAVcIBDDA72DDCell@@@_STL@@@_STL@@QAEXABQAVcIBDDA72DDCell@@@Z
@@ -73127,7 +73122,7 @@ $L6758
 ?reload_data@cSC4AdvisorSystem_0041A4F0@@QAE_NXZ
 ?remove@?$list@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
 ?remove@?$list@PAV?$set@HULess_0065FDB0_0065FDB0@@V?$allocator@H@_STL@@@_STL@@V?$allocator@PAV?$set@HULess_0065FDB0_0065FDB0@@V?$allocator@H@_STL@@@_STL@@@2@@_STL@@QAEXABQAV?$set@HULess_0065FDB0_0065FDB0@@V?$allocator@H@_STL@@@2@@Z
-?remove@?$list@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAEXABQAVcHtmlCell@@@Z
+?remove@?$list@PAVDynamicGraphObject@@V?$allocator@PAVDynamicGraphObject@@@_STL@@@_STL@@QAEXABQAVDynamicGraphObject@@@Z
 ?remove@?$list@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@_STL@@@_STL@@QAEXABQAVcIGZMessageTarget@@@Z
 ?remove@?$list@PAVcIGZWin@@V?$allocator@PAVcIGZWin@@@_STL@@@_STL@@QAEXABQAVcIGZWin@@@Z
 ?remove@?$list@PAVcIGZWinFolder_009D75BB@@V?$allocator@PAVcIGZWinFolder_009D75BB@@@_STL@@@_STL@@QAEXABQAVcIGZWinFolder_009D75BB@@@Z

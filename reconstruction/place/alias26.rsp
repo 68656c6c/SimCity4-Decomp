@@ -1,3 +1,7 @@
+"/alternatename:?GetBuildingWealth_004D3500@@YAIPAUIOccW_004D3500@@@Z=?FUN_004d3260@@YAHPAUG210S_004D3260@@@Z"
+"/alternatename:?GetBuildingWealth_004D4FD0@@YAHPAVcISC4Lot_004D4FD0@@@Z=?FUN_004d3260@@YAHPAUG210S_004D3260@@@Z"
+"/alternatename:?GetBuildingWealth_004D5E30@@YAHPAVcISC4Lot_004D5E30@@@Z=?FUN_004d3260@@YAHPAUG210S_004D3260@@@Z"
+"/alternatename:?GetButtonToggleState_004C38D0@@YA_NPAVcIGZWin@@I@Z=?nsGZWinUtils_GetButtonToggleState@@YA_NPAVcIGZWin@@I@Z"
 "/alternatename:?GetCOMDirector945785@@YAPAVcRZCOMDllDirector@@XZ=?F00945785@tkS1@@QAEXXZ"
 "/alternatename:?GetCOMDirector9DA5FE@@YAPAVcRZCOMDllDirector@@XZ=?GetCOMDirector041740BA@@YAPAVcRZCOMDllDirector@@XZ"
 "/alternatename:?GetCOMDirectorFDB5CA17@@YAPAUcDirector_004F8F00@@XZ=?GetCOMDirectorFDB5CA17@@YAPAVcRZCOMDllDirector@@XZ"
@@ -819,5 +823,3 @@
 "/alternatename:?GetOccupantCurves_006FD970@cSC4ResidentialSimulator_006FD970@@QAEXPAVcISCPropertyHolder_006FD970@@PAVcSC4ResponseCurve_006FD970@@11_N@Z=?Get@ResSim_006FC400@@QAEXPAUIRes_006FC400@@PAUCurve_006FC400@@11_N@Z"
 "/alternatename:?GetOccupantEfficiencyRatings_006FD0F0@cSC4ResidentialSimulator_006FD0F0@@QAEXPAUcISC4Occupant_006FD0F0@@PAM1_N2@Z=?GetOccupantEfficiencyRatings@cSC4ResidentialSimulator_006F8710@@QAEXPAUOcc8710_006F8710@@PAM1_N2@Z"
 "/alternatename:?GetOccupantEfficiencyRatings_006FD260@cSC4ResidentialSimulator_006FD260@@QAEXPAVcISC4Occupant_006FD260@@PAVSC4Percentage_006FD260@@1_N2@Z=?GetOccupantEfficiencyRatings@cSC4ResidentialSimulator_006F8710@@QAEXPAUOcc8710_006F8710@@PAM1_N2@Z"
-"/alternatename:?GetOccupantEfficiencyRatings_006FD510@cSC4ResidentialSimulator_006FD510@@QAEXPAVcISC4Occupant_006FD510@@PAM1_N2@Z=?GetOccupantEfficiencyRatings@cSC4ResidentialSimulator_006F8710@@QAEXPAUOcc8710_006F8710@@PAM1_N2@Z"
-"/alternatename:?GetOccupantEfficiencyRatings_006FD970@cSC4ResidentialSimulator_006FD970@@QAEXPAVcISC4Occupant_006FD970@@PAVSC4Percentage_006FD970@@1_N2@Z=?GetOccupantEfficiencyRatings@cSC4ResidentialSimulator_006F8710@@QAEXPAUOcc8710_006F8710@@PAM1_N2@Z"

@@ -1,5 +1,3 @@
-"/alternatename:?Ctor@G107O_0064E340@@QAEPAXH@Z=??0cSC4PowerPoleOccupant_0064DB30@@QAE@XZ"
-"/alternatename:?Ctor@G107O_0067D8D0@@QAEPAU1@XZ=?F0067CBC0@@YIPAHPAH@Z"
 "/alternatename:?Ctor@G108O_005EDE90@@QAEPAU1@XZ=??0G1291_005ED0C0_005ED0C0@@QAE@XZ"
 "/alternatename:?Ctor@G109O_006BD6B0@@QAEPAU1@XZ=??0cRZMessage2Standard@@QAE@XZ"
 "/alternatename:?Ctor@G113M_00458C90@@QAEPAU1@XZ=??0cRZMessage2Standard@@QAE@XZ"
@@ -1077,3 +1075,5 @@
 "/alternatename:?Do@G77_S_00636000@@QAEXHH@Z=?InsertEquality@A16Sat_0065FDB0@@QAEXHH@Z"
 "/alternatename:?Do@G96It_004F65C0@@QAE_NXZ=?PurgeScapes@cSC4AudioScapeManager_004F5F20@@QAE_NXZ"
 "/alternatename:?DoA@cMpegBase@@QAEHHH@Z=_sub_00A660F0"
+"/alternatename:?DoAbortRecord@cGZDBSegmentPackedFile@@UAE_NPAVcIGZPersistDBRecord@@@Z=?DoAbortRecord@cGZDBSegmentPackedFile@@UAE_NPAVcIGZPersistDBRecord_0096F3ED@@@Z"
+"/alternatename:?DoAbortRecord@cPersistMgr@@UAE_NPAVcIGZPersistDBRecord@@@Z=?DoAbortRecord@tMgr@@QAE_NPAVcIGZPersistResource@@@Z"

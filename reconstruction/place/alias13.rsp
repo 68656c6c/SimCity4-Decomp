@@ -1,4 +1,3 @@
-"/alternatename:?Clone_005BC9D0@cDescription_005BC9D0@@UAEPAXXZ=?Make@PatO005BCA40_00580E90@@QAEPAUPatT005BCA40_00580E90@@XZ"
 "/alternatename:?Close5d9430@ALR876@@QAEXXZ=?Close@G158_005D9430@@QAEXXZ"
 "/alternatename:?Close8@cStmRawC@@UAE_NXZ=?CloseFile@cStmFile@@QAE_NXZ"
 "/alternatename:?Close8@cStmWavC@@UAE_NXZ=?Close@cStmWav@@QAE_NXZ"
@@ -761,3 +760,5 @@
 "/alternatename:?Ctor@G101C_005F84D0@@QAEPAU1@XZ=??0G1283D_005F8300_005F8300@@QAE@XZ"
 "/alternatename:?Ctor@G107O_005D0BC0@@QAEPAXH@Z=??0cSC4ConstructionOccupant@@QAE@XZ"
 "/alternatename:?Ctor@G107O_005F5CE0@@QAEPAXH@Z=??0cSC4SignpostOccupant_005F5510@@QAE@XZ"
+"/alternatename:?Ctor@G107O_0064E340@@QAEPAXH@Z=??0cSC4PowerPoleOccupant_0064DB30@@QAE@XZ"
+"/alternatename:?Ctor@G107O_0067D8D0@@QAEPAU1@XZ=?F0067CBC0@@YIPAHPAH@Z"

@@ -2,7 +2,7 @@ kind	key	bytes	issues
 rule	alloc-by-address		1851
 rule	data-float-bits		33
 rule	data-image-address		208
-rule	decl-unused		454
+rule	decl-unused		440
 rule	fn-fastcall-member		504
 rule	hard-asm		337
 rule	hard-volatile		52
@@ -15,13 +15,13 @@ rule	name-generated		1585
 rule	note-tool-marker		10262
 rule	obj-deleting-dtor		341
 rule	obj-static-guard		29
-rule	obj-this-adjust		1017
+rule	obj-this-adjust		1014
 rule	obj-vtable-store		868
 rule	pad-false-offset		4781
 rule	steer-wrapper		1551
-rule	type-private-copy		41649
-rule	virt-by-offset		935
-rule	virt-filler		4316
+rule	type-private-copy		41519
+rule	virt-by-offset		932
+rule	virt-filler		4314
 cell	00407000	1192	51.0
 cell	00408000	4127	61.1
 cell	00409000	3263	50.0
@@ -1418,16 +1418,16 @@ cell	009AD000	3436	49.3
 cell	009AE000	3700	58.5
 cell	009AF000	3855	22.2
 cell	009B0000	3609	91.5
-cell	009B1000	4022	104.8
-cell	009B2000	4567	106.0
-cell	009B3000	3494	25.5
-cell	009B4000	4658	35.5
-cell	009B5000	3954	48.7
-cell	009B6000	3868	19.7
+cell	009B1000	4022	69.5
+cell	009B2000	4567	55.3
+cell	009B3000	3494	23.4
+cell	009B4000	4658	21.5
+cell	009B5000	3954	38.7
+cell	009B6000	3868	10.5
 cell	009B7000	3126	18.2
-cell	009B8000	4037	32.4
-cell	009B9000	1828	35.4
-cell	009BA000	1563	19.4
+cell	009B8000	4037	23.0
+cell	009B9000	1828	18.8
+cell	009BA000	1563	14.7
 cell	009BB000	2361	32.0
 cell	009BC000	4045	170.8
 cell	009BD000	4026	123.9
