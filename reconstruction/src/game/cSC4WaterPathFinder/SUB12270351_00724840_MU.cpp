@@ -1,24 +1,18 @@
 #include <vector>
 #include <algorithm>
 #include "cISC4City.h"
-struct tCellRect_00724840
-{
-	int left, top, right, bottom;
-	tCellRect_00724840() {}
-	tCellRect_00724840(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-};
+#include "tCellRect.h"
 // walks the cells of a rectangle, as in 0x72E520
 struct cCellIterator_00724840
 {
 	char state; // 0 before the first cell, 1 running, 2 finished
 	int x, z;
 	int step;
-	tCellRect_00724840 bounds;
+	tCellRect bounds;
 	cCellIterator_00724840() : step(1) {}
 	void SetBounds(int left, int top, int right, int bottom)
 	{
-		bounds = tCellRect_00724840(left, top, right, bottom);
+		bounds = tCellRect(left, top, right, bottom);
 		if (bounds.right < bounds.left)
 			bounds.right = bounds.left;
 		if (bounds.bottom < bounds.top)
@@ -121,7 +115,7 @@ public:
 
 	char pad_0x0000[0x3044];
 	cIWaterMeshOwner_00724840 *field_0x3044;
-	tCellRect_00724840 dirtyCells;   // +0x3048
+	tCellRect dirtyCells;   // +0x3048
 	bool dirty;
 };
 #pragma code_seg(".text$00724840")

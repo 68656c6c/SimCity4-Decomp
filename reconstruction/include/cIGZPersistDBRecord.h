@@ -10,7 +10,7 @@ class cIGZPersistDBRecord : public cIGZUnknown
 {
 public:
 	virtual cGZPersistResourceKey GetKey() const = 0;   // slot 3; by value: the Mac build has no argument
-	virtual uint16_t GetAccessFlags() const = 0;
+	virtual int32_t GetAccessFlags() const = 0;   // 0x0096D824 returns 32 bits
 	virtual bool Close() = 0;
 	virtual bool GetFieldVoid(void *, uint32_t) = 0;
 	virtual bool SetFieldVoid(const void *, uint32_t) = 0;

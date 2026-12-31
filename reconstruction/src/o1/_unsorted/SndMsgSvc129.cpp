@@ -10,47 +10,12 @@
 #include "cRZUnknown.h"
 #include "cRZCriticalSection.h"
 #include "cIGZSystemService.h"
-
-class cLockHolder
-{
-public:
-	cLockHolder(cRZCriticalSection &cs);   // 0x008749A9
-	~cLockHolder() { cs.Unlock(); }
-private:
-	const void *vtable;
-	cRZCriticalSection &cs;
-};
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t tickCount);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;
-	int32_t servicePriority;
-	int32_t tickPriority;
-	bool running;
-};
+#include "cRZSystemService.h"
+#include "HashIterA.h"
+#include "cITickTarget.h"
+#include "cLockHolder.h"
 
 // an object that forwards sound events (the cached service 0x23CECBA0)
-class cITickTarget;
 class cISndSvc : public cIGZUnknown
 {
 public:
@@ -152,15 +117,6 @@ public:
 	virtual void S31(uint32_t a) = 0;
 };
 
-class cITickTarget
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual void T3(uint32_t unused) = 0;
-};
-
 // smart pointers whose constructor is out of line (see SndSystem.cpp)
 template <class T> class cRefA
 {
@@ -220,15 +176,6 @@ struct HashNode
 };
 
 struct HashTblA;
-struct HashIterA
-{
-	HashIterA() {}
-	HashIterA(HashNode *n, HashTblA *t) : node(n), table(t) {}
-	HashIterA(const HashIterA &o) : node(o.node), table(o.table) {}
-	HashNode *node;
-	HashTblA *table;
-	void Increment();   // 0x00969127
-};
 
 // the table of registered objects (key to a reference)
 struct HashTblA

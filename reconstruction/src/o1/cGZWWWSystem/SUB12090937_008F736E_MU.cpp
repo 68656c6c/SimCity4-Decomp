@@ -8,28 +8,9 @@
 #include <string>
 #include "cRZString.h"
 #include "cIGZMessageServer2.h"
+#include "cBrowserString.h"
+#include "cRZCriticalSection.h"
 
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-
-struct cBrowserString_008F736E
-{
-	uint8_t data[0x14];
-	void Construct();   // 0x00578390
-	__forceinline cBrowserString_008F736E() { Construct(); }
-	void CopyFrom_008F736E(const cBrowserString_008F736E &o, uint32_t pos, uint32_t cnt);   // 0x00408BE0 (cRZString's copy constructor)
-	__forceinline cBrowserString_008F736E(const cBrowserString_008F736E &o) { CopyFrom_008F736E(o, 0, (uint32_t)-1); }
-	~cBrowserString_008F736E();  // 0x00414250 (cRZString's)
-	cBrowserString_008F736E &operator=(const cBrowserString_008F736E &o);   // 0x00424380 (cRZString's)
-};
 // std::string whose copy constructor is the game-code copy (0x00408A20)
 struct sStr30_008F736E : public std::string
 {
@@ -46,7 +27,7 @@ struct sElem_008F736E
 	sElem_008F736E &operator=(const sElem_008F736E &o);
 	uint32_t a;
 	uint32_t kind;
-	cBrowserString_008F736E s8_008F736E;
+	cBrowserString s8_008F736E;
 	int i1c, i20, i24, i28;
 	char b2c;
 	sStr30_008F736E s30;

@@ -16,7 +16,7 @@ void TrimString_009056DA(cRZString *s);                    // 0x008FEB74
 bool IsSpaceAt_009056DA(const cRZString &s, unsigned pos);  // 0x0090A929
 unsigned NextPos_009056DA(const cRZString &s, unsigned pos); // 0x0090A947
 
-class cHtmlParserView_009056DA
+class cHTMLDocument_009056DA
 {
 public:
 	char pad_0x0[0xe8];
@@ -30,7 +30,7 @@ public:
 
 bool IsAlphaChar_009056DA(char c);
 #pragma code_seg(".text$009056DA")
-void cHtmlParserView_009056DA::ParseAttributeList()
+void cHTMLDocument_009056DA::ParseAttributeList()
 {
 	cRZString name;
 	cRZString value;

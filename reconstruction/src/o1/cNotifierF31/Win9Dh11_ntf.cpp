@@ -2,15 +2,7 @@
 // cNotifierF31 (class name from dec/f31_ntf.cpp): stand-in with the members the
 // functions here touch; the interfaces they call are padded to their slots.
 #include <stddef.h>
-typedef int int32_t;
-
-typedef unsigned int uint32_t;
-
-struct cGZMessage
-{
-	uint32_t id;     // +0
-	uint32_t data1;  // +4
-};
+#include "cGZMessage.h"
 
 class IH11Svc
 {
@@ -133,7 +125,7 @@ bool cNotifierF31::Notify(uint32_t id, uint32_t a, uint32_t b)
 #pragma code_seg(".text$009D9EA8")
 bool cNotifierF31::DoMessage(const cGZMessage *msg)
 {
-	switch (msg->id)
+	switch (msg->type)
 	{
 	case 0x22C010D0:
 		CaseA9ABB(msg);

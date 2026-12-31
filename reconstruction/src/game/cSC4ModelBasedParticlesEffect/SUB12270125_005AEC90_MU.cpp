@@ -36,9 +36,8 @@ struct cISC4ModelInstance_005AEC90
 	virtual void SetDrawSettings(const sModelDrawSettings_005AEC90 &settings);   // +0x40
 };
 struct cISTEAnimation_005AEC90 { virtual void vfn_0x00_005AEC90(); virtual void vfn_0x04_005AEC90(); virtual void vfn_0x08_005AEC90(); virtual void vfn_0x0c_005AEC90(); virtual void vfn_0x10_005AEC90(); virtual void vfn_0x14_005AEC90(); virtual void vfn_0x18_005AEC90(); virtual void AddRef(); virtual void Release(); };     // +0x1c, +0x20
-struct cRefCountBase_005AEC90 { virtual void vfn_0x00_005AEC90(); virtual uint32_t AddRef(); virtual uint32_t Release(); };   // +0x08
 struct cInstanceData_005AEC90 { int field_0x00; };
-struct cModelInstanceData_005AEC90 : cInstanceData_005AEC90, virtual cRefCountBase_005AEC90 {};
+struct cModelInstanceData_005AEC90 : cInstanceData_005AEC90, virtual cIGZUnknown {};
 extern cISC4EffectsManager *gEffectsManager_005AEC90;                 // 0xB43D1C
 inline bool HasEffect_005AEC90(const cIGZString &name)
 {

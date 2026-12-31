@@ -6,6 +6,8 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "cHTMLDrawContext.h"
+#include "cIGZFont.h"
 
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
@@ -20,54 +22,6 @@ public:
 	virtual bool IsDone();                                 // slot 4
 };
 
-struct sLineEntry   // 16 bytes
-{
-	bool flag; int y; int a; int b;
-};
-struct sYEntry      // 8 bytes
-{
-	int y; int v;
-};
-
-struct cHtmlCtx
-{
-	void ToLocal(const cRZRect *in, cRZRect *out);      // 0x008FDEEC
-	bool Test(const cRZRect *area, bool flag);           // 0x008FDF3C
-	void ToScreen(const cRZRect *in, cRZRect *out);     // 0x008FDF8C
-	void Op62();                                        // 0x008FDE62
-	void ToOrigin(int x, int y, int *ox, int *oy);      // 0x008FDE3F
-	bool F8FE00E();                                     // 0x008FE00E
-	bool F8FE029();                                     // 0x008FE029
-	bool F8FE044(int *width);                           // 0x008FE044
-	void Op116(int dy);                                 // 0x008FE116
-	void Op183();                                       // 0x008FE183
-	void F8FE19F();                                     // 0x008FE19F
-	cHtmlCtx();                                         // 0x008FE2C6
-	~cHtmlCtx();                                        // 0x008FB68A
-	void F8FE492(cHtmlCell *c);                         // 0x008FE492
-	void Op515(int v, int limit);                       // 0x008FE515
-	void Op54E(int v, int limit);                       // 0x008FE54E
-	void Op579(int v);                                  // 0x008FE579
-	void Op1BB(bool force);                             // 0x008FE1BB
-
-	int pad00;
-	int pad04;
-	int pad08;
-	cRZRect r0;               // +0x0C
-	cRZRect r1;               // +0x1C
-	int f2c;
-	int f30;
-	int f34;                  // +0x34 (cursorX)
-	int cursorY;              // +0x38
-	int f3c;
-	int f40;
-	int f44;
-	int f48;
-	std::list<cHtmlCell *> cells;   // +0x4C
-	std::vector<sLineEntry> v50;    // +0x50
-	std::vector<sYEntry> v5c;       // +0x5C
-};
-
 struct cRect2
 {
 	int l, t, r, b;
@@ -77,12 +31,12 @@ struct cRect2
 class cHtmlLayout
 {
 public:
-	void PlaceInCtx(cHtmlCtx *ctx);     // 0x009094DF
-	void Sub089(cHtmlCtx *ctx);         // 0x00909089
+	void PlaceInCtx(cHTMLDrawContext *ctx);     // 0x009094DF
+	void Sub089(cHTMLDrawContext *ctx);         // 0x00909089
 };
 
 #pragma code_seg(".text$00909089")
-void cHtmlLayout::Sub089(cHtmlCtx *c)
+void cHtmlLayout::Sub089(cHTMLDrawContext *c)
 {
 	if (!FLD(int, 0x2c))
 	{
@@ -95,7 +49,7 @@ void cHtmlLayout::Sub089(cHtmlCtx *c)
 			tmp.r = x + 1;
 			tmp.t = y;
 			tmp.b = y + 1;
-			c->ToScreen((cRZRect *)&tmp, &FLD(cRZRect, 0xc));
+			c->ScreenRectToDocumentRect((cRZRect *)&tmp, &FLD(cRZRect, 0xc));
 			FLD(bool, 8) = true;
 		}
 		if (FLD(cRect2, 0xc).Width() < FLD(unsigned, 0x30))
@@ -104,18 +58,18 @@ void cHtmlLayout::Sub089(cHtmlCtx *c)
 }
 
 #pragma code_seg(".text$009094DF")
-void cHtmlLayout::PlaceInCtx(cHtmlCtx *ctx)
+void cHtmlLayout::PlaceInCtx(cHTMLDrawContext *ctx)
 {
 	if (FLD(int, 0x2c) && FLD(int, 0x30))
 	{
 		int mode = FLD(int, 0x34);
 		if (mode == 0)
 		{
-			ctx->Op1BB(true);
+			ctx->RenderLineElements(true);
 			int left = ctx->f40;
 			cRZRect rc(left, ctx->cursorY, FLD(int, 0x2c) + left, FLD(int, 0x30) + ctx->cursorY);
 			cRZRect out;
-			ctx->ToScreen(&rc, &out);
+			ctx->ScreenRectToDocumentRect(&rc, &out);
 			FLD(cRZRect, 0xc) = out;
 			FLD(bool, 9) = true;
 			ctx->f34 = rc.right;
@@ -123,12 +77,12 @@ void cHtmlLayout::PlaceInCtx(cHtmlCtx *ctx)
 		}
 		else if (mode == 1)
 		{
-			ctx->Op1BB(true);
+			ctx->RenderLineElements(true);
 			int a = ctx->f48 - FLD(int, 0x2c);
 			int left = std::max(a, ctx->f40);
 			cRZRect rc(left, ctx->cursorY, FLD(int, 0x2c) + left, FLD(int, 0x30) + ctx->cursorY);
 			cRZRect out;
-			ctx->ToScreen(&rc, &out);
+			ctx->ScreenRectToDocumentRect(&rc, &out);
 			FLD(cRZRect, 0xc) = out;
 			FLD(bool, 9) = true;
 			ctx->Op54E(rc.left, rc.bottom);

@@ -9,7 +9,7 @@
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sin, cos)
 #include "cS3DVector2.h"
-#include "cISC4VisualEffect.h"
+#include "cISC4ComponentEffect.h"
 
 extern float DAT_00b22d40_005A6990;                                     // fill value of an unset vector component (see 0x5A6340)
 
@@ -274,7 +274,7 @@ class cIParticleHandler_005A6990
 public:
 	virtual void vfn_0x00();
 };
-class cSC4GeometrySourcedParticlesEffect : public cISC4VisualEffect, public cIParticleHandler_005A6990
+class cSC4GeometrySourcedParticlesEffect : public cISC4ComponentEffect, public cIParticleHandler_005A6990
 {
 public:
 	void RenderActiveParticles(SC4DrawContext_005A6990 *context);

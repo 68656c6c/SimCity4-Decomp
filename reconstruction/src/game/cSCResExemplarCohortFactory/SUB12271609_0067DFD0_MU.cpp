@@ -14,10 +14,9 @@
 #include "cISCResExemplar.h"
 #include "cISCResExemplarCohort.h"
 #pragma intrinsic(memcmp)
+#include "cHitTrackPlayer.h"
 
 // codegen-only: novtable on both interfaces (without either one the string constructors store the interface
-// vtable first; the two helpers and the two readers then differ, 0.007 / 0.322 / 0.310 / 0.067)
-class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 
 struct cGZPersistResourceKey {
     uint32_t type, group, instance;

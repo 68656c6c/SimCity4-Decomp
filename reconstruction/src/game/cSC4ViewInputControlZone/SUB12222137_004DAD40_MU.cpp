@@ -3,6 +3,7 @@
 #include "cISC4BuildingOccupant.h"
 #include "cISC4Lot.h"
 #include "cISC4Occupant.h"
+#include "tCellRect.h"
 
 extern char PTR_FUN_00a86364_004DAD40;
 void G84L_DelArr_005E5620_004DAD40(void *block);
@@ -30,16 +31,11 @@ struct tCell_004DAD40
 	int x, z;
 	tCell_004DAD40(int cellX, int cellZ) : x(cellX), z(cellZ) {}
 };
-struct tCellRect_004DAD40
-{
-	int left, top, right, bottom;
-	tCellRect_004DAD40(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-};
 struct cCellRegion_004DAD40
 {
-	tCellRect_004DAD40 bounds;
+	tCellRect bounds;
 	cCellBitmap_004DAD40 cells_004DAD40;
-	cCellRegion_004DAD40(const tCellRect_004DAD40 &rect, bool fill) : bounds(rect), cells_004DAD40(1, 1, fill) {}
+	cCellRegion_004DAD40(const tCellRect &rect, bool fill) : bounds(rect), cells_004DAD40(1, 1, fill) {}
 };
 class cISC43DRender
 {
@@ -68,7 +64,7 @@ void cSC4ViewInputControlZone_004DAD40::ClearHighlights()
 			occupant->AsOccupant()->SetHighlight(0, 0);
 	}
 	mHighlightedLots.clear();
-	cCellRegion_004DAD40 region(tCellRect_004DAD40(0, 0, 0, 0), false);
+	cCellRegion_004DAD40 region(tCellRect(0, 0, 0, 0), false);
 	DAT_00b43db0_004DAD40->SetHighlightedCells(region, mHighlightId, 0, 0);
 }
 #pragma code_seg()

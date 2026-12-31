@@ -7,6 +7,8 @@
 #include "gzcom.h"
 #include "cIGZPersistDBSerialRecord.h"
 #include "cIGZPersistResourceFactory.h"
+#include "cGZCheatCodeManager.h"
+#include "sCodec.h"
 
 class cIGZPersistResource;
 
@@ -56,14 +58,6 @@ public:
 };
 cIGZService0073283C *RZGetService0073283C();   // 0x00913C1A
 
-
-struct sCodec
-{
-	bool Decode(const unsigned char *src, unsigned int len, unsigned char *dst, unsigned int *outLen);   // 0x00920B55
-	unsigned int DecodedSize(const unsigned char *src);                                          // 0x00920BAB
-	bool Encode(const unsigned char *src, int len, unsigned char *dst, unsigned int *outLen);    // 0x00920C9F
-	unsigned int ReadWord(const unsigned int *p);                                                // 0x00920D15
-};
 
 bool ConvertSurfaceFormat_00931CF0(cIGZBufferX *surface, int format);   // 0x00931CF0
 
@@ -255,22 +249,6 @@ bool cGZImageFactory1::LoadFromSerialRecord(cIGZBufferX **out, cIGZPersistDBSeri
 // helpers behind the cheat-code password handling (names inferred).
 unsigned int __cdecl RefpackSize_00920BAB(const unsigned char *src);                                         // 0x00933058
 int __cdecl RefpackCompress_00920BAB(const unsigned char *src, int len, unsigned char *dst, int *opt);       // 0x0093342F
-class cCheatMgr_00920BAB
-{
-public:
-	virtual bool v0(); virtual bool v1(); virtual bool v2(); virtual bool v3(); virtual bool v4();
-	virtual bool v5(); virtual bool v6(); virtual bool v7(); virtual bool v8(); virtual bool v9();
-	virtual bool v10(); virtual bool v11(); virtual bool v12(); virtual bool v13(); virtual bool v14();
-	virtual bool v15(); virtual bool v16(); virtual bool v17(); virtual bool v18(); virtual bool v19();
-	virtual bool v20(); virtual bool v21(); virtual bool v22(); virtual bool v23(); virtual bool v24();
-	virtual bool GetCheatCodePassword(unsigned char *buf, unsigned int *len);   // 25
-	virtual bool SetCheatCodePassword(unsigned char *buf, unsigned int len);    // 26
-	virtual bool v27();
-	char pad_0x4[0x4c - 4];
-	unsigned char *password;   // +0x4c
-	unsigned int passwordLen;  // +0x50
-	bool enabled;              // +0x54
-};
 #pragma code_seg(".text$00920BAB")
 unsigned int sCodec::DecodedSize(const unsigned char *src)
 {
@@ -318,7 +296,7 @@ unsigned int sCodec::ReadWord(const unsigned int *p)
 	return r;
 }
 #pragma code_seg(".text$00920D52")
-bool cCheatMgr_00920BAB::GetCheatCodePassword(unsigned char *buf, unsigned int *len)
+bool cGZCheatCodeManager::GetCheatCodePassword(unsigned char *buf, unsigned int *len)
 {
 	if (password)
 	{
@@ -340,7 +318,7 @@ bool cCheatMgr_00920BAB::GetCheatCodePassword(unsigned char *buf, unsigned int *
 	return true;
 }
 #pragma code_seg(".text$00920DA1")
-bool cCheatMgr_00920BAB::SetCheatCodePassword(unsigned char *buf, unsigned int len)
+bool cGZCheatCodeManager::SetCheatCodePassword(unsigned char *buf, uint32_t len)
 {
 	if (password)
 	{

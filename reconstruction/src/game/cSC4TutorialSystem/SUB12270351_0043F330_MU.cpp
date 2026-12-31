@@ -3,27 +3,16 @@
 #include "cIGZMessageServer.h"
 #include "cIGZMessageTarget.h"
 #include "gzcom.h"
-
-class cISC4TutorialSystem_0043F330 : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-};
-
-class cIGZMessageTarget2_0043F330 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(void *message) = 0;
-};
+#include "cISC4TutorialSystem.h"
+#include "cIGZMessageTarget2.h"
 
 class cIGZCheatCodeManager_0043F330 : public cIGZUnknown
 {
 public:
 	virtual bool RegisterCheatCode_0043F330(unsigned long id, const void *name) = 0;
 	virtual bool UnregisterCheatCode(unsigned long id) = 0;
-	virtual bool AddNotification_0043F330(cIGZMessageTarget2_0043F330 *target, unsigned long id) = 0;
-	virtual bool RemoveNotification(cIGZMessageTarget2_0043F330 *target, unsigned long id) = 0;
+	virtual bool AddNotification_0043F330(cIGZMessageTarget2 *target, unsigned long id) = 0;
+	virtual bool RemoveNotification(cIGZMessageTarget2 *target, unsigned long id) = 0;
 };
 
 class cSC4TutorialUIWinProc_0043F330 : public cIGZUnknown
@@ -35,7 +24,7 @@ public:
 extern cIGZCheatCodeManager_0043F330 *gpCheatCodeManager_0043F330;   // 0x00B43CAC
 extern cIGZMessageServer *gpMessageServer_0043F330;         // 0x00B43CCC
 
-class cSC4TutorialSystem_0043F330 : public cISC4TutorialSystem_0043F330, public cIGZMessageTarget, public cIGZMessageTarget2_0043F330
+class cSC4TutorialSystem_0043F330 : public cISC4TutorialSystem, public cIGZMessageTarget, public cIGZMessageTarget2
 {
 public:
 	virtual bool Shutdown();

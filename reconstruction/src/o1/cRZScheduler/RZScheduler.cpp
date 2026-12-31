@@ -7,38 +7,9 @@
 #include "gzcom.h"
 #include "cRZCriticalSection.h"
 #include "cRZTimer.h"
-
-// the framework's thread wrapper (vtable 0x00ACFB90); slot meanings guessed
-class cRZThreadObj
-{
-public:
-	cRZThreadObj();
-	virtual ~cRZThreadObj();
-	virtual void SetRunnable(void *runnable);   // 1
-	virtual void Slot2();
-	virtual void Slot3();
-	virtual void Wait();                        // 4
-	virtual void Start();                       // 5
-	virtual void Slot6();
-	virtual void Signal();                      // 7
-	virtual void Join(int timeout);             // 8
-	virtual uint32_t Slot9();
-	virtual uint32_t Slot10();
-	virtual int IsRunning();                    // 11
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void GetThreadId(uint32_t *out);    // 15
-	virtual void Slot16();
-private:
-	void *data;
-};
-
-class cRZThread
-{
-public:
-	static void SleepCurrentThread(uint32_t microseconds);
-};
+#include "cIGZScheduler.h"
+#include "cRZThreadObj.h"
+#include "cRZThread.h"
 
 typedef void (__cdecl *TimerFunc)(void *arg);
 
@@ -51,19 +22,6 @@ struct SchedulerEntry
 	uint32_t interval;     // +0x10
 	uint32_t nextTime;     // +0x14
 	bool fixedRate;        // +0x18
-};
-
-class __declspec(novtable) cIGZScheduler
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Schedule(TimerFunc func, void *arg, uint32_t interval, bool oneShot, bool fixedRate) = 0;
-	virtual bool Cancel(uint32_t id) = 0;
-	virtual uint32_t Pause() = 0;
-	virtual uint32_t Resume() = 0;
-	virtual uint32_t GetThreadId() = 0;
 };
 
 class cIGZRunnable

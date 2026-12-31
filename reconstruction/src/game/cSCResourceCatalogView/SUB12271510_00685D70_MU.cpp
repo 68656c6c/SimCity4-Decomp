@@ -5,14 +5,8 @@
 #include "cGZPersistResourceKey.h"
 #include "cRZFile.h"
 #include "cIGZWin.h"
+#include "cRZPathParts.h"
 
-struct cRZPathParts_00685D70 {
-    cRZPathParts_00685D70(const cRZString& path);
-    ~cRZPathParts_00685D70();
-    const cRZString& GetExtension();
-    cRZString GetDriveAndDirectory();
-    cRZString drive, directory, name, extension, full;
-};
 struct cISCResourceNamer_00685D70 : cIGZUnknown {
     virtual void vfn_0xc_00685D70(); virtual void vfn_0x10_00685D70(); virtual void vfn_0x14_00685D70(); virtual void vfn_0x18_00685D70(); virtual void vfn_0x1c_00685D70();
     virtual void vfn_0x20_00685D70(); virtual void vfn_0x24_00685D70(); virtual void vfn_0x28_00685D70(); virtual void vfn_0x2c_00685D70();
@@ -146,7 +140,7 @@ bool cSCResourceCatalogView_00685D70::addResource()
         }
         res->Release();
         if (ok) {
-            cRZPathParts_00685D70 parts(fileName);
+            cRZPathParts parts(fileName);
             cRZString newPath_00685D70(parts.GetDriveAndDirectory());
             newPath_00685D70 += name;
             newPath_00685D70 += parts.GetExtension();

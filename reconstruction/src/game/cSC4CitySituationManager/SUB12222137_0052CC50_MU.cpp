@@ -10,6 +10,7 @@
 #include "cRZVariant.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZWinProc.h"
+#include "cSLString.h"
 
 class cIGZWin : public cIGZUnknown
 {
@@ -106,13 +107,6 @@ public:
 	virtual cIGZWin *AsIGZWin();                                 // +0x0C
 	virtual void vfn_0x10_0052CC50(); virtual void vfn_0x14_0052CC50(); virtual void vfn_0x18_0052CC50();
 	virtual void SetWinProc(cSC4SituationUIImageWinProc_0052CC50 *proc);    // +0x1C
-};
-class cSLString_0052CC50 : public cRZString
-{
-public:
-	cSLString_0052CC50(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-private:
-	uint32_t mKey[3];
 };
 class cISC4SituationInfo_0052CC50 : public cIGZUnknown
 {
@@ -271,8 +265,8 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 		__int64 money = 0;
 		GetSituationAura_0052CC50(&time, &amount);
 		GetSituationMoney_0052CC50(&money);
-		cSLString_0052CC50 amountText_0052CC50(kReportGroup, 0x2c34e0ac, true);
-		cSLString_0052CC50 moneyText_0052CC50(kReportGroup, 0xc34e0b1, true);
+		cSLString amountText_0052CC50(kReportGroup, 0x2c34e0ac, true);
+		cSLString moneyText_0052CC50(kReportGroup, 0xc34e0b1, true);
 		if (situation)
 		{
 			if (situation->IsFlagSet(0x20) && field_0xaf8)
@@ -281,7 +275,7 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 		}
 		else
 		{
-			title = cSLString_0052CC50(kReportGroup, 0x4c16bd84, false);
+			title = cSLString(kReportGroup, 0x4c16bd84, false);
 			mState = 5;
 		}
 		switch (mState)
@@ -293,7 +287,7 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 			advisor = situation->GetAdvisor();
 			if (fabs(amount) >= 1.0f || money != 0)
 			{
-				cSLString_0052CC50 rewardText_0052CC50(kReportGroup, 0xec34d5ef, true);
+				cSLString rewardText_0052CC50(kReportGroup, 0xec34d5ef, true);
 				body.append(cRZString("&nbsp;<BR>&nbsp;<BR>") + rewardText_0052CC50 + cRZString("<BR>"));
 				if (fabs(amount) >= 1.0f)
 					body += amountText_0052CC50 + cRZString("<BR>");
@@ -302,7 +296,7 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 			}
 			break;
 		case 5:
-			body = cSLString_0052CC50(kReportGroup, 0x2c16bcfe, false);
+			body = cSLString(kReportGroup, 0x2c16bcfe, false);
 			mood = 3;
 			advisor = 0x17;
 			break;

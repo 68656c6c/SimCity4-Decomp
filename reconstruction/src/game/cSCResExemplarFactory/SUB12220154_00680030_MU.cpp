@@ -104,9 +104,8 @@ protected:
 
 #include <vector>
 #include <stdio.h>
+#include "cGZPersistResourceKey.h"
 #pragma function(sprintf)
-
-struct cGZPersistResourceKey { uint32_t type, group, instance; cGZPersistResourceKey() : type(0), group(0), instance(0) {} };
 
 class cIGZVariant
 {

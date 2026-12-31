@@ -5,7 +5,7 @@
 #include <math.h>
 #include "cSC4ResponseCurve.h"
 #pragma intrinsic(sqrt)
-
+#include "cISC4WeatherSimulator.h"
 
 struct cSC4CellRect_00742F60
 {
@@ -23,31 +23,6 @@ struct tTextureFamily_00742F60 { int id; uint32_t memberCount; };
 struct tWaterCell_00742F60 { float depth; char pad_0x04[0x20]; };
 struct tTerrainVertex_00742F60 { float height; char pad_0x04[0x1e]; uint8_t flags; char pad_0x23; };
 class cSTESurfaceWater_00742F60 { public: char pad_0x00[0x18]; tWaterCell_00742F60 *cells; };   // +0x18
-
-class cISC4WeatherSimulator_00742F60
-{
-public:
-	virtual void vfn_0x00_00742F60();
-	virtual void vfn_0x04_00742F60();
-	virtual void vfn_0x08_00742F60();
-	virtual void vfn_0x0c_00742F60();
-	virtual void vfn_0x10_00742F60();
-	virtual void vfn_0x14_00742F60();
-	virtual void vfn_0x18_00742F60();
-	virtual void vfn_0x1c_00742F60();
-	virtual void vfn_0x20_00742F60();
-	virtual void vfn_0x24_00742F60();
-	virtual void vfn_0x28_00742F60();
-	virtual void vfn_0x2c_00742F60();
-	virtual void vfn_0x30_00742F60();
-	virtual void vfn_0x34_00742F60();
-	virtual void vfn_0x38_00742F60();
-	virtual void vfn_0x3c_00742F60();
-	virtual void vfn_0x40_00742F60();
-	virtual uint32_t GetMoistureValue_00742F60(float x, float z);         // +0x44
-	virtual void vfn_0x48_00742F60();
-	virtual uint32_t GetMoistureType(float x, float z);          // +0x4c: the moisture value >> 4
-};
 
 extern float gBeachHeight_00742F60;                              // 0xB0D590
 extern float gSnowHeight_00742F60;                               // 0xB0D5DC
@@ -104,7 +79,7 @@ public:
 	char pad_0x80[0xbc - 0x80];
 	int zoom;                                           // +0xbc
 	char pad_0xc0[0x100 - 0xc0];
-	cISC4WeatherSimulator_00742F60 *weather;                     // +0x100
+	cISC4WeatherSimulator *weather;                     // +0x100
 	char pad_0x104[0x190 - 0x104];
 	std::vector<std::vector<uint8_t> > slopes;          // +0x190
 };

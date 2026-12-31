@@ -1,6 +1,6 @@
 // The window canvas cGZCanvasW32_0098C6F0 (vtables 0x00ADAD88 primary cIGZCanvas, 0x00ADAD6C cIGZCanvasW32,
-// 0x00ADAD5C cIGZCanvasMessaging, 0x00ADAD4C cIGZMessageTarget_0098C6F0, 0x00ADAD3C cIGZMessageTarget2_0098C6F0,
-// 0x00ADAD08 cRZSystemService_0098C6F0, 0x00ADACF0 its cRZUnknown). Names from the Mac build / gzcom-dll.
+// 0x00ADAD5C cIGZCanvasMessaging, 0x00ADAD4C cIGZMessageTarget, 0x00ADAD3C cIGZMessageTarget2,
+// 0x00ADAD08 cRZSystemService, 0x00ADACF0 its cRZUnknown). Names from the Mac build / gzcom-dll.
 #include <windows.h>
 #include <stdlib.h>
 #include <string.h>
@@ -14,6 +14,14 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZCanvasMessaging.h"
 #include "cIGZCanvasW32.h"
+#include "cFixedSizeAllocator.h"
+#include "cRZSystemService.h"
+#include "cIGZCanvas.h"
+#include "cIGZCanvasMessage.h"
+#include "cIGZKeyMessage.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZMouseMessage.h"
 
 // Basic GZCOM types. Interface layouts follow the public gzcom-dll headers.
 
@@ -26,103 +34,9 @@ template <int N> struct F118Idx_0098C6F0 {};
 template <int N> struct F118Fill_0098C6F0 : F118Fill_0098C6F0<N - 1> { virtual void f(F118Idx_0098C6F0<N>) = 0; };
 template <> struct F118Fill_0098C6F0<0> {};
 
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID_0098C6F0() = 0;
-	virtual void SetServiceID_0098C6F0(uint32_t id) = 0;
-	virtual int32_t GetServicePriority_0098C6F0() = 0;
-	virtual bool IsServiceRunning_0098C6F0() = 0;
-	virtual void SetServiceRunning_0098C6F0(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick_0098C6F0(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle_0098C6F0(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority_0098C6F0() = 0;
-};
-
-class cRZSystemService_0098C6F0 : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService_0098C6F0(uint32_t serviceId, int32_t priority);   // 0x0091DE0F
-	virtual ~cRZSystemService_0098C6F0();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID_0098C6F0();
-	virtual void SetServiceID_0098C6F0(uint32_t id);
-	virtual int32_t GetServicePriority_0098C6F0();
-	virtual bool IsServiceRunning_0098C6F0();
-	virtual void SetServiceRunning_0098C6F0(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick_0098C6F0(int32_t totalTickFrames);
-	virtual bool OnIdle_0098C6F0(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority_0098C6F0();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
-};
-
 // ---- the message classes of dec MessagePool989960 (declared only) ----
 
-class cFixedSizeAllocator_0098C6F0
-{
-public:
-	void Refill_0098C6F0();  // 0x005A61B0
-	void *Allocate()
-	{
-		if (!freeList)
-			Refill_0098C6F0();
-		void *p = freeList;
-		freeList = *(void **)p;
-		return p;
-	}
-	uint32_t elemSize;
-	uint32_t blockSize;
-	void *blocks;
-	void *freeList;
-};
-
-class cIGZMessage2_0098C6F0 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t iid, void **outPtr) const = 0;
-	virtual uint32_t GetType_0098C6F0() const = 0;
-	virtual void SetType_0098C6F0(uint32_t type) = 0;
-	virtual bool operator==(cIGZMessage2_0098C6F0 const &other) const = 0;
-	virtual bool operator<(cIGZMessage2_0098C6F0 const &other) const = 0;
-};
-class cIGZCanvasMessage_0098C6F0 : public cIGZMessage2_0098C6F0
-{
-public:
-	virtual void Initialize(int32_t event) = 0;
-	virtual int32_t EventType_0098C6F0() const = 0;
-};
-class cIGZMouseMessage_0098C6F0 : public cIGZMessage2_0098C6F0
-{
-public:
-	virtual void Initialize(int32_t event, cRZPoint const &position, uint32_t keyFlags, int32_t wheelDelta) = 0;
-	virtual int32_t EventType_0098C6F0() const = 0;
-	virtual cRZPoint Position() const = 0;
-	virtual int32_t WheelDelta_0098C6F0() const = 0;
-	virtual uint32_t KeyFlags_0098C6F0() const = 0;
-};
-class cIGZKeyMessage_0098C6F0 : public cIGZMessage2_0098C6F0
-{
-public:
-	virtual void Initialize(int32_t event, uint32_t key, uint32_t keyFlags, uint32_t repeatCount) = 0;
-	virtual int32_t EventType_0098C6F0() = 0;
-	virtual uint32_t Key() = 0;
-	virtual uint32_t KeyFlags_0098C6F0() = 0;
-	virtual uint32_t RepeatCount_0098C6F0() = 0;
-};
-class cCanvasMessage_0098C6F0 : public cIGZCanvasMessage_0098C6F0
+class cCanvasMessage_0098C6F0 : public cIGZCanvasMessage
 {
 public:
 	cCanvasMessage_0098C6F0();   // 0x00989CC0
@@ -133,18 +47,18 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType_0098C6F0() const;
-	virtual void SetType_0098C6F0(uint32_t type);
-	virtual bool operator==(cIGZMessage2_0098C6F0 const &other) const;
-	virtual bool operator<(cIGZMessage2_0098C6F0 const &other) const;
+	virtual uint32_t GetType() const;
+	virtual void SetType(uint32_t type);
+	virtual bool operator==(cIGZMessage2 const &other) const;
+	virtual bool operator<(cIGZMessage2 const &other) const;
 	virtual void Initialize(int32_t event);
-	virtual int32_t EventType_0098C6F0() const;
-	static cFixedSizeAllocator_0098C6F0 sAllocator;   // 0x00B17AAC
+	virtual int32_t EventType() const;
+	static cFixedSizeAllocator sAllocator;   // 0x00B17AAC
 protected:
 	uint32_t refCount, type;
 	int32_t event;
 };
-class cMouseMessage_0098C6F0 : public cIGZMouseMessage_0098C6F0
+class cMouseMessage_0098C6F0 : public cIGZMouseMessage
 {
 public:
 	cMouseMessage_0098C6F0();   // 0x00989B60
@@ -155,16 +69,16 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType_0098C6F0() const;
-	virtual void SetType_0098C6F0(uint32_t type);
-	virtual bool operator==(cIGZMessage2_0098C6F0 const &other) const;
-	virtual bool operator<(cIGZMessage2_0098C6F0 const &other) const;
+	virtual uint32_t GetType() const;
+	virtual void SetType(uint32_t type);
+	virtual bool operator==(cIGZMessage2 const &other) const;
+	virtual bool operator<(cIGZMessage2 const &other) const;
 	virtual void Initialize(int32_t event, cRZPoint const &position, uint32_t keyFlags, int32_t wheelDelta);
-	virtual int32_t EventType_0098C6F0() const;
+	virtual int32_t EventType() const;
 	virtual cRZPoint Position() const;
-	virtual int32_t WheelDelta_0098C6F0() const;
-	virtual uint32_t KeyFlags_0098C6F0() const;
-	static cFixedSizeAllocator_0098C6F0 sAllocator;   // 0x00B17ABC
+	virtual int32_t WheelDelta() const;
+	virtual uint32_t KeyFlags() const;
+	static cFixedSizeAllocator sAllocator;   // 0x00B17ABC
 protected:
 	uint32_t refCount, type;
 	int32_t event;
@@ -172,7 +86,7 @@ protected:
 	int32_t wheelDelta;
 	uint32_t keyFlags;
 };
-class cKeyMessage_0098C6F0 : public cIGZKeyMessage_0098C6F0
+class cKeyMessage_0098C6F0 : public cIGZKeyMessage
 {
 public:
 	cKeyMessage_0098C6F0();   // 0x00989C10
@@ -183,16 +97,16 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType_0098C6F0() const;
-	virtual void SetType_0098C6F0(uint32_t type);
-	virtual bool operator==(cIGZMessage2_0098C6F0 const &other) const;
-	virtual bool operator<(cIGZMessage2_0098C6F0 const &other) const;
+	virtual uint32_t GetType() const;
+	virtual void SetType(uint32_t type);
+	virtual bool operator==(cIGZMessage2 const &other) const;
+	virtual bool operator<(cIGZMessage2 const &other) const;
 	virtual void Initialize(int32_t event, uint32_t key, uint32_t keyFlags, uint32_t repeatCount);
-	virtual int32_t EventType_0098C6F0();
+	virtual int32_t EventType();
 	virtual uint32_t Key();
-	virtual uint32_t KeyFlags_0098C6F0();
-	virtual uint32_t RepeatCount_0098C6F0();
-	static cFixedSizeAllocator_0098C6F0 sAllocator;   // 0x00B17ACC
+	virtual uint32_t KeyFlags();
+	virtual uint32_t RepeatCount();
+	static cFixedSizeAllocator sAllocator;   // 0x00B17ACC
 protected:
 	uint32_t refCount, type;
 	int32_t event;
@@ -262,44 +176,10 @@ F118Gfx_0098C6F0 *F118GetGfx_0098C6F0();               // 0x00913C1A
 struct F118TmpA_0098C6F0 { F118SvcA_0098C6F0 *p; ~F118TmpA_0098C6F0(); };   // dtor 0x004D7B60
 struct F118TmpB_0098C6F0 { F118SvcB_0098C6F0 *p; ~F118TmpB_0098C6F0(); };   // dtor 0x004495C0
 
-// ---- the canvas ----
-class cIGZCanvas : public cIGZUnknown
-{
-public:
-	virtual bool Init(const F118Rect_0098C6F0 &area) = 0;
-	virtual bool Init(uint32_t unknown1, uint32_t width, uint32_t height) = 0;
-	virtual bool IsInitialized() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool Uninitialize_0098C6F0() = 0;
-	virtual bool Restore() = 0;
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom) = 0;
-	virtual F118Rect_0098C6F0 *GetArea() = 0;
-	virtual void ShowWindow() = 0;
-	virtual void HideWindow() = 0;
-	virtual void SetCaption(const cIGZString &caption) = 0;
-	virtual void Paint_0098C6F0() = 0;
-	virtual void ForceFullSystemRedraw_0098C6F0() = 0;
-	virtual int32_t LastCursorPositionX_0098C6F0() = 0;
-	virtual int32_t LastCursorPositionY_0098C6F0() = 0;
-	virtual int FlushInputMessageQueue_0098C6F0() = 0;
-	virtual bool PostSystemMessage_0098C6F0(cIGZVariant *variant) = 0;
-	virtual intptr_t GetSystemCanvasIdentifier_0098C6F0() = 0;
-};
 class cIGZMessageServer2;
-class cIGZMessage_0098C6F0;
-class cIGZMessageTarget_0098C6F0 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage_0098C6F0 *message) = 0;
-};
-class cIGZMessageTarget2_0098C6F0 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2_0098C6F0 *message) = 0;
-};
 
 class cGZCanvasW32_0098C6F0 : public cIGZCanvas, public cIGZCanvasW32, public cIGZCanvasMessaging,
-	public cIGZMessageTarget_0098C6F0, public cIGZMessageTarget2_0098C6F0, public cRZSystemService_0098C6F0
+	public cIGZMessageTarget, public cIGZMessageTarget2, public cRZSystemService
 {
 public:
 	cGZCanvasW32_0098C6F0();   // 0x0098C7B0
@@ -310,24 +190,24 @@ public:
 	virtual uint32_t Release();
 
 	// cIGZCanvas
-	virtual bool Init(const F118Rect_0098C6F0 &area);
+	virtual bool Init(const cRZRect &area);
 	virtual bool Init(uint32_t unknown1, uint32_t width, uint32_t height);
 	virtual bool IsInitialized();
 	virtual bool Shutdown();
-	virtual bool Uninitialize_0098C6F0();
+	virtual bool Uninitialize();
 	virtual bool Restore();
 	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual F118Rect_0098C6F0 *GetArea();
+	virtual cRZRect GetArea() const;
 	virtual void ShowWindow();
 	virtual void HideWindow();
 	virtual void SetCaption(const cIGZString &caption);
-	virtual void Paint_0098C6F0();
-	virtual void ForceFullSystemRedraw_0098C6F0();
-	virtual int32_t LastCursorPositionX_0098C6F0();
-	virtual int32_t LastCursorPositionY_0098C6F0();
-	virtual int FlushInputMessageQueue_0098C6F0();
-	virtual bool PostSystemMessage_0098C6F0(cIGZVariant *variant);
-	virtual intptr_t GetSystemCanvasIdentifier_0098C6F0();
+	virtual void Paint();
+	virtual void ForceFullSystemRedraw();
+	virtual int32_t LastCursorPositionX();
+	virtual int32_t LastCursorPositionY();
+	virtual bool FlushInputMessageQueue();
+	virtual bool PostSystemMessage(cIGZVariant *variant);
+	virtual void *GetSystemCanvasIdentifier();
 	// the canvas's own
 	virtual uint32_t FinalRelease_0098C6F0();
 	virtual void CenterWindowInRect(bool flag);
@@ -340,16 +220,16 @@ public:
 	virtual bool GetInputGenerationEnabled_0098C6F0(uint32_t which);
 	virtual void SetInputGenerationEnabled_0098C6F0(uint32_t which, bool enabled);
 	// cIGZCanvasW32
-	virtual cIGZCanvas *AsIGZCanvas_0098C6F0();
-	virtual intptr_t Handle_0098C6F0();
+	virtual cIGZCanvas *AsIGZCanvas();
+	virtual void *Handle();
 	virtual void *Class();
 	virtual bool AddWinProcFilter(cIGZWinProcFilterW32 *filter, bool add);
 	// cIGZCanvasMessaging
-	virtual cIGZMessageServer2 *MessageServer_0098C6F0() const;
+	virtual cIGZMessageServer2 *MessageServer() const;
 	// message targets
-	virtual bool DoMessage(cIGZMessage_0098C6F0 *message);
-	virtual bool DoMessage(cIGZMessage2_0098C6F0 *message);
-	// cRZSystemService_0098C6F0
+	virtual bool DoMessage(cGZMessage &message);
+	virtual bool DoMessage(cIGZMessage2 *message);
+	// cRZSystemService
 	virtual bool Init();
 
 	static LRESULT CALLBACK StaticWindowProc_0098C6F0(HWND h, UINT msg, WPARAM wp, LPARAM lp);   // 0x0098D9B0
@@ -387,9 +267,9 @@ public:
 	cRZAutoRefCount<F118Gfx_0098C6F0> gfx;                   // +0x98
 	cRZAutoRefCount<F118SvcA_0098C6F0> svcA;                 // +0x9C
 	cRZAutoRefCount<F118SvcB_0098C6F0> svcB;                 // +0xA0
-	cRZAutoRefCount<cIGZCanvasMessage_0098C6F0> canvasMsg;   // +0xA4
-	cRZAutoRefCount<cIGZMouseMessage_0098C6F0> mouseMsg;     // +0xA8
-	cRZAutoRefCount<cIGZKeyMessage_0098C6F0> keyMsg;         // +0xAC
+	cRZAutoRefCount<cIGZCanvasMessage> canvasMsg;   // +0xA4
+	cRZAutoRefCount<cIGZMouseMessage> mouseMsg;     // +0xA8
+	cRZAutoRefCount<cIGZKeyMessage> keyMsg;         // +0xAC
 	std::list< cRZAutoRefCount<cIGZWinProcFilterW32> > filters;   // +0xB0
 
 	static cGZCanvasW32_0098C6F0 *sInstance;   // 0x00BABF90

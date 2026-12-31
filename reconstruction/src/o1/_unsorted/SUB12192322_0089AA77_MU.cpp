@@ -3,11 +3,8 @@
 #include <setjmp.h>
 #include <string.h>
 #pragma intrinsic(memset)
+#include "tsiMemObject.h"
 typedef unsigned long uint32_0089AA77;
-struct tsiMemObject_0089AA77 {
-	uint32_0089AA77 stamp1; long numPointers; long maxPointers; void **base; jmp_buf env;
-	void *cache[7]; unsigned long cacheSize[7]; int cacheInUse[7]; long nextSlot; uint32_0089AA77 stamp2; uint32_0089AA77 stamp3;
-};
 typedef int (*ReadDataProc)(void *id, unsigned char *dst, unsigned long pos, unsigned long n);
 struct InputStream_0089AA77 {
 	unsigned char *privateBase;     // +0
@@ -23,11 +20,11 @@ struct InputStream_0089AA77 {
 	unsigned long maxPos;           // +0x220
 	unsigned long baseAddr;         // +0x224
 	unsigned char flag;             // +0x228
-	tsiMemObject_0089AA77 *mem;              // +0x22C
+	tsiMemObject *mem;              // +0x22C
 	unsigned long f230, f234;
 	unsigned char f238;
 };
-void tsi_Assert_0089AA77(tsiMemObject_0089AA77 *t, int err);
+void tsi_Assert_0089AA77(tsiMemObject *t, int err);
 
 #pragma code_seg(".text$0089AA77")
 void ReadSegment_0089AA77(InputStream_0089AA77 *in, unsigned char *dest, long numBytes)

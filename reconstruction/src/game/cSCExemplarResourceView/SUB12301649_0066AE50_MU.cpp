@@ -8,34 +8,22 @@
 #include "cIGZFramework.h"
 #include "cIGZMessage2Standard.h"
 #include "cIGZMessageServer2.h"
+#include "cIGZPersistDBSegment.h"
+#include "cIGZPersistDBSegmentDirectoryFiles.h"
 
-class cIGZPersistDBSegmentDirectoryFiles_0066AE50   // 0x856c8cf7: a segment that serves the files of a directory
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual bool GetFileNameFromKey(const cGZPersistResourceKey &key, cRZString &name);   // +0x44
-};
-class cIGZPersistDBSegment_0066AE50
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void GetPath(cRZString &path);   // +0x28
-};
 class cIGZPersistResourceManager_0066AE50
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t riid, void **object, uint32_t, cIGZUnknown *);   // +0x0c
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual bool Save(const cGZPersistResourceKey &key, cIGZPersistDBSegment_0066AE50 *segment);   // +0x30
+	virtual bool Save(const cGZPersistResourceKey &key, cIGZPersistDBSegment *segment);   // +0x30
 	virtual void vfn_0x34();
 	virtual bool TestForKey(const cGZPersistResourceKey &key);   // +0x38
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	// cl puts overloads into the vtable in reverse order
-	virtual bool FindDBSegment(const cGZPersistResourceKey &key, cIGZPersistDBSegment_0066AE50 **segment);   // +0x80
-	virtual bool FindDBSegment(uint32_t segmentId, cIGZPersistDBSegment_0066AE50 **segment);   // +0x7c
+	virtual bool FindDBSegment(const cGZPersistResourceKey &key, cIGZPersistDBSegment **segment);   // +0x80
+	virtual bool FindDBSegment(uint32_t segmentId, cIGZPersistDBSegment **segment);   // +0x7c
 };
 extern cIGZPersistResourceManager_0066AE50 *gResourceManager_0066AE50;   // 0xB43CA8
 class cISCExemplarCache_0066AE50  // the 0x2533df21 service
@@ -105,13 +93,13 @@ void cSCExemplarResourceView_0066AE50::saveResource()
 	cIGZPersistResourceManager_0066AE50 *manager = gResourceManager_0066AE50;
 	if (!manager->TestForKey(key))
 		return;
-	cIGZPersistDBSegment_0066AE50 *segment;
+	cIGZPersistDBSegment *segment;
 	if (manager->FindDBSegment(key, &segment) || manager->FindDBSegment(GetGroup(), &segment))
 	{
 		bool saved = manager->Save(key, segment);
 		if (!saved)
 		{
-			cIGZPersistDBSegmentDirectoryFiles_0066AE50 *files = 0;
+			cIGZPersistDBSegmentDirectoryFiles *files = 0;
 			if (segment->QueryInterface(0x856c8cf7, (void **)&files))
 			{
 				cRZString fileName;

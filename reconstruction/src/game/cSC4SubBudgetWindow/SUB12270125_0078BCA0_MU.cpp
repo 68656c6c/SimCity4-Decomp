@@ -4,32 +4,9 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
 #include "cISC4DepartmentBudget.h"
+#include "cIGZWinCombo.h"
+#include "cSLString.h"
 
-class cSLString_0078BCA0 : public cRZString
-{
-public:
-	cSLString_0078BCA0(uint32_t group, uint32_t instance, int flag);   // 0x00603580
-	uint32_t type, group, instance;
-};
-
-class cIGZWinCombo_0078BCA0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_0078BCA0(); virtual void vfn_0x10_0078BCA0(); virtual void vfn_0x14_0078BCA0(); virtual void vfn_0x18_0078BCA0(); virtual void vfn_0x1c_0078BCA0();
-	virtual void vfn_0x20_0078BCA0(); virtual void vfn_0x24_0078BCA0(); virtual void vfn_0x28_0078BCA0(); virtual void vfn_0x2c_0078BCA0(); virtual void vfn_0x30_0078BCA0();
-	virtual void vfn_0x34_0078BCA0(); virtual void vfn_0x38_0078BCA0(); virtual void vfn_0x3c_0078BCA0(); virtual void vfn_0x40_0078BCA0(); virtual void vfn_0x44_0078BCA0();
-	virtual void vfn_0x48_0078BCA0(); virtual void vfn_0x4c_0078BCA0(); virtual void vfn_0x50_0078BCA0(); virtual void vfn_0x54_0078BCA0(); virtual void vfn_0x58_0078BCA0();
-	virtual void vfn_0x5c_0078BCA0();
-	virtual void RemoveString(int index);   // 0x60
-	virtual void vfn_0x64_0078BCA0(); virtual void vfn_0x68_0078BCA0();
-	virtual void InsertString(const cRZString& text, int index);   // 0x6c
-	virtual void SetSelection(int index, int notify);   // 0x70
-	virtual void vfn_0x74_0078BCA0();
-	virtual int GetSelection();   // 0x78
-};
 class cISC4BudgetItem_0078BCA0
 {
 public:
@@ -69,7 +46,7 @@ public:
 	virtual void vfn_0x84_0078BCA0();
 	virtual void Begin();   // 0x88
 	virtual void Show();   // 0x8c
-	virtual uint32_t GetFlags();   // 0x90
+	virtual int32_t GetFlags();   // 0x90
 	virtual void End(int a, int b);   // 0x94
 	virtual void vfn_0x98_0078BCA0();
 	virtual bool TestFlag(uint32_t f);   // 0x9c
@@ -146,7 +123,7 @@ bool cSC4SubBudgetWindow_0078BCA0::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t
 			{
 				if (rows[i].id == id)
 				{
-					cRZAutoRefCount<cIGZWinCombo_0078BCA0> combo;
+					cRZAutoRefCount<cIGZWinCombo> combo;
 					if (win->GetChildWindowFromIDRecursive(id)->QueryInterface(0x412ce496, combo.AsPPVoid()))
 					{
 						int pos = combo->GetSelection();
@@ -157,7 +134,7 @@ bool cSC4SubBudgetWindow_0078BCA0::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t
 							{
 								item->Begin();
 								combo->RemoveString(pos);
-								combo->InsertString(cRZString(cSLString_0078BCA0(0x6a3ff01c, 0xca5793c0, 1)), 0);
+								combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0xca5793c0, 1)), 0);
 								combo->SetSelection(0, 1);
 								item->End(1, 1);
 							}
@@ -170,14 +147,14 @@ bool cSC4SubBudgetWindow_0078BCA0::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t
 							{
 								item->SetPos(item->GetStep() * pos);
 								combo->RemoveString(0);
-								combo->InsertString(cRZString(cSLString_0078BCA0(0x6a3ff01c, 0x2a5794a0, 1)), 0);
+								combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0x2a5794a0, 1)), 0);
 							}
 							else
 							{
 								int n = item->GetMax() / item->GetPage() - item->GetMax() / item->GetStep() + pos;
 								item->SetPos(item->GetPage() * n);
 								combo->RemoveString(0);
-								combo->InsertString(cRZString(cSLString_0078BCA0(0x6a3ff01c, 0x2a5794a0, 1)), 0);
+								combo->InsertString(cRZString(cSLString(0x6a3ff01c, 0x2a5794a0, 1)), 0);
 								item->SetPage(item->GetPage());
 							}
 						}

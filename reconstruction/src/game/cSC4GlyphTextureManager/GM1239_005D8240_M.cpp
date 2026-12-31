@@ -2,21 +2,14 @@
 #include <string>
 #include "cRZString.h"
 
-class cIUnknown_005D8240
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
 
 struct tAutoPtr_005D8240
 {
 	tAutoPtr_005D8240() : object(0) {}
 	~tAutoPtr_005D8240() { if (object) object->Release(); }
-	tAutoPtr_005D8240 &operator=(cIUnknown_005D8240 *other)
+	tAutoPtr_005D8240 &operator=(cIGZUnknown *other)
 	{
-		cIUnknown_005D8240 *old = object;
+		cIGZUnknown *old = object;
 		if (other != old)
 		{
 			if (other)
@@ -27,7 +20,7 @@ struct tAutoPtr_005D8240
 		}
 		return *this;
 	}
-	cIUnknown_005D8240 *object;
+	cIGZUnknown *object;
 };
 
 class cText_005D8240

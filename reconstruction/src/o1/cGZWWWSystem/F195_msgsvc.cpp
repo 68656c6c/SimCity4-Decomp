@@ -8,28 +8,9 @@
 #include <string>
 #include "cRZString.h"
 #include "cIGZMessageServer2.h"
+#include "cBrowserString.h"
+#include "cRZCriticalSection.h"
 
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
-
-struct cBrowserString
-{
-	uint8_t data[0x14];
-	void Construct();   // 0x00578390
-	__forceinline cBrowserString() { Construct(); }
-	void CopyFrom(const cBrowserString &o, uint32_t pos, uint32_t cnt);   // 0x00408BE0 (cRZString's copy constructor)
-	__forceinline cBrowserString(const cBrowserString &o) { CopyFrom(o, 0, (uint32_t)-1); }
-	~cBrowserString();  // 0x00414250 (cRZString's)
-	cBrowserString &operator=(const cBrowserString &o);   // 0x00424380 (cRZString's)
-};
 // std::string whose copy constructor is the game-code copy (0x00408A20)
 struct sStr30 : public std::string
 {

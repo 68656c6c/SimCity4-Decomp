@@ -10,6 +10,7 @@
 #include "cIGZSerializable.h"
 #include "cISC4AdviceSubject.h"
 #include "cISC4NeighborDeal.h"
+#include "cSLString.h"
 
 class cIGZIStream;
 class cIGZOStream;
@@ -29,14 +30,6 @@ public:
 	cTextRefBase_00422B40(uint32_t group, uint32_t instance, bool flag);   // 0x00603580
 	void GetKey_00422B40(sTextKey_00422B40 *key) const;   // 0x00602F70
 	int32_t keyA, keyB, keyC;
-};
-// (vtable 0xA812F8; the constructor at 0x00417A30 takes a char*)
-class cTextRef_00422B40 : public cTextRefBase_00422B40
-{
-public:
-	cTextRef_00422B40() {}
-	cTextRef_00422B40(const char *s);     // 0x00417A30
-	virtual cIGZString &operator=(const cIGZString &other) { return cRZString::operator=(other); }
 };
 
 // what an advice event is about
@@ -83,11 +76,12 @@ public:
 
 // ---- cSC4Advisor_00422B40 (Mac: cSC4Advisor_00422B40, 0x40D380-0x411000) and its derived class
 // cSC4AdvisorBase_00422B40 (Mac name; Windows vtable 0xA812CC). Layout (inferred):
-// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor_00422B40 (0xA811B0), +0xC cIGZSerializable
+// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor (0xA811B0), +0xC cIGZSerializable
 // (0xA81194), +0x10 cIGZMessageTarget (0xA81184), members from +0x14.
 #include <map>
 #include <set>
 #include <list>
+#include "cISC4Advisor.h"
 
 // reference-counting smart pointer with copy semantics (the framework's cRZAutoRefCount
 // as used for containers: copy constructor AddRefs, assignment swaps references)
@@ -145,31 +139,6 @@ public:
 class cGZMessage;
 
 class cISC4AdvisorSubjectI_00422B40;
-class cISC4Advisor_00422B40 : public cIGZUnknown
-{
-public:
-	virtual bool Init(int32_t id) = 0;
-	virtual bool Shutdown() = 0;
-	virtual int32_t GetID() const = 0;
-	virtual cTextRef_00422B40 *GetName_00422B40() const = 0;
-	virtual void SetName_00422B40(const cIGZString &name) = 0;
-	virtual cTextRef_00422B40 *GetPersonalName_00422B40() const = 0;
-	virtual void SetPersonalName_00422B40(const cIGZString &name) = 0;
-	virtual void *GetCurrentAdvices_00422B40() const = 0;
-	virtual void *GetCurrentAdvices_00422B40() = 0;
-	virtual cISC4Advice_00422B40 *GetAdviceByGUID_00422B40(int32_t guid) = 0;
-	virtual cISC4Advice_00422B40 *GetAdviceBySessionID_00422B40(int32_t sessionID) const = 0;
-	virtual bool Simulate_00422B40(int32_t mode) = 0;
-	virtual int32_t GetHeadAnimCount_00422B40(bool gender) = 0;
-	virtual bool SetHeadAnim_00422B40(bool gender, int32_t anim) = 0;
-	virtual int32_t GetHeadAnimID_00422B40(int32_t index) = 0;
-	virtual bool PushEvent_00422B40(int32_t guid, cIGZUnknown *subject) = 0;
-	virtual bool CommandWouldTrigger_00422B40(uint32_t commandID) = 0;
-	virtual bool RetireAdvice_00422B40(cISC4Advice_00422B40 *advice) = 0;
-
-	bool InitBase_00422B40(int32_t id);               // 0x00410100 (non-virtual alias of cSC4Advisor_00422B40::Init, for calls)
-	bool ShutdownBase_00422B40();                     // 0x0040ED30 (non-virtual alias of cSC4Advisor_00422B40::Shutdown, for calls)
-};
 
 // the entries of the current-advice list (16 bytes)
 struct sAdviceEntry_00422B40
@@ -185,7 +154,7 @@ struct cAdviceLess_00422B40
 	bool operator()(const cAdvRef_00422B40<cISC4Advice_00422B40> &a, const cAdvRef_00422B40<cISC4Advice_00422B40> &b) const;   // 0x0040D990
 };
 
-class cSC4Advisor_00422B40 : public cRZUnknown, public cISC4Advisor_00422B40, public cIGZSerializable, public cIGZMessageTarget
+class cSC4Advisor_00422B40 : public cRZUnknown, public cISC4Advisor, public cIGZSerializable, public cIGZMessageTarget
 {
 public:
 	cSC4Advisor_00422B40();                           // 0x0040FEA0
@@ -198,27 +167,27 @@ public:
 	virtual bool Init(int32_t id);
 	virtual bool Shutdown();
 	virtual int32_t GetID() const;
-	virtual cTextRef_00422B40 *GetName_00422B40() const;
-	virtual void SetName_00422B40(const cIGZString &name);
-	virtual cTextRef_00422B40 *GetPersonalName_00422B40() const;
-	virtual void SetPersonalName_00422B40(const cIGZString &name);
-	virtual void *GetCurrentAdvices_00422B40() const;
-	virtual void *GetCurrentAdvices_00422B40();
-	virtual cISC4Advice_00422B40 *GetAdviceByGUID_00422B40(int32_t guid);
-	virtual cISC4Advice_00422B40 *GetAdviceBySessionID_00422B40(int32_t sessionID) const;
-	virtual bool Simulate_00422B40(int32_t mode);
-	virtual int32_t GetHeadAnimCount_00422B40(bool gender);
-	virtual bool SetHeadAnim_00422B40(bool gender, int32_t anim);
-	virtual int32_t GetHeadAnimID_00422B40(int32_t index);
-	virtual bool PushEvent_00422B40(int32_t guid, cIGZUnknown *subject);
-	virtual bool CommandWouldTrigger_00422B40(uint32_t commandID);
-	virtual bool RetireAdvice_00422B40(cISC4Advice_00422B40 *advice);
+	virtual cRZString *GetName() const;
+	virtual bool SetName(const cIGZString &name);
+	virtual cRZString *GetPersonalName() const;
+	virtual bool SetPersonalName(const cIGZString &name);
+	virtual std::list<std::pair<int32_t, cRZAutoRefCount<cISC4Advice> > > &GetCurrentAdvices() const;
+	virtual std::list<std::pair<int32_t, cRZAutoRefCount<cISC4Advice> > > &GetCurrentAdvices();
+	virtual cISC4Advice *GetAdviceByGUID(int32_t guid);
+	virtual cISC4Advice *GetAdviceBySessionID(int32_t sessionID) const;
+	virtual bool Simulate(int32_t mode);
+	virtual int32_t GetHeadAnimCount(bool gender);
+	virtual bool SetHeadAnim(bool gender, int32_t anim);
+	virtual int32_t GetHeadAnimID(int32_t index);
+	virtual bool PushEvent(int32_t guid, cISC4AdviceSubject *subject);
+	virtual bool CommandWouldTrigger(uint32_t commandID);
+	virtual bool RetireAdvice(cISC4Advice *advice);
 
 	virtual bool Write(cIGZOStream &out);
 	virtual bool Read(cIGZIStream &in);
 	virtual uint32_t GetGZCLSID();
 
-	virtual bool DoMessage(cGZMessage *msg);
+	virtual bool DoMessage(cGZMessage &msg);
 
 	virtual void simulate_day_00422B40();             // Mac names
 	virtual void simulate_day_events();
@@ -231,8 +200,8 @@ public:
 
 protected:
 	int32_t m14;                              // +0x14
-	cTextRef_00422B40 mName;                           // +0x18
-	cTextRef_00422B40 mPersonalName;                   // +0x38
+	cSLString mName;                           // +0x18
+	cSLString mPersonalName;                   // +0x38
 	int32_t m58, mDay, mID, mCursor, m68;     // +0x58 .. +0x68 (+0x5C = current day, +0x60 = id)
 	std::multimap<int32_t, int32_t> m6c;      // event -> index in mAdvices, +0x6C
 	std::map<cAdvRef_00422B40<cISC4Advice_00422B40>, int32_t, cAdviceLess_00422B40> mPending;   // +0x78
@@ -254,7 +223,7 @@ public:
 
 	virtual bool Init(int32_t id);
 	virtual bool Shutdown();
-	virtual bool DoMessage(cGZMessage *msg);
+	virtual bool DoMessage(cGZMessage &msg);
 	virtual void simulate_day_00422B40();
 	virtual void simulate_month_00422B40();
 	virtual void update_variables_00422B40();
@@ -274,7 +243,7 @@ public:
 	virtual bool Init(int32_t id);             // 0x004229C0
 	virtual bool Shutdown();                   // 0x00422AA0
 	virtual uint32_t GetGZCLSID();             // 0x00420D30
-	virtual bool DoMessage(cGZMessage *msg); // 0x00422770
+	virtual bool DoMessage(cGZMessage &msg); // 0x00422770
 	virtual void simulate_day_events();        // 0x00422B40
 	virtual void update_variables_00422B40();           // 0x004220A0
 

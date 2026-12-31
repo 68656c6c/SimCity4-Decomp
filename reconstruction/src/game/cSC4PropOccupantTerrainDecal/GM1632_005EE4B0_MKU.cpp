@@ -1,10 +1,10 @@
+#include "gzcom.h"
 //@@block 005EE4B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V8 V4 V4
-struct cIGZUnknown_E4B0_005EE4B0 { virtual bool QueryInterface(unsigned, void **); virtual unsigned AddRef(); virtual unsigned Release(); };
 struct I4_E4B0_005EE4B0 { virtual void d0_005EE4B0(); };
 struct I8_E4B0_005EE4B0 { virtual void e0_005EE4B0(); };
 struct IOcc_E4B0_005EE4B0
@@ -33,7 +33,7 @@ struct cIATM_E4B0_005EE4B0
     virtual void Unregister(I8_E4B0_005EE4B0 *o, int flags);
 };
 cIATM_E4B0_005EE4B0 *SL_ATM_602600_005EE4B0();
-class cSC4Occupant_E4B0_005EE4B0 : public cIGZUnknown_E4B0_005EE4B0, public I4_E4B0_005EE4B0, public I8_E4B0_005EE4B0, public IOcc_E4B0_005EE4B0
+class cSC4Occupant_E4B0_005EE4B0 : public cIGZUnknown, public I4_E4B0_005EE4B0, public I8_E4B0_005EE4B0, public IOcc_E4B0_005EE4B0
 {
 public:
     virtual bool Shutdown();

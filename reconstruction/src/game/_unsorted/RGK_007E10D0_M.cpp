@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E10D0 { int t; std::string a; std::string b; int x, y, z; };
-extern std::vector<P_007E10D0> DAT_00b4e3b0;
-struct K_007E10D0 { K_007E10D0(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E10D0")
-K_007E10D0::K_007E10D0()
+template <> tPropertyDescription<kIntProperties, 1>::tPropertyDescription()
 {
-    P_007E10D0 e;
-    e.t = 0x1;
-    e.a = "kViewOffsetX";
-    e.x = 0; e.y = 0; e.z = 0;
-    DAT_00b4e3b0.push_back(e);
+	tNumberProperty property;
+	property.id = 0x1;
+	property.name = "kViewOffsetX";
+	property.value.integer = 0;
+	property.field_0x20.integer = 0;
+	property.field_0x24.integer = 0;
+	gIntProperties.push_back(property);
 }
 #pragma code_seg()

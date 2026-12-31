@@ -14,13 +14,17 @@
 #include "cRZFile.h"
 #include "cIGZPersistDBRecord.h"
 #include "cIGZPersistDBSerialRecord.h"
+#include "tDBPFHeader.h"
+#include "tHashIterator.h"
+#include "cIGZPersistResourceKeyList.h"
+#include "tCompressedValueTable.h"
+#include "tHoleSetD.h"
+#include "tMapIterator.h"
+#include "tOpenRecordMapD.h"
 
 typedef void *HANDLE;
 
 class cIGZPersistResourceKeyFilter;
-class cIGZPersistResourceKeyList : public cIGZUnknown
-{
-};
 
 class cIGZPersistDBSegment : public cIGZUnknown
 {
@@ -110,24 +114,6 @@ struct KeyTGI
 	uint32_t instance;
 };
 
-struct tMapInsRes
-{
-	tMapInsRes();
-	void *node;
-};
-
-struct tInsertResult
-{
-	tInsertResult();
-	void *node;
-	bool inserted;
-};
-
-struct tSpan
-{
-	uint32_t position;
-	uint32_t size;
-};
 
 struct tRecordDataInfo
 {
@@ -156,14 +142,6 @@ struct tOpenPairIns
 	tOpenRec *second;
 };
 
-struct tPairResult
-{
-	tPairResult();
-	void *node;
-	void *table;
-	bool inserted;
-};
-
 struct tRecordPair
 {
 	tRecordPair() {}
@@ -172,16 +150,6 @@ struct tRecordPair
 	KeyTGI key;
 	uint32_t position;
 	uint32_t size;
-};
-
-struct tHashIterator
-{
-	tHashIterator &operator++();   // 0x0096F5B7
-	tHashIterator() {}
-	tHashIterator(void *node, void *table) : node(node), table(table) {}
-	tHashIterator(const tHashIterator &o) : node(o.node), table(o.table) {}
-	void *node;
-	void *table;
 };
 
 inline bool operator!=(const tHashIterator &a, const tHashIterator &b)
@@ -203,11 +171,6 @@ public:
 	uint32_t storage[5];
 };
 
-struct tMapIterator
-{
-	void *node;
-};
-
 inline bool operator!=(const tMapIterator &a, const tMapIterator &b)
 {
 	return a.node != b.node;
@@ -218,38 +181,11 @@ inline bool operator==(const tMapIterator &a, const tMapIterator &b)
 	return a.node == b.node;
 }
 
-class tOpenRecordMapD
-{
-public:
-	tMapInsRes Insert(const struct tOpenPairIns &value); // 0x0096F5CD
-	tOpenRecordMapD();                                       // 0x0096F57B
-	~tOpenRecordMapD();                                      // 0x0096F0FF
-	void *FindNode(const cGZPersistResourceKey &key);       // 0x0097989F (_M_find)
-	void Erase(tMapIterator it);                            // 0x00927CF8
-	tMapIterator find(const cGZPersistResourceKey &key) { tMapIterator it; it.node = FindNode(key); return it; }
-	tMapIterator end() { tMapIterator it; it.node = header; return it; }
-	void *header;
-	uint32_t unknown[2];
-};
-
 struct tCompressedPair
 {
 	tCompressedPair(const cGZPersistResourceKey &k, uint32_t s) : key(k), size(s) {}
 	KeyTGI key;
 	uint32_t size;
-};
-
-struct tCompressedValueTable
-{
-	tPairResult Insert(const tCompressedPair &value);       // 0x0097C51A
-	void EraseKey(const cGZPersistResourceKey &key);        // 0x0097E4B6
-	tCompressedValueTable();                                // 0x00969AD5
-	~tCompressedValueTable();                               // 0x0099784E
-	void Clear();                                           // 0x0097C1A2
-	tHashIterator begin();                                  // 0x0097C081
-	tHashIterator find(const cGZPersistResourceKey &key);   // 0x0096F290
-	tHashIterator end() { return tHashIterator(NULL, this); }
-	uint32_t storage[5];
 };
 
 struct tU32Pair
@@ -268,15 +204,6 @@ struct tU32Set
 	~tU32Set();                                             // 0x0058F3A0
 	void Clear();                                           // 0x008EBA60
 	uint32_t storage[5];
-};
-
-struct tHoleSetD
-{
-	tInsertResult Insert(const tSpan &value);               // 0x0096F594
-	tHoleSetD();                                            // 0x0092E6C9
-	~tHoleSetD();                                           // 0x0096F116
-	void Clear();                                           // 0x0096ED93
-	uint32_t storage[3];
 };
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
@@ -319,17 +246,6 @@ public:
 	virtual bool FreeSpace(uint32_t holeStart, uint32_t holeSize) = 0;
 	virtual bool ReallocateSpace(const cGZPersistResourceKey &key, uint32_t &offset, uint32_t size) = 0;
 	virtual bool GetFreeSpaceMetrics(uint32_t &holeCount, uint32_t &totalHoleSize) = 0;
-};
-
-struct tDBPFHeader
-{
-	tDBPFHeader();   // 0x0096D8BC
-	uint32_t signature, majorVersion, minorVersion, currentUserVersionMajor, currentUserVersionMinor;
-	uint32_t reserved0, timestampCreated, timestampModified, indexMajorVersion;
-	uint32_t indexEntryCount, indexRecordOffset, indexTableSize;
-	uint32_t holeEntryCount, holeRecordOffset, holeRecordSize;
-	uint32_t indexMinorVersion, indexTableOffset;
-	char reserved1[28];
 };
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile, public cGZPersistDBSegment

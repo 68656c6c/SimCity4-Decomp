@@ -10,6 +10,7 @@
 #include "cISC4Occupant.h"
 #include "cISC4PowerLineOccupant.h"
 #include "gzcom.h"
+#include "cISC4PowerPoleOccupant.h"
 
 struct cISCPropertyHolder;
 struct sBoundingBox_006EBF60
@@ -23,14 +24,6 @@ struct sCellRect_006EBF60
 	int x1, z1, x2, z2;
 	sCellRect_006EBF60() {}
 	sCellRect_006EBF60(int left, int top, int right, int bottom) : x1(left), z1(top), x2(right), z2(bottom) {}
-};
-// The occupant interface names below are guesses from how this function uses them.
-struct cISC4PowerPoleOccupant_006EBF60 : cIGZUnknown
-{
-	virtual void vfn_0x0c_006EBF60(); virtual void vfn_0x10_006EBF60(); virtual void vfn_0x14_006EBF60(); virtual void vfn_0x18(); virtual void vfn_0x1c_006EBF60();
-	virtual void GetCell(int &x, int &z);   // +0x20
-	virtual void vfn_0x24_006EBF60(); virtual void vfn_0x28_006EBF60(); virtual void vfn_0x2c_006EBF60(); virtual void vfn_0x30_006EBF60();
-	virtual bool vfn_0x34();   // +0x34
 };
 struct BudgetItem
 {
@@ -60,7 +53,7 @@ struct cSC4PowerSimulator_006EBF60
 	std::vector<std::vector<uint16_t> > consumption;  // +0x84
 	char pad_0x90[0x208];
 	std::list<sPowerSource_006EBF60> powerSources;             // +0x298
-	std::vector<cISC4PowerPoleOccupant_006EBF60 *> poles;    // +0x29c
+	std::vector<cISC4PowerPoleOccupant *> poles;    // +0x29c
 	char pad_0x2a8[0x10];
 	int poleCount;                                   // +0x2b8
 	char pad_0x2bc[0x20];
@@ -80,7 +73,7 @@ void cSC4PowerSimulator_006EBF60::RemoveOccupant(cISC4Occupant *occupant)
 	uint32_t type = occupant->GetType();
 	if (type == 0x2890d4de)
 	{
-		cISC4PowerPoleOccupant_006EBF60 *pole;
+		cISC4PowerPoleOccupant *pole;
 		if (occupant->QueryInterface(0xa8c86142, (void **)&pole))
 		{
 			if (!pole->vfn_0x34())
@@ -93,9 +86,9 @@ void cSC4PowerSimulator_006EBF60::RemoveOccupant(cISC4Occupant *occupant)
 				cells.z2 = z;
 				ExpandDirtyCells_006EBF60(cells);
 				InvalidateCells_006EBF60(cells);
-				for (std::vector<cISC4PowerPoleOccupant_006EBF60 *>::iterator it = poles.begin(), last = poles.end(); it != last; ++it)
+				for (std::vector<cISC4PowerPoleOccupant *>::iterator it = poles.begin(), last = poles.end(); it != last; ++it)
 				{
-					cISC4PowerPoleOccupant_006EBF60 *candidate = *it;
+					cISC4PowerPoleOccupant *candidate = *it;
 					if (candidate == pole)
 					{
 						candidate->Release();

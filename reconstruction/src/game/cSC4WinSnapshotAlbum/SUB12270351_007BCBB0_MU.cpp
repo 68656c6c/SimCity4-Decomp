@@ -1,16 +1,9 @@
 #include <list>
 #include <string>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cSLString.h"
 
 class cIGZWin;
-// game string with a group/instance key (0x20 bytes)
-class cSLString_007BCBB0 : public cRZString
-{
-public:
-    cSLString_007BCBB0(unsigned group, unsigned instance, bool load);   // 0x00603580
-    unsigned extra[3];
-};
 class cISC4Album_007BCBB0 { public: virtual void vfn_0x00_007BCBB0(); virtual void vfn_0x04_007BCBB0(); virtual void vfn_0x08_007BCBB0(); virtual void vfn_0x0c_007BCBB0();
     virtual void vfn_0x10_007BCBB0(); virtual void vfn_0x14_007BCBB0(); virtual void vfn_0x18_007BCBB0(); virtual void vfn_0x1c_007BCBB0(); virtual void vfn_0x20_007BCBB0();
     virtual void vfn_0x24_007BCBB0(); virtual void vfn_0x28_007BCBB0(); virtual void vfn_0x2c_007BCBB0(); virtual unsigned GetId(); };   // +0x30
@@ -28,7 +21,7 @@ public:
     char pad_0x28[0x14];
     bool mHasPictures;        // +0x3C
     bool mDeleteEmptyAlbum;   // +0x3D
-    cSLString_007BCBB0 mAlbumPath;     // +0x40
+    cSLString mAlbumPath;     // +0x40
     cRZString mFolder;        // +0x60
     std::list<cRZString> mPictures;   // +0x74, remove 0x7B6EF0, size 0x411D50, clear 0x43ABA0
     cRZString mCurrent;       // +0x78
@@ -79,8 +72,8 @@ bool cSC4WinSnapshotAlbum_007BCBB0::DeleteCurrentGraphic()
         }
         else
         {
-            cSLString_007BCBB0 title_007BCBB0(0x6a231eaa, 0xaa56dd9d, true);
-            cSLString_007BCBB0 text(0x6a231eaa, 0x4a56ddc0, true);
+            cSLString title_007BCBB0(0x6a231eaa, 0xaa56dd9d, true);
+            cSLString text(0x6a231eaa, 0x4a56ddc0, true);
             GenericNotificationDialog_007BCBB0(title_007BCBB0, text);
         }
     }

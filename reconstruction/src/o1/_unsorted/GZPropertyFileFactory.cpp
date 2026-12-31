@@ -12,32 +12,11 @@
 #include "cIGZPersistDBRecord.h"
 #include "cIGZPersistResource.h"
 #include "cIGZPersistResourceFactory.h"
+#include "cRZCriticalSection.h"
 
 class cIGZPersistDBSerialRecord;
 
 cIGZCOM *GZCOM();   // 0x0090DDF1
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();     // 0x00930B91
-	~cRZCriticalSection();    // 0x00930B02
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *data;
-};
-
-// (no vptr is written when a local holder is destroyed; see cRZThreadSignal)
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
-};
 
 class cGZPersistResourceFactory : public cIGZPersistResourceFactory
 {

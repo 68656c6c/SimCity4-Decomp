@@ -7,41 +7,10 @@
 #include "cIGZAllocatorService.h"
 #include "cIGZFramework.h"
 #include "cIGZPersistResourceManager.h"
+#include "cSLString.h"
+#include "cISCPropertyHolder.h"
+#include "cIGZWinCombo.h"
 
-class cSLString : public cRZString
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual void FromChar(const char *otherStr);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual cIGZString &Sprintf(const char *format, ...);
-	cSLString(uint32_t group, uint32_t instance, int flag);   // 0x00603580
-	uint32_t type, group, instance;
-};
 class cIGZWin
 {
 public:
@@ -210,7 +179,7 @@ public:
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
 	virtual void vfn_0x8c();
-	virtual uint32_t GetFlags();   // 0x90
+	virtual int32_t GetFlags();   // 0x90
 	virtual void vfn_0x94();
 	virtual void vfn_0x98();
 	virtual bool TestFlag(uint32_t flag);   // 0x9c
@@ -255,46 +224,6 @@ template <class T, class U> inline bool operator==(const ListAlloc<T> &, const L
 template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
 typedef std::list<cRZAutoRefCount<cISC4LineItem>, ListAlloc<cRZAutoRefCount<cISC4LineItem> > > LineItemList;
 
-class cIGZWinCombo
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual cIGZWin* AsIGZWin();   // 0x0c
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void RemoveAllStrings();   // 0x68
-	virtual void InsertString(const cRZString& text, int where);   // 0x6c
-	virtual void SetSelection(int index, int notify);   // 0x70
-};
-class cISCPropertyHolder
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-};
 class cIGZPersistResource
 {
 public:

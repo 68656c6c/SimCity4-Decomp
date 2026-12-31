@@ -6,6 +6,14 @@
 #include "cIGZAllocatorService.h"
 #include "cIGZFramework.h"
 #include "cIGZMessageServer2.h"
+#include "cCellRect.h"
+#include "cISC4City.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cISC4HistoryWarehouse.h"
+#include "cISC4LineItem.h"
+#include "cISC4DepartmentBudget.h"
+#include "SC4Percentage.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_006EE960 { cIGZAllocatorService *p; ~AllocHold_006EE960(); };   // 0x411870
@@ -81,53 +89,13 @@ public:
 template <class T, class U> inline bool operator==(const OccupantListAlloc_006EE960<T> &, const OccupantListAlloc_006EE960<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const OccupantListAlloc_006EE960<T> &, const OccupantListAlloc_006EE960<U> &) { return false; }
 
-class cISCPropertyHolder_006EE960;
-
-class cISC4LineItem_006EE960;
-class cISC4DepartmentBudget_006EE960
-{
-public:
-	virtual void vfn_0x00_006EE960(); virtual void vfn_0x04_006EE960(); virtual void vfn_0x08_006EE960(); virtual void vfn_0x0C_006EE960();
-	virtual void vfn_0x10_006EE960(); virtual void vfn_0x14_006EE960(); virtual void vfn_0x18_006EE960(); virtual void vfn_0x1C_006EE960();
-	virtual void vfn_0x20_006EE960(); virtual void vfn_0x24_006EE960(); virtual void vfn_0x28_006EE960(); virtual void vfn_0x2C_006EE960();
-	virtual void vfn_0x30_006EE960(); virtual void vfn_0x34_006EE960(); virtual void vfn_0x38_006EE960(); virtual void vfn_0x3C_006EE960();
-	virtual void vfn_0x40_006EE960(); virtual void vfn_0x44_006EE960(); virtual void vfn_0x48_006EE960(); virtual void vfn_0x4C_006EE960();
-	virtual cISC4LineItem_006EE960 *GetLineItem(uint32_t type);   // +0x50
-	virtual void vfn_0x54_006EE960(); virtual void vfn_0x58_006EE960(); virtual void vfn_0x5C_006EE960();
-	virtual void vfn_0x60_006EE960();
-	virtual void SetLocalFullFunding(cISCPropertyHolder_006EE960 *holder, __int64 cost, uint32_t purpose);   // +0x64
-};
-class cISC4LineItem_006EE960
-{
-public:
-	virtual void vfn_0x00_006EE960(); virtual void vfn_0x04_006EE960(); virtual void vfn_0x08_006EE960(); virtual void vfn_0x0C_006EE960();
-	virtual void vfn_0x10_006EE960(); virtual void vfn_0x14_006EE960(); virtual void vfn_0x18_006EE960(); virtual void vfn_0x1C_006EE960();
-	virtual void vfn_0x20_006EE960(); virtual void vfn_0x24_006EE960(); virtual void vfn_0x28_006EE960(); virtual void vfn_0x2C_006EE960();
-	virtual void SetFullExpenses(__int64 cost);   // +0x30
-};
-class cISCProperty_006EE960
-{
-public:
-	virtual void vfn_0x00_006EE960();
-	virtual uint32_t AddRef();   // +0x04
-};
-class cISCPropertyHolder_006EE960
-{
-public:
-	virtual void vfn_0x00_006EE960(); virtual void vfn_0x04_006EE960(); virtual void vfn_0x08_006EE960(); virtual void vfn_0x0C_006EE960();
-	virtual void vfn_0x10_006EE960(); virtual void vfn_0x14_006EE960(); virtual void vfn_0x18_006EE960(); virtual void vfn_0x1C_006EE960();
-	virtual void vfn_0x20_006EE960();
-	virtual cISCProperty_006EE960 *GetProperty(uint32_t propertyID);   // +0x24
-};
-// (sStationInfo of submissions/match/006EBA30.cpp)
-struct SC4Percentage_006EE960 { float value; SC4Percentage_006EE960() : value(0) {} SC4Percentage_006EE960(float v) : value(v) {} };
 struct cBudgetItem_006EE960
 {
 	uint32_t department;        // +0x00
 	int field_0x04, field_0x08, field_0x0C;
 	__int64 cost;               // +0x10
 	int line;                   // +0x18
-	SC4Percentage_006EE960 strength;     // +0x1C
+	SC4Percentage strength;     // +0x1C
 };
 class cISC4BudgetSimulator_006EE960
 {
@@ -139,24 +107,24 @@ public:
 	virtual void vfn_0x40_006EE960(); virtual void vfn_0x44_006EE960(); virtual void vfn_0x48_006EE960(); virtual void vfn_0x4C_006EE960();
 	virtual void vfn_0x50_006EE960(); virtual void vfn_0x54_006EE960(); virtual void vfn_0x58_006EE960(); virtual void vfn_0x5C_006EE960(); virtual void vfn_0x60_006EE960();
 	virtual void vfn_0x64_006EE960(); virtual void vfn_0x68_006EE960(); virtual void vfn_0x6C_006EE960();
-	virtual cISC4DepartmentBudget_006EE960 *GetDepartmentBudget(uint32_t department);   // +0x70
+	virtual cISC4DepartmentBudget *GetDepartmentBudget(uint32_t department);   // +0x70
 	virtual void vfn_0x74_006EE960(); virtual void vfn_0x78_006EE960(); virtual void vfn_0x7C_006EE960(); virtual void vfn_0x80_006EE960();
 	virtual void vfn_0x84_006EE960(); virtual void vfn_0x88_006EE960();
-	virtual __int64 GetFunding(cISC4DepartmentBudget_006EE960 *department);   // +0x8C
+	virtual __int64 GetFunding(cISC4DepartmentBudget *department);   // +0x8C
 	virtual void vfn_0x90_006EE960();
 	virtual void vfn_0x94_006EE960(); virtual void vfn_0x98_006EE960(); virtual void vfn_0x9C_006EE960(); virtual void vfn_0xA0_006EE960();
 	virtual void vfn_0xA4_006EE960(); virtual void vfn_0xA8_006EE960(); virtual void vfn_0xAC_006EE960(); virtual void vfn_0xB0_006EE960();
 	virtual void vfn_0xB4_006EE960(); virtual void vfn_0xB8_006EE960(); virtual void vfn_0xBC_006EE960(); virtual void vfn_0xC0_006EE960();
 	virtual void vfn_0xC4_006EE960(); virtual void vfn_0xC8_006EE960();
-	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder_006EE960 *holder, uint32_t purpose, cBudgetItem_006EE960 *item);   // +0xCC
+	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder *holder, uint32_t purpose, cBudgetItem_006EE960 *item);   // +0xCC
 	virtual void vfn_0xD0_006EE960();
-	virtual void ChangeBudgetItemCost(cISCPropertyHolder_006EE960 *holder, int line, __int64 cost);   // +0xD4
+	virtual void ChangeBudgetItemCost(cISCPropertyHolder *holder, int line, __int64 cost);   // +0xD4
 };
 extern cISC4BudgetSimulator_006EE960 *gBudgetSimulator_006EE960;  // 0xB43D64
 
-bool GetFloatProperty_006EE960(cISCPropertyHolder_006EE960 *holder, uint32_t propertyID, float &value);    // 0x005FD4F0
-bool GetInt64Property_006EE960(cISCPropertyHolder_006EE960 *holder, uint32_t propertyID, __int64 &value);  // 0x005FD4B0
-bool GetIntProperty_006EE960(cISCPropertyHolder_006EE960 *holder, uint32_t propertyID, int &value);        // 0x005FD450
+bool GetFloatProperty_006EE960(cISCPropertyHolder *holder, uint32_t propertyID, float &value);    // 0x005FD4F0
+bool GetInt64Property_006EE960(cISCPropertyHolder *holder, uint32_t propertyID, __int64 &value);  // 0x005FD4B0
+bool GetIntProperty_006EE960(cISCPropertyHolder *holder, uint32_t propertyID, int &value);        // 0x005FD450
 void SendUIMessage_006EE960(uint32_t type, int a, int b, int c, int d, int e);                    // 0x005F98C0
 void ClearCellBits_006EE960(int *bits, int cellCount);                                            // 0x00603E00
 void RZSTLFree_006EE960(void *p);                                                                 // 0x0090CF63
@@ -166,7 +134,7 @@ class cSC4ResponseCurve_006EE960
 public:
 	cSC4ResponseCurve_006EE960();                      // 0x007D0410
 	~cSC4ResponseCurve_006EE960() { if (mPoints) RZSTLFree_006EE960(mPoints); }
-	void Init(cISCProperty_006EE960 *property);        // 0x005F4620
+	void Init(cISCProperty *property);        // 0x005F4620
 	float GetOutputValue(float input);        // 0x005F4250
 
 private:
@@ -181,7 +149,7 @@ public:
 	virtual uint32_t AddRef();   // +0x04
 	virtual uint32_t Release();   // +0x08
 	virtual void vfn_0x0C_006EE960(); virtual void vfn_0x10_006EE960(); virtual void vfn_0x14_006EE960();
-	virtual cISCPropertyHolder_006EE960 *AsPropertyHolder();   // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
 	virtual void vfn_0x1C_006EE960();
 	virtual void GetPosition(cS3DVector3 *position);   // +0x20
 	virtual void vfn_0x24_006EE960(); virtual void vfn_0x28_006EE960(); virtual void vfn_0x2C_006EE960();
@@ -245,46 +213,8 @@ public:
 	virtual void FindDeals(uint32_t type, DealList_006EE960 *deals);   // +0x78
 	virtual void MarkDealsDirty();   // +0x7C
 };
-class cISC4City_006EE960
-{
-public:
-	virtual void vfn_0x00_006EE960(); virtual void vfn_0x04_006EE960(); virtual void vfn_0x08_006EE960(); virtual void vfn_0x0C_006EE960();
-	virtual void vfn_0x10_006EE960(); virtual void vfn_0x14_006EE960(); virtual void vfn_0x18_006EE960(); virtual void vfn_0x1C_006EE960();
-	virtual void vfn_0x20_006EE960(); virtual void vfn_0x24_006EE960(); virtual void vfn_0x28_006EE960(); virtual void vfn_0x2C_006EE960();
-	virtual void vfn_0x30_006EE960(); virtual void vfn_0x34_006EE960(); virtual void vfn_0x38_006EE960(); virtual void vfn_0x3C_006EE960();
-	virtual void vfn_0x40_006EE960(); virtual void vfn_0x44_006EE960(); virtual void vfn_0x48_006EE960(); virtual void vfn_0x4C_006EE960();
-	virtual void vfn_0x50_006EE960(); virtual void vfn_0x54_006EE960(); virtual void vfn_0x58_006EE960(); virtual void vfn_0x5C_006EE960();
-	virtual void vfn_0x60_006EE960(); virtual void vfn_0x64_006EE960(); virtual void vfn_0x68_006EE960(); virtual void vfn_0x6C_006EE960();
-	virtual void vfn_0x70_006EE960(); virtual void vfn_0x74_006EE960(); virtual void vfn_0x78_006EE960(); virtual void vfn_0x7C_006EE960();
-	virtual void vfn_0x80_006EE960(); virtual void vfn_0x84_006EE960(); virtual void vfn_0x88_006EE960(); virtual void vfn_0x8C_006EE960();
-	virtual void vfn_0x90_006EE960(); virtual void vfn_0x94_006EE960(); virtual void vfn_0x98_006EE960(); virtual void vfn_0x9C_006EE960();
-	virtual void vfn_0xA0_006EE960(); virtual void vfn_0xA4_006EE960(); virtual void vfn_0xA8_006EE960(); virtual void vfn_0xAC_006EE960();
-	virtual void vfn_0xB0_006EE960(); virtual void vfn_0xB4_006EE960(); virtual void vfn_0xB8_006EE960(); virtual void vfn_0xBC_006EE960();
-	virtual void vfn_0xC0_006EE960(); virtual void vfn_0xC4_006EE960(); virtual void vfn_0xC8_006EE960(); virtual void vfn_0xCC_006EE960();
-	virtual void vfn_0xD0_006EE960(); virtual void vfn_0xD4_006EE960(); virtual void vfn_0xD8_006EE960(); virtual void vfn_0xDC_006EE960();
-	virtual void vfn_0xE0_006EE960(); virtual void vfn_0xE4_006EE960(); virtual void vfn_0xE8_006EE960(); virtual void vfn_0xEC_006EE960();
-	virtual void vfn_0xF0_006EE960(); virtual void vfn_0xF4_006EE960(); virtual void vfn_0xF8_006EE960(); virtual void vfn_0xFC_006EE960();
-	virtual void vfn_0x100_006EE960(); virtual void vfn_0x104_006EE960(); virtual void vfn_0x108_006EE960(); virtual void vfn_0x10C_006EE960();
-	virtual void vfn_0x110_006EE960(); virtual void vfn_0x114_006EE960(); virtual void vfn_0x118_006EE960(); virtual void vfn_0x11C_006EE960();
-	virtual void vfn_0x120_006EE960(); virtual void vfn_0x124_006EE960(); virtual void vfn_0x128_006EE960(); virtual void vfn_0x12C_006EE960();
-	virtual void vfn_0x130_006EE960(); virtual void vfn_0x134_006EE960(); virtual void vfn_0x138_006EE960(); virtual void vfn_0x13C_006EE960();
-	virtual void vfn_0x140_006EE960(); virtual void vfn_0x144_006EE960(); virtual void vfn_0x148_006EE960(); virtual void vfn_0x14C_006EE960();
-	virtual void vfn_0x150_006EE960(); virtual void vfn_0x154_006EE960(); virtual void vfn_0x158_006EE960(); virtual void vfn_0x15C_006EE960();
-	virtual void vfn_0x160_006EE960(); virtual void vfn_0x164_006EE960(); virtual void vfn_0x168_006EE960(); virtual void vfn_0x16C_006EE960();
-	virtual void vfn_0x170_006EE960();
-	virtual int CellCountX();   // +0x174
-	virtual int CellCountZ();   // +0x178
-};
-extern cISC4City_006EE960 *gCity_006EE960;  // 0xB43CEC
-class cISC4HistoryWarehouse_006EE960
-{
-public:
-	virtual void vfn_0x00_006EE960(); virtual void vfn_0x04_006EE960(); virtual void vfn_0x08_006EE960(); virtual void vfn_0x0C_006EE960();
-	virtual void vfn_0x10_006EE960(); virtual void vfn_0x14_006EE960(); virtual void vfn_0x18_006EE960(); virtual void vfn_0x1C_006EE960();
-	virtual void vfn_0x20_006EE960(); virtual void vfn_0x24_006EE960(); virtual void vfn_0x28_006EE960(); virtual void vfn_0x2C_006EE960();
-	virtual void RecordHistoryData(uint32_t id, int value);   // +0x30
-};
-extern cISC4HistoryWarehouse_006EE960 *gHistoryWarehouse_006EE960;  // 0xB43DC0
+extern cISC4City *gCity_006EE960;  // 0xB43CEC
+extern cISC4HistoryWarehouse *gHistoryWarehouse_006EE960;  // 0xB43DC0
 extern cISC4NeighborsSimulator_006EE960 *gNeighborsSimulator_006EE960;  // 0xB43D8C
 
 class cIGZMessage2
@@ -297,14 +227,13 @@ public:
 	virtual uint32_t Release();
 	virtual void vfn_0x0C_006EE960();
 	virtual void vfn_0x10_006EE960();
-	virtual void SetType(uint32_t type);
+	virtual void SetType(int32_t type);
 
 private:
 	char pad_0x04[0x28];
 };
 extern cIGZMessageServer2 *gMessageServer_006EE960;  // 0xB43CCC
 
-struct cCellRect_006EE960 { int left, top, right, bottom; };
 typedef std::pair<uint32_t, cISC4Occupant_006EE960 *> cPowerPlantEntry_006EE960;   // output, plant (submissions/match/006EBA30.cpp)
 
 enum { kPeriods = 12, kFields = 10 };
@@ -335,8 +264,8 @@ public:
 	void DoIdle(uint32_t unknown);
 
 private:
-	void ResetWireBits_006EE960(const cCellRect_006EE960 *rect);                          // 0x006EB020
-	void UpdateRect_006EE960(cCellRect_006EE960 *rect, cISC4Occupant_006EE960 *occupant);      // 0x006ED6E0
+	void ResetWireBits_006EE960(const cCellRect *rect);                          // 0x006EB020
+	void UpdateRect_006EE960(cCellRect *rect, cISC4Occupant_006EE960 *occupant);      // 0x006ED6E0
 	void UpdatePowerGrid_006EE960(int x, int z);                                 // 0x006EE110
 	void GetConnectionCell(cISC4NeighborConnection_006EE960 *connection, int *x, int *z);  // 0x006EB280
 	void UpdatePoweredLots_006EE960();                                           // 0x006EBD00
@@ -344,9 +273,9 @@ private:
 
 	char pad_0x04[0x10];
 	bool mbInitialized;                      // +0x14
-	cISC4City_006EE960 *mCity;                        // +0x18
+	cISC4City *mCity;                        // +0x18
 	cISC4BudgetSimulator_006EE960 *mBudgetSimulator;  // +0x1C
-	cISC4DepartmentBudget_006EE960 *mPowerBudget;     // +0x20
+	cISC4DepartmentBudget *mPowerBudget;     // +0x20
 	char pad_0x24[0xc];
 	cISC4NeighborsSimulator_006EE960 *mNeighborsSimulator;  // +0x30
 	char pad_0x34[4];
@@ -376,14 +305,14 @@ private:
 	bool mbRestart;                          // +0x338
 	bool mbPlantsChanged;                    // +0x339
 	bool mbRectChanged;                      // +0x33A
-	cCellRect_006EE960 mChangedRect;                  // +0x33C
+	cCellRect mChangedRect;                  // +0x33C
 	int mState;                              // +0x34C
 };
 
 #pragma code_seg(".text$006EE960")
 void cSC4PowerSimulator_006EE960::DoIdle(uint32_t)
 {
-	cISC4HistoryWarehouse_006EE960 *history = gHistoryWarehouse_006EE960;
+	cISC4HistoryWarehouse *history = gHistoryWarehouse_006EE960;
 	if (!mbInitialized)
 		return;
 	if (mbRectChanged)
@@ -463,13 +392,13 @@ void cSC4PowerSimulator_006EE960::DoIdle(uint32_t)
 			costFactor = 0.0f;
 			baseCost = 0;
 			funding = 0.0f;
-			cISCPropertyHolder_006EE960 *holder = (*it).second->AsPropertyHolder();
+			cISCPropertyHolder *holder = (*it).second->AsPropertyHolder();
 			GetFloatProperty_006EE960(holder, 0xc910b4ce, costFactor);
 			GetInt64Property_006EE960(holder, 0x2a58d350, cost);
 			GetIntProperty_006EE960(holder, 0x08d9763d, baseCost);
 			GetFloatProperty_006EE960(holder, 0xc910b4cf, funding);
 			__int64 plantCost = (__int64)(baseCost * costFactor);
-			cISCProperty_006EE960 *curveProperty = holder->GetProperty(0x0911e2e7);
+			cISCProperty *curveProperty = holder->GetProperty(0x0911e2e7);
 			if (curveProperty)
 			{
 				cSC4ResponseCurve_006EE960 curve;
@@ -479,7 +408,7 @@ void cSC4PowerSimulator_006EE960::DoIdle(uint32_t)
 				cBudgetItem_006EE960 item;
 				if (budget->GetBudgetItemForPurpose(holder, 0xca58e540, &item) && cost != item.cost)
 				{
-					cISC4DepartmentBudget_006EE960 *department = budget->GetDepartmentBudget(item.department);
+					cISC4DepartmentBudget *department = budget->GetDepartmentBudget(item.department);
 					if (department)
 					{
 						department->SetLocalFullFunding(holder, cost, 0xca58e540);

@@ -1,9 +1,9 @@
 #include <vector>
+#include "gzcom.h"
 struct E12_00624D60_007AE7B0 { int a,b,c; };
 namespace _STL { _STLP_TEMPLATE_NULL struct __type_traits<E12_00624D60_007AE7B0> { typedef __false_type has_trivial_default_constructor; typedef __false_type has_trivial_copy_constructor; typedef __false_type has_trivial_assignment_operator; typedef __false_type has_trivial_destructor; typedef __false_type is_POD_type; }; }
 void* __cdecl FUN_0090cf54_007AE7B0(unsigned n);
-struct IUnk7_007AE7B0 { virtual void QI_007AE7B0(); virtual void AddRef(); virtual void Release(); };
-struct Ref7_007AE7B0 { IUnk7_007AE7B0* p; Ref7_007AE7B0(const Ref7_007AE7B0& o) : p(o.p) { if (p) p->AddRef(); } };
+struct Ref7_007AE7B0 { cIGZUnknown* p; Ref7_007AE7B0(const Ref7_007AE7B0& o) : p(o.p) { if (p) p->AddRef(); } };
 struct E462F_00462F00_007AE7B0 { int a; };
 struct V462F_00462F00_007AE7B0 { E462F_00462F00_007AE7B0* b; E462F_00462F00_007AE7B0* e; E462F_00462F00_007AE7B0* c; V462F_00462F00_007AE7B0(const V462F_00462F00_007AE7B0& o); };
 struct Node7_007AE7B0 { Node7_007AE7B0* next; Node7_007AE7B0* prev; Ref7_007AE7B0 v; };

@@ -1,41 +1,18 @@
 // flags: o1
 // cClassFA3562FB_0094B210 (class ID 0xFA3562FB, constructor 0x0094B400, 0x60 bytes;
 // name not known): a framework object with five small interfaces (+0 .. +0x10)
-// and a cRZSystemService_0094B210 base (+0x14). It binds to a DOM-like object (class
+// and a cRZSystemService base (+0x14). It binds to a DOM-like object (class
 // 0xBA2E7953) and keeps a queue of targets. All names are inferred.
 #include <string>
 #include "gzcom.h"
 #include "cRZUnknown.h"
 #include "cRZString.h"
 #include "cIGZSystemService.h"
-
-class cRZSystemService_0094B210 : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService_0094B210(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService_0094B210();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t dwServiceId);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool bRunning);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t unknown1);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;
-	int32_t servicePriority;
-	int32_t tickPriority;
-	bool running;
-};
+#include "cIFA1.h"
+#include "cIFA2.h"
+#include "cIFA3.h"
+#include "cIFA4.h"
+#include "cRZSystemService.h"
 
 template <int N> struct Idx_0094B210 {};
 template <class B, int N> struct FillB_0094B210 : FillB_0094B210<B, N - 1> { virtual void f(Idx_0094B210<N>) = 0; };
@@ -43,13 +20,12 @@ template <class B> struct FillB_0094B210<B, 0> : B {};
 
 struct cKey3_0094B210 { uint32_t a; uint32_t b; uint32_t c; cKey3_0094B210() {} cKey3_0094B210(const cKey3_0094B210 &k) : a(k.a), b(k.b), c(k.c) {} };
 struct cPropEntry_0094B210 { uint32_t id; void *value; };
-struct cPropBag_0094B210 { cPropEntry_0094B210 *begin; cPropEntry_0094B210 *end; };
+struct cPropBag { cPropEntry_0094B210 *begin; cPropEntry_0094B210 *end; };
 
 // the object bound at +0x34 (class 0xBA2E7953, interface 0x5A2C1570)
-struct cIFA2_0094B210;
 struct cIDom_0094B210 : public cIGZUnknown
 {
-	virtual void SetOwner_0094B210(cIFA2_0094B210 *owner) = 0;   // slot 3
+	virtual void SetOwner_0094B210(cIFA2 *owner) = 0;   // slot 3
 	virtual void s4_0094B210() = 0;
 	virtual void s5_0094B210() = 0;
 	virtual void Do6_0094B210(uint32_t a) = 0;
@@ -123,33 +99,8 @@ public:
 	virtual cIGZUnknown *GetRef5C_0094B210() = 0;
 	virtual void SetRef5C_0094B210(cIGZUnknown *p) = 0;
 };
-struct cIFA1_0094B210 : public cIGZUnknown
-{
-public:
-	virtual bool Init(uint32_t arg) = 0;
-	virtual bool SetRef58_0094B210(cIGZUnknown *p) = 0;
-};
-struct cIFA2_0094B210 : public cIGZUnknown
-{
-public:
-	virtual bool Attach_0094B210(cIGZUnknown *p) = 0;
-	virtual bool Detach2_0094B210(cIGZUnknown *p, bool flag) = 0;
-	virtual bool S5_0094B210(uint32_t a, uint32_t b) = 0;
-};
-class cIFA3_0094B210 : public cIGZUnknown
-{
-public:
-	virtual bool Bind_0094B210(cIGZUnknown *p, uint32_t clsid) = 0;
-	virtual bool Detach_0094B210(cIGZUnknown *p, void *unused) = 0;
-	virtual bool S5_0094B210(uint32_t a, uint32_t b, uint32_t c) = 0;
-};
-class cIFA4_0094B210 : public cIGZUnknown
-{
-public:
-	virtual bool Event_0094B210(cIGZUnknown *target, uint32_t op, cPropBag_0094B210 *bag) = 0;
-};
 
-class cClassFA3562FB_0094B210 : public cIFA0_0094B210, public cIFA1_0094B210, public cIFA2_0094B210, public cIFA3_0094B210, public cIFA4_0094B210, public cRZSystemService_0094B210
+class cClassFA3562FB_0094B210 : public cIFA0_0094B210, public cIFA1, public cIFA2, public cIFA3, public cIFA4, public cRZSystemService
 {
 public:
 	cClassFA3562FB_0094B210();   // 0x0094B400
@@ -171,19 +122,19 @@ public:
 	virtual cIDom_0094B210 *GetDom_0094B210();                   // 0x0094BAAF
 	virtual cIGZUnknown *GetRef5C_0094B210();           // 0x009D41AD
 	virtual void SetRef5C_0094B210(cIGZUnknown *p);     // 0x0094B0C7
-	// cIFA1_0094B210
+	// cIFA1
 	virtual bool Init(uint32_t arg);           // 0x0094B676
-	virtual bool SetRef58_0094B210(cIGZUnknown *p);     // 0x0094B0F3
-	// cIFA2_0094B210
-	virtual bool Attach_0094B210(cIGZUnknown *p);                  // 0x0094B19D
-	virtual bool Detach2_0094B210(cIGZUnknown *p, bool flag);      // 0x0094B55D
-	virtual bool S5_0094B210(uint32_t a, uint32_t b);              // 0x0092B33A
-	// cIFA3_0094B210
-	virtual bool Bind_0094B210(cIGZUnknown *p, uint32_t clsid);    // 0x0094B364
-	virtual bool Detach_0094B210(cIGZUnknown *p, void *unused);    // 0x0094B1F4
-	virtual bool S5_0094B210(uint32_t a, uint32_t b, uint32_t c);  // 0x0092973B
-	// cIFA4_0094B210
-	virtual bool Event_0094B210(cIGZUnknown *target, uint32_t op, cPropBag_0094B210 *bag);   // 0x0094BABC
+	virtual bool SetRef58(cIGZUnknown *p);     // 0x0094B0F3
+	// cIFA2
+	virtual bool Attach(cIGZUnknown *p);                  // 0x0094B19D
+	virtual bool Detach2(cIGZUnknown *p, bool flag);      // 0x0094B55D
+	virtual bool S5(uint32_t a, uint32_t b);              // 0x0092B33A
+	// cIFA3
+	virtual bool Bind(cIGZUnknown *p, uint32_t clsid);    // 0x0094B364
+	virtual bool Detach(cIGZUnknown *p, void *unused);    // 0x0094B1F4
+	virtual bool S5(uint32_t a, uint32_t b, uint32_t c);  // 0x0092973B
+	// cIFA4
+	virtual bool Event(cIGZUnknown *target, uint32_t op, cPropBag *bag);   // 0x0094BABC
 
 	bool EnsureDom_0094B210();          // 0x0094B73A
 	cIGZUnknown *Front_0094B210();      // 0x0094B354

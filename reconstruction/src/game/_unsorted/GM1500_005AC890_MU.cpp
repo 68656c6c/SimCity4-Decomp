@@ -1,21 +1,17 @@
 //@@block 005AC890
 #include "cS3DVector3.h"
+#include "gzcom.h"
 
-struct Unk_5AC890_005AC890 {
-    virtual bool QueryInterface(unsigned long iid, void **out);
-    virtual int AddRef();
-    virtual int Release();
-};
 struct Box_5AC890_005AC890 {
     float mn[3];
     float mx[3];
     Box_5AC890_005AC890() { mn[0] = 1.0f; mn[1] = 1.0f; mn[2] = 1.0f; mx[0] = 0; mx[1] = 0; mx[2] = 0; }
 };
-struct Model_5AC890_005AC890 : Unk_5AC890_005AC890 {
+struct Model_5AC890_005AC890 : cIGZUnknown {
     virtual void s3_005AC890(); virtual void s4_005AC890(); virtual void s5_005AC890(); virtual void s6_005AC890();
     virtual void GetBounds(Box_5AC890_005AC890 *);
 };
-struct Y_5AC890_005AC890 : virtual Unk_5AC890_005AC890 {
+struct Y_5AC890_005AC890 : virtual cIGZUnknown {
     virtual void y0_005AC890();
 };
 template <class T> struct Ref_5AC890_005AC890 {

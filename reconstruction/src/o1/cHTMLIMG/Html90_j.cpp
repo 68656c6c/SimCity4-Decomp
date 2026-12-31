@@ -1,6 +1,7 @@
 // flags: o1
 // HTML image-like items: draw helper and Slot5 variants.
 #include "cRZRect.h"
+#include "cHTMLElement.h"
 
 template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -24,10 +25,10 @@ struct cObjJ : Fill<9>
 	virtual int S12() = 0;
 };
 struct cSinkJ : Fill<51> { virtual void S51(int a, int b, int c, int d, int e, int f, int g, const void *h, int i) = 0; };   // slot 0xCC
-struct cHtmlCtx
+struct cHTMLDrawContext
 {
 	bool Test(const cRZRect *area, int flag);   // 0x008FDF3C
-	void ToLocal(const cRZRect *in, cRZRect *out);   // 0x008FDEEC
+	void DocumentRectToScreenRect(const cRZRect *in, cRZRect *out);   // 0x008FDEEC
 	void Fn8FDE3F(int a, int b, int *c, int *d);   // 0x008FDE3F (stdcall-like: 4 stack args)
 	int pad00[2];
 	cGfxJ *gfx;   // +0x08
@@ -36,34 +37,14 @@ struct cHtmlCtx
 	int cursorX;   // +0x34
 	int cursorY;   // +0x38
 	int f3c;   // +0x3C
-	void ToScreen(const cRZRect *in, cRZRect *out);   // 0x008FDF8C
+	void ScreenRectToDocumentRect(const cRZRect *in, cRZRect *out);   // 0x008FDF8C
 };
 void Fn8D9020(cGfxJ *g, cObjJ *o, int v, const cRZRect *r, const void *p);   // 0x008D9020 (cdecl)
-class cHtmlItem
+class cItemJ : public cHTMLElement
 {
 public:
-	virtual ~cHtmlItem() {}
-	virtual void Slot1(cHtmlItem *child) {}
-	virtual bool Slot2() { return false; }
-	virtual void Slot3(cHtmlCtx *ctx) {}
-	virtual void Slot4() {}
-	virtual void Slot5(cHtmlCtx *ctx) {}
-	virtual bool IsLeaf() { return false; }
-	virtual int HitTest(cHtmlItem **hit, int x, int y);
-	virtual void Slot8(int) {}
-	virtual void Slot9(int) {}
-	virtual void Slot10(int arg) {}
-public:
-	int id;
-	bool flag8;
-	bool flag9;
-	cRZRect area;
-};
-class cItemJ : public cHtmlItem
-{
-public:
-	virtual void Slot5(cHtmlCtx *ctx);   // 0x9095E1
-	void DrawX(const cRZRect *r, cHtmlCtx *ctx);   // 0x908FD5
+	virtual void Slot5(cHTMLDrawContext *ctx);   // 0x9095E1
+	void DrawX(const cRZRect *r, cHTMLDrawContext *ctx);   // 0x908FD5
 protected:
 	int pad1C[2];
 	cObjJ *obj24;
@@ -76,10 +57,10 @@ protected:
 };
 struct cSinkJ;
 struct sEntK { int a, b, c, d, y, f14; };
-class cItemK : public cHtmlItem
+class cItemK : public cHTMLElement
 {
 public:
-	virtual void Slot5(cHtmlCtx *ctx);   // 0x909757
+	virtual void Slot5(cHTMLDrawContext *ctx);   // 0x909757
 protected:
 	int pad1C[2];
 	int f24;
@@ -92,7 +73,7 @@ protected:
 };
 
 #pragma code_seg(".text$00908FD5")
-void cItemJ::DrawX(const cRZRect *r, cHtmlCtx *ctx)
+void cItemJ::DrawX(const cRZRect *r, cHTMLDrawContext *ctx)
 {
 	if (ctx->gfx->BeginState(0x8010)) {
 		if (obj24) {
@@ -106,18 +87,18 @@ void cItemJ::DrawX(const cRZRect *r, cHtmlCtx *ctx)
 	}
 }
 #pragma code_seg(".text$009095E1")
-void cItemJ::Slot5(cHtmlCtx *ctx)
+void cItemJ::Slot5(cHTMLDrawContext *ctx)
 {
 	if (!flag9)
 		Slot3(ctx);
 	if (ctx->Test(&area, 0)) {
 		cRZRect r;
-		ctx->ToLocal(&area, &r);
+		ctx->DocumentRectToScreenRect(&area, &r);
 		DrawX(&r, ctx);
 	}
 }
 #pragma code_seg(".text$00909757")
-void cItemK::Slot5(cHtmlCtx *ctx)
+void cItemK::Slot5(cHTMLDrawContext *ctx)
 {
 	if (!flag9)
 		Slot3(ctx);
@@ -136,7 +117,7 @@ void cItemK::Slot5(cHtmlCtx *ctx)
 }
 struct cSubL
 {
-	bool Layout(cHtmlCtx *ctx);   // 0x90962B
+	bool Layout(cHTMLDrawContext *ctx);   // 0x90962B
 	bool AtEnd();   // 0x909A11
 };
 #define FLD(T, off) (*(T *)((char *)this + (off)))

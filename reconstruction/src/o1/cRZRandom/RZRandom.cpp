@@ -5,30 +5,7 @@
 #include "gzcom.h"
 #include <math.h>
 #include <time.h>
-
-class cRZRandom
-{
-public:
-	void Seed(uint32_t newSeed);
-
-	double RandomDoubleGaussian();
-	double RandomDoubleRangeGaussian(double lower, double upper);
-	double RandomDoubleRangeGaussianFast(double lower, double upper);
-	double RandomDoubleRangeUniform(double lower, double upper);
-	double RandomDoubleUniform();
-
-	int32_t RandomSint32RangeGaussianFast(int32_t lower, int32_t upper);
-	int32_t RandomSint32RangeUniform(int32_t lower, int32_t upper);
-
-	uint32_t RandomUint32Uniform(uint32_t upper);
-	uint32_t RandomUint32Uniform();
-
-protected:
-	uint32_t integerSeed;          // +0x00
-	uint32_t doubleSeed;           // +0x04
-	int hasSavedGaussianNoise;     // +0x08
-	double savedGaussianNoise;     // +0x10
-};
+#include "cRZRandom.h"
 
 // (defined ahead of its callers, as in the original, so that they know it
 // leaves ecx intact)

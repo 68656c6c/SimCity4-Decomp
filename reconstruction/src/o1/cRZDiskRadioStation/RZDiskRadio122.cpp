@@ -62,8 +62,8 @@ public:
 struct cAlloc { char c; cAlloc() {} };
 struct cListBase { u32 node; cListBase(const cAlloc &a); ~cListBase(); };   // 0x0043AEF0, 0x0043AF20
 struct cStrList { cListBase base; u32 it; cStrList(const cAlloc &a) : base(a) {} };
-struct cHtmlItem;
-void ShuffleRange(cHtmlItem **a, cHtmlItem **b);    // 0x008D3442
+struct cHTMLElement;
+void ShuffleRange(cHTMLElement **a, cHTMLElement **b);    // 0x008D3442
 
 struct cPool
 {
@@ -186,7 +186,7 @@ cRZDiskRadioStation::cRZDiskRadioStation() : refCount(0), f8(1), f9(0), radio(0)
 	VEC.push_back(v);
 	v = 3;
 	VEC.push_back(v);
-	ShuffleRange((cHtmlItem **)(*(u32 *)&pool.v), (cHtmlItem **)(*((u32 *)&pool.v + 1)));
+	ShuffleRange((cHTMLElement **)(*(u32 *)&pool.v), (cHTMLElement **)(*((u32 *)&pool.v + 1)));
 	pool.pad[0] = 0;
 	pool.pad[1] = 0;
 	((u8 *)&pool)[0x14] = 0;
@@ -322,12 +322,12 @@ void cRZDiskRadioStation::MoveToNextPlaylistItem(u32 kind)
 #pragma code_seg(".text$008D3485")
 void cRZDiskRadioStation::ShuffleCycle()
 {
-#define ITEMS (*(std::vector<cHtmlItem *> *)((char *)this + 0x10))
-	cHtmlItem *last = ITEMS[ITEMS.size() - 1];
+#define ITEMS (*(std::vector<cHTMLElement *> *)((char *)this + 0x10))
+	cHTMLElement *last = ITEMS[ITEMS.size() - 1];
 	std::random_shuffle(ITEMS.begin(), ITEMS.end());
 	if (last && ITEMS[0] == last)
 	{
-		cHtmlItem *t = ITEMS[0];
+		cHTMLElement *t = ITEMS[0];
 		ITEMS[0] = ITEMS[ITEMS.size() - 1];
 		ITEMS[ITEMS.size() - 1] = t;
 	}

@@ -31,7 +31,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -46,6 +45,13 @@ public:
 #include <string>
 #include <algorithm>
 #include <math.h>
+#include "cGridMap2A8.h"
+#include "cGridMatrixA.h"
+#include "cGridMatrixB.h"
+#include "cGridSet22C.h"
+#include "cGridSet25X.h"
+#include "cMember170.h"
+#include "cMember194.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinGrid (name from the Mac build symbols; interface ID 0xDAA6B9BE =
@@ -60,36 +66,6 @@ struct cBitFlags
 	operator uint32_t() const { return value; }
 	cBitFlags &operator=(uint32_t v) { value = v; return *this; }
 	void Toggle(uint32_t bit) { value = (value & bit) ? (value & ~bit) : (value | bit); }
-};
-
-// (members with destructors, as the grid's destructor shows them; each
-// destructor is a function of its own)
-struct cMember170 { ~cMember170(); uint8_t d[0x24]; };   // 0x00A6D837
-struct cMember194 { ~cMember194(); uint8_t d[4]; };   // 0x0096EDBC
-struct cGridSet22C { ~cGridSet22C(); uint8_t d[0xC]; };   // 0x009A8FBE
-struct cGridSet25X { ~cGridSet25X(); uint8_t d[0xC]; };   // 0x009A8FD5
-struct cGridMap2A8 { ~cGridMap2A8(); uint8_t d[0xC]; };   // 0x00671290
-struct cGridRowsA { ~cGridRowsA(); uint8_t d[0xC]; };   // 0x009AB80B
-struct cGridRowsB { ~cGridRowsB(); uint8_t d[0xC]; };   // 0x009AB822
-struct cGridMatrixA
-{
-	~cGridMatrixA() { Reset(); }
-	bool Reset();         // 0x009AB9AB
-	void ClearRows();     // 0x009AB5C1
-	cGridRowsA rows;
-	int32_t cellCount;
-	int32_t rowMin, rowMax, colMin, colMax;
-	bool fixed;
-};
-struct cGridMatrixB
-{
-	~cGridMatrixB() { Reset(); }
-	bool Reset();         // 0x009AB9C5
-	void ClearRows();     // 0x009AB5EA
-	cGridRowsB rows;
-	int32_t cellCount;
-	int32_t rowMin, rowMax, colMin, colMax;
-	bool fixed;
 };
 
 class cIGZCtlA : public cIGZUnknown
@@ -502,10 +478,10 @@ struct cGridCellMap
 	int32_t cellCount;
 	bool Lookup(int32_t a, int32_t b, void *out);   // 0x009A9BD7
 	bool Insert(int32_t a, int32_t b, void *format, int32_t flag);   // 0x009AC02F
-	bool Method9AB6B4(int32_t a, int32_t b, void *out);   // 0x009AB6B4
+	bool RemoveCell(int32_t a, int32_t b, void *out);   // 0x009AB6B4
 	int32_t Method9A91D4(int32_t *p);   // 0x009A91D4
 	int32_t Method9A917D(int32_t *p);   // 0x009A917D
-	int32_t Method9A9225(int32_t *p);   // 0x009A9225
+	int32_t GetMaxUsedCol(int32_t *p);   // 0x009A9225
 	int32_t Method9A91A6(int32_t *p);   // 0x009A91A6
 };
 struct cGridHeadingMap
@@ -534,21 +510,6 @@ struct cGridListNode
 
 
 // (the format of one grid row/column/cell: 0x28 bytes, constructor 0x009A5BF2
-// for the 0x24-byte base, 0x009A5C36 for this one)
-struct cGridFormatBase
-{
-	__declspec(noinline) cGridFormatBase();   // 0x009A5BF2
-	int32_t field0;
-	int32_t colors[6];
-	uint8_t f1C; bool f1D; uint8_t f1E, f1F;
-	int32_t f20;
-};
-struct cGridFormat : public cGridFormatBase
-{
-	cGridFormat();   // 0x009A5C36
-	cGridFormat(const cGridFormat &src);   // 0x009A5C4A
-	int16_t w24, w26;
-};
 
 
 class cIGZScrollImage : public cIGZUnknown

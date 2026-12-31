@@ -3,6 +3,7 @@
 #include <vector>
 #include "cS3DVector3.h"
 #include "cRZRandom.h"
+#include "cS3DBox3.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -12,10 +13,6 @@ struct tConstructionProp
 	uint32_t id;
 	float width;
 	float depth;
-};
-struct cS3DBox3
-{
-	cS3DVector3 min, max;
 };
 class cISC4PropOccupant;
 struct cGameOptions

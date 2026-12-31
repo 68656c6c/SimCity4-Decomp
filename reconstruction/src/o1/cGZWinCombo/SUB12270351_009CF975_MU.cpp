@@ -5,15 +5,10 @@
 #include "gzcom.h"
 #include <string>
 #include "cRZString.h"
-
-class cIGZWinCombo_009CF975 : public cIGZUnknown
-{
-public:
-	virtual bool InsertString(const cIGZString &text, int32_t index);   // TODO(layout): slot 27 of the interface
-};
+#include "cIGZWinCombo.h"
 
 // (offsets from the interface at +0xD8)
-class cGZWinCombo_009CF975 : public cIGZWinCombo_009CF975
+class cGZWinCombo_009CF975 : public cIGZWinCombo
 {
 public:
 	virtual bool InsertString(const cIGZString &text, int32_t index);

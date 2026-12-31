@@ -5,6 +5,8 @@
 #include "cISC4GrowthDeveloper.h"
 #include "cISC4LandValueSimulator.h"
 #include "cISC4Lot.h"
+#include "cISC4ZoneManager.h"
+#include "cISC4LotConfiguration.h"
 
 struct SC4Rect_00708C00
 {
@@ -21,17 +23,6 @@ struct ConstructionProfile_00708C00
 	char pad_0x12[0x24 - 0x12];
 };
 struct BuildingClass_00708C00 { int purpose; int wealth; };
-class cISC4LotConfiguration
-{
-public:
-	virtual void vfn_0x00_00708C00(); virtual void vfn_0x04_00708C00(); virtual void vfn_0x08_00708C00(); virtual void vfn_0x0c_00708C00(); virtual void vfn_0x10_00708C00();
-	virtual void vfn_0x14_00708C00(); virtual void vfn_0x18_00708C00();
-	virtual void GetSize(uint32_t &width, uint32_t &depth);   // +0x1c
-	virtual float GetMaximumSlope();   // +0x20
-	virtual float GetMinimumSlope();   // +0x24
-	virtual void vfn_0x28_00708C00();
-	virtual uint8_t GetGrowthStage();   // +0x2c
-};
 class cISC4BuildingDevelopmentSimulator_00708C00
 {
 public:
@@ -53,14 +44,6 @@ public:
 	virtual void vfn_0x28_00708C00(); virtual void vfn_0x2c_00708C00(); virtual void vfn_0x30_00708C00(); virtual void vfn_0x34(); virtual void vfn_0x38_00708C00();
 	virtual void vfn_0x3c_00708C00(); virtual void vfn_0x40_00708C00(); virtual void vfn_0x44_00708C00(); virtual void vfn_0x48_00708C00(); virtual void vfn_0x4c_00708C00();
 	virtual int vfn_0x50(int x, int z, int width, int depth, int a, int b, int c);   // +0x50
-};
-class cISC4ZoneManager_00708C00
-{
-public:
-	virtual void vfn_0x00_00708C00(); virtual void vfn_0x04_00708C00(); virtual void vfn_0x08_00708C00(); virtual void vfn_0x0c_00708C00(); virtual void vfn_0x10_00708C00();
-	virtual void vfn_0x14_00708C00(); virtual void vfn_0x18_00708C00(); virtual void vfn_0x1c(); virtual void vfn_0x20_00708C00(); virtual void vfn_0x24_00708C00();
-	virtual void vfn_0x28_00708C00(); virtual void vfn_0x2c_00708C00();
-	virtual int GetZoneType(int x, int z);   // +0x30
 };
 // result of slot 0x34 of the traffic simulator
 class cTrafficCellMap_00708C00
@@ -125,7 +108,7 @@ public:
 	cISC4LotManager_00708C00 *lotManager;                      // +0x2c
 	char pad_0x30[8];
 	cISC4TrafficSimulator_00708C00 *trafficSim;                // +0x38
-	cISC4ZoneManager_00708C00 *zoneManager;                    // +0x3c
+	cISC4ZoneManager *zoneManager;                    // +0x3c
 	char pad_0x40[0x6c - 0x40];
 	bool anyWealth;                                   // +0x6c
 	char pad_0x6d[0x80 - 0x6d];

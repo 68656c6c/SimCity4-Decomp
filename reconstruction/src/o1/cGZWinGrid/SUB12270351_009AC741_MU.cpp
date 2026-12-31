@@ -1,22 +1,7 @@
 // flags: o1
 #include <map>
 #include "gzcom.h"
-
-// (a row/column/cell format: the font first; 0x24 bytes)
-struct cGridFormatBase_009AC741
-{
-	__declspec(noinline) cGridFormatBase_009AC741();   // 0x009A5BF2
-	cIGZUnknown *font;
-	int32_t colors[6];
-	uint8_t f1C; bool f1D; uint8_t f1E, f1F;
-	int32_t f20;
-};
-struct cGridFormat_009AC741 : public cGridFormatBase_009AC741
-{
-	cGridFormat_009AC741();                                // 0x009A5C36
-	cGridFormat_009AC741(const cGridFormatBase_009AC741 &src);      // 0x009A5C4A
-	int16_t w24, w26;
-};
+#include "cGridFormatBase.h"
 
 // the fixed-size block pools the grid allocates its cells and formats from
 struct cGridPool_009AC741
@@ -34,7 +19,7 @@ struct cGridCellEntry_009AC741
 	int32_t type;
 	int32_t a, b;
 	uint32_t value;
-	cGridFormatBase_009AC741 *format;    // +0x10
+	cGridFormatBase *format;    // +0x10
 	cIGZUnknown *extra;
 	int32_t c;
 };
@@ -164,10 +149,10 @@ public:
 	char pad_0x4[0xe0];
 	bool needsLayout;                 // +0xe4
 	char pad_0xe5[0x19c - 0xe5];
-	cRZSparseMatrix_009AC741<cGridFormatBase_009AC741 *> rowFormats;        // +0x19c
-	cRZSparseMatrix_009AC741<cGridFormatBase_009AC741 *> columnFormats;     // +0x1c0
+	cRZSparseMatrix_009AC741<cGridFormatBase *> rowFormats;        // +0x19c
+	cRZSparseMatrix_009AC741<cGridFormatBase *> columnFormats;     // +0x1c0
 	cRZSparseMatrix_009AC741<cGridCellEntry_009AC741 *> cells;               // +0x1e4
-	cGridFormatBase_009AC741 defaultFormat;    // +0x208
+	cGridFormatBase defaultFormat;    // +0x208
 };
 
 #pragma code_seg(".text$009AC741")
@@ -184,7 +169,7 @@ bool cGZWinGrid_009AC741::SetCellFont(int32_t column, int32_t row, cIGZUnknown *
 		}
 		if (cells.GetCellPtr(column, row, &slot) && slot)
 		{
-			cGridFormatBase_009AC741 *cellFormat = (*slot)->format;
+			cGridFormatBase *cellFormat = (*slot)->format;
 			if (cellFormat)
 			{
 				if (cellFormat->font)
@@ -194,13 +179,13 @@ bool cGZWinGrid_009AC741::SetCellFont(int32_t column, int32_t row, cIGZUnknown *
 				}
 			}
 			else
-				(*slot)->format = new (gGridFormatPool_009AC741) cGridFormatBase_009AC741;
+				(*slot)->format = new (gGridFormatPool_009AC741) cGridFormatBase;
 			(*slot)->format->font = font;
 		}
 		else
 		{
 			cGridCellEntry_009AC741 *newCell = new (gGridCellPool_009AC741) cGridCellEntry_009AC741;
-			cGridFormatBase_009AC741 *cellFormat = new (gGridFormatPool_009AC741) cGridFormatBase_009AC741;
+			cGridFormatBase *cellFormat = new (gGridFormatPool_009AC741) cGridFormatBase;
 			newCell->format = cellFormat;
 			cellFormat->font = font;
 			cells.InsertCell(column, row, &newCell, 0);

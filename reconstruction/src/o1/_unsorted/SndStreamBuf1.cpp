@@ -6,6 +6,7 @@
 #include <string.h>
 #include "cRZCriticalSection.h"
 #include "cRZTimer.h"
+#include "cRZThread.h"
 
 template <int N> struct SlotIdx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
@@ -41,11 +42,6 @@ IFACE(S35v, 35, void, (uint32_t, uint32_t, uint32_t));
 
 struct sWaveFmt { uint16_t tag, channels; uint32_t rate, avgBytes; uint16_t align, bits; uint16_t cb; };
 IFACE(S16b, 16, bool, ());
-class cRZThread
-{
-public:
-	static void SleepCurrentThread(uint32_t microseconds);
-};
 template <class T> struct cRefHand2
 {
 	cRefHand2 &Assign(T *q);   // 0x0094909A

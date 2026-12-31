@@ -10,29 +10,8 @@
 #include <list>
 #include "gzcom.h"
 #include "cRZFile.h"
-
-// +0x1C: the sections (12 bytes)
-class cRZIniFileSections_0091CBB3
-{
-public:
-	cRZIniFileSections_0091CBB3();    // 0x00671890
-	~cRZIniFileSections_0091CBB3();   // 0x00662B30
-	void clear();            // 0x00662AF0
-	void *find(const cRZString &name);   // 0x00662840 (the node, or the header)
-	void *header;
-	void *data[2];   // (leftmost node is the header's +8)
-};
-
-// +0x28: the entries, (key, value) string pairs (12 bytes)
-class cRZIniFileEntries_0091CBB3
-{
-public:
-	cRZIniFileEntries_0091CBB3();    // 0x0081D200
-	~cRZIniFileEntries_0091CBB3();   // 0x0081D1B0
-	void *find(const cRZString &name);   // 0x00662840 (same code as the sections' find)
-	void *header;
-	void *data[2];
-};
+#include "cRZIniFileEntries.h"
+#include "cRZIniFileSections.h"
 
 class cRZIniFile_0091CBB3
 {
@@ -74,8 +53,8 @@ protected:
 	cRZString path;                 // +0x04
 	bool flag18;                    // +0x18
 	bool dirty;                     // +0x19
-	cRZIniFileSections_0091CBB3 sections;    // +0x1C
-	cRZIniFileEntries_0091CBB3 entries;      // +0x28
+	cRZIniFileSections sections;    // +0x1C
+	cRZIniFileEntries entries;      // +0x28
 	cIGZFile *file;                 // +0x34
 	bool flag38;                    // +0x38
 };

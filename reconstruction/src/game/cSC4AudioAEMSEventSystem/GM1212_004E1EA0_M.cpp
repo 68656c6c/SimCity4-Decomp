@@ -1,20 +1,20 @@
 //@@block 004E1EA0
 #include <vector>
 #include "cS3DVector2.h"
+#include "gzcom.h"
 
-struct Obj { virtual void vfn_0x0(); virtual void AddRef(); virtual void Release(); };
 struct Key { unsigned a, b, c; };
-struct Res : Obj { virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual Obj* Props(); };
-struct Mgr : Obj { virtual char Get(Key*, unsigned, void*, int, int); };
+struct Res : cIGZUnknown { virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual cIGZUnknown* Props(); };
+struct Mgr : cIGZUnknown { virtual char Get(Key*, unsigned, void*, int, int); };
 extern Mgr* DAT_00b43ca8;
 extern int PTR_FUN_00a80810;
 extern const int DAT_00a931a8[5];
 char* FUN_0090cf54(unsigned);
 void FUN_0090cf63(void*);
 void FUN_0090f574(void*, const char*);
-void FUN_005fd4f0(Obj*, unsigned, void*);
-void FUN_005fd480(Obj*, unsigned, void*);
-void FUN_005ffcc0(Obj*, unsigned, void*);
+void FUN_005fd4f0(cIGZUnknown*, unsigned, void*);
+void FUN_005fd480(cIGZUnknown*, unsigned, void*);
+void FUN_005ffcc0(cIGZUnknown*, unsigned, void*);
 void* FUN_009eeb70(void*, const void*, int);
 struct Str { void* vt; char* b; char* e; char* c; long r; };
 struct PtVec { cS3DVector2* b; cS3DVector2* e; cS3DVector2* c; void FUN_007c61a0(cS3DVector2*, cS3DVector2*, char*, int, int); };
@@ -72,7 +72,7 @@ bool Sys::ReadTuningValues()
         mgr->Release();
         return false;
     }
-    Obj* props = res->Props();
+    cIGZUnknown* props = res->Props();
     if (props != 0)
     {
         props->AddRef();

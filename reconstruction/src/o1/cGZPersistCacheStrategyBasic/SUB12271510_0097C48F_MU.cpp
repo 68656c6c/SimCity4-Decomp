@@ -12,6 +12,7 @@
 #include "cIGZPersistResource.h"
 #include "cIGZPersistResourceKeyFilter.h"
 #include "cIGZPersistResourceKeyList.h"
+#include "cIGZPersistCacheStrategy.h"
 
 // (buckets by instance)
 struct ResourceKeyHash_0097C48F
@@ -40,34 +41,13 @@ public:
 	cGZPersistResourceKeyFilterByType_0097C48F(uint32_t type) : type(type) {}
 	virtual ~cGZPersistResourceKeyFilterByType_0097C48F() {}
 
-	virtual bool IsKeyIncluded_0097C48F(cGZPersistResourceKey const &key);
+	virtual bool IsKeyIncluded(const cGZPersistResourceKey &key);
 
 protected:
 	uint32_t type;
 };
 
-class cIGZPersistCacheStrategy_0097C48F : public cIGZUnknown
-{
-public:
-	virtual void Init() = 0;
-	virtual void Shutdown() = 0;
-	virtual void SetKeyFilter_0097C48F(cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual cIGZPersistResourceKeyFilter *GetKeyFilter_0097C48F() = 0;
-	virtual bool GetResource_0097C48F(cGZPersistResourceKey const &key, cIGZPersistResource **outPtr) = 0;
-	virtual bool CacheResource_0097C48F(cGZPersistResourceKey const &key, cIGZPersistResource &resource) = 0;
-	virtual bool UncacheResource_0097C48F(cGZPersistResourceKey const &key) = 0;
-	virtual bool HasCachedResource_0097C48F(cGZPersistResourceKey const &key) = 0;
-	virtual bool CanCacheResource_0097C48F(cGZPersistResourceKey const &key) = 0;
-	virtual uint32_t GetCachedResourceList_0097C48F(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual uint32_t GetCachedResourceListForType_0097C48F(cIGZPersistResourceKeyList *list, uint32_t type) = 0;
-	virtual bool OnIdle_0097C48F(uint32_t elapsed) = 0;
-	virtual bool IsGarbageCollectionActive_0097C48F() = 0;
-	virtual void SetGarbageCollectionActive_0097C48F(bool active) = 0;
-	virtual bool ForceGarbageCollection_0097C48F() = 0;
-	virtual void FlushCache_0097C48F() = 0;
-};
-
-class cGZPersistCacheStrategyBasic_0097C48F : public cIGZPersistCacheStrategy_0097C48F
+class cGZPersistCacheStrategyBasic_0097C48F : public cIGZPersistCacheStrategy
 {
 public:
 	virtual ~cGZPersistCacheStrategyBasic_0097C48F();
@@ -78,20 +58,20 @@ public:
 
 	virtual void Init();
 	virtual void Shutdown();
-	virtual void SetKeyFilter_0097C48F(cIGZPersistResourceKeyFilter *filter);
-	virtual cIGZPersistResourceKeyFilter *GetKeyFilter_0097C48F();
-	virtual bool GetResource_0097C48F(cGZPersistResourceKey const &key, cIGZPersistResource **outPtr);
-	virtual bool CacheResource_0097C48F(cGZPersistResourceKey const &key, cIGZPersistResource &resource);
-	virtual bool UncacheResource_0097C48F(cGZPersistResourceKey const &key);
-	virtual bool HasCachedResource_0097C48F(cGZPersistResourceKey const &key);
-	virtual bool CanCacheResource_0097C48F(cGZPersistResourceKey const &key);
-	virtual uint32_t GetCachedResourceList_0097C48F(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter);
-	virtual uint32_t GetCachedResourceListForType_0097C48F(cIGZPersistResourceKeyList *list, uint32_t type);
-	virtual bool OnIdle_0097C48F(uint32_t elapsed);
-	virtual bool IsGarbageCollectionActive_0097C48F();
-	virtual void SetGarbageCollectionActive_0097C48F(bool active);
-	virtual bool ForceGarbageCollection_0097C48F();
-	virtual void FlushCache_0097C48F();
+	virtual void SetKeyFilter(cIGZPersistResourceKeyFilter *filter);
+	virtual cIGZPersistResourceKeyFilter *GetKeyFilter();
+	virtual bool GetResource(cGZPersistResourceKey const &key, cIGZPersistResource **outPtr);
+	virtual bool CacheResource(cGZPersistResourceKey const &key, cIGZPersistResource &resource);
+	virtual bool UncacheResource(cGZPersistResourceKey const &key);
+	virtual bool HasCachedResource(cGZPersistResourceKey const &key);
+	virtual bool CanCacheResource(cGZPersistResourceKey const &key);
+	virtual uint32_t GetCachedResourceList(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter);
+	virtual uint32_t GetCachedResourceListForType(cIGZPersistResourceKeyList *list, uint32_t type);
+	virtual bool OnIdle(uint32_t elapsed);
+	virtual bool IsGarbageCollectionActive();
+	virtual void SetGarbageCollectionActive(bool active);
+	virtual bool ForceGarbageCollection();
+	virtual void FlushCache();
 
 protected:
 	virtual bool GarbageCollect();

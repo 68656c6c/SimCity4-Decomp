@@ -1,13 +1,7 @@
 //@@block 004A5400
 #include <string>
+#include "cRZString.h"
 typedef unsigned int uint32_t_4A5400_004A5400;
-struct __declspec(novtable) cIGZString_4A5400_004A5400 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
-class cRZString_4A5400_004A5400 : public cIGZString_4A5400_004A5400, public std::string {
-public:
-    cRZString_4A5400_004A5400() : std::string(std::allocator<char>()), refCount(0) {}
-    virtual ~cRZString_4A5400_004A5400() {}
-    unsigned refCount;
-};
 void *__cdecl Alloc_0090CF54_004A5400(unsigned n);
 void __cdecl Free_0090CF63_004A5400(void *p);
 struct Buf_4A5400_004A5400 {
@@ -18,7 +12,7 @@ struct Buf_4A5400_004A5400 {
     ~Buf_4A5400_004A5400() { Free_0090CF63_004A5400(data); }
 };
 struct CityInfo_4A5400_004A5400 {
-    cRZString_4A5400_004A5400 name;
+    cRZString name;
     Buf_4A5400_004A5400 extra;
 };
 struct Key_4A5400_004A5400 { uint32_t_4A5400_004A5400 type, group, instance; };

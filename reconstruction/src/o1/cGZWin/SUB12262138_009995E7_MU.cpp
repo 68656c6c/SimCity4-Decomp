@@ -3,6 +3,7 @@
 // the fill colour and the bevel. Then tells the target before (0xA2BF8ACE) and after (0xA2BF8ACF) its overlay.
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "cIGZWinMessageTarget.h"
 
 struct cGZMessage
 {
@@ -12,12 +13,6 @@ struct cGZMessage
 };
 
 class cIGZWin;
-class cIGZWinMessageTarget_009995E7 : public cIGZUnknown
-{
-public:
-	virtual bool DoWinMessage(cIGZWin *window, cGZMessage &message) = 0;                     // +0x0c
-	virtual bool DoWinMsg(cIGZWin *window, uint32_t type, void *data1, uint32_t data2, uint32_t data3) = 0;   // +0x10
-};
 
 class cIGZBuffer : public cIGZUnknown
 {
@@ -224,7 +219,7 @@ private:
 	int32_t imageMode;                      // +0xf4: 0 stretched, 1 plain, 2 edge image
 	cIGZBuffer *image;                      // +0xf8
 	uint8_t pad_0xfc[0x10c - 0xfc];
-	cIGZWinMessageTarget_009995E7 *messageTarget;    // +0x10c
+	cIGZWinMessageTarget *messageTarget;    // +0x10c
 };
 
 #pragma code_seg(".text$009995E7")

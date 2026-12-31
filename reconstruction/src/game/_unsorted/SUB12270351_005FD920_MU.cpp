@@ -1,7 +1,6 @@
 #include "cRZVariant.h"
 #include "cIGZPersistResourceManager.h"
-
-struct cGZPersistResourceKey { uint32_t type, group, instance; };
+#include "cGZPersistResourceKey.h"
 
 extern cIGZPersistResourceManager *DAT_00b43ca8_005FD920;
 

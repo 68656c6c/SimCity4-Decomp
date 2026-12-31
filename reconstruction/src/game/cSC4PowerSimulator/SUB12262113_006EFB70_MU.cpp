@@ -5,6 +5,7 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
+#include "cISC4City.h"
 
 struct cRect_006EFB70 { int left, top, right, bottom; };
 struct cPoint_006EFB70 { int x, z; };
@@ -171,102 +172,6 @@ public:
 	virtual void vfn_0x34_006EFB70();
 	virtual cISC4Lot_006EFB70 *GetOccupantLot(cISC4Occupant_006EFB70 *occupant);   // 0x38
 };
-class cISC4City_006EFB70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006EFB70();
-	virtual void vfn_0x10_006EFB70();
-	virtual void vfn_0x14_006EFB70();
-	virtual void vfn_0x18_006EFB70();
-	virtual void vfn_0x1c_006EFB70();
-	virtual void vfn_0x20_006EFB70();
-	virtual void vfn_0x24_006EFB70();
-	virtual void vfn_0x28_006EFB70();
-	virtual void vfn_0x2c_006EFB70();
-	virtual void vfn_0x30_006EFB70();
-	virtual void vfn_0x34_006EFB70();
-	virtual void vfn_0x38_006EFB70();
-	virtual void vfn_0x3c_006EFB70();
-	virtual void vfn_0x40_006EFB70();
-	virtual void vfn_0x44_006EFB70();
-	virtual void vfn_0x48_006EFB70();
-	virtual void vfn_0x4c_006EFB70();
-	virtual void vfn_0x50_006EFB70();
-	virtual void vfn_0x54_006EFB70();
-	virtual void vfn_0x58_006EFB70();
-	virtual void vfn_0x5c_006EFB70();
-	virtual void vfn_0x60_006EFB70();
-	virtual void vfn_0x64_006EFB70();
-	virtual void vfn_0x68_006EFB70();
-	virtual void vfn_0x6c_006EFB70();
-	virtual void vfn_0x70_006EFB70();
-	virtual void vfn_0x74_006EFB70();
-	virtual void vfn_0x78_006EFB70();
-	virtual void vfn_0x7c_006EFB70();
-	virtual void vfn_0x80_006EFB70();
-	virtual void vfn_0x84_006EFB70();
-	virtual void vfn_0x88_006EFB70();
-	virtual void vfn_0x8c_006EFB70();
-	virtual void vfn_0x90_006EFB70();
-	virtual void vfn_0x94_006EFB70();
-	virtual void vfn_0x98_006EFB70();
-	virtual void vfn_0x9c_006EFB70();
-	virtual void vfn_0xa0_006EFB70();
-	virtual void vfn_0xa4_006EFB70();
-	virtual void vfn_0xa8_006EFB70();
-	virtual void vfn_0xac_006EFB70();
-	virtual void vfn_0xb0_006EFB70();
-	virtual void vfn_0xb4_006EFB70();
-	virtual void vfn_0xb8_006EFB70();
-	virtual void vfn_0xbc_006EFB70();
-	virtual void vfn_0xc0_006EFB70();
-	virtual void vfn_0xc4_006EFB70();
-	virtual void vfn_0xc8_006EFB70();
-	virtual void vfn_0xcc_006EFB70();
-	virtual void vfn_0xd0_006EFB70();
-	virtual void vfn_0xd4_006EFB70();
-	virtual void vfn_0xd8_006EFB70();
-	virtual void vfn_0xdc_006EFB70();
-	virtual void vfn_0xe0_006EFB70();
-	virtual void vfn_0xe4_006EFB70();
-	virtual void vfn_0xe8_006EFB70();
-	virtual void vfn_0xec_006EFB70();
-	virtual void vfn_0xf0_006EFB70();
-	virtual void vfn_0xf4_006EFB70();
-	virtual void vfn_0xf8_006EFB70();
-	virtual void vfn_0xfc_006EFB70();
-	virtual void vfn_0x100_006EFB70();
-	virtual void vfn_0x104_006EFB70();
-	virtual void vfn_0x108_006EFB70();
-	virtual void vfn_0x10c_006EFB70();
-	virtual void vfn_0x110_006EFB70();
-	virtual void vfn_0x114_006EFB70();
-	virtual void vfn_0x118_006EFB70();
-	virtual void vfn_0x11c_006EFB70();
-	virtual void vfn_0x120_006EFB70();
-	virtual void vfn_0x124_006EFB70();
-	virtual void vfn_0x128_006EFB70();
-	virtual void vfn_0x12c_006EFB70();
-	virtual void vfn_0x130_006EFB70();
-	virtual void vfn_0x134_006EFB70();
-	virtual void vfn_0x138_006EFB70();
-	virtual void vfn_0x13c_006EFB70();
-	virtual void vfn_0x140_006EFB70();
-	virtual void vfn_0x144_006EFB70();
-	virtual void vfn_0x148_006EFB70();
-	virtual void vfn_0x14c_006EFB70();
-	virtual void vfn_0x150_006EFB70();
-	virtual void vfn_0x154_006EFB70();
-	virtual void vfn_0x158_006EFB70();
-	virtual void vfn_0x15c_006EFB70();
-	virtual void vfn_0x160_006EFB70();
-	virtual void vfn_0x164_006EFB70();
-	virtual void vfn_0x168_006EFB70();
-	virtual void vfn_0x16c_006EFB70();
-	virtual void vfn_0x170_006EFB70();
-	virtual int CellCountX();   // 0x174
-	virtual int CellCountZ();   // 0x178
-};
 class cISC4DataView_006EFB70 : public cIGZUnknown
 {
 public:
@@ -415,7 +320,7 @@ private:
 
 	char pad_0x008[0xc];
 	bool field_0x014;
-	cISC4City_006EFB70 *mCity;                                 // +0x18
+	cISC4City *mCity;                                 // +0x18
 	char pad_0x01c[0x298 - 0x1c];
 	std::list<cPowerPlant_006EFB70> mPowerPlants;              // +0x298
 	std::vector<cISC4Occupant_006EFB70 *> mPowerLines;         // +0x29c

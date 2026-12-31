@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E1610 { int t; std::string a; std::string b; int x, y, z; };
-extern std::vector<P_007E1610> DAT_00b4e3b0;
-struct K_007E1610 { K_007E1610(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E1610")
-K_007E1610::K_007E1610()
+template <> tPropertyDescription<kIntProperties, 7>::tPropertyDescription()
 {
-    P_007E1610 e;
-    e.t = 0x7;
-    e.a = "kEffectPriorityLevel";
-    e.x = 5; e.y = 1; e.z = 5;
-    DAT_00b4e3b0.push_back(e);
+	tNumberProperty property;
+	property.id = 0x7;
+	property.name = "kEffectPriorityLevel";
+	property.value.integer = 5;
+	property.field_0x20.integer = 1;
+	property.field_0x24.integer = 5;
+	gIntProperties.push_back(property);
 }
 #pragma code_seg()

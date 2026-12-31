@@ -1,25 +1,9 @@
 // flags: o1
 #include "gzcom.h"
 #include "cGZMessage.h"
+#include "cRZCallbackTimer.h"
 
 class cIGZLabelB_009D9BB1;
-
-// the timer that drives the tool tip
-class cRZCallbackTimer_009D9BB1
-{
-public:
-	cRZCallbackTimer_009D9BB1();   // 0x00932C23
-	virtual ~cRZCallbackTimer_009D9BB1();   // 0x00932AFE
-	virtual void V1_009D9BB1(uint32_t a);
-	virtual void V2_009D9BB1();
-	virtual void V3_009D9BB1(uint32_t a);
-	virtual void V4_009D9BB1(); virtual void V5_009D9BB1(uint32_t a, uint32_t b); virtual void V6_009D9BB1();
-	virtual void V7_009D9BB1();
-	virtual void V8_009D9BB1();
-	virtual void V9_009D9BB1(void (*cb)(), int flag);
-protected:
-	uint8_t data[0x28 - 4];
-};
 
 class cNtfMsgSvc_009D9BB1 : public cIGZUnknown
 {
@@ -54,7 +38,7 @@ public:
 protected:
 	int32_t refCount;       // +4
 	bool b08;               // +8
-	cRZCallbackTimer_009D9BB1 timer; // +0xC
+	cRZCallbackTimer timer; // +0xC
 	uint32_t showTicks;     // +0x34
 	uint32_t hideTicks;     // +0x38
 	uint32_t tickCount;     // +0x3C

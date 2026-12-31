@@ -1,13 +1,13 @@
+#include "gzcom.h"
 //@@block 007A8BD0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct IUnk_007A8BD0 { virtual int QI_007A8BD0(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
-struct IFw_007A8BD0 : IUnk_007A8BD0 { V1 V1 virtual char GetSystemService(unsigned, unsigned, void*); };
+struct IFw_007A8BD0 : cIGZUnknown { V1 V1 virtual char GetSystemService(unsigned, unsigned, void*); };
 struct Fmt_007A8BD0 { int a, b; Fmt_007A8BD0(int x, int y) : a(x), b(y) {} Fmt_007A8BD0(const Fmt_007A8BD0& o) : a(o.a), b(o.b) {} };
-struct ITex_007A8BD0 : IUnk_007A8BD0 {
+struct ITex_007A8BD0 : cIGZUnknown {
     virtual char Create(int, int, Fmt_007A8BD0);
     V1 V1 virtual char Lock(int);
     virtual void Unlock(int);
@@ -20,7 +20,7 @@ struct TexRef_007A8BD0 {
     void Reset() { if (p) { ITex_007A8BD0* t = p; p = 0; t->Release(); } }
     ITex_007A8BD0** AsPP() { Reset(); return &p; }
 };
-struct IFactory_007A8BD0 : IUnk_007A8BD0 { virtual char CreateTex(ITex_007A8BD0**); };
+struct IFactory_007A8BD0 : cIGZUnknown { virtual char CreateTex(ITex_007A8BD0**); };
 struct IMsgSrv_007A8BD0 { V4 V1 virtual void Sub(void*, unsigned); };
 struct IPal_007A8BD0 { V4 V1 virtual void SetBg(unsigned); V1 virtual void SetEntry(int, unsigned); };
 IFw_007A8BD0* FUN_008793ec_007A8BD0();

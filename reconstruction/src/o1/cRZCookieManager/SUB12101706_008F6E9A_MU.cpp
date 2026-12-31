@@ -7,17 +7,7 @@
 #include "gzcom.h"
 #include <string>
 #include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
+#include "cRZCriticalSection.h"
 
 struct cURL_008F6E9A { char data[0xc0]; cURL_008F6E9A(int a); ~cURL_008F6E9A(); cRZString *Get(); cRZString *F823860(); cRZString *F8238D0(); int F8236A0(); int F8216D0(); };   // Get: 0x008216C0   // 0x00821C60, 0x008128A0
 extern "C" const char *G_B1613C_008F6E9A;

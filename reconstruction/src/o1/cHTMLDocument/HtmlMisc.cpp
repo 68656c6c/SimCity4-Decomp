@@ -5,20 +5,12 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "sCacheBuf.h"
 
 extern "C" long __cdecl time(long *t);
 
 bool F90A929(const cRZString *s, unsigned idx);      // 0x0090A929
 unsigned F90A947(const cRZString *s, unsigned idx);  // 0x0090A947
-
-// reference counted byte buffer of the browser cache (names inferred)
-struct sCacheBuf
-{
-	char *data;
-	unsigned size;
-	unsigned short refs;
-	unsigned Release();   // 0x008FC3C3
-};
 
 #pragma code_seg(".text$008FC3C3")
 unsigned sCacheBuf::Release()

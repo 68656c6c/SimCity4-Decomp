@@ -1,9 +1,11 @@
 // flags: o1
-// cHtmlCtx (name inferred): the HTML layout context (rectangles, a line
+// cHTMLDrawContext (name inferred): the HTML layout context (rectangles, a line
 // cursor, a list of cells being laid out on the current line, and two stacks).
 #include <list>
 #include <vector>
 #include "gzcom.h"
+#include "sLineEntry.h"
+#include "sYEntry.h"
 
 struct cRZRect
 {
@@ -27,21 +29,12 @@ public:
 	virtual bool IsDone();                                 // slot 4
 };
 
-struct sLineEntry   // 16 bytes
+struct cHTMLDrawContext
 {
-	bool flag; int y; int a; int b;
-};
-struct sYEntry      // 8 bytes
-{
-	int y; int v;
-};
-
-struct cHtmlCtx
-{
-	void ToLocal(const cRZRect *in, cRZRect *out);      // 0x008FDEEC
+	void DocumentRectToScreenRect(const cRZRect *in, cRZRect *out);      // 0x008FDEEC
 	bool Test(const cRZRect *area, bool flag);           // 0x008FDF3C
-	void ToScreen(const cRZRect *in, cRZRect *out);     // 0x008FDF8C
-	void Op62();                                        // 0x008FDE62
+	void ScreenRectToDocumentRect(const cRZRect *in, cRZRect *out);     // 0x008FDF8C
+	void InitForFreshPainting();                                        // 0x008FDE62
 	bool F8FE00E();                                     // 0x008FE00E
 	bool F8FE029();                                     // 0x008FE029
 	bool F8FE044(int *width);                           // 0x008FE044
@@ -68,7 +61,7 @@ struct cHtmlCtx
 };
 
 #pragma code_seg(".text$008FDEEC")
-void cHtmlCtx::ToLocal(const cRZRect *in, cRZRect *out)
+void cHTMLDrawContext::DocumentRectToScreenRect(const cRZRect *in, cRZRect *out)
 {
 	*out = *in;
 	out->OffX(-r1.left);
@@ -78,7 +71,7 @@ void cHtmlCtx::ToLocal(const cRZRect *in, cRZRect *out)
 }
 
 #pragma code_seg(".text$008FDF8C")
-void cHtmlCtx::ToScreen(const cRZRect *in, cRZRect *out)
+void cHTMLDrawContext::ScreenRectToDocumentRect(const cRZRect *in, cRZRect *out)
 {
 	*out = *in;
 	out->OffX(-r0.left);

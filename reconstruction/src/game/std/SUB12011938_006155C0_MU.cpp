@@ -1,15 +1,7 @@
 // @place 006155C0 ?insert_unique_noresize@?$hashtable@U?$pair@$$CBIG@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIG@_STL@@@2@U?$equal_to@I@2@V?$cGZAllocator_006155C0@U?$pair@$$CBIG@_STL@@@@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBIG@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIG@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIG@_STL@@@2@U?$equal_to@I@2@V?$cGZAllocator_006155C0@U?$pair@$$CBIG@_STL@@@@@_STL@@_N@2@ABU?$pair@$$CBIG@2@@Z
 #include <hash_map>
 #include <stdlib.h>
-
-class cRZCriticalSection
-{
-public:
-    virtual ~cRZCriticalSection();
-    virtual void Lock();
-    virtual void Unlock();
-    int mHandle;
-};
+#include "cRZCriticalSection.h"
 
 class cMemoryPool_006155C0
 {

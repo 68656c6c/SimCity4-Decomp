@@ -8,6 +8,7 @@
 #include "cIGZWinProc.h"
 
 #include <stdlib.h>
+#include "cIGZWinMgr.h"
 struct cGZMessage
 {
 	uint32_t type;
@@ -177,48 +178,6 @@ public:
 	virtual void vfn_0x124_00768750();
 	virtual void vfn_0x128_00768750();
 	virtual void SetSelection(int start, int end);   // 0x12c
-};
-class cIGZWinMgr
-{
-public:
-	virtual void vfn_0x00_00768750();
-	virtual void vfn_0x04_00768750();
-	virtual void vfn_0x08_00768750();
-	virtual void vfn_0x0c_00768750();
-	virtual void vfn_0x10_00768750();
-	virtual void vfn_0x14_00768750();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c_00768750();
-	virtual void vfn_0x20_00768750();
-	virtual void vfn_0x24_00768750();
-	virtual void vfn_0x28_00768750();
-	virtual void vfn_0x2c_00768750();
-	virtual void vfn_0x30_00768750();
-	virtual void vfn_0x34_00768750();
-	virtual void vfn_0x38_00768750();
-	virtual void vfn_0x3c_00768750();
-	virtual void vfn_0x40_00768750();
-	virtual void vfn_0x44_00768750();
-	virtual void vfn_0x48_00768750();
-	virtual void vfn_0x4c_00768750();
-	virtual void vfn_0x50_00768750();
-	virtual void vfn_0x54_00768750();
-	virtual void vfn_0x58_00768750();
-	virtual void vfn_0x5c_00768750();
-	virtual void vfn_0x60_00768750();
-	virtual void vfn_0x64_00768750();
-	virtual void vfn_0x68_00768750();
-	virtual void vfn_0x6c_00768750();
-	virtual void vfn_0x70();
-	virtual void vfn_0x74_00768750();
-	virtual void vfn_0x78_00768750();
-	virtual void vfn_0x7c_00768750();
-	virtual void vfn_0x80_00768750();
-	virtual void vfn_0x84_00768750();
-	virtual void vfn_0x88_00768750();
-	virtual void vfn_0x8c_00768750();
-	virtual void vfn_0x90_00768750();
-	virtual void GZSetFocus(cIGZWin *window);   // 0x94
 };
 class cISC4BudgetSimulator_00768750
 {

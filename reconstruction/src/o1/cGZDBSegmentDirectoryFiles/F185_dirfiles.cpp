@@ -14,111 +14,23 @@
 #include <string.h>
 #include "cRZString.h"
 #include "cIGZPersistDBRecord.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cExtMap.h"
+#include "cIDirFiles.h"
+#include "cGZPersistResourceKey.h"
+#include "cRZCriticalSection.h"
+#include "cRZSyncObj.h"
+#include "tOpenRecordMap.h"
 
 class cIGZPersistResourceKeyFilter;
 class cIGZPersistResourceKeyList;
 class cIGZPersistRESIDtoExtensionMap;
 
-// an open record object: the first base is 8 bytes and has the Close/Abort
-// slots, cIGZPersistDBRecord is its second base (+8)
-class tRecObjBase
-{
-public:
-	virtual void s0();
-	virtual void s1();
-	virtual void s2();
-	virtual int32_t GetSize();
-	virtual void s4();
-	virtual void s5();
-	virtual void s6();
-	virtual void s7();
-	virtual void s8();
-	virtual void s9();
-	virtual void s10();
-	virtual void s11();
-	virtual void s12();
-	virtual void s13();
-	virtual void s14();
-	virtual void CloseObj();
-	virtual void AbortObj();
-	uint32_t pad;
-};
 
-class tRecObj : public tRecObjBase, public cIGZPersistDBRecord
-{
-public:
-	uint8_t pad[0x148 - 0xC];
-	uint32_t mode;      // +0x148
-};
 
-struct tListNode
-{
-	tListNode *next;
-	tListNode *prev;
-	tRecObj *record;
-};
 
-struct tIter
-{
-	tIter(tListNode *n) : node(n) {}
-	tIter(const tIter &o) : node(o.node) {}
-	tListNode *node;
-};
 
-class tRecList
-{
-public:
-	tListNode *head;
-	tIter erase(tIter pos);   // 0x00968C53
-	void clear();             // 0x009677E6
-};
 
-// RecordData derives from cRZString
-// value of the record map
-class tRecData
-{
-public:
-	cRZString name;           // +0
-	tRecList records;         // +0x14
-	uint32_t pad18;
-	tRecObj *FindRecord(cIGZPersistDBRecord *rec);   // 0x009798E8
-	void EraseRecord(cIGZPersistDBRecord *rec);      // 0x00979A45
-};
 
-// node of the record map (std::map<key, RecordData>)
-struct tRecNode
-{
-	char hdr[0x10];
-	cGZPersistResourceKey key;     // +0x10
-	tRecData data;                 // +0x1C
-	cRZString &name() { return data.name; }
-};
-
-struct tMapIter
-{
-	tRecNode *node;
-};
-
-class tOpenRecordMap
-{
-public:
-	tOpenRecordMap();    // 0x0097B2E8
-	~tOpenRecordMap();   // 0x0097AE66
-	tRecNode *FindNode(const cGZPersistResourceKey &key);   // 0x0097989F
-	void EraseNode(tMapIter pos);                             // 0x0097ABA4
-	void Clear();                                             // 0x0097AC6A
-	void EraseSubtree(tRecNode *root);                        // 0x0097ABE1
-	tRecNode *header;
-	uint32_t size;
-	uint32_t pad;
-};
 
 // (the original expands this at five sites)
 __forceinline uint32_t HexAt(const char *p)
@@ -126,22 +38,6 @@ __forceinline uint32_t HexAt(const char *p)
 	cRZString t(p, 8);
 	return strtoul(t.ToChar(), 0, 16);
 }
-
-class cRZSyncObj
-{
-public:
-	cRZSyncObj();     // 0x00932C23
-	~cRZSyncObj();    // 0x00932AFE
-	char d[0x28];
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5();
-	virtual void v6();
-	virtual void Stop();
-};
 
 class cIGZPersistDBSegment : public cIGZUnknown
 {
@@ -173,16 +69,6 @@ public:
 	virtual uint32_t ReadRecord(cGZPersistResourceKey const &key, void *data, uint32_t &length) = 0;
 	virtual bool WriteRecord(cGZPersistResourceKey const &key, void *data, uint32_t length) = 0;
 	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen) = 0;
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *data;
 };
 
 class cGZPersistDBSegment : public cIGZPersistDBSegment
@@ -230,72 +116,6 @@ protected:
 	cRZCriticalSection criticalSection;   // +0x08
 };
 
-class cIDirFiles : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBSegment *AsIDBSegment() = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen) = 0;
-	virtual cIGZString *Path() = 0;
-	virtual void GetPath(cIGZString &path) const = 0;
-	virtual bool SetPath(cIGZString const &path) = 0;
-	virtual void SetDefaultGroupId(uint32_t groupId) = 0;
-	virtual uint32_t GroupId() const = 0;
-	virtual void *ExtensionMap() = 0;
-	virtual bool GetRESIDtoExtensionMap(cIGZPersistRESIDtoExtensionMap **ppMap) = 0;
-	virtual bool AddExtensionAssociation(uint32_t typeId, cIGZString const &extension) = 0;
-	virtual void SetAllowedIDPositions(bool prefix, bool suffix) = 0;
-	virtual void SetAllowTextAsKey(bool allow) = 0;
-	virtual bool GetFileNameFromKey(cGZPersistResourceKey const &key, cIGZString &out) = 0;
-	virtual bool GetFilePathFromKey(cGZPersistResourceKey const &key, cIGZString &out) = 0;
-	virtual bool GetKeyFromFileName(cIGZString const &stem, cIGZString const &ext, cGZPersistResourceKey &outKey) = 0;
-	virtual bool IsFileNameValid(cIGZString const &fileName) = 0;
-	virtual bool GenerateNewKey(uint32_t typeId, cGZPersistResourceKey &outKey) = 0;
-	virtual uint32_t EnumerateRecordFiles(cIGZString **outFileNames, uint32_t maxCount) = 0;
-	virtual bool GetFileChangeDetection() const = 0;
-	virtual bool SetFileChangeDetection(bool enable, uint32_t intervalSeconds) = 0;
-};
-
-class tExtTree
-{
-public:
-	tExtTree();     // 0x0097B2CF
-	~tExtTree();    // 0x00671290
-	void Clear();   // 0x0066F8A0
-	struct tExtNode *header;
-	uint32_t size;
-	uint32_t pad;
-};
-
-struct tExtNode
-{
-	char hdr[8];
-	tExtNode *left;
-	char pad_0xad0c[4];
-	uint32_t key;      // +0x10
-	cRZString name;    // +0x14
-};
-
-// the type-to-extension map (vtable 0x00AD92CC)
-class cExtMap
-{
-public:
-	cExtMap();      // 0x0097B3CE
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension(cIGZString const &extension, uint32_t *outType);
-	virtual bool GetExtension(cGZPersistResourceKey const *key, cIGZString *outExt);
-	virtual void Clear();
-	virtual void Assign(cExtMap const *src);
-	virtual ~cExtMap() {}
-	virtual void V9();
-private:
-	uint32_t refCount;
-	tExtTree tree;
-};
 
 class tWatcher
 {

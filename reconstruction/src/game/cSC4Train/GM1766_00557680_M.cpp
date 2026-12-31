@@ -253,8 +253,9 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-struct N14Rand { double RandomDoubleUniform(); };
-extern N14Rand g_rand_00b21d78;
+#include "cRZRandom.h"
+
+extern cRZRandomSuper g_rand_00b21d78;
 extern int DAT_00b22960_i;
 struct KHParams { char pad_0xad[0x4c]; float limit; };
 struct KHTmpl { KHParams *GetParams(); };

@@ -7,6 +7,9 @@
 // pointer). The Direct3D device is called through a declared vtable.
 #include "GLDriver.h"
 #include "cRZAutoRefCount.h"
+#include "IDirect3DDevice7.h"
+#include "sStage.h"
+#include "IDirectDraw7.h"
 
 namespace nSGLDX7
 {
@@ -38,92 +41,9 @@ using nSGLGL::eGDTextureStageCombineParamType;
 using nSGLGL::eGDTextureStageCombineModeParam;
 
 struct D3DMATERIAL7_00888F50 { float diffuse[4], ambient[4], specular[4], emissive[4]; float power; };
-struct D3DVIEWPORT7_00888F50 { uint32_t x, y, width, height; float minZ, maxZ; };
-
-// IDirect3DDevice7_00888F50 (slots as in the DirectX 7 SDK; stdcall with explicit this)
-class IDirect3DDevice7_00888F50
-{
-public:
-	virtual long __stdcall QueryInterface(void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-	virtual long __stdcall GetCaps_00888F50(void *) = 0;
-	virtual long __stdcall EnumTextureFormats_00888F50(void *, void *) = 0;
-	virtual long __stdcall BeginScene_00888F50() = 0;
-	virtual long __stdcall EndScene() = 0;
-	virtual long __stdcall GetDirect3D_00888F50(void **) = 0;
-	virtual long __stdcall SetRenderTarget_00888F50(void *, uint32_t) = 0;
-	virtual long __stdcall GetRenderTarget_00888F50(void **) = 0;
-	virtual long __stdcall Clear(uint32_t count, void *rects, uint32_t flags, uint32_t color, float z, uint32_t stencil) = 0;
-	virtual long __stdcall SetTransform_00888F50(uint32_t type, const float *m) = 0;
-	virtual long __stdcall GetTransform_00888F50(uint32_t type, float *m) = 0;
-	virtual long __stdcall SetViewport(const D3DVIEWPORT7_00888F50 *vp) = 0;
-	virtual long __stdcall MultiplyTransform_00888F50(uint32_t type, const float *m) = 0;
-	virtual long __stdcall GetViewport(D3DVIEWPORT7_00888F50 *vp) = 0;
-	virtual long __stdcall SetMaterial_00888F50(const float *material) = 0;
-	virtual long __stdcall GetMaterial_00888F50(float *material) = 0;
-	virtual long __stdcall SetLight_00888F50(uint32_t index, const void *light) = 0;
-	virtual long __stdcall GetLight_00888F50(uint32_t index, void *light) = 0;
-	virtual long __stdcall SetRenderState_00888F50(uint32_t state, uint32_t value) = 0;
-	virtual long __stdcall GetRenderState_00888F50(uint32_t state, uint32_t *value) = 0;
-	virtual long __stdcall BeginStateBlock_00888F50() = 0;
-	virtual long __stdcall EndStateBlock_00888F50(uint32_t *) = 0;
-	virtual long __stdcall PreLoad_00888F50(void *) = 0;
-	virtual long __stdcall DrawPrimitive_00888F50(uint32_t type, uint32_t fvf, void *v, uint32_t count, uint32_t flags) = 0;
-	virtual long __stdcall DrawIndexedPrimitive_00888F50(uint32_t type, uint32_t fvf, void *v, uint32_t count, uint16_t *idx, uint32_t idxCount, uint32_t flags) = 0;
-	virtual long __stdcall SetClipStatus_00888F50(void *) = 0;
-	virtual long __stdcall GetClipStatus_00888F50(void *) = 0;
-	virtual long __stdcall DrawPrimitiveStrided_00888F50(uint32_t, uint32_t, void *, uint32_t, uint32_t) = 0;
-	virtual long __stdcall DrawIndexedPrimitiveStrided_00888F50(uint32_t, uint32_t, void *, uint32_t, uint16_t *, uint32_t, uint32_t) = 0;
-	virtual long __stdcall DrawPrimitiveVB_00888F50(uint32_t, void *, uint32_t, uint32_t, uint32_t) = 0;
-	virtual long __stdcall DrawIndexedPrimitiveVB_00888F50(uint32_t, void *, uint32_t, uint32_t, uint16_t *, uint32_t, uint32_t) = 0;
-	virtual long __stdcall ComputeSphereVisibility_00888F50(void *, float *, uint32_t, uint32_t, uint32_t *) = 0;
-	virtual long __stdcall GetTexture(uint32_t stage, void **tex) = 0;
-	virtual long __stdcall SetTexture(uint32_t stage, void *tex) = 0;
-	virtual long __stdcall GetTextureStageState_00888F50(uint32_t stage, uint32_t type, uint32_t *value) = 0;
-	virtual long __stdcall SetTextureStageState_00888F50(uint32_t stage, uint32_t type, uint32_t value) = 0;
-	virtual long __stdcall ValidateDevice_00888F50(uint32_t *) = 0;
-	virtual long __stdcall ApplyStateBlock_00888F50(uint32_t) = 0;
-	virtual long __stdcall CaptureStateBlock_00888F50(uint32_t) = 0;
-	virtual long __stdcall DeleteStateBlock_00888F50(uint32_t) = 0;
-	virtual long __stdcall CreateStateBlock_00888F50(uint32_t, uint32_t *) = 0;
-	virtual long __stdcall Load(void *, void *, void *, void *, uint32_t) = 0;
-	virtual long __stdcall LightEnable_00888F50(uint32_t index, int enable) = 0;
-};
 
 struct sTexParams_00888F50 { uint32_t wrapS, wrapT, minFilter, magFilter; };
 
-// IDirectDraw7_00888F50 (only as far as used here)
-class IDirectDraw7_00888F50
-{
-public:
-	virtual long __stdcall QueryInterface(const void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-	virtual long __stdcall Compact_00888F50() = 0;
-	virtual long __stdcall CreateClipper_00888F50(uint32_t, void **, void *) = 0;
-	virtual long __stdcall CreatePalette_00888F50(uint32_t, void *, void **, void *) = 0;
-	virtual long __stdcall CreateSurface(void *, void **, void *) = 0;
-	virtual long __stdcall DuplicateSurface_00888F50(void *, void **) = 0;
-	virtual long __stdcall EnumDisplayModes_00888F50(uint32_t flags, void *desc, void *context, long (__stdcall *callback)(void *, void *)) = 0;
-	virtual long __stdcall EnumSurfaces_00888F50(uint32_t, void *, void *, void *) = 0;
-	virtual long __stdcall FlipToGDISurface_00888F50() = 0;
-	virtual long __stdcall GetCaps_00888F50(void *, void *) = 0;
-	virtual long __stdcall GetDisplayMode_00888F50(void *) = 0;
-	virtual long __stdcall GetFourCCCodes_00888F50(uint32_t *, uint32_t *) = 0;
-	virtual long __stdcall GetGDISurface_00888F50(void **) = 0;
-	virtual long __stdcall GetMonitorFrequency_00888F50(uint32_t *) = 0;
-	virtual long __stdcall GetScanLine_00888F50(uint32_t *) = 0;
-	virtual long __stdcall GetVerticalBlankStatus_00888F50(int *) = 0;
-	virtual long __stdcall Initialize(void *) = 0;
-	virtual long __stdcall RestoreDisplayMode_00888F50() = 0;
-	virtual long __stdcall SetCooperativeLevel_00888F50(void *, uint32_t) = 0;
-	virtual long __stdcall SetDisplayMode_00888F50(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
-	virtual long __stdcall WaitForVerticalBlank_00888F50(uint32_t, void *) = 0;
-	virtual long __stdcall GetAvailableVidMem_00888F50(void *, uint32_t *, uint32_t *) = 0;
-	virtual long __stdcall GetSurfaceFromDC_00888F50(void *, void **) = 0;
-	virtual long __stdcall RestoreAllSurfaces_00888F50() = 0;
-};
 template <class T> class cComPtr_00888F50
 {
 public:
@@ -138,10 +58,10 @@ public:
 // helper objects owned by the driver
 class cGDriver;
 class IDirect3D7_00888F50;
-class cDevState_00888F50
+class cPrimitiveManager_00888F50
 {
 public:
-	cDevState_00888F50();                                     // 0x00889D80
+	cPrimitiveManager_00888F50();                                     // 0x00889D80
 	virtual long QueryInterfaceDS_00888F50(uint32_t, void **);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -153,7 +73,7 @@ public:
 	void *IndexSpace_00888F50(uint32_t count);                // 0x0088A240
 	void *Ready_00888F50() { return *(void **)((char *)this + 0x10); }
 	void Reset();   // 0x0088A1A0
-	void Init(cGDriver *driver, IDirectDraw7_00888F50 *dd, IDirect3D7_00888F50 *d3d, IDirect3DDevice7_00888F50 *dev);   // 0x0088A2B0
+	void Init(cGDriver *driver, IDirectDraw7 *dd, IDirect3D7_00888F50 *d3d, IDirect3DDevice7 *dev);   // 0x0088A2B0
 private:
 	char body[0x3C];
 };
@@ -163,7 +83,7 @@ public:
 	cTexMgr_00888F50();                                       // 0x0088AF30
 	uint32_t Create();                               // 0x0088B160
 	void Reset();   // 0x0088B0D0
-	void InitFormats_00888F50(IDirectDraw7_00888F50 *dd, IDirect3DDevice7_00888F50 *dev, void *list);   // 0x0088B2C0
+	void InitFormats_00888F50(IDirectDraw7 *dd, IDirect3DDevice7 *dev, void *list);   // 0x0088B2C0
 	void Delete(uint32_t texture);                   // 0x0088ADF0
 	bool SetParameter_00888F50(uint32_t texture, uint32_t paramType, int32_t param);   // 0x0088A610
 	bool HasAlpha_00888F50(uint32_t texture);                 // 0x0088A4F0
@@ -295,40 +215,11 @@ public:
 };
 typedef const void *voidcp_00888F50;
 
-// one texture stage's cached state (0x80 bytes)
-struct sStage_00888F50
-{
-	uint8_t dirty;           // +0x00
-	uint8_t enabled;         // +0x01
-	uint8_t flag02;
-	uint8_t pad03;
-	uint32_t texture;        // +0x04
-	uint32_t unknown08;
-	uint32_t wrapS, wrapT, minFilter, magFilter;   // +0x0C (texture parameters)
-	uint32_t texEnvParam;    // +0x1C
-	uint32_t combineChanged; // +0x20
-	uint32_t rgbMode;        // +0x24
-	uint32_t alphaMode;      // +0x28
-	uint32_t rgbSource[3];   // +0x2C
-	uint32_t alphaSource[3]; // +0x38
-	uint32_t rgbOperand[3];  // +0x44
-	uint32_t alphaOperand[3];// +0x50
-	uint32_t rgbScale;       // +0x5C
-	uint32_t alphaScale;     // +0x60
-	uint32_t rest[7];        // +0x64
-	sStage_00888F50();                // 0x00882090
-	sStage_00888F50(const sStage_00888F50 &o) { memcpy(this, &o, sizeof(sStage_00888F50)); }
-	bool Update_00888F50(uint32_t index, IDirect3DDevice7_00888F50 *dev, cTexMgr_00888F50 *tm);   // 0x00884320
-	void Apply(uint32_t index, IDirect3DDevice7_00888F50 *dev);   // 0x00884500
-	long ApplyRgb_00888F50(uint32_t stage, IDirect3DDevice7_00888F50 *dev);     // 0x00882100
-	long ApplyAlpha_00888F50(uint32_t stage, IDirect3DDevice7_00888F50 *dev);   // 0x00882300
-};
-
 inline uint32_t MapHR_00888F50(long hr) { if (hr == (long)0x887601C2 || hr == 0) return 0; return 1; }
 
 struct sRect4_00888F50 { int32_t l, t, r, b; void Set(int32_t l_, int32_t t_, int32_t r_, int32_t b_) { l = l_; t = t_; r = r_; b = b_; } };
 
-class cStageVector_00888F50 : public std::vector<sStage_00888F50> { public: void resize(size_type n); };   // 0x00888670
+class cStageVector_00888F50 : public std::vector<sStage> { public: void resize(size_type n); };   // 0x00888670
 struct sDevCaps_00888F50 { char pad0[0x48]; uint32_t zCmpCaps; char pad4C[0x14]; uint32_t texFilterCaps; char pad64[0x48]; uint32_t stencilCaps; char padB0[8]; uint32_t blendStages; char padBC[0x30]; };   // D3DDEVICEDESC7 (0xEC bytes)
 class cGDriver : public cIGZGBufferRegionExtension, public cIGZGSnapshotExtension,
 	public cIGZGLightingExtension, public cIGZGDriver, public cRZRefCount
@@ -440,12 +331,12 @@ public:
 	virtual ~cGDriver();
 	virtual uint32_t Destroy();
 	virtual bool ClearBufferRegions_00888F50();
-	bool InitDriver();       // 0x00888A30
+	bool InitViewport();       // 0x00888A30
 	void ShutdownDriver_00888F50();   // 0x008880F0
 	void SetClientRect_00888F50(const sRect4_00888F50 *r);   // 0x00886DB0
 	void ReleaseAll_00888F50();   // 0x008870B0
-	void BeginSceneIfReady_00888F50();   // 0x008871C0
-	void EndSceneIfActive_00888F50();   // 0x00887260
+	void BeginScene_00888F50();   // 0x008871C0
+	void EndScene_00888F50();   // 0x00887260
 	void EndSceneInl_00888F50() { if (b254 && dev) { long hr = dev->EndScene(); if (hr) lastError = MapHR_00888F50(hr); b254 = false; } }   // the inlined body of EndSceneIfActive_00888F50
 	void InitRenderStates_00888F50();   // 0x008872A0
 	int RefreshWindow_00888F50(HWND window, int unused);   // 0x008875C0
@@ -462,7 +353,7 @@ public:
 
 public:
 	cRZAutoRefCount<cTexMgr_00888F50> texMgr;   // +0xC
-	cRZAutoRefCount<cDevState_00888F50> devState;   // +0x10
+	cRZAutoRefCount<cPrimitiveManager_00888F50> devState;   // +0x10
 	char zeroBlock[0xEC];   // +0x14
 	std::vector<sDXMode_00888F50> videoModes;   // +0x100
 	uint32_t unknown10C;   // +0x10C
@@ -501,14 +392,14 @@ public:
 	sGDMode mode;   // +0x1D4
 	uint32_t matrixMode;   // +0x208
 	uint32_t unknown20C;   // +0x20C
-	cComPtr_00888F50<IDirectDraw7_00888F50> dd;   // +0x210
+	cComPtr_00888F50<IDirectDraw7> dd;   // +0x210
 	cComPtr_00888F50<IDirect3D7_00888F50> d3d;   // +0x214
-	cComPtr_00888F50<IDirect3DDevice7_00888F50> dev;   // +0x218
-	cComPtr_00888F50<IDirect3DDevice7_00888F50> dev2;   // +0x21C
+	cComPtr_00888F50<IDirect3DDevice7> dev;   // +0x218
+	cComPtr_00888F50<IDirect3DDevice7> dev2;   // +0x21C
 	cComPtr_00888F50<IDDSurface7_00888F50> surfA;   // +0x220
 	cComPtr_00888F50<IDDSurface7_00888F50> surfB;   // +0x224
 	cComPtr_00888F50<IDDSurface7_00888F50> surfC;   // +0x228
-	D3DVIEWPORT7_00888F50 viewport;   // +0x22C
+	D3DVIEWPORT7 viewport;   // +0x22C
 	uint32_t unknown244;   // +0x244
 	uint32_t unknown248;   // +0x248
 	cRZAutoRefCount<IUnkT_00888F50> thisPtr;   // +0x24C

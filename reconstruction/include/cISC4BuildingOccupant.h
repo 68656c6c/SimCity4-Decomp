@@ -6,7 +6,7 @@
 
 class cIGZString;
 class cISC4Occupant;
-class SC4Percentage;
+struct SC4Percentage;
 
 class cISC4BuildingOccupant : public cIGZUnknown
 {

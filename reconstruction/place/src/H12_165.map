@@ -14,4 +14,4 @@ R ?GetDataSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
 R ?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
 R ?Compare2@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
 R ??_G?$tSndValue@I$0OLGBOEPH@@@UAEPAXI@Z
-R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEPAVcSndValue@@PAX@Z
+R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEXPAX@Z

@@ -8,6 +8,7 @@
 #include "cIGZSerializable.h"
 #include "cISC4City.h"
 #include "cISC4WeatherSimulator.h"
+#include "cCellRect.h"
 
 class cISC4SerializationManager_00729900 : public cIGZUnknown
 {
@@ -33,16 +34,10 @@ public:
 	}
 };
 
-struct cCellRect_00729900
-{
-	cCellRect_00729900() {}
-	cCellRect_00729900(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int left, top, right, bottom;
-};
 class cRandomCellIterator_00729900
 {
 public:
-	void SetArea(const cCellRect_00729900 &area)   // the body of 0x0049C820
+	void SetArea(const cCellRect &area)   // the body of 0x0049C820
 	{
 		rect = area;
 		if (rect.right < rect.left)
@@ -65,7 +60,7 @@ private:
 	uint8_t state;
 	bool useStep;
 	bool isRectChanged;
-	cCellRect_00729900 rect;                      // +0x04
+	cCellRect rect;                      // +0x04
 	int cellCount;
 	std::vector<uint16_t> cells;         // +0x18
 	int index, current, step;
@@ -168,7 +163,7 @@ bool cSC4WeatherSimulator_00729900::Init()
 			serializationManager->RegisterTarget(this, 5, name, 2);
 			serializationManager->RegisterTarget(this, 4, name, 2);
 		}
-		cellIterator.SetArea(cCellRect_00729900(0, 0, columnCount - 1, rowCount - 1));
+		cellIterator.SetArea(cCellRect(0, 0, columnCount - 1, rowCount - 1));
 		cellIterator.SetUseStep(true);
 		cellIterator.Reset(true);
 		cellsPerUpdate = (rowCount * columnCount) / updatesPerCycle;

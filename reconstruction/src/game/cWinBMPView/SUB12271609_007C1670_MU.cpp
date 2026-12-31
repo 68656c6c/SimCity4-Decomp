@@ -2,6 +2,7 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZCOM.h"
 #include "cIGZFramework.h"
+#include "cGZWin.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_007C1670(n) SLOT_(n)
 #define SLOT4_007C1670(n) SLOT_007C1670(n##0) SLOT_007C1670(n##4) SLOT_007C1670(n##8) SLOT_007C1670(n##c)
@@ -46,15 +47,6 @@ typedef cRZSysServPtr<cIGZGraphicSystem, 0x0073283c, 0xc416025c> cGraphicSystemS
 
 bool Resample_007C1670(cIGZBuffer *target, cIGZBuffer *source);                         // 0x007C1500
 
-class cGZWin                               // 0xd8 bytes
-{
-public:
-	SLOT4_007C1670(0x0) SLOT4_007C1670(0x1) SLOT4_007C1670(0x2) SLOT4_007C1670(0x3) SLOT4_007C1670(0x4) SLOT4_007C1670(0x5) SLOT4_007C1670(0x6) SLOT4_007C1670(0x7)
-	SLOT4_007C1670(0x8) SLOT4_007C1670(0x9) SLOT_007C1670(0xa0)
-	virtual int GetW();                                                          // +0xa4
-	virtual int GetH();                                                          // +0xa8
-	char pad_0x04[0xd4];
-};
 class cIGZWinBMP_007C1670                           // at +0xd8
 {
 public:

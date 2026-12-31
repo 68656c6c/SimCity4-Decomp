@@ -1,4 +1,5 @@
 #include <vector>
+#include "cCellRect.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -24,17 +25,10 @@ struct G49_0049D390 {
 };
 struct cISC4App_0049D390 { V16 V16 V16 V16 V4 V1 virtual void s69(void *, int); };
 struct F49_0049D390 { void FUN_005ea080(); };
-// both classes as in the matched 0x00729900
-struct cCellRect_0049D390
-{
-	cCellRect_0049D390() {}
-	cCellRect_0049D390(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int left, top, right, bottom;
-};
 class cRandomCellIterator_0049D390
 {
 public:
-	void SetArea(const cCellRect_0049D390 &area)
+	void SetArea(const cCellRect &area)
 	{
 		rect = area;
 		if (rect.right < rect.left)
@@ -56,7 +50,7 @@ private:
 	unsigned char state;
 	bool useStep;
 	bool isRectChanged;
-	cCellRect_0049D390 rect;
+	cCellRect rect;
 	int cellCount;
 	std::vector<unsigned short> cells;
 	int index, current, step;
@@ -88,7 +82,7 @@ extern char PTR_FUN_00a8f67c_0049D390;
 struct C49_0049D390 {
     void *vt; bool inited; char pad5[0x23]; char m28[4]; G49_0049D390 *m2c; G49_0049D390 *m30; G49_0049D390 *m34; G49_0049D390 *m38;
     int m3c, m40, m44; cRandomCellIterator_0049D390 cellIterator; int m78; char pad7c[4];
-    cCellRect_0049D390 m80; char pad90[0xc]; int m9c, ma0; bool ma4;
+    cCellRect m80; char pad90[0xc]; int m9c, ma0; bool ma4;
     void Init_005FB1D0_0049D390();
     char FUN_005fb130_0049D390();
     char Init();
@@ -152,7 +146,7 @@ char C49_0049D390::Init()
         int columnCount = m3c / DAT_00b09530_0049D390;
         int rowCount = m40 / DAT_00b09530_0049D390;
         cellIterator.SetUseStep(false);
-        cellIterator.SetArea(cCellRect_0049D390(0, 0, columnCount, rowCount));
+        cellIterator.SetArea(cCellRect(0, 0, columnCount, rowCount));
         cellIterator.Reset(true);
         if (DAT_00b43ccc_0049D390)
         {

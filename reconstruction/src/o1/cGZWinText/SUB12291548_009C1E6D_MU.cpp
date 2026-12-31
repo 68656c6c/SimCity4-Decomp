@@ -16,14 +16,11 @@
 #include "cRZVariant.h"
 #include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
-
-struct cGZMessage
-{
-	uint32_t type;
-	uint32_t data1;
-	uint32_t data2;
-	uint32_t data3;
-};
+#include "cGZMessage.h"
+#include "cIGZCursor.h"
+#include "cIGZWinKeyAccelerator.h"
+#include "cIGZWinMessageFilter.h"
+#include "cIGZWinMgr.h"
 
 // (a packed colour, opaque white unless set)
 struct cRZColor32
@@ -101,12 +98,6 @@ struct cGZWinChildList
 	int32_t lockCount;
 };
 
-class cIGZWinMessageFilter : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZWin *win, cGZMessage &msg) = 0;   // slot 3
-};
-
 struct cGZPixelFormat
 {
 	cGZPixelFormat(int32_t type);   // 0x0044A490
@@ -136,86 +127,7 @@ public:
 	virtual void ClearEffect() = 0;                // slot 27
 };
 
-class cIGZCursor : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void SetCursor(bool show) = 0;   // slot 5
-};
-
-class cIGZCursorManager : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual cIGZCursor *GetCursor(uint32_t id) = 0;   // slot 9
-};
-
-// (only the slots used here)
-class cIGZWinMgr : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *GetMainWindow() = 0;   // slot 3
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void ExecutePlotStrategy() = 0;   // slot 8
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void PostMessage(cIGZWin *win, cGZMessage const &msg) = 0;   // slot 15
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void AddWindowToValidList(cIGZWin *win) = 0;     // slot 20
-	virtual void RemoveWindowFromValidList(cIGZWin *win) = 0;   // slot 21
-	virtual void Unknown22(cIGZWin *win) = 0;
-	virtual bool DestroyWindow(cIGZWin *win) = 0;   // slot 23
-	virtual bool IsWindowValid(cIGZWin *win) = 0;   // slot 24
-	virtual cIGZWin *GetWindowFromPoint(int32_t x, int32_t z) = 0;   // slot 25
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual cIGZWin *Unknown28() = 0;
-	virtual bool Unknown29(cIGZWin *win) = 0;
-	virtual bool Unknown30(cIGZWin *win) = 0;
-	virtual void Unused31() = 0;
-	virtual cIGZCursorManager *GetCursorManager() = 0;   // slot 32
-	virtual void Unused33() = 0;
-	virtual void Unused34() = 0;
-	virtual void Unused35() = 0;
-	virtual cIGZWin *Unknown36() = 0;
-	virtual bool GZSetFocus(cIGZWin *win) = 0;   // slot 37
-	virtual cIGZKeyboard *GetKeyboard() = 0;   // slot 38
-};
-
 cIGZWinMgr *RZGetWinMgr();   // 0x00913C46
-
-class cIGZWinKeyAccelerator : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual bool ProcessAccelerator(cGZMessage const &msg) = 0;   // slot 14
-};
 
 // (the graphics system and draw buffers make colours: slots 34 and 30)
 class cIGZBuffer;
@@ -242,7 +154,6 @@ public:
 };
 
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
-
 
 class cIGZWinSurfaceFactory : public cIGZUnknown
 {
@@ -698,6 +609,7 @@ protected:
 };
 
 #include <string>
+#include "cIGZFontService.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinText (name from the Mac build symbols and the interface ID
@@ -705,15 +617,7 @@ protected:
 // base cIGZWinText at +0xD8. The interface methods are numbered by vtable slot
 // (overloads would be regrouped by the compiler); names after the Mac build.
 
-// (the draw service: slot 5 looks up a font by ID)
-class cIGZFontService_009C1E6D : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZFont *GetFont(uint32_t id) = 0;   // slot 5
-};
-
-cIGZFontService_009C1E6D *RZGetFontService_009C1E6D();   // 0x00913C72 (the draw service)
+cIGZFontService *RZGetFontService_009C1E6D();   // 0x00913C72 (the draw service)
 void RZDrawRectangleOutline(cIGZWinDraw *draw, const cRZRect *rect, uint32_t color, int32_t width);   // 0x008D9360
 
 template <class T>

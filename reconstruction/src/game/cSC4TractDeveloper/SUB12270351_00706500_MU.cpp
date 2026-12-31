@@ -1,6 +1,7 @@
 //@@block 00706500
 #include <vector>
 #include "cISC4Lot.h"
+#include "cISC4ZoneManager.h"
 
 class cSC4LotConfiguration_00706500
 {
@@ -51,14 +52,6 @@ public:
 	virtual bool GetCommercialSimulator();
 	virtual bool GetCrimeSimulator();
 	virtual bool GetDemandSimulator();
-};
-class cISC4ZoneManager_00706500
-{
-public:
-	virtual void vfn_0x00_00706500(); virtual void vfn_0x04_00706500(); virtual void vfn_0x08_00706500(); virtual void vfn_0x0c_00706500();
-	virtual void vfn_0x10_00706500(); virtual void vfn_0x14_00706500(); virtual void vfn_0x18_00706500(); virtual void vfn_0x1c_00706500();
-	virtual void vfn_0x20_00706500(); virtual void vfn_0x24_00706500(); virtual void vfn_0x28_00706500(); virtual void vfn_0x2c_00706500();
-	virtual int GetZoneType(int x, int z);
 };
 class cISC4DevelopmentSimulator_00706500
 {
@@ -188,7 +181,7 @@ public:
 	cISC4TrafficSimulator_00706500 *trafficSim;                  // +0x30
 	cISC4PowerSimulator_00706500 *powerSim;                      // +0x34
 	int pad_0x38;
-	cISC4ZoneManager_00706500 *zoneManager;                      // +0x3c
+	cISC4ZoneManager *zoneManager;                      // +0x3c
 	char pad_0x40[0x40];
 	cISC4DevelopmentSimulator_00706500 *devSim;                  // +0x80
 	char pad_0x84[0x170 - 0x84];

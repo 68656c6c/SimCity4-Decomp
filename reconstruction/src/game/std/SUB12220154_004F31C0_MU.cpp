@@ -7,29 +7,9 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cSLString.h"
+#include "cRZDirectory.h"
 
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t group_, uint32_t instance_) : type(0x2026960b), group(group_), instance(instance_) {}
-	uint32_t type, group, instance;
-};
-class cSLString_004F27A0 : public cRZString
-{
-public:
-	cSLString_004F27A0(uint32_t group, uint32_t instance, int load);   // 0x603580
-	virtual ~cSLString_004F27A0() {}
-	cGZPersistResourceKey key;
-};
-class cRZDirectory_004F27A0
-{
-public:
-	cRZDirectory_004F27A0(const cRZString &path, bool readDirEntriesImmediately, bool includeCurrentDotDir, bool includeParentDotDir);
-	~cRZDirectory_004F27A0();
-	bool ChangeDirectory(const cRZString &path, bool readDirEntriesImmediately);
-	void SetNewDirectoryEntryFilter(const cRZString &filter, bool readDirEntriesImmediately);
-	bool ReadDirectoryFileEntriesIntoStringList(std::list<cRZString> &list);
-	char pad_0x00[0x34];
-};
 struct sMusicTrack_004F27A0 { uint32_t field_0x00; uint32_t nameId; uint32_t field_0x08; uint32_t field_0x0c; };
 struct sMusicStation_004F27A0
 {
@@ -46,7 +26,7 @@ extern const char *DAT_00b09878_004F27A0;       // "*.mp3,*.wav,*.xa,*.m3u,*.pls
 #pragma code_seg(".text$004F27A0")
 static __declspec(noinline) void ListMusicFiles_004F27A0(const cRZString &directory, std::list<cRZString> &files)
 {
-	cRZDirectory_004F27A0 reader_004F27A0(cRZString(), false, false, false);
+	cRZDirectory reader_004F27A0(cRZString(), false, false, false);
 	cRZString patterns(DAT_00b09878_004F27A0);
 	cRZString pattern;
 	bool more;
@@ -82,7 +62,7 @@ bool __fastcall HasUnlistedMusicFiles_004F27A0(int stationIndex)
 		cRZString name;
 		for (std::vector<sMusicTrack_004F27A0>::iterator track = station->tracks.begin(), end = station->tracks.end(); track != end; ++track)
 		{
-			name = cSLString_004F27A0(0x8a635d24, track->nameId, 1);
+			name = cSLString(0x8a635d24, track->nameId, 1);
 			name.MakeLower();
 			trackNames.push_back(name);
 		}

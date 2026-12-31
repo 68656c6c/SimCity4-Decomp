@@ -5,13 +5,9 @@
 #include "cRZString.h"
 #include "cS3DVector3.h"
 #include "cS3DVector2.h"
+#include "cIGZExceptionBase.h"
+#include "cS3DBox3.h"
 
-class cIGZExceptionBase
-{
-public:
-	cIGZExceptionBase(const cIGZExceptionBase &other);   // 0x00596740
-	virtual const char *What() const;                    // 0x00517F70
-};
 namespace nSCRes
 {
 class cParseError : public cIGZExceptionBase             // vtable 0x00AA0328
@@ -47,12 +43,6 @@ extern std::vector<unsigned long> gArgumentIndices;   // 0x00B22D2C
 int FindNonSwitchIndices(std::vector<unsigned long> *indices, ArgumentList &args, int count);   // 0x0067A660
 bool HasSwitch(std::vector<unsigned long> *indices, ArgumentList &args, const char *name, int parameters);   // 0x0067A7D0
 float ParseFloat(const cRZString &text);   // 0x0067BBA0
-
-struct cS3DBox3 {
-    cS3DVector3 min;
-    cS3DVector3 max;
-    cS3DBox3(const cS3DVector3 &lo, const cS3DVector3 &hi) : min(lo), max(hi) {}
-};
 
 // Elements of the vectors at 0x108 and 0x1b8, from their read functions 0x005B0930 and 0x005B09D0.
 struct sEntry_005B0930 {

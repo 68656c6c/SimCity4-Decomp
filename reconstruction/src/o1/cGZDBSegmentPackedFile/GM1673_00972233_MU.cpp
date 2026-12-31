@@ -21,6 +21,13 @@
 #include "cIGZPersistDBRecord.h"
 #include "cIGZPersistDBSerialRecord.h"
 #include "cIGZPersistResourceKeyList.h"
+#include "tDBPFHeader.h"
+#include "tHashIterator.h"
+#include "tCompressedValueTable.h"
+#include "tHoleSetD.h"
+#include "tMapIterator.h"
+#include "tOpenRecordMapD.h"
+#include "tU32Set.h"
 
 typedef void *HANDLE;
 
@@ -114,24 +121,6 @@ struct KeyTGI_00972233
 	uint32_t instance;
 };
 
-struct tMapInsRes_00972233
-{
-	tMapInsRes_00972233();
-	void *node;
-};
-
-struct tInsertResult_00972233
-{
-	tInsertResult_00972233();
-	void *node;
-	bool inserted;
-};
-
-struct tSpan_00972233
-{
-	uint32_t position;
-	uint32_t size;
-};
 
 struct tRecordDataInfo_00972233
 {
@@ -151,22 +140,6 @@ public:
 	uint32_t unknown4C;  // +0x4C
 };
 
-struct tOpenPairIns_00972233
-{
-	tOpenPairIns_00972233() {}
-	tOpenPairIns_00972233(const cGZPersistResourceKey &k, tOpenRec_00972233 *r) : first(k), second(r) {}
-	void Set(const cGZPersistResourceKey &k, tOpenRec_00972233 *r) { first.type = k.type; first.group = k.group; first.instance = k.instance; second = r; }
-	KeyTGI_00972233 first;
-	tOpenRec_00972233 *second;
-};
-
-struct tPairResult_00972233
-{
-	tPairResult_00972233();
-	void *node;
-	void *table;
-	bool inserted;
-};
 
 struct tRecordPair_00972233
 {
@@ -178,17 +151,7 @@ struct tRecordPair_00972233
 	uint32_t size;
 };
 
-struct tHashIterator_00972233
-{
-	tHashIterator_00972233 &operator++();   // 0x0096F5B7
-	tHashIterator_00972233() {}
-	tHashIterator_00972233(void *node, void *table) : node(node), table(table) {}
-	tHashIterator_00972233(const tHashIterator_00972233 &o) : node(o.node), table(o.table) {}
-	void *node;
-	void *table;
-};
-
-inline bool operator!=(const tHashIterator_00972233 &a, const tHashIterator_00972233 &b)
+inline bool operator!=(const tHashIterator &a, const tHashIterator &b)
 {
 	return a.node != b.node;
 }
@@ -199,89 +162,25 @@ public:
 	tRecordIndex_00972233();                                         // 0x00969AD5
 	~tRecordIndex_00972233();                                        // 0x0099784E
 	tRecordDataInfo_00972233 *FindNode_00972233(const KeyTGI_00972233 &key);           // 0x0096EEA9
-	tHashIterator_00972233 begin();                                  // 0x0097C081
-	tHashIterator_00972233 find(const KeyTGI_00972233 &key) { return tHashIterator_00972233(FindNode_00972233(key), this); }
-	tHashIterator_00972233 end() { return tHashIterator_00972233(NULL, this); }
-	tPairResult_00972233 Insert(const tRecordPair_00972233 &value);           // 0x0097005C
-	void Erase(tHashIterator_00972233 it);                           // 0x0097C221
+	tHashIterator begin();                                  // 0x0097C081
+	tHashIterator find(const KeyTGI_00972233 &key) { return tHashIterator(FindNode_00972233(key), this); }
+	tHashIterator end() { return tHashIterator(NULL, this); }
+	tPairResult Insert(const tRecordPair_00972233 &value);           // 0x0097005C
+	void Erase(tHashIterator it);                           // 0x0097C221
 	uint32_t storage[5];
 };
 
-struct tMapIterator_00972233
-{
-	void *node;
-};
-
-inline bool operator!=(const tMapIterator_00972233 &a, const tMapIterator_00972233 &b)
+inline bool operator!=(const tMapIterator &a, const tMapIterator &b)
 {
 	return a.node != b.node;
 }
 
-inline bool operator==(const tMapIterator_00972233 &a, const tMapIterator_00972233 &b)
+inline bool operator==(const tMapIterator &a, const tMapIterator &b)
 {
 	return a.node == b.node;
 }
 
-class tOpenRecordMapD_00972233
-{
-public:
-	tMapInsRes_00972233 Insert(const struct tOpenPairIns_00972233 &value); // 0x0096F5CD
-	tOpenRecordMapD_00972233();                                       // 0x0096F57B
-	~tOpenRecordMapD_00972233();                                      // 0x0096F0FF
-	void *FindNode_00972233(const cGZPersistResourceKey &key);       // 0x0097989F (_M_find)
-	void Erase(tMapIterator_00972233 it);                            // 0x00927CF8
-	tMapIterator_00972233 find(const cGZPersistResourceKey &key) { tMapIterator_00972233 it; it.node = FindNode_00972233(key); return it; }
-	tMapIterator_00972233 end() { tMapIterator_00972233 it; it.node = header; return it; }
-	void *header;
-	uint32_t unknown[2];
-};
 
-struct tCompressedPair_00972233
-{
-	tCompressedPair_00972233(const cGZPersistResourceKey &k, uint32_t s) : key(k), size(s) {}
-	KeyTGI_00972233 key;
-	uint32_t size;
-};
-
-struct tCompressedValueTable_00972233
-{
-	tPairResult_00972233 Insert(const tCompressedPair_00972233 &value);       // 0x0097C51A
-	void EraseKey_00972233(const cGZPersistResourceKey &key);        // 0x0097E4B6
-	tCompressedValueTable_00972233();                                // 0x00969AD5
-	~tCompressedValueTable_00972233();                               // 0x0099784E
-	void Clear();                                           // 0x0097C1A2
-	tHashIterator_00972233 begin();                                  // 0x0097C081
-	tHashIterator_00972233 find(const cGZPersistResourceKey &key);   // 0x0096F290
-	tHashIterator_00972233 end() { return tHashIterator_00972233(NULL, this); }
-	uint32_t storage[5];
-};
-
-struct tU32Pair_00972233
-{
-	uint32_t key;
-	uint32_t count;
-};
-
-struct tU32Set_00972233
-{
-	void *FindNode_00972233(const uint32_t &key);                    // 0x0058EFE0
-	tHashIterator_00972233 find(const uint32_t &key);                // 0x006F1530
-	tPairResult_00972233 Insert(const tU32Pair_00972233 &value);              // 0x005E06D0
-	void Erase(tHashIterator_00972233 it);                           // 0x0092DC3A
-	tU32Set_00972233();                                              // 0x0060EE30
-	~tU32Set_00972233();                                             // 0x0058F3A0
-	void Clear();                                           // 0x008EBA60
-	uint32_t storage[5];
-};
-
-struct tHoleSetD_00972233
-{
-	tInsertResult_00972233 Insert(const tSpan_00972233 &value);               // 0x0096F594
-	tHoleSetD_00972233();                                            // 0x0092E6C9
-	~tHoleSetD_00972233();                                           // 0x0096F116
-	void Clear();                                           // 0x0096ED93
-	uint32_t storage[3];
-};
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
 class cIGZDBSegmentPackedFile_00972233 : public cIGZUnknown
@@ -323,17 +222,6 @@ public:
 	virtual bool FreeSpace_00972233(uint32_t holeStart, uint32_t holeSize) = 0;
 	virtual bool ReallocateSpace_00972233(const cGZPersistResourceKey &key, uint32_t &offset, uint32_t size) = 0;
 	virtual bool GetFreeSpaceMetrics_00972233(uint32_t &holeCount, uint32_t &totalHoleSize) = 0;
-};
-
-struct tDBPFHeader_00972233
-{
-	tDBPFHeader_00972233();   // 0x0096D8BC
-	uint32_t signature, majorVersion, minorVersion, currentUserVersionMajor, currentUserVersionMinor;
-	uint32_t reserved0, timestampCreated, timestampModified, indexMajorVersion;
-	uint32_t indexEntryCount, indexRecordOffset, indexTableSize;
-	uint32_t holeEntryCount, holeRecordOffset, holeRecordSize;
-	uint32_t indexMinorVersion, indexTableOffset;
-	char reserved1[28];
 };
 
 class cGZDBSegmentPackedFile_00972233 : public cIGZDBSegmentPackedFile_00972233, public cGZPersistDBSegment_00972233
@@ -458,23 +346,23 @@ protected:
 	uint32_t nextUserVersionMajor;        // +0xCC
 	uint32_t nextUserVersionMinor;        // +0xD0
 	uint32_t unknownD4;                   // +0xD4
-	tOpenRecordMapD_00972233 openRecords;           // +0xD8
-	tDBPFHeader_00972233 header;                   // +0xE4
+	tOpenRecordMapD openRecords;           // +0xD8
+	tDBPFHeader header;                   // +0xE4
 	int32_t holeUseFlags;                 // +0x144
 	float holeCompactionMinimumRatio;     // +0x148
-	tHoleSetD_00972233 holes;                      // +0x14C
+	tHoleSetD holes;                      // +0x14C
 	bool holesChanged;                    // +0x158
 	uint8_t unknown159;                   // +0x159
 	bool countingEnabled;                 // +0x15A
 	uint8_t unknown15B;                   // +0x15B
-	tU32Set_00972233 usedTypes;                    // +0x15C
-	tU32Set_00972233 usedGroups;                   // +0x170
+	tU32Set usedTypes;                    // +0x15C
+	tU32Set usedGroups;                   // +0x170
 	uint8_t unknown184;                   // +0x184
 	bool compressAllRecords;              // +0x185
 	uint8_t unknown186[2];                // +0x186
-	tU32Set_00972233 compressedTypes;              // +0x188
-	tU32Set_00972233 compressedGroups;             // +0x19C
-	tCompressedValueTable_00972233 compressedRecords;   // +0x1B0
+	tU32Set compressedTypes;              // +0x188
+	tU32Set compressedGroups;             // +0x19C
+	tCompressedValueTable compressedRecords;   // +0x1B0
 	void *buffer1C4;                      // +0x1C4
 };
 

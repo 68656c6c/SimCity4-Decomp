@@ -1,5 +1,5 @@
-struct IUnk_473BF0_00473BF0 { virtual int QI_00473BF0(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
-struct Msg_473BF0_00473BF0 : IUnk_473BF0_00473BF0 {
+#include "gzcom.h"
+struct Msg_473BF0_00473BF0 : cIGZUnknown {
     virtual void v3(); virtual void v4();
     virtual void SetType(unsigned);
     virtual void v6_00473BF0(); virtual void v7_00473BF0(); virtual void v8_00473BF0(); virtual void v9_00473BF0(); virtual void v10_00473BF0(); virtual void v11_00473BF0();

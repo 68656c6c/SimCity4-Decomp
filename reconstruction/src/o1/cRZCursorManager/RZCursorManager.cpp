@@ -12,13 +12,6 @@ cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 class cIGZFramework;
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
-class cObjRef
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 
 class cIGZCursorM : public cIGZUnknown
 {
@@ -45,7 +38,7 @@ public:
 	virtual void SetHotSpot(short x, short y);
 	virtual bool Load(const cIGZString *nm);
 	virtual void SetCursorHandle(HCURSOR h);
-	virtual void SetImage(cObjRef *o);
+	virtual void SetImage(cIGZUnknown *o);
 	virtual bool GetFlag8();
 	virtual void v13();
 	virtual ~cCursorObj();
@@ -54,7 +47,7 @@ public:
 	bool hardware;               // +0x08
 	cIGZGraphicSystem *gfx;      // +0x0C
 	cRZString name;              // +0x10
-	cObjRef *image;              // +0x24
+	cIGZUnknown *image;              // +0x24
 	short hotX;                  // +0x28
 	short hotY;                  // +0x2A
 	HCURSOR cursor;              // +0x2C

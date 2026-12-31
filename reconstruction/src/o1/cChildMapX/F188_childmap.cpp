@@ -3,8 +3,7 @@
 #include <map>
 #include <string.h>
 #include "gzcom.h"
-
-class cIDC1CF595 : public cIGZUnknown {};
+#include "cIDC1CF595.h"
 
 template <class T> class cRZAutoRefCountW3
 {

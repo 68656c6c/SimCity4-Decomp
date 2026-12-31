@@ -5,7 +5,16 @@
 #include <list>
 #include "gzcom.h"
 #include "cRZFile.h"
+#include "cFileVersionInfo.h"
 #include "cIGZOStream.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZPersistDBSegment.h"
+#include "cIGZWinMessageTarget.h"
+#include "cISC4City.h"
+#include "cISC4RegionalCity.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 // (as cRZAutoRefCount.h, but the destructor reads the pointer into a local: with the member read twice the
@@ -44,27 +53,15 @@ public:
 	T *p;
 };
 
-class cIGZFramework : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t srvid, uint32_t riid, void **service);   // +0x14
-};
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
-class cIGZAllocatorService_00455E20 : public cIGZUnknown
-{
-public:
-	virtual void *Allocate(uint32_t size);   // +0x0C
-	virtual void Deallocate(void *block);    // +0x10
-};
 struct cAllocatorServiceHolder_00455E20
 {
-	cIGZAllocatorService_00455E20 *service;
+	cIGZAllocatorService *service;
 	cAllocatorServiceHolder_00455E20() : service(0) {}
 	~cAllocatorServiceHolder_00455E20();   // 0x00411870
 };
-extern cIGZAllocatorService_00455E20 *gCityListAllocator_00455E20;   // 0x00B207E0
+extern cIGZAllocatorService *gCityListAllocator_00455E20;   // 0x00B207E0
 
 // Node allocator of the game's lists.
 template <class T> class cListAllocator_00455E20
@@ -77,7 +74,7 @@ public:
 	cListAllocator_00455E20() {}
 	cListAllocator_00455E20(const cListAllocator_00455E20 &) {}
 	template <class U> cListAllocator_00455E20(const cListAllocator_00455E20<U> &) {}
-	static cIGZAllocatorService_00455E20 *Service()
+	static cIGZAllocatorService *Service()
 	{
 		if (gCityListAllocator_00455E20 == 0)
 		{
@@ -130,35 +127,14 @@ public:
 	~cSC4AutoDisableAppSwitching_00455E20();   // 0x005F88C0
 };
 
-class cFileVersionInfo_00455E20
-{
-public:
-	cFileVersionInfo_00455E20();               // 0x008915C1
-	~cFileVersionInfo_00455E20();              // 0x008915EC
-	int GetVersionPart(int index);    // 0x008916AB
-private:
-	char pad_0x00[0x24];
-};
 bool operator!=(const cRZString &left, const cRZString &right);                   // 0x00454BB0
 
-class cIGZPersistDBSegment_00455E20 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C();
-	virtual bool Init();                              // +0x10
-	virtual bool Shutdown();                          // +0x14
-	virtual bool Open(bool openRead, bool openWrite);   // +0x18
-	virtual void vfn_0x1C();
-	virtual bool Close();                             // +0x20
-	virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void SetPath(const cIGZString &path);     // +0x2C
-};
 class cSC4DBSegment_00455E20
 {
 public:
 	cSC4DBSegment_00455E20();   // 0x005D3740
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual cIGZPersistDBSegment_00455E20 *AsIGZPersistDBSegment();   // +0x0C
+	virtual cIGZPersistDBSegment *AsIGZPersistDBSegment();   // +0x0C
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
 	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual bool SaveClassObjects();                                // +0x28
@@ -168,7 +144,7 @@ private:
 class cSC4AutoSaveStream_00455E20
 {
 public:
-	cSC4AutoSaveStream_00455E20(cIGZPersistDBSegment_00455E20 *segment, uint32_t type, uint32_t group, uint32_t instance, int version);   // 0x005D9F00
+	cSC4AutoSaveStream_00455E20(cIGZPersistDBSegment *segment, uint32_t type, uint32_t group, uint32_t instance, int version);   // 0x005D9F00
 	~cSC4AutoSaveStream_00455E20();                                                                                            // 0x005D9D50
 	uint32_t field_0x00;
 	uint32_t field_0x04;
@@ -205,31 +181,7 @@ public:
 };
 extern cIGZMessageServer2_00455E20 *gMessageServer_00455E20;   // 0x00B43CCC
 
-class cISC4City_00455E20 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10();
-	virtual uint32_t GetCitySerialNumber();                          // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void GetCitySaveFilePath(cRZString &path);         // +0x28
-	virtual void SetCitySaveFilePath(const cRZString &path);   // +0x2C
-	virtual void GetCityName(cRZString &cityName);        // +0x30
-	virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void SetCityNameChanged(bool modified);                   // +0x3C
-};
-class cISC4RegionalCity_00455E20 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual bool GetCitySaveFilePath(cRZString &path);   // +0x7C
-};
-typedef std::list<cRZAutoRefCount<cISC4RegionalCity_00455E20>, cListAllocator_00455E20<cRZAutoRefCount<cISC4RegionalCity_00455E20> > > RegionalCityList_00455E20;
+typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, cListAllocator_00455E20<cRZAutoRefCount<cISC4RegionalCity> > > RegionalCityList_00455E20;
 class cISC4NeighborsSimulator_00455E20 : public cIGZUnknown
 {
 public:
@@ -243,12 +195,9 @@ public:
 extern cISC4NeighborsSimulator_00455E20 *gNeighborsSimulator_00455E20;   // 0x00B43D8C
 
 void SC4CreateCitySavePath_00455E20(const cRZString &cityName, uint32_t serialNumber, cRZString &path); // 0x005DC790
-void SC4SaveFileVersion_00455E20(cIGZPersistDBSegment_00455E20 *segment);                                          // 0x005DBFA0
-void SC4UpdateRegionalCityFile_00455E20(const cRZString &path, cISC4RegionalCity_00455E20 *city);                  // 0x005DC2E0
+void SC4SaveFileVersion_00455E20(cIGZPersistDBSegment *segment);                                          // 0x005DBFA0
+void SC4UpdateRegionalCityFile_00455E20(const cRZString &path, cISC4RegionalCity *city);                  // 0x005DC2E0
 
-class cIGZMessageTarget_00455E20 : public cIGZUnknown { public: virtual bool DoMessage(class cGZMessage &message) = 0; };
-class cIGZMessageTarget2_00455E20 : public cIGZUnknown { public: virtual bool DoMessage(class cIGZMessage2_00455E20 *message) = 0; };
-class cIGZWinMessageTarget_00455E20 : public cIGZUnknown { public: virtual bool DoMessage(void *window, class cGZMessage &message) = 0; };
 class cISC4App_00455E20 : public cIGZUnknown
 {
 public:
@@ -257,16 +206,16 @@ public:
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual bool SaveCity(const cRZString &path, bool fastSave);   // +0x3C
 };
-class cSC4App_00455E20 : public cIGZMessageTarget_00455E20, public cIGZMessageTarget2_00455E20, public cIGZWinMessageTarget_00455E20, public cISC4App_00455E20
+class cSC4App_00455E20 : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget, public cISC4App_00455E20
 {
 public:
 	virtual bool SaveCity(const cRZString &path, bool fastSave);
-	bool WriteCity(cIGZOStream *stream, cIGZPersistDBSegment_00455E20 *segment);   // 0x004545D0
+	bool WriteCity(cIGZOStream *stream, cIGZPersistDBSegment *segment);   // 0x004545D0
 	void CloseCitySegment();                                              // 0x00454A10
 	void OpenCitySegment(const cRZString &path);                          // 0x00454B20
 private:
 	char pad_0x10[0x5C - 0x10];
-	cISC4City_00455E20 *mpCity;   // +0x5C
+	cISC4City *mpCity;   // +0x5C
 };
 
 // Saves the city to a temporary file, renames it to its final name and updates the neighbour cities.
@@ -299,7 +248,7 @@ bool cSC4App_00455E20::SaveCity(const cRZString &path, bool fastSave)
 			cRZString *saveName = new cRZString(savePath);
 			saveName->AddRef();
 			cSC4DBSegment_00455E20 *segmentFile = new cSC4DBSegment_00455E20;
-			cIGZPersistDBSegment_00455E20 *segment = segmentFile->AsIGZPersistDBSegment();
+			cIGZPersistDBSegment *segment = segmentFile->AsIGZPersistDBSegment();
 			segment->AddRef();
 			if (segment->Init())
 			{
@@ -326,7 +275,7 @@ bool cSC4App_00455E20::SaveCity(const cRZString &path, bool fastSave)
 					SC4SaveFileVersion_00455E20(segment);
 					{
 						cSC4AutoSaveStream_00455E20 versionStream(segment, 0x0b7d45e0, 0x0b7d45e1, 0x0b7d45e2, 3);
-						cFileVersionInfo_00455E20 versionInfo;
+						cFileVersionInfo versionInfo;
 						uint32_t version[4];
 						version[0] = versionInfo.GetVersionPart(0);
 						version[1] = versionInfo.GetVersionPart(1);
@@ -416,7 +365,7 @@ bool cSC4App_00455E20::SaveCity(const cRZString &path, bool fastSave)
 		gNeighborsSimulator_00455E20->GetAdjacentCities(cities, true);
 		for (RegionalCityList_00455E20::iterator it = cities.begin(); it != cities.end(); ++it)
 		{
-			cISC4RegionalCity_00455E20 *city = *it;
+			cISC4RegionalCity *city = *it;
 			cRZString cityPath;
 			city->GetCitySaveFilePath(cityPath);
 			if (!cityPath.empty())

@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 00662160
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -5,13 +6,12 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Base { virtual void v0(); virtual void AddRef(); virtual void Release(); };
-struct Ctl : Base { virtual void s3(); virtual int Get4(); virtual int Get5(); V1 virtual void Do7(); V4 V4 virtual void Set16(int); };
-struct Sim : Base { virtual void Init3(); V1 V1 virtual void Get6(Ctl**); };
+struct Ctl : cIGZUnknown { virtual void s3(); virtual int Get4(); virtual int Get5(); V1 virtual void Do7(); V4 V4 virtual void Set16(int); };
+struct Sim : cIGZUnknown { virtual void Init3(); V1 V1 virtual void Get6(Ctl**); };
 struct NetMgr { V4 V1 virtual Sim* Get5(int, int); };
 struct Disp { V4 V1 virtual void Reg(void*, unsigned); };
-struct Grid : Base { V1 V1 V1 virtual float Get6(); V16 V16 V16 V4 V4 V1 V1 V1 virtual Base* Get66(); };
-struct Res { V4 V1 V1 V1 virtual void Load7(const char*, Base**); };
+struct Grid : cIGZUnknown { V1 V1 V1 virtual float Get6(); V16 V16 V16 V4 V4 V1 V1 V1 virtual cIGZUnknown* Get66(); };
+struct Res { V4 V1 V1 V1 virtual void Load7(const char*, cIGZUnknown**); };
 struct Helper { int x; void Init(); };
 extern Disp* DAT_00b43ccc;
 extern Grid* DAT_00b43cf4;
@@ -20,7 +20,7 @@ NetMgr* FUN_00602680();
 template<class T> __forceinline T** OutP(T** p) { if (*p) { T* t = *p; *p = 0; t->Release(); } return p; }
 struct Tool {
     void* vt; char inited; char pad_u1[7]; int mC; int m10; char pad_0x14[8]; int m1C; char pad_0x20[8];
-    int m28; Base* m2C; float m30; char pad_0x34[0xc]; Base* m40; Helper m44; Sim* m48; Ctl* m4c; int m50;
+    int m28; cIGZUnknown* m2C; float m30; char pad_0x34[0xc]; cIGZUnknown* m40; Helper m44; Sim* m48; Ctl* m4c; int m50;
     bool BaseInit();
     bool Init();
 };
@@ -59,7 +59,7 @@ bool Tool::Init()
         if (g)
         {
             m30 = g->Get6();
-            Base* p = g->Get66();
+            cIGZUnknown* p = g->Get66();
             m2C = p;
             if (p)
             {

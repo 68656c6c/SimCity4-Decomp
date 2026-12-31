@@ -10,7 +10,7 @@
 class cIGZString;
 class cISC4LineItem;
 class cISCPropertyHolder;
-class SC4Percentage;
+struct SC4Percentage;
 
 class cISC4DepartmentBudget : public cIGZUnknown
 {

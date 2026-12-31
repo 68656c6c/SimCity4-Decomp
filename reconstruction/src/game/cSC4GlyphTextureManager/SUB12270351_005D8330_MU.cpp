@@ -14,6 +14,7 @@ template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static 
 #include "gzcom.h"
 
 #include "cRZAutoRefCount.h"
+#include "cRZSystemService.h"
 
 class cIGZFontSystem_005D8330 : public cIGZUnknown
 {
@@ -84,14 +85,8 @@ class cISC4GlyphTextureManager_005D8330
 public:
 	virtual void vfn_0x00_005D8330();
 };
-class cRZSystemService_005D8330
-{
-public:
-	virtual void vfn_0x00_005D8330();
-	char pad_0x04[0x18];
-};
 
-class cSC4GlyphTextureManager_005D8330 : public cISC4GlyphTextureManager_005D8330, public cRZSystemService_005D8330, public cIGZMessageTarget_005D8330
+class cSC4GlyphTextureManager_005D8330 : public cISC4GlyphTextureManager_005D8330, public cRZSystemService, public cIGZMessageTarget_005D8330
 {
 public:
 	virtual bool DoMessage(cIGZMessage_005D8330 *message);

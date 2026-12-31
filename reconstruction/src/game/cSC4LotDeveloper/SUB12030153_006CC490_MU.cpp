@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 006CC490
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,12 +8,11 @@
 #define V64 V16 V16 V16 V16
 template <class T> struct W_prmw_006CC490 { T v; W_prmw_006CC490() {} W_prmw_006CC490(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_006CC490 &operator=(T x) { v = x; return *this; } };
 struct Rect4_006CC490 { int x0, y0, x1, y1; };
-struct IUnk_006CC490 { virtual bool QI_006CC490(unsigned iid, void* out); virtual unsigned long AddRef(); virtual unsigned long Release(); };
-struct Prop_006CC490 : IUnk_006CC490 { V4 V1 V1 V1 virtual float s10(); V1 V1 V1 virtual bool s14(); };
-struct R_006CC490 : IUnk_006CC490 { V16 V4 V1 V1 V1 virtual void s26(int); V16 V16 V4 V4 V4 V1 V1 virtual int* s73(); };
-struct Q_006CC490 : IUnk_006CC490 { V1 V1 virtual R_006CC490* s5(); };
-struct Inner_006CC490 : IUnk_006CC490 { V4 V1 V1 virtual Q_006CC490* s9(unsigned); };
-struct Occ_006CC490 : IUnk_006CC490 {
+struct Prop_006CC490 : cIGZUnknown { V4 V1 V1 V1 virtual float s10(); V1 V1 V1 virtual bool s14(); };
+struct R_006CC490 : cIGZUnknown { V16 V4 V1 V1 V1 virtual void s26(int); V16 V16 V4 V4 V4 V1 V1 virtual int* s73(); };
+struct Q_006CC490 : cIGZUnknown { V1 V1 virtual R_006CC490* s5(); };
+struct Inner_006CC490 : cIGZUnknown { V4 V1 V1 virtual Q_006CC490* s9(unsigned); };
+struct Occ_006CC490 : cIGZUnknown {
     virtual Inner_006CC490* s3();
     V4 V1 V1
     virtual void s10(Prop_006CC490*);
@@ -29,10 +29,10 @@ struct Occ_006CC490 : IUnk_006CC490 {
     V16 V4 V1
     virtual void s69(int);
 };
-struct T : IUnk_006CC490 { virtual void* s3(); };
+struct T : cIGZUnknown { virtual void* s3(); };
 struct M18_006CC490 { V4 V1 V1 V1 virtual T* s7(int, int*, int); V16 V4 V4 V4 V1 V1 V1 virtual int* s39(int); };
 struct M28_006CC490 { V16 V4 virtual void s20(void*); };
-struct CO_006CC490 : IUnk_006CC490 { virtual void* s3(int); virtual void s4(Occ_006CC490*); CO_006CC490* ctor(int); };
+struct CO_006CC490 : cIGZUnknown { virtual void* s3(int); virtual void s4(Occ_006CC490*); CO_006CC490* ctor(int); };
 struct GZ { V1 V1 V1 virtual bool s3(unsigned, unsigned, CO_006CC490**); };
 GZ* GZCOM();
 void* __cdecl CO_new_006CC490(unsigned);

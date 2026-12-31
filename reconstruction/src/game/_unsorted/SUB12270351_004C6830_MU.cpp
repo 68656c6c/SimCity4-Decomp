@@ -1,17 +1,8 @@
 #include "cRZAutoRefCount.h"
+#include "cIGZWinBMP.h"
 
-// Class, method and slot names are inferred; ids, slots and offsets are from the binary.
-class cIUnknown_004C6830
-{
-public:
-	virtual bool QueryInterface(unsigned long id, void **object) = 0;
-	virtual unsigned long AddRef() = 0;
-	virtual unsigned long Release() = 0;
-};
 
-class cIGZWinBMP_004C6830 : public cIUnknown_004C6830 {};         // interface 0xc12cea13
-
-class cIIndexSource_004C6830 : public cIUnknown_004C6830              // interface 0xea563ab0
+class cIIndexSource_004C6830 : public cIGZUnknown              // interface 0xea563ab0
 {
 public:
 	virtual void vfn_0xc_004C6830();
@@ -95,7 +86,7 @@ public:
 	virtual const int *GetIndex();                  // +0x144
 };
 
-class cIOccupantLike_004C6830 : public cIUnknown_004C6830
+class cIOccupantLike_004C6830 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0xc_004C6830();
@@ -213,7 +204,7 @@ public:
 
 struct sOccupantInfo_004C6830 { int type; };
 
-void __cdecl ShowQueryTarget_004C6830(cIGZWinBMP_004C6830 *target, int index);   // 0x004C5040
+void __cdecl ShowQueryTarget_004C6830(cIGZWinBMP *target, int index);   // 0x004C5040
 
 #pragma code_seg(".text$004C6830")
 bool __stdcall QueryOccupantOfType22_004C6830(cIOccupantLike_004C6830 *occupant, sOccupantInfo_004C6830 *info)
@@ -223,7 +214,7 @@ bool __stdcall QueryOccupantOfType22_004C6830(cIOccupantLike_004C6830 *occupant,
 		cRZAutoRefCount<cIIndexSource_004C6830> source;
 		if (occupant->GetInterface(0xea563ab0, source.AsPPVoid()))
 		{
-			cRZAutoRefCount<cIGZWinBMP_004C6830> target;
+			cRZAutoRefCount<cIGZWinBMP> target;
 			if (occupant->QueryInterface(0xc12cea13, target.AsPPVoid()))
 			{
 				ShowQueryTarget_004C6830(target, *source->GetIndex());

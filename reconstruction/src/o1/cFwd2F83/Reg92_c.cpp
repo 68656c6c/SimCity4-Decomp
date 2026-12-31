@@ -2,6 +2,7 @@
 // Small members of unnamed framework classes (0x929600-0x929F00).
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "sNodeF83.h"
 
 template<int N> struct IdxF83 {};
 template<int N> struct FillF83 : FillF83<N - 1> { virtual void f(IdxF83<N>) = 0; };
@@ -10,8 +11,6 @@ template<> struct FillF83<0> {};
 struct RefAF83 { void *p; void Assign(void *q); };   // 0x005447B0
 struct RefBF83 { void *p; void Assign(void *q); };   // 0x0094909A
 struct HolderF83 { HolderF83(); ~HolderF83(); void *val; };   // 0x00562DA0, 0x00562DD0
-
-struct sNodeF83 { unsigned color; sNodeF83 *parent, *left, *right; unsigned key; void *value; };
 
 struct IFw5 : FillF83<5> { virtual int m(unsigned a, unsigned b, unsigned c) = 0; };
 struct IFw8 : FillF83<8> { virtual int m(unsigned a, unsigned b, unsigned c) = 0; };

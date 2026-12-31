@@ -4,7 +4,7 @@
 #include "gzcom.h"
 
 class cISCPropertyHolder;
-class SC4Percentage;
+struct SC4Percentage;
 
 class cISC4AEMSEvents : public cIGZUnknown
 {

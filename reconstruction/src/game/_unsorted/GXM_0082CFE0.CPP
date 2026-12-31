@@ -5,7 +5,7 @@ struct cSub_0082CFE0
     void fn(uint32_t *p); // 0x627100
 };
 
-struct cHtmlContainer_0082CFE0
+struct cHTMLContainerElement_0082CFE0
 {
     uint8_t pad0[0x2c];
     uint32_t child;
@@ -16,7 +16,7 @@ struct cHtmlContainer_0082CFE0
 };
 
 #pragma code_seg(".text$0082CFE0")
-void cHtmlContainer_0082CFE0::PushTransform()
+void cHTMLContainerElement_0082CFE0::PushTransform()
 {
     sub.fn(&child);
 }

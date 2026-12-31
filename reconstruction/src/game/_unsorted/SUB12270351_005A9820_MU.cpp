@@ -4,7 +4,7 @@
 // (tested in 0x005A9150, which uses the same transform class).
 #include <vector>
 #include "cS3DVector2.h"
-#include "cISC4VisualEffect.h"
+#include "cISC4ComponentEffect.h"
 
 extern float DAT_00b22d40_005A9820;                                     // fill value of an unset vector component (see 0x5A6340)
 
@@ -86,7 +86,7 @@ public:
 	virtual void InitParticle_005A9820(cSC4EffectsParticle_005A9820 *particle);   // +0x2c
 };
 
-class cSC4ParticlesEffect_005A9820 : public cISC4VisualEffect, public cIParticleHandler_005A9820
+class cSC4ParticlesEffect_005A9820 : public cISC4ComponentEffect, public cIParticleHandler_005A9820
 {
 public:
 	cSC4EffectsParticle_005A9820 *CreateParticle_005A9820(const cS3DVector3_005A9820 &position);   // 0x5A8930

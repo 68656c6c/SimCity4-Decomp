@@ -61,7 +61,7 @@ struct ParticlesDescription_005B3430                      // reference-counted w
 	unsigned int flags;                  // +0x000
 	bool Flag(int bit) const { return (flags >> bit) & 1; }
 };
-class cISC4VisualEffect_005B3430
+class cISC4ComponentEffect_005B3430
 {
 public:
 	virtual void Start(int transition);
@@ -74,7 +74,7 @@ class cEffectState_005B3430                       // second base (+0x04)
 public:
 	virtual void vfn_0x00_005B3430();
 };
-class cSC4ParticlesEffect_005B3430 : public cISC4VisualEffect_005B3430, public cEffectState_005B3430
+class cSC4ParticlesEffect_005B3430 : public cISC4ComponentEffect_005B3430, public cEffectState_005B3430
 {
 public:
 	virtual void SetTransforms(const cS3DTransform_005B3430 &localTransform, const cS3DTransform_005B3430 &parentTransform);

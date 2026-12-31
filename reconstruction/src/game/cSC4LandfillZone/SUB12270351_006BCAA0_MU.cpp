@@ -3,6 +3,7 @@
 #include "cRZRect.h"
 #include "cISC4City.h"
 #include "cISC4PropManager.h"
+#include "cISC4Occupant.h"
 #define SLOTS4_006BCAA0(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 
 void *GameNew_006BCAA0(uint32_t size);   // 0x005E55E0
@@ -67,13 +68,6 @@ public:
 	bool isValid_006BCAA0, field_0x0d_006BCAA0;
 	int field_0x10_006BCAA0, field_0x14_006BCAA0, field_0x18_006BCAA0;
 	int field_0x1c;
-};
-class cISC4Occupant
-{
-public:
-	virtual void vfn_0x00_006BCAA0();
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
 };
 class cISC4ZoneManager
 {

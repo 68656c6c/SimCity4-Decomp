@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 00527AC0
 #define AT(T,o) (*(T*)((char*)this+(o)))
 #define VP_(a,b) a##b
@@ -5,21 +6,20 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define RELM_00527AC0(o) { Obj_00527AC0* p_ = AT(Obj_00527AC0*, o); if (p_) { AT(Obj_00527AC0*, o) = 0; p_->Release(); } }
-struct Obj_00527AC0 { virtual char QI_00527AC0(int, Obj_00527AC0**); virtual void AddRef(); virtual void Release(); };
-inline void Rel_00527AC0(Obj_00527AC0 *&p) { Obj_00527AC0 *t = p; if (t) { p = 0; t->Release(); } }
-inline void RelP_00527AC0(Obj_00527AC0 **p) { Obj_00527AC0 *t = *p; if (t) { *p = 0; t->Release(); } }
-struct Vec_00527AC0 { Obj_00527AC0** b; Obj_00527AC0** e; void FUN_00527180_00527AC0(Obj_00527AC0**, Obj_00527AC0**); unsigned size() const { return e - b; } Obj_00527AC0*& operator[](unsigned i){ return b[i]; } void clear(){ FUN_00527180_00527AC0(b, e);} };
+#define RELM_00527AC0(o) { cIGZUnknown* p_ = AT(cIGZUnknown*, o); if (p_) { AT(cIGZUnknown*, o) = 0; p_->Release(); } }
+inline void Rel_00527AC0(cIGZUnknown *&p) { cIGZUnknown *t = p; if (t) { p = 0; t->Release(); } }
+inline void RelP_00527AC0(cIGZUnknown **p) { cIGZUnknown *t = *p; if (t) { *p = 0; t->Release(); } }
+struct Vec_00527AC0 { cIGZUnknown** b; cIGZUnknown** e; void FUN_00527180_00527AC0(cIGZUnknown**, cIGZUnknown**); unsigned size() const { return e - b; } cIGZUnknown*& operator[](unsigned i){ return b[i]; } void clear(){ FUN_00527180_00527AC0(b, e);} };
 struct Sub_00527AC0 { V4 virtual void Reg4(unsigned); V1 virtual void Unreg(void*, unsigned); V1 virtual void Un8(void*, int); };
 struct Fac_00527AC0 { V4 V1 virtual void Get(unsigned, unsigned, void*); };
-struct Tgt_00527AC0 { V4 V1 V1 V1 virtual void Set(Obj_00527AC0*); };
+struct Tgt_00527AC0 { V4 V1 V1 V1 virtual void Set(cIGZUnknown*); };
 struct Gm_00527AC0 { V16 V4 V1 virtual char IsIt(); };
 struct Hld_00527AC0 { void* p; bool FUN_00424e70(); };
 extern Sub_00527AC0* DAT_00b43ccc_00527AC0; extern Gm_00527AC0* DAT_00b43c94_00527AC0; extern Sub_00527AC0* DAT_00b43cac_00527AC0;
 Sub_00527AC0* FUN_00602600_00527AC0();
 Fac_00527AC0* FUN_008793ec_00527AC0();
 struct Mgr_00527AC0 {
-    virtual char QI_00527AC0(int, Obj_00527AC0**);
+    virtual char QI_00527AC0(int, cIGZUnknown**);
     V4 V4 V1 V4 V16 V4 V1 V1 V1 V1 virtual void Pre_00527AC0();
     void FUN_00527800_00527AC0(); unsigned FUN_00526e60_00527AC0(); void FUN_005263d0_00527AC0();
     unsigned char Shutdown();
@@ -30,11 +30,11 @@ unsigned char Mgr_00527AC0::Shutdown()
     {
         void *c_193;
         long i;
-        Obj_00527AC0 *ax;
+        cIGZUnknown *ax;
         if (AT(char, 0x14) != 0)
         {
-            Obj_00527AC0 **c_104;
-            Obj_00527AC0 **c_142;
+            cIGZUnknown **c_104;
+            cIGZUnknown **c_142;
             Sub_00527AC0 *sub;
             RELM_00527AC0(0xaf8);
             RELM_00527AC0(0xa24);
@@ -52,8 +52,8 @@ unsigned char Mgr_00527AC0::Shutdown()
             sub = FUN_00602600_00527AC0();
             if (0 != sub)
                 sub->Unreg((char*)this + 4, 0xff);
-            if (AT(Obj_00527AC0*, 0xa2c))
-                Rel_00527AC0(AT(Obj_00527AC0*, 0xa2c));
+            if (AT(cIGZUnknown*, 0xa2c))
+                Rel_00527AC0(AT(cIGZUnknown*, 0xa2c));
             Sub_00527AC0* ms = DAT_00b43ccc_00527AC0;
             if (ms != 0)
             {
@@ -94,9 +94,9 @@ unsigned char Mgr_00527AC0::Shutdown()
                     Tgt_00527AC0* tg = (Tgt_00527AC0*)c_292;
                     if (tg)
                     {
-                        Obj_00527AC0* tmp = 0;
+                        cIGZUnknown* tmp = 0;
                         {
-                            Obj_00527AC0** a_387 = (&tmp);
+                            cIGZUnknown** a_387 = (&tmp);
                             QI_00527AC0(1, a_387);
                         }
                         tg->Set(tmp);

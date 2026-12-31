@@ -7,8 +7,9 @@
 #define V64 V16 V16 V16 V16
 struct Curve8710_006F8710 { int d[8]; float GetOutputValue(float); };
 struct PH_006F8710;
-struct SC4Percentage_006F8710 { float v; SC4Percentage_006F8710() : v(0) {} };
-struct StationInfo_006F8710 { float x; int pad[6]; SC4Percentage_006F8710 pct; };
+#include "SC4Percentage.h"
+
+struct StationInfo_006F8710 { float x; int pad[6]; SC4Percentage pct; };
 struct Occ8710_006F8710 { V4 V1 V1 virtual PH_006F8710* AsPropertyHolder(); };
 struct Chk8710_006F8710 { V16 V16 V16 V1 V1 V1 virtual bool Lookup(PH_006F8710*, unsigned, StationInfo_006F8710*); };
 struct Info8710_006F8710 { float a; StationInfo_006F8710 s; Info8710_006F8710() : a(0) {} };

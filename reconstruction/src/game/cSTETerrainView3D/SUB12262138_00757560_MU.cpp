@@ -1,5 +1,6 @@
 #include "gzcom.h"
 #include "cIGZMessage2Standard.h"
+#include "cSTETerrainViewBase.h"
 
 struct tCellRect_00757560 { int left, top, right, bottom; };
 
@@ -20,16 +21,9 @@ public:
 	virtual void vfn_0x4c_00757560() = 0; virtual void vfn_0x50_00757560() = 0;
 	virtual void SetDisplayGridFlag_00757560(bool display) = 0;   // +0x54
 };
-class cSTETerrainViewBase_00757560                              // vtable 0x00AB4480
-{
-public:
-	virtual void vfn_0x00_00757560();
-	int field_0x04;
-	int field_0x08;
-};
 extern bool DAT_00b4c741_00757560;                              // the grid is displayed
 
-class cSTETerrainView3D_00757560 : public cSTETerrainViewBase_00757560, public cISTETerrainView_00757560, public cIGZMessageTarget2_00757560
+class cSTETerrainView3D_00757560 : public cSTETerrainViewBase, public cISTETerrainView_00757560, public cIGZMessageTarget2_00757560
 {
 public:
 	virtual bool DoMessage(cIGZMessage2Standard *message);

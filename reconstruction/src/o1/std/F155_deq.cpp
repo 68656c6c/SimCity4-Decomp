@@ -1,30 +1,6 @@
 // flags: o1
-typedef unsigned int uint32_t;
 #include <deque>
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-	cGZPersistResourceKey(const cGZPersistResourceKey &other)
-	{
-		type = other.type;
-		group = other.group;
-		instance = other.instance;
-	}
-	cGZPersistResourceKey &operator=(const cGZPersistResourceKey &other)
-	{
-		type = other.type;
-		group = other.group;
-		instance = other.instance;
-		return *this;
-	}
-	friend bool operator==(const cGZPersistResourceKey &left, const cGZPersistResourceKey &right)
-	{
-		return left.type == right.type && left.group == right.group && left.instance == right.instance;
-	}
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZPersistResourceKey.h"
 class cRZMessagePool { public: void Free(void *p); };   // 0x00505190
 extern cRZMessagePool g_f155Pool;   // 0x00B62608
 template <class T> struct f155PA : std::allocator<T>

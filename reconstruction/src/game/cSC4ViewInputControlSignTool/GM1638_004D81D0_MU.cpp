@@ -1,28 +1,24 @@
 //@@block 004D81D0
 #include "cS3DVector3.h"
+#include "gzcom.h"
 #define P4_004D81D0(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define P16_004D81D0(a) P4_004D81D0(a##0) P4_004D81D0(a##1) P4_004D81D0(a##2) P4_004D81D0(a##3)
 template <class T> struct W_prmw_004D81D0 { T v; W_prmw_004D81D0() {} W_prmw_004D81D0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004D81D0 &operator=(T x) { v = x; return *this; } };
-struct IUnk81_004D81D0 {
-    virtual bool QI(unsigned int, void**);
-    virtual int AddRef();
-    virtual int Release();
-};
-struct Prop81_004D81D0 : IUnk81_004D81D0 {
+struct Prop81_004D81D0 : cIGZUnknown {
     virtual void f0c_004D81D0(); virtual void f10(); virtual void f14(); virtual void f18(); virtual void f1c();
     virtual void GetPos(cS3DVector3*);
     virtual void SetPos(const cS3DVector3*);
 };
-struct Occ81_004D81D0 : IUnk81_004D81D0 {
+struct Occ81_004D81D0 : cIGZUnknown {
     virtual Prop81_004D81D0* GetOcc();
     virtual void SetCaption(void*);
     virtual void f14(); virtual void f18();
     virtual void SetEditable(bool);
 };
-struct Holder81_004D81D0 : IUnk81_004D81D0 {
-    virtual IUnk81_004D81D0* Get();
+struct Holder81_004D81D0 : cIGZUnknown {
+    virtual cIGZUnknown* Get();
 };
-struct Sel81_004D81D0 : IUnk81_004D81D0 {
+struct Sel81_004D81D0 : cIGZUnknown {
     virtual void f0c_004D81D0(); virtual void f10(); virtual void f14();
     virtual void f18(bool);
     virtual void f1c(bool);
@@ -31,7 +27,7 @@ struct Rend81_004D81D0 {
     P16_004D81D0(a) P16_004D81D0(b) P16_004D81D0(c) P4_004D81D0(d0) P4_004D81D0(d1) P4_004D81D0(d2)
     virtual bool PickRay(int, int, cS3DVector3*, int, int);
     virtual void r61_004D81D0(); virtual void r62_004D81D0(); virtual void r63_004D81D0(); virtual void r64_004D81D0();
-    virtual bool Pick(int, int, IUnk81_004D81D0*, Holder81_004D81D0**);
+    virtual bool Pick(int, int, cIGZUnknown*, Holder81_004D81D0**);
 };
 struct PM81_004D81D0 {
     P16_004D81D0(a) virtual void b0_004D81D0(); virtual void b1_004D81D0(); virtual void b2_004D81D0();
@@ -42,7 +38,7 @@ struct SS81_004D81D0 {
     virtual void Post(unsigned int, unsigned int, int, int, int);
 };
 struct VU81_004D81D0 { void Project(cS3DVector3*); };
-struct Sp81_004D81D0 { IUnk81_004D81D0* p; void** AsPP(); };
+struct Sp81_004D81D0 { cIGZUnknown* p; void** AsPP(); };
 void* FUN_005e55e0_004D81D0(unsigned int);
 void* FUN_005f5050_004D81D0(unsigned int);
 extern void* PTR_FUN_00a9293c_004D81D0[];
@@ -73,7 +69,7 @@ struct Tool81_004D81D0 {
     int m34, m38;
     Str81_004D81D0 caption;
     Str81_004D81D0 s2;
-    void SetSelection_004D81D0(IUnk81_004D81D0*);
+    void SetSelection_004D81D0(cIGZUnknown*);
     float FindAlt_004D81D0(float, float);
     bool OnMouseDownL(int x, int z, unsigned int mod);
 };
@@ -89,7 +85,7 @@ bool Tool81_004D81D0::OnMouseDownL(int x, int z, unsigned int mod)
     Rend81_004D81D0* r = DAT_00b43dd0_004D81D0;
     if (r)
     {
-        IUnk81_004D81D0* filt = (IUnk81_004D81D0*)(void*)new SignFilter81_004D81D0;
+        cIGZUnknown* filt = (cIGZUnknown*)(void*)new SignFilter81_004D81D0;
         if (filt)
         {
             filt->AddRef();
@@ -141,7 +137,7 @@ bool Tool81_004D81D0::OnMouseDownL(int x, int z, unsigned int mod)
             {
                 Sp81_004D81D0 sp;
                 sp.p = 0;
-                if (res->Get()->QI(0x4b44fbe2, sp.AsPP()) && (m30 != sp.p || m2c != 3))
+                if (res->Get()->QueryInterface(0x4b44fbe2, sp.AsPP()) && (m30 != sp.p || m2c != 3))
                 {
                     m2c = 1;
                     SetSelection_004D81D0(sp.p);

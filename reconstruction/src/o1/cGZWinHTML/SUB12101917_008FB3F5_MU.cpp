@@ -3,8 +3,9 @@
 struct cRect_008FB3F5 { int l, t, r, b; };
 struct cCanvas_008FB3F5 { virtual void p0_008FB3F5(); virtual void p1(); virtual void p2_008FB3F5(); virtual void p3_008FB3F5(); virtual void p4_008FB3F5(); virtual void p5_008FB3F5(); virtual bool Begin(unsigned f); virtual void End(unsigned f); virtual void p8_008FB3F5(); virtual void p9_008FB3F5(); virtual void p10_008FB3F5(); virtual void p11_008FB3F5(); virtual void p12_008FB3F5(); virtual void p13_008FB3F5(); virtual void p14_008FB3F5(); virtual void p15_008FB3F5(); virtual void p16_008FB3F5(); virtual void p17_008FB3F5(); virtual void p18_008FB3F5(); virtual void p19_008FB3F5(); virtual void Fill(int c, const cRect_008FB3F5 *rc, int z);  };
 struct cImage_008FB3F5 { virtual void p0_008FB3F5(); virtual void p1(); virtual void p2_008FB3F5(); virtual void p3_008FB3F5(); virtual void p4_008FB3F5(); virtual void p5_008FB3F5(); virtual void p6_008FB3F5(); virtual void p7_008FB3F5(); virtual void p8_008FB3F5(); virtual void p9_008FB3F5(); virtual int Width(); virtual void p11_008FB3F5(); virtual int Get();  };
-struct cHtmlCtx_008FB3F5 { int a, b; cCanvas_008FB3F5 *canvas; void SetCanvas_008FB3F5(cCanvas_008FB3F5 *c) { if (canvas != c) canvas = c; } void Op62(); };
-struct cDoc_008FB3F5 { virtual void p0_008FB3F5(); virtual void p1(); virtual void p2_008FB3F5(); virtual void VC(cHtmlCtx_008FB3F5 *c); virtual void V10(); virtual void V14(cHtmlCtx_008FB3F5 *c); char p4_008FB3F5[0x28]; int *bg; char p30_008FB3F5[0xc]; cImage_008FB3F5 *img; bool fixed; };
+#include "cHTMLDrawContext.h"
+
+struct cDoc_008FB3F5 { virtual void p0_008FB3F5(); virtual void p1(); virtual void p2_008FB3F5(); virtual void VC(cHTMLDrawContext *c); virtual void V10(); virtual void V14(cHTMLDrawContext *c); char p4_008FB3F5[0x28]; int *bg; char p30_008FB3F5[0xc]; cImage_008FB3F5 *img; bool fixed; };
 struct cView_008FB3F5 { virtual void p0_008FB3F5(); virtual void p1(); virtual void p2_008FB3F5(); virtual void p3_008FB3F5(); virtual void p4_008FB3F5(); virtual void p5_008FB3F5(); virtual void p6_008FB3F5(); virtual void p7_008FB3F5(); virtual void p8_008FB3F5(); virtual void p9_008FB3F5(); virtual void p10_008FB3F5(); virtual void p11_008FB3F5(); virtual cDoc_008FB3F5 *GetDoc(); virtual void p13_008FB3F5(); virtual bool IsLaid(); virtual void SetLaid(bool b);  };
 void DrawBg8D8BC0_008FB3F5(cCanvas_008FB3F5 *canvas, cImage_008FB3F5 *img, int a, const cRect_008FB3F5 *rc, int b, int c, int d);
 bool Frame931180_008FB3F5(cCanvas_008FB3F5 *canvas, const cRect_008FB3F5 *rc, int a, int b);
@@ -12,7 +13,7 @@ struct cHWTop5_008FB3F5 { virtual void p0_008FB3F5(); virtual void p1(); virtual
 
 #define mCanvas FLD_008FB3F5(cCanvas_008FB3F5 *, 0x68)
 #define mRect FLD_008FB3F5(cRect_008FB3F5, 0x24)
-#define mCtx FLD_008FB3F5(cHtmlCtx_008FB3F5, 0xe0)
+#define mCtx FLD_008FB3F5(cHTMLDrawContext, 0xe0)
 inline void AssignRef_008FB3F5(cCanvas_008FB3F5 *&d, cCanvas_008FB3F5 *c) { if (d != c) d = c; }
 #define mView FLD_008FB3F5(cView_008FB3F5 *, 0x148)
 #define mFlags FLD_008FB3F5(unsigned, 0x180)
@@ -60,14 +61,14 @@ bool cHWTop5_008FB3F5::GZPaint()
 			}
 		}
 		if (!mView->IsLaid()) {
-			cHtmlCtx_008FB3F5 *cx = &mCtx;
-			cx->Op62();
+			cHTMLDrawContext *cx = &mCtx;
+			cx->InitForFreshPainting();
 			doc->VC(cx);
 			doc->V10();
 			mView->SetLaid(true);
 			F8FB31A_008FB3F5();
 		}
-		mCtx.Op62();
+		mCtx.InitForFreshPainting();
 		doc->V14(&mCtx);
 	return true;
 }

@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007DF240 { int t; std::string a; std::string b; char x, y, z; };
-extern std::vector<P_007DF240> DAT_00b4e3a4;
-struct K_007DF240 { K_007DF240(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007DF240")
-K_007DF240::K_007DF240()
+template <> tPropertyDescription<kBoolProperties, 4>::tPropertyDescription()
 {
-    P_007DF240 e;
-    e.t = 0x4;
-    e.a = "kRenderCloudsAndFog";
-    e.x = 1; e.y = 0; e.z = 0;
-    DAT_00b4e3a4.push_back(e);
+	tBoolProperty property;
+	property.id = 0x4;
+	property.name = "kRenderCloudsAndFog";
+	property.value = 1;
+	property.field_0x1d = 0;
+	property.field_0x1e = 0;
+	gBoolProperties.push_back(property);
 }
 #pragma code_seg()

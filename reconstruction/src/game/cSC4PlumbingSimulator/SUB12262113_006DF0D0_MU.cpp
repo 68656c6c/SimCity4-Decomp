@@ -14,12 +14,9 @@
 #include "cISC4City.h"
 #include "cISC4DepartmentBudget.h"
 #include "cISC4LineItem.h"
+#include "cCellRect.h"
+#include "cISC4OccupantManager.h"
 
-class cISC4OccupantManager : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006DF0D0();   // +0x0c
-};
 class cISC4SimGrid_006DF0D0 : public cIGZUnknown
 {
 public:
@@ -95,18 +92,12 @@ struct cSC4SimGrid_006DF0D0 : cSimGridInterface_006DF0D0, cSimGridSerializable_0
 	int field_0x38, field_0x3c, field_0x40;
 };
 
-struct cCellRect_006DF0D0
-{
-	cCellRect_006DF0D0() {}
-	cCellRect_006DF0D0(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int left, top, right, bottom;
-};
 class cCellIterator_006DF0D0
 {
 public:
 	cCellIterator_006DF0D0();   // 0x0060CE90
 	static void *operator new(size_t size) { return AllocateObject_006DF0D0(size); }
-	void SetArea(const cCellRect_006DF0D0 &area)
+	void SetArea(const cCellRect &area)
 	{
 		bounds = area;
 		if (bounds.right < bounds.left)
@@ -118,7 +109,7 @@ public:
 private:
 	uint8_t state;
 	int x, z, step;
-	cCellRect_006DF0D0 bounds;   // +0x10
+	cCellRect bounds;   // +0x10
 };
 
 class cSC4PlumbingSimulator_006DF0D0 : public cISC4WaterSimulator_006DF0D0, public cIGZMessageTarget2, public cIGZSerializable
@@ -245,7 +236,7 @@ bool cSC4PlumbingSimulator_006DF0D0::Init()
 		SetIdentityBits_006DF0D0(cellBits, cellCountMax);
 		if (!cellIterator)
 			cellIterator = new cCellIterator_006DF0D0;
-		cellIterator->SetArea(cCellRect_006DF0D0(0, 0, city->CellCountX() - 1, city->CellCountZ() - 1));
+		cellIterator->SetArea(cCellRect(0, 0, city->CellCountX() - 1, city->CellCountZ() - 1));
 		field_0xc0 = 0;
 		field_0xc4 = true;
 		return true;

@@ -21,17 +21,14 @@
 #include "cIGZMessage2.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZSystemService.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
+#include "cISndChild.h"
+#include "cISndEnvironment.h"
+#include "cISndHandler.h"
+#include "cISndListener.h"
+#include "cISndMaster.h"
+#include "cISndMixer.h"
+#include "cISndService.h"
+#include "cRZCriticalSection.h"
 
 // the interface of a sound's parameter block (obtained from cISnd5B523BA4)
 class cISndParams : public cIGZUnknown
@@ -134,20 +131,6 @@ public:
 	T *p;
 };
 
-// a child backend of the dispatcher
-class cISndChild : public cIGZUnknown
-{
-public:
-	virtual void SetVolume(uint32_t volume) = 0;   // +0x0C
-};
-
-// a handler that is offered every submitted sound
-class cISndHandler : public cIGZUnknown
-{
-public:
-	virtual bool Offer(cIGZUnknown *sound) = 0;    // +0x0C
-};
-
 // a sound object (0x38 bytes; constructors 0x0096BA6D and 0x0096BB0E, allocator
 // 0x0096BAD1) with two interfaces: the sound at +0 and another at +0x2C
 class cSndObjA : public cIGZUnknown
@@ -222,120 +205,7 @@ public:
 	virtual cISndFaderThread *GetThread();   // +0x30
 };
 
-class cISndMaster : public cIGZUnknown
-{
-public:
-	virtual void Submit(cISndParams *params) = 0;   // +0x0C
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual bool GetNextMessage(cIGZUnknown **message) = 0;   // +0x48
-};
-
-class cISndEnvironment;
-class cISndListener : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual void NotifyChildren() = 0;   // +0x14
-	virtual void GetPosition(float *x, float *y, float *z) = 0;                                      // +0x18
-	virtual bool SetPosition(float x, float y, float z) = 0;                                         // +0x1C
-	virtual void GetOrientation(float *a, float *b, float *c, float *d, float *e, float *f) = 0;     // +0x20
-	virtual bool SetOrientation(float a, float b, float c, float d, float e, float f) = 0;           // +0x24
-	virtual cISndEnvironment *GetEnvironmentInterface() = 0;   // +0x28
-};
-
-class cISndEnvironment : public cIGZUnknown
-{
-public:
-	virtual void GetVelocity(float *x, float *y, float *z) = 0;   // +0x0C
-	virtual bool SetVelocity(float x, float y, float z) = 0;      // +0x10
-	virtual void GetAll(float *a0, float *a1, float *a2, float *a3, float *a4, float *a5,
-		float *a6, float *a7, float *a8, float *a9, float *a10, float *a11) = 0;   // +0x14
-	virtual bool SetAll(float a0, float a1, float a2, float a3, float a4, float a5,
-		float a6, float a7, float a8, float a9, float a10, float a11) = 0;         // +0x18
-	virtual void GetValueA(float *v) = 0;   // +0x1C
-	virtual bool SetValueA(float v) = 0;    // +0x20
-	virtual void GetValueB(float *v) = 0;   // +0x24
-	virtual bool SetValueB(float v) = 0;    // +0x28
-	virtual void GetValueC(float *v) = 0;   // +0x2C
-	virtual bool SetValueC(float v) = 0;    // +0x30
-};
-
-class cISndMixer : public cIGZUnknown
-{
-public:
-	virtual bool Mixer03(uint32_t a, float b, uint32_t c, uint32_t d, uint32_t e) = 0;   // +0x0C
-	virtual bool Mixer04(uint32_t a, float b) = 0;                                       // +0x10
-};
-
 typedef bool (*tObjectCallback)(cIGZUnknown *, uint32_t, uint32_t);
-
-// the primary interface 0x106077D2: slots 3..50
-class cISndService : public cIGZUnknown
-{
-public:
-	virtual cISndListener *GetListenerInterface() = 0;           // +0x0C
-	virtual cISndEnvironment *GetEnvironmentInterface() = 0;     // +0x10
-	virtual bool Svc05(uint32_t id, uint32_t value, uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;
-	virtual bool Svc06(uint32_t id, uint32_t p33, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26) = 0;
-	virtual bool Svc07(uint32_t id, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26) = 0;
-	virtual bool Dispatch(cIGZUnknown *arg) = 0;                 // +0x20
-	virtual bool Svc09(uint32_t id, uint32_t value, uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;
-	virtual bool Svc10(uint32_t id, uint32_t p33, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26) = 0;
-	virtual bool Svc11(uint32_t id, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26) = 0;
-	virtual bool SubmitSound(cISnd5B523BA4 *sound) = 0;          // +0x30
-	virtual bool CreateSound(uint32_t id, uint32_t iid, void **out, uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // +0x34
-	virtual bool CreateSound2(uint32_t iid, void **out) = 0;     // +0x38
-	virtual bool AddHandler(cISndHandler *handler) = 0;                  // +0x3C
-	virtual bool RemoveHandler(cISndHandler *handler) = 0;                  // +0x40
-	virtual bool Update(uint32_t tick) = 0;                      // +0x44
-	virtual bool GetFlag3D() = 0;                                // +0x48
-	virtual void SetName(cIGZString const &name) = 0;            // +0x4C
-	virtual cIGZString *GetSoundPath() = 0;                      // +0x50
-	virtual bool GetFlag3C() = 0;                                // +0x54
-	virtual void SetFlag3C(bool value) = 0;                      // +0x58
-	virtual bool SetConfig(cIGZString const &name, uint32_t value) = 0;   // +0x5C
-	virtual bool GetConfig(cIGZString const &name, uint32_t *value) = 0;  // +0x60
-	virtual uint32_t GetUnknownC0() = 0;                         // +0x64
-	virtual bool GetSection(uint32_t index, uint32_t *out) = 0;  // +0x68
-	virtual bool NextConfigName(uint32_t offset, cIGZString *name) = 0;   // +0x6C
-	virtual uint32_t GetVolume() = 0;                            // +0x70
-	virtual bool ApplyVolume(uint32_t unused) = 0;               // +0x74
-	virtual bool AddTarget(cIGZUnknown *target, uint32_t priority) = 0;   // +0x78
-	virtual bool RemoveTarget(cIGZUnknown *target) = 0;          // +0x7C
-	virtual bool ForEachTarget(tObjectCallback callback, uint32_t a, uint32_t b) = 0;   // +0x80
-	virtual bool EnableForward() = 0;                            // +0x84
-	virtual bool DisableForward() = 0;                           // +0x88
-	virtual bool AddChild(cISndChild *child) = 0;               // +0x8C
-	virtual bool RemoveChild(cISndChild *child) = 0;            // +0x90
-	virtual bool HasChild(cISndChild *child) = 0;               // +0x94
-	virtual uint32_t GetChildCount() = 0;                        // +0x98
-	virtual bool QuerySound(uint32_t soundId, uint32_t iid, void **out) = 0;   // +0x9C
-	virtual bool HasSound(uint32_t soundId) = 0;                 // +0xA0
-	virtual cRZCriticalSection *GetLock() = 0;                   // +0xA4
-	virtual cIGZUnknown *GetObjectD8() = 0;                      // +0xA8
-	virtual bool GetObjectD8Ref(cIGZUnknown **out) = 0;          // +0xAC
-	virtual cIGZUnknown *GetObjectDC() = 0;                      // +0xB0
-	virtual bool GetObjectDCRef(cIGZUnknown **out) = 0;          // +0xB4
-	virtual bool AddSink(cIGZUnknown *sink) = 0;                 // +0xB8
-	virtual void StopAll() = 0;                                  // +0xBC
-	virtual void SetFlag121(bool value) = 0;                     // +0xC0
-	virtual bool GetFlag121() = 0;                               // +0xC4
-	virtual uint32_t GetFaderState() = 0;                        // +0xC8
-};
 
 class cSndSystem : public cISndService, public cIGZSystemService, public cIGZMessageTarget2,
 	public cISndListener, public cISndEnvironment, public cISndMixer
@@ -409,8 +279,8 @@ public:
 	virtual void SetServiceRunning(bool running);   // 0x00949B73 (shared)
 	virtual bool Init();                        // 0x00967FE4
 	virtual bool Shutdown();                    // 0x009683EF
-	virtual bool OnTick(int32_t totalTickFrames);   // 0x0093878E (shared)
-	virtual bool OnIdle(int32_t totalIdleFrames);   // 0x0091559A (shared)
+	virtual bool OnTick(uint32_t totalTickFrames);   // 0x0093878E (shared)
+	virtual bool OnIdle(uint32_t totalIdleFrames);   // 0x0091559A (shared)
 	virtual int32_t GetServiceTickPriority();   // 0x00875293 (shared)
 
 	// cISndListener

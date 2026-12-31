@@ -5,7 +5,6 @@
 #include "cRZAutoRefCount.h"
 #include <deque>
 #include <map>
-struct IRef_00433A60 { virtual void QI_00433A60(); virtual void AddRef(); virtual void Release(); };
 // one dispatch slot (0x24 bytes)
 struct Slot_00433A60 {
     float fx, fz;
@@ -70,18 +69,18 @@ struct Dispatch_00433A60 : B0_00433A60_00433A60, M8_00433A60_00433A60 {
     int ifc_00433A60, i100_00433A60;
     cRZString name;
     int i118;
-    cRZAutoRefCount<IRef_00433A60> ref;
+    cRZAutoRefCount<cIGZUnknown> ref;
     int i120;
     Queue_00433A60 q124;
     std::map<int, MapVal_00433A60> m150;
     int i15c_00433A60;
     std::deque<DqElem58_00433A60> dq160;
     bool b188_00433A60;
-    Dispatch_00433A60(IRef_00433A60*);
+    Dispatch_00433A60(cIGZUnknown*);
     virtual void f0_00433A60(); virtual void x8_00433A60(); virtual void xc_00433A60();
 };
 #pragma code_seg(".text$00433A60")
-Dispatch_00433A60::Dispatch_00433A60(IRef_00433A60* r)
+Dispatch_00433A60::Dispatch_00433A60(cIGZUnknown* r)
     : ifc_00433A60(0), i100_00433A60(0), name(""), i118(0), ref(r), i120(0), i15c_00433A60(-1), b188_00433A60(false)
 {
 }

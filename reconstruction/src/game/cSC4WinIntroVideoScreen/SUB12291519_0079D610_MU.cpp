@@ -16,13 +16,8 @@ private:
     char pad_0x04[0xe8 - 4];
 };
 #undef VFN4
-class cRZTimer_0079D610                     // destructor 0x00A6D837 (a single ret)
-{
-public:
-    ~cRZTimer_0079D610();
-private:
-    char pad_0x00[0x18];
-};
+#include "cRZTimer.h"
+
 template <int I> class cSC4WinIntroVideoScreen_0079D610 : public cGZWin_0079D610   // vtable 0x00AB78F0
 {
 public:
@@ -30,7 +25,7 @@ public:
     virtual ~cSC4WinIntroVideoScreen_0079D610() { Shutdown(); }
     static void operator delete(void *);    // 0x005E5620
 private:
-    cRZTimer_0079D610 mTimer;                // +0xe8
+    cRZTimer mTimer;                // +0xe8
 };
 template class cSC4WinIntroVideoScreen_0079D610<0>;
 // @place 0079D610 ??_G?$cSC4WinIntroVideoScreen_0079D610@$0A@@@UAEPAXI@Z

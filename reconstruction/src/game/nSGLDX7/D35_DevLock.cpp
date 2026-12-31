@@ -1,11 +1,10 @@
 // NEAR MISSES of f61_dev.cpp (see notes in the report)
-// The vertex buffer manager of the Direct3D 7 driver (nSGLDX7::cDevState; class
+// The vertex buffer manager of the Direct3D 7 driver (nSGLDX7::cPrimitiveManager; class
 // and member names inferred): a table of vertex buffers (0x30-byte entries), a
 // list of queued draws and an index scratch buffer.
 #include <vector>
 #include "cRZRefCount.h"
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
+#include "cIDevState.h"
 
 uint32_t GDVertexFormatStride(int format);         // 0x008D0370
 namespace nSGLDX7
@@ -14,15 +13,8 @@ template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-class IUnk7
-{
-public:
-	virtual long __stdcall QueryInterface(const void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-};
 class IDDraw7 : public Fill<26> { public: virtual long __stdcall TestCooperativeLevel() = 0; };
-class ID3D7 : public Fill<5> { public: virtual long __stdcall CreateVertexBuffer(void *desc, IUnk7 **vb, uint32_t flags) = 0; };
+class ID3D7 : public Fill<5> { public: virtual long __stdcall CreateVertexBuffer(void *desc, cIGZUnknown **vb, uint32_t flags) = 0; };
 class ID3DDev7a : public Fill<3> { public: virtual long __stdcall GetCaps(void *caps) = 0; };
 class ID3DDev7 : public Fill<31>
 {
@@ -47,7 +39,7 @@ public:
 	{
 		if (this != &o)
 		{
-			IUnk7 *old = p;
+			cIGZUnknown *old = p;
 			if (o.p != old)
 			{
 				if (o.p)
@@ -63,12 +55,12 @@ public:
 	{
 		if (p)
 		{
-			IUnk7 *t = p;
+			cIGZUnknown *t = p;
 			p = 0;
 			t->Release();
 		}
 	}
-	IUnk7 *p;
+	cIGZUnknown *p;
 };
 
 struct sTexEntry
@@ -117,28 +109,11 @@ public:
 
 class cDrvView { public: void FlushStages(); };    // 0x00885DD0
 
-class cIDevState
+class cPrimitiveManager : public cIDevState, public cRZRefCount
 {
 public:
-	virtual bool QueryInterfaceDS(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual uint32_t V3(uint32_t) = 0;
-	virtual uint32_t GetField10(uint32_t index) = 0;
-	virtual uint32_t GetField0C(uint32_t index) = 0;
-	virtual void *Lock(uint32_t index, uint32_t count) = 0;
-	virtual void *Alloc(uint32_t index, uint32_t count) = 0;
-	virtual void Unlock(uint32_t index) = 0;
-	virtual void Draw(uint32_t index, uint32_t prim) = 0;
-	virtual void DrawIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx) = 0;
-	virtual void RecreateAll() = 0;
-};
-
-class cDevState : public cIDevState, public cRZRefCount
-{
-public:
-	cDevState();                                         // 0x00889D80
-	virtual ~cDevState();                                // deleting destructor 0x0088A140
+	cPrimitiveManager();                                         // 0x00889D80
+	virtual ~cPrimitiveManager();                                // deleting destructor 0x0088A140
 	virtual bool QueryInterfaceDS(uint32_t iid, void **out);   // 0x00889220
 	virtual uint32_t AddRef() { return cRZRefCount::AddRef(); }
 	virtual uint32_t Release() { return cRZRefCount::Release(); }
@@ -217,7 +192,7 @@ fail:
 }
 
 
-__forceinline cDevState::~cDevState()
+__forceinline cPrimitiveManager::~cPrimitiveManager()
 {
 }
 

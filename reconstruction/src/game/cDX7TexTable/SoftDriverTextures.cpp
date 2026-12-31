@@ -6,42 +6,12 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int i32;
 
-struct sTexEntry   // 204 bytes
-{
-	u8 pad0[0xb4];
-	u32 width;       // +0xb4
-	u32 height;      // +0xb8
-	u8 valid;        // +0xbc
-	u8 pad1[7];
-	u8 flagC4;       // +0xc4
-	u8 flagC5;       // +0xc5
-	u8 paramC6;      // +0xc6
-	u8 paramC7;      // +0xc7
-	u8 paramC8;      // +0xc8
-	u8 pad2[3];
-};
+#include "sTexEntry.h"
+#include "cDX7TexTable.h"
 
 struct sTexRec48
 {
 	u32 d[12];
-};
-
-// vector<sTexEntry> head
-struct cDX7TexTable
-{
-	sTexEntry *begin;
-	sTexEntry *end;
-
-	i32 IsValid(u32 index);
-	u8 GetFlagC4(u32 index);
-	u8 GetFlagC5(u32 index);
-	void SetFlagC5(u32 index, u8 v);
-	void GetParamsC6C7(u32 index, u8 *a, u8 *b);
-	void SetParamC6(u32 index, u8 v);
-	void SetParamC7(u32 index, u8 v);
-	u8 GetParamC8(u32 index);
-	void SetParamC8(u32 index, u8 v);
-	void GetSize(u32 index, u32 *width, u32 *height);
 };
 
 // 256 slots, one bit each; +8 counts the free slots, bits at +0x10

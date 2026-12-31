@@ -2,6 +2,7 @@
 #include "cISC4City.h"
 
 #include "cRZRect.h"
+#include "cISC4LotManager.h"
 #include "cSC4ResponseCurve.h"
 
 class cISC4Occupant
@@ -86,14 +87,6 @@ public:
 	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
 	virtual void vfn_0x8c();
 	virtual void vfn_0x90(int);                      // +0x90
-};
-class cISC4LotManager
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual cISC4Lot *GetOccupantLot(cISC4Occupant *occupant);   // +0x38
 };
 extern cISC4LotManager *gLotManager;                             // 0xB43D08
 // codegen-only (tested: the plain global is worse): accessor

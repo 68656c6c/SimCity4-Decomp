@@ -3,6 +3,7 @@
 // class and member names are inferred, offsets are exact.
 #include <algorithm>
 #include "cRZRect.h"
+#include "cHTMLDrawContext.h"
 
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
@@ -13,12 +14,6 @@ struct PVec
 	int *b;
 	int *e;
 	int size() const { return (int)(e - b); }
-};
-class cHtmlCtx
-{
-public:
-	void Op1BB(int v);                                      // 0x008FE1BB
-	void OpDF8C(const cRZRect *src, cRZRect *dst);          // 0x008FDF8C
 };
 
 class cOwnerV
@@ -53,12 +48,12 @@ class cHtmlLayout
 public:
 	void Ext70C(int idx, int v);        // 0x00909A93
 	int MaxChildCount();                // 0x009097F8
-	void DrawBlink(cHtmlCtx *ctx);      // 0x0090987E
-	void Layout(cHtmlCtx *ctx, const cRZRect *r);   // 0x00909837
-	void DrawChildren(cHtmlCtx *ctx);   // 0x00909263
-	void Sub299(cHtmlCtx *ctx);         // 0x00909299
+	void DrawBlink(cHTMLDrawContext *ctx);      // 0x0090987E
+	void Layout(cHTMLDrawContext *ctx, const cRZRect *r);   // 0x00909837
+	void DrawChildren(cHTMLDrawContext *ctx);   // 0x00909263
+	void Sub299(cHTMLDrawContext *ctx);         // 0x00909299
 	void Sub2BE();                      // 0x009092BE
-	void Sub089(cHtmlCtx *ctx);         // 0x00909089
+	void Sub089(cHTMLDrawContext *ctx);         // 0x00909089
 	int SetOwner(cOwnerV *o);          // 0x009082FB
 	void GetRange(int *out0, int *out1);   // 0x00908641
 };
@@ -85,20 +80,20 @@ int cHtmlLayout::MaxChildCount()
 }
 
 #pragma code_seg(".text$0090987E")
-void cHtmlLayout::DrawBlink(cHtmlCtx *ctx)
+void cHtmlLayout::DrawBlink(cHTMLDrawContext *ctx)
 {
 	if (RZClock() % 1000 > 500)
 		DrawChildren(ctx);
 }
 
 #pragma code_seg(".text$00909837")
-void cHtmlLayout::Layout(cHtmlCtx *ctx, const cRZRect *r)
+void cHtmlLayout::Layout(cHTMLDrawContext *ctx, const cRZRect *r)
 {
 	Sub299(ctx);
-	ctx->Op1BB(1);
+	ctx->RenderLineElements(1);
 	Sub2BE();
 	FLD(bool, 8) = true;
-	ctx->OpDF8C(r, &FLD(cRZRect, 0xc));
+	ctx->ScreenRectToDocumentRect(r, &FLD(cRZRect, 0xc));
 	Sub089(ctx);
 	FLD(bool, 9) = true;
 }

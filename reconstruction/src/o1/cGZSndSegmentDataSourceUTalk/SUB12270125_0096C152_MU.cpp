@@ -5,30 +5,9 @@
 // open (slot 7) and the header parse. All names are inferred.
 #include <string.h>
 #include "gzcom.h"
-
-class cISrcU_0096C152 : public cIGZUnknown
-{
-public:
-	virtual void u3_0096C152(); virtual void u4_0096C152(); virtual void u5_0096C152(); virtual void u6_0096C152(); virtual void u7_0096C152(); virtual void u8_0096C152();
-	virtual void u9_0096C152(); virtual void u10_0096C152(); virtual void u11_0096C152();
-	virtual bool ReadU32_0096C152(uint32_t *out, uint32_t n);   // +0x30
-	virtual void u13_0096C152(); virtual void u14_0096C152();
-	virtual void u15_0096C152(); virtual void u16_0096C152(); virtual void u17_0096C152(); virtual void u18_0096C152(); virtual void u19_0096C152(); virtual void u20_0096C152();
-	virtual void u21_0096C152(); virtual void u22_0096C152(); virtual void u23_0096C152(); virtual void u24_0096C152(); virtual void u25_0096C152(); virtual void u26_0096C152();
-	virtual bool Read(void *dst, uint32_t n);   // +0x6C
-	virtual void u28_0096C152(); virtual void u29_0096C152(); virtual void u30_0096C152(); virtual void u31_0096C152(); virtual void u32_0096C152();
-	virtual void u33_0096C152(); virtual void u34_0096C152(); virtual void u35_0096C152(); virtual void u36_0096C152(); virtual void u37_0096C152();
-	virtual void u38_0096C152(); virtual void u39_0096C152(); virtual void u40_0096C152(); virtual void u41_0096C152(); virtual void u42_0096C152();
-	virtual void u43_0096C152(); virtual void u44_0096C152(); virtual void u45_0096C152(); virtual void u46_0096C152(); virtual void u47_0096C152();
-	virtual void u48_0096C152(); virtual void u49_0096C152(); virtual void u50_0096C152(); virtual void u51_0096C152();
-	virtual uint32_t GetSize_0096C152();   // +0xD0
-};
-class cIAuxU_0096C152 : public cIGZUnknown
-{
-public:
-	virtual void u3_0096C152(); virtual void u4_0096C152();
-	virtual void Sig5_0096C152();    // +0x14
-};
+#include "cIAuxU.h"
+#include "cISrcU.h"
+#include "cGZPersistResourceKey.h"
 
 template <class T> struct cRefHand_0096C152
 {
@@ -57,13 +36,6 @@ template <class T> struct cRefHand2_0096C152
 	T *p;
 };
 
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
 void __cdecl RZMemSet_0096C152(void *dst, uint8_t value, uint32_t size);   // 0x0090FFB1
 
 class cStmUTM_0096C152
@@ -98,8 +70,8 @@ public:
 
 	uint32_t refCount;                   // +4
 	cGZPersistResourceKey key;            // +0x08
-	cRefHand_0096C152<cISrcU_0096C152> src;                // +0x14
-	cRefHand2_0096C152<cIAuxU_0096C152> aux;               // +0x18
+	cRefHand_0096C152<cISrcU> src;                // +0x14
+	cRefHand2_0096C152<cIAuxU> aux;               // +0x18
 	uint8_t blob[0x14];                  // +0x1C
 	uint32_t x30;
 	char *buf34_0096C152;                         // +0x34

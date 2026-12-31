@@ -9,6 +9,8 @@
 #include "cRZString.h"
 #include "cIGZWinCombo.h"
 #include "cIGZWinGrid.h"
+#include "cFileListColumn.h"
+#include "cRZPathParts.h"
 
 // (a directory listing; declarations as in cRZDirectory_009A4EBA/RZDirectory.cpp)
 struct cRZDirectoryEntry_009A4EBA;
@@ -30,18 +32,6 @@ protected:
 	cRZString entryFilter;       // +0x1C
 	bool includeCurrentDotDir;   // +0x30
 	bool includeParentDotDir;    // +0x31
-};
-
-// (the parts of a path; declarations as in cRZPath/RZPathParts.cpp)
-class cRZPathParts_009A4EBA
-{
-public:
-	cRZPathParts_009A4EBA(const cRZString &path);   // 0x0091C2C5
-	~cRZPathParts_009A4EBA();                       // 0x0043AF80
-	cRZString GetNameAndExtension();       // 0x0091C54D
-
-protected:
-	uint8_t parts[0x64];   // (five cRZString: drive, directory, name, extension, full)
 };
 
 void __cdecl AlphabetizeEntryList_009A4EBA(std::list<cRZString> &names);                                      // 0x0091AE1E
@@ -100,14 +90,6 @@ struct cBrowserEntryCompare_009A4EBA
 	int (__cdecl *compare)(cBrowserEntryA_009A4EBA *, cBrowserEntryA_009A4EBA *, uint32_t, uint32_t, uint32_t);
 };
 void __cdecl SortEntries_009A4EBA(cBrowserEntryA_009A4EBA **first, cBrowserEntryA_009A4EBA **last, cBrowserEntryCompare_009A4EBA compare);   // 0x009A308D (std::sort)
-
-// (one column of the file list)
-struct cFileListColumn_009A4EBA
-{
-	bool visible;
-	int32_t order;
-	int32_t width;
-};
 
 class cIGZWinFileBrowser_009A4EBA : public cIGZUnknown
 {
@@ -174,12 +156,12 @@ protected:
 	cRZString defaultSelection;              // +0x1A0
 	cRZString parentDirectoryText;           // +0x1B4
 	cRZString newDirectoryName;              // +0x1C8
-	cFileListColumn_009A4EBA iconColumn;              // +0x1DC
-	cFileListColumn_009A4EBA nameColumn;              // +0x1E8
-	cFileListColumn_009A4EBA typeColumn;              // +0x1F4
-	cFileListColumn_009A4EBA column3;                 // +0x200
-	cFileListColumn_009A4EBA column4;                 // +0x20C
-	cFileListColumn_009A4EBA gutterColumn;            // +0x218
+	cFileListColumn iconColumn;              // +0x1DC
+	cFileListColumn nameColumn;              // +0x1E8
+	cFileListColumn typeColumn;              // +0x1F4
+	cFileListColumn column3;                 // +0x200
+	cFileListColumn column4;                 // +0x20C
+	cFileListColumn gutterColumn;            // +0x218
 	uint32_t rowHeight;                      // +0x224
 	uint8_t pad_0x228[0x10];
 	CellFormat nameField;             // +0x238
@@ -267,7 +249,7 @@ bool cGZWinFileBrowser_009A4EBA::UpdateFileList()
 							continue;
 					}
 				}
-				cRZPathParts_009A4EBA parts(*it);
+				cRZPathParts parts(*it);
 				entry = new cBrowserEntryA_009A4EBA;
 				entry->type = kEntryFile;
 				entry->name = parts.GetNameAndExtension();

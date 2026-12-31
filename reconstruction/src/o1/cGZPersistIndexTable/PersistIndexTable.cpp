@@ -17,25 +17,8 @@
 #include "cIGZPersistDBSerialRecord.h"
 #include "cIGZPersistResource.h"
 #include "cIGZPersistResourceFactory.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();     // 0x00930B91
-	~cRZCriticalSection();    // 0x00930B02
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *data;
-};
+#include "cGZPersistResourceImpl.h"
+#include "cRZCriticalSection.h"
 
 class cGZPersistResourceFactory : public cIGZPersistResourceFactory
 {
@@ -59,30 +42,6 @@ protected:
 
 	uint32_t refCount;                     // +0x04
 	cRZCriticalSection criticalSection;    // +0x08
-};
-
-class cGZPersistResourceImpl : public cIGZUnknown
-{
-public:
-	cGZPersistResourceImpl();    // 0x00975633
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);   // 0x00975395
-	virtual uint32_t AddRef();                                   // 0x009753B7
-	virtual uint32_t Release();                                  // 0x009753C5
-	virtual void GetKey(cGZPersistResourceKey *key);             // 0x009753EA
-	virtual bool SetKey(const cGZPersistResourceKey &key);       // 0x00975402
-	virtual bool Unused05();
-	virtual bool Unused06();
-	virtual bool Unused07();
-	virtual bool Unused08();
-	virtual bool Unused09();
-	virtual bool SetInstance(uint32_t instance);                 // 0x0097541C
-	virtual bool Unused11();
-	virtual ~cGZPersistResourceImpl();   // 0x0097538E
-
-	volatile uint32_t refCount;      // +4
-	uint32_t field8;                 // +8
-	cGZPersistResourceKey key;       // +0xC
 };
 
 struct cGZMessage

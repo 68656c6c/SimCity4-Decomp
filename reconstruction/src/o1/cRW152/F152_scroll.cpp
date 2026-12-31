@@ -116,9 +116,9 @@ public:
 	virtual void Slot011();  // [11] 009D7EA6 cTickerH5::Set7EA6
 	virtual void Slot012();  // [12] 009D7ED7 cAccF0CF31::Get
 	virtual void Slot013();  // [13] 009D848E cTickerH5::Set848E
-	virtual void Slot014();  // [14] 009329A0 cRZCallbackTimer::GetPeriod
+	virtual void Slot014();  // [14] 009329A0 cRZCallbackTimer::GetResolution
 	virtual void Slot015();  // [15] 009D84D4 cAcc14F31::SetF14
-	virtual void Slot016();  // [16] 00932A04 cRZCallbackTimer::GetInterval
+	virtual void Slot016();  // [16] 00932A04 cRZCallbackTimer::GetPeriod
 	virtual void Slot017();  // [17] 009D84F3 cAcc14F31::SetF18
 	virtual void Slot018();  // [18] 009D7EE5 cAccF18F31::Get
 	virtual void Slot019();  // [19] 009D8512 cTickerH5::Set1C

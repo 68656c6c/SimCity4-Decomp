@@ -8,6 +8,7 @@
 #include "cISC4BuildingOccupant.h"
 #include "cISC4City.h"
 #include "cISC4Demolition.h"
+#include "cISC4ResidentialSimulator.h"
 
 // inclusive cell rectangle
 struct cCellRect_00444480
@@ -143,15 +144,7 @@ public:
 	bool mFlag_0xF0;
 };
 
-class cISC4ResidentialSimulator_00444480 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00444480(); virtual void vfn_0x10_00444480(); virtual void vfn_0x14_00444480(); virtual void vfn_0x18_00444480(); virtual void vfn_0x1C_00444480(); virtual void vfn_0x20_00444480();
-	virtual void vfn_0x24_00444480(); virtual void vfn_0x28_00444480(); virtual void vfn_0x2C_00444480(); virtual void vfn_0x30_00444480(); virtual void vfn_0x34_00444480(); virtual void vfn_0x38_00444480();
-	virtual void vfn_0x3C_00444480();
-	virtual int vfn_0x40();   // +0x40
-};
-extern cISC4ResidentialSimulator_00444480 *gService_00B43DA4_00444480;
+extern cISC4ResidentialSimulator *gService_00B43DA4_00444480;
 class cISC4DisasterManager_00444480 : public cIGZUnknown
 {
 public:
@@ -223,7 +216,7 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 		case 0x66956816:
 			if (task_00444480->GetTaskType() == 13)
 			{
-				int count = gService_00B43DA4_00444480->vfn_0x40();
+				int count = gService_00B43DA4_00444480->GetPopulation();
 				if (count > task_00444480->GetCount())
 					MoveToNextTask_00444480();
 			}

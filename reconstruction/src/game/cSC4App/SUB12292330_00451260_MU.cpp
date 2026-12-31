@@ -13,6 +13,7 @@ namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_ty
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
 #include "gzcom.h"
+#include "cIGZWinMessageTarget.h"
 
 // codegen-only: a copy of cIGZString.h with novtable added, because the original constructors store only
 // the cRZString vtable (no interface vtable store before it); without it: 0.154.
@@ -161,8 +162,6 @@ private:
 bool RZFileExists(const cIGZString_00451260 &path);                                      // 0x00919E96
 bool RZPathStem(const cIGZString_00451260 &path, cIGZString_00451260 &out, bool withExtension);   // 0x0091A93D
 static const char *gCodePluginPattern = "*.dll";   // 0x00B07EDC
-
-class cIGZWinMessageTarget : public cIGZUnknown { public: virtual bool DoMessage(void *window, class cGZMessage &message); };
 
 class cSC4App : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget, public cISC4App
 {

@@ -3,6 +3,7 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZBuffer.h"
 #include "cIGZWin.h"
+#include "cSC4LotConfigurationObject.h"
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_0047E060(n) virtual void vfn_0x##n();
 #define SLOT4_0047E060(n) SLOT_0047E060(n##0) SLOT_0047E060(n##4) SLOT_0047E060(n##8) SLOT_0047E060(n##c)
@@ -24,14 +25,13 @@ public:
 	SLOT_0047E060(18) SLOT_0047E060(1c)
 	virtual void Invalidate(const cRZRect &area);                                    // +0x20
 };
-struct cSC4LotConfigurationObject_0047E060 { char pad_0x00[0x34]; };
 struct sNetworkEdge_0047E060 { signed char x0, z0, x1, z1; };
 struct cSC4LotConfiguration_0047E060
 {
 	char pad_0x00[0x20];
 	unsigned char width, depth;                        // +0x20, in cells
 	char pad_0x22[0x6e];
-	std::vector<cSC4LotConfigurationObject_0047E060> objects;   // +0x90
+	std::vector<cSC4LotConfigurationObject> objects;   // +0x90
 	char pad_0x9c[0x18];
 	std::vector<sNetworkEdge_0047E060> edges;                   // +0xb4
 };
@@ -44,7 +44,7 @@ public:
 	virtual uint32_t MakeFillColor_0047E060(int red, int green, int blue);                        // +0x1b0
 
 	void GetLotScreenArea_0047E060(cRZRect &area);                                            // 0x0047B390
-	void DrawObject_0047E060(const cSC4LotConfigurationObject_0047E060 &object, cIGZBuffer *context);   // 0x0047CF90
+	void DrawObject_0047E060(const cSC4LotConfigurationObject &object, cIGZBuffer *context);   // 0x0047CF90
 	void UpdateControls();
 	void LotToScreen_0047E060(float x, float z, int &screenX, int &screenY) const
 	{
@@ -113,7 +113,7 @@ void cSC4WinLotConfigurationEditor_0047E060::UpdateControls()
 				context->Unlock(kDrawLines);
 			}
 		}
-		for (std::vector<cSC4LotConfigurationObject_0047E060>::reverse_iterator it = lotConfiguration->objects.rbegin(); it != lotConfiguration->objects.rend(); ++it)
+		for (std::vector<cSC4LotConfigurationObject>::reverse_iterator it = lotConfiguration->objects.rbegin(); it != lotConfiguration->objects.rend(); ++it)
 			DrawObject_0047E060(*it, context);
 		if (!lotConfiguration->edges.empty())
 		{

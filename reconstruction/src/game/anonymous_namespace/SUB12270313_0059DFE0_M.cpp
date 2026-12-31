@@ -17,13 +17,8 @@ namespace std
 
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cIGZExceptionBase.h"
 
-class cIGZExceptionBase
-{
-public:
-	cIGZExceptionBase(const cIGZExceptionBase &other);   // 0x00596740
-	virtual const char *What() const;                    // 0x00517F70
-};
 namespace nSCRes
 {
 class cParseError : public cIGZExceptionBase             // vtable 0x00AA0328

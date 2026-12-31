@@ -6,6 +6,7 @@
 #include "cRZRandom.h"
 #include "cISC4BuildingDevelopmentSimulator.h"
 #include "cISC4LotConfiguration.h"
+#include "cGZPersistResourceKey.h"
 template <class T> struct Al_448_00448E30_00709BA0 : std::allocator<T> {
     template <class U> struct rebind { typedef Al_448_00448E30_00709BA0<U> other; };
     Al_448_00448E30_00709BA0() {}
@@ -22,11 +23,6 @@ struct cSC4LotConfigurationObject
 {
     char pad_0x00[0x28];
     std::vector<unsigned long> families;
-};
-
-struct cGZPersistResourceKey
-{
-    unsigned long a, b, c;
 };
 
 bool IsInOccupantGroup_00709BA0(cGZPersistResourceKey *groups, unsigned long group);
@@ -288,9 +284,9 @@ int cSC4TractDeveloper_00709BA0::ChooseLotAndBuilding(DevelopRequest_00709BA0 *r
             if (group != 0)
             {
                 cGZPersistResourceKey groups;
-                groups.a = 0;
-                groups.b = 0;
-                groups.c = 0;
+                groups.type = 0;
+                groups.group = 0;
+                groups.instance = 0;
                 buildingSim->GetBuildingKeyFromType(building, groups);
                 if (!IsInOccupantGroup_00709BA0(&groups, group))
                 {

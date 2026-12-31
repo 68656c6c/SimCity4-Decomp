@@ -58,7 +58,7 @@ inline cHtmlAttributeNode_008FFF91 *cHtmlAttributeIterator_008FFF91::FindNextBuc
 	return 0;
 }
 
-class cHtmlParserView_008FFF91
+class cHTMLDocument_008FFF91
 {
 public:
 	virtual void vfn_0x00_008FFF91() = 0; virtual void vfn_0x04_008FFF91() = 0; virtual void vfn_0x08_008FFF91() = 0;
@@ -67,7 +67,7 @@ public:
 	virtual void vfn_0x24_008FFF91() = 0;
 	virtual bool vfn_0x28_008FFF91() = 0;
 
-	void Step_008FFF91(bool atEnd);
+	void GetToken_008FFF91(bool atEnd);
 	bool ParseDocumentType();
 	bool ParseText_008FFF91();        // 0x008FFAC2
 	void ReadAttributes_008FFF91();   // 0x009056DA
@@ -90,7 +90,7 @@ protected:
 };
 
 #pragma code_seg(".text$008FFF91")
-bool cHtmlParserView_008FFF91::ParseDocumentType()
+bool cHTMLDocument_008FFF91::ParseDocumentType()
 {
 	cRZString kind(tagRest.Left(4));
 	kind.MakeUpper();

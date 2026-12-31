@@ -8,6 +8,7 @@
 #include "cRZString.h"
 #include "cIGZPersistDBSerialRecord.h"
 #include "cIGZPersistResource.h"
+#include "cRZIniFile.h"
 #pragma function(sprintf)
 
 class cSCResExemplarCohortFactory_00680320
@@ -21,14 +22,6 @@ public:
 	bool SerialWrite_00680320(cIGZPersistResource &resource, cIGZPersistDBSerialRecord &record);
 };
 bool RZSplitString_00680320(const char *text, uint32_t length, char separator, cRZString *fields, uint32_t *count);   // 0x00910BD3
-class cRZIniFile_00680320
-{
-public:
-	cRZIniFile_00680320(const cRZString &path);                          // 0x0091CEE3
-	~cRZIniFile_00680320();                                              // 0x0091CDE3
-	bool EnumEntries(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // 0x0091D91C
-	char pad_0x00[0x3c];                                        // TODO(layout)
-};
 extern cRZString gCohortPropertyIniPath_00680320;                        // 0x00B47AA0
 extern std::map<uint32_t, cRZString> gCohortPropertyNames_00680320;      // 0x00B47AB4, property id -> "name,..."
 void CohortPropertyNameCallback_00680320(cRZString *key, cRZString *value, void *context);   // 0x0067FE00
@@ -39,7 +32,7 @@ bool cSCResExemplarCohortFactory_00680320::GetPropertyReadableName(uint32_t id, 
 {
 	if (!namesLoaded && !gCohortPropertyIniPath_00680320.empty())
 	{
-		cRZIniFile_00680320 ini_00680320(gCohortPropertyIniPath_00680320);
+		cRZIniFile ini_00680320(gCohortPropertyIniPath_00680320);
 		ini_00680320.EnumEntries(cRZString("Properties"), CohortPropertyNameCallback_00680320, this);
 		namesLoaded = true;
 	}

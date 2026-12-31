@@ -1,13 +1,13 @@
+#include "gzcom.h"
 //@@block 0047AE20
-struct IRef { virtual void vfn_0x0(); virtual void AddRef(); virtual void Release(); };
 struct Cur {
-    void* vt; IRef* h; char d[0x20];
+    void* vt; cIGZUnknown* h; char d[0x20];
     Cur(int g, int i);
     ~Cur();
 };
-__forceinline void Assign(IRef*& d, IRef* s)
+__forceinline void Assign(cIGZUnknown*& d, cIGZUnknown* s)
 {
-    IRef* o = d;
+    cIGZUnknown* o = d;
     if (s != o) {
         if (s) s->AddRef();
         d = s;
@@ -15,7 +15,7 @@ __forceinline void Assign(IRef*& d, IRef* s)
     }
 }
 struct Ed {
-    char _0[0x140]; IRef* c0; IRef* c1; IRef* c2; IRef* c3; IRef* c4; IRef* c5; IRef* c6;
+    char _0[0x140]; cIGZUnknown* c0; cIGZUnknown* c1; cIGZUnknown* c2; cIGZUnknown* c3; cIGZUnknown* c4; cIGZUnknown* c5; cIGZUnknown* c6;
     void LoadCursors();
 };
 #pragma code_seg(".text$0047AE20")

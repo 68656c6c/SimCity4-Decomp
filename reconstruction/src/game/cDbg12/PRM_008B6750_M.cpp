@@ -75,14 +75,10 @@ struct cSvcP_008B6750
 	operator T_008B6750 *() const { return p; }
 };
 #include <new>
+#include "cIMemSvc.h"
 #define VF(t, o) (*(t *)((char *)this + (o)))
-struct cIMemSvc_008B6750 : Fill_008B6750<3>
-{
-	virtual void *Alloc(uint32_t n) = 0;   // 3
-	virtual void Free(void *p) = 0;        // 4
-};
-extern cIMemSvc_008B6750 *gMemSvc8B2;  // 0x00B5C42C (name inferred)
-typedef cSvcP_008B6750<cIMemSvc_008B6750, 0x3ae4beab, 0x3ae4bea3> cMemSvcP;
+extern cIMemSvc *gMemSvc8B2;  // 0x00B5C42C (name inferred)
+typedef cSvcP_008B6750<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP;
 
 __forceinline void FreeNode2(void *p)
 {
@@ -96,7 +92,7 @@ __forceinline void FreeNode2(void *p)
 
 template <int N, class B_008B6750> struct Pad_008B6750 : Pad_008B6750<N - 1, B_008B6750> { virtual void f(Idx_008B6750<N>, B_008B6750 *) = 0; };
 template <class B_008B6750> struct Pad_008B6750<0, B_008B6750> : B_008B6750 {};
-extern cIMemSvc_008B6750 *gMemSvc8B;   // 0x00B5C430 (name inferred)
+extern cIMemSvc *gMemSvc8B;   // 0x00B5C430 (name inferred)
 __forceinline void FreeNode1(void *p)
 {
 	if (!gMemSvc8B)

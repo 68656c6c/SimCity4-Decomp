@@ -1,15 +1,8 @@
 // flags: o1
 #include <map>
 #include "gzcom.h"
+#include "cGridFormatBase.h"
 
-// (a row_009ACE2F/column/cell format: the font first; 0x24 bytes)
-struct cGridFormatBase_009ACE2F
-{
-	cIGZUnknown *font;
-	int32_t colors[6];
-	uint8_t wrap; bool f1D; uint8_t f1E, f1F;
-	int32_t f20;
-};
 // the fixed-size block pool the grid allocates its cells from
 struct cGridPool_009ACE2F
 {
@@ -25,7 +18,7 @@ struct cGridCellEntry_009ACE2F
 	int32_t type;
 	int32_t a, b;
 	uint32_t value;
-	cGridFormatBase_009ACE2F *format;    // +0x10
+	cGridFormatBase *format;    // +0x10
 	void *extra;
 	int32_t c;
 };
@@ -197,8 +190,8 @@ public:
 	char pad_0x4[0x188 - 0x4];
 	int32_t extraKind;                // +0x188, as in the integrated grid files
 	char pad_0x18c[0x19c - 0x18c];
-	cRZSparseMatrix_009ACE2F<cGridFormatBase_009ACE2F *> rowFormats;        // +0x19c
-	cRZSparseMatrix_009ACE2F<cGridFormatBase_009ACE2F *> columnFormats;     // +0x1c0
+	cRZSparseMatrix_009ACE2F<cGridFormatBase *> rowFormats;        // +0x19c
+	cRZSparseMatrix_009ACE2F<cGridFormatBase *> columnFormats;     // +0x1c0
 	cRZSparseMatrix_009ACE2F<cGridCellEntry_009ACE2F *> cells;               // +0x1e4
 };
 

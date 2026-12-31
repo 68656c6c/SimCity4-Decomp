@@ -12,6 +12,7 @@
 #include "cIGZCOM.h"
 #include "cIGZFramework.h"
 #include "cISC4AdviceSubject.h"
+#include "cISC4Occupant.h"
 
 // As cRZAutoRefCount.h, but operator= compares with the member and saves the old pointer only after the test.
 
@@ -60,10 +61,7 @@ public:
 template <class T, class U> inline bool operator==(const cRZListAllocator_00414290<T> &, const cRZListAllocator_00414290<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const cRZListAllocator_00414290<T> &, const cRZListAllocator_00414290<U> &) { return false; }
 
-class cISC4Occupant_00414290 : public cIGZUnknown
-{
-};
-typedef std::list<cISC4Occupant_00414290 *, cRZListAllocator_00414290<cISC4Occupant_00414290 *> > tOccupantList_00414290;
+typedef std::list<cISC4Occupant *, cRZListAllocator_00414290<cISC4Occupant *> > tOccupantList_00414290;
 
 struct cBuildingInfo_00414290
 {
@@ -102,10 +100,10 @@ public:
 	virtual void GetHospitalSystemTotals(cBuildingInfo_00414290 &info, const tBuildingTypes_00414290 &types);      // +0x3c
 	virtual int GetPopulation();                                                        // +0x40
 	virtual void vfn_0x44_00414290(); virtual void vfn_0x48_00414290(); virtual void vfn_0x4c_00414290();
-	virtual void GetOccupantFundingPercentages(cISC4Occupant_00414290 *building, float *local, float *department, bool isEducation);   // +0x50
+	virtual void GetOccupantFundingPercentages(cISC4Occupant *building, float *local, float *department, bool isEducation);   // +0x50
 	virtual void vfn_0x54_00414290(); virtual void vfn_0x58_00414290(); virtual void vfn_0x5c_00414290(); virtual void vfn_0x60_00414290(); virtual void vfn_0x64_00414290();
-	virtual void GetSchoolQueryData_00414290(cISC4Occupant_00414290 *building, cBuildingInfo_00414290 &info);   // +0x68
-	virtual void GetHospitalQueryData_00414290(cISC4Occupant_00414290 *building, cBuildingInfo_00414290 &info);      // +0x6c
+	virtual void GetSchoolQueryData_00414290(cISC4Occupant *building, cBuildingInfo_00414290 &info);   // +0x68
+	virtual void GetHospitalQueryData_00414290(cISC4Occupant *building, cBuildingInfo_00414290 &info);      // +0x6c
 	virtual void vfn_0x70_00414290(); virtual void vfn_0x74_00414290(); virtual void vfn_0x78_00414290(); virtual void vfn_0x7c_00414290(); virtual void vfn_0x80_00414290(); virtual void vfn_0x84_00414290();
 	virtual void vfn_0x88_00414290(); virtual void vfn_0x8c_00414290(); virtual void vfn_0x90_00414290(); virtual void vfn_0x94_00414290(); virtual void vfn_0x98_00414290(); virtual void vfn_0x9c_00414290();
 	virtual void vfn_0xa0_00414290(); virtual void vfn_0xa4_00414290(); virtual void vfn_0xa8_00414290(); virtual void vfn_0xac_00414290(); virtual void vfn_0xb0_00414290(); virtual void vfn_0xb4_00414290();
@@ -163,7 +161,7 @@ public:
 		{ \
 			while (!buildings.empty()) \
 			{ \
-				cISC4Occupant_00414290 *building = buildings.back(); \
+				cISC4Occupant *building = buildings.back(); \
 				simulator->GetOccupantFundingPercentages(building, &localFunding, &departmentFunding, IS_EDUCATION); \
 				if (localFunding < leastFunding) \
 				{ \
@@ -198,9 +196,9 @@ void cSC4AdvisorHQ_00414290::UpdateOccupantVariables()
 	cRZAutoRefCount<cISC4AdviceSubject> link;
 	cRZAutoRefCount<cIGZUnknown> target;
 	// One variable each for all five kinds of building: they keep their stack slots in the original.
-	cISC4Occupant_00414290 *leastFunded;
+	cISC4Occupant *leastFunded;
 	float leastFunding;
-	cISC4Occupant_00414290 *lowestGraded;
+	cISC4Occupant *lowestGraded;
 	float lowestGrade;
 
 	occupantManager->ReleaseOccupantList(buildings);

@@ -20,6 +20,7 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
+#include "cRZCallbackTimer.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -27,7 +28,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -41,17 +41,6 @@ public:
 };
 
 // ---- f31: a small reference-counted notifier (class unknown; vtable 0xAE434C, 7 slots)
-// that owns a cRZCallbackTimer (constructor 0x00932C23, destructor 0x00932AFE).
-class cRZCallbackTimer
-{
-public:
-	cRZCallbackTimer();   // 0x00932C23
-	virtual ~cRZCallbackTimer();   // 0x00932AFE
-	virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4(); virtual void V5(); virtual void V6();
-	virtual void V7();   // slot 7
-protected:
-	uint8_t data[0x28 - 4];
-};
 
 class cNotifierF31 : public cIGZUnknown
 {
@@ -136,7 +125,7 @@ bool cNotifierF31::ClearTarget(uint32_t t)
 	if (t == 0xDEADBEEF || target == t)
 	{
 		target = (uint32_t)-1;
-		timer.V7();
+		timer.Stop();
 		active = false;
 		return Notify(0xE2C7C839, 0, 0);
 	}

@@ -15,7 +15,7 @@ struct cIndexVector
 };
 
 // Device state of the Direct3D 7 driver; its index buffer is filled piece by piece.
-class cDevState
+class cPrimitiveManager
 {
 public:
 	uint16_t *IndexSpace(uint32_t count);
@@ -30,7 +30,7 @@ private:
 
 #pragma code_seg(".text$0088A240")
 // Returns room for count more indices; draws and starts over when the buffer would have to grow beyond its storage.
-uint16_t *cDevState::IndexSpace(uint32_t count)
+uint16_t *cPrimitiveManager::IndexSpace(uint32_t count)
 {
 	if (indexUsed + count > indices.size())
 	{

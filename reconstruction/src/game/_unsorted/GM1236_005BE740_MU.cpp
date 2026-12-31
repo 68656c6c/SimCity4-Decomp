@@ -1,19 +1,13 @@
+#include "gzcom.h"
 // @place 005BE740 ??_G?$tObject_005BE740@$0A@@@QAEPAXI@Z
-class cIUnknown_005BE740
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
 
 struct tAutoPtr_005BE740
 {
 	tAutoPtr_005BE740() : object(0) {}
 	~tAutoPtr_005BE740() { if (object) object->Release(); }
-	tAutoPtr_005BE740 &operator=(cIUnknown_005BE740 *other)
+	tAutoPtr_005BE740 &operator=(cIGZUnknown *other)
 	{
-		cIUnknown_005BE740 *old = object;
+		cIGZUnknown *old = object;
 		if (other != old)
 		{
 			if (other)
@@ -24,7 +18,7 @@ struct tAutoPtr_005BE740
 		}
 		return *this;
 	}
-	cIUnknown_005BE740 *object;
+	cIGZUnknown *object;
 };
 
 // reference counting base, 8 bytes

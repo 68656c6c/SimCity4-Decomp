@@ -5,6 +5,7 @@ typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
 #include <string.h>
 #pragma intrinsic(memset)
+#include "LList.h"
 
 struct WBuf
 {
@@ -14,11 +15,6 @@ struct WBuf
 	void ResizeNotInline(uint32_t n);           // 0x00478AA0
 };
 struct LNode { LNode *next; LNode *prev; void *data; };
-struct LList
-{
-	LNode *head;
-	void clear();   // 0x009A841F
-};
 struct cReset { void Reset(); };     // 0x008982BA
 template <class T> inline const T &Min(const T &a, const T &b) { return a < b ? a : b; }
 
@@ -107,7 +103,6 @@ public:
 	char pad_0x105[0x130 - 0x105];
 	cReset r130;             // +0x130
 };
-
 
 #pragma code_seg(".text$00899D2A")
 // NM 00899D2A draw a string: orig 87 B

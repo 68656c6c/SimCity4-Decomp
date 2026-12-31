@@ -18,10 +18,10 @@ private:
 };
 
 // a base class whose two subclasses differ only in slots 9-11
-class cBase97564D : public cIGZUnknown
+class cGZPersistResourceFactory : public cIGZUnknown
 {
 public:
-	cBase97564D();   // 0x0097564D
+	cGZPersistResourceFactory();   // 0x0097564D
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -38,7 +38,7 @@ protected:
 	uint8_t data[0x10 - 4];
 };
 
-class cClass00436EB4 : public cBase97564D
+class cClass00436EB4 : public cGZPersistResourceFactory
 {
 public:
 	virtual void Unknown09();   // 0x0098419A
@@ -46,7 +46,7 @@ public:
 	virtual void Unknown11();   // 0x009840F5
 };
 
-class cClass42E411C2 : public cBase97564D
+class cClass42E411C2 : public cGZPersistResourceFactory
 {
 public:
 	virtual void Unknown09();   // 0x0098446E

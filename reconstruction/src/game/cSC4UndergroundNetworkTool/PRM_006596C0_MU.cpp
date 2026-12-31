@@ -3,8 +3,7 @@
 #include "gzcom.h"
 #include "cISC4OccupantManager.h"
 #include "cISTETerrain.h"
-
-struct tSolvedCell { uint32_t pieceId; uint8_t rotation; uint32_t cellKey; };
+#include "tSolvedCell.h"
 
 struct tCellPosition { int x, z; };
 // (as in the integrated 0x006258C0)

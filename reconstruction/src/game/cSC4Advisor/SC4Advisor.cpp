@@ -12,39 +12,10 @@
 #include "cRZString.h"
 #include "cIGZCOM.h"
 #include "cIGZIStream.h"
-
-class cIGZOStream;
+#include "cIGZSerializable.h"
+#include "cIGZOStream.h"
 
 cIGZCOM *GZCOM();
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZUnknown &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZSerializable : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream &out) = 0;
-	virtual bool Read(cIGZIStream &in) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
 
 // event subject (location/object) of an advice; only the used slots
                    // 0x00B207C4
@@ -118,6 +89,7 @@ public:
 // (0xA81194), +0x10 cIGZMessageTarget (0xA81184), members from +0x14.
 #include <map>
 #include <list>
+#include "cISCLua.h"
 
 // reference-counting smart pointer with copy semantics (the framework's cRZAutoRefCount
 // as used for containers: copy constructor AddRefs, assignment swaps references)
@@ -296,39 +268,6 @@ public:
 	virtual int32_t GetDay() = 0;                   // +0x68
 };
 extern cISC4Simulator *gSimulator;   // 0x00B43D5C
-
-class cISCLua : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
-	virtual int32_t GetTop() = 0;                   // +0x18
-	virtual void SetTop(int32_t index) = 0;         // +0x1C
-	virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void Pop(int32_t count) = 0;            // +0x2C
-	virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0; virtual void S15() = 0;
-	virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0; virtual void S19() = 0;
-	virtual void S20() = 0; virtual void S21() = 0;
-	virtual int32_t ToSint32(int32_t index) = 0;    // +0x58
-	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0;
-	virtual void S27() = 0; virtual void S28() = 0; virtual void S29() = 0; virtual void S30() = 0;
-	virtual void PushNumber(double value) = 0;      // +0x7C
-	virtual void S32() = 0;
-	virtual void PushString(const char *s) = 0;     // +0x84
-	virtual void S34() = 0; virtual void S35() = 0; virtual void S36() = 0;
-	virtual void GetGlobal(const char *name) = 0;   // +0x94
-	virtual void GetTable(int32_t index) = 0;       // +0x98
-	virtual void S39() = 0; virtual void S40() = 0; virtual void S41() = 0; virtual void S42() = 0;
-	virtual void S43() = 0; virtual void S44() = 0; virtual void S45() = 0; virtual void S46() = 0;
-	virtual void S47() = 0; virtual void S48() = 0; virtual void S49() = 0; virtual void S50() = 0;
-	virtual void S51() = 0; virtual void S52() = 0; virtual void S53() = 0; virtual void S54() = 0;
-	virtual void S55() = 0; virtual void S56() = 0; virtual void S57() = 0; virtual void S58() = 0;
-	virtual void S59() = 0; virtual void S60() = 0; virtual void S61() = 0; virtual void S62() = 0;
-	virtual void S63() = 0;
-	virtual int32_t GetN(int32_t index) = 0;        // +0x100
-	virtual void S65() = 0; virtual void S66() = 0; virtual void S67() = 0; virtual void S68() = 0;
-	virtual void S69() = 0; virtual void S70() = 0; virtual void S71() = 0;
-	virtual bool IsTable(int32_t index) = 0;        // +0x120
-};
 
 // reads the fields of one row of a Lua table (row 0: of the table itself)
 class cTablePropertyReader

@@ -21,136 +21,12 @@
 #include "cIGZPersistDBSegment.h"
 #include "cIGZPersistResource.h"
 #include "cIGZPersistResourceFactory.h"
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(int32_t totalTickFrames);
-	virtual bool OnIdle(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
-};
-
-class cIGZPersistResourceKeyList : public cIGZUnknown
-{
-public:
-	typedef void (*tKeyListIterator)(const cGZPersistResourceKey &key, void *context);
-
-	virtual bool Insert(const cGZPersistResourceKey &key) = 0;
-	virtual bool Insert(const cIGZPersistResourceKeyList &list) = 0;
-	virtual bool Erase(const cGZPersistResourceKey &key) = 0;
-	virtual bool EraseAll() = 0;
-	virtual void EnumKeys(tKeyListIterator fn, void *context) const = 0;
-	virtual bool IsPresent(const cGZPersistResourceKey &key) = 0;
-	virtual uint32_t Size() const = 0;
-	virtual const cGZPersistResourceKey &GetKey(uint32_t index) const = 0;
-};
-
-class cIGZPersistResourceKeyFilter : public cIGZUnknown
-{
-public:
-	virtual bool IsKeyIncluded(const cGZPersistResourceKey &key) = 0;
-};
-
-class cIGZPersistCacheStrategy : public cIGZUnknown
-{
-public:
-	virtual void Init() = 0;
-	virtual void Shutdown() = 0;
-	virtual void SetKeyFilter(cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual cIGZPersistResourceKeyFilter *GetKeyFilter() = 0;
-	virtual bool GetResource(cGZPersistResourceKey const &key, cIGZPersistResource **outPtr) = 0;
-	virtual bool CacheResource(cGZPersistResourceKey const &key, cIGZPersistResource &resource) = 0;
-	virtual bool UncacheResource(cGZPersistResourceKey const &key) = 0;
-	virtual bool HasCachedResource(cGZPersistResourceKey const &key) = 0;
-	virtual bool CanCacheResource(cGZPersistResourceKey const &key) = 0;
-	virtual uint32_t GetCachedResourceList(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual uint32_t GetCachedResourceListForType(cIGZPersistResourceKeyList *list, uint32_t type) = 0;
-	virtual bool OnIdle(uint32_t elapsed) = 0;
-	virtual bool IsGarbageCollectionActive() = 0;
-	virtual void SetGarbageCollectionActive(bool active) = 0;
-	virtual bool ForceGarbageCollection() = 0;
-	virtual void FlushCache() = 0;
-};
-
-class cIGZPersistResourceManager : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2) = 0;
-	virtual bool GetPrivateResource(const cGZPersistResourceKey &key, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2) = 0;
-	virtual bool GetNewResource(const cGZPersistResourceKey &key, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2) = 0;
-	virtual bool GetNewResource(uint32_t type, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2) = 0;
-	virtual bool RegisterResource(const cGZPersistResourceKey &key, cIGZPersistResource &resource) = 0;
-	virtual bool RegisterResource(cIGZPersistResource *resource) = 0;
-	virtual bool UnregisterResource(const cGZPersistResourceKey &key) = 0;
-	virtual bool HasRegisteredResource(const cGZPersistResourceKey &key) = 0;
-	virtual bool Save(const cGZPersistResourceKey &key, cIGZPersistDBSegment *segment) = 0;
-	virtual bool Save(cIGZPersistResourceKeyList *list, cIGZPersistDBSegment *segment) = 0;
-	virtual bool SaveResource(cIGZPersistResource *resource, const cGZPersistResourceKey &key, cIGZPersistDBSegment *segment) = 0;
-	virtual bool TestForKey(const cGZPersistResourceKey &key) = 0;
-	virtual uint32_t GetResourceList(cIGZPersistResourceKeyList **list, cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual uint32_t GetResourceListForType(cIGZPersistResourceKeyList **list, uint32_t type) = 0;
-	virtual uint32_t GetAvailableResourceList(cIGZPersistResourceKeyList **list, cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual uint32_t GetAvailableResourceListForType(cIGZPersistResourceKeyList **list, uint32_t type) = 0;
-	virtual bool RegisterObjectFactory(uint32_t type, uint32_t unknown, cIGZPersistResourceFactory *factory) = 0;
-	virtual bool UnregisterObjectFactory(cIGZPersistResourceFactory *factory) = 0;
-	virtual bool FindObjectFactory(cIGZPersistResource *resource, cIGZPersistResourceFactory **factory) = 0;
-	virtual bool FindObjectFactory(const cGZPersistResourceKey &key, cIGZPersistResourceFactory **factory) = 0;
-	virtual bool FindObjectFactory(uint32_t type, cIGZPersistResourceFactory **factory) = 0;
-	virtual uint32_t GetFactoryCount() = 0;
-	virtual cIGZPersistResourceFactory *GetFactoryByIndex(uint32_t index) = 0;
-	virtual bool RegisterDBSegment(cIGZPersistDBSegment &segment) = 0;
-	virtual bool RegisterDBSegmentFront(cIGZPersistDBSegment &segment) = 0;
-	virtual bool RegisterDBSegmentBack(cIGZPersistDBSegment &segment) = 0;
-	virtual bool UnregisterDBSegment(cIGZPersistDBSegment &segment) = 0;
-	virtual bool TestDBSegment(cIGZPersistDBSegment &segment) = 0;
-	virtual bool FindDBSegment(const cGZPersistResourceKey &key, cIGZPersistDBSegment **segment) = 0;
-	virtual bool FindDBSegment(uint32_t segmentID, cIGZPersistDBSegment **segment) = 0;
-	virtual uint32_t GetSegmentCount() = 0;
-	virtual cIGZPersistDBSegment *GetSegmentByIndex(uint32_t index) = 0;
-	virtual uint32_t EnumerateDBSegments(cIGZPersistDBSegment **segments, uint32_t *count) = 0;
-	virtual void EnumerateDBSegments(bool (__cdecl *callback)(cIGZPersistDBSegment *, void *), void *context) = 0;
-	virtual bool OpenDBRecord(const cGZPersistResourceKey &key, cIGZPersistDBRecord **record, bool writable) = 0;
-	virtual bool CloseDBRecord(const cGZPersistResourceKey &key, cIGZPersistDBRecord **record) = 0;
-	virtual bool AddCacheStrategy(cIGZPersistCacheStrategy *strategy) = 0;
-	virtual bool RemoveCacheStrategy(cIGZPersistCacheStrategy *strategy) = 0;
-	virtual bool IsGarbageCollectionActive() = 0;
-	virtual void SetGarbageCollectionActive(bool active) = 0;
-	virtual bool ForceGarbageCollection() = 0;
-};
+#include "cRZSystemService.h"
+#include "cIGZPersistResourceManager.h"
+#include "cIGZPersistCacheStrategy.h"
+#include "cIGZPersistResourceKeyFilter.h"
+#include "cIGZPersistResourceKeyList.h"
+#include "tTypeTable.h"
 
 // (the two hash tables of the factory bookkeeping: the object factory ids by
 // resource type at +0x3C, the factories by id at +0x28; only lookups are
@@ -174,14 +50,6 @@ struct tFactoryIterator
 
 struct tPair { uint32_t first, second; };
 
-class tTypeTable
-{
-public:
-	tFactoryNode *Find(const uint32_t &type);   // 0x0058EFE0
-	tFactoryIterator Insert(const tPair &pair);    // 0x00974231
-	uint32_t storage[5];
-};
-
 class tFactoryTable
 {
 public:
@@ -202,7 +70,7 @@ public:
 	virtual uint32_t Release();
 
 	virtual bool Shutdown();
-	virtual bool OnIdle(int32_t totalIdleFrames);
+	virtual bool OnIdle(uint32_t totalIdleFrames);
 
 	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2);
 	virtual bool GetPrivateResource(const cGZPersistResourceKey &key, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2);

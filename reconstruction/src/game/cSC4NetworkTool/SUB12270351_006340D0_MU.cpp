@@ -2,6 +2,7 @@
 #include <map>
 #include <hash_set>
 #include "cISC4NetworkOccupant.h"
+#include "tSolvedCell.h"
 
 bool PiecesAreCompatible_006340D0(uint32_t first, uint32_t second);            // 0x00729EC0
 extern const uint32_t gNetworkFlags_006340D0[13];                              // 0x00AA89C4
@@ -48,8 +49,6 @@ struct tSolutionTable_006340D0
 	bool Find(const tCellPattern_006340D0 &pattern, std::vector<tTileInfo_006340D0> **tiles);   // 0x006220D0
 };
 
-struct tSolvedCell_006340D0 { uint32_t pieceId; uint8_t rotation; uint32_t cellKey; };
-
 typedef std::hash_set<unsigned long> CellSet_006340D0;
 
 class cSC4NetworkTool_006340D0
@@ -59,7 +58,7 @@ public:
 	void SolveCells(CellSet_006340D0 &open, CellSet_006340D0 &targets, CellSet_006340D0 &closed, tSolutionTable_006340D0 &solutions, int unused, int network);
 
 	char pad_0x00[0x98];
-	std::vector<tSolvedCell_006340D0> solvedCells;                             // +0x98
+	std::vector<tSolvedCell> solvedCells;                             // +0x98
 };
 
 #pragma code_seg(".text$006340D0")
@@ -109,7 +108,7 @@ void cSC4NetworkTool_006340D0::SolveCells(CellSet_006340D0 &open, CellSet_006340
 				tile->GetCell(x, z, &cellX, &cellZ);
 				if (x == cellX && z == cellZ)
 					coversSelf = true;
-				tSolvedCell_006340D0 cell;
+				tSolvedCell cell;
 				CellSet_006340D0::iterator found;
 				cell.cellKey = (cellZ << 16) + cellX;
 				found = open.find(cell.cellKey);

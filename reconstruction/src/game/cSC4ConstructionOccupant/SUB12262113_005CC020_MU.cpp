@@ -6,30 +6,11 @@
 #include "cS3DVector3.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
+#include "cS3DTransform.h"
 
 // TODO(layout): the two vertex formats the scaffold models use
 struct cScaffoldVertex_005CC020 { float x, y, z, u, v; };      // 20 bytes
 struct cScaffoldVertex16_005CC020 { float x, y, z, w; };      // 16 bytes
-
-struct cS3DTransform_005CC020
-{
-	unsigned char version;   // +0x00
-	unsigned char flags;     // +0x01
-	float rot[9];            // +0x04
-	cS3DVector3 trans;       // +0x28
-	float scale;             // +0x34
-
-	cS3DTransform_005CC020()
-	{
-		rot[0] = 1.0f; rot[3] = 0; rot[6] = 0;
-		rot[1] = 0; rot[4] = 1.0f; rot[7] = 0;
-		rot[2] = 0; rot[5] = 0; rot[8] = 1.0f;
-		scale = 1.0f;
-		trans.x = 0; trans.y = 0; trans.z = 0;
-		flags = 0;
-		version = 0;
-	}
-};
 
 class cS3DTransformable_005CC020
 {
@@ -37,8 +18,8 @@ public:
 	virtual void vfn_0x00_005CC020(); virtual void vfn_0x04_005CC020(); virtual void vfn_0x08_005CC020(); virtual void vfn_0x0c_005CC020();
 	virtual void vfn_0x10_005CC020(); virtual void vfn_0x14_005CC020(); virtual void vfn_0x18_005CC020(); virtual void vfn_0x1c_005CC020();
 	virtual void vfn_0x20_005CC020();
-	virtual void GetTransform(cS3DTransform_005CC020 *out);        // +0x24
-	virtual void SetTransform(const cS3DTransform_005CC020 *t);   // +0x28
+	virtual void GetTransform(cS3DTransform *out);        // +0x24
+	virtual void SetTransform(const cS3DTransform *t);   // +0x28
 };
 
 class cSC4PropModel_005CC020
@@ -144,11 +125,11 @@ void cSC4ConstructionOccupant_005CC020::SetScaffoldHeight(float height)
 	if (crane)
 	{
 		cranePos.y = craneY;
-		cS3DTransform_005CC020 t;
+		cS3DTransform t;
 		crane->GetTransform(&t);
-		t.trans.x = cranePos.x; t.trans.y = cranePos.y; t.trans.z = cranePos.z;
-		t.flags |= 1;
-		t.version++;
+		t.position.x = cranePos.x; t.position.y = cranePos.y; t.position.z = cranePos.z;
+		t.changeFlags |= 1;
+		t.changeCount++;
 		crane->SetTransform(&t);
 	}
 	if (craneVerts)

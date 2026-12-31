@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E2250 { int t; std::string a; std::string b; int x, y, z; };
-extern std::vector<P_007E2250> DAT_00b4e3b4;
-struct K_007E2250 { K_007E2250(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E2250")
-K_007E2250::K_007E2250()
+template <> tPropertyDescription<kIntProperties, 21>::tPropertyDescription()
 {
-    P_007E2250 e;
-    e.t = 21;
-    e.a = "kBuildingLoaderSpeed";
-    e.x = 1; e.y = 0; e.z = 0;
-    DAT_00b4e3b4.push_back(e);
+	tNumberProperty property;
+	property.id = 21;
+	property.name = "kBuildingLoaderSpeed";
+	property.value.integer = 1;
+	property.field_0x20.integer = 0;
+	property.field_0x24.integer = 0;
+	gIntProperties.push_back(property);
 }
 #pragma code_seg()

@@ -12,14 +12,8 @@
 #include "cIGZMessageServer2.h"
 #include "cIGZWin.h"
 #include "cISC4App.h"
-
-class cSLString_004F2140 : public cRZString
-{
-public:
-	cSLString_004F2140(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-private:
-	uint32_t mKey[3];
-};
+#include "cSLString.h"
+#include "cIGZRadio.h"
 
 class cIGZMessage2 : public cIGZUnknown
 {
@@ -82,15 +76,6 @@ public:
 };
 cIGZFrameWork_004F2140 *RZGetFrameWork_004F2140();   // 0x008793EC
 
-class cIGZRadio_004F2140 : public cIGZUnknown
-{
-public:
-	SLOT_004F2140(0x0c) SLOT4_004F2140(0x1) SLOT4_004F2140(0x2) SLOT4_004F2140(0x3) SLOT4_004F2140(0x4) SLOT4_004F2140(0x5) SLOT4_004F2140(0x6) SLOT4_004F2140(0x7)
-	virtual bool GetCurrentSong(cRZString &name) = 0;   // +0x80
-#undef SLOT4
-#undef SLOT
-};
-
 // Holds the radio service for as long as it lives.
 class cRadioPtr_004F2140
 {
@@ -102,10 +87,10 @@ public:
 			frameWork->GetSystemService(0x1d07b39f, 0xe0510260, (void **)&mService_004F2140);
 	}
 	~cRadioPtr_004F2140();   // 0x004EDF00
-	operator cIGZRadio_004F2140 *() const { return mService_004F2140; }
-	cIGZRadio_004F2140 *operator->() const { return mService_004F2140; }
+	operator cIGZRadio *() const { return mService_004F2140; }
+	cIGZRadio *operator->() const { return mService_004F2140; }
 private:
-	cIGZRadio_004F2140 *mService_004F2140;
+	cIGZRadio *mService_004F2140;
 };
 
 struct cSongEntry_004F2140
@@ -200,7 +185,7 @@ inline void UpdateExclusionList_004F2140(int playlist)
 		{
 			if (playListed != songFlags[i])
 			{
-				cRZString title_004F2140(cSLString_004F2140(0x8a635d24, info->songs[i].titleID, true));
+				cRZString title_004F2140(cSLString(0x8a635d24, info->songs[i].titleID, true));
 				info->excludedSongs.push_back(title_004F2140);
 			}
 		}
@@ -395,7 +380,7 @@ bool cSC4AudioPreferencesWinProc_004F2140::HandleControlMessage(uint32_t control
 		if (!GetSelectedRow_004F2140(&row) || !GetSongAtRow_004F2140(&row, &playlist))
 			break;
 		cPlaylistInfo_004F2140 *info = GetPlaylistInfo_004F2140(playlist);
-		cRZString title_004F2140(cSLString_004F2140(0x8a635d24, info->songs[row].titleID, true));
+		cRZString title_004F2140(cSLString(0x8a635d24, info->songs[row].titleID, true));
 		cRZString *path = new cRZString(info->directory + title_004F2140);
 		path->AddRef();
 		cIGZMessage2 *message = new cIGZMessage2();

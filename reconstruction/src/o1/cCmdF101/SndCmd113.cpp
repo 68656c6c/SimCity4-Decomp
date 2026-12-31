@@ -9,8 +9,10 @@
 #include <string>
 #include <new>
 #include "gzcom.h"
-#include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cIGZString.h"
+#include "cRZAutoRefCount.h"
+#include "cSndValue.h"
 template <class T> class cSndRef
 {
 public:
@@ -41,115 +43,24 @@ public:
 	operator T *() const { return p; }
 	T *p;
 };
-class cSndValueBase
-{
-public:
-	virtual ~cSndValueBase() {}
-	virtual bool CopyFrom(const cSndValueBase *other) = 0;
-	virtual bool Assign(const cSndValueBase &other) = 0;
-	virtual void CloneInto(void *buffer) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual uint32_t GetSize() const = 0;
-	virtual uint32_t GetDataSize() const = 0;
-	virtual int Compare(const cSndValueBase &other) const = 0;
-	virtual int Compare2(const cSndValueBase &other) const = 0;
-};
 
-class cSndStringValue : public cSndValueBase
+class cSndStringValue : public cSndValue
 {
 public:
 	cSndStringValue(const cSndStringValue &other);
 	cSndStringValue(const cIGZString &text);
 	cSndStringValue(const char *text);
 	~cSndStringValue();   // 0x0094002A
-	virtual bool CopyFrom(const cSndValueBase *other);
-	virtual bool Assign(const cSndValueBase &other);
+	virtual bool CopyFrom(const cSndValue *other);
+	virtual bool Assign(const cSndValue &other);
 	virtual void CloneInto(void *buffer) const;
 	virtual uint32_t GetType() const;
 	virtual uint32_t GetSize() const;
 	virtual uint32_t GetDataSize() const;
-	virtual int Compare(const cSndValueBase &other) const;
-	virtual int Compare2(const cSndValueBase &other) const;
+	virtual int Compare(const cSndValue &other) const;
+	virtual int Compare2(const cSndValue &other) const;
 private:
 	cSndRef<cIGZString> value;   // +4
-};
-
-// ---- typed values (copy of SndValue.cpp's template, with a value constructor) ----
-class cSndValue
-{
-public:
-	virtual ~cSndValue() {}
-	virtual bool CopyFrom(const cSndValue *other) = 0;
-	virtual bool Assign(const cSndValue &other) = 0;
-	virtual cSndValue *CloneInto(void *buffer) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual uint32_t GetSize() const = 0;
-	virtual uint32_t GetDataSize() const = 0;
-	virtual int Compare(const cSndValue &other) const = 0;
-	virtual int Compare2(const cSndValue &other) const = 0;
-};
-
-template <class T, uint32_t kType> class tSndValue : public cSndValue
-{
-public:
-	tSndValue(T v) : value(v) {}
-	operator const cSndValueBase &() const { return *(const cSndValueBase *)this; }
-	virtual bool CopyFrom(const cSndValue *other)
-	{
-		if (other && other->GetType() == GetType())
-		{
-			value = static_cast<const tSndValue *>(other)->value;
-			return true;
-		}
-		return false;
-	}
-	virtual bool Assign(const cSndValue &other)
-	{
-		if (other.GetType() == GetType())
-		{
-			value = static_cast<const tSndValue &>(other).value;
-			return true;
-		}
-		return false;
-	}
-	virtual cSndValue *CloneInto(void *buffer) const
-	{
-		if (buffer)
-			new (buffer) tSndValue(*this);
-		return (cSndValue *)buffer;
-	}
-	virtual uint32_t GetType() const { return kType; }
-	virtual uint32_t GetSize() const { return sizeof(*this); }
-	virtual uint32_t GetDataSize() const { return GetSize() - 4; }
-	virtual int Compare(const cSndValue &other) const
-	{
-		const char *p = (const char *)&value;
-		const char *end = p + 4;
-		const char *q = (const char *)&static_cast<const tSndValue &>(other).value;
-		for (; p < end; p++, q++)
-		{
-			if (*p < *q)
-				return -1;
-			if (*p > *q)
-				return 1;
-		}
-		return 0;
-	}
-	virtual int Compare2(const cSndValue &other) const
-	{
-		const char *p = (const char *)&value;
-		const char *end = p + 4;
-		const char *q = (const char *)&static_cast<const tSndValue &>(other).value;
-		for (; p < end; p++, q++)
-		{
-			if (*p < *q)
-				return -1;
-			if (*p > *q)
-				return 1;
-		}
-		return 0;
-	}
-	T value;
 };
 
 unsigned long RZHexToULong(const char *hex);             // 0x0090FCEF
@@ -160,7 +71,7 @@ double RZStringToDoubleA(const char *s);                 // 0x0090FC5B
 class cIDestF113 : public cIGZUnknown
 {
 public:
-	virtual bool SetValue(uint32_t *key, const cSndValueBase &value) = 0;   // +0xC
+	virtual bool SetValue(uint32_t *key, const cSndValue &value) = 0;   // +0xC
 };
 // a browser string seen through its virtual slots (ToChar +0x14, CompareTo +0x30)
 class cStrF113

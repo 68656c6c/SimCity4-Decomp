@@ -16,7 +16,7 @@ struct sTag16
 };
 extern std::vector<sTag16> gTags;   // 0x00B62524
 
-class cHtmlParserView
+class cHTMLDocument
 { char pad_0x0[0x194]; unsigned f_0x194; 
 public:
 	void SkipWhite();   // 0x008FE7B8
@@ -25,7 +25,7 @@ bool ClearTags();   // 0x008FF86D
 template class std::vector<sTag16>;
 
 #pragma code_seg(".text$008FE7B8")
-void cHtmlParserView::SkipWhite()
+void cHTMLDocument::SkipWhite()
 {
 	std::string *s = &FLD(std::string, 0x180);
 	while (F90A929(s, f_0x194))

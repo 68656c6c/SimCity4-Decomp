@@ -1,11 +1,6 @@
 // flags: o1
 #include "gzcom.h"
-
-class cTEElem
-{
-public:
-    void Fn9BF530(uint32_t v); // 0x9bf530
-};
+#include "cTEElem.h"
 
 #pragma code_seg(".text$009BFABB")
 uint32_t Fn9BFABB(cTEElem *p, uint32_t count, uint32_t v)

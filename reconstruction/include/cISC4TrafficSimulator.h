@@ -13,7 +13,7 @@ template <class T> class cISC4SimGrid;
 class cISCPropertyHolder;
 struct FerryRouteInfo;
 template <class T> class SC4CellRegion;
-class SC4Percentage;
+struct SC4Percentage;
 template <class T> struct SC4Rect;
 struct TransitSwitchQueryData;
 

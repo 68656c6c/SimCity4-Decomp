@@ -7,12 +7,14 @@
 #include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
 #include "gzcom.h"
+#include "cS3DVector2.h"
+#include "cISTETerrain.h"
+#include "cISCPropertyHolder.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 
-struct cS3DVector2 { float x, z; };
 struct cTextureSize { unsigned int width, height; };
 
 class cIGZTexture : public cIGZUnknown
@@ -30,7 +32,6 @@ public:
 	virtual void SetDecalFlags(int id, int flags);                                   // +0x44
 	virtual void SetDecalColor(int id, const cS3DVector3 &color);                    // +0x48
 };
-class cISTETerrain { public: V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };     // +0x34
 struct cSC4ViewInfo { int pad_0x00[6]; long zoom; };
 class cISC4View { public: V4 V4 V1 V1 virtual cSC4ViewInfo *GetInfo(); };                    // +0x28
 extern cISTETerrain *gTerrain;
@@ -39,7 +40,6 @@ extern cISC4OccupantManager *gOccupantManager;
 extern float gDecalHeights[][4];
 
 class cISC4TextDecalOccupant : public cIGZUnknown {};
-class cISCPropertyHolder : public cIGZUnknown {};
 class cSC4Occupant : public cISCPropertyHolder, public cIGZSerializable, public cISC4Occupant
 {
 public:
@@ -89,12 +89,12 @@ void cSC4TextDecalOccupant::UpdateDecal()
 		width = (float)dimensions.width / (float)dimensions.height * size * 16.0f;
 		float halfWidth = width * 0.5f;
 		float halfDepth = size * 8.0f;
-		float altitude = gTerrain->GetAltitude(position.x, position.z);
+		float altitude = gTerrain->GetAltitude(position.x, position.y);
 		if (orientation == 0)
 			std::swap(halfWidth, halfDepth);
 		float height = gDecalHeights[gView->GetInfo()->zoom][orientation];
-		boundsMin.Set(position.x - halfWidth, altitude - 0.1f, position.z - halfDepth);
-		boundsMax.Set(position.x + halfWidth, altitude + 0.1f, position.z + halfDepth);
+		boundsMin.Set(position.x - halfWidth, altitude - 0.1f, position.y - halfDepth);
+		boundsMax.Set(position.x + halfWidth, altitude + 0.1f, position.y + halfDepth);
 		decalId = decals->AddDecal(texture, position, width, height);
 		if (decalId != -1)
 		{

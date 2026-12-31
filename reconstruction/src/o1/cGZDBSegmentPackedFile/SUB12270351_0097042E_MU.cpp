@@ -17,6 +17,9 @@
 #include "cIGZPersistDBSegment.h"
 #include "cIGZPersistResourceKeyFilter.h"
 #include "cIGZPersistResourceKeyList.h"
+#include "tDBPFHeader.h"
+#include "tHoleSetD.h"
+#include "tU32Set.h"
 
 typedef void *HANDLE;
 
@@ -24,7 +27,7 @@ class cIGZPersistDBRecord_0097042E : public cIGZUnknown
 {
 public:
 	virtual void GetKey_0097042E(cGZPersistResourceKey &key) = 0;
-	virtual uint32_t GetAccessFlags_0097042E() = 0;
+	virtual uint32_t GetAccessFlags() = 0;
 	virtual bool Close() = 0;
 };
 
@@ -175,7 +178,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual void GetKey_0097042E(cGZPersistResourceKey &key);
-	virtual uint32_t GetAccessFlags_0097042E();
+	virtual uint32_t GetAccessFlags();
 	virtual bool Close();
 	static void *operator new(size_t) { return gRecPool_0097042E.Allocate(); }
 	uint8_t unknown08[0x38];
@@ -200,33 +203,6 @@ typedef std::hash_map<cGZPersistResourceKey, uint32_t, ResourceKeyHash_0097042E>
 typedef std::hash_map<KeyTGI_0097042E, tRecordSpan_0097042E, KeyTGIHash_0097042E> tRecordIndex_0097042E;
 typedef std::multimap<cGZPersistResourceKey, tRecShell_0097042E *> tOpenRecordMap_0097042E;
 
-struct tU32Set_0097042E
-{
-	tU32Set_0097042E();                                              // 0x0060EE30
-	~tU32Set_0097042E();                                             // 0x0058F3A0
-	void Clear();                                           // 0x008EBA60
-	uint32_t storage[5];
-};
-
-struct tHoleSetD_0097042E
-{
-	tHoleSetD_0097042E();                                            // 0x0092E6C9
-	~tHoleSetD_0097042E();                                           // 0x0096F116
-	void Clear();                                           // 0x0096ED93
-	uint32_t storage[3];
-};
-
-struct tDBPFHeader_0097042E
-{
-	tDBPFHeader_0097042E();   // 0x0096D8BC
-	uint32_t signature, majorVersion, minorVersion, currentUserVersionMajor, currentUserVersionMinor;
-	uint32_t reserved0, timestampCreated, timestampModified, indexMajorVersion;
-	uint32_t indexEntryCount, indexRecordOffset, indexTableSize;
-	uint32_t holeEntryCount, holeRecordOffset, holeRecordSize;
-	uint32_t indexMinorVersion, indexTableOffset;
-	char reserved1[28];
-};
-
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile, public cGZPersistDBSegment_0097042E
 {
 public:
@@ -241,9 +217,9 @@ public:
 	virtual cIGZPersistDBSegment *AsIGZPersistDBSegment();
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual uint32_t GetFileStartingOffset();
+	virtual uint32_t GetFileStartingOffset() const;
 	virtual bool SetFileStartingOffset(uint32_t offset);
-	virtual void GetPath(cIGZString &path);
+	virtual void GetPath(cIGZString &path) const;
 	virtual bool SetPath(cIGZString const &path);
 	virtual void GetCurrentUserVersion(uint32_t &majorVersion, uint32_t &minorVersion);
 	virtual void GetNextUserVersion(uint32_t &majorVersion, uint32_t &minorVersion);
@@ -276,15 +252,15 @@ public:
 	virtual bool GetFreeSpaceMetrics(uint32_t &unknown1, uint32_t &unknown2);
 
 	// the cGZPersistDBSegment_0097042E base's methods that are overridden
-	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen);
+	virtual bool Init(uint32_t segmentID, const cIGZString &path, bool allowOpen);
 	virtual bool Open(bool readable, bool writable);
 	virtual bool IsOpen() const;
 	virtual bool Close();
 	virtual bool Flush();
-	virtual uint32_t GetSegmentID_0097042E() const;
-	virtual bool SetSegmentID_0097042E(uint32_t const &id);
-	virtual uint32_t GetRecordCount_0097042E(cIGZPersistResourceKeyFilter *filter);
-	virtual uint32_t GetResourceKeyList_0097042E(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter);
+	virtual uint32_t GetSegmentID() const;
+	virtual bool SetSegmentID(const uint32_t &id);
+	virtual uint32_t GetRecordCount(cIGZPersistResourceKeyFilter *filter);
+	virtual uint32_t GetResourceKeyList(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter);
 	virtual void FinalRelease_0097042E();
 	virtual bool DoTestForRecord_0097042E(cGZPersistResourceKey const &key);
 	virtual int32_t DoGetRecordSize(cGZPersistResourceKey const &key);
@@ -347,21 +323,21 @@ protected:
 	uint32_t nextUserVersionMinor;        // +0xD0
 	uint32_t unknownD4;                   // +0xD4
 	tOpenRecordMap_0097042E openRecords;          // +0xD8
-	tDBPFHeader_0097042E header;                   // +0xE4
+	tDBPFHeader header;                   // +0xE4
 	int32_t holeUseFlags;                 // +0x144
 	float holeCompactionMinimumRatio;     // +0x148
-	tHoleSetD_0097042E holes;                      // +0x14C
+	tHoleSetD holes;                      // +0x14C
 	bool holesChanged;                    // +0x158
 	uint8_t unknown159;                   // +0x159
 	bool countingEnabled;                 // +0x15A
 	uint8_t unknown15B;                   // +0x15B
-	tU32Set_0097042E usedTypes;                    // +0x15C
-	tU32Set_0097042E usedGroups;                   // +0x170
+	tU32Set usedTypes;                    // +0x15C
+	tU32Set usedGroups;                   // +0x170
 	bool compressedRecordsChanged;        // +0x184
 	bool compressAllRecords;              // +0x185
 	uint8_t unknown186[2];                // +0x186
-	tU32Set_0097042E compressedTypes;              // +0x188
-	tU32Set_0097042E compressedGroups;             // +0x19C
+	tU32Set compressedTypes;              // +0x188
+	tU32Set compressedGroups;             // +0x19C
 	tCompressedValueTable_0097042E compressedRecords;   // +0x1B0
 	void *buffer1C4;                      // +0x1C4
 };

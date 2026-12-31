@@ -6,8 +6,8 @@
 #include "cISCPropertyHolder.h"
 #include <string>
 #include "cRZRect.h"
+#include "cGZPersistResourceKey.h"
 
-struct cGZPersistResourceKey { uint32_t type, group, instance; };
 class cISCPropertyList_0066A590 : public cIGZUnknown {
 public:
 	virtual uint32_t GetPropertyCount();                          // +0x0c

@@ -13,15 +13,8 @@
 #include "cIGZWinSpinner.h"
 #include "cISC4City.h"
 #include "cISC4Simulator.h"
-
-// a localized string: a cRZString with its resource key
-class cSLString_00765C30 : public cRZString
-{
-public:
-	cSLString_00765C30(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-private:
-	uint32_t mKey[3];
-};
+#include "cSLString.h"
+#include "cISC4View3DWin.h"
 
 struct cLoanInfo_00765C30   // 0x20 bytes
 {
@@ -69,15 +62,9 @@ public:
 	virtual void vfn_0x1C_00765C30(); virtual void vfn_0x20_00765C30(); virtual void vfn_0x24_00765C30();
 	virtual void BeginModal(cIGZWin *window, bool pause);   // +0x28
 };
-class cISC4View3DWin_00765C30
-{
-public:
-	virtual void vfn_0x00_00765C30(); virtual uint32_t AddRef(); virtual uint32_t Release();
-	virtual cIGZWin *AsIGZWin();   // +0x0C
-};
 extern cISC4Simulator *gpSimulator_00765C30;   // 0x00B43D5C
 extern cModalWindowHost_00765C30 *gpModalControl_00765C30;             // 0x00B43CE0
-extern cISC4View3DWin_00765C30 *gpView3DWin_00765C30;           // 0x00B43DC4
+extern cISC4View3DWin *gpView3DWin_00765C30;           // 0x00B43DC4
 cIGZWinMgr *RZGetWindowManager_00765C30();              // 0x00913C46
 
 class cSC4BudgetUIWinProc_00765C30
@@ -116,10 +103,10 @@ void cSC4BudgetUIWinProc_00765C30::DisplayLoanWindow()
 	if (!mBudget)
 		mBudget = gpCity_00765C30->GetBudgetSimulator();
 	if (!mShowPerYear)
-		window->GetChildWindowFromIDRecursive(0x0a4c34be)->SetCaption(cSLString_00765C30(0x6a3ff01c, 0x8a569bd2, true));
+		window->GetChildWindowFromIDRecursive(0x0a4c34be)->SetCaption(cSLString(0x6a3ff01c, 0x8a569bd2, true));
 	else
 	{
-		window->GetChildWindowFromIDRecursive(0x0a4c34be)->SetCaption(cSLString_00765C30(0x6a3ff01c, 0x4a569ce4, true));
+		window->GetChildWindowFromIDRecursive(0x0a4c34be)->SetCaption(cSLString(0x6a3ff01c, 0x4a569ce4, true));
 		multiplier = 12;
 	}
 
@@ -174,7 +161,7 @@ void cSC4BudgetUIWinProc_00765C30::DisplayLoanWindow()
 	cRZString termText;
 	uint32_t years = mBudget->GetLoanTimeInMonths() / 12;
 	uint32_t months = mBudget->GetLoanTimeInMonths() - years * 12;
-	termText.Sprintf(cSLString_00765C30(0x6a3ff01c, 0xea569d4b, true).ToChar(), years, months);
+	termText.Sprintf(cSLString(0x6a3ff01c, 0xea569d4b, true).ToChar(), years, months);
 	window->GetChildWindowFromIDRecursive(0x0a4c34db)->SetCaption(termText);
 
 	int totalPayment = 0;
@@ -188,7 +175,7 @@ void cSC4BudgetUIWinProc_00765C30::DisplayLoanWindow()
 		if (i >= mFirstLoan && row < 4)
 		{
 			cRZString text;
-			text.Sprintf(cSLString_00765C30(0x6a3ff01c, 0xea569d4b, true).ToChar(), mLoans[i].years, mLoans[i].months);
+			text.Sprintf(cSLString(0x6a3ff01c, 0xea569d4b, true).ToChar(), mLoans[i].years, mLoans[i].months);
 			window->GetChildWindowFromIDRecursive(0x4a4c33ad + row)->SetCaption(text);
 			SetFormattedAmountInTextControl_00765C30(0x8a4c33d0 + row, mLoans[i].amount);
 			SetFormattedAmountInTextControl_00765C30(0x0a4c3405 + row, mLoans[i].balance);
@@ -228,7 +215,7 @@ void cSC4BudgetUIWinProc_00765C30::DisplayLoanWindow()
 	RZGetWindowManager_00765C30()->DoModalWin(dialog_00765C30);
 	if (dialog_00765C30->GetFlag(1))
 		RemoveLoanWindow_00765C30();
-	cISC4View3DWin_00765C30 *view = gpView3DWin_00765C30;
+	cISC4View3DWin *view = gpView3DWin_00765C30;
 	RZGetWindowManager_00765C30()->GZSetFocus(view->AsIGZWin());
 	gpModalControl_00765C30->EndModal(dialog_00765C30);
 }

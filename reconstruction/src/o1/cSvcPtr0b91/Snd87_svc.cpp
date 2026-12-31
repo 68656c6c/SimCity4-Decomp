@@ -14,12 +14,6 @@ template <> struct Fill<0> {};
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
 IFACE(S1v, 1, void, ());
-struct cIGZUnknownLike91
-{
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 IFACE(S14v, 14, void, ());
 IFACE(S12f, 12, void, (float));
 IFACE(S14f, 14, void, (float));
@@ -29,7 +23,7 @@ IFACE(S38b, 38, bool, ());
 
 struct sStr91 { sStr91 &assign(const char *first, const char *last); };   // 0x0044D3A0
 extern float gSndTab91[];   // 0x00B11DE0 (index 1..10)
-extern cIGZUnknownLike91 *gSnd91A0;   // 0x00B540A0
+extern cIGZUnknown *gSnd91A0;   // 0x00B540A0
 
 IFACE(S2v, 2, void, ());
 
@@ -47,7 +41,7 @@ struct cSvcPtr0b91
 	cSvcPtr0b91();      // 0x00878B28
 	~cSvcPtr0b91();     // 0x00878B4D (EH)
 };
-IFACE(S5r, 5, cIGZUnknownLike91 *, ());
+IFACE(S5r, 5, cIGZUnknown *, ());
 
 struct SvcB91
 {

@@ -15,18 +15,14 @@
 #include "cIGZSerializable.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISC4Demolition.h"
+#include "tCellRect.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4LotConfiguration.h"
+#include "cISC4ZoneManager.h"
+#include "cISTETerrain.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope; the shared header has no copy constructor.
 
-// cell rectangle, bounds, bit map and region as in submissions/merge/004DB240.cpp
-struct tCellRect_004DD780
-{
-	int left, top, right, bottom;
-	tCellRect_004DD780() {}
-	tCellRect_004DD780(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	int Width() const { return right - left + 1; }
-	int Height() const { return bottom - top + 1; }
-};
 // One bit per cell, a column of 32-bit words for each x.
 class cRZCellMapBool_004DD780
 {
@@ -50,7 +46,7 @@ class cSC4CellRegion_004DD780
 {
 public:
 	static void *operator new(size_t size);             // 0x5E55E0
-	cSC4CellRegion_004DD780(const tCellRect_004DD780 &bounds, bool fill) : mBounds(bounds), mCells_004DD780(bounds.Width(), bounds.Height(), fill) {}
+	cSC4CellRegion_004DD780(const tCellRect &bounds, bool fill) : mBounds(bounds), mCells_004DD780(bounds.Width(), bounds.Height(), fill) {}
 	bool Contains(int x, int z) const
 	{
 		uint32_t column = x - mBounds.left, row = z - mBounds.top;
@@ -64,40 +60,26 @@ public:
 		mCells_004DD780.SetValue(column, row, value);
 	}
 
-	tCellRect_004DD780 mBounds;
+	tCellRect mBounds;
 	cRZCellMapBool_004DD780 mCells_004DD780;
 };
 
 #define SLOT_004DD780(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 #define SLOT4_004DD780(n) SLOT_004DD780(n##0) SLOT_004DD780(n##4) SLOT_004DD780(n##8) SLOT_004DD780(n##c)
-class cISC4Occupant_004DD780
-{
-public:
-	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT_004DD780(30) SLOT_004DD780(34)
-	virtual bool CanRemove(int flag);                   // +0x38
-	SLOT_004DD780(3c) SLOT4_004DD780(4) SLOT4_004DD780(5) SLOT4_004DD780(6) SLOT4_004DD780(7)
-	virtual bool IsFlagSet(int flag);                   // +0x80
-};
 class cISC4BuildingOccupant_004DD780 : public cIGZUnknown
 {
 public:
-	virtual cISC4Occupant_004DD780 *AsOccupant();
+	virtual cISC4Occupant *AsOccupant();
 	SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT_004DD780(30) SLOT_004DD780(34)
 	virtual bool vfn_0x38(int flag);
-};
-class cISC4LotConfiguration_004DD780
-{
-public:
-	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT_004DD780(30) SLOT_004DD780(34) SLOT_004DD780(38)
-	virtual bool IsCompatibleWithZoneType(int zoneType);    // +0x3c
 };
 class cISC4Lot_004DD780 : public cIGZUnknown
 {
 public:
 	SLOT_004DD780(0c) SLOT4_004DD780(1) SLOT_004DD780(20)
-	virtual cISC4LotConfiguration_004DD780 *GetLotConfiguration();  // +0x24
+	virtual cISC4LotConfiguration *GetLotConfiguration();  // +0x24
 	SLOT_004DD780(28) SLOT_004DD780(2c) SLOT_004DD780(30) SLOT_004DD780(34)
-	virtual void GetBoundingRect(tCellRect_004DD780 &bounds);          // +0x38
+	virtual void GetBoundingRect(tCellRect &bounds);          // +0x38
 	SLOT_004DD780(3c) SLOT4_004DD780(4) SLOT4_004DD780(5) SLOT4_004DD780(6) SLOT_004DD780(70) SLOT_004DD780(74) SLOT_004DD780(78)
 	virtual uint32_t GetZoneType();                     // +0x7c
 	SLOT4_004DD780(8) SLOT4_004DD780(9) SLOT4_004DD780(a) SLOT4_004DD780(b)
@@ -106,21 +88,11 @@ public:
 typedef std::list<cRZAutoRefCount<cISC4Lot_004DD780> > tLotList_004DD780;
 typedef std::set<cRZAutoRefCount<cISC4Lot_004DD780> > tLotSet_004DD780;
 
-class cISC4NetworkOccupant_004DD780
-{
-public:
-	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT4_004DD780(3) SLOT4_004DD780(4) SLOT_004DD780(50) SLOT_004DD780(54)
-	virtual bool IsOfType(int kind);                    // +0x58
-	SLOT_004DD780(5c) SLOT4_004DD780(6) SLOT4_004DD780(7) SLOT4_004DD780(8) SLOT4_004DD780(9) SLOT4_004DD780(a) SLOT4_004DD780(b)
-	virtual cISC4Occupant_004DD780 *AsOccupant();           // +0xc0
-	SLOT_004DD780(c4) SLOT_004DD780(c8) SLOT_004DD780(cc) SLOT4_004DD780(d) SLOT4_004DD780(e) SLOT_004DD780(f0) SLOT_004DD780(f4) SLOT_004DD780(f8)
-	virtual __int64 GetCostOfDemolition();              // +0xfc
-};
 class cISC4TrafficNetwork_004DD780
 {
 public:
 	SLOT4_004DD780(0) SLOT4_004DD780(1)
-	virtual cISC4NetworkOccupant_004DD780 *FindNetworkTile(int x, int z, uint32_t networks, bool a);   // +0x20
+	virtual cISC4NetworkOccupant *FindNetworkTile(int x, int z, uint32_t networks, bool a);   // +0x20
 };
 class cISC4LandfillDeveloper_004DD780
 {
@@ -147,15 +119,7 @@ class cISC4LotDeveloper_004DD780
 {
 public:
 	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT4_004DD780(3) SLOT4_004DD780(4) SLOT4_004DD780(5) SLOT4_004DD780(6) SLOT_004DD780(70)
-	virtual float GetAreaSlope(const tCellRect_004DD780 &cells, bool a);   // +0x74
-};
-class cISTETerrain_004DD780
-{
-public:
-	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT4_004DD780(3) SLOT4_004DD780(4) SLOT4_004DD780(5) SLOT4_004DD780(6) SLOT_004DD780(70) SLOT_004DD780(74)
-	SLOT_004DD780(78) SLOT_004DD780(7c) SLOT_004DD780(80) SLOT_004DD780(84)
-	virtual bool CellHasWater(int x, int z);        // +0x88
-	SLOT_004DD780(8c)
+	virtual float GetAreaSlope(const tCellRect &cells, bool a);   // +0x74
 };
 class cISC4BuildingDevelopmentSimulator_004DD780
 {
@@ -222,8 +186,7 @@ struct tZonedCell_004DD780
 	tZonedCell_004DD780(uint8_t oldZoneType_, int16_t x_, int16_t z_) : oldZoneType(oldZoneType_), x(x_), z(z_) {}
 };
 
-class cISC4ZoneManager_004DD780 : public cIGZUnknown {};
-class cSC4ZoneManager_004DD780 : public cISC4ZoneManager_004DD780, public cIGZMessageTarget2, public cIGZSerializable
+class cSC4ZoneManager_004DD780 : public cISC4ZoneManager, public cIGZMessageTarget2, public cIGZSerializable
 {
 public:
 	// types without a known name are called after their number; a lot of type 11, 12 or 15 cannot be zoned over, type 12 may be put on water
@@ -238,7 +201,7 @@ private:
 	cIGZMessageServer2 *mMessageServer;                 // +0x18
 	cISC4City_004DD780 *mCity;                 // +0x1c
 	cISC4OccupantManager_004DD780 *mOccupantManager;                 // +0x20
-	cISTETerrain_004DD780 *mTerrain;                 // +0x24
+	cISTETerrain *mTerrain;                 // +0x24
 	uint32_t field_0x28;
 	cISC4BudgetSimulator *mBudget;                 // +0x2c
 	char pad_0x030[0x48 - 0x30];
@@ -294,7 +257,7 @@ bool cSC4ZoneManager_004DD780::PlaceZone(cSC4CellRegion_004DD780 &region, uint32
 				if (oldZoneType >= kZoneTypeCount)
 					oldZoneType = kZoneNone;
 
-				cISC4NetworkOccupant_004DD780 *network = trafficNetwork->FindNetworkTile(x, z, 0x1f4f, true);
+				cISC4NetworkOccupant *network = trafficNetwork->FindNetworkTile(x, z, 0x1f4f, true);
 				if (network && network->AsOccupant()->IsFlagSet(1) && zoneType != kZoneType14)
 				{
 					if (zoneType != kZoneNone)
@@ -320,7 +283,7 @@ bool cSC4ZoneManager_004DD780::PlaceZone(cSC4CellRegion_004DD780 &region, uint32
 					}
 				}
 				if (test && zoneType != kZoneNone && zoneType != kZoneType15
-					&& DAT_00b43d68_004DD780->GetLotDeveloper()->GetAreaSlope(tCellRect_004DD780(x, z, x, z), true) > mMaximumSlope[zoneType])
+					&& DAT_00b43d68_004DD780->GetLotDeveloper()->GetAreaSlope(tCellRect(x, z, x, z), true) > mMaximumSlope[zoneType])
 				{
 					region.SetCell(x, z, false);
 					continue;
@@ -330,7 +293,7 @@ bool cSC4ZoneManager_004DD780::PlaceZone(cSC4CellRegion_004DD780 &region, uint32
 				{
 					if (wholeLotsOnly)
 					{
-						tCellRect_004DD780 bounds;
+						tCellRect bounds;
 						lot->GetBoundingRect(bounds);
 						if (bounds.left < region.mBounds.left || bounds.right > region.mBounds.right
 							|| bounds.top < region.mBounds.top || bounds.bottom > region.mBounds.bottom)
@@ -357,7 +320,7 @@ bool cSC4ZoneManager_004DD780::PlaceZone(cSC4CellRegion_004DD780 &region, uint32
 						region.SetCell(x, z, false);
 						continue;
 					}
-					cISC4LotConfiguration_004DD780 *configuration = lot->GetLotConfiguration();
+					cISC4LotConfiguration *configuration = lot->GetLotConfiguration();
 					if (configuration && (!configuration->IsCompatibleWithZoneType(zoneType) || zoneType == kZoneNone))
 					{
 						cISC4BuildingOccupant_004DD780 *occupant = lot->GetBuilding();

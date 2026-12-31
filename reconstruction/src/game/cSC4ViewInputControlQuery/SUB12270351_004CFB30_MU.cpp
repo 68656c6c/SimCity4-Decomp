@@ -3,16 +3,7 @@
 #include <string>
 #include "cRZString.h"
 #include "cISC4Lot.h"
-
-// A string from the localized text resources.
-class cSLString_004CFB30 : public cRZString
-{
-public:
-	cSLString_004CFB30(uint32_t group, uint32_t instance, int flag);   // 0x00603580
-
-private:
-	uint32_t type, group, instance;
-};
+#include "cSLString.h"
 
 struct cTrafficTrip_004CFB30
 {
@@ -69,13 +60,13 @@ void __stdcall GetTravelVolumeText_004CFB30(cISC4Lot *occupant, cRZString &text)
 					cRZString line;
 					if (!text.empty())
 						text += "\n";
-					line.Sprintf("%s: %d", cSLString_004CFB30(0xea5524eb, kTravelTypeNames_004CFB30[i], 1).Data(), volumes[i]);
+					line.Sprintf("%s: %d", cSLString(0xea5524eb, kTravelTypeNames_004CFB30[i], 1).Data(), volumes[i]);
 					text += line;
 				}
 			}
 
 			if (text.empty())
-				text = cSLString_004CFB30(0xea5524eb, 0x2baab5c0, 1);
+				text = cSLString(0xea5524eb, 0x2baab5c0, 1);
 		}
 	}
 }

@@ -1,4 +1,4 @@
-// nSGLDX7::cDevState: draw user-memory primitives, used by 0x00889E00 for vertices too large
+// nSGLDX7::cPrimitiveManager: draw user-memory primitives, used by 0x00889E00 for vertices too large
 // to queue (names inferred; probably cPrimitiveManager::DrawPrimsImmediate in the Mac build). The vertices are normally
 // interleaved in the layout of the vertex format; when the caller's stride differs from the format's
 // own, the same block is described to Direct3D as strided data.
@@ -50,7 +50,7 @@ public:
 	virtual long __stdcall DrawIndexedPrimitiveStrided(uint32_t type, uint32_t fvf, D3DDRAWPRIMITIVESTRIDEDDATA_00889450 *data, uint32_t count, uint16_t *indices, uint32_t indexCount, uint32_t flags) = 0;
 };
 
-class cDevState_00889450
+class cPrimitiveManager_00889450
 {
 public:
 	long DrawUserPrimitive(uint32_t fvf, uint32_t formatStride, uint32_t type, int stride, uint32_t count, const void *vertices, uint32_t indexCount, uint16_t *indices);
@@ -60,7 +60,7 @@ private:
 };
 
 #pragma code_seg(".text$00889450")
-long cDevState_00889450::DrawUserPrimitive(uint32_t fvf, uint32_t formatStride, uint32_t type, int stride, uint32_t count, const void *vertices, uint32_t indexCount, uint16_t *indices)
+long cPrimitiveManager_00889450::DrawUserPrimitive(uint32_t fvf, uint32_t formatStride, uint32_t type, int stride, uint32_t count, const void *vertices, uint32_t indexCount, uint16_t *indices)
 {
 	if (stride != formatStride)
 	{

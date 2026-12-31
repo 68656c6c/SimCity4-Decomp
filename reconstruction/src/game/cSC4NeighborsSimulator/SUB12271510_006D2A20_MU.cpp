@@ -6,6 +6,11 @@
 #include "cIGZFramework.h"
 #include "cISC4App.h"
 #include "cISC4BudgetSimulator.h"
+#include "cISC4PowerSimulator.h"
+#include "cISC4HistoryWarehouse.h"
+#include "cISC4LineItem.h"
+#include "cISC4City.h"
+#include "cISC4DepartmentBudget.h"
 
 class cIGZString;
 class cRZTime_006D2A20;
@@ -142,7 +147,7 @@ class cISC4NeighborDeal_006D2A20 : public cIGZUnknown
 public:
 	virtual void vfn_0x0C_006D2A20(); virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20(); virtual void vfn_0x18_006D2A20();
 	virtual void vfn_0x1C_006D2A20();
-	virtual uint32_t GetType();   // +0x20
+	virtual int32_t GetType();   // +0x20
 	virtual void vfn_0x24_006D2A20(); virtual void vfn_0x28_006D2A20(); virtual void vfn_0x2C_006D2A20(); virtual void vfn_0x30_006D2A20();
 	virtual void vfn_0x34_006D2A20(); virtual void vfn_0x38(); virtual void vfn_0x3C_006D2A20(); virtual void vfn_0x40_006D2A20();
 	virtual void vfn_0x44_006D2A20(); virtual void vfn_0x48_006D2A20(); virtual void vfn_0x4C_006D2A20(); virtual void vfn_0x50_006D2A20();
@@ -188,67 +193,12 @@ public:
 };
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, ListAlloc_006D2A20<cRZAutoRefCount<cISC4RegionalCity> > > RegionalCityList_006D2A20;
 
-class cISC4LineItem_006D2A20
-{
-public:
-	virtual void vfn_0x00_006D2A20(); virtual void vfn_0x04_006D2A20(); virtual void vfn_0x08_006D2A20(); virtual void vfn_0x0C_006D2A20();
-	virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20(); virtual void vfn_0x18_006D2A20(); virtual void vfn_0x1C_006D2A20();
-	virtual void vfn_0x20_006D2A20(); virtual void vfn_0x24_006D2A20();
-	virtual int64_t GetFullExpenses();   // +0x28
-};
-class cISC4DepartmentBudget
-{
-public:
-	virtual void vfn_0x00_006D2A20(); virtual void vfn_0x04_006D2A20(); virtual void vfn_0x08_006D2A20(); virtual void vfn_0x0C_006D2A20();
-	virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20(); virtual void vfn_0x18_006D2A20(); virtual void vfn_0x1C_006D2A20();
-	virtual void vfn_0x20_006D2A20(); virtual void vfn_0x24_006D2A20(); virtual void vfn_0x28_006D2A20(); virtual void vfn_0x2C_006D2A20();
-	virtual void vfn_0x30_006D2A20(); virtual void vfn_0x34_006D2A20(); virtual void vfn_0x38();
-	virtual int64_t GetTotalExpenses();   // +0x3C
-	virtual void vfn_0x40_006D2A20(); virtual void vfn_0x44_006D2A20(); virtual void vfn_0x48_006D2A20(); virtual void vfn_0x4C_006D2A20();
-	virtual cISC4LineItem_006D2A20 *GetLineItem(uint32_t purpose);   // +0x50
-};
-class cISC4HistoryWarehouse_006D2A20
-{
-public:
-	virtual void vfn_0x00_006D2A20(); virtual void vfn_0x04_006D2A20(); virtual void vfn_0x08_006D2A20(); virtual void vfn_0x0C_006D2A20();
-	virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20(); virtual void vfn_0x18_006D2A20(); virtual void vfn_0x1C_006D2A20();
-	virtual void vfn_0x20_006D2A20(); virtual void vfn_0x24_006D2A20(); virtual void vfn_0x28_006D2A20(); virtual void vfn_0x2C_006D2A20();
-	virtual void RecordHistoryData(uint32_t record, int value);   // +0x30
-};
-class cISC4City_006D2A20
-{
-public:
-	virtual void vfn_0x00_006D2A20(); virtual void vfn_0x04_006D2A20(); virtual void vfn_0x08_006D2A20(); virtual void vfn_0x0C_006D2A20();
-	virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20(); virtual void vfn_0x18_006D2A20(); virtual void vfn_0x1C_006D2A20();
-	virtual void vfn_0x20_006D2A20(); virtual void vfn_0x24_006D2A20(); virtual void vfn_0x28_006D2A20(); virtual void vfn_0x2C_006D2A20();
-	virtual void vfn_0x30_006D2A20(); virtual void vfn_0x34_006D2A20(); virtual void vfn_0x38(); virtual void vfn_0x3C_006D2A20();
-	virtual void vfn_0x40_006D2A20(); virtual void vfn_0x44_006D2A20(); virtual void vfn_0x48_006D2A20(); virtual void vfn_0x4C_006D2A20();
-	virtual void vfn_0x50_006D2A20(); virtual void vfn_0x54_006D2A20(); virtual void vfn_0x58_006D2A20(); virtual void vfn_0x5C();
-	virtual void vfn_0x60_006D2A20(); virtual void vfn_0x64_006D2A20(); virtual void vfn_0x68_006D2A20(); virtual void vfn_0x6C_006D2A20();
-	virtual void vfn_0x70_006D2A20(); virtual void vfn_0x74_006D2A20(); virtual void vfn_0x78_006D2A20(); virtual void vfn_0x7C_006D2A20();
-	virtual cISC4HistoryWarehouse_006D2A20 *GetHistoryWarehouse();   // +0x80
-	virtual void vfn_0x84_006D2A20(); virtual void vfn_0x88_006D2A20(); virtual void vfn_0x8C_006D2A20(); virtual void vfn_0x90_006D2A20();
-	virtual void vfn_0x94_006D2A20(); virtual void vfn_0x98_006D2A20(); virtual void vfn_0x9C_006D2A20(); virtual void vfn_0xA0_006D2A20();
-	virtual void vfn_0xA4_006D2A20(); virtual void vfn_0xA8_006D2A20(); virtual void vfn_0xAC_006D2A20(); virtual void vfn_0xB0_006D2A20();
-	virtual void vfn_0xB4_006D2A20(); virtual void vfn_0xB8_006D2A20(); virtual void vfn_0xBC_006D2A20(); virtual void vfn_0xC0_006D2A20();
-	virtual void vfn_0xC4_006D2A20(); virtual void vfn_0xC8_006D2A20(); virtual void vfn_0xCC_006D2A20();
-	virtual cISC4BudgetSimulator *GetBudgetSimulator();   // +0xD0
-};
 class cISC4Simulator_006D2A20
 {
 public:
 	virtual void vfn_0x00_006D2A20(); virtual void vfn_0x04_006D2A20(); virtual void vfn_0x08_006D2A20(); virtual void vfn_0x0C_006D2A20();
 	virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20(); virtual void vfn_0x18_006D2A20();
 	virtual const cIGZDate_006D2A20 *GetSimDate();   // +0x1C
-};
-class cISC4PowerSimulator_006D2A20
-{
-public:
-	virtual void vfn_0x00_006D2A20(); virtual void vfn_0x04_006D2A20(); virtual void vfn_0x08_006D2A20(); virtual void vfn_0x0C_006D2A20();
-	virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20(); virtual void vfn_0x18_006D2A20(); virtual void vfn_0x1C_006D2A20();
-	virtual void vfn_0x20_006D2A20(); virtual void vfn_0x24_006D2A20(); virtual void vfn_0x28_006D2A20();
-	virtual int GetMonthlyRequirement();   // +0x2C
-	virtual int GetMonthlyProduction();   // +0x30
 };
 class cISC4PlumbingSimulator_006D2A20
 {
@@ -291,13 +241,13 @@ public:
 };
 
 extern cISC4App *gpApp_006D2A20;                              // 0x00B43C94
-extern cISC4City_006D2A20 *gpCity_006D2A20;                            // 0x00B43CEC
+extern cISC4City *gpCity_006D2A20;                            // 0x00B43CEC
 extern cISC4LandfillDeveloper_006D2A20 *gpLandfillDeveloper_006D2A20;            // 0x00B43D28
 extern cISC4Simulator_006D2A20 *gpSimulator_006D2A20;                  // 0x00B43D5C
 extern cISC4BudgetSimulator *gpBudgetSimulator_006D2A20;      // 0x00B43D64
 extern cISC4PlumbingSimulator_006D2A20 *gpPlumbingSimulator_006D2A20;  // 0x00B43D94
 extern cISC4PollutionSimulator_006D2A20 *gpPollutionSimulator_006D2A20;    // 0x00B43D9C
-extern cISC4PowerSimulator_006D2A20 *gpPowerSimulator_006D2A20;        // 0x00B43DA0
+extern cISC4PowerSimulator *gpPowerSimulator_006D2A20;        // 0x00B43DA0
 
 class cISC4NeighborsSimulator_006D2A20
 {
@@ -312,14 +262,14 @@ public:
 	virtual void vfn_0x64_006D2A20(); virtual void vfn_0x68_006D2A20(); virtual void vfn_0x6C_006D2A20(); virtual void vfn_0x70_006D2A20();
 	virtual void vfn_0x74_006D2A20(); virtual void vfn_0x78_006D2A20(); virtual void vfn_0x7C_006D2A20(); virtual void vfn_0x80_006D2A20();
 	virtual void vfn_0x84_006D2A20();
-	virtual void UpdateCommodityStats(cISC4City_006D2A20 *city);   // +0x88
+	virtual void UpdateCommodityStats(cISC4City *city);   // +0x88
 	virtual void vfn_0x8C_006D2A20(); virtual void vfn_0x90_006D2A20();
 	virtual cSC4NeighborEngine_006D2A20 *vfn_0x94_006D2A20();   // +0x94, returns the member at +0x28
 };
 class cSC4NeighborsSimulator_006D2A20 : public cISC4NeighborsSimulator_006D2A20
 {
 public:
-	virtual void UpdateCommodityStats(cISC4City_006D2A20 *city);
+	virtual void UpdateCommodityStats(cISC4City *city);
 private:
 	char pad_0x04[0x1C];
 	DealList_006D2A20 mDeals;                      // +0x20
@@ -330,7 +280,7 @@ private:
 };
 
 #pragma code_seg(".text$006D2A20")
-void cSC4NeighborsSimulator_006D2A20::UpdateCommodityStats(cISC4City_006D2A20 *city)
+void cSC4NeighborsSimulator_006D2A20::UpdateCommodityStats(cISC4City *city)
 {
 	if (!city || city != gpCity_006D2A20)
 		return;
@@ -339,7 +289,7 @@ void cSC4NeighborsSimulator_006D2A20::UpdateCommodityStats(cISC4City_006D2A20 *c
 	regionalCity->SetBudget((double)gpCity_006D2A20->GetBudgetSimulator()->GetTotalFunds());
 	regionalCity->SetIncome((double)gpCity_006D2A20->GetBudgetSimulator()->GetTotalMonthlyIncome());
 	cISCPropertyHolder_006D2A20 *properties = vfn_0x94_006D2A20()->AsPropertyHolder();
-	cISC4HistoryWarehouse_006D2A20 *historyWarehouse = gpCity_006D2A20->GetHistoryWarehouse();
+	cISC4HistoryWarehouse *historyWarehouse = gpCity_006D2A20->GetHistoryWarehouse();
 	float capacity;
 	GetPropertyValue_006D2A20(properties, 0xea46934f, capacity);
 	capacity *= 12.0f;
@@ -390,7 +340,7 @@ void cSC4NeighborsSimulator_006D2A20::UpdateCommodityStats(cISC4City_006D2A20 *c
 
 	double produced, consumed, imported, exported, unitCost;
 
-	cISC4PowerSimulator_006D2A20 *powerSimulator = gpPowerSimulator_006D2A20;
+	cISC4PowerSimulator *powerSimulator = gpPowerSimulator_006D2A20;
 	produced = powerSimulator->GetMonthlyProduction();
 	consumed = powerSimulator->GetMonthlyRequirement();
 	imported = regionalCity->GetImported(1);
@@ -407,7 +357,7 @@ void cSC4NeighborsSimulator_006D2A20::UpdateCommodityStats(cISC4City_006D2A20 *c
 	historyWarehouse->RecordHistoryData(0xaa11f837, (int)imported);
 	historyWarehouse->RecordHistoryData(0xaa11f83a, (int)exported);
 
-	cISC4LineItem_006D2A20 *incinerators = department->GetLineItem(0x1f470000);
+	cISC4LineItem *incinerators = department->GetLineItem(0x1f470000);
 	double incineratorCost = 0.0;
 	if (incinerators)
 		incineratorCost = (double)incinerators->GetFullExpenses();

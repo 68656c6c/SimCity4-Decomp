@@ -8,6 +8,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZCriticalSection.h"
+#include "sCacheBuf.h"
 
 // a job record (lists at +0x40/+0x44; names inferred)
 struct sElem_008F8FFE
@@ -42,14 +43,6 @@ public:
 	cRZString &GetURL();   // 0x008216C0
 };
 
-struct sCacheBuf_008F8FFE
-{
-	char *data;
-	unsigned size;
-	unsigned short refs;
-	unsigned Release();   // 0x008FC3C3
-};
-
 class cIGZWWWCache_008F8FFE   // TODO(layout): only the slots used here
 {
 public:
@@ -58,7 +51,7 @@ public:
 	virtual void vfn_0x20_008F8FFE(); virtual void vfn_0x24_008F8FFE(); virtual void vfn_0x28_008F8FFE(); virtual void vfn_0x2c_008F8FFE();
 	virtual bool Contains(const cRZString &url);                         // +0x30
 	virtual void vfn_0x34_008F8FFE(); virtual void vfn_0x38_008F8FFE();
-	virtual bool ReadData(const cRZString &url, sCacheBuf_008F8FFE **data);       // +0x3c
+	virtual bool ReadData(const cRZString &url, sCacheBuf **data);       // +0x3c
 	virtual bool GetFilePath(const cRZString &url, cRZString &path);     // +0x40
 	virtual void vfn_0x44_008F8FFE(); virtual void vfn_0x48_008F8FFE(); virtual void vfn_0x4c_008F8FFE();
 	virtual uint32_t GetDataSize(const cRZString &url);                  // +0x50
@@ -126,7 +119,7 @@ int cGZWWWSystem_008F8FFE::LoadHTTPDocument(cRZURL_008F8FFE &url, cIGZUnknown *t
 			sElem_008F8FFE cached;
 			bool found = false;
 			uint32_t size = cache->GetDataSize(urlText_008F8FFE);
-			sCacheBuf_008F8FFE *buffer;
+			sCacheBuf *buffer;
 			if (preference <= 2 && (size < 500000 || (preference == 1 && size < 2000000) || preference == 0) &&
 			    cache->ReadData(urlText_008F8FFE, &buffer))
 			{

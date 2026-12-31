@@ -1,4 +1,5 @@
 // flags: eh
+#include "gzcom.h"
 //@@block 0082A610
 typedef unsigned long uint;
 #define VP_(a,b) a##b
@@ -7,16 +8,15 @@ typedef unsigned long uint;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 void FUN_0090cf63_0082A610(void* p);
-struct IUnk82_0082A610 { virtual bool QueryInterface(uint iid, void** out); virtual void AddRef(); virtual void Release(); };
-struct IObj82_0082A610 : IUnk82_0082A610 {
+struct IObj82_0082A610 : cIGZUnknown {
     V4 V4 V1 V1 V1
     virtual int* GetPair(int* out);
     V16 V4 V4 V4 V1 V1 V1
     virtual bool Test(int* out, int f);
     virtual void Use();
 };
-struct IP82_0082A610 : IUnk82_0082A610 { V1 V1 virtual IObj82_0082A610* GetObj(); virtual void Done(); };
-struct IH82_0082A610 { V4 V1 virtual bool Handle(uint a0, IUnk82_0082A610* a1, uint a2); };
+struct IP82_0082A610 : cIGZUnknown { V1 V1 virtual IObj82_0082A610* GetObj(); virtual void Done(); };
+struct IH82_0082A610 { V4 V1 virtual bool Handle(uint a0, cIGZUnknown* a1, uint a2); };
 struct HM82_0082A610 {
     int h; void* b; void* e; void* cap; uint n;
     char Init(uint sz);
@@ -47,10 +47,10 @@ struct C82_0082A610 {
     int m448;
     int m44c;
     void Setup_0082A610();
-    bool F(uint a0, IUnk82_0082A610* a1, uint a2);
+    bool F(uint a0, cIGZUnknown* a1, uint a2);
 };
 #pragma code_seg(".text$0082A610")
-bool C82_0082A610::F(uint a0, IUnk82_0082A610* a1, uint a2)
+bool C82_0082A610::F(uint a0, cIGZUnknown* a1, uint a2)
 {
     IP82_0082A610* p;
     m444 = 1;

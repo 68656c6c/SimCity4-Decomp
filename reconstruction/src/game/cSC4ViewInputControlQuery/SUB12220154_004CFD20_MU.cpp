@@ -6,6 +6,7 @@
 #include "cRZString.h"
 #include "cIGZAllocatorService.h"
 #include "cIGZFramework.h"
+#include "cSLString.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_004CFD20 { cIGZAllocatorService *p; ~AllocHold_004CFD20(); };   // 0x411870
@@ -45,13 +46,6 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_004CFD20<T> &, const ListAlloc_004CFD20<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_004CFD20<T> &, const ListAlloc_004CFD20<U> &) { return false; }
 
-// a localized string: a cRZString with its resource key (type, group, instance)
-class cSLString_004CFD20 : public cRZString
-{
-public:
-	cSLString_004CFD20(uint32_t group, uint32_t instance, bool load);   // 0x603580
-	uint32_t type, group, instance;
-};
 cIGZString &FormatString_004CFD20(cIGZString &out, const char *format, ...);   // 0x90F574
 
 struct cSC4PathRecord_004CFD20 { char pad_0x00[0x18]; int tripCount; char pad_0x1c[2]; unsigned char flags; };
@@ -166,12 +160,12 @@ void cSC4ViewInputControlQuery_004CFD20::CalculateTripVolumeFromTrafficPaths(con
 			cRZString line;
 			if (!text->empty())
 				text->append("\n");
-			FormatString_004CFD20(line, "%s: %d", cSLString_004CFD20(0xea5524eb, gTravelTypeNameIds_004CFD20[i], true).Data(), count);
+			FormatString_004CFD20(line, "%s: %d", cSLString(0xea5524eb, gTravelTypeNameIds_004CFD20[i], true).Data(), count);
 			text->append(line);
 		}
 	}
 	if (text->empty())
-		text->std::string::operator=(cSLString_004CFD20(0xea5524eb, 0x2baab5c0, true));
+		text->std::string::operator=(cSLString(0xea5524eb, 0x2baab5c0, true));
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

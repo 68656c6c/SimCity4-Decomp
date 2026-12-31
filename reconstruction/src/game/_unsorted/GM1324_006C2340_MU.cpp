@@ -3,11 +3,7 @@
 #include <vector>
 #include <list>
 #include "cRZAutoRefCount.h"
-struct __declspec(novtable) cIGZUnknown6C_006C2340 {
-    virtual bool QueryInterface(unsigned, void**) = 0;
-    virtual unsigned AddRef() = 0;
-    virtual unsigned Release() = 0;
-};
+#include "gzcom.h"
 struct cISC4Lot6C_006C2340 { virtual void l0_006C2340(); };
 struct cIGZSerializable6C_006C2340 { virtual void l4_006C2340(); };
 struct cSCPropertyHolder6C_006C2340 { cSCPropertyHolder6C_006C2340(); virtual void ph_006C2340(); char pad_0xad[0x10]; };
@@ -16,11 +12,11 @@ struct Z6C_006C2340 { int v; Z6C_006C2340() : v(0) {} };
 struct Elem6C_006C2340 { int d[11]; };
 struct cSC4Lot6C_006C2340 : cISC4Lot6C_006C2340, cIGZSerializable6C_006C2340, cSCPropertyHolder6C_006C2340, cISC4LotX6C_006C2340 {
     int m24_006C2340, m28_006C2340, m2c_006C2340, m30_006C2340;
-    cRZAutoRefCount<cIGZUnknown6C_006C2340> m34;
+    cRZAutoRefCount<cIGZUnknown> m34;
     int m38_006C2340, m3c_006C2340;
     std::map<unsigned, int> m40;
     int m4c_006C2340;
-    cRZAutoRefCount<cIGZUnknown6C_006C2340> m50;
+    cRZAutoRefCount<cIGZUnknown> m50;
     std::vector<std::map<unsigned int, short> > m54;
     std::map<unsigned long, long> m60;
     int m6c_006C2340, m70_006C2340, m74_006C2340;

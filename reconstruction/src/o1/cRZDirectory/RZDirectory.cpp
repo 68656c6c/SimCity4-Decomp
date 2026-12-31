@@ -6,6 +6,7 @@
 #include <list>
 #include <string>
 #include "cRZString.h"
+#include "cRZDirectoryEntry.h"
 
 bool RZIsPathSeparator(char c);   // 0x005F8FE0
 // splits a path into its directory and its file name (count: in, the number
@@ -26,16 +27,6 @@ extern const char *gRZParentDirName;       // 0x00B1699C ("..")
 extern const char *gRZAllEntriesPattern;   // 0x00B169A0
 
 class cRZDirectory;
-
-struct cRZDirectoryEntry
-{
-	cRZDirectoryEntry() : parent(NULL), flags(0) {}
-	cRZDirectoryEntry(const cRZDirectoryEntry &o);   // 0x0091AEED
-
-	cRZDirectory *parent;   // +0x00
-	cRZString name;         // +0x04
-	uint32_t flags;         // +0x18
-};
 
 enum eRZDriveType
 {

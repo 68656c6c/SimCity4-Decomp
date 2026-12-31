@@ -5,6 +5,7 @@
 #include "cIGZApp.h"
 #include "cIGZFramework.h"
 #include "cIGZSystemService.h"
+#include "cRZSystemService.h"
 
 class cRZCmdLine;
 
@@ -22,14 +23,6 @@ public:
 	static bool sRun();                                         // 0x0087957A
 	static void sShutdown();                                    // 0x0087AB07
 	static int mnReturnCode;
-};
-
-class cRZSystemService : public cIGZSystemService
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-private:
-	uint8_t data[0x1C - 4];
 };
 
 class cGZApp : public cRZSystemService, public cIGZApp

@@ -3,24 +3,11 @@
 // classes are not declared elsewhere). Names inferred.
 #include <new>
 #include "cGZWinF2.h"
+#include "cIPropMap.h"
 
 template <int N> struct Idx_009384C1 {};
 template <int N> struct Fill_009384C1 : Fill_009384C1<N - 1> { virtual void f(Idx_009384C1<N>) = 0; };
 template <> struct Fill_009384C1<0> {};
-
-class cSndValue_009384C1
-{
-public:
-	virtual ~cSndValue_009384C1() {}
-	virtual bool CopyFrom(const cSndValue_009384C1 *other) = 0;
-	virtual bool Assign(const cSndValue_009384C1 &other) = 0;
-	virtual cSndValue_009384C1 *CloneInto(void *buffer) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual uint32_t GetSize() const = 0;
-	virtual uint32_t GetDataSize() const = 0;
-	virtual int Compare(const cSndValue_009384C1 &other) const = 0;
-	virtual int Compare2(const cSndValue_009384C1 &other) const = 0;
-};
 
 struct LNode_009384C1 { LNode_009384C1 *next; LNode_009384C1 *prev; uint32_t value; };
 struct LIter_009384C1 { LNode_009384C1 *p; LIter_009384C1(LNode_009384C1 *n) : p(n) {} LIter_009384C1(const LIter_009384C1 &o) : p(o.p) {} };
@@ -35,14 +22,6 @@ struct cLB_009384C1
 	void PushBack(const uint32_t &v);   // 0x00427640
 };
 struct RbNode_009384C1 { uint32_t color; RbNode_009384C1 *parent; RbNode_009384C1 *left; RbNode_009384C1 *right; uint32_t key; int val; };
-
-class cIPropMap_009384C1 : public Fill_009384C1<3>
-{
-public:
-	virtual bool Insert(const uint32_t &key, const cSndValue_009384C1 &value) = 0;   // +0x0C
-	virtual void u4() = 0; virtual void u5() = 0; virtual void u6() = 0; virtual void u7() = 0;
-	virtual bool Find(const uint32_t &key, cSndValue_009384C1 &value) = 0;           // +0x20
-};
 
 class cIEnumHolder_009384C1 : public Fill_009384C1<32>
 {
@@ -112,7 +91,7 @@ struct cS937_009384C1
 	void *f4, *f8, *fc;
 	cIEnumHolder_009384C1 *p10;
 	uint8_t pad[0x18];
-	cIPropMap_009384C1 *prop2c;
+	cIPropMap *prop2c;
 	cLB_009384C1 *list30;
 	uint8_t pad2[0x10];
 	cSet_009384C1 set44;

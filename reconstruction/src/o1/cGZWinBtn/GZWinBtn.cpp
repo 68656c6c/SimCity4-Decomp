@@ -30,7 +30,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -44,6 +43,7 @@ public:
 
 #include <string>
 #include <algorithm>
+#include "cRZCallbackTimer.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinBtn (name from the Mac build symbols, interface ID 0x8810 =
@@ -143,35 +143,6 @@ struct cTipRequest
 
 typedef void (__cdecl *TimerFunc)(void *arg);
 class cIGZScheduler;
-class cRZCallbackTimer
-{
-public:
-	cRZCallbackTimer();   // 0x00932C23
-	virtual ~cRZCallbackTimer();
-	virtual bool SetPeriod(uint32_t period);
-	virtual bool GetPeriod(uint32_t *out);
-	virtual bool SetInterval(uint32_t interval);
-	virtual bool GetInterval(uint32_t *out);
-	virtual bool StartPeriodic(uint32_t interval, cIGZUnknown *userObj);
-	virtual bool StartOneShot(uint32_t delay, cIGZUnknown *userObj);
-	virtual bool Stop();
-	virtual bool IsRunning();
-	virtual bool SetCallback(TimerFunc func, void *arg);
-	virtual bool SetCallback2(TimerFunc func, void *arg);
-	virtual bool SetEnabled(bool enable);
-	virtual bool Unused12();
-private:
-	bool enabled;
-	TimerFunc func;
-	void *arg;
-	uint32_t period;
-	uint32_t interval;
-	bool running;
-	bool oneShot;
-	uint32_t handle;
-	cIGZScheduler *scheduler;
-	cIGZUnknown *userObj;
-};
 
 class cIGZWinBtn : public cIGZUnknown
 {

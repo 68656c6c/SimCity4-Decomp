@@ -73,10 +73,9 @@ template class std::vector<std::pair<u32, std::string>, A<std::pair<u32, std::st
 template class std::vector<std::pair<u32, std::string>, A<std::pair<u32, std::string>, 6> >;
 template class std::map<std::pair<u32, u32>, u32, std::less<std::pair<u32, u32> > >;
 
-struct cIGZUnknown2 { virtual bool QI(u32, void **) = 0; virtual u32 AddRef() = 0; virtual u32 Release() = 0; };
 struct cAutoRefI
 {
-	cIGZUnknown2 *p;
+	cIGZUnknown *p;
 	cAutoRefI() : p(0) {}
 	cAutoRefI(const cAutoRefI &o);
 	~cAutoRefI() { if (p) p->Release(); }

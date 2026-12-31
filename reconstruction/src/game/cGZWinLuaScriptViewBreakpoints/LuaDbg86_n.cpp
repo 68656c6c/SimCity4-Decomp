@@ -2,6 +2,7 @@
 #include <string>
 #include "cRZString.h"
 #include "cIGZFramework.h"
+#include "cGZMessage.h"
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
@@ -9,12 +10,12 @@ template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-struct cGZMessage { uint32_t type, data1, data2, data3; };
-
 class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cRZRect; struct cRZPoint;
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
 class cIGZWinMessageFilter;
-typedef void *EnumChildrenCallback; typedef void *SortChildrenCallback; typedef void *EnumParamsCallback;
+typedef void *EnumChildrenCallback;
+typedef void *SortChildrenCallback;
+typedef void *EnumParamsCallback;
 struct cWinV
 {
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;   // 0
@@ -237,12 +238,8 @@ struct cSvcP
 	operator T *() const { return p; }
 };
 #include <new>
+#include "cIMemSvc.h"
 #define VF(t, o) (*(volatile t *)((char *)this + (o)))
-struct cIMemSvc : Fill<3>
-{
-	virtual void *Alloc(uint32_t n) = 0;   // 3
-	virtual void Free(void *p) = 0;        // 4
-};
 extern cIMemSvc *gMemSvc8B2;  // 0x00B5C42C (name inferred)
 typedef cSvcP<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP;
 

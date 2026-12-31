@@ -6,6 +6,7 @@
 #include <vector>
 #include <new>
 #include "cRZString.h"
+#include "cElemB.h"
 
 struct cElemA
 {
@@ -16,17 +17,6 @@ struct cElemA
 	int32_t i10;
 	cRZString s;   // +0x14
 	cElemA();   // 0x0076BD20
-};
-
-struct cElemB
-{
-	uint8_t b0;
-	int32_t i4;
-	uint8_t b8;
-	int32_t iC;
-	int32_t i10;
-	cRZString s;   // +0x14
-	cElemB();   // 0x009B74CE
 };
 
 struct cElemC

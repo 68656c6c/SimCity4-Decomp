@@ -1,31 +1,22 @@
-struct cIGZUnknown_7DB6A0_007DB450 {
-    virtual bool QueryInterface(unsigned long iid, void** out);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
-struct cISC4Renderer_7DB6A0_007DB450 : cIGZUnknown_7DB6A0_007DB450 {
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
+
+struct cISC4Renderer_7DB6A0_007DB450 : cIGZUnknown {
     virtual void v0c_007DB450(); virtual void v10_007DB450(); virtual void v14_007DB450(); virtual void v18_007DB450();
     virtual long GetCaps(long which);
 };
-struct cGZPersistResourceKey_7DB6A0_007DB450 {
-    cGZPersistResourceKey_7DB6A0_007DB450(unsigned long t, unsigned long g, unsigned long i) : type(t), group(g), instance(i) {}
-    unsigned long type, group, instance;
-};
-struct cIGZPersistResourceManager_7DB6A0_007DB450 : cIGZUnknown_7DB6A0_007DB450 {
-    virtual bool GetResource(const cGZPersistResourceKey_7DB6A0_007DB450& key, unsigned long iid, void** out, long a, long b);
-};
 struct cISCPropertyHolder_7DB6A0_007DB450;
-struct cISCResExemplar_7DB6A0_007DB450 : cIGZUnknown_7DB6A0_007DB450 {
+struct cISCResExemplar_7DB6A0_007DB450 : cIGZUnknown {
     virtual void v0c_007DB450(); virtual void v10_007DB450(); virtual void v14_007DB450(); virtual void v18_007DB450();
     virtual cISCPropertyHolder_7DB6A0_007DB450* AsISCPropertyHolder();
 };
 struct cIGZMessageTarget2_7DB6A0_007DB450;
-struct cIGZMessageServer2_7DB6A0_007DB450 : cIGZUnknown_7DB6A0_007DB450 {
+struct cIGZMessageServer2_7DB6A0_007DB450 : cIGZUnknown {
     virtual void v0c_007DB450(); virtual void v10_007DB450();
     virtual bool AddNotification(cIGZMessageTarget2_7DB6A0_007DB450* target, unsigned long msg);
 };
 extern cISC4Renderer_7DB6A0_007DB450* gRenderer_7DB6A0_007DB450;
-extern cIGZPersistResourceManager_7DB6A0_007DB450* gResMan_7DB6A0_007DB450;
+extern cIGZPersistResourceManager* gResMan_7DB6A0_007DB450;
 extern cIGZMessageServer2_7DB6A0_007DB450* gMsgServer_7DB6A0_007DB450;
 extern bool gNoLightmaps_7DB6A0_007DB450;
 
@@ -43,7 +34,7 @@ struct ColorMap_7DB6A0_007DB450 {
     static void *operator new(unsigned n) { return FUN_005e55e0_007DB450(n); }
     float Min();
 };
-struct cIGZImage_7DB6A0_007DB450 : cIGZUnknown_7DB6A0_007DB450 {
+struct cIGZImage_7DB6A0_007DB450 : cIGZUnknown {
     virtual void v0c_007DB450(); virtual void v10_007DB450(); virtual void v14_007DB450(); virtual void v18_007DB450(); virtual void v1c_007DB450(); virtual void v20_007DB450();
     virtual unsigned Width(); virtual unsigned Height();
     virtual void v2c_007DB450(); virtual void v30_007DB450(); virtual void v34_007DB450(); virtual void v38_007DB450(); virtual void v3c_007DB450(); virtual void v40_007DB450(); virtual void v44_007DB450(); virtual void v48_007DB450(); virtual void v4c_007DB450(); virtual void v50_007DB450();
@@ -143,15 +134,15 @@ bool cSC4LightingManager_7DB6A0_007DB450::Init()
         return false;
     mHighQuality = gRenderer_7DB6A0_007DB450->GetCaps(0xc) >= 2;
     cISCResExemplar_7DB6A0_007DB450* res = 0;
-    if (gResMan_7DB6A0_007DB450->GetResource(cGZPersistResourceKey_7DB6A0_007DB450(0x6534284a, 0xa9189cf0, 1), 0xa52160f5, (void**)&res, 0, 0)) {
+    if (gResMan_7DB6A0_007DB450->GetResource(cGZPersistResourceKey(0x6534284a, 0xa9189cf0, 1), 0xa52160f5, (void**)&res, 0, 0)) {
         cISCPropertyHolder_7DB6A0_007DB450* p = res->AsISCPropertyHolder();
         cISCPropertyHolder_7DB6A0_007DB450* old = mProps;
         if (p != old) {
             if (p)
-                ((cIGZUnknown_7DB6A0_007DB450*)p)->AddRef();
+                ((cIGZUnknown*)p)->AddRef();
             mProps = p;
             if (old)
-                ((cIGZUnknown_7DB6A0_007DB450*)old)->Release();
+                ((cIGZUnknown*)old)->Release();
         }
     }
     ReadProperties_007DB450();

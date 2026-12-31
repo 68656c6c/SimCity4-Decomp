@@ -3,9 +3,7 @@
 #include <list>
 #include <hash_map>
 #include "cGZPersistResourceKey.h"
-
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "tSolvedCell.h"
 
 struct cISC4NetworkOccupant_006258C0
 {
@@ -67,8 +65,6 @@ struct cINetworkManager_006258C0
 	virtual void vfn_0x28_006258C0(); virtual void vfn_0x2c_006258C0(); virtual void vfn_0x30_006258C0();
 	virtual uint32_t GetTextureId(int pieceId, uint8_t *rotation);    // +0x34
 };
-
-struct tSolvedCell_006258C0 { uint32_t pieceId; uint8_t rotation; uint32_t cellKey; };
 
 struct tCellInfo_006258C0
 {
@@ -157,11 +153,11 @@ struct cSC4NetworkTool_006258C0
 	virtual void vfn_0xb4_006258C0(); virtual void vfn_0xb8_006258C0(); virtual void vfn_0xbc_006258C0(); virtual void vfn_0xc0(); virtual void vfn_0xc4_006258C0();
 	virtual void vfn_0xc8_006258C0(); virtual void vfn_0xcc(); virtual void vfn_0xd0_006258C0(); virtual void vfn_0xd4_006258C0(); virtual void vfn_0xd8_006258C0();
 	virtual void vfn_0xdc_006258C0(); virtual void vfn_0xe0_006258C0(); virtual void vfn_0xe4_006258C0();
-	virtual void vfn_0xe8_006258C0(tCellInfo_006258C0 *info, const tSolvedCell_006258C0 *cell);
+	virtual void vfn_0xe8_006258C0(tCellInfo_006258C0 *info, const tSolvedCell *cell);
 	virtual void vfn_0xec_006258C0(); virtual void vfn_0xf0_006258C0(); virtual void vfn_0xf4_006258C0(); virtual void vfn_0xf8_006258C0(); virtual void vfn_0xfc_006258C0();
 	virtual void vfn_0x100_006258C0(); virtual void vfn_0x104_006258C0(); virtual void vfn_0x108_006258C0(); virtual void vfn_0x10c_006258C0(); virtual void vfn_0x110_006258C0();
 	virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c_006258C0();
-	virtual void vfn_0x120_006258C0(tCellInfo_006258C0 *info, const tSolvedCell_006258C0 *cell, std::list<cISC4NetworkOccupant_006258C0 *> *occupants);
+	virtual void vfn_0x120_006258C0(tCellInfo_006258C0 *info, const tSolvedCell *cell, std::list<cISC4NetworkOccupant_006258C0 *> *occupants);
 	virtual float GetCornerHeight_006258C0(int height);        // +0x124
 
 	char pad_0x04[0x50 - 0x04];
@@ -181,15 +177,15 @@ struct cSC4NetworkTool_006258C0
 		for (int i = 0; i < 4; ++i)
 			info->heights[i] = GetCornerHeight_006258C0(info->cornerHeights[i] + offset);
 	}
-	void InsertOccupantsForSolvedCells(std::vector<tSolvedCell_006258C0> &cells, std::list<cISC4NetworkOccupant_006258C0 *> *occupants, bool previewOnly);
+	void InsertOccupantsForSolvedCells(std::vector<tSolvedCell> &cells, std::list<cISC4NetworkOccupant_006258C0 *> *occupants, bool previewOnly);
 };
 
 #pragma code_seg(".text$006258C0")
-void cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells(std::vector<tSolvedCell_006258C0> &cells, std::list<cISC4NetworkOccupant_006258C0 *> *occupants, bool previewOnly)
+void cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells(std::vector<tSolvedCell> &cells, std::list<cISC4NetworkOccupant_006258C0 *> *occupants, bool previewOnly)
 {
 	if (b0x50 && !previewOnly)
 	{
-		for (std::vector<tSolvedCell_006258C0>::iterator cell = cells.begin(), last = cells.end(); cell != last; ++cell)
+		for (std::vector<tSolvedCell>::iterator cell = cells.begin(), last = cells.end(); cell != last; ++cell)
 		{
 			tCellInfo_006258C0 *info = GetCellInfo_006258C0(cell->cellKey);
 			if (info)
@@ -259,7 +255,7 @@ void cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells(std::vector<tSolved
 	}
 	else
 	{
-		for (std::vector<tSolvedCell_006258C0>::iterator cell = cells.begin(), last = cells.end(); cell != last; ++cell)
+		for (std::vector<tSolvedCell>::iterator cell = cells.begin(), last = cells.end(); cell != last; ++cell)
 		{
 			tCellInfo_006258C0 *info = GetCellInfo_006258C0(cell->cellKey);
 			if (info)

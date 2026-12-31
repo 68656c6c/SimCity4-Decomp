@@ -5,15 +5,8 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZNameService.h"
 
-class cIGZNameService
-{
-public:
-	virtual void Slot0();
-	virtual void Slot1();
-	virtual void Slot2();
-	virtual void Register(const cRZString &name, uint32_t id);   // slot 3
-};
 extern cIGZNameService *gNameService;   // 0x00B63588
 #pragma code_seg(".text$0094D641")
 void Register_GZWinBase()

@@ -4,16 +4,8 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cSLString.h"
 
-class cSLString_00454C10 : public cRZString
-{
-public:
-	cSLString_00454C10(uint32_t group, uint32_t instance, int flags);   // 0x00603580
-
-	int field_0x14;
-	int field_0x18;
-	int field_0x1c;
-};
 class cSC4AutoGamePause_00454C10
 {
 public:
@@ -27,7 +19,7 @@ class cRZKeyboard_00454C10
 public:
 	static bool IsKeyDownNowStatic(uint32_t key);   // 0x00891AE4
 };
-bool SC4AskYesNo_00454C10(const cSLString_00454C10 &question_00454C10, const cSLString_00454C10 &title_00454C10, int flags, int parent);   // 0x0078DFF0
+bool SC4AskYesNo_00454C10(const cSLString &question_00454C10, const cSLString &title_00454C10, int flags, int parent);   // 0x0078DFF0
 
 class cISC4App_00454C10
 {
@@ -64,8 +56,8 @@ bool cSC4App_00454C10::RequestCloseCity(bool askFirst)
 	{
 		if (askFirst)
 		{
-			cSLString_00454C10 question_00454C10(0x6a231eaa, 0x2a56cda8, 1);
-			cSLString_00454C10 title_00454C10(0x6a231eaa, 0x2a56cd9b, 1);
+			cSLString question_00454C10(0x6a231eaa, 0x2a56cda8, 1);
+			cSLString title_00454C10(0x6a231eaa, 0x2a56cd9b, 1);
 			if (SC4AskYesNo_00454C10(question_00454C10, title_00454C10, 0, 0))
 			{
 				// a named bool: the binary stores the byte in a slot of its own (0x00454C91) and pushes it from there

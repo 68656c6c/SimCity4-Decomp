@@ -9,6 +9,9 @@
 #include "cRZTimer.h"
 #include "cRZRandom.h"
 #include "cISC4City.h"
+#include "cISC4Simulator.h"
+#include "cISC4Demand.h"
+#include "cCellRect.h"
 #include "cSC4ResponseCurve.h"
 
 struct cS3DVector3_006B5F20 { float fX; float fY; float fZ; };
@@ -92,12 +95,6 @@ private:
 	cSliceRate_006B5F20 *rate;
 };
 
-// walks over the cells of a rectangle, one row after the other
-struct cCellRect_006B5F20
-{
-	int left, top, right, bottom;
-	bool Contains(int x, int z) const { return left <= x && top <= z && right >= x && bottom >= z; }
-};
 class cCellCursor_006B5F20
 {
 public:
@@ -143,7 +140,7 @@ private:
 	int x;
 	int z;
 	int step;
-	cCellRect_006B5F20 bounds;
+	cCellRect bounds;
 };
 
 class cConnectionList_006B5F20
@@ -188,19 +185,6 @@ public:
 };
 class cSimFloatGrid_006B5F20;
 
-class cISC4Simulator_006B5F20
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual uint32_t GetSimDateNumber();
-};
 class cISC4LandValueSimulator_006B5F20
 {
 public:
@@ -502,30 +486,8 @@ public:
 	virtual void vfn_0xd0();
 	virtual float GetStagePopulationMultiplier();
 };
-class cISC4Demand_006B5F20
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void AddToDemandValue(float value);
-};
 
-extern cISC4Simulator_006B5F20 *DAT_00b43d5c_006B5F20;
+extern cISC4Simulator *DAT_00b43d5c_006B5F20;
 extern cISC4LandValueSimulator_006B5F20 *DAT_00b43d88_006B5F20;
 extern cISC4ResidentialSimulator_006B5F20 *DAT_00b43da4_006B5F20;
 extern cISC4CommercialSimulator_006B5F20 *DAT_00b43d6c_006B5F20;
@@ -565,7 +527,7 @@ public:
 	char pad_0x18[4];
 	cISC4BuildingDevelopmentSimulator_006B5F20 *mSimulator;
 	char pad_0x20[0x14];
-	cISC4Demand_006B5F20 *mDemand;
+	cISC4Demand *mDemand;
 	int mZoneType;
 	char pad_0x3c[0xb];
 	bool mUseIntrinsicLandValue;

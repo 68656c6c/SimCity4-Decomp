@@ -16,16 +16,10 @@ template <> struct Fill<0> {};
 #define IFACE(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
-struct cIGZUnknownLike
-{
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 
 IFACE(SlotQI, 0, bool, (uint32_t, void **));
 template <int N> struct UFill : UFill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
-template <> struct UFill<3> : cIGZUnknownLike {};
+template <> struct UFill<3> : cIGZUnknown {};
 #define UIFACE(name, slot, ret, args) struct name : UFill<slot> { virtual ret m args = 0; }
 UIFACE(S3_iii, 3, void, (int, int, int));
 UIFACE(S4_fff, 4, bool, (float, float, float));
@@ -106,10 +100,10 @@ int LV::Prio() { return 0x7A11E; }
 #pragma code_seg(".text$00875A15")
 bool LV::Drop2C()
 {
-	if (!FLD(cIGZUnknownLike *, 0x2C))
+	if (!FLD(cIGZUnknown *, 0x2C))
 		return false;
-	FLD(cIGZUnknownLike *, 0x2C)->Release();
-	FLD(cIGZUnknownLike *, 0x2C) = 0;
+	FLD(cIGZUnknown *, 0x2C)->Release();
+	FLD(cIGZUnknown *, 0x2C) = 0;
 	return true;
 }
 
@@ -142,7 +136,7 @@ bool LV::QI(uint32_t iid, void **out)
 		*out = this ? (char *)this + 0x10 : 0;
 	else
 		return false;
-	((cIGZUnknownLike *)this)->AddRef();
+	((cIGZUnknown *)this)->AddRef();
 	return true;
 }
 
@@ -205,7 +199,7 @@ bool cBufV::QI(uint32_t iid, void **out)
 		*out = this ? (char *)this + 0x14 : 0;
 	else
 		return false;
-	((cIGZUnknownLike *)this)->AddRef();
+	((cIGZUnknown *)this)->AddRef();
 	return true;
 }
 

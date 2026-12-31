@@ -8,8 +8,9 @@
 #include "gzcom.h"
 #include "cRZRect.h"
 #include "cRZString.h"
+#include "cHTMLContainerElement.h"
 
-struct cHtmlCtx
+struct cHTMLDrawContext
 {
 	void Op515(int v, int limit);   // 0x008FE515
 	void Op54E(int v, int limit);   // 0x008FE54E
@@ -26,61 +27,23 @@ struct cHtmlCtx
 };
 
 // a copy of a context for the duration of one item (0x68 bytes)
-struct cHtmlSubCtx : public cHtmlCtx
+struct cHtmlSubCtx : public cHTMLDrawContext
 {
-	cHtmlSubCtx(cHtmlCtx *parent);   // 0x00909ECD
+	cHtmlSubCtx(cHTMLDrawContext *parent);   // 0x00909ECD
 	~cHtmlSubCtx();                  // 0x008FB68A
-	uint8_t rest[0x68 - sizeof(cHtmlCtx)];
-};
-
-class cHtmlItem
-{
-public:
-	virtual ~cHtmlItem() {}
-	virtual void Slot1(cHtmlItem *child) {}
-	virtual bool Slot2() { return false; }
-	virtual void Slot3(cHtmlCtx *ctx) {}
-	virtual void Slot4() {}
-	virtual void Slot5(cHtmlCtx *ctx) {}
-	virtual bool IsLeaf() { return false; }
-	virtual int HitTest(cHtmlItem **hit, int x, int y);
-	virtual void Slot8(int) {}
-	virtual void Slot9(int) {}
-	virtual void Slot10(int arg) {}
-
-	void Merge(const cRZRect *r);   // 0x009084A0
-public:
-	int id;
-	bool flag8;
-	bool flag9;
-	cRZRect area;
-};
-
-class cHtmlContainer : public cHtmlItem
-{
-public:
-	cHtmlContainer(int itemId);
-	virtual ~cHtmlContainer();
-	virtual void Slot1(cHtmlItem *child);
-	virtual bool Slot2() { return true; }
-	virtual void Slot3(cHtmlCtx *ctx);
-	virtual void Slot4();
-	virtual void Slot5(cHtmlCtx *ctx);
-	virtual void Slot10(int arg);
-protected:
-	std::vector<cHtmlItem *> children;   // +0x1C
+	uint8_t rest[0x68 - sizeof(cHTMLDrawContext)];
 };
 
 // a table cell (the item class with id 0x10)
-class cHtmlItem10 : public cHtmlContainer
+class cHtmlItem10 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem10();
-	virtual void Slot3(cHtmlCtx *ctx);
+	virtual void Slot3(cHTMLDrawContext *ctx);
 	virtual void Slot4();
-	virtual void Slot5(cHtmlCtx *ctx);
+	virtual void Slot5(cHTMLDrawContext *ctx);
 
-	void LayoutAt(cHtmlCtx *ctx, const cRZRect *r);   // 0x00909837
+	void LayoutAt(cHTMLDrawContext *ctx, const cRZRect *r);   // 0x00909837
 public:
 	void *ptr28;
 	int count2C;
@@ -103,7 +66,7 @@ struct sHtmlCol
 };
 
 // the table (the item class with id 0x0E)
-class cHtmlTable : public cHtmlContainer
+class cHtmlTable : public cHTMLContainerElement
 {
 public:
 	void MaxHeight(int row, int h);      // 0x009097D9
@@ -117,10 +80,10 @@ public:
 	std::vector<int> tops;           // +0x88
 };
 
-class cHtmlRow : public cHtmlContainer
+class cHtmlRow : public cHTMLContainerElement
 {
 public:
-	void Layout(cHtmlCtx *ctx, cHtmlTable *table, int row, bool place, bool fixed);   // 0x00909FF2
+	void Layout(cHTMLDrawContext *ctx, cHtmlTable *table, int row, bool place, bool fixed);   // 0x00909FF2
 protected:
 	std::vector<cHtmlItem10 *> cells;   // +0x28  TODO(layout)
 };
@@ -152,7 +115,7 @@ void cHtmlTable::MaxWidth(int col, int w)   // 0x00909A6D (integrated copy: Html
 }
 
 #pragma code_seg(".text$00909FF2")
-void cHtmlRow::Layout(cHtmlCtx *ctx, cHtmlTable *table, int row, bool place, bool fixed)
+void cHtmlRow::Layout(cHTMLDrawContext *ctx, cHtmlTable *table, int row, bool place, bool fixed)
 {
 	if (!place)
 	{
@@ -209,7 +172,7 @@ void cHtmlRow::Layout(cHtmlCtx *ctx, cHtmlTable *table, int row, bool place, boo
 			int w = area.right - area.left;
 			if (w > right - left)
 				table->MinWidth(col, w);
-			Merge(&area);
+			AddDrawRect(&area);
 			col++;
 		}
 		flag9 = true;
@@ -224,21 +187,14 @@ void cHtmlRow::Layout(cHtmlCtx *ctx, cHtmlTable *table, int row, bool place, boo
 // merge-into: src/o1/cHtmlThing/HtmlItems1.cpp
 // merge-vas: 00909FF2
 
-// Small accessors and helpers of the in-game browser (cHtmlParserView / cHtmlItem family)
+// Small accessors and helpers of the in-game browser (cHTMLDocument / cHTMLElement family)
 // in 0x900000-0x90A000. Class and member names are inferred; offsets are exact.
 #include <string>
 #define FLD(T, off) (*(T *)((char *)this + (off)))
-class cIGZUnknownLike_009006B4
-{
-public:
-	virtual bool QueryInterface(unsigned id, void **out);
-	virtual unsigned AddRef();
-	virtual unsigned Release();
-};
 void RectUnion_009006B4(cRZRect *dst, const cRZRect *src);   // 0x005DC980 (cdecl)
 void Fn90A9EE_009006B4(int a, void *b);   // 0x0090A9EE (cdecl)
 extern int gHtml62490, gHtml62498, gHtml6249c_009006B4;
-class cHtmlCtx_009006B4
+class cHTMLDrawContext_009006B4
 {
 public:
 	void Op8FE19F();   // 0x008FE19F
@@ -259,7 +215,7 @@ public:
 	void Get40(cRZString *out, int *outInt);           // 0x009006F2
 	void Get58(cRZString *out, int *outInt);           // 0x0090070F
 	bool GetB8(cRZString *out);                        // 0x009007A1
-	bool SetPtr14(cIGZUnknownLike_009006B4 *p);                 // 0x009081BB
+	bool SetPtr14(cIGZUnknown *p);                 // 0x009081BB
 	void Calc(int *a, int *b);                         // 0x009082CA
 	void Call2C(int a);                                // 0x009083C5
 	bool Check(unsigned idx, unsigned *out, bool b);   // 0x00908FA5
@@ -321,9 +277,9 @@ bool cHtmlThing_009006B4::GetB8(cRZString *out)
 	return false;
 }
 #pragma code_seg(".text$009081BB")
-bool cHtmlThing_009006B4::SetPtr14(cIGZUnknownLike_009006B4 *p)
+bool cHtmlThing_009006B4::SetPtr14(cIGZUnknown *p)
 {
-	FLD(cIGZUnknownLike_009006B4 *, 0x14) = p;
+	FLD(cIGZUnknown *, 0x14) = p;
 	if (p)
 		p->AddRef();
 	return false;

@@ -1,13 +1,7 @@
 #include <math.h>
 #include "cRZRect.h"
 #pragma intrinsic(sqrt)
-
-struct cSTETerrainVertex_00746AD0
-{
-    float height;
-    char pad_0x04[0x1e];
-    unsigned short flags;   // +0x22
-};
+#include "cSTETerrainVertex.h"
 
 struct cWaterVertex_00746AD0
 {
@@ -43,7 +37,7 @@ public:
     char pad_0x30[8];
     int nx;                       // +0x38
     char pad_0x3c[0x30];
-    cSTETerrainVertex_00746AD0 *cells;     // +0x6c
+    cSTETerrainVertex *cells;     // +0x6c
     char pad_0x70[0xc];
     float seaLevel;               // +0x7c
     char pad_0x80[4];
@@ -91,7 +85,7 @@ void cSTETerrain_00746AD0::DoWaterErosion(const cRZRect *area, int passes)
             int idx = nx * z + area->left;
             for (int x = area->left; x <= area->right; x++, idx++)
             {
-                cSTETerrainVertex_00746AD0 &cell = cells[idx];
+                cSTETerrainVertex &cell = cells[idx];
                 cWaterVertex_00746AD0 &surface = water->vertices[idx];
                 if (water->vertices[idx].depth <= 0.0f)
                     continue;

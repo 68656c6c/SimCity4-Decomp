@@ -1,21 +1,7 @@
-struct E238_006BF3F0 { E238_006BF3F0 *next; char pad_0xad[136]; };
-struct P238_006BF3F0 { int a; int b; E238_006BF3F0 *head; int cnt; E238_006BF3F0 e[116]; };
-P238_006BF3F0 *__cdecl Get238_0090D8E0_006BF3F0(int n);
+#include "RZNodePool.h"
 #pragma code_seg(".text$006BF3F0")
-P238_006BF3F0 *__cdecl F238_006BF3F0()
+sPoolPage<140, 116> *F238_006BF3F0()
 {
-    P238_006BF3F0 *p = Get238_0090D8E0_006BF3F0(0xe);
-    E238_006BF3F0 *prev = 0;
-    E238_006BF3F0 *last = 0;
-    E238_006BF3F0 *c = &p->e[116 - 1];
-    for (int i = 0; i < 116; i++) {
-        c->next = prev;
-        last = c;
-        prev = c;
-        c = (E238_006BF3F0 *)((char *)c - sizeof(E238_006BF3F0));
-    }
-    p->head = last;
-    p->cnt = 0;
-    return p;
+	return NewPoolPage<140, 116>(0xe);
 }
 #pragma code_seg()

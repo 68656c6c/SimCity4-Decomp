@@ -9,6 +9,8 @@
 #include <string>
 #include "cIGZString.h"
 #include <new>
+#include "cIOut.h"
+#include "cSndValue.h"
 
 template <int N> struct Idx {};
 template <class B, int N> struct FillB : FillB<B, N - 1> { virtual void f(Idx<N>) = 0; };
@@ -42,21 +44,6 @@ struct cIMap13 : public FillB<cIGZUnknown, 10>
 	virtual bool Copy(cIGZUnknown *src, uint32_t a, uint32_t b) = 0;   // slot 13 (+0x34)
 };
 
-// the input / output streams (the same slot numbers, different arguments)
-struct cIOut : public cIGZUnknown
-{
-	virtual void S3() = 0; virtual void S4() = 0;
-	virtual bool PutU8(uint8_t v) = 0;       // 5
-	virtual void S6() = 0;
-	virtual bool PutU16(uint32_t v) = 0;      // 7
-	virtual void S8() = 0;
-	virtual bool PutU32(uint32_t v) = 0;      // 9
-	virtual void S10() = 0; virtual void S11() = 0;
-	virtual bool PutFloat(float v) = 0;       // 12
-	virtual void S13() = 0; virtual void S14() = 0;
-	virtual bool PutString(void *s) = 0;      // 15
-};
-
 // the property enumerator
 struct cIItem : public FillB<cIGZUnknown, 1>
 {
@@ -69,85 +56,6 @@ struct cIEnum : public cIGZUnknown
 	virtual bool Next(uint32_t *idx, cIItem **item) = 0;    // 7
 	virtual void S8() = 0; virtual void S9() = 0;
 	virtual uint32_t GetCount() = 0;                        // 10
-};
-
-// typed values (as in SndValue.cpp; the base has vtable 0x00AD251C)
-class cSndValue
-{
-public:
-	virtual ~cSndValue() {}
-	virtual bool CopyFrom(const cSndValue *other) = 0;
-	virtual bool Assign(const cSndValue &other) = 0;
-	virtual cSndValue *CloneInto(void *buffer) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual uint32_t GetSize() const = 0;
-	virtual uint32_t GetDataSize() const = 0;
-	virtual int Compare(const cSndValue &other) const = 0;
-	virtual int Compare2(const cSndValue &other) const = 0;
-};
-
-template <class T, uint32_t kType> class tSndValue : public cSndValue
-{
-public:
-	tSndValue() : value(0) {}
-	tSndValue(T v) : value(v) {}
-	virtual bool CopyFrom(const cSndValue *other)
-	{
-		if (other && other->GetType() == GetType())
-		{
-			value = static_cast<const tSndValue *>(other)->value;
-			return true;
-		}
-		return false;
-	}
-	virtual bool Assign(const cSndValue &other)
-	{
-		if (other.GetType() == GetType())
-		{
-			value = static_cast<const tSndValue &>(other).value;
-			return true;
-		}
-		return false;
-	}
-	virtual cSndValue *CloneInto(void *buffer) const
-	{
-		if (buffer)
-			new (buffer) tSndValue(*this);
-		return (cSndValue *)buffer;
-	}
-	virtual uint32_t GetType() const { return kType; }
-	virtual uint32_t GetSize() const { return sizeof(*this); }
-	virtual uint32_t GetDataSize() const { return GetSize() - 4; }
-	virtual int Compare(const cSndValue &other) const
-	{
-		const char *p = (const char *)&value;
-		const char *end = p + 4;
-		const char *q = (const char *)&static_cast<const tSndValue &>(other).value;
-		for (; p < end; p++, q++)
-		{
-			if (*p < *q)
-				return -1;
-			if (*p > *q)
-				return 1;
-		}
-		return 0;
-	}
-	virtual int Compare2(const cSndValue &other) const
-	{
-		const char *p = (const char *)&value;
-		const char *end = p + 4;
-		const char *q = (const char *)&static_cast<const tSndValue &>(other).value;
-		for (; p < end; p++, q++)
-		{
-			if (*p < *q)
-				return -1;
-			if (*p > *q)
-				return 1;
-		}
-		return 0;
-	}
-
-	T value;
 };
 
 // input stream and property destination of the reader
@@ -254,7 +162,6 @@ struct cH12Loader
 	bool Load(cIIn *s, cIDst *dst);   // 0x009408A5
 	bool Save(cIOut *a, cIEnum *b, bool binary);   // 0x00940973
 };
-
 
 #pragma code_seg(".text$00940041")
 bool cHitResourceFactory::Write(cIGZUnknown *a, cIGZUnknown *b)

@@ -3,12 +3,12 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "sNodeF83.h"
 
 template<int N> struct IdxF83 {};
 template<int N> struct FillF83 : FillF83<N - 1> { virtual void f(IdxF83<N>) = 0; };
 template<> struct FillF83<0> {};
 
-struct sNodeF83 { unsigned color; sNodeF83 *parent, *left, *right; unsigned key; void *value; };
 sNodeF83 *__cdecl TreeNextF83(sNodeF83 *n);   // 0x0040D4C0
 sNodeF83 *__cdecl TreePrevF83(sNodeF83 *n);   // 0x0040D500
 struct VarF83 { VarF83(int v); ~VarF83(); unsigned char d[0x14]; };   // 0x009166D4, 0x00915EB5

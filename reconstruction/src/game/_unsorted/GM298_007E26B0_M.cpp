@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E26B0 { int t; std::string a; std::string b; float x, y, z; };
-extern std::vector<P_007E26B0> DAT_00b4e3bc;
-struct K_007E26B0 { K_007E26B0(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E26B0")
-K_007E26B0::K_007E26B0()
+template <> tPropertyDescription<kFloatProperties, 2>::tPropertyDescription()
 {
-    P_007E26B0 e;
-    e.t = 2;
-    e.a = "kTexBindMaxFree";
-    e.x = 2.0f; e.y = 0; e.z = 32.0f;
-    DAT_00b4e3bc.push_back(e);
+	tNumberProperty property;
+	property.id = 2;
+	property.name = "kTexBindMaxFree";
+	property.value.real = 2.0f;
+	property.field_0x20.real = 0;
+	property.field_0x24.real = 32.0f;
+	gFloatProperties.push_back(property);
 }
 #pragma code_seg()

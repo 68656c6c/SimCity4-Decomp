@@ -7,8 +7,8 @@ struct Sb { virtual void b0(); virtual void b1(); virtual void b2(); virtual voi
 struct Hold { Sb *p; void F00411870(); };
 Sa *__cdecl GetSrv_008793ec();
 extern Sb *DAT_00b207e4;
-struct Node { Node *next, *prev; void *val; };
-struct LList { Node *h; void F00413e60(); };
+#include "LList.h"
+
 #define GETALLOC if (!DAT_00b207e4) { Hold hd; hd.p = 0; Sa *sv = GetSrv_008793ec(); if (sv) sv->Create(0x3ae4bea3, 0x3ae4beab, &hd); DAT_00b207e4 = hd.p; hd.F00411870(); }
 struct B15 { virtual void a0(); virtual void a1(); virtual void a2(); virtual int V3(); D4(b) virtual void b4(); virtual void b5(); virtual void b6(); virtual void V11(); virtual void c12(); virtual void c13(); virtual unsigned V14(); };
 struct Ob15 { virtual void a0(); virtual void a1(); virtual void Release(); D16(b) virtual B15 *V19(); };

@@ -1,5 +1,6 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZWin.h"
 
 struct cGZBufferFormat_0047B890
 {
@@ -23,76 +24,6 @@ public:
 	virtual void vfn_0x34_0047B890();
 	virtual void vfn_0x38_0047B890();
 	virtual cGZBufferFormat_0047B890 GetColorType();   // 0x3c
-};
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0047B890();
-	virtual void vfn_0x10_0047B890();
-	virtual void vfn_0x14_0047B890();
-	virtual void vfn_0x18_0047B890();
-	virtual void vfn_0x1c_0047B890();
-	virtual void vfn_0x20_0047B890();
-	virtual void vfn_0x24_0047B890();
-	virtual void vfn_0x28_0047B890();
-	virtual void vfn_0x2c_0047B890();
-	virtual void vfn_0x30_0047B890();
-	virtual void vfn_0x34_0047B890();
-	virtual void vfn_0x38_0047B890();
-	virtual void vfn_0x3c_0047B890();
-	virtual void vfn_0x40_0047B890();
-	virtual void vfn_0x44_0047B890();
-	virtual void vfn_0x48_0047B890();
-	virtual void vfn_0x4c_0047B890();
-	virtual void vfn_0x50_0047B890();
-	virtual void vfn_0x54_0047B890();
-	virtual void vfn_0x58_0047B890();
-	virtual void vfn_0x5c_0047B890();
-	virtual void vfn_0x60_0047B890();
-	virtual void vfn_0x64_0047B890();
-	virtual void vfn_0x68_0047B890();
-	virtual void vfn_0x6c_0047B890();
-	virtual void vfn_0x70_0047B890();
-	virtual void vfn_0x74_0047B890();
-	virtual void vfn_0x78_0047B890();
-	virtual void vfn_0x7c_0047B890();
-	virtual void vfn_0x80_0047B890();
-	virtual void vfn_0x84_0047B890();
-	virtual void vfn_0x88_0047B890();
-	virtual void vfn_0x8c_0047B890();
-	virtual void vfn_0x90_0047B890();
-	virtual void vfn_0x94_0047B890();
-	virtual void vfn_0x98_0047B890();
-	virtual void vfn_0x9c_0047B890();
-	virtual void vfn_0xa0_0047B890();
-	virtual int GetW();   // 0xa4
-	virtual int GetH();   // 0xa8
-	virtual void vfn_0xac_0047B890();
-	virtual void vfn_0xb0_0047B890();
-	virtual void vfn_0xb4_0047B890();
-	virtual void vfn_0xb8_0047B890();
-	virtual void vfn_0xbc_0047B890();
-	virtual void vfn_0xc0_0047B890();
-	virtual void vfn_0xc4_0047B890();
-	virtual void vfn_0xc8_0047B890();
-	virtual void vfn_0xcc_0047B890();
-	virtual void vfn_0xd0_0047B890();
-	virtual void vfn_0xd4_0047B890();
-	virtual void vfn_0xd8_0047B890();
-	virtual void vfn_0xdc_0047B890();
-	virtual void vfn_0xe0_0047B890();
-	virtual void vfn_0xe4_0047B890();
-	virtual void vfn_0xe8_0047B890();
-	virtual void vfn_0xec_0047B890();
-	virtual void vfn_0xf0_0047B890();
-	virtual void vfn_0xf4_0047B890();
-	virtual void vfn_0xf8_0047B890();
-	virtual void vfn_0xfc_0047B890();
-	virtual void vfn_0x100_0047B890();
-	virtual void vfn_0x104_0047B890();
-	virtual void vfn_0x108_0047B890();
-	virtual void vfn_0x10c_0047B890();
-	virtual void SetFlag(uint32_t flag, bool on);   // 0x110
 };
 class cIGZWinBMP_0047B890 : public cIGZUnknown
 {

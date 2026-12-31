@@ -1,6 +1,7 @@
 // The write function 0x005BCA60 gives the member types: ids and counts go through one writer, floats through another,
 // +0x40 through the vector writer 0x005DA520.
 #include "cRZRefCount.h"
+#include "cGZPersistResourceKey.h"
 
 extern int DAT_00b22e48_005BC9D0;   // bit pattern of an unset vector component in this source file
 
@@ -24,15 +25,10 @@ public:
 	virtual void *Clone_005BC9D0() = 0;
 	virtual void Read(void *stream) = 0;
 	virtual void Write(void *stream) = 0;
-	virtual unsigned int AddRef() = 0;
-	virtual unsigned int Release() = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
 };
 
-struct cGZPersistResourceKey
-{
-	unsigned int type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
 class cDescription_005BC9D0 : public cResourceBase_005BC9D0, public cRZRefCount
 {
 public:
@@ -41,8 +37,8 @@ public:
 	virtual void *Clone_005BC9D0();
 	virtual void Read(void *stream);
 	virtual void Write(void *stream);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
 
 private:
 	cGZPersistResourceKey key_0x0c;

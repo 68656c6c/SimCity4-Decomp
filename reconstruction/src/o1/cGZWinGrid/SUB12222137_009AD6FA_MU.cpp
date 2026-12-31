@@ -2,6 +2,7 @@
 // cGZWinGrid_009AD6FA::CalculateCellHeight (Mac symbol name): the height one cell needs, by what it holds.
 #include "cRZString.h"
 #include "cIGZFont.h"
+#include "cGridCellMap.h"
 
 // (a window in a cell)
 class cIGZCellWin_009AD6FA : public cIGZUnknown
@@ -82,12 +83,6 @@ struct cGridCellEntry_009AD6FA
 	cGridFormatBase_009AD6FA *format;     // +0x10
 	cIGZUnknown *extra;
 	int32_t c;
-};
-// (a cRZSparseMatrix instance inside the grid)
-struct cGridCellMap_009AD6FA
-{
-	bool Lookup(int32_t col, int32_t row, cGridCellEntry_009AD6FA ***out);   // 0x009A9BD7 (cRZSparseMatrix<void *>::GetCellPtr)
-	char data[0x24];
 };
 
 class cGZWinGrid_009AD6FA
@@ -189,7 +184,7 @@ public:
 	char pad_0x110[0x144 - 0x110];
 	int32_t defaultRowHeight;         // +0x144
 	char pad_0x148[0x1e4 - 0x148];
-	cGridCellMap_009AD6FA cells;               // +0x1e4
+	cGridCellMap cells;               // +0x1e4
 };
 
 #pragma code_seg(".text$009AD6FA")

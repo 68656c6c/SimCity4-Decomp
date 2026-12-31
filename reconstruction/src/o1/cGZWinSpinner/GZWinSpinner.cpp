@@ -19,6 +19,8 @@
 #include "cIGZWinMgr.h"
 #include "cRZTimer.h"
 #include "models/RZSysServPtr.h"
+#include "cIGZSpinnerFont.h"
+#include "cIGZSpinnerImage.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -26,7 +28,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -51,34 +52,6 @@ struct cFontColor
 	uint32_t value;
 };
 
-class cIGZSpinnerImage : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual int32_t GetWidth() = 0;    // slot 9
-	virtual int32_t GetHeight() = 0;   // slot 10
-	virtual void GetRect(cRZRect *rect) = 0;   // slot 11
-};
-
-class cIGZSpinnerFont : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
-	virtual void Unused33() = 0; virtual void Unused34() = 0; virtual void Unused35() = 0;
-	virtual void Unused36() = 0;
-	virtual int32_t CharHeight(void *buffer, uint32_t length) = 0;   // slot 37
-};
-
 // (the draw service: slot 5 looks up a font by ID)
 class cIGZFontService : public cIGZUnknown
 {
@@ -95,7 +68,6 @@ class cRZAutoRefCountA : public cRZAutoRefCount<T>
 public:
 	cRZAutoRefCountA &Assign(T *obj);   // 0x005447B0 (shared by all instances)
 };
-
 
 class cIGZWinSpinner : public cIGZUnknown
 {

@@ -15,6 +15,7 @@
 #include "cIGZSerializable.h"
 #include "cISC4Advice.h"
 #include "cISC4BuildingOccupant.h"
+#include "cSLString.h"
 
 // event subject (location/object) of an advice; only the used slots
                    // 0x00B207C4
@@ -34,14 +35,6 @@ public:
 	cTextRefBase_00411570(uint32_t group, uint32_t instance, bool flag);   // 0x00603580
 	void GetKey_00411570(sTextKey_00411570 *key) const;   // 0x00602F70
 	int32_t keyA, keyB, keyC;
-};
-// (vtable 0xA812F8; the constructor at 0x00417A30 takes a char*)
-class cTextRef_00411570 : public cTextRefBase_00411570
-{
-public:
-	cTextRef_00411570() {}
-	cTextRef_00411570(const char *s);     // 0x00417A30
-	virtual cIGZString &operator=(const cIGZString &other) { return cRZString::operator=(other); }
 };
 
 // interface cISC4Advice_00411570 (0x8A09F5F5), method order as in the vtable at 0x00A808B8
@@ -162,9 +155,9 @@ public:
 	virtual bool Init(int32_t id) = 0;
 	virtual bool Shutdown() = 0;
 	virtual int32_t GetID() const = 0;
-	virtual cTextRef_00411570 *GetName_00411570() const = 0;
+	virtual cSLString *GetName_00411570() const = 0;
 	virtual void SetName_00411570(const cIGZString &name) = 0;
-	virtual cTextRef_00411570 *GetPersonalName_00411570() const = 0;
+	virtual cSLString *GetPersonalName_00411570() const = 0;
 	virtual void SetPersonalName_00411570(const cIGZString &name) = 0;
 	virtual void *GetCurrentAdvices_00411570() const = 0;
 	virtual void *GetCurrentAdvices_00411570() = 0;
@@ -207,9 +200,9 @@ public:
 	virtual bool Init(int32_t id);
 	virtual bool Shutdown();
 	virtual int32_t GetID() const;
-	virtual cTextRef_00411570 *GetName_00411570() const;
+	virtual cSLString *GetName_00411570() const;
 	virtual void SetName_00411570(const cIGZString &name);
-	virtual cTextRef_00411570 *GetPersonalName_00411570() const;
+	virtual cSLString *GetPersonalName_00411570() const;
 	virtual void SetPersonalName_00411570(const cIGZString &name);
 	virtual void *GetCurrentAdvices_00411570() const;
 	virtual void *GetCurrentAdvices_00411570();
@@ -240,8 +233,8 @@ public:
 
 protected:
 	int32_t m14;                              // +0x14
-	cTextRef_00411570 mName;                           // +0x18
-	cTextRef_00411570 mPersonalName;                   // +0x38
+	cSLString mName;                           // +0x18
+	cSLString mPersonalName;                   // +0x38
 	int32_t m58, mDay, mID, mCursor, m68;     // +0x58 .. +0x68 (+0x5C = current day, +0x60 = id)
 	std::map<uint32_t, int32_t> m6c;          // +0x6C
 	std::map<cAdvRef_00411570<cISC4Advice>, int32_t, cAdviceLess_00411570> mPending;   // +0x78

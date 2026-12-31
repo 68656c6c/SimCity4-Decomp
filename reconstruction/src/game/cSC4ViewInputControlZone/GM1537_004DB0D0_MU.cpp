@@ -11,6 +11,7 @@
 #include "cISC4Lot.h"
 #include "cISC4Occupant.h"
 #include "cISC4View3DWin.h"
+#include "tCellPoint.h"
 
 // 0x454BB0
 inline bool operator!=(const cRZString &a, const cRZString &b)
@@ -61,13 +62,6 @@ struct tCellRect
 	int Height() const { return bottom - top + 1; }
 };
 // The copy constructor is user-written: the integrated power line tool 0x64F2B0 copies such cells member by member
-// before drawing them, and so does the list node maker 0x48CAE0.
-struct tCellPoint
-{
-	int x, z;
-	tCellPoint() {}
-	tCellPoint(const tCellPoint &other) : x(other.x), z(other.z) {}
-};
 
 // One bit per cell, a column of 32-bit words for each x.
 class cRZCellMapBool

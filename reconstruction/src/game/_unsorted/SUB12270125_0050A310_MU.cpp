@@ -1,6 +1,7 @@
 #include <math.h>
 #include "cS3DMatrix3.h"
 #include "gzcom.h"
+#include "cS3DBox3.h"
 
 extern float gOne_00B09978_0050A310;   // 0x00B09978, 1.0f
 
@@ -20,11 +21,6 @@ struct cS3DVector2_0050A310
 		x *= inverse;
 		z *= inverse;
 	}
-};
-struct cS3DBox3_0050A310
-{
-	cS3DVector3 min, max;
-	cS3DBox3_0050A310() : min(1.0f, 1.0f, 1.0f), max(0.0f, 0.0f, 0.0f) {}
 };
 struct cS3DTransform_0050A310 {
     unsigned char changeCount;
@@ -47,7 +43,7 @@ class cISModelInstance_0050A310
 {
 public:
 	virtual void vfn_0x00_0050A310(); virtual void vfn_0x04_0050A310(); virtual void vfn_0x08_0050A310(); virtual void vfn_0x0c_0050A310(); virtual void vfn_0x10_0050A310(); virtual void vfn_0x14_0050A310(); virtual void vfn_0x18_0050A310();
-	virtual void GetBounds(cS3DBox3_0050A310 *box);        // +0x1c
+	virtual void GetBounds(cS3DBox3 *box);        // +0x1c
 	virtual void vfn_0x20_0050A310();
 	virtual void GetTransform(cS3DTransform_0050A310 *transform);   // +0x24
 };
@@ -85,7 +81,7 @@ cOrientedFootprint_0050A310::cOrientedFootprint_0050A310(cISC4Automaton_0050A310
 	: center_0050A310(0.0f, 0.0f), halfSize_0050A310(0.0f, 0.0f), field_0x14_0050A310(0.0f, 0.0f)
 {
 	cS3DTransform_0050A310 transform;
-	cS3DBox3_0050A310 box;
+	cS3DBox3 box;
 	cISModelInstance_0050A310 *model = automaton->GetModelInstance();
 	if (model)
 	{

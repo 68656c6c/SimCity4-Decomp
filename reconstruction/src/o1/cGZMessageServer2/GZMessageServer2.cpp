@@ -14,6 +14,7 @@
 #include "cIGZMessage2.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZSystemService.h"
+#include "cRZSystemService.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -126,34 +127,6 @@ public:
 
 private:
 	uint8_t data[0x1C - 4];
-};
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t tickCount);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;
-	int32_t servicePriority;
-	int32_t tickPriority;
-	bool running;
 };
 
 class cIGZMessageServer2 : public cIGZUnknown

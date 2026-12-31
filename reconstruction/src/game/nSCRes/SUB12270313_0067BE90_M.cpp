@@ -2,13 +2,8 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZExceptionBase.h"
 
-class cIGZExceptionBase
-{
-public:
-	cIGZExceptionBase(const cIGZExceptionBase &other);   // 0x00596740
-	virtual void vfn_0x00();
-};
 namespace nSCRes
 {
 class cParseError : public cIGZExceptionBase   // vtable 0x00AA0328

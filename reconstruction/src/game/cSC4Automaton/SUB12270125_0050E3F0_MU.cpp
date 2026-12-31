@@ -1,9 +1,9 @@
 #include "cRZAutoRefCount.h"
+#include "gzcom.h"
 extern "C" void *memset(void *, int, unsigned int);
 #pragma intrinsic(memset)
 class cSC4Automaton_0050E3F0;
-struct cIGZUnknownBase_0050E3F0 { virtual bool QueryInterface(unsigned int id, void **out); virtual unsigned int AddRef(); virtual unsigned int Release(); };
-struct cISC4RegEffect_0050E3F0 : virtual cIGZUnknownBase_0050E3F0 { virtual void vfn_own_0x00_0050E3F0(); };
+struct cISC4RegEffect_0050E3F0 : virtual cIGZUnknown { virtual void vfn_own_0x00_0050E3F0(); };
 struct cISC4AutomatonCallback_0050E3F0
 {
 	virtual void vfn_0x00_0050E3F0(); virtual void vfn_0x04_0050E3F0(); virtual void vfn_0x08_0050E3F0(); virtual void vfn_0x0c_0050E3F0(); virtual void vfn_0x10_0050E3F0(); virtual void vfn_0x14_0050E3F0(); virtual void vfn_0x18_0050E3F0(); virtual void vfn_0x1c_0050E3F0(); virtual void vfn_0x20_0050E3F0(); virtual void vfn_0x24_0050E3F0(); virtual void vfn_0x28_0050E3F0(); virtual void vfn_0x2c_0050E3F0(); virtual void vfn_0x30_0050E3F0(); virtual void vfn_0x34_0050E3F0(); virtual void vfn_0x38_0050E3F0(); virtual void vfn_0x3c_0050E3F0(); virtual void vfn_0x40_0050E3F0(); virtual void vfn_0x44_0050E3F0(); virtual void vfn_0x48_0050E3F0(); virtual void vfn_0x4c_0050E3F0(); virtual void vfn_0x50_0050E3F0(); virtual void vfn_0x54_0050E3F0(); virtual void vfn_0x58_0050E3F0(); virtual void vfn_0x5c_0050E3F0(); virtual void vfn_0x60_0050E3F0(); virtual void vfn_0x64_0050E3F0(); virtual void vfn_0x68_0050E3F0(); virtual void vfn_0x6c_0050E3F0(); virtual void vfn_0x70_0050E3F0(); virtual void vfn_0x74_0050E3F0();

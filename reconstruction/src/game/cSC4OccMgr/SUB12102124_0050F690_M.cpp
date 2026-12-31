@@ -1,11 +1,11 @@
 #include <hash_map>
 #include <hash_set>
+#include "gzcom.h"
 struct cISC4OccupantFilter;
-struct cIGZUnknownX { virtual bool QueryInterface(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
 struct cSC4TypeInfo { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void v3(); virtual void v4(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual bool IsType(unsigned int t); };
-struct cISC4Occupant : cIGZUnknownX { virtual void v3(); virtual void v4(); virtual cSC4TypeInfo* GetTypeInfo(); };
+struct cISC4Occupant : cIGZUnknown { virtual void v3(); virtual void v4(); virtual cSC4TypeInfo* GetTypeInfo(); };
 struct OccHash { size_t operator()(cISC4Occupant* p) const { return (size_t)p; } };
 typedef std::hash_set<cISC4Occupant*, OccHash> OccSet;
 typedef std::hash_map<unsigned int, OccSet> OccMap;

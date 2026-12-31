@@ -4,15 +4,10 @@
 #include <string.h>
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "cGZPropertyHeader.h"
+#include "cGZPropertyTree.h"
 
 struct cGZPersistResourceKey { uint32_t type, group, instance; };
-
-struct cGZPropertyHeader
-{
-	uint32_t id;
-	uint16_t type;
-	uint16_t count;
-};
 
 class cIGZPropertyIO;
 
@@ -58,42 +53,6 @@ typedef RecC cIGZPropertyRecord;
 
 extern uint32_t g_formatText;     // 0x00B17A74
 extern uint32_t g_formatBinary;   // 0x00B17A78
-
-struct cGZPropertyNode
-{
-	int color;
-	cGZPropertyNode *parent, *left, *right;
-	uint32_t key;
-	cGZPropertyArray *value;
-	static cGZPropertyNode *Increment(cGZPropertyNode *node);   // 0x0040D4C0
-};
-
-struct cGZPropertyIter
-{
-	cGZPropertyNode *node;
-	cGZPropertyIter(cGZPropertyIter const &o) : node(o.node) {}
-	cGZPropertyIter(cGZPropertyNode *n) : node(n) {}
-	cGZPropertyIter operator++(int)
-	{
-		cGZPropertyIter t(*this);
-		node = cGZPropertyNode::Increment(node);
-		return t;
-	}
-};
-
-struct cGZPropertyTree
-{
-	cGZPropertyNode *header;
-	uint32_t count;
-	void init();                                                // 0x0092E6C9
-	~cGZPropertyTree();                                         // 0x0097F179
-	cGZPropertyNode *lower(const uint32_t *key);                // 0x0098129C
-	void clear();                                               // 0x0097F150
-	void erase_subtree(cGZPropertyNode *n);                     // 0x0097F123
-	void erase_one(cGZPropertyIter it);                         // 0x00927CF8
-	void erase_range(cGZPropertyIter first, cGZPropertyIter last);   // 0x0097F190
-	void erase(cGZPropertyIter first, cGZPropertyIter last);    // 0x0097F3F6
-};
 
 void RZSTLFree(void *p);   // 0x0090CF63
 bool HeaderEq(const cGZPropertyHeader *a, const cGZPropertyHeader *b);   // 0x0097EF5B

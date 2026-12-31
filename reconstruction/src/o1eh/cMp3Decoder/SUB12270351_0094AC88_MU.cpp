@@ -47,6 +47,7 @@ public:
 };
 
 #include "cRZAutoRefCount.h"
+#include "cMp3Core.h"
 
 class cRZString : public cIGZString, public std::string
 {
@@ -181,15 +182,6 @@ private:
 
 extern "C" void __cdecl free(void *);
 extern "C" void *__cdecl malloc(unsigned int);
-
-// the MP3 decoder (0x4A60 bytes; core constructor 0x00A667B4, destructor 0x00A66BBE)
-class cMp3Core
-{
-public:
-	cMp3Core();
-	~cMp3Core();
-	uint8_t data[0x4A60];
-};
 
 class cMp3Decoder : public cMp3Core
 {

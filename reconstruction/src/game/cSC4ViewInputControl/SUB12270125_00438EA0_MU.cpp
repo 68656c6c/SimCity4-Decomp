@@ -16,6 +16,8 @@
 #include "cS3DVector3.h"
 #include "cIGZWin.h"
 #include "cISC4LotManager.h"
+#include "cIGZVariant.h"
+#include "cGZPersistResourceKey.h"
 
 #ifdef SC4_MODEL_RZSTRING_NV
 // (game-code lineage: the interface's base has no vtable store either)
@@ -119,14 +121,6 @@ protected:
 #define SLOT_00438EA0(n) virtual void vfn_0x##n();
 #define SLOT4_00438EA0(n) SLOT_00438EA0(n##0) SLOT_00438EA0(n##4) SLOT_00438EA0(n##8) SLOT_00438EA0(n##c)
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() {}
-	cGZPersistResourceKey(const cGZPersistResourceKey &other) : type(other.type), group(other.group), instance(other.instance) {}
-	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
-};
-
 // reference-counted interface pointer
 template <class T> class cAutoRef_00438EA0
 {
@@ -221,16 +215,6 @@ public:
 	SLOT_00438EA0(c) SLOT_00438EA0(10) SLOT_00438EA0(14) SLOT_00438EA0(18)
 	virtual uint32_t GetType();                      // +0x1c
 	virtual void GetPosition(cS3DVector3 &position); // +0x20
-};
-class cIGZVariant_00438EA0 : public cIGZUnknown
-{
-public:
-	virtual int GetType();                           // +0x0c
-	virtual int GetCount();                          // +0x10
-	SLOT_00438EA0(14) SLOT_00438EA0(18) SLOT_00438EA0(1c) SLOT4_00438EA0(2) SLOT4_00438EA0(3) SLOT4_00438EA0(4) SLOT4_00438EA0(5) SLOT4_00438EA0(6) SLOT4_00438EA0(7) SLOT4_00438EA0(8) SLOT4_00438EA0(9) SLOT4_00438EA0(a) SLOT4_00438EA0(b)
-	SLOT4_00438EA0(c) SLOT4_00438EA0(d) SLOT4_00438EA0(e) SLOT4_00438EA0(f) SLOT4_00438EA0(10) SLOT4_00438EA0(11) SLOT4_00438EA0(12) SLOT4_00438EA0(13) SLOT4_00438EA0(14) SLOT4_00438EA0(15) SLOT4_00438EA0(16) SLOT4_00438EA0(17)
-	SLOT4_00438EA0(18) SLOT_00438EA0(190) SLOT_00438EA0(194) SLOT_00438EA0(198)
-	virtual const uint32_t *RefUint32();             // +0x19c
 };
 class cISCPropertyHolder_00438EA0
 {
@@ -360,7 +344,7 @@ extern const unsigned long DAT_00a85884, DAT_00a85888, DAT_00a8588c, DAT_00a8589
 static uint32_t GetIconInstance_00438EA0(cOccupant_00438EA0 *occupant)
 {
 	cIGZUnknown *property = occupant->AsPropertyHolder()->GetProperty(0xaa1dd396);
-	cIGZVariant_00438EA0 *value;
+	cIGZVariant *value;
 	if (property && property->QueryInterface(0x60fd4d2b, (void **)&value) && value->GetType() == 0x8006)
 	{
 		static std::hash_set<unsigned long> groups(20);

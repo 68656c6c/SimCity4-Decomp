@@ -13,6 +13,9 @@
 #include "cIGZCommandParameterSet.h"
 #include "cIGZMessage2.h"
 #include "cIGZMessage2Standard.h"
+#include "cIGZWinMgr.h"
+#include "cIGZWinBtn.h"
+#include "cIGZWinGrid.h"
 
 // GetH() is called before GetW() and the fields are stored afterwards: a constructor with four arguments
 struct cGZMessage
@@ -39,61 +42,6 @@ public:
 	virtual void vfn_0x20_005C7180();
 	virtual void vfn_0x24_005C7180();
 	virtual void SetSelection(int32_t row, bool select);   // 0x28
-};
-class cIGZWinGrid_005C7180
-{
-public:
-	virtual void vfn_0x00_005C7180();
-	virtual void vfn_0x04_005C7180();
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_005C7180();
-	virtual void vfn_0x10_005C7180();
-	virtual void vfn_0x14_005C7180();
-	virtual void vfn_0x18_005C7180();
-	virtual void vfn_0x1c_005C7180();
-	virtual void vfn_0x20_005C7180();
-	virtual void vfn_0x24_005C7180();
-	virtual void vfn_0x28_005C7180();
-	virtual void vfn_0x2c_005C7180();
-	virtual void vfn_0x30_005C7180();
-	virtual void vfn_0x34_005C7180();
-	virtual void vfn_0x38_005C7180();
-	virtual void vfn_0x3c_005C7180();
-	virtual void vfn_0x40_005C7180();
-	virtual void vfn_0x44_005C7180();
-	virtual void vfn_0x48_005C7180();
-	virtual void vfn_0x4c_005C7180();
-	virtual void vfn_0x50_005C7180();
-	virtual void vfn_0x54_005C7180();
-	virtual void vfn_0x58_005C7180();
-	virtual void vfn_0x5c_005C7180();
-	virtual void vfn_0x60_005C7180();
-	virtual void vfn_0x64_005C7180();
-	virtual void vfn_0x68_005C7180();
-	virtual void vfn_0x6c_005C7180();
-	virtual void vfn_0x70_005C7180();
-	virtual void vfn_0x74_005C7180();
-	virtual void vfn_0x78_005C7180();
-	virtual void vfn_0x7c_005C7180();
-	virtual void vfn_0x80_005C7180();
-	virtual void vfn_0x84_005C7180();
-	virtual void vfn_0x88_005C7180();
-	virtual void vfn_0x8c_005C7180();
-	virtual void vfn_0x90_005C7180();
-	virtual void vfn_0x94_005C7180();
-	virtual void vfn_0x98_005C7180();
-	virtual void vfn_0x9c_005C7180();
-	virtual void vfn_0xa0_005C7180();
-	virtual void vfn_0xa4_005C7180();
-	virtual void vfn_0xa8_005C7180();
-	virtual void SetSelection(int32_t column, int32_t row);   // 0xac
-};
-class cIGZWinBtn_005C7180
-{
-public:
-	virtual void vfn_0x00_005C7180();
-	virtual void vfn_0x04_005C7180();
-	virtual uint32_t Release();   // 0x08
 };
 class cIGZWin
 {
@@ -174,55 +122,6 @@ public:
 	virtual void vfn_0x124_005C7180();
 	virtual cIGZString &SetCaption(const cIGZString &text);   // 0x128
 };
-class cIGZWinMgr
-{
-public:
-	virtual void vfn_0x00_005C7180();
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_005C7180();
-	virtual void vfn_0x10_005C7180();
-	virtual void vfn_0x14_005C7180();
-	virtual void vfn_0x18_005C7180();
-	virtual void vfn_0x1c_005C7180();
-	virtual void vfn_0x20_005C7180();
-	virtual void vfn_0x24_005C7180();
-	virtual void vfn_0x28_005C7180();
-	virtual void vfn_0x2c_005C7180();
-	virtual void vfn_0x30_005C7180();
-	virtual void vfn_0x34_005C7180();
-	virtual void vfn_0x38_005C7180();
-	virtual void PostMessageToTarget(cIGZWin *win, const cGZMessage &message);   // 0x3c
-	virtual void vfn_0x40_005C7180();
-	virtual void vfn_0x44_005C7180();
-	virtual void vfn_0x48_005C7180();
-	virtual void vfn_0x4c_005C7180();
-	virtual void vfn_0x50_005C7180();
-	virtual void vfn_0x54_005C7180();
-	virtual void vfn_0x58_005C7180();
-	virtual bool DestroyWindow(cIGZWin *win);   // 0x5c
-	virtual void vfn_0x60_005C7180();
-	virtual void vfn_0x64_005C7180();
-	virtual void vfn_0x68_005C7180();
-	virtual void vfn_0x6c_005C7180();
-	virtual void vfn_0x70_005C7180();
-	virtual void vfn_0x74_005C7180();
-	virtual void vfn_0x78_005C7180();
-	virtual void vfn_0x7c_005C7180();
-	virtual void vfn_0x80_005C7180();
-	virtual void vfn_0x84_005C7180();
-	virtual void vfn_0x88_005C7180();
-	virtual void vfn_0x8c_005C7180();
-	virtual void vfn_0x90_005C7180();
-	virtual void vfn_0x94_005C7180();
-	virtual void vfn_0x98_005C7180();
-	virtual void vfn_0x9c_005C7180();
-	virtual void vfn_0xa0_005C7180();
-	virtual int32_t DoModalWin(cIGZWin *win);   // 0xa4
-	virtual void vfn_0xa8_005C7180();
-	virtual void vfn_0xac_005C7180();
-	virtual void GZMsgBox(const cIGZString &text, const cIGZString &caption, uint32_t flags, bool modal, uint32_t parentID);   // 0xb0
-};
 
 void RZDelay_005C7180(int32_t amount, bool isTime);   // 0x005F9140: milliseconds, or frames when isTime is false
 cIGZWin *CreateWindowFromResource_005C7180(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // 0x005F9390
@@ -272,7 +171,7 @@ bool cGZWinCommandSystemSupport_005C7180::DoMessage(cIGZMessage2 *message)
 			}
 			else
 			{
-				cRZAutoRefCount<cIGZWinGrid_005C7180> grid;
+				cRZAutoRefCount<cIGZWinGrid> grid;
 				if (window->QueryInterface(0xdaa6b9be, grid.AsPPVoid()))
 				{
 					int32_t row = (*parameters)[2]->GetValSint32();
@@ -466,7 +365,7 @@ bool cGZWinCommandSystemSupport_005C7180::DoMessage(cIGZMessage2 *message)
 		result->SetStatusParameterValue(2);
 		if (window)
 		{
-			cRZAutoRefCount<cIGZWinBtn_005C7180> button;
+			cRZAutoRefCount<cIGZWinBtn> button;
 			if (window->QueryInterface(0x8810, button.AsPPVoid()))
 			{
 				cGZMessage press_005C7180(7, window->GetW() / 2, window->GetH() / 2, 0);

@@ -4,6 +4,7 @@
 #include "cISC4Lot.h"
 #include "cISC4LotConfiguration.h"
 #include "cISC4LotConfigurationManager.h"
+#include "cISC4ZoneDeveloper.h"
 typedef std::hash_map<unsigned int, cISC4LotConfiguration *> LotConfigurationMap_0072C8E0;
 extern cISC4LotConfigurationManager *gLotConfigurationManager_0072C8E0;   // 0x00B43D18
 struct cISC4LotDeveloper
@@ -12,7 +13,6 @@ struct cISC4LotDeveloper
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual bool ConstructDefaultLot(cISC4Lot *lot, cISC4LotConfiguration *configuration, unsigned long, bool);   // +0x1c
 };
-struct cISC4ZoneDeveloper_0072C8E0 { virtual void vfn_0x00(); };
 struct cISC4LotManager_0072C8E0
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -72,7 +72,7 @@ public:
 	int step;                 // +0x0c
 	cRZRect area;             // +0x10
 };
-class cSC4ZoneDeveloper_0072C8E0 : public cISC4ZoneDeveloper_0072C8E0, public cISC4LotManager_0072C8E0
+class cSC4ZoneDeveloper_0072C8E0 : public cISC4ZoneDeveloper, public cISC4LotManager_0072C8E0
 {
 public:
 	char pad_0x08[0x20 - 8];

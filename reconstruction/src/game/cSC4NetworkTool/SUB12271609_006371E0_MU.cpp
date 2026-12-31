@@ -2,10 +2,8 @@
 // The function name and the names tTileInfo_006371E0, baseTile, tileCodes and flipped are inferred.
 #include <vector>
 #include <hash_map>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-
-struct tCellPoint_006371E0 { int x, z; };
+#include "tCellPoint.h"
+#include "tSolvedCell.h"
 
 struct tNetworkCellInfo_006371E0
 {
@@ -31,7 +29,7 @@ struct cSC4NetworkPieceInfo_006371E0
 	char pad_0x08[0x18 - 0x08];
 	int originX, originZ;                         // +0x18
 	char pad_0x20[0x4c - 0x20];
-	std::vector<tCellPoint_006371E0> cells;                // +0x4c
+	std::vector<tCellPoint> cells;                // +0x4c
 	char pad_0x58[0xb8 - 0x58];
 	std::vector<uint8_t> tileCodes;               // +0xb8
 	uint32_t width;                               // +0xc4
@@ -72,17 +70,10 @@ inline cSC4NetworkPieceInfo_006371E0 *GetPieceInfo_006371E0(uint32_t pieceId)
 struct tPlacedPiece_006371E0
 {
 	uint32_t pieceId;
-	tCellPoint_006371E0 cell;                              // +0x04
+	tCellPoint cell;                              // +0x04
 	int field_0x0c, field_0x10, field_0x14;
 	bool field_0x18;
 	std::vector<int> values;                      // +0x1c
-};
-
-struct tSolvedCell_006371E0
-{
-	uint32_t pieceId;
-	uint8_t rotation;
-	uint32_t cellKey;
 };
 
 class cSC4NetworkTool_006371E0
@@ -93,7 +84,7 @@ public:
 	tNetworkCellInfo_006371E0 *CreatePlaceholderCellInfo_006371E0(int x, int z, int networkType);     // 0x632EF0
 
 	char pad_0x00[0x98];
-	std::vector<tSolvedCell_006371E0> solvedCells;         // +0x98
+	std::vector<tSolvedCell> solvedCells;         // +0x98
 	char pad_0xa4[0xcc - 0xa4];
 	std::vector<tPlacedPiece_006371E0> pieces;             // +0xcc
 	char pad_0xd8[0x35c - 0xd8];
@@ -108,17 +99,17 @@ void cSC4NetworkTool_006371E0::PlacePieces()
 		cSC4NetworkPieceInfo_006371E0 *info = GetPieceInfo_006371E0(piece->pieceId);
 		if (info)
 		{
-			const tCellPoint_006371E0 &origin = piece->cell;
+			const tCellPoint &origin = piece->cell;
 			uint32_t key = (origin.z << 16) + origin.x;
 			GetCellInfo_006371E0(key);
 			tTileInfo_006371E0 *baseTile = info->baseTile;
-			for (std::vector<tCellPoint_006371E0>::iterator it = info->cells.begin(), last = info->cells.end(); it != last; ++it)
+			for (std::vector<tCellPoint>::iterator it = info->cells.begin(), last = info->cells.end(); it != last; ++it)
 			{
 				tNetworkCellInfo_006371E0 *cell = CreatePlaceholderCellInfo_006371E0(origin.x + it->x, origin.z + it->z, defaultNetworkType);
 				cell->field_0x52 = true;
 				if (info->GetTile(it->x, it->z)->flipped)
 					cell->networkFlags = info->networkFlags;
-				tSolvedCell_006371E0 solved;
+				tSolvedCell solved;
 				solved.pieceId = 0;
 				solved.cellKey = (cell->z << 16) + cell->x;
 				solved.rotation = baseTile->rotation + (baseTile->flipped ? 0x80 : 0);

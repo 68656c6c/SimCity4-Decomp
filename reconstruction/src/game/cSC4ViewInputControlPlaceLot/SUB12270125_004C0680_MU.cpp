@@ -9,6 +9,8 @@
 #include "cGZPersistResourceKey.h"
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
+#include "cISC4TrafficSimulator.h"
+#include "cISTETerrain.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 
@@ -44,13 +46,6 @@ public:
 	virtual void vfn_0x00_004C0680(); virtual void vfn_0x04_004C0680(); virtual void vfn_0x08_004C0680(); virtual void vfn_0x0C_004C0680();
 	virtual void vfn_0x10_004C0680(); virtual void vfn_0x14_004C0680(); virtual void vfn_0x18_004C0680(); virtual void vfn_0x1C_004C0680();
 	virtual cISC4LotConfiguration_004C0680 *GetLotConfiguration(uint32_t lotID);   // +0x20
-};
-class cISTETerrain_004C0680
-{
-public:
-	virtual void vfn_0x00_004C0680(); virtual void vfn_0x04_004C0680(); virtual void vfn_0x08_004C0680(); virtual void vfn_0x0C_004C0680();
-	virtual void vfn_0x10_004C0680(); virtual void vfn_0x14_004C0680();
-	virtual float CellWidth();   // +0x18
 };
 class cISC4BuildingSelector_004C0680
 {
@@ -158,19 +153,6 @@ public:
 	virtual void vfn_0xC0_004C0680();
 	virtual cISC4CoverageHelper_004C0680 *GetCoverageHelper();   // +0xC4
 };
-class cISC4TrafficSimulator_004C0680
-{
-public:
-	virtual void vfn_0x00_004C0680(); virtual void vfn_0x04_004C0680(); virtual void vfn_0x08_004C0680(); virtual void vfn_0x0C_004C0680();
-	virtual void vfn_0x10_004C0680(); virtual void vfn_0x14_004C0680(); virtual void vfn_0x18_004C0680(); virtual void vfn_0x1C_004C0680();
-	virtual void vfn_0x20_004C0680(); virtual void vfn_0x24_004C0680(); virtual void vfn_0x28_004C0680(); virtual void vfn_0x2C_004C0680();
-	virtual void vfn_0x30_004C0680(); virtual void vfn_0x34_004C0680(); virtual void vfn_0x38_004C0680(); virtual void vfn_0x3C_004C0680();
-	virtual void vfn_0x40_004C0680(); virtual void vfn_0x44_004C0680(); virtual void vfn_0x48_004C0680(); virtual void vfn_0x4C_004C0680();
-	virtual void vfn_0x50_004C0680(); virtual void vfn_0x54_004C0680(); virtual void vfn_0x58_004C0680(); virtual void vfn_0x5C_004C0680();
-	virtual void vfn_0x60_004C0680(); virtual void vfn_0x64_004C0680(); virtual void vfn_0x68_004C0680(); virtual void vfn_0x6C_004C0680();
-	virtual void vfn_0x70_004C0680(); virtual void vfn_0x74_004C0680(); virtual void vfn_0x78_004C0680(); virtual void vfn_0x7C_004C0680();
-	virtual int GetFerryTerminalCount(uint32_t type);   // +0x80
-};
 struct cGZBufferFormat_004C0680
 {
 	int format;
@@ -261,11 +243,11 @@ struct cPreviewProp_004C0680
 	cISC4PreviewOccupant_004C0680 *occupant;
 };
 extern cISC4PropManager_004C0680 *DAT_00b43d10_004C0680;
-extern cISTETerrain_004C0680 *DAT_00b43cf4_004C0680;
+extern cISTETerrain *DAT_00b43cf4_004C0680;
 extern cISC4ResidentialSimulator_004C0680 *DAT_00b43da4_004C0680;
 extern cISC4FireProtectionSimulator_004C0680 *DAT_00b43d78_004C0680;
 extern cISC4PoliceSimulator_004C0680 *DAT_00b43d98_004C0680;
-extern cISC4TrafficSimulator_004C0680 *DAT_00b43da8_004C0680;
+extern cISC4TrafficSimulator *DAT_00b43da8_004C0680;
 extern cIGZGraphicSystem *DAT_00b43c9c_004C0680;
 
 void SetPropertyValue_004C0680(cISCPropertyHolder_004C0680 *properties, uint32_t property, int value);          // 0x005FE210
@@ -318,7 +300,7 @@ void cSC4ViewInputControlPlaceLot_004C0680::CreatePreview()
 	cISC4PropManager_004C0680 *propManager = DAT_00b43d10_004C0680;
 	if (!configuration)
 		return;
-	cISTETerrain_004C0680 *terrain = DAT_00b43cf4_004C0680;
+	cISTETerrain *terrain = DAT_00b43cf4_004C0680;
 	uint32_t width, depth;
 	configuration->GetSize(width, depth);
 	if (!mBuilding)
@@ -447,7 +429,7 @@ void cSC4ViewInputControlPlaceLot_004C0680::CreatePreview()
 		if (DAT_00b43c9c_004C0680->CreateBuffer(buffer.AsPPVoid()))
 		{
 			// (the original reads the terrain global again here, before GetSize)
-			cISTETerrain_004C0680 *footprintTerrain = DAT_00b43cf4_004C0680;
+			cISTETerrain *footprintTerrain = DAT_00b43cf4_004C0680;
 			uint32_t lotWidth, lotDepth;
 			configuration->GetSize(lotWidth, lotDepth);
 			lotWidth = (uint32_t)(footprintTerrain->CellWidth() * lotWidth);

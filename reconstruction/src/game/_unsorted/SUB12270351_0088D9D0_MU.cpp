@@ -1,11 +1,9 @@
 // Pixel-format row converters of the Direct3D 7 driver (nSGLDX7, names inferred), like DX7PixConv2.cpp:
 // 16 and 24 bit sources, some with red and blue swapped, cut down to 4444 or 565.
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
 namespace nSGLDX7
 {
-struct sChannels_0088D9D0 { uint32_t r, g, b; };   // the channels of one pixel, at their place in the target format
+#include "sChannels.h"
+
 extern bool gFirst565To4444_0088D9D0;   // 0x00B13400
 extern bool gFirst888To4444_0088D9D0;   // 0x00B13402
 extern bool gFirst4444BGRTo565_0088D9D0;   // 0x00B1340F
@@ -26,11 +24,11 @@ void Convert565To4444_0088D9D0(uint8_t *dst, const uint8_t *src, int dstStride, 
 		for (int x = width; x; x--)
 		{
 			uint32_t v = *s;
-			sChannels_0088D9D0 p;
-			p.r = (v >> 4) & 0xf00;
-			p.g = (v >> 3) & 0xf0;
-			p.b = (v >> 1) & 0xf;
-			*d = (uint16_t)((p.r & 0xf00) + (p.g & 0xf0) + (p.b & 0xf) - 0x1000);   // alpha 0xf000
+			sChannels p;
+			p.a = (v >> 4) & 0xf00;
+			p.r = (v >> 3) & 0xf0;
+			p.g = (v >> 1) & 0xf;
+			*d = (uint16_t)((p.a & 0xf00) + (p.r & 0xf0) + (p.g & 0xf) - 0x1000);   // alpha 0xf000
 			d++;
 			s++;
 		}
@@ -51,11 +49,11 @@ void Convert888To4444_0088D9D0(uint8_t *dst, const uint8_t *src, int dstStride, 
 		for (int x = width; x; x--)
 		{
 			uint32_t v = (((s[2] << 8) + s[1]) << 8) + s[0];
-			sChannels_0088D9D0 p;
-			p.r = (v >> 12) & 0xf00;
-			p.g = (v >> 8) & 0xf0;
-			p.b = (v >> 4) & 0xf;
-			*d = (uint16_t)((p.r & 0xf00) + (p.g & 0xf0) + (p.b & 0xf) - 0x1000);   // alpha 0xf000
+			sChannels p;
+			p.a = (v >> 12) & 0xf00;
+			p.r = (v >> 8) & 0xf0;
+			p.g = (v >> 4) & 0xf;
+			*d = (uint16_t)((p.a & 0xf00) + (p.r & 0xf0) + (p.g & 0xf) - 0x1000);   // alpha 0xf000
 			d++;
 			s += 3;
 		}
@@ -99,11 +97,11 @@ void Convert565BGRTo4444_0088D9D0(uint8_t *dst, const uint8_t *src, int dstStrid
 		for (int x = width; x; x--)
 		{
 			uint32_t v = *s;
-			sChannels_0088D9D0 p;
-			p.r = (v & 0x1e) << 7;
-			p.g = (v >> 3) & 0xf0;
-			p.b = (v >> 12) & 0xf;
-			*d = (uint16_t)((p.r & 0xf00) + (p.g & 0xf0) + (p.b & 0xf) - 0x1000);   // alpha 0xf000
+			sChannels p;
+			p.a = (v & 0x1e) << 7;
+			p.r = (v >> 3) & 0xf0;
+			p.g = (v >> 12) & 0xf;
+			*d = (uint16_t)((p.a & 0xf00) + (p.r & 0xf0) + (p.g & 0xf) - 0x1000);   // alpha 0xf000
 			d++;
 			s++;
 		}
@@ -124,11 +122,11 @@ void Convert4444BGRTo4444_0088D9D0(uint8_t *dst, const uint8_t *src, int dstStri
 		for (int x = width; x; x--)
 		{
 			uint32_t v = *s;
-			sChannels_0088D9D0 p;
-			p.g = v;   // alpha and green stay in place
-			p.r = (v & 0xf) << 8;
-			p.b = (v >> 8) & 0xf;
-			*d = (uint16_t)((p.g & 0xf0f0) + (p.r & 0xf00) + (p.b & 0xf));
+			sChannels p;
+			p.r = v;   // alpha and green stay in place
+			p.a = (v & 0xf) << 8;
+			p.g = (v >> 8) & 0xf;
+			*d = (uint16_t)((p.r & 0xf0f0) + (p.a & 0xf00) + (p.g & 0xf));
 			d++;
 			s++;
 		}
@@ -149,11 +147,11 @@ void Convert888BGRTo4444_0088D9D0(uint8_t *dst, const uint8_t *src, int dstStrid
 		for (int x = width; x; x--)
 		{
 			uint32_t v = (((s[2] << 8) + s[1]) << 8) + s[0];
-			sChannels_0088D9D0 p;
-			p.r = (v & 0xf0) << 4;
-			p.g = (v >> 8) & 0xf0;
-			p.b = (v >> 20) & 0xf;
-			*d = (uint16_t)((p.r & 0xf00) + (p.g & 0xf0) + (p.b & 0xf) - 0x1000);   // alpha 0xf000
+			sChannels p;
+			p.a = (v & 0xf0) << 4;
+			p.r = (v >> 8) & 0xf0;
+			p.g = (v >> 20) & 0xf;
+			*d = (uint16_t)((p.a & 0xf00) + (p.r & 0xf0) + (p.g & 0xf) - 0x1000);   // alpha 0xf000
 			d++;
 			s += 3;
 		}

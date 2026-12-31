@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 import coff  # noqa: E402
 import struct_work  # noqa: E402
 from structnotes import cxx  # noqa: E402
-from structwork import gate, lost, objeq, original, register, results, trees, vslots  # noqa: E402
+from structwork import gate, lost, objeq, original, overrides, register, results, trees, vslots  # noqa: E402
 
 P = 'reconstruction/src/game/cFoo/Foo.cpp'
 OLD = ('// flags: o1\n#include "gzcom.h"\n#pragma intrinsic(memcpy)\nstruct T { int a; };\n#pragma code_seg(".text$00401000")\n'
@@ -529,7 +529,7 @@ class DroppedByName(unittest.TestCase):
     """a placed function calls an inline copy that drops.txt drops for the original's; the copy gets another name and other code at once"""
     OLD, NEW, AT = '??0?$Ref@UcFoo_00401000@@@@QAE@XZ', '??0?$Ref@UcFoo@@@@QAE@XZ', 0x402000
 
-    def plan(self, edit=lambda r: None):
+    def plan(self, edit=lambda r: None, more=()):
         with tempfile.TemporaryDirectory() as d:
             texts = {'decompiled.txt': '00401000 6 text  # ?f@@YAXXZ  src/game/cFoo/Foo.cpp\n', 'symbols_src.txt': '', 'symbols_placeholder.txt': '',
                      'symbols.txt': '00402000 F %s\n' % self.OLD, 'place/drops.txt': self.OLD + '\n'}
@@ -547,7 +547,7 @@ class DroppedByName(unittest.TestCase):
             real, register.EP = register.EP, d
             names, objeq.Names = objeq.Names, lambda real=objeq.Names: real(d)
             try:
-                new, bad, _ = register.plan([r], 1)
+                new, bad, _ = register.plan([r, *more], 1)
             finally:
                 register.EP, objeq.Names = real, names
             return c.asks, new.get('symbols.txt'), bad
@@ -561,6 +561,12 @@ class DroppedByName(unittest.TestCase):
         self.assertIn('its inline copy would be linked', bad[0])
         _, _, bad = self.plan(lambda r: r.update(asks=['?gone@@YAXXZ']))
         self.assertIn('?gone@@YAXXZ has no address: unresolved', bad[0])
+
+    def test_another_source_keeps_the_old_name(self):
+        other = dict(path='reconstruction/src/game/cBar/Bar.cpp', verdict='EQUAL', ren={}, bind={}, kind={}, asks=[self.OLD], undefined=[],
+                     was_defined=[self.OLD], defined=[self.OLD], weak=[], static=[])
+        _, rows, bad = self.plan(more=[other])
+        self.assertEqual((bad, set(rows.split())), ([], {'00402000', 'F', self.OLD, self.NEW}))
 
 
 class UnusedCopy(unittest.TestCase):
@@ -707,6 +713,28 @@ class Exchanged(unittest.TestCase):
     def test_after_the_commit(self):
         self.assertEqual(self.compare(('?f@@YAXXZ', self.B), ('?f@@YAXXZ', self.B), False), ('EQUAL', {}, []))
         self.assertEqual(self.compare(('?f@@YAXXZ', self.B), ('?f@@YAXXZ', self.A), False)[0], 'DIFFERENT')
+
+
+class RenamedInTheMap(unittest.TestCase):
+    """a placed copy whose class has another name, in a commit that has the new name in the map already"""
+    OLD, NEW = '?Release@cOld@@W3AEIXZ', '?Release@cNew@@W3AEIXZ'
+
+    def compare(self, code, va='00402000'):
+        row = 'S %%s .text$%s\n'
+        with tempfile.TemporaryDirectory() as d:
+            for n, name, c in (('a', self.OLD, b'\x90\xc3'), ('b', self.NEW, code)):
+                coff_object(os.path.join(d, n), [('.text$00401000', 0x60000020, b'\xc3', [], 0), ('.text', 0x60001020, c, [], 2)],
+                            [('?f@@YAXXZ', 0, 1, 0x20, 2), (name, 0, 2, 0x20, 2)])
+            os.makedirs(os.path.join(d, 'place', 'src'))
+            with open(os.path.join(d, 'place', 'src', 'Foo.map'), 'w') as f:
+                f.write(row % va % self.NEW)
+            before = objeq.OldNames({'place/src/Foo.map': row % '00402000' % self.OLD})
+            return objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'b'), objeq.Names(d), 'Foo', True, before).verdict
+
+    def test_is_found_by_its_address(self):
+        self.assertEqual(self.compare(b'\x90\xc3'), 'EQUAL')
+        self.assertEqual(self.compare(b'\x40\xc3'), 'DIFFERENT')
+        self.assertEqual(self.compare(b'\x90\xc3', '00403000'), 'DIFFERENT')
 
 
 class DroppedCopy(unittest.TestCase):
@@ -968,6 +996,41 @@ class Ledger(unittest.TestCase):
         a = gate.ledger_rows('00401000 10 text  # ?F  src/a.cpp\n00401000 10 text  # ?F  src/b.cpp\n00402000 4 rdata  # x  src/a.cpp\n# c\n')
         self.assertEqual((a['text'], a['data']), ({('00401000', '10')}, {('00402000', '4')}))
         self.assertNotEqual(a['text'], gate.ledger_rows('00401000 11 text  # ?F  src/a.cpp\n')['text'])
+
+
+class Overrides(unittest.TestCase):
+    """A virtual function that overrode one of the base before and no longer does."""
+    H, S = 'reconstruction/include/cIFoo.h', 'reconstruction/src/a/Foo.cpp'
+    FACE = 'class cIFoo\n{\npublic:\n\tvirtual bool Init(uint32_t &id) = 0;\n\tvirtual const char *GetName() const = 0;\n};\n'
+    OLD = 'class cIFoo_00401000\n{\npublic:\n\tvirtual bool vfn_0x00(uint32_t *id) = 0;\n\tvirtual const char *GetName_00401000() const = 0;\n};\n'
+    CLASS = 'class cFoo_00401000 : public %s\n{\npublic:\n\tvirtual bool %s;\n\tvirtual const char *%s;\n%s};\n'
+
+    def rows(self, one, two, more='', old=None):
+        a = {self.S: old or self.OLD + self.CLASS % ('cIFoo_00401000', 'vfn_0x00(uint32_t *id)', 'GetName_00401000() const', '')}
+        b = {self.H: self.FACE, self.S: '#include "cIFoo.h"\n' + self.CLASS % ('cIFoo', one, two, more)}
+        return [(r[0], r[4].split('(')[0].split()[-1].strip('*')) for r in overrides.scan([self.S], a.get, b.get)]
+
+    def test_lost(self):
+        self.assertEqual(self.rows('Init(uint32_t &id)', 'GetName() const'), [])
+        self.assertEqual(self.rows('Init(unsigned int &count)', 'GetName() const'), [])                                # the same type
+        self.assertEqual(self.rows('vfn_0x00(uint32_t *id)', 'GetName_00401000() const'), [('lost', 'vfn_0x00'), ('lost', 'GetName_00401000')])
+        self.assertEqual(self.rows('Init(uint32_t *id)', 'GetName()'), [('lost', 'Init'), ('lost', 'GetName')])
+        self.assertEqual(self.rows('Init(const uint32_t &id)', 'GetName() const'), [('lost', 'Init')])
+
+    def test_grown(self):
+        self.assertEqual(self.rows('Init(uint32_t &id)', 'GetName() const', '\tvirtual void Extra();\n'), [('grown', 'Extra')])
+        old = self.OLD + self.CLASS % ('cIFoo_00401000', 'vfn_0x00(uint32_t *id)', 'GetName_00401000() const', '\tvirtual void Extra();\n')
+        self.assertEqual(self.rows('Init(uint32_t &id)', 'GetName() const', '\tvirtual void Extra();\n', old), [])          # it had that slot before
+
+    def test_reach(self):
+        text = {self.H: self.FACE, self.S: 'class cFoo : public cIFoo\n{\n};\n', 'b.cpp': 'cIFoo *foo;\n'}
+        self.assertEqual(overrides.reach([self.H], [self.S, 'b.cpp'], text.get, text.get), [self.H, self.S])
+
+    def test_exact(self):
+        for a, b, same in (('const cRZRect &r', 'cRZRect const &', True), ('cRZRect &', 'const cRZRect &', False), ('uint32_t a', 'unsigned', True),
+                           ('uint32_t', 'unsigned long', False), ('const int n', 'int', True), ('char *s', 'char s[]', True), ('Id', 'unsigned int', True),
+                           ('std::list<cFoo *> &l', 'std::list<cFoo *> &', True), ('std::list<cFoo *> &', 'std::list<cBar *> &', False), ('cFoo **a', 'cFoo *&a', False)):
+            self.assertEqual(overrides.exact(a, {'Id': 'uint32_t'}) == overrides.exact(b, {}), same, (a, b))
 
 
 class Results(unittest.TestCase):

@@ -1,5 +1,6 @@
-typedef unsigned int uint32_t;
 #include "cRZAutoRefCount.h"
+#include "cWinV.h"
+#include "gzcom.h"
 template <int N> struct Idx_008B1BF0 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B1BF0<N>) = 0; };
 template <> struct Fill<0> {};
@@ -19,7 +20,6 @@ struct cSvcP_008B1BF0
 	~cSvcP_008B1BF0();
 	operator T *() const { return p; }
 };
-struct cIUnk_008B1BF0 { virtual bool qi_008B1BF0(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 struct cIMsgReg_008B1BF0 : Fill<5>
 {
 	virtual void Add(void *client, uint32_t id) = 0;      // 5
@@ -27,8 +27,7 @@ struct cIMsgReg_008B1BF0 : Fill<5>
 };
 typedef cSvcP_008B1BF0<cIMsgReg_008B1BF0, 0x652294c7, 0x4fa845b> cSvcM_008B1BF0;
 struct cVec150_008B1BF0 { void Clear(); };
-struct cWinV_008B1BF0 { virtual void vfn_0x0(); };
-struct cDbgWinX_008B1BF0 : cWinV_008B1BF0 {
+struct cDbgWinX_008B1BF0 : cWinV {
 	bool Base99BC31_008B1BF0();
 	void SetA_008B1BF0(int);
 	void SetB_008B1BF0(int);
@@ -42,9 +41,9 @@ void *cDbgWinX_008B1BF0::Shutdown8B1BF0() {
 		SetA_008B1BF0(0);
 		SetB_008B1BF0(0);
 		SetC_008B1BF0(0);
-		FLD_008B1BF0(cRZAutoRefCount<cIUnk_008B1BF0>, 0x12c) = 0;
-		FLD_008B1BF0(cRZAutoRefCount<cIUnk_008B1BF0>, 0x134) = 0;
-		FLD_008B1BF0(cRZAutoRefCount<cIUnk_008B1BF0>, 0x13c) = 0;
+		FLD_008B1BF0(cRZAutoRefCount<cIGZUnknown>, 0x12c) = 0;
+		FLD_008B1BF0(cRZAutoRefCount<cIGZUnknown>, 0x134) = 0;
+		FLD_008B1BF0(cRZAutoRefCount<cIGZUnknown>, 0x13c) = 0;
 		FLD_008B1BF0(cVec150_008B1BF0, 0x150).Clear();
 		cSvcM_008B1BF0 m;
 		if (m.p) {

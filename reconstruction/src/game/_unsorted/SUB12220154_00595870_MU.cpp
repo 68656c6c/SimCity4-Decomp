@@ -1,13 +1,7 @@
 //@@block 00595870
 typedef unsigned int uint32_00595870;
 
-class cIGZUnknown
-{
-public:
-    virtual bool QueryInterface(uint32_00595870 interfaceId, void **object);   // +0x0
-    virtual uint32_00595870 AddRef();                                          // +0x4
-    virtual uint32_00595870 Release();                                         // +0x8
-};
+#include "gzcom.h"
 
 // Virtual base that 0x675f50 returns for interface id 0x095035f4 (vbtable entry 2).
 class cIInterface095035F4_00595870

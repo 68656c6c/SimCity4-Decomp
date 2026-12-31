@@ -999,8 +999,7 @@ uint32_t cFTPDownloadQueue::RunThread(ThreadContext *context)
 // merge-into: src/game/_unsorted/GM1719_00814F60_MU.cpp
 // merge-vas: 00812B10 00813E90 00814560 008163D0
 
-struct IUnk_00812AA0 { virtual int QI_00812AA0(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
-struct Msg_00812AA0 : IUnk_00812AA0 {
+struct Msg_00812AA0 : cIGZUnknown {
     virtual void v3(); virtual void v4();
     virtual void SetType(unsigned);
     virtual void v6_00812AA0(); virtual void v7_00812AA0(); virtual void v8_00812AA0(); virtual void v9_00812AA0(); virtual void v10_00812AA0();

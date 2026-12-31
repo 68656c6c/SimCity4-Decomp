@@ -13,6 +13,8 @@
 #include "cIGZFramework.h"
 #include "cIGZLanguageManager.h"
 #include "cIGZMessageServer2.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZSerializable.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_00498750 { cIGZAllocatorService *p; ~AllocHold_00498750(); };   // 0x411870
@@ -101,11 +103,6 @@ public:
 	virtual cSC4TutorialRegistry_00498750 *GetTutorialRegistry();   // +0xc4
 	virtual bool vfn_0xc8();   // +0xc8
 };
-class cIGZMessageTarget2
-{
-public:
-	virtual void vfn_0x00_00498750();
-};
 extern cISC4App_00498750 *DAT_00b43c94_00498750;
 extern cIGZLanguageManager *DAT_00b43c98_00498750;
 extern cIGZMessageServer2 *DAT_00b43ccc_00498750;
@@ -123,13 +120,8 @@ public:
 	virtual void vfn_0x2c_00498750(); virtual void vfn_0x30_00498750(); virtual void vfn_0x34_00498750();
 	virtual void ResetTutorialCities_00498750();   // +0x38
 };
-class cIGZSerializable_00498750
-{
-public:
-	virtual void vfn_0x00_00498750();
-};
 
-class cSC4Nation_00498750 : public cISC4Nation_00498750, public cIGZMessageTarget2, public cIGZSerializable_00498750
+class cSC4Nation_00498750 : public cISC4Nation_00498750, public cIGZMessageTarget2, public cIGZSerializable
 {
 public:
 	virtual bool Init();

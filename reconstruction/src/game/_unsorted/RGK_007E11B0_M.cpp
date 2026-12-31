@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E11B0 { int t; std::string a; std::string b; int x, y, z; };
-extern std::vector<P_007E11B0> DAT_00b4e3b0;
-struct K_007E11B0 { K_007E11B0(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E11B0")
-K_007E11B0::K_007E11B0()
+template <> tPropertyDescription<kIntProperties, 2>::tPropertyDescription()
 {
-    P_007E11B0 e;
-    e.t = 0x2;
-    e.a = "kTextureBits";
-    e.x = 0x20; e.y = 0; e.z = 0;
-    DAT_00b4e3b0.push_back(e);
+	tNumberProperty property;
+	property.id = 0x2;
+	property.name = "kTextureBits";
+	property.value.integer = 0x20;
+	property.field_0x20.integer = 0;
+	property.field_0x24.integer = 0;
+	gIntProperties.push_back(property);
 }
 #pragma code_seg()

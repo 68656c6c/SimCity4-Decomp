@@ -8,14 +8,14 @@
 #include "cIGZString.h"
 #include "cRZString.h"
 
-struct cHtmlItem_009059FC
+struct cHTMLElement_009059FC
 {
 	virtual bool Accepts(void *source);
 };
 struct NamedItems_009059FC
 {
 	void *source;
-	std::vector<cHtmlItem_009059FC *> items;
+	std::vector<cHTMLElement_009059FC *> items;
 	uint32_t state;
 	NamedItems_009059FC() : source(0), state(0) {}
 };
@@ -44,7 +44,7 @@ public:
 	virtual void vfn_0x20_009059FC(); virtual void vfn_0x24_009059FC(); virtual void vfn_0x28_009059FC(); virtual void vfn_0x2c_009059FC();
 	virtual void vfn_0x30_009059FC(); virtual void vfn_0x34_009059FC(); virtual void vfn_0x38_009059FC();
 	virtual void vfn_0x3c_009059FC(int value);
-	void RegisterItem(cHtmlItem_009059FC *item, const cRZString &name);   // vtable slot 16, called on the outer object
+	void RegisterItem(cHTMLElement_009059FC *item, const cRZString &name);   // vtable slot 16, called on the outer object
 
 	char base_0x04[0x30 - 0x04];
 	cSvc_009059FC *service;             // +0x30
@@ -54,7 +54,7 @@ public:
 };
 
 #pragma code_seg(".text$009059FC")
-void cHTMLDocument_009059FC::RegisterItem(cHtmlItem_009059FC *item, const cRZString &name)
+void cHTMLDocument_009059FC::RegisterItem(cHTMLElement_009059FC *item, const cRZString &name)
 {
 	lock.Enter();
 	NamedItemMap_009059FC::iterator it = namedItems.find(name);

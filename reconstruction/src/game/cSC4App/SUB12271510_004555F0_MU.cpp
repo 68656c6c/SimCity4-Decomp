@@ -2,6 +2,8 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZMessageServer2.h"
+#include "cIGZPersistDBSegment.h"
+#include "cISC4RegionalCity.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_004555F0(n) virtual void vfn_0x##n();
@@ -9,23 +11,12 @@
 
 void *operator new(size_t size);   // 0x005E55E0
 
-class cIGZPersistDBSegment_004555F0 : public cIGZUnknown
-{
-public:
-	SLOT_004555F0(0c)
-	virtual bool Init();                              // +0x10
-	SLOT_004555F0(14)
-	virtual bool Open(bool read, bool write);         // +0x18
-	SLOT_004555F0(1c) SLOT_004555F0(20) SLOT_004555F0(24) SLOT_004555F0(28)
-	virtual void SetPath(const cRZString &path);      // +0x2c
-};
-
 class cSC4DBSegment_004555F0   // TODO(layout): only the size and the slots used here
 {
 public:
 	cSC4DBSegment_004555F0();                                  // 0x005D3740
 	SLOT_004555F0(00) SLOT_004555F0(04) SLOT_004555F0(08)
-	virtual cIGZPersistDBSegment_004555F0 *AsIGZPersistDBSegment();     // +0x0c
+	virtual cIGZPersistDBSegment *AsIGZPersistDBSegment();     // +0x0c
 	SLOT_004555F0(10) SLOT_004555F0(14) SLOT_004555F0(18)
 	virtual bool LoadClassObjects();                  // +0x1c
 	char pad_0x04[0x1d8];
@@ -54,18 +45,11 @@ class cIGZPersistResourceManager_004555F0
 {
 public:
 	SLOT4_004555F0(0) SLOT4_004555F0(1) SLOT4_004555F0(2) SLOT4_004555F0(3) SLOT4_004555F0(4) SLOT4_004555F0(5) SLOT4_004555F0(6)
-	virtual void RegisterDBSegmentBack(cIGZPersistDBSegment_004555F0 *segment);   // +0x70
+	virtual void RegisterDBSegmentBack(cIGZPersistDBSegment *segment);   // +0x70
 	SLOT_004555F0(74) SLOT_004555F0(78) SLOT_004555F0(7c) SLOT4_004555F0(8) SLOT4_004555F0(9) SLOT_004555F0(a0) SLOT_004555F0(a4) SLOT_004555F0(a8)
 	virtual void ForceGarbageCollection();            // +0xac
 };
 extern cIGZPersistResourceManager_004555F0 *gResourceManager_004555F0;              // 0x00B43CA8
-
-class cISC4RegionalCity_004555F0
-{
-public:
-	SLOT4_004555F0(0) SLOT4_004555F0(1) SLOT4_004555F0(2) SLOT4_004555F0(3) SLOT4_004555F0(4) SLOT4_004555F0(5) SLOT_004555F0(60) SLOT_004555F0(64) SLOT_004555F0(68)
-	virtual uint32_t GetCitySerialNumber();           // +0x6c
-};
 
 class cSC4City_004555F0 : public cIGZUnknown
 {
@@ -106,7 +90,7 @@ public:
 class cSC4AutoLoadStream_004555F0   // TODO(layout)
 {
 public:
-	cSC4AutoLoadStream_004555F0(cIGZPersistDBSegment_004555F0 *segment, uint32_t type, uint32_t group, uint32_t instance);   // 0x005D9E70
+	cSC4AutoLoadStream_004555F0(cIGZPersistDBSegment *segment, uint32_t type, uint32_t group, uint32_t instance);   // 0x005D9E70
 	~cSC4AutoLoadStream_004555F0();                            // 0x005D9C30
 	bool IsOpen();                                    // 0x005D9670
 	char pad_0x00[8];
@@ -114,7 +98,7 @@ public:
 	uint16_t version;
 };
 
-uint32_t SC4ReadAppLoadSaveVersion_004555F0(cIGZPersistDBSegment_004555F0 *segment);   // 0x005DBF30
+uint32_t SC4ReadAppLoadSaveVersion_004555F0(cIGZPersistDBSegment *segment);   // 0x005DBF30
 
 class cISC4App_004555F0 : public cIGZUnknown   // vtable 0x00A86AF0
 {
@@ -123,7 +107,7 @@ public:
 	virtual void RunMessageServerPump(uint32_t minMessages, uint32_t maxMessages, uint32_t maxTime);    // +0x10
 	virtual void RunMessageServer2Pump(uint32_t minMessages, uint32_t maxMessages, uint32_t maxTime);   // +0x14
 	SLOT_004555F0(18) SLOT_004555F0(1c) SLOT4_004555F0(2) SLOT_004555F0(30)
-	virtual bool LoadCity(const cRZString &path, cRZAutoRefCount<cISC4RegionalCity_004555F0> *regionalCity);   // +0x34
+	virtual bool LoadCity(const cRZString &path, cRZAutoRefCount<cISC4RegionalCity> *regionalCity);   // +0x34
 	virtual bool CloseCity_004555F0();                         // +0x38
 };
 extern cISC4App_004555F0 *gApp_004555F0;                        // 0x00B43C94
@@ -137,23 +121,23 @@ class cSC4AppBase5_004555F0 { public: SLOT_004555F0(00) };
 class cSC4App_004555F0 : public cSC4AppBase0_004555F0, public cSC4AppBase1_004555F0, public cSC4AppBase2_004555F0, public cISC4App_004555F0, public cSC4AppBase4_004555F0, public cSC4AppBase5_004555F0
 {
 public:
-	virtual bool LoadCity(const cRZString &path, cRZAutoRefCount<cISC4RegionalCity_004555F0> *regionalCity);
+	virtual bool LoadCity(const cRZString &path, cRZAutoRefCount<cISC4RegionalCity> *regionalCity);
 	virtual bool CloseCity_004555F0();
-	bool Read(void *stream, cIGZPersistDBSegment_004555F0 *segment);                                // 0x00454620
+	bool Read(void *stream, cIGZPersistDBSegment *segment);                                // 0x00454620
 	bool PostCityMessage_004555F0(cSC4City_004555F0 *city, uint32_t type, int a, int b, int c);              // 0x00449AF0
 	// Inline: 0x0045572C stores the member and calls AddRef (counterpart: 0x00454A10 releases it).
-	void SetDBSegment_004555F0(cIGZPersistDBSegment_004555F0 *segment) { dbSegment = segment; dbSegment->AddRef(); }
+	void SetDBSegment_004555F0(cIGZPersistDBSegment *segment) { dbSegment = segment; dbSegment->AddRef(); }
 	void UnregisterCityDBSegment_004555F0();                                                        // 0x00454A10
 	char pad_0x18[0x38];
 	cWinSC4App_004555F0 *window;                               // +0x50
 	int field_0x54;
-	cRZAutoRefCount<cISC4RegionalCity_004555F0> *regionalCity; // +0x58
+	cRZAutoRefCount<cISC4RegionalCity> *regionalCity; // +0x58
 	cSC4City_004555F0 *city;                                   // +0x5c
 	char pad_0x60[0x5f4];
-	cIGZPersistDBSegment_004555F0 *dbSegment;                  // +0x654
+	cIGZPersistDBSegment *dbSegment;                  // +0x654
 };
 #pragma code_seg(".text$004555F0")
-bool cSC4App_004555F0::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4RegionalCity_004555F0> *newRegionalCity)
+bool cSC4App_004555F0::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4RegionalCity> *newRegionalCity)
 {
 	bool loaded = false;
 	if (city)
@@ -163,7 +147,7 @@ bool cSC4App_004555F0::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4Regi
 	cSC4AutoFlushInputMessageQueue_004555F0 autoFlush_004555F0(1000);
 
 	cSC4DBSegment_004555F0 *citySegment = new cSC4DBSegment_004555F0;
-	cIGZPersistDBSegment_004555F0 *segment = citySegment->AsIGZPersistDBSegment();
+	cIGZPersistDBSegment *segment = citySegment->AsIGZPersistDBSegment();
 	segment->AddRef();
 	segment->Init();
 	segment->SetPath(path);

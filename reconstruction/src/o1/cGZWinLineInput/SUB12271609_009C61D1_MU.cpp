@@ -2,6 +2,7 @@
 #include <string>
 #include <algorithm>
 #include "models/GZWinCore.h"
+#include "cIGZWinLineInput.h"
 
 template <int N> struct Slot_009C61D1 {};
 template <class B, int N> struct FillTo_009C61D1 : FillTo_009C61D1<B, N - 1> { virtual void vfn_009C61D1(Slot_009C61D1<N>) = 0; };
@@ -10,12 +11,6 @@ template <class B> struct FillTo_009C61D1<B, 2> : B {};
 struct cIGZLineFont : public FillTo_009C61D1<cIGZUnknown, 47>
 {
 	virtual int32_t Width(const char *text, uint32_t length) = 0;   // 0xC0
-};
-
-class cIGZWinLineInput_009C61D1 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;
 };
 
 // (a framework string: vtable, std::string, reference count)
@@ -30,7 +25,7 @@ private:
 
 uint32_t __cdecl RZNextCharLength_009C61D1(const char *text, uint32_t length, int32_t encoding);   // 0x009106A9
 
-class cGZWinLineInput_009C61D1 : public cGZWin, public cIGZWinLineInput_009C61D1
+class cGZWinLineInput_009C61D1 : public cGZWin, public cIGZWinLineInput
 {
 public:
 	bool UpdateViewLocation();   // 0x009C61D1

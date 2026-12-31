@@ -29,8 +29,9 @@ struct List { Node* head; void Dtor(); };
 struct IGrid { V16 V16 V4 V1 virtual char Find(List* l, float* a, float* b, unsigned t, int n); V4 V4 V1 V1 virtual void Done(List* l); };
 extern IGrid* g_b43d0c;
 extern float g_b09aa4;
-struct Rand { unsigned RandomUint32Uniform(); };
-extern Rand g_b21d78;
+#include "cRZRandom.h"
+
+extern cRZRandomSuper g_b21d78;
 struct Stop { char _p[0x10]; float t; };
 struct Auto {
   V16 V4 V4 V4 V1 V1 V1 virtual char HasFlag(int f);

@@ -1,11 +1,6 @@
 #include "cRZRect.h"
+#include "cSTETerrainVertex.h"
 
-struct cSTETerrainVertex_00746440
-{
-	float height;
-	char pad_0x04[0x1e];
-	unsigned short flags;                            // +0x22
-};
 struct cWaterVertex_00746440
 {
 	float depth;
@@ -97,7 +92,7 @@ public:
 	{
 		if (!(cells[vertex].flags & 0x4000))
 		{
-			cSTETerrainVertex_00746440 &cell = cells[vertex];
+			cSTETerrainVertex &cell = cells[vertex];
 			cWaterVertex_00746440 &surface = water->vertices[vertex];
 			cell.height = cell.height + amount;
 			if (cell.height > gMaxTerrainHeight_00746440)
@@ -109,7 +104,7 @@ public:
 	{
 		if (!(cells[vertex].flags & 0x4000))
 		{
-			cSTETerrainVertex_00746440 &cell = cells[vertex];
+			cSTETerrainVertex &cell = cells[vertex];
 			cWaterVertex_00746440 &surface = water->vertices[vertex];
 			cell.height = cell.height - amount;
 			if (cell.height < gMinTerrainHeight_00746440)
@@ -124,7 +119,7 @@ public:
 	unsigned verticesZ;                              // +0x3C
 	cRZRect bounds;                                  // +0x40
 	char pad_0x50[0x1c];
-	cSTETerrainVertex_00746440 *cells;                        // +0x6C
+	cSTETerrainVertex *cells;                        // +0x6C
 	char pad_0x70[0xc];
 	float seaLevel;                                  // +0x7C
 };

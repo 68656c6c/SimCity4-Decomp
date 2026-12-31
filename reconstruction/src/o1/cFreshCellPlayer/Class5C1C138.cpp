@@ -1,6 +1,6 @@
 // flags: o1
 // NEAR MISSES (not matching; kept for reference)
-// cClass5C1CF5A3 (name not known; class ID 0x5C1CF5A3, vtable 0x00AD4818,
+// cFreshScore (name not known; class ID 0x5C1CF5A3, vtable 0x00AD4818,
 // 0x4048 bytes): the data record behind a cClass3C1CF59E (see
 // w3_3c1cf59e.cpp): settings and a 64x64 grid of cell data
 // (cClass7DD9C9F2), read as text from a cIGZFile or a file path and parsed
@@ -13,26 +13,21 @@
 
 #include <string.h>
 #include "cRZFile.h"
+#include "cI5C1CF5A3.h"
 
 class cClass7DD9C9F2;
 
-class cI5C1CF5A3 : public cIGZUnknown
+class cFreshScore : public cI5C1CF5A3
 {
 public:
-	virtual cClass7DD9C9F2 *GetCellData(int32_t x, int32_t y, uint32_t) = 0;
-};
-
-class cClass5C1CF5A3 : public cI5C1CF5A3
-{
-public:
-	cClass5C1CF5A3();
+	cFreshScore();
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual cClass7DD9C9F2 *GetCellData(int32_t x, int32_t y, uint32_t);
-	virtual ~cClass5C1CF5A3();
+	virtual ~cFreshScore();
 
-	bool Read(cIGZFile &file);           // 0x00946A79
+	bool LoadScore(cIGZFile &file);           // 0x00946A79
 	bool Load(cRZString path);           // 0x00946B30
 	bool Parse(const cRZString &text);   // 0x00946039
 	bool IsHexId(const cIGZString &text);   // 0x00945F38
@@ -66,7 +61,7 @@ public:
 };
 
 #pragma code_seg(".text$00945F38")
-bool cClass5C1CF5A3::IsHexId(const cIGZString &text)
+bool cFreshScore::IsHexId(const cIGZString &text)
 {
 	cRZString copy(text);
 	uint32_t length = copy.Strlen();
@@ -85,7 +80,7 @@ bool cClass5C1CF5A3::IsHexId(const cIGZString &text)
 }
 
 #pragma code_seg(".text$00946B30")
-bool cClass5C1CF5A3::Load(cRZString path)
+bool cFreshScore::Load(cRZString path)
 {
 	cRZString text;
 	cRZFile file(path);

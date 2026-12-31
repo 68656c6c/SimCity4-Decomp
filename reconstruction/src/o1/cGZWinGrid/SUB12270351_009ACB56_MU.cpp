@@ -1,20 +1,9 @@
 // flags: o1
 #include "gzcom.h"
+#include "cGridFormatBase.h"
 // cGZWinGrid_009ACB56_009ACB56 slot 94: the border byte and the border width (names inferred) of one
 // cell's format; the cell and its format are made on first use.
 
-// (a row/column/cell format: the font first; 0x24 bytes)
-struct cGridFormatBase_009ACB56_009ACB56
-{
-	__declspec(noinline) cGridFormatBase_009ACB56_009ACB56();   // 0x009A5BF2
-	cIGZUnknown *font;
-	int32_t colors[6];
-	uint8_t f1C;
-	uint8_t horizontal;                // +0x1D
-	uint8_t vertical;                  // +0x1E
-	uint8_t border;                    // +0x1F
-	int32_t borderWidth;               // +0x20
-};
 // the fixed-size block pools the grid allocates its cells and formats from
 struct cGridPool_009ACB56_009ACB56
 {
@@ -31,7 +20,7 @@ struct cGridCellEntry_009ACB56_009ACB56
 	int32_t type;
 	int32_t a, b;
 	uint32_t value;
-	cGridFormatBase_009ACB56_009ACB56 *format;    // +0x10
+	cGridFormatBase *format;    // +0x10
 	cIGZUnknown *extra;
 	int32_t c;
 };
@@ -121,7 +110,7 @@ public:
 	bool needsLayout;                 // +0xe4
 	char pad_0xe5[0x1e4 - 0xe5];
 	cGridCellMap_009ACB56_009ACB56 cells;               // +0x1e4
-	cGridFormatBase_009ACB56_009ACB56 defaultFormat;    // +0x208
+	cGridFormatBase defaultFormat;    // +0x208
 };
 
 #pragma code_seg(".text$009ACB56")
@@ -133,17 +122,17 @@ bool cGZWinGrid_009ACB56_009ACB56::Slot94(int32_t row, int32_t col, int32_t bord
 		if (slot)
 		{
 			if (!(*slot)->format)
-				(*slot)->format = new (gGridFormatPool_009ACB56_009ACB56) cGridFormatBase_009ACB56_009ACB56;
-			(*slot)->format->border = border;
-			(*slot)->format->borderWidth = width;
+				(*slot)->format = new (gGridFormatPool_009ACB56_009ACB56) cGridFormatBase;
+			(*slot)->format->f1F = border;
+			(*slot)->format->f20 = width;
 		}
 		else
 		{
 			cGridCellEntry_009ACB56_009ACB56 *entry = new (gGridCellPool_009ACB56_009ACB56) cGridCellEntry_009ACB56_009ACB56;
 			cGridCellEntry_009ACB56_009ACB56 *value = entry;
-			entry->format = new (gGridFormatPool_009ACB56_009ACB56) cGridFormatBase_009ACB56_009ACB56;
-			entry->format->border = border;
-			entry->format->borderWidth = width;
+			entry->format = new (gGridFormatPool_009ACB56_009ACB56) cGridFormatBase;
+			entry->format->f1F = border;
+			entry->format->f20 = width;
 			cells.Insert(row, col, &value, 0);
 		}
 		RequestRedraw_009ACB56_009ACB56();

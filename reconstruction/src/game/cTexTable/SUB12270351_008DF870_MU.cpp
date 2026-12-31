@@ -3,60 +3,24 @@
 #include <vector>
 #include <string.h>
 #pragma intrinsic(memcpy)
+#include "sTexEntry.h"
+#include "sSlotMap.h"
 typedef unsigned char u8_008DF870;
 typedef unsigned int u32_008DF870;
 typedef int i32_008DF870;
 
-struct sTexLevel_008DF870
-{
-	u32_008DF870 a, b, c;
-	u8_008DF870 *d;     // +0x0c the level's own copy of the pixels (block formats)
-	u8_008DF870 f10, f11;   // +0x10 the copy is DXT5 / +0x11 the copy must be uploaded
-	u8_008DF870 pad[2];
-	sTexLevel_008DF870() { a = 0; d = 0; }
-	bool Realloc(u32_008DF870 size, u8_008DF870 dxt5);   // 0x008DE530
-};
-
-struct sTexEntry_008DF870   // 204 bytes
-{
-	sTexLevel_008DF870 lvl[9];
-	i32_008DF870 width;       // +0xb4
-	i32_008DF870 height;      // +0xb8
-	u8_008DF870 valid;        // +0xbc
-	u8_008DF870 pad1[3];
-	u32_008DF870 fC0;
-	u8_008DF870 flagC4;
-	u8_008DF870 flagC5;
-	u8_008DF870 paramC6;
-	u8_008DF870 paramC7;
-	u8_008DF870 paramC8;
-	u8_008DF870 pad2[3];
-	sTexEntry_008DF870() { valid = 0; }
-};
-
-struct sSlotMap_008DF870
-{
-	u32_008DF870 *buffer;
-	u32_008DF870 pad4;
-	i32_008DF870 freeCount;
-	i32_008DF870 total;
-	u32_008DF870 words[8];
-	i32_008DF870 Alloc(i32_008DF870 n);   // 0x008DE4E0
-	sSlotMap_008DF870() { buffer = 0; freeCount = 0; for (int i = 0; i < 8; i++) words[i] = 0; }
-};
 void *operator new(unsigned int n);
-
 
 template<class T> inline const T &maxref_008DF870(const T &a, const T &b) { return a < b ? b : a; }
 
 struct cTexTable_008DF870
 {
-	std::vector<sTexEntry_008DF870> entries;   // +0
-	std::vector<sSlotMap_008DF870> maps;       // +0xc
+	std::vector<sTexEntry> entries;   // +0
+	std::vector<sSlotMap> maps;       // +0xc
 	i32_008DF870 freeCount;                    // +0x18
 	u32_008DF870 f1c, f20, f24;
 
-	void Resize2_008DF870(u32_008DF870 n, const sTexEntry_008DF870 &v);    // 0x008DF1F0
+	void Resize2_008DF870(u32_008DF870 n, const sTexEntry &v);    // 0x008DF1F0
 	void Resize(u32_008DF870 n);                         // 0x008DF260
 	bool SubUpload(u32_008DF870 tex, i32_008DF870 level, i32_008DF870 x, i32_008DF870 y, i32_008DF870 w, i32_008DF870 h, i32_008DF870 fmt, i32_008DF870 flag, const void *data, i32_008DF870 pitch);   // 0x008DF870
 	bool Upload_008DF870(u32_008DF870 tex, i32_008DF870 level, i32_008DF870 x, i32_008DF870 y, i32_008DF870 w, i32_008DF870 h, i32_008DF870 fmt, i32_008DF870 flag, const void *data, i32_008DF870 pitch);   // 0x008DF550
@@ -68,7 +32,7 @@ struct cTexTable_008DF870
 #pragma code_seg(".text$008DF870")
 bool cTexTable_008DF870::SubUpload(u32_008DF870 tex, i32_008DF870 level, i32_008DF870 x, i32_008DF870 y, i32_008DF870 w, i32_008DF870 h, i32_008DF870 fmt, i32_008DF870 flag, const void *data, i32_008DF870 pitch)
 {
-	sTexLevel_008DF870 *l = &entries[tex].lvl[level];
+	sTexLevel *l = &entries[tex].lvl[level];
 	bool blocks = fmt == 7 || fmt == 8 || fmt == 9;
 	if (blocks)
 	{

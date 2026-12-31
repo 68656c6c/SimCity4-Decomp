@@ -1,11 +1,9 @@
-// The vertex buffer manager of the Direct3D 7 driver (nSGLDX7::cDevState; class
+// The vertex buffer manager of the Direct3D 7 driver (nSGLDX7::cPrimitiveManager; class
 // and member names inferred): a table of vertex buffers (0x30-byte entries), a
 // list of queued draws and an index scratch buffer.
 #include <vector>
 #include "cRZRefCount.h"
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
+#include "cIDevState.h"
 
 uint32_t GDVertexFormatStride(int format);         // 0x008D0370
 namespace nSGLDX7
@@ -119,28 +117,11 @@ class cDrvView { public: void FlushStages(); };    // 0x00885DD0
 extern const uint32_t kPrimTable[];                // 0x00AC4D74
 uint32_t GDVertexFormatNumElements(uint32_t format, uint32_t elementType);   // 0x008D04F0
 
-class cIDevState
+class cPrimitiveManager : public cIDevState, public cRZRefCount
 {
 public:
-	virtual bool QueryInterfaceDS(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual uint32_t V3(uint32_t) = 0;
-	virtual uint32_t GetField10(uint32_t index) = 0;
-	virtual uint32_t GetField0C(uint32_t index) = 0;
-	virtual void *Lock(uint32_t index, uint32_t count) = 0;
-	virtual void *Alloc(uint32_t index, uint32_t count) = 0;
-	virtual void Unlock(uint32_t index) = 0;
-	virtual void Draw(uint32_t index, uint32_t prim) = 0;
-	virtual void DrawIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx) = 0;
-	virtual void RecreateAll() = 0;
-};
-
-class cDevState : public cIDevState, public cRZRefCount
-{
-public:
-	cDevState();                                         // 0x00889D80
-	virtual ~cDevState();                                // deleting destructor 0x0088A140
+	cPrimitiveManager();                                         // 0x00889D80
+	virtual ~cPrimitiveManager();                                // deleting destructor 0x0088A140
 	virtual bool QueryInterfaceDS(uint32_t iid, void **out);   // 0x00889220
 	virtual uint32_t AddRef() { return cRZRefCount::AddRef(); }
 	virtual uint32_t Release() { return cRZRefCount::Release(); }
@@ -187,7 +168,7 @@ uint32_t VertexFormatToFVF(uint32_t format)
 }
 
 #pragma code_seg(".text$00889220")
-bool cDevState::QueryInterfaceDS(uint32_t iid, void **out)
+bool cPrimitiveManager::QueryInterfaceDS(uint32_t iid, void **out)
 {
 	switch (iid)
 	{
@@ -204,7 +185,7 @@ bool cDevState::QueryInterfaceDS(uint32_t iid, void **out)
 }
 
 #pragma code_seg(".text$00889260")
-void cDevState::SetDevices(cDrvView *o, ID3D7 *d, ID3DDev7 *v)
+void cPrimitiveManager::SetDevices(cDrvView *o, ID3D7 *d, ID3DDev7 *v)
 {
 	owner = o;
 	d3d = d;
@@ -213,7 +194,7 @@ void cDevState::SetDevices(cDrvView *o, ID3D7 *d, ID3DDev7 *v)
 }
 
 #pragma code_seg(".text$008897C0")
-void *cDevState::Alloc(uint32_t index, uint32_t count)
+void *cPrimitiveManager::Alloc(uint32_t index, uint32_t count)
 {
 	if (!d3d)
 		return 0;
@@ -229,7 +210,7 @@ void *cDevState::Alloc(uint32_t index, uint32_t count)
 }
 
 #pragma code_seg(".text$00889820")
-void cDevState::Draw(uint32_t index, uint32_t prim)
+void cPrimitiveManager::Draw(uint32_t index, uint32_t prim)
 {
 	if (d3d)
 	{
@@ -240,7 +221,7 @@ void cDevState::Draw(uint32_t index, uint32_t prim)
 }
 
 #pragma code_seg(".text$00889870")
-void cDevState::DrawIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx)
+void cPrimitiveManager::DrawIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx)
 {
 	if (d3d)
 	{
@@ -275,7 +256,7 @@ __forceinline void sTexEntry::UnlockInl()
 }
 
 #pragma code_seg(".text$00889AC0")
-void cDevState::Unlock(uint32_t index)
+void cPrimitiveManager::Unlock(uint32_t index)
 {
 	buffers[index].UnlockInl();
 }
@@ -297,7 +278,7 @@ void cDrawList::ClearAll()
 }
 
 #pragma code_seg(".text$00889B60")
-void cDevState::Release2()
+void cPrimitiveManager::Release2()
 {
 	if (d3d)
 	{
@@ -334,19 +315,19 @@ void cDrawList::PushBack(const sDraw &x)
 }
 
 #pragma code_seg(".text$00889D80")
-cDevState::cDevState() : owner(0), d3d(0), dev(0), indexUsed(0)
+cPrimitiveManager::cPrimitiveManager() : owner(0), d3d(0), dev(0), indexUsed(0)
 {
 }
 
 #pragma code_seg(".text$0088A1A0")
-void cDevState::Reset()
+void cPrimitiveManager::Reset()
 {
 	Release2();
 	indices.clear();
 	buffers.clear();
 }
 
-__forceinline cDevState::~cDevState()
+__forceinline cPrimitiveManager::~cPrimitiveManager()
 {
 }
 

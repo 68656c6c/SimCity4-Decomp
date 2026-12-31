@@ -1,27 +1,21 @@
 // flags: o1
-class cIUnknown_00993CE7
-{
-public:
-	virtual bool QueryInterface(unsigned iid, void **out);
-	virtual unsigned AddRef();
-	virtual unsigned Release();
-};
+#include "gzcom.h"
 
 struct tAutoPtr_00993CE7
 {
 	tAutoPtr_00993CE7() : object(0) {}
 	~tAutoPtr_00993CE7() { if (object) object->Release(); }
-	cIUnknown_00993CE7 **operator&()
+	cIGZUnknown **operator&()
 	{
 		if (object)
 		{
-			cIUnknown_00993CE7 *old = object;
+			cIGZUnknown *old = object;
 			object = 0;
 			old->Release();
 		}
 		return &object;
 	}
-	cIUnknown_00993CE7 *object;
+	cIGZUnknown *object;
 };
 
 struct tMessage_00993CE7
@@ -71,7 +65,7 @@ public:
 	virtual void vfn_0x84();
 	virtual void vfn_0x88();
 	virtual void vfn_0x8c();
-	virtual cIUnknown_00993CE7 *GetFocus();   // +0x90
+	virtual cIGZUnknown *GetFocus();   // +0x90
 };
 
 class cIIMEManager_00993CE7
@@ -112,7 +106,7 @@ private:
 	bool alwaysAccept;            // +0x38
 	cIIMEManager_00993CE7 *imeManager;   // +0x3c
 	cIWinManager_00993CE7 *winManager;   // +0x40
-	cIUnknown_00993CE7 *lastFocus;       // +0x44
+	cIGZUnknown *lastFocus;       // +0x44
 };
 
 #pragma code_seg(".text$00993CE7")
@@ -123,7 +117,7 @@ bool cGZWinIMEProxy_00993CE7::OnTick(int)
 		cIWinManager_00993CE7 *manager = winManager;
 		if (manager && imeManager)
 		{
-			cIUnknown_00993CE7 *focus = manager->GetFocus();
+			cIGZUnknown *focus = manager->GetFocus();
 			if (!(lastFocus == focus && (tickCount & 7)))
 			{
 				lastFocus = focus;

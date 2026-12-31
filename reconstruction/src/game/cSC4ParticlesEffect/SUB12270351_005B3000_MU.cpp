@@ -2,7 +2,7 @@
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(sqrt)
 #include "cRZRandom.h"
-#include "cISC4VisualEffect.h"
+#include "cISC4ComponentEffect.h"
 extern float DAT_00b0a664_005B3000;   // 1.0f
 struct Vec3_005B3000
 {
@@ -109,7 +109,7 @@ public:
 	virtual void vfn_0x00_005B3000();
 	bool Start_005B9CF0_005B3000();
 };
-class cSC4ParticlesEffect_005B3000 : public cISC4VisualEffect, public cEffectState_005B3000
+class cSC4ParticlesEffect_005B3000 : public cISC4ComponentEffect, public cEffectState_005B3000
 {
 public:
 	virtual void Start(int transition);

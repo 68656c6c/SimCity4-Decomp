@@ -32,6 +32,9 @@ int __cdecl G151_Lowest_00623EC0(unsigned f)
 #include <set>
 #include <vector>
 #include <stddef.h>
+#include "tSolvedCell.h"
+#include "cISC4Occupant.h"
+#include "cISTETerrain.h"
 // Standard allocator under a name of its own, so that the members of the cell sets are not taken for the framework's copies.
 template <class T> struct cCellAllocator_0062A5C0 : std::allocator<T>
 {
@@ -107,12 +110,7 @@ public:
 };
 template <class T, class U> inline bool operator==(const ListAlloc_0062A5C0<T> &, const ListAlloc_0062A5C0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_0062A5C0<T> &, const ListAlloc_0062A5C0<U> &) { return false; }
-struct cISC4Occupant_0062A5C0 : cIGZUnknown
-{
-	SLOT1
-	virtual bool Shutdown();	// +0x10
-};
-typedef std::list<cISC4Occupant_0062A5C0 *, ListAlloc_0062A5C0<cISC4Occupant_0062A5C0 *> > OccupantList_0062A5C0;
+typedef std::list<cISC4Occupant *, ListAlloc_0062A5C0<cISC4Occupant *> > OccupantList_0062A5C0;
 // Two bits per side of the cell.
 struct tOneWayDirections_0062A5C0
 {
@@ -141,7 +139,7 @@ struct cISC4NetworkOccupant_0062A5C0 : cIGZUnknown
 	virtual void SetEdgeType(int networkType, int side, uint8_t edge);	// +0x9c
 	virtual uint8_t GetActiveEdges();	// +0xa0
 	SLOT4 SLOT2 SLOT1
-	virtual cISC4Occupant_0062A5C0 *AsOccupant();	// +0xc0
+	virtual cISC4Occupant *AsOccupant();	// +0xc0
 	SLOT8 SLOT2
 	virtual void GetOccupiedCell(uint32_t &x, uint32_t &z);	// +0xec
 	SLOT8 SLOT1
@@ -149,7 +147,7 @@ struct cISC4NetworkOccupant_0062A5C0 : cIGZUnknown
 	virtual void SetOneWayDirections(tOneWayDirections_0062A5C0 directions);	// +0x118
 };
 typedef std::list<cISC4NetworkOccupant_0062A5C0 *> tOccupantList_0062A5C0;
-class cSC4NetworkOccupant_0062A5C0 : public cISC4NetworkOccupant_0062A5C0, public cISC4Occupant_0062A5C0 {};
+class cSC4NetworkOccupant_0062A5C0 : public cISC4NetworkOccupant_0062A5C0, public cISC4Occupant {};
 struct cISC4TunnelOccupant_0062A5C0 : cIGZUnknown
 {
 	cISC4NetworkOccupant_0062A5C0 *GetOtherEnd();	// 0x647570
@@ -157,14 +155,9 @@ struct cISC4TunnelOccupant_0062A5C0 : cIGZUnknown
 struct cISC4OccupantManager_0062A5C0 : cIGZUnknown
 {
 	SLOT16 SLOT2
-	virtual bool RemoveOccupant(cISC4Occupant_0062A5C0 *occupant, bool, uint32_t);	// +0x54
+	virtual bool RemoveOccupant(cISC4Occupant *occupant, bool, uint32_t);	// +0x54
 	SLOT8 SLOT2
-	virtual bool GetFirstOccupantByStandardCityCell(cISC4Occupant_0062A5C0 **occupant, uint32_t x, uint32_t z, cIGZUnknown *filter);	// +0x80
-};
-struct cISTETerrain_0062A5C0 : cIGZUnknown
-{
-	SLOT16 SLOT4 SLOT1
-	virtual float MaxAllowedHeight();	// +0x60
+	virtual bool GetFirstOccupantByStandardCityCell(cISC4Occupant **occupant, uint32_t x, uint32_t z, cIGZUnknown *filter);	// +0x80
 };
 class cIGZMessage2
 {
@@ -177,9 +170,9 @@ public:
 	SLOT2
 	virtual void SetType(uint32_t type);	// +0x14
 	SLOT4 SLOT2
-	virtual void vfn_0x30(cISC4Occupant_0062A5C0 *occupant);
+	virtual void vfn_0x30(cISC4Occupant *occupant);
 	SLOT16 SLOT4
-	virtual void vfn_0x84(cISC4Occupant_0062A5C0 *occupant);
+	virtual void vfn_0x84(cISC4Occupant *occupant);
 
 private:
 	char pad_0x04[0x2c - 4];
@@ -188,7 +181,7 @@ class cSC4NetworkTool_0062A5C0;
 struct cISC4NetworkManager_0062A5C0 : cIGZUnknown
 {
 	SLOT4 SLOT1
-	virtual void RemoveOrReplaceOccupant(cSC4NetworkTool_0062A5C0 *tool, cISC4Occupant_0062A5C0 *occupant, bool *cellRemains);	// +0x20
+	virtual void RemoveOrReplaceOccupant(cSC4NetworkTool_0062A5C0 *tool, cISC4Occupant *occupant, bool *cellRemains);	// +0x20
 	SLOT2 SLOT1
 	virtual void GetAllIntersectionPieces(cISC4NetworkOccupant_0062A5C0 *occupant, OccupantList_0062A5C0 &occupants, cISC4OccupantManager_0062A5C0 *manager, cISC4NetworkOccupant_0062A5C0 *other);	// +0x30
 };
@@ -197,7 +190,6 @@ extern cIGZMessageServer2 *DAT_00b43ccc;
 extern cISC4OccupantManager_0062A5C0 *DAT_00b43d0c;
 extern const int DAT_00aa8390[4];	// cell step in x per side
 extern const int DAT_00aa83a0[4];	// cell step in z per side
-struct tSolvedCell_0062A5C0 { uint32_t pieceId; uint8_t rotation; uint32_t cellKey; };
 struct tCellPoint_0062A5C0
 {
 	uint32_t x, z;
@@ -222,13 +214,13 @@ public:
 	SLOT16 SLOT16 SLOT16 SLOT2
 	virtual void DestroyOccupantsAndResolve(const std::vector<cISC4NetworkOccupant_0062A5C0 *> &occupants);	// +0xc8
 	SLOT4
-	virtual void InsertOccupantsForSolvedCells(std::vector<tSolvedCell_0062A5C0> &cells, tOccupantList_0062A5C0 *occupants, bool previewOnly);	// +0xdc
+	virtual void InsertOccupantsForSolvedCells(std::vector<tSolvedCell> &cells, tOccupantList_0062A5C0 *occupants, bool previewOnly);	// +0xdc
 
 	bool GetNetworkOccupant(uint32_t x, uint32_t z, cIGZUnknown *filter, void **networkOccupant)	// 0x624B70
 	{
 		if (IsInside(x, z))
 		{
-			cRZAutoRefCount<cISC4Occupant_0062A5C0> occupant;
+			cRZAutoRefCount<cISC4Occupant> occupant;
 			if (mOccupantManager->GetFirstOccupantByStandardCityCell(&occupant.p, x, z, filter))
 				return occupant->QueryInterface(0xa821ef94, networkOccupant);
 		}
@@ -240,7 +232,7 @@ public:
 private:
 	char pad_0x04[0x1c - 0x04];
 	cSC4NetworkWorldCache_0062A5C0 mWorldCache;	// +0x1c
-	cISTETerrain_0062A5C0 *mTerrain;	// +0x44
+	cISTETerrain *mTerrain;	// +0x44
 	cISC4OccupantManager_0062A5C0 *mOccupantManager;	// +0x48
 	char pad_0x4c[4];
 	bool field_0x50;
@@ -250,7 +242,7 @@ private:
 	int mCellCount;	// +0x78
 	char pad_0x7c[0x84 - 0x7c];
 	tCellSet_0062A5C0 mCells;	// +0x84
-	std::vector<tSolvedCell_0062A5C0> mSolvedCells;	// +0x98
+	std::vector<tSolvedCell> mSolvedCells;	// +0x98
 	char pad_0xa4[0x124 - 0xa4];
 	cSC4VertexHtConstraintSatisfier_0062A5C0 mVertexHeights;	// +0x124
 	char pad_0x125[0x240 - 0x125];
@@ -372,7 +364,7 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 									GetNetworkManager_0062A5C0()->GetAllIntersectionPieces(neighbor, connected, 0, 0);
 									for (OccupantList_0062A5C0::iterator it = connected.begin(), end = connected.end(); it != end; ++it)
 									{
-										cISC4Occupant_0062A5C0 *part = *it;
+										cISC4Occupant *part = *it;
 										cISC4NetworkOccupant_0062A5C0 *networkPart = 0;
 										part->QueryInterface(0xa821ef94, (void **)&networkPart);
 										if (networkPart && !occupantsToDestroy.insert(networkPart).second)
@@ -406,7 +398,7 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 				GetNetworkManager_0062A5C0()->GetAllIntersectionPieces(occupant, connected, 0, 0);
 				for (OccupantList_0062A5C0::iterator it = connected.begin(), end = connected.end(); it != end; ++it)
 				{
-					cISC4Occupant_0062A5C0 *part = *it;
+					cISC4Occupant *part = *it;
 					cISC4NetworkOccupant_0062A5C0 *networkPart = 0;
 					part->QueryInterface(0xa821ef94, (void **)&networkPart);
 					if (networkPart && !occupantsToDestroy.insert(networkPart).second)
@@ -510,7 +502,7 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 		{
 			uint32_t x = *it & 0xffff;
 			uint32_t z = *it >> 16;
-			cRZAutoRefCount<cISC4Occupant_0062A5C0> cellOccupant;
+			cRZAutoRefCount<cISC4Occupant> cellOccupant;
 			if (!mOccupantManager->GetFirstOccupantByStandardCityCell(&cellOccupant.p, x, z, mNetworkFilter))
 				continue;
 			cISC4NetworkOccupant_0062A5C0 *occupant = static_cast<cSC4NetworkOccupant_0062A5C0 *>(cellOccupant.p);

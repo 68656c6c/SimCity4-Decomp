@@ -182,7 +182,7 @@ def plan(res, jobs=2, purge=True):
     bad += ['unreadable object %s' % f for f in broken]
     if new:
         for r in res:                                        # or that files of the batch keep
-            for x in set(r['undefined']) & set(new):
+            for x in (set(r['undefined']) | set(r.get('asks', ()))) & set(new):      # (asks: also the inline copies the link drops)
                 used[x].add(r['path'])
     out, placed = {}, {src: set(names.map(os.path.splitext(src.rsplit('/', 1)[-1])[0])[0]) for src in per}
 

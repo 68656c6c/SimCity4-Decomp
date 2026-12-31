@@ -1,10 +1,10 @@
-struct IUnk_007C7070 { virtual bool QI_007C7070(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
-struct IShutdown_007C7070 : IUnk_007C7070 { virtual void s3_007C7070(); virtual void Shutdown(); };
-struct Dib_007C7070 : IUnk_007C7070 { bool Init(); };                        // 00648F00
+#include "gzcom.h"
+struct IShutdown_007C7070 : cIGZUnknown { virtual void s3_007C7070(); virtual void Shutdown(); };
+struct Dib_007C7070 : cIGZUnknown { bool Init(); };                        // 00648F00
 struct MsgServ_007C7070 { virtual bool QI_007C7070(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release();
     virtual void s3_007C7070(); virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual bool UnregisterNotification(void* target, unsigned id); };
-struct Item_007C7070 { char pad_0xad[0x18]; IUnk_007C7070* obj; };
+struct Item_007C7070 { char pad_0xad[0x18]; cIGZUnknown* obj; };
 struct ItemSet_007C7070 {
     int count;
     void Get(Item_007C7070** out, int* n);                          // 005F34B0
@@ -26,17 +26,17 @@ struct Renderer_007C7070 {
     char target[8];
     bool active;
     char pad_0xad0d[7];
-    IUnk_007C7070* f14;
-    IUnk_007C7070* f18;
+    cIGZUnknown* f14;
+    cIGZUnknown* f18;
     char pad_0x1c[0x44 - 0x1c];
     int f44;
-    IUnk_007C7070* f48;
+    cIGZUnknown* f48;
     char pad_0xad4c[4];
-    IUnk_007C7070* f50;
+    cIGZUnknown* f50;
     int f54;
     char pad_0x58[0x88 - 0x58];
-    IUnk_007C7070* f88;
-    IUnk_007C7070* f8c;
+    cIGZUnknown* f88;
+    cIGZUnknown* f8c;
     char pad_0x90[0xd8 - 0x90];
     Dib_007C7070* dib;
     char pad_0xdc[0x118 - 0xdc];
@@ -48,8 +48,8 @@ struct Renderer_007C7070 {
     Slot_007C7070* s18c;
     Slot_007C7070* s190;
     Slot_007C7070* s194;
-    IUnk_007C7070* f198;
-    IUnk_007C7070* f19c;
+    cIGZUnknown* f198;
+    cIGZUnknown* f19c;
 
     void ReleaseObjects_007C7070();                                 // 007C6E30
     bool Shutdown();
@@ -70,7 +70,7 @@ bool Renderer_007C7070::Shutdown()
             items->Get(list, &n);
             for (int i = 0; i < n; i++)
             {
-                IUnk_007C7070* o = list[i]->obj;
+                cIGZUnknown* o = list[i]->obj;
                 if (o)
                     o->Release();
                 list[i]->obj = 0;
@@ -154,7 +154,7 @@ bool Renderer_007C7070::Shutdown()
         }
         if (f48)
         {
-            IUnk_007C7070* t = f48;
+            cIGZUnknown* t = f48;
             f48 = 0;
             t->Release();
         }

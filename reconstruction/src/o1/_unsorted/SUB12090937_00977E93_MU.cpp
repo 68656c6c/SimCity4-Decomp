@@ -3,8 +3,8 @@
 // NM 00977E93 SaveSurface_00977E93: orig 474 B, ours 478 B, 15 diff lines
 // Surface (de)serialiser helpers of the graphics system (names inferred).
 #include <string.h>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "sCodec.h"
+#include "gzcom.h"
 
 template<int N> struct Idx_00977E93 {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00977E93<N>) = 0; };
@@ -13,7 +13,6 @@ template<> struct Fill<0> {};
 void *RZNew_00977E93(uint32_t size);          // 0x005E55E0 (operator new)
 void RZDelete_00977E93(void *p);              // 0x005E5620 (operator delete)
 
-struct cUnkS_00977E93 { virtual bool QI_00977E93(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 
 struct sPixFmt_00977E93
 {
@@ -22,7 +21,7 @@ struct sPixFmt_00977E93
 	sPixFmt_00977E93(uint32_t c);   // 0x0044A490
 };
 
-struct cSurface_00977E93 : cUnkS_00977E93
+struct cSurface_00977E93 : cIGZUnknown
 {
 	virtual bool Init(uint32_t w, uint32_t h, sPixFmt_00977E93 fmt) = 0;   // +0x0C
 	virtual void s10_00977E93() = 0; virtual void s14_00977E93() = 0;
@@ -49,12 +48,6 @@ struct cStreamW_00977E93 : Fill<0x94 / 4>
 	virtual void sb0_00977E93() = 0; virtual void sb4_00977E93() = 0; virtual void sb8_00977E93() = 0; virtual void sbc_00977E93() = 0;
 	virtual void sc0_00977E93() = 0; virtual void sc4_00977E93() = 0; virtual void sc8_00977E93() = 0;
 	virtual bool PutBytes(const void *p, uint32_t n) = 0;   // +0xCC
-};
-
-struct sCodec_00977E93
-{
-	bool Compress(const uint8_t *src, uint32_t srcSize, uint8_t *dst, uint32_t *dstSize);   // 0x00920C9F
-	bool Decompress_00977E93(const uint8_t *src, uint32_t srcSize, uint8_t *dst, uint32_t *dstSize);   // 0x00920B55
 };
 
 #pragma code_seg(".text$00977E93")
@@ -108,7 +101,7 @@ bool __stdcall SaveSurface_00977E93(cSurface_00977E93 *surf, cStreamW_00977E93 *
     if (compress)
     {
         cbuf = (uint8_t *)RZNew_00977E93(total * 15 / 10 + 0x400);
-        if (((sCodec_00977E93 *)&compress)->Compress(*src, total, cbuf, &outSize))
+        if (((sCodec *)&compress)->Encode(*src, total, cbuf, &outSize))
         {
             src = &cbuf;
         }

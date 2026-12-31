@@ -7,6 +7,7 @@
 #include "cIGZMessageTarget2.h"
 #include "cIGZSerializable.h"
 #include "cISC4App.h"
+#include "cISC4City.h"
 
 // cRZAutoRefCount.h with the copy assignment of the out-of-line instantiation at 0x0054DB10
 template <class T> class cRZAutoRefCount
@@ -229,35 +230,6 @@ public:
 	virtual void GetViewMode(int *mode);   // +0x50
 	virtual void SetViewMode(int *mode);   // +0x54
 };
-class cISC4City_005DCAD0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_005DCAD0(); virtual void vfn_0x10_005DCAD0(); virtual void vfn_0x14_005DCAD0(); virtual void vfn_0x18_005DCAD0();
-	virtual void vfn_0x1C_005DCAD0(); virtual void vfn_0x20_005DCAD0(); virtual void vfn_0x24_005DCAD0(); virtual void vfn_0x28_005DCAD0();
-	virtual void vfn_0x2C_005DCAD0(); virtual void vfn_0x30_005DCAD0(); virtual void vfn_0x34_005DCAD0(); virtual void vfn_0x38_005DCAD0();
-	virtual void vfn_0x3C_005DCAD0(); virtual void vfn_0x40_005DCAD0(); virtual void vfn_0x44_005DCAD0(); virtual void vfn_0x48_005DCAD0();
-	virtual void vfn_0x4C_005DCAD0(); virtual void vfn_0x50_005DCAD0(); virtual void vfn_0x54_005DCAD0(); virtual void vfn_0x58_005DCAD0();
-	virtual void vfn_0x5C_005DCAD0(); virtual void vfn_0x60_005DCAD0(); virtual void vfn_0x64_005DCAD0(); virtual void vfn_0x68_005DCAD0();
-	virtual void vfn_0x6C_005DCAD0(); virtual void vfn_0x70_005DCAD0(); virtual void vfn_0x74_005DCAD0(); virtual void vfn_0x78_005DCAD0();
-	virtual void vfn_0x7C_005DCAD0(); virtual void vfn_0x80_005DCAD0(); virtual void vfn_0x84_005DCAD0(); virtual void vfn_0x88_005DCAD0();
-	virtual void vfn_0x8C_005DCAD0(); virtual void vfn_0x90_005DCAD0(); virtual void vfn_0x94_005DCAD0(); virtual void vfn_0x98_005DCAD0();
-	virtual void vfn_0x9C_005DCAD0(); virtual void vfn_0xA0_005DCAD0(); virtual void vfn_0xA4_005DCAD0(); virtual void vfn_0xA8_005DCAD0();
-	virtual void vfn_0xAC_005DCAD0(); virtual void vfn_0xB0_005DCAD0(); virtual void vfn_0xB4_005DCAD0(); virtual void vfn_0xB8_005DCAD0();
-	virtual void vfn_0xBC_005DCAD0(); virtual void vfn_0xC0_005DCAD0(); virtual void vfn_0xC4_005DCAD0(); virtual void vfn_0xC8_005DCAD0();
-	virtual void vfn_0xCC_005DCAD0(); virtual void vfn_0xD0_005DCAD0(); virtual void vfn_0xD4_005DCAD0(); virtual void vfn_0xD8_005DCAD0();
-	virtual void vfn_0xDC_005DCAD0(); virtual void vfn_0xE0_005DCAD0(); virtual void vfn_0xE4_005DCAD0(); virtual void vfn_0xE8_005DCAD0();
-	virtual void vfn_0xEC_005DCAD0(); virtual void vfn_0xF0_005DCAD0(); virtual void vfn_0xF4_005DCAD0(); virtual void vfn_0xF8_005DCAD0();
-	virtual void vfn_0xFC_005DCAD0(); virtual void vfn_0x100_005DCAD0(); virtual void vfn_0x104_005DCAD0(); virtual void vfn_0x108_005DCAD0();
-	virtual void vfn_0x10C_005DCAD0(); virtual void vfn_0x110_005DCAD0(); virtual void vfn_0x114_005DCAD0(); virtual void vfn_0x118_005DCAD0();
-	virtual void vfn_0x11C_005DCAD0(); virtual void vfn_0x120_005DCAD0(); virtual void vfn_0x124_005DCAD0(); virtual void vfn_0x128_005DCAD0();
-	virtual void vfn_0x12C_005DCAD0(); virtual void vfn_0x130_005DCAD0(); virtual void vfn_0x134_005DCAD0(); virtual void vfn_0x138_005DCAD0();
-	virtual void vfn_0x13C_005DCAD0(); virtual void vfn_0x140_005DCAD0(); virtual void vfn_0x144_005DCAD0(); virtual void vfn_0x148_005DCAD0();
-	virtual void vfn_0x14C_005DCAD0(); virtual void vfn_0x150_005DCAD0(); virtual void vfn_0x154_005DCAD0(); virtual void vfn_0x158_005DCAD0();
-	virtual int GetCitySizeType();   // +0x15C
-	virtual void vfn_0x160_005DCAD0();
-	virtual float SizeX();   // +0x164
-	virtual float SizeZ();   // +0x168
-};
 class cISC4DrawOptions_005DCAD0 : public cIGZUnknown
 {
 public:
@@ -295,7 +267,7 @@ extern cISC4ViewInputControl_005DCAD0 *gViewControl_00B43DC4_005DCAD0;
 extern cISC43DRender_005DCAD0 *gRenderer_00B43DD0_005DCAD0;
 extern cISC4App *gApp_00B43C94_005DCAD0;
 extern cGraphicMode_005DCAD0 *gGraphicMode_00B43DD8_005DCAD0;
-extern cISC4City_005DCAD0 *gCity_00B43CEC_005DCAD0;
+extern cISC4City *gCity_00B43CEC_005DCAD0;
 extern cISC4DrawOptions_005DCAD0 *gDrawOptions_00B43CC4_005DCAD0;
 extern const float kViewOffsets_00AA2B8C[4][2];
 extern const int kCityHeights_00AA2BAC_005DCAD0[3];
@@ -454,7 +426,7 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 	cISC43DRender_005DCAD0 *renderer = gRenderer_00B43DD0_005DCAD0;
 	cISC4App *app = gApp_00B43C94_005DCAD0;
 	cGraphicMode_005DCAD0 *graphicMode = gGraphicMode_00B43DD8_005DCAD0;
-	cISC4City_005DCAD0 *city = gCity_00B43CEC_005DCAD0;
+	cISC4City *city = gCity_00B43CEC_005DCAD0;
 	cSC4CameraControl_005DCAD0 *camera = renderer->GetCameraControl();
 	cISC4DrawOptions_005DCAD0 *drawOptions = gDrawOptions_00B43CC4_005DCAD0;
 	cISC4Lighting_005DCAD0 *lighting = renderer->GetLightingManager();

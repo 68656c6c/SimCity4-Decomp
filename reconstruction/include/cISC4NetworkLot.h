@@ -5,7 +5,7 @@
 #include "gzcom.h"
 
 class cISC4NetworkOccupant;
-class cSC4LotConfigurationObject;
+struct cSC4LotConfigurationObject;
 
 class cISC4NetworkLot : public cIGZUnknown
 {

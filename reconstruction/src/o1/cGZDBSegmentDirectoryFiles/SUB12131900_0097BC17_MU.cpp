@@ -20,6 +20,9 @@
 #include "cRZString.h"
 #include "cGZPersistResourceKey.h"
 #include "cRZCriticalSection.h"
+#include "cExtMap.h"
+#include "cRZSyncObj.h"
+#include "tMapIter.h"
 
 class cIGZPersistDBRecord_0097BC17;
 class cIGZPersistResourceKeyFilter_0097BC17;
@@ -125,11 +128,6 @@ struct tRecNode_0097BC17
 	cRZString &name() { return data.name; }
 };
 
-struct tMapIter_0097BC17
-{
-	tRecNode_0097BC17 *node;
-};
-
 class tOpenRecordMap_0097BC17
 {
 public:
@@ -138,7 +136,7 @@ public:
 	tRecNode_0097BC17 *FindNode(const cGZPersistResourceKey &key);   // 0x0097989F
 	tRecData_0097BC17 &Get(const cGZPersistResourceKey &key);          // 0x0097BB9D (operator[])
 	void *InsertUnique_0097BC17(void *ret, const struct tRecPairTmp_0097BC17 &pair);   // 0x0097B569
-	void EraseNode_0097BC17(tMapIter_0097BC17 pos);                             // 0x0097ABA4
+	void EraseNode_0097BC17(tMapIter pos);                             // 0x0097ABA4
 	void Clear();                                             // 0x0097AC6A
 	void EraseSubtree_0097BC17(tRecNode_0097BC17 *root);                        // 0x0097ABE1
 	tRecNode_0097BC17 *header;
@@ -152,24 +150,6 @@ __forceinline uint32_t HexAt_0097BC17(const char *p)
 	cRZString t(p, 8);
 	return strtoul(t.ToChar(), 0, 16);
 }
-
-class cRZSyncObj_0097BC17
-{
-public:
-	cRZSyncObj_0097BC17();     // 0x00932C23
-	~cRZSyncObj_0097BC17();    // 0x00932AFE
-	char d[0x28];
-	virtual void v0_0097BC17();
-	virtual void v1_0097BC17();
-	virtual void v2_0097BC17();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5_0097BC17();
-	virtual void Start(uint32_t ms, void *arg);
-	virtual void Stop_0097BC17();
-	virtual bool IsRunning_0097BC17();
-	virtual void SetCallback_0097BC17(void *fn, void *arg);
-};
 
 class cIGZPersistDBSegment_0097BC17 : public cIGZUnknown
 {
@@ -275,17 +255,6 @@ public:
 	virtual bool SetFileChangeDetection_0097BC17(bool enable, uint32_t intervalSeconds) = 0;
 };
 
-class tExtTree_0097BC17
-{
-public:
-	tExtTree_0097BC17();     // 0x0097B2CF
-	~tExtTree_0097BC17();    // 0x00671290
-	void Clear();   // 0x0066F8A0
-	struct tExtNode_0097BC17 *header;
-	uint32_t size;
-	uint32_t pad;
-};
-
 struct tExtNode_0097BC17
 {
 	char hdr[8];
@@ -293,26 +262,6 @@ struct tExtNode_0097BC17
 	char pad_0xad0c[4];
 	uint32_t key;      // +0x10
 	cRZString name;    // +0x14
-};
-
-// the type-to-extension map (vtable 0x00AD92CC)
-class cExtMap_0097BC17
-{
-public:
-	cExtMap_0097BC17();      // 0x0097B3CE
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension_0097BC17(cIGZString const &extension, uint32_t *outType);
-	virtual bool GetExtension_0097BC17(cGZPersistResourceKey const *key, cIGZString *outExt);
-	virtual void Clear();
-	virtual void Assign(cExtMap_0097BC17 const *src);
-	virtual ~cExtMap_0097BC17() {}
-	virtual void V9_0097BC17();
-private:
-	uint32_t refCount;
-	tExtTree_0097BC17 tree;
 };
 
 class tWatcher_0097BC17
@@ -405,11 +354,11 @@ private:
 	bool allowSuffix;
 	bool allowText;
 	char pad3F;
-	cExtMap_0097BC17 extMap;         // +0x40 (abs +0x44)
+	cExtMap extMap;         // +0x40 (abs +0x44)
 	tOpenRecordMap_0097BC17 recMap;  // +0x54 (abs +0x58)
 	bool changeDetect;      // +0x60 (abs +0x64)
 	uint32_t interval;      // +0x64 (abs +0x68)
-	cRZSyncObj_0097BC17 sync;        // +0x68 (abs +0x6C)
+	cRZSyncObj sync;        // +0x68 (abs +0x6C)
 	tRandomObj_0097BC17 random;      // +0x94 (abs +0x98)
 };
 

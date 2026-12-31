@@ -6,7 +6,8 @@
                                              named ones. A sample: never GOOD, exit code 3 when it shows no difference
     struct ratchet [files] [--base REF]      no rule may count higher in a touched file
     struct gate --shard S [--head REF]       only the shard's files, no new pragma, asm, volatile, include, line ending ...; no member
-                                             or virtual function lost; lists what else the patch takes away, and declarations of
+                                             or virtual function lost, none that overrode one of the base
+                                             before and no longer does; lists what else the patch takes away, and declarations of
                                              virtual functions that the program contradicts (slot, name, bytes of arguments)
     struct verify --shard S [--by NAME]      gate, ratchet, check and ledger together, for a finished shard; writes a report
     struct gate|verify --pr [--by LOGIN] [--base BRANCH] [--shard F]
@@ -33,7 +34,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from structwork import gate, lost, objeq, original, register, trees, vslots  # noqa: E402
+from structwork import gate, lost, objeq, original, overrides, register, trees, vslots  # noqa: E402
 
 ORDER = ('ERROR', 'DIFFERENT', 'UNDECIDED', 'ACCEPTED', 'EQUAL')
 
@@ -175,7 +176,7 @@ def main(argv):
         ok = not bad
         stop += ['the gate refuses something'] * bool(bad)
         out += ['gate: %d files fine to look at, %d refusals' % (len(good), len(bad))] + ['  ' + x for x in lost.grouped(bad)]
-        out += lost.show(d['lost']) + original.show(d['lost']['names']) + vslots.show(d['lost']['slots'])
+        out += lost.show(d['lost']) + original.show(d['lost']['names']) + vslots.show(d['lost']['slots']) + overrides.show([r for r in d['lost']['overrides'] if r[0] == 'grown'])
     if c in ('ratchet', 'verify'):
         ch = [x for s, x in trees.scope(a.base, a.files)[0] if s != 'D']
         worse, total, issues, unread = gate.ratchet(a.base, ch, shard)

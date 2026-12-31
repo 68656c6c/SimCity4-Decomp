@@ -8,6 +8,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZPathParts.h"
 
 bool RZIsPathSeparator(char c);   // 0x005F8FE0
 // (true when the two strings differ; either may be NULL)
@@ -16,38 +17,6 @@ bool RZStringsDiffer(const cRZString *a, const cRZString *b);   // 0x00454BB0
 void RZSplitPathString(const cRZString *path, cRZString *drive, cRZString *dir, cRZString *name, cRZString *ext);   // 0x009194A0
 // makes the whole path from a (possibly relative) one
 bool RZMakeFullPath(cRZString *full, const cRZString *path, const char *base);   // 0x00919738
-
-class cRZPathParts
-{
-public:
-	cRZPathParts(const cRZString &path);
-
-	const cRZString &GetNameRaw();
-	bool Parse(const cRZString &path);
-	const cRZString &GetName();
-	const cRZString &GetExtension();
-	const cRZString &GetDirectory();
-	const cRZString &GetDrive();
-	bool SetName(const cRZString &name, bool split);
-	bool SetExtension(const cRZString &extension, bool split);
-	void Build(uint8_t parts);
-	cRZString GetFullPath();
-	cRZString GetDriveAndDirectory();
-	cRZString GetNameAndExtension();
-
-protected:
-	// (they do not use the object)
-	void EnsureLeadingDot(cRZString *text);
-	void EnsureSeparators(cRZString *text);
-	void EnsureDrive(cRZString *text);
-	const cRZString &NameInline() { return name; }   // (GetNameRaw, expanded)
-
-	cRZString drive;       // +0x00
-	cRZString directory;   // +0x14
-	cRZString name;        // +0x28
-	cRZString extension;   // +0x3c
-	cRZString full;        // +0x50
-};
 
 #pragma code_seg(".text$0091C264")
 const cRZString &cRZPathParts::GetNameRaw()

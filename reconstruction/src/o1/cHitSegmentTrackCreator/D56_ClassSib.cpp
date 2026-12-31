@@ -8,6 +8,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "models/RZSysServPtr.h"
+#include "cIPrim5.h"
 
 struct cIFace1
 {
@@ -23,20 +24,10 @@ struct cIFace2
 	virtual uint32_t Release() = 0;
 	virtual bool Slot3(cIGZUnknown *) = 0;
 };
-class __declspec(novtable) cIPrim5
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual bool Slot3(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
-	virtual ~cIPrim5() {}
-};
 
 struct cAlloc48 { cAlloc48() {} };
 struct cLB { cLB(const cAlloc48 &); ~cLB(); void Clear(); void PushBack(const unsigned &); void *head; };
 template <class T> struct cSP { T *p; cSP() : p(0) {} ~cSP() { if (p) p->Release(); } void Assign(T *); };
-
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -64,9 +55,6 @@ protected:
 	cLB list;
 	cSP<cIGZUnknown> b;
 };
-
-
-
 
 #pragma code_seg(".text$009359E5")
 bool cClassSib::Slot3(uint32_t a1, uint32_t, uint32_t, uint32_t a4, uint32_t a5)

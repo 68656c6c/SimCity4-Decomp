@@ -6,6 +6,9 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "cHTMLDrawContext.h"
+#include "cHTMLElement.h"
+#include "cHTMLContainerElement.h"
 
 // (the game's vector takes the resize value by reference and keeps the function out of line)
 template <class T> class cGameVector_0090A448 : public std::vector<T>
@@ -19,65 +22,6 @@ public:
 			insert(end(), n - size(), fill);
 	}
 	void resize(size_type n) { resize(n, T()); }
-};
-
-struct cHtmlCtx_0090A448
-{
-	void Op1BB(int kind);           // 0x008FE1BB
-	void Op515_0090A448(int v, int limit);   // 0x008FE515
-	void Op54E_0090A448(int v, int limit);   // 0x008FE54E
-
-	int pad00[3];
-	int originX;       // +0x0C
-	int originY;       // +0x10
-	int pad14[2];
-	int scrollX;       // +0x1C
-	int scrollY;       // +0x20
-	int pad24[4];
-	int cursorX;       // +0x34
-	int cursorY;       // +0x38
-	int pad3C;
-	int left;          // +0x40
-	int pad44;
-	int right;         // +0x48
-};
-
-class cHtmlItem_0090A448
-{
-public:
-	virtual ~cHtmlItem_0090A448() {}
-	virtual void Slot1_0090A448(cHtmlItem_0090A448 *child) {}
-	virtual bool Slot2_0090A448() { return false; }
-	virtual void Slot3(cHtmlCtx_0090A448 *ctx) {}
-	virtual void Slot4_0090A448() {}
-	virtual void Slot5_0090A448(cHtmlCtx_0090A448 *ctx) {}
-	virtual bool IsLeaf_0090A448() { return false; }
-	virtual int HitTest(cHtmlItem_0090A448 **hit, int x, int y);
-	virtual void Slot8_0090A448(int) {}
-	virtual void Slot9_0090A448(int) {}
-	virtual void Slot10(int arg) {}
-
-	void Merge_0090A448(const cRZRect *r);   // 0x009084A0
-public:
-	int id;
-	bool flag8;
-	bool flag9;
-	cRZRect area;
-};
-
-class cHtmlContainer_0090A448 : public cHtmlItem_0090A448
-{
-public:
-	cHtmlContainer_0090A448(int itemId);
-	virtual ~cHtmlContainer_0090A448();
-	virtual void Slot1_0090A448(cHtmlItem_0090A448 *child);
-	virtual bool Slot2_0090A448() { return true; }
-	virtual void Slot3(cHtmlCtx_0090A448 *ctx);
-	virtual void Slot4_0090A448();
-	virtual void Slot5_0090A448(cHtmlCtx_0090A448 *ctx);
-	virtual void Slot10(int arg);
-protected:
-	std::vector<cHtmlItem_0090A448 *> children;   // +0x1C
 };
 
 // a column: minimum and maximum width, widths and positions
@@ -95,10 +39,10 @@ struct sHtmlCol_0090A448
 class cHtmlRow_0090A448;
 
 // the table (the item class with id 0x0E)
-class cHtmlTable_0090A448 : public cHtmlContainer_0090A448
+class cHtmlTable_0090A448 : public cHTMLContainerElement
 {
 public:
-	virtual void Slot3(cHtmlCtx_0090A448 *ctx);   // 0x0090A448
+	virtual void Slot3(cHTMLDrawContext *ctx);   // 0x0090A448
 	int MaxCols_0090A448();                       // 0x009097F8
 	void MaxHeight_0090A448(int row, int h);      // 0x009097D9
 	void MinWidth_0090A448(int col, int w);       // 0x00909A47
@@ -113,22 +57,22 @@ public:
 	cGameVector_0090A448<int> tops;           // +0x88
 };
 
-class cHtmlRow_0090A448 : public cHtmlContainer_0090A448
+class cHtmlRow_0090A448 : public cHTMLContainerElement
 {
 public:
-	void Layout(cHtmlCtx_0090A448 *ctx, cHtmlTable_0090A448 *table, int row, bool place, bool fixed);   // 0x00909FF2
+	void Layout(cHTMLDrawContext *ctx, cHtmlTable_0090A448 *table, int row, bool place, bool fixed);   // 0x00909FF2
 };
 
 #pragma code_seg(".text$0090A448")
-void cHtmlTable_0090A448::Slot3(cHtmlCtx_0090A448 *ctx)
+void cHtmlTable_0090A448::Slot3(cHTMLDrawContext *ctx)
 {
-	ctx->Op1BB(1);
+	ctx->RenderLineElements(true);
 	std::vector<cHtmlRow_0090A448 *>::iterator it = rows.begin();
 	std::vector<cHtmlRow_0090A448 *>::iterator end = rows.end();
 	int rowCount = rows.size();
 	int colCount = MaxCols_0090A448();
-	int x0 = ctx->cursorX - ctx->originX + ctx->scrollX;
-	int y0 = ctx->scrollY - ctx->originY + ctx->cursorY;
+	int x0 = ctx->f34 - ctx->r0.left + ctx->r1.left;
+	int y0 = ctx->r1.top - ctx->r0.top + ctx->cursorY;
 	heights.resize(rowCount);
 	tops.resize(rowCount + 1);
 	cols.resize(colCount + 1);
@@ -141,7 +85,7 @@ void cHtmlTable_0090A448::Slot3(cHtmlCtx_0090A448 *ctx)
 		col.minW = 0;
 		col.maxW = 0;
 		col.lo = 0;
-		col.hi = ctx->right - ctx->left;
+		col.hi = ctx->f48 - ctx->f40;
 		col.pos = 0;
 	}
 	int row = 0;
@@ -165,8 +109,8 @@ void cHtmlTable_0090A448::Slot3(cHtmlCtx_0090A448 *ctx)
 			col.slack = slack;
 			col.width = minW;
 		}
-		sumMax = ctx->right - ctx->left;
-		int avail = ctx->right - ctx->left;
+		sumMax = ctx->f48 - ctx->f40;
+		int avail = ctx->f48 - ctx->f40;
 		sumMax = std::max(sumMax, avail);
 		int extra = std::max(0, sumMax - sumMin);
 		int slackLeft = sumSlack;
@@ -221,10 +165,10 @@ void cHtmlTable_0090A448::Slot3(cHtmlCtx_0090A448 *ctx)
 	for (it = rows.begin(); it != end; ++it, ++row)
 	{
 		cHtmlRow_0090A448 *item = *it;
-		ctx->cursorY = tops[row] - ctx->scrollY + ctx->originY;
+		ctx->cursorY = tops[row] - ctx->r1.top + ctx->r0.top;
 		item->Layout(ctx, this, row, true, true);
 	}
-	ctx->cursorY = tops[row] - ctx->scrollY + ctx->originY;
+	ctx->cursorY = tops[row] - ctx->r1.top + ctx->r0.top;
 	flag8 = true;
 	area.Set(cols[0].pos, tops[0], cols[colCount].pos, tops[rowCount]);
 	flag9 = true;

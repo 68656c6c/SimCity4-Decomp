@@ -5,6 +5,7 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "cISTETerrain.h"
 
 struct tCellPoint_006105F0
 {
@@ -18,21 +19,12 @@ struct sCellRect_006105F0
 class cSC4NetworkOccupant_006105F0 : public cISC4NetworkOccupant, public cISC4Occupant
 {
 };
-class cISTETerrain_006105F0
-{
-public:
-	virtual void vfn_0x00_006105F0(); virtual void vfn_0x04_006105F0(); virtual void vfn_0x08_006105F0(); virtual void vfn_0x0C_006105F0();
-	virtual void vfn_0x10_006105F0(); virtual void vfn_0x14(); virtual void vfn_0x18_006105F0(); virtual void vfn_0x1C_006105F0();
-	virtual void vfn_0x20_006105F0(); virtual void vfn_0x24_006105F0(); virtual void vfn_0x28_006105F0(); virtual void vfn_0x2C_006105F0();
-	virtual void vfn_0x30_006105F0();
-	virtual float GetAltitude(float x, float z);   // +0x34
-};
-extern cISTETerrain_006105F0 *DAT_00b43cf4_006105F0;
+extern cISTETerrain *DAT_00b43cf4_006105F0;
 
 // True when the occupant's surface lies below the terrain, or more than 0.01 above it, at a corner of the cell.
 // static noinline: the binary passes the cell in ecx/eax and the objects in edi/esi (only caller: 0x00613950)
 #pragma code_seg(".text$006105F0")
-static __declspec(noinline) bool IsAboveOrBelowTerrain_006105F0(int cellX, int cellZ, cISC4NetworkOccupant *occupant, cISTETerrain_006105F0 *terrain)
+static __declspec(noinline) bool IsAboveOrBelowTerrain_006105F0(int cellX, int cellZ, cISC4NetworkOccupant *occupant, cISTETerrain *terrain)
 {
 	float left = (float)(cellX * 16);
 	float top = (float)(cellZ * 16);

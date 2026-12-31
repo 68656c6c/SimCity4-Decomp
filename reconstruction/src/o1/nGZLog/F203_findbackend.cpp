@@ -5,6 +5,7 @@
 #include <string>
 #include <set>
 #include <string.h>
+#include "cF99LockI.h"
 typedef unsigned int u32;
 struct cF99AllocI
 {
@@ -59,12 +60,6 @@ struct cStrB : public strB
 };
 typedef std::set<strB, std::less<strB>, A<strB, 0> > cNameSet;
 
-struct cF99LockI
-{
-	virtual void v0() = 0;
-	virtual u32 Lock() = 0;
-	virtual u32 Unlock() = 0;
-};
 struct cF99Guard
 {
 	const void *vtable;

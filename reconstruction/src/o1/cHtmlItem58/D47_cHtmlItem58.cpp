@@ -57,7 +57,7 @@ struct sFontSpec { int pad0; std::string names; int f14; int f18; int f1c; int f
 struct cHtmlItem58
 {
 	cHtmlItem58(void *view, cRZString *text, void *style, unsigned arg);
-	void CtorBase(int k);   // 0x90847A (cHtmlItem::cHtmlItem(int))
+	void CtorBase(int k);   // 0x90847A (cHTMLElement::cHTMLElement(int))
 	void *F908B04(void *owner, sFontSpec *spec);
 	char pad_0xad[0x58];
 };

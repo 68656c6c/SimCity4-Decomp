@@ -8,7 +8,7 @@
 struct cGZPersistResourceKey;
 class cIGZPersistDBSegment;
 class cIGZString;
-class cSC4LotConfigurationObject;
+struct cSC4LotConfigurationObject;
 
 class cISC4LotConfiguration : public cIGZUnknown
 {

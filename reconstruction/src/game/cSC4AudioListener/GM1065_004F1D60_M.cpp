@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 004F1D60
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -5,11 +6,10 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct IUnk_4f1 { virtual bool QI(unsigned, void**); virtual int AddRef(); virtual int Release(); };
-struct IMsg_4f1 : IUnk_4f1 { virtual void v3(); virtual unsigned GetType(); };
+struct IMsg_4f1 : cIGZUnknown { virtual void v3(); virtual unsigned GetType(); };
 struct INotif_4f1 { V4 V1 virtual bool Add(void*, unsigned); virtual bool Remove(void*, unsigned); };
-struct ARC_4f1 { IUnk_4f1* p; ARC_4f1& operator=(IUnk_4f1*); };
-extern IUnk_4f1* DAT_00b43cb8;
+struct ARC_4f1 { cIGZUnknown* p; ARC_4f1& operator=(cIGZUnknown*); };
+extern cIGZUnknown* DAT_00b43cb8;
 char FUN_004f14b0();
 struct L_4f1 {
     char pad_0xad[0x74]; ARC_4f1 m74; INotif_4f1* m78;
@@ -20,8 +20,8 @@ struct L_4f1 {
 bool L_4f1::Handle(IMsg_4f1* msg)
 {
     if (msg) {
-        IUnk_4f1* p = 0;
-        msg->QI(0x65297976, (void**)&p);
+        cIGZUnknown* p = 0;
+        msg->QueryInterface(0x65297976, (void**)&p);
         if (p) {
             switch (msg->GetType()) {
             case 0x26d31ec1:
@@ -39,7 +39,7 @@ bool L_4f1::Handle(IMsg_4f1* msg)
             case 0x26d31ec2:
                 m78->Remove(this, 0xa6b79602);
                 m78->Remove(this, 0xa6b79612);
-                if (IUnk_4f1* t = m74.p) {
+                if (cIGZUnknown* t = m74.p) {
                     m74.p = 0;
                     t->Release();
                 }

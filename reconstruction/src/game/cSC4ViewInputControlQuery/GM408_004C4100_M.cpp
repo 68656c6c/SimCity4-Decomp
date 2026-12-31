@@ -2,6 +2,7 @@
 #include "cIGZAllocatorService.h"
 #include "cIGZWin.h"
 #include "cISC4NeighborsSimulator.h"
+#include "cIGZWinText.h"
 class cSC4NetDeal
 {
 public:
@@ -54,14 +55,6 @@ public:
 class cISC4Neighbor;
 class cISC4RegionalCity;
 extern cISC4NeighborsSimulator *DAT_00b43d8c;
-class cIGZWinText
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04();
-	virtual unsigned int Release();                  // +0x08
-	virtual void vfn_0x0c();
-	virtual void SetCaption(const cRZString &text);  // +0x10
-};
 bool FUN_006ce7a0(int x, int z, void *direction);
 int FUN_004c40b0(int city);
 // Same source file as the caller: with this body visible cl knows that the two types stay local.

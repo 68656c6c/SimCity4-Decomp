@@ -7,15 +7,8 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZPathParts.h"
 
-class cRZPathParts_0093906D
-{
-public:
-	cRZPathParts_0093906D(const cRZString &path);   // 0x0091C2C5
-	~cRZPathParts_0093906D();                       // 0x0043AF80
-	cRZString &GetDrive();                 // 0x0091C3CF
-	char parts[0x64];
-};
 char *RZJoinPath_0093906D(char *dest, const char *path, int maxLength, const char *base);   // 0x00917E7C
 void RZGetServiceE0203660String07_0093906D(cRZString &out);   // 0x00913DDE
 
@@ -42,7 +35,7 @@ public:
 bool cHitMan_0093906D::UnloadHitFile(const cIGZString &fileName)
 {
 	cRZString path(fileName);
-	cRZPathParts_0093906D parts(path);
+	cRZPathParts parts(path);
 	if (parts.GetDrive().Strlen() == 0)
 	{
 		cRZString directory;

@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E16F0 { int t; std::string a; std::string b; int x, y, z; };
-extern std::vector<P_007E16F0> DAT_00b4e3b0;
-struct K_007E16F0 { K_007E16F0(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E16F0")
-K_007E16F0::K_007E16F0()
+template <> tPropertyDescription<kIntProperties, 8>::tPropertyDescription()
 {
-    P_007E16F0 e;
-    e.t = 0x8;
-    e.a = "kBackingStoreMaxZoomAll";
-    e.x = 5; e.y = 0; e.z = 5;
-    DAT_00b4e3b0.push_back(e);
+	tNumberProperty property;
+	property.id = 0x8;
+	property.name = "kBackingStoreMaxZoomAll";
+	property.value.integer = 5;
+	property.field_0x20.integer = 0;
+	property.field_0x24.integer = 5;
+	gIntProperties.push_back(property);
 }
 #pragma code_seg()

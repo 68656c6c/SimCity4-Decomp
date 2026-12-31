@@ -19,6 +19,8 @@
 #include "cIGZMessageServer2.h"
 #include "cIGZMessageTarget.h"
 #include "cIGZMessageTarget2.h"
+#include "cGZAppBase.h"
+#include "cIGZWinMessageTarget.h"
 
 class cIGZMessage2;
 class cIGZMessage2 : public cIGZUnknown
@@ -172,9 +174,6 @@ public:
 	virtual bool RegisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown) = 0;
 	virtual bool UnregisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown) = 0;
 };
-
-class cIGZWinMessageTarget : public cIGZUnknown { public: virtual bool DoMessage(cIGZWin *win, cGZMessage &msg) = 0; };
-class cGZAppBase { public: virtual ~cGZAppBase(); char pad[0x1c + 0x14 - 4]; };
 
 // Field offsets in the cISC4App-override functions are relative to the cISC4App subobject
 // (full object + 0xC); the compiler adjusts them: AT is written in that frame.

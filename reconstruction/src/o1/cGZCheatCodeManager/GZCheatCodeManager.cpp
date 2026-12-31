@@ -10,23 +10,8 @@
 #include <set>
 #include <algorithm>
 #include "cRZString.h"
+#include "cGZCheatCodeManager.h"
 
-struct sKey2
-{
-	uint32_t a, b;
-	bool operator==(const sKey2 &o) const;
-};
-
-struct sCheat
-{
-	cRZString name;
-	uint32_t id;
-	bool state;
-	sCheat() {}
-	sCheat(const sCheat &o);   // 0x009217F2
-};
-
-struct sLessU { bool operator()(uint32_t a, uint32_t b) const { return a < b; } };
 inline const uint32_t &MinU(const uint32_t &a, const uint32_t &b) { return a < b ? a : b; }
 struct cTgtF71
 {
@@ -60,7 +45,6 @@ struct sMapCtor { void C(); void D(); };                  // 0x0065E8C0, dtor 0x
 struct sStrDtor { void D(); };                            // 0x00414250
 void __cdecl RZSTLFree(void *p);                          // 0x0090CF63
 struct sDate8 { sDate8(); uint32_t a, b; };   // cRZDate (0x0091307C)
-struct sRec { uint32_t id, b, c, d; };
 
 struct cSub8
 {
@@ -71,59 +55,6 @@ struct cSub8
 };
 struct cSysSvc { bool QI(uint32_t iid, void **out); };   // 0x0091DD67
 
-class cCheatMgr
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);   // 0
-	virtual uint32_t AddRef();                               // 1 (0x94BC3F)
-	virtual uint32_t Release();                              // 2
-	virtual bool RegisterCheatCode(uint32_t id, const cIGZString &name);
-	virtual bool UnregisterCheatCode(uint32_t id);
-	virtual bool AddNotification(cIGZUnknown *target, uint32_t id);
-	virtual bool RemoveNotification(cIGZUnknown *target, uint32_t id);
-	virtual bool AddNotification2(cIGZUnknown *target, uint32_t id);
-	virtual bool RemoveNotification2(cIGZUnknown *target, uint32_t id);
-	virtual void EnableCheatCodeHistory(bool b);
-	virtual void ClearCheatCodeHistory();
-	virtual bool GetCheatCodeSaveData(void *buf, uint32_t *size);
-	virtual bool SetCheatCodeSaveData(const void *buf, uint32_t size);
-	virtual uint32_t GetListOfAllCheatStrings(cIGZString **out, uint32_t *count);
-	virtual uint32_t HasUserUsedCheat(uint32_t id);
-	virtual bool GetCheatState(uint32_t id);
-	virtual uint32_t GetCheatsWithEnabledStates(uint32_t *ids, uint32_t *count);
-	virtual bool SetCheatState(uint32_t id, bool state);
-	virtual bool SetStateShouldBeSaved(uint32_t id, bool save);
-	virtual void ClearAllEnabledCheatStates();
-	virtual bool SendCheatNotifications(const cIGZString &str, uint32_t id);
-	virtual uint32_t DoesCheatCodeMatch(const cIGZString &str, uint32_t *id);
-	virtual bool DoDefaultCheatCodeProcessing(const cIGZString &str, uint32_t *id);
-	virtual bool EnableCheatCodes(bool enable, const cIGZString &key);
-	virtual bool GetCheatCodesEnabled();
-	virtual bool GetCheatCodePassword(uint8_t *buf, uint32_t *len);
-	virtual bool SetCheatCodePassword(uint8_t *buf, uint32_t len);
-	virtual bool SetEnableDisableStrings(const cIGZString &a, const cIGZString &b);
-
-	uint8_t pad4[0x20 - 4];
-	uint32_t refCount;      // +0x20
-	bool historyEnabled;    // +0x24
-	char pad_0xad25[3];
-	std::list<sCheat> cheats;       // +0x28
-	std::list<sKey2> targets;       // +0x2c
-	std::list<sKey2> targets2;      // +0x30
-	std::set<uint32_t, sLessU> states;      // +0x34
-	std::vector<sRec> history;      // +0x40
-	void AddHistory(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-	cCheatMgr *Ctor();           // 0x00921970
-	void Dtor();                 // 0x00921A6B
-	cCheatMgr *SDel(unsigned flags);   // 0x00921B02
-	uint8_t *password;              // +0x4c
-	uint32_t passwordLen;           // +0x50
-	bool enabled;                   // +0x54
-	char pad_0xad55[3];
-	cRZString enableStr;            // +0x58
-	cRZString disableStr;           // +0x6c
-};
-
 #pragma code_seg(".text$00920B39")
 bool sKey2::operator==(const sKey2 &o) const
 {
@@ -131,7 +62,7 @@ bool sKey2::operator==(const sKey2 &o) const
 }
 
 #pragma code_seg(".text$00920BF0")
-uint32_t cCheatMgr::Release()
+uint32_t cGZCheatCodeManager::Release()
 {
 	if (refCount > 1)
 		return --refCount;
@@ -140,7 +71,7 @@ uint32_t cCheatMgr::Release()
 }
 
 #pragma code_seg(".text$00920C0A")
-bool cCheatMgr::QueryInterface(uint32_t iid, void **out)
+bool cGZCheatCodeManager::QueryInterface(uint32_t iid, void **out)
 {
 	if (iid == 0xA1085722)
 		goto ok;
@@ -154,13 +85,13 @@ ok:
 }
 
 #pragma code_seg(".text$00920C35")
-void cCheatMgr::EnableCheatCodeHistory(bool b)
+void cGZCheatCodeManager::EnableCheatCodeHistory(bool b)
 {
 	historyEnabled = b;
 }
 
 #pragma code_seg(".text$00920C43")
-bool cCheatMgr::SetEnableDisableStrings(const cIGZString &a, const cIGZString &b)
+bool cGZCheatCodeManager::SetEnableDisableStrings(const cIGZString &a, const cIGZString &b)
 {
 	cIGZString *p = &enableStr;
 	*p = a;
@@ -172,7 +103,7 @@ bool cCheatMgr::SetEnableDisableStrings(const cIGZString &a, const cIGZString &b
 }
 
 #pragma code_seg(".text$00920E7E")
-uint32_t cCheatMgr::HasUserUsedCheat(uint32_t id)
+uint32_t cGZCheatCodeManager::HasUserUsedCheat(uint32_t id)
 {
 	uint32_t n = 0;
 	uint32_t cnt = history.size();
@@ -190,7 +121,7 @@ uint32_t cCheatMgr::HasUserUsedCheat(uint32_t id)
 }
 
 #pragma code_seg(".text$00920EA8")
-bool cCheatMgr::SetStateShouldBeSaved(uint32_t id, bool save)
+bool cGZCheatCodeManager::SetStateShouldBeSaved(uint32_t id, bool save)
 {
 	std::list<sCheat>::iterator e = cheats.end();
 	for (std::list<sCheat>::iterator it = cheats.begin(); it != e; ++it)
@@ -203,7 +134,7 @@ bool cCheatMgr::SetStateShouldBeSaved(uint32_t id, bool save)
 }
 
 #pragma code_seg(".text$00920FA0")
-bool cCheatMgr::RemoveNotification(cIGZUnknown *target, uint32_t id)
+bool cGZCheatCodeManager::RemoveNotification(cIGZUnknown *target, uint32_t id)
 {
 	sKey2 k;
 	k.a = (uint32_t)target;
@@ -219,7 +150,7 @@ bool cCheatMgr::RemoveNotification(cIGZUnknown *target, uint32_t id)
 }
 
 #pragma code_seg(".text$00921000")
-bool cCheatMgr::RemoveNotification2(cIGZUnknown *target, uint32_t id)
+bool cGZCheatCodeManager::RemoveNotification2(cIGZUnknown *target, uint32_t id)
 {
 	sKey2 k;
 	k.a = (uint32_t)target;
@@ -235,13 +166,13 @@ bool cCheatMgr::RemoveNotification2(cIGZUnknown *target, uint32_t id)
 }
 
 #pragma code_seg(".text$00921215")
-bool cCheatMgr::GetCheatState(uint32_t id)
+bool cGZCheatCodeManager::GetCheatState(uint32_t id)
 {
 	return states.find(id) != states.end();
 }
 
 #pragma code_seg(".text$0092124C")
-bool cCheatMgr::AddNotification(cIGZUnknown *target, uint32_t id)
+bool cGZCheatCodeManager::AddNotification(cIGZUnknown *target, uint32_t id)
 {
 	sKey2 k;
 	k.a = (uint32_t)target;
@@ -256,7 +187,7 @@ bool cCheatMgr::AddNotification(cIGZUnknown *target, uint32_t id)
 }
 
 #pragma code_seg(".text$009212A6")
-bool cCheatMgr::AddNotification2(cIGZUnknown *target, uint32_t id)
+bool cGZCheatCodeManager::AddNotification2(cIGZUnknown *target, uint32_t id)
 {
 	sKey2 k;
 	k.a = (uint32_t)target;
@@ -271,19 +202,19 @@ bool cCheatMgr::AddNotification2(cIGZUnknown *target, uint32_t id)
 }
 
 #pragma code_seg(".text$00921300")
-void cCheatMgr::ClearAllEnabledCheatStates()
+void cGZCheatCodeManager::ClearAllEnabledCheatStates()
 {
 	states.erase(states.begin(), states.end());
 }
 
 #pragma code_seg(".text$00921310")
-void cCheatMgr::ClearCheatCodeHistory()
+void cGZCheatCodeManager::ClearCheatCodeHistory()
 {
 	history.clear();
 }
 
 #pragma code_seg(".text$00921150")
-uint32_t cCheatMgr::GetCheatsWithEnabledStates(uint32_t *ids, uint32_t *count)
+uint32_t cGZCheatCodeManager::GetCheatsWithEnabledStates(uint32_t *ids, uint32_t *count)
 {
 	if (ids)
 	{
@@ -298,7 +229,7 @@ uint32_t cCheatMgr::GetCheatsWithEnabledStates(uint32_t *ids, uint32_t *count)
 }
 
 #pragma code_seg(".text$009211C3")
-uint32_t cCheatMgr::GetListOfAllCheatStrings(cIGZString **out, uint32_t *count)
+uint32_t cGZCheatCodeManager::GetListOfAllCheatStrings(cIGZString **out, uint32_t *count)
 {
 	if (*count)
 	{
@@ -317,7 +248,7 @@ uint32_t cCheatMgr::GetListOfAllCheatStrings(cIGZString **out, uint32_t *count)
 }
 
 #pragma code_seg(".text$009215A3")
-void cCheatMgr::AddHistory(uint32_t a, uint32_t b, uint32_t c, uint32_t d)
+void cGZCheatCodeManager::AddHistory(uint32_t a, uint32_t b, uint32_t c, uint32_t d)
 {
 	if (historyEnabled)
 	{
@@ -331,7 +262,7 @@ void cCheatMgr::AddHistory(uint32_t a, uint32_t b, uint32_t c, uint32_t d)
 }
 
 #pragma code_seg(".text$009215D7")
-bool cCheatMgr::SetCheatState(uint32_t id, bool state)
+bool cGZCheatCodeManager::SetCheatState(uint32_t id, bool state)
 {
 	sDate8 date;
 	if (state)
@@ -348,7 +279,7 @@ bool cCheatMgr::SetCheatState(uint32_t id, bool state)
 }
 
 #pragma code_seg(".text$009214DB")
-bool cCheatMgr::SetCheatCodeSaveData(const void *buf, uint32_t size)
+bool cGZCheatCodeManager::SetCheatCodeSaveData(const void *buf, uint32_t size)
 {
 	if (buf && size >= 4)
 	{
@@ -388,7 +319,7 @@ sCheat::sCheat(const sCheat &o) : name(o.name), id(o.id), state(o.state)
 }
 
 #pragma code_seg(".text$00921817")
-bool cCheatMgr::UnregisterCheatCode(uint32_t id)
+bool cGZCheatCodeManager::UnregisterCheatCode(uint32_t id)
 {
 	std::list<sCheat>::iterator e = cheats.end();
 	for (std::list<sCheat>::iterator it = cheats.begin(); it != e; ++it)
@@ -401,7 +332,7 @@ bool cCheatMgr::UnregisterCheatCode(uint32_t id)
 }
 
 #pragma code_seg(".text$00921B38")
-bool cCheatMgr::RegisterCheatCode(uint32_t id, const cIGZString &nm)
+bool cGZCheatCodeManager::RegisterCheatCode(uint32_t id, const cIGZString &nm)
 {
 	for (std::list<sCheat>::iterator it = cheats.begin(); it != cheats.end(); ++it)
 		if (nm.IsEqual(&it->name, true))
@@ -416,7 +347,7 @@ bool cCheatMgr::RegisterCheatCode(uint32_t id, const cIGZString &nm)
 }
 
 #pragma code_seg(".text$00920ECE")
-bool cCheatMgr::SendCheatNotifications(const cIGZString &str, uint32_t id)
+bool cGZCheatCodeManager::SendCheatNotifications(const cIGZString &str, uint32_t id)
 {
 	if (enabled)
 	{
@@ -453,7 +384,7 @@ bool cCheatMgr::SendCheatNotifications(const cIGZString &str, uint32_t id)
 }
 
 #pragma code_seg(".text$00921A6B")
-void cCheatMgr::Dtor()
+void cGZCheatCodeManager::Dtor()
 {
 	((void **)this)[0] = (void *)0xACFCD0;
 	((void **)this)[1] = (void *)0xACFC98;
@@ -474,7 +405,7 @@ void cCheatMgr::Dtor()
 }
 
 #pragma code_seg(".text$00921B02")
-cCheatMgr *cCheatMgr::SDel(unsigned flags)
+cGZCheatCodeManager *cGZCheatCodeManager::SDel(unsigned flags)
 {
 	Dtor();
 	if (flags & 1)

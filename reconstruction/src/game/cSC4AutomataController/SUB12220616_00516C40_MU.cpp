@@ -4,9 +4,9 @@
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
 #include "cISC4Occupant.h"
+#include "cCellRect.h"
 
 extern const float DAT_00b227cc_00516C40;
-struct cCellRect_00516C40 { int left, top, right, bottom; };
 extern cISC4City *gCity_00516C40;                                  // 0x00B43CEC
 class cSC4AutomataController_00516C40
 {
@@ -31,7 +31,7 @@ void cSC4AutomataController_00516C40::GetLotFacingPoint(cS3DVector3 *point) cons
 			cISC4Lot *lot = lotManager->GetOccupantLot(occupant);
 			if (lot)
 			{
-				cCellRect_00516C40 cells;
+				cCellRect cells;
 				lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(cells));
 				cS3DVector3 topLeft_00516C40(static_cast<float>(cells.left << 4), 0.0f, static_cast<float>(cells.top << 4));
 				cS3DVector3 bottomRight_00516C40(static_cast<float>((cells.right + 1) << 4), 0.0f, static_cast<float>((cells.bottom + 1) << 4));

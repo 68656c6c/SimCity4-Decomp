@@ -6,6 +6,7 @@
 #include "cS3DVector3.h"
 #include "cIGZPersistResourceManager.h"
 #include "cISC4NetworkOccupant.h"
+#include "tSolvedCell.h"
 
 #define SLOT_006278A0(n) virtual void vfn_##n();
 
@@ -23,7 +24,6 @@ public:
 	int SideMask() const { return ((((edges & 0x7070707) + 0x7070707) & 0x8080808) * 0x1020408) >> 27; }
 	uint32_t edges;
 };
-struct tSolvedCell_006278A0 { uint32_t pieceID; uint8_t rotationAndFlip; };   // bits 0-1 = quarter turns, bit 7 = flipped
 class cSC4NetworkCellInfo_006278A0
 {
 public:
@@ -105,7 +105,7 @@ public:
 	virtual void CreateNetworkOccupant_006278A0(cSC4NetworkCellInfo_006278A0 &cell, cISC4NetworkOccupant **occupant, cSC4WorldPoint_006278A0 *corners, uint32_t classID);   // +0xd8
 	SLOT_006278A0(0xdc) SLOT_006278A0(0xe0) SLOT_006278A0(0xe4) SLOT_006278A0(0xe8) SLOT_006278A0(0xec) SLOT_006278A0(0xf0) SLOT_006278A0(0xf4) SLOT_006278A0(0xf8) SLOT_006278A0(0xfc)
 	SLOT_006278A0(0x100) SLOT_006278A0(0x104) SLOT_006278A0(0x108) SLOT_006278A0(0x10c) SLOT_006278A0(0x110) SLOT_006278A0(0x114) SLOT_006278A0(0x118) SLOT_006278A0(0x11c)
-	virtual void InsertNetworkOccupant(cSC4NetworkCellInfo_006278A0 &cell, const tSolvedCell_006278A0 &solved, std::list<cISC4NetworkOccupant *> *occupants);   // +0x120
+	virtual void InsertNetworkOccupant(cSC4NetworkCellInfo_006278A0 &cell, const tSolvedCell &solved, std::list<cISC4NetworkOccupant *> *occupants);   // +0x120
 	SLOT_006278A0(0x124) SLOT_006278A0(0x128) SLOT_006278A0(0x12c) SLOT_006278A0(0x130) SLOT_006278A0(0x134) SLOT_006278A0(0x138) SLOT_006278A0(0x13c)
 	virtual void SetQuadTrianglesToDraw_006278A0(cISC4NetworkOccupant *occupant, cSC4TileEdges_006278A0 *edges);   // +0x140
 
@@ -159,9 +159,9 @@ inline float Steepness_006278A0(const cS3DVector3 &normal)
 }
 
 #pragma code_seg(".text$006278A0")
-void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A0 &cell, const tSolvedCell_006278A0 &solved, std::list<cISC4NetworkOccupant *> *occupants)
+void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A0 &cell, const tSolvedCell &solved, std::list<cISC4NetworkOccupant *> *occupants)
 {
-	uint32_t pieceID = solved.pieceID;
+	uint32_t pieceID = solved.pieceId;
 	int *structures = GetSupportStructures_006278A0(pieceID);
 	cIGZPersistResourceManager *resources = DAT_00b43ca8_006278A0;
 	cGZPersistResourceKey key;
@@ -180,7 +180,7 @@ void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A
 			{
 				hasModel = true;
 				CreateNetworkOccupant_006278A0(cell, &occupant, corners, 0x49c1a034);
-				occupant->SetQuadDraw(solved.pieceID, solved.rotationAndFlip);
+				occupant->SetQuadDraw(solved.pieceId, solved.rotation);
 				occupant->ClearNetworkFlag(0x2000000);
 				occupant->ClearNetworkFlag(0x4000000);
 				occupant->SetNetworkFlag(0x8000000);
@@ -310,15 +310,15 @@ void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A
 								uint32_t turned = edges;
 								int first = 0;
 								int second = 0;
-								if (solved.rotationAndFlip & 0x80)
+								if (solved.rotation & 0x80)
 								{
 									cSC4TileEdges_006278A0 flipped;
 									tileEdges_006278A0.GetFlipped(flipped);
 									turned = flipped.edges;
 								}
-								if (solved.rotationAndFlip & 3)
+								if (solved.rotation & 3)
 								{
-									int shift = (solved.rotationAndFlip & 3) * 8;
+									int shift = (solved.rotation & 3) * 8;
 									turned = (turned >> shift) + (turned << (32 - shift));
 								}
 								while (!(turned & 0xff) || !(turned & 0xff00))
@@ -422,7 +422,7 @@ void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A
 					}
 				}
 
-				AttachModel_006278A0(occupant, solved.pieceID, solved.rotationAndFlip, key.group, modelOffset);
+				AttachModel_006278A0(occupant, solved.pieceId, solved.rotation, key.group, modelOffset);
 				if (modelOccupant)
 					modelOccupant->Release();
 				break;
@@ -433,7 +433,7 @@ void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A
 	if (!hasModel)
 	{
 		CreateNetworkOccupant_006278A0(cell, &occupant, corners, 0);
-		occupant->SetQuadDraw(solved.pieceID, solved.rotationAndFlip);
+		occupant->SetQuadDraw(solved.pieceId, solved.rotation);
 	}
 
 	if (structures)

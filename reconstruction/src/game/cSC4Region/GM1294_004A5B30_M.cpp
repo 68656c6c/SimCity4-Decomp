@@ -2,14 +2,7 @@
 #include <string>
 #include <vector>
 #include <hash_map>
-class __declspec(novtable) cIGZString_4A5B30 { public: virtual bool QueryInterface(unsigned riid, void **pp) = 0; };
-class cRZString_4A5B30 : public cIGZString_4A5B30, public std::string {
-public:
-    cRZString_4A5B30() : rc(0) {}
-    virtual ~cRZString_4A5B30() {}
-    virtual bool QueryInterface(unsigned riid, void **pp);
-    unsigned rc;
-};
+#include "cRZString.h"
 struct LN_4A5B30 { LN_4A5B30 *next, *prev; int v; };
 struct LP_4A5B30 {
     LN_4A5B30 *node;
@@ -25,8 +18,8 @@ public:
     virtual void v0();
     char b4;
     int f8;
-    cRZString_4A5B30 sc;
-    cRZString_4A5B30 s20;
+    cRZString sc;
+    cRZString s20;
     int f34, f38, f3c;
     L_4A5B30 l40;
     std::vector<int> v44;

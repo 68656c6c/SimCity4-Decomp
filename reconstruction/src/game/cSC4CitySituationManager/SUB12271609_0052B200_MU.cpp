@@ -7,6 +7,7 @@
 #include "cIGZFramework.h"
 #include "cISC4AutomataManager.h"
 #include "cISC4Automaton.h"
+#include "cISC4Occupant.h"
 
 extern float gZeroF_0052B200;                                 // 0x00B227E0
 cIGZFramework *RZGetFramework();
@@ -55,7 +56,6 @@ private:
 	cISC4GameDataRegistry_0052B200 *registry;
 };
 class cIGZMessageTarget2;
-class cISC4Occupant : public cIGZUnknown {};
 class cISC4CitySituationAdvice_0052B200 : public cIGZUnknown
 {
 public:

@@ -18,7 +18,7 @@
 // string temporary whose destructor drops the vptr store (ctor 0x00408480)
 struct sStrCD5_008FC0F6 { virtual void V0_008FC0F6(); std::string s; uint32_t rc; sStrCD5_008FC0F6(const char *p); };
 
-// ---- cHtmlParserView_008FC0F6 model (names inferred) ----
+// ---- cHTMLDocument_008FC0F6 model (names inferred) ----
 #define FLD_008FC0F6(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx4_008FC0F6 {};

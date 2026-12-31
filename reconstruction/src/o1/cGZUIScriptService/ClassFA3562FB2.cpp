@@ -8,34 +8,12 @@
 #include "cRZUnknown.h"
 #include "cRZString.h"
 #include "cIGZSystemService.h"
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t tickCount);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;
-	int32_t servicePriority;
-	int32_t tickPriority;
-	bool running;
-};
+#include "cIFA0.h"
+#include "cIFA1.h"
+#include "cIFA2.h"
+#include "cIFA3.h"
+#include "cIFA4.h"
+#include "cRZSystemService.h"
 
 template <int N> struct Idx {};
 template <class B, int N> struct FillB : FillB<B, N - 1> { virtual void f(Idx<N>) = 0; };
@@ -52,7 +30,6 @@ struct cPropEntry { uint32_t id; void *value; };
 struct cPropBag { cPropEntry *begin; cPropEntry *end; };
 
 // the object bound at +0x34 (class 0xBA2E7953, interface 0x5A2C1570)
-struct cIFA2;
 struct cIDom : public cIGZUnknown
 {
 	virtual void SetOwner(cIFA2 *owner) = 0;   // slot 3
@@ -93,44 +70,6 @@ struct cTargetList
 	cIGZUnknown *front() const { return head->next->value; }
 	void pop_front();                          // 0x009D6185
 	void remove(cIGZUnknown *const &p);        // 0x009D74D9
-};
-
-class cIFA0 : public cIGZUnknown
-{
-public:
-	virtual bool Call(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;
-	virtual cIGZUnknown *Get(const cKey3 *key, uint32_t x, uint32_t y) = 0;
-	virtual cIGZUnknown *M5(const cKey3 *k) = 0;
-	virtual cIGZUnknown *M6(const cKey3 *k) = 0;
-	virtual cIGZUnknown *M7(const cKey3 *k) = 0;
-	virtual cIDom *GetDom() = 0;
-	virtual cIGZUnknown *GetRef5C() = 0;
-	virtual void SetRef5C(cIGZUnknown *p) = 0;
-};
-struct cIFA1 : public cIGZUnknown
-{
-public:
-	virtual bool Init(uint32_t arg) = 0;
-	virtual bool SetRef58(cIGZUnknown *p) = 0;
-};
-struct cIFA2 : public cIGZUnknown
-{
-public:
-	virtual bool Attach(cIGZUnknown *p) = 0;
-	virtual bool Detach2(cIGZUnknown *p, bool flag) = 0;
-	virtual bool S5(uint32_t a, uint32_t b) = 0;
-};
-class cIFA3 : public cIGZUnknown
-{
-public:
-	virtual bool Bind(cIGZUnknown *p, uint32_t clsid) = 0;
-	virtual bool Detach(cIGZUnknown *p, void *unused) = 0;
-	virtual bool S5(uint32_t a, uint32_t b, uint32_t c) = 0;
-};
-class cIFA4 : public cIGZUnknown
-{
-public:
-	virtual bool Event(cIGZUnknown *target, uint32_t op, cPropBag *bag) = 0;
 };
 
 class cClassFA3562FB : public cIFA0, public cIFA1, public cIFA2, public cIFA3, public cIFA4, public cRZSystemService

@@ -8,6 +8,10 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cClass2A316C02.h"
+#include "cClassCA316C55.h"
+#include "cGimexLock.h"
+#include "cRZPathParts.h"
 
 // the image object held by the classes
 class cIGimexImage : public cIGZUnknown
@@ -25,83 +29,11 @@ public:
 	virtual void GetInfo(unsigned *flags, unsigned *a, unsigned *b);
 };
 
-// cRZCriticalSection Lock/Unlock on the global lock, called directly
-struct cGimexLock
-{
-	uint32_t Enter();   // 0x00930B35
-	uint32_t Leave();   // 0x00930B6D
-};
 extern cGimexLock GIMEX_LOCK;   // 0x00B625A4
 
 // Gimex library entry points (stdcall)
 void __stdcall GimexSelect(void *handle);                                  // 0x00A05580
 void *__stdcall GimexAttach(unsigned x, int z);                            // 0x00A055B0
-
-class cClass2A316C02 : public cIGZUnknown
-{
-public:
-	cClass2A316C02();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool InitFromCodec(cIGZUnknown *x);
-	virtual bool SetImage(cIGimexImage *img);
-	virtual bool Attach(unsigned a, unsigned b);
-	virtual bool SetMode(int mode, unsigned x);
-	virtual unsigned Query(unsigned x);
-	virtual bool Call3(unsigned a, unsigned b, unsigned c);
-	virtual bool FreeBuffer(void *p);
-	virtual bool Close();
-	virtual ~cClass2A316C02() {}
-	virtual void Destroy();
-
-	bool OpenInner(void **out);
-
-protected:
-	cIGimexImage *image;   // +0x04
-	bool opened;           // +0x08
-	void *handle;          // +0x0C
-	void *aux;             // +0x10
-	uint32_t refCount;     // +0x14
-};
-
-class cClassCA316C55 : public cIGZUnknown
-{
-public:
-	cClassCA316C55();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool InitFromCodec(cIGZUnknown *x);
-	virtual bool SetImage(cIGimexImage *img);
-	virtual bool Attach(unsigned a, unsigned b);
-	virtual bool SetMode(int mode, unsigned x);
-	virtual bool Call3(unsigned a, unsigned b, unsigned c);
-	virtual bool Close();
-	virtual ~cClassCA316C55() {}
-	virtual void Destroy();
-
-	bool OpenInner(unsigned x);
-
-protected:
-	cIGimexImage *image;   // +0x04
-	bool opened;           // +0x08
-	void *aux2;            // +0x0C
-	void *handle;          // +0x10
-	uint32_t refCount;     // +0x14
-};
-
-class cRZPathParts
-{
-public:
-	cRZPathParts(const cRZString &path);   // 0x0091C2C5
-	~cRZPathParts();                       // 0x0043AF80
-	const cRZString &GetExtension();       // 0x0091C31F
-protected:
-	cRZString drive, directory, name, extension, full;
-};
 
 unsigned __stdcall GimexCurrent();            // 0x00A055A0
 int __stdcall GimexScore(cIGimexImage *img);  // 0x00A05420

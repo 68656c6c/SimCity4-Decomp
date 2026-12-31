@@ -5,7 +5,7 @@
 // Open: the function in slots 20, 21 may return nothing; the result here is the one of gzcom-dll.
 #include "gzcom.h"
 
-class SC4Percentage;
+struct SC4Percentage;
 
 class cISC4Demand : public cIGZUnknown
 {

@@ -27,6 +27,7 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZWinCombo.h"
 #include "cIGZWinTextEdit.h"
+#include "cStrList.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -34,7 +35,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -89,33 +89,9 @@ public:
 };
 cIGZDrawSvcC_009CF6EC *RZGetDrawSvcC_009CF6EC();   // 0x00913C72
 
-struct cStrAlloc_009CF6EC { cStrAlloc_009CF6EC() {} };
-struct cStrNode_009CF6EC;
-struct cStrIter_009CF6EC
-{
-	cStrIter_009CF6EC() {}
-	cStrIter_009CF6EC(cStrNode_009CF6EC *n) : node(n) {}
-	cStrIter_009CF6EC(const cStrIter_009CF6EC &o) : node(o.node) {}
-	cStrNode_009CF6EC *node;
-};
-struct cStrList_009CF6EC
-{
-	cStrList_009CF6EC(const cStrAlloc_009CF6EC &alloc = cStrAlloc_009CF6EC());   // 0x0043AEF0 (a list of cRZString)
-	~cStrList_009CF6EC();   // 0x0043AF20
-	void pop_front();   // 0x004974C0
-	cStrIter_009CF6EC erase(cStrIter_009CF6EC it);   // 0x00456AB0
-	void erase_range_009CF6EC(cStrIter_009CF6EC first, cStrIter_009CF6EC &last);   // 0x007B6F80
-	cStrIter_009CF6EC erase2_009CF6EC(cStrIter_009CF6EC first, cStrIter_009CF6EC last);   // 0x007B6F80
-	cStrIter_009CF6EC begin();
-	cStrIter_009CF6EC end();
-	void push_front(const cRZString &s);   // 0x0091B32D
-	cStrIter_009CF6EC insert(cStrIter_009CF6EC pos, const cRZString &s);   // 0x00457250
-	void push_back(const cRZString &s);   // 0x004580E0
-	void *node;
-};
-struct cStrNode_009CF6EC { cStrNode_009CF6EC *next; cStrNode_009CF6EC *prev; };
-inline cStrIter_009CF6EC cStrList_009CF6EC::begin() { return cStrIter_009CF6EC(((cStrNode_009CF6EC *)node)->next); }
-inline cStrIter_009CF6EC cStrList_009CF6EC::end() { return cStrIter_009CF6EC((cStrNode_009CF6EC *)node); }
+struct cStrNode;
+inline cStrIter cStrList::begin() { return cStrIter(((cStrNode *)node)->next); }
+inline cStrIter cStrList::end() { return cStrIter((cStrNode *)node); }
 
 void __cdecl ComboDrawArrow_009CF6EC(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, uint32_t a, uint32_t b);   // 0x008D9900
 class cBaseTEX_009CF6EC
@@ -230,48 +206,48 @@ public:
 	virtual bool do_drop_down_009CF6EC();   // 0x009CF3C8
 	virtual bool send_combo_changed_msg_009CF6EC();
 	virtual cIGZWin *AsIGZWin();   // 0x0095BA6F
-	virtual cIGZUnknown *GetLineInput_009CF6EC();   // 0x0092EC14
-	virtual cIGZWinTextEdit *GetTextEdit_009CF6EC();
-	virtual void SetFlag(uint32_t flags);
-	virtual void SetFlags_009CF6EC(uint32_t flags);
-	virtual void ClearFlag_009CF6EC(uint32_t flags);
-	virtual uint32_t IsFlagSet_009CF6EC(uint32_t flag);   // 0x00999055
-	virtual uint32_t GetFlags_009CF6EC();   // 0x009D7E63
-	virtual void SetFont_009CF6EC(cIGZUnknown *font);
-	virtual bool SetFontColor_009CF6EC(int32_t index, uint32_t color);
-	virtual bool GetFontColor_009CF6EC(int32_t index, uint32_t *color);
-	virtual uint32_t GetFontColor_009CF6EC(int32_t index);
-	virtual bool ClearFontColor_009CF6EC(int32_t index);
-	virtual bool SetHighlightColor_009CF6EC(uint32_t color);
-	virtual bool GetHighlightColor_009CF6EC(uint32_t *color);
-	virtual bool SetHighlightFillAlpha_009CF6EC(float alpha);
-	virtual bool GetHighlightFillAlpha_009CF6EC(float *alpha);
-	virtual bool GetEditable_009CF6EC();
-	virtual bool SetEditable_009CF6EC(bool editable);
-	virtual bool SetDropDownOutlineColor_009CF6EC(uint32_t color);
-	virtual bool GetDropDownOutlineColor_009CF6EC(uint32_t *color);
+	virtual cIGZWinTextEdit *GetLineInput();   // 0x0092EC14
+	virtual cIGZWinTextEdit *GetTextEdit();
+	virtual void SetFlag(int32_t flags);
+	virtual void SetFlags(int32_t flags);
+	virtual void ClearFlag(int32_t flags);
+	virtual bool IsFlagSet(int32_t flag);   // 0x00999055
+	virtual int32_t GetFlags();   // 0x009D7E63
+	virtual void SetFont(cIGZFont *font);
+	virtual bool SetFontColor(int32_t index, uint32_t color);
+	virtual uint32_t GetFontColor(int32_t) const;
+	virtual bool GetFontColor(int32_t index, uint32_t &color) const;
+	virtual void ClearFontColor(int32_t index);
+	virtual bool SetHighlightColor(uint32_t color);
+	virtual bool GetHighlightColor(uint32_t &color) const;
+	virtual bool SetHighlightFillAlpha(float alpha);
+	virtual bool GetHighlightFillAlpha(float &alpha) const;
+	virtual bool GetEditable() const;
+	virtual bool SetEditable(bool editable);
+	virtual bool SetDropDownOutlineColor(uint32_t color);
+	virtual bool GetDropDownOutlineColor(uint32_t &color) const;
 	virtual bool RemoveString(int32_t index);
-	virtual bool vfn_0x64_009CF6EC(cIGZString *text, int32_t *index);
-	virtual void RemoveAllStrings_009CF6EC();
-	virtual bool InsertString_009CF6EC(cIGZString *text, int32_t index);
-	virtual bool SetSelection_009CF6EC(int32_t index, bool notify);
-	virtual bool GetSelection_009CF6EC(int32_t *index, cIGZString *text);
-	virtual int32_t GetSelection_009CF6EC();
-	virtual bool GetStringFromIndex_009CF6EC(int32_t index, cIGZString *text);
-	virtual bool GetIndexFromString_009CF6EC(int32_t *index, cIGZString *text);
-	virtual bool SetComboDownArrow_009CF6EC(cIGZUnknown *image, const cRZRect *rect);
-	virtual bool GetComboDownArrow_009CF6EC(cIGZUnknown **image, cRZRect *rect);
-	virtual bool SetComboDownColor_009CF6EC(int32_t value);
-	virtual bool GetComboDownColor_009CF6EC(int32_t *value);
-	virtual bool SetBtnGutter_009CF6EC(int8_t value);
-	virtual bool GetBtnGutter_009CF6EC(int8_t *value);
-	virtual bool SetTextGutters_009CF6EC(int8_t x, int8_t y);
-	virtual bool GetTextGutters_009CF6EC(int8_t *x, int8_t *y);
-	virtual bool GetMinMaxInfo(int32_t *info);
+	virtual bool RemoveString(const cIGZString &);
+	virtual void RemoveAllStrings();
+	virtual bool InsertString(const cIGZString &text, int32_t index);
+	virtual bool SetSelection(int32_t index, bool notify);
+	virtual int32_t GetSelection() const;
+	virtual bool GetSelection(int32_t &index, cIGZString &text) const;
+	virtual bool GetStringFromIndex(int32_t index, cIGZString &text) const;
+	virtual bool GetIndexFromString(int32_t &index, const cIGZString &text) const;
+	virtual bool SetComboDownArrow(cIGZBuffer *image, const cRZRect *rect);
+	virtual bool GetComboDownArrow(cIGZBuffer *&image, cRZRect &rect) const;
+	virtual bool SetComboDownColor(uint32_t value);
+	virtual bool GetComboDownColor(uint32_t &value) const;
+	virtual bool SetBtnGutter(int8_t value);
+	virtual bool GetBtnGutter(int8_t &value) const;
+	virtual bool SetTextGutters(int8_t x, int8_t y);
+	virtual bool GetTextGutters(int8_t &x, int8_t &y) const;
+	virtual bool GetMinMaxInfo(cRZRect &info);
 
 protected:
 	uint32_t flags;                // +0xDC
-	cStrList_009CF6EC stringList;           // +0xE0 (the std::list of strings)
+	cStrList stringList;           // +0xE0 (the std::list of strings)
 	int32_t selection;             // +0xE4
 	bool locked;                   // +0xE8
 	uint8_t pad1[3];
@@ -318,7 +294,7 @@ bool cGZWinCombo_009CF6EC::RemoveString(int32_t index)
     }
     else
     {
-        for (cStrIter_009CF6EC it = stringList.begin(); it.node != (cStrNode_009CF6EC *)stringList.node; it.node = it.node->next)
+        for (cStrIter it = stringList.begin(); it.node != (cStrNode *)stringList.node; it.node = it.node->next)
         {
             if (i == index)
             {

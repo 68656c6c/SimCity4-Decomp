@@ -12,19 +12,11 @@
 #include <string>
 #include <locale.h>
 #include <mbctype.h>
+#include "cIGZLanguageUtility.h"
+#include "cRZLanguageUtility.h"
+#include "sLangSet.h"
 
 struct sLangNode;
-struct sLangIt { sLangNode *node; };
-struct sLangInsRes { sLangIt it; bool inserted; };
-struct sLangSet {
-	sLangNode *header;
-	uint32_t count;
-	uint32_t pad;
-	~sLangSet();                                         // 0x0065E7C0
-	sLangNode *find(const uint32_t &key);                   // 0x0094C8F5
-	sLangInsRes insert_unique(const uint32_t &key);      // 0x0065E900
-	uint32_t erase(const uint32_t &key);                 // 0x00927FD8
-};
 
 void __cdecl RZSTLFree(void *p);   // 0x0090CF63
 struct sTmpStr158 {
@@ -47,8 +39,6 @@ struct sBStr158 {
 	uint32_t pad[4];
 	sBStr158 &Assign(const sTmpStr158 *src);   // 0x00424380
 };
-
-class cIGZLanguageUtility;
 
 class cIGZSystemService : public cIGZUnknown
 {
@@ -91,38 +81,6 @@ protected:
 	int32_t servicePriority;   // +0x10
 	int32_t tickPriority;      // +0x14
 	bool running;              // +0x18
-};
-
-class cIGZLanguageUtility : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool GetDayName(uint8_t dayOfWeek, cIGZString& outString) = 0;
-	virtual bool GetAbbrDayName(uint8_t dayOfWeek, cIGZString& outString) = 0;
-	virtual bool GetMonthName(uint8_t month, cIGZString& outString) = 0;
-	virtual bool GetAbbrMonthName(uint8_t month, cIGZString& outString) = 0;
-	virtual bool MakeTimeString(int32_t hour, int32_t minute, int32_t second, cIGZString& outString) = 0;
-	virtual bool MakeDateString(int32_t month, int32_t day, uint32_t year, cIGZString& outString, uint32_t dateFormat) = 0;
-	virtual bool GetCurrencySymbol(cIGZString& outString) = 0;
-	virtual bool DoesCurrencySymbolPrecedeAmount() = 0;
-	virtual bool IsSpaceBetweenCurrencySymbolAndAmount() = 0;
-	virtual bool GetThousandSeparator(cIGZString& outString) = 0;
-	virtual bool GetDecimalSeparator(cIGZString& outString) = 0;
-	virtual bool MakeMoneyString(int64_t value, cIGZString& outString, cIGZString const* currencySymbol) = 0;
-	virtual bool MakeFormattedMoneyString(double value, cIGZString& outString, cIGZString const& format, cIGZString const* currencySymbol) = 0;
-	virtual bool MakeNumberString(int64_t value, cIGZString& outString) = 0;
-	virtual bool MakeFormattedNumberString(double value, cIGZString& outString, cIGZString const& format) = 0;
-	virtual void ConvertToLowerCase(cIGZString const& source, cIGZString& dest) = 0;
-	virtual void ConvertToUpperCase(cIGZString const& source, cIGZString& dest) = 0;
-	virtual int32_t CompareStrings(cIGZString const& s1, cIGZString const& s2, bool caseSensitive) = 0;
-	virtual int32_t GetCharacterSetFromLanguage() = 0;
-	virtual bool DoesLanguageUseCharacterSet(int32_t charSet) = 0;
-	virtual bool GetLanguageRoadDrivingSide() = 0;
-	virtual uint32_t GetMeasurementSystem() = 0;
-	virtual bool AreFirstAndLastNamesReversed() = 0;
-	virtual uint32_t DoesLanguageUseInputMethodEditing() = 0;
-	virtual bool DoesLanguageUseMultiByteCharacters() = 0;
 };
 
 class cIGZLanguageManager : public cIGZUnknown
@@ -181,54 +139,6 @@ public:
 	virtual bool ConvertMoneyFromBaseToLocale(int64_t unknown1, int64_t* unknown2, uint32_t unknown3) = 0;
 	virtual bool ConvertMoneyFromLocaleToLocale(int32_t value, uint32_t from, int32_t* out, uint32_t to) = 0;
 	virtual bool ConvertMoneyFromLocaleToLocale(int64_t value, uint32_t from, int64_t* out, uint32_t to) = 0;
-};
-
-class cRZLanguageUtility : public cIGZLanguageUtility
-{
-public:
-	cRZLanguageUtility();      // 0x0092847C
-	virtual ~cRZLanguageUtility();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool GetDayName(uint8_t dayOfWeek, cIGZString& outString);
-	virtual bool GetAbbrDayName(uint8_t dayOfWeek, cIGZString& outString);
-	virtual bool GetMonthName(uint8_t month, cIGZString& outString);
-	virtual bool GetAbbrMonthName(uint8_t month, cIGZString& outString);
-	virtual bool MakeTimeString(int32_t hour, int32_t minute, int32_t second, cIGZString& outString);
-	virtual bool MakeDateString(int32_t month, int32_t day, uint32_t year, cIGZString& outString, uint32_t dateFormat);
-	virtual bool GetCurrencySymbol(cIGZString& outString);
-	virtual bool DoesCurrencySymbolPrecedeAmount();
-	virtual bool IsSpaceBetweenCurrencySymbolAndAmount();
-	virtual bool GetThousandSeparator(cIGZString& outString);
-	virtual bool GetDecimalSeparator(cIGZString& outString);
-	virtual bool MakeMoneyString(int64_t value, cIGZString& outString, cIGZString const* currencySymbol);
-	virtual bool MakeFormattedMoneyString(double value, cIGZString& outString, cIGZString const& format, cIGZString const* currencySymbol);
-	virtual bool MakeNumberString(int64_t value, cIGZString& outString);
-	virtual bool MakeFormattedNumberString(double value, cIGZString& outString, cIGZString const& format);
-	virtual void ConvertToLowerCase(cIGZString const& source, cIGZString& dest);
-	virtual void ConvertToUpperCase(cIGZString const& source, cIGZString& dest);
-	virtual int32_t CompareStrings(cIGZString const& s1, cIGZString const& s2, bool caseSensitive);
-	virtual int32_t GetCharacterSetFromLanguage();
-	virtual bool DoesLanguageUseCharacterSet(int32_t charSet);
-	virtual bool GetLanguageRoadDrivingSide();
-	virtual uint32_t GetMeasurementSystem();
-	virtual bool AreFirstAndLastNamesReversed();
-	virtual uint32_t DoesLanguageUseInputMethodEditing();
-	virtual bool DoesLanguageUseMultiByteCharacters();
-	virtual void SetLanguage(uint32_t languageID);
-	virtual void SetCountry(uint32_t countryID);
-
-protected:
-	uint32_t refCount;      // +0x04
-	uint32_t language;      // +0x08
-	uint32_t country;       // +0x0C
-	uint8_t initialized;    // +0x10
-	sBStr158 currencySymbol;   // +0x14
 };
 
 class cRZLanguageManager : public cIGZLanguageManager, public cRZSystemService

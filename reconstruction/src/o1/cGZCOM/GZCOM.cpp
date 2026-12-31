@@ -9,24 +9,12 @@
 #include "cRZCriticalSection.h"
 #include "cRZRandom.h"
 #include "cIGZFramework.h"
+#include "cRZCOMDllDirector.h"
 
 class cIGZCOM;
 cIGZFramework *RZGetFramework();          // 0x008793EC
-class cRZCOMDllDirector;
 cRZCOMDllDirector *RZGetCOMDllDirector();  // 0x0087B212
 void RZGetModulePath(cRZString &path);     // 0x00912467
-
-class cRZCOMDllDirector
-{
-public:
-	virtual void Unused00();
-	virtual void Unused01();
-	virtual void Unused02();
-	virtual bool InitializeCOM(cIGZCOM *com, const cIGZString &libraryPath);
-	virtual void Unused04();
-	virtual void Unused05();
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);
-};
 
 class cRZDate
 {

@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E2DB0 { int t; std::string a; std::string b; float x, y, z; };
-extern std::vector<P_007E2DB0> DAT_00b4e3bc;
-struct K_007E2DB0 { K_007E2DB0(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E2DB0")
-K_007E2DB0::K_007E2DB0()
+template <> tPropertyDescription<kFloatProperties, 10>::tPropertyDescription()
 {
-    P_007E2DB0 e;
-    e.t = 0xa;
-    e.a = "kRenderModelThresholdScroll";
-    e.x = 40.0f; e.y = 0; e.z = 0;
-    DAT_00b4e3bc.push_back(e);
+	tNumberProperty property;
+	property.id = 0xa;
+	property.name = "kRenderModelThresholdScroll";
+	property.value.real = 40.0f;
+	property.field_0x20.real = 0;
+	property.field_0x24.real = 0;
+	gFloatProperties.push_back(property);
 }
 #pragma code_seg()

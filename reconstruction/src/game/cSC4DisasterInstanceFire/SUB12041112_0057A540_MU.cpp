@@ -2,8 +2,8 @@
 #include <list>
 #include <stddef.h>
 #include <new>
+#include "gzcom.h"
 typedef unsigned int u32_57A5_0057A540;
-struct IUnk57A5_0057A540 { virtual bool QueryInterface(u32_57A5_0057A540, void**); virtual u32_57A5_0057A540 AddRef(); virtual u32_57A5_0057A540 Release(); };
 struct Sa57A5_0057A540 { virtual void s0_0057A540(); virtual void s1(); virtual void s2(); virtual void s3_0057A540(); virtual void s4_0057A540();
     virtual int Create(u32_57A5_0057A540 clsid, u32_57A5_0057A540 iid, void *out); };
 struct Sb57A5_0057A540 { virtual void s0_0057A540(); virtual void s1(); virtual void s2(); virtual void *Alloc(int n); virtual void Free(void *p); };
@@ -43,7 +43,7 @@ public:
 };
 template <class T, class U> inline bool operator==(const A57A5_0057A540<T> &, const A57A5_0057A540<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const A57A5_0057A540<T> &, const A57A5_0057A540<U> &) { return false; }
-typedef std::list<IUnk57A5_0057A540 *, A57A5_0057A540<IUnk57A5_0057A540 *> > L57A5_0057A540;
+typedef std::list<cIGZUnknown *, A57A5_0057A540<cIGZUnknown *> > L57A5_0057A540;
 
 struct Node57A5_0057A540 { int color; Node57A5_0057A540 *parent; Node57A5_0057A540 *left; Node57A5_0057A540 *right; };
 struct Tree57A5_0057A540 {
@@ -101,9 +101,9 @@ extern MsgServ57A5_0057A540 *g_MsgServ57A5_0057A540;   // 0x00B43CCC
 extern int g_b21638_57A5, g_b2163c_57A5_0057A540;
 
 struct Fire57A5_0057A540 : B0_57A5_0057A540, B8_57A5_0057A540, BC_57A5_0057A540, B10_57A5_0057A540 {
-    IUnk57A5_0057A540 *m14;            // +0x14
+    cIGZUnknown *m14;            // +0x14
     char pad_0x18[0x48 - 0x18];
-    IUnk57A5_0057A540 *m48;            // +0x48
+    cIGZUnknown *m48;            // +0x48
     char pad_0x4c[0xc5 - 0x4c];
     bool active;              // +0xc5
     char pad_0xc6[0xe0 - 0xc6];
@@ -130,7 +130,7 @@ bool Fire57A5_0057A540::Shutdown()
         sim->RemoveSim(this);
         if (m48)
         {
-            IUnk57A5_0057A540 *p = m48;
+            cIGZUnknown *p = m48;
             m48 = 0;
             p->Release();
         }

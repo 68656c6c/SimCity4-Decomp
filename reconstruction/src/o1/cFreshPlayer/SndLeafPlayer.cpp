@@ -4,7 +4,7 @@
 // 0x009489AE): the leaf implementation of interface 0xDC1CF595 (vtable
 // 0x00AD4B48, 37 interface slots and 28 of its own) that cClassBDDA72DD
 // manages. It owns a 64x64 grid of cell objects built from a 0x4048-byte
-// data record (cClass5C1CF5A3), a listener position and radius, a volume
+// data record (cFreshScore), a listener position and radius, a volume
 // (0..0x400) with a fader thread object, and the same 3x3 grid settings as
 // cClassBDDA72DD. Its +4 interface (vtable 0x00AD4B34) is the tick target it
 // registers with the 0x23CECBA0 service while started. A static critical
@@ -23,6 +23,13 @@
 #include "cIGZPersistDBSegment.h"
 #include "cIGZPersistDBSerialRecord.h"
 #include "cIGZPersistResourceManager.h"
+#include "cIBDDA72DDTarget.h"
+#include "cFreshScore.h"
+#include "cBDDA72DDPos.h"
+#include "cIBDDA72DDCell.h"
+#include "cBDDA72DDCellSide.h"
+#include "cBDDA72DDCellObj.h"
+#include "cGZPersistResourceKey.h"
 
 #pragma intrinsic(memset)
 
@@ -114,12 +121,6 @@ private:
 	uint8_t data[0x24];
 };
 
-struct cBDDA72DDPos
-{
-	int32_t y;
-	int32_t x;
-};
-
 // one entry of the data record's grid
 struct cBDDA72DDCellData
 {
@@ -135,114 +136,6 @@ extern int32_t gBDDA72DDChanceTable[21];   // 0x00B16F30
 
 // the data record (constructor 0x0094585F, 0x4048 bytes)
 class cIGZFile;
-
-class cClass5C1CF5A3 : public cIGZUnknown
-{
-public:
-	cClass5C1CF5A3();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual cBDDA72DDCellData *GetCellData(int32_t x, int32_t y, uint32_t);
-	virtual ~cClass5C1CF5A3();
-	bool Read(cIGZFile &file);   // 0x00946A79
-	bool Load(cRZString path);   // 0x00946B30
-	uint32_t pad04;
-	uint32_t volume;        // +0x08
-	int32_t snap;           // +0x0C
-	int32_t value10;        // +0x10
-	int32_t value14;        // +0x14
-	int32_t value18;        // +0x18
-	int32_t value1C;        // +0x1C
-	uint32_t radiusX;       // +0x20
-	uint32_t radiusY;       // +0x24
-	int32_t width;          // +0x28
-	int32_t height;         // +0x2C
-	uint32_t value30;       // +0x30
-	int32_t value34;        // +0x34
-	uint32_t pad38[2];
-	uint32_t x;             // +0x40
-	uint32_t y;             // +0x44
-	cBDDA72DDCellData *cells[64][64];   // +0x48
-};
-
-// the cell object (constructor 0x009458D6, 0x5C bytes)
-class cIBDDA72DDCell : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void SetData(cBDDA72DDCellData *data) = 0;   // +0x10
-	virtual void Start() = 0;                            // +0x14
-	virtual void Update() = 0;                           // +0x18
-	virtual void Stop() = 0;                             // +0x1C
-	virtual void Unused08() = 0;
-	virtual void SetVolume(uint32_t volume) = 0;         // +0x24
-	virtual bool Check() = 0;                            // +0x28
-	virtual bool IsPlaying() = 0;                        // +0x2C
-	virtual bool IsBlocked() = 0;                        // +0x30
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void SetFlag(bool flag) = 0;                 // +0x3C
-	virtual void SetValues(int32_t a, int32_t b, int32_t c) = 0;   // +0x40
-	virtual void SetRange(int32_t a, int32_t b) = 0;     // +0x44
-	virtual void SetValue48(uint32_t value) = 0;         // +0x48
-};
-
-class cBDDA72DDCellSide
-{
-public:
-	virtual void Unused00();
-	virtual void Unused01();
-	virtual void Unused02();
-	virtual void Unused03();
-	virtual void Unused04();
-	virtual void Unused05();
-	virtual void Unused06();
-	virtual ~cBDDA72DDCellSide();
-};
-
-class cBDDA72DDCellObj : public cIBDDA72DDCell, public cBDDA72DDCellSide
-{
-public:
-	cBDDA72DDCellObj(cClass3C1CF59E *owner);
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Unused03();
-	virtual void SetData(cBDDA72DDCellData *data);
-	virtual void Start();
-	virtual void Update();
-	virtual void Stop();
-	virtual void Unused08();
-	virtual void SetVolume(uint32_t volume);
-	virtual bool Check();
-	virtual bool IsPlaying();
-	virtual bool IsBlocked();
-	virtual void Unused13();
-	virtual void Unused14();
-	virtual void SetFlag(bool flag);                 // +0x3C
-	virtual void SetValues(int32_t a, int32_t b, int32_t c);   // +0x40
-	virtual void SetRange(int32_t a, int32_t b);     // +0x44
-	virtual void SetValue48(uint32_t value);         // +0x48
-	uint8_t pad08[0x1C];
-	cBDDA72DDCellData *cellData;   // +0x24
-	uint8_t pad28[5];
-	bool flag2D;            // +0x2D
-	uint8_t pad2E[0x2E];
-};
-
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey() : a(0), b(0), c(0) {}
-	cGZPersistResourceKey &operator=(const cGZPersistResourceKey &o)
-	{
-		a = o.a;
-		b = o.b;
-		c = o.c;
-		return *this;
-	}
-	int32_t a, b, c;
-};
 
 class cIGZFile : public cIGZUnknown
 {
@@ -285,7 +178,7 @@ public:
 	virtual bool LoadFromId(const cGZPersistResourceKey &key) = 0;
 	virtual bool Init() = 0;
 	virtual bool Load(const cIGZString &path, uint32_t key) = 0;
-	virtual cClass5C1CF5A3 *GetData(uint32_t key) = 0;
+	virtual cFreshScore *GetData(uint32_t key) = 0;
 	virtual bool Shutdown() = 0;
 	virtual bool Start() = 0;
 	virtual bool IsStarted() = 0;
@@ -318,12 +211,6 @@ public:
 	virtual void SetObject4140(cIGZUnknown *object) = 0;
 };
 
-class cIBDDA72DDTarget : public cIGZUnknown
-{
-public:
-	virtual void OnTick(uint32_t) = 0;
-};
-
 class cClass3C1CF59E : public cIDC1CF595, public cIBDDA72DDTarget
 {
 public:
@@ -336,7 +223,7 @@ public:
 	virtual bool LoadFromId(const cGZPersistResourceKey &key);
 	virtual bool Init();
 	virtual bool Load(const cIGZString &path, uint32_t key);
-	virtual cClass5C1CF5A3 *GetData(uint32_t key);
+	virtual cFreshScore *GetData(uint32_t key);
 	virtual bool Shutdown();
 	virtual bool Start();
 	virtual bool IsStarted();
@@ -374,7 +261,7 @@ public:
 	virtual ~cClass3C1CF59E();
 	virtual bool LoadPath(const cIGZString &path);
 	virtual bool LoadFile(const cRZString &directory, const cRZString &name);
-	virtual bool SetDataAndName(cClass5C1CF5A3 *data, const cRZString &name);
+	virtual bool SetDataAndName(cFreshScore *data, const cRZString &name);
 	virtual bool StartWithVolume(uint32_t volume);
 	virtual void StopFade();
 	virtual bool SetVolumeUnlocked(uint32_t volume);
@@ -415,7 +302,7 @@ protected:
 	cRZRandom *random;                      // +0x10
 	uint32_t volume;                        // +0x14
 	cRZTimer *timer;                        // +0x18
-	cClass5C1CF5A3 *data;                   // +0x1C
+	cFreshScore *data;                   // +0x1C
 	bool started;                           // +0x20
 	bool flag21;                            // +0x21
 	uint32_t value24;                       // +0x24
@@ -1152,7 +1039,7 @@ void cClass3C1CF59E::SetObject4140(cIGZUnknown *object)
 }
 
 #pragma code_seg(".text$00948B7F")
-cClass5C1CF5A3 *cClass3C1CF59E::GetData(uint32_t)
+cFreshScore *cClass3C1CF59E::GetData(uint32_t)
 {
 	return data;
 }
@@ -1216,7 +1103,7 @@ bool cClass3C1CF59E::Load(const cIGZString &path, uint32_t)
 }
 
 #pragma code_seg(".text$00948E0B")
-bool cClass3C1CF59E::SetDataAndName(cClass5C1CF5A3 *newData, const cRZString &newName)
+bool cClass3C1CF59E::SetDataAndName(cFreshScore *newData, const cRZString &newName)
 {
 	cRZCriticalSectionHolder lock(sLock);
 	data = newData;
@@ -1343,8 +1230,8 @@ bool cClass3C1CF59E::LoadFromId(const cGZPersistResourceKey &key)
 				if (record->QueryInterface(0xC56B8F08, (void **)&serialRecord))
 				{
 					cGZDBSerialRecordAsIGZFile file(serialRecord);
-					data = new cClass5C1CF5A3;
-					result = data->Read(file);
+					data = new cFreshScore;
+					result = data->LoadScore(file);
 					file.Close();
 					serialRecord->Release();
 				}

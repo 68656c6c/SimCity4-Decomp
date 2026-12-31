@@ -20,6 +20,7 @@
 #include "cIGZWinMgr.h"
 #include "cRZTimer.h"
 #include "models/RZSysServPtr.h"
+#include "cAccelItemF.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -27,7 +28,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -71,24 +71,6 @@ class cTickMsgSvcA : public cIGZUnknown { public: virtual void s3() = 0; virtual
 cTickMsgSvcA *RZGetTickMsgSvc();   // 0x00913B97
 
 typedef void (*AccelCallback)(uint32_t a, uint32_t b);
-class cAccelItemF
-{
-public:
-	cAccelItemF(uint32_t a1, cIGZUnknown *a2, cIGZUnknown *a3, uint32_t a4, uint32_t a5, uint32_t a6,
-		uint32_t a7, uint32_t a8, const cGZMessage *a9, AccelCallback a10, uint32_t a11);   // 0x009D60CD
-	virtual ~cAccelItemF();   // 0x009D603B (0x009D6169 deleting)
-
-	uint32_t f04, f08;
-	cIGZUnknown *u1;     // +0x0C
-	cIGZUnknown *u2;     // +0x10
-	int32_t f14, f18, f1C, f20;
-	uint32_t f24, f28, f2C, f30;
-	cGZMessage msg;      // +0x34
-	AccelCallback cb;    // +0x44
-	uint32_t cbData;     // +0x48
-	int32_t Right() const { return f1C; }
-};
-
 
 int __cdecl Fn9106A9(const char *text, uint32_t len, int encoding);   // 0x009106A9
 int __cdecl Fn940DA8();   // 0x00940DA8

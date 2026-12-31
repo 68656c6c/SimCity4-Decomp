@@ -1,15 +1,15 @@
+#include "gzcom.h"
 //@@block 006AA300
 void __cdecl RZSTLFree_006AA300_006AA300(void *p);
-struct IRef_006AA300_006AA300 { virtual void s0_006AA300(); virtual int AddRef(); virtual int Release(); };
-struct Obj_006AA300_006AA300 : IRef_006AA300_006AA300 {
+struct Obj_006AA300_006AA300 : cIGZUnknown {
     char pad_0xad4[4];
     bool init;                   // +0x8
     char pad_0x9[0x60 - 9];
-    IRef_006AA300_006AA300 *m60;          // +0x60
+    cIGZUnknown *m60;          // +0x60
 };
 struct NodeB_006AA300_006AA300 { int color; NodeB_006AA300_006AA300 *parent; NodeB_006AA300_006AA300 *left; NodeB_006AA300_006AA300 *right; };
 struct NodeA_006AA300_006AA300 : NodeB_006AA300_006AA300 { unsigned key; Obj_006AA300_006AA300 *obj; };
-struct NodeS_006AA300_006AA300 : NodeB_006AA300_006AA300 { IRef_006AA300_006AA300 *p; };
+struct NodeS_006AA300_006AA300 : NodeB_006AA300_006AA300 { cIGZUnknown *p; };
 __forceinline NodeB_006AA300_006AA300 *next_006AA300_006AA300(NodeB_006AA300_006AA300 *x)
 {
     if (x->right != 0) {
@@ -87,7 +87,7 @@ bool Mgr_006AA300_006AA300::Shutdown()
             {
                 bool *ps_init = &o->init;
                 *ps_init = false;
-                IRef_006AA300_006AA300 *p = o->m60;
+                cIGZUnknown *p = o->m60;
                 if (p)
                 {
                     o->m60 = 0;

@@ -3,30 +3,11 @@
 #include <list>
 #include <string>
 #include "cRZString.h"
+#include "cRZIniFile.h"
 // codegen-only: the game's library copies char * ranges byte by byte (see its out-of-line range
 // constructor at 0x00408420) and only const char * ranges with memmove (0x00407FA0).
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
-typedef unsigned int uint32_t;
 
-class cIGZFile : public cIGZUnknown
-{
-};
-class cRZIniFile_0074C800
-{
-public:
-	cRZIniFile_0074C800(cIGZFile *file);                                             // 0x0091CF46
-	virtual ~cRZIniFile_0074C800();                                                  // 0x0091CDE3
-	virtual void SetPath(const cRZString &path);
-	virtual cIGZFile *GetFile_0074C800() const;
-	virtual bool SetFile_0074C800(cIGZFile *file);
-	virtual bool Close();
-	virtual void vfn_0x14_0074C800();
-	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);   // +0x18, 0x0091CBB3
-	bool EnumEntries_0074C800(const cRZString &section, void (*callback)(const cRZString &key, const cRZString &value, void *context), void *context);   // 0x0091D91C
-
-private:
-	unsigned char pad_0x04[0x3c - 0x04];
-};
 
 uint32_t RZStringToUint_0074C800(const char *text);              // 0x0090FE93
 
@@ -51,7 +32,7 @@ inline void AddTexture_0074C800(std::list<uint32_t> &textures, uint32_t texture)
 }
 
 #pragma code_seg(".text$0074C800")
-void ReadMiscTexturesForTerrainTypes_0074C800(cRZIniFile_0074C800 *iniFile)
+void ReadMiscTexturesForTerrainTypes_0074C800(cRZIniFile *iniFile)
 {
 	cRZString value;
 	cRZString suffix("MiscTextures");

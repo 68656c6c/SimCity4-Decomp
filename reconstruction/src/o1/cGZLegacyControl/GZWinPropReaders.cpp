@@ -7,14 +7,8 @@
 #include <utility>
 #include "gzcom.h"
 #include "cRZString.h"
-
-struct cBrowserString
-{
-	uint8_t data[0x14];
-	void Construct();   // 0x00578390
-	void Destroy() { reinterpret_cast<cRZString *>(this)->cRZString::~cRZString(); }
-	std::string &Str() { return *reinterpret_cast<std::string *>(data + 4); }
-};
+#include "cBrowserString.h"
+#include "cIGZGfxSys.h"
 
 #include <stdio.h>
 #include "cRZAutoRefCount.h"
@@ -23,7 +17,6 @@ struct cResKey3 { uint32_t type; uint32_t group; uint32_t instance; };
 class cPropVal;
 class cWinObj;
 class cIGZBtnSvc;
-class cIGZGfxSys;
 class cImgObj;
 class cImgHolder;
 class cIGZImgCache;
@@ -115,19 +108,6 @@ public:
 	virtual void s36() = 0;
 	virtual void *GetItem(uint32_t id) = 0;   // 37
 	virtual uint32_t FindId(const cRZString &name) = 0;   // 38
-};
-
-class cIGZGfxSys
-{
-public:
-	virtual void s0() = 0; virtual void s1() = 0; virtual void s2() = 0; virtual void s3() = 0; virtual void s4() = 0;
-	virtual void s5() = 0; virtual void s6() = 0; virtual void s7() = 0; virtual void s8() = 0; virtual void s9() = 0;
-	virtual void s10() = 0; virtual void s11() = 0; virtual void s12() = 0; virtual void s13() = 0; virtual void s14() = 0;
-	virtual void s15() = 0; virtual void s16() = 0; virtual void s17() = 0; virtual void s18() = 0; virtual void s19() = 0;
-	virtual void s20() = 0; virtual void s21() = 0; virtual void s22() = 0; virtual void s23() = 0; virtual void s24() = 0;
-	virtual void s25() = 0; virtual void s26() = 0; virtual void s27() = 0; virtual void s28() = 0; virtual void s29() = 0;
-	virtual void s30() = 0; virtual void s31() = 0; virtual void s32() = 0; virtual void s33() = 0;
-	virtual uint32_t MakeColor(uint32_t r, uint32_t g, uint32_t b) = 0;   // 34
 };
 
 class cImgObj

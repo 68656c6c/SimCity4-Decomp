@@ -6,28 +6,18 @@
 #include <map>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZString.h"
+#include "cSndValue.h"
+
 
 inline bool operator<(const cRZString &a, const cRZString &b) { return static_cast<const std::string &>(a) < static_cast<const std::string &>(b); }
-class cSndValue_009425A2
-{
-public:
-	virtual ~cSndValue_009425A2() {}
-	virtual bool CopyFrom(const cSndValue_009425A2 *other) = 0;
-	virtual bool Assign(const cSndValue_009425A2 &other) = 0;
-	virtual cSndValue_009425A2 *CloneInto(void *buffer) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual uint32_t GetSize() const = 0;
-	virtual uint32_t GetDataSize() const = 0;
-	virtual int Compare(const cSndValue_009425A2 &other) const = 0;
-	virtual int Compare2(const cSndValue_009425A2 &other) const = 0;
-};
 
-template <class T, uint32_t kType> class tSndValue_009425A2 : public cSndValue_009425A2
+template <class T, uint32_t kType> class tSndValue_009425A2 : public cSndValue
 {
 public:
 	tSndValue_009425A2() : value(0) {}
 	tSndValue_009425A2(T v) : value(v) {}
-	virtual bool CopyFrom(const cSndValue_009425A2 *other)
+	virtual bool CopyFrom(const cSndValue *other)
 	{
 		if (other && other->GetType() == GetType())
 		{
@@ -36,7 +26,7 @@ public:
 		}
 		return false;
 	}
-	virtual bool Assign(const cSndValue_009425A2 &other)
+	virtual bool Assign(const cSndValue &other)
 	{
 		if (other.GetType() == GetType())
 		{
@@ -45,16 +35,15 @@ public:
 		}
 		return false;
 	}
-	virtual cSndValue_009425A2 *CloneInto(void *buffer) const
+	virtual void CloneInto(void *buffer) const
 	{
 		if (buffer)
 			new (buffer) tSndValue_009425A2(*this);
-		return (cSndValue_009425A2 *)buffer;
 	}
 	virtual uint32_t GetType() const { return kType; }
 	virtual uint32_t GetSize() const { return sizeof(*this); }
 	virtual uint32_t GetDataSize() const { return GetSize() - 4; }
-	virtual int Compare(const cSndValue_009425A2 &other) const
+	virtual int Compare(const cSndValue &other) const
 	{
 		const char *p = (const char *)&value;
 		const char *end = p + 4;
@@ -68,7 +57,7 @@ public:
 		}
 		return 0;
 	}
-	virtual int Compare2(const cSndValue_009425A2 &other) const
+	virtual int Compare2(const cSndValue &other) const
 	{
 		const char *p = (const char *)&value;
 		const char *end = p + 4;
@@ -85,19 +74,19 @@ public:
 	T value;
 };
 
-class cSndStringValue_009425A2 : public cSndValue_009425A2
+class cSndStringValue_009425A2 : public cSndValue
 {
 public:
 	cSndStringValue_009425A2(const cIGZString &text);   // 0x009407F4
 	virtual ~cSndStringValue_009425A2();                // 0x0094002A
-	virtual bool CopyFrom(const cSndValue_009425A2 *other);
-	virtual bool Assign(const cSndValue_009425A2 &other);
-	virtual cSndValue_009425A2 *CloneInto(void *buffer) const;
+	virtual bool CopyFrom(const cSndValue *other);
+	virtual bool Assign(const cSndValue &other);
+	virtual void CloneInto(void *buffer) const;
 	virtual uint32_t GetType() const;
 	virtual uint32_t GetSize() const;
 	virtual uint32_t GetDataSize() const;
-	virtual int Compare(const cSndValue_009425A2 &other) const;
-	virtual int Compare2(const cSndValue_009425A2 &other) const;
+	virtual int Compare(const cSndValue &other) const;
+	virtual int Compare2(const cSndValue &other) const;
 private:
 	cIGZString *value;
 };
@@ -105,7 +94,7 @@ private:
 class cIPropSink_009425A2 : public cIGZUnknown
 {
 public:
-	virtual bool SetValue(const uint32_t *id, const cSndValue_009425A2 &value) = 0;
+	virtual bool SetValue(const uint32_t *id, const cSndValue &value) = 0;
 };
 
 class cVarStr_009425A2   // 0x14-byte variant parsed from a string

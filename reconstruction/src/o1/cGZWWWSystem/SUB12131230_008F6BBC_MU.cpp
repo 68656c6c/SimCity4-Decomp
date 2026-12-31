@@ -9,17 +9,8 @@
 #include "cRZString.h"
 #include "cRZCriticalSection.h"
 #include "cIGZMessageServer2.h"
+#include "cBrowserString.h"
 
-struct cBrowserString_008F6BBC
-{
-	uint8_t data[0x14];
-	void Construct();   // 0x00578390
-	__forceinline cBrowserString_008F6BBC() { Construct(); }
-	void CopyFrom_008F6BBC(const cBrowserString_008F6BBC &o, uint32_t pos, uint32_t cnt);   // 0x00408BE0 (cRZString's copy constructor)
-	__forceinline cBrowserString_008F6BBC(const cBrowserString_008F6BBC &o) { CopyFrom_008F6BBC(o, 0, (uint32_t)-1); }
-	~cBrowserString_008F6BBC();  // 0x00414250 (cRZString's)
-	cBrowserString_008F6BBC &operator=(const cBrowserString_008F6BBC &o);   // 0x00424380 (cRZString's)
-};
 // std::string whose copy constructor is the game-code copy (0x00408A20)
 struct sStr30_008F6BBC : public std::string
 {
@@ -36,7 +27,7 @@ struct sElem_008F6BBC
 	sElem_008F6BBC &operator=(const sElem_008F6BBC &o);
 	uint32_t a;
 	uint32_t kind;
-	cBrowserString_008F6BBC s8_008F6BBC;
+	cBrowserString s8_008F6BBC;
 	int i1c, i20, i24, i28;
 	char b2c;
 	sStr30_008F6BBC s30;

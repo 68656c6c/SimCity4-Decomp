@@ -1,12 +1,7 @@
 #include "cRZTimer.h"
 //@@block 00797530
 #define PV_00797530(n) virtual void pv##n();
-struct cIGZUnknown75_00797530 {
-    virtual int QueryInterface(unsigned long, void**);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
-struct View75_00797530 : cIGZUnknown75_00797530 {
+struct View75_00797530 : cIGZUnknown {
     PV_00797530(3) PV_00797530(4) PV_00797530(5) PV_00797530(6) PV_00797530(7) PV_00797530(8) PV_00797530(9) PV_00797530(10) PV_00797530(11) PV_00797530(12) PV_00797530(13) PV_00797530(14) PV_00797530(15)
     PV_00797530(16) PV_00797530(17) PV_00797530(18) PV_00797530(19) PV_00797530(20) PV_00797530(21) PV_00797530(22) PV_00797530(23) PV_00797530(24) PV_00797530(25) PV_00797530(26) PV_00797530(27)
     PV_00797530(28) PV_00797530(29) PV_00797530(30) PV_00797530(31) PV_00797530(32) PV_00797530(33) PV_00797530(34) PV_00797530(35) PV_00797530(36) PV_00797530(37) PV_00797530(38) PV_00797530(39) PV_00797530(40)
@@ -16,12 +11,12 @@ struct View75_00797530 : cIGZUnknown75_00797530 {
     PV_00797530(55) PV_00797530(56) PV_00797530(57) PV_00797530(58) PV_00797530(59) PV_00797530(60) PV_00797530(61) PV_00797530(62)
     virtual int Compute();
 };
-struct Mgr75_00797530 : cIGZUnknown75_00797530 {
+struct Mgr75_00797530 : cIGZUnknown {
     PV_00797530(3) PV_00797530(4)
     virtual void SetValue(int, int, int);
     virtual void Remove(void*);
 };
-struct Notif75_00797530 : cIGZUnknown75_00797530 {
+struct Notif75_00797530 : cIGZUnknown {
     PV_00797530(3) PV_00797530(4) PV_00797530(5) PV_00797530(6) PV_00797530(7) PV_00797530(8) PV_00797530(9) PV_00797530(10) PV_00797530(11) PV_00797530(12) PV_00797530(13) PV_00797530(14)
     virtual void Unregister(View75_00797530*);
 };
@@ -34,21 +29,21 @@ extern Notif75_00797530* g_pNotif75_00797530;
 struct Win75_00797530 : Base75_00797530 {
     char pad_0xad0[0xd8];
     View75_00797530* mpView;
-    cIGZUnknown75_00797530* mpDC;
-    cIGZUnknown75_00797530* mpE0;
+    cIGZUnknown* mpDC;
+    cIGZUnknown* mpE0;
     char pad_0xe4[0xf8 - 0xe4];
-    cIGZUnknown75_00797530* mpF8;
+    cIGZUnknown* mpF8;
     char pad_0xfc[0x110 - 0xfc];
-    cIGZUnknown75_00797530* mp110;
+    cIGZUnknown* mp110;
     char pad_0x114[0x128 - 0x114];
-    cIGZUnknown75_00797530* mp128;
-    cIGZUnknown75_00797530* mp12C;
-    cIGZUnknown75_00797530* mp130;
-    cIGZUnknown75_00797530* mp134;
+    cIGZUnknown* mp128;
+    cIGZUnknown* mp12C;
+    cIGZUnknown* mp130;
+    cIGZUnknown* mp134;
     char pad_0x138[0x13c - 0x138];
-    cIGZUnknown75_00797530* mp13C;
+    cIGZUnknown* mp13C;
     char pad_0x140[0x14c - 0x140];
-    cIGZUnknown75_00797530* mp14C;
+    cIGZUnknown* mp14C;
     char pad_0x150[0x1f0 - 0x150];
     cRZTimer mTimer;
     void StopTimer_00797530();

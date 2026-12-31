@@ -8,13 +8,8 @@
 #include "gzcom.h"
 #include "cIGZPersistDBRecord.h"
 #include "cIGZPersistResourceFactory.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZPersistResourceKey.h"
+#include "cRZCriticalSection.h"
 
 class cIGZPersistResource : public cIGZUnknown
 {
@@ -25,16 +20,6 @@ public:
 };
 
 class cIGZPersistDBSerialRecord;
-
-class cRZCriticalSection
-{
-public:
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *data;
-};
 
 class cGZPersistResourceFactory : public cIGZPersistResourceFactory
 {

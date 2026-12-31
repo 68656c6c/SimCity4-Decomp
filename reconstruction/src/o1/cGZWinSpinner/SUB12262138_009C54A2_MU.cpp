@@ -27,6 +27,7 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
 #include "cIGZWinSpinner.h"
+#include "cIGZFontService.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -34,7 +35,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -59,17 +59,7 @@ struct cFontColor_009C54A2
 	uint32_t value;
 };
 
-// (the draw service: slot 5 looks up a font by ID)
-class cIGZFontService_009C54A2 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZFont *GetFont(uint32_t id) = 0;   // slot 5
-	virtual void Unused06() = 0;
-	virtual cIGZBuffer *GetImage_009C54A2(uint32_t id, int32_t flag) = 0;   // slot 7
-};
-
-cIGZFontService_009C54A2 *RZGetFontService_009C54A2();   // 0x00913C72 (the draw service)
+cIGZFontService *RZGetFontService_009C54A2();   // 0x00913C72 (the draw service)
 
 template <class T>
 class cRZAutoRefCountA_009C54A2 : public cRZAutoRefCount<T>
@@ -98,37 +88,37 @@ public:
 	virtual bool GZOnCaptureChanged(cIGZWin *oldCapture, cIGZWin *newCapture);
 	virtual ~cGZWinSpinner_009C54A2();
 	virtual cIGZWin *AsIGZWin();
-	virtual bool SetSpinnerType_009C54A2(int32_t type);
-	virtual bool GetSpinnerType_009C54A2(int32_t *type);
-	virtual bool SetSpinnerFlag_009C54A2(int32_t flag, bool enabled);
-	virtual bool GetSpinnerFlag_009C54A2(uint32_t flag);
+	virtual bool SetSpinnerType(int32_t type);
+	virtual bool GetSpinnerType(int32_t &type) const;
+	virtual bool SetSpinnerFlag(int32_t flag, bool enabled);
+	virtual bool GetSpinnerFlag(int32_t flag) const;
 	virtual int32_t GetValue();
 	virtual bool SetValue(int32_t value);
 	virtual bool SetMinMax(int32_t min, int32_t max);
-	virtual bool GetMinMax(int32_t *min, int32_t *max);
-	virtual bool SetStepSize_009C54A2(int32_t value);
-	virtual bool GetStepSize_009C54A2(int32_t *value);
-	virtual bool SetImage_009C54A2(cIGZBuffer *image, const cRZRect *area);
-	virtual bool SetButtonImage_009C54A2(cIGZBuffer *image);
-	virtual bool GetButtonImage_009C54A2(cIGZBuffer **image);
-	virtual bool SetButtonImageArea_009C54A2(const cRZRect *area);
-	virtual bool GetButtonImageArea_009C54A2(cRZRect *area);
-	virtual bool SetFont_009C54A2(cIGZFont *newFont);
-	virtual bool SetFontStyle_009C54A2(uint32_t style);
-	virtual bool GetFontStyle_009C54A2(uint32_t *style);
-	virtual bool SetFontColorRaw_009C54A2(int32_t index, uint32_t color);
-	virtual bool SetFontColorRef_009C54A2(int32_t index, uint32_t color);
-	virtual bool GetFontColorRaw_009C54A2(int32_t index, uint32_t *color);
-	virtual bool GetFontColorRef_009C54A2(int32_t index, uint32_t *color);
-	virtual bool ClearFontColor_009C54A2(int32_t index);
-	virtual bool SetTextAlignment_009C54A2(int32_t value);
-	virtual bool GetTextAlignment_009C54A2(int32_t *value);
-	virtual bool SetGutters_009C54A2(uint8_t x, uint8_t y);
-	virtual bool GetGutters_009C54A2(uint8_t *x, uint8_t *y);
-	virtual bool SetOutlineColors_009C54A2(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-	virtual bool GetOutlineColors_009C54A2(uint32_t *a, uint32_t *b, uint32_t *c, uint32_t *d);
-	virtual bool SetOutlineColor_009C54A2(int32_t index, const uint32_t *color);
-	virtual bool GetOutlineColor_009C54A2(int32_t index, uint32_t *color);
+	virtual bool GetMinMax(int32_t &min, int32_t &max);
+	virtual bool SetStepSize(int32_t value);
+	virtual bool GetStepSize(int32_t &value);
+	virtual bool SetImage(cIGZBuffer *image, const cRZRect &area);
+	virtual bool SetButtonImage(cIGZBuffer *image);
+	virtual bool GetButtonImage(cIGZBuffer *&image);
+	virtual bool SetButtonImageArea(const cRZRect &area);
+	virtual bool GetButtonImageArea(cRZRect &area);
+	virtual bool SetFont(cIGZFont *newFont);
+	virtual bool SetFontStyle(uint32_t style);
+	virtual bool GetFontStyle(uint32_t &style);
+	virtual bool SetFontColor(int32_t index, uint32_t color);
+	virtual bool SetFontColor(int32_t index, cRZColor color);
+	virtual bool GetFontColor(int32_t index, uint32_t &color);
+	virtual bool GetFontColor(int32_t index, cRZColor &color);
+	virtual bool ClearFontColor(int32_t index);
+	virtual bool SetTextAlignment(int32_t value);
+	virtual bool GetTextAlignment(int32_t &value) const;
+	virtual bool SetGutters(uint8_t x, uint8_t y);
+	virtual bool GetGutters(uint8_t &x, uint8_t &y) const;
+	virtual bool SetOutlineColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+	virtual bool GetOutlineColors(uint32_t &a, uint32_t &b, uint32_t &c, uint32_t &d);
+	virtual bool SetOutlineColor(int32_t index, const cRZColor &color);
+	virtual bool GetOutlineColor(int32_t index, cRZColor &color);
 	bool CalcMousePos_009C54A2(int32_t *pos, int32_t x, int32_t z);   // 0x009C4840
 	bool SetCaptionFromValue_009C54A2();   // 0x009C4B19
 	void RequeryArea_009C54A2();           // 0x009C4BBC

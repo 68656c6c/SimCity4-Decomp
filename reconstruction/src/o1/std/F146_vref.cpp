@@ -1,17 +1,12 @@
 // flags: o1
-// std::vector of smart pointers (cSndRef<cIPropMap>) with the framework's
+// std::vector of smart pointers (cSndRef<cITrackPropMap>) with the framework's
 // out-of-line one-argument allocate (0x009DB998) and out-of-line copy
 // constructor (0x00966956).
 #include <vector>
-struct cIObjF146
-{
-	virtual bool QueryInterface(unsigned int iid, void **out) = 0;
-	virtual unsigned int AddRef() = 0;
-	virtual unsigned int Release() = 0;
-};
+#include "gzcom.h"
 struct cRefF146
 {
-	cIObjF146 *p;
+	cIGZUnknown *p;
 	cRefF146() : p(0) {}
 	cRefF146(const cRefF146 &o);   // 0x00966956
 	~cRefF146() { if (p) p->Release(); }

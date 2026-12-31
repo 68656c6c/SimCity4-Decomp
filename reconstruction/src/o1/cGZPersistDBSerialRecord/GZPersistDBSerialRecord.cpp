@@ -12,9 +12,9 @@
 #include "cIGZString.h"
 #include "cIGZVariant.h"
 #include "cGZPersistResourceKey.h"
-
-class cIGZIStream;
-class cIGZOStream;
+#include "cIGZPersistDBRecord.h"
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
 
 class cIGZSerializable : public cIGZUnknown
 {
@@ -24,52 +24,6 @@ public:
 };
 
 uint64_t __stdcall RZSwap64(uint64_t value);
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZSerializable &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() const = 0;
-	virtual void SetUserData(cIGZVariant *data) = 0;
-	virtual cIGZVariant *GetUserData() = 0;
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t bytes) = 0;
-	virtual bool GetSint8(int8_t &out) = 0;
-	virtual bool GetUint8(uint8_t &out) = 0;
-	virtual bool GetSint16(int16_t &out) = 0;
-	virtual bool GetUint16(uint16_t &out) = 0;
-	virtual bool GetSint32(int32_t &out) = 0;
-	virtual bool GetUint32(uint32_t &out) = 0;
-	virtual bool GetSint64(int64_t &out) = 0;
-	virtual bool GetUint64(uint64_t &out) = 0;
-	virtual bool GetFloat32(float &out) = 0;
-	virtual bool GetFloat64(double &out) = 0;
-	virtual bool GetRZCharStr(char *buffer, uint32_t size) = 0;
-	virtual bool GetGZStr(cIGZString &out) = 0;
-	virtual bool GetGZSerializable(cIGZSerializable &out) = 0;
-	virtual bool GetVoid(void *buffer, uint32_t size) = 0;
-	virtual bool GetError() const = 0;
-	virtual void SetUserData(cIGZVariant *data) = 0;
-	virtual cIGZVariant *GetUserData() = 0;
-};
 
 class cRZOStream : public cIGZOStream
 {
@@ -147,21 +101,6 @@ protected:
 
 class cIGZPersistDBSegment;
 
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() = 0;
-	virtual int32_t GetAccessFlags() = 0;
-	virtual bool Close() = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t length) = 0;
-	virtual bool SetFieldVoid(void const *data, uint32_t length) = 0;
-	virtual uint32_t GetSize() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
-};
-
 class cGZPersistDBRecord : public cIGZPersistDBRecord
 {
 public:
@@ -172,8 +111,8 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual cGZPersistResourceKey GetKey();
-	virtual int32_t GetAccessFlags();
+	virtual cGZPersistResourceKey GetKey() const;
+	virtual int32_t GetAccessFlags() const;
 	virtual bool Close();
 
 	virtual void SetKey(cGZPersistResourceKey const &key);

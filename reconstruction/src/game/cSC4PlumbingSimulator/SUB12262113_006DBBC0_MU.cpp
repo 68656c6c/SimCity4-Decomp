@@ -4,6 +4,10 @@
 #include "cS3DVector3.h"
 #include "cISC4BudgetSimulator.h"
 #include "gzcom.h"
+#include "cISC4Occupant.h"
+#include "cISC4LineItem.h"
+#include "cISC4BuildingOccupant.h"
+#include "cISC4DepartmentBudget.h"
 
 extern float DAT_00b49b48_006DBBC0;	// default coordinate
 struct cRect_006DBBC0 { int left, top, right, bottom; };
@@ -34,43 +38,12 @@ struct cISCPropertyHolder : cIGZUnknown
 	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0(); virtual void vfn_0x18_006DBBC0(); virtual void vfn_0x1c_006DBBC0(); virtual void vfn_0x20_006DBBC0();
 	virtual cISCProperty_006DBBC0 *GetProperty(uint32_t id);
 };
-struct cISC4Occupant_006DBBC0 : cIGZUnknown
-{
-	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0();
-	virtual cISCPropertyHolder *AsPropertyHolder();
-	virtual void vfn_0x1c_006DBBC0();
-	virtual void GetPosition(cS3DVector3 *position);
-};
-struct cISC4BuildingOccupant_006DBBC0 : cIGZUnknown
-{
-	virtual void vfn_0x0c_006DBBC0();
-	virtual uint32_t GetBuildingType();
-};
 struct cISTETerrain_006DBBC0 : cIGZUnknown
 {
 	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0(); virtual void vfn_0x18_006DBBC0(); virtual void vfn_0x1c_006DBBC0(); virtual void vfn_0x20_006DBBC0();
 	virtual void vfn_0x24_006DBBC0(); virtual void vfn_0x28_006DBBC0(); virtual void vfn_0x2c_006DBBC0(); virtual void vfn_0x30_006DBBC0(); virtual void vfn_0x34_006DBBC0(); virtual void vfn_0x38_006DBBC0();
 	virtual void vfn_0x3c_006DBBC0(); virtual void vfn_0x40_006DBBC0(); virtual void vfn_0x44_006DBBC0(); virtual void vfn_0x48();
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);
-};
-struct cISC4LineItem_006DBBC0 : cIGZUnknown
-{
-	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0(); virtual void vfn_0x18_006DBBC0(); virtual void vfn_0x1c_006DBBC0();
-	virtual __int64 GetSecondaryInfoField();
-	virtual void SetSecondaryInfoField(__int64 count);
-	virtual void vfn_0x28_006DBBC0(); virtual void vfn_0x2c_006DBBC0(); virtual void vfn_0x30_006DBBC0();
-	virtual void AddToFullExpenses(__int64 amount);
-	virtual void vfn_0x38_006DBBC0(); virtual void vfn_0x3c_006DBBC0(); virtual void vfn_0x40_006DBBC0(); virtual void vfn_0x44_006DBBC0();
-	virtual void vfn_0x48(int a, int b);
-};
-struct cISC4DepartmentBudget : cIGZUnknown
-{
-	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0(); virtual void vfn_0x18_006DBBC0(); virtual void vfn_0x1c_006DBBC0(); virtual void vfn_0x20_006DBBC0();
-	virtual void vfn_0x24_006DBBC0(); virtual void vfn_0x28_006DBBC0(); virtual void vfn_0x2c_006DBBC0(); virtual void vfn_0x30_006DBBC0(); virtual void vfn_0x34_006DBBC0(); virtual void vfn_0x38_006DBBC0();
-	virtual void vfn_0x3c_006DBBC0(); virtual void vfn_0x40_006DBBC0(); virtual void vfn_0x44_006DBBC0();
-	virtual cISC4LineItem_006DBBC0 *CreateLineItemForBuildingType(uint32_t id, int flag);
-	virtual void vfn_0x4c_006DBBC0();
-	virtual cISC4LineItem_006DBBC0 *GetLineItem(uint32_t id);
 };
 struct BudgetItem
 {
@@ -112,10 +85,10 @@ public:
 		int field_0x20;
 		float field_0x24;
 		bool field_0x28;
-		cISC4Occupant_006DBBC0 *occupant;
+		cISC4Occupant *occupant;
 	};
 
-	void DoBuildingChanged(cISC4Occupant_006DBBC0 *occupant, bool added);
+	void DoBuildingChanged(cISC4Occupant *occupant, bool added);
 
 	void *vtable;
 	char pad_0x04[0x2c];
@@ -134,7 +107,7 @@ public:
 };
 
 #pragma code_seg(".text$006DBBC0")
-void cSC4PlumbingSimulator_006DBBC0::DoBuildingChanged(cISC4Occupant_006DBBC0 *occupant, bool added)
+void cSC4PlumbingSimulator_006DBBC0::DoBuildingChanged(cISC4Occupant *occupant, bool added)
 {
 	cS3DVector3 position(DAT_00b49b48_006DBBC0);
 	occupant->GetPosition(&position);
@@ -156,7 +129,7 @@ void cSC4PlumbingSimulator_006DBBC0::DoBuildingChanged(cISC4Occupant_006DBBC0 *o
 			mConsumption -= consumption;
 		}
 	}
-	cISC4BuildingOccupant_006DBBC0 *building;
+	cISC4BuildingOccupant *building;
 	if (!occupant->QueryInterface(0x87dda3a9, (void **)&building))
 		return;
 
@@ -173,11 +146,11 @@ void cSC4PlumbingSimulator_006DBBC0::DoBuildingChanged(cISC4Occupant_006DBBC0 *o
 		}
 		if (purpose.lineItem != 0)
 		{
-			cISC4LineItem_006DBBC0 *item = department->GetLineItem(purpose.lineItem);
+			cISC4LineItem *item = department->GetLineItem(purpose.lineItem);
 			if (!item)
 			{
 				item = department->CreateLineItemForBuildingType(purpose.lineItem, 0);
-				item->vfn_0x48(2, 1);
+				item->SetDisplayFlag(2, 1);
 			}
 			item->AddToFullExpenses(added ? purpose.amount : -purpose.amount);
 			item->SetSecondaryInfoField(item->GetSecondaryInfoField() + (added ? 1 : -1));

@@ -1,22 +1,16 @@
 #include <hash_map>
+#include "gzcom.h"
 
-class cIReference_0056CFE0
-{
-public:
-	virtual void vfn_0x00();
-	virtual void AddRef();
-	virtual void Release();
-};
 
 class cReferencePtr_0056CFE0
 {
 public:
-	cReferencePtr_0056CFE0(cIReference_0056CFE0 *o) : object(o) { if (object) object->AddRef(); }
+	cReferencePtr_0056CFE0(cIGZUnknown *o) : object(o) { if (object) object->AddRef(); }
 	~cReferencePtr_0056CFE0() { if (object) object->Release(); }
 
 	void Reset()
 	{
-		cIReference_0056CFE0 *old = object;
+		cIGZUnknown *old = object;
 		if (old)
 		{
 			object = 0;
@@ -25,10 +19,10 @@ public:
 	}
 
 	bool operator==(const cReferencePtr_0056CFE0 &other) const { return object == other.object; }
-	cIReference_0056CFE0 *Get() const { return object; }
+	cIGZUnknown *Get() const { return object; }
 
 private:
-	cIReference_0056CFE0 *object;
+	cIGZUnknown *object;
 };
 
 struct tReferenceHash_0056CFE0
@@ -41,7 +35,7 @@ typedef std::hash_map<cReferencePtr_0056CFE0, cReferencePtr_0056CFE0, tReference
 class cSC4WatercraftManager_0056CFE0
 {
 public:
-	void Done(cIReference_0056CFE0 *key, cIReference_0056CFE0 *value);
+	void Done(cIGZUnknown *key, cIGZUnknown *value);
 
 private:
 	char pad_0x00[0xa8c];
@@ -49,7 +43,7 @@ private:
 };
 
 #pragma code_seg(".text$0056CFE0")
-void cSC4WatercraftManager_0056CFE0::Done(cIReference_0056CFE0 *key, cIReference_0056CFE0 *value)
+void cSC4WatercraftManager_0056CFE0::Done(cIGZUnknown *key, cIGZUnknown *value)
 {
 	tReferenceMap_0056CFE0::iterator it = references.find(cReferencePtr_0056CFE0(key));
 	if (it != references.end() && it->second.Get() == value)

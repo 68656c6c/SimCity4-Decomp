@@ -5,36 +5,7 @@
 // (0x0090C050, 0x0090C06C, 0x0090C082); with src[x * 4 + n] or a pixel pointer they become displacements (0.66).
 #include <algorithm>
 #include <vector>
-
-struct GSurfInfo_0090BF3C
-{
-	unsigned format;
-	unsigned bits;
-};
-class cIGimexSurface_0090BF3C
-{
-public:
-	virtual void S0();
-	virtual void S1();
-	virtual void S2();
-	virtual bool Create(int w, int h, GSurfInfo_0090BF3C fmt);        // 3 (+0x0C)
-	virtual void S4();                                       // 4 (+0x10)
-	virtual void S5();
-	virtual bool Lock(unsigned flags);                       // 6 (+0x18)
-	virtual bool Unlock(unsigned flags);                     // 7 (+0x1C)
-	virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11();
-	virtual void S12(); virtual void S13();
-	virtual void SetInfo(GSurfInfo_0090BF3C *info);                   // 14 (+0x38)
-	virtual void GetInfo(GSurfInfo_0090BF3C *info);                   // 15 (+0x3C)
-	virtual int GetBpp();                                    // 16 (+0x40)
-	virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20();
-	virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24();
-	virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28();
-	virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32();
-	virtual void S33();
-	virtual char *GetBits();                                 // 34 (+0x88)
-	virtual unsigned GetStride();                            // 35 (+0x8C)
-};
+#include "cIGimexSurface.h"
 
 struct GImage_0090BF3C
 {
@@ -62,11 +33,11 @@ public:
 	char pad_0x1d[0x2c - 0x1d];
 	cErrorRow_0090BF3C errors;    // +0x2C, two rows with a spare entry at each end
 
-	bool Dither(const GImage_0090BF3C *image, const char *pixels, cIGimexSurface_0090BF3C *surf);
+	bool Dither(const GImage_0090BF3C *image, const char *pixels, cIGimexSurface *surf);
 };
 
 #pragma code_seg(".text$0090BF3C")
-bool cClassA2FFB5D3_0090BF3C::Dither(const GImage_0090BF3C *image, const char *pixels, cIGimexSurface_0090BF3C *surf)
+bool cClassA2FFB5D3_0090BF3C::Dither(const GImage_0090BF3C *image, const char *pixels, cIGimexSurface *surf)
 {
 	int width = image->width;
 	int height = image->height;

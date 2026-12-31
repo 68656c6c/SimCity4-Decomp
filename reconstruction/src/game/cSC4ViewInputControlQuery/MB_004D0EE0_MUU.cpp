@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 004D0EE0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -14,10 +15,9 @@ struct StrBase_004D0EE0_004D0EE0 {
 };
 struct cSLString_004D0EE0_004D0EE0 { char d[0x20]; cSLString_004D0EE0_004D0EE0(unsigned, unsigned, int); ~cSLString_004D0EE0_004D0EE0(); };
 struct cRZString : StrBase_004D0EE0_004D0EE0 { int x; cRZString() { x = 0; } virtual ~cRZString() {} void Assign(const cSLString_004D0EE0_004D0EE0&); };
-struct IUnk_004D0EE0_004D0EE0 { virtual bool QI_004D0EE0_004D0EE0(unsigned, void**); virtual int AddRef(); virtual int Release(); };
 struct Occ_004D0EE0_004D0EE0 { V16 V16 V1 virtual int GetKind(); V4 V4 V1 V1 V1 virtual int GetReason(); };
 struct OccMgr_004D0EE0_004D0EE0 { V4 V4 V4 V1 V1 virtual Occ_004D0EE0_004D0EE0* Get(int); };
-struct TextWin_004D0EE0_004D0EE0 : IUnk_004D0EE0_004D0EE0 { V1 virtual void SetCaption(const cRZString&); };
+struct TextWin_004D0EE0_004D0EE0 : cIGZUnknown { V1 virtual void SetCaption(const cRZString&); };
 struct Win { V16 V16 V4 V1 virtual bool GetChildAs(int, unsigned, void**); };
 bool SetWindowVisible_004D0EE0_004D0EE0(Win*, int, bool, int);
 extern OccMgr_004D0EE0_004D0EE0* g_occMgr_004D0EE0_004D0EE0;

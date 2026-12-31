@@ -10,6 +10,7 @@
 #include "cRZString.h"
 #include "cISC4App.h"
 #include "cISC4Nation.h"
+#include "cISC4RegionalCity.h"
 
 struct cRZRect;
 struct cRZSize_007B13C0
@@ -43,15 +44,6 @@ public:
 	virtual void vfn_0x14_007B13C0(); virtual void vfn_0x18_007B13C0(); virtual void vfn_0x1c_007B13C0(); virtual void vfn_0x20_007B13C0(); virtual void vfn_0x24_007B13C0(); virtual void vfn_0x28_007B13C0(); virtual void vfn_0x2c_007B13C0();
 	virtual const cRZRect *GetBufferArea();                                  // +0x30
 };
-class cISC4RegionalCity_007B13C0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_007B13C0(); virtual void vfn_0x10_007B13C0(); virtual void vfn_0x14_007B13C0(); virtual void vfn_0x18_007B13C0(); virtual void vfn_0x1c_007B13C0(); virtual void vfn_0x20_007B13C0(); virtual void vfn_0x24_007B13C0(); virtual void vfn_0x28_007B13C0(); virtual void vfn_0x2c_007B13C0(); virtual void vfn_0x30_007B13C0(); virtual void vfn_0x34_007B13C0(); virtual void vfn_0x38_007B13C0(); virtual void vfn_0x3c_007B13C0(); virtual void vfn_0x40_007B13C0(); virtual void vfn_0x44_007B13C0(); virtual void vfn_0x48_007B13C0(); virtual void vfn_0x4c_007B13C0(); virtual void vfn_0x50_007B13C0(); virtual void vfn_0x54_007B13C0(); virtual void vfn_0x58_007B13C0(); virtual void vfn_0x5c_007B13C0(); virtual void vfn_0x60_007B13C0(); virtual void vfn_0x64_007B13C0(); virtual void vfn_0x68_007B13C0(); virtual void vfn_0x6c_007B13C0(); virtual void vfn_0x70_007B13C0(); virtual void vfn_0x74_007B13C0(); virtual void vfn_0x78_007B13C0();
-	virtual bool GetCitySaveFilePath(cIGZString &path);                   // +0x7c
-};
 
 // One city of the region: its corner and the exponent of its edge length.
 struct sCityTile_007B13C0
@@ -70,7 +62,7 @@ class cISC4Region
 {
 public:
 	virtual void vfn_0x00_007B13C0(); virtual void vfn_0x04_007B13C0(); virtual void vfn_0x08_007B13C0(); virtual void vfn_0x0c_007B13C0(); virtual void vfn_0x10_007B13C0(); virtual void vfn_0x14_007B13C0(); virtual void vfn_0x18_007B13C0(); virtual void vfn_0x1c_007B13C0(); virtual void vfn_0x20_007B13C0(); virtual void vfn_0x24_007B13C0(); virtual void vfn_0x28_007B13C0();
-	virtual cRZAutoRefCount<cISC4RegionalCity_007B13C0> *GetCity(int x, int z); // +0x2c
+	virtual cRZAutoRefCount<cISC4RegionalCity> *GetCity(int x, int z); // +0x2c
 	virtual void vfn_0x30_007B13C0(); virtual void vfn_0x34_007B13C0(); virtual void vfn_0x38_007B13C0(); virtual void vfn_0x3c_007B13C0(); virtual void vfn_0x40_007B13C0(); virtual void vfn_0x44_007B13C0(); virtual void vfn_0x48_007B13C0(); virtual void vfn_0x4c_007B13C0(); virtual void vfn_0x50_007B13C0(); virtual void vfn_0x54_007B13C0(); virtual void vfn_0x58_007B13C0();
 	virtual void GetCityLocations(std::vector<sCityTile_007B13C0> &tiles);          // +0x5c
 };
@@ -161,11 +153,11 @@ void cSC4WinRegionScreen_007B13C0::PutCitiesInView()
 		city.field_0x34 = false;
 		city.screenX = city.cellX * gCellScreenXX_007B13C0 + (city.cellZ + city.GetEdge()) * gCellScreenXZ_007B13C0;
 		city.screenY = (city.cellX + city.GetEdge()) * gCellScreenYX_007B13C0 + (city.cellZ + city.GetEdge()) * gCellScreenYZ_007B13C0;
-		cRZAutoRefCount<cISC4RegionalCity_007B13C0> *entry = region->GetCity(city.cellX, city.cellZ);
+		cRZAutoRefCount<cISC4RegionalCity> *entry = region->GetCity(city.cellX, city.cellZ);
 		ResetCityImages_007B13C0(&city);
 		if (entry)
 		{
-			cRZAutoRefCount<cISC4RegionalCity_007B13C0> regionalCity_007B13C0(entry->p);
+			cRZAutoRefCount<cISC4RegionalCity> regionalCity_007B13C0(entry->p);
 			cRZString path;
 			regionalCity_007B13C0->GetCitySaveFilePath(path);
 			if (!path.empty())

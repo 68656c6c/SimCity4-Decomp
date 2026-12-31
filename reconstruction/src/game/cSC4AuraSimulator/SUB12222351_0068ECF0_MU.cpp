@@ -7,8 +7,9 @@
 #include "cISC4BudgetSimulator.h"
 #include "cISC4City.h"
 #include "cISC4Lot.h"
-
-struct cCellRect_0068ECF0 { int left, top, right, bottom; };
+#include "cCellRect.h"
+#include "cISC4Occupant.h"
+#include "cISC4LotManager.h"
 
 class cISCProperty_0068ECF0
 {
@@ -25,23 +26,7 @@ public:
 	virtual void vfn_0x20_0068ECF0();
 	virtual cISCProperty_0068ECF0 *GetProperty(uint32_t id);   // +0x24
 };
-class cISC4Occupant_0068ECF0
-{
-public:
-	virtual void vfn_0x00_0068ECF0(); virtual void vfn_0x04_0068ECF0(); virtual void vfn_0x08_0068ECF0(); virtual void vfn_0x0C_0068ECF0();
-	virtual void vfn_0x10_0068ECF0(); virtual void vfn_0x14_0068ECF0();
-	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
-	virtual uint32_t GetType();   // +0x1C
-	virtual void GetPosition(cS3DVector3 *position);   // +0x20
-};
-class cISC4LotManager_0068ECF0
-{
-public:
-	virtual void vfn_0x00_0068ECF0(); virtual void vfn_0x04_0068ECF0(); virtual void vfn_0x08_0068ECF0(); virtual void vfn_0x0C_0068ECF0();
-	virtual void vfn_0x10_0068ECF0(); virtual void vfn_0x14_0068ECF0();
-	virtual cISC4Lot *GetLot(int x, int z, bool unknown);   // +0x18
-};
-extern cISC4LotManager_0068ECF0 *gLotManager_0068ECF0;   // 0xB43D08
+extern cISC4LotManager *gLotManager_0068ECF0;   // 0xB43D08
 struct BudgetItem
 {
 	BudgetItem() : fraction_0068ECF0(0.0f) {}
@@ -94,7 +79,7 @@ public:
 	virtual void vfn_0x00_0068ECF0(); virtual void vfn_0x04_0068ECF0(); virtual void vfn_0x08_0068ECF0(); virtual void vfn_0x0C_0068ECF0();
 	virtual void vfn_0x10_0068ECF0(); virtual void vfn_0x14_0068ECF0();
 	virtual void AddTransientEffect_0068ECF0(float x, float z, int kind);   // +0x18
-	void UpdateOccupantAura(cISC4Occupant_0068ECF0 *occupant, bool added);
+	void UpdateOccupantAura(cISC4Occupant *occupant, bool added);
 	
 	private:
 	char pad_0x04[0x2c];
@@ -109,7 +94,7 @@ public:
 };
 
 #pragma code_seg(".text$0068ECF0")
-void cSC4AuraSimulator_0068ECF0::UpdateOccupantAura(cISC4Occupant_0068ECF0 *occupant, bool added)
+void cSC4AuraSimulator_0068ECF0::UpdateOccupantAura(cISC4Occupant *occupant, bool added)
 {
 	if (added && occupant->GetType() == 0xc772bf98)
 	{
@@ -130,7 +115,7 @@ void cSC4AuraSimulator_0068ECF0::UpdateOccupantAura(cISC4Occupant_0068ECF0 *occu
 		if (lot)
 		{
 			// the middle of the lot; of two middle cells the one nearer to the occupant
-			cCellRect_0068ECF0 bounds;
+			cCellRect bounds;
 			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 			int width = bounds.right - bounds.left + 1;
 			if (width % 2 == 1)

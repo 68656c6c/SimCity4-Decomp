@@ -32,7 +32,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -46,6 +45,12 @@ public:
 
 #include <string>
 #include <algorithm>
+#include "cFileListColumn.h"
+#include "cAllocTemp.h"
+#include "cBrowserEntryB.h"
+#include "cFileBrowserFieldM.h"
+#include "cFilterSetVec2.h"
+#include "cList158.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinFileBrowser (name from the Mac build symbols; interface ID
@@ -78,24 +83,6 @@ struct cFilterSetVector
 {
 	uint32_t start, finish, end;
 	int32_t Count() const { return ((int32_t)(finish - start)) / 12; }
-};
-
-// (one column of the file list: 12 bytes)
-struct cFileListColumn
-{
-	uint8_t visible;
-	int32_t order;
-	int32_t width;
-};
-
-// (the text settings of one field: 0x24 bytes; constructor 0x009A5BF2)
-struct cFileBrowserField
-{
-	cIGZFont *font;
-	uint32_t colors[6];
-	uint8_t flag;
-	uint8_t alignment;
-	uint8_t pad[6];
 };
 
 class __declspec(novtable) cIGZWinFileBrowser : public cIGZUnknown
@@ -207,7 +194,6 @@ public:
 	virtual bool LayoutControls() = 0;                                   // 106
 };
 
-struct cAllocTemp { cAllocTemp() {} };
 void __cdecl RZSTLFree(void *p);   // 0x0090CF63
 struct cPtrVec
 {
@@ -227,32 +213,8 @@ struct cGutters3
 	uint32_t &operator[](int i) { return v[i]; }
 	uint32_t v[3];
 };
-struct cFilterSetVec2 { cFilterSetVec2() : start(0), finish(0), end(0) {} uint32_t start, finish, end; ~cFilterSetVec2(); };   // 0x009965EE
 struct cStr20 { uint8_t d[0x14]; };
 struct cVec148 { cVec148() : a(0), b(0), c(0) {} cStr20 *a, *b, *c; ~cVec148(); void Resize(uint32_t n);   /* 0x005C87A0 */ int32_t Count() const { return b - a; } };
-struct cList158 { cList158(const cAllocTemp &a = cAllocTemp()); uint32_t a; ~cList158(); };   // ctor 0x0093F7EB
-struct cBrowserStringM
-{
-	cBrowserStringM() { Construct(); }
-	uint8_t data[0x14];
-	void Construct();   // 0x00578390
-};
-struct cBrowserEntryB
-{
-	cBrowserEntryB();    // 0x009A1F3C
-	~cBrowserEntryB();   // 0x009A1F5B
-	uint32_t a, b;
-	cBrowserStringM s1, s2, s3;
-};
-struct cFileBrowserFieldM
-{
-	cFileBrowserFieldM();   // 0x009A5BF2
-	cIGZFont *font;
-	uint32_t colors[6];
-	uint8_t flag;
-	uint8_t alignment;
-	uint8_t pad[6];
-};
 struct cBrowserEntryC
 {
 	cBrowserEntryC();    // 0x009A1F0F
@@ -260,12 +222,11 @@ struct cBrowserEntryC
 	cIGZUnknown *b;
 	cBrowserStringM s1;   // +0x8
 };
-typedef unsigned int u32;
-struct cFSV2 : std::vector<std::vector<u32> >
+struct cFSV2 : std::vector<std::vector<uint32_t> >
 {
 	void Resize1(size_t n);   // 0x009A5A8A
 };
-struct cU32Vec { u32 *s, *f, *e; void PushBack(const u32 &x); /* 0x008FF785 (framework copy of vector<u32>::push_back) */ };
+struct cU32Vec { uint32_t *s, *f, *e; void PushBack(const uint32_t &x); /* 0x008FF785 (framework copy of vector<uint32_t>::push_back) */ };
 class cGZWinFileBrowser : public cIGZWinFileBrowser, public cGZWin
 {
 public:
@@ -523,12 +484,12 @@ cGZWinFileBrowser::cGZWinFileBrowser()
 	static_cast<cIGZUnknown *>(reinterpret_cast<cRZString *>(&selected.s3))->AddRef();
 }
 #pragma code_seg()
-struct cFSV : std::vector<std::vector<u32> >
+struct cFSV : std::vector<std::vector<uint32_t> >
 {
-	void Resize(size_t n, const std::vector<u32> &x);
+	void Resize(size_t n, const std::vector<uint32_t> &x);
 };
 #pragma code_seg(".text$009A577B")
-void cFSV::Resize(size_t n, const std::vector<u32> &x)
+void cFSV::Resize(size_t n, const std::vector<uint32_t> &x)
 {
 	if (n < size())
 		erase(begin() + n, end());

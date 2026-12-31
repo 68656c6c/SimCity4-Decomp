@@ -37,7 +37,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -51,6 +50,10 @@ public:
 
 #include <string>
 #include <algorithm>
+#include "cFileBrowserField.h"
+#include "cFileListColumn.h"
+#include "cBrowserEntryB.h"
+#include "cFilterSetVec2.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinFileBrowser_009A451A (name from the Mac build symbols; interface ID
@@ -83,24 +86,6 @@ struct cFilterSetVector_009A451A
 {
 	uint32_t start, finish, end;
 	int32_t Count_009A451A() const { return ((int32_t)(finish - start)) / 12; }
-};
-
-// (one column of the file list: 12 bytes)
-struct cFileListColumn_009A451A
-{
-	uint8_t visible;
-	int32_t order;
-	int32_t width;
-};
-
-// (the text settings of one field: 0x24 bytes; constructor 0x009A5BF2)
-struct cFileBrowserField_009A451A
-{
-	cIGZFont *font;
-	uint32_t colors[6];
-	uint8_t flag;
-	uint8_t alignment;
-	uint8_t pad[6];
 };
 
 class cIGZWinFileBrowser_009A451A : public cIGZUnknown
@@ -218,15 +203,8 @@ struct cPtrVec_009A451A
 	uint32_t *start, *finish, *end;
 	~cPtrVec_009A451A() { if (start) RZSTLFree_009A451A(start); }
 };
-struct cFilterSetVec2_009A451A { uint32_t start, finish, end; ~cFilterSetVec2_009A451A(); };   // 0x009965EE
 struct cVec148_009A451A { uint32_t a, b, c; ~cVec148_009A451A(); };   // 0x00419140
 struct cList158_009A451A { uint32_t a; ~cList158_009A451A(); };   // 0x0096EDBC
-struct cBrowserEntryB_009A451A
-{
-	~cBrowserEntryB_009A451A();   // 0x009A1F5B
-	uint32_t a, b;
-	uint8_t s1[0x14], s2[0x14], s3[0x14];
-};
 class cGZWinFileBrowser_009A451A : public cIGZWinFileBrowser_009A451A, public cGZWin
 {
 public:
@@ -361,7 +339,7 @@ protected:
 	uint32_t fileSortDirection;            // +0x130
 	uint32_t directorySort;                // +0x134
 	void *compareFn;                       // +0x138
-	cFilterSetVec2_009A451A filterSets;           // +0x13C (a vector of 12-byte entries)
+	cFilterSetVec2 filterSets;           // +0x13C (a vector of 12-byte entries)
 	cVec148_009A451A vec148;                    // +0x148
 	uint32_t currentFilterSet;             // +0x154
 	cList158_009A451A list158;                      // +0x158 (std::list)
@@ -376,13 +354,13 @@ protected:
 	cRZString defaultSelection;            // +0x1A0
 	cRZString parentDirectoryText;         // +0x1B4
 	cRZString newDirectoryName;            // +0x1C8
-	cFileListColumn_009A451A columns[6];            // +0x1DC
+	cFileListColumn columns[6];            // +0x1DC
 	uint32_t rowHeight;                    // +0x224
 	uint32_t columnCount;                  // +0x228
 	uint32_t unknown22C;                   // +0x22C
 	uint32_t driveListSize;                // +0x230
 	uint32_t unknown234;                   // +0x234
-	cFileBrowserField_009A451A fields[4];           // +0x238 (name, type, ?, drive)
+	cFileBrowserField fields[4];           // +0x238 (name, type, ?, drive)
 	cIGZFont *defaultFont;                 // +0x2C8
 	cIGZBuffer *iconBuffers[7];            // +0x2CC
 	uint32_t unknown2E8;                   // +0x2E8
@@ -399,7 +377,7 @@ protected:
 	uint32_t unknown318;                   // +0x318
 	uint8_t layoutDirty;                   // +0x31C
 	uint8_t pad31D[3];
-	cBrowserEntryB_009A451A selected;               // +0x320
+	cBrowserEntryB selected;               // +0x320
 };
 
 // (the window manager's slot 9: posts a message by type; used by EndDialog_009A451A)

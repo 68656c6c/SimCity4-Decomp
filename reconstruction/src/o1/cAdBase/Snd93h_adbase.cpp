@@ -5,20 +5,10 @@
 // +0x18 (released by its destructor) and a cRZString at +0x1C. Names inferred.
 #include <string>
 #include "cRZString.h"
+#include "cAdTree.h"
+#include "cIFxAd.h"
 
-typedef unsigned int uint32_t;
-typedef int int32_t;
-
-struct cIFxAd
-{
-	virtual void Slot0() = 0;
-	virtual void Slot1() = 0;
-	virtual uint32_t Release() = 0;
-};
-
-struct cAdIns { void *it; bool inserted; cAdIns(); cAdIns(const cAdIns &o); };
 struct cAdPair { cRZString key; int32_t value; cAdPair(const cRZString &k, int32_t v) : key(k, 0, (uint32_t)-1), value(v) {} };
-struct cAdTree { cAdTree(); void *header; unsigned char rest[8]; ~cAdTree(); void Clear(); void *Find(const cRZString &key); cAdIns Insert(const cAdPair &p); };   // tree at +4 (dtor 0x009345F8)
 template <class T> struct cAdSP { T *p; cAdSP() : p(0) {} ~cAdSP() { if (p) p->Release(); } };
 
 class cAdBase

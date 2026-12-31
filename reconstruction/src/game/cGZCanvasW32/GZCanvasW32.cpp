@@ -12,6 +12,13 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZCanvasMessaging.h"
+#include "cIGZMessage2.h"
+#include "cRZSystemService.h"
+#include "cIGZCanvasMessage.h"
+#include "cIGZKeyMessage.h"
+#include "cFixedSizeAllocator.h"
+#include "cIGZCanvasW32.h"
+#include "cIGZMessageTarget2.h"
 
 // Basic GZCOM types. Interface layouts follow the public gzcom-dll headers.
 
@@ -24,101 +31,16 @@ template <int N> struct F118Idx {};
 template <int N> struct F118Fill : F118Fill<N - 1> { virtual void f(F118Idx<N>) = 0; };
 template <> struct F118Fill<0> {};
 
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t serviceId, int32_t priority);   // 0x0091DE0F
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(int32_t totalTickFrames);
-	virtual bool OnIdle(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
-};
-
 // ---- the message classes of dec MessagePool989960 (declared only) ----
 
-class cFixedSizeAllocator
-{
-public:
-	void Refill();  // 0x005A61B0
-	void *Allocate()
-	{
-		if (!freeList)
-			Refill();
-		void *p = freeList;
-		freeList = *(void **)p;
-		return p;
-	}
-	uint32_t elemSize;
-	uint32_t blockSize;
-	void *blocks;
-	void *freeList;
-};
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	virtual bool Create(uint32_t iid, void **outPtr) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual void SetType(uint32_t type) = 0;
-	virtual bool operator==(cIGZMessage2 const &other) const = 0;
-	virtual bool operator<(cIGZMessage2 const &other) const = 0;
-};
-class cIGZCanvasMessage : public cIGZMessage2
-{
-public:
-	virtual void Initialize(int32_t event) = 0;
-	virtual int32_t EventType() const = 0;
-};
 class cIGZMouseMessage : public cIGZMessage2
 {
 public:
-	virtual void Initialize(int32_t event, cRZPoint const &position, uint32_t keyFlags, int32_t wheelDelta) = 0;
+	virtual void Initialize(int32_t event, cRZPoint const &position, uint32_t keyFlags, uint32_t wheelDelta) = 0;
 	virtual int32_t EventType() const = 0;
 	virtual cRZPoint Position() const = 0;
 	virtual int32_t WheelDelta() const = 0;
 	virtual uint32_t KeyFlags() const = 0;
-};
-class cIGZKeyMessage : public cIGZMessage2
-{
-public:
-	virtual void Initialize(int32_t event, uint32_t key, uint32_t keyFlags, uint32_t repeatCount) = 0;
-	virtual int32_t EventType() = 0;
-	virtual uint32_t Key() = 0;
-	virtual uint32_t KeyFlags() = 0;
-	virtual uint32_t RepeatCount() = 0;
 };
 class cCanvasMessage : public cIGZCanvasMessage
 {
@@ -157,7 +79,7 @@ public:
 	virtual void SetType(uint32_t type);
 	virtual bool operator==(cIGZMessage2 const &other) const;
 	virtual bool operator<(cIGZMessage2 const &other) const;
-	virtual void Initialize(int32_t event, cRZPoint const &position, uint32_t keyFlags, int32_t wheelDelta);
+	virtual void Initialize(int32_t event, cRZPoint const &position, uint32_t keyFlags, uint32_t wheelDelta);
 	virtual int32_t EventType() const;
 	virtual cRZPoint Position() const;
 	virtual int32_t WheelDelta() const;
@@ -283,25 +205,12 @@ public:
 	virtual bool PostSystemMessage(cIGZVariant *variant) = 0;
 	virtual intptr_t GetSystemCanvasIdentifier() = 0;
 };
-class cIGZCanvasW32 : public cIGZUnknown
-{
-public:
-	virtual cIGZCanvas *AsIGZCanvas() = 0;
-	virtual intptr_t Handle() = 0;
-	virtual intptr_t Class() = 0;
-	virtual bool AddWinProcFilter(cIGZWinProcFilterW32 *, bool add) = 0;
-};
 class cIGZMessageServer2;
 class cIGZMessage;
 class cIGZMessageTargetCv : public cIGZUnknown
 {
 public:
 	virtual bool DoMessage(cIGZMessage *message) = 0;
-};
-class cIGZMessageTarget2 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZMessage2 *message) = 0;
 };
 
 class cGZCanvasW32 : public cIGZCanvas, public cIGZCanvasW32, public cIGZCanvasMessaging,
@@ -347,8 +256,8 @@ public:
 	virtual void SetInputGenerationEnabled(uint32_t which, bool enabled);
 	// cIGZCanvasW32
 	virtual cIGZCanvas *AsIGZCanvas();
-	virtual intptr_t Handle();
-	virtual intptr_t Class();
+	virtual void *Handle();
+	virtual void *Class();
 	virtual bool AddWinProcFilter(cIGZWinProcFilterW32 *filter, bool add);
 	// cIGZCanvasMessaging
 	virtual cIGZMessageServer2 *MessageServer() const;

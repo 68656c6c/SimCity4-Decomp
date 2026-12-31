@@ -12,7 +12,7 @@
 /INCLUDE:??$_Destroy@PAUcItem@@@_STL@@YAXPAUcItem@@0@Z
 /INCLUDE:??$_Destroy@PAUcItemI@@@_STL@@YAXPAUcItemI@@0@Z
 /INCLUDE:??$_Destroy@PAUsEntry94@@@_STL@@YAXPAUsEntry94@@0@Z
-/INCLUDE:??$_Destroy@PAV?$cSndRef@VcIPropMap@@@@@_STL@@YAXPAV?$cSndRef@VcIPropMap@@@@0@Z
+/INCLUDE:??$_Destroy@PAV?$cSndRef@VcITrackPropMap@@@@@_STL@@YAXPAV?$cSndRef@VcITrackPropMap@@@@0@Z
 /INCLUDE:??$_Destroy@PAVcGZPlayListEntry@@@_STL@@YAXPAVcGZPlayListEntry@@0@Z
 /INCLUDE:??$_Destroy@U?$_Deque_iterator@UGeneralMessageTargetInfo@cGZMessageServer2@@U?$_Nonconst_traits@UGeneralMessageTargetInfo@cGZMessageServer2@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@UGeneralMessageTargetInfo@cGZMessageServer2@@U?$_Nonconst_traits@UGeneralMessageTargetInfo@cGZMessageServer2@@@_STL@@@0@0@Z
 /INCLUDE:??$_Destroy@U?$_Deque_iterator@UGeneralMessageTargetInfo@cGZMessageServer@@U?$_Nonconst_traits@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@UGeneralMessageTargetInfo@cGZMessageServer@@U?$_Nonconst_traits@UGeneralMessageTargetInfo@cGZMessageServer@@@_STL@@@0@0@Z
@@ -151,7 +151,7 @@
 /INCLUDE:??$__copy_backward@PAUsLight7@nSGLDX7@@PAU12@H@_STL@@YAPAUsLight7@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
 /INCLUDE:??$__copy_backward@PAUsStage@nSGLDX7@@PAU12@H@_STL@@YAPAUsStage@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
 /INCLUDE:??$__copy_backward@PAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@PAV12@H@_STL@@YAPAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
-/INCLUDE:??$__copy_backward@PAV?$cSndRef@VcIPropMap@@@@PAV1@H@_STL@@YAPAV?$cSndRef@VcIPropMap@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+/INCLUDE:??$__copy_backward@PAV?$cSndRef@VcITrackPropMap@@@@PAV1@H@_STL@@YAPAV?$cSndRef@VcITrackPropMap@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 /INCLUDE:??$__copy_backward@PAV?$list@HV?$allocator@H@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
 /INCLUDE:??$__copy_backward@PAV?$vector@HV?$allocator@H@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$vector@HV?$allocator@H@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
 /INCLUDE:??$__copy_backward@PAV?$vector@IV?$allocator@I@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$vector@IV?$allocator@I@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
@@ -189,7 +189,7 @@
 /INCLUDE:??$__copy_backward_ptrs@PAUsEntry94@@PAU1@@_STL@@YAPAUsEntry94@@PAU1@00ABU__false_type@0@@Z
 /INCLUDE:??$__copy_backward_ptrs@PAUsPairF55@@PAU1@@_STL@@YAPAUsPairF55@@PAU1@00ABU__false_type@0@@Z
 /INCLUDE:??$__copy_backward_ptrs@PAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@PAV12@@_STL@@YAPAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@0@PAV10@00ABU__false_type@0@@Z
-/INCLUDE:??$__copy_backward_ptrs@PAV?$cSndRef@VcIPropMap@@@@PAV1@@_STL@@YAPAV?$cSndRef@VcIPropMap@@@@PAV1@00ABU__false_type@0@@Z
+/INCLUDE:??$__copy_backward_ptrs@PAV?$cSndRef@VcITrackPropMap@@@@PAV1@@_STL@@YAPAV?$cSndRef@VcITrackPropMap@@@@PAV1@00ABU__false_type@0@@Z
 /INCLUDE:??$__copy_backward_ptrs@PAV?$list@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z
 /INCLUDE:??$__copy_backward_ptrs@PAV?$vector@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z
 /INCLUDE:??$__copy_backward_ptrs@PAV?$vector@IV?$allocator@I@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@IV?$allocator@I@_STL@@@0@PAV10@00ABU__false_type@0@@Z
@@ -368,7 +368,7 @@
 /INCLUDE:??$__uninitialized_copy@PAUsLight7@nSGLDX7@@PAU12@@_STL@@YAPAUsLight7@nSGLDX7@@PAU12@00ABU__false_type@0@@Z
 /INCLUDE:??$__uninitialized_copy@PAUsLuaReg@@PAU1@@_STL@@YAPAUsLuaReg@@PAU1@00ABU__false_type@0@@Z
 /INCLUDE:??$__uninitialized_copy@PAUsRegion@nSGLDX7@@PAU12@@_STL@@YAPAUsRegion@nSGLDX7@@PAU12@00ABU__false_type@0@@Z
-/INCLUDE:??$__uninitialized_copy@PAV?$cSndRef@VcIPropMap@@@@PAV1@@_STL@@YAPAV?$cSndRef@VcIPropMap@@@@PAV1@00ABU__false_type@0@@Z
+/INCLUDE:??$__uninitialized_copy@PAV?$cSndRef@VcITrackPropMap@@@@PAV1@@_STL@@YAPAV?$cSndRef@VcITrackPropMap@@@@PAV1@00ABU__false_type@0@@Z
 /INCLUDE:??$__uninitialized_copy@PAV?$list@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z
 /INCLUDE:??$__uninitialized_copy@PAV?$vector@HV?$allocator@H@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@HV?$allocator@H@_STL@@@0@PAV10@00ABU__false_type@0@@Z
 /INCLUDE:??$__uninitialized_copy@PAV?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@PAXV?$allocator@PAX@_STL@@@0@PAV10@00ABU__false_type@0@@Z
@@ -431,7 +431,7 @@
 /INCLUDE:??$__uninitialized_fill_n@PAUsTag16@@IU1@@_STL@@YAPAUsTag16@@PAU1@IABU1@ABU__false_type@0@@Z
 /INCLUDE:??$__uninitialized_fill_n@PAUsTexSlotB@nSGLDX7@@IU12@@_STL@@YAPAUsTexSlotB@nSGLDX7@@PAU12@IABU12@ABU__false_type@0@@Z
 /INCLUDE:??$__uninitialized_fill_n@PAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@IV12@@_STL@@YAPAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@0@PAV10@IABV10@ABU__false_type@0@@Z
-/INCLUDE:??$__uninitialized_fill_n@PAV?$cSndRef@VcIPropMap@@@@IV1@@_STL@@YAPAV?$cSndRef@VcIPropMap@@@@PAV1@IABV1@ABU__false_type@0@@Z
+/INCLUDE:??$__uninitialized_fill_n@PAV?$cSndRef@VcITrackPropMap@@@@IV1@@_STL@@YAPAV?$cSndRef@VcITrackPropMap@@@@PAV1@IABV1@ABU__false_type@0@@Z
 /INCLUDE:??$__uninitialized_fill_n@PAV?$list@HV?$allocator@H@_STL@@@_STL@@IV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@IABV10@ABU__false_type@0@@Z
 /INCLUDE:??$__uninitialized_fill_n@PAV?$vector@HV?$allocator@H@_STL@@@_STL@@IV12@@_STL@@YAPAV?$vector@HV?$allocator@H@_STL@@@0@PAV10@IABV10@ABU__false_type@0@@Z
 /INCLUDE:??$__uninitialized_fill_n@PAV?$vector@IV?$allocator@I@_STL@@@_STL@@IV12@@_STL@@YAPAV?$vector@IV?$allocator@I@_STL@@@0@PAV10@IABV10@ABU__false_type@0@@Z
@@ -482,7 +482,7 @@
 /INCLUDE:??$fill@PAUsLight7@nSGLDX7@@U12@@_STL@@YAXPAUsLight7@nSGLDX7@@0ABU12@@Z
 /INCLUDE:??$fill@PAUsStage@nSGLDX7@@U12@@_STL@@YAXPAUsStage@nSGLDX7@@0ABU12@@Z
 /INCLUDE:??$fill@PAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@V12@@_STL@@YAXPAV?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@0@0ABV10@@Z
-/INCLUDE:??$fill@PAV?$cSndRef@VcIPropMap@@@@V1@@_STL@@YAXPAV?$cSndRef@VcIPropMap@@@@0ABV1@@Z
+/INCLUDE:??$fill@PAV?$cSndRef@VcITrackPropMap@@@@V1@@_STL@@YAXPAV?$cSndRef@VcITrackPropMap@@@@0ABV1@@Z
 /INCLUDE:??$fill@PAV?$list@HV?$allocator@H@_STL@@@_STL@@V12@@_STL@@YAXPAV?$list@HV?$allocator@H@_STL@@@0@0ABV10@@Z
 /INCLUDE:??$fill@PAV?$vector@IV?$allocator@I@_STL@@@_STL@@V12@@_STL@@YAXPAV?$vector@IV?$allocator@I@_STL@@@0@0ABV10@@Z
 /INCLUDE:??$fill@PAV?$vector@UPieFlt140@@V?$allocator@UPieFlt140@@@_STL@@@_STL@@V12@@_STL@@YAXPAV?$vector@UPieFlt140@@V?$allocator@UPieFlt140@@@_STL@@@0@0ABV10@@Z
@@ -523,7 +523,7 @@
 /INCLUDE:??$pop_heap@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@0USCmp@@@Z
 /INCLUDE:??$pop_heap@PAUcLBItem@@UcLBCmp70@@@_STL@@YAXPAUcLBItem@@0UcLBCmp70@@@Z
 /INCLUDE:??$pop_heap@PAVcRZString@@VcFileTimeCompare@@@_STL@@YAXPAVcRZString@@0VcFileTimeCompare@@@Z
-/INCLUDE:??$random_shuffle@PAPAUcHtmlItem@@@_STL@@YAXPAPAUcHtmlItem@@0@Z
+/INCLUDE:??$random_shuffle@PAPAUcHTMLElement@@@_STL@@YAXPAPAUcHTMLElement@@0@Z
 /INCLUDE:??$random_shuffle@PAVcRZString@@@_STL@@YAXPAVcRZString@@0@Z
 /INCLUDE:??$random_shuffle@U?$_Deque_iterator@PAUOcc68@@U?$_Nonconst_traits@PAUOcc68@@@_STL@@@_STL@@@_STL@@YAXU?$_Deque_iterator@PAUOcc68@@U?$_Nonconst_traits@PAUOcc68@@@_STL@@@0@0@Z
 /INCLUDE:??$search@PBDPBDU?$_Eq_traits@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD000U?$_Eq_traits@V?$char_traits@D@_STL@@@0@@Z
@@ -559,7 +559,7 @@
 /INCLUDE:??$uninitialized_fill_n@PAUsLight7@nSGLDX7@@IU12@@_STL@@YAPAUsLight7@nSGLDX7@@PAU12@IABU12@@Z
 /INCLUDE:??$uninitialized_fill_n@PAUsPairF55@@IU1@@_STL@@YAPAUsPairF55@@PAU1@IABU1@@Z
 /INCLUDE:??$uninitialized_fill_n@PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@IV12@@_STL@@YAPAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@PAV10@IABV10@@Z
-/INCLUDE:??$uninitialized_fill_n@PAV?$cSndRef@VcIPropMap@@@@IV1@@_STL@@YAPAV?$cSndRef@VcIPropMap@@@@PAV1@IABV1@@Z
+/INCLUDE:??$uninitialized_fill_n@PAV?$cSndRef@VcITrackPropMap@@@@IV1@@_STL@@YAPAV?$cSndRef@VcITrackPropMap@@@@PAV1@IABV1@@Z
 /INCLUDE:??$uninitialized_fill_n@PAV?$list@HV?$allocator@H@_STL@@@_STL@@IV12@@_STL@@YAPAV?$list@HV?$allocator@H@_STL@@@0@PAV10@IABV10@@Z
 /INCLUDE:??$uninitialized_fill_n@PAVcRZString@@IV1@@_STL@@YAPAVcRZString@@PAV1@IABV1@@Z
 /INCLUDE:??$unique@PAH@_STL@@YAPAHPAH0@Z
@@ -664,4 +664,3 @@
 /INCLUDE:??0?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@_STL@@@_STL@@QAE@ABU01@@Z
 /INCLUDE:??0?$pair@$$CBVcRZString@@UXH@@@_STL@@QAE@ABU01@@Z
 /INCLUDE:??0?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@QAE@ABU01@@Z
-/INCLUDE:??0?$pair@$$CBVcRZString@@UsCacheEntry@@@_STL@@QAE@ABVcRZString@@ABUsCacheEntry@@@Z

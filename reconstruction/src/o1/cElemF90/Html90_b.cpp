@@ -4,7 +4,6 @@
 template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template<> struct Fill<0> {};
-struct cObjF90 { virtual void v0(); virtual void AddRef(); virtual void Release(); };
 struct cElemF90
 {
 	cRZString s;
@@ -24,14 +23,14 @@ struct cViewF90 : Fill<16>
 	void *p14;
 	char act;
 	char pad_0x19[0x2c - 0x19];
-	cObjF90 *p2c;
-	cObjF90 *p30;
+	cIGZUnknown *p2c;
+	cIGZUnknown *p30;
 	char pad_0x34[0x130 - 0x34];
 	cElemF90 e130;
 	char pad_0x158[0x15c - 0x158];
 	VecF90 v;
 	bool SetBase(const cRZString &s);
-	bool Init(cObjF90 *a, cObjF90 *b, const cRZString &s);
+	bool Init(cIGZUnknown *a, cIGZUnknown *b, const cRZString &s);
 	void Update();
 	bool TryAttr(const char *name, void *out, bool flag);
 	void EndTagX(const char *a, const char *b);   // 0x8FF7FD

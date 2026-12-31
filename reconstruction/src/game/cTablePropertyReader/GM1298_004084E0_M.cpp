@@ -1,6 +1,7 @@
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
+#include "cISC4Advisor.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -56,17 +57,11 @@ cTablePropertyReader::cTablePropertyReader(cIGZPropTable_84E0 *state, const char
 }
 #pragma code_seg()
 
-class cISC4Advisor_419D60
-{
-public:
-    V1 V1 V1
-    virtual void Init(int row);                 // 0x0c
-};
 class cSC4AdvisorSystem
 {
 public:
     V4 V1 V1 V1
-    virtual cISC4Advisor_419D60 *GetAdvisor(int id);   // 0x1c
+    virtual cISC4Advisor *GetAdvisor(int id);   // 0x1c
     bool UpdateAdvisors();
     void CreateAdvisor(int row);                // 0x004199B0
 
@@ -98,7 +93,7 @@ bool cSC4AdvisorSystem::UpdateAdvisors()
             reader.mState->Pop(1);
             if (id)
             {
-                cISC4Advisor_419D60 *advisor = GetAdvisor(id);
+                cISC4Advisor *advisor = GetAdvisor(id);
                 if (advisor)
                     advisor->Init(row);
                 else

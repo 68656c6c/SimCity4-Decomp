@@ -1,6 +1,6 @@
 #ifndef SC4_CISC4APP_H
 #define SC4_CISC4APP_H
-// cISC4App (IID 0x26CE01C0): 71 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
+// cISC4App (IID 0x26CE01C0): 71 slots, vtable 0x00A86AF0 (second base of cSC4App, +0xC). Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
 // The result of slots 4, 5 is not the one of gzcom-dll: the program returns something else, or nothing.
 // Open: the function in slot 18 may return nothing; the result here is the one of gzcom-dll.
 // cl puts all overloads of a name where the first one stands, the last one declared first: each group is written in reverse.

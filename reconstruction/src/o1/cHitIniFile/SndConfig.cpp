@@ -8,68 +8,8 @@
 #include "gzcom.h"
 #include "cRZFile.h"
 #include "cIGZCOM.h"
-
-// +0x1C: the sections (12 bytes)
-class cRZIniFileSections
-{
-public:
-	cRZIniFileSections();    // 0x00671890
-	~cRZIniFileSections();   // 0x00662B30
-	void clear();            // 0x00662AF0
-	void *find(const cRZString &name);   // 0x00662840 (the node, or the header)
-	void *header;
-	void *data[2];   // (leftmost node is the header's +8)
-};
-
-// +0x28: the entries, (key, value) string pairs (12 bytes)
-class cRZIniFileEntries
-{
-public:
-	cRZIniFileEntries();    // 0x0081D200
-	~cRZIniFileEntries();   // 0x0081D1B0
-	void *find(const cRZString &name);   // 0x00662840 (same code as the sections' find)
-	void *header;
-	void *data[2];
-};
-
-class cRZIniFile
-{
-public:
-	cRZIniFile();
-	cRZIniFile(const cRZString &path);
-	cRZIniFile(cIGZFile *file);
-	virtual ~cRZIniFile();
-
-	virtual const cIGZString &GetPath() const;      // (0x0091C570, shared with cRZFile)
-	virtual void SetPath(const cRZString &path);
-	void SetPathCall(const cRZString &path);   // (the same code, called directly)
-	virtual cIGZFile *GetFile() const;              // (0x009DB800, shared)
-	virtual bool SetFile(cIGZFile *file);
-	virtual bool Close();
-	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);
-	virtual bool ReadNumber(const cRZString &section, const cRZString &key, int *value);
-	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void *data, uint32_t size);
-	virtual bool WriteEntry(const cRZString &section, const cRZString &key, const cRZString &value);
-	virtual bool WriteNumber(const cRZString &section, const cRZString &key, int value);
-	virtual bool WriteBinaryEntry(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
-	virtual bool EnumEntries(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
-	virtual bool EnumSections(void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
-	virtual bool SectionExists(const cIGZString &section);
-	virtual bool SetLeaveFileOpenBetweenOperations(bool value);
-	virtual bool LoadSectionNames(bool create);   // 0x0091DB73
-	virtual bool GetFileLine(cRZString &line);
-	virtual bool Open(bool forWriting);
-
-protected:
-	cRZString path;                 // +0x04
-	bool flag18;                    // +0x18
-	bool dirty;                     // +0x19
-	cRZIniFileSections sections;    // +0x1C
-	cRZIniFileEntries entries;      // +0x28
-	cIGZFile *file;                 // +0x34
-	bool flag38;                    // +0x38
-};
+#include "cIGZService3AF85BB7.h"
+#include "cSndConfig.h"
 
 template <class T, uint32_t iid, uint32_t srvid>
 class cRZSysServPtrGameB
@@ -161,37 +101,6 @@ public:
 	virtual void Slot46(uint32_t id, uint32_t value) = 0;   // +0xB8
 };
 
-class cIGZService3AF85BB7 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Slot15(void *object) = 0;   // +0x3C
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Slot25(cIGZUnknown *object, uint32_t id) = 0;   // +0x64
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual bool Slot28(uint32_t id, uint32_t iid, void **outPtr) = 0;   // +0x70
-};
-
 typedef cRZSysServPtrGameB<cIGZService106077D2, 0x106077D2, 0x23CECBA0> cSoundServicePtr;
 typedef cRZSysServPtrGameB<cIGZServiceBB1BD9A8, 0xBB1BD9A8, 0x1B2CE671> cSoundLogServicePtr;
 typedef cRZSysServPtrGameB<cIGZService3AF85BB7, 0x3AF85BB7, 0x1AF85BFB> cSoundCreateServicePtr;
@@ -237,51 +146,6 @@ typedef cRZSysServPtrGameB<cIGZService0073283C, 0x0073283C, 0xC416025C> cResFact
 // A settings file (cRZIniFile) plus a second interface at +0x3C (vtable 0x00AD2394,
 // reference counted at +0x40) that reads the "Config" section and then the
 // "DBSegments" / "ResourceFactories" sections.
-
-class cIGZSoundConfig : public cIGZUnknown
-{
-public:
-	virtual bool Load() = 0;       // 0x0093756A
-	virtual bool Slot4() = 0;      // 0x00937159
-	virtual bool EnumEntries(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context) = 0;
-	virtual bool SetPath(const cIGZString &path) = 0;
-	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value) = 0;
-};
-
-class cSndConfig : public cRZIniFile, public cIGZSoundConfig
-{
-public:
-	cSndConfig();
-	cSndConfig(cIGZFile *file);
-	virtual ~cSndConfig();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Load();
-	virtual bool Slot4();
-	virtual bool EnumEntries(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);
-	virtual bool SetPath(const cIGZString &path);
-	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);
-	using cRZIniFile::SetPath;
-
-	bool AddDataBlock(const cIGZString &path);
-	bool LoadTrackDataBlocks();
-	bool LoadHitManTypeGroups();
-	bool LoadSndDataSourceCreators();
-	bool LoadSndCreators();
-	bool LoadResourceFactories();
-	bool LoadPackedDbSegments();
-	bool AddGroupEntry(uint32_t id, cRZString &text);
-	bool AddPackedDbSegment(uint32_t key, const cRZString &text);
-	bool RegisterFactory(uint32_t key, const cIGZString &clsidText);
-
-private:
-	uint32_t refCount;          // +0x40
-	std::set<uint32_t> ids;     // +0x44
-	bool flag50;                // +0x50
-	cRZString name;             // +0x54
-};
 
 #pragma code_seg(".text$0093638E")
 cSndConfig::cSndConfig(cIGZFile *file)

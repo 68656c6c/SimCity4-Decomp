@@ -2,15 +2,9 @@
 // has room for only a part of the travellers, the rest becomes a new trip behind this one. Names are inferred.
 #include <list>
 #include <vector>
+#include "cRouteSteps.h"
 __int64 ReadTimeStamp_0071D440();                                // rdtsc, expanded in the binary
 extern float gMillisecondsPerTick_0071D440;   // 0xB0A840
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
-// steps along a route, as in the matched 0x00721990; the copy constructor is the shared one at 0x00459E80
-struct cRouteSteps_0071D440 : std::vector<uint8_t>
-{
-    cRouteSteps_0071D440(const cRouteSteps_0071D440 &other);   // codegen-only: no body, the original calls it
-};
 struct cSliceHistory_0071D440
 {
 	unsigned int step;
@@ -76,8 +70,8 @@ public:
 };
 struct tTrip_0071D440
 {
-    cRouteSteps_0071D440 path;
-    cRouteSteps_0071D440 transfers;
+    cRouteSteps path;
+    cRouteSteps transfers;
     uint32_t travellers;
     uint8_t purpose;
     uint8_t wealth;
@@ -90,9 +84,9 @@ struct tTrip_0071D440
 typedef std::list<tTrip_0071D440> tTripList_0071D440;
 struct cTripSource_0071D440
 {
-    virtual bool QueryInterface(unsigned long, void **);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
+    virtual bool QueryInterface(uint32_t, void **);
+    virtual uint32_t AddRef();
+    virtual uint32_t Release();
     virtual tTripList_0071D440 &GetTrips();
 };
 struct TripSourcePtr_0071D440
@@ -132,9 +126,9 @@ struct TripSourcePtr_0071D440
 };
 struct TripBuilding_0071D440
 {
-    virtual bool QueryInterface(unsigned long, void **);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
+    virtual bool QueryInterface(uint32_t, void **);
+    virtual uint32_t AddRef();
+    virtual uint32_t Release();
     virtual void vfn_0x0c();
     virtual cTripSource_0071D440 *GetTripSource();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
@@ -145,9 +139,9 @@ struct TripBuilding_0071D440
 };
 struct TripConnection_0071D440
 {
-    virtual bool QueryInterface(unsigned long, void **);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
+    virtual bool QueryInterface(uint32_t, void **);
+    virtual uint32_t AddRef();
+    virtual uint32_t Release();
     virtual void vfn_0x0c();
     virtual cTripSource_0071D440 *GetTripSource();
     virtual void vfn_0x14();

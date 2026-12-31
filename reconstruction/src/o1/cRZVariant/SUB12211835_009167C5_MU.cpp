@@ -2,13 +2,14 @@
 // cRZVariant (vtable 0x00ACECD0): the framework's cIGZVariant. The interface
 // (and so the vtable order) is as in Scion, but the implementation is not:
 // the value is a union at +4 with a 16-bit reference count and a 16-bit type
-// (tagRZVariant_009167C5::Type, 0x8000 = array) after it and the array element count
+// (tagRZVariant::Type, 0x8000 = array) after it and the array element count
 // at +0x10. The virtual SetVal methods forward to non-virtual setters.
 // (The As... and const Ref... getters are identical code the linker shares
 // with game classes; they and RefIGZUnknown_009167C5 are only declared here.)
 #include <string.h>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cRZVariant.h"
 
 typedef void *tVoidPtr_009167C5;
 
@@ -22,87 +23,6 @@ typedef void *tVoidPtr_009167C5;
 #define DECL_VARIANT_RETURN_AS_REF_009167C5(name, type) \
 	virtual type *Ref ## name () const = 0; \
 	virtual void Ref ## name (const type *values, uint32_t count) = 0
-
-struct tagRZVariant_009167C5
-{
-	typedef enum
-	{
-		Void = 0, Bool = 1, Uint8 = 2, Sint8 = 3, Uint16 = 4, Sint16 = 5,
-		Uint32 = 6, Sint32 = 7, Uint64 = 8, Sint64 = 9, Float32 = 10, Float64 = 11,
-		Char = 12, RZUnicodeChar = 13, RZChar = 14, VoidPtr = 15, IGZUnknown = 16,
-		Array = 0x8000,
-	} Type;
-};
-
-class __declspec(novtable) cIGZVariant : public cIGZUnknown
-{
-public:
-	virtual tagRZVariant_009167C5::Type GetType_009167C5() const = 0;
-	virtual uint32_t GetCount() const = 0;
-	virtual bool Erase() = 0;
-	virtual bool CopyFrom_009167C5(const cIGZVariant &src) = 0;
-	virtual bool CreateCopy_009167C5(cIGZVariant **dest) const = 0;
-	virtual bool CanGetVal_009167C5(tagRZVariant_009167C5::Type valueType) const = 0;
-	DECL_VARIANT_TYPE_009167C5(Bool, bool);
-	DECL_VARIANT_TYPE_009167C5(Uint8, uint8_t);
-	DECL_VARIANT_TYPE_009167C5(Sint8, int8_t);
-	DECL_VARIANT_TYPE_009167C5(Uint16, uint16_t);
-	DECL_VARIANT_TYPE_009167C5(Sint16, int16_t);
-	DECL_VARIANT_TYPE_009167C5(Uint32, uint32_t);
-	DECL_VARIANT_TYPE_009167C5(Sint32, int32_t);
-	DECL_VARIANT_TYPE_009167C5(Uint64, uint64_t);
-	DECL_VARIANT_TYPE_009167C5(Sint64, int64_t);
-	DECL_VARIANT_TYPE_009167C5(Float32, float);
-	DECL_VARIANT_TYPE_009167C5(Float64, double);
-	DECL_VARIANT_TYPE_009167C5(Char, char);
-	DECL_VARIANT_TYPE_009167C5(RZUnicodeChar, wchar_t);
-	DECL_VARIANT_TYPE_009167C5(RZChar, char);
-	DECL_VARIANT_TYPE_009167C5(VoidPtr, void *);
-	virtual bool CreateValString_009167C5(cIGZString **dest) const = 0;
-	virtual bool GetValString_009167C5(cIGZString &dest) const = 0;
-	virtual void SetValString_009167C5(const cIGZString &src) = 0;
-	virtual bool GetValVoid_009167C5(void *dest, uint32_t &size) const = 0;
-	virtual void SetValVoid_009167C5(const void *src, uint32_t size) = 0;
-	virtual bool GetValUnknown_009167C5(uint32_t iid, void **dest) = 0;
-	virtual cIGZUnknown *GetValUnknown_009167C5() = 0;
-	virtual void SetValUnknown(cIGZUnknown *src) = 0;
-	DECL_VARIANT_RETURN_AS_009167C5(Bool, bool);
-	DECL_VARIANT_RETURN_AS_009167C5(Uint8, uint8_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Sint8, int8_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Uint16, uint16_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Sint16, int16_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Uint32, uint32_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Sint32, int32_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Uint64, uint64_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Sint64, int64_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Float32, float);
-	DECL_VARIANT_RETURN_AS_009167C5(Float64, double);
-	DECL_VARIANT_RETURN_AS_009167C5(Char, char);
-	DECL_VARIANT_RETURN_AS_009167C5(RZUnicodeChar, wchar_t);
-	DECL_VARIANT_RETURN_AS_009167C5(RZChar, char);
-	virtual void *AsVoidPtr_009167C5() = 0;
-	virtual void *AsVoidPtr_009167C5() const = 0;
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Bool, bool);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Uint8, uint8_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Sint8, int8_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Uint16, uint16_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Sint16, int16_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Uint32, uint32_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Sint32, int32_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Uint64, uint64_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Sint64, int64_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Float32, float);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Float64, double);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Char, char);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(RZUnicodeChar, wchar_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(RZChar, char);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(VoidPtr, tVoidPtr_009167C5);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Void, void);
-	virtual cIGZUnknown *RefIGZUnknown_009167C5() const = 0;
-	virtual bool RefIGZUnknown_009167C5(uint32_t iid, void **out) = 0;
-	virtual void RefIGZUnknown_009167C5(cIGZUnknown *src) = 0;
-	virtual ~cIGZVariant() {}
-};
 
 #undef DECL_VARIANT_TYPE
 #undef DECL_VARIANT_RETURN_AS
@@ -121,132 +41,6 @@ public:
 	virtual void Ref ## name (const type *values, uint32_t count)
 
 #pragma pack(push, 4)
-class cRZVariant : public cIGZVariant
-{
-public:
-	cRZVariant();
-	cRZVariant(const cRZVariant &src);
-	cRZVariant(const cIGZString &src);
-	cRZVariant(cIGZUnknown *src);
-	cRZVariant(const void *values, uint32_t n, uint16_t elementType);
-	cRZVariant(bool value);
-	cRZVariant(uint8_t value);
-	cRZVariant(uint16_t value);
-	cRZVariant(uint32_t value);
-	cRZVariant(int32_t value);
-	cRZVariant(uint64_t value);
-	cRZVariant(int64_t value);
-	cRZVariant(float value);
-	cRZVariant(double value);
-	cRZVariant(void *value);
-	virtual ~cRZVariant();
-
-	cRZVariant &operator=(const cRZVariant &src);
-	cRZVariant &operator=(const cIGZVariant &src);
-	bool ToString_009167C5(cIGZString &dest) const;
-	static bool ConvertTypes_009167C5(const cRZVariant &src, cRZVariant &dest);
-	static bool ConvertToInt64_009167C5(const cRZVariant &src, cRZVariant &dest);
-	static bool ConvertToFloat64_009167C5(const cRZVariant &src, cRZVariant &dest);
-	static bool ConvertToString_009167C5(const cRZVariant &src, cRZString &dest);   // 0x00916EAA (near miss)
-	static bool ConvertFromString(const cRZString &src, cRZVariant &dest);   // 0x009167C5 (not done)
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual tagRZVariant_009167C5::Type GetType_009167C5() const;
-	virtual uint32_t GetCount() const;
-	virtual bool Erase();
-	virtual bool CopyFrom_009167C5(const cIGZVariant &src);
-	virtual bool CreateCopy_009167C5(cIGZVariant **dest) const;
-	virtual bool CanGetVal_009167C5(tagRZVariant_009167C5::Type valueType) const;
-	DECL_VARIANT_TYPE_009167C5(Bool, bool);
-	DECL_VARIANT_TYPE_009167C5(Uint8, uint8_t);
-	DECL_VARIANT_TYPE_009167C5(Sint8, int8_t);
-	DECL_VARIANT_TYPE_009167C5(Uint16, uint16_t);
-	DECL_VARIANT_TYPE_009167C5(Sint16, int16_t);
-	DECL_VARIANT_TYPE_009167C5(Uint32, uint32_t);
-	DECL_VARIANT_TYPE_009167C5(Sint32, int32_t);
-	DECL_VARIANT_TYPE_009167C5(Uint64, uint64_t);
-	DECL_VARIANT_TYPE_009167C5(Sint64, int64_t);
-	DECL_VARIANT_TYPE_009167C5(Float32, float);
-	DECL_VARIANT_TYPE_009167C5(Float64, double);
-	DECL_VARIANT_TYPE_009167C5(Char, char);
-	DECL_VARIANT_TYPE_009167C5(RZUnicodeChar, wchar_t);
-	DECL_VARIANT_TYPE_009167C5(RZChar, char);
-	DECL_VARIANT_TYPE_009167C5(VoidPtr, void *);
-	virtual bool CreateValString_009167C5(cIGZString **dest) const;
-	virtual bool GetValString_009167C5(cIGZString &dest) const;
-	virtual void SetValString_009167C5(const cIGZString &src);
-	void SetString_009167C5(const cIGZString &src);
-	virtual bool GetValVoid_009167C5(void *dest, uint32_t &size) const;
-	virtual void SetValVoid_009167C5(const void *src, uint32_t size);
-	virtual bool GetValUnknown_009167C5(uint32_t iid, void **dest);
-	bool GetUnknown_009167C5(uint32_t iid, void **dest);
-	virtual cIGZUnknown *GetValUnknown_009167C5();
-	virtual void SetValUnknown(cIGZUnknown *src);
-	void SetUnknown_009167C5(cIGZUnknown *src);
-	DECL_VARIANT_RETURN_AS_009167C5(Bool, bool);
-	DECL_VARIANT_RETURN_AS_009167C5(Uint8, uint8_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Sint8, int8_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Uint16, uint16_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Sint16, int16_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Uint32, uint32_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Sint32, int32_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Uint64, uint64_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Sint64, int64_t);
-	DECL_VARIANT_RETURN_AS_009167C5(Float32, float);
-	DECL_VARIANT_RETURN_AS_009167C5(Float64, double);
-	DECL_VARIANT_RETURN_AS_009167C5(Char, char);
-	DECL_VARIANT_RETURN_AS_009167C5(RZUnicodeChar, wchar_t);
-	DECL_VARIANT_RETURN_AS_009167C5(RZChar, char);
-	virtual void *AsVoidPtr_009167C5();
-	virtual void *AsVoidPtr_009167C5() const;
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Bool, bool);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Uint8, uint8_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Sint8, int8_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Uint16, uint16_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Sint16, int16_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Uint32, uint32_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Sint32, int32_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Uint64, uint64_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Sint64, int64_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Float32, float);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Float64, double);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Char, char);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(RZUnicodeChar, wchar_t);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(RZChar, char);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(VoidPtr, tVoidPtr_009167C5);
-	DECL_VARIANT_RETURN_AS_REF_009167C5(Void, void);
-	virtual cIGZUnknown *RefIGZUnknown_009167C5() const;
-	virtual bool RefIGZUnknown_009167C5(uint32_t iid, void **out);
-	virtual void RefIGZUnknown_009167C5(cIGZUnknown *src);
-
-protected:
-	void Destroy();
-
-	union
-	{
-		bool b;
-		uint8_t u8;
-		int8_t s8;
-		uint16_t u16;
-		int16_t s16;
-		uint32_t u32;
-		int32_t s32;
-		uint64_t u64;
-		int64_t s64;
-		float f32;
-		double f64;
-		char c;
-		wchar_t wc;
-		void *ptr;
-		cIGZUnknown *unk;
-	} data;              // +0x04
-	uint16_t refCount;   // +0x0C
-	uint16_t type;       // +0x0E
-	uint32_t count;      // +0x10
-};
 #pragma pack(pop)
 
 extern "C" int __cdecl isdigit(int c);
@@ -362,7 +156,7 @@ bool cRZVariant::ConvertFromString(const cRZString &src, cRZVariant &dest)
 
 	switch (dest.type)
 	{
-	case tagRZVariant_009167C5::Bool:
+	case tagRZVariant::Bool:
 	{
 		if (parsed == kParsedUnsigned)
 			dest.SetValBool(unsignedValue != 0);
@@ -373,7 +167,7 @@ bool cRZVariant::ConvertFromString(const cRZString &src, cRZVariant &dest)
 		break;
 	}
 #define CONVERT_INT_009167C5(name, ctype) \
-	case tagRZVariant_009167C5::name: \
+	case tagRZVariant::name: \
 		if (parsed == kParsedUnsigned) \
 			dest.SetVal ## name((ctype)unsignedValue); \
 		else if (parsed == kParsedSigned) \
@@ -392,19 +186,19 @@ bool cRZVariant::ConvertFromString(const cRZString &src, cRZVariant &dest)
 	CONVERT_INT_009167C5(Float32, float);
 	CONVERT_INT_009167C5(Float64, double);
 #undef CONVERT_INT
-	case tagRZVariant_009167C5::Char:
+	case tagRZVariant::Char:
 		dest.SetValChar(0);
 		break;
-	case tagRZVariant_009167C5::RZUnicodeChar:
+	case tagRZVariant::RZUnicodeChar:
 		dest.SetValRZUnicodeChar(0);
 		break;
-	case tagRZVariant_009167C5::RZChar:
+	case tagRZVariant::RZChar:
 		dest.SetValRZChar(0);
 		break;
-	case tagRZVariant_009167C5::VoidPtr:
+	case tagRZVariant::VoidPtr:
 		dest.data.u32 = RZHexToULong_0090FCEF_009167C5(src.c_str());
 		break;
-	case tagRZVariant_009167C5::IGZUnknown:
+	case tagRZVariant::IGZUnknown:
 	{
 		cIGZUnknown *object = dest.data.unk;
 		cIGZString *string = NULL;
@@ -416,60 +210,60 @@ bool cRZVariant::ConvertFromString(const cRZString &src, cRZVariant &dest)
 			string->Release();
 		break;
 	}
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::Bool:
+	case tagRZVariant::Array | tagRZVariant::Bool:
 		dest.SetValBool(0);
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::Uint8:
+	case tagRZVariant::Array | tagRZVariant::Uint8:
 		dest.SetValUint8(0);
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::Sint8:
+	case tagRZVariant::Array | tagRZVariant::Sint8:
 		dest.SetValSint8(0);
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::Uint16:
+	case tagRZVariant::Array | tagRZVariant::Uint16:
 		dest.SetValUint16(0);
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::Sint16:
+	case tagRZVariant::Array | tagRZVariant::Sint16:
 		dest.SetValSint16(0);
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::Uint32:
+	case tagRZVariant::Array | tagRZVariant::Uint32:
 		dest.SetValUint32(0);
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::Sint32:
+	case tagRZVariant::Array | tagRZVariant::Sint32:
 		dest.SetValSint32(0);
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::Uint64:
+	case tagRZVariant::Array | tagRZVariant::Uint64:
 		dest.SetValUint64(0);
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::Sint64:
+	case tagRZVariant::Array | tagRZVariant::Sint64:
 		dest.SetValSint64(0);
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::Float32:
+	case tagRZVariant::Array | tagRZVariant::Float32:
 		dest.SetValFloat32(0.0f);
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::Float64:
+	case tagRZVariant::Array | tagRZVariant::Float64:
 		dest.SetValFloat64(0.0);
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::Char:
+	case tagRZVariant::Array | tagRZVariant::Char:
 	{
 		std::string narrow;
 		RZCopyToStd_009167C5(&src, &narrow);
 		dest.RefChar(narrow.data(), narrow.size());
 		break;
 	}
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::RZUnicodeChar:
+	case tagRZVariant::Array | tagRZVariant::RZUnicodeChar:
 	{
 		tWString_009167C5 wide;
 		RZWidenString_009167C5(&src, &wide);
 		dest.RefRZUnicodeChar(wide.data(), wide.size());
 		break;
 	}
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::RZChar:
+	case tagRZVariant::Array | tagRZVariant::RZChar:
 		dest.RefRZChar(src.data(), src.size());
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::VoidPtr:
+	case tagRZVariant::Array | tagRZVariant::VoidPtr:
 		dest.SetValVoidPtr(0);
 		break;
-	case tagRZVariant_009167C5::Array | tagRZVariant_009167C5::IGZUnknown:
+	case tagRZVariant::Array | tagRZVariant::IGZUnknown:
 		dest.SetValUnknown(0);
 		break;
 	default:

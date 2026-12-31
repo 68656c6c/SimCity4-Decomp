@@ -12,7 +12,7 @@ class cISC4Lot;
 class cISC4LotBaseTextureOccupant;
 class cISC4LotConfiguration;
 class cISC4Occupant;
-class cSC4LotConfigurationObject;
+struct cSC4LotConfigurationObject;
 template <class T> struct SC4Rect;
 
 class cISC4LotDeveloper : public cIGZUnknown

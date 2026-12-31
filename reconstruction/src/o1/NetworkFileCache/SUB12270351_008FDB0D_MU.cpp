@@ -6,16 +6,9 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZFile.h"
+#include "sCacheBuf.h"
 
 extern "C" long __cdecl time(long *t);
-
-struct sCacheBuf_008FDB0D
-{
-	char *data;
-	unsigned size;
-	unsigned short refs;
-	unsigned Release();   // 0x008FC3C3
-};
 
 struct sCacheHash_008FDB0D
 {
@@ -36,7 +29,7 @@ struct sCacheEntry_008FDB0D
 	sCacheEntry_008FDB0D &operator=(const sCacheEntry_008FDB0D &o);  // 0x008FCD0A
 
 	cRZString name;
-	sCacheBuf_008FDB0D *buf;
+	sCacheBuf *buf;
 	int a18, a1c, a20, a24, a28, a2c;
 };
 
@@ -44,10 +37,10 @@ struct sCacheEntry_008FDB0D
 typedef std::hash_map<cRZString, sCacheEntry_008FDB0D, sCacheHash_008FDB0D, sCacheEq_008FDB0D> tCacheMap_008FDB0D;
 
 // the browser's disk cache ("Maxis Network Cache\"; vtable 0x00ACD418, names inferred)
-class cNetCache_008FDB0D
+class NetworkFileCache_008FDB0D
 {
 public:
-	virtual ~cNetCache_008FDB0D();                               // slot 0
+	virtual ~NetworkFileCache_008FDB0D();                               // slot 0
 	virtual bool Init();                                // slot 1
 	virtual bool Shutdown();                            // slot 2   0x008FD3D9
 	virtual void V3_008FDB0D();
@@ -68,7 +61,7 @@ public:
 	virtual bool Lookup(const cRZString &key, sCacheEntry_008FDB0D *out);         // slot 18  0x008FD227
 
 	// (body of the integrated 0x008FC669)
-	bool RemoveFile(const sCacheEntry_008FDB0D &e)
+	bool RemoveCachedFile(const sCacheEntry_008FDB0D &e)
 	{
 		if (e.name.size() != 0)
 		{
@@ -78,7 +71,7 @@ public:
 		}
 		return false;
 	}
-	void FlushIndex_008FDB0D();    // 0x008FC9B1
+	void UpdateCacheIniFile_008FDB0D();    // 0x008FC9B1
 	void ClearAll_008FDB0D();      // 0x008FD2CC
 
 	char pad04;           // +4 (initialized flag)
@@ -113,7 +106,7 @@ void CacheEnumCB_008FDB0D(cRZString *key, cRZString *value, void *context)
 	}
 	if (field == 0)
 	{
-		cNetCache_008FDB0D *cache = static_cast<cNetCache_008FDB0D *>(context);
+		NetworkFileCache_008FDB0D *cache = static_cast<NetworkFileCache_008FDB0D *>(context);
 		sCacheEntry_008FDB0D entry;
 		fields[0] = line;
 		entry.name = fields[1];
@@ -138,10 +131,10 @@ void CacheEnumCB_008FDB0D(cRZString *key, cRZString *value, void *context)
 					cache->map.insert(tCacheMap_008FDB0D::value_type(fields[0], entry));
 			}
 			else
-				cache->RemoveFile(entry);
+				cache->RemoveCachedFile(entry);
 		}
 		else
-			cache->RemoveFile(entry);
+			cache->RemoveCachedFile(entry);
 	}
 }
 #pragma code_seg()

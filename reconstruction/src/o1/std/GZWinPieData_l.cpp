@@ -6,6 +6,7 @@
 #include <vector>
 #include <new>
 #include "cRZString.h"
+#include "cElemB.h"
 
 // (cRZString's copy constructor, called on the member in place)
 struct cStrCopy
@@ -24,18 +25,6 @@ struct cElemA
 	cRZString s;   // +0x14
 	cElemA();   // 0x0076BD20
 	cElemA &operator=(const cElemA &o);   // 0x009B974E
-};
-
-struct cElemB
-{
-	uint8_t b0;
-	int32_t i4;
-	uint8_t b8;
-	int32_t iC;
-	int32_t i10;
-	cRZString s;   // +0x14
-	cElemB();   // 0x009B74CE
-	cElemB &operator=(const cElemB &o);   // 0x009B978D
 };
 
 struct cElemC

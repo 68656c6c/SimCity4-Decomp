@@ -1,6 +1,7 @@
 #include <math.h>
 #include "cISTETerrain.h"
 #pragma intrinsic(sqrt)
+#include "cCellRect.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -23,8 +24,7 @@ struct cS3DVector3 {
     __forceinline float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
     __forceinline cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 };
-struct cCellRect_00568570 { long left, top, right, bottom; };
-struct cISC4Occupant_00568570 { V4 V4 V1 V1 V1 virtual void GetBoundingCityCells(cCellRect_00568570 *bounds); };                    // +0x2c
+struct cISC4Occupant_00568570 { V4 V4 V1 V1 V1 virtual void GetBoundingCityCells(cCellRect *bounds); };                    // +0x2c
 struct cISC4WaterMap_00568570 { V4 V4 V4 V1 virtual bool IsWaterCell(long cellX, long cellZ); };                           // +0x34
 extern cISC4WaterMap_00568570 *g_b43cf0_00568570;
 extern cISTETerrain *g_b43cf4_00568570;
@@ -59,7 +59,7 @@ struct cSC4Watercraft_00568570 {
 #pragma code_seg(".text$00568570")
 void cSC4Watercraft_00568570::Crash_DetermineCase()
 {
-    cCellRect_00568570 bounds;
+    cCellRect bounds;
     occupant.GetBoundingCityCells(&bounds);
     long cornerX[4], cornerZ[4];
     cornerX[0] = bounds.left;

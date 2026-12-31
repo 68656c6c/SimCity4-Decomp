@@ -6,6 +6,7 @@
 #include <string.h>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZSystemService.h"
 
 void GetCurrentThreadId(uint32_t *out);   // 0x009206F6 (cRZThread::GetCurrentThreadId)
 
@@ -90,16 +91,8 @@ public:
 	virtual int LogLevelFromString_009342C9(const char *name);                            // +0x30
 };
 
-class cRZSystemService_009342C9
-{
-public:
-	virtual bool Init();
-	// TODO(layout): +0x04 second interface and fields
-	char pad_0x4[0x18];
-};
-
 namespace nGZLog {
-class cService_009342C9 : public cRZSystemService_009342C9, public cIGZLog_009342C9
+class cService_009342C9 : public cRZSystemService, public cIGZLog_009342C9
 {
 public:
 	virtual bool Init();

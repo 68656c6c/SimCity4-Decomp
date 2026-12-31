@@ -13,17 +13,15 @@
 // Scanline converters from a decoded bitmap into the destination surface (names inferred).
 #include <stdio.h>
 #include <string.h>
-typedef unsigned int uint32_t;
+#include "gzcom.h"
 typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
 
 template<int N> struct Idx_00977856 {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00977856<N>) = 0; };
 template<> struct Fill<0> {};
 
 struct sPixFmt0_00977856 { uint32_t code; };
-struct cUnkB_00977856 { virtual bool QI_00977856(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-struct cDstSurf_00977856 : cUnkB_00977856
+struct cDstSurf_00977856 : cIGZUnknown
 {
 	virtual bool Init(uint32_t w, uint32_t h, uint32_t fmt, uint32_t flag) = 0;   // +0xC
 	virtual void s10_00977856() = 0; virtual void s14_00977856() = 0;
@@ -46,7 +44,7 @@ struct cDstSurf_00977856 : cUnkB_00977856
 struct cStrS_00977856 { virtual bool QI_00977856(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; virtual void s3_00977856() = 0; virtual void s4_00977856() = 0;
 	virtual const char *ToChar() = 0; virtual void s6_00977856() = 0; virtual uint32_t Strlen() = 0; };
 
-struct cStreamR_00977856 : cUnkB_00977856
+struct cStreamR_00977856 : cIGZUnknown
 {
 	virtual void s3_00977856() = 0; virtual void s4_00977856() = 0; virtual void s5_00977856() = 0; virtual void s6_00977856() = 0; virtual void s7_00977856() = 0;
 	virtual void s8_00977856() = 0; virtual void s9_00977856() = 0; virtual void s10_00977856() = 0; virtual void s11_00977856() = 0; virtual void s12_00977856() = 0;

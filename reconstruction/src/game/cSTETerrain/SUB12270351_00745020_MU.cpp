@@ -1,11 +1,5 @@
 #include "cRZRect.h"
-
-struct cSTETerrainVertex_00745020
-{
-    float height;
-    char pad_0x04[0x1e];
-    unsigned short flags;   // +0x22
-};
+#include "cSTETerrainVertex.h"
 
 struct cWaterVertex_00745020
 {
@@ -36,7 +30,7 @@ public:
     char pad_0x30[8];
     unsigned nx;                  // +0x38
     char pad_0x3c[0x30];
-    cSTETerrainVertex_00745020 *cells;     // +0x6c
+    cSTETerrainVertex *cells;     // +0x6c
     char pad_0x70[0xc];
     float seaLevel;               // +0x7c
     char pad_0x80[4];
@@ -90,7 +84,7 @@ void cSTETerrain_00745020::SmoothenMarkedRegion(const cRZRect *area, int passes,
                         amount = (difference - limit) * gErosionRate_00745020;
                         if (marked)
                         {
-                            cSTETerrainVertex_00745020 &cell = cells[idx];
+                            cSTETerrainVertex &cell = cells[idx];
                             if (!(cell.flags & 0x4000))
                             {
                                 cWaterVertex_00745020 &surface = water->vertices[idx];
@@ -102,7 +96,7 @@ void cSTETerrain_00745020::SmoothenMarkedRegion(const cRZRect *area, int passes,
                         }
                         if (otherMarked)
                         {
-                            cSTETerrainVertex_00745020 &cell = cells[other];
+                            cSTETerrainVertex &cell = cells[other];
                             if (!(cell.flags & 0x4000))
                             {
                                 cWaterVertex_00745020 &surface = water->vertices[other];
@@ -118,7 +112,7 @@ void cSTETerrain_00745020::SmoothenMarkedRegion(const cRZRect *area, int passes,
                         amount = (-difference - limit) * gErosionRate_00745020;
                         if (marked)
                         {
-                            cSTETerrainVertex_00745020 &cell = cells[idx];
+                            cSTETerrainVertex &cell = cells[idx];
                             if (!(cell.flags & 0x4000))
                             {
                                 cWaterVertex_00745020 &surface = water->vertices[idx];
@@ -130,7 +124,7 @@ void cSTETerrain_00745020::SmoothenMarkedRegion(const cRZRect *area, int passes,
                         }
                         if (otherMarked)
                         {
-                            cSTETerrainVertex_00745020 &cell = cells[other];
+                            cSTETerrainVertex &cell = cells[other];
                             if (!(cell.flags & 0x4000))
                             {
                                 cWaterVertex_00745020 &surface = water->vertices[other];

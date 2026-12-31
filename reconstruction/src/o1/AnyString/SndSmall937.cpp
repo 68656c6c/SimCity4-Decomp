@@ -3,11 +3,14 @@
 #include <string.h>
 #include <string>
 #include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include <new>
 #include "cRZString.h"
 #include "models/RZSysServPtr.h"
-
+#include "cIGZString.h"
+#include "cRZAutoRefCount.h"
+#include <new>
+#include "cIGZServiceBB1BD9A8.h"
+#include "cSndValue.h"
+#include "cRZCOMDllDirector.h"
 
 // ---- an id-to-value table ----
 extern const uint32_t gSndTable50[0x50];   // 0x00B169F8
@@ -83,19 +86,6 @@ bool cSndRefObject::SetFlag10(uint32_t value)
 }
 
 // ---- a small reference counted hook object (vtable 0x00AD53EC); each reference is
-// also counted in the DLL's director ----
-class cRZCOMDllDirector : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual uint32_t RemoveRef() = 0;   // slot 10
-};
 cRZCOMDllDirector *RZGetCOMDllDirector();   // 0x0087B212
 
 class cISndHook : public cIGZUnknown
@@ -185,35 +175,22 @@ public:
 	T *p;
 };
 
-class cSndValueBase
-{
-public:
-	virtual ~cSndValueBase() {}
-	virtual bool CopyFrom(const cSndValueBase *other) = 0;
-	virtual bool Assign(const cSndValueBase &other) = 0;
-	virtual void CloneInto(void *buffer) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual uint32_t GetSize() const = 0;
-	virtual uint32_t GetDataSize() const = 0;
-	virtual int Compare(const cSndValueBase &other) const = 0;
-	virtual int Compare2(const cSndValueBase &other) const = 0;
-};
 
 #pragma code_seg(".text$0094002A")
-class cSndStringValue : public cSndValueBase
+class cSndStringValue : public cSndValue
 {
 public:
 	cSndStringValue(const cSndStringValue &other);   // 0x00940627
 	cSndStringValue(const cIGZString &text);
 	cSndStringValue(const char *text);
-	virtual bool CopyFrom(const cSndValueBase *other);
-	virtual bool Assign(const cSndValueBase &other);
+	virtual bool CopyFrom(const cSndValue *other);
+	virtual bool Assign(const cSndValue &other);
 	virtual void CloneInto(void *buffer) const;
 	virtual uint32_t GetType() const;
 	virtual uint32_t GetSize() const;
 	virtual uint32_t GetDataSize() const;
-	virtual int Compare(const cSndValueBase &other) const;
-	virtual int Compare2(const cSndValueBase &other) const;
+	virtual int Compare(const cSndValue &other) const;
+	virtual int Compare2(const cSndValue &other) const;
 private:
 	cSndRef<cIGZString> value;   // +4
 };
@@ -224,7 +201,7 @@ cSndStringValue::cSndStringValue(const cSndStringValue &other) : value(other.val
 #pragma code_seg()
 
 #pragma code_seg(".text$0094059B")
-bool cSndStringValue::CopyFrom(const cSndValueBase *other)
+bool cSndStringValue::CopyFrom(const cSndValue *other)
 {
 	if (other && GetType() == other->GetType())
 	{
@@ -235,7 +212,7 @@ bool cSndStringValue::CopyFrom(const cSndValueBase *other)
 }
 
 #pragma code_seg(".text$009405D9")
-bool cSndStringValue::Assign(const cSndValueBase &other)
+bool cSndStringValue::Assign(const cSndValue &other)
 {
 	if (other.GetType() == GetType())
 	{
@@ -253,7 +230,7 @@ void cSndStringValue::CloneInto(void *buffer) const
 }
 
 #pragma code_seg(".text$00940649")
-int cSndStringValue::Compare(const cSndValueBase &other) const
+int cSndStringValue::Compare(const cSndValue &other) const
 {
 	return value->CompareTo(*static_cast<const cSndStringValue &>(other).value, true);
 }
@@ -271,11 +248,6 @@ cSndStringValue::cSndStringValue(const char *text)
 }
 
 // ---- stand-ins for functions that use the sound log/lookup service ----
-class cIResBlock : public cIGZUnknown
-{
-public:
-	virtual char *GetBase() = 0;
-};
 class cISndInfoA : public cIGZUnknown
 {
 public:
@@ -287,43 +259,6 @@ public:
 	virtual uint32_t Slot3() = 0;
 };
 
-class cIGZServiceBB1BD9A8 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual bool GetResource(uint32_t id, cIResBlock **outObject, uint32_t *outOffset) = 0;   // +0x34
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Unused25() = 0;
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual void Unused28() = 0;
-	virtual void Unused29() = 0;
-	virtual void Unused30() = 0;
-	virtual void Unused31() = 0;
-	virtual void Unused32() = 0;
-	virtual void Unused33() = 0;
-	virtual void Unused34() = 0;
-	virtual cISndInfoA *Lookup(uint32_t id) = 0;   // +0x8C
-};
 typedef cRZSysServPtrGame<cIGZServiceBB1BD9A8, 0xBB1BD9A8, 0x1B2CE671> cSoundLogServicePtr;
 
 class cSndHolder

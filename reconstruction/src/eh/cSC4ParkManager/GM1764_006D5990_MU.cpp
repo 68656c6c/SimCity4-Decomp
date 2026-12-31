@@ -1,12 +1,12 @@
 // flags: eh
+#include "gzcom.h"
 //@@block 006D5990
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-struct Unk_006D5990 { virtual char QI_006D5990(unsigned, void *); virtual int AddRef(); virtual int Release(); };
 struct Props_006D5990 { V4 V4 V1 virtual void *GetData(unsigned id); };
-struct Rec_006D5990 : Unk_006D5990 { V4 virtual Props_006D5990 *GetProps(); };
+struct Rec_006D5990 : cIGZUnknown { V4 virtual Props_006D5990 *GetProps(); };
 struct RKey_006D5990 { unsigned type, group, inst; };
 struct RMgr_006D5990 { V1 V1 V1 virtual char Get(RKey_006D5990 *k, unsigned iid, Rec_006D5990 **out, int a, int b); };
 extern RMgr_006D5990 *DAT_00b43ca8_006D5990;

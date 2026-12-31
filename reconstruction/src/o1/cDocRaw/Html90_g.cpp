@@ -3,45 +3,11 @@
 #include <new>
 #include <vector>
 #include "cRZRect.h"
+#include "cHTMLElement.h"
+#include "cHTMLContainerElement.h"
 typedef unsigned int u32;
 void RZSTLFree(void *p);   // 0x90CF63
 #define FLD(T, off) (*(T *)((char *)this + (off)))
-class cHtmlItem
-{
-public:
-	cHtmlItem(int itemId);   // 0x0090847A
-	virtual ~cHtmlItem() {}
-	virtual void Slot1(cHtmlItem *child) {}
-	virtual bool Slot2() { return false; }
-	virtual void Slot3(void *ctx) {}
-	virtual void Slot4() {}
-	virtual void Slot5(void *ctx) {}
-	virtual bool IsLeaf() { return false; }
-	virtual int HitTest(cHtmlItem **hit, int x, int y);
-	virtual void Slot8(int) {}
-	virtual void Slot9(int) {}
-	virtual void Slot10(int arg) {}
-public:
-	int id;
-	bool flag8;
-	bool flag9;
-	cRZRect area;
-};
-class cHtmlContainer : public cHtmlItem
-{
-public:
-	cHtmlContainer(int itemId);   // 0x008FECBD
-	virtual int HitTest(cHtmlItem **hit, int x, int y);   // 0x009083E7
-	virtual ~cHtmlContainer();    // 0x009086B7
-	virtual void Slot1(cHtmlItem *child);
-	virtual bool Slot2() { return true; }
-	virtual void Slot3(void *ctx);
-	virtual void Slot4();
-	virtual void Slot5(void *ctx);
-	virtual void Slot10(int arg);
-protected:
-	std::vector<cHtmlItem *> children;   // +0x1C
-};
 struct cRelF90 { virtual void v0(); virtual void v1(); virtual void Rel(); };
 template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -80,12 +46,12 @@ cItemA *cItemA::SDel(unsigned f)
 	return this;
 }
 #pragma code_seg(".text$009083E7")
-int cHtmlContainer::HitTest(cHtmlItem **hit, int x, int y)
+int cHTMLContainerElement::HitTest(cHTMLElement **hit, int x, int y)
 {
 	if (!area.Contains(x, y))
 		return 0;
-	cHtmlItem **end = children.end();
-	for (cHtmlItem **it = children.begin(); it != end; ++it) {
+	cHTMLElement **end = children.end();
+	for (cHTMLElement **it = children.begin(); it != end; ++it) {
 		int r = (*it)->HitTest(hit, x, y);
 		if (r == 2)
 			return 2;
@@ -97,15 +63,15 @@ int cHtmlContainer::HitTest(cHtmlItem **hit, int x, int y)
 	return 0;
 }
 struct sRectF90 { cRZRect r; int a, b; };
-class cItemB : public cHtmlItem
+class cItemB : public cHTMLElement
 {
 public:
-	virtual int HitTest(cHtmlItem **hit, int x, int y);   // 0x9085E0
+	virtual int HitTest(cHTMLElement **hit, int x, int y);   // 0x9085E0
 	char pad_0xad[0x30];
 	sRectF90 *rb, *re;
 };
 #pragma code_seg(".text$009085E0")
-int cItemB::HitTest(cHtmlItem **hit, int x, int y)
+int cItemB::HitTest(cHTMLElement **hit, int x, int y)
 {
 	if (!area.Contains(x, y))
 		return 0;

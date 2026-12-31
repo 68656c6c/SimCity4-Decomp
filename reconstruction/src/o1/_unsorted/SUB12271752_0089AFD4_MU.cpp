@@ -3,11 +3,8 @@
 // Cmap loader and character to glyph lookup.
 // The loader and the lookups are file-static in the original and take arguments in registers.
 #include <setjmp.h>
+#include "tsiMemObject.h"
 typedef unsigned long uint32_0089AFD4;
-struct tsiMemObject_0089AFD4 {
-	uint32_0089AFD4 stamp1; long numPointers; long maxPointers; void **base; jmp_buf env;
-	void *cache[7]; unsigned long cacheSize[7]; int cacheInUse[7]; long nextSlot; uint32_0089AFD4 stamp2; uint32_0089AFD4 stamp3;
-};
 typedef int (*ReadDataProc)(void *id, unsigned char *dst, unsigned long pos, unsigned long n);
 struct InputStream_0089AFD4 {
 	unsigned char *privateBase;     // +0
@@ -23,26 +20,26 @@ struct InputStream_0089AFD4 {
 	unsigned long maxPos;           // +0x220
 	unsigned long baseAddr;         // +0x224
 	unsigned char flag;             // +0x228
-	tsiMemObject_0089AFD4 *mem;              // +0x22C
+	tsiMemObject *mem;              // +0x22C
 	unsigned long f230, f234;
 	unsigned char f238;
 };
-void tsi_Assert_0089AFD4(tsiMemObject_0089AFD4 *t, int err);
-void *tsi_AllocMem_0089AFD4(tsiMemObject_0089AFD4 *t, size_t size);
+void tsi_Assert_0089AFD4(tsiMemObject *t, int err);
+void *tsi_AllocMem_0089AFD4(tsiMemObject *t, size_t size);
 long ReadInt32_0089AFD4(InputStream_0089AFD4 *in);
 short ReadInt16_0089AFD4(InputStream_0089AFD4 *in);
 
-InputStream_0089AFD4 *New_InputStream3a_0089AFD4(tsiMemObject_0089AFD4 *mem, InputStream_0089AFD4 *src, long offset, long size, int zero, int *errCode);   // 0x0089ABAD
+InputStream_0089AFD4 *New_InputStream3a_0089AFD4(tsiMemObject *mem, InputStream_0089AFD4 *src, long offset, long size, int zero, int *errCode);   // 0x0089ABAD
 void Delete_InputStream_0089AFD4(InputStream_0089AFD4 *in, int *errCode);   // 0x0089AE0C
 long Size_InputStream_0089AFD4(InputStream_0089AFD4 *in);   // 0x0089AB40
 void Rewind_InputStream_0089AFD4(InputStream_0089AFD4 *in);   // 0x0089ADAB
 void ReadBytes_InputStream_0089AFD4(InputStream_0089AFD4 *in, void *buf, long n);   // 0x0089AA77
-struct DirEntry_0089AFD4 { tsiMemObject_0089AFD4 *mem; long tag; long checkSum; long offset; long length; };
+struct DirEntry_0089AFD4 { tsiMemObject *mem; long tag; long checkSum; long offset; long length; };
 struct sfntClass_0089AFD4;
 DirEntry_0089AFD4 *FindTable_0089AFD4(sfntClass_0089AFD4 *t, long tag);   // 0x0089C233
 struct CmapRec_0089AFD4 { unsigned short platformID, specificID; long offset; };
 struct cmapClass_0089AFD4 {
-	tsiMemObject_0089AFD4 *mem;          // +0
+	tsiMemObject *mem;          // +0
 	short version;              // +4
 	short numTables;            // +6
 	long numGlyphs;             // +8
@@ -69,12 +66,11 @@ struct sfntClass_0089AFD4 {
 	char pad78[0xbc - 0x78];
 	InputStream_0089AFD4 *in;                // +0xBC
 	char padc0[8];
-	tsiMemObject_0089AFD4 *mem;              // +0xC8
+	tsiMemObject *mem;              // +0xC8
 	char padcc[4];
 	long numGlyphs;                 // +0xD0
 };
 #define BE16(p) ((unsigned short)(((p)[0] << 8) | (p)[1]))
-
 
 #define RD16(p) (hi8 = *p++, (unsigned short)((hi8 << 8) | *p++))
 
@@ -245,7 +241,7 @@ static unsigned short cmapLookup_0089AFD4(unsigned short code, cmapClass_0089AFD
 // (0xFFFF for one of the two matches any), then the first of format 0, 2, 4, 6 or 0x270F, in that order. The glyphs of the digits
 // 0 to 9 are looked up in advance (0xFFFF: missing).
 #pragma code_seg(".text$0089CD4B")
-static cmapClass_0089AFD4 *New_cmap_0089AFD4(InputStream_0089AFD4 *in, tsiMemObject_0089AFD4 *mem, unsigned short platformID, unsigned short specificID)
+static cmapClass_0089AFD4 *New_cmap_0089AFD4(InputStream_0089AFD4 *in, tsiMemObject *mem, unsigned short platformID, unsigned short specificID)
 {
 	cmapClass_0089AFD4 *cm = (cmapClass_0089AFD4 *)tsi_AllocMem_0089AFD4(mem, 0x38);
 	int i, pass;

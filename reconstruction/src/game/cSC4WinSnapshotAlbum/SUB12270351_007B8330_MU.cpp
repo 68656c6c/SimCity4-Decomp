@@ -8,6 +8,9 @@
 #include "cRZDate.h"
 #include "cIGZLanguageUtility.h"
 #include "cISC4BudgetSimulator.h"
+#include "cISC4View3DWin.h"
+#include "cISC4ResidentialSimulator.h"
+#include "cISC4City.h"
 
 class cRZTime_007B8330
 {
@@ -185,60 +188,6 @@ public:
 };
 cIGZLanguageManager_007B8330 *RZGetLanguageManager_007B8330();   // 0x00913D7A
 
-class cISC4City_007B8330 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007B8330();
-	virtual void vfn_0x10_007B8330();
-	virtual void vfn_0x14_007B8330();
-	virtual void vfn_0x18_007B8330();
-	virtual void vfn_0x1c_007B8330();
-	virtual void vfn_0x20_007B8330();
-	virtual void vfn_0x24_007B8330();
-	virtual void vfn_0x28_007B8330();
-	virtual void vfn_0x2c_007B8330();
-	virtual void GetCityName(cRZString &name);   // 0x30
-	virtual void vfn_0x34_007B8330();
-	virtual void vfn_0x38_007B8330();
-	virtual void vfn_0x3c_007B8330();
-	virtual void GetMayorName(cRZString &name);   // 0x40
-	virtual void vfn_0x44_007B8330();
-	virtual void vfn_0x48_007B8330();
-	virtual void vfn_0x4c_007B8330();
-	virtual void vfn_0x50_007B8330();
-	virtual void vfn_0x54_007B8330();
-	virtual void vfn_0x58_007B8330();
-	virtual void vfn_0x5c_007B8330();
-	virtual void vfn_0x60_007B8330();
-	virtual void vfn_0x64_007B8330();
-	virtual void vfn_0x68_007B8330();
-	virtual void vfn_0x6c_007B8330();
-	virtual void vfn_0x70_007B8330();
-	virtual void vfn_0x74_007B8330();
-	virtual void vfn_0x78_007B8330();
-	virtual void vfn_0x7c_007B8330();
-	virtual void vfn_0x80_007B8330();
-	virtual void vfn_0x84_007B8330();
-	virtual void vfn_0x88_007B8330();
-	virtual void vfn_0x8c_007B8330();
-	virtual void vfn_0x90_007B8330();
-	virtual void vfn_0x94_007B8330();
-	virtual void vfn_0x98_007B8330();
-	virtual void vfn_0x9c_007B8330();
-	virtual void vfn_0xa0_007B8330();
-	virtual void vfn_0xa4_007B8330();
-	virtual void vfn_0xa8_007B8330();
-	virtual void vfn_0xac_007B8330();
-	virtual void vfn_0xb0_007B8330();
-	virtual void vfn_0xb4_007B8330();
-	virtual void vfn_0xb8_007B8330();
-	virtual void vfn_0xbc_007B8330();
-	virtual void vfn_0xc0_007B8330();
-	virtual void vfn_0xc4_007B8330();
-	virtual void vfn_0xc8_007B8330();
-	virtual void vfn_0xcc_007B8330();
-	virtual cISC4BudgetSimulator *GetBudgetSimulator();   // 0xd0
-};
 class cISC4Simulator_007B8330 : public cIGZUnknown
 {
 public:
@@ -247,24 +196,6 @@ public:
 	virtual void GetSimStartDate(cIGZDate_007B8330 &date);   // 0x14
 	virtual void vfn_0x18_007B8330();
 	virtual cIGZDate_007B8330 *GetSimDate();   // 0x1c
-};
-class cISC4ResidentialSimulator_007B8330 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007B8330();
-	virtual void vfn_0x10_007B8330();
-	virtual void vfn_0x14_007B8330();
-	virtual void vfn_0x18_007B8330();
-	virtual void vfn_0x1c_007B8330();
-	virtual void vfn_0x20_007B8330();
-	virtual void vfn_0x24_007B8330();
-	virtual void vfn_0x28_007B8330();
-	virtual void vfn_0x2c_007B8330();
-	virtual void vfn_0x30_007B8330();
-	virtual void vfn_0x34_007B8330();
-	virtual void vfn_0x38_007B8330();
-	virtual void vfn_0x3c_007B8330();
-	virtual int32_t GetPopulation();   // 0x40
 };
 class cISC4MayorRating_007B8330 : public cIGZUnknown
 {
@@ -281,44 +212,6 @@ public:
 	virtual void vfn_0x30_007B8330();
 	virtual int32_t GetRating(uint32_t kind, int32_t *value);   // 0x34
 };
-class cISC4View3DWin_007B8330 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007B8330();
-	virtual void vfn_0x10_007B8330();
-	virtual void vfn_0x14_007B8330();
-	virtual void vfn_0x18_007B8330();
-	virtual void vfn_0x1c_007B8330();
-	virtual void vfn_0x20_007B8330();
-	virtual void vfn_0x24_007B8330();
-	virtual void vfn_0x28_007B8330();
-	virtual void vfn_0x2c_007B8330();
-	virtual void vfn_0x30_007B8330();
-	virtual void vfn_0x34_007B8330();
-	virtual void vfn_0x38_007B8330();
-	virtual void vfn_0x3c_007B8330();
-	virtual void vfn_0x40_007B8330();
-	virtual void vfn_0x44_007B8330();
-	virtual void vfn_0x48_007B8330();
-	virtual void vfn_0x4c_007B8330();
-	virtual void vfn_0x50_007B8330();
-	virtual void vfn_0x54_007B8330();
-	virtual void vfn_0x58_007B8330();
-	virtual void vfn_0x5c_007B8330();
-	virtual void vfn_0x60_007B8330();
-	virtual void vfn_0x64_007B8330();
-	virtual void vfn_0x68_007B8330();
-	virtual void vfn_0x6c_007B8330();
-	virtual void vfn_0x70_007B8330();
-	virtual void vfn_0x74_007B8330();
-	virtual void vfn_0x78_007B8330();
-	virtual void vfn_0x7c_007B8330();
-	virtual void vfn_0x80_007B8330();
-	virtual void vfn_0x84_007B8330();
-	virtual void vfn_0x88_007B8330();
-	virtual void vfn_0x8c_007B8330();
-	virtual bool PickTerrain(int32_t x, int32_t y, float *position, bool flag);   // 0x90
-};
 struct cSC4ViewState_007B8330
 {
 	void GetZoomAndRotation(uint32_t *zoom, uint32_t *rotation);   // 0x007F66A0
@@ -327,12 +220,12 @@ struct cSC4ViewState_007B8330
 	int32_t width;    // +0x28
 	int32_t height;   // +0x2c
 };
-extern cISC4City_007B8330 *gCity_007B8330;                                 // 0x00B43CEC
+extern cISC4City *gCity_007B8330;                                 // 0x00B43CEC
 extern cISC4Simulator_007B8330 *gSimulator_007B8330;                       // 0x00B43D5C
-extern cISC4ResidentialSimulator_007B8330 *gResidentialSimulator_007B8330; // 0x00B43DA4
+extern cISC4ResidentialSimulator *gResidentialSimulator_007B8330; // 0x00B43DA4
 extern cISC4MayorRating_007B8330 *gMayorRating_007B8330;                   // 0x00B43CAC
 extern cSC4ViewState_007B8330 *gViewState_007B8330;                        // 0x00B43DD8
-extern cISC4View3DWin_007B8330 *gView3DWin_007B8330;                       // 0x00B43DC4
+extern cISC4View3DWin *gView3DWin_007B8330;                       // 0x00B43DC4
 extern const char *DAT_00b0dbf8_007B8330;                         // "SanityCheck"
 
 #pragma code_seg(".text$007B8330")
@@ -351,7 +244,7 @@ bool MakeSnapshotDescription_007B8330(cRZString &text)
 	cRZString unused;   // (built and freed, not used)
 
 	text.clear();
-	cISC4City_007B8330 *city = gCity_007B8330;
+	cISC4City *city = gCity_007B8330;
 	if (city)
 	{
 		mark = DAT_00b0dbf8_007B8330;
@@ -373,7 +266,7 @@ bool MakeSnapshotDescription_007B8330(cRZString &text)
 				year -= 10000;
 			language->MakeDateString(today->Month(), today->DayOfMonth(), year, dateText, 0);
 		}
-		cISC4ResidentialSimulator_007B8330 *residential = gResidentialSimulator_007B8330;
+		cISC4ResidentialSimulator *residential = gResidentialSimulator_007B8330;
 		if (residential)
 			population.Sprintf("%d", residential->GetPopulation());
 
@@ -396,7 +289,7 @@ bool MakeSnapshotDescription_007B8330(cRZString &text)
 			int32_t cellZ = 0;
 			uint32_t zoom, rotation;
 			view->GetZoomAndRotation(&zoom, &rotation);
-			cISC4View3DWin_007B8330 *window = gView3DWin_007B8330;
+			cISC4View3DWin *window = gView3DWin_007B8330;
 			if (window)
 			{
 				float position[3];

@@ -18,13 +18,13 @@ extern std::set<int> gTagSet00B62518;   // 0x00B62518
 
 bool InIntSet(int key, const std::set<int> &s);   // 0x008FEE4A (defined below)
 
-struct cHtmlParserView
+struct cHTMLDocument
 {
 	char pad_0xad[0xe8];
 	int tag;                   // +0xE8
 	bool F907CCA(int arg);     // 0x00907CCA
 	bool F907135(int arg);     // 0x00907135
-	bool F8FEEFA(int arg);     // 0x008FEEFA
+	bool ParseFLOW(int arg);     // 0x008FEEFA
 };
 
 #pragma code_seg(".text$008FEE4A")
@@ -34,7 +34,7 @@ bool InIntSet(int key, const std::set<int> &s)
 }
 
 #pragma code_seg(".text$008FEEFA")
-bool cHtmlParserView::F8FEEFA(int arg)
+bool cHTMLDocument::ParseFLOW(int arg)
 {
 	int t = tag;
 	if (InIntSet(t, gTagSet00B624E8))

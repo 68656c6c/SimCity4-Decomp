@@ -2,14 +2,11 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZIStream.h"
+#include "tCellRect.h"
 
 bool __cdecl ReadBool_006BBEF0(cIGZIStream &in, bool &value);                                           // 0x005D9FA0
 bool __cdecl ReadGZSerializable_006BBEF0(cIGZIStream &in, uint32_t iid, void **object, int32_t flags);  // 0x005D9730
 
-struct tCellRect_006BBEF0
-{
-	int32_t left, top, right, bottom;
-};
 class cRZCellMapBool_006BBEF0
 {
 public:
@@ -31,7 +28,7 @@ private:
 class cSC4CellRegion_006BBEF0
 {
 public:
-	cSC4CellRegion_006BBEF0(const tCellRect_006BBEF0 &cells, bool fill)          // 0x442640, visible as in 005C5380 (not byte-verified here)
+	cSC4CellRegion_006BBEF0(const tCellRect &cells, bool fill)          // 0x442640, visible as in 005C5380 (not byte-verified here)
 		: mBounds(cells), mCells_006BBEF0(cells.right - cells.left + 1, cells.bottom - cells.top + 1, fill)
 	{
 	}
@@ -40,7 +37,7 @@ public:
 		uint32_t column = x - mBounds.left, row = z - mBounds.top;
 		mCells_006BBEF0.Set(column, row, value);
 	}
-	tCellRect_006BBEF0 mBounds;
+	tCellRect mBounds;
 	cRZCellMapBool_006BBEF0 mCells_006BBEF0;
 };
 class cLandfillCell_006BBEF0   // the class name is inferred
@@ -93,7 +90,7 @@ bool cSC4Landfill_006BBEF0::Read(cIGZIStream &stream)
 {
 	uint16_t version;
 	stream.GetUint16(version);
-	tCellRect_006BBEF0 bounds;
+	tCellRect bounds;
 	stream.GetSint32(bounds.left);
 	stream.GetSint32(bounds.top);
 	stream.GetSint32(bounds.right);

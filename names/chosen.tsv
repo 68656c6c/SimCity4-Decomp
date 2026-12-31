@@ -2372,3 +2372,163 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	009C027E	cGZWinTextEdit_009C027E::Undo	cGZWinTextEdit::Undo	cGZWinTextEdit::Undo	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
 2026-12-31	009C0396	cGZWinTextEdit_009C027E::Redo	cGZWinTextEdit::Redo	cGZWinTextEdit::Redo	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
 2026-12-31	009C07E1	cGZWinTextEdit_009C07E1::InsertText	cGZWinTextEdit::InsertTextHighLevel	cGZWinTextEdit::InsertTextHighLevel	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00703D50	cSC424HourClock_00703D50::IsPaused	cSC424HourClock::IsPaused	cSC424HourClock::IsPaused	archive, by position only	open		3.cf51.3
+2026-12-31	00703D60	cSC424HourClock_00703D60::IsHiddenPaused	cSC424HourClock::IsHiddenPaused	cSC424HourClock::IsHiddenPaused	archive, by position only	open		3.cf51.3
+2026-12-31	0079BC10	cGZWinPanel_0079BC10::SetCallback	cGZWinPanel::SetCallback	cGZWinGenDlg::SetCommandCallback	archive pair, other name proposed	none		3.cf51.3
+2026-12-31	00825D60	cSC424HourClock_00825D60::AddRef	cSC424HourClock::AddRef	cSC424HourClock::AddRef	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0087FA00	cGDriver::InitDriver	cGDriver::InitViewport		nothing	none		3.cf51.3
+2026-12-31	008871C0	cGDriver::BeginSceneIfReady	cGDriver::BeginScene	cGDriver::BeginScene	unique text or constant	likely	0.953	3.cf51.3
+2026-12-31	00887260	cGDriver::EndSceneIfActive	cGDriver::EndScene	cGDriver::EndScene	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00888A30	cGDriver::InitDriver	cGDriver::InitViewport	cGDriver::InitViewport	unique text or constant	likely	0.953	3.cf51.3
+2026-12-31	00890D3A	cGZFileSystem_00890D3A::SplitAppPath	cGZFileSystem::SplitAppPath	cRZSystemService::GetServiceTickPriority	archive, by position only	none		3.cf51.3
+2026-12-31	00890FC4	cGZFileSystem_00890FC4::ValidateCDPath	cGZFileSystem::ValidateCDPath	cGZFileSystem::ValidateCDPath	64-bit Mac pair, another weak Mac pairing disagrees	likely		3.cf51.3
+2026-12-31	008D6196	cGZPlayList_008D6196::AddNextPathSegment	cGZPlayList::AddNextPathSegment	cGZPlayList::_AddNextPathSegment	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008D64E3	cGZPlayList_008D64E3::ParseExtM3UFormat	cGZPlayList::ParseExtM3UFormat	cGZPlayList::_ParseExtM3UFormat	unique text or constant	likely	0.953	3.cf51.3
+2026-12-31	008D66C9	cGZPlayList_008D66C9::ParseM3UFormat	cGZPlayList::ParseM3UFormat	cGZPlayList::_ParseM3UFormat	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008D6824	cGZPlayList_008D6824::ParsePLSFormat	cGZPlayList::ParsePLSFormat	cGZPlayList::_ParsePLSFormat	unique text or constant	likely	0.953	3.cf51.3
+2026-12-31	008D6B22	cGZPlayList_008D64E3::Open	cGZPlayList::Open	cGZPlayList::Open	unique text or constant	likely	0.953	3.cf51.3
+2026-12-31	008FC669	cNetCache::RemoveFile	NetworkFileCache::RemoveCachedFile	NetworkFileCache::RemoveCachedFile	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FC6E0	cNetCache::ScanDir	NetworkFileCache::RemoveUnusedCachedFiles	NetworkFileCache::RemoveUnusedCachedFiles	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FC7D7	cNetCache::WriteBuf	NetworkFileCache::WriteDataToFile	NetworkFileCache::WriteDataToFile	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FC9B1	cNetCache::FlushIndexX	NetworkFileCache::UpdateCacheIniFile	NetworkFileCache::UpdateCacheIniFile	unique text or constant	likely	0.953	3.cf51.3
+2026-12-31	008FCD49	cNetCache::MakeName	NetworkFileCache::GetNewCacheFileName	NetworkFileCache::GetNewCacheFileName	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	008FCEEB	cNetCache::MakePath	NetworkFileCache::GetNewCacheFilePath	NetworkFileCache::GetNewCacheFilePath	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	008FD69C	cNetCache::Drop	NetworkFileCache::RemoveCachedData	NetworkFileCache::RemoveCachedData	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	008FDD39	cNetCache::LoadIndex	NetworkFileCache::ReadCacheIniFile	NetworkFileCache::ReadCacheIniFile	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FDDE8	cNetCache::Init2	NetworkFileCache::Init	NetworkFileCache::Init	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	008FDE62	cHtmlCtx::Op62	cHTMLDrawContext::InitForFreshPainting	cHTMLDrawContext::InitForFreshPainting	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FDEEC	cHtmlCtx::ToLocal	cHTMLDrawContext::DocumentRectToScreenRect	cHTMLDrawContext::DocumentRectToScreenRect	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FDF8C	cHtmlCtx::ToScreen	cHTMLDrawContext::ScreenRectToDocumentRect	cHTMLDrawContext::ScreenRectToDocumentRect	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FE1BB	cHtmlCtx::Op1BB	cHTMLDrawContext::RenderLineElements	cHTMLDrawContext::RenderLineElements	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FE6E2	cHtmlParserView::Assign	cHTMLDocument::InsertTextSegment	cHTMLDocument::InsertTextSegment	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FEEFA	cHtmlParserView::F8FEEFA	cHTMLDocument::ParseFLOW	cHTMLDocument::ParseFLOW	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00905CF0	cHtmlParserView_00905CF0::Step	cHTMLDocument_00905CF0::GetToken	cHTMLDocument::GetToken	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009064B0	cHtmlParserView::Process	cHTMLDocument::ParseTR	cHTMLDocument::ParseTR	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009065FD	cHtmlParserView::TokenEx	cHTMLDocument::ParseDIVActual	cHTMLDocument::ParseDIVActual	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00907135	cHtmlParserView::AddChild2	cHTMLDocument::ParseBLOCK	cHTMLDocument::ParseBLOCK	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00907CCA	cHtmlParserView_00907CCA::AddChild	cHTMLDocument_00907CCA::ParseINLINE	cHTMLDocument::ParseINLINE	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009084A0	cHtmlItem::Merge	cHTMLElement::AddDrawRect	cHTMLElement::AddDrawRect	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009092BE	cHtmlContainer::LayoutChildren	cHTMLContainerElement::PostLayoutContainer	cHTMLContainerElement::PostLayoutContainer	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00914174	cRZCmdLine_00914174::ConvertStringArrayToString	cRZCmdLine::ConvertStringArrayToString	cRZCmdLine::ConvertStringArrayToString	plain function, call order, class fits neighbours	open		3.cf51.3
+2026-12-31	009143CB	cRZCmdLine_009143CB::IsSwitchPresent	cRZCmdLine::IsSwitchPresent	cRZCmdLine::IsSwitchPresent	one Mac pairing and header	likely	0.957	3.cf51.3
+2026-12-31	00914C70	cRZCmdLine_00914C70::ConvertStringToStringArray	cRZCmdLine::ConvertStringToStringArray	cRZCmdLine::ConvertStringArrayToString	plain function, call order, class fits neighbours	none		3.cf51.3
+2026-12-31	009284BA	cRZLanguageUtility_009284BA::MakeTimeString	cRZLanguageUtility::MakeTimeString	cRZLanguageUtility::MakeTimeString	one Mac pairing and header	likely	0.957	3.cf51.3
+2026-12-31	00928C55	cRZLanguageUtility_00928C55::MakeFormattedMoneyString	cRZLanguageUtility::MakeFormattedMoneyString	cRZLanguageUtility::MakeFormattedMoneyString	one Mac pairing and header	likely	0.957	3.cf51.3
+2026-12-31	00929379	cRZLanguageUtility_00929379::MakeNumberString	cRZLanguageUtility::MakeNumberString	cRZLanguageUtility::MakeNumberString	one Mac pairing and header	likely	0.957	3.cf51.3
+2026-12-31	0093294A	cRZCallbackTimer::SetPeriod	cRZCallbackTimer::SetResolution	cRZCallbackTimer::SetResolution	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009329A0	cRZCallbackTimer::GetPeriod	cRZCallbackTimer::GetResolution	cGZWinScrollbar2::GetVisibleRange	archive, by position only	open		3.cf51.3
+2026-12-31	009329AE	cRZCallbackTimer::SetInterval	cRZCallbackTimer::SetPeriod	cRZCallbackTimer::SetPeriod	archive pair	likely	0.927	3.cf51.3
+2026-12-31	00932A04	cRZCallbackTimer::GetInterval	cRZCallbackTimer::GetPeriod	cGZWinScrollbar2::GetPageOverlapRange	archive, by position only	open		3.cf51.3
+2026-12-31	00936707	cSndConfig_00936707::AddGroupEntry	cSndConfig::AddGroupEntry	cHitIniFile::ProcessDBSegmentDirectoryFilesEntry	another Mac pairing and 64-bit Mac pair	none		3.cf51.3
+2026-12-31	00936BCC	cSndConfig_00936BCC::LoadSndCreators	cSndConfig::LoadSndCreators	cHitIniFile::InitSndCreators	unique text or constant	none		3.cf51.3
+2026-12-31	00937159	cSndConfig_00937159::Slot4	cSndConfig_00937159::InitDBSegments	cHitIniFile::InitDBSegments	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	0093756A	cSndConfig_0093756A::Load	cSndConfig::EnumDefaultEntries	cHitIniFile::EnumDefaultEntries	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	0093A7EB	cSndTrack::CheckRegister	cHitTrackPlayer::CheckedRegId	cHitTrackPlayer::CheckedRegId	unique text or constant	likely	0.953	3.cf51.3
+2026-12-31	0093A8B5	cSndTrack::Slot13	cHitTrackPlayer::Update	cHitTrackPlayer::Update	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093A8BA	cSndTrack::Play3	cHitTrackPlayer::Play	cHitTrackPlayer::Play	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093A959	cSndTrack::Slot19	cHitTrackPlayer::CurrentPlayPosition	cHitTrackPlayer::CurrentPlayPosition	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093AA6F	cSndTrack::SetFlagC4	cHitTrackPlayer::SetErrorCondition	cHitTrackPlayer::SetErrorCondition	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093AA77	cSndTrack::GetFlagC4	cHitTrackPlayer::GetErrorCondition	cHitTrackPlayer::GetErrorCondition	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093AC5D	cSndTrack::ClearPlayer	cHitTrackPlayer::Shutdown	cHitTrackPlayer::Shutdown	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093AC87	cSndTrack::ForwardQI1	cHitTrackPlayer::GetTrackDef	cHitTrackPlayer::GetTrackDef	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093AC9D	cSndTrack::SetPersistA	cHitTrackPlayer::SetHitList	cHitTrackPlayer::SetHitList	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093ACB1	cSndTrack::ForwardQI2	cHitTrackPlayer::GetHitList	cHitTrackPlayer::GetHitList	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093ACD6	cSndTrack::GetRatio	cHitTrackPlayer::CompletionTime	cHitTrackPlayer::CompletionTime	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093ADAA	cSndTrack::Slot12	cHitTrackPlayer::Reset	cHitTrackPlayer::Reset	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093AF0D	cSndTrack::SetPan	cHitTrackPlayer::SetFrequency	cHitTrackPlayer::SetFrequency	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093AF41	cSndTrack::Unknown14	cHitTrackPlayer::Load	cHitTrackPlayer::Load	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093AF5D	cSndTrack::PausePlayer	cHitTrackPlayer::Unload	cHitTrackPlayer::Unload	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093AFEE	cSndTrack::Forward43	cHitTrackPlayer::IsPlaying	cHitTrackPlayer::IsPlaying	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093B01E	cSndTrack::SetLooping	cHitTrackPlayer::Pause	cHitTrackPlayer::Pause	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	0093B08B	cSndTrack::ClearLooping	cHitTrackPlayer::Unpause	cHitTrackPlayer::Unpause	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	0093B108	cSndTrack::Forward41	cHitTrackPlayer::Stop	cHitTrackPlayer::Stop	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0093B508	cSndTrack::SyncPan	cHitTrackPlayer::UpdatePitch	cHitTrackPlayer::UpdatePitch	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0093B791	cSndTrack::Slot15	cHitTrackPlayer::PlayPause	cHitTrackPlayer::PlayPause	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	0093B9AE	cSndTrack::SyncSound	cHitTrackPlayer::UpdatePatch	cHitTrackPlayer::UpdatePatch	unique text or constant	likely	0.953	3.cf51.3
+2026-12-31	0093BBF0	cSndTrack::Forward42	cHitTrackPlayer::Kill	cHitTrackPlayer::Kill	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	0093BFEF	cSndTrack::PlayNote	cHitTrackPlayer::NoteOn	cHitTrackPlayer::NoteOn	unique text or constant	likely	0.953	3.cf51.3
+2026-12-31	0093C0EC	cSndTrack::SpawnChild	cHitTrackPlayer::StartSndDependent	cHitTrackPlayer::StartSndDependent	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0093C229	cSndTrack_0093C229::Interpret	cHitTrackPlayer_0093C229::DoCommand	cHitTrackPlayer::DoCommand	unique text or constant	likely	0.953	3.cf51.3
+2026-12-31	0093DF4C	cSndTrack::Update	cHitTrackPlayer::HandleTimerCallback	cHitTrackPlayer::HandleTimerCallback	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	0093E146	cSndTrack::Play4	cHitTrackPlayer::Play	cHitTrackPlayer::Play	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0093E2D8	cSndTrack::Slot18	cHitTrackPlayer::Step	cHitTrackPlayer::Step	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	0093E43D	cSndTrack::GetDD583E2D	cHitTrackPlayer::AsIGZSndMultipleSources	cHitTrackPlayer::AsIGZSndMultipleSources	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093E449	cSndTrack::SetPlayerState	cHitTrackPlayer::SetID	cHitTrackPlayer::SetID	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093E453	cSndTrack::Unknown31	cHitTrackPlayer::GetSoundPriority	cHitTrackPlayer::GetSoundPriority	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093E45E	cSndTrack::Unknown32	cHitTrackPlayer::SetSoundPriority	cHitTrackPlayer::SetSoundPriority	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093E471	cSndTrack::GetPlayerPosition	cHitTrackPlayer::GetOriginalFrequency	cHitTrackPlayer::GetOriginalFrequency	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093E482	cSndTrack::IsPlayerPaused	cHitTrackPlayer::IsLoaded	cHitTrackPlayer::IsLoaded	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093E48B	cSndTrack::IsLooping	cHitTrackPlayer::IsPaused	cHitTrackPlayer::IsPaused	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093E4C5	cSndTrack::GetPitch	cHitTrackPlayer::GetPan	cHitTrackPlayer::GetPan	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093E4D0	cSndTrack::SetPitch	cHitTrackPlayer::SetPan	cHitTrackPlayer::SetPan	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093E509	cSndTrack::Unknown23	cHitTrackPlayer::IsFading	cHitTrackPlayer::IsFading	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093E51A	cSndTrack::GetPan	cHitTrackPlayer::GetFrequency	cHitTrackPlayer::GetFrequency	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093E525	cSndTrack::Unknown33	cHitTrackPlayer::SetName	cHitTrackPlayer::SetName	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093ECC0	cClass206077D2::GetPitch	cHitChannel::GetPan		nothing	none		3.cf51.3
+2026-12-31	0093ECCE	cClass206077D2::SetPitch	cHitChannel::SetPan		nothing	none		3.cf51.3
+2026-12-31	0093ECE4	cClass206077D2::GetPan	cHitChannel::GetFrequency		nothing	none		3.cf51.3
+2026-12-31	0093ECF2	cClass206077D2::SetPan	cHitChannel::SetFrequency		nothing	none		3.cf51.3
+2026-12-31	0093ED2C	cClass206077D2::Unknown04	cHitChannel::GetPosition		nothing	none		3.cf51.3
+2026-12-31	0093ED8D	cClass206077D2::Unknown05	cHitChannel::SetPosition	cHitChannel::SetPosition	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093EDE1	cClass206077D2::Unknown06	cHitChannel::Pos06		nothing	none		3.cf51.3
+2026-12-31	0093EE42	cClass206077D2::Unknown07	cHitChannel::Pos07		nothing	none		3.cf51.3
+2026-12-31	0093EE96	cClass206077D2::Unknown08	cHitChannel::Pos08		nothing	none		3.cf51.3
+2026-12-31	0093EF4B	cClass206077D2::Unknown09	cHitChannel::Pos09		nothing	none		3.cf51.3
+2026-12-31	0093F06F	cClass206077D2::PausePlayer	cHitChannel::Unload		nothing	none		3.cf51.3
+2026-12-31	0093F44E	cClass206077D2::GetPlayerPosition	cHitChannel::GetOriginalFrequency		nothing	none		3.cf51.3
+2026-12-31	0093F45D	cClass206077D2::GetPlayerState	cHitChannel::GetID	cHitChannel::GetID	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F46C	cClass206077D2::SetPlayerState	cHitChannel::SetID	cHitChannel::SetID	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F47B	cClass206077D2::SetPlayerRate	cHitChannel::SetRolloffFactor	cHitChannel::SetRolloffFactor	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F4BA	cClass206077D2::SetPlayerMode	cHitChannel::GetRolloffFactor	cHitChannel::GetRolloffFactor	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F4F5	cClass206077D2::SetEffectA	cHitChannel::SetInputDryLevel	cHitChannel::SetInputDryLevel	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F547	cClass206077D2::SetEffectB	cHitChannel::SetInputEffectLevel	cHitChannel::SetInputEffectLevel	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F599	cClass206077D2::SetEffectC	cHitChannel::SetLowPassCutoff	cHitChannel::SetLowPassCutoff	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F5E7	cClass206077D2::SetEffectD	cHitChannel::SetHighPassCutoff	cHitChannel::SetHighPassCutoff	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F635	cClass206077D2::SetEffectE	cHitChannel::SetTimeMultiplier	cHitChannel::SetTimeMultiplier	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F806	cClass206077D2::Run	cHitChannel::NoteOn	cHitChannel::NoteOn	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0093F84D	cClass206077D2::Unknown14	cHitChannel::Load	cHitChannel::Load	archive pair	likely	0.927	3.cf51.3
+2026-12-31	0093F937	cClass206077D2::ResetRefCount	cHitChannel::Init	cHitChannel::Init	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F93E	cClass206077D2::Play3	cHitChannel::Play	cHitChannel::Play	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F949	cClass206077D2::Play4	cHitChannel::Play	cHitChannel::Play	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F954	cClass206077D2::Forward43	cHitChannel::IsPlaying	cHitChannel::IsPlaying	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F95C	cClass206077D2::Forward41	cHitChannel::Stop	cHitChannel::Stop	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F964	cClass206077D2::Forward42	cHitChannel::Kill	cHitChannel::Kill	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093F96C	cClass206077D2::SetLooping	cHitChannel::Pause		nothing	none		3.cf51.3
+2026-12-31	0093F97F	cClass206077D2::ClearLooping	cHitChannel::Unpause		nothing	none		3.cf51.3
+2026-12-31	0093F990	cClass206077D2::IsLooping	cHitChannel::IsPaused		nothing	none		3.cf51.3
+2026-12-31	0093FA21	cClass206077D2::ClearPlayer	cHitChannel::Shutdown	cHitChannel::Shutdown	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	0093FA4C	cClass206077D2::IsPlayerPaused	cHitChannel::IsLoaded		nothing	none		3.cf51.3
+2026-12-31	00945949	cClassBDD9D7A5::Check	cFreshCellPlayer::IsPlaying	cFreshCellPlayer::IsPlaying	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	00945953	cClassBDD9D7A5::IsPlaying	cFreshCellPlayer::IsBusy	cFreshCellPlayer::IsBusy	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	00946A79	cClass5C1CF5A3::Read	cFreshScore::LoadScore	cFreshScore::LoadScore	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0094AEAE	cWaveStream_0094AEAE::SetName	cWaveStream::SetName		nothing	none		3.cf51.3
+2026-12-31	00971CC7	cGZDBSegmentPackedFile::DoWriteRecordFile_00971CC7	cGZDBSegmentPackedFile::DoWriteRecord_00971CC7	cGZDBSegmentPackedFile::DoWriteRecord	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	0099EE91	cGZWinFileBrowser_0099EE91::SetButtonBuffer	cGZWinFileBrowser::SetButtonBuffer	cGZWinFileBrowser::SetButtonBuffer	64-bit Mac pair, by position only	open		3.cf51.3
+2026-12-31	009A01BF	cGZWinFileBrowser_009A01BF::SetFileListLayout2	cGZWinFileBrowser::SetFileListLayout2		nothing	none		3.cf51.3
+2026-12-31	009A0A17	cGZWinFileBrowser_009A0A17::GZPaint	cGZWinFileBrowser::GZPaint	cGZWinFileBrowser::GZPaint	one Mac pairing and header	likely	0.957	3.cf51.3
+2026-12-31	009A0FEE	cGZWinFileBrowser_009A0FEE::MakeButtonImage	cGZWinFileBrowser::MakeButtonImage	cGZWinFileBrowser::CreateComboDownArrowBuffer	another Mac pairing and 64-bit Mac pair	none		3.cf51.3
+2026-12-31	009A1163	cGZWinFileBrowser_009A1163::CreateDefaultImage	cGZWinFileBrowser::CreateDefaultImage	cGZWinFileBrowser::CreateDefaultButtonBuffer	another Mac pairing and 64-bit Mac pair	none		3.cf51.3
+2026-12-31	009A32AB	cGZWinFileBrowser_009A32AB::SelectFirstDrive	cGZWinFileBrowser::SelectFirstDrive		nothing	none		3.cf51.3
+2026-12-31	009A7E52	cGZWinGrid_009A7E52::DrawCell	cGZWinGrid::DrawCell	cGZWinGrid::DrawCell	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009AA91A	cGZWinGrid::Method9AA91A	cGZWinGrid::DoWindowAddition	cGZWinGrid::DoWindowAddition	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009AB46A	cGZWinGrid::Method9AB46A	cGZWinGrid::CopyCellData	cGZWinGrid::CopyCellData	plain function, call order, class fits neighbours	open		3.cf51.3
+2026-12-31	009ABB63	cGridMatrixA_009ABB63::cGridMatrixA_009ABB63	cGridMatrixA::cGridMatrixA		nothing	none		3.cf51.3
+2026-12-31	009ACC5A	cGZWinGrid_009ACC5A::Method9ACC5A	cGZWinGrid::SetSizeCachedActualForRow	cGZWinGrid::SetSizeCachedActualForRow	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009ACD43	cGZWinGrid_009ACD43::Method9ACD43	cGZWinGrid::SetSizeCachedActualForColumn	cGZWinGrid::SetSizeCachedActualForColumn	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009B7DE9	cGZWinPie_009B5FB1_009B7DE9::V156_009B5FB1	cGZWinPie::V156	cGZGraph::DrawTickText	64-bit Mac pair, another weak Mac pairing disagrees	none		3.cf51.3
+2026-12-31	009C251E	cGZWinPanel_009C251E::AddButton	cGZWinPanel::AddButton	cGZWinGenDlg::AddBtn	another Mac pairing and 64-bit Mac pair	none		3.cf51.3
+2026-12-31	009C5C01	cGZWinLineInput::SetFontColorAll	cGZWinLineInput::SetFontColor	cGZWinLineInput::SetFontColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C5C7C	cGZWinLineInput::SetFlag138	cGZWinLineInput::SetFilled	cGZWinLineInput::SetFilled	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C5C96	cGZWinLineInput::GetFlag138	cGZWinLineInput::IsFilled	cGZWinLineInput::IsFilled	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009C5C9A	cGZWinLineInput::SetBackgroundFlag	cGZWinLineInput::SetOutline	cGZWinLineInput::SetOutlineColor	archive pair of a later round	none		3.cf51.3
+2026-12-31	009C5CAF	cGZWinLineInput::SetColorAll	cGZWinLineInput::SetOutlineColor	cGZWinLineInput::SetOutlineColor	archive pair, corrected since	doubtful		3.cf51.3
+2026-12-31	009C5CBD	cGZWinLineInput::SetBackgroundType	cGZWinLineInput::SetOutlineType	cGZWinLineInput::SetOutlineType	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C5CC9	cGZWinLineInput::SetColor	cGZWinLineInput::SetOutlineColor	cGZWinLineInput::GetOutlineColor	archive pair	none		3.cf51.3
+2026-12-31	009C5D0E	cGZWinLineInput::GetColor	cGZWinLineInput::GetOutlineColor	cGZWinLineInput::SetOutline	pops 4 bytes more than the arguments	none		3.cf51.3
+2026-12-31	009C5D3C	cGZWinLineInput::SetCaretColor	cGZWinLineInput::SetHighlightFillColor	cGZWinLineInput::SetHighlightFillColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C5D68	cGZWinLineInput::GetCaretColor	cGZWinLineInput::GetHighlightFillColor	cGZWinLineInput::GetHighlightFillColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C5D86	cGZWinLineInput::SetAlpha	cGZWinLineInput::SetHighlightFillAlpha	cGZWinLineInput::SetHighlightFillAlpha	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C5DC7	cGZWinLineInput::GetAlpha	cGZWinLineInput::GetHighlightFillAlpha	cGZWinLineInput::GetHighlightFillAlpha	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C5E01	cGZWinLineInput::GetFlag139	cGZWinLineInput::IsEditable	cGZWinIMEServer::GetCompositionActive	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009C5F34	cGZWinLineInput::SetImage	cGZWinLineInput::SetSoundID	cGZWinLineInput::SetSoundID	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C6A7E	cGZWinLineInput::SetTextChars	cGZWinLineInput::SetText	cGZWinLineInput::SetText	both Mac pairings	certain	0.980	3.cf51.3

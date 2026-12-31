@@ -5,6 +5,8 @@
 #include "cIGZIStream.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZSerializable.h"
+#include "SC4Percentage.h"
+#include "cISC4PowerSimulator.h"
 
 class cIGZOStream;
 class cISC4DepartmentBudget_006F0880;
@@ -12,11 +14,6 @@ class cISC4SimGrid_006F0880;
 class cISC4PowerPlant_006F0880;
 class cISC4PowerLineOccupant_006F0880;
 
-class cISC4PowerSimulator_006F0880 : public cIGZUnknown
-{
-public:
-	virtual bool Init();
-};
 class cIGZMessage2;
 
 bool ReadGZSerializable_006F0880(cIGZIStream &stream, uint32_t iid, void **object, int flags);   // 0x005D9730
@@ -41,16 +38,7 @@ struct PowerPlantEntry_006F0880
 	cISC4PowerPlant_006F0880 *plant;
 };
 
-// a fraction kept as a float; old savegames store whole percents
-struct SC4Percentage_006F0880
-{
-	float value;
-	SC4Percentage_006F0880() : value(0) {}
-	SC4Percentage_006F0880(float newValue) : value(newValue) {}
-	SC4Percentage_006F0880 &operator=(float v) { value = v; return *this; }
-};
-
-class cSC4PowerSimulator_006F0880 : public cISC4PowerSimulator_006F0880, public cIGZMessageTarget2, public cIGZSerializable
+class cSC4PowerSimulator_006F0880 : public cISC4PowerSimulator, public cIGZMessageTarget2, public cIGZSerializable
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
@@ -70,7 +58,7 @@ private:
 	int32_t field_0x38, field_0x3c, field_0x40;
 	char pad_0x44[0x50 - 0x44];
 	int32_t field_0x50, field_0x54, field_0x58, field_0x5c, field_0x60;
-	SC4Percentage_006F0880 field_0x64;   // whole percent in old savegames
+	SC4Percentage field_0x64;   // whole percent in old savegames
 	int32_t field_0x68, field_0x6c, field_0x70, field_0x74;
 	int64_t field_0x78;
 	cISC4SimGrid_006F0880 *powerGrid;             // +0x80

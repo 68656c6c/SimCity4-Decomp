@@ -6,7 +6,7 @@
 // 0x009489AE): the leaf implementation of interface 0xDC1CF595 (vtable
 // 0x00AD4B48, 37 interface slots and 28 of its own) that cClassBDDA72DD
 // manages. It owns a 64x64 grid of cell objects built from a 0x4048-byte
-// data record (cClass5C1CF5A3_00947F58), a listener position and radius, a volume
+// data record (cFreshScore_00947F58), a listener position and radius, a volume
 // (0..0x400) with a fader thread object, and the same 3x3 grid settings as
 // cClassBDDA72DD. Its +4 interface (vtable 0x00AD4B34) is the tick target it
 // registers with the 0x23CECBA0 service while started. A static critical
@@ -20,6 +20,10 @@
 #include "cRZFile.h"
 #include "cRZTimer.h"
 #include "cRZRandom.h"
+#include "cBDDA72DDCellSide.h"
+#include "cBDDA72DDPos.h"
+#include "cBDDA72DDTriple.h"
+#include "cIBDDA72DDTarget.h"
 
 #pragma intrinsic(memset)
 
@@ -75,12 +79,6 @@ private:
 	uint8_t data[0x24];
 };
 
-struct cBDDA72DDPos_00947F58
-{
-	int32_t y;
-	int32_t x;
-};
-
 // one entry of the data record's grid
 struct cBDDA72DDCellData_00947F58
 {
@@ -89,21 +87,21 @@ struct cBDDA72DDCellData_00947F58
 	uint8_t pad44[0x18];
 	int32_t type;           // +0x5C
 	uint32_t pad60;
-	std::list<cBDDA72DDPos_00947F58> linked;   // +0x64
+	std::list<cBDDA72DDPos> linked;   // +0x64
 };
 
 // the data record (constructor 0x0094585F, 0x4048 bytes)
 
-class cClass5C1CF5A3_00947F58 : public cIGZUnknown
+class cFreshScore_00947F58 : public cIGZUnknown
 {
 public:
-	cClass5C1CF5A3_00947F58();
+	cFreshScore_00947F58();
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual cBDDA72DDCellData_00947F58 *GetCellData_00947F58(int32_t x, int32_t y, uint32_t);
-	virtual ~cClass5C1CF5A3_00947F58();
-	bool Read(cIGZFile &file);   // 0x00946A79
+	virtual ~cFreshScore_00947F58();
+	bool LoadScore(cIGZFile &file);   // 0x00946A79
 	bool Load(cRZString path);   // 0x00946B30
 	uint32_t pad04;
 	uint32_t volume;        // +0x08
@@ -146,20 +144,7 @@ public:
 	virtual void SetValue48(uint32_t value) = 0;         // +0x48
 };
 
-class cBDDA72DDCellSide_00947F58
-{
-public:
-	virtual void Unused00();
-	virtual void Unused01_00947F58();
-	virtual void Unused02_00947F58();
-	virtual void Unused03();
-	virtual void Unused04();
-	virtual void Unused05();
-	virtual void Unused06();
-	virtual ~cBDDA72DDCellSide_00947F58();
-};
-
-class cBDDA72DDCellObj_00947F58 : public cIBDDA72DDCell_00947F58, public cBDDA72DDCellSide_00947F58
+class cBDDA72DDCellObj_00947F58 : public cIBDDA72DDCell_00947F58, public cBDDA72DDCellSide
 {
 public:
 	cBDDA72DDCellObj_00947F58(cClass3C1CF59E_00947F58 *owner);
@@ -189,26 +174,13 @@ public:
 	uint8_t pad2E[0x2E];
 };
 
-struct cBDDA72DDTriple_00947F58
-{
-	cBDDA72DDTriple_00947F58() : a(0), b(0), c(0) {}
-	cBDDA72DDTriple_00947F58 &operator=(const cBDDA72DDTriple_00947F58 &o)
-	{
-		a = o.a;
-		b = o.b;
-		c = o.c;
-		return *this;
-	}
-	int32_t a, b, c;
-};
-
 class cIDC1CF595_00947F58 : public cIGZUnknown
 {
 public:
-	virtual bool LoadFromId_00947F58(const cBDDA72DDTriple_00947F58 &key) = 0;
+	virtual bool LoadFromId_00947F58(const cBDDA72DDTriple &key) = 0;
 	virtual bool Init() = 0;
 	virtual bool Load(const cIGZString &path, uint32_t key) = 0;
-	virtual cClass5C1CF5A3_00947F58 *GetData_00947F58(uint32_t key) = 0;
+	virtual cFreshScore_00947F58 *GetData_00947F58(uint32_t key) = 0;
 	virtual bool Shutdown() = 0;
 	virtual bool Start() = 0;
 	virtual bool IsStarted_00947F58() = 0;
@@ -236,18 +208,12 @@ public:
 	virtual bool SetMode40B8_00947F58(uint32_t mode) = 0;
 	virtual bool SetGridFlag_00947F58(uint32_t row, uint32_t col, bool flag) = 0;
 	virtual bool SetGridValues_00947F58(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c) = 0;
-	virtual void SetTriple_00947F58(const cBDDA72DDTriple_00947F58 &value) = 0;
-	virtual const cBDDA72DDTriple_00947F58 &GetTriple_00947F58() = 0;
+	virtual void SetTriple_00947F58(const cBDDA72DDTriple &value) = 0;
+	virtual const cBDDA72DDTriple &GetTriple_00947F58() = 0;
 	virtual void SetObject4140_00947F58(cIGZUnknown *object) = 0;
 };
 
-class cIBDDA72DDTarget_00947F58 : public cIGZUnknown
-{
-public:
-	virtual void OnTick(uint32_t) = 0;
-};
-
-class cClass3C1CF59E_00947F58 : public cIDC1CF595_00947F58, public cIBDDA72DDTarget_00947F58
+class cClass3C1CF59E_00947F58 : public cIDC1CF595_00947F58, public cIBDDA72DDTarget
 {
 public:
 	cClass3C1CF59E_00947F58();
@@ -256,10 +222,10 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual bool LoadFromId_00947F58(const cBDDA72DDTriple_00947F58 &key);
+	virtual bool LoadFromId_00947F58(const cBDDA72DDTriple &key);
 	virtual bool Init();
 	virtual bool Load(const cIGZString &path, uint32_t key);
-	virtual cClass5C1CF5A3_00947F58 *GetData_00947F58(uint32_t key);
+	virtual cFreshScore_00947F58 *GetData_00947F58(uint32_t key);
 	virtual bool Shutdown();
 	virtual bool Start();
 	virtual bool IsStarted_00947F58();
@@ -287,8 +253,8 @@ public:
 	virtual bool SetMode40B8_00947F58(uint32_t mode);
 	virtual bool SetGridFlag_00947F58(uint32_t row, uint32_t col, bool flag);
 	virtual bool SetGridValues_00947F58(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c);
-	virtual void SetTriple_00947F58(const cBDDA72DDTriple_00947F58 &value);
-	virtual const cBDDA72DDTriple_00947F58 &GetTriple_00947F58();
+	virtual void SetTriple_00947F58(const cBDDA72DDTriple &value);
+	virtual const cBDDA72DDTriple &GetTriple_00947F58();
 	virtual void SetObject4140_00947F58(cIGZUnknown *object);
 
 	virtual void OnTick(uint32_t);
@@ -297,7 +263,7 @@ public:
 	virtual ~cClass3C1CF59E_00947F58();
 	virtual bool LoadPath_00947F58(const cIGZString &path);
 	virtual bool LoadFile_00947F58(const cRZString &directory, const cRZString &name);
-	virtual bool SetDataAndName_00947F58(cClass5C1CF5A3_00947F58 *data, const cRZString &name);
+	virtual bool SetDataAndName_00947F58(cFreshScore_00947F58 *data, const cRZString &name);
 	virtual bool StartWithVolume_00947F58(uint32_t volume);
 	virtual void StopFade_00947F58();
 	virtual bool SetVolumeUnlocked_00947F58(uint32_t volume);
@@ -338,7 +304,7 @@ protected:
 	cRZRandom *random;                      // +0x10
 	uint32_t volume;                        // +0x14
 	cRZTimer *timer;                        // +0x18
-	cClass5C1CF5A3_00947F58 *data;                   // +0x1C
+	cFreshScore_00947F58 *data;                   // +0x1C
 	bool started;                           // +0x20
 	bool flag21;                            // +0x21
 	uint32_t value24;                       // +0x24
@@ -382,7 +348,7 @@ protected:
 	int32_t gridA[3][3];                    // +0x40C8
 	int32_t gridB[3][3];                    // +0x40EC
 	int32_t gridC[3][3];                    // +0x4110
-	cBDDA72DDTriple_00947F58 triple;                 // +0x4134
+	cBDDA72DDTriple triple;                 // +0x4134
 	cRZAutoRefCountW3_00947F58<cIGZUnknown> object4140;   // +0x4140
 };
 

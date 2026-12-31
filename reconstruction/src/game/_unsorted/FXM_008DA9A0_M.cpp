@@ -4,7 +4,6 @@ typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-struct cDX7Obj_008DA9A0 { void Fn8E0100(); };          // 0x008E0100
 void __cdecl Fn8DD310(int a, int b, int c, int d);        // 0x008DD310
 void __cdecl Fn8DD350(int a, int b, int c, int d);        // 0x008DD350
 void __cdecl Fn8DDFD0(void *p, int v, int n);             // 0x008DDFD0 (thunk of 0x8DE390)
@@ -17,7 +16,6 @@ struct cDX7Sub_008DA9A0   // secondary base at +8 of cDX7Thing
 {
 	void Fn8DC740(unsigned flags);
 };
-
 
 #pragma code_seg(".text$008DA9A0")
 static void Fn8DA9A0(void *dst, int h, int w, int stride, int value)

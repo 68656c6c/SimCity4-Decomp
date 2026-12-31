@@ -8,22 +8,13 @@
 #include "cISC4Nation.h"
 #include "cISC4Region.h"
 #include "cISC4RegionalCity.h"
+#include "cSLString.h"
 
 // As cRZAutoRefCount.h, except that the assignment tests the member itself and copies the old pointer
 // afterwards (the original does this when it clears the imported city).
 
 #define SLOT_007AFAA0(n) virtual void vfn_0x##n();
 #define SLOT4_007AFAA0(n) SLOT_007AFAA0(n##0) SLOT_007AFAA0(n##4) SLOT_007AFAA0(n##8) SLOT_007AFAA0(n##c)
-
-// a string from the localized text resources
-class cSLString_007AFAA0 : public cRZString
-{
-public:
-	cSLString_007AFAA0(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-	virtual ~cSLString_007AFAA0();   // 0x00414250, the code of ~cRZString
-private:
-	uint32_t mType, mGroup, mInstance;
-};
 
 class cGZObject_007AFAA0
 {
@@ -102,9 +93,9 @@ int RunLoadRegionDialog_007AFAA0(cSC4WinRegionScreen_007AFAA0 *screen);   // 0x0
 bool RunDeleteRegionDialog_007AFAA0(cSC4WinRegionScreen_007AFAA0 *screen);   // 0x00778130
 bool RunDeleteCityDialog_007AFAA0(cSC4WinRegionScreen_007AFAA0 *screen);  // 0x00778220
 bool RunImportCityDialog_007AFAA0(cSC4WinRegionScreen_007AFAA0 *screen, int sizeX, int sizeZ, int *regionID, int *cityX, int *cityZ, cRZString *path);   // 0x00778D80
-bool AskYesNo_007AFAA0(const cSLString_007AFAA0 &text, const cSLString_007AFAA0 &title_007AFAA0, const cSLString_007AFAA0 &yes, uint32_t flags);   // 0x0078DFF0
+bool AskYesNo_007AFAA0(const cSLString &text, const cSLString &title_007AFAA0, const cSLString &yes, uint32_t flags);   // 0x0078DFF0
 bool LoadRegionalCity_007AFAA0(const cRZString &path, void **city);   // 0x005DC220
-void ShowMessage_007AFAA0(const cSLString_007AFAA0 &text, bool modal);    // 0x005FA810
+void ShowMessage_007AFAA0(const cSLString &text, bool modal);    // 0x005FA810
 void SetWindowVisible_007AFAA0(cSC4WinRegionScreen_007AFAA0 *parent, uint32_t id, bool visible, bool notify);   // 0x009AFCFE
 cSnapshotTaker_007AFAA0 *GetSnapshotTaker_007AFAA0();
 void TakeSnapshot_007AFAA0(int window, int mode);
@@ -244,9 +235,9 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 			cRZString path;
 			if (GetOrCreateRegionalCity_007AFAA0(info, false))
 			{
-				cSLString_007AFAA0 text(0x6A231EAA, kOverwriteTexts_00AB9230_007AFAA0[info->size], true);
-				cSLString_007AFAA0 title_007AFAA0(0x0A554AE8, 0x4AA59E23, true);
-				cSLString_007AFAA0 yes(0x6A231EAA, 0xEA8DFC1B, true);
+				cSLString text(0x6A231EAA, kOverwriteTexts_00AB9230_007AFAA0[info->size], true);
+				cSLString title_007AFAA0(0x0A554AE8, 0x4AA59E23, true);
+				cSLString yes(0x6A231EAA, 0xEA8DFC1B, true);
 				if (!AskYesNo_007AFAA0(text, title_007AFAA0, yes, 0))
 					return true;
 			}
@@ -306,13 +297,13 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 			return true;
 		case 0x4A779A1A:
 		{
-			cSLString_007AFAA0 message(0x6A231EAA, 0x4A779D9D, true);
+			cSLString message(0x6A231EAA, 0x4A779D9D, true);
 			ShowMessage_007AFAA0(message, true);
 			return true;
 		}
 		case 0x4A779A09:
 		{
-			cSLString_007AFAA0 message(0x6A231EAA, 0x4A77A0B1, true);
+			cSLString message(0x6A231EAA, 0x4A77A0B1, true);
 			ShowMessage_007AFAA0(message, true);
 			return true;
 		}

@@ -5,7 +5,7 @@ R ??_7cSndValue@@6B@
 R ??_GcSndValue@@UAEPAXI@Z
 R ?CopyFrom@?$tSndValue@I$0OLGBOEPH@@@UAE_NPBVcSndValue@@@Z
 R ?Assign@?$tSndValue@I$0OLGBOEPH@@@UAE_NABVcSndValue@@@Z
-R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEPAVcSndValue@@PAX@Z
+R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEXPAX@Z
 R ?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
 R ?GetSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
 R ?GetDataSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ

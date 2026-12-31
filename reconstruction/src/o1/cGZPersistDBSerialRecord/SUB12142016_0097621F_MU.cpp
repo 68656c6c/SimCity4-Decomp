@@ -2,7 +2,7 @@
 // stream (primary vtable 0x00AD7CF0 in its subclasses). Multi-byte integers
 // are stored little-endian unless the record was opened big-endian; floats
 // are never swapped. The record is also a cRZOStream_0097621F (+0x1C) and a cRZIStream_0097621F
-// (+0x2C) and shares cGZPersistDBRecord_0097621F's reference count. Layout and method
+// (+0x2C) and shares cGZPersistDBRecord's reference count. Layout and method
 // set follow Scion; methods Scion's sources reproduce exactly are linked from
 // Scion and only declared here.
 #include <string>
@@ -11,66 +11,16 @@
 #include "cIGZVariant.h"
 #include "cRZString.h"
 #include "cGZPersistResourceKey.h"
+#include "cIGZPersistDBRecord.h"
+#include "cGZPersistDBRecord.h"
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
+#include "cIGZPersistDBSegment.h"
+#include "cIGZSerializable.h"
 
 // cGZPersistDBSerialRecord_0097621F Get/SetFieldVariant_0097621F (stream type ids differ from cIGZVariant::Type)
 
-class cIGZIStream_0097621F;
-class cIGZOStream_0097621F;
-
-class cIGZSerializable_0097621F : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream_0097621F &stream) = 0;
-	virtual bool Read(cIGZIStream_0097621F &stream) = 0;
-};
-
-class cIGZOStream_0097621F : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8_0097621F(int8_t value) = 0;
-	virtual bool SetUint8_0097621F(uint8_t value) = 0;
-	virtual bool SetSint16_0097621F(int16_t value) = 0;
-	virtual bool SetUint16_0097621F(uint16_t value) = 0;
-	virtual bool SetSint32_0097621F(int32_t value) = 0;
-	virtual bool SetUint32_0097621F(uint32_t value) = 0;
-	virtual bool SetSint64_0097621F(int64_t value) = 0;
-	virtual bool SetUint64_0097621F(uint64_t value) = 0;
-	virtual bool SetFloat32_0097621F(float value) = 0;
-	virtual bool SetFloat64_0097621F(double value) = 0;
-	virtual bool SetRZCharStr_0097621F(const char *str) = 0;
-	virtual bool SetGZStr_0097621F(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable_0097621F(const cIGZSerializable_0097621F &data) = 0;
-	virtual bool SetVoid_0097621F(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() const = 0;
-	virtual void SetUserData_0097621F(cIGZVariant *data) = 0;
-	virtual cIGZVariant *GetUserData_0097621F() = 0;
-};
-
-class cIGZIStream_0097621F : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t bytes) = 0;
-	virtual bool GetSint8_0097621F(int8_t &out) = 0;
-	virtual bool GetUint8_0097621F(uint8_t &out) = 0;
-	virtual bool GetSint16_0097621F(int16_t &out) = 0;
-	virtual bool GetUint16_0097621F(uint16_t &out) = 0;
-	virtual bool GetSint32_0097621F(int32_t &out) = 0;
-	virtual bool GetUint32_0097621F(uint32_t &out) = 0;
-	virtual bool GetSint64_0097621F(int64_t &out) = 0;
-	virtual bool GetUint64_0097621F(uint64_t &out) = 0;
-	virtual bool GetFloat32_0097621F(float &out) = 0;
-	virtual bool GetFloat64_0097621F(double &out) = 0;
-	virtual bool GetRZCharStr_0097621F(char *buffer, uint32_t size) = 0;
-	virtual bool GetGZStr_0097621F(cIGZString &out) = 0;
-	virtual bool GetGZSerializable_0097621F(cIGZSerializable_0097621F &out) = 0;
-	virtual bool GetVoid_0097621F(void *buffer, uint32_t size) = 0;
-	virtual bool GetError() const = 0;
-	virtual void SetUserData_0097621F(cIGZVariant *data) = 0;
-	virtual cIGZVariant *GetUserData_0097621F() = 0;
-};
-
-class cRZOStream_0097621F : public cIGZOStream_0097621F
+class cRZOStream_0097621F : public cIGZOStream
 {
 public:
 	cRZOStream_0097621F(bool useLittleEndian);
@@ -80,21 +30,21 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual bool SetSint8_0097621F(int8_t value);
-	virtual bool SetUint8_0097621F(uint8_t value);
-	virtual bool SetSint16_0097621F(int16_t value);
-	virtual bool SetUint16_0097621F(uint16_t value);
-	virtual bool SetSint32_0097621F(int32_t value);
-	virtual bool SetUint32_0097621F(uint32_t value);
-	virtual bool SetSint64_0097621F(int64_t value);
-	virtual bool SetUint64_0097621F(uint64_t value);
-	virtual bool SetFloat32_0097621F(float value);
-	virtual bool SetFloat64_0097621F(double value);
-	virtual bool SetRZCharStr_0097621F(const char *str);
-	virtual bool SetGZStr_0097621F(const cIGZString &str);
-	virtual bool SetGZSerializable_0097621F(const cIGZSerializable_0097621F &data);
-	virtual void SetUserData_0097621F(cIGZVariant *data);
-	virtual cIGZVariant *GetUserData_0097621F();
+	virtual bool SetSint8(int8_t value);
+	virtual bool SetUint8(uint8_t value);
+	virtual bool SetSint16(int16_t value);
+	virtual bool SetUint16(uint16_t value);
+	virtual bool SetSint32(int32_t value);
+	virtual bool SetUint32(uint32_t value);
+	virtual bool SetSint64(int64_t value);
+	virtual bool SetUint64(uint64_t value);
+	virtual bool SetFloat32(float value);
+	virtual bool SetFloat64(double value);
+	virtual bool SetRZCharStr(const char *str);
+	virtual bool SetGZStr(const cIGZString &str);
+	virtual bool SetGZSerializable(const cIGZSerializable &data);
+	virtual void SetUserData(cIGZVariant *data);
+	virtual cIGZVariant *GetUserData();
 
 	virtual bool Init(bool useLittleEndian);
 	virtual bool Shutdown();
@@ -107,7 +57,7 @@ protected:
 	cRZAutoRefCount<cIGZVariant> userData;
 };
 
-class cRZIStream_0097621F : public cIGZIStream_0097621F
+class cRZIStream_0097621F : public cIGZIStream
 {
 public:
 	cRZIStream_0097621F(bool useLittleEndian);
@@ -117,21 +67,21 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual bool GetSint8_0097621F(int8_t &out);
-	virtual bool GetUint8_0097621F(uint8_t &out);
-	virtual bool GetSint16_0097621F(int16_t &out);
-	virtual bool GetUint16_0097621F(uint16_t &out);
-	virtual bool GetSint32_0097621F(int32_t &out);
-	virtual bool GetUint32_0097621F(uint32_t &out);
-	virtual bool GetSint64_0097621F(int64_t &out);
-	virtual bool GetUint64_0097621F(uint64_t &out);
-	virtual bool GetFloat32_0097621F(float &out);
-	virtual bool GetFloat64_0097621F(double &out);
-	virtual bool GetRZCharStr_0097621F(char *buffer, uint32_t size);
-	virtual bool GetGZStr_0097621F(cIGZString &out);
-	virtual bool GetGZSerializable_0097621F(cIGZSerializable_0097621F &out);
-	virtual void SetUserData_0097621F(cIGZVariant *data);
-	virtual cIGZVariant *GetUserData_0097621F();
+	virtual bool GetSint8(int8_t &out);
+	virtual bool GetUint8(uint8_t &out);
+	virtual bool GetSint16(int16_t &out);
+	virtual bool GetUint16(uint16_t &out);
+	virtual bool GetSint32(int32_t &out);
+	virtual bool GetUint32(uint32_t &out);
+	virtual bool GetSint64(int64_t &out);
+	virtual bool GetUint64(uint64_t &out);
+	virtual bool GetFloat32(float &out);
+	virtual bool GetFloat64(double &out);
+	virtual bool GetRZCharStr(char *buffer, uint32_t size);
+	virtual bool GetGZStr(cIGZString &out);
+	virtual bool GetGZSerializable(cIGZSerializable &out);
+	virtual void SetUserData(cIGZVariant *data);
+	virtual cIGZVariant *GetUserData();
 
 	virtual bool Init(bool useLittleEndian);
 	virtual bool Shutdown();
@@ -144,52 +94,10 @@ protected:
 	cRZAutoRefCount<cIGZVariant> userData;
 };
 
-class cIGZPersistDBSegment_0097621F : public cIGZUnknown {};
-
-class cIGZPersistDBRecord_0097621F : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey_0097621F() = 0;
-	virtual int32_t GetAccessFlags_0097621F() = 0;
-	virtual bool Close() = 0;
-	virtual bool GetFieldVoid_0097621F(void *data, uint32_t length) = 0;
-	virtual bool SetFieldVoid_0097621F(void const *data, uint32_t length) = 0;
-	virtual uint32_t GetSize_0097621F() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition_0097621F() = 0;
-	virtual bool SeekAbsolute_0097621F(uint32_t position) = 0;
-	virtual bool SeekRelative_0097621F(int32_t offset) = 0;
-};
-
-class cGZPersistDBRecord_0097621F : public cIGZPersistDBRecord_0097621F
-{
-public:
-	cGZPersistDBRecord_0097621F(cGZPersistResourceKey const &key, cIGZPersistDBSegment_0097621F *segment);   // 0x00975C77
-	cGZPersistDBRecord_0097621F(cIGZPersistDBSegment_0097621F *segment);   // 0x00976192
-	virtual ~cGZPersistDBRecord_0097621F();                      // 0x0097598D
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual cGZPersistResourceKey GetKey_0097621F();
-	virtual int32_t GetAccessFlags_0097621F();
-	virtual bool Close();
-
-	virtual void SetKey_0097621F(cGZPersistResourceKey const &key);
-	virtual void SetAccessFlags_0097621F(int32_t flags);
-
-protected:
-	uint16_t refCount;
-	uint16_t accessFlags;
-	cGZPersistResourceKey key;
-	cIGZPersistDBSegment_0097621F *segment;
-};
-
 class cIGZPersistDBSerialRecord_0097621F : public cIGZUnknown
 {
 public:
-	virtual cIGZPersistDBRecord_0097621F *AsIGZPersistDBRecord_0097621F() = 0;
+	virtual cIGZPersistDBRecord *AsIGZPersistDBRecord_0097621F() = 0;
 
 	virtual bool GetFieldUint8_0097621F(uint8_t &value) = 0;
 	virtual bool GetFieldUint8_0097621F(uint8_t *array, uint32_t length) = 0;
@@ -250,25 +158,25 @@ public:
 
 class cGZPersistDBSerialRecord_0097621F :
 	public cIGZPersistDBSerialRecord_0097621F,
-	public cGZPersistDBRecord_0097621F,
+	public cGZPersistDBRecord,
 	public cRZOStream_0097621F,
 	public cRZIStream_0097621F
 {
 public:
-	cGZPersistDBSerialRecord_0097621F(cGZPersistResourceKey const &key, cIGZPersistDBSegment_0097621F *segment, bool useLittleEndian);   // 0x00975CB5
-	cGZPersistDBSerialRecord_0097621F(cIGZPersistDBSegment_0097621F *segment, bool useLittleEndian);   // 0x009761C4
+	cGZPersistDBSerialRecord_0097621F(cGZPersistResourceKey const &key, cIGZPersistDBSegment *segment, bool useLittleEndian);   // 0x00975CB5
+	cGZPersistDBSerialRecord_0097621F(cIGZPersistDBSegment *segment, bool useLittleEndian);   // 0x009761C4
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual cIGZPersistDBRecord_0097621F *AsIGZPersistDBRecord_0097621F();
-	virtual bool SetRZCharStr_0097621F(const char *str);   // 0x00976A6E (cRZOStream_0097621F slot)
-	virtual bool SetGZStr_0097621F(const cIGZString &str);     // 0x00975B6B
-	virtual bool SetVoid_0097621F(const void *buffer, uint32_t size);   // 0x00975C10
-	virtual bool GetGZStr_0097621F(cIGZString &out);           // 0x00975B9A
+	virtual cIGZPersistDBRecord *AsIGZPersistDBRecord_0097621F();
+	virtual bool SetRZCharStr(const char *str);   // 0x00976A6E (cRZOStream_0097621F slot)
+	virtual bool SetGZStr(const cIGZString &str);     // 0x00975B6B
+	virtual bool SetVoid(const void *buffer, uint32_t size);   // 0x00975C10
+	virtual bool GetGZStr(cIGZString &out);           // 0x00975B9A
 	virtual bool Skip(uint32_t bytes);                // 0x00975C34
 	virtual bool GetError() const;                    // 0x0094A5EA
-	virtual bool GetVoid_0097621F(void *buffer, uint32_t size);   // 0x00975C08
+	virtual bool GetVoid(void *buffer, uint32_t size);   // 0x00975C08
 
 	virtual bool GetFieldUint8_0097621F(uint8_t &value);
 	virtual bool GetFieldUint8_0097621F(uint8_t *array, uint32_t length);

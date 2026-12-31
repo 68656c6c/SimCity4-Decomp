@@ -1,6 +1,7 @@
 #include <vector>
 #include <list>
 #include <set>
+#include "cTerrainVertex.h"
 
 struct cSpan_0075BA90
 {
@@ -22,33 +23,6 @@ typedef std::vector<cRowSpans_0075BA90> tRowSpansVector_0075BA90;
 typedef std::vector<unsigned int> tRowVector_0075BA90;
 typedef std::set<unsigned long> tTextureSet_0075BA90;
 
-struct cTextureWeight_0075BA90
-{
-	unsigned short texture;
-	unsigned char alpha;
-	char pad_0x03;
-};
-struct cTextureWeights_0075BA90
-{
-	cTextureWeight_0075BA90 weights[3];
-	unsigned char GetAlpha(unsigned long texture) const
-	{
-		for (int i = 0; i < 3; ++i)
-		{
-			if (weights[i].texture == texture)
-				return weights[i].alpha;
-			if (weights[i].texture == 0)
-				break;
-		}
-		return 0;
-	}
-};
-struct cTerrainVertex_0075BA90                                   // 0x24 bytes
-{
-	char pad_0x00[0x16];
-	cTextureWeights_0075BA90 textures;                           // +0x16
-	char pad_0x22[2];
-};
 struct cSurfaceVertex_0075BA90                                   // 0x20 bytes
 {
 	char pad_0x00[0xf];
@@ -58,7 +32,7 @@ struct cSurfaceVertex_0075BA90                                   // 0x20 bytes
 struct cSTETerrain_0075BA90
 {
 	char pad_0x00[0x6c];
-	cTerrainVertex_0075BA90 *vertices;                           // +0x6c
+	cTerrainVertex *vertices;                           // +0x6c
 };
 class SC4DrawContext_0075BA90
 {
@@ -154,7 +128,7 @@ private:
 	void DrawTerrainSurfaceRowsWithVertBufExtension_0075BA90(SC4DrawContext_0075BA90 *context, cSTEVertBufExtn_0075BA90 *vertexBuffer, const tRowVector_0075BA90 &rows)
 	{
 		tTextureSet_0075BA90 drawnTextures;
-		const cTerrainVertex_0075BA90 *vertices = terrain->vertices;
+		const cTerrainVertex *vertices = terrain->vertices;
 		unsigned long texture;
 		tRowSpansVector_0075BA90 rowSpans;
 		int index = 0;
@@ -189,7 +163,7 @@ private:
 	void DrawTerrainSurfaceRows_0075BA90(SC4DrawContext_0075BA90 *context, const tRowVector_0075BA90 &rows)
 	{
 		tTextureSet_0075BA90 drawnTextures;
-		const cTerrainVertex_0075BA90 *vertices = terrain->vertices;
+		const cTerrainVertex *vertices = terrain->vertices;
 		unsigned long texture;
 		tRowSpansVector_0075BA90 rowSpans;
 		int index = 0;

@@ -6,42 +6,10 @@
 #include <string>
 #include "cRZString.h"
 #include "cIGZCmdLine.h"
+#include "cRZCmdLine.h"
 
-class cRZCmdLine_009143CB : public cIGZCmdLine
-{
-public:
-	cRZCmdLine_009143CB(const char *cmdLine);
-	cRZCmdLine_009143CB(const cIGZCmdLine &cmdLine);
-	virtual ~cRZCmdLine_009143CB();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t argc() const;
-	virtual const char *const argv(int index) const;
-	virtual bool GetCommandLineText(cIGZString &out) const;
-	virtual int Find(const cIGZString &searchTerm, bool caseSensitive) const;
-	virtual int FindSubString(const cIGZString &searchTerm, bool caseSensitive) const;
-	virtual bool IsSwitchPresent(char option, cIGZString &valueOut, bool unknown) const;
-	virtual int GetIndexOfSwitch(char option, int startIndex) const;
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm) const;
-	virtual bool IsSwitchPresent(const cIGZString &searchTerm, cIGZString &valueOut, bool unknown) const;
-	virtual int GetIndexOfSwitch(const cIGZString &searchTerm, int startIndex) const;
-	virtual bool InsertArgument(const cIGZString &arg, int index);
-	virtual bool EraseArgument(int index);
-	virtual const cRZString &operator[](int index) const;
-
-protected:
-	void ConvertStringArrayToString(const std::vector<cRZString> &array, cRZString &str);
-
-	uint32_t refCount;
-	std::vector<cRZString> arguments;
-	cRZString fullText;
-	cRZString emptyStr;
-};
 #pragma code_seg(".text$009143CB")
-bool cRZCmdLine_009143CB::IsSwitchPresent(const cIGZString &searchTerm, cIGZString &valueOut, bool unknown) const
+bool cRZCmdLine::IsSwitchPresent(const cIGZString &searchTerm, cIGZString &valueOut, bool unknown) const
 {
 	if (searchTerm.Strlen() != 0)
 	{

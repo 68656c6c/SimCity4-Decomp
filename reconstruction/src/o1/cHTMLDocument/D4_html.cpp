@@ -6,35 +6,30 @@
 #include "gzcom.h"
 #include <string>
 #include "cRZString.h"
+#include "cHtmlSink.h"
 
-// ---- cHtmlParserView model (names inferred) ----
+// ---- cHTMLDocument model (names inferred) ----
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 struct sTagSetD4 { char pad_0xad[12]; };
 extern sTagSetD4 gTS_B624A4, gTS_B624B8, gTS_B624C4, gTS_B624D0, gTS_B624DC, gTS_B624E8, gTS_B624F4, gTS_B62500, gTS_B6250C, gTS_B62518;
 bool IsInTagSet(int tag, const sTagSetD4 &set);   // 0x008FEE4A (cdecl)
 
-class cHtmlItem
+class cHTMLElement
 {
 public:
-	virtual ~cHtmlItem();
+	virtual ~cHTMLElement();
 	char body[0x24];
 };
-class cHtmlSink
-{
-public:
-	virtual ~cHtmlSink();
-	virtual void Add(cHtmlItem *item);
-};
-struct cHtmlItemBlk : public cHtmlItem { cHtmlItemBlk(int kind, int idx); char pad_0xad[4]; };   // 0x908704, size 0x2c
-struct cHtmlItemY : public cHtmlItem { cHtmlItemY(); };   // 0x8FED34, size 0x28
-struct cHtmlItemZ : public cHtmlItem { cHtmlItemZ(); void SetStr(cRZString *s); char pad_0xad[0x14]; };   // SetStr 0x8FE68F   // 0x8FEE14, size 0x3c
+struct cHtmlItemBlk : public cHTMLElement { cHtmlItemBlk(int kind, int idx); char pad_0xad[4]; };   // 0x908704, size 0x2c
+struct cHtmlItemY : public cHTMLElement { cHtmlItemY(); };   // 0x8FED34, size 0x28
+struct cHtmlItemZ : public cHTMLElement { cHtmlItemZ(); void SetStr(cRZString *s); char pad_0xad[0x14]; };   // SetStr 0x8FE68F   // 0x8FEE14, size 0x3c
 
 template <int N> struct Idx4 {};
 template <int N> struct Fill4 : Fill4<N - 1> { virtual void f(Idx4<N>) = 0; };
 template <> struct Fill4<0> {};
 struct cColorSvc : Fill4<0x88 / 4> { virtual unsigned MakeColor(long r, long g, long b) = 0; };
 cColorSvc *GetColorSvc();   // 0x913C1A
-struct cHtmlItemTd : public cHtmlItem { cHtmlItemTd(); void F9083C5(cRZString *s); void F8FE64E(cRZString *s); char pad_0xad[0x6c]; };   // ctor 0x908723, size 0x94
+struct cHtmlItemTd : public cHTMLElement { cHtmlItemTd(); void F9083C5(cRZString *s); void F8FE64E(cRZString *s); char pad_0xad[0x6c]; };   // ctor 0x908723, size 0x94
 struct cURL2
 {
 	cURL2();   // 0x8216E0
@@ -44,54 +39,54 @@ struct cURL2
 	char pad_0xad[0xc0];
 };
 struct cDocBg { char pad_0xad[0x40]; char flag; void F8FE5D1(unsigned *c); void F9081D2(cRZString *s); void F90820F(cRZString *s); void F90824C(cRZString *s); };
-class cHtmlParserView : public Fill4<0x40 / 4>
+class cHTMLDocument : public Fill4<0x40 / 4>
 {
 public:
-	virtual void M40(cHtmlItem *q, cRZString *bg);
+	virtual void M40(cHTMLElement *q, cRZString *bg);
 	bool BodyTag();   // 0x907E42
 	bool F906ACD();
-	bool F905EA7(cHtmlItem *i);
-	bool F906C26(cHtmlItem *i);
-	bool F906BE1(cHtmlItem *i);
-	bool F906B90(cHtmlItem *i);
+	bool F905EA7(cHTMLElement *i);
+	bool F906C26(cHTMLElement *i);
+	bool F906BE1(cHTMLElement *i);
+	bool F906B90(cHTMLElement *i);
 	void EndTagX(const void *a, const void *b);   // 0x8FF7FD
-	void Step(bool flag);
-	bool Token(int c);
-	bool TokenEx(cHtmlSink *sink, int endTok, int val);
-	bool AddChild(cHtmlItem *item);
-	bool AddChild2(cHtmlItem *item);
+	void GetToken(bool flag);
+	bool SkipUntilToken(int c);
+	bool ParseDIVActual(cHtmlSink *sink, int endTok, int val);
+	bool ParseINLINE(cHTMLElement *item);
+	bool ParseBLOCK(cHTMLElement *item);
 	bool StateB(cHtmlSink *sink);
 	bool StateC(cHtmlSink *sink);
-	bool Process(cHtmlSink *sink);
-	bool FontLike(cHtmlItem *item);   // 0x90727D
-	bool F906985(cHtmlItem *item);
-	bool F907C3E(cHtmlItem *item);
-	bool F906E59(cHtmlItem *item);
-	bool F905FED(cHtmlItem *item, int n);
-	bool F9063E6(cHtmlItem *item);
-	bool F9061DC(cHtmlItem *item);
-	bool F906D9B(cHtmlItem *item);
-	bool F906C6B(cHtmlItem *item);
-	bool F906D32(cHtmlItem *item);
-	bool F9066A3(cHtmlItem *item);
-	bool F906A5D(cHtmlItem *item);
-	bool F90614F(cHtmlItem *item);
-	bool F90097A(cHtmlItem *item);
-	bool F906754(cHtmlItem *item);
-	bool F906F1D(cHtmlItem *item);
-	bool F906D22(cHtmlItem *item);
-	bool ParseTABLE(cHtmlItem *item);
+	bool ParseTR(cHtmlSink *sink);
+	bool FontLike(cHTMLElement *item);   // 0x90727D
+	bool F906985(cHTMLElement *item);
+	bool F907C3E(cHTMLElement *item);
+	bool F906E59(cHTMLElement *item);
+	bool F905FED(cHTMLElement *item, int n);
+	bool F9063E6(cHTMLElement *item);
+	bool F9061DC(cHTMLElement *item);
+	bool F906D9B(cHTMLElement *item);
+	bool F906C6B(cHTMLElement *item);
+	bool F906D32(cHTMLElement *item);
+	bool F9066A3(cHTMLElement *item);
+	bool F906A5D(cHTMLElement *item);
+	bool F90614F(cHTMLElement *item);
+	bool F90097A(cHTMLElement *item);
+	bool F906754(cHTMLElement *item);
+	bool F906F1D(cHTMLElement *item);
+	bool F906D22(cHTMLElement *item);
+	bool ParseTABLE(cHTMLElement *item);
 	bool F8FFAC2();   // M8FFAC2
 	bool F8FFF91();
-	cHtmlItem *Lookup(int key);
-	void F8FEEFA(cHtmlItem *item);
+	cHTMLElement *Lookup(int key);
+	void ParseFLOW(cHTMLElement *item);
 	void Reset();     // 0x902D28
 	void Update();    // 0x900E5F
 	void F9056DA();
-	bool TryAttr(const void *name, cRZString *out, int flag);   // 0x90072C
+	bool FindAttribute(const void *name, cRZString *out, int flag);   // 0x90072C
 };
 struct sIntVec { int *b; int *e; void PushBack(const int *p); };   // 0x8FF7B6
-struct sItemVec { void PushBack(cHtmlItem *const *p); };   // 0x8FF785
+struct sItemVec { void PushBack(cHTMLElement *const *p); };   // 0x8FF785
 
 // ---- vcall helpers (work/d7/prelude.txt) ----
 #define VF(t, o) (*(t *)((char *)this + (o)))
@@ -129,7 +124,7 @@ template <int O, class R, class A, class B, class C, class D, class E, class F, 
 extern int gStrACE038[], gStrACDF70[], gStrACE080[], gStrACE094[], gStrACE08C[], gStrACD9DC[];
 
 #pragma code_seg(".text$009064B0")
-bool cHtmlParserView::Process(cHtmlSink *sink)
+bool cHTMLDocument::ParseTR(cHtmlSink *sink)
 {
 	bool r = true;
 	cHtmlItemZ *item = new cHtmlItemZ;
@@ -138,20 +133,20 @@ bool cHtmlParserView::Process(cHtmlSink *sink)
 		AT(char, item, 0x38) = 1;
 	}
 	cRZString tmp;
-	if (TryAttr(gStrACE038, &tmp, 1))
+	if (FindAttribute(gStrACE038, &tmp, 1))
 		item->SetStr(&tmp);
-	Step(1);
+	GetToken(1);
 	for (;;) {
 		int s = FLD(int, 0xe8);
 		if (s == 0x91) r = F9063E6(item);
 		else if (s == 0x8f) r = F9061DC(item);
 		else break;
-		Step(1);
+		GetToken(1);
 	}
 	if (FLD(int, 0xe8) != 0x94) FLD(bool, 0x28) = true;
 	if (r && HAS(item)) {
 		sink->Add(item);
-		{ cHtmlItem *ip = item; ((sItemVec *)((char *)sink + 0x4c))->PushBack(&ip); }
+		{ cHTMLElement *ip = item; ((sItemVec *)((char *)sink + 0x4c))->PushBack(&ip); }
 		return true;
 	}
 	if (item) delete item;
@@ -159,7 +154,7 @@ bool cHtmlParserView::Process(cHtmlSink *sink)
 }
 
 #pragma code_seg(".text$009065FD")
-bool cHtmlParserView::TokenEx(cHtmlSink *sink, int endTok, int val)
+bool cHTMLDocument::ParseDIVActual(cHtmlSink *sink, int endTok, int val)
 {
 	cHtmlItemY *p = new cHtmlItemY;
 	sink->Add(p);
@@ -169,12 +164,12 @@ bool cHtmlParserView::TokenEx(cHtmlSink *sink, int endTok, int val)
 	*cur = val;
 	goto first;
 	for (;;) {
-		F8FEEFA(p);
+		ParseFLOW(p);
 first:
-		Step(0);
+		GetToken(0);
 		if (!IsInTagSet(FLD(int, 0xe8), gTS_B62518)) break;
 	}
-	if (FLD(int, 0xe8) != endTok) Token(endTok);
+	if (FLD(int, 0xe8) != endTok) SkipUntilToken(endTok);
 	if (v->b != v->e) {
 		*cur = ((int *)FLD(int, 0x16c))[-1];
 		v->e--;
@@ -201,24 +196,24 @@ void ParseColor90AA54(cRZString *s, unsigned *col);   // cdecl
 #pragma code_seg()
 
 #pragma code_seg(".text$0090689F")
-bool cHtmlParserView::StateB(cHtmlSink *sink)
+bool cHTMLDocument::StateB(cHtmlSink *sink)
 {
 	bool r = true;
 	cHtmlItemBlk *item = new cHtmlItemBlk(7, FLD(int, 0x128)++);
 	int n = 1;
 	for (;;) {
-		Step(0);
+		GetToken(0);
 		int t = FLD(int, 0xe8);
 		if (t == 0x95) {
 			r = F905FED(item, n);
 			n++;
 		} else if (IsInTagSet(t, gTS_B6250C)) {
-			r = AddChild2(item);
+			r = ParseBLOCK(item);
 		} else if (IsInTagSet(t, gTS_B624E8)) {
-			r = AddChild(item);
+			r = ParseINLINE(item);
 		} else break;
 	}
-	if (FLD(int, 0xe8) != 0x6c) Token(0x6c);
+	if (FLD(int, 0xe8) != 0x6c) SkipUntilToken(0x6c);
 	if (r && HAS(item)) {
 		sink->Add(item);
 		return true;
@@ -228,7 +223,7 @@ bool cHtmlParserView::StateB(cHtmlSink *sink)
 }
 
 #pragma code_seg(".text$00907135")
-bool cHtmlParserView::AddChild2(cHtmlItem *item)
+bool cHTMLDocument::ParseBLOCK(cHTMLElement *item)
 {
 	int t = FLD(int, 0xe8);
 	switch (t) {
@@ -237,15 +232,15 @@ bool cHtmlParserView::AddChild2(cHtmlItem *item)
 	case 0x67: return F906A5D(item);
 	case 0x6d: return F9066A3(item);
 	case 0x6f: return F906D32(item);
-	case 0x71: return Token(0x72);
+	case 0x71: return SkipUntilToken(0x72);
 	case 0x73: return F906C6B(item);
 	case 0x75: return F906D9B(item);
 	case 0x78: return ParseTABLE(item);
-	case 0x7a: return Token(0x7b);
-	case 0x7c: return Token(0x7d);
+	case 0x7a: return SkipUntilToken(0x7b);
+	case 0x7c: return SkipUntilToken(0x7d);
 	case 0x7e: return F906D22(item);
-	case 0x80: return Token(0x81);
-	case 0x82: return Token(0x83);
+	case 0x80: return SkipUntilToken(0x81);
+	case 0x82: return SkipUntilToken(0x83);
 	}
 	if (IsInTagSet(t, gTS_B624F4)) return F906754(item);
 	if (IsInTagSet(t, gTS_B62500)) return F906F1D(item);
@@ -253,19 +248,19 @@ bool cHtmlParserView::AddChild2(cHtmlItem *item)
 }
 
 #pragma code_seg(".text$00907D6B")
-bool cHtmlParserView::StateC(cHtmlSink *sink)
+bool cHTMLDocument::StateC(cHtmlSink *sink)
 {
 	bool r = true;
 	cHtmlItemBlk *item = new cHtmlItemBlk(6, FLD(int, 0x12c)++);
 	for (;;) {
-		Step(0);
+		GetToken(0);
 		int t = FLD(int, 0xe8);
 		if (t == 0x95) r = F905FED(item, -1);
-		else if (IsInTagSet(t, gTS_B6250C)) r = AddChild2(item);
-		else if (IsInTagSet(t, gTS_B624E8)) r = AddChild(item);
+		else if (IsInTagSet(t, gTS_B6250C)) r = ParseBLOCK(item);
+		else if (IsInTagSet(t, gTS_B624E8)) r = ParseINLINE(item);
 		else break;
 	}
-	if (FLD(int, 0xe8) != 0x6a) Token(0x6a);
+	if (FLD(int, 0xe8) != 0x6a) SkipUntilToken(0x6a);
 	if (r && HAS(item)) {
 		sink->Add(item);
 		return true;
@@ -275,7 +270,7 @@ bool cHtmlParserView::StateC(cHtmlSink *sink)
 }
 
 #pragma code_seg(".text$0090727D")
-bool cHtmlParserView::FontLike(cHtmlItem *item)
+bool cHTMLDocument::FontLike(cHTMLElement *item)
 {
 	bool r = true;
 	Reset();
@@ -295,7 +290,7 @@ bool cHtmlParserView::FontLike(cHtmlItem *item)
 	case 0x20:
 	{
 		cRZString tmp;
-		if (TryAttr(gStrACD9DC, &tmp, 1)) {
+		if (FindAttribute(gStrACD9DC, &tmp, 1)) {
 			int v;
 			if (Str90A9AA(&tmp, '+')) {
 				v = Atoi90FE93(tmp.c_str() + 1) + 3;
@@ -309,14 +304,14 @@ bool cHtmlParserView::FontLike(cHtmlItem *item)
 			}
 			FLD(int, 0x148) = FLD(int, v * 4 + 0x1a8);
 		}
-		if (TryAttr(gStrACE094, &tmp, 1)) {
+		if (FindAttribute(gStrACE094, &tmp, 1)) {
 			unsigned col = 0xff000000;
 			ParseColor90AA54(&tmp, &col);
 			cColorSvc *svc = GetColorSvc();
 			FLD(unsigned, 0x14c) = svc->MakeColor(*(long *)((char *)&col + 2), *(long *)((char *)&col + 1), *(long *)((char *)&col + 0));
 			FLD(char, 0x155) = 0;
 		}
-		if (TryAttr(gStrACE08C, &tmp, 1)) {
+		if (FindAttribute(gStrACE08C, &tmp, 1)) {
 			FLD(cRZString, 0x130) = tmp;
 			FLD(int, 0x144) = 0;
 		}
@@ -326,114 +321,114 @@ bool cHtmlParserView::FontLike(cHtmlItem *item)
 	default:
 		return false;
 	}
-	Step(0);
+	GetToken(0);
 	for (;;) {
 		int s = FLD(int, 0xe8);
-		if (IsInTagSet(s, gTS_B624E8)) AddChild(item);
-		else if (IsInTagSet(s, gTS_B6250C)) AddChild2(item);
+		if (IsInTagSet(s, gTS_B624E8)) ParseINLINE(item);
+		else if (IsInTagSet(s, gTS_B6250C)) ParseBLOCK(item);
 		else break;
-		Step(0);
+		GetToken(0);
 	}
-	if (FLD(int, 0xe8) != next) r = Token(next);
+	if (FLD(int, 0xe8) != next) r = SkipUntilToken(next);
 	Update();
 	return r;
 }
 
 #pragma code_seg(".text$00906F3C")
-bool cHtmlParserView::ParseTABLE(cHtmlItem *sinkItem)
+bool cHTMLDocument::ParseTABLE(cHTMLElement *sinkItem)
 {
 	bool r = true;
 	cHtmlItemTd *item = new cHtmlItemTd;
 	cRZString tmp;
-	if (TryAttr(gStrACE078, &tmp, 1)) Str90A915(&tmp, (char *)item + 0x28);
-	if (TryAttr(gStrACD9D4, &tmp, 1)) item->F9083C5(&tmp);
-	if (TryAttr(gStrACE038, &tmp, 1)) item->F8FE64E(&tmp);
-	if (TryAttr(gStrACE06C, &tmp, 1)) Str90A9EE(&tmp, (char *)item + 0x34);
-	if (TryAttr(gStrACE060, &tmp, 1)) Str90A9EE(&tmp, (char *)item + 0x3c);
+	if (FindAttribute(gStrACE078, &tmp, 1)) Str90A915(&tmp, (char *)item + 0x28);
+	if (FindAttribute(gStrACD9D4, &tmp, 1)) item->F9083C5(&tmp);
+	if (FindAttribute(gStrACE038, &tmp, 1)) item->F8FE64E(&tmp);
+	if (FindAttribute(gStrACE06C, &tmp, 1)) Str90A9EE(&tmp, (char *)item + 0x34);
+	if (FindAttribute(gStrACE060, &tmp, 1)) Str90A9EE(&tmp, (char *)item + 0x3c);
 	EndTagX(gStrACE054, gStrACDD3C);
-	Step(1);
+	GetToken(1);
 	if (FLD(int, 0xe8) == 0x84) {
-		Token(0x85);
-		Step(1);
+		SkipUntilToken(0x85);
+		GetToken(1);
 	}
 	for (;;) {
 		int t = FLD(int, 0xe8);
 		if (t == 0x86) {
 			r = true;
-			Step(1);
+			GetToken(1);
 			continue;
 		}
 		if (t == 0x87) {
 			r = F905EA7(item);
-			Step(1);
+			GetToken(1);
 			if (r) continue;
 		}
 		break;
 	}
 	if (FLD(int, 0xe8) == 0x89) {
 		r = F906C26(item);
-		Step(1);
+		GetToken(1);
 	}
 	if (FLD(int, 0xe8) == 0x8d) {
 		r = F906BE1(item);
-		Step(1);
+		GetToken(1);
 	}
 	for (;;) {
 		int t = FLD(int, 0xe8);
 		if (t != 0x8b && t != 0x93) break;
 		r = F906B90(item);
-		Step(1);
+		GetToken(1);
 	}
-	if (FLD(int, 0xe8) != 0x79) r = Token(0x79);
+	if (FLD(int, 0xe8) != 0x79) r = SkipUntilToken(0x79);
 	if (r) ((cHtmlSink *)sinkItem)->Add(item);
 	else if (item) delete item;
 	return r;
 }
 
 #pragma code_seg(".text$00907E42")
-bool cHtmlParserView::BodyTag()
+bool cHTMLDocument::BodyTag()
 {
 	bool r = true;
 	cRZString bg;
 	cRZString tmp;
-	if (TryAttr(gStrACE14C, &tmp, 1) && FLD(void *, 0xb8)) {
+	if (FindAttribute(gStrACE14C, &tmp, 1) && FLD(void *, 0xb8)) {
 		cURL2 u;
 		u.Resolve(&tmp, FLD(void *, 0xb8));
 		bg = *u.Get();
 	}
 	cDocBg *doc = FLD(cDocBg *, 0x14);
-	if (TryAttr(gStrACE038, &tmp, 1)) {
+	if (FindAttribute(gStrACE038, &tmp, 1)) {
 		unsigned col = 0xff000000;
 		ParseColor90AA54(&tmp, &col);
 		FLD(cDocBg *, 0x14)->F8FE5D1(&col);
 	}
-	if (TryAttr(gStrABFC6C, &tmp, 1)) FLD(cDocBg *, 0x14)->F9081D2(&tmp);
-	if (TryAttr(gStrACE144, &tmp, 1)) FLD(cDocBg *, 0x14)->F90820F(&tmp);
-	if (TryAttr(gStrACE13C, &tmp, 1)) FLD(cDocBg *, 0x14)->F90824C(&tmp);
-	if (TryAttr(gStrACE134, &tmp, 1)) {
+	if (FindAttribute(gStrABFC6C, &tmp, 1)) FLD(cDocBg *, 0x14)->F9081D2(&tmp);
+	if (FindAttribute(gStrACE144, &tmp, 1)) FLD(cDocBg *, 0x14)->F90820F(&tmp);
+	if (FindAttribute(gStrACE13C, &tmp, 1)) FLD(cDocBg *, 0x14)->F90824C(&tmp);
+	if (FindAttribute(gStrACE134, &tmp, 1)) {
 		unsigned col = 0xff000000;
 		ParseColor90AA54(&tmp, &col);
 		cColorSvc *svc = GetColorSvc();
 		FLD(unsigned, 0x14c) = svc->MakeColor(*(long *)((char *)&col + 2), *(long *)((char *)&col + 1), *(long *)((char *)&col + 0));
 		FLD(char, 0x155) = 0;
 	}
-	if (TryAttr(gStrACE124, &tmp, 1)) FLD(cDocBg *, 0x14)->flag = 1;
+	if (FindAttribute(gStrACE124, &tmp, 1)) FLD(cDocBg *, 0x14)->flag = 1;
 	EndTagX(gStrACE118, gStrACDFE8);
 	if (bg.size() != 0) {
 		cDocBg *p = FLD(cDocBg *, 0x14);
-		cHtmlItem *q;
-		if (p) q = (cHtmlItem *)((char *)p + 0x28);
+		cHTMLElement *q;
+		if (p) q = (cHTMLElement *)((char *)p + 0x28);
 		else q = 0;
 		M40(q, &bg);
 	}
-	if (FLD(int, 0xe8) == 8) Step(0);
+	if (FLD(int, 0xe8) == 8) GetToken(0);
 	for (;;) {
 		int t = FLD(int, 0xe8);
-		if (IsInTagSet(t, gTS_B6250C)) r = AddChild2((cHtmlItem *)FLD(void *, 0x14));
+		if (IsInTagSet(t, gTS_B6250C)) r = ParseBLOCK((cHTMLElement *)FLD(void *, 0x14));
 		else if (t == 0x3c) r = F906ACD();
-		else if (IsInTagSet(t, gTS_B624E8)) r = AddChild((cHtmlItem *)FLD(void *, 0x14));
+		else if (IsInTagSet(t, gTS_B624E8)) r = ParseINLINE((cHTMLElement *)FLD(void *, 0x14));
 		else if (t == 1) break;
-		Step(0);
+		GetToken(0);
 		if (!r) break;
 	}
 	if (FLD(int, 0xe8) != 9) FLD(bool, 0x28) = true;

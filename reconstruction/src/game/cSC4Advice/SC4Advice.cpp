@@ -13,23 +13,8 @@
 #include "cIGZIStream.h"
 #include "cIGZOStream.h"
 #include "cIGZSerializable.h"
-
-// event subject (location/object) of an advice; only the used slots
-class cISC4AdviceSubject : public cIGZUnknown
-{
-public:
-	virtual bool Slot3() = 0;
-	virtual bool Slot4() = 0;
-	virtual bool Slot5() = 0;
-	virtual bool Slot6() = 0;
-	virtual bool Slot7() = 0;
-	virtual bool Slot8() = 0;
-	virtual bool Slot9() = 0;
-	virtual bool Slot10() = 0;
-	virtual bool Slot11() = 0;
-	virtual bool Slot12() = 0;
-	virtual bool Clone(cISC4AdviceSubject **out) = 0;   // +0x34
-};
+#include "cISC4AdviceSubject.h"
+#include "cSLString.h"
 
 // the Lua wrapper returned by the advisor system (only the slots used here)
 class cISCLua : public cIGZUnknown
@@ -147,15 +132,6 @@ struct sTextKey
 	sTextKey() : a(0), b(0), c(0) {}
 };
 
-class cTextRef : public cRZString
-{
-public:
-	cTextRef(const char *s);     // 0x00417A30
-	cTextRef(uint32_t group, uint32_t instance, bool flag);   // 0x00603580
-	void GetKey(sTextKey *key) const;   // 0x00602F70
-	int32_t keyA, keyB, keyC;
-};
-
 // interface cISC4Advice (0x8A09F5F5), method order as in the vtable at 0x00A808B8
 class cISC4Advice : public cIGZUnknown
 {
@@ -236,8 +212,8 @@ public:
 protected:
 	std::vector<int> m10;
 	cRZString m1c;
-	cTextRef mTitle;                 // +0x30
-	cTextRef mMessage;               // +0x50
+	cSLString mTitle;                 // +0x30
+	cSLString mMessage;               // +0x50
 	int32_t mFlags;                  // +0x70
 	int32_t mAdvisorID;              // +0x74
 	int32_t mPriority;               // +0x78

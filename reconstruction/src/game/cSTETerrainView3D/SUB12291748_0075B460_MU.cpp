@@ -1,6 +1,7 @@
 #include <vector>
 #include <list>
 #include <set>
+#include "cTerrainVertex.h"
 #include "SC4DrawContext.h"
 
 struct cSpan_0075B460
@@ -23,33 +24,6 @@ typedef std::vector<cRowSpans_0075B460> tRowSpansVector_0075B460;
 typedef std::vector<unsigned int> tRowVector_0075B460;
 typedef std::set<unsigned long> tTextureSet_0075B460;
 
-struct cTextureWeight_0075B460
-{
-	unsigned short texture;
-	unsigned char alpha;
-	char pad_0x03;
-};
-struct cTextureWeights_0075B460
-{
-	cTextureWeight_0075B460 weights[3];
-	unsigned char GetAlpha(unsigned long texture) const
-	{
-		for (int i = 0; i < 3; ++i)
-		{
-			if (weights[i].texture == texture)
-				return weights[i].alpha;
-			if (weights[i].texture == 0)
-				return 0;
-		}
-		return 0;
-	}
-};
-struct cTerrainVertex_0075B460                                   // 0x24 bytes
-{
-	char pad_0x00[0x16];
-	cTextureWeights_0075B460 textures;                           // +0x16
-	char pad_0x22[2];
-};
 struct cSurfaceVertex_0075B460                                   // 0x20 bytes
 {
 	char pad_0x00[0xf];
@@ -59,7 +33,7 @@ struct cSurfaceVertex_0075B460                                   // 0x20 bytes
 struct cSTETerrain_0075B460
 {
 	char pad_0x00[0x6c];
-	cTerrainVertex_0075B460 *vertices;                           // +0x6c
+	cTerrainVertex *vertices;                           // +0x6c
 };
 extern int gTextureDetail_0075B460;                              // 0xB4C70C
 extern int ***gTexturesByDetail_0075B460[];                    // 0xB4C670
@@ -142,7 +116,7 @@ private:
 void cSTETerrainView3D_0075B460::DrawTerrainSurfaceRows(SC4DrawContext *context, const tRowVector_0075B460 &rows)
 {
 	tTextureSet_0075B460 drawnTextures;
-	const cTerrainVertex_0075B460 *vertices = terrain->vertices;
+	const cTerrainVertex *vertices = terrain->vertices;
 	unsigned long texture;
 	tRowSpansVector_0075B460 rowSpans;
 	int index = 0;

@@ -13,12 +13,6 @@ template <> struct Fill<0> {};
 #define IFACE(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
-struct cIGZUnknownLike
-{
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 
 struct IComBase
 {
@@ -34,16 +28,16 @@ CIFACE(IDSCaps91, 4, long, (void *));
 IFACE(S11v, 11, void, ());
 IFACE(S13v, 13, void, ());
 IFACE(S16del, 16, void, (int));
-IFACE(S3r, 3, cIGZUnknownLike *, ());
+IFACE(S3r, 3, cIGZUnknown *, ());
 IFACE(S3v, 3, void, ());
 IFACE(S3ii, 3, void, (uint32_t, uint32_t));
 IFACE(S36ii, 36, void, (uint32_t, uint32_t));
 IFACE(SQI, 0, bool, (uint32_t, void *));
 
-extern cIGZUnknownLike *gSnd91A0;   // 0x00B540A0
-extern cIGZUnknownLike *gSnd91A4;   // 0x00B540A4
+extern cIGZUnknown *gSnd91A0;   // 0x00B540A0
+extern cIGZUnknown *gSnd91A4;   // 0x00B540A4
 
-class cSvc34v91 : public cIGZUnknownLike
+class cSvc34v91 : public cIGZUnknown
 {
 public:
 	cSvc34v91();                                           // 0x00878D9F
@@ -63,7 +57,7 @@ struct LV91
 	bool M58DF(void *arg);
 	bool M5944(void *arg, uint32_t a, uint32_t b, uint8_t c);
 	bool M59B2(void *arg, uint32_t p2, uint32_t a, uint32_t b);
-	cIGZUnknownLike *GetA0();
+	cIGZUnknown *GetA0();
 };
 
 #pragma code_seg(".text$008757F1")
@@ -82,10 +76,10 @@ uint32_t LV91::M57F1()
 			gSnd91A4->Release();
 			gSnd91A4 = 0;
 		}
-		if (FLD(cIGZUnknownLike *, 0x2C))
+		if (FLD(cIGZUnknown *, 0x2C))
 		{
-			FLD(cIGZUnknownLike *, 0x2C)->Release();
-			FLD(cIGZUnknownLike *, 0x2C) = 0;
+			FLD(cIGZUnknown *, 0x2C)->Release();
+			FLD(cIGZUnknown *, 0x2C) = 0;
 		}
 		((S16del *)this)->m(1);
 		return 0;
@@ -124,7 +118,7 @@ bool LV91::M58AD(uint32_t *p)
 bool LV91::M58DF(void *arg)
 {
 	cSvc34v91 *o = new cSvc34v91;
-	cIGZUnknownLike *p = o ? (cIGZUnknownLike *)((char *)o + 0xD8) : 0;
+	cIGZUnknown *p = o ? (cIGZUnknown *)((char *)o + 0xD8) : 0;
 	if (((SQI *)p)->m(0x306077D2, arg) && arg)
 	{
 		((S13v *)this)->m();
@@ -164,6 +158,6 @@ bool LV91::M59B2(void *arg, uint32_t p2, uint32_t a, uint32_t b)
 }
 
 #pragma code_seg(".text$00875AAC")
-cIGZUnknownLike *LV91::GetA0() { return gSnd91A0; }
+cIGZUnknown *LV91::GetA0() { return gSnd91A0; }
 
 #pragma code_seg()

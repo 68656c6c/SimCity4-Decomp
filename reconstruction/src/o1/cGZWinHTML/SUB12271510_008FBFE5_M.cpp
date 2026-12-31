@@ -39,7 +39,7 @@ struct cURL
 	char pad_0x00[0xc0];
 };
 
-class cHtmlParserView;
+class cHTMLDocument;
 
 class cGZWinHTML : public cGZWin, public cIGZWinHTML, public cIGZMessageTarget2
 {
@@ -48,7 +48,7 @@ public:
 	virtual bool DoMessage(cIGZMessage2 *message);
 
 	char pad_0xe0[0x148 - 0xe0];
-	cHtmlParserView *view;                     // +0x148
+	cHTMLDocument *view;                     // +0x148
 	char pad_0x14c[0x3a0 - 0x14c];
 	cURL baseURL;                              // +0x3a0
 	char pad_0x460[4];

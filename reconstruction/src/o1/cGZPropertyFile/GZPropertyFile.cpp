@@ -9,13 +9,8 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cGZPersistResourceKey.h"
-
-struct cGZPropertyHeader
-{
-	uint32_t id;
-	uint16_t type;
-	uint16_t count;
-};
+#include "cGZPropertyHeader.h"
+#include "cGZPropertyTree.h"
 
 class cGZPropertyArray;
 
@@ -140,32 +135,6 @@ struct cIoBuf
 	char pad_0xad[12];
 	cIoBuf *InitText(cIGZPropertyRecord *record);     // 0x0097EE84 (cGZPropertyTextIO)
 	cIoBuf *InitRecord(cIGZPropertyRecord *record);   // 0x0097EB78 (cGZPropertyRecordIO)
-};
-
-struct cGZPropertyNode
-{
-	int color;
-	cGZPropertyNode *parent, *left, *right;
-	uint32_t key;
-	cGZPropertyArray *value;
-	static cGZPropertyNode *Increment(cGZPropertyNode *node);   // 0x0040D4C0
-};
-
-struct cGZPropertyIter
-{
-	cGZPropertyNode *node;
-	cGZPropertyIter(cGZPropertyIter const &o) : node(o.node) {}
-	cGZPropertyIter(cGZPropertyNode *n) : node(n) {}
-};
-
-struct cGZPropertyTree
-{
-	cGZPropertyNode *header;
-	uint32_t count;
-	cGZPropertyIter begin() { return cGZPropertyIter(header->left); }
-	cGZPropertyIter end() { return cGZPropertyIter(header); }
-	~cGZPropertyTree();                                       // 0x0097F179
-	void erase(cGZPropertyIter first, cGZPropertyIter last);   // 0x0097F3F6
 };
 
 class cGZPropertyFile

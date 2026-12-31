@@ -2,113 +2,11 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4City.h"
+#include "cSLString.h"
+#include "cIGZWin.h"
 
-class cSLString_00786690 : public cRZString
-{
-public:
-	cSLString_00786690(uint32_t group, uint32_t instance, int flag);   // 0x00603580
-	uint32_t type, group, instance;
-};
-
-class cIGZWin
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00786690();
-	virtual void vfn_0x10_00786690();
-	virtual void vfn_0x14_00786690();
-	virtual void vfn_0x18_00786690();
-	virtual void vfn_0x1c_00786690();
-	virtual void vfn_0x20_00786690();
-	virtual void vfn_0x24_00786690();
-	virtual void vfn_0x28_00786690();
-	virtual void vfn_0x2c_00786690();
-	virtual void vfn_0x30_00786690();
-	virtual void vfn_0x34_00786690();
-	virtual void vfn_0x38_00786690();
-	virtual void vfn_0x3c_00786690();
-	virtual void vfn_0x40_00786690();
-	virtual void vfn_0x44_00786690();
-	virtual void vfn_0x48_00786690();
-	virtual void vfn_0x4c_00786690();
-	virtual void vfn_0x50_00786690();
-	virtual void vfn_0x54_00786690();
-	virtual void vfn_0x58_00786690();
-	virtual void vfn_0x5c_00786690();
-	virtual void vfn_0x60_00786690();
-	virtual void vfn_0x64_00786690();
-	virtual void vfn_0x68_00786690();
-	virtual void vfn_0x6c_00786690();
-	virtual void vfn_0x70_00786690();
-	virtual void vfn_0x74_00786690();
-	virtual void vfn_0x78_00786690();
-	virtual void vfn_0x7c_00786690();
-	virtual void vfn_0x80_00786690();
-	virtual void vfn_0x84_00786690();
-	virtual void vfn_0x88_00786690();
-	virtual cIGZWin* GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
-	virtual void vfn_0x90_00786690();
-	virtual void vfn_0x94_00786690();
-	virtual void vfn_0x98_00786690();
-	virtual void vfn_0x9c_00786690();
-	virtual void vfn_0xa0_00786690();
-	virtual void vfn_0xa4_00786690();
-	virtual void vfn_0xa8_00786690();
-	virtual void vfn_0xac_00786690();
-	virtual void vfn_0xb0_00786690();
-	virtual void vfn_0xb4_00786690();
-	virtual void vfn_0xb8_00786690();
-	virtual void vfn_0xbc_00786690();
-	virtual void vfn_0xc0_00786690();
-	virtual void vfn_0xc4_00786690();
-	virtual void vfn_0xc8_00786690();
-	virtual void vfn_0xcc_00786690();
-	virtual void vfn_0xd0_00786690();
-	virtual void SetSize(int w, int h);   // 0xd4
-	virtual void vfn_0xd8_00786690();
-	virtual void vfn_0xdc_00786690();
-	virtual void vfn_0xe0_00786690();
-	virtual void vfn_0xe4_00786690();
-	virtual void vfn_0xe8_00786690();
-	virtual void vfn_0xec_00786690();
-	virtual void vfn_0xf0_00786690();
-	virtual void vfn_0xf4_00786690();
-	virtual void vfn_0xf8_00786690();
-	virtual void vfn_0xfc_00786690();
-	virtual void vfn_0x100_00786690();
-	virtual void vfn_0x104_00786690();
-	virtual void vfn_0x108_00786690();
-	virtual void vfn_0x10c_00786690();
-	virtual void SetFlag(uint32_t flag, bool on);   // 0x110
-	virtual void vfn_0x114_00786690();
-	virtual void vfn_0x118_00786690();
-	virtual void vfn_0x11c_00786690();
-	virtual void vfn_0x120_00786690();
-	virtual void vfn_0x124_00786690();
-	virtual void SetCaption(const cRZString& s);   // 0x128
-	virtual void vfn_0x12c_00786690();
-	virtual void vfn_0x130_00786690();
-	virtual void vfn_0x134_00786690();
-	virtual void vfn_0x138_00786690();
-	virtual void vfn_0x13c_00786690();
-	virtual void vfn_0x140_00786690();
-	virtual void vfn_0x144_00786690();
-	virtual void vfn_0x148_00786690();
-	virtual void vfn_0x14c_00786690();
-	virtual void vfn_0x150_00786690();
-	virtual void vfn_0x154_00786690();
-	virtual void SetNotificationTarget(cIGZWin* w);   // 0x158
-};
 #include <list>
-class cISC4Occupant_00786690
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-};
+#include "cISC4Occupant.h"
 class cISC4BudgetDepartment_00786690
 {
 public:
@@ -144,7 +42,7 @@ public:
 	virtual void vfn_0x74_00786690();
 	virtual void vfn_0x78_00786690();
 	virtual void vfn_0x7c_00786690();
-	virtual void GetOccupants(uint32_t type, std::list<cRZAutoRefCount<cISC4Occupant_00786690> >& out);   // 0x80
+	virtual void GetOccupants(uint32_t type, std::list<cRZAutoRefCount<cISC4Occupant> >& out);   // 0x80
 };
 class cISC4BudgetSimulator
 {
@@ -258,7 +156,7 @@ void cSC4SubBudgetWindow_00786690::initIndividualBudget(cIGZWin* w)
 	cRZString costHeader;
 	FUN_00913c72_00786690();
 	cISC4BudgetDepartment_00786690* department = DAT_00b43cec_00786690->GetBudgetSimulator()->GetDepartment(budgetID);
-	std::list<cRZAutoRefCount<cISC4Occupant_00786690> > occupants;
+	std::list<cRZAutoRefCount<cISC4Occupant> > occupants;
 	occupantType = 0;
 	occupantType2 = 0;
 	switch (budgetID)
@@ -266,32 +164,32 @@ void cSC4SubBudgetWindow_00786690::initIndividualBudget(cIGZWin* w)
 	case 0x28f55a9f:
 		occupantType = 0xea567bc3;
 		occupantType2 = 0;
-		title = cSLString_00786690(0x6a3ff01c, 0x4c04a33a, 1);
+		title = cSLString(0x6a3ff01c, 0x4c04a33a, 1);
 		break;
 	case 0x4a538cc6:
 	case 0x09188f4c:
 		occupantType = 0xea5654b6;
 		occupantType2 = 0x4a5654ba;
-		title = cSLString_00786690(0x6a3ff01c, 0x6c04a35e, 1);
-		extraHeader = cSLString_00786690(0x6a3ff01c, 0x0c04a37a, 1);
+		title = cSLString(0x6a3ff01c, 0x6c04a35e, 1);
+		extraHeader = cSLString(0x6a3ff01c, 0x0c04a37a, 1);
 		break;
 	case 0x8910bc8a:
 		occupantType = 0xca58e540;
 		occupantType2 = 0;
-		title = cSLString_00786690(0x6a3ff01c, 0x2c04a366, 1);
+		title = cSLString(0x6a3ff01c, 0x2c04a366, 1);
 		break;
 	case 0xa2963983:
 	case 0xa2963984:
 		occupantType = 0x0a567baa;
 		occupantType2 = 0;
-		title = cSLString_00786690(0x6a3ff01c, 0x8c04a34b, 1);
+		title = cSLString(0x6a3ff01c, 0x8c04a34b, 1);
 		break;
 	case 0x09188f42:
 	case 0xaa538cb3:
 		occupantType = 0xca565486;
 		occupantType2 = 0xea56549e;
-		title = cSLString_00786690(0x6a3ff01c, 0x4c04a355, 1);
-		extraHeader = cSLString_00786690(0x6a3ff01c, 0x6c04a36e, 1);
+		title = cSLString(0x6a3ff01c, 0x4c04a355, 1);
+		extraHeader = cSLString(0x6a3ff01c, 0x6c04a36e, 1);
 		break;
 	}
 	department->GetOccupants(occupantType, occupants);
@@ -303,7 +201,7 @@ void cSC4SubBudgetWindow_00786690::initIndividualBudget(cIGZWin* w)
 	rowHeight = buffer.image->GetRect()->h / 2;
 	if (occupantCount == 0)
 	{
-		cSLString_00786690 text(0x6a3ff01c, 0x4a5cb4b6, 1);
+		cSLString text(0x6a3ff01c, 0x4a5cb4b6, 1);
 		SetEmptyWindow_00786690(w, title, text);
 		initialized = true;
 		return;
@@ -315,9 +213,9 @@ void cSC4SubBudgetWindow_00786690::initIndividualBudget(cIGZWin* w)
 	SetupWindowIndiv_00786690(w, rows);
 	int top = comboTop;
 	add_text_00786690(win, 0xabcde00, 0x14, 8, title, 0, 0x4a809916, 0x44, 0x55, 0x66);
-	nameHeader = cSLString_00786690(0x6a3ff01c, 0xac04a30f, 1);
-	levelHeader = cSLString_00786690(0x6a3ff01c, 0x4c04a321, 1);
-	costHeader = cSLString_00786690(0x6a3ff01c, 0xcc04a330, 1);
+	nameHeader = cSLString(0x6a3ff01c, 0xac04a30f, 1);
+	levelHeader = cSLString(0x6a3ff01c, 0x4c04a321, 1);
+	costHeader = cSLString(0x6a3ff01c, 0xcc04a330, 1);
 	add_text_00786690(win, 0xabcde01, 0x15, comboTop - rowHeight, nameHeader, 0, 0xea85d304, 0x44, 0x55, 0x66);
 	add_fixed_text_00786690(win, 0xabcde02, 0x96, comboTop - rowHeight, 0xbe, levelHeader, 3, 0xea85d304, 0x44, 0x55, 0x66);
 	add_fixed_text_00786690(win, 0xabcde03, 0xff, comboTop - rowHeight, 0xbe, extraHeader, 3, 0xea85d304, 0x44, 0x55, 0x66);
@@ -348,12 +246,12 @@ void cSC4SubBudgetWindow_00786690::initIndividualBudget(cIGZWin* w)
 	add_image_button2_00786690(w, 0x67, 0xe, curY - 0x28, 0x144161eb, 0, 1);
 	w->GetChildWindowFromIDRecursive(0x67)->SetSize(0xb4, 0x1e);
 	w->GetChildWindowFromIDRecursive(0x167)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromIDRecursive(0x67)->SetCaption(cRZString(cSLString_00786690(0x0a554ae8, 0x2a6cd8fd, 1)));
+	w->GetChildWindowFromIDRecursive(0x67)->SetCaption(cRZString(cSLString(0x0a554ae8, 0x2a6cd8fd, 1)));
 	w->GetChildWindowFromIDRecursive(0x67)->SetNotificationTarget(w);
 	add_image_button2_00786690(w, 0x6d, width - 0xc3, curY - 0x28, 0x144161eb, 0, 1);
 	w->GetChildWindowFromIDRecursive(0x6d)->SetSize(0xb4, 0x1e);
 	w->GetChildWindowFromIDRecursive(0x16d)->SetSize(0xb4, 0x1e);
-	w->GetChildWindowFromIDRecursive(0x6d)->SetCaption(cRZString(cSLString_00786690(0x6a231eaa, 0x6a56b0bb, 1)));
+	w->GetChildWindowFromIDRecursive(0x6d)->SetCaption(cRZString(cSLString(0x6a231eaa, 0x6a56b0bb, 1)));
 	w->GetChildWindowFromIDRecursive(0x6d)->SetNotificationTarget(w);
 	add_image_button2_00786690(w, 0x453, width - 0x21, top + 4, 0x140155cb, 0, 0);
 	w->GetChildWindowFromIDRecursive(0x453)->SetNotificationTarget(w);

@@ -60,12 +60,12 @@ public:
 	virtual uint32_t CalculateNumberOfLines(const void *text, uint32_t length, uint32_t width) = 0;
 	virtual uint32_t CalculateWidthOfLines(const void *text, uint32_t length, uint32_t height) = 0;
 	// Overloads in reverse order, as cl lays them out.
-	virtual void CalculateTextArea(const void *text, uint32_t length, cRZRect &area, bool, bool) = 0;   // slot 46
+	virtual void CalculateTextArea(const void *text, uint32_t length, cRZRect &area, bool multiLine, bool multiLineHeightOnly) = 0;   // slot 46
 	virtual bool CalculateTextArea(const void *text, uint32_t length, cRZRect &area, int32_t, int32_t, int32_t) = 0;   // slot 45; bool: 0x008973D4 sets al, 0x00798710 tests it
 	virtual void TextArea(const void *text, uint32_t length, cRZRect &area) = 0;   // slot 47
 	virtual uint32_t GetStringWidth(const void *text, uint32_t length) = 0;
 	virtual uint32_t GetStringVisibleWidth(const void *text, uint32_t length, uint32_t &visibleLength) = 0;
-	virtual uint32_t FormatForEllipsis(cIGZString &text, const cIGZString &ellipsis, const cRZRect &area, bool) = 0;   // slot 50; shortens text in place, returns the length it had
+	virtual uint32_t FormatForEllipsis(cIGZString &text, const cIGZString &ellipsis, const cRZRect &area, bool skipCalculations) = 0;   // slot 50; shortens text in place, returns the length it had
 	virtual bool DrawTextLine(void *surface, int32_t x, int32_t y, const void *text, uint32_t length, uint32_t color, uint32_t backgroundColor, const cRZRect *clip, cRZPoint *position) = 0;
 	virtual bool DrawTextParagraph(void *surface, const cRZRect &area, const void *text, uint32_t length, int32_t format, uint32_t color, uint32_t backgroundColor, const cRZRect *clip, cRZPoint *position) = 0;
 	virtual cIGZFontRenderer *GetRenderer() const = 0;

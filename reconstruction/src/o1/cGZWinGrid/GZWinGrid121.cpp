@@ -31,7 +31,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -46,6 +45,13 @@ public:
 #include <string>
 #include <algorithm>
 #include <math.h>
+#include "cGridMap2A8.h"
+#include "cGridMatrixA.h"
+#include "cGridMatrixB.h"
+#include "cGridSet22C.h"
+#include "cGridSet25X.h"
+#include "cMember170.h"
+#include "cMember194.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinGrid (name from the Mac build symbols; interface ID 0xDAA6B9BE =
@@ -60,37 +66,6 @@ struct cBitFlags
 	operator uint32_t() const { return value; }
 	cBitFlags &operator=(uint32_t v) { value = v; return *this; }
 	void Toggle(uint32_t bit) { value = (value & bit) ? (value & ~bit) : (value | bit); }
-};
-
-// (members with destructors, as the grid's destructor shows them; each
-// destructor is a function of its own)
-struct cMember170 { ~cMember170(); uint8_t d[0x24]; };   // 0x00A6D837
-struct cMember194 { ~cMember194(); uint8_t d[4]; };   // 0x0096EDBC
-struct cGridSet22C { ~cGridSet22C(); uint8_t d[0xC]; };   // 0x009A8FBE
-struct cGridSet25X { ~cGridSet25X(); uint8_t d[0xC]; };   // 0x009A8FD5
-struct cGridMap2A8 { ~cGridMap2A8(); uint8_t d[0xC]; };   // 0x00671290
-struct cGridRowsA { cGridRowsA(); ~cGridRowsA(); uint8_t d[0xC]; };   // 0x009AB80B (ctor 0x009AB992)
-struct cGridRowsB { ~cGridRowsB(); uint8_t d[0xC]; };   // 0x009AB822
-struct cGridMatrixA
-{
-	cGridMatrixA();   // 0x009ABB63
-	~cGridMatrixA() { Reset(); }
-	bool Reset();         // 0x009AB9AB
-	void ClearRows();     // 0x009AB5C1
-	cGridRowsA rows;
-	int32_t cellCount;
-	int32_t rowMin, rowMax, colMin, colMax;
-	bool fixed;
-};
-struct cGridMatrixB
-{
-	~cGridMatrixB() { Reset(); }
-	bool Reset();         // 0x009AB9C5
-	void ClearRows();     // 0x009AB5EA
-	cGridRowsB rows;
-	int32_t cellCount;
-	int32_t rowMin, rowMax, colMin, colMax;
-	bool fixed;
 };
 
 class cIGZCtlA : public cIGZUnknown

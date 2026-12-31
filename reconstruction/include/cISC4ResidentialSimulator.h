@@ -10,7 +10,7 @@
 class cISC4Occupant;
 template <class T> class cISC4SimGrid;
 class sBuildings;
-class SC4Percentage;
+struct SC4Percentage;
 
 class cISC4ResidentialSimulator : public cIGZUnknown
 {

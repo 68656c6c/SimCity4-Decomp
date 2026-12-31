@@ -1,5 +1,5 @@
+#include "gzcom.h"
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
-struct IUnk_005D2410 { virtual bool QueryInterface(unsigned iid, void **pp); virtual int AddRef(); virtual int Release(); };
 template <class T> struct Ref_005D2410 {
     T *p;
     Ref_005D2410() : p(0) {}
@@ -9,16 +9,16 @@ template <class T> struct Ref_005D2410 {
     void **AsPPVoid() { if (p) { T *t = p; p = 0; t->Release(); } return (void **)&p; }
     Ref_005D2410 &operator=(T *o) { T *t = p; if (o != t) { if (o) o->AddRef(); p = o; if (t) t->Release(); } return *this; }
 };
-struct Obj_005D2410 : IUnk_005D2410 {};
-struct DB_005D2410 : IUnk_005D2410 {
+struct Obj_005D2410 : cIGZUnknown {};
+struct DB_005D2410 : cIGZUnknown {
     V4(a) V4(b) V4(c) V4(d) virtual void e0(); virtual void e1();
     virtual bool Find(unsigned id, void **pp, int kind);      // 0x54
     virtual bool Create(unsigned id, void **pp);              // 0x58
     virtual void e2();
     virtual void Remove(Obj_005D2410 *o);                     // 0x60
 };
-struct Src_005D2410 : IUnk_005D2410 { virtual DB_005D2410 *GetDB(); };
-struct Tgt_005D2410 : IUnk_005D2410 {
+struct Src_005D2410 : cIGZUnknown { virtual DB_005D2410 *GetDB(); };
+struct Tgt_005D2410 : cIGZUnknown {
     V4(a) V4(b) V4(c) V4(d) V4(e) V4(f) V4(g) V4(h) V4(i) V4(j) V4(k) V4(l) virtual void m0();
     virtual int Get();          // 0xd0
     virtual void m1(); virtual void m2();

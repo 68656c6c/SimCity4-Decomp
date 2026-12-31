@@ -12,81 +12,12 @@
 #include <set>
 #include <algorithm>
 #include "cRZString.h"
+#include "cGZCheatCodeManager.h"
 
-struct sKey2_0092184B
-{
-	uint32_t a, b;
-	bool operator==(const sKey2_0092184B &o) const;
-};
-
-struct sCheat_0092184B
-{
-	cRZString name;
-	uint32_t id;
-	bool state;
-	sCheat_0092184B() {}
-	sCheat_0092184B(const sCheat_0092184B &o);   // 0x009217F2
-};
-
-struct sLessU_0092184B { bool operator()(uint32_t a, uint32_t b) const { return a < b; } };
 inline const uint32_t &MinU_0092184B(const uint32_t &a, const uint32_t &b) { return a < b ? a : b; }
-struct sRec_0092184B { uint32_t id, b, c, d; };
-
-class cCheatMgr_0092184B
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);   // 0
-	virtual uint32_t AddRef();                               // 1 (0x94BC3F)
-	virtual uint32_t Release();                              // 2
-	virtual bool RegisterCheatCode_0092184B(uint32_t id, const cIGZString &name);
-	virtual bool UnregisterCheatCode_0092184B(uint32_t id);
-	virtual bool AddNotification_0092184B(cIGZUnknown *target, uint32_t id);
-	virtual bool RemoveNotification_0092184B(cIGZUnknown *target, uint32_t id);
-	virtual bool AddNotification2_0092184B(cIGZUnknown *target, uint32_t id);
-	virtual bool RemoveNotification2_0092184B(cIGZUnknown *target, uint32_t id);
-	virtual void EnableCheatCodeHistory_0092184B(bool b);
-	virtual void ClearCheatCodeHistory_0092184B();
-	virtual bool GetCheatCodeSaveData_0092184B(void *buf, uint32_t *size);
-	virtual bool SetCheatCodeSaveData_0092184B(const void *buf, uint32_t size);
-	virtual uint32_t GetListOfAllCheatStrings_0092184B(cIGZString **out, uint32_t *count);
-	virtual uint32_t HasUserUsedCheat_0092184B(uint32_t id);
-	virtual bool GetCheatState_0092184B(uint32_t id);
-	virtual uint32_t GetCheatsWithEnabledStates_0092184B(uint32_t *ids, uint32_t *count);
-	virtual bool SetCheatState_0092184B(uint32_t id, bool state);
-	virtual bool SetStateShouldBeSaved_0092184B(uint32_t id, bool save);
-	virtual void ClearAllEnabledCheatStates_0092184B();
-	virtual bool SendCheatNotifications_0092184B(const cIGZString &str, uint32_t id);
-	virtual uint32_t DoesCheatCodeMatch(const cIGZString &str, uint32_t *id);
-	virtual bool DoDefaultCheatCodeProcessing_0092184B(const cIGZString &str, uint32_t *id);
-	virtual bool EnableCheatCodes_0092184B(bool enable, const cIGZString &key);
-	virtual bool GetCheatCodesEnabled_0092184B();
-	virtual bool GetCheatCodePassword_0092184B(uint8_t *buf, uint32_t *len);
-	virtual bool SetCheatCodePassword_0092184B(uint8_t *buf, uint32_t len);
-	virtual bool SetEnableDisableStrings_0092184B(const cIGZString &a, const cIGZString &b);
-
-	uint8_t pad4[0x20 - 4];
-	uint32_t refCount;      // +0x20
-	bool historyEnabled;    // +0x24
-	char pad_0xad25[3];
-	std::list<sCheat_0092184B> cheats;       // +0x28
-	std::list<sKey2_0092184B> targets;       // +0x2c
-	std::list<sKey2_0092184B> targets2;      // +0x30
-	std::set<uint32_t, sLessU_0092184B> states;      // +0x34
-	std::vector<sRec_0092184B> history;      // +0x40
-	void AddHistory_0092184B(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-	cCheatMgr_0092184B *Ctor_0092184B();           // 0x00921970
-	void Dtor_0092184B();                 // 0x00921A6B
-	cCheatMgr_0092184B *SDel_0092184B(unsigned flags);   // 0x00921B02
-	uint8_t *password;              // +0x4c
-	uint32_t passwordLen;           // +0x50
-	bool enabled;                   // +0x54
-	char pad_0xad55[3];
-	cRZString enableStr;            // +0x58
-	cRZString disableStr;           // +0x6c
-};
 
 #pragma code_seg(".text$0092184B")
-uint32_t cCheatMgr_0092184B::DoesCheatCodeMatch(const cIGZString &str, uint32_t *id)
+uint32_t cGZCheatCodeManager::DoesCheatCodeMatch(const cIGZString &str, uint32_t *id)
 {
 	*id = 0;
 	if (enabled && str.Strlen())
@@ -94,9 +25,9 @@ uint32_t cCheatMgr_0092184B::DoesCheatCodeMatch(const cIGZString &str, uint32_t 
 		cRZString item(str);
 		cRZString buf;
 		item.MakeLower();
-		for (std::list<sCheat_0092184B>::iterator it = cheats.begin(); it != cheats.end(); ++it)
+		for (std::list<sCheat>::iterator it = cheats.begin(); it != cheats.end(); ++it)
 		{
-			sCheat_0092184B &c = *it;
+			sCheat &c = *it;
 			buf = c.name;
 			buf.MakeLower();
 			if (item.std::string::find(buf) == 0)

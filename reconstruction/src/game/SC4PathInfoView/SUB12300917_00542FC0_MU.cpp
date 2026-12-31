@@ -6,6 +6,7 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #pragma intrinsic(sqrt, sin, cos)
+#include "cCellRect.h"
 
 extern unsigned char DAT_00b228c8_00542FC0;   // brightness of the marked paths, grows with every frame
 extern const float DAT_00b09ff8_00542FC0;     // 1.0f
@@ -134,7 +135,6 @@ struct tTileInfo_00542FC0
 	char pad_0x04[0x54 - 4];
 	tTileInfo_00542FC0 *next;                                          // +0x54
 };
-struct cCellRect_00542FC0 { int left, top, right, bottom; };
 class cISC4TrafficNetwork
 {
 public:
@@ -144,7 +144,7 @@ public:
 	virtual void vfn_0x30();
 	virtual tTileInfo_00542FC0 *GetTileInfoAtCell(int cellX, int cellZ);         // +0x34
 	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual const cCellRect_00542FC0 *GetVisibleCellRect();                        // +0x44
+	virtual const cCellRect *GetVisibleCellRect();                        // +0x44
 };
 extern cISC4City *DAT_00b43cec_00542FC0;
 
@@ -171,7 +171,7 @@ bool SC4PathInfoView::Update(SC4DrawContext_00542FC0 *context)
 	{
 		context->ResetModelViewTransform();
 		context->SetRenderState(renderState);
-		const cCellRect_00542FC0 *bounds = network->GetVisibleCellRect();
+		const cCellRect *bounds = network->GetVisibleCellRect();
 		for (int cellX = bounds->left; cellX <= bounds->right; ++cellX)
 		{
 			for (int cellZ = bounds->top; cellZ <= bounds->bottom; ++cellZ)

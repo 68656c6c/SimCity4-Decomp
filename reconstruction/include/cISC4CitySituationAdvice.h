@@ -9,7 +9,7 @@ class cIGZString;
 class cISC4Advice;
 class cISC4Automaton;
 class cRZString;
-class SC4Percentage;
+struct SC4Percentage;
 template <class T> struct SC4Point;
 template <class T> struct SC4Rect;
 

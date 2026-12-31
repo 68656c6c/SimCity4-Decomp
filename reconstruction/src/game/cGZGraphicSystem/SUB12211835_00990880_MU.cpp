@@ -13,31 +13,9 @@
 #include "cIGZCmdLine.h"
 #include "cIGZFramework.h"
 #include "cIGZSystemService.h"
-
-class cRZSystemService_00990880 : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService_00990880(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService_00990880();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t dwServiceId);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool bRunning);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t unknown1);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-protected:
-	uint32_t serviceId;
-	int32_t servicePriority;
-	int32_t tickPriority;
-	bool running;
-};
+#include "cRZSystemService.h"
+#include "cRZCOMDllDirector.h"
+#include "cRZCriticalSection.h"
 
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
@@ -78,17 +56,6 @@ struct cGfxRect_00990880
 extern cGfxMode_00990880 g_gfxRequestedMode_00990880;   // 0x00B17AE4
 extern bool g_b17add_00990880;                 // 0x00B17ADD
 extern bool g_babfb4_00990880;                 // 0x00BABFB4
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
 
 class cIGfxMsgSrv_00990880 : public cIGZUnknown
 {
@@ -247,7 +214,6 @@ public:
 	virtual bool b10_00990880(const cGfxMode_00990880 *mode, uint32_t id) = 0;
 	virtual bool b11_00990880(const cGfxMode_00990880 *mode, uint32_t id) = 0;
 };
-class cIGZFrameworkHooks : public cIGZUnknown { public: virtual void c03_00990880() = 0; };
 class cIGfxD_00990880 : public cIGZUnknown { public: virtual void d03_00990880() = 0; };
 class cIGfxE_00990880 : public cIGZUnknown { public: virtual void e03_00990880() = 0; };
 
@@ -309,7 +275,7 @@ public:
 	uint8_t pad_0x50[0x88 - 0x50];
 };
 
-class cGfxDriverBase_00990880 : public cRZSystemService_00990880, public cIGfxA_00990880, public cIGfxB_00990880, public cIGZFrameworkHooks, public cIGfxD_00990880, public cIGfxE_00990880
+class cGfxDriverBase_00990880 : public cRZSystemService, public cIGfxA_00990880, public cIGfxB_00990880, public cIGZFrameworkHooks, public cIGfxD_00990880, public cIGfxE_00990880
 {
 public:
 	virtual bool Init();

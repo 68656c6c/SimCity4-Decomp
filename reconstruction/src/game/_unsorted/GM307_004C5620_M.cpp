@@ -1,18 +1,12 @@
-class cIUnknown_004C5620
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
+#include "gzcom.h"
 
 struct tAutoPtr_004C5620
 {
 	tAutoPtr_004C5620() : object(0) {}
 	~tAutoPtr_004C5620() { if (object) object->Release(); }
-	tAutoPtr_004C5620 &operator=(cIUnknown_004C5620 *other)
+	tAutoPtr_004C5620 &operator=(cIGZUnknown *other)
 	{
-		cIUnknown_004C5620 *old = object;
+		cIGZUnknown *old = object;
 		if (other != old)
 		{
 			if (other)
@@ -23,7 +17,7 @@ struct tAutoPtr_004C5620
 		}
 		return *this;
 	}
-	cIUnknown_004C5620 *object;
+	cIGZUnknown *object;
 };
 
 // reference counting base, 8 bytes
@@ -53,7 +47,7 @@ public:
 class cObject_004C5620 : public cRZUnknown_004C5620, public cInterfaceA_004C5620, public cInterfaceB_004C5620
 {
 public:
-	cObject_004C5620(cIUnknown_004C5620 *owner);
+	cObject_004C5620(cIGZUnknown *owner);
 	virtual void UnknownMethod();
 	virtual void MethodA();
 	virtual void MethodB();
@@ -64,7 +58,7 @@ private:
 };
 
 #pragma code_seg(".text$004C5620")
-cObject_004C5620::cObject_004C5620(cIUnknown_004C5620 *newOwner)
+cObject_004C5620::cObject_004C5620(cIGZUnknown *newOwner)
 	: value(0)
 {
 	owner = newOwner;

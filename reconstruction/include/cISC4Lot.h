@@ -14,8 +14,8 @@ class cISC4LotConfiguration;
 class cISC4Occupant;
 class cISC4TrafficSource;
 class cISCPropertyHolder;
-class cSC4LotConfigurationObject;
-class SC4Percentage;
+struct cSC4LotConfigurationObject;
+struct SC4Percentage;
 template <class T> struct SC4Rect;
 
 class cISC4Lot : public cIGZUnknown

@@ -1,4 +1,6 @@
 #include "cS3DMatrix3.h"
+#include "cS3DBox3.h"
+#include "cS3DModelInstanceBase.h"
 
 template <class T> inline void Swap(T &a, T &b) { T t = a; a = b; b = t; }
 
@@ -24,8 +26,7 @@ struct cS3DTransform_00654340
 		changeCount = o.changeCount;
 	}
 };
-struct cS3DBox3_00654340 { cS3DVector3 min, max; };
-void TransformBox_00654340(const cS3DTransform_00654340 *transform, cS3DBox3_00654340 *box); // 0x7F8170
+void TransformBox_00654340(const cS3DTransform_00654340 *transform, cS3DBox3 *box); // 0x7F8170
 
 #define SLOT4_00654340(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 class cSC4UndergroundConnectionOccupantBase_00654340
@@ -35,23 +36,18 @@ public:
 	virtual void GetBoundingBox_00654340(cS3DVector3 *min, cS3DVector3 *max); // +0x28
 	char pad_0x04[0x190];                                        // TODO(layout): the other bases and members
 };
-class cS3DModelInstanceBase_00654340
-{
-public:
-	virtual void GetBoundingBox(cS3DBox3_00654340 *box);
-};
 // The function is entered with `this` at the virtual base (+0x24c, behind its vtordisp field).
-class cSC4UndergroundConnectionOccupant_00654340 : public cSC4UndergroundConnectionOccupantBase_00654340, public virtual cS3DModelInstanceBase_00654340
+class cSC4UndergroundConnectionOccupant_00654340 : public cSC4UndergroundConnectionOccupantBase_00654340, public virtual cS3DModelInstanceBase
 {
 public:
 	cSC4UndergroundConnectionOccupant_00654340();
-	virtual void GetBoundingBox(cS3DBox3_00654340 *box);
+	virtual void GetBoundingBox(cS3DBox3 *box);
 
 	cS3DTransform_00654340 transform;   // +0x198
 	char pad_0x1d0[0x78];
 };
 #pragma code_seg(".text$00654340")
-void cSC4UndergroundConnectionOccupant_00654340::GetBoundingBox(cS3DBox3_00654340 *box)
+void cSC4UndergroundConnectionOccupant_00654340::GetBoundingBox(cS3DBox3 *box)
 {
 	GetBoundingBox_00654340(&box->min, &box->max);
 	cS3DTransform_00654340 toLocal_00654340(transform);

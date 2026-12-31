@@ -2,6 +2,7 @@
 #include <string.h>
 #include "cISC4NetworkOccupant.h"
 #include "cISTETerrain.h"
+#include "tSolvedCell.h"
 
 struct cCornerHeights_00624FD0
 {
@@ -35,7 +36,6 @@ public:
 	int cornerVertex[4];              // +0xa8
 	int field_0xb8;
 };
-struct tSolvedCell_00624FD0 { uint32_t pieceId; unsigned char rotation; uint32_t cellKey; };
 extern int gNetworkFlags_00624FD0[];   // 0x00AA835C
 
 class cSC4NetworkTool_00624FD0
@@ -59,7 +59,7 @@ public:
 	virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc();
 	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
 	virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c();
-	virtual void InsertNetworkOccupant(cSC4NetworkCellInfo_00624FD0 &cell, const tSolvedCell_00624FD0 &solved, std::list<cISC4NetworkOccupant *> *occupants);   // +0x120
+	virtual void InsertNetworkOccupant(cSC4NetworkCellInfo_00624FD0 &cell, const tSolvedCell &solved, std::list<cISC4NetworkOccupant *> *occupants);   // +0x120
 	virtual void vfn_0x124();
 	virtual float GetNetworkHeightForTerrainHeight(float altitude);   // +0x128
 	void PlaceNetworkOccupantById(int cellX, int cellZ, uint32_t networkId, bool usable, int networkType);
@@ -98,7 +98,7 @@ void cSC4NetworkTool_00624FD0::PlaceNetworkOccupantById(int cellX, int cellZ, ui
 		cell.cornerRange[i].minimum = cell.cornerHeight[i] - heightTolerance;
 		cell.cornerRange[i].maximum = cell.cornerHeight[i] + heightTolerance;
 	}
-	tSolvedCell_00624FD0 solved;
+	tSolvedCell solved;
 	solved.pieceId = networkId;
 	solved.rotation = 2;
 	solved.cellKey = 0;

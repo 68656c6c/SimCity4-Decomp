@@ -1,13 +1,12 @@
+#include "gzcom.h"
 //@@block 007ABB80
-// rewrite gm1496: pick texture pair for an item by detail mode
-struct IRef7AB_007ABB80 { virtual void f0_007ABB80(); virtual void AddRef(); virtual void Release(); };
 struct Ref7AB_007ABB80 {
-  IRef7AB_007ABB80 *p;
+  cIGZUnknown *p;
   Ref7AB_007ABB80 &operator=(const Ref7AB_007ABB80 &o)
   {
     if (&o != this) {
-      IRef7AB_007ABB80 *np = o.p;
-      IRef7AB_007ABB80 *old = p;
+      cIGZUnknown *np = o.p;
+      cIGZUnknown *old = p;
       if (np != old) {
         if (np) np->AddRef();
         p = np;
@@ -19,7 +18,7 @@ struct Ref7AB_007ABB80 {
   void Reset()
   {
     if (p) {
-      IRef7AB_007ABB80 *old = p;
+      cIGZUnknown *old = p;
       p = 0;
       old->Release();
     }

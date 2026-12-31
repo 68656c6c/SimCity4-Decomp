@@ -1,11 +1,5 @@
-struct cSC4LotConfigurationObject_00485710
-{
-	unsigned char type;
-	unsigned char rotation;
-	float x;                             // +0x04
-	float y;                             // +0x08
-	float z;                             // +0x0C
-};
+#include "cSC4LotConfigurationObject.h"
+
 // GZOnKeyDown overrides slot +0x208
 class cSC4WinLotConfigurationEditor_00485710
 {
@@ -52,11 +46,11 @@ public:
 	bool Save(bool, bool);                                       // 0x4852A0
 	void CenterCamera_00485710();                                         // 0x47B700
 	bool ShowHelp_00485710(int);                                          // 0x47CB70
-	void Nudge_00485710(cSC4LotConfigurationObject_00485710 *object, unsigned int key, unsigned int modifiers);    // 0x485040
-	void Rotate_00485710(cSC4LotConfigurationObject_00485710 *object, unsigned int key, unsigned int modifiers);   // 0x484D40
-	void Mirror_00485710(cSC4LotConfigurationObject_00485710 *object, unsigned int key, unsigned int modifiers);   // 0x484DD0
-	void Duplicate_00485710(const cSC4LotConfigurationObject_00485710 &object, unsigned int key, unsigned int modifiers);   // 0x484E10
-	void DeleteLotConfigurationObject_00485710(cSC4LotConfigurationObject_00485710 *object, bool confirm);         // 0x480170
+	void Nudge_00485710(cSC4LotConfigurationObject *object, unsigned int key, unsigned int modifiers);    // 0x485040
+	void Rotate_00485710(cSC4LotConfigurationObject *object, unsigned int key, unsigned int modifiers);   // 0x484D40
+	void Mirror_00485710(cSC4LotConfigurationObject *object, unsigned int key, unsigned int modifiers);   // 0x484DD0
+	void Duplicate_00485710(const cSC4LotConfigurationObject &object, unsigned int key, unsigned int modifiers);   // 0x484E10
+	void DeleteLotConfigurationObject_00485710(cSC4LotConfigurationObject *object, bool confirm);         // 0x480170
 	void SetTitle_00485710();                                             // 0x47F0B0
 	void TriggerLotConfigurationRedraw_00485710();                        // 0x47E870
 	void FUN_0047c660_00485710();
@@ -68,7 +62,7 @@ public:
 	char pad_0x144[0x58];
 	int tool;                                                    // +0x19C
 	char pad_0x1a0[0x10];
-	cSC4LotConfigurationObject_00485710 *selectedObject;                  // +0x1B0
+	cSC4LotConfigurationObject *selectedObject;                  // +0x1B0
 	char pad_0x1b4[4];
 	bool field_0x1b8;
 	char pad_0x1b9[0x23];

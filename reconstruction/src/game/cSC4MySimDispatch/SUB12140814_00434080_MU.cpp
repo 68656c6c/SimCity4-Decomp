@@ -1,9 +1,5 @@
-struct IUnk434_00434080 {
-    virtual bool QueryInterface(unsigned iid, void **out);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-};
-struct ISim434_00434080 : IUnk434_00434080 {
+#include "gzcom.h"
+struct ISim434_00434080 : cIGZUnknown {
     virtual void d03_00434080(); virtual void d04_00434080(); virtual void d05_00434080(); virtual void d06_00434080();
     virtual void d07_00434080(); virtual void d08_00434080(); virtual void d09_00434080(); virtual void d0a_00434080();
     virtual void d0b_00434080(); virtual void d0c_00434080(); virtual void S34(int);
@@ -16,7 +12,7 @@ struct ISim434_00434080 : IUnk434_00434080 {
     virtual void d26_00434080(); virtual void d27_00434080(); virtual void SA0(void *);
 };
 struct Track434_00434080 {
-    IUnk434_00434080 *m0_00434080;
+    cIGZUnknown *m0_00434080;
     float m4, m8;
     int mC_00434080, m10_00434080, m14_00434080, m18_00434080;
     bool m1c_00434080, m1d_00434080;
@@ -39,7 +35,7 @@ struct Disp434_00434080 {
     Track434_00434080 m84;
     Track434_00434080 mac;
     char pad_0xd4[0x118 - 0xd4];
-    IUnk434_00434080 *m118;
+    cIGZUnknown *m118;
     char pad_0x11c[0x160 - 0x11c];
     List434_00434080 m160;
 
@@ -78,7 +74,7 @@ bool Disp434_00434080::Reset()
     }
     Reset2_00434080();
     if (m118) {
-        IUnk434_00434080 *p = m118;
+        cIGZUnknown *p = m118;
         m118 = 0;
         p->Release();
     }

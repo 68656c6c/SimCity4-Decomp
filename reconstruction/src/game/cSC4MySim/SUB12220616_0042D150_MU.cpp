@@ -1,13 +1,7 @@
 #include "cRZTimer.h"
 #include "cRZAutoRefCount.h"
 
-class cIGZUnknown42_0042D150 {
-public:
-    virtual bool QueryInterface(unsigned id, void **out);
-    virtual void AddRef();
-    virtual void Release();
-};
-class cIGZMessage2_0042D150 : public cIGZUnknown42_0042D150 {
+class cIGZMessage2_0042D150 : public cIGZUnknown {
 public:
     virtual void vfn_0x0c_0042D150();
     virtual unsigned GetType();        // +0x10
@@ -41,7 +35,7 @@ public:
     virtual void *GetSender();         // +0x80
 };
 struct SimLocation_0042D150 {
-    cRZAutoRefCount<cIGZUnknown42_0042D150> occupant;
+    cRZAutoRefCount<cIGZUnknown> occupant;
     int pad_0x04[2];
     int cellX;       // +0x0c
     int cellZ;       // +0x10
@@ -96,7 +90,7 @@ public:
     virtual void vfn_0x90_0042D150(); virtual void vfn_0x94_0042D150(); virtual void vfn_0x98_0042D150(); virtual void vfn_0x9c_0042D150();
     virtual void vfn_0xa0_0042D150(); virtual void vfn_0xa4_0042D150(); virtual void vfn_0xa8_0042D150(); virtual void vfn_0xac_0042D150();
     virtual void vfn_0xb0_0042D150(); virtual void vfn_0xb4_0042D150(); virtual void vfn_0xb8_0042D150(); virtual void vfn_0xbc_0042D150();
-    virtual cIGZUnknown42_0042D150 *vfn_0xc0();   // +0xc0
+    virtual cIGZUnknown *vfn_0xc0();   // +0xc0
 };
 class cISC4View42_0042D150 {     // DAT_00b43dc4_0042D150
 public:
@@ -114,7 +108,7 @@ public:
     virtual void vfn_0x00_0042D150(); virtual void vfn_0x04_0042D150(); virtual void vfn_0x08_0042D150(); virtual void vfn_0x0c_0042D150();
     virtual void vfn_0x10_0042D150(); virtual void vfn_0x14_0042D150(); virtual void vfn_0x18_0042D150(); virtual void vfn_0x1c_0042D150();
     virtual void vfn_0x20_0042D150(); virtual void vfn_0x24_0042D150(); virtual void vfn_0x28_0042D150();
-    virtual const cRZAutoRefCount<cIGZUnknown42_0042D150> *GetCell(int x, int z);   // +0x2c
+    virtual const cRZAutoRefCount<cIGZUnknown> *GetCell(int x, int z);   // +0x2c
 };
 class cISC4City42_0042D150 {     // DAT_00b43c94_0042D150
 public:
@@ -211,8 +205,8 @@ public:
     void OnTripFailed_0042D150();                    // 0x42C8E0
     void SimulateBalloons_0042D150(int force);       // 0x428590
 
-    cRZAutoRefCount<cIGZUnknown42_0042D150> homeOccupant;   // +0xe0
-    cRZAutoRefCount<cIGZUnknown42_0042D150> homeLot;        // +0xe4
+    cRZAutoRefCount<cIGZUnknown> homeOccupant;   // +0xe0
+    cRZAutoRefCount<cIGZUnknown> homeLot;        // +0xe4
     int lotX;                          // +0xe8
     int lotZ;                          // +0xec
     int cellX;                         // +0xf0
@@ -286,7 +280,7 @@ bool cSC4MySim_0042D150::DoMessage(cIGZMessage2_0042D150 *message)
             SimLocation_0042D150 work(*dispatch->GetWork());
             if (!work.occupant) {
                 int x = work.lotX, z = work.lotZ;
-                const cRZAutoRefCount<cIGZUnknown42_0042D150> *cell = DAT_00b43c94_0042D150->vfn_0x8c()->GetCell(x, z);
+                const cRZAutoRefCount<cIGZUnknown> *cell = DAT_00b43c94_0042D150->vfn_0x8c()->GetCell(x, z);
                 if (cell)
                     homeLot = *cell;
                 if (homeLot) {

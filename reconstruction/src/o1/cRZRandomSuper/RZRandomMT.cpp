@@ -5,6 +5,7 @@
 // constructor, which sits beside it.
 #include <time.h>
 #include "gzcom.h"
+#include "cRZRandom.h"
 
 class cRZRandomMT
 {
@@ -189,17 +190,6 @@ uint32_t cRZRandomMT::RandWeighted(uint32_t count, const double *weights)
 	return count - 1;
 }
 
-class cRZRandom
-{
-public:
-	cRZRandom(uint32_t startSeed);
-	void Seed(uint32_t newSeed);   // 0x00913667
-protected:
-	uint32_t integerSeed;
-	uint32_t doubleSeed;
-	int hasSavedGaussianNoise;
-	double savedGaussianNoise;
-};
 
 #pragma code_seg(".text$00913A5C")
 cRZRandom::cRZRandom(uint32_t startSeed)

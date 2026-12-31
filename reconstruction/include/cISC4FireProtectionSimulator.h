@@ -7,7 +7,7 @@
 class cISC4DepartmentBudget;
 class cISC4Occupant;
 template <class T> class cISC4SimGrid;
-class SC4Percentage;
+struct SC4Percentage;
 
 class cISC4FireProtectionSimulator : public cIGZUnknown
 {

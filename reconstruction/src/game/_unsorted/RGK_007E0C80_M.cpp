@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E0C80 { int t; std::string a; std::string b; char x, y, z; };
-extern std::vector<P_007E0C80> DAT_00b4e3a4;
-struct K_007E0C80 { K_007E0C80(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E0C80")
-K_007E0C80::K_007E0C80()
+template <> tPropertyDescription<kBoolProperties, 34>::tPropertyDescription()
 {
-    P_007E0C80 e;
-    e.t = 0x22;
-    e.a = "kDisplayAlertBorders";
-    e.x = 1; e.y = 0; e.z = 0;
-    DAT_00b4e3a4.push_back(e);
+	tBoolProperty property;
+	property.id = 0x22;
+	property.name = "kDisplayAlertBorders";
+	property.value = 1;
+	property.field_0x1d = 0;
+	property.field_0x1e = 0;
+	gBoolProperties.push_back(property);
 }
 #pragma code_seg()

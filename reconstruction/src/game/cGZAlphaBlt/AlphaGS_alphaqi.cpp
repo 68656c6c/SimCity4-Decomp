@@ -1,35 +1,7 @@
 // cGZAlphaBlt (name from the Mac build): deleting destructor and the factory
 #include "cRZUnknown.h"
 #include "cIGZSystemService.h"
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t id, int32_t priority);
-	cRZSystemService(uint32_t id, int32_t priority, int32_t tickPriority);
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t unknown1);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
-};
+#include "cRZSystemService.h"
 
 #define SLOT(n) virtual void S##n() = 0;
 class cIGZAlphaBlt

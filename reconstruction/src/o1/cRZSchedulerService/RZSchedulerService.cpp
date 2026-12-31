@@ -6,49 +6,10 @@
 // (vtable 0x00AD1D54), scheduler at +0x20.
 #include "cRZUnknown.h"
 #include "cIGZSystemService.h"
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t id, int32_t priority);
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t unknown1);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
-};
+#include "cIGZScheduler.h"
+#include "cRZSystemService.h"
 
 typedef void (__cdecl *TimerFunc)(void *arg);
-
-class cIGZScheduler
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Schedule(TimerFunc func, void *arg, uint32_t interval, bool oneShot, bool fixedRate) = 0;
-	virtual bool Cancel(uint32_t id) = 0;
-	virtual uint32_t Pause() = 0;
-	virtual uint32_t Resume() = 0;
-	virtual uint32_t GetThreadId() = 0;
-};
 
 class cIGZRunnable
 {

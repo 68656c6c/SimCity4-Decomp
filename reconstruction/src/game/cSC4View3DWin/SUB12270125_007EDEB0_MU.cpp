@@ -12,6 +12,8 @@
 #include "cGZPersistResourceKey.h"
 #include "cIGZCOM.h"
 #include "cIGZMessageTarget2.h"
+#include "cSLString.h"
+#include "cISC4View3DWin.h"
 struct cGZRect_007EDEB0
 {
 	int left, top, right, bottom;
@@ -23,14 +25,6 @@ struct cGZRect_007EDEB0
 	void MoveTo(int x, int y) { int dx = x - left; int dy = y - top; Offset(dx, dy); }
 };
 struct sBufferFormat_007EDEB0 { int type, field_0x04; sBufferFormat_007EDEB0(int t, int f) : type(t), field_0x04(f) {} sBufferFormat_007EDEB0(const sBufferFormat_007EDEB0 &other) : type(other.type), field_0x04(other.field_0x04) {} };
-// A localized string: a cRZString with its resource key.
-class cSLString_007EDEB0 : public cRZString
-{
-public:
-	cSLString_007EDEB0(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-private:
-	uint32_t type, group, instance;
-};
 
 class cIGZWinProcFilter_007EDEB0
 {
@@ -211,11 +205,6 @@ cIGZWin *LoadWindow_007EDEB0(const cGZPersistResourceKey &key, cIGZWin *parent, 
 bool LoadWindowAs_007EDEB0(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id, uint32_t iid, void **out);   // 0x005F9480
 void EnableChildWindow_007EDEB0(cIGZWin *parent, uint32_t id, bool enable);                                          // 0x009AFD73
 
-class cISC4View3DWin_007EDEB0
-{
-public:
-	virtual void vfn_0x00_p00_007EDEB0();
-};
 class cGZWin : public cIGZWin
 {
 public:
@@ -223,7 +212,7 @@ public:
 	cGZRect_007EDEB0 area;                                      // +0x0b4 of the view
 	char pad_0xb8[0xd8 - 0xb8];
 };
-class cSC4View3DWin_007EDEB0 : public cISC4View3DWin_007EDEB0, public cIGZMessageTarget2, public cIGZWinProcFilter_007EDEB0, public cGZWin
+class cSC4View3DWin_007EDEB0 : public cISC4View3DWin, public cIGZMessageTarget2, public cIGZWinProcFilter_007EDEB0, public cGZWin
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
@@ -298,7 +287,7 @@ void cSC4View3DWin_007EDEB0::AddGUI()
 			button->SetStyle(2, image, 0);
 			button->SetBtnFlag(0x20, true);
 			button->AsIGZWin()->SetFlag(4, true);
-			button->SetTipText(cRZString(cSLString_007EDEB0(0x6a231eaa, 0x8a51545d, true)));
+			button->SetTipText(cRZString(cSLString(0x6a231eaa, 0x8a51545d, true)));
 			viewButton->SetNotificationTarget(mainWindow);
 			viewButton->SetID(0x43);
 			viewButton->GZWinMoveTo(0xc, GetH() - 0x1c);

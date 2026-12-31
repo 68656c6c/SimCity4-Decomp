@@ -8,21 +8,12 @@
 #include "cIGZPersistResourceManager.h"
 #include "cISC4NetworkLotConfiguration.h"
 
-struct cISCPropertyHolder_0060E810 {
-	virtual bool QueryInterface(uint32_t iid, void **out); // +0x00
-	virtual uint32_t AddRef();                          // +0x04
-	virtual uint32_t Release();                         // +0x08
-	virtual void vfn_0x0c_0060E810(); virtual void vfn_0x10_0060E810(); virtual void vfn_0x14_0060E810(); virtual void vfn_0x18_0060E810(); virtual void vfn_0x1c_0060E810(); virtual void vfn_0x20_0060E810();
-	virtual void vfn_0x24_0060E810(); virtual void vfn_0x28_0060E810(); virtual void vfn_0x2c_0060E810(); virtual void vfn_0x30_0060E810(); virtual void vfn_0x34_0060E810(); virtual void vfn_0x38_0060E810();
-	virtual void vfn_0x3c_0060E810(); virtual void vfn_0x40_0060E810(); virtual void vfn_0x44_0060E810();
-	virtual void RemoveAllProperties(int unused);       // +0x48
-};
 struct cISCResExemplar_0060E810 {
 	virtual void vfn_0x00_0060E810();
 	virtual uint32_t AddRef();                          // +0x04
 	virtual uint32_t Release();                         // +0x08
 	virtual void vfn_0x0c_0060E810(); virtual void vfn_0x10_0060E810(); virtual void vfn_0x14_0060E810(); virtual void vfn_0x18_0060E810();
-	virtual cISCPropertyHolder_0060E810 *AsISCPropertyHolder();     // +0x1c
+	virtual cISCPropertyHolder *AsISCPropertyHolder();     // +0x1c
 	virtual void vfn_0x20_0060E810(); virtual void vfn_0x24_0060E810(); virtual void vfn_0x28_0060E810(); virtual void vfn_0x2c_0060E810();
 	virtual void SetKey(const cGZPersistResourceKey *key); // +0x30
 };
@@ -43,12 +34,12 @@ struct cSC4NetworkLotConfiguration_0060E810 : cISC4NetworkLotConfiguration {
 	int i0x5c, i0x60;
 	uint8_t b0x64, b0x65;
 };
-void SetUint8Property_0060E810(cISCPropertyHolder_0060E810 *properties, uint32_t id, uint8_t value);              // 0x5FE2A0
-void SetUint32Property_0060E810(cISCPropertyHolder_0060E810 *properties, uint32_t id, uint32_t value);            // 0x5FE3C0
-void SetPropertyFrom_0060E810(cISCPropertyHolder_0060E810 *properties, uint32_t id, const int *value);            // 0x5FE580
-void SetSint32Property_0060E810(cISCPropertyHolder_0060E810 *properties, uint32_t id, int value);                 // 0x5FE4F0
-void SetUint8ArrayProperty_0060E810(cISCPropertyHolder_0060E810 *properties, uint32_t id, const std::vector<signed char> *values);   // 0x5FE610
-void WriteLotObjects_0060E810(cISCPropertyHolder_0060E810 *properties, const std::vector<tLotObject_0060E810> *objects);   // 0x4783A0
+void SetUint8Property_0060E810(cISCPropertyHolder *properties, uint32_t id, uint8_t value);              // 0x5FE2A0
+void SetUint32Property_0060E810(cISCPropertyHolder *properties, uint32_t id, uint32_t value);            // 0x5FE3C0
+void SetPropertyFrom_0060E810(cISCPropertyHolder *properties, uint32_t id, const int *value);            // 0x5FE580
+void SetSint32Property_0060E810(cISCPropertyHolder *properties, uint32_t id, int value);                 // 0x5FE4F0
+void SetUint8ArrayProperty_0060E810(cISCPropertyHolder *properties, uint32_t id, const std::vector<signed char> *values);   // 0x5FE610
+void WriteLotObjects_0060E810(cISCPropertyHolder *properties, const std::vector<tLotObject_0060E810> *objects);   // 0x4783A0
 extern cIGZPersistResourceManager *gResourceManager_0060E810;    // 0xB43CA8
 
 typedef std::vector<cSC4NetworkLotConfiguration_0060E810 *> tConfigurationList_0060E810;
@@ -71,7 +62,7 @@ bool cSC4NetworkLotManager_0060E810::WriteLotConfiguration(cISC4NetworkLotConfig
 	{
 		cSC4NetworkLotConfiguration_0060E810 *configuration = static_cast<cSC4NetworkLotConfiguration_0060E810 *>(lotConfiguration);
 		cGZPersistResourceKey key(0x6534284a, 0x89ac5643, configuration->GetID());
-		cISCPropertyHolder_0060E810 *properties;
+		cISCPropertyHolder *properties;
 		cISCResExemplar_0060E810 *existing = 0;
 		if (resources->GetResource(key, 0xa52160f5, (void **)&existing, 0, 0))
 			properties = existing->AsISCPropertyHolder();

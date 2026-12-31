@@ -79,7 +79,7 @@ class cSC4ViewInputControlTerrainScrubber_004D9B90 : public cSC4ViewInputControl
 {
 public:
 	virtual bool OnMouseDownL(int x, int z, uint32_t modifiers);
-	virtual bool DoMessage(void *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 
 private:
 	bool IsOverTerrain_004D9B90(int x, int z);                              // 0x004D8CB0

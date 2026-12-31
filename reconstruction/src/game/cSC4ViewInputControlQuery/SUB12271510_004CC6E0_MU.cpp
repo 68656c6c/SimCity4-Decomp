@@ -6,6 +6,11 @@
 #include "cS3DVector3.h"
 #include "cIGZWinGen.h"
 #include "cIGZWinMgr.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
+#include "cISC4View3DWin.h"
+#include "cISC4NeighborsSimulator.h"
+#include "cISC4PowerPoleOccupant.h"
 
 #define SC4_SLOT_(line, n) virtual void vfn_##line##_##n();
 #define SC4_SLOT(line, n) SC4_SLOT_(line, n)
@@ -53,33 +58,6 @@ public:
 	virtual void vfn_0x1c_004CC6E0(); virtual void vfn_0x20_004CC6E0(); virtual void vfn_0x24_004CC6E0();
 	virtual void BeginModal(cIGZWin *dialog, int);                       // +0x28
 };
-class cISC4View3DWin_004CC6E0
-{
-public:
-	virtual void vfn_0x00_004CC6E0(); virtual void vfn_0x04_004CC6E0(); virtual void vfn_0x08_004CC6E0();
-	virtual cIGZWin *AsIGZWin();                                        // +0x0c
-};
-class cISC4NetworkOccupant_004CC6E0
-{
-public:
-	virtual void vfn_0x00_004CC6E0(); virtual void AddRef(); virtual void Release();
-	virtual void vfn_0x0c_004CC6E0();
-	SC4_SLOTS16_004CC6E0(a)
-	virtual void vfn_0x50_004CC6E0(); virtual void vfn_0x54_004CC6E0();
-	virtual bool IsOfType(int networkType);                        // +0x58
-};
-class cISC4PowerPoleOccupant_004CC6E0
-{
-public:
-	virtual void vfn_0x00_004CC6E0(); virtual void AddRef(); virtual void Release();
-};
-class cISC4Occupant_004CC6E0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out); virtual void AddRef(); virtual void Release();
-	virtual void vfn_0x0c_004CC6E0(); virtual void vfn_0x10_004CC6E0(); virtual void vfn_0x14_004CC6E0(); virtual void vfn_0x18_004CC6E0(); virtual void vfn_0x1c_004CC6E0();
-	virtual void GetPosition(cS3DVector3 *position);                     // +0x20
-};
 class cISC4City_004CC6E0
 {
 public:
@@ -90,13 +68,6 @@ public:
 	virtual void vfn_0x178_004CC6E0();
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);   // +0x17c
 };
-class cISC4NeighborsSimulator_004CC6E0
-{
-public:
-	SC4_SLOTS4_004CC6E0(a) SC4_SLOTS4_004CC6E0(b)
-	virtual void vfn_0x20_004CC6E0(); virtual void vfn_0x24_004CC6E0(); virtual void vfn_0x28_004CC6E0();
-	virtual int FindConnection(int type, int x, int z);                   // +0x2c
-};
 struct tQueryContext_004CC6E0
 {
 	tQueryContext_004CC6E0(int cellX, int cellZ, int queryFlags, int queryType) : x(cellX), z(cellZ), flags(queryFlags), type(queryType) {}
@@ -106,9 +77,9 @@ struct tQueryContext_004CC6E0
 };
 
 extern cISC4City_004CC6E0 *DAT_00b43cec_004CC6E0;
-extern cISC4NeighborsSimulator_004CC6E0 *DAT_00b43d8c_004CC6E0;
+extern cISC4NeighborsSimulator *DAT_00b43d8c_004CC6E0;
 extern cModalWindowHost_004CC6E0 *DAT_00b43ce0_004CC6E0;
-extern cISC4View3DWin_004CC6E0 *DAT_00b43dc4_004CC6E0;
+extern cISC4View3DWin *DAT_00b43dc4_004CC6E0;
 extern tQueryContext_004CC6E0 *DAT_00b21840_004CC6E0;
 extern tQueryContext_004CC6E0 *DAT_00b21844_004CC6E0;
 extern void *DAT_00b21848_004CC6E0;
@@ -123,7 +94,7 @@ void FUN_004cc660_004CC6E0();
 #include "cRZAutoRefCount.h"
 
 #pragma code_seg(".text$004CC6E0")
-bool DoNeighborConnectionQueryDialog_004CC6E0(cISC4Occupant_004CC6E0 *occupant)
+bool DoNeighborConnectionQueryDialog_004CC6E0(cISC4Occupant *occupant)
 {
 	cS3DVector3 position;
 	occupant->GetPosition(&position);
@@ -131,7 +102,7 @@ bool DoNeighborConnectionQueryDialog_004CC6E0(cISC4Occupant_004CC6E0 *occupant)
 	DAT_00b43cec_004CC6E0->PositionToCell(position.x, position.z, &cellX, &cellZ);
 	if (cellX == 0 || cellX == DAT_00b43cec_004CC6E0->CellCountX() - 1 || cellZ == 0 || cellZ == DAT_00b43cec_004CC6E0->CellCountX() - 1)
 	{
-		cRZAutoRefCount<cISC4NetworkOccupant_004CC6E0> network;
+		cRZAutoRefCount<cISC4NetworkOccupant> network;
 		int type;
 		if (occupant->QueryInterface(0xa821ef94, (void **)&network.p))
 		{
@@ -158,7 +129,7 @@ bool DoNeighborConnectionQueryDialog_004CC6E0(cISC4Occupant_004CC6E0 *occupant)
 		}
 		else
 		{
-			cRZAutoRefCount<cISC4PowerPoleOccupant_004CC6E0> pole;
+			cRZAutoRefCount<cISC4PowerPoleOccupant> pole;
 			if (occupant->QueryInterface(0xa8c86142, (void **)&pole.p))
 				type = 4;
 		}
@@ -170,7 +141,7 @@ bool DoNeighborConnectionQueryDialog_004CC6E0(cISC4Occupant_004CC6E0 *occupant)
 		{
 			int x = cellX + offsetX[i];
 			int z = cellZ + offsetZ[i];
-			cISC4NeighborsSimulator_004CC6E0 *neighbors = DAT_00b43d8c_004CC6E0;
+			cISC4NeighborsSimulator *neighbors = DAT_00b43d8c_004CC6E0;
 			if (IsValidConnectionCell_004CC6E0(x, z, 0) && neighbors->FindConnection(type, x, z))
 			{
 				contexts.push_back(tQueryContext_004CC6E0(x, z, count << 9, type));

@@ -7,12 +7,12 @@ struct Sb_006DCDA0 { virtual void b0_006DCDA0(); virtual void b1_006DCDA0(); vir
 struct Hold_006DCDA0 { Sb_006DCDA0 *p; void F00411870_006DCDA0(); };
 Sa_006DCDA0 *__cdecl GetSrv_008793ec_006DCDA0();
 extern Sb_006DCDA0 *DAT_00b207e4_006DCDA0;
-struct Node_006DCDA0 { Node_006DCDA0 *next, *prev; void *val; };
-struct LList_006DCDA0 { Node_006DCDA0 *h; void F00413e60(); };
+#include "LList.h"
+
 #define GETALLOC if (!DAT_00b207e4_006DCDA0) { Hold_006DCDA0 hd; hd.p = 0; Sa_006DCDA0 *sv = GetSrv_008793ec_006DCDA0(); if (sv) sv->Create(0x3ae4bea3, 0x3ae4beab, &hd); DAT_00b207e4_006DCDA0 = hd.p; hd.F00411870_006DCDA0(); }
 struct Ob12_006DCDA0 { virtual void a0_006DCDA0(); virtual void a1_006DCDA0(); virtual void Release(); virtual void a3_006DCDA0(); virtual void a4_006DCDA0(); virtual void a5_006DCDA0(); virtual unsigned V6(); };
 struct K12_006DCDA0 { int a, b; };
-struct Qs12_006DCDA0 { D32_006DCDA0(q) D4_006DCDA0(r) D4_006DCDA0(s) virtual void t0_006DCDA0(); virtual bool V41(LList_006DCDA0 *l, K12_006DCDA0 *a, K12_006DCDA0 *b, unsigned key, int n); };
+struct Qs12_006DCDA0 { D32_006DCDA0(q) D4_006DCDA0(r) D4_006DCDA0(s) virtual void t0_006DCDA0(); virtual bool V41(LList *l, K12_006DCDA0 *a, K12_006DCDA0 *b, unsigned key, int n); };
 bool __cdecl FUN_005fd480_006DCDA0(unsigned id, unsigned k, int *out);
 struct T12_006DCDA0 {
     char pad_0xad[0x20];
@@ -26,16 +26,16 @@ int T12_006DCDA0::F(int a1_006DCDA0, int a2)
     k.a = a1_006DCDA0;
     k.b = a2;
     int total = 0;
-    LList_006DCDA0 lst;
+    LList lst;
     lst.h = 0;
     GETALLOC
-    Node_006DCDA0 *h0 = (Node_006DCDA0 *)DAT_00b207e4_006DCDA0->Alloc(0xc);
+    Node *h0 = (Node *)DAT_00b207e4_006DCDA0->Alloc(0xc);
     h0->next = h0;
     h0->prev = h0;
     lst.h = h0;
     q->V41(&lst, &k, &k, 0x278128a0, -1);
     Ob12_006DCDA0 *o;
-    Node_006DCDA0 *n = lst.h->next;
+    Node *n = lst.h->next;
     if (n != lst.h)
     {
         do
@@ -53,7 +53,7 @@ int T12_006DCDA0::F(int a1_006DCDA0, int a2)
         while (n != lst.h);
     }
     lst.F00413e60();
-    Node_006DCDA0 *hh = lst.h;
+    Node *hh = lst.h;
     GETALLOC
     DAT_00b207e4_006DCDA0->Free(hh);
     return total;

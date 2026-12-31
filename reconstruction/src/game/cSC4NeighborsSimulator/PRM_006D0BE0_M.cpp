@@ -4,6 +4,8 @@
 #include "cS3DVector3.h"
 #include "cIGZFramework.h"
 #include "gzcom.h"
+#include "cISC4Occupant.h"
+#include "cISTETerrain.h"
 
 // List allocator on the game's allocator service.
 cIGZFramework *RZGetFramework();
@@ -47,14 +49,6 @@ public:
 template <class T, class U, cIGZAllocatorService_006D42B0 *&service> inline bool operator==(const ServiceAllocator_006D42B0<T, service> &, const ServiceAllocator_006D42B0<U, service> &) { return true; }
 template <class T, class U, cIGZAllocatorService_006D42B0 *&service> inline bool operator!=(const ServiceAllocator_006D42B0<T, service> &, const ServiceAllocator_006D42B0<U, service> &) { return false; }
 struct SC4CellRect { int left, top, right, bottom; };
-class cISC4Occupant : public cIGZUnknown {
-public:
-    virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0();
-    virtual void *AsPropertyHolder();                // +0x18
-    virtual unsigned int GetType();                  // +0x1c
-    virtual void vfn_0x20_006D42B0();
-    virtual void SetPosition(const cS3DVector3 *position);   // +0x24
-};
 class cISC4LotOccupant_006D42B0 : public cIGZUnknown {
 public:
     virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0();
@@ -63,7 +57,7 @@ public:
 class cIGZMessage2Standard {
 public:
     virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0();
-    virtual unsigned int GetType();                  // +0x10
+    virtual uint32_t GetType();                  // +0x10
     virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0();
     virtual unsigned int GetData1();                 // +0x24
     virtual cISC4Occupant *GetVoid1();               // +0x28
@@ -73,21 +67,16 @@ public:
 class cISC4NeighborConnection_006D42B0 {
 public:
     virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0();
-    virtual int GetType();                 // +0x14
+    virtual uint32_t GetType();                 // +0x14
     virtual void GetConnectionCell(int &x, int &z);            // +0x18
 };
 class cISC4City_006D42B0 {
 public:
     virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0(); virtual void vfn_0x38_006D42B0(); virtual void vfn_0x3C_006D42B0(); virtual void vfn_0x40_006D42B0(); virtual void vfn_0x44_006D42B0(); virtual void vfn_0x48_006D42B0(); virtual void vfn_0x4C_006D42B0(); virtual void vfn_0x50_006D42B0(); virtual void vfn_0x54_006D42B0(); virtual void vfn_0x58_006D42B0(); virtual void vfn_0x5C_006D42B0(); virtual void vfn_0x60_006D42B0(); virtual void vfn_0x64_006D42B0(); virtual void vfn_0x68_006D42B0(); virtual void vfn_0x6C_006D42B0(); virtual void vfn_0x70_006D42B0(); virtual void vfn_0x74_006D42B0(); virtual void vfn_0x78_006D42B0(); virtual void vfn_0x7C_006D42B0(); virtual void vfn_0x80_006D42B0(); virtual void vfn_0x84_006D42B0(); virtual void vfn_0x88_006D42B0(); virtual void vfn_0x8C_006D42B0(); virtual void vfn_0x90_006D42B0(); virtual void vfn_0x94_006D42B0(); virtual void vfn_0x98_006D42B0(); virtual void vfn_0x9C_006D42B0(); virtual void vfn_0xA0_006D42B0(); virtual void vfn_0xA4_006D42B0(); virtual void vfn_0xA8_006D42B0(); virtual void vfn_0xAC_006D42B0(); virtual void vfn_0xB0_006D42B0(); virtual void vfn_0xB4_006D42B0(); virtual void vfn_0xB8_006D42B0(); virtual void vfn_0xBC_006D42B0(); virtual void vfn_0xC0_006D42B0(); virtual void vfn_0xC4_006D42B0(); virtual void vfn_0xC8_006D42B0(); virtual void vfn_0xCC_006D42B0(); virtual void vfn_0xD0_006D42B0(); virtual void vfn_0xD4_006D42B0(); virtual void vfn_0xD8_006D42B0(); virtual void vfn_0xDC_006D42B0(); virtual void vfn_0xE0_006D42B0(); virtual void vfn_0xE4_006D42B0(); virtual void vfn_0xE8_006D42B0(); virtual void vfn_0xEC_006D42B0(); virtual void vfn_0xF0_006D42B0(); virtual void vfn_0xF4_006D42B0(); virtual void vfn_0xF8_006D42B0(); virtual void vfn_0xFC_006D42B0(); virtual void vfn_0x100_006D42B0(); virtual void vfn_0x104_006D42B0(); virtual void vfn_0x108_006D42B0(); virtual void vfn_0x10C_006D42B0(); virtual void vfn_0x110_006D42B0(); virtual void vfn_0x114_006D42B0(); virtual void vfn_0x118_006D42B0(); virtual void vfn_0x11C_006D42B0(); virtual void vfn_0x120_006D42B0(); virtual void vfn_0x124_006D42B0(); virtual void vfn_0x128_006D42B0(); virtual void vfn_0x12C_006D42B0(); virtual void vfn_0x130_006D42B0(); virtual void vfn_0x134_006D42B0(); virtual void vfn_0x138_006D42B0(); virtual void vfn_0x13C_006D42B0(); virtual void vfn_0x140_006D42B0(); virtual void vfn_0x144_006D42B0(); virtual void vfn_0x148_006D42B0(); virtual void vfn_0x14C_006D42B0(); virtual void vfn_0x150_006D42B0(); virtual void vfn_0x154_006D42B0(); virtual void vfn_0x158_006D42B0(); virtual void vfn_0x15C_006D42B0(); virtual void vfn_0x160_006D42B0(); virtual void vfn_0x164_006D42B0(); virtual void vfn_0x168_006D42B0(); virtual void vfn_0x16C_006D42B0(); virtual void vfn_0x170_006D42B0();
-    virtual int CellCountX();                     // +0x174
-    virtual int CellCountZ();                     // +0x178
+    virtual uint32_t CellCountX();                     // +0x174
+    virtual uint32_t CellCountZ();                     // +0x178
     virtual void vfn_0x17C_006D42B0(); virtual void vfn_0x180_006D42B0();
     virtual void CellCenterToPosition(int x, int z, float *worldX, float *worldZ);   // +0x184
-};
-class cISTETerrain {
-public:
-    virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0(); virtual void vfn_0x38_006D42B0(); virtual void vfn_0x3C_006D42B0(); virtual void vfn_0x40_006D42B0(); virtual void vfn_0x44_006D42B0();
-    virtual float GetMaxSurfaceLevel(int x, int z);       // +0x48
 };
 typedef std::list<cISC4Occupant *, ServiceAllocator_006D42B0<cISC4Occupant *, DAT_00b207e4> > OccupantList;
 class cISC4RegionalCity_006D42B0;

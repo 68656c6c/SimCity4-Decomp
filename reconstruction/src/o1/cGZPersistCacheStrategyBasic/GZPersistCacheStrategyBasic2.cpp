@@ -12,21 +12,9 @@
 #include "cIGZPersistResource.h"
 #include "cIGZPersistResourceKeyFilter.h"
 #include "cIGZPersistResourceKeyList.h"
-
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(cGZPersistResourceKey const &other)
-	{
-		type = other.type;
-		group = other.group;
-		instance = other.instance;
-	}
-	bool operator==(cGZPersistResourceKey const &other) const;   // 0x00431180
-
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistCacheStrategy.h"
+#include "cRZCriticalSection.h"
 
 // (buckets by instance)
 struct ResourceKeyHash
@@ -59,74 +47,6 @@ public:
 
 protected:
 	uint32_t type;
-};
-
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-
-private:
-	void *data;
-};
-
-class cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref) : criticalSection(ref)
-	{
-		criticalSection.Lock();
-	}
-	virtual ~cRZCriticalSectionHolder()
-	{
-		criticalSection.Unlock();
-	}
-
-private:
-	cRZCriticalSection &criticalSection;
-};
-
-class cIGZPersistCacheStrategy : public cIGZUnknown
-{
-public:
-	virtual void Init() = 0;
-	virtual void Shutdown() = 0;
-	virtual void SetKeyFilter(cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual cIGZPersistResourceKeyFilter *GetKeyFilter() = 0;
-	virtual bool GetResource(cGZPersistResourceKey const &key, cIGZPersistResource **outPtr) = 0;
-	virtual bool CacheResource(cGZPersistResourceKey const &key, cIGZPersistResource &resource) = 0;
-	virtual bool UncacheResource(cGZPersistResourceKey const &key) = 0;
-	virtual bool HasCachedResource(cGZPersistResourceKey const &key) = 0;
-	virtual bool CanCacheResource(cGZPersistResourceKey const &key) = 0;
-	virtual uint32_t GetCachedResourceList(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual uint32_t GetCachedResourceListForType(cIGZPersistResourceKeyList *list, uint32_t type) = 0;
-	virtual bool OnIdle(uint32_t elapsed) = 0;
-	virtual bool IsGarbageCollectionActive() = 0;
-	virtual void SetGarbageCollectionActive(bool active) = 0;
-	virtual bool ForceGarbageCollection() = 0;
-	virtual void FlushCache() = 0;
 };
 
 class cGZPersistCacheStrategyBasic : public cIGZPersistCacheStrategy

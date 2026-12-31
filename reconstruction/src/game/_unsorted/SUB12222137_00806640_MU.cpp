@@ -4,36 +4,7 @@
 #include <vector>
 #include "cRZString.h"
 #include "cIS3DResModel.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-class cGZPersistResourceImpl_00806640 : public cIGZUnknown   // as GZPersistResource.cpp
-{
-public:
-	cGZPersistResourceImpl_00806640();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void GetKey_00806640(cGZPersistResourceKey *key);
-	virtual bool SetKey_00806640(const cGZPersistResourceKey &key);
-	virtual bool Unused05();
-	virtual bool Unused06();
-	virtual bool Unused07();
-	virtual bool Unused08();
-	virtual bool Unused09();
-	virtual bool SetInstance_00806640(uint32_t instance);
-	virtual bool Unused11();
-	virtual ~cGZPersistResourceImpl_00806640();   // 0x0097538E
-
-	uint32_t refCount;               // +4
-	uint32_t field8;                 // +8
-	cGZPersistResourceKey key;       // +0xC
-};
+#include "cGZPersistResourceImpl.h"
 
 void FreeSharedObject_00806640(void *p, uint32_t size);   // 0x00800EC0
 
@@ -169,7 +140,7 @@ struct sGroup_00806640   // 0x2c bytes
 	cRZString parent;
 };
 
-class cS3DResModel_00806640 : public cIS3DResModel, public cGZPersistResourceImpl_00806640
+class cS3DResModel_00806640 : public cIS3DResModel, public cGZPersistResourceImpl
 {
 public:
 	virtual ~cS3DResModel_00806640();

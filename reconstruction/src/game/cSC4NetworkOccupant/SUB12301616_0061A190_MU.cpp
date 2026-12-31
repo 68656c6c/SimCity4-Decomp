@@ -3,8 +3,12 @@
 // their offsets are those of Read; member and helper names are inferred from their use here.
 #include <vector>
 #include "cIGZOStream.h"
+#include "cIGZSerializable.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
+#include "cS3DModelInstanceBasic.h"
+#include "cS3DTransform.h"
 
-struct cS3DTransform_0061A190 { char pad_0x00[0x38]; };
 struct cNetworkVertex_0061A190
 {
 	float x, y, z;	// 0x00
@@ -31,42 +35,23 @@ struct cNetworkAddOn_0061A190
 };
 struct cSC4EdgeConnectionStore_0061A190 { int field_0x00[4]; bool Write(cIGZOStream &stream); };	// 0x00619C10
 
-cIGZOStream &operator<<(cIGZOStream &stream, const cS3DTransform_0061A190 &transform);	// 0x005DA8C0
+cIGZOStream &operator<<(cIGZOStream &stream, const cS3DTransform &transform);	// 0x005DA8C0
 bool WriteObject_0061A190(cIGZOStream &stream, void *object);	// 0x005D9940
 
-class cISC4NetworkOccupant_0061A190 { public: virtual void vfn_0x00(); };
-class cISC4Occupant_0061A190 { public: virtual void vfn_0x00_occupant(); };
-class cIGZSerializable_0061A190
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Write(cIGZOStream &stream);
-	virtual bool Read(void *stream);
-};
-class cSC4Occupant_0061A190 : public cISC4Occupant_0061A190, public cIGZSerializable_0061A190
+class cSC4Occupant_0061A190 : public cISC4Occupant, public cIGZSerializable
 {
 public:
 	virtual bool Write(cIGZOStream &stream);
 private:
 	char pad_0x08[0x2c];
 };
-class cS3DModelInstance_0061A190 { public: virtual void instance_0x00(); };
-class cS3DModelInstanceBasic_0061A190 : public virtual cS3DModelInstance_0061A190
-{
-public:
-	virtual void vfn_0x00_basic();
-private:
-	char pad_0x08[0x24];
-};
 
-class cSC4NetworkOccupant_0061A190 : public cISC4NetworkOccupant_0061A190, public cSC4Occupant_0061A190, public cS3DModelInstanceBasic_0061A190
+class cSC4NetworkOccupant_0061A190 : public cISC4NetworkOccupant, public cSC4Occupant_0061A190, public cS3DModelInstanceBasic
 {
 public:
 	virtual bool Write(cIGZOStream &stream);
 private:
-	cS3DTransform_0061A190 mTransform;	// 0x64
+	cS3DTransform mTransform;	// 0x64
 	cNetworkQuad_0061A190 mVertices;	// 0x9c
 	uint32_t mField_0xfc;
 	uint32_t mField_0x100;

@@ -17,6 +17,7 @@
 #include "cIGZOStream.h"
 #include "cIGZSerializable.h"
 #include "cISC4Advice.h"
+#include "cSLString.h"
 
 cIGZCOM *GZCOM();
 
@@ -45,15 +46,6 @@ struct sTextKey
 {
 	int32_t a, b, c;
 	sTextKey() : a(0), b(0), c(0) {}
-};
-
-class cTextRef : public cRZString
-{
-public:
-	cTextRef(const char *s);     // 0x00417A30
-	cTextRef(uint32_t group, uint32_t instance, bool flag);   // 0x00603580
-	bool GetKey(sTextKey *key) const;   // 0x00602F70
-	int32_t keyA, keyB, keyC;
 };
 
 // interface cISC4Advice (0x8A09F5F5), method order as in the vtable at 0x00A808B8
@@ -105,8 +97,8 @@ public:
 protected:
 	std::vector<int> m10;
 	cRZString m1c;
-	cTextRef mTitle;                 // +0x30
-	cTextRef mMessage;               // +0x50
+	cSLString mTitle;                 // +0x30
+	cSLString mMessage;               // +0x50
 	int32_t mFlags;                  // +0x70
 	int32_t mAdvisorID;              // +0x74
 	int32_t mPriority;               // +0x78

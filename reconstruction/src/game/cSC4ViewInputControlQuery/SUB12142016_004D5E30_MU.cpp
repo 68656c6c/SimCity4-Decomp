@@ -11,6 +11,8 @@
 #include "cIGZMessage2.h"
 #include "cIGZWin.h"
 #include "cIGZWinMgr.h"
+#include "cISC4ZoneManager.h"
+#include "cISC4Simulator.h"
 
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
@@ -130,13 +132,6 @@ public:
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ) = 0;   // +0x17c
 };
 
-class cISC4ZoneManager_004D5E30
-{
-public:
-	V8 V4
-	virtual uint32_t GetZoneType(int cellX, int cellZ) = 0;   // +0x30
-};
-
 class cISC4BuildingDevelopmentSimulator_004D5E30
 {
 public:
@@ -203,7 +198,7 @@ public:
 
 extern cISC4LotManager_004D5E30 *DAT_00b43d08_004D5E30;
 extern cISC4City_004D5E30 *DAT_00b43cec_004D5E30;
-extern cISC4ZoneManager_004D5E30 *DAT_00b43d14_004D5E30;
+extern cISC4ZoneManager *DAT_00b43d14_004D5E30;
 extern cISC4BuildingDevelopmentSimulator_004D5E30 *DAT_00b43d68_004D5E30;
 extern cISC4TrafficSimulator_004D5E30 *DAT_00b43da8_004D5E30;
 extern cISC4PowerSimulator_004D5E30 *DAT_00b43da0_004D5E30;
@@ -272,12 +267,6 @@ class cIGZDate
 public:
 	V16 V8 V2
 	virtual uint32_t DayNumber();               // +0x68
-};
-class cISC4Simulator
-{
-public:
-	V4 V2 V1
-	virtual cIGZDate *GetSimDate();           // +0x1c
 };
 class cIGZMessageServer
 {

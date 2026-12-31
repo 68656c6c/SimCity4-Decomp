@@ -54,11 +54,11 @@ public:
 	virtual void vfn_0x18_0057BA70();
 	virtual void vfn_0x1C_0057BA70();
 	virtual bool Init();
-	virtual void vfn_0x10_0057BA70();
-	virtual void vfn_0x20_0057BA70();
-	virtual void vfn_0x24_0057BA70();
-	virtual void vfn_0x28_0057BA70();
-	virtual void vfn_0x2c_0057BA70();
+	virtual bool Shutdown();
+	virtual bool AddInstanceToList(cISC4DisasterInstance *pInstance);
+	virtual bool RemoveInstanceFromList(cISC4DisasterInstance *pInstance);
+	virtual int32_t GetActiveInstanceCount();
+	virtual const std::list<cISC4DisasterInstance *> *GetInstances();
 	virtual bool DoMessage(cIGZMessage2 *message);
 
 protected:
@@ -93,10 +93,10 @@ public:
 	virtual void vfn_0x18_0057BA70();
 	virtual void vfn_0x1C_0057BA70();
 	virtual bool Init();
-	virtual void vfn_0x10_0057BA70();
-	virtual void vfn_0x14_0057BA70();
-	virtual bool AttemptDisasterStart_0057BA70(int x, int z);
-	virtual void vfn_0x1c_0057BA70();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual cISC4DisasterInstance *AttemptDisasterStart(int32_t x, int32_t z);
+	virtual cISC4DisasterInstance *AttemptDisasterStart();
 	virtual cISC4DisasterManager *AsISC4DisasterManager_0057BA70();
 	virtual bool IgniteOccupant_0057BA70(cISC4Occupant_0057BA70 *occupant);
 	virtual bool IgniteCell_0057BA70(unsigned long x, unsigned long z, bool, bool, unsigned long);

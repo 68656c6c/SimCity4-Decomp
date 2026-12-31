@@ -8,6 +8,7 @@
 #include <string>
 #include "cRZString.h"
 #include "cRZCriticalSection.h"
+#include "cRZIniFile.h"
 
 extern "C" const char *G_B1613C_008F9E2B;
 extern "C" const char *G_B16140_008F9E2B;
@@ -16,22 +17,6 @@ extern "C" void __cdecl RZStringSprintf_008F9E2B(cRZString *string, const char *
 extern "C" const char *G_B16138_008F9E2B;
 void RZStringToStd_008F9E2B(cRZString *in, std::string *out);   // 0x0090F31B (cdecl)
 bool RZFileExists_008F9E2B(const cIGZString &path);   // 0x00919E96 (cdecl)
-class cRZIniFile_008F9E2B
-{
-public:
-	cRZIniFile_008F9E2B(const cRZString &path);      // 0x0091CEE3
-	virtual ~cRZIniFile_008F9E2B();                  // 0x0091CDE3
-	virtual void v1_008F9E2B(); virtual void v2_008F9E2B(); virtual void v3(); virtual void v4(); virtual void v5_008F9E2B();
-	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);   // 0x0091CBB3
-	virtual void v7_008F9E2B();
-	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t ReadBinaryEntry(const cRZString &section, const cRZString &key, void *data, uint32_t size);   // 0x0091C84F
-	virtual bool WriteEntry_008F9E2B(const cRZString &section, const cRZString &key, const cRZString &value);   // 0x0091D168
-	virtual void v11_008F9E2B();
-	virtual bool WriteBinaryEntry_008F9E2B(const cRZString &section, const cRZString &key, const void *data, uint32_t size);   // 0x0091C722
-private:
-	uint8_t data[0x3c - 4];
-};
 struct sJarRec_008F9E2B
 {
 	std::string name;
@@ -66,7 +51,7 @@ bool cJar_008F9E2B::Load()
     items.clear();
     if (RZFileExists_008F9E2B(path))
     {
-        cRZIniFile_008F9E2B ini_008F9E2B(path);
+        cRZIniFile ini_008F9E2B(path);
         cRZString section(G_B16138_008F9E2B);
         cRZString key;
         const unsigned size = 0x4000;

@@ -31,7 +31,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -45,6 +44,10 @@ public:
 
 #include <string>
 #include <algorithm>
+#include "cFileBrowserField.h"
+#include "cFileListColumn.h"
+#include "cBrowserEntryB.h"
+#include "cFilterSetVec2.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinFileBrowser (name from the Mac build symbols; interface ID
@@ -77,24 +80,6 @@ struct cFilterSetVector
 {
 	uint32_t start, finish, end;
 	int32_t Count() const { return ((int32_t)(finish - start)) / 12; }
-};
-
-// (one column of the file list: 12 bytes)
-struct cFileListColumn
-{
-	uint8_t visible;
-	int32_t order;
-	int32_t width;
-};
-
-// (the text settings of one field: 0x24 bytes; constructor 0x009A5BF2)
-struct cFileBrowserField
-{
-	cIGZFont *font;
-	uint32_t colors[6];
-	uint8_t flag;
-	uint8_t alignment;
-	uint8_t pad[6];
 };
 
 class __declspec(novtable) cIGZWinFileBrowser : public cIGZUnknown
@@ -212,15 +197,8 @@ struct cPtrVec
 	uint32_t *start, *finish, *end;
 	~cPtrVec() { if (start) RZSTLFree(start); }
 };
-struct cFilterSetVec2 { uint32_t start, finish, end; ~cFilterSetVec2(); };   // 0x009965EE
 struct cVec148 { uint32_t a, b, c; ~cVec148(); };   // 0x00419140
 struct cList158 { uint32_t a; ~cList158(); };   // 0x0096EDBC
-struct cBrowserEntryB
-{
-	~cBrowserEntryB();   // 0x009A1F5B
-	uint32_t a, b;
-	uint8_t s1[0x14], s2[0x14], s3[0x14];
-};
 class cGZWinFileBrowser : public cIGZWinFileBrowser, public cGZWin
 {
 public:

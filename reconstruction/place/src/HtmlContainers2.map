@@ -8,10 +8,10 @@ S ??_7cHtmlItemLine@@6B@ .rdata$00ACE20C
 S ??_7cHtmlItem0E@@6B@ .rdata$00ACE238
 S ??_7cHtmlItem10@@6B@ .rdata$00ACE264
 S ??_7cHtmlItem04@@6B@ .rdata$00ACE290
-R ?IsLeaf@cHtmlItem@@UAE_NXZ
-R ?Slot8@cHtmlItem@@UAEXH@Z
-R ?Slot9@cHtmlItem@@UAEXH@Z
-R ?Slot2@cHtmlContainer@@UAE_NXZ
+R ?IsLeaf@cHTMLElement@@UAE_NXZ
+R ?Slot8@cHTMLElement@@UAEXH@Z
+R ?Slot9@cHTMLElement@@UAEXH@Z
+R ?Slot2@cHTMLContainerElement@@UAE_NXZ
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??_I@YGXPAXIHP6EX0@Z@Z
 R ??_GcHtmlItemLine@@UAEPAXI@Z

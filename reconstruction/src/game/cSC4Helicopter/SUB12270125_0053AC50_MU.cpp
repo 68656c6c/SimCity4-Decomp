@@ -9,6 +9,7 @@
 #include "cIGZAllocatorService.h"
 #include "cIGZFramework.h"
 #include "cISC4City.h"
+#include "cISTETerrain.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_0053AC50 { cIGZAllocatorService *p; ~AllocHold_0053AC50(); };   // 0x411870
@@ -96,13 +97,6 @@ public:
 	virtual void vfn_0xb0_0053AC50(); virtual void vfn_0xb4(); virtual void vfn_0xb8_0053AC50(); virtual void vfn_0xbc_0053AC50();
 	virtual void ReleaseOccupantList(OccupantList_0053AC50 &list);                                   // +0xc0
 };
-class cISTETerrain_0053AC50
-{
-public:
-	virtual void vfn_0x00_0053AC50(); virtual void vfn_0x04_0053AC50(); virtual void vfn_0x08_0053AC50(); virtual void vfn_0x0c_0053AC50(); virtual void vfn_0x10_0053AC50(); virtual void vfn_0x14_0053AC50();
-	virtual void vfn_0x18_0053AC50(); virtual void vfn_0x1c_0053AC50(); virtual void vfn_0x20_0053AC50(); virtual void vfn_0x24_0053AC50(); virtual void vfn_0x28_0053AC50();
-	virtual bool LocationIsInBounds(float x, float z);                                     // +0x2c
-};
 struct cISC4AutomataManager { char pad_0x000[0xa98]; int32_t occupantType; };
 class cISC4AudioSystem_0053AC50
 {
@@ -119,7 +113,7 @@ public:
 };
 cISC4AudioSystem_0053AC50 *GetAudioSystem_0053AC50();         // 0x00602640
 
-extern cISTETerrain_0053AC50 *gTerrain_0053AC50;              // 0xB43CF4
+extern cISTETerrain *gTerrain_0053AC50;              // 0xB43CF4
 extern cISC4OccupantManager_0053AC50 *gOccupantManager_0053AC50;   // 0xB43D0C
 extern cISC4City *gCity_0053AC50;                    // 0xB43CEC
 extern cISC4LotManager_0053AC50 *gLotManager_0053AC50;      // 0xB43D08

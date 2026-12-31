@@ -3,8 +3,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int i32;
 
-
-struct cDX7Obj { void Fn8E0100(); };   // 0x008E0100
+#include "cDX7Obj.h"
 
 struct cTexMgr
 {

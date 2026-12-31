@@ -78,18 +78,8 @@ extern int32_t g_b17ae4_0098B2A0;   // 0x00B17AE4
 extern int32_t g_b17ae8_0098B2A0;   // 0x00B17AE8
 #include <map>
 #include <vector>
+#include "cRZCriticalSection.h"
 void *RZSTLAlloc_0098B2A0(uint32_t bytes);   // 0x0090CF54
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
 
 class cGfxMsgInfo_0098B2A0 : public cIGZUnknown
 {

@@ -10,17 +10,8 @@
 #include "cIGZWin.h"
 #include "cRZString.h"
 #include "cRZCriticalSection.h"
+#include "cBrowserString.h"
 
-struct cBrowserString
-{
-	uint8_t data[0x14];
-	void Construct();   // 0x00578390
-	__forceinline cBrowserString() { Construct(); }
-	void CopyFrom(const cBrowserString &o, uint32_t pos, uint32_t cnt);   // 0x00408BE0 (cRZString's copy constructor)
-	__forceinline cBrowserString(const cBrowserString &o) { CopyFrom(o, 0, (uint32_t)-1); }
-	~cBrowserString();  // 0x00414250 (cRZString's)
-	cBrowserString &operator=(const cBrowserString &o);   // 0x00424380 (cRZString's)
-};
 struct cURL { char data[0xc0]; cURL(int a); ~cURL(); cRZString *Get(); };   // Get: 0x008216C0   // 0x00821C60, 0x008128A0
 extern "C" const char *G_B1613C;
 extern "C" const char *G_B16140;

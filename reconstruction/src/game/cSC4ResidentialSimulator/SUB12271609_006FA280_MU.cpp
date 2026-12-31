@@ -5,13 +5,13 @@
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
 #include "cISC4Simulator.h"
+#include "SC4Percentage.h"
 
 // Occupant, date, response curve and percentage as in the matched 0x006AD950, automata controller manager as in 0x006ADBC0.
 class cISCPropertyHolder;
-struct SC4Percentage_006FA280 { float value; SC4Percentage_006FA280() : value(0) {} };
 class cSC4ResponseCurve_006FA280 { public: float GetOutputValue(float x); };
-extern SC4Percentage_006FA280 gDefaultStrikeEndLevel_006FA280;    // 0xB0D440
-extern SC4Percentage_006FA280 gDefaultStrikeStartLevel_006FA280;  // 0xB4AF90
+extern SC4Percentage gDefaultStrikeEndLevel_006FA280;    // 0xB0D440
+extern SC4Percentage gDefaultStrikeStartLevel_006FA280;  // 0xB4AF90
 extern const char *gStrikeHealth_006FA280;              // 0xB0D438, "striking_health"
 extern const char *gStrikeEducation_006FA280;              // 0xB0D43C, "striking_education"
 extern cISC4City *gCity_006FA280;                          // 0xB43CEC
@@ -23,7 +23,7 @@ struct sStrikeInfo_006FA280
 {
 	char pad_0x00[0xc];
 	unsigned long strikeLength;
-	SC4Percentage_006FA280 minimumLevel;
+	SC4Percentage minimumLevel;
 	char pad_0x14[0x24 - 0x14];
 	cSC4ResponseCurve_006FA280 curve;
 	char pad_0x25[0x5c - 0x25];
@@ -48,7 +48,7 @@ bool cSC4ResidentialSimulator_006FA280::UpdateStrikingState(cISC4Occupant *build
 	unsigned long start = oldStart;
 	if (start != 0)
 	{
-		SC4Percentage_006FA280 level = gDefaultStrikeEndLevel_006FA280;
+		SC4Percentage level = gDefaultStrikeEndLevel_006FA280;
 		float value;
 		if (GetPropertyValue_006FA280(building->AsPropertyHolder(), endLevelProperty, &value))
 			level.value = value;
@@ -59,7 +59,7 @@ bool cSC4ResidentialSimulator_006FA280::UpdateStrikingState(cISC4Occupant *build
 	}
 	else
 	{
-		SC4Percentage_006FA280 level = gDefaultStrikeStartLevel_006FA280;
+		SC4Percentage level = gDefaultStrikeStartLevel_006FA280;
 		float value;
 		if (GetPropertyValue_006FA280(building->AsPropertyHolder(), startLevelProperty, &value))
 			level.value = value;

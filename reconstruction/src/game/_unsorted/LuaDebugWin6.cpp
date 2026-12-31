@@ -1,16 +1,17 @@
 #include "cIGZFramework.h"
+#include "cGZMessage.h"
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-struct cGZMessage { uint32_t type, data1, data2, data3; };
-
 class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cRZRect; struct cRZPoint;
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
 class cIGZWinMessageFilter;
-typedef void *EnumChildrenCallback; typedef void *SortChildrenCallback; typedef void *EnumParamsCallback;
+typedef void *EnumChildrenCallback;
+typedef void *SortChildrenCallback;
+typedef void *EnumParamsCallback;
 struct cWinV
 {
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;   // 0
@@ -232,7 +233,6 @@ struct cSvcP
 	~cSvcP();
 	operator T *() const { return p; }
 };
-struct cIUnk { virtual bool qi(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 struct cGenI : Fill<6> { virtual bool SetWinGenFlag(int, bool) = 0; };
 struct cWinMgrX : Fill<14> { virtual void s14(void *, uint32_t, uint32_t, uint32_t, uint32_t) = 0; };
 struct cIMsgReg : Fill<5>
@@ -240,7 +240,7 @@ struct cIMsgReg : Fill<5>
 	virtual void Add(void *client, uint32_t id) = 0;      // 5
 	virtual void Remove(void *client, uint32_t id) = 0;   // 6
 };
-typedef cSvcP<cIUnk, 0x4bd10129, 0x4bd10133> cSvcW;
+typedef cSvcP<cIGZUnknown, 0x4bd10129, 0x4bd10133> cSvcW;
 typedef cSvcP<cIMsgReg, 0x652294c7, 0x4fa845b> cSvcM;
 
 struct Obj9 : cWinV
@@ -260,7 +260,7 @@ bool Obj9::Init_008AEDE0()
 	if (!IsInitialized())
 	{
 		cSvcW s;
-		FLD(cRZAutoRefCount<cIUnk>, 0x12c) = s.p;
+		FLD(cRZAutoRefCount<cIGZUnknown>, 0x12c) = s.p;
 		SetFlag(0x10000, true);
 		cGenI *g = (cGenI *)((char *)this + 0xd8);
 		g->SetWinGenFlag(1, true);
@@ -285,8 +285,8 @@ bool Obj9::Shutdown_008AEF30()
 {
 	if (IsInitialized())
 	{
-		FLD(cRZAutoRefCount<cIUnk>, 0x12c) = 0;
-		FLD(cRZAutoRefCount<cIUnk>, 0x130) = 0;
+		FLD(cRZAutoRefCount<cIGZUnknown>, 0x12c) = 0;
+		FLD(cRZAutoRefCount<cIGZUnknown>, 0x130) = 0;
 		cSvcM m;
 		if (m.p)
 		{
@@ -304,7 +304,7 @@ bool Obj9::Init_008AF120()
 	if (!IsInitialized())
 	{
 		cSvcW s;
-		FLD(cRZAutoRefCount<cIUnk>, 0x12c) = s.p;
+		FLD(cRZAutoRefCount<cIGZUnknown>, 0x12c) = s.p;
 		SetFlag(0x10000, true);
 		cGenI *g = (cGenI *)((char *)this + 0xd8);
 		g->SetWinGenFlag(1, true);
@@ -331,7 +331,7 @@ bool Obj9::Init_008AFA90()
 	if (!IsInitialized())
 	{
 		cSvcW s;
-		FLD(cRZAutoRefCount<cIUnk>, 0x128) = s.p;
+		FLD(cRZAutoRefCount<cIGZUnknown>, 0x128) = s.p;
 		SetFlag(0x10000, true);
 		cGenI *g = (cGenI *)((char *)this + 0xd8);
 		g->SetWinGenFlag(1, true);

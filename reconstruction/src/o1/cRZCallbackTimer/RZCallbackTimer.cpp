@@ -8,6 +8,8 @@
 #include "gzcom.h"
 #include "cRZCriticalSection.h"
 #include "cIGZFramework.h"
+#include "cIGZScheduler.h"
+#include "cRZCallbackTimer.h"
 
 typedef void (__cdecl *TimerFunc)(void *arg);
 
@@ -16,14 +18,6 @@ class cIGZTimerScheduler : public cIGZUnknown
 public:
 	virtual cIGZTimerScheduler *GetScheduler() = 0;                                              // +0x0C (on the service)
 	virtual void Cancel(uint32_t handle) = 0;                                                    // +0x10
-};
-
-// (the scheduler's own interface: slot 3 schedules a call)
-class cIGZScheduler : public cIGZUnknown
-{
-public:
-	virtual uint32_t Schedule(TimerFunc func, void *arg, uint32_t interval, uint32_t oneShot, uint32_t flags) = 0;
-	virtual void Cancel(uint32_t handle) = 0;
 };
 
 class cIGZSchedulerService : public cIGZUnknown
@@ -38,47 +32,13 @@ extern cRZCriticalSection gTimerLock;       // 0x00B62AA8
 extern std::set<unsigned int> gTimers;      // 0x00B62A9C
 extern char gDefaultScheduler[];            // 0x00B62AB0 (a static do-nothing scheduler object)
 
-class cRZCallbackTimer
-{
-public:
-	cRZCallbackTimer();
-	virtual ~cRZCallbackTimer();
-
-	virtual bool SetPeriod(uint32_t period);
-	virtual bool GetPeriod(uint32_t *out);
-	virtual bool SetInterval(uint32_t interval);
-	virtual bool GetInterval(uint32_t *out);
-	virtual bool StartPeriodic(uint32_t interval, cIGZUnknown *userObj);
-	virtual bool StartOneShot(uint32_t delay, cIGZUnknown *userObj);
-	virtual bool Stop();
-	virtual bool IsRunning();
-	virtual bool SetCallback(TimerFunc func, void *arg);
-	virtual bool SetCallback2(TimerFunc func, void *arg);
-	virtual bool SetEnabled(bool enable);
-	virtual bool Unused12();
-
-	static void __cdecl OnTimer(cRZCallbackTimer *timer);
-
-private:
-	bool enabled;              // +0x04
-	TimerFunc func;            // +0x08
-	void *arg;                 // +0x0C
-	uint32_t period;           // +0x10
-	uint32_t interval;         // +0x14
-	bool running;              // +0x18
-	bool oneShot;              // +0x19
-	uint32_t handle;           // +0x1C
-	cIGZScheduler *scheduler;  // +0x20
-	cIGZUnknown *userObj;      // +0x24
-};
-
 #pragma code_seg(".text$00932C23")
 cRZCallbackTimer::cRZCallbackTimer()
 {
 	enabled = true;
 	func = 0;
-	period = 100;
-	interval = 1000;
+	resolution = 100;
+	period = 1000;
 	running = false;
 	oneShot = false;
 	handle = 0;
@@ -120,6 +80,37 @@ cRZCallbackTimer::~cRZCallbackTimer()
 }
 
 #pragma code_seg(".text$0093294A")
+bool cRZCallbackTimer::SetResolution(uint32_t newResolution)
+{
+	cIGZUnknown *obj = userObj;
+	if (obj)
+		obj->AddRef();
+	resolution = newResolution;
+	if (running)
+	{
+		Stop();
+		if (oneShot)
+			StartOneShot(0, 0);
+		else
+			StartPeriodic(0, 0);
+	}
+	if (obj)
+	{
+		if (userObj)
+			obj->Release();
+		userObj = obj;
+	}
+	return true;
+}
+
+#pragma code_seg(".text$009329A0")
+bool cRZCallbackTimer::GetResolution(uint32_t *out)
+{
+	*out = resolution;
+	return true;
+}
+
+#pragma code_seg(".text$009329AE")
 bool cRZCallbackTimer::SetPeriod(uint32_t newPeriod)
 {
 	cIGZUnknown *obj = userObj;
@@ -143,46 +134,15 @@ bool cRZCallbackTimer::SetPeriod(uint32_t newPeriod)
 	return true;
 }
 
-#pragma code_seg(".text$009329A0")
+#pragma code_seg(".text$00932A04")
 bool cRZCallbackTimer::GetPeriod(uint32_t *out)
 {
 	*out = period;
 	return true;
 }
 
-#pragma code_seg(".text$009329AE")
-bool cRZCallbackTimer::SetInterval(uint32_t newInterval)
-{
-	cIGZUnknown *obj = userObj;
-	if (obj)
-		obj->AddRef();
-	interval = newInterval;
-	if (running)
-	{
-		Stop();
-		if (oneShot)
-			StartOneShot(0, 0);
-		else
-			StartPeriodic(0, 0);
-	}
-	if (obj)
-	{
-		if (userObj)
-			obj->Release();
-		userObj = obj;
-	}
-	return true;
-}
-
-#pragma code_seg(".text$00932A04")
-bool cRZCallbackTimer::GetInterval(uint32_t *out)
-{
-	*out = interval;
-	return true;
-}
-
 #pragma code_seg(".text$00932CB8")
-bool cRZCallbackTimer::StartPeriodic(uint32_t newInterval, cIGZUnknown *obj)
+bool cRZCallbackTimer::StartPeriodic(uint32_t newPeriod, cIGZUnknown *obj)
 {
 	if (!running && func)
 	{
@@ -191,10 +151,10 @@ bool cRZCallbackTimer::StartPeriodic(uint32_t newInterval, cIGZUnknown *obj)
 			obj->AddRef();
 			userObj = obj;
 		}
-		if (newInterval)
-			interval = newInterval;
+		if (newPeriod)
+			period = newPeriod;
 		running = true;
-		handle = scheduler->Schedule((TimerFunc)OnTimer, this, interval, 0, 0);
+		handle = scheduler->Schedule((TimerFunc)OnTimer, this, period, 0, 0);
 		if (!handle)
 		{
 			running = false;
@@ -214,7 +174,7 @@ bool cRZCallbackTimer::StartOneShot(uint32_t delay, cIGZUnknown *obj)
 	if (!running && func)
 	{
 		if (!delay)
-			delay = interval;
+			delay = period;
 		if (obj)
 		{
 			obj->AddRef();

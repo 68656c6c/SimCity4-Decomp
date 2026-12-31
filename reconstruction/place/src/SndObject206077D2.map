@@ -22,5 +22,5 @@ R ?GetDataSize@?$tSndValue@M$0KLMHIHAI@@@UBEIXZ
 R ?Compare@?$tSndValue@M$0KLMHIHAI@@@UBEHABVcSndValue@@@Z
 R ?Compare2@?$tSndValue@M$0KLMHIHAI@@@UBEHABVcSndValue@@@Z
 R ??_G?$tSndValue@M$0KLMHIHAI@@@UAEPAXI@Z
-R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEPAVcSndValue@@PAX@Z
-R ?CloneInto@?$tSndValue@M$0KLMHIHAI@@@UBEPAVcSndValue@@PAX@Z
+R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEXPAX@Z
+R ?CloneInto@?$tSndValue@M$0KLMHIHAI@@@UBEXPAX@Z

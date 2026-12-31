@@ -1,5 +1,5 @@
 // flags: o1
-// cClass5C1CF5A3 (name not known; class ID 0x5C1CF5A3, vtable 0x00AD4818,
+// cFreshScore (name not known; class ID 0x5C1CF5A3, vtable 0x00AD4818,
 // 0x4048 bytes): the data record behind a cClass3C1CF59E (see
 // w3_3c1cf59e.cpp): settings and a 64x64 grid of cell data
 // (cClass7DD9C9F2), read as text from a cIGZFile or a file path and parsed
@@ -12,26 +12,21 @@
 
 #include <string.h>
 #include "cRZFile.h"
+#include "cI5C1CF5A3.h"
 
 class cClass7DD9C9F2;
 
-class cI5C1CF5A3 : public cIGZUnknown
+class cFreshScore : public cI5C1CF5A3
 {
 public:
-	virtual cClass7DD9C9F2 *GetCellData(int32_t x, int32_t y, uint32_t) = 0;
-};
-
-class cClass5C1CF5A3 : public cI5C1CF5A3
-{
-public:
-	cClass5C1CF5A3();
+	cFreshScore();
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual cClass7DD9C9F2 *GetCellData(int32_t x, int32_t y, uint32_t);
-	virtual ~cClass5C1CF5A3();
+	virtual ~cFreshScore();
 
-	bool Read(cIGZFile &file);           // 0x00946A79
+	bool LoadScore(cIGZFile &file);           // 0x00946A79
 	bool Load(cRZString path);           // 0x00946B30
 	bool Parse(const cRZString &text);   // 0x00946039
 	static bool IsHexId(const cIGZString &text);   // 0x00945F38
@@ -65,7 +60,7 @@ public:
 };
 
 #pragma code_seg(".text$0094585F")
-cClass5C1CF5A3::cClass5C1CF5A3()
+cFreshScore::cFreshScore()
 	: refCount(0), volume(0x400), snap(0), value10(0), value14(4), value18(0), value1C(0),
 	  radiusX(2), radiusY(2), width(4), height(4), value30(0x78), value34(8),
 	  value38(1), value3C(1), x(0), y(0)
@@ -76,7 +71,7 @@ cClass5C1CF5A3::cClass5C1CF5A3()
 }
 
 #pragma code_seg(".text$00945FC4")
-cClass5C1CF5A3::~cClass5C1CF5A3()
+cFreshScore::~cFreshScore()
 {
 	for (int32_t i = 0; i < 64; i++)
 	{
@@ -90,7 +85,7 @@ cClass5C1CF5A3::~cClass5C1CF5A3()
 }
 
 #pragma code_seg(".text$009457AF")
-uint32_t cClass5C1CF5A3::Release()
+uint32_t cFreshScore::Release()
 {
 	if (refCount <= 1)
 	{
@@ -101,13 +96,13 @@ uint32_t cClass5C1CF5A3::Release()
 }
 
 #pragma code_seg(".text$009458C4")
-cClass7DD9C9F2 *cClass5C1CF5A3::GetCellData(int32_t cellX, int32_t cellY, uint32_t)
+cClass7DD9C9F2 *cFreshScore::GetCellData(int32_t cellX, int32_t cellY, uint32_t)
 {
 	return cells[cellX][cellY];
 }
 
 #pragma code_seg(".text$00946A79")
-bool cClass5C1CF5A3::Read(cIGZFile &file)
+bool cFreshScore::LoadScore(cIGZFile &file)
 {
 	cRZString text;
 	uint32_t length = file.Length();

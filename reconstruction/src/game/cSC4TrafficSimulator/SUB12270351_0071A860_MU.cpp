@@ -9,6 +9,8 @@
 #include "cIGZAllocatorService.h"
 #include "cIGZFramework.h"
 #include "cISC4City.h"
+#include "tCellPoint.h"
+#include "cCellRect.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_0071A860 { cIGZAllocatorService *p; ~AllocHold_0071A860(); };   // 0x411870
@@ -111,14 +113,6 @@ public:
 
 typedef std::list<cISC4Occupant_0071A860 *, ListAlloc_0071A860<cISC4Occupant_0071A860 *> > tOccupantList_0071A860;
 
-struct tCellPoint_0071A860
-{
-	tCellPoint_0071A860() {}
-	tCellPoint_0071A860(int newX, int newZ) : x(newX), z(newZ) {}
-	int x;
-	int z;
-};
-
 class cISC4OccupantManager_0071A860
 {
 public:
@@ -133,7 +127,7 @@ public:
 	virtual void vfn_0x80_0071A860(); virtual void vfn_0x84_0071A860(); virtual void vfn_0x88_0071A860(); virtual void vfn_0x8C_0071A860();
 	virtual void vfn_0x90_0071A860(); virtual void vfn_0x94_0071A860(); virtual void vfn_0x98_0071A860(); virtual void vfn_0x9C_0071A860();
 	virtual void vfn_0xA0_0071A860();
-	virtual void GetOccupants(tOccupantList_0071A860 *occupants, const tCellPoint_0071A860 &minCell, const tCellPoint_0071A860 &maxCell, uint32_t type, int unknown);   // +0xA4
+	virtual void GetOccupants(tOccupantList_0071A860 *occupants, const tCellPoint &minCell, const tCellPoint &maxCell, uint32_t type, int unknown);   // +0xA4
 };
 
 extern cISC4OccupantManager_0071A860 *gOccupantManager_0071A860;      // 00B43D0C
@@ -172,12 +166,6 @@ struct tPieceInfo_0071A860                                   // 0x34 bytes, cons
 };
 
 typedef std::hash_map<unsigned long, tPieceInfo_0071A860> tPieceMap_0071A860;
-
-struct cCellRect_0071A860
-{
-	int left, top, right, bottom;
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-};
 
 struct tTravelCost_0071A860
 {
@@ -264,14 +252,14 @@ public:
 	std::list<tExtraLink_0071A860> extraLinks;                       // +0x104
 	char pad_0x108[0x178 - 0x108];
 	std::hash_map<unsigned long, tCellTraffic_0071A860> cellTraffic; // +0x178, see 0x007110B0
-	cCellRect_0071A860 bounds;                                       // +0x18c
+	cCellRect bounds;                                       // +0x18c
 	char pad_0x19c[0x704 - 0x19c];
 	cISC4NetworkLots_0071A860 *networkLots;                          // +0x704
 	char pad_0x708[0x70c - 0x708];
 	tPieceMap_0071A860 pieces;                                       // +0x70c
 	char pad_0x720[0x81c - 0x720];
 	bool hasChangedArea;                                    // +0x81c
-	cCellRect_0071A860 changedArea;                                  // +0x820
+	cCellRect changedArea;                                  // +0x820
 	char pad_0x830[0x881 - 0x830];
 	bool field_0x881;
 	char pad_0x882[0x888 - 0x882];
@@ -306,8 +294,8 @@ inline void cSC4TrafficSimulator_0071A860::AddChangedArea(int x1, int z1, int x2
 void cSC4TrafficSimulator_0071A860::UpdateNetworkMap(int x1, int z1, int x2, int z2)
 {
 	int x, z;
-	tCellPoint_0071A860 minCell;
-	tCellPoint_0071A860 maxCell;
+	tCellPoint minCell;
+	tCellPoint maxCell;
 	minCell.x = std::max(x1 - 2, 0);
 	minCell.z = std::max(z1 - 2, 0);
 	maxCell.x = std::min(x2 + 2, lastX);

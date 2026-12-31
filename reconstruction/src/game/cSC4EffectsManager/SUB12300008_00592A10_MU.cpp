@@ -12,6 +12,7 @@
 #include "cISC4PropOccupantVisualEffect.h"
 #include "cISC4View3DWin.h"
 #include "cISC4VisualEffect.h"
+#include "cGZPersistResourceKey.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -72,7 +73,6 @@ public:
 };
 struct cLockable_00592A10 { V1 V1 V1 virtual void Lock(); virtual void Unlock(); };   // +0x0c, +0x10
 struct cEffectResource_00592A10 : cIGZUnknown { V1 V1 virtual void Apply(cLockable_00592A10 *target); };   // +0x14
-struct cGZPersistResourceKey { unsigned type, group, instance; cGZPersistResourceKey(unsigned t, unsigned g, unsigned i) : type(t), group(g), instance(i) {} };
 struct cEffectReplay_00592A10 { V1 virtual void Toggle(); };   // +0x04
 struct cEffectFile_00592A10 { V4 V4 virtual bool IsRecording(); V1 virtual const char *GetFileName(); };   // +0x20, +0x28
 class cSC4EffectMaps { public: void ClearMaps(); };   // 0x586700

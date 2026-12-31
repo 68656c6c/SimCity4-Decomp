@@ -19,6 +19,8 @@
 #include "cIGZWinMgr.h"
 #include "cRZTimer.h"
 #include "models/RZSysServPtr.h"
+#include "cIGZSpinnerFont.h"
+#include "cIGZSpinnerImage.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -26,7 +28,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -51,42 +52,14 @@ struct cFontColor_009C4BFE
 	uint32_t value;
 };
 
-class cIGZSpinnerImage_009C4BFE : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual int32_t GetWidth() = 0;    // slot 9
-	virtual int32_t GetHeight() = 0;   // slot 10
-	virtual void GetRect_009C4BFE(cRZRect *rect) = 0;   // slot 11
-};
-
-class cIGZSpinnerFont_009C4BFE : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
-	virtual void Unused33() = 0; virtual void Unused34() = 0; virtual void Unused35() = 0;
-	virtual void Unused36() = 0;
-	virtual int32_t CharHeight(void *buffer, uint32_t length) = 0;   // slot 37
-};
-
 // (the draw service: slot 5 looks up a font by ID)
 class cIGZFontService_009C4BFE : public cIGZUnknown
 {
 public:
 	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZSpinnerFont_009C4BFE *GetFont(uint32_t id) = 0;   // slot 5
+	virtual cIGZSpinnerFont *GetFont(uint32_t id) = 0;   // slot 5
 	virtual void Unused06() = 0;
-	virtual cIGZSpinnerImage_009C4BFE *GetImage(uint32_t id) = 0;   // slot 7
+	virtual cIGZSpinnerImage *GetImage(uint32_t id) = 0;   // slot 7
 };
 
 cIGZFontService_009C4BFE *RZGetFontService_009C4BFE();   // 0x00913C72 (the draw service)
@@ -97,7 +70,6 @@ class cRZAutoRefCountA_009C4BFE : public cRZAutoRefCount<T>
 public:
 	cRZAutoRefCountA_009C4BFE &Assign(T *obj);   // 0x005447B0 (shared by all instances)
 };
-
 
 class cIGZWinSpinner_009C4BFE : public cIGZUnknown
 {
@@ -113,12 +85,12 @@ public:
 	virtual bool GetMinMax(int32_t *min, int32_t *max) = 0;
 	virtual bool SetStepSize_009C4BFE(int32_t value) = 0;
 	virtual bool GetStepSize_009C4BFE(int32_t *value) = 0;
-	virtual bool SetImage(cIGZSpinnerImage_009C4BFE *image, const cRZRect *area) = 0;   // 14
-	virtual bool SetButtonImage_009C4BFE(cIGZSpinnerImage_009C4BFE *image) = 0;
-	virtual bool GetButtonImage_009C4BFE(cIGZSpinnerImage_009C4BFE **image) = 0;
+	virtual bool SetImage(cIGZSpinnerImage *image, const cRZRect *area) = 0;   // 14
+	virtual bool SetButtonImage_009C4BFE(cIGZSpinnerImage *image) = 0;
+	virtual bool GetButtonImage_009C4BFE(cIGZSpinnerImage **image) = 0;
 	virtual bool SetButtonImageArea_009C4BFE(const cRZRect *area) = 0;
 	virtual bool GetButtonImageArea_009C4BFE(cRZRect *area) = 0;
-	virtual bool SetFont_009C4BFE(cIGZSpinnerFont_009C4BFE *font) = 0;             // 19
+	virtual bool SetFont_009C4BFE(cIGZSpinnerFont *font) = 0;             // 19
 	virtual bool SetFontStyle_009C4BFE(uint32_t style) = 0;
 	virtual bool GetFontStyle_009C4BFE(uint32_t *style) = 0;
 	virtual bool SetFontColorRaw_009C4BFE(int32_t index, uint32_t color) = 0;    // 22
@@ -166,12 +138,12 @@ public:
 	virtual bool GetMinMax(int32_t *min, int32_t *max);
 	virtual bool SetStepSize_009C4BFE(int32_t value);
 	virtual bool GetStepSize_009C4BFE(int32_t *value);
-	virtual bool SetImage(cIGZSpinnerImage_009C4BFE *image, const cRZRect *area);
-	virtual bool SetButtonImage_009C4BFE(cIGZSpinnerImage_009C4BFE *image);
-	virtual bool GetButtonImage_009C4BFE(cIGZSpinnerImage_009C4BFE **image);
+	virtual bool SetImage(cIGZSpinnerImage *image, const cRZRect *area);
+	virtual bool SetButtonImage_009C4BFE(cIGZSpinnerImage *image);
+	virtual bool GetButtonImage_009C4BFE(cIGZSpinnerImage **image);
 	virtual bool SetButtonImageArea_009C4BFE(const cRZRect *area);
 	virtual bool GetButtonImageArea_009C4BFE(cRZRect *area);
-	virtual bool SetFont_009C4BFE(cIGZSpinnerFont_009C4BFE *newFont);
+	virtual bool SetFont_009C4BFE(cIGZSpinnerFont *newFont);
 	virtual bool SetFontStyle_009C4BFE(uint32_t style);
 	virtual bool GetFontStyle_009C4BFE(uint32_t *style);
 	virtual bool SetFontColorRaw_009C4BFE(int32_t index, uint32_t color);
@@ -205,13 +177,13 @@ protected:
 	int32_t maxValue;                         // +0x110
 	int32_t value;                            // +0x114
 	int32_t stepSize;                         // +0x118
-	cRZAutoRefCountA_009C4BFE<cIGZSpinnerFont_009C4BFE> font;   // +0x11C
+	cRZAutoRefCountA_009C4BFE<cIGZSpinnerFont> font;   // +0x11C
 	uint32_t fontStyle;                       // +0x120
 	int16_t lineHeight;                       // +0x124
 	uint8_t textAlignment;                    // +0x126
 	uint8_t unknown127;
 	cFontColor_009C4BFE fontColors[3];                 // +0x128
-	cRZAutoRefCountA_009C4BFE<cIGZSpinnerImage_009C4BFE> buttonImage;   // +0x134
+	cRZAutoRefCountA_009C4BFE<cIGZSpinnerImage> buttonImage;   // +0x134
 	cRZRect buttonImageArea;                  // +0x138
 	int16_t unknown148;
 	int16_t unknown14A;
@@ -313,7 +285,7 @@ bool cGZWinSpinner_009C4BFE::Init()
     }
     if (svc && !font && spinnerType != 0)
     {
-        cIGZSpinnerFont_009C4BFE *f = svc->GetFont(fontStyle);
+        cIGZSpinnerFont *f = svc->GetFont(fontStyle);
         if (!f)
         {
             f = svc->GetFont(0x68963C4C);

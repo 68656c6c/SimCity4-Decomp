@@ -8,14 +8,8 @@ template <int N> struct SlotIdx_00875B2E {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx_00875B2E<N>) = 0; };
 template <> struct Fill<0> {};
 
-struct cIGZUnknownLike_00875B2E
-{
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 
-struct cIListener_00875B2E : public cIGZUnknownLike_00875B2E
+struct cIListener_00875B2E : public cIGZUnknown
 {
 	virtual void vfn_0x0C() = 0;
 };
@@ -47,8 +41,8 @@ struct cDriverServicePtr_00875B2E
 cIGZCOM *GZCOM();          // 0x0090DDF1
 cISoundService_00875B2E *RZGetTESvcB_00875B2E();   // 0x00913C9E
 
-extern cIGZUnknownLike_00875B2E *gSnd91A0_00875B2E;   // 0x00B540A0
-extern cIGZUnknownLike_00875B2E *gSnd91A4_00875B2E;   // 0x00B540A4
+extern cIGZUnknown *gSnd91A0_00875B2E;   // 0x00B540A0
+extern cIGZUnknown *gSnd91A4_00875B2E;   // 0x00B540A4
 
 struct B0L91_00875B2E
 {
@@ -103,7 +97,7 @@ bool cSndL91_00875B2E::Init()
 		listener->vfn_0x0C();
 		void *queried = 0;
 		listener->QueryInterface(0x5B30E7B3, &queried);
-		gSnd91A0_00875B2E = static_cast<cIGZUnknownLike_00875B2E *>(queried);
+		gSnd91A0_00875B2E = static_cast<cIGZUnknown *>(queried);
 	}
 	{
 		cSoundServicePtr_00875B2E soundService;

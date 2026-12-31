@@ -1,9 +1,11 @@
 // flags: o1
-// cHtmlCtx (name inferred): the HTML layout context (rectangles, a line
+// cHTMLDrawContext (name inferred): the HTML layout context (rectangles, a line
 // cursor, a list of cells being laid out on the current line, and two stacks).
 #include <list>
 #include <vector>
 #include "gzcom.h"
+#include "sLineEntry.h"
+#include "sYEntry.h"
 
 struct cRZRect
 {
@@ -26,21 +28,12 @@ public:
 	virtual bool IsDone();                                 // slot 4
 };
 
-struct sLineEntry   // 16 bytes
+struct cHTMLDrawContext
 {
-	bool flag; int y; int a; int b;
-};
-struct sYEntry      // 8 bytes
-{
-	int y; int v;
-};
-
-struct cHtmlCtx
-{
-	void ToLocal(const cRZRect *in, cRZRect *out);      // 0x008FDEEC
+	void DocumentRectToScreenRect(const cRZRect *in, cRZRect *out);      // 0x008FDEEC
 	bool Test(const cRZRect *area, bool flag);           // 0x008FDF3C
-	void ToScreen(const cRZRect *in, cRZRect *out);     // 0x008FDF8C
-	void Op62();                                        // 0x008FDE62
+	void ScreenRectToDocumentRect(const cRZRect *in, cRZRect *out);     // 0x008FDF8C
+	void InitForFreshPainting();                                        // 0x008FDE62
 	void ToOrigin(int x, int y, int *ox, int *oy);      // 0x008FDE3F
 	bool F8FE00E();                                     // 0x008FE00E
 	bool F8FE029();                                     // 0x008FE029
@@ -48,13 +41,13 @@ struct cHtmlCtx
 	void Op116(int dy);                                 // 0x008FE116
 	void Op183();                                       // 0x008FE183
 	void F8FE19F();                                     // 0x008FE19F
-	cHtmlCtx();                                         // 0x008FE2C6
-	~cHtmlCtx();                                        // 0x008FB68A
+	cHTMLDrawContext();                                         // 0x008FE2C6
+	~cHTMLDrawContext();                                        // 0x008FB68A
 	void F8FE492(cHtmlCell *c);                         // 0x008FE492
 	void Op515(int v, int limit);                       // 0x008FE515
 	void Op54E(int v, int limit);                       // 0x008FE54E
 	void Op579(int v);                                  // 0x008FE579
-	void Op1BB(bool force);                             // 0x008FE1BB
+	void RenderLineElements(bool force);                             // 0x008FE1BB
 
 	int pad00;
 	int pad04;
@@ -75,7 +68,7 @@ struct cHtmlCtx
 };
 
 #pragma code_seg(".text$008FDE62")
-void cHtmlCtx::Op62()
+void cHTMLDrawContext::InitForFreshPainting()
 {
 	int y = r0.top - r1.top;
 	int x = r0.left;
@@ -91,7 +84,7 @@ void cHtmlCtx::Op62()
 }
 
 #pragma code_seg(".text$008FDF3C")
-bool cHtmlCtx::Test(const cRZRect *area, bool flag)
+bool cHTMLDrawContext::Test(const cRZRect *area, bool flag)
 {
 	cRZRect r = *area;
 	bool res = r.F79DD60(&r, &r1);
@@ -101,19 +94,19 @@ bool cHtmlCtx::Test(const cRZRect *area, bool flag)
 }
 
 #pragma code_seg(".text$008FE00E")
-bool cHtmlCtx::F8FE00E()
+bool cHTMLDrawContext::F8FE00E()
 {
 	return v50.empty() || v50.back().y >= 0x3fffffff;
 }
 
 #pragma code_seg(".text$008FE029")
-bool cHtmlCtx::F8FE029()
+bool cHTMLDrawContext::F8FE029()
 {
 	return v5c.empty() || v5c.back().y >= 0x3fffffff;
 }
 
 #pragma code_seg(".text$008FE044")
-bool cHtmlCtx::F8FE044(int *width)
+bool cHTMLDrawContext::F8FE044(int *width)
 {
 	*width = f48 - f40;
 	std::list<cHtmlCell *>::iterator end = cells.end();
@@ -143,7 +136,7 @@ bool cHtmlCtx::F8FE044(int *width)
 }
 
 #pragma code_seg(".text$008FE116")
-void cHtmlCtx::Op116(int dy)
+void cHTMLDrawContext::Op116(int dy)
 {
 	cursorY += dy;
 	f2c = 0;
@@ -169,7 +162,7 @@ void cHtmlCtx::Op116(int dy)
 }
 
 #pragma code_seg(".text$008FE183")
-void cHtmlCtx::Op183()
+void cHTMLDrawContext::Op183()
 {
 	if (!v50.empty())
 	{
@@ -180,7 +173,7 @@ void cHtmlCtx::Op183()
 }
 
 #pragma code_seg(".text$008FE19F")
-void cHtmlCtx::F8FE19F()
+void cHTMLDrawContext::F8FE19F()
 {
 	int w;
 	F8FE044(&w);
@@ -188,7 +181,7 @@ void cHtmlCtx::F8FE19F()
 }
 
 #pragma code_seg(".text$008FE1BB")
-void cHtmlCtx::Op1BB(bool force)
+void cHTMLDrawContext::RenderLineElements(bool force)
 {
 	while (!cells.empty())
 	{
@@ -239,27 +232,27 @@ void cHtmlCtx::Op1BB(bool force)
 }
 
 #pragma code_seg(".text$008FE2C6")
-cHtmlCtx::cHtmlCtx() : pad00(0), pad08(0), f2c(0), f30(0), f34(0), cursorY(0), f3c(0), f40(0), f48(0)
+cHTMLDrawContext::cHTMLDrawContext() : pad00(0), pad08(0), f2c(0), f30(0), f34(0), cursorY(0), f3c(0), f40(0), f48(0)
 {
 	r0.left = 0; r0.top = 0; r0.right = 0; r0.bottom = 0;
 	r1.left = 0; r1.top = 0; r1.right = 0; r1.bottom = 0;
 }
 
 #pragma code_seg(".text$008FE492")
-void cHtmlCtx::F8FE492(cHtmlCell *c)
+void cHTMLDrawContext::F8FE492(cHtmlCell *c)
 {
 	if (!cells.empty())
 	{
 		int a = c->Align();
 		if (cells.back()->Align() != a)
-			Op1BB(true);
+			RenderLineElements(true);
 	}
 	cells.push_back(c);
-	Op1BB(false);
+	RenderLineElements(false);
 }
 
 #pragma code_seg(".text$008FE515")
-void cHtmlCtx::Op515(int v, int limit)
+void cHTMLDrawContext::Op515(int v, int limit)
 {
 	sLineEntry e;
 	e.flag = true;
@@ -272,7 +265,7 @@ void cHtmlCtx::Op515(int v, int limit)
 }
 
 #pragma code_seg(".text$008FE54E")
-void cHtmlCtx::Op54E(int v, int limit)
+void cHTMLDrawContext::Op54E(int v, int limit)
 {
 	sYEntry e;
 	e.y = limit;
@@ -282,7 +275,7 @@ void cHtmlCtx::Op54E(int v, int limit)
 }
 
 #pragma code_seg(".text$008FE579")
-void cHtmlCtx::Op579(int v)
+void cHTMLDrawContext::Op579(int v)
 {
 	sLineEntry e;
 	e.flag = false;
@@ -294,14 +287,14 @@ void cHtmlCtx::Op579(int v)
 }
 
 #pragma code_seg(".text$008FDE3F")
-void cHtmlCtx::ToOrigin(int x, int y, int *ox, int *oy)
+void cHTMLDrawContext::ToOrigin(int x, int y, int *ox, int *oy)
 {
 	*ox = r0.left - r1.left + x;
 	*oy = r0.top - r1.top + y;
 }
 
 #pragma code_seg(".text$008FB68A")
-cHtmlCtx::~cHtmlCtx()
+cHTMLDrawContext::~cHTMLDrawContext()
 {
 }
 

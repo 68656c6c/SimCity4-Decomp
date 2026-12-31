@@ -7,16 +7,8 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "sCacheBuf.h"
 extern "C" long __cdecl time(long *t);
-
-struct sCacheBuf_008FD998
-{
-	sCacheBuf_008FD998(char *d, unsigned n) { refs = 0; data = d; size = n; }
-	char *data;
-	unsigned size;
-	unsigned short refs;
-	unsigned Release();   // 0x008FC3C3
-};
 
 struct sCacheHash_008FD998
 {
@@ -35,17 +27,17 @@ struct sCacheEntry_008FD998
 	sCacheEntry_008FD998 &operator=(const sCacheEntry_008FD998 &o);  // 0x008FCD0A
 
 	cRZString name;
-	sCacheBuf_008FD998 *buf;
+	sCacheBuf *buf;
 	int a18, a1c, a20, a24, a28, a2c;
 };
 #include <hash_map>
 typedef std::hash_map<cRZString, sCacheEntry_008FD998, sCacheHash_008FD998, sCacheEq_008FD998> tCacheMap_008FD998;
 
 // the browser's disk cache ("Maxis Network Cache\"; vtable 0x00ACD418, names inferred)
-class cNetCache_008FD998
+class NetworkFileCache_008FD998
 {
 public:
-	virtual ~cNetCache_008FD998();                               // slot 0
+	virtual ~NetworkFileCache_008FD998();                               // slot 0
 	virtual bool Init();                                // slot 1
 	virtual bool Shutdown();                            // slot 2   0x008FD3D9
 	virtual void V3_008FD998();
@@ -70,10 +62,10 @@ public:
 	virtual void GetTimeNow_008FD998();                                           // slot 22
 	virtual bool AddNewCachedDataFromBuffer(const cRZString &key, const void *data, unsigned long size, bool copyData, bool flag, long ttl);   // slot 23  0x008FD998
 	virtual bool AddNewCachedData_008FD998(const cRZString &key, const cRZString &path, bool copyIntoCache, bool flag, long ttl);   // slot 24
-	virtual bool Drop_008FD998(const cRZString &key);                             // slot 25  0x008FD69C
-	virtual bool MakeName_008FD998(const cRZString &key, cRZString &outName);    // slot 26  0x008FCD49
+	virtual bool RemoveCachedData_008FD998(const cRZString &key);                             // slot 25  0x008FD69C
+	virtual bool GetNewCacheFileName_008FD998(const cRZString &key, cRZString &outName);    // slot 26  0x008FCD49
 
-	bool RemoveFile_008FD998(const sCacheEntry_008FD998 &e);   // 0x008FC669
+	bool RemoveCachedFile_008FD998(const sCacheEntry_008FD998 &e);   // 0x008FC669
 	void PurgeExpired_008FD998();                     // 0x008FD258
 	int FileSize_008FD998(const cRZString *name);     // 0x008FC887
 
@@ -87,7 +79,7 @@ public:
 };
 
 #pragma code_seg(".text$008FD998")
-bool cNetCache_008FD998::AddNewCachedDataFromBuffer(const cRZString &key, const void *data, unsigned long size, bool copyData, bool flag, long ttl)
+bool NetworkFileCache_008FD998::AddNewCachedDataFromBuffer(const cRZString &key, const void *data, unsigned long size, bool copyData, bool flag, long ttl)
 {
 	bool ok = false;
 	if (key.size() == 0)
@@ -101,13 +93,13 @@ bool cNetCache_008FD998::AddNewCachedDataFromBuffer(const cRZString &key, const 
 		sCacheEntry_008FD998 &old = it->second;
 		if (old.buf)
 			old.buf->Release();
-		RemoveFile_008FD998(old);
+		RemoveCachedFile_008FD998(old);
 		map.erase(it);
 	}
 	if (data && size)
 	{
 		sCacheEntry_008FD998 entry;
-		sCacheBuf_008FD998 *buf = new sCacheBuf_008FD998((char *)data, size);
+		sCacheBuf *buf = new sCacheBuf((char *)data, size);
 		buf->refs++;
 		entry.buf = buf;
 		entry.a18 = size;

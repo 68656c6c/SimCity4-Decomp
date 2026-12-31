@@ -8,13 +8,8 @@
 #include "cS3DVector3.h"
 #include "cS3DVector2.h"
 #include "cISC43DRender.h"
+#include "cOverlayTexture.h"
 
-class cOverlayTexture_0073C0D0
-{
-public:
-	void AddRef();                                   // 0x004664A0
-	void Release();                                  // 0x008090E0
-};
 extern const float DAT_00b4b3c8_0073C0D0;                     // fill value of an unset vector component
 
 // by value: the binary copies each component to a slot of its own before min and max compare references
@@ -96,7 +91,7 @@ struct tOverlay_0073C0D0                                      // 0xB4 bytes
 	cS3DMatrix4_0073C0D0 atlasTransform;                      // +0x5c
 	float alpha;                                     // +0x9c
 	float color[3];                                  // +0xa0
-	cRZAutoRefCount<cOverlayTexture_0073C0D0> texture;        // +0xac
+	cRZAutoRefCount<cOverlayTexture> texture;        // +0xac
 	cRZAutoRefCount<cIGZUnknown> resource;     // +0xb0
 };
 struct tDecal_0073C0D0                                        // 0x30 bytes
@@ -136,10 +131,10 @@ class cSTEOverlayManager_0073C0D0
 public:
 	virtual void vfn_0x00() = 0;
 	// flags 8 marks a shadow
-	int AddStaticOverlay(cOverlayTexture_0073C0D0 *texture, const cRZRect &cells, const cS3DMatrix4_0073C0D0 &transform, tOverlayFlags_0073C0D0 flags);   // 0x0073B8A0
+	int AddStaticOverlay(cOverlayTexture *texture, const cRZRect &cells, const cS3DMatrix4_0073C0D0 &transform, tOverlayFlags_0073C0D0 flags);   // 0x0073B8A0
 	void GetShadowCells(const cS3DVector3 &lightDirection, int vertexCount, const cS3DVector3 *vertices,
 	                    const cS3DBox3_0073C0D0 &bounds, cRZRect &cells);                          // 0x007354E0
-	int AddShadow(cOverlayTexture_0073C0D0 *texture, int vertexCount, const cS3DVector3 *vertices, const cS3DVector2 *textureCoords,
+	int AddShadow(cOverlayTexture *texture, int vertexCount, const cS3DVector3 *vertices, const cS3DVector2 *textureCoords,
 	              const cS3DBox3_0073C0D0 &bounds, int arg6);
 
 	char pad_0x04[0x15 - 4];
@@ -158,7 +153,7 @@ public:
 };
 
 #pragma code_seg(".text$0073C0D0")
-int cSTEOverlayManager_0073C0D0::AddShadow(cOverlayTexture_0073C0D0 *texture, int vertexCount, const cS3DVector3 *vertices,
+int cSTEOverlayManager_0073C0D0::AddShadow(cOverlayTexture *texture, int vertexCount, const cS3DVector3 *vertices,
                                   const cS3DVector2 *textureCoords, const cS3DBox3_0073C0D0 &bounds, int arg6)
 {
 	if (!shadowsEnabled)

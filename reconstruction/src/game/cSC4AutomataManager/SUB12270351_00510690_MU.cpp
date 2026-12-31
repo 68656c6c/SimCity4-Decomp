@@ -2,18 +2,11 @@
 #include "cIGZCOM.h"
 #include "cISC4City.h"
 #include "cISC4CitySituationManager.h"
+#include "cISCPropertyHolder.h"
 //@@block 00510690
 #define V4_00510690(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
 struct ResourceKey_00510690 { uint32_t type, group, instance; };
-
-class cISCPropertyHolder_00510690
-{
-public:
-    V4_00510690(0) V4_00510690(1) V4_00510690(2)
-    virtual void vfn_0x30_00510690(); virtual void vfn_0x34_00510690();
-    virtual bool AddProperty(uint32_t id, const cRZVariant *value, bool notify);
-};
 
 class cSC4OccupantGroupTemplate_00510690
 {
@@ -64,7 +57,7 @@ class cISC4Occupant_00510690
 {
 public:
     V4_00510690(0) virtual void vfn_0x10_00510690(); virtual void vfn_0x14_00510690();
-    virtual cISCPropertyHolder_00510690 *AsPropertyHolder();
+    virtual cISCPropertyHolder *AsPropertyHolder();
 private:
     char pad_0x04[0x20 - 8];
 };
@@ -156,7 +149,7 @@ cSC4Automaton_00510690 *cSC4AutomataManager_00510690::CreateAutomatonInternal(ui
             automaton->SetModelKey(exemplar->modelKey);
         if (exemplar)
         {
-            cISCPropertyHolder_00510690 *properties = automaton->AsPropertyHolder();
+            cISCPropertyHolder *properties = automaton->AsPropertyHolder();
             automaton->SetDefaultExemplar(exemplar->exemplar);
             cRZVariant groups;
             groups.RefUint32(exemplar->occupantGroups, exemplar->occupantGroupCount);

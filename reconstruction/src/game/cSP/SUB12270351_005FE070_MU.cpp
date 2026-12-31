@@ -5,12 +5,8 @@
 #include "cISCResExemplar.h"
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cGZPersistResourceKey.h"
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
 // 0x28 bytes, constructor at 0x0067E360; the meaning of the two calls is inferred
 struct cResourceFactory_005FE070 : cIGZUnknown
 {

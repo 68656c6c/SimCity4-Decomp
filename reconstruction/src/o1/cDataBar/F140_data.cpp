@@ -7,6 +7,7 @@
 #include <vector>
 #include <new>
 #include "cRZString.h"
+#include "cElemB.h"
 
 struct cElemA
 {
@@ -17,17 +18,6 @@ struct cElemA
 	int32_t i10;
 	cRZString s;   // +0x14
 	cElemA &operator=(const cElemA &o);   // 0x009BAA81
-};
-
-struct cElemB
-{
-	uint8_t b0;
-	int32_t i4;
-	uint8_t b8;
-	int32_t iC;
-	int32_t i10;
-	cRZString s;   // +0x14
-	cElemB &operator=(const cElemB &o);   // 0x009B9F6B
 };
 
 struct cElemC
@@ -98,7 +88,6 @@ struct cRowsVecB2
 	void *start, *finish, *eos;
 	void Resize(uint32_t n);   // 0x009BABDB
 };
-
 
 extern cElemC *gDefaultsC;   // 0x00BAC080
 extern cElemA *gDefaultsA;   // 0x00BAC068

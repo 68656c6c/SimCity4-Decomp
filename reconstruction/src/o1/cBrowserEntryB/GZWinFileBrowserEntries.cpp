@@ -18,6 +18,7 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
+#include "cBrowserString.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -25,7 +26,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -43,13 +43,6 @@ public:
 // ---- small record types of the file browser (names inferred; the original
 // builds each string with the game-code copy of cRZString's constructor at
 // 0x00578390 and destroys it with the library destructor).
-
-struct cBrowserString
-{
-	uint8_t data[0x14];
-	void Construct();   // 0x00578390
-	void Destroy() { reinterpret_cast<cRZString *>(this)->cRZString::~cRZString(); }
-};
 
 struct cBrowserEntryA
 {

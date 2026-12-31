@@ -1,19 +1,13 @@
+#include "gzcom.h"
 // @place 0043D590 ??_G?$tObject_0043D590@$0A@@@UAEPAXI@Z
-class cIUnknown_0043D590
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
 
 struct tAutoPtr_0043D590
 {
 	tAutoPtr_0043D590() : object(0) {}
 	~tAutoPtr_0043D590() { if (object) object->Release(); }
-	tAutoPtr_0043D590 &operator=(cIUnknown_0043D590 *other)
+	tAutoPtr_0043D590 &operator=(cIGZUnknown *other)
 	{
-		cIUnknown_0043D590 *old = object;
+		cIGZUnknown *old = object;
 		if (other != old)
 		{
 			if (other)
@@ -24,7 +18,7 @@ struct tAutoPtr_0043D590
 		}
 		return *this;
 	}
-	cIUnknown_0043D590 *object;
+	cIGZUnknown *object;
 };
 
 class __declspec(novtable) cInterfaceA_0043D590

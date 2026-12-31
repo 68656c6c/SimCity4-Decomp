@@ -13,6 +13,8 @@
 #include "cIGZCOM.h"
 #include "cIGZOStream.h"
 #include "cIGZPersistResource.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistSurveyorWriter.h"
 
 class cIGZPersistResource2;
 
@@ -47,8 +49,6 @@ struct cGZPersistTypeInfo
 	uint32_t data;
 };
 
-class cIGZPersistWriter;
-
 class cIGZPersistSerializable2 : public cIGZUnknown
 {
 public:
@@ -67,13 +67,6 @@ public:
 	virtual void Slot10() = 0;                             // +0x28
 };
 
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
 class cIGZPersistSerializableReferent;
 
 class cIGZPersistResource2 : public cIGZPersistSerializable2
@@ -88,51 +81,6 @@ public:
 };
 
 cIGZCOM *GZCOM();   // 0x0090DDF1
-
-class __declspec(novtable) cIGZPersistWriter : public cIGZUnknown
-{
-public:
-	virtual void WriteRoot(cIGZPersistResource2 const *resource, cIGZOStream *stream) = 0;
-	virtual void WriteBool(char const *name, bool value) = 0;
-	virtual void WriteSint8(char const *name, int8_t value) = 0;
-	virtual void WriteUint8(char const *name, uint8_t value) = 0;
-	virtual void WriteSint16(char const *name, int16_t value) = 0;
-	virtual void WriteUint16(char const *name, uint16_t value) = 0;
-	virtual void WriteSint32(char const *name, int32_t value) = 0;
-	virtual void WriteUint32(char const *name, uint32_t value) = 0;
-	virtual void WriteFloat32(char const *name, float value) = 0;
-	virtual void WriteFloat64(char const *name, double value) = 0;
-	virtual void WriteBoolArray(char const *name, bool const *array, uint32_t length) = 0;
-	virtual void WriteSint8Array(char const *name, int8_t const *array, uint32_t length) = 0;
-	virtual void WriteUint8Array(char const *name, uint8_t const *array, uint32_t length) = 0;
-	virtual void WriteSint16Array(char const *name, int16_t const *array, uint32_t length) = 0;
-	virtual void WriteUint16Array(char const *name, uint16_t const *array, uint32_t length) = 0;
-	virtual void WriteSint32Array(char const *name, int32_t const *array, uint32_t length) = 0;
-	virtual void WriteUint32Array(char const *name, uint32_t const *array, uint32_t length) = 0;
-	virtual void WriteFloat32Array(char const *name, float const *array, uint32_t length) = 0;
-	virtual void WriteFloat64Array(char const *name, double const *array, uint32_t length) = 0;
-	virtual void WriteString(char const *name, cIGZString const *str) = 0;
-	virtual void WriteString(char const *name, char const *str) = 0;
-	virtual void WriteObject(char const *name, cIGZPersistSerializable2 const *obj) = 0;
-	virtual void WriteObjectRef(char const *name, cIGZPersistSerializableReferent const *obj) = 0;
-	virtual void WriteObjectRef(char const *name, cIGZUnknown const *obj) = 0;
-	virtual void WriteTypeInfo(cGZPersistTypeInfo const &info) = 0;
-	virtual cIGZOStream *OutputStream() = 0;
-};
-
-// (inferred layout: the surveyor collects the object references of one resource)
-class cIGZPersistSurveyorWriter : public cIGZPersistWriter
-{
-public:
-	virtual void Reserved29() = 0;
-	virtual cIGZPersistResource2 *Resource() = 0;                                       // +0x78
-	virtual uint32_t NumDependentResources() = 0;                                       // +0x7C
-	virtual cIGZPersistResource2 *DependentResource(uint32_t index) = 0;                // +0x80
-	virtual uint32_t IndexOfObjectRef(cIGZPersistSerializableReferent const *obj) = 0;  // +0x84
-	virtual uint32_t NumObjectRefs() = 0;                                               // +0x88
-	virtual cIGZPersistSerializableReferent *ObjectRef(uint32_t index) = 0;             // +0x8C
-	virtual uint32_t IndexOfDependentResource(cIGZPersistResource2 *resource) = 0;      // +0x90
-};
 
 // The stack of surveyors is a deque whose constructor (0x0089223D) and
 // destructor (0x00983105) the original did not inline.

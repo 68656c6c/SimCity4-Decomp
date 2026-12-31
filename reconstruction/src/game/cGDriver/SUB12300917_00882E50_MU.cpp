@@ -6,6 +6,8 @@
 // interface (cIGZGDriver is a non-primary base, so its methods take that
 // pointer). The Direct3D device is called through a declared vtable.
 #include "GLDriver.h"
+#include "IDirect3DDevice7.h"
+#include "sStage.h"
 
 namespace nSGLDX7
 {
@@ -25,61 +27,9 @@ using nSGLGL::eGDTextureStageCombineParamType;
 using nSGLGL::eGDTextureStageCombineModeParam;
 
 struct D3DMATERIAL7 { float diffuse[4], ambient[4], specular[4], emissive[4]; float power; };
-struct D3DVIEWPORT7 { uint32_t x, y, width, height; float minZ, maxZ; };
-
-// IDirect3DDevice7 (slots as in the DirectX 7 SDK; stdcall with explicit this)
-class IDirect3DDevice7
-{
-public:
-	virtual long __stdcall QueryInterface(void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-	virtual long __stdcall GetCaps(void *) = 0;
-	virtual long __stdcall EnumTextureFormats(void *, void *) = 0;
-	virtual long __stdcall BeginScene() = 0;
-	virtual long __stdcall EndScene() = 0;
-	virtual long __stdcall GetDirect3D(void **) = 0;
-	virtual long __stdcall SetRenderTarget(void *, uint32_t) = 0;
-	virtual long __stdcall GetRenderTarget(void **) = 0;
-	virtual long __stdcall Clear(uint32_t count, void *rects, uint32_t flags, uint32_t color, float z, uint32_t stencil) = 0;
-	virtual long __stdcall SetTransform(uint32_t type, const float *m) = 0;
-	virtual long __stdcall GetTransform(uint32_t type, float *m) = 0;
-	virtual long __stdcall SetViewport(const D3DVIEWPORT7 *vp) = 0;
-	virtual long __stdcall MultiplyTransform(uint32_t type, const float *m) = 0;
-	virtual long __stdcall GetViewport(D3DVIEWPORT7 *vp) = 0;
-	virtual long __stdcall SetMaterial(const float *material) = 0;
-	virtual long __stdcall GetMaterial(float *material) = 0;
-	virtual long __stdcall SetLight(uint32_t index, const void *light) = 0;
-	virtual long __stdcall GetLight(uint32_t index, void *light) = 0;
-	virtual long __stdcall SetRenderState(uint32_t state, uint32_t value) = 0;
-	virtual long __stdcall GetRenderState(uint32_t state, uint32_t *value) = 0;
-	virtual long __stdcall BeginStateBlock() = 0;
-	virtual long __stdcall EndStateBlock(uint32_t *) = 0;
-	virtual long __stdcall PreLoad(void *) = 0;
-	virtual long __stdcall DrawPrimitive(uint32_t type, uint32_t fvf, void *v, uint32_t count, uint32_t flags) = 0;
-	virtual long __stdcall DrawIndexedPrimitive(uint32_t type, uint32_t fvf, void *v, uint32_t count, uint16_t *idx, uint32_t idxCount, uint32_t flags) = 0;
-	virtual long __stdcall SetClipStatus(void *) = 0;
-	virtual long __stdcall GetClipStatus(void *) = 0;
-	virtual long __stdcall DrawPrimitiveStrided(uint32_t, uint32_t, void *, uint32_t, uint32_t) = 0;
-	virtual long __stdcall DrawIndexedPrimitiveStrided(uint32_t, uint32_t, void *, uint32_t, uint16_t *, uint32_t, uint32_t) = 0;
-	virtual long __stdcall DrawPrimitiveVB(uint32_t, void *, uint32_t, uint32_t, uint32_t) = 0;
-	virtual long __stdcall DrawIndexedPrimitiveVB(uint32_t, void *, uint32_t, uint32_t, uint16_t *, uint32_t, uint32_t) = 0;
-	virtual long __stdcall ComputeSphereVisibility(void *, float *, uint32_t, uint32_t, uint32_t *) = 0;
-	virtual long __stdcall GetTexture(uint32_t stage, void **tex) = 0;
-	virtual long __stdcall SetTexture(uint32_t stage, void *tex) = 0;
-	virtual long __stdcall GetTextureStageState(uint32_t stage, uint32_t type, uint32_t *value) = 0;
-	virtual long __stdcall SetTextureStageState(uint32_t stage, uint32_t type, uint32_t value) = 0;
-	virtual long __stdcall ValidateDevice(uint32_t *) = 0;
-	virtual long __stdcall ApplyStateBlock(uint32_t) = 0;
-	virtual long __stdcall CaptureStateBlock(uint32_t) = 0;
-	virtual long __stdcall DeleteStateBlock(uint32_t) = 0;
-	virtual long __stdcall CreateStateBlock(uint32_t, uint32_t *) = 0;
-	virtual long __stdcall Load(void *, void *, void *, void *, uint32_t) = 0;
-	virtual long __stdcall LightEnable(uint32_t index, int enable) = 0;
-};
 
 // helper objects owned by the driver (only what is used here)
-class cDevState
+class cPrimitiveManager
 {
 public:
 	virtual long QueryInterfaceDS(uint32_t, void **);
@@ -88,29 +38,6 @@ public:
 	long Prepare();                                  // 0x00889DE0
 };
 class cTexMgr;
-
-// one texture stage's cached state (0x80 bytes)
-struct sStage
-{
-	uint8_t dirty;           // +0x00
-	uint8_t enabled;         // +0x01
-	uint8_t flag02;
-	uint8_t pad03;
-	uint32_t texture;        // +0x04
-	uint32_t unknown08;
-	uint32_t wrapS, wrapT, minFilter, magFilter;   // +0x0C (texture parameters)
-	uint32_t texEnvParam;    // +0x1C
-	uint32_t combineChanged; // +0x20
-	uint32_t rgbMode;        // +0x24
-	uint32_t alphaMode;      // +0x28
-	uint32_t rgbSource[3];   // +0x2C
-	uint32_t alphaSource[3]; // +0x38
-	uint32_t rgbOperand[3];  // +0x44
-	uint32_t alphaOperand[3];// +0x50
-	uint32_t rgbScale;       // +0x5C
-	uint32_t alphaScale;     // +0x60
-	uint32_t rest[7];        // +0x64
-};
 
 extern const uint32_t kStencilOp[];      // 0x00AC450C
 
@@ -232,7 +159,7 @@ public:
 protected:
 	IDirect3DDevice7 *GetDevice() const { return dev; }
 	cTexMgr * texMgr;   // +0xC
-	cDevState * devState;   // +0x10
+	cPrimitiveManager * devState;   // +0x10
 	char pad14[0xD8];
 	uint32_t caps;   // +0xEC
 	char padF0[0x10];

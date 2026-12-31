@@ -12,20 +12,12 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZFile.h"
+#include "cMp3Core.h"
 
 extern "C" void __cdecl free(void *);
 extern "C" void *__cdecl malloc(unsigned int);
 
-// the MP3 decoder (0x4A60 bytes; core constructor 0x00A667B4, destructor 0x00A66BBE)
-class cMp3Core_0094A5ED
-{
-public:
-	cMp3Core_0094A5ED();
-	~cMp3Core_0094A5ED();
-	uint8_t data[0x4A60];
-};
-
-class cMp3Decoder_0094A5ED : public cMp3Core_0094A5ED
+class cMp3Decoder_0094A5ED : public cMp3Core
 {
 public:
 	cMp3Decoder_0094A5ED() { Reset(); }

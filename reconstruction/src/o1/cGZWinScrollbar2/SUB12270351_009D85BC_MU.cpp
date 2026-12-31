@@ -20,6 +20,7 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
+#include "cGZWinFolderRow.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -27,7 +28,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -75,41 +75,16 @@ public:
 
 cIGZNameLookupT_009D85BC *GetNameTable_009D85BC();   // 0x00913C72
 
-struct cTabEntryP_009D85BC
-{
-	cRZString text;     // +0
-	int32_t a14;
-	int32_t a18;
-	int32_t a1C;
-	int32_t a20;
-	int32_t id;         // +0x24
-};
-
-struct cEntryListT_009D85BC { void PushBackT_009D85BC(const cTabEntryP_009D85BC &e); void DtorT_009D85BC(); };   // 0x9D7712 is the list dtor
+struct cEntryListT_009D85BC { void PushBackT_009D85BC(const cTabEntryP &e); void DtorT_009D85BC(); };   // 0x9D7712 is the list dtor
 struct cAccListT_009D85BC { void DtorT_009D85BC(); };   // 0x96EDBC (list<cAccelItem*> base dtor)   // list<entry>::push_back, 0x009D7BFF (shared with other lists)
 class cTabsP_009D85BC;
-class cTabsW_009D85BC : public cGZWin
-{
-public:
-	bool InitP_009D85BC();                          // 0x009D6E93
-	bool PlotP_009D85BC();                          // 0x009D72DD
-	bool MouseDownP_009D85BC(int32_t x, int32_t y, uint32_t flags);   // 0x009D6F24
-	cIGZSizedT_009D85BC *objImg;                    // +0xD8
-	uint32_t halfW;                        // +0xDC
-	uint32_t height;                       // +0xE0
-	std::list<cTabEntryP_009D85BC> entries;         // +0xE4
-	uint32_t gap;                          // +0xE8
-	cISelT_009D85BC *objSel;                   // +0xEC
-	int32_t selIndex;                      // +0xF0
-	int32_t tabCount;                      // +0xF4
-};
 
-class cTabsP_009D85BC : public cIGZUnknown, public cTabsW_009D85BC
+class cTabsP_009D85BC : public cIGZUnknown, public cGZWinFolderRow
 {
 public:
 	bool QIP_009D85BC(uint32_t iid, void **out);    // 0x009D6BDF
 	void SetImage_009D85BC(cIGZSizedT_009D85BC *obj);        // 0x009D6C36
-	void DrawTab_009D85BC(cTabEntryP_009D85BC *e, bool sel, bool first, bool last);   // 0x009D6F8A
+	void DrawTab_009D85BC(cTabEntryP *e, bool sel, bool first, bool last);   // 0x009D6F8A
 	bool FitsP_009D85BC(cObjMeasT_009D85BC *obj);            // 0x009D736D
 	bool DistributeP_009D85BC();                    // 0x009D73F8
 	bool AddTabP_009D85BC(cIGZString *text, int32_t id);   // 0x009D7C19
@@ -143,7 +118,7 @@ public:
 	bool InitQ_009D85BC();                          // 0x009D6CF6
 	bool LayoutQ_009D85BC();                        // 0x009D7459
 	bool OnClickQ_009D85BC(int32_t x, int32_t y, uint32_t flags);   // 0x009D74F5
-	std::list<cTabEntryP_009D85BC> texts;           // +0xD8
+	std::list<cTabEntryP> texts;           // +0xD8
 	std::list<cChildQ_009D85BC *> objs;             // +0xDC
 	cIGZSizedT_009D85BC *objE0;                     // +0xE0
 	cIGZSizedT_009D85BC *objImg;                    // +0xE4

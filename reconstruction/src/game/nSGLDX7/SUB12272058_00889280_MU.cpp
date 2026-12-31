@@ -15,14 +15,14 @@ void CopyVertices3Plus2_00889280(uint32_t *dst, const uint32_t *src, int srcStri
 void CopyVertices3Plus4_00889280(uint32_t *dst, const uint32_t *src, int srcStride, int count);   // 0x0088C770
 void CopyVertices6_00889280(uint32_t *dst, const uint32_t *src, int srcStride, uint32_t count);   // 0x0088C7D0
 
-class cDevState_00889280
+class cPrimitiveManager_00889280
 {
 public:
 	bool ConvertVertices(int format, int strideBytes, uint32_t count, const uint32_t *src, uint32_t *dst);
 };
 #pragma code_seg(".text$00889280")
 
-bool cDevState_00889280::ConvertVertices(int format, int strideBytes, uint32_t count, const uint32_t *src, uint32_t *dst)
+bool cPrimitiveManager_00889280::ConvertVertices(int format, int strideBytes, uint32_t count, const uint32_t *src, uint32_t *dst)
 {
     uint32_t kind = GDExpandVertexFormat_00889280(format);
     int stride = strideBytes >> 2;

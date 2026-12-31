@@ -1,33 +1,14 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZMessage2Standard.h"
 #include "cISC4App.h"
+#include "cGZWin.h"
 class cIGZMessageTarget2_007B0AF0
 {
 public:
-    virtual bool QueryInterface(unsigned int riid, void **object);    // +0x0
-    virtual unsigned int AddRef();    // +0x4
-    virtual unsigned int Release();    // +0x8
+    virtual bool QueryInterface(uint32_t riid, void **object);    // +0x0
+    virtual uint32_t AddRef();    // +0x4
+    virtual uint32_t Release();    // +0x8
     virtual bool DoMessage(cIGZMessage2Standard *message);    // +0xc
-};
-class cGZWin
-{
-public:
-    virtual bool QueryInterface(unsigned int riid, void **object);    // +0x0
-    virtual unsigned int AddRef();    // +0x4
-    virtual unsigned int Release();    // +0x8
-    virtual void vfn_0xc_007B0AF0(); virtual void vfn_0x10_007B0AF0(); virtual void vfn_0x14_007B0AF0(); virtual void vfn_0x18_007B0AF0(); virtual void vfn_0x1c_007B0AF0(); virtual void vfn_0x20_007B0AF0();
-    virtual void vfn_0x24_007B0AF0(); virtual void vfn_0x28_007B0AF0(); virtual void vfn_0x2c_007B0AF0(); virtual void vfn_0x30_007B0AF0(); virtual void vfn_0x34_007B0AF0(); virtual void vfn_0x38_007B0AF0();
-    virtual void vfn_0x3c_007B0AF0(); virtual void vfn_0x40_007B0AF0(); virtual void vfn_0x44_007B0AF0(); virtual void vfn_0x48_007B0AF0(); virtual void vfn_0x4c_007B0AF0(); virtual void vfn_0x50_007B0AF0();
-    virtual void vfn_0x54_007B0AF0(); virtual void vfn_0x58_007B0AF0(); virtual void vfn_0x5c_007B0AF0(); virtual void vfn_0x60_007B0AF0(); virtual void vfn_0x64_007B0AF0(); virtual void vfn_0x68_007B0AF0();
-    virtual void vfn_0x6c_007B0AF0(); virtual void vfn_0x70_007B0AF0(); virtual void vfn_0x74_007B0AF0(); virtual void vfn_0x78_007B0AF0(); virtual void vfn_0x7c_007B0AF0(); virtual void vfn_0x80_007B0AF0();
-    virtual void vfn_0x84_007B0AF0(); virtual void vfn_0x88_007B0AF0(); virtual void vfn_0x8c_007B0AF0(); virtual void vfn_0x90_007B0AF0(); virtual void vfn_0x94_007B0AF0(); virtual void vfn_0x98_007B0AF0();
-    virtual void vfn_0x9c_007B0AF0(); virtual void vfn_0xa0_007B0AF0(); virtual void vfn_0xa4_007B0AF0(); virtual void vfn_0xa8_007B0AF0(); virtual void vfn_0xac_007B0AF0(); virtual void vfn_0xb0_007B0AF0();
-    virtual void vfn_0xb4_007B0AF0(); virtual void vfn_0xb8_007B0AF0(); virtual void vfn_0xbc_007B0AF0(); virtual void vfn_0xc0_007B0AF0(); virtual void vfn_0xc4_007B0AF0(); virtual void vfn_0xc8_007B0AF0();
-    virtual void vfn_0xcc_007B0AF0(); virtual void vfn_0xd0_007B0AF0(); virtual void vfn_0xd4_007B0AF0(); virtual void vfn_0xd8_007B0AF0(); virtual void vfn_0xdc_007B0AF0(); virtual void vfn_0xe0_007B0AF0();
-    virtual void vfn_0xe4_007B0AF0(); virtual void vfn_0xe8_007B0AF0(); virtual void vfn_0xec_007B0AF0(); virtual void vfn_0xf0_007B0AF0(); virtual void vfn_0xf4_007B0AF0(); virtual void vfn_0xf8_007B0AF0();
-    virtual void vfn_0xfc_007B0AF0(); virtual void vfn_0x100_007B0AF0(); virtual void vfn_0x104_007B0AF0(); virtual void vfn_0x108_007B0AF0(); virtual void vfn_0x10c_007B0AF0();
-    virtual unsigned int SetFlag(unsigned int flag, bool on);    // +0x110
-    char pad_0x04[0xd4];
 };
 struct SC4Preferences
 {

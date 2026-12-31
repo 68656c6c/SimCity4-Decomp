@@ -13,29 +13,16 @@
 #include "cRZString.h"
 #include "cRZRandom.h"
 #include "cIGZPersistDBRecord.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cExtMap.h"
+#include "cGZPersistResourceKey.h"
+#include "cRZCriticalSection.h"
+#include "tOpenRecordMap.h"
 
 class cIGZPersistResourceKeyFilter_0097A926;
 class cIGZPersistResourceKeyList_0097A926;
 class cIGZPersistRESIDtoExtensionMap_0097A926;
 
 struct tRecNode_0097A926;
-
-class tOpenRecordMap_0097A926
-{
-public:
-	tOpenRecordMap_0097A926();    // 0x0097B2E8
-	~tOpenRecordMap_0097A926();   // 0x0097AE66
-	tRecNode_0097A926 *header;
-	uint32_t size;
-	uint32_t pad;
-};
 
 class cRZSyncObj_0097A926
 {
@@ -85,26 +72,6 @@ public:
 	virtual uint32_t ReadRecord_0097A926(cGZPersistResourceKey const &key, void *data, uint32_t &length) = 0;
 	virtual bool WriteRecord_0097A926(cGZPersistResourceKey const &key, void *data, uint32_t length) = 0;
 	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen) = 0;
-};
-
-class cRZCriticalSection
-{
-public:
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *data;
-};
-
-// (no vptr is written when a local holder is destroyed)
-class __declspec(novtable) cRZCriticalSectionHolder
-{
-public:
-	cRZCriticalSectionHolder(cRZCriticalSection &ref);   // 0x0048C9F0
-	virtual ~cRZCriticalSectionHolder() { criticalSection.Unlock(); }
-private:
-	cRZCriticalSection &criticalSection;
 };
 
 class cGZPersistDBSegment_0097A926 : public cIGZPersistDBSegment_0097A926
@@ -179,17 +146,6 @@ public:
 	virtual bool SetFileChangeDetection_0097A926(bool enable, uint32_t intervalSeconds) = 0;
 };
 
-class tExtTree_0097A926
-{
-public:
-	tExtTree_0097A926();     // 0x0097B2CF
-	~tExtTree_0097A926();    // 0x00671290
-	void Clear();   // 0x0066F8A0
-	struct tExtNode_0097A926 *header;
-	uint32_t size;
-	uint32_t pad;
-};
-
 struct tExtNode_0097A926
 {
 	char hdr[8];
@@ -197,26 +153,6 @@ struct tExtNode_0097A926
 	char pad0C[4];
 	uint32_t key;      // +0x10
 	cRZString name;    // +0x14
-};
-
-// the type-to-extension map (vtable 0x00AD92CC)
-class cExtMap_0097A926
-{
-public:
-	cExtMap_0097A926();      // 0x0097B3CE
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension_0097A926(cIGZString const &extension, uint32_t *outType);
-	virtual bool GetExtension_0097A926(cGZPersistResourceKey const *key, cIGZString *outExt);
-	virtual void Clear();
-	virtual void Assign(cExtMap_0097A926 const *src);
-	virtual ~cExtMap_0097A926() {}
-	virtual void V9_0097A926();
-private:
-	uint32_t refCount;
-	tExtTree_0097A926 tree;
 };
 
 class cRZDirectory_0097A926
@@ -301,8 +237,8 @@ private:
 	bool allowSuffix;
 	bool allowText;
 	char pad3F;
-	cExtMap_0097A926 extMap;         // +0x40 (abs +0x44)
-	tOpenRecordMap_0097A926 recMap;  // +0x54 (abs +0x58)
+	cExtMap extMap;         // +0x40 (abs +0x44)
+	tOpenRecordMap recMap;  // +0x54 (abs +0x58)
 	bool changeDetect;      // +0x60 (abs +0x64)
 	uint32_t interval;      // +0x64 (abs +0x68)
 	cRZSyncObj_0097A926 sync;        // +0x68 (abs +0x6C)

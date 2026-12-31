@@ -6,6 +6,7 @@
 #include "cISC4Automaton.h"
 #include "gzcom.h"
 #pragma intrinsic(sqrt, sin, cos)
+#include "cISC4City.h"
 
 template <class T> struct cRZAutoRefCount {
 	T *object;
@@ -117,11 +118,6 @@ struct cISC4LandfillDeveloper_00528580 {
 };
 #define VFN10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
 	virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-struct cISC4City_00528580 {
-	VFN10(slot_0) VFN10(slot_1) VFN10(slot_2) VFN10(slot_3) VFN10(slot_4) VFN10(slot_5) VFN10(slot_6) VFN10(slot_7) VFN10(slot_8)
-	virtual void slot_90(); virtual void slot_91(); virtual void slot_92(); virtual void slot_93(); virtual void slot_94();
-	virtual void PositionToCell(float x, float z, int &cellX, int &cellZ) const;   // +0x17c
-};
 struct cISC4Lot_00528580 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
@@ -147,7 +143,7 @@ void SetEffectRect_00528580(cISC4VisualEffect_00528580 *effect, const tRect_0052
 
 extern cISC4EffectsManager_00528580 *gEffectsManager_00528580;      // 0xB43D1C
 extern cISC4LandfillDeveloper_00528580 *gLandfillDeveloper_00528580;              // 0xB43D28
-extern cISC4City_00528580 *gCity_00528580;                // 0xB43CEC
+extern cISC4City *gCity_00528580;                // 0xB43CEC
 extern cISC4LotManager_00528580 *gLotManager_00528580;          // 0xB43D08
 extern const char *gArrowEffectName_00528580;              // 0xB09AF8
 extern const char *gAreaEffectName_00528580;               // 0xB09AF0

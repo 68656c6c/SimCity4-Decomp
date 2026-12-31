@@ -31,13 +31,11 @@ struct G995a_Var_005FDAC0 {
 };
 struct G995a_Prop_005FDAC0 { V4 V1 virtual G995a_Var_005FDAC0* GetPropertyValue(); };
 struct G995a_Holder_005FDAC0 { V4 V4 V1 virtual G995a_Prop_005FDAC0* GetProperty(unsigned long id); };
-struct SC4Percentage_005FDAC0 {
-    float value;
-    __forceinline void SetPercent(float pct) { value = pct * 0.01f; }
-};
-struct G995a_Help_005FDAC0 { static bool GetPropertyValue(G995a_Holder_005FDAC0* h, unsigned long id, SC4Percentage_005FDAC0& out); };
+#include "SC4Percentage.h"
+
+struct G995a_Help_005FDAC0 { static bool GetPropertyValue(G995a_Holder_005FDAC0* h, unsigned long id, SC4Percentage& out); };
 #pragma code_seg(".text$005FDAC0")
-bool G995a_Help_005FDAC0::GetPropertyValue(G995a_Holder_005FDAC0* h, unsigned long id, SC4Percentage_005FDAC0& out)
+bool G995a_Help_005FDAC0::GetPropertyValue(G995a_Holder_005FDAC0* h, unsigned long id, SC4Percentage& out)
 {
     bool ok = false;
     G995a_Prop_005FDAC0* p = h->GetProperty(id);

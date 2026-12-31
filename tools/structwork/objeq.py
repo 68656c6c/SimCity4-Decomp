@@ -406,6 +406,8 @@ class Compare:
                 free = [t for t in labels.get(s.label(), ()) if t.index not in self.ba]
                 if not free:
                     free = [t for n in labels if bare(n) == bare(s.label()) for t in labels[n] if t.index not in self.ba]
+                if not free and s.label() in self.a.placed:    # its map has another name for it already: both maps say the address
+                    free = [t for n in labels if self.b.placed.get(n) == self.a.placed[s.label()] for t in labels[n] if t.index not in self.ba]
                 if len(free) != 1 and s.label() != s.name:
                     self.diff.append('LOST placed %s' % s.label()[:90])
                 elif free:

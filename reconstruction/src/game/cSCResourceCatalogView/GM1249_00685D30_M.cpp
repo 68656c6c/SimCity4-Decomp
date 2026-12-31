@@ -1,17 +1,10 @@
 #include <string>
 #include "cRZString.h"
 
-class cIReference_00685D30
-{
-public:
-	virtual bool QueryInterface(unsigned int id, void **out) = 0;
-	virtual unsigned int AddRef() = 0;
-	virtual unsigned int Release() = 0;
-};
 
 struct sReference_00685D30
 {
-	cIReference_00685D30 *object;
+	cIGZUnknown *object;
 
 	~sReference_00685D30() { if (object) object->Release(); }
 };

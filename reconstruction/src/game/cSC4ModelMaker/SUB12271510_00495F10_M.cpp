@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include "cISC4Lot.h"
 #include "gzcom.h"
+#include "cISC4LotManager.h"
 #define SC4_ASSERT(name, condition) typedef char name[(condition) ? 1 : -1]
 
 class cISC4Occupant : public cIGZUnknown
@@ -38,12 +39,6 @@ public:
 };
 #define VFN4(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 #define VFN16(a) VFN4(a##0) VFN4(a##1) VFN4(a##2) VFN4(a##3)
-class cISC4LotManager
-{
-public:
-	VFN4(0x0) virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4Lot *GetLot(int cellX, int cellZ, int flag);    // +0x18
-};
 class cISC4City
 {
 public:

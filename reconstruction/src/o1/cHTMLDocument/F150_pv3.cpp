@@ -4,23 +4,12 @@
 #include <string>
 #include <set>
 #include "cRZString.h"
-
-class cHtmlItem
-{
-public:
-	virtual ~cHtmlItem();
-	char body[0x24];
-};
-class cHtmlSink
-{
-public:
-	virtual ~cHtmlSink();
-	virtual void Add(cHtmlItem *item);
-};
+#include "cHTMLElement.h"
+#include "cHtmlSink.h"
 
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
-class cHtmlParserView
+class cHTMLDocument
 {
 public:
 	char pad_0xad0[0x28];
@@ -28,29 +17,29 @@ public:
 	char pad_0x29[0xe8 - 0x29];
 	int state;            // +0xE8
 
-	void Step(int flag);                   // 0x00905CF0
-	bool Process(int arg);                 // 0x009064B0
-	bool Token(int c);                     // 0x009065C5
-	bool TokenEx(int arg, int c, int flag);  // 0x009065FD
-	bool StateA(int arg);                  // 0x00906AFF
+	void GetToken(int flag);                   // 0x00905CF0
+	bool ParseTR(int arg);                 // 0x009064B0
+	bool SkipUntilToken(int c);                     // 0x009065C5
+	bool ParseDIVActual(int arg, int c, int flag);  // 0x009065FD
+	bool ParseSELECT(int arg);                  // 0x00906AFF
 	bool StateB(int arg);                  // 0x0090689F
 	bool StateC(int arg);                  // 0x00907D6B
 	bool StateD(int arg);                  // 0x008FF82E
 
-	bool AddChild(cHtmlItem *item);        // 0x00907CCA (F907CCA)
-	void Assign(void *dst, cHtmlItem *item);  // 0x008FE6E2
+	bool ParseINLINE(cHTMLElement *item);        // 0x00907CCA (F907CCA)
+	void InsertTextSegment(void *dst, cHTMLElement *item);  // 0x008FE6E2
 	bool SkipA(cHtmlSink *sink);
 	bool ListA(cHtmlSink *sink);
 	bool ListB(cHtmlSink *sink);
 	bool ItemC(cHtmlSink *sink);
 	bool ParseX();
-	bool AddChild2(cHtmlItem *item);  // 0x00907135 (F907135)
+	bool ParseBLOCK(cHTMLElement *item);  // 0x00907135 (F907135)
 	bool ParseV(cHtmlSink *sink);
 	bool ParseU(cHtmlSink *sink);
-	bool ParseY(cHtmlItem *item);
+	bool ParseY(cHTMLElement *item);
 	bool ParseZ(cHtmlSink *sink);
 	bool ParseW(int arg);
-	bool TryAttr(const char *name, cRZString *out, int flag);  // 0x0090072C
+	bool FindAttribute(const char *name, cRZString *out, int flag);  // 0x0090072C
 	bool SkipTo(int c);
 	bool Reload();
 	void Reset();   // 0x00902D28
@@ -70,10 +59,10 @@ public:
 };
 
 #pragma code_seg(".text$00906E94")
-bool cHtmlParserView::M906E94()
+bool cHTMLDocument::M906E94()
 {
 	if (state == 6)
-		Step(1);
+		GetToken(1);
 	for (;;)
 	{
 		switch (state)
@@ -87,7 +76,7 @@ bool cHtmlParserView::M906E94()
 			Fn90092D();
 			break;
 		case 0xd:
-			Token(0xe);
+			SkipUntilToken(0xe);
 			break;
 		case 0xf:
 			Fn900D78();
@@ -98,7 +87,7 @@ bool cHtmlParserView::M906E94()
 		case 0x11:
 			break;
 		case 0x39:
-			Token(0x3a);
+			SkipUntilToken(0x3a);
 			break;
 		case 0x3c:
 			IsEqualsToken();
@@ -107,7 +96,7 @@ bool cHtmlParserView::M906E94()
 			dirty = true;
 			return true;
 		}
-		Step(1);
+		GetToken(1);
 	}
 }
 #pragma code_seg()

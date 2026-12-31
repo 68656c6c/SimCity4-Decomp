@@ -11,23 +11,7 @@
 #include "cIGZMessageServer2.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZSystemService.h"
-
-class cRZMessage2Standard : public cIGZMessage2
-{
-public:
-	static void *operator new(size_t size);   // 0x009133DA
-	cRZMessage2Standard();                    // 0x009134D6
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType(uint32_t type);
-	virtual bool operator==(cIGZMessage2 const &other) const;
-	virtual bool operator<(cIGZMessage2 const &other) const;
-	uint8_t data[0x2C - 4];
-};
+#include "cRZSystemService.h"
 
 // (only its size and the methods used here)
 class cGZMessageQueue2 : public cIGZUnknown
@@ -63,34 +47,6 @@ public:
 
 private:
 	uint8_t data[0x1C - 4];
-};
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t tickCount);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;
-	int32_t servicePriority;
-	int32_t tickPriority;
-	bool running;
 };
 
 class cGZMessageServer2 : public cIGZMessageServer2, public cRZSystemService

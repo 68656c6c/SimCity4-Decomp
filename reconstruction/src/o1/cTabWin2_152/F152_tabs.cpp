@@ -74,10 +74,10 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);  // [0] 009D6BDF thunk -4 cTabsP::QIP
 	virtual uint32_t AddRef();  // [1] 009D6090 thunk -4 cGZWinBtn::AddRef; cGZTicker::AddRef; cGZWinB::AddRef
 	virtual uint32_t Release();  // [2] 009D6098 thunk -4 cGZWinBtn::Release; cGZTicker::Release; cGZWinB::Release
-	virtual bool Init();  // [4] 009D6E93 cTabsW::InitP
+	virtual bool Init();  // [4] 009D6E93 cGZWinFolderRow::InitP
 	virtual bool Shutdown();  // [5] 009D6C01 cTabsC::Shutdown
-	virtual bool GZPaint();  // [88] 009D72DD cTabsW::PlotP
-	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);  // [134] 009D6F24 cTabsW::MouseDownP
+	virtual bool GZPaint();  // [88] 009D72DD cGZWinFolderRow::PlotP
+	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);  // [134] 009D6F24 cGZWinFolderRow::MouseDownP
 	virtual ~cTabStrip152();  // [148] 009D7B87 thunk -4 cTabsP::DelDtorP
 
 protected:

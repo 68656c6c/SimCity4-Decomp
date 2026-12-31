@@ -3,17 +3,12 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
-
-class cRZCmdLine_00914C70
-{
-public:
-	void ConvertStringToStringArray(const cRZString &str, std::vector<cRZString> &array);
-};
+#include "cRZCmdLine.h"
 
 __forceinline bool IsSpace_00914C70(char c) { return c == '\n' || c == '\t' || c == ' '; }
 
 #pragma code_seg(".text$00914C70")
-void cRZCmdLine_00914C70::ConvertStringToStringArray(const cRZString &str, std::vector<cRZString> &array)
+void cRZCmdLine::ConvertStringToStringArray(const cRZString &str, std::vector<cRZString> &array)
 {
 	cRZString token;
 	cRZString text(str, 0, (uint32_t)-1);

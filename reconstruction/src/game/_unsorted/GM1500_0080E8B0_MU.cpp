@@ -1,22 +1,18 @@
 //@@block 0080E8B0
 #include <map>
-struct Unk_80E8B0_0080E8B0 {
-    virtual bool QueryInterface(unsigned long iid, void **out);
-    virtual int AddRef();
-    virtual int Release();
-};
-struct Ser_80E8B0_0080E8B0 : Unk_80E8B0_0080E8B0 {
+#include "gzcom.h"
+struct Ser_80E8B0_0080E8B0 : cIGZUnknown {
     virtual void s3_0080E8B0(); virtual void s4_0080E8B0();
     virtual unsigned long GetID();
 };
 struct Ref_80E8B0_0080E8B0 {
-    Unk_80E8B0_0080E8B0 *p;
+    cIGZUnknown *p;
     Ref_80E8B0_0080E8B0() : p(0) {}
     Ref_80E8B0_0080E8B0(const Ref_80E8B0_0080E8B0 &o) : p(o.p) { if (p) p->AddRef(); }
     ~Ref_80E8B0_0080E8B0() { if (p) p->Release(); }
-    Ref_80E8B0_0080E8B0 &operator=(Unk_80E8B0_0080E8B0 *n)
+    Ref_80E8B0_0080E8B0 &operator=(cIGZUnknown *n)
     {
-        Unk_80E8B0_0080E8B0 *old = p;
+        cIGZUnknown *old = p;
         if (n != old) {
             if (n) n->AddRef();
             p = n;
@@ -66,7 +62,7 @@ bool Win_80E8B0_0080E8B0::Read(IStream_80E8B0_0080E8B0 *s)
     for (unsigned long i = 0; i < count; ++i) {
         Ser_80E8B0_0080E8B0 *ser = 0;
         if (SC4ReadGZSerializable_80E8B0_0080E8B0(s, 0xe4fda3d4, &ser, 0)) {
-            Unk_80E8B0_0080E8B0 *view = 0;
+            cIGZUnknown *view = 0;
             if (ser->QueryInterface(0xaa5e2247, (void **)&view)) {
                 m[ser->GetID()] = view;
                 view->Release();

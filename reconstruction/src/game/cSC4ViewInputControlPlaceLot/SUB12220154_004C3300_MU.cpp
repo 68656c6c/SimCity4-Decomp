@@ -3,19 +3,14 @@
 #include <string>
 #include "cRZString.h"
 #pragma intrinsic(memcmp, fabs)
+#include "cSLString.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-typedef unsigned int uint32_t;
 
 extern float DAT_00a90688_004C3300;
-class cSLString_004C3300 : public cRZString {
-public:
-    uint32_t key[3];
-    cSLString_004C3300(uint32_t group, uint32_t instance, int);   // 0x603580
-};
 // 0x454BB0
 inline bool operator!=(const cRZString &a, const cRZString &b)
 {
@@ -128,7 +123,7 @@ inline bool cSC4ViewInputControlPlaceLot_004C3300::FUN_004c1110(Vec3_004C3300 *p
                 case 4: message = 0xcabc118f; break;
                 default: return placeable;
                 }
-                *text = cSLString_004C3300(0xa419226, message, 1);
+                *text = cSLString(0xa419226, message, 1);
             }
         }
     }
@@ -212,7 +207,7 @@ bool cSC4ViewInputControlPlaceLot_004C3300::UpdatePlacement(int x, int y, uint32
         {
             state = false;
             placeable = false;
-            text = cSLString_004C3300(0xa419226, 0xca711914, 1);
+            text = cSLString(0xa419226, 0xca711914, 1);
             view->vfn_0xb0(0);
         }
     }

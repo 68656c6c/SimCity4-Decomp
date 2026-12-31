@@ -1,4 +1,5 @@
 // flags: o1
+#include "gzcom.h"
 class cInterfaceA_00996271
 {
 public:
@@ -59,18 +60,11 @@ cWinManager_00996271::cWinManager_00996271()
 }
 #pragma code_seg()
 
-class cIUnknown_0099AF6E
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
 
 struct tAutoPtr_0099AF6E
 {
 	~tAutoPtr_0099AF6E() { if (object) object->Release(); }
-	cIUnknown_0099AF6E *object;
+	cIGZUnknown *object;
 };
 
 class cWinBase_0099AF6E   // 0xd8 bytes

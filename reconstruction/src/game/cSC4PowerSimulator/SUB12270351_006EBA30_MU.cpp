@@ -5,13 +5,13 @@
 #include "cISC4BudgetSimulator.h"
 #include "cISC4DepartmentBudget.h"
 #include "cISC4Occupant.h"
+#include "SC4Percentage.h"
 
 // Smart pointer as in cRZAutoRefCount.h, but the assignment reads the old object after the comparison.
 
-// Names inferred; SC4Percentage_006EBA30, BudgetItem and the slot +0xcc as in the matched GetChanceOfStrike (006AD950).
+// Names inferred; SC4Percentage, BudgetItem and the slot +0xcc as in the matched GetChanceOfStrike (006AD950).
 class cISCPropertyHolder;
-struct SC4Percentage_006EBA30 { float value; SC4Percentage_006EBA30() : value(0) {} SC4Percentage_006EBA30(float v) : value(v) {} };
-struct BudgetItem { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage_006EBA30 strength; };
+struct BudgetItem { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage strength; };
 bool GetPropertyValue_006EBA30(cISCPropertyHolder *holder, unsigned long id, float *value);
 
 typedef std::pair<unsigned long, cISC4Occupant *> tPlant_006EBA30;
@@ -19,7 +19,7 @@ typedef std::list<tPlant_006EBA30> tPlantList_006EBA30;
 class cSC4PowerSimulator_006EBA30
 {
 public:
-	void FindPowerPlants(cISC4Occupant **weakest, SC4Percentage_006EBA30 *weakestStrength, cISC4Occupant **mostLoaded, int *mostLoadedPercent);
+	void FindPowerPlants(cISC4Occupant **weakest, SC4Percentage *weakestStrength, cISC4Occupant **mostLoaded, int *mostLoadedPercent);
 
 	char pad_0x00[0x1c];
 	cISC4BudgetSimulator *budgetSimulator;
@@ -28,12 +28,12 @@ public:
 	tPlantList_006EBA30 plants;
 };
 #pragma code_seg(".text$006EBA30")
-void cSC4PowerSimulator_006EBA30::FindPowerPlants(cISC4Occupant **weakest, SC4Percentage_006EBA30 *weakestStrength, cISC4Occupant **mostLoaded, int *mostLoadedPercent)
+void cSC4PowerSimulator_006EBA30::FindPowerPlants(cISC4Occupant **weakest, SC4Percentage *weakestStrength, cISC4Occupant **mostLoaded, int *mostLoadedPercent)
 {
 	cRZAutoRefCount<cISC4Occupant> weak;
 	cRZAutoRefCount<cISC4Occupant> loaded;
 	float load = 0.0f;
-	SC4Percentage_006EBA30 strength(2.0f);
+	SC4Percentage strength(2.0f);
 	for (tPlantList_006EBA30::iterator it = plants.begin(), end = plants.end(); it != end; ++it)
 	{
 		cISCPropertyHolder *holder = it->second->AsPropertyHolder();

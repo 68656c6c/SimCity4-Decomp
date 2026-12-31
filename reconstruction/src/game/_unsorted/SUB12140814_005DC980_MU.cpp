@@ -1,17 +1,12 @@
 #include <list>
 #include "cRZRect.h"
-struct IObj
-{
-    virtual bool QueryInterface(unsigned iid, void **out);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-};
+#include "gzcom.h"
 struct RenderItem
 {
     int id;
     int kind;
     cRZRect r;
-    IObj *obj;
+    cIGZUnknown *obj;
 };
 struct RenderItemList : std::list<RenderItem>
 {
@@ -35,7 +30,7 @@ public:
     char pad_0x1e8[0x1f8 - 0x1e8];
     int f1f8;
     void Flush(int how);   // 0x7C7310
-    void FUN_007c8f30(int kind, cRZRect *r, IObj *obj, int d);
+    void FUN_007c8f30(int kind, cRZRect *r, cIGZUnknown *obj, int d);
 };
 // The body has to be visible: cl then sees that the call changes only the rectangle, and keeps
 // this, area and the end of the list over it as the binary does. This is the integrated function
@@ -51,7 +46,7 @@ bool cRZRect::Unite(const cRZRect *a, const cRZRect *b)
 }
 #pragma code_seg()
 #pragma code_seg(".text$007C8F30")
-void R3D::FUN_007c8f30(int kind, cRZRect *r, IObj *obj, int d)
+void R3D::FUN_007c8f30(int kind, cRZRect *r, cIGZUnknown *obj, int d)
 {
 	if (kind)
 		obj = 0;

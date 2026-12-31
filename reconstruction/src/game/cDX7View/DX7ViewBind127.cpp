@@ -7,13 +7,7 @@ typedef int i32;
 #define B(o) (*(u8 *)((char *)this + (o)))
 #define W(o) (*(u32 *)((char *)this + (o)))
 
-struct cDX7TexTable
-{
-	u8 GetFlagC5(u32 index);                          // 0x008DE810
-	void GetParamsC6C7(u32 index, u8 *a, u8 *b);      // 0x008DE850
-	u8 GetParamC8(u32 index);                         // 0x008DE8C0
-	void GetSize(u32 index, u32 *width, u32 *height); // 0x008DE900
-};
+#include "cDX7TexTable.h"
 
 struct cDX7View
 {

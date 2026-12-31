@@ -33,4 +33,4 @@ R ??_7cRZString@@6B@
 R ??_GcRZString@@UAEPAXI@Z
 R ??_C@_05OKAJNMKE@ALIGN?$AA@
 R ?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIDI@Z
-R ?push_back@?$vector@PAVcHtmlItem@@V?$allocator@PAVcHtmlItem@@@_STL@@@_STL@@QAEXABQAVcHtmlItem@@@Z
+R ?push_back@?$vector@PAVcHTMLElement@@V?$allocator@PAVcHTMLElement@@@_STL@@@_STL@@QAEXABQAVcHTMLElement@@@Z

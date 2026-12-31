@@ -1,4 +1,4 @@
-// The Direct3D 7 driver's InitDriver (0x00888A30): registers the driver's
+// The Direct3D 7 driver's InitViewport (0x00888A30): registers the driver's
 // window class, creates the DirectX context and logs the DirectDraw device
 // identifier into the driver info string. The full cGDriver class lives in
 // reconstruction/src/game/std/DX7Driver69.cpp; only the members used here are
@@ -89,7 +89,7 @@ extern std::string gDriverInfoLog;     // 0x00B54340
 class cGDriver
 {
 public:
-	void InitDriver();   // 0x00888A30
+	void InitViewport();   // 0x00888A30
 	static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);   // 0x008877A0
 
 	char pad_0x0[0x10C];
@@ -101,7 +101,7 @@ public:
 };
 
 #pragma code_seg(".text$00888A30")
-void cGDriver::InitDriver()
+void cGDriver::InitViewport()
 {
 	modeCount = 0;
 	HINSTANCE instance = GetModuleHandleA(0);

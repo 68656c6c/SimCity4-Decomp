@@ -154,6 +154,11 @@ than before (**LOOK**) is reported with both slots, also when it has a new name,
 show in an interface that a file only calls or only derives from. A class with an unknown base is counted, not compared. Correcting a wrong private copy
 moves slots too, so the report is a question, not a refusal.
 
+A virtual function that **overrode** one of its base and no longer does is refused (`may_lose` in the shard, with the name of the class, allows it). This happens when
+a shared interface takes the place of a private base and the derived method keeps its suffix, another name, a missing `const` or a pointer for a
+reference: it becomes a new virtual function and the slot of the interface stays pure, with equal bytes. Give it the declaration of the interface; if the
+program says otherwise, the interface is wrong. `python tools/structwork/overrides.py REF` lists the same for everything that differs from REF.
+
 `register` also removes what no object needs any more: rows of `place/src/*.map` for copies that the new object lacks, and names without an address in
 `symbols_placeholder.txt`. It does the second only when the last build has an object of every source and was made
 from the sources of this checkout; otherwise it says which files differ.

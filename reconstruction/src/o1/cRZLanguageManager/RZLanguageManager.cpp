@@ -12,6 +12,7 @@
 #include <mbctype.h>
 #include "cRZString.h"
 #include "cIGZSystemService.h"
+#include "cRZSystemService.h"
 
 class cIGZLanguageUtility;
 int32_t RZGetEncoding();   // 0x00940DA8
@@ -49,33 +50,6 @@ void Helper91152F(const cIGZString *src, cRZString *dst, int n);   // 0x0091152F
 void Helper911466(cRZString *src, int n, cIGZString *dst);   // 0x00911466
 
 
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t unknown1);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
-};
 
 class cIGZLanguageUtility : public cIGZUnknown
 {

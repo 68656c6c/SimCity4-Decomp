@@ -1,11 +1,11 @@
 // flags: o1
-// NM 00905CF0 cHtmlParserView::Step: orig 439 B, ours 431 B, 19 diff lines; S.size()/string refs reloaded vs cached; 8 B short
-// NM 009056DA cHtmlParserView::ParseAttrs: orig 683 B, ours 660 B, 22 diff lines; name/value cRZString slot layout and null-checked string conversions
-// NM 00907CCA cHtmlParserView::AddChild: orig 161 B, ours 161 B, 2 diff lines; only add esi,0x100 where the original has lea eax,[esi+0x100] (this must stay live after the call)
-// NM 008FFAC2 cHtmlParserView::NextText: orig 314 B, ours 280 B, 28 diff lines; size cached in ebx where original reloads; 11% short
-// NM 008FFF91 cHtmlParserView::ParseHttpHeader: orig 423 B, ours 384 B, 29 diff lines; loop/branch layout, 9% short
-// NM 008FF8AB cHtmlParserView::Lookup: orig 454 B, ours 456 B, 16 diff lines; frame 0x40 vs 0x3c and ecx/edx swap in the tag-cache scan
-// NM 00905AC5 cHtmlParserView::cHtmlParserView: orig 555 B, ours 557 B, 13 diff lines; member-init store order
+// NM 00905CF0 cHTMLDocument::Step: orig 439 B, ours 431 B, 19 diff lines; S.size()/string refs reloaded vs cached; 8 B short
+// NM 009056DA cHTMLDocument::ParseAttrs: orig 683 B, ours 660 B, 22 diff lines; name/value cRZString slot layout and null-checked string conversions
+// NM 00907CCA cHTMLDocument::AddChild: orig 161 B, ours 161 B, 2 diff lines; only add esi,0x100 where the original has lea eax,[esi+0x100] (this must stay live after the call)
+// NM 008FFAC2 cHTMLDocument::NextText: orig 314 B, ours 280 B, 28 diff lines; size cached in ebx where original reloads; 11% short
+// NM 008FFF91 cHTMLDocument::ParseHttpHeader: orig 423 B, ours 384 B, 29 diff lines; loop/branch layout, 9% short
+// NM 008FF8AB cHTMLDocument::Lookup: orig 454 B, ours 456 B, 16 diff lines; frame 0x40 vs 0x3c and ecx/edx swap in the tag-cache scan
+// NM 00905AC5 cHTMLDocument::cHTMLDocument: orig 555 B, ours 557 B, 13 diff lines; member-init store order
 #include <new>
 #include <list>
 #include <vector>
@@ -13,21 +13,16 @@
 #include "gzcom.h"
 #include <string>
 #include "cRZString.h"
+#include "cHtmlSink.h"
 
-// ---- cHtmlParserView model (names inferred) ----
+// ---- cHTMLDocument model (names inferred) ----
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-class cHtmlItem
+class cHTMLElement
 {
 public:
-	virtual ~cHtmlItem();
+	virtual ~cHTMLElement();
 	char body[0x24];
-};
-class cHtmlSink
-{
-public:
-	virtual ~cHtmlSink();
-	virtual void Add(cHtmlItem *item);
 };
 
 template <int N> struct Idx4 {};
@@ -35,51 +30,51 @@ template <int N> struct Fill4 : Fill4<N - 1> { virtual void f(Idx4<N>) = 0; };
 template <> struct Fill4<0> {};
 struct cColorSvc : Fill4<0x88 / 4> { virtual unsigned MakeColor(long r, long g, long b) = 0; };
 cColorSvc *GetColorSvc();   // 0x913C1A
-class cHtmlParserView : public Fill4<0x40 / 4>
+class cHTMLDocument : public Fill4<0x40 / 4>
 {
 public:
-	virtual void M40(cHtmlItem *q, cRZString *bg);
+	virtual void M40(cHTMLElement *q, cRZString *bg);
 	bool BodyTag();   // 0x907E42
 	bool F906ACD();
-	bool F905EA7(cHtmlItem *i);
-	bool F906C26(cHtmlItem *i);
-	bool F906BE1(cHtmlItem *i);
-	bool F906B90(cHtmlItem *i);
+	bool F905EA7(cHTMLElement *i);
+	bool F906C26(cHTMLElement *i);
+	bool F906BE1(cHTMLElement *i);
+	bool F906B90(cHTMLElement *i);
 	void EndTagX(const void *a, const void *b);   // 0x8FF7FD
-	void Step(bool flag);
-	bool Token(int c);
-	bool TokenEx(cHtmlSink *sink, int endTok, int val);
-	bool AddChild(cHtmlItem *item);
-	bool AddChild2(cHtmlItem *item);
+	void GetToken(bool flag);
+	bool SkipUntilToken(int c);
+	bool ParseDIVActual(cHtmlSink *sink, int endTok, int val);
+	bool ParseINLINE(cHTMLElement *item);
+	bool ParseBLOCK(cHTMLElement *item);
 	bool StateB(cHtmlSink *sink);
 	bool StateC(cHtmlSink *sink);
-	bool Process(cHtmlSink *sink);
-	bool FontLike(cHtmlItem *item);   // 0x90727D
-	bool F906985(cHtmlItem *item);
-	bool F907C3E(cHtmlItem *item);
-	bool F906E59(cHtmlItem *item);
-	bool F905FED(cHtmlItem *item, int n);
-	bool F9063E6(cHtmlItem *item);
-	bool F9061DC(cHtmlItem *item);
-	bool F906D9B(cHtmlItem *item);
-	bool F906C6B(cHtmlItem *item);
-	bool F906D32(cHtmlItem *item);
-	bool F9066A3(cHtmlItem *item);
-	bool F906A5D(cHtmlItem *item);
-	bool F90614F(cHtmlItem *item);
-	bool F90097A(cHtmlItem *item);
-	bool F906754(cHtmlItem *item);
-	bool F906F1D(cHtmlItem *item);
-	bool F906D22(cHtmlItem *item);
-	bool ParseTABLE(cHtmlItem *item);
+	bool ParseTR(cHtmlSink *sink);
+	bool FontLike(cHTMLElement *item);   // 0x90727D
+	bool F906985(cHTMLElement *item);
+	bool F907C3E(cHTMLElement *item);
+	bool F906E59(cHTMLElement *item);
+	bool F905FED(cHTMLElement *item, int n);
+	bool F9063E6(cHTMLElement *item);
+	bool F9061DC(cHTMLElement *item);
+	bool F906D9B(cHTMLElement *item);
+	bool F906C6B(cHTMLElement *item);
+	bool F906D32(cHTMLElement *item);
+	bool F9066A3(cHTMLElement *item);
+	bool F906A5D(cHTMLElement *item);
+	bool F90614F(cHTMLElement *item);
+	bool F90097A(cHTMLElement *item);
+	bool F906754(cHTMLElement *item);
+	bool F906F1D(cHTMLElement *item);
+	bool F906D22(cHTMLElement *item);
+	bool ParseTABLE(cHTMLElement *item);
 	bool F8FFAC2();   // M8FFAC2
 	bool F8FFF91();
-	cHtmlItem *Lookup(int key);
-	void F8FEEFA(cHtmlItem *item);
+	cHTMLElement *Lookup(int key);
+	void ParseFLOW(cHTMLElement *item);
 	void Reset();     // 0x902D28
 	void Update();    // 0x900E5F
 	void F9056DA();
-	bool TryAttr(const void *name, cRZString *out, int flag);   // 0x90072C
+	bool FindAttribute(const void *name, cRZString *out, int flag);   // 0x90072C
 };
 
 // ---- vcall helpers (work/d7/prelude.txt) ----
@@ -121,15 +116,15 @@ struct sTagVec { sTag16 *b; sTag16 *e; sTag16 *eos; void PushBack(const sTag16 *
 extern sTagVec gTags;   // 0xB62524
 struct sStrB4 { void *vt; std::string s; unsigned rc; sStrB4(); };   // ctor 0x578390, dtor inline (vptr store 0xA80810)
 struct cFmt { cFmt(int k); cFmt(const cFmt &o) { *(double *)b = *(const double *)o.b; } char b[8]; };   // 0x44A490
-struct cHtmlImageItem : public cHtmlItem { cHtmlImageItem(); char pad_0xad[0x14]; };   // 0x90850E, size 0x3c
+struct cHtmlImageItem : public cHTMLElement { cHtmlImageItem(); char pad_0xad[0x14]; };   // 0x90850E, size 0x3c
 void ColorBox8D6CF0(void *surf, int a, int b, int c, int d, int col, int e);   // cdecl 0x8D6CF0
 
 #pragma code_seg(".text$008FF8AB")
-cHtmlItem *cHtmlParserView::Lookup(int key)
+cHTMLElement *cHTMLDocument::Lookup(int key)
 {
 	void *surf = 0;
 	int col = FLD(int, 0x14c);
-	cHtmlParserView *self = this;
+	cHTMLDocument *self = this;
 	int w = (unsigned)FLD(int, 0x148) >> 1;
 	if (w <= 0) w = 1;
 	sTag16 *p, *e;

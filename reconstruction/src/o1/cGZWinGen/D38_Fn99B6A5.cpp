@@ -1,20 +1,13 @@
 // flags: o1
-// Constructor of cGZWinGen (family 0x0099B485 to 0x0099B6A5); the class names are ours.
-class cIUnknown_0099B6A5
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
+#include "gzcom.h"
 
 struct tAutoPtr_0099B6A5
 {
 	tAutoPtr_0099B6A5() : object(0) {}
 	~tAutoPtr_0099B6A5() { if (object) object->Release(); }
-	tAutoPtr_0099B6A5 &operator=(cIUnknown_0099B6A5 *other)
+	tAutoPtr_0099B6A5 &operator=(cIGZUnknown *other)
 	{
-		cIUnknown_0099B6A5 *old = object;
+		cIGZUnknown *old = object;
 		if (other != old)
 		{
 			if (other)
@@ -25,7 +18,7 @@ struct tAutoPtr_0099B6A5
 		}
 		return *this;
 	}
-	cIUnknown_0099B6A5 *object;
+	cIGZUnknown *object;
 };
 
 class cWindowBase_0099B6A5

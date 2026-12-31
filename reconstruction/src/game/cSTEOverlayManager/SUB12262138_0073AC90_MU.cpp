@@ -4,20 +4,16 @@
 #include "cS3DVector3.h"
 #include "cIGZMessageServer2.h"
 #include "cIGZMessageTarget2.h"
+#include "cOverlayTexture.h"
 
 extern cIGZMessageServer2 *DAT_00b43ccc_0073AC90;
 
-class cOverlayTexture_0073AC90
-{
-public:
-	void Release();                                  // 0x008090E0
-};
 struct tOverlay_0073AC90                                      // 0xB4 bytes
 {
 	tOverlay_0073AC90 &operator=(const tOverlay_0073AC90 &other);      // 0x00735820
 	~tOverlay_0073AC90() { if (resource) resource->Release(); if (texture) texture->Release(); }
 	char pad_0x00[0xac];
-	cOverlayTexture_0073AC90 *texture;                        // +0xac
+	cOverlayTexture *texture;                        // +0xac
 	cIGZUnknown *resource;                           // +0xb0
 };
 struct tOverlayDecal_0073AC90                                 // 0x30 bytes, as in the integrated 0x00735D10

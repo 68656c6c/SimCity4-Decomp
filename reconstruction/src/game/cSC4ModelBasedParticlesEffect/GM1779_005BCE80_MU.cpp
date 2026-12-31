@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 005BCE80
 __forceinline float *MaxElem_5BCE80_005BCE80(float *first, float *last)
 {
@@ -13,22 +14,17 @@ __forceinline float *MinElem_5BCE80_005BCE80(float *first, float *last)
         if (*first < *r) r = first;
     return r;
 }
-struct Unk_5BCE80_005BCE80 {
-    virtual bool QueryInterface(unsigned long iid, void **out);
-    virtual int AddRef();
-    virtual int Release();
-};
 struct Ref_5BCE80_005BCE80 {
-    Unk_5BCE80_005BCE80 *p;
+    cIGZUnknown *p;
     ~Ref_5BCE80_005BCE80() { if (p) p->Release(); }
-    operator Unk_5BCE80_005BCE80 *() const { return p; }
+    operator cIGZUnknown *() const { return p; }
 };
 struct G87_BB_00466E10_005BCE80 {
     float mn[3];
     float mx[3];
     G87_BB_00466E10_005BCE80();
 };
-struct Occ_5BCE80_005BCE80 : Unk_5BCE80_005BCE80 {
+struct Occ_5BCE80_005BCE80 : cIGZUnknown {
     virtual void s3_005BCE80(); virtual void s4_005BCE80(); virtual void s5_005BCE80(); virtual void s6_005BCE80();
     virtual unsigned long GetType();
     virtual void s8_005BCE80(); virtual void s9_005BCE80();

@@ -3,6 +3,7 @@
 #include <vector>
 #include "cS3DVector3.h"
 #include "cISC4ConstructionOccupant.h"
+#include "cISecondInterface.h"
 #define SLOT_005CC410(n) virtual void vfn_##n() = 0;
 struct cS3DVector4_005CC410
 {
@@ -69,10 +70,6 @@ public:
 	virtual int Draw(SC4DrawContext_005CC410 *context, bool selected) = 0;   // +0x30
 };
 
-struct cISecondInterface_005CC410             // vtable 0xA81174
-{
-	virtual void vfn_b_0x00_005CC410() = 0; virtual void vfn_b_0x04_005CC410() = 0; virtual void vfn_b_0x08_005CC410() = 0; virtual void vfn_b_0x0c_005CC410() = 0;
-};
 // cSC4Occupant_005CC410, laid out as in the integrated constructor 0x5E9220
 struct cOccupantInterface0_005CC410 { virtual void a0_005CC410() = 0; };
 struct cOccupantInterface1_005CC410 { virtual void b0_005CC410() = 0; };
@@ -116,7 +113,7 @@ struct cS3DModelInstanceBasic_005CC410 : public virtual cS3DModelInstanceBase_00
 struct ListEntry_005CC410 { int first, second; };
 // Draw is entered with `this` at the virtual base (+0x19c, behind its vtordisp field).
 // vtable of cISC4ConstructionOccupant: 0x00AA1F84
-class cSC4ConstructionOccupant_005CC410 : public cISC4ConstructionOccupant, public cISecondInterface_005CC410, public cSC4Occupant_005CC410, public cS3DModelInstanceBasic_005CC410
+class cSC4ConstructionOccupant_005CC410 : public cISC4ConstructionOccupant, public cISecondInterface, public cSC4Occupant_005CC410, public cS3DModelInstanceBasic_005CC410
 {
 public:
 	cSC4ConstructionOccupant_005CC410();

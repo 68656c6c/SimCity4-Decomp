@@ -10,15 +10,7 @@
 #include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "cISC4ZoneManager.h"
-
-// A localised string, read from a text resource.
-class cSLString_004D4FD0 : public cRZString
-{
-public:
-	cSLString_004D4FD0(uint32_t group, uint32_t instance, int load);      // 0x00603580
-private:
-	uint32_t mType, mGroup, mInstance;                           // +0x14
-};
+#include "cSLString.h"
 
 class cISCPropertyHolder_004D4FD0;
 class cISC4Developer_004D4FD0;
@@ -87,18 +79,18 @@ void GetLotHeadlines_004D4FD0(cISC4Lot_004D4FD0 *lot, tHeadlines_004D4FD0 &headl
 
 	uint32_t value;
 	if (GetProperty_004D4FD0(lot->AsPropertyHolder(), 0x8999b20b, value) && value > 0)
-		headlines.insert(tHeadlines_004D4FD0::value_type(90, cSLString_004D4FD0(kHeadlineGroup, 0x0a5bba2a, 1)));
+		headlines.insert(tHeadlines_004D4FD0::value_type(90, cSLString(kHeadlineGroup, 0x0a5bba2a, 1)));
 	if (unoccupied && !lot->vfn_0x108())
-		headlines.insert(tHeadlines_004D4FD0::value_type(100, cSLString_004D4FD0(kHeadlineGroup, 0x6a5bbba0, 1)));
+		headlines.insert(tHeadlines_004D4FD0::value_type(100, cSLString(kHeadlineGroup, 0x6a5bbba0, 1)));
 
 	// Two blocks: the binary keeps grade, rating and the constant keys in one slot (+0x14), which cl shares only between
 	// scopes that do not overlap. grade is long because the binary uses it as the key directly; rating is converted first.
 	{
 		long grade;
 		if (GetSubjectiveHospitalGrade_004D4FD0(developer, cellX, cellZ, &grade) == kRatingGood)
-			headlines.insert(tHeadlines_004D4FD0::value_type(grade, cSLString_004D4FD0(kHeadlineGroup, 0x8a5bbbf1, 1)));
+			headlines.insert(tHeadlines_004D4FD0::value_type(grade, cSLString(kHeadlineGroup, 0x8a5bbbf1, 1)));
 		if (RateSubjective_004C5D70_004D4FD0(developer, cellX, cellZ, &grade) == kRatingGood)
-			headlines.insert(tHeadlines_004D4FD0::value_type(grade, cSLString_004D4FD0(kHeadlineGroup, 0x0a82439f, 1)));
+			headlines.insert(tHeadlines_004D4FD0::value_type(grade, cSLString(kHeadlineGroup, 0x0a82439f, 1)));
 	}
 
 	{
@@ -106,28 +98,28 @@ void GetLotHeadlines_004D4FD0(cISC4Lot_004D4FD0 *lot, tHeadlines_004D4FD0 &headl
 		switch (GetSubjectiveSchoolGrade_004D4FD0(developer, cellX, cellZ, &rating))
 		{
 		case kRatingGood:
-			headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x2a5bbc39, 1)));
+			headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x2a5bbc39, 1)));
 			break;
 		case kRatingBad:
-			headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0xca5bbc43, 1)));
+			headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0xca5bbc43, 1)));
 			break;
 		}
 		switch (GetSubjectiveCrimeLevel_004D4FD0(developer, cellX, cellZ, &rating))
 		{
 		case kRatingGood:
-			headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x6a5bbc57, 1)));
+			headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x6a5bbc57, 1)));
 			break;
 		case kRatingBad:
-			headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x2a5bbc4d, 1)));
+			headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x2a5bbc4d, 1)));
 			break;
 		}
 		switch (GetSubjectiveTrafficLevel_004D4FD0(developer, cellX, cellZ, &rating))
 		{
 		case kRatingGood:
-			headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x6a5bbc73, 1)));
+			headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x6a5bbc73, 1)));
 			break;
 		case kRatingBad:
-			headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x4a5bbc61, 1)));
+			headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x4a5bbc61, 1)));
 			break;
 		}
 
@@ -139,22 +131,22 @@ void GetLotHeadlines_004D4FD0(cISC4Lot_004D4FD0 *lot, tHeadlines_004D4FD0 &headl
 			switch (GetSubjectiveTripLength_004D4FD0(developer, cellX, cellZ, &rating))
 			{
 			case kRatingGood:
-				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x6a5bbc80, 1)));
+				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x6a5bbc80, 1)));
 				break;
 			case kRatingBad:
-				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x2a5bbc91, 1)));
+				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x2a5bbc91, 1)));
 				break;
 			}
 			switch (RateSubjective_004C4A30_004D4FD0(developer, cellX, cellZ, &rating))
 			{
 			case kRatingGood:
-				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0xaa5bbc97, 1)));
+				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0xaa5bbc97, 1)));
 				break;
 			case kRatingBad:
 				if (lot->vfn_0x84() == 4 && lot->vfn_0xb4() == 4)
-					headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0xaa5bbc97, 1)));
+					headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0xaa5bbc97, 1)));
 				else
-					headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0xaa5bbc9f, 1)));
+					headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0xaa5bbc9f, 1)));
 				break;
 			}
 			break;
@@ -164,19 +156,19 @@ void GetLotHeadlines_004D4FD0(cISC4Lot_004D4FD0 *lot, tHeadlines_004D4FD0 &headl
 			switch (GetSubjectiveTripLength_004D4FD0(developer, cellX, cellZ, &rating))
 			{
 			case kRatingGood:
-				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x0aa87852, 1)));
+				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x0aa87852, 1)));
 				break;
 			case kRatingBad:
-				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x6aa87825, 1)));
+				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x6aa87825, 1)));
 				break;
 			}
 			switch (RateSubjective_004C4A30_004D4FD0(developer, cellX, cellZ, &rating))
 			{
 			case kRatingGood:
-				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x2aa8786b, 1)));
+				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x2aa8786b, 1)));
 				break;
 			case kRatingBad:
-				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0xcaa8785c, 1)));
+				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0xcaa8785c, 1)));
 				break;
 			}
 			break;
@@ -186,19 +178,19 @@ void GetLotHeadlines_004D4FD0(cISC4Lot_004D4FD0 *lot, tHeadlines_004D4FD0 &headl
 			switch (GetSubjectiveTripLength_004D4FD0(developer, cellX, cellZ, &rating))
 			{
 			case kRatingGood:
-				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x6a5bbc80, 1)));
+				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x6a5bbc80, 1)));
 				break;
 			case kRatingBad:
-				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x2a5bbc91, 1)));
+				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x2a5bbc91, 1)));
 				break;
 			}
 			switch (RateSubjective_004C4A30_004D4FD0(developer, cellX, cellZ, &rating))
 			{
 			case kRatingGood:
-				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0x2aa8786b, 1)));
+				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0x2aa8786b, 1)));
 				break;
 			case kRatingBad:
-				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString_004D4FD0(kHeadlineGroup, 0xcaa8785c, 1)));
+				headlines.insert(tHeadlines_004D4FD0::value_type(rating, cSLString(kHeadlineGroup, 0xcaa8785c, 1)));
 				break;
 			}
 			break;
@@ -208,14 +200,14 @@ void GetLotHeadlines_004D4FD0(cISC4Lot_004D4FD0 *lot, tHeadlines_004D4FD0 &headl
 	switch (lot->vfn_0x84())
 	{
 	case 4:
-		headlines.insert(tHeadlines_004D4FD0::value_type(0, cSLString_004D4FD0(kHeadlineGroup, 0x0a5fbdf2, 1)));
+		headlines.insert(tHeadlines_004D4FD0::value_type(0, cSLString(kHeadlineGroup, 0x0a5fbdf2, 1)));
 		break;
 	case 2:
-		headlines.insert(tHeadlines_004D4FD0::value_type(0, cSLString_004D4FD0(kHeadlineGroup, 0x4a5fbdc4, 1)));
+		headlines.insert(tHeadlines_004D4FD0::value_type(0, cSLString(kHeadlineGroup, 0x4a5fbdc4, 1)));
 		break;
 	}
 	if (lot->vfn_0xa4() < wealth)
-		headlines.insert(tHeadlines_004D4FD0::value_type(1, cSLString_004D4FD0(kHeadlineGroup, 0x6a5fbed8, 1)));
+		headlines.insert(tHeadlines_004D4FD0::value_type(1, cSLString(kHeadlineGroup, 0x6a5fbed8, 1)));
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6

@@ -11,64 +11,14 @@
 #include "sc4_asm.h"
 #include "cIGZVariant.h"
 #include "cRZString.h"
+#include "cIGZPersistDBRecord.h"
+#include "cGZPersistDBRecord.h"
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
+#include "cIGZPersistDBSegment.h"
+#include "cIGZSerializable.h"
 
 // cGZPersistDBSerialRecord Get/SetFieldVariant (stream type ids differ from cIGZVariant::Type)
-
-class cIGZIStream;
-class cIGZOStream;
-
-class cIGZSerializable : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream &stream) = 0;
-	virtual bool Read(cIGZIStream &stream) = 0;
-};
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZSerializable &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() const = 0;
-	virtual void SetUserData(cIGZVariant *data) = 0;
-	virtual cIGZVariant *GetUserData() = 0;
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t bytes) = 0;
-	virtual bool GetSint8(int8_t &out) = 0;
-	virtual bool GetUint8(uint8_t &out) = 0;
-	virtual bool GetSint16(int16_t &out) = 0;
-	virtual bool GetUint16(uint16_t &out) = 0;
-	virtual bool GetSint32(int32_t &out) = 0;
-	virtual bool GetUint32(uint32_t &out) = 0;
-	virtual bool GetSint64(int64_t &out) = 0;
-	virtual bool GetUint64(uint64_t &out) = 0;
-	virtual bool GetFloat32(float &out) = 0;
-	virtual bool GetFloat64(double &out) = 0;
-	virtual bool GetRZCharStr(char *buffer, uint32_t size) = 0;
-	virtual bool GetGZStr(cIGZString &out) = 0;
-	virtual bool GetGZSerializable(cIGZSerializable &out) = 0;
-	virtual bool GetVoid(void *buffer, uint32_t size) = 0;
-	virtual bool GetError() const = 0;
-	virtual void SetUserData(cIGZVariant *data) = 0;
-	virtual cIGZVariant *GetUserData() = 0;
-};
 
 class cRZOStream : public cIGZOStream
 {
@@ -142,57 +92,6 @@ protected:
 	uint32_t refCount;
 	bool useLittleEndian;
 	cRZAutoRefCount<cIGZVariant> userData;
-};
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-	cGZPersistResourceKey() {}
-	cGZPersistResourceKey(const cGZPersistResourceKey &k) : type(k.type), group(k.group), instance(k.instance) {}
-};
-
-class cIGZPersistDBSegment : public cIGZUnknown {};
-
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() = 0;
-	virtual int32_t GetAccessFlags() = 0;
-	virtual bool Close() = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t length) = 0;
-	virtual bool SetFieldVoid(void const *data, uint32_t length) = 0;
-	virtual uint32_t GetSize() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
-};
-
-class cGZPersistDBRecord : public cIGZPersistDBRecord
-{
-public:
-	cGZPersistDBRecord(cGZPersistResourceKey const &key, cIGZPersistDBSegment *segment);   // 0x00975C77
-	cGZPersistDBRecord(cIGZPersistDBSegment *segment);   // 0x00976192
-	virtual ~cGZPersistDBRecord();                      // 0x0097598D
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual cGZPersistResourceKey GetKey();
-	virtual int32_t GetAccessFlags();
-	virtual bool Close();
-
-	virtual void SetKey(cGZPersistResourceKey const &key);
-	virtual void SetAccessFlags(int32_t flags);
-
-protected:
-	uint16_t refCount;
-	uint16_t accessFlags;
-	cGZPersistResourceKey key;
-	cIGZPersistDBSegment *segment;
 };
 
 class cIGZPersistDBSerialRecord : public cIGZUnknown

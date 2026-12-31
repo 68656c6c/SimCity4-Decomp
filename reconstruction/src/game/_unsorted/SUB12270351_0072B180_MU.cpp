@@ -1,16 +1,8 @@
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
 #include "cISC4ZoneDeveloper.h"
+#include "tCellRect.h"
 
-struct tCellRect_0072B180
-{
-	int left, top, right, bottom;
-	tCellRect_0072B180() {}
-	tCellRect_0072B180(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int Width() const { return right - left + 1; }
-	int Height() const { return bottom - top + 1; }
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-};
 class cRZCellMapBool_0072B180
 {
 public:
@@ -34,7 +26,7 @@ public:
 class cSC4CellRegion_0072B180
 {
 public:
-	cSC4CellRegion_0072B180(const tCellRect_0072B180 &bounds, bool fill) : mBounds(bounds), mCells_0072B180(bounds.Width(), bounds.Height(), fill) {}
+	cSC4CellRegion_0072B180(const tCellRect &bounds, bool fill) : mBounds(bounds), mCells_0072B180(bounds.Width(), bounds.Height(), fill) {}
 
 	bool GetCell(int x, int z) const
 	{
@@ -50,7 +42,7 @@ public:
 		mCells_0072B180.SetValue(column, row, value);
 	}
 
-	tCellRect_0072B180 mBounds;
+	tCellRect mBounds;
 	cRZCellMapBool_0072B180 mCells_0072B180;   // +0x10
 };
 class cRegionView_0x40_0072B180   // the class name is not known
@@ -136,11 +128,11 @@ struct cCellIterator_0072B180
 	char state; // 0 before the first cell, 1 running, 2 finished
 	int x, z;
 	int step;
-	tCellRect_0072B180 bounds;
+	tCellRect bounds;
 	cCellIterator_0072B180() : step(1) {}
 	void SetBounds(int left, int top, int right, int bottom)
 	{
-		bounds = tCellRect_0072B180(left, top, right, bottom);
+		bounds = tCellRect(left, top, right, bottom);
 		if (bounds.right < bounds.left)
 			bounds.right = bounds.left;
 		if (bounds.bottom < bounds.top)

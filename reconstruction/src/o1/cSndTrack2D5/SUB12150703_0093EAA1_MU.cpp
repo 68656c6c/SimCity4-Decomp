@@ -10,7 +10,6 @@
 // string temporary whose destructor drops the vptr store (ctor 0x00408480)
 struct sStrCD5_0093EAA1 { virtual void V0_0093EAA1(); std::string s; uint32_t rc; sStrCD5_0093EAA1(const char *p); };
 
-struct IUnkD5_0093EAA1 { virtual bool QueryInterface(uint32_t iid, void **pp); virtual void AddRef(); virtual void Release(); };
 struct tSndValueD5t_0093EAA1 { virtual void v0_0093EAA1(); uint32_t val; };
 struct cKeyed3D5t_0093EAA1 { uint32_t a, b, c; };
 struct cPropSrcD5t_0093EAA1;
@@ -32,12 +31,12 @@ struct cPropSrcD5t_0093EAA1
 	virtual void v6_0093EAA1(); virtual void v7_0093EAA1();
 	virtual bool Next(const uint32_t *key, tSndValueD5t_0093EAA1 *value);   // 8
 };
-inline cMsgRefD5t_0093EAA1::~cMsgRefD5t_0093EAA1() { if (p) ((IUnkD5_0093EAA1 *)p)->Release(); }
-inline void cMsgRefD5t_0093EAA1::Release() { if (p) { cPropSrcD5t_0093EAA1 *q = p; p = 0; ((IUnkD5_0093EAA1 *)q)->Release(); } }
+inline cMsgRefD5t_0093EAA1::~cMsgRefD5t_0093EAA1() { if (p) ((cIGZUnknown *)p)->Release(); }
+inline void cMsgRefD5t_0093EAA1::Release() { if (p) { cPropSrcD5t_0093EAA1 *q = p; p = 0; ((cIGZUnknown *)q)->Release(); } }
 
 struct cAutoRefD5t_0093EAA1
 {
-	IUnkD5_0093EAA1 *p;
+	cIGZUnknown *p;
 	cAutoRefD5t_0093EAA1 &operator=(void *np);   // 0x0094909A
 };
 struct cRefDD5t_0093EAA1 { void *p; cRefDD5t_0093EAA1 &operator=(const cRefDD5t_0093EAA1 &o); };   // 0x00969FEA
@@ -158,7 +157,7 @@ bool cSndTrack2D5_0093EAA1::SetTrackDef(cMsgIfD5t_0093EAA1 *msg)
 	void *h2 = ifp->GetHelper(0xff891eaa);
 	if (h2)
 		ref88.Assign(p8c->Lookup(h2));
-	IUnkD5_0093EAA1 *x = 0;
+	cIGZUnknown *x = 0;
 	if (msg->QueryInterface(0x3b93c5e7, (void **)&x))
 	{
 		cSinkD5t_0093EAA1 *sp = &sink;

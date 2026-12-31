@@ -5,6 +5,7 @@
 #include "gzcom.h"
 #include "cISC4Demand.h"
 #include "cISC4LotConfiguration.h"
+#include "cSC4LotConfigurationObject.h"
 
 template <class T> struct SC4Rect_00732BF0
 {
@@ -73,11 +74,6 @@ public:
 	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90();
 	virtual void vfn_0x94(); virtual void vfn_0x98();
 	virtual const sBuildingRecord_00732BF0 *GetBuildingProfile(uint32_t building);   // +0x9C
-};
-struct cSC4LotConfigurationObject
-{
-	uint8_t pad_0x00[0x28];
-	std::vector<uint32_t> families;   // +0x28
 };
 
 // The original divides the address, shifted right by 2, by the number of buckets.
@@ -292,7 +288,7 @@ void cSC4ZoneDeveloper_00732BF0::ChooseLotSize(cSC4CellRegion_00732BF0 *region)
 		{
 			int32_t minCapacity = INT_MAX;
 			int32_t maxCapacity = INT_MIN;
-			for (std::vector<uint32_t>::iterator family = lotBuildings->families.begin(); family != lotBuildings->families.end(); ++family)
+			for (std::vector<uint32_t>::iterator family = lotBuildings->parameters.begin(); family != lotBuildings->parameters.end(); ++family)
 			{
 				uint32_t familyID = *family;
 				std::hash_set<uint32_t> buildings;

@@ -1,15 +1,9 @@
 #include "gzcom.h"
-
-struct cSC424HourClock_00703D50
-{
-    uint8_t pad0[0x30];
-    int32_t paused;
-    bool IsPaused();
-};
+#include "cSC424HourClock.h"
 
 #pragma code_seg(".text$00703D50")
-bool cSC424HourClock_00703D50::IsPaused()
+bool cSC424HourClock::IsPaused() const
 {
-    return paused > 0;
+    return mPauseCount > 0;
 }
 #pragma code_seg()

@@ -5,7 +5,7 @@
 
 class cIGZString;
 class cISCPropertyHolder;
-class SC4Percentage;
+struct SC4Percentage;
 
 class cISC4Ordinance : public cIGZUnknown
 {

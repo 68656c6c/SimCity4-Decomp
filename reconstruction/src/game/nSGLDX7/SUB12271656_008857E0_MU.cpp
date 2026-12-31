@@ -19,7 +19,7 @@ class IDirect3DDevice7_008857E0;
 class cTexMgr_008857E0;
 
 // queues draws into the driver's vertex buffers (cPrimitiveManager in the Mac build)
-class cDevState_008857E0
+class cPrimitiveManager_008857E0
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
@@ -57,7 +57,7 @@ public:
 	virtual void DrawArrays(uint32_t gdPrimType, int32_t first, int32_t count);
 private:
 	cRZAutoRefCount<cTexMgr_008857E0> texMgr;       // +0x0C
-	cRZAutoRefCount<cDevState_008857E0> devState;   // +0x10
+	cRZAutoRefCount<cPrimitiveManager_008857E0> devState;   // +0x10
 	uint8_t pad_0x14[0xFC];
 	uint32_t lastError;                    // +0x110
 	uint32_t curStage;                     // +0x114

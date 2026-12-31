@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 0047F200
 typedef unsigned int u32;
 #define VP_(a,b) a##b
@@ -17,14 +18,13 @@ struct cRZString833 {
     void MakeLower();   // 0x0090EAC5
 };
 struct cRZStr2_833 : cRZString833 { cRZStr2_833(); };   // 0x00578390
-struct IUnk833 { virtual bool QI(u32 id, void **out); virtual void AddRef(); virtual void Release(); };
-struct IEx833 : IUnk833 {
+struct IEx833 : cIGZUnknown {
     V4 V1 virtual void GetPath(cRZString833 *p);                       // slot 8
     V4 V4 V1 V1 virtual bool GetInfo(cRZString833 *a, cRZString833 *b, void *c);   // slot 19
 };
-struct IMgr833 { V16 V16 V4 virtual u32 GetAll(IUnk833 **arr, u32 *n); };   // slot 36
+struct IMgr833 { V16 V16 V4 virtual u32 GetAll(cIGZUnknown **arr, u32 *n); };   // slot 36
 struct Dir833 { char pad_0xad[0x14]; void Set(cRZString833 *p); };   // 0x00424380
-struct Info833 { u32 m0; char m4[8]; u32 mC; Dir833 m10; IUnk833 *m24; IEx833 *m28; };
+struct Info833 { u32 m0; char m4[8]; u32 mC; Dir833 m10; cIGZUnknown *m24; IEx833 *m28; };
 extern IMgr833 *gMgr833;   // 0x00B43CA8
 bool __cdecl GetPathDirectory833(cRZString833 *p, cRZString833 *out);   // 0x0091A847
 bool __cdecl DoesDirectoryExist833(cRZString833 *p);   // 0x0091B6CA
@@ -42,14 +42,14 @@ bool __cdecl GetIdentityInfo833(cRZString833 *path, Info833 *out)
         if (m) {
             u32 n = 0;
             n = m->GetAll(0, &n);
-            IUnk833 **arr = (IUnk833 **)NewArr833(n * 4);
+            cIGZUnknown **arr = (cIGZUnknown **)NewArr833(n * 4);
             m->GetAll(arr, &n);
             dir.MakeLower();
             for (u32 i = 0; i < n; i++) {
-                IUnk833 *e = arr[i];
+                cIGZUnknown *e = arr[i];
                 if (!found) {
                     IEx833 *ex;
-                    if (e->QI(0x856c8cf7, (void **)&ex)) {
+                    if (e->QueryInterface(0x856c8cf7, (void **)&ex)) {
                         cRZString833 p2;
                         ex->GetPath(&p2);
                         p2.MakeLower();

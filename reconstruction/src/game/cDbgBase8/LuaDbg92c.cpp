@@ -1,13 +1,12 @@
 // Debugger-service object shutdown (names inferred).
-typedef unsigned int uint32_t;
 template <int N> struct Idx {};
 void RZSTLFree(void *);
 #include "cRZAutoRefCount.h"
+#include "gzcom.h"
 
-struct cIUnk3 { virtual bool qi(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 template <int N, class B> struct Pad : Pad<N - 1, B> { virtual void f(Idx<N>, B *) = 0; };
 template <class B> struct Pad<0, B> : B {};
-struct cIObj16 : Pad<13, cIUnk3> { virtual bool v16(void *a) = 0; };
+struct cIObj16 : Pad<13, cIGZUnknown> { virtual bool v16(void *a) = 0; };
 
 struct Obj2cR { char pad_0xad[0x2c]; };
 Obj2cR *__cdecl Copy8B63D0(Obj2cR *first, Obj2cR *last, Obj2cR *dest, char *, int);       // 0x008B63D0
@@ -32,13 +31,13 @@ struct cDbgHost;
 struct cDbgBase8
 {
 	char pad_0xad0[8];
-	cRZAutoRefCount<cIUnk3> a8;
+	cRZAutoRefCount<cIGZUnknown> a8;
 	sVec2cR vec;
 	sRing *ring;
 	MapR map;
 	char pad_0x24[0x30 - 0x24];
-	cRZAutoRefCount<cIUnk3> a30;
-	cRZAutoRefCount<cIUnk3> a34;
+	cRZAutoRefCount<cIGZUnknown> a30;
+	cRZAutoRefCount<cIGZUnknown> a34;
 	cRZAutoRefCount<cIObj16> a38;
 	bool fn8B68D0();
 };

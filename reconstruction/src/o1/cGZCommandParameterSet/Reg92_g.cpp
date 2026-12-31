@@ -2,8 +2,8 @@
 // Map accessors of an unnamed property-style class (0x92A162-0x92A234) and vector<unsigned>::push_back (0x92A562).
 #include "gzcom.h"
 #include "cIGZString.h"
+#include "sNodeF83.h"
 
-struct sNodeF83 { unsigned color; sNodeF83 *parent, *left, *right; unsigned key; };
 sNodeF83 *__cdecl TreeNextF83(sNodeF83 *n);   // 0x0040D4C0
 struct IterF83
 {

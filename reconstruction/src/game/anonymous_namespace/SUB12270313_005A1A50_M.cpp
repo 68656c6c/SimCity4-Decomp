@@ -19,13 +19,9 @@ namespace std
 
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cIGZExceptionBase.h"
+#include "cS3DBox3.h"
 
-class cIGZExceptionBase
-{
-public:
-	cIGZExceptionBase(const cIGZExceptionBase &other);   // 0x00596740
-	virtual const char *What() const;                    // 0x00517F70
-};
 namespace nSCRes
 {
 class cParseError : public cIGZExceptionBase             // vtable 0x00AA0328
@@ -44,12 +40,6 @@ typedef std::vector<cRZString> ArgumentList;   // not const, as in the integrate
 
 struct cScriptBase1 { virtual void vfn_0x00(); };
 struct cScriptBase2 { virtual void vfn_0x00(); };
-
-struct cS3DBox3 {
-    cS3DVector3 min;
-    cS3DVector3 max;
-    cS3DBox3(const cS3DVector3 &lo, const cS3DVector3 &hi) : min(lo), max(hi) {}
-};
 
 // Elements of the vectors at 0x108 and 0x1b8, from their read functions 0x005B0930 and 0x005B09D0.
 struct sEntry_005B0930 {

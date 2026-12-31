@@ -9,6 +9,7 @@
 #include "cISC4App.h"
 #include "cISC4EffectsManager.h"
 #include "cISC4VisualEffect.h"
+#include "cRZCmdLine.h"
 #define SLOT_00594120(n) virtual void vfn_##n();
 #define SLOT4_00594120(n) SLOT_00594120(n##0) SLOT_00594120(n##4) SLOT_00594120(n##8) SLOT_00594120(n##c)
 struct cS3DTransform
@@ -59,14 +60,6 @@ public:
 	virtual uint32_t GetData2();                      // +0x38
 	virtual void *GetVoid2();                         // +0x3c
 };
-class cRZCmdLine_00594120
-{
-public:
-	cRZCmdLine_00594120(const char *text);                     // 0x00914E14
-	~cRZCmdLine_00594120();                                    // 0x00419490
-	bool EraseArgument(int index);                    // 0x00914C25
-	char pad_0x00[0x3c];
-};
 class cSLString_00594120 { public: virtual ~cSLString_00594120(); std::string text; };
 class cRZCallbackTimer_00594120 { public: SLOT4_00594120(0x0) SLOT_00594120(0x10) virtual void StartPeriodic(uint32_t milliseconds, cIGZUnknown *target); };   // +0x14
 class cEffectSelector_00594120                                 // the name is a guess
@@ -86,8 +79,8 @@ class cSC4EffectsManager_00594120 : public cISC4EffectsManagerBase_00594120, pub
 public:
 	virtual bool DoMessage(cIGZMessage2 *message);
 	cS3DVector3 SurfacePointTo3D_00594120(const cCellPoint_00594120 &point);   // 0x0058DE30
-	bool DoEffectCheat_00594120(cRZCmdLine_00594120 &arguments);        // 0x00592A10
-	bool DoSnowCheat_00594120(cRZCmdLine_00594120 &arguments);          // 0x0058F160
+	bool DoEffectCheat_00594120(cRZCmdLine &arguments);        // 0x00592A10
+	bool DoSnowCheat_00594120(cRZCmdLine &arguments);          // 0x0058F160
 	void DoRenderPropertiesChanged_00594120();                 // 0x00593E10
 	void DoEffectsTick_00594120();                             // 0x00593D00
 	void UpdateActiveVisualEffects_00594120();                 // 0x00593B90
@@ -152,7 +145,7 @@ bool cSC4EffectsManager_00594120::DoMessage(cIGZMessage2 *message)
 	case 0x230e27ac:
 		if (g_b43c94_00594120->GetDebugFunctionalityEnabled())
 		{
-			cRZCmdLine_00594120 arguments(static_cast<cIGZString *>(message->GetVoid2())->ToChar());
+			cRZCmdLine arguments(static_cast<cIGZString *>(message->GetVoid2())->ToChar());
 			switch (message->GetData1())
 			{
 			case 0x4921ff8e:

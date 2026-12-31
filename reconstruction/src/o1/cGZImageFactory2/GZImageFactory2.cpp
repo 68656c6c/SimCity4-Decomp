@@ -9,18 +9,9 @@
 #include "cIGZPersistDBRecord.h"
 #include "cIGZPersistResource.h"
 #include "cIGZPersistResourceFactory.h"
+#include "cRZCriticalSection.h"
 
 class cIGZPersistDBSerialRecord;
-
-class cRZCriticalSection
-{
-public:
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *data;
-};
 
 class cGZPersistResourceFactory : public cIGZPersistResourceFactory
 {

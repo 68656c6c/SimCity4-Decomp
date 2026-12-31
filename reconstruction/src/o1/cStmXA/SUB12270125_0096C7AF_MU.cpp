@@ -4,30 +4,8 @@
 // names are inferred.
 #include <string.h>
 #include "gzcom.h"
-
-class cISrcU_0096C7AF : public cIGZUnknown
-{
-public:
-	virtual void u3_0096C7AF(); virtual void u4_0096C7AF(); virtual void u5_0096C7AF(); virtual void u6_0096C7AF(); virtual void u7_0096C7AF(); virtual void u8_0096C7AF();
-	virtual void u9_0096C7AF(); virtual void u10_0096C7AF(); virtual void u11_0096C7AF();
-	virtual bool ReadU32_0096C7AF(uint32_t *out, uint32_t n);   // +0x30
-	virtual void u13_0096C7AF(); virtual void u14_0096C7AF();
-	virtual void u15_0096C7AF(); virtual void u16_0096C7AF(); virtual void u17_0096C7AF(); virtual void u18_0096C7AF(); virtual void u19_0096C7AF(); virtual void u20_0096C7AF();
-	virtual void u21_0096C7AF(); virtual void u22_0096C7AF(); virtual void u23_0096C7AF(); virtual void u24_0096C7AF(); virtual void u25_0096C7AF(); virtual void u26_0096C7AF();
-	virtual bool Read(void *dst, uint32_t n);   // +0x6C
-	virtual void u28_0096C7AF(); virtual void u29_0096C7AF(); virtual void u30_0096C7AF(); virtual void u31_0096C7AF(); virtual void u32_0096C7AF();
-	virtual void u33_0096C7AF(); virtual void u34_0096C7AF(); virtual void u35_0096C7AF(); virtual void u36_0096C7AF(); virtual void u37_0096C7AF();
-	virtual void u38_0096C7AF(); virtual void u39_0096C7AF(); virtual void u40_0096C7AF(); virtual void u41_0096C7AF(); virtual void u42_0096C7AF();
-	virtual void u43_0096C7AF(); virtual void u44_0096C7AF(); virtual void u45_0096C7AF(); virtual void u46_0096C7AF(); virtual void u47_0096C7AF();
-	virtual void u48_0096C7AF(); virtual void u49_0096C7AF(); virtual void u50_0096C7AF(); virtual void u51_0096C7AF();
-	virtual uint32_t GetSize_0096C7AF();   // +0xD0
-};
-class cIAuxU_0096C7AF : public cIGZUnknown
-{
-public:
-	virtual void u3_0096C7AF(); virtual void u4_0096C7AF();
-	virtual void Sig5_0096C7AF();    // +0x14
-};
+#include "cIAuxU.h"
+#include "cISrcU.h"
 
 template <class T> struct cRefHand_0096C7AF
 {
@@ -87,7 +65,6 @@ public:
 	virtual void v20_0096C7AF(uint32_t);
 	virtual ~cStmXA_0096C7AF();
 
-
 	bool DecodeBlock();   // 0x0096C7AF
 	bool Decode16_0096C7AF();      // 0x0096C893
 	uint32_t ReadSamples_0096C7AF(void *dst, uint32_t n);   // 0x0096CA20
@@ -98,8 +75,8 @@ public:
 	int pos18;                           // +0x18
 	uint32_t x1c, x20;
 	uint32_t x24, x28, x2c;
-	cRefHand_0096C7AF<cISrcU_0096C7AF> src;                // +0x30
-	cRefHand2_0096C7AF<cIAuxU_0096C7AF> aux;               // +0x34
+	cRefHand_0096C7AF<cISrcU> src;                // +0x30
+	cRefHand2_0096C7AF<cIAuxU> aux;               // +0x34
 	uint8_t hdr[0x14];                   // +0x38
 	bool f4c;
 	uint32_t x50, x54, x58;
@@ -112,7 +89,6 @@ public:
 	uint8_t out[0x70];                   // +0x7C
 	uint8_t buf[0xF00];                  // +0xEC
 };
-
 
 #pragma code_seg(".text$0096C7AF")
 bool cStmXA_0096C7AF::DecodeBlock()

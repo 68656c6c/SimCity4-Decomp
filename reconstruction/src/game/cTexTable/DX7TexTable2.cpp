@@ -3,47 +3,13 @@
 #include <vector>
 #include <string.h>
 #pragma intrinsic(memcpy)
+#include "sTexEntry.h"
+#include "sSlotMap.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int i32;
 
-struct sTexLevel
-{
-	u32 a, b, c, d;
-	u8 f10, f11;
-	u8 pad[2];
-	sTexLevel() { a = 0; d = 0; }
-};
-
-struct sTexEntry   // 204 bytes
-{
-	sTexLevel lvl[9];
-	i32 width;       // +0xb4
-	i32 height;      // +0xb8
-	u8 valid;        // +0xbc
-	u8 pad1[3];
-	u32 fC0;
-	u8 flagC4;
-	u8 flagC5;
-	u8 paramC6;
-	u8 paramC7;
-	u8 paramC8;
-	u8 pad2[3];
-	sTexEntry() { valid = 0; }
-};
-
-struct sSlotMap
-{
-	u32 *buffer;
-	u32 pad4;
-	i32 freeCount;
-	i32 total;
-	u32 words[8];
-	i32 Alloc(i32 n);   // 0x008DE4E0
-	sSlotMap() { buffer = 0; freeCount = 0; for (int i = 0; i < 8; i++) words[i] = 0; }
-};
 void *operator new(unsigned int n);
-
 
 template<class T> inline const T &maxref(const T &a, const T &b) { return a < b ? b : a; }
 

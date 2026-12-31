@@ -35,7 +35,7 @@ R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@
 R ??0cRZString@@QAE@ABV0@II@Z
 R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
 R ??4cRZString@@QAEAAV0@ABV0@@Z
-R ?push_back@?$vector@VcGZPlayListEntry_008D64E3@@V?$allocator@VcGZPlayListEntry_008D64E3@@@_STL@@@_STL@@QAEXABVcGZPlayListEntry_008D64E3@@@Z
+R ?push_back@?$vector@VcGZPlayListEntry@@V?$allocator@VcGZPlayListEntry@@@_STL@@@_STL@@QAEXABVcGZPlayListEntry@@@Z
 R ??_C@_01IHBHIGKO@?0?$AA@
 R ??_C@_01JLIPDDHJ@?3?$AA@
 N ?Read@cRZFile@@UAE_NPAXI@Z ?Read@cRZFile@@UAE_NPAXI@Z$F

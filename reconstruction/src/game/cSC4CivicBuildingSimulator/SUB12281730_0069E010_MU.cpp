@@ -7,6 +7,10 @@
 #include "cRZRandom.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISC4City.h"
+#include "cISC4Occupant.h"
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
+#include "SC4Percentage.h"
 
 class cRZStr_0069E010 : public cIGZString, public std::string
 {
@@ -50,53 +54,28 @@ public:
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-// Starts at zero, as in the matched 0x006AD950. The binary stores the zero as an immediate (0x0069E0FA) while ebx, edi and esi are in use.
-struct SC4Percentage_0069E010
-{
-	float value;
-	SC4Percentage_0069E010() : value(0) {}
-};
 struct BudgetItem
 {
 	uint32_t department;
 	char pad_0x04[0x18];
-	SC4Percentage_0069E010 strength;     // +0x1C
+	SC4Percentage strength;     // +0x1C; starts at zero, stored as an immediate (0x0069E0FA) while ebx, edi and esi are in use
 };
 class cISCPropertyHolder;
-class cISC4Occupant_0069E010
-{
-public:
-	V4 V1 V1
-	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
-};
 class cISC4AutomataControllerManager
 {
 public:
 	V4 V4 V1 V1
-	virtual void vfn_0x28(cIGZString &name, cISC4Occupant_0069E010 *occupant, int);
+	virtual void vfn_0x28(cIGZString &name, cISC4Occupant *occupant, int);
 };
 class cISC4DepartmentBudget
 {
 public:
 	V4 V4 V1 V1
-	virtual const SC4Percentage_0069E010 &GetFundingPercentage();   // +0x28
-};
-class cISC4Lot_0069E010
-{
-public:
-	V16 V16 V1 V1 V1
-	virtual int GetCondition();                // +0x8C
-	virtual void SetCondition(int condition);  // +0x90
-};
-class cISC4LotManager_0069E010
-{
-public:
-	V4 V4 V4 V1 V1
-	virtual cISC4Lot_0069E010 *GetOccupantLot(cISC4Occupant_0069E010 *occupant);   // +0x38
+	virtual const SC4Percentage &GetFundingPercentage();   // +0x28
 };
 extern cISC4City *gCity_0069E010;                         // 0x00B43CEC
 extern cISC4BudgetSimulator *gBudgetSimulator_0069E010;   // 0x00B43D64
-extern cISC4LotManager_0069E010 *gLotManager_0069E010;             // 0x00B43D08
+extern cISC4LotManager *gLotManager_0069E010;             // 0x00B43D08
 extern const char *gApeEscapeController_0069E010;         // 0x00B0D1E8, "ape_escape"
 
 class cSC4CivicBuildingSimulator_0069E010
@@ -104,8 +83,8 @@ class cSC4CivicBuildingSimulator_0069E010
 public:
 	void UpdateBuildings();
 	char pad_0x00[0x40];
-	std::list<cISC4Occupant_0069E010 *> mEffectBuildings;   // +0x40
-	std::list<cISC4Occupant_0069E010 *> mFundedBuildings;   // +0x44
+	std::list<cISC4Occupant *> mEffectBuildings;   // +0x40
+	std::list<cISC4Occupant *> mFundedBuildings;   // +0x44
 };
 #pragma code_seg(".text$0069E010")
 void cSC4CivicBuildingSimulator_0069E010::UpdateBuildings()
@@ -116,7 +95,7 @@ void cSC4CivicBuildingSimulator_0069E010::UpdateBuildings()
 		if (random.RandomDoubleUniform() <= 0.01f)
 		{
 			uint32_t index = random.RandomUint32Uniform(mEffectBuildings.size());
-			std::list<cISC4Occupant_0069E010 *>::iterator it = mEffectBuildings.begin();
+			std::list<cISC4Occupant *>::iterator it = mEffectBuildings.begin();
 			while (it != mEffectBuildings.end() && index != 0)
 			{
 				++it;
@@ -124,7 +103,7 @@ void cSC4CivicBuildingSimulator_0069E010::UpdateBuildings()
 			}
 			if (it != mEffectBuildings.end())
 			{
-				cISC4Occupant_0069E010 *building = *it;
+				cISC4Occupant *building = *it;
 				cISC4AutomataControllerManager *controllers = gCity_0069E010->GetAutomataControllerManager();
 				if (controllers)
 				{
@@ -137,17 +116,17 @@ void cSC4CivicBuildingSimulator_0069E010::UpdateBuildings()
 	if (!mFundedBuildings.empty())
 	{
 		cISC4BudgetSimulator *budgetSimulator = gBudgetSimulator_0069E010;
-		std::list<cISC4Occupant_0069E010 *>::iterator end = mFundedBuildings.end();
-		for (std::list<cISC4Occupant_0069E010 *>::iterator it = mFundedBuildings.begin(); it != end; ++it)
+		std::list<cISC4Occupant *>::iterator end = mFundedBuildings.end();
+		for (std::list<cISC4Occupant *>::iterator it = mFundedBuildings.begin(); it != end; ++it)
 		{
-			cISC4Occupant_0069E010 *building = *it;
+			cISC4Occupant *building = *it;
 			BudgetItem item;
 			if (budgetSimulator->GetBudgetItemForPurpose(building->AsPropertyHolder(), 0xaa59670c, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(item)))
 			{
 				cISC4DepartmentBudget *budget = budgetSimulator->GetDepartmentBudget(item.department);
 				if (budget)
 				{
-					cISC4Lot_0069E010 *lot = gLotManager_0069E010->GetOccupantLot(building);
+					cISC4Lot *lot = gLotManager_0069E010->GetOccupantLot(building);
 					if (lot)
 					{
 						if (budget->GetFundingPercentage().value < 0.5f)

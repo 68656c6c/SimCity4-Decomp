@@ -1,12 +1,12 @@
+#include "gzcom.h"
 //@@block 00632EF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 template <class T> struct W_prmw_00632EF0 { T v; W_prmw_00632EF0() {} W_prmw_00632EF0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00632EF0 &operator=(T x) { v = x; return *this; } };
-struct Unk_00632EF0 { virtual char QI_00632EF0(unsigned, void *); virtual int AddRef(); virtual int Release(); };
 struct CI_00632EF0 {
-    int x, z; unsigned type; Unk_00632EF0 *obj; char b10; char pad_0x11[3]; W_prmw_00632EF0<int> m14; char pad_0x18[0x51 - 0x18];
+    int x, z; unsigned type; cIGZUnknown *obj; char b10; char pad_0x11[3]; W_prmw_00632EF0<int> m14; char pad_0x18[0x51 - 0x18];
     char b51, b52, b53, b54, b55, b56, b57; float h[4]; float lh[4][2]; char pad_0x88[0x20]; long idx[4]; int last;
     CI_00632EF0(); ~CI_00632EF0() { if (obj) obj->Release(); } CI_00632EF0 &operator=(const CI_00632EF0 &o); };
 struct NWC_00632EF0 { char pad_u1[0x28]; CI_00632EF0 *GetCell(int key); CI_00632EF0 *CreateCell(int key); };

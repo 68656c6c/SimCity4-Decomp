@@ -3,6 +3,7 @@
 // message target may limit the inner area (message 0xA2BF8AD2), afterwards it is told about it (0xA2BF8AD3).
 #include <climits>
 #include "gzcom.h"
+#include "cIGZWinMessageTarget.h"
 
 struct cRZRect
 {
@@ -24,12 +25,6 @@ struct cGZMessage
 };
 
 class cIGZWin;
-class cIGZWinMessageTarget_0099A0AF : public cIGZUnknown
-{
-public:
-	virtual bool DoWinMessage(cIGZWin *window, cGZMessage &message) = 0;                     // +0x0c
-	virtual bool DoWinMsg(cIGZWin *window, uint32_t type, void *data1, uint32_t data2, uint32_t data3) = 0;   // +0x10
-};
 
 class cIGZWin : public cIGZUnknown
 {
@@ -108,7 +103,7 @@ private:
 	int32_t minWidth, minHeight;            // +0xe8
 	uint8_t pad_0xf0[0xfc - 0xf0];
 	cRZRect innerArea;                      // +0xfc
-	cIGZWinMessageTarget_0099A0AF *messageTarget;    // +0x10c
+	cIGZWinMessageTarget *messageTarget;    // +0x10c
 };
 
 #pragma code_seg(".text$0099A0AF")

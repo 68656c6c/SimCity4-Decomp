@@ -7,6 +7,7 @@
 #include "cISC4LotManager.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
+#include "tCellRect.h"
 
 struct tEffectTransform_005796E0
 {
@@ -15,7 +16,6 @@ struct tEffectTransform_005796E0
 	cS3DVector3 position;                             // +0x28
 	float scale;                                      // +0x34
 };
-struct tCellRect_005796E0 { int left, top, right, bottom; };
 
 struct cISC4Effect_005796E0
 {
@@ -44,9 +44,9 @@ struct cRZCellMapBool_005796E0
 };
 struct cSC4CellRegion_005796E0
 {
-	tCellRect_005796E0 bounds;
+	tCellRect bounds;
 	cRZCellMapBool_005796E0 cells;
-	cSC4CellRegion_005796E0(const tCellRect_005796E0 *rect, int value); // 0x442640
+	cSC4CellRegion_005796E0(const tCellRect *rect, int value); // 0x442640
 };
 struct cISC4SoundManager_005796E0
 {
@@ -172,7 +172,7 @@ void cSC4DisasterInstanceFire_005796E0::ToastOccupant(cISC4Occupant *occupant)
             cISC4Lot *lot;
             if (burnsLot && (lot = DAT_00b43d08_005796E0->GetOccupantLot(occupant)) != 0)
             {
-                tCellRect_005796E0 bounds;
+                tCellRect bounds;
                 lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
                 cSC4CellRegion_005796E0 region(&bounds, 1);
                 cS3DVector3 result;

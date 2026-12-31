@@ -1,20 +1,14 @@
 #include <vector>
+#include "gzcom.h"
 
-class cIUnknown_00471290
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
 
 struct tAutoPtr_00471290
 {
 	tAutoPtr_00471290() : object(0) {}
 	~tAutoPtr_00471290() { if (object) object->Release(); }
-	tAutoPtr_00471290 &operator=(cIUnknown_00471290 *other)
+	tAutoPtr_00471290 &operator=(cIGZUnknown *other)
 	{
-		cIUnknown_00471290 *old = object;
+		cIGZUnknown *old = object;
 		if (other != old)
 		{
 			if (other)
@@ -25,7 +19,7 @@ struct tAutoPtr_00471290
 		}
 		return *this;
 	}
-	cIUnknown_00471290 *object;
+	cIGZUnknown *object;
 };
 
 class __declspec(novtable) cInterfaceA_00471290

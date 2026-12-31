@@ -13,19 +13,8 @@
 #include "cIGZCOM.h"
 #include "cIGZWin.h"
 #include "cIGZWinBtn.h"
+#include "cGZWin.h"
 
-class cGZWin : public cIGZWin
-{
-public:
-	virtual bool Init();                    // 0x0099C2C3
-	bool IsInitialized();                   // 0x0099BC31
-protected:
-	char pad_0x04[0x48 - 0x04];
-	cIGZWin *parent;                        // +0x48
-	char pad_0x4c[0xA8 - 0x4C];
-	cRZRect area;                           // +0xA8
-	char pad_0xb8[0xD8 - 0xB8];
-};
 class cIGZWinText
 {
 public:

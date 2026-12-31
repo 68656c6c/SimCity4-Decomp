@@ -5,6 +5,7 @@
 #include <vector>
 #include "cRZString.h"
 #pragma intrinsic(sin, cos)
+#include "cIGZExceptionBase.h"
 
 struct cS3DVector3
 {
@@ -83,12 +84,6 @@ struct cS3DTransform
 	__forceinline void RotateZ(float angle) { rotation.RotateZ(angle); changeFlags |= 4; changeCount++; }
 };
 
-class cIGZExceptionBase
-{
-public:
-	cIGZExceptionBase(const cIGZExceptionBase &other);   // 0x00596740
-	virtual const char *What() const;                    // 0x00517F70
-};
 namespace nSCRes
 {
 class cParseError : public cIGZExceptionBase             // vtable 0x00AA0328

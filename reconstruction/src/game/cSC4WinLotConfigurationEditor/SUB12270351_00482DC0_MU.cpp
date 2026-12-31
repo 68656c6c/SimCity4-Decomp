@@ -7,6 +7,7 @@
 #include "cRZString.h"
 #include "cIGZWin.h"
 #include "cISC4FloraSimulator.h"
+#include "cIGZWinMessageFilter.h"
 
 struct cGZWinListSelection_00482DC0 { uint32_t column, row; };
 struct cIGZWinListView_00482DC0 : cIGZUnknown
@@ -50,7 +51,6 @@ inline bool Contains(const std::vector<uint32_t> &ids, uint32_t id)
 {
 	return std::find(ids.begin(), ids.end(), id) != ids.end();
 }
-struct cIGZWinMessageFilter { virtual void vfn_0x00_00482DC0(); };
 struct cSC4LotEditorBase_00482DC0 { virtual void vfn_0x00_00482DC0(); cIGZWinMgr *windowManager; char pad_0x08[0x120]; };
 struct cSC4WinLotConfigurationEditor_00482DC0 : cSC4LotEditorBase_00482DC0, cIGZWinMessageFilter   // second base at +0x128
 {

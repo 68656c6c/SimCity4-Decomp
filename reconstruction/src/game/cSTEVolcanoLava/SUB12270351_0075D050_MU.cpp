@@ -1,5 +1,4 @@
 // cSTEVolcanoLava_0075D050: draws the visible lava rows through the vertex buffer. Members as in the constructor 0075E820.
-#include "SC4DrawContext.h"
 
 struct tSurfacePoint_0075D050                 // 0x20 bytes
 {
@@ -8,10 +7,8 @@ struct tSurfacePoint_0075D050                 // 0x20 bytes
 	float u0, v0, u1, v1;
 };
 
-struct cCellRect_0075D050
-{
-	int left, top, right, bottom;
-};
+#include "cCellRect.h"
+#include "SC4DrawContext.h"
 
 class cSTEVertBufExtn_0075D050
 {
@@ -44,8 +41,8 @@ private:
 	unsigned char pad_0x3c[8];
 	tSurfacePoint_0075D050 *mSurfacePoints;     // +0x44
 	unsigned char pad_0x48[0x24];
-	cCellRect_0075D050 mBounds;                 // +0x6c
-	cCellRect_0075D050 mVisibleRect;            // +0x7c
+	cCellRect mBounds;                 // +0x6c
+	cCellRect mVisibleRect;            // +0x7c
 };
 
 #pragma code_seg(".text$0075D050")

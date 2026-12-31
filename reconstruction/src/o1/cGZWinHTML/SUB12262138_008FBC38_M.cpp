@@ -3,14 +3,15 @@
 #include <algorithm>
 #include "models/GZWinCore.h"
 #include "cRZCriticalSection.h"
+#include "cRZCallbackTimer.h"
 
 #define SC4_ASSERT(name, c) typedef char name[(c) ? 1 : -1]
 
 // the text view that parses and lays out one document (0x1c4 bytes)
-class cHtmlParserView : public cIGZUnknown
+class cHTMLDocument : public cIGZUnknown
 {
 public:
-	cHtmlParserView();   // 0x00905AC5
+	cHTMLDocument();   // 0x00905AC5
 	bool Init(cIGZUnknown *window, cIGZUnknown *context, const cRZString &baseURL);   // 0x009007CA
 	bool Shutdown();     // 0x00900357
 
@@ -29,12 +30,12 @@ public:
 };
 
 // the layout context (0x68 bytes); the integrated copy is in HtmlCtx.cpp
-struct cHtmlCtx
+struct cHTMLDrawContext
 {
-	cHtmlCtx();   // 0x008FE2C6
+	cHTMLDrawContext();   // 0x008FE2C6
 
 	uint32_t field_0x00;
-	cHtmlParserView *view;   // +0x04
+	cHTMLDocument *view;   // +0x04
 	uint32_t field_0x08;
 	cRZRect window;          // +0x0c
 	cRZRect page;            // +0x1c
@@ -42,24 +43,6 @@ struct cHtmlCtx
 };
 
 typedef void (*TimerFunc)(void *context);
-
-class cRZCallbackTimer
-{
-public:
-	cRZCallbackTimer();   // 0x00932C23
-	virtual ~cRZCallbackTimer();
-	virtual bool SetPeriod(uint32_t period);
-	virtual bool GetPeriod(uint32_t *period);
-	virtual bool SetInterval(uint32_t interval);
-	virtual bool GetInterval(uint32_t *interval);
-	virtual bool StartPeriodic(uint32_t interval, cIGZUnknown *userObject);          // +0x14
-	virtual bool StartOneShot(uint32_t delay, cIGZUnknown *userObject);
-	virtual bool Stop();                                                    // +0x1c
-	virtual bool IsRunning();                                               // +0x20
-	virtual bool SetCallback(TimerFunc function, void *context);             // +0x24
-
-	char pad_0x04[0x24];
-};
 
 struct cURL
 {
@@ -126,8 +109,8 @@ public:
 	virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
 	virtual bool DoMessage(void *message);
 
-	cHtmlCtx layout;                     // +0xe0
-	cHtmlParserView *view;               // +0x148
+	cHTMLDrawContext layout;                     // +0xe0
+	cHTMLDocument *view;               // +0x148
 	cRZCriticalSection viewLock;         // +0x14c
 	cRZRect field_0x154;
 	uint32_t field_0x164, field_0x168;
@@ -167,7 +150,7 @@ cGZWinHTML::cGZWinHTML()
 #pragma code_seg(".text$008FBDE4")
 bool cGZWinHTML::LoadDocument(const std::string &text, const cRZString &baseURLText)
 {
-	cHtmlParserView *newView = new cHtmlParserView;
+	cHTMLDocument *newView = new cHTMLDocument;
 	newView->AddRef();
 	newView->Init(static_cast<cIGZWin *>(this), context, baseURLText);
 	if (fonts[0])

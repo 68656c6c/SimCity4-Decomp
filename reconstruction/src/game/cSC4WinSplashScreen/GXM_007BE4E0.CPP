@@ -23,98 +23,12 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMessageFilter.h"
 #include "cIGZWinMgr.h"
+#include "cGZMessage.h"
+#include "cIGZString.h"
+#include "cRZString.h"
 
-// cIGZString_007BE4E0: the GZCOM string interface (method order as in Scion; MSVC lays
+// cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
-
-class __declspec(novtable) cIGZString_007BE4E0 : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString_007BE4E0 *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString_007BE4E0 &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString_007BE4E0 &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString_007BE4E0 &operator=(const cIGZString_007BE4E0 &other) = 0;
-	virtual void Copy(const cIGZString_007BE4E0 &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString_007BE4E0 &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString_007BE4E0 &Append(const cIGZString_007BE4E0 &src) = 0;
-	virtual cIGZString_007BE4E0 &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString_007BE4E0 &Insert(uint32_t position, const cIGZString_007BE4E0 &src) = 0;
-	virtual cIGZString_007BE4E0 &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString_007BE4E0 &Replace(uint32_t position, const cIGZString_007BE4E0 &src) = 0;
-	virtual cIGZString_007BE4E0 &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString_007BE4E0 &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString_007BE4E0 &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual void Sprintf(const char *format, ...) = 0;
-};
-
-class cRZString_007BE4E0 : public cIGZString_007BE4E0, public std::string
-{
-public:
-	cRZString_007BE4E0();
-	// (with its default arguments, also the copy constructor)
-	cRZString_007BE4E0(const cRZString_007BE4E0 &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString_007BE4E0(const char *src) : std::string(src), refCount(0) {}
-	cRZString_007BE4E0(const char *src, uint32_t length);
-	cRZString_007BE4E0(const cIGZString_007BE4E0 &src);
-	cRZString_007BE4E0(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString_007BE4E0(const std::string &src);
-	cRZString_007BE4E0 &operator=(const cRZString_007BE4E0 &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString_007BE4E0() {}
-
-	void MakeLower();
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString_007BE4E0 *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString_007BE4E0 &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString_007BE4E0 &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString_007BE4E0 &operator=(const cIGZString_007BE4E0 &other);
-	virtual void Copy(const cIGZString_007BE4E0 &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString_007BE4E0 &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString_007BE4E0 &Append(const cIGZString_007BE4E0 &src);
-	virtual cIGZString_007BE4E0 &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString_007BE4E0 &Insert(uint32_t position, const cIGZString_007BE4E0 &src);
-	virtual cIGZString_007BE4E0 &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString_007BE4E0 &Replace(uint32_t position, const cIGZString_007BE4E0 &src);
-	virtual cIGZString_007BE4E0 &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString_007BE4E0 &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString_007BE4E0 &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
-
-struct cGZMessage
-{
-	cGZMessage &operator=(const cGZMessage &o);   // 0x00473080
-	uint32_t type;
-	uint32_t data1;
-	uint32_t data2;
-	uint32_t data3;
-};
 
 // (a packed colour, opaque white unless set)
 struct cRZColor32_007BE4E0
@@ -224,7 +138,6 @@ cIGZWinMgr *RZGetWinMgr();   // 0x00913C46
 // (the graphics system and draw buffers make colours: slots 34 and 30)
 
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
-
 
 class cIGZWinSurfaceFactory_007BE4E0 : public cIGZUnknown
 {
@@ -361,8 +274,8 @@ public:
 	virtual void HideWindow() = 0;
 	virtual bool IsVisible() const = 0;
 	virtual bool IsEnabled() const = 0;
-	virtual cIGZString_007BE4E0 *GetCaption() const = 0;
-	virtual cIGZString_007BE4E0 &SetCaption(cIGZString_007BE4E0 const &text) = 0;
+	virtual cIGZString *GetCaption() const = 0;
+	virtual cIGZString &SetCaption(cIGZString const &text) = 0;
 	virtual cIGZWinKeyAccelerator *GetKeyboardAccelerator() = 0;
 	virtual void SetKeyboardAccelerator(cIGZWinKeyAccelerator *accelerator) = 0;
 	virtual bool AccelerateKeyboardMsg(cGZMessage const &msg) = 0;
@@ -524,8 +437,8 @@ public:
 	virtual void HideWindow();
 	virtual bool IsVisible() const;
 	virtual bool IsEnabled() const;
-	virtual cIGZString_007BE4E0 *GetCaption() const;
-	virtual cIGZString_007BE4E0 &SetCaption(cIGZString_007BE4E0 const &text);
+	virtual cIGZString *GetCaption() const;
+	virtual cIGZString &SetCaption(cIGZString const &text);
 	virtual cIGZWinKeyAccelerator *GetKeyboardAccelerator();
 	virtual void SetKeyboardAccelerator(cIGZWinKeyAccelerator *accelerator);
 	virtual bool AccelerateKeyboardMsg(cGZMessage const &msg);
@@ -641,7 +554,7 @@ protected:
 	cGZWinChildList_007BE4E0 *childList;               // +0x44
 	cIGZWin *parent;                          // +0x48
 	cIGZWin *notificationTarget;              // +0x4C
-	cRZString_007BE4E0 caption;                        // +0x50
+	cRZString caption;                        // +0x50
 	cIGZWinSurface_007BE4E0 *surface;                  // +0x64
 	cIGZBuffer *member68;                     // +0x68
 	cIGZWinDraw_007BE4E0 *member6C;                    // +0x6C (the buffer's drawing context)

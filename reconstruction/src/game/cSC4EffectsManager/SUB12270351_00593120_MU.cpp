@@ -3,6 +3,7 @@
 #include "gzcom.h"
 #include "cS3DVector3.h"
 #include "cIGZSystemService.h"
+#include "SC4Percentage.h"
 
 struct cS3DBox_00593120 { cS3DVector3 min, max; };
 struct cS3DColor_00593120
@@ -32,17 +33,8 @@ struct tDrawOptions_00593120
 	bool drawDebugInfo;       // +0x3FC
 };
 struct tDrawBudget_00593120 { char pad_0x00[0xE4]; int particleLimit; };                          // +0xE4
-class SC4Percentage_00593120
-{
-public:
-	SC4Percentage_00593120() : value(0.0f) {}
-	SC4Percentage_00593120(float v) : value(v) {}
-	operator float() const { return value; }
-private:
-	float value;
-};
 
-struct tDrawDetail_00593120 { char pad_0x00[0x94]; SC4Percentage_00593120 maxScale; char pad_0x98[0x24]; float damping; };   // +0x94, +0xBC
+struct tDrawDetail_00593120 { char pad_0x00[0x94]; SC4Percentage maxScale; char pad_0x98[0x24]; float damping; };   // +0x94, +0xBC
 struct tDrawSettings_00593120
 {
 	char pad_0x00[0xC];

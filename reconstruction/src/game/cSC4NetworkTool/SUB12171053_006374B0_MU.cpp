@@ -2,15 +2,9 @@
 // runs of network cells. A height of zero or less is replaced by the terrain height at that end.
 #include <vector>
 #include "cS3DVector3.h"
+#include "tCellPoint.h"
 
 struct cS3DPlane { float a, b, c, d; };
-
-struct tCellPoint_00637780
-{
-    int x, z;
-
-    tCellPoint_00637780() {}
-};
 
 struct tCellRun_00637780 { int first, last, type; };
 
@@ -76,7 +70,7 @@ public:
     Map4c_00637780* m4c;                         // 0x4c
     char pad_0x50[0x54 - 0x50];
     std::vector<tCellRun_00637780> mRuns;        // 0x54
-    std::vector<tCellPoint_00637780> mCells;     // 0x60
+    std::vector<tCellPoint> mCells;     // 0x60
     char pad_0x6c[0x74 - 0x6c];
     int mFirstRun;                      // 0x74
     int field_0x78;
@@ -182,9 +176,9 @@ void cSC4NetworkTool::ComputeReferencePlaneForVertexMovement(cS3DPlane* plane, i
     int lastCell = mRuns[lastRun].first;
     int direction = mFirstRun > 0 ? mDirection : mPreviousDirection;
     int opposite = (direction + 4) % 8;
-    const tCellPoint_00637780& start = mCells[firstCell];
-    const tCellPoint_00637780& end = mCells[lastCell];
-    tCellPoint_00637780 startCorners[2], endCorners[2];
+    const tCellPoint& start = mCells[firstCell];
+    const tCellPoint& end = mCells[lastCell];
+    tCellPoint startCorners[2], endCorners[2];
     bool fixed = false;
 
     startCorners[0].x = kEndCornersA_00AA8AE0[direction][0] + start.x;

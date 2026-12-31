@@ -2,19 +2,13 @@
 #include <string.h>
 #include "gzcom.h"
 #include "cIGZPersistDBSegment.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
 
 class cIGZString;
 class cIGZVariant;
 class cIGZSerializable;
-class cIGZOStream;
-class cIGZIStream;
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
 
 class cIGZPersistDBRecord : public cIGZUnknown
 {
@@ -89,52 +83,6 @@ public:
 	virtual uint32_t GetPosition() = 0;
 	virtual bool SeekAbsolute(uint32_t position) = 0;
 	virtual bool SeekRelative(int32_t offset) = 0;
-};
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *value) = 0;
-	virtual bool SetGZStr(const cIGZString &value) = 0;
-	virtual bool SetGZSerializable(const cIGZSerializable &value) = 0;
-	virtual bool SetVoid(const void *data, uint32_t size) = 0;
-	virtual bool GetError() const = 0;
-	virtual void SetUserData(cIGZVariant *data) = 0;
-	virtual cIGZVariant *GetUserData() = 0;
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t bytes) = 0;
-	virtual bool GetSint8(int8_t &value) = 0;
-	virtual bool GetUint8(uint8_t &value) = 0;
-	virtual bool GetSint16(int16_t &value) = 0;
-	virtual bool GetUint16(uint16_t &value) = 0;
-	virtual bool GetSint32(int32_t &value) = 0;
-	virtual bool GetUint32(uint32_t &value) = 0;
-	virtual bool GetSint64(int64_t &value) = 0;
-	virtual bool GetUint64(uint64_t &value) = 0;
-	virtual bool GetFloat32(float &value) = 0;
-	virtual bool GetFloat64(double &value) = 0;
-	virtual bool GetRZCharStr(char *value, uint32_t size) = 0;
-	virtual bool GetGZStr(cIGZString &value) = 0;
-	virtual bool GetGZSerializable(cIGZSerializable &value) = 0;
-	virtual bool GetVoid(void *data, uint32_t size) = 0;
-	virtual bool GetError() const = 0;
-	virtual void SetUserData(cIGZVariant *data) = 0;
-	virtual cIGZVariant *GetUserData() = 0;
 };
 
 class cGZPersistDBRecordBase : public cIGZPersistDBRecord

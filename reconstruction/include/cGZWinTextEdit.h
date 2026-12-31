@@ -19,47 +19,13 @@
 #include "cRZColor.h"
 #include "cRZRect.h"
 #include "cRZString.h"
+#include "cRZCallbackTimer.h"
 #include "cRZTimer.h"
 
 class cIGZBuffer;
 class cIGZClipboardManager;
 class cIGZFont;
 class cIGZWinScrollbar;
-
-// calls a function again and again, or once (constructor 0x00932C23, vtable 0x00AD1F14, 0x28 bytes); defaults: resolution 100,
-// period 1000 milliseconds. SetResolution, SetPeriod, StartPeriodic and StartOneShot are Mac names, the other names are ours.
-class cRZCallbackTimer
-{
-public:
-	typedef void (__cdecl *CallbackFunction)(void *context);
-
-	cRZCallbackTimer();
-	virtual ~cRZCallbackTimer();
-	virtual bool SetResolution(uint32_t resolution);
-	virtual bool GetResolution(uint32_t &resolution);
-	virtual bool SetPeriod(uint32_t period);
-	virtual bool GetPeriod(uint32_t &period);
-	virtual bool StartPeriodic(uint32_t period, cIGZUnknown *object);
-	virtual bool StartOneShot(uint32_t delay, cIGZUnknown *object);
-	virtual bool Stop();
-	virtual bool IsRunning();                                                       // slot 8
-	virtual bool SetCallbackFunction(CallbackFunction function, void *context);     // slot 9
-	virtual bool vfn_0x28(CallbackFunction function, void *context);                // the same code as SetCallbackFunction
-	virtual bool vfn_0x2C(bool enable);                                             // sets enabled, gets or releases the scheduler
-	virtual cIGZUnknown *vfn_0x30();                                                 // returns scheduler
-
-protected:
-	bool enabled;                // +0x04
-	CallbackFunction function;   // +0x08
-	void *context;               // +0x0C
-	uint32_t resolution;         // +0x10
-	uint32_t period;             // +0x14
-	bool running;                // +0x18
-	bool oneShot;                // +0x19
-	uint32_t handle;             // +0x1C, of the timer that runs; Stop hands it to the scheduler
-	cIGZUnknown *scheduler;      // +0x20
-	cIGZUnknown *object;         // +0x24
-};
 
 class cGZWinTextEdit : public cGZWin, public cIGZWinTextEdit
 {

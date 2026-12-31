@@ -2,22 +2,10 @@
 #include <vector>
 #include "cRZRect.h"
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cISC4Lot.h"
 
-class cISC4Lot_0072E080
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_0072E080(); virtual void vfn_0x10_0072E080(); virtual void vfn_0x14_0072E080(); virtual void vfn_0x18_0072E080(); virtual void vfn_0x1c_0072E080();
-	virtual void vfn_0x20_0072E080(); virtual void vfn_0x24_0072E080(); virtual void vfn_0x28_0072E080(); virtual void vfn_0x2c_0072E080(); virtual void vfn_0x30_0072E080();
-	virtual void vfn_0x34_0072E080(); virtual void vfn_0x38_0072E080(); virtual void vfn_0x3c_0072E080(); virtual void vfn_0x40_0072E080(); virtual void vfn_0x44_0072E080();
-	virtual void vfn_0x48_0072E080(); virtual void vfn_0x4c_0072E080(); virtual void vfn_0x50_0072E080();
-	virtual void GetLocation(int &cellX, int &cellZ);   // +0x54
-};
-typedef std::list<cRZAutoRefCount<cISC4Lot_0072E080> > tLotList_0072E080;
-typedef std::vector<cISC4Lot_0072E080 *> tLotColumn_0072E080;
+typedef std::list<cRZAutoRefCount<cISC4Lot> > tLotList_0072E080;
+typedef std::vector<cISC4Lot *> tLotColumn_0072E080;
 
 // walks the cells of an area row by row
 class cScanningIterator_0072E080
@@ -111,7 +99,7 @@ int cSC4LotManager_0072E080::GetLotsInCellRect(tLotList_0072E080 &lots, int minX
 		int x, z;
 		while (iterator.GetNext(x, z))
 		{
-			cISC4Lot_0072E080 *lot = lotGrid[x][z];
+			cISC4Lot *lot = lotGrid[x][z];
 			if (lot)
 			{
 				int lotX, lotZ;
@@ -129,11 +117,11 @@ int cSC4LotManager_0072E080::GetLotsInCellRect(tLotList_0072E080 &lots, int minX
 		const tLotColumn_0072E080 *previousColumn = 0;
 		for (int x = minX; x <= maxX; ++x)
 		{
-			cISC4Lot_0072E080 *previousLot = 0;
+			cISC4Lot *previousLot = 0;
 			const tLotColumn_0072E080 &column = lotGrid[x];
 			for (int z = minZ; z <= maxZ; ++z)
 			{
-				cISC4Lot_0072E080 *lot = column[z];
+				cISC4Lot *lot = column[z];
 				if (lot && lot != previousLot && (!previousColumn || lot != (*previousColumn)[z]))
 				{
 					lots.push_back(lot);

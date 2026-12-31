@@ -2526,8 +2526,8 @@ cIGZWinTextEdit	16	GetColor	ColorIndex, cRZColor&	bool
 cIGZWinTextEdit	17	ClearFontColor	ColorIndex	bool
 cIGZWinTextEdit	18	SetCaretColor	unsigned int	void
 cIGZWinTextEdit	19	GetCaretColor	unsigned int& ; const	bool
-cIGZWinTextEdit	20	SetFillColor	unsigned int	void
-cIGZWinTextEdit	21	SetFillColor	cRZColor	bool
+cIGZWinTextEdit	20	SetFillColor	cRZColor	bool
+cIGZWinTextEdit	21	SetFillColor	unsigned int	void
 cIGZWinTextEdit	22	GetHighlightFillColor		uint32_t
 cIGZWinTextEdit	23	SetHighlightFillColor	unsigned int	void
 cIGZWinTextEdit	24	GetBackgroundImage	cIGZBuffer*&, bool&	void

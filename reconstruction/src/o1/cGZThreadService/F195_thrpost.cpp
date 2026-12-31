@@ -13,31 +13,8 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZMessage2.h"
 #include "cIGZMessageServer2.h"
-
-class cRZThreadObj
-{
-public:
-	cRZThreadObj();
-	virtual ~cRZThreadObj();
-	virtual void SetRunnable(void *runnable);
-	virtual int Create(void *function, void *argument);
-	virtual uint32_t Slot3();
-	virtual void Wait();
-	virtual void Start();
-	virtual void Slot6();
-	virtual void Signal();
-	virtual void Join(int timeout);
-	virtual uint32_t Slot9();
-	virtual uint32_t Slot10();
-	virtual int IsRunning();
-	virtual void Slot12();
-	virtual uint32_t Slot13();
-	virtual void Slot14();
-	virtual void GetThreadId(uint32_t *out);
-	virtual void Slot16();
-private:
-	void *data;
-};
+#include "cGZThreadService.h"
+#include "cRZThreadObj.h"
 
 class cIGZMessage2Standard : public cIGZMessage2
 {
@@ -125,40 +102,6 @@ public:
 	cRZThreadObj thread;      // +0x0C
 	bool stopRequested;       // +0x14
 	cRZCriticalSection lock;  // +0x18
-};
-
-class cGZThreadService
-{
-public:
-	cGZThreadService();   // 0x00985148
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual uint32_t Slot3();
-	virtual void Slot4();
-	virtual bool Shutdown();
-	virtual bool Start();
-	virtual bool Stop();
-	virtual void Slot8();
-	virtual void SetField28(uint32_t value);
-	virtual void Configure(cIGZString const &name, uint32_t first, uint32_t second);
-	virtual bool IsRunning();
-	virtual bool GetName(cIGZString &out);
-	virtual uint32_t Slot13();
-	virtual ~cGZThreadService();   // 0x0098518D
-
-	bool PostChangeMessage();                          // 0x009851F9
-	static unsigned __stdcall ThreadMain(void *service);   // 0x009852AF
-
-protected:
-	uint32_t refCount;                          // +0x04
-	cRZString name;                             // +0x08
-	uint32_t field1C;                           // +0x1C
-	uint32_t field20;                           // +0x20
-	cRZAutoRefCount<cIGZUnknown> owner;         // +0x24
-	uint32_t field28;                           // +0x28
-	cThreadServiceState *state;                 // +0x2C
 };
 
 // Adds a reference to a new object and returns it; the caller releases it.

@@ -1,6 +1,7 @@
 #ifndef SC4_CIGZCOMMANDPARAMETERSET_H
 #define SC4_CIGZCOMMANDPARAMETERSET_H
 // cIGZCommandParameterSet: 15 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
+// The class of the program is cGZCommandParameterSet (vtable 0x00AD16C8); a set holds the parameters or the results of a command.
 #include "gzcom.h"
 
 class cIGZVariant;

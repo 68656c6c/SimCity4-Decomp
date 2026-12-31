@@ -3,18 +3,9 @@
 // (0x0096BD94) and destructor (0x0096BC5C, deleting 0x0096BDE7).
 #include <string.h>
 #include "gzcom.h"
-
-class cIOut : public cIGZUnknown
-{
-public:
-	virtual void u3(); virtual void u4();
-	virtual void Sig5();    // +0x14
-};
-class cISink : public cIGZUnknown
-{
-public:
-	virtual void u3();
-};
+#include "cIOut.h"
+#include "cISink.h"
+#include "cStmBase.h"
 
 template <class T> struct cRefHand
 {
@@ -37,13 +28,6 @@ template <class T> struct cRefHand2
 	}
 	cRefHand2 &Assign(T *q);   // 0x0094909A
 	T *p;
-};
-
-struct cStmBase
-{
-	cStmBase() : pad04(0), flag8(0) {}
-	uint32_t pad04;
-	uint32_t flag8;                      // +8
 };
 
 class cStmX : public cStmBase

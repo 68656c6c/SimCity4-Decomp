@@ -4,18 +4,13 @@
 #include <string>
 #include <set>
 #include "cRZString.h"
+#include "cHTMLDocument.h"
 
-class cHtmlItem
+class cHTMLElement
 {
 public:
-	virtual ~cHtmlItem();
+	virtual ~cHTMLElement();
 	char body[0x24];
-};
-class cHtmlSink
-{
-public:
-	virtual ~cHtmlSink();
-	virtual void Add(cHtmlItem *item);
 };
 bool IsInTagSet(int tag, const std::set<int> &set);  // 0x008FEE4A (cdecl)
 
@@ -36,90 +31,30 @@ extern std::set<int> gTagSet00B62518;
 struct cPtrVecR
 {
 	unsigned s, f, e;
-	void PushBack(cHtmlItem *const &p);   // 0x008FF785
+	void PushBack(cHTMLElement *const &p);   // 0x008FF785
 	void PushBack2(const unsigned &p);
 };
-class cHtmlRow : public cHtmlItem
+class cHtmlRow : public cHTMLElement
 {
 public:
-	virtual void Slot1(cHtmlItem *child);
+	virtual void Slot1(cHTMLElement *child);
 	cPtrVecR kids;   // +0x28
 	int f34;
 	bool flag38;
 };
 class cHtmlRow;
-class cHtmlParserView
-{
-public:
-	char pad_0xad0[0x28];
-	bool dirty;           // +0x28
-	char pad_0x29[0xe8 - 0x29];
-	int state;            // +0xE8
-
-	void Step(int flag);                   // 0x00905CF0
-	bool Process(int arg);                 // 0x009064B0
-	bool Token(int c);                     // 0x009065C5
-	bool TokenEx(int arg, int c, int flag);  // 0x009065FD
-	bool StateA(int arg);                  // 0x00906AFF
-	bool StateB(int arg);                  // 0x0090689F
-	bool StateC(int arg);                  // 0x00907D6B
-	bool StateD(int arg);                  // 0x008FF82E
-
-	bool AddChild(cHtmlItem *item);        // 0x00907CCA (F907CCA)
-	void Assign(void *dst, cHtmlItem *item);  // 0x008FE6E2
-	bool SkipA(cHtmlSink *sink);
-	bool ListA(cHtmlSink *sink);
-	bool ListB(cHtmlSink *sink);
-	bool ItemC(cHtmlSink *sink);
-	bool ParseX();
-	bool AddChild2(cHtmlItem *item);  // 0x00907135 (F907135)
-	bool ParseV(cHtmlSink *sink);
-	bool ParseBlock(cHtmlSink *sink);
-	bool ParseBlock2(cHtmlItem *item);
-	bool ParseTable(cHtmlSink *sink);
-	bool ParseTD(cHtmlRow *row);
-
-	bool F8FEEFA(cHtmlItem *cell);   // 0x008FEEFA
-	bool ParseSpan(cHtmlSink *sink);
-	bool ParseList2(cHtmlSink *sink);
-	bool TokenEq();
-	bool DispatchC(int arg);
-	bool ParseAnchor(cHtmlSink *sink);
-	bool F900A58(int arg);
-	bool F8FF725(int arg);
-	bool F9075FD(int arg);
-	bool ParseMap(cHtmlSink *sink);
-	void EndTagX(const char *a, const char *b);   // 0x008FF7FD
-	bool Fn90083A(cHtmlItem *item);   // 0x0090083A
-	bool ParseU(cHtmlSink *sink);
-	bool ParseY(cHtmlItem *item);
-	bool ParseZ(cHtmlSink *sink);
-	bool ParseW(int arg);
-	bool TryAttr(const char *name, cRZString *out, int flag);  // 0x0090072C
-	bool SkipTo(int c);
-	bool Reload();
-	void Reset();   // 0x00902D28
-	void Update();  // 0x00900E5F
-	bool IsEqualsToken();
-	bool EndTagA(int arg);
-	bool EndTagB(int arg);
-	bool EndTagC(int arg);
-	bool TokenAny(int arg);
-	bool DispatchA(int arg);
-	bool DispatchB(int arg);
-};
 
 struct cPtrVecX { int *b; int *e; bool Has() const { return (unsigned)(e - b) > 0; } };
-class cHtmlContainer : public cHtmlItem
+class cHTMLContainerElement : public cHTMLElement
 {
 public:
-	cHtmlContainer(int id);   // 0x008FECBD
+	cHTMLContainerElement(int id);   // 0x008FECBD
 	int Count() { return *(int **)((char *)this + 0x20) - *(int **)((char *)this + 0x1c); }
 	bool Has() { return (unsigned)Count() > 0; }
 	cPtrVecX &Vec() { return *(cPtrVecX *)((char *)this + 0x1c); }
 };
 
-class cHtmlCell : public cHtmlContainer
+class cHtmlCell : public cHTMLContainerElement
 {
 public:
 	cHtmlCell();   // 0x00908781
@@ -133,7 +68,7 @@ public:
 };
 
 #pragma code_seg(".text$009061DC")
-bool cHtmlParserView::ParseTD(cHtmlRow *row)
+bool cHTMLDocument::ParseTD(cHtmlRow *row)
 {
 	cHtmlCell *cell = new cHtmlCell;
 	if (row->flag38)
@@ -144,7 +79,7 @@ bool cHtmlParserView::ParseTD(cHtmlRow *row)
 	row->Slot1(cell);
 	row->kids.PushBack(cell);
 	cRZString tmp;
-	if (TryAttr("VALIGN", &tmp, 1))
+	if (FindAttribute("VALIGN", &tmp, 1))
 	{
 		(&tmp)->MakeUpper();
 		if ((std::string &)tmp == "TOP")
@@ -156,14 +91,14 @@ bool cHtmlParserView::ParseTD(cHtmlRow *row)
 		else if ((std::string &)tmp == "BASELINE")
 			cell->valign = 4;
 	}
-	if (TryAttr("WIDTH", &tmp, 1))
+	if (FindAttribute("WIDTH", &tmp, 1))
 		ParseSizeSpec(*&tmp, &cell->size);
-	if (TryAttr("BGCOLOR", &tmp, 1))
+	if (FindAttribute("BGCOLOR", &tmp, 1))
 		cell->SetColor34(*&tmp);
-	if (TryAttr("NOWRAP", &tmp, 1))
+	if (FindAttribute("NOWRAP", &tmp, 1))
 		cell->SetNowrap(*&tmp);
 	int align = 0;
-	if (TryAttr("ALIGN", &tmp, 1))
+	if (FindAttribute("ALIGN", &tmp, 1))
 		align = ParseHAlign(&tmp);
 	unsigned *cur = &FLD(unsigned, 0x158);
 	FLD(cUIntVec, 0x168).PushBack(*cur);
@@ -171,10 +106,10 @@ bool cHtmlParserView::ParseTD(cHtmlRow *row)
 	EndTagX("ParseTD", "TD");
 	for (;;)
 	{
-		Step(0);
+		GetToken(0);
 		if (!IsInTagSet(state, gTagSet00B62518))
 			break;
-		F8FEEFA(cell);
+		ParseFLOW(cell);
 	}
 	if (state != 0x90)
 		dirty = true;

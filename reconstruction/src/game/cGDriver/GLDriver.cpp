@@ -1101,7 +1101,7 @@ bool cGDriver::AttachWindow(HWND window, uint32_t modeIndex, WNDPROC prevProc)
 	SetWindowLongA(window, GWL_USERDATA, (LONG)this);
 	GetVideoModeInfo(modeIndex, mode);
 	InitPixelFormat(this, window);
-	InitDriver(modeIndex);
+	InitViewport(modeIndex);
 	return true;
 }
 
@@ -1372,7 +1372,7 @@ void cGDriver::SetVideoMode(int32_t index, void *windowProc, bool showWindow, bo
 		ShowWindow(gDriverWindow, SW_SHOW);
 		UpdateWindow(gDriverWindow);
 	}
-	InitDriver(index);
+	InitViewport(index);
 }
 
 #pragma code_seg()

@@ -5,6 +5,7 @@
 #include "cGZPersistResourceKey.h"
 #include "cRZRandom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZPersistResourceManager.h"
 struct cRZRect
 {
 	int left, top, right, bottom;
@@ -101,13 +102,7 @@ public:
 	virtual void vfn_0x10_0070B640(); virtual void vfn_0x14_0070B640(); virtual void vfn_0x18_0070B640();
 	virtual cISCPropertyHolder_0070B640 *AsISCPropertyHolder();   // +0x1C
 };
-class cIGZPersistResourceManager_0070B640
-{
-public:
-	virtual void vfn_0x00_0070B640(); virtual void vfn_0x04_0070B640(); virtual void vfn_0x08_0070B640();
-	virtual bool GetResource(const cGZPersistResourceKey &key, unsigned iid, void **resource, int a, int b);   // +0x0C
-};
-extern cIGZPersistResourceManager_0070B640 *gResourceManager_0070B640;   // 0x00B43CA8
+extern cIGZPersistResourceManager *gResourceManager_0070B640;   // 0x00B43CA8
 extern cRZRandom gRandom_0070B640;   // 0x00B4AFD8
 class cISC4BuildingClassifier_0070B640
 {

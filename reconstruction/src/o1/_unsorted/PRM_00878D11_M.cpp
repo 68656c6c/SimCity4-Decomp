@@ -12,12 +12,6 @@ template <> struct Fill_00878D11<0> {};
 #define IFACE(name_00878D11, slot, ret, args) struct name_00878D11 : Fill_00878D11<slot> { virtual ret m args = 0; }
 
 IFACE(S1v, 1, void, ());
-struct cIGZUnknownLike91_00878D11
-{
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 IFACE(S14v, 14, void, ());
 IFACE(S12f, 12, void, (float));
 IFACE(S14f, 14, void, (float));
@@ -35,12 +29,12 @@ struct cSvcPtr0b91_00878D11
 };
 struct cSndSvcPtr91_00878D11
 {
-	cIGZUnknownLike91_00878D11 *p;
+	cIGZUnknown *p;
 	cSndSvcPtr91_00878D11();     // 0x007CE170
 	~cSndSvcPtr91_00878D11();    // 0x007CE1A0
 };
 extern const uint8_t kGuidAED050[16];   // 0x00AED050
-IFACE(S5r, 5, cIGZUnknownLike91_00878D11 *, ());
+IFACE(S5r, 5, cIGZUnknown *, ());
 struct IComBase91_00878D11
 {
 	virtual long __stdcall QI(const void *, void **) = 0;
@@ -75,7 +69,7 @@ bool SvcD91_00878D11::M8D11()
     {
         return true;
     }
-    cIGZUnknownLike91_00878D11 *r = ((S5r *)sp.p)->m();
+    cIGZUnknown *r = ((S5r *)sp.p)->m();
     long hr = ((IComBase91_00878D11 *)r)->QI(kGuidAED050, &f_0x10);
     if (hr)
     {

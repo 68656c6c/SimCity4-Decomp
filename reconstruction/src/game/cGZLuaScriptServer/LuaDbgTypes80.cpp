@@ -27,17 +27,12 @@ struct cSvcP
 	operator T *() const { return p; }
 };
 #include <new>
+#include "cIMemSvc.h"
 void RZSTLFree(void *);
 void *RZSTLAlloc(uint32_t);
 #define VF(t, o) (*(t *)((char *)this + (o)))
-struct cIMemSvc : Fill<3>
-{
-	virtual void *Alloc(uint32_t n) = 0;   // 3
-	virtual void Free(void *p) = 0;        // 4
-};
 extern cIMemSvc *gMemSvc8B2;  // 0x00B5C42C (name inferred)
 typedef cSvcP<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP;
-struct cIUnk2 { virtual bool qi(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 
 __forceinline void FreeNode2(void *p)
 {
@@ -51,7 +46,7 @@ __forceinline void FreeNode2(void *p)
 
 struct Obj20 { int f0; cRZString s4; int f18; char f1c; cRZString s20; Obj20(); Obj20(const Obj20 &o); };
 struct Obj21 { cRZString s0; int f14; cRZString s18; int f2c; Obj21(); Obj21(const Obj21 &o); };
-struct Obj22 { cRZString s0; cRZString s14; cRZString s28; cRZAutoRefCount<cIUnk2> f3c; int f40; Obj22(); Obj22(const Obj22 &o); };
+struct Obj22 { cRZString s0; cRZString s14; cRZString s28; cRZAutoRefCount<cIGZUnknown> f3c; int f40; Obj22(); Obj22(const Obj22 &o); };
 
 struct N20 { N20 *next, *prev; Obj20 d; };
 struct N21 { N21 *next, *prev; Obj21 d; };
@@ -150,7 +145,7 @@ N20 *L20::NewNode(const Obj20 &o)
 
 struct sInfo
 {
-	cRZAutoRefCount<cIUnk2> f0;
+	cRZAutoRefCount<cIGZUnknown> f0;
 	cRZString s4, s18, s2c;
 	int f40, f44;
 	char b48, b49;
@@ -180,13 +175,13 @@ Obj13 *Obj13::Body8B2BD0()
 	l.clear();
 	if (l.head)
 		RZSTLFree(l.head);
-	if (FLD(cIUnk2 *, 0x148)) FLD(cIUnk2 *, 0x148)->Release();
-	if (FLD(cIUnk2 *, 0x144)) FLD(cIUnk2 *, 0x144)->Release();
-	if (FLD(cIUnk2 *, 0x140)) FLD(cIUnk2 *, 0x140)->Release();
-	if (FLD(cIUnk2 *, 0x13c)) FLD(cIUnk2 *, 0x13c)->Release();
-	if (FLD(cIUnk2 *, 0x134)) FLD(cIUnk2 *, 0x134)->Release();
-	if (FLD(cIUnk2 *, 0x130)) FLD(cIUnk2 *, 0x130)->Release();
-	if (FLD(cIUnk2 *, 0x12c)) FLD(cIUnk2 *, 0x12c)->Release();
+	if (FLD(cIGZUnknown *, 0x148)) FLD(cIGZUnknown *, 0x148)->Release();
+	if (FLD(cIGZUnknown *, 0x144)) FLD(cIGZUnknown *, 0x144)->Release();
+	if (FLD(cIGZUnknown *, 0x140)) FLD(cIGZUnknown *, 0x140)->Release();
+	if (FLD(cIGZUnknown *, 0x13c)) FLD(cIGZUnknown *, 0x13c)->Release();
+	if (FLD(cIGZUnknown *, 0x134)) FLD(cIGZUnknown *, 0x134)->Release();
+	if (FLD(cIGZUnknown *, 0x130)) FLD(cIGZUnknown *, 0x130)->Release();
+	if (FLD(cIGZUnknown *, 0x12c)) FLD(cIGZUnknown *, 0x12c)->Release();
 	return ((Obj *)this)->f99AF6E();
 }
 

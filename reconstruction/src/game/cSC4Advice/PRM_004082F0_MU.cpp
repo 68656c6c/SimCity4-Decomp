@@ -16,6 +16,7 @@
 #include "cIGZSerializable.h"
 #include "cISC4Advice.h"
 #include "cISC4AdviceSubject.h"
+#include "cSLString.h"
 
 void __cdecl ReadSubject_004082F0(cIGZIStream *in, uint32_t iid, void *outPtr, int flags); // 0x005D9730
                    // 0x00B207C4
@@ -26,15 +27,6 @@ struct sTextKey_004082F0
 {
 	int32_t a, b, c;
 	sTextKey_004082F0() : a(0), b(0), c(0) {}
-};
-
-class cTextRef_004082F0 : public cRZString
-{
-public:
-	cTextRef_004082F0(const char *s);     // 0x00417A30
-	cTextRef_004082F0(uint32_t group, uint32_t instance, bool flag);   // 0x00603580
-	void GetKey_004082F0(sTextKey_004082F0 *key) const;   // 0x00602F70
-	int32_t keyA, keyB, keyC;
 };
 
 class cSC4Advice_004082F0 : public cISC4Advice, public cRZUnknown, public cIGZSerializable
@@ -85,8 +77,8 @@ public:
 protected:
 	std::vector<int> m10;
 	cRZString m1c;
-	cTextRef_004082F0 mTitle;                 // +0x30
-	cTextRef_004082F0 mMessage;               // +0x50
+	cSLString mTitle;                 // +0x30
+	cSLString mMessage;               // +0x50
 	int32_t mFlags;                  // +0x70
 	int32_t mAdvisorID;              // +0x74
 	int32_t mPriority;               // +0x78

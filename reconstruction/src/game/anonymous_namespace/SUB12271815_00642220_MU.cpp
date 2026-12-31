@@ -11,16 +11,7 @@
 #include "cIGZPersistResourceManager.h"
 #include "cISCPropertyHolder.h"
 #include "cISCResExemplar.h"
-
-// a string that names an entry of a text table
-class cSLString_00642220 : public cRZString
-{
-public:
-	cSLString_00642220(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-
-private:
-	uint32_t mType, mGroup, mInstance;
-};
+#include "cSLString.h"
 
 struct cS3DVector2_00642220 { float x, y; };
 
@@ -349,7 +340,7 @@ void ReadBridgeTypeInfo_00642220(const cRZString &key, const cRZString &value, s
 	if (property)
 	{
 		const uint32_t *textKey = property->GetPropertyValue()->RefUint32();
-		info.mName = cSLString_00642220(textKey[0], textKey[1], true);
+		info.mName = cSLString(textKey[0], textKey[1], true);
 	}
 	property = properties->GetProperty(0x482cb46f);
 	if (property)

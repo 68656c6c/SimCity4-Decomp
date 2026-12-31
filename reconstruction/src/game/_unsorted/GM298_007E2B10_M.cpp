@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E2B10 { int t; std::string a; std::string b; float x, y, z; };
-extern std::vector<P_007E2B10> DAT_00b4e3bc;
-struct K_007E2B10 { K_007E2B10(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E2B10")
-K_007E2B10::K_007E2B10()
+template <> tPropertyDescription<kFloatProperties, 7>::tPropertyDescription()
 {
-    P_007E2B10 e;
-    e.t = 7;
-    e.a = "kShadowModelThreshold";
-    e.x = 12.0f; e.y = 0; e.z = 0;
-    DAT_00b4e3bc.push_back(e);
+	tNumberProperty property;
+	property.id = 7;
+	property.name = "kShadowModelThreshold";
+	property.value.real = 12.0f;
+	property.field_0x20.real = 0;
+	property.field_0x24.real = 0;
+	gFloatProperties.push_back(property);
 }
 #pragma code_seg()

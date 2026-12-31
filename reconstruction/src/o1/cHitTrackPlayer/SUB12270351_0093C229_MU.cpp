@@ -1,5 +1,5 @@
 // flags: o1
-// cSndTrack_0093C229::Interpret (0x0093C229): executes one instruction of a sound track script.
+// cHitTrackPlayer_0093C229::DoCommand (0x0093C229): executes one instruction of a sound track script.
 // The opcode at ip selects one of 97 cases (jump table 0x0093DC8B). Class model as in SndTrack.cpp;
 // interface and slot names are inferred.
 #include <list>
@@ -10,27 +10,20 @@
 #include <new>
 #include "gzcom.h"
 #include "models/RZSysServPtr.h"
+#include "cEmbeddedSound.h"
+#include "cI206077D2.h"
+#include "cI306077D2.h"
+#include "cI5B34F0AF.h"
+#include "cIAA11A64F.h"
+#include "cIDD583E2D.h"
+#include "cIE9D00A9A.h"
+#include "cIGZService3AF85BB7.h"
+#include "cIPersistSeg.h"
+#include "cIPropertyStore.h"
 class cIGZServiceBB1BD9A8_0093C229;
 class cISndSync_0093C229;
-class cIGZService3AF85BB7_0093C229;
 class cIResBlock_0093C229;
 class cISndInfoA_0093C229;
-class cI5B34F0AF_0093C229;
-class cI206077D2_0093C229;
-// (inferred: a "hit list" of ids with a current choice; slots by use in Interpret)
-class cIPersistSeg_0093C229 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Add(uint32_t id) = 0;                       // +0x10
-	virtual void Remove(uint32_t id) = 0;                    // +0x14
-	virtual void Clear() = 0;                                // +0x18
-	virtual void SetCriterion(uint32_t value) = 0;           // +0x1C
-	virtual uint32_t Choose() = 0;                           // +0x20
-	virtual uint32_t GetCount() = 0;                         // +0x24
-	virtual void Unused10() = 0;
-	virtual bool GetAt(uint32_t index, uint32_t *out) = 0;   // +0x2C
-};
 
 // (as in w3_sndvalue.cpp)
 class cSndValue_0093C229
@@ -175,7 +168,6 @@ public:
 };
 
 class cISndSync_0093C229;
-class cIPropertyStore_0093C229;
 
 // the service with the log call at +0x74 (as in w2_services.cpp)
 class cIGZServiceBB1BD9A8_0093C229 : public cIGZUnknown
@@ -215,9 +207,9 @@ public:
 	virtual void Unused34() = 0;
 	virtual cISndInfoA_0093C229 *Lookup(uint32_t id) = 0;   // +0x8C
 	virtual void Unused36() = 0;
-	virtual void Method37(uint32_t id, cI206077D2_0093C229 *object) = 0;   // +0x94
-	virtual bool Method38(uint32_t id, cI206077D2_0093C229 **object) = 0;   // +0x98
-	virtual void Slot39(cI206077D2_0093C229 *object, uint32_t) = 0;   // +0x9C
+	virtual void Method37(uint32_t id, cI206077D2 *object) = 0;   // +0x94
+	virtual bool Method38(uint32_t id, cI206077D2 **object) = 0;   // +0x98
+	virtual void Slot39(cI206077D2 *object, uint32_t) = 0;   // +0x9C
 };
 
 // the sound service 0x106077D2 (as GetService913C9E in w3_3c1cf59e.cpp)
@@ -251,8 +243,8 @@ public:
 	virtual void Unused27() = 0;
 	virtual void Unused28() = 0;
 	virtual void Unused29() = 0;
-	virtual bool AddTarget_0093C229(cI5B34F0AF_0093C229 *target, uint32_t priority) = 0;   // +0x78
-	virtual bool RemoveTarget_0093C229(cI5B34F0AF_0093C229 *target) = 0;                   // +0x7C
+	virtual bool AddTarget_0093C229(cI5B34F0AF *target, uint32_t priority) = 0;   // +0x78
+	virtual bool RemoveTarget_0093C229(cI5B34F0AF *target) = 0;                   // +0x7C
 };
 
 class cISndInfoB_0093C229 : public cIGZUnknown
@@ -285,27 +277,6 @@ public:
 	virtual cISndInfoB_0093C229 *GetInfo_0093C229() = 0;   // +0x10
 };
 
-class cIGZService3AF85BB7_0093C229 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual bool CreateSound_0093C229(uint32_t id, uint32_t, uint32_t, uint32_t iid, void **out) = 0;   // +0x48
-};
-
 class cIResBlock_0093C229 : public cIGZUnknown
 {
 public:
@@ -318,163 +289,44 @@ class cISndSync_0093C229 : public cIGZUnknown
 public:
 	virtual void Unused03() = 0;
 	virtual void Unused04() = 0;
-	virtual void Update_0093C229(cIPropertyStore_0093C229 *store, cIGZUnknown *sound) = 0;   // +0x14
-	virtual void Bind_0093C229(cIPropertyStore_0093C229 *store, cIGZUnknown *sound) = 0;     // +0x18
+	virtual void HandleTimerCallback_0093C229(cIPropertyStore *store, cIGZUnknown *sound) = 0;   // +0x14
+	virtual void Bind_0093C229(cIPropertyStore *store, cIGZUnknown *sound) = 0;     // +0x18
 };
 
 
 class cSndValue_0093C229;
 class cIGZServiceBB1BD9A8_0093C229;
 class cISndSync_0093C229;
-class cI206077D2_0093C229;
-class cI306077D2_0093C229;
-class cIPropertyStore_0093C229;
-class cIDD583E2D_0093C229;
-
-// +0xC interface (same layout as the sound object's primary)
-class cI206077D2_0093C229 : public cIGZUnknown
-{
-public:
-	virtual bool ResetRefCount_0093C229() = 0;
-	virtual bool ClearPlayer_0093C229() = 0;
-	virtual bool Play4(uint32_t, uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Play3_0093C229(uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Forward43() = 0;
-	virtual bool Forward41() = 0;
-	virtual bool Forward42() = 0;
-	virtual bool Unknown10() = 0;
-	virtual uint32_t Unknown11() = 0;
-	virtual uint32_t GetPlayerState() = 0;
-	virtual void SetPlayerState_0093C229(uint32_t state) = 0;
-	virtual bool Unknown14_0093C229() = 0;
-	virtual bool PausePlayer_0093C229() = 0;
-	virtual bool IsPlayerPaused_0093C229() = 0;
-	virtual bool SetLooping_0093C229(bool) = 0;
-	virtual bool ClearLooping_0093C229() = 0;
-	virtual bool IsLooping_0093C229() = 0;
-	virtual uint32_t GetVolume_0093C229() = 0;
-	virtual bool SetVolume_0093C229(uint32_t volume) = 0;
-	virtual bool Unknown22(uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Unknown23_0093C229() = 0;
-	virtual uint32_t GetPitch_0093C229() = 0;
-	virtual bool SetPitch_0093C229(uint32_t pitch) = 0;
-	virtual uint32_t GetPan_0093C229() = 0;
-	virtual bool SetPan_0093C229(uint32_t pan) = 0;
-	virtual uint32_t GetPlayerPosition_0093C229() = 0;
-	virtual bool Unknown29(uint32_t) = 0;
-	virtual bool Unknown30(uint32_t) = 0;
-	virtual uint32_t Unknown31_0093C229() = 0;
-	virtual void Unknown32_0093C229(uint32_t) = 0;
-	virtual bool Unknown33_0093C229(cIGZString *) = 0;
-	virtual bool Unknown34_0093C229(uint32_t) = 0;
-	virtual bool Unknown35_0093C229(uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Unknown36(uint32_t) = 0;
-};
-
-// +8 interface
-class cI306077D2_0093C229 : public cIGZUnknown
-{
-public:
-	virtual cI206077D2_0093C229 *AsPrimary_0093C229() = 0;
-	virtual void GetPosition_0093C229(float *x, float *y, float *z) = 0;
-	virtual void SetPosition_0093C229(float x, float y, float z) = 0;
-	virtual void Pos06_0093C229(uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Pos07_0093C229(uint32_t, uint32_t, uint32_t) = 0;
-	virtual void Pos08_0093C229(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Pos09_0093C229(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) = 0;
-	virtual void Pos10_0093C229(uint32_t) = 0;
-	virtual void Pos11_0093C229(uint32_t) = 0;
-	virtual bool Pos12_0093C229(uint32_t) = 0;
-	virtual void Pos13_0093C229(uint32_t) = 0;
-	virtual bool Pos14_0093C229(uint32_t) = 0;
-	virtual bool Pos15_0093C229(uint32_t) = 0;
-	virtual bool Pos16_0093C229() = 0;
-};
-
-// +4 interface
-class cIPropertyStore_0093C229 : public cIGZUnknown
-{
-public:
-	virtual bool SetProperty(uint32_t id, uint32_t value, bool quiet) = 0;
-	virtual uint32_t GetProperty(uint32_t id) = 0;
-	virtual void Set05_0093C229(uint32_t id, bool quiet) = 0;
-	virtual bool Get06_0093C229(uint32_t id) = 0;
-	virtual bool SetFloatProperty_0093C229(uint32_t id, float value, bool quiet) = 0;
-	virtual float GetFloatProperty_0093C229(uint32_t id) = 0;
-};
-
-// +0x10 interface
-class cIAA11A64F_0093C229 : public cIGZUnknown
-{
-public:
-	virtual bool Notify() = 0;
-};
-
-class cI5B34F0AF_0093C229 : public cIGZUnknown
-{
-public:
-	virtual void Tick_0093C229(uint32_t) = 0;
-};
 
 // The original's set<uint32_t> here is a different copy of the template from
-// the one the game code uses; a distinct comparator gives it its own names.
-struct cIdLess_0093C229 { bool operator()(uint32_t a, uint32_t b) const { return a < b; } };
-typedef std::set<uint32_t, cIdLess_0093C229> cIdSet_0093C229;
+typedef std::set<uint32_t, cIdLess> cIdSet_0093C229;
 
-// +0x18 interface: a set of ids
-class cIDD583E2D_0093C229 : public cIGZUnknown
+
+class cITrack_0093C229 : public cIGZUnknown
 {
 public:
-	virtual cIdSet_0093C229 GetIds_0093C229() = 0;
-	virtual bool AddId_0093C229(uint32_t id) = 0;
-	virtual bool RemoveId_0093C229(uint32_t id) = 0;
-	virtual bool ClearIds_0093C229() = 0;
-	virtual bool Changed() = 0;
-};
-
-// +0x1C interface
-class cIE9D00A9A_0093C229 : public cIGZUnknown
-{
-public:
-	virtual bool SetObject_0093C229(cIGZUnknown *object) = 0;
-	virtual bool ClearObject_0093C229() = 0;
-	virtual uint32_t Unknown05_0093C229() = 0;
-};
-
-// primary interface 0xBB1BE367
-class cIGZUnknownNV
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-
-class cITrack_0093C229 : public cIGZUnknownNV
-{
-public:
-	virtual cI206077D2_0093C229 *Get206077D2_0093C229() = 0;                       // 3
-	virtual cI306077D2_0093C229 *Get306077D2_0093C229() = 0;                       // 4
-	virtual cIDD583E2D_0093C229 *GetDD583E2D_0093C229() = 0;                       // 5
-	virtual cIPropertyStore_0093C229 *GetPropertyStore() = 0;             // 6
-	virtual bool Slot07() = 0;                                   // 7
-	virtual bool ForwardQI1_0093C229(uint32_t iid, void **out) = 0;       // 8
-	virtual bool SetPersistA_0093C229(cIPersistSeg_0093C229 *) = 0;                 // 9
-	virtual bool ForwardQI2_0093C229(uint32_t iid, void **out) = 0;       // 10
-	virtual float GetRatio_0093C229() = 0;                                // 11
-	virtual bool Slot12() = 0;                                   // 12
-	virtual bool Slot13(uint32_t elapsed) = 0;                                   // 13
-	virtual bool Slot14(uint32_t, uint32_t, uint32_t, uint32_t) = 0;   // 14
-	virtual bool Slot15() = 0;                                   // 15
-	virtual void SetFlagC4_0093C229() = 0;                                // 16
-	virtual bool GetFlagC4_0093C229() = 0;                                // 17
-	virtual bool Slot18() = 0;                                   // 18
-	virtual bool Slot19(uint32_t *out) = 0;                      // 19
+	virtual cI206077D2 *AsIGZSnd_0093C229() = 0;                       // 3
+	virtual cI306077D2 *AsIGZSnd3D_0093C229() = 0;                       // 4
+	virtual cIDD583E2D *AsIGZSndMultipleSources_0093C229() = 0;                       // 5
+	virtual cIPropertyStore *AsIGZSndRegisterSet() = 0;             // 6
+	virtual bool SetTrackDef(cIPropMap_0093C229 *) = 0;                                   // 7
+	virtual bool GetTrackDef_0093C229(uint32_t iid, void **out) = 0;       // 8
+	virtual bool SetHitList_0093C229(cIPersistSeg *) = 0;                 // 9
+	virtual bool GetHitList_0093C229(uint32_t iid, void **out) = 0;       // 10
+	virtual float CompletionTime_0093C229() = 0;                                // 11
+	virtual bool Reset() = 0;                                   // 12
+	virtual bool Update(uint32_t elapsed) = 0;                                   // 13
+	virtual bool UpdateArgs(uint32_t, uint32_t, uint32_t, uint32_t) = 0;   // 14
+	virtual bool PlayPause() = 0;                                   // 15
+	virtual void SetErrorCondition_0093C229() = 0;                                // 16
+	virtual bool GetErrorCondition_0093C229() = 0;                                // 17
+	virtual bool Step() = 0;                                   // 18
+	virtual bool CurrentPlayPosition(uint32_t *out) = 0;                      // 19
 	virtual ~cITrack_0093C229() {}                                        // 20
 	virtual bool Slot21(uint32_t, uint32_t, uint32_t) = 0;       // 21
 	virtual bool Slot22(uint32_t, uint32_t, uint32_t) = 0;       // 22
 	virtual uint32_t Slot23() = 0;                               // 23
-	virtual bool Update_0093C229(uint32_t elapsed) = 0;                   // 24
+	virtual bool HandleTimerCallback_0093C229(uint32_t elapsed) = 0;                   // 24
 	virtual bool Slot25(uint32_t, uint32_t) = 0;                 // 25
 	virtual bool Slot26_0093C229(uint32_t) = 0;                           // 26
 	virtual bool Slot27(uint32_t, uint32_t) = 0;                 // 27
@@ -492,16 +344,6 @@ class cRegVector_0093C229 : public std::vector<cSndRef_0093C229<cIPropMap_0093C2
 public:
 	void Resize(uint32_t count);
 };
-
-// the sound object embedded at +0xC8 (cClass206077D2 in w3_snd206077d2.cpp, constructor 0x0093FE12)
-class cEmbeddedSound_0093C229
-{
-public:
-	cEmbeddedSound_0093C229();
-	~cEmbeddedSound_0093C229();
-	uint32_t data[14];
-};
-
 
 // (inferred: the property cache the track scripts read and write globals through)
 class cIGlobalCache_0093C229 : public cIGZUnknown
@@ -539,39 +381,39 @@ public:
 bool SndStopIfId_0093C229(cIGZUnknown *object, uint32_t id);   // 0x0093AB4B
 bool SndRestartIfId_0093C229(cIGZUnknown *object, uint32_t id);   // 0x0093ABD4
 
-class cSndTrack_0093C229 : public cITrack_0093C229, public cIPropertyStore_0093C229, public cI306077D2_0093C229,
-	public cI206077D2_0093C229, public cIAA11A64F_0093C229, public cI5B34F0AF_0093C229, public cIDD583E2D_0093C229,
-	public cIE9D00A9A_0093C229
+class cHitTrackPlayer_0093C229 : public cITrack_0093C229, public cIPropertyStore, public cI306077D2,
+	public cI206077D2, public cIAA11A64F, public cI5B34F0AF, public cIDD583E2D,
+	public cIE9D00A9A
 {
 public:
-	cSndTrack_0093C229();
+	cHitTrackPlayer_0093C229();
 
 	// primary
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual cI206077D2_0093C229 *Get206077D2_0093C229();
-	virtual cI306077D2_0093C229 *Get306077D2_0093C229();
-	virtual cIDD583E2D_0093C229 *GetDD583E2D_0093C229();
-	virtual cIPropertyStore_0093C229 *GetPropertyStore();
-	virtual bool Slot07();
-	virtual bool ForwardQI1_0093C229(uint32_t iid, void **out);
-	virtual bool SetPersistA_0093C229(cIPersistSeg_0093C229 *);
-	virtual bool ForwardQI2_0093C229(uint32_t iid, void **out);
-	virtual float GetRatio_0093C229();
-	virtual bool Slot12();
-	virtual bool Slot13(uint32_t elapsed);
-	virtual bool Slot14(uint32_t, uint32_t, uint32_t, uint32_t);
-	virtual bool Slot15();
-	virtual void SetFlagC4_0093C229();
-	virtual bool GetFlagC4_0093C229();
-	virtual bool Slot18();
-	virtual bool Slot19(uint32_t *out);
-	virtual ~cSndTrack_0093C229();
+	virtual cI206077D2 *AsIGZSnd_0093C229();
+	virtual cI306077D2 *AsIGZSnd3D_0093C229();
+	virtual cIDD583E2D *AsIGZSndMultipleSources_0093C229();
+	virtual cIPropertyStore *AsIGZSndRegisterSet();
+	virtual bool SetTrackDef(cIPropMap_0093C229 *);
+	virtual bool GetTrackDef_0093C229(uint32_t iid, void **out);
+	virtual bool SetHitList_0093C229(cIPersistSeg *);
+	virtual bool GetHitList_0093C229(uint32_t iid, void **out);
+	virtual float CompletionTime_0093C229();
+	virtual bool Reset();
+	virtual bool Update(uint32_t elapsed);
+	virtual bool UpdateArgs(uint32_t, uint32_t, uint32_t, uint32_t);
+	virtual bool PlayPause();
+	virtual void SetErrorCondition_0093C229();
+	virtual bool GetErrorCondition_0093C229();
+	virtual bool Step();
+	virtual bool CurrentPlayPosition(uint32_t *out);
+	virtual ~cHitTrackPlayer_0093C229();
 	virtual bool Slot21(uint32_t, uint32_t, uint32_t);
 	virtual bool Slot22(uint32_t, uint32_t, uint32_t);
 	virtual uint32_t Slot23();
-	virtual bool Update_0093C229(uint32_t elapsed);
+	virtual bool HandleTimerCallback_0093C229(uint32_t elapsed);
 	virtual bool Slot25(uint32_t, uint32_t);
 	virtual bool Slot26_0093C229(uint32_t);
 	virtual bool Slot27(uint32_t, uint32_t);
@@ -585,88 +427,88 @@ public:
 	// property store
 	virtual bool SetProperty(uint32_t id, uint32_t value, bool quiet);
 	virtual uint32_t GetProperty(uint32_t id);
-	virtual void Set05_0093C229(uint32_t id, bool quiet);
-	virtual bool Get06_0093C229(uint32_t id);
-	virtual bool SetFloatProperty_0093C229(uint32_t id, float value, bool quiet);
-	virtual float GetFloatProperty_0093C229(uint32_t id);
+	virtual void Set05(uint32_t id, bool quiet);
+	virtual bool Get06(uint32_t id);
+	virtual bool SetFloatProperty(uint32_t id, float value, bool quiet);
+	virtual float GetFloatProperty(uint32_t id);
 
 	// 0x306077D2
-	virtual cI206077D2_0093C229 *AsPrimary_0093C229();
-	virtual void GetPosition_0093C229(float *x, float *y, float *z);
-	virtual void SetPosition_0093C229(float x, float y, float z);
-	virtual void Pos06_0093C229(uint32_t, uint32_t, uint32_t);
-	virtual bool Pos07_0093C229(uint32_t, uint32_t, uint32_t);
-	virtual void Pos08_0093C229(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-	virtual bool Pos09_0093C229(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-	virtual void Pos10_0093C229(uint32_t);
-	virtual void Pos11_0093C229(uint32_t);
-	virtual bool Pos12_0093C229(uint32_t);
-	virtual void Pos13_0093C229(uint32_t);
-	virtual bool Pos14_0093C229(uint32_t);
-	virtual bool Pos15_0093C229(uint32_t);
-	virtual bool Pos16_0093C229();
+	virtual cI206077D2 *AsPrimary();
+	virtual void GetPosition(float *x, float *y, float *z);
+	virtual bool SetPosition(float x, float y, float z);
+	virtual void Pos06(float *x, float *y, float *z);
+	virtual bool Pos07(float x, float y, float z);
+	virtual void Pos08(float *ax, float *ay, float *az, float *bx, float *by, float *bz);
+	virtual bool Pos09(float ax, float ay, float az, float bx, float by, float bz);
+	virtual void Pos10(uint32_t);
+	virtual uint32_t GetValueAB623(uint32_t);
+	virtual bool SetValueAB623(float value);
+	virtual uint32_t GetValueA6A614(uint32_t);
+	virtual bool SetValueA6A614(float value);
+	virtual bool SetFlagCAA344(bool flag);
+	virtual bool GetFlagCAA344();
 
 	// 0x206077D2
-	virtual bool ResetRefCount_0093C229();
-	virtual bool ClearPlayer_0093C229();
-	virtual bool Play4(uint32_t, uint32_t, uint32_t, uint32_t);
-	virtual bool Play3_0093C229(uint32_t, uint32_t, uint32_t);
-	virtual bool Forward43();
-	virtual bool Forward41();
-	virtual bool Forward42();
-	virtual bool Unknown10();
-	virtual uint32_t Unknown11();
-	virtual uint32_t GetPlayerState();
-	virtual void SetPlayerState_0093C229(uint32_t state);
-	virtual bool Unknown14_0093C229();
-	virtual bool PausePlayer_0093C229();
-	virtual bool IsPlayerPaused_0093C229();
-	virtual bool SetLooping_0093C229(bool);
-	virtual bool ClearLooping_0093C229();
-	virtual bool IsLooping_0093C229();
-	virtual uint32_t GetVolume_0093C229();
-	virtual bool SetVolume_0093C229(uint32_t volume);
-	virtual bool Unknown22(uint32_t, uint32_t, uint32_t);
-	virtual bool Unknown23_0093C229();
-	virtual uint32_t GetPitch_0093C229();
-	virtual bool SetPitch_0093C229(uint32_t pitch);
-	virtual uint32_t GetPan_0093C229();
-	virtual bool SetPan_0093C229(uint32_t pan);
-	virtual uint32_t GetPlayerPosition_0093C229();
-	virtual bool Unknown29(uint32_t);
-	virtual bool Unknown30(uint32_t);
-	virtual uint32_t Unknown31_0093C229();
-	virtual void Unknown32_0093C229(uint32_t);
-	virtual bool Unknown33_0093C229(cIGZString *);
-	virtual bool Unknown34_0093C229(uint32_t);
-	virtual bool Unknown35_0093C229(uint32_t, uint32_t, uint32_t);
-	virtual bool Unknown36(uint32_t);
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual bool Play(uint32_t, uint32_t, uint32_t);
+	virtual bool Play(uint32_t, uint32_t, uint32_t, uint32_t);
+	virtual bool IsPlaying();
+	virtual bool Stop();
+	virtual bool Kill();
+	virtual bool StopAllInstances();
+	virtual uint32_t GetUseCount();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t state);
+	virtual bool Load();
+	virtual bool Unload();
+	virtual bool IsLoaded();
+	virtual bool Pause(bool);
+	virtual bool Unpause();
+	virtual bool IsPaused();
+	virtual uint32_t GetVolume();
+	virtual bool SetVolume(uint32_t volume);
+	virtual bool FadeVolume(uint32_t, uint32_t, uint32_t, bool);
+	virtual bool IsFading();
+	virtual uint32_t GetPan();
+	virtual bool SetPan(uint32_t pitch);
+	virtual uint32_t GetFrequency();
+	virtual bool SetFrequency(uint32_t pan);
+	virtual uint32_t GetOriginalFrequency();
+	virtual bool SetEffectsType(uint32_t, uint32_t);
+	virtual bool SetEffectsLevel(uint32_t, uint32_t);
+	virtual uint32_t GetSoundPriority();
+	virtual void SetSoundPriority(uint32_t);
+	virtual bool SetName(cIGZString *);
+	virtual bool GetName(uint32_t);
+	virtual bool Unknown35(uint32_t, uint32_t, uint32_t);
+	virtual bool Unknown36(uint32_t, uint32_t);
 
 	// 0xAA11A64F
 	virtual bool Notify();
 	// 0x5B34F0AF
-	virtual void Tick_0093C229(uint32_t);
+	virtual void Tick(uint32_t);
 	// 0xDD583E2D
-	virtual cIdSet_0093C229 GetIds_0093C229();
-	virtual bool AddId_0093C229(uint32_t id);
-	virtual bool RemoveId_0093C229(uint32_t id);
-	virtual bool ClearIds_0093C229();
+	virtual cIdSet GetIds();
+	virtual bool AddId(uint32_t id);
+	virtual bool RemoveId(uint32_t id);
+	virtual bool ClearIds();
 	virtual bool Changed();
 	// 0xE9D00A9A
-	virtual bool SetObject_0093C229(cIGZUnknown *object);
-	virtual bool ClearObject_0093C229();
-	virtual uint32_t Unknown05_0093C229();
+	virtual bool SetObject(cIGZUnknown *object);
+	virtual bool ClearObject();
+	virtual uint32_t Unknown05();
 
 	bool Restart_0093C229();                                  // 0x0093AE78
 	bool PushState_0093C229();                                // 0x0093AE8C
 	void CompareInt_0093C229(int a, int b);                   // 0x0093A8CB
 	void CompareFloat_0093C229(float a, float b);             // 0x0093A8F9
 	bool SyncPan_0093C229();                                  // 0x0093B508
-	bool SyncSound_0093C229();                                // 0x0093B9AE
-	int CheckRegister_0093C229(int id);                       // 0x0093A7EB
-	bool PlayNote_0093C229(uint32_t id);                     // 0x0093BFEF (name inferred)
-	bool Interpret();                                // 0x0093C229
-	bool SpawnChild_0093C229(uint32_t id);                    // 0x0093C0EC
+	bool UpdatePatch_0093C229();                                // 0x0093B9AE
+	int CheckedRegId_0093C229(int id);                       // 0x0093A7EB
+	bool NoteOn_0093C229(uint32_t id);                     // 0x0093BFEF (name inferred)
+	bool DoCommand();                                // 0x0093C229
+	bool StartSndDependent_0093C229(uint32_t id);                    // 0x0093C0EC
 
 protected:
 	cRZString name;                                  // +0x20
@@ -688,35 +530,34 @@ protected:
 	uint32_t f70;
 	const unsigned char *savedIp;                    // +0x74
 	std::list<const unsigned char *> retStack;       // +0x78 (return addresses)
-	cRZAutoRefCount<cIPropertyStore_0093C229> a7c;   // the sound object (QI 0x206077D2 -> a80)
-	cRZAutoRefCount<cI206077D2_0093C229> a80;
-	cRZAutoRefCount<cIPropertyStore_0093C229> a84;
+	cRZAutoRefCount<cIPropertyStore> a7c;   // the sound object (QI 0x206077D2 -> a80)
+	cRZAutoRefCount<cI206077D2> a80;
+	cRZAutoRefCount<cIPropertyStore> a84;
 	cRZAutoRefCount<cISndSync_0093C229> a88;
 	cRZAutoRefCount<cIGZServiceBB1BD9A8_0093C229> a8c;
 	cRZAutoRefCount<cIGZUnknown> a90;
-	cRZAutoRefCount<cIGZService3AF85BB7_0093C229> a94;
-	std::list<cRZAutoRefCount<cI206077D2_0093C229> > list98;
+	cRZAutoRefCount<cIGZService3AF85BB7> a94;
+	std::list<cRZAutoRefCount<cI206077D2> > list98;
 	bool cmpEq, cmpGt, cmpLt;                        // +0x9C
 	cRegVector_0093C229 regs;                                 // +0xA0
-	cSndRef_0093C229<cIPersistSeg_0093C229> aac;
-	cSndRef_0093C229<cIPersistSeg_0093C229> ab0;
+	cSndRef_0093C229<cIPersistSeg> aac;
+	cSndRef_0093C229<cIPersistSeg> ab0;
 	cIdSet_0093C229 ids;                          // +0xB4
 	cIGZUnknown *pc0;
 	bool bc4;
-	cEmbeddedSound_0093C229 embedded;                             // +0xC8: a cClass206077D2 (w3_snd206077d2.cpp)
+	cEmbeddedSound embedded;                             // +0xC8: a cHitChannel (w3_snd206077d2.cpp)
 	bool b100;
 };
 
-
 #define TRK_LOG_0093C229(msg) RZGetServiceBB1BD9A8_0093C229()->Log_0093C229(this, msg)
 // reads one register operand; an id above 0x7F is a script error
-#define TRK_REG_0093C229(var, msg) int var = CheckRegister_0093C229(*ip++); if (var > 0x7F) { TRK_LOG_0093C229(msg); break; }
+#define TRK_REG_0093C229(var, msg) int var = CheckedRegId_0093C229(*ip++); if (var > 0x7F) { TRK_LOG_0093C229(msg); break; }
 
 // Executes the instruction at ip (opcodes 1..97). Returns true, except that a finished note
 // (case 3) returns the sound object's own result. The jump instructions test the compare flags
 // (cmpEq / cmpGt / cmpLt) set by the Test, TextX and Cmp instructions. Script errors are logged.
 #pragma code_seg(".text$0093C229")
-bool cSndTrack_0093C229::Interpret()
+bool cHitTrackPlayer_0093C229::DoCommand()
 {
 	const unsigned char *start = ip;
 	switch (*ip++)
@@ -726,35 +567,35 @@ bool cSndTrack_0093C229::Interpret()
 		// fall through
 	case 91:
 	{
-		int a = CheckRegister_0093C229(*ip++);
-		int b = CheckRegister_0093C229(*ip++);
+		int a = CheckedRegId_0093C229(*ip++);
+		int b = CheckedRegId_0093C229(*ip++);
 		uint32_t value = GetProperty(b);
 		a7c->SetProperty(a, value, false);
 		break;
 	}
 	case 92:
-		a80->Play4(GetProperty(0xFF141C48), GetProperty(0xFF9250B3), GetProperty(0xFF9EC945), GetProperty(0xFF1885BE));
+		a80->Play(GetProperty(0xFF141C48), GetProperty(0xFF9250B3), GetProperty(0xFF9EC945), GetProperty(0xFF1885BE));
 		break;
 	case 83:
 	{
 		cRZSysServPtrGame<cIGZServiceBB1BD9A8_0093C229, 0xBB1BD9A8, 0x1B2CE671> service;
 		uint32_t value = GetProperty(0xFFAE9DDB);
-		service->Slot39(static_cast<cI206077D2_0093C229 *>(this), value);
+		service->Slot39(static_cast<cI206077D2 *>(this), value);
 		break;
 	}
 	case 84:
 	{
 		cRZSysServPtrGame<cIGZServiceBB1BD9A8_0093C229, 0xBB1BD9A8, 0x1B2CE671> service;
-		service->Slot39(static_cast<cI206077D2_0093C229 *>(this), 0);
+		service->Slot39(static_cast<cI206077D2 *>(this), 0);
 		break;
 	}
 	case 1:
 	{
-		int a = CheckRegister_0093C229(*ip++);
+		int a = CheckedRegId_0093C229(*ip++);
 		uint32_t patch = GetProperty(a);
-		int b = CheckRegister_0093C229(*ip++);
+		int b = CheckedRegId_0093C229(*ip++);
 		f48 = GetProperty(b);
-		if (!PlayNote_0093C229(patch))
+		if (!NoteOn_0093C229(patch))
 		{
 			GetProperty(0xFFAEC905);
 			TRK_LOG_0093C229("Could not set patch - file or resource not found");
@@ -762,12 +603,12 @@ bool cSndTrack_0093C229::Interpret()
 		break;
 	}
 	case 2:
-		PlayNote_0093C229(*ip++);
+		NoteOn_0093C229(*ip++);
 		break;
 	case 3:
 		ip++;
 		if (a80)
-			return a80->Forward41();
+			return a80->Stop();
 		break;
 	case 4:
 	{
@@ -933,7 +774,7 @@ bool cSndTrack_0093C229::Interpret()
 		break;
 	}
 	case 11:
-		if (a7c && a80->Forward43())
+		if (a7c && a80->IsPlaying())
 		{
 			ip--;
 			f44 = 2;
@@ -1027,7 +868,7 @@ bool cSndTrack_0093C229::Interpret()
 	{
 		TRK_REG_0093C229(dest, "TRACK ERROR: kTrackCmdTextX Dest");
 		TRK_REG_0093C229(lowReg, "TRACK ERROR: kTrackCmdTextX Min");
-		int highReg = CheckRegister_0093C229(*ip++);
+		int highReg = CheckedRegId_0093C229(*ip++);
 		int value = GetProperty(dest);
 		int low = GetProperty(lowReg);
 		int high = GetProperty(highReg);
@@ -1245,11 +1086,11 @@ bool cSndTrack_0093C229::Interpret()
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdAssert lDestReg");
 		if (GetProperty(a) == 0)
-			Forward41();
+			Stop();
 		break;
 	}
 	case 27:
-		Forward41();
+		Stop();
 		break;
 	case 31:
 	{
@@ -1291,17 +1132,17 @@ bool cSndTrack_0093C229::Interpret()
 	{
 		TRK_REG_0093C229(r, "TRACK ERROR: kTrackCmdSeqGroupKill Src");
 		uint32_t id = GetProperty(r);
-		cI206077D2_0093C229 *object = 0;
+		cI206077D2 *object = 0;
 		RZGetServiceBB1BD9A8_0093C229()->Method38(id, &object);
-		if (object && object != Get206077D2_0093C229())
+		if (object && object != AsIGZSnd_0093C229())
 		{
-			if (object->Forward43())
+			if (object->IsPlaying())
 			{
 				cITrack_0093C229 *track = 0;
 				object->QueryInterface(0xBB1BE367, (void **)&track);
-				cIPropertyStore_0093C229 *other = track->GetPropertyStore();
+				cIPropertyStore *other = track->AsIGZSndRegisterSet();
 				if (!other->GetProperty(0xFF53DBF3))
-					object->Forward42();
+					object->Kill();
 				else if (other->GetProperty(0xFF0AD592) && other->GetProperty(0xFF47F685) == 0xFF53DBF3)
 				{
 					ip = start;
@@ -1317,10 +1158,10 @@ bool cSndTrack_0093C229::Interpret()
 				}
 			}
 			else
-				RZGetServiceBB1BD9A8_0093C229()->Method37(id, Get206077D2_0093C229());
+				RZGetServiceBB1BD9A8_0093C229()->Method37(id, AsIGZSnd_0093C229());
 		}
 		else
-			RZGetServiceBB1BD9A8_0093C229()->Method37(id, Get206077D2_0093C229());
+			RZGetServiceBB1BD9A8_0093C229()->Method37(id, AsIGZSnd_0093C229());
 		break;
 	}
 	case 70:
@@ -1333,21 +1174,21 @@ bool cSndTrack_0093C229::Interpret()
 			TRK_LOG_0093C229("kTrackCmdSeqGroupKill: No group ID");
 			break;
 		}
-		cI206077D2_0093C229 *object;
+		cI206077D2 *object;
 		RZGetServiceBB1BD9A8_0093C229()->Method38(id, &object);
-		if (object && object != Get206077D2_0093C229())
+		if (object && object != AsIGZSnd_0093C229())
 		{
-			if (object->Forward43())
-				Forward42();
+			if (object->IsPlaying())
+				Kill();
 		}
 		else
-			RZGetServiceBB1BD9A8_0093C229()->Method37(id, Get206077D2_0093C229());
+			RZGetServiceBB1BD9A8_0093C229()->Method37(id, AsIGZSnd_0093C229());
 		break;
 	}
 	case 73:
 	{
 		TRK_REG_0093C229(src, "TRACK ERROR: kTrackCmdSeqGroupTrackId lSrcReg");
-		int dest = CheckRegister_0093C229(*ip++);
+		int dest = CheckedRegId_0093C229(*ip++);
 		uint32_t id = GetProperty(src);
 		if (id == 0)
 		{
@@ -1355,9 +1196,9 @@ bool cSndTrack_0093C229::Interpret()
 			break;
 		}
 		uint32_t state = 0;
-		cI206077D2_0093C229 *object;
+		cI206077D2 *object;
 		if (RZGetServiceBB1BD9A8_0093C229()->Method38(id, &object) && object)
-			state = object->GetPlayerState();
+			state = object->GetID();
 		SetProperty(dest, state, false);
 		break;
 	}
@@ -1439,7 +1280,7 @@ bool cSndTrack_0093C229::Interpret()
 			TRK_LOG_0093C229("Attempt to playtrack 0");
 			break;
 		}
-		SpawnChild_0093C229(id);
+		StartSndDependent_0093C229(id);
 		break;
 	}
 	case 51:
@@ -1452,7 +1293,7 @@ bool cSndTrack_0093C229::Interpret()
 			service->Method32(SndStopIfId_0093C229, id, 0);
 		}
 		else
-			Forward42();
+			Kill();
 		break;
 	}
 	case 90:
@@ -1468,7 +1309,7 @@ bool cSndTrack_0093C229::Interpret()
 	case 72:
 	{
 		TRK_REG_0093C229(dest, "TRACK ERROR: kTrackCmdKillTrack Dest");
-		CheckRegister_0093C229(*ip++);
+		CheckedRegId_0093C229(*ip++);
 		TRK_REG_0093C229(parm, "TRACK ERROR: kTrackCmdKillTrack Parm");
 		uint32_t object = GetProperty(0xFFB4335C);
 		if (!object)
@@ -1490,7 +1331,7 @@ bool cSndTrack_0093C229::Interpret()
 	{
 		TRK_REG_0093C229(a, "TRACK ERROR: kTrackCmdKillTrack Dest");
 		uint32_t av = GetProperty(a);
-		CheckRegister_0093C229(*ip++);
+		CheckedRegId_0093C229(*ip++);
 		uint32_t object = GetProperty(0xFFB4335C);
 		if (!object)
 		{

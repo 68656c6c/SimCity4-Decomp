@@ -3,6 +3,7 @@
 // More cHW (HTML window) methods; this-relative offsets are those of the original object (names inferred).
 #include "cRZAutoRefCount.h"
 #include "cIGZFramework.h"
+#include "cHTMLDrawContext.h"
 
 struct sz;
 
@@ -207,7 +208,6 @@ struct IfD
 	virtual void v3(void*);
 	virtual void v4();
 };
-struct cHtmlCtx { void Op62(); };   // 0x008FDE62
 struct sPt { int a, b; };
 void F8FB654(void *, void *, void *);   // 0x008FB654 (cdecl)
 struct IfX48
@@ -458,9 +458,9 @@ struct cPreV
 struct Rect { int l, t, r, b; int w() const { return r - l; } };
 struct RectU { union { Rect rc; struct { int rl, rt, rr, rb; }; }; int w() const { return rr - rl; } };
 #include "cRZRect.h"
+#include "cIGZPersistCacheStrategy.h"
 
 struct sz { int w, h; bool Eq(const sz *o); };   // 0x00798070
-class cIGZPersistCacheStrategy { public: virtual bool QueryInterface(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 struct IfOutA
 {
 	virtual void g0();
@@ -864,8 +864,8 @@ void cSubS::GetDocumentSize(sPt *out)
 	{
 		if (!m70->b38())
 		{
-			cHtmlCtx *ctx = (cHtmlCtx *)((char *)this + 8);
-			ctx->Op62();
+			cHTMLDrawContext *ctx = (cHTMLDrawContext *)((char *)this + 8);
+			ctx->InitForFreshPainting();
 			((IfD *)d)->v3(ctx);
 			((IfD *)d)->v4();
 			m70->v3c(1);

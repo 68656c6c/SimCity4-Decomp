@@ -2,12 +2,6 @@
 // HTML parser view (inferred names; see f12_html.cpp): doc build / load entry points.
 #include <string>
 
-class cHtmlItem
-{
-public:
-	virtual ~cHtmlItem();
-	char body[0x24];
-};
 struct cBrowserString
 {
 	char b[0x14];
@@ -23,7 +17,7 @@ public:
 extern int gHtml62490, gHtml62498, gHtml6249c;
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
-class cHtmlParserView
+class cHTMLDocument
 {
 public:
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -34,7 +28,7 @@ public:
 	char pad_0x29[0xe8 - 0x29];
 	int state;            // +0xE8
 
-	void Step(int flag);                   // 0x00905CF0
+	void GetToken(int flag);                   // 0x00905CF0
 	void M8FE7B8();
 	void M8FFAC2();
 	void M906E94();
@@ -45,29 +39,29 @@ public:
 };
 
 #pragma code_seg(".text$009080A2")
-bool cHtmlParserView::BuildDoc()
+bool cHTMLDocument::BuildDoc()
 {
 	FLD(cHtmlDoc *, 0x14) = new cHtmlDoc(gHtml62490, gHtml62498, gHtml6249c);
 	M8FE7B8();
 	if (state == 4)
-		Step(0);
+		GetToken(0);
 	M906E94();
 	M8FE7B8();
-	Step(0);
+	GetToken(0);
 	M907E42();
-	Step(1);
+	GetToken(1);
 	if (state != 5)
 		dirty = true;
 	return true;
 }
 
 #pragma code_seg(".text$00908122")
-void cHtmlParserView::Load(const cBrowserString &s)
+void cHTMLDocument::Load(const cBrowserString &s)
 {
 	FLD(cBrowserString, 0x180) = s;
 	FLD(int, 0x194) = 0;
 	M8FFAC2();
-	Step(0);
+	GetToken(0);
 	switch (state)
 	{
 	case 4:
@@ -88,11 +82,11 @@ void cHtmlParserView::Load(const cBrowserString &s)
 }
 
 #pragma code_seg(".text$0090818E")
-bool cHtmlParserView::LoadDoc()
+bool cHTMLDocument::LoadDoc()
 {
 	M8FE7B8();
 	M8FFAC2();
-	Step(0);
+	GetToken(0);
 	if (state != 4)
 		return false;
 	return BuildDoc();

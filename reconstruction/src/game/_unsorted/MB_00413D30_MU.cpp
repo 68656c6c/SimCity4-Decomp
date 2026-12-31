@@ -1,6 +1,6 @@
-// cSC4Advice (clsid 0x8A09F5F4, interface cISC4Advice_00413D30 0x8A09F5F5; Mac: cSC4Advice in
-// ext/mac/.../function-details.tsv, method order of the cISC4Advice_00413D30 interface matches
-// the vtable at 0x00A808B8). Layout (inferred): +0 cISC4Advice_00413D30, +4 cRZUnknown (vtable
+// cSC4Advice (clsid 0x8A09F5F4, interface cISC4Advice 0x8A09F5F5; Mac: cSC4Advice in
+// ext/mac/.../function-details.tsv, method order of the cISC4Advice interface matches
+// the vtable at 0x00A808B8). Layout (inferred): +0 cISC4Advice, +4 cRZUnknown (vtable
 // 0xA8089C), +0xC cIGZSerializable (vtable 0xA80884), members from +0x10.
 #include <string>
 #include <list>
@@ -14,6 +14,9 @@
 #include "cIGZMessageTarget.h"
 #include "cIGZOStream.h"
 #include "cIGZSerializable.h"
+#include "cISC4Advice.h"
+#include "cISC4Advisor.h"
+#include "cSLString.h"
 
 // event subject (location/object) of an advice; only the used slots
                    // 0x00B207C4
@@ -34,51 +37,12 @@ public:
 	void GetKey_00413D30(sTextKey_00413D30 *key) const;   // 0x00602F70
 	int32_t keyA, keyB, keyC;
 };
-// (vtable 0xA812F8; the constructor at 0x00417A30 takes a char*)
-class cTextRef_00413D30 : public cTextRefBase_00413D30
-{
-public:
-	cTextRef_00413D30() {}
-	cTextRef_00413D30(const char *s);     // 0x00417A30
-	virtual cIGZString &operator=(const cIGZString &other) { return cRZString::operator=(other); }
-};
 
 class cISC4AdviceSubject_00413D30;
-// interface cISC4Advice_00413D30 (0x8A09F5F5), method order as in the vtable at 0x00A808B8
-class cISC4Advice_00413D30 : public cIGZUnknown
-{
-public:
-	virtual bool Init(int32_t id) = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool Clone_00413D30(cISC4Advice_00413D30 **out) = 0;
-	virtual int32_t GetMood_00413D30() = 0;
-	virtual int32_t GetPriority_00413D30() = 0;
-	virtual bool GetTrigger_00413D30() = 0;
-	virtual cIGZString *GetTriggerString_00413D30() = 0;
-	virtual int32_t GetGUID_00413D30() = 0;
-	virtual int32_t GetAdvisorID_00413D30() = 0;
-	virtual int32_t SetAdvisorID_00413D30(int32_t id) = 0;
-	virtual int32_t GetSessionID_00413D30() = 0;
-	virtual bool SetFlags_00413D30(int32_t flags, bool on) = 0;
-	virtual bool CheckFlags_00413D30(int32_t flags) = 0;
-	virtual int32_t GetFrequencyInDays_00413D30() = 0;
-	virtual int32_t GetTimeOutInDays_00413D30() = 0;
-	virtual cIGZString *GetTextTitle_00413D30() = 0;
-	virtual int32_t GetTextTitleGUID_00413D30() = 0;
-	virtual cIGZString *GetTextMessage_00413D30() = 0;
-	virtual int32_t GetTextMessageGUID_00413D30() = 0;
-	virtual bool DoLink_00413D30(const cIGZString &name) = 0;
-	virtual void NotifyGlobalEffectTriggerChanged_00413D30() = 0;
-	virtual bool SetEventSubject_00413D30(cISC4AdviceSubject_00413D30 *subject) = 0;
-	virtual cISC4AdviceSubject_00413D30 *GetEventSubject_00413D30() = 0;
-	virtual int32_t GetEventID_00413D30() = 0;
-	virtual int32_t GetCommandID_00413D30() = 0;
-	virtual bool UpdateText_00413D30() = 0;
-};
 
 // ---- cSC4Advisor_00413D30 (Mac: cSC4Advisor_00413D30, 0x40D380-0x411000) and its derived class
 // cSC4AdvisorBase_00413D30 (Mac name; Windows vtable 0xA812CC). Layout (inferred):
-// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor_00413D30 (0xA811B0), +0xC cIGZSerializable
+// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor (0xA811B0), +0xC cIGZSerializable
 // (0xA81194), +0x10 cIGZMessageTarget (0xA81184), members from +0x14.
 #include <map>
 #include <list>
@@ -138,45 +102,19 @@ public:
 
 class cGZMessage;
 
-class cISC4Advisor_00413D30 : public cIGZUnknown
-{
-public:
-	virtual bool Init(int32_t id) = 0;
-	virtual bool Shutdown() = 0;
-	virtual int32_t GetID() const = 0;
-	virtual cTextRef_00413D30 *GetName_00413D30() const = 0;
-	virtual void SetName_00413D30(const cIGZString &name) = 0;
-	virtual cTextRef_00413D30 *GetPersonalName_00413D30() const = 0;
-	virtual void SetPersonalName_00413D30(const cIGZString &name) = 0;
-	virtual void *GetCurrentAdvices_00413D30() const = 0;
-	virtual void *GetCurrentAdvices_00413D30() = 0;
-	virtual cISC4Advice_00413D30 *GetAdviceByGUID_00413D30(int32_t guid) = 0;
-	virtual cISC4Advice_00413D30 *GetAdviceBySessionID_00413D30(int32_t sessionID) const = 0;
-	virtual bool Simulate_00413D30(int32_t mode) = 0;
-	virtual int32_t GetHeadAnimCount_00413D30(bool gender) = 0;
-	virtual bool SetHeadAnim_00413D30(bool gender, int32_t anim) = 0;
-	virtual int32_t GetHeadAnimID_00413D30(int32_t index) = 0;
-	virtual bool PushEvent_00413D30(int32_t guid, cIGZUnknown *subject) = 0;
-	virtual bool CommandWouldTrigger_00413D30(uint32_t commandID) = 0;
-	virtual bool RetireAdvice_00413D30(cISC4Advice_00413D30 *advice) = 0;
-
-	bool InitBase_00413D30(int32_t id);               // 0x00410100 (non-virtual alias of cSC4Advisor_00413D30::Init, for calls)
-	bool ShutdownBase_00413D30();                     // 0x0040ED30 (non-virtual alias of cSC4Advisor_00413D30::Shutdown, for calls)
-};
-
 // the entries of the current-advice list (16 bytes)
 struct sAdviceEntry_00413D30
 {
-	cAdvRef_00413D30<cISC4Advice_00413D30> advice;
+	cAdvRef_00413D30<cISC4Advice> advice;
 	int32_t f4, f8, fc;
 };
 
 struct cAdviceLess_00413D30
 {
-	bool operator()(const cAdvRef_00413D30<cISC4Advice_00413D30> &a, const cAdvRef_00413D30<cISC4Advice_00413D30> &b) const;   // 0x0040D990
+	bool operator()(const cAdvRef_00413D30<cISC4Advice> &a, const cAdvRef_00413D30<cISC4Advice> &b) const;   // 0x0040D990
 };
 
-class cSC4Advisor_00413D30 : public cRZUnknown, public cISC4Advisor_00413D30, public cIGZSerializable, public cIGZMessageTarget
+class cSC4Advisor_00413D30 : public cRZUnknown, public cISC4Advisor, public cIGZSerializable, public cIGZMessageTarget
 {
 public:
 	cSC4Advisor_00413D30();                           // 0x0040FEA0
@@ -189,27 +127,27 @@ public:
 	virtual bool Init(int32_t id);
 	virtual bool Shutdown();
 	virtual int32_t GetID() const;
-	virtual cTextRef_00413D30 *GetName_00413D30() const;
-	virtual void SetName_00413D30(const cIGZString &name);
-	virtual cTextRef_00413D30 *GetPersonalName_00413D30() const;
-	virtual void SetPersonalName_00413D30(const cIGZString &name);
-	virtual void *GetCurrentAdvices_00413D30() const;
-	virtual void *GetCurrentAdvices_00413D30();
-	virtual cISC4Advice_00413D30 *GetAdviceByGUID_00413D30(int32_t guid);
-	virtual cISC4Advice_00413D30 *GetAdviceBySessionID_00413D30(int32_t sessionID) const;
-	virtual bool Simulate_00413D30(int32_t mode);
-	virtual int32_t GetHeadAnimCount_00413D30(bool gender);
-	virtual bool SetHeadAnim_00413D30(bool gender, int32_t anim);
-	virtual int32_t GetHeadAnimID_00413D30(int32_t index);
-	virtual bool PushEvent_00413D30(int32_t guid, cIGZUnknown *subject);
-	virtual bool CommandWouldTrigger_00413D30(uint32_t commandID);
-	virtual bool RetireAdvice_00413D30(cISC4Advice_00413D30 *advice);
+	virtual cRZString *GetName() const;
+	virtual bool SetName(const cIGZString &name);
+	virtual cRZString *GetPersonalName() const;
+	virtual bool SetPersonalName(const cIGZString &name);
+	virtual std::list<std::pair<int32_t, cRZAutoRefCount<cISC4Advice> > > &GetCurrentAdvices() const;
+	virtual std::list<std::pair<int32_t, cRZAutoRefCount<cISC4Advice> > > &GetCurrentAdvices();
+	virtual cISC4Advice *GetAdviceByGUID(int32_t guid);
+	virtual cISC4Advice *GetAdviceBySessionID(int32_t sessionID) const;
+	virtual bool Simulate(int32_t mode);
+	virtual int32_t GetHeadAnimCount(bool gender);
+	virtual bool SetHeadAnim(bool gender, int32_t anim);
+	virtual int32_t GetHeadAnimID(int32_t index);
+	virtual bool PushEvent(int32_t guid, cISC4AdviceSubject *subject);
+	virtual bool CommandWouldTrigger(uint32_t commandID);
+	virtual bool RetireAdvice(cISC4Advice *advice);
 
 	virtual bool Write(cIGZOStream &out);
 	virtual bool Read(cIGZIStream &in);
 	virtual uint32_t GetGZCLSID();
 
-	virtual bool DoMessage(cGZMessage *msg);
+	virtual bool DoMessage(cGZMessage &msg);
 
 	virtual void simulate_day_00413D30();             // Mac names
 	virtual void simulate_day_events_00413D30();
@@ -222,11 +160,11 @@ public:
 
 protected:
 	int32_t m14;                              // +0x14
-	cTextRef_00413D30 mName;                           // +0x18
-	cTextRef_00413D30 mPersonalName;                   // +0x38
+	cSLString mName;                           // +0x18
+	cSLString mPersonalName;                   // +0x38
 	int32_t m58, mDay, mID, mCursor, m68;     // +0x58 .. +0x68 (+0x5C = current day, +0x60 = id)
 	std::map<uint32_t, int32_t> m6c;          // +0x6C
-	std::map<cAdvRef_00413D30<cISC4Advice_00413D30>, int32_t, cAdviceLess_00413D30> mPending;   // +0x78
+	std::map<cAdvRef_00413D30<cISC4Advice>, int32_t, cAdviceLess_00413D30> mPending;   // +0x78
 	std::vector<sAdviceEntry_00413D30> mAdvices;       // +0x84
 	int32_t mHeadIndex;                       // +0x90
 	bool mHeadGender;                         // +0x94
@@ -245,7 +183,7 @@ public:
 
 	virtual bool Init(int32_t id);
 	virtual bool Shutdown();
-	virtual bool DoMessage(cGZMessage *msg);
+	virtual bool DoMessage(cGZMessage &msg);
 	virtual void simulate_day_00413D30();
 	virtual void simulate_month_00413D30();
 	virtual void update_variables_00413D30();
@@ -300,9 +238,9 @@ public:
 	}
 	T *const p;
 };
-inline const cAdvRef_00413D30<cISC4Advice_00413D30> &AdvKey_00413D30(const cAdvKeyRef_00413D30<cISC4Advice_00413D30> &k)
+inline const cAdvRef_00413D30<cISC4Advice> &AdvKey_00413D30(const cAdvKeyRef_00413D30<cISC4Advice> &k)
 {
-	return *(const cAdvRef_00413D30<cISC4Advice_00413D30> *)&k;
+	return *(const cAdvRef_00413D30<cISC4Advice> *)&k;
 }
 
 // ---- cSC4AdvisorHQ_00413D30 (vtable 0xA81FDC); member +0xC0 (bool)
@@ -315,7 +253,7 @@ public:
 	virtual bool Init(int32_t id);             // 0x00415A00
 	virtual bool Shutdown();                   // 0x00413EE0
 	virtual uint32_t GetGZCLSID();             // 0x00413D30
-	virtual bool DoMessage(cGZMessage *msg); // 0x00415960
+	virtual bool DoMessage(cGZMessage &msg); // 0x00415960
 	virtual void update_variables_00413D30();           // 0x00415480
 	void update_occupant_variables_00413D30();          // 0x00414290
 protected:

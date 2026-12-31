@@ -6,6 +6,9 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "sCacheEntry.h"
+#include "sCacheEq.h"
+#include "sCacheHash.h"
 
 struct cBrowserStr
 {
@@ -15,47 +18,18 @@ struct cBrowserStr
 	void Construct();   // 0x00578390
 };
 
-struct sCacheBuf
-{
-	char *data;
-	unsigned size;
-	unsigned short refs;
-	unsigned Release();   // 0x008FC3C3
-};
-
-struct sCacheHash
-{
-	unsigned operator()(const cRZString &s) const;   // 0x008FC450
-};
-
-struct sCacheEq
-{
-	bool operator()(const cRZString &a, const cRZString &b) const;   // 0x0063C020
-};
-
-// value of the cache's hash table (0x30 bytes; names inferred)
-struct sCacheEntry
-{
-	sCacheEntry(const sCacheEntry &o);             // 0x008FC92D
-	sCacheEntry &operator=(const sCacheEntry &o);  // 0x008FCD0A
-
-	cRZString name;
-	sCacheBuf *buf;
-	int a18, a1c, a20, a24, a28, a2c;
-};
-
 #include <hash_map>
 typedef std::hash_map<cRZString, sCacheEntry, sCacheHash, sCacheEq> tCacheMap;
 
 // the browser's disk cache ("Maxis Network Cache\"; vtable 0x00ACD418, names inferred)
-class cNetCache
+class NetworkFileCache
 {
 public:
-	virtual ~cNetCache();                               // slot 0
+	virtual ~NetworkFileCache();                               // slot 0
 	virtual bool Init();                                // slot 1
 	virtual bool Shutdown();                            // slot 2   0x008FD3D9
 	virtual void V3();
-	virtual unsigned Release();                         // slot 4   0x008FC3EF
+	virtual uint32_t Release();                         // slot 4   0x008FC3EF
 	virtual bool GetCacheDir(cRZString &out);           // slot 5   0x008FCC18
 	virtual bool SetCacheDir(const cRZString &dir);     // slot 6   0x008FCC2A
 	virtual bool GetCacheName(cRZString &out);          // slot 7   0x008FCC87
@@ -74,8 +48,8 @@ public:
 	virtual int GetA18(const cRZString *key);
 	virtual int GetA24(const cRZString *key);
 
-	bool RemoveFile(const sCacheEntry &e);   // 0x008FC669
-	void FlushIndex();    // 0x008FC9B1
+	bool RemoveCachedFile(const sCacheEntry &e);   // 0x008FC669
+	void UpdateCacheIniFile();    // 0x008FC9B1
 	void ClearAll();      // 0x008FD2CC
 
 	char pad04;           // +4 (initialized flag)
@@ -87,7 +61,7 @@ public:
 };
 
 #pragma code_seg(".text$008FD729")
-cNetCache::~cNetCache()
+NetworkFileCache::~NetworkFileCache()
 {
 	Shutdown();
 }

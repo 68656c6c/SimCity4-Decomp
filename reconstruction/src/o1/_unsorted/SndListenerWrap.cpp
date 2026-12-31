@@ -16,16 +16,10 @@ template <> struct Fill<0> {};
 #define IFACE(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
-struct cIGZUnknownLike
-{
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 
 IFACE(SlotQI, 0, bool, (uint32_t, void **));
 template <int N> struct UFill : UFill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
-template <> struct UFill<3> : cIGZUnknownLike {};
+template <> struct UFill<3> : cIGZUnknown {};
 #define UIFACE(name, slot, ret, args) struct name : UFill<slot> { virtual ret m args = 0; }
 UIFACE(S3_iii, 3, void, (int, int, int));
 UIFACE(S4_fff, 4, bool, (float, float, float));

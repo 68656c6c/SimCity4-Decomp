@@ -2,6 +2,7 @@
 // Registration of a named entry (0x92B075), names inferred.
 #include <string>
 #include "gzcom.h"
+#include "sNodeF83.h"
 
 template<int N> struct IdxF83 {};
 template<int N> struct FillF83 : FillF83<N - 1> { virtual void f(IdxF83<N>) = 0; };
@@ -17,7 +18,6 @@ struct StrNVF83
 	StrNVF83 &operator=(const StrNVF83 &o);   // 0x00424380
 	~StrNVF83() { if (start) RZSTLFree(start); }
 };
-struct sNodeF83 { unsigned color; sNodeF83 *parent, *left, *right; unsigned key; };
 struct StrF83 { StrF83(); ~StrF83(); char d[0x14]; };   // 0x00578390, 0x00414250
 struct cTwoStrF83
 {

@@ -2,6 +2,7 @@
 #include "cRZAutoRefCount.h"
 #include "cISC4City.h"
 #include "gzcom.h"
+#include "cS3DTransform.h"
 
 struct tVertex_0065B290   // vertex format 10
 {
@@ -11,7 +12,6 @@ struct tVertex_0065B290   // vertex format 10
 };
 typedef std::vector<tVertex_0065B290> tVertexList_0065B290;
 struct tShade_0065B290 { float field_0x00[5]; };
-struct cS3DTransform_0065B290 { char pad_0x00[0x38]; };
 struct tTexture_0065B290 { int handle; };
 struct tTextureHolder_0065B290 { tTexture_0065B290 *texture; };
 
@@ -65,7 +65,7 @@ public:
 	void SetTexFiltering(int minFilter, int magFilter, int stage);     // 0x007D4280
 	void SetShade(const tShade_0065B290 &shade);                                // 0x007D3140
 	void ResetShade();                                                 // 0x007D3290
-	void SetModelTransform(const cS3DTransform_0065B290 *transform);            // 0x007D4B80
+	void SetModelTransform(const cS3DTransform *transform);            // 0x007D4B80
 	void EnableCullFaceFlag(bool enable);                              // 0x007D2850
 	void RenderMesh(int mesh);                                         // 0x007D4A80
 
@@ -131,7 +131,7 @@ public:
 	char pad_0x1cc[0x1e4 - 0x1cc];
 	tVertexList_0065B290 firstVertices;              // 0x1e4
 	tVertexList_0065B290 secondVertices;             // 0x1f0
-	cS3DTransform_0065B290 modelTransform;           // 0x1fc
+	cS3DTransform modelTransform;           // 0x1fc
 	char pad_0x234[0x23c - 0x234];
 	int cellX;                              // 0x23c
 	int cellZ;                              // 0x240

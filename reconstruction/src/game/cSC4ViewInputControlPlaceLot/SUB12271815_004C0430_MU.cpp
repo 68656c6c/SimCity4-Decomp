@@ -5,6 +5,7 @@
 #include "cRZString.h"
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
+#include "tCellRect.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -40,11 +41,6 @@ private:
 };
 
 extern float gZero_004C1740;                                // 0x00B2183C
-struct tCellRect_004C0430
-{
-    int left, top, right, bottom;
-    tCellRect_004C0430(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-};
 class cSC4Material_004C0430
 {
 public:
@@ -77,7 +73,7 @@ private:
     std::hash_set<uint32_t> mLotIDs;               // +0x54
     cIGZUnknown_004C0430 *mpBuildings;    // +0x68
     std::vector<uint32_t> mBuildingIDs;           // +0x6c
-    tCellRect_004C0430 mHoverCells;                         // +0x78
+    tCellRect mHoverCells;                         // +0x78
     cS3DVector3 mShownPosition;                    // +0x88
     bool mShownPlaceable, mShownState;             // +0x94
     cRZString mToolTip;                            // +0x98

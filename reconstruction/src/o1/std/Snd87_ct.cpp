@@ -44,6 +44,7 @@ IFACE(S16b, 16, bool, ());
 #include <set>
 #include <utility>
 #include <string.h>
+#include "cHitTrackPlayer.h"
 extern cRZCriticalSection gSndCS;   // 0x00B54098
 struct LessU91 { bool operator()(const uint32_t &a, const uint32_t &b) const { return a < b; } };
 typedef std::set<uint32_t, LessU91> tSndBufSet91;
@@ -83,7 +84,6 @@ public:
 	~cRZSysServPtrGameB();
 	T *srv;
 };
-class cIGZService106077D2 : public cIGZUnknown {};
 struct cSndSvcPtr
 {
 	cSndSvcPtr();    // 0x007CE170

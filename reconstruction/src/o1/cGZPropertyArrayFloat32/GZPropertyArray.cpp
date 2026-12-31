@@ -11,109 +11,12 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cGZPersistResourceKey.h"
-
-// (inferred) the value stream: 12 reads, one unused slot, 12 writes
-class cIGZPropertyIO
-{
-public:
-	virtual bool Slot0() = 0;
-	virtual bool Slot1() = 0;
-	virtual bool ReadKey(cGZPersistResourceKey *value) = 0;
-	virtual bool ReadString(cRZString *value) = 0;
-	virtual bool ReadFloat64(double *value) = 0;
-	virtual bool ReadFloat32(float *value) = 0;
-	virtual bool ReadSint64(int64_t *value) = 0;
-	virtual bool ReadUint64(uint64_t *value) = 0;
-	virtual bool ReadSint32(int32_t *value) = 0;
-	virtual bool ReadUint32(uint32_t *value) = 0;
-	virtual bool ReadSint16(int16_t *value) = 0;
-	virtual bool ReadUint16(uint16_t *value) = 0;
-	virtual bool ReadSint8(int8_t *value) = 0;
-	virtual bool ReadUint8(uint8_t *value) = 0;
-	virtual bool Slot14() = 0;
-	virtual bool WriteKey(cGZPersistResourceKey *value) = 0;
-	virtual bool WriteString(cRZString *value) = 0;
-	virtual bool WriteFloat64(double *value) = 0;
-	virtual bool WriteFloat32(float *value) = 0;
-	virtual bool WriteSint64(int64_t *value) = 0;
-	virtual bool WriteUint64(uint64_t *value) = 0;
-	virtual bool WriteSint32(int32_t *value) = 0;
-	virtual bool WriteUint32(uint32_t *value) = 0;
-	virtual bool WriteSint16(int16_t *value) = 0;
-	virtual bool WriteUint16(uint16_t *value) = 0;
-	virtual bool WriteSint8(int8_t *value) = 0;
-	virtual bool WriteUint8(uint8_t *value) = 0;
-};
-
-struct cGZPropertyHeader
-{
-	uint32_t id;
-	uint16_t type;
-	uint16_t count;
-};
-
-class cGZPropertyArray
-{
-public:
-	cGZPropertyArray(cGZPropertyHeader const &header);   // 0x0097F991
-	virtual ~cGZPropertyArray() {}
-
-	virtual bool Read(cIGZPropertyIO *io) = 0;
-	virtual bool Write(cIGZPropertyIO *io) = 0;
-
-	virtual bool Get(uint8_t &value, uint32_t index) = 0;
-	virtual bool Get(uint16_t &value, uint32_t index) = 0;
-	virtual bool Get(uint32_t &value, uint32_t index) = 0;
-	virtual bool Get(int32_t &value, uint32_t index) = 0;
-	virtual bool Get(int64_t &value, uint32_t index) = 0;
-	virtual bool Get(float &value, uint32_t index) = 0;
-	virtual bool Get(double &value, uint32_t index) = 0;
-	virtual bool Get(cIGZString &value, uint32_t index) = 0;
-	virtual bool Get(cGZPersistResourceKey &value, uint32_t index) = 0;
-
-	virtual bool Set(uint8_t const &value, uint32_t index) = 0;
-	virtual bool Set(uint16_t const &value, uint32_t index) = 0;
-	virtual bool Set(uint32_t const &value, uint32_t index) = 0;
-	virtual bool Set(int32_t const &value, uint32_t index) = 0;
-	virtual bool Set(int64_t const &value, uint32_t index) = 0;
-	virtual bool Set(float const &value, uint32_t index) = 0;
-	virtual bool Set(double const &value, uint32_t index) = 0;
-	virtual bool Set(cIGZString const &value, uint32_t index) = 0;
-	virtual bool Set(cGZPersistResourceKey const &value, uint32_t index) = 0;
-
-protected:
-	cGZPropertyHeader header;   // +0x04
-	cRZString name;             // +0x0C
-	void *data;                 // +0x20
-};
+#include "cGZPropertyArray.h"
+#include "cGZPropertyArrayD.h"
+#include "cIGZPropertyIO.h"
 
 // The original's concrete array classes derive from a layer whose Get/Set
 // overloads all have a default body (shared stub at 0x0093877E); the abstract
-// cGZPropertyArray vtable (0x00AD9B70) keeps them pure.
-class __declspec(novtable) cGZPropertyArrayD : public cGZPropertyArray
-{
-public:
-	cGZPropertyArrayD(cGZPropertyHeader const &h) : cGZPropertyArray(h) {}
-	virtual bool Get(uint8_t &value, uint32_t index);   // 0x0093877E
-	virtual bool Get(uint16_t &value, uint32_t index);
-	virtual bool Get(uint32_t &value, uint32_t index);
-	virtual bool Get(int32_t &value, uint32_t index);
-	virtual bool Get(int64_t &value, uint32_t index);
-	virtual bool Get(float &value, uint32_t index);
-	virtual bool Get(double &value, uint32_t index);
-	virtual bool Get(cIGZString &value, uint32_t index);
-	virtual bool Get(cGZPersistResourceKey &value, uint32_t index);
-
-	virtual bool Set(uint8_t const &value, uint32_t index);
-	virtual bool Set(uint16_t const &value, uint32_t index);
-	virtual bool Set(uint32_t const &value, uint32_t index);
-	virtual bool Set(int32_t const &value, uint32_t index);
-	virtual bool Set(int64_t const &value, uint32_t index);
-	virtual bool Set(float const &value, uint32_t index);
-	virtual bool Set(double const &value, uint32_t index);
-	virtual bool Set(cIGZString const &value, uint32_t index);
-	virtual bool Set(cGZPersistResourceKey const &value, uint32_t index);
-};
 
 class cGZPropertyArrayUint8 : public cGZPropertyArrayD
 {

@@ -2,8 +2,7 @@
 #pragma optimize("a", on)   // no aliasing, for the whole file: the original computes the element address after it pushes the arguments
 #include <vector>
 #include "cRZRefCount.h"
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
+#include "cIDevState.h"
 
 namespace nSGLDX7
 {
@@ -11,15 +10,8 @@ template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-class IUnk7
-{
-public:
-	virtual long __stdcall QueryInterface(const void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-};
 class IDDraw7 : public Fill<26> { public: virtual long __stdcall TestCooperativeLevel() = 0; };
-class ID3D7 : public Fill<5> { public: virtual long __stdcall CreateVertexBuffer(void *desc, IUnk7 **vb, uint32_t flags) = 0; };
+class ID3D7 : public Fill<5> { public: virtual long __stdcall CreateVertexBuffer(void *desc, cIGZUnknown **vb, uint32_t flags) = 0; };
 class ID3DDev7a : public Fill<3> { public: virtual long __stdcall GetCaps(void *caps) = 0; };
 class ID3DDev7 : public Fill<31>
 {
@@ -38,8 +30,8 @@ public:
 	{
 		if (&o != this)
 		{
-			IUnk7 *q = o.p;
-			IUnk7 *old = p;
+			cIGZUnknown *q = o.p;
+			cIGZUnknown *old = p;
 			if (q != old)
 			{
 				if (q)
@@ -51,7 +43,7 @@ public:
 		}
 		return *this;
 	}
-	IUnk7 *p;
+	cIGZUnknown *p;
 };
 
 struct sTexEntry   // one vertex buffer, 0x30 bytes
@@ -91,28 +83,11 @@ public:
 
 class cDrvView;
 
-class cIDevState
+class cPrimitiveManager : public cIDevState, public cRZRefCount
 {
 public:
-	virtual bool QueryInterfaceDS(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual uint32_t V3(uint32_t) = 0;
-	virtual uint32_t GetField10(uint32_t index) = 0;
-	virtual uint32_t GetField0C(uint32_t index) = 0;
-	virtual void *Lock(uint32_t index, uint32_t count) = 0;
-	virtual void *Alloc(uint32_t index, uint32_t count) = 0;
-	virtual void Unlock(uint32_t index) = 0;
-	virtual void Draw(uint32_t index, uint32_t prim) = 0;
-	virtual void DrawIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx) = 0;
-	virtual void RecreateAll() = 0;
-};
-
-class cDevState : public cIDevState, public cRZRefCount
-{
-public:
-	cDevState();                                         // 0x00889D80
-	virtual ~cDevState();                                // deleting destructor 0x0088A140
+	cPrimitiveManager();                                         // 0x00889D80
+	virtual ~cPrimitiveManager();                                // deleting destructor 0x0088A140
 	virtual bool QueryInterfaceDS(uint32_t iid, void **out);   // 0x00889220
 	virtual uint32_t AddRef() { return cRZRefCount::AddRef(); }
 	virtual uint32_t Release() { return cRZRefCount::Release(); }
@@ -143,7 +118,7 @@ private:
 };
 
 #pragma code_seg(".text$0088A1F0")
-void *cDevState::Lock(uint32_t index, uint32_t count)
+void *cPrimitiveManager::Lock(uint32_t index, uint32_t count)
 {
 	if (!d3d)
 		return 0;

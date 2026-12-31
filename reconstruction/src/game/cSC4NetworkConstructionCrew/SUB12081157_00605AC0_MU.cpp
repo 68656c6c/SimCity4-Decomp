@@ -7,16 +7,11 @@
 #include <list>
 #include "cRZTimer.h"
 #include "cISC4NetworkOccupant.h"
+#include "tCellPoint.h"
 
 class cISC4Automaton;
 
 typedef std::list<cISC4NetworkOccupant *> tOccupantList;
-
-struct tCellPoint
-{
-    int x;
-    int z;
-};
 
 struct tSegment
 {

@@ -5,6 +5,8 @@
 #include "cRZString.h"
 #include "cIGZMessageServer2.h"
 #include "cIGZWinGen.h"
+#include "cISC4Simulator.h"
+#include "cISC4App.h"
 
 struct cGZWinMessage_00444160
 {
@@ -29,21 +31,8 @@ private:
 	char pad_0x04[0x2C - 4];
 };
 extern cIGZMessageServer2 *gMessageServer2_00444160;   // 0x00B43CCC
-class cISC4Simulator_00444160 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00444160(); virtual void vfn_0x10_00444160(); virtual void vfn_0x14_00444160(); virtual void vfn_0x18_00444160(); virtual void vfn_0x1C_00444160(); virtual void vfn_0x20_00444160();
-	virtual void vfn_0x24();   // +0x24
-};
-extern cISC4Simulator_00444160 *gService_00B43D5C_00444160;
-class cISC4App_00444160 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00444160(); virtual void vfn_0x10_00444160(); virtual void vfn_0x14_00444160(); virtual void vfn_0x18_00444160(); virtual void vfn_0x1C_00444160(); virtual void vfn_0x20_00444160();
-	virtual void vfn_0x24(); virtual void vfn_0x28_00444160(); virtual void vfn_0x2C_00444160();
-	virtual void vfn_0x30(uint32_t value);   // +0x30
-};
-extern cISC4App_00444160 *gSC4App_00444160;   // 0x00B43C94
+extern cISC4Simulator *gService_00B43D5C_00444160;
+extern cISC4App *gSC4App_00444160;   // 0x00B43C94
 
 class cISC4HTMLText_00444160 : public cIGZUnknown
 {
@@ -190,8 +179,8 @@ bool cSC4TutorialUIWinProc_00444160::DoWinProcMessage(cIGZWin *window, cGZWinMes
 								notification_00444160->SetType(0xAA3840E6);
 								notification_00444160->SetData1(!mFlag_0x3B);
 								gMessageServer2_00444160->MessageSend(notification_00444160);
-								gService_00B43D5C_00444160->vfn_0x24();
-								gSC4App_00444160->vfn_0x30(0);
+								gService_00B43D5C_00444160->Pause();
+								gSC4App_00444160->RequestGoToRegionView(0);
 							}
 							else if (message->data == 0x6AAEEC42)
 								RestartTutorial_00444160(mFlag_0x3B);

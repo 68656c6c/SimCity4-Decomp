@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E3050 { int t; std::string a; std::string b; float x, y, z; };
-extern std::vector<P_007E3050> DAT_00b4e3bc;
-struct K_007E3050 { K_007E3050(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E3050")
-K_007E3050::K_007E3050()
+template <> tPropertyDescription<kFloatProperties, 13>::tPropertyDescription()
 {
-    P_007E3050 e;
-    e.t = 0xd;
-    e.a = "kMaxPedPct";
-    e.x = 1.0f; e.y = 0; e.z = 0;
-    DAT_00b4e3bc.push_back(e);
+	tNumberProperty property;
+	property.id = 0xd;
+	property.name = "kMaxPedPct";
+	property.value.real = 1.0f;
+	property.field_0x20.real = 0;
+	property.field_0x24.real = 0;
+	gFloatProperties.push_back(property);
 }
 #pragma code_seg()

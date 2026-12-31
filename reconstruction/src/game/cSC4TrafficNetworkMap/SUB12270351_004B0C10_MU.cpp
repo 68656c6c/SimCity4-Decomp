@@ -5,41 +5,10 @@
 #include "cS3DVector3.h"
 #include "cIGZMessage2Standard.h"
 #include "cISC4City.h"
+#include "cISC4OccupantFilter.h"
+#include "cISC4Automaton.h"
+#include "cISC4NetworkOccupant.h"
 
-struct cISC4Occupant_004B0C10
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_004B0C10(); virtual void vfn_0x10_004B0C10(); virtual void vfn_0x14_004B0C10(); virtual void vfn_0x18_004B0C10();
-	virtual uint32_t GetType();                             // +0x1c
-	virtual void GetPosition(cS3DVector3 *position);        // +0x20
-	virtual void vfn_0x24_004B0C10(); virtual void vfn_0x28_004B0C10(); virtual void vfn_0x2c_004B0C10(); virtual void vfn_0x30_004B0C10(); virtual void vfn_0x34_004B0C10(); virtual void vfn_0x38_004B0C10(); virtual void vfn_0x3c_004B0C10(); virtual void vfn_0x40_004B0C10(); virtual void vfn_0x44_004B0C10(); virtual void vfn_0x48_004B0C10(); virtual void vfn_0x4c_004B0C10(); virtual void vfn_0x50_004B0C10(); virtual void vfn_0x54_004B0C10();
-	virtual bool IsOccupantGroup(uint32_t group);           // +0x58
-};
-struct cISC4NetworkOccupant_004B0C10
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_004B0C10(); virtual void vfn_0x10_004B0C10(); virtual void vfn_0x14_004B0C10(); virtual void vfn_0x18_004B0C10(); virtual void vfn_0x1c_004B0C10(); virtual void vfn_0x20_004B0C10(); virtual void vfn_0x24_004B0C10(); virtual void vfn_0x28_004B0C10(); virtual void vfn_0x2c_004B0C10(); virtual void vfn_0x30_004B0C10(); virtual void vfn_0x34_004B0C10(); virtual void vfn_0x38_004B0C10(); virtual void vfn_0x3c_004B0C10(); virtual void vfn_0x40_004B0C10(); virtual void vfn_0x44_004B0C10(); virtual void vfn_0x48_004B0C10(); virtual void vfn_0x4c_004B0C10(); virtual void vfn_0x50_004B0C10(); virtual void vfn_0x54_004B0C10();
-	virtual bool IsOfType(uint32_t flag);             // +0x58
-	virtual void vfn_0x5c_004B0C10(); virtual void vfn_0x60_004B0C10(); virtual void vfn_0x64_004B0C10(); virtual void vfn_0x68_004B0C10(); virtual void vfn_0x6c_004B0C10(); virtual void vfn_0x70_004B0C10(); virtual void vfn_0x74_004B0C10(); virtual void vfn_0x78_004B0C10(); virtual void vfn_0x7c_004B0C10(); virtual void vfn_0x80_004B0C10(); virtual void vfn_0x84_004B0C10(); virtual void vfn_0x88_004B0C10(); virtual void vfn_0x8c_004B0C10(); virtual void vfn_0x90_004B0C10(); virtual void vfn_0x94_004B0C10(); virtual void vfn_0x98_004B0C10(); virtual void vfn_0x9c_004B0C10(); virtual void vfn_0xa0_004B0C10(); virtual void vfn_0xa4_004B0C10(); virtual void vfn_0xa8_004B0C10(); virtual void vfn_0xac_004B0C10(); virtual void vfn_0xb0_004B0C10(); virtual void vfn_0xb4_004B0C10(); virtual void vfn_0xb8_004B0C10(); virtual void vfn_0xbc_004B0C10();
-	virtual cISC4Occupant_004B0C10 *AsOccupant();                    // +0xc0
-};
-struct cISC4Automaton_004B0C10
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_004B0C10(); virtual void vfn_0x10_004B0C10();
-	virtual cISC4Occupant_004B0C10 *AsOccupant();                   // +0x14
-};
-struct cISC4OccupantFilter_004B0C10
-{
-	virtual void vfn_0x00_004B0C10(); virtual void vfn_0x04_004B0C10(); virtual void vfn_0x08_004B0C10();
-	virtual bool IsOccupantIncluded(cISC4Occupant_004B0C10 *occupant);   // +0x0c
-};
 extern cISC4City *DAT_00b43cec_004B0C10;
 struct cSC4ViewCamera_004B0C10 { char pad_0x00[0xc]; int zoom; char pad_0x10[0x3c - 0x10]; cS3DVector3 position; };   // zoom +0x0c, position +0x3c
 extern cSC4ViewCamera_004B0C10 *DAT_00b43dd8_004B0C10;
@@ -53,7 +22,7 @@ struct tOccupantTraffic_004B0C10
 	tEdgeState_004B0C10 edges[4];
 	bool active;                                // +0x50
 	std::vector<uint32_t> counts;               // +0x54
-	std::list<cISC4Automaton_004B0C10 *> vehicles;       // +0x60
+	std::list<cISC4Automaton *> vehicles;       // +0x60
 	bool pending;                               // +0x64
 };
 typedef std::hash_map<uint32_t, tOccupantTraffic_004B0C10> tTrafficMap_004B0C10;
@@ -64,9 +33,9 @@ struct cISC4TrafficNetworkMap_004B0C10
 	virtual uint32_t GetNetworkKey_004B0C10(int cellX, int cellZ);         // +0x2c
 	virtual void vfn_0x30_004B0C10(); virtual void vfn_0x34_004B0C10(); virtual void vfn_0x38_004B0C10(); virtual void vfn_0x3c_004B0C10(); virtual void vfn_0x40_004B0C10(); virtual void vfn_0x44_004B0C10(); virtual void vfn_0x48_004B0C10(); virtual void vfn_0x4c_004B0C10(); virtual void vfn_0x50_004B0C10(); virtual void vfn_0x54_004B0C10(); virtual void vfn_0x58_004B0C10(); virtual void vfn_0x5c_004B0C10(); virtual void vfn_0x60_004B0C10(); virtual void vfn_0x64_004B0C10(); virtual void vfn_0x68_004B0C10(); virtual void vfn_0x6c_004B0C10(); virtual void vfn_0x70_004B0C10(); virtual void vfn_0x74_004B0C10(); virtual void vfn_0x78_004B0C10(); virtual void vfn_0x7c_004B0C10(); virtual void vfn_0x80_004B0C10(); virtual void vfn_0x84_004B0C10(); virtual void vfn_0x88_004B0C10(); virtual void vfn_0x8c_004B0C10(); virtual void vfn_0x90_004B0C10(); virtual void vfn_0x94_004B0C10(); virtual void vfn_0x98_004B0C10(); virtual void vfn_0x9c_004B0C10(); virtual void vfn_0xa0_004B0C10(); virtual void vfn_0xa4_004B0C10(); virtual void vfn_0xa8_004B0C10(); virtual void vfn_0xac_004B0C10(); virtual void vfn_0xb0_004B0C10(); virtual void vfn_0xb4_004B0C10();
 	virtual void HandleViewChanged_004B0C10();                                       // +0xb8
-	virtual void HandleInsertNetworkOccupant_004B0C10(cISC4NetworkOccupant_004B0C10 *occupant);              // +0xbc
-	virtual void InsertIntersection_004B0C10(cISC4NetworkOccupant_004B0C10 *occupant, int flag);      // +0xc0
-	virtual void RemoveOccupant_004B0C10(cISC4NetworkOccupant_004B0C10 *occupant);              // +0xc4
+	virtual void HandleInsertNetworkOccupant_004B0C10(cISC4NetworkOccupant *occupant);              // +0xbc
+	virtual void InsertIntersection_004B0C10(cISC4NetworkOccupant *occupant, int flag);      // +0xc0
+	virtual void RemoveOccupant_004B0C10(cISC4NetworkOccupant *occupant);              // +0xc4
 	virtual void Rebuild_004B0C10();                                       // +0xc8
 	virtual void UpdateRegion_004B0C10(uint32_t first, uint32_t second);   // +0xcc
 	int field_0x04;
@@ -91,8 +60,8 @@ public:
 	char pad_0x5d[0x70 - 0x5d];
 	cS3DVector3 lastViewPosition;               // +0x70
 	char pad_0x7c[0xa4c - 0x7c];
-	cISC4OccupantFilter_004B0C10 *networkFilter;         // +0xa4c
-	cISC4OccupantFilter_004B0C10 *occupantFilter;        // +0xa50
+	cISC4OccupantFilter *networkFilter;         // +0xa4c
+	cISC4OccupantFilter *occupantFilter;        // +0xa50
 	bool refreshSuspended;                      // +0xa54
 };
 #pragma code_seg(".text$004B0C10")
@@ -116,7 +85,7 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 	}
 	case 0x89d3e9f3:
 	{
-		cISC4NetworkOccupant_004B0C10 *occupant = reinterpret_cast<cISC4NetworkOccupant_004B0C10 *>(message->GetIGZUnknown());
+		cISC4NetworkOccupant *occupant = reinterpret_cast<cISC4NetworkOccupant *>(message->GetIGZUnknown());
 		bool inserted = message->GetData1() != 0;
 		if (occupant && inserted)
 		{
@@ -128,15 +97,15 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 	case 0x99ef1142:
 	case 0x99ef1143:
 	{
-		cISC4Occupant_004B0C10 *occupant = (cISC4Occupant_004B0C10 *)message->GetVoid1();
+		cISC4Occupant *occupant = (cISC4Occupant *)message->GetVoid1();
 		if (networkFilter->IsOccupantIncluded(occupant))
 		{
-			cISC4NetworkOccupant_004B0C10 *network = 0;
+			cISC4NetworkOccupant *network = 0;
 			if (occupant->QueryInterface(0xa821ef94, (void **)&network))
 			{
 				if (type == 0x99ef1142)
 				{
-					cISC4Occupant_004B0C10 *intersection = 0;
+					cISC4Occupant *intersection = 0;
 					if (network->IsOfType(7))
 						InsertIntersection_004B0C10(network, 1);
 					else if (network->QueryInterface(0x8a4bd52b, (void **)&intersection))
@@ -177,11 +146,11 @@ bool cSC4TrafficNetworkMap_004B0C10::DoMessage(cIGZMessage2Standard *message)
 				for (entry = traffic.begin(); entry != traffic.end(); ++entry)
 				{
 					tOccupantTraffic_004B0C10 &info = (*entry).second;
-					std::list<cISC4Automaton_004B0C10 *>::iterator it = info.vehicles.begin();
-					std::list<cISC4Automaton_004B0C10 *>::iterator last = info.vehicles.end();
+					std::list<cISC4Automaton *>::iterator it = info.vehicles.begin();
+					std::list<cISC4Automaton *>::iterator last = info.vehicles.end();
 					while (it != last)
 					{
-						cISC4Automaton_004B0C10 *automaton = *it;
+						cISC4Automaton *automaton = *it;
 						if (automaton->AsOccupant() == occupant)
 						{
 							automaton->Release();

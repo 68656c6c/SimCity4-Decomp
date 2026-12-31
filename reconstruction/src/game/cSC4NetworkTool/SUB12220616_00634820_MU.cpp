@@ -3,8 +3,7 @@
 #include <map>
 #include <hash_set>
 #include <algorithm>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "tSolvedCell.h"
 struct tCellInfo_00634820
 {
 	int x, z;
@@ -19,7 +18,6 @@ struct tCellInfo_00634820
 	uint32_t solvedIndex;             // +0xb8
 	void UpdateEdges();               // 0x00647830
 };
-struct tSolvedCell_00634820 { uint32_t pieceId; uint8_t rotation; uint32_t cellKey; };
 struct tNetworkCell_00634820
 {
 	uint32_t x, z, networkFlags;
@@ -85,7 +83,7 @@ public:
 	void SolveMultiTypeIntersections(const CellSet_00634820 &cells, std::vector<uint32_t> &solved, int network);
 	__forceinline void AddSolution_00634820(tCellInfo_00634820 *info, unsigned long key, const tPlacedPiece_00634820 &piece, uint32_t flags, std::vector<uint32_t> &solved)
 	{
-		tSolvedCell_00634820 solution;
+		tSolvedCell solution;
 		solution.rotation = piece.rotation;
 		solution.cellKey = key;
 		solution.pieceId = piece.pieceId;
@@ -97,7 +95,7 @@ public:
 	char pad_0x00[8];
 	std::vector<tNetworkCell_00634820> intersections;                          // +0x08
 	char pad_0x14[0x84];
-	std::vector<tSolvedCell_00634820> solvedCells;                             // +0x98
+	std::vector<tSolvedCell> solvedCells;                             // +0x98
 };
 #pragma code_seg(".text$00634820")
 void cSC4NetworkTool_00634820::SolveMultiTypeIntersections(const CellSet_00634820 &cells, std::vector<uint32_t> &solved, int network)

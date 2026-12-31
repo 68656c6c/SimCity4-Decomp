@@ -12,23 +12,8 @@
 #include <set>
 #include <algorithm>
 #include "cRZString.h"
+#include "cGZCheatCodeManager.h"
 
-struct sKey2
-{
-	uint32_t a, b;
-	bool operator==(const sKey2 &o) const;
-};
-
-struct sCheat
-{
-	cRZString name;
-	uint32_t id;
-	bool state;
-	sCheat() {}
-	sCheat(const sCheat &o);   // 0x009217F2
-};
-
-struct sLessU { bool operator()(uint32_t a, uint32_t b) const { return a < b; } };
 inline const uint32_t &MinU(const uint32_t &a, const uint32_t &b) { return a < b ? a : b; }
 struct sSvcF71 { void Ctor(uint32_t id, int prio); void Dtor(); };   // 0x0091DE0F, 0x0091DD53
 struct sListCtorA { void C(const char *a); void D(); };   // 0x0091ADA7, dtor 0x009D7712
@@ -37,63 +22,9 @@ struct sMapCtor { void C(); void D(); };                  // 0x0065E8C0, dtor 0x
 struct sStrCtor { void C(); };                            // 0x00578390
 extern const char *gCheatStrA;                            // 0x00B169A8
 extern const char *gCheatStrB;                            // 0x00B169AC
-struct sRec { uint32_t id, b, c, d; };
-
-class cCheatMgr
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);   // 0
-	virtual uint32_t AddRef();                               // 1 (0x94BC3F)
-	virtual uint32_t Release();                              // 2
-	virtual bool RegisterCheatCode(uint32_t id, const cIGZString &name);
-	virtual bool UnregisterCheatCode(uint32_t id);
-	virtual bool AddNotification(cIGZUnknown *target, uint32_t id);
-	virtual bool RemoveNotification(cIGZUnknown *target, uint32_t id);
-	virtual bool AddNotification2(cIGZUnknown *target, uint32_t id);
-	virtual bool RemoveNotification2(cIGZUnknown *target, uint32_t id);
-	virtual void EnableCheatCodeHistory(bool b);
-	virtual void ClearCheatCodeHistory();
-	virtual bool GetCheatCodeSaveData(void *buf, uint32_t *size);
-	virtual bool SetCheatCodeSaveData(const void *buf, uint32_t size);
-	virtual uint32_t GetListOfAllCheatStrings(cIGZString **out, uint32_t *count);
-	virtual uint32_t HasUserUsedCheat(uint32_t id);
-	virtual bool GetCheatState(uint32_t id);
-	virtual uint32_t GetCheatsWithEnabledStates(uint32_t *ids, uint32_t *count);
-	virtual bool SetCheatState(uint32_t id, bool state);
-	virtual bool SetStateShouldBeSaved(uint32_t id, bool save);
-	virtual void ClearAllEnabledCheatStates();
-	virtual bool SendCheatNotifications(const cIGZString &str, uint32_t id);
-	virtual uint32_t DoesCheatCodeMatch(const cIGZString &str, uint32_t *id);
-	virtual bool DoDefaultCheatCodeProcessing(const cIGZString &str, uint32_t *id);
-	virtual bool EnableCheatCodes(bool enable, const cIGZString &key);
-	virtual bool GetCheatCodesEnabled();
-	virtual bool GetCheatCodePassword(uint8_t *buf, uint32_t *len);
-	virtual bool SetCheatCodePassword(uint8_t *buf, uint32_t len);
-	virtual bool SetEnableDisableStrings(const cIGZString &a, const cIGZString &b);
-
-	uint8_t pad4[0x20 - 4];
-	uint32_t refCount;      // +0x20
-	bool historyEnabled;    // +0x24
-	char pad_0xad25[3];
-	std::list<sCheat> cheats;       // +0x28
-	std::list<sKey2> targets;       // +0x2c
-	std::list<sKey2> targets2;      // +0x30
-	std::set<uint32_t, sLessU> states;      // +0x34
-	std::vector<sRec> history;      // +0x40
-	void AddHistory(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-	cCheatMgr *Ctor();           // 0x00921970
-	void Dtor();                 // 0x00921A6B
-	cCheatMgr *SDel(unsigned flags);   // 0x00921B02
-	uint8_t *password;              // +0x4c
-	uint32_t passwordLen;           // +0x50
-	bool enabled;                   // +0x54
-	char pad_0xad55[3];
-	cRZString enableStr;            // +0x58
-	cRZString disableStr;           // +0x6c
-};
 
 #pragma code_seg(".text$00921970")
-cCheatMgr *cCheatMgr::Ctor()
+cGZCheatCodeManager *cGZCheatCodeManager::Ctor()
 {
 	char al;
 	((void **)this)[0] = (void *)0xACFC10;
@@ -115,7 +46,7 @@ cCheatMgr *cCheatMgr::Ctor()
 	enabled = true;
 	((sStrCtor *)&enableStr)->C();
 	((sStrCtor *)&disableStr)->C();
-	cCheatMgr::SetEnableDisableStrings(cRZString(gCheatStrA), cRZString(gCheatStrB));
+	cGZCheatCodeManager::SetEnableDisableStrings(cRZString(gCheatStrA), cRZString(gCheatStrB));
 	return this;
 }
 

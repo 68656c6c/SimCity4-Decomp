@@ -1,14 +1,14 @@
 //@@block 0057A200
 #include <list>
 #include <set>
+#include "gzcom.h"
 #define WP_(a,b) a##b
 #define WP(a,b) WP_(a,b)
 #define W1 virtual void WP(wslot,__COUNTER__)();
 #define W4 W1 W1 W1 W1
 #define W16 W4 W4 W4 W4
-struct IUnk_A200_0057A200 { virtual bool QueryInterface(unsigned int, void **); virtual unsigned int AddRef(); virtual unsigned int Release(); };
 struct IFire_A200_0057A200 { virtual void f0_0057A200(); };
-struct cSC4Fire_A200_0057A200 : IUnk_A200_0057A200, IFire_A200_0057A200 {};
+struct cSC4Fire_A200_0057A200 : cIGZUnknown, IFire_A200_0057A200 {};
 template <class T> struct AutoRef_A200_0057A200 {
     T *p;
     AutoRef_A200_0057A200(const AutoRef_A200_0057A200 &o) : p(o.p) { if (p) p->AddRef(); }

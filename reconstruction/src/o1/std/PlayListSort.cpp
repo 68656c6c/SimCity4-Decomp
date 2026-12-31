@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cGZPlayListEntry.h"
 
 int RZGetFileTime(const cRZString &path, int kind);   // 0x00918CB1 (cdecl)
 int RZGetFileTime(const cRZString &path, int kind);
@@ -25,17 +26,6 @@ public:
 		return RZGetFileTime(sa, 2) > RZGetFileTime(sb, 2);
 	}
 	cRZString dir;
-};
-class cGZPlayListEntry
-{
-public:
-	cGZPlayListEntry(const cGZPlayListEntry &o);                          // 0x008D3C38
-	cGZPlayListEntry(uint32_t length, const cIGZString &title, const cIGZString &path);   // 0x008D6171
-	cGZPlayListEntry &operator=(const cGZPlayListEntry &o);               // 0x008D50DB
-	~cGZPlayListEntry();                                                  // 0x0091C947
-	cRZString title;
-	cRZString path;
-	uint32_t length;
 };
 
 template <int N> struct cAnchor

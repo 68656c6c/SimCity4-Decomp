@@ -4,10 +4,8 @@ struct RZ4CA_004CA090 : IS4CA_004CA090 {
     char *b, *e, *c;
     ~RZ4CA_004CA090() { if (b) RZSTLFree_004CA090(b); }
 };
-struct SL4CA_004CA090 : RZ4CA_004CA090 {
-    int t, g, i, pad;
-    SL4CA_004CA090(int a, int b, int c);
-};
+#include "cSLString.h"
+
 bool __cdecl G128F4CA_004CA090(unsigned w, unsigned a, void *c);
 struct App4CA_004CA090 {
     virtual void v00_004CA090(); virtual void v01_004CA090(); virtual void v02_004CA090(); virtual void v03_004CA090();
@@ -26,10 +24,10 @@ bool __cdecl SetOrGetWaterBuildingPumpCondition_004CA090(unsigned a1, unsigned a
         bool res = false;
         if (gApp4CA_004CA090->Query(a4, 0, 0, 0, &res, 0)) {
             if (res) {
-                SL4CA_004CA090 s(0xea5524eb, 0xa5d4f43, 1);
+                cSLString s(0xea5524eb, 0xa5d4f43, 1);
                 return G128F4CA_004CA090(a1, a2, &s);
             } else {
-                SL4CA_004CA090 s(0xea5524eb, 0x2a5d4f3b, 1);
+                cSLString s(0xea5524eb, 0x2a5d4f3b, 1);
                 return G128F4CA_004CA090(a1, a2, &s);
             }
         }

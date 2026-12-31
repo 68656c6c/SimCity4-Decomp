@@ -5,47 +5,14 @@
 #include <string.h>
 #include <vector>
 #include "cRZFile.h"
-
-struct GRect_0090BD07 { int left, top, right, bottom; };
-struct GSurfInfo_0090BD07
-{
-	int format;
-	unsigned bits;
-	GSurfInfo_0090BD07(unsigned v);   // 0x0044A490
-	GSurfInfo_0090BD07() {}
-};
-class cIGimexSurface_0090BD07
-{
-public:
-	virtual void S0();
-	virtual void S1();
-	virtual void S2();
-	virtual bool Create(int w, int h, GSurfInfo_0090BD07 fmt);        // 3 (+0x0C)
-	virtual void S4();                                       // 4 (+0x10)
-	virtual void S5();
-	virtual bool Lock(unsigned flags);                       // 6 (+0x18)
-	virtual bool Unlock(unsigned flags);                     // 7 (+0x1C)
-	virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11();
-	virtual void S12(); virtual void S13();
-	virtual void SetInfo(GSurfInfo_0090BD07 *info);                   // 14 (+0x38)
-	virtual void GetInfo(GSurfInfo_0090BD07 *info);                   // 15 (+0x3C)
-	virtual int GetBpp();                                    // 16 (+0x40)
-	virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20();
-	virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24();
-	virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28();
-	virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32();
-	virtual void S33();
-	virtual char *GetBits();                                 // 34 (+0x88)
-	virtual unsigned GetStride();                            // 35 (+0x8C)
-	virtual void S36(); virtual void S37(); virtual void S38();
-	virtual bool IsLocked();                                 // 39 (+0x9C)
-};
+#include "cIGimexSurface.h"
+#include "cIGimexCodec.h"
 
 class cClassCA316C55_0090BD07
 {
 public:
 	virtual void P0(); virtual void P1();
-	virtual unsigned Release();
+	virtual uint32_t Release();
 	virtual void P3(); virtual void P4(); virtual void P5();
 	virtual bool Begin(int kind, int one);          // 6 (+0x18)
 	virtual bool Write(void *desc, void *buf, unsigned rowBytes);   // 7 (+0x1C)
@@ -78,8 +45,8 @@ struct GBmpDesc_0090BD07
 class cClassA2FFB5D3_0090BD07
 {
 public:
-	bool ReadSurface(cIGimexSurface_0090BD07 *surf, const GRect_0090BD07 *rect, GBmpDesc_0090BD07 *desc, void *buf);   // 0x0090BA37
-	bool SaveWith(cClassCA316C55_0090BD07 *p, int kind, cIGimexSurface_0090BD07 *surf, const GRect_0090BD07 *rect, unsigned e);   // 0x0090BD07 (SaveWithWriter in the Mac build)
+	bool ReadSurface(cIGimexSurface *surf, const GRect *rect, GBmpDesc_0090BD07 *desc, void *buf);   // 0x0090BA37
+	bool SaveWith(cClassCA316C55_0090BD07 *p, int kind, cIGimexSurface *surf, const GRect *rect, unsigned e);   // 0x0090BD07 (SaveWithWriter in the Mac build)
 
 	char pad_0x00[0x18];       // two interface bases and the reference count
 	unsigned field18;          // +0x18
@@ -89,7 +56,7 @@ public:
 };
 
 #pragma code_seg(".text$0090BD07")
-bool cClassA2FFB5D3_0090BD07::SaveWith(cClassCA316C55_0090BD07 *p, int kind, cIGimexSurface_0090BD07 *surf, const GRect_0090BD07 *rect, unsigned e)
+bool cClassA2FFB5D3_0090BD07::SaveWith(cClassCA316C55_0090BD07 *p, int kind, cIGimexSurface *surf, const GRect *rect, unsigned e)
 {
 	bool result = false;
 	if (p->Begin(kind, 1))
@@ -106,7 +73,7 @@ bool cClassA2FFB5D3_0090BD07::SaveWith(cClassCA316C55_0090BD07 *p, int kind, cIG
 		desc.bpp = 0x20;
 		desc.bpp2 = 0x20;
 		bool alpha = false;   // set before SetInfo: the original keeps it in bl across the call
-		GSurfInfo_0090BD07 info;
+		GSurfInfo info;
 		info.format = 3;
 		info.bits = 0x10;
 		surf->SetInfo(&info);

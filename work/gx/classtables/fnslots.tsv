@@ -19308,8 +19308,8 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 009BD447	00ADFA68	17	cGZWinTextEdit	216		cGZWinTextEdit::ClearFontColor(cIGZWinTextEdit::ColorIndex)	anchor
 009BD37A	00ADFA68	18	cGZWinTextEdit	216		cGZWinTextEdit::SetCaretColor(unsigned long)	anchor
 009BD399	00ADFA68	19	cGZWinTextEdit	216		cGZWinTextEdit::GetCaretColor(unsigned long&) const	anchor
-00994F6E	00ADFA68	20	cGZWinTextEdit	216		cGZWinTextEdit::SetFillColor(unsigned long)	anchor
-00994F79	00ADFA68	21	cGZWinTextEdit	216		cGZWinTextEdit::SetFillColor(cRZColor)	anchor (paired in a round)
+00994F6E	00ADFA68	20	cGZWinTextEdit	216		cGZWinTextEdit::SetFillColor(cRZColor)	anchor	order; was cGZWinTextEdit::SetFillColor(unsigned long)
+00994F79	00ADFA68	21	cGZWinTextEdit	216		cGZWinTextEdit::SetFillColor(unsigned long)	anchor (paired in a round)	order; was cGZWinTextEdit::SetFillColor(cRZColor)
 009BD47F	00ADFA68	22	cGZWinTextEdit	216		cGZWinTextEdit::GetHighlightFillColor()	anchor
 009BD495	00ADFA68	23	cGZWinTextEdit	216		cGZWinTextEdit::SetHighlightFillColor(unsigned long)	anchor
 009BC991	00ADFA68	24	cGZWinTextEdit	216		cGZWinTextEdit::GetBackgroundImage(cIGZBuffer*&, bool&)	anchor
@@ -19390,8 +19390,8 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 00994EB9	00ADFBD0	73	cGZWinTextEdit	0		cGZWinTextEdit::GetCaption() const	anchor
 00994EC0	00ADFBD0	74	cGZWinTextEdit	0		cGZWinTextEdit::SetCaption(cIGZString const&)	anchor
 009BEA28	00ADFBD0	88	cGZWinTextEdit	0		cGZWinTextEdit::GZPaint()	anchor
-009BC8DB	00ADFBD0	105	cGZWinTextEdit	0		cGZWinTextEdit::SetFillColor(unsigned long)	anchor
-009BC8B8	00ADFBD0	106	cGZWinTextEdit	0		cGZWinTextEdit::SetFillColor(cRZColor)	anchor (paired in a round)
+009BC8DB	00ADFBD0	105	cGZWinTextEdit	0		cGZWinTextEdit::SetFillColor(cRZColor)	anchor	order; was cGZWinTextEdit::SetFillColor(unsigned long)
+009BC8B8	00ADFBD0	106	cGZWinTextEdit	0		cGZWinTextEdit::SetFillColor(unsigned long)	anchor (paired in a round)	order; was cGZWinTextEdit::SetFillColor(cRZColor)
 009C0996	00ADFBD0	129	cGZWinTextEdit	0		cGZWinTextEdit::GZOnCharacter(char)	anchor
 009C0A95	00ADFBD0	130	cGZWinTextEdit	0		cGZWinTextEdit::GZOnKeyDown(unsigned long, unsigned long)	anchor
 009BC6B5	00ADFBD0	131	cGZWinTextEdit	0		cGZWinTextEdit::GZOnKeyUp(unsigned long, unsigned long)	anchor

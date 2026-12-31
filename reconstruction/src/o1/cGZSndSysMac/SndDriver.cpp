@@ -64,12 +64,6 @@ struct IComBase
 	virtual uint32_t __stdcall AddRef() = 0;
 	virtual uint32_t __stdcall Release() = 0;
 };
-struct cIGZUnknownLike
-{
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 
 IFACE(Slot13Del, 13, void, (int));
 
@@ -222,7 +216,7 @@ bool V0::QueryInterface(uint32_t iid, void **out)
 		*out = this ? (char *)this + 4 : 0;
 	else
 		return false;
-	((cIGZUnknownLike *)this)->AddRef();
+	((cIGZUnknown *)this)->AddRef();
 	return true;
 }
 
@@ -271,13 +265,13 @@ IFACE(Slot3Int, 3, int, ());
 #pragma code_seg(".text$00874A26")
 int V0::GetBuf()
 {
-	if (FLD(cIGZUnknownLike *, 0x24))
+	if (FLD(cIGZUnknown *, 0x24))
 	{
 		Slot3Int *tmp = 0;
-		if (FLD(cIGZUnknownLike *, 0x24)->QueryInterface(0x49D28669, (void **)&tmp) && tmp)
+		if (FLD(cIGZUnknown *, 0x24)->QueryInterface(0x49D28669, (void **)&tmp) && tmp)
 		{
 			int r = tmp->m();
-			((cIGZUnknownLike *)tmp)->Release();
+			((cIGZUnknown *)tmp)->Release();
 			return r;
 		}
 	}
@@ -293,7 +287,7 @@ CIFACE(IDSCreateBuf, 3, long, (void *, void **, void *));
 CIFACE(IDSCaps, 4, long, (void *));
 extern const uint8_t kIID_AED040[16];   // 0x00AED040
 
-class cServiceFDED7F31 : public cIGZUnknownLike
+class cServiceFDED7F31 : public cIGZUnknown
 {
 public:
 	cServiceFDED7F31();
@@ -472,7 +466,7 @@ bool V0::CreateBuf3(void **out, uint32_t a, uint32_t b)
 			((Slot3E *)tmp)->m(a, b);
 		((Slot3A *)o)->m();
 		if (tmp)
-			((cIGZUnknownLike *)tmp)->Release();
+			((cIGZUnknown *)tmp)->Release();
 		return true;
 	}
 	return false;
@@ -625,7 +619,7 @@ bool V4::Init()
 	if (svc)
 	{
 		wnd = (uint32_t)svc->m();
-		((cIGZUnknownLike *)svc)->Release();
+		((cIGZUnknown *)svc)->Release();
 		svc = 0;
 	}
 	V0 *prim = (V0 *)((char *)this - 4);

@@ -13,6 +13,8 @@
 #include "cRZCriticalSection.h"
 #include "cIGZFramework.h"
 #include "cIGZSystemService.h"
+#include "cRZSystemService.h"
+#include "cGZMessageQueue.h"
 
 struct cGZMessage
 {
@@ -34,76 +36,6 @@ public:
 };
 
 cIGZFramework *RZGetFramework();   // 0x008793EC
-
-// (only its size and the methods used here)
-class cGZMessageQueue : public cIGZUnknown
-{
-public:
-	cGZMessageQueue();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void PushBack(cGZMessage const &msg);
-	virtual void PushFront(cGZMessage const &msg);
-	virtual bool RemoveFirstFound(cGZMessage const &msg);
-	virtual bool RemoveLastFound(cGZMessage const &msg);
-	virtual int32_t RemoveAllFound(cGZMessage const &msg);
-	virtual bool RemoveFirstFound(uint32_t msgType);
-	virtual bool RemoveLastFound(uint32_t msgType);
-	virtual int32_t RemoveAllFound(uint32_t msgType);
-	virtual int32_t RemoveAll();
-	virtual uint32_t PeekFrontType();
-	virtual uint32_t PeekBackType();
-	virtual bool PeekAnywhereType(uint32_t msgType);
-	virtual cGZMessage const *PeekFrontMessage();
-	virtual cGZMessage const *PeekBackMessage();
-	virtual bool PeekAnywhereMessage(cGZMessage const &msg);
-	virtual uint32_t GetFrontType();
-	virtual uint32_t GetBackType();
-	virtual bool GetAnywhereType(uint32_t msgType);
-	virtual bool GetFrontMessage(cGZMessage &msgOut);
-	virtual bool GetBackMessage(cGZMessage &msgOut);
-	virtual bool GetAnywhereMessage(cGZMessage const &msg);
-	virtual uint32_t GetFrontTypeBlock();
-	virtual uint32_t GetBackTypeBlock();
-	virtual bool GetFrontMessageBlock(cGZMessage &msgOut);
-	virtual bool GetBackMessageBlock(cGZMessage &msgOut);
-	virtual uint32_t GetMessageCount();
-	virtual ~cGZMessageQueue();
-
-private:
-	uint8_t data[0x1C - 4];
-};
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t tickCount);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;
-	int32_t servicePriority;
-	int32_t tickPriority;
-	bool running;
-};
 
 class cIGZMessageServer : public cIGZUnknown
 {

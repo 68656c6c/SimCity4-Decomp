@@ -3,38 +3,18 @@
 #include "models/GZWinCore.h"
 #include "cRZCriticalSection.h"
 #include "cIGZMessageTarget2.h"
+#include "cHTMLDocument.h"
+#include "cRZCallbackTimer.h"
 
 #define SC4_ASSERT(name, c) typedef char name[(c) ? 1 : -1]
 
-// the text view that parses and lays out one document (0x1c4 bytes)
-class cHtmlParserView : public cIGZUnknown
-{
-public:
-	cHtmlParserView();   // 0x00905AC5
-	bool Init(cIGZUnknown *window, cIGZUnknown *context, const cRZString &baseURL);   // 0x009007CA
-	bool Shutdown();     // 0x00900357
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void SetFonts(uint32_t *fonts, uint32_t count);   // +0x1c
-	virtual bool Parse(const cRZString &text);                // +0x20
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual bool NeedsTimer();                                // +0x50
-
-	char pad_0x04[0x1c0];
-};
-
 // the layout context (0x68 bytes); the integrated copy is in HtmlCtx.cpp
-struct cHtmlCtx
+struct cHTMLDrawContext
 {
-	cHtmlCtx();   // 0x008FE2C6
+	cHTMLDrawContext();   // 0x008FE2C6
 
 	uint32_t field_0x00;
-	cHtmlParserView *view;   // +0x04
+	cHTMLDocument *view;   // +0x04
 	uint32_t field_0x08;
 	cRZRect window;          // +0x0c
 	cRZRect page;            // +0x1c
@@ -42,24 +22,6 @@ struct cHtmlCtx
 };
 
 typedef void (*TimerFunc)(void *context);
-
-class cRZCallbackTimer
-{
-public:
-	cRZCallbackTimer();   // 0x00932C23
-	virtual ~cRZCallbackTimer();
-	virtual bool SetResolution(uint32_t period);
-	virtual bool GetResolution(uint32_t *period);
-	virtual bool SetPeriod(uint32_t interval);
-	virtual bool GetPeriod(uint32_t *interval);
-	virtual bool StartPeriodic(uint32_t interval, cIGZUnknown *userObject);          // +0x14
-	virtual bool StartOneShot(uint32_t delay, cIGZUnknown *userObject);
-	virtual bool Stop();                                                    // +0x1c
-	virtual bool IsRunning();                                               // +0x20
-	virtual bool SetCallback(TimerFunc function, void *context);             // +0x24
-
-	char pad_0x04[0x24];
-};
 
 struct cURL
 {
@@ -138,10 +100,10 @@ public:
 	virtual void vfn_0x5c(); virtual void CancelCurrentLoadRequest(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual bool DoMessage(void *message);
+	virtual bool DoMessage(cIGZMessage2 *message);
 
-	cHtmlCtx layout;                     // +0xe0
-	cHtmlParserView *view;               // +0x148
+	cHTMLDrawContext layout;                     // +0xe0
+	cHTMLDocument *view;               // +0x148
 	cRZCriticalSection viewLock;         // +0x14c
 	cRZRect field_0x154;
 	uint32_t field_0x164, field_0x168;

@@ -1,6 +1,7 @@
 // flags: o1
 // Lazy creation of the sub-objects of the unnamed class at 0x92A8B0, and the one at 0x92A982.
 #include "gzcom.h"
+#include "sNodeF83.h"
 
 template<int N> struct IdxF83 {};
 template<int N> struct FillF83 : FillF83<N - 1> { virtual void f(IdxF83<N>) = 0; };
@@ -85,7 +86,6 @@ bool cLazy2F83::Init()
 	return true;
 }
 
-struct sNodeF83 { unsigned color; sNodeF83 *parent, *left, *right; unsigned key; };
 sNodeF83 *__cdecl TreeNextF83(sNodeF83 *n);   // 0x0040D4C0
 struct TreeCF83 { void Clear(); };            // 0x0092ACE7
 struct TreeDF83 { sNodeF83 *header; unsigned count; void Clear(); };   // 0x00929F3E

@@ -6,31 +6,13 @@
 #include "cS3DVector3.h"
 #include "cISC4Occupant.h"
 #include "cISCPropertyHolder.h"
+#include "cISC4PropOccupant.h"
 
 extern float DAT_00b4a5b8_006F3B70;
 struct cISCProperty
 {
 	virtual void vfn_0x00_006F3B70(); virtual void vfn_0x04_006F3B70(); virtual void vfn_0x08_006F3B70(); virtual void vfn_0x0c_006F3B70(); virtual void vfn_0x10_006F3B70();
 	virtual cIGZVariant *GetPropertyValue();   // +0x14
-};
-struct cISC4PropOccupant_006F3B70
-{
-	virtual void vfn_0x00_006F3B70();
-	virtual void AddRef();   // +0x04
-	virtual void Release();   // +0x08
-	virtual cISC4Occupant *AsOccupant();   // +0x0c
-	virtual void vfn_0x10_006F3B70(); virtual void vfn_0x14_006F3B70(); virtual void vfn_0x18_006F3B70();
-	virtual unsigned GetPropType();   // +0x1c
-	virtual void vfn_0x20_006F3B70(); virtual void vfn_0x24_006F3B70(); virtual void vfn_0x28_006F3B70();
-	virtual void SetState(int state);   // +0x2c
-	virtual int GetState();   // +0x30
-	virtual void SetTimeOfDayRange(float start, float end);   // +0x34
-	virtual void vfn_0x38_006F3B70();
-	virtual void SetSimulatorDateRange(unsigned start, unsigned interval, unsigned char duration, unsigned char offset);   // +0x3c
-	virtual void vfn_0x40_006F3B70();
-	virtual void SetRandomChance(unsigned char percent);   // +0x44
-	virtual void vfn_0x48_006F3B70(); virtual void vfn_0x4c_006F3B70(); virtual void vfn_0x50_006F3B70();
-	virtual void SetPropTimerState(int condition, bool met);   // +0x54
 };
 struct cISC4View3DWin_006F3B70
 {
@@ -61,14 +43,14 @@ bool GetPropertyValue(cISCPropertyHolder *holder, unsigned id, unsigned char &va
 bool GetPropertyValue(cISCPropertyHolder *holder, unsigned id, unsigned long &value);        // 0x005FD480
 bool GetPropertyFlag_006F3B70(cISCPropertyHolder *holder, unsigned id, bool &value);             // 0x005FD390
 extern cIGZWin *gApplication_006F3B70;           // 0x00B43DC8
-typedef std::list<cISC4PropOccupant_006F3B70 *> PropList_006F3B70;
+typedef std::list<cISC4PropOccupant *> PropList_006F3B70;
 typedef std::hash_map<unsigned long, PropList_006F3B70> PropMap_006F3B70;
 struct cSC4PropDeveloper_006F3B70
 {
 	char pad_0x0[0xa18];
 	cISC4ZoneGrid_006F3B70 *grid;                         // +0xa18
 	char pad_0xa1c[4];
-	std::vector<cISC4PropOccupant_006F3B70 *> switchedProps;   // +0xa20
+	std::vector<cISC4PropOccupant *> switchedProps;   // +0xa20
 	char pad_0xa2c[0xa3c - 0xa2c];
 	unsigned char switchedOn;                         // +0xa3c
 	char pad_0xa3d[0xa48 - 0xa3d];
@@ -89,7 +71,7 @@ void cSC4PropDeveloper_006F3B70::HandleInsertOccupant(cISC4Occupant *occupant)
 	unsigned char switched;
 	if (GetPropertyValue(properties, 0x49c9c93c, switched) && switched == 1)
 	{
-		cISC4PropOccupant_006F3B70 *switchedProp;
+		cISC4PropOccupant *switchedProp;
 		if (occupant->QueryInterface(0xe9793a65, reinterpret_cast<void **>(&switchedProp)))
 		{
 			switchedProps.push_back(switchedProp);
@@ -108,7 +90,7 @@ void cSC4PropDeveloper_006F3B70::HandleInsertOccupant(cISC4Occupant *occupant)
 			}
 		}
 	}
-	cISC4PropOccupant_006F3B70 *prop = 0;
+	cISC4PropOccupant *prop = 0;
 	if (!occupant->QueryInterface(0xe9793a65, reinterpret_cast<void **>(&prop)))
 		return;
 	if (properties->HasProperty(0x6a3fcc37) || properties->HasProperty(0x4a149631)

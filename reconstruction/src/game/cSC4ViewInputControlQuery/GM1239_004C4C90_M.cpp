@@ -9,6 +9,7 @@
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
 #pragma intrinsic(fabs)
+#include "cISC4Occupant.h"
 
 extern float gUnsetComponent_00B21858;      // fill value of an unset vector component
 
@@ -26,20 +27,6 @@ struct cS3DVector3
 };
 
 class cISCPropertyHolder;
-
-class cISC4Occupant : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
-	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3C();
-	virtual int GetHighlight();   // +0x40
-	virtual void SetHighlight(int highlight, int flags);   // +0x44
-	virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual bool IsOccupantGroup(uint32_t group);   // +0x58
-};
 
 extern cISC4LotManager *gLotManager;        // 0x00B43D08
 

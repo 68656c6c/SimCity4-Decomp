@@ -2,14 +2,8 @@
 #include "cRZAutoRefCount.h"
 #include "cRZVariant.h"
 #include "cGZMessage.h"
+#include "cRZCmdLine.h"
 struct sKeyOrButtonEvent_007F3E50 { int field_0x00; int x, y; };           // data3 of message 0x1B
-class cRZCmdLine_007F3E50                                                 // TODO(layout): 0x3C bytes, opaque here
-{
-public:
-	cRZCmdLine_007F3E50(const char *text);                    // 0x914E14
-	virtual ~cRZCmdLine_007F3E50();                           // 0x419490
-	char pad_0x04[0x38];
-};
 class cSC4HTMLLinkHandler_007F3E50
 {
 public:
@@ -100,7 +94,7 @@ public:
 	void vfn_007E9FA0_007F3E50(int, int, int);                // 0x7E9FA0
 	void vfn_007EA810_007F3E50();                             // 0x7EA810
 	void RecalcScrollVelocity_007F3E50();                     // 0x7E6C60
-	bool ProcessCheatCode_007F3E50(unsigned cheat, cRZCmdLine_007F3E50 &arguments);   // 0x7F3510
+	bool ProcessCheatCode_007F3E50(unsigned cheat, cRZCmdLine &arguments);   // 0x7F3510
 	void vfn_007E7830_007F3E50(cGZMessage &message);          // 0x7E7830
 	bool hasFocus;                                   // +0x118
 	char pad_0x119[7];
@@ -180,7 +174,7 @@ bool cSC4View3DWin_007F3E50::DoMessage(cGZMessage &message)
 		return true;
 	case 0x230e27ac:
 	{
-		cRZCmdLine_007F3E50 arguments(reinterpret_cast<cIGZString *>(message.data2)->ToChar());
+		cRZCmdLine arguments(reinterpret_cast<cIGZString *>(message.data2)->ToChar());
 		unsigned cheat = message.data1;
 		return ProcessCheatCode_007F3E50(cheat, arguments);
 	}

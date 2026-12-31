@@ -1,10 +1,6 @@
+#include "gzcom.h"
 //@@block 00602290
 #define PV_00602290(n) virtual void pv##n();
-struct cIGZUnknown60_00602290 {
-    virtual bool QueryInterface(unsigned long, void**);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
 struct cIGZFramework60_00602290 {
     PV_00602290(0) PV_00602290(1) PV_00602290(2) PV_00602290(3) PV_00602290(4)
     virtual bool GetSystemService(unsigned long, unsigned long, void**);
@@ -27,8 +23,8 @@ struct cISC4App60_00602290 {
     virtual void* Get46();
     virtual void* Get47();
 };
-struct cIDB60_00602290 : cIGZUnknown60_00602290 { virtual void* GetTarget(); };
-#define AUTOREF_00602290(N) struct Ref##N { cIGZUnknown60_00602290* p; Ref##N() : p(0) {} ~Ref##N(); }
+struct cIDB60_00602290 : cIGZUnknown { virtual void* GetTarget(); };
+#define AUTOREF_00602290(N) struct Ref##N { cIGZUnknown* p; Ref##N() : p(0) {} ~Ref##N(); }
 AUTOREF_00602290(1); AUTOREF_00602290(2); AUTOREF_00602290(3); AUTOREF_00602290(4); AUTOREF_00602290(5); AUTOREF_00602290(6); AUTOREF_00602290(7); AUTOREF_00602290(8);
 extern cISC4App60_00602290* g_pApp60_00602290;
 extern void* g_pB60_00602290;
@@ -42,15 +38,15 @@ extern void* g_pG60_00602290;
 extern void* g_pH60_00602290;
 extern void* g_pI60_00602290;
 extern void* g_pJ60_00602290;
-extern cIGZUnknown60_00602290* g_p2_60_00602290;
+extern cIGZUnknown* g_p2_60_00602290;
 extern cIDB60_00602290* g_pDB60_00602290;
 extern void* g_pDBTarget60_00602290;
-extern cIGZUnknown60_00602290* g_p3_60_00602290;
-extern cIGZUnknown60_00602290* g_p4_60_00602290;
-extern cIGZUnknown60_00602290* g_p5_60_00602290;
-extern cIGZUnknown60_00602290* g_p6_60_00602290;
-extern cIGZUnknown60_00602290* g_p7_60_00602290;
-extern cIGZUnknown60_00602290* g_p8_60_00602290;
+extern cIGZUnknown* g_p3_60_00602290;
+extern cIGZUnknown* g_p4_60_00602290;
+extern cIGZUnknown* g_p5_60_00602290;
+extern cIGZUnknown* g_p6_60_00602290;
+extern cIGZUnknown* g_p7_60_00602290;
+extern cIGZUnknown* g_p8_60_00602290;
 #pragma code_seg(".text$00602290")
 bool InitGlobalServices60_00602290()
 {

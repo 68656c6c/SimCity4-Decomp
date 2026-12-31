@@ -25,7 +25,8 @@ template <int O, class R, class A, class B, class C> __forceinline R vcall(void 
 template <int O, class R, class A, class B, class C, class D> __forceinline R vcall(void *o, A a, B b, C c, D d) { return ((VT4<O, R, A, B, C, D> *)o)->s(a, b, c, d); }
 template <int O, class R, class A, class B, class C, class D, class E> __forceinline R vcall(void *o, A a, B b, C c, D d, E e) { return ((VT5<O, R, A, B, C, D, E> *)o)->s(a, b, c, d, e); }
 template <int O, class R, class A, class B, class C, class D, class E, class F> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f) { return ((VT6<O, R, A, B, C, D, E, F> *)o)->s(a, b, c, d, e, f); }
-struct HashIterA { void *node; void *tbl; void Increment(); };   // 0x00969127
+#include "HashIterA.h"
+
 struct HTable
 {
 	void begin(HashIterA *out);   // 0x0097C081
@@ -39,9 +40,6 @@ struct ImeH
 	bool Shutdown();
 	bool f9973AA();
 };
-
-
-
 
 #pragma code_seg(".text$00997A30")
 bool ImeH::Shutdown()

@@ -5,19 +5,8 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZRect.h"
-
-class cIGZPieCanvas : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual bool Lock(uint32_t flag) = 0;     // 6
-	virtual void Unlock(uint32_t flag) = 0;   // 7
-	virtual void Unused08() = 0; virtual void Unused09() = 0; virtual void Unused10() = 0;
-	virtual void Unused11() = 0; virtual void Unused12() = 0; virtual void Unused13() = 0;
-	virtual void Unused14() = 0; virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Slot18(uint32_t a, const cRZRect *r) = 0;   // 0x48
-};
+#include "cIGZPieCanvas.h"
+#include "cPieShape.h"
 
 extern void __cdecl FUN_00931180(cIGZPieCanvas *c, const cRZRect *r, int32_t v, int32_t f);   // 0x00931180
 
@@ -72,14 +61,6 @@ public:
 cIGZPieFontSvc *RZGetPieFontSvc();   // 0x00913D22
 
 class cIGZWinPie;
-
-class cPieShape
-{
-public:
-	virtual ~cPieShape() {}   // 0x009B4023
-	virtual void Draw(cIGZWinPie *target, cIGZPieCanvas *c) {}   // 0x0096E960
-	uint32_t m4;
-};
 
 class cPieShapeText : public cPieShape
 {

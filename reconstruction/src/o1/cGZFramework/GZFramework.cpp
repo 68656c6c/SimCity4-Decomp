@@ -13,13 +13,11 @@
 #include "cRZAutoRefCount.h"
 #include "cRZCriticalSection.h"
 #include "cIGZSystemService.h"
+#include "cRZCOMDllDirector.h"
 
 class cIGZApp;
 class cIGZCOM;
 class cIGZDebugStream;
-class cIGZFrameworkHooks : public cIGZUnknown
-{
-};
 class cIGZUnknownEnumerator;
 class cRZCmdLine;
 class cRZExceptionNotification;

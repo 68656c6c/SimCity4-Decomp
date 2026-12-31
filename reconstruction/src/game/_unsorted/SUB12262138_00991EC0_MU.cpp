@@ -3,6 +3,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "models/RZSysServPtr.h"
+#include "cRZRefCount.h"
 
 struct cGZRect_00991EC0
 {
@@ -58,13 +59,6 @@ cICOMLib_00991EC0 *GZCOM();   // 0x0090DDF1
 
 typedef cRZSysServPtrGame<cIGZWinSurfaceFactory, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
-class cRZRefCount
-{
-public:
-	cRZRefCount();   // 0x0090D957
-	virtual ~cRZRefCount();
-	uint32_t refCount;
-};
 // (12 bytes, vtables 0x00ADB4DC / 0x00ADB4EC)
 class cGfxSurfaceProvider_00991EC0 : public cIGZUnknown, public cRZRefCount
 {

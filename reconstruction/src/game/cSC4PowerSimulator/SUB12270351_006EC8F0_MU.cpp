@@ -91,7 +91,7 @@ void cSC4PowerSimulator_006EC8F0::AgePowerPlant(cISC4Occupant *plant)
 			if (age >= explosionAge && explosionFlags > 0)
 			{
 				tLotList_006EC8F0 lots;
-				lots.push_back(lot);
+				lots.push_front(lot);   // 0x00467A10
 				field_0x34->DemolishLots(1, reinterpret_cast<const std::list<cISC4Lot *> &>(lots), 0, explosionFlags | 0x300, 0, 0, 0, 0);
 				float radius = 0.0f;
 				float amount = 0.0f;

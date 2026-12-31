@@ -5,7 +5,7 @@
 #include "gzcom.h"
 
 class cISC4Demand;
-class SC4Percentage;
+struct SC4Percentage;
 
 class cISC4DemandSimulator : public cIGZUnknown
 {

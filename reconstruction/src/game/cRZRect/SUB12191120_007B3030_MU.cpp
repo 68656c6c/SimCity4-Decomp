@@ -13,6 +13,9 @@
 #include "cIGZFramework.h"
 #include "cIGZLanguageManager.h"
 #include "cIGZLanguageUtility.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISC43DRender.h"
+#include "cISC4Nation.h"
 
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
@@ -193,12 +196,6 @@ class cISC4Region
 public:
 	SLOT4(0x0) SLOT4(0x1) SLOT(0x20) SLOT(0x24) SLOT(0x28)
 	virtual cISC4RegionalCity **GetCity(int x, int z);           // +0x2c
-};
-class cISC4Nation
-{
-public:
-	SLOT4(0x0) SLOT4(0x1) SLOT(0x20) SLOT(0x24) SLOT(0x28)
-	virtual cISC4Region *GetRegion(int region);                  // +0x2c
 };
 struct cTutorialItem
 {
@@ -579,16 +576,6 @@ public:
 	int columnCount, rowCount;        // +0x30
 };
 
-class cISC43DRender
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void ForceFullRedraw();   // +0x50
-};
 extern cISC43DRender *gp3DRender;   // 0x00B43DD0
 
 class cSC4WinRegionView : public cGZWinRegionViewBase, public cISC4TiledScrollingCanvasSource
@@ -825,11 +812,6 @@ class cISCResExemplar : public cIGZUnknown                       // iid 0xA52160
 public:
     virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual cISCPropertyHolder *AsISCPropertyHolder();                 // +0x1C
-};
-class cIGZPersistResourceManager : public cIGZUnknown            // 0xB43CA8
-{
-public:
-    virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t riid, void **ppvObj, uint32_t, void *);   // +0x0C
 };
 extern cIGZPersistResourceManager *gResourceManager_007B4B80;             // 0x00B43CA8
 cIGZLanguageManager *RZGetLanguageManager();                     // 0x913D7A

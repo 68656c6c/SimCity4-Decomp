@@ -4,6 +4,8 @@
 // interface bases: the container interface (primary, vtable 0x00AD5248) and a child-notification interface at +4
 // (vtable 0x00AD5234). Names are inferred.
 #include "gzcom.h"
+#include "cChildVector.h"
+#include "cIChildContainer.h"
 
 struct cPoint { int x; int y; };
 struct cRect4
@@ -61,47 +63,6 @@ public:
 	virtual bool Hit(const cPoint *p, uint32_t arg) = 0;
 };
 
-struct cChildVector
-{
-	cIGZUnknown **begin;
-	cIGZUnknown **end;
-	cIGZUnknown **cap;
-	uint32_t pad0C;
-	cIChildAllocator *allocator;
-	uint32_t pad14;
-	uint32_t size() const { return end - begin; }
-	cIGZUnknown *operator[](uint32_t i) const { return begin[i]; }
-	cChildVector();                                      // 0x0094C05E
-	void push_back(cIGZUnknown *const &item);            // 0x0094C037
-	void insert_aux(cIGZUnknown **pos, cIGZUnknown *const &item);   // 0x0094BF3B
-	cIGZUnknown **uninitialized_copy(cIGZUnknown **first, cIGZUnknown **last, cIGZUnknown **result);   // 0x0094BCEB
-	cIGZUnknown **copy_backward(cIGZUnknown **first, cIGZUnknown **last, cIGZUnknown **result);       // 0x0094BD13
-	void erase(cIGZUnknown **first, cIGZUnknown **last); // 0x0094C113
-	~cChildVector();                                     // 0x009446E4
-};
-
-// (cIGZUnknown without the vtable pointer store of its constructor)
-class __declspec(novtable) cIUnknownBase
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-
-class __declspec(novtable) cIChildContainer : public cIUnknownBase
-{
-public:
-	virtual void *GetItems() = 0;
-	virtual bool Add(cIGZUnknown *child) = 0;
-	virtual cIGZUnknown *FindById(uint32_t id) = 0;
-	virtual cIGZUnknown *At(uint32_t index) = 0;
-	virtual uint32_t ValueById(uint32_t id) = 0;
-	virtual uint32_t ValueAt(uint32_t index) = 0;
-	virtual void ForEach(uint32_t arg) = 0;
-	virtual uint32_t Count() = 0;
-	virtual bool Broadcast(uint32_t iid, uint32_t arg) = 0;
-};
 class __declspec(novtable) cIChildNotify : public cIUnknownBase
 {
 public:

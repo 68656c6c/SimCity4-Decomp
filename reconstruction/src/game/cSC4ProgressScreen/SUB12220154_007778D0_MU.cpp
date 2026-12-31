@@ -5,39 +5,11 @@
 #include "gzcom.h"
 #include "cRZTimer.h"
 #include "cIGZFont.h"
+#include "cIGZString.h"
 // cIGZString / cRZString copied from ep1/include
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
 
-class cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-	virtual void Copy(const cIGZString &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Append(const cIGZString &src) = 0;
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual void Sprintf(const char *format, ...) = 0;
-};
 // cRZString: the framework's cIGZString implementation over an STLport string.
 // Layout (from the inline constructors in game code): cIGZString vptr
 // (vtable 0x00A80810), the string at +4, the reference count at +0x10.
@@ -91,7 +63,7 @@ public:
 	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
 	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
 	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
+	virtual cIGZString &Sprintf(const char *format, ...);
 
 protected:
 	uint32_t refCount;
@@ -109,8 +81,8 @@ class cIGZBuffer
 {
 public:
 	virtual void vfn_0x00_007778D0();
-	virtual unsigned AddRef();   // +0x4
-	virtual unsigned Release();   // +0x8
+	virtual uint32_t AddRef();   // +0x4
+	virtual uint32_t Release();   // +0x8
 	virtual bool Init(int width, int height, tSurfaceFormat_007778D0 format);   // +0xC
 	virtual void vfn_0x10_007778D0(); virtual void vfn_0x14_007778D0(); virtual void vfn_0x18_007778D0(); virtual void vfn_0x1c_007778D0();
 	virtual void vfn_0x20_007778D0(); virtual void vfn_0x24_007778D0(); virtual void vfn_0x28_007778D0(); virtual void vfn_0x2c_007778D0();
@@ -138,8 +110,8 @@ class cIGZTexture_007778D0
 {
 public:
 	virtual void vfn_0x00_007778D0();
-	virtual unsigned AddRef();   // +0x4
-	virtual unsigned Release();   // +0x8
+	virtual uint32_t AddRef();   // +0x4
+	virtual uint32_t Release();   // +0x8
 };
 cIGZFontSystem_007778D0 *GetFontSystem_007778D0();            // 0x913C72
 extern cIGZMessageServer_007778D0 *gMessageServer_007778D0;   // 0xB43CCC

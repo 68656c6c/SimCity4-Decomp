@@ -5,6 +5,9 @@
 #include "cISC4City.h"
 #include "cISC4Lot.h"
 #include "cISC4LotConfiguration.h"
+#include "tCellPoint.h"
+#include "tCellRect.h"
+#include "cISC4ZoneDeveloper.h"
 
 class cIGZMessage2 : public cIGZUnknown
 {
@@ -23,13 +26,6 @@ private:
 	char pad_0x04[0x28];
 };
 
-struct tCellRect
-{
-	int left, top, right, bottom;
-	tCellRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int Width() const { return right - left + 1; }
-	int Height() const { return bottom - top + 1; }
-};
 class cRZCellMapBool
 {
 public:
@@ -87,7 +83,6 @@ template <class T> inline void DeleteAndClear(T *&object)
 	delete object;
 	object = 0;
 }
-struct tCellPoint { int x, z; };
 struct cRZRandom { uint32_t RandomUint32Uniform(uint32_t limit); };   // 0x009136B1
 extern cRZRandom gRandom;                                             // 0x00B4B398
 // Cell position used as map key; the original aligns it to 8 bytes.
@@ -146,14 +141,6 @@ public:
 	virtual bool CreateLot(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result, int a, int b, int c);   // +0x58
 	virtual void CreateLotWithFacing(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result);   // +0x5c
 	virtual void vfn_0x60(cISC4Lot *lot);
-};
-class cISC4ZoneDeveloper
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual bool ExistsNetworkOfType(int x, int z, uint32_t networkMask);   // +0x20
-	virtual bool IsCellWater(int x, int z);   // +0x24
 };
 class cSC4ZoneDeveloper : public cISC4ZoneDeveloper, public cISC4LotManager
 {

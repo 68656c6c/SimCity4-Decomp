@@ -1,20 +1,13 @@
 #include <string>
 #include <vector>
-struct __declspec(novtable) cIGZString_613140_00613140 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
-class cRZString_613140_00613140 : public cIGZString_613140_00613140, public std::string {
-public:
-    cRZString_613140_00613140(const char *src);
-    virtual ~cRZString_613140_00613140() {}
-    unsigned refCount;
-};
-struct cIGZFile_613140_00613140 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
+#include "cRZFile.h"
 struct Key_613140_00613140 { Key_613140_00613140(unsigned long t, unsigned long g, unsigned long i) : type(t), group(g), instance(i) {} unsigned long type, group, instance; };
-bool GetResourceFile_613140_00613140(const Key_613140_00613140& key, cIGZFile_613140_00613140** file, int flags);
+bool GetResourceFile_613140_00613140(const Key_613140_00613140& key, cIGZFile** file, int flags);
 class cIniFile_613140_00613140 {
 public:
-    cIniFile_613140_00613140(cIGZFile_613140_00613140* f);
+    cIniFile_613140_00613140(cIGZFile* f);
     ~cIniFile_613140_00613140();
-    bool EnumEntries(const cRZString_613140_00613140& section, bool (*cb)(void*, void*), void* ctx);
+    bool EnumEntries(const cRZString& section, bool (*cb)(void*, void*), void* ctx);
     char d[0x3c];
 };
 struct ElemA_613140_00613140 { int a, b; ElemA_613140_00613140& operator=(const ElemA_613140_00613140& o); };
@@ -41,13 +34,13 @@ void cRemap_613140_00613140::Reload()
     v50.clear();
     table.clear();
     v5c.clear();
-    cIGZFile_613140_00613140* file = 0;
+    cIGZFile* file = 0;
     if (GetResourceFile_613140_00613140(Key_613140_00613140(0, 0x8a5971c5, 0x8a5993b9), &file, 0)) {
         cIniFile_613140_00613140 ini_00613140(file);
-        ini_00613140.EnumEntries(cRZString_613140_00613140("Texture remapping"), TexCb_00613140, this);
-        ini_00613140.EnumEntries(cRZString_613140_00613140("Shadow remapping"), ShadowCb_00613140, this);
-        ini_00613140.EnumEntries(cRZString_613140_00613140("Shadow edge remapping"), EdgeCb_00613140, this);
-        ini_00613140.EnumEntries(cRZString_613140_00613140("UK path remapping"), UKCb_00613140, this);
+        ini_00613140.EnumEntries(cRZString("Texture remapping"), TexCb_00613140, this);
+        ini_00613140.EnumEntries(cRZString("Shadow remapping"), ShadowCb_00613140, this);
+        ini_00613140.EnumEntries(cRZString("Shadow edge remapping"), EdgeCb_00613140, this);
+        ini_00613140.EnumEntries(cRZString("UK path remapping"), UKCb_00613140, this);
     }
     if (file)
         file->Release();

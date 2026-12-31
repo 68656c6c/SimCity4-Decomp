@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 0057C060
 typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned long long ulonglong_0057C060; typedef long long longlong;
@@ -252,9 +253,8 @@ struct V5_0057C060 { virtual int s0_0057C060(int,int,int,int,int); virtual int s
 #define VC4(o,n,a0,a1,a2,a3) ((V4_0057C060*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0057C060*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-struct IUnk_C060_0057C060 { virtual bool QI(unsigned, void **); virtual int AddRef(); virtual int Release(); };
-struct IMsg_C060_0057C060 : IUnk_C060_0057C060 { virtual void d3_0057C060(); virtual void d4_0057C060(); virtual void d5_0057C060(); virtual void d6_0057C060(); virtual unsigned GetType(); };
-struct IData_C060_0057C060 : IUnk_C060_0057C060 {
+struct IMsg_C060_0057C060 : cIGZUnknown { virtual void d3_0057C060(); virtual void d4_0057C060(); virtual void d5_0057C060(); virtual void d6_0057C060(); virtual unsigned GetType(); };
+struct IData_C060_0057C060 : cIGZUnknown {
     virtual void e3_0057C060(); virtual void e4_0057C060(); virtual void e5_0057C060(); virtual void e6_0057C060(); virtual void e7_0057C060(); virtual void e8_0057C060(); virtual void e9_0057C060();
     virtual void e10_0057C060(); virtual void e11_0057C060(); virtual void e12_0057C060(); virtual void e13_0057C060(); virtual void e14_0057C060(); virtual void e15_0057C060(); virtual void e16_0057C060();
     virtual void e17_0057C060(); virtual void e18_0057C060(); virtual void e19_0057C060(); virtual void e20_0057C060(); virtual void e21_0057C060(); virtual void e22_0057C060(); virtual void e23_0057C060();
@@ -279,7 +279,7 @@ bool Obj_C060_0057C060::F(IMsg_C060_0057C060 *msg)
     if (msg->GetType() == 0xc772bf98)
     {
         IData_C060_0057C060 *d;
-        if (msg->QI(0x49c05b9f, (void **)&d))
+        if (msg->QueryInterface(0x49c05b9f, (void **)&d))
         {
             int x, y;
             d->Get(&y, &x);

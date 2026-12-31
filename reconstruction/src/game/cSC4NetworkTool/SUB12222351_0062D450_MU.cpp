@@ -9,6 +9,9 @@
 #define GZ_UNKNOWN_NOVTABLE   // the root interface has no vtable stores in this object (see gzcom.h)
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cISTETerrain.h"
+#include "cISC4BudgetSimulator.h"
+#include "cISC4City.h"
 
 #pragma intrinsic(sin, cos, fabs)
 
@@ -104,14 +107,6 @@ public:
 	virtual bool CreateVisualEffect(const char *name, void **effect);           // +0x1c
 };
 
-class cISTETerrain_0062D450
-{
-public:
-	virtual void vfn_0x00_0062D450(); virtual void vfn_0x04_0062D450(); virtual void vfn_0x08_0062D450(); virtual void vfn_0x0c_0062D450(); virtual void vfn_0x10_0062D450(); virtual void vfn_0x14_0062D450();
-	virtual void vfn_0x18_0062D450(); virtual void vfn_0x1c_0062D450(); virtual void vfn_0x20_0062D450(); virtual void vfn_0x24_0062D450(); virtual void vfn_0x28_0062D450(); virtual void vfn_0x2c_0062D450();
-	virtual void vfn_0x30_0062D450();
-	virtual float GetAltitude(float x, float z);                       // +0x34
-};
 class cSC4NetworkWorldCache_0062D450
 {
 public:
@@ -141,7 +136,7 @@ private:
 	std::vector<tToolCell_0062D450> mToolCells;                                 // +0x08
 	char pad_0x14[8];
 	cSC4NetworkWorldCache_0062D450 mWorldCache;                                 // +0x1c
-	cISTETerrain_0062D450 *mTerrain;                                            // +0x44
+	cISTETerrain *mTerrain;                                            // +0x44
 };
 
 class cISC4NetworkManager_0062D450
@@ -176,28 +171,6 @@ public:
 typedef std::hash_map<uint32_t, cIntRule_0062D450> tIntRuleMap_0062D450;
 extern tIntRuleMap_0062D450 gIntRules_00B452B0_0062D450;
 
-class cISC4BudgetSimulator_0062D450
-{
-public:
-	virtual void vfn_0x00_0062D450(); virtual void vfn_0x04_0062D450(); virtual void vfn_0x08_0062D450(); virtual void vfn_0x0c_0062D450(); virtual void vfn_0x10_0062D450(); virtual void vfn_0x14_0062D450();
-	virtual __int64 GetTotalFunds();                                   // +0x18
-	virtual void vfn_0x1c_0062D450();
-	virtual void WithdrawFunds(__int64 amount);                                // +0x20
-};
-class cISC4City_0062D450
-{
-public:
-	virtual void vfn_0x00_0062D450(); virtual void vfn_0x04_0062D450(); virtual void vfn_0x08_0062D450(); virtual void vfn_0x0c_0062D450(); virtual void vfn_0x10_0062D450(); virtual void vfn_0x14_0062D450();
-	virtual void vfn_0x18_0062D450(); virtual void vfn_0x1c_0062D450(); virtual void vfn_0x20_0062D450(); virtual void vfn_0x24_0062D450(); virtual void vfn_0x28_0062D450(); virtual void vfn_0x2c_0062D450();
-	virtual void vfn_0x30_0062D450(); virtual void vfn_0x34_0062D450(); virtual void vfn_0x38_0062D450(); virtual void vfn_0x3c_0062D450(); virtual void vfn_0x40_0062D450(); virtual void vfn_0x44_0062D450();
-	virtual void vfn_0x48_0062D450(); virtual void vfn_0x4c_0062D450(); virtual void vfn_0x50_0062D450(); virtual void vfn_0x54_0062D450(); virtual void vfn_0x58_0062D450(); virtual void vfn_0x5c_0062D450();
-	virtual void vfn_0x60_0062D450(); virtual void vfn_0x64_0062D450(); virtual void vfn_0x68_0062D450(); virtual void vfn_0x6c_0062D450(); virtual void vfn_0x70_0062D450(); virtual void vfn_0x74_0062D450();
-	virtual void vfn_0x78_0062D450(); virtual void vfn_0x7c_0062D450(); virtual void vfn_0x80_0062D450(); virtual void vfn_0x84_0062D450(); virtual void vfn_0x88_0062D450(); virtual void vfn_0x8c_0062D450();
-	virtual void vfn_0x90_0062D450(); virtual void vfn_0x94_0062D450(); virtual void vfn_0x98_0062D450(); virtual void vfn_0x9c_0062D450(); virtual void vfn_0xa0_0062D450(); virtual void vfn_0xa4_0062D450();
-	virtual void vfn_0xa8_0062D450(); virtual void vfn_0xac_0062D450(); virtual void vfn_0xb0_0062D450(); virtual void vfn_0xb4_0062D450(); virtual void vfn_0xb8_0062D450(); virtual void vfn_0xbc_0062D450();
-	virtual void vfn_0xc0_0062D450(); virtual void vfn_0xc4_0062D450(); virtual void vfn_0xc8_0062D450(); virtual void vfn_0xcc_0062D450();
-	virtual cISC4BudgetSimulator_0062D450 *GetBudgetSimulator();                // +0xd0
-};
 class cISC4AudioManager_0062D450                                                // class name from its use, not known
 {
 public:
@@ -208,7 +181,7 @@ public:
 	virtual void vfn_0x24_0062D450(); virtual void vfn_0x28_0062D450();
 	virtual void PlaySound(int unknown, uint32_t soundID, int, int, int);   // +0x2c
 };
-extern cISC4City_0062D450 *DAT_00b43cec_0062D450;
+extern cISC4City *DAT_00b43cec_0062D450;
 extern cISC4AudioManager_0062D450 *DAT_00b43cb8_0062D450;
 extern cISC4EffectsManager_0062D450 *DAT_00b43d1c_0062D450;
 
@@ -241,7 +214,7 @@ void cSC4NetworkTool_0062D450::QueryUserForPotentialIntersections()
 			if (tool_0062D450->PlaceIntersection(cellX, cellZ, rule.id, false))
 			{
 				__int64 cost = tool_0062D450->GetCostOfSolution();
-				cISC4BudgetSimulator_0062D450 *budget = DAT_00b43cec_0062D450->GetBudgetSimulator();
+				cISC4BudgetSimulator *budget = DAT_00b43cec_0062D450->GetBudgetSimulator();
 				if (budget->GetTotalFunds() >= cost)
 				{
 					cRZAutoRefCount<cISC4Effect_0062D450> effect;

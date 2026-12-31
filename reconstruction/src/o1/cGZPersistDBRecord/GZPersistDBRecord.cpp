@@ -6,36 +6,7 @@
 #include "gzcom.h"
 #include "cIGZPersistDBRecord.h"
 #include "cIGZPersistDBSegment.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-class cGZPersistDBRecord : public cIGZPersistDBRecord
-{
-public:
-	virtual ~cGZPersistDBRecord();   // 0x0097598D
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual cGZPersistResourceKey GetKey() const;
-	virtual uint16_t GetAccessFlags() const;
-	virtual bool Close();
-
-	virtual void SetKey(cGZPersistResourceKey const &key);
-	virtual void SetAccessFlags(int32_t flags);
-
-protected:
-	uint16_t refCount;               // +0x04
-	uint16_t accessFlags;            // +0x06
-	cGZPersistResourceKey key;       // +0x08
-	cIGZPersistDBSegment *segment;   // +0x14 (released by the destructor)
-};
+#include "cGZPersistDBRecord.h"
 
 #pragma code_seg(".text$009759A0")
 bool cGZPersistDBRecord::QueryInterface(uint32_t iid, void **outPtr)

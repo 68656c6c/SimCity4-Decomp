@@ -22,6 +22,8 @@
 #include "cRZCriticalSection.h"
 #include "cIGZPersistDBRecord.h"
 #include "cIGZPersistDBSegment.h"
+#include "cExtMap.h"
+#include "cRZSyncObj.h"
 
 class cIGZPersistResourceKeyFilter;
 class cIGZPersistResourceKeyList;
@@ -60,7 +62,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **pp);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual cGZPersistResourceKey GetKey_0097B9DF();
+	virtual cGZPersistResourceKey GetKey() const;
 	uint8_t pad[0x148 - 0xC];
 	uint32_t mode;      // +0x148
 };
@@ -82,24 +84,6 @@ inline uint32_t HexAt_0097B9DF(const char *p)
 	cRZString t(p, 8);
 	return strtoul(t.ToChar(), 0, 16);
 }
-
-class cRZSyncObj_0097B9DF
-{
-public:
-	cRZSyncObj_0097B9DF();     // 0x00932C23
-	~cRZSyncObj_0097B9DF();    // 0x00932AFE
-	char d[0x28];
-	virtual void v0_0097B9DF();
-	virtual void v1_0097B9DF();
-	virtual void v2_0097B9DF();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5_0097B9DF();
-	virtual void Start(uint32_t ms, void *arg);
-	virtual void Stop_0097B9DF();
-	virtual bool IsRunning_0097B9DF();
-	virtual void SetCallback_0097B9DF(void *fn, void *arg);
-};
 
 class cGZPersistDBSegment_0097B9DF : public cIGZPersistDBSegment
 {
@@ -173,17 +157,6 @@ public:
 	virtual bool SetFileChangeDetection_0097B9DF(bool enable, uint32_t intervalSeconds) = 0;
 };
 
-class tExtTree_0097B9DF
-{
-public:
-	tExtTree_0097B9DF();     // 0x0097B2CF
-	~tExtTree_0097B9DF();    // 0x00671290
-	void Clear();   // 0x0066F8A0
-	struct tExtNode_0097B9DF *header;
-	uint32_t size;
-	uint32_t pad;
-};
-
 struct tExtNode_0097B9DF
 {
 	char hdr[8];
@@ -191,26 +164,6 @@ struct tExtNode_0097B9DF
 	char pad0C[4];
 	uint32_t key;      // +0x10
 	cRZString name;    // +0x14
-};
-
-// the type-to-extension map (vtable 0x00AD92CC)
-class cExtMap_0097B9DF
-{
-public:
-	cExtMap_0097B9DF();      // 0x0097B3CE
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension_0097B9DF(cIGZString const &extension, uint32_t *outType);
-	virtual bool GetExtension_0097B9DF(cGZPersistResourceKey const *key, cIGZString *outExt);
-	virtual void Clear();
-	virtual void Assign(cExtMap_0097B9DF const *src);
-	virtual ~cExtMap_0097B9DF() {}
-	virtual void V9_0097B9DF();
-private:
-	uint32_t refCount;
-	tExtTree_0097B9DF tree;
 };
 
 class tWatcher_0097B9DF
@@ -233,9 +186,9 @@ public:
 class cDirFiles_0097B9DF : public cIDirFiles_0097B9DF, public cGZPersistDBSegment_0097B9DF
 {
 public:
-	virtual bool SetSegmentID_0097B9DF(uint32_t const &id);
-	virtual uint32_t GetRecordCount_0097B9DF(cIGZPersistResourceKeyFilter *filter);
-	virtual uint32_t GetResourceKeyList_0097B9DF(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter);
+	virtual bool SetSegmentID(const uint32_t &id);
+	virtual uint32_t GetRecordCount(cIGZPersistResourceKeyFilter *filter);
+	virtual uint32_t GetResourceKeyList(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter);
 	virtual bool DoTestForRecord_0097B9DF(cGZPersistResourceKey const &key);
 	virtual bool DoOpenRecord_0097B9DF(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr, uint32_t flags);
 	virtual bool DoCreateNewRecord_0097B9DF(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr);
@@ -259,7 +212,7 @@ public:
 	virtual bool IsOpen() const;
 	virtual bool Close();
 	virtual bool Flush();
-	virtual uint32_t GetSegmentID_0097B9DF() const;
+	virtual uint32_t GetSegmentID() const;
 	virtual bool Init();
 	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen);
 	virtual bool Shutdown();
@@ -303,11 +256,11 @@ private:
 	bool allowSuffix;
 	bool allowText;
 	char pad3F;
-	cExtMap_0097B9DF extMap;         // +0x40 (abs +0x44)
+	cExtMap extMap;         // +0x40 (abs +0x44)
 	tOpenRecordMap_0097B9DF recMap;  // +0x54 (abs +0x58)
 	bool changeDetect;      // +0x60 (abs +0x64)
 	uint32_t interval;      // +0x64 (abs +0x68)
-	cRZSyncObj_0097B9DF sync;        // +0x68 (abs +0x6C)
+	cRZSyncObj sync;        // +0x68 (abs +0x6C)
 	tRandomObj_0097B9DF random;      // +0x94 (abs +0x98)
 };
 

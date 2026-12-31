@@ -18,6 +18,7 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
+#include "cIGZWinBMP.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -25,7 +26,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -54,20 +54,6 @@ public:
 
 void RZDrawBltEdge(cIGZDrawContext *draw, cIGZUnknown *bitmap, cRZRect *src, cRZRect *dst, bool flag);   // 0x008D8800
 
-class cIGZWinBMP : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;
-	virtual void SetBMP(cIGZBitmap *bitmap) = 0;
-	virtual bool GetBMP(uint32_t iid, void **outPtr) = 0;
-	virtual void SetAlphaBlending(bool enable, float alpha) = 0;
-	virtual void GetAlphaBlending(bool *enable, float *alpha) = 0;
-	virtual void SetImageArea(const cRZRect *area) = 0;
-	virtual void GetImageArea(cRZRect *area) = 0;
-	virtual bool GetWinBMPFlag(uint32_t flag) = 0;
-	virtual void SetWinBMPFlag(uint32_t flag, bool value) = 0;
-};
-
 class cGZWinBMP : public cGZWin, public cIGZWinBMP
 {
 public:
@@ -88,14 +74,14 @@ public:
 	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
 	virtual ~cGZWinBMP();
 	virtual cIGZWin *AsIGZWin();
-	virtual void SetBMP(cIGZBitmap *bitmap);
-	virtual bool GetBMP(uint32_t iid, void **outPtr);
+	virtual void SetBMP(cIGZBuffer *bitmap);
+	virtual bool GetBMP(uint32_t iid, void **outPtr) const;
 	virtual void SetAlphaBlending(bool enable, float alpha);
-	virtual void GetAlphaBlending(bool *enable, float *alpha);
-	virtual void SetImageArea(const cRZRect *area);
-	virtual void GetImageArea(cRZRect *area);
-	virtual bool GetWinBMPFlag(uint32_t flag);
-	virtual void SetWinBMPFlag(uint32_t flag, bool value);
+	virtual void GetAlphaBlending(bool &enable, float &alpha) const;
+	virtual void SetImageArea(cRZRect &area);
+	virtual void GetImageArea(cRZRect &area) const;
+	virtual bool GetWinBMPFlag(int32_t flag) const;
+	virtual void SetWinBMPFlag(int32_t flag, bool value);
 	void SetSourceBufferAreaFromWindowArea(const cRZRect *area);
 
 protected:

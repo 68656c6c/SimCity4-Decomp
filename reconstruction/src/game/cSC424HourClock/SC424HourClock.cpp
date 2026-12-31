@@ -16,6 +16,10 @@
 #include "cIGZIStream.h"
 #include "cIGZMessageServer2.h"
 #include "cIGZMessageTarget2.h"
+#include "cRZSystemService.h"
+#include "cIGZSerializable.h"
+#include "cIGZOStream.h"
+#include "SC4Percentage.h"
 
 class cIGZMessage2;
 class cIGZMessage2 : public cIGZUnknown
@@ -65,79 +69,6 @@ cIGZFramework *RZGetFramework();  // 0x008793EC
 
 class cGlobalCA8 : public cIGZUnknown { public: virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42();  virtual void Slot43(); };
 extern cGlobalCA8 *gGlobalCA8;   // 0x00B43CA8
-class cIGZOStream;
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZUnknown &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZSerializable : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream &out) = 0;
-	virtual bool Read(cIGZIStream &in) = 0;
-	virtual uint32_t GetGZCLSID() = 0;
-};
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t id, int32_t priority);   // 0x0091DE0F
-	virtual ~cRZSystemService();                       // 0x0091DD53
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);   // 0x0091DD67
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(int32_t totalTickFrames);
-	virtual bool OnIdle(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority();
-protected:
-	uint32_t serviceId;
-	int32_t servicePriority;
-	int32_t tickPriority;
-	bool running;
-public:
-	void Unknown949ADE();   // 0x00949ADE (name unknown)
-};
-
-struct SC4Percentage { float value; SC4Percentage(float v) : value(v) {} };
 
 class cISC424HourClock : public cIGZUnknown
 {
@@ -229,7 +160,7 @@ public:
 	virtual bool Write(cIGZOStream &s);
 	virtual bool Read(cIGZIStream &s);
 	virtual uint32_t GetGZCLSID();
-	virtual bool OnIdle(int32_t totalIdleFrames);
+	virtual bool OnIdle(uint32_t totalIdleFrames);
 
 	bool IsNightHour(uint32_t hour);
 	void PostMessageServerMessage(uint32_t type, uint32_t d1, uint32_t d2);
@@ -593,7 +524,7 @@ bool cSC424HourClock::Read(cIGZIStream &s)
 }
 
 #pragma code_seg(".text$00445820")
-bool cSC424HourClock::OnIdle(int32_t)
+bool cSC424HourClock::OnIdle(uint32_t)
 {
 	if (mPauseCount <= 0 && mHiddenPauseCount <= 0)
 	{

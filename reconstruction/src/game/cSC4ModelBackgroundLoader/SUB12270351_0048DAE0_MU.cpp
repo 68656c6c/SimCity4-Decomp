@@ -3,6 +3,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cISC43DRender.h"
+#include "cCellRect.h"
 
 #define VFN4_0048DAE0(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 
@@ -43,12 +44,6 @@ private:
 	char pad_0x04[8];
 };
 
-struct cCellRect_0048DAE0
-{
-	int left, top, right, bottom;
-	// member by member, as the integrated 0x0048CB40 assigns the rect of a task
-	cCellRect_0048DAE0 &operator=(const cCellRect_0048DAE0 &o) { left = o.left; top = o.top; right = o.right; bottom = o.bottom; return *this; }
-};
 struct cCellPoint_0048DAE0
 {
 	int x, z;
@@ -59,7 +54,7 @@ struct cCellPoint_0048DAE0
 struct tLoadTask_0048DAE0
 {
 	int kind, state, speed_0048DAE0;
-	cCellRect_0048DAE0 cells;
+	cCellRect cells;
 	cCellPoint_0048DAE0 center;
 	tLoadTask_0048DAE0() : kind(0), state(0), speed_0048DAE0(0) {}
 };
@@ -93,7 +88,7 @@ public:
 class cSC4ModelBackgroundLoader_0048DAE0
 {
 public:
-	void StartLoading(int newZoom, int newRotation, const cCellRect_0048DAE0 &cells, const cCellPoint_0048DAE0 &center);
+	void StartLoading(int newZoom, int newRotation, const cCellRect &cells, const cCellPoint_0048DAE0 &center);
 private:
 	void ReadTunableValues_0048DAE0();                             // 0x0048CF10
 	void ClearResourceSet_0048DAE0();                              // 0x0048CC30
@@ -119,7 +114,7 @@ private:
 };
 
 #pragma code_seg(".text$0048DAE0")
-void cSC4ModelBackgroundLoader_0048DAE0::StartLoading(int newZoom, int newRotation, const cCellRect_0048DAE0 &cells, const cCellPoint_0048DAE0 &center)
+void cSC4ModelBackgroundLoader_0048DAE0::StartLoading(int newZoom, int newRotation, const cCellRect &cells, const cCellPoint_0048DAE0 &center)
 {
 	cRZCriticalSectionHolder lock(criticalSection);
 	int detail = DAT_00b43d44_0048DAE0->vfn_0x34() ? 3 : DAT_00b43cc4_0048DAE0->GetOption(0x15);

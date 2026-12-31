@@ -5,10 +5,10 @@
 #include <string.h>
 #include "cRZCriticalSection.h"
 #include "cIGZSystemService.h"
+#include "cBrowserString.h"
 
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
-struct cBrowserString { uint8_t data[0x14]; void Construct(); };
 struct cSpinRaw { void Ctor(int n); };   // 0x0088FEDF
 struct cCSRaw { void Ctor(); };           // 0x00930B91
 extern "C" void *__cdecl memset(void *, int, size_t);

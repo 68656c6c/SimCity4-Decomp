@@ -8,19 +8,9 @@
 #include <string>
 #include <windows.h>
 #include "cRZString.h"
+#include "cRZDirectory.h"
 
 bool RZIsPathSeparator(char c);   // 0x005F8FE0
-
-class cRZDirectory
-{
-public:
-	cRZDirectory(const cRZString &path, bool readDirEntriesImmediately, bool includeCurrentDotDir, bool includeParentDotDir);   // 0x0091BD31
-	~cRZDirectory();   // 0x0091B2F7
-	void SetNewDirectoryEntryFilter(const cRZString &filter, bool readDirEntriesImmediately);   // 0x0091BCD7
-	bool ReadDirectoryFileEntriesIntoStringList(std::list<cRZString> &list);   // 0x0091B9C7
-private:
-	char pad_0x0[0x34];
-};
 
 class cGZFontSys
 {

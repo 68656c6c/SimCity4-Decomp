@@ -5,7 +5,7 @@
 // Open: the function in slots 3, 7 may return nothing; the result here is the one of gzcom-dll.
 #include "gzcom.h"
 
-class cISC4PowerPoleOccupant;
+struct cISC4PowerPoleOccupant;
 
 class cISC4PowerLineOccupant : public cIGZUnknown
 {

@@ -22,7 +22,7 @@ R ??0cRZString@@QAE@XZ
 R ??_7cRZString@@6B@
 R ??1cRZString@@UAE@XZ
 R ??_GcRZString@@UAEPAXI@Z
-R ??1cSLString_00455AE0@@UAE@XZ
+R ??1cSLString@@UAE@XZ
 R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
 R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@@Z
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@@Z

@@ -5,14 +5,7 @@
 #include "cISC4PoliceSimulator.h"
 #include "cISC4PowerSimulator.h"
 #include "cISC4ResidentialSimulator.h"
-
-// a fraction kept as a float
-struct SC4Percentage
-{
-	float value;
-	SC4Percentage() : value(0) {}
-	SC4Percentage(float newValue) : value(newValue) {}
-};
+#include "SC4Percentage.h"
 
 struct cSC4FundingInfo_0077BC90
 {

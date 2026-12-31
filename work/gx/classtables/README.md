@@ -54,7 +54,8 @@ contributors; they never reach the build (placements bind the mangled names in `
   `archive/` keeps the original rows.
 - `interfaces.tsv` (6,599 rows): `interface slot method args ret`: the virtual methods of the gzcom-dll
   headers (https://github.com/nsgomez/gzcom-dll, LGPL-2.1; read 29 Dec 2026) in MSVC slot order. 93 slots
-  whose arguments do not fit the exe are left out. Read by `tools/vnames.py`.
+  whose arguments do not fit the exe are left out. cIGZWinTextEdit 20 and 21 (SetFillColor) are exchanged against
+  the headers: 009BC8DB in slot 20 returns the bool of the cRZColor overload. Read by `tools/vnames.py`.
 - `kept_names.tsv`: `class slot ours tables reason`: names of our sources that differ from the tables and were
   left on purpose after a review; `tools/vnames.py` does not report them.
 - `conflicts_840.tsv` (1,073 rows; the first validation counted about 840 before integrated sources' names

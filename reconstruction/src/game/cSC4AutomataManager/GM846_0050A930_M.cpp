@@ -1,14 +1,14 @@
 //@@block 0050A930
 #include "cS3DVector3.h"
+#include "gzcom.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Base { virtual void v0(); virtual void AddRef(); virtual void Release(); };
 struct Tgt { V4 V4 virtual void Get8(int*); };
-struct Follow : Base { V1 V1 virtual Tgt* Get5(); };
+struct Follow : cIGZUnknown { V1 V1 virtual Tgt* Get5(); };
 struct Cam { char pad_u1[0x108]; int m108; bool SetZoom(float); bool SetTarget(int*); };
 struct View { V16 virtual Cam* GetCam(); };
 struct Opt { char pad_u2[0x4bc]; char m4bc; };

@@ -1,5 +1,5 @@
 // flags: o1
-// cClass206077D2 (name not known; interface 0x206077D2, vtable 0x00AD3FC0,
+// cHitChannel (named after the Mac build; interface 0x206077D2, vtable 0x00AD3FC0,
 // constructor 0x0093FE12): a sound object with six interfaces: 0x206077D2
 // (primary), 0x306077D2 (+4, 0x00AD3F78), 0x5B34F0AF (+8, 0x00AD3F64), a
 // property store 0xFD584467 (+0xC, 0x00AD3F40), 0xAA11A64F (+0x10,
@@ -61,141 +61,26 @@ public:
 
 #include <new>
 #include "gzcom.h"
+#include "cIGZService3AF85BB7.h"
+#include "cIPropMap.h"
+#include "cISndObject28.h"
+#include "cISndPlayer.h"
+#include "cSndValue.h"
 
-// (as in w3_sndvalue.cpp)
-class cSndValue
-{
-public:
-	virtual ~cSndValue() {}
-	virtual bool CopyFrom(const cSndValue *other) = 0;
-	virtual bool Assign(const cSndValue &other) = 0;
-	virtual cSndValue *CloneInto(void *buffer) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual uint32_t GetSize() const = 0;
-	virtual uint32_t GetDataSize() const = 0;
-	virtual int Compare(const cSndValue &other) const = 0;
-	virtual int Compare2(const cSndValue &other) const = 0;
-};
-
-template <class T, uint32_t kType> class tSndValue : public cSndValue
-{
-public:
-	tSndValue() : value(0) {}
-	tSndValue(T v) : value(v) {}
-	virtual bool CopyFrom(const cSndValue *other)
-	{
-		if (other && other->GetType() == GetType())
-		{
-			value = static_cast<const tSndValue *>(other)->value;
-			return true;
-		}
-		return false;
-	}
-	virtual bool Assign(const cSndValue &other)
-	{
-		if (other.GetType() == GetType())
-		{
-			value = static_cast<const tSndValue &>(other).value;
-			return true;
-		}
-		return false;
-	}
-	virtual cSndValue *CloneInto(void *buffer) const
-	{
-		if (buffer)
-			new (buffer) tSndValue(*this);
-		return (cSndValue *)buffer;
-	}
-	virtual uint32_t GetType() const { return kType; }
-	virtual uint32_t GetSize() const { return sizeof(*this); }
-	virtual uint32_t GetDataSize() const { return GetSize() - 4; }
-	virtual int Compare(const cSndValue &other) const
-	{
-		const char *p = (const char *)&value;
-		const char *end = p + 4;
-		const char *q = (const char *)&static_cast<const tSndValue &>(other).value;
-		for (; p < end; p++, q++)
-		{
-			if (*p < *q)
-				return -1;
-			if (*p > *q)
-				return 1;
-		}
-		return 0;
-	}
-	virtual int Compare2(const cSndValue &other) const
-	{
-		const char *p = (const char *)&value;
-		const char *end = p + 4;
-		const char *q = (const char *)&static_cast<const tSndValue &>(other).value;
-		for (; p < end; p++, q++)
-		{
-			if (*p < *q)
-				return -1;
-			if (*p > *q)
-				return 1;
-		}
-		return 0;
-	}
-
-	T value;
-};
-
-typedef tSndValue<uint32_t, 0xEB61E4F7> cSndUint32Value;
-typedef tSndValue<float, 0xABC78708> cSndFloatValue;
 
 uint32_t SndPropertyIdFromIndex(uint32_t index);   // 0x009377C9
 
-class cIPropMap : public cIGZUnknown
+template <class T, uint32_t iid, uint32_t srvid>
+class cRZSysServPtrGameB
 {
 public:
-	virtual bool Insert(const int32_t &key, const cSndValue &value) = 0;     // +0x0C
-	virtual bool Remove(const int32_t &key) = 0;                             // +0x10
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual bool Find(const uint32_t &key, cSndValue &value) = 0;             // +0x20
-	virtual bool Contains(const uint32_t &key) = 0;                           // +0x24
+	cRZSysServPtrGameB();
+	~cRZSysServPtrGameB();
+	operator T*() const { return srv; }
+	T *operator->() const { return srv; }
+protected:
+	T *srv;
 };
-
-class cISndPlayer : public cIGZUnknown
-{
-public:
-	virtual void Reset() = 0;   // +0x0C
-	virtual void Disconnect() = 0;   // +0x10
-	virtual void Unused05() = 0;
-	virtual void Set06(uint32_t a, bool b, uint32_t c) = 0;   // +0x18
-	virtual bool IsDone() = 0;                      // +0x1C
-	virtual void Unused08() = 0;
-	virtual void Stop() = 0;                        // +0x24
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual uint32_t GetState() = 0;                // +0x30
-	virtual void SetState(uint32_t state) = 0;      // +0x34
-	virtual bool Query14() = 0;   // +0x38
-	virtual void Pause() = 0;                       // +0x3C
-	virtual bool IsPaused() = 0;                    // +0x40
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Set21(uint32_t v) = 0;   // +0x54
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Set25(uint32_t v) = 0;   // +0x64
-	virtual uint32_t Get26() = 0;   // +0x68
-	virtual bool Set27(uint32_t v) = 0;   // +0x6C
-	virtual uint32_t GetPosition() = 0;             // +0x70
-};
-
-class cISndObject28 : public cIGZUnknown
-{
-public:
-	virtual uint32_t Get() = 0;                     // +0x0C
-	virtual uint32_t Get10() = 0;                   // +0x10
-};
-class cIGZService3AF85BB7 : public cIGZUnknown {};
 // the property map implementation (constructor 0x00939237, size 0x18)
 class cPropMapImpl
 {
@@ -237,53 +122,53 @@ public:
 class cI206077D2 : public cIGZUnknown
 {
 public:
-	virtual bool ResetRefCount() = 0;
-	virtual bool ClearPlayer() = 0;
-	virtual bool Play4(uint32_t, uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Play3(uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Forward43() = 0;
-	virtual bool Forward41() = 0;
-	virtual bool Forward42() = 0;
-	virtual bool Unknown10() = 0;
-	virtual uint32_t Unknown11() = 0;
-	virtual uint32_t GetPlayerState() = 0;
-	virtual void SetPlayerState(uint32_t state) = 0;
-	virtual bool Unknown14() = 0;
-	virtual bool PausePlayer() = 0;
-	virtual bool IsPlayerPaused() = 0;
-	virtual bool SetLooping(uint32_t) = 0;
-	virtual bool ClearLooping() = 0;
-	virtual uint32_t IsLooping() = 0;
+	virtual bool Init() = 0;
+	virtual bool Shutdown() = 0;
+	virtual bool Play(uint32_t, uint32_t, uint32_t) = 0;
+	virtual bool Play(uint32_t, uint32_t, uint32_t, uint32_t) = 0;
+	virtual bool IsPlaying() = 0;
+	virtual bool Stop() = 0;
+	virtual bool Kill() = 0;
+	virtual bool StopAllInstances() = 0;
+	virtual uint32_t GetUseCount() = 0;
+	virtual uint32_t GetID() = 0;
+	virtual void SetID(uint32_t state) = 0;
+	virtual bool Load() = 0;
+	virtual bool Unload() = 0;
+	virtual bool IsLoaded() = 0;
+	virtual bool Pause(bool) = 0;
+	virtual bool Unpause() = 0;
+	virtual uint32_t IsPaused() = 0;
 	virtual uint32_t GetVolume() = 0;
 	virtual bool SetVolume(uint32_t volume) = 0;
-	virtual bool Unknown22(uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Unknown23() = 0;
-	virtual uint32_t GetPitch() = 0;
-	virtual bool SetPitch(uint32_t pitch) = 0;
+	virtual bool FadeVolume(uint32_t, uint32_t, uint32_t, bool) = 0;
+	virtual bool IsFading() = 0;
 	virtual uint32_t GetPan() = 0;
 	virtual bool SetPan(uint32_t pan) = 0;
-	virtual uint32_t GetPlayerPosition() = 0;
-	virtual bool Unknown29(uint32_t) = 0;
-	virtual bool Unknown30(uint32_t) = 0;
-	virtual uint32_t Unknown31() = 0;
-	virtual void Unknown32(uint32_t) = 0;
-	virtual bool Unknown33(uint32_t) = 0;
-	virtual bool Unknown34(uint32_t) = 0;
+	virtual uint32_t GetFrequency() = 0;
+	virtual bool SetFrequency(uint32_t frequency) = 0;
+	virtual uint32_t GetOriginalFrequency() = 0;
+	virtual bool SetEffectsType(uint32_t, uint32_t) = 0;
+	virtual bool SetEffectsLevel(uint32_t, uint32_t) = 0;
+	virtual uint32_t GetSoundPriority() = 0;
+	virtual void SetSoundPriority(uint32_t) = 0;
+	virtual bool SetName(cIGZString *) = 0;
+	virtual bool GetName(uint32_t) = 0;
 	virtual bool Unknown35(uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Unknown36(uint32_t) = 0;
+	virtual bool Unknown36(uint32_t, uint32_t) = 0;
 };
 
 class cI306077D2 : public cIGZUnknown
 {
 public:
 	virtual cI206077D2 *AsPrimary() = 0;
-	virtual void Unknown04(float *x, float *y, float *z) = 0;
-	virtual bool Unknown05(float x, float y, float z) = 0;
-	virtual void Unknown06(float *x, float *y, float *z) = 0;
-	virtual bool Unknown07(float x, float y, float z) = 0;
-	virtual void Unknown08(float *ax, float *ay, float *az, float *bx, float *by, float *bz) = 0;
-	virtual bool Unknown09(float ax, float ay, float az, float bx, float by, float bz) = 0;
-	virtual void Unknown10(uint32_t) = 0;
+	virtual void GetPosition(float *x, float *y, float *z) = 0;
+	virtual bool SetPosition(float x, float y, float z) = 0;
+	virtual void Pos06(float *x, float *y, float *z) = 0;
+	virtual bool Pos07(float x, float y, float z) = 0;
+	virtual void Pos08(float *ax, float *ay, float *az, float *bx, float *by, float *bz) = 0;
+	virtual bool Pos09(float ax, float ay, float az, float bx, float by, float bz) = 0;
+	virtual void Pos10(uint32_t) = 0;
 	virtual uint32_t GetValueAB623(uint32_t) = 0;
 	virtual bool SetValueAB623(float value) = 0;
 	virtual uint32_t GetValueA6A614(uint32_t) = 0;
@@ -311,59 +196,59 @@ public:
 	virtual uint32_t GetObject28Value() = 0;
 };
 
-class cClass206077D2 : public cI206077D2, public cI306077D2, public cI5B34F0AF,
+class cHitChannel : public cI206077D2, public cI306077D2, public cI5B34F0AF,
 	public cIPropertyStore, public cIAA11A64F, public cI09D002D2
 {
 public:
-	cClass206077D2();
+	cHitChannel();
 
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 
-	virtual bool ResetRefCount();
-	virtual bool ClearPlayer();
-	virtual bool Play4(uint32_t, uint32_t, uint32_t, uint32_t);
-	virtual bool Play3(uint32_t, uint32_t, uint32_t);
-	virtual bool Forward43();
-	virtual bool Forward41();
-	virtual bool Forward42();
-	virtual bool Unknown10();
-	virtual uint32_t Unknown11();
-	virtual uint32_t GetPlayerState();
-	virtual void SetPlayerState(uint32_t state);
-	virtual bool Unknown14();
-	virtual bool PausePlayer();
-	virtual bool IsPlayerPaused();
-	virtual bool SetLooping(uint32_t);
-	virtual bool ClearLooping();
-	virtual uint32_t IsLooping();
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual bool Play(uint32_t, uint32_t, uint32_t);
+	virtual bool Play(uint32_t, uint32_t, uint32_t, uint32_t);
+	virtual bool IsPlaying();
+	virtual bool Stop();
+	virtual bool Kill();
+	virtual bool StopAllInstances();
+	virtual uint32_t GetUseCount();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t state);
+	virtual bool Load();
+	virtual bool Unload();
+	virtual bool IsLoaded();
+	virtual bool Pause(bool);
+	virtual bool Unpause();
+	virtual uint32_t IsPaused();
 	virtual uint32_t GetVolume();
 	virtual bool SetVolume(uint32_t volume);
-	virtual bool Unknown22(uint32_t, uint32_t, uint32_t);
-	virtual bool Unknown23();
-	virtual uint32_t GetPitch();
-	virtual bool SetPitch(uint32_t pitch);
+	virtual bool FadeVolume(uint32_t, uint32_t, uint32_t, bool);
+	virtual bool IsFading();
 	virtual uint32_t GetPan();
 	virtual bool SetPan(uint32_t pan);
-	virtual uint32_t GetPlayerPosition();
-	virtual bool Unknown29(uint32_t);
-	virtual bool Unknown30(uint32_t);
-	virtual uint32_t Unknown31();
-	virtual void Unknown32(uint32_t);
-	virtual bool Unknown33(uint32_t);
-	virtual bool Unknown34(uint32_t);
+	virtual uint32_t GetFrequency();
+	virtual bool SetFrequency(uint32_t frequency);
+	virtual uint32_t GetOriginalFrequency();
+	virtual bool SetEffectsType(uint32_t, uint32_t);
+	virtual bool SetEffectsLevel(uint32_t, uint32_t);
+	virtual uint32_t GetSoundPriority();
+	virtual void SetSoundPriority(uint32_t);
+	virtual bool SetName(cIGZString *);
+	virtual bool GetName(uint32_t);
 	virtual bool Unknown35(uint32_t, uint32_t, uint32_t);
-	virtual bool Unknown36(uint32_t);
+	virtual bool Unknown36(uint32_t, uint32_t);
 
 	virtual cI206077D2 *AsPrimary();
-	virtual void Unknown04(float *x, float *y, float *z);
-	virtual bool Unknown05(float x, float y, float z);
-	virtual void Unknown06(float *x, float *y, float *z);
-	virtual bool Unknown07(float x, float y, float z);
-	virtual void Unknown08(float *ax, float *ay, float *az, float *bx, float *by, float *bz);
-	virtual bool Unknown09(float ax, float ay, float az, float bx, float by, float bz);
-	virtual void Unknown10(uint32_t);
+	virtual void GetPosition(float *x, float *y, float *z);
+	virtual bool SetPosition(float x, float y, float z);
+	virtual void Pos06(float *x, float *y, float *z);
+	virtual bool Pos07(float x, float y, float z);
+	virtual void Pos08(float *ax, float *ay, float *az, float *bx, float *by, float *bz);
+	virtual bool Pos09(float ax, float ay, float az, float bx, float by, float bz);
+	virtual void Pos10(uint32_t);
 	virtual uint32_t GetValueAB623(uint32_t);
 	virtual bool SetValueAB623(float value);
 	virtual uint32_t GetValueA6A614(uint32_t);
@@ -390,23 +275,23 @@ public:
 	bool CreatePlayer();               // 0x0093F304
 
 	// introduced here (primary slots 37-53)
-	virtual ~cClass206077D2();
+	virtual ~cHitChannel();
 	virtual bool Unknown38();
 	virtual bool Unknown39();
-	virtual bool Run();
+	virtual bool NoteOn();
 	virtual bool Forward42b();
 	virtual bool StopPlayer();
 	virtual bool IsPlayerDone();
 	virtual bool UpdatePitch();
 	virtual bool UpdateVolPan();
-	virtual bool Unknown46();
-	virtual void SetPlayerRate(float rate);
-	virtual void SetPlayerMode(uint32_t mode);
-	virtual bool SetEffectA(float value);
-	virtual bool SetEffectB(float value);
-	virtual bool SetEffectC(uint32_t value);
-	virtual bool SetEffectD(uint32_t value);
-	virtual bool SetEffectE(float value);
+	virtual bool CopyAllRegisters(uint32_t *, uint32_t);
+	virtual void SetRolloffFactor(float rate);
+	virtual void GetRolloffFactor(float &factor);
+	virtual bool SetInputDryLevel(float value);
+	virtual bool SetInputEffectLevel(float value);
+	virtual bool SetLowPassCutoff(uint32_t value);
+	virtual bool SetHighPassCutoff(uint32_t value);
+	virtual bool SetTimeMultiplier(float value);
 
 protected:
 	int32_t refCount;                                   // +0x18
@@ -420,7 +305,7 @@ protected:
 };
 
 #pragma code_seg(".text$0093ED2C")
-void cClass206077D2::Unknown04(float *x, float *y, float *z)
+void cHitChannel::GetPosition(float *x, float *y, float *z)
 {
 	if (x)
 		*x = (float)(int)GetProperty(0xFFCC4D2D);
@@ -431,7 +316,7 @@ void cClass206077D2::Unknown04(float *x, float *y, float *z)
 }
 
 #pragma code_seg(".text$0093ED8D")
-bool cClass206077D2::Unknown05(float x, float y, float z)
+bool cHitChannel::SetPosition(float x, float y, float z)
 {
 	SetProperty(0xFFCC4D2D, (uint32_t)x, false);
 	SetProperty(0xFF4A01D6, (uint32_t)y, false);
@@ -440,7 +325,7 @@ bool cClass206077D2::Unknown05(float x, float y, float z)
 }
 
 #pragma code_seg(".text$0093EDE1")
-void cClass206077D2::Unknown06(float *x, float *y, float *z)
+void cHitChannel::Pos06(float *x, float *y, float *z)
 {
 	if (x)
 		*x = (float)(int)GetProperty(0xFF444C9A);
@@ -451,7 +336,7 @@ void cClass206077D2::Unknown06(float *x, float *y, float *z)
 }
 
 #pragma code_seg(".text$0093EE42")
-bool cClass206077D2::Unknown07(float x, float y, float z)
+bool cHitChannel::Pos07(float x, float y, float z)
 {
 	SetProperty(0xFF444C9A, (uint32_t)x, false);
 	SetProperty(0xFFC20061, (uint32_t)y, false);
@@ -460,7 +345,7 @@ bool cClass206077D2::Unknown07(float x, float y, float z)
 }
 
 #pragma code_seg(".text$0093EE96")
-void cClass206077D2::Unknown08(float *ax, float *ay, float *az, float *bx, float *by, float *bz)
+void cHitChannel::Pos08(float *ax, float *ay, float *az, float *bx, float *by, float *bz)
 {
 	if (bx)
 		*bx = (float)(int)GetProperty(0xFF444C9A);
@@ -477,7 +362,7 @@ void cClass206077D2::Unknown08(float *ax, float *ay, float *az, float *bx, float
 }
 
 #pragma code_seg(".text$0093EF4B")
-bool cClass206077D2::Unknown09(float ax, float ay, float az, float bx, float by, float bz)
+bool cHitChannel::Pos09(float ax, float ay, float az, float bx, float by, float bz)
 {
 	SetProperty(0xFF444C9A, (uint32_t)bx, false);
 	SetProperty(0xFFC20061, (uint32_t)by, false);
@@ -489,7 +374,7 @@ bool cClass206077D2::Unknown09(float ax, float ay, float az, float bx, float by,
 }
 
 #pragma code_seg(".text$0093F687")
-bool cClass206077D2::Prepare()
+bool cHitChannel::Prepare()
 {
 	if (!player)
 		CreatePlayer();
@@ -500,12 +385,12 @@ bool cClass206077D2::Prepare()
 }
 
 #pragma code_seg(".text$0093F806")
-bool cClass206077D2::Run()
+bool cHitChannel::NoteOn()
 {
 	Prepare();
 	if (player)
 	{
-		if (!Unknown14())
+		if (!Load())
 			return false;
 		bool flag = GetProperty(0xFFF7B8DF) != 0;
 		player->Set06(value1C, flag, 1);
@@ -514,7 +399,7 @@ bool cClass206077D2::Run()
 }
 
 #pragma code_seg(".text$0093F84D")
-bool cClass206077D2::Unknown14()
+bool cHitChannel::Load()
 {
 	bool result = true;
 	Prepare();
@@ -528,7 +413,7 @@ bool cClass206077D2::Unknown14()
 }
 
 #pragma code_seg(".text$0093F07E")
-bool cClass206077D2::UpdatePitch()
+bool cHitChannel::UpdatePitch()
 {
 	if (player && player->IsPaused())
 	{
@@ -554,7 +439,7 @@ bool cClass206077D2::UpdatePitch()
 #pragma code_seg()
 
 #pragma code_seg(".text$0093F87C")
-cClass206077D2::~cClass206077D2()
+cHitChannel::~cHitChannel()
 {
 	if (player)
 		player->Disconnect();
@@ -566,18 +451,18 @@ cClass206077D2::~cClass206077D2()
 #pragma code_seg()
 
 #pragma code_seg(".text$0093FE12")
-cClass206077D2::cClass206077D2()
+cHitChannel::cHitChannel()
 	: refCount(0), value1C(0x400), flag20(false)
 {
 	cRZAutoRefCount<cIPropMap> map((cIPropMap *)new cPropMapImpl);
 	stores.push_back(map);
-	cRZSysServPtrGame<cIGZService3AF85BB7, 0x3AF85BB7, 0x1AF85BFB> service;
+	cRZSysServPtrGameB<cIGZService3AF85BB7, 0x3AF85BB7, 0x1AF85BFB> service;
 	object30 = service;
 }
 #pragma code_seg()
 
 #pragma code_seg(".text$0093F304")
-bool cClass206077D2::CreatePlayer()
+bool cHitChannel::CreatePlayer()
 {
 	uint32_t id;
 	if (GetProperty(0xFFCC156F))
@@ -605,7 +490,7 @@ bool cClass206077D2::CreatePlayer()
 #pragma code_seg()
 
 #pragma code_seg(".text$0093F136")
-bool cClass206077D2::UpdateVolPan()
+bool cHitChannel::UpdateVolPan()
 {
 	if (player)
 	{
@@ -623,11 +508,11 @@ bool cClass206077D2::UpdateVolPan()
 				float x = (float)(int)store->GetProperty(0xFFCC4D2D);
 				float y = (float)(int)store->GetProperty(0xFF4A01D6);
 				float z = (float)(int)store->GetProperty(0xFF469820);
-				iface->Unknown05(x, y, z);
+				iface->SetPosition(x, y, z);
 				x = (float)(int)store->GetProperty(0xFF444C9A);
 				y = (float)(int)store->GetProperty(0xFFC20061);
 				z = (float)(int)store->GetProperty(0xFFCE9997);
-				iface->Unknown07(x, y, z);
+				iface->Pos07(x, y, z);
 				iface->Release();
 			}
 		}
@@ -641,7 +526,7 @@ bool cClass206077D2::UpdateVolPan()
 	return true;
 }
 #pragma code_seg(".text$0093FD3C")
-bool cClass206077D2::SetProperty(uint32_t id, uint32_t newValue, bool quiet)
+bool cHitChannel::SetProperty(uint32_t id, uint32_t newValue, bool quiet)
 {
 	uint32_t key = id;
 	if (key <= 0xFF)
@@ -659,7 +544,7 @@ bool cClass206077D2::SetProperty(uint32_t id, uint32_t newValue, bool quiet)
 }
 
 #pragma code_seg(".text$0093FD99")
-bool cClass206077D2::SetFloatProperty(uint32_t id, float newValue, bool quiet)
+bool cHitChannel::SetFloatProperty(uint32_t id, float newValue, bool quiet)
 {
 	uint32_t key = id;
 	if (key <= 0xFF)

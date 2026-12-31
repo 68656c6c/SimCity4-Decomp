@@ -2,6 +2,7 @@
 #include <math.h>
 #include "sc4_asm.h"
 #include "cRZRandom.h"
+#include "tCellRect.h"
 
 typedef unsigned int uint32_t;
 #pragma intrinsic(atan2)
@@ -10,10 +11,6 @@ typedef unsigned int uint32_t;
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 class cSTETerrain_0074D730;
 struct tBrushContext_0074D730;
-struct tCellRect_0074D730
-{
-	int left, top, right, bottom;
-};
 typedef void (cSTETerrain_0074D730::*tBrushFunction)(const tBrushContext_0074D730 &context, int x, int z, float weight);
 
 class cBrushImage_0074D730;
@@ -58,7 +55,7 @@ struct tBrushStroke_0074D730
 	float strength;                                     // +0x18
 	float radius;                                       // +0x1c
 	int field_0x20;
-	tCellRect_0074D730 touched;                                  // +0x24
+	tCellRect touched;                                  // +0x24
 	float field_0x34;
 };
 struct tBrushContext_0074D730
@@ -76,7 +73,7 @@ struct tBrushContext_0074D730
 class cSTEWater_0074D730
 {
 public:
-	tBrushFunction Rain(void *cell, tBrushContext_0074D730 *context, tCellRect_0074D730 *cells, float strength);   // 0x0073EAB0
+	tBrushFunction Rain(void *cell, tBrushContext_0074D730 *context, tCellRect *cells, float strength);   // 0x0073EAB0
 	void CreateSpring(void *cell);                                                              // 0x0073D4D0
 };
 struct tResourceKey_0074D730
@@ -111,12 +108,12 @@ public:
 	void ApplyBrushComponents(tBrush_0074D730 *brush, tBrushStroke_0074D730 *stroke);
 private:
 	void InitializeFlora();                                                                      // 0x0074B5E0
-	void ApplyWaterErosionBrush(tBrushContext_0074D730 *context, int size, tCellRect_0074D730 *cells);             // 0x007479B0
+	void ApplyWaterErosionBrush(tBrushContext_0074D730 *context, int size, tCellRect *cells);             // 0x007479B0
 	void ApplyBrushImage(cBrushImage_0074D730 *image, uint32_t x, uint32_t z, float radius, float angle,
-		tBrushFunction function, tBrushContext_0074D730 *context, tCellRect_0074D730 *cells);                      // 0x00742180
+		tBrushFunction function, tBrushContext_0074D730 *context, tCellRect *cells);                      // 0x00742180
 	void ApplyRoundBrush(uint32_t x, uint32_t z, float radius, float angle,
-		tBrushFunction function, int, tBrushContext_0074D730 *context, tCellRect_0074D730 *cells);                 // 0x00742440
-	void SmoothCells(tCellRect_0074D730 *cells);                                                          // 0x00748040, name inferred
+		tBrushFunction function, int, tBrushContext_0074D730 *context, tCellRect *cells);                 // 0x00742440
+	void SmoothCells(tCellRect *cells);                                                          // 0x00748040, name inferred
 	void Brush745C60(const tBrushContext_0074D730 &context, int x, int z, float weight);
 	void Brush745A40(const tBrushContext_0074D730 &context, int x, int z, float weight);
 	void Brush745DE0(const tBrushContext_0074D730 &context, int x, int z, float weight);
@@ -145,7 +142,7 @@ void cSTETerrain_0074D730::ApplyBrushComponents(tBrush_0074D730 *brush, tBrushSt
 	if (x >= mVertexCountX || z >= mVertexCountZ)
 		return;
 
-	tCellRect_0074D730 cells;
+	tCellRect cells;
 	tBrushContext_0074D730 context;
 	cells.left = x;
 	cells.top = z;

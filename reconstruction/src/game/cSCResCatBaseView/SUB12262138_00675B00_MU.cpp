@@ -1,12 +1,7 @@
 #include "cIGZCOM.h"
 #include "cIGZWin.h"
 #include "gzcom.h"
-class cGZWin : public cIGZWin {
-public:
-	bool IsInitialized();                                              // 0x0099BC31
-private:
-	uint8_t pad_0x04[0xd8 - 0x04];
-};
+#include "cGZWin.h"
 // window created from class 0xC2AFA76E, interface 0xC2AFA76F
 class cIGZChildControl_00675B00 : public cIGZUnknown {
 public:

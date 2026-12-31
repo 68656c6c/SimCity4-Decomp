@@ -2,12 +2,8 @@
 // of the building configuration's entries.
 #include <map>
 #include <vector>
-struct SC4Percentage_006C0CF0
-{
-    float v;
-    SC4Percentage_006C0CF0(float value) : v(value) {}
-};
-extern SC4Percentage_006C0CF0 DAT_00b49114_006C0CF0;   // 0xB49114, returned when nothing can be counted
+#include "SC4Percentage.h"
+extern SC4Percentage DAT_00b49114_006C0CF0;   // 0xB49114, returned when nothing can be counted
 typedef std::map<unsigned long, unsigned short> tTypeCountMap_006C0CF0;
 struct cSC4LotConfiguration_006C0CF0 {
     char pad_0x00[0xc];
@@ -44,12 +40,12 @@ public:
     virtual int GetBuildingType_006C0CF0(int flags);
     char pad_0x04[0x54 - 4];
     std::vector<tTypeCountMap_006C0CF0> occupantCounts;
-    SC4Percentage_006C0CF0 GetOccupancy();
+    SC4Percentage GetOccupancy();
 };
 
 #pragma code_seg(".text$006C0CF0")
 // how full the lot is, averaged over its occupant groups; returned through the hidden result pointer (ret 4, eax = result)
-SC4Percentage_006C0CF0 cSC4Lot_006C0CF0::GetOccupancy()
+SC4Percentage cSC4Lot_006C0CF0::GetOccupancy()
 {
     int id = GetBuildingType_006C0CF0(1);
     if (id)

@@ -8,6 +8,9 @@
 #include "cIGZFramework.h"
 #include "cISC4NeighborDeal.h"
 #include "cISC4NeighborsSimulator.h"
+#include "cCellRect.h"
+#include "cISC4ZoneManager.h"
+#include "cISC4OrdinanceSimulator.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_006E7FD0 { cIGZAllocatorService *p; ~AllocHold_006E7FD0(); };   // 0x411870
@@ -65,26 +68,6 @@ public:
 typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, ListAlloc_006E7FD0<cRZAutoRefCount<cISC4NeighborDeal> > > NeighborDealList_006E7FD0;
 typedef std::list<cISC4Occupant_006E7FD0 *> OccupantList_006E7FD0;
 
-class cISC4OrdinanceSimulator_006E7FD0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
-	virtual void vfn_0x60();
-	virtual float GetCumulativeFactor(uint32_t factorID, int index); // +0x64
-};
-class cISC4ZoneManager_006E7FD0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual int GetZoneType(int x, int z);   // +0x30
-};
 class cISC4ByteGrid_006E7FD0
 {
 public:
@@ -110,8 +93,6 @@ public:
 	virtual uint32_t GetHeight();   // +0x34
 };
 
-struct cCellRect_006E7FD0 { int left, top, right, bottom; };
-
 // Visits the cells of a rectangle in random order; layout from 0x0049C820, 0x0049CB10 and 0x0049D1C0.
 class cRandomCellIterator_006E7FD0
 {
@@ -124,7 +105,7 @@ private:
 	unsigned char mState;           // 2 = finished
 	bool mbUseStep;
 	bool mbRectChanged;
-	cCellRect_006E7FD0 mRect;                // +0x04
+	cCellRect mRect;                // +0x04
 	int mCellCount;                 // +0x14
 	unsigned short *mCells[3];      // +0x18
 	int mIndex;                     // +0x24
@@ -188,8 +169,8 @@ private:
 	void EndOfCycle();                                                                         // 0x006E7930
 
 	char pad_0x04[0x1c];
-	cISC4OrdinanceSimulator_006E7FD0 *mOrdinanceSimulator; // +0x20
-	cISC4ZoneManager_006E7FD0 *mZoneManager;           // +0x24
+	cISC4OrdinanceSimulator *mOrdinanceSimulator; // +0x20
+	cISC4ZoneManager *mZoneManager;           // +0x24
 	cISC4TrafficSimulator_006E7FD0 *mTrafficSimulator; // +0x28
 	char pad_0x2C[4];
 	cISC4NeighborsSimulator *mNeighborsSimulator; // +0x30

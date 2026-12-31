@@ -22,6 +22,14 @@
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
 #include "cIGZCOM.h"
+#include "cCritSecW.h"
+#include "cKeyboardW.h"
+#include "cMsgListW.h"
+#include "cMsgTargetInfoW.h"
+#include "cRZSysBaseW.h"
+#include "cWinHashW.h"
+#include "cWinListW.h"
+#include "cWinRefW.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -29,7 +37,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -43,23 +50,6 @@ public:
 };
 
 // ---- f45: cGZWinMgrBase_009DB8A4 (Mac symbol name): the window manager base class, cIGZWinMgr at +0 (vtable 0xAE4910).
-// auto-reference with out-of-line members (copy 0x4E4BB0, from-pointer 0x4F20C0, assign 0x5447B0)
-class cWinRefW_009DB8A4
-{
-public:
-	cWinRefW_009DB8A4() : p(0) {}
-	cWinRefW_009DB8A4(cIGZWin *q);   // 0x004F20C0
-	cWinRefW_009DB8A4(const cWinRefW_009DB8A4 &o);   // 0x004E4BB0
-	cWinRefW_009DB8A4 &operator=(cIGZWin *q);   // 0x005447B0
-	operator cIGZWin *() const { return p; }
-	cIGZWin *operator->() const { return p; }
-	~cWinRefW_009DB8A4()
-	{
-		if (p)
-			p->Release();
-	}
-	cIGZWin *p;
-};
 
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
@@ -90,7 +80,7 @@ public:
 class cWinHoldW_009DB8A4
 {
 public:
-	cWinHoldW_009DB8A4(const cWinRefW_009DB8A4 &o);   // 0x004E4BB0
+	cWinHoldW_009DB8A4(const cWinRefW &o);   // 0x004E4BB0
 	cIGZWin *p;
 };
 
@@ -160,75 +150,11 @@ public:
 	virtual void Slot63() = 0;
 };
 
-// (a critical section as the window manager holds it: vptr, slots 1 and 2 enter and leave)
-class cCritSecW_009DB8A4
-{
-public:
-	virtual void S0_009DB8A4();
-	virtual void Enter_009DB8A4();
-	virtual void Leave_009DB8A4();
-};
-
-// (a pending message with its target window; the list that holds them is the game's own)
-struct cMsgTargetInfoW_009DB8A4
-{
-	cMsgTargetInfoW_009DB8A4()
-	{
-		win = 0;
-		msg.type = 0;
-		msg.data1 = 0;
-		msg.data2 = 0;
-		msg.data3 = 0;
-	}
-	cMsgTargetInfoW_009DB8A4(cIGZWin *w, const cGZMessage &m);   // 0x009DB1A1
-	cMsgTargetInfoW_009DB8A4 &operator=(const cMsgTargetInfoW_009DB8A4 &o);   // 0x009DB646
-	cIGZWin *win;
-	cGZMessage msg;
-};
 struct cMsgNodeW_009DB8A4
 {
 	cMsgNodeW_009DB8A4 *next;
 	cMsgNodeW_009DB8A4 *prev;
-	cMsgTargetInfoW_009DB8A4 info;
-};
-struct cMsgListW_009DB8A4
-{
-	void PushBack_009DB8A4(const cMsgTargetInfoW_009DB8A4 &info);   // 0x009DC0AB
-	void PopFront_009DB8A4();   // 0x009D6185
-	cMsgNodeW_009DB8A4 *head;
-};
-
-class cKeyboardW_009DB8A4
-{
-public:
-	virtual void K0_009DB8A4();
-	virtual void K1_009DB8A4();
-	virtual void K2_009DB8A4();
-	virtual void K3_009DB8A4();
-	virtual void K4_009DB8A4();
-	virtual void K5_009DB8A4();
-	virtual void K6_009DB8A4();
-	virtual void ProcessKeyDown_009DB8A4(uint32_t key);   // slot 7
-	virtual void ProcessKeyUp_009DB8A4(uint32_t key);   // slot 8
-};
-
-// (the system-service base of the window manager at +4: a class with its own QueryInterface, the service slots 10 and 11 initialise and shut down, 12 ticks)
-class cRZSysBaseW_009DB8A4
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // 0x0091DD67
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Slot3_009DB8A4();
-	virtual void Slot4_009DB8A4();
-	virtual void Slot5_009DB8A4();
-	virtual void Slot6_009DB8A4();
-	virtual void Slot7_009DB8A4();
-	virtual void Slot8_009DB8A4();
-	virtual void Slot9_009DB8A4();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick_009DB8A4(uint32_t tick);
+	cMsgTargetInfoW info;
 };
 
 // (the tick service of the framework: slots 9 and 10 register and unregister a service)
@@ -237,8 +163,8 @@ class cIGZTickSvcW_009DB8A4
 public:
 	virtual void S0_009DB8A4(); virtual void S1_009DB8A4(); virtual void S2_009DB8A4(); virtual void S3(); virtual void S4();
 	virtual void S5_009DB8A4(); virtual void S6_009DB8A4(); virtual void S7_009DB8A4(); virtual void S8();
-	virtual void Register_009DB8A4(cRZSysBaseW_009DB8A4 *svc);
-	virtual void Unregister_009DB8A4(cRZSysBaseW_009DB8A4 *svc);
+	virtual void Register_009DB8A4(cRZSysBaseW *svc);
+	virtual void Unregister_009DB8A4(cRZSysBaseW *svc);
 };
 cIGZTickSvcW_009DB8A4 *GetTickSvcW_009DB8A4();   // 0x008793EC
 
@@ -257,46 +183,17 @@ public:
 };
 
 // (a list of windows as the manager keeps them: a circular chain with a sentinel,
-// each node holds next, previous and the window)
-struct cWinListW_009DB8A4
-{
-	struct Node_009DB8A4
-	{
-		Node_009DB8A4 *next;
-		Node_009DB8A4 *prev;
-		cIGZWin *win;
-	};
-	Node_009DB8A4 *head;
-	bool Empty_009DB8A4() const { return head->next == head; }
-	cIGZWin *Front_009DB8A4() const { return head->next->win; }
-	void Clear();       // 0x0050A2A0
-	void PopFront_009DB8A4();    // 0x00427470
-	void PushBack_009DB8A4(cIGZWin *const &w);   // 0x0099D291
-};
 // (the set of valid windows: a hash table keyed by the window pointer)
 struct cHashNodeW_009DB8A4
 {
 	cHashNodeW_009DB8A4 *next;
 	cIGZWin *win;
 };
-struct cHashIterW_009DB8A4
-{
-	cHashNodeW_009DB8A4 *cur;
-	void *table;
-	cHashIterW_009DB8A4 &Next_009DB8A4();   // 0x009DBC2D
-};
 struct cHashItW_009DB8A4
 {
 	cHashNodeW_009DB8A4 *cur;
 	bool operator==(const cHashItW_009DB8A4 &o) const { return cur == o.cur; }
 	bool operator!=(const cHashItW_009DB8A4 &o) const { return !(*this == o); }
-};
-struct cWinHashW_009DB8A4
-{
-	cHashNodeW_009DB8A4 *Find(cIGZWin *const *key);   // 0x009DB9B1
-	uint32_t Erase(cIGZWin *const *key);   // 0x009DBCDB
-	cHashIterW_009DB8A4 Begin_009DB8A4();   // 0x0097C081
-	uint8_t raw[0x14];
 };
 struct cFilterListW_009DB8A4
 {
@@ -309,7 +206,7 @@ struct cFilterListW_009DB8A4
 	Node_009DB8A4 *head;
 };
 
-class cGZWinMgrBase_009DB8A4 : public cIGZWinMgrB_009DB8A4, public cRZSysBaseW_009DB8A4
+class cGZWinMgrBase_009DB8A4 : public cIGZWinMgrB_009DB8A4, public cRZSysBaseW
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // 0x009DAF24
@@ -317,7 +214,7 @@ public:
 	virtual uint32_t Release();
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual bool OnTick_009DB8A4(uint32_t tick);
+	virtual bool OnTick(uint32_t tick);
 	virtual cIGZWin *GetMainWindow();
 	virtual bool GetMainWinAs_009DB8A4(uint32_t riid, void **ppvObj);
 	virtual bool GZWinMsgPost_Mouse_009DB8A4(uint32_t a, int32_t x, int32_t z, uint32_t flags);
@@ -359,19 +256,19 @@ public:
 	virtual cIGZWin *GZSetFocus_009DB8A4(cIGZWin *win);
 
 	uint8_t pad08[0x18];
-	cMsgListW_009DB8A4 pending;       // +0x20
-	cCritSecW_009DB8A4 crit;          // +0x24 (holds its own vptr)
+	cMsgListW pending;       // +0x20
+	cCritSecW crit;          // +0x24 (holds its own vptr)
 	uint8_t pad28[4];
 	bool inited;             // +0x2C
 	uint8_t pad2d[3];
-	cWinRefW_009DB8A4 capture;        // +0x30
-	cWinRefW_009DB8A4 focus;          // +0x34
-	cWinRefW_009DB8A4 modalWin;       // +0x38
-	cWinRefW_009DB8A4 mouseWin;       // +0x3C
-	cWinRefW_009DB8A4 mainWin;        // +0x40
-	cWinHashW_009DB8A4 validSet;      // +0x44
+	cWinRefW capture;        // +0x30
+	cWinRefW focus;          // +0x34
+	cWinRefW modalWin;       // +0x38
+	cWinRefW mouseWin;       // +0x3C
+	cWinRefW mainWin;        // +0x40
+	cWinHashW validSet;      // +0x44
 	cIGZTickSvcW_009DB8A4 *tickSvc;   // +0x58
-	cKeyboardW_009DB8A4 keyboard;     // +0x5C
+	cKeyboardW keyboard;     // +0x5C
 	uint8_t pad60[0x164 - 0x60];
 	cIGZCursorManager *cursorMgr;   // +0x164
 	int32_t cursorX, cursorZ;   // +0x168
@@ -380,11 +277,11 @@ public:
 	uint32_t modalDepth;     // +0x17C
 	bool plotEnabled;        // +0x180
 	uint8_t pad181[3];
-	cWinListW_009DB8A4 plotList;      // +0x184
+	cWinListW plotList;      // +0x184
 	bool plotting;           // +0x188
 	uint8_t pad189[3];
 	int32_t busyCount;       // +0x18C
-	cWinListW_009DB8A4 condemned;     // +0x190
+	cWinListW condemned;     // +0x190
 	uint8_t pad194[0x1a4 - 0x194];
 	cFilterListW_009DB8A4 keyFilters;   // +0x1A4
 	bool captureAnyway;      // +0x1A8

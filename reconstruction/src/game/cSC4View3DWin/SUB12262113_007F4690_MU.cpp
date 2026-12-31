@@ -4,13 +4,8 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include <set>
+#include "cGZMessage.h"
 
-struct cGZMessage_007F4690_007F4690
-{
-	uint32_t type;
-	uint32_t field_0x04;
-	uint32_t data1;    // +0x08, id of the button
-};
 // a value and the button id it belongs to
 struct sIdValue_007F4690_007F4690
 {
@@ -371,14 +366,14 @@ public:
 class cSC4View3DWin_007F4690_007F4690 : public cISC4View3DWin_007F4690_007F4690
 {
 public:
-	void HandleButtonActivated(cIGZWin_007F4690_007F4690 *win, cGZMessage_007F4690_007F4690 *message);
+	void HandleButtonActivated(cIGZWin_007F4690_007F4690 *win, cGZMessage *message);
 
-	void DoUtilitiesMenu_007F39D0_007F4690(cIGZWin_007F4690_007F4690 *win, cGZMessage_007F4690_007F4690 *message);
-	void DoDisaster_007E7130_007F4690(cIGZWin_007F4690_007F4690 *win, cGZMessage_007F4690_007F4690 *message);
-	void DoTransport_007F3C10_007F4690(cIGZWin_007F4690_007F4690 *win, cGZMessage_007F4690_007F4690 *message);
-	void DoZoning_007EC740_007F4690(cIGZWin_007F4690_007F4690 *win, cGZMessage_007F4690_007F4690 *message);
-	void DoLandscape_007ED720_007F4690(cIGZWin_007F4690_007F4690 *win, cGZMessage_007F4690_007F4690 *message);
-	void DoVehicle_007EF610_007F4690(cIGZWin_007F4690_007F4690 *win, cGZMessage_007F4690_007F4690 *message);
+	void DoUtilitiesMenu_007F39D0_007F4690(cIGZWin_007F4690_007F4690 *win, cGZMessage *message);
+	void DoDisaster_007E7130_007F4690(cIGZWin_007F4690_007F4690 *win, cGZMessage *message);
+	void DoTransport_007F3C10_007F4690(cIGZWin_007F4690_007F4690 *win, cGZMessage *message);
+	void DoZoning_007EC740_007F4690(cIGZWin_007F4690_007F4690 *win, cGZMessage *message);
+	void DoLandscape_007ED720_007F4690(cIGZWin_007F4690_007F4690 *win, cGZMessage *message);
+	void DoVehicle_007EF610_007F4690(cIGZWin_007F4690_007F4690 *win, cGZMessage *message);
 	void ShowMayor_007E6F60_007F4690(uint32_t id);
 	void DoDayNight_007E70C0_007F4690(uint32_t id);
 	void UpdateDayNight_007E6EE0_007F4690();
@@ -410,10 +405,10 @@ public:
 };
 
 #pragma code_seg(".text$007F4690")
-void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007F4690 *win, cGZMessage_007F4690_007F4690 *message)
+void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007F4690 *win, cGZMessage *message)
 {
 	cRZAutoRefCount<cSC4View3DWin_007F4690_007F4690> self(this);
-	uint32_t id = message->data1;
+	uint32_t id = message->data2;
 	switch (id)
 	{
 	case 0x32:
@@ -434,7 +429,7 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 		{
 			std::set<uint32_t> groups, excludedGroups;
 			sIdValue_007F4690_007F4690 *button = 0;
-			switch (message->data1)
+			switch (message->data2)
 			{
 			case 0x37:
 				groups.insert(DAT_00abc024);

@@ -20,6 +20,7 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
+#include "cGZWinFolderRow.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -27,7 +28,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -75,36 +75,11 @@ public:
 
 cIGZNameLookupT *GetNameTable();   // 0x00913C72
 
-struct cTabEntryP
-{
-	cRZString text;     // +0
-	int32_t a14;
-	int32_t a18;
-	int32_t a1C;
-	int32_t a20;
-	int32_t id;         // +0x24
-};
-
 struct cEntryListT { void PushBackT(const cTabEntryP &e); void DtorT(); };   // 0x9D7712 is the list dtor
 struct cAccListT { void DtorT(); };   // 0x96EDBC (list<cAccelItem*> base dtor)   // list<entry>::push_back, 0x009D7BFF (shared with other lists)
 class cTabsP;
-class cTabsW : public cGZWin
-{
-public:
-	bool Init_009D6E93();                          // 0x009D6E93
-	bool GZPaint_009D72DD();                          // 0x009D72DD
-	bool GZOnMouseDownL_009D6F24(int32_t x, int32_t y, uint32_t flags);   // 0x009D6F24
-	cIGZSizedT *objImg;                    // +0xD8
-	uint32_t halfW;                        // +0xDC
-	uint32_t height;                       // +0xE0
-	std::list<cTabEntryP> entries;         // +0xE4
-	uint32_t gap;                          // +0xE8
-	cISelT *objSel;                   // +0xEC
-	int32_t selIndex;                      // +0xF0
-	int32_t tabCount;                      // +0xF4
-};
 
-class cTabsP : public cIGZUnknown, public cTabsW
+class cTabsP : public cIGZUnknown, public cGZWinFolderRow
 {
 public:
 	bool QIP(uint32_t iid, void **out);    // 0x009D6BDF
@@ -151,7 +126,7 @@ void cTabsP::SetImage(cIGZSizedT *obj)
 }
 
 #pragma code_seg(".text$009D6E93")
-bool cTabsW::Init_009D6E93()
+bool cGZWinFolderRow::Init()
 {
 	cGZWin::Init();
 	if (!objSel)
@@ -173,7 +148,7 @@ bool cTabsW::Init_009D6E93()
 }
 
 #pragma code_seg(".text$009D72DD")
-bool cTabsW::GZPaint_009D72DD()
+bool cGZWinFolderRow::GZPaint()
 {
 	std::list<cTabEntryP>::iterator it = entries.begin();
 	int32_t count = tabCount;
@@ -192,7 +167,7 @@ bool cTabsW::GZPaint_009D72DD()
 }
 
 #pragma code_seg(".text$009D6F24")
-bool cTabsW::GZOnMouseDownL_009D6F24(int32_t x, int32_t y, uint32_t flags)
+bool cGZWinFolderRow::GZOnMouseDownL(int32_t x, int32_t y, uint32_t flags)
 {
 	int32_t i = 0;
 	for (std::list<cTabEntryP>::iterator it = entries.begin(); it != entries.end(); ++it, i++)

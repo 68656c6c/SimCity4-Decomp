@@ -1,4 +1,6 @@
 #include "cS3DMatrix3.h"
+#include "cS3DBox3.h"
+#include "cS3DModelInstanceBase.h"
 
 template <class T> inline void Swap(T &a, T &b) { T t = a; a = b; b = t; }
 
@@ -24,8 +26,7 @@ struct cS3DTransform_005CAA20
 		changeCount = o.changeCount;
 	}
 };
-struct cS3DBox3_005CAA20 { cS3DVector3 min, max; };
-void TransformBox_005CAA20(const cS3DTransform_005CAA20 *transform, cS3DBox3_005CAA20 *box); // 0x7F8170
+void TransformBox_005CAA20(const cS3DTransform_005CAA20 *transform, cS3DBox3 *box); // 0x7F8170
 
 class cSC4ConstructionOccupantBase_005CAA20
 {
@@ -33,24 +34,19 @@ public:
 	virtual void vfn_0x00_005CAA20();
 	char pad_0x04[0x4];      // TODO(layout): the other bases and members
 };
-class cS3DModelInstanceBase_005CAA20
-{
-public:
-	virtual void GetBoundingBox(cS3DBox3_005CAA20 *box);
-};
 // The function is entered with `this` at the virtual base (behind its vtordisp field).
-class cSC4ConstructionOccupant_005CAA20 : public cSC4ConstructionOccupantBase_005CAA20, public virtual cS3DModelInstanceBase_005CAA20
+class cSC4ConstructionOccupant_005CAA20 : public cSC4ConstructionOccupantBase_005CAA20, public virtual cS3DModelInstanceBase
 {
 public:
 	cSC4ConstructionOccupant_005CAA20();
-	virtual void GetBoundingBox(cS3DBox3_005CAA20 *box);
+	virtual void GetBoundingBox(cS3DBox3 *box);
 
 	cS3DTransform_005CAA20 transform; // 0x12c in front of the virtual base
-	cS3DBox3_005CAA20 bounds;
+	cS3DBox3 bounds;
 	char pad_0x5c[0xd8];
 };
 #pragma code_seg(".text$005CAA20")
-void cSC4ConstructionOccupant_005CAA20::GetBoundingBox(cS3DBox3_005CAA20 *box)
+void cSC4ConstructionOccupant_005CAA20::GetBoundingBox(cS3DBox3 *box)
 {
 	box->max = bounds.max;
 	box->min = bounds.min;

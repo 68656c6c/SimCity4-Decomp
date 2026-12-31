@@ -4,43 +4,12 @@
 #include <vector>
 #include "gzcom.h"
 #pragma intrinsic(strlen)
+#include "cIGZString.h"
 
 // codegen-only: the string type gets its own traits name, so that its constructor from a literal binds to the copy at 0x00408000
 // and not to the library one (as in the integrated 0x005939B0); the bytes are the same with std::string.
 struct cHTTPCharTraits_0081B160 : std::char_traits<char> {};
 typedef std::basic_string<char, cHTTPCharTraits_0081B160> tString_0081B160;
-
-// (game-code lineage: the interface's base has no vtable store either)
-class cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class cIGZString : public cIGZUnknownNV
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-	virtual void Copy(const cIGZString &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Append(const cIGZString &src) = 0;
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual void Sprintf(const char *format, ...) = 0;
-};
 
 
 class cRZString : public cIGZString, public tString_0081B160
@@ -91,12 +60,11 @@ public:
 	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
 	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
 	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
+	virtual cIGZString &Sprintf(const char *format, ...);
 
 protected:
 	uint32_t refCount;
 };
-
 
 struct HTTPHeader_0081B160
 {

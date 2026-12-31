@@ -14,102 +14,19 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-
+#include "cRZRect.h"
+#include "cGZMessage.h"
+#include "cIGZBuffer.h"
+#include "cIGZCursor.h"
+#include "cIGZGraphicSystem.h"
+#include "cIGZString.h"
+#include "cIGZVariant.h"
+#include "cIGZWinKeyAccelerator.h"
+#include "cIGZWinMessageFilter.h"
+#include "cRZString.h"
 
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
-
-
-class __declspec(novtable) cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-	virtual void Copy(const cIGZString &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Append(const cIGZString &src) = 0;
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual void Sprintf(const char *format, ...) = 0;
-};
-
-
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-
-	void MakeLower();
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
-
-
-struct cGZMessage
-{
-	cGZMessage &operator=(const cGZMessage &o);   // 0x00473080
-	uint32_t type;
-	uint32_t data1;
-	uint32_t data2;
-	uint32_t data3;
-};
 
 // (a packed colour, opaque white unless set)
 struct cRZColor32
@@ -120,84 +37,8 @@ struct cRZColor32
 	uint32_t value;
 };
 
-struct cRZPoint
-{
-	int32_t x, y;
-};
-
-struct cRZRect
-{
-	cRZRect() {}
-	cRZRect(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	void MoveTo(const cRZPoint &point);   // 0x0082AE40
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b)
-	{
-		left = l;
-		top = t;
-		right = r;
-		bottom = b;
-	}
-
-	int32_t Width() const { return right - left; }
-	int32_t Height() const { return bottom - top; }
-	void Offset(int32_t dx, int32_t dy)
-	{
-		left += dx;
-		right += dx;
-		top += dy;
-		bottom += dy;
-	}
-	char Contains(int32_t x, int32_t y) const;   // 0x00664C60
-	void Inset(int32_t dx, int32_t dy) { left += dx; right -= dx; top += dy; bottom -= dy; }
-	void Unknown776F50(int32_t a, int32_t b);   // 0x00776F50
-	cRZRect *Unknown798090(cRZRect *out, const cRZRect *origin) const;   // 0x00798090
-
-	char Unknown7C1870();   // 0x007C1870
-	int32_t left, top, right, bottom;
-};
-
 class cIGZKeyboard;
 class cIGZWin;
-// (the value slots used here; each type has GetVal(), GetVal(&) and SetVal)
-class cIGZVariant : public cIGZUnknown
-{
-public:
-	virtual void Slot03() = 0; virtual void Slot04() = 0; virtual void Slot05() = 0;
-	virtual void Slot06() = 0; virtual void Slot07() = 0; virtual void Slot08() = 0;
-	virtual void Slot09() = 0; virtual void Slot10() = 0; virtual void Slot11() = 0;
-	virtual void Slot12() = 0; virtual void Slot13() = 0;
-	virtual void SetValUint8(uint8_t value) = 0;     // slot 14
-	virtual void Slot15() = 0; virtual void Slot16() = 0; virtual void Slot17() = 0;
-	virtual void Slot18() = 0; virtual void Slot19() = 0; virtual void Slot20() = 0;
-	virtual void Slot21() = 0; virtual void Slot22() = 0; virtual void Slot23() = 0;
-	virtual void Slot24() = 0; virtual void Slot25() = 0;
-	virtual void SetValUint32(uint32_t value) = 0;   // slot 26
-	virtual void Slot27() = 0; virtual void Slot28() = 0;
-	virtual void SetValSint32(int32_t value) = 0;    // slot 29
-};
-
-class cRZVariant : public cIGZVariant
-{
-public:
-	cRZVariant();   // 0x009166D4
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Slot03(); virtual void Slot04(); virtual void Slot05();
-	virtual void Slot06(); virtual void Slot07(); virtual void Slot08();
-	virtual void Slot09(); virtual void Slot10(); virtual void Slot11();
-	virtual void Slot12(); virtual void Slot13();
-	virtual void SetValUint8(uint8_t value);
-	virtual void Slot15(); virtual void Slot16(); virtual void Slot17();
-	virtual void Slot18(); virtual void Slot19(); virtual void Slot20();
-	virtual void Slot21(); virtual void Slot22(); virtual void Slot23();
-	virtual void Slot24(); virtual void Slot25();
-	virtual void SetValUint32(uint32_t value);
-	virtual void Slot27(); virtual void Slot28();
-	virtual void SetValSint32(int32_t value);
-private:
-	uint8_t data[0x14 - 4];
-};
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -219,13 +60,6 @@ struct cGZWinChildList
 
 	std::list<cIGZWin *> children;
 	int32_t lockCount;
-};
-
-
-class cIGZWinMessageFilter : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cIGZWin *win, cGZMessage &msg) = 0;   // slot 3
 };
 
 struct cGZPixelFormat
@@ -255,26 +89,6 @@ public:
 	virtual bool Plot(int32_t a, int32_t b) = 0;   // slot 25
 	virtual void Unused26() = 0;
 	virtual void ClearEffect() = 0;                // slot 27
-};
-
-class cIGZCursor : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void SetCursor(bool show) = 0;   // slot 5
-};
-
-class cIGZCursorManager : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual cIGZCursor *GetCursor(uint32_t id) = 0;   // slot 9
 };
 
 // (only the slots used here)
@@ -321,46 +135,7 @@ public:
 
 cIGZWinMgr *RZGetWinMgr();   // 0x00913C46
 
-class cIGZWinKeyAccelerator : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual bool ProcessAccelerator(cGZMessage const &msg) = 0;   // slot 14
-};
-
 // (the graphics system and draw buffers make colours: slots 34 and 30)
-class cIGZBuffer;
-
-class cIGZGraphicSystem : public cIGZUnknown
-{
-public:
-	virtual void CreateBuffer(cIGZWinSurface **surface) = 0;   // slot 3
-	virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0;
-	virtual cIGZBuffer *ActiveDrawBuffer() = 0;   // slot 8
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
-	virtual void GetCursorPosition(int32_t *x, int32_t *y) = 0;
-	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 34
-	virtual void Unused35() = 0;
-	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 36
-};
 
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
@@ -436,22 +211,6 @@ public:
 };
 
 cIGZDrawService *RZGetDrawService();   // 0x00913C72
-
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 30
-	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
-};
 
 class __declspec(novtable) cIGZWin : public cIGZUnknown
 {
@@ -836,7 +595,6 @@ protected:
 	uint32_t fillColor;                       // +0xD4
 };
 
-
 // ---- f152: small window class with five constructor arguments (0x9CFD89;
 // class name inferred)
 class cWinC152 : public cGZWin
@@ -877,7 +635,7 @@ bool cWinC152::Init()
 	int32_t x, y;
 	GetWindowManager()->GetCursorScreenPosition(&x, &y);
 	GetParentWin()->ScreenToWindowCoordinates(x, y);
-	rect.Unknown776F50(x - f0E4, y - f0E8);
+	rect.MoveTo(x - f0E4, y - f0E8);
 	SetAreaRect(&rect);
 	WinMgrCall29();
 	return true;

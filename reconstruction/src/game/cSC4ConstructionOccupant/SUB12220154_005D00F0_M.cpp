@@ -1,6 +1,7 @@
 // cSC4ConstructionOccupant::cSC4ConstructionOccupant (005D00F0)
 #include <list>
 #include <vector>
+#include "cISecondInterface.h"
 
 // default fill value of an unset vector component
 extern float g_unsetComponent_00B22F98;
@@ -53,12 +54,6 @@ struct cISC4ConstructionOccupant {     // vtable 0xAA1F84
     virtual void vfn_0x08() = 0;
     virtual void vfn_0x0c() = 0;
     virtual void vfn_0x10() = 0;
-};
-struct cISecondInterface {             // vtable 0xA81174
-    virtual void vfn_b_0x00() = 0;
-    virtual void vfn_b_0x04() = 0;
-    virtual void vfn_b_0x08() = 0;
-    virtual void vfn_b_0x0c() = 0;
 };
 
 // cSC4Occupant, laid out as in the integrated constructor 0x5E9220

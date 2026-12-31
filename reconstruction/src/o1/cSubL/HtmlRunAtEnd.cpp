@@ -1,15 +1,8 @@
 // flags: o1
 // Text run sub-object of an HTML text item (inferred names): Layout and AtEnd.
 #include "cRZRect.h"
+#include "cHTMLDrawContext.h"
 
-struct cHtmlCtx
-{
-	void ToScreen(const cRZRect *in, cRZRect *out);   // 0x008FDF8C
-	int pad00[12];
-	int f30;
-	int cursorX;   // +0x34
-	int cursorY;   // +0x38
-};
 struct sStrA
 {
 	const char *start, *finish;
@@ -29,7 +22,7 @@ struct cRunB
 	int pos;          // +0x28
 	cRZRect &Area() { return *(cRZRect *)((char *)this - 0x10); }
 	char &Done() { return *((char *)this - 0x13); }
-	bool Layout(cHtmlCtx *ctx);   // 0x0090962B
+	bool Layout(cHTMLDrawContext *ctx);   // 0x0090962B
 	bool AtEnd();                 // 0x00909A11
 };
 #pragma code_seg(".text$00909A11")

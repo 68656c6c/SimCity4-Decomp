@@ -1,4 +1,5 @@
 #include <list>
+#include "SC4Percentage.h"
 // TODO(layout): 0x34 bytes of an ordinance effect.
 struct OrdinanceEffect_006FD510
 {
@@ -20,8 +21,7 @@ public:
 	virtual void vfn_0x0c_006FD510(); virtual void vfn_0x10_006FD510(); virtual void vfn_0x14_006FD510();
 	virtual PropertyHolder_006FD510 *AsPropertyHolder();
 };
-struct SC4Percentage_006FD510 { float v; SC4Percentage_006FD510() : v(0) {} };
-struct StationInfo_006FD510 { float x; int pad_0x04[6]; SC4Percentage_006FD510 percentage; };
+struct StationInfo_006FD510 { float x; int pad_0x04[6]; SC4Percentage percentage; };
 struct RatingInfo_006FD510 { float efficiency; StationInfo_006FD510 station; RatingInfo_006FD510() : efficiency(0) {} };
 struct ResponseCurve_006FD510
 {

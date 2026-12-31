@@ -12,15 +12,9 @@
 #include <utility>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cBrowserString.h"
+#include "cTextBuf.h"
 
-struct cBrowserString
-{
-	uint8_t data[0x14];
-	void Construct();   // 0x00578390
-	void Destroy() { reinterpret_cast<cRZString *>(this)->cRZString::~cRZString(); }
-	std::string &Str() { return *reinterpret_cast<std::string *>(data + 4); }
-};
-struct cTextBuf { void *vptr; std::string text; };
 // a cRZString copy whose destructor stores no vptr (layout copy; constructors are the original's out-of-line ones)
 struct cStrCopy { void *vt; std::string s; uint32_t rc; cStrCopy(const cIGZString &src); cStrCopy(const char *src); ~cStrCopy() {} const char *c_str() const { return s.c_str(); } };
 
@@ -724,9 +718,7 @@ static __declspec(noinline) void DumpBorder(cBorderWin *win, cTextBuf *dst)
 }
 #pragma code_seg()
 
-// ---- window object and the class lookup / dump dispatcher --------------------------------
-struct cUnkW { virtual bool QI(uint32_t iid, void **pp) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-struct cWinObj : Pad<110, cUnkW> { virtual bool GetProp(uint32_t id, cPropVal **out) = 0; };   // 113 (0x1c4)
+struct cWinObj : Pad<110, cIGZUnknown> { virtual bool GetProp(uint32_t id, cPropVal **out) = 0; };   // 113 (0x1c4)
 
 struct cClassEnt { uint32_t clsid; uint32_t iid; const char *name; };
 extern cClassEnt g_classTable[21];   // 0x00B16FA8
@@ -759,7 +751,7 @@ static __declspec(noinline) uint32_t LookupClass(cWinObj *win, cTextBuf *dst)
 	{
 		for (unsigned i = 0; i < 21; i++)
 		{
-			if (win->QI(g_classTable[i].iid, &qi))
+			if (win->QueryInterface(g_classTable[i].iid, &qi))
 			{
 				win->Release();
 				if (!iid)
@@ -804,7 +796,7 @@ static __declspec(noinline) uint32_t LookupClass(cWinObj *win, cTextBuf *dst)
 }
 #pragma code_seg()
 
-#define DISPATCH(ID, TYPE, CALL) case ID: { TYPE p = 0; if (obj->QI(ID, (void **)&p)) { CALL; ((cUnkW *)p)->Release(); } break; }
+#define DISPATCH(ID, TYPE, CALL) case ID: { TYPE p = 0; if (obj->QueryInterface(ID, (void **)&p)) { CALL; ((cIGZUnknown *)p)->Release(); } break; }
 
 #pragma code_seg()
 

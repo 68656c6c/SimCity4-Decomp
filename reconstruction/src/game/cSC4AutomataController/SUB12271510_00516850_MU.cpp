@@ -5,6 +5,8 @@
 #include "cS3DVector3.h"
 #include "cISC4Lot.h"
 #include "cISC4Occupant.h"
+#include "cISC4LotManager.h"
+#include "cISTETerrain.h"
 
 // Cell coordinates, both ends included.
 struct cSC4CellRect_00516850
@@ -14,14 +16,6 @@ struct cSC4CellRect_00516850
 	int Height() const { return bottom - top + 1; }
 };
 
-class cISC4LotManager_00516850
-{
-public:
-	virtual void vfn_0x00_00516850(); virtual void vfn_0x04_00516850(); virtual void vfn_0x08_00516850(); virtual void vfn_0x0c_00516850(); virtual void vfn_0x10_00516850();
-	virtual void vfn_0x14_00516850(); virtual void vfn_0x18_00516850(); virtual void vfn_0x1c_00516850(); virtual void vfn_0x20_00516850(); virtual void vfn_0x24_00516850();
-	virtual void vfn_0x28_00516850(); virtual void vfn_0x2c_00516850(); virtual void vfn_0x30_00516850(); virtual void vfn_0x34_00516850();
-	virtual cISC4Lot *GetOccupantLot(cISC4Occupant *occupant);   // +0x38
-};
 class cISC4City_00516850
 {
 public:
@@ -32,7 +26,7 @@ public:
 	virtual void vfn_0x50_00516850(); virtual void vfn_0x54_00516850(); virtual void vfn_0x58_00516850(); virtual void vfn_0x5c_00516850(); virtual void vfn_0x60_00516850();
 	virtual void vfn_0x64_00516850(); virtual void vfn_0x68_00516850(); virtual void vfn_0x6c_00516850(); virtual void vfn_0x70_00516850(); virtual void vfn_0x74_00516850();
 	virtual void vfn_0x78_00516850(); virtual void vfn_0x7c_00516850(); virtual void vfn_0x80_00516850();
-	virtual cISC4LotManager_00516850 *GetLotManager();   // +0x84
+	virtual cISC4LotManager *GetLotManager();   // +0x84
 	virtual void vfn_0x88_00516850(); virtual void vfn_0x8c_00516850(); virtual void vfn_0x90_00516850(); virtual void vfn_0x94_00516850(); virtual void vfn_0x98_00516850();
 	virtual void vfn_0x9c_00516850(); virtual void vfn_0xa0_00516850(); virtual void vfn_0xa4_00516850(); virtual void vfn_0xa8_00516850(); virtual void vfn_0xac_00516850();
 	virtual void vfn_0xb0_00516850(); virtual void vfn_0xb4_00516850(); virtual void vfn_0xb8_00516850(); virtual void vfn_0xbc_00516850();
@@ -49,16 +43,8 @@ public:
 	virtual void vfn_0x178_00516850(); virtual void vfn_0x17c_00516850(); virtual void vfn_0x180_00516850(); virtual void vfn_0x184_00516850();
 	virtual bool LocationIsInBounds(float x, float z);   // +0x188
 };
-class cISTETerrain_00516850
-{
-public:
-	virtual void vfn_0x00_00516850(); virtual void vfn_0x04_00516850(); virtual void vfn_0x08_00516850(); virtual void vfn_0x0c_00516850(); virtual void vfn_0x10_00516850();
-	virtual void vfn_0x14_00516850(); virtual void vfn_0x18_00516850(); virtual void vfn_0x1c_00516850(); virtual void vfn_0x20_00516850(); virtual void vfn_0x24_00516850();
-	virtual void vfn_0x28_00516850(); virtual void vfn_0x2c_00516850(); virtual void vfn_0x30_00516850();
-	virtual float GetAltitude(float x, float z);   // +0x34
-};
 extern cISC4City_00516850 *gCity_00516850;          // 0x00B43CEC
-extern cISTETerrain_00516850 *gTerrain_00516850;    // 0x00B43CF4
+extern cISTETerrain *gTerrain_00516850;    // 0x00B43CF4
 extern float DAT_00b227cc_00516850;    // 0x00B227CC
 
 class cSC4AutomataController_00516850
@@ -101,7 +87,7 @@ bool cSC4AutomataController_00516850::Init()
 		mScriptSystem = gCity_00516850->GetAutomataScriptSystem();
 		if (CheckFlag_00516850(0x20))
 		{
-			cISC4LotManager_00516850 *lots = gCity_00516850->GetLotManager();
+			cISC4LotManager *lots = gCity_00516850->GetLotManager();
 			cISC4Lot *lot;
 			if (lots && mOccupant && (lot = lots->GetOccupantLot(mOccupant)) != 0)
 			{

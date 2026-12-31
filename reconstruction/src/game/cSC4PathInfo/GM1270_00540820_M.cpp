@@ -1,6 +1,6 @@
 //@@block 00540820
-struct G319P { void A_0090D031(void *h); void B_0090CFF9(void *h); };
-extern G319P DAT_00b09fec;
+#include "RZNodePool.h"
+extern cPoolPages DAT_00b09fec;
 extern char PTR_FUN_00a99e70[], PTR_FUN_00a99e38[];
 void FUN_0090cf63(void *);
 struct __declspec(novtable) G319I { virtual void i0() = 0; };
@@ -20,15 +20,7 @@ void *G319X::Del(unsigned f)
 {
     this->G319X::~G319X();
     if (f & 1) {
-        int *h = (int *)((unsigned)this & 0xfffff000);
-        *(void **)this = (void *)h[2];
-        h[2] = (int)this;
-        int c = h[3] - 1;
-        h[3] = c;
-        if (c == 0)
-            DAT_00b09fec.A_0090D031(h);
-        else if (c == 0x40000033)
-            DAT_00b09fec.B_0090CFF9(h);
+        FreePoolBlock<0x1000, 0x40000033>(DAT_00b09fec, this);
     }
     return this;
 }

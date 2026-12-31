@@ -5,6 +5,8 @@
 #include "cISC4City.h"
 #include "cISC4GrowthDeveloper.h"
 #include "cISC4LandValueSimulator.h"
+#include "cISC4ZoneManager.h"
+#include "cISC4LotConfiguration.h"
 
 struct SC4Rect_00708700
 {
@@ -21,20 +23,12 @@ struct ConstructionProfile_00708700
 	char pad_0x12[0x24 - 0x12];
 };
 struct BuildingClass_00708700 { int purpose; int wealth; };
-class cISC4LotConfiguration_00708700
-{
-public:
-	virtual void vfn_0x00_00708700(); virtual void vfn_0x04_00708700(); virtual void vfn_0x08_00708700(); virtual void vfn_0x0c_00708700(); virtual void vfn_0x10_00708700();
-	virtual void vfn_0x14_00708700(); virtual void vfn_0x18_00708700(); virtual void vfn_0x1c(); virtual void vfn_0x20_00708700(); virtual void vfn_0x24_00708700();
-	virtual void vfn_0x28_00708700();
-	virtual uint8_t GetGrowthStage();   // +0x2c
-};
 class cISC4Lot_00708700
 {
 public:
 	virtual void vfn_0x00_00708700(); virtual void vfn_0x04_00708700(); virtual void vfn_0x08_00708700(); virtual void vfn_0x0c_00708700(); virtual void vfn_0x10_00708700();
 	virtual void vfn_0x14_00708700(); virtual void vfn_0x18_00708700(); virtual void vfn_0x1c(); virtual void vfn_0x20_00708700();
-	virtual cISC4LotConfiguration_00708700 *GetLotConfiguration();   // +0x24
+	virtual cISC4LotConfiguration *GetLotConfiguration();   // +0x24
 	virtual void vfn_0x28_00708700(); virtual void vfn_0x2c_00708700(); virtual void vfn_0x30_00708700(); virtual void vfn_0x34();
 	virtual bool GetBoundingRect(SC4Rect_00708700 &rect);   // +0x38
 	virtual void vfn_0x3c_00708700(); virtual void vfn_0x40_00708700(); virtual void vfn_0x44_00708700(); virtual void vfn_0x48_00708700(); virtual void vfn_0x4c_00708700();
@@ -82,14 +76,6 @@ public:
 	virtual void vfn_0x30_00708700(); virtual void vfn_0x34(); virtual void vfn_0x38_00708700(); virtual void vfn_0x3c_00708700(); virtual void vfn_0x40_00708700();
 	virtual void vfn_0x44_00708700(); virtual void vfn_0x48_00708700(); virtual void vfn_0x4c_00708700();
 	virtual int vfn_0x50(int x, int z, int width, int depth, int a, int b, int c);   // +0x50
-};
-class cISC4ZoneManager_00708700
-{
-public:
-	virtual void vfn_0x00_00708700(); virtual void vfn_0x04_00708700(); virtual void vfn_0x08_00708700(); virtual void vfn_0x0c_00708700(); virtual void vfn_0x10_00708700();
-	virtual void vfn_0x14_00708700(); virtual void vfn_0x18_00708700(); virtual void vfn_0x1c(); virtual void vfn_0x20_00708700(); virtual void vfn_0x24_00708700();
-	virtual void vfn_0x28_00708700(); virtual void vfn_0x2c_00708700();
-	virtual int GetZoneType(int x, int z);   // +0x30
 };
 // result of slot 0x34 of the traffic simulator
 class cTrafficCellMap_00708700
@@ -150,7 +136,7 @@ public:
 	cISC4LotManager_00708700 *lotManager;                      // +0x2c
 	char pad_0x30[8];
 	cISC4TrafficSimulator_00708700 *trafficSim;                // +0x38
-	cISC4ZoneManager_00708700 *zoneManager;                    // +0x3c
+	cISC4ZoneManager *zoneManager;                    // +0x3c
 	char pad_0x40[0x6c - 0x40];
 	bool anyWealth;                                   // +0x6c
 	char pad_0x6d[0x80 - 0x6d];
@@ -252,7 +238,7 @@ inline int cSC4TractDeveloper_00708700::IsLotSuitable(cISC4Lot_00708700 *lot, bo
 				}
 				if (result == 0x1b)
 				{
-					cISC4LotConfiguration_00708700 *configuration = lot->GetLotConfiguration();
+					cISC4LotConfiguration *configuration = lot->GetLotConfiguration();
 					if (configuration)
 					{
 						uint8_t oldStage = configuration->GetGrowthStage();

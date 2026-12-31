@@ -5,6 +5,7 @@
 #include "cISC4Demand.h"
 #include "cISC4DemandSimulator.h"
 #include "cISCPropertyHolder.h"
+#include "SC4Percentage.h"
 
 // The game's STLport takes the fill value of resize by reference (0x5BE170 and 0x5ABD50 receive a pointer).
 template <class T> struct cGameVector_006B78B0 : std::vector<T>
@@ -35,13 +36,6 @@ public:
 private:
 	tCurvePoints_006B78B0 points;
 	int i0x0c;
-};
-
-struct SC4Percentage_006B78B0
-{
-	float value;
-	SC4Percentage_006B78B0() : value(0) {}
-	SC4Percentage_006B78B0(float newValue) : value(newValue) {}
 };
 
 class cISCProperty
@@ -104,7 +98,7 @@ private:
 	uint8_t m0xaf;
 	std::map<int, float> mDensityFactors;                             // +0xb0
 	int m0xbc;
-	std::map<unsigned long, SC4Percentage_006B78B0> mPercentages;              // +0xc0
+	std::map<unsigned long, SC4Percentage> mPercentages;              // +0xc0
 	uint32_t m0xcc;
 	uint32_t m0xd0;
 	int pad_0xd4[(0x124 - 0xd4) / 4];
@@ -251,7 +245,7 @@ void cSC4GrowthDeveloper_006B78B0::ReadSimulatorTunableValues()
 		for (uint32_t i = 0; i < count; ++i)
 		{
 			unsigned long key = values[i++];
-			mPercentages[key] = SC4Percentage_006B78B0(values[i] * 0.01f);
+			mPercentages[key] = SC4Percentage(values[i] * 0.01f);
 		}
 	}
 

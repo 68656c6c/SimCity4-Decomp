@@ -22,6 +22,7 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
+#include "cMsgStr.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -29,7 +30,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -65,15 +65,6 @@ public:
 	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);   // 0x0092B33A
 	virtual ~cGZWinY();   // 0x009DA656
 	virtual void Post(uint32_t data);   // 0x009DA6C5
-};
-
-class cMsgStr
-{
-public:
-	cMsgStr();   // 0x00578390 (a cRZString)
-	~cMsgStr();   // 0x00414250
-	void *vptr;
-	uint8_t data[0x10];
 };
 
 class cIGZMsgImage : public cIGZUnknown

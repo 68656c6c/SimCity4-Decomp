@@ -5,6 +5,8 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
+#include "cAdTree.h"
+#include "cIFxAd.h"
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -12,17 +14,6 @@ template <> struct Fill<0> {};
 
 // output sink (stream-like): Write(const char*) at slot 0xE, Write(cRZString&) at 0xF
 struct cAdOutBase : Fill<14> { virtual void WriteC(const char *s) = 0; virtual void WriteS(const cRZString &s) = 0; };
-struct cIFxAd
-{
-	virtual void Slot0() = 0;
-	virtual void Slot1() = 0;
-	virtual uint32_t Release() = 0;
-	virtual void Flush() = 0;
-	virtual void P4() = 0; virtual void P5() = 0; virtual void P6() = 0; virtual void P7() = 0;
-	virtual void P8() = 0; virtual void P9() = 0; virtual void P10() = 0; virtual void P11() = 0;
-	virtual void P12() = 0; virtual void P13() = 0;
-	virtual void WriteC(const char *s) = 0;
-};
 
 struct cF99Svc { int p; cF99Svc(); ~cF99Svc(); };                       // 0x5C3E80 / 0x5C3EE0
 struct cF99Time { unsigned t; cF99Time(); int Hour(); int Minute(); };  // 0x470B50 / 0x417870 / 0x4178B0
@@ -34,9 +25,7 @@ struct cF99Mgr : Fill<31> { virtual cIFxAd *GetBackend() = 0; };
 cF99Mgr *F99GetSvc();            // 0x008793EC
 extern int g_f99Count;  // 0xB63314
 
-struct cAdIns { void *it; bool inserted; cAdIns(); cAdIns(const cAdIns &o); };
 struct cAdPair { cRZString key; int value; cAdPair(const cRZString &k, int v) : key(k, 0, (uint32_t)-1), value(v) {} };
-struct cAdTree { cAdTree(); void *header; unsigned char rest[8]; ~cAdTree(); void Clear(); void *Find(const cRZString &key); cAdIns Insert(const cAdPair &p); };
 template <class T> struct cAdSP { T *p; cAdSP() : p(0) {} ~cAdSP() { if (p) p->Release(); } void Assign(T *q); };  // Assign 0x005447B0
 
 class cAdBase

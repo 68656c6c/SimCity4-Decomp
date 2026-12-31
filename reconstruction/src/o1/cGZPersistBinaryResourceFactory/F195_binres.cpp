@@ -11,25 +11,8 @@
 #include "cIGZPersistDBSerialRecord.h"
 #include "cIGZPersistResource.h"
 #include "cIGZPersistResourceFactory.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();     // 0x00930B91
-	~cRZCriticalSection();    // 0x00930B02
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *data;
-};
+#include "cGZPersistResourceKey.h"
+#include "cRZCriticalSection.h"
 
 class cGZPersistResourceFactory : public cIGZPersistResourceFactory
 {

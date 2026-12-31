@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 004166B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -5,8 +6,7 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct IUnk { virtual int QI(unsigned, void**); virtual int AddRef(); virtual int Release(); };
-struct IGrid : IUnk { virtual void Init(float, float); };
+struct IGrid : cIGZUnknown { virtual void Init(float, float); };
 struct IGZCOM { V1 V1 V1 virtual bool Create(unsigned, unsigned, void**); };
 IGZCOM* GZCOM();
 struct Pct { float v; Pct(); };

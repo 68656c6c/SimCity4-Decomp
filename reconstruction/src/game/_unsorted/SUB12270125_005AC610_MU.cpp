@@ -4,15 +4,9 @@
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZPersistResourceManager.h"
+#include "cS3DBox3.h"
 
 // cRZAutoRefCount.h of the repo plus the copy constructor, which GetGeometrySource_005AC610() needs
-
-struct cS3DBox3_005AC610
-{
-	cS3DVector3 min, max;
-
-	cS3DBox3_005AC610() : min(1.0f, 1.0f, 1.0f), max(0.0f, 0.0f, 0.0f) {}
-};
 
 class cISC4Model_005AC610 : public cIGZUnknown
 {
@@ -21,7 +15,7 @@ public:
 	virtual void modelSlot_0x10_005AC610();
 	virtual void modelSlot_0x14_005AC610();
 	virtual void modelSlot_0x18_005AC610();
-	virtual void GetBoundingBox(cS3DBox3_005AC610 *box);                 // +0x1c
+	virtual void GetBoundingBox(cS3DBox3 *box);                 // +0x1c
 };
 
 #define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
@@ -116,7 +110,7 @@ void cSC4ModelBasedParticlesEffect_005AC610::SetModel(unsigned int modelID)
 			mModel = mModelInstance;
 			mModelInstance->vfn_0x40(3);
 
-			cS3DBox3_005AC610 box;
+			cS3DBox3 box;
 			mModel->GetBoundingBox(&box);
 			cS3DVector3 size;
 			size.x = box.max.x - box.min.x;

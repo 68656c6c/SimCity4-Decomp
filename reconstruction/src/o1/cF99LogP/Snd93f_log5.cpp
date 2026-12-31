@@ -10,12 +10,8 @@ template <> struct Fill<0> {};
 struct cF99FwI : Fill<10> { virtual void RemoveService(void *svc) = 0; };   // slot 10 (0x28)
 cF99FwI *F99GetFw();   // 0x008793EC
 
-struct cF99LockI
-{
-	virtual void v0() = 0;
-	virtual u32 Lock() = 0;
-	virtual u32 Unlock() = 0;
-};
+#include "cF99LockI.h"
+
 struct cF99Guard
 {
 	const void *vtable;

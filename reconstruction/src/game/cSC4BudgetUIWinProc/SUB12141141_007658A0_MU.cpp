@@ -1,10 +1,10 @@
 //@@block 007658A0
 #include <set>
 #include <vector>
-struct cIGZUnknown_7658_007658A0 { virtual void QI_007658A0(); virtual void AddRef(); virtual void Release(); };
-struct Res_7658_007658A0 : cIGZUnknown_7658_007658A0 { virtual void *GetRes(); };
+#include "gzcom.h"
+struct Res_7658_007658A0 : cIGZUnknown { virtual void *GetRes(); };
 struct WinCB_7658_007658A0;
-struct Win_7658_007658A0 : cIGZUnknown_7658_007658A0 {
+struct Win_7658_007658A0 : cIGZUnknown {
     virtual void *GetChild();
     virtual void w4_007658A0(); virtual void w5_007658A0(); virtual void w6_007658A0();
     virtual void SetWinProc(WinCB_7658_007658A0 *proc);
@@ -27,8 +27,8 @@ struct WinCB_7658_007658A0 { virtual void p0_007658A0(); };
 struct MsgTarget_7658_007658A0 { virtual void m0_007658A0(); };
 struct cSC4BudgetUIWinProc_007658A0 : cGZWin_7658_007658A0, WinCB_7658_007658A0, MsgTarget_7658_007658A0 {
     ARC7658_007658A0<Win_7658_007658A0> f10;
-    ARC7658_007658A0<cIGZUnknown_7658_007658A0> f14;
-    ARC7658_007658A0<cIGZUnknown_7658_007658A0> f18;
+    ARC7658_007658A0<cIGZUnknown> f14;
+    ARC7658_007658A0<cIGZUnknown> f18;
     struct PX_007658A0 { int *p; PX_007658A0() : p(0) {} }; struct VV_007658A0 { int *b, *e; PX_007658A0 c; VV_007658A0() { b = 0; c.p = 0; e = 0; } } f1c;
     int f28; int f2c; int f30; int f34; int f38; int f3c; int f40; int f44; int f48; int f4c; int f50; int f54; int f58; int f5c; int f60; int f64; int f68; int f6c; int f70; int f74; int f78; int f7c; int f80; int f84; int f88; int f8c; int f90; int f94; int f98; int f9c; int fa0; int fa4; int fa8; int fac; int fb0; int fb4; int fb8; int fbc; int fc0; int fc4; int fc8; int fcc; int fd0; int fd4; int fd8; int fdc; int fe0; int fe4; int fe8; int fec; int ff0; int ff4; int ff8; int ffc; int f100; int f104; int f108; int f10c; int f110; int f114; int f118; int f11c; int f120; int f124; int f128; int f12c; int f130; int f134; int f138; int f13c; int f140; int f144; int f148; int f14c;
     float f150[12];

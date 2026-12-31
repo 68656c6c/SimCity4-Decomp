@@ -1,5 +1,5 @@
 // flags: o1
-// cClassBDD9D7A5 (name not known; class ID 0xBDD9D7A5, interface 0x5DD9D787,
+// cFreshCellPlayer (name not known; class ID 0xBDD9D7A5, interface 0x5DD9D787,
 // vtable 0x00AD48A0, 0x5C bytes): one cell of a cClass3C1CF59E grid (see
 // w3_3c1cf59e.cpp). It plays the cell data (cClass7DD9C9F2) it is given
 // through a sound object at +0x1C, with a volume, a 3-value position, a
@@ -9,6 +9,7 @@
 // code folding) and are defined there. Names are inferred.
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
+#include "cFreshCellPlayer.h"
 
 class cClass3C1CF59E;
 class cClass7DD9C9F2;
@@ -45,147 +46,8 @@ struct cBDD9D7A5Data
 	bool once;                      // +0x50
 };
 
-class cIBDD9D7A5Sound : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Play(cBDD9D7A5Data *data, float volume) = 0;   // +0x10
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual bool IsDone() = 0;                                  // +0x1C
-	virtual void Unused08() = 0;
-	virtual bool CanPlay(cBDD9D7A5Data *data) = 0;              // +0x24
-};
-
-class cIBDD9D7A5Voice : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual int32_t GetState() = 0;                             // +0x50
-	virtual bool SetVolume(int32_t volume) = 0;                 // +0x54
-};
-
-class __declspec(novtable) cI5DD9D787 : public cIGZUnknown
-{
-public:
-	virtual cBDD9D7A5Data *GetCell() = 0;
-	virtual bool SetCell(cBDD9D7A5Data *data) = 0;
-	virtual bool Start() = 0;
-	virtual void Update() = 0;
-	virtual bool Stop() = 0;
-	virtual bool Kill() = 0;
-	virtual bool SetVol(int32_t volume) = 0;
-	virtual bool Check() = 0;
-	virtual bool IsPlaying() = 0;
-	virtual bool IsDead() = 0;
-	virtual void SetDead(bool blocked) = 0;
-	virtual void UpdatePosition() = 0;
-	virtual bool SetHeadRelative(bool flag) = 0;
-	virtual bool Set3DPosition(int32_t a, int32_t b, int32_t c) = 0;
-	virtual bool SetMinMaxDistance(int32_t a, int32_t b) = 0;
-	virtual void SetExternalSoundSystemInterface(cIGZUnknown *object) = 0;
-	virtual bool GetHeadRelative() = 0;
-	virtual int32_t GetValueA() = 0;
-	virtual int32_t GetValueB() = 0;
-	virtual int32_t GetValueC() = 0;
-};
-
-class cBDD9D7A5Base
-{
-public:
-	cBDD9D7A5Base();            // 0x0097996D
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Unknown03(uint32_t);
-	virtual void Unknown04(uint32_t);
-	virtual bool Unknown05(uint32_t);
-	virtual void Unknown06(uint32_t);
-	virtual ~cBDD9D7A5Base();   // 0x00979426
-private:
-	uint32_t value04;
-	bool flag08;
-	bool flag09;
-	uint32_t value0C;
-};
-
-class cClassBDD9D7A5 : public cI5DD9D787, public cBDD9D7A5Base
-{
-public:
-	cClassBDD9D7A5();
-	cClassBDD9D7A5(cBDD9D7A5Owner *owner);
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual cBDD9D7A5Data *GetCell();
-	virtual bool SetCell(cBDD9D7A5Data *data);
-	virtual bool Start();
-	virtual void Update();
-	virtual bool Stop();
-	virtual bool Kill();
-	virtual bool SetVol(int32_t volume);
-	virtual bool Check();
-	virtual bool IsPlaying();
-	virtual bool IsDead();
-	virtual void SetDead(bool blocked);
-	virtual void UpdatePosition();
-	virtual bool SetHeadRelative(bool flag);
-	virtual bool Set3DPosition(int32_t a, int32_t b, int32_t c);
-	virtual bool SetMinMaxDistance(int32_t a, int32_t b);
-	virtual void SetExternalSoundSystemInterface(cIGZUnknown *object);
-	virtual bool GetHeadRelative();
-	virtual int32_t GetValueA();
-	virtual int32_t GetValueB();
-	virtual int32_t GetValueC();
-
-protected:
-	void UpdateVolume();                    // 0x00945820
-	bool OnSoundState(cBDD9D7A5Data *data); // 0x00945C20
-
-	uint32_t refCount;                      // +0x14
-	cBDD9D7A5Owner *owner;                  // +0x18
-	cRZAutoRefCount<cIBDD9D7A5Voice> voice; // +0x1C
-	int32_t state;                          // +0x20
-	cBDD9D7A5Data *data;                    // +0x24
-	int32_t repeatsLeft;                    // +0x28
-	bool flag2C;                            // +0x2C
-	bool flag2D;                            // +0x2D
-	uint8_t pad2E[2];
-	int32_t fadeVolume;                     // +0x30
-	int32_t volume;                         // +0x34
-	int32_t effectiveVolume;                // +0x38
-	bool hasValues;                         // +0x3C
-	bool flag3D;                            // +0x3D
-	uint8_t pad3E[2];
-	int32_t valueA;                         // +0x40
-	int32_t valueB;                         // +0x44
-	int32_t valueC;                         // +0x48
-	int32_t rangeA;                         // +0x4C
-	int32_t rangeB;                         // +0x50
-	cRZAutoRefCount<cIBDD9D7A5Sound> sound; // +0x54
-	bool blocked;                           // +0x58
-};
-
 #pragma code_seg(".text$009458D6")
-cClassBDD9D7A5::cClassBDD9D7A5(cBDD9D7A5Owner *newOwner)
+cFreshCellPlayer::cFreshCellPlayer(cBDD9D7A5Owner *newOwner)
 	: refCount(0), owner(newOwner), state(0), data(0),
 	  flag2C(false), flag2D(false), hasValues(false), valueA(0), valueB(0),
 	  volume(0x400), flag3D(true), valueC(100), rangeA(1000), rangeB(100), blocked(false)
@@ -193,7 +55,7 @@ cClassBDD9D7A5::cClassBDD9D7A5(cBDD9D7A5Owner *newOwner)
 }
 
 #pragma code_seg(".text$00945C6C")
-cClassBDD9D7A5::cClassBDD9D7A5()
+cFreshCellPlayer::cFreshCellPlayer()
 	: refCount(0), owner(0), state(0), data(0),
 	  flag2C(false), flag2D(false), hasValues(false), valueA(0), valueB(0),
 	  volume(0x400), flag3D(true), valueC(100), rangeA(1000), rangeB(100), blocked(false)
@@ -201,7 +63,7 @@ cClassBDD9D7A5::cClassBDD9D7A5()
 }
 
 #pragma code_seg(".text$009457FB")
-bool cClassBDD9D7A5::QueryInterface(uint32_t iid, void **outPtr)
+bool cFreshCellPlayer::QueryInterface(uint32_t iid, void **outPtr)
 {
 	if (iid == 1)
 		*outPtr = this;
@@ -217,7 +79,7 @@ bool cClassBDD9D7A5::QueryInterface(uint32_t iid, void **outPtr)
 // other classes; another source defines it, so it is only declared here)
 
 #pragma code_seg(".text$009457E1")
-uint32_t cClassBDD9D7A5::Release()
+uint32_t cFreshCellPlayer::Release()
 {
 	if (refCount <= 1)
 	{
@@ -228,7 +90,7 @@ uint32_t cClassBDD9D7A5::Release()
 }
 
 #pragma code_seg(".text$00945820")
-void cClassBDD9D7A5::UpdateVolume()
+void cFreshCellPlayer::UpdateVolume()
 {
 	effectiveVolume = data->volume * fadeVolume;
 	effectiveVolume = owner->volume * effectiveVolume / 0x100000;
@@ -236,38 +98,38 @@ void cClassBDD9D7A5::UpdateVolume()
 }
 
 #pragma code_seg(".text$00945949")
-bool cClassBDD9D7A5::Check()
+bool cFreshCellPlayer::IsPlaying()
 {
 	return state == 2;
 }
 
 #pragma code_seg(".text$00945953")
-bool cClassBDD9D7A5::IsPlaying()
+bool cFreshCellPlayer::IsBusy()
 {
 	return state != 0;
 }
 
 #pragma code_seg(".text$0094595C")
-bool cClassBDD9D7A5::IsDead()
+bool cFreshCellPlayer::IsDead()
 {
 	return blocked;
 }
 
 #pragma code_seg(".text$00945960")
-void cClassBDD9D7A5::SetDead(bool newBlocked)
+void cFreshCellPlayer::SetDead(bool newBlocked)
 {
 	blocked = newBlocked;
 }
 
 #pragma code_seg(".text$0094596A")
-bool cClassBDD9D7A5::SetHeadRelative(bool flag)
+bool cFreshCellPlayer::SetHeadRelative(bool flag)
 {
 	flag3D = flag;
 	return true;
 }
 
 #pragma code_seg(".text$00945976")
-bool cClassBDD9D7A5::Set3DPosition(int32_t a, int32_t b, int32_t c)
+bool cFreshCellPlayer::Set3DPosition(int32_t a, int32_t b, int32_t c)
 {
 	valueA = a;
 	valueB = b;
@@ -277,7 +139,7 @@ bool cClassBDD9D7A5::Set3DPosition(int32_t a, int32_t b, int32_t c)
 }
 
 #pragma code_seg(".text$00945994")
-bool cClassBDD9D7A5::SetMinMaxDistance(int32_t a, int32_t b)
+bool cFreshCellPlayer::SetMinMaxDistance(int32_t a, int32_t b)
 {
 	rangeA = a;
 	rangeB = b;
@@ -285,7 +147,7 @@ bool cClassBDD9D7A5::SetMinMaxDistance(int32_t a, int32_t b)
 }
 
 #pragma code_seg(".text$00945A70")
-bool cClassBDD9D7A5::Kill()
+bool cFreshCellPlayer::Kill()
 {
 	voice = 0;
 	state = 0;
@@ -294,7 +156,7 @@ bool cClassBDD9D7A5::Kill()
 }
 
 #pragma code_seg(".text$00945A89")
-bool cClassBDD9D7A5::SetVol(int32_t newVolume)
+bool cFreshCellPlayer::SetVol(int32_t newVolume)
 {
 	volume = newVolume;
 	if (!voice)
@@ -304,7 +166,7 @@ bool cClassBDD9D7A5::SetVol(int32_t newVolume)
 }
 
 #pragma code_seg(".text$00945C20")
-bool cClassBDD9D7A5::OnSoundState(cBDD9D7A5Data *soundData)
+bool cFreshCellPlayer::OnSoundState(cBDD9D7A5Data *soundData)
 {
 	if (state == 2)
 		sound->Play(soundData, (float)soundData->loops);
@@ -323,7 +185,7 @@ bool cClassBDD9D7A5::OnSoundState(cBDD9D7A5Data *soundData)
 }
 
 #pragma code_seg(".text$00945C64")
-void cClassBDD9D7A5::SetExternalSoundSystemInterface(cIGZUnknown *object)
+void cFreshCellPlayer::SetExternalSoundSystemInterface(cIGZUnknown *object)
 {
 	sound = (cIBDD9D7A5Sound *)object;
 }

@@ -1,15 +1,15 @@
+#include "gzcom.h"
 //@@block 007560F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct IUnk { virtual int QI(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
 struct Base2 { void* vt2; };
-struct OverlayMgr : IUnk, Base2 { void FUN_0073ac90(); };
-struct WaterWave : IUnk { char FUN_00762300(); };
-struct WaterRipple : IUnk { char FUN_0075fbb0(); };
-struct SelArea : IUnk { char FUN_007505c0(); };
+struct OverlayMgr : cIGZUnknown, Base2 { void FUN_0073ac90(); };
+struct WaterWave : cIGZUnknown { char FUN_00762300(); };
+struct WaterRipple : cIGZUnknown { char FUN_0075fbb0(); };
+struct SelArea : cIGZUnknown { char FUN_007505c0(); };
 struct Tail88 { void FUN_008090e0(); };
 struct IView { V16 V16 V1 virtual void Remove(void*); };
 struct IMsgSrv { V4 V1 V1 virtual void Unsub(void*, unsigned); };
@@ -23,11 +23,11 @@ struct cSTETerrainView3D {
     char m10[8];
     char m18;
     char pad_0x19[3];
-    IUnk* m1c;
-    IUnk* m20;
-    IUnk* m24;
-    IUnk* m28;
-    IUnk* m2c;
+    cIGZUnknown* m1c;
+    cIGZUnknown* m20;
+    cIGZUnknown* m24;
+    cIGZUnknown* m28;
+    cIGZUnknown* m2c;
     char pad_0x30[0x6c - 0x30];
     SelArea* m6c;
     WaterRipple* m70;

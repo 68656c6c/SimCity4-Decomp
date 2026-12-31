@@ -8,6 +8,7 @@
 #include "gzcom.h"
 #include "cRZRect.h"
 #include "cRZFile.h"
+#include "cISC4RegionalCity.h"
 
 struct cGZGraphicFormat_007AEDD0
 {
@@ -120,20 +121,14 @@ public:
 	virtual void ShowMessage(const cIGZString &text, const cIGZString &title, int flags, bool modal, int unknown);   // +0xb0
 };
 
-class cISC4RegionalCity_007AEDD0
-{
-public:
-	virtual void vfn_0x00_007AEDD0();
-};
-
 class cISC4Region_007AEDD0
 {
 public:
 	virtual void vfn_0x00_007AEDD0(); virtual void vfn_0x04_007AEDD0(); virtual void vfn_0x08_007AEDD0(); virtual void vfn_0x0c_007AEDD0(); virtual void vfn_0x10_007AEDD0(); virtual void vfn_0x14_007AEDD0();
 	virtual void vfn_0x18_007AEDD0(); virtual void vfn_0x1c_007AEDD0(); virtual void vfn_0x20_007AEDD0(); virtual void vfn_0x24_007AEDD0(); virtual void vfn_0x28_007AEDD0();
-	virtual cISC4RegionalCity_007AEDD0 *GetCity(int x, int z);                  // +0x2c
+	virtual cISC4RegionalCity *GetCity(int x, int z);                  // +0x2c
 	virtual void vfn_0x30_007AEDD0(); virtual void vfn_0x34_007AEDD0();
-	virtual void DeleteCity(cISC4RegionalCity_007AEDD0 **city);                 // +0x38
+	virtual void DeleteCity(cISC4RegionalCity **city);                 // +0x38
 };
 class cISC4RegionManager_007AEDD0
 {
@@ -272,7 +267,7 @@ void cSC4WinRegionScreen_007AEDD0::CreateRegionFromBitmap()
 				for (int i = 0; i < count; ++i)
 				{
 					const sRegionCityInfo_007AEDD0 &info = mCities[i];
-					cISC4RegionalCity_007AEDD0 *city = region->GetCity(info.cellX, info.cellZ);
+					cISC4RegionalCity *city = region->GetCity(info.cellX, info.cellZ);
 					if (city)
 						region->DeleteCity(&city);
 				}

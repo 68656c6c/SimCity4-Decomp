@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 00611530
 typedef unsigned int uint;
 typedef unsigned char uchar;
@@ -6,9 +7,8 @@ typedef unsigned char uchar;
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Ref_00611530 { virtual void v0_00611530(); virtual void AddRef(); virtual void Release(); };
 struct ORF_00611530 { ORF_00611530(int); char pad_0xad[0x10]; };
-struct RP_00611530 { Ref_00611530* p; __forceinline RP_00611530(Ref_00611530* q) : p(q) { if (p) p->AddRef(); } };
+struct RP_00611530 { cIGZUnknown* p; __forceinline RP_00611530(cIGZUnknown* q) : p(q) { if (p) p->AddRef(); } };
 struct Net_00611530
 {
     virtual char QI(uint, Net_00611530**); virtual void AddRef(); virtual void Release();
@@ -21,7 +21,7 @@ struct LRect_00611530 { int l, t, r, b; __forceinline bool In(int x, int z) cons
 struct Lot_00611530 { V4 V4 V4 V1 V1 virtual void GetRect(LRect_00611530*); };
 struct LN_00611530 { LN_00611530* next; LN_00611530* prev; Net_00611530* v; };
 struct Lst_00611530 { LN_00611530* head; };
-struct Mgr_00611530 { V16 V16 virtual char Find(Net_00611530**, int, int, Ref_00611530*); };
+struct Mgr_00611530 { V16 V16 virtual char Find(Net_00611530**, int, int, cIGZUnknown*); };
 extern Mgr_00611530* DAT_00b43d0c_00611530;
 struct Bld_00611530 { V1 virtual void AddRef(); virtual void Release(); virtual void Begin(); virtual void End(); V1 V1 virtual void Add(int, int, int, int, int, int, int, int); };
 extern int DAT_00aa79e4_00611530[];
@@ -36,9 +36,9 @@ struct cSC4NetworkManager_00611530
 void cSC4NetworkManager_00611530::AutoconnectLotNodes(Lot_00611530* lot, Lst_00611530* list)
 {
     {
-        RP_00611530 a1_00611530((Ref_00611530*)new ORF_00611530(0x1f4f));
+        RP_00611530 a1_00611530((cIGZUnknown*)new ORF_00611530(0x1f4f));
         {
-            RP_00611530 a2((Ref_00611530*)new ORF_00611530(0xb0));
+            RP_00611530 a2((cIGZUnknown*)new ORF_00611530(0xb0));
             Mgr_00611530* mgr = DAT_00b43d0c_00611530;
             {
                 LRect_00611530 rc;
@@ -58,7 +58,7 @@ void cSC4NetworkManager_00611530::AutoconnectLotNodes(Lot_00611530* lot, Lst_006
                     }
                     int idx = i;
                     RP_00611530* pf = (DAT_00aa79e4_00611530[i] & 0x1f4f) ? &a1_00611530 : &a2;
-                    Ref_00611530* filt = pf->p;
+                    cIGZUnknown* filt = pf->p;
                     int x, z, w;
                     uint edges;
                     nw->Pos(&x, &z);

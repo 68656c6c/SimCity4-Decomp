@@ -1,13 +1,13 @@
 #include "cISC4City.h"
+#include "cCellRect.h"
 
-struct cCellRect_004AFCE0 { int left, top, right, bottom; };
 class cISC4NetworkOccupant_004AFCE0
 {
 public:
 	virtual void vfn_0x00_004AFCE0(); virtual void vfn_0x04_004AFCE0(); virtual void vfn_0x08_004AFCE0(); virtual void vfn_0x0c_004AFCE0();
 	virtual void vfn_0x10_004AFCE0(); virtual void vfn_0x14_004AFCE0(); virtual void vfn_0x18_004AFCE0(); virtual void vfn_0x1c_004AFCE0();
 	virtual void vfn_0x20_004AFCE0(); virtual void vfn_0x24_004AFCE0(); virtual void vfn_0x28_004AFCE0();
-	virtual void GetCells(cCellRect_004AFCE0 &cells);              // +0x2c
+	virtual void GetCells(cCellRect &cells);              // +0x2c
 };
 #define VFN4_004AFCE0(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 class cISC4Occupant_004AFCE0
@@ -44,7 +44,7 @@ void cSC4TrafficNetworkMap_004AFCE0::UpdateRoadNeighborInfo(cISC4Occupant_004AFC
 	for (int side = 0; side < 4; ++side)
 		info->traffic[side] = 0;
 
-	cCellRect_004AFCE0 cells;
+	cCellRect cells;
 	occupant->AsNetworkOccupant()->GetCells(cells);
 	if (DAT_00b43cec_004AFCE0->GetLotManager())
 	{

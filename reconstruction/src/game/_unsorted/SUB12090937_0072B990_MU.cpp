@@ -1,4 +1,5 @@
 #include <vector>
+#include "cCellRect.h"
 class cGridObject_0072F8E0;
 void RZSTLFree_0072B990(void *p);   // 0x0090CF63
 
@@ -53,10 +54,6 @@ struct cCell_0072F8E0
 	cCell_0072F8E0() {}
 	cCell_0072F8E0(const cCell_0072F8E0 &other) : x(other.x), z(other.z) {}
 };
-struct cCellRect_0072F8E0
-{
-	int left, top, right, bottom;
-};
 class cGridObject_0072F8E0
 {
 public:
@@ -65,7 +62,7 @@ public:
 	SLOT(0c) SLOT(10) SLOT(14) SLOT(18)
 	virtual void Remove();                                      // +0x1c
 	SLOT4(2) SLOT(30) SLOT(34)
-	virtual void GetBounds(cCellRect_0072F8E0 *bounds);         // +0x38
+	virtual void GetBounds(cCellRect *bounds);         // +0x38
 	SLOT(3c) SLOT4(4) SLOT(50) SLOT(54) SLOT(58)
 	virtual int GetType();                                      // +0x5c
 	SLOT(60)
@@ -119,7 +116,7 @@ class cCellIterator_0072F8E0
 {
 public:
 	// codegen-only: __forceinline, the binary has it expanded; plain tested, the constructor becomes a call (0.452)
-	__forceinline cCellIterator_0072F8E0(const cCellRect_0072F8E0 &area) : bounds(area)
+	__forceinline cCellIterator_0072F8E0(const cCellRect &area) : bounds(area)
 	{
 		if (bounds.right < bounds.left)
 			bounds.right = bounds.left;
@@ -152,7 +149,7 @@ public:
 	unsigned char state;                                        // 0 = before the first cell, 2 = finished
 	int x, z;
 	int field_0x0c;                                             // not touched here; the rectangle starts at +0x10
-	cCellRect_0072F8E0 bounds;
+	cCellRect bounds;
 };
 class cCellGrid_0072F8E0   // TODO(layout): only the members used here are known
 {
@@ -178,7 +175,7 @@ private:
 // Takes an object off the grid; while the grid is not live its cells are only recorded.
 void cCellGrid_0072F8E0::RemoveObject(cGridObject_0072F8E0 *object)
 {
-	cCellRect_0072F8E0 bounds;
+	cCellRect bounds;
 	object->GetBounds(&bounds);
 	cCellIterator_0072F8E0 it(bounds);
 	if (!live)

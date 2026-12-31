@@ -8,14 +8,7 @@
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-
-// localized string: a cRZString plus a three-word key (ctor 0x00603580)
-class cSLString_004D07C0 : public cRZString
-{
-public:
-	cSLString_004D07C0(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-	int32_t keyA, keyB, keyC;
-};
+#include "cSLString.h"
 
 // 0x009AFEBC
 extern "C" bool nsGZWinUtils_GetButtonToggleState_004D07C0(cIGZWin *window, uint32_t id);
@@ -81,57 +74,57 @@ void cSC4ViewInputControlQuery_004D07C0::GetNetworkOccupantTrafficInfo(cRZString
 		sTrafficLine_004D07C0_004D07C0 *line;
 		if (occ->IsOfType(0))
 		{
-			name = cSLString_004D07C0(0xea5524eb, 0x6a5589d4, true);
+			name = cSLString(0xea5524eb, 0x6a5589d4, true);
 			line = lines;
 		}
 		else if (occ->IsOfType(1))
 		{
-			name = cSLString_004D07C0(0xea5524eb, 0x4a5589f3, true);
+			name = cSLString(0xea5524eb, 0x4a5589f3, true);
 			line = &lines[9];
 		}
 		else if (occ->IsOfType(2))
 		{
-			name = cSLString_004D07C0(0xea5524eb, 0xaa5589fb, true);
+			name = cSLString(0xea5524eb, 0xaa5589fb, true);
 			line = lines;
 		}
 		else if (occ->IsOfType(3))
 		{
-			name = cSLString_004D07C0(0xea5524eb, 0x8a558a04, true);
+			name = cSLString(0xea5524eb, 0x8a558a04, true);
 			line = lines;
 		}
 		else if (occ->IsOfType(7))
 		{
-			name = cSLString_004D07C0(0xea5524eb, 0x8a558a10, true);
+			name = cSLString(0xea5524eb, 0x8a558a10, true);
 			line = &lines[7];
 		}
 		else if (occ->IsOfType(6))
 		{
-			name = cSLString_004D07C0(0xea5524eb, 0x8b8c5cd0, true);
+			name = cSLString(0xea5524eb, 0x8b8c5cd0, true);
 			line = lines;
 		}
 		else if (occ->IsOfType(8))
 		{
-			name = cSLString_004D07C0(0xea5524eb, 0x8b8c5cbd, true);
+			name = cSLString(0xea5524eb, 0x8b8c5cbd, true);
 			line = lines;
 		}
 		else if (occ->IsOfType(9))
 		{
-			name = cSLString_004D07C0(0xea5524eb, 0x0be09ca2, true);
+			name = cSLString(0xea5524eb, 0x0be09ca2, true);
 			line = lines;
 		}
 		else if (occ->IsOfType(10))
 		{
-			name = cSLString_004D07C0(0xea5524eb, 0x4bd9fdd8, true);
+			name = cSLString(0xea5524eb, 0x4bd9fdd8, true);
 			line = lines;
 		}
 		else if (occ->IsOfType(11))
 		{
-			name = cSLString_004D07C0(0xea5524eb, 0xcbe09c9b, true);
+			name = cSLString(0xea5524eb, 0xcbe09c9b, true);
 			line = lines;
 		}
 		else if (occ->IsOfType(12))
 		{
-			name = cSLString_004D07C0(0xea5524eb, 0x2be09c9e, true);
+			name = cSLString(0xea5524eb, 0x2be09c9e, true);
 			line = lines;
 		}
 		else
@@ -142,7 +135,7 @@ void cSC4ViewInputControlQuery_004D07C0::GetNetworkOccupantTrafficInfo(cRZString
 			if (info->count > 0)
 			{
 				cRZString text;
-				cRZString label_004D07C0(cSLString_004D07C0(0xea5524eb, line->textId, true));
+				cRZString label_004D07C0(cSLString(0xea5524eb, line->textId, true));
 				text.Sprintf("%s: %d", label_004D07C0.ToChar(), info->count);
 				if (!out.empty())
 					out.push_back('\n');
@@ -151,7 +144,7 @@ void cSC4ViewInputControlQuery_004D07C0::GetNetworkOccupantTrafficInfo(cRZString
 		}
 	done:
 		if (out.empty())
-			out = cSLString_004D07C0(0xea5524eb, 0x2baab5c0, true);
+			out = cSLString(0xea5524eb, 0x2baab5c0, true);
 		occ->Release();
 	}
 }

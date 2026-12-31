@@ -12,6 +12,10 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZCanvas.h"
 #include "cIGZCOM.h"
+#include "cIGZSystemService.h"
+#include "cIGZMessageTarget.h"
+#include "cIGZMessageTarget2.h"
+#include "cIGZWinMessageTarget.h"
 
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
@@ -19,10 +23,7 @@
 	virtual bool QueryInterface(uint32_t riid, void **object); \
 	virtual uint32_t AddRef(); \
 	virtual uint32_t Release();
-class cIGZMessageTarget_0044C320 : public cIGZUnknown { public: virtual bool DoMessage(class cGZMessage &message) = 0; };
-class cIGZMessageTarget2_0044C320 : public cIGZUnknown { public: virtual bool DoMessage(class cIGZMessage2_0044C320 *message) = 0; };
 class cIGZWin;
-class cIGZWinMessageTarget_0044C320 : public cIGZUnknown { public: virtual bool DoMessage(cIGZWin *win, class cGZMessage &message) = 0; };
 
 class cRZCmdLine_0044C320
 {
@@ -30,21 +31,6 @@ public:
 	cRZCmdLine_0044C320(const cRZCmdLine_0044C320 &cmdLine);        // 0x00914A30 (takes the cIGZCmdLine interface)
 	~cRZCmdLine_0044C320();                                // 0x00419490
 	char data[0x3c];
-};
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;                      // +0x20
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
 };
 
 class cIGZFramework : public cIGZUnknown
@@ -150,7 +136,7 @@ class cIGZServiceC1085722_0044C320 : public cIGZUnknown
 {
 public:
 	SLOT(0x0c) SLOT(0x10)
-	virtual bool AddNotification(cIGZMessageTarget_0044C320 *target, uint32_t type) = 0;   // +0x14
+	virtual bool AddNotification(cIGZMessageTarget *target, uint32_t type) = 0;   // +0x14
 };
 cIGZServiceC1085722_0044C320 *RZGetServiceC1085722_0044C320();      // 0x00913B97
 class cIGZErrorService_0044C320 : public cIGZUnknown { public: SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) virtual int GetLastError() = 0; };
@@ -175,7 +161,7 @@ class cIGZMessageServer2_0044C320 : public cIGZUnknown
 public:
 	virtual bool MessageSend(cRZMessage2Standard_0044C320 *message) = 0;
 	virtual bool MessagePost(cRZMessage2Standard_0044C320 *message, bool pushFront) = 0;
-	virtual bool AddNotification(cIGZMessageTarget2_0044C320 *target, uint32_t type) = 0;   // +0x14
+	virtual bool AddNotification(cIGZMessageTarget2 *target, uint32_t type) = 0;   // +0x14
 };
 typedef cRZSysServPtrGame<cIGZMessageServer2_0044C320, 0x652294c7, 0x04fa845b> cMessageServer2Ptr_0044C320;
 
@@ -247,7 +233,7 @@ class cIGZCheatCodeManager_0044C320 : public cIGZUnknown
 public:
 	virtual bool RegisterCheatCode(uint32_t id, const cIGZString &code) = 0;     // +0x0c
 	SLOT(0x10)
-	virtual bool AddNotification(cIGZMessageTarget_0044C320 *target, uint32_t id) = 0;    // +0x14
+	virtual bool AddNotification(cIGZMessageTarget *target, uint32_t id) = 0;    // +0x14
 };
 // the classes created here (each constructor is out of line)
 class cGZCheatCodeManager_0044C320 : public cIGZCheatCodeManager_0044C320
@@ -259,7 +245,7 @@ public:
 	virtual uint32_t Release();
 	virtual bool RegisterCheatCode(uint32_t id, const cIGZString &code);
 	virtual void vfn_0x10();
-	virtual bool AddNotification(cIGZMessageTarget_0044C320 *target, uint32_t id);
+	virtual bool AddNotification(cIGZMessageTarget *target, uint32_t id);
 	char data[0x80 - 4];
 };
 class cISC4GlyphTextureManager_0044C320 : public cIGZUnknown {};
@@ -275,8 +261,8 @@ public:
 	virtual void SetServiceRunning(bool running);
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual bool OnTick(int32_t totalTickFrames);
-	virtual bool OnIdle(int32_t totalIdleFrames);
+	virtual bool OnTick(uint32_t totalTickFrames);
+	virtual bool OnIdle(uint32_t totalIdleFrames);
 	virtual int32_t GetServiceTickPriority();
 	char data[0x4c - 8];
 };
@@ -343,7 +329,7 @@ public:
 };
 class cGZApp_0044C320 : public cIGZSystemService {};
 
-class cSC4App : public cIGZMessageTarget_0044C320, public cIGZMessageTarget2_0044C320, public cIGZWinMessageTarget_0044C320, public cISC4App_0044C320, public cGZApp_0044C320
+class cSC4App : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget, public cISC4App_0044C320, public cGZApp_0044C320
 {
 public:
 	char pad_0x14[0x4c - 0x14];

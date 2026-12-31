@@ -17,9 +17,9 @@ public:
 	virtual cIGZPersistDBSegment *AsIGZPersistDBSegment() = 0;   // slot 3
 	virtual bool Init() = 0;
 	virtual bool Shutdown() = 0;
-	virtual uint32_t GetFileStartingOffset() = 0;
+	virtual uint32_t GetFileStartingOffset() const = 0;
 	virtual bool SetFileStartingOffset(uint32_t offset) = 0;
-	virtual void GetPath(cIGZString &path) = 0;
+	virtual void GetPath(cIGZString &path) const = 0;
 	virtual bool SetPath(const cIGZString &path) = 0;
 	virtual void GetCurrentUserVersion(uint32_t &majorVersion, uint32_t &minorVersion) = 0;   // slot 10
 	virtual void GetNextUserVersion(uint32_t &majorVersion, uint32_t &minorVersion) = 0;

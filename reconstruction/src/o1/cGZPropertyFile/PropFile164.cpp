@@ -8,58 +8,16 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cGZPropertyHeader.h"
+#include "cGZPropertyIter.h"
+#include "cIGZPropertyIO.h"
+#include "cGZPersistResourceKey.h"
 
 struct cStrCopyB { void *vt; std::string s; uint32_t rc; cStrCopyB(const cIGZString &src); ~cStrCopyB() {} };   // 0x0040AE00
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
-
-struct cGZPropertyHeader
-{
-	uint32_t id;
-	uint16_t type;
-	uint16_t count;
-};
 
 class cGZPropertyArray;
 
 // (inferred) the value stream: slot 1 reads a header, slot 14 writes a header with
-// its name
-class cIGZPropertyIO
-{
-public:
-	virtual bool Slot0() = 0;
-	virtual bool ReadHeader(cGZPropertyHeader *value) = 0;
-	virtual bool ReadKey(cGZPersistResourceKey *value) = 0;
-	virtual bool ReadString(cRZString *value) = 0;
-	virtual bool ReadFloat64(double *value) = 0;
-	virtual bool ReadFloat32(float *value) = 0;
-	virtual bool ReadSint64(int64_t *value) = 0;
-	virtual bool ReadUint64(uint64_t *value) = 0;
-	virtual bool ReadSint32(int32_t *value) = 0;
-	virtual bool ReadUint32(uint32_t *value) = 0;
-	virtual bool ReadSint16(int16_t *value) = 0;
-	virtual bool ReadUint16(uint16_t *value) = 0;
-	virtual bool ReadSint8(int8_t *value) = 0;
-	virtual bool ReadUint8(uint8_t *value) = 0;
-	virtual bool WriteHeader(cRZString *name, cGZPropertyHeader *value) = 0;
-	virtual bool WriteKey(cGZPersistResourceKey *value) = 0;
-	virtual bool WriteString(cRZString *value) = 0;
-	virtual bool WriteFloat64(double *value) = 0;
-	virtual bool WriteFloat32(float *value) = 0;
-	virtual bool WriteSint64(int64_t *value) = 0;
-	virtual bool WriteUint64(uint64_t *value) = 0;
-	virtual bool WriteSint32(int32_t *value) = 0;
-	virtual bool WriteUint32(uint32_t *value) = 0;
-	virtual bool WriteSint16(int16_t *value) = 0;
-	virtual bool WriteUint16(uint16_t *value) = 0;
-	virtual bool WriteSint8(int8_t *value) = 0;
-	virtual bool WriteUint8(uint8_t *value) = 0;
-};
 
 class cGZPropertyArray : public cGZPropertyHeader
 {
@@ -123,22 +81,6 @@ public:
 // the format)
 class cIGZPropertyRecord : public cIGZUnknown
 {
-};
-
-struct cGZPropertyNode
-{
-	int color;
-	cGZPropertyNode *parent, *left, *right;
-	uint32_t key;
-	cGZPropertyArray *value;
-	static cGZPropertyNode *Increment(cGZPropertyNode *node);   // 0x0040D4C0
-};
-
-struct cGZPropertyIter
-{
-	cGZPropertyNode *node;
-	cGZPropertyIter(cGZPropertyIter const &o) : node(o.node) {}
-	cGZPropertyIter(cGZPropertyNode *n) : node(n) {}
 };
 
 struct cGZPropertyTree

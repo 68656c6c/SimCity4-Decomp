@@ -1,5 +1,5 @@
 // flags: o1
-// cClassBDD9D7A5_0094680F::StartCell (0x0094680F): starts playing the given cell data: sets the state, a random fade,
+// cFreshCellPlayer_0094680F::StartCell (0x0094680F): starts playing the given cell data: sets the state, a random fade,
 // the repeat count and a random pitch from the data's range, resolves the sound id from the cell's file name
 // and sets up the voice (types follow SndCellPlayer.cpp; names inferred).
 #include <string>
@@ -7,16 +7,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZRandom.h"
-
-class cRZPathParts_0094680F
-{
-public:
-	cRZPathParts_0094680F(const cRZString &path);   // 0x0091C2C5
-	~cRZPathParts_0094680F();                       // 0x0043AF80
-	const cRZString &GetName();            // 0x0091C298
-private:
-	char data[0x64];
-};
+#include "cRZPathParts.h"
 
 struct cBDD9D7A5Owner_0094680F
 {
@@ -63,7 +54,7 @@ extern int32_t gCellStartCount_0094680F;    // 0x00B63498
 extern double gPitchTable_0094680F[];       // 0x00B16EB0
 extern const float gVolumeScale_0094680F;   // 0x00A931FC
 
-class cClassBDD9D7A5_0094680F
+class cFreshCellPlayer_0094680F
 {
 public:
 	bool StartCell(cClass7DD9C9F2_0094680F *cell);
@@ -93,7 +84,7 @@ protected:
 	cRZAutoRefCount<cIBDD9D7A5Sound_0094680F> sound; // +0x54
 };
 #pragma code_seg(".text$0094680F")
-bool cClassBDD9D7A5_0094680F::StartCell(cClass7DD9C9F2_0094680F *cell)
+bool cFreshCellPlayer_0094680F::StartCell(cClass7DD9C9F2_0094680F *cell)
 {
 	gCellStartCount_0094680F++;
 	state = 2;
@@ -121,7 +112,7 @@ bool cClassBDD9D7A5_0094680F::StartCell(cClass7DD9C9F2_0094680F *cell)
 	}
 	if (id == 0)
 	{
-		cRZPathParts_0094680F parts(cell->fileName);
+		cRZPathParts parts(cell->fileName);
 		id = StringHashKey_0094680F(parts.GetName().c_str(), false) | 0xff000000;
 	}
 	if (!sound->Create(cell->fileName.ToChar(), id, cell, flag3D, cell->flag50, (float)cell->value34))

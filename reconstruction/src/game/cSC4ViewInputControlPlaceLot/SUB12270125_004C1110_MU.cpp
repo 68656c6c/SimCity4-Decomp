@@ -5,16 +5,7 @@
 #include "cS3DVector3.h"
 #include "cISC4BuildingDevelopmentSimulator.h"
 #include "cISC4LotDeveloper.h"
-
-class cSLString_004C1110 : public cRZString
-{
-public:
-	cSLString_004C1110();                                                // 0x00603000
-	cSLString_004C1110(uint32_t group, uint32_t instance, bool load);    // 0x00603580
-	virtual ~cSLString_004C1110();                                       // 0x00414250, the code of ~cRZString
-	bool ConvertTokens_004C1110(bool param1, bool param2);               // 0x00602FB0
-	uint32_t key[3];
-};
+#include "cSLString.h"
 
 struct tCellRect_004C1110
 {
@@ -105,7 +96,7 @@ bool cSC4ViewInputControlPlaceLot_004C1110::CanPlaceLot(const cS3DVector3 &posit
 					canPlace = true;
 				}
 				else
-					message = cSLString_004C1110(0x0A419226, 0x6A711969, true);
+					message = cSLString(0x0A419226, 0x6A711969, true);
 			}
 			else
 			{
@@ -122,7 +113,7 @@ bool cSC4ViewInputControlPlaceLot_004C1110::CanPlaceLot(const cS3DVector3 &posit
 				case 4: instance = 0xCABC118F; break;
 				}
 				if (instance)
-					message = cSLString_004C1110(0x0A419226, instance, true);
+					message = cSLString(0x0A419226, instance, true);
 			}
 		}
 	}

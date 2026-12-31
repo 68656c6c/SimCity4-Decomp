@@ -19,23 +19,12 @@
 #include "cIGZIStream.h"
 #include "cIGZOStream.h"
 #include "cIGZSystemService.h"
+#include "cRZCOMDllDirector.h"
 // (cRZAutoRefCount.h, with the copy constructor the original has)
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 
 class cIGZDebugStream;
-class cIGZFrameworkHooks : public cIGZUnknown
-{
-public:
-	virtual bool PreFrameworkInit() = 0;
-	virtual bool PreAppInit() = 0;
-	virtual bool PostAppInit() = 0;
-	virtual bool PreAppShutdown() = 0;
-	virtual bool PostAppShutdown() = 0;
-	virtual bool PostSystemServiceShutdown() = 0;
-	virtual bool AbortiveQuit() = 0;
-	virtual bool OnInstall() = 0;
-};
 class cIGZUnknownEnumerator;
 class cIGZCmdLine_00000001;
 class cIGZExceptionNotification;

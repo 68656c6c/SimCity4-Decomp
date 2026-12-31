@@ -5,18 +5,9 @@
 #include <map>
 #include <set>
 #include "cISC4BudgetSimulator.h"
+#include "SC4Percentage.h"
 
 class cISCPropertyHolder;
-
-class SC4Percentage_006ABFD0
-{
-public:
-	SC4Percentage_006ABFD0() : value(0) {}
-	SC4Percentage_006ABFD0(float v) : value(v) {}
-	operator float() const { return value; }
-private:
-	float value;
-};
 
 // one budget item of an object, filled by the budget simulator
 struct BudgetItem
@@ -27,7 +18,7 @@ struct BudgetItem
 	int field_0x0c;
 	__int64 cost;                                       // +0x10
 	int index;                                          // +0x18
-	SC4Percentage_006ABFD0 funding;                              // +0x1c
+	SC4Percentage funding;                              // +0x1c
 };
 
 #define V_006ABFD0(n) virtual void vfn_##n();
@@ -44,13 +35,13 @@ public:
 	__int64 currentExpenses;                            // +0x40
 };
 extern cISC4BudgetSimulator *DAT_00b43d64_006ABFD0;
-extern const SC4Percentage_006ABFD0 DAT_00b0d284_006ABFD0;
+extern const SC4Percentage DAT_00b0d284_006ABFD0;
 
 typedef std::map<unsigned long, cSC4LineItem_006ABFD0 *> LineItemMap_006ABFD0;
 typedef std::set<std::pair<cISCPropertyHolder *, unsigned long> > FundedObjectSet_006ABFD0;
 
 // the funded part of a cost, in hundredths
-inline int GetFundedCents_006ABFD0(__int64 cost, const SC4Percentage_006ABFD0 &funding)
+inline int GetFundedCents_006ABFD0(__int64 cost, const SC4Percentage &funding)
 {
 	return (int)floor((float)cost * funding * 100.0f + 0.5f);
 }
@@ -59,16 +50,16 @@ class cSC4DepartmentBudget_006ABFD0
 {
 public:
 	V4_006ABFD0(0x0) V4_006ABFD0(0x1) V_006ABFD0(0x20) V_006ABFD0(0x24)
-	virtual const SC4Percentage_006ABFD0 &GetFundingPercentage_006ABFD0(); // +0x28
+	virtual const SC4Percentage &GetFundingPercentage_006ABFD0(); // +0x28
 	V_006ABFD0(0x2c)
-	virtual const SC4Percentage_006ABFD0 &GetMaxAllowedFundingPercentage_006ABFD0(); // +0x30
+	virtual const SC4Percentage &GetMaxAllowedFundingPercentage_006ABFD0(); // +0x30
 	V_006ABFD0(0x34)
 	virtual __int64 GetIdealMonthlyFunding_006ABFD0();                  // +0x38
 	char pad_0x04[0x4c - 0x04];
 	LineItemMap_006ABFD0 lineItems;                              // +0x4c
 	FundedObjectSet_006ABFD0 fundedObjects;                      // +0x58
 	void SendExpensesChanged_006ABFD0();                         // 0x006A9980
-	void SetFundingPercentage_006ABFD0(const SC4Percentage_006ABFD0 &funding, int arg, bool notify);   // 0x006AB810
+	void SetFundingPercentage_006ABFD0(const SC4Percentage &funding, int arg, bool notify);   // 0x006AB810
 	void SetLocalFullFunding(cISCPropertyHolder *object, __int64 cost, unsigned long purpose);
 };
 #pragma code_seg(".text$006ABFD0")
@@ -82,14 +73,14 @@ void cSC4DepartmentBudget_006ABFD0::SetLocalFullFunding(cISCPropertyHolder *obje
 			__int64 oldCost = item.cost;
 			DAT_00b43d64_006ABFD0->ChangeBudgetItemCost(object, item.index, cost);
 			__int64 change = cost - oldCost;
-			SC4Percentage_006ABFD0 funding = item.funding;
+			SC4Percentage funding = item.funding;
 			__int64 fundedChange = GetFundedCents_006ABFD0(change, funding);
 			__int64 fullExpenses = GetIdealMonthlyFunding_006ABFD0();
 			funding = GetFundingPercentage_006ABFD0();
 			__int64 funded = GetFundedCents_006ABFD0(fullExpenses, funding);
 			__int64 newFunded = funded + fundedChange;
 			__int64 newExpenses = fullExpenses + change;
-			funding = newExpenses != 0 ? SC4Percentage_006ABFD0((float)newFunded / (float)newExpenses * 0.01f) : DAT_00b0d284_006ABFD0;
+			funding = newExpenses != 0 ? SC4Percentage((float)newFunded / (float)newExpenses * 0.01f) : DAT_00b0d284_006ABFD0;
 			cSC4LineItem_006ABFD0 *lineItem = lineItems[item.lineItemId];
 			lineItem->AddToFullExpenses(cost - oldCost);
 			lineItem->SetCurrentExpenses(lineItem->GetCurrentExpenses() + fundedChange / 100);

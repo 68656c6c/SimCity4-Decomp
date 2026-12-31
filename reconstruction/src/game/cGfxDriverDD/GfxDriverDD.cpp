@@ -9,34 +9,7 @@
 #include "cRZTimer.h"
 #include "cIGZFramework.h"
 #include "cIGZSystemService.h"
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t tickCount);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;
-	int32_t servicePriority;
-	int32_t tickPriority;
-	bool running;
-};
+#include "cRZSystemService.h"
 
 #include <windows.h>
 
@@ -83,19 +56,9 @@ extern "C" const GUID IID_GfxDD7;   // 0x00AED0C0
 #undef protected
 #undef private
 #include <vector>
+#include "cRZCriticalSection.h"
 void *RZSTLAlloc(uint32_t bytes);
 void RZSTLFree136(void *p);   // 0x0090CF63   // 0x0090CF54
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
 
 class cGfxMsgInfo : public cIGZUnknown
 {

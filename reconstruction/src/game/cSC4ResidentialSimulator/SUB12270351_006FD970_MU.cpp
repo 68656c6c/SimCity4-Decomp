@@ -5,6 +5,7 @@
 #include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "cISC4Lot.h"
+#include "SC4Percentage.h"
 #include "cSC4ResponseCurve.h"
 
 #define SLOTS4_006FD970(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
@@ -61,19 +62,10 @@ public:
 	virtual void SetCellValue(uint32_t x, uint32_t z, T value);   // +0x68
 };
 
-class SC4Percentage_006FD970
-{
-public:
-	SC4Percentage_006FD970() : value(0) {}
-	SC4Percentage_006FD970(float v) : value(v) {}
-	operator float() const { return value; }
-private:
-	float value;
-};
-extern SC4Percentage_006FD970 kPercent100_00B0D440_006FD970;
-extern SC4Percentage_006FD970 kPercent0_00B4AF90_006FD970;
+extern SC4Percentage kPercent100_00B0D440_006FD970;
+extern SC4Percentage kPercent0_00B4AF90_006FD970;
 
-struct StationInfo_006FD970 { float x; int pad_0x04[6]; SC4Percentage_006FD970 percentage; };
+struct StationInfo_006FD970 { float x; int pad_0x04[6]; SC4Percentage percentage; };
 struct RatingInfo_006FD970 { float efficiency; StationInfo_006FD970 station; RatingInfo_006FD970() : efficiency(0) {} };
 class CivicBuildingSimulator_006FD970
 {
@@ -113,22 +105,22 @@ public:
 	virtual void vfn_0x20_006FD970();	virtual void vfn_0x24_006FD970();	virtual void vfn_0x28_006FD970();	virtual void vfn_0x2c_006FD970();
 	virtual void vfn_0x30_006FD970();	virtual void vfn_0x34_006FD970();	virtual void vfn_0x38_006FD970();	virtual void vfn_0x3c_006FD970();
 	virtual void vfn_0x40_006FD970();	virtual void vfn_0x44_006FD970();	virtual void vfn_0x48_006FD970();	virtual void vfn_0x4c_006FD970();
-	virtual void GetOccupantFundingPercentages_006FD970(cISC4Occupant_006FD970 *occupant, SC4Percentage_006FD970 *percentage, RatingInfo_006FD970 *info, bool isSchool);   // +0x50
+	virtual void GetOccupantFundingPercentages_006FD970(cISC4Occupant_006FD970 *occupant, SC4Percentage *percentage, RatingInfo_006FD970 *info, bool isSchool);   // +0x50
 	void ComputeOccupantGrade(cISC4Occupant_006FD970 *occupant, cSC4SimGrid_006FD970<uint8_t> *counts, uint32_t cellCount, cSC4SimGrid_006FD970<float> *grades,
 		const int *effects, int purpose, bool isSchool, int context);
 	bool IsBuildingOnStrike_006FD970(cISC4Occupant_006FD970 *occupant);
 	bool DoesOrdinanceAffectOccupant_006FD970(cISC4Occupant_006FD970 *occupant, const OrdinanceEffect_006FD970 *effect, uint32_t id);
-	SC4Percentage_006FD970 GetBaseStaffEfficiency_006FD970(cISC4Occupant_006FD970 *occupant, bool isSchool);   // 0x006F85F0
+	SC4Percentage GetBaseStaffEfficiency_006FD970(cISC4Occupant_006FD970 *occupant, bool isSchool);   // 0x006F85F0
 	void GetOccupantCurves_006FD970(cISCPropertyHolder_006FD970 *holder, cSC4ResponseCurve *grade, cSC4ResponseCurve *age, cSC4ResponseCurve *distance, bool isSchool);   // 0x006FC400
 	void GetCoveredCells_006FD970(cISC4Occupant_006FD970 *occupant, float radius, float cellSize, int cellCountX, int cellCountZ, std::list<cCell_006FD970> *cells);   // 0x006F7E00
 	// codegen-only: the bodies of five members of this class are visible, so that cl knows that the ordinance list and the factors do
 	// not escape (each as a plain declaration, in this order: 0.226, 0.128, 0.177, 0.128, 0.128 against a match).
 	// 0x6F8710 (integrated, not byte-verified here)
-	void GetOccupantEfficiencyRatings_006FD970(cISC4Occupant_006FD970 *occupant, SC4Percentage_006FD970 *efficiency, SC4Percentage_006FD970 *other, bool isSchool, bool ignoreStrike)
+	void GetOccupantEfficiencyRatings_006FD970(cISC4Occupant_006FD970 *occupant, SC4Percentage *efficiency, SC4Percentage *other, bool isSchool, bool ignoreStrike)
 	{
 		*efficiency = kPercent100_00B0D440_006FD970;
 		*other = kPercent100_00B0D440_006FD970;
-		SC4Percentage_006FD970 percentage;
+		SC4Percentage percentage;
 		RatingInfo_006FD970 info;
 		GetOccupantFundingPercentages_006FD970(occupant, &percentage, &info, isSchool);
 		if (isSchool)
@@ -262,8 +254,8 @@ public:
 void cSC4ResidentialSimulator_006FD970::ComputeOccupantGrade(cISC4Occupant_006FD970 *occupant, cSC4SimGrid_006FD970<uint8_t> *counts, uint32_t cellCount,
 	cSC4SimGrid_006FD970<float> *grades, const int *effects, int purpose, bool isSchool, int context)
 {
-	SC4Percentage_006FD970 capacityEfficiency;
-	SC4Percentage_006FD970 radiusEfficiency;
+	SC4Percentage capacityEfficiency;
+	SC4Percentage radiusEfficiency;
 	OrdinanceEffectList_006FD970 ordinances;
 	cSC4ResponseCurve gradeCurve;
 	cSC4ResponseCurve ageCurve;
@@ -297,12 +289,12 @@ void cSC4ResidentialSimulator_006FD970::ComputeOccupantGrade(cISC4Occupant_006FD
 	cISCPropertyHolder_006FD970 *holder = occupant->AsPropertyHolder();
 	uint32_t demand;
 	uint32_t fundedCapacity;
-	SC4Percentage_006FD970 grade;
+	SC4Percentage grade;
 	float radius;
 	if (GetProperty_005FD4F0_006FD970(occupant->AsPropertyHolder(), radiusId, &radius))
 	{
 		GetOccupantEfficiencyRatings_006FD970(occupant, &capacityEfficiency, &radiusEfficiency, isSchool, false);
-		SC4Percentage_006FD970 staffEfficiency;
+		SC4Percentage staffEfficiency;
 		staffEfficiency = GetBaseStaffEfficiency_006FD970(occupant, isSchool);
 		GetOccupantCurves_006FD970(holder, &gradeCurve, &ageCurve, &distanceCurve, isSchool);
 		ordinances.clear();

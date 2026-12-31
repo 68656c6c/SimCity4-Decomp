@@ -12,6 +12,7 @@
 #include "cIGZDBSegmentPackedFile.h"
 #include "cIGZPersistResourceKeyFilter.h"
 #include "cIGZPersistResourceKeyList.h"
+#include "tHashIterator.h"
 
 typedef void *HANDLE;
 
@@ -101,14 +102,6 @@ public:
 	uint32_t unknown[5];
 };
 
-struct tHashIterator
-{
-	tHashIterator() {}
-	tHashIterator(void *node, void *table) : node(node), table(table) {}
-	void *node;
-	void *table;
-};
-
 inline bool operator!=(const tHashIterator &a, const tHashIterator &b)
 {
 	return a.node != b.node;
@@ -169,7 +162,7 @@ class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile, public cGZPersist
 public:
 	virtual bool Shutdown();
 	virtual bool SetFileStartingOffset(uint32_t offset);
-	virtual void GetPath(cIGZString &path);
+	virtual void GetPath(cIGZString &path) const;
 	virtual void GetCurrentUserVersion(uint32_t &major, uint32_t &minor);
 	virtual void GetNextUserVersion(uint32_t &major, uint32_t &minor);
 	virtual void SetNextUserVersion(uint32_t major, uint32_t minor);
@@ -177,6 +170,10 @@ public:
 	virtual bool SetHoleUseFlags(int32_t flags);
 	virtual void SetHoleCompactionMinimumRatio(float ratio);
 	virtual bool EnableCompressionForAllRecords(bool flag);
+	// slots 39 to 41 of 0x00AD87D0
+	virtual bool DoOpenRecordForWrite(const cGZPersistResourceKey &key, cIGZPersistDBRecord **record);
+	virtual bool DoReadRecord(const cGZPersistResourceKey &key, const cIGZString &fileName);
+	virtual bool DoWriteRecord(const cGZPersistResourceKey &key, const cIGZString &fileName);
 	virtual bool GetModificationTime(uint32_t &creationTime, uint32_t &modificationTime);
 	virtual bool SeekAbsolute(int32_t position);
 	virtual bool ReadFileSpan(void *data, uint32_t offset, uint32_t length);

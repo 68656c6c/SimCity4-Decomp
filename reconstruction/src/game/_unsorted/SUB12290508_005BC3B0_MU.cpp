@@ -3,7 +3,7 @@
 // function does with them; vector, matrix and transform classes as in the matched 0x005AE6E0, Transform as in 0x005A9150.
 // __forceinline: without any one of these marks cl leaves a call that the original expands.
 #include <algorithm>
-
+#include "cRZRefCount.h"
 
 extern float DAT_00b22d4c_005BC3B0;                                     // fill value of an unset vector component (see 0x005B2B50)
 
@@ -107,7 +107,7 @@ struct tAreaEffectDescription_005BC3B0
 	float sizeZ;                                                // +0x44
 };
 
-class cISC4VisualEffect_005BC3B0
+class cISC4ComponentEffect_005BC3B0
 {
 public:
 	virtual bool Start(int transition);
@@ -115,14 +115,7 @@ public:
 	virtual bool IsStarted();
 	virtual void SetTransforms(const cS3DTransform_005BC3B0 &local, const cS3DTransform_005BC3B0 &parent);
 };
-class cRZRefCount
-{
-public:
-	virtual ~cRZRefCount();
-	int mRefCount;
-};
-
-class cAreaEffect_005BC3B0 : public cISC4VisualEffect_005BC3B0, public cRZRefCount
+class cAreaEffect_005BC3B0 : public cISC4ComponentEffect_005BC3B0, public cRZRefCount
 {
 public:
 	virtual void SetTransforms(const cS3DTransform_005BC3B0 &local, const cS3DTransform_005BC3B0 &parent);

@@ -1,7 +1,7 @@
 // flags: o1
 // The image codec front end (name inferred from the class id A2FFB5D3): a
 // cIGZUnknown-style interface of load/save entry points taking a file or a
-// path, an image surface and a rectangle, plus a cBase97564D sub-object at
+// path, an image surface and a rectangle, plus a cGZPersistResourceFactory sub-object at
 // +4 (shared base of the director-created classes). It drives the two small
 // Gimex wrapper classes of w8_img.cpp (clsids 2A316C02 and CA316C55).
 #include <string.h>
@@ -10,13 +10,12 @@
 #include "cIGZString.h"
 #include "models/RZSysServPtr.h"
 #include "cIGZCOM.h"
+#include "cIGimexCodec.h"
+#include "GSurfInfo.h"
+#include "cGZPersistResourceFactory.h"
+#include "cIGimexFile.h"
 
 cIGZCOM *GZCOM();   // 0x0090DDF1
-
-struct GRect { int left, top, right, bottom; };
-
-// a pixel surface
-struct GSurfInfo { int format; int a; };
 
 class cIGimexSurface : public cIGZUnknown
 {
@@ -47,18 +46,6 @@ public:
 	virtual void M33();
 	virtual char *GetBits();
 	virtual unsigned GetStride();
-};
-
-// a file (the original passes a cRZFile)
-class cIGimexFile
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Open(uint32_t access, uint32_t create, uint32_t share);
-	virtual bool IsOpen();
-	virtual bool Close();
 };
 
 class cRZFile : public cIGimexFile
@@ -112,7 +99,6 @@ public:
 	virtual bool CreateSurface(cIGimexSurface **out);
 };
 
-
 extern cIGimexFileService *gGimexFileService;         // 0x00B62594
 extern cIGimexSurfaceService *gGimexSurfaceService;   // 0x00B62598
 
@@ -130,50 +116,7 @@ public:
 	virtual bool SetImage(cIGimexFile *img);
 };
 
-// the shared base at +4
-class cBase97564D : public cIGZUnknown
-{
-public:
-	cBase97564D();   // 0x0097564D
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Unknown03();
-	virtual void Unknown04();
-	virtual void Unknown05();
-	virtual void Unknown06();
-	virtual ~cBase97564D();   // 0x00975428
-	virtual void Unknown08();
-	virtual void Unknown09() = 0;
-	virtual void Unknown10() = 0;
-	virtual void Unknown11() = 0;
-protected:
-	uint8_t data[0x10 - 4];
-};
-
-// the codec interface (primary base, vtable 0x00ACE4B0 while constructing)
-class cIGimexCodec : public cIGZUnknown
-{
-public:
-	virtual bool M03(cIGimexFile *file, int kind, cIGimexSurface *surf, unsigned y) = 0;
-	virtual bool M04(const cIGZString &name, cIGimexSurface **outSurf, unsigned c) = 0;
-	virtual bool M05(const cIGZString &name, cIGimexSurface *surf, unsigned c) = 0;
-	virtual bool M06(cIGimexFile *file, int kind, cIGimexSurface *surf, unsigned y) = 0;
-	virtual bool M07(cIGimexFile *file, int kind, cIGimexSurface *surf, const GRect *rect, unsigned e) = 0;
-	virtual bool M08(const cIGZString &name, cIGimexSurface *surf, unsigned c) = 0;
-	virtual bool M09(const cIGZString &name, cIGimexSurface *surf, const GRect *rect, unsigned d) = 0;
-	virtual bool M10(cIGimexFile *file, int kind, cIGimexSurface **outSurf, unsigned d) = 0;
-	virtual bool M11(const cIGZString &name, int kind, cIGimexSurface *surf, unsigned d) = 0;
-	virtual bool M12(const cIGZString &name, int kind, cIGimexSurface **outSurf, unsigned d) = 0;
-	virtual bool M13(cIGimexFile *file, int kind, cIGimexSurface *surf, unsigned y) = 0;
-	virtual bool M14(cIGimexFile *file, int kind, cIGimexSurface **outSurf, unsigned d) = 0;
-	virtual bool M15(const cIGZString &name, cIGimexDir *dir, int kind, cIGimexSurface *surf, unsigned e) = 0;
-	virtual bool M16(const cIGZString &name, cIGimexDir *dir, int kind, cIGimexSurface *surf, const GRect *rect, unsigned f) = 0;
-	virtual bool M17(cIGimexFile *file, int kind, cIGimexSurface *surf, unsigned d) = 0;
-	virtual bool M18(cIGimexFile *file, int kind, cIGimexSurface *surf, const GRect *rect, unsigned e) = 0;
-};
-
-class cClassA2FFB5D3 : public cIGimexCodec, public cBase97564D
+class cClassA2FFB5D3 : public cIGimexCodec, public cGZPersistResourceFactory
 {
 public:
 	cClassA2FFB5D3();

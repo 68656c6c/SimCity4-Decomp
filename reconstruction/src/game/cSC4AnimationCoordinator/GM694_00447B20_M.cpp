@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 00447B20
 typedef unsigned int uint;
 typedef unsigned char uchar;
@@ -7,16 +8,15 @@ typedef unsigned char uchar;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Ref { virtual void v0(); virtual void AddRef(); virtual void Release(); };
 extern int PTR_FUN_00a86640, PTR_FUN_00a86628, PTR_FUN_00a86674, PTR_FUN_00a8665c;
 struct FBase { void* v0; void* v1; int n; FBase(); };
 struct F1 : FBase { F1() { v0 = &PTR_FUN_00a86640; v1 = &PTR_FUN_00a86628; } };
 struct F2 : FBase { F2() { v0 = &PTR_FUN_00a86674; v1 = &PTR_FUN_00a8665c; } };
-Ref* FUN_00602600();
-extern Ref* DAT_00b43d0c;
-extern Ref* DAT_00b43da0;
-extern Ref* DAT_00b43d64;
-extern Ref* DAT_00b43d08;
+cIGZUnknown* FUN_00602600();
+extern cIGZUnknown* DAT_00b43d0c;
+extern cIGZUnknown* DAT_00b43da0;
+extern cIGZUnknown* DAT_00b43d64;
+extern cIGZUnknown* DAT_00b43d08;
 struct Disp { V4 V1 virtual void Sub(void*, uint); };
 extern Disp* DAT_00b43ccc;
 struct App { char pad_0xad[0xc]; int f0c; };
@@ -32,9 +32,9 @@ struct RowVec { Row* b; Row* e; Row* c; void Resize(int, RowTmp*); };
 struct Rc { int a, b, c, d; };
 void FUN_00446ce0(void*, void*, char*);
 void FUN_0090cf63(void*);
-__forceinline void AutoSet(Ref*& dst, Ref* src)
+__forceinline void AutoSet(cIGZUnknown*& dst, cIGZUnknown* src)
 {
-    Ref* old = dst;
+    cIGZUnknown* old = dst;
     if (src != old)
     {
         if (src) src->AddRef();
@@ -46,7 +46,7 @@ struct cSC4AnimationCoordinator
 {
     char pad_u1[8];
     bool f08;
-    Ref* f0c; Ref* f10; Ref* f14; Ref* f18; Ref* f1c; Ref* f20; Ref* f24;
+    cIGZUnknown* f0c; cIGZUnknown* f10; cIGZUnknown* f14; cIGZUnknown* f18; cIGZUnknown* f1c; cIGZUnknown* f20; cIGZUnknown* f24;
     int f28;
     int f2c;
     char f30[0x10];
@@ -63,8 +63,8 @@ char cSC4AnimationCoordinator::Init()
 {
     if (!f08)
     {
-        AutoSet(f14, (Ref*)new F1);
-        AutoSet(f18, (Ref*)new F2);
+        AutoSet(f14, (cIGZUnknown*)new F1);
+        AutoSet(f18, (cIGZUnknown*)new F2);
         AutoSet(f0c, FUN_00602600());
         AutoSet(f10, DAT_00b43d0c);
         AutoSet(f1c, DAT_00b43da0);

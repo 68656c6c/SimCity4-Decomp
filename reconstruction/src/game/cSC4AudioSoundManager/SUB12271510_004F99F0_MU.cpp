@@ -1,12 +1,7 @@
 #include <list>
 #include "cRZAutoRefCount.h"
 #include "cISC4App.h"
-struct cIGZUnknownLike_004F99F0 {
-    virtual bool QueryInterface(unsigned iid, void **out);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-};
-struct FocusData_004F99F0 : cIGZUnknownLike_004F99F0 {   // TODO(layout): message payload; slot names guessed
+struct FocusData_004F99F0 : cIGZUnknown {   // TODO(layout): message payload; slot names guessed
     virtual void vfn_0x0c_004F99F0(); virtual void vfn_0x10_004F99F0(); virtual void vfn_0x14_004F99F0(); virtual void vfn_0x18_004F99F0();
     virtual void vfn_0x1c_004F99F0(); virtual void vfn_0x20_004F99F0();
     virtual int HasFocus();   // +0x24

@@ -2,14 +2,8 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include "gzcom.h"
 #include "cRZString.h"
-class cIGZUnknownRef_007ADC20 {
-public:
-    virtual void vfn_0x00_007ADC20();
-    virtual void AddRef();      // +0x04
-    virtual void Release();     // +0x08
-};
 // TODO(layout): regional city interface, only the slot used here
-class cISC4RegionalCity_007ADC20 : public cIGZUnknownRef_007ADC20 {
+class cISC4RegionalCity_007ADC20 : public cIGZUnknown {
 public:
     virtual void vfn_0x0c_007ADC20(); virtual void vfn_0x10_007ADC20(); virtual void vfn_0x14_007ADC20(); virtual void vfn_0x18_007ADC20();
     virtual void vfn_0x1c_007ADC20(); virtual void vfn_0x20(); virtual void vfn_0x24_007ADC20(); virtual void vfn_0x28_007ADC20();
@@ -26,7 +20,7 @@ class cIGZView3D_007ADC20 { public:
     virtual void vfn_0x10_007ADC20(); virtual void vfn_0x14_007ADC20(); virtual void vfn_0x18_007ADC20(); virtual void vfn_0x1c_007ADC20();
     virtual void vfn_0x20();
 };
-struct cLaunchState_007ADC20 { char pad_0x0[0x200]; cIGZUnknownRef_007ADC20 *pending; };   // TODO(layout)
+struct cLaunchState_007ADC20 { char pad_0x0[0x200]; cIGZUnknown *pending; };   // TODO(layout)
 class cISC4AppRegion_007ADC20 { public:
     virtual void vfn_0x00_007ADC20(); virtual void vfn_0x04_007ADC20(); virtual void vfn_0x08_007ADC20(); virtual void vfn_0x0c_007ADC20();
     virtual void vfn_0x10_007ADC20(); virtual void vfn_0x14_007ADC20();
@@ -44,7 +38,7 @@ class cISC4AppRegion_007ADC20 { public:
     virtual cLaunchState_007ADC20 *GetLaunchState();   // +0x9c
 };
 extern cISC4AppRegion_007ADC20 *DAT_00b43c94_007ADC20;
-class cSC4WinRegionScreen_007ADC20 : public cIGZUnknownRef_007ADC20 {
+class cSC4WinRegionScreen_007ADC20 : public cIGZUnknown {
 public:
     void SetUserPreferencesToCurrentPosition_007ADC20();   // 0x007AC2D0
     bool LaunchRegionalCity(cRegionalCityRef_007ADC20 &city);
@@ -71,8 +65,8 @@ bool cSC4WinRegionScreen_007ADC20::LaunchRegionalCity(cRegionalCityRef_007ADC20 
         result = true;
     else
     {
-        cIGZUnknownRef_007ADC20 **pending = &app->GetLaunchState()->pending;
-        cIGZUnknownRef_007ADC20 *old = *pending;
+        cIGZUnknown **pending = &app->GetLaunchState()->pending;
+        cIGZUnknown *old = *pending;
         if (old) { *pending = 0; old->Release(); }
         result = app->LoadCity(city);
     }

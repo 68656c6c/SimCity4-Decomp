@@ -6,14 +6,7 @@
 #include "cRZString.h"
 #include "models/RZSysServPtr.h"
 #include "cIGZCOM.h"
-
-struct cBrowserString
-{
-	uint8_t data[0x14];
-	void Construct();   // 0x00578390
-	void Destroy() { reinterpret_cast<cRZString *>(this)->cRZString::~cRZString(); }
-	std::string &Str() { return *reinterpret_cast<std::string *>(data + 4); }
-};
+#include "cBrowserString.h"
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };

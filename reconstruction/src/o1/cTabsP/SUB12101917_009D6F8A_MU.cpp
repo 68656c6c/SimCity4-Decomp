@@ -85,12 +85,12 @@ struct cTabEntryP_009D6F8A
 struct cEntryListT_009D6F8A { void PushBackT_009D6F8A(const cTabEntryP_009D6F8A &e); void DtorT_009D6F8A(); };   // 0x9D7712 is the list dtor
 struct cAccListT_009D6F8A { void DtorT_009D6F8A(); };   // 0x96EDBC (list<cAccelItem*> base dtor)   // list<entry>::push_back, 0x009D7BFF (shared with other lists)
 class cTabsP_009D6F8A;
-class cTabsW_009D6F8A : public cGZWin
+class cGZWinFolderRow_009D6F8A : public cGZWin
 {
 public:
-	bool InitP_009D6F8A();                          // 0x009D6E93
-	bool PlotP_009D6F8A();                          // 0x009D72DD
-	bool MouseDownP_009D6F8A(int32_t x, int32_t y, uint32_t flags);   // 0x009D6F24
+	bool Init_009D6F8A();                          // 0x009D6E93
+	bool GZPaint_009D6F8A();                          // 0x009D72DD
+	bool GZOnMouseDownL_009D6F8A(int32_t x, int32_t y, uint32_t flags);   // 0x009D6F24
 	cIGZBuffer *objImg;                    // +0xD8
 	uint32_t halfW;                        // +0xDC
 	uint32_t height;                       // +0xE0
@@ -101,7 +101,7 @@ public:
 	int32_t tabCount;                      // +0xF4
 };
 
-class cTabsP_009D6F8A : public cIGZUnknown, public cTabsW_009D6F8A
+class cTabsP_009D6F8A : public cIGZUnknown, public cGZWinFolderRow_009D6F8A
 {
 public:
 	bool QIP_009D6F8A(uint32_t iid, void **out);    // 0x009D6BDF

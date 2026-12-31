@@ -1,18 +1,12 @@
-class cIUnknown_00438770
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
+#include "gzcom.h"
 
 struct tAutoPtr_00438770
 {
 	tAutoPtr_00438770() : object(0) {}
 	~tAutoPtr_00438770() { if (object) object->Release(); }
-	tAutoPtr_00438770 &operator=(cIUnknown_00438770 *other)
+	tAutoPtr_00438770 &operator=(cIGZUnknown *other)
 	{
-		cIUnknown_00438770 *old = object;
+		cIGZUnknown *old = object;
 		if (other != old)
 		{
 			if (other)
@@ -23,7 +17,7 @@ struct tAutoPtr_00438770
 		}
 		return *this;
 	}
-	cIUnknown_00438770 *object;
+	cIGZUnknown *object;
 };
 
 class cInputControl_00438770

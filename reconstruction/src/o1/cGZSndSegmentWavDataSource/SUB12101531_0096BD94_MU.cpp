@@ -3,19 +3,10 @@
 // (0x0096BD94) and destructor (0x0096BC5C, deleting 0x0096BDE7).
 #include <string.h>
 #include "gzcom.h"
+#include "cIOut.h"
+#include "cISink.h"
+#include "cStmBase.h"
 void RZMemSet_0096BD94(void *dst, unsigned char value, unsigned int count);   // 0x0090FFB1
-
-class cIOut_0096BD94 : public cIGZUnknown
-{
-public:
-	virtual void u3_0096BD94(); virtual void u4_0096BD94();
-	virtual void Sig5_0096BD94();    // +0x14
-};
-class cISink_0096BD94 : public cIGZUnknown
-{
-public:
-	virtual void u3_0096BD94();
-};
 
 template <class T> struct cRefHand_0096BD94
 {
@@ -41,14 +32,8 @@ template <class T> struct cRefHand2_0096BD94
 };
 
 struct cTri_0096BD94 { cTri_0096BD94(uint32_t a,uint32_t b,uint32_t c):x0c(a),x10(b),x14(c){} uint32_t x0c,x10,x14; };
-struct cStmBase_0096BD94
-{
-	cStmBase_0096BD94() : pad04_0096BD94(0), flag8_0096BD94(0) {}
-	uint32_t pad04_0096BD94;
-	uint32_t flag8_0096BD94;                      // +8
-};
 
-class cStmX_0096BD94 : public cStmBase_0096BD94
+class cStmX_0096BD94 : public cStmBase
 {
 public:
 	cStmX_0096BD94(uint32_t a, uint32_t b, uint32_t c);   // 0x0096BD94
@@ -72,8 +57,8 @@ public:
 	virtual void v22_0096BD94();
 
 	cTri_0096BD94 t;             // +0xC..+0x14
-	cRefHand_0096BD94<cISink_0096BD94> sink;               // +0x18
-	cRefHand2_0096BD94<cIOut_0096BD94> out;                // +0x1C
+	cRefHand_0096BD94<cISink> sink;               // +0x18
+	cRefHand2_0096BD94<cIOut> out;                // +0x1C
 	bool f20;
 	bool f21_0096BD94;
 	uint8_t pad22[2];

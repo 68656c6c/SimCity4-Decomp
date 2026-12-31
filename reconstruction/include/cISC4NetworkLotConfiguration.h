@@ -6,7 +6,7 @@
 #include "gzcom.h"
 
 class cIGZString;
-class cSC4LotConfigurationObject;
+struct cSC4LotConfigurationObject;
 
 class cISC4NetworkLotConfiguration : public cIGZUnknown
 {

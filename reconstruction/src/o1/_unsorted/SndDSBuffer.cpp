@@ -70,15 +70,9 @@ struct SV
 	bool Pause();
 	void UpdateState();
 };
-struct cIGZUnknownLike
-{
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 struct SV3
 {
-	bool Attach(cIGZUnknownLike *o);
+	bool Attach(cIGZUnknown *o);
 	bool Detach();
 };
 struct SV4
@@ -330,9 +324,9 @@ bool SV4::Ready()
 }
 
 #pragma code_seg(".text$00876EE6")
-bool SV3::Attach(cIGZUnknownLike *o)
+bool SV3::Attach(cIGZUnknown *o)
 {
-	FLD(cIGZUnknownLike *, 0x64) = o;
+	FLD(cIGZUnknown *, 0x64) = o;
 	o->AddRef();
 	SV *b = (SV *)((char *)this - 0x14);
 	((char *)b)[0x4C] = 1;
@@ -343,10 +337,10 @@ bool SV3::Attach(cIGZUnknownLike *o)
 #pragma code_seg(".text$00876F07")
 bool SV3::Detach()
 {
-	if (FLD(cIGZUnknownLike *, 0x64))
+	if (FLD(cIGZUnknown *, 0x64))
 	{
-		FLD(cIGZUnknownLike *, 0x64)->Release();
-		FLD(cIGZUnknownLike *, 0x64) = 0;
+		FLD(cIGZUnknown *, 0x64)->Release();
+		FLD(cIGZUnknown *, 0x64) = 0;
 	}
 	SV *b = (SV *)((char *)this - 0x14);
 	((char *)b)[0x4C] = 0;

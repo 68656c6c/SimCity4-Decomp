@@ -1,14 +1,8 @@
 // cSC4CellRegion: a rectangle of city cells and one bit for each of them.
 #include <algorithm>
+#include "cCellRect.h"
 typedef unsigned int uint32_t;
 typedef int int32_t;
-
-struct cCellRect_005C5140
-{
-	cCellRect_005C5140(const int32_t &l, const int32_t &t, const int32_t &r, const int32_t &b) : left(l), top(t), right(r), bottom(b) {}
-
-	int32_t left, top, right, bottom;
-};
 
 template <class T> class cRZCellMap_005C5140;
 template <> class cRZCellMap_005C5140<bool>
@@ -87,18 +81,18 @@ private:
 class cSC4CellRegion_005C5140
 {
 public:
-	void AddRect(const cCellRect_005C5140 &cells, bool value);
+	void AddRect(const cCellRect &cells, bool value);
 
 private:
-	cCellRect_005C5140 mBounds;
+	cCellRect mBounds;
 	cRZCellMap_005C5140<bool> mCells;                  // +0x10
 };
 
 #pragma code_seg(".text$005C5140")
 // Grows the region to include the given cells and sets or clears all of them.
-void cSC4CellRegion_005C5140::AddRect(const cCellRect_005C5140 &cells, bool value)
+void cSC4CellRegion_005C5140::AddRect(const cCellRect &cells, bool value)
 {
-	cCellRect_005C5140 bounds(std::min(cells.left, mBounds.left), std::min(cells.top, mBounds.top),
+	cCellRect bounds(std::min(cells.left, mBounds.left), std::min(cells.top, mBounds.top),
 		std::max(cells.right, mBounds.right), std::max(cells.bottom, mBounds.bottom));
 	if (bounds.left != mBounds.left || bounds.top != mBounds.top || bounds.right != mBounds.right || bounds.bottom != mBounds.bottom)
 	{

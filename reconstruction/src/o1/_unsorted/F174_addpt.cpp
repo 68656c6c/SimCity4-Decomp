@@ -3,11 +3,8 @@
 #include <setjmp.h>
 #include <string.h>
 #pragma intrinsic(memset)
+#include "tsiMemObject.h"
 typedef unsigned long uint32;
-struct tsiMemObject {
-	uint32 stamp1; long numPointers; long maxPointers; void **base; jmp_buf env;
-	void *cache[7]; unsigned long cacheSize[7]; int cacheInUse[7]; long nextSlot; uint32 stamp2; uint32 stamp3;
-};
 void tsi_DeAllocMem(tsiMemObject *t, void *p);
 
 struct GlyphP {

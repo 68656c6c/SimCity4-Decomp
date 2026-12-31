@@ -17,37 +17,17 @@
 #include "cIGZIStream.h"
 #include "cIGZOStream.h"
 #include "cIGZSystemService.h"
+#include "cIGZCmdLine.h"
+#include "cRZCmdLine.h"
+#include "cRZCOMDllDirector.h"
+#include "cRZCriticalSection.h"
 // (cRZAutoRefCount.h, with the copy constructor the original has)
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 
 class cIGZDebugStream;
-class cIGZFrameworkHooks : public cIGZUnknown
-{
-public:
-	virtual bool PreFrameworkInit() = 0;
-	virtual bool PreAppInit() = 0;
-	virtual bool PostAppInit() = 0;
-	virtual bool PreAppShutdown() = 0;
-	virtual bool PostAppShutdown() = 0;
-	virtual bool PostSystemServiceShutdown() = 0;
-	virtual bool AbortiveQuit() = 0;
-	virtual bool OnInstall() = 0;
-};
 class cIGZUnknownEnumerator;
-class cRZCmdLine;
 class cRZExceptionNotification;
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();   // 0x00930B91
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
 
 enum FrameworkState
 {
@@ -262,20 +242,6 @@ protected:
 	int exitCode;                          // +0x144
 	HINSTANCE windowsInstance;             // +0x148
 	HWND mainHwnd;                         // +0x14C
-};
-
-// (the copy assignment is the implicit one, out of line at 0x0087AEA8)
-class cIGZCmdLine : public cIGZUnknown
-{
-};
-
-class cRZCmdLine : public cIGZCmdLine
-{
-protected:
-	uint32_t refCount;
-	std::vector<cRZString> arguments;
-	cRZString fullText;
-	cRZString emptyStr;
 };
 
 class cIGZUnknownEnumerator : public cIGZUnknown

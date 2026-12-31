@@ -1,6 +1,7 @@
 // flags: o1
 // Destructor body of the unnamed multiple-inheritance class (vtables 0xAD17A0/0xAD176C/0xAD1754) at 0x92AE01.
 #include "gzcom.h"
+#include "sNodeF83.h"
 
 struct TreeEF83 { void Dtor(); };    // 0x0092ADC9
 struct TreeFF83 { void Dtor(); };    // 0x0092A28F
@@ -32,7 +33,6 @@ void cMiF83::Dtor()
 }
 #pragma code_seg()
 
-struct sNodeF83 { unsigned color; sNodeF83 *parent, *left, *right; unsigned key; };
 sNodeF83 *__cdecl TreeNextF83(sNodeF83 *n);   // 0x0040D4C0
 struct UVecF83 { void PushBack(const unsigned &x); };   // 0x0092A562
 struct cKeysF83

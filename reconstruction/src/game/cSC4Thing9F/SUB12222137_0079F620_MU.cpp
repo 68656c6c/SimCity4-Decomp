@@ -1,37 +1,6 @@
 #include <vector>
 #include "cS3DMatrix3.h"
-
-// changeFlags_0079F620: 1 = translated, 2 = scaled
-struct cS3DTransform_0079F620
-{
-	unsigned char changeCount_0079F620;
-	unsigned char changeFlags_0079F620;
-	cS3DMatrix3 rotation;    // +0x04
-	cS3DVector3 position;    // +0x28
-	float scale;             // +0x34
-	cS3DTransform_0079F620() : changeCount_0079F620(0), changeFlags_0079F620(0) { SetIdentity(); }
-	void SetIdentity()
-	{
-		rotation.SetIdentity();
-		scale = 1.0f;
-		position = cS3DVector3(0.0f, 0.0f, 0.0f);
-		changeFlags_0079F620 = 0;
-		changeCount_0079F620 = 0;
-	}
-	void SetPosition(const cS3DVector3 &newPosition)
-	{
-		position = newPosition;
-		changeFlags_0079F620 |= 1;
-		++changeCount_0079F620;
-	}
-	void SetScale(float newScale)
-	{
-		scale = newScale;
-		if (newScale != 1.0f)
-			changeFlags_0079F620 |= 2;
-		++changeCount_0079F620;
-	}
-};
+#include "cS3DTransform.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -67,7 +36,7 @@ public:
 	virtual unsigned int Release();
 	virtual void SetVisible(int state);                       // +0x0C
 	virtual void vfn_0x10_0079F620(); virtual void vfn_0x14_0079F620(); virtual void vfn_0x18_0079F620(); virtual void vfn_0x1C_0079F620();
-	virtual void SetTransform(const cS3DTransform_0079F620 &transform);   // +0x20
+	virtual void SetTransform(const cS3DTransform &transform);   // +0x20
 };
 struct cResourceKey_0079F620 { unsigned int type, group, instance; };
 class cISceneModelManager_0079F620
@@ -106,7 +75,7 @@ void cModelPlacer_0079F620::PlaceModel(cPlacedModel_0079F620 *placed)
 	if (ModelManager_0079F620()->CreateModel(mModelKeys[0], &model.p))
 	{
 		cS3DVector3 position(placed->position);
-		cS3DTransform_0079F620 transform;
+		cS3DTransform transform;
 		transform.SetPosition(position);
 		transform.SetScale(placed->halfScale + placed->halfScale);
 		model->SetTransform(transform);

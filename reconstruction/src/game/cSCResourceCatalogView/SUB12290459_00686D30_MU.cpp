@@ -12,17 +12,8 @@
 #include "cIGZWin.h"
 #include "cIGZWinBtn.h"
 #include "cIGZWinMgr.h"
+#include "cGZWin.h"
 
-class cGZWin : public cIGZWin
-{
-public:
-	virtual bool Init();                    // 0x0099C2C3
-	bool IsInitialized();                   // 0x0099BC31
-protected:
-	cIGZWinMgr *winMgr;                     // +0x04
-private:
-	char pad_0x08[0xD8 - 0x08];
-};
 class cIGZWinText
 {
 public:

@@ -10,6 +10,9 @@
 #include "cISC4EffectsManager.h"
 
 #include "cRZAutoRefCount.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
+#include "cISTETerrain.h"
 
 template <class T> struct SC4Rect_004C1740
 {
@@ -95,25 +98,10 @@ private:
 	cRZCellMapBool_004C1740 mCells;
 };
 
-class cISCPropertyHolder_004C1740 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_004C1740(); virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740();
-	virtual void vfn_0x1C_004C1740(); virtual void vfn_0x20_004C1740();
-	virtual void *GetProperty(uint32_t property);   // +0x24
-};
-
-class cISC4Occupant_004C1740 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_004C1740(); virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740();
-	virtual cISCPropertyHolder_004C1740 *AsPropertyHolder();   // +0x18
-};
-
 class cISC4Lot_004C1740 : public cIGZUnknown
 {
 public:
-	virtual cISC4Occupant_004C1740 *AsPropertyHolder();   // +0x0C
+	virtual cISC4Occupant *AsPropertyHolder();   // +0x0C
 };
 
 class cISC4LotOccupant_004C1740 : public cIGZUnknown
@@ -150,7 +138,7 @@ public:
 	virtual void vfn_0x78_004C1740(); virtual void vfn_0x7C_004C1740(); virtual void vfn_0x80_004C1740(); virtual void vfn_0x84_004C1740();
 	virtual void vfn_0x88_004C1740(); virtual void vfn_0x8C_004C1740(); virtual void vfn_0x90_004C1740(); virtual void vfn_0x94_004C1740();
 	virtual void vfn_0x98_004C1740(); virtual void vfn_0x9C_004C1740();
-	virtual void SetTarget(cISC4Occupant_004C1740 *occupant);   // +0xA0
+	virtual void SetTarget(cISC4Occupant *occupant);   // +0xA0
 };
 
 void *AllocateOccupant_004C1740(uint32_t size);   // 0x005E55E0
@@ -235,40 +223,12 @@ public:
 	virtual cISC4TutorialArea_004C1740 *GetArea();   // +0x28
 };
 
-class cISTETerrain_004C1740
-{
-public:
-	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
-	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740();
-	virtual float GetCellSize_004C1740();   // +0x18
-	virtual int CellCountX_004C1740();   // +0x1C
-	virtual int CellCountZ_004C1740();   // +0x20
-};
-
-class cISC4NetworkOccupant_004C1740 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_004C1740(); virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740();
-	virtual void vfn_0x1C_004C1740(); virtual void vfn_0x20_004C1740(); virtual void vfn_0x24_004C1740(); virtual void vfn_0x28_004C1740();
-	virtual void vfn_0x2C_004C1740();
-	virtual uint32_t GetNetworkFlag();   // +0x30
-	virtual void vfn_0x34_004C1740(); virtual void vfn_0x38_004C1740(); virtual void vfn_0x3C_004C1740(); virtual void vfn_0x40_004C1740();
-	virtual void vfn_0x44_004C1740(); virtual void vfn_0x48_004C1740(); virtual void vfn_0x4C_004C1740(); virtual void vfn_0x50_004C1740();
-	virtual void vfn_0x54_004C1740();
-	virtual bool IsOfType(int network);   // +0x58
-	virtual void vfn_0x5C_004C1740(); virtual void vfn_0x60_004C1740(); virtual void vfn_0x64_004C1740(); virtual void vfn_0x68_004C1740();
-	virtual void vfn_0x6C_004C1740(); virtual void vfn_0x70_004C1740(); virtual void vfn_0x74_004C1740(); virtual void vfn_0x78_004C1740();
-	virtual void vfn_0x7C_004C1740(); virtual void vfn_0x80_004C1740(); virtual void vfn_0x84_004C1740(); virtual void vfn_0x88_004C1740();
-	virtual void vfn_0x8C_004C1740(); virtual void vfn_0x90_004C1740(); virtual void vfn_0x94_004C1740();
-	virtual uint32_t GetEdgeTypesFlag(int network);   // +0x98
-};
-
 class cISC4NetworkManager_004C1740
 {
 public:
 	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
 	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740(); virtual void vfn_0x1C_004C1740();
-	virtual cISC4NetworkOccupant_004C1740 *GetOccupant(int cellX, int cellZ, int networks, int flag);   // +0x20
+	virtual cISC4NetworkOccupant *GetOccupant(int cellX, int cellZ, int networks, int flag);   // +0x20
 };
 
 class cISC4OccupantManager_004C1740
@@ -348,7 +308,7 @@ public:
 	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
 	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740(); virtual void vfn_0x1C_004C1740();
 	virtual void vfn_0x20_004C1740();
-	virtual bool Accepts(cISC4Occupant_004C1740 *occupant);   // +0x24
+	virtual bool Accepts(cISC4Occupant *occupant);   // +0x24
 };
 cISC4DispatchFilter_004C1740 *GetDispatchFilter_004C1740();   // 0x00602680
 
@@ -386,7 +346,7 @@ extern cISC4LotManager_004C1740 *gpLotManager_004C1740;                  // 0x00
 extern cISC4EffectOccupantManager_004C1740 *gpEffectOccupants_004C1740;  // 0x00B43D0C
 extern cISC4ZoneManager_004C1740 *gpZoneManager_004C1740;                // 0x00B43D14
 extern cISC4EffectsManager *gpEffectsManager_004C1740;          // 0x00B43D1C
-extern cISTETerrain_004C1740 *gpTerrain_004C1740;                        // 0x00B43CF4
+extern cISTETerrain *gpTerrain_004C1740;                        // 0x00B43CF4
 extern cISC4NetworkManager_004C1740 *gpNetworkManager_004C1740;          // 0x00B43D54
 extern const uint32_t kNetworkLotIDs_004C1740[];                // 0x00A90650
 extern cISC4BudgetSimulator *gpBudgetSimulator_004C1740;        // 0x00B43D64
@@ -408,7 +368,7 @@ private:
 	void CreatePreview_004C1740();    // 0x004C0680
 	bool IsNetworkClear_004C1740(const tCellRect_004C1740 &cells, int maxDepth, int network);   // 0x004BF6B0
 	bool GetClearingCost_004C1740(cISC4LotConfiguration_004C1740 *configuration, const cS3DVector3_004C1740 &position, int orientation, const tCellRect_004C1740 &cells, int64_t &cost);   // 0x004BEAB0
-	void PlaySoundFor_004C1740(cISC4Occupant_004C1740 *occupant);   // 0x004BE150
+	void PlaySoundFor_004C1740(cISC4Occupant *occupant);   // 0x004BE150
 
 	char pad_0x00[0x30];
 	uint32_t mLotID;                                      // +0x30
@@ -449,7 +409,7 @@ inline __declspec(noinline) bool cSC4ViewInputControlPlaceLot_004C1740::FindNetw
 	gpCity_004C1740->CellCenterToPosition(cellX, cellZ, center_004C1740.x, center_004C1740.z);
 	cells.Set(cellX, cellZ, cellX, cellZ + 1);
 	center_004C1740.z += 8.0f;
-	cISC4NetworkOccupant_004C1740 *occupant = gpNetworkManager_004C1740->GetOccupant(cellX, cellZ, 0x1045, 1);
+	cISC4NetworkOccupant *occupant = gpNetworkManager_004C1740->GetOccupant(cellX, cellZ, 0x1045, 1);
 	if (!occupant)
 		return false;
 	if (occupant->IsOfType(0))
@@ -692,7 +652,7 @@ bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 
 				if (placed)
 				{
 					cISC4Lot_004C1740 *placedLot = lot->AsLot();
-					cISCPropertyHolder_004C1740 *properties = placedLot->AsPropertyHolder()->AsPropertyHolder();
+					cISCPropertyHolder *properties = placedLot->AsPropertyHolder()->AsPropertyHolder();
 					if (!isFree)
 						budget->WithdrawFunds(cost);
 					PlaySoundFor_004C1740(placedLot->AsPropertyHolder());

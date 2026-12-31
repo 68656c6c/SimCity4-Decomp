@@ -35,7 +35,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -49,11 +48,18 @@ public:
 
 #include <string>
 #include <algorithm>
+#include "cFileListColumn.h"
+#include "cAllocTemp.h"
+#include "cBrowserEntryB.h"
+#include "cFileBrowserFieldM.h"
+#include "cFilterSetVec2.h"
+#include "cIGZWinFileBrowser.h"
+#include "cRZDirectory.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinFileBrowser_009A330C (name from the Mac build symbols; interface ID
-// 0x3AA52E64 = cIGZWinFileBrowser_009A330C): a file-chooser window. Like cGZWinBtn the
-// interface is the FIRST base (cIGZWinFileBrowser_009A330C at +0, cGZWin at +4, own
+// 0x3AA52E64 = cIGZWinFileBrowser): a file-chooser window. Like cGZWinBtn the
+// interface is the FIRST base (cIGZWinFileBrowser at +0, cGZWin at +4, own
 // members from +0xDC). cGZWin overrides are compiled with `this` at +4; the
 // interface side is named after the Mac symbols where the code agrees with
 // them (inferred), else numbered by vtable slot.
@@ -67,7 +73,7 @@ struct cRZStringView_009A330C
 };
 
 // (the interface's selection record, filled by slot 90)
-struct cGZFileBrowserSelection_009A330C
+struct cGZFileBrowserSelection
 {
 	uint32_t a;
 	uint32_t b;
@@ -83,134 +89,6 @@ struct cFilterSetVector_009A330C
 	int32_t Count_009A330C() const { return ((int32_t)(finish - start)) / 12; }
 };
 
-// (one column of the file list: 12 bytes)
-struct cFileListColumn_009A330C
-{
-	uint8_t visible;
-	int32_t order;
-	int32_t width;
-};
-
-// (the text settings of one field: 0x24 bytes; constructor 0x009A5BF2)
-struct cFileBrowserField_009A330C
-{
-	cIGZFont *font;
-	uint32_t colors[6];
-	uint8_t flag;
-	uint8_t alignment;
-	uint8_t pad[6];
-};
-
-class __declspec(novtable) cIGZWinFileBrowser_009A330C : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;                                     // 3
-	virtual void EndDialog_009A330C(uint32_t code) = 0;                           // 4
-	virtual void SetFlagBits_009A330C(uint32_t flag) = 0;                         // 5
-	virtual void SetFlagsAll_009A330C(uint32_t flags) = 0;                        // 6
-	virtual void ClearFlagBits_009A330C(uint32_t flag) = 0;                       // 7
-	virtual bool IsFlagBitSet_009A330C(uint32_t flag) = 0;                        // 8
-	virtual uint32_t GetFlagBits_009A330C() = 0;                                  // 9
-	virtual cIGZWin *GetChildControl_009A330C(uint32_t id) = 0;                   // 10
-	virtual void EnableChildControl_009A330C(uint32_t id, bool enable) = 0;       // 11
-	virtual void SetIconBuffer_009A330C(uint32_t index, cIGZBuffer *buffer) = 0;      // 12
-	virtual void SetButtonBuffer_009A330C(uint32_t index, cIGZBuffer *buffer) = 0;    // 13
-	virtual bool GetDirectoryTextA_009A330C(cIGZString *out) = 0;                 // 14 (same code as 16)
-	virtual bool Slot15(cIGZString *path) = 0;                           // 15 (ChangeDirectory?)
-	virtual bool GetDirectoryTextB_009A330C(cIGZString *out) = 0;                 // 16
-	virtual bool SetCurrentDirectoryLocation_009A330C(cIGZString *path) = 0;      // 17
-	virtual bool Slot18(cGZFileBrowserSelection_009A330C *out) = 0;                                 // 18
-	virtual bool Slot19(uint32_t a) = 0;                                 // 19
-	virtual bool Slot20(uint32_t index, cIGZString *name, cIGZUnknown **object, uint32_t *value, uint32_t filterIndex) = 0;   // 20
-	virtual bool Slot21(cIGZString *name, cIGZUnknown *object, uint32_t value, uint32_t filterIndex) = 0;   // 21
-	virtual bool Slot22(cIGZString *name, uint32_t filterIndex) = 0;                     // 22
-	virtual bool Slot23(cIGZString *name, uint32_t filterIndex) = 0;                     // 23
-	virtual bool Slot24(uint32_t value, uint32_t filterIndex) = 0;                     // 24
-	virtual bool Refresh_009A330C() = 0;                                          // 25
-	virtual bool SetCurrentFilterSet_009A330C(uint32_t index) = 0;                // 26
-	virtual bool GetDefaultSelection_009A330C(uint32_t *id, cIGZString *a, cIGZString *b) = 0;   // 27
-	virtual bool SetDefaultSelection_009A330C(uint32_t id, cIGZString *a, cIGZString *b) = 0;    // 28
-	virtual bool SetNewDirectoryName_009A330C(cIGZString *name) = 0;              // 29
-	virtual void Slot30_009A330C() = 0;                                           // 30
-	virtual bool Slot31(cIGZString *path) = 0;                                 // 31
-	virtual void Slot32() = 0;                                           // 32
-	virtual bool Slot33(cIGZString *path) = 0;                                 // 33
-	virtual bool GetFileSort_009A330C(uint32_t *column, uint32_t *direction) = 0;      // 34
-	virtual bool SetFileSort_009A330C(uint32_t column, uint32_t direction) = 0;        // 35
-	virtual bool GetDirectorySort_009A330C(uint32_t *direction) = 0;              // 36
-	virtual bool SetDirectorySort_009A330C(uint32_t direction) = 0;               // 37
-	virtual bool GetFileListLayout3_009A330C(uint32_t *a, uint32_t *b, uint32_t *c) = 0;   // 38
-	virtual bool GetFileListLayout2_009A330C(uint32_t *order, uint32_t *count) = 0;        // 39
-	virtual bool SetFileListLayout3_009A330C(uint32_t a, uint32_t b, uint32_t c) = 0;      // 40
-	virtual bool SetFileListLayout2_009A330C(uint32_t *order, uint32_t count) = 0;         // 41
-	virtual cIGZFont *GetNameFieldFont_009A330C() = 0;                            // 42
-	virtual uint32_t GetNameFieldColors_009A330C(int32_t index) = 0;              // 43
-	virtual int32_t GetNameFieldAlignment_009A330C() = 0;                         // 44
-	virtual bool SetNameFieldFont_009A330C(cIGZFont *font) = 0;                   // 45
-	virtual bool SetNameFieldColors_009A330C(int32_t index, uint32_t color) = 0;  // 46
-	virtual bool SetNameFieldAlignment_009A330C(int8_t alignment) = 0;            // 47
-	virtual cIGZFont *GetTypeFieldFont_009A330C() = 0;                            // 48
-	virtual uint32_t GetTypeFieldColors_009A330C(int32_t index) = 0;              // 49
-	virtual int32_t GetTypeFieldAlignment_009A330C() = 0;                         // 50
-	virtual bool SetTypeFieldFont_009A330C(cIGZFont *font) = 0;                   // 51
-	virtual bool SetTypeFieldColors_009A330C(int32_t index, uint32_t color) = 0;  // 52
-	virtual bool SetTypeFieldAlignment_009A330C(int8_t alignment) = 0;            // 53
-	virtual cIGZFont *GetDriveFieldFont_009A330C() = 0;                           // 54
-	virtual uint32_t GetDriveFieldColors_009A330C(int32_t index) = 0;             // 55
-	virtual int32_t GetDriveFieldAlignment_009A330C() = 0;                        // 56
-	virtual bool SetDriveFieldFont_009A330C(cIGZFont *font) = 0;                  // 57
-	virtual bool SetDriveFieldColors_009A330C(int32_t index, uint32_t color) = 0; // 58
-	virtual bool SetDriveFieldAlignment_009A330C(int8_t alignment) = 0;           // 59
-	virtual uint32_t GetIconColumnWidth_009A330C() = 0;                           // 60
-	virtual bool SetIconColumnWidth_009A330C(uint32_t width) = 0;                 // 61
-	virtual uint32_t GetTypeColumnWidth_009A330C() = 0;                           // 62
-	virtual bool SetTypeColumnWidth_009A330C(uint32_t width) = 0;                 // 63
-	virtual uint32_t GetRowHeight_009A330C() = 0;                                 // 64
-	virtual bool SetRowHeight_009A330C(uint32_t height) = 0;                      // 65
-	virtual bool GetLineGrid_009A330C(bool *enabled, uint32_t *color) = 0;        // 66
-	virtual bool SetLineGrid_009A330C(bool enabled, uint32_t color) = 0;          // 67
-	virtual bool GetColumnGrid_009A330C(bool *enabled, uint32_t *color) = 0;      // 68
-	virtual bool SetColumnGrid_009A330C(bool enabled, uint32_t color) = 0;        // 69
-	virtual bool GetHighlightColor_009A330C(uint32_t *a, uint32_t *b) = 0;        // 70
-	virtual bool SetHighlightColor_009A330C(uint32_t a, uint32_t b) = 0;          // 71
-	virtual bool GetGutters_009A330C(uint32_t *a, uint32_t *b, uint32_t *c) = 0;  // 72
-	virtual bool SetGutters_009A330C(uint32_t a, uint32_t b, uint32_t c) = 0;     // 73
-	virtual cIGZFont *GetDefaultFont_009A330C() = 0;                              // 74
-	virtual bool SetDefaultFont_009A330C(cIGZFont *font) = 0;                     // 75
-	virtual bool GetParentDirectoryText_009A330C(cIGZString *out) = 0;            // 76
-	virtual bool SetParentDirectoryText_009A330C(cIGZString *text) = 0;           // 77
-	virtual bool GetOutlineUse_009A330C() = 0;                                    // 78
-	virtual bool SetOutlineUse_009A330C(bool use) = 0;                            // 79
-	virtual uint32_t GetDriveListSize_009A330C() = 0;                             // 80
-	virtual bool SetDriveListSize_009A330C(uint32_t size) = 0;                    // 81
-	virtual uint32_t GetBackgroundColor_009A330C() = 0;                           // 82
-	virtual bool SetBackgroundColor_009A330C(uint32_t color) = 0;                 // 83
-	virtual cIGZBuffer *GetBackgroundImage_009A330C() = 0;                        // 84
-	virtual bool SetBackgroundImage_009A330C(cIGZBuffer *image) = 0;              // 85
-	virtual bool GetBackgroundTransparent_009A330C() = 0;                         // 86
-	virtual void SetBackgroundTransparent_009A330C(bool transparent) = 0;         // 87
-	virtual bool Slot88_009A330C() = 0;                                           // 88 (thunk to GZPaint)
-	virtual void FinalRelease_009A330C() = 0;                                     // 89
-	virtual bool GetSelectionInternal_009A330C(cGZFileBrowserSelection_009A330C *out) = 0; // 90
-	virtual void Slot91_009A330C() = 0;                                           // 91
-	virtual void Slot92_009A330C() = 0;                                           // 92
-	virtual bool Slot93() = 0;                                           // 93
-	virtual void Slot94_009A330C() = 0;                                           // 94
-	virtual bool Slot95_009A330C() = 0;                                           // 95
-	virtual void Slot96_009A330C() = 0;                                           // 96
-	virtual void Slot97_009A330C() = 0;                                           // 97
-	virtual void Slot98_009A330C() = 0;                                           // 98
-	virtual bool Slot99_009A330C() = 0;                                           // 99
-	virtual bool Slot100(uint32_t a) = 0;                                // 100
-	virtual bool Slot101_009A330C(uint32_t a) = 0;                                // 101
-	virtual bool Slot102_009A330C(uint32_t a) = 0;                                // 102
-	virtual bool Slot103_009A330C(uint32_t a) = 0;                                // 103
-	virtual bool Slot104_009A330C() = 0;                                          // 104
-	virtual bool Slot105_009A330C() = 0;                                          // 105
-	virtual bool LayoutControls_009A330C() = 0;                                   // 106
-};
-
-struct cAllocTemp_009A330C { cAllocTemp_009A330C() {} };
 void __cdecl RZSTLFree_009A330C(void *p);   // 0x0090CF63
 struct cPtrVec_009A330C
 {
@@ -230,48 +108,23 @@ struct cGutters3_009A330C
 	uint32_t &operator[](int i) { return v[i]; }
 	uint32_t v[3];
 };
-struct cFilterSetVec2_009A330C { cFilterSetVec2_009A330C() : start(0), finish(0), end(0) {} uint32_t start, finish, end; ~cFilterSetVec2_009A330C(); };   // 0x009965EE
 struct cStr20_009A330C { uint8_t d[0x14]; };
 struct cVec148_009A330C { cVec148_009A330C() : a(0), b(0), c(0) {} cStr20_009A330C *a, *b, *c; ~cVec148_009A330C(); void Resize(uint32_t n);   /* 0x005C87A0 */ int32_t Count_009A330C() const { return b - a; } };
 struct cDriveEntry_009A330C;
-struct cList158_009A330C { cList158_009A330C(const cAllocTemp_009A330C &a = cAllocTemp_009A330C()); uint32_t a; ~cList158_009A330C(); void PushBack_009A330C(cDriveEntry_009A330C *const &e);   /* 0x008F6E80 */ };   // ctor 0x0093F7EB
-struct cBrowserStringM_009A330C
-{
-	cBrowserStringM_009A330C() { Construct(); }
-	uint8_t data[0x14];
-	void Construct();   // 0x00578390
-};
-struct cBrowserEntryB_009A330C
-{
-	cBrowserEntryB_009A330C();    // 0x009A1F3C
-	~cBrowserEntryB_009A330C();   // 0x009A1F5B
-	uint32_t a, b;
-	cBrowserStringM_009A330C s1, s2, s3;
-};
-struct cFileBrowserFieldM_009A330C
-{
-	cFileBrowserFieldM_009A330C();   // 0x009A5BF2
-	cIGZFont *font;
-	uint32_t colors[6];
-	uint8_t flag;
-	uint8_t alignment;
-	uint8_t pad[6];
-};
 struct cBrowserEntryC_009A330C
 {
 	cBrowserEntryC_009A330C();    // 0x009A1F0F
 	uint32_t a;
 	cIGZUnknown *b;
-	cBrowserStringM_009A330C s1;   // +0x8
+	cBrowserStringM s1;   // +0x8
 	void *Destroy(uint32_t flag);   // 0x009A2E07 (the scalar deleting destructor)
 };
-typedef unsigned int u32_009A330C;
-struct cFSV2_009A330C : std::vector<std::vector<u32_009A330C> >
+struct cFSV2_009A330C : std::vector<std::vector<uint32_t> >
 {
 	void Resize1_009A330C(size_t n);   // 0x009A5A8A
 };
-struct cU32Vec_009A330C { u32_009A330C *s, *f, *e; u32_009A330C *Erase(u32_009A330C *it); /* 0x008D3333 */ void PushBack_009A330C(const u32_009A330C &x); /* 0x008FF785 (framework copy of vector<u32_009A330C>::push_back) */ };
-class cGZWinFileBrowser_009A330C : public cIGZWinFileBrowser_009A330C, public cGZWin
+struct cU32Vec_009A330C { uint32_t *s, *f, *e; uint32_t *Erase(uint32_t *it); /* 0x008D3333 */ void PushBack_009A330C(const uint32_t &x); /* 0x008FF785 (framework copy of vector<uint32_t>::push_back) */ };
+class cGZWinFileBrowser_009A330C : public cIGZWinFileBrowser, public cGZWin
 {
 public:
 	cGZWinFileBrowser_009A330C();
@@ -286,109 +139,109 @@ public:
 	virtual bool GZPaint();
 	virtual ~cGZWinFileBrowser_009A330C();
 	virtual cIGZWin *AsIGZWin();
-	virtual void EndDialog_009A330C(uint32_t code);
-	virtual void SetFlagBits_009A330C(uint32_t flag);
-	virtual void SetFlagsAll_009A330C(uint32_t flags);
-	virtual void ClearFlagBits_009A330C(uint32_t flag);
-	virtual bool IsFlagBitSet_009A330C(uint32_t flag);
-	virtual uint32_t GetFlagBits_009A330C();
-	virtual cIGZWin *GetChildControl_009A330C(uint32_t id);
-	virtual void EnableChildControl_009A330C(uint32_t id, bool enable);
-	virtual void SetIconBuffer_009A330C(uint32_t index, cIGZBuffer *buffer);
-	virtual void SetButtonBuffer_009A330C(uint32_t index, cIGZBuffer *buffer);
-	virtual bool GetDirectoryTextA_009A330C(cIGZString *out);
+	virtual void EndDialog(uint32_t code);
+	virtual void SetFlagBits(uint32_t flag);
+	virtual void SetFlagsAll(uint32_t flags);
+	virtual void ClearFlagBits(uint32_t flag);
+	virtual bool IsFlagBitSet(uint32_t flag);
+	virtual uint32_t GetFlagBits();
+	virtual cIGZWin *GetChildControl(uint32_t id);
+	virtual void EnableChildControl(uint32_t id, bool enable);
+	virtual void SetIconBuffer(uint32_t index, cIGZBuffer *buffer);
+	virtual void SetButtonBuffer(uint32_t index, cIGZBuffer *buffer);
+	virtual bool GetDirectoryTextA(cIGZString *out);
 	virtual bool Slot15(cIGZString *path);
-	virtual bool GetDirectoryTextB_009A330C(cIGZString *out);
-	virtual bool SetCurrentDirectoryLocation_009A330C(cIGZString *path);
-	virtual bool Slot18(cGZFileBrowserSelection_009A330C *out);
+	virtual bool GetDirectoryTextB(cIGZString *out);
+	virtual bool SetCurrentDirectoryLocation(cIGZString *path);
+	virtual bool Slot18(cGZFileBrowserSelection *out);
 	virtual bool Slot19(uint32_t a);
 	virtual bool Slot20(uint32_t index, cIGZString *name, cIGZUnknown **object, uint32_t *value, uint32_t filterIndex);
 	virtual bool Slot21(cIGZString *name, cIGZUnknown *object, uint32_t value, uint32_t filterIndex);
 	virtual bool Slot22(cIGZString *name, uint32_t filterIndex);
 	virtual bool Slot23(cIGZString *name, uint32_t filterIndex);
 	virtual bool Slot24(uint32_t value, uint32_t filterIndex);
-	virtual bool Refresh_009A330C();
-	virtual bool SetCurrentFilterSet_009A330C(uint32_t index);
-	virtual bool GetDefaultSelection_009A330C(uint32_t *id, cIGZString *a, cIGZString *b);
-	virtual bool SetDefaultSelection_009A330C(uint32_t id, cIGZString *a, cIGZString *b);
-	virtual bool SetNewDirectoryName_009A330C(cIGZString *name);
-	virtual void Slot30_009A330C();
+	virtual bool Refresh();
+	virtual bool SetCurrentFilterSet(uint32_t index);
+	virtual bool GetDefaultSelection(uint32_t *id, cIGZString *a, cIGZString *b);
+	virtual bool SetDefaultSelection(uint32_t id, cIGZString *a, cIGZString *b);
+	virtual bool SetNewDirectoryName(cIGZString *name);
+	virtual void Slot30();
 	virtual bool Slot31(cIGZString *path);
 	virtual void Slot32();
 	virtual bool Slot33(cIGZString *path);
-	virtual bool GetFileSort_009A330C(uint32_t *column, uint32_t *direction);
-	virtual bool SetFileSort_009A330C(uint32_t column, uint32_t direction);
-	virtual bool GetDirectorySort_009A330C(uint32_t *direction);
-	virtual bool SetDirectorySort_009A330C(uint32_t direction);
-	virtual bool GetFileListLayout3_009A330C(uint32_t *a, uint32_t *b, uint32_t *c);
-	virtual bool GetFileListLayout2_009A330C(uint32_t *order, uint32_t *count);
-	virtual bool SetFileListLayout3_009A330C(uint32_t a, uint32_t b, uint32_t c);
-	virtual bool SetFileListLayout2_009A330C(uint32_t *order, uint32_t count);
-	virtual cIGZFont *GetNameFieldFont_009A330C();
-	virtual uint32_t GetNameFieldColors_009A330C(int32_t index);
-	virtual int32_t GetNameFieldAlignment_009A330C();
-	virtual bool SetNameFieldFont_009A330C(cIGZFont *font);
-	virtual bool SetNameFieldColors_009A330C(int32_t index, uint32_t color);
-	virtual bool SetNameFieldAlignment_009A330C(int8_t alignment);
-	virtual cIGZFont *GetTypeFieldFont_009A330C();
-	virtual uint32_t GetTypeFieldColors_009A330C(int32_t index);
-	virtual int32_t GetTypeFieldAlignment_009A330C();
-	virtual bool SetTypeFieldFont_009A330C(cIGZFont *font);
-	virtual bool SetTypeFieldColors_009A330C(int32_t index, uint32_t color);
-	virtual bool SetTypeFieldAlignment_009A330C(int8_t alignment);
-	virtual cIGZFont *GetDriveFieldFont_009A330C();
-	virtual uint32_t GetDriveFieldColors_009A330C(int32_t index);
-	virtual int32_t GetDriveFieldAlignment_009A330C();
-	virtual bool SetDriveFieldFont_009A330C(cIGZFont *font);
-	virtual bool SetDriveFieldColors_009A330C(int32_t index, uint32_t color);
-	virtual bool SetDriveFieldAlignment_009A330C(int8_t alignment);
-	virtual uint32_t GetIconColumnWidth_009A330C();
-	virtual bool SetIconColumnWidth_009A330C(uint32_t width);
-	virtual uint32_t GetTypeColumnWidth_009A330C();
-	virtual bool SetTypeColumnWidth_009A330C(uint32_t width);
-	virtual uint32_t GetRowHeight_009A330C();
-	virtual bool SetRowHeight_009A330C(uint32_t height);
-	virtual bool GetLineGrid_009A330C(bool *enabled, uint32_t *color);
-	virtual bool SetLineGrid_009A330C(bool enabled, uint32_t color);
-	virtual bool GetColumnGrid_009A330C(bool *enabled, uint32_t *color);
-	virtual bool SetColumnGrid_009A330C(bool enabled, uint32_t color);
-	virtual bool GetHighlightColor_009A330C(uint32_t *a, uint32_t *b);
-	virtual bool SetHighlightColor_009A330C(uint32_t a, uint32_t b);
-	virtual bool GetGutters_009A330C(uint32_t *a, uint32_t *b, uint32_t *c);
-	virtual bool SetGutters_009A330C(uint32_t a, uint32_t b, uint32_t c);
-	virtual cIGZFont *GetDefaultFont_009A330C();
-	virtual bool SetDefaultFont_009A330C(cIGZFont *font);
-	virtual bool GetParentDirectoryText_009A330C(cIGZString *out);
-	virtual bool SetParentDirectoryText_009A330C(cIGZString *text);
-	virtual bool GetOutlineUse_009A330C();
-	virtual bool SetOutlineUse_009A330C(bool use);
-	virtual uint32_t GetDriveListSize_009A330C();
-	virtual bool SetDriveListSize_009A330C(uint32_t size);
-	virtual uint32_t GetBackgroundColor_009A330C();
-	virtual bool SetBackgroundColor_009A330C(uint32_t color);
-	virtual cIGZBuffer *GetBackgroundImage_009A330C();
-	virtual bool SetBackgroundImage_009A330C(cIGZBuffer *image);
-	virtual bool GetBackgroundTransparent_009A330C();
-	virtual void SetBackgroundTransparent_009A330C(bool transparent);
-	virtual bool Slot88_009A330C();
-	virtual void FinalRelease_009A330C();
-	virtual bool GetSelectionInternal_009A330C(cGZFileBrowserSelection_009A330C *out);
-	virtual void Slot91_009A330C();
-	virtual void Slot92_009A330C();
+	virtual bool GetFileSort(uint32_t *column, uint32_t *direction);
+	virtual bool SetFileSort(uint32_t column, uint32_t direction);
+	virtual bool GetDirectorySort(uint32_t *direction);
+	virtual bool SetDirectorySort(uint32_t direction);
+	virtual bool GetFileListLayout3(uint32_t *a, uint32_t *b, uint32_t *c);
+	virtual bool GetFileListLayout2(uint32_t *order, uint32_t *count);
+	virtual bool SetFileListLayout3(uint32_t a, uint32_t b, uint32_t c);
+	virtual bool SetFileListLayout2(uint32_t *order, uint32_t count);
+	virtual cIGZFont *GetNameFieldFont();
+	virtual uint32_t GetNameFieldColors(int32_t index);
+	virtual int32_t GetNameFieldAlignment();
+	virtual bool SetNameFieldFont(cIGZFont *font);
+	virtual bool SetNameFieldColors(int32_t index, uint32_t color);
+	virtual bool SetNameFieldAlignment(int8_t alignment);
+	virtual cIGZFont *GetTypeFieldFont();
+	virtual uint32_t GetTypeFieldColors(int32_t index);
+	virtual int32_t GetTypeFieldAlignment();
+	virtual bool SetTypeFieldFont(cIGZFont *font);
+	virtual bool SetTypeFieldColors(int32_t index, uint32_t color);
+	virtual bool SetTypeFieldAlignment(int8_t alignment);
+	virtual cIGZFont *GetDriveFieldFont();
+	virtual uint32_t GetDriveFieldColors(int32_t index);
+	virtual int32_t GetDriveFieldAlignment();
+	virtual bool SetDriveFieldFont(cIGZFont *font);
+	virtual bool SetDriveFieldColors(int32_t index, uint32_t color);
+	virtual bool SetDriveFieldAlignment(int8_t alignment);
+	virtual uint32_t GetIconColumnWidth();
+	virtual bool SetIconColumnWidth(uint32_t width);
+	virtual uint32_t GetTypeColumnWidth();
+	virtual bool SetTypeColumnWidth(uint32_t width);
+	virtual uint32_t GetRowHeight();
+	virtual bool SetRowHeight(uint32_t height);
+	virtual bool GetLineGrid(bool *enabled, uint32_t *color);
+	virtual bool SetLineGrid(bool enabled, uint32_t color);
+	virtual bool GetColumnGrid(bool *enabled, uint32_t *color);
+	virtual bool SetColumnGrid(bool enabled, uint32_t color);
+	virtual bool GetHighlightColor(uint32_t *a, uint32_t *b);
+	virtual bool SetHighlightColor(uint32_t a, uint32_t b);
+	virtual bool GetGutters(uint32_t *a, uint32_t *b, uint32_t *c);
+	virtual bool SetGutters(uint32_t a, uint32_t b, uint32_t c);
+	virtual cIGZFont *GetDefaultFont();
+	virtual bool SetDefaultFont(cIGZFont *font);
+	virtual bool GetParentDirectoryText(cIGZString *out);
+	virtual bool SetParentDirectoryText(cIGZString *text);
+	virtual bool GetOutlineUse();
+	virtual bool SetOutlineUse(bool use);
+	virtual uint32_t GetDriveListSize();
+	virtual bool SetDriveListSize(uint32_t size);
+	virtual uint32_t GetBackgroundColor();
+	virtual bool SetBackgroundColor(uint32_t color);
+	virtual cIGZBuffer *GetBackgroundImage();
+	virtual bool SetBackgroundImage(cIGZBuffer *image);
+	virtual bool GetBackgroundTransparent();
+	virtual void SetBackgroundTransparent(bool transparent);
+	virtual bool Slot88();
+	virtual void FinalRelease();
+	virtual bool GetSelectionInternal(cGZFileBrowserSelection *out);
+	virtual bool Slot91();
+	virtual void Slot92();
 	virtual bool Slot93();
-	virtual void Slot94_009A330C();
-	virtual bool Slot95_009A330C();
-	virtual void Slot96_009A330C();
-	virtual void Slot97_009A330C();
-	virtual void Slot98_009A330C();
-	virtual bool Slot99_009A330C();
+	virtual void Slot94();
+	virtual bool Slot95();
+	virtual void Slot96();
+	virtual void Slot97();
+	virtual void Slot98();
+	virtual bool Slot99();
 	virtual bool Slot100(uint32_t a);
-	virtual bool Slot101_009A330C(uint32_t a);
-	virtual bool Slot102_009A330C(uint32_t a);
-	virtual bool Slot103_009A330C(uint32_t a);
-	virtual bool Slot104_009A330C();
-	virtual bool Slot105_009A330C();
-	virtual bool LayoutControls_009A330C();
+	virtual bool Slot101(uint32_t a);
+	virtual bool Slot102(uint32_t a);
+	virtual bool Slot103(uint32_t a);
+	virtual bool Slot104();
+	virtual bool Slot105();
+	virtual bool LayoutControls();
 	bool ClearFilterSets_009A330C();   // 0x009A35F9
 	void SelectFirstDrive_009A330C();   // 0x009A32AB
 	bool GoToParentDirectory_009A330C();   // 0x009A2BC4
@@ -407,7 +260,7 @@ protected:
 	uint32_t fileSortDirection;            // +0x130
 	uint32_t directorySort;                // +0x134
 	void *compareFn;                       // +0x138
-	cFilterSetVec2_009A330C filterSets;             // +0x13C (a vector of 12-byte entries)
+	cFilterSetVec2 filterSets;             // +0x13C (a vector of 12-byte entries)
 	cVec148_009A330C vec148;                        // +0x148
 	uint32_t currentFilterSet;             // +0x154
 	std::list<cDriveEntry_009A330C *> list158;                      // +0x158 (std::list)
@@ -415,20 +268,20 @@ protected:
 	uint8_t pad15D[3];
 	uint32_t dialogFlags;                  // +0x160
 	uint32_t gutter0, gutter1, gutter2;    // +0x164
-	cBrowserStringM_009A330C currentDirectory;      // +0x170
-	cBrowserStringM_009A330C string184;             // +0x184
+	cBrowserStringM currentDirectory;      // +0x170
+	cBrowserStringM string184;             // +0x184
 	uint32_t selectionId;                  // +0x198
 	uint32_t unknown19C;                   // +0x19C
-	cBrowserStringM_009A330C defaultSelection;      // +0x1A0
+	cBrowserStringM defaultSelection;      // +0x1A0
 	cRZString parentDirectoryText;         // +0x1B4
 	cRZString newDirectoryName;            // +0x1C8
-	cFileListColumn_009A330C columns[6];            // +0x1DC
+	cFileListColumn columns[6];            // +0x1DC
 	uint32_t rowHeight;                    // +0x224
 	uint32_t columnCount;                  // +0x228
 	uint32_t unknown22C;                   // +0x22C
 	uint32_t driveListSize;                // +0x230
 	uint32_t unknown234;                   // +0x234
-	cFileBrowserFieldM_009A330C field0, field1, field2, field3;   // +0x238 (name, type, ?, drive)
+	cFileBrowserFieldM field0, field1, field2, field3;   // +0x238 (name, type, ?, drive)
 	cIGZFont *defaultFont;                 // +0x2C8
 	cIGZBuffer *iconBuffers[7];            // +0x2CC
 	uint32_t unknown2E8;                   // +0x2E8
@@ -445,10 +298,10 @@ protected:
 	uint32_t unknown318;                   // +0x318
 	uint8_t layoutDirty;                   // +0x31C
 	uint8_t pad31D[3];
-	cBrowserEntryB_009A330C selected;               // +0x320
+	cBrowserEntryB selected;               // +0x320
 };
 
-// (the window manager's slot 9: posts a message by type; used by EndDialog_009A330C)
+// (the window manager's slot 9: posts a message by type; used by EndDialog)
 class cIGZWinMgrPost_009A330C : public cIGZUnknown
 {
 public:
@@ -510,13 +363,6 @@ struct cDriveEntry_009A330C
 	cIGZBuffer *icon;
 	uint32_t extra;
 };
-class cRZDirectory_009A330C
-{
-public:
-	cRZDirectory_009A330C(const cRZString &path, bool a, bool b, bool c);   // 0x0091BD31
-	~cRZDirectory_009A330C();   // 0x0091B2F7
-	uint8_t data[0x34];
-};
 // The kinds EnumDrives_009A330C reports. The type and its names are inferred: with std::list<uint32_t> the list
 // ctor/dtor calls bind to other copies (0x0093F7EB, 0x0096EDBC), so the element is a distinct 4-byte type.
 enum eDriveKind_009A330C
@@ -531,7 +377,7 @@ void __cdecl EnumDrives_009A330C(std::list<cRZString> *names, std::list<eDriveKi
 #pragma code_seg(".text$009A330C")
 bool cGZWinFileBrowser_009A330C::Slot93()
 {
-	cRZDirectory_009A330C dir(cRZString(), false, false, false);
+	cRZDirectory dir(cRZString(), false, false, false);
 	std::list<cRZString> names;
 	std::list<eDriveKind_009A330C> types;
 	EnumDrives_009A330C(&names, &types);

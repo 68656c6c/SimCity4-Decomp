@@ -24,6 +24,7 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
+#include "cStrList.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -31,7 +32,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -85,15 +85,6 @@ public:
 	virtual uint32_t GetColorValue(uint32_t id) = 0;   // slot 32
 };
 cIGZDrawSvcC_009CF122 *RZGetDrawSvcC_009CF122();   // 0x00913C72
-
-struct cStrAlloc_009CF122 { cStrAlloc_009CF122() {} };
-struct cStrList_009CF122
-{
-	cStrList_009CF122(const cStrAlloc_009CF122 &alloc = cStrAlloc_009CF122());   // 0x0043AEF0 (a list of cRZString)
-	~cStrList_009CF122();   // 0x0043AF20
-	void *node;
-};
-struct cStrNode_009CF122 { cStrNode_009CF122 *next; cStrNode_009CF122 *prev; };
 
 void __cdecl ComboDrawArrow_009CF122(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, uint32_t a, uint32_t b);   // 0x008D9900
 class cGZWinTextEditX_009CF122
@@ -295,7 +286,7 @@ public:
 
 protected:
 	uint32_t flags;                // +0xDC
-	cStrList_009CF122 stringList;           // +0xE0 (the std::list of strings)
+	cStrList stringList;           // +0xE0 (the std::list of strings)
 	int32_t selection;             // +0xE4
 	bool locked;                   // +0xE8
 	uint8_t pad1[3];

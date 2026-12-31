@@ -162,7 +162,7 @@ public:
 // helper objects owned by the driver
 class cGDriver;
 class IDirect3D7;
-class cDevState
+class cPrimitiveManager
 {
 public:
 	virtual long QueryInterfaceDS(uint32_t, void **);
@@ -416,13 +416,13 @@ public:
 	virtual ~cGDriver();
 	virtual uint32_t Destroy();
 	virtual bool ClearBufferRegions();
-	void BeginSceneIfReady();   // 0x008871C0
-	void EndSceneIfActive();   // 0x00887260
+	void BeginScene();   // 0x008871C0
+	void EndScene();   // 0x00887260
 	void InitRenderStates();   // 0x008872A0
 
 protected:
 	cRZAutoRefCount<cTexMgr> texMgr;   // +0xC
-	cRZAutoRefCount<cDevState> devState;   // +0x10
+	cRZAutoRefCount<cPrimitiveManager> devState;   // +0x10
 	char zeroBlock[0xEC];   // +0x14
 	std::vector<sDXMode> videoModes;   // +0x100
 	uint32_t unknown10C;   // +0x10C
@@ -535,7 +535,7 @@ void cGDriver::Flush()
 		}
 		else
 		{
-			EndSceneIfActive();
+			EndScene();
 			thisPtr->vfn_0x24();
 		}
 	}
@@ -544,7 +544,7 @@ void cGDriver::Flush()
 		long hr = devState->Prepare();
 		if (hr < 0)
 			lastError = MapHR(hr);
-		EndSceneIfActive();
+		EndScene();
 		thisPtr->vfn_0x28(0);
 		presented = true;
 	}
@@ -576,7 +576,7 @@ void cGDriver::Flush()
 	{
 		if (!devState->HasDirect3D())
 			devState->SetDevices(this, d3d, dev);
-		BeginSceneIfReady();
+		BeginScene();
 	}
 }
 

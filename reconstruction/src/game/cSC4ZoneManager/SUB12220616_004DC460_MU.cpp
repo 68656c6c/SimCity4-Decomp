@@ -1,7 +1,6 @@
 #include "cIGZVariant.h"
 #include "cGZPersistResourceKey.h"
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
+#include "cIGZPersistResourceManager.h"
 #define SLOT_004DC460(n) virtual void vfn_##n();
 #define SLOT4_004DC460(n) SLOT_004DC460(n##0) SLOT_004DC460(n##4) SLOT_004DC460(n##8) SLOT_004DC460(n##c)
 class cISCProperty_004DC460
@@ -25,13 +24,7 @@ public:
 	SLOT_004DC460(0xc) SLOT_004DC460(0x10) SLOT_004DC460(0x14) SLOT_004DC460(0x18)
 	virtual cISCPropertyHolder_004DC460 *AsISCPropertyHolder();       // +0x1c
 };
-class cIGZPersistResourceManager_004DC460
-{
-public:
-	SLOT_004DC460(0x0) SLOT_004DC460(0x4) SLOT_004DC460(0x8)
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t riid, void **resource, uint32_t unknown, void *factory);   // +0x0c
-};
-extern cIGZPersistResourceManager_004DC460 *gResourceManager_004DC460;                   // 0xB43CA8
+extern cIGZPersistResourceManager *gResourceManager_004DC460;                   // 0xB43CA8
 bool GetPropertyValue(cISCPropertyHolder_004DC460 *holder, uint32_t id, uint8_t &value);   // 0x5FD3C0 (0x5FD390 is the one for bool)
 class cSC4ZoneManager_004DC460
 {

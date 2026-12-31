@@ -31,7 +31,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -56,17 +55,6 @@ struct cWords4_009C7B29
 {
 	cWords4_009C7B29() { w[0] = 0; w[1] = 0; w[2] = 0; w[3] = 0; }
 	uint16_t w[4];
-};
-
-class cIGZAsWinObj : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // slot 3
-	virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07();
-	virtual void U08(); virtual void U09(); virtual void U10(); virtual void U11();
-	virtual void U12(); virtual void U13(); virtual void U14(); virtual void U15();
-	virtual void U16(); virtual void U17(); virtual void U18();
-	virtual void Slot19(uint32_t arg);   // slot 19
 };
 
 class cIGZOptGrpFont_009C7B29 : public cIGZUnknown

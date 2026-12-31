@@ -30,7 +30,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -44,6 +43,8 @@ public:
 
 #include <string>
 #include <algorithm>
+#include "cGridCellMap.h"
+#include "cGridFormat.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinGrid (name from the Mac build symbols; interface ID 0xDAA6B9BE =
@@ -437,21 +438,6 @@ protected:
 #pragma code_seg()
 
 // (helpers the slots below only call: the maps inside the grid, at offsets of
-// its object; each is a plain member function of the original)
-struct cGridCellMap
-{
-	bool Lookup(int32_t a, int32_t b, void *out);   // 0x009A9BD7
-	int32_t Method9A9B9E(int32_t index);   // 0x009A9B9E
-	int32_t Method9A92DB(int32_t lo, int32_t hi, int32_t a, int32_t b, void *buffer);   // 0x009A92DB
-	int32_t Method9A9B7D(int32_t index);   // 0x009A9B7D
-	bool Insert(int32_t a, int32_t b, void *format, int32_t flag);   // 0x009AC02F
-	bool InsertEntry(int32_t a, int32_t b, struct cGridCellEntry **entry, int32_t flag);   // 0x009AC157
-	bool Method9AB6B4(int32_t a, int32_t b, void *out);   // 0x009AB6B4
-	int32_t Method9A91D4(int32_t *p);   // 0x009A91D4
-	int32_t Method9A917D(int32_t *p);   // 0x009A917D
-	int32_t Method9A9225(int32_t *p);   // 0x009A9225
-	int32_t Method9A91A6(int32_t *p);   // 0x009A91A6
-};
 struct cGridHeadingMap
 {
 	cIGZString *Lookup(int32_t *key);   // 0x00671F80
@@ -478,21 +464,6 @@ struct cGridListNode
 
 
 // (the format of one grid row/column/cell: 0x28 bytes, constructor 0x009A5BF2
-// for the 0x24-byte base, 0x009A5C36 for this one)
-struct cGridFormatBase
-{
-	__declspec(noinline) cGridFormatBase();   // 0x009A5BF2
-	int32_t field0;
-	int32_t colors[6];
-	uint8_t f1C; bool f1D; uint8_t f1E, f1F;
-	int32_t f20;
-};
-struct cGridFormat : public cGridFormatBase
-{
-	cGridFormat();   // 0x009A5C36
-	cGridFormat(const cGridFormat &src);   // 0x009A5C4A
-	int16_t w24, w26;
-};
 
 
 // (the surface a cell is measured against: slots 6 and 7 give the two extents)
@@ -797,7 +768,7 @@ compute:
 		if (n)
 		{
 			cGridCellRef *buffer = static_cast<cGridCellRef *>(::operator new(n * 12));
-			int32_t count = GRID_AT(cGridCellMap, 0x1E4)->Method9A92DB(0x80000000, 0x7FFFFFFF, index, index, buffer);
+			int32_t count = GRID_AT(cGridCellMap, 0x1E4)->GetCellRange(0x80000000, 0x7FFFFFFF, index, index, buffer);
 			if (count > 0)
 			{
 				int32_t *q = &buffer->b;

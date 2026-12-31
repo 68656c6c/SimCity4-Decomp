@@ -27,16 +27,11 @@ struct cSvcP
 	operator T *() const { return p; }
 };
 #include <new>
+#include "cIMemSvc.h"
 void RZSTLFree(void *);
 #define VF(t, o) (*(t *)((char *)this + (o)))
-struct cIMemSvc : Fill<3>
-{
-	virtual void *Alloc(uint32_t n) = 0;   // 3
-	virtual void Free(void *p) = 0;        // 4
-};
 extern cIMemSvc *gMemSvc8B2;  // 0x00B5C42C (name inferred)
 typedef cSvcP<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP;
-struct cIUnk2 { virtual bool qi(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 
 __forceinline void FreeNode2(void *p)
 {
@@ -48,7 +43,7 @@ __forceinline void FreeNode2(void *p)
 	gMemSvc8B2->Free(p);
 }
 
-struct Obj22h { cRZString s0; cRZString s14; cRZString s28; cRZAutoRefCount<cIUnk2> f3c; int f40; Obj22h(); Obj22h(const Obj22h &o); ~Obj22h(); };
+struct Obj22h { cRZString s0; cRZString s14; cRZString s28; cRZAutoRefCount<cIGZUnknown> f3c; int f40; Obj22h(); Obj22h(const Obj22h &o); ~Obj22h(); };
 
 struct N22h { N22h *next, *prev; Obj22h d; };
 struct L22h { N22h *head; __declspec(noinline) void clear(); };

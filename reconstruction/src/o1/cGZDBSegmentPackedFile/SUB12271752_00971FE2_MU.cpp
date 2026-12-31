@@ -14,6 +14,9 @@
 #include "cRZFile.h"
 #include "cIGZPersistDBRecord.h"
 #include "cIGZPersistResourceKeyList.h"
+#include "tDBPFHeader.h"
+#include "tHoleSetD.h"
+#include "tU32Set.h"
 
 typedef void *HANDLE;
 
@@ -141,8 +144,8 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual void GetKey(cGZPersistResourceKey &key);
-	virtual uint32_t GetAccessFlags();
+	virtual cGZPersistResourceKey GetKey() const;
+	virtual int32_t GetAccessFlags() const;
 	virtual bool Close();
 	static void *operator new(size_t) { return gRecPool_00971FE2.Allocate(); }
 };
@@ -161,22 +164,6 @@ struct KeyTGIHash_00971FE2
 typedef std::hash_map<cGZPersistResourceKey, uint32_t, ResourceKeyHash_00971FE2> tCompressedValueTable_00971FE2;
 typedef std::hash_map<KeyTGI_00971FE2, tRecordSpan_00971FE2, KeyTGIHash_00971FE2> tRecordIndex_00971FE2;
 typedef std::multimap<cGZPersistResourceKey, tRecShell_00971FE2 *> tOpenRecordMap_00971FE2;
-
-struct tU32Set_00971FE2
-{
-	tU32Set_00971FE2();                                              // 0x0060EE30
-	~tU32Set_00971FE2();                                             // 0x0058F3A0
-	void Clear();                                           // 0x008EBA60
-	uint32_t storage[5];
-};
-
-struct tHoleSetD_00971FE2
-{
-	tHoleSetD_00971FE2();                                            // 0x0092E6C9
-	~tHoleSetD_00971FE2();                                           // 0x0096F116
-	void Clear();                                           // 0x0096ED93
-	uint32_t storage[3];
-};
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
 class cIGZDBSegmentPackedFile_00971FE2 : public cIGZUnknown
@@ -218,17 +205,6 @@ public:
 	virtual bool FreeSpace(uint32_t holeStart, uint32_t holeSize) = 0;
 	virtual bool ReallocateSpace(const cGZPersistResourceKey &key, uint32_t &offset, uint32_t size) = 0;
 	virtual bool GetFreeSpaceMetrics(uint32_t &holeCount, uint32_t &totalHoleSize) = 0;
-};
-
-struct tDBPFHeader_00971FE2
-{
-	tDBPFHeader_00971FE2();   // 0x0096D8BC
-	uint32_t signature, majorVersion, minorVersion, currentUserVersionMajor, currentUserVersionMinor;
-	uint32_t reserved0, timestampCreated, timestampModified, indexMajorVersion;
-	uint32_t indexEntryCount, indexRecordOffset, indexTableSize;
-	uint32_t holeEntryCount, holeRecordOffset, holeRecordSize;
-	uint32_t indexMinorVersion, indexTableOffset;
-	char reserved1[28];
 };
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile_00971FE2, public cGZPersistDBSegment_00971FE2
@@ -358,21 +334,21 @@ protected:
 	uint32_t nextUserVersionMinor;        // +0xD0
 	uint32_t unknownD4;                   // +0xD4
 	tOpenRecordMap_00971FE2 openRecords;          // +0xD8
-	tDBPFHeader_00971FE2 header;                   // +0xE4
+	tDBPFHeader header;                   // +0xE4
 	int32_t holeUseFlags;                 // +0x144
 	float holeCompactionMinimumRatio;     // +0x148
-	tHoleSetD_00971FE2 holes;                      // +0x14C
+	tHoleSetD holes;                      // +0x14C
 	bool holesChanged;                    // +0x158
 	uint8_t unknown159;                   // +0x159
 	bool countingEnabled;                 // +0x15A
 	uint8_t unknown15B;                   // +0x15B
-	tU32Set_00971FE2 usedTypes;                    // +0x15C
-	tU32Set_00971FE2 usedGroups;                   // +0x170
+	tU32Set usedTypes;                    // +0x15C
+	tU32Set usedGroups;                   // +0x170
 	bool compressedRecordsChanged;        // +0x184
 	bool compressAllRecords;              // +0x185
 	uint8_t unknown186[2];                // +0x186
-	tU32Set_00971FE2 compressedTypes;              // +0x188
-	tU32Set_00971FE2 compressedGroups;             // +0x19C
+	tU32Set compressedTypes;              // +0x188
+	tU32Set compressedGroups;             // +0x19C
 	tCompressedValueTable_00971FE2 compressedRecords;   // +0x1B0
 	void *buffer1C4;                      // +0x1C4
 };

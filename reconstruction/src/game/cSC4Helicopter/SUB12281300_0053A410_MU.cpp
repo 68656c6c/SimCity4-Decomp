@@ -12,6 +12,7 @@
 #include "cISC4EffectsManager.h"
 #include "cISC4Occupant.h"
 #pragma intrinsic(sqrt, sin, cos)
+#include "cISC4VisualEffect.h"
 
 extern float gVectorZero_0053A410;           // 0x00B22898
 extern const float gVectorOne_0053A410;      // 0x00B09B34 (1.0f)
@@ -217,9 +218,6 @@ public:
 	virtual void SetModel(const cRZString &attachment, const cRZString &model);   // +0x24
 	char pad_0x04[0x10];
 };
-class cISC4VisualEffect_0053A410 : public cIGZUnknown
-{
-};
 extern cISC4EffectsManager *DAT_00b43d1c_0053A410;
 // The global is read before the arguments of each call are evaluated.
 inline cISC4EffectsManager *GetEffectCreator_0053A410() { return DAT_00b43d1c_0053A410; }
@@ -240,7 +238,7 @@ public:
 	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
 	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
 	virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4();
-	virtual cISC4VisualEffect_0053A410 *CreateAttachedEffect(const cRZString &name);   // +0xa8
+	virtual cISC4VisualEffect *CreateAttachedEffect(const cRZString &name);   // +0xa8
 };
 class cIGZInitializable_0053A410
 {
@@ -275,13 +273,13 @@ public:
 	bool mHasTakeOffPosition;                       // +0x1ec
 	cS3DVector3_0053A410 mTakeOffPosition;                   // +0x1f0
 	float mHoverHeight;                             // +0x1fc
-	cRZAutoRefCount<cISC4VisualEffect_0053A410> mSearchlight;      // +0x200
-	cRZAutoRefCount<cISC4VisualEffect_0053A410> mSpotlight;        // +0x204
+	cRZAutoRefCount<cISC4VisualEffect> mSearchlight;      // +0x200
+	cRZAutoRefCount<cISC4VisualEffect> mSpotlight;        // +0x204
 	cS3DVector3_0053A410 mSearchPosition;                    // +0x208
 	cS3DVector3_0053A410 mSearchlightDirection;              // +0x214
 	bool mHasSearchPosition;                        // +0x220
-	cRZAutoRefCount<cISC4VisualEffect_0053A410> mGroundEffect;     // +0x224
-	cRZAutoRefCount<cISC4VisualEffect_0053A410> mIndicator;        // +0x228
+	cRZAutoRefCount<cISC4VisualEffect> mGroundEffect;     // +0x224
+	cRZAutoRefCount<cISC4VisualEffect> mIndicator;        // +0x228
 	cSC4AttachedModel_0053A410 mStillBlade;                  // +0x22c
 	cSC4AttachedModel_0053A410 mBlade;                       // +0x240
 	HELI_DATA_0053A410 *mHeliData;                           // +0x254

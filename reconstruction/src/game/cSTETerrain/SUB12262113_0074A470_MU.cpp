@@ -1,6 +1,7 @@
 #include "cRZRect.h"
 #include "cRZVariant.h"
 #include "cIGZMessage2Standard.h"
+#include "cCellRect.h"
 
 #define SLOT_0074A470(n) virtual void vfn_0x##n();
 #define SLOT4_0074A470(n) SLOT_0074A470(n##0) SLOT_0074A470(n##4) SLOT_0074A470(n##8) SLOT_0074A470(n##c)
@@ -10,7 +11,6 @@ struct cVec2_0074A470
 	float x, z;
 	cVec2_0074A470(float x_, float z_) : x(x_), z(z_) {}
 };
-struct cCellRect_0074A470 { int x1, z1, x2, z2; };
 struct cTerrainBrush_0074A470                                    // 0x38 bytes
 {
 	cTerrainBrush_0074A470();                                    // 0x4D8B90
@@ -74,7 +74,7 @@ public:
 	SLOT_0074A470(a4) SLOT_0074A470(a8) SLOT_0074A470(ac) SLOT_0074A470(b0)
 	virtual bool SetSeaLevel_0074A470(float altitude);           // +0xb4
 	SLOT_0074A470(b8) SLOT_0074A470(bc) SLOT_0074A470(c0)
-	virtual void vfn_0xc4_0074A470(const cCellRect_0074A470 &span, float altitude, int a, int b);
+	virtual void vfn_0xc4_0074A470(const cCellRect &span, float altitude, int a, int b);
 	SLOT_0074A470(c8)
 	virtual void vfn_0xcc_0074A470(int x, int z, float altitude);
 	SLOT4_0074A470(d) SLOT_0074A470(e0)
@@ -104,7 +104,7 @@ private:
 bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard *message)
 {
 	cRZRect erodedArea;
-	cCellRect_0074A470 span;
+	cCellRect span;
 	unsigned int type = message->GetType();
 	switch (type)
 	{
@@ -194,10 +194,10 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard *message)
 				if (VertexIsInBounds_0074A470(x1, z1) && VertexIsInBounds_0074A470(x2, z2))
 				{
 					float altitude = parameters->GetParameter(altitudeIndex)->GetValFloat32();
-					span.x1 = x1;
-					span.z1 = z1;
-					span.x2 = x2;
-					span.z2 = z2;
+					span.left = x1;
+					span.top = z1;
+					span.right = x2;
+					span.bottom = z2;
 					vfn_0xc4_0074A470(span, altitude, 1, 2);
 					return true;
 				}

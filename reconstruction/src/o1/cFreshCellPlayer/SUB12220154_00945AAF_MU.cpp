@@ -10,6 +10,9 @@
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
 #include "cRZRandom.h"
+#include "cBDD9D7A5Base.h"
+#include "cIBDD9D7A5Sound.h"
+#include "cIBDD9D7A5Voice.h"
 
 // (only the parts of the owner and the cell data used here)
 
@@ -44,43 +47,7 @@ struct cBDD9D7A5Data_00945AAF
 	bool once;                      // +0x50
 };
 
-class cIBDD9D7A5Sound_00945AAF : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Play_00945AAF(cBDD9D7A5Data_00945AAF *data, float volume) = 0;   // +0x10
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual bool IsDone_00945AAF() = 0;                                  // +0x1C
-	virtual void Unused08() = 0;
-	virtual bool CanPlay_00945AAF(cBDD9D7A5Data_00945AAF *data) = 0;              // +0x24
-};
-
-class cIBDD9D7A5Voice_00945AAF : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual bool IsDone_00945AAF() = 0;   // +0x1C
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual int32_t GetState_00945AAF() = 0;                             // +0x50
-	virtual bool SetVolume_00945AAF(int32_t volume) = 0;                 // +0x54
-};
-
-class __declspec(novtable) cI5DD9D787_00945AAF : public cIGZUnknown
+class __declspec(novtable) cIFreshCellPlayer_00945AAF : public cIGZUnknown
 {
 public:
 	virtual cBDD9D7A5Data_00945AAF *GetCell_00945AAF() = 0;
@@ -91,7 +58,7 @@ public:
 	virtual bool Kill() = 0;
 	virtual bool SetVol_00945AAF(int32_t volume) = 0;
 	virtual bool IsPlaying() = 0;
-	virtual bool IsPlaying_00945AAF() = 0;
+	virtual bool IsBusy_00945AAF() = 0;
 	virtual bool IsDead_00945AAF() = 0;
 	virtual void SetDead_00945AAF(bool blocked) = 0;
 	virtual void AutoPan() = 0;
@@ -112,33 +79,14 @@ class cI306077D2B_00945AAF : public cIGZUnknown
 public:
 	virtual void U03() = 0;
 	virtual void U04() = 0;
-	virtual void SetPosition(float x, float y, float z) = 0;   // +0x14
+	virtual bool SetPosition(float x, float y, float z) = 0;   // +0x14
 };
 
 extern bool gForceRandomPosition_00945AAF;   // 0x00B6349D
 extern bool gForcePositionCase_00945AAF;     // 0x00B6349C
 extern int gPositionCase_00945AAF;           // 0x00B634A0
 
-class cBDD9D7A5Base_00945AAF
-{
-public:
-	cBDD9D7A5Base_00945AAF();            // 0x0097996D
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Unknown03_00945AAF(uint32_t);
-	virtual void Unknown04_00945AAF(uint32_t);
-	virtual bool Unknown05_00945AAF(uint32_t);
-	virtual void Unknown06_00945AAF(uint32_t);
-	virtual ~cBDD9D7A5Base_00945AAF();   // 0x00979426
-private:
-	uint32_t value04;
-	bool flag08;
-	bool flag09;
-	uint32_t value0C;
-};
-
-class cFreshCellPlayer_00945AAF : public cI5DD9D787_00945AAF, public cBDD9D7A5Base_00945AAF
+class cFreshCellPlayer_00945AAF : public cIFreshCellPlayer_00945AAF, public cBDD9D7A5Base
 {
 public:
 	~cFreshCellPlayer_00945AAF();   // 0x00945CEE
@@ -157,7 +105,7 @@ public:
 	virtual bool Kill();
 	virtual bool SetVol_00945AAF(int32_t volume);
 	virtual bool IsPlaying();
-	virtual bool IsPlaying_00945AAF();
+	virtual bool IsBusy_00945AAF();
 	virtual bool IsDead_00945AAF();
 	virtual void SetDead_00945AAF(bool blocked);
 	virtual void AutoPan();
@@ -176,7 +124,7 @@ protected:
 
 	uint32_t refCount;                      // +0x14
 	cBDD9D7A5Owner_00945AAF *owner;                  // +0x18
-	cRZAutoRefCount<cIBDD9D7A5Voice_00945AAF> voice; // +0x1C
+	cRZAutoRefCount<cIBDD9D7A5Voice> voice; // +0x1C
 	int32_t state;                          // +0x20
 	cBDD9D7A5Data_00945AAF *data;                    // +0x24
 	int32_t repeatsLeft;                    // +0x28
@@ -194,7 +142,7 @@ protected:
 	int32_t valueC;                         // +0x48
 	int32_t rangeA;                         // +0x4C
 	int32_t rangeB;                         // +0x50
-	cRZAutoRefCount<cIBDD9D7A5Sound_00945AAF> sound; // +0x54
+	cRZAutoRefCount<cIBDD9D7A5Sound> sound; // +0x54
 	bool blocked;                           // +0x58
 };
 

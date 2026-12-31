@@ -1,13 +1,6 @@
 // Small helpers of the Direct3D 7 driver (nSGLDX7; names inferred).
-typedef unsigned int uint32_t;
 
-// a COM interface in the stdcall style (the object is the first stack argument)
-struct IUnknownStd
-{
-	virtual long __stdcall QueryInterface(const void *iid, void **out) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-};
+#include "IUnknownStd.h"
 
 namespace nSGLDX7
 {

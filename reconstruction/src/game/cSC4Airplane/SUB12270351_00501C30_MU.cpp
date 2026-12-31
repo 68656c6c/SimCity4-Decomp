@@ -9,6 +9,7 @@
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
 #pragma intrinsic(sqrt, fabs, acos)
+#include "cISTETerrain.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_00501C30 { cIGZAllocatorService *p; ~AllocHold_00501C30(); };   // 0x411870
@@ -130,15 +131,8 @@ public:
 	virtual void vfn_0xb0_00501C30(); virtual void vfn_0xb4(); virtual void vfn_0xb8_00501C30(); virtual void vfn_0xbc_00501C30();
 	virtual void ReleaseOccupantList(OccupantList_00501C30 &list);                                   // +0xc0
 };
-class cISTETerrain_00501C30
-{
-public:
-	virtual void vfn_0x00_00501C30(); virtual void vfn_0x04_00501C30(); virtual void vfn_0x08_00501C30(); virtual void vfn_0x0c_00501C30(); virtual void vfn_0x10_00501C30(); virtual void vfn_0x14_00501C30();
-	virtual void vfn_0x18_00501C30(); virtual void vfn_0x1c_00501C30(); virtual void vfn_0x20_00501C30(); virtual void vfn_0x24_00501C30(); virtual void vfn_0x28_00501C30();
-	virtual bool LocationIsInBounds(float x, float z);                                     // +0x2c
-};
 struct cISC4AutomataManager { char pad_0x000[0xa98]; int32_t occupantType; };
-extern cISTETerrain_00501C30 *DAT_00b43cf4_00501C30;
+extern cISTETerrain *DAT_00b43cf4_00501C30;
 extern cISC4City *DAT_00b43cec_00501C30;
 extern cISC4OccupantManager_00501C30 *DAT_00b43d0c_00501C30;
 class cAutomataSoundManager_00501C30

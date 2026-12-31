@@ -9,6 +9,10 @@
 #include "cIGZFramework.h"
 #include "cISC4AdviceSubject.h"
 #include "cISC4BudgetSimulator.h"
+#include "cISC4Occupant.h"
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
+#include "cISC4FlammabilitySimulator.h"
 
 // cRZAutoRefCount.h with an operator=(T *) that reads the old pointer only after the compare (as in 00563970); with the
 // form of the shared header the registers of both station loops change.
@@ -65,21 +69,12 @@ public:
 	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030(); virtual void vfn_0x1c_00416030(); virtual void vfn_0x20_00416030(); virtual void vfn_0x24_00416030();
 	virtual const float &GetFundingPercentage();   // +0x28
 };
-class cISC4FlammabilitySimulator_00416030
-{
-public:
-	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030(); virtual void vfn_0x1c_00416030();
-	virtual uint8_t GetAverageFlammability();   // +0x20
-};
-class cISC4Occupant_00416030 : public cIGZUnknown
-{
-};
-typedef std::list<cISC4Occupant_00416030 *, ListAlloc_00416030<cISC4Occupant_00416030 *> > OccupantList_00416030;
+typedef std::list<cISC4Occupant *, ListAlloc_00416030<cISC4Occupant *> > OccupantList_00416030;
 class cISC4FireProtectionSimulator_00416030
 {
 public:
 	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030(); virtual void vfn_0x1c_00416030();
-	virtual void GetStationFunding(cISC4Occupant_00416030 *station, int *amount, float *fraction);   // +0x20
+	virtual void GetStationFunding(cISC4Occupant *station, int *amount, float *fraction);   // +0x20
 	virtual void vfn_0x24_00416030(); virtual void vfn_0x28_00416030(); virtual void vfn_0x2c_00416030(); virtual void vfn_0x30_00416030(); virtual void vfn_0x34_00416030(); virtual void vfn_0x38_00416030(); virtual void vfn_0x3c_00416030(); virtual void vfn_0x40_00416030(); virtual void vfn_0x44_00416030(); virtual void vfn_0x48_00416030();
 	virtual float GetAverageCoverage();   // +0x4c
 	virtual const float &GetPercentCoverage();   // +0x50
@@ -91,7 +86,7 @@ class cISC4PoliceSimulator_00416030
 {
 public:
 	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030();
-	virtual void GetStationFunding(cISC4Occupant_00416030 *station, int *amount, float *fraction);   // +0x1c
+	virtual void GetStationFunding(cISC4Occupant *station, int *amount, float *fraction);   // +0x1c
 	virtual void vfn_0x20_00416030(); virtual void vfn_0x24_00416030(); virtual void vfn_0x28_00416030(); virtual void vfn_0x2c_00416030(); virtual void vfn_0x30_00416030(); virtual void vfn_0x34_00416030(); virtual void vfn_0x38_00416030(); virtual void vfn_0x3c_00416030(); virtual void vfn_0x40_00416030(); virtual void vfn_0x44_00416030();
 	virtual float GetAverageCoverage();   // +0x48
 	virtual const float &GetPercentCoverage();   // +0x4c
@@ -104,18 +99,6 @@ public:
 	virtual void vfn_0x78_00416030(); virtual void vfn_0x7c_00416030(); virtual void vfn_0x80_00416030(); virtual void vfn_0x84_00416030(); virtual void vfn_0x88_00416030();
 	virtual uint32_t GetJailCount();   // +0x8c
 };
-class cISC4Lot_00416030
-{
-public:
-	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030(); virtual void vfn_0x1c_00416030(); virtual void vfn_0x20_00416030(); virtual void vfn_0x24_00416030(); virtual void vfn_0x28_00416030(); virtual void vfn_0x2c_00416030(); virtual void vfn_0x30_00416030(); virtual void vfn_0x34_00416030(); virtual void vfn_0x38_00416030(); virtual void vfn_0x3c_00416030(); virtual void vfn_0x40_00416030(); virtual void vfn_0x44_00416030(); virtual void vfn_0x48_00416030(); virtual void vfn_0x4c_00416030(); virtual void vfn_0x50_00416030(); virtual void vfn_0x54_00416030(); virtual void vfn_0x58_00416030(); virtual void vfn_0x5c_00416030(); virtual void vfn_0x60_00416030(); virtual void vfn_0x64_00416030(); virtual void vfn_0x68_00416030(); virtual void vfn_0x6c_00416030();
-	virtual bool HasRoadAccess();   // +0x70
-};
-class cISC4LotManager_00416030
-{
-public:
-	virtual void vfn_0x00_00416030(); virtual void vfn_0x04_00416030(); virtual void vfn_0x08_00416030(); virtual void vfn_0x0c_00416030(); virtual void vfn_0x10_00416030(); virtual void vfn_0x14_00416030(); virtual void vfn_0x18_00416030(); virtual void vfn_0x1c_00416030(); virtual void vfn_0x20_00416030(); virtual void vfn_0x24_00416030(); virtual void vfn_0x28_00416030(); virtual void vfn_0x2c_00416030(); virtual void vfn_0x30_00416030(); virtual void vfn_0x34_00416030();
-	virtual cISC4Lot_00416030 *GetOccupantLot(cISC4Occupant_00416030 *occupant);   // +0x38
-};
 class cISC4OccupantManager_00416030
 {
 public:
@@ -123,11 +106,11 @@ public:
 	virtual void ReleaseOccupantList(OccupantList_00416030 &occupants);   // +0xc0
 };
 extern cISC4GlobalVariables_00416030 *gGlobalVariables_00416030;        // 0xB207C0
-extern cISC4LotManager_00416030 *gLotManager_00416030;                  // 0xB43D08
+extern cISC4LotManager *gLotManager_00416030;                  // 0xB43D08
 extern cISC4OccupantManager_00416030 *gOccupantManager_00416030;        // 0xB43D0C
 extern cISC4BudgetSimulator *gBudgetSimulator_00416030;        // 0xB43D64
 extern cISC4FireProtectionSimulator_00416030 *gFireProtectionSimulator_00416030;            // 0xB43D78
-extern cISC4FlammabilitySimulator_00416030 *gFlammabilitySimulator_00416030;   // 0xB43D7C
+extern cISC4FlammabilitySimulator *gFlammabilitySimulator_00416030;   // 0xB43D7C
 extern cISC4PoliceSimulator_00416030 *gPoliceSimulator_00416030;        // 0xB43D98
 
 class cSC4AdvisorSafety_00416030
@@ -155,15 +138,15 @@ void cSC4AdvisorSafety_00416030::update_occupant_variables()
 	fireSimulator->GetFireStations(fireStations);
 	float lowestFunding = 100.0f;
 	{
-		cISC4Occupant_00416030 *lowestFunded = 0;
-		cISC4Occupant_00416030 *withoutRoad = 0;
+		cISC4Occupant *lowestFunded = 0;
+		cISC4Occupant *withoutRoad = 0;
 		float funding;   // set in the loop: the original stores 0 before it reads the station (004161B1, 004164DB)
 		OccupantList_00416030::iterator it = fireStations.begin();
 		while (it != fireStations.end())
 		{
 			funding = 0.0f;
 			int amount;
-			cISC4Occupant_00416030 *station = *it;
+			cISC4Occupant *station = *it;
 			fireSimulator->GetStationFunding(station, &amount, &funding);
 			if (funding < lowestFunding)
 			{
@@ -172,7 +155,7 @@ void cSC4AdvisorSafety_00416030::update_occupant_variables()
 			}
 			if (!withoutRoad)
 			{
-				cISC4Lot_00416030 *lot = gLotManager_00416030->GetOccupantLot(station);
+				cISC4Lot *lot = gLotManager_00416030->GetOccupantLot(station);
 				if (lot && !lot->HasRoadAccess())
 					withoutRoad = station;
 			}
@@ -208,15 +191,15 @@ void cSC4AdvisorSafety_00416030::update_occupant_variables()
 	policeSimulator->GetPoliceStations(policeStations);
 	lowestFunding = 100.0f;
 	{
-		cISC4Occupant_00416030 *lowestFunded = 0;
-		cISC4Occupant_00416030 *withoutRoad = 0;
+		cISC4Occupant *lowestFunded = 0;
+		cISC4Occupant *withoutRoad = 0;
 		float funding;
 		OccupantList_00416030::iterator it = policeStations.begin();
 		while (it != policeStations.end())
 		{
 			funding = 0.0f;
 			int amount;
-			cISC4Occupant_00416030 *station = *it;
+			cISC4Occupant *station = *it;
 			policeSimulator->GetStationFunding(station, &amount, &funding);
 			if (funding < lowestFunding)
 			{
@@ -225,7 +208,7 @@ void cSC4AdvisorSafety_00416030::update_occupant_variables()
 			}
 			if (!withoutRoad)
 			{
-				cISC4Lot_00416030 *lot = gLotManager_00416030->GetOccupantLot(station);
+				cISC4Lot *lot = gLotManager_00416030->GetOccupantLot(station);
 				if (lot && !lot->HasRoadAccess())
 					withoutRoad = station;
 			}

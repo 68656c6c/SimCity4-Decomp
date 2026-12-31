@@ -1,16 +1,8 @@
 // flags: o1
 #include <map>
 #include "gzcom.h"
+#include "cGridFormatBase.h"
 
-// (a row_009AC960/column/cell format: the font first; 0x24 bytes)
-struct cGridFormatBase_009AC960
-{
-	cGridFormatBase_009AC960();   // 0x009A5BF2
-	cIGZUnknown *font;
-	int32_t colors[6];
-	uint8_t wrap; bool f1D; uint8_t f1E, f1F;
-	int32_t f20;
-};
 // the fixed-size block pools the grid allocates its cells and formats from
 struct cGridPool_009AC960
 {
@@ -27,7 +19,7 @@ struct cGridCellEntry_009AC960
 	int32_t type;
 	int32_t a, b;
 	uint32_t value;
-	cGridFormatBase_009AC960 *format;    // +0x10
+	cGridFormatBase *format;    // +0x10
 	cIGZUnknown *extra;
 	int32_t c;
 };
@@ -195,10 +187,10 @@ public:
 	char pad_0x4[0xe0];
 	bool needsLayout;                 // +0xe4
 	char pad_0xe5[0x19c - 0xe5];
-	cRZSparseMatrix_009AC960<cGridFormatBase_009AC960 *> rowFormats;        // +0x19c
-	cRZSparseMatrix_009AC960<cGridFormatBase_009AC960 *> columnFormats;     // +0x1c0
+	cRZSparseMatrix_009AC960<cGridFormatBase *> rowFormats;        // +0x19c
+	cRZSparseMatrix_009AC960<cGridFormatBase *> columnFormats;     // +0x1c0
 	cRZSparseMatrix_009AC960<cGridCellEntry_009AC960 *> cells;               // +0x1e4
-	cGridFormatBase_009AC960 defaultFormat;    // +0x208
+	cGridFormatBase defaultFormat;    // +0x208
 };
 
 #pragma code_seg(".text$009AC960")
@@ -210,13 +202,13 @@ bool cGZWinGrid_009AC960::SetCellWrapping(int32_t column, int32_t row_009AC960, 
 		if (cells.GetCellPtr(column, row_009AC960, &slot) && slot)
 		{
 			if (!(*slot)->format)
-				(*slot)->format = new (gGridFormatPool_009AC960) cGridFormatBase_009AC960;
+				(*slot)->format = new (gGridFormatPool_009AC960) cGridFormatBase;
 			(*slot)->format->wrap = static_cast<uint8_t>(wrap);
 		}
 		else
 		{
 			cGridCellEntry_009AC960 *newCell = new (gGridCellPool_009AC960) cGridCellEntry_009AC960;
-			newCell->format = new (gGridFormatPool_009AC960) cGridFormatBase_009AC960;
+			newCell->format = new (gGridFormatPool_009AC960) cGridFormatBase;
 			newCell->format->wrap = static_cast<uint8_t>(wrap);
 			cells.InsertCell(column, row_009AC960, &newCell, 0);
 		}

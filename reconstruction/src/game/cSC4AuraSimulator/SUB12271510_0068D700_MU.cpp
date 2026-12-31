@@ -2,13 +2,13 @@
 #include "cISCProperty.h"
 #include "cIGZPersistResourceManager.h"
 #include "cISCPropertyHolder.h"
+#include "cGZPersistResourceKey.h"
 struct cISCProperty;
 struct cISC4Resource_0068D700 {
     virtual void QI_0068D700(); virtual void AddRef(); virtual void Release();
     virtual void v0c_0068D700(); virtual void v10_0068D700(); virtual void v14_0068D700(); virtual void v18_0068D700();
     virtual cISCPropertyHolder* AsPropertyHolder();
 };
-struct cGZPersistResourceKey { unsigned type, group, instance; };
 extern cIGZPersistResourceManager* gResourceManager_0068D700;
 struct ResourceHolder_0068D700 { cISC4Resource_0068D700* p; ResourceHolder_0068D700() : p(0) {} ~ResourceHolder_0068D700() { if (p) p->Release(); } cISC4Resource_0068D700* operator->() { return p; } };
 struct cSC4ResponseCurve_0068D700 {

@@ -7,19 +7,14 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
 #include "gzcom.h"
+#include "cISC4Occupant.h"
+#include "cISC4CitySituationAdvice.h"
+#include "cIGZAllocatorService.h"
+#include "cIGZFramework.h"
 
-struct cIGZFramework {
-	virtual void vfn_0x00_0052AD00(); virtual void vfn_0x04_0052AD00(); virtual void vfn_0x08_0052AD00(); virtual void vfn_0x0c_0052AD00(); virtual void vfn_0x10_0052AD00();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);
-};
 cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService_0052AD00 {
-	virtual void vfn_0x00_0052AD00(); virtual void vfn_0x04_0052AD00(); virtual void vfn_0x08_0052AD00();
-	virtual void *Allocate(uint32_t n);
-	virtual void Deallocate(void *p);
-};
-struct AllocHold_0052AD00 { cIGZAllocatorService_0052AD00 *p; ~AllocHold_0052AD00(); };   // 0x411870
-extern cIGZAllocatorService_0052AD00 *gAllocatorService_0052AD00;   // 0xB207E4
+struct AllocHold_0052AD00 { cIGZAllocatorService *p; ~AllocHold_0052AD00(); };   // 0x411870
+extern cIGZAllocatorService *gAllocatorService_0052AD00;   // 0xB207E4
 
 template <class T> class ListAlloc_0052AD00
 {
@@ -33,7 +28,7 @@ public:
 	template <class U> ListAlloc_0052AD00(const ListAlloc_0052AD00<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_0052AD00 *Service_0052AD00()
+	static cIGZAllocatorService *Service_0052AD00()
 	{
 		if (gAllocatorService_0052AD00 == 0)
 		{
@@ -57,31 +52,19 @@ template <class T, class U> inline bool operator!=(const ListAlloc_0052AD00<T> &
 
 extern float gZeroF_0052AD00;                                 // 0xB227E0
 float LengthOfLineSquared_0052AD00(const cS3DVector3 &a, const cS3DVector3 &b);   // 0x5D6F90
-class cISC4Occupant_0052AD00 : public cIGZUnknown {};
-typedef std::list<cISC4Occupant_0052AD00 *, ListAlloc_0052AD00<cISC4Occupant_0052AD00 *> > OccupantList_0052AD00;
+typedef std::list<cISC4Occupant *, ListAlloc_0052AD00<cISC4Occupant *> > OccupantList_0052AD00;
 class cISC4Automaton_0052AD00 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_0052AD00(); virtual void vfn_0x10_0052AD00();
-	virtual cISC4Occupant_0052AD00 *AsOccupant();             // +0x14
+	virtual cISC4Occupant *AsOccupant();             // +0x14
 	virtual void vfn_0x18_0052AD00();
 	virtual bool GetPosition(cS3DVector3 *position); // +0x1C
 };
 struct AutomatonHash_0052AD00 { size_t operator()(const cISC4Automaton_0052AD00 *automaton) const { return (size_t)automaton; } };
 typedef std::hash_set<cISC4Automaton_0052AD00 *, AutomatonHash_0052AD00> AutomatonSet_0052AD00;
-struct OccupantHash_0052AD00 { size_t operator()(const cRZAutoRefCount<cISC4Occupant_0052AD00> &occupant) const { return (size_t)occupant.p; } };
-typedef std::hash_set<cRZAutoRefCount<cISC4Occupant_0052AD00>, OccupantHash_0052AD00> OccupantSet_0052AD00;
-class cISC4CitySituationAdvice_0052AD00 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0052AD00();
-	virtual int GetSuccessCondition();                     // +0x10
-	virtual void vfn_0x14_0052AD00(); virtual void vfn_0x18_0052AD00(); virtual void vfn_0x1c_0052AD00();
-	virtual float GetMinTargetDistance();                    // +0x20
-	virtual float GetMaxTargetDistance();                    // +0x24
-	virtual void vfn_0x28_0052AD00(); virtual void vfn_0x2c_0052AD00(); virtual void vfn_0x30_0052AD00(); virtual void vfn_0x34_0052AD00(); virtual void vfn_0x38_0052AD00();
-	virtual bool CheckSituationFlag(int flag);                  // +0x3C
-};
+struct OccupantHash_0052AD00 { size_t operator()(const cRZAutoRefCount<cISC4Occupant> &occupant) const { return (size_t)occupant.p; } };
+typedef std::hash_set<cRZAutoRefCount<cISC4Occupant>, OccupantHash_0052AD00> OccupantSet_0052AD00;
 class cPositionSource_0052AD00 : public cIGZUnknown
 {
 public:
@@ -99,7 +82,7 @@ public:
 	virtual void vfn_0x78_0052AD00(); virtual void vfn_0x7c_0052AD00(); virtual void vfn_0x80_0052AD00(); virtual void vfn_0x84_0052AD00(); virtual void vfn_0x88_0052AD00(); virtual void vfn_0x8c_0052AD00();
 	virtual void vfn_0x90_0052AD00(); virtual void vfn_0x94_0052AD00(); virtual void vfn_0x98_0052AD00(); virtual void vfn_0x9c_0052AD00(); virtual void vfn_0xa0_0052AD00(); virtual void vfn_0xa4_0052AD00();
 	virtual void vfn_0xa8_0052AD00(); virtual void vfn_0xac_0052AD00(); virtual void vfn_0xb0_0052AD00(); virtual void vfn_0xb4_0052AD00(); virtual void vfn_0xb8_0052AD00(); virtual void vfn_0xbc_0052AD00();
-	virtual cISC4Occupant_0052AD00 *GetBuilding();            // +0xC0
+	virtual cISC4Occupant *GetBuilding();            // +0xC0
 };
 class cISC4TrafficAutomaton_0052AD00 : public cIGZUnknown
 {
@@ -151,16 +134,16 @@ extern const uint32_t kPlayerVehicleGroup_0052AD00;           // 0xA97C10, 0x193
 class cSC4CitySituationManager_0052AD00
 {
 public:
-	cISC4Occupant_0052AD00 *FindTarget(bool notify);
+	cISC4Occupant *FindTarget(bool notify);
 	void GetCurrentTargetGroups_0052AD00(std::vector<uint32_t> &groups);                               // 0x529AF0
-	cISC4Occupant_0052AD00 *FindOccupantByGroup_0052AD00(uint32_t group);                                // 0x528360
+	cISC4Occupant *FindOccupantByGroup_0052AD00(uint32_t group);                                // 0x528360
 	bool GetInstancesOfGroup_0052AD00(const std::vector<uint32_t> &groups, AutomatonSet_0052AD00 &automata);     // 0x525640
 	bool CanPlayerDrive_0052AD00(cISC4Automaton_0052AD00 *automaton);                                    // 0x5245F0
-	cISC4Occupant_0052AD00 *ChooseRandomOccupant_0052AD00(OccupantList_0052AD00 *list);                           // 0x526380
-	cISC4Occupant_0052AD00 *CallTargetScriptFunction_0052AD00(int id, const std::vector<uint32_t> &groups);          // 0x524F00
-	void SetTarget_0052AD00(cISC4Occupant_0052AD00 *target);                                             // 0x528580
+	cISC4Occupant *ChooseRandomOccupant_0052AD00(OccupantList_0052AD00 *list);                           // 0x526380
+	cISC4Occupant *CallTargetScriptFunction_0052AD00(int id, const std::vector<uint32_t> &groups);          // 0x524F00
+	void SetTarget_0052AD00(cISC4Occupant *target);                                             // 0x528580
 	char pad_0x000[0x9f4];
-	cRZAutoRefCount<cISC4CitySituationAdvice_0052AD00> advice;                             // +0x9F4
+	cRZAutoRefCount<cISC4CitySituationAdvice> advice;                             // +0x9F4
 	char pad_0x9f8[0xa4c - 0x9f8];
 	cRZAutoRefCount<cPositionSource_0052AD00> positionSource;                 // +0xA4C
 	char pad_0xa50[0xa60 - 0xa50];
@@ -171,11 +154,11 @@ public:
 	int targetScript;                                // +0xAE8
 };
 #pragma code_seg(".text$0052AD00")
-cISC4Occupant_0052AD00 *cSC4CitySituationManager_0052AD00::FindTarget(bool notify)
+cISC4Occupant *cSC4CitySituationManager_0052AD00::FindTarget(bool notify)
 {
 	if (!advice || !positionSource)
 		return 0;
-	cRZAutoRefCount<cISC4Occupant_0052AD00> result;
+	cRZAutoRefCount<cISC4Occupant> result;
 	std::vector<uint32_t> groups;
 	GetCurrentTargetGroups_0052AD00(groups);
 	cS3DVector3 center(gZeroF_0052AD00), position(gZeroF_0052AD00);

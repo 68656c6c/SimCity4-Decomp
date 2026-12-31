@@ -7,6 +7,9 @@
 #include "cISC4Occupant.h"
 #include "cIGZFramework.h"
 #include "cISC4BudgetSimulator.h"
+#include "cISCPropertyHolder.h"
+#include "cISC4LineItem.h"
+#include "cISC4DepartmentBudget.h"
 #define SLOT_006FB120(n) virtual void vfn_0x##n();
 #define SLOT4_006FB120(n) SLOT_006FB120(n##0) SLOT_006FB120(n##4) SLOT_006FB120(n##8) SLOT_006FB120(n##c)
 
@@ -53,28 +56,10 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_006FB120<T> &, const ListAlloc_006FB120<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_006FB120<T> &, const ListAlloc_006FB120<U> &) { return false; }
 
-class cISCPropertyHolder
-{
-public:
-	SLOT4_006FB120(0) SLOT4_006FB120(1) SLOT_006FB120(20) SLOT_006FB120(24)
-	virtual bool AddProperty(uint32_t id, uint32_t type, uint32_t count, bool notify);   // +0x28 (argument names inferred)
-};
 bool GetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, float &value);      // 0x005FD4F0
 bool GetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, uint32_t &value);   // 0x005FD480
 void SetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, float value);       // 0x005FE4F0
 void SetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, uint32_t value);    // 0x005FE3C0
-
-class cISC4Occupant_006FB120
-{
-public:
-	SLOT_006FB120(00)
-	virtual uint32_t AddRef();                          // +0x04
-	virtual uint32_t Release();                         // +0x08
-	SLOT_006FB120(0c) SLOT_006FB120(10) SLOT_006FB120(14)
-	virtual cISCPropertyHolder *AsPropertyHolder();     // +0x18
-	SLOT_006FB120(1c) SLOT4_006FB120(2) SLOT4_006FB120(3) SLOT4_006FB120(4) SLOT_006FB120(50) SLOT_006FB120(54)
-	virtual bool IsOccupantGroup(uint32_t group);       // +0x58
-};
 
 struct tBuildingPurpose_006FB120
 {
@@ -87,32 +72,10 @@ public:
 	SLOT_006FB120(00)
 	virtual uint32_t AddRef();                          // +0x04
 	virtual uint32_t Release();                         // +0x08
-	virtual cISC4Occupant_006FB120 *AsOccupant();                // +0x0c
+	virtual cISC4Occupant *AsOccupant();                // +0x0c
 	virtual uint32_t GetBuildingType();                 // +0x10
 	SLOT_006FB120(14) SLOT_006FB120(18) SLOT_006FB120(1c) SLOT_006FB120(20) SLOT_006FB120(24) SLOT_006FB120(28)
 	virtual const tBuildingPurpose_006FB120 *GetBuildingProfile();       // +0x2c
-};
-
-class cISC4LineItem_006FB120
-{
-public:
-	SLOT4_006FB120(0) SLOT4_006FB120(1)
-	virtual int64_t GetSecondaryInfoField();                         // +0x20
-	virtual void SetSecondaryInfoField(int64_t count);               // +0x24
-	SLOT_006FB120(28) SLOT_006FB120(2c) SLOT4_006FB120(3) SLOT_006FB120(40) SLOT_006FB120(44)
-	virtual void SetDisplayFlag(uint32_t flag, bool value);    // +0x48
-};
-
-class cISC4DepartmentBudget
-{
-public:
-	SLOT4_006FB120(0) SLOT4_006FB120(1) SLOT4_006FB120(2) SLOT4_006FB120(3) SLOT_006FB120(40) SLOT_006FB120(44)
-	virtual cISC4LineItem_006FB120 *CreateLineItemForBuildingType(uint32_t id, bool create);              // +0x48
-	virtual void RemoveLineItem(uint32_t id);                                  // +0x4c
-	virtual cISC4LineItem_006FB120 *GetLineItem(uint32_t id);                           // +0x50
-	SLOT_006FB120(54)
-	virtual void AddLocallyFundedObject(cISCPropertyHolder *building, uint32_t purpose);      // +0x58
-	virtual void RemoveLocallyFundedObject(cISCPropertyHolder *building, uint32_t purpose);   // +0x5c
 };
 
 struct BudgetItem
@@ -125,7 +88,7 @@ struct BudgetItem
 	BudgetItem() : fundingRatio_006FB120(0.0f) {}
 };
 
-typedef std::list<cISC4Occupant_006FB120 *, ListAlloc_006FB120<cISC4Occupant_006FB120 *> > tOccupantList_006FB120;
+typedef std::list<cISC4Occupant *, ListAlloc_006FB120<cISC4Occupant *> > tOccupantList_006FB120;
 
 class cSC4ResidentialSimulator_006FB120
 {
@@ -168,7 +131,7 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 			department->RemoveLocallyFundedObject(holder, 0xCA565486);
 		else
 			department->AddLocallyFundedObject(holder, 0xCA565486);
-		cISC4LineItem_006FB120 *lineItem = department->GetLineItem(hospitalBudget.lineItem);
+		cISC4LineItem *lineItem = department->GetLineItem(hospitalBudget.lineItem);
 		lineItem->SetSecondaryInfoField(lineItem->GetSecondaryInfoField() + (added ? 1 : -1));
 		if (!added && lineItem->GetSecondaryInfoField() == 0)
 			department->RemoveLineItem(hospitalBudget.lineItem);
@@ -252,7 +215,7 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 			department->RemoveLocallyFundedObject(holder, 0xEA5654B6);
 		else
 			department->AddLocallyFundedObject(holder, 0xEA5654B6);
-		cISC4LineItem_006FB120 *lineItem = department->GetLineItem(schoolBudget.lineItem);
+		cISC4LineItem *lineItem = department->GetLineItem(schoolBudget.lineItem);
 		lineItem->SetSecondaryInfoField(lineItem->GetSecondaryInfoField() + (added ? 1 : -1));
 		if (!added && lineItem->GetSecondaryInfoField() == 0)
 			department->RemoveLineItem(schoolBudget.lineItem);

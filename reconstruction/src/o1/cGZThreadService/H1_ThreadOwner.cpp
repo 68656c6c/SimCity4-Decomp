@@ -9,73 +9,8 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-private:
-	void *data;
-};
-
-class cRZThreadObj
-{
-public:
-	cRZThreadObj();
-	virtual ~cRZThreadObj();
-	virtual void SetRunnable(void *runnable);
-	virtual int Create(void *function, void *argument);
-	virtual void Slot3();
-	virtual void Wait();
-	virtual void Start();
-	virtual void Slot6();
-	virtual void Signal();
-	virtual void Join(int timeout);
-	virtual uint32_t Slot9();
-	virtual uint32_t Slot10();
-	virtual int IsRunning();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void GetThreadId(uint32_t *out);
-	virtual void Slot16();
-private:
-	void *data;
-};
-
-class cThreadServiceState
-{
-public:
-	cThreadServiceState();    // 0x00984FA0
-	~cThreadServiceState();   // 0x00984FC4
-
-	bool running;             // +0x00
-	uint32_t field04;         // +0x04
-	void *wakeEvent;          // +0x08
-	cRZThreadObj thread;      // +0x0C
-	bool stopRequested;       // +0x14
-	cRZCriticalSection lock;  // +0x18
-};
+#include "cRZThreadObj.h"
+#include "cThreadServiceState.h"
 
 class cGZThreadService
 {

@@ -2,14 +2,7 @@
 #include <vector>
 #include <hash_map>
 #include <utility>
-typedef unsigned int uint32_t;
-struct tF104Key
-{
-	tF104Key() {}
-	tF104Key(const tF104Key &o) : type(o.type), group(o.group), instance(o.instance) {}
-	bool operator==(tF104Key const &other) const;   // 0x0096D895
-	uint32_t type, group, instance;
-};
+#include "tF104Key.h"
 struct ResourceKeyHash
 {
 	size_t operator()(tF104Key const key) const { return key.instance; }

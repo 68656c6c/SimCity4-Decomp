@@ -1,18 +1,12 @@
-class cIUnknown_00794060
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
+#include "gzcom.h"
 
 struct tAutoPtr_00794060
 {
 	tAutoPtr_00794060() : object(0) {}
 	~tAutoPtr_00794060() { if (object) object->Release(); }
-	tAutoPtr_00794060 &operator=(cIUnknown_00794060 *other)
+	tAutoPtr_00794060 &operator=(cIGZUnknown *other)
 	{
-		cIUnknown_00794060 *old = object;
+		cIGZUnknown *old = object;
 		if (other != old)
 		{
 			if (other)
@@ -23,7 +17,7 @@ struct tAutoPtr_00794060
 		}
 		return *this;
 	}
-	cIUnknown_00794060 *object;
+	cIGZUnknown *object;
 };
 
 // reference counting base, 8 bytes
@@ -54,7 +48,7 @@ private:
 	int data[0x35];
 };
 
-extern cIUnknown_00794060 *gService_00794060;   // 0x00B43CC4
+extern cIGZUnknown *gService_00794060;   // 0x00B43CC4
 
 class cObject_00794060 : public cWindowBase_00794060, public cRZUnknown_00794060, public cInterfaceA_00794060
 {

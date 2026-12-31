@@ -3,10 +3,10 @@
 #include <list>
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "cCellRect.h"
 
 #define VFN4_004B4300(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 
-struct cCellRect_004B4300 { int left, top, right, bottom; };
 class cISC4PathInfo_004B4300
 {
 public:
@@ -75,7 +75,7 @@ void cSC4TrafficNetworkMap_004B4300::AddOccupant(cISC4NetworkOccupant *occupant)
 				UpdateEdges_004B4300(occupant, result.first);
 			}
 		}
-		cCellRect_004B4300 cells;
+		cCellRect cells;
 		occupant->AsOccupant()->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(cells));
 		const tCellOffset_004B4300 *offset = DAT_00a8fdc4_004B4300;
 		for (int side = 0; side < 4; ++side, ++offset)

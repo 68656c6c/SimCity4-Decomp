@@ -26,6 +26,7 @@
 #include "cIGZWinMgr.h"
 #include "cRZVariant.h"
 #include "models/RZSysServPtr.h"
+#include "cStrList.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -33,7 +34,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -88,28 +88,7 @@ public:
 };
 cIGZDrawSvcC_009CF3C8 *RZGetDrawSvcC_009CF3C8();   // 0x00913C72
 
-struct cStrAlloc_009CF3C8 { cStrAlloc_009CF3C8() {} };
-struct cStrNode_009CF3C8;
-struct cStrIter_009CF3C8
-{
-	cStrIter_009CF3C8() {}
-	cStrIter_009CF3C8(cStrNode_009CF3C8 *n) : node(n) {}
-	cStrIter_009CF3C8(const cStrIter_009CF3C8 &o) : node(o.node) {}
-	cStrNode_009CF3C8 *node;
-};
-struct cStrList_009CF3C8
-{
-	cStrList_009CF3C8(const cStrAlloc_009CF3C8 &alloc = cStrAlloc_009CF3C8());   // 0x0043AEF0 (a list of cRZString)
-	~cStrList_009CF3C8();   // 0x0043AF20
-	void pop_front();   // 0x004974C0
-	cStrIter_009CF3C8 erase(cStrIter_009CF3C8 it);   // 0x00456AB0
-	void erase_range_009CF3C8(cStrIter_009CF3C8 first, cStrIter_009CF3C8 &last);   // 0x007B6F80
-	void push_front(const cRZString &s);   // 0x0091B32D
-	cStrIter_009CF3C8 insert(cStrIter_009CF3C8 pos, const cRZString &s);   // 0x00457250
-	void push_back(const cRZString &s);   // 0x004580E0
-	void *node;
-};
-struct cStrNode_009CF3C8 { cStrNode_009CF3C8 *next; cStrNode_009CF3C8 *prev; };
+struct cStrNode;
 
 void __cdecl ComboDrawArrow_009CF3C8(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, uint32_t a, uint32_t b);   // 0x008D9900
 class cBaseTEX_009CF3C8
@@ -392,7 +371,7 @@ public:
 
 protected:
 	uint32_t flags;                // +0xDC
-	cStrList_009CF3C8 stringList;           // +0xE0 (the std::list of strings)
+	cStrList stringList;           // +0xE0 (the std::list of strings)
 	int32_t selection;             // +0xE4
 	bool locked;                   // +0xE8
 	uint8_t pad1[3];
@@ -444,7 +423,7 @@ bool cGZWinCombo_009CF3C8::do_drop_down()
         if (dirty)
         {
             unknown138 = 0;
-            for (cStrNode_009CF3C8 *p = ((cStrNode_009CF3C8 *)stringList.node)->next; p != (cStrNode_009CF3C8 *)stringList.node; p = p->next)
+            for (cStrNode *p = ((cStrNode *)stringList.node)->next; p != (cStrNode *)stringList.node; p = p->next)
             {
                 const cRZString *s = (const cRZString *)((char *)p + 8);
                 int32_t w = ((cIGZFontW_009CF3C8 *)font)->Width(s->data(), s->size());
@@ -500,7 +479,7 @@ bool cGZWinCombo_009CF3C8::do_drop_down()
     li->SetBytes54(0, 0);
     li->SetBytes56(textGutterX, textGutterY);
     li->AsIGZWin()->SetFlag(0x10000, false);
-    for (cStrNode_009CF3C8 *p = ((cStrNode_009CF3C8 *)stringList.node)->next; p != (cStrNode_009CF3C8 *)stringList.node; p = p->next)
+    for (cStrNode *p = ((cStrNode *)stringList.node)->next; p != (cStrNode *)stringList.node; p = p->next)
     {
         li->AddItem((const cRZString *)((char *)p + 8), -2, 0);
     }

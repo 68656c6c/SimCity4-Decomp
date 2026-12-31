@@ -2,17 +2,16 @@
 #include <list>
 #include "cS3DVector3.h"
 #include "cISTETerrain.h"
+#include "cS3DTransform.h"
 #include "SC4DrawContext.h"
 
 extern float DAT_00b22c34_00583C10;                                     // fill value of an unset vector component (see 0x583A00)
 
-struct cS3DMatrix3_00583C10 { float m[9]; };
-struct cS3DTransform_00583C10 { bool mDirty, mDirty2; cS3DMatrix3_00583C10 mRotation; float mTranslation[3]; float mScale; };
 struct tMaterialState_00583C10 { unsigned char flags; float red, green, blue, alpha; };
 class cISC4DrawnObject_00583C10
 {
 public:
-	virtual void vfn_0x00_00583C10(); virtual void vfn_0x04_00583C10(); virtual void vfn_0x08_00583C10(); virtual void vfn_0x0c_00583C10(); virtual void vfn_0x10_00583C10(); virtual void vfn_0x14_00583C10(); virtual void vfn_0x18_00583C10(); virtual void vfn_0x1c_00583C10(); virtual void vfn_0x20_00583C10(); virtual void vfn_0x24_00583C10(); virtual void SetTransform(const cS3DTransform_00583C10 &transform);
+	virtual void vfn_0x00_00583C10(); virtual void vfn_0x04_00583C10(); virtual void vfn_0x08_00583C10(); virtual void vfn_0x0c_00583C10(); virtual void vfn_0x10_00583C10(); virtual void vfn_0x14_00583C10(); virtual void vfn_0x18_00583C10(); virtual void vfn_0x1c_00583C10(); virtual void vfn_0x20_00583C10(); virtual void vfn_0x24_00583C10(); virtual void SetTransform(const cS3DTransform &transform);
 	virtual void vfn_0x2c_00583C10(); virtual void Draw(SC4DrawContext *context, int flags); virtual void vfn_0x34_00583C10(); virtual void vfn_0x38_00583C10();
 	virtual void GetMaterialState(tMaterialState_00583C10 &state); virtual void SetMaterialState(const tMaterialState_00583C10 &state);
 };
@@ -25,7 +24,7 @@ struct cDrawnObjectPtr_00583C10 {
 };
 
 #pragma code_seg(".text$00583C10")
-struct tParticle_00583C10 { const tPosition_00583C10 *mPosition; cDrawnObjectPtr_00583C10 mObject; int field_0x08, field_0x0c, field_0x10, field_0x14; cS3DTransform_00583C10 mTransform; };
+struct tParticle_00583C10 { const tPosition_00583C10 *mPosition; cDrawnObjectPtr_00583C10 mObject; int field_0x08, field_0x0c, field_0x10, field_0x14; cS3DTransform mTransform; };
 class cSC4DynamicParticleSystem_00583C10 { public: bool Update(SC4DrawContext *context); int pad_0x00[4]; std::list<tParticle_00583C10> mParticles; };
 bool cSC4DynamicParticleSystem_00583C10::Update(SC4DrawContext *context)
 {

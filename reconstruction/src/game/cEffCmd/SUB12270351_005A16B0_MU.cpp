@@ -6,6 +6,7 @@
 // codegen-only: the original calls this constructor (0x408050) here, cl expands the header's version; as in 0x005A05F0
 namespace std { template <> basic_string<char, char_traits<char>, allocator<char> >::basic_string(); }
 #include "cRZString.h"
+#include "cS3DBox3.h"
 
 typedef std::vector<cRZString> ArgumentList_005A16B0;   // not const, as in the integrated sibling 0x005A0D40
 
@@ -15,12 +16,6 @@ struct cScriptBase2_005A16B0 { virtual void vfn_0x00_005A16B0(); };
 extern std::vector<unsigned long> gArgumentIndices_005A16B0;   // 0x00B22D2C
 int FindNonSwitchIndices_005A16B0(std::vector<unsigned long> *indices, ArgumentList_005A16B0 &args, int count);   // 0x0067A660
 float ParseFloat_005A16B0(const cRZString &text);   // 0x0067BBA0
-
-struct cS3DBox3_005A16B0 {
-    cS3DVector3 min;
-    cS3DVector3 max;
-    cS3DBox3_005A16B0(const cS3DVector3 &lo, const cS3DVector3 &hi) : min(lo), max(hi) {}
-};
 
 // Elements of the vectors at 0x108 and 0x1b8, from their read functions 0x005B0930 and 0x005B09D0.
 struct sEntry_005B0930_005A16B0 {
@@ -57,9 +52,9 @@ public:
     float field_0x1c;
     cS3DVector2 range_0x20;
     cS3DVector2 range_0x28;
-    cS3DBox3_005A16B0 box_0x30;
+    cS3DBox3 box_0x30;
     cS3DVector2 range_0x48;
-    cS3DBox3_005A16B0 bounds;                       // +0x50
+    cS3DBox3 bounds;                       // +0x50
     float field_0x68;
     float field_0x6c;
     float field_0x70;

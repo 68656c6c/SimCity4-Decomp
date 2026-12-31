@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 0048C100
 typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned long long ulonglong; typedef long long longlong;
@@ -251,9 +252,8 @@ struct V5 { virtual int s0(int,int,int,int,int); virtual int s1(int,int,int,int,
 #define VC4(o,n,a0,a1,a2,a3) ((V4*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-struct cIGZUnknown_gm1289h { virtual bool QueryInterface(uint, void **) = 0; virtual uint AddRef() = 0; virtual uint Release() = 0; };
 struct cIFilter2_gm1289h { virtual void f0() = 0; };
-struct cSC4OccupantFilter_gm1289h : cIGZUnknown_gm1289h, cIFilter2_gm1289h {
+struct cSC4OccupantFilter_gm1289h : cIGZUnknown, cIFilter2_gm1289h {
     cSC4OccupantFilter_gm1289h();
     int rc;
 };

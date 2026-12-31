@@ -5,6 +5,8 @@
 // magenta colour-keyed background.
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "cGZWin.h"
+#include "cIGZWinFileBrowser.h"
 
 template <int N> struct Idx_0099EF11 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_0099EF11<N>); };
@@ -32,15 +34,7 @@ public:
 bool DrawCircleRing_0099EF11(cISurface_0099EF11 *surface, int32_t left, int32_t top, int32_t right, int32_t bottom, uint32_t color, uint32_t width);   // 0x008D6CF0
 void DrawFilledEllipse_0099EF11(cISurface_0099EF11 *surface, int32_t left, int32_t top, int32_t right, int32_t bottom, int32_t color);   // 0x00932670
 
-class cIGZWinFileBrowser_0099EF11 : public cIGZUnknown
-{
-};
-class cGZWin : public Fill<0x1B0 / 4>
-{
-public:
-	virtual uint32_t MakeFillColor(uint8_t red, uint8_t green, uint8_t blue);   // +0x1B0
-};
-class cGZWinFileBrowser_0099EF11 : public cIGZWinFileBrowser_0099EF11, public cGZWin
+class cGZWinFileBrowser_0099EF11 : public cIGZWinFileBrowser, public cGZWin
 {
 public:
 	bool CreateDefaultIcon(uint32_t icon, cISurface_0099EF11 *buffer, const cRZRect *rect);   // 0x0099EF11

@@ -4,7 +4,7 @@
 // stay calls (matrix copy 0.546, transform copy 0.667, TransformVector 0.666, TransformPoint 0.517).
 #include <vector>
 #include "cS3DVector3.h"
-#include "cISC4VisualEffect.h"
+#include "cISC4ComponentEffect.h"
 
 extern float DAT_00b22d40_005A9150;                                     // fill value of an unset vector component (see 0x5A6340)
 
@@ -80,7 +80,7 @@ public:
 	virtual void InitParticle_005A9150(cSC4EffectsParticle_005A9150 *particle);   // +0x2c
 };
 
-class cSC4ParticlesEffect_005A9150 : public cISC4VisualEffect, public cIParticleHandler_005A9150
+class cSC4ParticlesEffect_005A9150 : public cISC4ComponentEffect, public cIParticleHandler_005A9150
 {
 public:
 	cSC4EffectsParticle_005A9150 *CreateParticle_005A9150(const cS3DVector3 &position);   // 0x5A8930

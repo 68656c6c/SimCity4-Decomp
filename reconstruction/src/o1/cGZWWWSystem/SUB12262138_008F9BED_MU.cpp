@@ -85,11 +85,11 @@ struct cWWWJob_008F9BED
 // answers requests for some URLs without loading anything (see the integrated LoadDocument, 0x008F833D)
 class cDocumentSource_008F9BED;
 
-class cNetCache_008F9BED
+class NetworkFileCache_008F9BED
 {
 public:
-	cNetCache_008F9BED();   // 0x008FD389
-	virtual ~cNetCache_008F9BED();
+	NetworkFileCache_008F9BED();   // 0x008FD389
+	virtual ~NetworkFileCache_008F9BED();
 	virtual bool Init();
 	virtual bool Shutdown();
 	virtual uint32_t AddRef();   // +0x0c
@@ -199,7 +199,7 @@ private:
 	std::list<cWWWJob_008F9BED> finishedJobs;         // +0x44
 	bool useCookies_008F9BED;                         // +0x48
 	bool useCache_008F9BED;                           // +0x49
-	cNetCache_008F9BED *cache;                        // +0x4c
+	NetworkFileCache_008F9BED *cache;                        // +0x4c
 	cRZHTTPClient_008F9BED *httpClient;               // +0x50
 	cRZFTPClient_008F9BED *ftpClient;                 // +0x54
 	cRZCookieManager_008F9BED *cookieManager;         // +0x58
@@ -218,7 +218,7 @@ cGZWWWSystem_008F9BED::cGZWWWSystem_008F9BED()
 	  useCache_008F9BED(false),
 	  cache(0)
 {
-	cache = new cNetCache_008F9BED;
+	cache = new NetworkFileCache_008F9BED;
 	cache->AddRef();
 	cookieManager = new cRZCookieManager_008F9BED;
 	cookieManager->AddRef();

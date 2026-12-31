@@ -14,6 +14,8 @@
 #include "cRZCriticalSection.h"
 #include "cIGZMessageServer.h"
 #include "cIGZSystemService.h"
+#include "cRZSystemService.h"
+#include "cGZMessageQueue.h"
 
 struct cGZMessage
 {
@@ -34,77 +36,7 @@ public:
 	virtual bool DoMessage(cGZMessage const &msg) = 0;
 };
 
-// (only its size and the methods used here)
-class cGZMessageQueue_00473320 : public cIGZUnknown
-{
-public:
-	cGZMessageQueue_00473320();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void PushBack_00473320(cGZMessage const &msg);
-	virtual void PushFront_00473320(cGZMessage const &msg);
-	virtual bool RemoveFirstFound_00473320(cGZMessage const &msg);
-	virtual bool RemoveLastFound_00473320(cGZMessage const &msg);
-	virtual int32_t RemoveAllFound_00473320(cGZMessage const &msg);
-	virtual bool RemoveFirstFound_00473320(uint32_t msgType_00473320);
-	virtual bool RemoveLastFound_00473320(uint32_t msgType_00473320);
-	virtual int32_t RemoveAllFound_00473320(uint32_t msgType_00473320);
-	virtual int32_t RemoveAll_00473320();
-	virtual uint32_t PeekFrontType_00473320();
-	virtual uint32_t PeekBackType_00473320();
-	virtual bool PeekAnywhereType_00473320(uint32_t msgType_00473320);
-	virtual cGZMessage const *PeekFrontMessage_00473320();
-	virtual cGZMessage const *PeekBackMessage_00473320();
-	virtual bool PeekAnywhereMessage_00473320(cGZMessage const &msg);
-	virtual uint32_t GetFrontType_00473320();
-	virtual uint32_t GetBackType_00473320();
-	virtual bool GetAnywhereType_00473320(uint32_t msgType_00473320);
-	virtual bool GetFrontMessage_00473320(cGZMessage &msgOut);
-	virtual bool GetBackMessage_00473320(cGZMessage &msgOut);
-	virtual bool GetAnywhereMessage_00473320(cGZMessage const &msg);
-	virtual uint32_t GetFrontTypeBlock_00473320();
-	virtual uint32_t GetBackTypeBlock_00473320();
-	virtual bool GetFrontMessageBlock_00473320(cGZMessage &msgOut);
-	virtual bool GetBackMessageBlock_00473320(cGZMessage &msgOut);
-	virtual uint32_t GetMessageCount_00473320();
-	virtual ~cGZMessageQueue_00473320();
-
-private:
-	uint8_t data[0x1C - 4];
-};
-
-class cRZSystemService_00473320 : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService_00473320(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService_00473320();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t dwServiceId);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool bRunning);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t unknown1);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;
-	int32_t servicePriority;
-	int32_t tickPriority;
-	bool running;
-};
-
-class cGZMessageServer_00473320 : public cRZSystemService_00473320, public cIGZMessageServer
+class cGZMessageServer_00473320 : public cRZSystemService, public cIGZMessageServer
 {
 public:
 	cGZMessageServer_00473320();
@@ -118,14 +50,14 @@ public:
 	virtual bool Shutdown();
 
 	virtual bool MessageSend(cGZMessage const &msg);
-	virtual bool MessagePost_00473320(cGZMessage const &msg, bool pushFront);
-	virtual bool AddNotification_00473320(cIGZMessageTarget *target, uint32_t msgType_00473320);
-	virtual bool RemoveNotification_00473320(cIGZMessageTarget *target, uint32_t msgType_00473320);
-	virtual void GeneralMessagePostToTarget_00473320(cGZMessage const &msg, cIGZMessageTarget *target);
-	virtual void CancelGeneralMessagePostsToTarget_00473320(cIGZMessageTarget *target);
-	virtual bool OnTick_00473320(uint32_t tickCount);
-	virtual int32_t GetMessageQueueSize_00473320();
-	virtual void SetAlwaysClearQueueOnTick_00473320(bool clearOnTick);
+	virtual bool MessagePost(const cGZMessage &msg, bool pushFront);
+	virtual bool AddNotification(cIGZMessageTarget *target, uint32_t msgType_00473320);
+	virtual bool RemoveNotification(cIGZMessageTarget *target, uint32_t msgType_00473320);
+	virtual bool GeneralMessagePostToTarget(const cGZMessage &msg, cIGZMessageTarget *target);
+	virtual bool CancelGeneralMessagePostsToTarget(cIGZMessageTarget *target);
+	virtual bool OnTick(uint32_t tickCount);
+	virtual uint32_t GetMessageQueueSize();
+	virtual cIGZMessageServer *SetAlwaysClearQueueOnTick(bool clearOnTick);
 
 protected:
 	struct DelayedNotificationInfo_00473320
@@ -166,7 +98,7 @@ protected:
 	cRZCriticalSection notificationLock;              // +0x20
 	cRZCriticalSection messageQueueLock;              // +0x28
 	cRZCriticalSection generalMessagePostLock;        // +0x30
-	cGZMessageQueue_00473320 messageQueue;                     // +0x38
+	cGZMessageQueue messageQueue;                     // +0x38
 	uint64_t totalMessagesDequeued;                   // +0x58
 	int32_t pendingNotificationOps;                   // +0x60
 	bool alwaysClearQueueOnTick;                      // +0x64

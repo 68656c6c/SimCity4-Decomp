@@ -2,9 +2,9 @@
 // of the building configuration's entries.
 #include <map>
 #include <vector>
-struct SC4Percentage_006C10F0 { float v; SC4Percentage_006C10F0() : v(0) {} };
+#include "SC4Percentage.h"
 typedef std::map<unsigned long, unsigned short> tTypeCountMap_006C10F0;
-typedef std::map<unsigned long, SC4Percentage_006C10F0> tPercentMap_006C10F0;
+typedef std::map<unsigned long, SC4Percentage> tPercentMap_006C10F0;
 struct cSC4LotConfiguration_006C10F0 {
     char pad_0x00[0xc];
     std::vector<tTypeCountMap_006C10F0> occupantTypes;
@@ -79,9 +79,9 @@ void cSC4Lot_006C10F0::GetOccupancyByType(tPercentMap_006C10F0 *out)
                 float capacity = amount;
                 float share = (occupantCount / capacity) * ((float)averages[i] / (float)total);
                 if (out->find(type) != out->end())
-                    (*out)[type].v += share;
+                    (*out)[type].value += share;
                 else
-                    (*out)[type].v = share;
+                    (*out)[type].value = share;
             }
         }
     }

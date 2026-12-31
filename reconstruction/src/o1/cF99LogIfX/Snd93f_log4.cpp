@@ -5,8 +5,7 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
-
-typedef unsigned int u32;
+#include "cF99LockI.h"
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -53,12 +52,6 @@ cF99AllocI *F99AllocB()
 	return g_f99AllocB;
 }
 
-struct cF99LockI
-{
-	virtual void v0() = 0;
-	virtual u32 Lock() = 0;
-	virtual u32 Unlock() = 0;
-};
 struct cF99LockObj { const void *vp; void *data; operator cF99LockI &() { return *(cF99LockI *)this; } };
 struct cF99Guard
 {
@@ -73,7 +66,7 @@ struct cF99ListB { unsigned *hdr; void Clear(); };   // 0x009677E6
 // output sink: Write(const char*) at slot 0xE, Write(cRZString&) at 0xF
 struct cF99Out : Fill<14> { virtual void WriteC(const char *s) = 0; virtual void WriteS(const cRZString &s) = 0; };
 // a backend (cAdBase-like): Release slot 2, Dump(stream) slot 6, name slot 9
-struct cF99Be { virtual bool QueryInterface(u32 iid, void **out) = 0; virtual u32 AddRef() = 0; virtual u32 Release() = 0;
+struct cF99Be { virtual bool QueryInterface(uint32_t iid, void **out) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0;
 	virtual void s3() = 0; virtual void s4() = 0; virtual void s5() = 0;
 	virtual void Dump(cF99Out *out) = 0; virtual void s7() = 0; virtual void s8() = 0; virtual const char *GetName() = 0; };
 

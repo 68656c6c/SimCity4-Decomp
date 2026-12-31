@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <hash_map>
 #include <vector>
+#include "SC4Percentage.h"
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
@@ -91,16 +92,6 @@ struct cSC4ResponseCurve_0071A0C0                            // 0x10 bytes
 	float GetOutputValue(float x);                  // 0x005F4250
 };
 
-struct SC4Percentage_0071A0C0
-{
-	SC4Percentage_0071A0C0() : value(0.0f) {}
-	SC4Percentage_0071A0C0(float newValue) : value(newValue) {}
-	operator float() const { return value; }
-	SC4Percentage_0071A0C0 &operator=(float v) { value = v; return *this; }
-	SC4Percentage_0071A0C0 &operator+=(float v) { value += v; return *this; }
-	SC4Percentage_0071A0C0 &operator/=(float v) { value /= v; return *this; }
-	float value;
-};
 // value of the map of 0x006D90F0
 struct tJunctionTraffic_0071A0C0
 {
@@ -109,8 +100,8 @@ struct tJunctionTraffic_0071A0C0
 	int field_0x08;
 	float capacity;                                 // +0x0c
 	uint8_t networks;                               // +0x10, one bit per network
-	SC4Percentage_0071A0C0 publishedTraffic;                         // +0x14
-	SC4Percentage_0071A0C0 congestion;                               // +0x18
+	SC4Percentage publishedTraffic;                         // +0x14
+	SC4Percentage congestion;                               // +0x18
 	std::vector<int> field_0x1c;
 	int field_0x28;
 	float costPerTraveller;                         // +0x2c
@@ -169,10 +160,10 @@ struct tNetworkLoad_0071A0C0 { float sum; int overloaded; int x; int z; float pe
 struct tJunctionLoad_0071A0C0
 {
 	uint16_t count;
-	SC4Percentage_0071A0C0 sum;
+	SC4Percentage sum;
 	int x, z;                                       // cell of the minimum
-	SC4Percentage_0071A0C0 minimum;
-	void Record(const SC4Percentage_0071A0C0 &load, int cellX, int cellZ)
+	SC4Percentage minimum;
+	void Record(const SC4Percentage &load, int cellX, int cellZ)
 	{
 		sum += load;
 		count++;
@@ -411,7 +402,7 @@ bool cSC4TrafficSimulator::WorkOnCreateMaps(const cSC4LimitTimer_0071A0C0 &limit
 			float junctionLoad = junction.GetLoad();
 			if (junctionLoad > load)
 				load = junctionLoad;
-			SC4Percentage_0071A0C0 relative = std::min(junctionLoad, 1.0f);
+			SC4Percentage relative = std::min(junctionLoad, 1.0f);
 			junction.congestion = relative;
 			int network = 0;
 			do

@@ -10,6 +10,9 @@
 typedef void *HANDLE;
 
 #include "cRZAutoRefCount.h"
+#include "cSLString.h"
+#include "cRZDirectory.h"
+#include "cRZPathParts.h"
 
 struct cGZBufferColorType_0043BC40
 {
@@ -29,9 +32,9 @@ struct cFaceRect_0043BC40
 class cIGZBuffer
 {
 public:
-	virtual bool QueryInterface(unsigned int id, void **out) = 0;
-	virtual unsigned int AddRef() = 0;
-	virtual unsigned int Release() = 0;
+	virtual bool QueryInterface(uint32_t id, void **out) = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
 	virtual bool Init(int width, int height, cGZBufferColorType_0043BC40 format) = 0;
 	virtual void vfn_0x10() = 0;
 	virtual void vfn_0x14() = 0;
@@ -66,9 +69,9 @@ public:
 class cIGZGraphicsImageService_0043BC40
 {
 public:
-	virtual bool QueryInterface(unsigned int id, void **out) = 0;
-	virtual unsigned int AddRef() = 0;
-	virtual unsigned int Release() = 0;
+	virtual bool QueryInterface(uint32_t id, void **out) = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
 	virtual void vfn_0x0c() = 0;
 	virtual bool ReadImage(const cIGZString &path, cIGZBuffer **image, int imageType) = 0;
 	virtual void vfn_0x14() = 0;
@@ -81,9 +84,9 @@ public:
 class cIGZGraphicSystem
 {
 public:
-	virtual bool QueryInterface(unsigned int id, void **out) = 0;
-	virtual unsigned int AddRef() = 0;
-	virtual unsigned int Release() = 0;
+	virtual bool QueryInterface(uint32_t id, void **out) = 0;
+	virtual uint32_t AddRef() = 0;
+	virtual uint32_t Release() = 0;
 	virtual bool CreateBuffer(cIGZBuffer **out) = 0;
 };
 
@@ -206,53 +209,8 @@ cIGZCOM *GZCOM();   // 0x0090DDF1
 
 void RZConvertFromSystemEncoding_0043BC40(cRZString *src, int32_t length, cRZString *dest);   // 0x00911466
 
-class cSLString_0043BC40 : public cRZString
-{
-public:
-	cSLString_0043BC40(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-private:
-	uint32_t mType, mGroup, mInstance;
-};
 
-class cRZDirectory_0043BC40
-{
-public:
-	cRZDirectory_0043BC40(const cRZString &path, bool readDirEntriesImmediately, bool includeCurrentDotDir, bool includeParentDotDir);   // 0x0091BD31
-	~cRZDirectory_0043BC40();   // 0x0091B2F7
 
-	bool ChangeDirectory(const cRZString &path, bool readDirEntriesImmediately);               // 0x0091BCAD
-	void SetNewDirectoryEntryFilter(const cRZString &filter, bool readDirEntriesImmediately);  // 0x0091BCD7
-	bool ReadDirectoryFileEntriesIntoStringList(std::list<cRZString> &list);                   // 0x0091B9C7
-	cRZString GetDirectoryPath() const { return path; }   // (expanded: copies the string at +0x08)
-
-	static bool DoesDirectoryExist(const cRZString &path);   // 0x0091B6CA
-	static bool MakeDirectoryTree(const cRZString &path);    // 0x0091B738
-
-protected:
-	void *dirEntries;            // +0x00 (std::list<cRZDirectoryEntry>)
-	uint32_t entryCount;         // +0x04
-	cRZString path;              // +0x08
-	cRZString entryFilter;       // +0x1C
-	bool includeCurrentDotDir;   // +0x30
-	bool includeParentDotDir;    // +0x31
-};
-
-class cRZPathParts_0043BC40
-{
-public:
-	cRZPathParts_0043BC40(const cRZString &path);   // 0x0091C2C5
-
-	bool SetName(const cRZString &name, bool split);             // 0x0091C3DC
-	bool SetExtension(const cRZString &extension, bool split);   // 0x0091C41B
-	cRZString GetFullPath();                                     // 0x0091C507
-
-protected:
-	cRZString drive;       // +0x00
-	cRZString directory;   // +0x14
-	cRZString name;        // +0x28
-	cRZString extension;   // +0x3C
-	cRZString full;        // +0x50
-};
 
 class cRZIniFile_0043BC40
 {
@@ -311,16 +269,16 @@ bool cSC4MySimPool_0043BC40::Import(uint32_t &count)
 {
 	cRZString filePath;
 	cIGZGraphicsImageService_0043BC40 *imageService = NULL;
-	cSLString_0043BC40 maleText(0xEA231E96, 0x6A7630C6, true);
+	cSLString maleText(0xEA231E96, 0x6A7630C6, true);
 	count = 0;
 	if (!FindTheSimsInstallation())
 		return false;
 
 	cRZString userDirectory;
 	gSC4App_0043BC40->GetMySimDirectory(userDirectory);
-	if (!cRZDirectory_0043BC40::DoesDirectoryExist(userDirectory))
-		cRZDirectory_0043BC40::MakeDirectoryTree(userDirectory);
-	cRZPathParts_0043BC40 bitmapPath(userDirectory);
+	if (!cRZDirectory::DoesDirectoryExist(userDirectory))
+		cRZDirectory::MakeDirectoryTree(userDirectory);
+	cRZPathParts bitmapPath(userDirectory);
 	bitmapPath.SetExtension(".bmp", false);
 
 	GZCOM()->GetClassObject(0xA2FFB5D3, 0x02FFBB60, (void **)&imageService);
@@ -338,13 +296,13 @@ bool cSC4MySimPool_0043BC40::Import(uint32_t &count)
 		cRZString userDataPath;
 		cRZString exportPath;
 		std::list<cRZString> publishedFiles;
-		cRZDirectory_0043BC40 exportDirectory(cRZString(), false, false, false);
+		cRZDirectory exportDirectory(cRZString(), false, false, false);
 
 		if (userData == 1)
 			userDataPath.Sprintf("%s%sUserData", GetTheSimsPath().ToChar(), "\\");
 		else
 			userDataPath.Sprintf("%s%sUserData%d", GetTheSimsPath().ToChar(), "\\", userData);
-		if (!cRZDirectory_0043BC40::DoesDirectoryExist(userDataPath))
+		if (!cRZDirectory::DoesDirectoryExist(userDataPath))
 			continue;
 
 		exportPath = userDataPath + "\\" + "Export" + "\\";
@@ -381,7 +339,7 @@ bool cSC4MySimPool_0043BC40::Import(uint32_t &count)
 				description.Resize(description.length() - 1);
 
 			cRZString faceDirectory(userDataPath + "\\" + "Web Pages" + "\\" + description + "\\" + "FamilyGFX" + "\\");
-			cRZPathParts_0043BC40 facePath(faceDirectory);
+			cRZPathParts facePath(faceDirectory);
 			facePath.SetExtension(".jpg", false);
 			ini->ReadNumber("FamilyInfo", "sims_family_nummembers", memberCount);
 			ini->ReadEntry("FamilyInfo", "sims_family_name", familyName);

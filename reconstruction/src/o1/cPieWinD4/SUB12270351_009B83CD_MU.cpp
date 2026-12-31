@@ -23,6 +23,10 @@
 #include "cIGZWinMgr.h"
 #include "cRZVariant.h"
 #include "models/RZSysServPtr.h"
+#include "cElemB.h"
+#include "cIGZPieCanvas.h"
+#include "cIGZWinPie.h"
+#include "cPieRect.h"
 #include "cIGZFont.h"
 
 // (the fade effect a window surface exposes)
@@ -31,7 +35,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -48,90 +51,14 @@ public:
 
 // ---- cGZWinPie_009B83CD (provisional name): the family of windows behind the vtables
 // 0xADE188 / 0xADE648 / 0xADEA90 / 0xADEEC0 / 0xADF2E8. cGZWin first, with the
-// interface cIGZWinPie_009B83CD (iid 0x02CF2351) at +0xD8. The interface methods are numbered
+// interface cIGZWinPie (iid 0x02CF2351) at +0xD8. The interface methods are numbered
 // by vtable slot; members are named by their offset from the interface.
 
-class cPieShape_009B83CD;
 class cHtmlCell_009B83CD;
-struct cPieRect_009B83CD : cRZRect { cPieRect_009B83CD(); };   // 0x00441A50
 extern const float gFloatMin_009B83CD;   // 0x00A81054
 extern const float gFloatUnset_009B83CD;   // 0x00B17C1C
-class cIGZPieCanvas_009B83CD : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual bool Lock(uint32_t flag) = 0;     // 6
-	virtual void Unlock(uint32_t flag) = 0;   // 7
-	virtual bool IsLocked() = 0;              // 8
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Slot18(uint32_t a, const cRZRect *r) = 0;   // 0x48
-	virtual void Unused19() = 0; virtual void Unused20() = 0; virtual void Unused21() = 0;
-	virtual void Unused22() = 0; virtual void Unused23() = 0; virtual void Unused24() = 0;
-	virtual void Unused25() = 0; virtual void Unused26() = 0; virtual void Unused27() = 0;
-	virtual bool Slot28(int32_t a, int32_t b, int32_t c, int32_t d, cIGZUnknown *e, int32_t f) = 0;   // 0x70
-	virtual bool Slot29_009B83CD(cIGZUnknown *bmp, const cRZRect *src, const cRZRect *dst, int32_t d) = 0;   // 0x74
-};
 
-class cIGZWinPie_009B83CD : public cIGZUnknown
-{
-public:
-	virtual void SetByte54_009B83CD(uint8_t v) = 0;   // 3
-	virtual void SetByte55_009B83CD(uint8_t v) = 0;   // 4
-	virtual void SetInt50_009B83CD(int32_t v) = 0;   // 5
-	virtual void SetInt58_009B83CD(int32_t v) = 0;   // 6
-	virtual void SetObject6C_009B83CD(cIGZUnknown *obj) = 0;   // 7
-	virtual void SetBytes64_5C_009B83CD(uint8_t a, uint8_t b) = 0;   // 8
-	virtual void SetInt68_009B83CD(int32_t v) = 0;   // 9
-	virtual void SetInt60_009B83CD(int32_t v) = 0;   // 10
-	virtual void SetObject70_009B83CD(cIGZUnknown *obj) = 0;   // 11
-	virtual void SetRect08_009B83CD(const cRZRect *rect) = 0;   // 12
-	virtual void GetRect08_009B83CD(cRZRect *rect) = 0;   // 13
-	virtual void Refresh_009B83CD(cIGZPieCanvas_009B83CD *win) = 0;   // 14
-	virtual void SetFloat84_009B83CD(int32_t i, float v) = 0;   // 15
-	virtual void SetFloat8C_009B83CD(int32_t i, float v) = 0;   // 16
-	virtual void SetInt0C4_009B83CD(int32_t i, int32_t v) = 0;   // 17
-	virtual void Slot18() = 0;   // 18
-	virtual void Slot19() = 0;   // 19
-	virtual void SetRectF4_009B83CD(int32_t i, const cRZRect *rect) = 0;   // 20
-	virtual void SetObject11C_009B83CD(int32_t i, cIGZUnknown *obj, int32_t v) = 0;   // 21
-	virtual void SetInt13C_009B83CD(int32_t i, int32_t v) = 0;   // 22
-	virtual void SetFlag75_009B83CD(int32_t i, int32_t v) = 0;   // 23
-	virtual void SetFloat94_009B83CD(int32_t i, float v) = 0;   // 24
-	virtual void Slot25(int32_t i, uint32_t n, bool flag) = 0;   // 25
-	virtual void SetFlag79_009B83CD(int32_t i, int32_t v) = 0;   // 26
-	virtual void SetByteA4_009B83CD(int32_t i, int32_t v) = 0;   // 27
-	virtual void SetIntA8_009B83CD(int32_t i, int32_t v) = 0;   // 28
-	virtual void SetObject12C_009B83CD(int32_t i, cIGZUnknown *obj, int32_t v) = 0;   // 29
-	virtual void SetFlag7D_009B83CD(int32_t i, int32_t v) = 0;   // 30
-	virtual void SetIntB8_009B83CD(int32_t v) = 0;   // 31
-	virtual void SetFlag77_009B83CD(int32_t i, int32_t v) = 0;   // 32
-	virtual void SetFloat9C_009B83CD(int32_t i, float v) = 0;   // 33
-	virtual void Slot34(int32_t i, uint32_t n, bool flag) = 0;   // 34
-	virtual void SetFlag7B_009B83CD(int32_t i, int32_t v) = 0;   // 35
-	virtual void SetIntB0_009B83CD(int32_t i, int32_t v) = 0;   // 36
-	virtual void Slot37_009B83CD() = 0;   // 37
-	virtual void SetRect30_009B83CD(const cRZRect *rect) = 0;   // 38
-	virtual void SetObject40_009B83CD(cIGZUnknown *obj, int32_t v) = 0;   // 39
-	virtual void Slot40_009B83CD() = 0;   // 40
-	virtual bool Slot41_009B83CD(uint32_t n) = 0;   // 41
-	virtual void Slot42_009B83CD() = 0;   // 42
-	virtual bool Slot43_009B83CD(cIGZPieCanvas_009B83CD *c, int32_t a, int32_t b, int32_t d, int32_t e, cIGZUnknown *o, int32_t f) = 0;   // 43
-	virtual void Slot44_009B83CD(cIGZPieCanvas_009B83CD *c, const cRZRect *r, int32_t v, int32_t f) = 0;   // 44
-	virtual void Slot45_009B83CD() = 0;   // 45
-	virtual bool Slot46(cIGZUnknown *bmp, cIGZPieCanvas_009B83CD *c, const cRZRect *src, const cRZRect *dst) = 0;   // 46
-	virtual void Slot47(cPieShape_009B83CD *shape) = 0;   // 47
-	virtual void Slot48() = 0;   // 48
-	virtual void Slot49() = 0;   // 49
-	virtual cPieShape_009B83CD *Slot50() = 0;   // 50
-	virtual cPieShape_009B83CD *Slot51_009B83CD() = 0;   // 51
-	virtual cPieShape_009B83CD *Slot52_009B83CD() = 0;   // 52
-	virtual cPieShape_009B83CD *Slot53_009B83CD() = 0;   // 53
-	virtual cGZWin *Slot54_009B83CD() = 0;   // 54
-};
-
-class cGZWinPie_009B83CD : public cGZWin, public cIGZWinPie_009B83CD
+class cGZWinPie_009B83CD : public cGZWin, public cIGZWinPie
 {
 public:
 	cGZWinPie_009B83CD();
@@ -147,14 +74,14 @@ public:
 	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
 	virtual ~cGZWinPie_009B83CD();
 	virtual void V151_009B83CD();   // 151
-	virtual void V152_009B83CD(cIGZPieCanvas_009B83CD *c);   // 152
-	virtual void V153_009B83CD(cIGZPieCanvas_009B83CD *c);   // 153
-	virtual void V154_009B83CD(cIGZPieCanvas_009B83CD *win);   // 154
-	virtual void V155_009B83CD(cIGZPieCanvas_009B83CD *c, int32_t a);   // 155
-	virtual void V156(cIGZPieCanvas_009B83CD *c, int32_t a);   // 156
-	virtual void V157_009B83CD(cIGZPieCanvas_009B83CD *c);   // 157
-	virtual void V158_009B83CD(cIGZPieCanvas_009B83CD *c);   // 158
-	virtual void V159_009B83CD(cIGZPieCanvas_009B83CD *c);   // 159
+	virtual void V152_009B83CD(cIGZPieCanvas *c);   // 152
+	virtual void V153_009B83CD(cIGZPieCanvas *c);   // 153
+	virtual void V154_009B83CD(cIGZPieCanvas *win);   // 154
+	virtual void V155_009B83CD(cIGZPieCanvas *c, int32_t a);   // 155
+	virtual void V156(cIGZPieCanvas *c, int32_t a);   // 156
+	virtual void V157_009B83CD(cIGZPieCanvas *c);   // 157
+	virtual void V158_009B83CD(cIGZPieCanvas *c);   // 158
+	virtual void V159_009B83CD(cIGZPieCanvas *c);   // 159
 	virtual int32_t V160_009B83CD(int32_t axis, float v, int32_t flag);   // 160
 	virtual float V161_009B83CD(int32_t axis, int32_t v, int32_t flag);   // 161
 	virtual int32_t V162_009B83CD(int32_t i, float f);   // 162
@@ -173,58 +100,58 @@ public:
 	virtual void V175_009B83CD(int32_t i, float *out);   // 175
 	virtual void V176_009B83CD(int32_t i, float *out);   // 176
 	virtual void V177_009B83CD(int32_t i, float *out);   // 177
-	virtual void SetByte54_009B83CD(uint8_t v);
-	virtual void SetByte55_009B83CD(uint8_t v);
-	virtual void SetInt50_009B83CD(int32_t v);
-	virtual void SetInt58_009B83CD(int32_t v);
-	virtual void SetObject6C_009B83CD(cIGZUnknown *obj);
-	virtual void SetBytes64_5C_009B83CD(uint8_t a, uint8_t b);
-	virtual void SetInt68_009B83CD(int32_t v);
-	virtual void SetInt60_009B83CD(int32_t v);
-	virtual void SetObject70_009B83CD(cIGZUnknown *obj);
-	virtual void SetRect08_009B83CD(const cRZRect *rect);
-	virtual void GetRect08_009B83CD(cRZRect *rect);
-	virtual void Refresh_009B83CD(cIGZPieCanvas_009B83CD *win);
-	virtual void SetFloat84_009B83CD(int32_t i, float v);
-	virtual void SetFloat8C_009B83CD(int32_t i, float v);
-	virtual void SetInt0C4_009B83CD(int32_t i, int32_t v);
+	virtual void SetByte54(uint8_t v);
+	virtual void SetByte55(uint8_t v);
+	virtual void SetInt50(int32_t v);
+	virtual void SetInt58(int32_t v);
+	virtual void SetObject6C(cIGZUnknown *obj);
+	virtual void SetBytes64_5C(uint8_t a, uint8_t b);
+	virtual void SetInt68(int32_t v);
+	virtual void SetInt60(int32_t v);
+	virtual void SetObject70(cIGZUnknown *obj);
+	virtual void SetRect08(const cRZRect *rect);
+	virtual void GetRect08(cRZRect *rect);
+	virtual void Refresh(cIGZPieCanvas *win);
+	virtual void SetFloat84(int32_t i, float v);
+	virtual void SetFloat8C(int32_t i, float v);
+	virtual void SetInt0C4(int32_t i, int32_t v);
 	virtual void Slot18();
 	virtual void Slot19();
-	virtual void SetRectF4_009B83CD(int32_t i, const cRZRect *rect);
-	virtual void SetObject11C_009B83CD(int32_t i, cIGZUnknown *obj, int32_t v);
-	virtual void SetInt13C_009B83CD(int32_t i, int32_t v);
-	virtual void SetFlag75_009B83CD(int32_t i, int32_t v);
-	virtual void SetFloat94_009B83CD(int32_t i, float v);
+	virtual void SetRectF4(int32_t i, const cRZRect *rect);
+	virtual void SetObject11C(int32_t i, cIGZUnknown *obj, int32_t v);
+	virtual void SetInt13C(int32_t i, int32_t v);
+	virtual void SetFlag75(int32_t i, int32_t v);
+	virtual void SetFloat94(int32_t i, float v);
 	virtual void Slot25(int32_t i, uint32_t n, bool flag);
-	virtual void SetFlag79_009B83CD(int32_t i, int32_t v);
-	virtual void SetByteA4_009B83CD(int32_t i, int32_t v);
-	virtual void SetIntA8_009B83CD(int32_t i, int32_t v);
-	virtual void SetObject12C_009B83CD(int32_t i, cIGZUnknown *obj, int32_t v);
-	virtual void SetFlag7D_009B83CD(int32_t i, int32_t v);
-	virtual void SetIntB8_009B83CD(int32_t v);
-	virtual void SetFlag77_009B83CD(int32_t i, int32_t v);
-	virtual void SetFloat9C_009B83CD(int32_t i, float v);
+	virtual void SetFlag79(int32_t i, int32_t v);
+	virtual void SetByteA4(int32_t i, int32_t v);
+	virtual void SetIntA8(int32_t i, int32_t v);
+	virtual void SetObject12C(int32_t i, cIGZUnknown *obj, int32_t v);
+	virtual void SetFlag7D(int32_t i, int32_t v);
+	virtual void SetIntB8(int32_t v);
+	virtual void SetFlag77(int32_t i, int32_t v);
+	virtual void SetFloat9C(int32_t i, float v);
 	virtual void Slot34(int32_t i, uint32_t n, bool flag);
-	virtual void SetFlag7B_009B83CD(int32_t i, int32_t v);
-	virtual void SetIntB0_009B83CD(int32_t i, int32_t v);
-	virtual void Slot37_009B83CD();
-	virtual void SetRect30_009B83CD(const cRZRect *rect);
-	virtual void SetObject40_009B83CD(cIGZUnknown *obj, int32_t v);
-	virtual void Slot40_009B83CD();
-	virtual bool Slot41_009B83CD(uint32_t n);
-	virtual void Slot42_009B83CD();
-	virtual bool Slot43_009B83CD(cIGZPieCanvas_009B83CD *c, int32_t a, int32_t b, int32_t d, int32_t e, cIGZUnknown *o, int32_t f);
-	virtual void Slot44_009B83CD(cIGZPieCanvas_009B83CD *c, const cRZRect *r, int32_t v, int32_t f);
-	virtual void Slot45_009B83CD();
-	virtual bool Slot46(cIGZUnknown *bmp, cIGZPieCanvas_009B83CD *c, const cRZRect *src, const cRZRect *dst);
-	virtual void Slot47(cPieShape_009B83CD *shape);
+	virtual void SetFlag7B(int32_t i, int32_t v);
+	virtual void SetIntB0(int32_t i, int32_t v);
+	virtual void Slot37();
+	virtual void SetRect30(const cRZRect *rect);
+	virtual void SetObject40(cIGZUnknown *obj, int32_t v);
+	virtual void Slot40();
+	virtual bool Slot41(uint32_t n);
+	virtual void Slot42();
+	virtual bool Slot43(cIGZPieCanvas *c, int32_t a, int32_t b, int32_t d, int32_t e, cIGZUnknown *o, int32_t f);
+	virtual void Slot44(cIGZPieCanvas *c, const cRZRect *r, int32_t v, int32_t f);
+	virtual void Slot45();
+	virtual bool Slot46(cIGZUnknown *bmp, cIGZPieCanvas *c, const cRZRect *src, const cRZRect *dst);
+	virtual void Slot47(cPieShape *shape);
 	virtual void Slot48();
 	virtual void Slot49();
-	virtual cPieShape_009B83CD *Slot50();
-	virtual cPieShape_009B83CD *Slot51_009B83CD();
-	virtual cPieShape_009B83CD *Slot52_009B83CD();
-	virtual cPieShape_009B83CD *Slot53_009B83CD();
-	virtual cGZWin *Slot54_009B83CD();
+	virtual cPieShape *Slot50();
+	virtual cPieShape *Slot51();
+	virtual cPieShape *Slot52();
+	virtual cPieShape *Slot53();
+	virtual cGZWin *Slot54();
 
 protected:
 	int32_t m04;
@@ -269,7 +196,7 @@ protected:
 	int32_t mBC, mC0;
 	int32_t iC4[2];               // +0x19C
 	cRZString strsCC[2];          // +0x1A4
-	cPieRect_009B83CD rectF4[2];           // +0x1CC
+	cPieRect rectF4[2];           // +0x1CC
 	int32_t m114, m118;
 	cIGZUnknown *obj11C[2];       // +0x1F4
 	int32_t i124[2];              // +0x1FC
@@ -300,18 +227,6 @@ struct cElemA_009B83CD
 	int32_t i10;
 	cRZString s;   // +0x14
 	cElemA_009B83CD &operator=(const cElemA_009B83CD &o);   // 0x009B974E
-};
-
-struct cElemB_009B83CD
-{
-	uint8_t b0;
-	int32_t i4;
-	uint8_t b8;
-	int32_t iC;
-	int32_t i10;
-	cRZString s;   // +0x14
-	cElemB_009B83CD();   // 0x009B74CE
-	cElemB_009B83CD &operator=(const cElemB_009B83CD &o);   // 0x009B978D
 };
 
 struct cElemC_009B83CD
@@ -348,15 +263,15 @@ public:
 	virtual void C19_009B83CD() = 0; virtual void C20_009B83CD() = 0; virtual void C21_009B83CD() = 0; virtual void C22_009B83CD() = 0;
 	virtual void C23_009B83CD() = 0; virtual int32_t C24_009B83CD(uint32_t a, uint32_t b) = 0; virtual void C25_009B83CD() = 0; virtual void C26_009B83CD() = 0;
 	virtual void C27_009B83CD() = 0; virtual void C28_009B83CD() = 0;
-	virtual void Slot40_009B83CD() = 0;   // 29
-	virtual void Refresh_009B83CD(cIGZPieCanvas_009B83CD *win) = 0;   // 30
-	virtual void V157_009B83CD(cIGZPieCanvas_009B83CD *c) = 0;   // 31
+	virtual void Slot40() = 0;   // 29
+	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 30
+	virtual void V157_009B83CD(cIGZPieCanvas *c) = 0;   // 31
 	virtual void C32_009B83CD() = 0; virtual void C33_009B83CD() = 0;
 	virtual float V164_009B83CD(int32_t i) = 0;   // 34
 	virtual float V165_009B83CD(int32_t i) = 0;   // 35
 	virtual void C36_009B83CD() = 0; virtual int32_t C37_009B83CD() = 0;
-	virtual cGZWin *Slot54_009B83CD() = 0;   // 38
-	virtual cIGZWinPie_009B83CD *GetWinPie_009B83CD() = 0;   // 39
+	virtual cGZWin *Slot54() = 0;   // 38
+	virtual cIGZWinPie *GetWinPie_009B83CD() = 0;   // 39
 };
 
 class cPieWinBar_009B83CD : public cGZWinPie_009B83CD, public cPieIfaceC1_009B83CD
@@ -369,14 +284,14 @@ public:
 	virtual uint32_t Release();
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual void V155_009B83CD(cIGZPieCanvas_009B83CD *c, int32_t a);
-	virtual void V156(cIGZPieCanvas_009B83CD *c, int32_t a);
-	virtual void V157_009B83CD(cIGZPieCanvas_009B83CD *c);
+	virtual void V155_009B83CD(cIGZPieCanvas *c, int32_t a);
+	virtual void V156(cIGZPieCanvas *c, int32_t a);
+	virtual void V157_009B83CD(cIGZPieCanvas *c);
 	virtual float V164_009B83CD(int32_t i);
 	virtual float V165_009B83CD(int32_t i);
-	virtual void Refresh_009B83CD(cIGZPieCanvas_009B83CD *win);
-	virtual void Slot40_009B83CD();
-	virtual cGZWin *Slot54_009B83CD();
+	virtual void Refresh(cIGZPieCanvas *win);
+	virtual void Slot40();
+	virtual cGZWin *Slot54();
 	virtual void C3_009B83CD(); virtual void C4_009B83CD(); virtual void C5_009B83CD(); virtual void C6_009B83CD();
 	virtual void C7_009B83CD(); virtual void C8_009B83CD(); virtual void C9_009B83CD(); virtual void C10_009B83CD();
 	virtual void C11_009B83CD(); virtual void C12_009B83CD(); virtual void C13_009B83CD(); virtual void C14_009B83CD();
@@ -386,11 +301,11 @@ public:
 	virtual void C27_009B83CD(); virtual void C28_009B83CD();
 	virtual void C32_009B83CD(); virtual void C33_009B83CD();
 	virtual void C36_009B83CD(); virtual int32_t C37_009B83CD();
-	virtual cIGZWinPie_009B83CD *GetWinPie_009B83CD() { return this; }
+	virtual cIGZWinPie *GetWinPie_009B83CD() { return this; }
 	int32_t mode;
 	int32_t flag;
 	std::vector<std::vector<float> > rows;   // +0x238
-	std::vector<cElemB_009B83CD> elems;   // +0x244
+	std::vector<cElemB> elems;   // +0x244
 	cVec148_009B83CD v250;   // +0x250
 	float f25c, f260, f264;
 };
@@ -413,12 +328,12 @@ public:
 	virtual void V175_009B83CD(int32_t i, float *out) = 0;   // 24
 	virtual float V164_009B83CD(int32_t i) = 0;   // 25
 	virtual float V165_009B83CD(int32_t i) = 0;   // 26
-	virtual void Refresh_009B83CD(cIGZPieCanvas_009B83CD *win) = 0;   // 27
-	virtual void V157_009B83CD(cIGZPieCanvas_009B83CD *c) = 0;   // 28
+	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 27
+	virtual void V157_009B83CD(cIGZPieCanvas *c) = 0;   // 28
 	virtual void V151_009B83CD() = 0;   // 29
-	virtual void C30_009B83CD(cIGZPieCanvas_009B83CD *c, int32_t *pt, int32_t row) = 0;
-	virtual cGZWin *Slot54_009B83CD() = 0;   // 31
-	virtual cIGZWinPie_009B83CD *GetWinPie_009B83CD() = 0;   // 32
+	virtual void C30_009B83CD(cIGZPieCanvas *c, int32_t *pt, int32_t row) = 0;
+	virtual cGZWin *Slot54() = 0;   // 31
+	virtual cIGZWinPie *GetWinPie_009B83CD() = 0;   // 32
 };
 
 class cPieWinB2_009B83CD : public cGZWinPie_009B83CD, public cPieIfaceC2_009B83CD
@@ -433,21 +348,21 @@ public:
 	virtual bool Init();
 	virtual bool Shutdown();
 	virtual void V151_009B83CD();
-	virtual void V157_009B83CD(cIGZPieCanvas_009B83CD *c);
+	virtual void V157_009B83CD(cIGZPieCanvas *c);
 	virtual float V164_009B83CD(int32_t i);
 	virtual float V165_009B83CD(int32_t i);
 	virtual void V172_009B83CD(cRZRect *rect);
 	virtual void V174_009B83CD(int32_t i, float *out);
 	virtual void V175_009B83CD(int32_t i, float *out);
-	virtual void Refresh_009B83CD(cIGZPieCanvas_009B83CD *win);
-	virtual cGZWin *Slot54_009B83CD();
+	virtual void Refresh(cIGZPieCanvas *win);
+	virtual cGZWin *Slot54();
 	virtual void C3_009B83CD(); virtual void C4_009B83CD(); virtual void C5_009B83CD(); virtual void C6_009B83CD();
 	virtual void C7_009B83CD(); virtual void C8_009B83CD(); virtual void C9_009B83CD(); virtual void C10_009B83CD();
 	virtual void C11_009B83CD(); virtual void C12_009B83CD(); virtual void C13_009B83CD(); virtual void C14_009B83CD();
 	virtual void C15_009B83CD(); virtual void C16_009B83CD(); virtual void C17_009B83CD(); virtual void C18_009B83CD();
 	virtual void C19_009B83CD(); virtual void C20_009B83CD(); virtual void C21_009B83CD();
-	virtual void C30_009B83CD(cIGZPieCanvas_009B83CD *c, int32_t *pt, int32_t row);
-	virtual cIGZWinPie_009B83CD *GetWinPie_009B83CD();
+	virtual void C30_009B83CD(cIGZPieCanvas *c, int32_t *pt, int32_t row);
+	virtual cIGZWinPie *GetWinPie_009B83CD();
 	uint8_t flag230;
 	cVecS65EE_009B83CD strs;   // +0x234
 	std::vector<cElemC_009B83CD> elems;   // +0x240
@@ -467,15 +382,15 @@ public:
 	virtual bool Shutdown() = 0;   // 4
 	virtual void C5_009B83CD() = 0; virtual void C6_009B83CD() = 0; virtual void C7_009B83CD() = 0; virtual void C8_009B83CD() = 0;
 	virtual void C9_009B83CD() = 0; virtual void C10_009B83CD() = 0;
-	virtual void Refresh_009B83CD(cIGZPieCanvas_009B83CD *win) = 0;   // 11
-	virtual void V157_009B83CD(cIGZPieCanvas_009B83CD *c) = 0;   // 12
-	virtual void SetRect08_009B83CD(const cRZRect *rect) = 0;   // 13
+	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 11
+	virtual void V157_009B83CD(cIGZPieCanvas *c) = 0;   // 12
+	virtual void SetRect08(const cRZRect *rect) = 0;   // 13
 	virtual void C14_009B83CD() = 0; virtual void C15_009B83CD() = 0; virtual void C16_009B83CD() = 0; virtual void C17_009B83CD() = 0;
 	virtual void C18_009B83CD() = 0; virtual void C19_009B83CD() = 0; virtual void C20_009B83CD() = 0; virtual void C21_009B83CD() = 0;
 	virtual void C22_009B83CD() = 0; virtual void C23_009B83CD() = 0; virtual void C24_009B83CD() = 0; virtual void C25_009B83CD() = 0;
 	virtual void C26_009B83CD() = 0; virtual void C27_009B83CD() = 0; virtual void C28_009B83CD() = 0;
-	virtual cGZWin *Slot54_009B83CD() = 0;   // 29
-	virtual cIGZWinPie_009B83CD *GetWinPie_009B83CD() = 0;   // 30
+	virtual cGZWin *Slot54() = 0;   // 29
+	virtual cIGZWinPie *GetWinPie_009B83CD() = 0;   // 30
 };
 
 class cPieWinC3_009B83CD : public cGZWinPie_009B83CD, public cPieIfaceC3_009B83CD
@@ -489,17 +404,17 @@ public:
 	virtual bool Init();
 	virtual bool Shutdown();
 	virtual void V151_009B83CD();
-	virtual void V157_009B83CD(cIGZPieCanvas_009B83CD *c);
-	virtual void SetRect08_009B83CD(const cRZRect *rect);
-	virtual void Refresh_009B83CD(cIGZPieCanvas_009B83CD *win);
-	virtual cGZWin *Slot54_009B83CD();
+	virtual void V157_009B83CD(cIGZPieCanvas *c);
+	virtual void SetRect08(const cRZRect *rect);
+	virtual void Refresh(cIGZPieCanvas *win);
+	virtual cGZWin *Slot54();
 	virtual void C5_009B83CD(); virtual void C6_009B83CD(); virtual void C7_009B83CD(); virtual void C8_009B83CD();
 	virtual void C9_009B83CD(); virtual void C10_009B83CD();
 	virtual void C14_009B83CD(); virtual void C15_009B83CD(); virtual void C16_009B83CD(); virtual void C17_009B83CD();
 	virtual void C18_009B83CD(); virtual void C19_009B83CD(); virtual void C20_009B83CD(); virtual void C21_009B83CD();
 	virtual void C22_009B83CD(); virtual void C23_009B83CD(); virtual void C24_009B83CD(); virtual void C25_009B83CD();
 	virtual void C26_009B83CD(); virtual void C27_009B83CD(); virtual void C28_009B83CD();
-	virtual cIGZWinPie_009B83CD *GetWinPie_009B83CD();
+	virtual cIGZWinPie *GetWinPie_009B83CD();
 	int32_t i230;
 	bool b234;
 	std::vector<int32_t> v238;
@@ -546,12 +461,12 @@ public:
 	virtual void C24_009B83CD() = 0;
 	virtual float V164_009B83CD(int32_t i) = 0;   // 25
 	virtual float V165_009B83CD(int32_t i) = 0;   // 26
-	virtual void Refresh_009B83CD(cIGZPieCanvas_009B83CD *win) = 0;   // 27
-	virtual void V157_009B83CD(cIGZPieCanvas_009B83CD *c) = 0;   // 28
+	virtual void Refresh(cIGZPieCanvas *win) = 0;   // 27
+	virtual void V157_009B83CD(cIGZPieCanvas *c) = 0;   // 28
 	virtual void V151_009B83CD() = 0;   // 29
-	virtual int32_t C30_009B83CD(int32_t i) = 0; virtual void C31_009B83CD(cIGZPieCanvas_009B83CD *c, int32_t *pts, int32_t i) = 0; virtual void C32_009B83CD(cIGZPieCanvas_009B83CD *c, int32_t *pts, int32_t i) = 0;
-	virtual cGZWin *Slot54_009B83CD() = 0;   // 33
-	virtual cIGZWinPie_009B83CD *GetWinPie_009B83CD() = 0;   // 34
+	virtual int32_t C30_009B83CD(int32_t i) = 0; virtual void C31_009B83CD(cIGZPieCanvas *c, int32_t *pts, int32_t i) = 0; virtual void C32_009B83CD(cIGZPieCanvas *c, int32_t *pts, int32_t i) = 0;
+	virtual cGZWin *Slot54() = 0;   // 33
+	virtual cIGZWinPie *GetWinPie_009B83CD() = 0;   // 34
 };
 
 class cPieWinD4_009B83CD : public cGZWinPie_009B83CD, public cPieIfaceC4_009B83CD
@@ -566,13 +481,13 @@ public:
 	virtual bool Init();
 	virtual bool Shutdown();
 	virtual void V151_009B83CD();
-	virtual void V155_009B83CD(cIGZPieCanvas_009B83CD *c, int32_t a);
-	virtual void V156(cIGZPieCanvas_009B83CD *c, int32_t a);
-	virtual void V157_009B83CD(cIGZPieCanvas_009B83CD *c);
+	virtual void V155_009B83CD(cIGZPieCanvas *c, int32_t a);
+	virtual void V156(cIGZPieCanvas *c, int32_t a);
+	virtual void V157_009B83CD(cIGZPieCanvas *c);
 	virtual float V164_009B83CD(int32_t i);
 	virtual float V165_009B83CD(int32_t i);
-	virtual void Refresh_009B83CD(cIGZPieCanvas_009B83CD *win);
-	virtual bool Slot43_009B83CD(cIGZPieCanvas_009B83CD *c, int32_t a, int32_t b, int32_t d, int32_t e, cIGZUnknown *o, int32_t f);
+	virtual void Refresh(cIGZPieCanvas *win);
+	virtual bool Slot43(cIGZPieCanvas *c, int32_t a, int32_t b, int32_t d, int32_t e, cIGZUnknown *o, int32_t f);
 	virtual void C3_009B83CD();
 	virtual void C4_009B83CD(cIGZUnknown *o, int32_t v);
 	virtual void C5_009B83CD();
@@ -595,9 +510,9 @@ public:
 	virtual void C22_009B83CD();
 	virtual void C23_009B83CD();
 	virtual void C24_009B83CD();
-	virtual int32_t C30_009B83CD(int32_t i); virtual void C31_009B83CD(cIGZPieCanvas_009B83CD *c, int32_t *pts, int32_t i); virtual void C32_009B83CD(cIGZPieCanvas_009B83CD *c, int32_t *pts, int32_t i);
-	virtual cGZWin *Slot54_009B83CD() { return this; }
-	virtual cIGZWinPie_009B83CD *GetWinPie_009B83CD() { return this; }
+	virtual int32_t C30_009B83CD(int32_t i); virtual void C31_009B83CD(cIGZPieCanvas *c, int32_t *pts, int32_t i); virtual void C32_009B83CD(cIGZPieCanvas *c, int32_t *pts, int32_t i);
+	virtual cGZWin *Slot54() { return this; }
+	virtual cIGZWinPie *GetWinPie_009B83CD() { return this; }
 	int32_t mode;   // +0x230
 	std::vector<std::vector<float> > rows;   // +0x234
 	std::vector<cElemA_009B83CD> elems;   // +0x240
@@ -635,7 +550,7 @@ cIGZPieFontSvc_009B83CD *RZGetPieFontSvc_009B83CD();   // 0x00913D22
 #pragma code_seg()
 
 #pragma code_seg(".text$009B83CD")
-void cPieWinD4_009B83CD::V156(cIGZPieCanvas_009B83CD *c, int32_t flags)
+void cPieWinD4_009B83CD::V156(cIGZPieCanvas *c, int32_t flags)
 {
 	int32_t color, height, margin, width;
 	uint32_t count, i;

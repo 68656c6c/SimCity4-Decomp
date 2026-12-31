@@ -9,23 +9,8 @@
 #include "cRZRandom.h"
 #include "cISC4FloraSimulator.h"
 #include "cISC4Occupant.h"
+#include "cRZCmdLine.h"
 
-// Command line; built by 0x914E14, destroyed by 0x419490.
-class cRZCmdLine_006B2F70
-{
-public:
-	cRZCmdLine_006B2F70(const char *text);   // 0x914E14
-	~cRZCmdLine_006B2F70();                  // 0x419490
-	virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70(); virtual void vfn_0x10_006B2F70(); virtual void vfn_0x14_006B2F70(); virtual void vfn_0x18_006B2F70(); virtual void vfn_0x1c_006B2F70(); virtual void vfn_0x20_006B2F70(); virtual void vfn_0x24_006B2F70(); virtual void vfn_0x28_006B2F70(); virtual void vfn_0x2c_006B2F70(); virtual void vfn_0x30_006B2F70(); virtual void vfn_0x34_006B2F70(); virtual void vfn_0x38_006B2F70(); virtual void vfn_0x3c_006B2F70();
-	virtual const cRZString &GetArgument_006B2F70(int index) const;   // +0x40
-	int GetArgumentCount() const;   // 0x913E8A
-	// The original calls GetArgument_006B2F70 through the vtable of its local object, so through an inline wrapper.
-	const cRZString &operator[](int index) const { return GetArgument_006B2F70(index); }
-private:
-	int field_0x04;
-	std::vector<cRZString> arguments;   // +0x08
-	cRZString field_0x14, field_0x28;
-};
 uint32_t ParseUint32_006B2F70(const char *text);   // 0x90FE93
 
 struct cIGZVariantList_006B2F70 { virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70(); virtual void vfn_0x10_006B2F70(); virtual cIGZVariant *GetAt(int index); };                      // +0x14
@@ -94,8 +79,8 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 	case 0x230e27ac:
 		if (message->GetData1() == 0x95bdc9c)
 		{
-			cRZCmdLine_006B2F70 command(static_cast<cIGZString *>(message->GetVoid2())->ToChar());
-			if (command.GetArgumentCount() >= 2)
+			cRZCmdLine command(static_cast<cIGZString *>(message->GetVoid2())->ToChar());
+			if (command.argc() >= 2)
 			{
 				cRZString action(command[1]);
 				action.MakeLower();
@@ -109,7 +94,7 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 				else if (action == "preserve")
 				{
 					preserveFlora = true;
-					if (command.GetArgumentCount() >= 3)
+					if (command.argc() >= 3)
 					{
 						cRZString option(command[2]);
 						option.MakeLower();
@@ -121,7 +106,7 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 				{
 					propagationEnabled = true;
 					simulationEnabled = true;
-					if (command.GetArgumentCount() >= 3)
+					if (command.argc() >= 3)
 					{
 						cRZString option(command[2]);
 						option.MakeLower();

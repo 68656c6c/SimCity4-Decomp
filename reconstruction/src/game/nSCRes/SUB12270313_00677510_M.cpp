@@ -12,6 +12,7 @@
 // out each overload group in reverse).
 #include "gzcom.h"
 #include "cS3DVector3.h"
+#include "cIGZExceptionBase.h"
 
 class __declspec(novtable) cIGZString : public cIGZUnknown
 {
@@ -104,12 +105,6 @@ protected:
 // codegen-only: the original calls clear() (0x0043AF10) here, cl expands the header's version; plain form tested
 namespace std { template <> void basic_string<char, char_traits<char>, allocator<char> >::clear(); }
 
-class cIGZExceptionBase
-{
-public:
-	cIGZExceptionBase(const cIGZExceptionBase &other);   // 0x00596740
-	virtual void vfn_0x00();
-};
 namespace nSCRes
 {
 class cParseError : public cIGZExceptionBase   // vtable 0x00AA0328

@@ -6,7 +6,7 @@
 #include <list>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-
+#include "cISndObject28.h"
 
 // typed property value temporary (vtables 0x00AD25FC / base 0x00AD251C, as in SndValue.cpp)
 class cSndValue_009399CB
@@ -118,8 +118,7 @@ struct cSvcPtr_009399CB
 };
 
 typedef cRZAutoRefCount<cISndPropMap_009399CB> cPropMapRef_009399CB;   // AsPPVoid: 0x004F20A0
-class cISndObject28_009399CB : public cIGZUnknown {};         // (as in SndObject206077D2b.cpp; only held here)
-typedef cRZAutoRefCount<cISndObject28_009399CB> cObjRef_009399CB;      // AsPPVoid: 0x00874DA3
+typedef cRZAutoRefCount<cISndObject28> cObjRef_009399CB;      // AsPPVoid: 0x00874DA3
 
 typedef std::list<cIGZUnknown *> sHitList_009399CB;   // base constructor 0x004F5A00; the element type is not known
 

@@ -9,6 +9,8 @@
 #include "cGZPersistResourceKey.h"
 #include "cRZCriticalSection.h"
 #include "cRZFile.h"
+#include "tHashIterator.h"
+#include "cIGZDBSegmentPackedFile.h"
 
 typedef void *HANDLE;
 
@@ -72,14 +74,6 @@ public:
 	uint32_t unknown[5];
 };
 
-struct tHashIterator
-{
-	tHashIterator() {}
-	tHashIterator(void *node, void *table) : node(node), table(table) {}
-	void *node;
-	void *table;
-};
-
 inline bool operator!=(const tHashIterator &a, const tHashIterator &b)
 {
 	return a.node != b.node;
@@ -129,55 +123,6 @@ public:
 };
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it;
-// only the slots defined here are named
-class cIGZDBSegmentPackedFile : public cIGZUnknown
-{
-public:
-	virtual void Slot03() = 0;
-	virtual void Slot04() = 0;
-	virtual bool Shutdown() = 0;
-	virtual void Slot06() = 0;
-	virtual bool SetFileStartingOffset(uint32_t offset) = 0;
-	virtual void GetPath(cIGZString &path) const = 0;
-	virtual void Slot09() = 0;
-	virtual void GetCurrentUserVersion(uint32_t &major, uint32_t &minor) = 0;
-	virtual void GetNextUserVersion(uint32_t &major, uint32_t &minor) = 0;
-	virtual void SetNextUserVersion(uint32_t major, uint32_t minor) = 0;
-	virtual bool SetFileBuffering(uint32_t readBufferSize, uint32_t writeBufferSize) = 0;
-	virtual bool SetHoleUseFlags(int32_t flags) = 0;
-	virtual void SetHoleCompactionMinimumRatio(float ratio) = 0;
-	virtual bool IsRecordOpen(const cGZPersistResourceKey &key) = 0;
-	virtual void Slot17() = 0;
-	virtual uint32_t GetRecordSizeRaw(const cGZPersistResourceKey &key) = 0;
-	virtual void Slot19() = 0;
-	virtual void Slot20() = 0;
-	virtual uint32_t GetRecordPosition(const cGZPersistResourceKey &key) = 0;
-	virtual void Slot22() = 0;
-	virtual void Slot23() = 0;
-	virtual void Slot24() = 0;
-	virtual void Slot25() = 0;
-	virtual void Slot26() = 0;
-	virtual void Slot27() = 0;
-	virtual void Slot28() = 0;
-	virtual bool EnableCompressionForAllRecords(bool flag) = 0;
-	virtual void Slot30() = 0;
-	virtual bool EnableCompressionByGroup(uint32_t group, bool flag) = 0;
-	virtual bool GetRecordCompressed(const cGZPersistResourceKey &key) = 0;
-	virtual void Slot33() = 0;
-	virtual uint32_t GetCompressedRecordLength(const cGZPersistResourceKey &key) = 0;
-	virtual void Slot35() = 0;
-	virtual bool FreeSpace(uint32_t holeStart, uint32_t holeSize) = 0;
-	virtual void Slot37() = 0;
-	virtual bool GetFreeSpaceMetrics(uint32_t &holeCount, uint32_t &totalHoleSize) = 0;
-	virtual void Slot39() = 0;
-	virtual void Slot40() = 0;
-	virtual void Slot41() = 0;
-	virtual bool GetModificationTime(uint32_t &creationTime, uint32_t &modificationTime) = 0;
-	virtual bool SeekAbsolute(int32_t position) = 0;
-	virtual bool ReadFileSpan(void *data, uint32_t offset, uint32_t length) = 0;
-	virtual bool ReadFileSpanWithCount(void *data, uint32_t offset, uint32_t &length) = 0;
-	virtual bool WriteFileSpan(const void *data, uint32_t offset, uint32_t length) = 0;
-};
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile, public cGZPersistDBSegmentBase
 {
@@ -192,6 +137,9 @@ public:
 	virtual bool SetHoleUseFlags(int32_t flags);
 	virtual void SetHoleCompactionMinimumRatio(float ratio);
 	virtual bool EnableCompressionForAllRecords(bool flag);
+	virtual bool DoOpenRecordForWrite(const cGZPersistResourceKey &key, cIGZPersistDBRecord **record);   // slot 39, 0x00971178
+	virtual bool DoReadRecord(const cGZPersistResourceKey &key, const cIGZString &path);   // slot 40, 0x0097060C
+	virtual bool DoWriteRecord(const cGZPersistResourceKey &key, const cIGZString &path);   // slot 41, 0x00971CC7
 	virtual bool GetModificationTime(uint32_t &creationTime, uint32_t &modificationTime);
 	virtual bool SeekAbsolute(int32_t position);
 	virtual bool ReadFileSpan(void *data, uint32_t offset, uint32_t length);

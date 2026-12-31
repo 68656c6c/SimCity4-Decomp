@@ -1,21 +1,13 @@
 // flags: o1
-// cClassBDD9D7A5_00946C2C::Start (0x00946C2C): creates the voice for the cell data (by hex id or by file name), sets it up
+// cFreshCellPlayer_00946C2C::Start (0x00946C2C): creates the voice for the cell data (by hex id or by file name), sets it up
 // (3D flag, range, position, volume, pitch) and starts it; with a voice already set, StartCell_00946C2C does it.
 #include <string>
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZRandom.h"
-
-class cRZPathParts_00946C2C
-{
-public:
-	cRZPathParts_00946C2C(const cRZString &path);   // 0x0091C2C5
-	~cRZPathParts_00946C2C();                       // 0x0043AF80
-	const cRZString &GetNameRaw();         // 0x0091C264
-private:
-	char data[0x64];
-};
+#include "cIBDD9D7A5Voice.h"
+#include "cRZPathParts.h"
 
 struct cBDD9D7A5Owner_00946C2C
 {
@@ -40,35 +32,6 @@ struct cBDD9D7A5Data_00946C2C
 	int32_t pitchLow;               // +0x54
 	int32_t pitchHigh;              // +0x58
 };
-class cIBDD9D7A5Voice_00946C2C : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Play(int32_t volume, bool once, bool start) = 0;                     // +0x18
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual int32_t GetState_00946C2C() = 0;                                                   // +0x50
-	virtual bool SetVolume(int32_t volume) = 0;                                       // +0x54
-	virtual void PlayLooped(int32_t a, int32_t volume, int32_t loops, bool start) = 0;   // +0x58
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Unused25() = 0;
-	virtual int32_t GetFrequency() = 0;                                               // +0x68
-	virtual void SetFrequency(int32_t frequency) = 0;                                 // +0x6C
-};
 class cIFD584467_00946C2C : public cIGZUnknown
 {
 public:
@@ -79,7 +42,7 @@ class cI306077D2_00946C2C : public cIGZUnknown   // 3D control of a voice
 public:
 	virtual void Unused03() = 0;
 	virtual void Unused04() = 0;
-	virtual void SetPosition(float x, float y, float z) = 0;   // +0x14
+	virtual bool SetPosition(float x, float y, float z) = 0;   // +0x14
 	virtual void Unused06() = 0;
 	virtual void Unused07() = 0;
 	virtual void Unused08() = 0;
@@ -151,7 +114,7 @@ unsigned long RZHexToULong_00946C2C(const char *text);   // 0x0090FCEF
 extern int32_t gCellStartCount_00946C2C;    // 0x00B63498
 extern double gPitchTable_00946C2C[];       // 0x00B16EB0
 
-class cI5DD9D787_00946C2C : public cIGZUnknown
+class cIFreshCellPlayer_00946C2C : public cIGZUnknown
 {
 public:
 	virtual cBDD9D7A5Data_00946C2C *GetCell_00946C2C() = 0;
@@ -161,11 +124,11 @@ public:
 	virtual bool Stop_00946C2C() = 0;
 	virtual bool Kill() = 0;
 	virtual bool SetVol(int32_t volume) = 0;
-	virtual bool Check() = 0;
-	virtual bool IsPlaying_00946C2C() = 0;
+	virtual bool IsPlaying() = 0;
+	virtual bool IsBusy_00946C2C() = 0;
 	virtual bool IsDead_00946C2C() = 0;
 };
-class cClassBDD9D7A5_00946C2C : public cI5DD9D787_00946C2C
+class cFreshCellPlayer_00946C2C : public cIFreshCellPlayer_00946C2C
 {
 public:
 	virtual bool Start();
@@ -176,7 +139,7 @@ protected:
 	uint8_t pad04[0x10];
 	uint32_t refCount;                           // +0x14
 	cBDD9D7A5Owner_00946C2C *owner;                       // +0x18
-	cRZAutoRefCount<cIBDD9D7A5Voice_00946C2C> voice;      // +0x1C
+	cRZAutoRefCount<cIBDD9D7A5Voice> voice;      // +0x1C
 	int32_t state;                               // +0x20
 	cBDD9D7A5Data_00946C2C *data;                         // +0x24
 	int32_t repeatsLeft;                         // +0x28
@@ -197,9 +160,9 @@ protected:
 	cIGZUnknown *sound;                          // +0x54
 };
 #pragma code_seg(".text$00946C2C")
-bool cClassBDD9D7A5_00946C2C::Start()
+bool cFreshCellPlayer_00946C2C::Start()
 {
-	if (RZGetService106077D2_00946C2C() && !IsDead_00946C2C() && !IsPlaying_00946C2C())
+	if (RZGetService106077D2_00946C2C() && !IsDead_00946C2C() && !IsBusy_00946C2C())
 	{
 		flag2D = false;
 		if (sound)
@@ -214,12 +177,12 @@ bool cClassBDD9D7A5_00946C2C::Start()
 		}
 		else
 		{
-			cRZPathParts_00946C2C parts(data->fileName);
+			cRZPathParts parts(data->fileName);
 			cRZString baseName_00946C2C(parts.GetNameRaw());
 			if (!RZGetService3AF85BB7_00946C2C()->CreateByName(&baseName_00946C2C, 0, 0, 0x206077D2, (void **)&voice))
 				return false;
 		}
-		cIBDD9D7A5Voice_00946C2C *v = voice;
+		cIBDD9D7A5Voice *v = voice;
 		if (!v)
 			return false;
 		gCellStartCount_00946C2C++;

@@ -1,13 +1,13 @@
 #include "cISC4Occupant.h"
+#include "SC4Percentage.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct cISCPropertyHolder;
-struct SC4Percentage_006AD530 { float v; SC4Percentage_006AD530() : v(0) {} };
-struct StationInfo_006AD530 { unsigned long id; int a[3]; long funding; int b[2]; SC4Percentage_006AD530 pct; };
-struct cISC4Station_006AD530 { V16 V4 V4 virtual void SetFunding(cISCPropertyHolder* ph, const SC4Percentage_006AD530& pct, unsigned long type); };
+struct StationInfo_006AD530 { unsigned long id; int a[3]; long funding; int b[2]; SC4Percentage pct; };
+struct cISC4Station_006AD530 { V16 V4 V4 virtual void SetFunding(cISCPropertyHolder* ph, const SC4Percentage& pct, unsigned long type); };
 struct cISC4Mgr_006AD530 {
     V16 V4 V4 V4 virtual cISC4Station_006AD530* GetStation(unsigned long id);
     V16 V4 V1 V1 virtual bool Lookup(cISCPropertyHolder* ph, unsigned long type, StationInfo_006AD530* r);
@@ -17,10 +17,10 @@ struct cSC4PoliceSimulator_006AD530 {
     cISC4Mgr_006AD530 *f74;
     char pad_0xad1[0x38];
     unsigned long fb0;
-    bool SetStationFunding(cISC4Occupant *occ, const SC4Percentage_006AD530& pct);
+    bool SetStationFunding(cISC4Occupant *occ, const SC4Percentage& pct);
 };
 #pragma code_seg(".text$006AD530")
-bool cSC4PoliceSimulator_006AD530::SetStationFunding(cISC4Occupant *occ, const SC4Percentage_006AD530& pct)
+bool cSC4PoliceSimulator_006AD530::SetStationFunding(cISC4Occupant *occ, const SC4Percentage& pct)
 {
     StationInfo_006AD530 info;
     if (!f74->Lookup(occ->AsPropertyHolder(), fb0, &info))

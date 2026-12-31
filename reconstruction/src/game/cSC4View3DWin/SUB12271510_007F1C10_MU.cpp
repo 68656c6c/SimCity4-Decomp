@@ -14,16 +14,9 @@
 #include "cIGZWin.h"
 #include "cISC43DRender.h"
 #include "cISC4App.h"
+#include "cISC4ViewInputControl.h"
 
-class cISC4ViewInputControl_007F1C10 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007F1C10(); virtual void vfn_0x10();
-	virtual uint32_t GetID();                        // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20_007F1C10(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c_007F1C10();
-	virtual bool vfn_0x30();                         // +0x30
-};
-class cSC4ViewInputControlLabelTool_007F1C10 : public cISC4ViewInputControl_007F1C10
+class cSC4ViewInputControlLabelTool_007F1C10 : public cISC4ViewInputControl
 {
 public:
 	virtual bool Init();
@@ -55,7 +48,7 @@ public:
 	virtual uint32_t Release();
 	char pad_0x04[0x44 - 4];
 };
-class cSC4ViewInputControlSignTool_007F1C10 : public cISC4ViewInputControl_007F1C10
+class cSC4ViewInputControlSignTool_007F1C10 : public cISC4ViewInputControl
 {
 public:
 	virtual bool Init();
@@ -87,7 +80,7 @@ public:
 	virtual uint32_t Release();
 	char pad_0x04[0x80 - 4];
 };
-class cSC4ViewInputControlSignLabelDemolish_007F1C10 : public cISC4ViewInputControl_007F1C10
+class cSC4ViewInputControlSignLabelDemolish_007F1C10 : public cISC4ViewInputControl
 {
 public:
 	virtual bool Init();
@@ -119,7 +112,7 @@ public:
 	virtual uint32_t Release();
 	char pad_0x04[0x30 - 4];
 };
-class cSC4ViewInputControlNetworkTool_007F1C10 : public cISC4ViewInputControl_007F1C10
+class cSC4ViewInputControlNetworkTool_007F1C10 : public cISC4ViewInputControl
 {
 public:
 	virtual bool Init();
@@ -151,7 +144,7 @@ public:
 	virtual uint32_t Release();
 	char pad_0x04[0x58 - 4];
 };
-class cSC4ViewInputControlDemolish_007F1C10 : public cISC4ViewInputControl_007F1C10
+class cSC4ViewInputControlDemolish_007F1C10 : public cISC4ViewInputControl
 {
 public:
 	virtual bool Init();
@@ -183,7 +176,7 @@ public:
 	virtual uint32_t Release();
 	char pad_0x04[0xd8 - 4];
 };
-class cSC4ViewInputControlQuery_007F1C10 : public cISC4ViewInputControl_007F1C10
+class cSC4ViewInputControlQuery_007F1C10 : public cISC4ViewInputControl
 {
 public:
 	virtual bool Init();
@@ -215,7 +208,7 @@ public:
 	virtual uint32_t Release();
 	char pad_0x04[0xa0 - 4];
 };
-class cSC4ViewInputControlDispatch_007F1C10 : public cISC4ViewInputControl_007F1C10
+class cSC4ViewInputControlDispatch_007F1C10 : public cISC4ViewInputControl
 {
 public:
 	virtual bool Init();
@@ -426,8 +419,8 @@ public:
 	virtual bool RotateRight_007F1C10();                      // +0x40
 	virtual void vfn_0x44_007F1C10(); virtual void vfn_0x48_007F1C10(); virtual void vfn_0x4c_007F1C10(); virtual void vfn_0x50(); virtual void vfn_0x54_007F1C10(); virtual void vfn_0x58();
 	virtual void vfn_0x5c_007F1C10();
-	virtual cISC4ViewInputControl_007F1C10 *GetCurrentViewInputControl_007F1C10(); // +0x60
-	virtual bool SetCurrentViewInputControl_007F1C10(cISC4ViewInputControl_007F1C10 *control, int mode); // +0x64
+	virtual cISC4ViewInputControl *GetCurrentViewInputControl_007F1C10(); // +0x60
+	virtual bool SetCurrentViewInputControl_007F1C10(cISC4ViewInputControl *control, int mode); // +0x64
 	virtual void RemoveCurrentViewInputControl_007F1C10(int); // +0x68
 	virtual void RemoveAllViewInputControls_007F1C10(int);    // +0x6c
 	virtual void vfn_0x70_007F1C10(); virtual void vfn_0x74_007F1C10(); virtual void vfn_0x78_007F1C10(); virtual void vfn_0x7c_007F1C10(); virtual void vfn_0x80_007F1C10(); virtual void vfn_0x84_007F1C10();
@@ -542,7 +535,7 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 	case 0x2b79e72b:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(8));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(8));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
@@ -561,14 +554,14 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 	case 0x4be098f7:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(10));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(10));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
 	case 0x4be098fd:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(12));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(12));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
@@ -774,8 +767,8 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 	case 0x6a935d36:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cISC4ViewInputControl_007F1C10 *current = GetCurrentViewInputControl_007F1C10();
-			if (current && !current->vfn_0x30())
+			cISC4ViewInputControl *current = GetCurrentViewInputControl_007F1C10();
+			if (current && !current->ShouldStack())
 			{
 				RemoveCurrentViewInputControl_007F1C10(0);
 				current = GetCurrentViewInputControl_007F1C10();
@@ -785,21 +778,21 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 			case 0x6a935cf3:
 				if (!current || current->GetID() != 0xc7af928e)
 				{
-					cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlQuery_007F1C10(0, 0x32));
+					cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlQuery_007F1C10(0, 0x32));
 					SetCurrentViewInputControl_007F1C10(control, 0);
 				}
 				break;
 			case 0x6a935cf4:
 				if (!current || current->GetID() != 0xc7af928f)
 				{
-					cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlQuery_007F1C10(1, 0x32));
+					cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlQuery_007F1C10(1, 0x32));
 					SetCurrentViewInputControl_007F1C10(control, 0);
 				}
 				break;
 			case 0x6a935d36:
 				if (!current || current->GetID() != 0x46ddb5f1)
 				{
-					cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlDemolish_007F1C10);
+					cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlDemolish_007F1C10);
 					SetCurrentViewInputControl_007F1C10(control, 0);
 				}
 				break;
@@ -816,56 +809,56 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 	case 0xca935dbd:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlDispatch_007F1C10(command != 0xca935dbd));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlDispatch_007F1C10(command != 0xca935dbd));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
 	case 0x6a935dc0:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(0));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(0));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
 	case 0x6a935dc2:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(3));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(3));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
 	case 0x6a935dc5:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(2));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(2));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
 	case 0x6a935dda:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(1));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(1));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
 	case 0x6a935dee:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(4));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(4));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
 	case 0x6a935de3:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(7));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(7));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
 	case 0x6a935deb:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(5));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(5));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
@@ -1026,13 +1019,13 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 	case 0x6b730f78:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(6));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(6));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
 	case 0x6b98058a:
 	{
-		cISC4ViewInputControl_007F1C10 *current = GetCurrentViewInputControl_007F1C10();
+		cISC4ViewInputControl *current = GetCurrentViewInputControl_007F1C10();
 		if (current)
 		{
 			uint32_t id = current->GetID();
@@ -1045,21 +1038,21 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 	case 0x6be098fa:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(11));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(11));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
 	case 0x8be098f4:
 		if (DAT_00b43cec_007F1C10->vfn_0x58())
 		{
-			cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlNetworkTool_007F1C10(9));
+			cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlNetworkTool_007F1C10(9));
 			SetCurrentViewInputControl_007F1C10(control, 2);
 		}
 		break;
 	case 0x8c0b0e46:
 	case 0xec0b0e6a:
 	{
-		cRZAutoRefCount<cISC4ViewInputControl_007F1C10> control(new cSC4ViewInputControlDispatch_007F1C10((command == 0xec0b0e6a) + 5));
+		cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlDispatch_007F1C10((command == 0xec0b0e6a) + 5));
 		SetCurrentViewInputControl_007F1C10(control, 2);
 		break;
 	}

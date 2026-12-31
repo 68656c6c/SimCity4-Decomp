@@ -4,31 +4,11 @@
 #include <set>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIGZSoundConfig.h"
+#include "cRZIniFileEntries.h"
+#include "cRZIniFileSections.h"
 
 class cIGZFile;
-
-// +0x1C: the sections (12 bytes)
-class cRZIniFileSections_00937159
-{
-public:
-	cRZIniFileSections_00937159();    // 0x00671890
-	~cRZIniFileSections_00937159();   // 0x00662B30
-	void clear();            // 0x00662AF0
-	void *find(const cRZString &name);   // 0x00662840 (the node, or the header)
-	void *header;
-	void *data[2];   // (leftmost node is the header's +8)
-};
-
-// +0x28: the entries, (key, value) string pairs (12 bytes)
-class cRZIniFileEntries_00937159
-{
-public:
-	cRZIniFileEntries_00937159();    // 0x0081D200
-	~cRZIniFileEntries_00937159();   // 0x0081D1B0
-	void *find(const cRZString &name);   // 0x00662840 (same code as the sections' find)
-	void *header;
-	void *data[2];
-};
 
 class cRZIniFile_00937159
 {
@@ -63,8 +43,8 @@ protected:
 	cRZString path;                 // +0x04
 	bool flag18;                    // +0x18
 	bool dirty;                     // +0x19
-	cRZIniFileSections_00937159 sections;    // +0x1C
-	cRZIniFileEntries_00937159 entries;      // +0x28
+	cRZIniFileSections sections;    // +0x1C
+	cRZIniFileEntries entries;      // +0x28
 	cIGZFile *file;                 // +0x34
 	bool flag38;                    // +0x38
 };
@@ -75,17 +55,7 @@ protected:
 // reference counted at +0x40) that reads the "Config" section and then the
 // "DBSegments" / "ResourceFactories" sections.
 
-class cIGZSoundConfig_00937159 : public cIGZUnknown
-{
-public:
-	virtual bool Load() = 0;       // 0x0093756A
-	virtual bool Slot4() = 0;      // 0x00937159
-	virtual bool EnumEntries_00937159(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context) = 0;
-	virtual bool SetPath(const cIGZString &path) = 0;
-	virtual bool ReadEntry_00937159(const cRZString &section, const cRZString &key, cRZString &value) = 0;
-};
-
-class cSndConfig_00937159 : public cRZIniFile_00937159, public cIGZSoundConfig_00937159
+class cSndConfig_00937159 : public cRZIniFile_00937159, public cIGZSoundConfig
 {
 public:
 	cSndConfig_00937159();
@@ -95,8 +65,8 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool Load();
-	virtual bool Slot4();
+	virtual bool EnumDefaultEntries();
+	virtual bool InitDBSegments();
 	virtual bool EnumEntries_00937159(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);
 	virtual bool SetPath(const cIGZString &path);
 	virtual bool ReadEntry_00937159(const cRZString &section, const cRZString &key, cRZString &value);
@@ -131,7 +101,7 @@ extern cRZString *gDisableFlushKey_00937159;   // 0x00B633A0
 // (reads the "Config" section's flush flag, then registers the listed segments and segment directories that are
 // not in the set of known ids)
 #pragma code_seg(".text$00937159")
-bool cSndConfig_00937159::Slot4()
+bool cSndConfig_00937159::InitDBSegments()
 {
 	cRZString section("Config");
 	cRZString value;

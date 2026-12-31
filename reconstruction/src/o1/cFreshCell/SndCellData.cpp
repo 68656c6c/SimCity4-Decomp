@@ -1,19 +1,14 @@
 // flags: o1
 // cClass7DD9C9F2 (name not known; class ID 0x7DD9C9F2, interface 0x1DD9C9DE,
 // vtable 0x00AD4908, 0x68 bytes): one cell's data in the 64x64 grid of the
-// cClass5C1CF5A3 data record (see w3_3c1cf59e.cpp): a name, a chance index
+// cFreshScore data record (see w3_3c1cf59e.cpp): a name, a chance index
 // (+0x40), a type (+0x5C) and a list of linked cells (+0x64), with a getter
 // and a setter for each field. Most getters and some setters are shared with
 // other classes (identical code folding) and are defined there. Names are
 // inferred.
 #include <list>
 #include "cRZString.h"
-
-struct cBDDA72DDPos
-{
-	int32_t y;
-	int32_t x;
-};
+#include "cBDDA72DDPos.h"
 
 class cI1DD9C9DE : public cIGZUnknown
 {

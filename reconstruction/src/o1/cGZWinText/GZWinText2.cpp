@@ -27,7 +27,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -40,20 +39,13 @@ public:
 };
 
 #include <string>
+#include "cIGZFontService.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinText (name from the Mac build symbols and the interface ID
 // 0x212CDC1F = cIGZWinText): a window that draws a caption in a font. Second
 // base cIGZWinText at +0xD8. The interface methods are numbered by vtable slot
 // (overloads would be regrouped by the compiler); names after the Mac build.
-
-// (the draw service: slot 5 looks up a font by ID)
-class cIGZFontService : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZFont *GetFont(uint32_t id) = 0;   // slot 5
-};
 
 cIGZFontService *RZGetFontService();   // 0x00913C72 (the draw service)
 void RZDrawRectangleOutline(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, int32_t width);   // 0x008D9360

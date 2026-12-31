@@ -6,6 +6,7 @@
 #include "cRZAutoRefCount.h"
 #include "cISC4City.h"
 #include "cISC4DisasterLayer.h"
+#include "cISC4OccupantManager.h"
 #define SC4_ASSERT(c) typedef char sc4_assert_[(c) ? 1 : -1]
 // codegen-only: the header's body (integrated 0x0046FAB0) kept out of line, because the original calls it here; without
 // noinline cl expands it and the registers of the whole function change.
@@ -27,9 +28,9 @@ public:
 class cISC4FireOccupant
 {
 public:
-	virtual bool QueryInterface(unsigned long riid, void **ppvObj);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
 	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual unsigned long GetTarget();              // +0x14, name inferred
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
@@ -43,16 +44,6 @@ public:
 	cISC4Occupant *AsOccupant() { return this; }
 };
 extern cISC4City *gCity;                                          // 0xB43CEC
-class cISC4OccupantManager
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void RemoveOccupant(cISC4Occupant *occupant, int, int);   // +0x54, name inferred
-};
 extern cISC4OccupantManager *gOccupantManager;                    // 0xB43D0C
 class cSC4DisasterInstanceFire
 {

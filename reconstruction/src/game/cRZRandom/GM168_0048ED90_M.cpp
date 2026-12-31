@@ -1,15 +1,8 @@
 // cSC4EffectMaps (vtable 0x00A9F008, slot 11): clears a cell rectangle of one map and marks the maps as changed
 #include <vector>
 #include "cS3DVector3.h"
+#include "cCellRect.h"
 
-struct cCellRect
-{
-	bool operator!=(const cCellRect &o) const { return left != o.left || top != o.top || right != o.right || bottom != o.bottom; }
-	int left, top, right, bottom;
-	cCellRect() {}
-	cCellRect(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	bool Intersect(const cCellRect &a, const cCellRect &b);  // 0x48ED90
-};
 class cSC4EffectMaps
 {
 public:

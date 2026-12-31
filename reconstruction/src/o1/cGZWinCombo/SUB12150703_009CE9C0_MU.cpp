@@ -26,6 +26,7 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZWinCombo.h"
 #include "cIGZWinTextEdit.h"
+#include "cStrList.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -33,7 +34,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -88,15 +88,6 @@ public:
 };
 cIGZDrawSvcC_009CE9C0 *RZGetDrawSvcC_009CE9C0();   // 0x00913C72
 
-struct cStrAlloc_009CE9C0 { cStrAlloc_009CE9C0() {} };
-struct cStrList_009CE9C0
-{
-	cStrList_009CE9C0(const cStrAlloc_009CE9C0 &alloc = cStrAlloc_009CE9C0());   // 0x0043AEF0 (a list of cRZString)
-	~cStrList_009CE9C0();   // 0x0043AF20
-	void *node;
-};
-struct cStrNode_009CE9C0 { cStrNode_009CE9C0 *next; cStrNode_009CE9C0 *prev; };
-
 void __cdecl ComboDrawArrow_009CE9C0(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, uint32_t a, uint32_t b);   // 0x008D9900
 class cGZWinTextEditX_009CE9C0
 {
@@ -132,48 +123,48 @@ public:
 	virtual bool do_drop_down();   // 0x009CF3C8
 	virtual bool send_combo_changed_msg_009CE9C0();
 	virtual cIGZWin *AsIGZWin();   // 0x0095BA6F
-	virtual cIGZUnknown *GetLineInput_009CE9C0();   // 0x0092EC14
-	virtual cIGZWinTextEdit *GetTextEditAuto_009CE9C0();
-	virtual void SetFlagBits_009CE9C0(uint32_t flags);
-	virtual void SetFlags_009CE9C0(uint32_t flags);
-	virtual void ClearFlag_009CE9C0(uint32_t flags);
-	virtual uint32_t IsFlagSet_009CE9C0(uint32_t flag);   // 0x00999055
-	virtual uint32_t GetFlags_009CE9C0();   // 0x009D7E63
-	virtual void SetFont_009CE9C0(cIGZUnknown *font);
-	virtual bool SetFontColor_009CE9C0(int32_t index, uint32_t color);
-	virtual bool GetFontColor_009CE9C0(int32_t index, uint32_t *color);
-	virtual uint32_t GetFontColorRaw_009CE9C0(int32_t index);
-	virtual bool ClearFontColor_009CE9C0(int32_t index);
-	virtual bool SetHighlightColor_009CE9C0(uint32_t color);
-	virtual bool GetHighlightColor_009CE9C0(uint32_t *color);
-	virtual bool SetHighlightFillAlpha_009CE9C0(float alpha);
-	virtual bool GetHighlightFillAlpha_009CE9C0(float *alpha);
-	virtual bool GetEditable_009CE9C0();
-	virtual bool SetEditable_009CE9C0(bool editable);
-	virtual bool SetDropDownOutlineColor_009CE9C0(uint32_t color);
-	virtual bool GetDropDownOutlineColor_009CE9C0(uint32_t *color);
-	virtual bool RemoveString_009CE9C0(int32_t index);
-	virtual bool FindString_009CE9C0(cIGZString *text, int32_t *index);
-	virtual void RemoveAllStrings_009CE9C0();
-	virtual bool InsertString_009CE9C0(cIGZString *text, int32_t index);
-	virtual bool SetSelection_009CE9C0(int32_t index, bool notify);
-	virtual bool GetSelectionText_009CE9C0(int32_t *index, cIGZString *text);
-	virtual int32_t GetSelection_009CE9C0();
-	virtual bool GetStringFromIndex_009CE9C0(int32_t index, cIGZString *text);
-	virtual bool GetIndexFromString_009CE9C0(int32_t *index, cIGZString *text);
-	virtual bool SetComboDownArrow_009CE9C0(cIGZUnknown *image, const cRZRect *rect);
-	virtual bool GetComboDownArrow_009CE9C0(cIGZUnknown **image, cRZRect *rect);
-	virtual bool SetFieldA_009CE9C0(int32_t value);
-	virtual bool GetFieldA_009CE9C0(int32_t *value);
-	virtual bool SetBtnGutter_009CE9C0(int8_t value);
-	virtual bool GetBtnGutter_009CE9C0(int8_t *value);
-	virtual bool SetTextGutters_009CE9C0(int8_t x, int8_t y);
-	virtual bool GetTextGutters_009CE9C0(int8_t *x, int8_t *y);
-	virtual bool GetMinMaxInfo(int32_t *info);
+	virtual cIGZWinTextEdit *GetLineInput();   // 0x0092EC14
+	virtual cIGZWinTextEdit *GetTextEdit();
+	virtual void SetFlag(int32_t flags);
+	virtual void SetFlags(int32_t flags);
+	virtual void ClearFlag(int32_t flags);
+	virtual bool IsFlagSet(int32_t flag);   // 0x00999055
+	virtual int32_t GetFlags();   // 0x009D7E63
+	virtual void SetFont(cIGZFont *font);
+	virtual bool SetFontColor(int32_t index, uint32_t color);
+	virtual bool GetFontColor(int32_t index, uint32_t &color) const;
+	virtual uint32_t GetFontColor(int32_t index) const;
+	virtual void ClearFontColor(int32_t index);
+	virtual bool SetHighlightColor(uint32_t color);
+	virtual bool GetHighlightColor(uint32_t &color) const;
+	virtual bool SetHighlightFillAlpha(float alpha);
+	virtual bool GetHighlightFillAlpha(float &alpha) const;
+	virtual bool GetEditable() const;
+	virtual bool SetEditable(bool editable);
+	virtual bool SetDropDownOutlineColor(uint32_t color);
+	virtual bool GetDropDownOutlineColor(uint32_t &color) const;
+	virtual bool RemoveString(int32_t index);
+	virtual bool RemoveString(const cIGZString &);
+	virtual void RemoveAllStrings();
+	virtual bool InsertString(const cIGZString &text, int32_t index);
+	virtual bool SetSelection(int32_t index, bool notify);
+	virtual bool GetSelection(int32_t &index, cIGZString &text) const;
+	virtual int32_t GetSelection() const;
+	virtual bool GetStringFromIndex(int32_t index, cIGZString &text) const;
+	virtual bool GetIndexFromString(int32_t &index, const cIGZString &text) const;
+	virtual bool SetComboDownArrow(cIGZBuffer *image, const cRZRect *rect);
+	virtual bool GetComboDownArrow(cIGZBuffer *&image, cRZRect &rect) const;
+	virtual bool SetComboDownColor(uint32_t value);
+	virtual bool GetComboDownColor(uint32_t &value) const;
+	virtual bool SetBtnGutter(int8_t value);
+	virtual bool GetBtnGutter(int8_t &value) const;
+	virtual bool SetTextGutters(int8_t x, int8_t y);
+	virtual bool GetTextGutters(int8_t &x, int8_t &y) const;
+	virtual bool GetMinMaxInfo(cRZRect &info);
 
 protected:
 	uint32_t flags;                // +0xDC
-	cStrList_009CE9C0 stringList;           // +0xE0 (the std::list of strings)
+	cStrList stringList;           // +0xE0 (the std::list of strings)
 	int32_t selection;             // +0xE4
 	bool locked;                   // +0xE8
 	uint8_t pad1[3];

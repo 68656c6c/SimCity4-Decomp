@@ -1,6 +1,6 @@
 // flags: o1
 // @place 008FE861 ??_GcHtmlItem@@UAEPAXI@Z
-// The HTML renderer's item classes (names inferred). cHtmlItem is the base of
+// The HTML renderer's item classes (names inferred). cHTMLElement is the base of
 // the layout tree (vtable 0x00ACD504): an item id, two flags and the area it
 // occupies; the derived classes here own a few window objects each.
 #include "gzcom.h"
@@ -20,18 +20,18 @@ public:
 	virtual ~cHtmlWin();
 };
 
-class cHtmlItem
+class cHTMLElement
 {
 public:
-	cHtmlItem(int itemId);   // 0x0090847A
-	virtual ~cHtmlItem() {}
+	cHTMLElement(int itemId);   // 0x0090847A
+	virtual ~cHTMLElement() {}
 	virtual void Slot1(int) {}
 	virtual bool Slot2() { return false; }
 	virtual void Slot3(int) {}
 	virtual void Slot4() {}
 	virtual void Slot5(int) {}
 	virtual bool IsLeaf() { return false; }
-	virtual int HitTest(cHtmlItem **hit, int x, int y);
+	virtual int HitTest(cHTMLElement **hit, int x, int y);
 	virtual void Slot8(int) {}
 	virtual void Slot9(int) {}
 	virtual void Slot10(int) {}
@@ -44,7 +44,7 @@ protected:
 };
 
 // item with three owned windows (id 0x0B, vtable 0x00ACE1B4)
-class cHtmlItem0B : public cHtmlItem
+class cHtmlItem0B : public cHTMLElement
 {
 public:
 	cHtmlItem0B();
@@ -57,7 +57,7 @@ protected:
 };
 
 // item with three owned windows (id 0x21, vtable 0x00ACE1E0)
-class cHtmlItem21 : public cHtmlItem
+class cHtmlItem21 : public cHTMLElement
 {
 public:
 	cHtmlItem21();
@@ -68,7 +68,7 @@ protected:
 	cHtmlWin *win24;
 };
 
-struct cHtmlCtx;
+struct cHTMLDrawContext;
 
 // what an image-like item lays out: its extent and its placement (vtable 0x00ACE15C, all pure)
 class cHtmlExtent
@@ -77,7 +77,7 @@ public:
 	virtual int GetValue() = 0;
 	virtual void GetAscentDescent(int *above, int *below) = 0;
 	virtual bool Fits(uint32_t limit, uint32_t *size, bool force) = 0;
-	virtual bool Layout(cHtmlCtx *context) = 0;
+	virtual bool Layout(cHTMLDrawContext *context) = 0;
 	virtual bool vfn_0x10() = 0;
 };
 
@@ -99,7 +99,7 @@ struct sHtmlImageInfo
 };
 
 // image item (id 3, vtables 0x00ACE188, 0x00ACE174 at +0x1C and 0x00ACE170 at +0x20)
-class cHtmlItemImage : public cHtmlItem, public cHtmlExtent, public cHtmlImageClient, public sHtmlImageInfo
+class cHtmlItemImage : public cHTMLElement, public cHtmlExtent, public cHtmlImageClient, public sHtmlImageInfo
 {
 public:
 	cHtmlItemImage();
@@ -109,7 +109,7 @@ public:
 	virtual int GetValue();
 	virtual void GetAscentDescent(int *above, int *below);
 	virtual bool Fits(uint32_t limit, uint32_t *size, bool force);
-	virtual bool Layout(cHtmlCtx *context);
+	virtual bool Layout(cHTMLDrawContext *context);
 	virtual bool vfn_0x10();
 	virtual int SetOwner(void *newOwner);
 
@@ -134,12 +134,12 @@ cHtmlItem21::~cHtmlItem21()
 }
 
 #pragma code_seg(".text$0090847A")
-cHtmlItem::cHtmlItem(int itemId) : id(itemId), flag8(false), flag9(false), area(0, 0, 0, 0)
+cHTMLElement::cHTMLElement(int itemId) : id(itemId), flag8(false), flag9(false), area(0, 0, 0, 0)
 {
 }
 
 #pragma code_seg(".text$009084D6")
-int cHtmlItem::HitTest(cHtmlItem **hit, int x, int y)
+int cHTMLElement::HitTest(cHTMLElement **hit, int x, int y)
 {
 	if (area.Contains(x, y))
 	{
@@ -154,17 +154,17 @@ int cHtmlItem::HitTest(cHtmlItem **hit, int x, int y)
 }
 
 #pragma code_seg(".text$0090850E")
-cHtmlItemImage::cHtmlItemImage() : cHtmlItem(3), align(4)
+cHtmlItemImage::cHtmlItemImage() : cHTMLElement(3), align(4)
 {
 }
 
 #pragma code_seg(".text$0090856D")
-cHtmlItem0B::cHtmlItem0B() : cHtmlItem(0x0B), win1C(0), flag20(true), win24(0)
+cHtmlItem0B::cHtmlItem0B() : cHTMLElement(0x0B), win1C(0), flag20(true), win24(0)
 {
 }
 
 #pragma code_seg(".text$009085A7")
-cHtmlItem21::cHtmlItem21() : cHtmlItem(0x21), win1C(0), win20(0), win24(0)
+cHtmlItem21::cHtmlItem21() : cHTMLElement(0x21), win1C(0), win20(0), win24(0)
 {
 }
 

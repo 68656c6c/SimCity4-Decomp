@@ -4,36 +4,32 @@
 #include <string>
 #include <set>
 #include "cRZString.h"
+#include "cHTMLDocument.h"
+#include "cHtmlSink.h"
 
-class cHtmlItem
+class cHTMLElement
 {
 public:
-	virtual ~cHtmlItem();
+	virtual ~cHTMLElement();
 	char body[0x24];
 };
-class cHtmlItemA : public cHtmlItem { public: cHtmlItemA(); };  // ctor 0x008FED20
-class cHtmlItemB : public cHtmlItem { public: cHtmlItemB(); };  // ctor 0x008FED48
-class cHtmlItemC : public cHtmlItem { public: cHtmlItemC(); };  // ctor 0x008FEDC4
-class cHtmlSink
-{
-public:
-	virtual ~cHtmlSink();
-	virtual void Add(cHtmlItem *item);
-};
-class cHtmlItemF : public cHtmlItem
+class cHtmlItemA : public cHTMLElement { public: cHtmlItemA(); };  // ctor 0x008FED20
+class cHtmlItemB : public cHTMLElement { public: cHtmlItemB(); };  // ctor 0x008FED48
+class cHtmlItemC : public cHTMLElement { public: cHtmlItemC(); };  // ctor 0x008FEDC4
+class cHtmlItemF : public cHTMLElement
 {
 public:
 	cHtmlItemF();  // ctor 0x008FED0C
 	int Count() { return (int)((*(char **)((char *)this + 0x20) - *(char **)((char *)this + 0x1c)) >> 2); }
 };
-class cHtmlItemG : public cHtmlItem
+class cHtmlItemG : public cHTMLElement
 {
 public:
 	cHtmlItemG();  // ctor 0x008FED5C
 	int Count() { return (int)((*(char **)((char *)this + 0x20) - *(char **)((char *)this + 0x1c)) >> 2); }
 };
 extern std::set<int> gTagSet00B6250C;
-class cHtmlItemE : public cHtmlItem
+class cHtmlItemE : public cHTMLElement
 {
 public:
 	cHtmlItemE();  // ctor 0x008FEDEC
@@ -64,59 +60,15 @@ struct cRange
 extern int gHtml62490, gHtml62498, gHtml6249c;
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
-class cHtmlParserView
-{
-public:
-	char pad_0xad0[0x28];
-	bool dirty;           // +0x28
-	char pad1[0xe8 - 0x29];
-	int state;            // +0xE8
-
-	void Step(int flag);                   // 0x00905CF0
-	bool Process(int arg);                 // 0x009064B0
-	bool Token(int c);                     // 0x009065C5
-	bool TokenEx(int arg, int c, int flag);  // 0x009065FD
-	bool StateA(int arg);                  // 0x00906AFF
-	bool StateB(int arg);                  // 0x0090689F
-	bool StateC(int arg);                  // 0x00907D6B
-	bool StateD(int arg);                  // 0x008FF82E
-
-	bool AddChild(cHtmlItem *item);        // 0x00907CCA (F907CCA)
-	void Assign(void *dst, cHtmlItem *item);  // 0x008FE6E2
-	bool SkipA(cHtmlSink *sink);
-	bool ListA(cHtmlSink *sink);
-	bool ListB(cHtmlSink *sink);
-	bool ItemC(cHtmlSink *sink);
-	bool ParseX();
-	bool AddChild2(cHtmlItem *item);  // 0x00907135 (F907135)
-	bool ParseV(cHtmlSink *sink);
-	bool ParseU(cHtmlSink *sink);
-	bool ParseY(cHtmlItem *item);
-	bool ParseZ(cHtmlSink *sink);
-	bool ParseW(int arg);
-	bool TryAttr(const char *name, cRZString *out, int flag);  // 0x0090072C
-	bool SkipTo(int c);
-	bool Reload();
-	void Reset();   // 0x00902D28
-	void Update();  // 0x00900E5F
-	bool IsEqualsToken();
-	bool EndTagA(int arg);
-	bool EndTagB(int arg);
-	bool EndTagC(int arg);
-	bool TokenAny(int arg);
-	bool DispatchA(int arg);
-	bool DispatchB(int arg);
-};
-
 #pragma code_seg(".text$00906B90")
-bool cHtmlParserView::EndTagA(int arg)
+bool cHTMLDocument::EndTagA(int arg)
 {
 	if (state == 0x8b)
-		Step(1);
+		GetToken(1);
 	while (state == 0x93)
 	{
-		Process(arg);
-		Step(1);
+		ParseTR(arg);
+		GetToken(1);
 	}
 	if (state != 0x8c)
 		dirty = true;
@@ -124,13 +76,13 @@ bool cHtmlParserView::EndTagA(int arg)
 }
 
 #pragma code_seg(".text$00906BE1")
-bool cHtmlParserView::EndTagB(int arg)
+bool cHTMLDocument::EndTagB(int arg)
 {
-	Step(1);
+	GetToken(1);
 	while (state == 0x93)
 	{
-		Process(arg);
-		Step(1);
+		ParseTR(arg);
+		GetToken(1);
 	}
 	if (state != 0x8e)
 		dirty = true;
@@ -138,13 +90,13 @@ bool cHtmlParserView::EndTagB(int arg)
 }
 
 #pragma code_seg(".text$00906C26")
-bool cHtmlParserView::EndTagC(int arg)
+bool cHTMLDocument::EndTagC(int arg)
 {
-	Step(1);
+	GetToken(1);
 	while (state == 0x93)
 	{
-		Process(arg);
-		Step(1);
+		ParseTR(arg);
+		GetToken(1);
 	}
 	if (state != 0x8a)
 		dirty = true;
@@ -152,13 +104,13 @@ bool cHtmlParserView::EndTagC(int arg)
 }
 
 #pragma code_seg(".text$00906D22")
-bool cHtmlParserView::TokenAny(int arg)
+bool cHTMLDocument::TokenAny(int arg)
 {
-	return TokenEx(arg, 0x7f, 1);
+	return ParseDIVActual(arg, 0x7f, 1);
 }
 
 #pragma code_seg(".text$00906F1D")
-bool cHtmlParserView::DispatchB(int arg)
+bool cHTMLDocument::DispatchB(int arg)
 {
 	if (state == 0x69)
 		return StateC(arg);
@@ -168,26 +120,26 @@ bool cHtmlParserView::DispatchB(int arg)
 }
 
 #pragma code_seg(".text$00905EA7")
-bool cHtmlParserView::SkipA(cHtmlSink *sink)
+bool cHTMLDocument::SkipA(cHtmlSink *sink)
 {
-	Step(1);
+	GetToken(1);
 	while (state == 0x86)
-		Step(1);
+		GetToken(1);
 	dirty = true;
 	return true;
 }
 
 #pragma code_seg(".text$00905ED9")
-bool cHtmlParserView::ListA(cHtmlSink *sink)
+bool cHTMLDocument::ListA(cHtmlSink *sink)
 {
 	bool ok = true;
 	cHtmlItemA *item = new cHtmlItemA;
-	Step(0);
+	GetToken(0);
 top:
 	if (IsInTagSet(state, gTagSet00B624E8))
 	{
-		ok = AddChild(item);
-		Step(0);
+		ok = ParseINLINE(item);
+		GetToken(0);
 		if (ok)
 			goto top;
 	}
@@ -204,16 +156,16 @@ top:
 }
 
 #pragma code_seg(".text$00905F63")
-bool cHtmlParserView::ListB(cHtmlSink *sink)
+bool cHTMLDocument::ListB(cHtmlSink *sink)
 {
 	bool ok = true;
 	cHtmlItemB *item = new cHtmlItemB;
-	Step(0);
+	GetToken(0);
 top:
 	if (IsInTagSet(state, gTagSet00B624E8))
 	{
-		ok = AddChild(item);
-		Step(0);
+		ok = ParseINLINE(item);
+		GetToken(0);
 		if (ok)
 			goto top;
 	}
@@ -230,14 +182,14 @@ top:
 }
 
 #pragma code_seg(".text$009060DF")
-bool cHtmlParserView::ItemC(cHtmlSink *sink)
+bool cHTMLDocument::ItemC(cHtmlSink *sink)
 {
 	bool ok = true;
 	cHtmlItemC *item = new cHtmlItemC;
-	Step(0);
+	GetToken(0);
 	if (state == 3)
 	{
-		Assign(&pad1[0x100 - 0x29], item);
+		InsertTextSegment(&pad_0x29[0x100 - 0x29], item);
 		sink->Add(item);
 	}
 	else
@@ -252,23 +204,23 @@ bool cHtmlParserView::ItemC(cHtmlSink *sink)
 }
 
 #pragma code_seg(".text$00906476")
-bool cHtmlParserView::ParseX()
+bool cHTMLDocument::ParseX()
 {
-	Step(0);
+	GetToken(0);
 	if (state == 3)
 		FLD(cBrowserString, 0x98) = FLD(cBrowserString, 0x100);
-	Step(1);
+	GetToken(1);
 	if (state == 0xb)
 		return true;
 	return false;
 }
 
 #pragma code_seg(".text$009065C5")
-bool cHtmlParserView::SkipTo(int c)
+bool cHTMLDocument::SkipTo(int c)
 {
 	while (FLD(unsigned int, 0x194) < (unsigned int)(FLD(int, 0x188) - FLD(int, 0x184)))
 	{
-		Step(0);
+		GetToken(0);
 		if (state == c)
 			return true;
 	}
@@ -276,7 +228,7 @@ bool cHtmlParserView::SkipTo(int c)
 }
 
 #pragma code_seg(".text$00905985")
-bool cHtmlParserView::Reload()
+bool cHTMLDocument::Reload()
 {
 	cHtmlDoc *doc = FLD(cHtmlDoc *, 0x14);
 	if (doc)
@@ -284,7 +236,7 @@ bool cHtmlParserView::Reload()
 	FLD(cHtmlDoc *, 0x14) = new cHtmlDoc(gHtml62490, gHtml62498, gHtml6249c);
 	Reset();
 	FLD(bool, 0x154) = true;
-	Assign(&FLD(char, 0x180), FLD(cHtmlItem *, 0x14));
+	InsertTextSegment(&FLD(char, 0x180), FLD(cHTMLElement *, 0x14));
 	cRange *r = &FLD(cRange, 0x184);
 	FLD(int, 0x194) = r->end - r->begin;
 	Update();
@@ -292,31 +244,31 @@ bool cHtmlParserView::Reload()
 }
 
 #pragma code_seg(".text$00906A5D")
-bool cHtmlParserView::ParseY(cHtmlItem *item)
+bool cHTMLDocument::ParseY(cHTMLElement *item)
 {
 	Reset();
 	FLD(int, 0x144) = 2;
 	FLD(bool, 0x154) = true;
-	Step(0);
+	GetToken(0);
 	while (IsInTagSet(state, gTagSet00B624E8))
 	{
-		AddChild(item);
-		Step(0);
+		ParseINLINE(item);
+		GetToken(0);
 	}
 	if (state != 0x68)
-		Token(0x68);
+		SkipUntilToken(0x68);
 	Update();
 	return true;
 }
 
 #pragma code_seg(".text$00906D32")
-bool cHtmlParserView::ParseW(int arg)
+bool cHTMLDocument::ParseW(int arg)
 {
 	cRZString tmp;
 	int value = FLD(int, 0x158);
-	if (TryAttr("ALIGN", &tmp, 1))
+	if (FindAttribute("ALIGN", &tmp, 1))
 		value = RZStringToTagValue(&tmp);
-	return TokenEx(arg, 0x70, value);
+	return ParseDIVActual(arg, 0x70, value);
 }
 
 #pragma code_seg()

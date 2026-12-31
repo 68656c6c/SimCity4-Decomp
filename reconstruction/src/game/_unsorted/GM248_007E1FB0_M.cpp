@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E1FB0 { int t; std::string a; std::string b; int x, y, z; };
-extern std::vector<P_007E1FB0> DAT_00b4e3b4;
-struct K_007E1FB0 { K_007E1FB0(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E1FB0")
-K_007E1FB0::K_007E1FB0()
+template <> tPropertyDescription<kIntProperties, 18>::tPropertyDescription()
 {
-    P_007E1FB0 e;
-    e.t = 18;
-    e.a = "kDirtyRectMergeFrames";
-    e.x = 4; e.y = 0; e.z = 0;
-    DAT_00b4e3b4.push_back(e);
+	tNumberProperty property;
+	property.id = 18;
+	property.name = "kDirtyRectMergeFrames";
+	property.value.integer = 4;
+	property.field_0x20.integer = 0;
+	property.field_0x24.integer = 0;
+	gIntProperties.push_back(property);
 }
 #pragma code_seg()

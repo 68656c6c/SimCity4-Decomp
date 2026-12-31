@@ -50,7 +50,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -64,6 +63,7 @@ public:
 
 #include <string>
 #include <algorithm>
+#include "cGridFormatBase.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinGrid_009A6FD7 (name from the Mac build symbols; interface ID 0xDAA6B9BE =
@@ -169,7 +169,7 @@ public:
 	virtual bool SetRowHeading_009A6FD7(int32_t index, cIGZString *text) = 0;   // 81
 	virtual bool ClearAllRowHeadings_009A6FD7() = 0;   // 82
 	virtual bool ClearAllColumnHeadings_009A6FD7() = 0;   // 83
-	virtual bool Slot84_009A6FD7(int32_t a, int32_t b, struct cGridFormatBase_009A6FD7 *out) = 0;   // 84
+	virtual bool Slot84_009A6FD7(int32_t a, int32_t b, cGridFormatBase *out) = 0;   // 84
 	virtual void Slot85_009A6FD7() = 0;   // 85
 	virtual void Slot86_009A6FD7() = 0;   // 86
 	virtual bool Slot87_009A6FD7(int32_t a, int32_t b) = 0;   // 87
@@ -325,7 +325,7 @@ public:
 	virtual bool SetRowHeading_009A6FD7(int32_t index, cIGZString *text);   // 81
 	virtual bool ClearAllRowHeadings_009A6FD7();   // 82
 	virtual bool ClearAllColumnHeadings_009A6FD7();   // 83
-	virtual bool Slot84_009A6FD7(int32_t a, int32_t b, struct cGridFormatBase_009A6FD7 *out);   // 84
+	virtual bool Slot84_009A6FD7(int32_t a, int32_t b, cGridFormatBase *out);   // 84
 	virtual void Slot85_009A6FD7();   // 85
 	virtual void Slot86_009A6FD7();   // 86
 	virtual bool Slot87_009A6FD7(int32_t a, int32_t b);   // 87
@@ -457,21 +457,6 @@ protected:
 #pragma code_seg()
 
 // (helpers the slots below only call: the maps inside the grid, at offsets of
-// its object; each is a plain member function of the original)
-struct cGridCellMap_009A6FD7
-{
-	bool Lookup(int32_t a, int32_t b, void *out);   // 0x009A9BD7
-	int32_t Method9A9B9E_009A6FD7(int32_t index);   // 0x009A9B9E
-	int32_t Method9A92DB_009A6FD7(int32_t lo, int32_t hi, int32_t a, int32_t b, void *buffer);   // 0x009A92DB
-	int32_t Method9A9B7D_009A6FD7(int32_t index);   // 0x009A9B7D
-	bool Insert(int32_t a, int32_t b, void *format, int32_t flag);   // 0x009AC02F
-	bool InsertEntry_009A6FD7(int32_t a, int32_t b, struct cGridCellEntry_009A6FD7 **entry, int32_t flag);   // 0x009AC157
-	bool Method9AB6B4_009A6FD7(int32_t a, int32_t b, void *out);   // 0x009AB6B4
-	int32_t Method9A91D4_009A6FD7(int32_t *p);   // 0x009A91D4
-	int32_t Method9A917D_009A6FD7(int32_t *p);   // 0x009A917D
-	int32_t Method9A9225_009A6FD7(int32_t *p);   // 0x009A9225
-	int32_t Method9A91A6_009A6FD7(int32_t *p);   // 0x009A91A6
-};
 struct cGridHeadingMap_009A6FD7
 {
 	cIGZString *Lookup(int32_t *key);   // 0x00671F80
@@ -498,21 +483,6 @@ struct cGridListNode_009A6FD7
 
 
 // (the format of one grid row/column/cell: 0x28 bytes, constructor 0x009A5BF2
-// for the 0x24-byte base, 0x009A5C36 for this one)
-struct cGridFormatBase_009A6FD7
-{
-	__declspec(noinline) cGridFormatBase_009A6FD7();   // 0x009A5BF2
-	int32_t field0;
-	int32_t colors[6];
-	uint8_t f1C; bool f1D; uint8_t f1E, f1F;
-	int32_t f20;
-};
-struct cGridFormat_009A6FD7 : public cGridFormatBase_009A6FD7
-{
-	cGridFormat_009A6FD7();   // 0x009A5C36
-	cGridFormat_009A6FD7(const cGridFormat_009A6FD7 &src);   // 0x009A5C4A
-	int16_t w24, w26;
-};
 
 
 // (the surface a cell is measured against: slots 6 and 7 give the two extents)

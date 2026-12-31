@@ -1,15 +1,8 @@
 // flags: o1
 // Text run sub-object of an HTML text item (inferred names): Layout and AtEnd_0090962B.
 #include "cRZRect.h"
+#include "cHTMLDrawContext.h"
 
-struct cHtmlCtx_0090962B
-{
-	void ToScreen(const cRZRect *in, cRZRect *out);   // 0x008FDF8C
-	int pad00[12];
-	int f30;
-	int cursorX;   // +0x34
-	int cursorY;   // +0x38
-};
 struct sStrA_0090962B
 {
 	const char *start, *finish;
@@ -37,14 +30,14 @@ struct cRunB_0090962B
 	char pad21[7];
 	int pos;          // +0x28
 	cRunHead_0090962B *Head_0090962B() { return (cRunHead_0090962B *)((char *)this - 0x14); }
-	bool Layout(cHtmlCtx_0090962B *ctx);   // 0x0090962B
+	bool Layout(cHTMLDrawContext *ctx);   // 0x0090962B
 	bool AtEnd_0090962B();                 // 0x00909A11
 };
 #pragma code_seg(".text$0090962B")
-bool cRunB_0090962B::Layout(cHtmlCtx_0090962B *ctx)
+bool cRunB_0090962B::Layout(cHTMLDrawContext *ctx)
 {
     cRZRect in;
-    in.left = ctx->cursorX;
+    in.left = ctx->f34;
     int y;
     switch (align)
     {
@@ -67,11 +60,11 @@ bool cRunB_0090962B::Layout(cHtmlCtx_0090962B *ctx)
     in.right = width + in.left;
     in.bottom = height + y;
     cRZRect out;
-    ctx->ToScreen(&in, &out);
+    ctx->ScreenRectToDocumentRect(&in, &out);
     cRunHead_0090962B *head = Head_0090962B();
     head->area = out;
     head->done = 1;
-    ctx->cursorX += width;
+    ctx->f34 += width;
     return true;
 }
 #pragma code_seg()

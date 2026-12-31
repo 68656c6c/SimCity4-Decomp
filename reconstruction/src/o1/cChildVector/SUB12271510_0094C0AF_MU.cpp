@@ -4,35 +4,10 @@
 // interface bases: the container interface (primary, vtable 0x00AD5248) and a child-notification interface at +4
 // (vtable 0x00AD5234). Names are inferred.
 #include "gzcom.h"
+#include "cChildVector.h"
 
 struct cPoint_0094C0AF { int x; int y; };
 
-class cIChildAllocator_0094C0AF : public cIGZUnknown
-{
-public:
-	virtual void *Alloc(uint32_t bytes) = 0;
-	virtual void Free(void *p) = 0;
-	virtual void *Realloc_0094C0AF(void *p, uint32_t bytes) = 0;
-};
-
-struct cChildVector_0094C0AF
-{
-	cIGZUnknown **begin;
-	cIGZUnknown **end;
-	cIGZUnknown **cap;
-	uint32_t pad0C;
-	cIChildAllocator_0094C0AF *allocator;
-	uint32_t pad14;
-	uint32_t size() const { return end - begin; }
-	cIGZUnknown *operator[](uint32_t i) const { return begin[i]; }
-	cChildVector_0094C0AF();                                      // 0x0094C05E
-	void push_back(cIGZUnknown *const &item);            // 0x0094C037
-	void insert_aux_0094C0AF(cIGZUnknown **pos, cIGZUnknown *const &item);   // 0x0094BF3B
-	cIGZUnknown **uninitialized_copy(cIGZUnknown **first, cIGZUnknown **last, cIGZUnknown **result);   // 0x0094BCEB
-	cIGZUnknown **copy_backward(cIGZUnknown **first, cIGZUnknown **last, cIGZUnknown **result);       // 0x0094BD13
-	void erase(cIGZUnknown **first, cIGZUnknown **last); // 0x0094C113
-	~cChildVector_0094C0AF();                                     // 0x009446E4
-};
 
 // (the two interfaces have their own all-pure vtables, 0x00AD51F0 and 0x00AD5220, stored first by the constructor)
 class cIChildContainer_0094C0AF : public cIGZUnknown
@@ -59,7 +34,7 @@ public:
 // vtables and the vtables of the class itself)
 struct cChildList_0094C0AF
 {
-	cChildVector_0094C0AF items;
+	cChildVector items;
 };
 
 struct cRefCounted_0094C0AF
@@ -88,18 +63,6 @@ public:
 	virtual bool HandleAll_0094C0AF(uint32_t arg);
 	virtual bool HitTest(const cPoint_0094C0AF *p, uint32_t arg);
 };
-
-
-
-
-
-
-
-
-
-
-
-
 
 #pragma code_seg(".text$0094C0AF")
 cClass5A354595_0094C0AF::cClass5A354595_0094C0AF()

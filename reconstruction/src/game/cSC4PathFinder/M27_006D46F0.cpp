@@ -3,6 +3,7 @@
 #include <hash_map>
 #include <list>
 #include <vector>
+#include "cRZString.h"
 #include "cSC4ResponseCurve.h"
 
 enum { kReturnToGoal = 2, kKeepStart = 4, kUseBridge = 8, kIgnoreFerries = 0x10 };   // tripFlags
@@ -29,7 +30,7 @@ class cTimeLimit
 public:
 	// Both bodies are visible in the original: FindPath keeps the counter behind mEnd in a register across the call of IsOver
 	// and knows at its early returns that the counter is still 0. With declarations only it reloads it (0.279).
-	// They are not byte-verified: the original reads the clock with rdtsc in place, ReadTimeStamp() stands for it here.
+	// They are not uint8_t-verified: the original reads the clock with rdtsc in place, ReadTimeStamp() stands for it here.
 	// codegen-only: noinline, the original calls both.
 	__declspec(noinline) cTimeLimit(int milliseconds) { mEnd = ReadTimeStamp() + (__int64)(milliseconds * DAT_00b0a83c); }   // 0x0068BF50
 	__declspec(noinline) bool IsOver() { return mEnd - ReadTimeStamp() < 0; }                                               // 0x0068BF80
@@ -607,22 +608,22 @@ int cSC4PathFinder::FindPath()
 // merge-into: src/game/cSC4PathFinder/M27_006D46F0.cpp
 // merge-vas: 006D91B0
 
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong_006D46F0; typedef long long longlong;
-typedef unsigned int uint32_t; typedef int int32_t;
-typedef int code(...); typedef double float10_006D46F0;
-undefined4  FUN_006d38d0();
-void __fastcall FUN_006d4640(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
+typedef unsigned long long undefined8;
+typedef unsigned long long ulonglong_006D46F0;
+typedef long long longlong;
+typedef int code(...);
+typedef double float10_006D46F0;
+uint32_t  FUN_006d38d0();
+void __fastcall FUN_006d4640(int *arg1, int _edx, uint32_t arg2, uint32_t arg3, uint32_t arg4);
 void __fastcall FindDealsAll_006D4670(int arg1);
 int FUN_006d4680(...);
-byte __fastcall GetVisitedThisCycle_006D4730(int arg1);
-void __fastcall FUN_006d4820(int arg1, int _edx, undefined4 *arg2);
+uint8_t __fastcall GetVisitedThisCycle_006D4730(int arg1);
+void __fastcall FUN_006d4820(int arg1, int _edx, uint32_t *arg2);
 int FUN_006d4b90(...);
 int FUN_006d4bb0(...);
 int FUN_006d4c10(...);
-undefined4  FUN_006d5050();
-undefined4 __fastcall FUN_006d5060(int *arg1, int _edx, uint arg2, int *arg3);
+uint32_t  FUN_006d5050();
+uint32_t __fastcall FUN_006d5060(int *arg1, int _edx, uint32_t arg2, int *arg3);
 int __fastcall FUN_006d5140(int *arg1);
 bool __fastcall Write_006D5170(int arg1, int _edx, int *arg2);
 int FUN_006d5200(...);
@@ -632,37 +633,37 @@ int FUN_006d5860(...);
 void __fastcall FUN_006d58b0(int arg1);
 int FUN_006d5ae0(...);
 int FUN_006d5c50(...);
-undefined4 __fastcall FUN_006d5cf0(int arg1, int _edx, uint arg2, uint arg3);
+uint32_t __fastcall FUN_006d5cf0(int arg1, int _edx, uint32_t arg2, uint32_t arg3);
 int QueryInterface_006D5D20(...);
-undefined4 __fastcall FUN_006d5d50(int *arg1);
-void  FUN_006d5df0(int arg1, undefined1 *arg2, ushort *arg3, ushort *arg4);
+uint32_t __fastcall FUN_006d5d50(int *arg1);
+void  FUN_006d5df0(int arg1, uint8_t *arg2, uint16_t *arg3, uint16_t *arg4);
 float10_006D46F0  FUN_006d5e50(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
 char  FUN_006d6000(int arg1, int arg2, int arg3, int arg4);
 float10_006D46F0 __fastcall GetTripLengthScaledForDisplay_006D6030(int arg1);
 void __fastcall FUN_006d6040(int arg1);
-void  FUN_006d6130(undefined2 *arg1, undefined2 *arg2, undefined2 *arg3);
+void  FUN_006d6130(uint16_t *arg1, uint16_t *arg2, uint16_t *arg3);
 float10_006D46F0 __fastcall FUN_006d6160(int arg1, int _edx, int arg2, int arg3);
 int __fastcall FUN_006d61b0(int *arg1);
-undefined4 __fastcall FUN_006d61e0(int arg1);
-undefined4 __fastcall FUN_006d6380(int *arg1);
+uint32_t __fastcall FUN_006d61e0(int arg1);
+uint32_t __fastcall FUN_006d6380(int *arg1);
 void __fastcall FUN_006d6460(int *arg1, int _edx, int arg2);
 int FUN_006d64b0(...);
-undefined4 __fastcall FUN_006d6510(int *arg1, int _edx, int *arg2);
-void  FUN_006d66f0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
+uint32_t __fastcall FUN_006d6510(int *arg1, int _edx, int *arg2);
+void  FUN_006d66f0(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3);
 void __fastcall ReleasePathNodes_006D6730(int arg1);
 void __fastcall FUN_006d6780(int arg1);
-void  FUN_006d6880(int arg1, int arg2, undefined1 *arg3);
+void  FUN_006d6880(int arg1, int arg2, uint8_t *arg3);
 int FUN_006d68b0(...);
 int FUN_006d6920(...);
 int FUN_006d6a00(...);
 void __fastcall FUN_006d6bd0(int arg1);
 int FUN_006d6c30(...);
 int FUN_006d6ca0(...);
-void __fastcall FUN_006d6d90(int arg1, int _edx, ushort arg2, char arg3);
-void __fastcall FUN_006d6e10(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-void __fastcall FUN_006d6e40(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
+void __fastcall FUN_006d6d90(int arg1, int _edx, uint16_t arg2, char arg3);
+void __fastcall FUN_006d6e10(int arg1, int _edx, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+void __fastcall FUN_006d6e40(int arg1, int _edx, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
 int FUN_006d6ed0(...);
-uint * __fastcall FUN_006d6fd0(int arg1, int _edx, uint *arg2);
+uint32_t * __fastcall FUN_006d6fd0(int arg1, int _edx, uint32_t *arg2);
 int FUN_006d7050(...);
 int FUN_00411870(...);
 int FUN_00413dd0(...);
@@ -694,74 +695,74 @@ int FUN_0090cf63(...);
 int FUN_00910003(...);
 int FUN_00913a29(...);
 int FUN_00913b74(...);
-extern undefined DAT_00b0d3d8;
-extern undefined DAT_00b207e4;
-extern undefined DAT_00b43d8c;
-extern undefined PTR_FUN_00ab1fa0_006D46F0;
-extern undefined PTR_FUN_00ab1fb8_006D46F0;
-extern undefined PTR_FUN_00ab201c_006D46F0;
-extern undefined PTR_FUN_00ab2034_006D46F0;
-extern undefined PTR_FUN_00ab2084_006D46F0;
-extern undefined PTR_FUN_00ab209c_006D46F0;
-extern undefined PTR_FUN_00ab20ac_006D46F0;
-extern undefined PTR_FUN_00ab2150_006D46F0;
-extern undefined PTR_PTR_00a80784_006D46F0;
-extern undefined PTR_PTR_00a81174_006D46F0;
-extern undefined PTR_PTR_00ab1800_006D46F0;
-extern undefined PTR_PTR_00ab1e7c_006D46F0;
-undefined4  FUN_006d38d0();
-void __fastcall FUN_006d4640(int *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
+extern uint8_t DAT_00b0d3d8;
+extern uint8_t DAT_00b207e4;
+extern uint8_t DAT_00b43d8c;
+extern uint8_t PTR_FUN_00ab1fa0_006D46F0;
+extern uint8_t PTR_FUN_00ab1fb8_006D46F0;
+extern uint8_t PTR_FUN_00ab201c_006D46F0;
+extern uint8_t PTR_FUN_00ab2034_006D46F0;
+extern uint8_t PTR_FUN_00ab2084_006D46F0;
+extern uint8_t PTR_FUN_00ab209c_006D46F0;
+extern uint8_t PTR_FUN_00ab20ac_006D46F0;
+extern uint8_t PTR_FUN_00ab2150_006D46F0;
+extern uint8_t PTR_PTR_00a80784_006D46F0;
+extern uint8_t PTR_PTR_00a81174_006D46F0;
+extern uint8_t PTR_PTR_00ab1800_006D46F0;
+extern uint8_t PTR_PTR_00ab1e7c_006D46F0;
+uint32_t  FUN_006d38d0();
+void __fastcall FUN_006d4640(int *arg1, int _edx, uint32_t arg2, uint32_t arg3, uint32_t arg4);
 void __fastcall FindDealsAll_006D4670(int arg1);
-byte __fastcall GetVisitedThisCycle_006D4730(int arg1);
-undefined4 __fastcall FUN_006d5060(int *arg1, int _edx, uint arg2, int *arg3);
+uint8_t __fastcall GetVisitedThisCycle_006D4730(int arg1);
+uint32_t __fastcall FUN_006d5060(int *arg1, int _edx, uint32_t arg2, int *arg3);
 int __fastcall FUN_006d5140(int *arg1);
 bool __fastcall Write_006D5170(int arg1, int _edx, int *arg2);
 void __fastcall FUN_006d58b0(int arg1);
-undefined4 __fastcall FUN_006d5d50(int *arg1);
-void  FUN_006d5df0(int arg1, undefined1 *arg2, ushort *arg3, ushort *arg4);
+uint32_t __fastcall FUN_006d5d50(int *arg1);
+void  FUN_006d5df0(int arg1, uint8_t *arg2, uint16_t *arg3, uint16_t *arg4);
 float10_006D46F0  FUN_006d5e50(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
 char  FUN_006d6000(int arg1, int arg2, int arg3, int arg4);
 float10_006D46F0 __fastcall GetTripLengthScaledForDisplay_006D6030(int arg1);
-void  FUN_006d6130(undefined2 *arg1, undefined2 *arg2, undefined2 *arg3);
+void  FUN_006d6130(uint16_t *arg1, uint16_t *arg2, uint16_t *arg3);
 float10_006D46F0 __fastcall FUN_006d6160(int arg1, int _edx, int arg2, int arg3);
 int __fastcall FUN_006d61b0(int *arg1);
-undefined4 __fastcall FUN_006d61e0(int arg1);
-undefined4 __fastcall FUN_006d6380(int *arg1);
+uint32_t __fastcall FUN_006d61e0(int arg1);
+uint32_t __fastcall FUN_006d6380(int *arg1);
 void __fastcall FUN_006d6460(int *arg1, int _edx, int arg2);
-undefined4 __fastcall FUN_006d6510(int *arg1, int _edx, int *arg2);
-void  FUN_006d66f0(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
+uint32_t __fastcall FUN_006d6510(int *arg1, int _edx, int *arg2);
+void  FUN_006d66f0(uint32_t *arg1, uint32_t *arg2, uint32_t *arg3);
 void __fastcall ReleasePathNodes_006D6730(int arg1);
 void __fastcall FUN_006d6780(int arg1);
-void  FUN_006d6880(int arg1, int arg2, undefined1 *arg3);
+void  FUN_006d6880(int arg1, int arg2, uint8_t *arg3);
 void __fastcall FUN_006d6bd0(int arg1);
-void __fastcall FUN_006d6d90(int arg1, int _edx, ushort arg2, char arg3);
-void __fastcall FUN_006d6e10(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-void __fastcall FUN_006d6e40(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-uint * __fastcall FUN_006d6fd0(int arg1, int _edx, uint *arg2);
+void __fastcall FUN_006d6d90(int arg1, int _edx, uint16_t arg2, char arg3);
+void __fastcall FUN_006d6e10(int arg1, int _edx, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+void __fastcall FUN_006d6e40(int arg1, int _edx, uint32_t arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5);
+uint32_t * __fastcall FUN_006d6fd0(int arg1, int _edx, uint32_t *arg2);
 class cSC4NeighborConnection_006D46F0
 {
 public:
-  void GetConnectionCell(uint *x, uint *z);
-  void GetRegionCellOnOtherSideOfConnection(uint *x, uint *z);
+  void GetConnectionCell(uint32_t *x, uint32_t *z);
+  void GetRegionCellOnOtherSideOfConnection(uint32_t *x, uint32_t *z);
   void SetVisitedThisCycle(bool isVisited);
   void SetIsActive(bool isActive);
 
   char unknown_0x00[0x28];
-  uint connectionCellX;
-  uint connectionCellZ;
-  uint otherSideCellX;
-  uint otherSideCellZ;
+  uint32_t connectionCellX;
+  uint32_t connectionCellZ;
+  uint32_t otherSideCellX;
+  uint32_t otherSideCellZ;
   unsigned char flags;
 };
 
 #pragma code_seg(".text$006D46F0")
-void cSC4NeighborConnection_006D46F0::GetConnectionCell(uint *x, uint *z)
+void cSC4NeighborConnection_006D46F0::GetConnectionCell(uint32_t *x, uint32_t *z)
 {
   *x = connectionCellX;
   *z = connectionCellZ;
 }
 #pragma code_seg(".text$006D4710")
-void cSC4NeighborConnection_006D46F0::GetRegionCellOnOtherSideOfConnection(uint *x, uint *z)
+void cSC4NeighborConnection_006D46F0::GetRegionCellOnOtherSideOfConnection(uint32_t *x, uint32_t *z)
 {
   *x = otherSideCellX;
   *z = otherSideCellZ;
@@ -784,47 +785,39 @@ void cSC4NeighborConnection_006D46F0::SetIsActive(bool isActive)
   }
   flags = flags & 0xfd;
 }
-struct cRZString_006D4790
-{
-  void *vtable;
-  char *begin;
-  char *end;
-  char *endOfStorage;
-  uint refCount;
-};
 
 class cSC4Region_006D4790
 {
 public:
-  cRZString_006D4790 *GetDirectoryName();
+  cRZString *GetDirectoryName();
 
   char unknown_0x00[0x20];
-  cRZString_006D4790 directoryName;
+  cRZString directoryName;
 };
 
 #pragma code_seg(".text$006D4790")
-cRZString_006D4790 *cSC4Region_006D4790::GetDirectoryName()
+cRZString *cSC4Region_006D4790::GetDirectoryName()
 {
   return &directoryName;
 }
 #pragma code_seg(".text$006D4820")
-void __fastcall FUN_006d4820(int arg1, int _edx, undefined4 *arg2)
+void __fastcall FUN_006d4820(int arg1, int _edx, uint32_t *arg2)
 {
-  *arg2 = *(undefined4 *)(arg1 + 0xc);
-  arg2[1] = *(undefined4 *)(arg1 + 0x10);
-  arg2[2] = *(undefined4 *)(arg1 + 0xc);
-  arg2[3] = *(undefined4 *)(arg1 + 0x10);
+  *arg2 = *(uint32_t *)(arg1 + 0xc);
+  arg2[1] = *(uint32_t *)(arg1 + 0x10);
+  arg2[2] = *(uint32_t *)(arg1 + 0xc);
+  arg2[3] = *(uint32_t *)(arg1 + 0x10);
   return;
 }
 #pragma code_seg(".text$006D5050")
-undefined4  FUN_006d5050()
+uint32_t  FUN_006d5050()
 {
   return 0xaa3fe6bc;
 }
 #pragma code_seg(".text$006D5CF0")
-undefined4 __fastcall FUN_006d5cf0(int arg1, int _edx, uint arg2, uint arg3)
+uint32_t __fastcall FUN_006d5cf0(int arg1, int _edx, uint32_t arg2, uint32_t arg3)
 {
-  if ((arg2 < *(uint *)(arg1 + 0xb8)) && (arg3 < *(uint *)(arg1 + 0xbc))) {
+  if ((arg2 < *(uint32_t *)(arg1 + 0xb8)) && (arg3 < *(uint32_t *)(arg1 + 0xbc))) {
     return 1;
   }
   return 0;
@@ -833,32 +826,32 @@ void __fastcall FUN_006d6040(int arg1);
 class cSC4PathFinder_006D6CF0
 {
 public:
-  void SetFlag(uint mask);
-  void ClearFlag(uint mask);
+  void SetFlag(uint32_t mask);
+  void ClearFlag(uint32_t mask);
   void SetDestinationFlag(unsigned char mask);
   void ClearDestinationFlag(unsigned char mask);
-  void ClearTravelTypeFlag(ushort mask);
+  void ClearTravelTypeFlag(uint16_t mask);
   float GetTripLength();
-  void GetEndCell(uint *x, uint *z);
+  void GetEndCell(uint32_t *x, uint32_t *z);
 
   char unknown_0x00[0x58];
-  uint endCellX;
-  uint endCellZ;
+  uint32_t endCellX;
+  uint32_t endCellZ;
   float tripLength;
-  ushort travelTypeFlags[2];
+  uint16_t travelTypeFlags[2];
   char unknown_0x68[0x8];
-  uint flags;
+  uint32_t flags;
   char unknown_0x74[0x10];
   unsigned char destinationFlags;
 };
 
 #pragma code_seg(".text$006D6CF0")
-void cSC4PathFinder_006D6CF0::SetFlag(uint mask)
+void cSC4PathFinder_006D6CF0::SetFlag(uint32_t mask)
 {
   flags = flags | mask;
 }
 #pragma code_seg(".text$006D6D00")
-void cSC4PathFinder_006D6CF0::ClearFlag(uint mask)
+void cSC4PathFinder_006D6CF0::ClearFlag(uint32_t mask)
 {
   flags = flags & ~mask;
 }
@@ -873,7 +866,7 @@ void cSC4PathFinder_006D6CF0::ClearDestinationFlag(unsigned char mask)
   destinationFlags = destinationFlags & ~mask;
 }
 #pragma code_seg(".text$006D6DB0")
-void cSC4PathFinder_006D6CF0::ClearTravelTypeFlag(ushort mask)
+void cSC4PathFinder_006D6CF0::ClearTravelTypeFlag(uint16_t mask)
 {
   travelTypeFlags[0] = travelTypeFlags[0] & ~mask;
   travelTypeFlags[1] = travelTypeFlags[1] & ~mask;
@@ -884,7 +877,7 @@ float cSC4PathFinder_006D6CF0::GetTripLength()
   return tripLength;
 }
 #pragma code_seg(".text$006D6EA0")
-void cSC4PathFinder_006D6CF0::GetEndCell(uint *x, uint *z)
+void cSC4PathFinder_006D6CF0::GetEndCell(uint32_t *x, uint32_t *z)
 {
   *x = endCellX;
   *z = endCellZ;

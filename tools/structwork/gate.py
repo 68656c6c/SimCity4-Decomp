@@ -11,7 +11,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import struct_history  # noqa: E402
 from structnotes import cxx, index, rules as rulefiles, status  # noqa: E402
-from structwork import lost, original, trees, vslots  # noqa: E402
+from structwork import lost, original, overrides, trees, vslots  # noqa: E402
 
 SRC, INC = trees.SRC, trees.INC
 LIMIT = {
@@ -235,7 +235,14 @@ def taken(ref, head, paths, shard, jobs=2):
                 seen[ref, p] = None if t is None else t.decode('latin-1')
             return seen[ref, p]
         return read
-    d['slots'] = vslots.scan(old, {p: new.get(p) for p in use}, reader(ref, old), reader(head, new), lambda: vslots.Program(trees.ROOT))
+    was, now = reader(ref, old), reader(head, new)
+    changed = [p for p in new if p.endswith(('.c', '.cpp', '.h', '.hpp', '.inl', '.CPP', '.C'))]
+    heads = [p for p in changed if p.startswith(INC)]
+    d['overrides'] = overrides.scan(overrides.reach(changed, trees.includers(heads) if heads else [], was, now), was, now)
+    allowed = set(shard.get('may_lose', ()))
+    d['refused'] += [(r[1], 'line %d: %s::%s overrides nothing any more%s' % (r[2], r[3], r[4], ', the base has %s' % r[5] if r[5] else ''))
+                     for r in d['overrides'] if r[0] == 'lost' and not allowed & {'*', r[3], cxx.bare(r[3])}]
+    d['slots'] = vslots.scan(old, {p: new.get(p) for p in use}, was, now, lambda: vslots.Program(trees.ROOT))
     return d
 
 

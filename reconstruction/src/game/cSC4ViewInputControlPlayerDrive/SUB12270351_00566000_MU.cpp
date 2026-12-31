@@ -12,6 +12,7 @@
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
 #include "cISTETerrain.h"
+#include "SC4Percentage.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 #define VP_(a,b) a##b
@@ -23,12 +24,6 @@
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 
-struct SC4Percentage_00566000
-{
-	SC4Percentage_00566000() : value(0.0f) {}
-	SC4Percentage_00566000(float v) : value(v) {}
-	float value;
-};
 extern float kUnsetCoordinate_00566000;
 extern const float kNoSpeedLimit_00566000;
 extern "C" void __stdcall FormatString_00566000(void* s, const char* fmt, ...);
@@ -88,8 +83,8 @@ struct cISC4WaterGrid_00566000 {
 };
 struct cSoundControl_00566000 {
     V4 V1 V1 V1
-    virtual void f7(SC4Percentage_00566000 v);
-    virtual void f8(SC4Percentage_00566000 v);
+    virtual void f7(SC4Percentage v);
+    virtual void f8(SC4Percentage v);
 };
 extern "C" cSoundControl_00566000* __cdecl GetSoundControl_00566000();
 extern cISTETerrain* gTerrain_00566000;
@@ -300,7 +295,7 @@ void cVehicleDashboard_00566000::Update()
         if (vehicle)
         {
             // one variable for both ratios: they share the slot at [esp+0x10] in the binary
-            SC4Percentage_00566000 ratio = mTopSpeed > 0.0f ? (float)fabs(mController->speed()) / mTopSpeed : 0.0f;
+            SC4Percentage ratio = mTopSpeed > 0.0f ? (float)fabs(mController->speed()) / mTopSpeed : 0.0f;
             GetSoundControl_00566000()->f7(ratio);
             if (vehicle->field_0x34 > 0.0f)
             {

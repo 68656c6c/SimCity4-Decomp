@@ -1,11 +1,11 @@
 #include <list>
 #include <vector>
+#include "gzcom.h"
 //@@block 005CE770
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-struct IUnk_005CE770 { virtual bool QI_005CE770(unsigned iid, void* out); virtual unsigned long AddRef(); virtual unsigned long Release(); };
 struct Stream_005CE770 {
     V4
     virtual bool GetI8(char* p);
@@ -30,8 +30,8 @@ struct CO_005CE770 {
     bool Read(Stream_005CE770* s);
     bool BaseRead_005CE770(Stream_005CE770* s);
     char pad_u1[0x5c];
-    IUnk_005CE770* m5c;
-    IUnk_005CE770* m60;
+    cIGZUnknown* m5c;
+    cIGZUnknown* m60;
     char m64[0x9c - 0x64];
     char m9c[0x18];
     char mb4[0x18];
@@ -55,10 +55,10 @@ struct CO_005CE770 {
     float m180, m184;
     std::list<KV_005CE770> m188;
 };
-__forceinline void ReadRef_005CE770(Stream_005CE770* s, unsigned iid, IUnk_005CE770*& p)
+__forceinline void ReadRef_005CE770(Stream_005CE770* s, unsigned iid, cIGZUnknown*& p)
 {
     if (p) {
-        IUnk_005CE770* t = p;
+        cIGZUnknown* t = p;
         p = 0;
         t->Release();
     }

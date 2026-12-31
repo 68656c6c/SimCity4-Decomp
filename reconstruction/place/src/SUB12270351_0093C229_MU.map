@@ -104,7 +104,7 @@ S ??_C@_0BM@GLJMOFBE@TRACK?5ERROR?3?5kTrackCmdLoadb?$AA@ .rdata$00AD3C00
 S ??_C@_0DB@IDMBBOIB@Could?5not?5set?5patch?5?9?5file?5or?5re@ .rdata$00AD3C1C
 S ??_C@_0CN@FBAJHFOI@Track?5threw?5an?5exception?5?$CIthrow?5@ .rdata$00AD3C50
 R ??_7cSndValue_0093C229@@6B@
-R ??4?$cSndRef_0093C229@VcIPersistSeg_0093C229@@@@QAEAAV0@ABV0@@Z
+R ??4?$cSndRef_0093C229@VcIPersistSeg@@@@QAEAAV0@ABV0@@Z
 R ??_7?$tSndValue_0093C229@I$0OLGBOEPH@@@6B@
 R ?pop_front@?$list@PBEV?$allocator@PBE@_STL@@@_STL@@QAEXXZ
 R ?push_front@?$list@PBEV?$allocator@PBE@_STL@@@_STL@@QAEXABQBE@Z

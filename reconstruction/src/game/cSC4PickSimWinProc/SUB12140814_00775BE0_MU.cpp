@@ -1,4 +1,5 @@
 #include "cRZString.h"
+#include "cGZMessage.h"
 // cSC4 news/advice list window: message handler (sub-object at +8 of the owner window)
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -68,8 +69,6 @@ public:
 	V8 V1
 	virtual void Play(int id, cIGZWin* w, int a); // +0x24
 };
-
-struct cGZMessage { unsigned type; unsigned sub; unsigned id; };
 
 extern cIGZWinMgr* gWinMgr_00775BE0;
 extern unsigned kAdviceButtonIDs_00775BE0[];
@@ -180,10 +179,10 @@ bool cSC4AdviceWinProc_00775BE0::DoWinProcMessage(int win, cGZMessage* msg)
 		Owner_00775BE0()->Close();
 		return false;
 	}
-	if (msg->sub == 0x287259f6)
+	if (msg->data1 == 0x287259f6)
 	{
 
-	switch (msg->id)
+	switch (msg->data2)
 	{
 	case 0x12345000:
 		GoToPage_00775BE0(0);
@@ -282,7 +281,7 @@ bool cSC4AdviceWinProc_00775BE0::DoWinProcMessage(int win, cGZMessage* msg)
 
 	for (int i = 0; i < 0x15; i++)
 	{
-		if (msg->id == kAdviceButtonIDs_00775BE0[i])
+		if (msg->data2 == kAdviceButtonIDs_00775BE0[i])
 			Owner_00775BE0()->Select(i);
 	}
 	}

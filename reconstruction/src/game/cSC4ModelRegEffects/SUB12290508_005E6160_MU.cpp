@@ -8,6 +8,7 @@
 #include "cIS3DModelInstance.h"
 #include "cISC4VisualEffect.h"
 #pragma intrinsic(sqrt, sin, cos)
+#include "cIUnknownBase.h"
 // __forceinline only where a plain inline function stays a call (tested one by one); the binary expands all of them
 
 extern const float DAT_00b0a8bc_005E6160;      // 1.0f
@@ -172,15 +173,8 @@ __forceinline cS3DTransform operator*(const cS3DTransform &a, const cS3DTransfor
 	return result;
 }
 
-class cIUnknownBase_005E6160
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 // the interface with the ID 0xA818EDD8 of an animated model; the reference count lies in a virtual base
-class cIS3DModelInstanceAnimated_005E6160 : public virtual cIUnknownBase_005E6160
+class cIS3DModelInstanceAnimated_005E6160 : public virtual cIUnknownBase
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();

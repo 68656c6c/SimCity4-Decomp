@@ -4,6 +4,12 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cIFaceB.h"
+#include "cIPrimA.h"
+#include "cIniEntries48.h"
+#include "cPtr48.h"
+#include "cRC48.h"
+#include "cStrBuf48.h"
 
 struct cSTmp_00943809   // a string temporary whose destructor is the implicit one (no vptr store)
 {
@@ -13,47 +19,18 @@ struct cSTmp_00943809   // a string temporary whose destructor is the implicit o
 	uint32_t rc;
 };
 
-struct cIniEntries48_00943809
-{
-	cIniEntries48_00943809();
-	~cIniEntries48_00943809();
-	cRZString &Index(const cRZString &key);   // 0x0081D700
-	char d[0xC];
-};
-struct cStrBuf48_00943809 : public cRZString { };
-
-class cIFaceB_00943809
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual void Slot3() = 0;
-};
-
-class __declspec(novtable) cIPrimA_00943809
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual bool Slot3(uint32_t a, const char **attrs, uint32_t n, uint32_t d) = 0;
-};
-
-struct cRC48_00943809 { int32_t refCount; cRC48_00943809() : refCount(0) {} };
-struct cPtr48_00943809 { cIGZUnknown *p; cPtr48_00943809() : p(0) {} ~cPtr48_00943809() { if (p) p->Release(); } };
-
-class cABA06EF4Impl_00943809 : public cIPrimA_00943809, public cIFaceB_00943809, public cRC48_00943809
+class cABA06EF4Impl_00943809 : public cIPrimA, public cIFaceB, public cRC48
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool Slot3(uint32_t a, const char **attrs, uint32_t n, uint32_t d);
+	virtual bool Slot3(uint32_t, uint32_t);
 protected:
-	cPtr48_00943809 owner;
-	cIniEntries48_00943809 entries;
-	cStrBuf48_00943809 name;
+	cPtr48 owner;
+	cIniEntries48 entries;
+	cStrBuf48 name;
 };
 
 extern const char gAttrA_00943809[];   // 0x00A8FA18

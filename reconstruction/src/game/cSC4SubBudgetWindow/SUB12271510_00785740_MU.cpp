@@ -4,61 +4,24 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
 #include "cISC4BudgetSimulator.h"
+#include "cISC4BuildingOccupant.h"
 
-class cSLString_00785740 : public cRZString
-{
-public:
-	cSLString_00785740(uint32_t group, uint32_t instance, int flag);   // 0x00603580
-	uint32_t type, group, instance;
-};
-
-class cISC4BuildingOccupant_00785740
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00785740();
-	virtual void vfn_0x10_00785740();
-	virtual void vfn_0x14_00785740();
-	virtual void vfn_0x18_00785740();
-	virtual void vfn_0x1c_00785740();
-	virtual void vfn_0x20_00785740();
-	virtual void vfn_0x24_00785740();
-	virtual void vfn_0x28_00785740();
-	virtual void vfn_0x2c_00785740();
-	virtual void vfn_0x30_00785740();
-	virtual void vfn_0x34_00785740();
-	virtual void vfn_0x38_00785740();
-	virtual void vfn_0x3c_00785740();
-	virtual void vfn_0x40_00785740();
-	virtual void vfn_0x44_00785740();
-	virtual void vfn_0x48_00785740();
-	virtual bool GetName(cRZString& out);   // 0x4c
-};
 #include <list>
 #include <vector>
-class cISCPropertyHolder : public cIGZUnknown {};
-class cISC4Occupant_00785740 : public cIGZUnknown {};   // iid 0x26bb767e
-class SC4Percentage_00785740
-{
-public:
-	SC4Percentage_00785740() : value(0.0f) {}
-	SC4Percentage_00785740(float v) : value(v) {}
-	float GetPercent() const { return value * 100.0f; }
-	operator float() const { return value; }
-	float value;
-};
+#include "cISC4City.h"
+#include "cISC4Occupant.h"
+#include "cISCPropertyHolder.h"
+#include "SC4Percentage.h"
 // query data of a school or hospital: 0x00414210 is its constructor, expanded in the first case and called in the second
 struct tQueryData_00785740
 {
 	cRZString name;             // 0x00
 	char pad_0x14[0x10];
 	int count;                  // 0x24
-	SC4Percentage_00785740 efficiency;   // 0x28
-	SC4Percentage_00785740 rateA;        // 0x2c
+	SC4Percentage efficiency;   // 0x28
+	SC4Percentage rateA;        // 0x2c
 	uint32_t costA;             // 0x30
-	SC4Percentage_00785740 rateB;        // 0x34
+	SC4Percentage rateB;        // 0x34
 	uint32_t costB;             // 0x38
 	int pad_0x3c;
 	tQueryData_00785740() {}
@@ -66,7 +29,7 @@ struct tQueryData_00785740
 struct BudgetItem
 {
 	int pad_0x00[7];
-	SC4Percentage_00785740 funding;      // 0x1c
+	SC4Percentage funding;      // 0x1c
 };
 struct BudgetItemInfo_00785740
 {
@@ -115,63 +78,6 @@ public:
 	virtual void vfn_0x7c_00785740();
 	virtual void GetLocallyFundedItemsByPurpose(uint32_t type, std::list<cRZAutoRefCount<cISCPropertyHolder> >& out);   // 0x80
 };
-class cISC4City_00785740
-{
-public:
-	virtual void vfn_0x00_00785740();
-	virtual void vfn_0x04_00785740();
-	virtual void vfn_0x08_00785740();
-	virtual void vfn_0x0c_00785740();
-	virtual void vfn_0x10_00785740();
-	virtual void vfn_0x14_00785740();
-	virtual void vfn_0x18_00785740();
-	virtual void vfn_0x1c_00785740();
-	virtual void vfn_0x20_00785740();
-	virtual void vfn_0x24_00785740();
-	virtual void vfn_0x28_00785740();
-	virtual void vfn_0x2c_00785740();
-	virtual void vfn_0x30_00785740();
-	virtual void vfn_0x34_00785740();
-	virtual void vfn_0x38_00785740();
-	virtual void vfn_0x3c_00785740();
-	virtual void vfn_0x40_00785740();
-	virtual void vfn_0x44_00785740();
-	virtual void vfn_0x48_00785740();
-	virtual void vfn_0x4c_00785740();
-	virtual void vfn_0x50_00785740();
-	virtual void vfn_0x54_00785740();
-	virtual void vfn_0x58_00785740();
-	virtual void vfn_0x5c_00785740();
-	virtual void vfn_0x60_00785740();
-	virtual void vfn_0x64_00785740();
-	virtual void vfn_0x68_00785740();
-	virtual void vfn_0x6c_00785740();
-	virtual void vfn_0x70_00785740();
-	virtual void vfn_0x74_00785740();
-	virtual void vfn_0x78_00785740();
-	virtual void vfn_0x7c_00785740();
-	virtual void vfn_0x80_00785740();
-	virtual void vfn_0x84_00785740();
-	virtual void vfn_0x88_00785740();
-	virtual void vfn_0x8c_00785740();
-	virtual void vfn_0x90_00785740();
-	virtual void vfn_0x94_00785740();
-	virtual void vfn_0x98_00785740();
-	virtual void vfn_0x9c_00785740();
-	virtual void vfn_0xa0_00785740();
-	virtual void vfn_0xa4_00785740();
-	virtual void vfn_0xa8_00785740();
-	virtual void vfn_0xac_00785740();
-	virtual void vfn_0xb0_00785740();
-	virtual void vfn_0xb4_00785740();
-	virtual void vfn_0xb8_00785740();
-	virtual void vfn_0xbc_00785740();
-	virtual void vfn_0xc0_00785740();
-	virtual void vfn_0xc4_00785740();
-	virtual void vfn_0xc8_00785740();
-	virtual void vfn_0xcc_00785740();
-	virtual cISC4BudgetSimulator* GetBudgetSimulator();   // 0xd0
-};
 class cISC4ResidentialSimulator_00785740
 {
 public:
@@ -201,9 +107,9 @@ public:
 	virtual void vfn_0x5c_00785740();
 	virtual void vfn_0x60_00785740();
 	virtual void vfn_0x64_00785740();
-	virtual bool GetSchoolQueryData(cISC4Occupant_00785740* school, tQueryData_00785740& data);   // 0x68
-	virtual bool GetHospitalQueryData(cISC4Occupant_00785740* hospital, tQueryData_00785740& data);   // 0x6c
-	virtual void EstimateCurrentOccupantCapacity(cISC4Occupant_00785740* building, uint32_t& capacity, uint32_t& staff);   // 0x70
+	virtual bool GetSchoolQueryData(cISC4Occupant* school, tQueryData_00785740& data);   // 0x68
+	virtual bool GetHospitalQueryData(cISC4Occupant* hospital, tQueryData_00785740& data);   // 0x6c
+	virtual void EstimateCurrentOccupantCapacity(cISC4Occupant* building, uint32_t& capacity, uint32_t& staff);   // 0x70
 };
 class cISC4FireProtectionSimulator_00785740
 {
@@ -216,9 +122,9 @@ public:
 	virtual void vfn_0x14_00785740();
 	virtual void vfn_0x18_00785740();
 	virtual void vfn_0x1c_00785740();
-	virtual void GetStationFunding(cISC4Occupant_00785740* station, long* cost, SC4Percentage_00785740* funding) const;   // 0x20
+	virtual void GetStationFunding(cISC4Occupant* station, long* cost, SC4Percentage* funding) const;   // 0x20
 	virtual void vfn_0x24_00785740();
-	virtual SC4Percentage_00785740 GetStationEfficiency(cISC4Occupant_00785740* station);   // 0x28
+	virtual SC4Percentage GetStationEfficiency(cISC4Occupant* station);   // 0x28
 };
 class cISC4PoliceSimulator_00785740
 {
@@ -230,7 +136,7 @@ public:
 	virtual void vfn_0x10_00785740();
 	virtual void vfn_0x14_00785740();
 	virtual void vfn_0x18_00785740();
-	virtual void GetStationFunding(cISC4Occupant_00785740* station, long* cost, SC4Percentage_00785740* funding) const;   // 0x1c
+	virtual void GetStationFunding(cISC4Occupant* station, long* cost, SC4Percentage* funding) const;   // 0x1c
 	virtual void vfn_0x20_00785740();
 	virtual void vfn_0x24_00785740();
 	virtual void vfn_0x28_00785740();
@@ -248,7 +154,7 @@ public:
 	virtual void vfn_0x58_00785740();
 	virtual void vfn_0x5c_00785740();
 	virtual void vfn_0x60_00785740();
-	virtual SC4Percentage_00785740 GetStationEfficiency(cISC4Occupant_00785740* station);   // 0x64
+	virtual SC4Percentage GetStationEfficiency(cISC4Occupant* station);   // 0x64
 };
 class cISC4PowerSimulator_00785740
 {
@@ -286,7 +192,7 @@ public:
 	virtual void vfn_0x78_00785740();
 	virtual void vfn_0x7c_00785740();
 	virtual void vfn_0x80_00785740();
-	virtual void GetOccupantPowerProduced(cISC4Occupant_00785740* plant, uint32_t& maximum, uint32_t& produced);   // 0x84
+	virtual void GetOccupantPowerProduced(cISC4Occupant* plant, uint32_t& maximum, uint32_t& produced);   // 0x84
 	virtual void vfn_0x88_00785740();
 	virtual void vfn_0x8c_00785740();
 	virtual void vfn_0x90_00785740();
@@ -302,10 +208,10 @@ public:
 	virtual void vfn_0xb8_00785740();
 	virtual void vfn_0xbc_00785740();
 	virtual void vfn_0xc0_00785740();
-	virtual bool GetMonthlyPowerGenerationCost(cISC4Occupant_00785740* plant, __int64& cost);   // 0xc4
-	virtual bool GetPowerPlantFundingPercentage(cISC4Occupant_00785740* plant, SC4Percentage_00785740& funding);   // 0xc8
+	virtual bool GetMonthlyPowerGenerationCost(cISC4Occupant* plant, __int64& cost);   // 0xc4
+	virtual bool GetPowerPlantFundingPercentage(cISC4Occupant* plant, SC4Percentage& funding);   // 0xc8
 };
-extern cISC4City_00785740* DAT_00b43cec_00785740;
+extern cISC4City* DAT_00b43cec_00785740;
 extern cISC4ResidentialSimulator_00785740* DAT_00b43da4_00785740;
 extern cISC4FireProtectionSimulator_00785740* DAT_00b43d78_00785740;
 extern cISC4PowerSimulator_00785740* DAT_00b43da0_00785740;
@@ -364,7 +270,7 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 	for (std::list<cRZAutoRefCount<cISCPropertyHolder> >::iterator it = occupants.begin(); it != end; ++it, ++index)
 	{
 		cISCPropertyHolder* item = *it;
-		cRZAutoRefCount<cISC4Occupant_00785740> occupant;
+		cRZAutoRefCount<cISC4Occupant> occupant;
 		long value = 0;
 		float fundingA = 0;
 		float fundingB = 0;
@@ -374,7 +280,7 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 		case 0xea567bc3:
 			if (occupant)
 			{
-				SC4Percentage_00785740 pct;
+				SC4Percentage pct;
 				countText.Sprintf("%2.0f%%", (double)fireSim->GetStationEfficiency(occupant).GetPercent());
 				fireSim->GetStationFunding(occupant, &value, &pct);
 				fundingA = pct.GetPercent();
@@ -401,7 +307,7 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 			{
 				uint32_t maximum = 0;
 				uint32_t produced = 0;
-				SC4Percentage_00785740 pct;
+				SC4Percentage pct;
 				DAT_00b43da0_00785740->GetOccupantPowerProduced(occupant, maximum, produced);
 				countText.Sprintf("%d/%d", produced, maximum);
 				if (powerSim->GetPowerPlantFundingPercentage(occupant, pct))
@@ -416,7 +322,7 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 		case 0x0a567baa:
 			if (occupant)
 			{
-				SC4Percentage_00785740 pct;
+				SC4Percentage pct;
 				countText.Sprintf("%2.0f%%", (double)policeSim->GetStationEfficiency(occupant).GetPercent());
 				policeSim->GetStationFunding(occupant, &value, &pct);
 				fundingA = pct.GetPercent();
@@ -446,7 +352,7 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 		if (index >= firstRow && shown < maxRows)
 		{
 			bool enabled = false;
-			cISC4BuildingOccupant_00785740* building;
+			cISC4BuildingOccupant* building;
 			bool gotName = false;
 			if (item->QueryInterface(0x87dda3a9, (void**)&building))
 			{

@@ -7,21 +7,16 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZAllocatorService.h"
 #include "cIGZFramework.h"
+#include "cRZDirectoryEntry.h"
 
 class cRZDirectory_004A58D0;
-struct cRZDirectoryEntry_004A58D0
-{
-	cRZDirectory_004A58D0 *parent;
-	cRZString name;
-	uint32_t flags;
-};
 class cRZDirectory_004A58D0
 {
 public:
 	cRZDirectory_004A58D0(const cRZString &path, bool readDirEntriesImmediately, bool includeCurrentDotDir, bool includeParentDotDir);
 	~cRZDirectory_004A58D0();
 	uint32_t GetEntryCount();
-	cRZDirectoryEntry_004A58D0 *GetNthEntry(uint32_t index);
+	cRZDirectoryEntry *GetNthEntry(uint32_t index);
 	static bool DoesDirectoryExist(const cRZString &path);
 	char data[0x34];
 };
@@ -105,7 +100,7 @@ void __cdecl LoadCitiesFromDirectory_004A58D0(CityList_004A58D0 *list, cRZString
 	uint32_t count = d.GetEntryCount();
 	for (uint32_t i = 0; i < count; i++)
 	{
-		cRZDirectoryEntry_004A58D0 *entry = d.GetNthEntry(i);
+		cRZDirectoryEntry *entry = d.GetNthEntry(i);
 		if (entry->flags == 8)
 		{
 			cRZString ext;

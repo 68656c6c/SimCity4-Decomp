@@ -1,21 +1,15 @@
 // @place 0040E090 ?_M_insert@?$_Rb_tree@UtKey_0040E090@@U?$pair@$$CBUtKey_0040E090@@H@_STL@@U?$_Select1st@U?$pair@$$CBUtKey_0040E090@@H@_STL@@@3@UtKeyLess_0040E090@@V?$allocator@U?$pair@$$CBUtKey_0040E090@@H@_STL@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBUtKey_0040E090@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUtKey_0040E090@@H@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBUtKey_0040E090@@H@2@0@Z
 // STLport's _Rb_tree<>::_M_insert(), instantiated from the library headers.
 #include <map>
+#include "gzcom.h"
 
-class cIUnknown_0040E090
-{
-public:
-	virtual void vfn_0x00();
-	virtual void AddRef();
-	virtual void Release();
-};
 
 struct tKey_0040E090
 {
 	tKey_0040E090(const tKey_0040E090 &other) : object(other.object) { if (object) object->AddRef(); }
 	~tKey_0040E090() { if (object) object->Release(); }
 
-	cIUnknown_0040E090 *object;
+	cIGZUnknown *object;
 };
 
 struct tKeyLess_0040E090

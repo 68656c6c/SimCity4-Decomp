@@ -6,6 +6,8 @@
 #include "cIGZCOM.h"
 #include "cIGZFramework.h"
 #include "cISC4App.h"
+#include "cISC4ZoneManager.h"
+#include "cISC4NeighborConnection.h"
 
 class cIGZCityLocation_00412530 : public cIGZUnknown
 {
@@ -55,11 +57,10 @@ public:
 template <class T, class U, cIGZAllocatorService *&s> inline bool operator==(const ListAlloc_00412530<T, s> &, const ListAlloc_00412530<U, s> &) { return true; }
 template <class T, class U, cIGZAllocatorService *&s> inline bool operator!=(const ListAlloc_00412530<T, s> &, const ListAlloc_00412530<U, s> &) { return false; }
 
-class cISC4NeighborConnection_00412530 : public cIGZUnknown {};
 class cISC4RegionalCity_00412530 : public cIGZUnknown {};
 extern cIGZAllocatorService *gConnectionListAllocator_00412530;   // 0x00B207DC
 extern cIGZAllocatorService *gCityListAllocator_00412530;         // 0x00B207E0
-typedef std::list<cRZAutoRefCount<cISC4NeighborConnection_00412530>, ListAlloc_00412530<cRZAutoRefCount<cISC4NeighborConnection_00412530>, gConnectionListAllocator_00412530> > tConnectionList_00412530;
+typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, ListAlloc_00412530<cRZAutoRefCount<cISC4NeighborConnection>, gConnectionListAllocator_00412530> > tConnectionList_00412530;
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity_00412530>, ListAlloc_00412530<cRZAutoRefCount<cISC4RegionalCity_00412530>, gCityListAllocator_00412530> > tCityList_00412530;
 
 class cISC4AdvisorScript_00412530 : public cIGZUnknown
@@ -99,12 +100,6 @@ public:
 	virtual void vfn_0x1C_00412530(); virtual void vfn_0x20_00412530();
 	virtual uint32_t GetJobsBySensus(int id);   // +0x24
 	virtual double GetNeutralTaxRate();   // +0x28
-};
-class cISC4ZoneManager_00412530 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00412530(); virtual void vfn_0x10_00412530(); virtual void vfn_0x14_00412530();
-	virtual int GetZoneCount(int zone);   // +0x18
 };
 class cISC4NetworkManager_00412530 : public cIGZUnknown
 {
@@ -171,7 +166,7 @@ public:
 	virtual int NumberOfWaterVertices();   // +0xD8
 };
 extern cISC4City_00412530 *gCity_00412530;                                 // 0x00B43CEC
-extern cISC4ZoneManager_00412530 *gZoneManager_00412530;                   // 0x00B43D14
+extern cISC4ZoneManager *gZoneManager_00412530;                   // 0x00B43D14
 extern cISC4AdvisorScript_00412530 *gAdvisorScript_00412530;               // 0x00B207C0
 extern cISC4ResidentialSimulator_00412530 *gResidentialSimulator_00412530; // 0x00B43D60
 extern cISC4DemandSimulator_00412530 *gDemandSimulator_00412530;           // 0x00B43D74
@@ -190,7 +185,7 @@ public:
 void cSC4AdvisorCityPlanning_00412530::update_variables()
 {
 	cISC4City_00412530 *city = gCity_00412530;
-	cISC4ZoneManager_00412530 *zones = gZoneManager_00412530;
+	cISC4ZoneManager *zones = gZoneManager_00412530;
 	cISC4AdvisorScript_00412530 *script = gAdvisorScript_00412530;
 	cRZAutoRefCount<cIGZCityLocation_00412530> location;
 	cISC4DemandSimulator_00412530 *demand = gDemandSimulator_00412530;

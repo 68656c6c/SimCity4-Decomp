@@ -3,6 +3,7 @@
 #include <vector>
 #include <hash_map>
 #include "cISC4NetworkOccupant.h"
+#include "tCellPoint.h"
 
 struct tCellInfo_0063B340
 {
@@ -13,7 +14,6 @@ struct tCellInfo_0063B340
 	char intersectionFlag;            // +0x52
 };
 
-struct tCellPoint_0063B340 { int x, z; };
 struct tCellRun_0063B340 { uint32_t first, last; int i0x8; };
 
 class cSC4NetworkTool_0063B340;
@@ -24,7 +24,7 @@ struct tIntersectionInfo_0063B340              // value of the map at 0xB452B0
 	int firstOffset, lastOffset;      // +0x10, added to the run index
 	int originX, originZ;             // +0x18
 	char pad_0x20[0x4c - 0x20];
-	std::vector<tCellPoint_0063B340> cells;    // +0x4c
+	std::vector<tCellPoint> cells;    // +0x4c
 	char pad_0x58[0xe4 - 0x58];
 	uint32_t networkFlags;            // +0xe4
 	char b0xe8;
@@ -99,8 +99,8 @@ public:
 	__declspec(noinline) void MarkIntersection(const tPlacedIntersection_0063B340 &placed, char flag)
 	{
 		tIntersectionInfo_0063B340 &info = gIntersections_0063B340[placed.key];
-		std::vector<tCellPoint_0063B340>::iterator cell = info.cells.begin();
-		std::vector<tCellPoint_0063B340>::iterator last = info.cells.end();
+		std::vector<tCellPoint>::iterator cell = info.cells.begin();
+		std::vector<tCellPoint>::iterator last = info.cells.end();
 		while (cell != last)
 		{
 			tCellInfo_0063B340 *cellInfo = GetCell(((cell->z + placed.z) << 16) + cell->x + placed.x);
@@ -115,7 +115,7 @@ public:
 	std::vector<tChangedCell_0063B340> changedCells;            // +0x08
 	char pad_0x14[0x54 - 0x14];
 	std::vector<tCellRun_0063B340> runs;                        // +0x54
-	std::vector<tCellPoint_0063B340> runCells;                  // +0x60
+	std::vector<tCellPoint> runCells;                  // +0x60
 	char pad_0x6c[0xcc - 0x6c];
 	std::vector<tPlacedIntersection_0063B340> intersections;    // +0xcc
 	char pad_0xd8[0x240 - 0xd8];
@@ -134,7 +134,7 @@ int cSC4NetworkTool_0063B340::FindIntersections(int runCount, int network)
 		bool found = false;
 		for (uint32_t i = runs[run].first; i <= runs[run].last; ++i)
 		{
-			const tCellPoint_0063B340 &source = runCells[i];
+			const tCellPoint &source = runCells[i];
 			int cellX = source.x, cellZ = source.z;
 			tCellInfo_0063B340 *info = GetCell((cellZ << 16) + cellX);
 			if (info && info->occupant)

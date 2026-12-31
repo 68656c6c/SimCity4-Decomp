@@ -5,13 +5,11 @@
 #include "cISC4BuildingOccupant.h"
 #include "cISC4Occupant.h"
 #include "cISC4PropManager.h"
+#include "cISTETerrain.h"
+#include "cS3DBox3.h"
 #define SLOT_005CCF20(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 #define SLOT4_005CCF20(n) SLOT_005CCF20(n##0) SLOT_005CCF20(n##4) SLOT_005CCF20(n##8) SLOT_005CCF20(n##c)
 
-struct cS3DBox3_005CCF20
-{
-	cS3DVector3 min, max;
-};
 struct tFloatRect_005CCF20
 {
 	float left, top, right, bottom;
@@ -26,14 +24,6 @@ extern tConstructionProp_005CCF20 *DAT_00b22fa0_005CCF20;                       
 extern cRZRandom DAT_00b22fb0_005CCF20;
 extern int DAT_00aa2088_005CCF20[4];                                      // orientations; the first two do not turn the prop's sides
 
-class cISC4PropOccupant_005CCF20
-{
-public:
-	SLOT_005CCF20(0) SLOT_005CCF20(4) SLOT_005CCF20(8)
-	virtual cISC4Occupant *AsOccupant();                         // +0x0c
-	SLOT4_005CCF20(1) SLOT_005CCF20(20) SLOT_005CCF20(24)
-	virtual bool SetOrientation(int orientation);                // +0x28
-};
 class cISC4LotManager_005CCF20
 {
 public:
@@ -47,30 +37,24 @@ public:
 	SLOT4_005CCF20(0) SLOT4_005CCF20(1) SLOT4_005CCF20(2) SLOT4_005CCF20(3) SLOT4_005CCF20(4) SLOT4_005CCF20(5) SLOT4_005CCF20(6) SLOT4_005CCF20(7) SLOT4_005CCF20(8)
 	virtual cISC4LotManager_005CCF20 *vfn_0x90();                         // +0x90
 };
-class cISTETerrain_005CCF20
-{
-public:
-	SLOT4_005CCF20(0) SLOT4_005CCF20(1) SLOT4_005CCF20(2) SLOT_005CCF20(30)
-	virtual float GetAltitude(float x, float z);                 // +0x34
-};
 extern cISC4BuildingDevelopmentSimulator_005CCF20 *DAT_00b43d68_005CCF20;
 extern cISC4PropManager *DAT_00b43d10_005CCF20;
-extern cISTETerrain_005CCF20 *DAT_00b43cf4_005CCF20;
+extern cISTETerrain *DAT_00b43cf4_005CCF20;
 
 class cSC4ConstructionOccupant_005CCF20
 {
 public:
-	bool PlaceProp(cS3DBox3_005CCF20 *area, int type, cISC4PropOccupant_005CCF20 **prop, bool visible);
+	bool PlaceProp(cS3DBox3 *area, int type, cISC4PropOccupant **prop, bool visible);
 
 private:
-	void SubtractBox_005CCF20(cS3DBox3_005CCF20 *box, const cS3DBox3_005CCF20 *hole);       // 0x5CCD70
+	void SubtractBox_005CCF20(cS3DBox3 *box, const cS3DBox3 *hole);       // 0x5CCD70
 
 	unsigned char pad_0x000[0x68];
 	unsigned int mID;                                            // +0x68
 };
 
 #pragma code_seg(".text$005CCF20")
-bool cSC4ConstructionOccupant_005CCF20::PlaceProp(cS3DBox3_005CCF20 *area, int type, cISC4PropOccupant_005CCF20 **prop, bool visible)
+bool cSC4ConstructionOccupant_005CCF20::PlaceProp(cS3DBox3 *area, int type, cISC4PropOccupant **prop, bool visible)
 {
 	if (DAT_00b43d10_005CCF20->CreateProp(DAT_00b22fa0_005CCF20[type].id, reinterpret_cast<cISC4PropOccupant *&>(*prop)))
 	{
@@ -108,7 +92,7 @@ bool cSC4ConstructionOccupant_005CCF20::PlaceProp(cS3DBox3_005CCF20 *area, int t
 		}
 		else
 		{
-			cISTETerrain_005CCF20 *terrain = DAT_00b43cf4_005CCF20;
+			cISTETerrain *terrain = DAT_00b43cf4_005CCF20;
 			tFloatRect_005CCF20 ground;
 			ground.left = position.x - halfWidth;
 			ground.top = position.z - halfDepth;
@@ -133,7 +117,7 @@ bool cSC4ConstructionOccupant_005CCF20::PlaceProp(cS3DBox3_005CCF20 *area, int t
 		unsigned int id = mID;
 		manager->AddLotProp(reinterpret_cast<cISC4Lot *>(id), (*prop)->AsOccupant());
 		{
-			cS3DBox3_005CCF20 box;
+			cS3DBox3 box;
 			box.min.Set(position.x - halfWidth, 0.0f, position.z - halfDepth);
 			box.max.Set(position.x + halfWidth, 1.0f, position.z + halfDepth);
 			SubtractBox_005CCF20(area, &box);

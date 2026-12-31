@@ -9,5 +9,5 @@ N ?Find@cRZString@@UBEIPBDI_N@Z ?Find@cRZString@@UBEIPBDI_N@Z$F
 R ??1cRZString@@UAE@XZ
 R ??_7cRZString@@6B@
 R ??_GcRZString@@UAEPAXI@Z
-R ?push_back@?$vector@VcGZPlayListEntry_008D6824@@V?$allocator@VcGZPlayListEntry_008D6824@@@_STL@@@_STL@@QAEXABVcGZPlayListEntry_008D6824@@@Z
+R ?push_back@?$vector@VcGZPlayListEntry@@V?$allocator@VcGZPlayListEntry@@@_STL@@@_STL@@QAEXABVcGZPlayListEntry@@@Z
 R ??_C@_01NEMOKFLO@?$DN?$AA@

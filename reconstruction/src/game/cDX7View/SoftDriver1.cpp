@@ -4,6 +4,7 @@
 // to that sub-object ("view"), not to the object start. A stand-in struct with
 // raw offsets is used instead of the full class.
 #include <string.h>
+#include "cDX7Obj.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int i32;
@@ -346,11 +347,6 @@ u32 __cdecl PackColor8DA4A0(float r, float g, float b, float a)
 
 #pragma code_seg()
 
-// (f127) the colour-lane setter shares ToByte's 49152.0f constant, so it lives here
-struct cDX7Obj
-{
-	void Fn8E0100();   // 0x008E0100
-};
 
 extern __int64 gColorLanes3;     // 0x00B5C9C8
 extern __int64 gColorLanes4;     // 0x00B5C9D8

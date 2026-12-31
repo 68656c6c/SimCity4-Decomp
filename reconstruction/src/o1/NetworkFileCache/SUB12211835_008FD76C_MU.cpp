@@ -8,6 +8,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "sCacheBuf.h"
 
 extern "C" long __cdecl time(long *t);
 
@@ -15,14 +16,6 @@ extern "C" const char *G_B16148_008FD76C;
 extern "C" const char *G_B1614C_008FD76C;
 extern "C" const char *G_B16150_008FD76C;
 extern "C" const char *G_B16144_008FD76C;
-
-struct sCacheBuf_008FD76C
-{
-	char *data;
-	unsigned size;
-	unsigned short refs;
-	unsigned Release();   // 0x008FC3C3
-};
 
 struct sCacheHash_008FD76C
 {
@@ -42,7 +35,7 @@ struct sCacheEntry_008FD76C
 	sCacheEntry_008FD76C &operator=(const sCacheEntry_008FD76C &o);  // 0x008FCD0A
 
 	cRZString name;
-	sCacheBuf_008FD76C *buf;
+	sCacheBuf *buf;
 	int a18, a1c, a20, a24, a28, a2c;
 };
 bool __cdecl RZPathDirectory_008FD76C(const cIGZString &path, cIGZString &out);           // 0x0091A847
@@ -54,10 +47,10 @@ bool RZCopyFile_008FD76C(const cIGZString &srcName, const cIGZString &destName, 
 typedef std::hash_map<cRZString, sCacheEntry_008FD76C, sCacheHash_008FD76C, sCacheEq_008FD76C> tCacheMap_008FD76C;
 
 // the browser's disk cache ("Maxis Network Cache\"; vtable 0x00ACD418, names inferred)
-class cNetCache_008FD76C
+class NetworkFileCache_008FD76C
 {
 public:
-	virtual ~cNetCache_008FD76C();                               // slot 0
+	virtual ~NetworkFileCache_008FD76C();                               // slot 0
 	virtual bool Init();                                // slot 1
 	virtual bool Shutdown();                            // slot 2   0x008FD3D9
 	virtual void V3_008FD76C();
@@ -82,10 +75,10 @@ public:
 	virtual void GetTimeNow_008FD76C();                                           // slot 22
 	virtual void AddNewCachedDataFromBuffer_008FD76C();                           // slot 23  0x008FD998
 	virtual bool AddNewCachedData(const cRZString &key, const cRZString &path, bool copyIntoCache, bool flag, long ttl);   // slot 24
-	virtual bool Drop_008FD76C(const cRZString &key);                             // slot 25  0x008FD69C
-	virtual bool MakeName_008FD76C(const cRZString &key, cRZString &outName);    // slot 26  0x008FCD49
+	virtual bool RemoveCachedData_008FD76C(const cRZString &key);                             // slot 25  0x008FD69C
+	virtual bool GetNewCacheFileName_008FD76C(const cRZString &key, cRZString &outName);    // slot 26  0x008FCD49
 
-	bool RemoveFile_008FD76C(const sCacheEntry_008FD76C &e);   // 0x008FC669
+	bool RemoveCachedFile_008FD76C(const sCacheEntry_008FD76C &e);   // 0x008FC669
 	void PurgeExpired_008FD76C();                     // 0x008FD258
 	int FileSize_008FD76C(const cRZString *name);     // 0x008FC887
 
@@ -99,7 +92,7 @@ public:
 };
 
 #pragma code_seg(".text$008FD76C")
-bool cNetCache_008FD76C::AddNewCachedData(const cRZString &key, const cRZString &path, bool copyIntoCache, bool flag, long ttl)
+bool NetworkFileCache_008FD76C::AddNewCachedData(const cRZString &key, const cRZString &path, bool copyIntoCache, bool flag, long ttl)
 {
 	if (key.size() == 0)
 		return false;
@@ -112,7 +105,7 @@ bool cNetCache_008FD76C::AddNewCachedData(const cRZString &key, const cRZString 
 		sCacheEntry_008FD76C &old = it->second;
 		if (old.buf)
 			old.buf->Release();
-		RemoveFile_008FD76C(old);
+		RemoveCachedFile_008FD76C(old);
 		map.erase(it);
 	}
 	sCacheEntry_008FD76C entry;
@@ -135,7 +128,7 @@ bool cNetCache_008FD76C::AddNewCachedData(const cRZString &key, const cRZString 
 			copyIntoCache = true;
 	}
 	bool ok = true;
-	if (copyIntoCache && MakeName_008FD76C(key, entry.name))
+	if (copyIntoCache && GetNewCacheFileName_008FD76C(key, entry.name))
 	{
 		cRZString target(*static_cast<std::string *>(const_cast<cRZString *>(&dir)) + *static_cast<std::string *>(&entry.name));
 		ok = RZCopyFile_008FD76C(path, target, true);

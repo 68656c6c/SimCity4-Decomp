@@ -4,6 +4,8 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "cHTMLElement.h"
+#include "cHTMLContainerElement.h"
 
 // graphics helper of the context (called through its vtable)
 class cHtmlGfx
@@ -19,11 +21,11 @@ public:
 	virtual void DrawBox(unsigned handle, const cRZRect *rect, int flag);
 };
 
-struct cHtmlCtx
+struct cHTMLDrawContext
 {
-	void Op1BB(int x);                                  // 0x008FE1BB
-	void ToLocal(const cRZRect *in, cRZRect *out);      // 0x008FDEEC
-	void ToScreen(const cRZRect *in, cRZRect *out);     // 0x008FDF8C
+	void RenderLineElements(int x);                                  // 0x008FE1BB
+	void DocumentRectToScreenRect(const cRZRect *in, cRZRect *out);      // 0x008FDEEC
+	void ScreenRectToDocumentRect(const cRZRect *in, cRZRect *out);     // 0x008FDF8C
 	void Op515(int v, int limit);                       // 0x008FE515
 	void Op54E(int v, int limit);                       // 0x008FE54E
 
@@ -35,64 +37,22 @@ struct cHtmlCtx
 };
 
 // a copy of a context for the duration of one item (0x68 bytes)
-struct cHtmlSubCtx : public cHtmlCtx
+struct cHtmlSubCtx : public cHTMLDrawContext
 {
-	cHtmlSubCtx(cHtmlCtx *parent);   // 0x00909ECD
+	cHtmlSubCtx(cHTMLDrawContext *parent);   // 0x00909ECD
 	~cHtmlSubCtx();                  // 0x008FB68A
-	uint8_t rest[0x68 - sizeof(cHtmlCtx)];
+	uint8_t rest[0x68 - sizeof(cHTMLDrawContext)];
 };
 
-class cHtmlItem
-{
-public:
-	virtual ~cHtmlItem() {}
-	virtual void Slot1(cHtmlItem *child) {}
-	virtual bool Slot2() { return false; }
-	virtual void Slot3(cHtmlCtx *ctx) {}
-	virtual void Slot4() {}
-	virtual void Slot5(cHtmlCtx *ctx) {}
-	virtual bool IsLeaf() { return false; }
-	virtual int HitTest(cHtmlItem **hit, int x, int y);
-	virtual void Slot8(int) {}
-	virtual void Slot9(int) {}
-	virtual void Slot10(int arg) {}
-
-	void Merge(const cRZRect *r);   // 0x009084A0
-public:
-	int id;
-	bool flag8;
-	bool flag9;
-	cRZRect area;
-};
-
-class cHtmlContainer : public cHtmlItem
-{
-public:
-	cHtmlContainer(int itemId);
-	virtual ~cHtmlContainer();
-	virtual void Slot1(cHtmlItem *child);
-	virtual bool Slot2() { return true; }
-	virtual void Slot3(cHtmlCtx *ctx);
-	virtual void Slot4();
-	virtual void Slot5(cHtmlCtx *ctx);
-	virtual void Slot10(int arg);
-
-	void ResetChildren(cHtmlCtx *ctx);   // 0x00909299
-	void LayoutChildren();               // 0x009092BE
-	void DrawChildren(cHtmlCtx *ctx);    // 0x00909263
-protected:
-	std::vector<cHtmlItem *> children;   // +0x1C
-};
-
-class cHtmlItem10 : public cHtmlContainer
+class cHtmlItem10 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem10();
-	virtual void Slot3(cHtmlCtx *ctx);
+	virtual void Slot3(cHTMLDrawContext *ctx);
 	virtual void Slot4();
-	virtual void Slot5(cHtmlCtx *ctx);
+	virtual void Slot5(cHTMLDrawContext *ctx);
 
-	void Finish(cHtmlCtx *ctx);   // 0x00909089
+	void Finish(cHTMLDrawContext *ctx);   // 0x00909089
 protected:
 	void *ptr28;
 	int count2C;
@@ -103,10 +63,10 @@ protected:
 };
 
 #pragma code_seg(".text$00909F59")
-void cHtmlItem10::Slot5(cHtmlCtx *ctx)
+void cHtmlItem10::Slot5(cHTMLDrawContext *ctx)
 {
 	cRZRect r;
-	ctx->ToLocal(&area, &r);
+	ctx->DocumentRectToScreenRect(&area, &r);
 	if (flag38)
 	{
 		if (ctx->gfx->BeginState(0x8001))
@@ -119,7 +79,7 @@ void cHtmlItem10::Slot5(cHtmlCtx *ctx)
 	sub.Op515(r.left, 0x3FFFFFFF);
 	sub.Op54E(r.right, 0x3FFFFFFF);
 	DrawChildren(&sub);
-	sub.Op1BB(1);
+	sub.RenderLineElements(1);
 }
 
 #pragma code_seg()

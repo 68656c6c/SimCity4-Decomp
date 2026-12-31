@@ -7,6 +7,7 @@
 #include "cRZString.h"
 #include "cRZRect.h"
 #include "cRZTimer.h"
+#include "cRZCallbackTimer.h"
 template <int N> struct Idx_009BFF6E {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009BFF6E<N>) = 0; };
 template <> struct Fill<1> { virtual void f(Idx_009BFF6E<1>) = 0; };
@@ -57,22 +58,6 @@ struct cFontPtr_009BFF6E
 };
 
 typedef void (__cdecl *TimerFunc)(void *arg);
-class cRZCallbackTimer_009BFF6E
-{
-public:
-	virtual ~cRZCallbackTimer_009BFF6E();
-	virtual bool SetPeriod_009BFF6E(uint32_t period);
-	virtual bool GetPeriod_009BFF6E(uint32_t *out);
-	virtual bool SetInterval_009BFF6E(uint32_t interval);
-	virtual bool GetInterval_009BFF6E(uint32_t *out);
-	virtual bool StartPeriodic(uint32_t interval, cIGZUnknown *userObj);
-	virtual bool StartOneShot_009BFF6E(uint32_t delay, cIGZUnknown *userObj);
-	virtual bool Stop_009BFF6E();
-	virtual bool IsRunning_009BFF6E();
-	virtual bool SetCallback(TimerFunc func, void *arg);   // slot 9
-private:
-	uint8_t pad_0x04[0x28 - 0x04];
-};
 
 class cGZWinTextEdit_009BFF6E : public cGZWin, public cIGZWinTextEditSlot77_009BFF6E
 {
@@ -122,8 +107,8 @@ protected:
 	uint32_t repeatInterval;         // +0x220
 	uint32_t repeatDelay;            // +0x224
 	uint8_t field_0x228;
-	cRZCallbackTimer_009BFF6E blinkTimer;     // +0x22C
-	cRZCallbackTimer_009BFF6E scrollTimer;    // +0x254
+	cRZCallbackTimer blinkTimer;     // +0x22C
+	cRZCallbackTimer scrollTimer;    // +0x254
 	uint8_t pad_0x27C[0x28C - 0x27C];
 	uint32_t field_0x28C;
 };

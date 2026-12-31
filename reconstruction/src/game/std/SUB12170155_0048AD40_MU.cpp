@@ -2,8 +2,7 @@
 #include <set>
 #include <vector>
 #include "cIGZPersistResourceManager.h"
-
-struct cGZPersistResourceKey { unsigned long type, group, instance; };
+#include "cGZPersistResourceKey.h"
 
 struct cISCPropertyHolder_0048AD40;
 bool GetPropertyBool_0048AD40(cISCPropertyHolder_0048AD40 *holder, unsigned long id, bool *out);  // 0x005FD390

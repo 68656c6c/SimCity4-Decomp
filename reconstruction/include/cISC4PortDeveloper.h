@@ -5,7 +5,7 @@
 #include "gzcom.h"
 
 class cISC4Lot;
-class SC4Percentage;
+struct SC4Percentage;
 template <class T> struct SC4Point;
 
 class cISC4PortDeveloper : public cIGZUnknown

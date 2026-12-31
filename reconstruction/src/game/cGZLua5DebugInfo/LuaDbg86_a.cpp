@@ -37,15 +37,10 @@ struct cSvcP
 	operator T *() const { return p; }
 };
 #include <new>
+#include "cIMemSvc.h"
 #define VF(t, o) (*(volatile t *)((char *)this + (o)))
-struct cIMemSvc : Fill<3>
-{
-	virtual void *Alloc(uint32_t n) = 0;   // 3
-	virtual void Free(void *p) = 0;        // 4
-};
 extern cIMemSvc *gMemSvc8B2;  // 0x00B5C42C (name inferred)
 typedef cSvcP<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP;
-struct cIUnk2 { virtual bool qi(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 
 __forceinline void FreeNode2(void *p)
 {
@@ -63,7 +58,7 @@ struct N20 { N20 *next, *prev; Obj20 d; };
 struct It20 { N20 *node; It20(N20 *n) : node(n) {} It20(const It20 &o) : node(o.node) {} };
 struct sAlloc { sAlloc() {} };
 struct L20 { N20 *head; L20(const sAlloc &a); It20 erase(It20 p); __declspec(noinline) void clear(); __declspec(noinline) ~L20(); __declspec(noinline) N20 *NewNode(const Obj20 &o); };
-struct DbgObj50 { cRZAutoRefCount<cIUnk2> lua; cRZString s4, s18, s2c; char pad_0xad[0x10]; L20 list; };
+struct DbgObj50 { cRZAutoRefCount<cIGZUnknown> lua; cRZString s4, s18, s2c; char pad_0xad[0x10]; L20 list; };
 struct cDbgMgr { bool GetPos(cIGZLua5Thread *lua, int level, cRZString *file, int *line); };
 extern cDbgMgr gDbgMgr8B1;  // 0x00B5C428 (inferred)
 
@@ -120,7 +115,7 @@ bool cGZLuaScriptServer_008B1E00::ShouldBreak(DbgObj50 *info)
 	{
 		cRZString file;
 		int line;
-		gDbgMgr8B1.GetPos((cIGZLua5Thread *)(cIUnk2 *)info->lua, 0, &file, &line);
+		gDbgMgr8B1.GetPos((cIGZLua5Thread *)(cIGZUnknown *)info->lua, 0, &file, &line);
 		N20 *head = info->list.head;
 		for (N20 *node = head->next; node != head; node = node->next)
 		{

@@ -32,16 +32,11 @@ struct cSvcP_008B2E70
 	operator T *() const { return p; }
 };
 #include <new>
+#include "cIMemSvc.h"
 void RZSTLFree_008B2E70(void *);
 void *RZSTLAlloc_008B2E70(uint32_t);
-struct cIMemSvc_008B2E70 : Fill<3>
-{
-	virtual void *Alloc(uint32_t n) = 0;   // 3
-	virtual void Free(void *p) = 0;        // 4
-};
-extern cIMemSvc_008B2E70 *gMemSvc8B2_008B2E70;  // 0x00B5C42C (name inferred)
-typedef cSvcP_008B2E70<cIMemSvc_008B2E70, 0x3ae4beab, 0x3ae4bea3> cMemSvcP_008B2E70;
-struct cIUnk2_008B2E70 { virtual bool qi_008B2E70(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); };
+extern cIMemSvc *gMemSvc8B2_008B2E70;  // 0x00B5C42C (name inferred)
+typedef cSvcP_008B2E70<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP_008B2E70;
 
 __forceinline void FreeNode2_008B2E70(void *p)
 {
@@ -79,7 +74,7 @@ struct cVar_008B2E70 { char b[0x14]; cVar_008B2E70(); cVar_008B2E70(const cVar_0
 struct sVar_008B2E70 { int kind; int type; cRZString name; cVar_008B2E70 val; sVar_008B2E70() : kind(0), type(-1) {} sVar_008B2E70(const sVar_008B2E70 &o); };
 struct Obj20_008B2E70 { int f0; cRZString s4; int f18; char f1c; cRZString s20_008B2E70; Obj20_008B2E70(); Obj20_008B2E70(const Obj20_008B2E70 &o); };
 struct Obj21_008B2E70 { cRZString s0; int f14; cRZString s18; int f2c; Obj21_008B2E70(); Obj21_008B2E70(const Obj21_008B2E70 &o); };
-struct Obj22_008B2E70 { cRZString s0; cRZString s14; cRZString s28_008B2E70; cRZAutoRefCount<cIUnk2_008B2E70> f3c; int f40; Obj22_008B2E70(); Obj22_008B2E70(const Obj22_008B2E70 &o); ~Obj22_008B2E70(); };
+struct Obj22_008B2E70 { cRZString s0; cRZString s14; cRZString s28_008B2E70; cRZAutoRefCount<cIGZUnknown> f3c; int f40; Obj22_008B2E70(); Obj22_008B2E70(const Obj22_008B2E70 &o); ~Obj22_008B2E70(); };
 struct N20_008B2E70 { N20_008B2E70 *next, *prev; Obj20_008B2E70 d; };
 struct N21_008B2E70 { N21_008B2E70 *next, *prev; Obj21_008B2E70 d; };
 struct N22_008B2E70 { N22_008B2E70 *next, *prev; Obj22_008B2E70 d; };
@@ -169,7 +164,7 @@ struct cDbgWinD3_008B2E70 : W3_008B2E70
 	void Fn8AFF60_008B2E70();
 	int Fn8AFF20_008B2E70(cRZString *name);
 	void Fn8B0C40_008B2E70(int k);
-	void Fn8B2E70_008B2E70(cRZAutoRefCount<cIUnk2_008B2E70> *r, cRZString *s);
+	void Fn8B2E70_008B2E70(cRZAutoRefCount<cIGZUnknown> *r, cRZString *s);
 	void Fn8B30B0_008B2E70();
 	void Fn8B0260_008B2E70(int a);
 	void Fn8AF840_008B2E70(); void Fn8AF8A0_008B2E70(); void Fn8AF910_008B2E70();

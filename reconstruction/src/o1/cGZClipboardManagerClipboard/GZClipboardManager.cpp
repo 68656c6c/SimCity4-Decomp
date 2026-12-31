@@ -6,25 +6,14 @@
 #include "gzcom.h"
 #include "cIGZString.h"
 #include "cRZCriticalSection.h"
+#include "sIter78.h"
+#include "sMapB78.h"
+#include "sNode78.h"
+#include "cIGZClipboard78.h"
 
 inline const uint32_t &MinU78(const uint32_t &a, const uint32_t &b) { return a < b ? a : b; }
 
-struct sNode78
-{
-	uint32_t color;
-	sNode78 *parent;
-	sNode78 *left;
-	sNode78 *right;
-	uint32_t key;
-	void *value;
-};
 sNode78 *__cdecl TreeNext78(sNode78 *n);   // 0x0040D4C0
-struct sIter78
-{
-	sNode78 *n;
-	sIter78(sNode78 *x) : n(x) {}
-	sIter78(const sIter78 &o) : n(o.n) {}
-};
 void __cdecl RZSTLFree(void *p);   // 0x0090CF63
 struct sMapA78   // clipboard map (type -> data)
 {
@@ -38,19 +27,6 @@ struct sMapA78   // clipboard map (type -> data)
 	void MErase(sNode78 *x);            // 0x00922753
 	void ClearTree();                   // 0x0092286B
 	void Dtor();                        // 0x00922E84
-};
-struct sMapB78   // manager map (id -> clipboard)
-{
-	sNode78 *header;
-	uint32_t count;
-	uint8_t cmp;
-	sNode78 *Find(const uint32_t &k);   // 0x0098129C
-	void Erase(sIter78 it);             // 0x00927CF8
-	void Insert(void *ret, const void *v);   // 0x0094950A
-	void Ctor();                        // 0x0092E6C9
-	void MErase(sNode78 *x);            // 0x00922780
-	void ClearTree();                   // 0x00922894
-	void Dtor();                        // 0x00922E9B
 };
 struct sCS78 { void Ctor(); void Dtor(); };   // 0x00930B91, 0x00930B02
 struct cNameTmp78
@@ -135,25 +111,6 @@ public:
 	void Dtor();                // 0x009225C3
 };
 
-class cIGZClipboard78
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init(); virtual bool Shutdown(); virtual int32_t GetID(); virtual void SetID(int32_t id); virtual bool GetChangeNotificationEnabled(); virtual void SetChangeNotificationEnabled(uint8_t b);
-	virtual uint32_t GetChangeCount();
-	virtual bool IsDataTypeAvailable(uint32_t type);                             // 10
-	virtual uint32_t GetAvailableTypes(uint32_t *arr, uint32_t *count);          // 11
-	virtual bool GetData(uint32_t type, uint32_t iid, void **out);               // 12
-	virtual cIGZUnknown *GetClipboardData(uint32_t type);                        // 13
-	virtual bool SetClipboardData(cIGZUnknown *d, uint32_t notify);                  // 14
-	virtual void Clear(uint32_t type);                                           // 15
-	virtual bool m16(uint32_t a, uint32_t b, uint32_t c);                        // 16
-	virtual bool GetClipboardText(cIGZString *out);                              // 17
-	virtual bool m18(uint32_t a, uint32_t b, uint32_t c, uint32_t d);            // 18
-	virtual bool SetClipboardText(const cIGZString *s, uint32_t a);              // 19
-};
 
 class cClip78
 {

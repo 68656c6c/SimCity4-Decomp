@@ -1,5 +1,6 @@
 #include <vector>
 #include "cS3DVector3.h"
+#include "gzcom.h"
 
 class cInterfaceA_0042F5D0
 {
@@ -21,13 +22,6 @@ public:
 
 extern const float gDefaultCoordinate_0042F5D0;   // 0x00B20E10
 
-class cUnknown_0042F5D0
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
 
 struct tAutoPtr_0042F5D0
 {
@@ -45,14 +39,14 @@ struct tAutoPtr_0042F5D0
 	tAutoPtr_0042F5D0 &operator=(const tAutoPtr_0042F5D0 &other);
 	void Clear()
 	{
-		cUnknown_0042F5D0 *old = object;
+		cIGZUnknown *old = object;
 		if (old)
 		{
 			object = 0;
 			old->Release();
 		}
 	}
-	cUnknown_0042F5D0 *object;
+	cIGZUnknown *object;
 };
 
 class cObject_0042F5D0 : public cInterfaceA_0042F5D0, public cInterfaceB_0042F5D0, public cInterfaceC_0042F5D0

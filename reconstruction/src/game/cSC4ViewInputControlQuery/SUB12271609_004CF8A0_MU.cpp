@@ -4,14 +4,7 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
 #include "cISC4PlumbingSimulator.h"
-
-// A localized string: a cRZString plus its resource key.
-class cSLString_004CF8A0 : public cRZString
-{
-public:
-	cSLString_004CF8A0(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-	uint32_t key[3];
-};
+#include "cSLString.h"
 
 extern cISC4PlumbingSimulator *gPlumbingSimulator_004CF8A0;   // 0x00B43D94
 
@@ -32,26 +25,26 @@ void cSC4ViewInputControlQuery_004CF8A0::GetNetworkOccupantSummaryInfo(cRZString
 	if (hoveredOccupant->QueryInterface(0xa821ef94, (void **)&occupant))
 	{
 		if (occupant->IsOfType(2))
-			title = cSLString_004CF8A0(0xea5524eb, 0xaa5589fb, true);
+			title = cSLString(0xea5524eb, 0xaa5589fb, true);
 		else if (occupant->IsOfType(8))
-			title = cSLString_004CF8A0(0xea5524eb, 0x8b8c5cbd, true);
+			title = cSLString(0xea5524eb, 0x8b8c5cbd, true);
 		else if (occupant->IsOfType(12))
-			title = cSLString_004CF8A0(0xea5524eb, 0x2be09c9e, true);
+			title = cSLString(0xea5524eb, 0x2be09c9e, true);
 		else if (occupant->IsOfType(0))
-			title = cSLString_004CF8A0(0xea5524eb, 0x6a5589d4, true);
+			title = cSLString(0xea5524eb, 0x6a5589d4, true);
 		else if (occupant->IsOfType(1))
-			title = cSLString_004CF8A0(0xea5524eb, 0x4a5589f3, true);
+			title = cSLString(0xea5524eb, 0x4a5589f3, true);
 		else if (occupant->IsOfType(10))
-			title = cSLString_004CF8A0(0xea5524eb, 0x4bd9fdd8, true);
+			title = cSLString(0xea5524eb, 0x4bd9fdd8, true);
 		else if (occupant->IsOfType(11))
-			title = cSLString_004CF8A0(0xea5524eb, 0xcbe09c9b, true);
+			title = cSLString(0xea5524eb, 0xcbe09c9b, true);
 		else if (occupant->IsOfType(9))
-			title = cSLString_004CF8A0(0xea5524eb, 0x0be09ca2, true);
+			title = cSLString(0xea5524eb, 0x0be09ca2, true);
 		else if (occupant->IsOfType(3))
-			title = cSLString_004CF8A0(0xea5524eb, 0x8a558a04, true);
+			title = cSLString(0xea5524eb, 0x8a558a04, true);
 		else if (occupant->IsOfType(4))
 		{
-			title = cSLString_004CF8A0(0xea5524eb, 0x0a558a0a, true);
+			title = cSLString(0xea5524eb, 0x0a558a0a, true);
 			if (IsDebugQueryEnabled_004CF8A0())
 			{
 				// The binary loads the simulator into ecx for the first call and copies it to esi for the second
@@ -63,9 +56,9 @@ void cSC4ViewInputControlQuery_004CF8A0::GetNetworkOccupantSummaryInfo(cRZString
 			}
 		}
 		else if (occupant->IsOfType(7))
-			title = cSLString_004CF8A0(0xea5524eb, 0x8a558a10, true);
+			title = cSLString(0xea5524eb, 0x8a558a10, true);
 		else if (occupant->IsOfType(6))
-			title = cSLString_004CF8A0(0xea5524eb, 0x8b8c5cd0, true);
+			title = cSLString(0xea5524eb, 0x8b8c5cd0, true);
 		occupant->Release();
 	}
 }

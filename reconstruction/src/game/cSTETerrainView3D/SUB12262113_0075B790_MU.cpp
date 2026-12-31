@@ -1,6 +1,7 @@
 #include <vector>
 #include <list>
 #include <set>
+#include "cTerrainVertex.h"
 #include "SC4DrawContext.h"
 
 struct cSpan_0075B790
@@ -23,33 +24,6 @@ typedef std::vector<cRowSpans_0075B790> tRowSpansVector_0075B790;
 typedef std::vector<unsigned int> tRowVector_0075B790;
 typedef std::set<unsigned long> tTextureSet_0075B790;
 
-struct cTextureWeight_0075B790
-{
-	unsigned short texture;
-	unsigned char alpha;
-	char pad_0x03;
-};
-struct cTextureWeights_0075B790
-{
-	cTextureWeight_0075B790 weights[3];
-	unsigned char GetAlpha(unsigned long texture) const
-	{
-		for (int i = 0; i < 3; ++i)
-		{
-			if (weights[i].texture == texture)
-				return weights[i].alpha;
-			if (weights[i].texture == 0)
-				break;
-		}
-		return 0;
-	}
-};
-struct cTerrainVertex_0075B790                                   // 0x24 bytes
-{
-	char pad_0x00[0x16];
-	cTextureWeights_0075B790 textures;                           // +0x16
-	char pad_0x22[2];
-};
 struct cSurfaceVertex_0075B790                                   // 0x20 bytes
 {
 	char pad_0x00[0xf];
@@ -59,7 +33,7 @@ struct cSurfaceVertex_0075B790                                   // 0x20 bytes
 struct cSTETerrain_0075B790
 {
 	char pad_0x00[0x6c];
-	cTerrainVertex_0075B790 *vertices;                           // +0x6c
+	cTerrainVertex *vertices;                           // +0x6c
 };
 class cSTEVertBufExtn_0075B790
 {
@@ -150,7 +124,7 @@ private:
 void cSTETerrainView3D_0075B790::DrawTerrainSurfaceRowsWithVertBufExtension(SC4DrawContext *context, cSTEVertBufExtn_0075B790 *vertexBuffer, const tRowVector_0075B790 &rows)
 {
 	tTextureSet_0075B790 drawnTextures;
-	const cTerrainVertex_0075B790 *vertices = terrain->vertices;
+	const cTerrainVertex *vertices = terrain->vertices;
 	unsigned long texture;
 	tRowSpansVector_0075B790 rowSpans;
 	int index = 0;

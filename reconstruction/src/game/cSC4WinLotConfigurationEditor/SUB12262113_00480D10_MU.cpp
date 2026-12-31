@@ -6,6 +6,7 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZWinGrid.h"
 #include "cISC4LotConfiguration.h"
+#include "cIGZWin.h"
 
 struct CellCoordinates { int column, row; };
 
@@ -37,47 +38,6 @@ public:
 	virtual void vfn_0x1c_00480D10();
 	virtual int GetValue();   // 0x20
 	virtual void SetValue(int value);   // 0x24
-};
-class cIGZWin
-{
-public:
-	virtual void vfn_0x00_00480D10();
-	virtual void vfn_0x04_00480D10();
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00480D10();
-	virtual void vfn_0x10_00480D10();
-	virtual bool Shutdown();   // 0x14
-	virtual void vfn_0x18_00480D10();
-	virtual void vfn_0x1c_00480D10();
-	virtual void vfn_0x20_00480D10();
-	virtual void vfn_0x24_00480D10();
-	virtual void vfn_0x28_00480D10();
-	virtual void vfn_0x2c_00480D10();
-	virtual void vfn_0x30_00480D10();
-	virtual void vfn_0x34_00480D10();
-	virtual void vfn_0x38_00480D10();
-	virtual void vfn_0x3c_00480D10();
-	virtual void vfn_0x40_00480D10();
-	virtual void vfn_0x44_00480D10();
-	virtual void vfn_0x48_00480D10();
-	virtual void vfn_0x4c_00480D10();
-	virtual void vfn_0x50_00480D10();
-	virtual void vfn_0x54_00480D10();
-	virtual void vfn_0x58_00480D10();
-	virtual void vfn_0x5c_00480D10();
-	virtual void vfn_0x60_00480D10();
-	virtual void vfn_0x64_00480D10();
-	virtual void vfn_0x68_00480D10();
-	virtual void vfn_0x6c_00480D10();
-	virtual void vfn_0x70_00480D10();
-	virtual void vfn_0x74_00480D10();
-	virtual void vfn_0x78_00480D10();
-	virtual void vfn_0x7c_00480D10();
-	virtual void vfn_0x80_00480D10();
-	virtual void vfn_0x84_00480D10();
-	virtual void vfn_0x88_00480D10();
-	virtual void vfn_0x8c_00480D10();
-	virtual bool GetChildAs(uint32_t id, uint32_t iid, void** ppv);   // 0x90
 };
 class cIGZWinMgr
 {

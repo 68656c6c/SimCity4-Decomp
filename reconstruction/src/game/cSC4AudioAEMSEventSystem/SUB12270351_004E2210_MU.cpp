@@ -3,6 +3,8 @@
 #include "cIGZMessageServer2.h"
 #include "cIGZMessageTarget2.h"
 #include "cISC4App.h"
+#include "cRZSystemService.h"
+#include "SC4Percentage.h"
 
 // Written on the class layout of the integrated Shutdown() (0x004E1AB0) and constructor (0x004E1C20); member names
 // without a Mac name are inferred.
@@ -37,36 +39,22 @@ struct cSoundOptions_004E2210
 class cIGZAudioEventHandler_004E2210
 {
 public:
-	virtual bool QueryInterface(unsigned long iid, void **object); virtual unsigned long AddRef(); virtual unsigned long Release();
+	virtual bool QueryInterface(uint32_t iid, void **object); virtual unsigned long AddRef(); virtual unsigned long Release();
 	virtual bool DoEvent_004E2210(void *event);
-};
-struct SC4Percentage_004E2210
-{
-	SC4Percentage_004E2210() : v(0.0f) {}
-	SC4Percentage_004E2210(float value) : v(value) {}
-	float v;
 };
 class cISC4AudioAEMS_004E2210
 {
 public:
-	virtual bool QueryInterface(unsigned long iid, void **object); virtual unsigned long AddRef(); virtual unsigned long Release();
+	virtual bool QueryInterface(uint32_t iid, void **object); virtual unsigned long AddRef(); virtual unsigned long Release();
 	virtual bool LoadSoundBank_004E2210(const cGZPersistResourceKey &key); virtual bool UnloadSoundBank_004E2210(int bank);
 	virtual int StartSound_004E2210(int a, int b); virtual bool EndSound_004E2210(int a);
-	virtual bool SetParamVelocity_004E2210(SC4Percentage_004E2210 value);    // +0x1C
-	virtual bool SetParamThrottle_004E2210(SC4Percentage_004E2210 value);    // +0x20
-	virtual bool SetParamWobble_004E2210(SC4Percentage_004E2210 value);      // +0x24
-};
-class cRZSystemService_004E2210
-{
-public:
-	virtual void vfn_0x00_004E2210(); virtual void vfn_0x04_004E2210(); virtual void vfn_0x08_004E2210(); virtual void vfn_0x0C_004E2210(); virtual void vfn_0x10_004E2210(); virtual void vfn_0x14_004E2210(); virtual void vfn_0x18_004E2210(); virtual void vfn_0x1C_004E2210();
-	virtual bool Init();       // +0x20
-	virtual bool Shutdown();   // +0x24
-	char pad_0x04[0x18];
+	virtual bool SetParamVelocity_004E2210(SC4Percentage value);    // +0x1C
+	virtual bool SetParamThrottle_004E2210(SC4Percentage value);    // +0x20
+	virtual bool SetParamWobble_004E2210(SC4Percentage value);      // +0x24
 };
 
 extern bool gbInitialized_004E2210;                       // 0x00B21938
-extern SC4Percentage_004E2210 DAT_00b2193c_004E2210;               // lowest value (0.0)
+extern SC4Percentage DAT_00b2193c_004E2210;               // lowest value (0.0)
 extern cISC4App *gpSC4App_004E2210;                       // 0x00B43C94
 extern cIGZMessageServer2 *gpMessageServer_004E2210;      // 0x00B43CCC
 void OnSoundCallback_004E2210();                          // 0x004E13E0
@@ -75,7 +63,7 @@ int SNDSYS_setoptions_004E2210(cSoundOptions_004E2210 *options);   // 0x00867560
 int SNDSYS_init_004E2210(void *memory, int size, int rate);   // 0x008675B0
 int SNDSYS_start_004E2210(int device, int sampleRate, int channels, int a, int b);   // 0x00867A00
 
-class cSC4AudioAEMSEventSystem_004E2210 : public cIGZAudioEventHandler_004E2210, public cISC4AudioAEMS_004E2210, public cIGZMessageTarget2, public cRZSystemService_004E2210
+class cSC4AudioAEMSEventSystem_004E2210 : public cIGZAudioEventHandler_004E2210, public cISC4AudioAEMS_004E2210, public cIGZMessageTarget2, public cRZSystemService
 {
 public:
 	virtual bool Init();
@@ -112,7 +100,7 @@ bool cSC4AudioAEMSEventSystem_004E2210::Init()
 		gbInitialized_004E2210 = true;
 		for (unsigned int i = 0; i < system->mHandles.size(); i++)
 			system->mHandles[i] = 0;
-		SC4Percentage_004E2210 lowest = DAT_00b2193c_004E2210;
+		SC4Percentage lowest = DAT_00b2193c_004E2210;
 		SetParamVelocity_004E2210(lowest);
 		SetParamThrottle_004E2210(lowest);
 		SetParamWobble_004E2210(lowest);

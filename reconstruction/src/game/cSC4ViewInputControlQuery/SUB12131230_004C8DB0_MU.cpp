@@ -1,12 +1,12 @@
 #include "cISC4Occupant.h"
+#include "SC4Percentage.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct cISCPropertyHolder;
-struct SC4Percentage_004C8DB0 { float v; SC4Percentage_004C8DB0() : v(0) {} };
-struct InfoDB0_004C8DB0 { int a[4]; __int64 cost; int x; SC4Percentage_004C8DB0 pct; };
+struct InfoDB0_004C8DB0 { int a[4]; __int64 cost; int x; SC4Percentage pct; };
 struct cRate_004C8DB0 { V4 V4 V1 V1 virtual float *Get(); };
 struct cISC4Mgr_004C8DB0 { V16 V4 V4 V4 virtual cRate_004C8DB0 *Rate(int id); V16 V4 V1 V1 virtual bool Lookup(cISCPropertyHolder *ph, unsigned long type, InfoDB0_004C8DB0 *r); };
 extern cISC4Mgr_004C8DB0 *DAT_00b43d64_004C8DB0;

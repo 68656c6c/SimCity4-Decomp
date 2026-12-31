@@ -7,6 +7,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cFileVersionInfo.h"
 
 void RZGetModulePath(cRZString &out);                                        // 0x00912467
 void RZConvertToSystemEncoding(const cRZString &src, cRZString *dst, int n);   // 0x0091152F
@@ -14,25 +15,6 @@ unsigned long __stdcall RZGetFileVersionInfoSizeA(const char *file, unsigned lon
 int __stdcall RZGetFileVersionInfoA(const char *file, unsigned long handle, unsigned long size, void *data);   // 0x00A05394
 int __stdcall RZVerQueryValueA(const void *block, const char *sub, void **buffer, unsigned int *len);   // 0x00A0538E
 unsigned short RZGetSystemName(char *buf, int size);   // 0x00892BC0 (0 on failure)
-
-class cFileVersionInfo
-{
-public:
-	cFileVersionInfo();
-	virtual ~cFileVersionInfo();
-
-	void Load();
-	int GetVersionPart(int index);
-	bool GetPath(cRZString *p);
-	bool GetFileDescription(cRZString *out);
-	bool GetFileVersion(cRZString *out);
-	bool GetDebugVersion(cRZString *out);
-
-	cRZString path;        // +0x04
-	uint32_t m18;          // +0x18
-	char *buffer;          // +0x1C
-	unsigned short *info;  // +0x20 (VarFileInfo translation: language, code page)
-};
 
 #pragma code_seg(".text$008915C1")
 cFileVersionInfo::cFileVersionInfo() : m18(0), buffer(0), info(0)

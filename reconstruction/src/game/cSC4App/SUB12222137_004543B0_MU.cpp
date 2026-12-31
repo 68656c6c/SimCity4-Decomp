@@ -4,6 +4,7 @@
 #include "cIGZMessageTarget2.h"
 #include "cISC4App.h"
 #include "cISC4City.h"
+#include "cIGZWinMessageTarget.h"
 
 class cGZMessage;
 template <class T> class cRZAutoRefCount;
@@ -16,8 +17,6 @@ public:
 	~cSC4AutoGamePause_004543B0();                                                        // 0x005F9360
 	bool options[4];
 };
-
-class cIGZWinMessageTarget_004543B0 : public cIGZUnknown { public: virtual bool DoMessage(void *window, cGZMessage &message) = 0; };
 
 uint32_t ShowMessageDialog_004543B0(uint32_t textID, uint32_t captionID);   // 0x0078E2F0, returns the id of the button pressed
 bool RZIsKeyDownNow_004543B0(uint32_t key);                                 // 0x00891AE4
@@ -32,7 +31,7 @@ public:
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 #undef SLOT4
 
-class cSC4App_004543B0 : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget_004543B0, public cISC4App
+class cSC4App_004543B0 : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget, public cISC4App
 {
 public:
 	virtual bool RequestGoToRegionView(bool showDialog);

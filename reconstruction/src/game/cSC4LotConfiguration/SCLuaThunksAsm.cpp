@@ -688,7 +688,7 @@ public:
 	virtual uint32_t Release();
 };
 
-class cDevState
+class cPrimitiveManager
 {
 public:
 	long QueueVersionA(uint32_t format, uint32_t prim, int srcStride, uint32_t first, uint32_t count, const void *data, uint32_t idxCount, uint16_t *idx);
@@ -708,7 +708,7 @@ uint32_t cGDriver::Release()
 }
 
 #pragma code_seg(".text$0088A230")
-long cDevState::QueueVersionA(uint32_t format, uint32_t prim, int srcStride, uint32_t first, uint32_t count, const void *data, uint32_t idxCount, uint16_t *idx)
+long cPrimitiveManager::QueueVersionA(uint32_t format, uint32_t prim, int srcStride, uint32_t first, uint32_t count, const void *data, uint32_t idxCount, uint16_t *idx)
 {
 	return Queue(format, prim, srcStride, first, count, data, idxCount, idx);
 }

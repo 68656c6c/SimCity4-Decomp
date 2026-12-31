@@ -4,11 +4,8 @@
 // stream in eax, memory object in ecx: it only gets that convention next to its caller).
 #include <setjmp.h>
 #include <string.h>
+#include "tsiMemObject.h"
 typedef unsigned long uint32_0089B853;
-struct tsiMemObject_0089B853 {
-	uint32_0089B853 stamp1; long numPointers; long maxPointers; void **base; jmp_buf env;
-	void *cache[7]; unsigned long cacheSize[7]; int cacheInUse[7]; long nextSlot; uint32_0089B853 stamp2; uint32_0089B853 stamp3;
-};
 typedef int (*ReadDataProc)(void *id, unsigned char *dst, unsigned long pos, unsigned long n);
 struct InputStream_0089B853 {
 	unsigned char *privateBase;     // +0
@@ -24,12 +21,12 @@ struct InputStream_0089B853 {
 	unsigned long maxPos;           // +0x220
 	unsigned long baseAddr;         // +0x224
 	unsigned char flag;             // +0x228
-	tsiMemObject_0089B853 *mem;              // +0x22C
+	tsiMemObject *mem;              // +0x22C
 	unsigned long f230, f234;
 	unsigned char f238;
 };
-void tsi_Assert_0089B853(tsiMemObject_0089B853 *t, int err);
-void *tsi_AllocMem_0089B853(tsiMemObject_0089B853 *t, size_t size);
+void tsi_Assert_0089B853(tsiMemObject *t, int err);
+void *tsi_AllocMem_0089B853(tsiMemObject *t, size_t size);
 int PRIVATE_Refill_0089B853(InputStream_0089B853 *in);
 long ReadInt32_0089B853(InputStream_0089B853 *in);
 short ReadInt16_0089B853(InputStream_0089B853 *in);
@@ -51,11 +48,11 @@ __forceinline int RUB_0089B853(InputStream_0089B853 *in)
 	}
 	return v;
 }
-InputStream_0089B853 *New_InputStream3a_0089B853(tsiMemObject_0089B853 *mem, InputStream_0089B853 *src, long offset, long size, int zero, int *errCode);   // 0x0089ABAD
+InputStream_0089B853 *New_InputStream3a_0089B853(tsiMemObject *mem, InputStream_0089B853 *src, long offset, long size, int zero, int *errCode);   // 0x0089ABAD
 void Delete_InputStream_0089B853(InputStream_0089B853 *in, int *errCode);   // 0x0089AE0C
-struct DirEntry_0089B853 { tsiMemObject_0089B853 *mem; long tag; long checkSum; long offset; long length; };
+struct DirEntry_0089B853 { tsiMemObject *mem; long tag; long checkSum; long offset; long length; };
 struct GlyphClass_0089B853 {
-	tsiMemObject_0089B853 *mem;      // +0
+	tsiMemObject *mem;      // +0
 	short contourCount4;    // +4
 	int pointCount8;        // +8
 	int f0c, f10;
@@ -76,12 +73,12 @@ struct GlyphClass_0089B853 {
 	unsigned short index;   // +0x76
 };
 typedef unsigned char uint8_0089B853;
-void *tsi_ReAllocMem_0089B853(tsiMemObject_0089B853 *t, void *p, long size);                   // 0x89A714
-void *tsi_AllocCache_0089B853(tsiMemObject_0089B853 *t, unsigned long size, int which);        // 0x89A822
+void *tsi_ReAllocMem_0089B853(tsiMemObject *t, void *p, long size);                   // 0x89A714
+void *tsi_AllocCache_0089B853(tsiMemObject *t, unsigned long size, int which);        // 0x89A822
 void ReadSegment_0089B853(InputStream_0089B853 *in, void *dst, long n);                        // 0x89AA77
 void GlyphAllocPoints_0089B853(GlyphClass_0089B853 *g, int n);                                 // 0x8A2C3A
-struct LocaT_0089B853 { tsiMemObject_0089B853 *mem; unsigned long *offsets; long n; };
-struct MetricT_0089B853 { tsiMemObject_0089B853 *mem; long a, b; short *lsb; unsigned short *adv; };   // +0xC / +0x10 arrays
+struct LocaT_0089B853 { tsiMemObject *mem; unsigned long *offsets; long n; };
+struct MetricT_0089B853 { tsiMemObject *mem; long a, b; short *lsb; unsigned short *adv; };   // +0xC / +0x10 arrays
 struct HheaT_0089B853 { char pad[8]; short ascender; short descender; short lineGap; };   // +8, +0xA, +0xC
 struct HeadT_0089B853 { char pad[0x38]; short glyphDataFormat; };
 struct sfntClass_0089B853;
@@ -107,14 +104,14 @@ struct sfntClass_0089B853 {
 	char pad8c[0xbc - 0x8c];
 	InputStream_0089B853 *in;                // +0xBC
 	char padc0[8];
-	tsiMemObject_0089B853 *mem;              // +0xC8
+	tsiMemObject *mem;              // +0xC8
 	long fcc;                       // +0xCC
 	long numGlyphs;                 // +0xD0
 };
 GlyphClass_0089B853 *T1_GetGlyph_0089B853(void *t1, long idx, unsigned short *a, unsigned short *b, void *work, long limit);   // 0x008A0B02
 void T1_Release_0089B853(void *work);   // 0x008A46EE
-GlyphClass_0089B853 *NewEmptyGlyph_0089B853(tsiMemObject_0089B853 *mem, short lsb, short adv, short vadv, unsigned short vtop);   // 0x008A2E14
-GlyphClass_0089B853 *NewCompoundGlyph_0089B853(tsiMemObject_0089B853 *mem, InputStream_0089B853 *in, char flag, short lsb, short adv, short vadv, unsigned short vtop, long fcc);   // 0x008A2EBE
+GlyphClass_0089B853 *NewEmptyGlyph_0089B853(tsiMemObject *mem, short lsb, short adv, short vadv, unsigned short vtop);   // 0x008A2E14
+GlyphClass_0089B853 *NewCompoundGlyph_0089B853(tsiMemObject *mem, InputStream_0089B853 *in, char flag, short lsb, short adv, short vadv, unsigned short vtop, long fcc);   // 0x008A2EBE
 
 __forceinline unsigned char ReadUByte_0089B853(InputStream_0089B853 *in)
 {
@@ -133,7 +130,7 @@ __forceinline unsigned char ReadUByte_0089B853(InputStream_0089B853 *in)
 }
 
 #pragma code_seg(".text$0089B853")
-static __declspec(noinline) GlyphClass_0089B853 *NewSimpleGlyph_0089B853(tsiMemObject_0089B853 *mem, InputStream_0089B853 *in, char readHints, short lsb, short advanceWidth, short topBearing, short advanceHeight)
+static __declspec(noinline) GlyphClass_0089B853 *NewSimpleGlyph_0089B853(tsiMemObject *mem, InputStream_0089B853 *in, char readHints, short lsb, short advanceWidth, short topBearing, short advanceHeight)
 {
     int contourCount, pointCount, i, count, hasInstructions;
     unsigned char *pointFlags;

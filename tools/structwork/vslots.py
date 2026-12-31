@@ -126,7 +126,8 @@ def one_branch(text):
 class View:
     """a file with everything it includes; read(path) -> text or None"""
 
-    def __init__(self, path, read, cache):
+    def __init__(self, path, read, cache, sign=None):
+        self.sign = sign or signature                              # what makes two functions the same: `overrides` counts more exactly
         self.path, self.files, self.sizes, todo = path, [], {}, [path]
         while todo:
             p = todo.pop(0)
@@ -165,7 +166,7 @@ class View:
                 out += [list(q) for q in t]
         own, groups, hides, up = [], collections.OrderedDict(), [], [v for t in out for v in t if v]
         for k, v in enumerate(virtuals(src, name)):
-            hit = [(i, j) for i, t in enumerate(out) for j, u in enumerate(t) if v and u and (signature(u) == signature(v) or u.name[0] == v.name[0] == '~')]
+            hit = [(i, j) for i, t in enumerate(out) for j, u in enumerate(t) if v and u and (self.sign(u) == self.sign(v) or u.name[0] == v.name[0] == '~')]
             if v is None:
                 groups[k] = [None]
             elif hit:

@@ -1,3 +1,13 @@
+/INCLUDE:??_7cHtmlItem21@@6B@
+/INCLUDE:??_7cHtmlItem22@@6B@
+/INCLUDE:??_7cHtmlItem23@@6B@
+/INCLUDE:??_7cHtmlItemImage@@6BcHTMLElement@@@
+/INCLUDE:??_7cHtmlItemImage@@6BcHtmlExtent@@@
+/INCLUDE:??_7cHtmlItemImage@@6BcHtmlImageClient@@@
+/INCLUDE:??_7cHtmlItemLine@@6B@
+/INCLUDE:??_7cI09D002D2@@6B@
+/INCLUDE:??_7cI206077D2@@6B@
+/INCLUDE:??_7cIBDDA72DDTarget@@6B@
 /INCLUDE:??_7cIBase1_007348D0_007348D0@@6B@
 /INCLUDE:??_7cIBase4@@6B@
 /INCLUDE:??_7cIChildContainer_0094C0AF@@6B@
@@ -154,7 +164,6 @@
 /INCLUDE:??_7cMpegBase@@6B@
 /INCLUDE:??_7cMpegX_00A667B4_00A667B4@@6B@
 /INCLUDE:??_7cMsgHandlerR@@6B@
-/INCLUDE:??_7cNetCache@@6B@
 /INCLUDE:??_7cNetworkDistanceFilter_00529680@@6BcISC4OccupantFilterCreator_00529680@@@
 /INCLUDE:??_7cNetworkDistanceFilter_00529680@@6BcISC4OccupantFilter_00529680@@@
 /INCLUDE:??_7cNotificationWinProc_0078E2F0@@6B@
@@ -229,6 +238,8 @@
 /INCLUDE:??_7cPieWinD4@@6BcGZWin@@@
 /INCLUDE:??_7cPieWinD4@@6BcIGZWinPie@@@
 /INCLUDE:??_7cPortTypeConfig_006EA740@@6B@
+/INCLUDE:??_7cPrimitiveManager@nSGLDX7@@6BcIDevState@1@@
+/INCLUDE:??_7cPrimitiveManager@nSGLDX7@@6BcRZRefCount@@@
 /INCLUDE:??_7cPropDesc2D@@6B@
 /INCLUDE:??_7cPropDesc3D@@6B@
 /INCLUDE:??_7cPropDescBaseD5@@6B@
@@ -637,14 +648,6 @@
 /INCLUDE:??_7cSndSystem@@6BcISndListener@@@
 /INCLUDE:??_7cSndSystem@@6BcISndMixer@@@
 /INCLUDE:??_7cSndSystem@@6BcISndService@@@
-/INCLUDE:??_7cSndTrack@@6BcI206077D2@@@
-/INCLUDE:??_7cSndTrack@@6BcI306077D2@@@
-/INCLUDE:??_7cSndTrack@@6BcI5B34F0AF@@@
-/INCLUDE:??_7cSndTrack@@6BcIAA11A64F@@@
-/INCLUDE:??_7cSndTrack@@6BcIDD583E2D@@@
-/INCLUDE:??_7cSndTrack@@6BcIE9D00A9A@@@
-/INCLUDE:??_7cSndTrack@@6BcIPropertyStore@@@
-/INCLUDE:??_7cSndTrack@@6BcITrack@@@
 /INCLUDE:??_7cSndValue@@6B@
 /INCLUDE:??_7cSparseSvcD5_0092AF7C@@6B@
 /INCLUDE:??_7cSparseSvcD5_0092AF7C@@6BSvcAD5_0092AF7C@@@
@@ -2301,6 +2304,3 @@
 /INCLUDE:??_C@_07IDDIAIBL@Highway?$AA@
 /INCLUDE:??_C@_07IDFFKMEJ@Group?5?8?$AA@
 /INCLUDE:??_C@_07IEGIENHA@?$CFI64u?0?5?$AA@
-/INCLUDE:??_C@_07IGKLDJHO@MinZoom?$AA@
-/INCLUDE:??_C@_07IHKKODPD@Georgia?$AA@
-/INCLUDE:??_C@_07IJCJPMEE@Logging?$AA@

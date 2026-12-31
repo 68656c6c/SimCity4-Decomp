@@ -18,10 +18,13 @@
 #include "cRZCriticalSection.h"
 #include "cIGZPersistDBRecord.h"
 #include "cIGZPersistDBSegment.h"
+#include "cExtMap.h"
+#include "cIDirFiles.h"
+#include "cRZSyncObj.h"
+#include "tMapIter.h"
 
 class cIGZPersistResourceKeyFilter;
 class cIGZPersistResourceKeyList;
-class cIGZPersistRESIDtoExtensionMap_0097A7DB;
 
 // an open record object: the first base is 8 bytes and has the Close/Abort
 // slots, cIGZPersistDBRecord is its second base (+8)
@@ -105,18 +108,13 @@ struct tRecNode_0097A7DB
 	cRZString &name() { return data; }
 };
 
-struct tMapIter_0097A7DB
-{
-	tRecNode_0097A7DB *node;
-};
-
 class tOpenRecordMap_0097A7DB
 {
 public:
 	tOpenRecordMap_0097A7DB();    // 0x0097B2E8
 	~tOpenRecordMap_0097A7DB();   // 0x0097AE66
 	tRecNode_0097A7DB *FindNode(const cGZPersistResourceKey &key);   // 0x0097989F
-	void EraseNode_0097A7DB(tMapIter_0097A7DB pos);                             // 0x0097ABA4
+	void EraseNode_0097A7DB(tMapIter pos);                             // 0x0097ABA4
 	void Clear();                                             // 0x0097AC6A
 	void EraseSubtree_0097A7DB(tRecNode_0097A7DB *root);                        // 0x0097ABE1
 	tRecNode_0097A7DB *header;
@@ -132,22 +130,6 @@ __forceinline uint32_t HexAt_0097A7DB(const char *p)
 }
 
 uint32_t __cdecl FileSize_0097A7DB(void *path);       // 0x0091A3E2
-
-class cRZSyncObj_0097A7DB
-{
-public:
-	cRZSyncObj_0097A7DB();     // 0x00932C23
-	~cRZSyncObj_0097A7DB();    // 0x00932AFE
-	char d[0x28];
-	virtual void v0_0097A7DB();
-	virtual void v1_0097A7DB();
-	virtual void v2_0097A7DB();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5_0097A7DB();
-	virtual void v6_0097A7DB();
-	virtual void Stop_0097A7DB();
-};
 
 class cGZPersistDBSegment_0097A7DB : public cIGZPersistDBSegment
 {
@@ -194,44 +176,6 @@ protected:
 	cRZCriticalSection criticalSection;   // +0x08
 };
 
-class cIDirFiles_0097A7DB : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBSegment *AsIDBSegment_0097A7DB() = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen) = 0;
-	virtual cIGZString *Path() = 0;
-	virtual void GetPath(cIGZString &path) const = 0;
-	virtual bool SetPath(cIGZString const &path) = 0;
-	virtual void SetDefaultGroupId_0097A7DB(uint32_t groupId) = 0;
-	virtual uint32_t GroupId_0097A7DB() const = 0;
-	virtual void *ExtensionMap_0097A7DB() = 0;
-	virtual bool GetRESIDtoExtensionMap_0097A7DB(cIGZPersistRESIDtoExtensionMap_0097A7DB **ppMap) = 0;
-	virtual bool AddExtensionAssociation_0097A7DB(uint32_t typeId, cIGZString const &extension) = 0;
-	virtual void SetAllowedIDPositions_0097A7DB(bool prefix, bool suffix) = 0;
-	virtual void SetAllowTextAsKey_0097A7DB(bool allow) = 0;
-	virtual bool GetFileNameFromKey_0097A7DB(cGZPersistResourceKey const &key, cIGZString &out) = 0;
-	virtual bool GetFilePathFromKey_0097A7DB(cGZPersistResourceKey const &key, cIGZString &out) = 0;
-	virtual bool GetKeyFromFileName_0097A7DB(cIGZString const &stem, cIGZString const &ext, cGZPersistResourceKey &outKey) = 0;
-	virtual bool IsFileNameValid_0097A7DB(cIGZString const &fileName) = 0;
-	virtual bool GenerateNewKey_0097A7DB(uint32_t typeId, cGZPersistResourceKey &outKey) = 0;
-	virtual uint32_t EnumerateRecordFiles_0097A7DB(cIGZString **outFileNames, uint32_t maxCount) = 0;
-	virtual bool GetFileChangeDetection_0097A7DB() const = 0;
-	virtual bool SetFileChangeDetection_0097A7DB(bool enable, uint32_t intervalSeconds) = 0;
-};
-
-class tExtTree_0097A7DB
-{
-public:
-	tExtTree_0097A7DB();     // 0x0097B2CF
-	~tExtTree_0097A7DB();    // 0x00671290
-	void Clear();   // 0x0066F8A0
-	struct tExtNode_0097A7DB *header;
-	uint32_t size;
-	uint32_t pad;
-};
-
 struct tExtNode_0097A7DB
 {
 	char hdr[8];
@@ -239,26 +183,6 @@ struct tExtNode_0097A7DB
 	char pad0C[4];
 	uint32_t key;      // +0x10
 	cRZString name;    // +0x14
-};
-
-// the type-to-extension map (vtable 0x00AD92CC)
-class cExtMap_0097A7DB
-{
-public:
-	cExtMap_0097A7DB();      // 0x0097B3CE
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension_0097A7DB(cIGZString const &extension, uint32_t *outType);
-	virtual bool GetExtension_0097A7DB(cGZPersistResourceKey const *key, cIGZString *outExt);
-	virtual void Clear();
-	virtual void Assign(cExtMap_0097A7DB const *src);
-	virtual ~cExtMap_0097A7DB() {}
-	virtual void V9_0097A7DB();
-private:
-	uint32_t refCount;
-	tExtTree_0097A7DB tree;
 };
 
 class tWatcher_0097A7DB
@@ -275,12 +199,12 @@ public:
 	char d[0xC];
 };
 
-class cDirFiles_0097A7DB : public cIDirFiles_0097A7DB, public cGZPersistDBSegment_0097A7DB
+class cDirFiles_0097A7DB : public cIDirFiles, public cGZPersistDBSegment_0097A7DB
 {
 public:
-	virtual bool SetSegmentID_0097A7DB(uint32_t const &id);
-	virtual uint32_t GetRecordCount_0097A7DB(cIGZPersistResourceKeyFilter *filter);
-	virtual uint32_t GetResourceKeyList_0097A7DB(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter);
+	virtual bool SetSegmentID(const uint32_t &id);
+	virtual uint32_t GetRecordCount(cIGZPersistResourceKeyFilter *filter);
+	virtual uint32_t GetResourceKeyList(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter);
 	virtual bool DoTestForRecord_0097A7DB(cGZPersistResourceKey const &key);
 	virtual bool DoOpenRecord_0097A7DB(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr, uint32_t flags);
 	virtual bool DoCreateNewRecord_0097A7DB(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr);
@@ -295,16 +219,16 @@ public:
 	virtual uint32_t Release();
 	virtual void FinalRelease_0097A7DB();
 	virtual ~cDirFiles_0097A7DB();
-	virtual cIGZPersistDBSegment *AsIDBSegment_0097A7DB();
-	virtual uint32_t GroupId_0097A7DB() const;
-	virtual bool GetRESIDtoExtensionMap_0097A7DB(cIGZPersistRESIDtoExtensionMap_0097A7DB **ppMap);
+	virtual cIGZPersistDBSegment *AsIDBSegment();
+	virtual uint32_t GroupId() const;
+	virtual bool GetRESIDtoExtensionMap(cIGZPersistRESIDtoExtensionMap **ppMap);
 	virtual uint32_t DoReadRecord(cGZPersistResourceKey const &key, void *data, uint32_t &length);
 	virtual bool DoWriteRecord_0097A7DB(cGZPersistResourceKey const &key, void *data, uint32_t length);
 	virtual bool Open(bool readable, bool writable);
 	virtual bool IsOpen() const;
 	virtual bool Close();
 	virtual bool Flush();
-	virtual uint32_t GetSegmentID_0097A7DB() const;
+	virtual uint32_t GetSegmentID() const;
 	virtual bool Init();
 	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen);
 	virtual bool Shutdown();
@@ -314,19 +238,19 @@ public:
 	virtual void GetPath(cIGZString &out) const;
 	virtual bool SetPath(cIGZString const &p);
 	virtual cIGZString *Path();
-	virtual void *ExtensionMap_0097A7DB();
-	virtual void SetDefaultGroupId_0097A7DB(uint32_t groupId);
-	virtual bool AddExtensionAssociation_0097A7DB(uint32_t typeId, cIGZString const &extension);
-	virtual void SetAllowedIDPositions_0097A7DB(bool prefix, bool suffix);
-	virtual void SetAllowTextAsKey_0097A7DB(bool allow);
-	virtual bool GetFileChangeDetection_0097A7DB() const;
-	virtual bool SetFileChangeDetection_0097A7DB(bool enable, uint32_t intervalSeconds);
-	virtual bool GetFileNameFromKey_0097A7DB(cGZPersistResourceKey const &key, cIGZString &out);
-	virtual bool GetFilePathFromKey_0097A7DB(cGZPersistResourceKey const &key, cIGZString &out);
-	virtual bool GetKeyFromFileName_0097A7DB(cIGZString const &stem, cIGZString const &ext, cGZPersistResourceKey &outKey);
-	virtual bool IsFileNameValid_0097A7DB(cIGZString const &fileName);
-	virtual bool GenerateNewKey_0097A7DB(uint32_t typeId, cGZPersistResourceKey &outKey);
-	virtual uint32_t EnumerateRecordFiles_0097A7DB(cIGZString **outFileNames, uint32_t maxCount);
+	virtual void *ExtensionMap();
+	virtual void SetDefaultGroupId(uint32_t groupId);
+	virtual bool AddExtensionAssociation(uint32_t typeId, cIGZString const &extension);
+	virtual void SetAllowedIDPositions(bool prefix, bool suffix);
+	virtual void SetAllowTextAsKey(bool allow);
+	virtual bool GetFileChangeDetection() const;
+	virtual bool SetFileChangeDetection(bool enable, uint32_t intervalSeconds);
+	virtual bool GetFileNameFromKey(cGZPersistResourceKey const &key, cIGZString &out);
+	virtual bool GetFilePathFromKey(cGZPersistResourceKey const &key, cIGZString &out);
+	virtual bool GetKeyFromFileName(cIGZString const &stem, cIGZString const &ext, cGZPersistResourceKey &outKey);
+	virtual bool IsFileNameValid(cIGZString const &fileName);
+	virtual bool GenerateNewKey(uint32_t typeId, cGZPersistResourceKey &outKey);
+	virtual uint32_t EnumerateRecordFiles(cIGZString **outFileNames, uint32_t maxCount);
 	virtual bool V25_0097A7DB();                 // 0x0097A926
 	virtual bool DoOpenRecordForWrite_0097A7DB(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr);
 	virtual bool OpenRecordInternal_0097A7DB(cGZPersistResourceKey const &key, cIGZPersistDBRecord **outPtr, uint32_t mode);
@@ -348,11 +272,11 @@ private:
 	bool allowSuffix;
 	bool allowText;
 	char pad3F;
-	cExtMap_0097A7DB extMap;         // +0x40 (abs +0x44)
+	cExtMap extMap;         // +0x40 (abs +0x44)
 	tOpenRecordMap_0097A7DB recMap;  // +0x54 (abs +0x58)
 	bool changeDetect;      // +0x60 (abs +0x64)
 	uint32_t interval;      // +0x64 (abs +0x68)
-	cRZSyncObj_0097A7DB sync;        // +0x68 (abs +0x6C)
+	cRZSyncObj sync;        // +0x68 (abs +0x6C)
 	tRandomObj_0097A7DB random;      // +0x94 (abs +0x98)
 };
 

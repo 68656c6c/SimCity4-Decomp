@@ -10,57 +10,10 @@
 #include "cIGZString.h"
 #include "cIGZVariant.h"
 #include "cIGZSerializable.h"
-
-class cIGZIStream;
-class cIGZOStream;
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
 
 uint64_t __stdcall RZSwap64(uint64_t value);
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZSerializable &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() const = 0;
-	virtual void SetUserData(cIGZVariant *data) = 0;
-	virtual cIGZVariant *GetUserData() = 0;
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t bytes) = 0;
-	virtual bool GetSint8(int8_t &out) = 0;
-	virtual bool GetUint8(uint8_t &out) = 0;
-	virtual bool GetSint16(int16_t &out) = 0;
-	virtual bool GetUint16(uint16_t &out) = 0;
-	virtual bool GetSint32(int32_t &out) = 0;
-	virtual bool GetUint32(uint32_t &out) = 0;
-	virtual bool GetSint64(int64_t &out) = 0;
-	virtual bool GetUint64(uint64_t &out) = 0;
-	virtual bool GetFloat32(float &out) = 0;
-	virtual bool GetFloat64(double &out) = 0;
-	virtual bool GetRZCharStr(char *buffer, uint32_t size) = 0;
-	virtual bool GetGZStr(cIGZString &out) = 0;
-	virtual bool GetGZSerializable(cIGZSerializable &out) = 0;
-	virtual bool GetVoid(void *buffer, uint32_t size) = 0;
-	virtual bool GetError() const = 0;
-	virtual void SetUserData(cIGZVariant *data) = 0;
-	virtual cIGZVariant *GetUserData() = 0;
-};
 
 class cRZOStream : public cIGZOStream
 {

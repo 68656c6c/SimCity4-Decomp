@@ -31,7 +31,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -46,6 +45,12 @@ public:
 #include <string>
 #include <algorithm>
 #include <math.h>
+#include "cGridMap2A8.h"
+#include "cGridMatrixA.h"
+#include "cGridMatrixB.h"
+#include "cGridSet22C.h"
+#include "cGridSet25X.h"
+#include "cMember170.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinGrid_009A87DC (name from the Mac build symbols; interface ID 0xDAA6B9BE =
@@ -63,8 +68,6 @@ struct cBitFlags_009A87DC
 };
 
 // (members with destructors, as the grid's destructor shows them; each
-// destructor is a function of its own)
-struct cMember170_009A87DC { ~cMember170_009A87DC(); uint8_t d[0x1C]; int32_t selectionRule; int32_t maxSelection; };   // 0x00A6D837
 struct cSelCell_009A87DC { int32_t col, row; };
 struct cSelNode_009A87DC { cSelNode_009A87DC *next; cSelNode_009A87DC *prev; cSelCell_009A87DC cell; };
 struct cSelIter_009A87DC
@@ -92,33 +95,6 @@ struct cMember194_009A87DC
 };
 __forceinline int32_t SelDistance_009A87DC(cSelIter_009A87DC first, cSelIter_009A87DC last) { int32_t n = 0; while (first != last) { ++first; ++n; } return n; }
 __forceinline int32_t cMember194_009A87DC::size() { return SelDistance_009A87DC(begin(), end()); }
-   // 0x0096EDBC
-struct cGridSet22C_009A87DC { ~cGridSet22C_009A87DC(); uint8_t d[0xC]; };   // 0x009A8FBE
-struct cGridSet25X_009A87DC { ~cGridSet25X_009A87DC(); uint8_t d[0xC]; };   // 0x009A8FD5
-struct cGridMap2A8_009A87DC { ~cGridMap2A8_009A87DC(); uint8_t d[0xC]; };   // 0x00671290
-struct cGridRowsA_009A87DC { cGridRowsA_009A87DC(); ~cGridRowsA_009A87DC(); uint8_t d[0xC]; };   // 0x009AB80B (ctor 0x009AB992)
-struct cGridRowsB_009A87DC { ~cGridRowsB_009A87DC(); uint8_t d[0xC]; };   // 0x009AB822
-struct cGridMatrixA_009A87DC
-{
-	cGridMatrixA_009A87DC();   // 0x009ABB63
-	~cGridMatrixA_009A87DC() { Reset(); }
-	bool Reset();         // 0x009AB9AB
-	void ClearRows_009A87DC();     // 0x009AB5C1
-	cGridRowsA_009A87DC rows;
-	int32_t cellCount;
-	int32_t rowMin, rowMax, colMin, colMax;
-	bool fixed;
-};
-struct cGridMatrixB_009A87DC
-{
-	~cGridMatrixB_009A87DC() { Reset(); }
-	bool Reset();         // 0x009AB9C5
-	void ClearRows_009A87DC();     // 0x009AB5EA
-	cGridRowsB_009A87DC rows;
-	int32_t cellCount;
-	int32_t rowMin, rowMax, colMin, colMax;
-	bool fixed;
-};
 
 class cIGZCtlA_009A87DC : public cIGZUnknown
 {
@@ -493,24 +469,24 @@ protected:
 	cIGZUnknown * bitmap164;   // +0x164
 	cIGZUnknown * buffer168;   // +0x168
 	uint8_t pad16C[4];
-	cMember170_009A87DC m170;   // +0x170
+	cMember170 m170;   // +0x170
 	cMember194_009A87DC m194;   // +0x194
 	int32_t defaultTextAlignment;   // +0x198
-	cGridMatrixA_009A87DC m19C;   // +0x19C
-	cGridMatrixA_009A87DC m1C0;   // +0x1C0
-	cGridMatrixB_009A87DC m1E4;   // +0x1E4
+	cGridMatrixA m19C;   // +0x19C
+	cGridMatrixA m1C0;   // +0x1C0
+	cGridMatrixB m1E4;   // +0x1E4
 	cIGZFont * defaultFont;   // +0x208
 	uint32_t fontColors[6];   // +0x20C
 	uint8_t pad224[8];
-	cGridSet22C_009A87DC set22C;   // +0x22C
+	cGridSet22C set22C;   // +0x22C
 	int32_t lastKind;   // +0x238
 	int32_t lastCellA;   // +0x23C
 	int32_t lastCellB;   // +0x240
 	int32_t lastKind2;   // +0x244
 	int32_t lastCell2A;   // +0x248
 	int32_t lastCell2B;   // +0x24C
-	cGridSet25X_009A87DC set250;   // +0x250
-	cGridSet25X_009A87DC set25C;   // +0x25C
+	cGridSet25X set250;   // +0x250
+	cGridSet25X set25C;   // +0x25C
 	cIGZUnknown * extraObject;   // +0x268
 	cIGZUnknown * scrollBarV;   // +0x26C
 	cIGZUnknown * scrollBarH;   // +0x270
@@ -519,8 +495,8 @@ protected:
 	cRZRect scrollAreaV;   // +0x27C
 	cRZRect scrollAreaH;   // +0x28C
 	uint32_t soundIDs[3];   // +0x29C
-	cGridMap2A8_009A87DC m2A8;   // +0x2A8
-	cGridMap2A8_009A87DC m2B4;   // +0x2B4
+	cGridMap2A8 m2A8;   // +0x2A8
+	cGridMap2A8 m2B4;   // +0x2B4
 	cCellFormat_009A87DC cellFormat;   // +0x2C0
 };
 #pragma code_seg()

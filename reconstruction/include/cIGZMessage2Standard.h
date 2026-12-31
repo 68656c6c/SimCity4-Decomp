@@ -1,6 +1,7 @@
 #ifndef SC4_CIGZMESSAGE2STANDARD_H
 #define SC4_CIGZMESSAGE2STANDARD_H
 // cIGZMessage2Standard (IID 0x65297976): 37 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
+// The parameters of a command stand at +0x28 of the message (0x00929AD5 sets them).
 // The result of slot 35 is not the one of gzcom-dll: the program returns something else, or nothing.
 #include "cIGZMessage2.h"
 

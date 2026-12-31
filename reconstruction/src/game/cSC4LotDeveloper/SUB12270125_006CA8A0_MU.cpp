@@ -3,8 +3,7 @@
 #include "cISC4Lot.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
-
-struct cCellRect_006CA8A0 { int left, top, right, bottom; };
+#include "cCellRect.h"
 
 class cISC4LotBaseTextureOccupant_006CA8A0
 {
@@ -97,7 +96,7 @@ void cSC4LotDeveloper_006CA8A0::SetNormalLotBaseTexture(cISC4Lot *lot, cISC4LotC
 		}
 	}
 	std::vector<tTexture_006CA8A0> textures;
-	cCellRect_006CA8A0 bounds;
+	cCellRect bounds;
 	lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 	std::vector<cSC4LotConfigurationObject_006CA8A0> *objects = configuration->GetLotConfigurationObjectArray();
 	if (!objects)

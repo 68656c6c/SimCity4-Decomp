@@ -32,7 +32,7 @@ template <int O, class R, class A, class B, class C, class D, class E, class F, 
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H, class I, class J, class K> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f, G g, H h, I i, J j, K k) { return ((VT11<O, R, A, B, C, D, E, F, G, H, I, J, K> *)o)->s(a, b, c, d, e, f, g, h, i, j, k); }
 
 #include <vector>
-struct sStrB { char d[0x10]; void Init(); };   // 0x00578390
+#include "sStrB.h"
 struct UVec { unsigned *b, *e, *c; void push_back(unsigned *x); };   // 0x007EBD30
 struct TE;
 struct TE
@@ -64,26 +64,6 @@ struct cTEElem
 	char b0; int i4; int i8; char bc; int i10; sStrB s;
 	cTEElem();
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #pragma code_seg(".text$009BE9CE")
 cTEElem::cTEElem()

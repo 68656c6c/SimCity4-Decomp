@@ -11,6 +11,8 @@
 #include "cIGZMessageTarget.h"
 #include "cIGZMessageTarget2.h"
 #include "cISC4App.h"
+#include "cFileVersionInfo.h"
+#include "cIGZWinMessageTarget.h"
 
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
@@ -82,17 +84,6 @@ public:
 };
 cIGZInstallationInfo_00452360 *RZGetInstallationInfo_00452360();   // 0x00913D4E
 
-class cIGZWinMessageTarget_00452360 : public cIGZUnknown { public: virtual bool DoMessage(void *window, class cGZMessage &message) = 0; };
-
-class cFileVersionInfo_00452360
-{
-public:
-	cFileVersionInfo_00452360();              // 0x008915C1
-	~cFileVersionInfo_00452360();             // 0x008915EC
-	bool GetPath(cRZString *path);   // 0x0089173A
-private:
-	char pad_0x00[0x24];
-};
 class cRZCrashReporter_00452360
 {
 public:
@@ -147,7 +138,7 @@ public:
 	virtual void vfn_0x10_00452360(); virtual void vfn_0x14_00452360();
 	virtual bool PreFrameWorkInit();   // +0x18
 };
-class cSC4App_00452360 : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget_00452360, public cISC4App, public cSC4AppBase10_00452360,
+class cSC4App_00452360 : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget, public cISC4App, public cSC4AppBase10_00452360,
 	public cSC4AppBase14_00452360, public cGZApp_00452360
 {
 public:
@@ -201,7 +192,7 @@ bool cSC4App_00452360::PreFrameWorkInit()
 			RZGetFramework()->SetDebugLevel(2);
 	}
 
-	cFileVersionInfo_00452360 versionInfo;
+	cFileVersionInfo versionInfo;
 	cRZString executablePath;
 	versionInfo.GetPath(&executablePath);
 	RZPathDirectory_00452360(executablePath, mApplicationDirectory);

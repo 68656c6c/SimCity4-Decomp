@@ -27,14 +27,10 @@ struct cSvcP_008B62A0
 	operator T *() const { return p; }
 };
 #include <new>
+#include "cIMemSvc.h"
 void *RZSTLAlloc_008B62A0(uint32_t);
-struct cIMemSvc_008B62A0 : Fill<3>
-{
-	virtual void *Alloc(uint32_t n) = 0;   // 3
-	virtual void Free(void *p) = 0;        // 4
-};
-extern cIMemSvc_008B62A0 *gMemSvc8B2_008B62A0;  // 0x00B5C42C (name inferred)
-typedef cSvcP_008B62A0<cIMemSvc_008B62A0, 0x3ae4beab, 0x3ae4bea3> cMemSvcP_008B62A0;
+extern cIMemSvc *gMemSvc8B2_008B62A0;  // 0x00B5C42C (name inferred)
+typedef cSvcP_008B62A0<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP_008B62A0;
 
 __forceinline void FreeNode2_008B62A0(void *p)
 {

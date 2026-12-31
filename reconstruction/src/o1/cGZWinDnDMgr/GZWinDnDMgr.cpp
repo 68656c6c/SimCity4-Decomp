@@ -23,6 +23,8 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZCOM.h"
 #include "cIGZSystemService.h"
+#include "cRZSystemService.h"
+#include "cIGZWinDnDMgr.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -30,7 +32,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -114,51 +115,6 @@ struct cDragData
 	int32_t imageSel;     // +0x38
 	bool pending;         // +0x3C
 	uint32_t kind;        // +0x40
-};
-
-class cIGZWinDnDMgr : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool StartDrag(cDragData *data, bool pending) = 0;   // 5
-	virtual bool CancelDrag() = 0;   // 6
-	virtual bool Drop() = 0;   // 7
-	virtual bool IsDragging() = 0;   // 8
-	virtual cDragData *GetDragData() = 0;   // 9
-	virtual void SetDragData(cDragData *data) = 0;   // 10
-	virtual void CreateDragData(cDragData *out, uint32_t type, cVarMem &value, cIGZWin *source, uint32_t kind, int32_t x, int32_t y, cIGZBuffer *image, cIGZBuffer *mask) = 0;   // 11
-	virtual bool AddDropSourceProxyID(uint32_t id, cIGZWin *parent, bool add) = 0;   // 12
-	virtual bool AddDropSourceProxy(cIGZWin *win, bool add) = 0;   // 13
-};
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t id, int32_t priority);
-	cRZSystemService(uint32_t id, int32_t priority, int32_t tickPriority);   // 0x0091DDCF
-	virtual ~cRZSystemService();   // 0x0091DD53
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();   // 0x009297A0
-	virtual uint32_t Release();   // 0x0091DD89
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t unknown1);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
 };
 
 // (a window's window manager, slot 6: only the slots used here)

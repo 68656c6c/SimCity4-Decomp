@@ -1,20 +1,8 @@
 #include <list>
 #include "cRZTimer.h"
+#include "cS3DVector2.h"
 // Types as in the matched ProcessDelayedActions (004D9740) of the same class, which pops these records; the vector has
-// user-written copy members as the cS3DVector2_004D9A30 of the integrated 007AB130.
-struct cS3DVector2_004D9A30
-{
-	cS3DVector2_004D9A30() {}
-	cS3DVector2_004D9A30(const cS3DVector2_004D9A30 &other) { x = other.x; z = other.z; }
-	cS3DVector2_004D9A30 &operator=(const cS3DVector2_004D9A30 &other)
-	{
-		x = other.x;
-		z = other.z;
-		return *this;
-	}
-	float x, z;
-};
-struct sStrokeSegment_004D9A30 { unsigned time; cS3DVector2_004D9A30 from, to; };
+struct sStrokeSegment_004D9A30 { unsigned time; cS3DVector2 from, to; };
 struct cSC4ViewInputControlTerrainScrubber_004D9A30
 {
 	char pad_0x00[0x108];
@@ -22,10 +10,10 @@ struct cSC4ViewInputControlTerrainScrubber_004D9A30
 	int delay;                        // +0x120
 	int field_0x124;
 	std::list<sStrokeSegment_004D9A30> acts;   // +0x128
-	void AddStrokeSegment(const cS3DVector2_004D9A30 &from, const cS3DVector2_004D9A30 &to);
+	void AddStrokeSegment(const cS3DVector2 &from, const cS3DVector2 &to);
 };
 #pragma code_seg(".text$004D9A30")
-void cSC4ViewInputControlTerrainScrubber_004D9A30::AddStrokeSegment(const cS3DVector2_004D9A30 &from, const cS3DVector2_004D9A30 &to)
+void cSC4ViewInputControlTerrainScrubber_004D9A30::AddStrokeSegment(const cS3DVector2 &from, const cS3DVector2 &to)
 {
 	sStrokeSegment_004D9A30 act;
 	act.time = timer.GetElapsedTime() + delay;

@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E3130 { int t; std::string a; std::string b; float x, y, z; };
-extern std::vector<P_007E3130> DAT_00b4e3bc;
-struct K_007E3130 { K_007E3130(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E3130")
-K_007E3130::K_007E3130()
+template <> tPropertyDescription<kFloatProperties, 14>::tPropertyDescription()
 {
-    P_007E3130 e;
-    e.t = 0xe;
-    e.a = "kOpaqueUIAlphaValue";
-    e.x = 0.550000011920929f; e.y = 0; e.z = 0;
-    DAT_00b4e3bc.push_back(e);
+	tNumberProperty property;
+	property.id = 0xe;
+	property.name = "kOpaqueUIAlphaValue";
+	property.value.real = 0.550000011920929f;
+	property.field_0x20.real = 0;
+	property.field_0x24.real = 0;
+	gFloatProperties.push_back(property);
 }
 #pragma code_seg()

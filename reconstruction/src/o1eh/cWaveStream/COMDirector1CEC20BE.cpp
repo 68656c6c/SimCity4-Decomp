@@ -39,19 +39,6 @@ protected:
 	std::list<cIGZWin *> windows;    // +0x08
 };
 
-// the wave file stream (name inferred)
-class cWaveStream : public cIGZUnknown
-{
-public:
-	cWaveStream();   // 0x0094A4D8
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void SetName(const char *name);
-private:
-	uint8_t data[0x1104 - 4];
-};
-
 class cCOMDirector1CEC20BE : public cRZCOMDllDirector
 {
 public:

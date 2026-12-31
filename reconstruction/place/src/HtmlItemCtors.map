@@ -19,19 +19,19 @@ S ??_7cHtmlItem1E@@6B@ .rdata$00ACD850
 S ??_7cHtmlItem23@@6B@ .rdata$00ACD87C
 S ??_7cHtmlItem0F@@6B@ .rdata$00ACD8A8
 S ??_7cHtmlItem11@@6B@ .rdata$00ACD8D4
-R ??_7cHtmlItem@@6B@
-R ?Slot1@cHtmlItem@@UAEXPAV1@@Z
-R ?Slot2@cHtmlItem@@UAE_NXZ
-R ?Slot3@cHtmlItem@@UAEXPAUcHtmlCtx@@@Z
-R ?Slot4@cHtmlItem@@UAEXXZ
-R ?Slot5@cHtmlItem@@UAEXPAUcHtmlCtx@@@Z
-R ?IsLeaf@cHtmlItem@@UAE_NXZ
-R ?Slot8@cHtmlItem@@UAEXH@Z
-R ?Slot9@cHtmlItem@@UAEXH@Z
-R ?Slot10@cHtmlItem@@UAEXH@Z
-R ??_GcHtmlItem@@UAEPAXI@Z
-R ?Slot2@cHtmlContainer@@UAE_NXZ
-R ?Slot3@cHtmlItem0F@@UAEXPAUcHtmlCtx@@@Z
+R ??_7cHTMLElement@@6B@
+R ?Slot1@cHTMLElement@@UAEXPAV1@@Z
+R ?Slot2@cHTMLElement@@UAE_NXZ
+R ?Slot3@cHTMLElement@@UAEXPAUcHTMLDrawContext@@@Z
+R ?Slot4@cHTMLElement@@UAEXXZ
+R ?Slot5@cHTMLElement@@UAEXPAUcHTMLDrawContext@@@Z
+R ?IsLeaf@cHTMLElement@@UAE_NXZ
+R ?Slot8@cHTMLElement@@UAEXH@Z
+R ?Slot9@cHTMLElement@@UAEXH@Z
+R ?Slot10@cHTMLElement@@UAEXH@Z
+R ??_GcHTMLElement@@UAEPAXI@Z
+R ?Slot2@cHTMLContainerElement@@UAE_NXZ
+R ?Slot3@cHtmlItem0F@@UAEXPAUcHTMLDrawContext@@@Z
 R ??_GcHtmlItem16@@UAEPAXI@Z
 R ??_GcHtmlItem05@@UAEPAXI@Z
 R ??_GcHtmlItem1D@@UAEPAXI@Z

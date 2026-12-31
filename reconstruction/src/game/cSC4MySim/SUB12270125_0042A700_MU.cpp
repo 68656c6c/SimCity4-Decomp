@@ -6,6 +6,7 @@
 #include "cIGZFramework.h"
 #include "cISC4BuildingOccupant.h"
 #include "gzcom.h"
+#include "cISC4Occupant.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_0042A700 { cIGZAllocatorService *p; ~AllocHold_0042A700(); };   // 0x411870
@@ -45,8 +46,7 @@ public:
 template <class T, class U> inline bool operator==(const OccupantAlloc_0042A700<T> &, const OccupantAlloc_0042A700<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const OccupantAlloc_0042A700<T> &, const OccupantAlloc_0042A700<U> &) { return false; }
 
-struct cISC4Occupant_0042A700 : cIGZUnknown {};
-typedef std::list<cISC4Occupant_0042A700 *, OccupantAlloc_0042A700<cISC4Occupant_0042A700 *> > OccupantList_0042A700;
+typedef std::list<cISC4Occupant *, OccupantAlloc_0042A700<cISC4Occupant *> > OccupantList_0042A700;
 struct cISC4OccupantManager_0042A700
 {
 	virtual void vfn_0x0_0042A700(); virtual void vfn_0x4_0042A700(); virtual void vfn_0x8_0042A700(); virtual void vfn_0xc_0042A700(); virtual void vfn_0x10_0042A700(); virtual void vfn_0x14_0042A700(); virtual void vfn_0x18_0042A700(); virtual void vfn_0x1c_0042A700(); virtual void vfn_0x20_0042A700(); virtual void vfn_0x24_0042A700(); virtual void vfn_0x28_0042A700(); virtual void vfn_0x2c_0042A700(); virtual void vfn_0x30_0042A700(); virtual void vfn_0x34_0042A700(); virtual void vfn_0x38_0042A700(); virtual void vfn_0x3c_0042A700(); virtual void vfn_0x40_0042A700(); virtual void vfn_0x44_0042A700(); virtual void vfn_0x48_0042A700(); virtual void vfn_0x4c_0042A700(); virtual void vfn_0x50_0042A700(); virtual void vfn_0x54_0042A700(); virtual void vfn_0x58_0042A700(); virtual void vfn_0x5c_0042A700(); virtual void vfn_0x60_0042A700(); virtual void vfn_0x64_0042A700(); virtual void vfn_0x68_0042A700(); virtual void vfn_0x6c_0042A700(); virtual void vfn_0x70_0042A700(); virtual void vfn_0x74_0042A700(); virtual void vfn_0x78_0042A700(); virtual void vfn_0x7c_0042A700(); virtual void vfn_0x80(); virtual void vfn_0x84_0042A700(); virtual void vfn_0x88_0042A700(); virtual void vfn_0x8c_0042A700(); virtual void vfn_0x90_0042A700(); virtual void vfn_0x94_0042A700();
@@ -159,7 +159,7 @@ bool cSC4MySim_0042A700::FindNewResidence()
 		{
 			if (it == occupants.end())
 				it = occupants.begin();
-			cISC4Occupant_0042A700 *occupant = *it;   // read before the holder is cleared (0x0042A827, 0x0042A82F)
+			cISC4Occupant *occupant = *it;   // read before the holder is cleared (0x0042A827, 0x0042A82F)
 			cRZAutoRefCount<cISC4BuildingOccupant> candidate;
 			if (occupant->QueryInterface(0x87dda3a9, candidate.AsPPVoid()))
 			{

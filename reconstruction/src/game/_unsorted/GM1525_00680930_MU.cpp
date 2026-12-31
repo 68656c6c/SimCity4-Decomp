@@ -1,7 +1,7 @@
+#include "gzcom.h"
 //@@block 00680930
-struct Unk_680930_00680930 { virtual bool QueryInterface(unsigned, void **); virtual unsigned AddRef(); virtual unsigned Release(); };
 struct B_680930_00680930 { virtual void a0(); virtual void a1(); };
-struct D_680930_00680930 : B_680930_00680930, virtual Unk_680930_00680930 {};
+struct D_680930_00680930 : B_680930_00680930, virtual cIGZUnknown {};
 struct H_680930_00680930 {
     char pad_0xad[0x10];
     D_680930_00680930 *m;

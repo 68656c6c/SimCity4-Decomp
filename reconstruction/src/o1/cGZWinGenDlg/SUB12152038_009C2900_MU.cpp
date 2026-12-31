@@ -24,6 +24,7 @@
 #include "cIGZWinOptGrp.h"
 #include "cIGZWinScrollbar.h"
 #include "cIGZWinSpinner.h"
+#include "cIGZFontService.h"
 
 // ---- a panel window (name inferred): a cGZWin (+0) with an interface at +0xD8
 // that creates controls through the control manager (RZGetFontService_009C2900(), 0x913C72)
@@ -38,59 +39,7 @@ template <class T> __forceinline void SafeReleaseP_009C2900(T **pp)
 	}
 }
 
-class cIGZWinCtl_009C2900 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
-class cIGZWinBMP_009C2900 : public cIGZWinCtl_009C2900 {};
-class cIGZWinLineInput_009C2900 : public cIGZWinCtl_009C2900
-{
-public:
-	virtual bool SetFont(cIGZFont *font) = 0;   // slot 4
-};
-class cIGZWinLabel_009C2900 : public cIGZWinCtl_009C2900
-{
-public:
-	virtual void S4() = 0; virtual void S5_009C2900() = 0; virtual void S6_009C2900() = 0;
-	virtual bool SetWinTextFlag_009C2900(uint32_t flag, bool value) = 0;   // slot 7
-	virtual void S8() = 0; virtual void S9_009C2900() = 0; virtual void S10_009C2900() = 0;
-	virtual void S11_009C2900() = 0; virtual void S12() = 0; virtual void S13_009C2900() = 0;
-	virtual void S14_009C2900() = 0; virtual void S15_009C2900() = 0;
-	virtual bool SetBackgroundOpaque_009C2900(bool value) = 0;   // slot 16
-	virtual void S17_009C2900() = 0;
-	virtual bool SetFont(cIGZFont *font) = 0;   // slot 18
-	virtual void S19() = 0; virtual void S20() = 0;
-	virtual bool SetAlignment_009C2900(uint32_t alignment) = 0;   // slot 21
-};
-
-// the control manager (gzcom's cIGZWinCtrlMgr), under the name of the service getter
-class cIGZFontService_009C2900 : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual cIGZFont *SystemFont_009C2900(int32_t id) = 0;   // slot 5
-	virtual void SetSystemFont_009C2900(int32_t id, cIGZFont *font) = 0;
-	virtual cIGZBuffer *SystemBMP_009C2900(int32_t id) = 0;   // slot 7
-	virtual void SetSystemBMP_009C2900(int32_t id, cIGZBuffer *buffer) = 0;
-	virtual cIGZWinBtn *CreateButton5_009C2900(uint32_t id, cIGZString const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;   // 9
-	virtual cIGZWinBtn *CreateButton6_009C2900(uint32_t style, uint32_t id, cIGZString const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;
-	virtual cIGZWinBtn *CreateToggleButton_009C2900(uint32_t id, cIGZString const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;
-	virtual cIGZWinBtn *CreateRadioCheck_009C2900(uint32_t id, cIGZString const &caption, cIGZBuffer *image, const cRZRect *area, uint32_t key) = 0;
-	virtual cIGZWinLabel_009C2900 *CreateLabel_009C2900(uint32_t id, cIGZString const &caption) = 0;   // 13
-	virtual cIGZWinOptGrp *CreateOptGrp_009C2900(uint32_t id, cIGZString const &caption, const cRZRect *area) = 0;
-	virtual cIGZWinBMP_009C2900 *CreateWinBMP_009C2900(uint32_t id, cIGZBuffer *buffer, bool updateSize) = 0;   // 15
-	virtual cIGZWinSlider *CreateSlider_009C2900(uint32_t id, int32_t minValue, int32_t maxValue, int32_t value, int32_t direction) = 0;
-	virtual cIGZWinScrollbar *CreateScrollbar_009C2900(uint32_t id, int32_t minValue, int32_t maxValue, int32_t value, int32_t direction) = 0;
-	virtual cIGZWinSpinner *CreateSpinner_009C2900(uint32_t id, int32_t type, int32_t minValue, int32_t maxValue, int32_t step, int32_t value) = 0;
-	virtual cIGZWinLineInput_009C2900 *CreateLineInput_009C2900(uint32_t id, bool editable) = 0;   // 19
-	virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0; virtual void S23() = 0;
-	virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0; virtual void S27() = 0;
-	virtual void S28() = 0; virtual void S29() = 0; virtual void S30_009C2900() = 0; virtual void S31_009C2900() = 0;
-	virtual uint32_t DefaultColor1(int32_t id) = 0;   // slot 32
-};
-cIGZFontService_009C2900 *RZGetFontService_009C2900();   // 0x00913C72
+cIGZFontService *RZGetFontService_009C2900();   // 0x00913C72
 
 // objects created here (constructors in other files)
 class cIGZUnk_009C2900 : public cIGZUnknown
@@ -259,7 +208,7 @@ struct cStrTmp_009C2900
 #pragma code_seg(".text$009C2900")
 cIGZWin *cGZWinPanel_009C2900::AddCaptioned(const cRZRect *area, const cIGZString &caption)
 {
-	cIGZFontService_009C2900 *mgr = RZGetFontService_009C2900();
+	cIGZFontService *mgr = RZGetFontService_009C2900();
 	cClass231A1C58_009C2900 *p = new cClass231A1C58_009C2900(0x11FF);
 	p->SetArea(area->left, area->top, area->right, area->bottom);
 	p->SetCaption(caption);

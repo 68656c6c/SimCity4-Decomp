@@ -1,5 +1,6 @@
 #include "cISC4LineItem.h"
 #include "cISC4Occupant.h"
+#include "SC4Percentage.h"
 #define V1_6D52_006D5200(a) virtual void a();
 struct Sa_6D52_006D5200 { V1_6D52_006D5200(s0) V1_6D52_006D5200(s1) V1_6D52_006D5200(s2) V1_6D52_006D5200(s3) V1_6D52_006D5200(s4) virtual int Create(unsigned c, unsigned i, void *out); };
 struct Sb_6D52_006D5200 { V1_6D52_006D5200(a0) V1_6D52_006D5200(a1) V1_6D52_006D5200(a2) virtual void *Alloc(int n); virtual void Free(void *p); };
@@ -12,11 +13,6 @@ struct Nd_6D52_006D5200 { Nd_6D52_006D5200 *next, *prev; cISC4Occupant *val; };
 struct OccupantList_006D5200 { Nd_6D52_006D5200 *h; void remove(cISC4Occupant * const &v); };
 
 class cISCPropertyHolder;
-struct SC4Percentage
-{
-	float value;
-	SC4Percentage() : value(0) {}
-};
 class cISC4BudgetSimulator
 {
 public:

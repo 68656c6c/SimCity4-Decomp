@@ -2,6 +2,7 @@
 #include <vector>
 #include <algorithm>
 #include "cISC4Occupant.h"
+#include "SC4Percentage.h"
 // List allocator on the game's allocator service (allocate = 00413DD0, not inlined here).
 template <class T> struct ServiceAllocator_006F6610 {
     typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
@@ -19,9 +20,8 @@ template <class T> struct ServiceAllocator_006F6610 {
 };
 template <class T, class U> inline bool operator==(const ServiceAllocator_006F6610<T> &, const ServiceAllocator_006F6610<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ServiceAllocator_006F6610<T> &, const ServiceAllocator_006F6610<U> &) { return false; }
-struct SC4Percentage_006F6610 { float value; SC4Percentage_006F6610() : value(0) {} };
 struct ProtectionInfo_006F6610 { float x; float z; float radius; int peak; int edge; int field_0x14; };
-struct ModelKey_006F6610 { int instance; int field_0x04[6]; SC4Percentage_006F6610 variant; };
+struct ModelKey_006F6610 { int instance; int field_0x04[6]; SC4Percentage variant; };
 class cISCPropertyHolder;
 #define SLOT_006F6610(n) virtual void vfn_##n();
 #define SLOTS4_006F6610(n) SLOT_006F6610(n##0) SLOT_006F6610(n##1) SLOT_006F6610(n##2) SLOT_006F6610(n##3)

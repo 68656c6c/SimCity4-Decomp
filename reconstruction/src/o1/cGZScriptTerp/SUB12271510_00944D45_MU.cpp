@@ -11,6 +11,7 @@
 #include "gzcom.h"
 #include <new>
 #include "cRZString.h"
+#include "cChildVector.h"
 
 template <int N> struct Idx_00944D45 {};
 template <class B, int N> struct FillB_00944D45 : FillB_00944D45<B, N - 1> { virtual void f(Idx_00944D45<N>) = 0; };
@@ -57,17 +58,6 @@ struct cScopeVec_00944D45
 	void pop_back() { --finish; }
 	void PushBack_00944D45(cIScope_00944D45 *const &p);           // 0x008FF785
 	cIScope_00944D45 **Erase(cIScope_00944D45 **a, cIScope_00944D45 **b);   // 0x009A1ADD
-};
-struct cPair_00944D45 { uint32_t num; cIGZUnknown *var; };
-// a vector of pairs with a custom allocator (+0x10)
-struct cChildVector_00944D45
-{
-	cPair_00944D45 *start; cPair_00944D45 *finish; cPair_00944D45 *endOfStorage_00944D45; uint32_t pad0C; void *alloc; uint32_t pad14;
-	cChildVector_00944D45();                  // 0x00944A77
-	void Destroy();                  // 0x009446E4
-	void PushBack_00944D45(const cPair_00944D45 &p);   // 0x00944A48
-	void EraseRange_00944D45(cPair_00944D45 *first, cPair_00944D45 *last);   // 0x00944B4E
-	int size() const { return finish - start; }
 };
 SLOTU_00944D45(cIVarSet, 0xe0, void, (uint32_t))
 
@@ -125,7 +115,7 @@ protected:
 	char pad39_00944D45[3];
 	uint32_t number;            // +0x3C
 	cIGZUnknown *var;           // +0x40
-	cChildVector_00944D45 pairs;         // +0x44
+	cChildVector pairs;         // +0x44
 };
 
 #pragma code_seg(".text$00944D45")

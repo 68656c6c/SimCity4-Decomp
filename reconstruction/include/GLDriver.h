@@ -473,7 +473,7 @@ public:
 		return std::find(extensions.begin(), extensions.end(), name) != extensions.end();
 	}
 	void Unknown407990();
-	void InitDriver(int32_t modeIndex);
+	void InitViewport(int32_t modeIndex);
 	void SwapVertexColors(int32_t first, int32_t count);
 	void SetupTexCoordArrays();
 	void SwapVertexColors(int32_t count, uint32_t gdType, const void *indices);

@@ -1,4 +1,5 @@
 #include <vector>
+#include "tCellPoint.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 struct tColor_00632060
@@ -47,7 +48,6 @@ struct tNetworkElement_00632060                // 0x178 bytes
 };
 struct tElementTable_00632060 { char pad_0x00[0x30]; tNetworkElement_00632060 *elements; };
 struct tRowSpan_00632060 { int first, last, i0x8; };
-struct tCellPoint_00632060 { int x, z; };
 extern const int gFirstCorner_00632060[4];                                     // 0x00AA8970, by rotation
 void ShadeSlope_00632060(tNetworkTile_00632060 *tiles, int rows, int columns, float height, int mode);   // 0x0062E690
 class cNetworkTileBuilder_00632060             // TODO(layout): class not identified, only the members used here
@@ -57,7 +57,7 @@ public:
 	char pad_0x00[0x54];
 	tRowSpan_00632060 *rows;                   // +0x54
 	char pad_0x58[8];
-	tCellPoint_00632060 *cells;                // +0x60
+	tCellPoint *cells;                // +0x60
 	char pad_0x64[0x18];
 	int direction;                    // +0x7c
 	char pad_0x80[0x358 - 0x80];

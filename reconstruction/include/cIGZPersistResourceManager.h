@@ -53,7 +53,7 @@ public:
 	virtual uint32_t GetSegmentCount() = 0;
 	virtual cIGZPersistDBSegment *GetSegmentByIndex(uint32_t unknown1) = 0;
 	virtual uint32_t EnumerateDBSegments(cIGZPersistDBSegment **unknown1, uint32_t *unknown2) = 0;   // slot 36
-	virtual void EnumerateDBSegments(EnumerateDBSegmentsCallback *pCallback, cIGZPersistDBSegment *unknown2) = 0;   // slot 35
+	virtual void EnumerateDBSegments(EnumerateDBSegmentsCallback pCallback, void *pContext) = 0;   // slot 35
 	virtual bool OpenDBRecord(const cGZPersistResourceKey &key, cIGZPersistDBRecord **unknown2, bool unknown3) = 0;
 	virtual bool CloseDBRecord(const cGZPersistResourceKey &key, cIGZPersistDBRecord **unknown2) = 0;
 	virtual bool AddCacheStrategy(cIGZPersistCacheStrategy *cacheStrategy) = 0;

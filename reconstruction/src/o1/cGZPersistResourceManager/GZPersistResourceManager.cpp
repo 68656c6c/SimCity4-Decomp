@@ -19,48 +19,12 @@
 #include "cIGZPersistDBSegment.h"
 #include "cIGZPersistResource.h"
 #include "cIGZPersistResourceFactory.h"
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(int32_t totalTickFrames);
-	virtual bool OnIdle(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
-};
+#include "cRZSystemService.h"
+#include "cIGZPersistResourceKeyFilter.h"
+#include "cIGZPersistCacheStrategy.h"
+#include "tFactoryIterator.h"
+#include "tFactoryTable.h"
+#include "tTypeTable.h"
 
 class cIGZPersistResourceKeyList : public cIGZUnknown
 {
@@ -75,12 +39,6 @@ public:
 	virtual bool IsPresent(const cGZPersistResourceKey &key) = 0;
 	virtual uint32_t Size() const = 0;
 	virtual const cGZPersistResourceKey &GetKey(uint32_t index) const = 0;
-};
-
-class cIGZPersistResourceKeyFilter : public cIGZUnknown
-{
-public:
-	virtual bool IsKeyIncluded(const cGZPersistResourceKey &key) = 0;
 };
 
 class cGZPersistResourceKeyFilter : public cIGZPersistResourceKeyFilter
@@ -141,27 +99,6 @@ protected:
 	ResourceKeyDeque keys;   // +0x18
 };
 
-class cIGZPersistCacheStrategy : public cIGZUnknown
-{
-public:
-	virtual void Init() = 0;
-	virtual void Shutdown() = 0;
-	virtual void SetKeyFilter(cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual cIGZPersistResourceKeyFilter *GetKeyFilter() = 0;
-	virtual bool GetResource(cGZPersistResourceKey const &key, cIGZPersistResource **outPtr) = 0;
-	virtual bool CacheResource(cGZPersistResourceKey const &key, cIGZPersistResource &resource) = 0;
-	virtual bool UncacheResource(cGZPersistResourceKey const &key) = 0;
-	virtual bool HasCachedResource(cGZPersistResourceKey const &key) = 0;
-	virtual bool CanCacheResource(cGZPersistResourceKey const &key) = 0;
-	virtual uint32_t GetCachedResourceList(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter) = 0;
-	virtual uint32_t GetCachedResourceListForType(cIGZPersistResourceKeyList *list, uint32_t type) = 0;
-	virtual bool OnIdle(uint32_t elapsed) = 0;
-	virtual bool IsGarbageCollectionActive() = 0;
-	virtual void SetGarbageCollectionActive(bool active) = 0;
-	virtual bool ForceGarbageCollection() = 0;
-	virtual void FlushCache() = 0;
-};
-
 class cIGZPersistResourceManager : public cIGZUnknown
 {
 public:
@@ -218,31 +155,6 @@ struct tFactoryNode
 	uint32_t value;       // +0x08
 };
 
-struct tFactoryIterator
-{
-	tFactoryNode *node;
-	void *table;
-	tFactoryIterator() {}
-	void Increment();   // 0x00969127
-};
-
-class tTypeTable
-{
-public:
-	tFactoryNode *Find(const uint32_t &type);   // 0x0058EFE0
-	uint32_t storage[5];
-};
-
-class tFactoryTable
-{
-public:
-	tFactoryNode *Find(const uint32_t &id);   // 0x00968CD9
-	tFactoryIterator begin();                 // 0x0097C081
-	void Clear();                             // 0x0097C1A2
-	uint32_t storage[4];
-	uint32_t count;                           // +0x10
-};
-
 class cGZPersistResourceManager : public cIGZPersistResourceManager, public cRZSystemService
 {
 public:
@@ -251,7 +163,7 @@ public:
 	virtual uint32_t Release();
 
 	virtual bool Shutdown();
-	virtual bool OnIdle(int32_t totalIdleFrames);
+	virtual bool OnIdle(uint32_t totalIdleFrames);
 
 	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2);
 	virtual bool GetPrivateResource(const cGZPersistResourceKey &key, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2);
@@ -913,7 +825,7 @@ cIGZPersistResourceFactory *cGZPersistResourceManager::GetFactoryByIndex(uint32_
 // (the result is never initialised before the |= below; the original has
 // the same defect)
 #pragma code_seg(".text$0097356D")
-bool cGZPersistResourceManager::OnIdle(int32_t totalIdleFrames)
+bool cGZPersistResourceManager::OnIdle(uint32_t totalIdleFrames)
 {
 	cRZCriticalSectionHolder lock(createLock);
 	bool result;

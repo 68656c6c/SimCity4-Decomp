@@ -6,13 +6,7 @@
 #include <string.h>
 #include "gzcom.h"
 #include "cIGZPersistDBSerialRecord.h"
-
-struct cGZPersistResourceKey
-{
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
+#include "cGZPersistResourceImpl.h"
 
 struct tFmt_0097DDAB
 {
@@ -48,29 +42,6 @@ public:
 	virtual void SetSurface(tSurf_0097DDAB *s) = 0;        // +0x2C
 	virtual bool IsCursor() = 0;                  // +0x30
 	virtual tSurf_0097DDAB *GetSurface() = 0;              // +0x34
-};
-
-class cGZPersistResourceImpl_0097DDAB : public cIGZUnknown
-{
-public:
-	cGZPersistResourceImpl_0097DDAB();    // 0x00975633
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);   // 0x00975395
-	virtual uint32_t AddRef();                                   // 0x009753B7
-	virtual uint32_t Release();                                  // 0x009753C5
-	virtual void GetKey_0097DDAB(cGZPersistResourceKey *key);             // 0x009753EA
-	virtual bool SetKey_0097DDAB(const cGZPersistResourceKey &key);       // 0x00975402
-	virtual bool Unused05();
-	virtual bool Unused06();
-	virtual bool Unused07();
-	virtual bool Unused08();
-	virtual bool Unused09();
-	virtual bool SetInstance_0097DDAB(uint32_t instance);                 // 0x0097541C
-	virtual bool Unused11();
-	virtual ~cGZPersistResourceImpl_0097DDAB();   // 0x0097538E
-
-	uint32_t refCount;      // +4
-	uint32_t field8;                 // +8
-	cGZPersistResourceKey key;       // +0xC
 };
 
 class cGZCOMFwk_0097DDAB
@@ -112,7 +83,7 @@ public:
 	virtual int Load(cIGZPersistDBSerialRecord *rec) = 0;          // +0x18
 };
 
-class cGZCursorConv_0097DDAB : public cGZPersistResourceImpl_0097DDAB, public cIGZImgConv3_0097DDAB
+class cGZCursorConv_0097DDAB : public cGZPersistResourceImpl, public cIGZImgConv3_0097DDAB
 {
 public:
 	cGZCursorConv_0097DDAB();                  // 0x0097E1D5

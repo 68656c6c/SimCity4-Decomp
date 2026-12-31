@@ -4,16 +4,9 @@
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4MySim.h"
+#include "cSLString.h"
 
 #define V4_004293B0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
-
-class cSLString_004293B0 : public cRZString
-{
-public:
-    cSLString_004293B0(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-private:
-    uint32_t mType, mGroup, mInstance;
-};
 
 extern float gZero_004293B0;                                // 0x00B20E08
 
@@ -124,8 +117,8 @@ void cSC4MySim_004293B0::Find()
         if (mHasLeft)
         {
             cRZString name(GetName_004293B0());
-            cSLString_004293B0 titleFormat_004293B0(0xea231e96, 0x2a7877e7, true);
-            cSLString_004293B0 textFormat_004293B0(0xea231e96, 0x0a7877f2, true);
+            cSLString titleFormat_004293B0(0xea231e96, 0x2a7877e7, true);
+            cSLString textFormat_004293B0(0xea231e96, 0x0a7877f2, true);
             cRZString title;
             cRZString text;
             title.Sprintf(titleFormat_004293B0.c_str(), name.c_str());

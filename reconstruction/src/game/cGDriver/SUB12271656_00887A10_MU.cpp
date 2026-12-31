@@ -4,15 +4,9 @@
 #include "GLDriver.h"
 #include "cRZAutoRefCount.h"
 #include <windows.h>
+#include "IUnknownStd.h"
 
 #define SC4_ASSERT_00887A10(name, c) typedef char sc4_assert_##name[(c) ? 1 : -1]
-
-struct IUnknownStd_00887A10
-{
-	virtual long __stdcall QueryInterface(const void *iid, void **out) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-};
 
 namespace nSGLDX7
 {
@@ -25,11 +19,11 @@ struct D3DVIEWPORT7_00887A10 { uint32_t x, y, width, height; float minZ, maxZ; }
 struct D3DMATRIX_00887A10 { float m[4][4]; };
 extern const D3DMATRIX_00887A10 kIdentityMatrix_00887A10;   // 0x00AC4B08
 
-class IDirectDraw7_00887A10 : public IUnknownStd_00887A10 {};
-class IDirect3D7_00887A10 : public IUnknownStd_00887A10 {};
-class IDirectDrawSurface7_00887A10 : public IUnknownStd_00887A10 {};
+class IDirectDraw7_00887A10 : public IUnknownStd {};
+class IDirect3D7_00887A10 : public IUnknownStd {};
+class IDirectDrawSurface7_00887A10 : public IUnknownStd {};
 // IDirect3DDevice7_00887A10 (slots as in the DirectX 7 SDK, as far as used here)
-class IDirect3DDevice7_00887A10 : public IUnknownStd_00887A10
+class IDirect3DDevice7_00887A10 : public IUnknownStd
 {
 public:
 	virtual long __stdcall GetCaps_00887A10(void *) = 0;
@@ -65,8 +59,8 @@ public:
 class cComPtr_00887A10
 {
 public:
-	cComPtr_00887A10 &Assign(IUnknownStd_00887A10 *other);   // 0x00886EF0
-	IUnknownStd_00887A10 *ptr;
+	cComPtr_00887A10 &Assign(IUnknownStd *other);   // 0x00886EF0
+	IUnknownStd *ptr;
 };
 template <class T> class cComRef_00887A10 : public cComPtr_00887A10
 {
@@ -78,7 +72,7 @@ public:
 	{
 		if (ptr)
 		{
-			IUnknownStd_00887A10 *old = ptr;
+			IUnknownStd *old = ptr;
 			ptr = 0;
 			old->Release();
 		}

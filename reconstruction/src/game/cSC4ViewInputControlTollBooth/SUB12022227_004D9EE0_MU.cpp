@@ -3,6 +3,7 @@
 #include "cGZPersistResourceKey.h"
 #include "cS3DVector3.h"
 #include "cISC4LotConfigurationManager.h"
+#include "cISTETerrain.h"
 
 extern float kInvalidCoordinate;   // 0xB2192C
 struct cS3DTransform
@@ -40,11 +41,6 @@ struct cISC4City
 	virtual bool PositionToCell(float x, float z, int *cellX, int *cellZ);     // +0x17c
 	virtual void vfn_0x180();
 	virtual bool CellCenterToPosition(int cellX, int cellZ, float *x, float *z);   // +0x184
-};
-struct cISTETerrain
-{
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual float GetAltitude(float x, float z);   // +0x34
 };
 struct cISC4Effect : cIGZUnknown
 {

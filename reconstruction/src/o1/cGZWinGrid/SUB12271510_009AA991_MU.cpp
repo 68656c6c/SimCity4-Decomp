@@ -16,6 +16,13 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "cIGZFont.h"
+#include "cGridMap2A8.h"
+#include "cGridMatrixA.h"
+#include "cGridMatrixB.h"
+#include "cGridSet22C.h"
+#include "cGridSet25X.h"
+#include "cMember170.h"
+#include "cMember194.h"
 
 #pragma warning(disable: 4716)
 
@@ -31,37 +38,6 @@ struct cBitFlags_009AA991
 	operator uint32_t() const { return value; }
 	cBitFlags_009AA991 &operator=(uint32_t v) { value = v; return *this; }
 	void Toggle_009AA991(uint32_t bit) { value = (value & bit) ? (value & ~bit) : (value | bit); }
-};
-
-// (members with destructors, as the grid's destructor shows them; each
-// destructor is a function of its own)
-struct cMember170_009AA991 { ~cMember170_009AA991(); uint8_t d[0x24]; };   // 0x00A6D837
-struct cMember194_009AA991 { ~cMember194_009AA991(); uint8_t d[4]; };   // 0x0096EDBC
-struct cGridSet22C_009AA991 { ~cGridSet22C_009AA991(); uint8_t d[0xC]; };   // 0x009A8FBE
-struct cGridSet25X_009AA991 { ~cGridSet25X_009AA991(); uint8_t d[0xC]; };   // 0x009A8FD5
-struct cGridMap2A8_009AA991 { ~cGridMap2A8_009AA991(); uint8_t d[0xC]; };   // 0x00671290
-struct cGridRowsA_009AA991 { cGridRowsA_009AA991(); ~cGridRowsA_009AA991(); uint8_t d[0xC]; };   // 0x009AB80B (ctor 0x009AB992)
-struct cGridRowsB_009AA991 { ~cGridRowsB_009AA991(); uint8_t d[0xC]; };   // 0x009AB822
-struct cGridMatrixA_009AA991
-{
-	cGridMatrixA_009AA991();   // 0x009ABB63
-	~cGridMatrixA_009AA991() { Reset(); }
-	bool Reset();         // 0x009AB9AB
-	void ClearRows_009AA991();     // 0x009AB5C1
-	cGridRowsA_009AA991 rows;
-	int32_t cellCount;
-	int32_t rowMin, rowMax, colMin, colMax;
-	bool fixed;
-};
-struct cGridMatrixB_009AA991
-{
-	~cGridMatrixB_009AA991() { Reset(); }
-	bool Reset();         // 0x009AB9C5
-	void ClearRows_009AA991();     // 0x009AB5EA
-	cGridRowsB_009AA991 rows;
-	int32_t cellCount;
-	int32_t rowMin, rowMax, colMin, colMax;
-	bool fixed;
 };
 
 // (the nine-word cell format a grid keeps as its default: the font first)
@@ -432,24 +408,24 @@ protected:
 	cIGZUnknown * bitmap164;   // +0x164
 	cIGZUnknown * buffer168;   // +0x168
 	uint8_t pad16C[4];
-	cMember170_009AA991 m170;   // +0x170
-	cMember194_009AA991 m194;   // +0x194
+	cMember170 m170;   // +0x170
+	cMember194 m194;   // +0x194
 	int32_t defaultTextAlignment;   // +0x198
-	cGridMatrixA_009AA991 m19C;   // +0x19C
-	cGridMatrixA_009AA991 m1C0;   // +0x1C0
-	cGridMatrixB_009AA991 m1E4;   // +0x1E4
+	cGridMatrixA m19C;   // +0x19C
+	cGridMatrixA m1C0;   // +0x1C0
+	cGridMatrixB m1E4;   // +0x1E4
 	cIGZFont * defaultFont;   // +0x208
 	uint32_t fontColors[6];   // +0x20C
 	uint8_t pad224[8];
-	cGridSet22C_009AA991 set22C;   // +0x22C
+	cGridSet22C set22C;   // +0x22C
 	int32_t lastKind;   // +0x238
 	int32_t lastCellA;   // +0x23C
 	int32_t lastCellB;   // +0x240
 	int32_t lastKind2;   // +0x244
 	int32_t lastCell2A;   // +0x248
 	int32_t lastCell2B;   // +0x24C
-	cGridSet25X_009AA991 set250;   // +0x250
-	cGridSet25X_009AA991 set25C;   // +0x25C
+	cGridSet25X set250;   // +0x250
+	cGridSet25X set25C;   // +0x25C
 	cIGZUnknown * extraObject;   // +0x268
 	cIGZUnknown * scrollBarV;   // +0x26C
 	cIGZUnknown * scrollBarH;   // +0x270
@@ -458,8 +434,8 @@ protected:
 	cRZRect scrollAreaV;   // +0x27C
 	cRZRect scrollAreaH;   // +0x28C
 	uint32_t soundIDs[3];   // +0x29C
-	cGridMap2A8_009AA991 m2A8;   // +0x2A8
-	cGridMap2A8_009AA991 m2B4;   // +0x2B4
+	cGridMap2A8 m2A8;   // +0x2A8
+	cGridMap2A8 m2B4;   // +0x2B4
 	cCellFormat_009AA991 cellFormat;   // +0x2C0
 };
 #pragma code_seg()

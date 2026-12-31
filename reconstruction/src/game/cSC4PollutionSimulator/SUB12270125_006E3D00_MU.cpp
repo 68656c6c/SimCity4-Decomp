@@ -5,6 +5,7 @@
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
 #include "cISC4Occupant.h"
+#include "SC4Percentage.h"
 
 class cISCPropertyHolder;
 typedef std::list<cISC4Occupant *> tOccupantList_006E3D00;
@@ -20,14 +21,7 @@ public:
 };
 extern cISC4City *g_city_006E3D00_006E3D00;
 extern cISC4LotManager *g_lots_006E3D00_006E3D00;
-// one-float class: keeps a slot of its own beside the temporary of the unsigned conversion
-struct SC4Percentage_006E3D00
-{
-	float value;
-	SC4Percentage_006E3D00(float v) : value(v) {}
-	operator float() const { return value; }
-};
-extern SC4Percentage_006E3D00 g_defRatio_006E3D00_006E3D00;
+extern SC4Percentage g_defRatio_006E3D00_006E3D00;
 #pragma pack(push, 4)
 class cSC4OccupantAger_006E3D00 {
 public:
@@ -63,7 +57,7 @@ void cSC4OccupantAger_006E3D00::AgeOccupantList(tOccupantList_006E3D00 *list, in
         cISCPropertyHolder *h = occ->AsPropertyHolder();
         unsigned int cells = 0;
         int count = 0;
-        SC4Percentage_006E3D00 ratio = g_defRatio_006E3D00_006E3D00;
+        SC4Percentage ratio = g_defRatio_006E3D00_006E3D00;
         float value = 0.0f;
         float rate = 0.0f;
         float loThresh = 99.0f;

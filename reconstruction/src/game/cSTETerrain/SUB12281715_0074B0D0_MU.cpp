@@ -3,6 +3,7 @@
 #include <map>
 #include <hash_set>
 #include "sc4_asm.h"
+#include "tCellRect.h"
 
 typedef unsigned int uint32_t;
 
@@ -17,11 +18,6 @@ struct tVertex_0074B0D0
 {
 	float height;
 	char pad_0x04[0x24 - 4];
-};
-
-struct tCellRect_0074B0D0
-{
-	int left, top, right, bottom;
 };
 
 typedef std::map<uint32_t, float> tHeightMap_0074B0D0;
@@ -54,7 +50,7 @@ void cSTETerrain_0074B0D0::ComputeCellsAndVertsAffectedByReconcilliation(const t
 		uint32_t z = index / mVertexCountX;
 		int radius = RoundToInt(gReconcileCurve_0074B0D0.GetOutputValue(fabsf(it->second - mVertices[index].height)));
 
-		tCellRect_0074B0D0 vertexRect;
+		tCellRect vertexRect;
 		vertexRect.left = x - radius;
 		if (vertexRect.left < 0)
 			vertexRect.left = 0;
@@ -68,7 +64,7 @@ void cSTETerrain_0074B0D0::ComputeCellsAndVertsAffectedByReconcilliation(const t
 		if (vertexRect.bottom > mCellCountZ)
 			vertexRect.bottom = mCellCountZ;
 
-		tCellRect_0074B0D0 cellRect = vertexRect;
+		tCellRect cellRect = vertexRect;
 		if (cellRect.left > 0)
 			cellRect.left--;
 		if (cellRect.right > mLastCellX)

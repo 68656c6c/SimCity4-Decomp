@@ -1,28 +1,22 @@
 #include <map>
+#include "gzcom.h"
 
-class cIUnknown_006AA480
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
 
 struct tAutoPtr_006AA480
 {
 	void Reset()
 	{
-		cIUnknown_006AA480 *old = object;
+		cIGZUnknown *old = object;
 		if (old)
 		{
 			object = 0;
 			old->Release();
 		}
 	}
-	cIUnknown_006AA480 *object;
+	cIGZUnknown *object;
 };
 
-class cEffect_006AA480 : public cIUnknown_006AA480
+class cEffect_006AA480 : public cIGZUnknown
 {
 public:
 	void Stop()

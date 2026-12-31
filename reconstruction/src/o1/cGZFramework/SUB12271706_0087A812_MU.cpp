@@ -16,13 +16,11 @@
 #include "cIGZIStream.h"
 #include "cIGZOStream.h"
 #include "cIGZSystemService.h"
+#include "cRZCOMDllDirector.h"
 
 class cIGZApp_0087A812;
 class cIGZCOM;
 class cIGZDebugStream_0087A812;
-class cIGZFrameworkHooks : public cIGZUnknown
-{
-};
 class cIGZUnknownEnumerator_0087A812;
 class cRZCmdLine_0087A812;
 class cRZExceptionNotification_0087A812;

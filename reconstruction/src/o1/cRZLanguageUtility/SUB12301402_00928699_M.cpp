@@ -9,45 +9,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cRZLanguageUtility
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool GetDayName(uint8_t dayOfWeek, cIGZString& outString);
-	virtual bool GetAbbrDayName(uint8_t dayOfWeek, cIGZString& outString);
-	virtual bool GetMonthName(uint8_t month, cIGZString& outString);
-	virtual bool GetAbbrMonthName(uint8_t month, cIGZString& outString);
-	virtual bool MakeTimeString(int32_t hour, int32_t minute, int32_t second, cIGZString& outString);
-	virtual bool MakeDateString(int32_t month, int32_t day, uint32_t year, cIGZString& outString, uint32_t dateFormat);
-	virtual bool GetCurrencySymbol(cIGZString& outString);
-	virtual bool DoesCurrencySymbolPrecedeAmount();
-	virtual bool IsSpaceBetweenCurrencySymbolAndAmount();
-	virtual bool GetThousandSeparator(cIGZString& outString);
-	virtual bool GetDecimalSeparator(cIGZString& outString);
-	virtual bool MakeMoneyString(int64_t value, cIGZString& outString, cIGZString const* currencySymbol);
-	virtual bool MakeFormattedMoneyString(double value, cIGZString& outString, cIGZString const& format, cIGZString const* currencySymbol);
-	virtual bool MakeNumberString(int64_t value, cIGZString& outString);
-
-	__forceinline void LoadCurrencySymbol(cIGZString &dst, cIGZString const *currencySymbol)
-	{
-		if (currencySymbol)
-			dst = *currencySymbol;
-		else
-			GetCurrencySymbol(dst);
-	}
-
-protected:
-	uint32_t refCount;      // +0x04
-	uint32_t language;      // +0x08
-	uint32_t country;       // +0x0C
-	uint8_t initialized;    // +0x10
-	cRZString space;        // +0x14 (non-breaking space between symbol and amount)
-};
+#include "cRZLanguageUtility.h"
 
 #pragma code_seg(".text$00928699")
 bool cRZLanguageUtility::MakeDateString(int32_t month, int32_t day, uint32_t year, cIGZString &outString, uint32_t dateFormat)

@@ -16,44 +16,18 @@
 #include "cIGZApp.h"
 #include "cIGZCOM.h"
 #include "cIGZIStream.h"
+#include "cIGZSystemService.h"
+#include "cRZCOMDllDirector.h"
+#include "cIGZCmdLine.h"
+#include "cIGZOStream.h"
 // (cRZAutoRefCount.h, with the copy constructor the original has)
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 
 class cIGZDebugStream;
-class cIGZFrameworkHooks : public cIGZUnknown
-{
-public:
-	virtual bool PreFrameworkInit() = 0;
-	virtual bool PreAppInit() = 0;
-	virtual bool PostAppInit() = 0;
-	virtual bool PreAppShutdown() = 0;
-	virtual bool PostAppShutdown() = 0;
-	virtual bool PostSystemServiceShutdown() = 0;
-	virtual bool AbortiveQuit() = 0;
-	virtual bool OnInstall() = 0;
-};
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() { return 0; }
-};
 class cIGZUnknownEnumerator;
 class cRZCmdLine;
 class cRZExceptionNotification;
-
-class cIGZOStream : public cIGZUnknown
-{
-};
 
 enum FrameworkState
 {
@@ -267,11 +241,6 @@ protected:
 	int exitCode;                          // +0x144
 	HINSTANCE windowsInstance;             // +0x148
 	HWND mainHwnd;                         // +0x14C
-};
-
-// (the copy assignment is the implicit one, out of line at 0x0087AEA8)
-class cIGZCmdLine : public cIGZUnknown
-{
 };
 
 class cRZCmdLine : public cIGZCmdLine

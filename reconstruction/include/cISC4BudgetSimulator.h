@@ -11,7 +11,7 @@ class cIGZString;
 class cISC4DepartmentBudget;
 class cISC4LineItem;
 class cISCPropertyHolder;
-class SC4Percentage;
+struct SC4Percentage;
 
 class cISC4BudgetSimulator : public cIGZUnknown
 {

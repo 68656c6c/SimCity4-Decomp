@@ -6,6 +6,8 @@
 #include "cISC4FloraSimulator.h"
 #include "cISC4NetworkOccupant.h"
 #include "gzcom.h"
+#include "cISC4OccupantManager.h"
+#include "cISC4PropManager.h"
 struct cISC4Occupant : cIGZUnknown
 {
 	virtual void vfn_0x0c_004691F0();
@@ -36,17 +38,7 @@ struct cISC4LotManager_004691F0
 	virtual void vfn_0x00_004691F0(); virtual void vfn_0x04_004691F0(); virtual void vfn_0x08_004691F0(); virtual void vfn_0x0c_004691F0(); virtual void vfn_0x10(); virtual void vfn_0x14_004691F0(); virtual void vfn_0x18(); virtual void vfn_0x1c_004691F0(); virtual void vfn_0x20_004691F0(); virtual void vfn_0x24_004691F0();
 	virtual __int64 GetDemolitionCost(cSC4BaseOccupant_004691F0 *occupant, bool value);   // +0x28
 };
-struct cISC4OccupantManager_004691F0
-{
-	virtual void vfn_0x00_004691F0(); virtual void vfn_0x04_004691F0(); virtual void vfn_0x08_004691F0(); virtual void vfn_0x0c_004691F0(); virtual void vfn_0x10(); virtual void vfn_0x14_004691F0(); virtual void vfn_0x18(); virtual void vfn_0x1c_004691F0(); virtual void vfn_0x20_004691F0(); virtual void vfn_0x24_004691F0(); virtual void vfn_0x28_004691F0(); virtual void vfn_0x2c_004691F0(); virtual void vfn_0x30_004691F0(); virtual void vfn_0x34_004691F0(); virtual void vfn_0x38_004691F0(); virtual void vfn_0x3c_004691F0(); virtual void vfn_0x40_004691F0(); virtual void vfn_0x44_004691F0(); virtual void vfn_0x48_004691F0(); virtual void vfn_0x4c_004691F0(); virtual void vfn_0x50_004691F0();
-	virtual bool RemoveOccupant(cISC4Occupant *occupant, int a, int b);   // +0x54
-};
-struct cISC4PropManager_004691F0
-{
-	virtual void vfn_0x00_004691F0(); virtual void vfn_0x04_004691F0(); virtual void vfn_0x08_004691F0(); virtual void vfn_0x0c_004691F0(); virtual void vfn_0x10(); virtual void vfn_0x14_004691F0(); virtual void vfn_0x18(); virtual void vfn_0x1c_004691F0(); virtual void vfn_0x20_004691F0(); virtual void vfn_0x24_004691F0(); virtual void vfn_0x28_004691F0(); virtual void vfn_0x2c_004691F0(); virtual void vfn_0x30_004691F0(); virtual void vfn_0x34_004691F0(); virtual void vfn_0x38_004691F0(); virtual void vfn_0x3c_004691F0(); virtual void vfn_0x40_004691F0(); virtual void vfn_0x44_004691F0(); virtual void vfn_0x48_004691F0(); virtual void vfn_0x4c_004691F0(); virtual void vfn_0x50_004691F0(); virtual void vfn_0x54_004691F0(); virtual void vfn_0x58_004691F0(); virtual void vfn_0x5c_004691F0(); virtual void vfn_0x60_004691F0(); virtual void vfn_0x64_004691F0(); virtual void vfn_0x68_004691F0(); virtual void vfn_0x6c_004691F0(); virtual void vfn_0x70_004691F0();
-	virtual bool RemovePropA(cISC4Occupant *occupant);   // +0x74
-};
-extern cISC4PropManager_004691F0 *gPropManager_004691F0;    // 0xB43D10
+extern cISC4PropManager *gPropManager_004691F0;    // 0xB43D10
 typedef std::vector<cRZAutoRefCount<cISC4Occupant> > OccupantVector_004691F0;
 typedef std::set<cRZAutoRefCount<cISC4Occupant> > OccupantSet_004691F0;
 struct OccupantList_004691F0 { void push_back(cISC4Occupant *const &occupant); };   // 0x467B50
@@ -55,7 +47,7 @@ struct cSC4Demolition_004691F0
 	char pad_0x00[0x20];
 	cISC4City *city;                      // +0x20
 	char pad_0x24[4];
-	cISC4OccupantManager_004691F0 *occupantManager;   // +0x28
+	cISC4OccupantManager *occupantManager;   // +0x28
 	void SendOccupantMessage_004691F0(uint32_t type, cISC4Occupant *occupant, bool post);   // 0x466C50
 	void RemoveNetworkOccupants_004691F0(OccupantSet_004691F0 &occupants);                           // 0x4681A0
 	bool DemolishOccupant(bool demolish, cISC4Occupant *occupant, int unused, uint32_t flags, __int64 *totalCost, bool keepNetwork, OccupantList_004691F0 *removed);
@@ -156,7 +148,7 @@ bool cSC4Demolition_004691F0::DemolishOccupant(bool demolish, cISC4Occupant *occ
 	}
 	case 0xa823821e:
 	{
-		cISC4PropManager_004691F0 *propManager = gPropManager_004691F0;
+		cISC4PropManager *propManager = gPropManager_004691F0;
 		if (propManager)
 		{
 			cost = 0;

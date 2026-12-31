@@ -14,7 +14,7 @@
 #include <string>
 #include "cIGZString.h"
 
-// ---- cHtmlParserView_0090A24D model (names inferred) ----
+// ---- cHTMLDocument_0090A24D model (names inferred) ----
 #define FLD_0090A24D(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx4_0090A24D {};

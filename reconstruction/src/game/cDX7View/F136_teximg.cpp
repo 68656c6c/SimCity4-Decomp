@@ -6,7 +6,7 @@ typedef int i32;
 
 #define W(o) (*(u32 *)((char *)this + (o)))
 
-struct cDX7Obj { void Fn8E0100(); };   // 0x008E0100
+#include "cDX7Obj.h"
 
 struct cTexMgr
 {

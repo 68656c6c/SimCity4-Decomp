@@ -3,8 +3,8 @@
 // constructor / operator=). The element is an intrusive reference pointer whose copy
 // constructor calls AddRef (vtable slot 1). The iterator instantiation compiles to the same bytes.
 #include <list>
-struct IRef6C { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
-struct N6C { IRef6C *p; N6C(const N6C &o) : p(o.p) { if (p) p->AddRef(); } };
+#include "gzcom.h"
+struct N6C { cIGZUnknown *p; N6C(const N6C &o) : p(o.p) { if (p) p->AddRef(); } };
 typedef std::list<N6C> L6C;
 template void L6C::_M_insert_dispatch<L6C::const_iterator>(L6C::iterator, L6C::const_iterator, L6C::const_iterator, const std::__false_type &);
 // submitted: ploppable-llama; model claude-opus-5-5

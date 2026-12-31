@@ -1,5 +1,6 @@
 // flags: o1
 #include "cIGZFramework.h"
+#include "cGZWinListBox.h"
 // More cHW_009BD278 (HTML window) methods; this-relative offsets are those of the original object (names inferred).
 
 struct sz;
@@ -118,28 +119,6 @@ struct IfScroll_009BD278
 	virtual void g16_009BD278();
 	virtual void v44(void*,IfObjP_009BD278*,int);
 };
-class cIGZLineInputService
-{
-public:
-	virtual void g0_009BD278();
-	virtual void g1_009BD278();
-	virtual void g2_009BD278();
-	virtual void g3_009BD278();
-	virtual void g4_009BD278();
-	virtual void g5_009BD278();
-	virtual void g6_009BD278();
-	virtual void g7_009BD278();
-	virtual void g8_009BD278();
-	virtual void g9_009BD278();
-	virtual void g10_009BD278();
-	virtual void g11_009BD278();
-	virtual void g12_009BD278();
-	virtual void g13_009BD278();
-	virtual void g14_009BD278();
-	virtual void g15_009BD278();
-	virtual void g16_009BD278();
-	virtual IfScroll_009BD278* create(int,int,int,int,int);
-};
 cIGZLineInputService *RZGetLineInputService();   // 0x00913C72
 struct SP_009BD278 { IfObjP_009BD278 *p; __forceinline void Set(IfObjP_009BD278 *q) { if (q) q->AddRef(); if (p) p->Release(); p = q; } };
 template <class T> inline const T &mn_009BD278(const T &a, const T &b) { return a < b ? a : b; }
@@ -205,7 +184,6 @@ struct IfD_009BD278
 	virtual void v3(void*);
 	virtual void v4();
 };
-struct cHtmlCtx_009BD278 { void Op62_009BD278(); };   // 0x008FDE62
 struct sPt_009BD278 { int a, b; };
 void F8FB654_009BD278(void *, void *, void *);   // 0x008FB654 (cdecl)
 struct IfX48_009BD278
@@ -458,9 +436,6 @@ struct RectU_009BD278 { union { Rect_009BD278 rc; struct { int rl, rt, rr, rb; }
 #include "cRZRect.h"
 
 struct sz { int w, h; bool Eq_009BD278(const sz *o); };   // 0x00798070
-class cIGZPersistCacheStrategy_009BD278 { public: virtual bool QueryInterface(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class cRZCriticalSection { public: virtual ~cRZCriticalSection(); virtual uint32_t Lock(); virtual uint32_t Unlock(); private: void *platformData; };
-class cRZCriticalSectionHolder { public: cRZCriticalSectionHolder(cRZCriticalSection &cs); ~cRZCriticalSectionHolder() { cs.Unlock(); } private: const void *vtable; cRZCriticalSection &cs; };
 struct IfOutA_009BD278
 {
 	virtual void g0_009BD278();

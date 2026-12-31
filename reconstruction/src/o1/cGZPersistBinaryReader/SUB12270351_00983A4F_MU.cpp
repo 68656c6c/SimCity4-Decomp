@@ -18,6 +18,7 @@
 #include "cIGZCOM.h"
 #include "cIGZIStream.h"
 #include "cIGZPersistResource.h"
+#include "cGZPersistTypeInfo.h"
 
 class cIGZPersistResource2_00983A4F;
 class cIGZPersistReader_00983A4F;
@@ -28,13 +29,6 @@ class cIGZPersistSerializable2_00983A4F : public cIGZUnknown
 {
 public:
 	virtual bool Read(cIGZPersistReader_00983A4F *reader) = 0;
-};
-
-struct cGZPersistTypeInfo_00983A4F
-{
-	cRZAutoRefCount<cIGZString> name;
-	uint32_t clsid;
-	uint32_t data;
 };
 
 class cIGZPersistReader_00983A4F : public cIGZUnknown
@@ -63,7 +57,7 @@ public:
 	virtual void SkipBytes_00983A4F(char const *name, uint32_t length) = 0;
 	virtual void ReadObject_00983A4F(char const *name, uint32_t iid, void **out) = 0;
 	virtual void ReadObjectRef_00983A4F(char const *name, uint32_t iid, void **out) = 0;
-	virtual cGZPersistTypeInfo_00983A4F ReadTypeInfo_00983A4F() = 0;
+	virtual cGZPersistTypeInfo ReadTypeInfo_00983A4F() = 0;
 	virtual cIGZIStream *InputStream_00983A4F() = 0;
 };
 
@@ -94,7 +88,6 @@ public:
 	virtual bool UnregisterResource(const cGZPersistResourceKey &key) = 0;
 	virtual bool HasRegisteredResource(const cGZPersistResourceKey &key) = 0;
 };
-
 
 // one entry of the stack of resources being read
 struct cResInfo139_00983A4F
@@ -143,7 +136,7 @@ public:
 	virtual void SkipBytes_00983A4F(char const *name, uint32_t length);
 	virtual void ReadObject_00983A4F(char const *name, uint32_t iid, void **out);
 	virtual void ReadObjectRef_00983A4F(char const *name, uint32_t iid, void **out);
-	virtual cGZPersistTypeInfo_00983A4F ReadTypeInfo_00983A4F();
+	virtual cGZPersistTypeInfo ReadTypeInfo_00983A4F();
 	virtual cIGZIStream *InputStream_00983A4F();
 
 protected:

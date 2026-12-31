@@ -8,7 +8,7 @@ namespace nSGLGL
 {
 
 #pragma code_seg(".text$0087FA00")
-void cGDriver::InitDriver(int32_t modeIndex)
+void cGDriver::InitViewport(int32_t modeIndex)
 {
 	ParseExtensions();
 	LoadExtensions();

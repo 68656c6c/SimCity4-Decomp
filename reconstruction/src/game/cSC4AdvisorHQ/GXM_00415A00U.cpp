@@ -15,43 +15,7 @@
 #include "cIGZSerializable.h"
 #include "cISC4Advice.h"
 #include "cISC4Advisor.h"
-class __declspec(novtable) cIGZUnknownNV_00415A00_00415A00
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-
-class __declspec(novtable) cIGZString : public cIGZUnknownNV_00415A00_00415A00
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-	virtual void Copy(const cIGZString &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Append(const cIGZString &src) = 0;
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual cIGZString &Sprintf(const char *format, ...) = 0;
-};
+#include "cIGZString.h"
 
 // --- cRZString_00415A00_00415A00 (work/w2_rzstring_v5.h)
 class cRZString_00415A00_00415A00 : public cIGZString, public std::string
@@ -221,27 +185,27 @@ public:
 	virtual bool Init(int32_t id);
 	virtual bool Shutdown();
 	virtual int32_t GetID() const;
-	virtual cRZString *GetName_00415A00() const;
-	virtual void SetName_00415A00(const cIGZString &name);
-	virtual cRZString *GetPersonalName_00415A00() const;
-	virtual void SetPersonalName_00415A00(const cIGZString &name);
-	virtual void *GetCurrentAdvices_00415A00() const;
-	virtual void *GetCurrentAdvices_00415A00();
-	virtual cISC4Advice *GetAdviceByGUID_00415A00(int32_t guid);
-	virtual cISC4Advice *GetAdviceBySessionID_00415A00(int32_t sessionID) const;
-	virtual bool Simulate_00415A00(int32_t mode);
-	virtual int32_t GetHeadAnimCount_00415A00(bool gender);
-	virtual bool SetHeadAnim_00415A00(bool gender, int32_t anim);
-	virtual int32_t GetHeadAnimID_00415A00(int32_t index);
-	virtual bool PushEvent_00415A00(int32_t guid, cIGZUnknown *subject);
-	virtual bool CommandWouldTrigger_00415A00(uint32_t commandID);
-	virtual bool RetireAdvice_00415A00(cISC4Advice *advice);
+	virtual cRZString *GetName() const;
+	virtual bool SetName(const cIGZString &name);
+	virtual cRZString *GetPersonalName() const;
+	virtual bool SetPersonalName(const cIGZString &name);
+	virtual std::list<std::pair<int32_t, cRZAutoRefCount<cISC4Advice> > > &GetCurrentAdvices() const;
+	virtual std::list<std::pair<int32_t, cRZAutoRefCount<cISC4Advice> > > &GetCurrentAdvices();
+	virtual cISC4Advice *GetAdviceByGUID(int32_t guid);
+	virtual cISC4Advice *GetAdviceBySessionID(int32_t sessionID) const;
+	virtual bool Simulate(int32_t mode);
+	virtual int32_t GetHeadAnimCount(bool gender);
+	virtual bool SetHeadAnim(bool gender, int32_t anim);
+	virtual int32_t GetHeadAnimID(int32_t index);
+	virtual bool PushEvent(int32_t guid, cISC4AdviceSubject *subject);
+	virtual bool CommandWouldTrigger(uint32_t commandID);
+	virtual bool RetireAdvice(cISC4Advice *advice);
 
 	virtual bool Write(cIGZOStream &out);
 	virtual bool Read(cIGZIStream &in);
 	virtual uint32_t GetGZCLSID();
 
-	virtual bool DoMessage(cGZMessage *msg);
+	virtual bool DoMessage(cGZMessage &msg);
 
 	virtual void simulate_day_00415A00();             // Mac names
 	virtual void simulate_day_events_00415A00();
@@ -277,7 +241,7 @@ public:
 
 	virtual bool Init(int32_t id);
 	virtual bool Shutdown();
-	virtual bool DoMessage(cGZMessage *msg);
+	virtual bool DoMessage(cGZMessage &msg);
 	virtual void simulate_day_00415A00();
 	virtual void simulate_month_00415A00();
 	virtual void update_variables_00415A00();
@@ -360,7 +324,7 @@ public:
 	virtual bool Init(int32_t id);             // 0x00415A00
 	virtual bool Shutdown();                   // 0x00413EE0
 	virtual uint32_t GetGZCLSID();             // 0x00413D30
-	virtual bool DoMessage(cGZMessage *msg); // 0x00415960
+	virtual bool DoMessage(cGZMessage &msg); // 0x00415960
 	virtual void update_variables_00415A00();           // 0x00415480
 	void update_occupant_variables_00415A00();          // 0x00414290
 protected:

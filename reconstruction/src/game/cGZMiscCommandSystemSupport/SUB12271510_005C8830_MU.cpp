@@ -72,6 +72,10 @@ protected:
 #include <list>
 #include <set>
 #include <map>
+#include "cRZVariant.h"
+#include "cIGZMessage2.h"
+#include "cIGZCommandParameterSet.h"
+#include "cIGZMessage2Standard.h"
 
 class cIGZFramework
 {
@@ -125,20 +129,6 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_005C8830<T> &, const ListAlloc_005C8830<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_005C8830<T> &, const ListAlloc_005C8830<U> &) { return false; }
 
-class cRZVariant
-{
-public:
-	cRZVariant(const cRZString &value);   // 0x00915CDE
-	cRZVariant(uint32_t value);           // 0x00915D6D
-	cRZVariant(int value);                // 0x00915D94
-	cRZVariant(uint64_t value);           // 0x00915DBB
-	cRZVariant(float value);              // 0x00915E0B
-	cRZVariant(double value);             // 0x00915E32
-	cRZVariant(bool value);               // 0x00915E8E
-	~cRZVariant();                        // 0x00915EB5
-private:
-	uint32_t data[5];
-};
 // (the game's vector takes the resize value by reference)
 template <class T> class cGameVector_005C8830 : public std::vector<T>
 {
@@ -153,71 +143,6 @@ public:
 	void resize(size_type n) { resize(n, T()); }
 };
 
-// names as in the class table of cRZVariant (0x00ACECD0)
-class cIGZVariant
-{
-public:
-	virtual void vfn_0x00_005C8830(); virtual void vfn_0x04_005C8830(); virtual void vfn_0x08_005C8830(); virtual void vfn_0x0c_005C8830();
-	virtual void vfn_0x10_005C8830(); virtual void vfn_0x14_005C8830(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20_005C8830();
-	// (MSVC lays out overloads in reverse order)
-	virtual bool GetValBool(bool &value) const;   // +0x28
-	virtual bool GetValBool() const;   // +0x24
-	virtual void vfn_0x2c_005C8830(); virtual void vfn_0x30_005C8830(); virtual void vfn_0x34_005C8830(); virtual void vfn_0x38_005C8830();
-	virtual void vfn_0x3c_005C8830(); virtual void vfn_0x40_005C8830(); virtual void vfn_0x44_005C8830(); virtual void vfn_0x48_005C8830();
-	virtual void vfn_0x4c_005C8830(); virtual void vfn_0x50_005C8830(); virtual void vfn_0x54(); virtual void vfn_0x58_005C8830();
-	virtual void vfn_0x5c();
-	virtual uint32_t GetValUint32() const;   // +0x60
-	virtual void vfn_0x64_005C8830(); virtual void vfn_0x68_005C8830();
-	virtual int GetValSint32() const;   // +0x6c
-	virtual void vfn_0x70_005C8830(); virtual void vfn_0x74_005C8830(); virtual void vfn_0x78_005C8830(); virtual void vfn_0x7c_005C8830();
-	virtual void vfn_0x80_005C8830(); virtual void vfn_0x84_005C8830(); virtual void vfn_0x88_005C8830(); virtual void vfn_0x8c_005C8830();
-	virtual void vfn_0x90_005C8830(); virtual void vfn_0x94_005C8830(); virtual void vfn_0x98_005C8830();
-	virtual double GetValFloat64() const;   // +0x9c
-	virtual void vfn_0xa0_005C8830(); virtual void vfn_0xa4_005C8830(); virtual void vfn_0xa8_005C8830(); virtual void vfn_0xac_005C8830();
-	virtual void vfn_0xb0_005C8830(); virtual void vfn_0xb4_005C8830(); virtual void vfn_0xb8_005C8830(); virtual void vfn_0xbc_005C8830();
-	virtual void vfn_0xc0(); virtual void vfn_0xc4_005C8830(); virtual void vfn_0xc8_005C8830(); virtual void vfn_0xcc_005C8830();
-	virtual void vfn_0xd0_005C8830(); virtual void vfn_0xd4_005C8830(); virtual void vfn_0xd8_005C8830();
-	virtual bool GetValString(cIGZString &value) const;   // +0xdc
-};
-// names as in the class table of cGZCommandParameterSet (0x00AD16C8); a set holds the parameters or the results of a command
-class cIGZCommandParameterSet_005C8830
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual uint32_t GetParameterCount_005C8830() const;
-	virtual void SetParameterCount_005C8830(uint32_t count);
-	virtual cIGZVariant *operator[](uint32_t id);   // +0x14
-	virtual cIGZVariant *GetParameter_005C8830(uint32_t id);
-	virtual void SetParameter(uint32_t id, const cRZVariant &value);   // +0x1c
-	virtual void vfn_0x20_005C8830();
-	virtual void vfn_0x24_005C8830();
-	virtual void SetStatusParameterValue(int32_t status);   // +0x28
-	virtual bool CompareParameterString(uint32_t id, const char *text, bool caseSensitive);   // +0x2c, ID -2: any parameter
-	virtual void vfn_0x30_005C8830();
-	virtual uint32_t GetFirstParameterID() const;   // +0x34, -1: no parameter
-	virtual uint32_t GetNextParameterID(uint32_t id) const;   // +0x38
-};
-class cIGZMessage2_005C8830
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_005C8830();
-	virtual uint32_t GetType() const;   // +0x10
-	virtual void vfn_0x14_005C8830(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-};
-class cIGZMessage2Standard_005C8830 : public cIGZMessage2_005C8830
-{
-public:
-	virtual void vfn_0x20_005C8830(); virtual void vfn_0x24_005C8830();
-	virtual void *GetVoid1() const;   // +0x28, the parameters of a command (set in 0x00929AD5)
-	virtual void vfn_0x2c_005C8830(); virtual void vfn_0x30_005C8830(); virtual void vfn_0x34_005C8830(); virtual void vfn_0x38_005C8830();
-	virtual void *GetVoid2() const;   // +0x3c, the results
-};
 class cISC4App_005C8830
 {
 public:
@@ -351,7 +276,7 @@ public:
 	virtual void vfn_0x30_005C8830(); virtual void vfn_0x34_005C8830(); virtual void vfn_0x38_005C8830(); virtual void vfn_0x3c_005C8830();
 	virtual void vfn_0x40_005C8830(); virtual void vfn_0x44_005C8830(); virtual void vfn_0x48_005C8830(); virtual void vfn_0x4c_005C8830();
 	virtual void vfn_0x50_005C8830(); virtual void vfn_0x54(); virtual void vfn_0x58_005C8830();
-	virtual bool ConvertCommandToString(uint32_t id, cIGZCommandParameterSet_005C8830 *parameters, cIGZString &text);   // +0x5c
+	virtual bool ConvertCommandToString(uint32_t id, cIGZCommandParameterSet *parameters, cIGZString &text);   // +0x5c
 };
 class cGZMiscCommandSystemSupport_005C8830;
 class cIGZMessageServer2_005C8830
@@ -423,7 +348,7 @@ double GetMinutesPerTick_005C8830();                                            
 class cGZMiscCommandSystemSupport_005C8830
 {
 public:
-	bool DoMessage(cIGZMessage2_005C8830 *message);
+	bool DoMessage(cIGZMessage2 *message);
 
 	char pad_0x00[0x18];
 	cIGZCommandServer_005C8830 *commandServer;                    // +0x18
@@ -466,7 +391,7 @@ static __declspec(noinline) void JoinArguments_005C8830(cGameVector_005C8830<cRZ
 
 #pragma code_seg(".text$005C8830")
 // Appends the parameters from ID "first" on to values as strings. (register argument: values in esi)
-static __declspec(noinline) void CollectParameterStrings_005C8830(cGameVector_005C8830<cRZString> *values, cIGZCommandParameterSet_005C8830 *parameters, uint32_t first)
+static __declspec(noinline) void CollectParameterStrings_005C8830(cGameVector_005C8830<cRZString> *values, cIGZCommandParameterSet *parameters, uint32_t first)
 {
 	for (uint32_t index = parameters->GetFirstParameterID(); index != (uint32_t)-1; index = parameters->GetNextParameterID(index))
 	{
@@ -479,12 +404,12 @@ static __declspec(noinline) void CollectParameterStrings_005C8830(cGameVector_00
 }
 
 #pragma code_seg(".text$005C8B30")
-bool cGZMiscCommandSystemSupport_005C8830::DoMessage(cIGZMessage2_005C8830 *message)
+bool cGZMiscCommandSystemSupport_005C8830::DoMessage(cIGZMessage2 *message)
 {
 	uint32_t id = message->GetType();
-	cIGZMessage2Standard_005C8830 *command = static_cast<cIGZMessage2Standard_005C8830 *>(message);
-	cIGZCommandParameterSet_005C8830 *parameters = static_cast<cIGZCommandParameterSet_005C8830 *>(command->GetVoid1());
-	cIGZCommandParameterSet_005C8830 *result = static_cast<cIGZCommandParameterSet_005C8830 *>(command->GetVoid2());
+	cIGZMessage2Standard *command = static_cast<cIGZMessage2Standard *>(message);
+	cIGZCommandParameterSet *parameters = static_cast<cIGZCommandParameterSet *>(command->GetVoid1());
+	cIGZCommandParameterSet *result = static_cast<cIGZCommandParameterSet *>(command->GetVoid2());
 	switch (id)
 	{
 		case 0x0bb17c64:   // ViewWebBrowser_005C8830

@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E2410 { int t; std::string a; std::string b; int x, y, z; };
-extern std::vector<P_007E2410> DAT_00b4e3b4;
-struct K_007E2410 { K_007E2410(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E2410")
-K_007E2410::K_007E2410()
+template <> tPropertyDescription<kIntProperties, 23>::tPropertyDescription()
 {
-    P_007E2410 e;
-    e.t = 23;
-    e.a = "kStringTextureCacheSize";
-    e.x = 1024; e.y = 0; e.z = 0;
-    DAT_00b4e3b4.push_back(e);
+	tNumberProperty property;
+	property.id = 23;
+	property.name = "kStringTextureCacheSize";
+	property.value.integer = 1024;
+	property.field_0x20.integer = 0;
+	property.field_0x24.integer = 0;
+	gIntProperties.push_back(property);
 }
 #pragma code_seg()

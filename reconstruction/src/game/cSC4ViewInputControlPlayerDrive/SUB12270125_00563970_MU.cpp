@@ -15,7 +15,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-struct cIRef_00563970 { virtual bool QueryInterface(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
 
 // Assignment order as in Init (00565A10): old pointer read, AddRef on the new object, store, Release on the old one.
 template <class T> class cRefPtr_00563970
@@ -44,14 +43,14 @@ private:
 struct cITarget_00563970 { int vp; int pad_0x4; };
 struct cIMsgServ_00563970 { V4 V1 virtual bool AddNotification_00563970(cITarget_00563970*, unsigned); virtual bool RemoveNotification(cITarget_00563970*, unsigned); }; // +0x14/+0x18
 struct cIStrList_00563970 { V4 V1 V1 virtual void Add(cRZString*); virtual void Remove(cRZString*); };                                    // +0x18/+0x1c
-struct cIPanel_00563970 : cIRef_00563970 { V4 V4 V1 virtual void Stop(); V1 V1 virtual bool IsRunning(); };                                         // +0x30/+0x3c
-struct cISub_00563970 : cIRef_00563970 { V4 V1 V1 V1 virtual void Detach(); };                                                                      // +0x28
+struct cIPanel_00563970 : cIGZUnknown { V4 V4 V1 virtual void Stop(); V1 V1 virtual bool IsRunning(); };                                         // +0x30/+0x3c
+struct cISub_00563970 : cIGZUnknown { V4 V1 V1 V1 virtual void Detach(); };                                                                      // +0x28
 struct cISC4ViewObject3D;
-struct cIHost_00563970 { V16 V16 virtual void Attach(cIRef_00563970*); V4 V4 virtual void Remove(unsigned); V4 V4 V4 V1 virtual void Show(int); }; // +0x80/+0xa4/+0xdc
+struct cIHost_00563970 { V16 V16 virtual void Attach(cIGZUnknown*); V4 V4 virtual void Remove(unsigned); V4 V4 V4 V1 virtual void Show(int); }; // +0x80/+0xa4/+0xdc
 struct cICmdTable_00563970 { struct Entry_00563970 { unsigned id; int a, b; }; };
 struct cIUI_00563970 { V4 V1 V1 virtual void Set(int); };                                                                                     // +0x18
-struct cIWin_00563970 : cIRef_00563970 { void FUN_0046d3a0(int, bool); };
-struct cISC4ViewObject3D : cIRef_00563970 { void FUN_00563730(); };
+struct cIWin_00563970 : cIGZUnknown { void FUN_0046d3a0(int, bool); };
+struct cISC4ViewObject3D : cIGZUnknown { void FUN_00563730(); };
 
 struct cCmdSvc_00563970 { V4 V4 V1 V1 virtual void RemoveCommands(cICmdTable_00563970::Entry_00563970*, int); };                                              // +0x28
 struct cFW_00563970 { V4 V1 virtual bool GetSystemService(unsigned, unsigned, void*); };                                                    // +0x14
@@ -85,27 +84,27 @@ struct cSC4ViewInputControlPlayerDrive_00563970 {
     cIHost_00563970* host;                   // +0x1c
     char pad_0x20[8];
     cITarget_00563970 target;                // +0x28
-    cRefPtr_00563970<cIRef_00563970> field_0x30;             // +0x30
+    cRefPtr_00563970<cIGZUnknown> field_0x30;             // +0x30
     cRefPtr_00563970<cIWin_00563970> window;             // +0x34
     char pad_0x38[0x28];
-    cRefPtr_00563970<cIRef_00563970> field_0x60;             // +0x60
-    std::list<cIRef_00563970*> refs;         // +0x64
-    cIRef_00563970* scaleSrc;                // +0x68
+    cRefPtr_00563970<cIGZUnknown> field_0x60;             // +0x60
+    std::list<cIGZUnknown*> refs;         // +0x64
+    cIGZUnknown* scaleSrc;                // +0x68
     float scale;                    // +0x6c
     float invScale;                 // +0x70
     cRZString* string_0x74;
     cRZString* string_0x78;
     cRZString* string_0x7c;
     cRZString* string_0x80;
-    cIRef_00563970* field_0x84;
-    cIRef_00563970* field_0x88;
+    cIGZUnknown* field_0x84;
+    cIGZUnknown* field_0x88;
     cRefPtr_00563970<cISub_00563970> control_0x8c, control_0x90, control_0x94, control_0x98;
     cRefPtr_00563970<cISC4ViewObject3D> view;           // +0x9c
     cRefPtr_00563970<cIPanel_00563970> panel;
     char pad_0xa4[8];
-    cRefPtr_00563970<cIRef_00563970> field_0xac, field_0xb0;
-    cIRef_00563970* createdObject;                    // +0xb4
-    cIRef_00563970* cursorObject;                     // +0xb8
+    cRefPtr_00563970<cIGZUnknown> field_0xac, field_0xb0;
+    cIGZUnknown* createdObject;                    // +0xb4
+    cIGZUnknown* cursorObject;                     // +0xb8
 
     void FUN_00562fd0_00563970();
     void FUN_00563330_00563970();
@@ -152,7 +151,7 @@ bool cSC4ViewInputControlPlayerDrive_00563970::Shutdown()
             }
             window->FUN_0046d3a0(4, enabled);
         }
-        for (std::list<cIRef_00563970*>::iterator it = refs.begin(); it != refs.end(); ++it)
+        for (std::list<cIGZUnknown*>::iterator it = refs.begin(); it != refs.end(); ++it)
         {
             if (*it)
             {

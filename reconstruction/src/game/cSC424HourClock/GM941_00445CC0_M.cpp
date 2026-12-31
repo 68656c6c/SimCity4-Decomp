@@ -17,6 +17,8 @@
 #include "cIGZSerializable.h"
 #include "cIGZSystemService.h"
 #include "cISC424HourClock.h"
+#include "cRZSystemService.h"
+#include "cSC424HourClock.h"
 
 class cIGZMessage2;
 class cRZMessage2Standard : public cIGZUnknown
@@ -61,98 +63,6 @@ public:
 	virtual void SetIGZUnknown(cIGZUnknown *unknown);    // +0x84
 };
 
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t id, int32_t priority);   // 0x0091DE0F
-	virtual ~cRZSystemService();                       // 0x0091DD53
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);   // 0x0091DD67
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t unknown1);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-protected:
-	uint32_t serviceId;
-	int32_t servicePriority;
-	int32_t tickPriority;
-	bool running;
-public:
-	void Unknown949ADE();   // 0x00949ADE (name unknown)
-};
-
-class cSC424HourClock : public cISC424HourClock, public cIGZMessageTarget2, public cIGZSerializable, public cRZSystemService
-{
-public:
-	cSC424HourClock();
-	virtual ~cSC424HourClock();
-	void ReadSimulatorTunableValues();
-	bool mInitialized;             // +0x28
-	uint32_t mRefCount;            // +0x2C
-	int32_t mPauseCount;           // +0x30
-	int32_t mHiddenPauseCount;     // +0x34
-	float mMagnification;          // +0x38
-	float mMagMin;                 // +0x3C
-	float mMagMax;                 // +0x40
-	uint32_t mTime;                // +0x44 (seconds of the day)
-	uint32_t mVisualTime;          // +0x48
-	uint32_t m4C;
-	cRZTimer mTimer;             // +0x50
-	uint32_t mNightStart;          // +0x68
-	uint32_t mNightEnd;            // +0x6C
-	bool mNightEnabled;            // +0x70
-	int32_t mVisualMode;           // +0x74
-	cRZString mString;             // +0x78
-	void *m8C;                     // +0x8C
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetVisualTimeMode(int32_t mode);
-	virtual int32_t GetVisualTimeMode() const;
-	virtual void GetTimePercentage(float &fPercentageOut) const;
-	virtual void SetTimePercentage(const float &fPercentage);
-	virtual void GetVisualTimePercentage(float &fPercentageOut) const;
-	virtual uint32_t GetHour() const;
-	virtual uint32_t SetHour(uint32_t h);
-	virtual uint32_t GetVisualHour() const;
-	virtual uint32_t GetMinute() const;
-	virtual void SetMinute(uint32_t m);
-	virtual uint32_t GetVisualMinute() const;
-	virtual uint32_t GetSeconds() const;
-	virtual void SetSeconds(uint32_t s);
-	virtual uint32_t GetVisualSeconds() const;
-	virtual uint32_t GetEventHour(int32_t eventHour) const;
-	virtual uint32_t GetTimeMagnification(float &fMagnificationOut) const;
-	virtual bool SetTimeMagnification(float f);
-	virtual uint32_t GetTimeMagnificationMinMax(float &fMinOut, float &fMaxOut) const;
-	virtual bool SetTimeMagnificationMinMax(float mn, float mx);
-	virtual bool Pause(bool b);
-	virtual bool IsPaused() const;
-	virtual bool HiddenPause(bool b);
-	virtual bool IsHiddenPaused() const;
-	virtual bool IsNight() const;
-	virtual void EnableDayNightTransitionNotifications(bool b);
-	virtual bool DoMessage(cIGZMessage2 *msg);
-	virtual bool Write(cIGZOStream &s);
-	virtual bool Read(cIGZIStream &s);
-	virtual uint32_t GetGZCLSID();
-	virtual bool OnIdle(int32_t totalIdleFrames);
-
-	bool IsNightHour(uint32_t hour);
-	void PostMessageServerMessage(uint32_t type, uint32_t d1, uint32_t d2);
-	void DoHourChanged(uint32_t a, uint32_t b);
-	void ChangeVisualTime(uint32_t t);
-};
 class cIGZCmdLineX : public cIGZUnknown
 {
 public:

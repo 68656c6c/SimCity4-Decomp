@@ -15,6 +15,12 @@
 #include "cIGZPersistDBSegment.h"
 #include "cIGZPersistDBSerialRecord.h"
 #include "cIGZPersistResourceKeyList.h"
+#include "tDBPFHeader.h"
+#include "tHashIterator.h"
+#include "tCompressedValueTable.h"
+#include "tHoleSetD.h"
+#include "tOpenRecordMapD.h"
+#include "tU32Set.h"
 
 typedef void *HANDLE;
 
@@ -100,14 +106,6 @@ public:
 	uint32_t unknown4C;  // +0x4C
 };
 
-struct tPairResult_00972761
-{
-	tPairResult_00972761();
-	void *node;
-	void *table;
-	bool inserted;
-};
-
 struct tRecordPair_00972761
 {
 	tRecordPair_00972761() {}
@@ -116,16 +114,7 @@ struct tRecordPair_00972761
 	tSpan_00972761 span;
 };
 
-struct tHashIterator_00972761
-{
-	tHashIterator_00972761() {}
-	tHashIterator_00972761(void *node, void *table) : node(node), table(table) {}
-	tHashIterator_00972761(const tHashIterator_00972761 &o) : node(o.node), table(o.table) {}
-	void *node;
-	void *table;
-};
-
-inline bool operator!=(const tHashIterator_00972761 &a, const tHashIterator_00972761 &b)
+inline bool operator!=(const tHashIterator &a, const tHashIterator &b)
 {
 	return a.node != b.node;
 }
@@ -136,77 +125,22 @@ public:
 	tRecordIndex_00972761();                                         // 0x00969AD5
 	~tRecordIndex_00972761();                                        // 0x0099784E
 	tRecordDataInfo_00972761 *FindNode_00972761(const KeyTGI_00972761 &key);           // 0x0096EEA9
-	tHashIterator_00972761 find(const KeyTGI_00972761 &key) { return tHashIterator_00972761(FindNode_00972761(key), this); }
-	tHashIterator_00972761 end() { return tHashIterator_00972761(NULL, this); }
-	tPairResult_00972761 Insert(const tRecordPair_00972761 &value);           // 0x0097005C
-	void Erase(tHashIterator_00972761 it);                           // 0x0097C221
+	tHashIterator find(const KeyTGI_00972761 &key) { return tHashIterator(FindNode_00972761(key), this); }
+	tHashIterator end() { return tHashIterator(NULL, this); }
+	tPairResult Insert(const tRecordPair_00972761 &value);           // 0x0097005C
+	void Erase(tHashIterator it);                           // 0x0097C221
 	uint32_t storage[5];
 };
 
-struct tMapIterator_00972761
-{
-	void *node;
-};
-
-inline bool operator!=(const tMapIterator_00972761 &a, const tMapIterator_00972761 &b)
+inline bool operator!=(const tMapIterator &a, const tMapIterator &b)
 {
 	return a.node != b.node;
 }
 
-inline bool operator==(const tMapIterator_00972761 &a, const tMapIterator_00972761 &b)
+inline bool operator==(const tMapIterator &a, const tMapIterator &b)
 {
 	return a.node == b.node;
 }
-
-class tOpenRecordMapD_00972761
-{
-public:
-	tOpenRecordMapD_00972761();                                       // 0x0096F57B
-	~tOpenRecordMapD_00972761();                                      // 0x0096F0FF
-	void *FindNode_00972761(const cGZPersistResourceKey &key);       // 0x0097989F (_M_find)
-	void Erase(tMapIterator_00972761 it);                            // 0x00927CF8
-	tMapIterator_00972761 find(const cGZPersistResourceKey &key) { tMapIterator_00972761 it; it.node = FindNode_00972761(key); return it; }
-	tMapIterator_00972761 end() { tMapIterator_00972761 it; it.node = header; return it; }
-	void *header;
-	uint32_t unknown[2];
-};
-
-struct tCompressedValueTable_00972761
-{
-	tCompressedValueTable_00972761();                                // 0x00969AD5
-	~tCompressedValueTable_00972761();                               // 0x0099784E
-	void Clear();                                           // 0x0097C1A2
-	tHashIterator_00972761 find(const cGZPersistResourceKey &key);   // 0x0096F290
-	tHashIterator_00972761 end() { return tHashIterator_00972761(NULL, this); }
-	uint32_t storage[5];
-};
-
-struct tU32Set_00972761
-{
-	tU32Set_00972761();                                              // 0x0060EE30
-	~tU32Set_00972761();                                             // 0x0058F3A0
-	void Clear();                                           // 0x008EBA60
-	uint32_t storage[5];
-};
-
-struct tHoleSetD_00972761
-{
-	tHoleSetD_00972761();                                            // 0x0092E6C9
-	~tHoleSetD_00972761();                                           // 0x0096F116
-	void Clear();                                           // 0x0096ED93
-	uint32_t storage[3];
-};
-
-struct tDBPFHeader_00972761
-{
-	tDBPFHeader_00972761();   // 0x0096D8BC
-	uint32_t signature, majorVersion, minorVersion, currentUserVersionMajor, currentUserVersionMinor;
-	uint32_t reserved0, timestampCreated, timestampModified, indexMajorVersion;
-	uint32_t indexEntryCount, indexRecordOffset, indexTableSize;
-	uint32_t holeEntryCount, holeRecordOffset, holeRecordSize;
-	uint32_t indexMinorVersion, indexTableOffset;
-	char reserved1[28];
-};
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile, public cGZPersistDBSegment_00972761
 {
@@ -222,9 +156,9 @@ public:
 	virtual cIGZPersistDBSegment *AsIGZPersistDBSegment();
 	virtual bool Init();
 	virtual bool Shutdown();
-	virtual uint32_t GetFileStartingOffset();
+	virtual uint32_t GetFileStartingOffset() const;
 	virtual bool SetFileStartingOffset(uint32_t offset);
-	virtual void GetPath(cIGZString &path);
+	virtual void GetPath(cIGZString &path) const;
 	virtual bool SetPath(cIGZString const &path);
 	virtual void GetCurrentUserVersion(uint32_t &majorVersion, uint32_t &minorVersion);
 	virtual void GetNextUserVersion(uint32_t &majorVersion, uint32_t &minorVersion);
@@ -257,15 +191,15 @@ public:
 	virtual bool GetFreeSpaceMetrics(uint32_t &unknown1, uint32_t &unknown2);
 
 	// the cGZPersistDBSegment_00972761 base's methods that are overridden
-	virtual bool Init(uint32_t segmentID, cIGZString const *path, bool allowOpen);
+	virtual bool Init(uint32_t segmentID, const cIGZString &path, bool allowOpen);
 	virtual bool Open(bool readable, bool writable);
 	virtual bool IsOpen() const;
 	virtual bool Close();
 	virtual bool Flush();
-	virtual uint32_t GetSegmentID_00972761() const;
-	virtual bool SetSegmentID_00972761(uint32_t const &id);
-	virtual uint32_t GetRecordCount_00972761(cIGZPersistResourceKeyFilter *filter);
-	virtual uint32_t GetResourceKeyList_00972761(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter);
+	virtual uint32_t GetSegmentID() const;
+	virtual bool SetSegmentID(const uint32_t &id);
+	virtual uint32_t GetRecordCount(cIGZPersistResourceKeyFilter *filter);
+	virtual uint32_t GetResourceKeyList(cIGZPersistResourceKeyList *list, cIGZPersistResourceKeyFilter *filter);
 	virtual void FinalRelease_00972761();
 	virtual bool DoTestForRecord_00972761(cGZPersistResourceKey const &key);
 	virtual int32_t DoGetRecordSize_00972761(cGZPersistResourceKey const &key);
@@ -321,23 +255,23 @@ protected:
 	uint32_t nextUserVersionMajor;        // +0xCC
 	uint32_t nextUserVersionMinor;        // +0xD0
 	uint32_t unknownD4;                   // +0xD4
-	tOpenRecordMapD_00972761 openRecords;           // +0xD8
-	tDBPFHeader_00972761 header;                   // +0xE4
+	tOpenRecordMapD openRecords;           // +0xD8
+	tDBPFHeader header;                   // +0xE4
 	int32_t holeUseFlags;                 // +0x144
 	float holeCompactionMinimumRatio;     // +0x148
-	tHoleSetD_00972761 holes;                      // +0x14C
+	tHoleSetD holes;                      // +0x14C
 	bool holesChanged;                    // +0x158
 	uint8_t unknown159;                   // +0x159
 	bool countingEnabled;                 // +0x15A
 	uint8_t unknown15B;                   // +0x15B
-	tU32Set_00972761 usedTypes;                    // +0x15C
-	tU32Set_00972761 usedGroups;                   // +0x170
+	tU32Set usedTypes;                    // +0x15C
+	tU32Set usedGroups;                   // +0x170
 	uint8_t unknown184;                   // +0x184
 	bool compressAllRecords;              // +0x185
 	uint8_t unknown186[2];                // +0x186
-	tU32Set_00972761 compressedTypes;              // +0x188
-	tU32Set_00972761 compressedGroups;             // +0x19C
-	tCompressedValueTable_00972761 compressedRecords;   // +0x1B0
+	tU32Set compressedTypes;              // +0x188
+	tU32Set compressedGroups;             // +0x19C
+	tCompressedValueTable compressedRecords;   // +0x1B0
 	void *buffer1C4;                      // +0x1C4
 };
 

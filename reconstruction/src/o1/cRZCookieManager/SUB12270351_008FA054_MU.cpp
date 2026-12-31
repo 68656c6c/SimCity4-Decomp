@@ -6,6 +6,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZCriticalSection.h"
+#include "cBrowserString.h"
 
 extern "C" long __cdecl time(long *t);
 
@@ -35,13 +36,6 @@ struct sEntry94_008FA054
 	uint32_t i4c;
 	sInts16_008FA054 arr;
 	int i90;
-};
-
-struct cBrowserString_008FA054
-{
-	uint8_t data[0x14];
-	cBrowserString_008FA054(const char *s);   // 0x00408480 (cRZString's)
-	~cBrowserString_008FA054();               // 0x00414250
 };
 
 // TODO(layout): cRZURL is only known by the members used here.
@@ -93,7 +87,7 @@ public:
 	int x10;
 	cRZCriticalSection cs;    // +0x14
 	std::vector<sEntry94_008FA054> entries;   // +0x1C
-	cBrowserString_008FA054 path;      // +0x28
+	cBrowserString path;      // +0x28
 };
 
 #pragma code_seg(".text$008FA054")

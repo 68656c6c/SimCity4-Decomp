@@ -1,14 +1,7 @@
 // flags: o1
 // A parse-state record with one string (names inferred): constructor.
 #include <string>
-typedef unsigned int uint32_t;
-
-struct cBrowserString
-{
-	unsigned char data[0x14];
-	void Construct();   // 0x00578390
-	std::string &Str() { return *reinterpret_cast<std::string *>(data + 4); }
-};
+#include "cBrowserString.h"
 
 struct cParseRec
 {

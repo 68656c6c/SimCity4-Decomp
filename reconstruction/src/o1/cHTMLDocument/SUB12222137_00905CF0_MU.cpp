@@ -74,7 +74,7 @@ struct cHtmlTagTable_00905CF0
 };
 extern cHtmlTagTable_00905CF0 gHtmlTagTable_00905CF0;   // 0x00B624A4
 
-class cHtmlParserView_00905CF0
+class cHTMLDocument_00905CF0
 {
 public:
 	virtual void vfn_0x00_00905CF0() = 0; virtual void vfn_0x04_00905CF0() = 0; virtual void vfn_0x08_00905CF0() = 0;
@@ -83,7 +83,7 @@ public:
 	virtual void vfn_0x24_00905CF0() = 0;
 	virtual bool vfn_0x28_00905CF0() = 0;
 
-	void Step(bool atEnd);
+	void GetToken(bool atEnd);
 	bool ParseDocumentType_00905CF0();
 	bool ParseText_00905CF0();        // 0x008FFAC2
 	void ReadAttributes_00905CF0();   // 0x009056DA
@@ -106,7 +106,7 @@ protected:
 };
 
 #pragma code_seg(".text$00905CF0")
-void cHtmlParserView_00905CF0::Step(bool atEnd)
+void cHTMLDocument_00905CF0::GetToken(bool atEnd)
 {
 	if (pending)
 	{

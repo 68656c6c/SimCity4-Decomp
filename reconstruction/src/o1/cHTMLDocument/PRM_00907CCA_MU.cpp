@@ -1,11 +1,11 @@
 // flags: o1
-// NM 00905CF0 cHtmlParserView_00907CCA::Step_00907CCA: orig 439 B, ours 431 B, 19 diff lines; S.size()/string refs reloaded vs cached; 8 B short
-// NM 009056DA cHtmlParserView_00907CCA::ParseAttrs: orig 683 B, ours 660 B, 22 diff lines; name/value cRZString slot layout and null-checked string conversions
-// NM 00907CCA cHtmlParserView_00907CCA::AddChild: orig 161 B, ours 161 B, 2 diff lines; only add esi,0x100 where the original has lea eax,[esi+0x100] (this must stay live after the call)
-// NM 008FFAC2 cHtmlParserView_00907CCA::NextText: orig 314 B, ours 280 B, 28 diff lines; size cached in ebx where original reloads; 11% short
-// NM 008FFF91 cHtmlParserView_00907CCA::ParseHttpHeader: orig 423 B, ours 384 B, 29 diff lines; loop/branch layout, 9% short
-// NM 008FF8AB cHtmlParserView_00907CCA::Lookup: orig 454 B, ours 456 B, 16 diff lines; frame 0x40 vs 0x3c and ecx/edx swap in the tag-cache scan
-// NM 00905AC5 cHtmlParserView_00907CCA::cHtmlParserView_00907CCA: orig 555 B, ours 557 B, 13 diff lines; member-init store order
+// NM 00905CF0 cHTMLDocument_00907CCA::Step_00907CCA: orig 439 B, ours 431 B, 19 diff lines; S.size()/string refs reloaded vs cached; 8 B short
+// NM 009056DA cHTMLDocument_00907CCA::ParseAttrs: orig 683 B, ours 660 B, 22 diff lines; name/value cRZString slot layout and null-checked string conversions
+// NM 00907CCA cHTMLDocument_00907CCA::AddChild: orig 161 B, ours 161 B, 2 diff lines; only add esi,0x100 where the original has lea eax,[esi+0x100] (this must stay live after the call)
+// NM 008FFAC2 cHTMLDocument_00907CCA::NextText: orig 314 B, ours 280 B, 28 diff lines; size cached in ebx where original reloads; 11% short
+// NM 008FFF91 cHTMLDocument_00907CCA::ParseHttpHeader: orig 423 B, ours 384 B, 29 diff lines; loop/branch layout, 9% short
+// NM 008FF8AB cHTMLDocument_00907CCA::Lookup: orig 454 B, ours 456 B, 16 diff lines; frame 0x40 vs 0x3c and ecx/edx swap in the tag-cache scan
+// NM 00905AC5 cHTMLDocument_00907CCA::cHTMLDocument_00907CCA: orig 555 B, ours 557 B, 13 diff lines; member-init store order
 #include <new>
 #include <list>
 #include <vector>
@@ -13,76 +13,65 @@
 #include "gzcom.h"
 #include <string>
 #include "cRZString.h"
+#include "cHTMLElement.h"
+#include "cHtmlSink.h"
 
-// ---- cHtmlParserView_00907CCA model (names inferred) ----
+// ---- cHTMLDocument_00907CCA model (names inferred) ----
 #define FLD_00907CCA(t, o) (*(t *)((char *)this + (o)))
 struct sTagSetD4_00907CCA { char pad_0xad[13]; };
 extern sTagSetD4_00907CCA gTS_B624A4, gTS_B624B8, gTS_B624C4, gTS_B624D0, gTS_B624DC, gTS_B624E8, gTS_B624F4, gTS_B62500, gTS_B6250C, gTS_B62518_00907CCA;
 bool IsInTagSet_00907CCA(int tag, const sTagSetD4_00907CCA &set);   // 0x008FEE4A (cdecl)
 
-class cHtmlItem_00907CCA
-{
-public:
-	virtual ~cHtmlItem_00907CCA();
-	char body[0x24];
-};
-class cHtmlSink_00907CCA
-{
-public:
-	virtual ~cHtmlSink_00907CCA();
-	virtual void Add(cHtmlItem_00907CCA *item);
-};
-
 template <int N> struct Idx4_00907CCA {};
 template <int N> struct Fill4_00907CCA : Fill4_00907CCA<N - 1> { virtual void f(Idx4_00907CCA<N>) = 0; };
 template <> struct Fill4_00907CCA<0> {};
-class cHtmlParserView_00907CCA : public Fill4_00907CCA<0x40 / 4>
+class cHTMLDocument_00907CCA : public Fill4_00907CCA<0x40 / 4>
 {
 public:
-	virtual void M40_00907CCA(cHtmlItem_00907CCA *q, cRZString *bg);
+	virtual void M40_00907CCA(cHTMLElement *q, cRZString *bg);
 	bool BodyTag_00907CCA();   // 0x907E42
 	bool F906ACD_00907CCA();
-	bool F905EA7_00907CCA(cHtmlItem_00907CCA *i);
-	bool F906C26_00907CCA(cHtmlItem_00907CCA *i);
-	bool F906BE1_00907CCA(cHtmlItem_00907CCA *i);
-	bool F906B90_00907CCA(cHtmlItem_00907CCA *i);
+	bool F905EA7_00907CCA(cHTMLElement *i);
+	bool F906C26_00907CCA(cHTMLElement *i);
+	bool F906BE1_00907CCA(cHTMLElement *i);
+	bool F906B90_00907CCA(cHTMLElement *i);
 	void EndTagX_00907CCA(const void *a, const void *b);   // 0x8FF7FD
-	void Step_00907CCA(bool flag);
-	bool Token_00907CCA(int c);
-	bool TokenEx_00907CCA(cHtmlSink_00907CCA *sink, int endTok, int val);
-	bool AddChild(cHtmlItem_00907CCA *item);
-	bool AddChild2_00907CCA(cHtmlItem_00907CCA *item);
-	bool StateB_00907CCA(cHtmlSink_00907CCA *sink);
-	bool StateC_00907CCA(cHtmlSink_00907CCA *sink);
-	bool Process(cHtmlSink_00907CCA *sink);
-	bool FontLike_00907CCA(cHtmlItem_00907CCA *item);   // 0x90727D
-	bool F906985_00907CCA(cHtmlItem_00907CCA *item);
-	bool F907C3E_00907CCA(cHtmlItem_00907CCA *item);
-	bool F906E59_00907CCA(cHtmlItem_00907CCA *item);
-	bool F905FED_00907CCA(cHtmlItem_00907CCA *item, int n);
-	bool F9063E6_00907CCA(cHtmlItem_00907CCA *item);
-	unsigned F9061DC_00907CCA(cHtmlItem_00907CCA *item);
-	bool F906D9B_00907CCA(cHtmlItem_00907CCA *item);
-	bool F906C6B_00907CCA(cHtmlItem_00907CCA *item);
-	bool F906D32_00907CCA(cHtmlItem_00907CCA *item);
-	bool F9066A3_00907CCA(cHtmlItem_00907CCA *item);
-	bool F906A5D_00907CCA(cHtmlItem_00907CCA *item);
-	bool F90614F_00907CCA(cHtmlItem_00907CCA *item);
-	bool F90097A_00907CCA(cHtmlItem_00907CCA *item);
-	bool F906754_00907CCA(cHtmlItem_00907CCA *item);
-	bool F906F1D_00907CCA(cHtmlItem_00907CCA *item);
-	bool F906D22_00907CCA(cHtmlItem_00907CCA *item);
-	bool F906F3C_00907CCA(cHtmlItem_00907CCA *item);
+	void GetToken_00907CCA(bool flag);
+	bool SkipUntilToken_00907CCA(int c);
+	bool ParseDIVActual_00907CCA(cHtmlSink *sink, int endTok, int val);
+	bool ParseINLINE(cHTMLElement *item);
+	bool ParseBLOCK_00907CCA(cHTMLElement *item);
+	bool StateB_00907CCA(cHtmlSink *sink);
+	bool StateC_00907CCA(cHtmlSink *sink);
+	bool ParseTR(cHtmlSink *sink);
+	bool FontLike_00907CCA(cHTMLElement *item);   // 0x90727D
+	bool F906985_00907CCA(cHTMLElement *item);
+	bool F907C3E_00907CCA(cHTMLElement *item);
+	bool F906E59_00907CCA(cHTMLElement *item);
+	bool F905FED_00907CCA(cHTMLElement *item, int n);
+	bool F9063E6_00907CCA(cHTMLElement *item);
+	unsigned F9061DC_00907CCA(cHTMLElement *item);
+	bool F906D9B_00907CCA(cHTMLElement *item);
+	bool F906C6B_00907CCA(cHTMLElement *item);
+	bool F906D32_00907CCA(cHTMLElement *item);
+	bool F9066A3_00907CCA(cHTMLElement *item);
+	bool F906A5D_00907CCA(cHTMLElement *item);
+	bool F90614F_00907CCA(cHTMLElement *item);
+	bool F90097A_00907CCA(cHTMLElement *item);
+	bool F906754_00907CCA(cHTMLElement *item);
+	bool F906F1D_00907CCA(cHTMLElement *item);
+	bool F906D22_00907CCA(cHTMLElement *item);
+	bool F906F3C_00907CCA(cHTMLElement *item);
 	bool F8FFAC2_00907CCA();   // M8FFAC2
 	bool F8FFF91_00907CCA();
-	cHtmlItem_00907CCA *Lookup(int key);
-	void F8FEEFA_00907CCA(cHtmlItem_00907CCA *item);
+	cHTMLElement *Lookup(int key);
+	void ParseFLOW_00907CCA(cHTMLElement *item);
 	void Reset();     // 0x902D28
 	void Update_00907CCA();    // 0x900E5F
 	void F9056DA_00907CCA();
-	bool TryAttr_00907CCA(const void *name, cRZString *out, int flag);   // 0x90072C
+	bool FindAttribute_00907CCA(const void *name, cRZString *out, int flag);   // 0x90072C
 };
-void __stdcall HtmlAssign_00907CCA(void *dst, cHtmlItem_00907CCA *item);   // 0x8FE6E2
+void __stdcall HtmlAssign_00907CCA(void *dst, cHTMLElement *item);   // 0x8FE6E2
 
 // ---- vcall_00907CCA helpers (work/d7/prelude.txt) ----
 #define VF(t, o) (*(volatile t *)((char *)this + (o)))
@@ -119,7 +108,7 @@ template <int O, class R_00907CCA, class A, class B, class C, class D, class E, 
 #define HAS(i) ((unsigned)(AT(int *, i, 0x20) - AT(int *, i, 0x1c)) > 0)
 
 #pragma code_seg(".text$00907CCA")
-bool cHtmlParserView_00907CCA::AddChild(cHtmlItem_00907CCA *item)
+bool cHTMLDocument_00907CCA::ParseINLINE(cHTMLElement *item)
 {
     int t = FLD_00907CCA(int, 0xe8);
     bool r;
@@ -127,7 +116,7 @@ bool cHtmlParserView_00907CCA::AddChild(cHtmlItem_00907CCA *item)
     {
         {
             void * a_56 = (&FLD_00907CCA(int, 0x100));
-            HtmlAssign_00907CCA(a_56, (*(cHtmlItem_00907CCA * volatile*)&item));
+            HtmlAssign_00907CCA(a_56, (*(cHTMLElement * volatile*)&item));
         }
         r = true;
     }

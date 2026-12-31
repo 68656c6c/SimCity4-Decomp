@@ -4,6 +4,7 @@
 // object) and a three-dword key at +0x1C. Ctor 0x94048B, QI 0x9404D2, deleting
 // destructor 0x940552, copy 0x9417D8, clone (slot 14 of the second interface) 0x941799.
 #include "gzcom.h"
+#include "cIKeyed2.h"
 
 struct LNode { LNode *next; LNode *prev; uint32_t value; };
 struct cAlloc48 {};
@@ -47,18 +48,6 @@ protected:
 };
 
 struct cKey3 { uint32_t a, b, c; };
-
-class cIKeyed2
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual void K3() = 0; virtual void K4() = 0; virtual void K5() = 0; virtual void K6() = 0;
-	virtual void K7() = 0; virtual void K8() = 0; virtual void K9() = 0; virtual void K10() = 0;
-	virtual void K11() = 0; virtual void K12() = 0; virtual void K13() = 0;
-	virtual bool CloneQI(uint32_t iid, void **out) = 0;
-};
 
 class cPropMap28 : public cClass7B1ACFCD, public cIKeyed2
 {

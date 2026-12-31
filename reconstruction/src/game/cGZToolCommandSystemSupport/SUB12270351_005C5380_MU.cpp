@@ -8,6 +8,7 @@
 #include "cISC4LotConfigurationManager.h"
 #include "cISC4NetworkManager.h"
 #include "cISC4NetworkTool.h"
+#include "cISC4NetworkToolUI.h"
 
 template <class T> struct SC4Rect_005C5380
 {
@@ -129,11 +130,6 @@ public:
 	bool PlaceLot(const cS3DVector3 &position, int32_t orientation, bool showEffects, tCellRect_005C5380 &cells_005C5380);      // 0x4C1740
 private:
 	char pad_0x04[0x158 - 0x04];
-};
-class cISC4NetworkToolUI_005C5380 : public cIGZUnknown
-{
-public:
-	virtual bool Shutdown();   // +0x0C
 };
 namespace SL { cISC4NetworkManager *NetworkManager(); }   // 0x602680
 
@@ -376,8 +372,8 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2 *message)
 				{
 					if (usesGUI)
 					{
-						cRZAutoRefCount<cISC4NetworkToolUI_005C5380> toolUI;
-						if (tool_005C5380->GetUITool(reinterpret_cast<cISC4NetworkToolUI **>((cISC4NetworkToolUI_005C5380 **)toolUI.AsPPVoid())))
+						cRZAutoRefCount<cISC4NetworkToolUI> toolUI;
+						if (tool_005C5380->GetUITool(reinterpret_cast<cISC4NetworkToolUI **>((cISC4NetworkToolUI **)toolUI.AsPPVoid())))
 						{
 							ImplementGUIDragOperation_005C5380(cells_005C5380.left, cells_005C5380.top, cells_005C5380.right, cells_005C5380.bottom);
 							toolUI->Shutdown();

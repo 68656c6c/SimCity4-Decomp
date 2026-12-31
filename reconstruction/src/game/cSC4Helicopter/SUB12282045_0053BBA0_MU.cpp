@@ -7,6 +7,7 @@
 #include "cISC4CrimeSimulator.h"
 #include "cISC4TrafficSimulator.h"
 #pragma intrinsic(sqrt, fabs)
+#include "cCellRect.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -37,12 +38,6 @@ extern const cS3DVector3_0053BBA0 gNoTarget_0053BBA0;                // 0x00B09B
 extern float gLiftTime_0053BBA0;                            // 0x00B21C84
 typedef std::list<cS3DVector3_0053BBA0> TargetList_0053BBA0;
 extern TargetList_0053BBA0 gTargets_0053BBA0;                        // 0x00B2289C, the places that a helicopter already flies to
-
-struct cCellRect_0053BBA0
-{
-	int left, top, right, bottom;
-	int GetWidth() const { return right - left + 1; }
-};
 
 // Visits the cells of a rectangle in random order.
 class cRandomCellIterator_0053BBA0
@@ -87,7 +82,7 @@ private:
 	uint8_t mState;                 // 2 = finished
 	bool mbUseStep;                 // too many cells for the list
 	bool mbRectChanged;
-	cCellRect_0053BBA0 mRect;                // +0x04
+	cCellRect mRect;                // +0x04
 	int mCellCount;             // +0x14
 	std::vector<uint16_t> mCells;   // +0x18
 	int mIndex;                 // +0x24

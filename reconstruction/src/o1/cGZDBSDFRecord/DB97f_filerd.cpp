@@ -21,55 +21,9 @@
 #include "cRZFile.h"
 #include "cIGZPersistDBSegment.h"
 #include "cIGZSerializable.h"
-
-class cIGZIStream;
-class cIGZOStream;
-
-class cIGZOStream : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8(int8_t value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16(int16_t value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64(int64_t value) = 0;
-	virtual bool SetUint64(uint64_t value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64(double value) = 0;
-	virtual bool SetRZCharStr(const char *str) = 0;
-	virtual bool SetGZStr(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable(const cIGZSerializable &data) = 0;
-	virtual bool SetVoid(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() const = 0;
-	virtual void SetUserData(cIGZVariant *data) = 0;
-	virtual cIGZVariant *GetUserData() = 0;
-};
-
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t bytes) = 0;
-	virtual bool GetSint8(int8_t &out) = 0;
-	virtual bool GetUint8(uint8_t &out) = 0;
-	virtual bool GetSint16(int16_t &out) = 0;
-	virtual bool GetUint16(uint16_t &out) = 0;
-	virtual bool GetSint32(int32_t &out) = 0;
-	virtual bool GetUint32(uint32_t &out) = 0;
-	virtual bool GetSint64(int64_t &out) = 0;
-	virtual bool GetUint64(uint64_t &out) = 0;
-	virtual bool GetFloat32(float &out) = 0;
-	virtual bool GetFloat64(double &out) = 0;
-	virtual bool GetRZCharStr(char *buffer, uint32_t size) = 0;
-	virtual bool GetGZStr(cIGZString &out) = 0;
-	virtual bool GetGZSerializable(cIGZSerializable &out) = 0;
-	virtual bool GetVoid(void *buffer, uint32_t size) = 0;
-	virtual bool GetError() const = 0;
-	virtual void SetUserData(cIGZVariant *data) = 0;
-	virtual cIGZVariant *GetUserData() = 0;
-};
+#include "f104RdIface.h"
+#include "cIGZIStream.h"
+#include "cIGZOStream.h"
 
 class cRZOStream : public cIGZOStream
 {
@@ -369,28 +323,6 @@ int __cdecl f104PathA(cRZString &path, cIGZString *dest, bool flag);   // 0x0091
 int __cdecl f104PathB(cRZString &path, cIGZString *dest);              // 0x00918417
 
 // the file-record interface at +0 (vtable 0x00AD9270 in the reader); the
-// methods shared with the record interfaces carry their names
-class f104RdIface
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual uint32_t GetSize() = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t length) = 0;
-	virtual bool SetFieldVoid(const void *data, uint32_t length) = 0;
-	virtual uint32_t V06(uint32_t a, uint32_t b) = 0;
-	virtual uint32_t V07(uint32_t a, uint32_t b) = 0;
-	virtual bool V08(uint32_t *out) = 0;
-	virtual bool V09(uint32_t a, uint32_t b) = 0;
-	virtual void Flush() = 0;
-	virtual bool V11(cIGZString **out) = 0;
-	virtual bool V12(cIGZString **out) = 0;
-	virtual bool V13(cIGZString **out) = 0;
-	virtual bool V14(const cGZPersistResourceKey *loc, const cIGZString *path, int mode) = 0;
-	virtual bool V15() = 0;
-	virtual bool V16() = 0;
-};
 
 class f104FileRd : public f104RdIface, public cGZPersistDBSerialRecord
 {

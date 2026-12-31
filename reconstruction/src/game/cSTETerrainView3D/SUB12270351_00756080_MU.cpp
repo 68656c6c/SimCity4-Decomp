@@ -1,23 +1,13 @@
 #include "cIGZMessageTarget.h"
+#include "cRZUnknown.h"
+#include "cISTETerrainView.h"
 struct SC4Rect_00756080 {
     int left, top, right, bottom;
     void Union(const SC4Rect_00756080* a, const SC4Rect_00756080* b);                       // 0x4665C0
 };
 extern int DAT_00b4c744_00756080;                                                  // terrain vertex counts
 extern int DAT_00b4c748_00756080;
-class cRZSystemService_00756080 {
-public:
-    virtual void vfn_0x00_4_00756080();
-    int refCount;
-};
-class cISTETerrainView_00756080 {
-public:
-    virtual void vfn_0x00_c_00756080(); virtual void vfn_0x04_00756080(); virtual void vfn_0x08_00756080(); virtual void vfn_0x0c_00756080();
-    virtual void vfn_0x10_00756080(); virtual void vfn_0x14_00756080(); virtual void vfn_0x18_00756080(); virtual void vfn_0x1c_00756080();
-    virtual void vfn_0x20_00756080(); virtual void vfn_0x24_00756080(); virtual void vfn_0x28_00756080(); virtual void vfn_0x2c_00756080();
-    virtual void SetWaterGlareStatus(bool enabled);                       // +0x30
-};
-class cSTETerrainView3D_00756080 : public cIGZMessageTarget, public cRZSystemService_00756080, public cISTETerrainView_00756080 {
+class cSTETerrainView3D_00756080 : public cIGZMessageTarget, public cRZUnknown, public cISTETerrainView {
 public:
     char pad_0x10[0x38];
     bool updateRectEmpty;                                                 // +0x48

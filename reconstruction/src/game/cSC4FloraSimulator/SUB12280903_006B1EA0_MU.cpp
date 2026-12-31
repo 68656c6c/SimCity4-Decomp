@@ -7,8 +7,9 @@
 #include "cIGZAllocatorService.h"
 #include "cIGZFramework.h"
 #include "cISC4FloraOccupant.h"
-
-struct cCellRect_006B1EA0 { int left; int top; int right; int bottom; };
+#include "cCellRect.h"
+#include "cISC4Simulator.h"
+#include "cISTETerrain.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_006B1EA0 { cIGZAllocatorService *p; ~AllocHold_006B1EA0(); };   // 0x411870
@@ -64,7 +65,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void SetPosition(const cS3DVector3 *position);
 	virtual void GetBoundingBox(cS3DVector3 *low, cS3DVector3 *high);
-	virtual void GetBoundingCityCells(cCellRect_006B1EA0 *cells);
+	virtual void GetBoundingCityCells(cCellRect *cells);
 };
 
 class cSC4FloraOccupant_006B1EA0 : public cISC4FloraOccupant, public cISC4Occupant
@@ -134,53 +135,6 @@ public:
 	virtual void vfn_0x8c();
 	virtual void vfn_0x90();
 	virtual void GetOccupants(OccupantList_006B1EA0 *out, const cS3DVector3 *low, const cS3DVector3 *high, uint32_t type, int flags);
-};
-class cISC4Simulator_006B1EA0
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual uint32_t GetSimDateNumber();
-};
-class cISTETerrain_006B1EA0
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual float GetAltitude(float x, float z);
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c();
-	virtual void vfn_0x60();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68();
-	virtual void vfn_0x6c();
-	virtual void vfn_0x70();
-	virtual float GetSeaLevel();
 };
 class cISC4SurfaceMap_006B1EA0
 {
@@ -253,8 +207,8 @@ public:
 	char pad_0x04[0x10];
 	cISC4OccupantManager_006B1EA0 *mOccupantManager;
 	int field_0x18;
-	cISC4Simulator_006B1EA0 *mSimulator;
-	cISTETerrain_006B1EA0 *mTerrain;
+	cISC4Simulator *mSimulator;
+	cISTETerrain *mTerrain;
 	cISC4SurfaceMap_006B1EA0 *mSurfaceMap;
 	char pad_0x28[0x88 - 0x28];
 	cRZRandom_006B1EA0 mRandom;
@@ -362,7 +316,7 @@ cISC4Occupant *cSC4FloraSimulator_006B1EA0::AddNewFloraOccupant(uint32_t type, c
 			result = flora->AsOccupant();
 			if (result)
 			{
-				cCellRect_006B1EA0 cells;
+				cCellRect cells;
 				result->GetBoundingCityCells(&cells);
 			}
 		}

@@ -7,17 +7,8 @@
 #include <string>
 #include "cRZString.h"
 #include "cIGZWin.h"
+#include "cRZDirectory.h"
 
-class cRZDirectory_007BBD70_007BBD70
-{
-public:
-	cRZDirectory_007BBD70_007BBD70(const cRZString &path, bool unknown, bool unknown2, bool unknown3);   // 0x0091BD31
-	~cRZDirectory_007BBD70_007BBD70();                                                                 // 0x0091B2F7
-	bool ChangeDirectory(const cRZString &path, bool create);                                // 0x0091BCAD
-	void GetFiles(std::list<cRZString> &files);                                              // 0x0091B9C7
-
-	uint8_t pad_0x00[0x34];
-};
 struct cGraphicFileLess_007BBD70_007BBD70
 {
 	cGraphicFileLess_007BBD70_007BBD70() {}
@@ -89,7 +80,7 @@ bool cSC4WinSnapshotAlbum_007BBD70_007BBD70::RefreshGraphicList(bool *changed)
 	cIGZWin *win = mpWin;   // read before the first test
 	if (!mAlbumRoot.empty() && (!win || win->IsVisible()))
 	{
-		cRZDirectory_007BBD70_007BBD70 directory(cRZString(), false, false, false);
+		cRZDirectory directory(cRZString(), false, false, false);
 		std::list<cRZString> oldFiles;
 
 		if (mCurrentAlbum.empty())
@@ -117,7 +108,7 @@ bool cSC4WinSnapshotAlbum_007BBD70_007BBD70::RefreshGraphicList(bool *changed)
 		cRZString path(mAlbumRoot);
 		path += mCurrentAlbum;
 		directory.ChangeDirectory(path, false);
-		directory.GetFiles(mGraphicFiles);
+		directory.ReadDirectoryFileEntriesIntoStringList(mGraphicFiles);
 		mGraphicFiles.sort(cGraphicFileLess_007BBD70_007BBD70());
 
 		if (mGraphicFiles.empty())

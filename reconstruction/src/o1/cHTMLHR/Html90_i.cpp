@@ -1,6 +1,7 @@
 // flags: o1
 // HTML item layout/draw slots (ids 0x16 and 0x05).
 #include "cRZRect.h"
+#include "cHTMLElement.h"
 
 template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -15,12 +16,12 @@ struct cGfxI : Fill<6>
 	V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27)
 	virtual void DrawLine(int x1, int y1, int x2, int y2, int color, int flag) = 0;   // slot 0x70
 };
-struct cHtmlCtx
+struct cHTMLDrawContext
 {
 	void Op116(int x);   // 0x008FE116
-	void Op1BB(int x);   // 0x008FE1BB
-	void ToLocal(const cRZRect *in, cRZRect *out);   // 0x008FDEEC
-	void ToScreen(const cRZRect *in, cRZRect *out);   // 0x008FDF8C
+	void RenderLineElements(int x);   // 0x008FE1BB
+	void DocumentRectToScreenRect(const cRZRect *in, cRZRect *out);   // 0x008FDEEC
+	void ScreenRectToDocumentRect(const cRZRect *in, cRZRect *out);   // 0x008FDF8C
 	cDevI *dev;
 	int pad04;
 	cGfxI *gfx;   // +0x08
@@ -32,36 +33,16 @@ struct cHtmlCtx
 	int pad44;
 	int right;     // +0x48
 };
-class cHtmlItem
+class cHtmlItem16 : public cHTMLElement
 {
 public:
-	virtual ~cHtmlItem() {}
-	virtual void Slot1(cHtmlItem *child) {}
-	virtual bool Slot2() { return false; }
-	virtual void Slot3(cHtmlCtx *ctx) {}
-	virtual void Slot4() {}
-	virtual void Slot5(cHtmlCtx *ctx) {}
-	virtual bool IsLeaf() { return false; }
-	virtual int HitTest(cHtmlItem **hit, int x, int y);
-	virtual void Slot8(int) {}
-	virtual void Slot9(int) {}
-	virtual void Slot10(int arg) {}
-public:
-	int id;
-	bool flag8;
-	bool flag9;
-	cRZRect area;
+	virtual void Slot3(cHTMLDrawContext *ctx);   // 0x909216
 };
-class cHtmlItem16 : public cHtmlItem
+class cHtmlItem05 : public cHTMLElement
 {
 public:
-	virtual void Slot3(cHtmlCtx *ctx);   // 0x909216
-};
-class cHtmlItem05 : public cHtmlItem
-{
-public:
-	virtual void Slot3(cHtmlCtx *ctx);   // 0x90931F
-	virtual void Slot5(cHtmlCtx *ctx);   // 0x9093CD
+	virtual void Slot3(cHTMLDrawContext *ctx);   // 0x90931F
+	virtual void Slot5(cHTMLDrawContext *ctx);   // 0x9093CD
 protected:
 	int f1C;
 	int f20;
@@ -70,19 +51,19 @@ protected:
 };
 
 #pragma code_seg(".text$00909216")
-void cHtmlItem16::Slot3(cHtmlCtx *ctx)
+void cHtmlItem16::Slot3(cHTMLDrawContext *ctx)
 {
-	ctx->Op1BB(1);
+	ctx->RenderLineElements(1);
 	cRZRect in(ctx->cursorX, ctx->cursorY, ctx->cursorX, ctx->cursorY);
 	cRZRect out;
-	ctx->ToScreen(&in, &out);
+	ctx->ScreenRectToDocumentRect(&in, &out);
 	area = out;
 	flag9 = true;
 }
 #pragma code_seg(".text$0090931F")
-void cHtmlItem05::Slot3(cHtmlCtx *ctx)
+void cHtmlItem05::Slot3(cHTMLDrawContext *ctx)
 {
-	ctx->Op1BB(1);
+	ctx->RenderLineElements(1);
 	if (f20 < 1)
 		f20 = 1;
 	if (f24 < 0)
@@ -98,13 +79,13 @@ void cHtmlItem05::Slot3(cHtmlCtx *ctx)
 		w = f24;
 	cRZRect in(x, y, x + w, f20 + y);
 	cRZRect out;
-	ctx->ToScreen(&in, &out);
+	ctx->ScreenRectToDocumentRect(&in, &out);
 	area = out;
 	flag9 = true;
 	ctx->Op116(f20 + 10);
 }
 #pragma code_seg(".text$009093CD")
-void cHtmlItem05::Slot5(cHtmlCtx *ctx)
+void cHtmlItem05::Slot5(cHTMLDrawContext *ctx)
 {
 	static int h1 = ctx->dev->MakeColor(0xa0, 0xa0, 0xa0);
 	static int h2 = ctx->dev->MakeColor(0x40, 0x40, 0x40);
@@ -112,7 +93,7 @@ void cHtmlItem05::Slot5(cHtmlCtx *ctx)
 		Slot3(ctx);
 	if (ctx->gfx->BeginState(0x8004)) {
 		cRZRect r;
-		ctx->ToLocal(&area, &r);
+		ctx->DocumentRectToScreenRect(&area, &r);
 		ctx->gfx->DrawLine(r.left, r.top, r.right, r.top, h2, 1);
 		if (f20 > 1) {
 			ctx->gfx->DrawLine(r.left, r.top, r.left, r.bottom, h2, 1);

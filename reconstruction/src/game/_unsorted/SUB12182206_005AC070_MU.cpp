@@ -13,6 +13,7 @@
 #include "cS3DVector2.h"
 #include "cISC4EffectsManager.h"
 #include "cISC4VisualEffect.h"
+#include "cISC4ComponentEffect.h"
 
 extern float DAT_00b0a664_005B3DA0;                                     // 1.0f, the w of a vector made from three components
 extern float DAT_00b22d70_005B3DA0;                                     // fill value of an unset vector component (see 0x005B2B50)
@@ -270,7 +271,7 @@ class cIParticleHandler_005B3DA0
 public:
 	virtual void vfn_0x00_005B3DA0();
 };
-class cSC4ParticlesEffect_005B3DA0 : public cISC4VisualEffect, public cIParticleHandler_005B3DA0
+class cSC4ParticlesEffect_005B3DA0 : public cISC4ComponentEffect, public cIParticleHandler_005B3DA0
 {
 public:
 	void RenderActiveParticles(SC4DrawContext_005B3DA0 *context);

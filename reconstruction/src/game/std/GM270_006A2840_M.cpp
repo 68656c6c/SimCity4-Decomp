@@ -2,13 +2,6 @@
 #include <map>
 #include <set>
 #include <string>
-struct cRZString_006A2840 : public std::string {
-  virtual ~cRZString_006A2840() {}
-  unsigned refCount;
-  cRZString_006A2840(const cRZString_006A2840 &src, unsigned position = 0, unsigned count = (unsigned)-1) : std::string(src, position, count), refCount(0) {}
-  cRZString_006A2840(): refCount(0) {}
-  bool operator<(const cRZString_006A2840&o) const { return compare(o)<0; }
-};
 
 struct EconomyLink_006A2840 { int a[5]; };
 template class std::map<unsigned long,EconomyLink_006A2840>;

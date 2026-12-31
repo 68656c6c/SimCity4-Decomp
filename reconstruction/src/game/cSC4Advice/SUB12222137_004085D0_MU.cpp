@@ -10,6 +10,7 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cSLString.h"
 
 class cIGZIStream_004085D0;
 class cIGZOStream_004085D0;
@@ -89,15 +90,6 @@ struct sTextKey_004085D0
 {
 	int32_t a, b, c;
 	sTextKey_004085D0() : a(0), b(0), c(0) {}
-};
-
-class cTextRef_004085D0 : public cRZString
-{
-public:
-	cTextRef_004085D0(const char *s);     // 0x00417A30
-	cTextRef_004085D0(uint32_t group, uint32_t instance, bool flag);   // 0x00603580
-	void GetKey_004085D0(sTextKey_004085D0 *key) const;   // 0x00602F70
-	int32_t keyA, keyB, keyC;
 };
 
 // file-static, as the constructor loads them before it stores through this
@@ -184,8 +176,8 @@ public:
 protected:
 	std::vector<int> m10;
 	cRZString m1c;
-	cTextRef_004085D0 mTitle_004085D0;                 // +0x30
-	cTextRef_004085D0 mMessage_004085D0;               // +0x50
+	cSLString mTitle_004085D0;                 // +0x30
+	cSLString mMessage_004085D0;               // +0x50
 	int32_t mFlags_004085D0;                  // +0x70
 	int32_t mAdvisorID_004085D0;              // +0x74
 	int32_t mPriority_004085D0;               // +0x78

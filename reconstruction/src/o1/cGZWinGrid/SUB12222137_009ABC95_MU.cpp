@@ -31,7 +31,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -46,6 +45,9 @@ public:
 #include <string>
 #include <algorithm>
 #include <math.h>
+#include "cFieldFmt.h"
+#include "cGridMatrixA.h"
+#include "cGridRowsB.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinGrid_009ABC95 (name from the Mac build symbols; interface ID 0xDAA6B9BE =
@@ -68,26 +70,13 @@ struct cMember194_009ABC95 { cMember194_009ABC95(const cAllocTemp_009ABC95 &a); 
 struct cGridSet22C_009ABC95 { cGridSet22C_009ABC95(); /* 0x0089508C */ ~cGridSet22C_009ABC95(); uint8_t d[0xC]; };   // 0x009A8FBE
 struct cGridSet25X_009ABC95 { cGridSet25X_009ABC95(); /* 0x0092E6C9 */ ~cGridSet25X_009ABC95(); uint8_t d[0xC]; };   // 0x009A8FD5
 struct cGridMap2A8_009ABC95 { cGridMap2A8_009ABC95(); /* 0x00671890 */ ~cGridMap2A8_009ABC95(); uint8_t d[0xC]; };   // 0x00671290
-struct cGridRowsA_009ABC95 { cGridRowsA_009ABC95(); ~cGridRowsA_009ABC95(); uint8_t d[0xC]; };   // 0x009AB80B (ctor 0x009AB992)
-struct cGridRowsB_009ABC95 { ~cGridRowsB_009ABC95(); uint8_t d[0xC]; };   // 0x009AB822
-struct cGridMatrixA_009ABC95
-{
-	cGridMatrixA_009ABC95();   // 0x009ABB63
-	~cGridMatrixA_009ABC95() { Reset(); }
-	bool Reset();         // 0x009AB9AB
-	void ClearRows_009ABC95();     // 0x009AB5C1
-	cGridRowsA_009ABC95 rows;
-	int32_t cellCount;
-	int32_t rowMin, rowMax, colMin, colMax;
-	bool fixed;
-};
 struct cGridMatrixB_009ABC95
 {
-	cGridMatrixB_009ABC95();   // 0x009ABB63 (the same code as cGridMatrixA_009ABC95's)
+	cGridMatrixB_009ABC95();   // 0x009ABB63 (the same code as cGridMatrixA's)
 	~cGridMatrixB_009ABC95() { Reset(); }
 	bool Reset();         // 0x009AB9C5
 	void ClearRows_009ABC95();     // 0x009AB5EA
-	cGridRowsB_009ABC95 rows;
+	cGridRowsB rows;
 	int32_t cellCount;
 	int32_t rowMin, rowMax, colMin, colMax;
 	bool fixed;
@@ -98,7 +87,6 @@ class cIGZFont_009ABC95 : public cIGZUnknown
 public:
 	virtual void Unused03() = 0;
 };
-struct cFieldFmt_009ABC95 { cFieldFmt_009ABC95(); /* 0x009A5BF2 */ uint8_t d[0x24]; };
 struct cLastCell_009ABC95 { int32_t kind, a, b; cLastCell_009ABC95() : kind(0), a(-1), b(-1) {} };
 
 class cIGZCtlA_009ABC95 : public cIGZUnknown
@@ -481,10 +469,10 @@ protected:
 	int32_t v190_009ABC95;
 	cMember194_009ABC95 m194_009ABC95;   // +0x194
 	int32_t defaultTextAlignment_009ABC95;   // +0x198
-	cGridMatrixA_009ABC95 m19C;   // +0x19C
-	cGridMatrixA_009ABC95 m1C0;   // +0x1C0
+	cGridMatrixA m19C;   // +0x19C
+	cGridMatrixA m1C0;   // +0x1C0
 	cGridMatrixB_009ABC95 m1E4;   // +0x1E4
-	cFieldFmt_009ABC95 fmt208;   // +0x208
+	cFieldFmt fmt208;   // +0x208
 	cGridSet22C_009ABC95 set22C;   // +0x22C
 	cLastCell_009ABC95 last238;   // +0x238
 	cLastCell_009ABC95 last244;   // +0x244
@@ -500,7 +488,7 @@ protected:
 	uint32_t soundIDs[3];   // +0x29C
 	cGridMap2A8_009ABC95 m2A8;   // +0x2A8
 	cGridMap2A8_009ABC95 m2B4;   // +0x2B4
-	cFieldFmt_009ABC95 fmt2C0;   // +0x2C0
+	cFieldFmt fmt2C0;   // +0x2C0
 };
 #pragma code_seg()
 #include <string.h>

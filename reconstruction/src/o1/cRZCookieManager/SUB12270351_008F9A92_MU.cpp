@@ -5,17 +5,8 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-private:
-	void *platformData;
-};
+#include "cBrowserString.h"
+#include "cRZCriticalSection.h"
 
 extern "C" long __cdecl time(long *t);
 
@@ -45,13 +36,6 @@ struct sEntry94_008F9A92
 	uint32_t i4c;
 	sInts16_008F9A92 arr;
 	int i90;
-};
-
-struct cBrowserString_008F9A92
-{
-	uint8_t data[0x14];
-	cBrowserString_008F9A92(const char *s);   // 0x00408480 (cRZString's)
-	~cBrowserString_008F9A92();               // 0x00414250
 };
 
 struct cURL_008F9A92
@@ -98,7 +82,7 @@ public:
 	int x10;
 	cRZCriticalSection cs;    // +0x14
 	std::vector<sEntry94_008F9A92> entries;   // +0x1C
-	cBrowserString_008F9A92 path;      // +0x28
+	cBrowserString path;      // +0x28
 };
 
 #define LOOP \

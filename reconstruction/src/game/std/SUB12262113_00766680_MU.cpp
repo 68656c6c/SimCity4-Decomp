@@ -5,92 +5,9 @@
 #include "cIGZWinGen.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISC4City.h"
+#include "cSLString.h"
+#include "cIGZWin.h"
 
-class cSLString_00766680 : public cRZString
-{
-public:
-	cSLString_00766680(uint32_t group, uint32_t instance, int flag);   // 0x00603580
-	uint32_t type, group, instance;
-};
-class cIGZWin
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00766680();
-	virtual void vfn_0x10_00766680();
-	virtual void vfn_0x14_00766680();
-	virtual void vfn_0x18_00766680();
-	virtual void vfn_0x1c_00766680();
-	virtual void vfn_0x20_00766680();
-	virtual void vfn_0x24_00766680();
-	virtual void vfn_0x28_00766680();
-	virtual cIGZWin *GetParentWin();   // 0x2c
-	virtual void vfn_0x30_00766680();
-	virtual void vfn_0x34_00766680();
-	virtual void vfn_0x38_00766680();
-	virtual void vfn_0x3c_00766680();
-	virtual void vfn_0x40_00766680();
-	virtual void vfn_0x44_00766680();
-	virtual void vfn_0x48_00766680();
-	virtual void vfn_0x4c_00766680();
-	virtual void vfn_0x50_00766680();
-	virtual void vfn_0x54_00766680();
-	virtual void vfn_0x58_00766680();
-	virtual void vfn_0x5c_00766680();
-	virtual void vfn_0x60_00766680();
-	virtual void vfn_0x64_00766680();
-	virtual void vfn_0x68_00766680();
-	virtual void vfn_0x6c_00766680();
-	virtual void vfn_0x70_00766680();
-	virtual void vfn_0x74_00766680();
-	virtual void vfn_0x78_00766680();
-	virtual void vfn_0x7c_00766680();
-	virtual void vfn_0x80_00766680();
-	virtual void vfn_0x84_00766680();
-	virtual void vfn_0x88_00766680();
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
-	virtual void vfn_0x90_00766680();
-	virtual bool GetChildAsRecursive(uint32_t id, uint32_t iid, void **ppv);   // 0x94
-	virtual void vfn_0x98_00766680();
-	virtual void vfn_0x9c_00766680();
-	virtual void vfn_0xa0_00766680();
-	virtual void vfn_0xa4_00766680();
-	virtual void vfn_0xa8_00766680();
-	virtual void vfn_0xac_00766680();
-	virtual void vfn_0xb0_00766680();
-	virtual void vfn_0xb4_00766680();
-	virtual void vfn_0xb8_00766680();
-	virtual void vfn_0xbc_00766680();
-	virtual void vfn_0xc0_00766680();
-	virtual void vfn_0xc4_00766680();
-	virtual void vfn_0xc8_00766680();
-	virtual void vfn_0xcc_00766680();
-	virtual void vfn_0xd0_00766680();
-	virtual void vfn_0xd4_00766680();
-	virtual void vfn_0xd8_00766680();
-	virtual void vfn_0xdc_00766680();
-	virtual void vfn_0xe0_00766680();
-	virtual void vfn_0xe4_00766680();
-	virtual void vfn_0xe8_00766680();
-	virtual void vfn_0xec_00766680();
-	virtual void vfn_0xf0_00766680();
-	virtual void vfn_0xf4_00766680();
-	virtual void vfn_0xf8_00766680();
-	virtual void vfn_0xfc_00766680();
-	virtual void vfn_0x100_00766680();
-	virtual void vfn_0x104_00766680();
-	virtual void vfn_0x108_00766680();
-	virtual void vfn_0x10c_00766680();
-	virtual void SetFlag(uint32_t flag, bool on);   // 0x110
-	virtual void vfn_0x114_00766680();
-	virtual void vfn_0x118_00766680();
-	virtual void vfn_0x11c_00766680();
-	virtual void vfn_0x120_00766680();
-	virtual void vfn_0x124_00766680();
-	virtual void SetCaption(const cRZString &text);   // 0x128
-};
 class cIGZWinSlider
 {
 public:
@@ -191,7 +108,7 @@ void cSC4BudgetUIWinProc_00766680::UpdateLoans()
 		if (i >= loanScroll && shown < 4)
 		{
 			cRZString term;
-			term.Sprintf(cSLString_00766680(0x6a3ff01c, 0xea569d4b, 1).ToChar(), loans[i].years, loans[i].months);
+			term.Sprintf(cSLString(0x6a3ff01c, 0xea569d4b, 1).ToChar(), loans[i].years, loans[i].months);
 			main->GetChildWindowFromIDRecursive(0x4a4c33ad + shown)->SetCaption(term);
 			SetAmount_00766680(0x8a4c33d0 + shown, loans[i].amount);
 			SetAmount_00766680(0x0a4c3405 + shown, loans[i].remaining);

@@ -1,12 +1,10 @@
 // Pixel format converter for a rectangle, last row first, of the Direct3D 7 driver (nSGLDX7, names inferred): 8888 (32 bit) to 565, red and blue swapped.
 // Each channel is moved from its place in the source format to its place in the target format, then masked and added.
 // A shift is the lowest bit of the channel that both formats keep; a format without alpha has an alpha mask of 0.
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
 namespace nSGLDX7
 {
-struct sChannels_0088E5C0 { uint32_t a, r, g, b; };   // the channels of one pixel, at their place in the target format
+#include "sChannels.h"
+
 extern bool gFirst8888BGRTo565_0088E5C0;   // 0x00B13410
 
 #pragma code_seg(".text$0088E5C0")
@@ -38,7 +36,7 @@ void Convert8888BGRTo565_0088E5C0(uint8_t *dst, const uint8_t *src, int dstStrid
 		for (int x = width; x; x--)
 		{
 			uint32_t v = *s;
-			sChannels_0088E5C0 p;
+			sChannels p;
 			p.a = srcAMask ? ((v & srcAMask) >> srcAShift) << dstAShift : dstAMask;   // opaque without a source alpha
 			p.r = ((v & srcRMask) >> srcRShift) << dstRShift;
 			p.g = ((v & srcGMask) >> srcGShift) << dstGShift;

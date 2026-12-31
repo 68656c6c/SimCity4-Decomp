@@ -9,7 +9,7 @@
 #include <algorithm>
 #include <math.h>
 #include "cRZAutoRefCount.h"
-#include "cISC4VisualEffect.h"
+#include "cISC4ComponentEffect.h"
 #include "SC4DrawContext.h"
 #pragma intrinsic(sin, cos)
 
@@ -220,7 +220,7 @@ class cIParticleHandler_005A77F0
 public:
 	virtual void vfn_0x00_005A77F0();
 };
-class cSC4GeometrySourcedParticlesEffect_005A77F0 : public cISC4VisualEffect, public cIParticleHandler_005A77F0
+class cSC4GeometrySourcedParticlesEffect_005A77F0 : public cISC4ComponentEffect, public cIParticleHandler_005A77F0
 {
 public:
 	void RenderActiveParticlesVB(SC4DrawContext *context);

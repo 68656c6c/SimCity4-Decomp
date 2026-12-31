@@ -10,6 +10,7 @@
 #include "cIGZWin.h"
 #include "cIGZWinCombo.h"
 #include "cIGZWinGrid.h"
+#include "cFileListColumn.h"
 
 bool __cdecl RZSplitPath_009A4B2E(const char *path, char (*parts)[260], int32_t *count);                      // 0x00917D1A
 // (0x005F8FE0; its body was visible to the original: the string's end pointer stays in a register
@@ -50,14 +51,6 @@ struct cBrowserEntryCompare_009A4B2E
 	uint32_t fileSortDirection;
 	uint32_t directorySort;
 	int (__cdecl *compare)(cBrowserEntryA_009A4B2E *, cBrowserEntryA_009A4B2E *, uint32_t, uint32_t, uint32_t);
-};
-
-// (one column of the file list)
-struct cFileListColumn_009A4B2E
-{
-	bool visible;
-	int32_t order;
-	int32_t width;
 };
 
 class cIGZWinFileBrowser_009A4B2E : public cIGZUnknown
@@ -127,12 +120,12 @@ protected:
 	cRZString defaultSelection;              // +0x1A0
 	cRZString parentDirectoryText;           // +0x1B4
 	cRZString newDirectoryName;              // +0x1C8
-	cFileListColumn_009A4B2E iconColumn;              // +0x1DC
-	cFileListColumn_009A4B2E nameColumn;              // +0x1E8
-	cFileListColumn_009A4B2E typeColumn;              // +0x1F4
-	cFileListColumn_009A4B2E column3;                 // +0x200
-	cFileListColumn_009A4B2E column4;                 // +0x20C
-	cFileListColumn_009A4B2E gutterColumn;            // +0x218
+	cFileListColumn iconColumn;              // +0x1DC
+	cFileListColumn nameColumn;              // +0x1E8
+	cFileListColumn typeColumn;              // +0x1F4
+	cFileListColumn column3;                 // +0x200
+	cFileListColumn column4;                 // +0x20C
+	cFileListColumn gutterColumn;            // +0x218
 	uint32_t rowHeight;                      // +0x224
 	uint8_t pad_0x228[0xC];
 	uint32_t pathRowCount;                   // +0x234

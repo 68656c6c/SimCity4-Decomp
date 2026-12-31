@@ -4,6 +4,7 @@
 #include "cS3DVector3.h"
 #include "cIGZMessageServer2.h"
 #include "cISC4BuildingOccupant.h"
+#include "cISC4PropOccupant.h"
 
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
@@ -46,8 +47,6 @@ public:
 	virtual void ClearCursorText(uint32_t id);          // +0xa4
 };
 
-class cISC4PropOccupant_004D4D70 : public cIGZUnknown {};
-
 class cISC4VehicleManager_004D4D70   // TODO(layout): names of the class and the slot
 {
 public:
@@ -58,7 +57,7 @@ class cISC4TrafficNetwork_004D4D70   // TODO(layout): names of the class and the
 {
 public:
 	V32 V4 V1
-	virtual void SwitchStoplightStates(cISC4PropOccupant_004D4D70 *prop);               // +0x94
+	virtual void SwitchStoplightStates(cISC4PropOccupant *prop);               // +0x94
 };
 class cISC4City_004D4D70
 {
@@ -165,7 +164,7 @@ inline bool PickBuilding_004D4D70(int x, int y, cISC4BuildingOccupant **building
 
 // The body of 0x004C4DC0 (integrated) is visible here: the original compiler saw it. inline only so that
 // this file does not define the integrated function a second time.
-inline bool PickProp_004D4D70(int x, int y, cISC4PropOccupant_004D4D70 **prop)
+inline bool PickProp_004D4D70(int x, int y, cISC4PropOccupant **prop)
 {
 	bool found = false;
 	*prop = 0;
@@ -183,7 +182,7 @@ inline bool PickProp_004D4D70(int x, int y, cISC4PropOccupant_004D4D70 **prop)
 				void *result;
 				if (owner->QueryInterface(0xe9793a65, &result))
 				{
-					*prop = static_cast<cISC4PropOccupant_004D4D70 *>(result);
+					*prop = static_cast<cISC4PropOccupant *>(result);
 					found = true;
 				}
 			}
@@ -255,7 +254,7 @@ bool cSC4ViewInputControlQuery_004D4D70::OnMouseDownL(int x, int y, uint32_t mod
 		}
 	}
 
-	cISC4PropOccupant_004D4D70 *prop = 0;
+	cISC4PropOccupant *prop = 0;
 	if (isLeft)
 	{
 		if (PickProp_004D4D70(x, y, &prop))

@@ -1,20 +1,14 @@
 #include <algorithm>
 #include <list>
+#include "gzcom.h"
 
-class cIUnknown_00578310
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
 
-typedef std::list<cIUnknown_00578310 *> tObjectList_00578310;
+typedef std::list<cIGZUnknown *> tObjectList_00578310;
 
 class cObject_00578310
 {
 public:
-	bool Notify(cIUnknown_00578310 *object);
+	bool Notify(cIGZUnknown *object);
 
 private:
 	int unknown[3];
@@ -25,7 +19,7 @@ private:
 };
 
 #pragma code_seg(".text$00578310")
-bool cObject_00578310::Notify(cIUnknown_00578310 *object)
+bool cObject_00578310::Notify(cIGZUnknown *object)
 {
 	if (inserting)
 	{

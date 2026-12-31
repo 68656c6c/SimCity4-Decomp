@@ -1,22 +1,14 @@
 // flags: o1
 #include "gzcom.h"
+#include "cGridFormatBase.h"
 // cGZWinGrid_009AC519::SetCellFormat (vtable slot 85): sets the format of the whole
 // grid (row and column -1), of a column (row -1), of a row (column -1) or of
 // one cell, holding a reference to the format's font.
 
-// (a row/column/cell format: the font first; 0x24 bytes)
-struct cGridFormatBase_009AC519
-{
-	__declspec(noinline) cGridFormatBase_009AC519();   // 0x009A5BF2
-	cIGZUnknown *font;
-	int32_t colors[6];
-	uint8_t f1C; bool f1D; uint8_t f1E, f1F;
-	int32_t f20;
-};
-struct cGridFormat_009AC519 : public cGridFormatBase_009AC519
+struct cGridFormat_009AC519 : public cGridFormatBase
 {
 	cGridFormat_009AC519();                                // 0x009A5C36
-	cGridFormat_009AC519(const cGridFormatBase_009AC519 &src);      // 0x009A5C4A
+	cGridFormat_009AC519(const cGridFormatBase &src);      // 0x009A5C4A
 	int16_t w24, w26;
 };
 
@@ -36,7 +28,7 @@ struct cGridCellEntry_009AC519
 	int32_t type;
 	int32_t a, b;
 	uint32_t value;
-	cGridFormatBase_009AC519 *format;    // +0x10
+	cGridFormatBase *format;    // +0x10
 	cIGZUnknown *extra;
 	int32_t c;
 };
@@ -114,7 +106,7 @@ public:
 	virtual void vfn_0xd4_009AC519();
 	virtual bool IsCellWithinBounds_009AC519(int32_t row, int32_t col);   // +0xd8
 
-	bool SetCellFormat(int32_t row, int32_t col, const cGridFormatBase_009AC519 &format);
+	bool SetCellFormat(int32_t row, int32_t col, const cGridFormatBase &format);
 	void RequestRedraw_009AC519();   // 0x009A5FAA
 
 	char pad_0x4[0xe0];
@@ -123,11 +115,11 @@ public:
 	cGridFormatMap_009AC519 rowFormats;        // +0x19c
 	cGridFormatMap_009AC519 columnFormats;     // +0x1c0
 	cGridCellMap_009AC519 cells;               // +0x1e4
-	cGridFormatBase_009AC519 defaultFormat;    // +0x208
+	cGridFormatBase defaultFormat;    // +0x208
 };
 
 #pragma code_seg(".text$009AC519")
-bool cGZWinGrid_009AC519::SetCellFormat(int32_t row, int32_t col, const cGridFormatBase_009AC519 &format)
+bool cGZWinGrid_009AC519::SetCellFormat(int32_t row, int32_t col, const cGridFormatBase &format)
 {
 	bool changed = false;
 	void *cell = 0;
@@ -189,7 +181,7 @@ bool cGZWinGrid_009AC519::SetCellFormat(int32_t row, int32_t col, const cGridFor
 			cGridCellEntry_009AC519 **slot = static_cast<cGridCellEntry_009AC519 **>(cell);
 			if (format.font)
 				format.font->AddRef();
-			cGridFormatBase_009AC519 *cellFormat = (*slot)->format;
+			cGridFormatBase *cellFormat = (*slot)->format;
 			if (cellFormat)
 			{
 				cIGZUnknown *font = cellFormat->font;
@@ -201,7 +193,7 @@ bool cGZWinGrid_009AC519::SetCellFormat(int32_t row, int32_t col, const cGridFor
 			}
 			else
 			{
-				(*slot)->format = new (gGridFormatPool_009AC519) cGridFormatBase_009AC519;
+				(*slot)->format = new (gGridFormatPool_009AC519) cGridFormatBase;
 				changed = true;
 			}
 			*(*slot)->format = format;
@@ -209,7 +201,7 @@ bool cGZWinGrid_009AC519::SetCellFormat(int32_t row, int32_t col, const cGridFor
 		else
 		{
 			cell = new (gGridCellPool_009AC519) cGridCellEntry_009AC519;
-			cGridFormatBase_009AC519 *cellFormat = new (gGridFormatPool_009AC519) cGridFormatBase_009AC519;
+			cGridFormatBase *cellFormat = new (gGridFormatPool_009AC519) cGridFormatBase;
 			static_cast<cGridCellEntry_009AC519 *>(cell)->format = cellFormat;
 			*cellFormat = format;
 			cells.Insert(row, col, &cell, 0);

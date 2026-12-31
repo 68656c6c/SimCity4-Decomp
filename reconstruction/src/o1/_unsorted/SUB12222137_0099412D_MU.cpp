@@ -12,6 +12,7 @@
 #include "cIGZWin.h"
 #include "cIGZWinMgr.h"
 #include "cIGZWinTextEdit.h"
+#include "cGZWin.h"
 
 class cIGZWinIMEComposition_0099412D
 {
@@ -37,21 +38,6 @@ public:
 	virtual void imeSlot_0x7C_0099412D() = 0;   // +0x7C
 	virtual void vfn_0x80_0099412D();
 	virtual void imeSlot_0x84_0099412D() = 0;   // +0x84
-};
-
-class cGZWin : public cIGZWin
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	bool IsInitialized();   // 0x0099BC31
-	bool WinMgrCall29();    // 0x0099BDFE
-protected:
-	cIGZWinMgr *winMgr;        // +0x04
-	uint8_t unknown08[0x40];
-	cIGZWin *parent;           // +0x48
-	uint8_t unknown4C[0x8C];
 };
 
 class cGZWinTextEdit_0099412D : public cGZWin, public cIGZWinTextEdit

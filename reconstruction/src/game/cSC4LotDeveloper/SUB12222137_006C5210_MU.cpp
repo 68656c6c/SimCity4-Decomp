@@ -3,11 +3,7 @@
 #include "cS3DVector3.h"
 #include "cISC4BuildingOccupant.h"
 #include "cISC4Lot.h"
-
-struct cCellRect_006C5210
-{
-	int left, top, right, bottom;
-};
+#include "cCellRect.h"
 
 class cISC4Occupant;
 
@@ -48,8 +44,8 @@ public:
 	virtual void vfn_0x48_006C5210();
 	virtual void vfn_0x4C_006C5210();
 	virtual void vfn_0x50_006C5210();
-	virtual int AttemptAreaLevelling_006C5210(const cCellRect_006C5210 &cells, float maxSlope, int mode, uint8_t slopeMode, int maxCost, cISC4Lot *lot);
-	virtual void GetOccupantCellCoverage_006C5210(cISC4Occupant *occupant, cCellRect_006C5210 &cells);
+	virtual int AttemptAreaLevelling_006C5210(const cCellRect &cells, float maxSlope, int mode, uint8_t slopeMode, int maxCost, cISC4Lot *lot);
+	virtual void GetOccupantCellCoverage_006C5210(cISC4Occupant *occupant, cCellRect &cells);
 	virtual void vfn_0x5C_006C5210();
 	virtual void vfn_0x60_006C5210();
 	virtual void vfn_0x64_006C5210();
@@ -126,7 +122,7 @@ void cSC4LotDeveloper_006C5210::ChangeBuilding(cISC4Lot *lot, uint32_t buildingT
 			float slope = GetOccupantSlope_006C5210(building->AsOccupant(), slopeMode);
 			if (slope > mMaxBuildingSlope)
 			{
-				cCellRect_006C5210 cells;
+				cCellRect cells;
 				GetOccupantCellCoverage_006C5210(building->AsOccupant(), cells);
 				if (AttemptAreaLevelling_006C5210(cells, mMaxBuildingSlope, 1, slopeMode, mMaxLevellingCost, lot))
 					slope = GetOccupantSlope_006C5210(building->AsOccupant(), slopeMode);

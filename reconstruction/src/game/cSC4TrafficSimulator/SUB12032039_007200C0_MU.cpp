@@ -1,8 +1,8 @@
 #include <vector>
 #include <string>
+#include "gzcom.h"
 void RZFree_007200C0_007200C0(void* p);
-struct IRef_007200C0 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
-struct RefPtr_007200C0 { IRef_007200C0* p; ~RefPtr_007200C0() { if (p) p->Release(); } };
+struct RefPtr_007200C0 { cIGZUnknown* p; ~RefPtr_007200C0() { if (p) p->Release(); } };
 template <class T> struct PVec_007200C0 { T* b; T* e; T* c; ~PVec_007200C0() { if (b) RZFree_007200C0_007200C0(b); } };
 struct YElem_007200C0;
 struct YTag_007200C0 {};

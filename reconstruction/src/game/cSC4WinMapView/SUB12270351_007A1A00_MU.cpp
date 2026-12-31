@@ -9,6 +9,7 @@
 #include "cIGZAllocatorService.h"
 #include "cIGZFramework.h"
 #include "cISC4EffectsManager.h"
+#include "cISTETerrain.h"
 
 // the shared header version plus the copy assignment, which this function calls out of line
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
@@ -143,7 +144,6 @@ struct cSim_B43D70_007A1A00 { V4 V4 virtual bool vfn_0x20(char *found, int *cell
 struct cISC4PollutionSimulator_007A1A00 { V16 V16 V4 V4 V4 V1 V1 virtual void GetGarbageBuildings(OccupantList_007A1A00 &); };
 struct cSim_B43DA0_007A1A00 { V16 V4 V4 V1 virtual void GetOccupants(OccupantList_007A1A00 &); };
 struct cSim_B43D94_007A1A00 { V16 V4 V4 V4 virtual void GetOccupants(OccupantList_007A1A00 &); };
-struct cISTETerrain_007A1A00 { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };
 
 struct cISC4OccupantFilter_007A1A00 : cIGZUnknown
 {
@@ -187,7 +187,7 @@ struct cISC4ZoneManager_007A1A00 { V4 V1 virtual cISC4SimGrid_007A1A00 *GetZoneG
 
 extern cISC4FireProtectionSimulator_007A1A00 *gB43D78_007A1A00; extern cSim_B43D98_007A1A00 *gB43D98_007A1A00; extern cSim_B43DA4_007A1A00 *gB43DA4_007A1A00; extern cSim_B43D70_007A1A00 *gB43D70_007A1A00;
 extern cISC4PollutionSimulator_007A1A00 *gB43D9C_007A1A00; extern cSim_B43DA0_007A1A00 *gB43DA0_007A1A00; extern cSim_B43D94_007A1A00 *gB43D94_007A1A00; extern cSim_B43D94_007A1A00 *gB43DA8_007A1A00;
-extern cISTETerrain_007A1A00 *gTerrain_007A1A00;                    // 0xB43CF4
+extern cISTETerrain *gTerrain_007A1A00;                    // 0xB43CF4
 extern cISC4EffectsManager *gEffectsManager_007A1A00;      // 0xB43D1C
 extern cISC4OccupantManager_007A1A00 *gOccupantManager_007A1A00;    // 0xB43D0C
 extern cISC4ZoneManager_007A1A00 *DAT_00b43d14_007A1A00;

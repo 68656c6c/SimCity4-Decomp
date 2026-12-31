@@ -4,12 +4,8 @@
 #include "cISC4City.h"
 #include "cISC4EffectsManager.h"
 #include "cISC4VisualEffect.h"
+#include "cCellRect.h"
 
-struct cCellRect
-{
-	int left, top, right, bottom;
-	void Offset(int x, int y) { left += x; top += y; right += x; bottom += y; }
-};
 struct tFloatRect
 {
 	float maxX, maxZ, minX, minZ;

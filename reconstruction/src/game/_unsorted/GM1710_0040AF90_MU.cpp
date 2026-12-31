@@ -12,6 +12,7 @@
 #include "cRZString.h"
 #include "cS3DVector3.h"
 #include "cISCLua.h"
+#include "cSC4AdvisorSystemI.h"
 
 // ---- Lua extension stubs (cLUAExtensionsCollector, game.* Lua functions).
 // Names are from the Mac build (LUAExtension_*); stand-in interfaces use offsets only.
@@ -28,31 +29,9 @@ public:
 	virtual cIGZUnknown *GetObject() = 0;                  // +0x20
 };
 
-class cISC4AdviceI_0040AF90 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040AF90() = 0; virtual void S06_0040AF90() = 0;
-	virtual void S07_0040AF90() = 0; virtual void S08() = 0; virtual void S09_0040AF90() = 0; virtual void S10_0040AF90() = 0;
-	virtual int GetAdvisorID_0040AF90() = 0;                        // +0x2C
-	virtual void S12() = 0; virtual void S13_0040AF90() = 0; virtual void S14_0040AF90() = 0; virtual void S15_0040AF90() = 0;
-	virtual void S16() = 0; virtual void S17() = 0;
-	virtual cIGZString *GetTextTitle_0040AF90() = 0;                // +0x48
-};
 
-class cSC4AdvisorSystemI_0040AF90 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040AF90() = 0; virtual void S06_0040AF90() = 0;
-	virtual void S07_0040AF90() = 0; virtual void S08() = 0; virtual void S09_0040AF90() = 0; virtual void S10_0040AF90() = 0;
-	virtual void S11_0040AF90() = 0; virtual void S12() = 0; virtual void S13_0040AF90() = 0; virtual void S14_0040AF90() = 0;
-	virtual void TriggerEvent_0040AF90(int guid, int flags) = 0;    // +0x3C
-	virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0; virtual void S19() = 0;
-	virtual cISC4AdviceI_0040AF90 *GetContextAdvice() = 0;          // +0x50
-	virtual void S21() = 0;
-	virtual int S22(int index) = 0;                        // +0x58
-};
 // the Mac build has GetAdvisor(id) at +0x1C of the advisor system
-extern cSC4AdvisorSystemI_0040AF90 *gAdvisorSystem_0040AF90;   // 0x00B207C0
+extern cSC4AdvisorSystemI *gAdvisorSystem_0040AF90;   // 0x00B207C0
 
 extern float gInvalidFloat_0040AF90;             // 0x00B207C8
 
@@ -113,7 +92,7 @@ template <class T> inline T *W_addr_0040AF90(T &r) { return &r; }
 int __cdecl LUAExtension_camera_jump_0040AF90(lua_State_0040AF90 *L)
 {
     sLuaRef_0040AF90 lua_0040AF90(L);
-    cSC4AdvisorSystemI_0040AF90 *sys = gAdvisorSystem_0040AF90;
+    cSC4AdvisorSystemI *sys = gAdvisorSystem_0040AF90;
     sys->GetContextAdvice();
     if (lua_0040AF90->GetTop() > 0 && lua_0040AF90->IsUserData(-1) && lua_0040AF90->ToUserData(-1) && lua_0040AF90->Tag(-1) == sys->S22(0))
     {

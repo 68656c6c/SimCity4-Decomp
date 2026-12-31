@@ -2,8 +2,8 @@
 #include <list>
 #include "cIGZMessage2Standard.h"
 #include "cISC4City.h"
-
-struct cCellRect_006B9EA0 { int left, top, right, bottom; };
+#include "cCellRect.h"
+#include "cISC4VisualEffect.h"
 
 class cFunds_006B9EA0
 {
@@ -118,18 +118,6 @@ public:
 	virtual void SetEnabled(bool enabled);   // +0x48
 };
 
-// effect interface as in the integrated 0062D450
-class cISC4VisualEffect_006B9EA0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Start(int transition);   // +0x0C
-	virtual void Stop(int transition);    // +0x10
-	virtual bool IsStarted();             // +0x14
-};
-
 class cSC4LandfillZone_006B9EA0
 {
 public:
@@ -143,7 +131,7 @@ public:
 	char pad_0x00[0x48];
 	cISC4ZoneOccupant_006B9EA0 *mOccupant;    // +0x48
 	char pad_0x4C[4];
-	cISC4VisualEffect_006B9EA0 *mEffect;      // +0x50
+	cISC4VisualEffect *mEffect;      // +0x50
 };
 
 class cSC4LandfillDeveloper_006B9EA0;
@@ -170,7 +158,7 @@ private:
 	void FUN_006b8fb0_006B9EA0();
 	void FUN_006b8f20_006B9EA0();
 	void FUN_006b9ac0_006B9EA0(int data1, int data2);
-	void FUN_006b99f0_006B9EA0(cCellRect_006B9EA0 *cells);
+	void FUN_006b99f0_006B9EA0(cCellRect *cells);
 	void FUN_006b91d0_006B9EA0();
 
 	char pad_0x08[0xc];
@@ -226,7 +214,7 @@ bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard *message)
 			{
 				uint32_t corner1 = reinterpret_cast<uint32_t>(message->GetData1());
 				uint32_t corner2 = reinterpret_cast<uint32_t>(message->GetData2());
-				cCellRect_006B9EA0 cells;
+				cCellRect cells;
 				cells.left = (corner1 >> 16) - 1;
 				cells.top = (corner2 >> 16) - 1;
 				cells.right = (unsigned short)corner1;

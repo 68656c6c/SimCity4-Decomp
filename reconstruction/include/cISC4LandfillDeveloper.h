@@ -4,7 +4,7 @@
 #include "gzcom.h"
 
 template <class T> class SC4CellRegion;
-class SC4Percentage;
+struct SC4Percentage;
 
 class cISC4LandfillDeveloper : public cIGZUnknown
 {

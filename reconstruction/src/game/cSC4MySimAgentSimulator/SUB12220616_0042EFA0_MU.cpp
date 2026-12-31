@@ -2,6 +2,7 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZMessageTarget2.h"
+#include "cRZCmdLine.h"
 #define SLOT_0042EFA0(n) virtual void vfn_##n() = 0;
 #define SLOT4_0042EFA0(n) SLOT_0042EFA0(n##0) SLOT_0042EFA0(n##4) SLOT_0042EFA0(n##8) SLOT_0042EFA0(n##c)
 class cISC4Occupant_0042EFA0 : public cIGZUnknown              // the interface names are guesses
@@ -55,15 +56,6 @@ public:
 };
 extern cIGZMessageServer2_0042EFA0 *DAT_00b43ccc_0042EFA0;
 unsigned long RZHexToULong_0042EFA0(const char *text);         // 0x0090FCEF
-class cRZCmdLine_0042EFA0                                      // 0x3c bytes
-{
-public:
-	cRZCmdLine_0042EFA0(const char *text);                     // 0x00914E14
-	virtual ~cRZCmdLine_0042EFA0();                            // 0x00419490
-	bool IsSwitchPresent(const cIGZString &name, cIGZString &value, bool) const;   // 0x009143CB
-	bool IsSwitchPresent(const cIGZString &name) const;   // 0x00913EC2
-	char pad_0x04[0x38];
-};
 class cSC4MySimAgentSimulatorBase_0042EFA0
 {
 public:
@@ -95,7 +87,7 @@ bool cSC4MySimAgentSimulator_0042EFA0::DoMessage(cIGZMessage2 *message)
 	case 0x230e27ac:
 		if (message->GetData1() == 0xeb6f3c97)
 		{
-			cRZCmdLine_0042EFA0 arguments(message->GetString()->ToChar());
+			cRZCmdLine arguments(message->GetString()->ToChar());
 			cRZString value;
 			if (arguments.IsSwitchPresent(cRZString("print"), value, true))
 			{

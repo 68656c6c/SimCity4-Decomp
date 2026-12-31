@@ -2,6 +2,7 @@
 #include "cISCPropertyHolder.h"
 #include "cISCResExemplar.h"
 #include "cISCResExemplarCohort.h"
+#include "cGZPersistResourceKey.h"
 //@@block 0067C380
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -14,7 +15,6 @@ struct C67_0067C380 { V1 V1 V1 virtual bool GetClassObject(unsigned, unsigned, I
 struct Q67_0067C380 { V4 virtual void Post(I67_0067C380*, int); };
 struct M67_0067C380 { V4 V1 virtual bool Get(unsigned, unsigned, Q67_0067C380**); };
 struct SP67_0067C380 { Q67_0067C380* p; void Dtor(); };
-struct cGZPersistResourceKey { int m0; int m4; int m8; };
 C67_0067C380* FUN_0090ddf1_0067C380();
 M67_0067C380* FUN_008793ec_0067C380();
 #pragma code_seg(".text$0067C380")
@@ -27,8 +27,8 @@ static __declspec(noinline) void FUN_0067c380_0067C380(int a, cGZPersistResource
         M67_0067C380* m = FUN_008793ec_0067C380();
         if (m) m->Get(0x4fa845b, 0x652294c7, &sp.p);
         p->S14(a);
-        p->S2c(s->m4);
-        p->S40(s->m8);
+        p->S2c(s->group);
+        p->S40(s->instance);
         if (e) p->S90(e);
         sp.p->Post(p, 0);
         p->Release();
@@ -53,9 +53,9 @@ void W67_0067C380::SetParent(O67_0067C380* o, bool notify)
         Changed(0);
         if (notify) {
             cGZPersistResourceKey s;
-            s.m0 = 0;
-            s.m4 = 0;
-            s.m8 = 0;
+            s.type = 0;
+            s.group = 0;
+            s.instance = 0;
             Fill(&s);
             FUN_0067c380_0067C380(0x853d11f1, &s, (int)this);
         }
@@ -81,9 +81,9 @@ void W67_0067C510::SetCohort(O67_0067C380* o, bool notify)
         Changed(0);
         if (notify) {
             cGZPersistResourceKey s;
-            s.m0 = 0;
-            s.m4 = 0;
-            s.m8 = 0;
+            s.type = 0;
+            s.group = 0;
+            s.instance = 0;
             Fill(&s);
             FUN_0067c380_0067C380(0xc53d10aa, &s, (int)this);
         }
@@ -149,9 +149,9 @@ void Outer5_0067DA00::AddProperty(Prop5_0067DA00 *p, bool notify)
         if (notify)
         {
             cGZPersistResourceKey s;
-            s.m0 = 0;
-            s.m4 = 0;
-            s.m8 = 0;
+            s.type = 0;
+            s.group = 0;
+            s.instance = 0;
             Fill(&s);
             FUN_0067c380_0067C380(0x853d11f1, &s, (int)this);
         }
@@ -185,9 +185,9 @@ void Outer5b_0067DA00::AddProperty(Prop5_0067DA00 *p, bool notify)
         if (notify)
         {
             cGZPersistResourceKey s;
-            s.m0 = 0;
-            s.m4 = 0;
-            s.m8 = 0;
+            s.type = 0;
+            s.group = 0;
+            s.instance = 0;
             Fill(&s);
             FUN_0067c380_0067C380(0xc53d10aa, &s, (int)this);
         }
@@ -276,9 +276,9 @@ bool cSCResExemplarCohort_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 		if (notify)
 		{
 			cGZPersistResourceKey key;     // type, group, instance
-			key.m0 = 0;
-			key.m4 = 0;
-			key.m8 = 0;
+			key.type = 0;
+			key.group = 0;
+			key.instance = 0;
 			GetKey(&key);
 			FUN_0067c380_0067C380(0x853d11f1, &key, (int)this);
 		}
@@ -304,9 +304,9 @@ bool cSCResExemplar_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 		if (notify)
 		{
 			cGZPersistResourceKey key;     // type, group, instance
-			key.m0 = 0;
-			key.m4 = 0;
-			key.m8 = 0;
+			key.type = 0;
+			key.group = 0;
+			key.instance = 0;
 			GetKey(&key);
 			FUN_0067c380_0067C380(0xc53d10aa, &key, (int)this);
 		}
@@ -400,9 +400,9 @@ void cSCResExemplarCohort_0067C7B0::RemoveAllProperties(bool notify)
 	if (changed && notify)
 	{
 		cGZPersistResourceKey key;     // type, group, instance
-		key.m0 = 0;
-		key.m4 = 0;
-		key.m8 = 0;
+		key.type = 0;
+		key.group = 0;
+		key.instance = 0;
 		GetKey(key);
 		FUN_0067c380_0067C380(0x853d11f1, &key, reinterpret_cast<int>(this));
 	}
@@ -431,9 +431,9 @@ void cSCResExemplar_0067C7B0::RemoveAllProperties(bool notify)
 	if (changed && notify)
 	{
 		cGZPersistResourceKey key;     // type, group, instance
-		key.m0 = 0;
-		key.m4 = 0;
-		key.m8 = 0;
+		key.type = 0;
+		key.group = 0;
+		key.instance = 0;
 		GetKey(key);
 		FUN_0067c380_0067C380(0xc53d10aa, &key, reinterpret_cast<int>(this));
 	}

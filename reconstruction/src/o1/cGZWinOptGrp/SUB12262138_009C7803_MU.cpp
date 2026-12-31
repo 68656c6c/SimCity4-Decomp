@@ -32,7 +32,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -57,17 +56,6 @@ struct cWords4_009C7803
 {
 	cWords4_009C7803() { w[0] = 0; w[1] = 0; w[2] = 0; w[3] = 0; }
 	uint16_t w[4];
-};
-
-class cIGZAsWinObj : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // slot 3
-	virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07();
-	virtual void U08(); virtual void U09(); virtual void U10(); virtual void U11();
-	virtual void U12(); virtual void U13(); virtual void U14(); virtual void U15();
-	virtual void U16(); virtual void U17(); virtual void U18();
-	virtual void Slot19(uint32_t arg);   // slot 19
 };
 
 class cIGZOptGrpFont_009C7803 : public cIGZUnknown
@@ -120,32 +108,32 @@ public:
 	virtual bool GZOnCommand(uint32_t command, uint32_t data);
 	virtual ~cGZWinOptGrp_009C7803();
 	virtual cIGZWin *AsIGZWin();
-	virtual bool Slot04(uint32_t flag);
-	virtual bool Slot05(uint32_t a, bool b);
-	virtual bool SetGutters_009C7803(uint8_t x, uint8_t y);
-	virtual bool GetGutters_009C7803(uint32_t *x, uint32_t *y);
-	virtual bool SetLabelFont_009C7803(cIGZUnknown *obj);
-	virtual bool SetBtnFont_009C7803(cIGZUnknown *obj);
-	virtual bool SetFontColor_009C7803(int32_t index, uint32_t color);
-	virtual bool GetFontColor_009C7803(int32_t index, uint32_t *color);
-	virtual bool Slot12(int32_t index);
-	virtual bool Slot13();
-	virtual bool Slot14(uint32_t id);
-	virtual bool Slot15(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
-	virtual bool Slot16(uint32_t id);
-	virtual bool Slot17(uint32_t id, int32_t a, int32_t b);
-	virtual bool Slot18(uint32_t id, int32_t a, int32_t b);
-	virtual bool Slot19(uint32_t id, void **out);
-	virtual bool SetBackBMP_009C7803(cIGZUnknown *obj);
-	virtual bool SetOutlineColors_009C7803(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-	virtual bool GetOutlineColors_009C7803(uint32_t *a, uint32_t *b, uint32_t *c, uint32_t *d);
-	virtual bool Slot23();
-	virtual bool Slot24();
-	virtual bool Slot25();
-	virtual bool Slot26_009C7803();
-	virtual bool Slot27(cRZRect *out);
+	virtual bool GetOptGrpFlag(int32_t flag) const;
+	virtual bool SetOptGrpFlag(int32_t a, bool b);
+	virtual bool SetGutters(uint8_t x, uint8_t y);
+	virtual bool GetGutters(int32_t &x, int32_t &y) const;
+	virtual bool SetLabelFont(cIGZFont *obj);
+	virtual bool SetBtnFont(cIGZFont *obj);
+	virtual bool SetFontColor(int32_t index, uint32_t color);
+	virtual bool GetFontColor(int32_t index, uint32_t &color) const;
+	virtual bool ClearFontColor(int32_t index);
+	virtual uint32_t GetValue() const;
+	virtual bool SetValue(uint32_t id);
+	virtual bool OptBtnAdd(uint32_t a, const cIGZString &b, uint32_t c, cIGZBuffer *d, const cRZRect &e);
+	virtual bool OptBtnDelete(uint32_t id);
+	virtual bool OptBtnMoveTo(uint32_t id, int32_t a, int32_t b);
+	virtual bool OptBtnSize(uint32_t id, int32_t a, int32_t b);
+	virtual bool GetOptBtn(uint32_t id, cIGZWinBtn **out);
+	virtual bool SetBackBMP(cIGZBuffer *obj);
+	virtual bool SetOutlineColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+	virtual bool GetOutlineColors(uint32_t &a, uint32_t &b, uint32_t &c, uint32_t &d) const;
+	virtual bool SetBtnCLSID(uint32_t clsid);
+	virtual bool AutoSize();
+	virtual bool LayoutW(int32_t unknown1);
+	virtual bool LayoutH(int32_t unknown1);
+	virtual bool GetMinMaxInfo(cRZRect &out);
 	virtual void SetAutoFillType(int32_t a, int32_t b);
-	virtual bool GetAutoFillType_009C7803(int32_t *a, int32_t *b);
+	virtual bool GetAutoFillType(int32_t &a, int32_t &b) const;
 	bool SetOptionFlag_009C7803(uint32_t flag, bool set);   // 0x009C73B1
 	bool Helper7630_009C7803();   // 0x009C7630
 	bool Helper7686_009C7803();   // 0x009C7686

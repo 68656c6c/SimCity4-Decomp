@@ -1,22 +1,13 @@
 // flags: o1
-// Container classes derived from cHtmlContainer (vtable 0x00ACD5E8); names
+// Container classes derived from cHTMLContainerElement (vtable 0x00ACD5E8); names
 // inferred from their layout item ids. Their constructors call the container
 // constructor (0x008FECBD) with the item id.
 #include <vector>
 #include "gzcom.h"
 #include "cRZRect.h"
-
-struct cHtmlCtx
-{
-	void Op1BB(int x);          // 0x008FE1BB
-	void Op579(int x);          // 0x008FE579
-	void Op183();               // 0x008FE183
-	int pad00[13];
-	int cursorX;       // +0x34
-	int cursorY;       // +0x38
-	int pad3C;
-	int lineHeight;    // +0x40
-};
+#include "cHTMLDrawContext.h"
+#include "cHTMLElement.h"
+#include "cHTMLContainerElement.h"
 
 class cHtmlWin
 {
@@ -31,45 +22,8 @@ public:
 	virtual ~cHtmlWin();
 };
 
-class cHtmlItem
-{
-public:
-	virtual ~cHtmlItem() {}
-	virtual void Slot1(cHtmlItem *child) {}
-	virtual bool Slot2() { return false; }
-	virtual void Slot3(cHtmlCtx *ctx) {}
-	virtual void Slot4() {}
-	virtual void Slot5(cHtmlCtx *ctx) {}
-	virtual bool IsLeaf() { return false; }
-	virtual int HitTest(cHtmlItem **hit, int x, int y);
-	virtual void Slot8(int) {}
-	virtual void Slot9(int) {}
-	virtual void Slot10(int arg) {}
-public:
-	int id;
-	bool flag8;
-	bool flag9;
-	cRZRect area;
-};
-
-class cHtmlContainer : public cHtmlItem
-{
-public:
-	cHtmlContainer(int itemId);   // 0x008FECBD
-	virtual int HitTest(cHtmlItem **hit, int x, int y);   // 0x009083E7
-	virtual ~cHtmlContainer();    // 0x009086B7
-	virtual void Slot1(cHtmlItem *child);
-	virtual bool Slot2() { return true; }
-	virtual void Slot3(cHtmlCtx *ctx);
-	virtual void Slot4();
-	virtual void Slot5(cHtmlCtx *ctx);
-	virtual void Slot10(int arg);
-protected:
-	std::vector<cHtmlItem *> children;   // +0x1C
-};
-
 // item id 0x04 (vtable 0x00ACE290): three owned windows
-class cHtmlItem04 : public cHtmlContainer
+class cHtmlItem04 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem04();
@@ -84,13 +38,13 @@ protected:
 };
 
 // item id 0x10 (vtable 0x00ACE264)
-class cHtmlItem10 : public cHtmlContainer
+class cHtmlItem10 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem10();
-	virtual void Slot3(cHtmlCtx *ctx);
+	virtual void Slot3(cHTMLDrawContext *ctx);
 	virtual void Slot4();
-	virtual void Slot5(cHtmlCtx *ctx);
+	virtual void Slot5(cHTMLDrawContext *ctx);
 protected:
 	void *ptr28;
 	int count2C;
@@ -100,12 +54,12 @@ protected:
 };
 
 // item id 0x0E (vtable 0x00ACE238): per-line tables
-class cHtmlItem0E : public cHtmlContainer
+class cHtmlItem0E : public cHTMLContainerElement
 {
 public:
 	cHtmlItem0E();
-	virtual void Slot3(cHtmlCtx *ctx);
-	virtual void Slot5(cHtmlCtx *ctx);
+	virtual void Slot3(cHTMLDrawContext *ctx);
+	virtual void Slot5(cHTMLDrawContext *ctx);
 protected:
 	void *ptr28;
 	int count2C;
@@ -122,23 +76,23 @@ protected:
 };
 
 // item with a data pointer (vtable 0x00ACE20C): lays out a line
-class cHtmlItemLine : public cHtmlContainer
+class cHtmlItemLine : public cHTMLContainerElement
 {
 public:
 	cHtmlItemLine(int itemId, void *data);
-	virtual void Slot3(cHtmlCtx *ctx);
-	virtual void Slot5(cHtmlCtx *ctx);
+	virtual void Slot3(cHTMLDrawContext *ctx);
+	virtual void Slot5(cHTMLDrawContext *ctx);
 protected:
 	void *data28;
 };
 
 #pragma code_seg(".text$00908704")
-cHtmlItemLine::cHtmlItemLine(int itemId, void *data) : cHtmlContainer(itemId), data28(data)
+cHtmlItemLine::cHtmlItemLine(int itemId, void *data) : cHTMLContainerElement(itemId), data28(data)
 {
 }
 
 #pragma code_seg(".text$00908723")
-cHtmlItem0E::cHtmlItem0E() : cHtmlContainer(0x0E), ptr28(0), flag48(false)
+cHtmlItem0E::cHtmlItem0E() : cHTMLContainerElement(0x0E), ptr28(0), flag48(false)
 {
 	count2C = 2;
 	count34 = 2;
@@ -146,12 +100,12 @@ cHtmlItem0E::cHtmlItem0E() : cHtmlContainer(0x0E), ptr28(0), flag48(false)
 }
 
 #pragma code_seg(".text$00908781")
-cHtmlItem10::cHtmlItem10() : cHtmlContainer(0x10), ptr28(0), flag38(false), flag39(false), count2C(2)
+cHtmlItem10::cHtmlItem10() : cHTMLContainerElement(0x10), ptr28(0), flag38(false), flag39(false), count2C(2)
 {
 }
 
 #pragma code_seg(".text$009087A7")
-cHtmlItem04::cHtmlItem04() : cHtmlContainer(4), win28(0), win2C(0), win30(0)
+cHtmlItem04::cHtmlItem04() : cHTMLContainerElement(4), win28(0), win2C(0), win30(0)
 {
 }
 

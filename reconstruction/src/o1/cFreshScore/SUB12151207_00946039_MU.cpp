@@ -3,14 +3,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-
-struct cBrowserString_00946039
-{
-	uint8_t data[0x14];
-	void Construct();   // 0x00578390
-	void Destroy() { reinterpret_cast<cRZString *>(this)->cRZString::~cRZString(); }
-	std::string &Str_00946039() { return *reinterpret_cast<std::string *>(data + 4); }
-};
+#include "cBrowserString.h"
 
 #include <stdio.h>
 #include "cRZAutoRefCount.h"
@@ -37,7 +30,7 @@ public:
 struct cSkinCell_00946039   // one cell record (0x68 bytes; names inferred)
 {
 	uint8_t pad0[0xC];
-	cBrowserString_00946039 name;   // +0x0C
+	cBrowserString name;   // +0x0C
 	bool b20;              // +0x20
 	uint8_t pad1[3];
 	long f24, f28, f2c;

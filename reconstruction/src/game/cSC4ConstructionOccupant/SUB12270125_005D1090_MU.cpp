@@ -1,6 +1,6 @@
 #include "cISC43DRender.h"
 #include "cISC4OccupantFilter.h"
-class cIS3DModelInstance { public: virtual void vfn_0x00_005D1090(); };
+#include "cIS3DModelInstance.h"
 class cISC4Occupant
 {
 public:

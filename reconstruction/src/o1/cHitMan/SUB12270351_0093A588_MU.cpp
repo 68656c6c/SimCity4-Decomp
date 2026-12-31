@@ -8,39 +8,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cRZPathParts_0093A588
-{
-public:
-	cRZPathParts_0093A588(const cRZString &path);
-	~cRZPathParts_0093A588();   // 0x0043AF80
-
-	const cRZString &GetNameRaw();
-	bool Parse_0093A588(const cRZString &path);
-	const cRZString &GetName_0093A588();
-	const cRZString &GetExtension_0093A588();
-	const cRZString &GetDirectory_0093A588();
-	const cRZString &GetDrive_0093A588();
-	bool SetName_0093A588(const cRZString &name, bool split);
-	bool SetExtension_0093A588(const cRZString &extension, bool split);
-	void Build(uint8_t parts);
-	cRZString GetFullPath_0093A588();
-	cRZString GetDriveAndDirectory();
-	cRZString GetNameAndExtension_0093A588();
-
-protected:
-	// (they do not use the object)
-	void EnsureLeadingDot_0093A588(cRZString *text);
-	void EnsureSeparators_0093A588(cRZString *text);
-	void EnsureDrive_0093A588(cRZString *text);
-	const cRZString &NameInline_0093A588() { return name; }   // (GetNameRaw, expanded)
-
-	cRZString drive;       // +0x00
-	cRZString directory;   // +0x14
-	cRZString name;        // +0x28
-	cRZString extension;   // +0x3c
-	cRZString full;        // +0x50
-};
+#include "cRZPathParts.h"
 
 extern const char kDebugInfoExt_0093A588[];      // 0x00AD2B6C
 extern const char kDebugInfoMode_0093A588[];     // 0x00AD2B40
@@ -67,7 +35,7 @@ public:
 #pragma code_seg(".text$0093A588")
 bool cHitDebugInfo_0093A588::LoadDebugInfo(cIGZString &path, unsigned char *data, long size)
 {
-	cRZPathParts_0093A588 parts(path);
+	cRZPathParts parts(path);
 	cRZString fileName_0093A588(parts.GetDriveAndDirectory() + parts.GetNameRaw() + cRZString(kDebugInfoExt_0093A588));
 	FILE *file = fopen(fileName_0093A588.c_str(), kDebugInfoMode_0093A588);
 	if (!file)

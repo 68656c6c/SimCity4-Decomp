@@ -3,13 +3,8 @@
 // codegen-only: the original calls this constructor (0x408050) here, cl expands the header's version; plain form tested
 namespace std { template <> basic_string<char, char_traits<char>, allocator<char> >::basic_string(); }
 #include "cRZString.h"
+#include "cIGZExceptionBase.h"
 
-class cIGZExceptionBase
-{
-public:
-    cIGZExceptionBase(const cIGZExceptionBase &other); // 0x596740
-    virtual const char *What() const;                  // 0x517F70
-};
 namespace nSCRes
 {
 class cParseError : public cIGZExceptionBase // vtable 0xAA0328

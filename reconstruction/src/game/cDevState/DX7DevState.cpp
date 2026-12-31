@@ -13,7 +13,7 @@ struct sDevStateEntry
 	char pad_0xad14[0x1C];
 };
 
-class cDevState
+class cPrimitiveManager
 {
 public:
 	virtual long QueryInterfaceDS(uint32_t iid, void **out);
@@ -30,19 +30,19 @@ private:
 };
 
 #pragma code_seg(".text$00889780")
-uint32_t cDevState::GetField10(uint32_t index)
+uint32_t cPrimitiveManager::GetField10(uint32_t index)
 {
 	return entries[index].field10;
 }
 
 #pragma code_seg(".text$008897A0")
-uint32_t cDevState::GetField0C(uint32_t index)
+uint32_t cPrimitiveManager::GetField0C(uint32_t index)
 {
 	return entries[index].field0C;
 }
 
 #pragma code_seg(".text$00889DE0")
-long cDevState::Prepare()
+long cPrimitiveManager::Prepare()
 {
 	long hr = Update();
 	unknown30 = 0;

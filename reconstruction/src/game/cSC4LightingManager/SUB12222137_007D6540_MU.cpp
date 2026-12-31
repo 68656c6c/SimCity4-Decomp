@@ -2,6 +2,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZMessageServer2.h"
+#include "cISC4LightingManager.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_007D6540(n) SLOT_(n)
 #define SLOT4_007D6540(n) SLOT_007D6540(n##0) SLOT_007D6540(n##4) SLOT_007D6540(n##8) SLOT_007D6540(n##c)
@@ -99,11 +100,6 @@ extern cIGZMessageServer2 *gMessageServer_007D6540;                             
 extern cISC4App_007D6540 *gSC4App_007D6540;                                                            // 0x00B43DD0
 void GetRectFromMessage_007D6540(cIGZMessage2_007D6540 *message, cSC4Rect_007D6540 *rect);                      // 0x007523F0
 
-class cISC4LightingManager_007D6540
-{
-public:
-	SLOT_007D6540(0x00)
-};
 class cIGZMessageTarget2_007D6540
 {
 public:
@@ -111,7 +107,7 @@ public:
 	virtual bool DoMessage(cIGZMessage2_007D6540 *message);                               // +0x0c
 };
 
-class cSC4LightingManager_007D6540 : public cISC4LightingManager_007D6540, public cIGZMessageTarget2_007D6540
+class cSC4LightingManager_007D6540 : public cISC4LightingManager, public cIGZMessageTarget2_007D6540
 {
 public:
 	virtual bool DoMessage(cIGZMessage2_007D6540 *message);

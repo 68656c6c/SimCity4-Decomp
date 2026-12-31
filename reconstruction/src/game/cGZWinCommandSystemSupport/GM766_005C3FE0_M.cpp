@@ -1,14 +1,14 @@
+#include "gzcom.h"
 //@@block 005C3FE0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
-struct IUnk { virtual int QI(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
-struct IFw : IUnk { V1 V1 virtual char GetSystemService(unsigned, unsigned, void*); };
-struct IWinMgr : IUnk { virtual IUnk* GetX(); };
-struct ICmdSrv : IUnk { V1 V1 V1 virtual void Register(unsigned, const char*, int); };
+struct IFw : cIGZUnknown { V1 V1 virtual char GetSystemService(unsigned, unsigned, void*); };
+struct IWinMgr : cIGZUnknown { virtual cIGZUnknown* GetX(); };
+struct ICmdSrv : cIGZUnknown { V1 V1 V1 virtual void Register(unsigned, const char*, int); };
 IFw* FUN_008793ec();
 struct SPWin { IWinMgr* p; void FUN_004177f0(); };
-struct SPLog { IUnk* p; void FUN_005c3ee0(); };
+struct SPLog { cIGZUnknown* p; void FUN_005c3ee0(); };
 struct SPCmd { ICmdSrv* p; void FUN_00562dd0(); };
 struct Notif { char b[12]; void FUN_00913556(void*, int); };
 __forceinline void GetSvc(void* pp, unsigned a, unsigned b) {
@@ -30,8 +30,8 @@ struct cGZWinCommandSystemSupport {
     char pad_u2[3];
     Notif mNotif;
     IWinMgr* m18;
-    IUnk* m1c;
-    IUnk* m20;
+    cIGZUnknown* m1c;
+    cIGZUnknown* m20;
     bool Init();
 };
 #pragma code_seg(".text$005C3FE0")

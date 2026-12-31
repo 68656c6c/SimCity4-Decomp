@@ -28,12 +28,8 @@ struct cSvcP
 	operator T *() const { return p; }
 };
 #include <new>
+#include "cIMemSvc.h"
 #define VF(t, o) (*(t *)((char *)this + (o)))
-struct cIMemSvc : Fill<3>
-{
-	virtual void *Alloc(uint32_t n) = 0;   // 3
-	virtual void Free(void *p) = 0;        // 4
-};
 extern cIMemSvc *gMemSvc8B2;  // 0x00B5C42C (name inferred)
 typedef cSvcP<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP;
 

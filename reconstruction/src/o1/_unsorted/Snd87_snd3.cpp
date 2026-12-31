@@ -13,18 +13,12 @@ template <> struct Fill<0> {};
 #define IFACE(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 
-struct cIGZUnknownLike
-{
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
 
 struct cSvcPtr91
 {
 	cSvcPtr91();    // 0x004302E0
 	~cSvcPtr91();   // 0x00430310
-	cIGZUnknownLike *p;
+	cIGZUnknown *p;
 };
 
 IFACE(S36p, 36, void, (void *));

@@ -1,5 +1,5 @@
 // flags: o1
-// cClassBDD9D7A5 (name not known; class ID 0xBDD9D7A5, interface 0x5DD9D787,
+// cFreshCellPlayer (name not known; class ID 0xBDD9D7A5, interface 0x5DD9D787,
 // vtable 0x00AD48A0, 0x5C bytes): one cell of a cClass3C1CF59E grid (see
 // w3_3c1cf59e.cpp). It plays the cell data (cClass7DD9C9F2) it is given
 // through a sound object at +0x1C, with a volume, a 3-value position, a
@@ -10,6 +10,9 @@
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
 #include "cRZRandom.h"
+#include "cBDD9D7A5Base.h"
+#include "cIFreshCellPlayer.h"
+#include "cIBDD9D7A5Sound.h"
 
 // (only the parts of the owner and the cell data used here)
 
@@ -44,18 +47,6 @@ struct cBDD9D7A5Data
 	bool once;                      // +0x50
 };
 
-class cIBDD9D7A5Sound : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Play(cBDD9D7A5Data *data, float volume) = 0;   // +0x10
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual bool IsDone() = 0;                                  // +0x1C
-	virtual void Unused08() = 0;
-	virtual bool CanPlay(cBDD9D7A5Data *data) = 0;              // +0x24
-};
-
 class cIBDD9D7A5Voice : public cIGZUnknown
 {
 public:
@@ -80,58 +71,14 @@ public:
 	virtual bool SetVolume(int32_t volume) = 0;                 // +0x54
 };
 
-class __declspec(novtable) cI5DD9D787 : public cIGZUnknown
-{
-public:
-	virtual cBDD9D7A5Data *GetCell() = 0;
-	virtual bool SetCell(cBDD9D7A5Data *data) = 0;
-	virtual bool Start() = 0;
-	virtual void Update() = 0;
-	virtual bool Stop() = 0;
-	virtual bool Kill() = 0;
-	virtual bool SetVol(int32_t volume) = 0;
-	virtual bool Check() = 0;
-	virtual bool IsPlaying() = 0;
-	virtual bool IsDead() = 0;
-	virtual void SetDead(bool blocked) = 0;
-	virtual void UpdatePosition() = 0;
-	virtual bool SetHeadRelative(bool flag) = 0;
-	virtual bool Set3DPosition(int32_t a, int32_t b, int32_t c) = 0;
-	virtual bool SetMinMaxDistance(int32_t a, int32_t b) = 0;
-	virtual void SetExternalSoundSystemInterface(cIGZUnknown *object) = 0;
-	virtual bool GetHeadRelative() = 0;
-	virtual int32_t GetValueA() = 0;
-	virtual int32_t GetValueB() = 0;
-	virtual int32_t GetValueC() = 0;
-};
-
 // the voice's other interface (used by Stop): slot 0x50 takes three arguments there
 
-class cBDD9D7A5Base
+class cFreshCellPlayer : public cIFreshCellPlayer, public cBDD9D7A5Base
 {
 public:
-	cBDD9D7A5Base();            // 0x0097996D
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Unknown03(uint32_t);
-	virtual void Unknown04(uint32_t);
-	virtual bool Unknown05(uint32_t);
-	virtual void Unknown06(uint32_t);
-	virtual ~cBDD9D7A5Base();   // 0x00979426
-private:
-	uint32_t value04;
-	bool flag08;
-	bool flag09;
-	uint32_t value0C;
-};
-
-class cClassBDD9D7A5 : public cI5DD9D787, public cBDD9D7A5Base
-{
-public:
-	~cClassBDD9D7A5();   // 0x00945CEE
-	cClassBDD9D7A5();
-	cClassBDD9D7A5(cBDD9D7A5Owner *owner);
+	~cFreshCellPlayer();   // 0x00945CEE
+	cFreshCellPlayer();
+	cFreshCellPlayer(cBDD9D7A5Owner *owner);
 
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
@@ -144,8 +91,8 @@ public:
 	virtual bool Stop();
 	virtual bool Kill();
 	virtual bool SetVol(int32_t volume);
-	virtual bool Check();
 	virtual bool IsPlaying();
+	virtual bool IsBusy();
 	virtual bool IsDead();
 	virtual void SetDead(bool blocked);
 	virtual void UpdatePosition();
@@ -187,7 +134,7 @@ protected:
 };
 
 #pragma code_seg(".text$009459BF")
-void cClassBDD9D7A5::Update()
+void cFreshCellPlayer::Update()
 {
 	switch (state)
 	{

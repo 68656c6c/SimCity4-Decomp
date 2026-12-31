@@ -3,6 +3,8 @@
 #include "cIGZCOM.h"
 #include "cIGZFramework.h"
 #include "cIGZMessageServer.h"
+#include "cGZWin.h"
+#include "cIGZMessageTarget.h"
 #define SLOT_(n) virtual void vfn_##n();
 #define SLOT_0080F760(n) SLOT_(n)
 #define SLOT4_0080F760(n) SLOT_0080F760(n##0) SLOT_0080F760(n##4) SLOT_0080F760(n##8) SLOT_0080F760(n##c)
@@ -20,7 +22,6 @@ public:
 cIGZGraphicSystem *RZGetGraphicSystem();                                         // 0x00913C1A
 cIGZCOM *GZCOM();                                                                // 0x0090DDF1
 cIGZFramework *RZGetFramework();                                                 // 0x008793EC
-class cIGZMessageTarget;
 class cIGZDecoderControl_0080F760 : public cIGZUnknown                                       // interface 0x09d002d2, the name is a guess
 {
 public:
@@ -46,16 +47,6 @@ public:
 protected:
 	T *service;
 };
-class cGZWin
-{
-public:
-	SLOT4_0080F760(0x0) SLOT4_0080F760(0x1) SLOT4_0080F760(0x2) SLOT4_0080F760(0x3) SLOT4_0080F760(0x4) SLOT4_0080F760(0x5) SLOT4_0080F760(0x6) SLOT4_0080F760(0x7) SLOT4_0080F760(0x8) SLOT4_0080F760(0x9) SLOT4_0080F760(0xa) SLOT4_0080F760(0xb) SLOT4_0080F760(0xc) SLOT4_0080F760(0xd) SLOT4_0080F760(0xe) SLOT4_0080F760(0xf) SLOT4_0080F760(0x10)
-	virtual void SetFlag(uint32_t flag, bool on);                                // +0x110
-	bool IsInitialized();                                                        // 0x0099BC31
-	bool Init();                                                                 // 0x0099C2C3
-	char pad_0x04[0xd8 - 4];
-};
-class cIGZMessageTarget { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj); };
 class cRZMessageTargetBase_0080F760 : public virtual cIGZMessageTarget {};                // the vbptr at +0xd8
 class cVideoWin_0080F760 : public cGZWin, public cRZMessageTargetBase_0080F760                     // the name is a guess
 {

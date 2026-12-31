@@ -195,6 +195,7 @@ bool UOcc_0065E510::Read(Stream_006574A0 *s)
 #include <list>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cIPowerPole.h"
 
 extern float DAT_00b46778_0064A270;                  // the unset coordinate
 struct cWirePoint                                    // a cS3DVector3
@@ -211,13 +212,6 @@ void __cdecl ReadName(Stream_006574A0 *stream, tOccupantName *name);         // 
 extern bool DAT_00b46764_0064CC20;
 void InitPowerPoleTables();                                                  // 0x64CC20
 
-class cIPowerPole
-{
-public:
-    virtual void vfn_0x00();
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-};
 // the game's list::resize takes the value by reference (0x64BBA0)
 struct tWireOccupantList : std::list<cIPowerPole *>
 {

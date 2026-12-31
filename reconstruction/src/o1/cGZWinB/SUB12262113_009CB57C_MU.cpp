@@ -27,7 +27,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -40,25 +39,10 @@ public:
 };
 
 #include <vector>
+#include "cIGZFontService.h"
 
 // ---- a colour-outlined window (name inferred), laid out as cIGZWinB_009CB57C (+0), cGZWin (+4)
-// vtables 0xAE1A28 (interface base), 0xAE1A78 (interface), 0xAE1AC8 (window)
-class cIGZFontService_009CB57C : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual void S5_009CB57C() = 0; virtual void S6_009CB57C() = 0; virtual void S7_009CB57C() = 0; virtual void S8() = 0;
-	virtual void S9_009CB57C() = 0; virtual void S10_009CB57C() = 0; virtual void S11_009CB57C() = 0; virtual void S12() = 0;
-	virtual void S13_009CB57C() = 0; virtual void S14_009CB57C() = 0; virtual void S15_009CB57C() = 0; virtual void S16() = 0;
-	virtual void S17_009CB57C() = 0; virtual void S18() = 0; virtual void S19() = 0; virtual void S20() = 0;
-	virtual void S21() = 0; virtual void S22() = 0; virtual void S23() = 0; virtual void S24() = 0;
-	virtual void S25() = 0; virtual void S26() = 0; virtual void S27() = 0; virtual void S28() = 0;
-	virtual void S29() = 0; virtual void S30_009CB57C() = 0;
-	virtual void DefaultColor4_009CB57C(int32_t id, int32_t &red, int32_t &green, int32_t &blue) = 0;   // slot 31
-	virtual uint32_t DefaultColor1_009CB57C(int32_t id) = 0;   // slot 32
-};
-cIGZFontService_009CB57C *RZGetFontService_009CB57C();   // 0x00913C72
+cIGZFontService *RZGetFontService_009CB57C();   // 0x00913C72
 
 struct cPoint2_009CB57C { cPoint2_009CB57C(); int32_t x, y; };   // ctor 0x00441A50
 

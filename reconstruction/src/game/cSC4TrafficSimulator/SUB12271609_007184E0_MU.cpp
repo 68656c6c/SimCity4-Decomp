@@ -7,6 +7,7 @@
 #include "cIGZMessageServer2.h"
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
+#include "cCellRect.h"
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -14,11 +15,6 @@
 #define V4 V1 V1 V1 V1
 
 struct cFloatRect_007184E0 { float left, top, right, bottom; };
-struct cCellRect_007184E0
-{
-	int left, top, right, bottom;
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-};
 class SC4ViewUtilities_007184E0
 {
 public:
@@ -136,7 +132,7 @@ void cSC4TrafficSimulator_007184E0::CheckForAccident()
 	{
 		mNextAccidentTime = time + (int)mAccidentInterval;
 		cFloatRect_007184E0 view = DAT_00b43dd8_007184E0->mViewRect;
-		cCellRect_007184E0 cells;
+		cCellRect cells;
 		cells.left = FloorToInt_007184E0(view.left * 0.0625f);
 		cells.right = CeilToInt_007184E0(view.right * 0.0625f);
 		cells.top = FloorToInt_007184E0(view.top * 0.0625f);

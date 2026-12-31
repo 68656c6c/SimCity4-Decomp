@@ -4,6 +4,8 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
 #include "gzcom.h"
+#include "cIGZPersistResourceManager.h"
+#include "cGZPersistResourceKey.h"
 
 // Matrix and transform text as in 0x005EE800 (SetRotation as in the matched 0x0061E8A0). The vector constructor leaves its fields unset here:
 // SetModelPosition_0064AD90 (0x0064AC70) of the same class passes such a vector to GetPosition without a store before it.
@@ -59,12 +61,6 @@ struct cS3DTransform_0064AD90
 	}
 };
 
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-	uint32_t type, group, instance;
-};
-
 class cISC4Occupant_0064AD90;
 class cISC43DModel_0064AD90 : public cIGZUnknown
 {
@@ -81,12 +77,6 @@ class cISC4ModelResource_0064AD90 : public cIGZUnknown
 public:
 	virtual void vfn_0x0c_0064AD90(); virtual void vfn_0x10_0064AD90();
 	virtual void CreateInstance(int index, void **model);                   // +0x14
-};
-
-class cIGZPersistResourceManager_0064AD90 : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **out, uint32_t, void *);   // +0x0c
 };
 
 class cISCPropertyHolder_0064AD90;
@@ -119,7 +109,7 @@ struct SC4ViewUtilities_0064AD90
 	float yaw;                                                              // +0x1c
 };
 
-extern cIGZPersistResourceManager_0064AD90 *gResourceManager_00B46768_0064AD90;
+extern cIGZPersistResourceManager *gResourceManager_00B46768_0064AD90;
 extern SC4ViewUtilities_0064AD90 *gView_00B43DD8_0064AD90;
 bool GetPropertyValue_0064AD90(cISCPropertyHolder_0064AD90 *holder, uint32_t id, cGZPersistResourceKey *key);
 uint32_t GetModelInstanceID_0064AD90(cISC4Occupant_0064AD90 *occupant, int, int, int, int, int, int);

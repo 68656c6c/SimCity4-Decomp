@@ -12,7 +12,7 @@ class cISC4Advisor;
 class cISC4BuildingOccupant;
 class cISCResExemplar;
 class cRZString;
-class SC4Percentage;
+struct SC4Percentage;
 
 class cISC4MySim : public cIGZUnknown
 {

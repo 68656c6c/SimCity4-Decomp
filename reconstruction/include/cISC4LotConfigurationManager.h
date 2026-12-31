@@ -11,7 +11,7 @@ struct cGZPersistResourceKey;
 class cISC4LotConfiguration;
 class cISC4LotConfigurationFilter;
 class cS3DRect2D;
-class cSC4LotConfigurationObject;
+struct cSC4LotConfigurationObject;
 
 class cISC4LotConfigurationManager : public cIGZUnknown
 {

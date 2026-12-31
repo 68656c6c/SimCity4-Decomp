@@ -3,6 +3,7 @@
 #include <algorithm>
 #include "cIGZFramework.h"
 #include "cISC4Occupant.h"
+#include "SC4Percentage.h"
 // List allocator on the game's allocator service.
 cIGZFramework *RZGetFramework();
 class cIGZAllocatorService_006E1570_006E1570 {
@@ -62,8 +63,7 @@ public:
     virtual void vfn_0x00_006E1570_006E1570(); virtual void vfn_0x04_006E1570_006E1570(); virtual void vfn_0x08_006E1570_006E1570(); virtual void vfn_0x0C_006E1570_006E1570();
     virtual void MessagePost(cGZMessage *message, int flags);   // +0x10
 };
-struct SC4Percentage_006E1570 { float value; SC4Percentage_006E1570() : value(0) {} };
-struct sStationInfo_006E1570 { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage_006E1570 strength; };
+struct sStationInfo_006E1570 { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage strength; };
 class AnchorContainer_006E1570_006E1570 {
 public:
     virtual void vfn_0x00_006E1570_006E1570(); virtual void vfn_0x04_006E1570_006E1570(); virtual void vfn_0x08_006E1570_006E1570(); virtual void vfn_0x0C_006E1570_006E1570(); virtual void vfn_0x10_006E1570_006E1570(); virtual void vfn_0x14_006E1570_006E1570(); virtual void vfn_0x18_006E1570_006E1570(); virtual void vfn_0x1C_006E1570_006E1570(); virtual void vfn_0x20_006E1570_006E1570(); virtual void vfn_0x24_006E1570_006E1570(); virtual void vfn_0x28_006E1570_006E1570(); virtual void vfn_0x2C_006E1570_006E1570(); virtual void vfn_0x30_006E1570_006E1570(); virtual void vfn_0x34_006E1570_006E1570(); virtual void vfn_0x38_006E1570_006E1570(); virtual void vfn_0x3C_006E1570_006E1570(); virtual void vfn_0x40_006E1570_006E1570(); virtual void vfn_0x44_006E1570_006E1570(); virtual void vfn_0x48_006E1570_006E1570(); virtual void vfn_0x4C_006E1570_006E1570(); virtual void vfn_0x50_006E1570_006E1570(); virtual void vfn_0x54_006E1570_006E1570();

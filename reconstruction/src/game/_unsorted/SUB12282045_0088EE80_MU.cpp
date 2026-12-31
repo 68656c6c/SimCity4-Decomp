@@ -2,11 +2,10 @@
 // Each channel is moved from its place in the source format to its place in the target format, then masked and added;
 // green has the same place in both formats and is added straight from the pixel.
 // A shift is the lowest bit of the channel that both formats keep.
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 namespace nSGLDX7
 {
-struct sChannels_0088EE80 { uint32_t r, g, b; };   // the channels of one pixel, at their place in the target format
+#include "sChannels.h"
+
 extern bool gFirst8888BGRTo888_0088EE80;   // 0x00B1341A
 
 #pragma code_seg(".text$0088EE80")
@@ -36,10 +35,10 @@ void Convert8888BGRTo888_0088EE80(uint8_t *dst, const uint8_t *src, int dstStrid
 		for (int x = width; x; x--)
 		{
 			uint32_t v = *s;
-			sChannels_0088EE80 p;
-			p.r = ((v & srcRMask) >> srcRShift) << dstRShift;
-			p.b = ((v & srcBMask) >> srcBShift) << dstBShift;
-			uint32_t pixel = ((p.r & dstRMask) + ((((v & srcGMask) >> srcGShift) << dstGShift) & dstGMask) + (p.b & dstBMask)) | dstAMask;
+			sChannels p;
+			p.a = ((v & srcRMask) >> srcRShift) << dstRShift;
+			p.g = ((v & srcBMask) >> srcBShift) << dstBShift;
+			uint32_t pixel = ((p.a & dstRMask) + ((((v & srcGMask) >> srcGShift) << dstGShift) & dstGMask) + (p.g & dstBMask)) | dstAMask;
 			d[0] = (uint8_t)pixel;
 			d[1] = (uint8_t)(pixel >> 8);
 			d[2] = (uint8_t)(pixel >> 16);

@@ -1,9 +1,9 @@
 //@@block 00429D90
 #include <map>
+#include "gzcom.h"
 extern char vt_a85218_429D90[], vt_a851c0_429D90[], vt_a851a4_429D90[], vt_a85194_429D90[], vt_a85080_429D90[], vt_a80810_429D90_00429D90[];
 void __cdecl Free_429D90_00429D90(void *p);
-struct Unk_429D90_00429D90 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
-struct Ref_429D90_00429D90 { Unk_429D90_00429D90 *p; ~Ref_429D90_00429D90() { if (p) p->Release(); } };
+struct Ref_429D90_00429D90 { cIGZUnknown *p; ~Ref_429D90_00429D90() { if (p) p->Release(); } };
 struct SB_429D90_00429D90 { char *b, *e, *c; ~SB_429D90_00429D90() { if (b) Free_429D90_00429D90(b); } };
 struct Str_429D90_00429D90 { void *vt; SB_429D90_00429D90 s; int rc; ~Str_429D90_00429D90() { vt = vt_a80810_429D90_00429D90; } };
 struct Html_429D90_00429D90 { char d[0x18]; ~Html_429D90_00429D90(); };

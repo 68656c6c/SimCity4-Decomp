@@ -3,15 +3,11 @@
 #include <list>
 #include <string>
 #include "cRZString.h"
+#include "cSLString.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-class cSLString_00694B00 : public cRZString {
-public:
-    cSLString_00694B00(unsigned group, unsigned instance, int flag);
-    unsigned group_, instance_, flag_;
-};
 struct Stream650_00694B00 {
     V4 V1 V1 V1
     virtual bool GetUint16(unsigned short* v);
@@ -153,7 +149,7 @@ bool Budget650_00694B00::Read(Stream650_00694B00* s)
         s->GetUint32(&id);
         s->GetUint32((unsigned long*)&group.a);
         s->GetString(group.name);
-        group.name = cSLString_00694B00(0x6a3ff01c, group.a, 1);
+        group.name = cSLString(0x6a3ff01c, group.a, 1);
         s->GetFloat64(&group.d0.v);
         s->GetFloat64(&group.d1.v);
         unsigned long cnt;

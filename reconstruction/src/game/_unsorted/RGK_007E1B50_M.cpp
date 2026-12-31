@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E1B50 { int t; std::string a; std::string b; int x, y, z; };
-extern std::vector<P_007E1B50> DAT_00b4e3b0;
-struct K_007E1B50 { K_007E1B50(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E1B50")
-K_007E1B50::K_007E1B50()
+template <> tPropertyDescription<kIntProperties, 13>::tPropertyDescription()
 {
-    P_007E1B50 e;
-    e.t = 0xd;
-    e.a = "kMinVehicleZoom";
-    e.x = 3; e.y = 0; e.z = 0;
-    DAT_00b4e3b0.push_back(e);
+	tNumberProperty property;
+	property.id = 0xd;
+	property.name = "kMinVehicleZoom";
+	property.value.integer = 3;
+	property.field_0x20.integer = 0;
+	property.field_0x24.integer = 0;
+	gIntProperties.push_back(property);
 }
 #pragma code_seg()

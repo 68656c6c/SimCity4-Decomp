@@ -1,15 +1,11 @@
 #include <vector>
 #include "cGZPersistResourceKey.h"
 #include "cISC4Occupant.h"
+#include "cIS3DModelInstance.h"
 #define S1_0050E4D0(p) virtual void p();
 #define S4(p) S1_0050E4D0(p##0) S1_0050E4D0(p##1) S1_0050E4D0(p##2) S1_0050E4D0(p##3)
 #define S16(p) S4(p##a) S4(p##b) S4(p##c) S4(p##d)
 #define S64_0050E4D0(p) S16(p##A) S16(p##B) S16(p##C) S16(p##D)
-
-class cIS3DModelInstance_0050E4D0 {
-public:
-    virtual void v0_0050E4D0();
-};
 
 class cIS3DModelInstanceAnimated_0050E4D0;
 
@@ -21,7 +17,7 @@ public:
     virtual void SetVisible(bool v);      // +0x38
 };
 
-class cIS3DModelInstanceAnimated_0050E4D0 : public virtual cIS3DModelInstance_0050E4D0 {
+class cIS3DModelInstanceAnimated_0050E4D0 : public virtual cIS3DModelInstance {
 public:
     virtual cIS3DModel_0050E4D0 *GetModel();       // +0x0
     S4(a) S1_0050E4D0(b0) S1_0050E4D0(b1) S1_0050E4D0(b2)
@@ -48,7 +44,7 @@ class cAutomatonBase_0050E4D0 { public:
 class cSC4Automaton_0050E4D0 : public cAutomatonBase_0050E4D0, public cISC4Occupant {
 public:
     cIS3DModelInstanceAnimated_0050E4D0 *AddModelInstance(const cGZPersistResourceKey &key);
-    void PositionModelInstance_0050E4D0(cIS3DModelInstance_0050E4D0 *inst);
+    void PositionModelInstance_0050E4D0(cIS3DModelInstance *inst);
 
     cISC4Occupant *AsOccupant_0050E4D0() { return this; }
     bool IsHidden_0050E4D0() const { return mHidden; }

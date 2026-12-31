@@ -13,6 +13,7 @@
 #include "cRZRandom.h"
 #include "cIGZMessageServer2.h"
 #include "cISCLua.h"
+#include "cSC4AdvisorSystemI.h"
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
@@ -74,17 +75,6 @@ public:
 };
 
 class cISC4AdviceI_0040AC10;
-class cISC4AdvisorI_0040AC10 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
-	virtual cIGZString *GetName() = 0;                     // +0x18
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
-	virtual void S19() = 0;
-	virtual bool RetireAdvice(cISC4AdviceI_0040AC10 *advice) = 0;   // +0x50
-};
 
 class cISC4GroupObjectI_0040AC10 : public cIGZUnknown
 {
@@ -110,21 +100,7 @@ public:
 	virtual void Cancel() = 0;                             // +0x88
 };
 
-class cSC4AdvisorSystemI_0040AC10 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual cISC4AdvisorI_0040AC10 *GetAdvisor(int id) = 0;         // +0x1C
-	virtual void S08() = 0;
-	virtual cRZRandom *GetRandom() = 0;                    // +0x24
-	virtual void S10() = 0; virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0;
-	virtual void S14() = 0; virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0;
-	virtual void S18() = 0; virtual void S19() = 0;
-	virtual cISC4AdviceI_0040AC10 *GetContextAdvice() = 0;          // +0x50
-	virtual void S21() = 0;
-	virtual int S22(int index) = 0;                        // +0x58
-};
-extern cSC4AdvisorSystemI_0040AC10 *gAdvisorSystem_0040AC10;   // 0x00B207C0
+extern cSC4AdvisorSystemI *gAdvisorSystem_0040AC10;   // 0x00B207C0
 
 class cISC4OrdinanceI_0040AC10 : public cIGZUnknown
 {
@@ -298,7 +274,7 @@ struct sLuaRef_0040AC10
 int __cdecl LUAExtension_nd_cancel_0040AC10(lua_State_0040AC10 *L)
 {
     sLuaRef_0040AC10 lua(L);
-    cSC4AdvisorSystemI_0040AC10 *sys = gAdvisorSystem_0040AC10;
+    cSC4AdvisorSystemI *sys = gAdvisorSystem_0040AC10;
     sys->GetContextAdvice();
     if (lua->GetTop() > 0 && lua->IsUserData(-1) && lua->ToUserData(-1) && lua->Tag(-1) == sys->S22(0))
     {

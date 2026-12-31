@@ -7,27 +7,10 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZPersistResourceManager.h"
+#include "cSLString.h"
+#include "cIGZGraphicSystem.h"
+#include "cGZPersistResourceKey.h"
 
-class cSLString_0076D3D0 : public cRZString
-{
-public:
-	cSLString_0076D3D0(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-private:
-	uint32_t key[3];
-};
-struct cRZRect
-{
-	int left, top, right, bottom;
-	cRZRect() {}
-	cRZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-};
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
 class cIGZImage_0076D3D0;
 
 class cIGZFont_0076D3D0
@@ -90,45 +73,6 @@ public:
 	virtual void vfn_0x0c_0076D3D0();
 	virtual void vfn_0x10_0076D3D0();
 	virtual cIGZFont_0076D3D0* GetFont(uint32_t id);   // 0x14
-};
-class cIGZGraphicSystem
-{
-public:
-	virtual void vfn_0x00_0076D3D0();
-	virtual void vfn_0x04_0076D3D0();
-	virtual void vfn_0x08_0076D3D0();
-	virtual void vfn_0x0c_0076D3D0();
-	virtual void vfn_0x10_0076D3D0();
-	virtual void vfn_0x14_0076D3D0();
-	virtual void vfn_0x18_0076D3D0();
-	virtual void vfn_0x1c_0076D3D0();
-	virtual void vfn_0x20_0076D3D0();
-	virtual void vfn_0x24_0076D3D0();
-	virtual void vfn_0x28_0076D3D0();
-	virtual void vfn_0x2c_0076D3D0();
-	virtual void vfn_0x30_0076D3D0();
-	virtual void vfn_0x34_0076D3D0();
-	virtual void vfn_0x38_0076D3D0();
-	virtual void vfn_0x3c_0076D3D0();
-	virtual void vfn_0x40_0076D3D0();
-	virtual void vfn_0x44_0076D3D0();
-	virtual void vfn_0x48_0076D3D0();
-	virtual void vfn_0x4c_0076D3D0();
-	virtual void vfn_0x50_0076D3D0();
-	virtual void vfn_0x54_0076D3D0();
-	virtual void vfn_0x58_0076D3D0();
-	virtual void vfn_0x5c_0076D3D0();
-	virtual void vfn_0x60_0076D3D0();
-	virtual void vfn_0x64_0076D3D0();
-	virtual void vfn_0x68_0076D3D0();
-	virtual void vfn_0x6c_0076D3D0();
-	virtual void vfn_0x70_0076D3D0();
-	virtual void vfn_0x74_0076D3D0();
-	virtual void vfn_0x78_0076D3D0();
-	virtual void vfn_0x7c_0076D3D0();
-	virtual void vfn_0x80_0076D3D0();
-	virtual void vfn_0x84_0076D3D0();
-	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue);   // 0x88
 };
 class cIGZWin
 {
@@ -677,7 +621,7 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 					{
 						// the ID is read before the constructor's arguments are pushed
 						uint32_t nameID = names->GetPropertyValue()->RefUint32()[i];
-						series.name = cSLString_0076D3D0(0x6a231eaa, nameID, true);
+						series.name = cSLString(0x6a231eaa, nameID, true);
 					}
 					else
 						series.name.erase();
@@ -780,7 +724,7 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 				{
 					// the ID is read before the constructor's arguments are pushed
 					uint32_t nameID = names->GetPropertyValue()->RefUint32()[i];
-					series.name = cSLString_0076D3D0(0x6a231eaa, nameID, true);
+					series.name = cSLString(0x6a231eaa, nameID, true);
 					graph->SetSeriesName(series.name, i);
 				}
 				else

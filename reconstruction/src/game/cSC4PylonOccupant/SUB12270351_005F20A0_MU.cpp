@@ -6,6 +6,7 @@
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
+#include "cS3DBox3.h"
 
 inline float Max(float a, float b) { return a > b ? a : b; }
 inline float Min_005F20A0(float a, float b) { return a < b ? a : b; }
@@ -67,10 +68,6 @@ struct cS3DTransform_005F20A0
 		return result;
 	}
 };
-struct cS3DBox3_005F20A0
-{
-	cS3DVector3 low, high;
-};
 struct sTextureVertex_005F20A0
 {
 	float x, y, z, u, v;
@@ -117,8 +114,8 @@ public:
 	int kind;                                        // +0x74
 	char pad_0x78[4];
 	cS3DTransform_005F20A0 transform;                         // +0x7C
-	cS3DBox3_005F20A0 bounds;                                 // +0xB4
-	cS3DBox3_005F20A0 worldBounds;                            // +0xCC
+	cS3DBox3 bounds;                                 // +0xB4
+	cS3DBox3 worldBounds;                            // +0xCC
 	sTextureVertex_005F20A0 vertices[4];                      // +0xE4
 	char pad_0x134[0x18];
 	short callNumber;                                // +0x14C
@@ -177,14 +174,14 @@ void cSC4PylonOccupant_005F20A0::RebuildModel()
 	transform.RotateY((float)atan2(-camera->direction.x, -camera->direction.z));
 	cS3DVector3 lowCorner_005F20A0(-halfWidth, 0.0f, 0.0f);
 	cS3DVector3 highCorner_005F20A0(halfWidth, height, 0.0f);
-	bounds.high = highCorner_005F20A0;
-	bounds.low = lowCorner_005F20A0;
+	bounds.max = highCorner_005F20A0;
+	bounds.min = lowCorner_005F20A0;
 	cS3DVector3 first = transform.TransformPoint(lowCorner_005F20A0);
 	cS3DVector3 second = transform.TransformPoint(highCorner_005F20A0);
 	cS3DVector3 high(Max(first.x, second.x), Max(first.y, second.y), Max(first.z, second.z));
 	cS3DVector3 low(Min_005F20A0(first.x, second.x), Min_005F20A0(first.y, second.y), Min_005F20A0(first.z, second.z));
-	worldBounds.high = high;
-	worldBounds.low = low;
+	worldBounds.max = high;
+	worldBounds.min = low;
 	if (callNumber != 0)
 		BuildCallNumberTexture_005F20A0(width, height);
 	cISC43DRender *renderer = g3DRender_005F20A0;

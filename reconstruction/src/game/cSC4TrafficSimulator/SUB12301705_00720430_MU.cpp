@@ -9,6 +9,7 @@
 #include "cIGZAllocatorService.h"
 #include "cIGZFramework.h"
 #include "cISC4NeighborConnection.h"
+#include "cISC4NetworkOccupant.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_00720430 { cIGZAllocatorService *p; ~AllocHold_00720430(); };   // 0x411870
@@ -172,12 +173,6 @@ struct cISC4Occupant_00720430
 	V1 V1 V1
 	virtual void vfn_0x3c(); V4 V1
 	virtual void GetCell(int &cellX, int &cellZ);                  // +0x54
-};
-struct cISC4NetworkOccupant_00720430                                        // 0xA821EF94
-{
-	V1 V1 virtual uint32_t Release(); V1
-	V16 V1 V1
-	virtual bool IsOfType(int network);                      // +0x58
 };
 typedef std::list<cISC4Occupant_00720430 *, OccupantListAlloc_00720430<cISC4Occupant_00720430 *> > OccupantList_00720430;
 
@@ -461,7 +456,7 @@ void cSC4TrafficSimulator_00720430::PrepareAfterLoad()
 		for (OccupantList_00720430::iterator o = occupants.begin(); o != lastOccupant; ++o)
 		{
 			cISC4Occupant_00720430 *occupant = *o;
-			cISC4NetworkOccupant_00720430 *networkOccupant;
+			cISC4NetworkOccupant *networkOccupant;
 			if (occupant->QueryInterface(0xa821ef94, reinterpret_cast<void **>(&networkOccupant)))
 			{
 				for (int network = 0; network < 13; ++network)

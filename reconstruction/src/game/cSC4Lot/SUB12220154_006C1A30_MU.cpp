@@ -6,6 +6,8 @@
 #include "cIGZAllocatorService.h"
 #include "cIGZFramework.h"
 #include "gzcom.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_006C1A30 { cIGZAllocatorService *p; ~AllocHold_006C1A30(); };   // 0x411870
@@ -45,13 +47,7 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_006C1A30<T> &, const ListAlloc_006C1A30<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_006C1A30<T> &, const ListAlloc_006C1A30<U> &) { return false; }
 
-struct cISC4Occupant_006C1A30 : cIGZUnknown { };
-struct cISC4NetworkOccupant_006C1A30 : cIGZUnknown
-{
-	virtual void vfn_0x0c_006C1A30(); virtual void vfn_0x10_006C1A30(); virtual void vfn_0x14_006C1A30(); virtual void vfn_0x18_006C1A30(); virtual void vfn_0x1c_006C1A30(); virtual void vfn_0x20_006C1A30();
-	virtual bool HasAnyNetworkFlag(uint32_t flag);   // +0x24
-};
-typedef std::list<cISC4Occupant_006C1A30 *, ListAlloc_006C1A30<cISC4Occupant_006C1A30 *> > OccupantList_006C1A30;
+typedef std::list<cISC4Occupant *, ListAlloc_006C1A30<cISC4Occupant *> > OccupantList_006C1A30;
 struct sCell_006C1A30 { int x, z; };
 struct sCellRect_006C1A30
 {
@@ -115,7 +111,7 @@ bool cSC4LotNetworkCheck_006C1A30::CheckNetworkAccess()
 		occupantManager->GetOccupants(occupants, first, last, 0xc772bf98, -1);
 		for (OccupantList_006C1A30::iterator it = occupants.begin(); it != occupants.end(); ++it)
 		{
-			cRZAutoRefCount<cISC4NetworkOccupant_006C1A30> network;
+			cRZAutoRefCount<cISC4NetworkOccupant> network;
 			if ((*it)->QueryInterface(0xa821ef94, network.AsPPVoid()) && network->HasAnyNetworkFlag(0x449))
 			{
 				accessByType[cISC4BuildingDevelopmentSimulator_006C0F30_006C1A30::kType0] = 1;

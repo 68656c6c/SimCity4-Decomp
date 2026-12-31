@@ -1,7 +1,5 @@
 // flags: o1
 // f13: small window-class methods in 0x99xxxx (generic stand-in structs).
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
@@ -10,7 +8,8 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 #define SLOT(name, off, ret, args) struct name : Fill<(off) / 4> { virtual ret m args = 0; };
 
-struct WinA { bool IsInitialized(); };
+#include "cGZWin.h"
+
 struct TE
 {
 	void AddEditFlag(uint32_t);
@@ -93,7 +92,7 @@ void Obj::SetCompositionFlags(uint32_t f)
 	{
 		uint32_t diff = FLD(uint32_t, 0x298) ^ f;
 		FLD(uint32_t, 0x298) = f;
-		if (((WinA *)((char *)this + 8))->IsInitialized() && (diff & 1))
+		if (((cGZWin *)((char *)this + 8))->IsInitialized() && (diff & 1))
 		{
 			if (FLD(uint32_t, 0x298) & 1)
 				((TE *)((char *)this + 0xe0))->AddEditFlag(0x10);
@@ -147,7 +146,7 @@ void Obj::fn9938FB(uint32_t v)
 	if (v != FLD(uint32_t, 0x12c))
 	{
 		FLD(uint32_t, 0x12c) = v;
-		((WinA *)((char *)this + 4))->IsInitialized();
+		((cGZWin *)((char *)this + 4))->IsInitialized();
 	}
 }
 

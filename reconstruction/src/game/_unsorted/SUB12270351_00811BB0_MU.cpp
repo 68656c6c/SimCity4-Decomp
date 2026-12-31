@@ -3,15 +3,8 @@
 #include <string.h>
 #include <vector>
 #pragma intrinsic(memset)
+#include "cRZCriticalSection.h"
 
-class cRZCriticalSection
-{
-public:
-	cRZCriticalSection();                          // 0x00930B91
-private:
-	void *section;
-	int count;
-};
 struct cHeadBlock_00811BB0                                  // 0x14 bytes
 {
 	short type;

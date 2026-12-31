@@ -6,72 +6,16 @@
 #include "gzcom.h"
 #include <string>
 #include "cRZString.h"
+#include "cHTMLElement.h"
+#include "cHtmlSink.h"
+#include "cHTMLDocument.h"
 
-// ---- cHtmlParserView model (names inferred) ----
+// ---- cHTMLDocument model (names inferred) ----
 #define FLD(t, o) (*(t *)((char *)this + (o)))
-
-class cHtmlItem
-{
-public:
-	virtual ~cHtmlItem();
-	char body[0x24];
-};
-class cHtmlSink
-{
-public:
-	virtual ~cHtmlSink();
-	virtual void Add(cHtmlItem *item);
-};
 
 template <int N> struct Idx4 {};
 template <int N> struct Fill4 : Fill4<N - 1> { virtual void f(Idx4<N>) = 0; };
 template <> struct Fill4<0> {};
-class cHtmlParserView : public Fill4<0x40 / 4>
-{
-public:
-	virtual void M40(cHtmlItem *q, cRZString *bg);
-	bool BodyTag();   // 0x907E42
-	bool F906ACD();
-	bool F905EA7(cHtmlItem *i);
-	bool F906C26(cHtmlItem *i);
-	bool F906BE1(cHtmlItem *i);
-	bool F906B90(cHtmlItem *i);
-	void EndTagX(const void *a, const void *b);   // 0x8FF7FD
-	void Step(bool flag);
-	bool Token(int c);
-	bool TokenEx(cHtmlSink *sink, int endTok, int val);
-	bool AddChild(cHtmlItem *item);
-	bool AddChild2(cHtmlItem *item);
-	bool StateB(cHtmlSink *sink);
-	bool StateC(cHtmlSink *sink);
-	bool Process(cHtmlSink *sink);
-	bool FontLike(cHtmlItem *item);   // 0x90727D
-	bool F906985(cHtmlItem *item);
-	bool F907C3E(cHtmlItem *item);
-	bool F906E59(cHtmlItem *item);
-	bool F905FED(cHtmlItem *item, int n);
-	bool F9063E6(cHtmlItem *item);
-	bool F9061DC(cHtmlItem *item);
-	bool F906D9B(cHtmlItem *item);
-	bool F906C6B(cHtmlItem *item);
-	bool F906D32(cHtmlItem *item);
-	bool F9066A3(cHtmlItem *item);
-	bool F906A5D(cHtmlItem *item);
-	bool F90614F(cHtmlItem *item);
-	bool F90097A(cHtmlItem *item);
-	bool F906754(cHtmlItem *item);
-	bool F906F1D(cHtmlItem *item);
-	bool F906D22(cHtmlItem *item);
-	bool ParseTABLE(cHtmlItem *item);
-	bool F8FFAC2();   // M8FFAC2
-	bool F8FFF91();
-	cHtmlItem *Lookup(int key);
-	void F8FEEFA(cHtmlItem *item);
-	void Reset();     // 0x902D28
-	void Update();    // 0x900E5F
-	void F9056DA();
-	bool TryAttr(const void *name, cRZString *out, int flag);   // 0x90072C
-};
 
 // ---- vcall helpers (work/d7/prelude.txt) ----
 #define VF(t, o) (*(t *)((char *)this + (o)))
@@ -109,7 +53,7 @@ struct sIter { void *node; void *ht; void Next(); };   // 0x8FF7E7
 struct sAttrMapIt { void Begin(sIter *out); };   // 0x97C081
 
 #pragma code_seg(".text$008FF7FD")
-void cHtmlParserView::EndTagX(const void *a, const void *b)
+void cHTMLDocument::EndTagX(const char *a, const char *b)
 {
 	if (FLD(int, 0x124)) {
 		sIter it;

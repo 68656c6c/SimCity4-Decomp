@@ -4,30 +4,8 @@
 // names are inferred.
 #include "gzcom.h"
 #include "cGZPersistResourceKey.h"
-
-class cISrcU_0096C5AA : public cIGZUnknown
-{
-public:
-	virtual void u3_0096C5AA(); virtual void u4_0096C5AA(); virtual void u5_0096C5AA(); virtual void u6_0096C5AA(); virtual void u7_0096C5AA(); virtual void u8_0096C5AA();
-	virtual void u9_0096C5AA(); virtual void u10_0096C5AA(); virtual void u11_0096C5AA();
-	virtual bool ReadU32_0096C5AA(uint32_t *out, uint32_t n);   // +0x30
-	virtual void u13_0096C5AA(); virtual void u14_0096C5AA();
-	virtual void u15_0096C5AA(); virtual void u16_0096C5AA(); virtual void u17_0096C5AA(); virtual void u18_0096C5AA(); virtual void u19_0096C5AA(); virtual void u20_0096C5AA();
-	virtual void u21_0096C5AA(); virtual void u22_0096C5AA(); virtual void u23_0096C5AA(); virtual void u24_0096C5AA(); virtual void u25_0096C5AA(); virtual void u26_0096C5AA();
-	virtual bool Read(void *dst, uint32_t n);   // +0x6C
-	virtual void u28_0096C5AA(); virtual void u29_0096C5AA(); virtual void u30_0096C5AA(); virtual void u31_0096C5AA(); virtual void u32_0096C5AA();
-	virtual void u33_0096C5AA(); virtual void u34_0096C5AA(); virtual void u35_0096C5AA(); virtual void u36_0096C5AA(); virtual void u37_0096C5AA();
-	virtual void u38_0096C5AA(); virtual void u39_0096C5AA(); virtual void u40_0096C5AA(); virtual void u41_0096C5AA(); virtual void u42_0096C5AA();
-	virtual void u43_0096C5AA(); virtual void u44_0096C5AA(); virtual void u45_0096C5AA(); virtual void u46_0096C5AA(); virtual void u47_0096C5AA();
-	virtual void u48_0096C5AA(); virtual void u49_0096C5AA(); virtual void u50_0096C5AA(); virtual void u51_0096C5AA();
-	virtual uint32_t GetSize_0096C5AA();   // +0xD0
-};
-class cIAuxU_0096C5AA : public cIGZUnknown
-{
-public:
-	virtual void u3_0096C5AA(); virtual void u4_0096C5AA();
-	virtual void Sig5_0096C5AA();    // +0x14
-};
+#include "cIAuxU.h"
+#include "cISrcU.h"
 
 template <class T> struct cRefHand_0096C5AA
 {
@@ -119,8 +97,8 @@ public:
 	int pos18_0096C5AA;                           // +0x18
 	uint32_t x1c_0096C5AA, x20;
 	cGZPersistResourceKey key;           // +0x24
-	cRefHand_0096C5AA<cISrcU_0096C5AA> src;                // +0x30
-	cRefHand2_0096C5AA<cIAuxU_0096C5AA> aux;               // +0x34
+	cRefHand_0096C5AA<cISrcU> src;                // +0x30
+	cRefHand2_0096C5AA<cIAuxU> aux;               // +0x34
 	uint8_t hdr[0x14];                   // +0x38
 	bool f4c_0096C5AA;
 	uint32_t x50, x54, x58;

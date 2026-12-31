@@ -6,15 +6,10 @@
 #include "cISC4EffectsManager.h"
 #include "cISC4VisualEffect.h"
 #include "cISTETerrain.h"
+#include "cCellRect.h"
 #include "cSC4ResponseCurve.h"
 
 // changeFlags_006E63C0: 1 = translated, 2 = scaled
-
-struct cCellRect_006E63C0
-{
-	int32_t left, top, right, bottom;
-	int32_t GetWidth() const { return right - left + 1; }
-};
 
 // Visits the cells of a rectangle in random order.
 class cRandomCellIterator_006E63C0
@@ -58,7 +53,7 @@ private:
 	uint8_t mState;                 // 2 = finished
 	bool mbUseStep;                 // too many cells for the list
 	bool mbRectChanged;
-	cCellRect_006E63C0 mRect;                // +0x04
+	cCellRect mRect;                // +0x04
 	int32_t mCellCount;             // +0x14
 	std::vector<uint16_t> mCells;   // +0x18
 	int32_t mIndex;                 // +0x24
@@ -134,7 +129,7 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 	while (mTractIterator.GetNext(&tractX, &tractZ))
 	{
 		int32_t water = 0, air = 0, radiation = 0, garbage = 0;
-		cCellRect_006E63C0 cells;
+		cCellRect cells;
 		cells.left = tractX * 8;
 		cells.top = tractZ * 8;
 		cells.right = cells.left + 7;

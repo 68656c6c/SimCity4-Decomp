@@ -1,51 +1,13 @@
 // flags: o1
-// cRZLanguageUtility_009284BA::MakeTimeString (vtable 0x00AD1250 slot 9).
+// cRZLanguageUtility::MakeTimeString (vtable 0x00AD1250 slot 9).
 // Types from RZLanguageManager.cpp (integrated class file).
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cRZLanguageUtility_009284BA
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool GetDayName_009284BA(uint8_t dayOfWeek, cIGZString& outString);
-	virtual bool GetAbbrDayName_009284BA(uint8_t dayOfWeek, cIGZString& outString);
-	virtual bool GetMonthName_009284BA(uint8_t month, cIGZString& outString);
-	virtual bool GetAbbrMonthName_009284BA(uint8_t month, cIGZString& outString);
-	virtual bool MakeTimeString(int32_t hour, int32_t minute, int32_t second, cIGZString& outString);
-	virtual bool MakeDateString_009284BA(int32_t month, int32_t day, uint32_t year, cIGZString& outString, uint32_t dateFormat);
-	virtual bool GetCurrencySymbol_009284BA(cIGZString& outString);
-	virtual bool DoesCurrencySymbolPrecedeAmount_009284BA();
-	virtual bool IsSpaceBetweenCurrencySymbolAndAmount_009284BA();
-	virtual bool GetThousandSeparator_009284BA(cIGZString& outString);
-	virtual bool GetDecimalSeparator_009284BA(cIGZString& outString);
-	virtual bool MakeMoneyString_009284BA(int64_t value, cIGZString& outString, cIGZString const* currencySymbol);
-	virtual bool MakeFormattedMoneyString_009284BA(double value, cIGZString& outString, cIGZString const& format, cIGZString const* currencySymbol);
-	virtual bool MakeNumberString_009284BA(int64_t value, cIGZString& outString);
-
-	__forceinline void LoadCurrencySymbol_009284BA(cIGZString &dst, cIGZString const *currencySymbol)
-	{
-		if (currencySymbol)
-			dst = *currencySymbol;
-		else
-			GetCurrencySymbol_009284BA(dst);
-	}
-
-protected:
-	uint32_t refCount;      // +0x04
-	uint32_t language;      // +0x08
-	uint32_t country;       // +0x0C
-	uint8_t initialized;    // +0x10
-	cRZString space;        // +0x14 (non-breaking space between symbol and amount)
-};
+#include "cRZLanguageUtility.h"
 
 #pragma code_seg(".text$009284BA")
-bool cRZLanguageUtility_009284BA::MakeTimeString(int32_t hour, int32_t minute, int32_t second, cIGZString &outString)
+bool cRZLanguageUtility::MakeTimeString(int32_t hour, int32_t minute, int32_t second, cIGZString &outString)
 {
 	cRZString str;
 	if (hour >= 24)

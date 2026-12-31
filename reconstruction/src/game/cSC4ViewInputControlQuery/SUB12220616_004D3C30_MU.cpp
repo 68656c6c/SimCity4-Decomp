@@ -3,15 +3,11 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZWinMgr.h"
 #include "cISC4Occupant.h"
+#include "cIGZWinGen.h"
+#include "cRZCallbackTimer.h"
 #define SLOT_004D3C30(n) virtual void vfn_##n();
 #define SLOT4_004D3C30(n) SLOT_004D3C30(n##0) SLOT_004D3C30(n##4) SLOT_004D3C30(n##8) SLOT_004D3C30(n##c)
 class cISCPropertyHolder;
-class cIGZWinGen_004D3C30 : public cIGZUnknown                // interface 0x5386d516
-{
-public:
-	SLOT_004D3C30(0x0c) SLOT_004D3C30(0x10) SLOT_004D3C30(0x14) SLOT_004D3C30(0x18)
-	virtual void SetWinProc(void *winProc);           // +0x1c, the name is a guess
-};
 typedef bool (*tWinProcCallback)(uint32_t message, uint32_t data, void *window, void *owner);
 class cIGZWin : public cIGZUnknown
 {
@@ -56,9 +52,9 @@ class cQueryDialogWinProc_004D3C30 : public cQueryWinProcBase0_004D3C30, public 
 {
 public:
 	void *operator new(size_t size) { return AllocateObject_004D3C30(size); }
-	cQueryDialogWinProc_004D3C30(cIGZWinGen_004D3C30 *window);          // 0x004C5620
+	cQueryDialogWinProc_004D3C30(cIGZWinGen *window);          // 0x004C5620
 	int field_0x0c;
-	cIGZWinGen_004D3C30 *window;                               // +0x10
+	cIGZWinGen *window;                               // +0x10
 	int field_0x14;
 };
 class cQueryListener_004D3C30 : public cIGZUnknown            // vtable 0x00A90B38
@@ -69,16 +65,6 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	SLOT_004D3C30(0x0c)
-};
-class cRZCallbackTimer_004D3C30
-{
-public:
-	cRZCallbackTimer_004D3C30();                               // 0x00932C23
-	~cRZCallbackTimer_004D3C30();                              // 0x00932AFE
-	bool SetCallback(void (*callback)(void *), void *data);   // 0x00932A4A
-	bool Start(uint32_t interval, cIGZUnknown *owner);        // 0x00932CB8
-	bool Stop();                                      // 0x00932A12
-	char pad_0x00[0x28];
 };
 struct sQueryDialogState_004D3C30                             // 0x00B21840
 {
@@ -110,7 +96,7 @@ bool DoQueryDialog_004D3C30(cISC4Occupant *occupant)
 		cSC4View_004D3C30 *view = g_b43dc4_004D3C30;
 		uint32_t previousCategories = view->GetCoverageRadiusHelper()->categories;
 		uint32_t categories = view->GetCoverageRadiusHelper()->GetCategories(occupant);
-		cRZCallbackTimer_004D3C30 timer;
+		cRZCallbackTimer timer;
 		if (categories)
 		{
 			view->GetCoverageRadiusHelper()->SetCategories(categories);
@@ -120,7 +106,7 @@ bool DoQueryDialog_004D3C30(cISC4Occupant *occupant)
 		}
 		window->PullToFront();
 		cRZAutoRefCount<cQueryDialogWinProc_004D3C30> winProc;
-		cIGZWinGen_004D3C30 *winGen;
+		cIGZWinGen *winGen;
 		if (window->QueryInterface(0x5386d516, (void **)&winGen))
 		{
 			winProc = new cQueryDialogWinProc_004D3C30(winGen);

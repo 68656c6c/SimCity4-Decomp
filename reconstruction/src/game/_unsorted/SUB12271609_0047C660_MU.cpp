@@ -8,6 +8,7 @@
 #include "cISC4LotDeveloper.h"
 #include "cISC4LotManager.h"
 #include "cISC4Occupant.h"
+#include "cSC4LotConfigurationObject.h"
 
 class cISC4NatureOccupant_0047C660
 {
@@ -17,15 +18,10 @@ public:
 	virtual void vfn_0x0c_0047C660();
 	virtual uint32_t vfn_0x10();   // returns the flora type
 };
-struct cSC4LotConfigurationObject_0047C660
-{
-	uint8_t type;         // 0 = building, 4 = flora
-	char pad_0x01[0x33];
-};
 struct cSC4LotConfiguration_0047C660
 {
 	char pad_0x00[0x90];
-	std::vector<cSC4LotConfigurationObject_0047C660> objects;   // +0x90
+	std::vector<cSC4LotConfigurationObject> objects;   // +0x90
 };
 class cSC4LotConfigurationManager_0047C660
 {
@@ -37,7 +33,7 @@ public:
 	virtual void vfn_0x40_0047C660(); virtual void vfn_0x44_0047C660(); virtual void vfn_0x48_0047C660(); virtual void vfn_0x4c_0047C660();
 	virtual void vfn_0x50_0047C660(); virtual void vfn_0x54_0047C660(); virtual void vfn_0x58_0047C660(); virtual void vfn_0x5c_0047C660();
 	virtual void vfn_0x60_0047C660(); virtual void vfn_0x64_0047C660(); virtual void vfn_0x68_0047C660();
-	virtual void GetObjectIDArray(cSC4LotConfigurationObject_0047C660 *object, std::vector<uint32_t> &types) const;   // +0x6c
+	virtual void GetObjectIDArray(cSC4LotConfigurationObject *object, std::vector<uint32_t> &types) const;   // +0x6c
 };
 extern cISC4LotManager *DAT_00b43d08_0047C660;
 extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68_0047C660;
@@ -53,7 +49,7 @@ public:
 	char pad_0x164[0x190 - 0x164];
 	cSC4LotConfiguration_0047C660 *lotConfiguration;        // +0x190
 	char pad_0x194[0x1b0 - 0x194];
-	cSC4LotConfigurationObject_0047C660 *selectedObject;    // +0x1b0
+	cSC4LotConfigurationObject *selectedObject;    // +0x1b0
 	char pad_0x1b4[0x1e4 - 0x1b4];
 	uint32_t field_0x1e4;
 };

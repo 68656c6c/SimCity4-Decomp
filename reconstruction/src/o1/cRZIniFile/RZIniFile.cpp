@@ -9,23 +9,11 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZFile.h"
+#include "cRZIniFileSections.h"
 
 extern "C" void __cdecl RZStringSprintf(cRZString *string, const char *format, ...);
 void RZBinaryToHex(const void *data, uint32_t size, char *hex);        // 0x0090FEF4
 bool RZHexToBinary(const char *hex, uint32_t length, void *data);      // 0x0090FF33
-
-// +0x1C: the sections (12 bytes)
-class cRZIniFileSections
-{
-public:
-	cRZIniFileSections();    // 0x00671890
-	~cRZIniFileSections();   // 0x00662B30
-	void clear();            // 0x00662AF0
-	void *find(const cRZString &name);   // 0x00662840 (the node, or the header)
-	void *header;
-private:
-	void *data[2];
-};
 
 // +0x28: the entries, (key, value) string pairs (12 bytes)
 class cRZIniFileEntries

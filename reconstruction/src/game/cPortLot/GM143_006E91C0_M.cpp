@@ -4,16 +4,8 @@
 #include <stddef.h>
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
+#include "SC4Percentage.h"
 class cSC4PortDeveloper;
-class SC4Percentage
-{
-public:
-	SC4Percentage() : value(0) {}
-	SC4Percentage(float newValue) : value(newValue) {}
-	operator float() const { return value; }
-private:
-	float value;
-};
 extern cISC4LotManager *gLotManager;                  // 0xB43D08
 class cISC4DemandSimulator
 {

@@ -1,21 +1,14 @@
+#include "gzcom.h"
 // @place 00991E00 ??_G?$tObject_00991E00@$0A@@@UAEPAXI@Z
 // A window-surface object (names inferred): base 0x4C bytes (constructor 0x008272E0), a second base at +0x4C
-// (vtable 0x00ADB388) carrying the "initialised" flag at +0x50.
-class cIUnknown_00991E00
-{
-public:
-	virtual void QueryInterface();
-	virtual void AddRef();
-	virtual void Release();
-};
 
 struct tAutoPtr_00991E00
 {
 	tAutoPtr_00991E00() : object(0) {}
 	~tAutoPtr_00991E00() { if (object) object->Release(); }
-	tAutoPtr_00991E00 &operator=(cIUnknown_00991E00 *other)
+	tAutoPtr_00991E00 &operator=(cIGZUnknown *other)
 	{
-		cIUnknown_00991E00 *old = object;
+		cIGZUnknown *old = object;
 		if (other != old)
 		{
 			if (other)
@@ -26,7 +19,7 @@ struct tAutoPtr_00991E00
 		}
 		return *this;
 	}
-	cIUnknown_00991E00 *object;
+	cIGZUnknown *object;
 };
 
 class __declspec(novtable) cInterfaceA_00991E00

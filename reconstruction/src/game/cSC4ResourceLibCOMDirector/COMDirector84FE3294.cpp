@@ -3,6 +3,7 @@
 // class factories (the window classes built on 0x00687C20 are still in the
 // scaffold); on start it registers one system service and adds its hooks.
 #include "GZCOMDirectorSupport.h"
+#include "cWin687C20Secondary.h"
 
 cIGZUnknown *Create687F40();  // 0x00687F40
 cIGZUnknown *Create687FA0();  // 0x00687FA0
@@ -175,20 +176,6 @@ protected:
 	uint8_t primaryData[0xD8 - 4];
 };
 
-class cWin687C20Secondary   // (an interface at +0xD8: its first slots adjust and forward)
-{
-public:
-	virtual void S000();
-	virtual void S001();
-	virtual void S002();
-	virtual void S003();
-	virtual void S004();
-	virtual void S005();
-	virtual void S006();
-	virtual void S007();
-	virtual void S008();
-};
-
 class cWin687C20 : public cWin687C20Primary, public cWin687C20Secondary
 {
 public:
@@ -269,7 +256,6 @@ public:
 	virtual void P004();   // 0x00688B50
 	virtual void S007();   // 0x00688CE0
 };
-
 
 DECLARE_OPAQUE_CLASS(cClass453429B3_67E360, 0x28)   // constructor 0x0067E360
 DECLARE_OPAQUE_CLASS(cClass053429C8_67E3A0, 0x28)   // constructor 0x0067E3A0

@@ -14,6 +14,7 @@
 #include "cRZDate.h"
 #include "cIGZMessageServer2.h"
 #include "cISCLua.h"
+#include "cSC4AdvisorSystemI.h"
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
@@ -88,20 +89,6 @@ public:
 	virtual bool RetireAdvice(cISC4AdviceI *advice) = 0;   // +0x50
 };
 
-class cSC4AdvisorSystemI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual cISC4AdvisorI *GetAdvisor(int id) = 0;         // +0x1C
-	virtual void S08() = 0;
-	virtual cRZRandom *GetRandom() = 0;                    // +0x24
-	virtual void S10() = 0; virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0;
-	virtual void S14() = 0; virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0;
-	virtual void S18() = 0; virtual void S19() = 0;
-	virtual cISC4AdviceI *GetContextAdvice() = 0;          // +0x50
-	virtual void S21() = 0;
-	virtual int S22(int index) = 0;                        // +0x58
-};
 extern cSC4AdvisorSystemI *gAdvisorSystem;   // 0x00B207C0
 
 class cISC4OrdinanceI : public cIGZUnknown

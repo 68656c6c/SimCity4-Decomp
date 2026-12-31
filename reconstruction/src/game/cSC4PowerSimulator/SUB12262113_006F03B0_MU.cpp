@@ -13,12 +13,8 @@
 #include "cISC4DepartmentBudget.h"
 #include "cISC4LineItem.h"
 #include "cISC4PowerSimulator.h"
+#include "cISC4OccupantManager.h"
 
-class cISC4OccupantManager : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006F03B0();   // +0x0c
-};
 class cISC4SimGrid_006F03B0 : public cIGZUnknown
 {
 public:

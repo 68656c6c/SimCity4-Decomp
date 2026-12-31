@@ -7,6 +7,7 @@
 #include "gzcom.h"
 #include <string>
 #include "cRZString.h"
+#include "cRZSystemService.h"
 
 // string temporary whose destructor drops the vptr store (ctor 0x00408480)
 struct sStrCD5 { virtual void V0(); std::string s; uint32_t rc; sStrCD5(const char *p); };
@@ -116,18 +117,11 @@ bool cHolderD5::MatchText(int id, const char *needle, bool caseSens)
 	return false;
 }
 
-struct SvcAD5 { virtual void a0(); virtual void a1(); virtual void a2(); };
-struct SvcBD5 { virtual void b0(); virtual void b1(); };
-struct SysSvcD5 : public SvcAD5, public SvcBD5
-{
-	SysSvcD5(uint32_t iid, int n);   // 0x0091DE0F
-	char d[0x14];
-};
 struct IfD5 { virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3(); virtual void i4(); };
 struct cCellMapD5 { void Init(); uint32_t d[3]; };   // 0x009A9C16
 struct cUIntSetD5 { void Init(); uint32_t d[3]; };   // 0x008775E4
 
-struct cSparseSvcD5 : public IfD5, public SysSvcD5
+struct cSparseSvcD5 : public IfD5, public cRZSystemService
 {
 	cSparseSvcD5();
 	virtual void i0();

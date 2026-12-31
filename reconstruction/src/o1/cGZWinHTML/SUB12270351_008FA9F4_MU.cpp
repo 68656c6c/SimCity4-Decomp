@@ -205,7 +205,6 @@ struct IfD_008FA9F4
 	virtual void v3(void*);
 	virtual void v4();
 };
-struct cHtmlCtx_008FA9F4 { void Op62_008FA9F4(); };   // 0x008FDE62
 struct sPt_008FA9F4 { int a, b; };
 void F8FB654_008FA9F4(void *, void *, void *);   // 0x008FB654 (cdecl)
 struct IfX48_008FA9F4
@@ -458,9 +457,6 @@ struct RectU_008FA9F4 { union { Rect_008FA9F4 rc; struct { int rl, rt, rr, rb; }
 #include "cRZRect.h"
 
 struct sz { int w, h; bool Eq_008FA9F4(const sz *o); };   // 0x00798070
-class cIGZPersistCacheStrategy_008FA9F4 { public: virtual bool QueryInterface(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class cRZCriticalSection { public: virtual ~cRZCriticalSection(); virtual uint32_t Lock(); virtual uint32_t Unlock(); private: void *platformData; };
-class cRZCriticalSectionHolder { public: cRZCriticalSectionHolder(cRZCriticalSection &cs); ~cRZCriticalSectionHolder() { cs.Unlock(); } private: const void *vtable; cRZCriticalSection &cs; };
 struct IfOutA_008FA9F4
 {
 	virtual void g0_008FA9F4();

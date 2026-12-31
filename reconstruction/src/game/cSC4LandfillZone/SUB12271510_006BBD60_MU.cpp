@@ -3,18 +3,9 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
-typedef unsigned int uint32_t;
+#include "cRZCellMapBool.h"
 void *GameNew_006BBD60(uint32_t size);   // 0x005E55E0
 void GameDelete_006BBD60(void *p);       // 0x005E5620
-// one bit for each cell
-class cRZCellMapBool_006BBD60
-{
-public:
-	virtual ~cRZCellMapBool_006BBD60();                       // vtable 0x00A86364
-
-	uint32_t mWidth_006BBD60, mHeight, mWordsPerColumn;
-	uint32_t **mColumns;
-};
 class cSC4CellRegion_006BBD60
 {
 public:
@@ -23,7 +14,7 @@ public:
 	void operator delete(void *p) { GameDelete_006BBD60(p); }
 
 	cRZRect mBounds;
-	cRZCellMapBool_006BBD60 mCells;   // +0x10
+	cRZCellMapBool mCells;   // +0x10
 };
 struct tCell_006BBD60
 {

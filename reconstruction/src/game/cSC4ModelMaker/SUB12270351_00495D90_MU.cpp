@@ -3,6 +3,7 @@
 #include <new>
 #include "cIGZAllocatorService.h"
 #include "cISC4Occupant.h"
+#include "cCellRect.h"
 #define VFN4_00495D90(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 
 class cIGZCOM
@@ -58,7 +59,6 @@ struct OccupantList_00495D90 : std::list<cISC4Occupant *, cGZAllocator_00495D90<
 	~OccupantList_00495D90();                                                          // 0x00413FE0
 };
 struct cCellPoint_00495D90 { int x, z; };
-struct cCellRect_00495D90 { int left, top, right, bottom; };
 
 class cISC4OccupantManager_00495D90
 {
@@ -70,7 +70,7 @@ public:
 class cSC4ModelBackgroundLoader_00495D90
 {
 public:
-	int Start(int rotation, int zoom, cCellRect_00495D90 *cells, cCellPoint_00495D90 *center);  // 0x0048DAE0
+	int Start(int rotation, int zoom, cCellRect *cells, cCellPoint_00495D90 *center);  // 0x0048DAE0
 };
 
 class cSC4ModelMaker_00495D90
@@ -86,7 +86,7 @@ private:
 	int field_0x58;
 	int occupantFilter;                                   // +0x5c
 	char pad_0x60[0x2c];
-	cCellRect_00495D90 visibleCells;                               // +0x8c
+	cCellRect visibleCells;                               // +0x8c
 	cCellPoint_00495D90 center;                                    // +0x9c
 	bool loading;                                         // +0xa4
 	cCellPoint_00495D90 lastCenter;                                // +0xa8

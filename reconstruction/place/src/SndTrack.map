@@ -3,32 +3,32 @@ S ?erase@?$list@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@_STL@@
 S ?insert@?$set@IUcIdLess@@V?$allocator@I@_STL@@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@_STL@@_N@2@ABI@Z .text$0093C041
 S ?clear@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLess@@V?$allocator@I@2@@_STL@@QAEXXZ .text$0093C099
 S ??0?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLess@@V?$allocator@I@2@@_STL@@QAE@ABUcIdLess@@ABV?$allocator@I@1@@Z .text$0093C0C2
-S ??1?$vector@V?$cSndRef@VcIPropMap@@@@V?$allocator@V?$cSndRef@VcIPropMap@@@@@_STL@@@_STL@@QAE@XZ .text$0093DE49
+S ??1?$vector@V?$cSndRef@VcITrackPropMap@@@@V?$allocator@V?$cSndRef@VcITrackPropMap@@@@@_STL@@@_STL@@QAE@XZ .text$0093DE49
 S ??0?$set@IUcIdLess@@V?$allocator@I@_STL@@@_STL@@QAE@XZ .text$0093DE80
-S ?QueryInterface@cSndTrack@@W3AE_NIPAPAX@Z .text$0093E54A
-S ?AddRef@cSndTrack@@W3AEIXZ .text$0093E552
-S ?Release@cSndTrack@@W3AEIXZ .text$0093E55A
-S ?QueryInterface@cSndTrack@@W7AE_NIPAPAX@Z .text$0093E562
-S ?AddRef@cSndTrack@@W7AEIXZ .text$0093E56A
-S ?Release@cSndTrack@@W7AEIXZ .text$0093E572
-S ?QueryInterface@cSndTrack@@WM@AE_NIPAPAX@Z .text$0093E582
-S ?AddRef@cSndTrack@@WM@AEIXZ .text$0093E58A
-S ?Release@cSndTrack@@WM@AEIXZ .text$0093E592
-S ?QueryInterface@cSndTrack@@WBA@AE_NIPAPAX@Z .text$0093E59A
-S ?AddRef@cSndTrack@@WBA@AEIXZ .text$0093E5A2
-S ?Release@cSndTrack@@WBA@AEIXZ .text$0093E5AA
-S ?QueryInterface@cSndTrack@@WBE@AE_NIPAPAX@Z .text$0093E5B2
-S ?AddRef@cSndTrack@@WBE@AEIXZ .text$0093E5BA
-S ?Release@cSndTrack@@WBE@AEIXZ .text$0093E5C2
-S ?QueryInterface@cSndTrack@@WBI@AE_NIPAPAX@Z .text$0093E5D2
-S ?AddRef@cSndTrack@@WBI@AEIXZ .text$0093E5DA
-S ?Release@cSndTrack@@WBI@AEIXZ .text$0093E5E2
-S ?QueryInterface@cSndTrack@@WBM@AE_NIPAPAX@Z .text$0093E5EA
-S ?AddRef@cSndTrack@@WBM@AEIXZ .text$0093E5F2
-S ?Release@cSndTrack@@WBM@AEIXZ .text$0093E5FA
-S ??_GcSndTrack@@UAEPAXI@Z .text$0093E882
+S ?QueryInterface@cHitTrackPlayer@@W3AE_NIPAPAX@Z .text$0093E54A
+S ?AddRef@cHitTrackPlayer@@W3AEIXZ .text$0093E552
+S ?Release@cHitTrackPlayer@@W3AEIXZ .text$0093E55A
+S ?QueryInterface@cHitTrackPlayer@@W7AE_NIPAPAX@Z .text$0093E562
+S ?AddRef@cHitTrackPlayer@@W7AEIXZ .text$0093E56A
+S ?Release@cHitTrackPlayer@@W7AEIXZ .text$0093E572
+S ?QueryInterface@cHitTrackPlayer@@WM@AE_NIPAPAX@Z .text$0093E582
+S ?AddRef@cHitTrackPlayer@@WM@AEIXZ .text$0093E58A
+S ?Release@cHitTrackPlayer@@WM@AEIXZ .text$0093E592
+S ?QueryInterface@cHitTrackPlayer@@WBA@AE_NIPAPAX@Z .text$0093E59A
+S ?AddRef@cHitTrackPlayer@@WBA@AEIXZ .text$0093E5A2
+S ?Release@cHitTrackPlayer@@WBA@AEIXZ .text$0093E5AA
+S ?QueryInterface@cHitTrackPlayer@@WBE@AE_NIPAPAX@Z .text$0093E5B2
+S ?AddRef@cHitTrackPlayer@@WBE@AEIXZ .text$0093E5BA
+S ?Release@cHitTrackPlayer@@WBE@AEIXZ .text$0093E5C2
+S ?QueryInterface@cHitTrackPlayer@@WBI@AE_NIPAPAX@Z .text$0093E5D2
+S ?AddRef@cHitTrackPlayer@@WBI@AEIXZ .text$0093E5DA
+S ?Release@cHitTrackPlayer@@WBI@AEIXZ .text$0093E5E2
+S ?QueryInterface@cHitTrackPlayer@@WBM@AE_NIPAPAX@Z .text$0093E5EA
+S ?AddRef@cHitTrackPlayer@@WBM@AEIXZ .text$0093E5F2
+S ?Release@cHitTrackPlayer@@WBM@AEIXZ .text$0093E5FA
+S ??_GcHitTrackPlayer@@UAEPAXI@Z .text$0093E882
 S ??4?$cSndRef@VcIPersistSeg@@@@QAEAAV0@ABV0@@Z .text$00969FEA
-S ??$_Destroy@PAV?$cSndRef@VcIPropMap@@@@@_STL@@YAXPAV?$cSndRef@VcIPropMap@@@@0@Z .text$00981543
+S ??$_Destroy@PAV?$cSndRef@VcITrackPropMap@@@@@_STL@@YAXPAV?$cSndRef@VcITrackPropMap@@@@0@Z .text$00981543
 S ??_7cI206077D2@@6B@ .rdata$00AC2B18
 S ??_7cIE9D00A9A@@6B@ .rdata$00AC2BF0
 S ??_C@_0BE@ONHKDJNL@Illegal?5Register?5Id?$AA@ .rdata$00AD2B90
@@ -37,14 +37,14 @@ S ??_C@_0BG@OKPHJJOD@Sample?5file?5not?5found?$AA@ .rdata$00AD2C1C
 S ??_C@_0BD@FLDPOAME@Recursive?5sound?5id?$AA@ .rdata$00AD2C34
 S ??_C@_0DL@MDEGHLG@Attempt?5to?5set?5target?5to?5object?5@ .rdata$00AD2C48
 S ??_C@_0CF@JNBFAJFF@Attempt?5to?5play?5note?5with?5no?5cha@ .rdata$00AD2C84
-S ??_7cSndTrack@@6BcIE9D00A9A@@@ .rdata$00AD3CF0
-S ??_7cSndTrack@@6BcIDD583E2D@@@ .rdata$00AD3D08
-S ??_7cSndTrack@@6BcI5B34F0AF@@@ .rdata$00AD3D28
-S ??_7cSndTrack@@6BcIAA11A64F@@@ .rdata$00AD3D38
-S ??_7cSndTrack@@6BcI206077D2@@@ .rdata$00AD3D48
-S ??_7cSndTrack@@6BcI306077D2@@@ .rdata$00AD3DE0
-S ??_7cSndTrack@@6BcIPropertyStore@@@ .rdata$00AD3E24
-S ??_7cSndTrack@@6BcITrack@@@ .rdata$00AD3E48
+S ??_7cHitTrackPlayer@@6BcIE9D00A9A@@@ .rdata$00AD3CF0
+S ??_7cHitTrackPlayer@@6BcIDD583E2D@@@ .rdata$00AD3D08
+S ??_7cHitTrackPlayer@@6BcI5B34F0AF@@@ .rdata$00AD3D28
+S ??_7cHitTrackPlayer@@6BcIAA11A64F@@@ .rdata$00AD3D38
+S ??_7cHitTrackPlayer@@6BcI206077D2@@@ .rdata$00AD3D48
+S ??_7cHitTrackPlayer@@6BcI306077D2@@@ .rdata$00AD3DE0
+S ??_7cHitTrackPlayer@@6BcIPropertyStore@@@ .rdata$00AD3E24
+S ??_7cHitTrackPlayer@@6BcITrack@@@ .rdata$00AD3E48
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??_7cSndValue@@6B@
@@ -64,7 +64,7 @@ R ??4?$cRZAutoRefCount@VcISndSync@@@@QAEAAV0@PAVcISndSync@@@Z
 R ??4?$cRZAutoRefCount@VcIGZServiceBB1BD9A8@@@@QAEAAV0@PAVcIGZServiceBB1BD9A8@@@Z
 R ??4?$cRZAutoRefCount@VcIGZService3AF85BB7@@@@QAEAAV0@PAVcIGZService3AF85BB7@@@Z
 R ??4?$cSndRef@VcIPersistSeg@@@@QAEAAV0@PAVcIPersistSeg@@@Z
-R ??0?$cSndRef@VcIPropMap@@@@QAE@ABV0@@Z
+R ??0?$cSndRef@VcITrackPropMap@@@@QAE@ABV0@@Z
 R ??0?$cSndRef@VcISndObj28@@@@QAE@PAVcISndObj28@@@Z
 R ?allocate@?$allocator@U?$_Rb_tree_node@I@_STL@@@_STL@@QAEPAU?$_Rb_tree_node@I@2@IPBX@Z
 R __real@4f800000
@@ -91,8 +91,8 @@ R ?erase@?$list@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@_STL@@
 R ?erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLess@@V?$allocator@I@2@@_STL@@QAEXU?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@2@@Z
 R ??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVcIGZMessageTarget@@@_STL@@U12@V?$allocator@U?$_List_node@PAVcIGZMessageTarget@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@PAVcIGZMessageTarget@@@_STL@@@1@PAU?$_List_node@PAVcIGZMessageTarget@@@1@@Z
 R ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLess@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
-R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEPAVcSndValue@@PAX@Z
-R ?CloneInto@?$tSndValue@M$0KLMHIHAI@@@UBEPAVcSndValue@@PAX@Z
+R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEXPAX@Z
+R ?CloneInto@?$tSndValue@M$0KLMHIHAI@@@UBEXPAX@Z
 R ??0?$_List_base@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcIGZMessageTarget@@@1@@Z
 R ??1?$_List_base@PAVcIGZMessageTarget@@V?$allocator@PAVcIGZMessageTarget@@@_STL@@@_STL@@QAE@XZ
 R ?erase@?$list@V?$cRZAutoRefCount@VcI206077D2@@@@V?$allocator@V?$cRZAutoRefCount@VcI206077D2@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcI206077D2@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcI206077D2@@@@@_STL@@@2@U32@@Z
@@ -101,7 +101,7 @@ R ?_M_find@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLess@@V?$allocator@I@2@@_STL@@A
 R ??0?$_Rb_tree_base@IV?$allocator@I@_STL@@@_STL@@QAE@ABV?$allocator@I@1@@Z
 R ?clear@?$_List_base@V?$cRZAutoRefCount@VcI206077D2@@@@V?$allocator@V?$cRZAutoRefCount@VcI206077D2@@@@@_STL@@@_STL@@QAEXXZ
 R ?insert_unique@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLess@@V?$allocator@I@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@IU?$_Nonconst_traits@I@_STL@@@_STL@@_N@2@ABI@Z
-R ??$__destroy_aux@PAV?$cSndRef@VcIPropMap@@@@@_STL@@YAXPAV?$cSndRef@VcIPropMap@@@@0ABU__false_type@0@@Z
+R ??$__destroy_aux@PAV?$cSndRef@VcITrackPropMap@@@@@_STL@@YAXPAV?$cSndRef@VcITrackPropMap@@@@0ABU__false_type@0@@Z
 R ?pop_front@?$list@V?$cRZAutoRefCount@VcI206077D2@@@@V?$allocator@V?$cRZAutoRefCount@VcI206077D2@@@@@_STL@@@_STL@@QAEXXZ
 R ??1?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLess@@V?$allocator@I@2@@_STL@@QAE@XZ
 R ??1?$_List_base@V?$cRZAutoRefCount@VcI206077D2@@@@V?$allocator@V?$cRZAutoRefCount@VcI206077D2@@@@@_STL@@@_STL@@QAE@XZ

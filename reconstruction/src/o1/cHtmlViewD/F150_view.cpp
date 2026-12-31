@@ -2,15 +2,11 @@
 // The in-game browser view object: its destructor and scalar deleting destructor
 // (members known only by offset and destructor address; names inferred).
 #include <vector>
+#include "cGZWinF2.h"
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 void RZSTLFree(void *p);   // 0x0090CF63
 void operator delete(void *p);   // 0x005E5620 (global, resolved by the project)
 
-struct cLIText
-{
-	char b[0x14];
-	~cLIText();   // 0x00414250
-};
 struct Vec4
 {
 	void *s;

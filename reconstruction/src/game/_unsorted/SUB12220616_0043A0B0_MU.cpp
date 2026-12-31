@@ -14,6 +14,8 @@
 #include "cRZRect.h"
 #include "cS3DVector3.h"
 #include "cIGZWin.h"
+#include "cGZPersistResourceKey.h"
+#include "cISC4City.h"
 
 #ifdef SC4_MODEL_RZSTRING_NV
 // (game-code lineage: the interface's base has no vtable store either)
@@ -116,12 +118,6 @@ protected:
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_0043A0B0(n) virtual void vfn_0x##n();
 #define SLOT4_0043A0B0(n) SLOT_0043A0B0(n##0) SLOT_0043A0B0(n##4) SLOT_0043A0B0(n##8) SLOT_0043A0B0(n##c)
-
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
-};
 
 // reference-counted interface pointer
 template <class T> class cAutoRef_0043A0B0
@@ -297,15 +293,7 @@ public:
 	SLOT4_0043A0B0(0) SLOT4_0043A0B0(1) SLOT_0043A0B0(20)
 	virtual int vfn_0x24(cISC4BuildingOccupant_0043A0B0 *building);
 };
-class cISC4City_0043A0B0
-{
-public:
-	SLOT4_0043A0B0(0) SLOT4_0043A0B0(1) SLOT4_0043A0B0(2) SLOT4_0043A0B0(3) SLOT4_0043A0B0(4) SLOT4_0043A0B0(5) SLOT4_0043A0B0(6) SLOT4_0043A0B0(7) SLOT4_0043A0B0(8) SLOT4_0043A0B0(9) SLOT4_0043A0B0(a) SLOT4_0043A0B0(b)
-	SLOT4_0043A0B0(c) SLOT4_0043A0B0(d) SLOT4_0043A0B0(e) SLOT4_0043A0B0(f) SLOT4_0043A0B0(10) SLOT4_0043A0B0(11) SLOT4_0043A0B0(12) SLOT4_0043A0B0(13) SLOT4_0043A0B0(14) SLOT4_0043A0B0(15) SLOT4_0043A0B0(16)
-	SLOT_0043A0B0(170) SLOT_0043A0B0(174) SLOT_0043A0B0(178)
-	virtual bool PositionToCell(float x, float z, int &cellX, int &cellZ);   // +0x17c
-};
-extern cISC4City_0043A0B0 *gCity_0043A0B0;                             // 0xB43CEC
+extern cISC4City *gCity_0043A0B0;                             // 0xB43CEC
 class cISC4LevelSource_0043A0B0
 {
 public:

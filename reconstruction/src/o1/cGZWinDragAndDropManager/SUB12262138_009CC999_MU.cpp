@@ -23,6 +23,7 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZCOM.h"
 #include "cIGZSystemService.h"
+#include "cRZSystemService.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -30,7 +31,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -47,7 +47,7 @@ public:
 // ---- cGZWinDnDMgr_009CC999 (Mac name cGZWinDragAndDropManager, GZIID 0x4C0874D7): the
 // drag and drop manager, a cGZWin (at +0x24) that is also a system service
 // and a window message filter. Bases: the manager interface (+0), a message
-// filter (+4), cRZSystemService_009CC999 (+8) and cGZWin (+0x24).
+// filter (+4), cRZSystemService (+8) and cGZWin (+0x24).
 class cVarMem_009CC999
 {
 public:
@@ -131,35 +131,6 @@ public:
 	virtual bool AddDropSourceProxy_009CC999(cIGZWin *win, bool add) = 0;   // 13
 };
 
-class cRZSystemService_009CC999 : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService_009CC999(uint32_t id, int32_t priority);
-	cRZSystemService_009CC999(uint32_t id, int32_t priority, int32_t tickPriority);   // 0x0091DDCF
-	virtual ~cRZSystemService_009CC999();   // 0x0091DD53
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();   // 0x009297A0
-	virtual uint32_t Release();   // 0x0091DD89
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t dwServiceId);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool bRunning);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t unknown1);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
-};
-
 // (a window's window manager, slot 6: only the slots used here)
 class cIGZWinMgrD_009CC999 : public cIGZUnknown
 {
@@ -215,7 +186,7 @@ cIGZCOM *GZCOM();   // 0x0090DDF1
 struct cDnDSvcPtr_009CC999 { cIGZWinMgrD_009CC999 *p; cDnDSvcPtr_009CC999(); ~cDnDSvcPtr_009CC999(); };   // 0x004177C0, 0x004177F0
 bool __cdecl DnDEnumCb_009CC999(cIGZWin *parent, uint32_t id, void *object, void *context);   // 0x009CC417
 
-class cGZWinDnDMgr_009CC999 : public cIGZWinDnDMgr_009CC999, public cIGZWinMessageFilter, public cRZSystemService_009CC999, public cGZWin
+class cGZWinDnDMgr_009CC999 : public cIGZWinDnDMgr_009CC999, public cIGZWinMessageFilter, public cRZSystemService, public cGZWin
 {
 public:
 	cGZWinDnDMgr_009CC999();   // 0x009CCF9C

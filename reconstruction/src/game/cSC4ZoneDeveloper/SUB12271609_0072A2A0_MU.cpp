@@ -1,16 +1,6 @@
 #include "cISC4NetworkTool.h"
-struct tCellRect_0072A2A0 { int left, top, right, bottom; };
-// one bit per cell, a column of 32-bit words for each x (class of matched 0x0072B180)
-class cRZCellMapBool_0072A2A0
-{
-public:
-	virtual ~cRZCellMapBool_0072A2A0();
-	bool IsValid(uint32_t x, uint32_t z) const { return x < mWidth && z < mHeight; }
-	bool GetValue(uint32_t x, uint32_t z) const { return (mColumns[x][z >> 5] & (1 << (z & 31))) != 0; }
-
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mColumns;
-};
+#include "tCellRect.h"
+#include "cRZCellMapBool.h"
 class cSC4CellRegion_0072A2A0
 {
 public:
@@ -23,8 +13,8 @@ public:
 		return value;
 	}
 
-	tCellRect_0072A2A0 mBounds;
-	cRZCellMapBool_0072A2A0 mCells;                             // +0x10
+	tCellRect mBounds;
+	cRZCellMapBool mCells;                             // +0x10
 };
 class cSC4ZoneDeveloper_0072A2A0
 {

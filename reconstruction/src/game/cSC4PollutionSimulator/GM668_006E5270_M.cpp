@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 006E5270
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,7 +8,6 @@ struct Str { void* vt; char* b; char* e; char* c; int rc; };
 extern char gStrVt[];
 void* __cdecl rz_alloc(unsigned);
 void __cdecl rz_free(void*);
-struct IUnk { virtual bool QI(unsigned iid, void* out); virtual unsigned long AddRef(); virtual unsigned long Release(); };
 struct Stream {
     V4 V1
     virtual void s5(void*);
@@ -111,9 +111,9 @@ bool PollSim::Read(Stream* s)
     *(int*)F(0x21c) = tmp;
     s->s8(F(0x220));
     s->s8(F(0x224));
-    IUnk** ref = (IUnk**)F(0xcc);
+    cIGZUnknown** ref = (cIGZUnknown**)F(0xcc);
     if (*ref) {
-        IUnk* o = *ref;
+        cIGZUnknown* o = *ref;
         *ref = 0;
         o->Release();
     }

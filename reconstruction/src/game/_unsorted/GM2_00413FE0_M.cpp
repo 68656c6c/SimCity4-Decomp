@@ -1,4 +1,5 @@
 #include "cIGZFramework.h"
+#include "cIMemSvc.h"
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
@@ -15,11 +16,6 @@ struct cSvcP
 	}
 	~cSvcP();
 	operator T *() const { return p; }
-};
-struct cIMemSvc : Fill<3>
-{
-	virtual void *Alloc(uint32_t n) = 0;   // 3
-	virtual void Free(void *p) = 0;        // 4
 };
 typedef cSvcP<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP;
 extern cIMemSvc *gMemSvc;  // 0x00B207E4 (name inferred)

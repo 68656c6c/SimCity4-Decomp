@@ -22,13 +22,9 @@ namespace std
 #include "cRZString.h"
 
 #include <vector>
+#include "cIGZExceptionBase.h"
+#include "cS3DMatrix3.h"
 
-class cIGZExceptionBase
-{
-public:
-	cIGZExceptionBase(const cIGZExceptionBase &other);   // 0x00596740
-	virtual const char *What() const;                    // 0x00517F70
-};
 namespace nSCRes
 {
 class cParseError : public cIGZExceptionBase             // vtable 0x00AA0328
@@ -58,21 +54,6 @@ inline float UnsetValue()
 	unset.bits = DAT_00b22cc0.bits;
 	return unset.value;
 }
-
-struct cS3DMatrix3
-{
-	cS3DVector3 rows[3];
-	// codegen-only: __forceinline because plain inline leaves a call here; the original expands it (asm 0x005DA772)
-	__forceinline cS3DMatrix3() {}
-	cS3DMatrix3 &operator=(const cS3DMatrix3 &other) { rows[0] = other.rows[0]; rows[1] = other.rows[1]; rows[2] = other.rows[2]; return *this; }
-	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	void SetIdentity()
-	{
-		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-};
 
 struct cS3DTransform
 {

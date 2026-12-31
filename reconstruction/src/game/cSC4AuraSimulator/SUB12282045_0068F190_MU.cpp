@@ -3,6 +3,8 @@
 #include <vector>
 #include "cISC4BudgetSimulator.h"
 #include "cISC4Lot.h"
+#include "cCellRect.h"
+#include "cISC4Simulator.h"
 
 template <class T> class cISC4SimGrid_0068F190
 {
@@ -58,14 +60,7 @@ public:
 };
 extern cISC4BudgetSimulator *gBudgetSimulator_0068F190;   // 0xB43D64
 
-class cISC4Simulator_0068F190
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual uint32_t GetSimDateNumber();   // +0x20
-};
-extern cISC4Simulator_0068F190 *gSimulator_0068F190;   // 0xB43D5C
+extern cISC4Simulator *gSimulator_0068F190;   // 0xB43D5C
 
 // The result stays on the x87 stack over the join of both paths and is stored once (0x0068F2D1 to 0x0068F2DD), as for an
 // inlined return value.
@@ -81,7 +76,6 @@ __forceinline float GetDepartmentFunding_0068F190(uint32_t department)
 	return 1.0f;
 }
 
-struct cCellRect_0068F190 { int left, top, right, bottom; };
 struct cLotCursor_0068F190
 {
 	std::list<cISC4Lot *>::iterator current;
@@ -371,7 +365,7 @@ void cSC4AuraSimulator_0068F190::DoIdle(uint32_t microseconds)
 				break;
 			}
 			char aura = GetLotAura(lot);
-			cCellRect_0068F190 bounds;
+			cCellRect bounds;
 			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
 			bounds.left >>= shift;
 			bounds.top >>= shift;

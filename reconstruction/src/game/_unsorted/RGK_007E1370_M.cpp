@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E1370 { int t; std::string a; std::string b; int x, y, z; };
-extern std::vector<P_007E1370> DAT_00b4e3b0;
-struct K_007E1370 { K_007E1370(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E1370")
-K_007E1370::K_007E1370()
+template <> tPropertyDescription<kIntProperties, 4>::tPropertyDescription()
 {
-    P_007E1370 e;
-    e.t = 0x4;
-    e.a = "kShadowDebug";
-    e.x = 0; e.y = 0; e.z = 0;
-    DAT_00b4e3b0.push_back(e);
+	tNumberProperty property;
+	property.id = 0x4;
+	property.name = "kShadowDebug";
+	property.value.integer = 0;
+	property.field_0x20.integer = 0;
+	property.field_0x24.integer = 0;
+	gIntProperties.push_back(property);
 }
 #pragma code_seg()

@@ -8,6 +8,9 @@
 #include "cIGZFramework.h"
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantFilter.h"
+#include "cCellRect.h"
 
 cIGZFramework *RZGetFramework();
 struct cAllocatorHolder_006D7960 { cIGZAllocatorService *p; ~cAllocatorHolder_006D7960(); };   // 0x411870
@@ -47,16 +50,7 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_006D7960<T> &, const ListAlloc_006D7960<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_006D7960<T> &, const ListAlloc_006D7960<U> &) { return false; }
 
-class cISC4Occupant_006D7960 : public cIGZUnknown
-{
-};
-typedef std::list<cISC4Occupant_006D7960 *, ListAlloc_006D7960<cISC4Occupant_006D7960 *> > OccupantList_006D7960;
-
-class cISC4OccupantFilter_006D7960 : public cIGZUnknown
-{
-public:
-	virtual bool IsOccupantIncluded(cISC4Occupant_006D7960 *occupant);   // +0x0C
-};
+typedef std::list<cISC4Occupant *, ListAlloc_006D7960<cISC4Occupant *> > OccupantList_006D7960;
 
 struct cCellPoint_006D7960
 {
@@ -81,15 +75,6 @@ public:
 	virtual void ReleaseOccupantList_006D7960(OccupantList_006D7960 &occupants);         // +0xc0
 };
 extern cISC4OccupantManager_006D7960 *gOccupantManager_006D7960;                         // 0xB43D0C
-
-struct cCellRect_006D7960
-{
-	bool Contains(int32_t x, int32_t z) const   // 0x0043FDE0
-	{
-		return x >= left && z >= top && x <= right && z <= bottom;
-	}
-	int32_t left, top, right, bottom;
-};
 
 class cISCPropertyHolder;
 
@@ -122,10 +107,10 @@ private:
 	uint8_t pad_0x0[0x0c];
 	cSC4TrafficSimulator_006D7960 *mTrafficSimulator;   // +0x0C
 	uint8_t pad_0x10[0x18 - 0x10];
-	cCellRect_006D7960 mSource;            // +0x18
-	cCellRect_006D7960 mTarget;            // +0x28
+	cCellRect mSource;            // +0x18
+	cCellRect mTarget;            // +0x28
 	uint8_t pad_0x38[0x48 - 0x38];
-	cCellRect_006D7960 mExcluded;          // +0x48
+	cCellRect mExcluded;          // +0x48
 	int32_t mDestinationX, mDestinationZ;   // +0x58
 	uint8_t pad_0x60[0x68 - 0x60];
 	uint32_t mMaxTrips;           // +0x68
@@ -134,7 +119,7 @@ private:
 	int32_t mDestinationType;     // +0x80, same name as in 0x006D8710
 	uint8_t mTravelModes;         // +0x84
 	uint8_t pad_0x85[0x88 - 0x85];
-	cISC4OccupantFilter_006D7960 *mFilter; // +0x88
+	cISC4OccupantFilter *mFilter; // +0x88
 	uint8_t pad_0x8c[0xb8 - 0x8c];
 	uint32_t mCityWidth;          // +0xB8
 	uint32_t mCityHeight;         // +0xBC
@@ -197,7 +182,7 @@ bool cSC4PathFinder_006D7960::AtGoal(int32_t x, int32_t z, int32_t travelType, b
 									mDestinationZ = nextZ;
 									return true;
 								}
-								cCellRect_006D7960 cells;
+								cCellRect cells;
 								lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(cells));
 								for (int32_t cellX = cells.left; cellX <= cells.right; cellX++)
 									for (int32_t cellZ = cells.top; cellZ <= cells.bottom; cellZ++)
@@ -249,7 +234,7 @@ bool cSC4PathFinder_006D7960::AtGoal(int32_t x, int32_t z, int32_t travelType, b
 			bool found = false;
 			for (OccupantList_006D7960::iterator it = occupants.begin(); it != occupants.end(); ++it)
 			{
-				cISC4Occupant_006D7960 *occupant = *it;
+				cISC4Occupant *occupant = *it;
 				if (mFilter->IsOccupantIncluded(occupant))
 				{
 					mTrips = mMaxTrips;

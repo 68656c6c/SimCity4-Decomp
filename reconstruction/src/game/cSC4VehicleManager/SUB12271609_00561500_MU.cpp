@@ -14,6 +14,7 @@
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
 #include "cISC4ResidentialSimulator.h"
+#include "cISC4DepartmentBudget.h"
 
 // codegen-only: novtable, the binary has no base vtable store where the cRZString is built in line; the plain cRZString.h was tested and stores it
 class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
@@ -143,39 +144,6 @@ template <class T, class U> inline bool operator!=(const ListAlloc_00561500<T> &
 class cISCPropertyHolder;
 typedef std::list<cISC4Occupant *, ListAlloc_00561500<cISC4Occupant *> > OccupantList_00561500;
 
-class cISC4DepartmentBudget
-{
-public:
-	virtual void vfn_0x00_00561500();
-	virtual void vfn_0x04_00561500();
-	virtual void vfn_0x08_00561500();
-	virtual void vfn_0x0c_00561500();
-	virtual void vfn_0x10_00561500();
-	virtual void vfn_0x14_00561500();
-	virtual void vfn_0x18_00561500();
-	virtual void vfn_0x1c_00561500();
-	virtual void vfn_0x20_00561500();
-	virtual void vfn_0x24_00561500();
-	virtual void vfn_0x28_00561500();
-	virtual void vfn_0x2c_00561500();
-	virtual void vfn_0x30_00561500();
-	virtual void vfn_0x34_00561500();
-	virtual void vfn_0x38_00561500();
-	virtual void vfn_0x3c_00561500();
-	virtual void vfn_0x40_00561500();
-	virtual void vfn_0x44_00561500();
-	virtual void vfn_0x48_00561500();
-	virtual void vfn_0x4c_00561500();
-	virtual void vfn_0x50_00561500();
-	virtual void vfn_0x54_00561500();
-	virtual void vfn_0x58_00561500();
-	virtual void vfn_0x5c_00561500();
-	virtual void vfn_0x60_00561500();
-	virtual void vfn_0x64_00561500();
-	virtual const float &GetLocalFundingPercent(cISCPropertyHolder *holder, uint32_t lineItem) const;
-	virtual void vfn_0x6c_00561500();
-	virtual bool IsLocallyFundedObjectInDepartment(cISCPropertyHolder *holder, uint32_t lineItem) const;
-};
 struct tControllerTemplate;
 
 extern cISC4City *DAT_00b43cec_00561500;

@@ -6,4 +6,4 @@ R ?begin@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@V?$alloc
 R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
 R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
 R ?_M_insert_overflow@?$vector@UtNetworkCell_00634820@@V?$allocator@UtNetworkCell_00634820@@@_STL@@@_STL@@IAEXPAUtNetworkCell_00634820@@ABU3@ABU__false_type@2@I_N@Z
-R ?_M_insert_overflow@?$vector@UtSolvedCell_00634820@@V?$allocator@UtSolvedCell_00634820@@@_STL@@@_STL@@IAEXPAUtSolvedCell_00634820@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_insert_overflow@?$vector@UtSolvedCell@@V?$allocator@UtSolvedCell@@@_STL@@@_STL@@IAEXPAUtSolvedCell@@ABU3@ABU__false_type@2@I_N@Z

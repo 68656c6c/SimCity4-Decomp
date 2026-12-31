@@ -28,6 +28,7 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
+#include "cStrList.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -35,7 +36,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -90,28 +90,7 @@ public:
 };
 cIGZDrawSvcC *RZGetDrawSvcC();   // 0x00913C72
 
-struct cStrAlloc { cStrAlloc() {} };
 struct cStrNode;
-struct cStrIter
-{
-	cStrIter() {}
-	cStrIter(cStrNode *n) : node(n) {}
-	cStrIter(const cStrIter &o) : node(o.node) {}
-	cStrNode *node;
-};
-struct cStrList
-{
-	cStrList(const cStrAlloc &alloc = cStrAlloc());   // 0x0043AEF0 (a list of cRZString)
-	~cStrList();   // 0x0043AF20
-	void pop_front();   // 0x004974C0
-	cStrIter erase(cStrIter it);   // 0x00456AB0
-	void erase_range(cStrIter first, cStrIter &last);   // 0x007B6F80
-	void push_front(const cRZString &s);   // 0x0091B32D
-	cStrIter insert(cStrIter pos, const cRZString &s);   // 0x00457250
-	void push_back(const cRZString &s);   // 0x004580E0
-	void *node;
-};
-struct cStrNode { cStrNode *next; cStrNode *prev; };
 
 void __cdecl ComboDrawArrow(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, uint32_t a, uint32_t b);   // 0x008D9900
 class cBaseTEX

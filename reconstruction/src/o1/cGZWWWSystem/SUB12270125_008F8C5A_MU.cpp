@@ -61,7 +61,7 @@ public:
 	virtual sHTTPJob_008F8C5A *GetJob();
 };
 
-class cNetCache_008F8C5A
+class NetworkFileCache_008F8C5A
 {
 public:
 	virtual void vfn_0x00_008F8C5A();
@@ -165,7 +165,7 @@ private:
 	std::list<sDocumentRequest_008F8C5A> httpRequests;
 	std::list<sDocumentRequest_008F8C5A> waitingRequests;
 	char pad_0x48[0x04];
-	cNetCache_008F8C5A *cache;                          // +0x4c
+	NetworkFileCache_008F8C5A *cache;                          // +0x4c
 	char pad_0x50[0x0c];
 	std::list<cDocumentSource_008F8C5A *> documentSources;
 };

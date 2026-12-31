@@ -12,13 +12,8 @@
 #include "cIGZWinCombo.h"
 #include "cIGZWinMgr.h"
 #include "cIGZWinProc.h"
+#include "cSLString.h"
 
-class cSLString_00775CC0 : public cRZString
-{
-public:
-	cSLString_00775CC0(uint32_t group, uint32_t instance, int flag);   // 0x00603580
-	uint32_t type, group, instance;
-};
 class cIGZWin;
 class cIGZWin
 {
@@ -247,18 +242,18 @@ void cSC4PickSimWinProc_00775CC0::Init()
 	if (main->GetChildAsRecursive(0xaa243f5e, 0x412ce496, zodiac.AsPPVoid()))
 	{
 		zodiac->RemoveAllStrings();
-		zodiac->InsertString(cRZString(cSLString_00775CC0(0x6a231eaa, 0xea822e90, 1)), -2);
-		zodiac->InsertString(cRZString(cSLString_00775CC0(0x6a231eaa, 0xca822e93, 1)), -2);
-		zodiac->InsertString(cRZString(cSLString_00775CC0(0x6a231eaa, 0xca822e97, 1)), -2);
-		zodiac->InsertString(cRZString(cSLString_00775CC0(0x6a231eaa, 0xaa822e9b, 1)), -2);
-		zodiac->InsertString(cRZString(cSLString_00775CC0(0x6a231eaa, 0xca822ea4, 1)), -2);
-		zodiac->InsertString(cRZString(cSLString_00775CC0(0x6a231eaa, 0xaa822ea8, 1)), -2);
-		zodiac->InsertString(cRZString(cSLString_00775CC0(0x6a231eaa, 0xca822eac, 1)), -2);
-		zodiac->InsertString(cRZString(cSLString_00775CC0(0x6a231eaa, 0xca822eaf, 1)), -2);
-		zodiac->InsertString(cRZString(cSLString_00775CC0(0x6a231eaa, 0xca822eb3, 1)), -2);
-		zodiac->InsertString(cRZString(cSLString_00775CC0(0x6a231eaa, 0x6a822eb6, 1)), -2);
-		zodiac->InsertString(cRZString(cSLString_00775CC0(0x6a231eaa, 0x6a822eb9, 1)), -2);
-		zodiac->InsertString(cRZString(cSLString_00775CC0(0x6a231eaa, 0xea822ebd, 1)), -2);
+		zodiac->InsertString(cRZString(cSLString(0x6a231eaa, 0xea822e90, 1)), -2);
+		zodiac->InsertString(cRZString(cSLString(0x6a231eaa, 0xca822e93, 1)), -2);
+		zodiac->InsertString(cRZString(cSLString(0x6a231eaa, 0xca822e97, 1)), -2);
+		zodiac->InsertString(cRZString(cSLString(0x6a231eaa, 0xaa822e9b, 1)), -2);
+		zodiac->InsertString(cRZString(cSLString(0x6a231eaa, 0xca822ea4, 1)), -2);
+		zodiac->InsertString(cRZString(cSLString(0x6a231eaa, 0xaa822ea8, 1)), -2);
+		zodiac->InsertString(cRZString(cSLString(0x6a231eaa, 0xca822eac, 1)), -2);
+		zodiac->InsertString(cRZString(cSLString(0x6a231eaa, 0xca822eaf, 1)), -2);
+		zodiac->InsertString(cRZString(cSLString(0x6a231eaa, 0xca822eb3, 1)), -2);
+		zodiac->InsertString(cRZString(cSLString(0x6a231eaa, 0x6a822eb6, 1)), -2);
+		zodiac->InsertString(cRZString(cSLString(0x6a231eaa, 0x6a822eb9, 1)), -2);
+		zodiac->InsertString(cRZString(cSLString(0x6a231eaa, 0xea822ebd, 1)), -2);
 	}
 	pool = new cSC4MySimPool_00775CC0;
 	pool->GetMySimTemplates(sims);

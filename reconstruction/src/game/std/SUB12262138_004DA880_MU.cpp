@@ -6,6 +6,7 @@
 #include "cISC4City.h"
 #include "cISC4LotManager.h"
 #include "cISC4ZoneManager.h"
+#include "tCellRect.h"
 
 struct tCell_004DA880
 {
@@ -14,14 +15,6 @@ struct tCell_004DA880
 	bool operator==(const tCell_004DA880 &other) const { return x == other.x && z == other.z; }
 };
 typedef std::list<tCell_004DA880> tCellList_004DA880;
-
-struct tCellRect_004DA880
-{
-	int left, top, right, bottom;
-	tCellRect_004DA880(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int Width() const { return right - left + 1; }
-	int Height() const { return bottom - top + 1; }
-};
 
 // One bit per cell, a column of 32-bit words for each x.
 class cRZCellMapBool_004DA880
@@ -44,14 +37,14 @@ public:
 class cSC4CellRegion_004DA880
 {
 public:
-	cSC4CellRegion_004DA880(const tCellRect_004DA880 &bounds, bool fill) : mBounds_004DA880(bounds), mCells_004DA880(bounds.Width(), bounds.Height(), fill) {}
+	cSC4CellRegion_004DA880(const tCellRect &bounds, bool fill) : mBounds_004DA880(bounds), mCells_004DA880(bounds.Width(), bounds.Height(), fill) {}
 	void SetCell(int x, int z, bool value)
 	{
 		unsigned int column = x - mBounds_004DA880.left, row = z - mBounds_004DA880.top;
 		mCells_004DA880.SetValue(column, row, value);
 	}
 
-	tCellRect_004DA880 mBounds_004DA880;
+	tCellRect mBounds_004DA880;
 	cRZCellMapBool_004DA880 mCells_004DA880;                            // +0x10
 };
 
@@ -107,7 +100,7 @@ cSC4CellRegion_004DA880 *cSC4ViewInputControlZone_004DA880::FloodFillRegion(tCel
 	if (CanFillCell(start, start, 8, cells))
 		cells.push_back(start);
 
-	tCellRect_004DA880 bounds(start.x, start.z, start.x, start.z);
+	tCellRect bounds(start.x, start.z, start.x, start.z);
 	for (tCellList_004DA880::iterator it = cells.begin(); it != cells.end(); ++it)
 	{
 		if ((*it).x < bounds.left)

@@ -8,8 +8,9 @@ struct CellMap_0072CDA0 {
         if (v) rows[x][word] |= bit; else rows[x][word] &= ~bit;
     }
 };
-struct GRect_0072CDA0 { int x0, y0, x1, y1; };
-struct Grid_0072CDA0 { GRect_0072CDA0 r; CellMap_0072CDA0 cells; };
+#include "cIGimexCodec.h"
+
+struct Grid_0072CDA0 { GRect r; CellMap_0072CDA0 cells; };
 struct Pt_0072CDA0 { uint x, y; };
 struct LN_0072CDA0 { LN_0072CDA0* next; LN_0072CDA0* prev; Pt_0072CDA0 v; };
 struct ListB_0072CDA0 { LN_0072CDA0* head; void Clear(); };
@@ -46,7 +47,7 @@ Grid_0072CDA0* __stdcall FloodExtract_0072CDA0(Grid_0072CDA0* m, uint x, uint y)
     {
         bool fill = !val;
         mem->r = m->r;
-        mem->cells.ctor(m->r.x1 - m->r.x0 + 1, m->r.y1 - m->r.y0 + 1, &fill);
+        mem->cells.ctor(m->r.right - m->r.left + 1, m->r.bottom - m->r.top + 1, &fill);
         res = mem;
     }
     else

@@ -11,6 +11,7 @@
 #include "cISC4City.h"
 #include "cISC4HistoryWarehouse.h"
 #include "cISC4Simulator.h"
+#include "cSLString.h"
 
 class cIGZDate : public cIGZUnknown
 {
@@ -38,14 +39,6 @@ public:
 	virtual void Set(uint32_t dateCode);   // 0x0091292E
 	virtual uint32_t Hash() const;         // 0x0091297E
 	uint32_t refCount;
-};
-
-class cSLString_0076BE70 : public cRZString
-{
-public:
-	cSLString_0076BE70(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-private:
-	uint32_t mKey[3];
 };
 
 // The game's vector takes the fill value of resize by reference (0x00464130); the build's STLport takes it by value.
@@ -356,8 +349,8 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 				columnDate_0076BE70 = nextDate_0076BE70;
 			} while (--columnsLeft);
 			graph->Refresh();
-			graph->SetAxisLabel(cSLString_0076BE70(0x6a231eaa, gTimeScales_0076BE70[mTimeScale].labelID + 1, true), 0);
-			graph->SetAxisLabel(cSLString_0076BE70(0x6a231eaa, 0x8a5d420d, true), columns);
+			graph->SetAxisLabel(cSLString(0x6a231eaa, gTimeScales_0076BE70[mTimeScale].labelID + 1, true), 0);
+			graph->SetAxisLabel(cSLString(0x6a231eaa, 0x8a5d420d, true), columns);
 
 			float maximum = graph->GetMaximum(1);
 			float minimum = graph->GetMinimum(1);

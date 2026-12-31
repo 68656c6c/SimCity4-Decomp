@@ -1,16 +1,16 @@
 //@@block 004F9250
 #include "cS3DVector2.h"
+#include "gzcom.h"
 
-struct Obj_004F9250 { virtual void vfn_0x0(); virtual void AddRef(); virtual void Release(); };
 struct Key { unsigned a, b, c; };
-struct Res_004F9250 : Obj_004F9250 { virtual void s3_004F9250(); virtual void s4_004F9250(); virtual void s5_004F9250(); virtual void s6_004F9250(); virtual Obj_004F9250* Props(); };
-struct Mgr_004F9250 : Obj_004F9250 { virtual char Get(Key*, unsigned, void*, int, int); };
+struct Res_004F9250 : cIGZUnknown { virtual void s3_004F9250(); virtual void s4_004F9250(); virtual void s5_004F9250(); virtual void s6_004F9250(); virtual cIGZUnknown* Props(); };
+struct Mgr_004F9250 : cIGZUnknown { virtual char Get(Key*, unsigned, void*, int, int); };
 extern Mgr_004F9250* DAT_00b43ca8_004F9250;
 extern int PTR_FUN_00a80810_004F9250;
 char* FUN_0090cf54_004F9250(unsigned);
 void FUN_0090cf63_004F9250(void*);
 void FUN_0090f574_004F9250(void*, const char*);
-void FUN_005fd480_004F9250(Obj_004F9250*, unsigned, void*);
+void FUN_005fd480_004F9250(cIGZUnknown*, unsigned, void*);
 struct Str_004F9250 { void* vt; char* b; char* e; char* c; long r; };
 struct PtVec_004F9250 { cS3DVector2* b; cS3DVector2* e; cS3DVector2* c; void FUN_007c61a0(cS3DVector2*, cS3DVector2*, char*, int, int); };
 struct Curve_004F9250 { void FUN_005f4480(PtVec_004F9250*); char FUN_005f4700(Key*, unsigned); };
@@ -76,7 +76,7 @@ bool cSC4AudioSoundManager_004F9250::_ReadTuningValues()
         }
         return false;
     }
-    Obj_004F9250* props = res->Props();
+    cIGZUnknown* props = res->Props();
     if (props != 0)
     {
         props->AddRef();

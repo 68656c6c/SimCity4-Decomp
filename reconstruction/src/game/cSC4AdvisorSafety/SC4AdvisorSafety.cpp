@@ -14,6 +14,7 @@
 #include "cIGZOStream.h"
 #include "cIGZSerializable.h"
 #include "cISC4Advice.h"
+#include "cSLString.h"
 
 // event subject (location/object) of an advice; only the used slots
                    // 0x00B207C4
@@ -34,14 +35,6 @@ public:
 	void GetKey(sTextKey *key) const;   // 0x00602F70
 	int32_t keyA, keyB, keyC;
 };
-// (vtable 0xA812F8; the constructor at 0x00417A30 takes a char*)
-class cTextRef : public cTextRefBase
-{
-public:
-	cTextRef() {}
-	cTextRef(const char *s);     // 0x00417A30
-	virtual cIGZString &operator=(const cIGZString &other) { return cRZString::operator=(other); }
-};
 
 // interface cISC4Advice (0x8A09F5F5), method order as in the vtable at 0x00A808B8
 // ---- cSC4Advisor (Mac: cSC4Advisor, 0x40D380-0x411000) and its derived class
@@ -50,6 +43,7 @@ public:
 // (0xA81194), +0x10 cIGZMessageTarget (0xA81184), members from +0x14.
 #include <map>
 #include <list>
+#include "cRZMessage2Standard.h"
 
 // reference-counting smart pointer with copy semantics (the framework's cRZAutoRefCount
 // as used for containers: copy constructor AddRefs, assignment swaps references)
@@ -111,49 +105,6 @@ public:
 	virtual bool DoMessage(cIGZMessage2 *msg) = 0;
 };
 
-class cRZMessage2Standard : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard();                    // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	char pad_0x4[0x2c - 4];
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq(const cRZMessage2Standard &other) const;
-	virtual bool OpLess(const cRZMessage2Standard &other) const;
-	virtual bool GetHasData1() const;
-	virtual uint32_t GetData1() const;
-	virtual void *GetVoid1() const;
-	virtual void SetData1(uint32_t data);                // +0x2C
-	virtual void SetVoid1(void *data);
-	virtual bool GetHasData2() const;
-	virtual uint32_t GetData2() const;
-	virtual void *GetVoid2() const;
-	virtual void SetData2(uint32_t data);                // +0x40
-	virtual void SetVoid2(void *data);
-	virtual bool GetHasData3() const;
-	virtual uint32_t GetData3() const;
-	virtual void *GetVoid3() const;
-	virtual void SetData3(uint32_t data);
-	virtual void SetVoid3(void *data);
-	virtual bool GetHasData4() const;
-	virtual uint32_t GetData4() const;
-	virtual void *GetVoid4() const;
-	virtual void SetData4(uint32_t data);
-	virtual void SetVoid4(void *data);
-	virtual bool GetHasString() const;
-	virtual bool GetString(uint32_t iid, void **outPtr);
-	virtual void SetString(cIGZString *str);
-	virtual bool GetHasIGZUnknown() const;
-	virtual cIGZUnknown *GetIGZUnknown();
-	virtual void SetIGZUnknown(cIGZUnknown *unknown);    // +0x84
-};
-
 class cIGZMessageServer2 : public cIGZUnknown
 {
 public:
@@ -171,9 +122,9 @@ public:
 	virtual bool Init(int32_t id) = 0;
 	virtual bool Shutdown() = 0;
 	virtual int32_t GetID() const = 0;
-	virtual cTextRef *GetName() const = 0;
+	virtual cSLString *GetName() const = 0;
 	virtual void SetName(const cIGZString &name) = 0;
-	virtual cTextRef *GetPersonalName() const = 0;
+	virtual cSLString *GetPersonalName() const = 0;
 	virtual void SetPersonalName(const cIGZString &name) = 0;
 	virtual void *GetCurrentAdvices() const = 0;
 	virtual void *GetCurrentAdvices() = 0;
@@ -216,9 +167,9 @@ public:
 	virtual bool Init(int32_t id);
 	virtual bool Shutdown();
 	virtual int32_t GetID() const;
-	virtual cTextRef *GetName() const;
+	virtual cSLString *GetName() const;
 	virtual void SetName(const cIGZString &name);
-	virtual cTextRef *GetPersonalName() const;
+	virtual cSLString *GetPersonalName() const;
 	virtual void SetPersonalName(const cIGZString &name);
 	virtual void *GetCurrentAdvices() const;
 	virtual void *GetCurrentAdvices();
@@ -249,8 +200,8 @@ public:
 
 protected:
 	int32_t m14;                              // +0x14
-	cTextRef mName;                           // +0x18
-	cTextRef mPersonalName;                   // +0x38
+	cSLString mName;                           // +0x18
+	cSLString mPersonalName;                   // +0x38
 	int32_t m58, mDay, mID, mCursor, m68;     // +0x58 .. +0x68 (+0x5C = current day, +0x60 = id)
 	std::map<uint32_t, int32_t> m6c;          // +0x6C
 	std::map<cAdvRef<cISC4Advice>, int32_t, cAdviceLess> mPending;   // +0x78

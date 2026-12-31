@@ -44,17 +44,12 @@ struct cSvcP_008B0A90
 	operator T *() const { return p; }
 };
 #include <new>
+#include "cIMemSvc.h"
 void RZSTLFree_008B0A90(void *);
 void *RZSTLAlloc_008B0A90(uint32_t);
 
-struct cIMemSvc_008B0A90 : Fill<3>
-{
-	virtual void *Alloc(uint32_t n) = 0;   // 3
-	virtual void Free(void *p) = 0;        // 4
-};
-extern cIMemSvc_008B0A90 *gMemSvc8B2_008B0A90;  // 0x00B5C42C (name inferred)
-typedef cSvcP_008B0A90<cIMemSvc_008B0A90, 0x3ae4beab, 0x3ae4bea3> cMemSvcP_008B0A90;
-struct cIUnk2_008B0A90 { virtual bool qi_008B0A90(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); };
+extern cIMemSvc *gMemSvc8B2_008B0A90;  // 0x00B5C42C (name inferred)
+typedef cSvcP_008B0A90<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP_008B0A90;
 
 __forceinline void FreeNode2_008B0A90(void *p)
 {
@@ -92,7 +87,7 @@ struct cVar_008B0A90 { char b[0x14]; cVar_008B0A90(); cVar_008B0A90(const cVar_0
 struct sVar_008B0A90 { int kind; int type; cRZString name; cVar_008B0A90 val; sVar_008B0A90() : kind(0), type(-1) {} sVar_008B0A90(const sVar_008B0A90 &o); };
 struct Obj20_008B0A90 { int f0; cRZString s4; int f18; char f1c; cRZString s20_008B0A90; Obj20_008B0A90(); Obj20_008B0A90(const Obj20_008B0A90 &o); };
 struct Obj21_008B0A90 { cRZString s0; int f14; cRZString s18; int f2c; Obj21_008B0A90(); Obj21_008B0A90(const Obj21_008B0A90 &o); };
-struct Obj22_008B0A90 { cRZString s0; cRZString s14; cRZString s28_008B0A90; cRZAutoRefCount<cIUnk2_008B0A90> f3c; int f40; Obj22_008B0A90(); Obj22_008B0A90(const Obj22_008B0A90 &o); ~Obj22_008B0A90(); };
+struct Obj22_008B0A90 { cRZString s0; cRZString s14; cRZString s28_008B0A90; cRZAutoRefCount<cIGZUnknown> f3c; int f40; Obj22_008B0A90(); Obj22_008B0A90(const Obj22_008B0A90 &o); ~Obj22_008B0A90(); };
 struct N20_008B0A90 { N20_008B0A90 *next, *prev; Obj20_008B0A90 d; };
 struct N21_008B0A90 { N21_008B0A90 *next, *prev; Obj21_008B0A90 d; };
 struct N22_008B0A90 { N22_008B0A90 *next, *prev; Obj22_008B0A90 d; };
@@ -182,7 +177,7 @@ struct cDbgWinD3_008B0A90 : W3_008B0A90
 	void Fn8AFF60_008B0A90();
 	int Fn8AFF20_008B0A90(cRZString *name);
 	void Fn8B0C40_008B0A90(int k);
-	void Fn8B2E70_008B0A90(cRZAutoRefCount<cIUnk2_008B0A90> *r, cRZString *s);
+	void Fn8B2E70_008B0A90(cRZAutoRefCount<cIGZUnknown> *r, cRZString *s);
 	void Fn8B30B0_008B0A90();
 	void Fn8B0260_008B0A90(int a);
 	void Fn8AF840_008B0A90(); void Fn8AF8A0_008B0A90(); void Fn8AF910_008B0A90();
@@ -237,7 +232,7 @@ struct cDbgWinX_008B0A90 : cDbgWinD3_008B0A90
 	cDbgWinX_008B0A90 *Ctor8B2AC0_008B0A90();
 	void Fn8B3550_008B0A90();
 	int Fn8B32B0_008B0A90(sInfoX_008B0A90 *seed, cRZString *name, int line);
-	void Fn8B2E70x_008B0A90(cRZAutoRefCount<cIUnk2_008B0A90> *r, cRZString *s);
+	void Fn8B2E70x_008B0A90(cRZAutoRefCount<cIGZUnknown> *r, cRZString *s);
 	void Base99B6A5_008B0A90();      // 0x0099B6A5
 	void Fn8AEBC0_008B0A90(int a, int b);   // 0x008AEBC0
 	bool Fn8B0A90(cRZString *a, cRZString *b);

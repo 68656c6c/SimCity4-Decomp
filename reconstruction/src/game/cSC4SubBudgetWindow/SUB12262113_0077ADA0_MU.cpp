@@ -2,95 +2,9 @@
 #include <vector>
 #include "cRZString.h"
 #include "cIGZWinBtn.h"
+#include "cIGZWin.h"
+#include "cIGZWinText.h"
 
-class cIGZWinText_0077ADA0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_0077ADA0();
-	virtual void SetCaption(const cRZString& text);   // 0x10
-};
-class cIGZWin
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_0077ADA0();
-	virtual void vfn_0x10_0077ADA0();
-	virtual void vfn_0x14_0077ADA0();
-	virtual void vfn_0x18_0077ADA0();
-	virtual void vfn_0x1c_0077ADA0();
-	virtual void vfn_0x20_0077ADA0();
-	virtual void vfn_0x24_0077ADA0();
-	virtual void vfn_0x28_0077ADA0();
-	virtual void vfn_0x2c_0077ADA0();
-	virtual void vfn_0x30_0077ADA0();
-	virtual void vfn_0x34_0077ADA0();
-	virtual void vfn_0x38_0077ADA0();
-	virtual void vfn_0x3c_0077ADA0();
-	virtual void vfn_0x40_0077ADA0();
-	virtual void vfn_0x44_0077ADA0();
-	virtual void vfn_0x48_0077ADA0();
-	virtual void vfn_0x4c_0077ADA0();
-	virtual void vfn_0x50_0077ADA0();
-	virtual void vfn_0x54_0077ADA0();
-	virtual void vfn_0x58_0077ADA0();
-	virtual void vfn_0x5c_0077ADA0();
-	virtual void vfn_0x60_0077ADA0();
-	virtual void vfn_0x64_0077ADA0();
-	virtual void vfn_0x68_0077ADA0();
-	virtual void vfn_0x6c_0077ADA0();
-	virtual void vfn_0x70_0077ADA0();
-	virtual void vfn_0x74_0077ADA0();
-	virtual void vfn_0x78_0077ADA0();
-	virtual void vfn_0x7c_0077ADA0();
-	virtual void vfn_0x80_0077ADA0();
-	virtual void vfn_0x84_0077ADA0();
-	virtual void vfn_0x88_0077ADA0();
-	virtual cIGZWin* GetChildWindowFromIDRecursive(uint32_t id);   // 0x8c
-	virtual void vfn_0x90_0077ADA0();
-	virtual void vfn_0x94_0077ADA0();
-	virtual void vfn_0x98_0077ADA0();
-	virtual void vfn_0x9c_0077ADA0();
-	virtual void vfn_0xa0_0077ADA0();
-	virtual void vfn_0xa4_0077ADA0();
-	virtual void vfn_0xa8_0077ADA0();
-	virtual void vfn_0xac_0077ADA0();
-	virtual void vfn_0xb0_0077ADA0();
-	virtual void vfn_0xb4_0077ADA0();
-	virtual void vfn_0xb8_0077ADA0();
-	virtual void vfn_0xbc_0077ADA0();
-	virtual void vfn_0xc0_0077ADA0();
-	virtual void vfn_0xc4_0077ADA0();
-	virtual void vfn_0xc8_0077ADA0();
-	virtual void vfn_0xcc_0077ADA0();
-	virtual void vfn_0xd0_0077ADA0();
-	virtual void vfn_0xd4_0077ADA0();
-	virtual void vfn_0xd8_0077ADA0();
-	virtual void vfn_0xdc_0077ADA0();
-	virtual void vfn_0xe0_0077ADA0();
-	virtual void vfn_0xe4_0077ADA0();
-	virtual void vfn_0xe8_0077ADA0();
-	virtual void vfn_0xec_0077ADA0();
-	virtual void vfn_0xf0_0077ADA0();
-	virtual void vfn_0xf4_0077ADA0();
-	virtual void vfn_0xf8_0077ADA0();
-	virtual void vfn_0xfc_0077ADA0();
-	virtual void vfn_0x100_0077ADA0();
-	virtual void vfn_0x104_0077ADA0();
-	virtual void vfn_0x108_0077ADA0();
-	virtual void vfn_0x10c_0077ADA0();
-	virtual void SetFlag(uint32_t flag, bool on);   // 0x110
-	virtual void vfn_0x114_0077ADA0();
-	virtual void vfn_0x118_0077ADA0();
-	virtual void vfn_0x11c_0077ADA0();
-	virtual void vfn_0x120_0077ADA0();
-	virtual void vfn_0x124_0077ADA0();
-	virtual void SetCaption(const cRZString& text);   // 0x128
-};
 class cISC4Ordinance_0077ADA0
 {
 public:
@@ -260,7 +174,7 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 		}
 		id++;
 		FormatMoney_0077ADA0(total, text);
-		cIGZWinText_0077ADA0* totalText = 0;
+		cIGZWinText* totalText = 0;
 		if (win->GetChildWindowFromIDRecursive(id++)->QueryInterface(0x212cdc1f, (void**)&totalText))
 		{
 			totalText->SetCaption(text);
@@ -281,7 +195,7 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 			{
 				if (index >= expenseScroll && shown < 9)
 				{
-					cIGZWinText_0077ADA0* label = 0;
+					cIGZWinText* label = 0;
 					if (win->GetChildWindowFromIDRecursive(id++)->QueryInterface(0x212cdc1f, (void**)&label))
 					{
 						label->SetCaption(simulator->GetOrdinanceByID(ordinanceIDs[i])->GetName());
@@ -339,7 +253,7 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 			}
 		}
 		FormatMoney_0077ADA0(total, text);
-		cIGZWinText_0077ADA0* totalText = 0;
+		cIGZWinText* totalText = 0;
 		if (win->GetChildWindowFromIDRecursive(++id)->QueryInterface(0x212cdc1f, (void**)&totalText))
 		{
 			totalText->SetCaption(text);

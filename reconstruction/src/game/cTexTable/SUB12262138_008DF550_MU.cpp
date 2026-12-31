@@ -4,35 +4,11 @@
 #include <algorithm>
 #include <string.h>
 #pragma intrinsic(memcpy)
+#include "sTexEntry.h"
 typedef unsigned char u8_008DF550;
 typedef unsigned short u16_008DF550;
 typedef unsigned int u32_008DF550;
 typedef int i32_008DF550;
-
-struct sTexLevel_008DF550
-{
-	u32_008DF550 a, b, c, d;
-	u8_008DF550 f10, f11;
-	u8_008DF550 pad[2];
-	sTexLevel_008DF550() { a = 0; d = 0; }
-};
-
-struct sTexEntry_008DF550   // 204 bytes
-{
-	sTexLevel_008DF550 lvl[9];
-	i32_008DF550 width;       // +0xb4
-	i32_008DF550 height;      // +0xb8
-	u8_008DF550 valid;        // +0xbc
-	u8_008DF550 pad1[3];
-	u32_008DF550 fC0;
-	u8_008DF550 flagC4;
-	u8_008DF550 flagC5;
-	u8_008DF550 paramC6;
-	u8_008DF550 paramC7;
-	u8_008DF550 paramC8;
-	u8_008DF550 pad2[3];
-	sTexEntry_008DF550() { valid = 0; }
-};
 
 struct sSlotMap_008DF550
 {
@@ -48,19 +24,18 @@ void BlitRows_008DF550(void *dst, i32_008DF550 dstPitch, const void *src, i32_00
 inline bool IsCompressed_008DF550(i32_008DF550 fmt) { return fmt == 7 || fmt == 8 || fmt == 9; }
 struct cTexTable_008DF550
 {
-	std::vector<sTexEntry_008DF550> entries;   // +0
+	std::vector<sTexEntry> entries;   // +0
 	std::vector<sSlotMap_008DF550> maps;       // +0xc
 	i32_008DF550 freeCount;                    // +0x18
 	u32_008DF550 f1c, f20, f24;
 
-	void Resize2_008DF550(u32_008DF550 n, const sTexEntry_008DF550 &v);    // 0x008DF1F0
+	void Resize2_008DF550(u32_008DF550 n, const sTexEntry &v);    // 0x008DF1F0
 	void Resize(u32_008DF550 n);                         // 0x008DF260
 	bool Upload(u32_008DF550 tex, i32_008DF550 level, i32_008DF550 x, i32_008DF550 y, i32_008DF550 w, i32_008DF550 h, i32_008DF550 fmt, i32_008DF550 flag, const void *data, i32_008DF550 pitch);   // 0x008DF550
 	u32_008DF550 AllocMap_008DF550(i32_008DF550 h);                        // 0x008DF410
 	void Refresh_008DF550(u32_008DF550 tex, i32_008DF550 level);           // 0x008DF7A0
 	u32_008DF550 MarkDirty_008DF550(u32_008DF550 tex, i32_008DF550 level);          // 0x008DF820
 };
-
 
 #pragma code_seg(".text$008DF550")
 bool cTexTable_008DF550::Upload(u32_008DF550 tex, i32_008DF550 level, i32_008DF550 x, i32_008DF550 y, i32_008DF550 w, i32_008DF550 h, i32_008DF550 fmt, i32_008DF550 flag, const void *data, i32_008DF550 pitch)
@@ -76,7 +51,7 @@ bool cTexTable_008DF550::Upload(u32_008DF550 tex, i32_008DF550 level, i32_008DF5
 		return false;
 	if (w == 0 || h == 0)
 		return true;
-	sTexLevel_008DF550 &textureLevel = entries[tex].lvl[level];
+	sTexLevel &textureLevel = entries[tex].lvl[level];
 	if (textureLevel.a == 0)
 	{
 		i32_008DF550 count = maps.size();

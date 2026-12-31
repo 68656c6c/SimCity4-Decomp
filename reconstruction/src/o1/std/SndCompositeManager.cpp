@@ -15,6 +15,8 @@
 #include "cRZTimer.h"
 #include "cRZRandom.h"
 #include "cIGZCOM.h"
+#include "cBDDA72DDTriple.h"
+#include "cIBDDA72DDTarget.h"
 
 #pragma intrinsic(memset)
 
@@ -170,19 +172,6 @@ public:
 	virtual void SetRange(int32_t a, int32_t b) = 0;    // +0x44
 };
 
-struct cBDDA72DDTriple
-{
-	cBDDA72DDTriple() : a(0), b(0), c(0) {}
-	cBDDA72DDTriple &operator=(const cBDDA72DDTriple &o)
-	{
-		a = o.a;
-		b = o.b;
-		c = o.c;
-		return *this;
-	}
-	int32_t a, b, c;
-};
-
 class cIDDDA72F1 : public cIGZUnknown
 {
 public:
@@ -227,12 +216,6 @@ public:
 	virtual void SetTriple(const cBDDA72DDTriple &value) = 0;
 	virtual const cBDDA72DDTriple &GetTriple() = 0;
 	virtual void Unknown36(uint32_t) = 0;
-};
-
-class cIBDDA72DDTarget : public cIGZUnknown
-{
-public:
-	virtual void OnTick(uint32_t) = 0;
 };
 
 class cClassBDDA72DD : public cIDDDA72F1, public cIDC1CF595, public cIBDDA72DDTarget

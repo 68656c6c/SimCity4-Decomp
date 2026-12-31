@@ -5,6 +5,7 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZFile.h"
+#include "NetworkFileCache.h"
 bool RZIsPathSeparator(char c);                     // 0x005F8FE0
 bool RZIsValidDirectory(const cRZString &dir);      // 0x0091B6CA
 bool MakeDirectory91B738(const cRZString &dir);     // 0x0091B738
@@ -19,68 +20,11 @@ struct sCacheBuf
 	unsigned Release();   // 0x008FC3C3
 };
 
-struct sCacheHash
-{
-	unsigned operator()(const cRZString &s) const;   // 0x008FC450
-};
-
-struct sCacheEq
-{
-	bool operator()(const cRZString &a, const cRZString &b) const;   // 0x0063C020
-};
-
-// value of the cache's hash table (0x30 bytes; names inferred)
-struct sCacheEntry
-{
-	sCacheEntry(const sCacheEntry &o);             // 0x008FC92D
-	sCacheEntry &operator=(const sCacheEntry &o);  // 0x008FCD0A
-
-	cRZString name;
-	sCacheBuf *buf;
-	int a18, a1c, a20, a24, a28, a2c;
-};
-
 #include <hash_map>
 typedef std::hash_map<cRZString, sCacheEntry, sCacheHash, sCacheEq> tCacheMap;
 
-// the browser's disk cache ("Maxis Network Cache\"; vtable 0x00ACD418, names inferred)
-class cNetCache
-{
-public:
-	virtual ~cNetCache();                               // slot 0
-	virtual bool Init();                                // slot 1
-	virtual bool Shutdown();                            // slot 2   0x008FD3D9
-	virtual void V3();
-	virtual unsigned Release();                         // slot 4   0x008FC3EF
-	virtual bool GetCacheDir(cRZString &out);           // slot 5   0x008FCC18
-	virtual bool SetCacheDir(const cRZString &dir);     // slot 6   0x008FCC2A
-	virtual bool GetCacheName(cRZString &out);          // slot 7   0x008FCC87
-	virtual bool SetCacheName(const cRZString &name);   // slot 8   0x008FCC99
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual bool IsFresh(const cRZString &key);         // slot 12  0x008FD0DC
-	virtual bool HasData(const cRZString &key);         // slot 13  0x008FD145
-	virtual bool HasName(const cRZString &key);         // slot 14  0x008FD1B4
-	virtual void V15();
-	virtual void GetCachedDataAsFile();
-	virtual bool GetEntryPtr(const cRZString &key, sCacheEntry **out);   // slot 17  0x008FC5B3
-	virtual bool Lookup(const cRZString &key, sCacheEntry *out);         // slot 18  0x008FD227
-
-	bool RemoveFile(const sCacheEntry &e);   // 0x008FC669
-	void FlushIndex();    // 0x008FC9B1
-	void ClearAll();      // 0x008FD2CC
-
-	char pad04;           // +4 (initialized flag)
-	unsigned refs;        // +8
-	cRZString dir;        // +0xC
-	cRZString name;       // +0x20
-	tCacheMap map;        // +0x34
-
-};
-
 #pragma code_seg(".text$008FC3EF")
-unsigned cNetCache::Release()
+uint32_t NetworkFileCache::Release()
 {
 	if (refs > 1)
 		return --refs;
@@ -89,14 +33,14 @@ unsigned cNetCache::Release()
 }
 
 #pragma code_seg(".text$008FCC18")
-bool cNetCache::GetCacheDir(cRZString &out)
+bool NetworkFileCache::GetCacheDir(cRZString &out)
 {
 	out = dir;
 	return true;
 }
 
 #pragma code_seg(".text$008FCC2A")
-bool cNetCache::SetCacheDir(const cRZString &d)
+bool NetworkFileCache::SetCacheDir(const cRZString &d)
 {
 	dir = d;
 	if (dir.size() != 0)
@@ -112,14 +56,14 @@ bool cNetCache::SetCacheDir(const cRZString &d)
 }
 
 #pragma code_seg(".text$008FCC87")
-bool cNetCache::GetCacheName(cRZString &out)
+bool NetworkFileCache::GetCacheName(cRZString &out)
 {
 	out = name;
 	return true;
 }
 
 #pragma code_seg(".text$008FCC99")
-bool cNetCache::SetCacheName(const cRZString &n)
+bool NetworkFileCache::SetCacheName(const cRZString &n)
 {
 	cRZString path(dir);
 	path.append(name);
@@ -130,11 +74,11 @@ bool cNetCache::SetCacheName(const cRZString &n)
 }
 
 #pragma code_seg(".text$008FD3D9")
-bool cNetCache::Shutdown()
+bool NetworkFileCache::Shutdown()
 {
 	if (pad04)
 	{
-		FlushIndex();
+		UpdateCacheIniFile();
 		ClearAll();
 		pad04 = 0;
 	}
@@ -172,7 +116,7 @@ unsigned sCacheHash::operator()(const cRZString &s) const
 }
 
 #pragma code_seg(".text$008FD227")
-bool cNetCache::Lookup(const cRZString &key, sCacheEntry *out)
+bool NetworkFileCache::Lookup(const cRZString &key, sCacheEntry *out)
 {
 	tCacheMap::iterator it = map.find(key);
 	if (it != map.end())
@@ -184,7 +128,7 @@ bool cNetCache::Lookup(const cRZString &key, sCacheEntry *out)
 }
 
 #pragma code_seg(".text$008FD2CC")
-void cNetCache::ClearAll()
+void NetworkFileCache::ClearAll()
 {
 	for (tCacheMap::iterator it = map.begin(); it != map.end(); ++it)
 	{
@@ -195,7 +139,7 @@ void cNetCache::ClearAll()
 }
 
 #pragma code_seg(".text$008FC5B3")
-bool cNetCache::GetEntryPtr(const cRZString &key, sCacheEntry **out)
+bool NetworkFileCache::GetEntryPtr(const cRZString &key, sCacheEntry **out)
 {
 	tCacheMap::iterator it = map.find(key);
 	if (it != map.end())
@@ -208,7 +152,7 @@ bool cNetCache::GetEntryPtr(const cRZString &key, sCacheEntry **out)
 }
 
 #pragma code_seg(".text$008FC669")
-bool cNetCache::RemoveFile(const sCacheEntry &e)
+bool NetworkFileCache::RemoveCachedFile(const sCacheEntry &e)
 {
 	if (e.name.size() != 0)
 	{
@@ -220,7 +164,7 @@ bool cNetCache::RemoveFile(const sCacheEntry &e)
 }
 
 #pragma code_seg(".text$008FD0DC")
-bool cNetCache::IsFresh(const cRZString &key)
+bool NetworkFileCache::IsFresh(const cRZString &key)
 {
 	tCacheMap::iterator it = map.find(key);
 	if (it != map.end())
@@ -230,7 +174,7 @@ bool cNetCache::IsFresh(const cRZString &key)
 		{
 			if (e.buf)
 				e.buf->Release();
-			RemoveFile(e);
+			RemoveCachedFile(e);
 			map.erase(it);
 		}
 		else
@@ -240,7 +184,7 @@ bool cNetCache::IsFresh(const cRZString &key)
 }
 
 #pragma code_seg(".text$008FD145")
-bool cNetCache::HasData(const cRZString &key)
+bool NetworkFileCache::HasData(const cRZString &key)
 {
 	tCacheMap::iterator it = map.find(key);
 	if (it != map.end())
@@ -250,7 +194,7 @@ bool cNetCache::HasData(const cRZString &key)
 		{
 			if (e.buf)
 				e.buf->Release();
-			RemoveFile(e);
+			RemoveCachedFile(e);
 			map.erase(it);
 		}
 		else
@@ -260,7 +204,7 @@ bool cNetCache::HasData(const cRZString &key)
 }
 
 #pragma code_seg(".text$008FD1B4")
-bool cNetCache::HasName(const cRZString &key)
+bool NetworkFileCache::HasName(const cRZString &key)
 {
 	tCacheMap::iterator it = map.find(key);
 	if (it != map.end())
@@ -270,7 +214,7 @@ bool cNetCache::HasName(const cRZString &key)
 		{
 			if (e.buf)
 				e.buf->Release();
-			RemoveFile(e);
+			RemoveCachedFile(e);
 			map.erase(it);
 		}
 		else

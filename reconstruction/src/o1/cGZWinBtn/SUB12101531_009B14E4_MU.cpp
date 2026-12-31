@@ -27,7 +27,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
@@ -41,6 +40,7 @@ public:
 
 #include <string>
 #include <algorithm>
+#include "cRZCallbackTimer.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinBtn_009B14E4 (name from the Mac build symbols, interface ID 0x8810 =
@@ -140,35 +140,6 @@ struct cTipRequest_009B14E4
 
 typedef void (__cdecl *TimerFunc)(void *arg);
 class cIGZScheduler_009B14E4;
-class cRZCallbackTimer_009B14E4
-{
-public:
-	cRZCallbackTimer_009B14E4();   // 0x00932C23
-	virtual ~cRZCallbackTimer_009B14E4();
-	virtual bool SetPeriod_009B14E4(uint32_t period);
-	virtual bool GetPeriod_009B14E4(uint32_t *out);
-	virtual bool SetInterval_009B14E4(uint32_t interval);
-	virtual bool GetInterval_009B14E4(uint32_t *out);
-	virtual bool StartPeriodic(uint32_t interval, cIGZUnknown *userObj);
-	virtual bool StartOneShot_009B14E4(uint32_t delay, cIGZUnknown *userObj);
-	virtual bool Stop_009B14E4();
-	virtual bool IsRunning_009B14E4();
-	virtual bool SetCallback_009B14E4(TimerFunc func, void *arg);
-	virtual bool SetCallback2_009B14E4(TimerFunc func, void *arg);
-	virtual bool SetEnabled_009B14E4(bool enable);
-	virtual bool Unused12();
-private:
-	bool enabled;
-	TimerFunc func;
-	void *arg;
-	uint32_t period;
-	uint32_t interval;
-	bool running;
-	bool oneShot;
-	uint32_t handle;
-	cIGZScheduler_009B14E4 *scheduler;
-	cIGZUnknown *userObj;
-};
 
 class cIGZWinBtn_009B14E4 : public cIGZUnknown
 {
@@ -344,7 +315,7 @@ protected:
 	int16_t tipOffsetX, tipOffsetY;        // +0x178
 	uint32_t tipColors[3];                 // +0x17C
 	uint32_t flashCount;                   // +0x188
-	cRZCallbackTimer_009B14E4 flashTimer;           // +0x18C
+	cRZCallbackTimer flashTimer;           // +0x18C
 };
 
 #pragma code_seg(".text$009B14E4")

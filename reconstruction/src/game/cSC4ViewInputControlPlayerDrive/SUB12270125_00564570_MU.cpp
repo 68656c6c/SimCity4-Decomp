@@ -4,6 +4,9 @@
 #include <string>
 #include "cIGZVariant.h"
 #include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
+#include "cIGZBuffer.h"
+#include "cIGZWinProc.h"
 
 #define V4_00564570(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
@@ -29,23 +32,7 @@ public:
 	virtual cISCPropertyHolder_00564570 *AsISCPropertyHolder();   // +0x1c
 };
 
-class cIGZPersistResourceManager_00564570 : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **object, uint32_t, void *);   // +0x0c
-};
-extern cIGZPersistResourceManager_00564570 *gResourceManager_00564570;   // 0x00B43CA8
-
-class cIGZBuffer : public cIGZUnknown
-{
-};
-
-// interface at +0x2c of the input control, handed to the windows it creates
-class cIGZWinProc_00564570
-{
-public:
-	virtual void vfn_0x00_00564570();
-};
+extern cIGZPersistResourceManager *gResourceManager_00564570;   // 0x00B43CA8
 
 // interface 0x0bcbf1df of the buttons
 class cIGZWinBitmapPart_00564570 : public cIGZUnknown
@@ -71,7 +58,7 @@ class cIGZWinGen_00564570 : public cIGZUnknown
 public:
 	virtual void vfn_0x0c_00564570();
 	virtual void vfn_0x10_00564570(); virtual void vfn_0x14_00564570(); virtual void vfn_0x18_00564570();
-	virtual void SetWinProc(cIGZWinProc_00564570 *proc);     // +0x1c
+	virtual void SetWinProc(cIGZWinProc *proc);     // +0x1c
 };
 
 class cIGZWin : public cIGZUnknown
@@ -121,7 +108,7 @@ public:
 	char pad_0x20[0xc];
 };
 
-class cSC4ViewInputControlPlayerDrive_00564570 : public cSC4ViewInputControl_00564570, public cIGZWinProc_00564570   // cIGZWinProc_00564570 at +0x2c
+class cSC4ViewInputControlPlayerDrive_00564570 : public cSC4ViewInputControl_00564570, public cIGZWinProc   // cIGZWinProc at +0x2c
 {
 public:
 	void ShowUI(uint32_t instance);

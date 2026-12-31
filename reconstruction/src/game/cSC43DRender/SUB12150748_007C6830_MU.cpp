@@ -6,12 +6,12 @@
 #include "cISC4Occupant.h"
 #include "cISC4OccupantFilter.h"
 #include "gzcom.h"
+#include "cS3DVector3.h"
 
-struct cS3DVector3_007C6830 { float x, y, z; };
-struct cS3DVector3T_007C6830 { float x, y, z; cS3DVector3T_007C6830(const cS3DVector3_007C6830 &v) : x(v.x), y(v.y), z(v.z) {} };
+struct cS3DVector3T_007C6830 { float x, y, z; cS3DVector3T_007C6830(const cS3DVector3 &v) : x(v.x), y(v.y), z(v.z) {} };
 struct cSC4PickContext {
-    cS3DVector3_007C6830 origin;
-    cS3DVector3_007C6830 direction;
+    cS3DVector3 origin;
+    cS3DVector3 direction;
     int x;
     int y;
     void *viewUtilities;
@@ -38,7 +38,7 @@ struct cISC4BackgroundObject_007C6830 {
     virtual void vfn_0x4_007C6830();
     virtual void vfn_0x8_007C6830();
     virtual void vfn_0xc_007C6830();
-    virtual bool Intersect(const cS3DVector3T_007C6830 &start, const cS3DVector3T_007C6830 &direction, void *drawContext, cS3DVector3_007C6830 &hit);
+    virtual bool Intersect(const cS3DVector3T_007C6830 &start, const cS3DVector3T_007C6830 &direction, void *drawContext, cS3DVector3 &hit);
 };
 
 class cSC43DRender_007C6830 {
@@ -96,7 +96,7 @@ bool cSC43DRender_007C6830::Pick(int x, int y, const float *origin, const float 
     }
 
     if (background_) {
-        cS3DVector3_007C6830 hit;
+        cS3DVector3 hit;
         if (background_->Intersect(info.origin, info.direction, drawContext_, hit)) {
             float dx = hit.x - info.origin.x;
             float dy = hit.y - info.origin.y;

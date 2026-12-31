@@ -1,15 +1,13 @@
-#include <string>
-#include <vector>
-struct P_007E2870 { int t; std::string a; std::string b; int x, y, z; };
-extern std::vector<P_007E2870> DAT_00b4e3c0;
-struct K_007E2870 { K_007E2870(); };
+#include "SC4RenderPropertyDescriptions.h"
 #pragma code_seg(".text$007E2870")
-K_007E2870::K_007E2870()
+template <> tPropertyDescription<kFloatProperties, 4>::tPropertyDescription()
 {
-    P_007E2870 e;
-    e.t = 4;
-    e.a = "kParticleDamping";
-    e.x = 0; e.y = 0; e.z = 0;
-    DAT_00b4e3c0.push_back(e);
+	tNumberProperty property;
+	property.id = 4;
+	property.name = "kParticleDamping";
+	property.value.real = 0;
+	property.field_0x20.real = 0;
+	property.field_0x24.real = 0;
+	gFloatProperties.push_back(property);
 }
 #pragma code_seg()

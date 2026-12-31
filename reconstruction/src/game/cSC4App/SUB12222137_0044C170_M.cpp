@@ -2,6 +2,7 @@
 #include "gzcom.h"
 #include "cIGZMessageTarget.h"
 #include "cIGZMessageTarget2.h"
+#include "cRZSystemService.h"
 
 struct _EXCEPTION_POINTERS;
 extern "C" struct _EXCEPTION_POINTERS *__cdecl _exception_info(void);
@@ -51,11 +52,6 @@ public:
 	virtual cRZCrashReporter *GetCrashReporter() = 0;   // +0xb4
 };
 
-class cRZSystemService : public cIGZUnknown
-{
-public:
-	char pad_0x04[0x1c - 4];
-};
 class cGZApp : public cRZSystemService, public cIGZApp {};
 
 class cSC4App : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget, public cISC4App, public cGZApp

@@ -1,3 +1,4 @@
+#include "gzcom.h"
 //@@block 004EE300
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,12 +7,11 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 typedef unsigned int uint;
-struct IUnk_004EE300 { virtual char QI(uint, void **); virtual void AddRef(); virtual void Release(); };
-struct IMsg_004EE300 : IUnk_004EE300 { V1 virtual uint Id(); };
-struct IData_004EE300 : IUnk_004EE300 { V4 V1 virtual char s8(); virtual int s9(); V16 V4 V1 V1 virtual IUnk_004EE300 *s32(); };
-struct ISnd_004EE300 : IUnk_004EE300 { V4 V4 V1 virtual void s12(IUnk_004EE300 *); virtual void s13(uint, uint, void **, uint, IUnk_004EE300 *, int, int); };
-struct WPtr_004EE300 { IUnk_004EE300 *p; void FUN_004f20c0(IUnk_004EE300 *); void **FUN_004f20a0(); };
-#define rel(p) do { IUnk_004EE300 *rp_ = (p); if (rp_) rp_->Release(); } while (0)
+struct IMsg_004EE300 : cIGZUnknown { V1 virtual uint Id(); };
+struct IData_004EE300 : cIGZUnknown { V4 V1 virtual char s8(); virtual int s9(); V16 V4 V1 V1 virtual cIGZUnknown *s32(); };
+struct ISnd_004EE300 : cIGZUnknown { V4 V4 V1 virtual void s12(cIGZUnknown *); virtual void s13(uint, uint, void **, uint, cIGZUnknown *, int, int); };
+struct WPtr_004EE300 { cIGZUnknown *p; void FUN_004f20c0(cIGZUnknown *); void **FUN_004f20a0(); };
+#define rel(p) do { cIGZUnknown *rp_ = (p); if (rp_) rp_->Release(); } while (0)
 struct H { char pad_u1[0x14]; ISnd_004EE300 *m14; unsigned char HandleMsg(IMsg_004EE300 *); };
 #pragma code_seg(".text$004EE300")
 unsigned char H::HandleMsg(IMsg_004EE300 *msg)
@@ -21,7 +21,7 @@ unsigned char H::HandleMsg(IMsg_004EE300 *msg)
         return 0;
     }
     IData_004EE300 *d = 0;
-    msg->QI(0x65297976, (void **)&d);
+    msg->QueryInterface(0x65297976, (void **)&d);
     if (d == 0)
     {
         return 0;
@@ -37,7 +37,7 @@ unsigned char H::HandleMsg(IMsg_004EE300 *msg)
         return 0;
     }
     int kind = d->s9();
-    IUnk_004EE300 *w = d->s32();
+    cIGZUnknown *w = d->s32();
     uint snd;
     switch (msg->Id())
     {
@@ -63,15 +63,15 @@ unsigned char H::HandleMsg(IMsg_004EE300 *msg)
             }
             WPtr_004EE300 y;
             y.p = 0;
-            IUnk_004EE300 * c_30 = x.p;
-            if (!c_30->QI(0xc9b6d7d6, y.FUN_004f20a0()))
+            cIGZUnknown * c_30 = x.p;
+            if (!c_30->QueryInterface(0xc9b6d7d6, y.FUN_004f20a0()))
             {
                 rel(y.p);
                 c_30->Release();
                 rel(d);
                 return 0;
             }
-            IUnk_004EE300 * c_31 = y.p;
+            cIGZUnknown * c_31 = y.p;
             rel(c_31);
             c_30->Release();
             break;
@@ -87,15 +87,15 @@ unsigned char H::HandleMsg(IMsg_004EE300 *msg)
             }
             WPtr_004EE300 y;
             y.p = 0;
-            IUnk_004EE300 * c_30 = x.p;
-            if (!c_30->QI(0xc9b6d7d6, y.FUN_004f20a0()))
+            cIGZUnknown * c_30 = x.p;
+            if (!c_30->QueryInterface(0xc9b6d7d6, y.FUN_004f20a0()))
             {
                 rel(y.p);
                 c_30->Release();
                 rel(d);
                 return 0;
             }
-            IUnk_004EE300 * c_31 = y.p;
+            cIGZUnknown * c_31 = y.p;
             rel(c_31);
             c_30->Release();
             break;

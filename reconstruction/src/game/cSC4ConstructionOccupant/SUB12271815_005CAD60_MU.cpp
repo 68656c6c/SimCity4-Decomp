@@ -8,6 +8,7 @@
 #include "cISC4BuildingOccupant.h"
 #include "cISC4Occupant.h"
 #include "cISTETerrain.h"
+#include "cS3DBox3.h"
 
 extern float DAT_00b0a7c8_005CAD60;                                     // 3.0f until StaticInit reads the property; height of one floor
 extern float DAT_00b0a7cc_005CAD60;                                     // 1.0f, width of a corner post
@@ -15,11 +16,6 @@ extern float DAT_00b0a7d0_005CAD60;                                     // 1.0f,
 extern float DAT_00b0a7d4_005CAD60;                                     // 2.0f, width of the walkway
 extern float DAT_00b22f88_005CAD60;                                     // texture coordinates per metre
 extern float DAT_00b22f98_005CAD60;                                     // start value of a coordinate; no direct write in the exe (0.0f)
-
-struct cS3DBox3_005CAD60
-{
-	cS3DVector3 min, max;
-};
 
 struct tScaffoldVertex_005CAD60                                         // 20 bytes
 {
@@ -59,8 +55,8 @@ private:
 	unsigned char pad_0x000[0x6c];
 	cISC4BuildingOccupant *mBuilding;                           // +0x6c
 	unsigned char pad_0x070[0xa8 - 0x70];
-	cS3DBox3_005CAD60 mOuterBox;                                         // +0xa8, with the corner posts
-	cS3DBox3_005CAD60 mScaffoldBox;                                      // +0xc0
+	cS3DBox3 mOuterBox;                                         // +0xa8, with the corner posts
+	cS3DBox3 mScaffoldBox;                                      // +0xc0
 	unsigned char pad_0x0d8[4];
 	tScaffoldVertex_005CAD60 *mWalls[4];                                 // +0xdc, 4 vertices each
 	tScaffoldVertex_005CAD60 *mWalkway;                                  // +0xec, 4 vertices for each side

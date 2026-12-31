@@ -2,13 +2,6 @@
 #include <map>
 #include <set>
 #include <string>
-struct cRZString_0070EFC0 : public std::string {
-  virtual ~cRZString_0070EFC0() {}
-  unsigned refCount;
-  cRZString_0070EFC0(const cRZString_0070EFC0 &src, unsigned position = 0, unsigned count = (unsigned)-1) : std::string(src, position, count), refCount(0) {}
-  cRZString_0070EFC0(): refCount(0) {}
-  bool operator<(const cRZString_0070EFC0&o) const { const std::string*b=&o; const std::string*a=this; return a->compare(*b)<0; }
-};
 
 class cSCPropertyHolder_0070EFC0;
 template class std::map<unsigned short,cSCPropertyHolder_0070EFC0*>;

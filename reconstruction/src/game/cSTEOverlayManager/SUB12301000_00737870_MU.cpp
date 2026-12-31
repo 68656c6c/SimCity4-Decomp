@@ -2,6 +2,7 @@
 #include <vector>
 #include "cISC43DRender.h"
 #include "cISC4LightingManager.h"
+#include "cRZRect.h"
 
 // Vector, matrix and overlay record as in the integrated 0x00738A10
 extern float DAT_00b4b3c8_00737870;                           // start value of the vectors
@@ -125,7 +126,6 @@ public:
 	cIGZGDriver *driver;                                   // +0x30
 };
 
-struct cRZRect { int left, top, right, bottom; };
 class cIOverlayResource_00737870;
 struct tOverlay_00737870                                      // 0xB4 bytes
 {

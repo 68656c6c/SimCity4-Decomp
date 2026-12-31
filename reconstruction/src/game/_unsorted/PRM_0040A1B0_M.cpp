@@ -11,43 +11,8 @@
 #include "cRZAutoRefCount.h"
 #include "cRZRandom.h"
 #include "cISCLua.h"
-class __declspec(novtable) cIGZUnknownNV_0040A1B0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-
-class __declspec(novtable) cIGZString_0040A1B0 : public cIGZUnknownNV_0040A1B0
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString_0040A1B0 *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString_0040A1B0 &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString_0040A1B0 &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString_0040A1B0 &operator=(const cIGZString_0040A1B0 &other) = 0;
-	virtual void Copy(const cIGZString_0040A1B0 &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString_0040A1B0 &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString_0040A1B0 &Append(const cIGZString_0040A1B0 &src) = 0;
-	virtual cIGZString_0040A1B0 &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString_0040A1B0 &Insert(uint32_t position, const cIGZString_0040A1B0 &src) = 0;
-	virtual cIGZString_0040A1B0 &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString_0040A1B0 &Replace(uint32_t position, const cIGZString_0040A1B0 &src) = 0;
-	virtual cIGZString_0040A1B0 &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString_0040A1B0 &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString_0040A1B0 &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual cIGZString_0040A1B0 &Sprintf(const char *format, ...) = 0;
-};
+#include "cIGZString.h"
+#include "cSC4AdvisorSystemI.h"
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
@@ -82,17 +47,6 @@ public:
 };
 
 class cISC4AdviceI_0040A1B0;
-class cISC4AdvisorI_0040A1B0 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
-	virtual cIGZString_0040A1B0 *GetName() = 0;                     // +0x18
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
-	virtual void S19() = 0;
-	virtual bool RetireAdvice(cISC4AdviceI_0040A1B0 *advice) = 0;   // +0x50
-};
 
 class cISC4GroupObjectI_0040A1B0 : public cIGZUnknown
 {
@@ -105,21 +59,7 @@ public:
 	virtual bool IsInGroup(int group) = 0;                 // +0x58
 };
 
-class cSC4AdvisorSystemI_0040A1B0 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual cISC4AdvisorI_0040A1B0 *GetAdvisor(int id) = 0;         // +0x1C
-	virtual void S08() = 0;
-	virtual cRZRandom *GetRandom() = 0;                    // +0x24
-	virtual void S10() = 0; virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0;
-	virtual void S14() = 0; virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0;
-	virtual void S18() = 0; virtual void S19() = 0;
-	virtual cISC4AdviceI_0040A1B0 *GetContextAdvice() = 0;          // +0x50
-	virtual void S21() = 0;
-	virtual int S22(int index) = 0;                        // +0x58
-};
-extern cSC4AdvisorSystemI_0040A1B0 *gAdvisorSystem;   // 0x00B207C0
+extern cSC4AdvisorSystemI *gAdvisorSystem;   // 0x00B207C0
 
 struct sLuaRef_0040A1B0
 {

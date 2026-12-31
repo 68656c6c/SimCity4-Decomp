@@ -1,7 +1,7 @@
 // nSGLDX7::cPrimitiveManager::QueueVersionA (Mac name): queue a draw of vertices
 // copied into the first vertex buffer, merging it into the last queued draw when
-// possible. Declarations follow reconstruction/src/game/cDevState_00889E00/DX7DevState2.cpp
-// (class cDevState_00889E00).
+// possible. Declarations follow reconstruction/src/game/cPrimitiveManager_00889E00/DX7DevState2.cpp
+// (class cPrimitiveManager_00889E00).
 #include <vector>
 #include "cRZRefCount.h"
 typedef unsigned int uint32_t;
@@ -15,15 +15,8 @@ template <int N> struct Idx_00889E00 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00889E00<N>) = 0; };
 template <> struct Fill<0> {};
 
-class IUnk7_00889E00
-{
-public:
-	virtual long __stdcall QueryInterface(const void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
-};
 class IDDraw7_00889E00 : public Fill<26> { public: virtual long __stdcall TestCooperativeLevel_00889E00() = 0; };
-class ID3D7_00889E00 : public Fill<5> { public: virtual long __stdcall CreateVertexBuffer_00889E00(void *desc, IUnk7_00889E00 **vb, uint32_t flags) = 0; };
+class ID3D7_00889E00 : public Fill<5> { public: virtual long __stdcall CreateVertexBuffer_00889E00(void *desc, cIGZUnknown **vb, uint32_t flags) = 0; };
 class ID3DDev7a_00889E00 : public Fill<3> { public: virtual long __stdcall GetCaps_00889E00(void *caps_00889E00) = 0; };
 class ID3DDev7_00889E00 : public Fill<31>
 {
@@ -42,7 +35,7 @@ public:
 	{
 		if (this != &o)
 		{
-			IUnk7_00889E00 *old = p;
+			cIGZUnknown *old = p;
 			if (o.p != old)
 			{
 				if (o.p)
@@ -58,12 +51,12 @@ public:
 	{
 		if (p)
 		{
-			IUnk7_00889E00 *t = p;
+			cIGZUnknown *t = p;
 			p = 0;
 			t->Release();
 		}
 	}
-	IUnk7_00889E00 *p;
+	cIGZUnknown *p;
 };
 
 struct sTexEntry_00889E00
@@ -130,11 +123,11 @@ public:
 	virtual void RecreateAll_00889E00() = 0;
 };
 
-class cDevState_00889E00 : public cIDevState_00889E00, public cRZRefCount
+class cPrimitiveManager_00889E00 : public cIDevState_00889E00, public cRZRefCount
 {
 public:
-	cDevState_00889E00();                                         // 0x00889D80
-	virtual ~cDevState_00889E00();                                // deleting destructor 0x0088A140
+	cPrimitiveManager_00889E00();                                         // 0x00889D80
+	virtual ~cPrimitiveManager_00889E00();                                // deleting destructor 0x0088A140
 	virtual bool QueryInterfaceDS_00889E00(uint32_t iid, void **out);   // 0x00889220
 	virtual uint32_t AddRef() { return cRZRefCount::AddRef(); }
 	virtual uint32_t Release() { return cRZRefCount::Release(); }
@@ -168,7 +161,7 @@ private:
 };
 
 #pragma code_seg(".text$00889E00")
-long cDevState_00889E00::Queue(uint32_t format, uint32_t prim, int srcStride, uint32_t first, uint32_t count, const void *data, uint32_t idxCount, uint16_t *idx)
+long cPrimitiveManager_00889E00::Queue(uint32_t format, uint32_t prim, int srcStride, uint32_t first, uint32_t count, const void *data, uint32_t idxCount, uint16_t *idx)
 {
 	if (!d3d_00889E00)
 		return 0x80004005;

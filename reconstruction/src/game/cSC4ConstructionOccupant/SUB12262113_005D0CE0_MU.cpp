@@ -5,6 +5,7 @@
 #include "cIGZMessageServer2.h"
 #include "cIGZMessageTarget2.h"
 #include "cISC43DRender.h"
+#include "cISC4ConstructionOccupant.h"
 
 void RZGameFree_005D0CE0(void *block);   // 0x005E5620
 
@@ -133,12 +134,6 @@ struct ScaffoldEffect_005D0CE0
 	cISC4Effect_005D0CE0 *effect;
 };
 
-class cISC4ConstructionOccupant_005D0CE0
-{
-public:
-	virtual void vfn_0x00_005D0CE0();
-};
-
 // TODO(layout): includes the model instance base of the integrated constructor 0x005D00F0
 class cSC4Occupant_005D0CE0
 {
@@ -153,7 +148,7 @@ private:
 	char pad_0x04[0x60 - 4];
 };
 
-class cSC4ConstructionOccupant_005D0CE0 : public cISC4ConstructionOccupant_005D0CE0, public cIGZMessageTarget2, public cSC4Occupant_005D0CE0
+class cSC4ConstructionOccupant_005D0CE0 : public cISC4ConstructionOccupant, public cIGZMessageTarget2, public cSC4Occupant_005D0CE0
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **object);

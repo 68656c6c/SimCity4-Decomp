@@ -5,11 +5,7 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
-struct cGZPersistResourceKey
-{
-    uint32_t type, group, instance;
-    cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
+#include "cGZPersistResourceKey.h"
 // cSC4NetworkLotConfiguration (Mac name); TODO(layout): fields named by offset
 class C6_0060FA90 {
 public:

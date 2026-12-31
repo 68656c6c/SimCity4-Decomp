@@ -5,14 +5,14 @@
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
 #include "cISC4Simulator.h"
+#include "SC4Percentage.h"
 #include "cSC4ResponseCurve.h"
 
 // Names inferred; types as in the matched UpdateStrike of cSC4FireProtectionSimulator (006ADBC0).
 class cISCPropertyHolder;
-struct SC4Percentage_006E1830 { float value; SC4Percentage_006E1830() : value(0) {} };
-struct BudgetItem { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage_006E1830 strength; };
+struct BudgetItem { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage strength; };
 class cRZRandom_006E1830 { public: double RandomDoubleUniform(); int field_0x00; };
-extern SC4Percentage_006E1830 gFull_006E1830;      // 0xB0D3FC
+extern SC4Percentage gFull_006E1830;      // 0xB0D3FC
 extern const char *gStrikeText_006E1830;  // 0xB0D3F8
 extern cISC4City *gCity_006E1830;           // 0xB43CEC
 bool GetPropertyValue_006E1830(cISCPropertyHolder *holder, unsigned long id, unsigned long *value);
@@ -31,7 +31,7 @@ public:
 	unsigned long type;
 	char pad_0xb4[0x12c - 0xb4];
 	unsigned long strikeLength;       // +0x12c
-	SC4Percentage_006E1830 minimumStrength;    // +0x130
+	SC4Percentage minimumStrength;    // +0x130
 	cSC4ResponseCurve curve;          // +0x134
 	bool UpdateStrike(cISC4Occupant *station);
 };
@@ -48,7 +48,7 @@ bool cSC4PoliceSimulator_006E1830::UpdateStrike(cISC4Occupant *station)
 			start = 0;
 		else
 		{
-			SC4Percentage_006E1830 strength = gFull_006E1830;
+			SC4Percentage strength = gFull_006E1830;
 			BudgetItem info;
 			if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), type, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(info)))
 				strength = info.strength;
@@ -58,7 +58,7 @@ bool cSC4PoliceSimulator_006E1830::UpdateStrike(cISC4Occupant *station)
 	}
 	else
 	{
-		SC4Percentage_006E1830 strength = gFull_006E1830;
+		SC4Percentage strength = gFull_006E1830;
 		BudgetItem info;
 		if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), type, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(info)))
 			strength = info.strength;

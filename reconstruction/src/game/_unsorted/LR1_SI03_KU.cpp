@@ -4,13 +4,8 @@
 // The game's STLport copies char* ranges with a __copy byte loop, not memmove.
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "gzcom.h"
+#include "cIGZExceptionBase.h"
 
-class cIGZExceptionBase
-{
-public:
-	cIGZExceptionBase(const cIGZExceptionBase &other);   // 0x00596740
-	virtual void vfn_0x00();
-};
 namespace nSCRes
 {
 class cParseError : public cIGZExceptionBase   // vtable 0x00AA0328

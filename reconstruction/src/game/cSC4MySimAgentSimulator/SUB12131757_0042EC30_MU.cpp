@@ -1,10 +1,6 @@
 #include "cIGZMessageServer2.h"
 #include "cISC4City.h"
-struct cIGZUnknown2_0042EC30 {
-    virtual bool QueryInterface(unsigned long iid, void** out);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
+#include "cISC4MySim.h"
 template <class T> struct AutoRef_0042EC30 {
     T* p;
     AutoRef_0042EC30() : p(0) {}
@@ -32,8 +28,7 @@ template <class T> struct AutoRef_0042EC30 {
     T* operator->() const { return p; }
     operator T*() const { return p; }
 };
-struct cISC4MySim_0042EC30 : cIGZUnknown2_0042EC30 {};
-struct cISC4Occupant2_0042EC30 : cIGZUnknown2_0042EC30 {
+struct cISC4Occupant2_0042EC30 : cIGZUnknown {
     virtual void v0c_0042EC30(); virtual void v10_0042EC30();
     virtual int GetType();
 };
@@ -68,7 +63,7 @@ __forceinline MapNode_0042EC30* NextNode_0042EC30(MapNode_0042EC30* n)
     }
     return n;
 }
-struct cISC4AdvisorSystem : cIGZUnknown2_0042EC30 {
+struct cISC4AdvisorSystem : cIGZUnknown {
     virtual void v0c_0042EC30(); virtual void v10_0042EC30(); virtual void v14_0042EC30(); virtual void v18_0042EC30(); virtual void v1c_0042EC30();
     virtual OccMap_0042EC30* GetMySims();
 };
@@ -89,7 +84,7 @@ extern cIGZMessageServer2* gMsgServer_0042EC30;
 struct cSC4MySimAgentSimulator_0042EC30 {
     void* vt0; void* vt4; void* vt8;
     bool mInit; char pad_0xd[7];
-    AutoRef_0042EC30<cISC4MySim_0042EC30>* mMySims;
+    AutoRef_0042EC30<cISC4MySim>* mMySims;
     char pad_0x18[0x30 - 0x18];
     AutoRef_0042EC30<cISC4City> mCity;
     AutoRef_0042EC30<cIGZMessageServer2> mMsgServer;
@@ -111,7 +106,7 @@ bool cSC4MySimAgentSimulator_0042EC30::Init()
             for (MapNode_0042EC30* n = sims->header->left; n != sims->header; n = NextNode_0042EC30(n))
             {
                 cISC4Occupant2_0042EC30* occ = n->value;
-                AutoRef_0042EC30<cISC4MySim_0042EC30> sim;
+                AutoRef_0042EC30<cISC4MySim> sim;
                 if (occ->QueryInterface(0xa1da42f, (void**)&sim))
                 {
                     if (occ->GetType() != 0x1e)

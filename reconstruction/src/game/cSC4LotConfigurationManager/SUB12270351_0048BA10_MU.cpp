@@ -1,16 +1,10 @@
 #include <hash_set>
 #include <vector>
 #include "cISC4PropManager.h"
+#include "cSC4LotConfigurationObject.h"
 
 typedef std::vector<unsigned long> IdVector_0048BA10;
 typedef std::hash_set<unsigned long> IdSet_0048BA10;
-
-struct cSC4LotConfigurationObject_0048BA10
-{
-    unsigned char type;
-    char pad_0x01[0x27];
-    IdVector_0048BA10 ids;           // +0x28
-};
 
 struct cISC4FloraSimulator_0048BA10
 {
@@ -39,22 +33,22 @@ extern cISC4FloraSimulator_0048BA10 *DAT_00b43d80_0048BA10;
 
 struct cSC4LotConfigurationManager_0048BA10
 {
-    void GetObjectIDArray(cSC4LotConfigurationObject_0048BA10 *obj, IdVector_0048BA10 &out) const;
+    void GetObjectIDArray(cSC4LotConfigurationObject *obj, IdVector_0048BA10 &out) const;
 };
 
 #pragma code_seg(".text$0048BA10")
-void cSC4LotConfigurationManager_0048BA10::GetObjectIDArray(cSC4LotConfigurationObject_0048BA10 *obj, IdVector_0048BA10 &out) const
+void cSC4LotConfigurationManager_0048BA10::GetObjectIDArray(cSC4LotConfigurationObject *obj, IdVector_0048BA10 &out) const
 {
     out.clear();
-    if (obj && !obj->ids.empty())
+    if (obj && !obj->parameters.empty())
     {
-        int count = obj->ids.size();
+        int count = obj->parameters.size();
         cISC4BuildingDevelopmentSimulator_0048BA10 *flora = DAT_00b43d68_0048BA10;
         cISC4PropManager *props = DAT_00b43d10_0048BA10;
         cISC4FloraSimulator_0048BA10 *buildings = DAT_00b43d80_0048BA10;
         for (int i = 0; i < count; i++)
         {
-            unsigned long id = obj->ids[i];
+            unsigned long id = obj->parameters[i];
             switch (obj->type)
             {
             case 0:

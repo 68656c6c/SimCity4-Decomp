@@ -1,14 +1,8 @@
 // flags: o1
 #include "gzcom.h"
+#include "cWinListW.h"
 
 class cIGZWin;
-
-class cWinListW
-{
-public:
-    uint32_t head;
-    bool PushBack(cIGZWin *const &win);
-};
 
 class cGZWinMgrBase
 {

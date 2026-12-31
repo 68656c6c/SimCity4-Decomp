@@ -4,20 +4,14 @@
 // forwards the call to every backend.
 #include <string>
 #include "cRZString.h"
+#include "cAdTree.h"
+#include "cF99LockI.h"
 
 typedef unsigned int uint32_t;
 typedef int int32_t;
 
-struct cAdIns { void *it; bool inserted; cAdIns(); cAdIns(const cAdIns &o); };
 struct cAdPair { cRZString key; int32_t value; cAdPair(const cRZString &k, uint32_t pos) : key(k, pos, (uint32_t)-1) {} };
-struct cAdTree { cAdTree(); void *header; unsigned char rest[8]; ~cAdTree(); void Clear(); void *Find(const cRZString &key); cAdIns Insert(const cAdPair &p); };
 
-struct cF99LockI
-{
-	virtual void v0() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-};
 struct cF99LockObj { const void *vp; void *data; operator cF99LockI &() { return *(cF99LockI *)this; } };
 struct cF99Guard
 {

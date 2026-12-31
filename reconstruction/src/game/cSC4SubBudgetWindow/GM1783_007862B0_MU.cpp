@@ -5,11 +5,10 @@ template <class T> struct W_prmw_007862B0 { T v; W_prmw_007862B0() {} W_prmw_007
 #include <string.h>
 #include <string>
 #include <list>
-typedef unsigned int uint32_t;
 
-typedef unsigned int uint32_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 #include <new>
+#include "cSLString.h"
 #define VF(t, o) (*(t *)((char *)this + (o)))
 
 struct SubBudgetHdr_007862B0 {
@@ -34,7 +33,6 @@ struct SubBudgetHdr_007862B0 {
         mb0 = 1; mb4 = 0;
     }
 };
-struct SLStr_007862B0 : cRZString { int ext[3]; SLStr_007862B0(uint32_t a, uint32_t b, int c); };   // ctor 0x00603580
 struct LNode_007862B0 { LNode_007862B0* next; LNode_007862B0* prev; };
 struct NList_007862B0 {
     LNode_007862B0* head;
@@ -57,7 +55,7 @@ struct SubBudget_007862B0 : SubBudgetHdr_007862B0 {
 #pragma code_seg(".text$007862B0")
 SubBudget_007862B0::SubBudget_007862B0() : m11c_007862B0(0), m120_007862B0(0), m124_007862B0(0), m128_007862B0(0), m12c_007862B0(0)
 {
-    v5 = SLStr_007862B0(0x6a3ff01c, 0x8a5796d1, 1);
+    v5 = cSLString(0x6a3ff01c, 0x8a5796d1, 1);
 }
 #pragma code_seg()
 // submitted: ploppable-llama; model claude-opus-5-5

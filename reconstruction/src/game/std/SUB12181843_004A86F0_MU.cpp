@@ -1,5 +1,6 @@
 #include <list>
 #include "cIGZFramework.h"
+#include "cIMemSvc.h"
 cIGZFramework* RZGetFramework();
 template <class T, unsigned iid, unsigned srv> struct cSvcP_004A86F0 {
     T* p;
@@ -7,13 +8,8 @@ template <class T, unsigned iid, unsigned srv> struct cSvcP_004A86F0 {
     ~cSvcP_004A86F0();
     operator T*() const { return p; }
 };
-struct cIMemSvc_004A86F0 {
-    virtual void vfn_0x00_004A86F0(); virtual void vfn_0x04_004A86F0(); virtual void vfn_0x08_004A86F0();
-    virtual void* Alloc(unsigned n);   // +0x0c
-    virtual void Free(void* p);
-};
-typedef cSvcP_004A86F0<cIMemSvc_004A86F0, 0x3ae4beab, 0x3ae4bea3> cMemSvcP_004A86F0;
-extern cIMemSvc_004A86F0* DAT_00b207dc_004A86F0;   // memory service cache for this allocator
+typedef cSvcP_004A86F0<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP_004A86F0;
+extern cIMemSvc* DAT_00b207dc_004A86F0;   // memory service cache for this allocator
 // allocator that takes its memory from the framework memory service
 template <class T> struct SvcAlloc86F0_004A86F0 : std::allocator<T> {
     template <class U> struct rebind { typedef SvcAlloc86F0_004A86F0<U> other; };
@@ -29,8 +25,7 @@ template <class T> struct SvcAlloc86F0_004A86F0 : std::allocator<T> {
         return (T *)DAT_00b207dc_004A86F0->Alloc(n * sizeof(T));
     }
 };
-struct IRefd_004A86F0 { virtual bool QueryInterface(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
-struct RefP86F0_004A86F0 { IRefd_004A86F0* p; RefP86F0_004A86F0(const RefP86F0_004A86F0& o) : p(o.p) { if (p) p->AddRef(); } };
+struct RefP86F0_004A86F0 { cIGZUnknown* p; RefP86F0_004A86F0(const RefP86F0_004A86F0& o) : p(o.p) { if (p) p->AddRef(); } };
 struct LTag86F0_004A86F0 {};
 typedef std::list<RefP86F0_004A86F0, SvcAlloc86F0_004A86F0<RefP86F0_004A86F0> > RefList86F0_004A86F0;
 struct RList86F0_004A86F0 : RefList86F0_004A86F0 {

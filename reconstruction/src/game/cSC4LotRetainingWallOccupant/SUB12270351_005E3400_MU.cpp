@@ -9,14 +9,8 @@
 #include "cISC43DRender.h"
 #include "cISC4LotRetainingWallOccupant.h"
 #include "cISCResExemplar.h"
+#include "cISCPropertyHolder.h"
 
-class cISCPropertyHolder : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_005E3400(); virtual void vfn_0x10_005E3400(); virtual void vfn_0x14_005E3400(); virtual void vfn_0x18_005E3400();
-	virtual void vfn_0x1C_005E3400(); virtual void vfn_0x20_005E3400();
-	virtual void *GetProperty(uint32_t id);   // +0x24
-};
 class cISC4Occupant_005E3400;
 class cIS3DModelInstance
 {

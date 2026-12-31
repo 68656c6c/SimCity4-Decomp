@@ -3,6 +3,7 @@
 #include <vector>
 #include <list>
 #include <hash_map>
+#include "cSTETerrainVertex.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -55,13 +56,6 @@ struct tAshZone_00748950
 	uint32_t timer;                          // +0x14
 };
 
-struct cSTETerrainVertex_00748950                 // 0x24 bytes, as in 00743B60
-{
-	float altitude;
-	char pad_0x04[0x1e];
-	uint16_t flags;                          // +0x22
-};
-
 class cSTETerrain_00748950
 {
 public:
@@ -89,7 +83,7 @@ public:
 	char pad_0x30[8];
 	int vertexCountX;                        // +0x38
 	char pad_0x3c[0x6c - 0x3c];
-	std::vector<cSTETerrainVertex_00748950> vertices;         // +0x6c
+	std::vector<cSTETerrainVertex> vertices;         // +0x6c
 	char pad_0x78[0xbc - 0x78];
 	int brushSize;                           // +0xbc
 	char pad_0xc0[0x1b0 - 0xc0];

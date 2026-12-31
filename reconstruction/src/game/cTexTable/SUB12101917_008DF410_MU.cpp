@@ -3,34 +3,10 @@
 #include <vector>
 #include <string.h>
 #pragma intrinsic(memcpy, memset)
+#include "sTexEntry.h"
 typedef unsigned char u8_008DF410;
 typedef unsigned int u32_008DF410;
 typedef int i32_008DF410;
-
-struct sTexLevel_008DF410
-{
-	u32_008DF410 a, b, c, d;
-	u8_008DF410 f10, f11;
-	u8_008DF410 pad[2];
-	sTexLevel_008DF410() { a = 0; d = 0; }
-};
-
-struct sTexEntry_008DF410   // 204 bytes
-{
-	sTexLevel_008DF410 lvl[9];
-	i32_008DF410 width;       // +0xb4
-	i32_008DF410 height;      // +0xb8
-	u8_008DF410 valid;        // +0xbc
-	u8_008DF410 pad1[3];
-	u32_008DF410 fC0;
-	u8_008DF410 flagC4;
-	u8_008DF410 flagC5;
-	u8_008DF410 paramC6;
-	u8_008DF410 paramC7;
-	u8_008DF410 paramC8;
-	u8_008DF410 pad2[3];
-	sTexEntry_008DF410() { valid = 0; }
-};
 
 struct sSlotMap_008DF410
 {
@@ -44,17 +20,16 @@ struct sSlotMap_008DF410
 };
 void *operator new(unsigned int n);
 
-
 template<class T> inline const T &maxref_008DF410(const T &a, const T &b) { return a < b ? b : a; }
 
 struct cTexTable_008DF410
 {
-	std::vector<sTexEntry_008DF410> entries;   // +0
+	std::vector<sTexEntry> entries;   // +0
 	std::vector<sSlotMap_008DF410> maps;       // +0xc
 	i32_008DF410 freeCount;                    // +0x18
 	u32_008DF410 f1c, f20, f24;
 
-	void Resize2_008DF410(u32_008DF410 n, const sTexEntry_008DF410 &v);    // 0x008DF1F0
+	void Resize2_008DF410(u32_008DF410 n, const sTexEntry &v);    // 0x008DF1F0
 	void Resize(u32_008DF410 n);                         // 0x008DF260
 	bool Upload_008DF410(u32_008DF410 tex, i32_008DF410 level, i32_008DF410 x, i32_008DF410 y, i32_008DF410 w, i32_008DF410 h, i32_008DF410 fmt, i32_008DF410 flag, const void *data, i32_008DF410 pitch);   // 0x008DF550
 	u32_008DF410 AllocMap(i32_008DF410 h);                        // 0x008DF410

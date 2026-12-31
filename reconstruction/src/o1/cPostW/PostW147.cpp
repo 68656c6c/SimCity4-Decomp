@@ -28,6 +28,14 @@
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
 #include "cIGZCOM.h"
+#include "cCritSecW.h"
+#include "cKeyboardW.h"
+#include "cMsgListW.h"
+#include "cMsgTargetInfoW.h"
+#include "cRZSysBaseW.h"
+#include "cWinHashW.h"
+#include "cWinListW.h"
+#include "cWinRefW.h"
 
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
@@ -38,7 +46,6 @@ class cIGZWinSurfaceFade : public cIGZUnknown
 public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
-
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -52,23 +59,6 @@ public:
 };
 
 // ---- f45: cGZWinMgrBase (Mac symbol name): the window manager base class, cIGZWinMgr at +0 (vtable 0xAE4910).
-// auto-reference with out-of-line members (copy 0x4E4BB0, from-pointer 0x4F20C0, assign 0x5447B0)
-class cWinRefW
-{
-public:
-	cWinRefW() : p(0) {}
-	cWinRefW(cIGZWin *q);   // 0x004F20C0
-	cWinRefW(const cWinRefW &o);   // 0x004E4BB0
-	cWinRefW &operator=(cIGZWin *q);   // 0x005447B0
-	operator cIGZWin *() const { return p; }
-	cIGZWin *operator->() const { return p; }
-	~cWinRefW()
-	{
-		if (p)
-			p->Release();
-	}
-	cIGZWin *p;
-};
 
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
@@ -169,75 +159,11 @@ public:
 	virtual void Slot63() = 0;
 };
 
-// (a critical section as the window manager holds it: vptr, slots 1 and 2 enter and leave)
-class cCritSecW
-{
-public:
-	virtual void S0();
-	virtual void Enter();
-	virtual void Leave();
-};
-
-// (a pending message with its target window; the list that holds them is the game's own)
-struct cMsgTargetInfoW
-{
-	cMsgTargetInfoW()
-	{
-		win = 0;
-		msg.type = 0;
-		msg.data1 = 0;
-		msg.data2 = 0;
-		msg.data3 = 0;
-	}
-	cMsgTargetInfoW(cIGZWin *w, const cGZMessage &m);   // 0x009DB1A1
-	cMsgTargetInfoW &operator=(const cMsgTargetInfoW &o);   // 0x009DB646
-	cIGZWin *win;
-	cGZMessage msg;
-};
 struct cMsgNodeW
 {
 	cMsgNodeW *next;
 	cMsgNodeW *prev;
 	cMsgTargetInfoW info;
-};
-struct cMsgListW
-{
-	void PushBack(const cMsgTargetInfoW &info);   // 0x009DC0AB
-	void PopFront();   // 0x009D6185
-	cMsgNodeW *head;
-};
-
-class cKeyboardW
-{
-public:
-	virtual void K0();
-	virtual void K1();
-	virtual void K2();
-	virtual void K3();
-	virtual void K4();
-	virtual void K5();
-	virtual void K6();
-	virtual void ProcessKeyDown(uint32_t key);   // slot 7
-	virtual void ProcessKeyUp(uint32_t key);   // slot 8
-};
-
-// (the system-service base of the window manager at +4: a class with its own QueryInterface, the service slots 10 and 11 initialise and shut down, 12 ticks)
-class cRZSysBaseW
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // 0x0091DD67
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual void Slot5();
-	virtual void Slot6();
-	virtual void Slot7();
-	virtual void Slot8();
-	virtual void Slot9();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t tick);
 };
 
 // (the tick service of the framework: slots 9 and 10 register and unregister a service)
@@ -266,22 +192,6 @@ public:
 };
 
 // (a list of windows as the manager keeps them: a circular chain with a sentinel,
-// each node holds next, previous and the window)
-struct cWinListW
-{
-	struct Node
-	{
-		Node *next;
-		Node *prev;
-		cIGZWin *win;
-	};
-	Node *head;
-	bool Empty() const { return head->next == head; }
-	cIGZWin *Front() const { return head->next->win; }
-	void Clear();       // 0x0050A2A0
-	void PopFront();    // 0x00427470
-	void PushBack(cIGZWin *const &w);   // 0x0099D291
-};
 // (the set of valid windows: a hash table keyed by the window pointer)
 struct cHashNodeW
 {
@@ -289,25 +199,11 @@ struct cHashNodeW
 	cIGZWin *win;
 };
 struct cHashTblW { uint32_t x0; cHashNodeW **bBegin; cHashNodeW **bEnd; };
-struct cHashIterW
-{
-	cHashNodeW *cur;
-	void *table;
-	cHashIterW &Next();   // 0x009DBC2D
-	cHashNodeW *Advance147();   // 0x009DBB42
-};
 struct cHashItW
 {
 	cHashNodeW *cur;
 	bool operator==(const cHashItW &o) const { return cur == o.cur; }
 	bool operator!=(const cHashItW &o) const { return !(*this == o); }
-};
-struct cWinHashW
-{
-	cHashNodeW *Find(cIGZWin *const *key);   // 0x009DB9B1
-	uint32_t Erase(cIGZWin *const *key);   // 0x009DBCDB
-	cHashIterW Begin();   // 0x0097C081
-	uint8_t raw[0x14];
 };
 struct cFilterListW
 {

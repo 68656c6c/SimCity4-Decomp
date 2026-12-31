@@ -2,11 +2,8 @@
 // T2K font scaler near misses (names inferred from the public T2K source).
 #include <setjmp.h>
 #include <string.h>
+#include "tsiMemObject.h"
 typedef unsigned long uint32_0089A92B;
-struct tsiMemObject_0089A92B {
-	uint32_0089A92B stamp1; long numPointers; long maxPointers; void **base; jmp_buf env;
-	void *cache[7]; unsigned long cacheSize[7]; int cacheInUse[7]; long nextSlot; uint32_0089A92B stamp2; uint32_0089A92B stamp3;
-};
 typedef int (*ReadDataProc)(void *id, unsigned char *dst, unsigned long pos, unsigned long n);
 struct InputStream_0089A92B {
 	unsigned char *privateBase;     // +0
@@ -22,11 +19,11 @@ struct InputStream_0089A92B {
 	unsigned long maxPos;           // +0x220
 	unsigned long baseAddr;         // +0x224
 	unsigned char flag;             // +0x228
-	tsiMemObject_0089A92B *mem;              // +0x22C
+	tsiMemObject *mem;              // +0x22C
 	unsigned long f230, f234;
 	unsigned char f238;
 };
-void tsi_Assert_0089A92B(tsiMemObject_0089A92B *t, int err);
+void tsi_Assert_0089A92B(tsiMemObject *t, int err);
 int PRIVATE_Refill_0089A92B(InputStream_0089A92B *in);
 
 __forceinline int RUB_0089A92B(InputStream_0089A92B *in)

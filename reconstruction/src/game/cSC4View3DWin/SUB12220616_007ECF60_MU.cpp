@@ -4,6 +4,7 @@
 #include "cIGZWin.h"
 #include "cISC4City.h"
 #include "cISC4CitySituationManager.h"
+#include "cIGZWinMessageFilter.h"
 #define SLOT_(n) virtual void vfn_##n() = 0;
 #define SLOT_007ECF60(n) SLOT_(n)
 #define SLOT4_007ECF60(n) SLOT_007ECF60(n##0) SLOT_007ECF60(n##4) SLOT_007ECF60(n##8) SLOT_007ECF60(n##c)
@@ -19,7 +20,6 @@ public:
 	virtual void vfn_0xe8_007ECF60() = 0;
 	int field_0x04;
 };
-class cIGZWinMessageFilter { public: SLOT_007ECF60(0x00) };
 class cSC4WinBase0xc_007ECF60 { public: SLOT_007ECF60(0x00) };
 class cSC4View3DWin_007ECF60 : public cSC4WinBase0x0_007ECF60, public cIGZWinMessageFilter, public cSC4WinBase0xc_007ECF60
 {

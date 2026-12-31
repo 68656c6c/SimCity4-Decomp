@@ -4,14 +4,7 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cSLString_00455AE0 : public cRZString
-{
-public:
-	cSLString_00455AE0(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-	virtual ~cSLString_00455AE0() {}
-	uint32_t key[3];
-};
+#include "cSLString.h"
 
 class cSC4WaitCursor_00455AE0   // TODO(layout): 4 bytes, only its constructor and destructor are used
 {
@@ -58,8 +51,8 @@ bool cSC4App_00455AE0::RequestSaveCity(bool showResult, bool param2)
 	{
 		if (city->vfn_0x1a4())
 		{
-			cSLString_00455AE0 title_00455AE0(0x6a231eaa, 0xaa666afd, true);
-			cSLString_00455AE0 text(0x6a231eaa, 0xca666b15, true);
+			cSLString title_00455AE0(0x6a231eaa, 0xaa666afd, true);
+			cSLString text(0x6a231eaa, 0xca666b15, true);
 			ShowMessage_00455AE0(title_00455AE0, text);
 			return false;
 		}
@@ -75,16 +68,16 @@ bool cSC4App_00455AE0::RequestSaveCity(bool showResult, bool param2)
 			{
 				if (showResult)
 				{
-					cSLString_00455AE0 title_00455AE0(0x6a231eaa, 0x2a56cda8, true);
-					cSLString_00455AE0 text(0x6a231eaa, 0x2a56ce36, true);
+					cSLString title_00455AE0(0x6a231eaa, 0x2a56cda8, true);
+					cSLString text(0x6a231eaa, 0x2a56ce36, true);
 					text += " (" + fileName + ")";
 					ShowMessage_00455AE0(title_00455AE0, text);
 				}
 			}
 			else
 			{
-				cSLString_00455AE0 title_00455AE0(0x6a231eaa, 0x2a56cda8, true);
-				cSLString_00455AE0 text(0x6a231eaa, 0x4a56ce71, true);
+				cSLString title_00455AE0(0x6a231eaa, 0x2a56cda8, true);
+				cSLString text(0x6a231eaa, 0x4a56ce71, true);
 				text += " (" + fileName + ")";
 				ShowMessage_00455AE0(title_00455AE0, text);
 			}

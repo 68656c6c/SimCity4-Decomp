@@ -11,86 +11,12 @@
 #include "cRZCriticalSection.h"
 #include "cRZTimer.h"
 #include "cRZAutoRefCount.h"
-
-class cRZThreadObj
-{
-public:
-	cRZThreadObj();
-	virtual ~cRZThreadObj();
-	virtual void SetRunnable(void *runnable);
-	virtual int Create(void *function, void *argument);
-	virtual void Slot3();
-	virtual void Wait();
-	virtual void Start();
-	virtual void Slot6();
-	virtual void Signal();
-	virtual void Join(int timeout);
-	virtual uint32_t Slot9();
-	virtual uint32_t Slot10();
-	virtual int IsRunning();
-	virtual void Slot12();
-	virtual void Slot13();
-	virtual void Slot14();
-	virtual void GetThreadId(uint32_t *out);
-	virtual void Slot16();
-private:
-	void *data;
-};
-
-class cRZThread
-{
-public:
-	static void SleepCurrentThread(uint32_t microseconds);
-};
+#include "cGZThreadService.h"
+#include "cRZThreadObj.h"
+#include "cThreadServiceState.h"
+#include "cRZThread.h"
 
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *event);
-
-class cThreadServiceState
-{
-public:
-	cThreadServiceState();    // 0x00984FA0
-	~cThreadServiceState();   // 0x00984FC4
-
-	bool running;             // +0x00
-	uint32_t field04;         // +0x04
-	void *wakeEvent;          // +0x08
-	cRZThreadObj thread;      // +0x0C
-	bool stopRequested;       // +0x14
-	cRZCriticalSection lock;  // +0x18
-};
-
-class cGZThreadService
-{
-public:
-	cGZThreadService();   // 0x00985148
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Slot3();
-	virtual void Slot4();
-	virtual bool Shutdown();
-	virtual bool Start();
-	virtual bool Stop();
-	virtual void Slot8();
-	virtual void SetField28(uint32_t value);
-	virtual void Configure(cIGZString const &name, uint32_t first, uint32_t second);
-	virtual bool IsRunning();
-	virtual bool GetName(cIGZString &out);
-	virtual void Slot13();
-	virtual ~cGZThreadService();   // 0x0098518D
-
-	static void __cdecl ThreadMain(void *service);   // 0x009852AF
-
-protected:
-	uint32_t refCount;                          // +0x04
-	cRZString name;                             // +0x08
-	uint32_t field1C;                           // +0x1C
-	uint32_t field20;                           // +0x20
-	cRZAutoRefCount<cIGZUnknown> owner;         // +0x24
-	uint32_t field28;                           // +0x28
-	cThreadServiceState *state;                 // +0x2C
-};
 
 #pragma code_seg(".text$00984F9A")
 uint32_t GetClassID984F9A()
@@ -102,7 +28,7 @@ uint32_t GetClassID984F9A()
 cThreadServiceState::cThreadServiceState()
 {
 	running = false;
-	field04 = 0;
+	changeHandle = 0;
 	wakeEvent = 0;
 	stopRequested = false;
 }

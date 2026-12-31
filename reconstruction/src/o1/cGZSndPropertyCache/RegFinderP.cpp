@@ -7,6 +7,7 @@
 //     key to a list of values (lists use a pooled node allocator, 0x0096A49E).
 #include <new>
 #include "gzcom.h"
+#include "cSndValue.h"
 
 void operator delete(void *p);   // 0x005E5620
 
@@ -15,37 +16,6 @@ struct tKey
 	uint32_t a;
 	uint32_t b;
 	uint32_t c;
-};
-
-// property value temporary (vtable 0x00AD25FC, as in SndValue.cpp)
-class cSndValue
-{
-public:
-	virtual ~cSndValue() {}
-	virtual bool CopyFrom(const cSndValue *other) = 0;
-	virtual bool Assign(const cSndValue &other) = 0;
-	virtual cSndValue *CloneInto(void *buffer) const = 0;
-	virtual uint32_t GetType() const = 0;
-	virtual uint32_t GetSize() const = 0;
-	virtual uint32_t GetDataSize() const = 0;
-	virtual int Compare(const cSndValue &other) const = 0;
-	virtual int Compare2(const cSndValue &other) const = 0;
-};
-
-template <class T, uint32_t kType> class tSndValue : public cSndValue
-{
-public:
-	tSndValue() : value(0) {}
-	tSndValue(T v) : value(v) {}
-	virtual bool CopyFrom(const cSndValue *other) { return false; }
-	virtual bool Assign(const cSndValue &other) { return false; }
-	virtual cSndValue *CloneInto(void *buffer) const { return 0; }
-	virtual uint32_t GetType() const { return kType; }
-	virtual uint32_t GetSize() const { return sizeof(*this); }
-	virtual uint32_t GetDataSize() const { return GetSize() - 4; }
-	virtual int Compare(const cSndValue &other) const { return 0; }
-	virtual int Compare2(const cSndValue &other) const { return 0; }
-	T value;
 };
 
 struct TNode

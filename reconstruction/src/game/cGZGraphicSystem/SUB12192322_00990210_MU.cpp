@@ -10,6 +10,8 @@
 #include "cRZString.h"
 #include "cIGZCOM.h"
 #include "cIGZGraphicSystem2.h"
+#include "cRZIniFileEntries.h"
+#include "cRZIniFileSections.h"
 
 // (the game's copy of this template function, 0x00408AE0, is used, not a new one)
 namespace _STL {
@@ -88,21 +90,6 @@ void CallbackDriverLoad_00990210(const cRZString &key, const cRZString &value, t
 typedef void (*tIniEntryCallback)(const cRZString &key, const cRZString &value, void *context);
 
 class cIGZFile;
-class cRZIniFileSections
-{
-public:
-	~cRZIniFileSections();   // 0x00662B30
-	void *header;
-private:
-	void *data[2];
-};
-class cRZIniFileEntries
-{
-public:
-	~cRZIniFileEntries();   // 0x0081D1B0
-private:
-	void *data[3];
-};
 
 class cRZIniFile
 {

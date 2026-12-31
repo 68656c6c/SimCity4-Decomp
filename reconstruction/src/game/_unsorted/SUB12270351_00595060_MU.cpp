@@ -6,6 +6,9 @@
 #include "cIGZFramework.h"
 #include "cIGZMessageServer.h"
 #include "cIGZMessageTarget.h"
+#include "cISC4VisualEffect.h"
+#include "cISC4EffectsManager.h"
+#include "cISC4WeatherSimulator.h"
 
 // smart pointer whose copies share the object
 
@@ -29,10 +32,8 @@ private:
 class cIGZLua5_00595060;
 typedef cRZSysServPtrGame<cIGZLua5_00595060, 0xe898ed03, 0xebe0e860> cLuaServicePtr_00595060;
 
-class cISC4EffectsManager_00595060 : public cIGZUnknown {};
 class cISC4DrawContributor_00595060 : public cIGZUnknown {};
 
-class cISC4WeatherSimulator_00595060 : public cIGZUnknown {};
 class cISC4DeviceEffects_00595060 : public cIGZUnknown {};
 class cISC4Renderer_00595060 : public cIGZUnknown
 {
@@ -126,12 +127,6 @@ class cSC4EffectMap_00595060 : public cIGZUnknown
 {
 public:
 	bool Shutdown();               // 0x00586990
-};
-class cISC4VisualEffect_00595060 : public cIGZUnknown
-{
-public:
-	virtual void Start(int transition) = 0;   // 0x0c
-	virtual void Stop(int transition) = 0;    // 0x10
 };
 class cIGZGrid_00595060 : public cIGZUnknown
 {
@@ -263,7 +258,7 @@ struct cMessageKeyEqual_00595060 { bool operator()(const cMessageKey_00595060 &a
 struct cTriggerEntry_00595060 { uint32_t messageID; uint32_t field_0x04[3]; };
 struct cIndexPair_00595060 { int first, second; };
 
-class cSC4EffectsManager_00595060 : public cISC4EffectsManager_00595060, public cISC4DrawContributor_00595060, public cIGZMessageTarget
+class cSC4EffectsManager_00595060 : public cISC4EffectsManager, public cISC4DrawContributor_00595060, public cIGZMessageTarget
 {
 public:
 	bool Shutdown();
@@ -282,7 +277,7 @@ private:
 	bool initialized;                                            // 0x1ac
 	bool shutDown;                                               // 0x1ad
 	char pad_0x1ae[0xb88 - 0x1ae];
-	cRZAutoRefCount<cISC4WeatherSimulator_00595060> weather;              // 0xb88
+	cRZAutoRefCount<cISC4WeatherSimulator> weather;              // 0xb88
 	char pad_0xb8c[0xb94 - 0xb8c];
 	std::vector<cRZAutoRefCount<cSC4PooledEffect_00595060> > effectPool;  // 0xb94
 	char pad_0xba0[0xbc4 - 0xba0];
@@ -303,8 +298,8 @@ private:
 	std::hash_map<cMessageKey_00595060, int, cMessageKeyHash_00595060, cMessageKeyEqual_00595060> messageMap;   // 0xd00
 	std::hash_map<uint32_t, uint32_t> triggerIndex;              // 0xd14
 	char pad_0xd28[0xd90 - 0xd28];
-	cRZAutoRefCount<cISC4VisualEffect_00595060> effect_0xd90;
-	cRZAutoRefCount<cISC4VisualEffect_00595060> effect_0xd94;
+	cRZAutoRefCount<cISC4VisualEffect> effect_0xd90;
+	cRZAutoRefCount<cISC4VisualEffect> effect_0xd94;
 	cRZAutoRefCount<cSC4EffectMap_00595060> effectMap;                    // 0xd98
 	char pad_0xd9c[0xda4 - 0xd9c];
 	std::vector<cIndexPair_00595060> list_0xda4;

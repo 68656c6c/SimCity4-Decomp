@@ -14,169 +14,24 @@
 #include "cRZString.h"
 #include "cIGZPersistDBRecord.h"
 #include "cIGZPersistDBSerialRecord.h"
+#include "tDBPFHeader.h"
+#include "tHashIterator.h"
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceKeyList.h"
+#include "cRZCriticalSection.h"
+#include "cRZFile.h"
+#include "tCompressedValueTable.h"
+#include "tHoleSetD.h"
+#include "tMapIterator.h"
+#include "tOpenRecordMapD.h"
+#include "tU32Set.h"
 
 typedef void *HANDLE;
-struct cGZPersistResourceKey;
-
-class cIGZFile : public cIGZUnknown
-{
-public:
-	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags) = 0;
-	virtual bool IsOpen() const = 0;
-	virtual bool Close() = 0;
-	virtual int32_t Position() = 0;
-	virtual int32_t Length() = 0;
-	virtual bool SetLength(uint32_t length) = 0;
-	virtual int32_t SeekToBegin() = 0;
-	virtual int32_t SeekToEnd() = 0;
-	virtual int32_t SeekToRelativePosition(int32_t offset) = 0;
-	virtual int32_t SeekToPosition(int32_t position) = 0;
-	virtual int32_t Seek(int32_t offset, int32_t mode) = 0;
-	virtual bool Read(void *data, uint32_t byteCount) = 0;
-	virtual bool ReadWithCount(void *data, uint32_t &byteCount) = 0;
-	virtual bool Write(const void *data, uint32_t byteCount) = 0;
-	virtual bool WriteWithCount(const void *data, uint32_t &byteCount) = 0;
-	virtual bool Flush() = 0;
-	virtual bool Remove() = 0;
-	virtual bool Rename(const cIGZString &newName) = 0;
-	virtual bool Exists() = 0;
-	virtual bool Copy(const cIGZString &srcName, bool overwrite) = 0;
-	virtual bool Copy(const cIGZFile &srcFile, bool overwrite) = 0;
-	virtual void GetPath(cIGZString &path) const = 0;
-	virtual const cIGZString &GetPath() const = 0;
-	virtual const char *GetPathCStr() const = 0;
-	virtual void SetPath(const cIGZString &path) = 0;
-	virtual void SetPath(const char *path) = 0;
-	virtual bool GetOpenModes(uint32_t &accessFlags, uint32_t &createMode, uint32_t &shareFlags) = 0;
-	virtual void GetBuffering(uint32_t &readBufferSize, uint32_t &writeBufferSize) = 0;
-	virtual bool SetBuffering(uint32_t readBufferSize, uint32_t writeBufferSize) = 0;
-};
 
 // The buffers' resize(n) is an out-of-line STLport instantiation in the
 // original (0x00478AA0); this STLport would expand it inline, so it is
-// called through a non-inline declaration with the same signature.
-class tRZFileBuffer : public std::vector<uint8_t>
-{
-public:
-	void ResizeNotInline(size_type newSize);
-};
-
-class cRZFile : public cIGZFile
-{
-public:
-	cRZFile();   // 0x00918B96
-	cRZFile(const cIGZString &pathStr);
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags);
-	virtual bool IsOpen() const;
-	virtual bool Close();
-	virtual int32_t Position();
-	virtual int32_t Length();
-	virtual bool SetLength(uint32_t length);
-	virtual int32_t SeekToBegin();
-	virtual int32_t SeekToEnd();
-	virtual int32_t SeekToRelativePosition(int32_t offset);
-	virtual int32_t SeekToPosition(int32_t position);
-	virtual int32_t Seek(int32_t offset, int32_t mode);
-	virtual bool Read(void *data, uint32_t byteCount);
-	virtual bool ReadWithCount(void *data, uint32_t &byteCount);
-	virtual bool Write(const void *data, uint32_t byteCount);
-	virtual bool WriteWithCount(const void *data, uint32_t &byteCount);
-	virtual bool Flush();
-	virtual bool Remove();
-	virtual bool Rename(const cIGZString &newName);
-	virtual bool Exists();
-	virtual bool Copy(const cIGZString &srcName, bool overwrite);
-	virtual bool Copy(const cIGZFile &srcFile, bool overwrite);
-	virtual void GetPath(cIGZString &path) const;
-	virtual const cIGZString &GetPath() const;
-	virtual const char *GetPathCStr() const;
-	virtual void SetPath(const cIGZString &path);
-	virtual void SetPath(const char *path);
-	virtual bool GetOpenModes(uint32_t &accessFlags, uint32_t &createMode, uint32_t &shareFlags);
-	virtual void GetBuffering(uint32_t &readBufferSize, uint32_t &writeBufferSize);
-	virtual bool SetBuffering(uint32_t readBufferSize, uint32_t writeBufferSize);
-	virtual ~cRZFile();
-
-	static bool MakeTempPathName(cIGZString &name, const cIGZString *suffix);   // 0x0091A497
-	static bool Remove(const cIGZString &name);                                 // 0x0091A1A6
-
-protected:
-	static bool FileExists(const cIGZString &name);
-	static bool Rename(const cIGZString &oldName, const cIGZString &newName);
-	static bool Copy(const cIGZString &srcName, const cIGZString &destName, bool overwrite);
-
-protected:
-	void UpdateErrorCode();
-	bool FillReadBuffer();
-	bool FillWriteBuffer(const uint8_t *data, int size);
-	bool FlushWriteBuffer();
-
-	cRZString path;                     // +0x04
-	bool isOpen;                        // +0x18
-	HANDLE fileHandle;                  // +0x1C
-	uint32_t accessFlags;               // +0x20
-	uint32_t createMode;                // +0x24
-	uint32_t shareFlags;                // +0x28
-	uint32_t refCount;                  // +0x2C
-	uint32_t lastError;                 // +0x30
-	cRZString unknown34;                // +0x34
-	int32_t position;                   // +0x48 (as the caller sees it)
-	uint32_t filePointer;               // +0x4C (the handle's)
-	uint32_t readBufferSize;            // +0x50
-	tRZFileBuffer readBuffer;           // +0x54
-	int32_t bufferedReadFilePosition;   // +0x60
-	int32_t readBytesBuffered;          // +0x64
-	uint32_t writeBufferSize;           // +0x68
-	tRZFileBuffer writeBuffer;          // +0x6C
-	uint32_t bufferedWriteFilePosition; // +0x78
-	int32_t writeBytesBuffered;         // +0x7C
-};
-
-class cIGZCriticalSection
-{
-public:
-	virtual uint32_t Release() = 0;
-	virtual uint32_t Lock() = 0;
-	virtual uint32_t Unlock() = 0;
-	virtual uint32_t TryLock() = 0;
-	virtual uint32_t IsValid() = 0;
-	virtual uint32_t IsLocked() = 0;
-};
-
-class cRZCriticalSection : public cIGZCriticalSection
-{
-public:
-	cRZCriticalSection();
-	virtual ~cRZCriticalSection();
-	virtual uint32_t Release();
-	virtual uint32_t Lock();
-	virtual uint32_t Unlock();
-	virtual uint32_t TryLock();
-	virtual uint32_t IsValid();
-	virtual uint32_t IsLocked();
-protected:
-	virtual uint32_t GetCriticalSectionHandle(void *handleOut);
-private:
-	void *data;
-};
-
-struct cGZPersistResourceKey
-{
-	bool IsEqual(const cGZPersistResourceKey &other) const;   // 0x00431180
-	uint32_t type;
-	uint32_t group;
-	uint32_t instance;
-};
 
 class cIGZPersistResourceKeyFilter;
-class cIGZPersistResourceKeyList : public cIGZUnknown
-{
-};
 
 class cIGZPersistDBSegment : public cIGZUnknown
 {
@@ -266,24 +121,6 @@ struct KeyTGI
 	uint32_t instance;
 };
 
-struct tMapInsRes
-{
-	tMapInsRes();
-	void *node;
-};
-
-struct tInsertResult
-{
-	tInsertResult();
-	void *node;
-	bool inserted;
-};
-
-struct tSpan
-{
-	uint32_t position;
-	uint32_t size;
-};
 
 struct tRecordDataInfo
 {
@@ -312,14 +149,6 @@ struct tOpenPairIns
 	tOpenRec *second;
 };
 
-struct tPairResult
-{
-	tPairResult();
-	void *node;
-	void *table;
-	bool inserted;
-};
-
 struct tRecordPair
 {
 	tRecordPair() {}
@@ -328,16 +157,6 @@ struct tRecordPair
 	KeyTGI key;
 	uint32_t position;
 	uint32_t size;
-};
-
-struct tHashIterator
-{
-	tHashIterator &operator++();   // 0x0096F5B7
-	tHashIterator() {}
-	tHashIterator(void *node, void *table) : node(node), table(table) {}
-	tHashIterator(const tHashIterator &o) : node(o.node), table(o.table) {}
-	void *node;
-	void *table;
 };
 
 inline bool operator!=(const tHashIterator &a, const tHashIterator &b)
@@ -359,11 +178,6 @@ public:
 	uint32_t storage[5];
 };
 
-struct tMapIterator
-{
-	void *node;
-};
-
 inline bool operator!=(const tMapIterator &a, const tMapIterator &b)
 {
 	return a.node != b.node;
@@ -374,20 +188,6 @@ inline bool operator==(const tMapIterator &a, const tMapIterator &b)
 	return a.node == b.node;
 }
 
-class tOpenRecordMapD
-{
-public:
-	tMapInsRes Insert(const struct tOpenPairIns &value); // 0x0096F5CD
-	tOpenRecordMapD();                                       // 0x0096F57B
-	~tOpenRecordMapD();                                      // 0x0096F0FF
-	void *FindNode(const cGZPersistResourceKey &key);       // 0x0097989F (_M_find)
-	void Erase(tMapIterator it);                            // 0x00927CF8
-	tMapIterator find(const cGZPersistResourceKey &key) { tMapIterator it; it.node = FindNode(key); return it; }
-	tMapIterator end() { tMapIterator it; it.node = header; return it; }
-	void *header;
-	uint32_t unknown[2];
-};
-
 struct tCompressedPair
 {
 	tCompressedPair(const cGZPersistResourceKey &k, uint32_t s) : key(k), size(s) {}
@@ -395,45 +195,6 @@ struct tCompressedPair
 	uint32_t size;
 };
 
-struct tCompressedValueTable
-{
-	tPairResult Insert(const tCompressedPair &value);       // 0x0097C51A
-	void EraseKey(const cGZPersistResourceKey &key);        // 0x0097E4B6
-	tCompressedValueTable();                                // 0x00969AD5
-	~tCompressedValueTable();                               // 0x0099784E
-	void Clear();                                           // 0x0097C1A2
-	tHashIterator begin();                                  // 0x0097C081
-	tHashIterator find(const cGZPersistResourceKey &key);   // 0x0096F290
-	tHashIterator end() { return tHashIterator(NULL, this); }
-	uint32_t storage[5];
-};
-
-struct tU32Pair
-{
-	uint32_t key;
-	uint32_t count;
-};
-
-struct tU32Set
-{
-	void *FindNode(const uint32_t &key);                    // 0x0058EFE0
-	tHashIterator find(const uint32_t &key);                // 0x006F1530
-	tPairResult Insert(const tU32Pair &value);              // 0x005E06D0
-	void Erase(tHashIterator it);                           // 0x0092DC3A
-	tU32Set();                                              // 0x0060EE30
-	~tU32Set();                                             // 0x0058F3A0
-	void Clear();                                           // 0x008EBA60
-	uint32_t storage[5];
-};
-
-struct tHoleSetD
-{
-	tInsertResult Insert(const tSpan &value);               // 0x0096F594
-	tHoleSetD();                                            // 0x0092E6C9
-	~tHoleSetD();                                           // 0x0096F116
-	void Clear();                                           // 0x0096ED93
-	uint32_t storage[3];
-};
 
 // the primary interface, slot for slot as the vtable (0x00AD87D0) has it
 class cIGZDBSegmentPackedFile : public cIGZUnknown
@@ -475,17 +236,6 @@ public:
 	virtual bool FreeSpace(uint32_t holeStart, uint32_t holeSize) = 0;
 	virtual bool ReallocateSpace(const cGZPersistResourceKey &key, uint32_t &offset, uint32_t size) = 0;
 	virtual bool GetFreeSpaceMetrics(uint32_t &holeCount, uint32_t &totalHoleSize) = 0;
-};
-
-struct tDBPFHeader
-{
-	tDBPFHeader();   // 0x0096D8BC
-	uint32_t signature, majorVersion, minorVersion, currentUserVersionMajor, currentUserVersionMinor;
-	uint32_t reserved0, timestampCreated, timestampModified, indexMajorVersion;
-	uint32_t indexEntryCount, indexRecordOffset, indexTableSize;
-	uint32_t holeEntryCount, holeRecordOffset, holeRecordSize;
-	uint32_t indexMinorVersion, indexTableOffset;
-	char reserved1[28];
 };
 
 class cGZDBSegmentPackedFile : public cIGZDBSegmentPackedFile, public cGZPersistDBSegment

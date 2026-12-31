@@ -8,7 +8,7 @@
 class cISC4Occupant;
 template <class T> class cISC4SimGrid;
 struct cS3DVector3;
-class SC4Percentage;
+struct SC4Percentage;
 
 class cISC4PollutionSimulator : public cIGZUnknown
 {

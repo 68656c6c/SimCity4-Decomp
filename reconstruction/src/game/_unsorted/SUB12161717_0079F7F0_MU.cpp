@@ -1,27 +1,23 @@
 //@@block 0079F7F0
 #include <vector>
 #include <algorithm>
+#include "gzcom.h"
 #define PV_0079F7F0(n) virtual void pv##n();
 struct Key79_0079F7F0 { unsigned long a; unsigned long b; unsigned long c; unsigned long d; };
-struct cIGZUnknown79_0079F7F0 {
-    virtual bool QueryInterface(unsigned long, void**);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-};
-struct Msg79_0079F7F0 : cIGZUnknown79_0079F7F0 {
+struct Msg79_0079F7F0 : cIGZUnknown {
     PV_0079F7F0(3) PV_0079F7F0(4) PV_0079F7F0(5) PV_0079F7F0(6)
     virtual unsigned long GetType();
     PV_0079F7F0(8) PV_0079F7F0(9) PV_0079F7F0(10)
     virtual void GetKey(Key79_0079F7F0*);
 };
-struct Typed79_0079F7F0 : cIGZUnknown79_0079F7F0 {
+struct Typed79_0079F7F0 : cIGZUnknown {
     PV_0079F7F0(3) PV_0079F7F0(4) PV_0079F7F0(5) PV_0079F7F0(6)
     virtual unsigned long GetType();
 };
-struct Filter79_0079F7F0 : cIGZUnknown79_0079F7F0 {
+struct Filter79_0079F7F0 : cIGZUnknown {
     virtual bool Accept(Msg79_0079F7F0*);
 };
-struct Set79_0079F7F0 : cIGZUnknown79_0079F7F0 {
+struct Set79_0079F7F0 : cIGZUnknown {
     PV_0079F7F0(3) PV_0079F7F0(4) PV_0079F7F0(5) PV_0079F7F0(6) PV_0079F7F0(7) PV_0079F7F0(8) PV_0079F7F0(9) PV_0079F7F0(10) PV_0079F7F0(11) PV_0079F7F0(12) PV_0079F7F0(13) PV_0079F7F0(14) PV_0079F7F0(15)
     PV_0079F7F0(16) PV_0079F7F0(17) PV_0079F7F0(18) PV_0079F7F0(19) PV_0079F7F0(20) PV_0079F7F0(21)
     virtual bool Contains(unsigned long);

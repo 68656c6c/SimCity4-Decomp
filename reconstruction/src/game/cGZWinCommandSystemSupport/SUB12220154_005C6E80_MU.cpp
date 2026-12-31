@@ -4,6 +4,7 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include "cRZString.h"
+#include "cIGZFramework.h"
 #undef isdigit
 
 class cIGZOStream_005C6E80
@@ -28,12 +29,6 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual void vfn_0x0c_005C6E80();
 	virtual void SetLevel(const char *category, int level);     // +0x10
-};
-class cIGZFramework
-{
-public:
-	virtual void vfn_0x00_005C6E80(); virtual void vfn_0x04_005C6E80(); virtual void vfn_0x08_005C6E80(); virtual void vfn_0x0c_005C6E80(); virtual void vfn_0x10_005C6E80();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t riid, void **ppvObj);   // +0x14
 };
 cIGZFramework *RZGetFramework();                                // 0x008793EC
 class cIGZLogSystem_005C6E80

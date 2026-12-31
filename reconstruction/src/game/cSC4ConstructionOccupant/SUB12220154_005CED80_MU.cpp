@@ -5,22 +5,18 @@
 #include "cRZRandom.h"
 #include "cIGZPersistResourceManager.h"
 #include "cISCResExemplar.h"
+#include "cS3DBox3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vfn_,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 
-struct cS3DBox3_005CED80 {
-    cS3DVector3 min;
-    cS3DVector3 max;
-    cS3DBox3_005CED80() : min(1.0f, 1.0f, 1.0f), max(0.0f, 0.0f, 0.0f) {}
-};
 struct cISCPropertyHolder;
 struct cS3DModelInstance_005CED80 {
     V1 V1
     virtual void Release();                        // +0x08
     V4
-    virtual void GetBoundingBox(cS3DBox3_005CED80 *box);    // +0x1c
+    virtual void GetBoundingBox(cS3DBox3 *box);    // +0x1c
 };
 struct cS3DModelResource_005CED80 {
     V1 V1
@@ -114,7 +110,7 @@ void cSC4ConstructionOccupant_005CED80::StaticInit()
             resource->GetModel(0, &model);
             if (model)
             {
-                cS3DBox3_005CED80 box;
+                cS3DBox3 box;
                 model->GetBoundingBox(&box);
                 float maxX = box.max.x;
                 float minX = box.min.x;

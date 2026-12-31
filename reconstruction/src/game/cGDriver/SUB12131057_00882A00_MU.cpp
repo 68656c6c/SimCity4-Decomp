@@ -1,15 +1,10 @@
 #include "gzcom.h"
+#include "cRZRefCount.h"
 struct I0_00882A00_00882A00 : cIGZUnknown {};
 struct I4_00882A00_00882A00 : cIGZUnknown {};
 struct I8_00882A00_00882A00 : cIGZUnknown {};
 struct IC_00882A00_00882A00 : cIGZUnknown {};
-struct cRZRefCount_00882A00_00882A00
-{
-	virtual ~cRZRefCount_00882A00_00882A00();
-	uint32_t AddRef();
-	int count;
-};
-struct C_00882A00_00882A00 : I0_00882A00_00882A00, I4_00882A00_00882A00, I8_00882A00_00882A00, IC_00882A00_00882A00, cRZRefCount_00882A00_00882A00
+struct C_00882A00_00882A00 : I0_00882A00_00882A00, I4_00882A00_00882A00, I8_00882A00_00882A00, IC_00882A00_00882A00, cRZRefCount
 {
 	bool QueryInterface(uint32_t iid, void **outPtr);
 	int x18;
@@ -22,7 +17,7 @@ bool C_00882A00_00882A00::QueryInterface(uint32_t iid, void **outPtr)
 	{
 	case 0x669565FE:
 		*outPtr = static_cast<I0_00882A00_00882A00 *>(this);
-		cRZRefCount_00882A00_00882A00::AddRef();
+		cRZRefCount::AddRef();
 		return true;
 	case 0x09CD86F9:
 		*outPtr = m1c;
@@ -30,19 +25,19 @@ bool C_00882A00_00882A00::QueryInterface(uint32_t iid, void **outPtr)
 		return true;
 	case 1:
 		*outPtr = static_cast<IC_00882A00_00882A00 *>(this);
-		cRZRefCount_00882A00_00882A00::AddRef();
+		cRZRefCount::AddRef();
 		return true;
 	case 0xA4554849:
 		*outPtr = static_cast<IC_00882A00_00882A00 *>(this);
-		cRZRefCount_00882A00_00882A00::AddRef();
+		cRZRefCount::AddRef();
 		return true;
 	case 0x87E2B87D:
 		*outPtr = static_cast<I8_00882A00_00882A00 *>(this);
-		cRZRefCount_00882A00_00882A00::AddRef();
+		cRZRefCount::AddRef();
 		return true;
 	case 0xE69BFE2A:
 		*outPtr = static_cast<I4_00882A00_00882A00 *>(this);
-		cRZRefCount_00882A00_00882A00::AddRef();
+		cRZRefCount::AddRef();
 		return true;
 	}
 	return false;

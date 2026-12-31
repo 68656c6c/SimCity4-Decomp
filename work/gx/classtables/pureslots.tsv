@@ -4875,8 +4875,8 @@ vftable	slot	method	mac_name	fix
 00ADF900	17		cIGZWinTextEdit::ClearFontColor(cIGZWinTextEdit::ColorIndex)
 00ADF900	18		cIGZWinTextEdit::SetCaretColor(unsigned long)
 00ADF900	19		cIGZWinTextEdit::GetCaretColor(unsigned long&) const
-00ADF900	20		cIGZWinTextEdit::SetFillColor(unsigned long)
-00ADF900	21		cIGZWinTextEdit::SetFillColor(cRZColor)
+00ADF900	20		cIGZWinTextEdit::SetFillColor(cRZColor)	order; was cIGZWinTextEdit::SetFillColor(unsigned long)
+00ADF900	21		cIGZWinTextEdit::SetFillColor(unsigned long)	order; was cIGZWinTextEdit::SetFillColor(cRZColor)
 00ADF900	22		cIGZWinTextEdit::GetHighlightFillColor()
 00ADF900	23		cIGZWinTextEdit::SetHighlightFillColor(unsigned long)
 00ADF900	24		cIGZWinTextEdit::GetBackgroundImage(cIGZBuffer*&, bool&)

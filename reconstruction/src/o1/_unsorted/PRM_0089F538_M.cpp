@@ -3,12 +3,9 @@
 #include <setjmp.h>
 #include <string.h>
 #pragma intrinsic(memset)
+#include "tsiMemObject.h"
 typedef unsigned long uint32;
-struct tsiMemObject_0089F538 {
-	uint32 stamp1; long numPointers; long maxPointers; void **base; jmp_buf env;
-	void *cache[7]; unsigned long cacheSize[7]; int cacheInUse[7]; long nextSlot; uint32 stamp2; uint32 stamp3;
-};
-void tsi_EmergencyShutDown(tsiMemObject_0089F538 *t);
+void tsi_EmergencyShutDown(tsiMemObject *t);
 struct T1Fnt_0089F538 { char pad_0xad[0x220]; long f220; };
 struct sfntClass_0089F538 {
 	void *dir;                      // +0
@@ -23,11 +20,11 @@ struct sfntClass_0089F538 {
 	char pad_0xbc[0xd0 - 0xbc];
 	long numGlyphs;                 // +0xd0
 };
-struct T2KAux_0089F538 { tsiMemObject_0089F538 *mem; long a, b, c; void *f10; };
+struct T2KAux_0089F538 { tsiMemObject *mem; long a, b, c; void *f10; };
 struct T2K_0089F538;
 struct T2K_0089F538 {
 	unsigned long stamp1;           // +0
-	tsiMemObject_0089F538 *mem;              // +4
+	tsiMemObject *mem;              // +4
 	char pad_0xad08[0x10];
 	T2KAux_0089F538 *f18;                    // +0x18
 	char pad_0xad1c[8];

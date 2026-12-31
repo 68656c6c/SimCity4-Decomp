@@ -20,13 +20,7 @@ struct IComBase_00874DB8
 	virtual uint32_t __stdcall AddRef();
 	virtual uint32_t __stdcall Release();
 };
-struct cIGZUnknownLike_00874DB8
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-struct cSndFactory_00874DB8 : cIGZUnknownLike_00874DB8
+struct cSndFactory_00874DB8 : cIGZUnknown
 {
 	virtual void v3(); virtual void v4(); virtual void v5_00874DB8(); virtual void v6_00874DB8(); virtual void v7_00874DB8();
 	virtual void Shutdown();

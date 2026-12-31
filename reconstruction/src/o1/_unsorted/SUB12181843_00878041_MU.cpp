@@ -6,15 +6,7 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cIGZCOM.h"
-
-class cRZPathParts_00878041
-{
-public:
-	cRZPathParts_00878041(const cRZString &path);   // 0x0091C2C5
-	~cRZPathParts_00878041();                       // 0x0043AF80
-	const cRZString &GetExtension();       // 0x0091C31F
-	cRZString drive, directory, name, extension, full;
-};
+#include "cRZPathParts.h"
 
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
@@ -62,7 +54,7 @@ public:
 #pragma code_seg(".text$00878041")
 bool d17Snd_00878041::Lookup()
 {
-	cRZPathParts_00878041 parts(path);
+	cRZPathParts parts(path);
 	cRZString ext(parts.GetExtension());
 	ext.MakeUpper();
 	uint32_t clsid;

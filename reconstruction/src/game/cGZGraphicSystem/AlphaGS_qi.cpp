@@ -1,14 +1,7 @@
 // QueryInterface of a graphic-system class (names inferred): interfaces at +0x1c, +0x20, +0x24, +0x28
 // over a cRZSystemService base
-typedef unsigned int uint32_t;
 
-class cRZSystemService
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	char data[0x1c - 4];
-};
+#include "cRZSystemService.h"
 
 struct If1C { virtual void A(); };
 struct If20 { virtual void B(); };

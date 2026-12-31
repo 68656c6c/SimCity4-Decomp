@@ -5,17 +5,12 @@
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
 #include "cS3DVector2.h"
+#include "cOverlayTexture.h"
 
 extern float DAT_00b4b3c8;                           // start value of the vectors
 
 // The assignment is the one of the integrated copy assignment of the record, 0x00735820
 
-class cOverlayTexture
-{
-public:
-	void AddRef();                                   // 0x004664A0
-	void Release();                                  // 0x008090E0
-};
 struct tSize
 {
 	uint32_t width, height;

@@ -1,8 +1,7 @@
 #ifndef SC4_CIGZRADIO_H
 #define SC4_CIGZRADIO_H
 // cIGZRadio: 37 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
-// The result of slots 25, 26, 36 is not the one of gzcom-dll: the program returns something else, or nothing.
-// Open: the function in slot 30 may return nothing; the result here is the one of gzcom-dll.
+// The result of slots 6, 25, 26, 29, 30, 36 is not the one of gzcom-dll: the program returns something else, or nothing.
 // cl puts all overloads of a name where the first one stands, the last one declared first: each group is written in reverse.
 #include "gzcom.h"
 
@@ -15,7 +14,7 @@ public:
 	virtual bool Init() = 0;   // slot 3
 	virtual bool Shutdown() = 0;
 	virtual bool OnIdle() = 0;
-	virtual int32_t GetRadioSound() = 0;
+	virtual void *GetRadioSound() = 0;
 	virtual bool PlaySong(const cIGZString &sSongName) = 0;
 	virtual bool PlayNextSong(bool bUnknown) = 0;
 	virtual bool GetCurrentStation(uint32_t &dwStationID) = 0;   // slot 10
@@ -38,8 +37,8 @@ public:
 	virtual bool GetOption(int32_t nRadioOption) = 0;
 	virtual void SetOption(bool bSet, int32_t nRadioOption) = 0;   // 0x008D2B74 pops 8 bytes
 	virtual bool GetRadioDirectory(cIGZString &sPath) = 0;
-	virtual bool SetRadioDirectory(const cIGZString &sPath) = 0;
-	virtual bool SetOnDemandState(bool bState) = 0;   // slot 30
+	virtual cIGZString &SetRadioDirectory(const cIGZString &sPath) = 0;
+	virtual void SetOnDemandState(bool bState) = 0;   // slot 30
 	virtual bool StopPlayback() = 0;
 	virtual bool GetCurrentSong(cIGZString &sSongName) = 0;
 	virtual bool SetCurrentSong(const cIGZString &sSongName) = 0;
