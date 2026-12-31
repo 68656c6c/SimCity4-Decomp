@@ -1,20 +1,18 @@
-#include <hash_set>
-#include <vector>
-struct G991_PI_0053E870_0053E870 { char unknown_0x00[0x1c]; std::hash_set<unsigned long> set; unsigned GetPathsFromEntryEdge(unsigned, char, std::vector<unsigned long>&); };
+#include "cSC4PathInfo.h"
 #pragma code_seg(".text$0053E870")
-unsigned G991_PI_0053E870_0053E870::GetPathsFromEntryEdge(unsigned edge, char v, std::vector<unsigned long>& out)
+uint32_t cSC4PathInfo::GetPathsFromEntryEdge(int32_t pathType, uint8_t entryEdge, std::vector<uint32_t> &pathKeys) const
 {
     int count = 0;
-    out.clear();
-    std::hash_set<unsigned long>::iterator it;
-    for (it = set.begin(); it != set.end(); ++it)
+    pathKeys.clear();
+    tPathMap::const_iterator it;
+    for (it = paths.begin(); it != paths.end(); ++it)
     {
-        unsigned long k = *it;
-        if ((k & 0xf0000000) == 0)
+        uint32_t key = (*it).first;
+        if ((key & 0xf0000000) == 0)
         {
-            if (((k >> 24) & 0xf) == edge && (char)(k >> 8) == v)
+            if (((key >> 24) & 0xf) == pathType && (uint8_t)(key >> 8) == entryEdge)
             {
-                out.push_back(k);
+                pathKeys.push_back(key);
                 ++count;
             }
         }

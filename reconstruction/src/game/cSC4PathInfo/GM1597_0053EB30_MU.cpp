@@ -1,21 +1,19 @@
-#include <hash_set>
-union K53_0053EB30 { unsigned long v; struct { unsigned lo : 16; unsigned mid : 8; unsigned hi : 8; } b; };
-struct C53_0053EB30 {
-    char pad_u1[0x1c];
-    std::hash_set<unsigned long> m;
-    int F(int, int, int);
-};
+#include "cSC4PathInfo.h"
+union uPathKey_0053EB30 { uint32_t value; struct { uint32_t edges : 16; uint32_t lane : 8; uint32_t type : 8; } parts; };
+
 #pragma code_seg(".text$0053EB30")
-int C53_0053EB30::F(int, int, int)
+int32_t cSC4PathInfo::GetHighestLane(int32_t, uint8_t, uint8_t)
 {
-    int mx = 0;
-    typedef std::hash_set<unsigned long>::iterator It53_0053EB30;
-    It53_0053EB30 it; for (it = m.begin(); it != m.end(); ++it) {
-        K53_0053EB30 k; k.v = *it; int v = k.b.mid;
-        if (mx < v)
-            mx = v;
+    int highest = 0;
+    tPathMap::iterator it;
+    for (it = paths.begin(); it != paths.end(); ++it) {
+        uPathKey_0053EB30 key;
+        key.value = (*it).first;
+        int lane = key.parts.lane;
+        if (highest < lane)
+            highest = lane;
     }
-    return mx;
+    return highest;
 }
 #pragma code_seg()
 

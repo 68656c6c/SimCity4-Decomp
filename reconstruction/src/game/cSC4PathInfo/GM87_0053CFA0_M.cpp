@@ -1,23 +1,19 @@
-struct G87_A_0053CFA0 { virtual void v0(); virtual void AddRef_0053CFA0(); };
-struct G87_B_0053CFA0 { virtual void w0(); };
-struct G87_C_0053CFA0 : G87_A_0053CFA0, G87_B_0053CFA0 {
-	bool QueryInterface(unsigned id, void **pp);
-};
+#include "cSC4PathInfo.h"
 #pragma code_seg(".text$0053CFA0")
-bool G87_C_0053CFA0::QueryInterface(unsigned id, void **pp)
+bool cSC4PathInfo::QueryInterface(uint32_t iid, void **outPtr)
 {
-	*pp = 0;
-	if (id != 0x456b8f1d) {
-		if (id != 0xa9667793) {
-			*pp = 0;
+	*outPtr = 0;
+	if (iid != 0x456b8f1d) {
+		if (iid != 0xa9667793) {
+			*outPtr = 0;
 			return false;
 		}
-		*pp = this;
+		*outPtr = static_cast<cISC4PathInfo *>(this);
 	} else
-		*pp = (G87_B_0053CFA0 *)this;
-	if (*pp == 0)
+		*outPtr = static_cast<cIGZPersistResource *>(this);
+	if (*outPtr == 0)
 		return false;
-	AddRef_0053CFA0();
+	AddRef();
 	return true;
 }
 #pragma code_seg()

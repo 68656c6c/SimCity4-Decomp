@@ -55,7 +55,7 @@ public:
 	virtual void OffsetBy(float x, float y, float z) = 0;   // slot 28
 	virtual cISC4PathInfo *OffsetAndScissor(float x, float y, float z, const SC4Rect<float> &rect) = 0;
 	virtual tPathMap *GetPathMap() = 0;
-	virtual int32_t CopyPaths(uint8_t entryEdge, int32_t pathType, int32_t newPathType, bool reverse) = 0;
+	virtual int32_t CopyPaths(uint8_t lane, int32_t pathType, int32_t newPathType, bool reverse) = 0;
 	virtual void MakeTunnelPaths(cISC4NetworkOccupant *from, cISC4NetworkOccupant *to) = 0;   // slot 32
 	virtual int32_t GetStopPointCount(int32_t pathType, uint8_t entryEdge, uint8_t exitEdge, uint8_t lane) const = 0;   // slot 34
 	virtual int32_t GetStopPointCount(uint32_t pathKey) const = 0;   // slot 33

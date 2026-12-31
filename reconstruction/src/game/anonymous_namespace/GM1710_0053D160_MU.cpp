@@ -1,91 +1,18 @@
 // cSC4PathInfo::OffsetAndScissor (vtable slot 29): a copy of the path set, moved by an offset and cut off
 // at a rectangle. Path keys: variant (4 bits), type (4), lane (8), from edge (8), to edge (8).
 #include <math.h>
-#include <hash_map>
-#include <vector>
+#include "cSC4PathInfo.h"
+#include "SC4Rect.h"
 #pragma intrinsic(fabs)
-#include "cS3DVector3.h"
-
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
 
 extern float DAT_00b228c4;   // (initial value of a point's coordinates)
 
-struct cSC4RectF { float left, top, right, bottom; };
-
-// (fixed-size blocks for path sets, at 0x00B09FEC)
-struct cPathInfoPool
-{
-	struct Block { Block *next; };
-	struct State
-	{
-		int unknown00, unknown04;
-		Block *freeBlocks;   // +0x08
-		int usedCount;       // +0x0C
-	};
-	int unknown00;
-	State *state;
-	Block *AddBlocks();   // 0x0090CF9A
-};
-extern cPathInfoPool DAT_00b09fec;
-
-struct cPathEntry
-{
-	std::vector<cS3DVector3> points;
-	float length;
-	uint8_t flags;   // (bit 0: the drive side was exchanged)
-};
-typedef std::hash_map<unsigned long, cPathEntry> cPathMap;
-
-class cISC4PathInfo
-{
-public:
-	virtual void vfn_0x00();
-	virtual uint32_t AddRef();                                   // +0x04
-	virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual bool UseElevation();                                // +0x40
-	virtual void SetUseElevationFlag(bool use);                     // +0x44
-	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
-	virtual cISC4PathInfo *OffsetAndScissor(float offsetX, float offsetY, float offsetZ, const cSC4RectF &rect);   // +0x74
-};
-
-class cSC4PathInfo : public cISC4PathInfo
-{
-public:
-	cSC4PathInfo();                                              // 0x005407D0
-	virtual cISC4PathInfo *OffsetAndScissor(float offsetX, float offsetY, float offsetZ, const cSC4RectF &rect);
-	uint32_t GetUniquePathKey(int type, uint8_t from, uint8_t to, int lane);   // 0x0053DDE0
-	cPathEntry *AddPath(unsigned long key);                      // 0x00540960
-	void RemoveDuplicatePaths();                                 // 0x005403F0
-
-	void *operator new(size_t)
-	{
-		cPathInfoPool::Block *block = DAT_00b09fec.state->freeBlocks;
-		if (block == 0)
-			block = DAT_00b09fec.AddBlocks();
-		DAT_00b09fec.state->freeBlocks = block->next;
-		DAT_00b09fec.state->usedCount++;
-		return block;
-	}
-	void operator delete(void *block);
-
-protected:
-	uint8_t resource[0x18];                                      // +0x04 (the persistent resource base)
-	cPathMap paths;                                              // +0x1c
-	uint8_t unknown30[9];
-};
-
 // Point where the line crosses the rectangle side named by the outside bits; stores the side.
-cS3DVector3 ComputeLineToRectIntersection(const cSC4RectF &rect, uint32_t outside, const cS3DVector3 &from, const cS3DVector3 &to, uint8_t *side);   // 0x0053D160
-void UpdatePathLength(cPathEntry *path);                         // 0x0053D280
+cS3DVector3 ComputeLineToRectIntersection(const SC4Rect<float> &rect, uint32_t outside, const cS3DVector3 &from, const cS3DVector3 &to, uint8_t *side);   // 0x0053D160
+void ComputePathLength(cISC4PathInfo::tPath *path);                         // 0x0053D280
 
 // Side of the rectangle that a point lies on: 0 left, 1 top, 2 right, 3 bottom.
-inline uint8_t GetRectSide(const cS3DVector3 &point, const cSC4RectF &rect)
+inline uint8_t GetRectSide(const cS3DVector3 &point, const SC4Rect<float> &rect)
 {
 	if (fabs(point.x - rect.left) <= 0.1f)
 		return 0;
@@ -103,7 +30,7 @@ inline bool operator!=(const cS3DVector3 &a, const cS3DVector3 &b)
 }
 
 // Sides of the rectangle that a point lies outside of: 1 left, 2 top, 4 right, 8 bottom.
-inline uint32_t GetOutsideBits(const cS3DVector3 &point, const cSC4RectF &rect)
+inline uint32_t GetOutsideBits(const cS3DVector3 &point, const SC4Rect<float> &rect)
 {
 	uint32_t outside = 0;
 	if (point.x < rect.left)
@@ -118,7 +45,7 @@ inline uint32_t GetOutsideBits(const cS3DVector3 &point, const cSC4RectF &rect)
 }
 // Its body is visible to OffsetAndScissor in the binary.
 #pragma code_seg(".text$0053D160")
-cS3DVector3 ComputeLineToRectIntersection(const cSC4RectF &rect, uint32_t outside, const cS3DVector3 &from, const cS3DVector3 &to, uint8_t *side)
+cS3DVector3 ComputeLineToRectIntersection(const SC4Rect<float> &rect, uint32_t outside, const cS3DVector3 &from, const cS3DVector3 &to, uint8_t *side)
 {
 	float t = 0.0f;
 	if (outside & 1)
@@ -145,24 +72,24 @@ cS3DVector3 ComputeLineToRectIntersection(const cSC4RectF &rect, uint32_t outsid
 	return result;
 }
 #pragma code_seg(".text$00541AE0")
-cISC4PathInfo *cSC4PathInfo::OffsetAndScissor(float offsetX, float offsetY, float offsetZ, const cSC4RectF &rect)
+cISC4PathInfo *cSC4PathInfo::OffsetAndScissor(float offsetX, float offsetY, float offsetZ, const SC4Rect<float> &rect)
 {
 	cSC4PathInfo *copy = new cSC4PathInfo;
 	copy->AddRef();
 	copy->SetUseElevationFlag(UseElevation());
 
-	for (cPathMap::const_iterator it = paths.begin(), end = paths.end(); it != end; ++it)
+	for (tPathMap::const_iterator it = paths.begin(), end = paths.end(); it != end; ++it)
 	{
-		unsigned long key = it->first;
+		uint32_t key = it->first;
 		cS3DVector3 previous(DAT_00b228c4);
 		uint32_t previousOutside;
 		bool havePrevious = false;
 		uint8_t from, to;
-		cPathEntry clipped;   // only its points are used; the slot has the size of a whole entry
+		tPath clipped;   // only its points are used; the slot has the size of a whole entry
 		int type = (key >> 24) & 0xF;
 		uint8_t lane = (uint8_t)(key >> 16);
 
-		for (std::vector<cS3DVector3>::const_iterator p = it->second.points.begin(); p != it->second.points.end(); ++p)
+		for (tPathPoints::const_iterator p = it->second.points.begin(); p != it->second.points.end(); ++p)
 		{
 			cS3DVector3 point(offsetX + p->x, offsetY + p->y, offsetZ + p->z);
 			uint32_t outside = GetOutsideBits(point, rect);
@@ -184,12 +111,12 @@ cISC4PathInfo *cSC4PathInfo::OffsetAndScissor(float offsetX, float offsetY, floa
 					while (!clipped.points.empty() && &clipped.points.front() != &clipped.points.back() && !(clipped.points.back() != crossing))
 						clipped.points.pop_back();
 					clipped.points.push_back(crossing);
-					cPathEntry *path = copy->AddPath(copy->GetUniquePathKey(type, from, to, lane));
+					tPath *path = copy->NewPath(copy->GetUniquePathKey(type, from, to, lane));
 					if (path)
 					{
 						path->points.swap(clipped.points);
 						path->flags = it->second.flags;
-						UpdatePathLength(path);
+						ComputePathLength(path);
 					}
 					clipped.points.clear();
 				}
@@ -268,13 +195,13 @@ cISC4PathInfo *cSC4PathInfo::OffsetAndScissor(float offsetX, float offsetY, floa
 					}
 					if (stop > start)
 					{
-						cPathEntry *path = copy->AddPath(copy->GetUniquePathKey(type, from, to, lane));
+						tPath *path = copy->NewPath(copy->GetUniquePathKey(type, from, to, lane));
 						if (path)
 						{
 							path->points.push_back(direction * start + previous);
 							path->points.push_back(direction * stop + previous);
 							path->flags = it->second.flags;
-							UpdatePathLength(path);
+							ComputePathLength(path);
 						}
 					}
 				}
@@ -287,12 +214,12 @@ cISC4PathInfo *cSC4PathInfo::OffsetAndScissor(float offsetX, float offsetY, floa
 		if (havePrevious && previousOutside == 0)
 		{
 			to = GetRectSide(previous, rect);
-			cPathEntry *path = copy->AddPath(copy->GetUniquePathKey(type, from, to, lane));
+			tPath *path = copy->NewPath(copy->GetUniquePathKey(type, from, to, lane));
 			if (path)
 			{
 				path->points.swap(clipped.points);
 				path->flags = it->second.flags;
-				UpdatePathLength(path);
+				ComputePathLength(path);
 			}
 		}
 	}

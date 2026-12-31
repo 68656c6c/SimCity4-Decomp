@@ -1,15 +1,7 @@
-typedef unsigned int u32; typedef unsigned char u8;
-struct cSC4PathInfo_0053D060 {
-    virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();
-    virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();
-    virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();
-    virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();
-    virtual void Set(int a, u32 packed);
-    void GetStopPoint(int a, u32 b, u8 c, u8 d, u8 e);
-};
+#include "cSC4PathInfo.h"
 #pragma code_seg(".text$0053D060")
-void cSC4PathInfo_0053D060::GetStopPoint(int a, u32 b, u8 c, u8 d, u8 e)
+bool cSC4PathInfo::GetStopPoint(cS3DVector3 &point, int32_t pathType, uint8_t entryEdge, uint8_t exitEdge, uint8_t lane) const
 {
-    Set(a, ((((b | 0x10) << 8 | e) << 8 | c) << 8) | d);
+    return GetStopPoint(point, ((((pathType | 0x10) << 8 | lane) << 8 | entryEdge) << 8) | exitEdge);
 }
 #pragma code_seg()

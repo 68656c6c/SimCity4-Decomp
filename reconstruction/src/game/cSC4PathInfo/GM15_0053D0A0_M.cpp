@@ -1,4 +1,9 @@
-struct G15T { char unknown_0x00[0x30]; unsigned char a:1; unsigned char bit:1; unsigned char b[1]; unsigned char IsIntersection(unsigned i); };
+#include "cSC4PathInfo.h"
 #pragma code_seg(".text$0053D0A0")
-unsigned char G15T::IsIntersection(unsigned i) { if (i) return b[i]; return bit; }
+bool cSC4PathInfo::IsIntersection(int32_t pathType) const
+{
+    if (pathType)
+        return isIntersection[pathType];
+    return (flags & 2) ? true : false;
+}
 #pragma code_seg()

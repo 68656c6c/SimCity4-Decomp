@@ -1,44 +1,22 @@
 // flags:
-#include <hash_map>
-#include <vector>
-#include "cS3DVector3.h"
-
-struct cSC4Path_005423D0
-{
-    std::vector<cS3DVector3> points;
-    int length;
-    bool flag;
-};
-
-typedef std::hash_map<unsigned long, cSC4Path_005423D0> PathMap_005423D0;
-
-class cSC4PathInfo_005423D0
-{
-public:
-    void AddReversedPaths();
-    cSC4Path_005423D0 *AddPath_005423D0(unsigned long key);  // 0x00540960
-
-    void *vtbl;
-    char pad_0x04[0x18];
-    PathMap_005423D0 paths;          // +0x1c
-};
+#include "cSC4PathInfo.h"
 
 #pragma code_seg(".text$005423D0")
 
-void cSC4PathInfo_005423D0::AddReversedPaths()
+void cSC4PathInfo::AddReversedPaths()
 {
-    PathMap_005423D0::iterator it;
+    tPathMap::iterator it;
     for (it = paths.begin(); it != paths.end(); ++it)
     {
-        unsigned long key = (*it).first;
+        uint32_t key = (*it).first;
         int type = (key >> 24) & 0xf;
-        unsigned char hi = (unsigned char)(key >> 16);
-        unsigned char mid = (unsigned char)(key >> 8);
+        uint8_t hi = (uint8_t)(key >> 16);
+        uint8_t mid = (uint8_t)(key >> 8);
         if ((key & 0xf0000000) == 0 && type == 2)
         {
-            unsigned char lo = (unsigned char)key;
-            unsigned long newKey = ((type << 8 | hi) << 8 | lo) << 8 | mid;
-            PathMap_005423D0::iterator found;
+            uint8_t lo = (uint8_t)key;
+            uint32_t newKey = ((type << 8 | hi) << 8 | lo) << 8 | mid;
+            tPathMap::iterator found;
             found = paths.find(newKey);
             while (found != paths.end() && hi < 0x1a)
             {
@@ -48,20 +26,19 @@ void cSC4PathInfo_005423D0::AddReversedPaths()
             }
             if (found == paths.end())
             {
-                cSC4Path_005423D0 *path = AddPath_005423D0(newKey);
+                tPath *path = NewPath(newKey);
                 if (path)
                 {
-                    cSC4Path_005423D0 &src = (*it).second;
+                    tPath &src = (*it).second;
                     path->points.reserve(src.points.size());
                     for (std::vector<cS3DVector3>::reverse_iterator r = src.points.rbegin(); r != src.points.rend(); ++r)
                         path->points.push_back(*r);
                     path->length = src.length;
-                    path->flag = src.flag;
+                    path->flags = src.flags;
                 }
             }
         }
     }
 }
-
 
 #pragma code_seg()

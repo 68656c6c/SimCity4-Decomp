@@ -1,7 +1,5 @@
-#include <hash_map>
-#include <vector>
 #include <list>
-#include "cS3DVector3.h"
+#include "cSC4PathInfo.h"
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -10,28 +8,22 @@ struct LaneKey_0053F100 {
     cS3DVector3 pt;
     LaneKey_0053F100(unsigned k, const cS3DVector3 &p) : key(k), pt(p) {}
 };
-typedef std::hash_map<unsigned, std::vector<cS3DVector3> > PathMap_0053F100;
-struct cSC4PathInfo_0053F100 {
-    char pad_0x00[0x1c];
-    PathMap_0053F100 paths;
-    unsigned GetCenterLane(int pathType, unsigned char entry, unsigned char exit) const;
-};
 #pragma code_seg(".text$0053F100")
 
-unsigned cSC4PathInfo_0053F100::GetCenterLane(int pathType, unsigned char entry, unsigned char exit) const
+uint32_t cSC4PathInfo::GetCenterLane(int32_t pathType, uint8_t entry, uint8_t exit) const
 {
     std::list<LaneKey_0053F100> lanes;
     unsigned result = ((pathType << 16) | entry) << 8 | exit;
     unsigned mask = result & 0xff00ffff;
     bool found = false;
     float minX, minZ, maxX, maxZ;
-    PathMap_0053F100::const_iterator it;
+    tPathMap::const_iterator it;
     for (it = paths.begin(); it != paths.end(); ++it)
     {
         unsigned key = (*it).first;
-        if ((key & 0xff00ffff) == mask && (*it).second.begin() != (*it).second.end())
+        if ((key & 0xff00ffff) == mask && (*it).second.points.begin() != (*it).second.points.end())
         {
-            const cS3DVector3 &p = *(*it).second.begin();
+            const cS3DVector3 &p = *(*it).second.points.begin();
             lanes.push_back(LaneKey_0053F100(key, p));
             if (!found)
             {

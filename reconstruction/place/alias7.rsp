@@ -1,6 +1,3 @@
-"/alternatename:??1cSC4AutoGamePause_0078E2F0@@QAE@XZ=?Dtor@G22Ag@@QAEXXZ"
-"/alternatename:??1cSC4AutoLoadRecord_0045CB10@@UAE@XZ=?FUN_005d9490_005D9490_005D9490@@YIXPAI@Z"
-"/alternatename:??1cSC4AutoLoadStream_004555F0@@QAE@XZ=?FUN_005d9c30@@YIXPAI@Z"
 "/alternatename:??1cSC4AutoSaveStream_00455E20@@QAE@XZ=?FUN_005d9d50@@YIXPAI@Z"
 "/alternatename:??1cSC4DecalDescription@@QAE@XZ=?FUN_00583130@@YIXH@Z"
 "/alternatename:??1cSC4EffectMapsB_0058FA60@@QAE@XZ=??1D331_00586900@@QAE@XZ"
@@ -896,3 +893,4 @@
 "/alternatename:??A?$hash_map@PBDHUNameHash@@UNameEqual@@V?$allocator@U?$pair@QBDH@_STL@@@_STL@@@_STL@@QAEAAHABQBD@Z=?f_006767E0@M_006767E0@@QAEPAHPBH@Z"
 "/alternatename:??A?$hash_map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HU?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@QAEAAHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z=??AHM5A_0058A670@@QAEAAHABUStr5A_0058A670@@@Z"
 "/alternatename:??A?$hash_map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HUG58_Hash_0058AB10@@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@QAEAAHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z=??AHM5A_0058A670@@QAEAAHABUStr5A_0058A670@@@Z"
+"/alternatename:??A?$hash_map@VcRZString@@UcBridgeSpec_00643330_00643330@@UtStringHash_00643330_00643330@@UtStringEqual_00643330_00643330@@V?$allocator@U?$pair@$$CBVcRZString@@UcBridgeSpec_00643330_00643330@@@_STL@@@_STL@@@_STL@@QAEAAUcBridgeSpec_00643330_00643330@@ABVcRZString@@@Z=??A?$hash_map@VcRZString@@UtStringEntry@@UtStringHash@@UtStringEqual@@V?$allocator@U?$pair@$$CBVcRZString@@UtStringEntry@@@_STL@@@_STL@@@_STL@@QAEAAUtStringEntry@@ABVcRZString@@@Z"

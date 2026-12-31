@@ -1,7 +1,8 @@
-struct G101P_00542880 { int F540960(unsigned k); int NewPath(unsigned a, unsigned char b, unsigned char c, unsigned char d); };
+#include "cSC4PathInfo.h"
+
 #pragma code_seg(".text$00542880")
-int G101P_00542880::NewPath(unsigned a, unsigned char b, unsigned char c, unsigned char d)
+cISC4PathInfo::tPath *cSC4PathInfo::AddPath(int32_t pathType, uint8_t entryEdge, uint8_t exitEdge, uint8_t lane)
 {
-    return F540960((((a << 8 | d) << 8 | b) << 8) | c);
+    return NewPath((((pathType << 8 | lane) << 8 | entryEdge) << 8) | exitEdge);
 }
 #pragma code_seg()

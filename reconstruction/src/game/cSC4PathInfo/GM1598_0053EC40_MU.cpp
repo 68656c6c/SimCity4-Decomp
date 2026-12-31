@@ -1,29 +1,17 @@
-#include "cS3DVector3.h"
-
-struct N;
-struct N { N *next; unsigned key; cS3DVector3 *pb; cS3DVector3 *pe; };
-#define ADV(n, key) { N *nx = (n)->next; if (nx) (n) = nx; else { unsigned i = (key) % (unsigned)(t->e - t->b); unsigned cnt = t->e - t->b; (n) = 0; do { i++; if (i >= cnt) break; (n) = t->b[i]; } while (!(n)); } }
-#include <vector>
-#include <hash_map>
-typedef std::hash_map<unsigned long, std::vector<cS3DVector3> > M_EC40_0053EC40;
-struct C_EC40_0053EC40 { char unknown_0x00[0x1c]; M_EC40_0053EC40 m; void OffsetBy(cS3DVector3 d); };
+#include "cSC4PathInfo.h"
 #pragma code_seg(".text$0053EC40")
-void C_EC40_0053EC40::OffsetBy(cS3DVector3 d)
+void cSC4PathInfo::OffsetBy(float x, float y, float z)
 {
-    M_EC40_0053EC40::iterator it; for (it = m.begin(); it != m.end(); ++it)
+    tPathMap::iterator it;
+    for (it = paths.begin(); it != paths.end(); ++it)
     {
-        for (std::vector<cS3DVector3>::iterator p = (*it).second.begin(); p != (*it).second.end(); ++p)
+        for (tPathPoints::iterator p = (*it).second.points.begin(); p != (*it).second.points.end(); ++p)
         {
-            p->x = d.x + p->x;
-            p->y = d.y + p->y;
-            p->z = d.z + p->z;
+            p->x = x + p->x;
+            p->y = y + p->y;
+            p->z = z + p->z;
         }
     }
 }
 #pragma code_seg()
-
-
-
-
-
 

@@ -3249,3 +3249,33 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	009A423E	cGZWinFileBrowser::Slot19	cGZWinFileBrowser::SetSelection	cGZWinFileBrowser::SetSelection	64-bit Mac pair	likely	0.950	4.cf51.3
 2026-12-31	0046B830	FUN_0046b830_0046B830	testOverlap	cSC4DispatchVehicleView::testOverlap	plain function, similar body, class fits neighbours	estimated		4.cf51.3
 2026-12-31	004FD750	G96Alt_004FD750	cSC4Airplane::GetBaseAltitude	cSC4Airplane::GetBaseAltitude	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2026-12-31	0053CFF0	cSC4PathInfo_0053CFF0::GetPath	cSC4PathInfo::GetPath	cSC4PathInfo::GetPath	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053D060	cSC4PathInfo_0053D060::GetStopPoint	cSC4PathInfo::GetStopPoint	cSC4PathInfo::GetStopPoint	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053D280	F_53D280_0053D280	ComputePathLength	anon::ComputePathLength	plain function, second 64-bit table, sure	estimated		4.cf51.3
+2026-12-31	0053D2E0	cSC4PathInfo_0053D2E0::SnapPointToPath	cSC4PathInfo::SnapPointToPath	cSC4PathInfo::SnapPointToPath	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053D890	cSC4PathInfo_0053D890::GetPathMidpoint	cSC4PathInfo::GetPathMidpoint	cSC4PathInfo::GetPathMidpoint	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053DD30	cSC4PathInfo_0053DD30::GetPath	cSC4PathInfo::GetPath	cSC4PathInfo::GetPath	calls or slot order, class fits neighbours	likely		4.cf51.3
+2026-12-31	0053DD90	G129_C_0053DD90::F	cSC4PathInfo::GetPathLength	cSC4PathInfo::GetPathLength	calls or slot order, class fits neighbours	likely		4.cf51.3
+2026-12-31	0053DF70	cSC4PathInfo_0053DF70::GetBestPath	cSC4PathInfo::GetBestPath	cSC4PathInfo::GetBestPath	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053E550	cSC4PathInfo_0053E550::GetStopPointCount	cSC4PathInfo::GetStopPointCount	cSC4PathInfo::GetStopPointCount	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053E650	cSC4PathInfo_0053E650::GetStopPointCount	cSC4PathInfo::GetStopPointCount	cSC4PathInfo::GetStopPointCount	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	0053EAA0	cSC4PathInfo_0053EAA0::GetLaneCount	cSC4PathInfo::GetLaneCount	cSC4PathInfo::GetLaneCount	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053EB30	C53_0053EB30::F	cSC4PathInfo::GetHighestLane		nothing	none		4.cf51.3
+2026-12-31	0053ECE0	cSC4PathInfo_0053ECE0::SnapPointToAnyPath	cSC4PathInfo::SnapPointToAnyPath	cSC4PathInfo::SnapPointToAnyPath	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053EE90	cSC4PathInfo_0053EE90::GetDispatchDestination	cSC4PathInfo::GetDispatchDestination	cSC4PathInfo::GetDispatchDestination	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053F000	cSC4PathInfo_0053F000::GetJunctionKeys	cSC4PathInfo::GetJunctionKeys	cSC4PathInfo::GetJunctionKeys	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053F100	cSC4PathInfo_0053F100::GetCenterLane	cSC4PathInfo::GetCenterLane	cSC4PathInfo::GetCenterLane	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053F360	cSC4PathInfo_0053F360::GetPathIntersection	cSC4PathInfo::GetPathIntersection	cSC4PathInfo::GetPathIntersection	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053F6C0	cSC4PathInfo_0053F6C0::VerifyPathEdges	cSC4PathInfo::VerifyPathEdges	cSC4PathInfo::VerifyPathEdges	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053FA40	cSC4PathInfo_0053FA40::GetRandomPath	cSC4PathInfo::GetRandomPath	cSC4PathInfo::GetRandomPath	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053FB80	cSC4PathInfo_0053FB80::GetRandomPathWildcard	cSC4PathInfo::GetRandomPathWildcard	cSC4PathInfo::GetRandomPathWildcard	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	0053FD70	cSC4PathInfo_0053FD70::MakeTunnelPaths	cSC4PathInfo::MakeTunnelPaths	cSC4PathInfo::MakeTunnelPaths	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	005403B0	cSC4PathInfo_005403B0_005403B0::SetUseElevationFlag	cSC4PathInfo::SetUseElevationFlag	cSC4PathInfo::SetUseElevationFlag	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	005403F0	cSC4PathInfo_005403F0::RemoveDuplicatePaths	cSC4PathInfo::RemoveDuplicatePaths	cSC4PathInfo::RemoveDuplicatePaths	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2026-12-31	00540910	cSC4PathInfo_00540910::Clone	cSC4PathInfo::Clone	cSC4PathInfo::Clone	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	00540960	cSC4PathInfo_00540960::AddPath	cSC4PathInfo::NewPath	cSC4PathInfo::NewPath	plain function, 64-bit Mac pair	estimated		4.cf51.3
+2026-12-31	00540A00	cSC4PathInfo_00540A00::AddPathPoint	cSC4PathInfo::AddPathPoint		nothing	none		4.cf51.3
+2026-12-31	005423D0	cSC4PathInfo_005423D0::AddReversedPaths	cSC4PathInfo::AddReversedPaths		nothing	none		4.cf51.3
+2026-12-31	005425C0	cSC4PathInfo_005425C0::CopyPaths	cSC4PathInfo::CopyPaths	cSC4PathInfo::CopyPaths	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	00542880	G101P_00542880::NewPath	cSC4PathInfo::AddPath		nothing	none		4.cf51.3
+2026-12-31	005428B0	C542_005428B0::F	cSC4PathInfo::AddStop		nothing	none		4.cf51.3

@@ -1,22 +1,15 @@
-#include <hash_map>
-#include <vector>
-struct JV_0053F000 { char unknown_0x00[0x10]; unsigned char flags; };
-struct cSC4PathInfo_0053F000 {
-    char unknown_0x00[0x1c]; std::hash_map<unsigned long, JV_0053F000> set;
-    bool GetJunctionKeys(unsigned a, unsigned char b, std::vector<unsigned long> *out);
-};
+#include "cSC4PathInfo.h"
 #pragma code_seg(".text$0053F000")
-bool cSC4PathInfo_0053F000::GetJunctionKeys(unsigned a, unsigned char b, std::vector<unsigned long> *out)
+bool cSC4PathInfo::GetJunctionKeys(int32_t pathType, uint8_t entryEdge, std::vector<uint32_t> &pathKeys) const
 {
-    out->clear();
-    typedef std::hash_map<unsigned long, JV_0053F000>::iterator It;
-    It it;
-    for (it = set.begin(); it != set.end(); ++it) {
-        unsigned long k = (*it).first;
-        if ((unsigned char)(k >> 8) == b && ((k >> 24) & 0xf) == a && ((*it).second.flags & 1))
-            out->push_back(k);
+    pathKeys.clear();
+    tPathMap::const_iterator it;
+    for (it = paths.begin(); it != paths.end(); ++it) {
+        uint32_t key = (*it).first;
+        if ((uint8_t)(key >> 8) == entryEdge && ((key >> 24) & 0xf) == pathType && ((*it).second.flags & 1))
+            pathKeys.push_back(key);
     }
-    return !out->empty();
+    return !pathKeys.empty();
 }
 #pragma code_seg()
 

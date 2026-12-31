@@ -1,8 +1,7 @@
-struct cSC4PathInfo_0053CFF0 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void f3(unsigned v, int b);
-  void GetPath(unsigned a1, unsigned char a2, unsigned char a3, unsigned char a4, int a5); };
+#include "cSC4PathInfo.h"
 #pragma code_seg(".text$0053CFF0")
-void cSC4PathInfo_0053CFF0::GetPath(unsigned a1, unsigned char a2, unsigned char a3, unsigned char a4, int a5)
+const cISC4PathInfo::tPathPoints *cSC4PathInfo::GetPath(int32_t pathType, uint8_t entryEdge, uint8_t exitEdge, uint8_t lane, float *length) const
 {
-	f3((((a1 << 8) | a4) << 8 | a2) << 8 | a3, a5);
+	return GetPath((((pathType << 8) | lane) << 8 | entryEdge) << 8 | exitEdge, length);
 }
 #pragma code_seg()
