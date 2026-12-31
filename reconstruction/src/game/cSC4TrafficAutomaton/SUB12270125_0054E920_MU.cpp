@@ -5,18 +5,7 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficNetworkMap.h"
-
-typedef std::vector<cS3DVector3> PathPoints_0054E920;
-
-// The paths of one network piece, looked up by path key.
-class cPathSet_0054E920
-{
-public:
-	virtual void vfn_0x0_0054E920(); virtual void vfn_0x4_0054E920(); virtual void vfn_0x8_0054E920();
-	virtual PathPoints_0054E920 *GetPath(uint32_t key, int direction);                       // +0x0c
-	virtual void vfn_0x10_0054E920();
-	virtual PathPoints_0054E920 *FindPath(uint32_t travelType, uint8_t exitEdge, uint32_t key, int random, uint32_t *foundKey, int direction);   // +0x14
-};
+#include "cISC4PathInfo.h"
 
 
 extern cISC4City *DAT_00b43cec_0054E920;
@@ -41,9 +30,9 @@ public:
 	virtual void vfn_0x1c0_0054E920(); virtual void vfn_0x1c4_0054E920(); virtual void vfn_0x1c8_0054E920(); virtual void vfn_0x1cc_0054E920(); virtual void vfn_0x1d0_0054E920(); virtual void vfn_0x1d4_0054E920(); virtual void vfn_0x1d8_0054E920(); virtual void vfn_0x1dc_0054E920();
 	virtual void vfn_0x1e0_0054E920(); virtual void vfn_0x1e4_0054E920(); virtual void vfn_0x1e8_0054E920(); virtual void vfn_0x1ec_0054E920(); virtual void vfn_0x1f0_0054E920(); virtual void vfn_0x1f4_0054E920(); virtual void vfn_0x1f8_0054E920(); virtual void vfn_0x1fc_0054E920();
 	virtual void vfn_0x200_0054E920(); virtual void vfn_0x204_0054E920(); virtual void vfn_0x208_0054E920(); virtual void vfn_0x20c_0054E920();
-	virtual void SetPath(cISC4NetworkOccupant *occupant, uint32_t key, PathPoints_0054E920 *path, bool fromStart);   // +0x210
+	virtual void SetPath(cISC4NetworkOccupant *occupant, uint32_t key, const cISC4PathInfo::tPathPoints *path, bool fromStart);   // +0x210
 	virtual void vfn_0x214_0054E920(); virtual void vfn_0x218_0054E920(); virtual void vfn_0x21c_0054E920(); virtual void vfn_0x220_0054E920(); virtual void vfn_0x224_0054E920(); virtual void vfn_0x228_0054E920(); virtual void vfn_0x22c_0054E920();
-	virtual int Random_0054E920();                            // +0x230
+	virtual const cS3DVector3 &GetPosition_0054E920();                            // +0x230
 
 	bool StartTrip(cISC4NetworkOccupant *occupant, uint32_t key, bool search);
 private:
@@ -55,19 +44,19 @@ private:
 bool cSC4PathAutomaton_0054E920::StartTrip(cISC4NetworkOccupant *occupant, uint32_t key, bool search)
 {
 	bool started = false;
-	cPathSet_0054E920 *paths = reinterpret_cast<cPathSet_0054E920 *>(occupant->GetPathInfo());
+	cISC4PathInfo *paths = occupant->GetPathInfo();
 	uint32_t pathKey = key;
 	cISC4TrafficNetworkMap *traffic = DAT_00b43cec_0054E920->GetTrafficNetwork();
 	uint32_t travelType = (key >> 24) & 0xf;
 	uint8_t exitEdge = (uint8_t)(key >> 8);
 	if (paths)
 	{
-		PathPoints_0054E920 *path;
+		const cISC4PathInfo::tPathPoints *path;
 		if (search)
 		{
 			path = paths->GetPath(key, 0);
 			if (!path)
-				path = paths->FindPath(travelType, exitEdge, key, Random_0054E920(), &pathKey, 0);
+				path = paths->GetBestPath(travelType, exitEdge, (uint8_t)key, GetPosition_0054E920(), &pathKey, 0);
 		}
 		else
 			path = paths->GetPath(pathKey, 0);

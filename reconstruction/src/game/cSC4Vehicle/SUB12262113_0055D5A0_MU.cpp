@@ -7,11 +7,11 @@
 #include "gzcom.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "cISC4PathInfo.h"
 
 extern const float DAT_00b0a0e8_0055D5A0;    // 1.0f
 extern float DAT_00b22978_0055D5A0;          // fill value of an unset vector component
 
-typedef std::vector<cS3DVector3> cPathPoints_0055D5A0;
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -51,11 +51,6 @@ public:
 	T *p;
 };
 
-class cISC4PathInfo_0055D5A0 : public cIGZUnknown
-{
-public:
-	virtual const cPathPoints_0055D5A0 *GetPath(uint32_t pathKey, int flags);   // +0x0c
-};
 class cSoundPlayer_0055D5A0
 {
 public:
@@ -95,7 +90,7 @@ public:
 	V4 V1 V1
 	virtual void OffsetPathPoint_0055D5A0(cS3DVector3 &point);               // +0x274
 
-	void SetPath(cISC4NetworkOccupant *newOccupant, uint32_t newPathKey, const cPathPoints_0055D5A0 *newPath, bool keepPosition);
+	void SetPath(cISC4NetworkOccupant *newOccupant, uint32_t newPathKey, const cISC4PathInfo::tPathPoints *newPath, bool keepPosition);
 
 	char pad_0x004[0x7c - 4];
 	float length;                       // +0x7c
@@ -103,24 +98,24 @@ public:
 	cTrafficCounter_0055D5A0 counter;            // +0xb0
 	char pad_0x0b1[0x1ec - 0xb1];
 	cRZAutoRefCount<cISC4NetworkOccupant> occupant;   // +0x1ec
-	cRZAutoRefCount<cISC4PathInfo_0055D5A0> pathInfo;          // +0x1f0
+	cRZAutoRefCount<cISC4PathInfo> pathInfo;          // +0x1f0
 	uint32_t pathKey;                   // +0x1f4
-	const cPathPoints_0055D5A0 *path;            // +0x1f8
+	const cISC4PathInfo::tPathPoints *path;            // +0x1f8
 	int segment;                        // +0x1fc
 	char pad_0x200[0x264 - 0x200];
 	cS3DVector3 front;                  // +0x264
 };
 
 #pragma code_seg(".text$0055D5A0")
-void cSC4Vehicle_0055D5A0::SetPath(cISC4NetworkOccupant *newOccupant, uint32_t newPathKey, const cPathPoints_0055D5A0 *newPath, bool keepPosition)
+void cSC4Vehicle_0055D5A0::SetPath(cISC4NetworkOccupant *newOccupant, uint32_t newPathKey, const cISC4PathInfo::tPathPoints *newPath, bool keepPosition)
 {
-	cRZAutoRefCount<cISC4PathInfo_0055D5A0> info;
+	cRZAutoRefCount<cISC4PathInfo> info;
 	cRZAutoRefCount<cISC4NetworkOccupant> oldOccupant_0055D5A0(occupant);
 	uint32_t oldPathKey = GetPathKey_0055D5A0();
 	occupant = newOccupant;
 	if (newOccupant)
 	{
-		info = reinterpret_cast<cISC4PathInfo_0055D5A0 *>(occupant->GetPathInfo());
+		info = occupant->GetPathInfo();
 		if (info && !newPath)
 			newPath = info->GetPath(newPathKey, 0);
 	}

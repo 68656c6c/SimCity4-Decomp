@@ -1,36 +1,15 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "cISC4PathInfo.h"
 // @place 0054F3C0 ?SpawnAutomaton@cSC4TrafficAutomataManager@@UAEXPAUcISC4NetworkOccupant@@PAUTileInfo@@HEEM@Z
-extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 struct cRect { int x1, z1, x2, z2; };
-struct cS3DVector3 {
-    float x, y, z;
-    __forceinline cS3DVector3() {}
-    __forceinline cS3DVector3(float a, float b, float c) { x = a; y = b; z = c; }
-    __forceinline float Length() const { return (float)sqrt(z * z + y * y + x * x); }
-};
 struct cRZRandom { int Next(unsigned n); int Range(int lo, int hi); };
 struct cISC4Automaton;
 struct ListNode { ListNode* next; ListNode* prev; cISC4Automaton* data; };
 struct cCell { char pad_0x00[0x1c]; ListNode* list; char pad_0x20[0x34]; cCell* next; };
 struct cTemplate { char pad_0x00[0x10]; int ex[3]; };
 
-struct cIGroupMgr {
-    virtual void vfn_0x0();
-    virtual void vfn_0x4();
-    virtual void vfn_0x8();
-    virtual cS3DVector3** Find(unsigned id, int n); // 0xc
-    virtual void vfn_0x10();
-    virtual void vfn_0x14();
-    virtual void vfn_0x18();
-    virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual void vfn_0x24();
-    virtual void vfn_0x28();
-    virtual void vfn_0x2c();
-    virtual unsigned char Count(int type, unsigned char dir, unsigned char x); // 0x30
-};
 struct cISC4Automaton {
     virtual void vfn_0x0();
     virtual void vfn_0x4();
@@ -312,9 +291,9 @@ struct cSC4TrafficAutomataManager {
 
 void cSC4TrafficAutomataManager::SpawnAutomaton(cISC4NetworkOccupant* occ, TileInfo* tile, int layer, unsigned char dir, unsigned char x, float f)
 {
-    cIGroupMgr* groups = reinterpret_cast<cIGroupMgr *>(occ->GetPathInfo());
+    cISC4PathInfo* pathInfo = occ->GetPathInfo();
     unsigned char sel = 0;
-    if (!groups)
+    if (!pathInfo)
         return;
     int type = GetPathTypeForLayer(layer);
     int kind = GetAutomataGroupForLayer(layer);
@@ -328,13 +307,13 @@ void cSC4TrafficAutomataManager::SpawnAutomaton(cISC4NetworkOccupant* occ, TileI
                     break;
             }
             if (dir == 4) {
-                if (!groups->Find((type << 24) | x | 0xff00, 0))
+                if (!pathInfo->GetPath((type << 24) | x | 0xff00, 0))
                     return;
                 dir = 0xff;
             }
         }
     }
-    unsigned char cnt = groups->Count(type, dir, x);
+    unsigned char cnt = pathInfo->GetLaneCount(type, dir, x);
     if (cnt > 1)
         sel = (unsigned char)rand.Next(cnt);
     else if (cnt == 0)
@@ -356,17 +335,17 @@ void cSC4TrafficAutomataManager::SpawnAutomaton(cISC4NetworkOccupant* occ, TileI
     }
     cS3DVector3 pos;
     pos.x = 0; pos.y = 0; pos.z = 0;
-    cS3DVector3** pp = groups->Find(id, 0);
-    if (pp)
-        pos = **pp;
+    const cISC4PathInfo::tPathPoints *points = pathInfo->GetPath(id, 0);
+    if (points)
+        pos = points->front();
     cICamera* cam = DAT_00b21b8c;
     if (cam) {
-        cS3DVector3 v(DAT_00b2293c, DAT_00b2293c, DAT_00b2293c);
+        cS3DVector3 v(DAT_00b2293c);
         cam->GetPos(&v);
         v.x -= pos.x;
         v.y -= pos.y;
         v.z -= pos.z;
-        float d = (float)sqrt(v.z * v.z + v.y * v.y + v.x * v.x);
+        float d = (float)sqrt((double)(v.z * v.z + v.y * v.y + v.x * v.x));
         if (DAT_00b21b8c->GetRange() * 2.0f > d)
             return;
     }

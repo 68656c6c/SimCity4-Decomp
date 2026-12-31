@@ -2,11 +2,10 @@
 #include <math.h>
 #include <vector>
 #pragma intrinsic(sqrt)
-#include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "cISC4PathInfo.h"
 
-typedef std::vector<cS3DVector3> cPathPoints_00559C30;
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -16,16 +15,6 @@ typedef std::vector<cS3DVector3> cPathPoints_00559C30;
 #define V64 V16 V16 V16 V16
 
 class cSC4Train_00559C30;
-class cSC4PathInfo_00559C30
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual const cPathPoints_00559C30 *GetPath(uint32_t key, int arg);                                  // +0x0c
-	virtual void vfn_0x10();
-	virtual const cPathPoints_00559C30 *GetBestPath(int side, uint8_t direction, int kind, const cS3DVector3 &position,
-		uint32_t *key, int arg);                                                              // +0x14
-	virtual std::vector<uint32_t> GetPathsNearStartPoint(int side, const cS3DVector3 &position, uint8_t from, uint8_t to, float tolerance);   // +0x18
-};
 extern cISC4TrafficNetworkMap *DAT_00b43d54_00559C30;
 
 class cSC4Train_00559C30
@@ -44,7 +33,7 @@ public:
 	uint8_t direction;                  // +0x1f4
 	char pad_0x1f5[0x1f7 - 0x1f5];
 	uint8_t side;                       // +0x1f7, low four bits
-	cPathPoints_00559C30 *path;                  // +0x1f8
+	cISC4PathInfo::tPathPoints *path;                  // +0x1f8
 };
 
 #pragma code_seg(".text$00559C30")
@@ -59,9 +48,9 @@ bool cSC4Train_00559C30::EnterNextTile(int arg)
 	if (neighbor)
 	{
 		cISC4NetworkOccupant *next = neighbor->occupant;
-		cSC4PathInfo_00559C30 *paths = reinterpret_cast<cSC4PathInfo_00559C30 *>(next->GetPathInfo());
+		cISC4PathInfo *paths = next->GetPathInfo();
 		uint32_t key = manager->GetTrainJunctionPath(next, entry);
-		const cPathPoints_00559C30 *nextPath;
+		const cISC4PathInfo::tPathPoints *nextPath;
 		bool far = true;
 		if (key && path && (nextPath = paths->GetPath(key, 0)) != 0)
 			far = (nextPath->front() - path->back()).Length() > 2.0f;

@@ -7,6 +7,7 @@
 #include "cISC4NetworkOccupant.h"
 #pragma intrinsic(sqrt, sin, cos)
 #include "cISC4TrafficNetworkMap.h"
+#include "cISC4PathInfo.h"
 
 extern unsigned char DAT_00b228c8_00542FC0;   // brightness of the marked paths, grows with every frame
 extern const float DAT_00b09ff8_00542FC0;     // 1.0f
@@ -105,30 +106,9 @@ public:
 };
 
 // One path of a tile, as read by cSC4PathInfoFactory (0x00542900).
-struct cSC4Path_00542FC0
-{
-	std::vector<cS3DVector3_00542FC0> points;
-	float length;                      // +0x0c
-	unsigned char flags;               // +0x10
-};
 // The key holds the type of the path (bits 24-27), its number, the edge it comes from and the edge it leads to;
 // bits 28-31 are set for a stop.
-typedef std::hash_map<unsigned int, cSC4Path_00542FC0> cPathMap_00542FC0;
 
-class cISC4PathInfo_00542FC0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual bool UseElevation();                               // +0x40, the flag set by 0x00542900 through +0x44
-	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
-	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
-	virtual void vfn_0x74();
-	virtual cPathMap_00542FC0 *GetPathMap();                                // +0x78
-};
 extern cISC4City *DAT_00b43cec_00542FC0;
 
 class SC4PathInfoView
@@ -162,14 +142,15 @@ bool SC4PathInfoView::Update(SC4DrawContext_00542FC0 *context)
 				for (cISC4TrafficNetworkMap::TileInfo *tile = network->GetTileInfoAtCell(cellX, cellZ); tile; tile = tile->next)
 				{
 					cISC4NetworkOccupant *occupant = tile->occupant;
-					cISC4PathInfo_00542FC0 *info = reinterpret_cast<cISC4PathInfo_00542FC0 *>(occupant->GetPathInfo());
+					cISC4PathInfo *info = occupant->GetPathInfo();
 					if (!info)
 						continue;
-					cPathMap_00542FC0 *paths = info->GetPathMap();
-					for (cPathMap_00542FC0::const_iterator it = paths->begin(); it != paths->end(); ++it)
+					cISC4PathInfo::tPathMap *paths = info->GetPathMap();
+					for (cISC4PathInfo::tPathMap::const_iterator it = paths->begin(); it != paths->end(); ++it)
 					{
 						unsigned int key = it->first;
-						const cSC4Path_00542FC0 &path = it->second;
+						const cISC4PathInfo::tPath &path = it->second;
+						const std::vector<cS3DVector3_00542FC0> &points = reinterpret_cast<const std::vector<cS3DVector3_00542FC0> &>(path.points);
 						if (laneFilter != -1 && (unsigned char)(key >> 16) != laneFilter)
 							continue;
 						if ((key & 0xf0000000) == 0)
@@ -217,7 +198,7 @@ bool SC4PathInfoView::Update(SC4DrawContext_00542FC0 *context)
 							}
 
 							int count = 0;
-							for (const cS3DVector3_00542FC0 *point = path.points.begin(); point != path.points.end() && count < 25; ++point, ++count)
+							for (const cS3DVector3_00542FC0 *point = points.begin(); point != points.end() && count < 25; ++point, ++count)
 							{
 								vertices[count].alpha = 200;
 								vertices[count].red = red;
@@ -234,11 +215,11 @@ bool SC4PathInfoView::Update(SC4DrawContext_00542FC0 *context)
 							context->DrawPrims(5, 1, count, vertices);
 
 							// the arrow head: two lines back from the last point, along the last piece of the path that is not too short
-							std::vector<cS3DVector3_00542FC0>::const_reverse_iterator point = path.points.rbegin();
+							std::vector<cS3DVector3_00542FC0>::const_reverse_iterator point = points.rbegin();
 							cS3DVector3_00542FC0 last = *point;
 							cS3DVector3_00542FC0 previous = *++point;   // one slot (0x100) for the first and for every later point
 							cS3DVector3_00542FC0 direction = previous - last;
-							while (direction.Length() < 0.001f && point != path.points.rend())
+							while (direction.Length() < 0.001f && point != points.rend())
 							{
 								previous = *++point;
 								direction = previous - last;
@@ -280,21 +261,21 @@ bool SC4PathInfoView::Update(SC4DrawContext_00542FC0 *context)
 								context->DrawPrims(5, 1, 3, vertices);
 							}
 
-							unsigned int size = path.points.size();
+							unsigned int size = points.size();
 							if (size > 1)
 							{
 								if ((unsigned char)(key >> 8) == 0xff)
 								{
-									cS3DVector3_00542FC0 start = path.points[1] - path.points[0];
+									cS3DVector3_00542FC0 start = points[1] - points[0];
 									start *= DAT_00b09ff8_00542FC0 / start.Length();
 									cS3DVector3_00542FC0 side(start.z, 0.0f, -start.x);
-									cS3DVector3_00542FC0 left = path.points[0] + side * 3.0f;
-									cS3DVector3_00542FC0 right = path.points[0] - side * 3.0f;
+									cS3DVector3_00542FC0 left = points[0] + side * 3.0f;
+									cS3DVector3_00542FC0 right = points[0] - side * 3.0f;
 									vertices[0].x = left.x;
-									vertices[0].y = path.points[0].y;
+									vertices[0].y = points[0].y;
 									vertices[0].z = left.z;
 									vertices[1].x = right.x;
-									vertices[1].y = path.points[0].y;
+									vertices[1].y = points[0].y;
 									vertices[1].z = right.z;
 									for (int i = 0; i < 2; ++i)
 									{
@@ -307,16 +288,16 @@ bool SC4PathInfoView::Update(SC4DrawContext_00542FC0 *context)
 								else if ((unsigned char)key == 0xff)
 								{
 									unsigned int lastIndex = size - 1;   // one index for both points in the binary (0x0054377E)
-									cS3DVector3_00542FC0 finish = path.points[lastIndex] - path.points[lastIndex - 1];
+									cS3DVector3_00542FC0 finish = points[lastIndex] - points[lastIndex - 1];
 									finish *= DAT_00b09ff8_00542FC0 / finish.Length();
 									cS3DVector3_00542FC0 side(finish.z, 0.0f, -finish.x);
-									cS3DVector3_00542FC0 left = path.points[lastIndex] + side * 3.0f;
-									cS3DVector3_00542FC0 right = path.points[lastIndex] - side * 3.0f;
+									cS3DVector3_00542FC0 left = points[lastIndex] + side * 3.0f;
+									cS3DVector3_00542FC0 right = points[lastIndex] - side * 3.0f;
 									vertices[0].x = left.x;
-									vertices[0].y = path.points[lastIndex].y;
+									vertices[0].y = points[lastIndex].y;
 									vertices[0].z = left.z;
 									vertices[1].x = right.x;
-									vertices[1].y = path.points[lastIndex].y;
+									vertices[1].y = points[lastIndex].y;
 									vertices[1].z = right.z;
 									for (int i = 0; i < 2; ++i)
 									{
@@ -337,7 +318,7 @@ bool SC4PathInfoView::Update(SC4DrawContext_00542FC0 *context)
 								vertices[i].green = 0;
 								vertices[i].blue = 0;
 							}
-							cS3DVector3_00542FC0 centre = path.points[0];
+							cS3DVector3_00542FC0 centre = points[0];
 							vertices[0].x = centre.x - 2.0f;
 							vertices[0].z = centre.z;
 							vertices[0].y = (info->UseElevation() ? centre.y : occupant->GetAltitude(vertices[0].x, vertices[0].z)) + 0.5f;

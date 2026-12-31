@@ -7,6 +7,7 @@
 #include "cISC4AutomataManager.h"
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4PathInfo.h"
 
 struct cS3DVector2_006072E0
 {
@@ -37,7 +38,6 @@ extern double gDegreesToRadians_006072E0;             // 0x00B43E80
 extern float gUnsetCoordinate_006072E0;               // 0x00B43E64
 cS3DVector2_006072E0 RandomUnitVector_006072E0(cRZRandom_006072E0 &random);    // 0x0080B680
 
-typedef std::hash_map<uint32_t, std::vector<cS3DVector3> > PathMap_006072E0;
 
 class cISC4AnimationState_006072E0
 {
@@ -147,41 +147,6 @@ public:
 
 extern cISC4City *gCity_006072E0;                     // 0x00B43CEC
 
-class cISC4PathInfo_006072E0
-{
-public:
-	virtual void vfn_0x00() = 0;
-	virtual void vfn_0x04() = 0;
-	virtual void vfn_0x08() = 0;
-	virtual void vfn_0x0c() = 0;
-	virtual void vfn_0x10() = 0;
-	virtual void vfn_0x14() = 0;
-	virtual void vfn_0x18() = 0;
-	virtual void vfn_0x1c() = 0;
-	virtual void vfn_0x20() = 0;
-	virtual void vfn_0x24() = 0;
-	virtual void vfn_0x28() = 0;
-	virtual void vfn_0x2c() = 0;
-	virtual void vfn_0x30() = 0;
-	virtual void vfn_0x34() = 0;
-	virtual void vfn_0x38() = 0;
-	virtual void vfn_0x3c() = 0;
-	virtual bool HasOwnAltitude() = 0;
-	virtual void vfn_0x44() = 0;
-	virtual void vfn_0x48() = 0;
-	virtual void vfn_0x4c() = 0;
-	virtual void vfn_0x50() = 0;
-	virtual void vfn_0x54() = 0;
-	virtual void vfn_0x58() = 0;
-	virtual void vfn_0x5c() = 0;
-	virtual void vfn_0x60() = 0;
-	virtual void vfn_0x64() = 0;
-	virtual void vfn_0x68() = 0;
-	virtual void vfn_0x6c() = 0;
-	virtual void vfn_0x70() = 0;
-	virtual void vfn_0x74() = 0;
-	virtual const PathMap_006072E0 &GetPaths() = 0;
-};
 
 struct tConstructionSite_006072E0
 {
@@ -206,20 +171,20 @@ void __stdcall cSC4NetworkConstructionCrew_006072E0::AddWorkers(tConstructionSit
 		return;
 	cISC4AutomataManager *automata = gCity_006072E0->GetPedestrianManager();
 	std::vector<cS3DVector3> points;
-	cISC4PathInfo_006072E0 *pathInfo = reinterpret_cast<cISC4PathInfo_006072E0 *>(site->occupant->GetPathInfo());
+	cISC4PathInfo *pathInfo = site->occupant->GetPathInfo();
 	if (!pathInfo)
 		return;
-	PathMap_006072E0 paths(pathInfo->GetPaths());
-	for (PathMap_006072E0::iterator it = paths.begin(); it != paths.end(); ++it)
+	cISC4PathInfo::tPathMap paths(*pathInfo->GetPathMap());
+	for (cISC4PathInfo::tPathMap::iterator it = paths.begin(); it != paths.end(); ++it)
 	{
-		std::vector<cS3DVector3> &path = it->second;
+		std::vector<cS3DVector3> &path = it->second.points;
 		cS3DVector3 start = path[0];
 		cS3DVector3 end = path[path.size() - 1];
 		cS3DVector3 direction = end - start;
 		for (uint32_t i = 0; i < 3; ++i)
 		{
 			cS3DVector3 point = start + direction * kPathFractions[i];
-			if (!pathInfo->HasOwnAltitude())
+			if (!pathInfo->UseElevation())
 				point.y = site->occupant->GetAltitude(point.x, point.z);
 			float degrees = (float)DAT_00b43e88_006072E0.Uniform(0.0, 360.0);
 			float toRadians = (float)gDegreesToRadians_006072E0;

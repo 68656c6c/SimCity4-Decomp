@@ -8,11 +8,11 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "cISC4PathInfo.h"
 
 extern const float DAT_00b0a07c_00554AB0;    // 1.0f
 extern float DAT_00b2293c_00554AB0;          // fill value of an unset vector component
 
-typedef std::vector<cS3DVector3> cPathPoints_00554AB0;
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -21,23 +21,10 @@ typedef std::vector<cS3DVector3> cPathPoints_00554AB0;
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cRZRandomMT_00554AB0;
-extern cRZRandomMT_00554AB0 DAT_00b21d78_00554AB0;    // default random generator
+class cRZRandomSuper;
+extern cRZRandomSuper DAT_00b21d78_00554AB0;    // default random generator
 
 class cSC4TrafficAutomaton_00554AB0;
-class cISC4PathInfo_00554AB0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual const cPathPoints_00554AB0 *GetRandomPathWildcard(int travelType, int fromEdge, unsigned char toEdge, cRZRandomMT_00554AB0 &random,
-		unsigned int &pathKey, int arg);                                        // +0x24
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual void GetPathMidpoint(const cPathPoints_00554AB0 *path, cS3DVector3 &position);   // +0x58
-};
 extern cISC4City *DAT_00b43cec_00554AB0;
 class cISC4TrafficManager_00554AB0
 {
@@ -63,7 +50,7 @@ public:
 	V1 V16 V16 V16 V4 V4 V1 V1
 	virtual void vfn_0x168_00554AB0(int);
 	V16 V16 V4 V4 V1
-	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned int pathKey, const cPathPoints_00554AB0 *path, bool keepPosition);   // +0x210
+	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned int pathKey, const cISC4PathInfo::tPathPoints *path, bool keepPosition);   // +0x210
 	V16 V16 V4 V4 V1
 	virtual cISC4TrafficManager_00554AB0 *GetTrafficAutomataManager_00554AB0();                           // +0x2b8
 
@@ -119,10 +106,10 @@ bool cSC4TrafficAutomaton_00554AB0::BeginRoute(bool resume)
 		cISC4NetworkOccupant *occupant = cell->occupant;
 		if (occupant)
 		{
-			cISC4PathInfo_00554AB0 *pathInfo = reinterpret_cast<cISC4PathInfo_00554AB0 *>(occupant->GetPathInfo());
+			cISC4PathInfo *pathInfo = occupant->GetPathInfo();
 			if (pathInfo)
 			{
-				const cPathPoints_00554AB0 *path = pathInfo->GetRandomPathWildcard(trafficManager->GetTravelType(this), 0xff, exitEdge, DAT_00b21d78_00554AB0, pathKey, 0);
+				const cISC4PathInfo::tPathPoints *path = pathInfo->GetRandomPathWildcard(trafficManager->GetTravelType(this), 0xff, exitEdge, &DAT_00b21d78_00554AB0, &pathKey, 0);
 				if (path)
 				{
 					SetPath(occupant, pathKey, path, true);

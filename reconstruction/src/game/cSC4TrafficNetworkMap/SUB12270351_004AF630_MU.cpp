@@ -4,19 +4,10 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
 #include "cISTETerrain.h"
+#include "cISC4PathInfo.h"
 
 extern float DAT_00b217f0_004AF630;   // initial value of every component of the queried point
 
-class cISC4PathInfo_004AF630
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual int SnapPointToAnyPath(cS3DVector3 *point, int, int);                 // +0x50, -1 = none
-};
 extern cISC4City *DAT_00b43cec_004AF630;
 
 inline int FloorToInt_004AF630(float value)
@@ -58,8 +49,8 @@ float cSC4TrafficNetworkMap_004AF630::GetRoadAltitude(float x, float z) const
 				network->AsOccupant()->GetPosition(&point);
 				point.x = x;
 				point.z = z;
-				cISC4PathInfo_004AF630 *surface = reinterpret_cast<cISC4PathInfo_004AF630 *>(network->GetPathInfo());
-				if (surface && surface->SnapPointToAnyPath(&point, 0, 0) != -1)
+				cISC4PathInfo *surface = network->GetPathInfo();
+				if (surface && surface->SnapPointToAnyPath(point, 0, 0) != -1)
 					altitude = point.y;
 				else
 					altitude = DAT_00b43cec_004AF630->GetTerrain()->GetAltitude(x, z);

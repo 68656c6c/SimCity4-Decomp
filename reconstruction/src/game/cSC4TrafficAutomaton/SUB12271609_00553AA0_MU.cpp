@@ -4,8 +4,8 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4PathInfo.h"
 
-typedef std::vector<cS3DVector3> cPathPoints_00553AA0;
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -13,12 +13,6 @@ typedef std::vector<cS3DVector3> cPathPoints_00553AA0;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cISC4PathInfo_00553AA0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual cPathPoints_00553AA0 *GetPath(int pathId, int);                              // +0x0c
-};
 struct tLookaheadNode_00553AA0                                // 12 bytes, ten in each node of the deque
 {
 	cRZAutoRefCount<cISC4NetworkOccupant> occupant;
@@ -55,7 +49,7 @@ public:
 	char pad_0x1e9[3];
 	cRZAutoRefCount<cISC4NetworkOccupant> occupant;  // +0x1ec
 	char pad_0x1f0[0x1f8 - 0x1f0];
-	cPathPoints_00553AA0 *path;                               // +0x1f8
+	const cISC4PathInfo::tPathPoints *path;                               // +0x1f8
 	char pad_0x1fc[8];
 	cLookaheadTiles_00553AA0 lookahead;                       // +0x204
 };
@@ -101,10 +95,10 @@ bool cSC4TrafficAutomaton_00553AA0::ChooseNewDestination()
 			{
 				it->pathId = pathId;
 				found = true;
-				cISC4PathInfo_00553AA0 *pathInfo = reinterpret_cast<cISC4PathInfo_00553AA0 *>(it->occupant->GetPathInfo());
+				cISC4PathInfo *pathInfo = it->occupant->GetPathInfo();
 				if (pathInfo)
 				{
-					cPathPoints_00553AA0 *points = pathInfo->GetPath(pathId, 0);
+					const cISC4PathInfo::tPathPoints *points = pathInfo->GetPath(pathId, 0);
 					if (points)
 						position = points->back();
 				}

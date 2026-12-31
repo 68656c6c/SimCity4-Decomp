@@ -11,15 +11,6 @@ class cSC4TrafficAutomaton_0054E1A0;
 extern cISC4City *DAT_00b43cec_0054E1A0;
 extern float DAT_00b21c74_0054E1A0;
 
-class cISC4PathInfo_0054E1A0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual bool vfn_0x34(int side);                                            // +0x34
-};
 
 class cISC4Occupant_0054E1A0
 {
@@ -32,6 +23,7 @@ public:
 #include "cRZAutoRefCount.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "cISC4PathInfo.h"
 
 class cSC4TrafficAutomaton_0054E1A0 : public cIGZUnknown
 {
@@ -60,7 +52,7 @@ public:
 	cRZAutoRefCount<cSC4TrafficAutomaton_0054E1A0> blocker;  // +0x0b0
 	char pad_0x0b4[0x1ec - 0xb4];
 	cRZAutoRefCount<cISC4NetworkOccupant> network;       // +0x1ec
-	cRZAutoRefCount<cISC4PathInfo_0054E1A0> pathInfo;  // +0x1f0
+	cRZAutoRefCount<cISC4PathInfo> pathInfo;  // +0x1f0
 	char pad_0x1f4[3];
 	unsigned char pathSides;            // +0x1f7, highest byte of the path key, low half: side
 };
@@ -87,7 +79,7 @@ void cSC4TrafficAutomaton_0054E1A0::UpdateCollision()
 		return;
 	float distance = 0.0f;
 	bool stop = false;
-	if (!vfn_0x234_0054E1A0() && pathInfo && pathInfo->vfn_0x34(pathSides & 0xf))
+	if (!vfn_0x234_0054E1A0() && pathInfo && pathInfo->IsIntersection(pathSides & 0xf))
 		distance = 1.7f;
 	else
 	{

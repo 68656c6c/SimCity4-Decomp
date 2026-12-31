@@ -13,7 +13,7 @@
 
 class cRZRandomSuper_0054F8A0;
 
-class cISC4PathInfo_0054F8A0                                  // slots as in the class table of cSC4PathInfo (0x00A99E70)
+class cISC4PathInfo                                  // slots as in the class table of cSC4PathInfo (0x00A99E70)
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
@@ -60,7 +60,7 @@ cSC4TrafficAutomaton_0054F8A0 *cSC4TrafficAutomataManager_0054F8A0::SpawnOccupan
 	cSC4TrafficAutomaton_0054F8A0 *automaton = 0;
 	if (occupant)
 	{
-		cISC4PathInfo_0054F8A0 *pathInfo = reinterpret_cast<cISC4PathInfo_0054F8A0 *>(occupant->GetPathInfo());
+		cISC4PathInfo *pathInfo = occupant->GetPathInfo();
 		if (!pathInfo)
 			return 0;
 		if (!pathType)
