@@ -1,18 +1,9 @@
-#define SC4_MODEL_RZSTRING_NV
-#define SC4_MODEL_RZSTRING_INLINE_CTOR
-#include <vector>
-#include "models/RZString.h"
-#include "cISC4Advisor.h"
+#include "cISC4Advice.h"
+#include "cISC4AdvisorSystem.h"
 #include "cISCLua.h"
-// Virtual slots without a known role are named after their vtable offset.
+#include "cSC4Advisor.h"
+#include "cRZString.h"
 
-class cSC4AdvisorSystemI_0040FA10 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual cISCLua *GetScriptingContext();    // +0x28
-};
 // reads the fields of one Lua table
 class cTablePropertyReader_0040FA10
 {
@@ -51,42 +42,31 @@ public:
 	bool mValid_0040FA10;
 	cRZString mString;
 };
-extern cSC4AdvisorSystemI_0040FA10 *gAdvisorSystem_0040FA10;   // 0xB207C0
+extern cISC4AdvisorSystem *gAdvisorSys;   // 0xB207C0
 extern const char *gAdvisorTable_0040FA10;            // 0xB07C98
 
-class cSC4AdvisorTarget_0040FA10 { public: virtual void vfn_0x00_0040FA10(); };
-class cSC4AdvisorSerial_0040FA10 { public: virtual void vfn_0x00_0040FA10(); };
-class cSC4Advisor_0040FA10 : public cSC4AdvisorTarget_0040FA10, public cSC4AdvisorSerial_0040FA10, public cISC4Advisor
+// true if the chosen head is one of the rows found
+inline bool cSC4Advisor::IsHeadValid() const
 {
-public:
-	bool LoadHeads();
-	bool IsHeadValid_0040FA10() const
+	if (mHeadMale)
 	{
-		if (mHeadGender)
-		{
-			if ((unsigned int)mHeadIndex >= mMaleHeads.size())
-				return false;
-		}
-		else if ((unsigned int)mHeadIndex >= mFemaleHeads.size())
+		if ((unsigned int)mHeadIndex >= mMaleHeads.size())
 			return false;
-		return true;
 	}
-	char pad_0x0c[0x84];
-	int mHeadIndex;                            // +0x90
-	bool mHeadGender;                          // +0x94
-	std::vector<unsigned long> mMaleHeads;     // +0x98
-	std::vector<unsigned long> mFemaleHeads;   // +0xa4
-};
+	else if ((unsigned int)mHeadIndex >= mFemaleHeads.size())
+		return false;
+	return true;
+}
 #pragma code_seg(".text$0040FA10")
-bool cSC4Advisor_0040FA10::LoadHeads()
+bool cSC4Advisor::load_heads()
 {
-	cISCLua *lua = gAdvisorSystem_0040FA10->GetScriptingContext();
+	cISCLua *lua = gAdvisorSys->GetScriptingContext();
 	lua->GetGlobal(gAdvisorTable_0040FA10);
 	int count = lua->GetN(-1);
 	lua->Pop(1);
 	mMaleHeads.clear();
 	mFemaleHeads.clear();
-	for (unsigned long row = 1; (int)row <= count; ++row)
+	for (long row = 1; row <= count; ++row)
 	{
 		cTablePropertyReader_0040FA10 reader_0040FA10(lua, gAdvisorTable_0040FA10, row);
 		if (reader_0040FA10.GetInt("advisor_type") == GetID())
@@ -99,7 +79,7 @@ bool cSC4Advisor_0040FA10::LoadHeads()
 	}
 	if (mHeadIndex >= 0)
 	{
-		if (IsHeadValid_0040FA10())
+		if (IsHeadValid())
 			return true;
 		mHeadIndex = -1;
 	}
@@ -107,13 +87,13 @@ bool cSC4Advisor_0040FA10::LoadHeads()
 	{
 		if (mMaleHeads.size() != 0)
 		{
-			mHeadGender = true;
+			mHeadMale = true;
 			mHeadIndex = 0;
 			return false;
 		}
 		if (mFemaleHeads.size() != 0)
 		{
-			mHeadGender = false;
+			mHeadMale = false;
 			mHeadIndex = 0;
 		}
 	}
