@@ -1,0 +1,1 @@
+0056AF90	noratheexplora	Claude Opus 5.6 h37 i, correction to the note before: with right.Normalize() in SetDirection (24 rows) 0056BAAA is right, 0056B1E1 and 0056B455 to 0056B46A become wrong, and 0056BC70, 0056BC78 and 0056BC95 stay wrong.

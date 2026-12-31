@@ -1,0 +1,1 @@
+008A489C	noratheexplora	Claude Opus 5.6 Correction to the note of round h37 of the same day: the number of texts was about 38000 (not 14000), counting the ones with unused locals.

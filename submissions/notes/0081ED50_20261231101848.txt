@@ -1,0 +1,1 @@
+0081ED50	noratheexplora	Claude Opus 5.6 No gain (0.032, 10 rows), nothing filed. Diagnosis: each of the 21 literals changed in turn, none moves the registers of the second size test. Written from the binary only.

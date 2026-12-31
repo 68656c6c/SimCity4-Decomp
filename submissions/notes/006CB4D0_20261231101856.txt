@@ -1,0 +1,1 @@
+006CB4D0	noratheexplora	Claude Opus 5.6 No gain (0.012, 6 rows), nothing filed. Diagnosis: each of the 5 literals changed in turn, best 9 rows against 6. Written from the binary only.

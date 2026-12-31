@@ -1,0 +1,1 @@
+006F4080	noratheexplora	Claude Opus 5.6 Correction to the note of 09:39: the 44 rows of the filed text lie between 006F4ADA and 006F4C8D, that is the removal loop and the registers and slots of the creation loop after it, not only the removal loop. Everything before 006F4ADA and after 006F4C8D is exact.

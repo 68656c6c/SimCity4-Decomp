@@ -1,0 +1,1 @@
+008D8BC0	noratheexplora	Claude Opus 5.6 No gain (0.003, 2 rows), nothing filed. Diagnosis: each of the 22 literals changed in turn, none turns the lea at 008D8FF4. Written from the binary only.
