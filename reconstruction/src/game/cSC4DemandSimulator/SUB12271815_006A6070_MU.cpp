@@ -7,6 +7,7 @@
 #include "cISC4Nation.h"
 #include "cISC4OrdinanceSimulator.h"
 #include "cISC4Simulator.h"
+#include "cSC4ResponseCurve.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vfn_,__COUNTER__)();
@@ -28,7 +29,6 @@ public:
 	virtual ~cGZDate_006A6070();                 // 0x9128bf
 };
 
-class cSC4ResponseCurve_006A6070 { public: float GetOutputValue(float input); };   // 0x5f4250
 typedef std::map<unsigned long, cISC4Demand *> DemandMap_006A6070;   // operator[] is 0x497a00
 
 extern cISC4App *DAT_00b43c94_006A6070;
@@ -48,7 +48,7 @@ public:
 	float offsetCommercial;         // +0xa0
 	float offsetIndustrial;         // +0xa4
 	char pad_0xa8[0xc];
-	cSC4ResponseCurve_006A6070 *curve;       // +0xb4
+	cSC4ResponseCurve *curve;       // +0xb4
 	int historyDays;                // +0xb8
 	void UpdateTaxAndEconomyModifiers();
 };

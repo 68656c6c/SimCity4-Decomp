@@ -1,28 +1,19 @@
 //@@block 006FCD70
 #include <list>
 #include <vector>
+#include "cSC4ResponseCurve.h"
 
-typedef unsigned int uint32_t;
-struct cCurvePoint_006FCD70 { float x, y; };
-class cSC4ResponseCurve_006FCD70
-{
-public:
-	cSC4ResponseCurve_006FCD70();                                    // 0x007D0410
-	cSC4ResponseCurve_006FCD70(const cSC4ResponseCurve_006FCD70 &other);      // 0x005F4430
-	std::vector<cCurvePoint_006FCD70> mPoints;
-	int field_0x0c;
-};
 struct OrdinanceEffect_006FCD70
 {
 	float radiusFactor;                 // +0x00
-	cSC4ResponseCurve_006FCD70 distanceCurve;    // +0x04
+	cSC4ResponseCurve distanceCurve;    // +0x04
 	float strengthFactor;               // +0x14
 	float capacityFactor;               // +0x18
-	cSC4ResponseCurve_006FCD70 gradeCurve;       // +0x1c
+	cSC4ResponseCurve gradeCurve;       // +0x1c
 	int field_0x2c[2];
 };
 typedef std::list<OrdinanceEffect_006FCD70> OrdinanceEffectList_006FCD70;
-typedef std::list<cSC4ResponseCurve_006FCD70> ResponseCurveList_006FCD70;
+typedef std::list<cSC4ResponseCurve> ResponseCurveList_006FCD70;
 class cISC4Occupant_006FCD70;
 
 class cSC4ResidentialSimulator_006FCD70

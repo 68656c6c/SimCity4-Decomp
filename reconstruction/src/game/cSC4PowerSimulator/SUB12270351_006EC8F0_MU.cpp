@@ -7,6 +7,7 @@
 #include "cISC4LotManager.h"
 #include "cISC4Occupant.h"
 #include "cISC4PollutionSimulator.h"
+#include "cSC4ResponseCurve.h"
 
 struct cISCPropertyHolder;
 typedef std::list<cRZAutoRefCount<cISC4Lot> > tLotList_006EC8F0;
@@ -24,13 +25,6 @@ bool GetPropertyValue_006EC8F0(cISCPropertyHolder *properties, uint32_t id, int 
 bool GetPropertyValue_006EC8F0(cISCPropertyHolder *properties, uint32_t id, uint32_t &value);   // 0x005FD480
 bool SetPropertyValue_006EC8F0(cISCPropertyHolder *properties, uint32_t id, float value);       // 0x005FE4F0
 bool SendTrigger_006EC8F0(uint32_t id, int, int, int, int, cISC4Occupant *occupant);            // 0x005F98C0
-class cSC4ResponseCurve_006EC8F0
-{
-public:
-	float GetOutputValue(float input);                    // 0x005F4250
-private:
-	int data[4];
-};
 // TODO(layout): only the members used here are named.
 class cSC4PowerSimulator_006EC8F0
 {
@@ -47,8 +41,8 @@ public:
 	int field_0x30c;                                      // plants with an age of at least 0.8
 	int field_0x310;                                      // plants that are too old to run
 	char pad_0x314[0x398 - 0x314];
-	cSC4ResponseCurve_006EC8F0 curve_0x398;
-	cSC4ResponseCurve_006EC8F0 curve_0x3a8;
+	cSC4ResponseCurve curve_0x398;
+	cSC4ResponseCurve curve_0x3a8;
 };
 #pragma code_seg(".text$006EC8F0")
 void cSC4PowerSimulator_006EC8F0::AgePowerPlant(cISC4Occupant *plant)

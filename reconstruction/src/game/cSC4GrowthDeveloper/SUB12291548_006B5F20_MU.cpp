@@ -9,20 +9,13 @@
 #include "cRZTimer.h"
 #include "cRZRandom.h"
 #include "cISC4City.h"
+#include "cSC4ResponseCurve.h"
 
 struct cS3DVector3_006B5F20 { float fX; float fY; float fZ; };
 
 // one candidate cell with the growth stage picked for it
 struct cGrowthCell_006B5F20 { int x; int z; int stage; };
 
-class cSC4ResponseCurve_006B5F20
-{
-public:
-	float GetOutputValue(float input);
-private:
-	std::vector<float> mPoints;
-	int mType;
-};
 
 // How many steps are counted per unit of work; adjusted so that one time slice needs 5 to 20 clock checks.
 struct cSliceRate_006B5F20
@@ -547,17 +540,17 @@ static std::vector<std::vector<short> > *DAT_00b49074;	// grid that 0x6B4B50 com
 static uint32_t DAT_00b49078;	// seed that 0x6B3820 orders by
 
 // The value goes through the curve and is added to the cell.
-void ApplyCurve_006B5F20(short *value, uint8_t source, cSC4ResponseCurve_006B5F20 *curve);       // 0x006B3AB0
-void ApplyCurve_006B5F20(short *value, float source, cSC4ResponseCurve_006B5F20 *curve);         // 0x006B3AE0
-void ApplyCurve_006B5F20(short *value, short source, cSC4ResponseCurve_006B5F20 *curve);         // 0x006B3B00
-void ApplyCurve_006B5F20(short *value, signed char source, cSC4ResponseCurve_006B5F20 *curve);   // 0x006B3B30
+void ApplyCurve_006B5F20(short *value, uint8_t source, cSC4ResponseCurve *curve);       // 0x006B3AB0
+void ApplyCurve_006B5F20(short *value, float source, cSC4ResponseCurve *curve);         // 0x006B3AE0
+void ApplyCurve_006B5F20(short *value, short source, cSC4ResponseCurve *curve);         // 0x006B3B00
+void ApplyCurve_006B5F20(short *value, signed char source, cSC4ResponseCurve *curve);   // 0x006B3B30
 bool CompareByGridValue_006B5F20(const cGrowthCell_006B5F20 &a, const cGrowthCell_006B5F20 &b);         // 0x006B4B50
 bool CompareRandomize_006B5F20(const cGrowthCell_006B5F20 &a, const cGrowthCell_006B5F20 &b);           // 0x006B3820
 // Four instances for the four kinds of source grid; the original name is known for 0x0068C270.
-void ProcessTwoGridsWithCallback_006B5F20(cSimGrid_006B5F20<short> *dst, cSimGrid_006B5F20<uint8_t> *src, void (*apply)(short *, uint8_t, cSC4ResponseCurve_006B5F20 *), cSC4ResponseCurve_006B5F20 *curve);   // 0x006B3E40
-void ProcessTwoGridsWithCallback_006B5F20(cSimGrid_006B5F20<short> *dst, cSimFloatGrid_006B5F20 *src, void (*apply)(short *, float, cSC4ResponseCurve_006B5F20 *), cSC4ResponseCurve_006B5F20 *curve);         // 0x006B4120
-void ProcessTwoGridsWithCallback_006B5F20(cSimGrid_006B5F20<short> *dst, cSimGrid_006B5F20<short> *src, void (*apply)(short *, short, cSC4ResponseCurve_006B5F20 *), cSC4ResponseCurve_006B5F20 *curve);         // 0x0068C270
-void ProcessTwoGridsWithCallback_006B5F20(cSimGrid_006B5F20<short> *dst, cSimGrid_006B5F20<signed char> *src, void (*apply)(short *, signed char, cSC4ResponseCurve_006B5F20 *), cSC4ResponseCurve_006B5F20 *curve);   // 0x006B4430
+void ProcessTwoGridsWithCallback_006B5F20(cSimGrid_006B5F20<short> *dst, cSimGrid_006B5F20<uint8_t> *src, void (*apply)(short *, uint8_t, cSC4ResponseCurve *), cSC4ResponseCurve *curve);   // 0x006B3E40
+void ProcessTwoGridsWithCallback_006B5F20(cSimGrid_006B5F20<short> *dst, cSimFloatGrid_006B5F20 *src, void (*apply)(short *, float, cSC4ResponseCurve *), cSC4ResponseCurve *curve);         // 0x006B4120
+void ProcessTwoGridsWithCallback_006B5F20(cSimGrid_006B5F20<short> *dst, cSimGrid_006B5F20<short> *src, void (*apply)(short *, short, cSC4ResponseCurve *), cSC4ResponseCurve *curve);         // 0x0068C270
+void ProcessTwoGridsWithCallback_006B5F20(cSimGrid_006B5F20<short> *dst, cSimGrid_006B5F20<signed char> *src, void (*apply)(short *, signed char, cSC4ResponseCurve *), cSC4ResponseCurve *curve);   // 0x006B4430
 void AddRadiusEffect_006B5F20(std::vector<std::vector<short> > *grid, int height, int width, int x, int z, float radius, float inner, float outer);   // 0x005E4500
 
 class cSC4GrowthDeveloper_006B5F20
@@ -576,27 +569,27 @@ public:
 	int mZoneType;
 	char pad_0x3c[0xb];
 	bool mUseIntrinsicLandValue;
-	cSC4ResponseCurve_006B5F20 *mLandValueCurve;
-	cSC4ResponseCurve_006B5F20 *mSlopeCurve;
-	std::vector<cSC4ResponseCurve_006B5F20 *> mPollutionCurves;
-	cSC4ResponseCurve_006B5F20 *mParkCurve;
-	cSC4ResponseCurve_006B5F20 *mProximityCurve1;
-	cSC4ResponseCurve_006B5F20 *mProximityCurve2;
-	cSC4ResponseCurve_006B5F20 *mProximityCurve3;
-	cSC4ResponseCurve_006B5F20 *mCommercialProximityCurve1;
-	cSC4ResponseCurve_006B5F20 *mCommercialProximityCurve2;
-	cSC4ResponseCurve_006B5F20 *mSchoolGradeCurve;
-	cSC4ResponseCurve_006B5F20 *mHospitalGradeCurve;
-	cSC4ResponseCurve_006B5F20 *mCrimeCurve;
-	cSC4ResponseCurve_006B5F20 *mTripLengthCurve;
-	cSC4ResponseCurve_006B5F20 *mCommercialTrafficCurve;
-	cSC4ResponseCurve_006B5F20 *mLandmarkCurve;
-	cSC4ResponseCurve_006B5F20 *mAuraCurve;
+	cSC4ResponseCurve *mLandValueCurve;
+	cSC4ResponseCurve *mSlopeCurve;
+	std::vector<cSC4ResponseCurve *> mPollutionCurves;
+	cSC4ResponseCurve *mParkCurve;
+	cSC4ResponseCurve *mProximityCurve1;
+	cSC4ResponseCurve *mProximityCurve2;
+	cSC4ResponseCurve *mProximityCurve3;
+	cSC4ResponseCurve *mCommercialProximityCurve1;
+	cSC4ResponseCurve *mCommercialProximityCurve2;
+	cSC4ResponseCurve *mSchoolGradeCurve;
+	cSC4ResponseCurve *mHospitalGradeCurve;
+	cSC4ResponseCurve *mCrimeCurve;
+	cSC4ResponseCurve *mTripLengthCurve;
+	cSC4ResponseCurve *mCommercialTrafficCurve;
+	cSC4ResponseCurve *mLandmarkCurve;
+	cSC4ResponseCurve *mAuraCurve;
 	short mBaseValue;
 	int mMinimumValue;
 	int mPreferredValue;
 	bool mCountSupply;
-	std::vector<cSC4ResponseCurve_006B5F20> mStageCurves;
+	std::vector<cSC4ResponseCurve> mStageCurves;
 	char pad_0xac[0x20];
 	uint32_t mOccupantType;
 	int mDemandType;

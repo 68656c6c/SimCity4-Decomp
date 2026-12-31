@@ -5,32 +5,23 @@
 #include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "cISC4Lot.h"
+#include "cSC4ResponseCurve.h"
 
 #define SLOTS4_006FD970(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 
 struct cCell_006FD970 { uint32_t x, z; };
-struct cCurvePoint_006FD970 { float x, y; };
 
-class cSC4ResponseCurve_006FD970
-{
-public:
-	cSC4ResponseCurve_006FD970();                                    // 0x007D0410
-	cSC4ResponseCurve_006FD970(const cSC4ResponseCurve_006FD970 &other);      // 0x005F4430
-	float GetValue(float x);                                // 0x005F4250
-	std::vector<cCurvePoint_006FD970> mPoints;
-	int field_0x0c;
-};
 struct OrdinanceEffect_006FD970
 {
 	float radiusFactor;                 // +0x00
-	cSC4ResponseCurve_006FD970 distanceCurve;    // +0x04
+	cSC4ResponseCurve distanceCurve;    // +0x04
 	float strengthFactor;               // +0x14
 	float capacityFactor;               // +0x18
-	cSC4ResponseCurve_006FD970 gradeCurve;       // +0x1c
+	cSC4ResponseCurve gradeCurve;       // +0x1c
 	int field_0x2c[2];
 };
 typedef std::list<OrdinanceEffect_006FD970> OrdinanceEffectList_006FD970;
-typedef std::list<cSC4ResponseCurve_006FD970> ResponseCurveList_006FD970;
+typedef std::list<cSC4ResponseCurve> ResponseCurveList_006FD970;
 
 class cISCPropertyHolder_006FD970;
 bool GetProperty_005FD4F0_006FD970(cISCPropertyHolder_006FD970 *holder, uint32_t id, float *value);
@@ -128,7 +119,7 @@ public:
 	bool IsBuildingOnStrike_006FD970(cISC4Occupant_006FD970 *occupant);
 	bool DoesOrdinanceAffectOccupant_006FD970(cISC4Occupant_006FD970 *occupant, const OrdinanceEffect_006FD970 *effect, uint32_t id);
 	SC4Percentage_006FD970 GetBaseStaffEfficiency_006FD970(cISC4Occupant_006FD970 *occupant, bool isSchool);   // 0x006F85F0
-	void GetOccupantCurves_006FD970(cISCPropertyHolder_006FD970 *holder, cSC4ResponseCurve_006FD970 *grade, cSC4ResponseCurve_006FD970 *age, cSC4ResponseCurve_006FD970 *distance, bool isSchool);   // 0x006FC400
+	void GetOccupantCurves_006FD970(cISCPropertyHolder_006FD970 *holder, cSC4ResponseCurve *grade, cSC4ResponseCurve *age, cSC4ResponseCurve *distance, bool isSchool);   // 0x006FC400
 	void GetCoveredCells_006FD970(cISC4Occupant_006FD970 *occupant, float radius, float cellSize, int cellCountX, int cellCountZ, std::list<cCell_006FD970> *cells);   // 0x006F7E00
 	// codegen-only: the bodies of five members of this class are visible, so that cl knows that the ordinance list and the factors do
 	// not escape (each as a plain declaration, in this order: 0.226, 0.128, 0.177, 0.128, 0.128 against a match).
@@ -147,8 +138,8 @@ public:
 			if (!ignoreStrike && IsBuildingOnStrike_006FD970(occupant))
 				*efficiency = percentage * strikeScale_0x13c;
 			else
-				*efficiency = curve_0x148.GetValue(percentage * 100.0f) * 0.01f;
-			*other = curve_0x168.GetValue(info.efficiency * 100.0f) * 0.01f;
+				*efficiency = curve_0x148.GetOutputValue(percentage * 100.0f) * 0.01f;
+			*other = curve_0x168.GetOutputValue(info.efficiency * 100.0f) * 0.01f;
 			return;
 		}
 		if (civicBuildings->GetStationInfo(occupant->AsPropertyHolder(), 0xca565486, &info.station))
@@ -156,8 +147,8 @@ public:
 			if (!ignoreStrike && IsBuildingOnStrike_006FD970(occupant))
 				*efficiency = percentage * strikeScale_0xdc;
 			else
-				*efficiency = curve_0xe8.GetValue(percentage * 100.0f) * 0.01f;
-			*other = curve_0x108.GetValue(info.efficiency * 100.0f) * 0.01f;
+				*efficiency = curve_0xe8.GetOutputValue(percentage * 100.0f) * 0.01f;
+			*other = curve_0x108.GetOutputValue(info.efficiency * 100.0f) * 0.01f;
 		}
 	}
 	// 0x6FD070 (integrated, not byte-verified here)
@@ -202,8 +193,8 @@ public:
 		}
 	}
 	// 0x6F8F60 (body of submissions/match/006F8F60.cpp, not byte-verified here)
-	int GetPopulationServed_006FD970(cISC4Occupant_006FD970 *occupant, float radius, uint32_t capacity, cSC4ResponseCurve_006FD970 *gradeCurve,
-		cSC4ResponseCurve_006FD970 *ageCurve, cSC4ResponseCurve_006FD970 *distanceCurve, OrdinanceEffectList_006FD970 *effects, cSC4SimGrid_006FD970<uint8_t> *counts,
+	int GetPopulationServed_006FD970(cISC4Occupant_006FD970 *occupant, float radius, uint32_t capacity, cSC4ResponseCurve *gradeCurve,
+		cSC4ResponseCurve *ageCurve, cSC4ResponseCurve *distanceCurve, OrdinanceEffectList_006FD970 *effects, cSC4SimGrid_006FD970<uint8_t> *counts,
 		uint32_t cellCount, std::list<cCell_006FD970> *cells, cSC4SimGrid_006FD970<float> *)
 	{
 		float served = 0.0f;
@@ -227,19 +218,19 @@ public:
 			uint32_t dx = centerX - x;
 			uint32_t dz = centerZ - z;
 			float distance = sqrtf((float)dx * dx + dz * dz) / radius * 100.0f;
-			float distanceFactor = distanceCurve->GetValue(distance) * 0.01f;
+			float distanceFactor = distanceCurve->GetOutputValue(distance) * 0.01f;
 			uint8_t grade = mGrades->GetCellValue(x, z);
-			float gradeFactor = gradeCurve->GetValue(grade) * 0.01f;
+			float gradeFactor = gradeCurve->GetOutputValue(grade) * 0.01f;
 			for (std::list<OrdinanceEffect_006FD970>::iterator effect = effects->begin(), last = effects->end(); effect != last; ++effect)
 			{
-				distanceFactor = effect->distanceCurve.GetValue(distance) * distanceFactor * 0.01f;
-				gradeFactor = effect->gradeCurve.GetValue(grade) * gradeFactor * 0.01f;
+				distanceFactor = effect->distanceCurve.GetOutputValue(distance) * distanceFactor * 0.01f;
+				gradeFactor = effect->gradeCurve.GetOutputValue(grade) * gradeFactor * 0.01f;
 			}
 			for (int age = 0; age < 3; ++age)
 			{
 				float population = mPopulation[age]->GetCellValue(x, z);
 				population = (float)capacityPerCell / counts->GetCellValue(x, z) * population;
-				float ageFactor = ageCurve->GetValue((float)age) * 0.01f;
+				float ageFactor = ageCurve->GetOutputValue((float)age) * 0.01f;
 				served += ageFactor * population * gradeFactor * distanceFactor;
 			}
 			++cell;
@@ -255,11 +246,11 @@ public:
 	char pad_0xd4[8];
 	float strikeScale_0xdc;
 	char pad_0xe0[8];
-	cSC4ResponseCurve_006FD970 curve_0xe8; char pad_0xf8[0x10]; cSC4ResponseCurve_006FD970 curve_0x108;
+	cSC4ResponseCurve curve_0xe8; char pad_0xf8[0x10]; cSC4ResponseCurve curve_0x108;
 	char pad_0x118[0x24];
 	float strikeScale_0x13c;
 	char pad_0x140[8];
-	cSC4ResponseCurve_006FD970 curve_0x148; char pad_0x158[0x10]; cSC4ResponseCurve_006FD970 curve_0x168;
+	cSC4ResponseCurve curve_0x148; char pad_0x158[0x10]; cSC4ResponseCurve curve_0x168;
 	char pad_0x178[0x1c];
 	OrdinanceEffectList_006FD970 mHealthOrdinances;   // +0x194
 	OrdinanceEffectList_006FD970 mSchoolOrdinances;   // +0x198
@@ -274,9 +265,9 @@ void cSC4ResidentialSimulator_006FD970::ComputeOccupantGrade(cISC4Occupant_006FD
 	SC4Percentage_006FD970 capacityEfficiency;
 	SC4Percentage_006FD970 radiusEfficiency;
 	OrdinanceEffectList_006FD970 ordinances;
-	cSC4ResponseCurve_006FD970 gradeCurve;
-	cSC4ResponseCurve_006FD970 ageCurve;
-	cSC4ResponseCurve_006FD970 distanceCurve;
+	cSC4ResponseCurve gradeCurve;
+	cSC4ResponseCurve ageCurve;
+	cSC4ResponseCurve distanceCurve;
 	uint32_t effectId, radiusId, capacityId, strengthId, demandId, servedId, gradeId, staffGradeId;
 	OrdinanceEffectList_006FD970 *allOrdinances;
 	if (isSchool)
@@ -388,7 +379,7 @@ void cSC4ResidentialSimulator_006FD970::ComputeOccupantGrade(cISC4Occupant_006FD
 			distanceCurves.push_back(distanceCurve);
 			for (int i = 0; i < 3; i++)
 			{
-				float ageFactor = ageCurve.GetValue(static_cast<float>(i)) * 0.01f;
+				float ageFactor = ageCurve.GetOutputValue(static_cast<float>(i)) * 0.01f;
 				ApplyEffect_005E48F0_006FD970(mGrades, effects[i], &gradeCurves, position.x, position.z, radius * mRadiusScale, &distanceCurves,
 					grade * ageFactor * strength * strengthFactor, purpose, capacityPerCell, counts, mPopulation[i], context);
 			}

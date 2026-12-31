@@ -3,28 +3,19 @@
 #include <vector>
 #include <hash_map>
 #include <math.h>
+#include "cSC4ResponseCurve.h"
 #pragma intrinsic(sqrt)
 
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
 
 struct cSC4CellRect_00742F60
 {
 	int left, top, right, bottom;
 	bool Intersect(const cSC4CellRect_00742F60 &first, const cSC4CellRect_00742F60 &second);   // 0x48ED90
 };
-class cSC4ResponseCurve_00742F60
-{
-public:
-	float GetOutputValue(float input);                  // 0x5F4250
-private:
-	char pad_0x00[0x10];
-};
 struct tSurfaceCoverInfo_00742F60                                       // how one land texture spreads, per zoom level
 {
 	float strength;
-	cSC4ResponseCurve_00742F60 falloff[5];
+	cSC4ResponseCurve falloff[5];
 	int cellRadius[5];
 	float radius[5];
 };

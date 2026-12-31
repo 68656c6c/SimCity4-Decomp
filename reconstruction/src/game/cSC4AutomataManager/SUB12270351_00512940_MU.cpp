@@ -3,25 +3,15 @@
 #include "cIGZVariant.h"
 #include "SC4Point.h"
 #include "cISCPropertyHolder.h"
+#include "cSC4ResponseCurve.h"
 
 class cISCProperty;
 
-class cSC4ResponseCurve_00512940
-{
-public:
-    cSC4ResponseCurve_00512940();
-    cSC4ResponseCurve_00512940(const cSC4ResponseCurve_00512940 &other);
-    unsigned int SetResponseCurveData(const std::vector<SC4Point<float> > &points);
-    bool SetResponseCurveData(cISCProperty *property);
-private:
-    std::vector<SC4Point<float> > mPoints;
-    int mType;
-};
 
 // One record per automaton group: four rates and the response curve that scales them.
 struct tSpawnRecord_00512940 {
     float rates[4];
-    cSC4ResponseCurve_00512940 curve;
+    cSC4ResponseCurve curve;
     tSpawnRecord_00512940() {
         rates[0] = 0.2f;
         rates[1] = 0.5f;

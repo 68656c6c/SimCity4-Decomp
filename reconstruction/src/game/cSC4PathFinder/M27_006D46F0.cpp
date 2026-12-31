@@ -3,10 +3,7 @@
 #include <hash_map>
 #include <list>
 #include <vector>
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
-typedef short int16_t;
+#include "cSC4ResponseCurve.h"
 
 enum { kReturnToGoal = 2, kKeepStart = 4, kUseBridge = 8, kIgnoreFerries = 0x10 };   // tripFlags
 enum { kNoPath = 0, kPathFound = 1, kOutOfTime = 2 };
@@ -225,11 +222,6 @@ public:
 	float startingCosts[9];                                    // +0xc78, by travel type
 	char pad_0xc9c[0xcf8 - 0xc9c];
 	float heuristicWeight;                                     // +0xcf8
-};
-class cSC4ResponseCurve
-{
-public:
-	float GetResponse(float value);                            // 0x005F4250
 };
 extern cSC4ResponseCurve DAT_00b4b2f0;                             // speed factor by traffic
 extern bool DAT_00b4b100[];                                        // by travel type: traffic slows it down
@@ -473,7 +465,7 @@ int cSC4PathFinder::FindPath()
 								if (DAT_00b4b100[type])
 								{
 									float traffic = (*trafficGrids[network])[nextX][nextZ] * road->trafficScale;
-									cost *= DAT_00b4b2f0.GetResponse(traffic);
+									cost *= DAT_00b4b2f0.GetOutputValue(traffic);
 								}
 								AddTripNode(nextX, nextZ, entrySide, nodeType, cost + road->extraCost, node, costLimits[type], false);
 							}
@@ -517,7 +509,7 @@ int cSC4PathFinder::FindPath()
 							if (DAT_00b4b100[otherType])
 							{
 								float traffic = (*trafficGrids[network])[nextX][nextZ] * road->trafficScale;
-								cost *= DAT_00b4b2f0.GetResponse(traffic);
+								cost *= DAT_00b4b2f0.GetOutputValue(traffic);
 							}
 							AddTripNode(nextX, nextZ, entrySide, otherType, cost + road->extraCost, node, costLimits[otherType], false);
 						}
