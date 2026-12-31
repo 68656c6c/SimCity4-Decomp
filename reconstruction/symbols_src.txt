@@ -39596,3 +39596,4 @@
 00000000 X ?GetPrimaryCell@cSC4PowerLineTool@@QAEHHH@Z  # src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp
 00000000 X ?HasPoleAtCellOf@cSC4PowerLineTool@@QAE_NPAUcISC4PowerPoleOccupant@@@Z  # src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp
 00000000 X ?IsPairSplit@cSC4PowerLineTool@@QAE_NABUcPoleConnection@@@Z  # src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp
+00000000 X ?GetStringWidth@cGZFont@@UAEIPBXI@Z  # src/o1/cGZFont/SUB12311419_00899F71_MU.cpp

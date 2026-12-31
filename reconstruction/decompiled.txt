@@ -41919,3 +41919,4 @@
 00650840 D11 text  # ?DeterminePolePositions@cSC4PowerLineTool@@QAEXXZ  src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp
 00AA9F0C 4 rdata  # __real@ff7fffff  src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp
 00B0C264 4 data  # __real@3f800000  src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp
+00899F71 83 text  # ?GetStringWidth@cGZFont@@UAEIPBXI@Z  src/o1/cGZFont/SUB12311419_00899F71_MU.cpp

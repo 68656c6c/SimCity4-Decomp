@@ -766,6 +766,7 @@
 "/alternatename:?GetColumnHeading@cGZWinGrid@@UAE_NHPAVcIGZString@@@Z=?GetColumnHeading@cGZWinGrid@@UAE_NHAAVcIGZString@@@Z"
 "/alternatename:?GetColumnWidthInternal@cGZWinGrid@@QAEHH@Z=?Method9AD684@cGZWinGrid@@QAEHH@Z"
 "/alternatename:?GetColumnWidthInternal_009AF168@cGZWinGrid_009AF168@@QAEHH@Z=?Method9AD684@cGZWinGrid@@QAEHH@Z"
+"/alternatename:?GetComposedCharLength@@YAIPBXIH@Z=?RZClusterCharLength@@YAIPBDIH@Z"
 "/alternatename:?GetComputerName@cFileVersionInfo_007CF780@@QAE_NPAVcRZString@@PBV2@@Z=?RZGetComputerNameString@@YG_NPAVcRZString@@PBV1@@Z"
 "/alternatename:?GetCondition@cISC4BuildingOccupant@@QAEEXZ=?Do@G320_00424F00@@QAE_NXZ"
 "/alternatename:?GetConnectionCell@cSC4PowerSimulator_006EE960@@AAEXPAVcISC4NeighborConnection@@PAH1@Z=?F@G183_C_006EB280@@QAEXPAUG183_O_006EB280@@PAH1@Z"
@@ -902,4 +903,3 @@
 "/alternatename:?GetDockPosition_0056FD60@cSC4WatercraftManager_0056FD60@@IAE_NPAVcISC4Occupant@@PAUcS3DVector3@@1_N@Z=?GetFrontPoint_0056C990@cSC4WatercraftManager_0056C990@@QAE_NPAVcISC4Occupant@@AAUcS3DVector3@@1_N@Z"
 "/alternatename:?GetDocument@cHTMLDocument@@UAEPBDXZ=?GetAt180@cHtmlThing_009006B4@@QAEPAXXZ"
 "/alternatename:?GetDrawAttributes_005D5D70_005D5D70@D_5D5D70_005D5D70_005D5D70@@$4PPPPPPPM@A@AEHH@Z=?m00801E10@?$vtdO244@$0A@@@$4PPPPPPPM@CEE@AEXXZ"
-"/alternatename:?GetDrawAttributes_005DF880_005DF880@D_5DF880_005DF880_005DF880@@$4PPPPPPPM@A@AEHH@Z=?m00801E10@?$vtdOB8@$0A@@@$4PPPPPPPM@LI@AEXXZ"

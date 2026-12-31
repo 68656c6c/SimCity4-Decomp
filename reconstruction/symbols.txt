@@ -61869,3 +61869,5 @@
 00B207E4 D ?service@?$cGZAllocatorServiceSTLAllocator@U?$_List_node@PAUcISC4Occupant_00720430@@@_STL@@@@0PAVcIGZAllocatorService@@A
 00B207E4 D ?service@?$cGZAllocatorServiceSTLAllocator@U?$_List_node@PAVcISC4Occupant_00545840@@@_STL@@@@0PAVcIGZAllocatorService@@A
 00B207E4 D ?service@?$cGZAllocatorServiceSTLAllocator@U?$_List_node@PAVcISC4Occupant_00723620@@@_STL@@@@0PAVcIGZAllocatorService@@A
+00899BCA F ?GetTextAsUnicode@cGZFont@@QAEXPBXIAAPBGAAIH_N@Z
+00912588 F ?GetComposedCharLength@@YAIPBXIH@Z

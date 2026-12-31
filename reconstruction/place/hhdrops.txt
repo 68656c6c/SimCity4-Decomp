@@ -39263,6 +39263,7 @@ $L6758
 ?GetColumnWidthInternal_009AF168@cGZWinGrid_009AF168@@QAEHH@Z
 ?GetCommandID@cSC4Advice@@UAEHXZ
 ?GetCommandLineText@cRZCmdLine@@UBE_NAAVcIGZString@@@Z
+?GetComposedCharLength@@YAIPBXIH@Z
 ?GetCompressedRecordLength@cGZDBSegmentPackedFile@@UAEIABUcGZPersistResourceKey@@@Z
 ?GetCompressedValue@cGZDBSegmentPackedFile@@QAEIABUcGZPersistResourceKey@@@Z
 ?GetCompressionVersionString@cRZFastCompression3@@UAEXAAVcIGZString@@@Z
@@ -40886,6 +40887,7 @@ $L6758
 ?GetText@cGZFontFace_0089955C@@QAE_NPAVcRZString@@H@Z
 ?GetText@cWin89@@QAE_NPAVcRZString@@@Z
 ?GetTextAlignment@cGZWinSpinner@@UBE_NAAH@Z
+?GetTextAsUnicode@cGZFont@@QAEXPBXIAAPBGAAIH_N@Z
 ?GetTextMessage@cSC4CitySituationAdvice@@UBEPAVcIGZString@@XZ
 ?GetTextService_00417AF0@@YAPAVcIGZTextService_00417AF0@@XZ
 ?GetTextTitle@cSC4Advice@@UBEPAVcIGZString@@XZ

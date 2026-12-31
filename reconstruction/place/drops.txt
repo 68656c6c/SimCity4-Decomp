@@ -50709,6 +50709,7 @@ $L6758
 ?GetCommercialSimulator@cSC4City@@UBEPAVcISC4CommercialSimulator@@XZ
 ?GetCommodityBalance@cSC4RegionalCity_004A7680@@QAENH@Z
 ?GetComplexPieceOrigin@G115O_00619970@@QAE_NPAH0@Z
+?GetComposedCharLength@@YAIPBXIH@Z
 ?GetCompositionFontColor@Obj@@QAE_NHPAI@Z
 ?GetCompressedRecordLength@cGZDBSegmentPackedFile@@UAEIABUcGZPersistResourceKey@@@Z
 ?GetCompressedRoute@cPathFinder_006D7070@@QAEXAAV?$vector@EV?$allocator@E@_STL@@@_STL@@AAI@Z
@@ -53481,6 +53482,7 @@ $L6758
 ?GetStringProperty_004D5E30@@YAXPAVcISCPropertyHolder_004D5E30@@IAAVcRZString@@@Z
 ?GetStringTableService_009A3B67@@YAPAVcIGZStringTableService_009A3B67@@XZ
 ?GetStringVisibleWidth_00899AAB@cGZFont_00899AAB@@UAEKPBXKAAK@Z
+?GetStringWidth@cGZFont@@UAEIPBXI@Z
 ?GetStringWidth_00899AAB@cGZFont_00899AAB@@UAEKPBXK@Z
 ?GetString_00441360@cSC4TutorialTask_00441360@@QAE_NABVcRZString@@PAV2@@Z
 ?GetStrings_00520DF0@@YA_NPAVcIGZLua5Thread_00520DF0@@AAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@H@Z
@@ -53590,6 +53592,7 @@ $L6758
 ?GetText@cWin89@@QAE_NPAVcRZString@@@Z
 ?GetTextAlignment@cGZWinSpinner@@UBE_NAAH@Z
 ?GetTextArea@cGZWinTextEdit@@UAEXAAUcRZRect@@@Z
+?GetTextAsUnicode@cGZFont@@QAEXPBXIAAPBGAAIH_N@Z
 ?GetTextAt@cListsF31@@QAE_NHPAVcIGZString@@@Z
 ?GetTextColor@cGZWinText@@UAE_NAAI@Z
 ?GetTextColor@cGZWinText@@UAE_NHAAI@Z

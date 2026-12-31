@@ -21023,6 +21023,7 @@
 00000000 X ?GetColumnHeading@cGZWinGrid@@UAE_NHPAVcIGZString@@@Z
 00000000 X ?GetColumnWidthInternal@cGZWinGrid@@QAEHH@Z
 00000000 X ?GetColumnWidthInternal_009AF168@cGZWinGrid_009AF168@@QAEHH@Z
+00000000 X ?GetComposedCharLength@@YAIPBXIH@Z
 00000000 X ?GetComputerName@cFileVersionInfo_007CF780@@QAE_NPAVcRZString@@PBV2@@Z
 00000000 X ?GetCondition@cISC4BuildingOccupant@@QAEEXZ
 00000000 X ?GetConnectionCell@cSC4PowerSimulator_006EE960@@AAEXPAVcISC4NeighborConnection@@PAH1@Z
@@ -22369,6 +22370,7 @@
 00000000 X ?GetTerrain_7CD_007CBA90@@YAPAUTerrain_7CD_007CBA90@@XZ
 00000000 X ?GetText@cGZFontFace_0089955C@@QAE_NPAVcRZString@@H@Z
 00000000 X ?GetText@cWin89@@QAE_NPAVcRZString@@@Z
+00000000 X ?GetTextAsUnicode@cGZFont@@QAEXPBXIAAPBGAAIH_N@Z
 00000000 X ?GetTextMessage@cSC4CitySituationAdvice@@UBEPAVcIGZString@@XZ
 00000000 X ?GetTextService_00417AF0@@YAPAVcIGZTextService_00417AF0@@XZ
 00000000 X ?GetTextTitle@cSC4Advice@@UBEPAVcIGZString@@XZ

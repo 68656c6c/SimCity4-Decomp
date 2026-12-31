@@ -4683,6 +4683,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00899665	1	noratheexplora	Claude Opus 5.6	match	00899665	file	SUB12301000_00899665_MU.cpp		
 00899AAB	1	noratheexplora	Claude Opus 5.6	match	00899AAB	file	SUB12271609_00899AAB_MU.cpp		
 00899BCA	1	noratheexplora		match	00899BCA	file	SUB12150703_00899BCA_MU.cpp		
+00899F71	1	68656c6c	claude-opus-5-6	match	00899F71	file	SUB12311419_00899F71_MU.cpp		2271c99140d1
 0089A35B	1	noratheexplora	Claude Opus 5.6	merge	0089A35B	line	TextFont2.cpp		
 0089A92B	1	noratheexplora	claude-opus-5-5	match	0089A92B	file	SUB12121952_0089A92B_MU.cpp		
 0089AA77	1	noratheexplora	Claude Opus 5.5	match	0089AA77	file	SUB12192322_0089AA77_MU.cpp		
