@@ -4564,9 +4564,9 @@ $L6758
 ??0cSC4CellRegion_00444480@@QAE@ABUcCellRect_00444480@@_N@Z
 ??0cSC4CellRegion_004C1740@@QAE@ABU?$SC4Rect_004C1740@H@@_N@Z
 ??0cSC4CellRegion_005796E0@@QAE@PBUtCellRect@@H@Z
-??0cSC4CellRegion_005C5380@@QAE@ABU?$SC4Rect_005C5380@H@@_N@Z
+??0cSC4CellRegion_005C5380@@QAE@ABU?$SC4Rect@H@@_N@Z
 ??0cSC4CellRegion_006BBD60@@QAE@ABV0@@Z
-??0cSC4CellRegion_0073FE70@@QAE@ABU?$SC4Rect_0073FE70@H@@_N@Z
+??0cSC4CellRegion_0073FE70@@QAE@ABU?$SC4Rect@H@@_N@Z
 ??0cSC4CompressedRouteReader@@QAE@PBX@Z
 ??0cSC4CompressedRouteReader_0060C0A0@@QAE@ABV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z
 ??0cSC4CreditsWinProc_0076B110@@QAE@XZ
@@ -18327,7 +18327,7 @@ $L6758
 ?AddQuad@cSC4TriangleParticlesEffect_005A9E10@@QAEXPBUcS3DVector3_005A9E10@@PBUcS3DVector2_005A9E10@@IE@Z
 ?AddRadiusEffect_005e4130_0068BB30@@YAXHHHMMMMH@Z
 ?AddRadiusEffect_006B5F20@@YAXPAV?$vector@V?$vector@FV?$allocator@F@_STL@@@_STL@@V?$allocator@V?$vector@FV?$allocator@F@_STL@@@_STL@@@2@@_STL@@HHHHMMM@Z
-?AddRect@cSC4CellRegion_005C5380@@QAEXABU?$SC4Rect_005C5380@H@@_N@Z
+?AddRect@cSC4CellRegion_005C5380@@QAEXABU?$SC4Rect@H@@_N@Z
 ?AddRef@?$cSC4SimGrid_0071E7E0@E$0EJLJOGAC@@@UAEIXZ
 ?AddRef@?$cSC4SimGrid_0071E7E0@I$0EJLJOGAG@@@UAEIXZ
 ?AddRef@?$cSC4SimGrid_0071E7E0@M$0EJLJOGAK@@@UAEIXZ
@@ -21903,7 +21903,7 @@ $L6758
 ?ComputeGlobalMultiplier@A8Sim_006AFA60@@QAEMXZ
 ?ComputeKernel@@YAXMMPAM0P6ANN@ZM@Z
 ?ComputeMax@G14f_Terrain@@QAEXHPAUG14f_Rect@@PAUG14f_Pt@@1PAUG14f_Vec@@H@Z
-?ComputeMaxHeightsForEdgeVertices_0074D010@cSTETerrain_0074D010@@AAEXHABU?$SC4Rect_0074D010@H@@PAVcISC4RegionalCity@@AAV?$map@HMU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHM@_STL@@@2@@_STL@@@Z
+?ComputeMaxHeightsForEdgeVertices_0074D010@cSTETerrain_0074D010@@AAEXHABU?$SC4Rect@H@@PAVcISC4RegionalCity@@AAV?$map@HMU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHM@_STL@@@2@@_STL@@@Z
 ?ComputeMinAndMaxAltitudeForTerrainRedisplay@cSTETerrain_00749850@@QAEXPBUcRZRect@@PAM1@Z
 ?ComputeOccupantGrade@cSC4ResidentialSimulator_006FF520@@QAEXPAVcISC4Occupant_006FF520@@PAVcSC4ByteGrid_006FF520@@IPAVcGradeMap_006FF520@@PBHM_NPAH@Z
 ?ComputeParticleTransform@cSC4ModelBasedParticlesEffect_005AE6E0@@QAEXPAUtModelParticle_005AE6E0@@MMPAUcS3DVector3_005AE6E0@@AAUcS3DTransform@@@Z
@@ -39293,7 +39293,7 @@ $L6758
 ?GetCitySerialNumber@cSC4City@@UBEIXZ
 ?GetCitySituationManager@cSC4City@@UBEPAXXZ
 ?GetCityVertRect_0074A470@cSTETerrain_0074A470@@QAEXPAUcRZRect@@@Z
-?GetCityVertexRect_0074D010@@YAXPAVcISC4RegionalCity@@PAU?$SC4Rect_0074D010@H@@@Z
+?GetCityVertexRect_0074D010@@YAXPAVcISC4RegionalCity@@PAU?$SC4Rect@H@@@Z
 ?GetCityWidthFromOrthoView_007CBE40@@YAMMH@Z
 ?GetClassID680890@@YAIXZ
 ?GetClassID793070@@YAIXZ
@@ -40614,7 +40614,7 @@ $L6758
 ?GetProperty_006D0E50@@YA_NPAVcISCPropertyHolder_006D0E50@@IPAM@Z
 ?GetProperty_006EFB70@@YA_NPAVcISCPropertyHolder_006EFB70@@IPAH@Z
 ?GetPtr@cSndMessage129@@UBEPAXXZ
-?GetQuadrantsOfScreenRect@SC4QuadGrid_007C6830@@QAEHABUSC4Rect_007C6830@@PAPAUSC4QuadGridQuadrant_007C6830@@AAH@Z
+?GetQuadrantsOfScreenRect@SC4QuadGrid_007C6830@@QAEHABU?$SC4Rect@M@@PAPAUSC4QuadGridQuadrant_007C6830@@AAH@Z
 ?GetQuery@cRZURL_0081B160@@QAEABVcRZString@@XZ
 ?GetQuery@cRZURL_00823A90@@QAEABVcRZString@@XZ
 ?GetR@cGZCanvasW32@@UAEHXZ
@@ -41198,7 +41198,7 @@ $L6758
 ?GetViewport@cGDriver@nSGLDX7@@UAEXQAH@Z
 ?GetViewport@cGDriver@nSGLGL@@UAEXQAH@Z
 ?GetViewport@cNullDevice7@nSGLDX7@@UAGJI@Z
-?GetViewportRayContainerRect_007C6830@cSC43DRender_007C6830@@QAEXHHAAUSC4Rect_007C6830@@@Z
+?GetViewportRayContainerRect_007C6830@cSC43DRender_007C6830@@QAEXHHAAU?$SC4Rect@M@@@Z
 ?GetViewportSize@cSC4CameraControl@@QAEXPAH0@Z
 ?GetViewportSize@cSC4CameraControl_007F83F0@@QAEXPAH0@Z
 ?GetVisibleColumnAndRowCount@cGZWinGrid@@UAE_NPAM0@Z
@@ -46028,7 +46028,7 @@ $L6758
 ?PlaceIntersection@cSC4NetworkTool_0062D450@@QAE_NHHI_N@Z
 ?PlaceIntersection@cSC4NetworkTool_00661260@@QAE_NHHI_N@Z
 ?PlaceLeadVehicle_00607890@G1519NCC_00607890_00607890@@QAEXPAV?$list@PAUG1519Ob_00607890_00607890@@V?$allocator@PAUG1519Ob_00607890_00607890@@@_STL@@@_STL@@PAUG1519Ob_00607890_00607890@@PAH_N@Z
-?PlaceLot@cSC4ViewInputControlPlaceLot_005C5380@@QAE_NABUcS3DVector3@@H_NAAU?$SC4Rect_005C5380@H@@@Z
+?PlaceLot@cSC4ViewInputControlPlaceLot_005C5380@@QAE_NABUcS3DVector3@@H_NAAU?$SC4Rect@H@@@Z
 ?PlaceLot_004C3120@PlaceLotCtl_004C3120@@QAE_NPAMHHPAH@Z
 ?PlaceModel_007A1390@cSC4WinMapView_007A1390@@AAEXPAUcPlacedModel_007A1390@@@Z
 ?PlaceParticleEffect_00575DE0@cSC4DisasterInstanceEarthquake_00575DE0@@QAEXPAVcISTEEffect_00575DE0@@ABUcS3DVector2_00575DE0@@@Z
@@ -49710,7 +49710,7 @@ $L6758
 ?Replace@cSCLua@@UAEXH@Z
 ?ReplaceDecimalPoint_009E5940@@YAXPAD0D@Z
 ?ReplaceLot_006E9BD0@cSC4PortDeveloper_006E9BD0@@QAE_NPAVcPortLot_006E9BD0@@H@Z
-?ReplaceWire_006522F0@cSC4PowerLineTool_006522F0@@QAEXUSC4Rect_006522F0@@HHHAAV?$vector@UtCell_006522F0@@V?$allocator@UtCell_006522F0@@@_STL@@@_STL@@PAVcISC4PowerPole_006522F0@@2@Z
+?ReplaceWire_006522F0@cSC4PowerLineTool_006522F0@@QAEXU?$SC4Rect@H@@HHHAAV?$vector@UtCell_006522F0@@V?$allocator@UtCell_006522F0@@@_STL@@@_STL@@PAVcISC4PowerPole_006522F0@@2@Z
 ?Replace_775B50@Str_775BE0_00775BE0@@QAEAAU1@IIABU1@@Z
 ?Reply_00812AA0@Ftp_00812AA0@@QAEDPAHPAD@Z
 ?ReportException@cGZFramework@@UAEXPBD@Z
@@ -49884,7 +49884,7 @@ $L6758
 ?ResetTransparency@SC4DrawContext_00750CF0@@QAEXXZ
 ?ResetTransparency@SC4DrawContext_007FEA90@@QAEXXZ
 ?ResetWaterToSeaLevel@cSTESurfaceWater_00746AD0@@QAEXABUcRZRect@@@Z
-?ResetWaterToSeaLevel_0073FE70@cSTESurfaceWater_0073FE70@@QAEXABU?$SC4Rect_0073FE70@H@@@Z
+?ResetWaterToSeaLevel_0073FE70@cSTESurfaceWater_0073FE70@@QAEXABU?$SC4Rect@H@@@Z
 ?ResetWireBits_006EE960@cSC4PowerSimulator_006EE960@@AAEXPBUcCellRect@@@Z
 ?Reset_0048CC30_0048CC90@G166W_Obj_0048CC90_0048CC90@@QAEXXZ
 ?Reset_005FB2D0@G87_H_004DA9B0@@QAEXH@Z
@@ -52167,7 +52167,7 @@ $L6758
 ?SetVolume@cHitTrackPlayer@@UAE_NI@Z
 ?SetW@cGZWin@@UAEXH@Z
 ?SetW@cGZWin_007BE4E0@@UAEXH@Z
-?SetWaterColorUpdateRect_00756B00@cSTETerrainView3D_00756B00@@QAEXPBUSC4Rect_00756B00@@@Z
+?SetWaterColorUpdateRect_00756B00@cSTETerrainView3D_00756B00@@QAEXPBU?$SC4Rect@H@@@Z
 ?SetWinEn_00565160@@YADPAXH_N@Z
 ?SetWinVis_00565160@@YA_NPAXI_N1@Z
 ?SetWindow@cMainMenuWinProc_007EDEB0@@QAEXPAVcIGZWinGen_007EDEB0@@@Z
@@ -54034,8 +54034,8 @@ $L6758
 ?UninitializedFillN_00464C20@@YAPANPANIABN@Z
 ?Union@G173_R_007566C0_007566C0@@QAEXPBU1@0@Z
 ?Union@R86_006EB230_006EB230@@QAEXPBU1@0@Z
-?Union@SC4Rect_00756080@@QAEXPBU1@0@Z
 ?Union@cRZRect@@QAEXABU1@0@Z
+?UnionRect@?$SC4Rect@H@@QAEXABU1@0@Z
 ?Union_004665C0@G229D_Rect@@QAEXPBU1@0@Z
 ?Union_004665C0@G229D_Rect_00755F30@@QAEXPBU1@0@Z
 ?Union_004665C0@G229D_Rect_00756000@@QAEXPBU1@0@Z

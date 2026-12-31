@@ -2,19 +2,19 @@
 <title>Structural issues by kind</title>
 <text x='318' y='26' fill='#8b949e' text-anchor='end'>Types declared again instead of shared</text>
 <rect x='330' y='12' width='380.0' height='18' rx='3' fill='#e8963a'/>
-<text x='718.0' y='26' fill='#8b949e' font-weight='600'>35,039 (77%)</text>
+<text x='718.0' y='26' fill='#8b949e' font-weight='600'>35,020 (77%)</text>
 <text x='318' y='54' fill='#8b949e' text-anchor='end'>Memory reached by offset or address</text>
-<rect x='330' y='40' width='40.1' height='18' rx='3' fill='#e8963a'/>
-<text x='378.1' y='54' fill='#8b949e' font-weight='600'>3,701 (8%)</text>
+<rect x='330' y='40' width='40.2' height='18' rx='3' fill='#e8963a'/>
+<text x='378.2' y='54' fill='#8b949e' font-weight='600'>3,701 (8%)</text>
 <text x='318' y='82' fill='#8b949e' text-anchor='end'>Objects and virtual calls built by hand</text>
 <rect x='330' y='68' width='36.9' height='18' rx='3' fill='#e8963a'/>
 <text x='374.9' y='82' fill='#8b949e' font-weight='600'>3,405 (7%)</text>
 <text x='318' y='110' fill='#8b949e' text-anchor='end'>Placeholder members and virtual functions</text>
-<rect x='330' y='96' width='19.9' height='18' rx='3' fill='#e8963a'/>
-<text x='357.9' y='110' fill='#8b949e' font-weight='600'>1,839 (4%)</text>
+<rect x='330' y='96' width='20.0' height='18' rx='3' fill='#e8963a'/>
+<text x='358.0' y='110' fill='#8b949e' font-weight='600'>1,839 (4%)</text>
 <text x='318' y='138' fill='#8b949e' text-anchor='end'>Code that only steers the compiler</text>
-<rect x='330' y='124' width='13.9' height='18' rx='3' fill='#e8963a'/>
-<text x='351.9' y='138' fill='#8b949e' font-weight='600'>1,286 (3%)</text>
+<rect x='330' y='124' width='14.0' height='18' rx='3' fill='#e8963a'/>
+<text x='352.0' y='138' fill='#8b949e' font-weight='600'>1,286 (3%)</text>
 <text x='318' y='166' fill='#8b949e' text-anchor='end'>Leftovers of our tools: notes, generated names</text>
 <rect x='330' y='152' width='5.3' height='18' rx='3' fill='#e8963a'/>
 <text x='343.3' y='166' fill='#8b949e' font-weight='600'>487 (1%)</text>

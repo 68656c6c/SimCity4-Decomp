@@ -226,7 +226,7 @@
 "/alternatename:?AddQuad@cSC4TriangleParticlesEffect_005A9E10@@QAEXPBUcS3DVector3_005A9E10@@PBUcS3DVector2_005A9E10@@IE@Z=?AddQuad@cSC4TriangleParticlesEffect_005A9150@@QAEXPBUcS3DVector3@@PBUcS3DVector2_005A9150@@IE@Z"
 "/alternatename:?AddRadiusEffect_005e4130_0068BB30@@YAXHHHMMMMH@Z=?FUN_005e3d80_005E4130_005E4130@@YAXPAUGrid_005E4130_005E4130@@HHHHMMM@Z"
 "/alternatename:?AddRadiusEffect_006B5F20@@YAXPAV?$vector@V?$vector@FV?$allocator@F@_STL@@@_STL@@V?$allocator@V?$vector@FV?$allocator@F@_STL@@@_STL@@@2@@_STL@@HHHHMMM@Z=?FUN_005e4500_005E4500@@YAXPAUGrid_s005E4500_005E4500@@HHHHMMM@Z"
-"/alternatename:?AddRect@cSC4CellRegion_005C5380@@QAEXABU?$SC4Rect_005C5380@H@@_N@Z=?AddRect@cSC4CellRegion_005C5140@@QAEXABUcCellRect@@_N@Z"
+"/alternatename:?AddRect@cSC4CellRegion_005C5380@@QAEXABU?$SC4Rect@H@@_N@Z=?AddRect@cSC4CellRegion_005C5140@@QAEXABUcCellRect@@_N@Z"
 "/alternatename:?AddRef@?$cSC4SimGrid_0071E7E0@E$0EJLJOGAC@@@UAEIXZ=?AddRef@cClass2AA17957_A93A88@@QAEIXZ"
 "/alternatename:?AddRef@?$cSC4SimGrid_0071E7E0@I$0EJLJOGAG@@@UAEIXZ=?AddRef@cClass2AA17957_A93A88@@QAEIXZ"
 "/alternatename:?AddRef@?$cSC4SimGrid_0071E7E0@M$0EJLJOGAK@@@UAEIXZ=?AddRef@cClass2AA17957_A93A88@@QAEIXZ"

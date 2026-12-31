@@ -9,14 +9,9 @@
 #include "cISC4NetworkManager.h"
 #include "cISC4NetworkTool.h"
 #include "cISC4NetworkToolUI.h"
+#include "SC4Rect.h"
 
-template <class T> struct SC4Rect_005C5380
-{
-	SC4Rect_005C5380() {}
-	SC4Rect_005C5380(const T &l, const T &t, const T &r, const T &b) : left(l), top(t), right(r), bottom(b) {}
-	T left, top, right, bottom;
-};
-typedef SC4Rect_005C5380<int32_t> tCellRect_005C5380;
+typedef SC4Rect<int32_t> tCellRect_005C5380;
 template <class T> struct SC4Point_005C5380
 {
 	SC4Point_005C5380(const T &ax, const T &az) : x(ax), z(az) {}

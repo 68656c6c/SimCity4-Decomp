@@ -617,7 +617,7 @@
 "/alternatename:?GetCitySerialNumber@cSC4City@@UBEIXZ=?GetStyle@cGZWinPanel@@UAEIXZ"
 "/alternatename:?GetCitySituationManager@cSC4City@@UBEPAXXZ=?d26G_00505100@@YIIPAD@Z"
 "/alternatename:?GetCityVertRect_0074A470@cSTETerrain_0074A470@@QAEXPAUcRZRect@@@Z=?FUN_00741660@@YIXHHPAI@Z"
-"/alternatename:?GetCityVertexRect_0074D010@@YAXPAVcISC4RegionalCity@@PAU?$SC4Rect_0074D010@H@@@Z=?G132K_Rect@@YAXPAUG132K_T_007420F0@@PAH@Z"
+"/alternatename:?GetCityVertexRect_0074D010@@YAXPAVcISC4RegionalCity@@PAU?$SC4Rect@H@@@Z=?G132K_Rect@@YAXPAUG132K_T_007420F0@@PAH@Z"
 "/alternatename:?GetCityWidthFromOrthoView_007CBE40@@YAMMH@Z=?G226_Extent_007F8300_007F8300@@YAMMH@Z"
 "/alternatename:?GetClassID680890@@YAIXZ=?FUN_00680890@@YAIXZ"
 "/alternatename:?GetClassID793070@@YAIXZ=?FUN_00793070@@YAIXZ"

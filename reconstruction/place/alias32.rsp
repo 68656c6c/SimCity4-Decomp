@@ -79,7 +79,7 @@
 "/alternatename:?PlaceIntersection@cSC4NetworkTool_0062D450@@QAE_NHHI_N@Z=?InsertIsolatedHighwayIntersection@cSC4NetworkTool_0062CD50@@QAE_NHHI_N@Z"
 "/alternatename:?PlaceIntersection@cSC4NetworkTool_00661260@@QAE_NHHI_N@Z=?InsertIsolatedHighwayIntersection@cSC4NetworkTool_0062CD50@@QAE_NHHI_N@Z"
 "/alternatename:?PlaceLeadVehicle_00607890@G1519NCC_00607890_00607890@@QAEXPAV?$list@PAUG1519Ob_00607890_00607890@@V?$allocator@PAUG1519Ob_00607890_00607890@@@_STL@@@_STL@@PAUG1519Ob_00607890_00607890@@PAH_N@Z=?PlaceLeadVehicle@cSC4NetworkConstructionCrew@@QAEXABV?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@PAVcISC4NetworkOccupant@@PAUsVehicleRecord@@_N@Z"
-"/alternatename:?PlaceLot@cSC4ViewInputControlPlaceLot_005C5380@@QAE_NABUcS3DVector3@@H_NAAU?$SC4Rect_005C5380@H@@@Z=?PlaceLot@cSC4ViewInputControlPlaceLot_004C1740@@QAE_NABUcS3DVector3_004C1740@@H_NAAU?$SC4Rect_004C1740@H@@@Z"
+"/alternatename:?PlaceLot@cSC4ViewInputControlPlaceLot_005C5380@@QAE_NABUcS3DVector3@@H_NAAU?$SC4Rect@H@@@Z=?PlaceLot@cSC4ViewInputControlPlaceLot_004C1740@@QAE_NABUcS3DVector3_004C1740@@H_NAAU?$SC4Rect_004C1740@H@@@Z"
 "/alternatename:?PlaceLot_004C3120@PlaceLotCtl_004C3120@@QAE_NPAMHHPAH@Z=?PlaceLot@cSC4ViewInputControlPlaceLot_004C1740@@QAE_NABUcS3DVector3_004C1740@@H_NAAU?$SC4Rect_004C1740@H@@@Z"
 "/alternatename:?PlaceModel_007A1390@cSC4WinMapView_007A1390@@AAEXPAUcPlacedModel_007A1390@@@Z=?PlaceModel@cModelPlacer_0079F620@@QAEXPAUcPlacedModel_0079F620@@@Z"
 "/alternatename:?PlaceParticleEffect_00575DE0@cSC4DisasterInstanceEarthquake_00575DE0@@QAEXPAVcISTEEffect_00575DE0@@ABUcS3DVector2_00575DE0@@@Z=?Place@K8Dis_00575B70@@QAEXPAUK8Eff_00575B70@@PAUK8Pt_00575B70@@@Z"

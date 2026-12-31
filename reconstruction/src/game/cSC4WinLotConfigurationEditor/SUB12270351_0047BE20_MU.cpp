@@ -1,14 +1,9 @@
+#include "SC4Rect.h"
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 typedef int int32_t;
 
-template <class T> struct SC4Rect_0047BE20
-{
-	SC4Rect_0047BE20() {}
-	SC4Rect_0047BE20(const T &l, const T &t, const T &r, const T &b) : left(l), top(t), right(r), bottom(b) {}
-	T left, top, right, bottom;
-};
-typedef SC4Rect_0047BE20<int32_t> tCellRect_0047BE20;
+typedef SC4Rect<int32_t> tCellRect_0047BE20;
 
 class cRZCellMapBool_0047BE20
 {

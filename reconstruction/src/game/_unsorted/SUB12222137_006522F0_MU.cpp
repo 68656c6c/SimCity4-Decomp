@@ -4,9 +4,9 @@
 #include "cS3DVector3.h"
 #include "cISC4Occupant.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "SC4Rect.h"
 
 struct tCell_006522F0 { int x, z; };
-struct SC4Rect_006522F0 { int left, top, right, bottom; };
 typedef std::vector<tCell_006522F0> tCellPath_006522F0;
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList_006522F0;
@@ -69,15 +69,15 @@ class cSC4PowerLineTool_006522F0
 public:
 	virtual void vfn_0x00_006522F0(); virtual void vfn_0x04_006522F0(); virtual void vfn_0x08_006522F0(); virtual void vfn_0x0c_006522F0(); virtual void vfn_0x10_006522F0(); virtual void vfn_0x14_006522F0();
 	virtual void vfn_0x18_006522F0(); virtual void vfn_0x1c_006522F0(); virtual void vfn_0x20_006522F0(); virtual void vfn_0x24_006522F0();
-	virtual void UpdateOnZoneChange(SC4Rect_006522F0 area, uint32_t zoneType); // +0x28
-	void ReplaceWire_006522F0(SC4Rect_006522F0 area, int start, int end, int step, tCellPath_006522F0 &path, cISC4PowerPole_006522F0 *from, cISC4PowerPole_006522F0 *to);   // 0x006520C0
+	virtual void UpdateOnZoneChange(SC4Rect<int32_t> area, uint32_t zoneType); // +0x28
+	void ReplaceWire_006522F0(SC4Rect<int32_t> area, int start, int end, int step, tCellPath_006522F0 &path, cISC4PowerPole_006522F0 *from, cISC4PowerPole_006522F0 *to);   // 0x006520C0
 
 	char pad_0x04[0x50 - 4];
 	bool field_0x50;
 };
 
 #pragma code_seg(".text$006522F0")
-void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect_006522F0 area, uint32_t zoneType)
+void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect<int32_t> area, uint32_t zoneType)
 {
 	if (zoneType == 0)
 		return;

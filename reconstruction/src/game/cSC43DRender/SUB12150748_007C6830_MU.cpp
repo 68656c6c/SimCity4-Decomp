@@ -6,6 +6,7 @@
 #include "cISC4OccupantFilter.h"
 #include "gzcom.h"
 #include "cS3DVector3.h"
+#include "SC4Rect.h"
 
 struct cS3DVector3T_007C6830 { float x, y, z; cS3DVector3T_007C6830(const cS3DVector3 &v) : x(v.x), y(v.y), z(v.z) {} };
 struct cSC4PickContext {
@@ -28,9 +29,8 @@ struct SC4QuadGridQuadrant_007C6830 {
     SC4QuadGridElement_007C6830 **begin;
     SC4QuadGridElement_007C6830 **end;
 };
-struct SC4Rect_007C6830 { float x1, y1, x2, y2; };
 struct SC4QuadGrid_007C6830 {
-    int GetQuadrantsOfScreenRect(const SC4Rect_007C6830 &rect, SC4QuadGridQuadrant_007C6830 **quads, int &count);
+    int GetQuadrantsOfScreenRect(const SC4Rect<float> &rect, SC4QuadGridQuadrant_007C6830 **quads, int &count);
 };
 struct cISC4BackgroundObject_007C6830 {
     virtual void vfn_0x0_007C6830();
@@ -43,7 +43,7 @@ struct cISC4BackgroundObject_007C6830 {
 class cSC43DRender_007C6830 {
 public:
     virtual bool Pick(int x, int y, const float *origin, const float *direction, cISC4OccupantFilter *filter, cIS3DModelInstance *&result);
-    void GetViewportRayContainerRect_007C6830(int x, int y, SC4Rect_007C6830 &rect);
+    void GetViewportRayContainerRect_007C6830(int x, int y, SC4Rect<float> &rect);
 
     char pad_0x4[0x114 - 4];
     void *viewUtilities_;
@@ -75,7 +75,7 @@ bool cSC43DRender_007C6830::Pick(int x, int y, const float *origin, const float 
     info.distance = FLT_MAX;
     candidates_.clear();
 
-    SC4Rect_007C6830 rect;
+    SC4Rect<float> rect;
     GetViewportRayContainerRect_007C6830(x, y, rect);
     if (quadGrid_) {
         SC4QuadGridQuadrant_007C6830 *quads[6];

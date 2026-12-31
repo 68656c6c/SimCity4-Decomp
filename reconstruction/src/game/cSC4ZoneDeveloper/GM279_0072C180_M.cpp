@@ -4,19 +4,13 @@
 #include "cISC4LotManager.h"
 #include "cISC4ZoneDeveloper.h"
 #include "cISC4ZoneManager.h"
+#include "SC4Rect.h"
 
 template <class T> struct SC4Point
 {
 	T x, y;
 	SC4Point() {}
 	SC4Point(T x_, T y_) : x(x_), y(y_) {}
-};
-template <class T> struct SC4Rect
-{
-	T left, top, right, bottom;
-	SC4Rect() {}
-	SC4Rect(T left_, T top_, T right_, T bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	bool Contains(T x, T y) const { return x >= left && y >= top && x <= right && y <= bottom; }
 };
 // one bit for each cell
 class cCellBitMap

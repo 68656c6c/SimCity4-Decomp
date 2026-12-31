@@ -5,6 +5,7 @@
 #include "cRZAutoRefCount.h"
 #include "cISC4City.h"
 #include "cISC4EffectsManager.h"
+#include "SC4Rect.h"
 
 struct cSC4Cell_0052C4E0
 {
@@ -15,13 +16,6 @@ struct cSC4Cell_0052C4E0
 };
 inline bool operator==(const cSC4Cell_0052C4E0 &a, const cSC4Cell_0052C4E0 &b) { return a.x == b.x && a.z == b.z; }
 struct tCellHash_0052C4E0 { size_t operator()(const cSC4Cell_0052C4E0 &cell) const { return (static_cast<uint32_t>(cell.z) << 16) | cell.x; } };
-
-template <class T> struct SC4Rect_0052C4E0
-{
-	SC4Rect_0052C4E0() {}
-	template <class U> SC4Rect_0052C4E0(const SC4Rect_0052C4E0<U> &other) : left((T)other.left), top((T)other.top), right((T)other.right), bottom((T)other.bottom) {}
-	T left, top, right, bottom;
-};
 
 class cISTETerrainDecal_0052C4E0
 {
@@ -38,7 +32,7 @@ public:
 	virtual void vfn_0x24_0052C4E0() = 0;
 	virtual void vfn_0x28_0052C4E0() = 0;
 	virtual void vfn_0x2c_0052C4E0() = 0;
-	virtual void vfn_0x30(int, const SC4Rect_0052C4E0<float> &area, int) = 0;
+	virtual void vfn_0x30(int, const SC4Rect<float> &area, int) = 0;
 };
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
@@ -90,7 +84,7 @@ public:
 	virtual void vfn_0x94_0052C4E0() = 0;
 	virtual void vfn_0x98_0052C4E0() = 0;
 	virtual void vfn_0x9c_0052C4E0() = 0;
-	virtual const SC4Rect_0052C4E0<uint16_t> *GetTargetArea() = 0;
+	virtual const SC4Rect<uint16_t> *GetTargetArea() = 0;
 	virtual const tCellList_0052C4E0 &GetTargetCells() = 0;
 };
 
@@ -136,7 +130,7 @@ bool cSC4CitySituationManager_0052C4E0::RebuildTargetCoverage()
 			break;
 		case 4:
 			{
-				SC4Rect_0052C4E0<uint16_t> area = *situation->GetTargetArea();
+				SC4Rect<uint16_t> area = *situation->GetTargetArea();
 				for (uint16_t x = area.left; x <= area.right; ++x)
 					for (uint16_t z = area.top; z <= area.bottom; ++z)
 						coverageCells.insert(cSC4Cell_0052C4E0(x, z));
@@ -174,7 +168,7 @@ bool cSC4CitySituationManager_0052C4E0::RebuildTargetCoverage()
 			{
 				cRZAutoRefCount<cISTETerrainDecal_0052C4E0> decal;
 				tCellSet_0052C4E0::iterator it = coverageCells.begin();
-				SC4Rect_0052C4E0<long> bounds;
+				SC4Rect<long> bounds;
 				bounds.left = bounds.right = it->x;
 				bounds.top = bounds.bottom = it->z;
 				for (it = coverageCells.begin(); it != coverageCells.end(); ++it)
@@ -186,7 +180,7 @@ bool cSC4CitySituationManager_0052C4E0::RebuildTargetCoverage()
 					uint32_t textureId = situation->GetTargetType() == 6 ? gAreaTargetDecalId_0052C4E0 : gTargetDecalId_0052C4E0;
 					if (factory->CreateVisualEffect(reinterpret_cast<const char *>(textureId), reinterpret_cast<cISC4VisualEffect **>(decal.AsPPVoid())))
 					{
-						SC4Rect_0052C4E0<int> cellArea;
+						SC4Rect<int> cellArea;
 						cellArea.left = it->x;
 						cellArea.right = cellArea.left + 1;
 						cellArea.top = it->z;

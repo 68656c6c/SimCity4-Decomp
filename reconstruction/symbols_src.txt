@@ -31973,7 +31973,7 @@
 00000000 X ?Parse@cBridgeSpecializationParser_00643580@@QAE_NPBDH@Z  # src/game/anonymous_namespace/SUB12222137_00643580_MU.cpp
 00000000 X ?Pick@cSC4PowerLineOccupant_0064A870@@UAE_NPAUcPickRay_0064A870@@@Z  # src/game/_unsorted/SUB12222137_0064A870_MU.cpp
 00000000 X ?ComputePolePosition@cSC4PowerLineTool_0064EFE0@@QAEXHHAAUcS3DVector3@@@Z  # src/game/cSC4PowerLineTool/SUB12222137_0064EFE0_MU.cpp
-00000000 X ?UpdateOnZoneChange@cSC4PowerLineTool_006522F0@@UAEXUSC4Rect_006522F0@@I@Z  # src/game/_unsorted/SUB12222137_006522F0_MU.cpp
+00000000 X ?UpdateOnZoneChange@cSC4PowerLineTool_006522F0@@UAEXU?$SC4Rect@H@@I@Z  # src/game/_unsorted/SUB12222137_006522F0_MU.cpp
 00000000 X ?OnKeyDown@cSC4ViewInputControlNetworkIntxTool_00660E60@@QAE_NII@Z  # src/game/cSC4ViewInputControlNetworkIntxTool/SUB12222137_00660E80_MU.cpp
 00000000 X ??_C@_04NCFJPIH@_red?$AA@  # src/game/cSC4ViewInputControlNetworkIntxTool/SUB12222137_00661260_MU.cpp
 00000000 X ??_C@_0CM@HINCKGFM@?$CD?$CD?5Intersection?5placement?5string@  # src/game/cSC4ViewInputControlNetworkIntxTool/SUB12222137_00661260_MU.cpp
@@ -34063,7 +34063,7 @@
 00000000 X ?SetLocked@cCellGrid_00741F90@@QAEXPAUcCellRect@@_N@Z  # src/game/cSTETerrain/SUB12270351_00741F90_MU.cpp
 00000000 X ?GetLerpedNormal@cSTETerrain_00742CF0@@QAEXMMAAUcS3DVector3@@@Z  # src/game/cSTETerrain/SUB12270351_00742CF0_MU.cpp
 00000000 X ?vfn_0x114@cSTETerrain_00743460@@UAEXHHPBU?$SC4Point_00743460@H@@0H@Z  # src/game/cSTETerrain/SUB12270351_00743460_MU.cpp
-00000000 X ?GetEdgeSharedWithNeighboringCity_007438C0@@YA_NABU?$SC4Rect_007438C0@H@@0AAU?$SC4Point_007438C0@H@@1@Z  # src/game/cSTETerrain/SUB12270351_007438C0_MU.cpp
+00000000 X ?GetEdgeSharedWithNeighboringCity_007438C0@@YA_NABU?$SC4Rect@H@@0AAU?$SC4Point_007438C0@H@@1@Z  # src/game/cSTETerrain/SUB12270351_007438C0_MU.cpp
 00000000 X ?SmoothenMarkedRegion@cSTETerrain_00745020@@QAEXPBUcRZRect@@HG@Z  # src/game/cSTETerrain/SUB12270351_00745020_MU.cpp
 00000000 X ?StartFlood@cSTETerrain_00747510@@QAE_NMMM@Z  # src/game/cSTETerrain/SUB12270351_00747510_MU.cpp
 00000000 X ??A?$hash_map@IUcSelectedCell@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUcSelectedCell@@@_STL@@@3@@_STL@@QAEAAUcSelectedCell@@ABI@Z  # src/game/std/SUB12270351_00751540_M.cpp
@@ -35568,7 +35568,7 @@
 00000000 X ?DoWaterErosion@cSTETerrain_00746AD0@@QAEXPBUcRZRect@@H@Z  # src/game/cSTETerrain/SUB12271609_00746AD0_MU.cpp
 00000000 X ?DecideSurfaceCover@cSTETerrain_00742F60@@QAEXABUcSC4CellRect_00742F60@@@Z  # src/game/cSTETerrain/SUB12271609_007482C0_MU.cpp
 00000000 X ?GetTextureFamilyMember@cSTETerrain_00742F60@@QAEIII@Z  # src/game/cSTETerrain/SUB12271609_007482C0_MU.cpp
-00000000 X ?ObtainWaterSurfaceInfo@cSTETerrainView3D_00756B00@@QAEXPBUSC4Rect_00756B00@@@Z  # src/game/cSTETerrainView3D/SUB12271609_00756B00_MU.cpp
+00000000 X ?ObtainWaterSurfaceInfo@cSTETerrainView3D_00756B00@@QAEXPBU?$SC4Rect@H@@@Z  # src/game/cSTETerrainView3D/SUB12271609_00756B00_MU.cpp
 00000000 X ?FUN_0075b1d0@cSTETerrainView3D_0075B1D0@@QAEXABV?$vector@IV?$allocator@I@_STL@@@_STL@@AAHABV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@3@AAIAAV?$vector@UcCellRow_0075B1D0@@V?$allocator@UcCellRow_0075B1D0@@@_STL@@@3@@Z  # src/game/cSTETerrainView3D/SUB12271609_0075B1D0_MU.cpp
 00000000 X ?PrepareForDisplay@cSTEVolcanoLava_0075F090@@QAEXXZ  # src/game/cSTEVolcanoLava/SUB12271609_0075F090_MU.cpp
 00000000 X ?UpdateTotals@cSC4BudgetUIIncomeWinProc_007641F0@@QAEXXZ  # src/game/_unsorted/SUB12271609_007641F0_MU.cpp

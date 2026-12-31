@@ -3,10 +3,10 @@
 #include <list>
 #include <algorithm>
 #include "cS3DVector3.h"
+#include "SC4Rect.h"
 
 typedef std::list<cS3DVector3> PositionList_004E6070;
 void RZFillDwords_004E6070(void *dest, unsigned value, unsigned count);   // 0x00910003
-template <class T> struct SC4Rect_004E6070 { T left, top, right, bottom; };
 class cSC4AudioAmbienceLayer_004E6070
 {
 public:
@@ -14,7 +14,7 @@ public:
 	void _GetEquallyDistributedPositions(PositionList_004E6070 *list, unsigned int count, cS3DVector3 *out, int *outCount);
 private:
 	char pad_0x04[0xc];
-	SC4Rect_004E6070<float> mArea;                                  // +0x10, copied from the argument of BeginUpdate (0x004E4CE0)
+	SC4Rect<float> mArea;                                  // +0x10, copied from the argument of BeginUpdate (0x004E4CE0)
 };
 #pragma code_seg(".text$004E6070")
 void cSC4AudioAmbienceLayer_004E6070::_GetEquallyDistributedPositions(PositionList_004E6070 *list, unsigned int count, cS3DVector3 *out, int *outCount)

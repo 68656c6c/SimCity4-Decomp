@@ -1,4 +1,3 @@
-"/alternatename:?SetParam@cGZWin_007BE4E0@@UAE_NIPAVcIGZVariant_007BE4E0@@@Z=?SetParam@cGZWin@@UAE_NIPAVcIGZVariant@@@Z"
 "/alternatename:?SetParamC6@cTexMgr_008DB550@@QAEXIE@Z=?SetParamC6@cDX7TexTable@@QAEXIE@Z"
 "/alternatename:?SetParamC7@cTexMgr_008DB550@@QAEXIE@Z=?SetParamC7@cDX7TexTable@@QAEXIE@Z"
 "/alternatename:?SetParamC8@cTexMgr_008DB550@@QAEXIE@Z=?SetParamC8@cDX7TexTable@@QAEXIE@Z"
@@ -478,7 +477,7 @@
 "/alternatename:?SetVolume@Snd_004F9D70@@QAEXM@Z=?f_004F9700@C_004F9700@@QAEXM@Z"
 "/alternatename:?SetVolume@Snd_4E5D50_004E5D50@@QAEXH_N@Z=?FUN_004f7bd0@@YIXHHID@Z"
 "/alternatename:?SetW@cGZWin_007BE4E0@@UAEXH@Z=?SetW@cGZWin@@UAEXH@Z"
-"/alternatename:?SetWaterColorUpdateRect_00756B00@cSTETerrainView3D_00756B00@@QAEXPBUSC4Rect_00756B00@@@Z=?Set@G1735_6000_00756000@@QAEXPBUG229D_Rect_00756000@@@Z"
+"/alternatename:?SetWaterColorUpdateRect_00756B00@cSTETerrainView3D_00756B00@@QAEXPBU?$SC4Rect@H@@@Z=?Set@G1735_6000_00756000@@QAEXPBUG229D_Rect_00756000@@@Z"
 "/alternatename:?SetWinEn_00565160@@YADPAXH_N@Z=?nsGZWinUtils_SetWindowEnabled@@YA_NPAVcIGZWin@@I_N@Z"
 "/alternatename:?SetWinVis_00565160@@YA_NPAXI_N1@Z=?nsGZWinUtils_SetWindowVisible@@YA_NPAVcIGZWin@@I_N1@Z"
 "/alternatename:?SetWindow@cMainMenuWinProc_007EDEB0@@QAEXPAVcIGZWinGen_007EDEB0@@@Z=?Init@NewsTicker_007724C0@@QAEDPAUWin@@@Z"
@@ -935,3 +934,4 @@
 "/alternatename:?Slot05@h13IoBuf@@UAEXXZ=?ReadSint64@cGZPropertyTextIO@@UAE_NPA_J@Z"
 "/alternatename:?Slot06@h13IoBuf@@UAEXXZ=?ReadUint64@cGZPropertyRecordIO@@UAE_NPA_K@Z"
 "/alternatename:?Slot07@h13IoBuf@@UAEXXZ=?ReadSint32@cGZPropertyTextIO@@UAE_NPAH@Z"
+"/alternatename:?Slot083@cGZWin@@UAEXXZ=?ProcessCursorMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z"

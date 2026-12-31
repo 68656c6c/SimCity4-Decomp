@@ -1,5 +1,6 @@
 #include <vector>
 #include "cIGZBuffer.h"
+#include "SC4Rect.h"
 
 struct cHeightVertex_00756B00
 {
@@ -45,7 +46,6 @@ struct cBaseVertex_00756B00
     float x, y, z;
     unsigned char blue, green, red, alpha;   // +0x0c
 };
-struct SC4Rect_00756B00 { int left, top, right, bottom; };
 
 extern int DAT_00b4c74c_00756B00;                       // vertices along x (sides 0 and 2)
 extern int DAT_00b4c750_00756B00;                       // vertices along z (sides 1 and 3)
@@ -63,8 +63,8 @@ public:
     char pad_0x00[0x20];
     cISTETerrain_00756B00 *terrain;                     // +0x20
     cSTESurfaceWater_00756B00 *water;                   // +0x24
-    void SetWaterColorUpdateRect_00756B00(const SC4Rect_00756B00 *area);   // 0x00756000
-    void ObtainWaterSurfaceInfo(const SC4Rect_00756B00 *area);
+    void SetWaterColorUpdateRect_00756B00(const SC4Rect<int32_t> *area);   // 0x00756000
+    void ObtainWaterSurfaceInfo(const SC4Rect<int32_t> *area);
 };
 // Inferred inline helper. The binary forms the address of the bottom vertex in a register of its own (0x00756C42). That the channels
 // are three pointers was found by trying: with one reference to the vertex cl adds into the same register (410 bytes, 4 rows).
@@ -78,7 +78,7 @@ inline void GetColorChannels_00756B00(unsigned color, unsigned char *red, unsign
 
 #pragma code_seg(".text$00756B00")
 // Sets the height of the water surface in the area, then height and colour of the vertices along the four sides of the city.
-void cSTETerrainView3D_00756B00::ObtainWaterSurfaceInfo(const SC4Rect_00756B00 *area)
+void cSTETerrainView3D_00756B00::ObtainWaterSurfaceInfo(const SC4Rect<int32_t> *area)
 {
     cHeightVertex_00756B00 *heights = terrain->vertices;
     std::vector<cWaterVertex_00756B00> &waterVertices = water->vertices;

@@ -12,8 +12,8 @@ R ??0?$cRZAutoRefCount@VcSC4ViewInputControlPlaceLot_005C5380@@@@QAE@PAVcSC4View
 R ??0?$cRZAutoRefCount@VcISC4NetworkTool@@@@QAE@PAVcISC4NetworkTool@@@Z
 R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NetworkToolUI@@@@QAEPAPAXXZ
 R ??_7cRZCellMapBool_005C5380@@6B@
-R ??0cSC4CellRegion_005C5380@@QAE@ABU?$SC4Rect_005C5380@H@@_N@Z
-R ?AddRect@cSC4CellRegion_005C5380@@QAEXABU?$SC4Rect_005C5380@H@@_N@Z
+R ??0cSC4CellRegion_005C5380@@QAE@ABU?$SC4Rect@H@@_N@Z
+R ?AddRect@cSC4CellRegion_005C5380@@QAEXABU?$SC4Rect@H@@_N@Z
 R __real@00000000
 R __real@41800000
 R __real@3f000000

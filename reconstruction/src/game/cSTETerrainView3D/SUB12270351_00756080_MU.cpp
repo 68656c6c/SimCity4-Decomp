@@ -1,10 +1,7 @@
 #include "cIGZMessageTarget.h"
 #include "cRZUnknown.h"
 #include "cISTETerrainView.h"
-struct SC4Rect_00756080 {
-    int left, top, right, bottom;
-    void Union(const SC4Rect_00756080* a, const SC4Rect_00756080* b);                       // 0x4665C0
-};
+#include "SC4Rect.h"
 extern int DAT_00b4c744_00756080;                                                  // terrain vertex counts
 extern int DAT_00b4c748_00756080;
 class cSTETerrainView3D_00756080 : public cIGZMessageTarget, public cRZUnknown, public cISTETerrainView {
@@ -12,12 +9,12 @@ public:
     char pad_0x10[0x38];
     bool updateRectEmpty;                                                 // +0x48
     bool waterGlare;                                                      // +0x49
-    SC4Rect_00756080 updateRect;                                                   // +0x4c
+    SC4Rect<int32_t> updateRect;                                                   // +0x4c
 
     // 0x756000 (integrated): no rectangle means the whole terrain
-    void AddUpdateRect_00756080(const SC4Rect_00756080* area)
+    void AddUpdateRect_00756080(const SC4Rect<int32_t>* area)
     {
-        SC4Rect_00756080 rect;
+        SC4Rect<int32_t> rect;
         if (!area) {
             rect.left = 0;
             rect.top = 0;
@@ -29,7 +26,7 @@ public:
             updateRectEmpty = false;
             updateRect = rect;
         } else
-            updateRect.Union(&updateRect, &rect);
+            updateRect.UnionRect(updateRect, rect);
     }
     virtual void SetWaterGlareStatus(bool enabled);
 };

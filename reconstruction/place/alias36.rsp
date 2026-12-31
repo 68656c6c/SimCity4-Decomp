@@ -1,4 +1,3 @@
-"/alternatename:?SNDSYS_entercritical_0086B0C0@@YAXXZ=?SNDSYS_entercritical_00864D10@@YAXXZ"
 "/alternatename:?SNDSYS_getoptions_004E2210@@YAHPAUcSoundOptions_004E2210@@@Z=?G126Fn_00867500_00867500@@YAHPAUG126B_00867500_00867500@@@Z"
 "/alternatename:?SNDSYS_init_004E2210@@YAHPAXHH@Z=?G155_008675B0_008675B0@@YAHHH@Z"
 "/alternatename:?SNDSYS_leave_864d30_00865380@@YAXXZ=?SNDSYS_leavecritical_00864D30@@YAXXZ"
@@ -892,3 +891,4 @@
 "/alternatename:?SetP@RZStr_004DEF90@@QAEPAU1@PBU1@@Z=?SetP@cRZString@@QAEPAV1@PBV1@@Z"
 "/alternatename:?SetPair138@cGZWinF2@@UAEXHH@Z=?SetPair138@cGZWinF@@UAEXHH@Z"
 "/alternatename:?SetPair16C@cGZWinF2@@UAEXHH@Z=?SetPair16C@cGZWinF@@UAEXHH@Z"
+"/alternatename:?SetParam@cGZWin_007BE4E0@@UAE_NIPAVcIGZVariant_007BE4E0@@@Z=?SetParam@cGZWin@@UAE_NIPAVcIGZVariant@@@Z"
