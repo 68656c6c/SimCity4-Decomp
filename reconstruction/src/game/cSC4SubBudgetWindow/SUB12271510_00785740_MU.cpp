@@ -28,11 +28,6 @@ struct tQueryData_00785740
 	int pad_0x3c;
 	tQueryData_00785740() {}
 };
-struct BudgetItem
-{
-	int pad_0x00[7];
-	SC4Percentage funding;      // 0x1c
-};
 struct BudgetItemInfo_00785740
 {
 	cISCPropertyHolder* item;
@@ -132,7 +127,7 @@ extern cISC4PowerSimulator* DAT_00b43da0_00785740;
 extern cISC4PoliceSimulator_00785740* DAT_00b43d98_00785740;
 bool nsGZWinUtils_SetWindowVisible_00785740(cIGZWin* w, uint32_t id, bool visible, bool b);
 bool nsGZWinUtils_SetWindowCaption_00785740(cIGZWin* w, uint32_t id, cIGZString* s);
-void FormatMoney_00785740(__int64 value, cRZString& out);   // 0x005F9AB0
+void SC4MakeMoneyString_00785740(__int64 value, cRZString& out);   // 0x005F9AB0
 class cSC4SubBudgetWindow_00785740
 {
 public:
@@ -280,8 +275,8 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 			}
 			if (occupantType2)
 			{
-				BudgetItem budgetItem;
-				if (budgetSim->GetBudgetItemForPurpose(item, occupantType2, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(budgetItem)))
+				cISC4BudgetSimulator::BudgetItem budgetItem;
+				if (budgetSim->GetBudgetItemForPurpose(item, occupantType2, budgetItem))
 					enabled = true;
 			}
 			nsGZWinUtils_SetWindowVisible_00785740(w, id, true, false);
@@ -303,7 +298,7 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 			}
 			nsGZWinUtils_SetWindowCaption_00785740(w, id++, &nameText);
 			nsGZWinUtils_SetWindowCaption_00785740(w, id++, &countText);
-			FormatMoney_00785740(value, moneyText);
+			SC4MakeMoneyString_00785740(value, moneyText);
 			nsGZWinUtils_SetWindowCaption_00785740(w, id++, &moneyText);
 			++sliderID;
 			++shown;
@@ -323,7 +318,7 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 		++imageID;
 		++sliderID;
 	}
-	FormatMoney_00785740(total, moneyText);
+	SC4MakeMoneyString_00785740(total, moneyText);
 	++id;
 	nsGZWinUtils_SetWindowCaption_00785740(w, id++, &moneyText);
 }

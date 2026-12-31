@@ -48,12 +48,6 @@ public:
 	uint32_t refCount;
 };
 
-struct BudgetItem
-{
-	uint32_t department;
-	char pad_0x04[0x18];
-	SC4Percentage strength;     // +0x1C; starts at zero, stored as an immediate (0x0069E0FA) while ebx, edi and esi are in use
-};
 class cISCPropertyHolder;
 class cISC4AutomataControllerManager
 {
@@ -79,13 +73,13 @@ extern const char *gApeEscapeController_0069E010;         // 0x00B0D1E8, "ape_es
 class cSC4CivicBuildingSimulator_0069E010
 {
 public:
-	void UpdateBuildings();
+	void DoMonthlySimulation();
 	char pad_0x00[0x40];
 	std::list<cISC4Occupant *> mEffectBuildings;   // +0x40
 	std::list<cISC4Occupant *> mFundedBuildings;   // +0x44
 };
 #pragma code_seg(".text$0069E010")
-void cSC4CivicBuildingSimulator_0069E010::UpdateBuildings()
+void cSC4CivicBuildingSimulator_0069E010::DoMonthlySimulation()
 {
 	if (!mEffectBuildings.empty())
 	{
@@ -118,8 +112,8 @@ void cSC4CivicBuildingSimulator_0069E010::UpdateBuildings()
 		for (std::list<cISC4Occupant *>::iterator it = mFundedBuildings.begin(); it != end; ++it)
 		{
 			cISC4Occupant *building = *it;
-			BudgetItem item;
-			if (budgetSimulator->GetBudgetItemForPurpose(building->AsPropertyHolder(), 0xaa59670c, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(item)))
+			cISC4BudgetSimulator::BudgetItem item;     // its funding starts at zero, stored as an immediate (0x0069E0FA) while ebx, edi and esi are in use
+			if (budgetSimulator->GetBudgetItemForPurpose(building->AsPropertyHolder(), 0xaa59670c, item))
 			{
 				cISC4DepartmentBudget *budget = budgetSimulator->GetDepartmentBudget(item.department);
 				if (budget)

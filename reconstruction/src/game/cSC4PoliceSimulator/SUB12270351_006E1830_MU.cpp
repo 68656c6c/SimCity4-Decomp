@@ -8,9 +8,8 @@
 #include "SC4Percentage.h"
 #include "cSC4ResponseCurve.h"
 
-// Names inferred; types as in the matched UpdateStrike of cSC4FireProtectionSimulator (006ADBC0).
+// Names inferred; types as in the matched UpdateStrikingState of cSC4FireProtectionSimulator (006ADBC0).
 class cISCPropertyHolder;
-struct BudgetItem { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage strength; };
 class cRZRandom_006E1830 { public: double RandomDoubleUniform(); int field_0x00; };
 extern SC4Percentage gFull_006E1830;      // 0xB0D3FC
 extern const char *gStrikeText_006E1830;  // 0xB0D3F8
@@ -33,10 +32,10 @@ public:
 	unsigned long strikeLength;       // +0x12c
 	SC4Percentage minimumStrength;    // +0x130
 	cSC4ResponseCurve curve;          // +0x134
-	bool UpdateStrike(cISC4Occupant *station);
+	bool UpdateStrikingState(cISC4Occupant *station);
 };
 #pragma code_seg(".text$006E1830")
-bool cSC4PoliceSimulator_006E1830::UpdateStrike(cISC4Occupant *station)
+bool cSC4PoliceSimulator_006E1830::UpdateStrikingState(cISC4Occupant *station)
 {
 	unsigned long today = city->GetSimulator()->GetSimDate()->DayNumber();
 	unsigned long oldStart = 0;
@@ -49,9 +48,9 @@ bool cSC4PoliceSimulator_006E1830::UpdateStrike(cISC4Occupant *station)
 		else
 		{
 			SC4Percentage strength = gFull_006E1830;
-			BudgetItem info;
-			if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), type, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(info)))
-				strength = info.strength;
+			cISC4BudgetSimulator::BudgetItem info;
+			if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), type, info))
+				strength = info.funding;
 			if (strength.value >= minimumStrength.value)
 				start = 0;
 		}
@@ -59,9 +58,9 @@ bool cSC4PoliceSimulator_006E1830::UpdateStrike(cISC4Occupant *station)
 	else
 	{
 		SC4Percentage strength = gFull_006E1830;
-		BudgetItem info;
-		if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), type, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(info)))
-			strength = info.strength;
+		cISC4BudgetSimulator::BudgetItem info;
+		if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), type, info))
+			strength = info.funding;
 		float chance = curve.GetOutputValue(strength.value * 100.0f);
 		if (random.RandomDoubleUniform() < chance * 0.01f)
 			start = today;

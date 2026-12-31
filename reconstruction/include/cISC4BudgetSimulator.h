@@ -5,19 +5,30 @@
 // Open: the function in slots 20, 21, 22, 23 may return nothing; the result here is the one of gzcom-dll.
 // cl puts all overloads of a name where the first one stands, the last one declared first: each group is written in reverse.
 #include <vector>
+#include "SC4Percentage.h"
 #include "gzcom.h"
 
 class cIGZString;
 class cISC4DepartmentBudget;
 class cISC4LineItem;
 class cISCPropertyHolder;
-struct SC4Percentage;
 
 class cISC4BudgetSimulator : public cIGZUnknown
 {
 public:
 	class BudgetGroupInfo;
-	class BudgetItem;
+	// One entry of a building in the budget, 0x20 bytes. The name is the game's (Mac symbols), the members' names are ours.
+	// GetBudgetItemInfo (0x006937B0) fills all of it but +0x0C, from the properties 0xEA54D283 to 0xEA54D287.
+	class BudgetItem
+	{
+	public:
+		uint32_t department;      // +0x00, for GetDepartmentBudget
+		uint32_t lineItem;        // +0x04, for GetLineItem of the department
+		uint32_t purpose;         // +0x08, what GetBudgetItemForPurpose looks for
+		int64_t cost;             // +0x10
+		uint32_t index;           // +0x18, place in the property lists; the functions that change an item take it
+		SC4Percentage funding;    // +0x1C
+	};
 	class LoanInfo;
 
 	virtual bool Init() = 0;   // slot 3
@@ -51,8 +62,8 @@ public:
 	virtual bool GetDepartmentBudgetsInGroup(uint32_t dwGroupID, std::vector<cISC4DepartmentBudget *> &sGroups) = 0;
 	virtual void NeededFundingChanged(cISC4DepartmentBudget *pDepartmentBudget) = 0;
 	virtual void FundingPercentageChanged(cISC4DepartmentBudget *pDepartmentBudget) = 0;
-	virtual int64_t GetFunding(uint32_t dwUnknownID) = 0;   // slot 35
-	virtual int64_t GetFunding(cISC4DepartmentBudget *pDepartmentBudget) = 0;   // slot 34
+	virtual int64_t GetFunding(cISC4DepartmentBudget *pDepartmentBudget) = 0;   // slot 35: 0x006EE960 passes it a department
+	virtual int64_t GetFunding(uint32_t dwUnknownID) = 0;   // slot 34
 	virtual float GetTaxRate(uint32_t dwTaxGroup) = 0;
 	virtual void SetTaxRate(uint32_t dwTaxGroup, float fRate) = 0;
 	virtual int64_t GetWeightedAssessedTaxValue(uint32_t dwTaxGroup) = 0;
@@ -69,11 +80,11 @@ public:
 	virtual int64_t GetFullCostOfLoan(int64_t llLoanAmount) = 0;
 	virtual bool GetBudgetItemInfo(cISCPropertyHolder *pProperty, std::vector<BudgetItem> &sBudgetInfo) = 0;   // slot 50
 	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder *pProperty, uint32_t dwPurpose, BudgetItem &sBudgetItem) = 0;
-	virtual bool ChangeBudgetItemLine(cISCPropertyHolder *pProperty, uint32_t dwPurpose, uint32_t dwLine) = 0;
-	virtual bool ChangeBudgetItemCost(cISCPropertyHolder *pProperty, uint32_t dwPurpose, int64_t llCost) = 0;
-	virtual bool ChangeBudgetItemLocalFunding(cISCPropertyHolder *pProperty, uint32_t dwPurpose, const SC4Percentage &sFunding) = 0;
-	virtual bool AddBudgetItemToBudget(cISCPropertyHolder *pProperty, uint32_t dwPurpose) = 0;
-	virtual bool RemoveBudgetItemFromBudget(cISCPropertyHolder *pProperty, uint32_t dwPurpose) = 0;
+	virtual bool ChangeBudgetItemLine(cISCPropertyHolder *pProperty, int nIndex, uint32_t dwLine) = 0;
+	virtual bool ChangeBudgetItemCost(cISCPropertyHolder *pProperty, int nIndex, int64_t llCost) = 0;
+	virtual bool ChangeBudgetItemLocalFunding(cISCPropertyHolder *pProperty, int nIndex, const SC4Percentage &sFunding) = 0;
+	virtual bool AddBudgetItemToBudget(cISCPropertyHolder *pProperty, int nIndex) = 0;
+	virtual bool RemoveBudgetItemFromBudget(cISCPropertyHolder *pProperty, int nIndex) = 0;
 	virtual cISC4LineItem *GetLineItemFromBudgetItem(BudgetItem &pBudgetItem) = 0;
 	virtual bool CopyBudgetItemProperties(cISCPropertyHolder *pOriginal, cISCPropertyHolder *pCopy) = 0;
 };

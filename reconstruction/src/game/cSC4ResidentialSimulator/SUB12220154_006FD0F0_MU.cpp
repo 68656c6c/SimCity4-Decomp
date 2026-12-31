@@ -8,9 +8,7 @@ struct cISC4Occupant_006FD0F0
 	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
 };
 struct cSC4ResponseCurve_006FD0F0 { int data[8]; float GetOutputValue(float input); };
-struct FundingPercentage_006FD0F0 { float value; FundingPercentage_006FD0F0() : value(0) {} };
-struct BudgetItem { float amount; int pad_0x04[6]; FundingPercentage_006FD0F0 percentage; };
-struct StationRating_006FD0F0 { float capacityRatio; BudgetItem funding; StationRating_006FD0F0() : capacityRatio(0) {} };
+struct StationRating_006FD0F0 { float capacityRatio; cISC4BudgetSimulator::BudgetItem funding; StationRating_006FD0F0() : capacityRatio(0) {} };
 // codegen-only: the shared 1.0f constant (0xA81228) declared as an extern const float; written as a literal, cl 7.1 widens it to a double constant for the double product
 extern const float DAT_00a81228_006FD0F0;
 extern float gDefaultRating_006FD0F0;   // 0xB0D440
@@ -54,7 +52,7 @@ public:
 		GetOccupantFundingPercentages_006FD0F0(occupant, &percentage, &rating, schools);
 		if (schools)
 		{
-			if (!budget->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0xea5654b6, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(rating.funding)))
+			if (!budget->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0xea5654b6, rating.funding))
 				return;
 			if (!ignoreStrike && IsBuildingOnStrike_006FD0F0(occupant))
 				*fundingRating = percentage * schoolStrikeFactor;
@@ -63,7 +61,7 @@ public:
 			*capacityRating = schoolCapacityCurve.GetOutputValue(rating.capacityRatio * 100.0f) * 0.01f;
 			return;
 		}
-		if (budget->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0xca565486, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(rating.funding)))
+		if (budget->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0xca565486, rating.funding))
 		{
 			if (!ignoreStrike && IsBuildingOnStrike_006FD0F0(occupant))
 				*fundingRating = percentage * hospitalStrikeFactor;
@@ -85,7 +83,7 @@ public:
 		}
 	}
 	void AddCoverage_006FD0F0(GridVector_006FD0F0 &grids, uint32_t index, cISC4Occupant_006FD0F0 *occupant, uint32_t radiusProperty, float strength, uint32_t capacityProperty, uint32_t limit, int *total);   // 0x6F9BF0
-	void UpdateCoverageGrid(GridVector_006FD0F0 &grids, uint32_t index, OccupantList_006FD0F0 &occupants, int unused, bool schools);
+	void UpdateCoverageMap(GridVector_006FD0F0 &grids, uint32_t index, OccupantList_006FD0F0 &occupants, int unused, bool schools);
 
 	char pad_0x04[0xac - 0x04];
 	int schoolTotal;                       // +0xac
@@ -110,7 +108,7 @@ public:
 	std::vector<uint32_t> hospitalLimits;  // +0x308
 };
 #pragma code_seg(".text$006FD0F0")
-void cSC4ResidentialSimulator_006FD0F0::UpdateCoverageGrid(GridVector_006FD0F0 &grids, uint32_t index, OccupantList_006FD0F0 &occupants, int unused, bool schools)
+void cSC4ResidentialSimulator_006FD0F0::UpdateCoverageMap(GridVector_006FD0F0 &grids, uint32_t index, OccupantList_006FD0F0 &occupants, int unused, bool schools)
 {
 	grids[index]->SetTractValues(0);
 	OccupantList_006FD0F0::iterator it = occupants.begin();

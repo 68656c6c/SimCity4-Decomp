@@ -1,3 +1,4 @@
+#include "cISC4BudgetSimulator.h"
 #include "cISC4LineItem.h"
 #include "cISC4Occupant.h"
 #include "SC4Percentage.h"
@@ -14,37 +15,6 @@ struct Nd_6D52_006D5200 { Nd_6D52_006D5200 *next, *prev; cISC4Occupant *val; };
 // std::list<cISC4Occupant *> with the pool allocator (see the sibling 006D5630), cut down to the one method used here.
 struct OccupantList_006D5200 { Nd_6D52_006D5200 *h; void remove(cISC4Occupant * const &v); };
 
-class cISCPropertyHolder;
-class cISC4BudgetSimulator
-{
-public:
-	// Fields as in the matched users of slot 0xcc (006D5630, 006F8710).
-	struct BudgetItemInfo
-	{
-		unsigned long department;
-		unsigned long lineItem;
-		int pad_0x08[2];
-		__int64 cost;
-		int pad_0x18;
-		SC4Percentage funding;
-	};
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
-	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
-	virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
-	virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
-	virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8();
-	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder *holder, unsigned long purpose, BudgetItemInfo &info);   // +0xcc
-	virtual void vfn_0xd0(); virtual void vfn_0xd4(); virtual void vfn_0xd8(); virtual void vfn_0xdc(); virtual void vfn_0xe0();
-	virtual cISC4LineItem *GetLineItemFromBudgetItem(const BudgetItemInfo &info);   // +0xe4
-};
 class cSC4ParkManager
 {
 public:
@@ -54,7 +24,7 @@ public:
 	int pad_0x20;
 	cISC4BudgetSimulator *budgetSimulator;   // 0x24
 
-	void RemoveOccupant(cISC4Occupant *occupant);   // counterpart of 006D5630; name inferred
+	void RemoveOccupant(cISC4Occupant *occupant);   // 0x006D5280, counterpart of 006D5630; on the Mac probably DoOccupantRemoved
 };
 #pragma code_seg(".text$006D5200")
 void OccupantList_006D5200::remove(cISC4Occupant * const &v)
@@ -82,7 +52,7 @@ void cSC4ParkManager::RemoveOccupant(cISC4Occupant *occupant)
 	{
 		parks.remove(occupant);
 		occupant->Release();
-		cISC4BudgetSimulator::BudgetItemInfo info;
+		cISC4BudgetSimulator::BudgetItem info;
 		if (budgetSimulator->GetBudgetItemForPurpose(occupant->AsPropertyHolder(), 0xca639989, info))
 		{
 			cISC4LineItem *item = budgetSimulator->GetLineItemFromBudgetItem(info);

@@ -13,6 +13,10 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // 0x0068FC80
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
+
+	virtual bool GetBudgetItemInfo(cISCPropertyHolder *pProperty, std::vector<BudgetItem> &sBudgetInfo);                    // 0x006937B0
+	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder *pProperty, uint32_t dwPurpose, BudgetItem &sBudgetItem);   // 0x00691880
+	virtual cISC4LineItem *GetLineItemFromBudgetItem(BudgetItem &pBudgetItem);                                              // 0x0068FF80
 };
 
 #endif

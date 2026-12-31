@@ -97,14 +97,6 @@ public:
 	virtual void vfn_0x50_0071E2F0(); virtual void vfn_0x54_0071E2F0(); virtual void vfn_0x58_0071E2F0(); virtual void vfn_0x5c_0071E2F0();
 	virtual std::vector<std::vector<T> > &GetData();               // +0x60
 };
-struct BudgetItem                                                     // 0x20 bytes
-{
-	BudgetItem() : field_0x1c_0071E2F0(0) {}
-	int field_0x00, field_0x04, field_0x08, field_0x0c;
-	__int64 amount;                                                // +0x10
-	uint32_t id;                                                   // +0x18
-	int field_0x1c_0071E2F0;
-};
 extern cISC4BudgetSimulator *DAT_00b43d64_0071E2F0;
 
 struct tSwitchRule_0071E2F0 { uint8_t kind; uint8_t edges[5]; uint16_t from, to; };
@@ -194,14 +186,14 @@ void cSC4TrafficSimulator_0071E2F0::DoLotDeactivated(cISC4Lot *lot)
 		DoConnectionsChanged_0071E2F0(cells.left - 1, cells.top - 1, cells.right + 1, cells.bottom + 1);
 	}
 	cISC4BudgetSimulator *budget = DAT_00b43d64_0071E2F0;
-	BudgetItem item;
-	if (budget->GetBudgetItemForPurpose(lot->AsPropertyHolder(), 0xca550301, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(item)))
+	cISC4BudgetSimulator::BudgetItem item;
+	if (budget->GetBudgetItemForPurpose(lot->AsPropertyHolder(), 0xca550301, item))
 	{
-		budget->RemoveBudgetItemFromBudget(lot->AsPropertyHolder(), item.id);
-		mMonthlyCost -= item.amount;
+		budget->RemoveBudgetItemFromBudget(lot->AsPropertyHolder(), item.index);
+		mMonthlyCost -= item.cost;
 	}
-	if (budget->GetBudgetItemForPurpose(lot->AsPropertyHolder(), 0x0c3bf549, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(item)))
-		budget->RemoveBudgetItemFromBudget(lot->AsPropertyHolder(), item.id);
+	if (budget->GetBudgetItemForPurpose(lot->AsPropertyHolder(), 0x0c3bf549, item))
+		budget->RemoveBudgetItemFromBudget(lot->AsPropertyHolder(), item.index);
 	if (mState != 10)
 	{
 		for (int i = 0; i < 4; i++)
