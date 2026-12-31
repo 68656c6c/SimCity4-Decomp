@@ -26,13 +26,6 @@ public:
 	virtual cISCProperty_0068ECF0 *GetProperty(uint32_t id);   // +0x24
 };
 extern cISC4LotManager *gLotManager_0068ECF0;   // 0xB43D08
-struct BudgetItem
-{
-	BudgetItem() : fraction_0068ECF0(0.0f) {}
-	uint32_t department;
-	char pad_0x04[0x18];
-	float fraction_0068ECF0;   // +0x1C
-};
 extern cISC4BudgetSimulator *gBudgetSimulator_0068ECF0;   // 0xB43D64
 
 template <class T>
@@ -78,7 +71,7 @@ public:
 	virtual void vfn_0x00_0068ECF0(); virtual void vfn_0x04_0068ECF0(); virtual void vfn_0x08_0068ECF0(); virtual void vfn_0x0C_0068ECF0();
 	virtual void vfn_0x10_0068ECF0(); virtual void vfn_0x14_0068ECF0();
 	virtual void AddTransientEffect_0068ECF0(float x, float z, int kind);   // +0x18
-	void UpdateOccupantAura(cISC4Occupant *occupant, bool added);
+	void DoOccupantChanged(cISC4Occupant *occupant, bool added);
 	
 	private:
 	char pad_0x04[0x2c];
@@ -93,7 +86,7 @@ public:
 };
 
 #pragma code_seg(".text$0068ECF0")
-void cSC4AuraSimulator_0068ECF0::UpdateOccupantAura(cISC4Occupant *occupant, bool added)
+void cSC4AuraSimulator_0068ECF0::DoOccupantChanged(cISC4Occupant *occupant, bool added)
 {
 	if (added && occupant->GetType() == 0xc772bf98)
 	{
@@ -160,8 +153,8 @@ void cSC4AuraSimulator_0068ECF0::UpdateOccupantAura(cISC4Occupant *occupant, boo
 			float height = (float)(added ? values[0] : -values[0]);
 			float radius = (float)values[1];
 			uint32_t department = 0;
-			BudgetItem funding;
-			if (gBudgetSimulator_0068ECF0->GetBudgetItemForPurpose(properties, 0xaa59670c, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(funding)))
+			cISC4BudgetSimulator::BudgetItem funding;
+			if (gBudgetSimulator_0068ECF0->GetBudgetItemForPurpose(properties, 0xaa59670c, funding))
 				department = funding.department;
 			std::map<uint32_t, cISC4SimGrid_0068ECF0<short> *>::iterator it = mDepartmentGrids.find(department);
 			cISC4SimGrid_0068ECF0<short> *grid;

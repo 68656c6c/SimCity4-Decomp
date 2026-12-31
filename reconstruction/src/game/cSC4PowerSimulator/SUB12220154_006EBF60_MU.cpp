@@ -25,14 +25,6 @@ struct sCellRect_006EBF60
 	sCellRect_006EBF60() {}
 	sCellRect_006EBF60(int left, int top, int right, int bottom) : x1(left), z1(top), x2(right), z2(bottom) {}
 };
-struct BudgetItem
-{
-	uint32_t departmentId;
-	uint32_t lineItemId;
-	uint32_t field_0x08[5];
-	uint32_t field_0x1c_006EBF60;
-	BudgetItem() : field_0x1c_006EBF60(0) {}
-};
 extern cISC4BudgetSimulator *gBudgetSimulator_006EBF60;   // 0xB43D64
 bool GetPropertyValue_006EBF60(cISCPropertyHolder *properties, uint32_t id, __int64 &value);    // 0x5FD4B0
 bool GetPropertyValue_006EBF60(cISCPropertyHolder *properties, uint32_t id, uint32_t &value);   // 0x5FD480
@@ -60,12 +52,12 @@ struct cSC4PowerSimulator_006EBF60
 	int sourceCount;                                  // +0x2dc
 	int sourceCountByType[22];                        // +0x2e0
 	bool isDirty;                                     // +0x338
-	void ExpandDirtyCells_006EBF60(const sCellRect_006EBF60 &cells);    // 0x6EAE20
+	void ExpandRectToIncludeNeighborhood(sCellRect_006EBF60 &cells) const;    // 0x6EAE20
 	void InvalidateCells_006EBF60(const sCellRect_006EBF60 &cells);     // 0x6EB230
-	void RemoveOccupant(cISC4Occupant *occupant);
+	void DoOccupantRemoved(cISC4Occupant *occupant);
 };
 #pragma code_seg(".text$006EBF60")
-void cSC4PowerSimulator_006EBF60::RemoveOccupant(cISC4Occupant *occupant)
+void cSC4PowerSimulator_006EBF60::DoOccupantRemoved(cISC4Occupant *occupant)
 {
 	if (!isActive)
 		return;
@@ -84,7 +76,7 @@ void cSC4PowerSimulator_006EBF60::RemoveOccupant(cISC4Occupant *occupant)
 				cells.x2 = x;
 				cells.z1 = z;
 				cells.z2 = z;
-				ExpandDirtyCells_006EBF60(cells);
+				ExpandRectToIncludeNeighborhood(cells);
 				InvalidateCells_006EBF60(cells);
 				for (std::vector<cISC4PowerPoleOccupant *>::iterator it = poles.begin(), last = poles.end(); it != last; ++it)
 				{
@@ -119,7 +111,7 @@ void cSC4PowerSimulator_006EBF60::RemoveOccupant(cISC4Occupant *occupant)
 				cells.x2 = x;
 				cells.z1 = z;
 				cells.z2 = z;
-				ExpandDirtyCells_006EBF60(cells);
+				ExpandRectToIncludeNeighborhood(cells);
 				InvalidateCells_006EBF60(cells);
 				isDirty = true;
 			}
@@ -171,16 +163,16 @@ void cSC4PowerSimulator_006EBF60::RemoveOccupant(cISC4Occupant *occupant)
 			}
 		}
 		occupant->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(cells));
-		ExpandDirtyCells_006EBF60(cells);
+		ExpandRectToIncludeNeighborhood(cells);
 		InvalidateCells_006EBF60(cells);
 		cISC4BudgetSimulator *budget = gBudgetSimulator_006EBF60;
-		BudgetItem entry;
-		if (budget->GetBudgetItemForPurpose(properties, 0xca58e540, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(entry)))
+		cISC4BudgetSimulator::BudgetItem entry;
+		if (budget->GetBudgetItemForPurpose(properties, 0xca58e540, entry))
 		{
-			cISC4DepartmentBudget *department = budget->GetDepartmentBudget(entry.departmentId);
+			cISC4DepartmentBudget *department = budget->GetDepartmentBudget(entry.department);
 			if (department)
 			{
-				cISC4LineItem *lineItem = department->GetLineItem(entry.lineItemId);
+				cISC4LineItem *lineItem = department->GetLineItem(entry.lineItem);
 				if (lineItem)
 				{
 					department->RemoveLocallyFundedObject(properties, 0xca58e540);

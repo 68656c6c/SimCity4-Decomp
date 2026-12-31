@@ -3297,3 +3297,10 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	006D64B0	G120_006D64B0::M	cSC4CompressedRouteReader::SetData	cSC4CompressedRouteReader::SetData	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	006D6510	cSC4CompressedRouteReader_006D6510::GetNext	cSC4CompressedRouteReader::GetNext	cSC4CompressedRouteReader::GetNext	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	004C3750	G83_004C3750	QueryDebugOutput	QueryDebugOutput	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	0068ECF0	cSC4AuraSimulator_0068ECF0::UpdateOccupantAura	cSC4AuraSimulator_0068ECF0::DoOccupantChanged	cSC4AuraSimulator::DoOccupantChanged	unique text or constant	likely	0.953	4.cf51.3
+2026-12-31	006937B0	cSC4BudgetSimulator_006937B0::GetBudgetItemInfo	cSC4BudgetSimulator::GetBudgetItemInfo	cSC4BudgetSimulator::GetBudgetItemInfo	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	0069E010	cSC4CivicBuildingSimulator_0069E010::UpdateBuildings	cSC4CivicBuildingSimulator_0069E010::DoMonthlySimulation	cSC4CivicBuildingSimulator::DoMonthlySimulation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	006ADBC0	cSC4FireProtectionSimulator_006ADBC0::UpdateStrike	cSC4FireProtectionSimulator_006ADBC0::UpdateStrikingState	cSC4FireProtectionSimulator::UpdateStrikingState	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	006E1830	cSC4PoliceSimulator_006E1830::UpdateStrike	cSC4PoliceSimulator_006E1830::UpdateStrikingState	cSC4PoliceSimulator::UpdateStrikingState	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	006EBF60	cSC4PowerSimulator_006EBF60::RemoveOccupant	cSC4PowerSimulator_006EBF60::DoOccupantRemoved	cSC4PowerSimulator::DoOccupantRemoved	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	006FD0F0	cSC4ResidentialSimulator_006FD0F0::UpdateCoverageGrid	cSC4ResidentialSimulator_006FD0F0::UpdateCoverageMap	cSC4ResidentialSimulator::UpdateCoverageMap	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3

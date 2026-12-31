@@ -1,7 +1,7 @@
 #ifndef SC4_CISC4DEPARTMENTBUDGET_H
 #define SC4_CISC4DEPARTMENTBUDGET_H
 // cISC4DepartmentBudget: 34 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
-// The result of slots 7, 13, 26, 31, 32 is not the one of gzcom-dll: the program returns something else, or nothing.
+// The result of slots 7, 13, 22, 26, 31, 32 is not the one of gzcom-dll: the program returns something else, or nothing.
 // Open: the function in slot 9 may return nothing; the result here is the one of gzcom-dll.
 #include <list>
 #include <vector>
@@ -34,7 +34,7 @@ public:
 	virtual bool RemoveLineItem(uint32_t lineNumber) = 0;
 	virtual cISC4LineItem *GetLineItem(uint32_t lineNumber) = 0;   // slot 20
 	virtual bool GetAllLineItems(std::vector<cISC4LineItem *> &destination) = 0;
-	virtual bool AddLocallyFundedObject(cISCPropertyHolder *pPropertyHolder, uint32_t purposeID) = 0;
+	virtual void AddLocallyFundedObject(cISCPropertyHolder *pPropertyHolder, uint32_t purposeID) = 0;
 	virtual bool RemoveLocallyFundedObject(cISCPropertyHolder *pPropertyHolder, uint32_t purposeID) = 0;
 	virtual bool SetLocalFundingPercent(cISCPropertyHolder *pPropertyHolder, SC4Percentage *unknown2, uint32_t unknown3) = 0;
 	virtual bool SetLocalFullFunding(cISCPropertyHolder *pPropertyHolder, int64_t unknown2, uint32_t unknown3) = 0;

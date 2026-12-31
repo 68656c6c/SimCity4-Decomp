@@ -1,3 +1,5 @@
+"/alternatename:?Ins@G192T_004FB6C0@@QAEPAUG192I_004FB6C0@@PAU2@PAUG192N_004FB6C0@@1PBIH@Z=?_M_insert@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBII@_STL@@U?$_Nonconst_traits@U?$pair@$$CBII@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBII@2@0@Z"
+"/alternatename:?Ins@G192T_0080E070@@QAEPAUG192I_0080E070@@PAU2@PAUG192N_0080E070@@1PBIH@Z=?Ins@T005D28C0_005D28C0@@QAEPAPAUN005D28C0_005D28C0@@PAPAU2@PAU2@1PBUV005D28C0_005D28C0@@H@Z"
 "/alternatename:?Ins@G19Sub2@@QAEXIIPA_N@Z=??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z"
 "/alternatename:?Ins@G19UV@@QAEXPAGIPBG@Z=?FillInsert@cV00465760_00465760_00465760@@QAEXPAGIABG@Z"
 "/alternatename:?Ins@G205T_004B6530@@QAEPAUG205I_004B6530@@PAU2@PAUG205N_004B6530@@1PBJH@Z=?Ins@G1246t_004B6490@@QAEPAPAUG1246t_N@@PAPAU2@PAU2@1PBUG1246t_V@@H@Z"
@@ -520,7 +522,3 @@
 "/alternatename:?IsPointInWindowScreenCoordinates@cWinA152@@UAE_NHH@Z=?f998FD7@Obj@@QAEXHH@Z"
 "/alternatename:?IsPointInWindowScreenCoordinates@cWinG79AFF0@@UAE_NHH@Z=?IsPointInWindowScreenCoordinates@G53A_0079A180@@QAEXHH@Z"
 "/alternatename:?IsPointInWindowWindowCoordinates@cGZWinLabel@@UAE_NHH@Z=?Create@cGZKeyMessage@@UBE_NIPAPAX@Z"
-"/alternatename:?IsPointInWindowWindowCoordinates@cGZWin_007BE4E0@@UAE_NHH@Z=?IsPointInWindowWindowCoordinates@cGZWin@@UAE_NHH@Z"
-"/alternatename:?IsPointInWindowWindowCoordinates@cWinG79AFF0@@UAE_NHH@Z=?IsPointInWindowWindowCoordinates@S79AE30_0079AE30@@QAE_NHH@Z"
-"/alternatename:?IsPointInWindowWindowCoordinates@cWinG79C560@@UAE_NHH@Z=?IsPointInWindowWindowCoordinates@cSC4WinGenTransparent_0079C5C0@@QAE_NHH@Z"
-"/alternatename:?IsPointVisible@cViewFrustum_007DC3A0@@QAE_NPBUtVertex_007DC3A0@@@Z=?IsPointInViewFrustum@F7Cam_007F7E50@@QAE_NABUcS3DVector3@@@Z"

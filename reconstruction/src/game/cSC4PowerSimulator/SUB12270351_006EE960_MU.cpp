@@ -12,6 +12,7 @@
 #include "cISCPropertyHolder.h"
 #include "cISC4HistoryWarehouse.h"
 #include "cISC4LineItem.h"
+#include "cISC4BudgetSimulator.h"
 #include "cISC4DepartmentBudget.h"
 #include "SC4Percentage.h"
 #include "cISC4Occupant.h"
@@ -92,38 +93,7 @@ public:
 template <class T, class U> inline bool operator==(const OccupantListAlloc_006EE960<T> &, const OccupantListAlloc_006EE960<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const OccupantListAlloc_006EE960<T> &, const OccupantListAlloc_006EE960<U> &) { return false; }
 
-struct cBudgetItem_006EE960
-{
-	uint32_t department;        // +0x00
-	int field_0x04, field_0x08, field_0x0C;
-	__int64 cost;               // +0x10
-	int line;                   // +0x18
-	SC4Percentage strength;     // +0x1C
-};
-class cISC4BudgetSimulator_006EE960
-{
-public:
-	virtual void vfn_0x00_006EE960(); virtual void vfn_0x04_006EE960(); virtual void vfn_0x08_006EE960(); virtual void vfn_0x0C_006EE960();
-	virtual void vfn_0x10_006EE960(); virtual void vfn_0x14_006EE960(); virtual void vfn_0x18_006EE960(); virtual void vfn_0x1C_006EE960();
-	virtual void vfn_0x20_006EE960(); virtual void vfn_0x24_006EE960(); virtual void vfn_0x28_006EE960(); virtual void vfn_0x2C_006EE960();
-	virtual void vfn_0x30_006EE960(); virtual void vfn_0x34_006EE960(); virtual void vfn_0x38_006EE960(); virtual void vfn_0x3C_006EE960();
-	virtual void vfn_0x40_006EE960(); virtual void vfn_0x44_006EE960(); virtual void vfn_0x48_006EE960(); virtual void vfn_0x4C_006EE960();
-	virtual void vfn_0x50_006EE960(); virtual void vfn_0x54_006EE960(); virtual void vfn_0x58_006EE960(); virtual void vfn_0x5C_006EE960(); virtual void vfn_0x60_006EE960();
-	virtual void vfn_0x64_006EE960(); virtual void vfn_0x68_006EE960(); virtual void vfn_0x6C_006EE960();
-	virtual cISC4DepartmentBudget *GetDepartmentBudget(uint32_t department);   // +0x70
-	virtual void vfn_0x74_006EE960(); virtual void vfn_0x78_006EE960(); virtual void vfn_0x7C_006EE960(); virtual void vfn_0x80_006EE960();
-	virtual void vfn_0x84_006EE960(); virtual void vfn_0x88_006EE960();
-	virtual __int64 GetFunding(cISC4DepartmentBudget *department);   // +0x8C
-	virtual void vfn_0x90_006EE960();
-	virtual void vfn_0x94_006EE960(); virtual void vfn_0x98_006EE960(); virtual void vfn_0x9C_006EE960(); virtual void vfn_0xA0_006EE960();
-	virtual void vfn_0xA4_006EE960(); virtual void vfn_0xA8_006EE960(); virtual void vfn_0xAC_006EE960(); virtual void vfn_0xB0_006EE960();
-	virtual void vfn_0xB4_006EE960(); virtual void vfn_0xB8_006EE960(); virtual void vfn_0xBC_006EE960(); virtual void vfn_0xC0_006EE960();
-	virtual void vfn_0xC4_006EE960(); virtual void vfn_0xC8_006EE960();
-	virtual bool GetBudgetItemForPurpose(cISCPropertyHolder *holder, uint32_t purpose, cBudgetItem_006EE960 *item);   // +0xCC
-	virtual void vfn_0xD0_006EE960();
-	virtual void ChangeBudgetItemCost(cISCPropertyHolder *holder, int line, __int64 cost);   // +0xD4
-};
-extern cISC4BudgetSimulator_006EE960 *gBudgetSimulator_006EE960;  // 0xB43D64
+extern cISC4BudgetSimulator *gBudgetSimulator_006EE960;  // 0xB43D64
 
 bool GetFloatProperty_006EE960(cISCPropertyHolder *holder, uint32_t propertyID, float &value);    // 0x005FD4F0
 bool GetInt64Property_006EE960(cISCPropertyHolder *holder, uint32_t propertyID, __int64 &value);  // 0x005FD4B0
@@ -229,7 +199,7 @@ private:
 	char pad_0x04[0x10];
 	bool mbInitialized;                      // +0x14
 	cISC4City *mCity;                        // +0x18
-	cISC4BudgetSimulator_006EE960 *mBudgetSimulator;  // +0x1C
+	cISC4BudgetSimulator *mBudgetSimulator;  // +0x1C
 	cISC4DepartmentBudget *mPowerBudget;     // +0x20
 	char pad_0x24[0xc];
 	cISC4NeighborsSimulator_006EE960 *mNeighborsSimulator;  // +0x30
@@ -359,15 +329,15 @@ void cSC4PowerSimulator_006EE960::DoIdle(uint32_t)
 				cSC4ResponseCurve_006EE960 curve;
 				curve.Init(curveProperty);
 				cost = (__int64)(curve.GetOutputValue(funding) * cost);
-				cISC4BudgetSimulator_006EE960 *budget = gBudgetSimulator_006EE960;
-				cBudgetItem_006EE960 item;
-				if (budget->GetBudgetItemForPurpose(holder, 0xca58e540, &item) && cost != item.cost)
+				cISC4BudgetSimulator *budget = gBudgetSimulator_006EE960;
+				cISC4BudgetSimulator::BudgetItem item;
+				if (budget->GetBudgetItemForPurpose(holder, 0xca58e540, item) && cost != item.cost)
 				{
 					cISC4DepartmentBudget *department = budget->GetDepartmentBudget(item.department);
 					if (department)
 					{
 						department->SetLocalFullFunding(holder, cost, 0xca58e540);
-						budget->ChangeBudgetItemCost(holder, item.line, cost);
+						budget->ChangeBudgetItemCost(holder, item.index, cost);
 					}
 				}
 			}

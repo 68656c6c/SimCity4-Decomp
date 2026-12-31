@@ -2,6 +2,6 @@
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@3c23d70a
-R ?erase@?$vector@UBudgetItem_006937B0@@V?$allocator@UBudgetItem_006937B0@@@_STL@@@_STL@@QAEPAUBudgetItem_006937B0@@PAU3@0@Z
-R ?resize@?$vector@UBudgetItem_006937B0@@V?$allocator@UBudgetItem_006937B0@@@_STL@@@_STL@@QAEXI@Z
+R ?erase@?$vector@VBudgetItem@cISC4BudgetSimulator@@V?$allocator@VBudgetItem@cISC4BudgetSimulator@@@_STL@@@_STL@@QAEPAVBudgetItem@cISC4BudgetSimulator@@PAV34@0@Z
+R ?resize@?$vector@VBudgetItem@cISC4BudgetSimulator@@V?$allocator@VBudgetItem@cISC4BudgetSimulator@@@_STL@@@_STL@@QAEXI@Z
 R __real@42c80000

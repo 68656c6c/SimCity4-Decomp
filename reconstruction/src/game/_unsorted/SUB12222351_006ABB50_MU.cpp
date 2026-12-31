@@ -7,25 +7,15 @@
 #include "cISC4BudgetSimulator.h"
 #include "cISC4LineItem.h"
 struct cISCPropertyHolder;
-// record filled by the budget simulator, one per department an object belongs to
-struct ObjectBudgetInfo_006ABB50_006ABB50 {
-    unsigned long budgetGroup;
-    unsigned long department;
-    int field_0x08;
-    int field_0x0c;
-    __int64 cost;
-    int field_0x18;
-    float fundingPercentage;
-};
 struct cSC4LineItem_006ABB50_006ABB50 : cISC4LineItem {
     char pad_0x04[0x3c];
     __int64 currentExpense;                     // +0x40
 };
 extern cISC4BudgetSimulator *DAT_00b43d64_006ABB50;
 
-typedef std::map<unsigned long, cSC4LineItem_006ABB50_006ABB50 *> LineItemMap_006ABB50_006ABB50;
-typedef std::map<unsigned long, __int64> ExpenseMap_006ABB50_006ABB50;
-typedef std::set<std::pair<cISCPropertyHolder *, unsigned long> > FundedObjectSet_006ABB50_006ABB50;
+typedef std::map<uint32_t, cSC4LineItem_006ABB50_006ABB50 *> LineItemMap_006ABB50_006ABB50;
+typedef std::map<uint32_t, __int64> ExpenseMap_006ABB50_006ABB50;
+typedef std::set<std::pair<cISCPropertyHolder *, uint32_t> > FundedObjectSet_006ABB50_006ABB50;
 
 struct cSC4DepartmentBudget_006ABB50_006ABB50 {
     virtual void vfn_0x00_006ABB50(); virtual void vfn_0x04_006ABB50(); virtual void vfn_0x08_006ABB50(); virtual void vfn_0x0c_006ABB50();
@@ -33,7 +23,7 @@ struct cSC4DepartmentBudget_006ABB50_006ABB50 {
     virtual void vfn_0x20_006ABB50(); virtual void vfn_0x24_006ABB50();
     virtual const float &GetFundingPercentage_006ABB50();        // +0x28
     char pad_0x04[0xc];
-    unsigned long budgetGroup;                          // +0x10
+    uint32_t departmentID;                         // +0x10
     char pad_0x14[0x24];
     float maxFundingPercentage;                         // +0x38
     char pad_0x3c[0x10];
@@ -60,16 +50,16 @@ void cSC4DepartmentBudget_006ABB50_006ABB50::RecalculateAllLineItemCurrentExpens
 
     for (FundedObjectSet_006ABB50_006ABB50::iterator object = fundedObjects.begin(), last = fundedObjects.end(); object != last; ++object)
     {
-        std::vector<ObjectBudgetInfo_006ABB50_006ABB50> infos;
-        DAT_00b43d64_006ABB50->GetBudgetItemInfo(object->first, reinterpret_cast<std::vector<cISC4BudgetSimulator::BudgetItem> &>(infos));
-        for (std::vector<ObjectBudgetInfo_006ABB50_006ABB50>::iterator info = infos.begin(), lastInfo = infos.end(); info != lastInfo; ++info)
+        std::vector<cISC4BudgetSimulator::BudgetItem> infos;
+        DAT_00b43d64_006ABB50->GetBudgetItemInfo(object->first, infos);
+        for (std::vector<cISC4BudgetSimulator::BudgetItem>::iterator info = infos.begin(), lastInfo = infos.end(); info != lastInfo; ++info)
         {
-            if (info->budgetGroup == budgetGroup)
+            if (info->department == departmentID)
             {
-                ExpenseMap_006ABB50_006ABB50::iterator expense = expenses.find(info->department);
+                ExpenseMap_006ABB50_006ABB50::iterator expense = expenses.find(info->lineItem);
                 if (expense != expenses.end())
                 {
-                    expense->second += info->cost * info->fundingPercentage * 100.0f;
+                    expense->second += info->cost * info->funding * 100.0f;
                     ++roundingCount;
                 }
             }
@@ -78,8 +68,8 @@ void cSC4DepartmentBudget_006ABB50_006ABB50::RecalculateAllLineItemCurrentExpens
 
     for (ExpenseMap_006ABB50_006ABB50::iterator expense = expenses.begin(), last = expenses.end(); expense != last; ++expense)
     {
-        unsigned long department = expense->first;     // the binary passes a copy of the key in its own slot, [esp + 0x2c]
-        cSC4LineItem_006ABB50_006ABB50 *item = lineItems[department];
+        uint32_t lineNumber = expense->first;     // the binary passes a copy of the key in its own slot, [esp + 0x2c]
+        cSC4LineItem_006ABB50_006ABB50 *item = lineItems[lineNumber];
         __int64 amount = expense->second / 100;
         item->GetCurrentExpenses();      // the binary calls it and drops the result
         item->currentExpense = amount < 0 ? 0 : amount;

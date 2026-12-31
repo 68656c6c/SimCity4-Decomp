@@ -52,14 +52,6 @@ struct tTransitSwitch_00723AF0
 	tTransitSwitch_00723AF0(const tTransitSwitch_00723AF0 &other);      // 0x6D6C30
 };
 
-struct BudgetItem                                    // filled in by the budget service
-{
-	char pad_0x00[0x10];
-	__int64 cost;
-	uint32_t value;
-	float f0x1c_00723AF0;
-	BudgetItem() : f0x1c_00723AF0(0.0f) {}
-};
 
 bool ReadBytes_00723AF0(cISCPropertyHolder *properties, uint32_t id, std::vector<uint8_t> *out);   // 0x5FFB40
 bool ReadFloat_00723AF0(cISCPropertyHolder *properties, uint32_t id, float *out);                  // 0x5FD4F0
@@ -111,8 +103,8 @@ struct cSC4TrafficSimulator_00723AF0
 	uint32_t indexLimit;                              // +0xc4c
 
 	void ReadTransitSwitchRules_00723AF0(tTransitSwitch_00723AF0 *out); // 0x715CB0
-	void vfn_0x723620_00723AF0(cISC4Lot *lot);                 // 0x723620
-	void vfn_0x71a860_00723AF0(int left, int top, int right, int bottom);   // 0x71A860
+	void DoFerryTerminalActivated(cISC4Lot *lot);                 // 0x723620
+	void DoConnectionsChanged(int left, int top, int right, int bottom);   // 0x71A860
 	void DoLotActivated(cISC4Lot *lot);
 };
 #pragma pack(pop)
@@ -203,11 +195,11 @@ void cSC4TrafficSimulator_00723AF0::DoLotActivated(cISC4Lot *lot)
 
 	if (building->AsPropertyHolder()->HasProperty(0x0bd86fd3))
 	{
-		vfn_0x723620_00723AF0(lot);
+		DoFerryTerminalActivated(lot);
 		changed = true;
 	}
 	if (changed)
-		vfn_0x71a860_00723AF0(bounds.left, bounds.top, bounds.right, bounds.bottom);
+		DoConnectionsChanged(bounds.left, bounds.top, bounds.right, bounds.bottom);
 
 	if (cornerLot)
 	{
@@ -222,23 +214,23 @@ void cSC4TrafficSimulator_00723AF0::DoLotActivated(cISC4Lot *lot)
 		WriteUint8_00723AF0(cornerLot->AsPropertyHolder(), 0x4a611773, roll);
 	}
 
-	BudgetItem cost;
+	cISC4BudgetSimulator::BudgetItem cost;
 	cISC4BudgetSimulator *budget = gBudgetSimulator_00723AF0;
-	if (budget->GetBudgetItemForPurpose(building->AsPropertyHolder(), 0xca550301, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(cost)))
+	if (budget->GetBudgetItemForPurpose(building->AsPropertyHolder(), 0xca550301, cost))
 	{
 		if (cornerLot)
 		{
 			budget->CopyBudgetItemProperties(building->AsPropertyHolder(), cornerLot->AsPropertyHolder());
-			budget->AddBudgetItemToBudget(cornerLot->AsPropertyHolder(), cost.value);
+			budget->AddBudgetItemToBudget(cornerLot->AsPropertyHolder(), cost.index);
 			totalCost += cost.cost;
 		}
 	}
-	else if (budget->GetBudgetItemForPurpose(building->AsPropertyHolder(), 0x0c3bf549, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(cost)))
+	else if (budget->GetBudgetItemForPurpose(building->AsPropertyHolder(), 0x0c3bf549, cost))
 	{
 		if (cornerLot)
 		{
 			budget->CopyBudgetItemProperties(building->AsPropertyHolder(), cornerLot->AsPropertyHolder());
-			budget->AddBudgetItemToBudget(cornerLot->AsPropertyHolder(), cost.value);
+			budget->AddBudgetItemToBudget(cornerLot->AsPropertyHolder(), cost.index);
 		}
 	}
 

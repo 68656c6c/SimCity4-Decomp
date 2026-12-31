@@ -68,16 +68,6 @@ struct cISTETerrain_006ECC50
 	virtual float GetCellSizeX();                     // +0x16c
 	virtual float GetCellSizeZ();                     // +0x170
 };
-struct BudgetItem
-{
-	uint32_t departmentId;
-	uint32_t lineItemId;
-	int i0x08, i0x0c;
-	__int64 cost;
-	uint32_t purposeId;
-	uint32_t u0x1c_006ECC50;
-	BudgetItem() : u0x1c_006ECC50(0) {}
-};
 
 bool ReadInt64_006ECC50(cISCPropertyHolder *properties, uint32_t id, __int64 *out);     // 0x5FD4B0
 bool ReadUint32_006ECC50(cISCPropertyHolder *properties, uint32_t id, uint32_t *out);   // 0x5FD480
@@ -124,7 +114,7 @@ struct cSC4PowerSimulator_006ECC50
 	int powerSourceCountByType[22];                   // +0x2e0
 	bool dirty;                                       // +0x338
 
-	void ExpandCells_006ECC50(tCellRect_006ECC50 *cells);               // 0x6EAE20
+	void ExpandRectToIncludeNeighborhood(tCellRect_006ECC50 &cells) const;               // 0x6EAE20
 	void MarkCells_006ECC50(const tCellRect_006ECC50 *cells);           // 0x6EAFD0
 	void DoOccupantInserted(cISC4Occupant *occupant);
 };
@@ -147,7 +137,7 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 				int x, z;
 				line->GetCell(&x, &z);
 				cells.SetCell(x, z);
-				ExpandCells_006ECC50(&cells);
+				ExpandRectToIncludeNeighborhood(cells);
 				MarkCells_006ECC50(&cells);
 				powerLines.push_back(line);
 				++powerLineCount;
@@ -171,7 +161,7 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 				int x, z;
 				pole->GetCell(&x, &z);
 				cells.SetCell(x, z);
-				ExpandCells_006ECC50(&cells);
+				ExpandRectToIncludeNeighborhood(cells);
 				MarkCells_006ECC50(&cells);
 				dirty = true;
 			}
@@ -204,7 +194,7 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 		int x = (int)(centerX / terrain->GetCellSizeX());
 		int z = (int)(centerZ / terrain->GetCellSizeZ());
 		occupant->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(cells));
-		ExpandCells_006ECC50(&cells);
+		ExpandRectToIncludeNeighborhood(cells);
 		MarkCells_006ECC50(&cells);
 
 		uint32_t consumed = 0;
@@ -242,23 +232,23 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 			dirty = true;
 
 			{
-				BudgetItem cost;
+				cISC4BudgetSimulator::BudgetItem cost;
 				cISC4BudgetSimulator *budget = gBudgetSimulator_006ECC50;
 				cISC4BuildingOccupant *building;
-				if (budget->GetBudgetItemForPurpose(properties, 0xca58e540, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(cost)) && occupant->QueryInterface(0x87dda3a9, (void **)&building))
+				if (budget->GetBudgetItemForPurpose(properties, 0xca58e540, cost) && occupant->QueryInterface(0x87dda3a9, (void **)&building))
 				{
-					cISC4DepartmentBudget *department = budget->GetDepartmentBudget(cost.departmentId);
-					if (cost.lineItemId == 0)
+					cISC4DepartmentBudget *department = budget->GetDepartmentBudget(cost.department);
+					if (cost.lineItem == 0)
 					{
-						cost.lineItemId = building->GetBuildingType();
-						budget->ChangeBudgetItemLine(properties, cost.purposeId, cost.lineItemId);
+						cost.lineItem = building->GetBuildingType();
+						budget->ChangeBudgetItemLine(properties, cost.index, cost.lineItem);
 					}
-					if (cost.lineItemId != 0)
+					if (cost.lineItem != 0)
 					{
-						cISC4LineItem *item = department->GetLineItem(cost.lineItemId);
+						cISC4LineItem *item = department->GetLineItem(cost.lineItem);
 						if (!item)
 						{
-							item = department->CreateLineItemForBuildingType(cost.lineItemId, 1);
+							item = department->CreateLineItemForBuildingType(cost.lineItem, 1);
 							item->SetDisplayFlag(2, 1);
 						}
 						department->AddLocallyFundedObject(properties, 0xca58e540);

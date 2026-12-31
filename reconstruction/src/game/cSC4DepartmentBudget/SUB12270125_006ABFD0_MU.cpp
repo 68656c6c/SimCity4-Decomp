@@ -8,18 +8,6 @@
 
 class cISCPropertyHolder;
 
-// one budget item of an object, filled by the budget simulator
-struct BudgetItem
-{
-	unsigned long budgetGroup;
-	unsigned long lineItemId;                           // +0x04
-	unsigned long purpose;                              // +0x08
-	int field_0x0c;
-	__int64 cost;                                       // +0x10
-	int index;                                          // +0x18
-	SC4Percentage funding;                              // +0x1c
-};
-
 class cSC4LineItem_006ABFD0
 {
 public:
@@ -36,8 +24,8 @@ public:
 extern cISC4BudgetSimulator *DAT_00b43d64_006ABFD0;
 extern const SC4Percentage DAT_00b0d284_006ABFD0;
 
-typedef std::map<unsigned long, cSC4LineItem_006ABFD0 *> LineItemMap_006ABFD0;
-typedef std::set<std::pair<cISCPropertyHolder *, unsigned long> > FundedObjectSet_006ABFD0;
+typedef std::map<uint32_t, cSC4LineItem_006ABFD0 *> LineItemMap_006ABFD0;
+typedef std::set<std::pair<cISCPropertyHolder *, uint32_t> > FundedObjectSet_006ABFD0;
 
 // the funded part of a cost, in hundredths
 inline int GetFundedCents_006ABFD0(__int64 cost, const SC4Percentage &funding)
@@ -61,15 +49,15 @@ public:
 	FundedObjectSet_006ABFD0 fundedObjects;                      // +0x58
 	void SendExpensesChanged_006ABFD0();                         // 0x006A9980
 	void SetFundingPercentage_006ABFD0(const SC4Percentage &funding, int arg, bool notify);   // 0x006AB810
-	void SetLocalFullFunding(cISCPropertyHolder *object, __int64 cost, unsigned long purpose);
+	void SetLocalFullFunding(cISCPropertyHolder *object, __int64 cost, uint32_t purpose);
 };
 #pragma code_seg(".text$006ABFD0")
-void cSC4DepartmentBudget_006ABFD0::SetLocalFullFunding(cISCPropertyHolder *object, __int64 cost, unsigned long purpose)
+void cSC4DepartmentBudget_006ABFD0::SetLocalFullFunding(cISCPropertyHolder *object, __int64 cost, uint32_t purpose)
 {
-	if (fundedObjects.count(std::pair<cISCPropertyHolder *, unsigned long>(object, purpose)) > 0)
+	if (fundedObjects.count(std::pair<cISCPropertyHolder *, uint32_t>(object, purpose)) > 0)
 	{
-		BudgetItem item;
-		if (DAT_00b43d64_006ABFD0->GetBudgetItemForPurpose(object, purpose, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(item)))
+		cISC4BudgetSimulator::BudgetItem item;
+		if (DAT_00b43d64_006ABFD0->GetBudgetItemForPurpose(object, purpose, item))
 		{
 			__int64 oldCost = item.cost;
 			DAT_00b43d64_006ABFD0->ChangeBudgetItemCost(object, item.index, cost);
@@ -82,7 +70,7 @@ void cSC4DepartmentBudget_006ABFD0::SetLocalFullFunding(cISCPropertyHolder *obje
 			__int64 newFunded = funded + fundedChange;
 			__int64 newExpenses = fullExpenses + change;
 			funding = newExpenses != 0 ? SC4Percentage((float)newFunded / (float)newExpenses * 0.01f) : DAT_00b0d284_006ABFD0;
-			cSC4LineItem_006ABFD0 *lineItem = lineItems[item.lineItemId];
+			cSC4LineItem_006ABFD0 *lineItem = lineItems[item.lineItem];
 			lineItem->AddToFullExpenses(cost - oldCost);
 			lineItem->SetCurrentExpenses(lineItem->GetCurrentExpenses() + fundedChange / 100);
 			SendExpensesChanged_006ABFD0();

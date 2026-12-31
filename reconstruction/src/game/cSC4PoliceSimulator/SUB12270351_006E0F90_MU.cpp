@@ -4,7 +4,6 @@
 #include "cISC4Occupant.h"
 #include "SC4Percentage.h"
 #include "cSC4ResponseCurve.h"
-struct BudgetItem { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage strength; };
 extern SC4Percentage gNone_006E0F90;      // 0xB49B64
 extern SC4Percentage gFull_006E0F90;      // 0xB0D3FC
 class cSC4PoliceSimulator_006E0F90
@@ -33,9 +32,9 @@ SC4Percentage cSC4PoliceSimulator_006E0F90::GetChanceOfStrike()
         for (std::list<cISC4Occupant *>::iterator it = occupants.begin(), end = occupants.end(); it != end; ++it)
         {
             SC4Percentage strength = gFull_006E0F90;
-            BudgetItem info;
-            if (budgetSimulator->GetBudgetItemForPurpose((*it)->AsPropertyHolder(), type, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(info)))
-                strength = info.strength;
+            cISC4BudgetSimulator::BudgetItem info;
+            if (budgetSimulator->GetBudgetItemForPurpose((*it)->AsPropertyHolder(), type, info))
+                strength = info.funding;
             float response = curve.GetOutputValue(strength.value * 100.0f);
             strength.value = response * 0.01f;
             chance.value = chance.value + strength.value - chance.value * strength.value;

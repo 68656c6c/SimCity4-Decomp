@@ -11,7 +11,6 @@
 
 // Names inferred; SC4Percentage, BudgetItem and the slot +0xcc as in the matched GetChanceOfStrike (006AD950).
 class cISCPropertyHolder;
-struct BudgetItem { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage strength; };
 bool GetPropertyValue_006EBA30(cISCPropertyHolder *holder, unsigned long id, float *value);
 
 typedef std::pair<unsigned long, cISC4Occupant *> tPlant_006EBA30;
@@ -37,11 +36,11 @@ void cSC4PowerSimulator_006EBA30::FindPowerPlants(cISC4Occupant **weakest, SC4Pe
 	for (tPlantList_006EBA30::iterator it = plants.begin(), end = plants.end(); it != end; ++it)
 	{
 		cISCPropertyHolder *holder = it->second->AsPropertyHolder();
-		BudgetItem info;
-		if (budgetSimulator->GetBudgetItemForPurpose(holder, 0xca58e540, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(info)) && departmentBudget->IsLocallyFundedObjectInDepartment(holder, 0xca58e540) && info.strength.value < strength.value)
+		cISC4BudgetSimulator::BudgetItem info;
+		if (budgetSimulator->GetBudgetItemForPurpose(holder, 0xca58e540, info) && departmentBudget->IsLocallyFundedObjectInDepartment(holder, 0xca58e540) && info.funding.value < strength.value)
 		{
 			weak = it->second;
-			strength = info.strength;
+			strength = info.funding;
 		}
 		float output = 0.0f;
 		float capacity = 99.0f;

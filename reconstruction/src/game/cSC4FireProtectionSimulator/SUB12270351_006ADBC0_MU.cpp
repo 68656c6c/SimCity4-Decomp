@@ -9,7 +9,6 @@
 
 // Names inferred; types as in the matched GetChanceOfStrike (006AD950) of the same class.
 class cISCPropertyHolder;
-struct BudgetItem { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage strength; };
 class cRZRandom_006ADBC0 { public: float Uniform(double low, double high); int field_0x00; };
 class cSC4ResponseCurve_006ADBC0 { public: float GetOutputValue(float x); };
 extern SC4Percentage gFull_006ADBC0;      // 0xB0D28C
@@ -34,10 +33,10 @@ public:
 	cSC4ResponseCurve_006ADBC0 curve;
 	char pad_0xf1[0x104 - 0xf1];
 	unsigned long strikeLength;
-	bool UpdateStrike(cISC4Occupant *station);
+	bool UpdateStrikingState(cISC4Occupant *station);
 };
 #pragma code_seg(".text$006ADBC0")
-bool cSC4FireProtectionSimulator_006ADBC0::UpdateStrike(cISC4Occupant *station)
+bool cSC4FireProtectionSimulator_006ADBC0::UpdateStrikingState(cISC4Occupant *station)
 {
 	unsigned long today = city->GetSimulator()->GetSimDate()->DayNumber();
 	unsigned long oldStart = 0;
@@ -50,9 +49,9 @@ bool cSC4FireProtectionSimulator_006ADBC0::UpdateStrike(cISC4Occupant *station)
 		else
 		{
 			SC4Percentage strength = gFull_006ADBC0;
-			BudgetItem info;
-			if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), type, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(info)))
-				strength = info.strength;
+			cISC4BudgetSimulator::BudgetItem info;
+			if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), type, info))
+				strength = info.funding;
 			if (strength.value >= minimumStrength.value)
 				start = 0;
 		}
@@ -60,9 +59,9 @@ bool cSC4FireProtectionSimulator_006ADBC0::UpdateStrike(cISC4Occupant *station)
 	else
 	{
 		SC4Percentage strength = gFull_006ADBC0;
-		BudgetItem info;
-		if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), type, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(info)))
-			strength = info.strength;
+		cISC4BudgetSimulator::BudgetItem info;
+		if (budgetSimulator->GetBudgetItemForPurpose(station->AsPropertyHolder(), type, info))
+			strength = info.funding;
 		float chance = curve.GetOutputValue(strength.value * 100.0f);
 		if (random.Uniform(0.0, 100.0) < chance)
 			start = today;

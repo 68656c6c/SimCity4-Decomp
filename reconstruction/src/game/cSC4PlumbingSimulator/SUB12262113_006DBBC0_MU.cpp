@@ -45,15 +45,6 @@ struct cISTETerrain_006DBBC0 : cIGZUnknown
 	virtual void vfn_0x3c_006DBBC0(); virtual void vfn_0x40_006DBBC0(); virtual void vfn_0x44_006DBBC0(); virtual void vfn_0x48();
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);
 };
-struct BudgetItem
-{
-	uint32_t department;
-	uint32_t lineItem;
-	int field_0x08, field_0x0c;
-	__int64 amount;
-	int index;
-	int field_0x1c;
-};
 struct cISC4Lot_006DBBC0 : cIGZUnknown
 {
 	virtual void vfn_0x0c_006DBBC0(); virtual void vfn_0x10_006DBBC0(); virtual void vfn_0x14_006DBBC0(); virtual void vfn_0x18_006DBBC0(); virtual void vfn_0x1c_006DBBC0(); virtual void vfn_0x20_006DBBC0();
@@ -134,27 +125,26 @@ void cSC4PlumbingSimulator_006DBBC0::DoBuildingChanged(cISC4Occupant *occupant, 
 		return;
 
 	cISC4BudgetSimulator *budget = DAT_00b43d64_006DBBC0;
-	BudgetItem purpose;
-	purpose.field_0x1c = 0;
-	if (budget->GetBudgetItemForPurpose(properties, 0xca58c9d5, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(purpose)))
+	cISC4BudgetSimulator::BudgetItem budgetItem;
+	if (budget->GetBudgetItemForPurpose(properties, 0xca58c9d5, budgetItem))
 	{
-		cISC4DepartmentBudget *department = budget->GetDepartmentBudget(purpose.department);
-		if (purpose.lineItem == 0)
+		cISC4DepartmentBudget *department = budget->GetDepartmentBudget(budgetItem.department);
+		if (budgetItem.lineItem == 0)
 		{
-			purpose.lineItem = building->GetBuildingType();
-			budget->ChangeBudgetItemLine(properties, purpose.index, purpose.lineItem);
+			budgetItem.lineItem = building->GetBuildingType();
+			budget->ChangeBudgetItemLine(properties, budgetItem.index, budgetItem.lineItem);
 		}
-		if (purpose.lineItem != 0)
+		if (budgetItem.lineItem != 0)
 		{
-			cISC4LineItem *item = department->GetLineItem(purpose.lineItem);
+			cISC4LineItem *item = department->GetLineItem(budgetItem.lineItem);
 			if (!item)
 			{
-				item = department->CreateLineItemForBuildingType(purpose.lineItem, 0);
+				item = department->CreateLineItemForBuildingType(budgetItem.lineItem, 0);
 				item->SetDisplayFlag(2, 1);
 			}
-			item->AddToFullExpenses(added ? purpose.amount : -purpose.amount);
+			item->AddToFullExpenses(added ? budgetItem.cost : -budgetItem.cost);
 			item->SetSecondaryInfoField(item->GetSecondaryInfoField() + (added ? 1 : -1));
-			AddPropertyValue_006DBBC0(properties, 0x2a58d350, purpose.amount);
+			AddPropertyValue_006DBBC0(properties, 0x2a58d350, budgetItem.cost);
 		}
 	}
 

@@ -661,3 +661,6 @@ date	functions	old	new	original	grade	version
 2026-12-31	006D64B0	G120_006D64B0	cSC4CompressedRouteReader	cSC4CompressedRouteReader	certain	4.cf51.3
 2026-12-31	006D6510	cSC4CompressedRouteReader_006D6510	cSC4CompressedRouteReader	cSC4CompressedRouteReader	certain	4.cf51.3
 2026-12-31	0070E320	Traffic	cSC4TrafficSimulator_0070E320	cSC4TrafficSimulator	certain	4.cf51.3
+2026-12-31	0068FF80	G100B_0068FF80	cSC4BudgetSimulator	cSC4BudgetSimulator	likely	4.cf51.3
+2026-12-31	00691880	G170L_B_00691880	cSC4BudgetSimulator	cSC4BudgetSimulator	likely	4.cf51.3
+2026-12-31	006937B0	cSC4BudgetSimulator_006937B0	cSC4BudgetSimulator	cSC4BudgetSimulator	certain	4.cf51.3

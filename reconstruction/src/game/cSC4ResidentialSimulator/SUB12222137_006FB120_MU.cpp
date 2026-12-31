@@ -35,15 +35,6 @@ public:
 	virtual const tBuildingPurpose_006FB120 *GetBuildingProfile();       // +0x2c
 };
 
-struct BudgetItem
-{
-	uint32_t department;
-	uint32_t lineItem;
-	int field_0x08[4];
-	uint32_t purpose;
-	float fundingRatio_006FB120;                                 // +0x1c
-	BudgetItem() : fundingRatio_006FB120(0.0f) {}
-};
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList_006FB120;
 
@@ -71,13 +62,13 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 	cISCPropertyHolder *holder = building->AsOccupant()->AsPropertyHolder();
 
 	bool isHospital;
-	BudgetItem hospitalBudget;
-	if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xCA565486, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(hospitalBudget)))
+	cISC4BudgetSimulator::BudgetItem hospitalBudget;
+	if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xCA565486, hospitalBudget))
 	{
 		if (hospitalBudget.lineItem == 0)
 		{
 			hospitalBudget.lineItem = building->GetBuildingType();
-			mBudgetSimulator->ChangeBudgetItemLine(holder, hospitalBudget.purpose, hospitalBudget.lineItem);
+			mBudgetSimulator->ChangeBudgetItemLine(holder, hospitalBudget.index, hospitalBudget.lineItem);
 		}
 		cISC4DepartmentBudget *department = mBudgetSimulator->GetDepartmentBudget(hospitalBudget.department);
 		if (!department)
@@ -93,8 +84,8 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 		if (!added && lineItem->GetSecondaryInfoField() == 0)
 			department->RemoveLineItem(hospitalBudget.lineItem);
 
-		BudgetItem staffBudget;
-		if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xEA56549E, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(staffBudget)))
+		cISC4BudgetSimulator::BudgetItem staffBudget;
+		if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xEA56549E, staffBudget))
 		{
 			cISC4DepartmentBudget *staffDepartment = mBudgetSimulator->GetDepartmentBudget(staffBudget.department);
 			if (!staffDepartment)
@@ -155,13 +146,13 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 	}
 
 	bool isSchool;
-	BudgetItem schoolBudget;
-	if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xEA5654B6, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(schoolBudget)))
+	cISC4BudgetSimulator::BudgetItem schoolBudget;
+	if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0xEA5654B6, schoolBudget))
 	{
 		if (schoolBudget.lineItem == 0)
 		{
 			schoolBudget.lineItem = building->GetBuildingType();
-			mBudgetSimulator->ChangeBudgetItemLine(holder, schoolBudget.purpose, schoolBudget.lineItem);
+			mBudgetSimulator->ChangeBudgetItemLine(holder, schoolBudget.index, schoolBudget.lineItem);
 		}
 		cISC4DepartmentBudget *department = mBudgetSimulator->GetDepartmentBudget(schoolBudget.department);
 		if (!department)
@@ -177,8 +168,8 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 		if (!added && lineItem->GetSecondaryInfoField() == 0)
 			department->RemoveLineItem(schoolBudget.lineItem);
 
-		BudgetItem staffBudget;
-		if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0x4A5654BA, reinterpret_cast<cISC4BudgetSimulator::BudgetItem &>(staffBudget)))
+		cISC4BudgetSimulator::BudgetItem staffBudget;
+		if (mBudgetSimulator->GetBudgetItemForPurpose(holder, 0x4A5654BA, staffBudget))
 		{
 			cISC4DepartmentBudget *staffDepartment = mBudgetSimulator->GetDepartmentBudget(staffBudget.department);
 			if (!staffDepartment)
