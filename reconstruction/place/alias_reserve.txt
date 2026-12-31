@@ -237,6 +237,7 @@
 00000000 X ??$__copy@PAUSX006240D0_006240D0_00656BF0@@PAU1@H@_STL@@YAPAUSX006240D0_006240D0_00656BF0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00000000 X ??$__copy@PAUSX007573F0_007573F0@@PAU1@H@_STL@@YAPAUSX007573F0_007573F0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00000000 X ??$__copy@PAUTP73_007CAE00@@PAU1@H@_STL@@YAPAUTP73_007CAE00@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00000000 X ??$__copy@PAUTravelPoint@@PAU1@H@_STL@@YAPAUTravelPoint@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00000000 X ??$__copy@PAUVertex_656150_00656150@@PAU1@H@_STL@@YAPAUVertex_656150_00656150@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00000000 X ??$__copy@PAUVtx16_0065E410@@PAU1@H@_STL@@YAPAUVtx16_0065E410@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 00000000 X ??$__copy@PAUVtx64_0064BC80@@PAU1@H@_STL@@YAPAUVtx64_0064BC80@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
@@ -8794,6 +8795,8 @@
 00000000 X ?Assign_4089b0@Vec_5290F0_005290F0@@QAEXPAU1@HHPAX@Z
 00000000 X ?Assign_464760@Sub588_005883C0@@QAEXPBU1@@Z
 00000000 X ?Assign_478950@E_480310_00480310@@QAEXPBU1@@Z
+00000000 X ?Assist_PickInitialDir@cSC4Watercraft@@QAEHXZ
+00000000 X ?Assist_PickNewDir@cSC4Watercraft@@QAEXHHAAH@Z
 00000000 X ?At@CellArray@@QAEPAUCell3@@H@Z
 00000000 X ?At@CellArray_00431180@@QAEPAUCell3_00431180@@H@Z
 00000000 X ?At@DM_006A7020@@QAEPAPAUIDemand_006A7020@@PAI@Z
@@ -10566,6 +10569,7 @@
 00000000 X ?CollideWithBuildings_005B9790@cSC4ParticlesEffect_005B9790@@AAEXPAUcParticle_005B9790@@@Z
 00000000 X ?CollideWithObstacles_005BAF30@cSC4RigidBodySimulator2D_005BAF30@@QAEXIPAUBody_005BAF30@@PAV?$vector@PAUBody_005BAF30@@V?$allocator@PAUBody_005BAF30@@@_STL@@@_STL@@@Z
 00000000 X ?CollideWithTerrain_005B9790@cSC4ParticlesEffect_005B9790@@AAE_NPAUcParticle_005B9790@@PAUcS3DVector3_005B9790@@M@Z
+00000000 X ?CollisionDetection@cSC4WatercraftManager@@QAEPAUcSC4Watercraft@@PAU2@UcS3DVector3@@M@Z
 00000000 X ?ColorBox8D6CF0@@YAXPAXHHHHHH@Z
 00000000 X ?Combine@cSC4Rect_007D6540@@QAEXPBU1@0@Z
 00000000 X ?CombineCell_006F6F80_006FF520@@YAXPAEEH@Z
@@ -23170,6 +23174,7 @@
 00000000 X ?GetNext@cRandomCellIterator_006F6A70@@QAE_NPAH0@Z
 00000000 X ?GetNext@cRandomIterator_00709200@@QAE_NAAH0@Z
 00000000 X ?GetNext@cS3DTriangleIterator_00803370@@QAE_NPAH@Z
+00000000 X ?GetNext@cSC4CompressedRouteReader@@QAEDPAUsCellStep@@@Z
 00000000 X ?GetNext@cSC4CompressedRouteReader@@QAE_NPAUtRouteCell@@@Z
 00000000 X ?GetNext@cSC4CompressedRouteReader_004C38D0@@QAE_NPAUcRouteCell_004C38D0@@@Z
 00000000 X ?GetNext@cSC4CompressedRouteReader_0056FD60@@QAE_NPAUsRouteCell_0056FD60@@@Z
@@ -34953,6 +34958,7 @@
 00000000 X ?UpdateDeals@cSC4NeighborsSimulator@@QAEX_N0@Z
 00000000 X ?UpdateDeals@cSC4NeighborsSimulator_006D0E50@@AAEX_N0@Z
 00000000 X ?UpdateDecal@cSTEOverlayManager@@QAEXAAUtDecal@@_N@Z
+00000000 X ?UpdateDecal@cSTEOverlayManager@@QAEXABUtDecal@@_N@Z
 00000000 X ?UpdateDetail_00593E10@cSC4EffectsManager_00593E10@@QAEXXZ
 00000000 X ?UpdateDisplay_007B7A80@cSC4WinSnapshotTaker_007B7A80@@QAEXXZ
 00000000 X ?UpdateEdges@tCellInfo_00634820@@QAEXXZ
@@ -36287,6 +36293,7 @@
 00000000 X ?_M_insert_overflow@?$vector@UT1331_005A4FE0@@V?$allocator@UT1331_005A4FE0@@@_STL@@@_STL@@IAEXPAUT1331_005A4FE0@@ABU3@ABU__false_type@2@I_N@Z
 00000000 X ?_M_insert_overflow@?$vector@UT@@V?$allocator@UT@@@_STL@@@_STL@@IAEXPAUT@@ABU3@ABU__false_type@2@I_N@Z
 00000000 X ?_M_insert_overflow@?$vector@UTextLine_007BE7A0@@V?$allocator@UTextLine_007BE7A0@@@_STL@@@_STL@@IAEXPAUTextLine_007BE7A0@@ABU3@ABU__false_type@2@I_N@Z
+00000000 X ?_M_insert_overflow@?$vector@UTravelPoint@@V?$allocator@UTravelPoint@@@_STL@@@_STL@@IAEXPAUTravelPoint@@ABU3@ABU__false_type@2@I_N@Z
 00000000 X ?_M_insert_overflow@?$vector@UVectorPair_00728000@@V?$allocator@UVectorPair_00728000@@@_STL@@@_STL@@IAEXPAUVectorPair_00728000@@ABU3@ABU__false_type@2@I_N@Z
 00000000 X ?_M_insert_overflow@?$vector@UVertex_656150_00656150@@V?$allocator@UVertex_656150_00656150@@@_STL@@@_STL@@IAEXPAUVertex_656150_00656150@@ABU3@ABU__false_type@2@I_N@Z
 00000000 X ?_M_insert_overflow@?$vector@UVisit65_00659240@@V?$allocator@UVisit65_00659240@@@_STL@@@_STL@@IAEXPAUVisit65_00659240@@ABU3@ABU__false_type@2@I_N@Z
@@ -42659,6 +42666,7 @@
 00000000 X ?push_back@?$vector@USX004936A0_004936A0_00493750@@V?$allocator@USX004936A0_004936A0_00493750@@@_STL@@@_STL@@QAEXABUSX004936A0_004936A0_00493750@@@Z
 00000000 X ?push_back@?$vector@USX004936A0_004936A0_00494310@@V?$allocator@USX004936A0_004936A0_00494310@@@_STL@@@_STL@@QAEXABUSX004936A0_004936A0_00494310@@@Z
 00000000 X ?push_back@?$vector@UTrackSettings_004F2910@@V?$allocator@UTrackSettings_004F2910@@@_STL@@@_STL@@QAEXABUTrackSettings_004F2910@@@Z
+00000000 X ?push_back@?$vector@UTravelPoint@@V?$allocator@UTravelPoint@@@_STL@@@_STL@@QAEXABUTravelPoint@@@Z
 00000000 X ?push_back@?$vector@UTunnelSpan_00638770@@V?$allocator@UTunnelSpan_00638770@@@_STL@@@_STL@@QAEXABUTunnelSpan_00638770@@@Z
 00000000 X ?push_back@?$vector@UWallVertex_0064C2C0@@V?$allocator@UWallVertex_0064C2C0@@@_STL@@@_STL@@QAEXABUWallVertex_0064C2C0@@@Z
 00000000 X ?push_back@?$vector@UcBridgePiece@@V?$allocator@UcBridgePiece@@@_STL@@@_STL@@QAEXABUcBridgePiece@@@Z

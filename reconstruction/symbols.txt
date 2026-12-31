@@ -63852,3 +63852,14 @@
 009AD684 F ?GetColumnWidthInternal@cGZWinGrid@@QAEHH@Z
 009ADE44 F ?MakeRoom@cGZWinGrid@@QAE_NHHHH@Z
 009AE387 F ?GetRowHeightInternal@cGZWinGrid@@QAEHH@Z
+004B2400 F ?push_back@?$vector@UTravelPoint@@V?$allocator@UTravelPoint@@@_STL@@@_STL@@QAEXABUTravelPoint@@@Z
+00566F60 F ?Assist_PickNewDir@cSC4Watercraft@@QAEXHHAAH@Z
+00567FD0 F ?Assist_PickInitialDir@cSC4Watercraft@@QAEHXZ
+005690D0 F ?CollisionDetection@cSC4WatercraftManager@@QAEPAUcSC4Watercraft@@PAU2@UcS3DVector3@@M@Z
+00638C60 F ?_M_insert_overflow@?$vector@UTravelPoint@@V?$allocator@UTravelPoint@@@_STL@@@_STL@@IAEXPAUTravelPoint@@ABU3@ABU__false_type@2@I_N@Z
+006D6510 F ?GetNext@cSC4CompressedRouteReader@@QAEDPAUsCellStep@@@Z
+007257C0 F ??$__copy@PAUTravelPoint@@PAU1@H@_STL@@YAPAUTravelPoint@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00B43CF0 D ?DAT_00b43cf0@@3PAVcISTESurfaceWater@@A
+00B43D50 D ?DAT_00b43d50@@3PAUcSC4WatercraftManager@@A
+00738A10 F ?AddOverlay@cSTEOverlayManager@@QAEXH@Z
+0073A1B0 F ?UpdateDecal@cSTEOverlayManager@@QAEXABUtDecal@@_N@Z

@@ -1,41 +1,11 @@
+// cSTEOverlayManager::AddShadowDecal: adds a decal with a shadow texture and returns its index with bit 31 set, or -1.
 #include <vector>
 #include <math.h>
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "cRZAutoRefCount.h"
 
-extern float DAT_00b4b3c8;                           // start value of the vectors
-
-// The assignment is the one of the integrated copy assignment of the record, 0x00735820
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	cRZAutoRefCount &operator=(const cRZAutoRefCount &other)
-	{
-		if (&other != this)
-			*this = other.p;
-		return *this;
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		if (q != p)
-		{
-			T *old = p;
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-
-	T *p;
-};
+extern float DAT_00b4b3c8;                           // nS3D::k_zero, start value of the vectors
 
 class cOverlayTexture
 {
@@ -47,11 +17,7 @@ struct tSize
 {
 	uint32_t width, height;
 };
-class cIOverlayResource : public cIGZUnknown
-{
-public:
-	virtual void GetSize(tSize &size) = 0;           // +0x0c
-};
+class cIOverlayResource : public cIGZUnknown {};
 struct tTextureInfo
 {
 	char pad_0x00[0xc];
@@ -68,59 +34,46 @@ public:
 	virtual void vfn_0x1c() = 0;
 	virtual void GetTextureInfo(cOverlayTexture *texture, tTextureInfo &info) = 0;   // +0x20
 };
-#define SLOTS8(n) virtual void s##n##0() = 0; virtual void s##n##1() = 0; virtual void s##n##2() = 0; virtual void s##n##3() = 0; \
-	virtual void s##n##4() = 0; virtual void s##n##5() = 0; virtual void s##n##6() = 0; virtual void s##n##7() = 0;
 struct cS3DRect
 {
 	float left, top, right, bottom;
 };
-class cITerrainView : public cIGZUnknown             // TODO(layout): slots 3 to 67 are placeholders
-{
-public:
-	SLOTS8(1) SLOTS8(2) SLOTS8(3) SLOTS8(4) SLOTS8(5) SLOTS8(6) SLOTS8(7) SLOTS8(8)
-	virtual void vfn_0x10c() = 0;
-	virtual void InvalidateCells(int, uint8_t layer, const cRZRect &cells, int) = 0;   // +0x110
-};
+class cITerrainView : public cIGZUnknown {};           // the slots of its own are not used here
 
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3(const cS3DVector3 &other) : x(other.x), y(other.y), z(other.z) {}
-};
-extern const cS3DVector3 DAT_00b0d4e4;               // white
 struct cS3DVector4
 {
 	float x, y, z, w;
 	cS3DVector4() : x(DAT_00b4b3c8), y(DAT_00b4b3c8), z(DAT_00b4b3c8), w(DAT_00b4b3c8) {}
 	cS3DVector4(float ax, float ay, float az, float aw) : x(ax), y(ay), z(az), w(aw) {}
 	cS3DVector4(const cS3DVector4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
-	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
-	cS3DVector4 operator-() const { return cS3DVector4(-x, -y, -z, -w); }
-	cS3DVector4 operator+(const cS3DVector4 &o) const { return cS3DVector4(x + o.x, y + o.y, z + o.z, w + o.w); }
-	void SetSum(const cS3DVector4 &a, const cS3DVector4 &b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-	cS3DVector4 operator*(float s) const { return cS3DVector4(x * s, y * s, z * s, w * s); }
-	float operator[](int i) const { return (&x)[i]; }
+	cS3DVector4 &operator=(const cS3DVector4 &o) { x = o[0]; y = o[1]; z = o[2]; w = o[3]; return *this; }
+	cS3DVector4 &operator+=(const cS3DVector4 &o) { x += o[0]; y += o[1]; z += o[2]; w += o[3]; return *this; }
 	float &operator[](int i) { return (&x)[i]; }
+	float operator[](int i) const { return (&x)[i]; }
+	cS3DVector4 operator-() const { return cS3DVector4(-x, -y, -z, -w); }
+	cS3DVector4 operator*(float s) const { return cS3DVector4(x * s, y * s, z * s, w * s); }
 };
 struct cS3DMatrix4
 {
 	cS3DVector4 rows[4];
 	cS3DMatrix4() {}
-	cS3DMatrix4(const cS3DVector4 &row0, const cS3DVector4 &row1, const cS3DVector4 &row2, const cS3DVector4 &row3)
+	// codegen-only: __forceinline on this constructor, the assignment and the product (the plain forms are called, not expanded)
+	__forceinline cS3DMatrix4(const cS3DVector4 &row0, const cS3DVector4 &row1, const cS3DVector4 &row2, const cS3DVector4 &row3)
 	{
-		rows[0] = row0;
-		rows[1] = row1;
-		rows[2] = row2;
-		rows[3] = row3;
+		SetRow(0, row0);
+		SetRow(1, row1);
+		SetRow(2, row2);
+		SetRow(3, row3);
 	}
-	cS3DMatrix4 &operator=(const cS3DMatrix4 &o)
+	__forceinline cS3DMatrix4 &operator=(const cS3DMatrix4 &o)
 	{
-		rows[0] = o.rows[0];
-		rows[1] = o.rows[1];
-		rows[2] = o.rows[2];
-		rows[3] = o.rows[3];
+		SetRow(0, o.rows[0]);
+		SetRow(1, o.rows[1]);
+		SetRow(2, o.rows[2]);
+		SetRow(3, o.rows[3]);
 		return *this;
 	}
+	void SetRow(int i, const cS3DVector4 &row) { rows[i] = row; }
 	void SetIdentity()
 	{
 		SetColumn(0, cS3DVector4(1.0f, 0.0f, 0.0f, 0.0f));
@@ -129,21 +82,35 @@ struct cS3DMatrix4
 		SetColumn(3, cS3DVector4(0.0f, 0.0f, 0.0f, 1.0f));
 	}
 	cS3DVector4 GetColumn(int i) const { return cS3DVector4(rows[0][i], rows[1][i], rows[2][i], rows[3][i]); }
-	void SetColumn(int i, const cS3DVector4 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; rows[3][i] = v.w; }
+	void SetColumn(int i, const cS3DVector4 &v) { rows[0][i] = v[0]; rows[1][i] = v[1]; rows[2][i] = v[2]; rows[3][i] = v[3]; }
 };
-inline cS3DVector4 operator*(const cS3DVector4 &row, const cS3DMatrix4 &m)
+// codegen-only: the parentheses around the sums (without them the order of the additions differs)
+__forceinline cS3DMatrix4 operator*(const cS3DMatrix4 &a, const cS3DMatrix4 &b)
 {
-	return cS3DVector4(row.y * m.rows[1][0] + (row.z * m.rows[2][0] + row.x * m.rows[0][0]) + row.w * m.rows[3][0],
-	                   row.y * m.rows[1][1] + (row.z * m.rows[2][1] + row.x * m.rows[0][1]) + row.w * m.rows[3][1],
-	                   row.y * m.rows[1][2] + (row.z * m.rows[2][2] + row.x * m.rows[0][2]) + row.w * m.rows[3][2],
-	                   row.y * m.rows[1][3] + (row.z * m.rows[2][3] + row.x * m.rows[0][3]) + row.w * m.rows[3][3]);
-}
-inline cS3DMatrix4 operator*(const cS3DMatrix4 &a, const cS3DMatrix4 &b)
-{
-	return cS3DMatrix4(a.rows[0] * b, a.rows[1] * b, a.rows[2] * b, a.rows[3] * b);
+	return cS3DMatrix4(
+		cS3DVector4(
+			(b.rows[0][0] * a.rows[0][0] + b.rows[1][0] * a.rows[0][1] + b.rows[2][0] * a.rows[0][2] + b.rows[3][0] * a.rows[0][3]),
+			(b.rows[0][1] * a.rows[0][0] + b.rows[1][1] * a.rows[0][1] + b.rows[2][1] * a.rows[0][2] + b.rows[3][1] * a.rows[0][3]),
+			(b.rows[0][2] * a.rows[0][0] + b.rows[1][2] * a.rows[0][1] + b.rows[2][2] * a.rows[0][2] + b.rows[3][2] * a.rows[0][3]),
+			(b.rows[0][3] * a.rows[0][0] + b.rows[1][3] * a.rows[0][1] + b.rows[2][3] * a.rows[0][2] + b.rows[3][3] * a.rows[0][3])),
+		cS3DVector4(
+			(b.rows[0][0] * a.rows[1][0] + b.rows[1][0] * a.rows[1][1] + b.rows[2][0] * a.rows[1][2] + b.rows[3][0] * a.rows[1][3]),
+			(b.rows[0][1] * a.rows[1][0] + b.rows[1][1] * a.rows[1][1] + b.rows[2][1] * a.rows[1][2] + b.rows[3][1] * a.rows[1][3]),
+			(b.rows[0][2] * a.rows[1][0] + b.rows[1][2] * a.rows[1][1] + b.rows[2][2] * a.rows[1][2] + b.rows[3][2] * a.rows[1][3]),
+			(b.rows[0][3] * a.rows[1][0] + b.rows[1][3] * a.rows[1][1] + b.rows[2][3] * a.rows[1][2] + b.rows[3][3] * a.rows[1][3])),
+		cS3DVector4(
+			(b.rows[0][0] * a.rows[2][0] + b.rows[1][0] * a.rows[2][1] + b.rows[2][0] * a.rows[2][2] + b.rows[3][0] * a.rows[2][3]),
+			(b.rows[0][1] * a.rows[2][0] + b.rows[1][1] * a.rows[2][1] + b.rows[2][1] * a.rows[2][2] + b.rows[3][1] * a.rows[2][3]),
+			(b.rows[0][2] * a.rows[2][0] + b.rows[1][2] * a.rows[2][1] + b.rows[2][2] * a.rows[2][2] + b.rows[3][2] * a.rows[2][3]),
+			(b.rows[0][3] * a.rows[2][0] + b.rows[1][3] * a.rows[2][1] + b.rows[2][3] * a.rows[2][2] + b.rows[3][3] * a.rows[2][3])),
+		cS3DVector4(
+			(b.rows[0][0] * a.rows[3][0] + b.rows[1][0] * a.rows[3][1] + b.rows[2][0] * a.rows[3][2] + b.rows[3][0] * a.rows[3][3]),
+			(b.rows[0][1] * a.rows[3][0] + b.rows[1][1] * a.rows[3][1] + b.rows[2][1] * a.rows[3][2] + b.rows[3][1] * a.rows[3][3]),
+			(b.rows[0][2] * a.rows[3][0] + b.rows[1][2] * a.rows[3][1] + b.rows[2][2] * a.rows[3][2] + b.rows[3][2] * a.rows[3][3]),
+			(b.rows[0][3] * a.rows[3][0] + b.rows[1][3] * a.rows[3][1] + b.rows[2][3] * a.rows[3][2] + b.rows[3][3] * a.rows[3][3])));
 }
 
-// The flags are changed through a reference: the binary keeps "on" as a value of its own before it is tested.
+// codegen-only: the flags are changed through a reference
 inline void SetBits(uint32_t &value, uint32_t bits, int on)
 {
 	if (on)
@@ -166,33 +133,20 @@ struct tOverlay                                      // 0xB4 bytes
 	short field_0x0a;
 	cRZRect cells;                                   // +0x0c
 	cS3DMatrix4 textureTransform;                     // +0x1c
-	cS3DMatrix4 inverseTransform;                     // +0x5c
+	cS3DMatrix4 inverseTransform;                     // +0x5c, textureTransform * (scale .5, translation .25)
 	float alpha;                                     // +0x9c
-	cS3DVector3 color;                               // +0xa0
+	float color[3];                                  // +0xa0
 	cRZAutoRefCount<cOverlayTexture> texture;        // +0xac
 	cRZAutoRefCount<cIOverlayResource> resource;     // +0xb0
 };
-// 0x00735F40 and 0x007359F0, integrated (SUB12220154_00735F40_MU.cpp, GM1775_007359F0_MU.cpp). Visible here because
-// the caller loads the vtable of the old resource before it clears the pointer in the record: cl only does that when
-// it knows that neither constructor keeps the address of the record.
-inline tOverlay::tOverlay()
-	: flags(0), drawMode(0), field_0x0a(0), alpha(1.0f), color(DAT_00b0d4e4)
-{
-	textureTransform.SetIdentity();
-	flags |= 1;
-}
-inline tOverlay::tOverlay(const tOverlay &other)
-	: next(other.next), flags(other.flags), drawMode(other.drawMode), field_0x0a(other.field_0x0a), cells(other.cells),
-	  textureTransform(other.textureTransform), inverseTransform(other.inverseTransform), alpha(other.alpha),
-	  color(other.color), texture(other.texture), resource(other.resource)
-{
-}
 struct tVec2
 {
 	float x, y;
 	tVec2() {}
 	tVec2(float ax, float ay) : x(ax), y(ay) {}
-	tVec2(const tVec2 &o) : x(o.x), y(o.y) {}
+	tVec2(const tVec2 &o) { x = o[0]; y = o[1]; }
+	tVec2 &operator=(const tVec2 &o) { x = o[0]; y = o[1]; return *this; }
+	float operator[](int i) const { return (&x)[i]; }
 	tVec2 &operator*=(float factor) { x *= factor; y *= factor; return *this; }
 };
 // The binary compares the bits of the two scales with those of 1.0f.
@@ -222,7 +176,7 @@ struct tRingDecal                                    // 0x24 bytes
 	int overlays[8];
 };
 
-// A pool of slots; both list ends are -1 when it is empty.
+// A pool of slots with a list of the free ones; both ends of that list are -1 when no slot is free.
 template <class T> struct tSlotPool
 {
 	std::vector<T> slots;
@@ -257,17 +211,11 @@ class cSTEOverlayManager
 {
 public:
 	virtual void vfn_0x00() = 0;
-	int AddDecal(cOverlayTexture *texture, const tVec2 &position, float size, float rotation);
-	int AddDecal(cIOverlayResource *resource, cOverlayTexture *texture, const tVec2 &position, float size, float rotation);
-	int AddRingDecal(uint32_t textureId, const tVec2 &position, float size, float rotation);
-	void UpdateDecal(tDecal &decal, bool updateNow);
+	void UpdateDecal(const tDecal &decal, bool updateNow);
 	int AddShadowDecal(uint32_t textureId, const tVec2 &position, float size, float rotation, bool flip);
 	void UpdateOverlayCells(int index, const cRZRect &cells);                   // 0x007393B0
 	void UpdateRingDecal(tRingDecal &ring, const cS3DRect &area, bool updateNow);   // 0x007394B0
 	void AddOverlay(int index);                      // 0x00738A10
-	void AddOverlayToCells(int index, const cRZRect &cells);   // 0x00738230
-	void RedisplayStaticOverlay(int index);          // 0x00737D40
-
 	char pad_0x04[0x15 - 4];
 	bool field_0x15;
 	uint8_t layer;                                   // +0x16
@@ -287,38 +235,11 @@ public:
 };
 void __cdecl GetCoveredCells(const cS3DRect &area, cRZRect &cells);   // 0x00735380
 
-// 0x00737D40; visible because AddOverlay calls it and AddRingDecal expands it
-#pragma code_seg(".text$00737D40")
-void cSTEOverlayManager::RedisplayStaticOverlay(int index)
-{
-	cRZRect cells = overlays.slots[index].cells;
-	if (cells.right > cells.left && cells.bottom > cells.top)
-	{
-		cRZRect area;
-		area.left = cells.left;
-		area.top = cells.top;
-		area.right = cells.right;
-		area.bottom = cells.bottom;
-		view->InvalidateCells(0, layer, area, 0);
-	}
-}
-#pragma code_seg()
-// 0x00738A10, integrated (GM83_00738A10_M.cpp); visible here because the callers expand it
-#pragma code_seg(".text$00738A10")
-void cSTEOverlayManager::AddOverlay(int index)
-{
-	if (index != -1 && !field_0x15)
-	{
-		AddOverlayToCells(index, overlays.slots[index].cells);
-		RedisplayStaticOverlay(index);
-	}
-}
-#pragma code_seg()
-// 0x0073A1B0, not matched yet (its best draft): visible here, as is the body of tSlotPool::Add, because the caller
-// 0x0073BF10 and 0x0073AF80 store the decal in the order that shows that neither function keeps its address.
+// 0x0073A1B0, not matched yet. codegen-only: this body and that of tSlotPool::Add have to be visible to the caller below. cl then
+// knows that neither function keeps the address of the decal.
 // Builds the texture transform of a decal from its position, size, aspect ratio and rotation, gives it to the overlay
 // of the decal (or to the eight overlays of a ring decal) and updates the cells the overlay covers.
-inline void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
+inline void cSTEOverlayManager::UpdateDecal(const tDecal &decal, bool updateNow)
 {
 	float aspect = decal.aspectRatio * decal.heightScale;
 	cS3DMatrix4 transform;
@@ -388,12 +309,6 @@ inline void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 			overlay.cells.Intersect(bounds, cells);
 	}
 }
-// Product of a row with a column of the constant matrix (scale .5, translation .25).
-__forceinline float Dot(const cS3DVector4 &a, const cS3DVector4 &b) { return (float)(a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w); }
-__forceinline cS3DVector4 ScaleRow(const cS3DVector4 &row)
-{
-	return cS3DVector4(Dot(row, cS3DVector4(0.5f, 0.0f, 0.0f, 0.25f)), Dot(row, cS3DVector4(0.0f, 0.5f, 0.0f, 0.25f)), Dot(row, cS3DVector4(0.0f, 0.0f, 1.0f, 0.0f)), Dot(row, cS3DVector4(0.0f, 0.0f, 0.0f, 1.0f)));
-}
 #pragma code_seg(".text$0073B3B0")
 int cSTEOverlayManager::AddShadowDecal(uint32_t textureId, const tVec2 &position, float size, float rotation, bool flip)
 {
@@ -404,7 +319,7 @@ int cSTEOverlayManager::AddShadowDecal(uint32_t textureId, const tVec2 &position
 	decal.size = size;
 	decal.rotation = rotation;
 	cRZAutoRefCount<cOverlayTexture> texture;
-	textures->GetMaskTexture(textureId, &texture.p);
+	textures->GetMaskTexture(textureId, texture.AsPPObj());
 	if (!texture)
 		return -1;
 	tTextureInfo info;
@@ -412,26 +327,26 @@ int cSTEOverlayManager::AddShadowDecal(uint32_t textureId, const tVec2 &position
 	decal.aspectRatio = (float)info.size.height / (float)info.size.width;
 	tOverlay overlay;
 	overlay.texture = texture;
-	overlay.SetFlag(8, true);
+	overlay.SetFlag(8, true);                    // set on every shadow decal
 	decal.overlay = overlays.Add(overlay);
 	UpdateDecal(decal, false);
 	int index = decal.overlay;
 	tOverlay &added = overlays.slots[index];
-	if (flip)
+	if (flip)                                    // mirrors v: v = 1 - v (column 3 is 0, 0, 0, 1)
 	{
 		cS3DVector4 column = added.textureTransform.GetColumn(1);
-		column.SetSum(added.textureTransform.GetColumn(3), -column);
+		column = -column;
+		column += added.textureTransform.GetColumn(3);
 		added.textureTransform.SetColumn(1, column);
 	}
-	cS3DVector4 row3 = ScaleRow(added.textureTransform.rows[3]);
-	cS3DVector4 row2 = ScaleRow(added.textureTransform.rows[2]);
-	cS3DVector4 row1 = ScaleRow(added.textureTransform.rows[1]);
-	cS3DVector4 row0 = ScaleRow(added.textureTransform.rows[0]);
-	added.inverseTransform.rows[0] = row0;
-	added.inverseTransform.rows[1] = row1;
-	added.inverseTransform.rows[2] = row2;
-	added.inverseTransform.rows[3] = row3;
+	// the mask uses the middle half of the texture: scale .5, translation .25
+	const cS3DMatrix4 scale(cS3DVector4(0.5f, 0.0f, 0.0f, 0.0f),
+		cS3DVector4(0.0f, 0.5f, 0.0f, 0.0f),
+		cS3DVector4(0.0f, 0.0f, 1.0f, 0.0f),
+		cS3DVector4(0.25f, 0.25f, 0.0f, 1.0f));
+	added.inverseTransform = added.textureTransform * scale;
 	AddOverlay(index);
 	return decals.Add(decal) | 0x80000000;
 }
 #pragma code_seg()
+// submitted: alfrothull; model claude-opus-5-6

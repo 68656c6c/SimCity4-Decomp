@@ -21202,7 +21202,6 @@
 00000000 X ?F@C743_00743840@@QAEXPBH@Z  # src/game/cSTETerrain/GM411_00743840_M.cpp
 00000000 X ?GetOccupantCoverage@C412k_006E0940@@QAE_NHPAM00@Z  # src/game/cSC4PoliceSimulator/GM412_006E0940_M.cpp
 00000000 X ?F@Cv2_00445F10@@QAEXPAH0@Z  # src/game/_unsorted/GM413_00445F10_M.cpp
-00000000 X ?FUN_00567000@@YGXHPAH0@Z  # src/game/cSC4Watercraft/GM413_00567000_M.cpp
 00000000 X ?F@Big_0074D4F0@@QAEPAU1@PBU1@@Z  # src/game/cSTETerrain/GM413_0074D4F0_M.cpp
 00000000 X ?F@FS_007FAFE0@@QAEHDM@Z  # src/game/_unsorted/GM413_007FAFE0_M.cpp
 00000000 X __real@3f7d70a4  # src/game/_unsorted/GM413_007FAFE0_M.cpp
@@ -39474,3 +39473,6 @@
 00000000 X ?QueueTriangle@cTriangleQueue@nSGLDX7@@QAEXPBUcSourceVertex@2@00@Z  # src/game/cFullObj/SGLMMXRaster.cpp
 00000000 X ?IndexSpace@cDevState@@QAEPAGI@Z  # src/game/nSGLDX7/SUB12302201_0088A240_MU.cpp
 00000000 X ?DrawWaterBox@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@@Z  # src/game/cSTETerrainView3D/SUB12302253_007551C0_MU.cpp
+00000000 X ?Assist_DirIntoCell@cSC4Watercraft@@QAEXHAAH0@Z  # src/game/cSC4Watercraft/GM413_00567000_M.cpp
+00000000 X ?Engine_AIPickLocation@cSC4Watercraft@@QAEDXZ  # src/game/cSC4Watercraft/GM413_00567000_M.cpp
+00000000 X ?AddShadowDecal@cSTEOverlayManager@@QAEHIABUtVec2@@MM_N@Z  # src/game/cSTEOverlayManager/SUB12310224_0073B3B0_MU.cpp

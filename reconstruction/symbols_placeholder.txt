@@ -5301,3 +5301,4 @@
 00000000 D ?SeekToBegin@cGZDBSerialRecordAsIGZFile@@UAEIXZ
 00000000 D ?SeekToPosition@cGZDBSerialRecordAsIGZFile@@UAEIH@Z
 00000000 D ?SeekToRelativePosition@cGZDBSerialRecordAsIGZFile@@UAEIH@Z
+00000000 D ??0tOverlay@@QAE@ABU0@@Z

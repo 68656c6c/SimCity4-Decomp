@@ -1,3 +1,5 @@
+"/alternatename:??1?$_List_base@PAVtRecObj_0097B9DF@@V?$allocator@PAVtRecObj_0097B9DF@@@_STL@@@_STL@@QAE@XZ=??1?$_List_base@V?$cRZAutoRefCount@VcIGZUnknown@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ"
+"/alternatename:??1?$_List_base@U?$AR_00421AB0_00421AB0@UConn_00421AB0_00421AB0@@@@V?$A_00421AB0_00421AB0@U?$AR_00421AB0_00421AB0@UConn_00421AB0_00421AB0@@@@$1?DAT_00b207dc_00421AB0_00421AB0@@3PAUMem_00421AB0_00421AB0@@A@@@_STL@@QAE@XZ=?Dtor_00411F80@g6ListD@@QAEXXZ"
 "/alternatename:??1?$_List_base@U?$AR_00421AB0_00421AB0@UDeal_00421AB0_00421AB0@@@@V?$A_00421AB0_00421AB0@U?$AR_00421AB0_00421AB0@UDeal_00421AB0_00421AB0@@@@$1?DAT_00b20d58_00421AB0_00421AB0@@3PAUMem_00421AB0_00421AB0@@A@@@_STL@@QAE@XZ=?Dtor_00421760@d26ListD@@QAEXXZ"
 "/alternatename:??1?$_List_base@U?$pair@$$CBVcRZString@@H@_STL@@V?$allocator@U?$pair@$$CBVcRZString@@H@_STL@@@2@@_STL@@QAE@XZ=?Free7712@ListH5@@QAEXXZ"
 "/alternatename:??1?$_List_base@U?$pair@PAVcGZFontRes_00895564@@I@_STL@@V?$allocator@U?$pair@PAVcGZFontRes_00895564@@I@_STL@@@2@@_STL@@QAE@XZ=??1?$_List_base@UcGZMessage@@V?$allocator@UcGZMessage@@@_STL@@@_STL@@QAE@XZ"
@@ -1004,6 +1006,3 @@
 "/alternatename:??1cHld70D5@@QAE@XZ=??1?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@UcMapLessA@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@@_STL@@QAE@XZ"
 "/alternatename:??1cHld84D5@@QAE@XZ=??1?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@UcMapLessB@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@@_STL@@QAE@XZ"
 "/alternatename:??1cHldacD5@@QAE@XZ=??1?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessC@@V?$allocator@I@2@@_STL@@QAE@XZ"
-"/alternatename:??1cHldb8D5@@QAE@XZ=??1?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessD@@V?$allocator@I@2@@_STL@@QAE@XZ"
-"/alternatename:??1cHldc4D5@@QAE@XZ=??1?$_Rb_tree@IU?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@UcMapLessC@@V?$allocator@U?$pair@$$CBIV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@@_STL@@QAE@XZ"
-"/alternatename:??1cHldd0D5@@QAE@XZ=??1?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$F48L@$03@@V?$allocator@I@2@@_STL@@QAE@XZ"

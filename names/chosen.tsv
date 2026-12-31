@@ -2282,3 +2282,4 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	009AE2EF	cGZWinGrid::Method9AE2EF	cGZWinGrid::MakeRoomForColumn	cGZWinGrid::MakeRoomForColumn	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
 2026-12-31	009AE48F	cGZWinGrid_009AE48F::ScrollCellsVertically	cGZWinGrid::ScrollCellsVertically	cGZWinGrid::ScrollCellsVertically	both Mac pairings	certain	0.980	3.cf51.3
 2026-12-31	009AE813	cGZWinGrid::Slot106	cGZWinGrid::GetCellRect	cGZWinGrid::GetCellRect	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	00567000	FUN_00567000	cSC4Watercraft::Assist_DirIntoCell		nothing	none		3.cf51.3

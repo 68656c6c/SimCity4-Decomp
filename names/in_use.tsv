@@ -5257,3 +5257,4 @@ date	function	new	original	grade
 2026-12-30	005ADD50	cSC4ModelBasedParticlesEffect_005ADD50::RenderActiveParticles	cSC4ModelBasedParticlesEffect::RenderActiveParticles	certain
 2026-12-30	0082FDB0	cGZDrawContextRenderToBuffer::SetGradientTransform	cGZDrawContextRenderToBuffer::SetGradientTransform	certain
 2026-12-30	007551C0	cSTETerrainView3D::DrawWaterBox	cSTETerrainView3D::DrawWaterBox	certain
+2026-12-31	00570620	cSC4Watercraft::Engine_AIPickLocation	cSC4Watercraft::Engine_AIPickLocation	certain
