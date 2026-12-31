@@ -6,38 +6,13 @@
 #include "cIGZBuffer.h"
 #include "cIGZWinScrollbar.h"
 #include "cRZTimer.h"
-
-class cIGZLineFont : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
-	virtual void Unused33() = 0; virtual void Unused34() = 0; virtual void Unused35() = 0;
-	virtual void Unused36() = 0;
-	virtual int32_t CharHeight(void *buffer, uint32_t length) = 0;   // slot 37
-	virtual void Unused38() = 0; virtual void Unused39() = 0; virtual void Unused40() = 0;
-	virtual void Unused41() = 0;
-	virtual int32_t Measure(const char *text, uint32_t length, int32_t a, int32_t b) = 0;   // slot 42
-	virtual void Unused43() = 0; virtual void Unused44() = 0; virtual void Unused45() = 0;
-	virtual void Unused46() = 0; virtual void Unused47() = 0;
-	virtual int32_t Width(const char *text, uint32_t length) = 0;   // slot 48
-	virtual uint32_t Width49(const char *text, uint32_t len, uint32_t *outLen) = 0;   /* slot 49 */ virtual void Unused50() = 0;
-	virtual void DrawText(void *buffer, int32_t x, int32_t y, const char *text, uint32_t length, uint32_t color, uint32_t flags, uint32_t a, uint32_t b) = 0;   // slot 51
-};
+#include "cIGZFont.h"
 
 class cIGZLineInputService : public cIGZUnknown
 {
 public:
 	virtual void U03(); virtual void U04();
-	virtual cIGZLineFont *GetFont(uint32_t id);   // slot 5
+	virtual cIGZFont *GetFont(uint32_t id);   // slot 5
 	virtual void U06();
 	virtual cIGZUnknown *GetObj(uint32_t id);   // slot 7
 	virtual void U08(); 	virtual void U09(); 	virtual void U10(); 	virtual void U11(); 

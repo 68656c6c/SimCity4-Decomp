@@ -28,7 +28,7 @@ void __cdecl FitStringIntoWidth_009A3B67(cRZString &str, int32_t maxWidth, cIGZF
 {
 	if (font && !str.empty())
 	{
-		uint32_t fitting = font->CalculateCharsToFitInWidth(const_cast<char *>(str.data()), str.size(), maxWidth, 0);
+		uint32_t fitting = font->CalculateCharsToFitInWidth(str.data(), str.size(), maxWidth, 0);
 		if (fitting == 0)
 			str.erase();
 		else if (fitting != str.size())
@@ -42,14 +42,14 @@ void __cdecl FitStringIntoWidth_009A3B67(cRZString &str, int32_t maxWidth, cIGZF
 				ellipsis = gEllipsis_009A3B67;
 			cRZRect area;
 			if (ellipsis.size())
-				font->TextArea(const_cast<char *>(ellipsis.data()), ellipsis.size(), area);
+				font->TextArea(ellipsis.data(), ellipsis.size(), area);
 			else
 				area.Set(0, 0, 0, 0);
 			if (area.Width() >= maxWidth)
 				str.erase();
 			else
 			{
-				fitting = font->CalculateCharsToFitInWidth(const_cast<char *>(str.data()), str.size(), maxWidth - area.Width(), 0);
+				fitting = font->CalculateCharsToFitInWidth(str.data(), str.size(), maxWidth - area.Width(), 0);
 				str.erase(fitting);
 				str.RTrim();
 				str.append(ellipsis);

@@ -228,7 +228,7 @@ int32_t cGZWinGrid_009AD6FA::Method9AD6FA(int32_t col, int32_t row, cGridCellEnt
 							if (!(flags & 0x20800))
 							{
 								int32_t width = Method9AD684_009AD6FA(col);   // (called before the text is read)
-								lines = format.font->CalculateNumberOfLines(const_cast<char *>(text->c_str()), text->size(), width);
+								lines = format.font->CalculateNumberOfLines(text->c_str(), text->size(), width);
 							}
 							else
 								lines = 1;

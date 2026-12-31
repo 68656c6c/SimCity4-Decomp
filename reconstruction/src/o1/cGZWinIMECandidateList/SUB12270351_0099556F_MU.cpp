@@ -375,13 +375,13 @@ void cGZWinIMECandidateList_0099556F::SetupWindow(cGZIMECandidateListData_009955
 		cRZString str;
 		RZStringSprintf_0099556F(&str, "%d", i + 1);
 		grid->SetCellTextValue(0, i, str.data(), str.size(), 1, 0);
-		int w = font->GetStringWidth(const_cast<char *>(str.data()), str.size()) + 2;
+		int w = font->GetStringWidth(str.data(), str.size()) + 2;
 		if (numWidth < w)
 			numWidth = w;
 		cWideString_0099556F wide(data->items[i]);
 		RZTextToString_0099556F(wide.data(), wide.size(), 0x10, str);
 		grid->SetCellTextValue(1, i, str.data(), str.size(), 1, 0);
-		w = font->GetStringWidth(const_cast<char *>(str.data()), str.size()) + 2;
+		w = font->GetStringWidth(str.data(), str.size()) + 2;
 		if (textWidth < w)
 			textWidth = w;
 	}

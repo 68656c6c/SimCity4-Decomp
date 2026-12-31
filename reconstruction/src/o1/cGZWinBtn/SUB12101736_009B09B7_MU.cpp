@@ -373,21 +373,21 @@ void cGZWinBtn_009B09B7::update_text_size()
 				available = GetW() - gutterR - gutterL - imageRect.Width();
 			else
 				available = GetW() - gutterR - gutterL;
-			int32_t lines = font->CalculateNumberOfLines(const_cast<char *>(caption.Data()), caption.Strlen(), available);
+			int32_t lines = font->CalculateNumberOfLines(caption.Data(), caption.Strlen(), available);
 			textH = font->CharHeight(NULL, 0) * lines;
 			if (lines == 1)
 			{
 				cRZRect area;
-				font->TextArea(const_cast<char *>(caption.Data()), caption.Strlen(), area);
+				font->TextArea(caption.Data(), caption.Strlen(), area);
 				textW = area.right - area.left;
 			}
 			else
-				textW = font->CalculateWidthOfLines(const_cast<char *>(caption.Data()), caption.Strlen(), textH);
+				textW = font->CalculateWidthOfLines(caption.Data(), caption.Strlen(), textH);
 		}
 		else
 		{
 			cRZRect area;
-			font->TextArea(const_cast<char *>(caption.Data()), caption.Strlen(), area);
+			font->TextArea(caption.Data(), caption.Strlen(), area);
 			textW = area.right - area.left;
 			textH = area.bottom - area.top;
 		}

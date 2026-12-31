@@ -184,8 +184,8 @@ void cLoadingScreen_00776C30::Draw()
 				cIGZFont *font = i != 0 ? mTextFont : mTitleFont;
 				if (!mLines[i].empty())
 				{
-					int width = font->GetStringWidth(const_cast<char *>(mLines[i].ToChar()), mLines[i].Strlen());
-					font->DrawTextLine(mCanvas, (mTextArea.Width() - width) / 2, y, const_cast<char *>(mLines[i].ToChar()), mLines[i].Strlen(),
+					int width = font->GetStringWidth(mLines[i].ToChar(), mLines[i].Strlen());
+					font->DrawTextLine(mCanvas, (mTextArea.Width() - width) / 2, y, mLines[i].ToChar(), mLines[i].Strlen(),
 						mLineColors[i], mBackgroundColor, 0, 0);
 				}
 				y += font->GetLineHeight() + 2;

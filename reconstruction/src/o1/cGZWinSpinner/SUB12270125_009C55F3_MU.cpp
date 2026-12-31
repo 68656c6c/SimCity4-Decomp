@@ -321,12 +321,12 @@ bool cGZWinSpinner_009C55F3::GZPaint()
 		if (color == 0xDEADBEEF)
 		{
 			if (font)
-				font->DrawTextParagraph(member68, text, const_cast<char *>(caption.c_str()), caption.size(), textAlignment, 0x8000000, 0x8000000, 0, 0);
+				font->DrawTextParagraph(member68, text, caption.c_str(), caption.size(), textAlignment, 0x8000000, 0x8000000, 0, 0);
 		}
 		else
 		{
 			if (font)
-				font->DrawTextParagraph(member68, text, const_cast<char *>(caption.c_str()), caption.size(), textAlignment, ConvertPackedRGBToNative(color), 0x8000000, 0, 0);
+				font->DrawTextParagraph(member68, text, caption.c_str(), caption.size(), textAlignment, ConvertPackedRGBToNative(color), 0x8000000, 0, 0);
 		}
 	}
 

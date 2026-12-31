@@ -60,7 +60,7 @@ void cGZGraph_009B7B57::GetAutomaticAxisLabelRect(Axis_009B7B57 axis, cRZRect &r
 				cRZString text;
 				format[2] = decimalPlaces[axis] + '0';
 				text.Sprintf(format, highestValue[axis]);
-				numberSize = numberFont[axis]->GetStringWidth(const_cast<char *>(text.c_str()), text.size());
+				numberSize = numberFont[axis]->GetStringWidth(text.c_str(), text.size());
 			}
 		}
 		else
@@ -74,7 +74,7 @@ void cGZGraph_009B7B57::GetAutomaticAxisLabelRect(Axis_009B7B57 axis, cRZRect &r
 		if (labelFont[axis])
 		{
 			labelHeight = labelFont[axis]->CharHeight(0, 0);
-			labelWidth = labelFont[axis]->GetStringWidth(const_cast<char *>(axisLabel[axis].c_str()), axisLabel[axis].size());
+			labelWidth = labelFont[axis]->GetStringWidth(axisLabel[axis].c_str(), axisLabel[axis].size());
 		}
 		else
 		{

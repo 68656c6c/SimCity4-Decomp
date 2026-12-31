@@ -228,8 +228,8 @@ void cSC4DispatchVehicleView_0046C8B0::BuildCallNumberDisplay(TrackInfo_0046C8B0
             int oldAntialiasing = font->GetAntialiasing();
             font->SetAntialiasing(3);
             text = RZStringSprintf_0046C8B0(text, "%d", vehicle.imageId);
-            iconRect_0046C8B0.right = font->GetStringWidth(const_cast<char *>(text.c_str()), text.size());
-            iconRect_0046C8B0.bottom = font->CharHeight(const_cast<char *>(text.c_str()), text.size());
+            iconRect_0046C8B0.right = font->GetStringWidth(text.c_str(), text.size());
+            iconRect_0046C8B0.bottom = font->CharHeight(text.c_str(), text.size());
             if (iconRect_0046C8B0.right > 32 || iconRect_0046C8B0.bottom > 32)
             {
                 if (iconRect_0046C8B0.right > iconRect_0046C8B0.bottom)
@@ -248,7 +248,7 @@ void cSC4DispatchVehicleView_0046C8B0::BuildCallNumberDisplay(TrackInfo_0046C8B0
                             image->Fill(0, 0);
                             image->Unlock(0x8001);
                         }
-                        font->DrawTextLine(image, 0, 0, const_cast<char *>(text.c_str()), text.size(), 0xff000000, 0x8000000, 0, 0);
+                        font->DrawTextLine(image, 0, 0, text.c_str(), text.size(), 0xff000000, 0x8000000, 0, 0);
                         if (DAT_00b43ca4_0046C8B0 != 0)
                             SetupTexture_0046C8B0(image, DAT_00b43ca4_0046C8B0, &vehicle.texture, 1, 0, 0, 0);
                     }

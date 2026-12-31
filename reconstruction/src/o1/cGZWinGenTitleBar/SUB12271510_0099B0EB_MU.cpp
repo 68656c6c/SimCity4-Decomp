@@ -56,7 +56,7 @@ bool cGZWinGenTitleBar_0099B0EB::calc_display_caption()
 		displayCaption->erase(0, (uint32_t)-1);
 		return true;
 	}
-	uint32_t fit = font->CalculateCharsToFitInWidth(const_cast<char *>(displayCaption->data()), length, width, 0);
+	uint32_t fit = font->CalculateCharsToFitInWidth(displayCaption->data(), length, width, 0);
 	if (fit == 0)
 	{
 		displayCaption->erase(0, (uint32_t)-1);
@@ -71,13 +71,13 @@ bool cGZWinGenTitleBar_0099B0EB::calc_display_caption()
 			ellipsis = strings->GetString(0x5377be31);
 		if (!ellipsis)
 			ellipsis = &dots_0099B0EB;
-		int ellipsisWidth = font->GetStringWidth(const_cast<char *>(ellipsis->Data()), ellipsis->Strlen());
+		int ellipsisWidth = font->GetStringWidth(ellipsis->Data(), ellipsis->Strlen());
 		if (ellipsisWidth >= width)
 		{
 			displayCaption->erase(0, (uint32_t)-1);
 			return true;
 		}
-		uint32_t keep = font->CalculateCharsToFitInWidth(const_cast<char *>(displayCaption->data()), length, width - ellipsisWidth, 0);
+		uint32_t keep = font->CalculateCharsToFitInWidth(displayCaption->data(), length, width - ellipsisWidth, 0);
 		displayCaption->erase(keep, (uint32_t)-1);
 		displayCaption->RTrim();
 		displayCaption->append(ellipsis->Data(), ellipsis->Strlen());

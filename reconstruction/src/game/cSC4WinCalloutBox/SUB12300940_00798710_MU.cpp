@@ -124,7 +124,7 @@ bool cSC4WinCalloutBox_00798710::GZPaint()
 		textHeight = 0;
 		if (static_cast<cIGZString &>(title).Strlen() > 0)
 		{
-			if (titleFont->CalculateTextArea(const_cast<char *>(static_cast<cIGZString &>(title).ToChar()), static_cast<cIGZString &>(title).Strlen(), titleArea, 0, 250, width))
+			if (titleFont->CalculateTextArea(static_cast<cIGZString &>(title).ToChar(), static_cast<cIGZString &>(title).Strlen(), titleArea, 0, 250, width))
 			{
 				textWidth = titleArea.Width() + 4;
 				textHeight = titleArea.Height();
@@ -133,7 +133,7 @@ bool cSC4WinCalloutBox_00798710::GZPaint()
 		titleBottom = textHeight + marginY + 3;
 		if (static_cast<cIGZString &>(text).Strlen() > 0)
 		{
-			if (textFont->CalculateTextArea(const_cast<char *>(static_cast<cIGZString &>(text).ToChar()), static_cast<cIGZString &>(text).Strlen(), textArea, 0, 250, width))
+			if (textFont->CalculateTextArea(static_cast<cIGZString &>(text).ToChar(), static_cast<cIGZString &>(text).Strlen(), textArea, 0, 250, width))
 			{
 				if (textWidth < textArea.Width())
 					textWidth = textArea.Width();
@@ -205,7 +205,7 @@ bool cSC4WinCalloutBox_00798710::GZPaint()
 				if (static_cast<cIGZString &>(title).Strlen() > 0)
 				{
 					titleArea.MoveTo(0, 0);
-					titleFont->DrawTextParagraph(textBuffer, titleArea, const_cast<char *>(static_cast<cIGZString &>(title).ToChar()), static_cast<cIGZString &>(title).Strlen(), 0, color, 0x8000000, 0, 0);
+					titleFont->DrawTextParagraph(textBuffer, titleArea, static_cast<cIGZString &>(title).ToChar(), static_cast<cIGZString &>(title).Strlen(), 0, color, 0x8000000, 0, 0);
 				}
 				if (static_cast<cIGZString &>(text).Strlen() > 0)
 				{
@@ -214,7 +214,7 @@ bool cSC4WinCalloutBox_00798710::GZPaint()
 						textArea.Offset(0, titleArea.Height() + 4);
 					if (meterImage)
 						textArea.Offset(0, meterArea.Height() + 4);
-					textFont->DrawTextParagraph(textBuffer, textArea, const_cast<char *>(static_cast<cIGZString &>(text).ToChar()), static_cast<cIGZString &>(text).Strlen(), 0, color, 0x8000000, 0, 0);
+					textFont->DrawTextParagraph(textBuffer, textArea, static_cast<cIGZString &>(text).ToChar(), static_cast<cIGZString &>(text).Strlen(), 0, color, 0x8000000, 0, 0);
 				}
 				titleFont->UnlockSurfaceForFontUse(textBuffer);
 			}

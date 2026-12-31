@@ -83,7 +83,7 @@ bool cSC4WinText_007BE7A0::GZPaint()
 				bool truncated = false;
 				while (text != textEnd && linesLeft > 0) {
 					uint32_t remaining = textEnd - text;
-					uint32_t length = font->CalculateWordsToFitInWidth(const_cast<char *>(text), remaining, width, 0, 2);
+					uint32_t length = font->CalculateWordsToFitInWidth(text, remaining, width, 0, 2);
 					// codegen-only: length tested twice; known only from the bytes
 					if (length != 0)
 						lines.push_back(TextLine_007BE7A0(text, length));
@@ -120,21 +120,21 @@ bool cSC4WinText_007BE7A0::GZPaint()
 				lineRect.bottom = lineRect.top + lineHeight;
 				for (std::vector<TextLine_007BE7A0>::iterator line = lines.begin(); line != lines.end(); ++line) {
 					if (truncated && line == lines.end() - 1) {
-						int ellipsisWidth = font->GetStringWidth(const_cast<char *>(ellipsis->Data()), ellipsis->Strlen());
+						int ellipsisWidth = font->GetStringWidth(ellipsis->Data(), ellipsis->Strlen());
 						if (ellipsisWidth <= lineRect.Width()) {
-							cRZString last(line->text, font->CalculateCharsToFitInWidth(const_cast<char *>(line->text), line->length, lineRect.Width() - ellipsisWidth, 0));
+							cRZString last(line->text, font->CalculateCharsToFitInWidth(line->text, line->length, lineRect.Width() - ellipsisWidth, 0));
 							last.Append(*ellipsis);
-							font->DrawTextParagraph(member68, lineRect, const_cast<char *>(last.data()), last.size(), horizontalAlign, color, background, 0, 0);
+							font->DrawTextParagraph(member68, lineRect, last.data(), last.size(), horizontalAlign, color, background, 0, 0);
 						}
 					} else {
-						font->DrawTextParagraph(member68, lineRect, const_cast<char *>(line->text), line->length, horizontalAlign, color, background, 0, 0);
+						font->DrawTextParagraph(member68, lineRect, line->text, line->length, horizontalAlign, color, background, 0, 0);
 					}
 					lineRect.Offset(0, lineHeight);
 				}
 			} else {
 				cRZString text(caption);
 				font->FormatForEllipsis(text, *ellipsis, textPos, false);
-				font->DrawTextParagraph(member68, textPos.OffsetBy(rect24.TopLeft()), const_cast<char *>(text.data()), text.size(), horizontalAlign, color, background, 0, 0);
+				font->DrawTextParagraph(member68, textPos.OffsetBy(rect24.TopLeft()), text.data(), text.size(), horizontalAlign, color, background, 0, 0);
 			}
 		}
 		if ((textFlags & 8) && member68->Lock(0x8008)) {

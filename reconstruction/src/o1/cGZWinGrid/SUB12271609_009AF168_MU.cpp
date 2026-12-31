@@ -481,7 +481,7 @@ enum { kGridNoColor = 0x40000000 };
 inline void cGZWinGrid_009AF168::CalcCellDrawingParams(cRZString *text, cGridCellPaint_009AF168 *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB)
 {
 	cIGZFont *font = cell->format->font;
-	int32_t height = font->CharHeight(const_cast<char *>(text->Data()), text->Strlen());
+	int32_t height = font->CharHeight(text->Data(), text->Strlen());
 	uint8_t alignV = cell->format->alignV;
 	if (alignV == 3)
 		*vertical = 1;
@@ -709,7 +709,7 @@ bool cGZWinGrid_009AF168::GZPaint()
 			cRZRect clip = columnRect;
 			int32_t colorA, colorB;
 			CalcCellDrawingParams(&heading, &paint, &columnRect, &vertical, &colorA, &colorB);
-			headingFormat.font->DrawTextParagraph(member68, columnRect, const_cast<char *>(heading.c_str()), heading.size(), vertical, colorA, colorB, &clip, 0);
+			headingFormat.font->DrawTextParagraph(member68, columnRect, heading.c_str(), heading.size(), vertical, colorA, colorB, &clip, 0);
 		}
 	}
 	if (flags & 0x10)
@@ -740,7 +740,7 @@ bool cGZWinGrid_009AF168::GZPaint()
 			cRZRect clip = rowRect;
 			int32_t colorA, colorB;
 			CalcCellDrawingParams(&heading, &paint, &rowRect, &vertical, &colorA, &colorB);
-			headingFormat.font->DrawTextParagraph(member68, rowRect, const_cast<char *>(heading.c_str()), heading.size(), vertical, colorA, colorB, &clip, 0);
+			headingFormat.font->DrawTextParagraph(member68, rowRect, heading.c_str(), heading.size(), vertical, colorA, colorB, &clip, 0);
 		}
 	}
 

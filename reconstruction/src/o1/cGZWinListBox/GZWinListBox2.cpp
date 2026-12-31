@@ -283,7 +283,7 @@ bool cGZWinListBox::Slot48()
 			for (std::list<cLBItem>::iterator it = items.begin(); it != items.end(); ++it)
 			{
 				uint32_t len = (*it).size();
-				uint32_t w = static_cast<cIGZLineFont *>(obj10)->Width49((*it).data(), len, &len);
+				uint32_t w = static_cast<cIGZFont *>(obj10)->GetStringVisibleWidth((*it).data(), len, len);
 				if (maxw < w)
 					maxw = w;
 			}

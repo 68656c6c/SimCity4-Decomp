@@ -181,13 +181,13 @@ void cGZWinText_009C1BD9::GetMinTextArea(cRZRect &area, bool multiLine, bool bou
 					uint32_t start = 0;
 					uint32_t pos = CaptionString_009C1BD9().find('\n', 0);
 					if (pos >= CaptionString_009C1BD9().size())
-						width = font->GetStringWidth(const_cast<char *>(CaptionString_009C1BD9().data()), CaptionString_009C1BD9().size());
+						width = font->GetStringWidth(CaptionString_009C1BD9().data(), CaptionString_009C1BD9().size());
 					else
 					{
 						while (pos < CaptionString_009C1BD9().size())
 						{
 							{
-								int32_t lineWidth = font->GetStringWidth(const_cast<char *>(CaptionString_009C1BD9().data() + start), pos - start);
+								int32_t lineWidth = font->GetStringWidth(CaptionString_009C1BD9().data() + start, pos - start);
 								if (width < lineWidth)
 									width = lineWidth;
 							}
@@ -195,22 +195,22 @@ void cGZWinText_009C1BD9::GetMinTextArea(cRZRect &area, bool multiLine, bool bou
 							pos = CaptionString_009C1BD9().find('\n', pos + 1);
 							if (pos >= CaptionString_009C1BD9().size())
 							{
-								int32_t lineWidth = font->GetStringWidth(const_cast<char *>(CaptionString_009C1BD9().data() + start), CaptionString_009C1BD9().size() - start);
+								int32_t lineWidth = font->GetStringWidth(CaptionString_009C1BD9().data() + start, CaptionString_009C1BD9().size() - start);
 								if (width < lineWidth)
 									width = lineWidth;
 							}
 						}
 					}
-					int32_t height = font->CalculateNumberOfLines(const_cast<char *>(CaptionString_009C1BD9().data()), CaptionString_009C1BD9().size(), width) * font->CharHeight(0, 0);
+					int32_t height = font->CalculateNumberOfLines(CaptionString_009C1BD9().data(), CaptionString_009C1BD9().size(), width) * font->CharHeight(0, 0);
 					area.Set(0, 0, width, height);
 				}
 				else
 				{
 					int32_t lineHeight = font->CharHeight(0, 0);
 					int32_t maxWidth = lineHeight * 60;
-					int32_t lines = font->CalculateNumberOfLines(const_cast<char *>(CaptionString_009C1BD9().data()), CaptionString_009C1BD9().size(), maxWidth);
+					int32_t lines = font->CalculateNumberOfLines(CaptionString_009C1BD9().data(), CaptionString_009C1BD9().size(), maxWidth);
 					int32_t height = lines * lineHeight;
-					int32_t width = font->GetStringWidth(const_cast<char *>(CaptionString_009C1BD9().data()), CaptionString_009C1BD9().size());
+					int32_t width = font->GetStringWidth(CaptionString_009C1BD9().data(), CaptionString_009C1BD9().size());
 					if (lines <= 1)
 						maxWidth = std::min(width, maxWidth);
 					area.Set(0, 0, maxWidth, height);
@@ -221,12 +221,12 @@ void cGZWinText_009C1BD9::GetMinTextArea(cRZRect &area, bool multiLine, bool bou
 				int32_t width = GetW() - gutterX * 2;
 				if (width < 1)
 					width = 1;
-				int32_t height = font->CalculateNumberOfLines(const_cast<char *>(CaptionString_009C1BD9().data()), CaptionString_009C1BD9().size(), width) * font->CharHeight(0, 0);
+				int32_t height = font->CalculateNumberOfLines(CaptionString_009C1BD9().data(), CaptionString_009C1BD9().size(), width) * font->CharHeight(0, 0);
 				area.Set(0, 0, width, height);
 			}
 		}
 		else
-			font->TextArea(const_cast<char *>(CaptionString_009C1BD9().data()), CaptionString_009C1BD9().size(), area);
+			font->TextArea(CaptionString_009C1BD9().data(), CaptionString_009C1BD9().size(), area);
 	}
 	else
 		area.Set(0, 0, 1, 1);

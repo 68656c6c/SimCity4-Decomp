@@ -112,14 +112,14 @@ void cSC4WinIMECandidateList_0079CA90::SetupWindow(cGZIMECandidateListData_0079C
 		cRZString text;
 		text.Sprintf("%d", i % 9 + 1);
 		mGrid->SetCellTextValue(0, i, text.data(), text.size(), 1, false);
-		int width = mFont->GetStringWidth(const_cast<char *>(text.data()), text.size()) + 2;
+		int width = mFont->GetStringWidth(text.data(), text.size()) + 2;
 		if (numberWidth < width)
 			numberWidth = width;
 
 		std::basic_string<unsigned short> candidate_0079CA90(data->mCandidates[i]);
 		RZTextToString_0079CA90(candidate_0079CA90.data(), candidate_0079CA90.size(), 0x10, &text);
 		mGrid->SetCellTextValue(2, i, text.data(), text.size(), 1, false);
-		width = mFont->GetStringWidth(const_cast<char *>(text.data()), text.size()) + 2;
+		width = mFont->GetStringWidth(text.data(), text.size()) + 2;
 		if (textWidth < width)
 			textWidth = width;
 

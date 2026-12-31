@@ -76,7 +76,7 @@ bool cGZWinPanel_009C2BA6::GZPaint()
 	if (style == 0 && GetCaption()->Strlen())
 	{
 		cRZRect rc(0, (gPanelH_009C2BA6 - font->CharHeight(0, 0)) / 2, GetW(), gPanelH_009C2BA6);
-		return font->DrawTextParagraph(buf, rc, const_cast<char *>(GetCaption()->Data()), GetCaption()->Strlen(), 1, 0x8000000, 0x8000000, 0, 0);
+		return font->DrawTextParagraph(buf, rc, GetCaption()->Data(), GetCaption()->Strlen(), 1, 0x8000000, 0x8000000, 0, 0);
 	}
 	return true;
 }

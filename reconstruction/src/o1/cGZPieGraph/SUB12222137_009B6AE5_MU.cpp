@@ -217,14 +217,14 @@ void cGZPieGraph_009B6AE5::DrawGraphData(cIGZBuffer *canvas)
 				GetSliceCenter_009B6AE5(angle, angle + sizes[i], &middle);
 				format[2] = labelDecimals + '0';
 				label.Sprintf(format, sizes[i] * 100.0f);
-				int32_t characterCount;
+				uint32_t characterCount;
 				int32_t height = labelFont->CharHeight(0, 0);
-				int32_t width = labelFont->GetStringVisibleWidth(const_cast<char *>(label.data()), label.size(), reinterpret_cast<uint32_t &>(characterCount));
+				int32_t width = labelFont->GetStringVisibleWidth(label.data(), label.size(), characterCount);
 				uint32_t labelColor = slices[i].labelColor;
 				if (labelColor == 0x80000000)
-					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, const_cast<char *>(label.data()), characterCount, 0x8000000, 0x8000000, 0, 0);
+					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, label.data(), characterCount, 0x8000000, 0x8000000, 0, 0);
 				else
-					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, const_cast<char *>(label.data()), characterCount, labelColor, 0x8000000, 0, 0);
+					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, label.data(), characterCount, labelColor, 0x8000000, 0, 0);
 			}
 			angle += sizes[i];
 		}
@@ -286,14 +286,14 @@ void cGZPieGraph_009B6AE5::DrawGraphData(cIGZBuffer *canvas)
 				char format[] = "%._f%%";
 				format[2] = labelDecimals + '0';
 				label.Sprintf(format, sizes[i] * 100.0f);
-				int32_t characterCount;
+				uint32_t characterCount;
 				int32_t height = labelFont->CharHeight(0, 0);
-				int32_t width = labelFont->GetStringVisibleWidth(const_cast<char *>(label.data()), label.size(), reinterpret_cast<uint32_t &>(characterCount));
+				int32_t width = labelFont->GetStringVisibleWidth(label.data(), label.size(), characterCount);
 				uint32_t labelColor = slices[i].labelColor;
 				if (labelColor == 0x80000000)
-					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, const_cast<char *>(label.data()), characterCount, 0x8000000, 0x8000000, 0, 0);
+					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, label.data(), characterCount, 0x8000000, 0x8000000, 0, 0);
 				else
-					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, const_cast<char *>(label.data()), characterCount, labelColor, 0x8000000, 0, 0);
+					labelFont->DrawTextLine(canvas, middle.x - width / 2, middle.y - height / 2, label.data(), characterCount, labelColor, 0x8000000, 0, 0);
 			}
 			angle += sizes[i];
 		}

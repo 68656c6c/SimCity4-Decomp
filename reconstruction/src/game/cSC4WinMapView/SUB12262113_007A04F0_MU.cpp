@@ -184,7 +184,7 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 								area.right -= marginX * 2;
 								area.bottom -= marginY * 2;
 								caption.Trim();
-								font->CalculateTextArea(const_cast<char *>(caption.ToChar()), caption.size(), area, 1, 1);
+								font->CalculateTextArea(caption.ToChar(), caption.size(), area, 1, 1);
 								top += (uint32_t)(area.bottom - area.top + 17) / 18 * 18;
 							}
 						}

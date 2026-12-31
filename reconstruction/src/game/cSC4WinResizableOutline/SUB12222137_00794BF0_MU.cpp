@@ -55,7 +55,7 @@ bool cSC4WinResizableOutline_00794BF0::GZPaint()
 		text.Sprintf("%u x %u", mArea.Width() - 2, mArea.Height() - 2);
 		int oldMode = mFont->GetAntialiasing();
 		mFont->SetAntialiasing(1);
-		mFont->DrawTextLine(mBuffer, 8, 8, const_cast<char *>(text.data()), text.size(), color, 0x8000000, 0, 0);
+		mFont->DrawTextLine(mBuffer, 8, 8, text.data(), text.size(), color, 0x8000000, 0, 0);
 		mFont->SetAntialiasing(oldMode);
 	}
 	return true;
