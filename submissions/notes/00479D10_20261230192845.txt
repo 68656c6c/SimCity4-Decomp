@@ -1,0 +1,1 @@
+00479D10	noratheexplora	Claude Opus 5.6 Element type of the vectors: unsigned long, not unsigned int. The binary calls the _M_fill_insert at 0x00423320, which the integrated code has as vector<unsigned long>; the copy for vector<unsigned int> is at 0x00995098. Matched callers of 0x005FF510 also pass vector<unsigned long>.

@@ -80,7 +80,7 @@ class cISC4ZoneDeveloper
 {
 public:
 	SLOTS4(vfn_a) virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void SetModifierKeys(bool control, bool shiftUp, bool alt);     // +0x1c
+	virtual void SetOptions(bool control, bool shiftUp, bool alt);     // +0x1c
 };
 class cISC4View3DWin
 {
@@ -135,7 +135,7 @@ public:
 #pragma code_seg(".text$004DBE40")
 bool cSC4ViewInputControlZone::OnMouseMove(int screenX, int screenY, uint32_t modifiers)
 {
-	gZoneDeveloper_00B43DB0->SetModifierKeys((modifiers >> 2) & 1, ~(uint8_t)modifiers & 1, (modifiers >> 1) & 1);
+	gZoneDeveloper_00B43DB0->SetOptions((modifiers >> 2) & 1, ~(uint8_t)modifiers & 1, (modifiers >> 1) & 1);
 	cS3DVector3 position(gInvalidCoordinate_00B21930, gInvalidCoordinate_00B21930, gInvalidCoordinate_00B21930);
 	if (view3D->PickTerrain(screenX, screenY, &position, 0))
 	{
