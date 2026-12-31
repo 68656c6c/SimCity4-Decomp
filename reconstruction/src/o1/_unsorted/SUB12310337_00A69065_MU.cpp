@@ -70,8 +70,7 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
 {
     int isPos[576];
     float isRatio[576];
-    int sb, ss, i, sfb, lines, last;  // sb also counts lines down
-    unsigned window;
+    int sb, ss, i, sfb, lines, lastLine;  // sb also counts lines down, i is also the first line of a band
 
     if (channels == 1) {
         for (sb = 0; sb < 32; sb++)
@@ -95,15 +94,15 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
         if (gi->window_switching_flag && gi->block_type == 2) {
             if (gi->mixed_block_flag) {
                 int maxBand = 0;
-                for (window = 0; window < 3; window++) {
-                    last = 2;
+                for (unsigned window = 0; window < 3; window++) {
+                    int lastBand = 2;
                     for (sfb = 12; sfb >= 3; sfb--) {
-                        int start = DAT_00AF5208[sfreqIndexLsf].s[sfb];
-                        lines = DAT_00AF5208[sfreqIndexLsf].s[sfb + 1] - start;
-                        i = 3 * start + (window + 1) * lines - 1;
+                        i = DAT_00AF5208[sfreqIndexLsf].s[sfb];
+                        lines = DAT_00AF5208[sfreqIndexLsf].s[sfb + 1] - i;
+                        i = 3 * i + (window + 1) * lines - 1;
                         while (lines > 0) {
                             if (in[1][DAT_00AFD608[i]][DAT_00AFD848[i]] != 0.0f) {
-                                last = sfb;
+                                lastBand = sfb;
                                 sfb = -10;
                                 lines = -10;
                             }
@@ -111,13 +110,13 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                             i--;
                         }
                     }
-                    sfb = last + 1;
+                    sfb = lastBand + 1;
                     if (sfb > maxBand)
                         maxBand = sfb;
                     for (; sfb < 12; sfb++) {
-                        int start = DAT_00AF5208[sfreqIndexLsf].s[sfb];
-                        sb = DAT_00AF5208[sfreqIndexLsf].s[sfb + 1] - start;
-                        i = 3 * start + window * sb;
+                        i = DAT_00AF5208[sfreqIndexLsf].s[sfb];
+                        sb = DAT_00AF5208[sfreqIndexLsf].s[sfb + 1] - i;
+                        i = 3 * i + window * sb;
                         for (; sb > 0; sb--) {
                             isPos[i] = scalefac[1].s[window][sfb];
                             if (isPos[i] != kIllegalPosition) {
@@ -132,9 +131,9 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                     int from = DAT_00AF5208[sfreqIndexLsf].s[10];
                     sb = DAT_00AF5208[sfreqIndexLsf].s[11] - from;
                     from = 3 * from + window * sb;
-                    int start = DAT_00AF5208[sfreqIndexLsf].s[11];
-                    sb = DAT_00AF5208[sfreqIndexLsf].s[12] - start;
-                    i = 3 * start + window * sb;
+                    i = DAT_00AF5208[sfreqIndexLsf].s[11];
+                    sb = DAT_00AF5208[sfreqIndexLsf].s[12] - i;
+                    i = 3 * i + window * sb;
                     for (; sb > 0; sb--) {
                         isPos[i] = isPos[from];
                         if (lsf) {
@@ -148,10 +147,10 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                 if (maxBand <= 3) {
                     sb = 2;
                     ss = 17;
-                    last = -1;
+                    lastLine = -1;
                     while (sb >= 0) {
                         if (in[1][sb][ss] != 0.0f) {
-                            last = sb * 18 + ss;
+                            lastLine = sb * 18 + ss;
                             sb = -1;
                         } else {
                             ss--;
@@ -162,7 +161,7 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                         }
                     }
                     i = 0;
-                    while (DAT_00AF5208[sfreqIndexLsf].l[i] <= last)
+                    while (DAT_00AF5208[sfreqIndexLsf].l[i] <= lastLine)
                         i++;
                     sfb = i;
                     i = DAT_00AF5208[sfreqIndexLsf].l[i];
@@ -180,15 +179,15 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                     }
                 }
             } else {
-                for (window = 0; window < 3; window++) {
-                    last = -1;
+                for (unsigned window = 0; window < 3; window++) {
+                    int lastBand = -1;
                     for (sfb = 12; sfb >= 0; sfb--) {
-                        int start = DAT_00AF5208[sfreqIndexLsf].s[sfb];
-                        lines = DAT_00AF5208[sfreqIndexLsf].s[sfb + 1] - start;
-                        i = 3 * start + (window + 1) * lines - 1;
+                        i = DAT_00AF5208[sfreqIndexLsf].s[sfb];
+                        lines = DAT_00AF5208[sfreqIndexLsf].s[sfb + 1] - i;
+                        i = 3 * i + (window + 1) * lines - 1;
                         while (lines > 0) {
                             if (in[1][DAT_00AFD608[i]][DAT_00AFD848[i]] != 0.0f) {
-                                last = sfb;
+                                lastBand = sfb;
                                 sfb = -10;
                                 lines = -10;
                             }
@@ -196,11 +195,11 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                             i--;
                         }
                     }
-                    sfb = last + 1;
+                    sfb = lastBand + 1;
                     for (; sfb < 12; sfb++) {
-                        int start = DAT_00AF5208[sfreqIndexLsf].s[sfb];
-                        sb = DAT_00AF5208[sfreqIndexLsf].s[sfb + 1] - start;
-                        i = 3 * start + window * sb;
+                        i = DAT_00AF5208[sfreqIndexLsf].s[sfb];
+                        sb = DAT_00AF5208[sfreqIndexLsf].s[sfb + 1] - i;
+                        i = 3 * i + window * sb;
                         for (; sb > 0; sb--) {
                             isPos[i] = scalefac[1].s[window][sfb];
                             if (isPos[i] != kIllegalPosition) {
@@ -215,9 +214,9 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                     int from = DAT_00AF5208[sfreqIndexLsf].s[10];
                     sb = DAT_00AF5208[sfreqIndexLsf].s[11] - from;
                     from = 3 * from + window * sb;
-                    int start = DAT_00AF5208[sfreqIndexLsf].s[11];
-                    sb = DAT_00AF5208[sfreqIndexLsf].s[12] - start;
-                    i = 3 * start + window * sb;
+                    i = DAT_00AF5208[sfreqIndexLsf].s[11];
+                    sb = DAT_00AF5208[sfreqIndexLsf].s[12] - i;
+                    i = 3 * i + window * sb;
                     for (; sb > 0; sb--) {
                         isPos[i] = isPos[from];
                         if (lsf) {
@@ -232,10 +231,10 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
         } else {
             sb = 31;
             ss = 17;
-            last = 0;
+            lastLine = 0;
             while (sb >= 0) {
                 if (in[1][sb][ss] != 0.0f) {
-                    last = sb * 18 + ss;
+                    lastLine = sb * 18 + ss;
                     sb = -1;
                 } else {
                     ss--;
@@ -246,7 +245,7 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
                 }
             }
             i = 0;
-            while (DAT_00AF5208[sfreqIndexLsf].l[i] <= last)
+            while (DAT_00AF5208[sfreqIndexLsf].l[i] <= lastLine)
                 i++;
             sfb = i;
             i = DAT_00AF5208[sfreqIndexLsf].l[i];
@@ -299,3 +298,4 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
         }
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

@@ -566,6 +566,7 @@
 "/alternatename:?SetIntA8@cGZWinPie@@UAEXHH@Z=?SetMajorTickLength@cGZGraph@@UAEXHH@Z"
 "/alternatename:?SetIntB0@cGZWinPie@@UAEXHH@Z=?SetMinorTickLength@cGZGraph@@UAEXHH@Z"
 "/alternatename:?SetIntB8@cGZWinPie@@UAEXH@Z=?SetTickColor@cGZGraph@@UAEXI@Z"
+"/alternatename:?SetIntensityStereo@MpegDecoder@@QAEXIIIQAY0CEA@M@Z=?SetIntensityStereo_00A69004@@YGXIIIQAY0CEA@M@Z"
 "/alternatename:?SetIntersection@cRZRect@@QAE_NABU1@0@Z=?F@G169R_0079DD60@@QAE_NPBU1@0@Z"
 "/alternatename:?SetIntersection@cRZRect@@QAE_NPBU1@0@Z=?F@G169R_0079DD60@@QAE_NPBU1@0@Z"
 "/alternatename:?SetInterval@cGZTicker@@UAEXH@Z=?SetInt130@cGZWinH@@QAEXH@Z"
@@ -867,5 +868,3 @@
 "/alternatename:?SetScrollBarValues@cGZWinGrid@@QAE_NXZ=?Method9A71FD@cGZWinGrid@@QAE_NXZ"
 "/alternatename:?SetScrollButtons_00775CC0@cSC4PickSimWinProc_00775CC0@@QAEXXZ=?SetScrollButtons@cSC4PickSimWinProc_00774690@@QAEXXZ"
 "/alternatename:?SetScrollPos@cSC4View_7AC830_007AC830@@QAEXHH@Z=?SetScrollPos@cSC4WinRegionView@@QAEXHH@Z"
-"/alternatename:?SetSecondaryModel@cSC4NetworkOccupantWithPreBuiltModel_006278A0@@QAEXIMUcS3DVector3@@@Z=?FUN_0061d340@@YIXHHIIIII@Z"
-"/alternatename:?SetSegmentID@cPersistMgr@@UAE_NABI@Z=?Set18@tE@@QAE_NPBI@Z"

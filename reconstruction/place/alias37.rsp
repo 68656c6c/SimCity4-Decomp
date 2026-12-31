@@ -1,3 +1,5 @@
+"/alternatename:?SetSecondaryModel@cSC4NetworkOccupantWithPreBuiltModel_006278A0@@QAEXIMUcS3DVector3@@@Z=?FUN_0061d340@@YIXHHIIIII@Z"
+"/alternatename:?SetSegmentID@cPersistMgr@@UAE_NABI@Z=?Set18@tE@@QAE_NPBI@Z"
 "/alternatename:?SetSel@GridP733_005F9F10@@UAEXHH@Z=?SetSelection@cGZWinGrid@@UAE_NHH@Z"
 "/alternatename:?SetSel@S_004D8830_004D8830@@QAEXH@Z=?F@W_004D7FC0@@QAEXPAUOb_004D7FC0@@@Z"
 "/alternatename:?SetSel_004d7fc0@G162T_004D8130@@QAEXH@Z=?F@W_004D7FC0@@QAEXPAUOb_004D7FC0@@@Z"
@@ -1004,5 +1006,3 @@
 "/alternatename:?Slot42@cWindowBase_00797EC0@@UAEXXZ=?GetH@cGZWin@@UBEHXZ"
 "/alternatename:?Slot43@cGZWinGrid@@UAE_NHH@Z=?SetSelection@cGZWinGrid@@UAE_NHH@Z"
 "/alternatename:?Slot43@cGZWinPie@@UAE_NPAVcIGZPieCanvas@@HHHHPAVcIGZUnknown@@H@Z$F=?Slot43@cGZWinPie@@UAE_NPAVcIGZPieCanvas@@HHHHPAVcIGZUnknown@@H@Z"
-"/alternatename:?Slot43@cPieWinD4@@UAE_NPAVcIGZPieCanvas@@HHHHPAVcIGZUnknown@@H@Z=?DrawLine@cGZLineGraph@@UAE_NPAVcIGZBuffer@@HHHHHI@Z"
-"/alternatename:?Slot43@cWindowBase_00797EC0@@UAEXXZ=?GetL@cGZWin@@UBEHXZ"

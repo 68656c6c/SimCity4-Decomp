@@ -41787,3 +41787,4 @@
 00AB08D8 7 rdata  # ??_C@_06OKFJEKDB@budget?$AA@  src/game/cSC4BudgetSimulator/SUB12310233_00692FF0_MU.cpp
 008B8F30 11D text  # ?CallProtected@cGZLua5Thread@@UAEHHHH_N@Z  src/game/cGZLua5Thread/SUB12310233_008B8F30_MU.cpp
 009B07B7 200 text  # ?GetMinMaxInfo@cGZWinBtn@@UBE_NAAUcRZRect@@@Z  src/o1/cGZWinBtn/SUB12310233_009B07B7_MU.cpp
+00A69065 824 text  # ?Stereo@MpegDecoder@@QAEXHPAY1CA@BC@M0PAY0CEA@M@Z  src/o1/_unsorted/SUB12310337_00A69065_MU.cpp

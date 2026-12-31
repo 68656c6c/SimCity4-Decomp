@@ -101,10 +101,10 @@ GINFO *__stdcall BMP_info(GINSTANCE *instance, int framenum)
 		if (headersize == 12) {
 			subtype = BMP_OS2;
 			width = header.core.width;
-			height = header.core.height;
 			bitcount = header.core.bitcount;
 			numcolours = 1 << bitcount;
 			compression = 0;
+			height = header.core.height;
 		} else {
 			subtype = BMP_WIN3;
 			width = header.info.width;
@@ -235,5 +235,4 @@ GINFO *__stdcall BMP_info(GINSTANCE *instance, int framenum)
 	return info;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00A0CE00
+// submitted: 68656c6c; model claude-opus-5-6

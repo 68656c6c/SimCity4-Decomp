@@ -1,3 +1,5 @@
+"/alternatename:?WritePosition_00432440@@YAPAVcIGZOStream@@PAV1@PBUtCellPosition_00432440@@@Z=?G69op_005DA0A0@@YAPAUG69S_005DA0A0@@PAU1@PBUG69V_005DA0A0@@@Z"
+"/alternatename:?WriteProperties_005FE070@cExemplarOwner_005FE070@@QAE_NPAVcIGZOStream@@@Z=?Write@cSCPropertyHolder_005FD990@@QAE_NPAUG148_S_005FD990@@@Z"
 "/alternatename:?WriteRecordA_00712400@@YAAAVcIGZOStream@@AAV1@PBX@Z=?G143Out_005DA480@@YAAAUG143W_005DA480@@AAU1@ABUG143D_005DA480@@@Z"
 "/alternatename:?WriteRecordB_00712400@@YAAAVcIGZOStream@@AAV1@PBX@Z=?G161_op_005DA390@@YAPAUG161_S_005DA390@@PAU1@PAUG161_O_005DA390@@@Z"
 "/alternatename:?WriteRect_005CD250@@YAXPAVcIGZOStream@@PAX@Z=?G91Op_005DA8C0@@YAPAUG91O_005DA8C0@@PAU1@PAUG91T_005DA8C0@@@Z"
@@ -356,5 +358,3 @@
 "/alternatename:?_M_fill_assign@?$vector@PAUN_006D88B0_006D88B0@@V?$allocator@PAUN_006D88B0_006D88B0@@@_STL@@@_STL@@QAEXIABQAUN_006D88B0_006D88B0@@@Z=?resize@V_0049FC70@@QAEXIABH@Z"
 "/alternatename:?_M_fill_assign@?$vector@PAUPNode4A0_004A01C0@@V?$allocator@PAUPNode4A0_004A01C0@@@_STL@@@_STL@@QAEXIABQAUPNode4A0_004A01C0@@@Z=?resize@V_0049FC70@@QAEXIABH@Z"
 "/alternatename:?_M_fill_assign@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXIABQAX@Z=?resize@V_0049FC70@@QAEXIABH@Z"
-"/alternatename:?_M_fill_assign@?$vector@UtEdgeTraffic_0071E7E0@@V?$allocator@UtEdgeTraffic_0071E7E0@@@_STL@@@_STL@@QAEXIABUtEdgeTraffic_0071E7E0@@@Z=?_M_fill_assign@?$vector@UG1313E_711DB0@@V?$allocator@UG1313E_711DB0@@@_STL@@@_STL@@QAEXIABUG1313E_711DB0@@@Z"
-"/alternatename:?_M_fill_initialize@?$deque@UP49_0049FA80@@V?$allocator@UP49_0049FA80@@@_STL@@@_STL@@IAEXABUP49_0049FA80@@@Z=?FUN_0049ec50@@YIXHHPAI@Z"
