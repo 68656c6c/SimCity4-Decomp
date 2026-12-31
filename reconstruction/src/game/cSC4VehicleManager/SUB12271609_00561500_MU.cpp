@@ -5,8 +5,6 @@
 #include <string>
 #include <vector>
 #include "gzcom.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4AutomataController.h"
 #include "cISC4AutomataControllerManager.h"
 #include "cISC4AutomataScriptSystem.h"
@@ -15,6 +13,7 @@
 #include "cISC4Occupant.h"
 #include "cISC4ResidentialSimulator.h"
 #include "cISC4DepartmentBudget.h"
+#include "cRZFastSTLAllocator.h"
 
 // codegen-only: novtable, the binary has no base vtable store where the cRZString is built in line; the plain cRZString.h was tested and stores it
 class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
@@ -103,46 +102,8 @@ protected:
 	uint32_t refCount;
 };
 
-cIGZFramework *RZGetFramework();
-struct AllocHold_00561500 { cIGZAllocatorService *p; ~AllocHold_00561500(); };   // 0x411870
-extern cIGZAllocatorService *DAT_00b207e4_00561500;   // 0xB207E4
-
-template <class T> class ListAlloc_00561500
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_00561500<U> other; };
-	ListAlloc_00561500() {}
-	ListAlloc_00561500(const ListAlloc_00561500 &) {}
-	template <class U> ListAlloc_00561500(const ListAlloc_00561500<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00561500()
-	{
-		if (DAT_00b207e4_00561500 == 0)
-		{
-			AllocHold_00561500 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			DAT_00b207e4_00561500 = hold.p;
-		}
-		return DAT_00b207e4_00561500;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00561500()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00561500()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_00561500<T> &, const ListAlloc_00561500<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_00561500<T> &, const ListAlloc_00561500<U> &) { return false; }
-
 class cISCPropertyHolder;
-typedef std::list<cISC4Occupant *, ListAlloc_00561500<cISC4Occupant *> > OccupantList_00561500;
+typedef std::list<cISC4Occupant *, cRZFastSTLAllocator<cISC4Occupant *> > OccupantList_00561500;
 
 struct tControllerTemplate;
 

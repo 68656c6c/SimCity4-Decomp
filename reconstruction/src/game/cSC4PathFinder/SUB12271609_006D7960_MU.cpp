@@ -4,53 +4,16 @@
 #include <vector>
 #include <stddef.h>
 #include "gzcom.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantFilter.h"
 #include "cCellRect.h"
+#include "cRZFastSTLAllocator.h"
 
-cIGZFramework *RZGetFramework();
-struct cAllocatorHolder_006D7960 { cIGZAllocatorService *p; ~cAllocatorHolder_006D7960(); };   // 0x411870
-extern cIGZAllocatorService *gOccupantListAllocService_006D7960;                        // 0xB207E4
 
-template <class T> class ListAlloc_006D7960
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_006D7960<U> other; };
-	ListAlloc_006D7960() {}
-	ListAlloc_006D7960(const ListAlloc_006D7960 &) {}
-	template <class U> ListAlloc_006D7960(const ListAlloc_006D7960<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_006D7960()
-	{
-		if (gOccupantListAllocService_006D7960 == 0)
-		{
-			cAllocatorHolder_006D7960 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gOccupantListAllocService_006D7960 = hold.p;
-		}
-		return gOccupantListAllocService_006D7960;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006D7960()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006D7960()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_006D7960<T> &, const ListAlloc_006D7960<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_006D7960<T> &, const ListAlloc_006D7960<U> &) { return false; }
 
-typedef std::list<cISC4Occupant *, ListAlloc_006D7960<cISC4Occupant *> > OccupantList_006D7960;
+typedef std::list<cISC4Occupant *, cRZFastSTLAllocator<cISC4Occupant *> > OccupantList_006D7960;
 
 struct cCellPoint_006D7960
 {

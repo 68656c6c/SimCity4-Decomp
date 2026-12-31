@@ -1,55 +1,16 @@
 #include <list>
 #include <new>
 #include <stddef.h>
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Occupant.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_006E6DA0 { cIGZAllocatorService *p; ~AllocHold_006E6DA0(); };   // 0x411870
-extern cIGZAllocatorService *gOccupantAllocService_006E6DA0;   // 0xB207E4
-
-template <class T> class OccupantAlloc_006E6DA0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef OccupantAlloc_006E6DA0<U> other; };
-	OccupantAlloc_006E6DA0() {}
-	OccupantAlloc_006E6DA0(const OccupantAlloc_006E6DA0 &) {}
-	template <class U> OccupantAlloc_006E6DA0(const OccupantAlloc_006E6DA0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_006E6DA0()
-	{
-		if (gOccupantAllocService_006E6DA0 == 0)
-		{
-			AllocHold_006E6DA0 hold;
-			hold.p = gOccupantAllocService_006E6DA0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gOccupantAllocService_006E6DA0 = hold.p;
-		}
-		return gOccupantAllocService_006E6DA0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006E6DA0()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006E6DA0()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const OccupantAlloc_006E6DA0<T> &, const OccupantAlloc_006E6DA0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const OccupantAlloc_006E6DA0<T> &, const OccupantAlloc_006E6DA0<U> &) { return false; }
+#include "cRZFastSTLAllocator.h"
 
 struct cISCPropertyHolder;
 struct cISC4City { virtual void vfn_0x0_006E6DA0(); virtual void vfn_0x4_006E6DA0(); virtual void vfn_0x8_006E6DA0(); virtual void vfn_0xc_006E6DA0(); virtual void vfn_0x10_006E6DA0(); virtual void vfn_0x14_006E6DA0(); virtual void vfn_0x18_006E6DA0(); virtual void vfn_0x1c_006E6DA0(); virtual void vfn_0x20_006E6DA0(); virtual void vfn_0x24_006E6DA0(); virtual void vfn_0x28_006E6DA0(); virtual void vfn_0x2c_006E6DA0(); virtual void vfn_0x30_006E6DA0(); virtual void vfn_0x34_006E6DA0(); virtual void vfn_0x38_006E6DA0(); virtual void vfn_0x3c_006E6DA0(); virtual int GetPopulation(); };
-typedef std::list<cISC4Occupant *, OccupantAlloc_006E6DA0<cISC4Occupant *> > OccupantList_006E6DA0;
+typedef std::list<cISC4Occupant *, cRZFastSTLAllocator<cISC4Occupant *> > OccupantList_006E6DA0;
 // codegen-only: this is the list's own base destructor (0x413FE0: clear, then free the head node)
 // written out as a noinline specialization, because cl inlines the template's copy at the end of
 // the function while the original calls it on every exit.
-template <> inline __declspec(noinline) std::_List_base<cISC4Occupant *, OccupantAlloc_006E6DA0<cISC4Occupant *> >::~_List_base()
+template <> inline __declspec(noinline) std::_List_base<cISC4Occupant *, cRZFastSTLAllocator<cISC4Occupant *> >::~_List_base()
 {
 	clear();
 	_M_node.deallocate(_M_node._M_data, 1);

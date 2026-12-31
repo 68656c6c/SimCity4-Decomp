@@ -3,46 +3,9 @@
 #include <vector>
 #include <stddef.h>
 #include <new>
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantManager.h"
-cIGZFramework *RZGetFramework();
-struct AllocHold_00715940 { cIGZAllocatorService *p; ~AllocHold_00715940(); };   // 0x411870
-extern cIGZAllocatorService *gOccupantListAllocService_00715940;        // 0xB207E4
-template <class T> class OccupantListAlloc_00715940
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef OccupantListAlloc_00715940<U> other; };
-	OccupantListAlloc_00715940() {}
-	OccupantListAlloc_00715940(const OccupantListAlloc_00715940 &) {}
-	template <class U> OccupantListAlloc_00715940(const OccupantListAlloc_00715940<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00715940()
-	{
-		if (gOccupantListAllocService_00715940 == 0)
-		{
-			AllocHold_00715940 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gOccupantListAllocService_00715940 = hold.p;
-		}
-		return gOccupantListAllocService_00715940;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00715940()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00715940()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const OccupantListAlloc_00715940<T> &, const OccupantListAlloc_00715940<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const OccupantListAlloc_00715940<T> &, const OccupantListAlloc_00715940<U> &) { return false; }
+#include "cRZFastSTLAllocator.h"
 
 struct tPathPoint_00715940                              // 12 bytes
 {
@@ -83,7 +46,7 @@ public:
 	virtual void vfn_0xb8_00715940(); virtual void vfn_0xbc_00715940(); virtual void vfn_0xc0_00715940();
 	virtual cPathInfo_00715940 *GetPathInfo();          // +0xc4
 };
-typedef std::list<cISC4Occupant *, OccupantListAlloc_00715940<cISC4Occupant *> > OccupantList_00715940;
+typedef std::list<cISC4Occupant *, cRZFastSTLAllocator<cISC4Occupant *> > OccupantList_00715940;
 extern cISC4OccupantManager *gOccupantManager_00715940;  // 0xB43D0C
 extern int gEdgeStepX_00715940[];                        // 0xAB325C
 extern int gEdgeStepZ_00715940[];                        // 0xAB326C

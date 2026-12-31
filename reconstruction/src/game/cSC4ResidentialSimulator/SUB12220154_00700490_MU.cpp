@@ -2,49 +2,10 @@
 #include <vector>
 #include <new>
 #include <stddef.h>
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_00700490 { cIGZAllocatorService *p; ~AllocHold_00700490(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_00700490;   // 0xB207E4
-
-template <class T> class ListAlloc_00700490
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_00700490<U> other; };
-	ListAlloc_00700490() {}
-	ListAlloc_00700490(const ListAlloc_00700490 &) {}
-	template <class U> ListAlloc_00700490(const ListAlloc_00700490<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00700490()
-	{
-		if (gListAllocService_00700490 == 0)
-		{
-			AllocHold_00700490 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_00700490 = hold.p;
-		}
-		return gListAllocService_00700490;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00700490()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00700490()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_00700490<T> &, const ListAlloc_00700490<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_00700490<T> &, const ListAlloc_00700490<U> &) { return false; }
+#include "cRZFastSTLAllocator.h"
 
 struct cISC4Occupant_00700490;
-typedef std::list<cISC4Occupant_00700490 *, ListAlloc_00700490<cISC4Occupant_00700490 *> > OccupantList_00700490;
+typedef std::list<cISC4Occupant_00700490 *, cRZFastSTLAllocator<cISC4Occupant_00700490 *> > OccupantList_00700490;
 // The game's vector::resize (0x700430) takes the value by reference; this repo's STLport takes it by value.
 // codegen-only: noinline with the body visible, so that cl knows the temporary list does not escape through it.
 template <class T> struct GameVector_00700490 : std::vector<T>

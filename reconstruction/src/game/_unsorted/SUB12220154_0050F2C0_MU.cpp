@@ -6,55 +6,16 @@
 #include <hash_map>
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantFilter.h"
 #include "cISC4OccupantManager.h"
 #include "gzcom.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_0050F2C0 { cIGZAllocatorService *p; ~AllocHold_0050F2C0(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_0050F2C0;   // 0xB207E4
-
-template <class T> class ListAlloc_0050F2C0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_0050F2C0<U> other; };
-	ListAlloc_0050F2C0() {}
-	ListAlloc_0050F2C0(const ListAlloc_0050F2C0 &) {}
-	template <class U> ListAlloc_0050F2C0(const ListAlloc_0050F2C0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_0050F2C0()
-	{
-		if (gListAllocService_0050F2C0 == 0)
-		{
-			AllocHold_0050F2C0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_0050F2C0 = hold.p;
-		}
-		return gListAllocService_0050F2C0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0050F2C0()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0050F2C0()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_0050F2C0<T> &, const ListAlloc_0050F2C0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_0050F2C0<T> &, const ListAlloc_0050F2C0<U> &) { return false; }
+#include "cRZFastSTLAllocator.h"
 
 void *AllocObject_0050F2C0(uint32_t size);   // 0x5E55E0
 // unsigned long, not unsigned int: the tree erase this set calls (0x46F820) is the unsigned long instance.
 typedef std::set<unsigned long> GroupSet_0050F2C0;
-typedef std::list<cISC4Occupant *, ListAlloc_0050F2C0<cISC4Occupant *> > OccupantList_0050F2C0;
+typedef std::list<cISC4Occupant *, cRZFastSTLAllocator<cISC4Occupant *> > OccupantList_0050F2C0;
 struct cSC4OccupantFilterByGroup_0050F2C0 : cISC4OccupantFilter
 {
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);

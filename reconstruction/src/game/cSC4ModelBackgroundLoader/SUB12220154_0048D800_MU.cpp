@@ -3,49 +3,10 @@
 #include <list>
 #include <vector>
 #include "cRZTimer.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Occupant.h"
+#include "cRZFastSTLAllocator.h"
 
-cIGZFramework *RZGetFramework();
-struct AllocHold_0048D800 { cIGZAllocatorService *p; ~AllocHold_0048D800(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_0048D800;   // 0xB207E4
-
-template <class T> class ListAlloc_0048D800
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_0048D800<U> other; };
-	ListAlloc_0048D800() {}
-	ListAlloc_0048D800(const ListAlloc_0048D800 &) {}
-	template <class U> ListAlloc_0048D800(const ListAlloc_0048D800<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_0048D800()
-	{
-		if (gListAllocService_0048D800 == 0)
-		{
-			AllocHold_0048D800 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_0048D800 = hold.p;
-		}
-		return gListAllocService_0048D800;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0048D800()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0048D800()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_0048D800<T> &, const ListAlloc_0048D800<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_0048D800<T> &, const ListAlloc_0048D800<U> &) { return false; }
-
-typedef std::list<cISC4Occupant *, ListAlloc_0048D800<cISC4Occupant *> > OccupantList_0048D800;
+typedef std::list<cISC4Occupant *, cRZFastSTLAllocator<cISC4Occupant *> > OccupantList_0048D800;
 struct cResponseCurve_0048D800 { std::vector<float> points; int field_0xc; float Evaluate(int value); };   // 0x5F4250
 struct Cell_0048D800 { int x, z; Cell_0048D800() {} Cell_0048D800(int x_, int z_) : x(x_), z(z_) {} };
 struct cISC4OccupantManager_0048D800

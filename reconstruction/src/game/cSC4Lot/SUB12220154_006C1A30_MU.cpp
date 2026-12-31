@@ -3,51 +3,12 @@
 #include <list>
 #include <map>
 #include "cRZAutoRefCount.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "gzcom.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "cRZFastSTLAllocator.h"
 
-cIGZFramework *RZGetFramework();
-struct AllocHold_006C1A30 { cIGZAllocatorService *p; ~AllocHold_006C1A30(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_006C1A30;   // 0xB207E4
-
-template <class T> class ListAlloc_006C1A30
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_006C1A30<U> other; };
-	ListAlloc_006C1A30() {}
-	ListAlloc_006C1A30(const ListAlloc_006C1A30 &) {}
-	template <class U> ListAlloc_006C1A30(const ListAlloc_006C1A30<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_006C1A30()
-	{
-		if (gListAllocService_006C1A30 == 0)
-		{
-			AllocHold_006C1A30 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_006C1A30 = hold.p;
-		}
-		return gListAllocService_006C1A30;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006C1A30()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006C1A30()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_006C1A30<T> &, const ListAlloc_006C1A30<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_006C1A30<T> &, const ListAlloc_006C1A30<U> &) { return false; }
-
-typedef std::list<cISC4Occupant *, ListAlloc_006C1A30<cISC4Occupant *> > OccupantList_006C1A30;
+typedef std::list<cISC4Occupant *, cRZFastSTLAllocator<cISC4Occupant *> > OccupantList_006C1A30;
 struct sCell_006C1A30 { int x, z; };
 struct sCellRect_006C1A30
 {

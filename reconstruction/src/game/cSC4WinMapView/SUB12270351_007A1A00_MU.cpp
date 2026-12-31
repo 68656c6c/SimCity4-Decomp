@@ -6,51 +6,12 @@
 #include <new>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4EffectsManager.h"
 #include "cISTETerrain.h"
+#include "cRZFastSTLAllocator.h"
 
 // the shared header version plus the copy assignment, which this function calls out of line
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_007A1A00 { cIGZAllocatorService *p; ~AllocHold_007A1A00(); };   // 0x411870
-extern cIGZAllocatorService *DAT_00b207e4_007A1A00;   // 0xB207E4
-
-template <class T> class ListAlloc_007A1A00
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_007A1A00<U> other; };
-	ListAlloc_007A1A00() {}
-	ListAlloc_007A1A00(const ListAlloc_007A1A00 &) {}
-	template <class U> ListAlloc_007A1A00(const ListAlloc_007A1A00<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_007A1A00()
-	{
-		if (DAT_00b207e4_007A1A00 == 0)
-		{
-			AllocHold_007A1A00 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			DAT_00b207e4_007A1A00 = hold.p;
-		}
-		return DAT_00b207e4_007A1A00;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_007A1A00()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_007A1A00()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_007A1A00<T> &, const ListAlloc_007A1A00<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_007A1A00<T> &, const ListAlloc_007A1A00<U> &) { return false; }
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -119,7 +80,7 @@ struct cISC4Effect_007A1A00 {
 	V4 virtual void SetTransform(const cS3DTransform_007A1A00 &transform);
 };
 
-typedef std::list<cISC4Occupant_007A1A00 *, ListAlloc_007A1A00<cISC4Occupant_007A1A00 *> > OccupantList_007A1A00;
+typedef std::list<cISC4Occupant_007A1A00 *, cRZFastSTLAllocator<cISC4Occupant_007A1A00 *> > OccupantList_007A1A00;
 
 struct Highlight_007A1A00 {
 	cRZAutoRefCount<cISC4Occupant_007A1A00> occupant;

@@ -6,48 +6,11 @@
 #include <new>
 #include "cRZCriticalSection.h"
 #include "cS3DVector3.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantFilter.h"
+#include "cRZFastSTLAllocator.h"
 
-cIGZFramework *RZGetFramework();
-struct cAllocatorHolder_0049D8B0 { cIGZAllocatorService *p; ~cAllocatorHolder_0049D8B0(); };   // 0x411870
-extern cIGZAllocatorService *DAT_00b207e4_0049D8B0;   // 0xB207E4
 
-template <class T> class ListAlloc_0049D8B0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_0049D8B0<U> other; };
-	ListAlloc_0049D8B0() {}
-	ListAlloc_0049D8B0(const ListAlloc_0049D8B0 &) {}
-	template <class U> ListAlloc_0049D8B0(const ListAlloc_0049D8B0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_0049D8B0()
-	{
-		if (DAT_00b207e4_0049D8B0 == 0)
-		{
-			cAllocatorHolder_0049D8B0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			DAT_00b207e4_0049D8B0 = hold.p;
-		}
-		return DAT_00b207e4_0049D8B0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0049D8B0()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0049D8B0()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_0049D8B0<T> &, const ListAlloc_0049D8B0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_0049D8B0<T> &, const ListAlloc_0049D8B0<U> &) { return false; }
 
 // scoped lock on a critical section
 class cRZCriticalSectionLock_0049D8B0
@@ -62,7 +25,7 @@ private:
 
 // a cell lists its occupants; bit 0 is set when the occupant can only be met in this cell
 typedef std::list<uint32_t> OccupantCell_0049D8B0;
-typedef std::list<cISC4Occupant *, ListAlloc_0049D8B0<cISC4Occupant *> > OccupantList_0049D8B0;
+typedef std::list<cISC4Occupant *, cRZFastSTLAllocator<cISC4Occupant *> > OccupantList_0049D8B0;
 
 // occupants already met during a walk over several cells
 class cVisitedOccupants_0049D8B0

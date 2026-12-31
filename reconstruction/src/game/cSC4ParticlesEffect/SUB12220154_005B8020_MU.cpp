@@ -3,51 +3,12 @@
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Occupant.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_005B8020 { cIGZAllocatorService *p; ~AllocHold_005B8020(); };   // 0x411870
-extern cIGZAllocatorService *gOccupantAllocService_005B8020;   // 0xB207E4
-
-template <class T> class OccupantAlloc_005B8020
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef OccupantAlloc_005B8020<U> other; };
-	OccupantAlloc_005B8020() {}
-	OccupantAlloc_005B8020(const OccupantAlloc_005B8020 &) {}
-	template <class U> OccupantAlloc_005B8020(const OccupantAlloc_005B8020<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_005B8020()
-	{
-		if (gOccupantAllocService_005B8020 == 0)
-		{
-			AllocHold_005B8020 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gOccupantAllocService_005B8020 = hold.p;
-		}
-		return gOccupantAllocService_005B8020;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_005B8020()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_005B8020()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const OccupantAlloc_005B8020<T> &, const OccupantAlloc_005B8020<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const OccupantAlloc_005B8020<T> &, const OccupantAlloc_005B8020<U> &) { return false; }
+#include "cRZFastSTLAllocator.h"
 
 struct Box3_005B8020 { cS3DVector3 low, high; Box3_005B8020(const cS3DVector3 &a, const cS3DVector3 &b) : low(a), high(b) {} };
 struct CellRect_005B8020 { int x0, z0, x1, z1; };
-typedef std::list<cISC4Occupant *, OccupantAlloc_005B8020<cISC4Occupant *> > OccupantList_005B8020;
+typedef std::list<cISC4Occupant *, cRZFastSTLAllocator<cISC4Occupant *> > OccupantList_005B8020;
 struct cISC4OccupantManager_005B8020
 {
 	virtual void vfn_0x0_005B8020(); virtual void vfn_0x4_005B8020(); virtual void vfn_0x8_005B8020(); virtual void vfn_0xc_005B8020(); virtual void vfn_0x10_005B8020(); virtual void vfn_0x14_005B8020(); virtual void vfn_0x18_005B8020(); virtual void vfn_0x1c_005B8020(); virtual void vfn_0x20_005B8020(); virtual void vfn_0x24_005B8020(); virtual void vfn_0x28_005B8020(); virtual void vfn_0x2c_005B8020(); virtual void vfn_0x30_005B8020(); virtual void vfn_0x34_005B8020(); virtual void vfn_0x38_005B8020(); virtual void vfn_0x3c_005B8020(); virtual void vfn_0x40_005B8020(); virtual void vfn_0x44_005B8020(); virtual void vfn_0x48_005B8020(); virtual void vfn_0x4c_005B8020(); virtual void vfn_0x50_005B8020(); virtual void vfn_0x54_005B8020(); virtual void vfn_0x58_005B8020(); virtual void vfn_0x5c_005B8020(); virtual void vfn_0x60_005B8020(); virtual void vfn_0x64_005B8020(); virtual void vfn_0x68_005B8020(); virtual void vfn_0x6c_005B8020(); virtual void vfn_0x70_005B8020(); virtual void vfn_0x74_005B8020(); virtual void vfn_0x78_005B8020(); virtual void vfn_0x7c_005B8020(); virtual void vfn_0x80_005B8020(); virtual void vfn_0x84_005B8020(); virtual void vfn_0x88_005B8020(); virtual void vfn_0x8c_005B8020();
