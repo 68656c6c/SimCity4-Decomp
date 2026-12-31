@@ -7,84 +7,7 @@
 #include "gzcom.h"
 #include "cIGZBuffer.h"
 #include "cIGZFramework.h"
-
-struct sGDMode   // (reconstruction/include/GLDriver.h)
-{
-	uint32_t index, width, height, depth;
-	uint32_t alphaColorMask, redColorMask, greenColorMask, blueColorMask;
-	bool isFullscreen, supportsStencilBuffer, doubleBuffered; uint8_t unknown23;
-	uint32_t textureStageCount;
-	bool supportsMultitexture, supportsTextureEnvCombine, supportsNvTextureEnvCombine4, supportsFogCoord;
-	bool supportsDxtTextures; uint8_t unknown2D, unknown2E; bool unknown2F;
-	bool unknown30; uint8_t unknown31[3];
-};
-
-class cIGZGDriver : public cIGZUnknown
-{
-public:
-	virtual void DrawArrays(uint32_t gdPrimType, int32_t first, int32_t count) = 0;   // slot 3
-	virtual void DrawElements(uint32_t gdPrimType, int32_t count, uint32_t gdType, const void *indices) = 0;
-	virtual void InterleavedArrays(uint32_t gdVertexFormat, int32_t stride, const void *pointer) = 0;   // slot 5
-	virtual void vfn_0x18_008D2320() = 0;
-	virtual void vfn_0x1c_008D2320() = 0;
-	virtual void vfn_0x20_008D2320() = 0;
-	virtual void vfn_0x24_008D2320() = 0;
-	virtual void vfn_0x28_008D2320() = 0;
-	virtual void Clear(uint32_t gdBufferBits) = 0;   // slot 11
-	virtual void ClearColor(float r, float g, float b, float a) = 0;   // slot 12
-	virtual void vfn_0x34_008D2320() = 0;
-	virtual void vfn_0x38_008D2320() = 0;
-	virtual void vfn_0x3c_008D2320() = 0;
-	virtual void vfn_0x40_008D2320() = 0;
-	virtual void vfn_0x44_008D2320() = 0;
-	virtual void vfn_0x48_008D2320() = 0;
-	virtual void vfn_0x4c_008D2320() = 0;
-	virtual void vfn_0x50_008D2320() = 0;
-	virtual void vfn_0x54_008D2320() = 0;
-	virtual void vfn_0x58_008D2320() = 0;
-	virtual void vfn_0x5c_008D2320() = 0;
-	virtual void vfn_0x60_008D2320() = 0;
-	virtual void vfn_0x64_008D2320() = 0;
-	virtual void vfn_0x68_008D2320() = 0;
-	virtual void vfn_0x6c_008D2320() = 0;
-	virtual void vfn_0x70_008D2320() = 0;
-	virtual void vfn_0x74_008D2320() = 0;
-	virtual void vfn_0x78_008D2320() = 0;
-	virtual void vfn_0x7c_008D2320() = 0;
-	virtual void vfn_0x80_008D2320() = 0;
-	virtual void vfn_0x84_008D2320() = 0;
-	virtual void vfn_0x88_008D2320() = 0;
-	virtual void vfn_0x8c_008D2320() = 0;
-	virtual void vfn_0x90_008D2320() = 0;
-	virtual void vfn_0x94_008D2320() = 0;
-	virtual void vfn_0x98_008D2320() = 0;
-	virtual void vfn_0x9c_008D2320() = 0;
-	virtual void vfn_0xa0_008D2320() = 0;
-	virtual void vfn_0xa4_008D2320() = 0;
-	virtual void vfn_0xa8_008D2320() = 0;
-	virtual void Flush() = 0;   // slot 43
-	virtual void Enable(uint32_t gdDriverState) = 0;
-	virtual void Disable(uint32_t gdDriverState) = 0;   // slot 45
-	virtual void vfn_0xb8_008D2320() = 0;
-	virtual void vfn_0xbc_008D2320() = 0;
-	virtual void vfn_0xc0_008D2320() = 0;
-	virtual void vfn_0xc4_008D2320() = 0;
-	virtual uint32_t GetError() = 0;   // slot 50
-	virtual void vfn_0xcc_008D2320() = 0;
-	virtual void vfn_0xd0_008D2320() = 0;
-	virtual void vfn_0xd4_008D2320() = 0;
-	virtual void vfn_0xd8_008D2320() = 0;
-	virtual void vfn_0xdc_008D2320() = 0;
-	virtual void vfn_0xe0_008D2320() = 0;
-	virtual void vfn_0xe4_008D2320() = 0;
-	virtual void vfn_0xe8_008D2320() = 0;
-	virtual void vfn_0xec_008D2320() = 0;
-	virtual void vfn_0xf0_008D2320() = 0;
-	virtual void vfn_0xf4_008D2320() = 0;
-	virtual void vfn_0xf8_008D2320() = 0;
-	virtual void vfn_0xfc_008D2320() = 0;
-	virtual void GetVideoModeInfo(sGDMode &mode) = 0;   // slot 64
-};
+#include "cIGZGDriver.h"
 
 // interface ID 0xE69BFE2A (this driver's version returns the image)
 class cIGZGSnapshotExtension : public cIGZUnknown
@@ -146,7 +69,7 @@ bool TestRenderer_008D2320(cIGZGDriver *driver)
 {
 	sGDMode mode;
 	driver->GetVideoModeInfo(mode);
-	if (!mode.unknown30)
+	if (!mode.isHardware)
 		return false;
 	bool passed = false;
 	driver->GetError();

@@ -1,18 +1,5 @@
 #include "gzcom.h"
-#define SLOT_007D5310(n) virtual void vfn_##n();
-#define SLOT4_007D5310(n) SLOT_007D5310(n##0) SLOT_007D5310(n##4) SLOT_007D5310(n##8) SLOT_007D5310(n##c)
-class cIGZGDriver
-{
-public:
-	SLOT4_007D5310(0x0) SLOT4_007D5310(0x1) SLOT4_007D5310(0x2) SLOT4_007D5310(0x3) SLOT4_007D5310(0x4) SLOT4_007D5310(0x5) SLOT4_007D5310(0x6) SLOT4_007D5310(0x7)
-	virtual void ColorMultiplier(float red, float green, float blue);   // +0x80
-	virtual void AlphaMultiplier(float alpha);                          // +0x84
-	SLOT_007D5310(0x88) SLOT_007D5310(0x8c) SLOT4_007D5310(0x9) SLOT4_007D5310(0xa) SLOT4_007D5310(0xb) SLOT_007D5310(0xc0) SLOT_007D5310(0xc4) SLOT_007D5310(0xc8)
-	virtual void TexStage(uint32_t stage);                          // +0xcc
-	virtual void TexStageCoord(int source);                        // +0xd0
-	SLOT_007D5310(0xd4) SLOT_007D5310(0xd8) SLOT_007D5310(0xdc) SLOT_007D5310(0xe0) SLOT_007D5310(0xe4)
-	virtual void SetTexture(int texture, uint32_t stage);                 // +0xe8
-};
+#include "cIGZGDriver.h"
 struct sDriverCaps_007D5310
 {
 	char pad_0x000[0x17c];
@@ -93,8 +80,6 @@ public:
 	float field_0x19c;
 	float field_0x1a0;
 };
-#undef SLOT4
-#undef SLOT
 #pragma code_seg(".text$007D5310")
 void SC4DrawContext_007D5310::SetRenderState(SC4Material_007D5310 *material, sDrawFlags_007D5310 *draw)
 {

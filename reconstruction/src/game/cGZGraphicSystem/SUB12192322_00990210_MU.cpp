@@ -12,6 +12,7 @@
 #include "cIGZGraphicSystem2.h"
 #include "cRZIniFileEntries.h"
 #include "cRZIniFileSections.h"
+#include "cIGZGDriver.h"
 
 // (the game's copy of this template function, 0x00408AE0, is used, not a new one)
 namespace _STL {
@@ -23,32 +24,6 @@ cIGZCOM *GZCOM();   // 0x0090DDF1
 bool RZFileExists_00990210(const cIGZString &path);           // 0x00919E96
 void RZGetServiceE0203660String04_00990210(cRZString &out);   // 0x00913DA6 (the application directory)
 
-class cIGZGDriver : public cIGZUnknown   // TODO(layout): only the slots used here
-{
-public:
-	virtual void vfn_0x0c_00990210(); virtual void vfn_0x10_00990210(); virtual void vfn_0x14_00990210(); virtual void vfn_0x18_00990210();
-	virtual void vfn_0x1c_00990210(); virtual void vfn_0x20_00990210(); virtual void vfn_0x24_00990210(); virtual void vfn_0x28_00990210();
-	virtual void vfn_0x2c_00990210(); virtual void vfn_0x30_00990210(); virtual void vfn_0x34_00990210(); virtual void vfn_0x38_00990210();
-	virtual void vfn_0x3c_00990210(); virtual void vfn_0x40_00990210(); virtual void vfn_0x44_00990210(); virtual void vfn_0x48_00990210();
-	virtual void vfn_0x4c_00990210(); virtual void vfn_0x50_00990210(); virtual void vfn_0x54_00990210(); virtual void vfn_0x58_00990210();
-	virtual void vfn_0x5c_00990210(); virtual void vfn_0x60_00990210(); virtual void vfn_0x64_00990210(); virtual void vfn_0x68_00990210();
-	virtual void vfn_0x6c_00990210(); virtual void vfn_0x70_00990210(); virtual void vfn_0x74_00990210(); virtual void vfn_0x78_00990210();
-	virtual void vfn_0x7c_00990210(); virtual void vfn_0x80_00990210(); virtual void vfn_0x84_00990210(); virtual void vfn_0x88_00990210();
-	virtual void vfn_0x8c_00990210(); virtual void vfn_0x90_00990210(); virtual void vfn_0x94_00990210(); virtual void vfn_0x98_00990210();
-	virtual void vfn_0x9c_00990210(); virtual void vfn_0xa0_00990210(); virtual void vfn_0xa4_00990210(); virtual void vfn_0xa8_00990210();
-	virtual void vfn_0xac_00990210(); virtual void vfn_0xb0_00990210(); virtual void vfn_0xb4_00990210(); virtual void vfn_0xb8_00990210();
-	virtual void vfn_0xbc_00990210(); virtual void vfn_0xc0_00990210(); virtual void vfn_0xc4_00990210();
-	virtual int vfn_0xc8();
-	virtual void vfn_0xcc_00990210(); virtual void vfn_0xd0_00990210(); virtual void vfn_0xd4_00990210(); virtual void vfn_0xd8_00990210();
-	virtual void vfn_0xdc_00990210(); virtual void vfn_0xe0_00990210(); virtual void vfn_0xe4_00990210(); virtual void vfn_0xe8_00990210();
-	virtual void vfn_0xec_00990210(); virtual void vfn_0xf0_00990210(); virtual void vfn_0xf4_00990210(); virtual void vfn_0xf8_00990210();
-	virtual void vfn_0xfc_00990210(); virtual void vfn_0x100_00990210(); virtual void vfn_0x104_00990210(); virtual void vfn_0x108_00990210();
-	virtual void vfn_0x10c_00990210(); virtual void vfn_0x110_00990210(); virtual void vfn_0x114_00990210(); virtual void vfn_0x118_00990210();
-	virtual void vfn_0x11c_00990210(); virtual void vfn_0x120_00990210(); virtual void vfn_0x124_00990210(); virtual void vfn_0x128_00990210();
-	virtual void vfn_0x12c_00990210(); virtual void vfn_0x130_00990210(); virtual void vfn_0x134_00990210(); virtual void vfn_0x138_00990210();
-	virtual void vfn_0x13c();
-	virtual void vfn_0x140();
-};
 typedef std::map<unsigned long, cIGZGDriver *> tDriverMap_00990210;
 
 #pragma code_seg(".text$00990210")
@@ -74,10 +49,10 @@ void CallbackDriverLoad_00990210(const cRZString &key, const cRZString &value, t
 		cIGZGDriver *driver = 0;
 		if (GZCOM()->GetClassObject(clsid, 0xA4554849, (void **)&driver))
 		{
-			driver->vfn_0x13c();
-			if (driver->vfn_0xc8())
+			driver->Init();
+			if (driver->GetError())
 			{
-				driver->vfn_0x140();
+				driver->Shutdown();
 				driver->Release();
 			}
 			else
@@ -133,7 +108,6 @@ public:
 	virtual void vfn_0x0();
 	char pad_0x4[0x1c];
 };
-
 
 class cGZGraphicSystem : public cGZGraphicSystemBase, public cIGZGraphicSystem2
 {

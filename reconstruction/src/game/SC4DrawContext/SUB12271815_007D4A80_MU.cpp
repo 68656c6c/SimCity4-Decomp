@@ -1,15 +1,6 @@
 // SC4DrawContext::RenderMesh (007D4A80): draws all primitive ranges of one mesh, indexed when it has an index buffer.
 #include <vector>
-class cGDriver
-{
-public:
-	virtual bool QueryInterface(unsigned int id, void **object);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-	virtual void DrawArrays(unsigned int primType, int first, int count);                              // +0x0c
-	virtual void DrawElements(unsigned int primType, int count, unsigned int indexType, const void *indices);   // +0x10
-	virtual void InterleavedArrays(unsigned int format, int stride, const void *vertices);             // +0x14
-};
+#include "cIGZGDriver.h"
 // The mesh types are those of the matched 0x00618B00.
 struct PrimitiveRange_007D4A80
 {
@@ -48,7 +39,7 @@ public:
 	void RenderMesh(Primitive_007D4A80 *mesh);
 private:
 	char pad_0x000[0x30];
-	cGDriver *mDriver;                        // +0x30
+	cIGZGDriver *mDriver;                        // +0x30
 	char pad_0x034[0x1fc - 0x34];
 	const unsigned short *mIndices;           // +0x1fc
 };

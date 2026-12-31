@@ -1,4 +1,5 @@
 #include <hash_map>
+#include "cIGZGDriver.h"
 
 typedef unsigned int uint32_t;
 
@@ -18,72 +19,6 @@ struct cTextureEntry_00809B90
 	uint32_t levelCount;	// 0x18
 	uint32_t width;
 	uint32_t height;
-};
-struct cIGZGDriver
-{
-	virtual void vfn_0x00_00809B90();
-	virtual void vfn_0x04_00809B90();
-	virtual void vfn_0x08_00809B90();
-	virtual void vfn_0x0c_00809B90();
-	virtual void vfn_0x10_00809B90();
-	virtual void vfn_0x14_00809B90();
-	virtual void vfn_0x18_00809B90();
-	virtual void vfn_0x1c_00809B90();
-	virtual void vfn_0x20_00809B90();
-	virtual void vfn_0x24_00809B90();
-	virtual void vfn_0x28_00809B90();
-	virtual void vfn_0x2c_00809B90();
-	virtual void vfn_0x30_00809B90();
-	virtual void vfn_0x34_00809B90();
-	virtual void vfn_0x38_00809B90();
-	virtual void vfn_0x3c_00809B90();
-	virtual void vfn_0x40_00809B90();
-	virtual void vfn_0x44_00809B90();
-	virtual void vfn_0x48_00809B90();
-	virtual void vfn_0x4c_00809B90();
-	virtual void vfn_0x50_00809B90();
-	virtual void vfn_0x54_00809B90();
-	virtual void vfn_0x58_00809B90();
-	virtual void vfn_0x5c_00809B90();
-	virtual void vfn_0x60_00809B90();
-	virtual void vfn_0x64_00809B90();
-	virtual void vfn_0x68_00809B90();
-	virtual void vfn_0x6c_00809B90();
-	virtual void vfn_0x70_00809B90();
-	virtual void vfn_0x74_00809B90();
-	virtual void vfn_0x78_00809B90();
-	virtual void vfn_0x7c_00809B90();
-	virtual void vfn_0x80_00809B90();
-	virtual void vfn_0x84_00809B90();
-	virtual void vfn_0x88_00809B90();
-	virtual void vfn_0x8c_00809B90();
-	virtual void vfn_0x90_00809B90();
-	virtual void vfn_0x94_00809B90();
-	virtual void vfn_0x98_00809B90();
-	virtual void vfn_0x9c_00809B90();
-	virtual void vfn_0xa0_00809B90();
-	virtual void vfn_0xa4_00809B90();
-	virtual void vfn_0xa8_00809B90();
-	virtual void vfn_0xac_00809B90();
-	virtual void vfn_0xb0_00809B90();
-	virtual void vfn_0xb4_00809B90();
-	virtual void vfn_0xb8_00809B90();
-	virtual void vfn_0xbc_00809B90();
-	virtual void vfn_0xc0_00809B90();
-	virtual void vfn_0xc4_00809B90();
-	virtual void vfn_0xc8_00809B90();
-	virtual void vfn_0xcc_00809B90();
-	virtual void vfn_0xd0_00809B90();
-	virtual void vfn_0xd4_00809B90();
-	virtual void vfn_0xd8_00809B90();
-	virtual void vfn_0xdc_00809B90();
-	virtual void vfn_0xe0_00809B90();
-	virtual void vfn_0xe4_00809B90();
-	virtual void vfn_0xe8_00809B90();
-	virtual void vfn_0xec_00809B90();
-	virtual void vfn_0xf0_00809B90();
-	virtual void LoadTextureLevel(uint32_t texture, uint32_t level, int x, int y, uint32_t width, uint32_t height,
-		uint32_t format, uint32_t pixelType, uint32_t rowLength, const void *data);	// 0xf4
 };
 struct cBindingHash_00809B90 { size_t operator()(const cS3DTextureBinding_00809B90 *binding) const { return (size_t)binding >> 2; } };
 

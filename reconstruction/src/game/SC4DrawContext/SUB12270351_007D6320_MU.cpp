@@ -2,34 +2,7 @@
 // texture stage, the table of colours and two packed state words.
 #include <algorithm>
 #include <vector>
-typedef unsigned int uint32_t;
-struct sDeviceInfo_007D6320                                        // 0x34 bytes, field names inferred
-{
-	char pad_0x00[0x24];
-	uint32_t textureStageCount;                           // +0x24
-	char field_0x28;
-	bool field_0x29;
-	unsigned char field_0x2a;
-	char pad_0x2b[0x34 - 0x2b];
-};
-class cIGZGDriver
-{
-public:
-	virtual void vfn_0x00_007D6320(); virtual void vfn_0x04_007D6320(); virtual void vfn_0x08_007D6320(); virtual void vfn_0x0c_007D6320(); virtual void vfn_0x10_007D6320();
-	virtual void vfn_0x14_007D6320(); virtual void vfn_0x18_007D6320(); virtual void vfn_0x1c_007D6320(); virtual void vfn_0x20_007D6320(); virtual void vfn_0x24_007D6320();
-	virtual void vfn_0x28_007D6320(); virtual void vfn_0x2c_007D6320(); virtual void vfn_0x30_007D6320(); virtual void vfn_0x34_007D6320(); virtual void vfn_0x38_007D6320();
-	virtual void vfn_0x3c_007D6320(); virtual void vfn_0x40_007D6320(); virtual void vfn_0x44_007D6320(); virtual void vfn_0x48_007D6320(); virtual void vfn_0x4c_007D6320();
-	virtual void vfn_0x50_007D6320(); virtual void vfn_0x54_007D6320(); virtual void vfn_0x58_007D6320(); virtual void vfn_0x5c_007D6320(); virtual void vfn_0x60_007D6320();
-	virtual void vfn_0x64_007D6320(); virtual void vfn_0x68_007D6320(); virtual void vfn_0x6c_007D6320(); virtual void vfn_0x70_007D6320(); virtual void vfn_0x74_007D6320();
-	virtual void vfn_0x78_007D6320(); virtual void vfn_0x7c_007D6320(); virtual void vfn_0x80_007D6320(); virtual void vfn_0x84_007D6320(); virtual void vfn_0x88_007D6320();
-	virtual void vfn_0x8c_007D6320(); virtual void vfn_0x90_007D6320(); virtual void vfn_0x94_007D6320(); virtual void vfn_0x98_007D6320(); virtual void vfn_0x9c_007D6320();
-	virtual void vfn_0xa0_007D6320(); virtual void vfn_0xa4_007D6320(); virtual void vfn_0xa8_007D6320(); virtual void vfn_0xac_007D6320(); virtual void vfn_0xb0_007D6320();
-	virtual void vfn_0xb4_007D6320(); virtual void vfn_0xb8_007D6320(); virtual void vfn_0xbc_007D6320(); virtual void vfn_0xc0_007D6320(); virtual void vfn_0xc4_007D6320();
-	virtual void vfn_0xc8_007D6320(); virtual void vfn_0xcc_007D6320(); virtual void vfn_0xd0_007D6320(); virtual void vfn_0xd4_007D6320(); virtual void vfn_0xd8_007D6320();
-	virtual void vfn_0xdc_007D6320(); virtual void vfn_0xe0_007D6320(); virtual void vfn_0xe4_007D6320(); virtual void vfn_0xe8_007D6320(); virtual void vfn_0xec_007D6320();
-	virtual void vfn_0xf0_007D6320(); virtual void vfn_0xf4_007D6320(); virtual void vfn_0xf8_007D6320(); virtual void vfn_0xfc_007D6320();
-	virtual void GetVideoModeInfo(sDeviceInfo_007D6320 *info);        // +0x100, name inferred
-};
+#include "cIGZGDriver.h"
 // the game's vector takes the resize value by reference (0x007D5EB0)
 template <class T> class cGameVector_007D6320 : public std::vector<T>
 {
@@ -98,10 +71,10 @@ void SC4DrawContext_007D6320::Init()
 {
 	if (!mInitialized)
 	{
-		sDeviceInfo_007D6320 info;
-		mDriver->GetVideoModeInfo(&info);
-		field_0x78 = info.field_0x29;
-		field_0x79 = info.field_0x2a;
+		sGDMode info;
+		mDriver->GetVideoModeInfo(info);
+		field_0x78 = info.supportsTextureEnvCombine;
+		field_0x79 = info.supportsNvTextureEnvCombine4;
 		mStageCount = info.textureStageCount;
 		uint32_t stageCount = std::max(mStageCount, 2u);
 		mStageStateCount = stageCount;

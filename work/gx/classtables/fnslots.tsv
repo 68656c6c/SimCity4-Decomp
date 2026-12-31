@@ -12809,11 +12809,11 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 00884750	00AC4660	24	cGDriver	12		nSGLDX7::cGDriver::BindTexture(eGDTextureTarget, unsigned long)	anchor
 00884880	00AC4660	25	cGDriver	12		nSGLDX7::cGDriver::TexImage2D(eGDTextureTarget, long, eGDInternalTextureFormat, long, long, long, eGDTextureFormat, eGDType, void const*)	anchor
 00881FC0	00AC4660	26	cGDriver	12		nSGLDX7::cGDriver::PixelStore(eGDParameter, long)	anchor
-008830A0	00AC4660	27	cGDriver	12		nSGLDX7::cGDriver::TexEnv(eGDTextureEnvTarget, eGDTextureEnvParamType, eGDTextureEnvModeParam)	anchor (paired in a round)
-00884960	00AC4660	28	cGDriver	12		nSGLDX7::cGDriver::TexEnv(eGDTextureEnvTarget, eGDTextureEnvParamType, float const*)	anchor (paired in a round)
+008830A0	00AC4660	27	cGDriver	12		nSGLDX7::cGDriver::TexEnv(eGDTextureEnvTarget, eGDTextureEnvParamType, float const*)	anchor (paired in a round)	order; was nSGLDX7::cGDriver::TexEnv(eGDTextureEnvTarget, eGDTextureEnvParamType, eGDTextureEnvModeParam)
+00884960	00AC4660	28	cGDriver	12		nSGLDX7::cGDriver::TexEnv(eGDTextureEnvTarget, eGDTextureEnvParamType, eGDTextureEnvModeParam)	anchor (paired in a round)	order; was nSGLDX7::cGDriver::TexEnv(eGDTextureEnvTarget, eGDTextureEnvParamType, float const*)
 00884990	00AC4660	29	cGDriver	12		nSGLDX7::cGDriver::TexParameter(eGDTextureTarget, eGDTextureParamType, eGDTextureParam)	anchor
-00883180	00AC4660	30	cGDriver	12		nSGLDX7::cGDriver::Fog(eGDFogParamType, eGDFogParam)	anchor (paired in a round)
-00883100	00AC4660	31	cGDriver	12		nSGLDX7::cGDriver::Fog(eGDFogParamType, float const*)	anchor (paired in a round)
+00883180	00AC4660	30	cGDriver	12		nSGLDX7::cGDriver::Fog(eGDFogParamType, float const*)	anchor (paired in a round)	order; was nSGLDX7::cGDriver::Fog(eGDFogParamType, eGDFogParam)
+00883100	00AC4660	31	cGDriver	12		nSGLDX7::cGDriver::Fog(eGDFogParamType, eGDFogParam)	anchor (paired in a round)	order; was nSGLDX7::cGDriver::Fog(eGDFogParamType, float const*)
 00883240	00AC4660	32	cGDriver	12		nSGLDX7::cGDriver::ColorMultiplier(float, float, float)	anchor
 00883310	00AC4660	33	cGDriver	12		nSGLDX7::cGDriver::AlphaMultiplier(float)	anchor
 008833E0	00AC4660	34	cGDriver	12		nSGLDX7::cGDriver::EnableVertexColors(bool, bool)	anchor
@@ -12836,10 +12836,10 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 00882020	00AC4660	51	cGDriver	12		nSGLDX7::cGDriver::TexStage(unsigned long)	anchor
 00883550	00AC4660	52	cGDriver	12		nSGLDX7::cGDriver::TexStageCoord(eGDTexCoordSource)	anchor
 00883600	00AC4660	53	cGDriver	12		nSGLDX7::cGDriver::TexStageMatrix(float const*, unsigned int, unsigned int, eGDTexMatFlags)	anchor
-008852D0	00AC4660	54	cGDriver	12		nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineParamType, eGDTextureStageCombineModeParam)	anchor (paired in a round)
-00885220	00AC4660	55	cGDriver	12		nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineSourceParamType, eGDTextureStageCombineSourceParam)	anchor (paired in a round)
-00885190	00AC4660	56	cGDriver	12		nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineOperandParamType, eGDBlend)	anchor (paired in a round)
-00885130	00AC4660	57	cGDriver	12		nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineScaleParamType, eGDTextureStageCombineScaleParam)	anchor (paired in a round)
+008852D0	00AC4660	54	cGDriver	12		nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineScaleParamType, eGDTextureStageCombineScaleParam)	anchor (paired in a round)	order; was nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineParamType, eGDTextureStageCombineModeParam)
+00885220	00AC4660	55	cGDriver	12		nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineOperandParamType, eGDBlend)	anchor (paired in a round)	order; was nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineSourceParamType, eGDTextureStageCombineSourceParam)
+00885190	00AC4660	56	cGDriver	12		nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineSourceParamType, eGDTextureStageCombineSourceParam)	anchor (paired in a round)	order; was nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineOperandParamType, eGDBlend)
+00885130	00AC4660	57	cGDriver	12		nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineParamType, eGDTextureStageCombineModeParam)	anchor (paired in a round)	order; was nSGLDX7::cGDriver::TexStageCombine(eGDTextureStageCombineScaleParamType, eGDTextureStageCombineScaleParam)
 00884810	00AC4660	58	cGDriver	12		nSGLDX7::cGDriver::SetTexture(unsigned long, unsigned long)	anchor
 00884860	00AC4660	59	cGDriver	12		nSGLDX7::cGDriver::GetTexture(unsigned long) const	anchor
 00882FF0	00AC4660	60	cGDriver	12		nSGLDX7::cGDriver::CreateTexture(eGDInternalTextureFormat, unsigned long, unsigned long, unsigned long, eGDTextureHintFlags)	anchor

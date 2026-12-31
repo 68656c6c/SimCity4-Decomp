@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <string.h>
 #include "cRZRect.h"
+#include "cIGZGDriver.h"
 #pragma intrinsic(memcpy)
 
 typedef unsigned int uint32_t;
@@ -22,8 +23,7 @@ public:
 	virtual void vfn_0x24_00754910() = 0;
 	virtual void Draw(uint32_t buffer, uint32_t primitive, uint32_t indexCount, const void *indices) = 0;
 };
-class cISGLDriver_00754910 { public: virtual bool QueryInterface(uint32_t iid, void **result) = 0; };
-struct SC4DrawContext_00754910 { char pad_0x00[0x30]; cISGLDriver_00754910 *driver; };
+struct SC4DrawContext_00754910 { char pad_0x00[0x30]; cIGZGDriver *driver; };
 
 class cSTETerrainTextureLayer_00754910
 {

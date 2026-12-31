@@ -17,6 +17,7 @@
 #include "cIGZMessageTarget2.h"
 #include "cIGZWinMessageTarget.h"
 #include "cIGZGraphicSystem2.h"
+#include "cIGZGDriver.h"
 
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
@@ -74,19 +75,7 @@ protected:
 	T *service;
 };
 
-class cIGZGDriver;
 class cIGZDriverUser_0044C320 : public cIGZUnknown { public: virtual void SetGDriver(cIGZGDriver *driver) = 0; };   // interface 0xfac0e219, the name is a guess
-struct sGDriverInfo_0044C320
-{
-	char pad_0x00[0x30];
-	bool hardware;                                // +0x30
-};
-class cIGZGDriver : public cIGZUnknown
-{
-public:
-	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT4(0x9) SLOT4(0xa) SLOT4(0xb) SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf)
-	virtual void GetDriverInfo(sGDriverInfo_0044C320 &info) = 0;               // +0x100
-};
 struct cGZDisplayMode_0044C320 { int width, height, depth; char pad_0x0c[0x10]; };
 class cIGZGraphicSystem : public cIGZUnknown
 {
@@ -394,9 +383,9 @@ static void CheckGDriver_0044C320(cIGZGraphicSystem2 *graphicSystem, SC4VideoPre
 {
 	if (graphicSystem)
 	{
-		sGDriverInfo_0044C320 info;
-		graphicSystem->GetGDriver()->GetDriverInfo(info);
-		if (info.hardware)
+		sGDMode info;
+		graphicSystem->GetGDriver()->GetVideoModeInfo(info);
+		if (info.isHardware)
 			video.hardwareDriver = true;
 		else if (video.hardwareDriver)
 		{
@@ -411,9 +400,9 @@ static void SelectSoftwareGDriver_0044C320(cIGZGraphicSystem2 *graphicSystem)
 {
 	if (graphicSystem)
 	{
-		sGDriverInfo_0044C320 info;
-		graphicSystem->GetGDriver()->GetDriverInfo(info);
-		if (info.hardware)
+		sGDMode info;
+		graphicSystem->GetGDriver()->GetVideoModeInfo(info);
+		if (info.isHardware)
 		{
 			int count = graphicSystem->GetGDriverCount();
 			int i;
@@ -421,8 +410,8 @@ static void SelectSoftwareGDriver_0044C320(cIGZGraphicSystem2 *graphicSystem)
 			for (i = 0; i < count; i++)
 			{
 				driver = graphicSystem->GetGDriverByIndex(i);
-				driver->GetDriverInfo(info);
-				if (!info.hardware)
+				driver->GetVideoModeInfo(info);
+				if (!info.isHardware)
 					break;
 			}
 			if (i < count && driver != graphicSystem->GetGDriver())

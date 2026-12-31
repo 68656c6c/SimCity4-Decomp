@@ -2,9 +2,7 @@
 #include "cISC43DRender.h"
 #include "cISC4City.h"
 #include "cISTETerrain.h"
-
-#define SLOT_005DCCF0(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
-#define SLOT4_005DCCF0(n) SLOT_005DCCF0(n##0) SLOT_005DCCF0(n##4) SLOT_005DCCF0(n##8) SLOT_005DCCF0(n##c)
+#include "cIGZGDriver.h"
 
 struct tVertex_005DCCF0   // vertex format 1
 {
@@ -37,21 +35,6 @@ struct cSC4PackedRenderState_005DCCF0
 	void Set(unsigned char lighting, int depthWrite, int cullFace, unsigned char depthTest, int blend, int textureCount,
 		unsigned char alphaTest, int depthFunction, int sourceBlend, int destinationBlend, int alphaFunction,
 		float alphaReference, int firstEnvironment, int secondEnvironment);   // 0x7D2B50
-};
-class cIGZGDriver
-{
-public:
-	SLOT4_005DCCF0(0) SLOT4_005DCCF0(1) SLOT_005DCCF0(20) SLOT_005DCCF0(24) SLOT_005DCCF0(28)
-	virtual void Clear(unsigned int mask);                                         // +0x2c
-	virtual void ClearColor(float red, float green, float blue, float alpha);      // +0x30
-	SLOT_005DCCF0(34) SLOT_005DCCF0(38)
-	virtual void ClearStencil(int value);                                          // +0x3c
-	SLOT4_005DCCF0(4) SLOT4_005DCCF0(5) SLOT4_005DCCF0(6) SLOT4_005DCCF0(7) SLOT4_005DCCF0(8) SLOT4_005DCCF0(9)
-	virtual void MatrixMode(int mode);                                             // +0xa0
-	SLOT_005DCCF0(a4)
-	virtual void LoadIdentity();                                                   // +0xa8
-	SLOT_005DCCF0(ac) SLOT_005DCCF0(b0)
-	virtual void Disable(int capability);                                           // +0xb4
 };
 class SC4DrawContext_005DCCF0
 {
@@ -90,7 +73,7 @@ void SC4RenderRegionBorderMasks_005DCCF0()
 
 	cSC4PackedRenderState_005DCCF0 state;
 	state.Set(1, 0, 1, 0, 1, 0, 1, 3, 1, 1, -1, -1.0f, -1, -1);
-	context->mDriver->ClearStencil(1);
+	context->mDriver->ColorMask(true);
 	context->mDriver->ClearColor(0.0f, 0.0f, 1.0f, 1.0f);
 	context->mDriver->Clear(0x4000);
 	context->SetDefaultRenderState();

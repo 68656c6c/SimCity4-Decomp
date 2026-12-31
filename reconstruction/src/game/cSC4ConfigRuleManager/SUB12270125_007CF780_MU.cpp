@@ -10,9 +10,7 @@
 #include "cRZString.h"
 #include "cIGZFramework.h"
 #include "cIGZGraphicSystem.h"
-#define SLOT_(n) virtual void vfn_##n();
-#define SLOT_007CF780(n) SLOT_(n)
-#define SLOT4_007CF780(n) SLOT_007CF780(n##0) SLOT_007CF780(n##4) SLOT_007CF780(n##8) SLOT_007CF780(n##c)
+#include "cIGZGDriver.h"
 
 // version information of the executable (0x28 bytes) and the system information helpers called on it
 class cFileVersionInfo_007CF780
@@ -41,27 +39,6 @@ struct cGZDisplayMetrics                        // filled by slot +0x28 of the g
 {
 	uint32_t width, height, depth;
 	uint32_t pad_0x0c[4];
-};
-
-struct cDriverInfo_007CF780                         // filled by slot +0x100 of the graphics driver
-{
-	uint32_t pad_0x00[8];
-	bool bFlag_0x20;
-	uint32_t textureMemory;            // +0x24
-	uint32_t pad_0x28;
-	bool bFlag_0x2c;
-	uint8_t pad_0x2d[3];
-	bool bFlag_0x30;
-};
-
-class cIGZGDriver
-{
-public:
-	SLOT4_007CF780(0x0) SLOT4_007CF780(0x1) SLOT4_007CF780(0x2) SLOT4_007CF780(0x3) SLOT4_007CF780(0x4) SLOT4_007CF780(0x5) SLOT4_007CF780(0x6) SLOT4_007CF780(0x7)
-	SLOT4_007CF780(0x8) SLOT4_007CF780(0x9) SLOT4_007CF780(0xa) SLOT4_007CF780(0xb) SLOT4_007CF780(0xc) SLOT4_007CF780(0xd) SLOT4_007CF780(0xe) SLOT4_007CF780(0xf)
-	virtual void GetVideoModeInfo(cDriverInfo_007CF780 *info);                               // +0x100
-	SLOT_007CF780(0x104) SLOT_007CF780(0x108) SLOT_007CF780(0x10c) SLOT4_007CF780(0x11) SLOT4_007CF780(0x12) SLOT_007CF780(0x130)
-	virtual const char *GetDriverInfo();                                        // +0x134
 };
 
 class cIGZDriverOwner_007CF780 : public cIGZUnknown // interface 0xc47b747c
@@ -183,13 +160,13 @@ void cSC4ConfigRuleManager_007CF780::GatherInformation()
 
 	cDriverOwnerPtr_007CF780 driverOwner_007CF780(QueryDriverOwner_007CF780(graphicSystem));
 	cIGZGDriver *driver = driverOwner_007CF780->GetDriver();
-	cDriverInfo_007CF780 info;
-	driver->GetVideoModeInfo(&info);
-	values[8] = (float)info.textureMemory;
+	sGDMode info;
+	driver->GetVideoModeInfo(info);
+	values[8] = (float)info.textureStageCount;
 	flags.set(6, SupportsMultitexture_007CF780(driver));
-	flags.set(0, info.bFlag_0x30 && !options->IsSet(0));
-	flags.set(1, info.bFlag_0x2c);
-	flags.set(2, info.bFlag_0x20);
+	flags.set(0, info.isHardware && !options->IsSet(0));
+	flags.set(1, info.supportsDxtTextures);
+	flags.set(2, info.isFullscreen);
 	flags.set(5, IsLowMemorySystem_007CF780());
 
 	cRZString description(driver->GetDriverInfo());
