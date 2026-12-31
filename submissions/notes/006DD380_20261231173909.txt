@@ -1,0 +1,1 @@
+006DD380	68656c6c	On the form at 0.032 (nested tests in the neighbour steps): 7,968 combinations of the cell type (constructors, destructor, copy, assignment), forms of GetCellFlags, next, the visited test, bounds, push order, FindProducer, empty test and flags type: none better, the best equal ones only repeat it.
