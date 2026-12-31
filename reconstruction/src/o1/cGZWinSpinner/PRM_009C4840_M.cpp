@@ -116,7 +116,7 @@ bool cGZWinSpinner::calc_mouse_pos(int32_t *pos, int32_t x, int32_t z)
     }
     int32_t half = GetH() / 2;
     int32_t type = spinnerType;
-    if (type == 0 || (type == 1 && x >= GetW() - unknown14C) || (type != 1 && x <= unknown14C))
+    if (type == 0 || (type == 1 && x >= GetW() - buttonWidth) || (type != 1 && x <= buttonWidth))
         *pos = (z >= half) + 1;
     else
         *pos = 0;

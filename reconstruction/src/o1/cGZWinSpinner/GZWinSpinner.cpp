@@ -385,13 +385,13 @@ bool cGZWinSpinner::SetButtonImageArea(const cRZRect &area)
 }
 
 #pragma code_seg(".text$009C4D72")
-bool cGZWinSpinner::SetImage(cIGZBuffer *image, const cRZRect &area)
+bool cGZWinSpinner::SetImage(cIGZBuffer *image, cRZRect *area)
 {
 	buttonImage = image;
-	if (&area)
+	if (area)
 	{
 		spinnerFlags |= 0x8000;
-		cRZRect copy(area.left, area.top, area.right, area.bottom);
+		cRZRect copy(area->left, area->top, area->right, area->bottom);
 		buttonImageArea = copy;
 	}
 	else
@@ -450,15 +450,15 @@ cGZWinSpinner::~cGZWinSpinner()
 cGZWinSpinner::cGZWinSpinner()
 	: spinnerType(0), timer(4), repeatDelay(0x190), pressedButton(0), hoverButton(0), minValue(0),
 	  maxValue(0), value(0), stepSize(1), fontStyle(0x68963C4C), lineHeight(0), textAlignment(2),
-	  buttonImageArea(0, 0, 0, 0), unknown148(0), unknown14A(0), unknown14C(0), unknown150(0),
+	  buttonImageArea(0, 0, 0, 0), imageLeft(0), imageTop(0), buttonWidth(0), buttonHeight(0),
 	  gutterX(4), gutterY(1)
 {
 	outlineColors[0].value = 0;
 	outlineColors[1].value = 0;
 	outlineColors[2].value = 0;
 	outlineColors[3].value = 0;
-	unknown168 = 0x10;
-	unknown16A = 8;
+	maxButtonWidth = 0x10;
+	minButtonWidth = 8;
 	spinnerFlags = 0x1000;
 	for (int i = 0; i < 3; i++)
 		fontColors[i].value = 0xDEADBEEF;

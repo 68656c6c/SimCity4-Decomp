@@ -41,7 +41,7 @@ public:
 	virtual bool ClearFontColor(int32_t index);
 	virtual uint32_t GetValue() const;
 	virtual bool SetValue(uint32_t id);
-	virtual bool OptBtnAdd(uint32_t id, const cIGZString &caption, uint32_t style, cIGZBuffer *image, const cRZRect &imageArea);
+	virtual bool OptBtnAdd(uint32_t id, const cIGZString &caption, uint32_t style, cIGZBuffer *image, cRZRect *imageArea);   // 0x009C82A2
 	virtual bool OptBtnDelete(uint32_t id);   // 0x009C712F
 	virtual bool OptBtnMoveTo(uint32_t id, int32_t a, int32_t b);   // 0x009C717D
 	virtual bool OptBtnSize(uint32_t id, int32_t a, int32_t b);   // 0x009C71BE

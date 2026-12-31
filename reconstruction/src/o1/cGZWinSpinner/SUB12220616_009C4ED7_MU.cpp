@@ -75,7 +75,7 @@ public:
 	virtual bool GetMinMax(int32_t &min, int32_t &max);
 	virtual bool SetStepSize(int32_t value);
 	virtual bool GetStepSize(int32_t &value);
-	virtual bool SetImage(cIGZBuffer *image, const cRZRect &area);
+	virtual bool SetImage(cIGZBuffer *image, cRZRect *area);
 	virtual bool SetButtonImage(cIGZBuffer *image);
 	virtual bool GetButtonImage(cIGZBuffer *&image);
 	virtual bool SetButtonImageArea(const cRZRect &area);

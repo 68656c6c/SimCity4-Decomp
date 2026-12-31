@@ -35,7 +35,7 @@ public:
 	virtual cIGZWin *AsIGZWin();
 	virtual bool SetSpinnerType(int32_t type);   // 0x009C5141
 	virtual bool GetSpinnerType(int32_t &type) const;   // 0x009C48C0
-	virtual bool SetSpinnerFlag(int32_t flag, bool enabled);
+	virtual bool SetSpinnerFlag(int32_t flag, bool enabled);   // 0x009C5943, passes the call on to set_spinner_flag
 	virtual bool GetSpinnerFlag(int32_t flag) const;
 	virtual int32_t GetValue();   // 0x009C48CE
 	virtual bool SetValue(int32_t value);   // 0x009C517B
@@ -43,7 +43,7 @@ public:
 	virtual bool GetMinMax(int32_t &min, int32_t &max);   // 0x009C48E5
 	virtual bool SetStepSize(int32_t value);   // 0x009C48FC
 	virtual bool GetStepSize(int32_t &value);   // 0x009C4908
-	virtual bool SetImage(cIGZBuffer *image, const cRZRect &area);   // 0x009C4D72
+	virtual bool SetImage(cIGZBuffer *image, cRZRect *area);   // 0x009C4D72
 	virtual bool SetButtonImage(cIGZBuffer *image);   // 0x009C4DD7
 	virtual bool GetButtonImage(cIGZBuffer *&image);   // 0x009C4E28
 	virtual bool SetButtonImageArea(const cRZRect &area);   // 0x009C4E00
@@ -65,6 +65,7 @@ public:
 	virtual bool SetOutlineColor(int32_t index, const cRZColor &color);   // 0x009C4ADF
 	virtual bool GetOutlineColor(int32_t index, cRZColor &color);   // 0x009C4B03
 	bool calc_mouse_pos(int32_t *pos, int32_t x, int32_t z);   // 0x009C4840
+	bool set_spinner_flag(int32_t flag, bool enabled);   // 0x009C52A3
 	bool set_caption_from_value();   // 0x009C4B19
 	void requery_area();           // 0x009C4BBC
 	void calc_image_area();         // 0x009C4D02
@@ -91,15 +92,16 @@ protected:
 	cRZColor fontColors[3];                 // +0x128
 	cRZAutoRefCount<cIGZBuffer> buttonImage;   // +0x134
 	cRZRect buttonImageArea;                  // +0x138
-	int16_t unknown148;
-	int16_t unknown14A;
-	int32_t unknown14C;
-	int32_t unknown150;
+	uint16_t imageLeft;                       // +0x148, of the area in use (0x009C4D02)
+	uint16_t imageTop;                        // +0x14A
+	int32_t buttonWidth;                      // +0x14C
+	int32_t buttonHeight;                     // +0x150
 	uint8_t gutterX, gutterY;                 // +0x154
 	uint8_t unknown156[2];
 	cRZColor outlineColors[4];              // +0x158
-	uint16_t unknown168;
-	uint16_t unknown16A;
+	uint16_t maxButtonWidth;                  // +0x168, without an image (0x009C54A2)
+	uint16_t minButtonWidth;                  // +0x16A, without an image; also the least height if spinnerType is 0
+	uint32_t bevelColor;                      // +0x16C, of the buttons without an image (0x009C4E36)
 };
 
 #endif

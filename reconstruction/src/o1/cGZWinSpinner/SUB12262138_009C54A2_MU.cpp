@@ -62,15 +62,15 @@ void cGZWinSpinner::SetArea(int32_t left, int32_t top, int32_t right, int32_t bo
 		int32_t minWidth, minHeight;
 		if (spinnerType == 0)
 		{
-			minHeight = unknown150 * 2;
-			minWidth = unknown14C;
+			minHeight = buttonHeight * 2;
+			minWidth = buttonWidth;
 		}
 		else
 		{
-			minWidth = unknown14C + gutterX * 2;
+			minWidth = buttonWidth + gutterX * 2;
 			minHeight = lineHeight + gutterY * 2;
-			if (unknown150 * 2 > minHeight)
-				minHeight = unknown150 * 2;
+			if (buttonHeight * 2 > minHeight)
+				minHeight = buttonHeight * 2;
 		}
 		if (width < minWidth)
 			width = minWidth;
@@ -79,27 +79,27 @@ void cGZWinSpinner::SetArea(int32_t left, int32_t top, int32_t right, int32_t bo
 	}
 	else if (spinnerType == 0)
 	{
-		int32_t minSize = unknown16A;
+		int32_t minSize = minButtonWidth;
 		if (width < minSize)
 			width = minSize;
 		if (height < minSize)
 			height = minSize;
-		unknown150 = height / 2;
-		unknown14C = width;
+		buttonHeight = height / 2;
+		buttonWidth = width;
 	}
 	else
 	{
 		int32_t minHeight = lineHeight + gutterY * 2;
-		int32_t minWidth = unknown16A + gutterX * 2;
+		int32_t minWidth = minButtonWidth + gutterX * 2;
 		if (height < minHeight)
 			height = minHeight;
 		if (width < minWidth)
 			width = minWidth;
-		unknown14C = unknown150 = height / 2;
-		if (unknown14C < unknown16A)
-			unknown14C = unknown16A;
-		else if (unknown14C > unknown168)
-			unknown14C = unknown168;
+		buttonWidth = buttonHeight = height / 2;
+		if (buttonWidth < minButtonWidth)
+			buttonWidth = minButtonWidth;
+		else if (buttonWidth > maxButtonWidth)
+			buttonWidth = maxButtonWidth;
 	}
 	cRZRect area(left, top, left + width, top + height);
 	const cRZRect *current = GetArea();   // (the call comes before the push of the comparison's argument)

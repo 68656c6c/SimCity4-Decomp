@@ -58,7 +58,7 @@ bool cGZWinSpinner::GZPaint()
 
 	if (spinnerType == 1)
 	{
-		buttonsX = GetW() - unknown14C;
+		buttonsX = GetW() - buttonWidth;
 		frame.left = rect24.left;
 		frame.top = rect24.top;
 		frame.right = rect24.left - gutterX + buttonsX;
@@ -76,7 +76,7 @@ bool cGZWinSpinner::GZPaint()
 		buttonsX = 0;
 		if (spinnerType == 2)
 		{
-			frame.left = unknown14C + rect24.left + gutterX;
+			frame.left = buttonWidth + rect24.left + gutterX;
 			frame.top = rect24.top;
 			frame.right = rect24.right;
 			frame.bottom = rect24.bottom;
