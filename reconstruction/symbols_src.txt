@@ -32411,7 +32411,7 @@
 00000000 X ?FindOccupant@cSC4NetworkConstructionCrew@@QAE?AU?$_List_iterator@PAVcISC4NetworkOccupant@@U?$_Nonconst_traits@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@PAV?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@3@HH@Z  # src/game/cSC4NetworkConstructionCrew/GM133_00605C60_M.cpp
 00000000 X ?initNeighborBudget@cSC4SubBudgetWindow@@QAEXPAVcIGZWin@@@Z  # src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
 00000000 X ?push_back@?$vector@UBudgetRow@@V?$allocator@UBudgetRow@@@_STL@@@_STL@@QAEXABUBudgetRow@@@Z  # src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
-00000000 X ?set_comboBox@cSC4SubBudgetWindow@@QAEXPAVcIGZWin@@IIPAVcISC4LineItem@@HHPAUBudgetRow@@@Z  # src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
+00000000 X ?set_comboBox@cSC4SubBudgetWindow@@QAEXPAVcIGZWin@@IIPAVcISC4NeighborDeal@@HHPAUBudgetRow@@@Z  # src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
 00000000 X ?UpdateScrollBounds@cSC4CameraControl_007CCC60@@QAEXXZ  # src/game/std/PRM_007CBCE0_M.cpp
 00000000 X ?WorldToPlane@cSC4CameraControl_007CCC60@@QAEXABUcS3DVector3@@AAUQ267_007C61A0@@@Z  # src/game/std/PRM_007CBCE0_M.cpp
 00000000 X __real@3fdeb851eb851eb8  # src/game/std/PRM_007CBCE0_M.cpp

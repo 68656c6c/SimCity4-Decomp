@@ -10,10 +10,10 @@
 #include "cGZPersistResourceKey.h"
 #include "cRZDate.h"
 #include "cRZRandom.h"
-#include "cIGZAllocatorService.h"
 #include "cIGZCheatCodeManager.h"
 #include "cIGZFramework.h"
 #include "cIGZPersistDBSegment.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 class cRZString : public cIGZString, public std::string
 {
@@ -80,44 +80,6 @@ protected:
 #include "cIGZMessage2Standard.h"
 #include "cISC4App.h"
 
-cIGZFramework *RZGetFramework();
-struct AllocHold_005C8830 { cIGZAllocatorService *p; ~AllocHold_005C8830(); };   // 0x411870
-extern cIGZAllocatorService *gOccupantListAllocService_005C8830;   // 0xB207E4
-
-template <class T> class ListAlloc_005C8830
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_005C8830<U> other; };
-	ListAlloc_005C8830() {}
-	ListAlloc_005C8830(const ListAlloc_005C8830 &) {}
-	template <class U> ListAlloc_005C8830(const ListAlloc_005C8830<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_005C8830()
-	{
-		if (gOccupantListAllocService_005C8830 == 0)
-		{
-			AllocHold_005C8830 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gOccupantListAllocService_005C8830 = hold.p;
-		}
-		return gOccupantListAllocService_005C8830;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_005C8830()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_005C8830()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_005C8830<T> &, const ListAlloc_005C8830<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_005C8830<T> &, const ListAlloc_005C8830<U> &) { return false; }
-
 // (the game's vector takes the resize value by reference)
 template <class T> class cGameVector_005C8830 : public std::vector<T>
 {
@@ -139,6 +101,7 @@ public:
 	uint32_t GetFrameCount();   // 0x0043D230
 	float GetFrameRate();       // 0x004E0900
 };
+class cISC4Occupant;
 class cISC4OccupantManager_005C8830
 {
 public:
@@ -154,7 +117,7 @@ public:
 	virtual void vfn_0x90_005C8830(); virtual void vfn_0x94_005C8830(); virtual void vfn_0x98_005C8830(); virtual void vfn_0x9c_005C8830();
 	virtual void vfn_0xa0_005C8830(); virtual void vfn_0xa4_005C8830(); virtual void vfn_0xa8_005C8830(); virtual void vfn_0xac_005C8830();
 	virtual void vfn_0xb0_005C8830(); virtual void vfn_0xb4_005C8830(); virtual void vfn_0xb8_005C8830(); virtual void vfn_0xbc_005C8830();
-	virtual void vfn_0xc0(std::list<uint32_t, ListAlloc_005C8830<uint32_t> > *occupants);   // +0xc0, releases them and empties the list
+	virtual void vfn_0xc0(std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > *occupants);   // +0xc0, releases them and empties the list
 };
 // vtables 0x00AA442C and 0x00AA4414
 class cSC4StringSpecificationOccupantFilter_005C8830 : public cIGZUnknown
@@ -165,7 +128,7 @@ public:
 	virtual uint32_t Release();
 	void *operator new(size_t size);                                                   // 0x005E55E0
 	cSC4StringSpecificationOccupantFilter_005C8830(const cGameVector_005C8830<cRZString> *specification);                        // 0x005EB850
-	void GetOccupants(std::list<uint32_t, ListAlloc_005C8830<uint32_t> > *occupants, int limit);     // 0x005E9EE0
+	void GetOccupants(std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > *occupants, int limit);     // 0x005E9EE0
 	char pad_0x04[0x44];
 };
 // slot names not known; the comments follow from the commands that use them
@@ -549,7 +512,7 @@ bool cGZMiscCommandSystemSupport_005C8830::DoMessage(cIGZMessage2 *message)
 				if (manager)
 				{
 					cGameVector_005C8830<cRZString> values;
-					std::list<uint32_t, ListAlloc_005C8830<uint32_t> > occupants;
+					std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > occupants;
 					cRZAutoRefCount<cSC4StringSpecificationOccupantFilter_005C8830> filter;
 					CollectParameterStrings_005C8830(&values, parameters, 0);
 					filter = new cSC4StringSpecificationOccupantFilter_005C8830(&values);

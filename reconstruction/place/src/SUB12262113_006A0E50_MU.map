@@ -4,4 +4,4 @@ S ??_7cSC4CrimePropFilter_006A0E50@@6BcISC4OccupantFilter_006A0E50@@@ .rdata$00A
 R ?QueryInterface@cSC4OccupantFilter_006A0E50@@W3AE_NIPAPAX@Z
 R ?AddRef@cSC4OccupantFilter_006A0E50@@W3AEIXZ
 R ?Release@cSC4OccupantFilter_006A0E50@@W3AEIXZ
-R ?clear@?$_List_base@PAVcISC4Occupant@@V?$ListAlloc_006A0E50@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ

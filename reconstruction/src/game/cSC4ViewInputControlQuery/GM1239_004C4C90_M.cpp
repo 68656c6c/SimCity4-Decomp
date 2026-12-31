@@ -7,8 +7,7 @@
 #include <string>
 #include "gzcom.h"
 #include "SC4Rect.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cISC4BuildingOccupant.h"
@@ -349,44 +348,6 @@ bool cSC4ViewInputControlQuery::OnMouseMove(int x, int y, uint32_t modifiers)
 }
 #pragma code_seg()
 
-cIGZFramework *RZGetFramework();
-struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService;   // 0xB207E4
-
-template <class T> class ListAlloc
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc<U> other; };
-	ListAlloc() {}
-	ListAlloc(const ListAlloc &) {}
-	template <class U> ListAlloc(const ListAlloc<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service()
-	{
-		if (gListAllocService == 0)
-		{
-			AllocHold hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService = hold.p;
-		}
-		return gListAllocService;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc<T> &, const ListAlloc<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
-
 struct cSC4Cell
 {
 	int x, z;
@@ -478,7 +439,7 @@ public:
 	virtual float GetCellEQ(int x, int z);   // +0x8c
 	virtual float GetCellHQ(int x, int z);   // +0x90
 };
-typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > tOccupantList;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList;
 class cISC4OccupantManager
 {
 public:

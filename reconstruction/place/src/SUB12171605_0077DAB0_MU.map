@@ -23,7 +23,7 @@ R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
 R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
-R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4LineItem@@@@V?$ListAlloc@V?$cRZAutoRefCount@VcISC4LineItem@@@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@@@_STL@@QAEXXZ
 R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z

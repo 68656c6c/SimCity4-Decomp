@@ -4,83 +4,12 @@
 #include <vector>
 #include <hash_map>
 #include "cRZAutoRefCount.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4City.h"
 #include "cISC4NeighborConnection.h"
 #include "cISC4OccupantManager.h"
 #include "gzcom.h"
-cIGZFramework *RZGetFramework();
-struct AllocHold_00723620 { cIGZAllocatorService *p; ~AllocHold_00723620(); };   // 0x411870
-extern cIGZAllocatorService *gOccupantListAllocService_00723620;     // 0xB207E4
-extern cIGZAllocatorService *gConnectionListAllocService_00723620;   // 0xB207DC
+#include "cGZAllocatorServiceSTLAllocator.h"
 
-template <class T> class OccupantListAlloc_00723620
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef OccupantListAlloc_00723620<U> other; };
-	OccupantListAlloc_00723620() {}
-	OccupantListAlloc_00723620(const OccupantListAlloc_00723620 &) {}
-	template <class U> OccupantListAlloc_00723620(const OccupantListAlloc_00723620<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00723620()
-	{
-		if (gOccupantListAllocService_00723620 == 0)
-		{
-			AllocHold_00723620 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gOccupantListAllocService_00723620 = hold.p;
-		}
-		return gOccupantListAllocService_00723620;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00723620()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00723620()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const OccupantListAlloc_00723620<T> &, const OccupantListAlloc_00723620<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const OccupantListAlloc_00723620<T> &, const OccupantListAlloc_00723620<U> &) { return false; }
-template <class T> class ConnectionListAlloc_00723620
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ConnectionListAlloc_00723620<U> other; };
-	ConnectionListAlloc_00723620() {}
-	ConnectionListAlloc_00723620(const ConnectionListAlloc_00723620 &) {}
-	template <class U> ConnectionListAlloc_00723620(const ConnectionListAlloc_00723620<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00723620()
-	{
-		if (gConnectionListAllocService_00723620 == 0)
-		{
-			AllocHold_00723620 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gConnectionListAllocService_00723620 = hold.p;
-		}
-		return gConnectionListAllocService_00723620;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00723620()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00723620()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ConnectionListAlloc_00723620<T> &, const ConnectionListAlloc_00723620<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ConnectionListAlloc_00723620<T> &, const ConnectionListAlloc_00723620<U> &) { return false; }
 
 struct cPoint3_00723620 { float x, y, z; };
 struct cCellPoint_00723620
@@ -132,8 +61,8 @@ public:
 	virtual void vfn_0x0c_00723620(); virtual void vfn_0x10_00723620(); virtual void vfn_0x14_00723620(); virtual void vfn_0x18_00723620();
 	virtual uint32_t GetStopType();   // +0x1c
 };
-typedef std::list<cISC4Occupant_00723620 *, OccupantListAlloc_00723620<cISC4Occupant_00723620 *> > OccupantList_00723620;
-typedef std::list<cISC4NeighborConnection *, ConnectionListAlloc_00723620<cISC4NeighborConnection *> > ConnectionList_00723620;
+typedef std::list<cISC4Occupant_00723620 *, cGZAllocatorServiceSTLAllocator<cISC4Occupant_00723620 *> > OccupantList_00723620;
+typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection> > > ConnectionList_00723620;
 class cISC4Terrain_00723620 : public cIGZUnknown
 {
 public:
@@ -154,7 +83,7 @@ public:
 	virtual void vfn_0x1c_00723620(); virtual void vfn_0x20_00723620(); virtual void vfn_0x24_00723620(); virtual void vfn_0x28_00723620();
 	virtual void vfn_0x2c_00723620(); virtual void vfn_0x30_00723620(); virtual void vfn_0x34_00723620(); virtual void vfn_0x38_00723620();
 	virtual void vfn_0x3c_00723620(); virtual void vfn_0x40_00723620();
-	virtual void GetConnections(int type, ConnectionList_00723620 &result);   // +0x44
+	virtual void GetConnectionsOfType(int32_t type, ConnectionList_00723620 &result);   // +0x44
 };
 extern cISC4OccupantManager *gOccupantManager_00723620;     // 0xB43D0C
 extern cISC4Terrain_00723620 *gTerrain_00723620;                     // 0xB43CF4
@@ -307,7 +236,7 @@ void cSC4TrafficSimulator_00723620::AddRoute(cISC4Occupant_00723620 *occupant)
 			LinkRoutes_00723620(addedRoute, otherRoute);
 	}
 	ConnectionList_00723620 connections;
-	gNeighborManager_00723620->GetConnections(9, connections);
+	gNeighborManager_00723620->GetConnectionsOfType(9, connections);
 	for (ConnectionList_00723620::iterator connection = connections.begin(), end = connections.end(); connection != end; ++connection)
 	{
 		int x, z;

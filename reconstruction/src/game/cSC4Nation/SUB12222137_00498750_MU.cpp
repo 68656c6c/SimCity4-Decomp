@@ -9,68 +9,14 @@
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cIGZLanguageManager.h"
 #include "cIGZMessageServer2.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZSerializable.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4RegionalCity.h"
 
-cIGZFramework *RZGetFramework();
-struct AllocHold_00498750 { cIGZAllocatorService *p; ~AllocHold_00498750(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_00498750;   // 0xB207E0
-
-template <class T> class ListAlloc_00498750
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_00498750<U> other; };
-	ListAlloc_00498750() {}
-	ListAlloc_00498750(const ListAlloc_00498750 &) {}
-	template <class U> ListAlloc_00498750(const ListAlloc_00498750<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00498750()
-	{
-		if (gListAllocService_00498750 == 0)
-		{
-			AllocHold_00498750 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_00498750 = hold.p;
-		}
-		return gListAllocService_00498750;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00498750()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00498750()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_00498750<T> &, const ListAlloc_00498750<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_00498750<T> &, const ListAlloc_00498750<U> &) { return false; }
-
-class cISC4City_00498750
-{
-public:
-	virtual void vfn_0x00_00498750(); virtual void vfn_0x04_00498750(); virtual void vfn_0x08_00498750(); virtual void vfn_0x0c_00498750(); virtual void vfn_0x10_00498750(); virtual void vfn_0x14_00498750();
-	virtual void vfn_0x18_00498750(); virtual void vfn_0x1c_00498750(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28_00498750(); virtual void vfn_0x2c_00498750();
-	virtual void vfn_0x30_00498750(); virtual void vfn_0x34_00498750(); virtual void vfn_0x38_00498750(); virtual void vfn_0x3c_00498750(); virtual void vfn_0x40_00498750(); virtual void vfn_0x44_00498750();
-	virtual void vfn_0x48_00498750(); virtual void vfn_0x4c_00498750(); virtual void vfn_0x50_00498750(); virtual void vfn_0x54_00498750(); virtual void vfn_0x58_00498750(); virtual void vfn_0x5c_00498750();
-	virtual void vfn_0x60_00498750(); virtual void vfn_0x64_00498750(); virtual void vfn_0x68_00498750(); virtual void vfn_0x6c_00498750(); virtual void vfn_0x70_00498750(); virtual void vfn_0x74_00498750();
-	virtual void vfn_0x78_00498750(); virtual void vfn_0x7c_00498750(); virtual void vfn_0x80_00498750(); virtual void vfn_0x84_00498750(); virtual void vfn_0x88_00498750(); virtual void vfn_0x8c_00498750();
-	virtual void vfn_0x90_00498750(); virtual void vfn_0x94_00498750(); virtual void vfn_0x98_00498750(); virtual void vfn_0x9c_00498750(); virtual void vfn_0xa0_00498750(); virtual void vfn_0xa4_00498750();
-	virtual void vfn_0xa8_00498750(); virtual void vfn_0xac_00498750(); virtual void vfn_0xb0_00498750(); virtual void vfn_0xb4_00498750(); virtual void vfn_0xb8_00498750(); virtual void vfn_0xbc_00498750();
-	virtual void vfn_0xc0_00498750(); virtual void vfn_0xc4_00498750(); virtual void vfn_0xc8(); virtual void vfn_0xcc_00498750(); virtual void vfn_0xd0_00498750(); virtual void vfn_0xd4_00498750();
-	virtual void vfn_0xd8_00498750(); virtual void vfn_0xdc_00498750(); virtual void vfn_0xe0_00498750(); virtual void vfn_0xe4_00498750(); virtual void vfn_0xe8_00498750(); virtual void vfn_0xec_00498750();
-	virtual void vfn_0xf0_00498750(); virtual void vfn_0xf4_00498750(); virtual void vfn_0xf8_00498750(); virtual void vfn_0xfc_00498750(); virtual void vfn_0x100_00498750();
-	virtual int GetCityNumber();   // +0x104
-};
-typedef std::list<cISC4City_00498750 *, ListAlloc_00498750<cISC4City_00498750 *> > tCityList_00498750;
+typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4RegionalCity> > > tCityList_00498750;
 class cISC4Region_00498750 : public cIGZUnknown
 {
 public:
@@ -155,7 +101,7 @@ bool cSC4Nation_00498750::Init()
 			mActiveRegion = index;
 		else
 		{
-			// regions with at least one established city
+			// regions with at least one tutorial city
 			std::list<int> candidates;
 			for (int i = 0; i < count; ++i)
 			{
@@ -168,7 +114,7 @@ bool cSC4Nation_00498750::Init()
 					// the end iterator has its own slot (esp+0x30) and is not read again in the loop
 					for (tCityList_00498750::iterator it = cities.begin(), last = cities.end(); it != last; ++it)
 					{
-						if ((*it)->GetCityNumber() != -1)
+						if ((*it)->GetTutorialGUID() != -1)
 						{
 							candidates.push_back(i);
 							break;

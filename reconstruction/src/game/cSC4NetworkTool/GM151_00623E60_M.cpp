@@ -1,7 +1,6 @@
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cIGZMessageServer2.h"
 #include "gzcom.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 extern unsigned DAT_00aa835c[];
 #pragma code_seg(".text$00623E60")
 int __cdecl G151_First_00623E60(unsigned f)
@@ -46,16 +45,16 @@ typedef std::hash_set<uint32_t, std::hash<uint32_t>, std::equal_to<uint32_t>, cC
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 // (as cRZAutoRefCount.h, but the destructor reads the pointer into a local: with the member read twice the operands
 // of a cell key in DestroyOccupantsAndResolve are loaded in the other order)
-template <class T> class cRZAutoRefCount
+template <class T> class cAutoRefCount_0062A5C0
 {
 public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
+	cAutoRefCount_0062A5C0() : p(0) {}
+	cAutoRefCount_0062A5C0(T *q) : p(q)
 	{
 		if (p)
 			p->AddRef();
 	}
-	~cRZAutoRefCount()
+	~cAutoRefCount_0062A5C0()
 	{
 		T *object = p;
 		if (object)
@@ -73,44 +72,7 @@ public:
 #define SLOT4 SLOT2 SLOT2
 #define SLOT8 SLOT4 SLOT4
 #define SLOT16 SLOT8 SLOT8
-cIGZFramework *RZGetFramework();
-struct AllocHold_0062A5C0 { cIGZAllocatorService *p; ~AllocHold_0062A5C0(); };	// 0x411870
-extern cIGZAllocatorService *gOccupantListAllocService_0062A5C0;	// 0xB207E4
-// Standard allocator over the framework's allocator service.
-template <class T> class ListAlloc_0062A5C0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_0062A5C0<U> other; };
-	ListAlloc_0062A5C0() {}
-	ListAlloc_0062A5C0(const ListAlloc_0062A5C0 &) {}
-	template <class U> ListAlloc_0062A5C0(const ListAlloc_0062A5C0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service()
-	{
-		if (gOccupantListAllocService_0062A5C0 == 0)
-		{
-			AllocHold_0062A5C0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gOccupantListAllocService_0062A5C0 = hold.p;
-		}
-		return gOccupantListAllocService_0062A5C0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
-	void deallocate(T *block, size_type) { Service()->Deallocate(block); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *slot, const T &value) { new (slot) T(value); }
-	void destroy(T *slot) { slot->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_0062A5C0<T> &, const ListAlloc_0062A5C0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_0062A5C0<T> &, const ListAlloc_0062A5C0<U> &) { return false; }
-typedef std::list<cISC4Occupant *, ListAlloc_0062A5C0<cISC4Occupant *> > OccupantList_0062A5C0;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_0062A5C0;
 // Two bits per side of the cell.
 struct tOneWayDirections_0062A5C0
 {
@@ -232,7 +194,7 @@ public:
 	{
 		if (IsInside(x, z))
 		{
-			cRZAutoRefCount<cISC4Occupant> occupant;
+			cAutoRefCount_0062A5C0<cISC4Occupant> occupant;
 			if (mOccupantManager->GetFirstOccupantByStandardCityCell(&occupant.p, x, z, filter))
 				return occupant->QueryInterface(0xa821ef94, networkOccupant);
 		}
@@ -314,7 +276,7 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 
 		while (!queue.empty())
 		{
-			cRZAutoRefCount<cISC4NetworkOccupant_0062A5C0> occupant(queue.front());
+			cAutoRefCount_0062A5C0<cISC4NetworkOccupant_0062A5C0> occupant(queue.front());
 			queue.pop_front();
 			uint32_t flags = occupant->GetNetworkFlag();
 			if (!visited.insert(occupant).second)
@@ -332,7 +294,7 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 				uint32_t neighborZ = DAT_00aa83a0[side] + z;
 				if (IsInside(neighborX, neighborZ))
 				{
-					cRZAutoRefCount<cISC4NetworkOccupant_0062A5C0> neighbor;
+					cAutoRefCount_0062A5C0<cISC4NetworkOccupant_0062A5C0> neighbor;
 					if (GetNetworkOccupant(neighborX, neighborZ, mNetworkFilter, (void **)&neighbor.p))
 					{
 						bool changed = false;
@@ -398,7 +360,7 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 			}
 			if (flags & 0x80000)
 			{
-				cRZAutoRefCount<cISC4TunnelOccupant_0062A5C0> tunnel;
+				cAutoRefCount_0062A5C0<cISC4TunnelOccupant_0062A5C0> tunnel;
 				occupant->QueryInterface(0x8a4bd52b, (void **)&tunnel.p);
 				cISC4NetworkOccupant_0062A5C0 *otherEnd = tunnel->GetOtherEnd();
 				otherEnd->AddRef();
@@ -426,7 +388,7 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 			cISC4NetworkOccupant_0062A5C0 *occupant = *it;
 			cIGZMessageServer2 *messageServer = DAT_00b43ccc;
 			{
-				cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2());
+				cAutoRefCount_0062A5C0<cIGZMessage2> message(new cIGZMessage2());
 				message->SetType(0xaa7a014d);
 				message->vfn_0x30(occupant->AsOccupant());
 				message->vfn_0x84(occupant->AsOccupant());
@@ -471,7 +433,7 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 			{
 				for (x = area.left; x <= area.right; ++x)
 				{
-					cRZAutoRefCount<cISC4NetworkOccupant_0062A5C0> occupant;
+					cAutoRefCount_0062A5C0<cISC4NetworkOccupant_0062A5C0> occupant;
 					if (GetNetworkOccupant(x, z, mNetworkFilter, (void **)&occupant.p))
 					{
 						int vertex = mVertexCountX * z + x;
@@ -514,7 +476,7 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 		{
 			uint32_t x = *it & 0xffff;
 			uint32_t z = *it >> 16;
-			cRZAutoRefCount<cISC4Occupant> cellOccupant;
+			cAutoRefCount_0062A5C0<cISC4Occupant> cellOccupant;
 			if (!mOccupantManager->GetFirstOccupantByStandardCityCell(&cellOccupant.p, x, z, mNetworkFilter))
 				continue;
 			cISC4NetworkOccupant_0062A5C0 *occupant = static_cast<cSC4NetworkOccupant_0062A5C0 *>(cellOccupant.p);
@@ -552,7 +514,7 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 						{
 							uint32_t neighborX = DAT_00aa8390[side] + position.x;
 							uint32_t neighborZ = DAT_00aa83a0[side] + position.z;
-							cRZAutoRefCount<cISC4NetworkOccupant_0062A5C0> neighbor;
+							cAutoRefCount_0062A5C0<cISC4NetworkOccupant_0062A5C0> neighbor;
 							if (GetNetworkOccupant(neighborX, neighborZ, mNetworkFilter, (void **)&neighbor.p))
 							{
 								neighbor->SetEdgeType(secondType, (side - 2) & 3, 0);

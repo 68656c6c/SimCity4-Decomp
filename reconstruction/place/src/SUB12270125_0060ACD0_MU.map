@@ -1,7 +1,7 @@
 # COMDATs of src/game/cSC4NetworkLayoutView/SUB12270125_0060ACD0_MU.cpp placed at their original addresses (tools/check.py)
 R __real@3f000000
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
-R ?clear@?$_List_base@PAUcISC4Occupant_0060ACD0@@V?$ListAlloc_0060ACD0@PAUcISC4Occupant_0060ACD0@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
 R ??0?$_Vector_base@IV?$allocator@I@_STL@@@_STL@@QAE@IABV?$allocator@I@1@@Z
 R ??0?$vector@IV?$allocator@I@_STL@@@_STL@@QAE@I@Z
 R __real@41000000

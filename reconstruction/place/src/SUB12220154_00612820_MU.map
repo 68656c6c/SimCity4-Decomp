@@ -1,5 +1,4 @@
 # COMDATs of src/game/cSC4NetworkManager/SUB12220154_00612820_MU.cpp placed at their original addresses (tools/check.py)
-R ??1?$cRZAutoRefCount@UcIGZUnknown@@@@QAE@XZ
-R ?clear@?$_List_base@PAUcISC4Occupant_00612820@@V?$ListAlloc_00612820@PAUcISC4Occupant_00612820@@@@@_STL@@QAEXXZ
-R ??1?$_List_base@PAUcISC4Occupant_00612820@@V?$ListAlloc_00612820@PAUcISC4Occupant_00612820@@@@@_STL@@QAE@XZ
-R ?clear@?$_List_base@PAUcSC4RetrofitOccupant_00612820@@V?$RetrofitAlloc_00612820@PAUcSC4RetrofitOccupant_00612820@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
+R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
+R ?clear@?$_List_base@PAVcISC4NetworkOccupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4NetworkOccupant@@@@@_STL@@QAEXXZ

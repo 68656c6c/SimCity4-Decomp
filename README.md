@@ -46,8 +46,8 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 | Issues only in the types and declarations they use | 42.67% |
 | Issues in their own code | 14.40% |
 
-- **Counted by scripts:** 41,064 issues in 25,931 functions, 1,584 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 26,911 came with new functions, 12,012 appeared in existing ones, 59,090 were resolved.
+- **Counted by scripts:** 41,054 issues in 25,931 functions, 1,583 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 26,911 came with new functions, 12,016 appeared in existing ones, 59,104 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -70,14 +70,14 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
 | Functions | 4,807 | 1,727 | 17,380 | 73% |
-| Types | 24,908 | 1,908 | 15,416 | 37% |
+| Types | 24,908 | 1,908 | 15,410 | 36% |
 | Members | 20,925 | 15,414 | 31,472 | 46% |
-| Virtual methods | 11,816 | 1,907 | 22,444 | 62% |
-| Parameters | 4,322 | 17,513 | 26,851 | 55% |
-| Locals | 3,688 | 29,149 | 51,436 | 61% |
-| Globals | 3,765 | 12 | 1,324 | 26% |
-| Other | 437 | 154 | 5,164 | 90% |
-| **All** | 74,668 | 67,784 | 171,487 | 55% |
+| Virtual methods | 11,811 | 1,907 | 22,434 | 62% |
+| Parameters | 4,322 | 17,501 | 26,851 | 55% |
+| Locals | 3,688 | 29,150 | 51,433 | 61% |
+| Globals | 3,765 | 12 | 1,322 | 26% |
+| Other | 437 | 154 | 5,152 | 90% |
+| **All** | 74,663 | 67,773 | 171,454 | 55% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 

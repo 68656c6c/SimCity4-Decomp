@@ -5,57 +5,16 @@
 #include <map>
 #include <new>
 #include <algorithm>
-#include "cIGZFramework.h"
 #include "cRZRect.h"
 #include "cISCPropertyHolder.h"
 #include "cISC4LotManager.h"
 #include "cISC4NeighborConnection.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
 
-cIGZFramework *RZGetFramework();
-struct cIGZAllocatorService {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Alloc(uint32_t n);
-	virtual void Free(void *p);
-};
-struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
-extern cIGZAllocatorService *gConnectionListAllocService;   // 0xB207DC
 
-template <class T> class ConnectionListAlloc
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ConnectionListAlloc<U> other; };
-	ConnectionListAlloc() {}
-	ConnectionListAlloc(const ConnectionListAlloc &) {}
-	template <class U> ConnectionListAlloc(const ConnectionListAlloc<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service()
-	{
-		if (gConnectionListAllocService == 0)
-		{
-			AllocHold hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gConnectionListAllocService = hold.p;
-		}
-		return gConnectionListAllocService;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Free(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ConnectionListAlloc<T> &, const ConnectionListAlloc<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ConnectionListAlloc<T> &, const ConnectionListAlloc<U> &) { return false; }
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -214,7 +173,7 @@ struct cISC4Lot {
 	virtual std::vector<TripMap> &GetPopulations();                      // +0xd8
 };
 extern cISC4LotManager *gLotManager;   // 0xB43D08
-typedef std::list<cISC4NeighborConnection *, ConnectionListAlloc<cISC4NeighborConnection *> > NeighborConnectionList;
+typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection> > > NeighborConnectionList;
 struct cISC4NeighborsSimulator { V16 virtual void GetAllConnections(NeighborConnectionList &occupants); };      // +0x40
 extern cISC4NeighborsSimulator *gB43D8C;
 void SetPropertyList(cISCPropertyHolder *holder, uint32_t id, const std::vector<uint32_t> &values);   // 0x5FE6B0

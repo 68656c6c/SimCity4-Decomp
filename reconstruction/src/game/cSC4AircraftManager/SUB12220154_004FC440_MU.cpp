@@ -2,57 +2,19 @@
 #include <new>
 #include <stddef.h>
 #include "cS3DVector3.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 
-cIGZFramework *RZGetFramework();
-struct AllocHold_004FC440 { cIGZAllocatorService *p; ~AllocHold_004FC440(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_004FC440;   // 0xB207E4
-
-template <class T> class ListAlloc_004FC440
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_004FC440<U> other; };
-	ListAlloc_004FC440() {}
-	ListAlloc_004FC440(const ListAlloc_004FC440 &) {}
-	template <class U> ListAlloc_004FC440(const ListAlloc_004FC440<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_004FC440()
-	{
-		if (gListAllocService_004FC440 == 0)
-		{
-			AllocHold_004FC440 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_004FC440 = hold.p;
-		}
-		return gListAllocService_004FC440;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_004FC440()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_004FC440()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_004FC440<T> &, const ListAlloc_004FC440<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_004FC440<T> &, const ListAlloc_004FC440<U> &) { return false; }
-
-typedef std::list<int, ListAlloc_004FC440<int> > IdList_004FC440;
+class cISC4Occupant;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_004FC440;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-__forceinline IdList_004FC440::iterator FindId_004FC440(IdList_004FC440::iterator f, IdList_004FC440::iterator l, int key)
+__forceinline OccupantList_004FC440::iterator FindOccupant_004FC440(OccupantList_004FC440::iterator f, OccupantList_004FC440::iterator l, cISC4Occupant *occupant)
 {
     for (; f != l; ++f)
-        if (*f == key)
+        if (*f == occupant)
             break;
     return f;
 }
@@ -76,14 +38,14 @@ struct cSC4Aircraft_004FC440 {
     char pad[0x1e0];
     int f1e4;
 };
-struct Obj830_004FC440 { V16 V16 V16 V1 virtual void s49(IdList_004FC440 *); };
+struct Obj830_004FC440 { V16 V16 V16 V1 virtual void s49(OccupantList_004FC440 *); };
 struct D08_830_004FC440 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual Obj830_004FC440 *s14(int); };
-struct LS830_004FC440 { V16 V16 V16 virtual void s48(IdList_004FC440 *); };
+struct LS830_004FC440 { V16 V16 V16 virtual void s48(OccupantList_004FC440 *); };
 struct CF4_830_004FC440 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
@@ -101,7 +63,7 @@ extern LS830_004FC440 *DAT_00b43d0c_004FC440;
 extern CF4_830_004FC440 *DAT_00b43cf4_004FC440;
 extern float DAT_00b21af8_004FC440;
 extern int DAT_00b098dc_004FC440;
-struct TN2_830_004FC440 { int c; TN2_830_004FC440 *p, *l, *r; int key; cSC4Aircraft_004FC440 *val; };
+struct TN2_830_004FC440 { int c; TN2_830_004FC440 *p, *l, *r; cISC4Occupant *key; cSC4Aircraft_004FC440 *val; };
 struct MapIt830_004FC440 { TN2_830_004FC440 *n; int FUN_005d17c0(); };
 struct cSC4AircraftManager_004FC440 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
@@ -141,7 +103,7 @@ cSC4Aircraft_004FC440 *cSC4AircraftManager_004FC440::CreateAircraft(int, Occupan
             if (o != 0)
             {
                 {
-                    IdList_004FC440 l;
+                    OccupantList_004FC440 l;
                     o->s49(&l);
                     TN2_830_004FC440 *hdr = fa88;
                     {
@@ -149,13 +111,13 @@ cSC4Aircraft_004FC440 *cSC4AircraftManager_004FC440::CreateAircraft(int, Occupan
                     it.n = hdr->l;
                     if (it.n != hdr)
                     {
-                        IdList_004FC440::iterator le = l.end();
-                        IdList_004FC440::iterator lb = l.begin();
+                        OccupantList_004FC440::iterator le = l.end();
+                        OccupantList_004FC440::iterator lb = l.begin();
                         do
                         {
-                            unsigned key = it.n->key;
+                            cISC4Occupant *key = it.n->key;
                             cSC4Aircraft_004FC440 *v = it.n->val;
-                            if (FindId_004FC440(lb, le, key) != le)
+                            if (FindOccupant_004FC440(lb, le, key) != le)
                             {
                                 found = v;
                                 break;
