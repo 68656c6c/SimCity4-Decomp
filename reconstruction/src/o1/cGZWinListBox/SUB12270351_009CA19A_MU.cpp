@@ -11,6 +11,7 @@
 #include <vector>
 #include <math.h>
 #include "models/GZWinCore.h"
+#include "cRZTimer.h"
 
 // ---- cGZWinListBox (name from the registry: "IGZWinListBox" = iid 0x4132242B,
 // class 0x00000598; constructor 0x009CA883): cGZWin first, the 66-slot
@@ -24,14 +25,6 @@ struct cLBItem : public cRZString
 };
 
 struct cLBItem;
-class cIGZLBFilter : public cIGZUnknown
-{
-public:
-	virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06();
-	virtual void U07(); virtual void U08(); virtual void U09();
-	virtual bool Test(const cLBItem *item, bool flag);   // slot 10
-};
-
 class cIGZSliderImage : public cIGZUnknown
 {
 public:
@@ -47,12 +40,6 @@ public:
 	virtual cIGZWin *AsIGZWin();   // slot 3
 };
 
-struct cSpinTimer
-{
-	uint8_t data[0x18];
-	cSpinTimer(int32_t n);   // 0x0088FEDF
-	~cSpinTimer();           // 0x00A6D837
-};
 
 class cIGZListFont_009CA19A;
 
@@ -106,7 +93,7 @@ public:
 	virtual bool Slot47() = 0;   // 47
 	virtual bool Slot48() = 0;   // 48
 	virtual bool Slot49(int32_t idx, cIGZString *out) = 0;   // 49
-	virtual bool Slot50(int32_t *out, cIGZLBFilter *f) = 0;   // 50
+	virtual bool Slot50(int32_t *out, const cIGZString *text) = 0;   // 50
 	virtual void SetFlag35(bool v) = 0;   // 51
 	virtual bool GetFlag35() = 0;   // 52
 	virtual void SetFlag36(bool v) = 0;   // 53
@@ -189,7 +176,7 @@ public:
 	virtual bool Slot47();
 	virtual bool Slot48();
 	virtual bool Slot49(int32_t idx, cIGZString *out);
-	virtual bool Slot50(int32_t *out, cIGZLBFilter *f);
+	virtual bool Slot50(int32_t *out, const cIGZString *text);
 	virtual void SetFlag35(bool v);
 	virtual bool GetFlag35();
 	virtual void SetFlag36(bool v);
@@ -255,7 +242,7 @@ protected:
 	cIGZSliderImage *obj134;                     // +0x134
 	cIGZUnknown *obj138;                       // +0x138
 	cRZRect rect13C; uint8_t pad14C[0x10];   // +0x13C
-	cSpinTimer *timer;                         // +0x15C
+	cRZTimer *timer;                         // +0x15C
 	bool b160; uint8_t b161, pad162[2];             // +0x160
 	int32_t unk164;                            // +0x164
 };

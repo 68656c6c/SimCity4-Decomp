@@ -1,5 +1,6 @@
 // cSC43DRender (007C7830): collects the models of the visible part of the model grid and draws them.
 #include <vector>
+#include "cS3DVector3.h"
 
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
@@ -8,17 +9,6 @@ typedef unsigned char uint8_t;
 typedef short int16_t;
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
-
-struct cS3DVector3
-{
-	cS3DVector3() {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
-
-	float x, y, z;
-};
 
 struct cScreenRect { float left, top, right, bottom; };
 struct cDepthPlane { float x, y, z, offset; };

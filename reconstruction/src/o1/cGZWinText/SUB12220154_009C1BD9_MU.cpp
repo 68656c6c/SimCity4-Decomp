@@ -17,6 +17,8 @@
 #include "cIGZWinCtrlMgr.h"
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZFont.h"
 
 // (the fade effect a window surface exposes)
 class cIGZWinSurfaceFade : public cIGZUnknown
@@ -25,18 +27,6 @@ public:
 	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
 };
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame
-{
-public:
-	cRZSysServPtrGame();
-	~cRZSysServPtrGame();
-	operator T*() const { return srv; }
-protected:
-	T *srv;
-};
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -57,40 +47,12 @@ public:
 // base cIGZWinText_009C1BD9 at +0xD8. The interface methods are numbered by vtable slot
 // (overloads would be regrouped by the compiler); names after the Mac build.
 
-class cIGZFont_009C1BD9 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual uint32_t GetFontColor_009C1BD9() = 0;             // slot 12
-	virtual uint32_t GetFontBackgroundColor_009C1BD9() = 0;   // slot 13
-	virtual void Unused14() = 0; virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual void Unused17() = 0; virtual void Unused18() = 0; virtual void Unused19() = 0;
-	virtual void Unused20() = 0; virtual void Unused21() = 0; virtual void Unused22() = 0;
-	virtual void Unused23() = 0; virtual void Unused24() = 0; virtual void Unused25() = 0;
-	virtual void Unused26() = 0; virtual void Unused27() = 0; virtual void Unused28() = 0;
-	virtual void Unused29() = 0; virtual void Unused30() = 0; virtual void Unused31() = 0;
-	virtual void Unused32() = 0; virtual void Unused33() = 0; virtual void Unused34() = 0;
-	virtual void Unused35() = 0; virtual void Unused36() = 0;
-	virtual int32_t CharHeight(void *buffer, uint32_t length) = 0;   // slot 37
-	virtual void Unused38() = 0; virtual void Unused39() = 0; virtual void Unused40() = 0;
-	virtual void Unused41() = 0; virtual void Unused42() = 0;
-	virtual int32_t CalculateNumberOfLines(const char *buffer, uint32_t length, uint32_t width) = 0;   // slot 43
-	virtual void Unused44() = 0; virtual void Unused45() = 0; virtual void Unused46() = 0;
-	virtual void TextArea(const char *buffer, uint32_t length, cRZRect &area) = 0;   // slot 47
-	virtual int32_t GetStringWidth(const char *buffer, uint32_t length) = 0;   // slot 48
-	virtual void Unused49_009C1BD9() = 0; virtual void Unused50() = 0; virtual void Unused51_009C1BD9() = 0;
-	virtual void DrawTextParagraph_009C1BD9(void *surface, const cRZRect *rect, const char *buffer, uint32_t length,
-		uint32_t alignment, uint32_t color, uint32_t background, uint32_t a, uint32_t b) = 0;   // slot 52
-};
-
 // (the draw service: slot 5 looks up a font by ID)
 class cIGZFontService_009C1BD9 : public cIGZUnknown
 {
 public:
 	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZFont_009C1BD9 *GetFont(uint32_t id) = 0;   // slot 5
+	virtual cIGZFont *GetFont(uint32_t id) = 0;   // slot 5
 };
 
 cIGZFontService_009C1BD9 *RZGetFontService_009C1BD9();   // 0x00913C72 (the draw service)
@@ -127,7 +89,7 @@ public:
 	virtual bool ClearTextColor_009C1BD9() = 0;                                     // 15
 	virtual bool SetBackgroundOpaque_009C1BD9(bool value) = 0;
 	virtual bool IsBackgroundOpaque_009C1BD9() = 0;
-	virtual bool SetFont_009C1BD9(cIGZFont_009C1BD9 *font) = 0;
+	virtual bool SetFont_009C1BD9(cIGZFont *font) = 0;
 	virtual bool SetFontStyle_009C1BD9(uint32_t style) = 0;
 	virtual bool GetFontStyle_009C1BD9(uint32_t *style) = 0;
 	virtual bool SetAlignment_009C1BD9(uint32_t alignment) = 0;
@@ -151,7 +113,7 @@ public:
 	virtual bool Init();
 	virtual bool Shutdown();
 	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual cIGZString &SetCaption(cIGZString const &text);
+	virtual cIGZString & SetCaption(cIGZString const &text);
 	virtual bool GZPaint();
 	virtual void SetFillColor(uint32_t color);
 	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
@@ -171,7 +133,7 @@ public:
 	virtual bool ClearTextColor_009C1BD9();
 	virtual bool SetBackgroundOpaque_009C1BD9(bool value);
 	virtual bool IsBackgroundOpaque_009C1BD9();
-	virtual bool SetFont_009C1BD9(cIGZFont_009C1BD9 *newFont);
+	virtual bool SetFont_009C1BD9(cIGZFont *newFont);
 	virtual bool SetFontStyle_009C1BD9(uint32_t style);
 	virtual bool GetFontStyle_009C1BD9(uint32_t *style);
 	virtual bool SetAlignment_009C1BD9(uint32_t newAlignment);
@@ -191,7 +153,7 @@ protected:
 		return *reinterpret_cast<const std::string *>(reinterpret_cast<const char *>(&caption) + 4);
 	}
 
-	cRZAutoRefCountA_009C1BD9<cIGZFont_009C1BD9> font;   // +0xDC
+	cRZAutoRefCountA_009C1BD9<cIGZFont> font;   // +0xDC
 	uint32_t fontStyle;                // +0xE0
 	int8_t gutterX, gutterY;           // +0xE4
 	int8_t offsetX, offsetY;           // +0xE6
@@ -219,13 +181,13 @@ void cGZWinText_009C1BD9::GetMinTextArea(cRZRect &area, bool multiLine, bool bou
 					uint32_t start = 0;
 					uint32_t pos = CaptionString_009C1BD9().find('\n', 0);
 					if (pos >= CaptionString_009C1BD9().size())
-						width = font->GetStringWidth(CaptionString_009C1BD9().data(), CaptionString_009C1BD9().size());
+						width = font->GetStringWidth(const_cast<char *>(CaptionString_009C1BD9().data()), CaptionString_009C1BD9().size());
 					else
 					{
 						while (pos < CaptionString_009C1BD9().size())
 						{
 							{
-								int32_t lineWidth = font->GetStringWidth(CaptionString_009C1BD9().data() + start, pos - start);
+								int32_t lineWidth = font->GetStringWidth(const_cast<char *>(CaptionString_009C1BD9().data() + start), pos - start);
 								if (width < lineWidth)
 									width = lineWidth;
 							}
@@ -233,22 +195,22 @@ void cGZWinText_009C1BD9::GetMinTextArea(cRZRect &area, bool multiLine, bool bou
 							pos = CaptionString_009C1BD9().find('\n', pos + 1);
 							if (pos >= CaptionString_009C1BD9().size())
 							{
-								int32_t lineWidth = font->GetStringWidth(CaptionString_009C1BD9().data() + start, CaptionString_009C1BD9().size() - start);
+								int32_t lineWidth = font->GetStringWidth(const_cast<char *>(CaptionString_009C1BD9().data() + start), CaptionString_009C1BD9().size() - start);
 								if (width < lineWidth)
 									width = lineWidth;
 							}
 						}
 					}
-					int32_t height = font->CalculateNumberOfLines(CaptionString_009C1BD9().data(), CaptionString_009C1BD9().size(), width) * font->CharHeight(0, 0);
+					int32_t height = font->CalculateNumberOfLines(const_cast<char *>(CaptionString_009C1BD9().data()), CaptionString_009C1BD9().size(), width) * font->CharHeight(0, 0);
 					area.Set(0, 0, width, height);
 				}
 				else
 				{
 					int32_t lineHeight = font->CharHeight(0, 0);
 					int32_t maxWidth = lineHeight * 60;
-					int32_t lines = font->CalculateNumberOfLines(CaptionString_009C1BD9().data(), CaptionString_009C1BD9().size(), maxWidth);
+					int32_t lines = font->CalculateNumberOfLines(const_cast<char *>(CaptionString_009C1BD9().data()), CaptionString_009C1BD9().size(), maxWidth);
 					int32_t height = lines * lineHeight;
-					int32_t width = font->GetStringWidth(CaptionString_009C1BD9().data(), CaptionString_009C1BD9().size());
+					int32_t width = font->GetStringWidth(const_cast<char *>(CaptionString_009C1BD9().data()), CaptionString_009C1BD9().size());
 					if (lines <= 1)
 						maxWidth = std::min(width, maxWidth);
 					area.Set(0, 0, maxWidth, height);
@@ -259,12 +221,12 @@ void cGZWinText_009C1BD9::GetMinTextArea(cRZRect &area, bool multiLine, bool bou
 				int32_t width = GetW() - gutterX * 2;
 				if (width < 1)
 					width = 1;
-				int32_t height = font->CalculateNumberOfLines(CaptionString_009C1BD9().data(), CaptionString_009C1BD9().size(), width) * font->CharHeight(0, 0);
+				int32_t height = font->CalculateNumberOfLines(const_cast<char *>(CaptionString_009C1BD9().data()), CaptionString_009C1BD9().size(), width) * font->CharHeight(0, 0);
 				area.Set(0, 0, width, height);
 			}
 		}
 		else
-			font->TextArea(CaptionString_009C1BD9().data(), CaptionString_009C1BD9().size(), area);
+			font->TextArea(const_cast<char *>(CaptionString_009C1BD9().data()), CaptionString_009C1BD9().size(), area);
 	}
 	else
 		area.Set(0, 0, 1, 1);

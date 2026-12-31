@@ -2,6 +2,10 @@
 #include <list>
 #include <algorithm>
 #include <math.h>
+#include "cRZTimer.h"
+#include "cS3DVector3.h"
+#include "cRZRandom.h"
+
 // One component of a vector: a float with its own assignment (inferred; the binary keeps the by-value copy of the fill
 // value on the stack, which a plain float never does; same in 007CC290, 005A8ED0, 005EE360).
 struct cVectorComponent_007C86D0
@@ -47,12 +51,7 @@ inline cS3DVector2_007C86D0 operator*(const cS3DVector2_007C86D0 &a, const cS3DV
 	return result;
 }
 
-struct cRZRandom_007C86D0
-{
-	void Seed(unsigned int seed); // 0x00913667
-	double RandomDoubleRangeUniform(double low, double high); // 0x00913761
-};
-extern cRZRandom_007C86D0 gShakeRandom_007C86D0; // 0x00B4E240
+extern cRZRandom gShakeRandom_007C86D0; // 0x00B4E240
 extern std::vector<cS3DVector2_007C86D0> gRandomShake_007C86D0; // 0x00B4E224
 extern std::vector<cS3DVector2_007C86D0> gSineShake_007C86D0; // 0x00B4E230
 
@@ -146,13 +145,11 @@ struct cScreenShake_007C86D0
 	int id; // node +0x44
 };
 
-struct cSpinTimer { void GetElapsedTime(float *seconds); char pad_0x0[0x18]; }; // 0x00890377
 struct SC4DrawContext_007C86D0 { char pad_0x0[0x14]; int mZoom; };
 
 struct cSC4CameraControl_007C86D0 { char pad_0x0[0x134]; float unitsPerPixel; };
 
-struct cS3DVector3_007C86D0 { float x, y, z; };
-struct SC4ViewUtilities_007C86D0 { char pad_0x0[0x3dc]; cS3DVector3_007C86D0 terrainCentre; };
+struct SC4ViewUtilities_007C86D0 { char pad_0x0[0x3dc]; cS3DVector3 terrainCentre; };
 
 class cSC43DRender
 {
@@ -167,7 +164,7 @@ public:
 	std::list<cScreenShake_007C86D0> shakes; // +0x234
 	int shakeCount; // +0x238
 	char pad_0x23c[4];
-	cSpinTimer shakeTimer; // +0x240
+	cRZTimer shakeTimer; // +0x240
 	int shakeX, shakeY; // +0x258
 	float lastShakeTime; // +0x260
 
