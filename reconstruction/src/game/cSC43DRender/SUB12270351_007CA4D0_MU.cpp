@@ -1,4 +1,5 @@
 #include "SC4DrawContext.h"
+#include "cIGZGBufferRegionExtension.h"
 #include "cIGZGDriver.h"
 
 struct ViewRect_007CA4D0
@@ -47,19 +48,7 @@ struct ViewSettingsOwner_007CA4D0
     char pad_0x0[0xc];
     ViewSettings_007CA4D0 *settings;
 };
-class BufferRegions_007CA4D0   // video memory copies
-{
-public:
-    virtual void vfn_0x00_007CA4D0();
-    virtual void vfn_0x04_007CA4D0();
-    virtual void vfn_0x08_007CA4D0();
-    virtual void vfn_0x0c_007CA4D0();
-    virtual void vfn_0x10_007CA4D0();
-    virtual void vfn_0x14_007CA4D0();
-    virtual void vfn_0x18_007CA4D0();
-    virtual void CopyRegion(int region, int sourceX, int sourceY, int width, int height, int destX, int destY);   // +0x1c
-};
-extern BufferRegions_007CA4D0 *DAT_00b4e1f0_007CA4D0;
+extern cIGZGBufferRegionExtension *DAT_00b4e1f0;
 extern int DAT_00b4e1e4_007CA4D0;   // color region
 extern int DAT_00b4e1e8_007CA4D0;   // depth region
 extern cIGZGDriver *gDriver_007C3F80;   // 0xB4E1EC
@@ -254,8 +243,8 @@ void cSC43DRender_007CA4D0::DoTranslatedViewUpdate(int dx, int dy)
         kept.right = width;
         kept.top = destY;
     }
-    DAT_00b4e1f0_007CA4D0->CopyRegion(DAT_00b4e1e4_007CA4D0, sourceX, sourceY, width, height, destX, destY);
-    DAT_00b4e1f0_007CA4D0->CopyRegion(DAT_00b4e1e8_007CA4D0, sourceX, sourceY, width, height, destX, destY);
+    DAT_00b4e1f0->DrawBufferRegion(DAT_00b4e1e4_007CA4D0, sourceX, sourceY, width, height, destX, destY);
+    DAT_00b4e1f0->DrawBufferRegion(DAT_00b4e1e8_007CA4D0, sourceX, sourceY, width, height, destX, destY);
     UpdateViewportRect_007CA4D0(&exposed[0]);
     UpdateViewportRect_007CA4D0(&exposed[1]);
     gDriver_007C3F80->SetViewport();

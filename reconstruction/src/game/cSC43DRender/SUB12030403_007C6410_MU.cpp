@@ -1,3 +1,5 @@
+#include "cIGZGDriver.h"
+#include "cIGZGBufferRegionExtension.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -13,11 +15,6 @@ struct App_007C6410 { virtual void vfn_0x00(); virtual void AddRef(); virtual vo
 struct AppRef_007C6410 { App_007C6410* p;
     AppRef_007C6410& operator=(App_007C6410* n) { App_007C6410* old = p; if (n != old) { if (n) n->AddRef(); p = n; if (old) old->Release(); } return *this; }
     operator App_007C6410*() const { return p; } };
-struct Pref_007C6410 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual char f9(); };
 struct Notif_007C6410 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10();
@@ -33,13 +30,13 @@ struct Cam_007C6410 {
     float (*FUN_007ffef0())[4];
 };
 struct Ctx_007C6410 { int p0; void* m4; P(8,0xc) int mc; int m10; P(0x14,0x20) float m20; float m24; void FUN_007f83f0(int); void FUN_007f9f50(int*, int*); };
-struct Draw_007C6410 { int p0; int m4; int m8; int mc; float m10; int m14; int m18; P(0x1c,0x24) Ctx_007C6410* m24; int m28; int m2c; int m30; void* m34; App_007C6410* m38; P(0x3c,0x40) int m40; Light* m44; int m48; int m4c; long FUN_007d6320(); };
+struct Draw_007C6410 { int p0; int m4; int m8; int mc; float m10; int m14; int m18; P(0x1c,0x24) Ctx_007C6410* m24; int m28; int m2c; cIGZGDriver *m30; void* m34; App_007C6410* m38; P(0x3c,0x40) int m40; Light* m44; int m48; int m4c; long FUN_007d6320(); };
 extern char DAT_00b4e1e0_007C6410;
 extern Fw_007C6410* DAT_00b43c94_007C6410;
 extern App_007C6410* DAT_00b43cc4_007C6410;
-extern Pref_007C6410* DAT_00b4e1f0_007C6410;
+extern cIGZGBufferRegionExtension *DAT_00b4e1f0;
 extern Notif_007C6410* DAT_00b43ccc_007C6410;
-extern int DAT_00b4e1ec_007C6410;
+extern cIGZGDriver *DAT_00b4e1ec;
 struct Render_007C6410 {
     P(0,4) char m4; P(5,0xc) char mc; P(0xd,0x14) int m14; int m18; P(0x1c,0x48) AppRef_007C6410 m48; P(0x4c,0x63) char m63; char m64; P(0x65,0x68)
     int m68; int m6c; int m70; P(0x74,0x78) int m78; P(0x7c,0x8c) int m8c; P(0x90,0x98) float m98[4][4]; Cam_007C6410* md8; P(0xdc,0x114)
@@ -69,9 +66,9 @@ char Render_007C6410::Init()
         m274 = (float)m264 * 6800.0f;
         m284 = (float)m264 * 5300.0f;
         m48 = DAT_00b43cc4_007C6410;
-        if (DAT_00b4e1f0_007C6410)
+        if (DAT_00b4e1f0)
         {
-            m63 = DAT_00b4e1f0_007C6410->f9();
+            m63 = DAT_00b4e1f0->CanDoPartialRegionWrites();
             m64 = (m63 && !DAT_00b43cc4_007C6410->mc->m3dc) ? 1 : 0;
         }
         Notif_007C6410* nf = DAT_00b43ccc_007C6410;
@@ -125,7 +122,7 @@ char Render_007C6410::Init()
         m11c->m24 = m114;
         m11c->m28 = m14;
         m11c->m2c = m18;
-        m11c->m30 = DAT_00b4e1ec_007C6410;
+        m11c->m30 = DAT_00b4e1ec;
         m11c->m34 = this;
         m11c->m38 = m48;
         m11c->m40 = m8c;

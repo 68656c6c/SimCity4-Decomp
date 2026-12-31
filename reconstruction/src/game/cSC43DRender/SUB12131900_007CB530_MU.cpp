@@ -1,3 +1,4 @@
+#include "cIGZGDriver.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,19 +7,14 @@
 struct Cam684_007CB530 { void SetTweak(float,float); };
 struct Ctx684_007CB530 { char unknown_0x00[0x20]; int m20; char SetDefault(); void SetLighting(int); bool SetFog(int,float*,float,float); };
 struct Fr684_007CB530 { void Build(void*,void*); };
-struct Gfx684_007CB530 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void Clear(int); virtual void Color(float,float,float,float); virtual void Depth(double); };
 struct Opts684_007CB530 { char pad_u1[0x3c]; char m3c; char pad_0x3d[0x5c - 0x3d]; char m5c; char pad_0x5d[0x2dc - 0x5d]; char m2dc; char pad_0x2dd[0x49c - 0x2dd]; char m49c; };
 struct Misc684_007CB530 { char pad_u2[0x1c]; int m1c; char pad_0x20[0x44 - 0x20]; int m44; char pad_0x48[0x2ec - 0x48]; int m2ec; };
 struct Cfg684_007CB530 { char unknown_0x00[0xc]; Opts684_007CB530* opts; char unknown_0x10[8]; Misc684_007CB530* misc; };
 struct Q684_007CB530 { int* b; int* e; int* c; bool empty() const { return b == e; } };
 struct RGBA684_007CB530 { float r, g, b, a; };
-__forceinline void SetClr_007CB530(Gfx684_007CB530* g, const RGBA684_007CB530& c) { g->Color(c.r, c.g, c.b, c.a); }
+__forceinline void SetClr_007CB530(cIGZGDriver *g, const RGBA684_007CB530& c) { g->ClearColor(c.r, c.g, c.b, c.a); }
 struct Node684_007CB530 { Node684_007CB530* next; };
-extern Gfx684_007CB530* DAT_00b4e1ec_007CB530;
+extern cIGZGDriver *DAT_00b4e1ec;
 extern unsigned char DAT_00b0dc19_007CB530;
 extern Cfg684_007CB530* DAT_00b43cc4_007CB530;
 struct R684_007CB530 {
@@ -106,8 +102,8 @@ char R684_007CB530::Draw()
     if (!m1a0)
     {
         m1a0 = 1;
-        SetClr_007CB530(DAT_00b4e1ec_007CB530, m1a8);
-        DAT_00b4e1ec_007CB530->Depth(m1b8);
+        SetClr_007CB530(DAT_00b4e1ec, m1a8);
+        DAT_00b4e1ec->ClearDepth(m1b8);
     }
     if (!m60)
     {
@@ -127,8 +123,8 @@ flush:
         bool v = DAT_00b0dc19_007CB530 && !m65;
         if (m61)
         {
-            DAT_00b4e1ec_007CB530->Color(0.6f, 0.6f, 0.7f, 1.0f);
-            DAT_00b4e1ec_007CB530->Clear(0x4000);
+            DAT_00b4e1ec->ClearColor(0.6f, 0.6f, 0.7f, 1.0f);
+            DAT_00b4e1ec->Clear(0x4000);
         }
         DrawBg_007CB530(v);
         Flush();

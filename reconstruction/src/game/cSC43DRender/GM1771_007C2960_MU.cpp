@@ -1,10 +1,7 @@
-struct Blt7C_007C2960 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual void Blit(void *, int, int, int, int, int, int); };
-extern Blt7C_007C2960 *DAT_00b4e1f0_007C2960;
-extern void *DAT_00b4e1e4_007C2960;
-extern void *DAT_00b4e1e8_007C2960;
+#include "cIGZGBufferRegionExtension.h"
+extern cIGZGBufferRegionExtension *DAT_00b4e1f0;
+extern uint32_t DAT_00b4e1e4;   // color region
+extern uint32_t DAT_00b4e1e8;   // depth region
 struct R7C_007C2960 { char pad_u1[0x64]; unsigned char full; char pad_0x65[3]; int w, h; char pad_0x70[0x258 - 0x70]; int ox, oy; char FUN_007c2960_007C2960(int x, int y, int w, int h); };
 #pragma code_seg(".text$007C2960")
 char R7C_007C2960::FUN_007c2960_007C2960(int x, int y, int w, int h)
@@ -59,14 +56,14 @@ char R7C_007C2960::FUN_007c2960_007C2960(int x, int y, int w, int h)
             }
         }
     }
-    if (w > 0 && h > 0 && DAT_00b4e1f0_007C2960 && DAT_00b4e1e4_007C2960 && DAT_00b4e1e8_007C2960)
+    if (w > 0 && h > 0 && DAT_00b4e1f0 && DAT_00b4e1e4 && DAT_00b4e1e8)
     {
         if (!full && (w != this->w || h != this->h))
             ok = 0;
         else
         {
-            DAT_00b4e1f0_007C2960->Blit(DAT_00b4e1e4_007C2960, x, y, w, h, dx, dy);
-            DAT_00b4e1f0_007C2960->Blit(DAT_00b4e1e8_007C2960, x, y, w, h, dx, dy);
+            DAT_00b4e1f0->ReadBufferRegion(DAT_00b4e1e4, x, y, w, h, dx, dy);
+            DAT_00b4e1f0->ReadBufferRegion(DAT_00b4e1e8, x, y, w, h, dx, dy);
             ok = 1;
         }
     }
