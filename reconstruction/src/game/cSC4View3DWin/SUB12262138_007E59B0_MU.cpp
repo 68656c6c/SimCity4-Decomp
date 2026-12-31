@@ -1,10 +1,7 @@
 #include "gzcom.h"
 #include "cIGZWin.h"
 #include "cISC4Simulator.h"
-struct SC4Rect_007E59B0
-{
-	int32_t left, top, right, bottom;
-};
+#include "SC4Rect.h"
 class cIGZBuffer
 {
 public:
@@ -35,11 +32,11 @@ public:
 	virtual void vfn_0x24_007E59B0();
 	virtual void vfn_0x28_007E59B0();
 	virtual int GetStyle();   // 0x2c
-	virtual void SetStyle(int state, cIGZBuffer *image, const SC4Rect_007E59B0 *area);   // 0x30
+	virtual void SetStyle(int state, cIGZBuffer *image, const SC4Rect<int32_t> *area);   // 0x30
 	virtual void vfn_0x34_007E59B0();
 	virtual void vfn_0x38_007E59B0();
 	virtual void vfn_0x3c_007E59B0();
-	virtual void GetImageArea(SC4Rect_007E59B0 *area);   // 0x40
+	virtual void GetImageArea(SC4Rect<int32_t> *area);   // 0x40
 	virtual void vfn_0x44_007E59B0();
 	virtual void GetBuffer(cIGZBuffer **image);   // 0x48
 };
@@ -80,7 +77,7 @@ void cSC4View3DWin_007E59B0::UpdateSpeedButtons()
 			cIGZWinBtn_007E59B0 *button = 0;
 			if (toolbar->GetChildAsRecursive(buttonIDs[i], 0x8810, reinterpret_cast<void **>(&button)))
 			{
-				SC4Rect_007E59B0 area;
+				SC4Rect<int32_t> area;
 				cIGZBuffer *image;
 				button->SetBtnFlag(1, speed == buttonSpeeds[i]);
 				button->GetImageArea(&area);

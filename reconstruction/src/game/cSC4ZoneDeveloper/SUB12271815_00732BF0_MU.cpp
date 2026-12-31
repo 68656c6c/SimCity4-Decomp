@@ -6,15 +6,12 @@
 #include "cISC4Demand.h"
 #include "cISC4LotConfiguration.h"
 #include "cSC4LotConfigurationObject.h"
+#include "SC4Rect.h"
 
-template <class T> struct SC4Rect_00732BF0
-{
-	T left, top, right, bottom;
-};
 class cSC4CellRegion_00732BF0
 {
 public:
-	SC4Rect_00732BF0<int32_t> mBounds;
+	SC4Rect<int32_t> mBounds;
 };
 
 class cISC4TractGrid_00732BF0

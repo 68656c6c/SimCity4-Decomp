@@ -3,6 +3,7 @@
 #include <map>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "SC4Rect.h"
 
 #define V4_0046F240(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
@@ -11,12 +12,6 @@ struct cS3DBoundingBox_0046F240
 {
 	cS3DVector3_0046F240 minimum, maximum;
 	cS3DBoundingBox_0046F240();                                    // 0x00466E10
-};
-struct SC4Rect_0046F240
-{
-	int left, top, right, bottom;
-	SC4Rect_0046F240() {}
-	SC4Rect_0046F240(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
 };
 struct cBillboardVertex_0046F240 { cS3DVector3_0046F240 position; float u, v; };
 
@@ -100,7 +95,7 @@ struct cDispatchMarker_0046F240
 	cBillboardVertex_0046F240 front[4];                            // +0x30
 	cBillboardVertex_0046F240 back[4];                             // +0x80
 	float width, height;                                  // +0xd0
-	SC4Rect_0046F240 screenBounds;                                 // +0xd8
+	SC4Rect<int32_t> screenBounds;                                 // +0xd8
 	cS3DVector3_0046F240 position;                                 // +0xe8
 	uint32_t frame;                                       // +0xf4
 	float frameTime;                                      // +0xf8
@@ -146,7 +141,7 @@ uint32_t cSC4DispatchVehicleView_0046F240::TrackOccupant(cISC4Occupant_0046F240 
 		marker.occupant = occupant;
 		marker.elapsed = 0.0f;
 		marker.opacity = 1.0f;
-		marker.screenBounds = SC4Rect_0046F240(0, 0, 0, 0);
+		marker.screenBounds = SC4Rect<int32_t>(0, 0, 0, 0);
 		marker.modelProcessor = 0;
 		marker.frameTime = 0.0f;
 		marker.flags = 0x28;

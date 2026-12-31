@@ -1,4 +1,4 @@
-struct SC4Rect_006BB570 { long l, t, r, b; };
+#include "SC4Rect.h"
 class cRZCellMap_006BB570 {
 public:
 	cRZCellMap_006BB570(const cRZCellMap_006BB570& o) : a(0), b(0), d(0) { *this = o; }
@@ -9,14 +9,10 @@ public:
 class SC4CellRegion_006BB570 {
 public:
 	SC4CellRegion_006BB570(const SC4CellRegion_006BB570& o);
-	SC4Rect_006BB570 bounds;
+	SC4Rect<int> bounds;
 	cRZCellMap_006BB570 map;
 };
 #pragma code_seg(".text$006BB570")
 SC4CellRegion_006BB570::SC4CellRegion_006BB570(const SC4CellRegion_006BB570& o) : bounds(o.bounds), map(o.map) {}
 #pragma code_seg()
-
-
-
-
 

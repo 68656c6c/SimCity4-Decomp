@@ -1,8 +1,8 @@
 #include <list>
 #include <vector>
 #include "cISC4Lot.h"
+#include "SC4Rect.h"
 
-template <class T> struct SC4Rect_00711610 { T left, top, right, bottom; };
 
 struct TrafficTrip_00711610                                  // list node payload, 0x2c bytes (as in integrated 006C27E0)
 {
@@ -27,7 +27,7 @@ public:
 	virtual unsigned long Release();
 	virtual TrafficTripList_00711610 *GetTripDataList();                                    // +0x0c
 	virtual void UpdateTrafficVolume();                                             // +0x10
-	virtual SC4Rect_00711610<long> GetRect();                                        // +0x14
+	virtual SC4Rect<long> GetRect();                                        // +0x14
 };
 
 class cISC4PathFinder_00711610
@@ -52,7 +52,7 @@ public:
 	virtual void SetStartingCostArray(float *costs);                        // +0x40
 	virtual void SetMaxTripLength(float length);                            // +0x44
 	virtual void SetTrafficDensity_00711610(unsigned long density);
-	virtual void SetStartRect(SC4Rect_00711610<long> rect);                          // +0x4c
+	virtual void SetStartRect(SC4Rect<long> rect);                          // +0x4c
 };
 
 class cSC4TrafficSimulator_00711610

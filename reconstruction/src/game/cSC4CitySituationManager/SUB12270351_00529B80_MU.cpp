@@ -5,6 +5,7 @@
 #include "cISC4City.h"
 #include "cISC4EffectsManager.h"
 #include "gzcom.h"
+#include "SC4Rect.h"
 
 // cRZAutoRefCount.h with an operator=(T *) that reads the old pointer only after the compare (as in 00563970 and 00416030)
 
@@ -12,11 +13,6 @@
 
 extern float kUnsetCoordinate_00529B80;                            // 0x00B227E0
 
-template <class T> struct SC4Rect_00529B80
-{
-	T left, top, right, bottom;
-	SC4Rect_00529B80(T left_, T top_, T right_, T bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-};
 class cISC4VisualEffect_00529B80 : public cIGZUnknown
 {
 public:
@@ -26,9 +22,9 @@ public:
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void SetFloatParams_00529B80(uint32_t id, const float *values, uint32_t count);   // +0x30
 	// inline member (name inferred): the vtable is loaded before the four integers are converted (0x00529DDD)
-	void SetArea(const SC4Rect_00529B80<int> &area)
+	void SetArea(const SC4Rect<int> &area)
 	{
-		SC4Rect_00529B80<float> bounds((float)area.left, (float)area.top, (float)area.right, (float)area.bottom);
+		SC4Rect<float> bounds((float)area.left, (float)area.top, (float)area.right, (float)area.bottom);
 		SetFloatParams_00529B80(0xc, &bounds.left, 4);
 	}
 };
@@ -142,7 +138,7 @@ int cSC4CitySituationManager_00529B80::CheckCellCoverageSuccess(uint32_t deltaTi
 						if (effectsManager && effectsManager->CreateVisualEffect(effectName, reinterpret_cast<cISC4VisualEffect **>(effect.AsPPVoid())))
 						{
 							// the binary builds the four integers next to each other (0x00529DDF)
-							SC4Rect_00529B80<int> cell(key.x, key.z, key.x + 1, key.z + 1);
+							SC4Rect<int> cell(key.x, key.z, key.x + 1, key.z + 1);
 							effect->SetArea(cell);
 							effect->Start(0);
 						}

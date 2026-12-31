@@ -2,15 +2,12 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4ZoneDeveloper.h"
+#include "SC4Rect.h"
 
-template <class T> struct SC4Rect_0072FE80
-{
-	T left, top, right, bottom;
-};
 class cSC4CellRegion_0072FE80
 {
 public:
-	SC4Rect_0072FE80<int> mBounds;
+	SC4Rect<int> mBounds;
 };
 class cISC4NetworkManager : public cIGZUnknown
 {

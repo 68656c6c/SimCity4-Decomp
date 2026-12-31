@@ -6,19 +6,14 @@
 #include "cISC4App.h"
 #include "cISC4Region.h"
 #include "cISC4RegionalCity.h"
+#include "SC4Rect.h"
 
 #pragma intrinsic(fabs)
 
-template <class T> struct SC4Rect_0074D010
-{
-	// inline in the original too: written out in the condition, cl no longer expands visited.lower_bound() behind it
-	bool Contains(T x, T z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-	T left, top, right, bottom;
-};
 
 extern cISC4App *DAT_00b43c94_0074D010;
 
-void GetCityVertexRect_0074D010(cISC4RegionalCity *city, SC4Rect_0074D010<int32_t> *vertices);   // 0x007420F0
+void GetCityVertexRect_0074D010(cISC4RegionalCity *city, SC4Rect<int32_t> *vertices);   // 0x007420F0
 
 // The cities of the region by region cell; names inferred from the use below.
 extern float kDefaultHeightFactor_00B0D5E8_0074D010;
@@ -39,7 +34,7 @@ public:
 	void GetNeighborEdgeHeights(tVertexHeights_0074D010 &heights, bool useDefault);
 
 private:
-	void ComputeMaxHeightsForEdgeVertices_0074D010(int32_t side, const SC4Rect_0074D010<int32_t> &vertexRect, cISC4RegionalCity *city, tVertexHeights_0074D010 &heights);   // 0x0074BE80
+	void ComputeMaxHeightsForEdgeVertices_0074D010(int32_t side, const SC4Rect<int32_t> &vertexRect, cISC4RegionalCity *city, tVertexHeights_0074D010 &heights);   // 0x0074BE80
 	void SetDefaultEdgeHeights_0074D010(int32_t side, int32_t cityX, int32_t cityZ, int32_t x, int32_t z, float height, tVertexHeights_0074D010 &heights);   // 0x0074B000
 
 	char pad_0x00[0x6C];
@@ -54,10 +49,10 @@ void cSTETerrain_0074D010::GetNeighborEdgeHeights(tVertexHeights_0074D010 &heigh
 	cISC4Region *region = DAT_00b43c94_0074D010->GetRegion();
 	if (!region)
 		return;
-	SC4Rect_0074D010<int32_t> regionBounds;
+	SC4Rect<int32_t> regionBounds;
 	region->GetBoundingRect(&regionBounds);
 	cISC4RegionalCity *city = DAT_00b43c94_0074D010->GetRegionalCity();
-	SC4Rect_0074D010<int32_t> vertexRect;
+	SC4Rect<int32_t> vertexRect;
 	GetCityVertexRect_0074D010(city, &vertexRect);
 	int32_t cityX, cityZ, sizeX, sizeZ;
 	city->GetPosition(cityX, cityZ);

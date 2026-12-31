@@ -9,14 +9,9 @@
 #include "cISC4City.h"
 #include "cISC4Simulator.h"
 #include "cISTESurfaceWater.h"
+#include "SC4Rect.h"
 
-template <class T> struct SC4Rect_0073FE70
-{
-	SC4Rect_0073FE70() {}
-	SC4Rect_0073FE70(const T &l, const T &t, const T &r, const T &b) : left(l), top(t), right(r), bottom(b) {}
-	T left, top, right, bottom;
-};
-typedef SC4Rect_0073FE70<int32_t> tCellRect_0073FE70;
+typedef SC4Rect<int32_t> tCellRect_0073FE70;
 
 class cRZCellMapBool_0073FE70
 {

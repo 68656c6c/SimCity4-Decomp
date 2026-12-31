@@ -1,14 +1,14 @@
 #include <vector>
 #include "cISC4Lot.h"
 #include "cISC4LotConfiguration.h"
+#include "SC4Rect.h"
 
 // Class and member names are inferred; offsets, slots and types are from the binary.
-template <class T> struct SC4Rect_006B51C0 { T left, top, right, bottom; };
 
 struct cRZRect
 {
 	int left, top, right, bottom;
-	cRZRect(const SC4Rect_006B51C0<long> &rect) : left(rect.left), top(rect.top), right(rect.right), bottom(rect.bottom) {}
+	cRZRect(const SC4Rect<long> &rect) : left(rect.left), top(rect.top), right(rect.right), bottom(rect.bottom) {}
 	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
 };
 
@@ -162,7 +162,7 @@ void cSC4GrowthDeveloper_006B51C0::UpdateLotCells(cISC4Lot *lot, int kind, bool 
 	int area = width * depth;
 	int perCell = total / area;
 	int remainder = total - perCell * area;
-	SC4Rect_006B51C0<long> rect;
+	SC4Rect<long> rect;
 	lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(rect));
 	cCellIterator_006B51C0 cell(rect);
 	tCellMap_006B51C0 &cells = cellMap->GetCells();
