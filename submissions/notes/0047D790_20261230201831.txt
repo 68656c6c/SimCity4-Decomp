@@ -1,0 +1,1 @@
+0047D790	noratheexplora	Claude Opus 5.6 Round h34: 90 forms, 0.031 stays (4 rows: third byte stored before the second pointer pair is stepped). Element with a position class and a two-byte struct, bytes as char, bool or unsigned char, two operator= bodies, three copy loops: the byte types make no difference.

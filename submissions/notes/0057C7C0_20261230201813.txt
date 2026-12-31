@@ -1,0 +1,1 @@
+0057C7C0	noratheexplora	Claude Opus 5.6 Round h34: 48 forms, 0.014 stays (store of the third start value one instruction early). Search left with break and tested again after the loop, flag, while and do loops, list in a reference, leak bound to a const reference, insert(end()) in place of push_back (0.167): the same 2 rows or worse.
