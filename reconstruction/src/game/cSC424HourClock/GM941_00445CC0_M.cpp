@@ -99,26 +99,7 @@ public:
 	virtual bool GetError() = 0;
 };
 
-class cIGZIStream : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8(int8_t &v) = 0;
-	virtual bool GetUint8(uint8_t &v) = 0;
-	virtual bool GetSint16(int16_t &v) = 0;
-	virtual bool GetUint16(uint16_t &v) = 0;
-	virtual bool GetSint32(int32_t &v) = 0;
-	virtual bool GetUint32(uint32_t &v) = 0;
-	virtual bool GetSint64(int64_t &v) = 0;
-	virtual bool GetUint64(uint64_t &v) = 0;
-	virtual bool GetFloat32(float &v) = 0;
-	virtual bool GetFloat64(double &v) = 0;
-	virtual bool GetRZCharStr(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr(cIGZString &s) = 0;
-	virtual bool GetGZSerializable(cIGZUnknown &s) = 0;
-	virtual bool GetVoid(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
+#include "cIGZIStream.h"
 
 class cIGZSerializable : public cIGZUnknown
 {

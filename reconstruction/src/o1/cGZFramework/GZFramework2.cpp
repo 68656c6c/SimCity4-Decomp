@@ -101,9 +101,7 @@ class cIGZOStream : public cIGZUnknown
 {
 };
 
-class cIGZIStream : public cIGZUnknown
-{
-};
+#include "cIGZIStream.h"
 
 class cRZCriticalSection
 {
