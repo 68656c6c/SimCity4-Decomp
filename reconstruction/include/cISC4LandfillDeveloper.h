@@ -15,7 +15,7 @@ public:
 	virtual uint32_t GetSimulatorType() = 0;
 	virtual int64_t GetMaintenanceCosts() = 0;
 	virtual int64_t GetCurrentBudget() = 0;
-	virtual int32_t GetZoningCost(const SC4CellRegion<int32_t> *cellRegion) = 0;
+	virtual int64_t GetZoningCost(const SC4CellRegion<int32_t> *cellRegion) = 0;
 	virtual void GetLandfillUsage(uint32_t &usage, uint32_t &capacity) = 0;   // slot 10
 	virtual int32_t GetLandfillTileCount() const = 0;
 	virtual void *GetLandfillZoneFromCell(int32_t cellX, int32_t cellZ) = 0;

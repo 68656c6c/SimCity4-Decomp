@@ -9,9 +9,9 @@
 #include "cISC4NetworkManager.h"
 #include "cISC4NetworkTool.h"
 #include "cISC4NetworkToolUI.h"
-#include "SC4Rect.h"
+#include "cISC4ZoneManager.h"
+#include "SC4CellRegion.h"
 
-typedef SC4Rect<int32_t> tCellRect_005C5380;
 template <class T> struct SC4Point_005C5380
 {
 	SC4Point_005C5380(const T &ax, const T &az) : x(ax), z(az) {}
@@ -20,74 +20,27 @@ template <class T> struct SC4Point_005C5380
 
 extern float gVector3Default_005C5380;   // 0xB22F54
 
-// The region's functions are visible: DoMessage keeps two sides of the rect it passes to them in registers across
-// other calls. The constructor matches 0x442640; AddRect follows the code at 0x5C5140 (not byte-verified here).
-class cRZCellMapBool_005C5380
+// The body of 0x005C5140, visible here as in the original: DoMessage keeps two sides of the rectangle it passes in registers across
+// other calls.
+template <> inline void SC4CellRegion<int32_t>::AddRect(const SC4Rect<int32_t> &cells, bool value)
 {
-public:
-	cRZCellMapBool_005C5380(uint32_t width, uint32_t height, const bool &fill);   // 0x4422A0
-	virtual ~cRZCellMapBool_005C5380() { DestroyData_005C5380(); }
-	void DestroyData_005C5380()                                              // 0x441A60
+	SC4Rect<int32_t> bounds(std::min(cells.left, mBounds.left), std::min(cells.top, mBounds.top),
+		std::max(cells.right, mBounds.right), std::max(cells.bottom, mBounds.bottom));
+	if (bounds.left != mBounds.left || bounds.top != mBounds.top || bounds.right != mBounds.right || bounds.bottom != mBounds.bottom)
 	{
-		if (mData)
-		{
-			for (uint32_t i = 0; i < mWidth; ++i)
-				delete[] mData[i];
-			delete[] mData;
-		}
+		cRZCellMapBool grown(bounds.Width(), bounds.Height(), false);
+		int32_t offsetX = mBounds.left - bounds.left;
+		int32_t offsetZ = mBounds.top - bounds.top;
+		for (int32_t x = 0, lastX = mBounds.right - mBounds.left; x <= lastX; ++x)
+			for (int32_t z = 0, lastZ = mBounds.bottom - mBounds.top; z <= lastZ; ++z)
+				if (mCells.GetValue(x, z))
+					grown.SetValue(x + offsetX, z + offsetZ, true);
+		mBounds = bounds;
+		mCells.Swap(grown);
 	}
-	bool Get(uint32_t x, uint32_t y) const { return (mData[x][y >> 5] & (1 << (y & 0x1f))) != 0; }
-	void Set(uint32_t x, uint32_t y, bool value)
-	{
-		uint32_t &word = mData[x][y >> 5];
-		if (value)
-			word |= 1 << (y & 0x1f);
-		else
-			word &= ~(1 << (y & 0x1f));
-	}
-	void Swap(cRZCellMapBool_005C5380 &other)
-	{
-		std::swap(mWidth, other.mWidth);
-		std::swap(mHeight, other.mHeight);
-		std::swap(mWordsPerColumn, other.mWordsPerColumn);
-		std::swap(mData, other.mData);
-	}
-private:
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mData;
-};
-class cSC4CellRegion_005C5380
-{
-public:
-	cSC4CellRegion_005C5380(const tCellRect_005C5380 &cells_005C5380, bool fill);         // 0x442640
-	void AddRect(const tCellRect_005C5380 &cells_005C5380, bool value);          // 0x5C5140
-private:
-	tCellRect_005C5380 mBounds_005C5380;
-	cRZCellMapBool_005C5380 mCells_005C5380;
-};
-inline cSC4CellRegion_005C5380::cSC4CellRegion_005C5380(const tCellRect_005C5380 &cells_005C5380, bool fill)
-	: mBounds_005C5380(cells_005C5380), mCells_005C5380(cells_005C5380.right - cells_005C5380.left + 1, cells_005C5380.bottom - cells_005C5380.top + 1, fill)
-{
-}
-inline void cSC4CellRegion_005C5380::AddRect(const tCellRect_005C5380 &cells_005C5380, bool value)
-{
-	tCellRect_005C5380 bounds(std::min(cells_005C5380.left, mBounds_005C5380.left), std::min(cells_005C5380.top, mBounds_005C5380.top),
-		std::max(cells_005C5380.right, mBounds_005C5380.right), std::max(cells_005C5380.bottom, mBounds_005C5380.bottom));
-	if (bounds.left != mBounds_005C5380.left || bounds.top != mBounds_005C5380.top || bounds.right != mBounds_005C5380.right || bounds.bottom != mBounds_005C5380.bottom)
-	{
-		cRZCellMapBool_005C5380 grown_005C5380(bounds.right - bounds.left + 1, bounds.bottom - bounds.top + 1, false);
-		int32_t offsetX = mBounds_005C5380.left - bounds.left;
-		int32_t offsetZ = mBounds_005C5380.top - bounds.top;
-		for (int32_t x = 0; x <= mBounds_005C5380.right - mBounds_005C5380.left; ++x)
-			for (int32_t z = 0; z <= mBounds_005C5380.bottom - mBounds_005C5380.top; ++z)
-				if (mCells_005C5380.Get(x, z))
-					grown_005C5380.Set(x + offsetX, z + offsetZ, true);
-		mBounds_005C5380 = bounds;
-		mCells_005C5380.Swap(grown_005C5380);
-	}
-	for (int32_t x = cells_005C5380.left - mBounds_005C5380.left; x <= cells_005C5380.right - mBounds_005C5380.left; ++x)
-		for (int32_t z = cells_005C5380.top - mBounds_005C5380.top; z <= cells_005C5380.bottom - mBounds_005C5380.top; ++z)
-			mCells_005C5380.Set(x, z, value);
+	for (int32_t x = cells.left - mBounds.left, lastX = cells.right - mBounds.left; x <= lastX; ++x)
+		for (int32_t z = cells.top - mBounds.top, lastZ = cells.bottom - mBounds.top; z <= lastZ; ++z)
+			mCells.SetValue(x, z, value);
 }
 
 class cIGZCommandParameterSet_005C5380 : public cIGZUnknown
@@ -122,19 +75,12 @@ public:
 	virtual uint32_t Release();
 	virtual bool Init();       // +0x0c
 	virtual bool Shutdown();   // +0x10
-	bool PlaceLot(const cS3DVector3 &position, int32_t orientation, bool showEffects, tCellRect_005C5380 &cells_005C5380);      // 0x4C1740
+	bool PlaceLot(const cS3DVector3 &position, int32_t orientation, bool showEffects, SC4Rect<int32_t> &cells);      // 0x4C1740
 private:
 	char pad_0x04[0x158 - 0x04];
 };
 namespace SL { cISC4NetworkManager *NetworkManager(); }   // 0x602680
 
-class cISC4ZoneManager_005C5380 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_005C5380(); virtual void vfn_0x10_005C5380(); virtual void vfn_0x14_005C5380(); virtual void vfn_0x18_005C5380();
-	virtual void vfn_0x1C_005C5380(); virtual void vfn_0x20_005C5380(); virtual void vfn_0x24_005C5380(); virtual void vfn_0x28_005C5380();
-	virtual bool PlaceZone(cSC4CellRegion_005C5380 &region, int32_t zoneType, bool unknown1, bool unknown2, bool reallyPlace, bool unknown3, bool unknown4, int64_t *cost, int32_t *errorCode, void *lots);   // +0x2C
-};
 class cSC4CameraControl_005C5380
 {
 public:
@@ -164,7 +110,7 @@ public:
 extern void *gCity_005C5380;                                            // 0xB43CEC
 extern cISTETerrain_005C5380 *gTerrain_005C5380;                                 // 0xB43CF4
 extern cISC4Demolition *gDemolition_005C5380;                           // 0xB43D00
-extern cISC4ZoneManager_005C5380 *gZoneManager_005C5380;                         // 0xB43D14
+extern cISC4ZoneManager *gZoneManager_005C5380;                         // 0xB43D14
 extern cISC4LotConfigurationManager *gLotConfigurationManager_005C5380;       // 0xB43D18
 extern cISC43DRender_005C5380 *g3DRender_005C5380;                               // 0xB43DD0
 inline cSC4CameraControl_005C5380 *GetCameraControl() { return g3DRender_005C5380 ? g3DRender_005C5380->GetCameraControl() : 0; }
@@ -209,12 +155,12 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2 *message)
 						orientation = 0;
 					else
 						orientation = input[3].GetValSint32();
-					tCellRect_005C5380 cells_005C5380;
+					SC4Rect<int32_t> cells;
 					// The original tests the GUI flag here without a jump: both ways make the same call, and cl merged them.
 					if (usesGUI)
-						succeeded = tool_005C5380->PlaceLot(position, orientation, showEffects, cells_005C5380);
+						succeeded = tool_005C5380->PlaceLot(position, orientation, showEffects, cells);
 					else
-						succeeded = tool_005C5380->PlaceLot(position, orientation, showEffects, cells_005C5380);
+						succeeded = tool_005C5380->PlaceLot(position, orientation, showEffects, cells);
 					tool_005C5380->Shutdown();
 				}
 			}
@@ -253,7 +199,7 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2 *message)
 	{
 		if (input[0].GetValUint32())
 		{
-			tCellRect_005C5380 cells_005C5380(input[1].GetValSint32(), input[2].GetValSint32(), input[3].GetValSint32(), input[4].GetValSint32());
+			SC4Rect<int32_t> cells(input[1].GetValSint32(), input[2].GetValSint32(), input[3].GetValSint32(), input[4].GetValSint32());
 			input[5].GetValBool();
 		}
 		output->SetStatusParameterValue(2);
@@ -267,19 +213,19 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2 *message)
 			cISC4Demolition *demolition = gDemolition_005C5380;
 			if (demolition)
 			{
-				tCellRect_005C5380 cells_005C5380(input[0].GetValSint32(), input[1].GetValSint32(), input[2].GetValSint32(), input[3].GetValSint32());
-				cSC4CellRegion_005C5380 region(cells_005C5380, true);
+				SC4Rect<int32_t> cells(input[0].GetValSint32(), input[1].GetValSint32(), input[2].GetValSint32(), input[3].GetValSint32());
+				SC4CellRegion<int32_t> region(cells, true);
 				int32_t reallyDemolish = 1;
 				int32_t effectStyle = 1;
 				for (int32_t i = 4; i < 0x40; i += 4)
 				{
-					cells_005C5380.left = input[i].GetValSint32();
-					cells_005C5380.top = input[i + 1].GetValSint32();
-					cells_005C5380.right = input[i + 2].GetValSint32();
-					cells_005C5380.bottom = input[i + 3].GetValSint32();
-					if (cells_005C5380.right <= cells_005C5380.left || cells_005C5380.bottom <= cells_005C5380.top)
+					cells.left = input[i].GetValSint32();
+					cells.top = input[i + 1].GetValSint32();
+					cells.right = input[i + 2].GetValSint32();
+					cells.bottom = input[i + 3].GetValSint32();
+					if (cells.right <= cells.left || cells.bottom <= cells.top)
 						break;
-					region.AddRect(cells_005C5380, true);
+					region.AddRect(cells, true);
 				}
 				if (input.CompareParameterString(-2, "Sim", false))
 					reallyDemolish = 0;
@@ -288,7 +234,7 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2 *message)
 				if (input.CompareParameterString(-2, "Explode", false))
 					effectStyle = 2;
 				int64_t cost;
-				succeeded = demolition->DemolishRegion(1, reinterpret_cast<const SC4CellRegion<int32_t> &>(region), reallyDemolish, effectStyle, 0, 0, &cost, 0, 0, 0, 0);
+				succeeded = demolition->DemolishRegion(1, region, reallyDemolish, effectStyle, 0, 0, &cost, 0, 0, 0, 0);
 				if (succeeded)
 					output->SetParameter(0, cRZVariant(cost));
 			}
@@ -302,24 +248,24 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2 *message)
 		bool succeeded = false;
 		if (gCity_005C5380)
 		{
-			cISC4ZoneManager_005C5380 *zoneManager = gZoneManager_005C5380;
+			cISC4ZoneManager *zoneManager = gZoneManager_005C5380;
 			if (zoneManager)
 			{
 				int32_t zoneType = input[0].GetValSint32();
-				tCellRect_005C5380 cells_005C5380(input[1].GetValSint32(), input[2].GetValSint32(), input[3].GetValSint32(), input[4].GetValSint32());
-				cSC4CellRegion_005C5380 region(cells_005C5380, true);
+				SC4Rect<int32_t> cells(input[1].GetValSint32(), input[2].GetValSint32(), input[3].GetValSint32(), input[4].GetValSint32());
+				SC4CellRegion<int32_t> region(cells, true);
 				bool reallyPlace = true;
 				int64_t cost = 0;
 				int32_t errorCode = 0;
 				for (int32_t i = 5; i < 0x41; i += 4)
 				{
-					cells_005C5380.left = input[i].GetValSint32();
-					cells_005C5380.top = input[i + 1].GetValSint32();
-					cells_005C5380.right = input[i + 2].GetValSint32();
-					cells_005C5380.bottom = input[i + 3].GetValSint32();
-					if (cells_005C5380.right <= cells_005C5380.left || cells_005C5380.bottom <= cells_005C5380.top)
+					cells.left = input[i].GetValSint32();
+					cells.top = input[i + 1].GetValSint32();
+					cells.right = input[i + 2].GetValSint32();
+					cells.bottom = input[i + 3].GetValSint32();
+					if (cells.right <= cells.left || cells.bottom <= cells.top)
 						break;
-					region.AddRect(cells_005C5380, true);
+					region.AddRect(cells, true);
 				}
 				if (input.CompareParameterString(-2, "Sim", false))
 					reallyPlace = false;
@@ -360,7 +306,7 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2 *message)
 				networkType = input[0].GetValSint32();
 			if (networkType < 13)
 			{
-				tCellRect_005C5380 cells_005C5380(input[1].GetValSint32(), input[2].GetValSint32(), input[3].GetValSint32(), input[4].GetValSint32());
+				SC4Rect<int32_t> cells(input[1].GetValSint32(), input[2].GetValSint32(), input[3].GetValSint32(), input[4].GetValSint32());
 				bool usesGUI = input[5].GetValBool();
 				cRZAutoRefCount<cISC4NetworkTool> tool_005C5380(SL::NetworkManager()->GetNetworkTool(networkType, false));
 				if (tool_005C5380 && tool_005C5380->Init())
@@ -370,12 +316,12 @@ bool cGZToolCommandSystemSupport_005C5380::DoMessage(cIGZMessage2 *message)
 						cRZAutoRefCount<cISC4NetworkToolUI> toolUI;
 						if (tool_005C5380->GetUITool(reinterpret_cast<cISC4NetworkToolUI **>((cISC4NetworkToolUI **)toolUI.AsPPVoid())))
 						{
-							ImplementGUIDragOperation_005C5380(cells_005C5380.left, cells_005C5380.top, cells_005C5380.right, cells_005C5380.bottom);
+							ImplementGUIDragOperation_005C5380(cells.left, cells.top, cells.right, cells.bottom);
 							toolUI->Shutdown();
 						}
 					}
 					else
-						succeeded = tool_005C5380->PlaceNetworkOccupants(cells_005C5380.left, cells_005C5380.top, cells_005C5380.right, cells_005C5380.bottom, 0, 0, true, -1);
+						succeeded = tool_005C5380->PlaceNetworkOccupants(cells.left, cells.top, cells.right, cells.bottom, 0, 0, true, -1);
 					tool_005C5380->Shutdown();
 				}
 			}

@@ -9,8 +9,10 @@
 #include "cISC4BuildingOccupant.h"
 #include "cISC4Lot.h"
 #include "cISC4Occupant.h"
+#include "cISC4ZoneDeveloper.h"
 #include "cISC4View3DWin.h"
 #include "tCellPoint.h"
+#include "SC4CellRegion.h"
 
 // 0x454BB0
 inline bool operator!=(const cRZString &a, const cRZString &b)
@@ -53,50 +55,6 @@ private:
 	uint32_t mType, mGroup, mInstance;
 };
 
-struct tCellRect
-{
-	int left, top, right, bottom;
-	tCellRect(const tCellRect &other) : left(other.left), top(other.top), right(other.right), bottom(other.bottom) {}
-	int Width() const { return right - left + 1; }
-	int Height() const { return bottom - top + 1; }
-};
-// The copy constructor is user-written: the integrated power line tool 0x64F2B0 copies such cells member by member
-
-// One bit per cell, a column of 32-bit words for each x.
-class cRZCellMapBool
-{
-public:
-	cRZCellMapBool(uint32_t width, uint32_t height, const bool &fill);   // 0x4422A0
-	virtual ~cRZCellMapBool()
-	{
-		if (mColumns)
-		{
-			for (uint32_t x = 0; x < mWidth; x++)
-				delete[] mColumns[x];
-			delete[] mColumns;
-		}
-	}
-	bool GetValue(uint32_t x, uint32_t z) const { return (mColumns[x][z >> 5] & (1 << (z & 31))) != 0; }
-
-	uint32_t mWidth, mHeight, mUnused;
-	uint32_t **mColumns;
-};
-class cSC4CellRegion
-{
-public:
-	cSC4CellRegion(const tCellRect &bounds, bool fill) : mBounds(bounds), mCells(bounds.Width(), bounds.Height(), fill) {}
-	bool Contains(int x, int z) const
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		if (column < mCells.mWidth && row < mCells.mHeight)
-			return mCells.GetValue(column, row);
-		return false;
-	}
-
-	tCellRect mBounds;
-	cRZCellMapBool mCells;
-};
-
 #define SLOT(n) virtual void vfn_0x##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 typedef std::set<cRZAutoRefCount<cISC4Lot> > tLotSet;
@@ -110,7 +68,7 @@ class cISC4ZoneManager
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT(20) SLOT(24) SLOT(28)
-	virtual bool PlaceZone(const cSC4CellRegion &region, int zoneType, bool a, bool b, bool test, bool isRegion, bool isZone,
+	virtual bool PlaceZone(const SC4CellRegion<int32_t> &region, int zoneType, bool a, bool b, bool test, bool isRegion, bool isZone,
 		__int64 *cost, int *failureReason, tLotSet *lots);   // +0x2c
 	SLOT(30) SLOT(34)
 	virtual void vfn_0x38(int zoneType, tZoneData *data);
@@ -122,7 +80,7 @@ public:
 	SLOT4(0) SLOT(10)
 	virtual void MarkSelected(const tCellPoint &cell, const tZoneData &data, int a, int b, int c, bool d, int e);   // +0x14
 	SLOT(18)
-	virtual void MarkSelected_2(const tCellRect &cells, int a, int b);   // +0x1c
+	virtual void MarkSelected_2(const SC4Rect<int32_t> &cells, int a, int b);   // +0x1c
 	SLOT(20)
 	virtual void ClearCurrentSelections();                          // +0x24
 };
@@ -132,16 +90,10 @@ public:
 	SLOT4(0) SLOT4(1) SLOT(20) SLOT(24) SLOT(28)
 	virtual void Play(int a, uint32_t sound, int b, int c, int d);   // +0x2c
 };
-class cISC4ZoneDeveloper
-{
-public:
-	SLOT4(0) SLOT(10)
-	virtual void SetHighlightedCells(const cSC4CellRegion &region, uint32_t highlightId, int a, int b);   // +0x14
-};
 #undef SLOT4
 #undef SLOT
 
-extern cISC4ZoneDeveloper *gRender;                          // 0xB43DB0
+extern cISC4ZoneDeveloper *gZoneDeveloper;                   // 0xB43DB0
 extern uint32_t gZonePreviewSounds[];                   // 0xA92B80
 extern uint32_t gZoneFailedSounds[];                    // 0xA92C00
 
@@ -163,8 +115,8 @@ public:
 	char pad_0x40[4];
 	tCellPoint mFirstCell, mLastCell;                   // +0x44
 	char pad_0x54[4];
-	cSC4CellRegion *mRegion;                            // +0x58
-	tCellRect mSelection;                               // +0x5c
+	SC4CellRegion<int32_t> *mRegion;                            // +0x58
+	SC4Rect<int32_t> mSelection;                               // +0x5c
 	char pad_0x6c[4];
 	cRZString mCursorText;                              // +0x70
 	tLotSet mHighlightedLots;                           // +0x84
@@ -223,8 +175,8 @@ bool cSC4ViewInputControlZone::UpdateSelection()
 	int lotCount = 0;
 	__int64 cost = 0;
 	int failureReason = 0;
-	cSC4CellRegion selection(mSelection, true);
-	cSC4CellRegion &region = mRegion ? *mRegion : selection;
+	SC4CellRegion<int32_t> selection(SC4Rect<int32_t>(mSelection.left, mSelection.top, mSelection.right, mSelection.bottom), true);
+	SC4CellRegion<int32_t> &region = mRegion ? *mRegion : selection;
 	bool flag = mRegion != 0;   // its slot 0x24 is written at 0x4DB2EE and again after vfn_0x3c, at 0x4DB3EE
 	bool allowed = mZoneManager->PlaceZone(region, mZoneType, false, false, true, flag, mZoneType != 0, &cost, &failureReason, &mHighlightedLots);
 
@@ -300,7 +252,7 @@ bool cSC4ViewInputControlZone::UpdateSelection()
 						mTerrainView->MarkSelected(cell, data, 0, 0, 4, flag, 0);
 		}
 		else
-			gRender->SetHighlightedCells(region, mZoneType, 0, 0);
+			gZoneDeveloper->HighlightParcels(region, mZoneType, 0, 0);
 	}
 	else
 	{

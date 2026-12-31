@@ -10,6 +10,8 @@
 #include "cISC4OccupantManager.h"
 #include "cISTETerrain.h"
 #include "gzcom.h"
+#include "cISC4Occupant.h"
+#include "cSC4NetworkRoutines.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 
 void *AllocObject_00609A00(uint32_t size);   // 0x5E55E0
@@ -26,7 +28,6 @@ extern cISTETerrain *gTerrain_00609A00;              // 0xB43CF4
 extern cISC4OccupantManager *gOccupantManager_00609A00;    // 0xB43D0C
 extern const uint32_t kNetworkBits_00609A00[13];           // 0xAA74F8
 extern const uint8_t kRotationMasks_00609A00[];            // 0xAA752C
-struct sCell_00609A00 { int x, z; sCell_00609A00() : x(0), z(0) {} sCell_00609A00(int x_, int z_) : x(x_), z(z_) {} };
 
 // One network cell of the tool's preview.
 struct sNetworkCell_00609A00
@@ -44,8 +45,8 @@ struct sNetworkCell_00609A00
 struct cSC4NetworkTool_00609A00
 {
 	char pad_0x000[0x364];
-	int networkType;              // +0x364
-	int GetNetworkType() const { return networkType; }
+	cISC4OccupantFilter *networkFilter;   // +0x364
+	cISC4OccupantFilter *GetNetworkFilter() const { return networkFilter; }
 	sNetworkCell_00609A00 *GetCell(uint32_t packedCell);   // 0x633220
 };
 inline uint32_t PackCell_00609A00(int x, int z) { return (z << 16) + x; }
@@ -60,41 +61,13 @@ struct sRulePiece_00609A00
 };
 struct sRulePlacement_00609A00 { int x, z; uint8_t pieceKey; };
 
-// two-dimensional array with one allocation per row, vtable 0xA86364
-class cCellGrid_00609A00
-{
-public:
-	~cCellGrid_00609A00()
-	{
-		if (rows)
-		{
-			for (uint32_t row = 0; row < rowCount; ++row)
-				delete[] rows[row];
-			delete[] rows;
-		}
-	}
-	virtual void vfn_0x00_00609A00();
-
-private:
-	uint32_t rowCount;     // +0x04
-	uint32_t columnCount;
-	uint32_t field_0x0c;
-	char **rows;           // +0x10
-};
-struct tDemolishResult_00609A00 { tDemolishResult_00609A00() : field_0x00_00609A00(0), field_0x04_00609A00(0) {} int field_0x00_00609A00, field_0x04_00609A00; };
-struct cDemolitionRegion_00609A00
-{
-	char pad_0x00[0x10];
-	cCellGrid_00609A00 cells;   // +0x10
-};
-bool ComputeDemolition_00609A00(std::vector<sCell_00609A00> &cells, cDemolitionRegion_00609A00 **region, tDemolishResult_00609A00 *result, std::set<cRZAutoRefCount<cISC4NetworkOccupant> > &blockers, int networkType);   // 0x61F7C0
 
 struct cIntRule_00609A00
 {
 	char pad_0x00[0x28];
-	std::vector<sCell_00609A00> newCells;             // +0x28
+	std::vector<SC4Point<int32_t> > newCells;             // +0x28
 	char pad_0x34[0xc];
-	sCell_00609A00 anchor;                            // +0x40
+	SC4Point<int32_t> anchor;                            // +0x40
 	bool allowOccupant;                      // +0x48
 	char pad_0x49[0xf];
 	std::vector<sRulePlacement_00609A00> placements;  // +0x58
@@ -129,7 +102,7 @@ int cIntRule_00609A00::Test(int x, int z, cSC4NetworkTool_00609A00 *tool)
 				{
 					int occupantX, occupantZ;
 					cell->occupant->GetComplexPieceOrigin(occupantX, occupantZ);
-					if (occupantX != anchor.x + x || occupantZ != anchor.z + z)
+					if (occupantX != anchor.x + x || occupantZ != anchor.y + z)
 						return 1;
 				}
 			}
@@ -168,11 +141,11 @@ int cIntRule_00609A00::Test(int x, int z, cSC4NetworkTool_00609A00 *tool)
 	OccupantList_00609A00 occupants;
 	cISC4OccupantManager *occupantManager = gOccupantManager_00609A00;
 	cRZAutoRefCount<cSC4NetworkORFilter_00609A00> filter(new cSC4NetworkORFilter_00609A00(0x1f4f));
-	std::vector<sCell_00609A00> cells;
-	for (std::vector<sCell_00609A00>::iterator newCell = newCells.begin(), lastCell = newCells.end(); newCell != lastCell; ++newCell)
+	std::vector<SC4Point<int32_t> > cells;
+	for (std::vector<SC4Point<int32_t> >::iterator newCell = newCells.begin(), lastCell = newCells.end(); newCell != lastCell; ++newCell)
 	{
 		int cellX = newCell->x + x;
-		int cellZ = newCell->z + z;
+		int cellZ = newCell->y + z;
 		if (terrain->CellHasWater(cellX, cellZ))
 			return 1;
 		cISC4NetworkOccupant *occupant = 0;
@@ -181,12 +154,12 @@ int cIntRule_00609A00::Test(int x, int z, cSC4NetworkTool_00609A00 *tool)
 			occupant->Release();
 			return 1;
 		}
-		cells.push_back(sCell_00609A00(cellX, cellZ));
+		cells.push_back(SC4Point<int32_t>(cellX, cellZ));
 	}
-	cDemolitionRegion_00609A00 *region = 0;
-	tDemolishResult_00609A00 result;
-	std::set<cRZAutoRefCount<cISC4NetworkOccupant> > blockers;
-	bool computed = ComputeDemolition_00609A00(cells, &region, &result, blockers, tool->GetNetworkType());
+	SC4CellRegion<int32_t> *region = 0;
+	int64_t cost = 0;
+	std::set<cRZAutoRefCount<cISC4Occupant> > blockers;
+	bool computed = cSC4NetworkRoutines::ComputeDemolitionRegionForPlacementCells(cells, region, cost, blockers, tool->GetNetworkFilter());
 	delete region;
 	return computed ? 0 : 1;
 }

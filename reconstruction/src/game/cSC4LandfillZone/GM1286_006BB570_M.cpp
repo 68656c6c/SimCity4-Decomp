@@ -1,18 +1,5 @@
-#include "SC4Rect.h"
-class cRZCellMap_006BB570 {
-public:
-	cRZCellMap_006BB570(const cRZCellMap_006BB570& o) : a(0), b(0), d(0) { *this = o; }
-	cRZCellMap_006BB570& operator=(const cRZCellMap_006BB570& o);
-	virtual void v0();
-	int a, b, c, d;
-};
-class SC4CellRegion_006BB570 {
-public:
-	SC4CellRegion_006BB570(const SC4CellRegion_006BB570& o);
-	SC4Rect<int> bounds;
-	cRZCellMap_006BB570 map;
-};
-#pragma code_seg(".text$006BB570")
-SC4CellRegion_006BB570::SC4CellRegion_006BB570(const SC4CellRegion_006BB570& o) : bounds(o.bounds), map(o.map) {}
-#pragma code_seg()
+#include "SC4CellRegion.h"
 
+#pragma code_seg(".text$006BB570")
+template <> SC4CellRegion<int32_t>::SC4CellRegion(const SC4CellRegion<int32_t> &other) : mBounds(other.mBounds), mCells(other.mCells) {}
+#pragma code_seg()

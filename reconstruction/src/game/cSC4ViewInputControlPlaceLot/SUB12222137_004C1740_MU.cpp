@@ -7,20 +7,18 @@
 #include "cRZString.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISC4City.h"
+#include "cISC4Demolition.h"
 #include "cISC4EffectsManager.h"
 
 #include "cRZAutoRefCount.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "cISC4OccupantFilter.h"
+#include "cISC4ZoneManager.h"
 #include "cISTETerrain.h"
+#include "SC4CellRegion.h"
 
-template <class T> struct SC4Rect_004C1740
-{
-	T left, top, right, bottom;
-	void Set(T l, T t, T r, T b) { left = l; top = t; right = r; bottom = b; }
-};
-typedef SC4Rect_004C1740<int> tCellRect_004C1740;
-bool RectsAreEqual_004C1740(const tCellRect_004C1740 &a, const tCellRect_004C1740 &b);   // 0x00441B20
+bool RectsAreEqual_004C1740(const SC4Rect<int32_t> &a, const SC4Rect<int32_t> &b);   // 0x00441B20
 
 struct cS3DVector3_004C1740
 {
@@ -78,24 +76,6 @@ struct cS3DTransform_004C1740
 			changeFlags_004C1740 |= 2;
 		++changeCount_004C1740;
 	}
-};
-
-class cRZCellMapBool_004C1740
-{
-public:
-	virtual ~cRZCellMapBool_004C1740() { DestroyData_004C1740(); }
-	void DestroyData_004C1740();   // 0x00441A60
-private:
-	uint32_t mWidth, mHeight, mUnused;
-	void **mData;
-};
-class cSC4CellRegion_004C1740
-{
-public:
-	cSC4CellRegion_004C1740(const tCellRect_004C1740 &cells, bool fill);   // 0x00442640
-private:
-	tCellRect_004C1740 mBounds;
-	cRZCellMapBool_004C1740 mCells;
 };
 
 class cISC4Lot_004C1740 : public cIGZUnknown
@@ -170,7 +150,7 @@ public:
 	cLocalizedString_004C1740(uint32_t group, uint32_t instance, int flag);   // 0x00603580
 };
 
-class cSC4PlaceLotOccupantFilter_004C1740 : public cIGZUnknown
+class cSC4PlaceLotOccupantFilter_004C1740 : public cISC4OccupantFilter
 {
 public:
 	cSC4PlaceLotOccupantFilter_004C1740();   // 0x004BDF70
@@ -178,6 +158,9 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
+	virtual bool IsOccupantIncluded(cISC4Occupant *pOccupant);
+	virtual bool IsOccupantTypeIncluded(uint32_t dwType);
+	virtual bool IsPropertyHolderIncluded(cISCPropertyHolder *pProperties);
 private:
 	void *mVptr04;
 	uint32_t mRefCount;
@@ -210,7 +193,7 @@ class cISC4TutorialArea_004C1740
 public:
 	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
 	virtual void vfn_0x10_004C1740();
-	virtual const tCellRect_004C1740 *GetAllowedCells();   // +0x14
+	virtual const SC4Rect<int32_t> *GetAllowedCells();   // +0x14
 };
 
 class cISC4TutorialSystem
@@ -231,23 +214,6 @@ public:
 	virtual cISC4NetworkOccupant *GetOccupant(int cellX, int cellZ, int networks, int flag);   // +0x20
 };
 
-class cISC4OccupantManager_004C1740
-{
-public:
-	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
-	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740();
-	virtual bool ClearArea(bool notify, const cSC4CellRegion_004C1740 &region, bool flag, uint32_t flags, int a, cIGZUnknown *filter, int b, int c, int d, int e, int f);   // +0x18
-};
-
-class cISC4ZoneManager_004C1740
-{
-public:
-	virtual void vfn_0x00_004C1740(); virtual void vfn_0x04_004C1740(); virtual void vfn_0x08_004C1740(); virtual void vfn_0x0C_004C1740();
-	virtual void vfn_0x10_004C1740(); virtual void vfn_0x14_004C1740(); virtual void vfn_0x18_004C1740(); virtual void vfn_0x1C_004C1740();
-	virtual void vfn_0x20_004C1740(); virtual void vfn_0x24_004C1740(); virtual void vfn_0x28_004C1740();
-	virtual bool PlaceZone(const cSC4CellRegion_004C1740 &region, int zoneType, bool a, bool free, bool b, bool c, int d, int e, int f, int g);   // +0x2C
-};
-
 class cISC4LotManager_004C1740
 {
 public:
@@ -257,7 +223,7 @@ public:
 	virtual void vfn_0x30_004C1740(); virtual void vfn_0x34_004C1740(); virtual void vfn_0x38_004C1740(); virtual void vfn_0x3C_004C1740();
 	virtual void vfn_0x40_004C1740(); virtual void vfn_0x44_004C1740(); virtual void vfn_0x48_004C1740(); virtual void vfn_0x4C_004C1740();
 	virtual void vfn_0x50_004C1740();
-	virtual int CanCreatePloppedLot(tCellRect_004C1740 cells, int orientation, cISC4LotConfiguration_004C1740 *configuration);   // +0x54
+	virtual int CanCreatePloppedLot(SC4Rect<int32_t> cells, int orientation, cISC4LotConfiguration_004C1740 *configuration);   // +0x54
 	virtual bool CreateLot(int cellX, int cellZ, int width, int depth, int orientation, cISC4LotOccupant_004C1740 **lot, bool a, bool flag38, cISC4LotConfiguration_004C1740 *configuration);   // +0x58
 };
 
@@ -273,7 +239,7 @@ public:
 	virtual void vfn_0x50_004C1740(); virtual void vfn_0x54_004C1740(); virtual void vfn_0x58_004C1740(); virtual void vfn_0x5C_004C1740();
 	virtual void vfn_0x60_004C1740(); virtual void vfn_0x64_004C1740(); virtual void vfn_0x68_004C1740(); virtual void vfn_0x6C_004C1740();
 	virtual void vfn_0x70_004C1740(); virtual void vfn_0x74_004C1740(); virtual void vfn_0x78_004C1740(); virtual void vfn_0x7C_004C1740();
-	virtual int64_t GetLotDevelopmentCost(const tCellRect_004C1740 &cells);   // +0x80
+	virtual int64_t GetLotDevelopmentCost(const SC4Rect<int32_t> &cells);   // +0x80
 };
 
 class cISC4Simulators68_004C1740
@@ -341,12 +307,11 @@ public:
 };
 
 extern cISC4City *gpCity_004C1740;                              // 0x00B43CEC
-extern cISC4OccupantManager_004C1740 *gpOccupantManager_004C1740;        // 0x00B43D00
+extern cISC4Demolition *gpDemolition_004C1740;                       // 0x00B43D00
 extern cISC4LotManager_004C1740 *gpLotManager_004C1740;                  // 0x00B43D08
 extern cISC4EffectOccupantManager_004C1740 *gpEffectOccupants_004C1740;  // 0x00B43D0C
-extern cISC4ZoneManager_004C1740 *gpZoneManager_004C1740;                // 0x00B43D14
+extern cISC4ZoneManager *gpZoneManager_004C1740;                // 0x00B43D14
 extern cISC4EffectsManager *gpEffectsManager_004C1740;          // 0x00B43D1C
-extern cISTETerrain *gpTerrain_004C1740;                        // 0x00B43CF4
 extern cISC4NetworkManager_004C1740 *gpNetworkManager_004C1740;          // 0x00B43D54
 extern const uint32_t kNetworkLotIDs_004C1740[];                // 0x00A90650
 extern cISC4BudgetSimulator *gpBudgetSimulator_004C1740;        // 0x00B43D64
@@ -359,15 +324,15 @@ inline cISC4City *City_004C1740() { return gpCity_004C1740; }
 class cSC4ViewInputControlPlaceLot_004C1740
 {
 public:
-	bool PlaceLot(const cS3DVector3_004C1740 &position, int orientation, bool showEffects, tCellRect_004C1740 &cells);
+	bool PlaceLot(const cS3DVector3_004C1740 &position, int orientation, bool showEffects, SC4Rect<int32_t> &cells);
 private:
-	bool ComputeCost(const cS3DVector3_004C1740 &position, int orientation, tCellRect_004C1740 &cells, bool &allowed, int64_t &cost, int &reason, cRZString &message);   // 0x004C1110
-	bool FindNetworkLot(uint32_t &lotID, int &kind, cS3DVector3_004C1740 &center_004C1740, tCellRect_004C1740 &cells);   // 0x004BFB30
-	bool GetLotCenterAndCellCoverage_004C1740(int orientation, float x, float z, float *centerX, float *centerZ, tCellRect_004C1740 &cells);   // 0x004BE750
+	bool ComputeCost(const cS3DVector3_004C1740 &position, int orientation, SC4Rect<int32_t> &cells, bool &allowed, int64_t &cost, int &reason, cRZString &message);   // 0x004C1110
+	bool FindNetworkLot(uint32_t &lotID, int &kind, cS3DVector3_004C1740 &center_004C1740, SC4Rect<int32_t> &cells);   // 0x004BFB30
+	bool GetLotCenterAndCellCoverage_004C1740(int orientation, float x, float z, float *centerX, float *centerZ, SC4Rect<int32_t> &cells);   // 0x004BE750
 	void ReleasePreview_004C1740();   // 0x004C0090
 	void CreatePreview_004C1740();    // 0x004C0680
-	bool IsNetworkClear_004C1740(const tCellRect_004C1740 &cells, int maxDepth, int network);   // 0x004BF6B0
-	bool GetClearingCost_004C1740(cISC4LotConfiguration_004C1740 *configuration, const cS3DVector3_004C1740 &position, int orientation, const tCellRect_004C1740 &cells, int64_t &cost);   // 0x004BEAB0
+	bool IsNetworkClear_004C1740(const SC4Rect<int32_t> &cells, int maxDepth, int network);   // 0x004BF6B0
+	bool GetClearingCost_004C1740(cISC4LotConfiguration_004C1740 *configuration, const cS3DVector3_004C1740 &position, int orientation, const SC4Rect<int32_t> &cells, int64_t &cost);   // 0x004BEAB0
 	void PlaySoundFor_004C1740(cISC4Occupant *occupant);   // 0x004BE150
 
 	char pad_0x00[0x30];
@@ -378,7 +343,7 @@ private:
 	char pad_0x40[0xC];
 	cISC4LotConfigurationManager_004C1740 *mpLotConfigurations;    // +0x4C
 	char pad_0x50[0x28];
-	tCellRect_004C1740 mHoverCells;                                // +0x78
+	SC4Rect<int32_t> mHoverCells;                                // +0x78
 	char pad_0x88[0x3C];
 	cRZString mBuildingEffect;                            // +0xC4
 	char pad_0xD8[0xC];
@@ -399,7 +364,7 @@ private:
 // with declarations only (tested, 0.30) cl keeps the message string's zero stores and gives `cost` and the effect
 // position separate slots. FindNetworkLot follows the integrated 0x004BFB30 and ComputeCost the code at 0x004C1110;
 // neither is byte-verified here.
-inline __declspec(noinline) bool cSC4ViewInputControlPlaceLot_004C1740::FindNetworkLot(uint32_t &lotID, int &kind, cS3DVector3_004C1740 &center_004C1740, tCellRect_004C1740 &cells)
+inline __declspec(noinline) bool cSC4ViewInputControlPlaceLot_004C1740::FindNetworkLot(uint32_t &lotID, int &kind, cS3DVector3_004C1740 &center_004C1740, SC4Rect<int32_t> &cells)
 {
 	int cellX, cellZ, network;
 	bool connected[4], shifted[4];
@@ -499,7 +464,7 @@ inline __declspec(noinline) bool cSC4ViewInputControlPlaceLot_004C1740::FindNetw
 	return false;
 }
 
-inline __declspec(noinline) bool cSC4ViewInputControlPlaceLot_004C1740::ComputeCost(const cS3DVector3_004C1740 &position, int orientation, tCellRect_004C1740 &cells, bool &allowed, int64_t &cost, int &reason, cRZString &message)
+inline __declspec(noinline) bool cSC4ViewInputControlPlaceLot_004C1740::ComputeCost(const cS3DVector3_004C1740 &position, int orientation, SC4Rect<int32_t> &cells, bool &allowed, int64_t &cost, int &reason, cRZString &message)
 {
 	cells.Set(-1, -1, -1, -1);
 	allowed = false;
@@ -558,7 +523,7 @@ inline __declspec(noinline) bool cSC4ViewInputControlPlaceLot_004C1740::ComputeC
 }
 
 #pragma code_seg(".text$004C1740")
-bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 &position, int orientation, bool showEffects, tCellRect_004C1740 &cells)
+bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 &position, int orientation, bool showEffects, SC4Rect<int32_t> &cells)
 {
 	cells.Set(-1, -1, -1, -1);
 	bool placed = false;
@@ -620,12 +585,12 @@ bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 
 			if (isFree || budget->GetTotalFunds() >= cost)
 			{
 				cISC4LotManager_004C1740 *lotManager = gpLotManager_004C1740;
-				cISC4ZoneManager_004C1740 *zoneManager = gpZoneManager_004C1740;
-				cISC4OccupantManager_004C1740 *occupantManager = gpOccupantManager_004C1740;
+				cISC4ZoneManager *zoneManager = gpZoneManager_004C1740;
+				cISC4Demolition *demolition = gpDemolition_004C1740;
 				bool flag38 = configuration->IsCompatibleWithWater();
-				cSC4CellRegion_004C1740 region(cells, true);
+				SC4CellRegion<int32_t> region(cells, true);
 				cRZAutoRefCount<cSC4PlaceLotOccupantFilter_004C1740> filter(new cSC4PlaceLotOccupantFilter_004C1740);
-				if (occupantManager->ClearArea(true, region, true, 0x2000, 0, filter, 0, 0, 0, 0, 0)
+				if (demolition->DemolishRegion(true, region, 1, 0x2000, false, filter, 0, 0, 0, 0, 0)
 					&& zoneManager->PlaceZone(region, 0, true, isFree, true, true, 0, 0, 0, 0))
 				{
 					int zoneType = 15;
@@ -636,8 +601,8 @@ bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 
 						if (mpLotTool->GetOptions()->IsSet(0x1509) || flag38)
 							zoneType = 12;
 					}
-					cSC4CellRegion_004C1740 lotRegion_004C1740(cells, true);
-					if (zoneManager->PlaceZone(lotRegion_004C1740, zoneType, true, true, true, true, 0, 0, 0, 0))
+					SC4CellRegion<int32_t> lotRegion(cells, true);
+					if (zoneManager->PlaceZone(lotRegion, zoneType, true, true, true, true, 0, 0, 0, 0))
 					{
 						placed = lotManager->CreateLot(cells.left, cells.top, cells.right - cells.left + 1, cells.bottom - cells.top + 1,
 							orientation, &lot.p, true, flag38, configuration);

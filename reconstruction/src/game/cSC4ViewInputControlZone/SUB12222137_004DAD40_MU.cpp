@@ -3,52 +3,16 @@
 #include "cISC4BuildingOccupant.h"
 #include "cISC4Lot.h"
 #include "cISC4Occupant.h"
-#include "tCellRect.h"
+#include "cISC4ZoneDeveloper.h"
+#include "SC4CellRegion.h"
 
-extern char PTR_FUN_00a86364_004DAD40;
-
-// A width x height grid of bits: one heap block per column.
-struct cCellBitmap_004DAD40
-{
-	void *vtable;
-	unsigned int width, height, wordsPerColumn;
-	unsigned int **columns;
-	cCellBitmap_004DAD40(unsigned int width, unsigned int height, const bool &fill);   // 0x4422A0
-	~cCellBitmap_004DAD40()
-	{
-		vtable = &PTR_FUN_00a86364_004DAD40;
-		if (columns)
-		{
-			for (unsigned int i = 0; i < width; ++i)
-				operator delete(columns[i]);
-			operator delete(columns);
-		}
-	}
-};
-struct tCell_004DAD40
-{
-	int x, z;
-	tCell_004DAD40(int cellX, int cellZ) : x(cellX), z(cellZ) {}
-};
-struct cCellRegion_004DAD40
-{
-	tCellRect bounds;
-	cCellBitmap_004DAD40 cells_004DAD40;
-	cCellRegion_004DAD40(const tCellRect &rect, bool fill) : bounds(rect), cells_004DAD40(1, 1, fill) {}
-};
-class cISC43DRender
-{
-public:
-	virtual void vfn_0x00_004DAD40(); virtual void vfn_0x04_004DAD40(); virtual void vfn_0x08_004DAD40(); virtual void vfn_0x0c_004DAD40(); virtual void vfn_0x10_004DAD40();
-	virtual void SetHighlightedCells(const cCellRegion_004DAD40 &region, unsigned int highlightId, int a, int b);
-};
-extern cISC43DRender *DAT_00b43db0_004DAD40;
+extern cISC4ZoneDeveloper *gZoneDeveloper;   // 0x00B43DB0
 
 class cSC4ViewInputControlZone_004DAD40
 {
 public:
 	char pad_0x00[0x3c];               // TODO(layout): base class
-	unsigned int mHighlightId;         // +0x3c
+	int32_t mZoneType;                 // +0x3c
 	char pad_0x40[0x44];               // TODO(layout): not used here
 	std::set<cRZAutoRefCount<cISC4Lot> > mHighlightedLots;   // +0x84
 	void ClearHighlights();
@@ -63,7 +27,7 @@ void cSC4ViewInputControlZone_004DAD40::ClearHighlights()
 			occupant->AsOccupant()->SetHighlight(0, 0);
 	}
 	mHighlightedLots.clear();
-	cCellRegion_004DAD40 region(tCellRect(0, 0, 0, 0), false);
-	DAT_00b43db0_004DAD40->SetHighlightedCells(region, mHighlightId, 0, 0);
+	SC4CellRegion<int32_t> region(SC4Rect<int32_t>(0, 0, 0, 0), false);
+	gZoneDeveloper->HighlightParcels(region, mZoneType, 0, 0);
 }
 #pragma code_seg()

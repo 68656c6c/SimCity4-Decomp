@@ -4,14 +4,8 @@
 #include <hash_set>
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
-struct tCellPoint_0062CD50
-{
-	int x; int z;
-	tCellPoint_0062CD50() : x(0), z(0) {}
-	tCellPoint_0062CD50(int cellX, int cellZ) : x(cellX), z(cellZ) {}
-	tCellPoint_0062CD50(const tCellPoint_0062CD50 &other) : x(other.x), z(other.z) {}
-	tCellPoint_0062CD50 &operator=(const tCellPoint_0062CD50 &other) { x = other.x; z = other.z; return *this; }
-};
+#include "cISC4Occupant.h"
+#include "cSC4NetworkRoutines.h"
 struct tPathStep_0062CD50 { int first, second, kind; tPathStep_0062CD50() : first(0), second(0), kind(0) {} };
 struct tPlacedPieceTile_0062CD50 { char pad_0x00[0x44]; std::vector<int> values; };                 // 0x50 bytes
 struct tPlacedPiece_0062CD50                                                                        // 0x28 bytes
@@ -34,41 +28,17 @@ struct tPlacedPoint_0062CD50 { int field_0x00[4]; };
 struct tHighwayCell_0062CD50 { int x, z; int field_0x08[3]; };                                      // 0x14 bytes
 struct tNetworkCellInfo_0062CD50 { char pad_0x00[0x56]; bool occupied; };
 struct cSC4NetworkWorldCache_0062CD50 { char pad_0x00[0x34]; void Clear(); };                       // 0x647B20
-void FreeArray_0062CD50(void *memory);                         // 0x5E5620
 void operator delete[](void *memory);                 // 0x5E5620
-struct tGrid_0062CD50                                          // vtable 0xA86364
-{
-	virtual void vfn_0x00_0062CD50();
-	uint32_t rowCount;                                // +0x04
-	int field_0x08, field_0x0c;
-	int **rows;                                       // +0x10
-	~tGrid_0062CD50()
-	{
-		if (rows)
-		{
-			for (uint32_t i = 0; i < rowCount; i++)
-				delete[] rows[i];
-			delete[] rows;
-		}
-	}
-};
-struct cDemolitionRegion_0062CD50
-{
-	int field_0x00[4];
-	tGrid_0062CD50 grid;                                       // +0x10
-	void operator delete(void *memory) { FreeArray_0062CD50(memory); }
-};
 class cSC4NetworkTool_0062CD50;
 struct cSC4NetworkPieceInfo_0062CD50
 {
 	char pad_0x00[0x28];
-	std::vector<tCellPoint_0062CD50> cells;                    // +0x28
+	std::vector<SC4Point<int32_t> > cells;                    // +0x28
 	int GetNetworkType();                             // 0x6099A0
 	int CheckPlacement(int x, int z, cSC4NetworkTool_0062CD50 *tool);   // 0x609A00, 0 = accepted
 };
 cSC4NetworkPieceInfo_0062CD50 *GetPieceInfo_0062CD50(uint32_t pieceId);          // 0x625380
 
-bool ComputeDemolition_0062CD50(const std::vector<tCellPoint_0062CD50> &cells, cDemolitionRegion_0062CD50 **region, __int64 *cost, std::set<cRZAutoRefCount<cIGZUnknown> > &blockers, int networkType);   // 0x61F7C0
 void PlayConstruction_0062CD50(std::list<int> *segments, bool);         // 0x605B30
 
 class cSC4NetworkTool_0062CD50
@@ -102,7 +72,7 @@ public:
 	bool buildForReal;                                // +0x50
 	char pad_0x51[3];
 	std::vector<tPathStep_0062CD50> steps;                     // +0x54
-	std::vector<tCellPoint_0062CD50> stepPoints;               // +0x60
+	std::vector<SC4Point<int32_t> > stepPoints;               // +0x60
 	char pad_0x6c[0x74 - 0x6c];
 	int startStep;                                    // +0x74
 	int cellCount;                                    // +0x78
@@ -117,13 +87,13 @@ public:
 	std::vector<tHighwayCell_0062CD50> highwayCells;           // +0xf0
 	char pad_0xfc[0x20c - 0xfc];
 	uint32_t failureReason;                           // +0x20c
-	cDemolitionRegion_0062CD50 *demolitionRegion;                            // +0x210
+	SC4CellRegion<int32_t> *demolitionRegion;                            // +0x210
 	char pad_0x214[0x220 - 0x214];
 	__int64 demolitionCost;                            // +0x220
 	char pad_0x228[0x35c - 0x228];
 	int defaultNetworkType;                           // +0x35c
 	int field_0x360;
-	int networkType;                                   // +0x364
+	cISC4OccupantFilter *networkFilter;                                  // +0x364
 };
 // Copy constructor of std::vector<int>, 0x006251F0 (already merged as GM1588_006251F0_MU.cpp). This body compiles to the
 // same 120 bytes as the binary, which copies with a loop (the header here calls memmove). It has to be visible: with the
@@ -166,18 +136,18 @@ bool cSC4NetworkTool_0062CD50::InsertIsolatedHighwayIntersection(int x, int z, u
     tPathStep_0062CD50 firstStep;
     steps.clear();
     steps.push_back(firstStep);
-    tCellPoint_0062CD50 point(x, z);
+    SC4Point<int32_t> point(x, z);
     stepPoints.clear();
     stepPoints.push_back(point);
     startStep = 1;
     cellCount = 1;
     field_0x7c = 0;
     {
-        std::vector<tCellPoint_0062CD50> cells;
-        for (std::vector<tCellPoint_0062CD50>::iterator it = pieceInfo->cells.begin(), end = pieceInfo->cells.end(); it != end; ++it)
+        std::vector<SC4Point<int32_t> > cells;
+        for (std::vector<SC4Point<int32_t> >::iterator it = pieceInfo->cells.begin(), end = pieceInfo->cells.end(); it != end; ++it)
         {
             point.x = it->x + x;
-            point.z = it->z + z;
+            point.y = it->y + z;
             cells.push_back(point);
         }
         for (std::vector<tHighwayCell_0062CD50>::iterator it = highwayCells.begin(), end = highwayCells.end(); it != end; ++it)
@@ -186,15 +156,15 @@ bool cSC4NetworkTool_0062CD50::InsertIsolatedHighwayIntersection(int x, int z, u
             if (!info || !info->occupied)
             {
                 point.x = it->x;
-                point.z = it->z;
+                point.y = it->z;
                 cells.push_back(point);
             }
         }
         delete demolitionRegion;
         demolitionRegion = 0;
-        std::set<cRZAutoRefCount<cIGZUnknown> > blockers;
+        std::set<cRZAutoRefCount<cISC4Occupant> > blockers;
         demolitionCost = 0;
-        if (!ComputeDemolition_0062CD50(cells, &demolitionRegion, &demolitionCost, blockers, networkType))
+        if (!cSC4NetworkRoutines::ComputeDemolitionRegionForPlacementCells(cells, demolitionRegion, demolitionCost, blockers, networkFilter))
         {
             return false;
         }

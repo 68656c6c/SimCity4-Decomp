@@ -1,11 +1,10 @@
 // The cell region under a demolition effect is demolished; the callback carries the effect flags of the description.
 
-#include "cRZRect.h"
+#include "SC4CellRegion.h"
 #include "cISC4City.h"
 
-// codegen-only: body from the integrated source (GM168_0048ED90_M.cpp), visible and inline as in 005863D0 (not byte-verified here).
-// Without it cl reads the fields of "area" back in another order.
-inline bool cRZRect::Intersect(const cRZRect &a, const cRZRect &b)
+// The body of 0x0048ED90 (GM168_0048ED90_M.cpp), visible here: without it cl reads the fields of "area" back in another order.
+template <> inline bool SC4Rect<int32_t>::IntersectRect(const SC4Rect<int32_t> &a, const SC4Rect<int32_t> &b)
 {
 	if (a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom)
 	{
@@ -21,22 +20,6 @@ inline bool cRZRect::Intersect(const cRZRect &a, const cRZRect &b)
 	bottom = a.bottom < b.bottom ? a.bottom : b.bottom;
 	return true;
 }
-class cRZCellMapBool_005BD0F0
-{
-public:
-	cRZCellMapBool_005BD0F0(unsigned int width, unsigned int height, const bool &value);   // 0x004422A0
-	virtual ~cRZCellMapBool_005BD0F0() { DestroyData_005BD0F0(); }
-	void DestroyData_005BD0F0();                                                    // 0x00441A60
-	int field_0x4[4];
-};
-struct cCellRegion_005BD0F0
-{
-	cRZRect bounds;
-	cRZCellMapBool_005BD0F0 cells_005BD0F0;                                                  // +0x10
-	cCellRegion_005BD0F0(const cRZRect &rect, bool value)
-		: bounds(rect), cells_005BD0F0(rect.right - rect.left + 1, rect.bottom - rect.top + 1, value) {}
-};
-
 struct cIDemolitionCallback_005BD0F0            // vtable 0x00A93628
 {
 	virtual void vfn_0x00_005BD0F0();
@@ -59,7 +42,7 @@ struct cDemolitionEffectDescription_005BD0F0
 	int field_0x04[2];
 	unsigned int flags;                // +0x0c
 	int field_0x10;
-	int radius;                        // +0x14, in cells_005BD0F0
+	int radius;                        // +0x14, in cells
 	int demolitionFlags;               // +0x18
 	float field_0x1c;
 	float field_0x20;
@@ -83,7 +66,7 @@ class cISC4Demolition_005BD0F0
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void DemolishRegion(bool demolish, cCellRegion_005BD0F0 &region, int privilege, unsigned int flags, bool showEffects,
+	virtual void DemolishRegion(bool demolish, SC4CellRegion<int32_t> &region, int privilege, unsigned int flags, bool showEffects,
 		cDemolitionCallback_005BD0F0 *callback, void *position, int a, int b, int c, int d);   // +0x18
 };
 extern cISC4City *gCity_00B43CEC_005BD0F0;
@@ -105,20 +88,17 @@ void cDemolitionEffect_005BD0F0::Demolish()
 {
 	cISC4Demolition_005BD0F0 *demolition = gDemolition_00B43D00_005BD0F0;
 	int radius = description->radius;
-	cRZRect area(cellX, cellZ, cellX, cellZ);
-	area.left -= radius;
-	area.top -= radius;
-	area.right += radius;
-	area.bottom += radius;
+	SC4Rect<int32_t> area(cellX, cellZ, cellX, cellZ);
+	area.Inflate(radius);
 	cISC4City *city = gCity_00B43CEC_005BD0F0;
 	int lastZ = city->CellCountZ() - 1;
-	cRZRect bounds;
+	SC4Rect<int32_t> bounds;
 	bounds.left = 0;
 	bounds.top = 0;
 	bounds.right = city->CellCountX() - 1;
 	bounds.bottom = lastZ;
-	area.Intersect(bounds, area);
-	cCellRegion_005BD0F0 region(area, true);
+	area.IntersectRect(bounds, area);
+	SC4CellRegion<int32_t> region(area, true);
 	cDemolitionCallback_005BD0F0 *callback = new cDemolitionCallback_005BD0F0;
 	if (callback)
 		callback->AddRef();

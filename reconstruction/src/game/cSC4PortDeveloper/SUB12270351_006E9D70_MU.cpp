@@ -1,32 +1,9 @@
 #include <list>
 #include "gzcom.h"
-#include "cRZRect.h"
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
 #include "cISC4ZoneManager.h"
-
-class cRZCellMapBool_006E9D70
-{
-public:
-	cRZCellMapBool_006E9D70(int width, int height, const bool &value);  // 0x004422A0
-	virtual ~cRZCellMapBool_006E9D70() { DestroyData_006E9D70(); }
-	void DestroyData_006E9D70();                                        // 0x00441A60
-
-private:
-	int field_0x4[4];
-};
-
-// Rectangle of cells_006E9D70 with one bool per cell; same steps as the constructor at 0x00442640.
-struct cCellRegion_006E9D70
-{
-	cCellRegion_006E9D70(const cRZRect &rect, bool value)
-		: bounds(rect), cells_006E9D70(rect.right - rect.left + 1, rect.bottom - rect.top + 1, value)
-	{
-	}
-
-	cRZRect bounds;
-	cRZCellMapBool_006E9D70 cells_006E9D70;  // +0x10
-};
+#include "SC4CellRegion.h"
 
 extern cISC4LotManager *g_b43d08_006E9D70;
 
@@ -115,11 +92,11 @@ void cSC4PortDeveloper_006E9D70::removeLot(cPortLot_006E9D70 *port)
 	departments->vfn_0x1C(lot->GetBuildingType(0), port->GetBudgetItemId(), DAT_00b4a5a8_006E9D70);
 	port->mBudgetItemId = 0;
 
-	cRZRect bounds;
-	lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+	SC4Rect<int32_t> bounds;
+	lot->GetBoundingRect(bounds);
 	{
-		cCellRegion_006E9D70 region(bounds, true);
-		mZoneManager->PlaceZone(reinterpret_cast<SC4CellRegion<int32_t> &>(region), 0, true, true, false, true, false, 0, 0, 0);
+		SC4CellRegion<int32_t> region(bounds, true);
+		mZoneManager->PlaceZone(region, 0, true, true, false, true, false, 0, 0, 0);
 	}
 	mPorts.remove(port);
 	delete port;

@@ -27,8 +27,10 @@ public:
 		mCells.SetValue(column, row, value);
 	}
 	int GetCellCount() const { return mBounds.Width() * mBounds.Height(); }
-	void AddRect(const SC4Rect<T> &cells, bool value);   // 0x005C5140
-	void Grow(int corners);                              // 0x006BAEE0
+	// Makes the region large enough for cells and sets or clears all of them. 0x005C5140, on the Mac probably SetRectInclusion.
+	void AddRect(const SC4Rect<T> &cells, bool value);
+	// Grows the region by one cell in every direction, with corners == 1 also over the corners. 0x006BAEE0, on the Mac probably Inflate.
+	void Grow(int corners);
 
 	SC4Rect<T> mBounds;
 	cRZCellMapBool mCells;   // +0x10, vtable 0x00A86364
